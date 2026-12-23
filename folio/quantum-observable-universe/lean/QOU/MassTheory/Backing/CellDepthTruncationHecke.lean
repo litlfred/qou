@@ -30,7 +30,7 @@ characteristic zero: `GenericParameter.notRootOfUnity_iff_genericUnits` gives `G
 
 No Kazhdan–Lusztig cell theory is used: `a` enters only as the function `λ ↦ Σ_i C(λ_i, 2)`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/cell-depth-truncation.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/cell-depth-truncation.md
 -/
 
 set_option autoImplicit false

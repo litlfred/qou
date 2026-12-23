@@ -20,7 +20,7 @@ It also restates, over any commutative ring, the two quadratic-relation facts of
 `kl_bar_hecke_anti_involution` bundles the four. No division is used.
 
 -- Ref: [kazhdan-lusztig1979] https://doi.org/10.1007/BF01390031
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/kl-bar-hecke-anti-involution.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/kl-bar-hecke-anti-involution.md
 -/
 
 namespace QOU.MassTheory.KLBarMarkovRingFirst

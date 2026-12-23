@@ -25,7 +25,7 @@ logarithmic ring symbols `ℓ = ln q`, `ℓ₂ = ln([2]_q/2)` with its denominat
 `QOU.Transcendental.MassTheory.Backing.EigenvalueProductExpansion`.
 -/
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/eigenvalue-product-expansion.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/eigenvalue-product-expansion.md
 
 namespace QOU.MassTheory.Backing.EigenvalueProductExpansion
 

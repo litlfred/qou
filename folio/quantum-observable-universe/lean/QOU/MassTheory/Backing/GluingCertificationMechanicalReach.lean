@@ -14,7 +14,7 @@ The per-manifold certificates live in `GeneratedCertified` (degrees 2–6) and
 `GeneratedCertifiedHigh` (degrees 7–14); this file bundles them into the one
 statement the theorem makes.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/gluing-certification-mechanical-reach.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/gluing-certification-mechanical-reach.md
 -/
 
 namespace QOU.MassTheory.Backing.GluingCertificationMechanicalReach

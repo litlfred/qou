@@ -8,7 +8,7 @@ and `QOU.BraidsAndKnots.WeinbergAngleCategorical` under the SAME fully-qualified
 names:
 
     content/.../nuclear-interactions/weinberg-angle-categorical.lean   (origin)
-    content/.../mass-theory/categorical-higgs-mechanism.lean           (copy)
+    content/.../mass-archimedean-realisation/categorical-higgs-mechanism.lean           (copy)
 
 That is legal only because chapter-directory `.lean` files sit outside the Lake
 library's `srcDir="."` + `globs=["QOU","QOU.+"]`, so the two are never elaborated
@@ -42,7 +42,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ORIGIN = ROOT / "folio/quantum-observable-universe/nuclear-interactions/weinberg-angle-categorical.lean"
-COPY = ROOT / "folio/quantum-observable-universe/mass-theory/categorical-higgs-mechanism.lean"
+COPY = ROOT / "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-higgs-mechanism.lean"
 HEADS = ("structure EWHoefsmitData", "class WeinbergAngleCategorical")
 
 

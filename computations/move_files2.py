@@ -13,7 +13,7 @@ dst_bq = os.path.join(lean_root, 'QOU/Archimedean/BorromeanQuark.lean')
 shutil.copyfile(src_bq, dst_bq)
 
 # 2. Move and patch q-integer-mass-formula.lean
-src_q = os.path.join(repo_root, 'folio/quantum-observable-universe/mass-theory/q-integer-mass-formula.lean')
+src_q = os.path.join(repo_root, 'folio/quantum-observable-universe/mass-archimedean-realisation/q-integer-mass-formula.lean')
 dst_q = os.path.join(lean_root, 'QOU/Interactions/QIntegerMassFormula.lean')
 
 with open(src_q, 'r') as f:

@@ -8,7 +8,7 @@ import Mathlib.Tactic.FieldSimp
 This file supplies the Lean link between the **Yekutieli non-abelian Stokes** step of the
 categorical chain and the lever-1 trace `τ` being a function of the quantum integer `[2]_q`.
 
-**Step 2 of the chain (non-abelian Stokes; `mass-theory/pre-archimedean-derivation-chain.md`,
+**Step 2 of the chain (non-abelian Stokes; `mass-archimedean-realisation/pre-archimedean-derivation-chain.md`,
 `prop:hecke-spectral-sequence`).** The polynomial `F(σ) = σ² − (q − q⁻¹)σ − 1` is **not a
 curvature**. It is the *monodromy quadratic*: the eigenvalue relation satisfied by the exchange
 monodromy of a **flat** connection. (A curved connection has path-dependent holonomy and gives no

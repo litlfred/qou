@@ -82,7 +82,7 @@ theorem geometric_tail_bound_abstract
     hypothesis, so a theorem conditional on the class proved nothing about the brane tower.
     Retired to the Recycle Bin on owner consent (card "All 7 fixes", 2026-12-04 07:54Z; red-team
     `docs/audits/2026-12-04-gg-derivation-chain-red-team.md`):
-    `fsh-guts/retired-decls/2026-12-04-gg-red-team/mass-theory/jet-tower-uniform-delta-max.lean`,
+    `fsh-guts/retired-decls/2026-12-04-gg-red-team/mass-archimedean-realisation/jet-tower-uniform-delta-max.lean`,
     bin commit `e9772f65b`. The class is now deliberately **uninstantiated** — the honest open
     state of `conj:jet-tower-uniform-delta-max`. Do not add a trivial instance back. -/
 

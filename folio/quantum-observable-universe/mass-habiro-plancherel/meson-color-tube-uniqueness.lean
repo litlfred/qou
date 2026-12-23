@@ -15,7 +15,7 @@
     [4]_q = q-character at α_shift(T(2, 4))  (T(2,4) = W± knot)
 
   with α_shift(T_{p, k}) = k · (p - 1) per `prop:alpha-shift-torus-knot`
-  (`mass-theory/alpha-shift-torus-knot.lean`, sorry-free conditional
+  (`mass-habiro-plancherel/alpha-shift-torus-knot.lean`, sorry-free conditional
   on `HasAlphaShiftTorus`).  Specialising at (2, 3) and (2, 4):
   α_shift = 3 and 4 respectively.
 
@@ -23,7 +23,7 @@
   smallest non-trivial torus-knot pair on the substrate's
   Hecke-algebra surface, analogous to the genus-4 Bring pair
   `{T(2, 9), T(3, 5)}` carrying 1/α_EM and the p-n averaging
-  weight (see `mass-theory/pn-averaging-uniqueness.lean` and
+  weight (see `mass-habiro-plancherel/pn-averaging-uniqueness.lean` and
   `predicted-spectra/em-coupling-bring-zero-mode.lean`).
 
   Closing the meson GMOR identification to a Lean-witnessed
@@ -46,7 +46,7 @@ universe u
 
 /-- The α_shift formula: `alphaShift p k := k * (p - 1)`.  Mirrors
     the canonical declaration in
-    `mass-theory/alpha-shift-torus-knot.lean` for ergonomics here —
+    `mass-habiro-plancherel/alpha-shift-torus-knot.lean` for ergonomics here —
     closing the underlying class instance happens in that file. -/
 def alphaShift (p k : ℕ) : ℕ := k * (p - 1)
 

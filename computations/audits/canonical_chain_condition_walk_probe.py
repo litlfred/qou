@@ -324,11 +324,11 @@ def main() -> int:
          "archimedean-realization-functor-interpretation.md",
          "\\quad\\text{on } \\widehat{\\mathcal{M}}_{\\mathrm{QOU}}",
          "the identification R_top = tau_arch is SCOPED to a subset M_QOU"),
-        ("folio/quantum-observable-universe/mass-theory/vol-through-tau.md",
+        ("folio/quantum-observable-universe/mass-archimedean-realisation/vol-through-tau.md",
          "On the algebraic quantum volume, $\\tau_{\\mathrm{arch}}$ coincides with",
          "a SIBLING states the same agreement scoped to the algebraic quantum\n"
          "            volume -- and `def:algebraic-quantum-volume` EXISTS"),
-        ("folio/quantum-observable-universe/mass-theory/vol-as-motivic-period.md",
+        ("folio/quantum-observable-universe/mass-archimedean-realisation/vol-as-motivic-period.md",
          "These pictures agree on the algebraic quantum volume domain",
          "and a third states it for all three pictures, same scope"),
     ]

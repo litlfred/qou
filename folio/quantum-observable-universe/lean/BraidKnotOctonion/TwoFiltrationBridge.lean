@@ -252,7 +252,7 @@ five times in the tree. Worse, the spelling chosen to dodge a shadowing problem
 (`cellContent`, so as not to occupy the bare `QOU.BraidKnot.content` slot that
 `open QOU.BraidKnot` would shadow) collided head-on with
 `QOU.BraidKnot.cellContent` in the standalone sibling
-`mass-theory/jucys-murphy-central-elements-qou.lean`: the *same* fully-qualified
+`mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean`: the *same* fully-qualified
 name at an incompatible signature. Shadowing is a readability hazard; a
 duplicate declaration is a hard error the moment anything imports both. The
 rename traded down.

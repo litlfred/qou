@@ -18,7 +18,7 @@ export default definition({
       date: "2026-08-08",
       body:
         "**§7c base-ring note (archimedean specialisation).** " +
-        "The Lean module `mass-theory/derived-mass-formula-light-isotopes.lean` " +
+        "The Lean module `mass-archimedean-realisation/derived-mass-formula-light-isotopes.lean` " +
         "carries the physical masses `m_e`, `m_p`, `m_n` and the coupling `α` as measured (CODATA-tier) quantities. " +
         "The `ℝ` is therefore forced by the statement itself rather than " +
         "chosen, so the block sits on the archimedean side of the §7c wall " +

@@ -464,8 +464,8 @@ QOU.Transcendental.QCalculus.FiveTwoComplexPentagon | QOU.QBeta.FiveTwoComplexPe
 # Disposition (owner call, 2026-08-25): `QOU.Knot.IdealTetLawOfSines` stays a
 # SUPPORT module and does NOT get its own content block.  The law of sines
 # already has paper presence -- a `## The law of sines` section in
-# `mass-theory/ideal-tetrahedron-relabelling-invariance.md`, and the identity
-# stated outright in `mass-theory/kummer-bloch-wigner-identity.md` -- so a block
+# `mass-archimedean-realisation/ideal-tetrahedron-relabelling-invariance.md`, and the identity
+# stated outright in `mass-archimedean-realisation/kummer-bloch-wigner-identity.md` -- so a block
 # would duplicate live prose.  It is reached through `QOU.Knot.KummerRadial`,
 # which imports it (`KummerRadial.lean:41`) and names
 # `IdealTetLawOfSines.log_sin_sub_log_sin` as the step that makes the two sides'

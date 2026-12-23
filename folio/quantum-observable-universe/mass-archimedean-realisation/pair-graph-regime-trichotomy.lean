@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.MassCore.PairGraphRegime — the combinatorial trichotomy behind `A = 2 / 3–4 / ≥ 5`
 
 Companion to the demoted `conj:mass-formula-regime-switching`
-(`folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching.md`).
+(`folio/quantum-observable-universe/mass-archimedean-realisation/mass-formula-regime-switching.md`).
 
 The demoted block dispatches the binding evaluation on `A` with cut-offs `A ≤ 2`, `3 ≤ A ≤ 4`,
 `A ≥ 5`, and the cut-offs were chosen per `A` by closeness to AME (a fit, AGENTS.md §NO FITTING).

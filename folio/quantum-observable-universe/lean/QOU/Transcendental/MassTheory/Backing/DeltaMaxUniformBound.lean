@@ -16,7 +16,7 @@ non-algebraic input is the Cauchy–Schwarz bound `‖⟪eᵢ, x eᵢ⟫‖ ≤ 
 Archimedean step: T3 `delta_max_uniform_bound` (the Hilbert-space bound
 `‖⟪eᵢ, x eᵢ⟫‖ ≤ ‖x‖_op` on an orthonormal basis).
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/delta-max-uniform-bound.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/delta-max-uniform-bound.md
 -/
 
 namespace QOU.Transcendental.MassTheory.Backing.DeltaMaxUniformBound

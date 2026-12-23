@@ -23,7 +23,7 @@ Stated over a commutative ring `R` with `s : Rˣ` a unit (so `f^{−w}` makes se
    `t · x` over any feasible set iff it minimises `(c t) · x`, and `y` is dual-feasible
    (`Aᵀ y ≤ t`) iff `c y` is dual-feasible for `c t`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/markov-trace-ratio-exact.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact.md
 -/
 
 namespace QOU.MassTheory.Backing.MarkovTraceRatioExact
@@ -110,7 +110,7 @@ theorem dual_feasible_scale (c : R) (hc : 0 < c) (A : κ → ι → R) (t : ι �
   rw [this, mul_le_mul_iff_of_pos_left hc]
 
 /-- **`prop:markov-trace-ratio-exact`, bundled.** -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/markov-trace-ratio-exact.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact.md
 theorem markov_trace_ratio_exact (s : Rˣ) (n : ℕ) (w₁ w₂ : ℤ) (t₁ t₂ : R)
     (hs1 : IsUnit ((s : R) ^ 2 + 1)) (ht₂ : IsUnit t₂) (c : R) (hc : 0 < c) (hcu : IsUnit c)
     (G : ι → ι → R) (t : ι → R) (A : κ → ι → R) (F : Set (ι → R)) (xs : ι → R)

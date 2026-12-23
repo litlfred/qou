@@ -3217,7 +3217,7 @@
   "QOUBlocks:KnotsParticlesConfinement.DeltaSkeinSubstrateIdentity": {
    "library": "QOUBlocks",
    "module": "KnotsParticlesConfinement.DeltaSkeinSubstrateIdentity",
-   "source": "folio/quantum-observable-universe/mass-theory/delta-skein-substrate-identity.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/delta-skein-substrate-identity.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -3624,7 +3624,7 @@
   "QOUBlocks:KnotsParticlesConfinement.UnstableAtomDecayChannel": {
    "library": "QOUBlocks",
    "module": "KnotsParticlesConfinement.UnstableAtomDecayChannel",
-   "source": "folio/quantum-observable-universe/mass-theory/unstable-atom-decay-channel.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/unstable-atom-decay-channel.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4178,7 +4178,7 @@
   "QOUBlocks:MassEndomorphism.ConjRhoKPairGenCanonicalForm": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.ConjRhoKPairGenCanonicalForm",
-   "source": "folio/quantum-observable-universe/mass-theory/conj-rho-k-pair-gen-canonical-form.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-rho-k-pair-gen-canonical-form.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4233,7 +4233,7 @@
   "QOUBlocks:MassEndomorphism.HomologicalShellCondensation": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.HomologicalShellCondensation",
-   "source": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/homological-shell-condensation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4348,7 +4348,7 @@
   "QOUBlocks:MassEndomorphism.MultiLinkJonesQ1Extension": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.MultiLinkJonesQ1Extension",
-   "source": "folio/quantum-observable-universe/mass-theory/multi-link-jones-q1-extension.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/multi-link-jones-q1-extension.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4403,7 +4403,7 @@
   "QOUBlocks:MassEndomorphism.RhoKGradedExpansion": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.RhoKGradedExpansion",
-   "source": "folio/quantum-observable-universe/mass-theory/rho-k-graded-expansion.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/rho-k-graded-expansion.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4477,10 +4477,10 @@
    "seconds": 0.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.A8PartitionFunctionIdentity": {
+  "QOUBlocks:MassArchimedeanRealisation.A8PartitionFunctionIdentity": {
    "library": "QOUBlocks",
    "module": "MassTheory.A8PartitionFunctionIdentity",
-   "source": "folio/quantum-observable-universe/mass-theory/a8-partition-function-identity.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/a8-partition-function-identity.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4499,10 +4499,10 @@
    "seconds": 1.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.AlgebraicGeometricDilogEquivalence": {
+  "QOUBlocks:MassArchimedeanRealisation.AlgebraicGeometricDilogEquivalence": {
    "library": "QOUBlocks",
    "module": "MassTheory.AlgebraicGeometricDilogEquivalence",
-   "source": "folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/algebraic-geometric-dilog-equivalence.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4521,10 +4521,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.AlphaBasisKnotDeltaQ": {
+  "QOUBlocks:MassHabiroPlancherel.AlphaBasisKnotDeltaQ": {
    "library": "QOUBlocks",
    "module": "MassTheory.AlphaBasisKnotDeltaQ",
-   "source": "folio/quantum-observable-universe/mass-theory/alpha-basis-knot-delta-q.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/alpha-basis-knot-delta-q.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4532,10 +4532,10 @@
    "seconds": 1.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.AlphaKCategoricalClosure": {
+  "QOUBlocks:MassArchimedeanRealisation.AlphaKCategoricalClosure": {
    "library": "QOUBlocks",
    "module": "MassTheory.AlphaKCategoricalClosure",
-   "source": "folio/quantum-observable-universe/mass-theory/alpha-k-categorical-closure.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/alpha-k-categorical-closure.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4543,10 +4543,10 @@
    "seconds": 2.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.AlphaKDerivationProcedure": {
+  "QOUBlocks:MassArchimedeanRealisation.AlphaKDerivationProcedure": {
    "library": "QOUBlocks",
    "module": "MassTheory.AlphaKDerivationProcedure",
-   "source": "folio/quantum-observable-universe/mass-theory/alpha-k-derivation-procedure.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/alpha-k-derivation-procedure.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4554,10 +4554,10 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.AlphaShiftTorusKnot": {
+  "QOUBlocks:MassHabiroPlancherel.AlphaShiftTorusKnot": {
    "library": "QOUBlocks",
    "module": "MassTheory.AlphaShiftTorusKnot",
-   "source": "folio/quantum-observable-universe/mass-theory/alpha-shift-torus-knot.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/alpha-shift-torus-knot.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4609,10 +4609,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.AveragingResonanceRule": {
+  "QOUBlocks:MassHabiroPlancherel.AveragingResonanceRule": {
    "library": "QOUBlocks",
    "module": "MassTheory.AveragingResonanceRule",
-   "source": "folio/quantum-observable-universe/mass-theory/averaging-resonance-rule.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/averaging-resonance-rule.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4623,7 +4623,7 @@
   "QOUBlocks:MassTheory.BarParitySplit": {
    "library": "QOUBlocks",
    "module": "MassTheory.BarParitySplit",
-   "source": "folio/quantum-observable-universe/mass-theory/bar-parity-split.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/bar-parity-split.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4642,10 +4642,10 @@
    "seconds": 4.0,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BindingAlphaShiftExtension": {
+  "QOUBlocks:MassHabiroPlancherel.BindingAlphaShiftExtension": {
    "library": "QOUBlocks",
    "module": "MassTheory.BindingAlphaShiftExtension",
-   "source": "folio/quantum-observable-universe/mass-theory/binding-alpha-shift-extension.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4653,10 +4653,10 @@
    "seconds": 1.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BindingClosureConditional": {
+  "QOUBlocks:MassHabiroPlancherel.BindingClosureConditional": {
    "library": "QOUBlocks",
    "module": "MassTheory.BindingClosureConditional",
-   "source": "folio/quantum-observable-universe/mass-theory/binding-closure-conditional.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/binding-closure-conditional.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4675,10 +4675,10 @@
    "seconds": 3.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BindingGenfunQdifference": {
+  "QOUBlocks:MassHabiroPlancherel.BindingGenfunQdifference": {
    "library": "QOUBlocks",
    "module": "MassTheory.BindingGenfunQdifference",
-   "source": "folio/quantum-observable-universe/mass-theory/binding-genfun-qdifference.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/binding-genfun-qdifference.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4686,10 +4686,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BindingManybodyJetFiltration": {
+  "QOUBlocks:MassHabiroPlancherel.BindingManybodyJetFiltration": {
    "library": "QOUBlocks",
    "module": "MassTheory.BindingManybodyJetFiltration",
-   "source": "folio/quantum-observable-universe/mass-theory/binding-manybody-jet-filtration.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/binding-manybody-jet-filtration.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4719,10 +4719,10 @@
    "seconds": 4.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BondOrderEqJetDegree": {
+  "QOUBlocks:MassHabiroPlancherel.BondOrderEqJetDegree": {
    "library": "QOUBlocks",
    "module": "MassTheory.BondOrderEqJetDegree",
-   "source": "folio/quantum-observable-universe/mass-theory/bond-order-eq-jet-degree.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/bond-order-eq-jet-degree.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4730,10 +4730,10 @@
    "seconds": 2.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BorromeanBaryonMassFormula": {
+  "QOUBlocks:MassArchimedeanRealisation.BorromeanBaryonMassFormula": {
    "library": "QOUBlocks",
    "module": "MassTheory.BorromeanBaryonMassFormula",
-   "source": "folio/quantum-observable-universe/mass-theory/borromean-baryon-mass-formula.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/borromean-baryon-mass-formula.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4741,10 +4741,10 @@
    "seconds": 2.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BorromeanBlochGroupElement": {
+  "QOUBlocks:MassArchimedeanRealisation.BorromeanBlochGroupElement": {
    "library": "QOUBlocks",
    "module": "MassTheory.BorromeanBlochGroupElement",
-   "source": "folio/quantum-observable-universe/mass-theory/borromean-bloch-group-element.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/borromean-bloch-group-element.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4752,10 +4752,10 @@
    "seconds": 4.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BorromeanH4CategoricalDerivation": {
+  "QOUBlocks:MassArchimedeanRealisation.BorromeanH4CategoricalDerivation": {
    "library": "QOUBlocks",
    "module": "MassTheory.BorromeanH4CategoricalDerivation",
-   "source": "folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/borromean-h4-categorical-derivation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4763,10 +4763,10 @@
    "seconds": 2.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BraneTowerZHabiro": {
+  "QOUBlocks:MassHabiroPlancherel.BraneTowerZHabiro": {
    "library": "QOUBlocks",
    "module": "MassTheory.BraneTowerZHabiro",
-   "source": "folio/quantum-observable-universe/mass-theory/brane-tower-z-habiro.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/brane-tower-z-habiro.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4774,10 +4774,10 @@
    "seconds": 4.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.BringResidueResolvent": {
+  "QOUBlocks:MassHabiroPlancherel.BringResidueResolvent": {
    "library": "QOUBlocks",
    "module": "MassTheory.BringResidueResolvent",
-   "source": "folio/quantum-observable-universe/mass-theory/bring-residue-resolvent.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/bring-residue-resolvent.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4788,7 +4788,7 @@
   "QOUBlocks:MassTheory.CalibrationCohomologyAlignment": {
    "library": "QOUBlocks",
    "module": "MassTheory.CalibrationCohomologyAlignment",
-   "source": "folio/quantum-observable-universe/mass-theory/calibration-cohomology-alignment.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/calibration-cohomology-alignment.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4796,10 +4796,10 @@
    "seconds": 1.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.CategoricalHiggsMechanism": {
+  "QOUBlocks:MassArchimedeanRealisation.CategoricalHiggsMechanism": {
    "library": "QOUBlocks",
    "module": "MassTheory.CategoricalHiggsMechanism",
-   "source": "folio/quantum-observable-universe/mass-theory/categorical-higgs-mechanism.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-higgs-mechanism.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4807,10 +4807,10 @@
    "seconds": 2.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.CategoricalLinkingOperation": {
+  "QOUBlocks:MassArchimedeanRealisation.CategoricalLinkingOperation": {
    "library": "QOUBlocks",
    "module": "MassTheory.CategoricalLinkingOperation",
-   "source": "folio/quantum-observable-universe/mass-theory/categorical-linking-operation.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-linking-operation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4829,10 +4829,10 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ChiLambdaW0SignWeighting": {
+  "QOUBlocks:MassArchimedeanRealisation.ChiLambdaW0SignWeighting": {
    "library": "QOUBlocks",
    "module": "MassTheory.ChiLambdaW0SignWeighting",
-   "source": "folio/quantum-observable-universe/mass-theory/chi-lambda-w0-sign-weighting.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/chi-lambda-w0-sign-weighting.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4851,10 +4851,10 @@
    "seconds": 3.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ChiralityResidueMassTerm": {
+  "QOUBlocks:MassHabiroPlancherel.ChiralityResidueMassTerm": {
    "library": "QOUBlocks",
    "module": "MassTheory.ChiralityResidueMassTerm",
-   "source": "folio/quantum-observable-universe/mass-theory/chirality-residue-mass-term.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/chirality-residue-mass-term.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4862,10 +4862,10 @@
    "seconds": 1.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.CkExtractionFromAlgebraicRules": {
+  "QOUBlocks:MassHabiroPlancherel.CkExtractionFromAlgebraicRules": {
    "library": "QOUBlocks",
    "module": "MassTheory.CkExtractionFromAlgebraicRules",
-   "source": "folio/quantum-observable-universe/mass-theory/ck-extraction-from-algebraic-rules.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/ck-extraction-from-algebraic-rules.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4884,10 +4884,10 @@
    "seconds": 2.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ComplexMassConstituentFunctional": {
+  "QOUBlocks:MassArchimedeanRealisation.ComplexMassConstituentFunctional": {
    "library": "QOUBlocks",
    "module": "MassTheory.ComplexMassConstituentFunctional",
-   "source": "folio/quantum-observable-universe/mass-theory/complex-mass-constituent-functional.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/complex-mass-constituent-functional.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4898,7 +4898,7 @@
   "QOUBlocks:MassTheory.ConfinementCategorical": {
    "library": "QOUBlocks",
    "module": "MassTheory.ConfinementCategorical",
-   "source": "folio/quantum-observable-universe/mass-theory/confinement-categorical.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-categorical.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4906,10 +4906,10 @@
    "seconds": 1.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ConfinementNfPartialProof": {
+  "QOUBlocks:MassHabiroPlancherel.ConfinementNfPartialProof": {
    "library": "QOUBlocks",
    "module": "MassTheory.ConfinementNfPartialProof",
-   "source": "folio/quantum-observable-universe/mass-theory/confinement-nf-partial-proof.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-nf-partial-proof.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4917,10 +4917,10 @@
    "seconds": 1.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ConfinementSdp": {
+  "QOUBlocks:MassHabiroPlancherel.ConfinementSdp": {
    "library": "QOUBlocks",
    "module": "MassTheory.ConfinementSdp",
-   "source": "folio/quantum-observable-universe/mass-theory/confinement-sdp.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-sdp.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4928,10 +4928,10 @@
    "seconds": 2.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ConjAtomBraidExteriorAlgebra": {
+  "QOUBlocks:MassArchimedeanRealisation.ConjAtomBraidExteriorAlgebra": {
    "library": "QOUBlocks",
    "module": "MassTheory.ConjAtomBraidExteriorAlgebra",
-   "source": "folio/quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-atom-braid-exterior-algebra.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4939,10 +4939,10 @@
    "seconds": 2.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ConjCanonicalKnotIdSdp": {
+  "QOUBlocks:MassArchimedeanRealisation.ConjCanonicalKnotIdSdp": {
    "library": "QOUBlocks",
    "module": "MassTheory.ConjCanonicalKnotIdSdp",
-   "source": "folio/quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-canonical-knot-id-sdp.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4950,10 +4950,10 @@
    "seconds": 4.6,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ConjImQPhysicalRole": {
+  "QOUBlocks:MassArchimedeanRealisation.ConjImQPhysicalRole": {
    "library": "QOUBlocks",
    "module": "MassTheory.ConjImQPhysicalRole",
-   "source": "folio/quantum-observable-universe/mass-theory/conj-im-q-physical-role.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-im-q-physical-role.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4961,10 +4961,10 @@
    "seconds": 2.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ConjLeptonTowerHNPlus1Branching": {
+  "QOUBlocks:MassArchimedeanRealisation.ConjLeptonTowerHNPlus1Branching": {
    "library": "QOUBlocks",
    "module": "MassTheory.ConjLeptonTowerHNPlus1Branching",
-   "source": "folio/quantum-observable-universe/mass-theory/conj-lepton-tower-h-n-plus-1-branching.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-lepton-tower-h-n-plus-1-branching.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4972,10 +4972,10 @@
    "seconds": 2.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ConjPsdTraceOrthogonality": {
+  "QOUBlocks:MassArchimedeanRealisation.ConjPsdTraceOrthogonality": {
    "library": "QOUBlocks",
    "module": "MassTheory.ConjPsdTraceOrthogonality",
-   "source": "folio/quantum-observable-universe/mass-theory/conj-psd-trace-orthogonality.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-psd-trace-orthogonality.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5005,10 +5005,10 @@
    "seconds": 1.6,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.CrossingGradedMassExpansion": {
+  "QOUBlocks:MassArchimedeanRealisation.CrossingGradedMassExpansion": {
    "library": "QOUBlocks",
    "module": "MassTheory.CrossingGradedMassExpansion",
-   "source": "folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/crossing-graded-mass-expansion.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5016,10 +5016,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.CrystalBasisResolvesMassTowerOpenProblems": {
+  "QOUBlocks:MassArchimedeanRealisation.CrystalBasisResolvesMassTowerOpenProblems": {
    "library": "QOUBlocks",
    "module": "MassTheory.CrystalBasisResolvesMassTowerOpenProblems",
-   "source": "folio/quantum-observable-universe/mass-theory/crystal-basis-resolves-mass-tower-open-problems.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/crystal-basis-resolves-mass-tower-open-problems.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5027,10 +5027,10 @@
    "seconds": 0.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.CrystalIsospinDegeneracy": {
+  "QOUBlocks:MassArchimedeanRealisation.CrystalIsospinDegeneracy": {
    "library": "QOUBlocks",
    "module": "MassTheory.CrystalIsospinDegeneracy",
-   "source": "folio/quantum-observable-universe/mass-theory/crystal-isospin-degeneracy.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/crystal-isospin-degeneracy.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5038,10 +5038,10 @@
    "seconds": 2.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.CrystalRMatrixSubLemma": {
+  "QOUBlocks:MassHabiroPlancherel.CrystalRMatrixSubLemma": {
    "library": "QOUBlocks",
    "module": "MassTheory.CrystalRMatrixSubLemma",
-   "source": "folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/crystal-r-matrix-sub-lemma.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5071,10 +5071,10 @@
    "seconds": 2.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.CyclotomicStrandDoubling": {
+  "QOUBlocks:MassArchimedeanRealisation.CyclotomicStrandDoubling": {
    "library": "QOUBlocks",
    "module": "MassTheory.CyclotomicStrandDoubling",
-   "source": "folio/quantum-observable-universe/mass-theory/cyclotomic-strand-doubling.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-strand-doubling.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5082,10 +5082,10 @@
    "seconds": 4.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.DegreeOneBraidTrivialVolume": {
+  "QOUBlocks:MassArchimedeanRealisation.DegreeOneBraidTrivialVolume": {
    "library": "QOUBlocks",
    "module": "MassTheory.DegreeOneBraidTrivialVolume",
-   "source": "folio/quantum-observable-universe/mass-theory/degree-one-braid-trivial-volume.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/degree-one-braid-trivial-volume.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5093,10 +5093,10 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.DegreeTwoBaryonWeight": {
+  "QOUBlocks:MassArchimedeanRealisation.DegreeTwoBaryonWeight": {
    "library": "QOUBlocks",
    "module": "MassTheory.DegreeTwoBaryonWeight",
-   "source": "folio/quantum-observable-universe/mass-theory/degree-two-baryon-weight.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/degree-two-baryon-weight.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5104,10 +5104,10 @@
    "seconds": 4.0,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.DeltaQDecoration": {
+  "QOUBlocks:MassHabiroPlancherel.DeltaQDecoration": {
    "library": "QOUBlocks",
    "module": "MassTheory.DeltaQDecoration",
-   "source": "folio/quantum-observable-universe/mass-theory/delta-q-decoration.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/delta-q-decoration.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5115,10 +5115,10 @@
    "seconds": 2.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.DemazureFiberMarkovTrace": {
+  "QOUBlocks:MassArchimedeanRealisation.DemazureFiberMarkovTrace": {
    "library": "QOUBlocks",
    "module": "MassTheory.DemazureFiberMarkovTrace",
-   "source": "folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/demazure-fiber-markov-trace.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5126,10 +5126,10 @@
    "seconds": 2.0,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.DerivedMassFormulaLightIsotopes": {
+  "QOUBlocks:MassArchimedeanRealisation.DerivedMassFormulaLightIsotopes": {
    "library": "QOUBlocks",
    "module": "MassTheory.DerivedMassFormulaLightIsotopes",
-   "source": "folio/quantum-observable-universe/mass-theory/derived-mass-formula-light-isotopes.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/derived-mass-formula-light-isotopes.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5148,10 +5148,10 @@
    "seconds": 5.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.DilogarithmArchimedeanLimit": {
+  "QOUBlocks:MassArchimedeanRealisation.DilogarithmArchimedeanLimit": {
    "library": "QOUBlocks",
    "module": "MassTheory.DilogarithmArchimedeanLimit",
-   "source": "folio/quantum-observable-universe/mass-theory/dilogarithm-archimedean-limit.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/dilogarithm-archimedean-limit.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5159,10 +5159,10 @@
    "seconds": 3.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.DimMasterPentagon": {
+  "QOUBlocks:MassArchimedeanRealisation.DimMasterPentagon": {
    "library": "QOUBlocks",
    "module": "MassTheory.DimMasterPentagon",
-   "source": "folio/quantum-observable-universe/mass-theory/dim-master-pentagon.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/dim-master-pentagon.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5170,10 +5170,10 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.EigenvalueProductExpansion": {
+  "QOUBlocks:MassHabiroPlancherel.EigenvalueProductExpansion": {
    "library": "QOUBlocks",
    "module": "MassTheory.EigenvalueProductExpansion",
-   "source": "folio/quantum-observable-universe/mass-theory/eigenvalue-product-expansion.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/eigenvalue-product-expansion.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5181,10 +5181,10 @@
    "seconds": 2.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ElectronPeriodBase": {
+  "QOUBlocks:MassHabiroPlancherel.ElectronPeriodBase": {
    "library": "QOUBlocks",
    "module": "MassTheory.ElectronPeriodBase",
-   "source": "folio/quantum-observable-universe/mass-theory/electron-period-base.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/electron-period-base.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5192,10 +5192,10 @@
    "seconds": 1.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ExplicitAlphaKH3": {
+  "QOUBlocks:MassArchimedeanRealisation.ExplicitAlphaKH3": {
    "library": "QOUBlocks",
    "module": "MassTheory.ExplicitAlphaKH3",
-   "source": "folio/quantum-observable-universe/mass-theory/explicit-alpha-k-h3.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/explicit-alpha-k-h3.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5214,10 +5214,10 @@
    "seconds": 2.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ExteriorSquareBorromean": {
+  "QOUBlocks:MassHabiroPlancherel.ExteriorSquareBorromean": {
    "library": "QOUBlocks",
    "module": "MassTheory.ExteriorSquareBorromean",
-   "source": "folio/quantum-observable-universe/mass-theory/exterior-square-borromean.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/exterior-square-borromean.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5247,10 +5247,10 @@
    "seconds": 3.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.FlavorDressingFunctor": {
+  "QOUBlocks:MassArchimedeanRealisation.FlavorDressingFunctor": {
    "library": "QOUBlocks",
    "module": "MassTheory.FlavorDressingFunctor",
-   "source": "folio/quantum-observable-universe/mass-theory/flavor-dressing-functor.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-dressing-functor.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5261,7 +5261,7 @@
   "QOUBlocks:MassTheory.FlavorMassSplittingBound": {
    "library": "QOUBlocks",
    "module": "MassTheory.FlavorMassSplittingBound",
-   "source": "folio/quantum-observable-universe/mass-theory/flavor-mass-splitting-bound.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-mass-splitting-bound.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5269,10 +5269,10 @@
    "seconds": 9.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.FlavorSplitHabiroDerivation": {
+  "QOUBlocks:MassArchimedeanRealisation.FlavorSplitHabiroDerivation": {
    "library": "QOUBlocks",
    "module": "MassTheory.FlavorSplitHabiroDerivation",
-   "source": "folio/quantum-observable-universe/mass-theory/flavor-split-habiro-derivation.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-split-habiro-derivation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5280,10 +5280,10 @@
    "seconds": 3.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ForceCarrierIntertwiningCorrespondence": {
+  "QOUBlocks:MassHabiroPlancherel.ForceCarrierIntertwiningCorrespondence": {
    "library": "QOUBlocks",
    "module": "MassTheory.ForceCarrierIntertwiningCorrespondence",
-   "source": "folio/quantum-observable-universe/mass-theory/force-carrier-intertwining-correspondence.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/force-carrier-intertwining-correspondence.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5302,10 +5302,10 @@
    "seconds": 3.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.FrobeniusCodimUniversal": {
+  "QOUBlocks:MassHabiroPlancherel.FrobeniusCodimUniversal": {
    "library": "QOUBlocks",
    "module": "MassTheory.FrobeniusCodimUniversal",
-   "source": "folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/frobenius-codim-universal.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5346,10 +5346,10 @@
    "seconds": 3.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.FullPoleStructureMassTrace": {
+  "QOUBlocks:MassHabiroPlancherel.FullPoleStructureMassTrace": {
    "library": "QOUBlocks",
    "module": "MassTheory.FullPoleStructureMassTrace",
-   "source": "folio/quantum-observable-universe/mass-theory/full-pole-structure-mass-trace.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/full-pole-structure-mass-trace.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5357,10 +5357,10 @@
    "seconds": 2.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.GbDepthPeriodCorrespondence": {
+  "QOUBlocks:MassArchimedeanRealisation.GbDepthPeriodCorrespondence": {
    "library": "QOUBlocks",
    "module": "MassTheory.GbDepthPeriodCorrespondence",
-   "source": "folio/quantum-observable-universe/mass-theory/gb-depth-period-correspondence.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/gb-depth-period-correspondence.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5368,10 +5368,10 @@
    "seconds": 2.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.GbResidueSpectralSum": {
+  "QOUBlocks:MassArchimedeanRealisation.GbResidueSpectralSum": {
    "library": "QOUBlocks",
    "module": "MassTheory.GbResidueSpectralSum",
-   "source": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/gb-residue-spectral-sum.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5379,10 +5379,10 @@
    "seconds": 2.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.Gen3MesonPhiHeckeSeifert": {
+  "QOUBlocks:MassArchimedeanRealisation.Gen3MesonPhiHeckeSeifert": {
    "library": "QOUBlocks",
    "module": "MassTheory.Gen3MesonPhiHeckeSeifert",
-   "source": "folio/quantum-observable-universe/mass-theory/gen3-meson-phi-hecke-seifert.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/gen3-meson-phi-hecke-seifert.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5390,10 +5390,10 @@
    "seconds": 1.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.GradedHeckeEnergyTruncationBound": {
+  "QOUBlocks:MassArchimedeanRealisation.GradedHeckeEnergyTruncationBound": {
    "library": "QOUBlocks",
    "module": "MassTheory.GradedHeckeEnergyTruncationBound",
-   "source": "folio/quantum-observable-universe/mass-theory/graded-hecke-energy-truncation-bound.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/graded-hecke-energy-truncation-bound.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5423,10 +5423,10 @@
    "seconds": 2.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.HabiroExpansionAtomic": {
+  "QOUBlocks:MassHabiroPlancherel.HabiroExpansionAtomic": {
    "library": "QOUBlocks",
    "module": "MassTheory.HabiroExpansionAtomic",
-   "source": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/habiro-expansion-atomic.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5434,10 +5434,10 @@
    "seconds": 4.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.HabiroPochhammerBridge": {
+  "QOUBlocks:MassArchimedeanRealisation.HabiroPochhammerBridge": {
    "library": "QOUBlocks",
    "module": "MassTheory.HabiroPochhammerBridge",
-   "source": "folio/quantum-observable-universe/mass-theory/habiro-pochhammer-bridge.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/habiro-pochhammer-bridge.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5445,10 +5445,10 @@
    "seconds": 3.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.HabiroPrecisionLadderEquivalence": {
+  "QOUBlocks:MassArchimedeanRealisation.HabiroPrecisionLadderEquivalence": {
    "library": "QOUBlocks",
    "module": "MassTheory.HabiroPrecisionLadderEquivalence",
-   "source": "folio/quantum-observable-universe/mass-theory/habiro-precision-ladder-equivalence.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/habiro-precision-ladder-equivalence.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5456,10 +5456,10 @@
    "seconds": 2.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.HabiroResidueSumEquivalence": {
+  "QOUBlocks:MassArchimedeanRealisation.HabiroResidueSumEquivalence": {
    "library": "QOUBlocks",
    "module": "MassTheory.HabiroResidueSumEquivalence",
-   "source": "folio/quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/habiro-residue-sum-equivalence.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5478,10 +5478,10 @@
    "seconds": 1.6,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.He4ChannelActiveSet": {
+  "QOUBlocks:MassHabiroPlancherel.He4ChannelActiveSet": {
    "library": "QOUBlocks",
    "module": "MassTheory.He4ChannelActiveSet",
-   "source": "folio/quantum-observable-universe/mass-theory/he4-channel-active-set.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/he4-channel-active-set.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5489,10 +5489,10 @@
    "seconds": 2.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.He4TwoRowDominance": {
+  "QOUBlocks:MassHabiroPlancherel.He4TwoRowDominance": {
    "library": "QOUBlocks",
    "module": "MassTheory.He4TwoRowDominance",
-   "source": "folio/quantum-observable-universe/mass-theory/he4-two-row-dominance.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/he4-two-row-dominance.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5500,10 +5500,10 @@
    "seconds": 2.0,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.Hecke1dIrrepClosedFormCharacter": {
+  "QOUBlocks:MassHabiroPlancherel.Hecke1dIrrepClosedFormCharacter": {
    "library": "QOUBlocks",
    "module": "MassTheory.Hecke1dIrrepClosedFormCharacter",
-   "source": "folio/quantum-observable-universe/mass-theory/hecke-1d-irrep-closed-form-character.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/hecke-1d-irrep-closed-form-character.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5511,10 +5511,10 @@
    "seconds": 5.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.HeckeConvergenceBound": {
+  "QOUBlocks:MassHabiroPlancherel.HeckeConvergenceBound": {
    "library": "QOUBlocks",
    "module": "MassTheory.HeckeConvergenceBound",
-   "source": "folio/quantum-observable-universe/mass-theory/hecke-convergence-bound.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/hecke-convergence-bound.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5621,10 +5621,10 @@
    "seconds": 4.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.IsospinFromCanonicalBowtie": {
+  "QOUBlocks:MassArchimedeanRealisation.IsospinFromCanonicalBowtie": {
    "library": "QOUBlocks",
    "module": "MassTheory.IsospinFromCanonicalBowtie",
-   "source": "folio/quantum-observable-universe/mass-theory/isospin-from-canonical-bowtie.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/isospin-from-canonical-bowtie.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5643,10 +5643,10 @@
    "seconds": 1.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.JetTowerConvergence": {
+  "QOUBlocks:MassArchimedeanRealisation.JetTowerConvergence": {
    "library": "QOUBlocks",
    "module": "MassTheory.JetTowerConvergence",
-   "source": "folio/quantum-observable-universe/mass-theory/jet-tower-convergence.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-convergence.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5654,10 +5654,10 @@
    "seconds": 2.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.JetTowerUniformDeltaMax": {
+  "QOUBlocks:MassArchimedeanRealisation.JetTowerUniformDeltaMax": {
    "library": "QOUBlocks",
    "module": "MassTheory.JetTowerUniformDeltaMax",
-   "source": "folio/quantum-observable-universe/mass-theory/jet-tower-uniform-delta-max.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-uniform-delta-max.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5665,10 +5665,10 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.JointTowerSdpConfinement": {
+  "QOUBlocks:MassArchimedeanRealisation.JointTowerSdpConfinement": {
    "library": "QOUBlocks",
    "module": "MassTheory.JointTowerSdpConfinement",
-   "source": "folio/quantum-observable-universe/mass-theory/joint-tower-sdp-confinement.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/joint-tower-sdp-confinement.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5676,10 +5676,10 @@
    "seconds": 2.6,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.JucysMurphyCentralElementsQou": {
+  "QOUBlocks:MassArchimedeanRealisation.JucysMurphyCentralElementsQou": {
    "library": "QOUBlocks",
    "module": "MassTheory.JucysMurphyCentralElementsQou",
-   "source": "folio/quantum-observable-universe/mass-theory/jucys-murphy-central-elements-qou.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5687,10 +5687,10 @@
    "seconds": 2.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.KashaevDensityEqualsSdpMultiplicity": {
+  "QOUBlocks:MassArchimedeanRealisation.KashaevDensityEqualsSdpMultiplicity": {
    "library": "QOUBlocks",
    "module": "MassTheory.KashaevDensityEqualsSdpMultiplicity",
-   "source": "folio/quantum-observable-universe/mass-theory/kashaev-density-equals-sdp-multiplicity.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/kashaev-density-equals-sdp-multiplicity.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5698,10 +5698,10 @@
    "seconds": 1.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.KashaevVolumeConjecture": {
+  "QOUBlocks:MassArchimedeanRealisation.KashaevVolumeConjecture": {
    "library": "QOUBlocks",
    "module": "MassTheory.KashaevVolumeConjecture",
-   "source": "folio/quantum-observable-universe/mass-theory/kashaev-volume-conjecture.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/kashaev-volume-conjecture.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5720,10 +5720,10 @@
    "seconds": 1.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.KnotFactorShellClosed": {
+  "QOUBlocks:MassArchimedeanRealisation.KnotFactorShellClosed": {
    "library": "QOUBlocks",
    "module": "MassTheory.KnotFactorShellClosed",
-   "source": "folio/quantum-observable-universe/mass-theory/knot-factor-shell-closed.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/knot-factor-shell-closed.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5731,10 +5731,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.KnotIndexedConvolutionGrid": {
+  "QOUBlocks:MassArchimedeanRealisation.KnotIndexedConvolutionGrid": {
    "library": "QOUBlocks",
    "module": "MassTheory.KnotIndexedConvolutionGrid",
-   "source": "folio/quantum-observable-universe/mass-theory/knot-indexed-convolution-grid.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/knot-indexed-convolution-grid.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5742,10 +5742,10 @@
    "seconds": 1.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.KnotMassFormulaUnified": {
+  "QOUBlocks:MassArchimedeanRealisation.KnotMassFormulaUnified": {
    "library": "QOUBlocks",
    "module": "MassTheory.KnotMassFormulaUnified",
-   "source": "folio/quantum-observable-universe/mass-theory/knot-mass-formula-unified.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/knot-mass-formula-unified.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5753,10 +5753,10 @@
    "seconds": 4.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.KnotOperatorLpSelection": {
+  "QOUBlocks:MassHabiroPlancherel.KnotOperatorLpSelection": {
    "library": "QOUBlocks",
    "module": "MassTheory.KnotOperatorLpSelection",
-   "source": "folio/quantum-observable-universe/mass-theory/knot-operator-lp-selection.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/knot-operator-lp-selection.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5764,10 +5764,10 @@
    "seconds": 2.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.LambdaScaleSubstrateForm": {
+  "QOUBlocks:MassArchimedeanRealisation.LambdaScaleSubstrateForm": {
    "library": "QOUBlocks",
    "module": "MassTheory.LambdaScaleSubstrateForm",
-   "source": "folio/quantum-observable-universe/mass-theory/lambda-scale-substrate-form.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/lambda-scale-substrate-form.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5775,10 +5775,10 @@
    "seconds": 4.0,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.LeptonBringSurfaceH33channel": {
+  "QOUBlocks:MassArchimedeanRealisation.LeptonBringSurfaceH33channel": {
    "library": "QOUBlocks",
    "module": "MassTheory.LeptonBringSurfaceH33channel",
-   "source": "folio/quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/lepton-bring-surface-h3-3channel.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5786,10 +5786,10 @@
    "seconds": 2.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.LeptonMassTowerCanonical": {
+  "QOUBlocks:MassArchimedeanRealisation.LeptonMassTowerCanonical": {
    "library": "QOUBlocks",
    "module": "MassTheory.LeptonMassTowerCanonical",
-   "source": "folio/quantum-observable-universe/mass-theory/lepton-mass-tower-canonical.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/lepton-mass-tower-canonical.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5797,10 +5797,10 @@
    "seconds": 3.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.LiftedCrossingLocality": {
+  "QOUBlocks:MassArchimedeanRealisation.LiftedCrossingLocality": {
    "library": "QOUBlocks",
    "module": "MassTheory.LiftedCrossingLocality",
-   "source": "folio/quantum-observable-universe/mass-theory/lifted-crossing-locality.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/lifted-crossing-locality.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5808,10 +5808,10 @@
    "seconds": 1.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.LrCoefficientHecke": {
+  "QOUBlocks:MassHabiroPlancherel.LrCoefficientHecke": {
    "library": "QOUBlocks",
    "module": "MassTheory.LrCoefficientHecke",
-   "source": "folio/quantum-observable-universe/mass-theory/lr-coefficient-hecke.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/lr-coefficient-hecke.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5819,10 +5819,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.LrTensorCharacterBridge": {
+  "QOUBlocks:MassArchimedeanRealisation.LrTensorCharacterBridge": {
    "library": "QOUBlocks",
    "module": "MassTheory.LrTensorCharacterBridge",
-   "source": "folio/quantum-observable-universe/mass-theory/lr-tensor-character-bridge.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/lr-tensor-character-bridge.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5841,10 +5841,10 @@
    "seconds": 2.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MacdonaldHookTelescope": {
+  "QOUBlocks:MassArchimedeanRealisation.MacdonaldHookTelescope": {
    "library": "QOUBlocks",
    "module": "MassTheory.MacdonaldHookTelescope",
-   "source": "folio/quantum-observable-universe/mass-theory/macdonald-hook-telescope.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/macdonald-hook-telescope.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5852,7 +5852,7 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MagicABindingFormula": {
+  "QOUBlocks:MassHabiroPlancherel.MagicABindingFormula": {
    "library": "QOUBlocks",
    "module": "MassTheory.MagicABindingFormula",
    "source": "folio/quantum-observable-universe/mass-theory/magic-A-binding-formula.lean",
@@ -5896,10 +5896,10 @@
    "seconds": 3.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MarkovTraceRatioExact": {
+  "QOUBlocks:MassArchimedeanRealisation.MarkovTraceRatioExact": {
    "library": "QOUBlocks",
    "module": "MassTheory.MarkovTraceRatioExact",
-   "source": "folio/quantum-observable-universe/mass-theory/markov-trace-ratio-exact.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5929,10 +5929,10 @@
    "seconds": 4.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MassEndomorphismTower": {
+  "QOUBlocks:MassArchimedeanRealisation.MassEndomorphismTower": {
    "library": "QOUBlocks",
    "module": "MassTheory.MassEndomorphismTower",
-   "source": "folio/quantum-observable-universe/mass-theory/mass-endomorphism-tower.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/mass-endomorphism-tower.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5940,10 +5940,10 @@
    "seconds": 3.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MassFormulaRegimeSwitching": {
+  "QOUBlocks:MassArchimedeanRealisation.MassFormulaRegimeSwitching": {
    "library": "QOUBlocks",
    "module": "MassTheory.MassFormulaRegimeSwitching",
-   "source": "folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/mass-formula-regime-switching.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5951,10 +5951,10 @@
    "seconds": 2.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MassFromGenerators": {
+  "QOUBlocks:MassArchimedeanRealisation.MassFromGenerators": {
    "library": "QOUBlocks",
    "module": "MassTheory.MassFromGenerators",
-   "source": "folio/quantum-observable-universe/mass-theory/mass-from-generators.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -5973,10 +5973,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MassTowerCoefficientStratification": {
+  "QOUBlocks:MassArchimedeanRealisation.MassTowerCoefficientStratification": {
    "library": "QOUBlocks",
    "module": "MassTheory.MassTowerCoefficientStratification",
-   "source": "folio/quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/mass-tower-coefficient-stratification.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6006,10 +6006,10 @@
    "seconds": 1.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MesonColorTubeUniqueness": {
+  "QOUBlocks:MassHabiroPlancherel.MesonColorTubeUniqueness": {
    "library": "QOUBlocks",
    "module": "MassTheory.MesonColorTubeUniqueness",
-   "source": "folio/quantum-observable-universe/mass-theory/meson-color-tube-uniqueness.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/meson-color-tube-uniqueness.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6017,10 +6017,10 @@
    "seconds": 1.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MesonKaonPionHeckeSeifert": {
+  "QOUBlocks:MassArchimedeanRealisation.MesonKaonPionHeckeSeifert": {
    "library": "QOUBlocks",
    "module": "MassTheory.MesonKaonPionHeckeSeifert",
-   "source": "folio/quantum-observable-universe/mass-theory/meson-kaon-pion-hecke-seifert.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/meson-kaon-pion-hecke-seifert.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6028,10 +6028,10 @@
    "seconds": 1.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.MolecularBondBindingFromTrefoilInsertion": {
+  "QOUBlocks:MassArchimedeanRealisation.MolecularBondBindingFromTrefoilInsertion": {
    "library": "QOUBlocks",
    "module": "MassTheory.MolecularBondBindingFromTrefoilInsertion",
-   "source": "folio/quantum-observable-universe/mass-theory/molecular-bond-binding-from-trefoil-insertion.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/molecular-bond-binding-from-trefoil-insertion.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6072,10 +6072,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PartitionSumProtonResidual": {
+  "QOUBlocks:MassArchimedeanRealisation.PartitionSumProtonResidual": {
    "library": "QOUBlocks",
    "module": "MassTheory.PartitionSumProtonResidual",
-   "source": "folio/quantum-observable-universe/mass-theory/partition-sum-proton-residual.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/partition-sum-proton-residual.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6083,10 +6083,10 @@
    "seconds": 6.6,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PauliFactorWedderburn": {
+  "QOUBlocks:MassArchimedeanRealisation.PauliFactorWedderburn": {
    "library": "QOUBlocks",
    "module": "MassTheory.PauliFactorWedderburn",
-   "source": "folio/quantum-observable-universe/mass-theory/pauli-factor-wedderburn.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/pauli-factor-wedderburn.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6094,10 +6094,10 @@
    "seconds": 1.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PerBraidMassTower": {
+  "QOUBlocks:MassArchimedeanRealisation.PerBraidMassTower": {
    "library": "QOUBlocks",
    "module": "MassTheory.PerBraidMassTower",
-   "source": "folio/quantum-observable-universe/mass-theory/per-braid-mass-tower.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/per-braid-mass-tower.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6127,10 +6127,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PhiQTowerJsjBridge": {
+  "QOUBlocks:MassArchimedeanRealisation.PhiQTowerJsjBridge": {
    "library": "QOUBlocks",
    "module": "MassTheory.PhiQTowerJsjBridge",
-   "source": "folio/quantum-observable-universe/mass-theory/phi-q-tower-jsj-bridge.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/phi-q-tower-jsj-bridge.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6138,10 +6138,10 @@
    "seconds": 1.6,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PhiQWkbGreensFunction": {
+  "QOUBlocks:MassArchimedeanRealisation.PhiQWkbGreensFunction": {
    "library": "QOUBlocks",
    "module": "MassTheory.PhiQWkbGreensFunction",
-   "source": "folio/quantum-observable-universe/mass-theory/phi-q-wkb-greens-function.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/phi-q-wkb-greens-function.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6149,10 +6149,10 @@
    "seconds": 3.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PieriPhotonShift": {
+  "QOUBlocks:MassArchimedeanRealisation.PieriPhotonShift": {
    "library": "QOUBlocks",
    "module": "MassTheory.PieriPhotonShift",
-   "source": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/pieri-photon-shift.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6160,10 +6160,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PlancherelTerm7Formulation": {
+  "QOUBlocks:MassHabiroPlancherel.PlancherelTerm7Formulation": {
    "library": "QOUBlocks",
    "module": "MassTheory.PlancherelTerm7Formulation",
-   "source": "folio/quantum-observable-universe/mass-theory/plancherel-term-7-formulation.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-term-7-formulation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6171,10 +6171,10 @@
    "seconds": 2.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PnAveragingUniqueness": {
+  "QOUBlocks:MassHabiroPlancherel.PnAveragingUniqueness": {
    "library": "QOUBlocks",
    "module": "MassTheory.PnAveragingUniqueness",
-   "source": "folio/quantum-observable-universe/mass-theory/pn-averaging-uniqueness.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/pn-averaging-uniqueness.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6182,10 +6182,10 @@
    "seconds": 2.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PoincareLefschetzBorromean": {
+  "QOUBlocks:MassArchimedeanRealisation.PoincareLefschetzBorromean": {
    "library": "QOUBlocks",
    "module": "MassTheory.PoincareLefschetzBorromean",
-   "source": "folio/quantum-observable-universe/mass-theory/poincare-lefschetz-borromean.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/poincare-lefschetz-borromean.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6193,10 +6193,10 @@
    "seconds": 5.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ProlongedPeriodsFixedDepth": {
+  "QOUBlocks:MassHabiroPlancherel.ProlongedPeriodsFixedDepth": {
    "library": "QOUBlocks",
    "module": "MassTheory.ProlongedPeriodsFixedDepth",
-   "source": "folio/quantum-observable-universe/mass-theory/prolonged-periods-fixed-depth.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/prolonged-periods-fixed-depth.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6204,10 +6204,10 @@
    "seconds": 3.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.PropRigidMonoidalStructuralGapInvariance": {
+  "QOUBlocks:MassHabiroPlancherel.PropRigidMonoidalStructuralGapInvariance": {
    "library": "QOUBlocks",
    "module": "MassTheory.PropRigidMonoidalStructuralGapInvariance",
-   "source": "folio/quantum-observable-universe/mass-theory/prop-rigid-monoidal-structural-gap-invariance.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/prop-rigid-monoidal-structural-gap-invariance.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6215,10 +6215,10 @@
    "seconds": 4.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QBetaBarEvenKernelInvariant": {
+  "QOUBlocks:MassHabiroPlancherel.QBetaBarEvenKernelInvariant": {
    "library": "QOUBlocks",
    "module": "MassTheory.QBetaBarEvenKernelInvariant",
-   "source": "folio/quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-invariant.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-bar-even-kernel-invariant.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6237,10 +6237,10 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QBetaC2EqNegOneStructural": {
+  "QOUBlocks:MassHabiroPlancherel.QBetaC2EqNegOneStructural": {
    "library": "QOUBlocks",
    "module": "MassTheory.QBetaC2EqNegOneStructural",
-   "source": "folio/quantum-observable-universe/mass-theory/q-beta-c-2-eq-neg-one-structural.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-2-eq-neg-one-structural.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6259,10 +6259,10 @@
    "seconds": 19.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QBetaC3HopfThreeFoldMarkov": {
+  "QOUBlocks:MassHabiroPlancherel.QBetaC3HopfThreeFoldMarkov": {
    "library": "QOUBlocks",
    "module": "MassTheory.QBetaC3HopfThreeFoldMarkov",
-   "source": "folio/quantum-observable-universe/mass-theory/q-beta-c3-hopf-three-fold-markov.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c3-hopf-three-fold-markov.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6270,10 +6270,10 @@
    "seconds": 4.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QBetaCKLeadingBiasCorrectionIdentity": {
+  "QOUBlocks:MassHabiroPlancherel.QBetaCKLeadingBiasCorrectionIdentity": {
    "library": "QOUBlocks",
    "module": "MassTheory.QBetaCKLeadingBiasCorrectionIdentity",
-   "source": "folio/quantum-observable-universe/mass-theory/q-beta-c-k-leading-bias-correction-identity.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-k-leading-bias-correction-identity.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6281,10 +6281,10 @@
    "seconds": 1.6,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QBetaCKRecursionFromHabiroQDifference": {
+  "QOUBlocks:MassHabiroPlancherel.QBetaCKRecursionFromHabiroQDifference": {
    "library": "QOUBlocks",
    "module": "MassTheory.QBetaCKRecursionFromHabiroQDifference",
-   "source": "folio/quantum-observable-universe/mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6292,10 +6292,10 @@
    "seconds": 7.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QBetaDirectionSanityGate": {
+  "QOUBlocks:MassHabiroPlancherel.QBetaDirectionSanityGate": {
    "library": "QOUBlocks",
    "module": "MassTheory.QBetaDirectionSanityGate",
-   "source": "folio/quantum-observable-universe/mass-theory/q-beta-direction-sanity-gate.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-direction-sanity-gate.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6303,10 +6303,10 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QBetaOverE0ClassicalVanishing": {
+  "QOUBlocks:MassHabiroPlancherel.QBetaOverE0ClassicalVanishing": {
    "library": "QOUBlocks",
    "module": "MassTheory.QBetaOverE0ClassicalVanishing",
-   "source": "folio/quantum-observable-universe/mass-theory/q-beta-over-e0-classical-vanishing.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-over-e0-classical-vanishing.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6314,10 +6314,10 @@
    "seconds": 2.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QBetaQEqOneShadowGate": {
+  "QOUBlocks:MassHabiroPlancherel.QBetaQEqOneShadowGate": {
    "library": "QOUBlocks",
    "module": "MassTheory.QBetaQEqOneShadowGate",
-   "source": "folio/quantum-observable-universe/mass-theory/q-beta-q-eq-one-shadow-gate.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-q-eq-one-shadow-gate.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6325,10 +6325,10 @@
    "seconds": 2.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QBetaRadiusOfConvergenceGate": {
+  "QOUBlocks:MassHabiroPlancherel.QBetaRadiusOfConvergenceGate": {
    "library": "QOUBlocks",
    "module": "MassTheory.QBetaRadiusOfConvergenceGate",
-   "source": "folio/quantum-observable-universe/mass-theory/q-beta-radius-of-convergence-gate.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-radius-of-convergence-gate.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6336,10 +6336,10 @@
    "seconds": 2.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QDimensionLayer": {
+  "QOUBlocks:MassHabiroPlancherel.QDimensionLayer": {
    "library": "QOUBlocks",
    "module": "MassTheory.QDimensionLayer",
-   "source": "folio/quantum-observable-universe/mass-theory/q-dimension-layer.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-dimension-layer.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6358,10 +6358,10 @@
    "seconds": 3.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QIntegerMassFormula": {
+  "QOUBlocks:MassArchimedeanRealisation.QIntegerMassFormula": {
    "library": "QOUBlocks",
    "module": "MassTheory.QIntegerMassFormula",
-   "source": "folio/quantum-observable-universe/mass-theory/q-integer-mass-formula.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/q-integer-mass-formula.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6369,10 +6369,10 @@
    "seconds": 5.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QPochhammerPartialProduct": {
+  "QOUBlocks:MassHabiroPlancherel.QPochhammerPartialProduct": {
    "library": "QOUBlocks",
    "module": "MassTheory.QPochhammerPartialProduct",
-   "source": "folio/quantum-observable-universe/mass-theory/q-pochhammer-partial-product.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/q-pochhammer-partial-product.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6413,10 +6413,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QbetaC4FromC3C8ProductIdentity": {
+  "QOUBlocks:MassHabiroPlancherel.QbetaC4FromC3C8ProductIdentity": {
    "library": "QOUBlocks",
    "module": "MassTheory.QbetaC4FromC3C8ProductIdentity",
-   "source": "folio/quantum-observable-universe/mass-theory/qbeta-c4-from-c3-c8-product-identity.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-c4-from-c3-c8-product-identity.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6424,10 +6424,10 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QbetaC8C10SilverRationals": {
+  "QOUBlocks:MassHabiroPlancherel.QbetaC8C10SilverRationals": {
    "library": "QOUBlocks",
    "module": "MassTheory.QbetaC8C10SilverRationals",
-   "source": "folio/quantum-observable-universe/mass-theory/qbeta-c8-c10-silver-rationals.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-c8-c10-silver-rationals.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6435,10 +6435,10 @@
    "seconds": 2.0,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QbetaZRecursionToCkRecursionBridge": {
+  "QOUBlocks:MassHabiroPlancherel.QbetaZRecursionToCkRecursionBridge": {
    "library": "QOUBlocks",
    "module": "MassTheory.QbetaZRecursionToCkRecursionBridge",
-   "source": "folio/quantum-observable-universe/mass-theory/qbeta-z-recursion-to-ck-recursion-bridge.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-z-recursion-to-ck-recursion-bridge.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6446,10 +6446,10 @@
    "seconds": 3.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QdifferenceKernelProlongationSymbol": {
+  "QOUBlocks:MassHabiroPlancherel.QdifferenceKernelProlongationSymbol": {
    "library": "QOUBlocks",
    "module": "MassTheory.QdifferenceKernelProlongationSymbol",
-   "source": "folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/qdifference-kernel-prolongation-symbol.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6479,10 +6479,10 @@
    "seconds": 3.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.QzBicompletion": {
+  "QOUBlocks:MassHabiroPlancherel.QzBicompletion": {
    "library": "QOUBlocks",
    "module": "MassTheory.QzBicompletion",
-   "source": "folio/quantum-observable-universe/mass-theory/qz-bicompletion.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/qz-bicompletion.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6501,10 +6501,10 @@
    "seconds": 3.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ReebLinkingCwfNormalization": {
+  "QOUBlocks:MassArchimedeanRealisation.ReebLinkingCwfNormalization": {
    "library": "QOUBlocks",
    "module": "MassTheory.ReebLinkingCwfNormalization",
-   "source": "folio/quantum-observable-universe/mass-theory/reeb-linking-cwf-normalization.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/reeb-linking-cwf-normalization.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6523,10 +6523,10 @@
    "seconds": 5.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.RemImQVsPSkew": {
+  "QOUBlocks:MassArchimedeanRealisation.RemImQVsPSkew": {
    "library": "QOUBlocks",
    "module": "MassTheory.RemImQVsPSkew",
-   "source": "folio/quantum-observable-universe/mass-theory/rem-im-q-vs-p-skew.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/rem-im-q-vs-p-skew.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6534,10 +6534,10 @@
    "seconds": 2.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ResidueAtRoot": {
+  "QOUBlocks:MassArchimedeanRealisation.ResidueAtRoot": {
    "library": "QOUBlocks",
    "module": "MassTheory.ResidueAtRoot",
-   "source": "folio/quantum-observable-universe/mass-theory/residue-at-root.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/residue-at-root.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6545,10 +6545,10 @@
    "seconds": 2.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.RhoKH3aRefinement": {
+  "QOUBlocks:MassArchimedeanRealisation.RhoKH3aRefinement": {
    "library": "QOUBlocks",
    "module": "MassTheory.RhoKH3aRefinement",
-   "source": "folio/quantum-observable-universe/mass-theory/rho-k-h3a-refinement.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/rho-k-h3a-refinement.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6556,10 +6556,10 @@
    "seconds": 3.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.SchurWeylMassDecomposition": {
+  "QOUBlocks:MassArchimedeanRealisation.SchurWeylMassDecomposition": {
    "library": "QOUBlocks",
    "module": "MassTheory.SchurWeylMassDecomposition",
-   "source": "folio/quantum-observable-universe/mass-theory/schur-weyl-mass-decomposition.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/schur-weyl-mass-decomposition.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6567,10 +6567,10 @@
    "seconds": 2.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.SharedDenominatorCuspHolonomy": {
+  "QOUBlocks:MassArchimedeanRealisation.SharedDenominatorCuspHolonomy": {
    "library": "QOUBlocks",
    "module": "MassTheory.SharedDenominatorCuspHolonomy",
-   "source": "folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6578,10 +6578,10 @@
    "seconds": 2.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.SigmaShellFromBetaChainDerivation": {
+  "QOUBlocks:MassArchimedeanRealisation.SigmaShellFromBetaChainDerivation": {
    "library": "QOUBlocks",
    "module": "MassTheory.SigmaShellFromBetaChainDerivation",
-   "source": "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6600,10 +6600,10 @@
    "seconds": 3.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.Sl2PeriodConservedQuantity": {
+  "QOUBlocks:MassHabiroPlancherel.Sl2PeriodConservedQuantity": {
    "library": "QOUBlocks",
    "module": "MassTheory.Sl2PeriodConservedQuantity",
-   "source": "folio/quantum-observable-universe/mass-theory/sl2-period-conserved-quantity.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/sl2-period-conserved-quantity.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6611,10 +6611,10 @@
    "seconds": 1.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.Sl2ProlongationRecurrence": {
+  "QOUBlocks:MassHabiroPlancherel.Sl2ProlongationRecurrence": {
    "library": "QOUBlocks",
    "module": "MassTheory.Sl2ProlongationRecurrence",
-   "source": "folio/quantum-observable-universe/mass-theory/sl2-prolongation-recurrence.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/sl2-prolongation-recurrence.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6633,10 +6633,10 @@
    "seconds": 2.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.SpinInvolutionLpDualInvariance": {
+  "QOUBlocks:MassArchimedeanRealisation.SpinInvolutionLpDualInvariance": {
    "library": "QOUBlocks",
    "module": "MassTheory.SpinInvolutionLpDualInvariance",
-   "source": "folio/quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/spin-involution-lp-dual-invariance.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6677,10 +6677,10 @@
    "seconds": 2.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.TauAllOrdersBridge": {
+  "QOUBlocks:MassArchimedeanRealisation.TauAllOrdersBridge": {
    "library": "QOUBlocks",
    "module": "MassTheory.TauAllOrdersBridge",
-   "source": "folio/quantum-observable-universe/mass-theory/tau-all-orders-bridge.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/tau-all-orders-bridge.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6699,10 +6699,10 @@
    "seconds": 3.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ThreeHalvesStructuralFactor": {
+  "QOUBlocks:MassArchimedeanRealisation.ThreeHalvesStructuralFactor": {
    "library": "QOUBlocks",
    "module": "MassTheory.ThreeHalvesStructuralFactor",
-   "source": "folio/quantum-observable-universe/mass-theory/three-halves-structural-factor.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/three-halves-structural-factor.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6713,7 +6713,7 @@
   "QOUBlocks:MassTheory.ThurstonVolumeAdditivity": {
    "library": "QOUBlocks",
    "module": "MassTheory.ThurstonVolumeAdditivity",
-   "source": "folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/thurston-volume-additivity.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6732,10 +6732,10 @@
    "seconds": 2.0,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.TopologicalMassFormulaAlgebraic": {
+  "QOUBlocks:MassArchimedeanRealisation.TopologicalMassFormulaAlgebraic": {
    "library": "QOUBlocks",
    "module": "MassTheory.TopologicalMassFormulaAlgebraic",
-   "source": "folio/quantum-observable-universe/mass-theory/topological-mass-formula-algebraic.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-formula-algebraic.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6743,10 +6743,10 @@
    "seconds": 1.0,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.TorusKnotDeltaQWrithe": {
+  "QOUBlocks:MassHabiroPlancherel.TorusKnotDeltaQWrithe": {
    "library": "QOUBlocks",
    "module": "MassTheory.TorusKnotDeltaQWrithe",
-   "source": "folio/quantum-observable-universe/mass-theory/torus-knot-delta-q-writhe.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/torus-knot-delta-q-writhe.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6754,10 +6754,10 @@
    "seconds": 1.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.TowerBindingEnergy": {
+  "QOUBlocks:MassArchimedeanRealisation.TowerBindingEnergy": {
    "library": "QOUBlocks",
    "module": "MassTheory.TowerBindingEnergy",
-   "source": "folio/quantum-observable-universe/mass-theory/tower-binding-energy.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/tower-binding-energy.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6765,10 +6765,10 @@
    "seconds": 2.6,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.TowerPairEqualityFixedLevel": {
+  "QOUBlocks:MassArchimedeanRealisation.TowerPairEqualityFixedLevel": {
    "library": "QOUBlocks",
    "module": "MassTheory.TowerPairEqualityFixedLevel",
-   "source": "folio/quantum-observable-universe/mass-theory/tower-pair-equality-fixed-level.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/tower-pair-equality-fixed-level.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6798,10 +6798,10 @@
    "seconds": 3.1,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.TwoRowProjection": {
+  "QOUBlocks:MassHabiroPlancherel.TwoRowProjection": {
    "library": "QOUBlocks",
    "module": "MassTheory.TwoRowProjection",
-   "source": "folio/quantum-observable-universe/mass-theory/two-row-projection.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/two-row-projection.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6809,10 +6809,10 @@
    "seconds": 1.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.TwoRowStratum": {
+  "QOUBlocks:MassHabiroPlancherel.TwoRowStratum": {
    "library": "QOUBlocks",
    "module": "MassTheory.TwoRowStratum",
-   "source": "folio/quantum-observable-universe/mass-theory/two-row-stratum.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/two-row-stratum.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6820,10 +6820,10 @@
    "seconds": 1.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.TypedB3SubBraidExtraction": {
+  "QOUBlocks:MassHabiroPlancherel.TypedB3SubBraidExtraction": {
    "library": "QOUBlocks",
    "module": "MassTheory.TypedB3SubBraidExtraction",
-   "source": "folio/quantum-observable-universe/mass-theory/typed-b3-sub-braid-extraction.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/typed-b3-sub-braid-extraction.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6831,10 +6831,10 @@
    "seconds": 3.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.UnifiedCurvatureRankMassFormula": {
+  "QOUBlocks:MassHabiroPlancherel.UnifiedCurvatureRankMassFormula": {
    "library": "QOUBlocks",
    "module": "MassTheory.UnifiedCurvatureRankMassFormula",
-   "source": "folio/quantum-observable-universe/mass-theory/unified-curvature-rank-mass-formula.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/unified-curvature-rank-mass-formula.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6842,10 +6842,10 @@
    "seconds": 2.5,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.UnifiedIterativeCorrection": {
+  "QOUBlocks:MassArchimedeanRealisation.UnifiedIterativeCorrection": {
    "library": "QOUBlocks",
    "module": "MassTheory.UnifiedIterativeCorrection",
-   "source": "folio/quantum-observable-universe/mass-theory/unified-iterative-correction.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/unified-iterative-correction.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6886,10 +6886,10 @@
    "seconds": 3.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.VhatPairCommutationTrace": {
+  "QOUBlocks:MassArchimedeanRealisation.VhatPairCommutationTrace": {
    "library": "QOUBlocks",
    "module": "MassTheory.VhatPairCommutationTrace",
-   "source": "folio/quantum-observable-universe/mass-theory/vhat-pair-commutation-trace.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/vhat-pair-commutation-trace.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6897,10 +6897,10 @@
    "seconds": 1.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.VolThroughTau": {
+  "QOUBlocks:MassArchimedeanRealisation.VolThroughTau": {
    "library": "QOUBlocks",
    "module": "MassTheory.VolThroughTau",
-   "source": "folio/quantum-observable-universe/mass-theory/vol-through-tau.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/vol-through-tau.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6911,7 +6911,7 @@
   "QOUBlocks:MassTheory.WeakSpectralCompleteness": {
    "library": "QOUBlocks",
    "module": "MassTheory.WeakSpectralCompleteness",
-   "source": "folio/quantum-observable-universe/mass-theory/weak-spectral-completeness.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/weak-spectral-completeness.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6919,10 +6919,10 @@
    "seconds": 3.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.WeakSymmetricNormalization": {
+  "QOUBlocks:MassHabiroPlancherel.WeakSymmetricNormalization": {
    "library": "QOUBlocks",
    "module": "MassTheory.WeakSymmetricNormalization",
-   "source": "folio/quantum-observable-universe/mass-theory/weak-symmetric-normalization.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/weak-symmetric-normalization.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6930,10 +6930,10 @@
    "seconds": 1.4,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.WedderburnAsNoncommFourier": {
+  "QOUBlocks:MassArchimedeanRealisation.WedderburnAsNoncommFourier": {
    "library": "QOUBlocks",
    "module": "MassTheory.WedderburnAsNoncommFourier",
-   "source": "folio/quantum-observable-universe/mass-theory/wedderburn-as-noncomm-fourier.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/wedderburn-as-noncomm-fourier.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6941,10 +6941,10 @@
    "seconds": 1.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.WedderburnBratteliRecursion": {
+  "QOUBlocks:MassArchimedeanRealisation.WedderburnBratteliRecursion": {
    "library": "QOUBlocks",
    "module": "MassTheory.WedderburnBratteliRecursion",
-   "source": "folio/quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/wedderburn-bratteli-recursion.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6963,10 +6963,10 @@
    "seconds": 1.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.WedderburnWeightCanonical": {
+  "QOUBlocks:MassArchimedeanRealisation.WedderburnWeightCanonical": {
    "library": "QOUBlocks",
    "module": "MassTheory.WedderburnWeightCanonical",
-   "source": "folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/wedderburn-weight-canonical.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6974,7 +6974,7 @@
    "seconds": 1.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.WenzlAOperator": {
+  "QOUBlocks:MassHabiroPlancherel.WenzlAOperator": {
    "library": "QOUBlocks",
    "module": "MassTheory.WenzlAOperator",
    "source": "folio/quantum-observable-universe/mass-theory/wenzl-A-operator.lean",
@@ -6985,10 +6985,10 @@
    "seconds": 0.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.WenzlBridgeApplicabilityQou": {
+  "QOUBlocks:MassArchimedeanRealisation.WenzlBridgeApplicabilityQou": {
    "library": "QOUBlocks",
    "module": "MassTheory.WenzlBridgeApplicabilityQou",
-   "source": "folio/quantum-observable-universe/mass-theory/wenzl-bridge-applicability-qou.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6996,10 +6996,10 @@
    "seconds": 0.9,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.WenzlQmnSynergy": {
+  "QOUBlocks:MassArchimedeanRealisation.WenzlQmnSynergy": {
    "library": "QOUBlocks",
    "module": "MassTheory.WenzlQmnSynergy",
-   "source": "folio/quantum-observable-universe/mass-theory/wenzl-qmn-synergy.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-qmn-synergy.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7007,10 +7007,10 @@
    "seconds": 2.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.Wigner2Coefficient": {
+  "QOUBlocks:MassArchimedeanRealisation.Wigner2Coefficient": {
    "library": "QOUBlocks",
    "module": "MassTheory.Wigner2Coefficient",
-   "source": "folio/quantum-observable-universe/mass-theory/wigner-2-coefficient.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/wigner-2-coefficient.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7018,10 +7018,10 @@
    "seconds": 3.6,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.WignerCoefficientDerivation": {
+  "QOUBlocks:MassArchimedeanRealisation.WignerCoefficientDerivation": {
    "library": "QOUBlocks",
    "module": "MassTheory.WignerCoefficientDerivation",
-   "source": "folio/quantum-observable-universe/mass-theory/wigner-coefficient-derivation.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/wigner-coefficient-derivation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7029,10 +7029,10 @@
    "seconds": 3.3,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.YLambdaClosedFormWenzlBridge": {
+  "QOUBlocks:MassHabiroPlancherel.YLambdaClosedFormWenzlBridge": {
    "library": "QOUBlocks",
    "module": "MassTheory.YLambdaClosedFormWenzlBridge",
-   "source": "folio/quantum-observable-universe/mass-theory/y-lambda-closed-form-wenzl-bridge.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7040,10 +7040,10 @@
    "seconds": 2.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.YLambdaCyclotomicFactorization": {
+  "QOUBlocks:MassArchimedeanRealisation.YLambdaCyclotomicFactorization": {
    "library": "QOUBlocks",
    "module": "MassTheory.YLambdaCyclotomicFactorization",
-   "source": "folio/quantum-observable-universe/mass-theory/y-lambda-cyclotomic-factorization.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/y-lambda-cyclotomic-factorization.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7051,10 +7051,10 @@
    "seconds": 1.8,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.YLambdaRecipeFromPartition": {
+  "QOUBlocks:MassArchimedeanRealisation.YLambdaRecipeFromPartition": {
    "library": "QOUBlocks",
    "module": "MassTheory.YLambdaRecipeFromPartition",
-   "source": "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/y-lambda-recipe-from-partition.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7062,10 +7062,10 @@
    "seconds": 5.2,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.ZHabiroRing": {
+  "QOUBlocks:MassHabiroPlancherel.ZHabiroRing": {
    "library": "QOUBlocks",
    "module": "MassTheory.ZHabiroRing",
-   "source": "folio/quantum-observable-universe/mass-theory/z-habiro-ring.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/z-habiro-ring.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7073,10 +7073,10 @@
    "seconds": 1.7,
    "first_error": null
   },
-  "QOUBlocks:MassTheory.Zeta8WitnessLevel2Su2": {
+  "QOUBlocks:MassArchimedeanRealisation.Zeta8WitnessLevel2Su2": {
    "library": "QOUBlocks",
    "module": "MassTheory.Zeta8WitnessLevel2Su2",
-   "source": "folio/quantum-observable-universe/mass-theory/zeta8-witness-level2-su2.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/zeta8-witness-level2-su2.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7922,7 +7922,7 @@
   "QOUBlocks:Observations.ColorSuperconductivityBorromean": {
    "library": "QOUBlocks",
    "module": "Observations.ColorSuperconductivityBorromean",
-   "source": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/color-superconductivity-borromean.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8373,7 +8373,7 @@
   "QOUBlocks:PredictedSpectra.BarSelfDualConfinementBand": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.BarSelfDualConfinementBand",
-   "source": "folio/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/bar-self-dual-confinement-band.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8384,7 +8384,7 @@
   "QOUBlocks:PredictedSpectra.BarTDualitySubstrate": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.BarTDualitySubstrate",
-   "source": "folio/quantum-observable-universe/mass-theory/bar-t-duality-substrate.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/bar-t-duality-substrate.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8505,7 +8505,7 @@
   "QOUBlocks:PredictedSpectra.Cl2PentagonAndFaddeevPartial": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.Cl2PentagonAndFaddeevPartial",
-   "source": "folio/quantum-observable-universe/mass-theory/cl2-pentagon-and-faddeev-partial.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/cl2-pentagon-and-faddeev-partial.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8615,7 +8615,7 @@
   "QOUBlocks:PredictedSpectra.GoldenQuartetGalois": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.GoldenQuartetGalois",
-   "source": "folio/quantum-observable-universe/mass-theory/golden-quartet-galois.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/golden-quartet-galois.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8626,7 +8626,7 @@
   "QOUBlocks:PredictedSpectra.GoldenSkewDualNode": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.GoldenSkewDualNode",
-   "source": "folio/quantum-observable-universe/mass-theory/golden-skew-dual-node.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/golden-skew-dual-node.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8637,7 +8637,7 @@
   "QOUBlocks:PredictedSpectra.GsQuotientIdealsI8I9": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.GsQuotientIdealsI8I9",
-   "source": "folio/quantum-observable-universe/mass-theory/gs-quotient-ideals-i8-i9.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/gs-quotient-ideals-i8-i9.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8725,7 +8725,7 @@
   "QOUBlocks:PredictedSpectra.ModuliSymmetryD4": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.ModuliSymmetryD4",
-   "source": "folio/quantum-observable-universe/mass-theory/moduli-symmetry-d4.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/moduli-symmetry-d4.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8846,7 +8846,7 @@
   "QOUBlocks:PredictedSpectra.ShellClosureNormalForm": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.ShellClosureNormalForm",
-   "source": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/shell-closure-normal-form.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8879,7 +8879,7 @@
   "QOUBlocks:PredictedSpectra.SkeinFinitenessBound": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.SkeinFinitenessBound",
-   "source": "folio/quantum-observable-universe/mass-theory/skein-finiteness-bound.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/skein-finiteness-bound.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8912,7 +8912,7 @@
   "QOUBlocks:PredictedSpectra.SpectralDecompositionQvalue": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.SpectralDecompositionQvalue",
-   "source": "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/spectral-decomposition-qvalue.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,

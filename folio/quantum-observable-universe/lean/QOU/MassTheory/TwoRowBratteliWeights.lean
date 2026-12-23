@@ -11,7 +11,7 @@ Jones–Markov weight of a two-row shape `(a, b)`, `a ≥ b`, is
 y_(a,b) = [a − b + 1]_q / [2]_q^{a+b}.
 ```
 
-The content block (`mass-theory/wedderburn-bratteli-recursion.lean`) *defines* `jonesWeightD` by
+The content block (`mass-archimedean-realisation/wedderburn-bratteli-recursion.lean`) *defines* `jonesWeightD` by
 this formula and proves its Bratteli recursion.  Nothing there shows that the formula is the weight
 of the Markov trace.  This module supplies that derivation.
 

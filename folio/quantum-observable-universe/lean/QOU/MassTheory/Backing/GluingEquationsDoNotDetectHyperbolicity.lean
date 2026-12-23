@@ -12,7 +12,7 @@ with shapes `z₀ = −1`, `z₁ = 2` satisfies BOTH edge equations, both shapes
 Cited, not proved: that this triangulation triangulates the trefoil complement, and that
 the trefoil complement is Seifert fibred and hence not hyperbolic [thurston1978].
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/gluing-equations-do-not-detect-hyperbolicity.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/gluing-equations-do-not-detect-hyperbolicity.md
 -/
 
 namespace QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity

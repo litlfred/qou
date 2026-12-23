@@ -28,7 +28,7 @@ originally attributed the asymptotic below to "the cited Ohtsuki /
 Andersen-Hansen expansion" and said the probe does not re-derive it.  That was
 written without running the corpus-grep, and it is weaker than the truth:
 
-    folio/quantum-observable-universe/mass-theory/one-loop-prefactor-provenance.md
+    folio/quantum-observable-universe/mass-archimedean-realisation/one-loop-prefactor-provenance.md
     (prop:one-loop-prefactor-provenance)
 
 DERIVES both `3^{-1/4}` and the power `3/2` from the one-variable saddle at

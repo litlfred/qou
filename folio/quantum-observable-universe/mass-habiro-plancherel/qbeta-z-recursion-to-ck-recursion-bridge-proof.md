@@ -6,7 +6,7 @@ $4(n+1)\, a_{n+1} + 6n\, a_n + (2n-1)\, a_{n-1} = 0$ from
 **Structural relationship to the constant-kernel recursion**
 
 The constant-kernel recursion defined in
-[$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](../mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md)
+[$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](../mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md)
 captures the **constant-kernel** depth-$d$ linear recursion
 
 $$

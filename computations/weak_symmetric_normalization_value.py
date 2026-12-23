@@ -13,7 +13,7 @@ It does NOT compute the G_F-back-solved target 213.11; that lives in
 block's .md and `conj:g-action-on-aether`). No number here is
 compared to experiment.
 
-# Ref: folio/quantum-observable-universe/mass-theory/weak-symmetric-normalization.md
+# Ref: folio/quantum-observable-universe/mass-habiro-plancherel/weak-symmetric-normalization.md
 """
 from __future__ import annotations
 

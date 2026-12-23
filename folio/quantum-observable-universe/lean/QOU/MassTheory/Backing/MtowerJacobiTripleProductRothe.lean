@@ -16,7 +16,7 @@ One statement bundling the three items of the theorem, each already proved in
    (`formal_jacobi_triple_product_symmetric`, `formal_jacobi_triple_product_gw`), where the
    infinite products are the coefficientwise limits of the finite ones.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/mtower-jacobi-triple-product-rothe.md
 -/
 
 set_option autoImplicit false

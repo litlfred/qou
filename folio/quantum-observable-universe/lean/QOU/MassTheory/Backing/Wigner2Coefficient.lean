@@ -49,7 +49,7 @@ variable {K : Type*} [CommRing K]
 /-- **`prop:wigner-2-coefficient`, trace form.** `2 · tr ρ_μ(σ_i) = dim(μ) · (q − q⁻¹)`, over a
 commutative ring: `qi` is the inverse of `q` and the seminormal poles `1 − q^m` are units
 (`GenericUnits`; over a field this is `q ≠ 0` not a root of unity, with `qi = q⁻¹`). -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/wigner-2-coefficient.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/wigner-2-coefficient.md
 theorem two_mul_trace_sigma (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
     (h : μ.transpose = μ) (n : ℕ) (hN : μ.cells.card = n + 1) (i : Fin n) :
     2 * (SeminormalRep.seminormalRepOf q qi hqi hq2 n hN (Hecke.σ K q qi n i)).trace =
@@ -84,7 +84,7 @@ theorem two_mul_trace_sigma (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParamete
 /-- **`prop:wigner-2-coefficient`.** `tr(σ_i)/dim(μ) = (q − q⁻¹)/2`, and so for any weight
 `w`, `w · tr(σ_i)/dim(μ) = w · (q − q⁻¹)/2` (the substitution giving `C_μ`), over a
 commutative ring in which `2` and `dim(μ)` are units (division is `Ring.inverse`). -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/wigner-2-coefficient.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/wigner-2-coefficient.md
 theorem wigner_2_coefficient (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
     (h : μ.transpose = μ) (n : ℕ) (hN : μ.cells.card = n + 1) (i : Fin n)
     (h2 : IsUnit (2 : K)) (hd : IsUnit (Fintype.card (StandardYoungTableau μ) : K)) :

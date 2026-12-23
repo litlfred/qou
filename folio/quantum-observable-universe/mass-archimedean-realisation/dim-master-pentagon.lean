@@ -127,7 +127,7 @@ written with explicit parenthesisation and so needs no associativity — the add
 multiplicative realisations are then both instances, and requiring less makes the transport
 theorem stronger.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/dim-master-pentagon.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/dim-master-pentagon.ts
 -/
 
 namespace QOU.BraidsAndKnots

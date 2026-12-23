@@ -47,7 +47,7 @@ PSD-infeasibility, NOT by the single-term cost.  Productive directions:
       constraint rather than the single (2,1)-block check.
 
 Ref: docs/audits/2026-06-02-subgoal-1-sdp-canonical-knot-run.md
-Ref: content/.../mass-theory/conj-canonical-knot-id-sdp.md
+Ref: content/.../mass-archimedean-realisation/conj-canonical-knot-id-sdp.md
 Ref: computations/subgoal-1-frobenius-co-casimir-validation.witness.json
 """
 from __future__ import annotations

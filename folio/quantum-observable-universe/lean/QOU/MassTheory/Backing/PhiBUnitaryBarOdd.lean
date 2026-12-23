@@ -8,7 +8,7 @@ The three clauses, over any commutative ring with a ring involution `σ`, bundle
 multiplication; a bar-even `σ`-unitary squares to `1`; a `σ`-unitary with `u² ≠ 1` is not
 bar-even.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/phi-b-unitary-bar-odd.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/phi-b-unitary-bar-odd.md
 -/
 
 set_option autoImplicit false

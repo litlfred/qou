@@ -80,4 +80,4 @@ The proton trace is $q^{-9}$ times a quotient of polynomials with non-zero const
 - [Atomic mass as Markov trace of the Gröbner–Shirshov normal form](../knots-particles-confinement/atomic-mass-gb-nf.md): The master mass formula $\mathfrak{m}(K) = \rho_K m_e |\mathrm{tr}_M|$.
 - [Partition-sum form of $\mathrm{tr}_M$](../mass-endomorphism/q-hecke-seminormal-character-closure.md): Partition-sum and canonical-reducer agreement.
 - [Hecke branching trace decomposition](../mass-endomorphism/hecke-branching-trace-decomposition.md): Operator-valued Littlewood-Richardson block formula.
-- [Per-nucleon additivity of the pole order of the atom trace](../mass-theory/per-nucleon-shift-additive-linearity.md): the pole order at $u = 0$ is $12Z + 20N + 14$.
+- [Per-nucleon additivity of the pole order of the atom trace](../mass-habiro-plancherel/per-nucleon-shift-additive-linearity.md): the pole order at $u = 0$ is $12Z + 20N + 14$.

@@ -20,7 +20,7 @@ Proved: (Step 2) with `β = -½ w̃` and `C = w̃ · h/2`, `β h = -C`;
 cell-product closed form (cited, \cite{wenzl1988}, taken as a hypothesis) is `0` on a
 diagram with a third row and therefore differs from `w̃_μ(q)`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/wedderburn-weight-canonical.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/wedderburn-weight-canonical.md
 -/
 
 namespace QOU.MassTheory.Backing.WedderburnWeightCanonical

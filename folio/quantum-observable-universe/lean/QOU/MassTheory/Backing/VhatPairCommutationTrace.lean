@@ -9,7 +9,7 @@ with an `R`-linear trace `tr : H →ₗ[R] R` normalised by `tr 1 = 1`, the scal
 `V̂_i V̂_j`, viewed as `(V̂_i V̂_j) • 1 ∈ H`, has trace `V̂_i V̂_j`, and the
 traces of the two orders agree.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/vhat-pair-commutation-trace.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/vhat-pair-commutation-trace.md
 -/
 
 namespace QOU.MassTheory.Backing.VhatPairCommutationTrace

@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 /-!
 # QOU.ParticleInteractions.operator_selection_lp
 
-**Proposition** ([`prop:operator-selection-lp`](../../../quantum-observable-universe/mass-theory/operator-selection-lp.md)):
+**Proposition** ([`prop:operator-selection-lp`](../../../quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp.md)):
 *Knot operator selection as a linear program with LP duality.*
 
 The knot operator `Φ = Σᵢ xᵢ bᵢ ∈ Hₙ(q)` for a target interaction
@@ -730,7 +730,7 @@ end OperatorSelectionLpContext
 dual variable `y₀*` certifies optimality via strong duality
 `objective x* = n_target · y₀*`. -/
 -- Ref: [bertsimas1997] https://www.isbns.net/isbn/9781886529199 (LP strong duality, feasible bounded programs)
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/operator-selection-lp.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp.md
 theorem operator_selection_lp {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] [ctx : OperatorSelectionLpContext R] :
     OperatorSelectionLpContext.IsFeasible ctx.x_star ∧

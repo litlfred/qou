@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 # QOU.ParticleInteractions.mass_categorical_descent
 
 Canonical Lean for content block
-[`conj:mass-categorical-descent`](../../../quantum-observable-universe/mass-theory/mass-categorical-descent.md):
+[`conj:mass-categorical-descent`](../../../quantum-observable-universe/mass-archimedean-realisation/mass-categorical-descent.md):
 *QOU mass formula as descent decomposition of the mass endomorphism.*
 
 **Proposition.** The nuclear binding energy `B(Z,N)` splits as
@@ -142,7 +142,7 @@ end MassDescentChannels
     resulting `B_total` is the physical binding.  That instantiation is
     the manuscript-level descent statement; it lives in the *instance*,
     which this file honestly does not provide. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mass-categorical-descent.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/mass-categorical-descent.ts
 theorem mass_categorical_descent {R : Type u} [AddCommMonoid R] [MassDescentChannels R] :
     (MassDescentChannels.B_total : R)
       = MassDescentChannels.B_desc + MassDescentChannels.B_trans :=

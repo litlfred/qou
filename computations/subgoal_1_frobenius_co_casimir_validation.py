@@ -23,7 +23,7 @@ Cross-checks the Frobenius sum against the documented values:
   | 4He  | 12   | 1.151 MeV                          |
   | p    | 3    | 1.276 MeV (= m_e·(2 + 1/[2]_q))    |
 
-Ref: content/.../mass-theory/knot-mass-formula-unified.md §150-198
+Ref: content/.../mass-archimedean-realisation/knot-mass-formula-unified.md §150-198
 Ref: docs/audits/2026-06-02-subgoal-1-sdp-canonical-knot-run.md
 """
 from __future__ import annotations

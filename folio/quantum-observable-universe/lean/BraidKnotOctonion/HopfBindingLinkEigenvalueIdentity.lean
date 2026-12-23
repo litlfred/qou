@@ -12,7 +12,7 @@ binding-link uniqueness for the deuteron.
 
 The deuteron's canonical binding link is `L_H = σ_1²` (Hopf link)
 per the structural decomposition in
-[`conj-canonical-knot-id-sdp.md`](../../../mass-theory/conj-canonical-knot-id-sdp.md).
+[`conj-canonical-knot-id-sdp.md`](../../../mass-archimedean-realisation/conj-canonical-knot-id-sdp.md).
 The empirical SDP-feasibility probe
 [`binding_link_psd_feasibility_probe.py`](../../../../../computations/binding_link_psd_feasibility_probe.py)
 ran at H_3 and found `L_H = σ_1²` in Hoefsmit standard-(2,1) at `q_0`:
@@ -24,7 +24,7 @@ Both eigenvalues strictly positive ⇒ `L_H` is PSD-feasible in the
 standard block at q_0.  Together with the trivial and sign blocks
 (also positive), this discharges the single-term SDP-feasibility
 leg of PSD-feasibility for `CanonicalKnotIdSDP .deuterium` in
-[`conj-canonical-knot-id-sdp.lean`](../../../mass-theory/conj-canonical-knot-id-sdp.lean).
+[`conj-canonical-knot-id-sdp.lean`](../../../mass-archimedean-realisation/conj-canonical-knot-id-sdp.lean).
 
 **It does not discharge a field, and no longer names one.** This used to cite
 `bindingKPSDFeasible_holds`, a `Prop`-universe field deleted on 2026-09-07:

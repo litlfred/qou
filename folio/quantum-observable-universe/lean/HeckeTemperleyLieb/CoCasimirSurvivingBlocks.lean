@@ -70,7 +70,7 @@ Generic `[Field K]` throughout (AGENTS.md §7c). No ordering, no `ℝ`. The conv
 specialisation needs `q` not a root of unity, exactly the hypothesis of the corpus theorem
 it uses.
 
--- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.md
+-- Ref: [leitner2026] folio/quantum-observable-universe/mass-habiro-plancherel/frobenius-codim-universal.md
 -- Ref: [leitner2026] QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_iff
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors",
 --       Invent. Math. 92 (1988) 349–383.

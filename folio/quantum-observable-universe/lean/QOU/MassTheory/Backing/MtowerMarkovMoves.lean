@@ -24,7 +24,7 @@ appended ratios are `ratioPos q = [4] q⁻³` and `ratioNeg q = [4] q³` (`Marko
 **(3)** Ursell regrouping, the identity-slot and vacuum-shift invariances, and the Möbius pair
 coefficient `1` (`TowerUrsellConnected`, `MassTowerExact`).
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mtower-markov-moves.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/mtower-markov-moves.md
 -/
 
 set_option autoImplicit false

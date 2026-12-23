@@ -6,7 +6,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 ## What this is for
 
 `QOU.FlavorSplit.topological_flavor_split_of_central`
-(`mass-theory/flavor-split-habiro-derivation.lean`) proves that the proton/neutron
+(`mass-archimedean-realisation/flavor-split-habiro-derivation.lean`) proves that the proton/neutron
 crossing reversal `σ³ − σ⁻³` is the **central scalar** `h(h² + 3) = q³ − q⁻³`, and
 `ident:flavor-split-habiro-derivation` builds on that to propose an `H₄`
 alternating-channel route to the substrate flavour split

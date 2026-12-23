@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 # QOU.BraidKnot.jet_convergence_classical_limit — `[CommRing]` `q`-Wedderburn / Branching Algebra & §3b Carrier (`cj8c`)
 
 Formalisation for content block
-[`conj:jet-convergence-classical-limit`](../../../quantum-observable-universe/mass-theory/jet-convergence-classical-limit.md):
+[`conj:jet-convergence-classical-limit`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-convergence-classical-limit.md):
 *At $k = 3$, the jet-filtered knot invariant evaluates exactly using the $q$-deformed Wedderburn
 weights, the $q$-hook corrections fail to factorize across Young branching while enhancing the
 standard $(2,1)$ channel for $q > 1$, and as $k \to \infty$ the per-level invariant converges to
@@ -240,7 +240,7 @@ def SeqOrderConverges {R : Type*} [CommRing R] [LinearOrder R] (u : ℕ → R) (
       -ε < (M : R) * (u k - L) ∧ (M : R) * (u k - L) < ε
 
 /-- **Jet-convergence classical limit** $a_k(\beta) \to a_\infty(\beta)$
-([`conj:jet-convergence-classical-limit`](../../../quantum-observable-universe/mass-theory/jet-convergence-classical-limit.md)).
+([`conj:jet-convergence-classical-limit`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-convergence-classical-limit.md)).
 
 Content-bearing §3b-cond carrier with **no global instance** (`AGENTS.md` §3b-tax, rule 13a). -/
 class jet_convergence_classical_limit (R : Type*) [CommRing R] [LinearOrder R] where
@@ -252,7 +252,7 @@ class jet_convergence_classical_limit (R : Type*) [CommRing R] [LinearOrder R] w
   converges : SeqOrderConverges a aInfty
 
 -- Per AGENTS.md §3b-tax & rule 13a we provide NO global instance.
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/jet-convergence-classical-limit.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/jet-convergence-classical-limit.ts
 
 namespace jet_convergence_classical_limit
 

@@ -93,7 +93,7 @@ RULES = [
     ("min-length enumeration (sigma_g^2 for all three)", 2, 2,
      "fsh-guts/deprecated/computations/binding-k-enumerator.witness.json"),
     ("chain / coordination z = A-1", 2, 4,
-     "content/.../mass-theory/bk-coordination-multiplicity.md"),
+     "content/.../mass-habiro-plancherel/bk-coordination-multiplicity.md"),
     ("canonical Brunnian (Hopf, Borromean L6a4)", 2, 6,
      "QOU.Mass.CountChannelCarrierLocus.canonical_carriers_b3_eq_zero"),
     ("census volume-match (6_2 ; avg of 8_11, L6a4)", 6, 7,

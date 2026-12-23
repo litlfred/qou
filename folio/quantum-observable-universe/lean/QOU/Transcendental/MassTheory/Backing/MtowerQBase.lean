@@ -14,7 +14,7 @@ are `QCalculus.BraidKnot.QDilogCoeffHasSum` and `QCalculus.BraidKnot.MTowerPrefa
 Archimedean step: T2 mtower_q_base (the geometric towers `Σ_m q^{-(2m+1)n}` summed at a real
 `q > 1`; item (3) is the cleared ring identity read over `ℝ`).
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mtower-q-base.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/mtower-q-base.md
 -/
 
 set_option autoImplicit false

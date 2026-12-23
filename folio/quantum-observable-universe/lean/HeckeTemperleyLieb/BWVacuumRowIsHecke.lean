@@ -25,8 +25,8 @@ block weights making the trace a **Markov trace** (stable under adding a strand)
 equivalently the Perron–Frobenius eigenvector of the fusion/branching matrix
 under state positivity (the confinement-SDP PSD constraint). That selection is
 already in the corpus:
-`mass-theory/y-lambda-closed-form-wenzl-bridge.md`,
-`mass-theory/wenzl-bridge-applicability-qou.lean`,
+`mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.md`,
+`mass-archimedean-realisation/wenzl-bridge-applicability-qou.lean`,
 `stochastic-mechanics/intro-markov-axioms-braid-link.md`. So the
 geometric-realisation program was a *redundant second* "why"; its exhaustion
 leaves the value step fully explained.

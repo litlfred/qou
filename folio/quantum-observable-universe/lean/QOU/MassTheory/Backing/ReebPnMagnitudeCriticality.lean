@@ -9,7 +9,7 @@ the determinant formula with its exact vanishing locus at `b = [2]_v`, the pn-si
 (conjugation, determinant, mixed traces), and the closing clause on `g = z / √(1 + z²)`,
 stated square-root-free: `s` is any square root of `1 + z²` and `s g = z`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/reeb-pn-magnitude-criticality.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/reeb-pn-magnitude-criticality.md
 -/
 
 namespace QOU.MassTheory.Backing.ReebPnMagnitudeCriticality

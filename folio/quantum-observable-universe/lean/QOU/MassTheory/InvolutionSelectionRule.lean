@@ -125,9 +125,9 @@ theorem omitted_sector_breaks_localisation :
 The practical way a sector turns out to be invariant is rarely a computation: it
 is that the sector never sees the data the involution moves. The Frobenius
 co-Casimir term of the unified mass formula
-([`thm:knot-mass-formula-unified`](../../../mass-theory/knot-mass-formula-unified.md))
+([`thm:knot-mass-formula-unified`](../../../mass-archimedean-realisation/knot-mass-formula-unified.md))
 is the case in point. By
-[`thm:frobenius-codim-universal`](../../../mass-theory/frobenius-codim-universal.md),
+[`thm:frobenius-codim-universal`](../../../mass-habiro-plancherel/frobenius-codim-universal.md),
 
   `τ(C_dim_q) = Σ_{λ ∈ Â} 1 / dim_q(λ)`,
 

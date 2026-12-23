@@ -89,7 +89,7 @@ MAPPING: dict[str, tuple[str, str]] = {
         "conj:jet-convergence-classical-limit",
         "same block, wrong kind prefix: it is declared "
         'label: "conj:jet-convergence-classical-limit" in '
-        "mass-theory/jet-convergence-classical-limit.ts"),
+        "mass-archimedean-realisation/jet-convergence-classical-limit.ts"),
     # Confirmed against the copy we hold, not against id similarity.
     "beliakova2011": (
         "beliakova-le2011",

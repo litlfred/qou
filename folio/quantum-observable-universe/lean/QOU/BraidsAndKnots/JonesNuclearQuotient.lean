@@ -5,7 +5,7 @@ Released under MIT license. Authors: Claude (Anthropic).
 # QOU.BraidKnot.JonesNuclearQuotient — the nuclear quotient braid Jones value
 
 Infrastructure for the **open Part-4** of
-[`conj:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-theory/jet-filtered-knot-factor.md):
+[`conj:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md):
 the Bethe–Weizsäcker knot factor `a(Z,N)` is *conjectured* to equal the Jones
 polynomial `J_β̄(q)` of the **nuclear quotient braid** `β̄` — each nucleon
 collapsed to one effective inter-nucleon crossing (the quotient tracks the
@@ -53,7 +53,7 @@ Base ring (§7c): the Markov parameter and trace values are archimedean
 
 Ref: [jones1987] https://www.jstor.org/stable/1971403
 Ref: [wenzl1988] https://doi.org/10.1007/BF01393699
-Ref: [leitner2026] quantum-observable-universe/mass-theory/jet-filtered-knot-factor.md
+Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md
 -/
 import BraidKnotOctonion.JonesViaMarkovTrace
 import Mathlib.Data.List.Basic

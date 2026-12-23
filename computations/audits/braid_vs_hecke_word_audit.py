@@ -76,14 +76,14 @@ VERIFIED_CORRECT = {
     "climax-volume-mass/q-momentum.md":
         "restricts to generators sigma^eps with eps = +-1 IN THE SAME SENTENCE, "
         "so it is explicitly about braid words",
-    "mass-theory/markov-axiom-recursive-ascent.md":
+    "mass-archimedean-realisation/markov-axiom-recursive-ascent.md":
         "distinguishes correctly: 'a braid beta in B_n with Hecke representative "
         "T_w in H_n(q)'",
     "appendix-knot-periodic-table/recursive-atom-atlas.md":
         "distinguishes correctly: 'T_w in H_{n_0}(q_0), w in B_{n_0}'",
-    "mass-theory/conj-canonical-knot-id-sdp.lean":
+    "mass-archimedean-realisation/conj-canonical-knot-id-sdp.lean":
         "explicit braid words for NAMED links (Hopf sigma_3^2 in B_6, L6a4 in B_9)",
-    "mass-theory/graded-hecke-energy-truncation-bound.md":
+    "mass-archimedean-realisation/graded-hecke-energy-truncation-bound.md":
         "CORRECTED 2026-09-06 by this tranche. The premise now reads 'let "
         "B_K in B_n be a braid' and carries a scoping note saying the atomic "
         "Hecke word does NOT satisfy it and has no closure. Still matches the "

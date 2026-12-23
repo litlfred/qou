@@ -119,7 +119,7 @@ noncomputable def binding_energy_bw (q m_e : ℝ) (Z N : ℕ)
 -- `QOU.Interactions.QIntegerMassFormula` is declared twice. The other is
 -- `lean/QOU/Transcendental/Confinement/QIntegerMassFormula.lean`, which IS compiled by lake
 -- and has zero consumers there; this file is NOT compiled, and is what
--- `mass-theory/q-integer-mass-formula.ts` resolves to, siblings being resolved
+-- `mass-archimedean-realisation/q-integer-mass-formula.ts` resolves to, siblings being resolved
 -- first.
 --
 -- They differ in the field carrying the conjecture: this one states `fits_AME`

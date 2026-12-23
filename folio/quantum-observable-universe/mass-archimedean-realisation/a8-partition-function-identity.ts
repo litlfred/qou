@@ -24,6 +24,6 @@ export default proposition({
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-28", body: "Producer convention detail relocated from prose (`s8ho`): extracted in the Habiro-witness full inter-strand mode (`include_inter=True`)." },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): - Sibling Lean identity (cyclotomic strand-doubling): [`cyclotomic-strand-doubling.md`](https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/cyclotomic-strand-doubling.md)" },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): - Sibling Lean identity (cyclotomic strand-doubling): [`cyclotomic-strand-doubling.md`](https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-strand-doubling.md)" },
   ],
 });

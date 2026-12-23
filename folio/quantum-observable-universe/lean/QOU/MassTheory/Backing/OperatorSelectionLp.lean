@@ -42,7 +42,7 @@ def DualFeasible (G : Fin (d + 1) → Fin (d + 1) → R) (t : Fin (d + 1) → R)
   (∀ i, 0 ≤ y i) ∧ (∀ j, 0 ≤ w j) ∧ (∀ j, y0 + ∑ i, G i j * y i + w j = t j)
 
 /-- **Partial `prop:operator-selection-lp`** (see the module docstring). -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/operator-selection-lp.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp.md
 theorem operator_selection_lp_partial (G : Fin (d + 1) → Fin (d + 1) → R)
     (t : Fin (d + 1) → R) (N M : R) (hrow : ∀ j, G 0 j = t j) :
     (∀ x, Feasible G N M x → 0 ≤ ∑ j, t j * x j) ∧

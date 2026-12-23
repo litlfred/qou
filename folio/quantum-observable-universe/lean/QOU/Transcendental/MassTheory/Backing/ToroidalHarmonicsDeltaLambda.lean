@@ -11,7 +11,7 @@ toroidal coordinate `(q² + q⁻²)/2` is `cosh 2η`.
 
 Archimedean step: T2 toroidal_coordinate_cosh
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/toroidal-harmonics-delta-lambda.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/toroidal-harmonics-delta-lambda.md
 -/
 
 namespace QOU.Transcendental.MassTheory.Backing.ToroidalHarmonicsDeltaLambda

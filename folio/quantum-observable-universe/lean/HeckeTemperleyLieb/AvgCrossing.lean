@@ -44,7 +44,7 @@ Boolean grading in PR-D Step 4.
 - `T_avg_squares_to_scalar` — fully proved, `sorry`-free, depends
   only on `T_quadratic`.
 - The opaque `AvgCrossingPreservesGradeHolds` in
-  [`conj-atom-braid-exterior-algebra.lean`](../../mass-theory/conj-atom-braid-exterior-algebra.lean)
+  [`conj-atom-braid-exterior-algebra.lean`](../../mass-archimedean-realisation/conj-atom-braid-exterior-algebra.lean)
   is **not** discharged by this lemma — that would require the
   filtration accessor + combinatorial argument linking the algebraic
   identity to grading preservation. This file contributes the

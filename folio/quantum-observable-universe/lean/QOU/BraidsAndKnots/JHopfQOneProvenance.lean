@@ -58,7 +58,7 @@ Base ring (§7c): `ℝ`, for the Jones-variable evaluation. The square root `√
 as a symbol `s` rather than computed with `Real.sqrt` (bean `qou-dk7p`).
 
 Ref: [jones1987] https://www.jstor.org/stable/1971403
-Ref: [leitner2026] quantum-observable-universe/mass-theory/jet-filtered-knot-factor.md
+Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md
 Ref: [leitner2026] computations/qbeta/qbeta_c3_jhopf_q0_vs_q1_comparison.py (numerical witness)
 -/
 

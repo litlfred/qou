@@ -108,7 +108,7 @@ categorically:
 
 1. **Direct Borromean Markov trace** — already done
 2. **Pachner-Pentagon state-sum** —
-   [Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition](pachner-pentagon-borromean.md)
+   [Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition](../mass-habiro-plancherel/pachner-pentagon-borromean.md)
 3. **K-theoretic / Bloch group regulator** (this conjecture)
 4. **DIM-master Pentagon** — research-grade
 
@@ -154,7 +154,7 @@ also closes the loop:
 **Cross-references**
 
 - The sibling pentagon-validation conjecture:
-  [Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition](pachner-pentagon-borromean.md)
+  [Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition](../mass-habiro-plancherel/pachner-pentagon-borromean.md)
 - The quantum Bloch group:
   [Quantum Bloch group and the pentagon identity](#def:quantum-bloch-group)
 - The motivic-period framing:

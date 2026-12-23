@@ -6,7 +6,7 @@ import HeckeTemperleyLieb.YoungDiagramCells
 # QOU.BraidKnot.BoxContent — box content, and what it is NOT
 
 Former carrier for `prop:content-scaling-correspondence`
-(`mass-theory/content-scaling-correspondence.md`), and the record of why that
+(`mass-archimedean-realisation/content-scaling-correspondence.md`), and the record of why that
 block was re-worded.
 
 Until 2026-09-04 the block's mathematical sentence read: *"by q-Schur–Weyl

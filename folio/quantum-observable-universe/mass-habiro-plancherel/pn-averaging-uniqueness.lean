@@ -128,7 +128,7 @@ abbrev ColorPairWeight (R : Type u) [CommRing R] : Type u :=
     purely empirical: the `q^{10}` exponent is the residue/pole
     order of σ on the torus knot T(3,5), derived via
     `prop:alpha-shift-torus-knot` (`alphaShift p k = k·(p−1)`,
-    Lean-proved in `mass-theory/alpha-shift-torus-knot.lean`
+    Lean-proved in `mass-habiro-plancherel/alpha-shift-torus-knot.lean`
     conditional on `HasAlphaShiftTorus 3 5`).  T(3,5) is the
     second member of the genus-4 force-carrier pair
     `{T(2,9), T(3,5)}` on Bring's surface

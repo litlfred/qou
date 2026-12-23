@@ -23,7 +23,7 @@ With weights `χ_λ(w₀) = (1, 0, −1)`:
 `S_k = ¼(2 − C(2k+2,2) − C(2k+4,4))`.
 -/
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/chi-lambda-w0-sign-weighting.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/chi-lambda-w0-sign-weighting.md
 
 namespace QOU.MassTheory.Backing.ChiLambdaW0SignWeighting
 

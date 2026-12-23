@@ -11,7 +11,7 @@ import Mathlib.Tactic.FinCases
 # QOU.BraidKnot.spectral_sequence_h3_explicit — conjecture carrier
 
 Content block
-[`prop:spectral-sequence-h3-explicit`](../../../quantum-observable-universe/mass-theory/spectral-sequence-h3-explicit.md).
+[`prop:spectral-sequence-h3-explicit`](../../../quantum-observable-universe/mass-habiro-plancherel/spectral-sequence-h3-explicit.md).
 
 **Conjecture, not a proposition (owner, 2026-11-20, bean `qou-6qbv`).** The
 block claims explicit formulas for the differentials `d₁`, `d₂` of the
@@ -99,7 +99,7 @@ block, and it is proved here over a generic ring:
   (`h3_cocentre_independent`), so `rank HH₀(H₃) = 3 = #{λ ⊢ 3}`.
 
 This settles the two consistency questions recorded in
-`mass-theory/explicit-alpha-k-h3.lean`: the sketch's "four surviving classes" are
+`mass-archimedean-realisation/explicit-alpha-k-h3.lean`: the sketch's "four surviving classes" are
 three, because `[σ₁σ₂σ₁]` is not a new class; and `σ₁ − σ₂` need not be central,
 because the trace pairing lives on `HH₀`, where `σ₁ − σ₂` is `0`. The value
 `α₃ = tr(σ₁σ₂σ₁) = h z² + z` is unchanged, and is now *forced* by `α₁`, `α₂`:

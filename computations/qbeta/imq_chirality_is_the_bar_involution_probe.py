@@ -26,12 +26,12 @@ WHAT THE CORPUS SAYS INSTEAD, IN THREE PLACES
 The mirror (= chirality) operation on knots is the **bar involution**
 `q -> 1/q`, not conjugation:
 
-  * `mass-theory/archimedean-image-table-table1-data.md` row 4:
+  * `mass-archimedean-realisation/archimedean-image-table-table1-data.md` row 4:
       "J_Kbar(q) = J_K(q^{-1})  (mirror; matter/antimatter CPT)"
   * `mass-theory/hq-bi-filtration.md`:
       "Bar involution * : q -> q^{-1}  |  * : H_q^{(n,K)} -> H_q^{(n,K*)}
        where K* is the MIRROR KNOT"
-  * `mass-theory/knot-indexed-convolution-grid-table2-data.md`, same row.
+  * `mass-archimedean-realisation/knot-indexed-convolution-grid-table2-data.md`, same row.
 
 and `braids-and-knots/knot-notation-convention.md` fixes what the mirror MEANS
 physically: it flips the sign of the writhe, and the weak isospin IS that sign.
@@ -57,7 +57,7 @@ CONSEQUENCE
 At the substrate, the role candidate (i) proposes for `arg q` is already
 carried, in full, by a real-q mechanism the corpus has developed in detail:
 the bar involution and its `P_avg` / `P_skew` split
-(`mass-theory/rem-im-q-vs-p-skew.md`, which is the conjecture's own exclusions
+(`mass-archimedean-realisation/rem-im-q-vs-p-skew.md`, which is the conjecture's own exclusions
 block).  `arg q` becomes the chirality coordinate only in a regime the
 substrate is not in.
 
@@ -124,12 +124,12 @@ mp.mp.dps = 50
 Q0_STR = "1.1099785827513808075916690956107688798744991218736"
 
 CORPUS_CITATIONS = [
-    ("folio/quantum-observable-universe/mass-theory/archimedean-image-table-table1-data.md",
+    ("folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-image-table-table1-data.md",
      "row 4", "J_Kbar(q) = J_K(q^{-1})  (mirror; matter/antimatter CPT)"),
     ("folio/quantum-observable-universe/mass-theory/hq-bi-filtration.md",
      "bar-involution row",
      "Bar involution * : q -> q^{-1} ; * : H_q^{(n,K)} -> H_q^{(n,K*)} where K* is the mirror knot"),
-    ("folio/quantum-observable-universe/mass-theory/knot-indexed-convolution-grid-table2-data.md",
+    ("folio/quantum-observable-universe/mass-archimedean-realisation/knot-indexed-convolution-grid-table2-data.md",
      "bar-involution row", "Bar involution: H_q^{(n,K)} -> H_q^{(n,K*)} ; mirror knot K*"),
 ]
 

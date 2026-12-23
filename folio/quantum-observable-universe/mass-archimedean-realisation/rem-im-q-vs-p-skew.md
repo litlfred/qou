@@ -81,8 +81,8 @@ Quantitative consequences differ between the two mechanisms:
 
 **Cross-references**
 
-- [Lusztig bar vs Hermitian-$\ast$](lusztig-vs-hermitian-bar.md) — bar vs Hermitian * involutions; this remark interprets/refines its complex-q discussion
-- [The pre-Archimedean aether is polymorphic in its base ring](q-zero-complex-extension.md) — aether polymorphism (admits complex q)
+- [Lusztig bar vs Hermitian-$\ast$](../mass-theory/lusztig-vs-hermitian-bar.md) — bar vs Hermitian * involutions; this remark interprets/refines its complex-q discussion
+- [The pre-Archimedean aether is polymorphic in its base ring](../mass-theory/q-zero-complex-extension.md) — aether polymorphism (admits complex q)
 - [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md) — modulus projection definition
 - [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md) — bar projection definition
 - [Physical interpretation: strong binding and Coulomb repulsion](../observations/crossing-energy-interpretation.md) — $\sinh(\log q)$ = Coulomb channel identification

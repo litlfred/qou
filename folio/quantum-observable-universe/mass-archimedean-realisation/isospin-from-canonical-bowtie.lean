@@ -96,7 +96,7 @@ derivation (AGENTS.md §"Axiomatization is NOT a Proof").
 substrate wall, and the CODATA comparison is a real-number comparison, so §7c's generic-`R`
 default does not apply here.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/isospin-from-canonical-bowtie.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/isospin-from-canonical-bowtie.ts
 -/
 
 namespace QOU.BraidsAndKnots

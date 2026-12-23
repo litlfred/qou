@@ -119,7 +119,7 @@ the author; this file records the tension rather than silently resolving it.
 hyperbolic volume are archimedean quantities compared against AME2020, so §7c's generic-`R`
 default does not apply.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/kashaev-density-equals-sdp-multiplicity.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/kashaev-density-equals-sdp-multiplicity.ts
 -/
 
 namespace QOU.Kashaev

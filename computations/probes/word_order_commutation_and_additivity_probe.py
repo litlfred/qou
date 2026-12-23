@@ -18,7 +18,7 @@ axioms that
 
     tr_M(K1 |_| K2) = tr_M(K1) . tr_M(K2)
 
-for exactly that situation, and `mass-theory/subset-cumulant-recursion.md`
+for exactly that situation, and `mass-archimedean-realisation/subset-cumulant-recursion.md`
 already names the consequence: multiplicativity of `tr_M` "turns into additivity
 of L on disjoint bonded parts".
 

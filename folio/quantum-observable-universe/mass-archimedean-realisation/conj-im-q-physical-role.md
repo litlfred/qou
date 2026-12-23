@@ -1,5 +1,5 @@
 *The :refterm[aether parameter]{#aether-parameter} $q$ admits a complex extension
-([complex base-ring polymorphism of the pre-archimedean aether](q-zero-complex-extension.md)).
+([complex base-ring polymorphism of the pre-archimedean aether](../mass-theory/q-zero-complex-extension.md)).
 The current QOU framework's observables (categorical masses
 $\mathfrak{m}_{q,\mathcal{K}} = |\mathrm{tr}_M|$ and per-braid
 mass tower) are real-valued and **insensitive to $\mathrm{Im}(q)$
@@ -239,7 +239,7 @@ canonical choice is **$\mathrm{Im}(q_0) = 0$** (real q). This is:
 
 **Cross-references**
 
-- [The pre-Archimedean aether is polymorphic in its base ring](q-zero-complex-extension.md) — aether polymorphism
-- [Lusztig bar vs Hermitian-$\ast$](lusztig-vs-hermitian-bar.md) — involution split for complex q
+- [The pre-Archimedean aether is polymorphic in its base ring](../mass-theory/q-zero-complex-extension.md) — aether polymorphism
+- [Lusztig bar vs Hermitian-$\ast$](../mass-theory/lusztig-vs-hermitian-bar.md) — involution split for complex q
 - [Im(q) is not the EM / P_skew channel — distinct mechanisms](rem-im-q-vs-p-skew.md) — the distinction from P_skew
 - [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md) — modulus projection

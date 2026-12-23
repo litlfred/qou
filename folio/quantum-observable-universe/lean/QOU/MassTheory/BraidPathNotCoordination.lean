@@ -1,7 +1,7 @@
 /-
 # The braid's `A − 1` is an edge count; the block's `A − 1` is a vertex degree
 
-`content/.../mass-theory/bk-coordination-multiplicity.md` sets the open
+`content/.../mass-habiro-plancherel/bk-coordination-multiplicity.md` sets the open
 many-body multiplicity to the **per-nucleon coordination number** `z(A) = A − 1`
 — in its own words *"the number of nucleon–nucleon bonds incident to one nucleon
 in the fully coordinated cluster"* — and reads it off AME2020

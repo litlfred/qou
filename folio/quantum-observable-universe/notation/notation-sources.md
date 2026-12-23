@@ -32,7 +32,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 |----------|-------|---------|
 | Particle notation | [sec:particle-knot-notation](#sec:particle-knot-notation) | [Particles](#chap:particles-defined) |
 | Physics notation and partially applied slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | [Particles](#chap:particles-defined) |
-| Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | [Mass Analysis](#chap:mass-theory) |
+| Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | [Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower](#chap:mass-habiro-plancherel) |
 | Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-atlas-registry](#rem:recursive-atom-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
 | Notation and conventions | [tm-notation](#tm-notation) | [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms) |
 

@@ -7,7 +7,7 @@ reached the second band independently and first.
 
 TWO BANDS ARE NOW IN THE CORPUS FOR THE SAME NUMBER:
 
-  (1) EXPERIMENTAL, `mass-theory/rem-qstar-decay-sector-q0.md:43`
+  (1) EXPERIMENTAL, `mass-archimedean-realisation/rem-qstar-decay-sector-q0.md:43`
       sigma_exp(c_3) = sigma(Q_beta)/(Q_N2 * u^3) = +/- 1.262   (61 % of |c_3|)
       -> "the absence of a measurement ... every candidate constant in
           [0.807, 3.331] agrees at least as well"

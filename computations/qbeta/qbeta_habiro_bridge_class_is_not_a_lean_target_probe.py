@@ -8,7 +8,7 @@ Bean `qou-cds1`. Scope-(a) for the arithmetic; the Lean results are exact
 ## The target
 
 `QOU.BraidKnot.QbetaHabiroTaylorBridgeClass`
-(`mass-theory/habiro-precision-ladder-equivalence.lean`) is the §3b-cond class
+(`mass-archimedean-realisation/habiro-precision-ladder-equivalence.lean`) is the §3b-cond class
 carrying the OPEN identification of the Q_beta precision-ladder coefficients
 with the Habiro Taylor coefficients:
 

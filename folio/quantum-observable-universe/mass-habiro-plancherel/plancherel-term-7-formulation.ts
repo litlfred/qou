@@ -67,7 +67,7 @@ export default conjecture({
       date: "2026-08-07",
       body:
         "**§7c base-ring note (archimedean specialisation).** " +
-        "The Lean module `mass-theory/plancherel-term-7-formulation.lean` " +
+        "The Lean module `mass-habiro-plancherel/plancherel-term-7-formulation.lean` " +
         "uses `Real.exp`, `Real.log`. These are real-analytic constructs " +
         "with no generic-`CommRing` counterpart, so the `ℝ` " +
         "specialisation is forced by the statement itself rather than " +

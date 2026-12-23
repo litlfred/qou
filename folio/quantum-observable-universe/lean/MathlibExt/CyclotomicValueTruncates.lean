@@ -6,7 +6,7 @@ import Mathlib.Algebra.Ring.Defs
 
 Structural core supporting
 `prop:habiro-residue-sum-equivalence`
-(`content/.../mass-theory/habiro-residue-sum-equivalence.md`) and the audit
+(`content/.../mass-archimedean-realisation/habiro-residue-sum-equivalence.md`) and the audit
 `docs/audits/2026-07-18-residue-habiro-tail-algebraic-not-analytic.md`.
 
 The identity between the Habiro cyclotomic expansion `Σ_m a_m (q;q)_m` and the

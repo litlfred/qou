@@ -25,7 +25,7 @@ theorem qInt_barEven (n : ℕ) :
   rw [← neg_div_neg_eq, neg_sub, neg_sub]
 
 /-- **`prop:brunnian-binding-channel`.** -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/brunnian-binding-channel.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/brunnian-binding-channel.md
 theorem brunnian_binding_channel :
     -- decomposition into the signed and count channels
     (∀ (np nn : ℕ) (q : ℝ), pairEnergy np nn q = signedChannel np nn q + countChannel np nn q) ∧

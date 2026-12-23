@@ -113,7 +113,7 @@ theorem jonesWeightD_diag_succ (q : R) (a : ℕ) : jonesWeightD q a (a + 1) = 0 
 /-- **The Wedderburn–Bratteli recursion (convention D).** Restricting the trace
 from `H_{n+1}` to `H_n` sums the weights over the Bratteli edges out of
 `(a, b)`: `y_(a,b) = y_(a+1,b) + y_(a,b+1)`. -/
--- Ref: [leitner2026] mass-theory/wedderburn-bratteli-recursion.md
+-- Ref: [leitner2026] mass-archimedean-realisation/wedderburn-bratteli-recursion.md
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 theorem wedderburn_bratteli_recursion {q : R} (hq : q ≠ 0) (h2 : q + q⁻¹ ≠ 0)
     (a b : ℕ) :

@@ -5,7 +5,7 @@ ladder's convention-dependence is one additive phase in rung 1, and that phase
 is exactly the gap between the inadmissible baseline and the admissible one.
 
 # Ref: .beans/qou-cds1--s1-science-re-derive-the-qbeta-ck-ladder-under-d-n.md
-# Ref: folio/quantum-observable-universe/mass-theory/q-beta-categorical-precision-ladder.md
+# Ref: folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.md
 # Ref: folio/quantum-observable-universe/lean/QOU/QBeta/MarkovZFullBarCondition.lean
 # Ref: docs/audits/2026-08-26-qbeta-epsilon-is-inadmissible-under-convention-d.md
 

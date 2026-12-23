@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.BraidKnot.frobenius_antipode_unifies — Kazhdan–Lusztig bar-semilinear `σᵢ ↦ σᵢ⁻¹`
 
 Canonical Lean for content block
-[`ident:frobenius-antipode-unifies-chirality-and-tower`](../../../mass-theory/frobenius-antipode-unifies-chirality-and-tower.md).
+[`ident:frobenius-antipode-unifies-chirality-and-tower`](../../../mass-archimedean-realisation/frobenius-antipode-unifies-chirality-and-tower.md).
 
 ## Group-level inverse vs. Hecke Kazhdan–Lusztig bar-semilinearity (`TN-6`)
 
@@ -24,7 +24,7 @@ Canonical Lean for content block
      `tr_{M,q}(σᵢ⁻¹) = z_D(q) - (q - q⁻¹) = z_D(q⁻¹) = q⁻⁴ z_D(q)`.
 
 -- Ref: [kazhdan-lusztig1979] https://doi.org/10.1007/BF01390031 (bar involution on Hecke algebras)
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/frobenius-antipode-unifies-chirality-and-tower.md
 -/
 
 namespace QOU.BraidKnot

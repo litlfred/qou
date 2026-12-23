@@ -61,7 +61,7 @@ THREE CAVEATS, each of which limits the claim
        * The corpus nowhere identifies that SU_q(2) fundamental with nucleon
          isospin. Grepped for it in content/ and docs/: zero hits.
        * Nucleon flavour enters by a DIFFERENT mechanism entirely.
-         `mass-theory/flavor-split-habiro-derivation.md` derives the p/n split
+         `mass-archimedean-realisation/flavor-split-habiro-derivation.md` derives the p/n split
          from a CROSSING REVERSAL -- the Hopf antipode S(T_w) = T_{w^-1}, with
          sigma_1^3 - sigma_1^-3 = q^3 - q^-3 exactly. Flavour is a property of
          the braid WORD, not an index on the fibre.

@@ -10,8 +10,8 @@ with its producer (which sits in ``_deprecated/``):
 | consumer | kind |
 |---|---|
 | ``binding_a3plus_joint_ji_combiner.py:112`` (``["tables_by_n"]``) | live producer |
-| ``mass-theory/alpha-k-derivation-procedure-proof.md`` | content block |
-| ``mass-theory/wedderburn-bratteli-recursion.lean`` | content block sibling |
+| ``mass-archimedean-realisation/alpha-k-derivation-procedure-proof.md`` | content block |
+| ``mass-archimedean-realisation/wedderburn-bratteli-recursion.lean`` | content block sibling |
 | ``mass-theory/wedderburn-bratteli-recursion-proof.md`` | content block |
 
 ## What changes

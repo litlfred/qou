@@ -14,7 +14,7 @@ export default proof({
     {
       kind: "status",
       date: "2026-12-15",
-      body: "Rewritten for the sign-twist restatement (PR #14954). The earlier crystal-model sketch is in fsh-guts at retired-blocks/mass-theory/crystal-isospin-degeneracy-proof.md.",
+      body: "Rewritten for the sign-twist restatement (PR #14954). The earlier crystal-model sketch is in fsh-guts at retired-blocks/mass-archimedean-realisation/crystal-isospin-degeneracy-proof.md.",
     },
   ],
 });

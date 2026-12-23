@@ -2,7 +2,7 @@
 """per_braid_tower.py — convergent per-braid brane tower for nuclear binding.
 
 Implements the CONVERGENT per-braid form of `conj:per-braid-mass-tower`
-(folio/quantum-observable-universe/mass-theory/per-braid-mass-tower.md),
+(folio/quantum-observable-universe/mass-archimedean-realisation/per-braid-mass-tower.md),
 replacing the DIVERGENT per-generator `binding_3A_tower` / `mass_from_tower`
 (deuteron B ≈ 6.9M MeV — the superseded `ident:mass-endomorphism-tower`
 Φ_q-of-per-generator-product form).

@@ -19,7 +19,7 @@ class was inhabited by `Unit` and zero (bean `qou-z9ws`).
 
 1. The content block's `lean.ref` is `qou:QOU.BraidsAndKnots.demazure_fiber_markov_trace`, and per AGENTS.md §0a
    resolution checks the **sibling first** — so the block already resolves to
-   [`mass-theory/demazure-fiber-markov-trace.lean`](../../mass-theory/demazure-fiber-markov-trace.lean),
+   [`mass-archimedean-realisation/demazure-fiber-markov-trace.lean`](../../mass-archimedean-realisation/demazure-fiber-markov-trace.lean),
    never to this file.
 2. That sibling carries the real formalisation: `demazureRatio`, `demazureFiberMarkovTrace`, `demazure_at_w0_equals_y_lambda`, `demazure_principal_specialization_eq_schur`, `demazure_fiber_markov_trace_witness_scope`.
 3. **Nothing imports this module** and nothing else in `content/` names the

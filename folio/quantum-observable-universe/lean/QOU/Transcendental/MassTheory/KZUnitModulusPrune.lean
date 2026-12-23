@@ -5,7 +5,7 @@ import QOU.Transcendental.MassTheory.KZUnitModulusPrune.UnitModulusNeRealGtOne
 
 Option **C-prune** of `docs/audits/2026-09-06-step-2-plan-hecke-monodromy.md`. The corpus's prose
 says the substrate connection is Knizhnik–Zamolodchikov, "flat at `q₀`", with monodromy the
-`U_q(su₂)` R-matrix and `q = e^{2πi/(k+2)}` (`mass-theory/lifted-crossing-locality.md:15`,
+`U_q(su₂)` R-matrix and `q = e^{2πi/(k+2)}` (`mass-archimedean-realisation/lifted-crossing-locality.md:15`,
 `vertex-operator-dictionary.md:1,3`). Kohno–Drinfeld monodromy of a KZ connection at a **real**
 level has eigenvalues of the form `exp(iθ)`, `θ ∈ ℝ`, hence of **modulus one**; the substrate pin
 `q₀ ≈ 1.11` is real and greater than one. So no such eigenvalue equals `q₀`: either the level is

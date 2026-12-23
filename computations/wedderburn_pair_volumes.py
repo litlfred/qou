@@ -37,7 +37,7 @@ float literals, h/q0/qi were the float64 hecke_core constants, the LP
 inputs were np.asarray(dtype=float) and every witness value went through
 float() (QA re-adjudication 2026-11-20).
 
-# Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/knot-operator-lp-selection.md
+# Ref: [leitner2026] folio/quantum-observable-universe/mass-habiro-plancherel/knot-operator-lp-selection.md
 """
 from __future__ import annotations
 

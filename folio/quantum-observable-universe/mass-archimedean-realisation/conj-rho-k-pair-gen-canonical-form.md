@@ -24,7 +24,7 @@ $$
 |---|---|---|
 | Naive log-additive | $\alpha z^2 \sum \ln\|V_i V_j\|$ | Degrades vs LO + single-gen |
 | Wedderburn-decomposed | $\alpha z^2 \sum \|V_i V_j\|_{\text{Wedderburn}}$ (with $w_{sym}, w_{std}, w_{alt}$) | Degrades (wrong functional form) |
-| Six-term theorem $T_3$ | $-z^2 \sum \text{Li}_2^q(-\|V_i V_j\|)$ | Expected per [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-theory/knot-mass-formula-unified.md); wiring pending |
+| Six-term theorem $T_3$ | $-z^2 \sum \text{Li}_2^q(-\|V_i V_j\|)$ | Expected per [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-archimedean-realisation/knot-mass-formula-unified.md); wiring pending |
 
 The Kashaev-limit form (six-term $T_3$) provides the anticipated canonical form. Its derivation as a leading-order expansion in $\hbar_q$ remains incomplete. This must parallel the single-generator Kashaev derivation $\alpha \sum \ln|V_i|$.
 
@@ -36,7 +36,7 @@ The Kashaev-limit form (six-term $T_3$) provides the anticipated canonical form.
 | $f_2 = -\text{Li}_2^q(-\|V_i V_j\|) \cdot z^2$ | Conjectural | Matches six-term $T_3$; derivation pending |
 | Naive log-additive form | Refuted | Numerical pair-generator extension |
 | Wedderburn-coupled form | Partial | Correct Wedderburn weights, wrong functional form |
-| Six-term theorem [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-theory/knot-mass-formula-unified.md) | Theorem | Proved independently |
+| Six-term theorem [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-archimedean-realisation/knot-mass-formula-unified.md) | Theorem | Proved independently |
 
 **Wedderburn-coupling structure**
 
@@ -63,7 +63,7 @@ The open requirement is the functional form $f_2$. The naive logarithmic form $\
 
 **Dependencies**
 
-- [Canonical operator-level lepton-mass-tower formula](../mass-theory/lepton-mass-tower-canonical.md): The lepton-sector variant. It depends on the graded-expansion formalism but evaluates at $Z = N = 0$, nullifying the atomic LO piece. It requires its own dimensional factor $\xi_\ell(q)$.
+- [Canonical operator-level lepton-mass-tower formula](../mass-archimedean-realisation/lepton-mass-tower-canonical.md): The lepton-sector variant. It depends on the graded-expansion formalism but evaluates at $Z = N = 0$, nullifying the atomic LO piece. It requires its own dimensional factor $\xi_\ell(q)$.
 - [Mass endomorphism conjecture](../mass-endomorphism/mass-endomorphism-conjecture.md): The unifying closed-form mass element $\Phi_{\text{mass}}(W) \in H_{3A}(q)$. The present conjecture restricts this to the pair level.
 
 **Resolution path**
@@ -71,7 +71,7 @@ The open requirement is the functional form $f_2$. The naive logarithmic form $\
 Deriving the canonical $f_2$ yields four consequences:
 1. This conjecture elevates to a theorem.
 2. The open status of [graded expansion of $\rho_K$](rho-k-graded-expansion.md) §pair-gen resolves to proved.
-3. Downstream conjectures become reachable, specifically [Canonical operator-level lepton-mass-tower formula](../mass-theory/lepton-mass-tower-canonical.md).
+3. Downstream conjectures become reachable, specifically [Canonical operator-level lepton-mass-tower formula](../mass-archimedean-realisation/lepton-mass-tower-canonical.md).
 4. The $\mathfrak{Q}_\beta$ residual closure direction becomes tractable.
 
 **Archimedean specialization**

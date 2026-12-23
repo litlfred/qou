@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 # QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
 
 **Canonical declaration** for content block at
-[`quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.ts`](quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.ts).
+[`quantum-observable-universe/mass-archimedean-realisation/frobenius-self-duality-forces-lp-dual-extraction.ts`](quantum-observable-universe/mass-archimedean-realisation/frobenius-self-duality-forces-lp-dual-extraction.ts).
 
 Formalises the manuscript proposition for any algebra on which the trace is
 non-degenerate (taken as a field of the carrier). Under convention D the Markov
@@ -92,6 +92,6 @@ def matrixModel (n : ℕ) (R : Type*) [CommRing R] :
 
 end FrobeniusSelfDualityForcesLPDualExtraction
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/frobenius-self-duality-forces-lp-dual-extraction.ts
 
 end QOU.BraidsAndKnots

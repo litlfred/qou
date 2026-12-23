@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.Span.Basic
 # Confinement: the centre projection and the Frobenius integral
 
 Moved 2026-11-21 from the content-block sibling
-`mass-theory/confinement-categorical.lean`, which shadowed the canonical
+`mass-habiro-plancherel/confinement-categorical.lean`, which shadowed the canonical
 declaration `QOU.WedderburnMass.confinement_categorical`
 (`WedderburnMass/confinement_categorical.lean`) because the `lean.ref`
 resolver picks a sibling by path (QA on #8888). The results here are

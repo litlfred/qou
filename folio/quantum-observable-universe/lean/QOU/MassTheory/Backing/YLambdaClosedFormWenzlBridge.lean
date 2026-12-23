@@ -47,7 +47,7 @@ theorem q_mul_wenzlZR_mul (q : K) (hq : IsUnit q) (hq2 : GenericUnits q) {t : �
           * levelBracket t (q ^ 2)) * hqq
 
 /-- **`prop:y-lambda-closed-form-wenzl-bridge`.** -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/y-lambda-closed-form-wenzl-bridge.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.md
 theorem y_lambda_closed_form_wenzl_bridge (q qi : K) (hqi : q * qi = 1)
     (hq2 : GenericUnits q) {r : ℕ} (hr : r ≠ 0) :
     q * wenzlZR q r = (q ^ 2) ^ r * (1 - q ^ 2) * Ring.inverse (1 - (q ^ 2) ^ r) ∧
