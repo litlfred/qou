@@ -5,6 +5,6 @@ export default proof({
   of: "thm:jones-markov-trace",
   title: "Proof of existence, uniqueness and the block weights of the Markov trace",
   uses: ["thm:jones-markov-trace", "thm:markov-trace-ring-level", "prop:r-matrix-braiding-structure", "prop:hoefsmit-seminormal-form"],
-  cites: ["jones1987", "jimbo1986", "temperley-lieb1971"],
+  cites: ["jones1987", "jimbo1986"],
   lean: { ref: "qou:QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace" },
 });

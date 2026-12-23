@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Wedderburn--Bratteli recursion for Jones--Markov weights $y_\\lambda$ at $H_n(R, q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-explicit-alpha-k-h3"
+    "papers/quantum-observable-universe/blocks/prop-explicit-alpha-k-h3",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-wedderburn-bratteli-recursion"
@@ -29,7 +30,7 @@
     "hoefsmit",
     "structural-derivation"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnBratteliRecursion.wedderburn_bratteli_recursion_full",
+  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnBratteliRecursion.markov_weights_bratteli",
   "text": "wedderburn-bratteli-recursion.md",
   "leanSource": "wedderburn-bratteli-recursion.lean",
   "provenance": "authored"

@@ -214,7 +214,7 @@ def taylor_coeffs(F: Callable[[mpf], mpf], k_max: int,
     For each k in 2..k_max,
         c_k = F^(k)(0) / k!,
     and the k-th derivative at 0 is approximated by the k-th finite
-    central difference at small step.  Step 1e-8 with mp.dps=70 gives
+    central difference at small step.  Step 1e-8 at 70 dps gives
     ample headroom for k ≤ 5 (the residual is ~step²·F^(k+2)/12,
     well below ppm).
 

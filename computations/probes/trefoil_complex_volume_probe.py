@@ -57,10 +57,8 @@ import hashlib
 import json
 import subprocess
 from datetime import datetime, timezone
-from decimal import Decimal, getcontext
+from decimal import Decimal, localcontext
 from pathlib import Path
-
-getcontext().prec = 60
 
 # PROTON-pinned substrate modulus — q₀ ≈ 1.10997858275138080759…
 #
@@ -99,6 +97,12 @@ def _sci(d: Decimal, n: int = 30) -> str:
 
 
 def compute() -> dict:
+    with localcontext() as _ctx:
+        _ctx.prec = max(60, _ctx.prec)
+        return _compute()
+
+
+def _compute() -> dict:
     q = Q0
     h = q - 1 / q                      # h = q − q⁻¹
     rootq = q.sqrt()
@@ -138,6 +142,12 @@ def compute() -> dict:
 
 
 def main() -> None:
+    with localcontext() as _ctx:
+        _ctx.prec = max(60, _ctx.prec)
+        return _main()
+
+
+def _main() -> None:
     started = datetime.now(timezone.utc)
     data = compute()
 

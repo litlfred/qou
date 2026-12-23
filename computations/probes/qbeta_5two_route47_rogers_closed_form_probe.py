@@ -63,7 +63,11 @@ import json
 import pathlib
 
 from mpmath import (arg, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog,
-                    polyroots, pslq, re)
+                    pslq, re)
+
+if str(pathlib.Path(__file__).resolve().parent.parent) not in _qou_sys.path:
+    _qou_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 Y_CUBIC = [1, -2, 3, -1]
 PLASTIC = [1, 0, -1, -1]
@@ -82,9 +86,10 @@ def main() -> int:
     mp.dps = 60
     gates = []
 
-    rs = polyroots(Y_CUBIC, maxsteps=900, extraprec=3500)
+    # Exact algebraic roots over Q (exact_algebraic, sdx8)
+    rs = all_roots_mp(Y_CUBIC)
     y1 = [r for r in rs if im(r) > mpf(10) ** -45][0]
-    rr = polyroots(PLASTIC, maxsteps=800, extraprec=3000)
+    rr = all_roots_mp(PLASTIC)
     rho1 = [r for r in rr if im(r) > mpf(10) ** -45][0]
     Th = arg(rho1)
 

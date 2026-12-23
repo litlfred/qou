@@ -86,10 +86,11 @@ def main():
     alpha_eff = alpha - b * hbar ** 2 / 2
     Q_N3 = Q_A * cos(alpha_eff) * (1 - b ** 2 * hbar ** 4) * (1 + c3 * b ** 3 * hbar ** 6)
 
-    c4 = float(-(Q_N3 - Q_codata) / (b ** 4 * hbar ** 8 * Q_N3))
+    c4 = -(Q_N3 - Q_codata) / (b ** 4 * hbar ** 8 * Q_N3)
     Q_N4 = Q_N3 * (1 + c4 * b ** 4 * hbar ** 8)
 
-    residual_ppQ = float((Q_N4 - Q_codata) / Q_codata * 1e15)
+    residual_ppQ = (Q_N4 - Q_codata) / Q_codata * mpf("1e15")
+    q_n3_ppb = (Q_N3 - Q_codata) / Q_codata * mpf("1e9")
 
     wb = WitnessBuilder("qbeta-1ppq-achieved", engine="mpmath")
     wb.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
@@ -99,9 +100,9 @@ def main():
         "Pattern: c_2 = c_4 ~ -1 (even = geometric)."
     )
 
-    wb.add_data("Q_N3_ppb", str(float((Q_N3 - Q_codata) / Q_codata * 1e9)))
-    wb.add_data("c_4_extracted", str(c4))
-    wb.add_data("Q_N4_ppQ", str(residual_ppQ))
+    wb.add_data("Q_N3_ppb", mp.nstr(q_n3_ppb, 50))
+    wb.add_data("c_4_extracted", mp.nstr(c4, 50))
+    wb.add_data("Q_N4_ppQ", mp.nstr(residual_ppQ, 50))
     wb.add_data("pattern", "even rungs geometric (c_2=c_4~-1), odd topological (c_1=cos, c_3=J-hbar^2)")
     wb.add_data("caveat", "c_4 extracted from CODATA residual, not independently derived")
     wb.add_data("normalisation_artifact_warning", (
@@ -123,9 +124,9 @@ def main():
 
     wb.add_assertion(
         "below_1ppQ",
-        computed=abs(residual_ppQ),
-        expected=0,
-        tolerance=1,
+        computed=mp.nstr(abs(residual_ppQ), 50),
+        expected="0",
+        tolerance="1",
         unit="ppQ",
         source="Q_beta at N=4 vs CODATA",
     )
@@ -134,11 +135,11 @@ def main():
 
     print("=== Q_BETA: 1 ppQ ACHIEVED ===")
     print()
-    print(f"N=3: {float((Q_N3-Q_codata)/Q_codata*1e9):.2f} ppb = {float((Q_N3-Q_codata)/Q_codata*1e15):.0f} ppQ")
-    print(f"c_4 = {c4:.6f} (extracted, near -1)")
-    print(f"N=4: {residual_ppQ:.2f} ppQ")
+    print(f"N=3: {float(q_n3_ppb):.2f} ppb = {float((Q_N3-Q_codata)/Q_codata*mpf('1e15')):.0f} ppQ")
+    print(f"c_4 = {float(c4):.6f} (extracted, near -1)")
+    print(f"N=4: {float(residual_ppQ):.2f} ppQ")
     print()
-    print(f"Pattern: c_2 = -1.000 (proved), c_4 = {c4:.3f} (extracted)")
+    print(f"Pattern: c_2 = -1.000 (proved), c_4 = {float(c4):.3f} (extracted)")
     print(f"Even rungs: geometric (~-1)")
     print(f"Odd rungs: topological (c_1=cos, c_3=J-hbar^2)")
 

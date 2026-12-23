@@ -53,6 +53,12 @@ def split(chi):
 
 
 def main() -> int:
+    import mpmath as mp
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     log("Arm 1: operators commuting with diag(q^nu, q^nd)")
     E = sp.Matrix(2, 2, sp.symbols("e00 e01 e10 e11"))
     nu, nd = 1, -1
@@ -124,7 +130,6 @@ def main() -> int:
 
     log("Numbers at the proton q0 (70 dps) — comparison only")
     from qou_substrate.constants import q_at, M_E_MEV_STR, Q_NEUTRON_MEV_STR  # noqa: PLC0415
-    mp.mp.dps = 70
     q0 = mp.mpf(q_at(70))
     me = mp.mpf(M_E_MEV_STR)
     qbeta = mp.mpf(Q_NEUTRON_MEV_STR)

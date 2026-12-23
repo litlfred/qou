@@ -48,7 +48,7 @@ import importlib.util
 import pathlib
 import mpmath as mp
 
-mp.mp.dps = 30
+_WORK_DPS = 30
 NMAX = 12
 
 
@@ -64,6 +64,11 @@ def _load_reach():
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     reach = _load_reach()
     cl = reach._load_cl()
 

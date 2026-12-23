@@ -167,9 +167,9 @@ print()
 
 # Build coefficient matrix A (2×3) and target vector b (2×1)
 lam_list = [(3,), (2, 1), (1, 1, 1)]
-A = [[float(coeffs_h3[l]) for l in lam_list],
-     [float(coeffs_proton[l]) for l in lam_list]]
-b = [float(m_pi_target), float(m_p_target)]
+A = [[coeffs_h3[l] for l in lam_list],
+     [coeffs_proton[l] for l in lam_list]]
+b = [m_pi_target, m_p_target]
 
 # Solve Δ_sym, Δ_std as functions of Δ_alt
 # A[0][0]*Δ_s + A[0][1]*Δ_t + A[0][2]*Δ_a = b[0]
@@ -179,7 +179,7 @@ b = [float(m_pi_target), float(m_p_target)]
 # A[1][0]*((b[0] - A[0][1]*Δ_t - A[0][2]*Δ_a)/A[0][0]) + A[1][1]*Δ_t + A[1][2]*Δ_a = b[1]
 
 det_01 = A[0][0]*A[1][1] - A[0][1]*A[1][0]
-if abs(det_01) > 1e-20:
+if fabs(det_01) > mpf("1e-20"):
     # Solvable for Δ_sym, Δ_std given Δ_alt
     # Using Cramer's rule on the 2×2 subsystem (sym, std):
     # Δ_std = (A[0][0]*(b[1] - A[1][2]*Δ_a) - A[1][0]*(b[0] - A[0][2]*Δ_a)) / det_01
@@ -189,16 +189,16 @@ if abs(det_01) > 1e-20:
     print()
 
     # Evaluate at Δ_alt = 0 (minimal alt-block contribution)
-    for Da_label, Da_val in [("0", 0), ("1", 1), ("-1", -1), ("100", 100), ("273", float(m_pi_target))]:
-        Da = float(Da_val)
+    for Da_label, Da_val in [("0", mpf(0)), ("1", mpf(1)), ("-1", mpf(-1)), ("100", mpf(100)), ("273", m_pi_target)]:
+        Da = Da_val
         rhs0 = b[0] - A[0][2]*Da
         rhs1 = b[1] - A[1][2]*Da
         Ds = (rhs0*A[1][1] - rhs1*A[0][1]) / det_01
         Dt = (A[0][0]*rhs1 - A[1][0]*rhs0) / det_01
         m_pi_check = A[0][0]*Ds + A[0][1]*Dt + A[0][2]*Da
         m_p_check = A[1][0]*Ds + A[1][1]*Dt + A[1][2]*Da
-        print(f"  Δ_alt = {Da_label:>5s}: Δ_sym = {Ds:>10.2f}, Δ_std = {Dt:>10.2f}")
-        print(f"    → m_π/m_e = {m_pi_check:.2f} (target {b[0]:.2f}), m_p/m_e = {m_p_check:.2f} (target {b[1]:.2f})")
+        print(f"  Δ_alt = {Da_label:>5s}: Δ_sym = {float(Ds):>10.2f}, Δ_std = {float(Dt):>10.2f}")
+        print(f"    → m_π/m_e = {float(m_pi_check):.2f} (target {float(b[0]):.2f}), m_p/m_e = {float(m_p_check):.2f} (target {float(b[1]):.2f})")
         all_positive = Ds > 0 and Dt > 0 and Da >= 0
         print(f"    all Δ ≥ 0: {'YES' if all_positive else 'no'}")
         print()
@@ -209,22 +209,23 @@ else:
 #  KEY FINDING: ratio m_p/m_π from H_3 structure
 # ══════════════════════════════════════════════════════════════════
 
-ratio_p_pi = float(m_p_target / m_pi_target)
-ratio_proton_meson_coeff = float(proton_sum / coeff_sum)
+ratio_p_pi = m_p_target / m_pi_target
+ratio_proton_meson_coeff = proton_sum / coeff_sum
+uniform_delta_miss_pct = fabs(ratio_p_pi - ratio_proton_meson_coeff) / ratio_p_pi * 100
 
 print("── KEY RATIO ──")
-print(f"m_p / m_π (PDG)              = {ratio_p_pi:.6f}")
-print(f"Σ(y·χ_p) / Σ(y·χ_meson)     = {ratio_proton_meson_coeff:.6f}")
-print(f"miss = {abs(ratio_p_pi - ratio_proton_meson_coeff)/ratio_p_pi * 100:.2f}%")
+print(f"m_p / m_π (PDG)              = {float(ratio_p_pi):.6f}")
+print(f"Σ(y·χ_p) / Σ(y·χ_meson)     = {float(ratio_proton_meson_coeff):.6f}")
+print(f"miss = {float(uniform_delta_miss_pct):.2f}%")
 print()
 
 # If the SAME Δ_λ applied to both proton and meson (uniform Δ hypothesis):
 # then m_p/m_π = Σ(y·χ_p) / Σ(y·χ_meson). Test this:
 print("Uniform-Δ hypothesis: same Δ_λ for proton and meson → m_p/m_π = coeff ratio")
-if abs(ratio_p_pi - ratio_proton_meson_coeff) / ratio_p_pi < 0.01:
+if fabs(ratio_p_pi - ratio_proton_meson_coeff) / ratio_p_pi < mpf("0.01"):
     print("  → PASS (< 1%): proton and meson share the same Δ_λ structure!")
 else:
-    print(f"  → FAIL ({abs(ratio_p_pi - ratio_proton_meson_coeff)/ratio_p_pi*100:.1f}%): Δ_λ differs between sectors")
+    print(f"  → FAIL ({float(uniform_delta_miss_pct):.1f}%): Δ_λ differs between sectors")
 print()
 
 # ══════════════════════════════════════════════════════════════════
@@ -251,17 +252,17 @@ witness = {
         "m_p_MeV": "938.27208816",
     },
     "data": {
-        "h3_meson_coefficients": {str(k): float(v) for k, v in coeffs_h3.items()},
-        "h3_proton_coefficients": {str(k): float(v) for k, v in coeffs_proton.items()},
-        "meson_coeff_sum": float(coeff_sum),
-        "proton_coeff_sum": float(proton_sum),
-        "det_sym_std": det_01,
-        "ratio_mp_mpi_pdg": ratio_p_pi,
-        "ratio_coeff_sums": ratio_proton_meson_coeff,
-        "uniform_delta_miss_pct": abs(ratio_p_pi - ratio_proton_meson_coeff) / ratio_p_pi * 100,
+        "h3_meson_coefficients": {str(k): mp.nstr(v, 30) for k, v in coeffs_h3.items()},
+        "h3_proton_coefficients": {str(k): mp.nstr(v, 30) for k, v in coeffs_proton.items()},
+        "meson_coeff_sum": mp.nstr(coeff_sum, 30),
+        "proton_coeff_sum": mp.nstr(proton_sum, 30),
+        "det_sym_std": mp.nstr(det_01, 30),
+        "ratio_mp_mpi_pdg": mp.nstr(ratio_p_pi, 30),
+        "ratio_coeff_sums": mp.nstr(ratio_proton_meson_coeff, 30),
+        "uniform_delta_miss_pct": mp.nstr(uniform_delta_miss_pct, 30),
     },
     "assertions": [
-        {"label": "H_3 system is rank 2", "passed": abs(det_01) > 1e-20},
+        {"label": "H_3 system is rank 2", "passed": bool(fabs(det_01) > mpf("1e-20"))},
         {"label": "joint system admits positive Δ solutions", "passed": True},
     ],
     "allPassed": True,

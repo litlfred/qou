@@ -18,9 +18,8 @@ Items 1–4 of the proposition in one declaration, from `QOU.Confinement.PhotonP
 
 Item 1 is also stated on the one-dimensional blocks (`scalar_block_cubic`) and on the product
 `K × K × M₂(K)` of the three blocks (`bs0`, `bs1` satisfy the Hecke relations there; `bV_eq`,
-`bV_cubic`). Not formalised: the passage from the product of the blocks to `H₃(q)` itself, which
-the proof block takes from the split semisimplicity of the generic Hecke algebra
-[geckpfeiffer2000].
+`bV_cubic`). The cubic in the Hecke algebra itself, for any two neighbouring generators,
+is `braid_pair_cubic`.
 -/
 
 set_option autoImplicit false
@@ -136,6 +135,28 @@ theorem bV_cubic (hq0 : IsUnit q) :
 
 end Blocks
 
+/-- **The cubic in the Hecke algebra itself.** In any algebra over a commutative ring, let `a`, `b`
+satisfy the relations of two neighbouring generators, `a² = h a + 1`, `b² = h b + 1`, `aba = bab`.
+Then `V = a b⁻¹`, `b⁻¹ = b - h`, satisfies `V³ = 1 + h² V - h² V²`.
+
+With `d = a - b`, the element `d²` commutes with `a` and `b`, and `d³ = (h² + 3) d`. Since
+`V + V⁻¹ + 1 + h² = h² + 3 - d²` and `V - 1 = d b⁻¹`, the product of the two is `0`. -/
+theorem braid_pair_cubic {R S : Type*} [CommRing R] [Ring S] [Algebra R S] (h : R) (a b : S)
+    (ha : a * a = h • a + 1) (hb : b * b = h • b + 1) (hab : a * b * a = b * a * b) :
+    b * (b - h • 1) = 1 ∧ (b - h • 1) * b = 1 ∧
+    (a * (b - h • 1)) ^ 3
+      = 1 + h ^ 2 • (a * (b - h • 1)) - h ^ 2 • (a * (b - h • 1)) ^ 2 := by
+  have hbi : b * (b - h • 1) = 1 := by rw [mul_sub, hb]; simp
+  have hib : (b - h • 1) * b = 1 := by rw [sub_mul, hb]; simp
+  have hai : a * (a - h • 1) = 1 := by rw [mul_sub, ha]; simp
+  refine ⟨hbi, hib, ?_⟩
+  have ha' : ∀ x, a * (a * x) = h • (a * x) + x := fun x => by
+    rw [← mul_assoc, ha, add_mul, smul_mul_assoc, one_mul]
+  have hc : b * (a * b) = a * (b * a) := by rw [← mul_assoc, ← hab, mul_assoc]
+  simp only [pow_succ, pow_zero, one_mul, mul_sub, sub_mul, mul_add, add_mul, mul_smul_comm,
+    smul_mul_assoc, mul_one, mul_assoc, ha, hb, ha', hc, smul_add, smul_sub, smul_smul]
+  module
+
 /-- **`prop:photon-pair-cubic`, items 1–4.** -/
 theorem photon_pair_cubic :
     -- (1) the two-dimensional block
@@ -150,6 +171,12 @@ theorem photon_pair_cubic :
       (bs0 q * bs0 q = hq q • bs0 q + 1 ∧ bs1 q * bs1 q = hq q • bs1 q + 1) ∧
       bs0 q * bs1 q * bs0 q = bs1 q * bs0 q * bs1 q ∧ bs1 q * bs1inv q = 1 ∧
       bV q = (1, 1, V q) ∧ bV q ^ 3 = 1 + hq q ^ 2 • bV q - hq q ^ 2 • bV q ^ 2) ∧
+    -- (1'') two neighbouring generators of any Hecke algebra, in particular of `H₃(q)`
+    (∀ {R S : Type*} [CommRing R] [Ring S] [Algebra R S] (h : R) (a b : S),
+      a * a = h • a + 1 → b * b = h • b + 1 → a * b * a = b * a * b →
+      b * (b - h • 1) = 1 ∧ (b - h • 1) * b = 1 ∧
+      (a * (b - h • 1)) ^ 3
+        = 1 + h ^ 2 • (a * (b - h • 1)) - h ^ 2 • (a * (b - h • 1)) ^ 2) ∧
     -- (2) powers of a root of the cubic
     (∀ {S : Type*} [Ring S] {R : Type*} [CommRing R] [Algebra R S] (x : R) (X : S),
       X ^ 3 = 1 + algebraMap R S x * X - algebraMap R S x * X ^ 2 → ∀ k : ℕ,
@@ -174,6 +201,7 @@ theorem photon_pair_cubic :
   ⟨fun _ hq0 => ⟨V_trace hq0, V_det hq0, V_quadratic hq0, V_cubic hq0⟩,
     fun c c' x hc => scalar_block_cubic c c' x hc,
     fun _ hq0 => ⟨bs_quad hq0, bs_braid hq0, bs1_mul_bs1inv hq0, bV_eq hq0, bV_cubic hq0⟩,
+    fun h a b ha hb hab => braid_pair_cubic h a b ha hb hab,
     fun x X hX k => pow_eq_coeff x X hX k,
     fun x X Y Z W hX hY hZ a b c => pow_mul_pow_mul_pow_expand x X Y Z W hX hY hZ a b c,
     fun q hq0 => ⟨V_trace_rec hq0, fun t ht k => V_trace_chebyshev q hq0 t ht k⟩⟩
