@@ -3494,6 +3494,7 @@ import QOU.Transcendental.BraidKnotOctonion.GenBraid.Isotopy
 import BraidKnotOctonion.Topology.PL.GenBraid.WordBridge
 import BraidKnotOctonion.Topology.PL.GenBraid.Refine
 import QOU.BraidsAndKnots.GenBraid.InnerStab
+import QOU.BraidsAndKnots.GenBraid.MarkovHard
 import QOU.BraidsAndKnots.GenBraid.Linear
 import QOU.BraidsAndKnots.GenBraid.Subdivide
 import QOU.BraidsAndKnots.GenBraid.Slab
