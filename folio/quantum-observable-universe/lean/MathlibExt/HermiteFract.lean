@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Data.ZMod.Units
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Rat.Floor
 import Mathlib.Tactic.Linarith
 
@@ -93,5 +95,43 @@ theorem sum_fract_add_div {n : ℕ} (hn : 0 < n) (y : ℚ) :
   simp only [Int.fract, sum_sub_distrib, sum_add_distrib, sum_const, card_range, nsmul_eq_mul]
   rw [hfl, hid]
   ring
+
+/-- `{y + k/n}` only depends on `k` modulo `n`. -/
+theorem fract_add_div_mod {n : ℕ} (hn : 0 < n) (y : ℚ) (k : ℕ) :
+    Int.fract (y + k / n) = Int.fract (y + (k % n : ℕ) / n) := by
+  have hnq : (n : ℚ) ≠ 0 := by exact_mod_cast hn.ne'
+  conv_lhs => rw [← Nat.div_add_mod k n]
+  rw [Nat.cast_add, Nat.cast_mul, add_div, mul_div_cancel_left₀ _ hnq, ← add_assoc,
+    add_right_comm, Int.fract_add_natCast]
+
+/-- A sum over `0, …, n-1` of a function of the residue modulo `n` is a sum over `ZMod n`. -/
+theorem sum_range_eq_sum_zmod {M : Type*} [AddCommMonoid M] {n : ℕ} [NeZero n]
+    (h : ZMod n → M) : ∑ j ∈ range n, h (j : ZMod n) = ∑ x : ZMod n, h x := by
+  obtain ⟨n, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by have := NeZero.pos n; omega⟩
+  rw [← Fin.sum_univ_eq_sum_range (fun i => h (i : ZMod (n + 1)))]
+  exact Fintype.sum_congr _ _ fun i => congrArg h (ZMod.natCast_zmod_val (n := n + 1) i)
+
+/-- **Multiplying the shifts by a unit modulo `n` permutes them.** For `m` prime to `n`,
+`Σ_{j<n} {y + jm/n} = Σ_{j<n} {y + j/n}`. -/
+theorem sum_fract_add_mul_div {n m : ℕ} (hn : 0 < n) (hm : m.Coprime n) (y : ℚ) :
+    ∑ j ∈ range n, Int.fract (y + ((j * m : ℕ) : ℚ) / n) =
+      ∑ j ∈ range n, Int.fract (y + (j : ℚ) / n) := by
+  haveI : NeZero n := ⟨hn.ne'⟩
+  set h : ZMod n → ℚ := fun x => Int.fract (y + (x.val : ℚ) / n)
+  have hk : ∀ k : ℕ, Int.fract (y + (k : ℚ) / n) = h (k : ZMod n) := fun k => by
+    simp only [h, ZMod.val_natCast]
+    exact fract_add_div_mod hn y k
+  simp_rw [hk, Nat.cast_mul]
+  rw [sum_range_eq_sum_zmod (fun x : ZMod n => h (x * (m : ZMod n))), sum_range_eq_sum_zmod h]
+  refine Fintype.sum_equiv (Units.mulRight (ZMod.unitOfCoprime m hm)) (fun x => h (x * (m : ZMod n)))
+    h fun x => ?_
+  rfl
+
+/-- **Hermite's identity with a unit step.** For `m` prime to `n`,
+`Σ_{j<n} {y + jm/n} = {n y} + (n - 1)/2`. -/
+theorem sum_fract_add_mul_div' {n m : ℕ} (hn : 0 < n) (hm : m.Coprime n) (y : ℚ) :
+    ∑ j ∈ range n, Int.fract (y + ((j * m : ℕ) : ℚ) / n) =
+      Int.fract ((n : ℚ) * y) + ((n : ℚ) - 1) / 2 := by
+  rw [sum_fract_add_mul_div hn hm, sum_fract_add_div hn]
 
 end HermiteFract
