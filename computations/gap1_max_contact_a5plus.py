@@ -92,18 +92,26 @@ def main() -> int:
     print(f"  {'iso':<5}{'A':>2}{'maxC=3A−6':>10}{'C(A,2)':>8}{'B_pred=b*·maxC':>15}"
           f"{'B_strong':>10}{'pred/strong':>12}{'residual':>10}")
     rows = {}
+    rows_mp = {}
     for K, (B, Z, A) in ISO.items():
         mc = max_contacts(A)
         c2 = comb(A, 2)
         bs = b_strong(B, Z, A)
         bpred = bstar * mc
-        ratio = float(bpred / bs)
-        resid = float(bs - bpred)
-        rows[K] = dict(A=A, max_contacts=mc, simplex_C_A2=c2, B_strong=float(bs),
-                       B_pred_maxcontact=float(bpred), pred_over_strong=ratio,
-                       residual_manybody=resid, residual_per_nucleon=resid / A)
+        ratio = bpred / bs
+        resid = bs - bpred
+        resid_pn_val = resid / A
+        rows_mp[K] = dict(pred_over_strong=ratio, residual_per_nucleon=resid_pn_val)
+        rows[K] = dict(
+            A=A, max_contacts=mc, simplex_C_A2=c2,
+            B_strong=mp.nstr(bs, 30),
+            B_pred_maxcontact=mp.nstr(bpred, 30),
+            pred_over_strong=mp.nstr(ratio, 30),
+            residual_manybody=mp.nstr(resid, 30),
+            residual_per_nucleon=mp.nstr(resid_pn_val, 30),
+        )
         print(f"  {K:<5}{A:>2}{mc:>10}{c2:>8}{float(bpred):>15.3f}{float(bs):>10.3f}"
-              f"{ratio:>12.3f}{resid:>10.3f}")
+              f"{float(ratio):>12.3f}{float(resid):>10.3f}")
 
     # the three edge-set models at A≥5, side by side
     print(f"\n### Edge-set model comparison at A≥5 (B_pred/B_strong)")
@@ -113,23 +121,23 @@ def main() -> int:
     for K in a5plus:
         B, Z, A = ISO[K]
         bs = b_strong(B, Z, A)
-        r_mc = float(bstar * max_contacts(A) / bs)
-        r_cx = float(bstar * comb(A, 2) / bs)
-        if r_cx > 1.0:
+        r_mc = bstar * max_contacts(A) / bs
+        r_cx = bstar * comb(A, 2) / bs
+        if r_cx > 1:
             simplex_overshoots = True
-        print(f"  {K:<5}{r_mc:>11.3f}{r_cx:>16.3f}")
+        print(f"  {K:<5}{float(r_mc):>11.3f}{float(r_cx):>16.3f}")
 
     # the two structural facts this probe establishes
-    ratios_mc = [rows[K]["pred_over_strong"] for K in a5plus]
-    max_contact_bounded = all(0.5 <= r <= 1.0 for r in ratios_mc)  # bounded, no blow-up
+    ratios_mc = [rows_mp[K]["pred_over_strong"] for K in a5plus]
+    max_contact_bounded = all(mp.mpf("0.5") <= r <= 1 for r in ratios_mc)  # bounded, no blow-up
     print(f"\n### Findings (scope-(a))")
     print(f"  • Max-contact (3A−6, LINEAR in A) ratio at A=5,6,7 = "
-          f"{', '.join(f'{r:.3f}' for r in ratios_mc)} — BOUNDED in [0.5,1], no blow-up.")
+          f"{', '.join(f'{float(r):.3f}' for r in ratios_mc)} — BOUNDED in [0.5,1], no blow-up.")
     print(f"  • Simplex C(A,2) (QUADRATIC) overshoots by A=7: {'YES' if simplex_overshoots else 'no'} "
           f"(C(7,2)=21 > maxC 15). Full a_D^(n)·C(A,n) tower blows up +920% @⁶Li (#3585).")
     print(f"  ⇒ the max-contact restriction (3A−6 < C(A,2) for A≥5) is what tames the pairwise")
     print(f"    backbone at A≥5. Confirms GAP-1's premise: max-contact is the correct edge set.")
-    resid_pn = ', '.join(f"{K} {rows[K]['residual_per_nucleon']:.2f}" for K in a5plus)
+    resid_pn = ', '.join(f"{K} {float(rows_mp[K]['residual_per_nucleon']):.2f}" for K in a5plus)
     print(f"  • Residual/nucleon B_strong−B_pred (many-body/cluster term, GAP-2/GAP-4): "
           f"{resid_pn} MeV/nucleon —")
     print(f"    bounded and roughly per-nucleon-constant (NOT fitted; reported).")
@@ -150,7 +158,7 @@ def main() -> int:
                 "tames the pairwise backbone at A≥5 — confirms GAP-1. Residual = bounded per-"
                 "nucleon many-body/cluster term (GAP-2/GAP-4), reported not fitted. Scope-(a), "
                 "deltahedral geometry, single anchor, no fit, no wiring.")
-            wb.add_data("per_bond_bstar_MeV", float(bstar))
+            wb.add_data("per_bond_bstar_MeV", mp.nstr(bstar, 30))
             wb.add_data("per_isotope", rows)
             wb.add_assertion(
                 name="max_contact_bounded_simplex_overshoots",
@@ -159,7 +167,7 @@ def main() -> int:
                         "(convex deltahedra), B_pred/B_strong is bounded in [0.5,1] at A=5,6,7 "
                         "(%s) — no blow-up — while simplex C(A,2) overshoots by A=7 (C(7,2)=21). "
                         "The max-contact restriction tames the A≥5 pairwise backbone; residual is "
-                        "the reported many-body/cluster term." % ", ".join(f"{r:.3f}" for r in ratios_mc)))
+                        "the reported many-body/cluster term." % ", ".join(f"{float(r):.3f}" for r in ratios_mc)))
             out = wb.save()
             print(f"\nWitness: {out}")
         except Exception as e:

@@ -19,7 +19,7 @@ infrastructure". The genuine identities the corpus needs are:
 
 * **Markov-trace normalization** (the restated `prop:wedderburn-trace-identity`):
   `Σ_λ d_λ · y_λ(q) = 1` — `QOU.BraidsAndKnots.plancherel_via_recipe`
-  (`mass-theory/y-lambda-recipe-from-partition.lean`). `d_λ = f^λ` is the *ordinary* SYT dimension;
+  (`mass-archimedean-realisation/y-lambda-recipe-from-partition.lean`). `d_λ = f^λ` is the *ordinary* SYT dimension;
   `y_λ` the Markov weight.
 * **Vector-space count** (q-independent): `Σ_λ d_λ² = n! = dim H_n` — `RegularRepBlockTrace.sumSq_dim_eq`.
 * **Poincaré / major index** (the genuine `q`-identity for `[n]_q!`):

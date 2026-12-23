@@ -242,10 +242,17 @@ def bloch_wigner(z):
 
 def vol_deformed(u):
     """Vol(u) = D(z)+D(w) on the geometric branch, w = m²z, m = e^{u/2}
-    (the corpus's validated gluing Newton solve)."""
+    (certified roots of the Thurston gluing quartic)."""
+    comp_dir = os.path.join(_repo_root(), "computations")
+    if comp_dir not in sys.path:
+        sys.path.insert(0, comp_dir)
+    from certified_roots import poly_roots  # noqa: E402
+
     m_h = mp.exp(mp.mpf(u) / 2)
-    z = mp.findroot(lambda z: z * (z - 1) * (m_h ** 2 * z) * (m_h ** 2 * z - 1) - 1, Z0)
-    w = m_h ** 2 * z
+    m2 = m_h * m_h
+    z = min(poly_roots([m2 * m2, -(m2 * m2 + m2), m2, 0, -1]),
+            key=lambda r: abs(r - Z0))
+    w = m2 * z
     return bloch_wigner(z) + bloch_wigner(w)
 
 

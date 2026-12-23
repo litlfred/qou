@@ -481,7 +481,7 @@ impl Eng {
 
             let pt = elem.total_poly_terms();
             let mc = elem.max_coeff();
-            let mb = elem.mem_bytes() as f64 / 1_048_576.0;
+            let mb = (elem.mem_bytes() + 524_288) / 1_048_576;
             let elapsed = t0.elapsed().as_secs_f64();
 
             // Strand boundary stripping (always active after strip_after)
@@ -489,7 +489,7 @@ impl Eng {
                 let n_pre = elem.n_terms();
                 let removed = Self::strip_with_pauli(&mut elem.terms);
                 accum.merge(&removed);
-                let info = format!("  strand {}/{}: {} → {} words (stripped), poly ~10^{:.0}, {:.0}MB, {:.1}s{}",
+                let info = format!("  strand {}/{}: {} → {} words (stripped), poly ~10^{:.0}, {}MB, {:.1}s{}",
                     k, a-1, n_pre, elem.n_terms(),
                     if mc > 0 { (mc as f64).log10() } else { 0.0 },
                     mb, elapsed,
@@ -497,7 +497,7 @@ impl Eng {
                 eprintln!("{}", info);
                 log.push(info);
             } else {
-                let info = format!("  strand {}/{}: {} words, {} poly (avg {}), coeff~10^{:.0}, {:.0}MB, {:.1}s",
+                let info = format!("  strand {}/{}: {} words, {} poly (avg {}), coeff~10^{:.0}, {}MB, {:.1}s",
                     k, a-1, elem.n_terms(), pt,
                     if elem.n_terms()>0 { pt/elem.n_terms() } else { 0 },
                     if mc > 0 { (mc as f64).log10() } else { 0.0 },
@@ -752,8 +752,7 @@ fn write_lean_witness(z: usize, n: usize, a: usize, sym: &str,
     // copy of the same names into the same file -- duplicate definitions, and a
     // witness that no longer compiles. It failed silently: the process still
     // exits 0, and nothing here reads the file back.
-    let mut file = std::fs::OpenOptions::new()
-        .create(true).write(true).truncate(true).open(&filename).unwrap();
+    let mut file = std::fs::File::create(&filename).unwrap();
 
     writeln!(file, "/-- F_Pauli for {}{} (Z={}, N={}, A={}), exact in t = q^{{1/2}}.", a, sym, z, n, a).ok();
     if dm { writeln!(file, "    ★★ DOUBLY MAGIC.").ok(); }

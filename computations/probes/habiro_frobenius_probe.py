@@ -227,9 +227,9 @@ def evaluate_at_root(habiro_coeffs: list[dict], p: int, u: sp.Symbol,
     where 2p exceeds the on-disk data depth.
     """
     n_data = len(habiro_coeffs)
-    pochhammer_truncates = 2 * p <= n_data
-    is_exact = pochhammer_truncates or expansion_terminated_clean
-    truncate_at = 2 * p if pochhammer_truncates else (
+    pochhammer_terminates = 2 * p <= n_data
+    is_exact = pochhammer_terminates or expansion_terminated_clean
+    terminates_at = 2 * p if pochhammer_terminates else (
         n_data if expansion_terminated_clean else None
     )
 
@@ -386,10 +386,10 @@ def evaluate_at_root(habiro_coeffs: list[dict], p: int, u: sp.Symbol,
             "imag": fmt(frob_im),
         },
         "abs_frob": fmt(frob_abs),
-        "pochhammer_truncates_at_m": truncate_at,
+        "pochhammer_truncates_at_m": terminates_at,
         "frob_p_is_exact": is_exact,
         "exact_via": (
-            "pochhammer_truncates_inside_data" if pochhammer_truncates
+            "pochhammer_truncates_inside_data" if pochhammer_terminates
             else "habiro_expansion_terminated_cleanly" if expansion_terminated_clean
             else "neither"
         ),
@@ -476,15 +476,15 @@ def main() -> int:
                   f"Tr(num) = {tr_num:>8} {num_pass}  "
                   f"Tr(full) = {tr_full:>8} {full_pass}")
             per_prime.append(row)
-        truncated = [r for r in per_prime
-                     if r["pochhammer_truncates_at_m"] is not None]
+        terminated = [r for r in per_prime
+                      if r["pochhammer_truncates_at_m"] is not None]
         atom_step2_passed = bool(
-            truncated and all(r["step2_compatibility_passed"]
-                              for r in truncated)
+            terminated and all(r["step2_compatibility_passed"]
+                               for r in terminated)
         )
         atom_step2_full_passed = bool(
-            truncated and all(r["step2_full_trace_passed"]
-                              for r in truncated)
+            terminated and all(r["step2_full_trace_passed"]
+                               for r in terminated)
         )
         atoms_out.append({
             "atom_label": label,
@@ -494,26 +494,26 @@ def main() -> int:
             "frobenius": per_prime,
             "step2_summary": {
                 "step2_full_trace_compatible": atom_step2_full_passed,
-                "n_primes_truncated": len(truncated),
-                "n_primes_data_exhausted": len(per_prime) - len(truncated),
+                "n_primes_truncated": len(terminated),
+                "n_primes_data_exhausted": len(per_prime) - len(terminated),
                 "all_truncated_primes_compatible": atom_step2_passed,
                 "primes_failing_compatibility": [
-                    r["prime"] for r in truncated
+                    r["prime"] for r in terminated
                     if not r["step2_compatibility_passed"]
                 ],
             },
         })
 
-    all_truncated_cells = [
+    all_terminated_cells = [
         (a["atom_label"], r)
         for a in atoms_out
         for r in a["frobenius"]
         if r["pochhammer_truncates_at_m"] is not None
     ]
-    n_cells_truncated = len(all_truncated_cells)
+    n_cells_terminated = len(all_terminated_cells)
     cells_full_labels = [
         f"{lab} @ p={r['prime']}"
-        for lab, r in all_truncated_cells
+        for lab, r in all_terminated_cells
         if r["step2_full_trace_passed"]
     ]
     n_cells_full = len(cells_full_labels)
@@ -561,7 +561,7 @@ def main() -> int:
                 1 for a in atoms_out
                 if a["step2_summary"]["step2_full_trace_compatible"]
             ),
-            "n_cells_truncated": n_cells_truncated,
+            "n_cells_truncated": n_cells_terminated,
             "n_cells_step2_full_trace_passed": n_cells_full,
             "cells_step2_full_trace_passed": cells_full_labels,
             "summary_note": (
@@ -594,7 +594,7 @@ def main() -> int:
           f"{out['summary']['step2_all_atoms_compatible']}")
     print(f"Step-2 FULL-TRACE test (headline): all-atoms-compatible = "
           f"{out['summary']['step2_all_atoms_full_trace_compatible']}"
-          f"  ({n_cells_full}/{n_cells_truncated} truncated cells"
+          f"  ({n_cells_full}/{n_cells_terminated} truncated cells"
           + (f": {', '.join(cells_full_labels)}" if cells_full_labels else "")
           + ")")
     return 0

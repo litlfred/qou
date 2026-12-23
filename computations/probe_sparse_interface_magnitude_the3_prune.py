@@ -96,11 +96,11 @@ def main() -> int:
     print(f"  {'partition':<20}{'T share':>10}{'³He share':>11}"
           f"{'|χ_T/χ_³He|':>13}")
     for r in by_domT[:6]:
-        print(f"  {str(r['partition']):<20}{float(r['absfracT'])*100:>9.1f}%"
-              f"{float(r['absfracH'])*100:>10.1f}%{mp.nstr(r['char_ratio'],5):>13}")
+        print(f"  {str(r['partition']):<20}{mp.nstr(r['absfracT']*100, 4):>9s}%"
+              f"{mp.nstr(r['absfracH']*100, 4):>10s}%{mp.nstr(r['char_ratio'],5):>13}")
     topT = by_domT[0]
     print(f"\n  top T block = {topT['partition']} carries "
-          f"{float(topT['absfracT'])*100:.1f}% of |trace|  "
+          f"{mp.nstr(topT['absfracT']*100, 4)}% of |trace|  "
           f"(sparse ⟺ ≈100%; spread ⟺ ≪100%)")
 
     # ── 2. parameter-free ratio test: any block with |χ_T|/|χ_³He| = 1.0990? ──
@@ -111,7 +111,7 @@ def main() -> int:
     if hits:
         for r in sorted(hits, key=lambda r: -r["absfracT"]):
             print(f"  {str(r['partition']):<20} ratio={mp.nstr(r['char_ratio'],6)}"
-                  f"  (T share {float(r['absfracT'])*100:.1f}%)")
+                  f"  (T share {mp.nstr(r['absfracT']*100, 4)}%)")
     else:
         print("  NONE — no Wedderburn block reproduces the AME binding ratio.")
 
@@ -151,7 +151,7 @@ def main() -> int:
         "magnitude open (GAP-A-3)."
     )
     w.add_parameter("ame_binding_ratio", mp.nstr(ame_ratio, 12))
-    w.add_parameter("ratio_tol", 0.02)
+    w.add_parameter("ratio_tol", "0.02")
     w.add_data("trM_T", mp.nstr(sum_T, 16))
     w.add_data("trM_He3", mp.nstr(sum_H, 16))
     w.add_data("top_block_T", {"partition": topT["partition"],
@@ -171,7 +171,7 @@ def main() -> int:
         expected="1",
         tolerance=0,
         source=(f"FORMALIZE-FIRST: dominant T block {topT['partition']} carries "
-                f"{float(topT['absfracT'])*100:.0f}% of |trace|, char-ratio "
+                f"{mp.nstr(topT['absfracT']*100, 3)}% of |trace|, char-ratio "
                 f"{mp.nstr(dom_ratio,5)} vs AME {mp.nstr(ame_ratio,5)} "
                 f"({'HIT' if dom_hits else 'MISS'}); common-dominant={common_dom}. "
                 + ("H_sparse SUPPORTED." if sparse_supported else

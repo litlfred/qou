@@ -94,14 +94,14 @@ def main() -> int:
     print(f"(2) z_2 == q^3/(q^2+1)  [convention D]: {'PASS' if okD else 'FAIL'}")
     fails += 0 if okD else 1
 
-    mp.mp.dps = 50
-    q0 = mp.mpf(Q0_STR)
-    z2 = sp.lambdify(Q, zs[2], "mpmath")(q0)
-    z3 = sp.lambdify(Q, zs[3], "mpmath")(q0)
-    okReg = mp.fabs(z2 - mp.mpf(REG_ZD_STR)) < mp.mpf("1e-40")
-    print(f"    z_2(q0) = {mp.nstr(z2, 50)}\n    registry REG_ZD = {REG_ZD_STR}"
-          f"  -> {'PASS' if okReg else 'FAIL'}")
-    print(f"    z_3(q0) = {mp.nstr(z3, 20)}   (the rank-3 / flavour value)")
+    with mp.workdps(max(50, mp.mp.dps)):
+        q0 = mp.mpf(Q0_STR)
+        z2 = sp.lambdify(Q, zs[2], "mpmath")(q0)
+        z3 = sp.lambdify(Q, zs[3], "mpmath")(q0)
+        okReg = mp.fabs(z2 - mp.mpf(REG_ZD_STR)) < mp.mpf("1e-40")
+        print(f"    z_2(q0) = {mp.nstr(z2, 50)}\n    registry REG_ZD = {REG_ZD_STR}"
+              f"  -> {'PASS' if okReg else 'FAIL'}")
+        print(f"    z_3(q0) = {mp.nstr(z3, 20)}   (the rank-3 / flavour value)")
     fails += 0 if okReg else 1
 
     # (3) the two named specialisations
