@@ -1,7 +1,7 @@
 ---
 $schema: bean/1.0.0
 title: 'Khovanov-Lauda 2009, Prop. 2.16 and Lemma 2.20: the character of an induction product is the quantum shuffle'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-22T23:56:00Z
@@ -23,3 +23,6 @@ Next: when PR 17834 has merged, ask the owner with a card, then open the second 
 
 ## In the merge queue (2026-12-23)
 Owner card answered 07:14:18Z, "Open it, merge when checks pass". Issue #18086, PR #18087, head 56bd5336d9, with the merge steward.
+
+## Merged (2026-12-23)
+PR #18087 merged 08:52Z.
