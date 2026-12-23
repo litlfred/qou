@@ -798,6 +798,8 @@ import QCalculus.QuantumDilogarithmInfinite
 import QCalculus.QuantumPlaneRing
 import QCalculus.QuantumTorusQDifference
 import QCalculus.RogersSzegoInhabited
+import QCalculus.RogersPolynomialTransform
+import QCalculus.ClaspSumTransform
 import QCalculus.ThomaeJacksonCalculus
 import QCalculus.ThreeTermRecurrence
 import QOU.Algebra.BlockDetProd
@@ -2505,6 +2507,9 @@ import QOU.MassTheory.ColourWeightHullThreshold
 import QOU.MassTheory.ColouredJonesQHolonomic
 import QOU.MassTheory.ColouredJonesStateSumHolonomic
 import QOU.MassTheory.ColouredJonesIntegralHolonomic
+import BraidKnotOctonion.TwistKnotDiagram
+import QOU.MassTheory.TwistKnotColouredJones
+import QOU.MassTheory.TwistKnotColouredJonesExamples
 import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.ComptonHarmonicOscillatorSlaterRatios
 import QOU.MassTheory.ConeJacksonVolume

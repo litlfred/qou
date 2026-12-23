@@ -62,8 +62,8 @@ A linear recursion fixes its formal solutions only up to a factor `c(ħ)` that
 does not depend on the colour, so it cannot pin the Ohtsuki coefficients `κ_i`
 of `⟨5₂⟩_N`; those are the normalisation of the formal solution at `u = 0`. The
 recursion is the input for the `u`-dependence; `κ_i` need the saddle-point
-(formal Gaussian) expansion. The equality of Masbaum's formula with the coloured
-Jones polynomial is cited, not proved.
+(formal Gaussian) expansion. That the tower is the coloured Jones polynomial of the
+diagram of `5₂` is `eval_cj_fiveTwo` in `QOU/MassTheory/TwistKnotColouredJonesExamples`.
 
 ## Base ring (§7c)
 
