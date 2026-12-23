@@ -13,7 +13,7 @@ and prints `ω` and `κ₁`. His proof has two halves:
    which produces `ω` and every `κ_i` as rational functions of the shape.
 
 This file does the algebraic half, over any commutative ring in which `6` and `23`
-are units (`23` only for the saddle and prefactor). Nothing here
+are units; each theorem states which of the two it needs. Nothing here
 uses `ℝ`, `ℂ`, a limit or a measured value; the residual analytic input stays in
 `QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge` as `OhtsukiAsymptotic`.
 
@@ -38,7 +38,7 @@ summand is `exp(V/ħ + W₀ + Σ ħ^{2m−1} W_m)` with
   when `x = 1 − 1/y` and `(y − 1)³ = y`: **Ohtsuki's cubic is the saddle equation**.
 * `hessDet_eq` — the Hessian determinant of `V` at the saddle is `−(2y + 1)`
   (an identity, before the cubic is used). So the saddle is non-degenerate
-  (`hessDet_ne_zero`), and `|N(2y+1)| = 23` explains the powers of `23` below.
+  where `23` is a unit (`hessDet_isUnit`), and `|N(2y+1)| = 23` explains the powers of `23` below.
 * `gaussPrefactor_eq` — the Gaussian prefactor `−1/(det H · (1 − x)(1 − y)²)` equals
   `(y − 1)/(2y + 1)`, i.e. `ω² = √−1 (y₀ − 1)/(2y₀ + 1)`: Ohtsuki's `ω`, derived.
 * `twoLoop_add_eq_kappa1` and `kappa1_eq_ohtsuki` — the two-loop Feynman formula
