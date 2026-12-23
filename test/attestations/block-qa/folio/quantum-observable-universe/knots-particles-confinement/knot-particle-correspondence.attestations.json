@@ -283,6 +283,23 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f33e89dc2186",
+          "ts": "08c0b6b06257",
+          "lean": "a93eb7f27e89"
+        },
+        "result": "pass",
+        "evidence": "Narrative: There are floor(n/2)+1 two-row partitions; for n>=2 closures of n-strand braids have infinitely many link types, so no map from the summands onto them; the Jones polynomial of every closure is [2]^(n-1) q^(-2w) sum y_lambda chi_lambda with y_lambda nonzero exactly for at most two rows. Lean: knot_particle_correspondence: the count, closureTypes infinite for m+2 strands, no surjection, existence of a Jones function and the character expansion with weight a unit for at most two rows and 0 otherwise. Clause by clause the same; the labelling of the summands is the linked Schur-Weyl block. Values at q = 2 recomputed.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T03:50:12.000Z",
+        "reviewed_sha": "a80e9b817433b39f62d3f81e49c03a30ffd07581",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1113,6 +1130,23 @@
         "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
         "reviewed_at": "2026-12-23T02:37:38.000Z",
         "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f33e89dc2186",
+          "ts": "08c0b6b06257",
+          "lean": "a93eb7f27e89"
+        },
+        "result": "pass",
+        "evidence": "Narrative: There are floor(n/2)+1 two-row partitions; for n>=2 closures of n-strand braids have infinitely many link types, so no map from the summands onto them; the Jones polynomial of every closure is [2]^(n-1) q^(-2w) sum y_lambda chi_lambda with y_lambda nonzero exactly for at most two rows. Lean: knot_particle_correspondence: the count, closureTypes infinite for m+2 strands, no surjection, existence of a Jones function and the character expansion with weight a unit for at most two rows and 0 otherwise. Clause by clause the same; the labelling of the summands is the linked Schur-Weyl block. Values at q = 2 recomputed.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T03:50:12.000Z",
+        "reviewed_sha": "a80e9b817433b39f62d3f81e49c03a30ffd07581",
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-a49d84de",
