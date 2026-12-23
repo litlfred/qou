@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:principal-bundle-smooth-section</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-principal-bundle-smooth-section",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:principal-bundle-smooth-section",
+  "kind": "proof",
+  "title": "Proof that a topologically trivial smooth principal bundle is smoothly trivial",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-principal-bundle-smooth-section"
+  ],
+  "text": "principal-bundle-smooth-section-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-principal-bundle-smooth-section/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:principal-bundle-smooth-section</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-principal-bundle-smooth-section</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:principal-bundle-smooth-section">en/quantum-observable-universe/#prf:principal-bundle-smooth-section</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that a topologically trivial smooth principal bundle is smoothly trivial.</strong> A continuous section is made smooth in one small region after another. In a small region the section is a map into <code class="language-math math-inline">G</code>, and a chart of <code class="language-math math-inline">G</code> turns it into a map into a vector space, where smoothing is easy. The change has to be small, so that the section stays in the chart during the next steps, and it must not spoil the smoothness already obtained.</p>
+<p><strong>Sections as maps into <code class="language-math math-inline">G</code>.</strong> Let <code class="language-math math-inline">s</code> be a continuous section. Every other continuous section is <code class="language-math math-inline">x \mapsto g(x) \cdot s(x)</code> for a continuous <code class="language-math math-inline">g : M \to G</code>. Over a neighbourhood <code class="language-math math-inline">V</code> with a local section <code class="language-math math-inline">\sigma</code> as in the definition, put <code class="language-math math-inline">k(x) = \kappa(s(x))</code>. Then <code class="language-math math-inline">g(x) \cdot s(x) = g(x) k(x) \cdot \sigma(x)</code>, and <code class="language-math math-inline">\kappa(g(x) \cdot s(x)) = g(x) k(x)</code>. So the section <code class="language-math math-inline">g \cdot s</code> is <code class="language-math math-inline">C^n</code> at a point of <code class="language-math math-inline">V</code> exactly when <code class="language-math math-inline">g k</code> is <code class="language-math math-inline">C^n</code> there. The task is to find a continuous <code class="language-math math-inline">g</code> for which all these local conditions hold. It is built in steps, and within a compact set each step multiplies <code class="language-math math-inline">g</code> by a factor close to <code class="language-math math-inline">1</code>.</p>
+<p><strong>One step.</strong> Let <code class="language-math math-inline">x_0 \in V</code> and let <code class="language-math math-inline">\varphi</code> be a chart of <code class="language-math math-inline">G</code> at <code class="language-math math-inline">1</code>. Choose neighbourhoods <code class="language-math math-inline">N_0</code> and <code class="language-math math-inline">W</code> of <code class="language-math math-inline">1</code> with <code class="language-math math-inline">N_0 W</code> inside the domain of <code class="language-math math-inline">\varphi</code>, and a smooth function <code class="language-math math-inline">b : M \to [0, 1]</code> that is <code class="language-math math-inline">1</code> near <code class="language-math math-inline">x_0</code> and whose support <code class="language-math math-inline">C</code> is compact, lies in <code class="language-math math-inline">V</code>, and satisfies <code class="language-math math-inline">k(x) k(x_0)^{-1} \in W</code> for <code class="language-math math-inline">x \in C</code>. Let <code class="language-math math-inline">g</code> be continuous with values in <code class="language-math math-inline">N_0</code>. Then</p>
+<pre><code class="language-math math-display">h(x) = \varphi\bigl(g(x) k(x) k(x_0)^{-1}\bigr)</code></pre>
+<p>is defined and continuous on <code class="language-math math-inline">C</code>. By a partition of unity there is a smooth map <code class="language-math math-inline">f</code> from <code class="language-math math-inline">M</code> to the model space of <code class="language-math math-inline">G</code> that is as close to <code class="language-math math-inline">h</code> on <code class="language-math math-inline">C</code> as wanted. Replace <code class="language-math math-inline">g k</code> on <code class="language-math math-inline">C</code> by</p>
+<pre><code class="language-math math-display">\varphi^{-1}\bigl(h + b\,(f - h)\bigr)\, k(x_0)</code></pre>
+<p>and leave it unchanged elsewhere. This defines a new continuous map <code class="language-math math-inline">g'</code>. It has three properties.</p>
+<ul>
+<li>Where <code class="language-math math-inline">b = 1</code>, the new <code class="language-math math-inline">g' k</code> is <code class="language-math math-inline">\varphi^{-1}(f)\, k(x_0)</code>, which is <code class="language-math math-inline">C^n</code>. So the condition holds near <code class="language-math math-inline">x_0</code>.</li>
+<li>Where <code class="language-math math-inline">g k</code> was <code class="language-math math-inline">C^n</code>, so is <code class="language-math math-inline">h</code>, and so is <code class="language-math math-inline">g' k</code>. Nothing already achieved is lost.</li>
+<li>The set <code class="language-math math-inline">h(C)</code> is compact, so <code class="language-math math-inline">g' g^{-1}</code> is uniformly as close to <code class="language-math math-inline">1</code> as wanted once <code class="language-math math-inline">f</code> is close enough to <code class="language-math math-inline">h</code>.</li>
+</ul>
+<p>The region where <code class="language-math math-inline">b = 1</code> depends on <code class="language-math math-inline">x_0</code> and not on <code class="language-math math-inline">g</code>. The only demand on <code class="language-math math-inline">g</code> is that its values lie in <code class="language-math math-inline">N_0</code>.</p>
+<p><strong>A compact set.</strong> Let <code class="language-math math-inline">K</code> be compact and <code class="language-math math-inline">O \supseteq K</code> open. Finitely many of the regions above cover <code class="language-math math-inline">K</code>, with supports inside <code class="language-math math-inline">O</code>. Choose the tolerances backwards, from the last step to the first, so that before each step the values of <code class="language-math math-inline">g</code> lie in the neighbourhood <code class="language-math math-inline">N_0</code> that the step needs. Take <code class="language-math math-inline">s</code> to be the section to be improved, and start from <code class="language-math math-inline">g = 1</code>. The steps give a continuous <code class="language-math math-inline">g</code> that is <code class="language-math math-inline">1</code> outside <code class="language-math math-inline">O</code>, meets the condition at every point of <code class="language-math math-inline">K</code>, and keeps it wherever it held at the start. The section <code class="language-math math-inline">g \cdot s</code> is the section <code class="language-math math-inline">s</code> of the next stage.</p>
+<p><strong>All of <code class="language-math math-inline">M</code>.</strong> Write <code class="language-math math-inline">M</code> as an increasing union of compact sets <code class="language-math math-inline">K_0 \subseteq K_1 \subseteq \dots</code>, each in the interior of the next. First treat <code class="language-math math-inline">K_1</code>. If after some steps the section is <code class="language-math math-inline">C^n</code> at the points of <code class="language-math math-inline">K_{j+1}</code>, treat the compact set <code class="language-math math-inline">K_{j+2} \setminus \mathrm{int}\, K_{j+1}</code> inside the open set <code class="language-math math-inline">M \setminus K_j</code>. The new section is <code class="language-math math-inline">C^n</code> at the points of <code class="language-math math-inline">K_{j+2}</code> and agrees with the previous one on <code class="language-math math-inline">K_j</code>. So near each point the sequence of sections is eventually constant, and its limit is a <code class="language-math math-inline">C^n</code> section. This proves part 1.</p>
+<p><strong>Part 2.</strong> The map <code class="language-math math-inline">(x, g) \mapsto g \cdot s(x)</code> is <code class="language-math math-inline">C^n</code> because the action and <code class="language-math math-inline">s</code> are. Its inverse sends <code class="language-math math-inline">p</code> to <code class="language-math math-inline">(\pi(p), t(p))</code>, where <code class="language-math math-inline">t(p) \in G</code> is the element with <code class="language-math math-inline">t(p) \cdot s(\pi(p)) = p</code>. This element exists because <code class="language-math math-inline">G</code> acts transitively on the fibres, and it is unique because the action is free. Near a given point <code class="language-math math-inline">t(p) = \kappa(p)\, \kappa(s(\pi(p)))^{-1}</code>, which is <code class="language-math math-inline">C^n</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/principal-bundle-smooth-section-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/principal-bundle-smooth-section-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:principal-bundle-smooth-section</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that a topologically trivial smooth principal bundle is smoothly trivial</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-principal-bundle-smooth-section</dd>
+<dt>text</dt><dd>principal-bundle-smooth-section-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

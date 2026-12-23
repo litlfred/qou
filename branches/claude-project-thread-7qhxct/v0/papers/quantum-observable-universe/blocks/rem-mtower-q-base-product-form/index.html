@@ -22,9 +22,10 @@
   ],
   "label": "rem:mtower-q-base-product-form",
   "kind": "remark",
-  "title": "The product form of $-\\mathrm{Li}_2^q(-x)$ and the readings of $h$ and $z$",
+  "title": "Readings of the product form, of $h$ and of $z$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
+    "papers/quantum-observable-universe/blocks/prop-mtower-product-form",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
@@ -79,10 +80,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-mtower-q-base-product-form</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:mtower-q-base-product-form">en/quantum-observable-universe/#rem:mtower-q-base-product-form</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.11.29</span> <strong>The product form of <code class="language-math math-inline">-\mathrm{Li}_2^q(-x)</code> and the readings of <code class="language-math math-inline">h</code> and <code class="language-math math-inline">z</code>.</strong> Write <code class="language-math math-inline">\mathrm{Li}_2^q(x) = \sum_{n \ge 1} x^n/(n\,[n]_q)</code>, so that <code class="language-math math-inline">-\mathrm{Li}_2^q(-x) = \sum_{n \ge 1} (-1)^{n+1} x^n/(n\,[n]_q)</code> is the series that <a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm">the quantum dilogarithm conjecture</a> evaluates termwise. Item (1) of <a href="../../../../../en/quantum-observable-universe/#prop:mtower-q-base">the <code class="language-math math-inline">q</code>-base proposition</a> expands each coefficient as a sum over the radial nodes <code class="language-math math-inline">q^{-(2m+1)}</code>. Summing over <code class="language-math math-inline">n</code> first then gives the product form</p>
-<pre><code class="language-math math-display">  -\mathrm{Li}_2^q(-x) = h \sum_{m \ge 0} \ln\bigl(1 + x\,q^{-(2m+1)}\bigr), \qquad |x| &#x3C; q,</code></pre>
-<p>so on that disc <code class="language-math math-inline">-\mathrm{Li}_2^q(-x)</code> is <code class="language-math math-inline">h</code> times the logarithm of a <code class="language-math math-inline">q</code>-exponential. The range <code class="language-math math-inline">|x| &#x3C; q</code> is what makes the exchange of the two sums legitimate. For fixed <code class="language-math math-inline">m</code> the inner sum <code class="language-math math-inline">\sum_{n} |x|^n q^{-(2m+1)n}/n</code> equals <code class="language-math math-inline">-\ln(1 - u_m)</code> with <code class="language-math math-inline">u_m = |x|\,q^{-(2m+1)} \le |x|/q &#x3C; 1</code>, and <code class="language-math math-inline">-\ln(1 - u_m) \le u_m/(1 - u_m) \le u_m/(1 - |x|/q)</code>. Summing over <code class="language-math math-inline">m</code> with item (2) bounds the whole double series of absolute values by <code class="language-math math-inline">|x|/\bigl(h\,(1 - |x|/q)\bigr)</code>, so it converges absolutely and the order of summation may be exchanged. Summing the inner series over <code class="language-math math-inline">n</code> for fixed <code class="language-math math-inline">m</code> gives <code class="language-math math-inline">\ln(1 + x\,q^{-(2m+1)})</code> because <code class="language-math math-inline">|x\,q^{-(2m+1)}| &#x3C; 1</code>. This argument is not formalised; the proposition itself states only the coefficientwise identity (1).</p>
-<p>By item (2), <code class="language-math math-inline">h</code> is the reciprocal of the total radial weight. The value of <code class="language-math math-inline">z</code> in item (3) is the point where the Markov weights are the <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code> quantum dimensions (quantum Schur–Weyl duality <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>).</p>
+<p><span class="fa-block-kind">Remark II.11.30</span> <strong>Readings of the product form, of <code class="language-math math-inline">h</code> and of <code class="language-math math-inline">z</code>.</strong> By <a href="../../../../../en/quantum-observable-universe/#prop:mtower-product-form">the product form</a>, <code class="language-math math-inline">-\mathrm{Li}_2^q(-x)</code> is <code class="language-math math-inline">h</code> times a logarithm of the <code class="language-math math-inline">q</code>-exponential <code class="language-math math-inline">\prod_{m \ge 0}(1 + x\,q^{-(2m+1)})</code> on the disc <code class="language-math math-inline">|x| &#x3C; |q|</code>. This is the series that <a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm">the quantum dilogarithm conjecture</a> evaluates termwise.</p>
+<p>By item (2) of <a href="../../../../../en/quantum-observable-universe/#prop:mtower-q-base">the <code class="language-math math-inline">q</code>-base proposition</a>, <code class="language-math math-inline">h</code> is the reciprocal of the total radial weight. The value of <code class="language-math math-inline">z</code> in item (3) is the point where the Markov weights are the <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code> quantum dimensions (quantum Schur–Weyl duality <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>).</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -92,8 +91,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dl>
 <dt>label</dt><dd>rem:mtower-q-base-product-form</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>The product form of $-\mathrm{Li}_2^q(-x)$ and the readings of $h$ and $z$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mtower-q-base</li><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm</li></ul></dd>
+<dt>title</dt><dd>Readings of the product form, of $h$ and of $z$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mtower-q-base</li><li>papers/quantum-observable-universe/blocks/prop-mtower-product-form</li><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-mtower-q-base</dd>
 <dt>cites</dt><dd>references/jimbo1986</dd>
 <dt>tags</dt><dd><ul><li>mass-tower</li><li>markov-trace</li><li>q-dilogarithm</li></ul></dd>
