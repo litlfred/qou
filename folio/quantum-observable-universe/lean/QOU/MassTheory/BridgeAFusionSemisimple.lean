@@ -101,18 +101,11 @@ noncomputable def tl2Split (c : K) (hc : c * δ = 1) : TL2 (R := K) δ ≃ₐ[K]
   show tl2Rep δ (tl2e δ) = _
   exact tl2Rep_e δ
 
-/-- A root of `x² = δ x` in a domain is `0` or `δ`. -/
-private theorem eq_zero_or_eq_of_sq [IsDomain K] {x : K} (h : x * x = δ * x) :
-    x = 0 ∨ x = δ := by
-  have : x * (x - δ) = 0 := by linear_combination h
-  rcases mul_eq_zero.mp this with h0 | h1
-  · exact Or.inl h0
-  · exact Or.inr (sub_eq_zero.mp h1)
-
-/-- **Semisimplicity forces the loop value to be a unit.** Over a domain, if `TL₂(δ)` is
-isomorphic to `K × K` as a `K`-algebra, `δ` is a unit. The image `(x, y)` of `e` has
-`x, y ∈ {0, δ}`; surjectivity onto `(1, 0)` gives `b (x − y) = 1`. -/
-theorem isUnit_of_tl2_algEquiv [IsDomain K] (ψ : TL2 (R := K) δ ≃ₐ[K] K × K) : IsUnit δ := by
+/-- **Semisimplicity forces the loop value to be a unit**, over any commutative ring: if `TL₂(δ)`
+is isomorphic to `K × K` as a `K`-algebra, `δ` is a unit. The image `(x, y)` of `e` has `x² = δ x`,
+`y² = δ y`; surjectivity onto `(1, 0)` gives `b (x − y) = 1`. So `x + y = δ`, `x y = 0` and
+`δ² = (x − y)²`, whence `δ · (b² δ) = 1`. -/
+theorem isUnit_of_tl2_algEquiv (ψ : TL2 (R := K) δ ≃ₐ[K] K × K) : IsUnit δ := by
   have hsq : ψ (tl2e δ) * ψ (tl2e δ) = algebraMap K (K × K) δ * ψ (tl2e δ) := by
     rw [← map_mul, e_sq, map_mul, AlgEquiv.commutes]
   obtain ⟨hx, hy⟩ := Prod.ext_iff.mp hsq
@@ -124,16 +117,17 @@ theorem isUnit_of_tl2_algEquiv [IsDomain K] (ψ : TL2 (R := K) δ ≃ₐ[K] K ×
   obtain ⟨h1, h2⟩ := Prod.ext_iff.mp ht
   simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, Prod.fst_one,
     Prod.snd_one, smul_eq_mul, mul_one] at h1 h2
-  have hb : b * ((ψ (tl2e δ)).1 - (ψ (tl2e δ)).2) = 1 := by linear_combination h1 - h2
-  rcases eq_zero_or_eq_of_sq hx with ex | ex <;> rcases eq_zero_or_eq_of_sq hy with ey | ey <;>
-    rw [ex, ey] at hb
-  · exact absurd hb (by simp)
-  · exact isUnit_of_mul_eq_one δ (-b) (by linear_combination hb)
-  · exact isUnit_of_mul_eq_one δ b (by linear_combination hb)
-  · exact absurd hb (by simp)
+  generalize (ψ (tl2e δ)).1 = x at *
+  generalize (ψ (tl2e δ)).2 = y at *
+  have hb : b * (x - y) = 1 := by linear_combination h1 - h2
+  have hs : x + y = δ := by linear_combination b * (hx - hy) + (δ - x - y) * hb
+  refine isUnit_of_mul_eq_one δ (b * b * δ) ?_
+  have hd : δ * δ = (x - y) * (x - y) := by
+    subst hs; linear_combination (-2 : K) * hx - 2 * hy
+  linear_combination b * b * hd + (b * (x - y) + 1) * hb
 
-/-- **Split semisimple iff the loop value is a unit** (over a domain). -/
-theorem nonempty_tl2_algEquiv_iff [IsDomain K] :
+/-- **Split semisimple iff the loop value is a unit** (over any commutative ring). -/
+theorem nonempty_tl2_algEquiv_iff :
     Nonempty (TL2 (R := K) δ ≃ₐ[K] K × K) ↔ IsUnit δ := by
   refine ⟨fun ⟨ψ⟩ => isUnit_of_tl2_algEquiv ψ, fun h => ?_⟩
   obtain ⟨u, rfl⟩ := h
@@ -165,8 +159,8 @@ theorem toEnd_tl2e : toEnd δ 1 (tl2e δ) = Ucc δ := toEnd_e δ 1 0
   show tl2Split c hc ((toEndEquiv δ 1).symm (Ucc δ)) = _
   rw [h, tl2Split_e]
 
-/-- **Converse in the aether's TL category.** Over a domain, `End(2) ≅ K × K` forces `δ` unit. -/
-theorem isUnit_of_endTwo_algEquiv [IsDomain K] (ψ : End (obj δ 2) ≃ₐ[K] K × K) : IsUnit δ :=
+/-- **Converse in the aether's TL category.** `End(2) ≅ K × K` forces `δ` unit. -/
+theorem isUnit_of_endTwo_algEquiv (ψ : End (obj δ 2) ≃ₐ[K] K × K) : IsUnit δ :=
   isUnit_of_tl2_algEquiv ((toEndEquiv δ 1).trans ψ)
 
 /-- The Kauffman crossing `A·𝟙 + A⁻¹·U` on two strands (the expression of
@@ -246,9 +240,9 @@ noncomputable def fusionSplit (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C))
   show tl2Split c hc ((AlgEquiv.ofBijective _ hbij).symm (cupCap ev coev)) = _
   rw [h, tl2Split_e]
 
-/-- **The converse.** Over a domain, if `End(X ⊗ X)` is free on `{1, ev ≫ coev}` and isomorphic
+/-- **The converse.** If `End(X ⊗ X)` is free on `{1, ev ≫ coev}` and isomorphic
 to `K × K`, the loop value is a unit. -/
-theorem isUnit_of_fusion [IsDomain K] (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C))
+theorem isUnit_of_fusion (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C))
     (hbij : Function.Bijective (cupCapAlg ev coev hloop)) (ψ : End (X ⊗ X) ≃ₐ[K] K × K) :
     IsUnit δ :=
   isUnit_of_tl2_algEquiv ((AlgEquiv.ofBijective _ hbij).trans ψ)

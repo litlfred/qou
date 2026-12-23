@@ -712,7 +712,7 @@ noncomputable def karoubiRhoSBraided :
       erw [brC_naturality_assoc] }
 
 /-- **The Karoubi equivalence is braided monoidal.** -/
-noncomputable def karoubiTLEquivComodBraided [IsDomain K]
+noncomputable def karoubiTLEquivComodBraided
     (hg : ∀ k : ℕ, IsUnit (qint (δS s) (k + 1))) :
     letI := karoubiKaufBraided s (δ := δS s) rfl
     letI : BraidedCategory (Karoubi (TPComod K (s ^ 2))) := @braided _ _ _ (tpBraided s)

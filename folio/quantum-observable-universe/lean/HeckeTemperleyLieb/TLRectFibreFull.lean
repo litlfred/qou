@@ -50,10 +50,11 @@ signed quantum integers, `[j+1]_δ q^j = (−1)^j (1 + q² + ⋯ + q^{2j})` (`qi
 * Non-vacuity: over `ℚ` at `q = 2` every `[k]` is a unit (`isUnit_qint_two`), and the theorem
   applies (closing examples).
 
+The diagrams `ρ(d)` are linearly independent over every commutative ring (`rhoM_injective` of M7),
+so under the unit conditions `Hom_comod` is free with the Catalan basis.
+
 ## Not proved here
 
-* That the diagrams `ρ(d)` are linearly independent over a general ring (over a domain this is
-  `rhoF_faithful` of M7), so `Hom_comod` is free with the Catalan basis only where both apply.
 * Fullness for the coend `Coend (fundData p)` and for the corpus `coaction` of
   `MathlibExt/TannakaFibreFunctor.lean`: the statement here is for the matrix `oqMatrix p` of
   `O(SU_p(2))` only (the coend is isomorphic to it by `coendEquiv`, not used here).
