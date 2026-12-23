@@ -1,4 +1,5 @@
 import MathlibExt.MixedStar
+import MathlibExt.PlaceNorm
 import MathlibExt.DirichletApprox
 import MathlibExt.LatticeCosetFinite
 import MathlibExt.PiExtendScalars
@@ -101,6 +102,22 @@ theorem norm_le_of_forall_le {q : ℝ} (hq : 0 ≤ q) {x y : mixedSpace K}
           fun w _ => pow_le_pow_left₀ (normAtPlace_nonneg w x) (h w) _
     _ = q ^ Module.finrank ℚ K * ∏ w, normAtPlace w y ^ w.mult := by
         simp only [mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, sum_mult_eq]
+
+variable (K) in
+/-- The infinite places of a number field, as places on its mixed space. -/
+noncomputable def mixedPlaceNorm : PlaceNorm (mixedSpace K) (InfinitePlace K) where
+  nap := normAtPlace
+  nap_nonneg := normAtPlace_nonneg
+  nap_add_le := normAtPlace_add_le
+  nap_neg := normAtPlace_neg
+  nap_star := normAtPlace_star
+  nap_dot_self w _ _ y := normAtPlace_dot_self w y
+  mult w := w.mult
+  deg := Module.finrank ℚ K
+  sum_mult := sum_mult_eq
+  deg_pos := Module.finrank_pos
+  norm := mixedEmbedding.norm
+  norm_apply := mixedEmbedding.norm_apply
 
 variable (K) in
 /-- `e` is balanced up to `ρ`: at every place, `|e|_w ^ d` is within a factor `ρ` of `N(e)`,
@@ -878,6 +895,10 @@ def SiegelFrame (N : ℕ) (ρ t c : ℝ) (v : ℕ → Fin N → mixedSpace K) : 
   (∀ j, j + 1 < N → mixedEmbedding.norm (dot (gs v j) (gs v j)) ≤
       t * mixedEmbedding.norm (dot (gs v (j + 1)) (gs v (j + 1)))) ∧
   ∀ j < N, ∀ i < j, ∀ w, normAtPlace w (coef (gs v i) (v j)) ≤ c
+
+/-- A Siegel frame over `K` is a Siegel frame for the infinite places of `K`. -/
+theorem siegelFrame_iff {N : ℕ} {ρ t c : ℝ} {v : ℕ → Fin N → mixedSpace K} :
+    SiegelFrame N ρ t c v ↔ (mixedPlaceNorm K).SiegelFrame N ρ t c v := Iff.rfl
 
 theorem siegelFrame_congr {N : ℕ} {ρ t c : ℝ} {v v' : ℕ → Fin N → mixedSpace K}
     (h : ∀ i < N, v i = v' i) (hv : SiegelFrame N ρ t c v) : SiegelFrame N ρ t c v' := by
