@@ -103,7 +103,6 @@ def coneFrames (n : ℕ) : Set (Fin n → EuclideanSpace ℝ (Fin n)) :=
 noncomputable def scale (b : Fin n → EuclideanSpace ℝ (Fin n)) : ℝ :=
   (frameMap n b).det ^ (n⁻¹ : ℝ)
 
-open Classical in
 /-- The projection of the frames of positive determinant to `SL_n(ℝ)` along scalings. -/
 noncomputable def toSLR (b : Fin n → EuclideanSpace ℝ (Fin n)) : SLR n :=
   if h : 0 < (frameMap n b).det then
@@ -278,7 +277,6 @@ theorem measure_siegelSLR_lt_top [MeasurableSpace (SLR n)] [BorelSpace (SLR n)]
     rw [h] at this
     simpa using this
   have measurable_toSLR : Measurable (toSLR (n := n)) := by
-    classical
     refine isClosedEmbedding_toEnd.measurableEmbedding.measurable_comp_iff.mp ?_
     have e : SLR.toEnd ∘ toSLR (n := n) = fun b => if 0 < (frameMap n b).det then
         (scale b)⁻¹ • frameMap n b else 1 := by
