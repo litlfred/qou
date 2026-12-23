@@ -231,7 +231,8 @@ end Ops
 `S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators on `U_q^-(sl₂ × sl₂)`. Then the PBW
 basis of each of the two reduced words spans `L(∞)` over `S`; its classes modulo `q L(∞)` are the elements
 of `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)` agree at each root.
-Cited result: arxiv-1606.01978v2#lemma:2.16 -/
+Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
+the last sentence, on a braid move inside a longer reduced word) -/
 theorem isCrystalPair [Nontrivial K] {S : Subring K} {q : Kˣ} (hS : AtZero S q)
     (k : ∀ i, KashiwaraOps cartan q i) :
     IsCrystalPair S q (fun i => (k i).f) 1 (B q) (B' q) id := by

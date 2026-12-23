@@ -702,7 +702,8 @@ theorem wt_finite (μ : ℕ × ℕ) : {c | wt c = μ}.Finite := by
 `U_q^-(sl₃)`. Then the PBW basis of each of the two reduced words spans `L(∞)` over `S`; its classes
 modulo `q L(∞)` are the elements of `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)`
 are related by `M`.
-Cited result: arxiv-1606.01978v2#lemma:2.16 -/
+Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
+the last sentence, on a braid move inside a longer reduced word) -/
 theorem isCrystalPair [Nontrivial K] {S : Subring K} {q : Kˣ} (hS : AtZero S q)
     (k : ∀ i, KashiwaraOps cartan q i) :
     IsCrystalPair S q (fun i => (k i).f) 1 (B q) (B' q) M := by
