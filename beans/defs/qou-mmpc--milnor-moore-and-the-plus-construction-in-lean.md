@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T23:14:00Z
-updated_at: 2026-12-22T23:14:00Z
+updated_at: 2026-12-23T00:15:00Z
 parent: qou-g7f9
 ---
 
@@ -27,9 +27,12 @@ For a perfect normal subgroup N of G: an acyclic group A with a homomorphism ont
 4. The space BG⁺, π_1 = G/N, the homology isomorphism, the universal property; K_1 agrees with KTheory.KOne.
 5. The Künneth isomorphism for group homology, and K_n(R) ⊗ ℚ ≃ KTheory.RationalK R n, natural in R (rational Hurewicz for H-spaces).
 
-## State 2026-12-22 evening
-Slices 1 and 2 are on the branch, no sorry, axioms propext, Classical.choice, Quot.sound; owner card asks about the PR. Slices 3 to 5 are not started, and neither Milnor–Moore nor the plus construction is proved yet. Slice 3 can avoid PBW: the inverse H → U(P) is the convolution exponential of the logarithm of the identity.
-Slice 4 needs van Kampen for the glued space and π_1(BG) = G; neither was found in the pinned Mathlib.
+## State 2026-12-23
+- Slice 3 proved, on the branch `claude/project-thread-zdegiz` at d53a35c942 (main merged in, #17747 is merged): `MathlibExt/TruncatedExpLog.lean`, `ConvolutionAlgebra.lean`, `ColorBialgebra.lean`, `MilnorMoore.lean`. Any commutative ring containing ℚ, any commutation factor; corollaries `Bialgebra.lift_primitiveLie_bijective` and `GradedBialgebra.fromEnveloping_bijective`. No PBW, no flatness. No sorry; axioms propext, Classical.choice, Quot.sound.
+- Owner card asks about one PR for slices 1 to 3.
+- Slice 4a, definitions only, not pushed to the branch: `MathlibExt/PlusConstruction.lean` (BG, mapping cone, plusSpace, functoriality in the group, range of the acyclic cover of GL(R) is E(R), `KTheory.KGroupSucc`). Git bundle at /mnt/project-files/milnor-moore/slice4a.bundle, on top of d53a35c942.
+- Not proved: π_1 = G/N, the homology isomorphism, the universal property, K_1 agreement, functoriality in R, Künneth, the rational Hurewicz theorem for H-spaces.
+- Slice 4 needs van Kampen for the glued space and π_1(BG) = G; neither was found in the pinned Mathlib. An alternative to weigh with the lead thread: a simplicial-group model, where homotopy groups are homology of the Moore complex. It would change the agreed definition.
 
 ## Done when
 K_n(R) is defined as above and the isomorphism of slice 5 is a Lean theorem, with no sorry and no new axioms.
