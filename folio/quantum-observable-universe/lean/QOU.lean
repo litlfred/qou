@@ -6905,7 +6905,9 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRuleH
 import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.Casoratian
 import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.Columns
 import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.FundamentalMatrix
+import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.LocatedSums
 import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.Summable
+import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.WeightedSummable
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.AverageModular
