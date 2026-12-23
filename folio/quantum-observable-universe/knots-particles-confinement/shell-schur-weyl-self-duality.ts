@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:shell-schur-weyl-self-duality",
   authorNotes: [
-    { kind: "status", date: "2026-12-23", body: "`shell_schur_weyl_self_duality` proves the whole statement over any commutative ring in which q and 1 + q^2 + ... + q^(2(k-1)), 2 <= k <= n, are units: `hash_blockIdem` is $\\#(e_\\lambda) = e_{\\lambda^*}$, `linearIndependent_blockIdem` the linear independence. Its third part is the same over a field, q not a root of unity, for the idempotents given by the explicit formula (`centralIdem`). Axioms propext, Classical.choice, Quot.sound." },
+    { kind: "status", date: "2026-12-23", body: "`shell_schur_weyl_self_duality` proves the whole statement over any commutative ring in which q and 1 + q^2 + ... + q^(2(k-1)), 2 <= k <= n, are units: `hash_blockIdem` is $\\#(e_\\lambda) = e_{\\lambda^*}$, `linearIndependent_blockIdem` the linear independence. Its third part says that over a field, q not a root of unity, the hypothesis holds and the $e_\\lambda$ are the idempotents given by the explicit formula (`centralIdem`). Axioms propext, Classical.choice, Quot.sound." },
   ],
   uses: [
     "def:stable-atom",

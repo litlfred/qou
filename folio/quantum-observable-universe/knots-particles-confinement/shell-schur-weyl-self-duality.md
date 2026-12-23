@@ -6,7 +6,7 @@ $$
 
 *extends to an algebra automorphism of $H_n(R, q)$, and $\# \circ \# = \mathrm{id}$.*
 
-*Put $n = A_{\mathrm{magic}}$ and suppose that $R \neq 0$, that $q$ is a unit, and that $1 + q^2 + \cdots + q^{2(k-1)}$ is a unit of $R$ for $2 \leq k \leq n$. Then $H_n(R, q)$ is the product of the endomorphism algebras of the seminormal modules $V_\lambda$, $\lambda \vdash n$ ([the semisimplicity criterion](#prop:hecke-semisimple-criterion), (ii)). Let $e_\lambda$ be the central idempotent that acts as $1$ on $V_\lambda$ and as $0$ on the other blocks. Over a field, for $q$ not a root of unity, these are the [central primitive idempotents](#thm:explicit-central-idempotent-cross-checks). Then $\#(e_\lambda) = e_{\lambda^*}$, where $\lambda^*$ is the conjugate partition, and for*
+*Put $n = A_{\mathrm{magic}}$ and suppose that $R \neq 0$, that $q$ is a unit, and that $1 + q^2 + \cdots + q^{2(k-1)}$ is a unit of $R$ for $2 \leq k \leq n$. Then $H_n(R, q)$ is the product of the endomorphism algebras of the seminormal modules $V_\lambda$, $\lambda \vdash n$ ([the semisimplicity criterion](#prop:hecke-semisimple-criterion), (ii)). Let $e_\lambda$ be the central idempotent that acts as $1$ on $V_\lambda$ and as $0$ on the other blocks. Over a field, for $q$ not a root of unity, the hypothesis holds and the $e_\lambda$ are the [explicit central idempotents](#thm:explicit-central-idempotent-cross-checks). Then $\#(e_\lambda) = e_{\lambda^*}$, where $\lambda^*$ is the conjugate partition, and for*
 
 $$
   \sigma_{\mathrm{shell}}

@@ -28,6 +28,8 @@ with `h = q − qi`; when `q·qi = 1` this is `σ_i ↦ −σ_i⁻¹`.
   `CentralIdempotentInvolution.IsHash.map_centralIdem`;
 * `hash_blockIdem`, `linearIndependent_blockIdem`: `#e_λ = e_{λ*}` and the linear independence of the
   `e_λ` over any commutative ring in which `q` and `1 + q² + ⋯ + q^{2(k-1)}`, `1 ≤ k ≤ n`, are units;
+* `blockIdem_eq_centralIdem`: over a field, for `q` not a root of unity, these `e_λ` are the explicit
+  Murphy–Lagrange idempotents `centralIdem`;
 * `shell_schur_weyl_self_duality`: the statement of the block. Nothing is assumed.
 -- Ref: [mathas1999] Iwahori–Hecke algebras and Schur algebras, Ch. 3
 -- Ref: [dipper-james1986]
@@ -200,6 +202,116 @@ theorem linearIndependent_blockIdem (h : QIntUnits q (m + 1)) :
   exact (funext fun lam => congrArg Subtype.val (blockBasis_apply h lam) :
     (Subalgebra.val _).toLinearMap ∘ (blockBasis h) = blockIdem h) ▸ h1
 
+/-! ### Over a field, the block idempotents are the explicit central idempotents -/
+
+section Explicit
+open QOU.SchurWeyl.JMProjector QOU.SchurWeyl.SeminormalRep QOU.SchurWeyl.HeckeSeparable
+  QOU.BraidKnot.SeminormalGeneral
+open QOU.SchurWeyl.SemisimpleCriterion (exists_cont_ne exists_cell_ne Blocks)
+
+variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
+  (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+
+include hq2 in
+/-- For `q` not a root of unity in a field, every `1 + q² + ⋯ + q^{2(k-1)}`, `k ≥ 1`, is a unit. -/
+theorem qIntUnits_of_notRootOfUnity (N : ℕ) : QIntUnits (Units.mk0 q hq0) N := by
+  intro k h1 _
+  rw [isUnit_iff_ne_zero]
+  intro h0
+  have h := geom_sum_mul (q ^ 2) k
+  rw [show ∑ i ∈ Finset.range k, (q ^ 2) ^ i = 0 from h0, zero_mul, ← pow_mul] at h
+  exact hq2 (2 * k) (by omega) (sub_eq_zero.1 h.symm)
+
+include hq2 in
+theorem qz_eq_qInt2 (c : ℤ) : qz (Units.mk0 q hq0) c = qInt2 q c := by
+  have hs : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr (GenericParameter.sq_ne_one hq2)
+  refine mul_left_cancel₀ hs ?_
+  rw [sq_sub_one_mul_qInt2 q hq0]
+  refine (sq_sub_one_mul_qz (Units.mk0 q hq0) c).trans ?_
+  simp [QOU.BraidKnot.SeminormalGeneral.qpow2]
+
+include hq0 in
+theorem jm_eq_smul_jmAdd : ∀ k, jm q q⁻¹ n k = q • jmAdd q n k
+  | 0 => by simp [jm, jmAdd, jmAddIn]
+  | k + 1 => by
+      by_cases hk : k < n
+      · rw [jm, dif_pos hk, jm_eq_smul_jmAdd k,
+          show jmAdd q n (k + 1) = _ from jmAddIn_succ q _ hk, smul_add, smul_smul,
+          mul_inv_cancel₀ hq0, one_smul, mul_smul_comm, smul_mul_assoc, add_comm]
+      · rw [jm, dif_neg hk, jm_eq_smul_jmAdd k,
+          show jmAdd q n (k + 1) = _ from jmAddIn_succ_of_le q _ (by omega)]
+
+include hq0 hq2 in
+theorem jmAdd_mul_proj {lam : Nat.Partition (n + 1)}
+    (T : QOU.Mathlib.StandardYoungTableau (partitionShape lam)) {k : ℕ} (hk : k ≤ n) :
+    jmAdd q n k * proj q n T = qInt2 q (contentVec T k) • proj q n T := by
+  refine (AnyChar.heckeWedderburnF q hq0 hq2 n).injective ?_
+  rw [map_mul, map_smul, proj_eq_symm q hq0 hq2 n, AlgEquiv.apply_symm_apply]
+  funext nu
+  rw [Pi.mul_apply, Pi.smul_apply]
+  by_cases hn : nu = lam
+  · subst hn
+    rw [Pi.single_eq_same]
+    have e : AnyChar.heckeWedderburnF q hq0 hq2 n (jmAdd q n k) nu
+        = seminormalRep q hq0 hq2 n (partitionShape_card_succ nu) (jmAdd q n k) := rfl
+    rw [e, seminormalRep_jmAdd q hq0 hq2 n _ k hk]
+    ext S U
+    rw [Matrix.diagonal_mul, Matrix.smul_apply, smul_eq_mul]
+    by_cases hS : T = S
+    · rw [hS]
+    · rw [Matrix.single_apply_of_row_ne hS, mul_zero, mul_zero]
+  · rw [Pi.single_eq_of_ne hn, mul_zero, smul_zero]
+
+/-- The explicit projector of a tableau of shape `λ` vanishes on `V_μ`, `μ ≠ λ`. -/
+theorem rep_proj_of_ne {lam mu : Nat.Partition (n + 1)} (hne : mu ≠ lam)
+    (T : QOU.Mathlib.StandardYoungTableau (partitionShape lam)) :
+    rep (qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1)) (partitionShape mu) (proj q n T) = 0 := by
+  set h := qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1)
+  refine LinearMap.ext fun f => funext fun S => ?_
+  let T' := SeminormalBridge.sytEquivFilling (partitionShape_card_succ lam) T
+  obtain ⟨k, hk0, hkn⟩ := exists_cont_ne T'.2 S.2
+    (exists_cell_ne partitionShape_injective (U := ⟨lam, T'⟩) (V := ⟨mu, S⟩)
+      fun he => hne (congrArg Sigma.fst he).symm)
+  have hu : IsUnit (qz (Units.mk0 q hq0) (cont (T'.1 k).1) - qz (Units.mk0 q hq0) (cont (S.1 k).1)) := by
+    rw [qz_sub]; exact (isUnit_qpow2 _ _).mul (h.isUnit hk0 hkn)
+  have hc : cont (T'.1 k).1 = contentVec T k := rfl
+  have h1 : jm q q⁻¹ n k * proj q n T = (q * qz (Units.mk0 q hq0) (cont (T'.1 k).1)) • proj q n T := by
+    rw [jm_eq_smul_jmAdd q hq0 n, smul_mul_assoc, jmAdd_mul_proj q hq0 hq2 n T (Nat.lt_succ_iff.1 k.2),
+      smul_smul, hc, qz_eq_qInt2 q hq0 hq2]
+  have h2 := congrArg (fun y => rep h (partitionShape mu) y f S) h1
+  have h3 : rep h (partitionShape mu) (jm q q⁻¹ n k * proj q n T) f S
+      = q * qz (Units.mk0 q hq0) (cont (S.1 k).1) * rep h (partitionShape mu) (proj q n T) f S := by
+    rw [map_mul, Module.End.mul_apply]
+    exact rep_jm h _ k k.2 _ S
+  have h4 : rep h (partitionShape mu)
+        ((q * qz (Units.mk0 q hq0) (cont (T'.1 k).1)) • proj q n T) f S
+      = q * qz (Units.mk0 q hq0) (cont (T'.1 k).1) * rep h (partitionShape mu) (proj q n T) f S := by
+    rw [map_smul]; rfl
+  have h5 : (q * (qz (Units.mk0 q hq0) (cont (T'.1 k).1) - qz (Units.mk0 q hq0) (cont (S.1 k).1)))
+      * rep h (partitionShape mu) (proj q n T) f S = 0 := by
+    linear_combination h3 - h4 - h2
+  exact ((isUnit_iff_ne_zero.2 hq0).mul hu).mul_right_eq_zero.1 h5
+
+/-- **The block idempotents are the explicit central idempotents**, over a field and for `q` not a
+root of unity. -/
+theorem blockIdem_eq_centralIdem (lam : Nat.Partition (n + 1)) :
+    blockIdem (qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1)) lam = centralIdem q n lam := by
+  set h := qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1)
+  have hz : ∀ nu mu, mu ≠ nu → rep h (partitionShape mu) (centralIdem q n nu) = 0 := fun nu mu hne => by
+    rw [centralIdem, map_sum]
+    exact Finset.sum_eq_zero fun T _ => rep_proj_of_ne q hq0 hq2 n hne T
+  refine ext_rep h fun mu => ?_
+  rw [rep_blockIdem]
+  split_ifs with hm
+  · subst hm
+    have e := congrArg (rep h (partitionShape mu)) (sum_centralIdem q hq0 hq2 n)
+    rw [map_sum, Finset.sum_eq_single mu (fun nu _ hn => hz nu mu hn.symm)
+      (fun hS => absurd (Finset.mem_univ mu) hS)] at e
+    exact (e.trans (map_one _)).symm
+  · exact (hz lam mu hm).symm
+
+end Explicit
+
 /-- **`prop:shell-schur-weyl-self-duality`.**
 
 1. Over any commutative ring, `σ_i ↦ (q − qi) − σ_i` defines an algebra endomorphism `#` of
@@ -207,8 +319,8 @@ theorem linearIndependent_blockIdem (h : QIntUnits q (m + 1)) :
 2. Over a commutative ring in which `q` and `1 + q² + ⋯ + q^{2(k-1)}`, `1 ≤ k ≤ n`, are units, let
    `e_λ` act as `1` on the block `λ` and as `0` on the others. Then `#(e_λ) = e_{λ*}`, and
    `#(Σ x_λ e_λ) = Σ x_λ e_λ ↔ ∀ λ, x_λ = x_{λ*}`.
-3. Over a field, for `q ≠ 0` not a root of unity, the same holds for the central idempotents given by
-   the explicit formula `centralIdem`. -/
+3. Over a field, for `q ≠ 0` not a root of unity, the hypothesis of 2 holds and the `e_λ` are the
+   central idempotents given by the explicit formula `centralIdem`. -/
 theorem shell_schur_weyl_self_duality :
     (∀ (R : Type*) [CommRing R] (q qi : R) (n : ℕ),
       (∀ i, hash R q qi n (Hecke.σ R q qi n i) = algebraMap R _ (q - qi) - Hecke.σ R q qi n i) ∧
@@ -219,20 +331,15 @@ theorem shell_schur_weyl_self_duality :
       ∀ x : Nat.Partition (m + 1) → R,
         hash R (q : R) ((q⁻¹ : Rˣ) : R) m (∑ lam, x lam • blockIdem h lam)
             = ∑ lam, x lam • blockIdem h lam ↔ ∀ lam, x lam = x (conjPart m lam)) ∧
-    (∀ (K : Type*) [Field K] (q : K), q ≠ 0 → GenericParameter.NotRootOfUnity q → ∀ n : ℕ,
-      (∀ lam, hash K q q⁻¹ n (centralIdem q n lam) = centralIdem q n (conjPart n lam)) ∧
-      ∀ x : Nat.Partition (n + 1) → K,
-        hash K q q⁻¹ n (∑ lam, x lam • centralIdem q n lam) = ∑ lam, x lam • centralIdem q n lam
-          ↔ ∀ lam, x lam = x (conjPart n lam)) :=
+    (∀ (K : Type*) [Field K] (q : K) (hq0 : q ≠ 0), GenericParameter.NotRootOfUnity q → ∀ n : ℕ,
+      ∃ h : QIntUnits (Units.mk0 q hq0) (n + 1), ∀ lam, blockIdem h lam = centralIdem q n lam) :=
   ⟨fun R _ q qi n => ⟨hash_σ R q qi n, hash_hash R q qi n⟩,
     fun _ _ _ m h => ⟨rep_blockIdem h, hash_blockIdem h, fun x =>
       fixed_iff_coeff_symm _ _ (linearIndependent_blockIdem h)
         ⟨conjPart m, conjPart m, conjPart_conjPart m, conjPart_conjPart m⟩
         (conjPart_conjPart m) (hash_blockIdem h) x⟩,
-    fun K _ q hq0 hq2 n => ⟨hash_centralIdem q hq0 hq2 n, fun x =>
-      fixed_iff_coeff_symm (hash K q q⁻¹ n) _ (linearIndependent_centralIdem q hq0 hq2 n)
-        ⟨conjPart n, conjPart n, conjPart_conjPart n, conjPart_conjPart n⟩
-        (conjPart_conjPart n) (hash_centralIdem q hq0 hq2 n) x⟩⟩
+    fun _ _ q hq0 hq2 n =>
+      ⟨qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1), blockIdem_eq_centralIdem q hq0 hq2 n⟩⟩
 
 end Ring
 end QOU.BraidKnot.ShellSchurWeylSelfDuality

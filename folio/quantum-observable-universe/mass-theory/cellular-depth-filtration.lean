@@ -42,6 +42,31 @@ structure OrthIdem (e : ι → Z) : Prop where
   idem : ∀ i, e i * e i = e i
   orth : ∀ i j, i ≠ j → e i * e j = 0
 
+/-- If `0` and `1` are the only idempotents of `R`, a basis of orthogonal idempotents consists of
+primitive ones: an idempotent `x` with `x e_i = x` is `0` or `e_i`. -/
+theorem OrthIdem.primitive {ι R Z : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [CommRing Z]
+    [Algebra R Z] (b : Module.Basis ι R Z) {e : ι → Z} (hb : ∀ i, b i = e i) (he : OrthIdem e)
+    (hR : ∀ r : R, r * r = r → r = 0 ∨ r = 1) (i : ι) (x : Z) (hx : x * x = x)
+    (hxe : x * e i = x) : x = 0 ∨ x = e i := by
+  obtain ⟨c, hc⟩ : ∃ c : R, x = c • e i := by
+    refine ⟨b.repr x i, ?_⟩
+    have e1 := congrArg (· * e i) (b.sum_repr x)
+    simp only [hb, Finset.sum_mul, smul_mul_assoc] at e1
+    rw [Finset.sum_eq_single i (fun j _ hn => by rw [he.orth j i hn, smul_zero])
+      (fun hS => absurd (Finset.mem_univ i) hS), he.idem, hxe] at e1
+    exact e1.symm
+  have h2 : (c * c) • e i = c • e i := by
+    rw [hc, smul_mul_assoc, mul_smul_comm, he.idem, smul_smul] at hx
+    exact hx
+  have h3 : c * c = c := by
+    have e2 := congrArg (fun y => b.repr y i) h2
+    simp only [← hb, map_smul, Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_same,
+      smul_eq_mul, mul_one] at e2
+    exact e2
+  rcases hR c h3 with h0 | h1
+  · exact Or.inl (by rw [hc, h0, zero_smul])
+  · exact Or.inr (by rw [hc, h1, one_smul])
+
 variable (R) in
 /-- The cellular depth filtration `F δ k = span {e i | δ i ≤ k}`. -/
 def F (e : ι → Z) (δ : ι → ℕ) (k : ℕ) : Submodule R Z :=
@@ -737,6 +762,8 @@ theorem cellular_depth_filtration [Nontrivial R] (h : QIntUnits q (m + 1)) :
     ((∀ lam mu, rep h (partitionShape mu) (e lam : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m)
           = if mu = lam then 1 else 0) ∧
       (∃ b : Module.Basis (Nat.Partition (m + 1)) R Z, ∀ lam, b lam = e lam) ∧
+      ((∀ r : R, r * r = r → r = 0 ∨ r = 1) → ∀ lam, ∀ x : Z, x * x = x → x * e lam = x →
+        x = 0 ∨ x = e lam) ∧
       (∀ i, hash q m (Hecke.σ R _ _ m i) = -Hecke.σInv R _ _ m i) ∧
       (∀ x : Z, ((φ x : Z) : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) = hash q m x) ∧
       (∀ lam, φ (e lam) = e (conj lam)) ∧
@@ -802,7 +829,8 @@ theorem cellular_depth_filtration [Nontrivial R] (h : QIntUnits q (m + 1)) :
     rw [h0, Submodule.map_span, Set.image_singleton]
     show Submodule.span R {φ (e _)} = _
     rw [hφ, conj_ones]
-  refine ⟨⟨fun lam mu => rep_blockIdem h lam mu, ⟨blockBasis h, blockBasis_apply h⟩, hash_σ q m,
+  refine ⟨⟨fun lam mu => rep_blockIdem h lam mu, ⟨blockBasis h, blockBasis_apply h⟩,
+      fun hR => he.primitive (blockBasis h) (blockBasis_apply h) hR, hash_σ q m,
       fun _ => rfl, hφ, fun lam => aDepth_partitionShape lam, fun lam => nStat_eq_sum _, han⟩,
     fun δ => ⟨F_mono, fun j k x y hx hy => mul_mem_F he hx hy,
       fun k z x hx => mul_mem_F_left h δ z hx, one_mem_F_iff he (sum_centreIdem h) hne⟩,

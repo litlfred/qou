@@ -293,6 +293,7 @@ theorem cell_depth_truncation {R : Type*} [CommRing R] [DecidableEq R] [Nontrivi
       (∀ K, kTop h x ≤ K → ∑ k ∈ range (K + 1), α k * τ (depthIdem h k * x)
           = ∑ k ∈ range (kTop h x + 1), α k * τ (depthIdem h k * x)) ∧
       ∑ k ∈ range (kTop h x + 1), τ (depthIdem h k * x) = τ x ∧
+      (∀ u : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m, IsUnit u → kTop h u = (m + 1).choose 2) ∧
       ∀ w : List (Fin m × Bool),
         kTop h (wordVal (q := (q : R)) (q' := ((q⁻¹ : Rˣ) : R)) w) = (m + 1).choose 2) ∧
     (∀ K, phiTrunc v (K + 1) ≠ phiTrunc v K) ∧
@@ -302,7 +303,7 @@ theorem cell_depth_truncation {R : Type*} [CommRing R] [DecidableEq R] [Nontrivi
       = ∑ k ∈ range (kTop h x + 1), β k * τ (depthIdem h k * x) := fun β K hK => by
     simp only [stratum_eq]
     rw [tower_stable β _ _ (hle.trans hK), tower_stable β _ _ hle]
-  refine ⟨⟨fun k hk => ?_, hstab α, ?_, fun w =>
+  refine ⟨⟨fun k hk => ?_, hstab α, ?_, fun _ hu => kTop_eq_of_isUnit h hu, fun w =>
       kTop_eq_of_isUnit h (isUnit_wordVal _ _ (mul_inv_q q) m w)⟩,
     phiTrunc_succ_ne p hz v hv, fun S k₀ hS hst => no_stable_phi_tower p hz v hv S k₀ hS hst⟩
   · rw [stratum_eq]
