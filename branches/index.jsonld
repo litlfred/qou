@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-7qhxct/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-7qhxct/_build-record.json"
+      },
+      "slug": "claude-project-thread-7qhxct",
+      "branch": "claude/project-thread-7qhxct",
+      "commit": "72953db3a06249fb1011647229d9708955556ce9",
+      "builtAt": "2026-12-23T18:58:51Z",
+      "pr": 18497,
+      "title": "Seventeen cited or partial results proved in Lean: Hecke algebras, Demazure characters, Artin, Milnor, ideal gluings"
+    },
+    {
       "@id": "./claude-review-proof-text/",
       "@type": [
         "prov:Entity",
