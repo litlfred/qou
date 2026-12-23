@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-springer-from-point-counts",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:springer-from-point-counts",
+  "kind": "proof",
+  "title": "Proof: Springer's theorem for $GL_n$ from point counts",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-springer-from-point-counts",
+    "papers/quantum-observable-universe/blocks/prop-nilpotent-fixed-flag-count"
+  ],
+  "leanVerified": true,
+  "text": "springer-from-point-counts-proof.md",
+  "provenance": "authored"
+}

@@ -80,7 +80,7 @@ _T0 = time.monotonic()
 #: Everything below is exact-decimal mpmath. No float64 anywhere, per the
 #: NO-FLOAT64 discipline -- a gate that measures a 0.08 ppb gap in float64
 #: would be reporting its own arithmetic.
-mp.mp.dps = 60
+_WORK_DPS = 70
 
 #: Fire only above one sigma of the MUON anchor -- see the calibration note.
 _SIGMA_MULTIPLE = 1
@@ -136,6 +136,11 @@ def _self_test() -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main(argv=argv)
+
+
+def _main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--strict", action="store_true",
                     help=f"exit 1 if the gap exceeds {_SIGMA_MULTIPLE} sigma")

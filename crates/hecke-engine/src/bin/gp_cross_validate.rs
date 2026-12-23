@@ -155,7 +155,7 @@ fn validate_mpfr(
     dps: u32,
 ) -> Vec<MpfrRow> {
     use rug::Float;
-    let prec = (dps as f64 * 3.322 + 16.0) as u32;
+    let prec = ((dps as u64 * 3322) / 1000 + 16) as u32;
     let mut rows = Vec::new();
     for lambda in partitions_of(n) {
         let chi_semi_str = chi_lambda_braid_mpfr(&lambda, word, q_str, dps);
@@ -182,7 +182,7 @@ fn validate_mpfr(
             });
         let diff = Float::with_val(prec, &chi_semi - &chi_gp);
         let abs_diff = Float::with_val(prec, diff.abs());
-        let abs_diff_f64: f64 = abs_diff.to_f64();
+        let abs_diff_f64 = abs_diff.to_f64();
         rows.push(MpfrRow {
             n,
             lambda,
