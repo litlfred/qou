@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tensor-operator-triangle-selection",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tensor-operator-triangle-selection",
+  "kind": "proposition",
+  "title": "Weights of an irreducible image of a tensor product, and the triangle selection rule for tensor operators",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tensor-operator-triangle-selection"
+  ],
+  "tags": [
+    "selection-rules",
+    "tensor-operators",
+    "lie-modules",
+    "beta-decay",
+    "gamow-teller"
+  ],
+  "leanRef": "qou:IsSl2Triple.abs_sub_le_of_tensor",
+  "text": "tensor-operator-triangle-selection.md",
+  "provenance": "authored"
+}
