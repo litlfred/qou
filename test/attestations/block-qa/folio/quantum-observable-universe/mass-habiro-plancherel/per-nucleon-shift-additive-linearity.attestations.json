@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity",
-    "path": "folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/per-nucleon-shift-additive-linearity",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/per-nucleon-shift-additive-linearity"
   },
   "criteria": {
     "milnor-amalgamated-flow": [
@@ -37,6 +37,22 @@
           "agent_skill": "local/qa-agent-drain-heuristic",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "Read in full against QOU.MassTheory.AtomTracePoleOrderCleared and AtomTracePoleOrder. Product law and additivity: AtomTraceFactorisation.tr_atomWord, v_tr_atomWord_canonical. The proof's single cleared identity is atomTrace_cleared / tr_atomWord_cleared (same exponents 6Z+10N+7 and 3Z+N-1, same factors F_pn, (q^4+1)^(Z+N), G_p^Z, G_n^N); its two evaluations (-1)^(Z+N) and 12*2^(Z+N)*(-58)^Z*(-25)^N are atomNumerator_at_zero and atomNumerator_at_i, non-vanishing is atomNumerator_ne_zero; nucleon factors tie to NucleonWordTraceClosedForm via protonPoly_cleared, neutronPoly_cleared. The last step (non-zero numerator, so cleared powers are the exact pole orders; u -> u^2 doubles the order at 0 and is unramified at the roots of u^4+1) is elementary and stated in the narrative, not in Lean. lean-direct exit 0, axioms propext, Classical.choice, Quot.sound; no sorry.",
+        "reviewed_at": "2026-12-23T07:21:30.000Z",
+        "reviewed_sha": "bbd7ec0ce9151e3bbc4d168b5dc6f5036164072f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-code/proof-narrative-lean-equiv",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-23"
+        },
+        "field_hash": {
+          "md": "19fb25411e3e",
+          "ts": "52d13b6b8d12"
         }
       }
     ],
