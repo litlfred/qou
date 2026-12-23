@@ -67,7 +67,7 @@ theorem trace_leftRight (a b : BringCone R) :
 
 section Characters
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Identity class: `4 · 1 · 1 = 4`. -/
 theorem char_identity : 4 * (1 : K) * 1 = 4 := by ring
@@ -76,17 +76,15 @@ theorem char_identity : 4 * (1 : K) * 1 = 4 := by ring
 theorem char_order_two (r : K) : 4 * 0 * r = 0 := by ring
 
 /-- Order 3 lifts to real part `½` (or `−½` for the other lift; the sign cancels), fixed by
-`σ`. -/
-theorem char_order_three (h2 : (2 : K) ≠ 0) : 4 * (1 / 2 : K) * (1 / 2) = 1 := by
-  field_simp; ring
+`σ`. Here `c = 1/2`. -/
+theorem char_order_three (c : K) (h2 : 2 * c = 1) : 4 * c * c = 1 := by
+  linear_combination (2 * c + 1) * h2
 
-/-- Order 5: real parts `φ/2` and `σ(φ/2) = −1/(2φ)`, for either class (`φ ↔ −1/φ`). -/
-theorem char_order_five (φ : K) (hφ : φ ^ 2 = φ + 1) (h2 : (2 : K) ≠ 0) :
-    4 * (φ / 2) * (-(1 / (2 * φ))) = -1 := by
-  have hφ0 : φ ≠ 0 := by
-    intro h; rw [h] at hφ; norm_num at hφ
-  field_simp
-  ring
+/-- Order 5: real parts `φ/2` and `σ(φ/2) = −1/(2φ)`, for either class (`φ ↔ −1/φ`).
+Here `c = 1/2`, and `φ − 1 = 1/φ` by `φ² = φ + 1`. -/
+theorem char_order_five (φ c : K) (hφ : φ ^ 2 = φ + 1) (h2 : 2 * c = 1) :
+    4 * (φ * c) * (-(c * (φ - 1))) = -1 := by
+  linear_combination (-4 * c ^ 2) * hφ - (2 * c + 1) * h2
 
 end Characters
 
