@@ -55,7 +55,7 @@ def seg (i : Fin (P.n + 1)) (u : 𝕜) : E := (1 - u) • P.v i + u • P.v (P.n
 lemma edge_eq_image_seg (i : Fin (P.n + 1)) : P.edge i = P.seg i '' Icc 0 1 := by
   rw [edge, segment_eq_image]; rfl
 
-lemma mem_edge_iff {i : Fin (P.n + 1)} {z : E} :
+lemma mem_edge_iff_seg {i : Fin (P.n + 1)} {z : E} :
     z ∈ P.edge i ↔ ∃ u ∈ Icc (0 : 𝕜) 1, P.seg i u = z := by
   rw [edge_eq_image_seg]; rfl
 
@@ -93,8 +93,8 @@ theorem isSimple_of_pieceInjective (h : P.PieceInjective) : P.IsSimple := by
     simp only [mem_inter_iff, mem_singleton_iff]
     constructor
     · rintro ⟨hz1, hz2⟩
-      obtain ⟨u, hu, rfl⟩ := (P.mem_edge_iff).1 hz1
-      obtain ⟨u', hu', hu'z⟩ := (P.mem_edge_iff).1 hz2
+      obtain ⟨u, hu, rfl⟩ := (P.mem_edge_iff_seg).1 hz1
+      obtain ⟨u', hu', hu'z⟩ := (P.mem_edge_iff_seg).1 hz2
       rcases hu.2.lt_or_eq with hu1 | rfl
       · exfalso
         rcases hu'.2.lt_or_eq with hu'1 | rfl
@@ -103,12 +103,12 @@ theorem isSimple_of_pieceInjective (h : P.PieceInjective) : P.IsSimple := by
           exact P.next_next_ne i (h _ _ _ _ h01 ⟨hu.1, hu1⟩ hu'z).1
       · simp
     · rintro rfl
-      exact ⟨(P.mem_edge_iff).2 ⟨1, ⟨zero_le_one, le_rfl⟩, by simp⟩,
-        (P.mem_edge_iff).2 ⟨0, ⟨le_rfl, zero_le_one⟩, by simp⟩⟩
+      exact ⟨(P.mem_edge_iff_seg).2 ⟨1, ⟨zero_le_one, le_rfl⟩, by simp⟩,
+        (P.mem_edge_iff_seg).2 ⟨0, ⟨le_rfl, zero_le_one⟩, by simp⟩⟩
   · rw [Set.disjoint_left]
     intro z hz1 hz2
-    obtain ⟨u, hu, rfl⟩ := (P.mem_edge_iff).1 hz1
-    obtain ⟨u', hu', hu'z⟩ := (P.mem_edge_iff).1 hz2
+    obtain ⟨u, hu, rfl⟩ := (P.mem_edge_iff_seg).1 hz1
+    obtain ⟨u', hu', hu'z⟩ := (P.mem_edge_iff_seg).1 hz2
     rcases hu.2.lt_or_eq with hu1 | rfl <;> rcases hu'.2.lt_or_eq with hu'1 | rfl
     · exact hij (h _ _ _ _ ⟨hu.1, hu1⟩ ⟨hu'.1, hu'1⟩ hu'z.symm).1
     · rw [seg_one, ← seg_zero] at hu'z
@@ -136,8 +136,8 @@ def PolygonalLink.ofPieceInjective (k : ℕ) (C : Fin k → Polygon 𝕜 E)
       intro z hz1 hz2
       obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hz1
       obtain ⟨j, hj⟩ := Set.mem_iUnion.1 hz2
-      obtain ⟨u, hu, rfl⟩ := ((C a).mem_edge_iff).1 hi
-      obtain ⟨u', hu', hu'z⟩ := ((C b).mem_edge_iff).1 hj
+      obtain ⟨u, hu, rfl⟩ := ((C a).mem_edge_iff_seg).1 hi
+      obtain ⟨u', hu', hu'z⟩ := ((C b).mem_edge_iff_seg).1 hj
       have h01 : (0 : 𝕜) ∈ Ico (0 : 𝕜) 1 := ⟨le_rfl, one_pos⟩
       rcases hu.2.lt_or_eq with hu1 | rfl <;> rcases hu'.2.lt_or_eq with hu'1 | rfl
       · exact hab (h a b i j u u' ⟨hu.1, hu1⟩ ⟨hu'.1, hu'1⟩ hu'z.symm)
