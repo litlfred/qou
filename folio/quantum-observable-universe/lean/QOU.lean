@@ -1478,6 +1478,9 @@ import MathlibExt.InjectiveSquareRegular
 import MathlibExt.QuantumSixJ.QRacah
 import MathlibExt.QuantumSixJ.RacahPentagon
 import MathlibExt.QuantumSixJ.RacahRecurrence
+import MathlibExt.QuantumSixJ.TetrahedronSymmetry
+import MathlibExt.QuantumSixJ.ZeroColour
+import MathlibExt.PositiveLevel
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
@@ -5918,6 +5921,15 @@ import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.InstDist
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.IsOpenEmbeddingCoords
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.LeOfCoshLe
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.MemBallIff
+import QOU.Transcendental.TaylorWoodward.Defs
+import QOU.Transcendental.TaylorWoodward.LevelLimits
+import QOU.Transcendental.TaylorWoodward.OneColourLimit
+import QOU.Transcendental.TaylorWoodward.QuantumFactorialPos
+import QOU.Transcendental.TaylorWoodward.QuantumIntegerSinh
+import QOU.Transcendental.TaylorWoodward.SingleTermCases
+import QOU.Transcendental.TaylorWoodward.SixJPermutation
+import QOU.Transcendental.TaylorWoodward.SixJSingleTerm
+import QOU.Transcendental.TaylorWoodward.TwoColourLimit
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume.Antideriv
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume.Defs
