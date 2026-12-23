@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/ex-c-quantum-observable-universe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition",
+  "cites": [
+    "references/hartshorne-1977"
+  ],
   "tags": [
     "archimedean",
     "gerbe",
