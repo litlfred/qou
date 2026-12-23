@@ -38,7 +38,7 @@ theorem star_inv_of_skew {S : Type*} [CommRing S] [StarRing S] {ε : Sˣ} (hε :
 
 /-- `S` is a place over `R`, with real part `re`: it is `R` itself, or a quadratic extension of `R` with
 its involution. -/
-structure IsPlace (re : S →ₗ[R] R) : Prop where
+class IsPlace (re : S →ₗ[R] R) : Prop where
   map_one : re 1 = 1
   two_mul_re : ∀ s, 2 * algebraMap R S (re s) = s + star s
   isUnit_two : IsUnit (2 : R)

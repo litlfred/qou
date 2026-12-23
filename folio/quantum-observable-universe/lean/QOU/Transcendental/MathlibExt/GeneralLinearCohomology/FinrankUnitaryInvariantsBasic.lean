@@ -33,7 +33,7 @@ theorem finrank_unitaryInvariants_basic [Nonempty ι] {F : Type} [NormedAddCommG
   rw [← h]
   have hu : IsUnit ((∑ _i : ι, Fintype.card κ : ℕ) : ℝ) :=
     isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr (Finset.sum_pos (fun _ _ => h0) Finset.univ_nonempty).ne')
-  exact finrank_basicAlt_places (fun i => isStarBasis_toBasis (EuclideanSpace.basisFun κ (𝕜 i)))
+  exact finrank_basicAlt_places (fun i => (starBasis (EuclideanSpace.basisFun κ (𝕜 i))).2)
     (fun i => isPlace_re (𝕜 i)) (realPointsEquiv 𝕜 κ) (fun i => toComplex (𝕜 i)) (fun _ => le_rfl) hu hn F
 
 end MathlibExt.GeneralLinear

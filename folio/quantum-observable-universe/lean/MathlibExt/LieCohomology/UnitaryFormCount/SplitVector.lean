@@ -55,8 +55,11 @@ omit [Fintype ι] [∀ i, StarRing (Module.End (S i) (V i))] [∀ i, Module R (V
 /-- The real part of the trace of the identity is the rank. -/
 theorem re_trace_one (i : ι) : re i (LinearMap.trace (S i) (V i) 1) = (Fintype.card (κ i) : R) := by
   have : DecidableEq (κ i) := (Fintype.equivFin (κ i)).decidableEq
-  rw [LinearMap.trace_eq_matrix_trace (S i) (b i), LinearMap.toMatrix_one, Matrix.trace_one,
-    ← map_natCast (algebraMap R (S i)), (hS i).re_algebraMap]
+  have h : LinearMap.trace (S i) (V i) 1 = ∑ _k : κ i, (1 : S i) := by
+    rw [LinearMap.trace_eq_matrix_trace (S i) (b i)]
+    refine sum_congr rfl fun k _ => (LinearMap.toMatrix_apply ..).trans ?_
+    rw [Module.End.one_apply, (b i).repr_self, Finsupp.single_eq_same]
+  rw [h, sum_const, card_univ, nsmul_one, ← map_natCast (algebraMap R (S i)), (hS i).re_algebraMap]
 
 theorem placesTraceForm_one : placesTraceForm re e 1 = ((∑ i, Fintype.card (κ i) : ℕ) : R) := by
   rw [placesTraceForm_apply, map_one, Nat.cast_sum]

@@ -1,7 +1,6 @@
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology
 import QOU.Transcendental.MathlibExt.HermitianSquares.MemInvAltIff
-import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.IsPlaceRe
-import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.IsStarBasis
+import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Archimedean
 
 /-!
 # The number of forms fixed by the unitary groups at the places
@@ -43,7 +42,7 @@ theorem finrank_unitaryInvariants {F : Type} [NormedAddCommGroup F] [NormedSpace
   have h : invAlt ℝ (commDer ℝ (RealPoints 𝕜 κ)) (unitarySubst ℝ (RealPoints 𝕜 κ)) n F =
       unitaryInvariants (RealPoints 𝕜 κ) F n := Submodule.ext mem_invAlt_iff
   rw [← h]
-  exact (finrank_invAlt_places (fun i => isStarBasis_toBasis (EuclideanSpace.basisFun κ (𝕜 i)))
+  exact (finrank_invAlt_places (fun i => (starBasis (EuclideanSpace.basisFun κ (𝕜 i))).2)
     (fun i => isPlace_re (𝕜 i)) (realPointsEquiv 𝕜 κ) (fun i => toComplex (𝕜 i)) (fun _ => le_rfl) hn F).2
 
 end MathlibExt.GeneralLinear

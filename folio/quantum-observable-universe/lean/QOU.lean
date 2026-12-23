@@ -7332,9 +7332,7 @@ import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology.FinrankUnitaryInvariantsBasic
 import QOU.Transcendental.MathlibExt.LieCohomologyComplexPlace.Stability
-import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Invariance
-import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.IsPlaceRe
-import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.IsStarBasis
+import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Archimedean
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.NormOne
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Vanishing
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff

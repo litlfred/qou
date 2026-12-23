@@ -1,6 +1,5 @@
 import MathlibExt.LieCohomology.VanishingPlaces
-import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.IsPlaceRe
-import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.IsStarBasis
+import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Archimedean
 
 /-!
 # Matsushima's vanishing theorem over the infinite places
@@ -43,7 +42,7 @@ theorem lie_eq_zero_of_casimir (e : A ≃⋆ₐ[ℝ] ∀ i, Module.End (𝕜 i) 
     (hcas : ∀ v, casimir W (R := ℝ) y p (θ v) = 0) (x : A) (v : Fin n → P) : ⁅x, θ v⁆ = 0 := by
   have hinv : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero
   refine lie_eq_zero_of_casimir_places (g := bilinFormOfRealInner)
-    (fun i => isStarBasis_toBasis (stdOrthonormalBasis (𝕜 i) (V i))) (fun i => isPlace_re (𝕜 i)) e
+    (fun i => (starBasis (stdOrthonormalBasis (𝕜 i) (V i))).2) (fun i => isPlace_re (𝕜 i)) e
     (fun i => ?_) hK hP hskew (fun w => real_inner_self_nonneg)
     (fun w hw => inner_self_eq_zero.mp hw) hyp hθ (fun i => ?_) hcas x v
   · by_cases h : (RCLike.I : 𝕜 i) = 0
