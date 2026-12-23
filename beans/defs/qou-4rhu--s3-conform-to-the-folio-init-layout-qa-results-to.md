@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-23T07:16:07Z
+updated_at: 2026-12-23T08:09:35Z
 parent: qou-n4r9
 ---
 
@@ -70,3 +70,5 @@ Card tap 20:15:52Z, "Keep all five". Nothing moves. Left: add the five pairs to 
 
 ## 2026-12-23 claimed (thread "Clear the stabilization platform chores")
 litlfred/cat-harness-tools#2722 (project-owned layout list) is open and green, waiting for the owner. qou half: issue #18047.
+
+2026-12-23 08:15Z: the owner tapped 'Merge all three' at 08:01Z; cat-harness-tools PRs 2722 and 2705 and folio-assistant-sci PR 340 are merged. The re-pin of qou is ready (issue #18147) and goes up after PR #18096 and the neutron-mass PR (#18133). Close this bean when it merges.
