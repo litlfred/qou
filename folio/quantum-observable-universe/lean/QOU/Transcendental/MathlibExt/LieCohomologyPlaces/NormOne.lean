@@ -114,7 +114,8 @@ theorem finrank_relCohomology_normOne {N : ℕ} (hN : 0 < N)
     (z := (placesTrace V W e)⁻¹ • e) h.isSymmetricPair ((placesP V W).smul_mem _ heP) ?_
     (fun _ _ => rfl) (fun x _ => ?_) (fun g => ?_) h.exists_id hc hn
   · have : Module.Finite ℝ (normOneCohomology V W M n) := key.1
-    exact ⟨Module.Finite.of_restrictScalars_finite ℝ ℂ _, finrank_of_finrank_base ℂ key.2⟩
+    exact ⟨Module.Finite.of_restrictScalars_finite ℝ ℂ _, finrank_of_finrank_base ℂ
+      Module.finrank_pos key.2⟩
   · rw [map_smul, smul_eq_mul, inv_mul_cancel₀ h0]
   · rw [lie_smul, heK, smul_zero]
   · exact ((placesConj V W g).map_smul _ _).trans (congrArg _ (heσ g))

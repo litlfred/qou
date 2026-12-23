@@ -58,7 +58,7 @@ theorem finrank_relCohomology_places [Module.Finite ℂ M] {N : ℕ} (hV : ∀ v
     h.isSymmetricPair (fun _ _ => rfl) hn
   have : Module.Finite ℝ (placesCohomology V W M n) := Module.Finite.equiv e.symm
   exact ⟨Module.Finite.of_restrictScalars_finite ℝ ℂ _, finrank_of_finrank_base ℂ
-    (HasCount.finrank_relCohomology (T := trivialSymmetries (placesConj V W) M) hc
+    Module.finrank_pos (HasCount.finrank_relCohomology (T := trivialSymmetries (placesConj V W) M) hc
       h.isSymmetricPair (fun _ _ => rfl) hn)⟩
 
 end LieCohomology

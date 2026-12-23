@@ -72,13 +72,23 @@ theorem isTraceForm_orthogonal (hB : IsOrthonormalBasis B b) (hu : IsUnit (2 : R
     IsTraceForm (skewAdjointLieSubalgebra B) (orthogonalConj B) (LinearMap.trace R V) where
   map_lie := trace_lie
   map_K X hX := by
-    rw [LinearMap.trace_eq_matrix_trace R b, Matrix.trace]
-    refine Finset.sum_eq_zero fun i _ => ?_
-    rw [Matrix.diag_apply, LinearMap.toMatrix_apply]
-    have h₁ : B (X (b i)) (b i) = -B (b i) (X (b i)) := hX (b i) (b i)
-    rw [hB.symm (X (b i))] at h₁
-    have h₂ : (2 : R) * B (b i) (X (b i)) = 0 := by linear_combination h₁
-    exact (hB.apply_left i _).symm.trans (hu.mul_right_eq_zero.mp h₂)
+    have := Module.Free.of_basis b
+    have := Module.Finite.of_basis b
+    have h : LinearMap.trace R V (IsOrthonormalBasis.transpose B b X) = LinearMap.trace R V X :=
+      LinearMap.congr_fun (f := LinearMap.trace R V ∘ₗ IsOrthonormalBasis.transpose B b)
+        ((endBasis b).ext fun ij => by
+        rw [endBasis_apply, LinearMap.comp_apply, hB.transpose_rankOne]
+        have h : ∀ i j, LinearMap.trace R V (rankOne b i j) = if i = j then 1 else 0 :=
+          fun i j => (LinearMap.trace_smulRight _ _).trans (by
+            rw [Module.Basis.coord_apply, b.repr_self, Finsupp.single_apply])
+        rw [h, h]
+        exact if_congr eq_comm rfl rfl) X
+    have hX' : IsOrthonormalBasis.transpose B b X = -X := LinearMap.ext fun y =>
+      b.ext_elem fun i => by
+        rw [← b.coord_apply, ← hB.apply_left, hB.apply_transpose, hX (b i) y]
+        exact (map_neg (B (b i)) (X y)).symm.trans (hB.apply_left i _)
+    rw [hX', map_neg] at h
+    exact hu.mul_right_eq_zero.mp (by linear_combination -h)
   map_symm g X := by
     change LinearMap.trace R V (((g : (Module.End R V)ˣ)⁻¹ : (Module.End R V)ˣ) * X *
       (g : (Module.End R V)ˣ)) = _

@@ -1,12 +1,14 @@
 import Mathlib.Algebra.Homology.Linear
 import Mathlib.Algebra.Homology.ShortComplex.Linear
 import Mathlib.LinearAlgebra.Dimension.Free
+import Mathlib.LinearAlgebra.FreeModule.PID
 import MathlibExt.LieCohomology.UnimodularPair
 
 /-!
 # Dimensions of relative cohomology
 
-The dimension formulas that follow from a count of invariant forms, over a field.
+The dimension formulas that follow from a count of invariant forms. Dimensions are ranks of free
+modules, over a principal ideal domain where submodules have to be free; a field is a special case.
 
 * `HasCount.finrank_relCohomology`: `dim Hⁿ(L, K; M) = c n · dim M`.
 * `IsTraceForm.finrank_relCohomology_ker`: if the count of `(L, K)` is `(1 + X) ψ`, the count of the
@@ -97,25 +99,26 @@ end Scalars
 
 section Dimension
 
-variable {k : Type*} [Field k]
-
-/-- Dimensions over a finite extension `F` of `k`, from dimensions over `k`. -/
-theorem finrank_of_finrank_base (F : Type*) [Field F] [Algebra k F] [Module.Finite k F]
+/-- Dimensions over a finite free extension `F` of `k`, from dimensions over `k`. -/
+theorem finrank_of_finrank_base {k : Type*} [CommRing k] [StrongRankCondition k]
+    (F : Type*) [CommRing F] [StrongRankCondition F] [Algebra k F] [Module.Free k F]
+    (hF : 0 < Module.finrank k F)
     {H M : Type*} [AddCommGroup H] [Module k H] [Module F H] [IsScalarTower k F H]
-    [AddCommGroup M] [Module k M] [Module F M] [IsScalarTower k F M] {c : ℕ}
-    (h : Module.finrank k H = c * Module.finrank k M) :
+    [Module.Free F H] [AddCommGroup M] [Module k M] [Module F M] [IsScalarTower k F M]
+    [Module.Free F M] {c : ℕ} (h : Module.finrank k H = c * Module.finrank k M) :
     Module.finrank F H = c * Module.finrank F M := by
   rw [← Module.finrank_mul_finrank k F H, ← Module.finrank_mul_finrank k F M,
     Nat.mul_left_comm] at h
-  exact Nat.eq_of_mul_eq_mul_left Module.finrank_pos h
+  exact Nat.eq_of_mul_eq_mul_left hF h
 
+variable {k : Type*} [CommRing k]
 variable {L : Type u} [LieRing L] [LieAlgebra k L] {G : Type*} {K : LieSubalgebra k L}
 variable {P : Submodule k L} {M : Type u} [AddCommGroup M] [Module k M] [LieRingModule L M]
 variable [LieModule k L M] [LieModule.IsTrivial L M] {T : Symmetries k L M G}
 variable {S : Type*} [CommRing S] [Algebra k S] [Module S M] [IsScalarTower k S M] {N : ℕ}
 
 /-- The dimension of relative cohomology, from the count. -/
-theorem HasCount.finrank_relCohomology {φ : PowerSeries ℕ}
+theorem HasCount.finrank_relCohomology [StrongRankCondition k] [Module.Free k M] {φ : PowerSeries ℕ}
     (hc : HasCount S (pairDer K P) (pairSubst T.onLie P) N φ)
     (h : IsSymmetricPair K P T) (hT : ∀ g m, T.onMod g m = m) {n : ℕ} (hn : n ≤ N) :
     Module.finrank k (LieCohomology.relCohomology K T n) = PowerSeries.coeff n φ * Module.finrank k M := by
@@ -124,18 +127,18 @@ theorem HasCount.finrank_relCohomology {φ : PowerSeries ℕ}
     Cardinal.toNat_natCast, Fintype.card_fin, Cardinal.toNat_lift, Module.finrank]
 
 /-- Cancelling the factor `1 + X` from dimensions. -/
-theorem finrank_of_antidiagonal {W V : ℕ → Type*} [∀ n, AddCommGroup (W n)] [∀ n, Module k (W n)]
+theorem finrank_of_antidiagonal [IsDomain k] [IsPrincipalIdealRing k] {W V : ℕ → Type*} [∀ n, AddCommGroup (W n)] [∀ n, Module k (W n)]
     [∀ n, AddCommGroup (V n)] [∀ n, Module k (V n)] {ψ : PowerSeries ℕ} {m : ℕ}
     (e : ∀ n, Nonempty (W n ≃ₗ[k] ((a : Finset.antidiagonal n) →
       Fin (PowerSeries.coeff a.1.1 (1 + PowerSeries.X)) → V a.1.2)))
-    (hf : ∀ n ≤ N, Module.Finite k (W n))
+    (hf : ∀ n ≤ N, Module.Finite k (W n) ∧ NoZeroSMulDivisors k (W n))
     (hW : ∀ n ≤ N, Module.finrank k (W n) =
       PowerSeries.coeff n ((1 + PowerSeries.X) * ψ) * m) {n : ℕ} (hn : n ≤ N) :
     Module.Finite k (V n) ∧ Module.finrank k (V n) = PowerSeries.coeff n ψ * m := by
   have h1 : PowerSeries.coeff 0 (1 + PowerSeries.X : PowerSeries ℕ) = 1 := by simp
   have fin : ∀ n ≤ N, Module.Finite k (V n) := fun n hn => by
     obtain ⟨e⟩ := e n
-    have := hf n hn
+    have := (hf n hn).1
     have := Module.Finite.equiv e
     let a : Finset.antidiagonal n := ⟨(0, n), by simp⟩
     let i : Fin (PowerSeries.coeff a.1.1 (1 + PowerSeries.X)) := ⟨0, by
@@ -146,6 +149,23 @@ theorem finrank_of_antidiagonal {W V : ℕ → Type*} [∀ n, AddCommGroup (W n)
         Fin (PowerSeries.coeff a.1.1 (1 + PowerSeries.X)) → V a.1.2) a)
     exact Module.Finite.of_surjective _ (LinearMap.proj_surjective (R := k)
       (φ := fun _ : Fin (PowerSeries.coeff a.1.1 (1 + PowerSeries.X)) => V n) i)
+  have free : ∀ n ≤ N, Module.Free k (V n) := fun n hn => by
+    obtain ⟨e⟩ := e n
+    have := (hf n hn).2
+    have := fin n hn
+    let a : Finset.antidiagonal n := ⟨(0, n), by simp⟩
+    let i : Fin (PowerSeries.coeff a.1.1 (1 + PowerSeries.X)) := ⟨0, by
+      change 0 < PowerSeries.coeff 0 (1 + PowerSeries.X : PowerSeries ℕ)
+      rw [h1]; exact Nat.one_pos⟩
+    let j : V n →ₗ[k] W n := e.symm.toLinearMap ∘ₗ LinearMap.single k (fun a : Finset.antidiagonal n =>
+        Fin (PowerSeries.coeff a.1.1 (1 + PowerSeries.X)) → V a.1.2) a ∘ₗ
+      LinearMap.single k (fun _ => V n) i
+    have hj : Function.Injective j := e.symm.injective.comp
+      ((LinearMap.ker_eq_bot.mp (LinearMap.ker_single k (fun a : Finset.antidiagonal n =>
+        Fin (PowerSeries.coeff a.1.1 (1 + PowerSeries.X)) → V a.1.2) a)).comp
+          (LinearMap.ker_eq_bot.mp (LinearMap.ker_single k (fun _ => V n) i)))
+    have : NoZeroSMulDivisors k (V n) := hj.noZeroSMulDivisors j (map_zero j) (map_smul j)
+    infer_instance
   refine ⟨fin n hn, ?_⟩
   have key : ∀ n ≤ N, ∑ a ∈ Finset.antidiagonal n, PowerSeries.coeff a.1 (1 + PowerSeries.X) *
       Module.finrank k (V a.2) = ∑ a ∈ Finset.antidiagonal n,
@@ -154,6 +174,8 @@ theorem finrank_of_antidiagonal {W V : ℕ → Type*} [∀ n, AddCommGroup (W n)
     obtain ⟨e⟩ := e n
     have hfa : ∀ a : Finset.antidiagonal n, Module.Finite k (V a.1.2) := fun a =>
       fin _ (by have := Finset.mem_antidiagonal.mp a.2; omega)
+    have hfr : ∀ a : Finset.antidiagonal n, Module.Free k (V a.1.2) := fun a =>
+      free _ (by have := Finset.mem_antidiagonal.mp a.2; omega)
     have h := hW n hn
     rw [e.finrank_eq, Module.finrank_pi_fintype, PowerSeries.coeff_mul, Finset.sum_mul] at h
     simp only [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
@@ -174,7 +196,8 @@ variable {τ : L →ₗ[k] k} {z : L}
 
 /-- **Dimensions for the kernel of a trace form.** If the count for `(L, K)` is `(1 + X) ψ`, then
 `dim Hⁿ(L¹, K; M) = ψ n · dim M`. -/
-theorem IsTraceForm.finrank_relCohomology_ker [Module.Finite k M]
+theorem IsTraceForm.finrank_relCohomology_ker [IsDomain k] [IsPrincipalIdealRing k]
+    [Module.Finite k M] [Module.Free k M]
     (h : IsTraceForm K T.onLie τ) (hP : IsSymmetricPair K P T)
     (hz : z ∈ P) (hτ : τ z = 1) (hm : ∀ g m, T.onMod g m = m) (hK : ∀ x ∈ K, ⁅x, z⁆ = 0)
     (hσ : ∀ g, T.onLie g z = z) (hone : ∃ g, ∀ x, T.onLie g x = x) {ψ : PowerSeries ℕ}
@@ -188,7 +211,8 @@ theorem IsTraceForm.finrank_relCohomology_ker [Module.Finite k M]
     (h.nonempty_relCohomology_equiv hz hτ hP hm hK hσ hone)
     (fun n hn => by
       obtain ⟨e⟩ := hc.relCohomology hP hm hn
-      exact Module.Finite.equiv e.symm)
+      exact ⟨Module.Finite.equiv e.symm,
+        e.injective.noZeroSMulDivisors e (map_zero e) (map_smul e)⟩)
     (fun n hn => hc.finrank_relCohomology hP hm hn) hn
 
 end Dimension
