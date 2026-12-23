@@ -73,13 +73,13 @@
     ]
   },
   "provenance": {
-    "headSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+    "headSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
     "producer": "computations/qbeta/qbeta_flavour_split_series_probe.py",
-    "elapsed_s": 0.011
+    "elapsed_s": 0.006
   },
   "engine": "python",
-  "computedAt": "2026-12-22T19:01:12.830335+00:00",
+  "computedAt": "2026-12-23T06:51:05.823116+00:00",
   "scriptFile": "qbeta_flavour_split_series_probe.py",
-  "scriptHash": "84c2ab28b2ca",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "1de989c4e643",
+  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c"
 }
