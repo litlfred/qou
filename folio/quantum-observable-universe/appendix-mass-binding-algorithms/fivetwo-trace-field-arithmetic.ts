@@ -5,6 +5,6 @@ export default remark({
   title: "The $5_2$ invariant trace field and its one quadratic field",
   interprets: "prop:fivetwo-cubic-field",
   uses: ["prop:fivetwo-cubic-field", "prop:fivetwo-trace-field", "prop:hyperbolic-knot-shape-fields"],
-  cites: ["neumann-reid", "thurston1978", "mostow1968"],
+  cites: ["neumann-reid", "martelli2016", "mostow1968"],
   tags: ["five-two", "trace-field", "cubic-field", "quadratic-resolvent", "bar-odd"],
 });

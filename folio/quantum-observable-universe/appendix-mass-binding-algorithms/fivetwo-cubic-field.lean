@@ -16,6 +16,8 @@ LaTeX label: `prop:fivetwo-cubic-field`
 * `[L : ℚ] = 6`, the Galois group is the full symmetric group of the three roots, and
   `ℚ(√−23)` is the only subfield of `L` of degree `2`; `−7` has no square root in `L`.
 * If `σ` fixes a root `y` and negates `√−23`, its `−1` eigenspace in `L` is `ℚ(y)·√−23`.
+* `P(y₁) − P(y₂)`, for `P ∈ ℚ[X]` and roots `y₁`, `y₂`, is never a non-zero rational multiple
+  of `√−23`.
 -/
 
 set_option autoImplicit false
@@ -96,6 +98,11 @@ theorem fivetwo_cubic_field :
         ∀ σ : fiveTwoCubic.SplittingField ≃ₐ[ℚ] fiveTwoCubic.SplittingField,
           σ y = y → σ δ = -δ → ∀ x, σ x = -x ↔
             ∃ z ∈ IntermediateField.adjoin ℚ {y}, x = z * δ) ∧
+      (∀ δ : fiveTwoCubic.SplittingField,
+        δ ^ 2 = algebraMap ℚ fiveTwoCubic.SplittingField (-23) →
+        ∀ y₁ y₂ : fiveTwoCubic.SplittingField, aeval y₁ fiveTwoCubic = 0 →
+          aeval y₂ fiveTwoCubic = 0 → ∀ (P : ℚ[X]) (c : ℚ),
+          aeval y₁ P - aeval y₂ P = algebraMap ℚ fiveTwoCubic.SplittingField c * δ → c = 0) ∧
       ∀ x : fiveTwoCubic.SplittingField,
         x ^ 2 ≠ algebraMap ℚ fiveTwoCubic.SplittingField (-7)) := by
   have h23 : ¬ IsSquare (-23 : ℚ) := not_isSquare_neg (by norm_num)
@@ -106,7 +113,9 @@ theorem fivetwo_cubic_field :
     SquarefreeDiscriminant.discr_eq_of_squarefree poly monic_poly discr_pb squarefree_neg_23,
     (fiveTwo_signature poly map_poly).1, (fiveTwo_signature poly map_poly).2, fun E hE => ?_⟩, ?_, ?_, ⟨δ, hδ, ?_⟩,
     fun ε hε y hy σ h1 h2 x => CubicSplittingField.odd_iff irreducible_fiveTwoCubic
-      natDegree_fiveTwoCubic hε h23 hy σ h1 h2 x, fun x hx => ?_⟩
+      natDegree_fiveTwoCubic hε h23 hy σ h1 h2 x,
+    fun ε hε y₁ y₂ h1 h2 P c hc => CubicSplittingField.sub_eq_mul_sqrt irreducible_fiveTwoCubic
+      natDegree_fiveTwoCubic hε h23 h1 h2 P hc, fun x hx => ?_⟩
   · have h : finrank ℚ E ∣ 3 := by
       rw [← finrank_K]; exact Dvd.intro _ (finrank_mul_finrank ℚ E K)
     rw [hE] at h; exact absurd h (by decide)

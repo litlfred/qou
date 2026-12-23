@@ -1,4 +1,4 @@
-The whole [proposition](#prop:fivetwo-cubic-field) follows from three facts in [the trace-field proposition](#prop:fivetwo-trace-field): $f$ is irreducible over $\mathbb{Q}$, the square of the difference product of its roots is $-23$, and neither $-23$ nor $161 = (-7)(-23)$ is a rational square.
+Every item of [the proposition](#prop:fivetwo-cubic-field) except item 2 follows from three facts in [the trace-field proposition](#prop:fivetwo-trace-field): $f$ is irreducible over $\mathbb{Q}$, the square of the difference product of its roots is $-23$, and neither $-23$ nor $161 = (-7)(-23)$ is a rational square. Item 2 uses in addition that $f$ has only one real root.
 
 **Item 1.** Since $f$ is irreducible of degree $3$, the powers $1, \xi, \xi^2$ are a basis of $K$ over $\mathbb{Q}$. The three embeddings of $K$ in an algebraic closure send $\xi$ to three distinct roots $y_1, y_2, y_3$ of $f$, and the discriminant of the basis is the square of the Vandermonde determinant,
 
@@ -20,6 +20,10 @@ and with $s = x+y$ the second factor is $\tfrac34 s^2 - 2s + 3 + \tfrac14(x-y)^2
 
 **Item 4.** Let $E \subset L$ have degree $2$ and let $M = E\cdot\mathbb{Q}(\delta)$ be the compositum. Its degree is at most $4$, is a multiple of $[E:\mathbb{Q}] = 2$, and divides $[L:\mathbb{Q}] = 6$. The only possibility is $2$, so $E = M = \mathbb{Q}(\delta)$.
 
-Suppose $x \in L$ and $x^2 = -7$. Since $-7 < 0$ is not a rational square, $\mathbb{Q}(x)$ has degree $2$, so $x \in \mathbb{Q}(\delta)$ and $x = a + b\delta$ with $a, b \in \mathbb{Q}$. Squaring gives $-7 = a^2 - 23b^2 + 2ab\,\delta$. As $\delta$ is irrational, $ab = 0$. If $b = 0$, then $-7 = a^2$, which is impossible. If $a = 0$, then $-7 = -23b^2$, so $161 = (23b)^2$ is a rational square, which it is not. $\square$
+Suppose $x \in L$ and $x^2 = -7$. Since $-7 < 0$ is not a rational square, $\mathbb{Q}(x)$ has degree $2$, so $x \in \mathbb{Q}(\delta)$ and $x = a + b\delta$ with $a, b \in \mathbb{Q}$. Squaring gives $-7 = a^2 - 23b^2 + 2ab\,\delta$. As $\delta$ is irrational, $ab = 0$. If $b = 0$, then $-7 = a^2$, which is impossible. If $a = 0$, then $-7 = -23b^2$, so $161 = (23b)^2$ is a rational square, which it is not.
 
-The arguments for items 1, 3 and 4 are general. Item 1 holds for every monic irreducible $f \in \mathbb{Z}[X]$ whose power-basis discriminant is squarefree. Items 3 and 4 hold for every irreducible cubic over $\mathbb{Q}$ whose discriminant is not a square.
+**Item 5.** Let $F \subset L$ be the field of elements fixed by $\sigma$. It contains $\mathbb{Q}(y)$, which has degree $3$, so $[F:\mathbb{Q}]$ is a multiple of $3$ that divides $6$. It is not $6$, because $\sigma$ moves $\delta$. So $[F : \mathbb{Q}] = 3$ and $F = \mathbb{Q}(y)$. Since $\sigma(\delta) = -\delta$, an element $x$ satisfies $\sigma(x) = -x$ exactly when $\sigma$ fixes $x/\delta$, that is, when $x/\delta \in \mathbb{Q}(y)$.
+
+**Item 6.** If $y_1 = y_2$ the difference is $0$. Otherwise let $y_3$ be the third root. By item 3 there is an automorphism $\tau$ of $L$ with $y_1 \mapsto y_2 \mapsto y_3 \mapsto y_1$. It satisfies $\tau^3 = 1$ and $\tau(\delta) = \pm\delta$, so $\tau(\delta) = \delta$. Suppose $P(y_1) - P(y_2) = c\,\delta$ with $c \in \mathbb{Q}$. Applying $\tau$ and $\tau^2$ gives $P(y_2) - P(y_3) = c\,\delta$ and $P(y_3) - P(y_1) = c\,\delta$. The three left sides add up to $0$, so $3c\,\delta = 0$ and $c = 0$. $\square$
+
+The arguments for these items are general. Item 1 holds for every monic irreducible $f \in \mathbb{Z}[X]$ whose power-basis discriminant is squarefree. Item 3, the first sentence of item 4, and items 5 and 6 hold for every irreducible cubic over $\mathbb{Q}$ whose discriminant $d$ is not a square, with $\sqrt{d}$ in place of $\sqrt{-23}$.

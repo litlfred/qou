@@ -81,14 +81,15 @@ intermediate value theorem — so the closed form is a statement about the
 **actual** roots of $X^{3} - 2X^{2} + 3X - 1$, rather than about a structure
 that might be empty.
 
-**Why the shape field is $\mathbb{Q}(\sqrt{-23})$ and not something smaller**
+**The shape field is cubic**
 
 The cubic $X^3 - 2X^2 + 3X - 1$ is irreducible over $\mathbb{Q}$ with
-discriminant $-23$, so its splitting field contains the imaginary quadratic
-subfield $\mathbb{Q}(\sqrt{-23})$. Contrast the figure-eight knot, whose shape
+discriminant $-23$. Its roots generate the cubic shape field, and the only
+quadratic field in the splitting field is $\mathbb{Q}(\sqrt{-23})$
+([the cubic field](#prop:fivetwo-cubic-field)). Contrast the figure-eight knot, whose shape
 field is the Eisenstein field $\mathbb{Q}(\sqrt{-3})$ and whose tetrahedra are
-regular. That extra arithmetic is exactly why the $5_2$ analysis does not reduce
-to the $4_1$ argument: the $4_1$ squeeze rests on positivity of
+regular. The $5_2$ analysis does not reduce to the $4_1$ argument for another
+reason: the $4_1$ squeeze rests on positivity of
 $\langle 4_1\rangle_N$, which $\langle 5_2\rangle_N$ does not have.
 
 **What this does and does not establish**
@@ -116,6 +117,5 @@ Nothing about a metric, a manifold, or an asymptotic follows from it.
 It does **not** by itself supply a bar-odd action value, and no such value is
 claimed here. The sum rule is symmetric in the conjugate pair: $a$ and $\bar a$
 enter identically, so the quantity it pins is bar-**even**. Extracting a bar-odd
-datum requires the *difference* across the conjugate pair, which lands on the
-$\sqrt{-23}$ line of the trace field and is a separate question from this
-identity.
+datum requires the *difference* across the conjugate pair, which is purely
+imaginary and is a separate question from this identity.
