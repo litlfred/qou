@@ -719,6 +719,7 @@ import MathlibExt.SymmetricGroupPoincare
 import MathlibExt.TannakaCriterion
 import MathlibExt.TannakaEquivalence
 import MathlibExt.TannakaKrein
+import MathlibExt.FibreIsomGerbe
 import MathlibExt.TannakaMonoidal
 import MathlibExt.TannakaUniversal
 import MathlibExt.TauRhoHodgeLiftInterface
