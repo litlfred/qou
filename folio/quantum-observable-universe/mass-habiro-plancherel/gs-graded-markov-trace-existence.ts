@@ -10,7 +10,6 @@ export default conjecture({
   },
   uses: [
     "prop:gb-spectral-sequence",
-    "prop:graded-markov-trace-from-gs-filtration",
     "thm:markov-trace-ring-level",
   ],
   computation: {

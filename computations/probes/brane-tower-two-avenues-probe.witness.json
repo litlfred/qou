@@ -1,7 +1,7 @@
 {
   "computation": "brane-tower-two-avenues-probe",
   "description": "Concrete numerical exploration of two avenues for restoring Markov-invariance to T2/T3.  Avenue 2 (Frobenius-antipode T2_sym = (T2(beta) + T2(S(beta)))/2) and Avenue 1 (Kahler derivative of global tr_M(beta)).",
-  "computedAt": "2026-12-23T02:36:23.793657+00:00",
+  "computedAt": "2026-12-23T08:45:15.897997+00:00",
   "avenue_2_T2_sym": [
     {
       "iso": "p",
@@ -18,8 +18,8 @@
       "N": 1,
       "A": 1,
       "T2_legacy": 431062.3035431559,
-      "T2_S_image": 463.1039488540005,
-      "T2_S_symmetrized": 215762.70374600493
+      "T2_S_image": -76599673.2914545,
+      "T2_S_symmetrized": -38084305.493955664
     },
     {
       "iso": "D",
@@ -27,8 +27,8 @@
       "N": 1,
       "A": 2,
       "T2_legacy": 17400324.785061896,
-      "T2_S_image": 68450081.32449666,
-      "T2_S_symmetrized": 42925203.054779276
+      "T2_S_image": -8150055.070906678,
+      "T2_S_symmetrized": 4625134.857077609
     },
     {
       "iso": "T",
@@ -36,8 +36,8 @@
       "N": 2,
       "A": 3,
       "T2_legacy": 17831396.807415064,
-      "T2_S_image": 68450545.70176154,
-      "T2_S_symmetrized": 43140971.254588306
+      "T2_S_image": -84749727.08904514,
+      "T2_S_symmetrized": -33459165.140815035
     },
     {
       "iso": "3He",
@@ -45,8 +45,8 @@
       "N": 1,
       "A": 3,
       "T2_legacy": 34369654.64477989,
-      "T2_S_image": 136899705.84366807,
-      "T2_S_symmetrized": 85634680.24422398
+      "T2_S_image": 60299569.44826474,
+      "T2_S_symmetrized": 47334612.04652232
     },
     {
       "iso": "4He",
@@ -54,12 +54,12 @@
       "N": 2,
       "A": 4,
       "T2_legacy": 34800726.66713306,
-      "T2_S_image": 136900170.22093296,
-      "T2_S_symmetrized": 85850448.44403301
+      "T2_S_image": -16300102.569873715,
+      "T2_S_symmetrized": 9250312.048629673
     }
   ],
   "avenue_2_isospin_T_minus_3He_legacy_MeV": -13147.914980705038,
-  "avenue_2_isospin_T_minus_3He_sym_MeV": -33782.49864676037,
+  "avenue_2_isospin_T_minus_3He_sym_MeV": -64231.0528639332,
   "avenue_1_kahler_derivatives": [
     {
       "iso": "p",
@@ -120,7 +120,7 @@
   "scriptFile": "brane_tower_two_avenues_probe.py",
   "scriptHash": "a1d31729be5d",
   "scriptCommitSha": "ce96c1700b4753407d9294921da0340161caace7",
-  "commitSha": "ce96c1700b4753407d9294921da0340161caace7",
+  "commitSha": "6a3edc637b3328eb9d826f381b49547ccd41372a",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",

@@ -78,6 +78,7 @@ export default chapter({
         "tangent-torsor-lifting",
         "tangent-torsor-lifting-proof",
         "unit-tangent-euler-number",
+        "unit-tangent-euler-number-proof",
         "riemann-hurwitz",
         "qu-to-qou",
         "qu-to-qou-terminal-fibre",

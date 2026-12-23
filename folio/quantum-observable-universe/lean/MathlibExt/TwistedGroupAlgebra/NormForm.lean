@@ -438,18 +438,18 @@ theorem alternative_of_euclidean [DecidableEq G] (h2 : ∀ r : R, 2 * r = 0 → 
   exact ⟨isStrongInvolution_diag_of _ sq (by simp) d hF,
     (alternative_iff_of_isAltercommutative sq F2 hF d).2 c⟩
 
-/-- **Albuquerque–Majid, Proposition 3.7, simplicity.** Over a field in which `2 ≠ 0` and `|G| ≠ 2`,
-a composition algebra `R_F[G]` for the Euclidean norm is simple.
+/-- **Albuquerque–Majid, Proposition 3.7, simplicity**, over a commutative ring in which `2` and
+`|G| - 2` are invertible: if `R_F[G]` is a composition algebra for the Euclidean norm, its two-sided
+ideals are the ideals of `R`, and it is simple if and only if `R` is a field.
 
 Cited result: arxiv-math-9802116v1#proposition:3.7 -/
-theorem isSimpleRing_of_euclidean [DecidableEq G] (hR : IsField R) (h2 : (2 : R) ≠ 0) (hG : (Nat.card G : R) ≠ 2)
-    (sq : ∀ x : G, x * x = 1)
+theorem isSimpleRing_iff_of_euclidean [DecidableEq G] [Nontrivial R] (h2 : IsUnit (2 : R))
+    (hG : IsUnit ((Nat.card G : R) - 2)) (sq : ∀ x : G, x * x = 1)
     (h : ∀ a b, normForm F (fun _ => 1) (a * b) = normForm F (fun _ => 1) a *
-      normForm F (fun _ => 1) b) : IsSimpleRing (TwistedGroupAlgebra F) := by
-  have h2' : ∀ r : R, 2 * r = 0 → r = 0 := fun r hr => by
-    obtain ⟨t, ht⟩ := hR.mul_inv_cancel h2
-    linear_combination t * hr - r * ht
-  exact isSimpleRing_of_isStrongInvolution hR _ (alternative_of_euclidean h2' sq h).1 h2 hG
+      normForm F (fun _ => 1) b) :
+    Function.Bijective (coeffIdeal F) ∧ (IsSimpleRing (TwistedGroupAlgebra F) ↔ IsField R) :=
+  isSimpleRing_iff_of_isStrongInvolution _
+    (alternative_of_euclidean (fun _ hr => h2.mul_right_eq_zero.mp hr) sq h).1 h2 hG
 
 /-- **Albuquerque–Majid, Corollary 3.8.** If `x ↦ F(x, x) x` is a strong involution and `F² = 1`,
 then `R_F[G]` is alternative if and only if it is a composition algebra for the Euclidean norm.
