@@ -7170,9 +7170,11 @@ import QOU.OperatorAlgebra.DaggerConvolution
 import QOU.OperatorAlgebra.SpecialFrobenius
 import QOU.OperatorAlgebra.QSystem
 import QOU.OperatorAlgebra.QSystemFrobeniusForm
+import QOU.OperatorAlgebra.QSystemConjugate
 import QOU.Transcendental.OperatorAlgebra.CStarCategory
 import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
+import QOU.Transcendental.OperatorAlgebra.HaploidStandard
