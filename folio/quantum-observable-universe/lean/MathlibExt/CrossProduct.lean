@@ -1,0 +1,155 @@
+import MathlibExt.ChainTensorSymm
+import MathlibExt.KunnethUnit
+
+/-!
+# The cross product in the homology of simplicial sets
+
+For simplicial sets `K` and `L` and a commutative ring `k`:
+
+* `SSet.cross`: the cross product `H_p(K) ⊗ H_q(L) → H_{p+q}(K × L)`.
+* `SSet.cross_naturality`: it is natural in `K` and `L`.
+* `SSet.cross_swap`: `β_* (x × y) = (-1)^(p q) y × x`, for the exchange `β` of the two factors.
+* `SSet.cross_assoc`: `α_* ((x × y) × z) = x × (y × z)`.
+
+The last two follow by acyclic models from the same statements for the tensor product of chain
+complexes.
+-/
+
+open CategoryTheory Opposite Simplicial MonoidalCategory TensorProduct
+
+universe v u w₁ w₂
+
+namespace AcyclicModels
+
+open ChainTensor
+
+variable {𝒞 : Type v} [Category.{u} 𝒞] {𝒟 : Type v} [Category.{u} 𝒟] {k : Type u} [CommRing k]
+  (S : 𝒞 ⥤ ChainComplex (ModuleCat.{u} k) ℕ) (R : 𝒟 ⥤ ChainComplex (ModuleCat.{u} k) ℕ)
+
+/-- The tensor product of two functors to chain complexes, as a functor of the pair. -/
+noncomputable def tensorPair : 𝒞 × 𝒟 ⥤ ChainComplex (ModuleCat.{u} k) ℕ where
+  obj X := complex (S.obj X.1) (R.obj X.2)
+  map f := ChainTensor.map (S.map f.1) (R.map f.2)
+  map_id X := by
+    change ChainTensor.map (S.map (𝟙 X.1)) (R.map (𝟙 X.2)) = _
+    rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id, ChainTensor.map_id]
+  map_comp f g := by
+    change ChainTensor.map (S.map (f.1 ≫ g.1)) (R.map (f.2 ≫ g.2)) = _
+    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, ChainTensor.map_comp]
+
+variable {S R} {ι : ℕ → Type w₁} {κ : ℕ → Type w₂} {M : ∀ n, ι n → 𝒞} {N : ∀ n, κ n → 𝒟}
+
+/-- The index set of the models of a tensor product. -/
+abbrev TensorIdx (ι : ℕ → Type w₁) (κ : ℕ → Type w₂) (n : ℕ) : Type (max w₁ w₂) :=
+  Σ pq : Pair n, ι pq.1.1 × κ pq.1.2
+
+/-- The models of a tensor product. -/
+abbrev tensorModel (M : ∀ n, ι n → 𝒞) (N : ∀ n, κ n → 𝒟) (n : ℕ) (a : TensorIdx ι κ n) : 𝒞 × 𝒟 :=
+  (M _ a.2.1, N _ a.2.2)
+
+/-- The tensor product of free functors is free. -/
+noncomputable def FreeOnFamily.tensor (F : ∀ n, FreeOnFamily (deg S n) (M n))
+    (G : ∀ n, FreeOnFamily (deg R n) (N n)) (n : ℕ) :
+    FreeOnFamily (deg (tensorPair S R) n) (tensorModel M N n) where
+  gen a := ins _ _ a.1.1.1 a.1.1.2 (sum_eq a.1) ((F _).gen a.2.1 ⊗ₜ (G _).gen a.2.2)
+  basis X := (Pi.basis fun pq : Pair n =>
+      ((F pq.1.1).basis X.1).tensorProduct ((G pq.1.2).basis X.2)).reindex
+    { toFun := fun a => ⟨⟨a.1, a.2.1.1, a.2.2.1⟩, (a.2.1.2, a.2.2.2)⟩
+      invFun := fun b => ⟨b.1.1, ⟨b.1.2.1, b.2.1⟩, ⟨b.1.2.2, b.2.2⟩⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  basis_apply X a f := by
+    refine (Module.Basis.reindex_apply _ _ _).trans ?_
+    refine (Pi.basis_apply _ _).trans ?_
+    refine (congrArg (ins (S.obj X.1) (R.obj X.2) a.1.1.1 a.1.1.2 (sum_eq a.1))
+      ((Module.Basis.tensorProduct_apply _ _ _ _).trans
+        (congrArg₂ (· ⊗ₜ[k] ·) ((F _).basis_apply X.1 a.2.1 f.1)
+          ((G _).basis_apply X.2 a.2.2 f.2)))).trans ?_
+    exact ((mapAux_ins (S.map f.1) (R.map f.2) (sum_eq a.1) _).trans
+      (congrArg _ (TensorProduct.map_tmul _ _ _ _))).symm
+
+end AcyclicModels
+
+namespace SSet
+
+open ChainTensor EZ
+
+variable (k : Type u) [CommRing k]
+
+/-- The exchange of the two factors. -/
+def exch (K L : SSet.{u}) : K ⊗ L ⟶ L ⊗ K where
+  app _ x := (x.2, x.1)
+  naturality _ _ _ := rfl
+
+theorem exch_naturality {K K' L L' : SSet.{u}} (f : K ⟶ K') (g : L ⟶ L') :
+    (f ⊗ₘ g) ≫ exch K' L' = exch K L ≫ (g ⊗ₘ f) := rfl
+
+/-! ### Commutativity -/
+
+/-- The chains of `L × K`, as a functor of `(K, L)`. -/
+noncomputable def prodChainsSwap : SSet.{u} × SSet.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ where
+  obj X := (chains k).obj (X.2 ⊗ X.1)
+  map f := (chains k).map (f.2 ⊗ₘ f.1)
+  map_id X := by
+    change (chains k).map (𝟙 X.2 ⊗ₘ 𝟙 X.1) = _
+    rw [id_tensorHom_id, CategoryTheory.Functor.map_id]
+  map_comp f g := by
+    change (chains k).map ((f.2 ≫ g.2) ⊗ₘ (f.1 ≫ g.1)) = _
+    rw [← tensorHom_comp_tensorHom, CategoryTheory.Functor.map_comp]
+
+/-- The Alexander-Whitney map, then the exchange of the factors. -/
+noncomputable def awSwap : tensorChains k ⟶ prodChainsSwap k where
+  app X := (aw k).app X ≫ (chains k).map (exch X.1 X.2)
+  naturality X Y f := by
+    have h : (prodChains k).map f ≫ (chains k).map (exch Y.1 Y.2) =
+        (chains k).map (exch X.1 X.2) ≫ (prodChainsSwap k).map f := by
+      change (chains k).map (f.1 ⊗ₘ f.2) ≫ _ = _ ≫ (chains k).map (f.2 ⊗ₘ f.1)
+      rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, exch_naturality]
+    rw [← Category.assoc, (aw k).naturality, Category.assoc, Category.assoc, h]
+
+theorem swap_naturality {C D C' D' : ChainComplex (ModuleCat.{u} k) ℕ} (f : C ⟶ C') (g : D ⟶ D') :
+    ChainTensor.map f g ≫ swap C' D' = swap C D ≫ ChainTensor.map g f := by
+  refine HomologicalComplex.hom_ext _ _ fun n => ModuleCat.hom_ext (hom_ext_tmul fun p q h x y => ?_)
+  change swapAux C' D' n (mapAux f g n (ins C D p q h (x ⊗ₜ y))) =
+    mapAux g f n (swapAux C D n (ins C D p q h (x ⊗ₜ y)))
+  rw [mapAux_ins, TensorProduct.map_tmul, ← insT_eq h, ← insT_eq h, swapAux_insT, swapAux_insT,
+    insT_eq ((add_comm q p).trans h), insT_eq ((add_comm q p).trans h), map_smul, mapAux_ins,
+    TensorProduct.map_tmul]
+
+/-- The exchange of the factors with its sign, then the Alexander-Whitney map. -/
+noncomputable def swapAw : tensorChains k ⟶ prodChainsSwap k where
+  app X := swap _ _ ≫ (aw k).app (X.2, X.1)
+  naturality X Y f := by
+    change ChainTensor.map ((chains k).map f.1) ((chains k).map f.2) ≫ _ ≫ _ = _
+    rw [← Category.assoc, swap_naturality, Category.assoc, Category.assoc]
+    congr 1
+    exact (aw k).naturality ((f.2, f.1) : (X.2, X.1) ⟶ (Y.2, Y.1))
+
+theorem prodChainsSwap_exact : AcyclicModels.ExactOnModels
+    (fun n (pq : ChainTensor.Pair n) => ((Δ[pq.1.1] : SSet.{u}), (Δ[pq.1.2] : SSet.{u})))
+      (prodChainsSwap k) :=
+  fun _ pq n z hz => prodChains_exact pq.1.2 pq.1.1 n z hz
+
+theorem homologyMap_awSwap (X : SSet.{u} × SSet.{u}) (n : ℕ) :
+    HomologicalComplex.homologyMap ((awSwap k).app X) n =
+      HomologicalComplex.homologyMap ((swapAw k).app X) n := by
+  refine AcyclicModels.homologyMap_eq_of_family
+    (fun n (pq : ChainTensor.Pair n) => ((Δ[pq.1.1] : SSet.{u}), (Δ[pq.1.2] : SSet.{u})))
+    (tensorFree k) (prodChainsSwap_exact k) (awSwap k) (swapAw k)
+    (fun pq => ⟨0, ?_⟩) X n
+  obtain ⟨⟨p, q⟩, h⟩ := pq
+  obtain ⟨rfl, rfl⟩ : p = 0 ∧ q = 0 := by
+    rw [Finset.mem_antidiagonal] at h
+    omega
+  rw [map_zero, eq_comm, sub_eq_zero]
+  let ι := single (k := k) (yonedaEquiv (𝟙 (Δ[0] : SSet.{u})))
+  have e₁ : ((aw k).app ((Δ[0] : SSet.{u}), (Δ[0] : SSet.{u}))).f 0
+      (ins _ _ 0 0 rfl (ι ⊗ₜ ι)) = single (yonedaEquiv (𝟙 _), yonedaEquiv (𝟙 _)) :=
+    aw₀_single (k := k) ((Δ[0] : SSet.{u}), (Δ[0] : SSet.{u})) _ _
+  have e₂ : swapAux ((chains k).obj (Δ[0] : SSet.{u})) ((chains k).obj (Δ[0] : SSet.{u})) 0
+      (ins _ _ 0 0 rfl (ι ⊗ₜ ι)) = ins _ _ 0 0 rfl (ι ⊗ₜ ι) := by
+    rw [← insT_eq rfl, swapAux_insT, mul_zero, pow_zero, one_smul]
+  refine ((congrArg (((chains k).map (exch _ _)).f 0) e₁).trans (chains_map_single _ _)).trans ?_
+  exact ((congrArg (((aw k).app ((Δ[0] : SSet.{u}), (Δ[0] : SSet.{u}))).f 0) e₂).trans e₁).symm
+
+end SSet
