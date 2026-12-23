@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.TriangleCircle.MemCarrierStdTriangle
+import QOU.Transcendental.MathlibExt.TriangleCircle.ExistsHomeomorphTriangle
 
 /-!
 # A triangle is a round circle: `exists_homeomorph_stdTriangle`
@@ -35,13 +35,12 @@ noncomputable def planeLine : (Fin 3 → ℝ) ≃ₜ ℂ × ℝ where
 
 /-- **A homeomorphism of `ℝ³` carries the triangle to the unit circle in the plane `x₂ = 0`.** -/
 theorem exists_homeomorph_stdTriangle : ∃ h : (Fin 3 → ℝ) ≃ₜ (Fin 3 → ℝ),
-    ∀ x, x ∈ (stdTriangle 0).carrier ↔ h x 2 = 0 ∧ h x 0 ^ 2 + h x 1 ^ 2 = 1 := by
+    ∀ x, x ∈ (stdTriangle 0).carrier ↔ h x 2 = 0 ∧ (⟨h x 0, h x 1⟩ : ℂ) ∈ Metric.sphere (0 : ℂ) 1 := by
   obtain ⟨g, hg⟩ := exists_homeomorph_triangle
   refine ⟨(planeLine.trans (g.prodCongr (Homeomorph.refl ℝ))).trans planeLine.symm, fun x => ?_⟩
   have e : ((planeLine.trans (g.prodCongr (Homeomorph.refl ℝ))).trans planeLine.symm) x =
       ![(g ⟨x 0, x 1⟩).re, (g ⟨x 0, x 1⟩).im, x 2] := rfl
-  rw [mem_carrier_stdTriangle, e, ← g.injective.mem_set_image, hg, mem_sphere_zero_iff_norm,
-    ← pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero, Complex.sq_norm, Complex.normSq_apply]
-  simp [sq]
+  rw [mem_carrier_stdTriangle, e, ← g.injective.mem_set_image, hg]
+  rfl
 
 end MathlibExt.SphereChart

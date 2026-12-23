@@ -23,7 +23,7 @@ namespace QOU.HyperbolicVolume
 
 /-- **A quotient of hyperbolic 3-space by a free cyclic group of isometries has infinite volume.** A measurable set that
 meets every orbit of an isometry `T` has infinite volume, if `T²` has no fixed point. -/
-theorem vol_eq_top_of_isometry (T : H3 ≃ᵢ H3) (hfix : ∀ p, T (T p) ≠ p) {F : Set H3} (hF : MeasurableSet F)
+theorem vol_eq_top_of_isometry (T : IsometryEquiv H3 H3) (hfix : ∀ p, T (T p) ≠ p) {F : Set H3} (hF : MeasurableSet F)
     (hc : ∀ p, ∃ n : ℤ, (T ^ n) p ∈ F) : H3.vol F = ⊤ := by
   obtain ⟨g, hg⟩ := exists_sq_eq_smulH T
   have h1 : H3.vol (F ∪ T '' F) = ⊤ := by

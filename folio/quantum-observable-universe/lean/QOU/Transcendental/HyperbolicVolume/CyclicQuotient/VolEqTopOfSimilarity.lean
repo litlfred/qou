@@ -1,4 +1,4 @@
-import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolPresZpow
+import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolSlab
 
 /-!
 # Quotients of H³ by one Möbius map: `vol_eq_top_of_similarity`
@@ -22,12 +22,25 @@ theorem vol_eq_top_of_similarity {k : H3 ≃ᵢ H3} (hk : ∀ A : Set H3, H3.vol
     (hm : m ≠ 0) (hz : ∀ p, (k p).z = m * p.z + c) (ht : ∀ p, (k p).t = ‖m‖ * p.t) (hfix : ∀ p, k p ≠ p)
     {F : Set H3} (hF : MeasurableSet F) (hc : ∀ p, ∃ n : ℤ, (k ^ n) p ∈ F) : H3.vol F = ⊤ := by
   have hm0 : 0 < ‖m‖ := norm_pos_iff.2 hm
+  have volPres_zpow : ∀ n : ℤ, ∀ A : Set H3, H3.vol ((k ^ n) '' A) = H3.vol A := by
+    intro n
+    have h1 : ∀ A : Set H3, H3.vol ((k⁻¹ : H3 ≃ᵢ H3) '' A) = H3.vol A := fun A => by
+      rw [← hk ((k⁻¹ : H3 ≃ᵢ H3) '' A), image_image]
+      congr 1
+      convert image_id A using 2
+      exact k.apply_symm_apply _
+    induction n with
+    | zero => intro A; congr 1; exact image_id A
+    | succ n ih => intro A; rw [zpow_add_one, IsometryEquiv.coe_mul, image_comp, ih, hk]
+    | pred n ih => intro A; rw [zpow_sub_one, IsometryEquiv.coe_mul, image_comp, ih, h1]
+  have measurable_z : Measurable H3.z := measurable_fst.comp H3.measurableEmbedding_coords.measurable
+  have measurable_t : Measurable H3.t := measurable_snd.comp H3.measurableEmbedding_coords.measurable
   have key : ∀ S : Set H3, MeasurableSet S → H3.vol S = ⊤ →
       (∀ i j : ℤ, i < j → Disjoint ((k ^ i) '' S) ((k ^ j) '' S)) → H3.vol F = ⊤ := by
     intro S hS hS' hd
     rw [← top_le_iff, ← hS']
     refine MathlibExt.FundamentalSet.measure_le_of_disjoint_images (f := fun n : ℤ => ⇑(k ^ n))
-      (fun n => (k ^ n).toHomeomorph.measurableEmbedding) (volPres_zpow hk) hS hF (fun x _ => hc x) ?_
+      (fun n => (k ^ n).toHomeomorph.measurableEmbedding) volPres_zpow hS hF (fun x _ => hc x) ?_
     intro i j hij
     rcases lt_or_gt_of_ne hij with h | h
     · exact hd i j h

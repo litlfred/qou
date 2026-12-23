@@ -55,7 +55,7 @@ noncomputable def chartHomeo : (Fin 3 → ℝ) ≃ₜ ({pole}ᶜ : Set S3) where
       rw [h4]; field_simp; ring
   continuous_toFun := by
     refine Continuous.subtype_mk (Continuous.subtype_mk ((WithLp.prod_continuous_toLp 2 ℂ ℂ).comp ?_) _) _
-    have h : ∀ p, den p ≠ 0 := fun p => (den_pos p).ne'
+    have h : ∀ p : Fin 3 → ℝ, den p ≠ 0 := fun p => (den_pos p).ne'
     have hd := continuous_den
     have key : ∀ f g : (Fin 3 → ℝ) → ℝ, Continuous f → Continuous g → Continuous fun p => (⟨f p, g p⟩ : ℂ) :=
       fun f g hf hg => Complex.equivRealProdCLM.symm.continuous.comp (hf.prodMk hg)

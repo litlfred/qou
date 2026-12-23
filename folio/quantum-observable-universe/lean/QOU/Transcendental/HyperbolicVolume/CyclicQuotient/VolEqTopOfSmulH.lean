@@ -1,4 +1,4 @@
-import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.ExistsConjUpper
+import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.IsomOne
 
 /-!
 # Quotients of H³ by one Möbius map: `vol_eq_top_of_smulH`
@@ -19,7 +19,18 @@ namespace QOU.HyperbolicVolume
 /-- **Möbius maps.** A measurable set that meets every orbit of a fixed-point free `g ∈ SL₂(ℂ)` has infinite volume. -/
 theorem vol_eq_top_of_smulH (g : SL2) (hfix : ∀ p, smulH g p ≠ p) {F : Set H3} (hF : MeasurableSet F)
     (hc : ∀ p, ∃ n : ℤ, (isom g ^ n) p ∈ F) : H3.vol F = ⊤ := by
-  obtain ⟨h, hh⟩ := exists_conj_upper g
+  -- `g` is conjugate to an upper triangular element
+  have exists_conj_upper : ∃ h : SL2, e10 (ent (h * g * h⁻¹)) = 0 := by
+    by_cases hγ : e10 (ent g) = 0
+    · exact ⟨1, by rw [one_mul, inv_one, mul_one]; exact hγ⟩
+    · obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq
+        ((e11 (ent g) - e00 (ent g)) ^ 2 + 4 * e10 (ent g) * e01 (ent g)) two_pos
+      refine ⟨Jm * Tm (-((s - (e11 (ent g) - e00 (ent g))) / (2 * e10 (ent g)))), ?_⟩
+      simp only [ent_mul, ent_inv, adj, Tm, Jm, ent_mkSL, e00_mul, e01_mul, e10_mul, e11_mul, e00_ofE, e01_ofE,
+        e10_ofE, e11_ofE]
+      field_simp
+      linear_combination hs
+  obtain ⟨h, hh⟩ := exists_conj_upper
   set k := h * g * h⁻¹ with hk
   have hα : e00 (ent k) ≠ 0 := fun h0 => by
     have := det_SL k; rw [h0, hh] at this; simp at this

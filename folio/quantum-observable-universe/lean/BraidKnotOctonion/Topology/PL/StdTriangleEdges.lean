@@ -1,26 +1,29 @@
-import QOU.Transcendental.MathlibExt.TriangleCircle.ExistsHomeomorphTriangle
-
-/-!
-# A triangle is a round circle: `mem_carrier_stdTriangle`
-
-One archimedean statement per module (transcendental per-theorem strangler); the overview is in
-`QOU.Transcendental.MathlibExt.TriangleCircle`.
-
-Archimedean step: T3 `mem_carrier_stdTriangle`
--/
+import BraidKnotOctonion.PLPolygonalLink
+import Mathlib.Data.Complex.Basic
 
 set_option autoImplicit false
 
-open Metric Set Topology
-open QOU.MathlibExt.PL
+/-!
+# The edges of the standard triangle in the complex plane
+
+The points of the triangle `(0,0,0), (1,0,0), (0,1,0)`, the polygonal unknot, are the points of the plane `x₂ = 0` on the
+edges of the solid triangle with the vertices `0`, `1` and `i` (`mem_carrier_stdTriangle`).
+-/
+
+open Set QOU.MathlibExt.PL
 
 namespace MathlibExt.SphereChart
 
+/-- The solid triangle with the vertices `0`, `1` and `i`. -/
+def solidTriangle : Set ℂ := {z | 0 ≤ z.re ∧ 0 ≤ z.im ∧ z.re + z.im ≤ 1}
+
+/-- The three edges of the triangle with the vertices `0`, `1` and `i`. -/
+def triangleEdges : Set ℂ := {z | z ∈ solidTriangle ∧ (z.re = 0 ∨ z.im = 0 ∨ z.re + z.im = 1)}
+
 /-- The points of the triangle `(0,0,0), (1,0,0), (0,1,0)`. -/
 theorem mem_carrier_stdTriangle (x : Fin 3 → ℝ) :
-    x ∈ (stdTriangle 0).carrier ↔ x 2 = 0 ∧ (⟨x 0, x 1⟩ : ℂ) ∈ frontier solidTriangle := by
-  rw [frontier_solidTriangle]
-  simp only [mem_setOf_eq, solidTriangle, Polygon.carrier, mem_iUnion]
+    x ∈ (stdTriangle 0).carrier ↔ x 2 = 0 ∧ (⟨x 0, x 1⟩ : ℂ) ∈ triangleEdges := by
+  simp only [triangleEdges, mem_setOf_eq, solidTriangle, Polygon.carrier, mem_iUnion]
   constructor
   · rintro ⟨i, hi⟩
     obtain ⟨t, h0, h1, h⟩ := mem_segment_coord hi

@@ -16,13 +16,9 @@ slab of heights between `1` and `|m|` has disjoint images and infinite volume, b
 The statements are split one per module, in this order:
 
 * `vol_slab` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolSlab)
-* `measurable_z` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.MeasurableZ)
-* `measurable_t` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.MeasurableT)
-* `volPres_zpow` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolPresZpow)
 * `vol_eq_top_of_similarity` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolEqTopOfSimilarity)
 * `isom_apply` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.IsomApply)
 * `isom_mul` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.IsomMul)
 * `isom_one` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.IsomOne)
-* `exists_conj_upper` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.ExistsConjUpper)
 * `vol_eq_top_of_smulH` (QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolEqTopOfSmulH)
 -/

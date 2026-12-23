@@ -18,7 +18,8 @@ open MeasureTheory Set
 namespace MathlibExt.FundamentalSet
 
 /-- **A set with disjoint translates is no larger than a set that meets its orbits.** -/
-theorem measure_le_of_disjoint_images {X ι : Type*} [MeasurableSpace X] [Countable ι] {μ : Measure X} {f : ι → X → X}
+theorem measure_le_of_disjoint_images {X ι : Type*} [MeasurableSpace X] [Countable ι]
+    {μ : MeasureTheory.Measure X} {f : ι → X → X}
     (hf : ∀ i, MeasurableEmbedding (f i)) (hμ : ∀ i A, μ (f i '' A) = μ A) {S F : Set X}
     (hS : MeasurableSet S) (hF : MeasurableSet F) (hc : ∀ x ∈ S, ∃ i, f i x ∈ F)
     (hd : Pairwise fun i j => Disjoint (f i '' S) (f j '' S)) : μ S ≤ μ F := by

@@ -15,6 +15,6 @@ open Metric Set Topology
 
 namespace MathlibExt.SphereChart
 
-theorem continuous_den : Continuous den := by unfold den; fun_prop
+theorem continuous_den : Continuous (den : (Fin 3 → ℝ) → ℝ) := by unfold den; fun_prop
 
 end MathlibExt.SphereChart

@@ -27,9 +27,13 @@ theorem isUnknot_of_deltaEquiv {L : PolygonalLink ℝ (Fin 3 → ℝ)} (h : Delt
     have h1 : unknot.carrier = (stdTriangle 0).carrier :=
       Subset.antisymm (iUnion_subset fun _ => subset_rfl) (subset_iUnion_of_subset (0 : Fin 1) subset_rfl)
     rw [← h1, ← AmbientIsotopy.image_carrier I, (I.H 1).injective.mem_set_image]
+  have hs : ∀ a b : ℝ, (⟨a, b⟩ : ℂ) ∈ Metric.sphere (0 : ℂ) 1 ↔ a ^ 2 + b ^ 2 = 1 := fun a b => by
+    rw [mem_sphere_zero_iff_norm, ← pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero, Complex.sq_norm,
+      Complex.normSq_apply, ← sq, ← sq]
   refine ⟨Φ, Subset.antisymm ?_ fun y hy => ?_⟩
   · rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
     obtain ⟨h2, h01⟩ := (hg _).1 ((hc x).2 hx)
+    rw [hs] at h01
     rw [hΦ, Homeomorph.trans_apply]
     generalize g (I.H 1 x) = z at h2 h01
     show (⟨2 * z 2 / den z, (den z - 2) / den z⟩ : ℂ) = 0
@@ -52,7 +56,7 @@ theorem isUnknot_of_deltaEquiv {L : PolygonalLink ℝ (Fin 3 → ℝ)} (h : Delt
       · exact absurd h hd
     refine ⟨chart ((I.H 1).symm (g.symm z)), ⟨_, (hc _).1 ((hg _).2 ?_), rfl⟩, ?_⟩
     · rw [(I.H 1).apply_symm_apply, g.apply_symm_apply]
-      refine ⟨h4, ?_⟩
+      refine ⟨h4, (hs _ _).2 ?_⟩
       unfold den at h5; rw [h4] at h5; linarith
     · rw [hΦ, Homeomorph.trans_apply, (I.H 1).apply_symm_apply, g.apply_symm_apply]
 

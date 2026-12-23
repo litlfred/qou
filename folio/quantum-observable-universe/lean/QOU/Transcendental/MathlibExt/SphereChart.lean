@@ -10,7 +10,6 @@ homeomorphism of `ℝ³` extends to `S³` (`exists_extension`).
 
 The statements are split one per module, in this order:
 
-* `den_pos` (QOU.Transcendental.MathlibExt.SphereChart.DenPos)
 * `coord_sq` (QOU.Transcendental.MathlibExt.SphereChart.CoordSq)
 * `im_lt_one` (QOU.Transcendental.MathlibExt.SphereChart.ImLtOne)
 * `continuous_den` (QOU.Transcendental.MathlibExt.SphereChart.ContinuousDen)
