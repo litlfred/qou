@@ -461,6 +461,7 @@ import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
 import MathlibExt.EulerCharExactSequence
 import MathlibExt.EulerCharFinite
+import MathlibExt.FaceCount
 import MathlibExt.LinearSimplices
 import MathlibExt.MayerVietorisChains
 import MathlibExt.MayerVietorisEuler
@@ -5470,11 +5471,15 @@ import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryGZero
 import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselJHasSum
 import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselSeriesSummable
 import QOU.Transcendental.MathlibExt.BesselAiryReal.OneLeGammaOfTwoLe
+import QOU.Transcendental.MathlibExt.BringSurfaceEuler
+import QOU.Transcendental.MathlibExt.EulerInclusionExclusion
 import QOU.Transcendental.MathlibExt.FibreEuler
 import QOU.Transcendental.MathlibExt.FibreEulerBase
 import QOU.Transcendental.MathlibExt.FibreEulerStep
 import QOU.Transcendental.MathlibExt.LinearSimplexContinuity
 import QOU.Transcendental.MathlibExt.SchlafliBessel
+import QOU.Transcendental.MathlibExt.SimplicialComplexEuler
+import QOU.Transcendental.MathlibExt.SimplicialPieceEuler
 import QOU.Transcendental.MathlibExt.SingularAffine
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import QOU.Transcendental.MathlibExt.SingularLebesgue
