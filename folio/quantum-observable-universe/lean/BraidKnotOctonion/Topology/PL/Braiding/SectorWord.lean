@@ -62,6 +62,9 @@ def dd (A : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : ℝ := (A x.1).1 - (A x.2).
 /-- **The pair swaps**: its first strand is outside at the start and inside at the end. -/
 def SW (A B : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : Prop := 0 < dd A x ∧ dd B x < 0
 
+noncomputable instance (A B : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : Decidable (SW A B x) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
 /-- **The place where the pair meets.** -/
 noncomputable def mt (A B : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : ℝ := dd A x / (dd A x - dd B x)
 
@@ -197,7 +200,6 @@ lemma Gen.mt_inj (hG : Gen A B) {x y : Pr m} (hx : SW A B x) (hy : SW A B y)
     rintro rfl; exact hy.not_swap (by simpa using hx)
   exact hG.pq_ne hx.ne hy.ne hne hs ((mt_eq_iff hx hy).1 e)
 
-open Classical in
 /-- **The list of swaps exists** in general position. -/
 lemma exists_isEv (hG : Gen A B) : ∃ l, IsEv A B l := by
   have key : ∀ S : Finset (Pr m), (∀ x ∈ S, SW A B x) →

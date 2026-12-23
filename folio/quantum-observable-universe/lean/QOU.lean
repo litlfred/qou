@@ -3519,6 +3519,10 @@ import BraidKnotOctonion.Topology.PL.Markov.Fan
 import BraidKnotOctonion.Topology.PL.Markov.Generic
 import BraidKnotOctonion.Topology.PL.Markov.Geometric
 import BraidKnotOctonion.Topology.PL.Markov.Graded
+import BraidKnotOctonion.Topology.PL.Markov.IndepClass
+import BraidKnotOctonion.Topology.PL.Markov.IndepCommon
+import BraidKnotOctonion.Topology.PL.Markov.IndepInsert
+import BraidKnotOctonion.Topology.PL.Markov.IndepSame
 import BraidKnotOctonion.Topology.PL.Markov.Induction
 import BraidKnotOctonion.Topology.PL.Markov.Moves
 import BraidKnotOctonion.Topology.PL.Markov.Pages
@@ -3637,6 +3641,7 @@ import BraidKnotOctonion.Topology.PL.Braiding.SectorWall
 import BraidKnotOctonion.Topology.PL.Braiding.SectorMoveWord
 import BraidKnotOctonion.Topology.PL.Braiding.SectorRelabel
 import BraidKnotOctonion.Topology.PL.Braiding.AngularMove
+import BraidKnotOctonion.Topology.PL.Braiding.AngularInsert
 import QOU.BraidsAndKnots.GenBraid.MoveVertex
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollCones
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollSimple

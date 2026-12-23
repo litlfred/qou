@@ -5,7 +5,7 @@ Released under Apache 2.0 license.
 import QOU.BraidsAndKnots.GenBraid.Conjugation
 import QOU.BraidsAndKnots.GenBraid.ZeroPieces
 import BraidKnotOctonion.Topology.PL.GenBraid.PerturbedWord
-import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgePhaseIsotopy
+import QOU.BraidsAndKnots.Braiding.BridgePhaseClosure
 
 set_option autoImplicit false
 

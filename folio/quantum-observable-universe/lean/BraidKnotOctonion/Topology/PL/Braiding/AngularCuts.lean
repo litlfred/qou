@@ -150,7 +150,6 @@ include hN hc0 hcN hcut in
 /-- **A swap of an old sector is a swap of one of its new sectors.** -/
 lemma exists_cut_swaps {i : ℕ} (hi : i < M) {p q : Fin (m + 1)}
     (h : Swaps M σ D i p q) : ∃ j, j < N ∧ Swaps (M * N) σ (cutDat M N c σ D) (N * i + j) p q := by
-  classical
   have hP : ∃ j, (secAt M σ D p i (c (j + 1))).1 < (secAt M σ D q i (c (j + 1))).1 :=
     ⟨N - 1, by rw [show N - 1 + 1 = N by omega, hcN, secAt_one, secAt_one]; exact h.2⟩
   have hle : Nat.find hP ≤ N - 1 :=

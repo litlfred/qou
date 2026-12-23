@@ -166,7 +166,6 @@ theorem walls (h : Move A C B₀ B₁ p) :
   · have := h5 s n5 ⟨(x, y), a1, a2, a3, a4⟩
     rw [← pq_right] at this; exact this
 
-open Classical in
 /-- **The move theorem for two sectors**: moving one vertex of their shared half-plane changes
 the word of the two sectors only by braid relations. -/
 theorem move_word (h : Move A C B₀ B₁ p) {la lb la' lb' : List (Pr m)} (hla : IsEv A B₀ la)
@@ -199,9 +198,9 @@ theorem move_word (h : Move A C B₀ B₁ p) {la lb la' lb' : List (Pr m)} (hla 
       have hG : ∀ s ∈ Icc x y, Gen A (Bs B₀ B₁ s) ∧ Gen (Bs B₀ B₁ s) C := fun s hs =>
         genAt s ⟨hx0.trans hs.1, hs.2.trans hy1⟩ (hoff s hs)
       have e1 := word_const (A := fun _ => A) (B := Bs B₀ B₁) hxy (fun _ => continuousOn_const)
-        (fun q => (cont_Bs q).continuousOn) (fun s hs => (hG s hs).1) hla hla'
+        (fun q => continuousOn_of_forall_continuousAt fun z _ => cont_Bs q z) (fun s hs => (hG s hs).1) hla hla'
       have e2 := word_const (A := Bs B₀ B₁) (B := fun _ => C) hxy
-        (fun q => (cont_Bs q).continuousOn) (fun _ => continuousOn_const)
+        (fun q => continuousOn_of_forall_continuousAt fun z _ => cont_Bs q z) (fun _ => continuousOn_const)
         (fun s hs => (hG s hs).2) hlb hlb'
       beta_reduce at e1 e2
       rw [e1, e2]; exact WordRel.refl _

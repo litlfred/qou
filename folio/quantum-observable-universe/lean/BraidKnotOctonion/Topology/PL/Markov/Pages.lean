@@ -38,9 +38,9 @@ lemma hor_passNext (p : Fin (m + 1)) (k : ℕ) :
     hor (passNext M σ (angVert d D) p k) = (angDataNext M σ D p k).1⁻¹ • angDirNext M d k := by
   rw [angVert_passNext]; rfl
 
-/-- **Every half-plane meets the closed braid.** -/
-lemma AngData.exists_ray (h : AngData M σ d D) (hp : hor p ≠ 0) :
-    ∃ e ∈ h.link.dedges, ∃ κ l : ℝ, 0 ≤ κ ∧ κ < 1 ∧ 0 < l ∧ hor (pt e.1 e.2 κ) = l • hor p := by
+/-- **Every direction lies in a sector.** -/
+lemma AngData.exists_sector (h : AngData M σ d D) {x : ℝ × ℝ} (hp : x ≠ 0) :
+    ∃ k < M, 0 < det2 x (angDirNext M d k) ∧ 0 ≤ det2 (d k) x := by
   have hM3 := h.three
   have hM : 0 < M := by omega
   obtain ⟨k, hk, h1, h2⟩ := exists_mem_cone_of_cycle hM (fun k => d (k % M)) (fun k => by simp)
@@ -61,6 +61,12 @@ lemma AngData.exists_ray (h : AngData M σ d D) (hp : hor p ≠ 0) :
     · rw [Nat.mod_eq_of_lt h3]
     · rw [show k + 1 = M by omega, Nat.mod_self]
   simp only [Nat.mod_eq_of_lt hk, e1] at h1 h2
+  exact ⟨k, hk, h1, h2⟩
+
+/-- **Every half-plane meets the closed braid.** -/
+lemma AngData.exists_ray (h : AngData M σ d D) (hp : hor p ≠ 0) :
+    ∃ e ∈ h.link.dedges, ∃ κ l : ℝ, 0 ≤ κ ∧ κ < 1 ∧ 0 < l ∧ hor (pt e.1 e.2 κ) = l • hor p := by
+  obtain ⟨k, hk, h1, h2⟩ := h.exists_sector hp
   refine ⟨_, by rw [h.link_dedges]; exact ⟨0, k, hk, rfl⟩, ?_⟩
   have c1 := inv_pos.2 (h.pos 0 k hk)
   have c2 := inv_pos.2 (next_pos (σ := σ) h.pos 0 hk)

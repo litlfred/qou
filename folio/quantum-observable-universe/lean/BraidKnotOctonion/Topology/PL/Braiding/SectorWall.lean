@@ -39,7 +39,6 @@ section mid
 
 variable {A B : ℝ → Fin (m + 1) → ℝ × ℝ} {p : Fin (m + 1)}
 
-open Classical in
 /-- **The letters met inside a sector cross a wall**, for any finite set of meeting points
 strictly inside the sector. -/
 lemma mid_cross (h : Mv A B p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) (vs : List ℝ)
@@ -65,7 +64,6 @@ lemma mid_cross (h : Mv A B p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) (vs : List 
     · simp only [List.mem_filter, hl.2, decide_eq_true_eq]
     · simp only [List.mem_filter, hl'.2, decide_eq_true_eq]
 
-open Classical in
 lemma mem_vals_Ioo {z v : ℝ} (hv : v ∈ vals A B z) : 0 < v ∧ v < 1 := by
   obtain ⟨g, hg, rfl⟩ := mem_vals.1 hv
   exact Sec.mt_mem hg
@@ -74,7 +72,6 @@ end mid
 
 variable {A C B₀ B₁ : Fin (m + 1) → ℝ × ℝ} {p : Fin (m + 1)}
 
-open Classical in
 /-- **The two sectors' word across a wall** of the move. -/
 theorem wall_cross (h : Move A C B₀ B₁ p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
     ∀ᶠ x in 𝓝[<] z, ∀ᶠ y in 𝓝[>] z, ∀ la lb la' lb' : List (Pr m),
