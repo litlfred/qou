@@ -110,6 +110,7 @@ export default chapter({
             "confinement-phase-stratification-proof",
             "confinement-phase-stratification-interpretation",
             "confinement-phase-boundaries-semialgebraic",
+            "confinement-phase-boundaries-semialgebraic-proof",
             "q-chromaticity",
             "strangelet-crossing-energy",
             "strangelet-crossing-energy-proof",
