@@ -41,7 +41,7 @@ export default proposition({
         "and the values on the classes are char_identity, char_order_two, char_order_three, " +
         "char_order_five. A ring without the endomorphism sigma is covered by R x R with the swap. " +
         "The isomorphism with SL(2, F_5) is Golden.twoIEquiv (independence of the ring) and " +
-        "QOU.BringsSurface.BringBraidIcosahedral.twoIEquivSL. Issue #18329.",
+        "BinaryIcosahedral.twoIEquivSL. Issue #18329.",
     },
   ],
 });

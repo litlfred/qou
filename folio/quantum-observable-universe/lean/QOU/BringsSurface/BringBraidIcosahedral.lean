@@ -1,4 +1,4 @@
-import MathlibExt.BinaryIcosahedral
+import MathlibExt.BinaryIcosahedralSL
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.ZMod.Defs
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -7,7 +7,6 @@ import Mathlib.Data.Fintype.Pi
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
 /-!
 # Braids, the binary icosahedral group, and the deformed sign
@@ -29,7 +28,7 @@ Four facts behind the Bring / SU(2) / braid picture
    `SL(2, 𝔽₅)`, which has 120 elements (`generates`, `card_SL`). Since
    `SL(2, 𝔽₅) ≅ 2I` and `2I / ±1 ≅ A₅`, this is the chain
    `B₃ ↠ 2I ⊂ SU(2)`, `2I ↠ A₅ ⊂ S₅ = Aut(Bring)`. The isomorphism
-   `2I ≅ SL(2, 𝔽₅)` is `twoIEquivSL`, for the group `2I` of unit
+   `2I ≅ SL(2, 𝔽₅)` is `BinaryIcosahedral.twoIEquivSL`, for the group `2I` of unit
    quaternions over any commutative ring with one half and a golden ratio.
 4. **The parameter Klein group.** On `ℂ`, conjugation `q ↦ q̄` and inversion
    in the unit circle `q ↦ q̄⁻¹` compose, in either order, to bar `q ↦ q⁻¹`
@@ -99,103 +98,6 @@ theorem generates :
 /-- `SL(2, 𝔽₅)` has 120 elements. -/
 theorem card_SL : (Finset.univ.filter fun M : M5 => M.det = 1).card = 120 := by
   decide +kernel
-
-/-! ### The binary icosahedral group is `SL(2, 𝔽₅)`
-
-Over a commutative ring with a square root `ι` of `-1` quaternions are 2×2 matrices, so the binary
-icosahedral group `2I` embeds in `SL(2, R)`. Over `ZMod 5` the golden ratio is `3` and
-`-1 = 2 ^ 2`, and the image is all of `SL(2, 𝔽₅)`. The group `2I` is the same over every ring. -/
-
-open BinaryIcosahedral
-
-section Embedding
-
-variable {R : Type*} [CommRing R] {ι : R} (hι : ι * ι = -1)
-
-/-- Quaternions as 2×2 matrices: `i ↦ diag(ι, -ι)` and `j ↦ [[0, 1], [-1, 0]]`. -/
-def quatMat : Quaternion R →* Matrix (Fin 2) (Fin 2) R where
-  toFun p := !![p.re + ι * p.imI, p.imJ + ι * p.imK; -p.imJ + ι * p.imK, p.re - ι * p.imI]
-  map_one' := by simp [Matrix.one_fin_two]
-  map_mul' p q := by
-    ext a b
-    fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-    · linear_combination (-(p.imI * q.imI + p.imK * q.imK)) * hι
-    · linear_combination (-(p.imI * q.imK) + p.imK * q.imI) * hι
-    · linear_combination (p.imI * q.imK - p.imK * q.imI) * hι
-    · linear_combination (-(p.imI * q.imI + p.imK * q.imK)) * hι
-
-theorem det_quatMat (p : Quaternion R) : (quatMat hι p).det = Quaternion.normSq p := by
-  rw [Quaternion.normSq_def', Matrix.det_fin_two]
-  change (p.re + ι * p.imI) * (p.re - ι * p.imI) -
-    (p.imJ + ι * p.imK) * (-p.imJ + ι * p.imK) = _
-  linear_combination (-(p.imI ^ 2 + p.imK ^ 2)) * hι
-
-variable (d : Golden R)
-
-include d in
-theorem quatMat_injective : Function.Injective (quatMat hι) := by
-  intro p q h
-  have h2 := d.two_mul_h
-  have e1 : p.re + ι * p.imI = q.re + ι * q.imI := congrFun (congrFun h 0) 0
-  have e2 : p.imJ + ι * p.imK = q.imJ + ι * q.imK := congrFun (congrFun h 0) 1
-  have e3 : -p.imJ + ι * p.imK = -q.imJ + ι * q.imK := congrFun (congrFun h 1) 0
-  have e4 : p.re - ι * p.imI = q.re - ι * q.imI := congrFun (congrFun h 1) 1
-  ext
-  · linear_combination d.h * e1 + d.h * e4 - (p.re - q.re) * h2
-  · linear_combination (-(d.h * ι)) * e1 + d.h * ι * e4 - (p.imI - q.imI) * h2 +
-      2 * d.h * (p.imI - q.imI) * hι
-  · linear_combination d.h * e2 - d.h * e3 - (p.imJ - q.imJ) * h2
-  · linear_combination (-(d.h * ι)) * e2 - d.h * ι * e3 - (p.imK - q.imK) * h2 +
-      2 * d.h * (p.imK - q.imK) * hι
-
-/-- Elements of `2I` have norm 1. -/
-theorem normSq_twoI {g : (Quaternion R)ˣ} (hg : g ∈ d.twoI) :
-    Quaternion.normSq (g : Quaternion R) = 1 := by
-  rw [d.twoI_eq_closure] at hg
-  induction hg using Subgroup.closure_induction with
-  | mem x hx =>
-    obtain ⟨b, rfl⟩ := hx
-    have h1 := (Quaternion.self_mul_star (d.val (gen b))).symm.trans (d.genUnit b).val_inv
-    exact congrArg QuaternionAlgebra.re h1
-  | one => rw [Units.val_one, map_one]
-  | mul x y _ _ hx hy => rw [Units.val_mul, map_mul, hx, hy, mul_one]
-  | inv x _ hx =>
-    have h1 := congrArg Quaternion.normSq x.inv_mul
-    rwa [map_mul, map_one, hx, mul_one] at h1
-
-/-- `2I` as a group of matrices of determinant 1. -/
-def twoIToSL : d.twoI →* Matrix.SpecialLinearGroup (Fin 2) R where
-  toFun g := ⟨quatMat hι (g : (Quaternion R)ˣ).val,
-    (det_quatMat hι _).trans (normSq_twoI d g.2)⟩
-  map_one' := Subtype.ext (map_one (quatMat hι))
-  map_mul' g g' := Subtype.ext (map_mul (quatMat hι) (g : (Quaternion R)ˣ).val
-    (g' : (Quaternion R)ˣ).val)
-
-theorem twoIToSL_injective : Function.Injective (twoIToSL hι d) := fun _ _ h =>
-  Subtype.ext (Units.ext (quatMat_injective hι d (congrArg Subtype.val h)))
-
-end Embedding
-
-/-- One half and the golden ratio modulo 5. -/
-def golden5 : Golden (ZMod 5) := ⟨3, 3, by decide, by decide⟩
-
-theorem card_specialLinearGroup : Nat.card (Matrix.SpecialLinearGroup (Fin 2) (ZMod 5)) = 120 := by
-  rw [← card_SL]
-  exact Nat.subtype_card _ fun M => by simp
-
-theorem twoIToSL_bijective :
-    Function.Bijective (twoIToSL (ι := (2 : ZMod 5)) (by decide) golden5) := by
-  haveI : Nontrivial (ZMod 5) := ⟨0, 1, by decide⟩
-  haveI : Finite golden5.twoI := Nat.finite_of_card_ne_zero (by rw [golden5.card_twoI]; decide)
-  exact (Nat.bijective_iff_injective_and_card _).mpr ⟨twoIToSL_injective _ _,
-    by rw [card_specialLinearGroup, golden5.card_twoI]⟩
-
-/-- **The binary icosahedral group is `SL(2, 𝔽₅)`**, over every commutative ring `R ≠ 0` with one
-half and a golden ratio. -/
-noncomputable def twoIEquivSL {R : Type*} [CommRing R] [Nontrivial R] (d : Golden R) :
-    d.twoI ≃* Matrix.SpecialLinearGroup (Fin 2) (ZMod 5) :=
-  haveI : Nontrivial (ZMod 5) := ⟨0, 1, by decide⟩
-  (d.twoIEquiv golden5).trans (MulEquiv.ofBijective _ twoIToSL_bijective)
 
 /-! ### The mirror is inner at the `2I` level
 

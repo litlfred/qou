@@ -1110,6 +1110,7 @@ import MathlibExt.QuantumKoszul.RigidComplex
 import CompactQuantumMetrics.OqSU2Hopf
 import CompactQuantumMetrics.OqSU2Regular
 import CompactQuantumMetrics.OqSU2Dualizing
+import CompactQuantumMetrics.OqSU2HaarSpinHalf
 import MathlibExt.AdaptedMetric
 import MathlibExt.BlockEmbedding
 import MathlibExt.BoxIsotopy

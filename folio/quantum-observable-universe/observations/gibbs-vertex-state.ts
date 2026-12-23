@@ -11,8 +11,10 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.GibbsVertexState.VertexOnExtremalLegs" },
   tags: ["beta-decay", "neutron-mass", "gibbs"],
   uses: ["conj:one-sided-vertex-normalisation"],
+  cites: ["carey-rennie-tong2008"],
   tracking: ["qou-gvs1"],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "The Haar weights are proved, no longer cited: `QOU.AlgebraicSubstrate.OqSU2.haar_weights` and `leftInvariant_weights` (CompactQuantumMetrics/OqSU2HaarSpinHalf.lean), for every left-invariant functional over a commutative ring." },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"The Lean class `FlatDoubletPremise` carries this input (no instance); it forces fibre dimension two.\"" },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"Proved identities: `QOU/Nuclear/GibbsVertexState.lean`. Audit: `docs/audits/2026-12-06-gibbs-state-as-vertex-state.md`.\"" },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Symmetric-block variant: Lean class `SymmetricBlockVertex`, no instance." },

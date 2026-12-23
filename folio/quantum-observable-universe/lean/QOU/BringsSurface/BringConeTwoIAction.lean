@@ -1,6 +1,7 @@
 import QOU.BringsSurface.QuaternionConjugationOrientation
 import QOU.StandardModel.BringTwistFlipsHypercharge
 import MathlibExt.BinaryIcosahedral
+import Mathlib.LinearAlgebra.Trace
 
 /-!
 # The `S₅ × C₂` action on the quaternion cone, through `2I`
@@ -140,6 +141,79 @@ theorem c_ne_star_type (h2 : (2 : R) ≠ 0) (w : BringCone R) (hw : Quaternion.n
   · intro h; have := congrArg Matrix.det h
     rw [neg_one_det, leftMul_star_det, hw] at this; exact hne (by simpa using this)
 
+/-! ## The same facts for linear maps -/
+
+section LinearMaps
+
+/-- Conjugation as a linear map. -/
+def conjEnd (R : Type*) [CommRing R] : Module.End R (BringCone R) where
+  toFun := star
+  map_add' := star_add
+  map_smul' r p := by ext <;> simp
+
+/-- The basis `1, i, j, k`. -/
+noncomputable def coneBasis (R : Type*) [CommRing R] : Module.Basis (Fin 4) R (BringCone R) :=
+  QuaternionAlgebra.basisOneIJK (-1) 0 (-1)
+
+theorem coneBasis_repr (p : BringCone R) (i : Fin 4) :
+    (coneBasis R).repr p i = ![p.re, p.imI, p.imJ, p.imK] i := rfl
+
+theorem coneBasis_apply (i : Fin 4) : coneBasis R i =
+    ![(⟨1, 0, 0, 0⟩ : BringCone R), ⟨0, 1, 0, 0⟩, ⟨0, 0, 1, 0⟩, ⟨0, 0, 0, 1⟩] i := by
+  apply (coneBasis R).repr.injective
+  ext j
+  rw [Module.Basis.repr_self, coneBasis_repr]
+  fin_cases i <;> fin_cases j <;> simp
+
+theorem toMatrix_mulLeft (a : BringCone R) :
+    LinearMap.toMatrix (coneBasis R) (coneBasis R) (LinearMap.mulLeft R a) = leftMulMat a := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [LinearMap.toMatrix_apply, coneBasis_repr, coneBasis_apply, leftMulMat]
+
+theorem toMatrix_mulRight (b : BringCone R) :
+    LinearMap.toMatrix (coneBasis R) (coneBasis R) (LinearMap.mulRight R b) = rightMulMat b := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [LinearMap.toMatrix_apply, coneBasis_repr, coneBasis_apply, rightMulMat]
+
+/-- **Trace of `p ↦ a p b` is `4 Re a Re b`,** as a linear map. -/
+theorem trace_mulLeft_mulRight (a b : BringCone R) :
+    LinearMap.trace R (BringCone R) (LinearMap.mulLeft R a * LinearMap.mulRight R b) =
+      4 * a.re * b.re := by
+  rw [LinearMap.trace_eq_matrix_trace R (coneBasis R), LinearMap.toMatrix_mul, toMatrix_mulLeft,
+    toMatrix_mulRight, trace_leftRight]
+
+theorem det_conjEnd : LinearMap.det (conjEnd R) = -1 := by
+  rw [← LinearMap.det_toMatrix (coneBasis R), ← star_coord_det (R := R)]
+  congr 1
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [LinearMap.toMatrix_apply, coneBasis_repr, coneBasis_apply, conjEnd]
+
+theorem det_mulLeft (w : BringCone R) :
+    LinearMap.det (LinearMap.mulLeft R w) = Quaternion.normSq w ^ 2 := by
+  rw [← LinearMap.det_toMatrix (coneBasis R), toMatrix_mulLeft, leftMul_det]
+
+/-- **The central reflection `c = −1` preserves orientation.** -/
+theorem det_neg_one : LinearMap.det (-1 : Module.End R (BringCone R)) = 1 := by
+  have h : (-1 : Module.End R (BringCone R)) = LinearMap.mulLeft R (-1) := by ext <;> simp
+  rw [h, det_mulLeft]; simp
+
+/-- **`c = −1` is neither conjugation nor `L_w ∘` conjugation** for a unit `w`, as linear maps, when
+`2 ≠ 0`. -/
+theorem neg_one_ne_conj (h2 : (2 : R) ≠ 0) (w : BringCone R) (hw : Quaternion.normSq w = 1) :
+    (-1 : Module.End R (BringCone R)) ≠ conjEnd R ∧
+      (-1 : Module.End R (BringCone R)) ≠ LinearMap.mulLeft R w * conjEnd R := by
+  have hne : (1 : R) ≠ -1 := fun h => h2 (by linear_combination h)
+  constructor <;> intro h <;> have h' := congrArg LinearMap.det h
+  · rw [det_neg_one, det_conjEnd] at h'
+    exact hne h'
+  · rw [det_neg_one, map_mul, det_mulLeft, det_conjEnd, hw, one_pow, one_mul] at h'
+    exact hne h'
+
+end LinearMaps
+
 /-! ## The action of `A₅` through `2I` -/
 
 section Action
@@ -169,14 +243,14 @@ theorem coneAct_mul (σ : R →+* R) (g g' : (Quaternion R)ˣ) (p : BringCone R)
     coneAct σ (g * g') p = coneAct σ g (coneAct σ g' p) := by
   simp only [coneAct, _root_.mul_inv_rev, Units.val_mul, mapQ_mul, mul_assoc]
 
-/-- The matrix of the action. -/
-def coneMat (σ : R →+* R) (g : (Quaternion R)ˣ) : Matrix (Fin 4) (Fin 4) R :=
-  leftMulMat (g : Quaternion R) * rightMulMat (mapQ σ ((g⁻¹ : (Quaternion R)ˣ) : Quaternion R))
+/-- The action as a linear map. -/
+def coneEnd (σ : R →+* R) (g : (Quaternion R)ˣ) : Module.End R (BringCone R) :=
+  LinearMap.mulLeft R (g : Quaternion R) *
+    LinearMap.mulRight R (mapQ σ ((g⁻¹ : (Quaternion R)ˣ) : Quaternion R))
 
-theorem coord_coneAct (σ : R →+* R) (g : (Quaternion R)ˣ) (p : BringCone R) :
-    coord (coneAct σ g p) = coneMat σ g *ᵥ coord p := by
-  rw [coneAct, mul_assoc, coneMat, ← Matrix.mulVec_mulVec, ← coord_rightMul]
-  exact coord_leftMul _ _
+theorem coneEnd_apply (σ : R →+* R) (g : (Quaternion R)ˣ) (p : BringCone R) :
+    coneEnd σ g p = coneAct σ g p := by
+  simp [coneEnd, coneAct, mul_assoc]
 
 /-- The trace of the matrix of `y ↦ y ∘ g⁻¹` on `std` is the number of fixed points minus one. -/
 theorem trace_permMat4 : ∀ g : Equiv.Perm (Fin 5), (permMat4 g).trace = (fix g : ℤ) - 1 := by
@@ -215,9 +289,9 @@ theorem re_inv (g : d.twoI) : (((g : (Quaternion R)ˣ)⁻¹ : (Quaternion R)ˣ) 
 
 /-- **The character of the action** is the character of `std`. -/
 theorem trace_coneAct (σ : R →+* R) (hσ : σ d.φ = 1 - d.φ) (g : d.twoI) :
-    (coneMat σ g).trace =
+    LinearMap.trace R (BringCone R) (coneEnd σ g) =
       ((permMat4 (d.toAlternating g : Equiv.Perm (Fin 5))).trace : R) := by
-  rw [coneMat, trace_leftRight, trace_permMat4]
+  rw [coneEnd, trace_mulLeft_mulRight, trace_permMat4]
   change 4 * _ * σ (((g : (Quaternion R)ˣ)⁻¹ : (Quaternion R)ˣ) : Quaternion R).re = _
   rw [re_inv, d.four_mul_re_mul_re σ hσ g]
   push_cast
@@ -238,18 +312,21 @@ theorem bring_cone_twoI_action (σ : R →+* R) (hσ : σ d.φ = 1 - d.φ) :
         ((g : (Quaternion R)ˣ) : Quaternion R) = -1) ∧
       (∀ g g' : d.twoI, d.toAlternating g = d.toAlternating g' →
         ∀ p : BringCone R, coneAct σ g p = coneAct σ g' p) ∧
-      ∀ g : d.twoI, (coneMat σ g).trace =
+      (∀ (g : d.twoI) (p : BringCone R), coneEnd σ g p = coneAct σ g p) ∧
+      ∀ g : d.twoI, LinearMap.trace R (BringCone R) (coneEnd σ g) =
         ((permMat4 (d.toAlternating g : Equiv.Perm (Fin 5))).trace : R)) ∧
     (∀ g : Equiv.Perm (Fin 5), (permMat4 g).det = ((Equiv.Perm.sign g : ℤˣ) : ℤ) ∧
       (((Equiv.Perm.sign g : ℤˣ) : ℤ) • permMat4 g).det = ((Equiv.Perm.sign g : ℤˣ) : ℤ)) ∧
-    (-1 : Matrix (Fin 4) (Fin 4) R).det = 1 ∧
+    LinearMap.det (-1 : Module.End R (BringCone R)) = 1 ∧
     (∀ w : BringCone R, Quaternion.normSq w = 1 →
-      (-1 : Matrix (Fin 4) (Fin 4) R) ≠ Matrix.diagonal ![1, -1, -1, -1] ∧
-      (-1 : Matrix (Fin 4) (Fin 4) R) ≠ leftMulMat w * Matrix.diagonal ![1, -1, -1, -1]) ∧
+      (-1 : Module.End R (BringCone R)) ≠ conjEnd R ∧
+      (-1 : Module.End R (BringCone R)) ≠ LinearMap.mulLeft R w * conjEnd R) ∧
     ∀ u p : BringCone R, chiralGammaU u (-p) = -(chiralGammaU u p) := by
   refine ⟨⟨d.card_twoI, d.toAlternating_surjective, d.mem_ker_iff,
-    fun _ _ h => coneAct_eq_of_toAlternating_eq d σ h, trace_coneAct d σ hσ⟩,
-    fun g => ⟨permMat4_det g, twist_det_eq_sign g⟩, neg_one_det, fun w hw => c_ne_star_type ?_ w hw,
+    fun _ _ h => coneAct_eq_of_toAlternating_eq d σ h, fun g => coneEnd_apply σ g,
+    trace_coneAct d σ hσ⟩,
+    fun g => ⟨permMat4_det g, twist_det_eq_sign g⟩, det_neg_one,
+    fun w hw => neg_one_ne_conj ?_ w hw,
     neg_comm_chiralGammaU⟩
   intro h2
   have := d.two_mul_h
