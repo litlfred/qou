@@ -709,6 +709,159 @@ theorem exists_ratio {ρ : ℝ} (hρ : 0 < ρ) : ∃ t : ℝ, ∀ (xs : ℕ → 
   have := mul_lt_of_lt_one_left hBpos hlt1
   linarith
 
+/-- Finitely many integers of `K` are at most `r` at every place. -/
+theorem finite_int_le (r : ℝ) :
+    {a : 𝓞 K | ∀ w : InfinitePlace K, normAtPlace w (mixedEmbedding K (a : K)) ≤ r}.Finite := by
+  refine ((Embeddings.finite_of_norm_le K ℂ r).preimage
+    (RingOfIntegers.coe_injective.injOn)).subset fun a ha => ⟨a.2, fun φ => ?_⟩
+  have := ha (InfinitePlace.mk φ)
+  rwa [normAtPlace_apply, InfinitePlace.apply] at this
+
+theorem kvec_injective : Function.Injective (kvec (K := K) (N := N)) :=
+  fun _ _ h => funext fun i => RingOfIntegers.coe_injective (congrFun h i)
+
+theorem mem_wspan_iff (xs : ℕ → Fin N → 𝓞 K) (i : ℕ) (u : Fin N → K) :
+    u ∈ wspan xs i ↔ ∃ b : ℕ → K, u = ∑ l ∈ Finset.range i, b l • kvec (xs l) := by
+  constructor
+  · intro h
+    obtain ⟨b', hb'⟩ := (Submodule.mem_span_range_iff_exists_fun K).mp h
+    refine ⟨fun l => if hl : l < i then b' ⟨l, hl⟩ else 0, ?_⟩
+    rw [← hb', ← Fin.sum_univ_eq_sum_range (fun l => (if hl : l < i then b' ⟨l, hl⟩ else 0) •
+      kvec (xs l)) i]
+    exact Finset.sum_congr rfl fun l _ => by simp [l.2]
+  · rintro ⟨b, rfl⟩
+    exact Submodule.sum_mem _ fun l hl => Submodule.smul_mem _ _
+      (kvec_mem_wspan xs (Finset.mem_range.mp hl))
+
+theorem ivec_of_kvec (xs : ℕ → Fin N → 𝓞 K) {y : Fin N → 𝓞 K} {s : Finset ℕ} {b : ℕ → K}
+    (hy : kvec y = ∑ l ∈ s, b l • kvec (xs l)) :
+    ivec y = ∑ l ∈ s, mixedEmbedding K (b l) • ivec (xs l) := by
+  funext j
+  have := congrFun hy j
+  simp only [kvec, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
+  simp only [ivec, this, map_sum, map_mul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+
+/-- For `y` in `W_{i+1}`, the `i`-th squared length of `y` is `|b_i|²` times that of `x_i`. -/
+theorem hdot_of_kvec (xs : ℕ → Fin N → 𝓞 K) {i : ℕ}
+    (hu : ∀ l < i, IsUnit (dot (gs (frame g xs) l) (gs (frame g xs) l)))
+    {y : Fin N → 𝓞 K} {b : ℕ → K} (hy : kvec y = ∑ l ∈ Finset.range (i + 1), b l • kvec (xs l)) :
+    hdot g xs i y = star (mixedEmbedding K (b i)) * mixedEmbedding K (b i) *
+      dot (gs (frame g xs) i) (gs (frame g xs) i) := by
+  have hg : g (ivec y) = ∑ l ∈ Finset.range (i + 1), mixedEmbedding K (b l) • frame g xs l := by
+    rw [ivec_of_kvec xs hy, map_sum]
+    exact Finset.sum_congr rfl fun l _ => map_smul g _ _
+  rw [hdot, hg, Finset.sum_range_succ, proj_add, proj_sum_smul_v _ hu, zero_add, proj_smul,
+    ← gs_eq_proj, dot_smul_left, dot_smul_right, mul_assoc]
+
+/-- **Bounded denominators.** There is a nonzero `D` in `𝓞 K` such that, for the greedy frame,
+`D ^ i y` is an integral combination of `x_0, …, x_{i-1}` for every integral `y` in `W_i`. -/
+theorem exists_denom : ∃ D : 𝓞 K, D ≠ 0 ∧ ∀ (xs : ℕ → Fin N → 𝓞 K) (k : ℕ),
+    (LinearIndependent K fun i : Fin k => kvec (xs i)) →
+    (∀ j < k, ∀ y : Fin N → 𝓞 K, kvec y ∉ wspan xs j → hgt g xs j (xs j) ≤ hgt g xs j y) →
+    ∀ i ≤ k, ∀ y : Fin N → 𝓞 K, kvec y ∈ wspan xs i →
+      ∃ cs : ℕ → 𝓞 K, D ^ i • y = ∑ l ∈ Finset.range i, cs l • xs l := by
+  obtain ⟨c, hc, -, happrox⟩ := exists_approx (K := K)
+  obtain ⟨M, hM⟩ := exists_nat_gt c
+  have hM0 : (0 : ℝ) < M := hc.trans hM
+  have hM0' : 0 < M := by exact_mod_cast hM0
+  have hS : {a : 𝓞 K | a ≠ 0 ∧ ∀ w : InfinitePlace K,
+      normAtPlace w (mixedEmbedding K (a : K)) ≤ M * c}.Finite :=
+    (finite_int_le (M * c)).subset fun a ha => ha.2
+  set D := ∏ a ∈ hS.toFinset, a
+  have hD : D ≠ 0 := Finset.prod_ne_zero_iff.mpr fun a ha => ((hS.mem_toFinset).mp ha).1
+  set d := Module.finrank ℚ K
+  have hd : d ≠ 0 := Module.finrank_pos.ne'
+  refine ⟨D, hD, fun xs k hli hmin => ?_⟩
+  have hu := isUnit_dot_gs_lt g xs hli
+  -- the top coefficient has denominator dividing `D`
+  have htop : ∀ i < k, ∀ (y : Fin N → 𝓞 K) (b : ℕ → K),
+      kvec y = ∑ l ∈ Finset.range (i + 1), b l • kvec (xs l) → ∃ β : 𝓞 K, (D : K) * b i = β := by
+    intro i hi y b hy
+    obtain ⟨γ, α, hγ, hγα⟩ := happrox M hM0' (mixedEmbedding K (b i))
+    by_cases hb' : (γ : K) * b i - α = 0
+    · have hmem : γ ∈ hS.toFinset := (hS.mem_toFinset).mpr ⟨hγ, fun w => (hγα w).1⟩
+      obtain ⟨D', hD'⟩ := Finset.dvd_prod_of_mem (fun a => a) hmem
+      refine ⟨D' * α, ?_⟩
+      have h1 : (D : K) = (γ : K) * D' := by
+        rw [show D = γ * D' from hD']
+        push_cast
+        ring
+      rw [h1]
+      push_cast
+      linear_combination (D' : K) * hb'
+    · exfalso
+      set b'' : ℕ → K := fun l => (γ : K) * b l - if l = i then (α : K) else 0
+      set y' := γ • y - α • xs i
+      have hy' : kvec y' = ∑ l ∈ Finset.range (i + 1), b'' l • kvec (xs l) := by
+        have : kvec y' = (γ : K) • kvec y - (α : K) • kvec (xs i) := by
+          funext j
+          simp [y', kvec, Algebra.smul_def]
+        rw [this, hy, Finset.smul_sum]
+        simp only [b'', sub_smul, Finset.sum_sub_distrib, ite_smul, zero_smul,
+          Finset.sum_ite_eq', Finset.mem_range, Nat.lt_succ_self, if_true, smul_smul]
+      have hb''i : b'' i = (γ : K) * b i - α := by simp [b'']
+      have hy'W : kvec y' ∉ wspan xs i := by
+        intro h
+        apply kvec_not_mem_wspan xs hli hi
+        rw [hy', Finset.sum_range_succ] at h
+        have hs : ∑ l ∈ Finset.range i, b'' l • kvec (xs l) ∈ wspan xs i :=
+          (mem_wspan_iff xs i _).mpr ⟨b'', rfl⟩
+        rw [Submodule.add_mem_iff_right _ hs, hb''i,
+          Submodule.smul_mem_iff _ hb'] at h
+        exact h
+      have hm := hmin i hi y' hy'W
+      simp only [hgt] at hm
+      rw [hdot_of_kvec g xs (fun l hl => hu l (by omega)) hy', hdot_self, map_mul,
+        norm_star_mul, hb''i] at hm
+      set e := mixedEmbedding K ((γ : K) * b i - α)
+      have hBpos : 0 < mixedEmbedding.norm (dot (gs (frame g xs) i) (gs (frame g xs) i)) :=
+        norm_pos_of_isUnit (hu i hi)
+      have he : ∀ w, normAtPlace w e ≤ (c / M) * normAtPlace w 1 := by
+        intro w
+        rw [map_one, mul_one]
+        have := (hγα w).2
+        simpa [e, map_sub, map_mul] using this
+      have hcM : c / M < 1 := (div_lt_one hM0).mpr hM
+      have hcM0 : 0 ≤ c / M := div_nonneg hc.le hM0.le
+      have hn := norm_le_of_forall_le hcM0 he
+      rw [map_one, mul_one] at hn
+      have hn1 : mixedEmbedding.norm e < 1 := hn.trans_lt (pow_lt_one₀ hcM0 hcM hd)
+      have hn0 := mixedEmbedding.norm_nonneg e
+      have h2 : mixedEmbedding.norm e ^ 2 < 1 := by nlinarith
+      have := mul_lt_of_lt_one_left hBpos h2
+      linarith
+  -- downward induction on `i`
+  intro i
+  induction i with
+  | zero =>
+    intro _ y hy
+    obtain ⟨b, hb⟩ := (mem_wspan_iff xs 0 _).mp hy
+    rw [Finset.sum_range_zero] at hb
+    have : y = 0 := kvec_injective (by rw [hb]; rfl)
+    exact ⟨0, by simp [this]⟩
+  | succ i ih =>
+    intro hik y hy
+    obtain ⟨b, hb⟩ := (mem_wspan_iff xs (i + 1) _).mp hy
+    obtain ⟨β, hβ⟩ := htop i (by omega) y b hb
+    set y₁ := D • y - β • xs i
+    have hy₁ : kvec y₁ ∈ wspan xs i := by
+      refine (mem_wspan_iff xs i _).mpr ⟨fun l => (D : K) * b l, ?_⟩
+      have : kvec y₁ = (D : K) • kvec y - (β : K) • kvec (xs i) := by
+        funext j
+        simp [y₁, kvec, Algebra.smul_def]
+      rw [this, hb, Finset.sum_range_succ, smul_add, ← hβ, Finset.smul_sum, smul_smul]
+      simp only [smul_smul, add_sub_cancel_right]
+    obtain ⟨cs, hcs⟩ := ih (by omega) y₁ hy₁
+    refine ⟨fun l => if l = i then D ^ i * β else cs l, ?_⟩
+    have hsum : ∑ l ∈ Finset.range i, (if l = i then D ^ i * β else cs l) • xs l =
+        ∑ l ∈ Finset.range i, cs l • xs l :=
+      Finset.sum_congr rfl fun l hl => by rw [if_neg (Finset.mem_range.mp hl).ne]
+    rw [Finset.sum_range_succ]
+    simp only [if_true]
+    rw [hsum, ← hcs]
+    rw [smul_sub, smul_smul, smul_smul, pow_succ]
+    abel
+
 end Frame
 
 end NumberField.mixedEmbedding
