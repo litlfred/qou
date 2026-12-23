@@ -10,7 +10,7 @@ export default proof({
     "thm:markov-trace-product",
     "thm:wedderburn-mass-formula",
   ],
-  cites: ["jones1987"],
+  cites: ["jones1987", "geck2000", "kassel1995"],
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "The splitting into matrix blocks is `QOU.SchurWeyl.heckeProduct_bijective`." },
   ],

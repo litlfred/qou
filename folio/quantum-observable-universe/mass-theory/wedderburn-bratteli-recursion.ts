@@ -27,7 +27,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "The weight formula is no longer an input. `lean.ref` is `markov_weights_bratteli`: it starts from the unique Markov trace at $z = q^3/(q^2+1)$ (`thm:jones-markov-trace`), whose weight on the block of $\\lambda$ is $s_\\lambda(q, q^{-1})/[2]_q^n$, and proves the vanishing, the closed form and both recursions for these weights, over any nontrivial commutative ring in which $q$ and every $1 - q^m$, $m \\neq 0$, are units. The proof uses the Schur polynomial in place of the per-cell product, which `schurTwo_weight_eq_ocneanuWeight` shows to be equal to it.",
+      body: "The weight formula is no longer an input. `lean.ref` is `markov_weights_bratteli`: it starts from the unique Markov trace at $z = q^3/(q^2+1)$ (`thm:jones-markov-trace`), whose weight on the block of $\\lambda$ is $s_\\lambda(q, q^{-1})/[2]_q^n$, and proves the vanishing, the closed form and both recursions for these weights, over any nontrivial commutative ring in which $q$ and every $1 - q^m$, $m \\neq 0$, are units. The proof uses the Schur polynomial in place of the per-cell product, which `schurTwo_weight_eq_ocneanuWeight` shows to be equal to it. The statement now says that $q$ is not a root of unity. Its last paragraph is no longer in it, because the recursion does not prove it: \"This recursion confirms that $\\alpha_k(H_n)$ at a fixed $k$ involves only finitely many strata. The tower of Jones-Markov weights propagates without requiring expensive $p(n) \\times p(n)$ linear-system solves.\"",
     },
     {
       kind: "status",

@@ -14,9 +14,7 @@
   "kind": "proof",
   "title": "Proof of Multiplication by a degree-one Hecke element is a non-commutative Fourier shift (Pieri rule)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-pieri-photon-shift",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
-    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
+    "papers/quantum-observable-universe/blocks/prop-pieri-photon-shift"
   ],
   "text": "pieri-photon-shift-proof.md",
   "provenance": "authored"

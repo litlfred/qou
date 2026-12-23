@@ -10,7 +10,7 @@ generate each other's commutant on $V_\square^{\otimes n}$, where
 $V_\square$ is the two-dimensional fundamental representation, and
 the simple module $V_\lambda$ is matched with the
 $\lambda$-isotypic component of the $\mathrm{SU}_q(2)$ action
-([quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality)). The hypothesis on $\beta_m$ says its image lies
+\cite{kassel1995}. The hypothesis on $\beta_m$ says its image lies
 in the $V_\lambda$-isotypic component.
 
 **Step 1: reduction by linearity.**
@@ -18,13 +18,13 @@ Write $\gamma\beta_m = \beta_m + \varphi_0\,\sigma_a\beta_m + \varphi_1\,\sigma_
 
 **Case $b \leq n - 1$.** Every term lies in $H_n(q)$; the vertex term does too, because $\sigma_b^{-1} = \sigma_b - h$ with $h = q - q^{-1}$. The central idempotent $e_\lambda$ of $H_n(q)$ commutes with every element, and $\beta_m = e_\lambda \beta_m$, so $\gamma\beta_m = \gamma e_\lambda \beta_m = e_\lambda\gamma\beta_m$. Hence $\mathrm{supp}(\gamma\beta_m) \subseteq \{\lambda\}$.
 
-**Case $b = n$.** All four terms lie in $H_{n+1}(q) \supset H_n(q)$. Let $e_\mu$, $\mu \vdash n + 1$, be the central idempotents of $H_{n+1}(q)$. The simple module $S_\mu$ of $H_{n+1}(q)$ has the [seminormal basis](#prop:hoefsmit-seminormal-form) of standard tableaux of shape $\mu$. The generators of $H_n(q)$ do not move the box that contains $n + 1$, and the tableaux in which this box is a given corner span a copy of the simple module of $H_n(q)$ on the remaining shape. So $S_\mu$ restricted to $H_n(q)$ is the sum of the $S_\lambda$ with $\lambda \subset \mu$, and $e_\mu e_\lambda = 0$ unless $\mu \supset \lambda$. For any $x \in H_{n+1}(q)$,
+**Case $b = n$.** All four terms lie in $H_{n+1}(q) \supset H_n(q)$. Let $e_\mu$, $\mu \vdash n + 1$, be the central idempotents of $H_{n+1}(q)$. By the branching rule for $H_n(q) \subset H_{n+1}(q)$ at generic $q$ (the same as for $S_n \subset S_{n+1}$), $e_\mu e_\lambda = 0$ unless $\mu \supset \lambda$. For any $x \in H_{n+1}(q)$,
 
 $$
   e_\mu\, x\, \beta_m \;=\; x\, e_\mu\, e_\lambda\, \beta_m ,
 $$
 
-since $e_\mu$ is central. So $e_\mu \gamma \beta_m = 0$ unless $\mu \supset \lambda$. The partitions $\mu \vdash n + 1$ with $\mu \supset \lambda$ are $(\lambda_1 + 1, \lambda_2)$, $(\lambda_1, \lambda_2 + 1)$ when $\lambda_2 < \lambda_1$, and $(\lambda_1, \lambda_2, 1)$. By [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) with $N = 2$, $H_{n+1}(q)$ acts on $V_\square^{\otimes(n+1)}$ through its two-row quotient, so the three-row component acts by zero there. This gives the stated containment.
+since $e_\mu$ is central. So $e_\mu \gamma \beta_m = 0$ unless $\mu \supset \lambda$. The partitions $\mu \vdash n + 1$ with $\mu \supset \lambda$ are $(\lambda_1 + 1, \lambda_2)$, $(\lambda_1, \lambda_2 + 1)$ when $\lambda_2 < \lambda_1$, and $(\lambda_1, \lambda_2, 1)$. By Schur–Weyl duality for $\mathrm{SU}_q(2)$ \cite{kassel1995}, $H_{n+1}(q)$ acts on $V_\square^{\otimes(n+1)}$ through its two-row quotient, so the three-row component acts by zero there. This gives the stated containment.
 
 **Scope.**
 The proposition gives a *containment* of supports, not equality. The
