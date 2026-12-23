@@ -1,12 +1,11 @@
 ---
 # qou-nr6r
-$schema: bean/1.0.0
 title: 'Issues-Cluster-2: Library Ingestion, Bibliography/Attestations & Exposition/Citation Drains (16 Open GitHub Issues)'
 status: todo
 type: task
 priority: high
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-23T17:40:50Z
 parent: qou-xip2
 ---
 
@@ -70,3 +69,7 @@ Triage: #9154, #8806, #8802 closed; #8814 children all completed. qou-1qhv open 
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+
+
+2026-12-23 17:45Z (thread "Prove volume additivity over blocks", recorded by the swarm manager): issues 8803 and 9094 were closed with PR and commit evidence; 9154, 8806 and 8802 were already closed. 7528, 8814, 8826 and 8816 stay open, each with a comment listing what is left; most of it needs litlfred's decision. 7427 is parked by litlfred's card. qou-aqfj and qou-vva9 have no open children. qou-x2nv is down from 198 unregistered library documents to 2.
