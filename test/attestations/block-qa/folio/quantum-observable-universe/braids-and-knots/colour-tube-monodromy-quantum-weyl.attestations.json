@@ -10,7 +10,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "5744f006d91f"
+          "md": "5dcdbcf1b8e7"
         },
         "result": "pass",
         "reviewer": {
@@ -18,7 +18,7 @@
           "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "2a18b772edd62b4f8ff8441c4dd9edf61f6cf1ea",
+        "reviewed_tree": "07b580128d203abc0d916e3c23fe624e38c68dfb",
         "notes": "The narrative proof follows the Lean route of KZHolonomy.quantumWeyl_monodromy: duality of gl_k and gl_n on polynomials, Drinfeld-Kohno for the KZ connection, cancellation of summands, existence of the quantum module by a lattice, intertwiner over convergent series, removal of the denominator. The sheet map and conjugacy of loops are prose only, and are named in the author note."
       }
     ]
