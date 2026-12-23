@@ -1,7 +1,7 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove global gluing for general parameter algebras and changes of cover (prop:global-gluing)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
@@ -21,3 +21,11 @@ The block's statement is a Lean theorem with no cited step, no named hypothesis 
 Free when filed (gerbes cluster).
 
 Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread "Prove all temporarily approved results", session_01Qmmkt7CddvgCYLFbNcztr4.
+
+## 2026-12-23T00:50Z claimed and proved
+Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFepCMM6CW. Branch `claude/global-gluing-general`, head f2b709fcd0 (main merged in).
+
+- `QOU.LiftingDescent.global_gluing_smooth`: the three items for any commutative R with a surjection to the reals whose kernel is finitely generated, over all open covers of a Hausdorff sigma-compact smooth manifold. Standard axioms only.
+- New definition block `def:twisted-associative-deformation`.
+- Independent agent review at 39d47e390e: definition pass, proposition warn minor (item 3 wording, an uncited remark); both fixed, second reading asked.
+- Next: full ratchet comparison, owner card, PR.
