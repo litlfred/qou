@@ -2910,6 +2910,7 @@ import QOU.MassTheory.TetrahedronDimerPacking
 import QOU.MassTheory.ThetaSlopeArithmetic
 import QOU.MassTheory.TotalSpinShellNoGo
 import QOU.MassTheory.OneDeformationShellLadder
+import QOU.MassTheory.ShellLadderPremises
 import QOU.MassTheory.ThreeRowExtensiveCumulant
 import QOU.MassTheory.ThreeRowSpringerFintypeAndBraidTwist
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation
