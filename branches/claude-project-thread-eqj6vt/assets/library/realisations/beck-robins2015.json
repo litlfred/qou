@@ -82,7 +82,7 @@
    "claim": "beck-robins2015#theorem:4.1",
    "kind": "theorem",
    "number": "4.1",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -100,6 +100,25 @@
      "description": {
       "layer": "L2",
       "text": "**Ehrhart–Macdonald reciprocity** (Beck–Robins Thm. 4.1, p. 106), integral full-dimensional case.\nProved in `QOU/MathlibExt/EhrhartTheorem.lean` (`MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity`)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean",
+      "line": 240
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.EhrhartTheorem",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart–Macdonald reciprocity**: at `-t` the Ehrhart polynomial counts the interior lattice\npoints of the `t`-fold dilate, up to the sign `(-1) ^ d`."
      },
      "usedBy": []
     }
@@ -529,7 +548,7 @@
    {
     "claim": "beck-robins2015#theorem:4.1",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "4.1",
     "pages": "109-110",
     "block": "thm-sec-033-02",
@@ -538,6 +557,11 @@
       "name": "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity"
+     },
+     {
+      "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity"
      }
     ]
    },
@@ -1306,7 +1330,8 @@
    }
   ],
   "tally": {
-   "stated": 2,
+   "proved": 1,
+   "stated": 1,
    "none": 144
   },
   "notListed": {
@@ -1318,12 +1343,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

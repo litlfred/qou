@@ -118,7 +118,7 @@
    "claim": "arxiv-1107.5588v2#equation:49",
    "kind": "equation",
    "number": "49",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -138,8 +138,76 @@
       "text": "Goncharov–Kenyon eq. (49): `α = bc/(a+b+c)`, `β = ac/(a+b+c)`, `γ = ab/(a+b+c)`."
      },
      "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.gk_49_eq_kennelly",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 74
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.gk_49_eq_kennelly",
+     "description": {
+      "layer": "L2",
+      "text": "**Linkage.** Goncharov–Kenyon's (49) is Lam–Pylyavskyy's (Kennelly's) Y→Δ map."
+     },
+     "usedBy": []
     }
    ]
+  },
+  {
+   "claim": "arxiv-1107.5588v2#lemma:4.8",
+   "kind": "lemma",
+   "number": "4.8",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Cluster.SpiderMove.isMutX_iff_faceMutation",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster/SpiderMoveSeed.lean",
+      "line": 81
+     },
+     "package": "qou",
+     "module": "MathlibExt.Cluster.SpiderMoveSeed",
+     "href": "en/lean/qou/#/m/MathlibExt.Cluster.SpiderMoveSeed/MathlibExt.Cluster.SpiderMove.isMutX_iff_faceMutation",
+     "description": {
+      "layer": "L2",
+      "text": "**Goncharov–Kenyon, Lemma 4.8.** Let `Γ` be a bipartite ribbon graph, given by its edges with\ntheir ends and the cyclic orders at the vertices. Let `γ` be the classes of the faces of `Γ` in the\nlattice `H₁` of the conjugate surface with its intersection form, and `k` a face with four sides,\nwith the neighbours `f₁, f₂, f₃, f₄`. Let `X` and `X'` give a unit of a commutative ring for each face.\nThen `X'` is the cluster Poisson mutation (40) of `X` at `γ_k` exactly when the weights of\n`k, f₁, …, f₄` change by the formula (39) of the spider move and all other weights stay.\nRef: [goncharov-kenyon2013] Lemma 4.8."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "42-45",
+   "section": "Spider moves and partition functions",
+   "sectionFile": "sections/sec-053-42-spider-moves-and-partition-functions.md",
+   "block": "lem-sec-053-01",
+   "excerpt": {
+    "text": "Formula (39) describes the cluster Poisson mutation center ed at γF , where",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1107.5588v2/lemma-4-8.png",
+    "page": 42,
+    "width": 1003,
+    "height": 472,
+    "truncated": false,
+    "context": [
+     5,
+     2
+    ],
+    "marked": true
+   }
   },
   {
    "claim": "arxiv-1107.5588v2#lemma:5.11",
@@ -155,7 +223,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 237
+      "line": 239
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.CitedStarTriangle",
@@ -610,10 +678,17 @@
    {
     "claim": "arxiv-1107.5588v2#lemma:4.8",
     "kind": "lemma",
-    "status": "none",
+    "status": "proved",
     "number": "4.8",
     "pages": "42-45",
-    "block": "lem-sec-053-01"
+    "block": "lem-sec-053-01",
+    "lean": [
+     {
+      "name": "MathlibExt.Cluster.SpiderMove.isMutX_iff_faceMutation",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Cluster.SpiderMoveSeed/MathlibExt.Cluster.SpiderMove.isMutX_iff_faceMutation"
+     }
+    ]
    },
    {
     "claim": "arxiv-1107.5588v2#proposition:4.9",
@@ -891,35 +966,35 @@
    }
   ],
   "tally": {
-   "proved": 4,
+   "proved": 5,
    "ingest-linked": 1,
-   "none": 41
+   "none": 40
   },
   "notListed": {
    "remark": 4
   },
   "citedBy": {
-   "files": 8,
+   "files": 9,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster",
-     "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/QCalculus"
     }
    ]
   }

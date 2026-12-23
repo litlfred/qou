@@ -22,9 +22,10 @@
   ],
   "label": "prop:fivetwo-saddle-sum-rule",
   "kind": "proposition",
-  "title": "The $5_2$ saddle sum rule: the dilogarithm trace over the three tetrahedron shapes closes to $-\\pi^2/6 - \\tfrac12\\log^2 t + \\tfrac23(\\arg a - \\pi)^2$",
+  "title": "The $5_2$ saddle sum rule: the dilogarithm trace over the three roots of the saddle cubic closes to $-\\pi^2/6 - \\tfrac12\\log^2 t + \\tfrac23(\\arg a - \\pi)^2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
     "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields",
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
   ],
@@ -84,7 +85,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-saddle-sum-rule">en/quantum-observable-universe/#prop:fivetwo-saddle-sum-rule</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition B.11</span> <strong>The <code class="language-math math-inline">5_2</code> saddle sum rule: the dilogarithm trace over the three tetrahedron shapes closes to <code class="language-math math-inline">-\pi^2/6 - \tfrac12\log^2 t + \tfrac23(\arg a - \pi)^2</code>.</strong> <em>There exist a real <code class="language-math math-inline">t</code> and a complex <code class="language-math math-inline">a</code> with</em></p>
+<p><span class="fa-block-kind">Proposition B.12</span> <strong>The <code class="language-math math-inline">5_2</code> saddle sum rule: the dilogarithm trace over the three roots of the saddle cubic closes to <code class="language-math math-inline">-\pi^2/6 - \tfrac12\log^2 t + \tfrac23(\arg a - \pi)^2</code>.</strong> <em>There exist a real <code class="language-math math-inline">t</code> and a complex <code class="language-math math-inline">a</code> with</em></p>
 <pre><code class="language-math math-display">0 &#x3C; t &#x3C; 1, \qquad \mathrm{Im}\,a > 0,</code></pre>
 <p><em>both roots of the <code class="language-math math-inline">5_2</code> saddle cubic together with <code class="language-math math-inline">\bar a</code>,</em></p>
 <pre><code class="language-math math-display">t^{3} - 2t^{2} + 3t - 1 = 0, \qquad
@@ -96,9 +97,9 @@ expression:</em></p>
 \;=\; -\frac{\pi^{2}}{6} - \frac{(\log t)^{2}}{2} + \frac{2}{3}\bigl(\arg a - \pi\bigr)^{2} .</code></pre>
 <p>This is the <em><code class="language-math math-inline">5_2</code> saddle sum rule</em>.</p>
 <p><strong>What the statement says</strong></p>
-<p>The left-hand side is the dilogarithm potential evaluated at all three
-tetrahedron shapes of the <code class="language-math math-inline">5_2</code> complement at once — the geometric shape <code class="language-math math-inline">a</code>,
-its complex conjugate, and the real shape <code class="language-math math-inline">t</code>. Summing over the three
+<p>The left-hand side is the dilogarithm potential evaluated at the three roots
+of the saddle cubic at once — the geometric shape parameter <code class="language-math math-inline">a</code>, its complex
+conjugate, and the real root <code class="language-math math-inline">t</code>. Summing over the three
 embeddings of the trace field is a Galois trace, and the assertion is that this
 trace <em>closes</em>: it equals a combination of <code class="language-math math-inline">\pi^{2}</code>, a squared logarithm, and
 a squared argument, with no dilogarithm left over.</p>
@@ -127,7 +128,7 @@ supplies <code class="language-math math-inline">t</code>, and the geometric roo
 <p><code class="language-math math-inline">\mathrm{Li}_2^{\mathrm{ext}}</code> is the corpus's integral continuation of the
 dilogarithm; it agrees with the principal branch off <code class="language-math math-inline">[1,\infty)</code> and extends
 across the cut so that the continuation used in the proof stays single-valued
-along the transport path between the three shapes.</p>
+along the transport path between the three roots.</p>
 <p>The branch bookkeeping is where the <code class="language-math math-inline">(\arg a - \pi)^{2}</code> term comes from: it
 records how far the geometric shape's argument has been carried, and it is why
 the closed form carries an argument-squared rather than only a
@@ -140,16 +141,17 @@ unconditional, and the existence of the three saddle roots follows from the
 intermediate value theorem — so the closed form is a statement about the
 <strong>actual</strong> roots of <code class="language-math math-inline">X^{3} - 2X^{2} + 3X - 1</code>, rather than about a structure
 that might be empty.</p>
-<p><strong>Why the shape field is the cubic field of discriminant <code class="language-math math-inline">-23</code> and not something smaller</strong></p>
+<p><strong>The shape field is cubic</strong></p>
 <p>The cubic <code class="language-math math-inline">X^3 - 2X^2 + 3X - 1</code> is irreducible over <code class="language-math math-inline">\mathbb{Q}</code> with
-discriminant <code class="language-math math-inline">-23</code>, so its splitting field contains the imaginary quadratic
-subfield <code class="language-math math-inline">\mathbb{Q}(\sqrt{-23})</code>. Contrast the figure-eight knot, whose shape
+discriminant <code class="language-math math-inline">-23</code>. Its roots generate the cubic shape field, and the only
+quadratic field in the splitting field is <code class="language-math math-inline">\mathbb{Q}(\sqrt{-23})</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-cubic-field">the cubic field</a>). Contrast the figure-eight knot, whose shape
 field is the Eisenstein field <code class="language-math math-inline">\mathbb{Q}(\sqrt{-3})</code> and whose tetrahedra are
-regular. That extra arithmetic is exactly why the <code class="language-math math-inline">5_2</code> analysis does not reduce
-to the <code class="language-math math-inline">4_1</code> argument: the <code class="language-math math-inline">4_1</code> squeeze rests on positivity of
+regular. The <code class="language-math math-inline">5_2</code> analysis does not reduce to the <code class="language-math math-inline">4_1</code> argument for another
+reason: the <code class="language-math math-inline">4_1</code> squeeze rests on positivity of
 <code class="language-math math-inline">\langle 4_1\rangle_N</code>, which <code class="language-math math-inline">\langle 5_2\rangle_N</code> does not have.</p>
 <p><strong>What this does and does not establish</strong></p>
-<p>It establishes an exact, parameter-free relation among the three shapes of a
+<p>It establishes an exact, parameter-free relation among the three values of the shape parameter of a
 chiral hyperbolic knot — the analogue, for <code class="language-math math-inline">5_2</code>, of the closures available for
 the amphichiral <code class="language-math math-inline">4_1</code>.</p>
 <p><strong>It is not the volume conjecture.</strong> Three statements are distinct and must not
@@ -170,9 +172,8 @@ Nothing about a metric, a manifold, or an asymptotic follows from it.</p>
 <p>It does <strong>not</strong> by itself supply a bar-odd action value, and no such value is
 claimed here. The sum rule is symmetric in the conjugate pair: <code class="language-math math-inline">a</code> and <code class="language-math math-inline">\bar a</code>
 enter identically, so the quantity it pins is bar-<strong>even</strong>. Extracting a bar-odd
-datum requires the <em>difference</em> across the conjugate pair, which lands on the
-<code class="language-math math-inline">\sqrt{-23}</code> line of the trace field and is a separate question from this
-identity.</p>
+datum requires the <em>difference</em> across the conjugate pair, which is purely
+imaginary and is a separate question from this identity.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -182,8 +183,8 @@ identity.</p>
 <dl>
 <dt>label</dt><dd>prop:fivetwo-saddle-sum-rule</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>The $5_2$ saddle sum rule: the dilogarithm trace over the three tetrahedron shapes closes to $-\pi^2/6 - \tfrac12\log^2 t + \tfrac23(\arg a - \pi)^2$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field</li><li>papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields</li><li>papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity</li></ul></dd>
+<dt>title</dt><dd>The $5_2$ saddle sum rule: the dilogarithm trace over the three roots of the saddle cubic closes to $-\pi^2/6 - \tfrac12\log^2 t + \tfrac23(\arg a - \pi)^2$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field</li><li>papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields</li><li>papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/zagier1986</li><li>references/ohtsuki2016</li></ul></dd>
 <dt>tags</dt><dd><ul><li>five-two</li><li>saddle-sum-rule</li><li>dilogarithm</li><li>five-term-identity</li><li>trace-field</li><li>bar-even</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule</dd>

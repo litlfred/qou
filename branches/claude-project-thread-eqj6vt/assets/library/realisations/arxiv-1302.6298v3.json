@@ -7,7 +7,7 @@
    "claim": "arxiv-1302.6298v3#theorem:5",
    "kind": "theorem",
    "number": "5",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 217
+      "line": 218
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -25,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**KOY Thm 5 (γ = Φ)**, the statement: the PBW transition matrix `γ` between two\nreduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated\nindex identification `ι`. The `A₂` instance, with `Φ` given by (2.20), is proved in\n`QuantumR.koy_gamma_eq_phi`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Tetrahedron.QuantumR.koy_gamma_eq_phi",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/QuantumRSymmetry.lean",
+      "line": 551
+     },
+     "package": "qou",
+     "module": "MathlibExt.Tetrahedron.QuantumRSymmetry",
+     "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.QuantumRSymmetry/MathlibExt.Tetrahedron.QuantumR.koy_gamma_eq_phi",
+     "description": {
+      "layer": "L2",
+      "text": "**Kuniba–Okado–Yamada, Theorem 5, in type `A₂`: `γ = Φ`.** Let `x, y` be the generators of the\npositive part of quantum `sl₃` (`y = e₁`, `x = e₂`). The two PBW bases of divided powers are\n`x^{(i)} (y x - q x y)^{(j)} y^{(k)}` and `y^{(a)} (x y - q y x)^{(b)} x^{(c)}`. If `γ` is the matrix\nof the change of basis, the second expressed in the first, then `γ^{abc}_{ijk} = R^{abc}_{kji}`, the\nmatrix (2.20) of `Φ`. There is such a `γ` by `exists_gamma`."
      },
      "usedBy": []
     }
@@ -114,7 +133,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }

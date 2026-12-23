@@ -2,7 +2,52 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-2302.02540v3",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-2302.02540v3#lemma:9.2",
+   "kind": "lemma",
+   "number": "9.2",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BringsSurface.TriangleSurface.NoOneDimensionalRep",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/TriangleSurface/Statement.lean",
+      "line": 82
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BringsSurface.TriangleSurface.Statement",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BringsSurface.TriangleSurface.Statement/QOU.BringsSurface.TriangleSurface.NoOneDimensionalRep",
+     "description": {
+      "layer": "L2",
+      "text": "**Fortier Bourque–Petri, Lemma 9.2.**"
+     },
+     "usedBy": [
+      {
+       "label": "rem:bring-first-eigenvalue-cuts",
+       "title": "Rigorous cuts on the first eigenvalue of Bring",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/brings-surface/bring-first-eigenvalue-cuts.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:bring-first-eigenvalue-cuts"
+      }
+     ]
+    }
+   ],
+   "pages": "33-36",
+   "section": "Low genus",
+   "sectionFile": "sections/sec-024-92-low-genus.md",
+   "excerpt": {
+    "text": "IfMis a hyperbolic(p,q,r)-triangle surface of area at least",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -176,9 +221,16 @@
    {
     "claim": "arxiv-2302.02540v3#lemma:9.2",
     "kind": "lemma",
-    "status": "none",
+    "status": "stated",
     "number": "9.2",
-    "pages": "33-36"
+    "pages": "33-36",
+    "lean": [
+     {
+      "name": "QOU.BringsSurface.TriangleSurface.NoOneDimensionalRep",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BringsSurface.TriangleSurface.Statement/QOU.BringsSurface.TriangleSurface.NoOneDimensionalRep"
+     }
+    ]
    },
    {
     "claim": "arxiv-2302.02540v3#proposition:9.3",
@@ -217,18 +269,24 @@
    }
   ],
   "tally": {
-   "none": 30
+   "stated": 1,
+   "none": 29
   },
   "notListed": {
    "remark": 13
   },
   "citedBy": {
-   "files": 1,
+   "files": 2,
    "places": [
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/TriangleSurface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/TriangleSurface"
     }
    ]
   }

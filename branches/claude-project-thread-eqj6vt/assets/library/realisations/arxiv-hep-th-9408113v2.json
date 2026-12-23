@@ -4,6 +4,91 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "arxiv-hep-th-9408113v2#lemma:8",
+   "kind": "lemma",
+   "number": "8",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.QuantumDilog.kirillov_lemma_8",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QuantumDilogLemmas.lean",
+      "line": 129
+     },
+     "package": "qou",
+     "module": "MathlibExt.QuantumDilogLemmas",
+     "href": "en/lean/qou/#/m/MathlibExt.QuantumDilogLemmas/MathlibExt.QuantumDilog.kirillov_lemma_8",
+     "description": {
+      "layer": "L2",
+      "text": "**Kirillov (1995), Lemma 8.** Let `K` be a commutative `ℚ`-algebra in which `1 - qⁿ` is a unit\nfor every `n ≥ 1`, and `p = q⁻¹`. Then (i) `Li₂(X;q) = log e_q(X)`, and\n(ii) `Li₂(X;q) + Li₂(X;q⁻¹) = -log(1 - X)`. (If `1 - qⁿ` is a unit, so is\n`1 - q⁻ⁿ = -q⁻ⁿ (1 - qⁿ)`; `v` names these units.)"
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "79-89",
+   "section": "Quantum dilogarithm.",
+   "sectionFile": "sections/sec-010-25-quantum-dilogarithm.md",
+   "block": "lem-sec-010-01",
+   "excerpt": {
+    "text": "We have i) Li2(x; q) = log(eq(x)), ii) Li2(x; q) + Li2(x; q−1) = −log(1 −x).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-hep-th-9408113v2#lemma:9",
+   "kind": "lemma",
+   "number": "9",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.QuantumDilog.kirillov_lemma_9",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QuantumDilogLemmas.lean",
+      "line": 163
+     },
+     "package": "qou",
+     "module": "MathlibExt.QuantumDilogLemmas",
+     "href": "en/lean/qou/#/m/MathlibExt.QuantumDilogLemmas/MathlibExt.QuantumDilog.kirillov_lemma_9",
+     "description": {
+      "layer": "L2",
+      "text": "**Kirillov (1995), Lemma 9.** Let `a b = q b a`, with `a` and `b` without constant term, over a\ncommutative ring in which `1 - qⁿ` is a unit for every `n ≥ 1`. Then\n\n* (2.57) `e_q(b) e_q(a) = e_q(a + b)`;\n* (2.58) `e_q(a) e_q(b) = e_q(b - ba) e_q(a)`;\n* (2.59) `e_q(a) e_q(b) = e_q(a + b - ba)`;\n* (2.60) `e_q(a) e_q(b) = e_q(b) e_q(-ba) e_q(a)`;\n* (2.61) `e_q(a) e_q(b) = e_q(b) e_q(a - ba)`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "79-89",
+   "section": "Quantum dilogarithm.",
+   "sectionFile": "sections/sec-010-25-quantum-dilogarithm.md",
+   "block": "lem-sec-010-03",
+   "excerpt": {
+    "text": "Assume that variables a and b satisfy the Weyl relation ab = qab. Then we have i) eq(b)eq(a) = eq(a + b), (2.57) ii) eq(a)eq(b) = eq(b −ba)eq(a) (2.58) = eq(a + b −ba) (2.59) = eq(b)eq(−ba)eq(a) (2.60) = eq(b)eq(a −ba) (2.61)",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-hep-th-9408113v2/lemma-9.png",
+    "page": 81,
+    "width": 1033,
+    "height": 400,
+    "truncated": false,
+    "context": [
+     1,
+     5
+    ],
+    "marked": true
+   }
+  },
+  {
    "claim": "arxiv-hep-th-9408113v2#proposition:2",
    "kind": "proposition",
    "number": "2",
@@ -441,10 +526,17 @@
    {
     "claim": "arxiv-hep-th-9408113v2#lemma:8",
     "kind": "lemma",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "8",
     "pages": "79-89",
-    "block": "lem-sec-010-01"
+    "block": "lem-sec-010-01",
+    "lean": [
+     {
+      "name": "MathlibExt.QuantumDilog.kirillov_lemma_8",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QuantumDilogLemmas/MathlibExt.QuantumDilog.kirillov_lemma_8"
+     }
+    ]
    },
    {
     "claim": "arxiv-hep-th-9408113v2#proposition:H",
@@ -457,10 +549,17 @@
    {
     "claim": "arxiv-hep-th-9408113v2#lemma:9",
     "kind": "lemma",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "9",
     "pages": "79-89",
-    "block": "lem-sec-010-03"
+    "block": "lem-sec-010-03",
+    "lean": [
+     {
+      "name": "MathlibExt.QuantumDilog.kirillov_lemma_9",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QuantumDilogLemmas/MathlibExt.QuantumDilog.kirillov_lemma_9"
+     }
+    ]
    },
    {
     "claim": "arxiv-hep-th-9408113v2#lemma:10",
@@ -522,45 +621,45 @@
    }
   ],
   "tally": {
-   "proved": 2,
-   "paper-cited": 36,
+   "proved": 4,
+   "paper-cited": 34,
    "none": 5
   },
   "notListed": {
    "remark": 8
   },
   "citedBy": {
-   "files": 8,
+   "files": 9,
    "places": [
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/MathlibExt"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

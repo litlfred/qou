@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 132
+      "line": 133
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -36,7 +36,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 137
+      "line": 138
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -55,7 +55,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 170
+      "line": 171
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -72,7 +72,7 @@
    "claim": "arxiv-1208.1586v4#equation:2.40",
    "kind": "equation",
    "number": "2.40",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -82,7 +82,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 204
+      "line": 205
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -90,6 +90,25 @@
      "description": {
       "layer": "L2",
       "text": "**KO eq. (2.40)**, the tetrahedron equation of the quantum 3D R (2.20), stated for a family\nof operators `R` on `V^{⊗6}` presented by slot actions `Rslot p r s`. Proved for the operators with\nthe matrix elements (2.20) in `QuantumR.quantumTetrahedron`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Tetrahedron.QuantumR.quantumTetrahedron",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/QuantumRClosedForm.lean",
+      "line": 144
+     },
+     "package": "qou",
+     "module": "MathlibExt.Tetrahedron.QuantumRClosedForm",
+     "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.QuantumRClosedForm/MathlibExt.Tetrahedron.QuantumR.quantumTetrahedron",
+     "description": {
+      "layer": "L2",
+      "text": "**The tetrahedron equation (2.40) of Kuniba and Okado for the quantum 3D R.**"
      },
      "usedBy": []
     }
@@ -109,7 +128,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 156
+      "line": 157
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -136,7 +155,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 76
+      "line": 77
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -155,7 +174,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 85
+      "line": 86
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -182,7 +201,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 101
+      "line": 102
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -201,7 +220,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 111
+      "line": 112
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
@@ -213,6 +232,40 @@
      "usedBy": []
     }
    ]
+  },
+  {
+   "claim": "arxiv-1208.1586v4#theorem:2.3",
+   "kind": "theorem",
+   "number": "2.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Tetrahedron.QuantumR.theorem_2_3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/QuantumRIntertwiner.lean",
+      "line": 827
+     },
+     "package": "qou",
+     "module": "MathlibExt.Tetrahedron.QuantumRIntertwiner",
+     "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.QuantumRIntertwiner/MathlibExt.Tetrahedron.QuantumR.theorem_2_3",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 2.3 of Kuniba and Okado.** The equation (2.15) with `R^{000}_{000} = 1` has a unique\nsolution, and it has the form (2.19):\n`R^{abc}_{ijk} = μ₁^{a-j+k} μ₂^{b-a-k} · (the closed form (2.20))`.\n\nIt holds over every commutative ring and every unit `q` such that no `qⁿ - 1` with `n ≥ 1` is a zero\ndivisor, in particular for an indeterminate `q`. The solution itself exists for every unit `q`\n(`isIntertwiner_rPar`)."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "6-9",
+   "section": "Aq(SL3) and intertwiner",
+   "excerpt": {
+    "text": "The equation (2.15) with R000",
+    "truncated": false,
+    "layer": "L1"
+   }
   }
  ],
  "overview": {
@@ -241,9 +294,16 @@
    {
     "claim": "arxiv-1208.1586v4#theorem:2.3",
     "kind": "theorem",
-    "status": "none",
+    "status": "proved",
     "number": "2.3",
-    "pages": "6-9"
+    "pages": "6-9",
+    "lean": [
+     {
+      "name": "MathlibExt.Tetrahedron.QuantumR.theorem_2_3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.QuantumRIntertwiner/MathlibExt.Tetrahedron.QuantumR.theorem_2_3"
+     }
+    ]
    },
    {
     "claim": "arxiv-1208.1586v4#proposition:2.4",
@@ -289,16 +349,17 @@
    }
   ],
   "tally": {
-   "none": 10
+   "proved": 1,
+   "none": 9
   },
   "notListed": {},
   "citedBy": {
-   "files": 6,
+   "files": 8,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
-     "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }
