@@ -237,6 +237,49 @@ theorem isConnected_c (hD : ∀ n, Function.Bijective (hm (φ.z 0) n)) (s : C 0 
     rw [map_add, map_add, hb]
     abel
 
+section OfExact
+
+variable {C C' : ℕ → ChainComplex (ModuleCat.{u} k) ℕ} {D D' : ChainComplex (ModuleCat.{u} k) ℕ}
+  {d : ∀ q, C (q + 1) ⟶ C q} {ε : C 0 ⟶ D} {d' : ∀ q, C' (q + 1) ⟶ C' q} {ε' : C' 0 ⟶ D'}
+
+/-- A map of augmented exact complexes of complexes gives a map of the resolutions. -/
+noncomputable def ofExact (w₀ : d 0 ≫ ε = 0) (w : ∀ q, d (q + 1) ≫ d q = 0)
+    (hε : ∀ n, Function.Surjective (ε.f n))
+    (h₀ : ∀ n (x : (C 0).X n), ε.f n x = 0 → ∃ y, (d 0).f n y = x)
+    (h : ∀ q n (x : (C (q + 1)).X n), (d q).f n x = 0 → ∃ y, (d (q + 1)).f n y = x)
+    (w₀' : d' 0 ≫ ε' = 0) (w' : ∀ q, d' (q + 1) ≫ d' q = 0)
+    (hε' : ∀ n, Function.Surjective (ε'.f n))
+    (h₀' : ∀ n (x : (C' 0).X n), ε'.f n x = 0 → ∃ y, (d' 0).f n y = x)
+    (h' : ∀ q n (x : (C' (q + 1)).X n), (d' q).f n x = 0 → ∃ y, (d' (q + 1)).f n y = x)
+    (c : ∀ q, C q ⟶ C' q) (e : D ⟶ D') (hc : ∀ q, c (q + 1) ≫ d' q = d q ≫ c q)
+    (he : c 0 ≫ ε' = ε ≫ e) :
+    Hom (Resolution.ofExact C D d ε w₀ w hε h₀ h) (Resolution.ofExact C' D' d' ε' w₀' w' hε' h₀' h') where
+  c := c
+  z
+    | 0 => e
+    | 1 => Limits.kernel.map ε ε' (c 0) e he.symm
+    | q + 2 => Limits.kernel.map (d q) (d' q) (c (q + 1)) (c q) (hc q).symm
+  hi
+    | 0 => Limits.kernel.lift_ι _ _ _
+    | q + 1 => Limits.kernel.lift_ι _ _ _
+  hp
+    | 0 => he
+    | 1 => by
+      rw [← cancel_mono (Limits.kernel.ι ε')]
+      change (c 1 ≫ Limits.kernel.lift ε' (d' 0) w₀') ≫ _ =
+        (Limits.kernel.lift ε (d 0) w₀ ≫ Limits.kernel.map ε ε' (c 0) e he.symm) ≫ _
+      rw [Category.assoc, Category.assoc, Limits.kernel.lift_ι, Limits.kernel.lift_ι,
+        Limits.kernel.lift_ι_assoc, hc]
+    | q + 2 => by
+      rw [← cancel_mono (Limits.kernel.ι (d' q))]
+      change (c (q + 2) ≫ Limits.kernel.lift (d' q) (d' (q + 1)) (w' q)) ≫ _ =
+        (Limits.kernel.lift (d q) (d (q + 1)) (w q) ≫
+          Limits.kernel.map (d q) (d' q) (c (q + 1)) (c q) (hc q).symm) ≫ _
+      rw [Category.assoc, Category.assoc, Limits.kernel.lift_ι, Limits.kernel.lift_ι,
+        Limits.kernel.lift_ι_assoc, hc]
+
+end OfExact
+
 end Hom
 
 end Resolution
