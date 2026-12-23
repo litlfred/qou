@@ -113,8 +113,10 @@ def main():
     print()
 
     ev_ratio = abs(eigvals[0] / eigvals[1])
-    m_mu_me = MU_OVER_E
-    m_K_mpi = 3.537118
+    m_mu_me = float(MU_OVER_E)
+    from qou_substrate import library as _qlib
+    _pdg = _qlib.dataset("pdg-2024")
+    m_K_mpi = float(_pdg["k-pm-mass"]["value"]) / float(_pdg["pi-pm-mass"]["value"])
 
     print(f"     |λ₀/λ₁| = {ev_ratio:.10f}")
     print(f"     m_μ/m_e = {m_mu_me:.6f}")

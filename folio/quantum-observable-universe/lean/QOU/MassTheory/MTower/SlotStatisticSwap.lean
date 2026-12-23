@@ -14,7 +14,7 @@ at `−q` equals the bosonic coefficient at `q`, term by term (`exclusion_neg_eq
 the two statistics are one slot read at the two square roots of `q²`. Equivalently, the bosonic
 slot is the exclusion slot on the ladder `−q^{-(2m+1)}` of the type `−1` Verma module.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mtower-verma-origin.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/mtower-verma-origin.md
 -/
 
 set_option autoImplicit false

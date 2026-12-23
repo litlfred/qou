@@ -13,3 +13,5 @@ $$
 3. *(Jacobi)* $(-1)^{p(r-1)}[P,[Q,R]]+(-1)^{q(p-1)}[Q,[R,P]]+(-1)^{r(q-1)}[R,[P,Q]]=0$.
 
 The paper recalls this result from \cite{vaisman1994} and gives no proof.
+
+For left-invariant multivector fields on a Lie group, that is, on the exterior algebra of a finite-dimensional Lie algebra, existence, uniqueness and the three identities are proved in Lean (`FothLeitner2003.SchoutenLie.prop_3_2`). Uniqueness uses only the bracket on vectors, anti-symmetry and the Leibniz rule. The Jacobi identity follows: by the Leibniz rule both of its sides are determined by their values on vectors, and there it is the Jacobi identity of the Lie algebra.

@@ -41,18 +41,24 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from experimental_constants import M_E_MEV, M_P_MEV  # noqa: E402
 from hoefsmit_symbolic import Q, chi_lambda_symbolic  # noqa: E402
 
-mp.mp.dps = 80
-Q_NUM = Q_MP
-H_NUM = Q_NUM - 1/Q_NUM
-HBAR_Q_NUM = (Q_NUM - 1) / Q_NUM
-G_NUM = mp.catalan
-VOL_B3 = 8 * mp.catalan  # = Vol(Borromean rings complement), 8·G via Adams 1985
-M_E = mp.mpf(M_E_MEV)
-M_P = mp.mpf(M_P_MEV)
-LAM_P_TARGET = (M_P / M_E) * HBAR_Q_NUM**2 / VOL_B3
+_WORK_DPS = 80
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q_NUM = Q_MP
+    H_NUM = Q_NUM - 1/Q_NUM
+    HBAR_Q_NUM = (Q_NUM - 1) / Q_NUM
+    G_NUM = mp.catalan
+    VOL_B3 = 8 * mp.catalan  # = Vol(Borromean rings complement), 8·G via Adams 1985
+    M_E = mp.mpf(M_E_MEV)
+    M_P = mp.mpf(M_P_MEV)
+    LAM_P_TARGET = (M_P / M_E) * HBAR_Q_NUM**2 / VOL_B3
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("lambda-scale-rd-hoefsmit-symbolic", engine="sympy")
     w.set_description(
         "APPROACH A v2: symbolic χ^λ via canonical hoefsmit_symbolic + "

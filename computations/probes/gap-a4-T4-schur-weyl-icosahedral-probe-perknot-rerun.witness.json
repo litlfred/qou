@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T17:21:29.231729+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T01:44:57.863784+00:00",
+  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "assertions": [
     {
       "name": "original_lambda_A_form_reproduced",
       "computed": "2.53277965639939149205151450175804123232616047053514166218214",
-      "expected": 2.5328,
+      "expected": "2.5328",
       "passed": true,
       "tolerance": "0.0005",
       "source": "(1/4)·Σ_{λ⊢4} dim_q(V_λ) at q₀ — the original T4 target quantity (= linking_weight_family_a(q₀) ≈ 2.5328); reproduced here as a baseline cross-check, NOT a target."
@@ -23,18 +23,18 @@
     {
       "name": "rho_roundtrip_proton_near_2_46",
       "computed": "2.45995227170379036062482281467181463268422588277763702852891",
-      "expected": 2.46,
+      "expected": "2.460",
       "passed": true,
       "tolerance": "0.002",
       "source": "Round-trip density target m_p·ℏ_q²/(m_e·Vol(𝓑₃)) — the ≈2.46 the audit doc cites as the value that round-trips m_p (reported, not fitted)."
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 34,
   "computation": "gap-a4-T4-schur-weyl-icosahedral-probe-perknot-rerun",
   "scriptFile": "gap_a4_T4_schur_weyl_icosahedral_probe_perknot_rerun.py",
-  "scriptHash": "1548f5c17aef",
-  "scriptCommitSha": "ae77e13bf6838faeac8a3348dbd75218c8e0fa9c",
+  "scriptHash": "1be4b65f5b82",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

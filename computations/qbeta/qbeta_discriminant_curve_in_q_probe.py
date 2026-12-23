@@ -195,8 +195,9 @@ from pathlib import Path as _Path_cr  # noqa: E402
 _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
 from certified_roots import bracket_real_root  # noqa: E402  (certified roots, bean qou-0png)
 from flint import arb  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
 SIGMA_Q0 = mp.mpf(str(CONST.Q_ERR))
 QR = sp.Rational(str(CONST.Q_50_DIGIT_STR))

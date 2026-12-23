@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:44:44.515064+00:00",
-  "commitSha": "1ac8f40324822557babb3fe5e9b068dde06da249",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T04:38:36.088280+00:00",
+  "commitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
   "assertions": [
     {
       "name": "theta_measure_mechanism",
@@ -30,7 +30,7 @@
     },
     {
       "name": "confluence_rate_h2",
-      "computed": 0.0014084206519422438,
+      "computed": "0.00140842065194241249204539070651",
       "expected": "0",
       "passed": true,
       "tolerance": "0.1",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 36677,
+  "durationMs": 21251,
   "computation": "qborel-confluence-pos",
   "scriptFile": "qborel_confluence_pos_probe.py",
-  "scriptHash": "081dd330893e",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "854998bbdc54",
+  "scriptCommitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -90,8 +90,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -118,37 +118,37 @@
     },
     "confluence_ladder": {
       "3": {
-        "slope": 2.0000118133254294,
+        "slope": "2.00001181332542924674651329218",
         "c2_numeric_at_k6": "0.12500000000000260416",
         "c2_exact": "1/8",
         "rel_err": "2.0833e-14"
       },
       "4": {
-        "slope": 2.000089134396147,
+        "slope": "2.00008913439614703734396242038",
         "c2_numeric_at_k6": "0.45833333333340538187",
         "c2_exact": "11/24",
         "rel_err": "1.572e-13"
       },
       "5": {
-        "slope": 2.000243575027461,
+        "slope": "2.00024357502746094973911321306",
         "c2_numeric_at_k6": "1.0833333333337986106",
         "c2_exact": "13/12",
         "rel_err": "4.2949e-13"
       },
       "6": {
-        "slope": 2.0004988957572465,
+        "slope": "2.0004988957572463627959244674",
         "c2_numeric_at_k6": "2.0833333333351652759",
         "c2_exact": "25/12",
         "rel_err": "8.7933e-13"
       },
       "7": {
-        "slope": 2.000879073455237,
+        "slope": "2.00087907345523701581518446457",
         "c2_numeric_at_k6": "3.5416666666721505153",
         "c2_exact": "85/24",
         "rel_err": "1.5484e-12"
       },
       "8": {
-        "slope": 2.0014084206519422,
+        "slope": "2.00140842065194241249204539071",
         "c2_numeric_at_k6": "5.5416666666804005071",
         "c2_exact": "133/24",
         "rel_err": "2.4783e-12"

@@ -18,4 +18,4 @@ $$
 
 *and $[\zeta_1,\zeta_2,\zeta_3,\zeta_4]$ denotes the point-wise $4$-bracket in $\mathfrak{h}^*$.*
 
-The paper gives no separate proof; it states that the proof is analogous to that of Theorem 2.6 of \cite{luweinstein1990}.
+The paper gives no separate proof; it states that the proof is analogous to that of Theorem 2.6 of \cite{luweinstein1990}. This edition adds [one](#prf:fl-lie-derivative-formula).
