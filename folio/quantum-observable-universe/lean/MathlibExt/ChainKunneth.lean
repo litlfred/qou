@@ -1,15 +1,18 @@
+import Mathlib.Algebra.Module.Projective
 import MathlibExt.ChainTensor
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.RingTheory.SimpleModule.Basic
 
 /-!
-# The Künneth formula for chain complexes over a semisimple ring
+# The Künneth formula for split chain complexes
 
 * `ChainTensor.cls`: the class of a cycle, and `ChainTensor.desc`, maps out of homology given on
   cycles.
 * `ChainTensor.cross`: the cross product `H_p(C) ⊗ H_q(D) → H_{p+q}(C ⊗ D)`.
-* `ChainTensor.kunneth_bijective`: over a semisimple ring, the sum of the cross products over
-  `p + q = n` is bijective.
+* `ChainTensor.IsSplit`: a complex is split if there are maps `s` with `d s d = d`. Over a
+  semisimple ring every complex is split.
+* `ChainTensor.kunneth_bijective`: for split complexes over any commutative ring, the sum of the
+  cross products over `p + q = n` is bijective.
 -/
 
 open CategoryTheory TensorProduct
@@ -426,29 +429,50 @@ theorem kunneth_bijective_of_zero (n : ℕ) : Function.Bijective (kunneth A B n)
 
 end ZeroDiff
 
-/-! ## Splitting a complex over a semisimple ring
+/-! ## Split complexes
 
-Over a semisimple ring every complex is chain homotopy equivalent to its homology, with zero
-differential: a section `sec` of the differential onto the boundaries gives the retraction
-`ret x = x - sec (d x)` onto the cycles, a section `sect` of the class map gives the inclusion
-`incl`
-of homology, and `hmt = sec ∘ (ret - incl ∘ prj)` is a homotopy `1 - incl ∘ prj = d hmt + hmt d`. -/
+A complex is split if there are maps `s` with `d s d = d`. Then it is chain homotopy equivalent to
+its homology, with zero differential: the restriction `sec` of `s` to the boundaries gives the
+retraction `ret x = x - sec (d x)` onto the cycles, the map `z ↦ z - d (s z)` gives a section `sect`
+of the class map and the inclusion `incl` of homology, and `hmt = sec ∘ (ret - incl ∘ prj)` is a
+homotopy `1 - incl ∘ prj = d hmt + hmt d`. -/
+
+/-- A chain complex is split if there are maps `s` with `d s d = d`. -/
+class IsSplit (A : ChainComplex (ModuleCat.{u} k) ℕ) : Prop where
+  exists_section (n : ℕ) : ∃ s : A.X n →ₗ[k] A.X (n + 1), ∀ x, dl A n (s (dl A n x)) = dl A n x
+
+/-- Over a semisimple ring every complex is split. -/
+instance [IsSemisimpleRing k] (A : ChainComplex (ModuleCat.{u} k) ℕ) : IsSplit A where
+  exists_section n := by
+    obtain ⟨s, hs⟩ := IsSemisimpleModule.lifting_property (dl A n).rangeRestrict
+      (dl A n).surjective_rangeRestrict LinearMap.id
+    obtain ⟨p, hp⟩ := IsSemisimpleModule.extension_property (LinearMap.range (dl A n)).subtype
+      (Submodule.injective_subtype _) LinearMap.id
+    refine ⟨s ∘ₗ p, fun x => ?_⟩
+    have h : p (dl A n x) = (dl A n).rangeRestrict x :=
+      LinearMap.congr_fun hp ((dl A n).rangeRestrict x)
+    refine (congrArg (fun y => dl A n (s y)) h).trans ?_
+    exact congrArg Subtype.val (LinearMap.congr_fun hs ((dl A n).rangeRestrict x))
 
 section Split
 
-variable [IsSemisimpleRing k] (A : ChainComplex (ModuleCat.{u} k) ℕ)
+variable (A : ChainComplex (ModuleCat.{u} k) ℕ) [IsSplit A]
 
 /-- The boundaries of degree `n`. -/
 noncomputable abbrev Bd (n : ℕ) : Submodule k (A.X n) := LinearMap.range (dl A n)
 
-/-- A section of the differential onto the boundaries. -/
-noncomputable def sec (n : ℕ) : Bd A n →ₗ[k] A.X (n + 1) :=
-  (IsSemisimpleModule.lifting_property (dl A n).rangeRestrict (dl A n).surjective_rangeRestrict
-    LinearMap.id).choose
+/-- Maps `s` with `d s d = d`. -/
+noncomputable def spl (n : ℕ) : A.X n →ₗ[k] A.X (n + 1) := (IsSplit.exists_section n).choose
 
-theorem dl_sec (n : ℕ) (b : Bd A n) : dl A n (sec A n b) = b :=
-  congrArg Subtype.val (LinearMap.congr_fun (IsSemisimpleModule.lifting_property
-    (dl A n).rangeRestrict (dl A n).surjective_rangeRestrict LinearMap.id).choose_spec b)
+theorem dl_spl_dl (n : ℕ) (x : A.X (n + 1)) : dl A n (spl A n (dl A n x)) = dl A n x :=
+  (IsSplit.exists_section n).choose_spec x
+
+/-- A section of the differential onto the boundaries. -/
+noncomputable def sec (n : ℕ) : Bd A n →ₗ[k] A.X (n + 1) := spl A n ∘ₗ (Bd A n).subtype
+
+theorem dl_sec (n : ℕ) (b : Bd A n) : dl A n (sec A n b) = b := by
+  obtain ⟨_, x, rfl⟩ := b
+  exact dl_spl_dl A n x
 
 /-- The retraction onto the cycles, `x ↦ x - sec (d x)`. -/
 noncomputable def ret : ∀ n, A.X n →ₗ[k] A.X n
@@ -474,13 +498,15 @@ theorem ret_of_mem : ∀ {n} (z : A.X n), z ∈ Z A n → ret A n z = z
 noncomputable def retZ (n : ℕ) : A.X n →ₗ[k] Z A n :=
   LinearMap.codRestrict _ (ret A n) fun x => ret_mem A x
 
-/-- A section of the class map. -/
+/-- A section of the class map, `z ↦ z - d (s z)`. -/
 noncomputable def sect (n : ℕ) : A.homology n →ₗ[k] Z A n :=
-  (IsSemisimpleModule.lifting_property (cls A n) (cls_surjective A n) LinearMap.id).choose
+  desc (LinearMap.id - LinearMap.codRestrict (Z A n) (dl A n ∘ₗ spl A n) (fun _ => d_mem_Z _) ∘ₗ
+    (Z A n).subtype) fun w => Subtype.ext (sub_eq_zero.2 (dl_spl_dl A n w).symm)
 
-theorem cls_sect (n : ℕ) (y : A.homology n) : cls A n (sect A n y) = y :=
-  LinearMap.congr_fun (IsSemisimpleModule.lifting_property (cls A n) (cls_surjective A n)
-    LinearMap.id).choose_spec y
+theorem cls_sect (n : ℕ) (y : A.homology n) : cls A n (sect A n y) = y := by
+  obtain ⟨z, rfl⟩ := cls_surjective A n y
+  refine (congrArg (cls A n) (desc_cls _ _ z)).trans ((map_sub _ _ _).trans ?_)
+  exact (congrArg _ (cls_d _)).trans (sub_zero _)
 
 /-- The inclusion of homology into the chains. -/
 noncomputable def incl (n : ℕ) : A.homology n →ₗ[k] A.X n := (Z A n).subtype ∘ₗ sect A n
@@ -494,6 +520,11 @@ theorem prj_incl (n : ℕ) (y : A.homology n) : prj A n (incl A n y) = y := by
   change cls A n (retZ A n (sect A n y)) = y
   rw [retZ_of_mem, cls_sect]
 
+/-- The homology of a split complex of projective modules is projective. -/
+theorem projective_homology (n : ℕ) [Module.Projective k (A.X n)] :
+    Module.Projective k (A.homology n) :=
+  Module.Projective.of_split (incl A n) (prj A n) (LinearMap.ext (prj_incl A n))
+
 theorem dl_incl (m : ℕ) (y : A.homology (m + 1)) : dl A m (incl A (m + 1) y) = 0 :=
   (mem_Z_succ _).1 (sect A (m + 1) y).2
 
@@ -506,7 +537,7 @@ theorem prj_dl (m : ℕ) (x : A.X (m + 1)) : prj A m (dl A m x) = 0 := by
 noncomputable def hcx : ChainComplex (ModuleCat.{u} k) ℕ :=
   ChainComplex.of (fun n => A.homology n) (fun _ => 0) fun _ => CategoryTheory.Limits.zero_comp
 
-omit [IsSemisimpleRing k] in
+omit [IsSplit A] in
 theorem hcx_d (n : ℕ) : (hcx A).d (n + 1) n = 0 := by
   rw [hcx, ChainComplex.of_d]
 
@@ -582,11 +613,11 @@ theorem homologyMap_inclHom_bijective (n : ℕ) :
 
 end Split
 
-/-! ## The Künneth theorem over a semisimple ring -/
+/-! ## The Künneth theorem -/
 
-section KunnethSemisimple
+section KunnethSplit
 
-variable [IsSemisimpleRing k] (C D : ChainComplex (ModuleCat.{u} k) ℕ)
+variable (C D : ChainComplex (ModuleCat.{u} k) ℕ) [IsSplit C] [IsSplit D]
 
 theorem homologyMap_map_inclHom_bijective (n : ℕ) :
     Function.Bijective (HomologicalComplex.homologyMap (map (inclHom C) (inclHom D)) n) := by
@@ -614,7 +645,7 @@ theorem kunnethSrcMap_inclHom_bijective (n : ℕ) :
   rw [this]
   exact e.bijective
 
-/-- **The Künneth theorem** over a semisimple ring:
+/-- **The Künneth theorem** for split complexes over a commutative ring:
 `⊕_{p + q = n} H_p(C) ⊗ H_q(D) ≅ H_n(C ⊗ D)` by the cross product. -/
 theorem kunneth_bijective (n : ℕ) : Function.Bijective (kunneth C D n) := by
   have eq : ⇑(kunneth C D n) ∘ ⇑(kunnethSrcMap (inclHom C) (inclHom D) n) =
@@ -626,6 +657,6 @@ theorem kunneth_bijective (n : ℕ) : Function.Bijective (kunneth C D n) := by
   exact (homologyMap_map_inclHom_bijective C D n).comp
     (kunneth_bijective_of_zero (hcx_d C) (hcx_d D) n)
 
-end KunnethSemisimple
+end KunnethSplit
 
 end ChainTensor
