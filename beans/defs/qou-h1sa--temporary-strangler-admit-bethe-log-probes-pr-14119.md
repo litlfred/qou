@@ -2,12 +2,12 @@
 # qou-h1sa
 $schema: bean/1.0.0
 title: 'Temporary strangler admit: 4 Bethe-log probes (PR 14119), make exact once qou-sdx0 lands'
-status: in-progress
+status: completed
 type: task
 priority: normal
 parent: qou-sdx0
 created_at: 2026-12-19T13:45:00Z
-updated_at: 2026-12-23T01:48:00Z
+updated_at: 2026-12-23T01:51:30Z
 ---
 
 PR litlfred/qou#14119 admits four probes under the nonexact-compute ratchet:
@@ -31,3 +31,4 @@ Card tap 13:36:44Z (cmsg_011bkBLBMGfXd4kzKFRJBWKuRSXPoehZZjvNUtGCnBMVoS): "Resta
 - Build on top of the exact-compute infrastructure from milestone qou-sdx0 once it lands.
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) to make the 4 Bethe-log probes in `computations/probes/hydrogen_spectral_algebra/` exact using closed-form series terms and certified remainder bounds.
+- **2026-12-23 (antigravity swarm):** Verified 100% completed on `origin/main` (`dfed577d1c45`): `bethe_log_series_probe.py` is exact (exact rationals + Arb + proved Hurwitz zeta/digamma tail bound via #14119/#17261; `{}` in `nonexact-compute-audit.py`), and the other 3 Bethe-log probes were already retired to `fsh-guts`. Marking `completed`.
