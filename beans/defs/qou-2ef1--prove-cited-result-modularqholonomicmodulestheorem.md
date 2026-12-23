@@ -3,11 +3,12 @@
 title: Prove cited result modularqholonomicmodules#theorem:1.7 (garoufalidis-wheeler-modular) in Lean
 status: todo
 type: task
+priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:17Z
-updated_at: 2026-12-23T17:29:17Z
+updated_at: 2026-12-23T17:36:18Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +24,7 @@ Statement as extracted (may be garbled by PDF extraction): (a) The monodromy mat
 - [ ] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+
+## lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23: read, not started
+Part (a) is proved (GWTheorem17a_holds: the monodromy and modular laws for M, V⁻¹U = M). What remains is part (b): the cocycle of V (the Wronskian of g^(0,0), g^(0,1), built from θ, θ'/θ and E₁) is modular on the index-3 subgroup, and the averaged cocycles agree. That needs the modular transformation of θ'/θ and E₁ under STS and TST, a complex-analytic proof over ℂ, not a ring statement. Tagging GWTheorem17a_holds would overclaim, so it is not tagged.

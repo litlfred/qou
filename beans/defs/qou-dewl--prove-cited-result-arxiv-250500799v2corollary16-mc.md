@@ -3,11 +3,12 @@
 title: Prove cited result arxiv-2505.00799v2#corollary:1.6 (mcspirit-rolen2025) in Lean
 status: todo
 type: task
+priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:20Z
-updated_at: 2026-12-23T17:29:20Z
+updated_at: 2026-12-23T17:36:19Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +24,7 @@ Statement as extracted (may be garbled by PDF extraction): The asymptotic series
 - [ ] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+
+## lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23: read, blocked on a definition
+McSpiritRolenCor16 is stated relative to an abstract ResurgenceTheory R, because the paper never defines "modular resurgent" (it is Fantini–Rella's notion). With only the pinned properties (Gevrey-1, linear median resummation), the corollary cannot be proved for every R. It needs a concrete definition (Fantini–Rella), which is an owner decision on which definition to adopt. Also: clause (b) is vacuous on SL₂(ℤ) (no Maass cusp form with λ = 1/4), and clause (c) rests on an unconfirmed reading of the singular part (erratum list in the file).
