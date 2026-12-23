@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import MathlibExt.AdicDeformation
 import MathlibExt.FlatOfRegularComplete
+import Mathlib.Algebra.Category.CommAlgCat.Basic
 
 /-!
 # One-parameter formal deformations
@@ -250,6 +251,20 @@ theorem isAdicDeformation_series [IsNoetherianRing k] [Module.Flat k O] :
     PowerSeries.map_X _
   rw [e]
   exact isFormalDeformation_powerSeries O
+
+/-- A presheaf of commutative algebras over `k` is flat if its sections are flat over `k`. -/
+def IsFlatPresheaf {C : Type*} [CategoryTheory.Category C]
+    (𝒪 : CategoryTheory.Functor C (CommAlgCat.{w} k)) : Prop :=
+  ∀ T, Module.Flat k (𝒪.obj T)
+
+variable {k} in
+/-- The undeformed product, on the sections of a flat presheaf. -/
+theorem IsFlatPresheaf.isAdicDeformation_series [IsNoetherianRing k] {C : Type*}
+    [CategoryTheory.Category C] {𝒪 : CategoryTheory.Functor C (CommAlgCat.{w} k)}
+    (h : IsFlatPresheaf k 𝒪) (T : C) :
+    IsAdicDeformation (Ideal.span {(PowerSeries.X : PowerSeries k)}) (Series.eval k (𝒪.obj T)) :=
+  haveI := h T
+  AdicDeformation.isAdicDeformation_series k (𝒪.obj T)
 
 end Series
 

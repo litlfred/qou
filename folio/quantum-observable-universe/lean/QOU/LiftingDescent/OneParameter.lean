@@ -83,13 +83,14 @@ theorem series_hasGluing {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k} (h : HasG
 
 /-- **The undeformed sheaf deformation** `𝒪[[X]]`. -/
 noncomputable def SheafDeformation.series [IsNoetherianRing k]
-    (𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k) [∀ T, Module.Flat k (𝒪.obj T)] (h : HasGluing ⊤ (asAlg 𝒪)) :
+    (𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k) (h𝒪 : IsFlatPresheaf k 𝒪)
+    (h : HasGluing ⊤ (asAlg 𝒪)) :
     SheafDeformation (Ideal.span {(PowerSeries.X : PowerSeries k)}) (atZero 𝒪) where
   A := LiftingDescent.series 𝒪
   π T := Series.eval k (𝒪.obj T)
   π_map _ x := Series.eval_map k _ _ x
   gluing := series_hasGluing h
   locally_formal := ⟨PUnit, fun _ => ⊤, iSup_const, fun _ T _ =>
-    isAdicDeformation_series k (𝒪.obj (op T))⟩
+    h𝒪.isAdicDeformation_series (op T)⟩
 
 end QOU.LiftingDescent

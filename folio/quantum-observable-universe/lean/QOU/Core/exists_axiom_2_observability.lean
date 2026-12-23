@@ -33,18 +33,17 @@ theorem exists_axiom_2_observability {K : Type*} [CommRing K] :
       ∀ c : K, 2 * c = 0 → c = 0 := by
   constructor
   · intro h c hc
-    have ht : Matrix.trace (c • (1 : Matrix (Fin 2) (Fin 2) K)) = 0 := by
-      rw [Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul, mul_comm]
-      exact_mod_cast hc
-    let x : sl (Fin 2) K := ⟨c • 1, ht⟩
+    let x : sl (Fin 2) K := ⟨algebraMap K _ c, LinearMap.mem_ker.2 (by
+      simpa [Algebra.algebraMap_eq_smul_one, mul_comm] using hc)⟩
     have hx : x ∈ LieModule.maxTrivSubmodule K (sl (Fin 2) K) (sl (Fin 2) K) := by
       rw [LieModule.mem_maxTrivSubmodule]
       intro y
       apply Subtype.ext
       rw [LieSubalgebra.coe_bracket, Ring.lie_def]
-      simp [x]
+      exact sub_eq_zero.2 (Algebra.commutes c _).symm
     rw [h, LieSubmodule.mem_bot] at hx
-    simpa [x] using congrFun (congrFun (congrArg Subtype.val hx) 0) 0
+    simpa [x, Algebra.algebraMap_eq_smul_one] using
+      congrFun (congrFun (congrArg Subtype.val hx) 0) 0
   intro h2
   ext x
   simp only [LieSubmodule.mem_bot, LieModule.mem_maxTrivSubmodule]
