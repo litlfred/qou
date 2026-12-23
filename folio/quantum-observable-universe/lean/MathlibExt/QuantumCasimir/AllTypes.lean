@@ -140,10 +140,12 @@ lemma exists_of_generic {L : Type u} [Field L] [CharZero L] (q : Lˣ) {lam : I �
     · exact (Algebra.TensorProduct.basis L b).ne_zero i (Subsingleton.elim _ _)
   have aux : ∀ q₁ : Lˣ, q₁ = q → ∀ τ' : QWt q₁ a d (Module.End L (L ⊗[R] N)),
       τ'.IsHighest lam ((1 : L) ⊗ₜ[R] x) →
-      (∀ μ, Module.finrank L (LinearMap.range (τ'.P μ)) = Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ))) →
+      (∀ μ, Module.finrank L (LinearMap.range (τ'.P μ))
+        = Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ))) →
       ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module L W) (σ : QWt q a d (Module.End L W))
         (w : W), w ≠ 0 ∧ σ.IsHighest lam w ∧ FiniteDimensional L W ∧
-        ∀ μ, Module.finrank L (LinearMap.range (σ.P μ)) = Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ)) := by
+        ∀ μ, Module.finrank L (LinearMap.range (σ.P μ))
+          = Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ)) := by
     rintro _ rfl τ' h3 h4
     exact ⟨_, _, _, τ', _, hx0, h3, inferInstance, h4⟩
   exact aux _ (evq_T q) _ h1 h2
