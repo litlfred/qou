@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/arnold-sphere-asymptotic-linking",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/arnold-sphere-asymptotic-linking"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "88b5efcdd49d",
+          "ts": "0fc1ec563f4a",
+          "lean": "757199f0340a",
+          "lean_statement": "06976103dfb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T03:52:28.825Z",
+        "reviewed_sha": "665fc94638f55fc12dcd72261310999f5f3a28e5",
+        "notes": "Read against arnold_sphere (ArnoldTheorem.lean) and exists_int_chartOrbit (ArnoldInteger.lean). Volume form rho*det(x,.,.,.) with rho>0 C^1, potential a C^2, existence of the flow, null orbit of the pole, chord-closed orbits in the stereographic chart, L^1 convergence as S,T go to infinity independently, integral of the limit = helicity for every C^2 potential. Lean fixes the pole (0,0,0,1) and data extended to R^4; the text reduces to this by a rotation and by extension. Proof steps match the lemmas named in the last paragraph."
+      }
+    ]
+  }
+}
