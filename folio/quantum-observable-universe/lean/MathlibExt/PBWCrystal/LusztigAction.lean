@@ -282,7 +282,7 @@ variable {r} {S : Subring K} (hS : AtZero S q) (hC : Laced C) (G : Good C q r)
 /-- **Lemma 2.16, last sentence, 2-term move**, in types `A` to `F`: in any word, the data of two adjacent commuting letters
 are exchanged with the letters, and the other data do not change.
 Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
-that the classes of the PBW monomials are the elements of `B(∞)`, in types `B`, `C`, `F` above rank two; for `A`, `D`, `E` see `Saito`) -/
+that the classes of the PBW monomials are the elements of `B(∞)`; for this see `Saito`) -/
 theorem move_two {i j : I} (hij : i ≠ j) (h : C.A i j = 0) (a b : List (I × ℕ)) (c₁ c₂ : ℕ) :
     Cong q ((braidData hC G).lat S ((a ++ [(i, c₁), (j, c₂)] ++ b).map Prod.fst))
       ((braidData hC G).mon (a ++ [(j, c₂), (i, c₁)] ++ b)) ((braidData hC G).mon (a ++ [(i, c₁), (j, c₂)] ++ b)) := by
@@ -295,7 +295,7 @@ include hS
 are the data at three letters `i, j, i` of a word, those at `j, i, j` are `(c₂', c₁₂', c₁')`, and the other data do not
 change.
 Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
-that the classes of the PBW monomials are the elements of `B(∞)`, in types `B`, `C`, `F` above rank two; for `A`, `D`, `E` see `Saito`) -/
+that the classes of the PBW monomials are the elements of `B(∞)`; for this see `Saito`) -/
 theorem move_three [Nontrivial K] {i j : I} (h : C.A i j = -1) (h' : C.A j i = -1) (a b : List (I × ℕ))
     {c₁ c₁₂ c₂ c₁' c₁₂' c₂' : ℕ} (h₁ : (c₁' : ℤ) = max (c₁₂ : ℤ) (c₁ + c₁₂ - c₂)) (h₁₂ : (c₁₂' : ℤ) = min (c₁ : ℤ) c₂)
     (h₂ : (c₂' : ℤ) = max (c₁₂ : ℤ) (c₂ + c₁₂ - c₁)) :
@@ -314,7 +314,7 @@ theorem move_three [Nontrivial K] {i j : I} (h : C.A i j = -1) (h' : C.A j i = -
 end of a double bond and `j` the short one. If `(c₁, c₁₂, c₁₂₂, c₂)` are the data at four letters `i, j, i, j` of a word, those at
 `j, i, j, i` are `(c₂', c₁₂₂', c₁₂', c₁')`, and the other data do not change.
 Cited result: arxiv-1606.01978v2#lemma:2.17 (part; missing:
-that the classes of the PBW monomials are the elements of `B(∞)`, in types `B`, `C`, `F` above rank two; for `A`, `D`, `E` see `Saito`) -/
+that the classes of the PBW monomials are the elements of `B(∞)`; for this see `Saito`) -/
 theorem move_four [Nontrivial K] {i j : I} (h : C.A i j = -1) (h' : C.A j i = -2) (a b : List (I × ℕ))
     {c₁ c₁₂ c₁₂₂ c₂ c₁' c₁₂' c₁₂₂' c₂' : ℕ} {p₁ p₂ : ℤ}
     (hp₁ : p₁ = min (min ((c₁ : ℤ) + c₁₂) (c₁ + c₂)) (c₁₂₂ + c₂))
