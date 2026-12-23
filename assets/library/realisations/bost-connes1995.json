@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 374
+      "line": 377
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",
@@ -50,14 +50,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 318
+      "line": 321
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",
      "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesProp8",
      "description": {
       "layer": "L2",
-      "text": "**Prop. 8 (a).** For an ordered commutative ring `K` (for instance an ordered\nfield), a unit `v` with `0 < v < 1` (`v = p^{−β}`), and an algebra `A` with `K`-linear involution, of which the monomials `S^i S*^j`\nof an isometry `S` form a basis (the algebraic Toeplitz algebra), there is exactly one positive\nKMS functional. It gives `S^j S*^j − S^{j+1} S*^{j+1}` the weight `(1 − v) v^j`\n(`toeplitzKMS_weight`). The involution must be `K`-linear: if it conjugated `K = ℚ(√2)`, then\n`a = 1 + √2` would give `φ(star a * a) = −1`. Proved in `bostConnesProp8`."
+      "text": "**Prop. 8 (a).** For an ordered commutative ring `K` (for instance an ordered\nfield), a unit `v` with `0 < v < 1` (`v = p^{−β}`), and an algebra `A` with `K`-linear involution, of which the monomials `S^i S*^j`\nof an isometry `S` form a basis (the algebraic Toeplitz algebra), there is exactly one positive\nKMS functional. It gives `S^j S*^j − S^{j+1} S*^{j+1}` the weight `(1 − v) v^j`\n(`toeplitzKMS_weight`). The involution must be `K`-linear: if it conjugated `K = ℚ(√2)`, then\n`a = 1 + √2` would give `φ(star a * a) = −1`. Proved in `bostConnesProp8`. The statement for the\nToeplitz C*-algebra, with the factor of type `I_∞` and its eigenvalues, is `bostConnesProp8_toeplitz`."
      },
      "usedBy": []
     },
@@ -69,7 +69,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 333
+      "line": 336
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",
@@ -92,24 +92,24 @@
    "claim": "bost-connes1995#theorem:5",
    "kind": "theorem",
    "number": "5",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
-     "name": "BostConnes.BostConnesThm5",
-     "keyword": "def",
-     "status": "stated",
+     "name": "BostConnes.bostConnesThm5",
+     "keyword": "theorem",
+     "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 390
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BostConnes/Theorem5.lean",
+      "line": 73
      },
      "package": "qou",
-     "module": "MathlibExt.BostConnesCited",
-     "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesThm5",
+     "module": "QOU.Transcendental.MathlibExt.BostConnes.Theorem5",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BostConnes.Theorem5/BostConnes.bostConnesThm5",
      "description": {
       "layer": "L2",
-      "text": "**Thm. 5 (named hypothesis).** `KMSext β` stands for the extreme KMS_β states of the\nBost–Connes system and `act g` for the action of `g ∈ Gal(ℚ^cycl/ℚ)` on them; `K` is `ℚ^cycl`.\nFor `0 < β ≤ 1` there is exactly one KMS_β state; for `β > 1` the extreme states correspond to the\nembeddings `K → ℚ̄`, compatibly with the Galois action. Stated at rational `β`. The algebraic\nGalois equivariance of relation (f) is proved in `BostConnesHecke.lean` (`mapDomain_rho`)."
+      "text": "**Bost–Connes, Theorem 5**, for the Hecke algebra: for `0 < β ≤ 1` there is exactly one KMS_β state;\nfor `β > 1` the extreme KMS_β states correspond to the embeddings of the cyclotomic field in `ℂ`, with\npartition function `ζ(β)`, and the Galois group acts on both sides compatibly."
      },
      "usedBy": []
     }
@@ -158,13 +158,13 @@
    {
     "claim": "bost-connes1995#theorem:5",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "5 / 25",
     "lean": [
      {
-      "name": "BostConnes.BostConnesThm5",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesThm5"
+      "name": "BostConnes.bostConnesThm5",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BostConnes.Theorem5/BostConnes.bostConnesThm5"
      }
     ]
    },
@@ -176,8 +176,8 @@
    }
   ],
   "tally": {
-   "proved": 1,
-   "stated": 2,
+   "proved": 2,
+   "stated": 1,
    "none": 1
   },
   "notListed": {},

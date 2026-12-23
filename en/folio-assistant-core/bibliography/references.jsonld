@@ -54280,6 +54280,19 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/5s032x"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/szigeti2007jordan",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "The Jordan normal base in lattices and nilpotent endomorphisms of finitely generated semisimple modules",
+      "dcterms:creator": [
+        "Szigeti, Jenő"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0702443"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1910.09966v1",
       "@type": [
         "fabio:Work",

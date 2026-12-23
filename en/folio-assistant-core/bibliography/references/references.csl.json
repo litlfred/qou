@@ -66022,6 +66022,25 @@
     "note": "PDF library/5s032x/ — No year printed on the held copy."
   },
   {
+    "id": "szigeti2007jordan",
+    "type": "article",
+    "title": "The Jordan normal base in lattices and nilpotent endomorphisms of finitely generated semisimple modules",
+    "author": [
+      {
+        "family": "Szigeti",
+        "given": "Jenő"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/math/0702443"
+  },
+  {
     "id": "taft1971",
     "type": "article-journal",
     "title": "The order of the antipode of finite-dimensional Hopf algebra",

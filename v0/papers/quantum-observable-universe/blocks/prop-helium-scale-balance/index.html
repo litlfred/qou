@@ -41,7 +41,7 @@
     "virial",
     "ring-level"
   ],
-  "leanRef": "qou:QOU.Observations.HeliumScaleBalance.helium_scale_balance_statement",
+  "leanRef": "qou:QOU.Observations.HeliumHartree.helium_hartree",
   "text": "helium-scale-balance.md",
   "provenance": "authored"
 }
@@ -78,17 +78,22 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:helium-scale-balance">en/quantum-observable-universe/#prop:helium-scale-balance</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition II.13.29</span> <strong>Helium ground state from the two-electron scale balance.</strong> <em>Let <code class="language-math math-inline">\tau, \kappa > 0</code> be the coefficients of the <a href="../../../../../en/quantum-observable-universe/#prop:rydberg-scale-balance">hydrogen scale balance</a>, so that hydrogen's ground level is <code class="language-math math-inline">-\kappa^2/(4\tau)</code>, and write <code class="language-math math-inline">E_h = \kappa^2/(2\tau)</code>. Place two electrons in one <code class="language-math math-inline">1s</code> orbital of scale <code class="language-math math-inline">s</code> about a nucleus of charge <code class="language-math math-inline">Z</code>.</em></p>
-<p><em>Inputs.</em> (a) The kinetic term is the quantum pressure of each electron, and attraction and repulsion are the Green function of the same Laplacian in three dimensions; the repulsion between like charges, with sign <code class="language-math math-inline">+</code>, extends the named hypothesis behind the hydrogen balance. (b) Pressure has degree <code class="language-math math-inline">-2</code> and each Green-function term degree <code class="language-math math-inline">-1</code> in <code class="language-math math-inline">s</code>, so the energy is</p>
-<pre><code class="language-math math-display">  E(s) = \frac{2\tau}{s^2} - \frac{(2Z - J)\,\kappa}{s},</code></pre>
-<p><em>where <code class="language-math math-inline">J</code> is the Green-function pairing of the two unit-scale densities <code class="language-math math-inline">\rho(r) = 4r^2 e^{-2r}</code>.</em> (c) By Newton's shell theorem this pairing is the combination <code class="language-math math-inline">J = 2\int \rho(R)\,Q(R)/R\,dR</code> of the radial moments <code class="language-math math-inline">\int_0^\infty r^k e^{-ar}dr</code>, with <code class="language-math math-inline">Q(R) = \int_0^R \rho</code>.</p>
+<p><em>The energy.</em> The orbital of scale <code class="language-math math-inline">s > 0</code> is <code class="language-math math-inline">\varphi_s(x) = (\pi s^3)^{-1/2}\, e^{-\lvert x\rvert/s}</code> on <code class="language-math math-inline">\mathbb{R}^3</code>, with <code class="language-math math-inline">\int \varphi_s^2 = 1</code>. The two-electron energy is</p>
+<pre><code class="language-math math-display">  E(s) = 2\tau \int \lvert\nabla\varphi_s\rvert^2
+    \;-\; 2Z\kappa \int \frac{\varphi_s(x)^2}{\lvert x\rvert}\,dx
+    \;+\; \kappa \iint \frac{\varphi_s(x)^2\,\varphi_s(y)^2}{\lvert x - y\rvert}\,dx\,dy .</code></pre>
+<p><em>The first term is the quantum pressure of each electron. The other two are attraction and repulsion through the Green function of the same Laplacian in three dimensions. The input is this form of the energy: the repulsion between like charges, with sign <code class="language-math math-inline">+</code>, extends the named hypothesis behind the hydrogen balance.</em></p>
 <p><em>Then:</em></p>
 <ol>
-<li><em><code class="language-math math-inline">J = 5/8</code>;</em></li>
-<li><em>for every <code class="language-math math-inline">s > 0</code>, <code class="language-math math-inline">E(s) \ge E_{\min}</code>, with equality at <code class="language-math math-inline">s = 4\tau/((2Z - J)\kappa)</code>, where</em></li>
+<li><em>the double integral converges and equals <code class="language-math math-inline">J/s</code> with <code class="language-math math-inline">J = 5/8</code>, so that</em></li>
+</ol>
+<pre><code class="language-math math-display">  E(s) = \frac{2\tau}{s^2} - \frac{(2Z - J)\,\kappa}{s};</code></pre>
+<ol start="2">
+<li><em>for every <code class="language-math math-inline">s > 0</code>, <code class="language-math math-inline">E(s) \ge E_{\min}</code>, with equality at <code class="language-math math-inline">s = 4\tau/((2Z - J)\kappa)</code> if <code class="language-math math-inline">Z > 5/16</code>, where</em></li>
 </ol>
 <pre><code class="language-math math-display">  E_{\min} = -\Bigl(Z - \frac{5}{16}\Bigr)^2 E_h ,</code></pre>
 <p><em>which is <code class="language-math math-inline">-729/256\,E_h</code> for helium (<code class="language-math math-inline">Z = 2</code>), at the screened charge <code class="language-math math-inline">Z - 5/16</code>.</em></p>
-<p>The value is a variational upper bound for that Hamiltonian; the <a href="../../../../../en/quantum-observable-universe/#rem:helium-hylleraas-convergence">Hylleraas convergence remark</a> improves it.</p>
+<p>The value is an energy that a normalised function attains, so the infimum of the energy over all normalised functions is not larger; the <a href="../../../../../en/quantum-observable-universe/#rem:helium-hylleraas-convergence">Hylleraas convergence remark</a> improves it.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -103,7 +108,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-helium-scale-balance</dd>
 <dt>cites</dt><dd>references/hylleraas1929</dd>
 <dt>tags</dt><dd><ul><li>helium</li><li>two-electron</li><li>scale-balance</li><li>green-function</li><li>virial</li><li>ring-level</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Observations.HeliumScaleBalance.helium_scale_balance_statement</dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.HeliumHartree.helium_hartree</dd>
 <dt>text</dt><dd>helium-scale-balance.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

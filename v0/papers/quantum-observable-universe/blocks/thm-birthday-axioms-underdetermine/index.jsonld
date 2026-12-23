@@ -14,7 +14,8 @@
   "kind": "theorem",
   "title": "The birthday axioms do not characterise Conway's birthday: a two-valued function satisfies all six",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-ideal-tetrahedron-relabelling-invariance"
+    "papers/quantum-observable-universe/blocks/prop-ideal-tetrahedron-relabelling-invariance",
+    "papers/quantum-observable-universe/blocks/thm-conway-gonshor-sign-expansion"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-birthday-axioms-underdetermine"

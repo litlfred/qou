@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/b0517bfcdaeb5670f72084457cea5148fa59cd60",
-  "sourceCommitSha": "b0517bfcdaeb5670f72084457cea5148fa59cd60",
-  "sourceTree": "9f155c2b69f6e74df8e5f8e0578495840c7b3f17",
-  "sourceCommitAt": "2026-12-23T13:05:20Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/71f89a5e09f69712dd6592e226103515d46399d8",
+  "sourceCommitSha": "71f89a5e09f69712dd6592e226103515d46399d8",
+  "sourceTree": "6240dc932d09ebfe57a2175bfaa6fa48d7678e78",
+  "sourceCommitAt": "2026-12-23T14:04:54Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 25,
-    "QaAttestation": 4556,
+    "QaAttestation": 4564,
     "Subgraph": 28,
     "Asset": 14,
     "Tool": 463
@@ -11792,6 +11792,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/fothleitner2003-quaternionic-flags/errata/erratum-e3-1-lean",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/fothleitner2003-quaternionic-flags/errata/erratum-e3-1-lean",
+      "description": "The block-qa judgements recorded for block folio/fothleitner2003-quaternionic-flags/errata/erratum-e3-1-lean (folio/fothleitner2003-quaternionic-flags/errata/erratum-e3-1-lean), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/errata/erratum-e3-1-lean.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/fothleitner2003-quaternionic-flags/errata/erratum-e4-2-lean",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/fothleitner2003-quaternionic-flags/errata/erratum-e4-2-lean",
+      "description": "The block-qa judgements recorded for block folio/fothleitner2003-quaternionic-flags/errata/erratum-e4-2-lean (folio/fothleitner2003-quaternionic-flags/errata/erratum-e4-2-lean), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/errata/erratum-e4-2-lean.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative",
@@ -14030,6 +14048,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-surreals/classical-limit-stpart (folio/quantum-observable-universe/appendix-surreals/classical-limit-stpart), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/classical-limit-stpart.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-surreals/conway-gonshor-sign-expansion",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-surreals/conway-gonshor-sign-expansion",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-surreals/conway-gonshor-sign-expansion (folio/quantum-observable-universe/appendix-surreals/conway-gonshor-sign-expansion), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/conway-gonshor-sign-expansion.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -19115,6 +19142,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/q-deformation-weight-lattice (folio/quantum-observable-universe/eightfold-way/q-deformation-weight-lattice), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/q-deformation-weight-lattice.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities (folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -28361,6 +28397,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem (folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/dt-spectrum-bar-eigenspace",
@@ -30953,6 +30998,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/nilpotent-jordan-form-over-a-ring",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-habiro-plancherel/nilpotent-jordan-form-over-a-ring",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-habiro-plancherel/nilpotent-jordan-form-over-a-ring (folio/quantum-observable-universe/mass-habiro-plancherel/nilpotent-jordan-form-over-a-ring), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/nilpotent-jordan-form-over-a-ring.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp-interpretation",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp-interpretation",
@@ -31553,6 +31607,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-habiro-plancherel/sl2-prolongation-recurrence (folio/quantum-observable-universe/mass-habiro-plancherel/sl2-prolongation-recurrence), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/sl2-prolongation-recurrence.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/specht-module-recognition",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-habiro-plancherel/specht-module-recognition",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-habiro-plancherel/specht-module-recognition (folio/quantum-observable-universe/mass-habiro-plancherel/specht-module-recognition), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/specht-module-recognition.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -35954,6 +36017,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy (folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/molecular-construction/helium-scale-balance",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/molecular-construction/helium-scale-balance",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/molecular-construction/helium-scale-balance (folio/quantum-observable-universe/molecular-construction/helium-scale-balance), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/molecular-construction/helium-scale-balance.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -48002,7 +48074,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 40907,
+      "fileCount": 41557,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -48034,7 +48106,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2717,
+      "fileCount": 2718,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -48181,7 +48253,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 1952,
+      "fileCount": 1959,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
@@ -48216,7 +48288,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4556,
+      "fileCount": 4564,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -48390,7 +48462,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 17573,
+      "fileCount": 18197,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -48438,7 +48510,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the fothleitner2003 Lake package (library FothLeitner2003): the formalisation of Foth and Leitner, Geometry of four-vector fields on quaternionic flag manifolds, CMP 238 (2003), arXiv math/0104104v3, issue #11246. It requires only Mathlib. Follows the owner ruling 2026-11-24 of one Lean sub-KG per Lake package; its viewer is at en/lean/fothleitner2003/.",
-      "fileCount": 27,
+      "fileCount": 28,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean-fothleitner2003"
     },
     {

@@ -681,10 +681,28 @@
    {
     "claim": "arxiv-math-0311245v7#lemma:3.5",
     "kind": "lemma",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.5",
     "pages": "34-37",
-    "block": "lem-sec-019-01"
+    "block": "lem-sec-019-01",
+    "lean": [
+     {
+      "name": "mutHom",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "mutHom_isQMut",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "factor_eq_oddFactor",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "inv_factor_eq_oddFactor",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-math-0311245v7#corollary:3.6",
@@ -697,10 +715,40 @@
    {
     "claim": "arxiv-math-0311245v7#proposition:3.8",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.8",
     "pages": "34-37",
-    "block": "prop-sec-019-01"
+    "block": "prop-sec-019-01",
+    "lean": [
+     {
+      "name": "quantumSpace",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "quantumSpace_mutation",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "stepFunctor_rel",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "ClusterGroupoid",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "nonempty_oreSet",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "quantum_seed_periodic",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "matSeq_closing",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-math-0311245v7#proposition:1.8",
@@ -1152,7 +1200,8 @@
   ],
   "tally": {
    "proved": 2,
-   "none": 86
+   "ingest-linked": 2,
+   "none": 84
   },
   "notListed": {
    "remark": 16
@@ -1163,27 +1212,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

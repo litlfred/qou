@@ -251,6 +251,22 @@
       &quot;reviewed_sha&quot;: &quot;afc8f8797b18b3ef1e5f1cb8929962d91a2f3a88&quot;,
       &quot;evidence&quot;: &quot;Statement (V finite-dimensional over a field K, xi in Lambda^4 V nonzero, r = dim W, W the image of contraction Lambda^3 V* -&gt; V; W is the smallest U with xi in Lambda^4 U; r = 4 iff xi decomposable; otherwise r &gt;= 6; so r is never 1,2,3,5) matches FothLeitner2003.RankClassification.lemma_3_6_corrected: [Field K] [FiniteDimensional K V], hxi : xi in Lambda^4 V, h0 : xi != 0; conclusion (xi in Carried 4 (contrSpan xi) and minimality over all U) and (rank xi = 4 &lt;-&gt; IsDecomposable xi) and (not decomposable -&gt; 6 &lt;= rank xi). contrSpan is the span of all triple contractions, which is the image of Lambda^3 V* -&gt; V; Carried 4 U is the span of products of 4 vectors of U, i.e. Lambda^4 U inside Lambda^4 V. \&quot;In particular\&quot; follows from the two items and is also rank_ne_one_two_three_five. Rebuilt by the reviewer: lean exit 0, sorry-free, #print axioms propext, Classical.choice, Quot.sound.&quot;,
       &quot;notes&quot;: &quot;Non-blocking: the module docstring of RankCorrected.lean still says the general bound (no rank 1, 2, 3, 5) \&quot;is proved in the narrative and is not yet in Lean\&quot;; RankClassification.lean now proves it.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d1fd35571260&quot;,
+        &quot;ts&quot;: &quot;47e85a833392&quot;,
+        &quot;lean&quot;: &quot;279395f3fa4b&quot;,
+        &quot;lean_statement&quot;: &quot;1f091f679ecf&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;5b6d09843fa8e32b36009bbc6a3cc1c8e5bcfa9d&quot;,
+      &quot;notes&quot;: &quot;Statement = RankDomain lemma_3_6_corrected, rank_ne_one_two_three_five and, over a field, lemma_3_6_corrected_field. Proof text: field case as in RankClassification, then the reduction by exists_retract, contrSpan_theta and rank_theta. The two examples showing the hypotheses are needed are not in Lean.&quot;
     }
   ]
 }</pre></dd>

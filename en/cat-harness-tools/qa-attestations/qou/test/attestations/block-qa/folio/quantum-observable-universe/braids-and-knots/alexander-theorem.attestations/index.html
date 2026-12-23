@@ -219,6 +219,23 @@
       &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
       &quot;evidence&quot;: &quot;QOU.LinkCarrier.AlexanderTheorem (QOU/BraidsAndKnots/LinkCarrier.lean:140) is a definition, not a proof: &#39;def AlexanderTheorem (M : LinkModel) : Prop := Function.Surjective M.close&#39;. No theorem proves it for any model; LinkModel is an arbitrary carrier with an arbitrary close map (no geometry), so for a general M the Prop is false. The narrative asserts every oriented link in S^3 is a closed braid and gives a cited proof sketch; the Lean proves nothing of it (the .ts caveat itself says &#39;Lean pending&#39;). Narrative proof is a citation plus one-sentence sketch.&quot;,
       &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain braids-and-knots proofs&#39;, bean qou-kmab.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0c5308125ea4&quot;,
+        &quot;ts&quot;: &quot;866598490145&quot;,
+        &quot;lean&quot;: &quot;42aa0a4702f9&quot;,
+        &quot;lean_statement&quot;: &quot;e7ddbb8c7212&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;e635f3cb72d5082a3337df7caddcf9bb647b003c&quot;,
+      &quot;evidence&quot;: &quot;Lean alexanderTheorem_linkTypes: AlexanderTheorem linkTypes, i.e. every Δ-class of links in R^3 with a component is the closure of some braid on m+1&gt;=1 strands. Same quantifiers and hypothesis as the statement. The proof steps match: exists_braided (induction on edges not turning positively, general position, pieces clear above or below, apex over -(a+b)), then exists_genClosure and genClosure_word (motion of points one at a time, projected along a level direction, read as letters).&quot;,
+      &quot;notes&quot;: &quot;The S^3 to R^3 sentence is explanatory and not in Lean, as the author note says. Axioms propext, Classical.choice, Quot.sound.&quot;
     }
   ],
   &quot;proof-substantive&quot;: [

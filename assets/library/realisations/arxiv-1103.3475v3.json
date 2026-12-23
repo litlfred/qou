@@ -40,6 +40,42 @@
    }
   },
   {
+   "claim": "arxiv-1103.3475v3#corollary:4.7",
+   "kind": "corollary",
+   "number": "4.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Response.corollary_4_7",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/OrbitClosure.lean",
+      "line": 34
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.OrbitClosure",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.OrbitClosure/MathlibExt.Electrical.Response.corollary_4_7",
+     "description": {
+      "layer": "L2",
+      "text": "**Corollary 4.7 of Lam–Pylyavskyy.** For every response matrix `L` of a circular planar network there\nare elements `g ε` of the nonnegative part of the electrical group on `2n` generators such that all\nentries of `g ε L₀` and `L` differ by less than `ε`, for every `ε > 0`. So `g ε L₀` converges to `L` as\n`ε` decreases to `0`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "8-10",
+   "section": "Action on electrical networks",
+   "sectionFile": "sections/sec-008-42-action-on-electrical-networks.md",
+   "block": "cor-sec-008-02",
+   "excerpt": {
+    "text": "(EL2n)≥0 ·L0 is dense in P(n + 1).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "arxiv-1103.3475v3#lemma:3.2",
    "kind": "lemma",
    "number": "3.2",
@@ -1025,10 +1061,17 @@
    {
     "claim": "arxiv-1103.3475v3#corollary:4.7",
     "kind": "corollary",
-    "status": "none",
+    "status": "proved",
     "number": "4.7",
     "pages": "8-10",
-    "block": "cor-sec-008-02"
+    "block": "cor-sec-008-02",
+    "lean": [
+     {
+      "name": "MathlibExt.Electrical.Response.corollary_4_7",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.OrbitClosure/MathlibExt.Electrical.Response.corollary_4_7"
+     }
+    ]
    },
    {
     "claim": "arxiv-1103.3475v3#lemma:4.8",
@@ -1168,10 +1211,10 @@
    }
   ],
   "tally": {
-   "proved": 12,
+   "proved": 13,
    "stated": 4,
    "ingest-linked": 1,
-   "none": 4
+   "none": 3
   },
   "notListed": {
    "remark": 2
@@ -1182,27 +1225,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 15,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1617,
+      "count": 1611,
       "unit": "open beans"
     }
   },
@@ -8910,14 +8910,14 @@
     {
       "id": "qou-07pq",
       "title": "Formalise chari1994guide in Lean (prop:quantum-weight-multiplicities, provedIn)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T14:40:00Z",
-      "updatedAt": "2026-12-23T04:11:42Z",
+      "updatedAt": "2026-12-23T13:55:00Z",
       "preview": "`prop:quantum-weight-multiplicities` (`folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities.ts`) is provedIn **chari1994guide**: Ch. 10, §10.1 (generic q; after Lusztig and Rosso 1988, Thm 2).\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- No lean.ref.\n- Block caveat",
       "file": "beans/defs/qou-07pq--formalise-chari1994guide-in-lean-quantum-weight-multipli.md",
       "page": "qou-07pq/"
@@ -21282,7 +21282,7 @@
     {
       "id": "qou-51qt",
       "title": "Lean: graded_hecke_energy_truncation_bound is a self-assuming projection",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-uisz",
@@ -29858,14 +29858,14 @@
     {
       "id": "qou-86jb",
       "title": "Formalise in Lean the cited result prop:drinfeld-kohno-theorem (provedIn kassel1995)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-23T04:11:42Z",
+      "updatedAt": "2026-12-23T13:55:00Z",
       "preview": "Block `prop:drinfeld-kohno-theorem` (folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem.ts) is provedIn `kassel1995` (Thm. XIX.4.2 (after Kohno 1987 and Drinfeld 1990)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-86jb\"]`.\n\nThe block has no l",
       "file": "beans/defs/qou-86jb--formalise-drinfeld-kohno-theorem-in-lean.md",
       "page": "qou-86jb/"
@@ -38051,7 +38051,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T00:30:00Z",
-      "updatedAt": "2026-12-23T00:30:00Z",
+      "updatedAt": "2026-12-23T13:51:32Z",
       "preview": "Needed by the drum thread (Borromean 8G result, identifying the closure of (s1 s2^-1)^3).\nQueued after qou-ar3n by the thread \"Prove the Wulff stiffness limit\".\n\n2026-12-23: claimed by the thread \"Prove the Wulff stiffness limit\" (session_01Qmmkt8B5tfg6onU4LmB8aA).\nRoute (Birman 1974, Thm 1.9 / Artin combing): U_n = <A_{i,n}> is normal in P_n, P_n = U_n P_{n-1},\nU_n acts freely on the last generat",
       "file": "beans/defs/qou-ar3f--faithfulness-of-artin-representation.md",
       "page": "qou-ar3f/"
@@ -42281,7 +42281,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T23:55:00Z",
-      "updatedAt": "2026-12-23T13:24:14Z",
+      "updatedAt": "2026-12-23T14:08:43Z",
       "preview": "qou-i2nx was closed while part of the result stayed cited. This bean holds that part.\n\nOwner direction, 2026-12-22 22:52Z, verbatim: \"There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories\"; and 21:59Z: \"No exceptions. Do everything as general as possible\".\n\n## Missing\nThe lower bounds for crossing number and braid ",
       "file": "beans/defs/qou-bxbr--prove-that-the-diagram-of-the-box-braid-gives-it.md",
       "page": "qou-bxbr--prove-that-the-diagram-of-the-box-braid-gives-it/"
@@ -44897,7 +44897,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:39:01Z",
-      "updatedAt": "2026-12-07T23:39:01Z",
+      "updatedAt": "2026-12-23T15:00:00Z",
       "preview": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/layer-spacing-law.ts` (conj:layer-spacing-law, \"Pauli-ladder spacing law over the tetrahedral fold layers\"). Lean carrier: `QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result ",
       "file": "beans/defs/qou-cojh--settle-conjlayer-spacing-law-pauli-ladder-spacing.md",
       "page": "qou-cojh/"
@@ -45192,14 +45192,14 @@
     {
       "id": "qou-crg1",
       "title": "Foth–Leitner, Jordan form, Specht and Springer proofs over commutative rings",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T08:45:00Z",
-      "updatedAt": "2026-12-23T08:45:00Z",
+      "updatedAt": "2026-12-23T14:00:00Z",
       "preview": "Owner, 2026-12-23T07:17:13Z: \"If a proof is over a field, reprove COMMRING r\". Issue https://github.com/litlfred/qou/issues/18160, part of https://github.com/litlfred/qou/issues/18078.\n\nFiles: `folio/fothleitner2003-quaternionic-flags/lean/`, and in `HeckeTemperleyLieb/`: NilpotentOverRing, FreeFlag, HyperplaneCount, StrictFlagCount, StrictFlagDominance, NilpotentJordanType, SpechtClassification, ",
       "file": "beans/defs/qou-crg1--commutative-ring-versions-foth-specht-springer.md",
       "page": "qou-crg1/"
@@ -50569,14 +50569,14 @@
     {
       "id": "qou-elie",
       "title": "Lam-Pylyavskyy, Electrical networks and Lie theory: prove the electrical Lie algebra results",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-fpjy",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T06:36:06Z",
-      "updatedAt": "2026-12-23T11:47:25Z",
+      "updatedAt": "2026-12-23T14:08:43Z",
       "preview": "arXiv:1103.3475 is cited for the star-triangle move. Theorem 3.1, Lemma 3.2 and the Section 5 examples had no Lean proof.\n\n## Done when\nTheorem 3.1, Lemma 3.2 and the Section 5 results are proved in Lean in the generality in which they hold, and the\nlibrary rows say so.\n\n2026-12-23: branch `claude/electrical-lie-algebra-2026-12-23` (thread \"Clear stalled milestone items, part 1\",\nhttps://claude.ai",
       "file": "beans/defs/qou-elie--prove-lam-pylyavskyy-electrical-lie-algebra.md",
       "page": "qou-elie/"
@@ -52685,7 +52685,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:10:17Z",
-      "updatedAt": "2026-12-23T12:56:58Z",
+      "updatedAt": "2026-12-23T14:44:45Z",
       "preview": "Size S. Geometry, section formats, theorem styles, table style, Lean status marks move to folio-assistant-sci. qou's notation macros (frakr, ordw, bigbowtie, pp, yng, ...) stay with qou content.\n\nOwner hard rule: no math or physics content is changed. Every story ends with a parity check: block, chapter and .lean counts unchanged, statements byte-identical by hash, witnesses unchanged.\n\n\n## Scope ",
       "file": "beans/defs/qou-feso--s7-home-folio-assistant-sci-move-reusable-pdf-styl.md",
       "page": "qou-feso/"
@@ -56420,7 +56420,7 @@
       "blockedBy": [],
       "createdAt": "2026-12-15T13:37:08Z",
       "updatedAt": "2026-12-15T13:37:08Z",
-      "preview": "Gap (iv) of conj:bohr-model-closure. Show that the photon 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ exchanged between Bohr levels m, n carries the energy E_m − E_n, so that rydberg_formula_cleared (QOU.Observations.BohrModel) becomes the Rydberg spectrum.",
+      "preview": "Gap (iv) of conj:bohr-model-closure. Show that the photon 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ exchanged between Bohr levels m, n carries the energy E_m − E_n, so that rydberg_formula_cleared (QOU.Observations.BohrModel) becomes the Rydberg spectrum.\n\n\n## 2026-12-23 — thread \"Close mass, binding and spectra gaps\"\nLean QOU/Observations/BohrFrequencyRule.lean (sorry-free, not on main yet). Given conservation",
       "file": "beans/defs/qou-gle4--bohr-model-bohr-frequency-rule-from-the-photon-wor.md",
       "page": "qou-gle4/"
     },
@@ -58669,14 +58669,14 @@
     {
       "id": "qou-hel5pkw3",
       "title": "Helium trial energy: integrals proved in Lean (Newton's shell theorem, repulsion 5/8)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T06:46:08Z",
-      "updatedAt": "2026-12-23T06:46:08Z",
+      "updatedAt": "2026-12-23T14:19:36Z",
       "preview": "Issue #18026. `helium-scale-balance` cited the integrals behind the trial energy; they are now proved.\n\nDone: NewtonShell.lean (radial densities on ℝ³), HeliumHartree.lean (`helium_hartree`, repulsion 5c/8 over ℝ³ × ℝ³, minimum −(Z − 5/16)²), text rewritten. Standard axioms only. Branch lane2-surreal (bundle in /mnt/project-files/lane2-bundle-2026-12-22/next-pr.bundle).\n\n## Done when\nIndependent r",
       "file": "beans/defs/qou-hel5pkw3--helium-trial-energy-integrals-proved-in-lean-newto.md",
       "page": "qou-hel5pkw3/"
@@ -59895,14 +59895,14 @@
     {
       "id": "qou-hr80",
       "title": "Lit-formalise: enstrophy decay >= 2 nu lambda1 on Bring (prove gap 5-sqrt5 in Lean) as content block",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-i6e2",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T16:27:37Z",
-      "updatedAt": "2026-12-22T13:40:00Z",
+      "updatedAt": "2026-12-23T14:24:16Z",
       "preview": "Owner (2026-11-25): 'bean up to lean formalize and add'; desired = author request (case a). Process per owner: (1) Lean the paper statement faithfully, proof as template; (2) round-trip verdict on statement+result; (3) general QOU q-NS statement as separate declaration, general→paper where possible; (4) staged conjectures with attempt log; (5) provenance in narrative and formally. Done when: sorry",
       "file": "beans/defs/qou-hr80--lit-formalise-enstrophy-decay-2-nu-lambda1-on-brin.md",
       "page": "qou-hr80/"
@@ -60297,7 +60297,7 @@
       "blockedBy": [],
       "createdAt": "2026-12-23T13:55:00Z",
       "updatedAt": "2026-12-23T13:55:00Z",
-      "preview": "Owner direction, 2026-12-22 21:59Z, verbatim: \"No exceptions. Do everything as general as possible\".\n\nIssue #18334. conj:gibbs-vertex-state cited h(b*b)(1+Q^2)=1 for the Haar state. Proved for every left-invariant functional over a commutative ring: CompactQuantumMetrics/OqSU2HaarSpinHalf (leftInvariant_weights), QOU/Nuclear/GibbsVertexState (haar_state_eq_gibbs). Same pull request as qou-tcs1 and",
+      "preview": "Owner direction, 2026-12-22 21:59Z, verbatim: \"No exceptions. Do everything as general as possible\".\n\nIssue #18334. conj:gibbs-vertex-state cited h(b*b)(1+Q^2)=1 for the Haar state. Proved for every left-invariant functional over a commutative ring: CompactQuantumMetrics/OqSU2HaarSpinHalf (leftInvariant_weights), haar_weights. Same pull request as qou-tcs1 and qou-2ilf. Claimed by thread \"Prove al",
       "file": "beans/defs/qou-hwt1.md",
       "page": "qou-hwt1/"
     },
@@ -61821,6 +61821,21 @@
       "page": "qou-idd2/"
     },
     {
+      "id": "qou-idglpres0z2l",
+      "title": "Presentation part of Poincaré's theorem for ideal gluings; Borromean, 4_1 and 5_2 representations are injective",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T14:19:43Z",
+      "updatedAt": "2026-12-23T14:19:43Z",
+      "preview": "Issue #18369. The presentation part of Poincaré's polyhedron theorem for ideal gluings, and injectivity of the holonomy of the Borromean rings, 4_1 and 5_2.\n\nLean (branch lane2-uqcentre, bundle in /mnt/project-files/lane2-bundle-2026-12-22/uqcentre.bundle): ideal_gluing_presentation, placed_presentation, placed_presentation_injective, rileyHolonomy₄₁_injective, rileyHolonomy₅₂_injective, borromean",
+      "file": "beans/defs/qou-idglpres0z2l--presentation-part-of-poincarés-theorem-for-ideal.md",
+      "page": "qou-idglpres0z2l/"
+    },
+    {
       "id": "qou-idmb",
       "title": "Euler zeta(2,1)=zeta(3)",
       "status": "completed",
@@ -62318,14 +62333,14 @@
     {
       "id": "qou-iiz4",
       "title": "Lean formalization of Nguyen–Tran strong AJ for 4₁ (library/arxiv-2006.02042v1/2006.02042v1.pdf) — q-Weyl/q-holonomy infra reusable for keystone q-lift identification + q-difference connections corpus-wide",
-      "status": "todo",
+      "status": "completed",
       "type": "feature",
       "priority": "normal",
       "parent": "c7vs",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-20T03:21:57Z",
-      "updatedAt": "2026-11-22T21:52:52Z",
+      "updatedAt": "2026-12-23T14:09:00Z",
       "preview": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-20 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\nFormer title (before 2026-10-04, when this became a story under a programme epic): EPIC: Lean formalization of Nguyen–Tran strong AJ for 4₁ (library/arxiv-2006.02042v1/2006.02042v1.pdf) — q-Weyl/q",
       "file": "beans/defs/qou-iiz4--epic-lean-formalization-of-nguyentran-strong-aj-fo.md",
       "page": "qou-iiz4/"
@@ -67527,6 +67542,21 @@
       "page": "qou-kb98/"
     },
     {
+      "id": "qou-kbeq",
+      "title": "Tau mass: derive the equipartition of the lepton root-mass vector (Koide K-b), or keep it as a named conjecture",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T14:55:00Z",
+      "updatedAt": "2026-12-23T14:55:00Z",
+      "preview": "The m_tau_over_m_e row is Conditional on K-b alone (docs/audits/2026-12-13-muon-and-koide-premises-definition-or-choice.md).\n\n## 2026-12-23 (thread \"Derive the tau mass rule\", https://claude.ai/code/session_01Qmmkt555fCsdW2kZuSfsHy)\n\nBranch claude/project-thread-oa7gqf, commit 4a1e25ea23; no PR until the owner approves one.\nNote: docs/audits/2026-12-23-tau-equipartition-independence.md.\n\n- K-b is ",
+      "file": "beans/defs/qou-kbeq--tau-mass-lepton-root-mass-equipartition-k-b.md",
+      "page": "qou-kbeq/"
+    },
+    {
       "id": "qou-kbjc",
       "title": "B5a: q-binomial (Gaussian) coefficients + Pascal/symmetry identities over a field. [track5]",
       "status": "completed",
@@ -68136,14 +68166,14 @@
     {
       "id": "qou-khl4",
       "title": "Drain the 33 transcendental-per-theorem baseline entries of the helicity and linking proofs",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-khl1",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T07:40:00Z",
-      "updatedAt": "2026-12-23T07:40:00Z",
+      "updatedAt": "2026-12-23T14:00:00Z",
       "preview": "https://github.com/litlfred/qou/pull/18068 raises `docs/audits/transcendental-per-theorem-baseline.json` by 33 files with 353 statements in `QOU/Transcendental/MathlibExt/{AsymptoticLinking,GaussLinking,ArnoldSphere}/`. litlfred accepted them unsplit on a card (DR-2072, 2026-12-23). Admits are temporary (owner, 2026-12-19), so this bean drains them.\n\nHow to drain: move each statement that is algeb",
       "file": "beans/defs/qou-khl4--drain-transcendental-baseline-helicity-linking.md",
       "page": "qou-khl4/"
@@ -70859,6 +70889,21 @@
       "preview": "ROUTE 3 of the A=3 magnitude cross-channel program. Test whether summing the distinct sub-link trace objects of the triton (3 pairwise 2-sub-links + the 3-body Borromean) supplies the missing magnitude factor r*=μ₃/c₃≈1.585.\n\nVERDICT: WALL(scope-b) — Brunnian sub-link triviality kills ROUTE 3. Every proper 2-sub-link of the Borromean rings is the unlink ⇒ pairwise deficits fᵢ=0 exactly (strand-for",
       "file": "beans/defs/qou-lgex--a3-magnitude-route-3-multi-sub-link-channel-sum-wa.md",
       "page": "qou-lgex/"
+    },
+    {
+      "id": "qou-lgf1",
+      "title": "Prove the decay of the lattice Green function used in the Rydberg scale balance",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T14:05:00Z",
+      "updatedAt": "2026-12-23T14:05:00Z",
+      "preview": "Owner direction, 2026-12-22 21:59Z, verbatim: \"No exceptions. Do everything as general as possible\".\n\nIssue #18362. prop:rydberg-scale-balance cited Watson and Joyce for the decay n^(2-d). Proved with the exact constant for every finite-range symmetric walk on Z^d, d >= 3, the cubic and face-centred cubic lattices included: prop:lattice-green-function-decay, QOU/Transcendental/MathlibExt/LatticeGr",
+      "file": "beans/defs/qou-lgf1.md",
+      "page": "qou-lgf1/"
     },
     {
       "id": "qou-lgkd",
@@ -86289,7 +86334,7 @@
     {
       "id": "qou-q6j3",
       "title": "6j infra: general orthogonality, Biedenharn-Elliott pentagon, q-Racah 4phi3 identification, and bridges to the existing corpus",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-q6ji",
@@ -91539,7 +91584,7 @@
     {
       "id": "qou-rpl3",
       "title": "Three beta probes no longer reproduce the production B_pred they copy",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-agvb",
@@ -92261,6 +92306,21 @@
       "preview": "Found during `/prepare-merge` on PR #4597\n(`claude/hypercharge-second-invariant-2026-08-02`).\n\n## Symptom\n\n`scripts/check-sidecars.sh` reports *\"authors-note Lean-coverage stats\nSTALE (proved-counts drifted)\"*. Running the prescribed fix,\n`bun run scripts/refresh-authors-note.ts`, rewrites the advertised\ncoverage **downward**:\n\n| field | committed | after refresh |\n|---|---|---|\n| `provable.sorry_",
       "file": "beans/defs/qou-rz8m--gap-lean-coverage-tool-version-drift-refresh-autho.md",
       "page": "qou-rz8m/"
+    },
+    {
+      "id": "qou-rzrd",
+      "title": "Prove Yekutieli–Zhang Thm 6.2(1) for finite algebras over a commutative ring (thm:rees-rigid-dual)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T14:15:00Z",
+      "updatedAt": "2026-12-23T14:45:00Z",
+      "preview": "Issue #18381. Claimed by thread \"Complete the universe chapter, blocks A–M\", session_01Qmmkt4rWNKiWgFepCMM6CW, branch `claude/rees-rigid-dual`. Replaces nothing in the paper; `QOU/Core/YekutieliZhangReesDualizing.lean` (named hypothesis over an abstract theory) now points to the proved case.\n\n2026-12-23: Lean complete, `QOU.QuantumObservableUniverses.rees_rigid_dual`, standard axioms only. Reusabl",
+      "file": "beans/defs/qou-rzrd--rigid-dual-of-the-rees-algebra.md",
+      "page": "qou-rzrd/"
     },
     {
       "id": "qou-rzug",
@@ -95548,14 +95608,14 @@
     {
       "id": "qou-surnomdl4xpz",
       "title": "SurrealField has no model: repair two axioms and construct Conway's surreals",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T05:38:49Z",
-      "updatedAt": "2026-12-23T06:03:05Z",
+      "updatedAt": "2026-12-23T14:19:36Z",
       "preview": "The class `SurrealField` (lean/QOU/Observations/Basic.lean) has no model: `isEmpty_surrealField` (Lean, axioms propext, Classical.choice, Quot.sound). So every theorem that assumes `[SurrealField K]` is empty.\n\nTwo of its axioms are false for Conway's surreal numbers, independently of each other:\n\n1. `simplicity` compares older numbers on one side only (`y < x ↔ y < z`). At x = 1/2, z = 1 the hypo",
       "file": "beans/defs/qou-surnomdl4xpz--surrealfield-has-no-model-repair-two-axioms-and-co.md",
       "page": "qou-surnomdl4xpz/"
@@ -96022,7 +96082,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T18:40:00Z",
-      "updatedAt": "2026-12-14T23:39:28Z",
+      "updatedAt": "2026-12-23T14:26:59Z",
       "preview": "Result-completeness drain vol3, 2026-12-11. thm:embeddability-closure now states only the genus bound g(K) <= 4, provedIn seifert1935 for g(T_{p,q}) = (p-1)(q-1)/2, with the twist-knot genus (4_1, 5_2 have genus 1) and the invariance of components under Hopf linking / colour-tube threading argued in prf:embeddability-closure. The Lean sibling embeddability-closure.lean stores the genus as a struct",
       "file": "beans/defs/qou-t0no--formalise-seifert-genus-torus-twist-knots.md",
       "page": "qou-t0no/"
@@ -96799,14 +96859,14 @@
     {
       "id": "qou-t7mn",
       "title": "Trace-monoid remark on braid words (cited)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-lpep",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-10T19:33:05Z",
-      "updatedAt": "2026-12-23T06:46:15Z",
+      "updatedAt": "2026-12-23T14:19:36Z",
       "preview": "Tracking bean for rem:trace-monoid-braid-words (Vol I, quantum-universes, after def:quantum-universe), branch claude/category-speculations-followup-2026-12-10. Owner card 2026-12-10, verbatim option: \"Trace-monoid remark, cited\". Cited background (Cartier-Foata 1969, Mazurkiewicz 1977, Diekert-Rozenberg 1995, Garside 1969, El-Rifai-Morton 1994; four bib entries added, marked unverified: verify DOI",
       "file": "beans/defs/qou-t7mn--trace-monoid-remark-on-braid-words.md",
       "page": "qou-t7mn/"
@@ -102758,7 +102818,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:43:09Z",
-      "updatedAt": "2026-12-07T23:43:09Z",
+      "updatedAt": "2026-12-23T15:00:00Z",
       "preview": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.ts` (conj:pauli-ladder-fermi-spacing, \"Pauli-ladder spacing at the radius-law Fermi energy\"). Lean carrier: `QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a prove",
       "file": "beans/defs/qou-v0gn--settle-conjpauli-ladder-fermi-spacing-pauli-ladder.md",
       "page": "qou-v0gn/"
@@ -124099,13 +124159,13 @@
         "status": "todo",
         "epics": 24,
         "total": 1006,
-        "closed": 811,
-        "open": 195,
-        "inProgress": 28,
+        "closed": 813,
+        "open": 193,
+        "inProgress": 26,
         "todo": 167,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.8061630218687873,
+        "share": 0.8081510934393639,
         "page": "qou-lpep/"
       },
       {
@@ -124114,14 +124174,14 @@
         "file": "beans/defs/qou-rtxm--lean-mathlib-foundations.md",
         "status": "in-progress",
         "epics": 28,
-        "total": 844,
-        "closed": 671,
-        "open": 173,
-        "inProgress": 74,
+        "total": 846,
+        "closed": 674,
+        "open": 172,
+        "inProgress": 73,
         "todo": 98,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.7950236966824644,
+        "share": 0.7966903073286052,
         "page": "qou-rtxm/"
       },
       {
@@ -124131,13 +124191,13 @@
         "status": "in-progress",
         "epics": 31,
         "total": 683,
-        "closed": 320,
-        "open": 355,
-        "inProgress": 17,
-        "todo": 337,
+        "closed": 321,
+        "open": 354,
+        "inProgress": 18,
+        "todo": 335,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.4740740740740741,
+        "share": 0.47555555555555556,
         "page": "b9cj/"
       },
       {
@@ -124163,13 +124223,13 @@
         "status": "in-progress",
         "epics": 19,
         "total": 650,
-        "closed": 529,
-        "open": 121,
+        "closed": 530,
+        "open": 120,
         "inProgress": 51,
-        "todo": 64,
+        "todo": 63,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8138461538461539,
+        "share": 0.8153846153846154,
         "page": "qou-5vkl/"
       },
       {
@@ -124181,17 +124241,17 @@
         "total": 147,
         "closed": 81,
         "open": 66,
-        "inProgress": 27,
-        "todo": 39,
+        "inProgress": 28,
+        "todo": 38,
         "draft": 0,
         "unclassified": 0,
         "share": 0.5510204081632653,
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 16,
-    "openTotal": 1617,
-    "coveredOpen": 1594,
+    "orphanOpen": 15,
+    "openTotal": 1611,
+    "coveredOpen": 1589,
     "duplicateIds": 0
   }
 }
