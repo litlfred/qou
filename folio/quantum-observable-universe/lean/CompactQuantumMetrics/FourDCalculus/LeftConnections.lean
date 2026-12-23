@@ -149,7 +149,8 @@ theorem colin_eq_zero (hq : Generic q) {T : (V → R) →ₗ[R] (V × V → R)}
     have k3 := colin_corner hT 1 0 ((𝟎, 𝟏), (𝟎, 𝟎)) (𝟎, 𝟏)
     have k4 := colin_corner hT 1 0 ((𝟏, 𝟎), (𝟎, 𝟎)) (𝟎, 𝟏)
     simp [Fintype.sum_prod_type, triV, triVV, triMul, triU, h4, h5, e00] at k1 k2 k3 k4
-    have k5 : T (sg (𝟎, 𝟏)) ((𝟎, 𝟏), (𝟏, 𝟎)) = 0 := hq.two (by linear_combination k4 - p * k3 - k2 - q * k1)
+    have k5 : T (sg (𝟎, 𝟏)) ((𝟎, 𝟏), (𝟏, 𝟎)) = 0 :=
+      hq.two (by linear_combination k4 - p * k3 - k2 - q * k1)
     rw [k5] at k2 k3
     funext ⟨⟨a, b⟩, ⟨c, d⟩⟩
     cases a <;> cases b <;> cases c <;> cases d <;>
