@@ -930,7 +930,7 @@ theorem finite_quot (N : ℕ) {m : 𝓞 K} (hm : m ≠ 0) :
     intro i
     simp only [y', Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     push_cast
-    field_simp
+    rw [mul_sub, mul_div_cancel₀ _ hm']
   refine ⟨⟨y', fun i w => ?_⟩, ?_⟩
   · rw [hy', map_mul, map_mul, map_sub]
     calc normAtPlace w (mixedEmbedding K (m : K)) *
