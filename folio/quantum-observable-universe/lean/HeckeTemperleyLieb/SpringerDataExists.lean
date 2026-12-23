@@ -157,15 +157,17 @@ lemma full_specht {x : Unipotent k n} {μ : YoungDiagram} (hx : HasJordanType x 
   rw [hN j, hj, finrank_fin_fun]
   omega
 
-lemma exists_ell (k : Type) [Field k] : ∃ ell : ℕ, ell.Prime ∧ ringChar k ≠ ell := by
+variable (k) in
+lemma exists_ell : ∃ ell : ℕ, ell.Prime ∧ ringChar k ≠ ell := by
   by_cases h : ringChar k = 2
   · exact ⟨3, Nat.prime_three, by omega⟩
   · exact ⟨2, Nat.prime_two, h⟩
 
+variable (k n) in
 /-- **Representations with the right point counts exist** over every field `k` and every non-zero
 commutative ring `R` in which `n!` is a unit: `H_x = S^μ` for `x ∈ O_μ`. So
 `springer_of_topCounts_ring` is not vacuous. -/
-theorem exists_topCounts (k : Type) [Field k] (n : ℕ) (hR : IsUnit (n.factorial : R)) :
+theorem exists_topCounts (hR : IsUnit (n.factorial : R)) :
     ∃ S : TopData k n R, TopCounts S := by
   obtain ⟨ell, -, h2⟩ := exists_ell k
   refine ⟨{ ell := ell, ell_ne_char := h2
@@ -260,8 +262,9 @@ theorem modelData_pointCounts (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ 
       hν hf hd
     exact ⟨a.trans b⟩
 
+variable (k n) in
 /-- **Springer data with the right point counts exist** over every algebraically closed `k`. -/
-theorem exists_pointCounts (k : Type) [Field k] [IsAlgClosed k] (n : ℕ) :
+theorem exists_pointCounts :
     ∃ S : SpringerData k n C, PointCounts S := by
   obtain ⟨ell, h1, h2⟩ := exists_ell k
   exact ⟨modelData C ell h1 h2, modelData_pointCounts C ell h1 h2⟩

@@ -637,6 +637,22 @@ theorem exists_equiv_of_hasForm {N : Module.End R V} {N' : Module.End R V'} {μ 
   simp only [LinearEquiv.trans_apply]
   rw [LinearEquiv.symm_apply_eq, hb, b.apply_symm_apply, ha]
 
+/-- **Nilpotent endomorphisms over a ring.** (1) If the modules `Q_j` of `N` are projective, `N'` is
+conjugate to `N` exactly when it has isomorphic modules `Q_j`. (2) `N` has type `μ` exactly when
+every `Q_j` is free with one basis vector for each row of `μ` of length `j + 1`. (3) `N` has some
+type exactly when every `Q_j` is free of finite rank. (4) The type is unique if ranks of finite
+free modules are well defined. -/
+theorem nilpotent_classification {N : Module.End R V} (hN : IsNilpotent N) :
+    ((∀ j, Module.Projective R (Blocks N j)) → ∀ (V' : Type) [AddCommGroup V'] [Module R V']
+      (N' : Module.End R V'), IsNilpotent N' →
+        ((∃ e : V ≃ₗ[R] V', ∀ v, e (N v) = N' (e v)) ↔
+          ∀ j, Nonempty (Blocks N j ≃ₗ[R] Blocks N' j))) ∧
+    (∀ μ, HasForm N μ ↔ ∀ j, Nonempty (Blocks N j ≃ₗ[R] (RowsOf μ j → R))) ∧
+    ((∃ μ, HasForm N μ) ↔ ∀ j, ∃ m : ℕ, Nonempty (Blocks N j ≃ₗ[R] (Fin m → R))) ∧
+    (InvariantBasisNumber R → ∀ μ ν, HasForm N μ → HasForm N ν → μ = ν) :=
+  ⟨fun _ _ _ _ _ hN' => ⟨fun ⟨e, he⟩ => gradedEquiv e he, exists_equiv_of_graded hN hN'⟩,
+    hasForm_iff hN, jordanForm_iff hN, fun _ _ _ => jordanForm_unique hN⟩
+
 end Diagram
 
 end QOU.Springer
