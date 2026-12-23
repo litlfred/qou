@@ -207,11 +207,11 @@ theorem cl_Wl_zero (w : BraidWord n) (h : Adm (GeomBraid.endPerm w) (Wl 0 w)) :
     (funext fun p => funext fun j => Wl_zero_getD w j p) rfl _ _
 
 /-- One crossing as a word picture. -/
-lemma wordPos_one_one (c : BraidCrossing n) (q : Fin n) : wordPos [c] q 1 = mid c q := by
+lemma picPos_one_one (c : BraidCrossing n) (q : Fin n) : wordPos [c] q 1 = mid c q := by
   have := GeomBraid.stripYZ_mid [c] (s := 0) (by simp) q
   simpa [GeomBraid.wordPos, GeomBraid.prefixPerm] using this
 
-lemma wordPos_one_two (c : BraidCrossing n) (q : Fin n) :
+lemma picPos_one_two (c : BraidCrossing n) (q : Fin n) :
     wordPos [c] q 2 = (-lvl (crossingSwap c q), 0) := by
   simp [GeomBraid.wordPos, GeomBraid.stripYZ, GeomBraid.prefixPerm]
 
@@ -247,9 +247,9 @@ theorem Wl_append (ε : ℝ) (w : BraidWord n) (c : BraidCrossing n) :
     · funext p
       rw [show 0 = 2 * 0 by rfl, GeomBraid.wordPos_two_mul]
       simp [skw, stdCfg, GeomBraid.prefixPerm]
-    · funext p; rw [wordPos_one_one]
+    · funext p; rw [picPos_one_one]
     · funext p
-      rw [wordPos_one_two]
+      rw [picPos_one_two]
       simp [skw, stdCfg]
 
 end GenBraid
