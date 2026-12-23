@@ -29,7 +29,7 @@ theorem volume_conjecture_borromean {δ : LaurentPolynomial ℤ}
     Filter.Tendsto (fun d : ℕ => (2 * π / ((d + 1 : ℕ) : ℝ)) * Real.log ‖spec (quarterRoot (d + 1)) (J d)‖)
       Filter.atTop (nhds (8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
   have key : ∀ d : ℕ, ‖spec (quarterRoot (d + 1)) (J d)‖ = |borromeanKashaev (d + 1)| := fun d => by
-    rw [(borJones_unique hδ d (J d)).1 (hJ d), map_borJones, spec_tU, borJones_quarterRoot d.succ_pos, Complex.norm_real,
+    rw [(borJones_unique hδ d (J d)).1 (hJ d), map_borJones, spec_tU, borJones_quarterRoot d.succ_pos rfl, Complex.norm_real,
       Real.norm_eq_abs]
   simp only [key, Real.log_abs]
   exact volume_conjecture_figureEight_borromean.2.2.comp (Filter.tendsto_add_atTop_nat 1)

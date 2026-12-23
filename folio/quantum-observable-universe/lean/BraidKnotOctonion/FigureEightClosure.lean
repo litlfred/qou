@@ -50,7 +50,6 @@ def fun3 {ι : Type*} : (ι × ι) × ι ≃ (Fin 3 → ι) where
 theorem levelMat_one (a c : (Fin (m + 1) × Fin (m + 1)) × Fin (m + 1)) :
     levelMat (rModelOf s si hsi m) ((1, true) : Fin 2 × Bool) (fun3 a) (fun3 c)
       = if a.1.1 = c.1.1 then ent Ř (a.1.2, a.2) (c.1.2, c.2) else 0 := by
-  rw [levelMat, Matrix.of_apply]
   refine if_congr ?_ rfl rfl
   constructor
   · intro h; exact h 0 (by decide) (by decide)
@@ -63,7 +62,6 @@ theorem levelMat_one (a c : (Fin (m + 1) × Fin (m + 1)) × Fin (m + 1)) :
 theorem levelMat_zero (a c : (Fin (m + 1) × Fin (m + 1)) × Fin (m + 1)) :
     levelMat (rModelOf s si hsi m) ((0, false) : Fin 2 × Bool) (fun3 a) (fun3 c)
       = if a.2 = c.2 then ent (rCheckInvOf s si hsi m) a.1 c.1 else 0 := by
-  rw [levelMat, Matrix.of_apply]
   refine if_congr ?_ rfl rfl
   constructor
   · intro h; exact h 2 (by decide) (by decide)
@@ -80,29 +78,42 @@ theorem sum_swap4' {ι M : Type*} [Fintype ι] [AddCommMonoid M] (f : ι → ι 
       sum_congr rfl fun _ _ => sum_comm.trans (sum_congr rfl fun _ _ => sum_comm)
     _ = _ := sum_comm.trans (sum_congr rfl fun _ _ => sum_comm)
 
+/-- The state sum of a braid word, one crossing at a time. -/
+theorem prod_level_cons {ι : Type*} [Fintype ι] [DecidableEq ι] {S : Type*} [CommRing S] (M : Model S ι) {k : ℕ} (w : Fin k × Bool)
+    (ws : List (Fin k × Bool)) (a c : Fin (k + 1) → ι) :
+    ((w :: ws).map (levelMat M)).prod a c = ∑ b, levelMat M w a b * (ws.map (levelMat M)).prod b c := rfl
+
+/-- The state sum of a braid word, two crossings at a time. -/
+theorem prod_level_two {ι : Type*} [Fintype ι] [DecidableEq ι] {S : Type*} [CommRing S] (M : Model S ι) {k : ℕ} (w w' : Fin k × Bool)
+    (ws : List (Fin k × Bool)) (a c : Fin (k + 1) → ι) :
+    ((w :: w' :: ws).map (levelMat M)).prod a c = ∑ b, ([w, w'].map (levelMat M)).prod a b * (ws.map (levelMat M)).prod b c := by
+  have h : ((w :: w' :: ws).map (levelMat M)).prod = ([w, w'].map (levelMat M)).prod * (ws.map (levelMat M)).prod := by
+    simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, mul_assoc]
+  rw [h]; rfl
+
+theorem prod_level_one {ι : Type*} [Fintype ι] [DecidableEq ι] {S : Type*} [CommRing S] (M : Model S ι) {k : ℕ} (w : Fin k × Bool)
+    (a c : Fin (k + 1) → ι) : ([w].map (levelMat M)).prod a c = levelMat M w a c := by
+  rw [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
+
 /-- **The third strand closed**: the state sum of the closed braid is a trace on `V ⊗ V`. -/
 theorem value_word :
     value (rModelOf s si hsi m) (braidClosure word)
       = LinearMap.trace R _ (kk s si m * hookE hsi m (rCheckInvOf s si hsi m) * rCheckInvOf s si hsi m) := by
   rw [value_braidClosure, ← fun3.sum_comp, trace_eq_sum_ent]
-  simp only [word, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
   have hK : ∀ a : (Fin (m + 1) × Fin (m + 1)) × Fin (m + 1),
       ∏ p, (((rModelOf s si hsi m).K (fun3 a p) : Rˣ) : R) = (Kw a.1.1) * (Kw a.1.2) * (Kw a.2) := fun a => by
     rw [Fin.prod_univ_three]; rfl
   have e2 : ∀ a c : (Fin (m + 1) × Fin (m + 1)) × Fin (m + 1),
-      (levelMat (rModelOf s si hsi m) ((1, true) : Fin 2 × Bool) * levelMat (rModelOf s si hsi m) (0, false) :
-          Matrix (Fin 3 → Fin (m + 1)) (Fin 3 → Fin (m + 1)) R) (fun3 a) (fun3 c)
+      (([(1, true), (0, false)] : List (Fin 2 × Bool)).map (levelMat (rModelOf s si hsi m))).prod (fun3 a) (fun3 c)
         = ∑ u, ent Ř (a.1.2, a.2) (u, c.2) * ent (rCheckInvOf s si hsi m) (a.1.1, u) c.1 := fun a c => by
-    rw [Matrix.mul_apply, ← fun3.sum_comp]
-    simp only [levelMat_one, levelMat_zero, Fintype.sum_prod_type, mul_ite, ite_mul, zero_mul, mul_zero, sum_ite_eq,
+    rw [prod_level_cons, ← fun3.sum_comp]
+    simp only [prod_level_one, levelMat_one, levelMat_zero, Fintype.sum_prod_type, mul_ite, ite_mul, zero_mul, mul_zero, sum_ite_eq,
       sum_ite_eq', sum_ite_irrel, sum_const_zero, mem_univ, if_true]
   have e4 : ∀ a : (Fin (m + 1) × Fin (m + 1)) × Fin (m + 1),
-      (levelMat (rModelOf s si hsi m) ((1, true) : Fin 2 × Bool) * (levelMat (rModelOf s si hsi m) (0, false)
-          * (levelMat (rModelOf s si hsi m) (1, true) * levelMat (rModelOf s si hsi m) (0, false))) :
-          Matrix (Fin 3 → Fin (m + 1)) (Fin 3 → Fin (m + 1)) R) (fun3 a) (fun3 a)
+      (word.map (levelMat (rModelOf s si hsi m))).prod (fun3 a) (fun3 a)
         = ∑ x : Fin (m + 1) × Fin (m + 1), ∑ w, (∑ u, ent Ř (a.1.2, a.2) (u, w) * ent (rCheckInvOf s si hsi m) (a.1.1, u) x)
           * ∑ v, ent Ř (x.2, w) (v, a.2) * ent (rCheckInvOf s si hsi m) (x.1, v) a.1 := fun a => by
-    rw [← mul_assoc, Matrix.mul_apply, ← fun3.sum_comp, Fintype.sum_prod_type]
+    rw [word, prod_level_two, ← fun3.sum_comp, Fintype.sum_prod_type]
     simp only [e2]
   rw [sum_congr rfl fun a _ => congrArg₂ (· * ·) (hK a) (e4 a), Fintype.sum_prod_type]
   refine sum_congr rfl fun y _ => ?_
