@@ -687,6 +687,7 @@ import QOU.BraidsAndKnots.FigureEightSymmetricOperator
 import QOU.BraidsAndKnots.StrongAJFigureEightTheorem
 import QOU.BraidsAndKnots.TraceSideCatalan
 import QOU.BraidsAndKnots.TranCables
+import QOU.BraidsAndKnots.TranCablesOrderOne
 import QOU.BraidsAndKnots.NguyenTranTorus
 import BraidKnotOctonion.BringHulekCraig
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
