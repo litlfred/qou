@@ -4,7 +4,7 @@ import Mathlib.Algebra.Lie.Abelian
 /-!
 # QOU.QuantumObservableUniverse.exists_axiom_2_observability
 
-**Canonical declaration** for content block
+Part 1 of content block
 [`lem:qou-exists-axiom-2`](../../../quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md):
 over a commutative ring, the adjoint representation of `𝔰𝔩₂` has no invariant vectors, i.e.
 `Hom(𝟙, V₁) = 0` for the spin-1 adjoint module `V₁`, exactly when `2` is not a zero divisor.
@@ -24,10 +24,8 @@ determined by the image of `1`, an invariant vector). So the statement is
 
 If `2 c = 0`, the scalar matrix `c · 1` is traceless and central, so it is an invariant.
 
-Scope. This is the Lie-algebra (`q = 1`) statement. The `U_q(𝔰𝔩₂)` statement
-at generic `q` follows because the type-1 modules there are classified by
-the same highest weights and `V₁` stays simple; that step is cited, not
-formalised [kassel1995, Ch. VII]. -/
+Scope. This is the Lie-algebra (`q = 1`) statement. The `U_q(𝔰𝔩₂)` statement and the simple type-1
+modules, over a commutative ring, are in `MathlibExt.UqSl2SpinOne`. -/
 theorem exists_axiom_2_observability {K : Type*} [CommRing K] :
     LieModule.maxTrivSubmodule K (sl (Fin 2) K) (sl (Fin 2) K) = ⊥ ↔
       ∀ c : K, 2 * c = 0 → c = 0 := by

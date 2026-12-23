@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-type-d-algebra-level-k",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:type-d-algebra-level-k",
+  "kind": "proof",
+  "title": "Proof that $L_0 \\oplus L_k$ is a commutative separable algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-type-d-algebra-level-k",
+    "papers/quantum-observable-universe/blocks/prop-separable-algebras-level-k"
+  ],
+  "text": "type-d-algebra-level-k-proof.md",
+  "provenance": "authored"
+}
