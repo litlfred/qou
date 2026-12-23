@@ -15,14 +15,13 @@ generic braids with lifted arcs whose positions and arc heights are affine in `t
 permutation does not change, and whose strands never meet. At `t = 0` it is the word picture of
 the stabilised word `W = inclW w ++ [σ_k^±]`. So the braid isotopy theorem with moving arcs
 (`GenBraidZ.deltaEquiv_of_isotopyZ`) gives that the closure of `W` is Δ-equivalent to the closure
-of `stabBraid w b 1`, in which the new strand and its closing arc lie at height `-3 sg`.
+of `stabBraid w b 1`, in which the new strand and its closing arc lie at height `hgt w b`.
 
 ## What is a THEOREM here
 
 * `GenBraid.closureLink_stab_lift` — **the closure of `W` is Δ-equivalent to the closure of
   the lifted braid.**
 
-Archimedean step: T3 closureLink_stab_lift
 No `sorry`, no axiom, no empirical input.
 -/
 
