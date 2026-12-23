@@ -7,7 +7,7 @@ import QOU.BraidsAndKnots.KashaevLHopitalFigureEight
 /-!
 # The Kashaev invariant of the figure-eight knot
 
-The figure-eight knot is the closure of the 3-braid `(σ₁σ₂⁻¹)²` (`figureEightBraid`). For every colour, over every commutative
+The figure-eight knot is the closure of the 3-braid `(σ₁σ₂⁻¹)²` (`figureEightBraid`; cited, [rolfsen]). For every colour, over every commutative
 ring:
 
 * `cj_word`: the coloured Jones polynomial of the closed braid diagram is `[N] Σ_{i<N} ∏_{j=1}^{i} {N+j}{N-j}`;
@@ -126,7 +126,7 @@ end Normalise
 
 /-! ### The figure-eight knot -/
 
-/-- The braid `(σ₁σ₂⁻¹)²`; its closure is the figure-eight knot. -/
+/-- The braid `(σ₁σ₂⁻¹)²`; its closure is the figure-eight knot (cited). -/
 def figureEightBraid : BraidGroup 2 := (σ 0 * (σ 1)⁻¹) ^ 2
 
 theorem markov_word : MarkovEquiv ⟨2, spell word⟩ ⟨2, figureEightBraid⟩ := by

@@ -62,6 +62,12 @@ theorem borJones_unique {δ : LaurentPolynomial ℤ} (hδ : δ = -((tU : Laurent
   rw [bor_chebyshevS, eval_chebyshevS tU hδ]
   refine ⟨fun h => (mul_left_cancel₀ (mul_ne_zero (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)) (aInt_tU_ne_zero d)) h).symm, fun h => by rw [h]⟩
 
+/-- The normalised coloured Jones polynomial of the Borromean rings exists and is unique, for every colour. -/
+theorem borJones_existsUnique {δ : LaurentPolynomial ℤ} (hδ : δ = -((tU : LaurentPolynomial ℤ) ^ 2 + ((tU⁻¹ : (LaurentPolynomial ℤ)ˣ) : LaurentPolynomial ℤ) ^ 2))
+    (d : ℕ) : ∃! J : LaurentPolynomial ℤ,
+      bor tU hδ (Chebyshev.S _ d) (Chebyshev.S _ d) (Chebyshev.S _ d) = (Chebyshev.S _ d).eval δ * J :=
+  ⟨borJones tU (d + 1), (borJones_unique hδ d _).2 rfl, fun J h => (borJones_unique hδ d J).1 h⟩
+
 end Unique
 
 section Root

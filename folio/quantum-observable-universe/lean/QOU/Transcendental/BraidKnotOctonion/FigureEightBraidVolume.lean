@@ -6,7 +6,7 @@ import BraidKnotOctonion.FigureEightKashaev
 
 `volume_conjecture_figureEight_borromean` computes the growth rate of the sum `⟨4₁⟩_N`. Here the same limit is stated for the
 invariant: `J_N` is the normalised `N`-coloured Jones polynomial of the braid `(σ₁σ₂⁻¹)²`, whose closure is the figure-eight
-knot, at `q = e^{2πi/N}` (`r = e^{πi/2N}`). `colouredJones_figureEight_root` identifies it with the sum;
+knot (cited, [rolfsen]), at `q = e^{2πi/N}` (`r = e^{πi/2N}`). `colouredJones_figureEight_root` identifies it with the sum;
 `murakami_murakami` identifies it with Kashaev's invariant.
 
 Archimedean step: T3 `volume_conjecture_figureEightBraid`
@@ -22,8 +22,8 @@ open Real QOU.Mass.QuantumSl2.FigureEightClosure MathlibExt.KashaevJones
 noncomputable def quarterRoot (N : ℕ) : ℂˣ :=
   Units.mk0 (Complex.exp ((π / (2 * N) : ℝ) * Complex.I)) (Complex.exp_ne_zero _)
 
-/-- **The volume conjecture for the figure-eight knot.** `(2π/N) log |J_N(4₁; e^{2πi/N})| → 2 Cl₂(π/3) = Vol(S³ ∖ 4₁)`, for
-the coloured Jones polynomials of the closed braid `(σ₁σ₂⁻¹)²`. -/
+/-- **The volume conjecture for the figure-eight knot.** `(2π/N) log |J_N(4₁; e^{2πi/N})| → 2 Cl₂(π/3)`, the hyperbolic volume of the
+complement (cited, [thurston1978]), for the coloured Jones polynomials of the closed braid `(σ₁σ₂⁻¹)²`. -/
 theorem volume_conjecture_figureEightBraid :
     Filter.Tendsto (fun N : ℕ => (2 * π / ((N + 1 : ℕ) : ℝ))
         * Real.log ‖colouredJones (N + 1) (quarterRoot (N + 1)) ⟨2, figureEightBraid⟩‖)
