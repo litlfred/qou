@@ -344,10 +344,10 @@ lemma refComp_braided (hL : L.IsBraided) (m : Fin L.k) : (refComp L m).IsBraided
 end Unroll
 
 open Unroll in
-/-- **A braided link is Δ-equivalent to a graded link with as many components.** -/
-theorem PolygonalLink.IsBraided.exists_graded {L : PolygonalLink ℝ (Fin 3 → ℝ)}
-    (hL : L.IsBraided) : ∃ L' : PolygonalLink ℝ (Fin 3 → ℝ), DeltaEquiv L L' ∧ L'.IsGraded ∧
-      L'.k = L.k := by
+/-- **A link is Δ-equivalent to the link of its refined components.** -/
+theorem PolygonalLink.exists_refined (L : PolygonalLink ℝ (Fin 3 → ℝ)) :
+    ∃ L' : PolygonalLink ℝ (Fin 3 → ℝ), DeltaEquiv L L' ∧
+      ∃ hk : L.k = L'.k, ∀ i' : Fin L'.k, L'.comp i' = refComp L (Fin.cast hk.symm i') := by
   have key : ∀ j, j ≤ L.k → ∃ Lj : PolygonalLink ℝ (Fin 3 → ℝ), DeltaEquiv L Lj ∧
       ∃ hj : L.k = Lj.k, ∀ i, Lj.comp (Fin.cast hj i) =
         if (i : ℕ) < j then refComp L i else L.comp i := by
@@ -376,11 +376,17 @@ theorem PolygonalLink.IsBraided.exists_graded {L : PolygonalLink ℝ (Fin 3 → 
         · simp [hlt, show (i : ℕ) < j + 1 by omega]
         · simp [hlt, show ¬ (i : ℕ) < j + 1 by omega]
   obtain ⟨L', hd, hk, hc⟩ := key L.k le_rfl
-  have hc' : ∀ i' : Fin L'.k, L'.comp i' = refComp L (Fin.cast hk.symm i') := fun i' => by
-    have := hc (Fin.cast hk.symm i')
-    rw [Fin.cast_cast, Fin.cast_eq_self, if_pos (Fin.is_lt _)] at this
-    exact this
-  refine ⟨L', hd, ⟨fun i' => ?_, fun i' e j' c => ?_⟩, hk.symm⟩
+  refine ⟨L', hd, hk, fun i' => ?_⟩
+  have := hc (Fin.cast hk.symm i')
+  rw [Fin.cast_cast, Fin.cast_eq_self, if_pos (Fin.is_lt _)] at this
+  exact this
+
+open Unroll in
+/-- **The link of the refined components is graded.** -/
+theorem PolygonalLink.IsBraided.isGraded_refined {L L' : PolygonalLink ℝ (Fin 3 → ℝ)}
+    (hL : L.IsBraided) (hk : L.k = L'.k)
+    (hc' : ∀ i' : Fin L'.k, L'.comp i' = refComp L (Fin.cast hk.symm i')) : L'.IsGraded := by
+  refine ⟨fun i' => ?_, fun i' e j' c => ?_⟩
   · rw [hc']; exact refComp_braided L hL _
   · -- the vertex `c` of `L'` lies on the ray of a vertex of `L`
     have hv : ∀ (j' : Fin L'.k) (c : Fin ((L'.comp j').n + 1)), ∃ (c' : Vtx L) (l : ℝ),
@@ -397,6 +403,13 @@ theorem PolygonalLink.IsBraided.exists_graded {L : PolygonalLink ℝ (Fin 3 → 
     revert e
     rw [h]
     exact fun e => refComp_empty L hL _ e c'
+
+/-- **A braided link is Δ-equivalent to a graded link with as many components.** -/
+theorem PolygonalLink.IsBraided.exists_graded {L : PolygonalLink ℝ (Fin 3 → ℝ)}
+    (hL : L.IsBraided) : ∃ L' : PolygonalLink ℝ (Fin 3 → ℝ), DeltaEquiv L L' ∧ L'.IsGraded ∧
+      L'.k = L.k := by
+  obtain ⟨L', hd, hk, hc⟩ := L.exists_refined
+  exact ⟨L', hd, hL.isGraded_refined hk hc, hk.symm⟩
 
 end QOU.MathlibExt.PL
 
