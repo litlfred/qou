@@ -6,10 +6,10 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 /-!
 # The integral of the symmetrised KZ weights along a half-turn
 
-Along the half-turn that exchanges the points `j`, `j+1`, let `w_ab = d log (z_a - z_b)` and let `s`
-be the transposition of `j` and `j+1`. The sum `w_ab + w_{s a, s b}` has a primitive on `[0,1]` whose
-increment is `2πi` for `{a, b} = {j, j+1}` and `0` for every other pair: for `b` outside the pair the
-sum is `d log ((z_j - z_b)(z_{j+1} - z_b))`, and the product returns to its initial value without
+Along the half-turn that exchanges the points `j`, `j+1`, let `w_ab = d log (z_a - z_b)` and let
+`s` be the transposition of `j` and `j+1`. The sum `w_ab + w_{s a, s b}` has a primitive on `[0,1]`
+whose increment is `2πi` for `{a, b} = {j, j+1}` and `0` for every other pair: for `b` outside the
+pair the sum is `d log ((z_j - z_b)(z_{j+1} - z_b))`, and the product returns to its initial value without
 going round `0`.
 
 Archimedean step: T1 exists_primitive_dlog

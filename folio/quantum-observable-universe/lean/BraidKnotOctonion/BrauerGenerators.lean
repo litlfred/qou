@@ -9,8 +9,8 @@ import Mathlib.GroupTheory.Perm.Closure
 
 The BMW relations with `z = 0`, `r = ε` are the relations of the Brauer algebra. If `t_j = P(s_j)`
 for a representation `P` of the symmetric group, then `P` and `ε e_0` satisfy `IsBrauer`
-(`IsBrauer.of_bmw`), so they give KZ residues. The point is that a permutation that fixes `0` and `1`
-is a product of the transpositions `s_j` with `j ≥ 2` (`commute_of_fix`).
+(`IsBrauer.of_bmw`), so they give KZ residues. The point is that a permutation that fixes `0` and
+`1` is a product of the transpositions `s_j` with `j ≥ 2` (`commute_of_fix`).
 -/
 
 set_option autoImplicit false

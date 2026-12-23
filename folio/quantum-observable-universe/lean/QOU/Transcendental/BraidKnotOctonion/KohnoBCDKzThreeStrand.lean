@@ -13,8 +13,8 @@ import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.EventuallyNonResonant
 Let `P, E` be a representation of the Brauer algebra on three strands with `N ≠ 0`, in a complete
 normed algebra, with values in a closed subalgebra `S` in which `E x E` is a multiple of `E`. For
 `κ ≠ 0` near `0` the monodromy `t_j = θ_κ(σ_j)` and the elements `e_j` defined by the skein relation
-satisfy the relations of single generators, `e₀ x e₀` is a multiple of `e₀` for `x ∈ S`, and `t₁`, `e₁`
-are simultaneously conjugate to the standard braid generator and its tangle generator.
+satisfy the relations of single generators, `e₀ x e₀` is a multiple of `e₀` for `x ∈ S`, and
+`t₁`, `e₁` are simultaneously conjugate to the standard braid generator and its tangle generator.
 
 Archimedean step: T2 `eventually_threeStrand`
 -/
