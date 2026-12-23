@@ -1,13 +1,13 @@
+import QOU.Nuclear.BondNetworkReadout
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
 # What the trace fixes about the bond weight
 
-Networks form a commutative monoid under disjoint union, and the trace ratio `ρ` (bonded over free) is
-multiplicative on it. A binding readout that is additive over separate networks, and does not decrease
+A binding readout that is additive over separate networks, and does not decrease
 when the ratio gets smaller, is a multiple of `-log ρ`. The multiple is one energy unit, and nothing in
-the trace fixes it. The logarithm needs the real numbers.
+the trace fixes it (`readout_rescale`). The logarithm needs the real numbers.
 -/
 
 namespace QOU.Nuclear.BondNetwork
@@ -18,12 +18,7 @@ theorem readout_proportional {M : Type*} [CommMonoid M] (ρ : M →* ℝ) (hρ :
     (B : M → ℝ) (hadd : ∀ x y, B (x * y) = B x + B y) (hmono : ∀ x y, ρ x ≤ ρ y → B y ≤ B x)
     {x y : M} (hx : ρ x < 1) (hy : ρ y < 1) :
     B x * Real.log (ρ y) = B y * Real.log (ρ x) := by
-  have hone : B 1 = 0 := by have := hadd 1 1; rw [mul_one] at this; linarith
-  have hpow : ∀ (z : M) (n : ℕ), B (z ^ n) = n * B z := by
-    intro z n
-    induction n with
-    | zero => simp [hone]
-    | succ n ih => rw [pow_succ, hadd, ih]; push_cast; ring
+  have hone : B 1 = 0 := by simpa using hadd 1 1
   -- one inequality; the other follows by exchanging `x` and `y`
   have key : ∀ {u v : M}, ρ u < 1 → ρ v < 1 →
       B v * Real.log (ρ u) ≤ B u * Real.log (ρ v) := by
@@ -38,13 +33,11 @@ theorem readout_proportional {M : Type*} [CommMonoid M] (ρ : M →* ℝ) (hρ :
     -- `n a ≤ m b` implies `n B u ≤ m B v`
     have cmp : ∀ m n : ℕ, (n : ℝ) * a ≤ m * b → (n : ℝ) * B u ≤ m * B v := by
       intro m n h
-      have h' : ρ (v ^ m) ≤ ρ (u ^ n) := by
-        rw [map_pow, map_pow, ← Real.log_le_log_iff (pow_pos (hρ v) m) (pow_pos (hρ u) n),
-          Real.log_pow, Real.log_pow]
-        simp only [hadef, hbdef] at h
-        linarith
-      have := hmono _ _ h'
-      rwa [hpow, hpow] at this
+      refine readout_compare ρ B hadd hmono ?_
+      rw [← Real.log_le_log_iff (pow_pos (hρ v) m) (pow_pos (hρ u) n),
+        Real.log_pow, Real.log_pow]
+      simp only [hadef, hbdef] at h
+      linarith
     suffices h : B u * b ≤ B v * a by simp only [hadef, hbdef] at h; linarith
     by_contra hlt
     push_neg at hlt
@@ -66,12 +59,5 @@ theorem readout_proportional {M : Type*} [CommMonoid M] (ρ : M →* ℝ) (hρ :
     have h4 := mul_le_mul_of_nonneg_left h2.le hBv
     nlinarith
   exact le_antisymm (key hy hx) (key hx hy)
-
-/-- **No trace fixes the unit.** Any nonnegative multiple of a readout is again a readout. -/
-theorem readout_rescale {M : Type*} [CommMonoid M] (ρ : M →* ℝ) (B : M → ℝ)
-    (hadd : ∀ x y, B (x * y) = B x + B y) (hmono : ∀ x y, ρ x ≤ ρ y → B y ≤ B x)
-    (c : ℝ) (hc : 0 ≤ c) :
-    (∀ x y, c * B (x * y) = c * B x + c * B y) ∧ ∀ x y, ρ x ≤ ρ y → c * B y ≤ c * B x :=
-  ⟨fun x y => by rw [hadd, mul_add], fun x y h => mul_le_mul_of_nonneg_left (hmono x y h) hc⟩
 
 end QOU.Nuclear.BondNetwork
