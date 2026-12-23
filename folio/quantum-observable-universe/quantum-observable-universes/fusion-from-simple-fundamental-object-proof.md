@@ -9,7 +9,7 @@ $$
   B'\,(\Phi \otimes \mathrm{id}) = (\mathrm{id} \otimes \Phi)\,B', \qquad B' = (c_q^{-1} \otimes \mathrm{id})(\mathrm{id} \otimes c_q^{-1}), \quad c_q^{-1} = c_q - (q - q^{-1}) . \tag{2}
 $$
 
-**Step 2: the solutions are the combinations of $\mathrm{id}$ and $E$.** Write $\Phi(ab, cd)$ for the coefficient of $e_a \otimes e_b$ in $\Phi(e_c \otimes e_d)$.
+**Step 2: every solution is a combination of $\mathrm{id}$ and $E$.** Write $\Phi(ab, cd)$ for the coefficient of $e_a \otimes e_b$ in $\Phi(e_c \otimes e_d)$.
 
 *Weights.* Compare in (1) the coefficients where the third strand enters and leaves in the state $e_0$. There $B$ multiplies $e_a \otimes e_b$ by a power of $q$ that depends only on $a + b$: it is $q^2$, $q$, $1$ for $a + b = 0, 1, 2$. So an entry $\Phi(ab, cd)$ with $a + b \neq c + d$ is killed by $q - 1$ or by $q^2 - 1$. Neither is a zero divisor, since $q - 1$ divides $q^2 - 1$, and the entry is $0$.
 

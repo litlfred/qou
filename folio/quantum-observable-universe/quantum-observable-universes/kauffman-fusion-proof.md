@@ -36,7 +36,7 @@ $$
 $$
 If $x_1$ is a unit instead of $x_0$, the vectors $n(m - \ell)\,e_0 + x_1\,e_1$ and $-x_1\,e_0 + p(\ell - m)\,e_1$ do the same.
 
-**Step 3: the result where these elements are units.** Now (1) and its companion are the equations for the standard braiding with $q = a^2$ and for its inverse, and $q^2 - 1 = a^2(a^2 - b^2)$ is a unit. The proof of the [theorem on two fundamental strands](#thm:fusion-from-simple-fundamental-object) shows that their common solutions are the combinations of the identity and the cup-cap. So $\Phi = s' + t'E$ for some $s', t'$.
+**Step 3: the result where these elements are units.** Now (1) and its companion are the equations for the standard braiding with $q = a^2$ and for its inverse, and $q^2 - 1 = a^2(a^2 - b^2)$ is a unit. The proof of the [theorem on two fundamental strands](#thm:fusion-from-simple-fundamental-object) shows that every common solution is a combination of the identity and the cup-cap. So $\Phi = s' + t'E$ for some $s', t'$.
 
 **Step 4: coefficients over $R$.** Write $\Phi(ij, kl)$ for the coefficient of $e_i \otimes e_j$ in $\Phi(e_k \otimes e_l)$, so that $E(ij, kl) = w_{ij}\,\epsilon_{kl}$. Define
 $$
