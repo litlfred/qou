@@ -55,8 +55,8 @@ For the :refterm[neutron]{#categorical-neutron} the $u$-plane denominator
 $D_{\mathfrak{n}}(u) = 4u^{18}$ carries no cyclotomic root-of-unity factor,
 so its cyclotomic principal part vanishes identically, whereas for the
 :refterm[proton]{#categorical-proton} the factor $(u^4 + 1)^2$ in
-$D_{\mathfrak{p}}(u) = 4u^{18}(u^4 + 1)^2$ contributes $-0.749652466379$ at
-$q = -1$.  These evaluations are a numerical cross-check of the identity stated above (the
+$D_{\mathfrak{p}}(u) = 4u^{18}(u^4 + 1)^2$, whose roots lie at $q = u^2 = \pm i$, contributes
+$-0.749652466379$ at $u = u_0$.  These evaluations are a numerical cross-check of the identity stated above (the
 witness normalises the denominator with an extra integer factor $c = 4$, which rescales
 $\widetilde N$ and changes nothing); they are not used as a premise, and
 the :refterm[proton]{#categorical-proton} instance is recorded separately as
