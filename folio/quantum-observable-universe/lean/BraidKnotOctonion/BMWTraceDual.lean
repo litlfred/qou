@@ -25,11 +25,12 @@ variable {E X F : Type*} [AddCommGroup E] [Module ℚ E] [Fintype X] [Ring F] [A
   [StarRing F]
 
 /-- `tr a = Σ_i (a b_i)_i`. -/
-noncomputable def tr (b : Module.Basis X ℚ E) : Module.End ℚ E →ₗ[ℚ] ℚ :=
+noncomputable def tr {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    (b : Module.Basis X R M) : Module.End R M →ₗ[R] R :=
   ∑ i, b.coord i ∘ₗ LinearMap.applyₗ (b i)
 
-lemma tr_apply (b : Module.Basis X ℚ E) (a : Module.End ℚ E) :
-    tr b a = ∑ i, b.repr (a (b i)) i := by
+lemma tr_apply {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    (b : Module.Basis X R M) (a : Module.End R M) : tr b a = ∑ i, b.repr (a (b i)) i := by
   simp only [tr, LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.applyₗ_apply_apply,
     Module.Basis.coord_apply]
 
