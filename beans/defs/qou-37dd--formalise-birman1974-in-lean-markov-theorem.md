@@ -2,7 +2,7 @@
 # qou-37dd
 $schema: bean/1.0.0
 title: Formalise birman1974 in Lean (prop:markov-theorem, provedIn)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -40,3 +40,7 @@ qou-b44n was a duplicate and is scrapped; the work continues here. Its acceptanc
 ## 2026-12-23, hard direction in progress
 
 Threads "Complete the mass theory results, I–P" (branch `claude/project-thread-e5cdx0-markov`), T3 braid thread and lane 3. Proved, standard axioms only: the geometric half, stabilisation adds one letter, the one-corner move, independence of the cutting (`QOU.MathlibExt.PL.independent`), and `library_markov_of_isotopyInvariant` (`QOU/BraidsAndKnots/GenBraid/MarkovHard.lean`), which is the theorem for the library's Artin braid groups with one hypothesis. The hypothesis follows from `DeltaTransport`, which lane 3 is proving. No PR yet; an owner card comes first.
+
+
+## Summary of Changes
+PR #18180 merged 2026-12-23 13:36Z (closes #18146, DR-2095): Markov's theorem is proved in Lean on polygonal links and the block's lean.ref points at the theorem.

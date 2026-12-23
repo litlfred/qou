@@ -2,7 +2,7 @@
 # qou-1js9
 $schema: bean/1.0.0
 title: Formalise alexander1923 in Lean (prop:alexander-theorem, provedIn)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -36,3 +36,7 @@ qou-twvk was a duplicate and is scrapped; the work continues here. Its acceptanc
 
 - 2026-12-22 claimed by thread "Build knot-theory Lean layer" (round 5, knot-layer cited).
 - 2026-12-22 sizing (thread "Build knot-theory Lean layer", main 25651c4f38): the repo has a braid carrier (`QOU/BraidsAndKnots/LinkCarrier.lean`: Braid, MarkovEquiv, BraidClosure, statements `AlexanderTheorem`/`MarkovTheorem` as Props over an abstract `LinkModel`) and a combinatorial diagram layer (`MathlibExt/LinkDiagramCode.lean`, Reidemeister moves; `HeckeTemperleyLieb/LinkDiagramMarkov.lean`). Mathlib has no PL topology, no isotopy of links, no Seifert surfaces. Smallest honest layer for Alexander: diagrams mod Reidemeister as the link model (Reidemeister's theorem itself is then a further citation), plus Vogel's algorithm (Seifert circles made coherent by Reidemeister II moves) to produce a braid. Size: several thousand lines, multi-week; not started. No proof assistant formalisation of Alexander's theorem is known to me. Kept in-progress for the owner card in that thread.
+
+
+## Summary of Changes
+PR #18180 merged 2026-12-23 13:36Z (closes #18146, DR-2095): Alexander's theorem is proved in Lean on polygonal links and the block's lean.ref points at the theorem.
