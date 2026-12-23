@@ -1,5 +1,6 @@
 ---
 # qou-a56g
+$schema: bean/1.0.0
 title: 'Formalise bring-orbifold-signatures fully: subgroup class distributions, Burnside/orbit-stabiliser to cone points, item (ii) quotient complexes'
 status: completed
 type: task

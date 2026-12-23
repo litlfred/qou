@@ -2,13 +2,13 @@
 # qou-srvu
 $schema: bean/1.0.0
 title: 'GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-12-22T23:10:33Z
+updated_at: 2026-12-23T03:33:52Z
 parent: qou-5vkl
 ---
 
@@ -233,3 +233,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 slice merged, claim released
 PR #17570 is on main. Fourteen producers record their checks as assertions (55 to 41 on 2026-12-22). Still open: the remaining 41 live witnesses with an empty assertion list and allPassed=true.
+
+## 2026-12-23 — claimed (thread "Drain the stability backlog chores")
+
+Re-measuring the remaining live witnesses with an empty assertion list and allPassed=true, then adding the checks their producers already run.

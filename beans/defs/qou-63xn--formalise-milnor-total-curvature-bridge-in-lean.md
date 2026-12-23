@@ -1,5 +1,6 @@
 ---
 # qou-63xn
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:milnor-total-curvature-bridge (provedIn milnor1950)
 status: completed
 type: task
