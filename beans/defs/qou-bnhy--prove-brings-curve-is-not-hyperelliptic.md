@@ -1,5 +1,5 @@
 ---
-# qou-bnhe
+# qou-bnhy
 $schema: bean/1.0.0
 title: Prove in Lean that Bring's curve is not hyperelliptic
 status: in-progress
@@ -21,3 +21,7 @@ Gap stated in PR #17438 and listed in round5/temporary-results/README.md section
 ## 2026-12-23T01:30Z — proved up to model_canonical (session_01Qmmkt9Hvw5479z7icGKYB6, thread "Prove the lower bound on curve point counts")
 
 /mnt/project-files/weil-riemann-roch/N1.lean, N2.lean, after K12. General theorem `RiemannRoch.Hyperelliptic.finrank_L_eq_one`: if k is closed in F, W is canonical (Riemann–Roch identity, l(W) = g) and the ratios a/b of L(W) generate F, then l(D) = 1 for every effective D of degree ≤ 2. Bring: `bring_finrank_L_eq_one` takes the conclusion of `model_canonical` (L(W) = span(1, t, xt², xt³) on the K6 model). Both sorry-free on the standard axioms. Remaining: compose with `model_canonical` and `IsBring.closed'` when the Y files are in the folder.
+
+## 2026-12-23T02:05Z — every coordinate, and the converse automorphisms (session_01Qmmkt9Hvw5479z7icGKYB6)
+
+Renamed from qou-bnhe, which was already taken. N3: `IsBring.finrank_L_eq_one`, l(D) = 1 for every effective D of degree ≤ 2 on every `IsBring` field under any coordinate (ζ₅ ∈ k, 2, 5 ≠ 0), via model_canonical (Y2) on a copy of F and the place correspondence of K5. N4: each permutation of the coordinates comes from exactly one automorphism, S₅ → Aut(F/k) is an injective homomorphism, `IsBring.exists_mulEquiv`. N5 `IsBring.autEquivPerm` (Aut ≅ S₅ with Y3's `IsBring.automorphism`) waits for a build of Y3. Open: removing ζ₅ (needs L(D ⊗ K) = K ⊗ L(D)). Entry into qou waits for the owner's card.
