@@ -18,7 +18,7 @@ The conjecture says `c = H Δ/(8π)`, where `Δ = ζ(3) − Li₃(q⁻²)`. Its 
    mention `α`, so they say nothing about `c` until a definition of `α` ties the two together.
 2. **The statement needs one more condition.** With `α > 0` alone it does not name one number. When
    `π < 48 h` (this holds for every `q ≥ 1.04`) there is a second positive solution, with `T α > 1`.
-   Adding `T α ≤ 1` repairs this, and the solution then exists and is unique for every `q > 1`
+   The condition `T α ≤ 1` is now part of the conjecture (owner card, 2026-12-23). The solution then exists and is unique for every `q > 1`
    (before: existence only, for `q ≤ 2`).
 3. **The two-loop term breaks the q ↔ q⁻¹ symmetry of the one-loop term.** `[2](1 − h² α)` is a
    Laurent polynomial invariant under `q ↦ q⁻¹`. Neither `Δ` nor `c` agrees near `q = 1`, `q > 1`, with
@@ -60,14 +60,14 @@ line is a thermal line; which physical object carries it is part of the first mi
 ## Lean
 
 Directory `QOU/Transcendental/MassTheory/FormCTwoLoopIndependence/`, and
-`QOU/Core/TwoLoopCubicWindow.lean` (over an ordered commutative ring).
+`QOU/Core/TwoLoopCubicWindow.lean` (over an ordered commutative ring). One analytic theorem per file.
 
 | Result | Theorem |
 |---|---|
 | at most one root in the window | `TwoLoopCubicWindow.root_unique` |
 | one solution for each `c ≥ 0`; `c` determined by `α` | `existsUnique_window`, `coeff_injective` |
 | conjecture and its negation both satisfiable | `independent` |
-| existence and uniqueness for the conjecture | `formC_existsUnique_window` |
+| existence and uniqueness for the conjecture | `FormCInWindow`, `formCInWindow_existsUnique` |
 | second positive solution | `formC_second_root` |
 | no smooth invariant extension | `deltaB3_no_even_extension`, `formCCoeff_no_even_extension` |
 | odd and even parts | `deltaB3_eq_odd_add_even`, `evenPart_neg`, `evenPart_hasDerivAt` |
