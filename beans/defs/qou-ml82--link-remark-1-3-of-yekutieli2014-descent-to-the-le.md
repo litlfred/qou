@@ -1,7 +1,7 @@
 ---
 # qou-ml82
 title: Link Remark 1.3 of yekutieli2014-descent to the Lean that carries it, after a second reader compares them
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -39,3 +39,5 @@ Places that cite it:
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
 
 Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Does not match, not tagged. Remark 1.3 is explanatory (a crossed groupoid with one object is a crossed module; formalization_candidate false). CosimplicialCrossedGroupoid.lean defines CrossedModule directly and has no crossed-groupoid structure, so the remark has nothing to be stated against. Suggest: close as not a formal claim, or define the crossed groupoid and prove the one-object equivalence.
+
+2026-12-23T19:12Z, claimed by "Prove cited information and knot results in Lean" (lane R5-N7, https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H). Plan: define crossed groupoids, their morphisms and cosimplicial objects as in Definitions 1.2 to 1.8, prove Remark 1.3 (one object = crossed module), Lemma 2.5 and Theorem 2.4. Only 3-truncated semi-cosimplicial objects are needed, as the source remarks.
