@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-standard-basis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-standard-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-standard-basis",
+  "kind": "proof",
+  "title": "Proof of the standard basis theorem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
+  ],
+  "text": "hecke-standard-basis-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-standard-basis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-standard-basis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-standard-basis</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-standard-basis">en/quantum-observable-universe/#prf:hecke-standard-basis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the standard basis theorem.</strong> The upper bound on the rank comes from sorting words: <code class="language-math math-inline">n!</code> of them span <code class="language-math math-inline">H</code>. The lower bound comes from letting <code class="language-math math-inline">H</code> act on a free module with one basis vector <code class="language-math math-inline">e_w</code> for each permutation. The action by multiplication on the left commutes with a second action, on the right, and this commutation does most of the work. It gives the braid relations for the left action without a case check, and at the end it shows that two reduced words of one permutation give the same element.</p>
+<p><strong>Inversions.</strong> The permutation <code class="language-math math-inline">w s_i</code> is <code class="language-math math-inline">w</code> with its values at the places <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code> exchanged, so <code class="language-math math-inline">\ell(w s_i) = \ell(w) + 1</code> if <code class="language-math math-inline">w(i) &#x3C; w(i+1)</code> and <code class="language-math math-inline">\ell(w s_i) = \ell(w) - 1</code> otherwise. Since <code class="language-math math-inline">\ell(w^{-1}) = \ell(w)</code>, likewise <code class="language-math math-inline">\ell(s_i w) = \ell(w) + 1</code> if <code class="language-math math-inline">w^{-1}(i) &#x3C; w^{-1}(i+1)</code> and <code class="language-math math-inline">\ell(s_i w) = \ell(w) - 1</code> otherwise. A permutation without descents is the identity. So sorting <code class="language-math math-inline">w</code>, one descent at a time, takes <code class="language-math math-inline">\ell(w)</code> steps, and read backwards it gives a reduced word. Every initial piece of a reduced word is reduced, and so is every final piece.</p>
+<p><strong><code class="language-math math-inline">n!</code> words span <code class="language-math math-inline">H</code>.</strong> Let <code class="language-math math-inline">H'</code> be the subalgebra generated by <code class="language-math math-inline">\sigma_1, \dots, \sigma_{n-2}</code>, and for <code class="language-math math-inline">1 \leq j \leq n</code> let <code class="language-math math-inline">r_j = \sigma_{n-1}\sigma_{n-2} \cdots \sigma_j</code>, with <code class="language-math math-inline">r_n = 1</code>. The left <code class="language-math math-inline">H'</code>-module <code class="language-math math-inline">M = \sum_j H' r_j</code> contains <code class="language-math math-inline">1</code> and is closed under right multiplication by every <code class="language-math math-inline">\sigma_i</code>:</p>
+<pre><code class="language-math math-display">  r_j\,\sigma_i =
+  \begin{cases}
+    \sigma_i\, r_j &#x26; i &#x3C; j - 1, \\
+    r_{j-1} &#x26; i = j - 1, \\
+    a\, r_j + b\, r_{j+1} &#x26; i = j, \\
+    \sigma_{i-1}\, r_j &#x26; i > j .
+  \end{cases}</code></pre>
+<p>The first line is the commutation relation, the second the definition of <code class="language-math math-inline">r_{j-1}</code>, and the third is <code class="language-math math-inline">r_{j+1}\sigma_j^2</code>. In the fourth, <code class="language-math math-inline">\sigma_i</code> moves left past <code class="language-math math-inline">\sigma_{i-2}, \dots, \sigma_j</code>, and then <code class="language-math math-inline">\sigma_i\sigma_{i-1}\sigma_i = \sigma_{i-1}\sigma_i\sigma_{i-1}</code> puts <code class="language-math math-inline">\sigma_{i-1}</code> on the left, where it commutes with <code class="language-math math-inline">\sigma_{n-1}, \dots, \sigma_{i+1}</code>. So <code class="language-math math-inline">M = H</code>. By induction on <code class="language-math math-inline">n</code>, <code class="language-math math-inline">H</code> is spanned by the <em>normal words</em> <code class="language-math math-inline">r^{(2)} r^{(3)} \cdots r^{(n)}</code>, where <code class="language-math math-inline">r^{(m)}</code> is one of the <code class="language-math math-inline">m</code> words <code class="language-math math-inline">\sigma_{m-1}\sigma_{m-2} \cdots \sigma_j</code> with <code class="language-math math-inline">1 \leq j \leq m</code>: the algebra for <code class="language-math math-inline">n - 1</code> maps onto <code class="language-math math-inline">H'</code>, and spanning passes to images.</p>
+<p>There are <code class="language-math math-inline">n!</code> normal words, and they are reduced words of the <code class="language-math math-inline">n!</code> different permutations. Indeed, let <code class="language-math math-inline">w'</code> be the permutation of <code class="language-math math-inline">r^{(2)} \cdots r^{(n-1)}</code>, which fixes <code class="language-math math-inline">n</code>. Multiplying it on the right by <code class="language-math math-inline">s_{n-1} \cdots s_j</code> moves the value <code class="language-math math-inline">n</code> from the place <code class="language-math math-inline">n</code> to the place <code class="language-math math-inline">j</code> and keeps the order of the other values. This adds <code class="language-math math-inline">n - j</code> inversions, one for each letter, and <code class="language-math math-inline">w'</code> and <code class="language-math math-inline">j</code> can be read off from the result. Induction on <code class="language-math math-inline">n</code> does the rest. Write <code class="language-math math-inline">N_w</code> for the normal word of <code class="language-math math-inline">w</code>.</p>
+<p><strong>Two commuting actions.</strong> Let <code class="language-math math-inline">E</code> be the free <code class="language-math math-inline">R</code>-module with basis <code class="language-math math-inline">\{e_w : w \in S_n\}</code>, and define operators on it by</p>
+<pre><code class="language-math math-display">  R_j\, e_w =
+  \begin{cases}
+    e_{w s_j} &#x26; w(j) &#x3C; w(j+1), \\
+    a\, e_w + b\, e_{w s_j} &#x26; \text{otherwise,}
+  \end{cases}
+  \qquad
+  L_i\, e_w =
+  \begin{cases}
+    e_{s_i w} &#x26; w^{-1}(i) &#x3C; w^{-1}(i+1), \\
+    a\, e_w + b\, e_{s_i w} &#x26; \text{otherwise.}
+  \end{cases}</code></pre>
+<p><em>Every <code class="language-math math-inline">L_i</code> commutes with every <code class="language-math math-inline">R_j</code>.</em> The permutation <code class="language-math math-inline">s_i w</code> is <code class="language-math math-inline">w</code> with the values <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code> exchanged. If <code class="language-math math-inline">\{w(j), w(j+1)\} \neq \{i, i+1\}</code>, this does not change which of <code class="language-math math-inline">w(j)</code> and <code class="language-math math-inline">w(j+1)</code> is larger, and exchanging the places <code class="language-math math-inline">j</code> and <code class="language-math math-inline">j+1</code> does not change which of the values <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code> comes first. So each operator is given by the same case before and after the other one acts, and <code class="language-math math-inline">L_i R_j e_w = R_j L_i e_w</code>. If <code class="language-math math-inline">\{w(j), w(j+1)\} = \{i, i+1\}</code>, then <code class="language-math math-inline">s_i w = w s_j</code>, and the conditions <code class="language-math math-inline">w(j) &#x3C; w(j+1)</code> and <code class="language-math math-inline">w^{-1}(i) &#x3C; w^{-1}(i+1)</code> say the same. So <code class="language-math math-inline">L_i</code> and <code class="language-math math-inline">R_j</code> agree on <code class="language-math math-inline">e_w</code> and on <code class="language-math math-inline">e_{w s_j}</code>, map the span of these two vectors to itself, and commute there.</p>
+<p><em>An operator that commutes with every <code class="language-math math-inline">R_j</code> is determined by its value at <code class="language-math math-inline">e_1</code>.</em> If <code class="language-math math-inline">s_{i_1} \cdots s_{i_k}</code> is a reduced word of <code class="language-math math-inline">w</code>, then every step is an ascent, and <code class="language-math math-inline">e_w = R_{i_k} \cdots R_{i_1} e_1</code>.</p>
+<p><em>The <code class="language-math math-inline">L_i</code> satisfy the relations of <code class="language-math math-inline">H</code>.</em> If <code class="language-math math-inline">w^{-1}(i) &#x3C; w^{-1}(i+1)</code>, then <code class="language-math math-inline">L_i^2 e_w = L_i e_{s_i w} = a\, e_{s_i w} + b\, e_w = (a L_i + b)\, e_w</code>. Otherwise <code class="language-math math-inline">L_i e_{s_i w} = e_w</code>, and <code class="language-math math-inline">L_i^2 e_w = a L_i e_w + b\, e_w</code>. For the other relations it is enough to compare values at <code class="language-math math-inline">e_1</code>, because both sides commute with every <code class="language-math math-inline">R_j</code>. For a reduced word,</p>
+<pre><code class="language-math math-display">  L_{i_1} \cdots L_{i_k}\, e_1 = e_{s_{i_1} \cdots s_{i_k}} ,</code></pre>
+<p>since <code class="language-math math-inline">L_i e_w = e_{s_i w}</code> whenever <code class="language-math math-inline">\ell(s_i w) > \ell(w)</code>. The words <code class="language-math math-inline">s_i s_{i+1} s_i</code>, <code class="language-math math-inline">s_{i+1} s_i s_{i+1}</code>, and <code class="language-math math-inline">s_i s_j</code>, <code class="language-math math-inline">s_j s_i</code> with <code class="language-math math-inline">|i - j| \geq 2</code> are reduced, and the two words of each relation are words of the same permutation.</p>
+<p><strong>Item 2.</strong> So <code class="language-math math-inline">\sigma_i \mapsto L_i</code> defines an algebra map <code class="language-math math-inline">\rho \colon H \to \mathrm{End}_R(E)</code>, and <code class="language-math math-inline">\rho(N_w)\, e_1 = e_w</code>. The <code class="language-math math-inline">R</code>-linear map <code class="language-math math-inline">H \to E</code>, <code class="language-math math-inline">x \mapsto \rho(x)\, e_1</code>, sends the spanning set <code class="language-math math-inline">\{N_w\}</code> one-to-one onto a basis. So <code class="language-math math-inline">\{N_w\}</code> is a basis of <code class="language-math math-inline">H</code>, and the map <code class="language-math math-inline">x \mapsto \rho(x)\,e_1</code> is an isomorphism of <code class="language-math math-inline">R</code>-modules.</p>
+<p><strong>Item 1.</strong> Let <code class="language-math math-inline">x</code> be the product of the generators along any reduced word of <code class="language-math math-inline">w</code>. Then <code class="language-math math-inline">\rho(x)\, e_1 = e_w = \rho(N_w)\, e_1</code>, and so <code class="language-math math-inline">x = N_w</code>. Hence <code class="language-math math-inline">T_w = N_w</code> for every choice of the reduced word.</p>
+<p><strong>Item 3.</strong> If <code class="language-math math-inline">w(i) &#x3C; w(i+1)</code>, a reduced word of <code class="language-math math-inline">w</code> followed by <code class="language-math math-inline">s_i</code> is a reduced word of <code class="language-math math-inline">w s_i</code>, so <code class="language-math math-inline">T_w \sigma_i = T_{w s_i}</code> by item 1. Otherwise put <code class="language-math math-inline">v = w s_i</code>. Then <code class="language-math math-inline">v(i) &#x3C; v(i+1)</code>, so <code class="language-math math-inline">T_w = T_v \sigma_i</code> and</p>
+<pre><code class="language-math math-display">  T_w\,\sigma_i = T_v\,\sigma_i^2 = a\, T_v \sigma_i + b\, T_v = a\, T_w + b\, T_{w s_i} . \qquad \blacksquare</code></pre>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/hecke-standard-basis-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/hecke-standard-basis-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-standard-basis</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the standard basis theorem</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-hecke-standard-basis</dd>
+<dt>text</dt><dd>hecke-standard-basis-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

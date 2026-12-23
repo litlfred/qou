@@ -1,0 +1,104 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-9301212v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-9301212v1#theorem:A",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "A",
+    "pages": "1-1",
+    "block": "thm-page-001-01",
+    "lean": [
+     {
+      "name": "MobiusEnergy.IsLoop.four_le_loopEnergy",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "MobiusEnergy.IsLoop.isRoundCircle_of_loopEnergy_eq_four",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "MobiusEnergy.loopEnergy_roundCircle",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:B",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "2-2",
+    "block": "thm-page-002-01"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:C",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "C",
+    "pages": "2-2",
+    "block": "thm-page-002-02"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:D",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "D",
+    "pages": "2-2",
+    "block": "thm-page-002-03"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#cor-page-002-04",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "pages": "2-2",
+    "block": "cor-page-002-04"
+   },
+   {
+    "claim": "arxiv-math-9301212v1#theorem:E",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "E",
+    "pages": "2-2",
+    "block": "thm-page-002-05"
+   }
+  ],
+  "tally": {
+   "ingest-linked": 1,
+   "paper-cited": 5
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 40,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MobiusEnergy",
+     "files": 39,
+     "href": "https://github.com/litlfred/qou/tree/fdad2af1d047616c387b7df73f99abad3e7c2c97/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MobiusEnergy"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/fdad2af1d047616c387b7df73f99abad3e7c2c97/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Möbius invariance of knot energy",
+  "reference": "bryson-freedman-he-wang1993",
+  "authors": [
+   "Steve Bryson",
+   "Michael H. Freedman",
+   "Zheng-Xu He",
+   "Zhenghan Wang"
+  ],
+  "issued": "1993",
+  "container": "Bulletin of the American Mathematical Society",
+  "url": "https://arxiv.org/abs/math/9301212"
+ }
+}
