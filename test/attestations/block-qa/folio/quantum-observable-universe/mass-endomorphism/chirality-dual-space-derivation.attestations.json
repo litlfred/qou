@@ -90,6 +90,23 @@
         "reviewed_at": "2026-12-14T17:04:18.718Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "a9e48f0e33ea",
+          "ts": "be3678ec70b7",
+          "lean": "60d8af485faf"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.Backing.ChiralityDualSpaceDerivation.chirality_dual_space_derivation proves the per-crossing identity, multiplicativity, value 1 at q = 1 and 1 + w h + h^2 r, over any commutative ring with q a unit; hecke_sub_inv in the same file proves sigma - sigma^-1 = h. The identification with a_K is marked pending in the text.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -921,6 +938,25 @@
         "reviewed_at": "2026-08-21T14:57:45.488Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
         "evidence": "Full read of the proposition (chirality a_K from symmetric-channel trace duality), two displays, plus the trailing archimedean note. prose parses aloud; noun chains stay within technical necessity."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "a9e48f0e33ea",
+          "ts": "be3678ec70b7",
+          "lean": "60d8af485faf"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.Backing.ChiralityDualSpaceDerivation.chirality_dual_space_derivation proves the per-crossing identity, multiplicativity, value 1 at q = 1 and 1 + w h + h^2 r, over any commutative ring with q a unit; hecke_sub_inv in the same file proves sigma - sigma^-1 = h. The identification with a_K is marked pending in the text.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

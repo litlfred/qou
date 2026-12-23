@@ -200,6 +200,22 @@
         "reviewed_sha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
         "evidence": "Statement hypotheses (K), (B), (C) are hK, hB, hcont/hlow/hupp of QOU.BraidsAndKnots.non_self_intersection_of_uniform_contact; the comparison integral, inner restriction to tau <= sigma and the logarithm in the proof are log_le_square_integral and closest_pair_integral_tendsto_atTop. Compiled with lean-direct 2026-12-22, exit 0, no sorry, axioms propext, Classical.choice, Quot.sound.",
         "notes": "Read by the agent that wrote this change, not by an independent reviewer. The paragraph deriving (C) from bounded speed and acceleration is prose only."
+      },
+      {
+        "field_hash": {
+          "md": "5914b956af47",
+          "ts": "26cee9ccf879"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidsAndKnots.non_self_intersection_of_uniform_contact has (K) as hK, (B) as hB, (C) as hcont/hlow/hupp with C, rho independent of d, and concludes mass -> atTop as d decreases to |1 - q^-1|. I rechecked the lower bound ([2]_q/4C) log((eps + 2C rho^2)/eps) and the constant C = 2(V^2 + LK). The statement itself says q is real, q > 0, q != 1.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1034,6 +1050,24 @@
         "reviewed_at": "2026-08-15T21:19:27.659Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no non-speakable-syntax construction present in context."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "5914b956af47",
+          "ts": "26cee9ccf879"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidsAndKnots.non_self_intersection_of_uniform_contact has (K) as hK, (B) as hB, (C) as hcont/hlow/hupp with C, rho independent of d, and concludes mass -> atTop as d decreases to |1 - q^-1|. I rechecked the lower bound ([2]_q/4C) log((eps + 2C rho^2)/eps) and the constant C = 2(V^2 + LK). The statement itself says q is real, q > 0, q != 1.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

@@ -5,7 +5,7 @@ tableaux, and RSK matches tableaux with involutions while preserving
 descents. Summing over shapes turns the dimension sum into the involution
 statistic. The two combinatorial inputs are the q-hook-length formula and
 the descent preservation of RSK on involutions; the remaining step rewrites
-the balanced convention into Stanley's. All three steps are checked in Lean.
+the balanced convention into Stanley's.
 
 Write $b(\lambda) = \sum_{i \geq 1} (i-1)\lambda_i$, so that
 $\mathrm{content}(\lambda) = b(\lambda') - b(\lambda)$ with $\lambda'$ the

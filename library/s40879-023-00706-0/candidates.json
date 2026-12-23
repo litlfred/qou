@@ -39,10 +39,10 @@
    "in-paper": 13
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 21,
-   "proved-here": 5
+   "doc-cited-in-lean-unlinked-claim": 25,
+   "stated": 1
   },
-  "needs_lean_proof": 21
+  "needs_lean_proof": 26
  },
  "candidates": [
   {
@@ -183,15 +183,14 @@
    "block_id": "prop-sec-004-04",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-004-04",
    "claim_id": "s40879-023-00706-0#proposition:2.9",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:plane_model",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:toBring_toPlane"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "The two rational maps between the plane sextic and the power-sum curve are inverse to each other outside finite sets, over every domain in which 30 is a unit and which has a primitive fifth root of unity.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -288,9 +287,11 @@
    "claim_id": "s40879-023-00706-0#theorem:2.12",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:exists_collineations"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": false,
+   "lean_note": "An injective homomorphism from A_5 to the invertible 3 x 3 matrices, injective modulo scalars, that preserves the sextic and induces the permutation action on the curve.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -388,11 +389,14 @@
    "block_id": "prop-sec-008-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-008-01",
    "claim_id": "s40879-023-00706-0#proposition:3.3",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/BranchPointSixNotForced.lean:neg_six_admissible"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringWeierstrassPoints.lean:hyperflexes",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringWeierstrassPoints.lean:isHyperflex_iff"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the points of the canonical curve with a plane of contact order 4 are exactly 60, the listed points, and S_5 permutes them transitively. Not proved: that the holomorphic differentials are the linear forms, and that every automorphism is a permutation.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -417,12 +421,11 @@
    "block_id": "thm-sec-008-02",
    "block_iri": "library/s40879-023-00706-0/blocks/thm-sec-008-02",
    "claim_id": "s40879-023-00706-0#theorem:3.4",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/BranchPointSixNotForced.lean:neg_six_admissible",
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/WeierstrassTransitivityNotForced.lean:weight_constant_of_transitive"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result: `neg_six_admissible`, `weight_constant_of_transitive`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",
@@ -522,15 +525,13 @@
    "block_id": "prop-sec-009-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-009-01",
    "claim_id": "s40879-023-00706-0#proposition:3.8",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringCyclicFixedPoints.lean:fixed_order_five_iff"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the points of the canonical curve fixed by a permutation of order 5 are the permutations of [1 : z : z^2 : z^3 : z^4]. Not proved: that every automorphism is a permutation, that these are the face centres of the tessellation, and their coordinates on the plane sextic.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -553,11 +554,13 @@
    "block_id": "prop-sec-009-02",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-009-02",
    "claim_id": "s40879-023-00706-0#proposition:3.9",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringCyclicFixedPoints.lean:fixed_order_four_iff"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the points of the canonical curve fixed by a permutation of order 4 are the permutations of [1 : i : -1 : -i : 0]. Not proved: that every automorphism is a permutation, and that these are the vertices of the tessellation.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -696,11 +699,13 @@
    "block_id": "prop-sec-016-02",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-016-02",
    "claim_id": "s40879-023-00706-0#proposition:4.6",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringJacobianProduct.lean:bring_jacobian_product"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the torus of the period matrix tau P is the product of three copies of the torus of 5 tau and one of the torus of tau. Not proved: that the Jacobian of Bring's curve is the torus of that period matrix.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "lemma",
@@ -1065,15 +1070,14 @@
    "block_id": "prop-sec-021-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-021-01",
    "claim_id": "s40879-023-00706-0#proposition:2.9",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:plane_model",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean:toBring_toPlane"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "The two rational maps between the plane sextic and the power-sum curve are inverse to each other outside finite sets, over every domain in which 30 is a unit and which has a primitive fifth root of unity.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   }
  ]
 }

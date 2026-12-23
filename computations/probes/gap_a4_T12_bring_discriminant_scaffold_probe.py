@@ -213,7 +213,7 @@ def main():
     w.add_parameter("q_0_50dps", Q_0_50DPS)
     w.add_data("discipline", "EXPLORATORY-SCAFFOLD")
     w.add_data("production_wired", False)
-    w.add_data("q_0_recorded_for_followups", float(q_0))
+    w.add_data("q_0_recorded_for_followups", Q_0_50DPS)
 
     print(f"  q₀ = {Q_0_50DPS[:18]}...")
     print()
@@ -233,9 +233,9 @@ def main():
     delta_companion = mp.mpf(brioschi["delta_via_companion"])
     w.add_assertion(
         "brioschi_closed_form_matches_companion_discriminant",
-        computed=float(abs(delta_closed - delta_companion) / delta_closed),
-        expected=0.0,
-        tolerance=1e-10,
+        computed=mp.nstr(abs(delta_closed - delta_companion) / delta_closed, 20),
+        expected="0",
+        tolerance="1e-10",
         source=(
             "Brioschi discriminant Δ(x^5 + bx + c) = 256·b^5 + 3125·c^4 "
             "matches the companion-matrix product Δ = a^{2n-2}·Π_{i<j}"
@@ -244,9 +244,9 @@ def main():
     )
     w.add_assertion(
         "delta_at_alpha_0_equals_800000",
-        computed=float(bring["delta_at_alpha_0"]),
-        expected=800000.0,
-        tolerance=0.0,
+        computed=int(mp.mpf(bring["delta_at_alpha_0"])),
+        expected=800000,
+        tolerance=0,
         source=(
             "Bring form y^5 + 5y + α at α=0 has discriminant "
             "Δ = 256·5^5 = 800000, confirming the base point of the "

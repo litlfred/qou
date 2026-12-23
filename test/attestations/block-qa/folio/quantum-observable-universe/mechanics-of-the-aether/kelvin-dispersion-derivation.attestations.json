@@ -162,6 +162,23 @@
         "reviewed_at": "2026-12-22T20:57:49.569Z",
         "reviewed_sha": "739b3a812b33549c836f01b778d66790bd79b7a0",
         "evidence": "Read statement, proof and Lean. Only change since the 2026-12-08 pass: the opening link goes to the proved eigenvalues of the filament q-Laplacian instead of the former conjecture. qLaplacianPoly_X_pow proves Delta_q z^k = -[k]^2 z^k over any commutative ring, which is the eigenvalue step of the proof up to its stated sign convention. The dispersion relation and the decay prefactor are model inputs in both the proof text and the Lean context fields; Lean does not derive them."
+      },
+      {
+        "field_hash": {
+          "md": "2351250a255b",
+          "ts": "e7f2326b1438",
+          "lean": "011703ea02b3"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Delta_q z^k=-[k]_q^2 z^k; with units lambda_k=[k]_q^2 hbar_q/L_q^2. Frequency and decay rate are hypotheses; under them tau_k=4L_q^2/(hbar_q[k]_q^2) falls at least like q^{-2k}. Lean: qLaplacianPoly_X_pow: X^k is an eigenvector of -(zD_q)^2 on R[X] with eigenvalue -[k]_q^2, any commutative ring, k natural. Eigenvalue, nu_q=hbar_q/2, the bound [k]_q>=q^{k-1} and the timescale check. In the steps remark the dispersion equation, both roots, the overdamped regime and the slow-root limit Gamma_q/(4 pi a_q^2 nu_q) check. The thin-core Kelvin relation quoted is correct for a filament of length L.",
+        "notes": "Second independent read, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T22:45:53.000Z",
+        "reviewed_sha": "cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a56f4df3",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -740,6 +757,25 @@
         "reviewed_at": "2026-08-15T11:12:25.577Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "2351250a255b",
+          "ts": "e7f2326b1438",
+          "lean": "011703ea02b3"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Delta_q z^k=-[k]_q^2 z^k; with units lambda_k=[k]_q^2 hbar_q/L_q^2. Frequency and decay rate are hypotheses; under them tau_k=4L_q^2/(hbar_q[k]_q^2) falls at least like q^{-2k}. Lean: qLaplacianPoly_X_pow: X^k is an eigenvector of -(zD_q)^2 on R[X] with eigenvalue -[k]_q^2, any commutative ring, k natural. Eigenvalue, nu_q=hbar_q/2, the bound [k]_q>=q^{k-1} and the timescale check. In the steps remark the dispersion equation, both roots, the overdamped regime and the slow-root limit Gamma_q/(4 pi a_q^2 nu_q) check. The thin-core Kelvin relation quoted is correct for a filament of length L.",
+        "notes": "Second independent read, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T22:45:53.000Z",
+        "reviewed_sha": "cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a56f4df3",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import HeckeTemperleyLieb.HoefsmitBranchingOneStrand
+import BraidKnotOctonion.HeckeBranchedTrace
 
 /-!
 # `prop:hecke-branching-trace-decomposition` — Hecke branching trace decomposition
@@ -206,6 +207,47 @@ theorem hecke_branching_trace_decomposition_one_strand {q : K} (qi : K) (hqi : q
     (seminormal_heckeIncl_branched qi hqi hq2 hN y) (seminormal_scalar_branched qi hqi hq2 hN r)
 
 end OneStrand
+
+/-! ## Every split of the strands
+
+For a second factor with any number of strands the restriction is
+`HeckeBranched.phi : Π_{μ, μ'} V_μ ⊗ V_{μ'} ⊗ M_{μμ'} ≃ V_ν`, with `x` on the first
+`m + 1` strands acting on the block `(μ, μ')` as `ρ_μ(x) ⊗ 1 ⊗ 1` and `y` on the last
+`m' + 1` as `1 ⊗ ρ_{μ'}(y) ⊗ 1`; the multiplicity space `M_{μμ'}` has dimension
+`c^ν_{μμ'}` in characteristic `0` (`HeckeBranched.finrank_M_eq_lrCoeff`). This is
+Halverson–Ram's Theorem 2.4 for every split, over any field with `q ≠ 0` not a root of
+unity, stated over linear maps. -/
+
+section General
+
+open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.HeckeBranched QOU.SchurWeyl.HeckeParabolic
+
+variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+  (m m' : ℕ) (nu : Nat.Partition (m + 1 + m' + 1))
+
+/-- **`prop:hecke-branching-trace-decomposition` for every split of the strands,
+unconditional.** For `x` on the first `m + 1` strands, `y` on the last `m' + 1` and every
+interface element `I` of `H_{M+1}(q)`, with `A_{μμ'}(I) = π_{μμ'} ρ_ν(I) ι_{μμ'}` the
+diagonal block of `ρ_ν(I)` at `(μ, μ')`:
+
+1. `tr ρ_ν(x · I · y) = Σ_{μ, μ'} tr(A_{μμ'}(I) ∘ (ρ_μ(x) ⊗ ρ_{μ'}(y) ⊗ 1))`;
+2. `χ^ν(I) = Σ_{μ, μ'} tr A_{μμ'}(I)`. -/
+theorem hecke_branching_trace_decomposition_general (x : Hecke K q q⁻¹ m)
+    (y : Hecke K q q⁻¹ m') (I : Hecke K q q⁻¹ (m + 1 + m')) :
+    LinearMap.trace K _ (rhoEnd q hq hq2 m m' nu
+        (blockIncl q q⁻¹ 0 (by omega) x * I
+          * blockIncl q q⁻¹ (m + 1) (by omega) y))
+      = ∑ pp, LinearMap.trace K _ (projB q hq hq2 m m' nu pp ∘ₗ rhoEnd q hq hq2 m m' nu I
+          ∘ₗ incB q hq hq2 m m' nu pp
+          ∘ₗ (rightBlk q hq hq2 m m' nu pp y ∘ₗ leftBlk q hq hq2 m m' nu pp x)) ∧
+    LinearMap.trace K _ (rhoEnd q hq hq2 m m' nu I)
+      = ∑ pp, LinearMap.trace K _ (projB q hq hq2 m m' nu pp ∘ₗ rhoEnd q hq hq2 m m' nu I
+          ∘ₗ incB q hq hq2 m m' nu pp) := by
+  refine ⟨?_, branching_character q hq hq2 m m' nu I⟩
+  rw [map_mul (rhoEnd q hq hq2 m m' nu), map_mul (rhoEnd q hq hq2 m m' nu)]
+  exact branching_trace q hq hq2 m m' nu x y I
+
+end General
 
 end BranchingDerived
 

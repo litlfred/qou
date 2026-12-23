@@ -123,11 +123,29 @@ def longitude_v(u):
     return mp.log(-L)
 
 
+def _phi_nz_4_1(u):
+    """Exact Neumann-Zagier two-tetrahedron dilogarithm antiderivative of longitude_v(u).
+
+    For the figure-eight knot gluing z1*(1 - z1)*z2*(1 - z2) = 1 with meridian e^u = z1*(1 - z2),
+      z1 = (b + i * sqrt(4 e^u - b^2)) / 2,  b = e^u + 1 - e^{-u},  z2 = 1 - e^u / z1,
+    d/du [Li_2(z1) + Li_2(z2) - ln(z1) ln(z2) - u ln(z1 / z2) + u^2 / 2] = longitude_v(u)
+    identically on the geometric branch around u = 0 (z1 = z2 = e^{i pi/3}).
+    """
+    e = mp.exp(u)
+    b = e + 1 - 1 / e
+    z1 = (b + 1j * mp.sqrt(4 * e - b * b)) / 2
+    z2 = 1 - e / z1
+    return (
+        mp.polylog(2, z1) + mp.polylog(2, z2)
+        - mp.log(z1) * mp.log(z2) - u * mp.log(z1 / z2) + (u * u) / 2
+    )
+
+
 def V41_integrated(u, sign=+1):
-    """𝔙(u) via the line integral of the closed-form longitude (validates the
-    leading form). sign = ± fixes the NZ potential-vs-correction convention;
+    """𝔙(u) via the exact Neumann-Zagier dilogarithm antiderivative of longitude_v(u)
+    (validates the leading form). sign = ± fixes the NZ potential-vs-correction convention;
     both give the same Re²−Im² Im-structure."""
-    integ = mp.quad(lambda t: longitude_v(t * u) * u, [0, 1])
+    integ = _phi_nz_4_1(u) - _phi_nz_4_1(mp.mpf(0))
     return VOL41 + (sign / mp.mpf(2)) * integ
 
 

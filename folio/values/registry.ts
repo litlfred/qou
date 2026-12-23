@@ -665,9 +665,8 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     m_n_MeV: Object.freeze({
       name: "m_n_MeV",
       description:
-        "Neutron rest mass in MeV/c^2.  AME-2020-derived " +
-        "(m_p + m_e + Q_beta) value 939.56542179 MeV, re-exported from " +
-        "codata_constants.py via the codata-masses witness.",
+        "Neutron rest mass in MeV/c^2.  CODATA 2022 value 939.56542194 MeV, " +
+        "re-exported from codata_2022_source.py via the codata-masses witness.",
       symbol: "m_n",
       witnessFile:
         "computations/codata-masses.witness.json",
@@ -1497,7 +1496,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     gt_thalf_137cs_pred_s: Object.freeze({
       name: "gt_thalf_137cs_pred_s",
-      description: "Conditional predicted half-life of 137Cs -> 137Ba* (1u, S_MJ = 1/48, 85-dps).",
+      description: "Conditional predicted half-life of 137Cs -> 137Ba* (1u, S_MJ = 1/96, 85-dps).",
       symbol: "t_{1/2}({}^{137}\\mathrm{Cs})",
       witnessFile: "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
       witnessPath: "data.nuclide_halflives.137Cs.t_half_pred_s",

@@ -118,6 +118,14 @@ def MonodromyLawAt (κU κV : Fin r → ℤ) (M : K → P → K → Matrix (Fin 
     (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : K) (u : P) (τ : K) : Prop :=
   Delta κV γ τ * slash κU γ M z u τ = M z u τ
 
+/-- The monodromy law (6), entry by entry. -/
+theorem monodromyLawAt_iff (κU κV : Fin r → ℤ) (M : K → P → K → Matrix (Fin r) (Fin r) K)
+    (γ : SL(2, ℤ)) (z : K) (u : P) (τ : K) :
+    MonodromyLawAt κU κV M γ z u τ ↔ ∀ i j, jfac γ τ ^ κV i *
+      (M (z / jfac γ τ) ((jfac γ τ)⁻¹ • u) (actT γ τ) i j * jfac γ τ ^ (-κU j)) = M z u τ i j := by
+  rw [MonodromyLawAt, ← ext_iff]
+  simp only [Delta, slash, diagonal_mul, mul_diagonal]
+
 theorem diagonal_zpow_neg_mul {j : K} (hj : j ≠ 0) (κ : Fin r → ℤ) :
     (diagonal fun i => j ^ (-κ i)) * (diagonal fun i => j ^ κ i) = 1 := by
   rw [diagonal_mul_diagonal, ← diagonal_one]

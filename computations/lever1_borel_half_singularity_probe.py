@@ -148,21 +148,22 @@ def main() -> int:
     b1 = borel_half_coeffs(aD1)
 
     # --- 1. root test → √2 (radius 1/√2), Richardson in 1/√n ---
-    rt = {n: float(b1[n - 1] ** (mp.mpf(1) / n)) for n in (20, 30, 40, 50, 60)}
+    rt_mp = {n: b1[n - 1] ** (mp.mpf(1) / n) for n in (20, 30, 40, 50, 60)}
     # model ln r_n = ln ρ⁻¹ + a/√n + c·(ln n)/n : 3-point solve at n = 30, 40, 60
     ns = [30, 40, 60]
     A = mp.matrix(3, 3)
     rhs = mp.matrix(3, 1)
     for i, n in enumerate(ns):
         A[i, 0], A[i, 1], A[i, 2] = 1, 1 / mp.sqrt(n), mp.log(n) / n
-        rhs[i, 0] = mp.log(rt[n])
+        rhs[i, 0] = mp.log(rt_mp[n])
     sol = mp.lu_solve(A, rhs)
-    r_extrap = float(mp.e ** sol[0, 0])
+    r_extrap_mp = mp.e ** sol[0, 0]
+    r_extrap = float(r_extrap_mp)
     print(f"root test |b_n|^(1/n) (q=1): " +
-          ", ".join(f"n={n}: {v:.4f}" for n, v in rt.items()))
+          ", ".join(f"n={n}: {float(v):.4f}" for n, v in rt_mp.items()))
     print(f"  extrapolated (a/√n + c·ln n/n fit): {r_extrap:.4f}  vs  √2 = "
           f"{float(SQRT2):.4f}  (rel err {abs(r_extrap / float(SQRT2) - 1):.3f})")
-    radius_ok = abs(r_extrap / float(SQRT2) - 1) < 0.10
+    radius_ok = abs(r_extrap_mp / SQRT2 - 1) < mp.mpf("0.10")
 
     # --- 2. Padé pole map ---
     poles = pade_poles(b1, 28, 28)
@@ -172,27 +173,28 @@ def main() -> int:
     print(f"\nPadé [28/28] poles (nearest 6 by |ξ|):")
     for z in poles[:6]:
         print(f"  ξ = {mp.nstr(z, 6):>22}   |ξ| = {float(abs(z)):.4f}")
-    n_real_band = sum(1 for z in real_pos if float(rho) * 0.9 < abs(z) < 3)
+    n_real_band = sum(1 for z in real_pos if rho * mp.mpf("0.9") < abs(z) < 3)
     print(f"nearest pole |ξ| = {float(abs(nearest)):.4f} vs ρ = 1/√2 = {float(rho):.4f}; "
           f"positive-real poles in [0.9ρ, 3): {n_real_band} (accumulation ⇒ non-polar, "
           f"branch/essential type)")
-    pringsheim_ok = abs(mp.im(nearest)) < 1e-6 and mp.re(nearest) > 0
-    nearest_ok = abs(float(abs(nearest)) - float(rho)) / float(rho) < 0.10
+    pringsheim_ok = abs(mp.im(nearest)) < mp.mpf("1e-6") and mp.re(nearest) > 0
+    nearest_ok = abs(abs(nearest) - rho) / rho < mp.mpf("0.10")
     accumulation = n_real_band >= 4
 
     # --- 3. q₀: level-1/2 root test does not stabilize (class change, Borel side) ---
     aDq = [mp.mpf(0)] + [mp.fsum(dimq(l) for l in partitions(n)) / n
                          for n in range(1, NMAX_Q + 1)]
     bq = borel_half_coeffs(aDq)
-    rtq = {n: float(bq[n - 1] ** (mp.mpf(1) / n)) for n in (7, 14, 21, NMAX_Q)}
+    rtq_mp = {n: bq[n - 1] ** (mp.mpf(1) / n) for n in (7, 14, 21, NMAX_Q)}
     print(f"\nroot test |b_n|^(1/n) (q₀): " +
-          ", ".join(f"n={n}: {v:.4f}" for n, v in rtq.items()))
+          ", ".join(f"n={n}: {float(v):.4f}" for n, v in rtq_mp.items()))
     # q=1 root test is FALLING toward √2 from above? (check direction) — at q₀ it must RISE
-    q1_dir = rt[60] - rt[30]
-    q0_dir = rtq[NMAX_Q] - rtq[14]
-    print(f"  trend q=1: {q1_dir:+.4f} (settling); trend q₀: {q0_dir:+.4f} (RISING ⇒ no "
+    q1_dir = rt_mp[60] - rt_mp[30]
+    q0_dir_mp = rtq_mp[NMAX_Q] - rtq_mp[14]
+    q0_dir = float(q0_dir_mp)
+    print(f"  trend q=1: {float(q1_dir):+.4f} (settling); trend q₀: {q0_dir:+.4f} (RISING ⇒ no "
           f"finite-radius plateau — the level-1/2 plane collapses at q₀; q-Gevrey class)")
-    q0_rises = q0_dir > 0.05
+    q0_rises = q0_dir_mp > mp.mpf("0.05")
 
     # --- 4. geometric comparison (reported only) ---
     print(f"\ncolor-cubic branch moduli (z-plane, for reference only — NO identification "
@@ -223,14 +225,14 @@ def main() -> int:
             "the structural target for the open multi-branch super-exp kernel. Anti-fit: "
             "expectations derived from proved asymptotics before measurement; exact/categorical "
             "inputs; no wiring. Scope-(a).")
-        wb.add_data("q1_root_test", rt)
-        wb.add_data("q1_root_test_extrapolated", r_extrap)
-        wb.add_data("q1_expected_sqrt2", float(SQRT2))
-        wb.add_data("q1_nearest_pole_abs", float(abs(nearest)))
-        wb.add_data("q1_nearest_pole_re_im", [float(mp.re(nearest)), float(mp.im(nearest))])
+        wb.add_data("q1_root_test", {n: mp.nstr(v, 30) for n, v in rt_mp.items()})
+        wb.add_data("q1_root_test_extrapolated", mp.nstr(r_extrap_mp, 30))
+        wb.add_data("q1_expected_sqrt2", mp.nstr(SQRT2, 30))
+        wb.add_data("q1_nearest_pole_abs", mp.nstr(abs(nearest), 30))
+        wb.add_data("q1_nearest_pole_re_im", [mp.nstr(mp.re(nearest), 30), mp.nstr(mp.im(nearest), 30)])
         wb.add_data("q1_real_pole_accumulation_count", n_real_band)
-        wb.add_data("q0_root_test", rtq)
-        wb.add_data("q0_root_test_trend", float(q0_dir))
+        wb.add_data("q0_root_test", {n: mp.nstr(v, 30) for n, v in rtq_mp.items()})
+        wb.add_data("q0_root_test_trend", mp.nstr(q0_dir_mp, 30))
         wb.add_assertion(
             name="borel_half_singularity_at_inv_sqrt2_q1_and_q0_class_change",
             computed=str(int(ok)), expected="1", tolerance=0,

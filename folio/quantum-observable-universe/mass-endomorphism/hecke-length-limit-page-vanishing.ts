@@ -7,19 +7,19 @@ export default corollary({
   uses: [
     "prop:gb-spectral-sequence",
     "prop:spectral-sequence-collapse",
+    "prop:hecke-separable-quantum-integers",
   ],
-  cites: ["dipper-james1986", "weibel1994"],
-  provedIn: {
-    cite: "weibel1994",
-    locator:
-      "§9.2 (separable algebras have HH^k = 0 for k >= 1) and §5.5 (bounded-filtration spectral-sequence convergence), with semisimplicity of H_n(R, q) from dipper-james1986, Thm. 4.3",
-  },
   lean: {
-    ref: "qou:QOU.BraidKnot.FirstPage.PermLength.hecke_generic_limit_page",
+    ref: "qou:QOU.BraidKnot.hecke_length_limit_page_vanishing",
     validation: "leanok",
   },
   tags: ["spectral-sequence", "hochschild", "coxeter-length", "shell-condensation"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "`provedIn` removed. `lean.ref` is `QOU.BraidKnot.hecke_length_limit_page_vanishing` (`lean/BraidKnotOctonion/GBSpectralSequenceSplit.lean`): over any commutative ring in which $q$ and $[1]_q, \\dots, [n]_q$ are units, the late pages are zero in every positive cochain degree. Roots of unity with $[k]_q \\neq 0$ for $k \\le n$ are covered, through `prop:hecke-separable-quantum-integers`. The hypothesis that $R$ has characteristic $0$ was not needed and is dropped. This supersedes the scope in the note below. Bean qou-md0e.",
+    },
     {
       kind: "status",
       date: "2026-12-22",

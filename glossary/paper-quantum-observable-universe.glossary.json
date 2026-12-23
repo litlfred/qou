@@ -2557,7 +2557,7 @@
       "prefLabel": "local cohomology group",
       "definition": "Let $\\mathfrak{m}_1 \\subset A$ be the [maximal ideal at the unit coordinate](#def:maximal-ideal-defect). The **local cohomology group** at the unit defect is $H^1_{\\mathfrak{m}_1}(A) = R^1\\Gamma_{\\mathfrak{m}_1}(A)$.",
       "notation": "local-cohomology-group",
-      "scopeNote": "Defined at def:local-cohomology-group (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:QOU.AlgebraicSubstrate.LocalCohomologyGroup.",
+      "scopeNote": "Defined at def:local-cohomology-group (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:LocalCohomologyPrincipal.H1.",
       "source": "folio/quantum-observable-universe/brings-surface/local-cohomology-group.md#def:local-cohomology-group",
       "status": "authored"
     },
@@ -2701,7 +2701,7 @@
       "prefLabel": "maximal ideal",
       "definition": "The **maximal ideal** $\\mathfrak{m}_1 \\subset A$ at the unit coordinate is the kernel of the evaluation homomorphism $\\mathrm{ev}_1 : A \\to k$ at the coordinate $z = 1$ in the spectral fiber. Write $A_{\\mathfrak{m}_1}$ for the local ring at $\\mathfrak{m}_1$.",
       "notation": "maximal-ideal-defect",
-      "scopeNote": "Defined at def:maximal-ideal-defect (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:QOU.AlgebraicSubstrate.MaximalIdealDefect.",
+      "scopeNote": "Defined at def:maximal-ideal-defect (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:LocalCohomologyPrincipal.ker_evalOne.",
       "source": "folio/quantum-observable-universe/brings-surface/maximal-ideal-defect.md#def:maximal-ideal-defect",
       "status": "authored"
     },
@@ -5383,7 +5383,7 @@
       "prefLabel": "unit particle state",
       "definition": "The **unit particle state** $\\mathrm{Li}_q(z)$ is the fundamental generator of $H^1_{\\mathfrak{m}_1}(A)$. It uniquely satisfies the $q$-differential equation: $$ d_q \\mathrm{Li}_q(z) = \\frac{1}{\\log_q z} dz $$ where $\\log_q z = (z^{\\hbar_q} - 1)/\\hbar_q$.",
       "notation": "unit-particle-state",
-      "scopeNote": "Defined at def:unit-particle-state (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:QOU.AlgebraicSubstrate.UnitParticleState.",
+      "scopeNote": "Defined at def:unit-particle-state (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:UnitParticlePrincipalPart.unitForm.",
       "source": "folio/quantum-observable-universe/brings-surface/unit-particle-state.md#def:unit-particle-state",
       "status": "authored"
     },

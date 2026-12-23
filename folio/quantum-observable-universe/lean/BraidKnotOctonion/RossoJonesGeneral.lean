@@ -30,8 +30,9 @@ two extremal ones.
 
 ## What it does NOT prove
 
-`MiddleWeightTraces` itself. It holds exactly when `gcd(n+1, p) = 1` for `r ≤ 5`
-(probe `computations/probes/rj_weight_space_trace_probe.py`, exact sympy) and fails for every
+`MiddleWeightTraces` itself, which `BraidKnotOctonion/RossoJonesMiddle.lean` proves for every
+`gcd(n+1, p) = 1` (`middleWeightTraces_of_coprime`). It holds exactly when `gcd(n+1, p) = 1` for
+`r ≤ 5` (probe `computations/probes/rj_weight_space_trace_probe.py`, exact sympy) and fails for every
 non-coprime `(r, p)` tested. Its content is that the non-hook Temperley–Lieb standard modules
 contribute nothing to `tr(γ^p)` for coprime `p` (`T_m − T_{m−1}` is the trace on `W_{r, r−2m}`
 by quantum Schur–Weyl duality, which is itself not formalised). It is a hypothesis of the

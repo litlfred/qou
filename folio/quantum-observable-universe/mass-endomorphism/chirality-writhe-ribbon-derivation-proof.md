@@ -9,7 +9,7 @@ $$
 which is defined whenever $U := \mathrm{tr}_M(\beta) = \sum_\lambda y_\lambda\chi^\lambda(\beta) \neq 0$. By hypothesis each $y_\lambda$ and each $\chi^\lambda(\beta)$ is regular at $q = 1$, so the hypothesis that $U$ does not vanish at $q = 1$ keeps $U$ away from $0$ on a neighbourhood of $q = 1$.
 
 **Step 1: the twist acts by $q^{2\kappa_\lambda}$ on $V_\lambda$.** Realise $V_\lambda$ in
-[Hoefsmit's seminormal form](#prop:hoefsmit-seminormal-form) (the seminormal modules are the irreducible $H_n(q)$-modules \cite[Thm. 3.23]{ram1997}), with basis $v_T$ indexed by the
+[Hoefsmit's seminormal form](#prop:hoefsmit-seminormal-form) (it is proved there that the seminormal modules are the irreducible $H_n(q)$-modules), with basis $v_T$ indexed by the
 standard tableaux $T$ of shape $\lambda$, and write $c_T(k)$ for the content of the box
 holding $k$. The multiplicative Jucys–Murphy elements are $L_1 = 1$ and
 $L_{k+1} = \sigma_k L_k \sigma_k$. The claim, proved by induction on $k$, is $L_k v_T = q^{2c_T(k)} v_T$.

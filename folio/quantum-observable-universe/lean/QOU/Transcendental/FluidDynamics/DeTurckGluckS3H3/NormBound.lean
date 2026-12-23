@@ -30,6 +30,9 @@ variable {g : Geometry} (X : ConstCurvature3Space g)
 
 /-- **DeTurck–Gluck Thm 7, the `S³` and `H³` clauses**: `|BS(V)|_{L²(Ω)} ≤ N(R) |V|_{L²(Ω)}`.
 
+The spaces themselves are `sphereSpace` (`Sphere3/DeTurckGluck.lean`, `deTurckGluckS3`) and
+`hyperbolicSpace` (`HyperbolicSpace3/DeTurckGluck.lean`, `deTurckGluckH3`).
+
 Cited result: 0406276v1#theorem:7 -/
 theorem deTurckGluckS3H3 : DeTurckGluckS3H3 X := by
   intro Ω hΩ _ R hR hRπ hvol V hV

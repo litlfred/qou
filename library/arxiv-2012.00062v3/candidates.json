@@ -44,10 +44,10 @@
    "elsewhere": 1
   },
   "by_lean_status": {
-   "proved-here": 1,
-   "doc-cited-in-lean-unlinked-claim": 2
+   "doc-cited-in-lean-unlinked-claim": 2,
+   "stated": 1
   },
-  "needs_lean_proof": 2
+  "needs_lean_proof": 3
  },
  "candidates": [
   {
@@ -93,12 +93,16 @@
    "block_id": "thm-sec-011-01",
    "block_iri": "library/arxiv-2012.00062v3/blocks/thm-sec-011-01",
    "claim_id": "arxiv-2012.00062v3#theorem:9",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/QBeta/StokesQZeroDTCount.lean:detW0",
-    "folio/quantum-observable-universe/lean/QOU/QBeta/DeltaLambdaBindingAssembly.lean:binding_formula_of_imV"
+    "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean:W_succ",
+    "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean:det_W",
+    "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean:W_J_W_transpose",
+    "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean:W_J_W_transpose_SL"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved as formal power series in q for m, l >= 0: (49), (52), (54), (55). Not proved: the symmetry (53) and negative indices. Earlier links withdrawn, not this result: `detW0`, `binding_formula_of_imV`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "conjecture",

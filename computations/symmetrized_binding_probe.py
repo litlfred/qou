@@ -174,18 +174,19 @@ def main() -> int:
         b_log_e0 = E0_MEV * mp.log(tr_free_naive / tr_atom)
         ame = AME_BA_MEV.get((Z, N))
         ame_f = float(ame) if ame is not None else None
+        s_free_bos_4he = frob(pp, 2) * frob(pn, 2) / ((tau_p ** 2) * (tau_n ** 2))
 
         rows.append({
             "isotope": lab, "Z": Z, "N": N, "A": Z + N,
-            "naive_free": float(tr_free_naive),
-            "h_ZhN": float(h_free), "e_ZeN": float(e_free),
-            "S_free_bosonic": float(S_bos), "S_free_fermionic": float(S_fer),
-            "tr_atom": float(tr_atom),
-            "B_linear_Qbeta": float(b_lin_qb), "B_linear_E0": float(b_lin_e0),
-            "B_logratio_Qbeta": float(b_log_qb), "B_logratio_E0": float(b_log_e0),
-            "B_AME": ame_f,
-            "B_lin_Qbeta_over_AME": float(b_lin_qb) / ame_f if ame_f else None,
-            "B_log_Qbeta_over_AME": float(b_log_qb) / ame_f if ame_f else None,
+            "naive_free": mp.nstr(tr_free_naive, 30),
+            "h_ZhN": mp.nstr(h_free, 30), "e_ZeN": mp.nstr(e_free, 30),
+            "S_free_bosonic": mp.nstr(S_bos, 30), "S_free_fermionic": mp.nstr(S_fer, 30),
+            "tr_atom": mp.nstr(tr_atom, 30),
+            "B_linear_Qbeta": mp.nstr(b_lin_qb, 30), "B_linear_E0": mp.nstr(b_lin_e0, 30),
+            "B_logratio_Qbeta": mp.nstr(b_log_qb, 30), "B_logratio_E0": mp.nstr(b_log_e0, 30),
+            "B_AME": mp.nstr(ame, 30) if ame is not None else None,
+            "B_lin_Qbeta_over_AME": mp.nstr(b_lin_qb / ame, 30) if ame else None,
+            "B_log_Qbeta_over_AME": mp.nstr(b_log_qb / ame, 30) if ame else None,
         })
         print(f" {lab:>4}{float(tr_free_naive):>12.5f}{float(h_free):>11.4f}"
               f"{float(e_free):>11.4f}{float(S_bos):>12.4f}{float(tr_atom):>10.5f}"
@@ -208,8 +209,8 @@ def main() -> int:
         "2.47×) shows the exchange magnitude. tr_atom for D/T/³He/⁴He from "
         "binding-canonical.witness.json."
     )
-    w.add_parameter("Q_beta_MeV", float(Q_BETA_MEV))
-    w.add_parameter("E_0_MeV", float(E0_MEV))
+    w.add_parameter("Q_beta_MeV", mp.nstr(Q_BETA_MEV, 30))
+    w.add_parameter("E_0_MeV", mp.nstr(E0_MEV, 30))
     w.add_data("rows", rows)
     w.add_data("structural_conclusion", {
         "symmetrize_free_only": "WRONG — inconsistent; spurious O(1) shift "
@@ -227,8 +228,7 @@ def main() -> int:
             "which the bonds make nontrivial. So S_atom = |G|⁻¹Σ_σ "
             "tr_M(W_atom·β_σ) is NOT trivially tr_M(W_atom); the orbit identity "
             "must not be used to shortcut it."),
-        "S_free_bosonic_4He": float(frob(pp, 2) * frob(pn, 2)
-                                    / ((tau_p ** 2) * (tau_n ** 2))),
+        "S_free_bosonic_4He": mp.nstr(s_free_bos_4he, 30),
     })
     out = _save_silent_witness(w)
     print(" STRUCTURAL: free & bound share the same identical-particle factor → it "

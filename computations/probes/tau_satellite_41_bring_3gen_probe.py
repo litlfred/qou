@@ -92,13 +92,20 @@ def schlafli_integrand_4_1(t: mpf) -> mpf:
 
 
 def vol_branched_cover_4_1(n: int) -> mpf:
-    """Exact 80-dps hyperbolic volume of the n-fold cyclic branched cover M_n(4_1) (Mednykh 1990)."""
+    """Exact 80-dps hyperbolic volume of the n-fold cyclic branched cover M_n(4_1).
+
+    Mednykh & Vesnin (1995) exact Clausen closed form:
+      delta = pi / n,  beta = arccos(cos(2 delta) - 1/2) / 2,
+      Vol(M_n(4_1)) = 2n (Lambda(beta + delta) + Lambda(beta - delta))
+                    = n (Cl_2(2(beta + delta)) + Cl_2(2(beta - delta))).
+    """
     if n <= 3:
         return mpf(0)
-    alpha_n = mpf(2) * mp.pi / mpf(n)
-    upper = mpf(2) * mp.pi / mpf(3)
-    integral_val = mp.re(mp.quad(schlafli_integrand_4_1, [alpha_n, upper]))
-    return mpf(n) * integral_val
+    delta = mp.pi / mpf(n)
+    beta = mp.acos(mp.cos(mpf(2) * delta) - mpf(1) / mpf(2)) / mpf(2)
+    return mpf(n) * (
+        mp.clsin(2, mpf(2) * (beta + delta)) + mp.clsin(2, mpf(2) * (beta - delta))
+    )
 
 
 def solve_general_koide_tau_ratio(mu_over_e: mpf, q_koide: mpf) -> mpf:

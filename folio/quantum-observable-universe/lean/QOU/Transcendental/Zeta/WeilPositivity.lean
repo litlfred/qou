@@ -38,8 +38,8 @@ junk value enters and no limit is assumed to exist. For smooth compactly support
 decays faster than any power on vertical lines and the sum converges absolutely (then `W` is
 unique); that is not used.
 
-This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are cited
-equivalences turning RH into a positivity or growth statement. 
+This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are
+equivalences turning RH into a positivity or growth statement (that one is proved). 
 Mellin transform and the zeros of `ξ` live at the real place).
 
 The other archimedean statements of this file are one per module in the `WeilPositivity/` chain; import `QOU.Transcendental.Zeta.WeilPositivity.RhIffWeilPositivity` for all of them.

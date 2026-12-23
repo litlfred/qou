@@ -9,7 +9,7 @@ diagonal `G → G × G` sends it to `(i₁)_* x + (i₂)_* x`, where `i₁, i₂
 inclusions.  Over a field the Künneth formula turns this into the usual condition
 `Δ x = x ⊗ 1 + 1 ⊗ x`; the definition below needs no Künneth formula.
 
-The rational K-group `K_n(R)_ℚ` of a commutative ring is defined here as the primitive part of
+The rational K-group `K_n(R)_ℚ` of a ring is defined here as the primitive part of
 `H_n(GL(R); ℚ)`, for `n ≥ 1`.
 
 ## Main definitions and results
@@ -17,6 +17,8 @@ The rational K-group `K_n(R)_ℚ` of a commutative ring is defined here as the p
 * `KTheory.primitiveHomology k G n`: the primitive submodule of `H_n(G; k)`.
 * `KTheory.map_mem_primitiveHomology`: group homomorphisms preserve primitive classes.
 * `KTheory.primitiveHomology_one`: every class of degree 1 is primitive.
+* `KTheory.primitiveKOneEquiv`: for any coefficients `k`, the degree 1 part for `GL(R)` is
+  `K_1(R) ⊗ k`.
 * `KTheory.RationalK R n`: the primitive part of `H_n(GL(R); ℚ)`.
 * `KTheory.rationalKOneEquiv`: `K_1(R)_ℚ ≃ K_1(R) ⊗ ℚ`, with `K_1(R) = GL(R) / E(R)`.
 * `KTheory.rationalKOneEquivUnits`: `K_1(E)_ℚ ≃ Eˣ ⊗ ℚ` for a Euclidean domain `E`.
@@ -71,19 +73,34 @@ theorem mem_primitiveHomology {n : ℕ} {x : groupHomology (Rep.trivial k G k) n
         homologyMap k (MonoidHom.inl G G) n x + homologyMap k (MonoidHom.inr G G) n x :=
   Iff.rfl
 
+theorem homologyMap_prodMap_diag (f : G →* H) (n : ℕ)
+    (x : groupHomology (Rep.trivial k G k) n) :
+    homologyMap k (f.prodMap f) n (homologyMap k ((MonoidHom.id G).prod (MonoidHom.id G)) n x) =
+      homologyMap k ((MonoidHom.id H).prod (MonoidHom.id H)) n (homologyMap k f n x) := by
+  rw [← homologyMap_comp, ← homologyMap_comp]; rfl
+
+theorem homologyMap_prodMap_inl (f : G →* H) (n : ℕ)
+    (x : groupHomology (Rep.trivial k G k) n) :
+    homologyMap k (f.prodMap f) n (homologyMap k (MonoidHom.inl G G) n x) =
+      homologyMap k (MonoidHom.inl H H) n (homologyMap k f n x) := by
+  have h : (f.prodMap f).comp (MonoidHom.inl G G) = (MonoidHom.inl H H).comp f := by
+    ext g <;> simp
+  rw [← homologyMap_comp, ← homologyMap_comp, h]
+
+theorem homologyMap_prodMap_inr (f : G →* H) (n : ℕ)
+    (x : groupHomology (Rep.trivial k G k) n) :
+    homologyMap k (f.prodMap f) n (homologyMap k (MonoidHom.inr G G) n x) =
+      homologyMap k (MonoidHom.inr H H) n (homologyMap k f n x) := by
+  have h : (f.prodMap f).comp (MonoidHom.inr G G) = (MonoidHom.inr H H).comp f := by
+    ext g <;> simp
+  rw [← homologyMap_comp, ← homologyMap_comp, h]
+
 /-- A group homomorphism sends primitive classes to primitive classes. -/
 theorem map_mem_primitiveHomology (f : G →* H) {n : ℕ}
     {x : groupHomology (Rep.trivial k G k) n} (hx : x ∈ primitiveHomology k G n) :
     homologyMap k f n x ∈ primitiveHomology k H n := by
-  have hd : ((MonoidHom.id H).prod (MonoidHom.id H)).comp f =
-      (f.prodMap f).comp ((MonoidHom.id G).prod (MonoidHom.id G)) := rfl
-  have hl : (MonoidHom.inl H H).comp f = (f.prodMap f).comp (MonoidHom.inl G G) := by
-    ext g <;> simp
-  have hr : (MonoidHom.inr H H).comp f = (f.prodMap f).comp (MonoidHom.inr G G) := by
-    ext g <;> simp
-  rw [mem_primitiveHomology, ← homologyMap_comp, ← homologyMap_comp, ← homologyMap_comp,
-    hd, hl, hr, homologyMap_comp, homologyMap_comp, homologyMap_comp,
-    (mem_primitiveHomology k).1 hx, map_add]
+  rw [mem_primitiveHomology, ← homologyMap_prodMap_diag, (mem_primitiveHomology k).1 hx, map_add,
+    homologyMap_prodMap_inl, homologyMap_prodMap_inr]
 
 /-- The class `[g] ⊗ a` in `H_1(G; k)`. -/
 noncomputable def classOne (g : G) (a : k) : groupHomology (Rep.trivial k G k) 1 :=
@@ -131,7 +148,18 @@ end Homology
 
 section Ring
 
-variable (R : Type) [CommRing R]
+/-- In degree 1 the primitive part of `H_1(GL(R); k)` is `K_1(R) ⊗ k`, for every ring `R`
+and every commutative ring of coefficients `k`. -/
+noncomputable def primitiveKOneEquiv (R : Type u) [Ring R] :
+    primitiveHomology k (stableGL R) 1 ≃+ Additive (KOne R) ⊗[ℤ] k :=
+  ((LinearEquiv.ofEq _ _ (primitiveHomology_one k (stableGL R))).trans
+      Submodule.topEquiv).toAddEquiv.trans <|
+    (H1AddEquivOfIsTrivial (Rep.trivial k (stableGL R) k)).trans
+      (TensorProduct.congr
+        (MulEquiv.toAdditive (kOneEquivAbelianization R).symm).toIntLinearEquiv
+        (LinearEquiv.refl ℤ k)).toAddEquiv
+
+variable (R : Type) [Ring R]
 
 /-- The rational K-group `K_n(R)_ℚ` for `n ≥ 1`: the primitive part of `H_n(GL(R); ℚ)`.
 Its identification with `π_n(BGL(R)⁺) ⊗ ℚ` is cited (Milnor and Moore), not proved. -/
@@ -139,12 +167,7 @@ abbrev RationalK (n : ℕ) : Type := primitiveHomology ℚ (stableGL R) n
 
 /-- In degree 1 the definition agrees with `K_1(R) = GL(R) / E(R)`, tensored with `ℚ`. -/
 noncomputable def rationalKOneEquiv : RationalK R 1 ≃+ Additive (KOne R) ⊗[ℤ] ℚ :=
-  ((LinearEquiv.ofEq _ _ (primitiveHomology_one ℚ (stableGL R))).trans
-      Submodule.topEquiv).toAddEquiv.trans <|
-    (H1AddEquivOfIsTrivial (Rep.trivial ℚ (stableGL R) ℚ)).trans
-      (TensorProduct.congr
-        (MulEquiv.toAdditive (kOneEquivAbelianization R).symm).toIntLinearEquiv
-        (LinearEquiv.refl ℤ ℚ)).toAddEquiv
+  primitiveKOneEquiv ℚ R
 
 /-- For a Euclidean domain the rational `K_1` is the unit group tensored with `ℚ`. -/
 noncomputable def rationalKOneEquivUnits (E : Type) [EuclideanDomain E] [DecidableEq E] :

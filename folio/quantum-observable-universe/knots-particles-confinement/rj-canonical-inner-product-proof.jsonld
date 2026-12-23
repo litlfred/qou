@@ -18,6 +18,10 @@
     "papers/quantum-observable-universe/blocks/rem-markov-z-reconciliation",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
+  "cites": [
+    "references/rosso-jones1993",
+    "references/jones1987"
+  ],
   "text": "rj-canonical-inner-product-proof.md",
   "provenance": "authored"
 }

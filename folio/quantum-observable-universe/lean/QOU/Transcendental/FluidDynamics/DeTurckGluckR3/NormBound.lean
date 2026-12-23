@@ -23,7 +23,8 @@ open MeasureTheory Real
 
 /-- **DeTurck–Gluck Thm 7, the `ℝ³` clause**: `|BS(V)|_{L²(Ω)} ≤ R |V|_{L²(Ω)}`.
 
-Cited result: 0406276v1#theorem:7 -/
+Cited result: 0406276v1#theorem:7 (part; missing:
+that S^3 and H^3 satisfy the axioms assumed here) -/
 theorem deTurckGluckR3 : DeTurckGluckR3 := by
   intro Ω hΩ _ R hR hvol V hV
   have hV0 : 0 ≤ l2sq volume Ω V := integral_nonneg fun x => by positivity

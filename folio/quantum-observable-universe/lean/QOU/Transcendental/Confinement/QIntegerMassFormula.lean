@@ -60,14 +60,14 @@ noncomputable def binding_energy_bw (q m_e : ℝ) (Z N : ℕ)
 --   * THIS file, `lean/QOU/Interactions/QIntegerMassFormula.lean` — compiled by
 --     lake, and with **zero consumers in the compiled tree** (measured
 --     2026-08-29).
---   * `folio/quantum-observable-universe/mass-theory/q-integer-mass-formula.lean`
+--   * `folio/quantum-observable-universe/mass-archimedean-realisation/q-integer-mass-formula.lean`
 --     — outside `lean/`, so NOT compiled. It states `fits_AME` directly instead
 --     of forwarding it to `IsAMEValue.fits_bound`, and supplies no instance, so
 --     its `fits_AME_conditional` is genuinely conditional.
 --
 -- The two differ in exactly the field that carries the conjecture, so "the Lean
 -- says X" is ambiguous between them. A content block's `lean.ref` resolves
--- SIBLINGS FIRST, so `mass-theory/q-integer-mass-formula.ts` reaches the second
+-- SIBLINGS FIRST, so `mass-archimedean-realisation/q-integer-mass-formula.ts` reaches the second
 -- one, not this one; `wigner-coefficient-derivation.lean` binds the class from
 -- that same directory.
 --
@@ -194,7 +194,7 @@ agreement outright. With that field present, `fits_AME_conditional` reduces to
 Resolving that is an authorial choice, not a cleanup, because two rival versions
 of the class exist and they disagree about what is being claimed. The
 content-block sibling
-[`mass-theory/q-integer-mass-formula.lean`](../../../mass-theory/q-integer-mass-formula.lean)
+[`mass-archimedean-realisation/q-integer-mass-formula.lean`](../../../mass-archimedean-realisation/q-integer-mass-formula.lean)
 — which per AGENTS.md §0a *shadows* this file — has no `IsAMEValue` gate at all,
 no instance (honestly uninhabited), and states `fits_AME` over an **arbitrary
 real** `B_AME`, which is false as written. So deleting `fits_bound` here would

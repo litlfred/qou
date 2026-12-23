@@ -16,5 +16,3 @@ $$
   \mathfrak{m}(\varrho) \longrightarrow \infty
   \quad\text{as } d \downarrow \lvert \hbar_q \rvert.
 $$
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

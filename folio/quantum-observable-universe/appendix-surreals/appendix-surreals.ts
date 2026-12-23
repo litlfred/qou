@@ -235,6 +235,8 @@ export default chapter({
         "intro-surreals-archimedean-positivity",
         "os-reflection-positivity-from-reeb",
         "wenzl-positivity-implies-substrate-positivity",
+        "unitarity-does-not-fix-frobenius-positivity",
+        "unitarity-does-not-fix-frobenius-positivity-proof",
         "surreal-appendix-conclusion",
       ],
     }),

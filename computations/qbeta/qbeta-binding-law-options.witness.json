@@ -76,7 +76,7 @@
   "parameters": {
     "q0": "1.10997858275138080759166909561",
     "dps": 30,
-    "corpus_Q_beta_MeV": "0.78233340931",
+    "corpus_Q_beta_MeV": "0.78233355931",
     "E_0_MeV": "4.1859813632944758969",
     "E_0_expression": "m_e/(q0*(q0-1))",
     "multiplicative_law": "B = s.(tr_M(free) - tr_M(atom))",
@@ -224,13 +224,13 @@
     }
   },
   "provenance": {
-    "headSha": "685a290650d1c936a4ddbab83f5d8e0f42957442",
+    "headSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
     "producer": "computations/qbeta/qbeta_binding_law_options_probe.py",
-    "elapsed_sec": 1.197
+    "elapsed_sec": 0.958
   },
   "engine": "python",
-  "computedAt": "2026-12-22T17:28:44.608994+00:00",
+  "computedAt": "2026-12-22T22:15:42.368283+00:00",
   "scriptFile": "qbeta_binding_law_options_probe.py",
   "scriptHash": "40e0b83a3f04",
-  "commitSha": "685a290650d1c936a4ddbab83f5d8e0f42957442"
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

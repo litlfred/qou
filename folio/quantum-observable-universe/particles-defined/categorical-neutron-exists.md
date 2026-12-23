@@ -17,5 +17,3 @@ $$
 $$
 
 They differ over $\mathbb{Z}[q, q^{-1}]$, and over any integral domain in which $q^2 \ne 1$ and $y^3 - 3y^2 + 1 \ne 0$. So $\mathfrak{n}$ and $\mathfrak{p}$ have the same word and different labelled traces.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. The categorical identities hold over an abstract coefficient ring. Only the archimedean realization requires specialization.

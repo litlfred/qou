@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T16:45:35.258313+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2026-12-22T22:15:40.950912+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "chi3_is_multiplicative_on_the_generators_CONTROL",
@@ -139,11 +139,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2408,
+  "durationMs": 1457,
   "computation": "qbeta-admissible-functionals-bracket",
   "scriptFile": "qbeta_admissible_functionals_bracket_probe.py",
   "scriptHash": "3f86b9653ef1",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -152,13 +152,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
+    "cvxpy": "absent",
     "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
@@ -174,24 +174,24 @@
       "descends_under_D": false,
       "value_on_delta": "-0.187207194529378320729836545290980788975650514906271500863721",
       "Q_MeV": "0.783645827374621213074939751341396890525736441030294010156470",
-      "err_pct": "0.167756873093114545534012372753143176862806990519218448187286"
+      "err_pct": "0.167737667521076685095188869125554798224783957631194993619514"
     },
     "augmentation_(sigma->q)": {
       "functional": "augmentation  (sigma->q)",
       "descends_under_D": true,
       "value_on_delta": "-0.210199349900502936568794845696942029965574442560246746965312",
       "Q_MeV": "0.879890561260119838902965955941296576254288512481656522249092",
-      "err_pct": "12.4700224724089175691202408405677367216371209125470758746795"
+      "err_pct": "12.4700009080733856244991352218535287282163711226129022248670"
     },
     "Markov_trace": {
       "functional": "Markov trace  (z_D)",
       "descends_under_D": true,
       "value_on_delta": "-0.106235639848092790892141987160551894399375838398455711118223",
       "Q_MeV": "0.444700408521780409100962213024942779024902777364463898692091",
-      "err_pct": "-43.1571752874524559014371804337199105388794024984570170085492"
+      "err_pct": "-43.1571861861587754951396100010742898441567331663769556499545"
     },
     "E0_MeV": "4.18598136329447589694506215875900841014348689087960498278367",
-    "Q_codata_MeV": "0.782333409310000000000000000000000000000000000000000000000000",
+    "Q_codata_MeV": "0.782333559310000000000000000000000000000000000000000000000000",
     "markov_convention": "D canonical",
     "assertion_notes": [
       {
@@ -224,7 +224,7 @@
       },
       {
         "assertion": "the_INADMISSIBLE_one_is_the_one_that_matches",
-        "note": "(0.167756 % against 12.4700 % and 43.1571 % — more than an order of magnitude closer)"
+        "note": "(0.167737 % against 12.4700 % and 43.1571 % — more than an order of magnitude closer)"
       },
       {
         "assertion": "no_interpolating_weight_is_computed_here",

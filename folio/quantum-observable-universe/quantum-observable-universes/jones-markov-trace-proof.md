@@ -50,16 +50,26 @@ The two formulas for the trace are two sides of quantum Schur–Weyl duality \ci
 
 *The Temperley–Lieb quotient.* On $V \otimes V$ the operator $q - \check R$ is zero on $\mathrm{Sym}^2 V$ and $[2]_q$ on the line $\Lambda^2 V$. So on $V^{\otimes n}$ the operators $e_i = q - \check R_{i,i+1}$ satisfy $e_i^2 = [2]_q e_i$, and a direct computation on $V^{\otimes 3}$ gives $e_i e_{i \pm 1} e_i = e_i$. An element of $H_n$ that acts as zero on $V^{\otimes n}$ lies in the radical, since $\tau_n$ is computed on $V^{\otimes n}$. The Temperley–Lieb relations therefore hold in $H_n/\mathrm{rad}$ for the classes of $q - \sigma_i$, and there is a homomorphism $\mathrm{TL}_n(q) \to H_n/\mathrm{rad}$. It is surjective, because the $\sigma_i$ generate $H_n$. The dimensions agree: $\mathrm{TL}_n(q)$ has the Jones normal forms as a basis, and there are $C_n$ of them \cite{jones1987, temperley-lieb1971}, while $\dim H_n/\mathrm{rad} = \sum_{\ell(\lambda) \le 2} (\dim S_\lambda)^2$, and the two-row dimensions $\binom{n}{k} - \binom{n}{k-1}$ have squares summing to $C_n$. So the map is an isomorphism, and the dimensions are $2, 5, 14, 42, 132, 429$ for $n = 2, \dots, 7$.
 
-*Jones polynomial.* Conjugate braids have the same trace, by property 2. A positive stabilisation multiplies the trace by $z = q^2/[2]_q$, by property 3. For a negative one, $\sigma_n^{-1} = \sigma_n - (q - q^{-1})$ gives the factor $z - (q - q^{-1}) = q^{-2}/[2]_q$. The two factors differ only in the sign of the exponent of $q$, which is the sign of the crossing. So if $w(\beta)$ is the exponent sum of $\beta \in B_n$,
+*Jones polynomial.* At $t = q^{-2}$, $\sqrt t = -q^{-1}$ the Jones polynomial $L \mapsto V_L$ is the function of oriented links that is $1$ on the unknot and satisfies the skein relation
 
 $$
-P(\beta) = [2]_q^{\,n-1}\, q^{-2 w(\beta)}\, \mathrm{tr}_M(\rho_n(\beta))
+q^2\, V_+ - q^{-2}\, V_- = (q - q^{-1})\, V_0
 $$
 
-does not change under either Markov move, and by Markov's theorem it is an invariant of the closed braid $\hat\beta$. It equals $1$ on the unknot. Three braids that differ at one place, by $\sigma_i$, $\sigma_i^{-1}$ and nothing, satisfy
+for three links that differ in one place, by a positive crossing, a negative crossing and no crossing \cite{jones1987}. Two things are to be shown: any function $L \mapsto V_L$ of oriented links with these two properties is given on closed braids by the formula in the statement, and such a function exists.
+
+Let $V$ denote such a function. For a braid $\beta \in B_n$ with exponent sum $w$ put $u_n(\beta) = q^{2w}\, V_{\hat\beta}$. The factor $q^{2w}$ absorbs the coefficients of the skein relation, which becomes
 
 $$
-q^2\, P_+ - q^{-2}\, P_- = (q - q^{-1})\, P_0 ,
+u_n(\beta \sigma_i \gamma) - u_n(\beta \sigma_i^{-1} \gamma) = (q - q^{-1})\, u_n(\beta\gamma).
 $$
 
-because $\sigma_i - \sigma_i^{-1} = q - q^{-1}$. This is the skein relation of the Jones polynomial $V(t)$ at $t = q^{-2}$, $\sqrt t = -q^{-1}$, and together with the value on the unknot it determines $V$ \cite{jones1987}. $\square$
+This is the relation $\sigma_i - \sigma_i^{-1} = q - q^{-1}$ of the Hecke algebra, so $u_n$ extends to a linear functional on $H_n(\mathbb{C}, q)$. Now compare closures.
+
+- The closures of $\alpha\beta$ and $\beta\alpha$ are the same link, so $u_n(\alpha\beta) = u_n(\beta\alpha)$.
+- The closures of $\beta\sigma_n$ and $\beta\sigma_n^{-1}$ on $n+1$ strands are $\hat\beta$, so $u_{n+1}(\beta\sigma_n) = q^2\, u_n(\beta)$.
+- The skein relation at that added crossing reads $(q^2 - q^{-2})\, V_{\hat\beta} = (q - q^{-1})\, V_{\hat\beta \sqcup \bigcirc}$. Dividing by $q - q^{-1}$ gives $u_{n+1}(\beta) = [2]_q\, u_n(\beta)$ for $\beta$ regarded as a braid on $n+1$ strands. In particular $u_n(1) = [2]_q^{\,n-1}$.
+
+So the functionals $[2]_q^{\,1-n}\, u_n$ are compatible with $H_n \subset H_{n+1}$, are $1$ at the identity, and have properties 2 and 3 with $z = q^2/[2]_q$. By uniqueness they are $\mathrm{tr}_M$, which is the formula.
+
+For existence, colour the edges of a link diagram by the two weight vectors of the fundamental module. Weight each positive crossing by the matrix entry of $\check R$, each negative crossing by that of $\check R^{-1}$, and each full turn of an edge by $K = \mathrm{diag}(q, q^{-1})$, and let $Z$ be the sum over all colourings of the products of the weights. The braid relation, the inverse pair $\check R$, $\check R^{-1}$ and the partial trace computed above make $Z$ invariant under the Reidemeister moves, except that a kink of sign $\pm 1$ multiplies it by $q^{\pm 2}$. So $q^{-2w} Z$, with $w$ the sum of the signs of the crossings, is a function of oriented links. It has the skein relation because $\check R - \check R^{-1} = q - q^{-1}$, and its value on the unknot is $\mathrm{Tr}(K) = [2]_q$. Divided by $[2]_q$, it has both defining properties. $\square$
