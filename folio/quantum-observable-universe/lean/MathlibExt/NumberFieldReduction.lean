@@ -389,6 +389,65 @@ theorem exists_min (xs : ℕ → Fin N → 𝓞 K) {k : ℕ} (hk : k < N)
   obtain ⟨z₀, hz₀W, hz₀h, hz₀b, -⟩ := hr y₀ hy₀T.2 hB₀
   exact ⟨z₀, hz₀W, hz₀b, fun y' hy' => hz₀h.le.trans (hmin y' hy')⟩
 
+/-- **Size reduction.** Subtracting integral multiples of the first `k` vectors makes every
+Gram–Schmidt coefficient of `g y` along them at most `c` at every place, where `c` is a rounding
+constant of `𝓞 K` in `E`. -/
+theorem exists_size_reduced (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
+    (hli : LinearIndependent K fun i : Fin k => kvec (xs i)) {c : ℝ}
+    (hround : ∀ μ : mixedSpace K, ∃ α : 𝓞 K, ∀ w, normAtPlace w (μ - mixedEmbedding K (α : K)) ≤ c)
+    (y : Fin N → 𝓞 K) :
+    ∃ cs : ℕ → 𝓞 K, ∀ i < k, ∀ w, normAtPlace w (coef (gs (frame g xs) i)
+      (g (ivec ((1 : 𝓞 K) • y - ∑ l ∈ Finset.range k, cs l • xs l)))) ≤ c := by
+  set v := frame g xs
+  have hu := isUnit_dot_gs_lt g xs hli
+  set Z : (ℕ → 𝓞 K) → Fin N → mixedSpace K :=
+    fun cs => g (ivec ((1 : 𝓞 K) • y - ∑ l ∈ Finset.range k, cs l • xs l))
+  have hcoef_sub (o a b : Fin N → mixedSpace K) : coef o (a - b) = coef o a - coef o b := by
+    rw [coef, coef, coef, dot_sub_right, mul_sub]
+  have key : ∀ t ≤ k, ∃ cs : ℕ → 𝓞 K, (∀ l, l < k - t → cs l = 0) ∧
+      ∀ i, k - t ≤ i → i < k → ∀ w, normAtPlace w (coef (gs v i) (Z cs)) ≤ c := by
+    intro t
+    induction t with
+    | zero => exact fun _ => ⟨0, fun _ _ => rfl, fun i hi hik => absurd hik (by omega)⟩
+    | succ t ih =>
+      intro ht
+      obtain ⟨cs, hcs0, hcs⟩ := ih (Nat.le_of_succ_le ht)
+      set m := k - (t + 1)
+      have hm : m < k := by omega
+      obtain ⟨α, hα⟩ := hround (coef (gs v m) (Z cs))
+      set cs' : ℕ → 𝓞 K := fun l => if l = m then α else cs l
+      have hsum : ∑ l ∈ Finset.range k, cs' l • xs l =
+          ∑ l ∈ Finset.range k, cs l • xs l + α • xs m := by
+        have : ∀ l ∈ Finset.range k, cs' l • xs l =
+            cs l • xs l + (if l = m then α • xs m else 0) := by
+          intro l _
+          by_cases hl : l = m
+          · rw [hl]
+            simp [cs', hcs0 m (by omega)]
+          · simp [cs', hl]
+        rw [Finset.sum_congr rfl this, Finset.sum_add_distrib, Finset.sum_ite_eq',
+          if_pos (Finset.mem_range.mpr hm)]
+      have hZ : Z cs' = Z cs - mixedEmbedding K (α : K) • v m := by
+        simp only [Z, v, frame]
+        rw [hsum, sub_add_eq_sub_sub, ← map_smul, ← map_sub]
+        congr 1
+        funext j
+        simp [ivec]
+      refine ⟨cs', fun l hl => ?_, fun i hi hik w => ?_⟩
+      · have hlm : l ≠ m := by omega
+        simp only [cs', if_neg hlm]
+        exact hcs0 l (by omega)
+      · rw [hZ, hcoef_sub, coef_smul]
+        rcases Nat.lt_or_ge i (m + 1) with h | h
+        · have him : i = m := by omega
+          rw [him, coef_gs_v_self v (fun l hl => hu l (by omega)), mul_one]
+          exact hα w
+        · rw [coef_gs_v_of_lt v (fun l hl => hu l (by omega)) (by omega : m < i), mul_zero,
+            sub_zero]
+          exact hcs i (by omega) hik w
+  obtain ⟨cs, -, hcs⟩ := key k le_rfl
+  exact ⟨cs, fun i hi w => hcs i (by omega) hi w⟩
+
 end Frame
 
 end NumberField.mixedEmbedding
