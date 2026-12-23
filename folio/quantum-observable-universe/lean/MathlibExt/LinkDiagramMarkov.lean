@@ -1552,6 +1552,159 @@ theorem cloEq_rotate_some (i : Fin m) (s : Bool) (w : List (Option (Fin m × Boo
     · refine code_ext ?_ ?_ <;> simp [Q0, lx, cd, ofXs, ofJs, ea, eb, ← Multiset.singleton_add] <;> try abel
     · refine code_ext ?_ ?_ <;> simp [Q0, lx, cd, ofXs, ofJs, ea, eb, hZa, hZb, ← Multiset.singleton_add] <;> try abel
 
+/-! ### Stabilisation -/
+
+/-- A letter on `m + 1` strands read on `m + 2` strands. -/
+def stL : Option (Fin m × Bool) → Option (Fin (m + 1) × Bool) := Option.map (Prod.map Fin.castSucc id)
+
+omit [DecidableEq E] in
+theorem univ_cs : (Finset.univ.val : Multiset (Fin (m + 2))) =
+    (Finset.univ.val : Multiset (Fin (m + 1))).map Fin.castSucc + {Fin.last (m + 1)} := by
+  refine Multiset.Nodup.ext (Finset.nodup _) ?_ |>.2 fun p => ?_
+  · refine Multiset.nodup_add.2 ⟨(Finset.nodup _).map (Fin.castSucc_injective _),
+      Multiset.nodup_singleton _, Multiset.disjoint_left.2 fun {x} hx hx' => ?_⟩
+    obtain ⟨y, _, rfl⟩ := Multiset.mem_map.1 hx
+    exact Fin.castSucc_ne_last y (Multiset.mem_singleton.1 hx')
+  · simp only [Finset.mem_val, Finset.mem_univ, Multiset.mem_add, Multiset.mem_map, true_and,
+      Multiset.mem_singleton, true_iff]
+    rcases Fin.eq_castSucc_or_eq_last p with ⟨q, rfl⟩ | rfl
+    · exact .inl ⟨q, rfl⟩
+    · exact .inr rfl
+
+omit [DecidableEq E] in
+theorem others_cs (i : Fin m) :
+    others (i.castSucc : Fin (m + 1)) = (others i).map Fin.castSucc + {Fin.last (m + 1)} := by
+  refine Multiset.Nodup.ext (Finset.nodup _) ?_ |>.2 fun p => ?_
+  · refine Multiset.nodup_add.2 ⟨(Finset.nodup _).map (Fin.castSucc_injective _),
+      Multiset.nodup_singleton _, Multiset.disjoint_left.2 fun {x} hx hx' => ?_⟩
+    obtain ⟨y, _, rfl⟩ := Multiset.mem_map.1 hx
+    exact Fin.castSucc_ne_last y (Multiset.mem_singleton.1 hx')
+  · show p ∈ others (i.castSucc : Fin (m + 1)) ↔ _
+    rw [mem_others, Multiset.mem_add, Multiset.mem_map, Multiset.mem_singleton]
+    rcases Fin.eq_castSucc_or_eq_last p with ⟨q, rfl⟩ | rfl
+    · have : (i.castSucc : Fin (m + 1)).succ = i.succ.castSucc := Fin.ext (by simp)
+      rw [this]
+      constructor
+      · rintro ⟨h1, h2⟩
+        exact .inl ⟨q, mem_others.2 ⟨fun e => h1 (by rw [e]), fun e => h2 (by rw [e])⟩, rfl⟩
+      · rintro (⟨r, hr, e⟩ | e)
+        · have := Fin.castSucc_injective _ e; subst this
+          obtain ⟨h1, h2⟩ := mem_others.1 hr
+          exact ⟨fun e' => h1 (Fin.castSucc_injective _ e'), fun e' => h2 (Fin.castSucc_injective _ e')⟩
+        · exact absurd e (Fin.castSucc_ne_last q)
+    · refine iff_of_true ⟨fun e => Fin.castSucc_ne_last _ e.symm, fun e => ?_⟩ (.inr rfl)
+      have := congrArg Fin.val e
+      simp at this
+      omega
+
+omit [DecidableEq E] in
+theorem lc_stL (x : Option (Fin m × Bool)) (T B : Fin (m + 2) → E) :
+    lc (stL x) T B = lc x (T ∘ Fin.castSucc) (B ∘ Fin.castSucc) +
+      cd 0 {(T (Fin.last (m + 1)), B (Fin.last (m + 1)), 0)} := by
+  rcases x with _ | ⟨i, b⟩
+  · refine code_ext (by simp [stL, lc, ic, cd]) ?_
+    simp only [stL, Option.map_none, lc, ic, cd, add_js, univ_cs, Multiset.map_add, Multiset.map_map,
+      Multiset.map_singleton]
+    try rfl
+  · refine code_ext ?_ ?_
+    · simp only [stL, Option.map_some, Prod.map, id, lc, cd, add_xs, add_zero]
+      congr 1
+    · simp only [stL, Option.map_some, Prod.map, id, lc, cd, add_js, lj, others_cs, Multiset.map_add,
+        Multiset.map_map, Multiset.map_singleton]
+      try rfl
+
+/-- The joins down one column `c 0 → c 1 → ⋯ → c n`. -/
+def col (c : ℕ → E) (n : ℕ) : List (E × E × ℤ) := (List.range n).map fun k => (c k, c (k + 1), 0)
+
+omit [DecidableEq E] in
+theorem col_succ (c : ℕ → E) (n : ℕ) : col c (n + 1) = (c 0, c 1, 0) :: col (fun k => c (1 + k)) n := by
+  simp only [col, List.range_succ_eq_map, List.map_cons, List.map_map]
+  congr 1
+  refine List.map_congr_left fun k _ => ?_
+  simp [Nat.add_comm]
+
+omit [DecidableEq E] in
+/-- **The levels of a stabilised word**: its code on `m + 2` strands is the code of the word on
+`m + 1` strands, and the joins down the last strand. -/
+theorem wc_stL (w : List (Option (Fin m × Bool))) (ρ : ℕ → Fin (m + 2) → E) :
+    wc (w.map stL) ρ = wc w (fun k => ρ k ∘ Fin.castSucc) +
+      cd 0 ↑(col (fun k => ρ k (Fin.last (m + 1))) w.length) := by
+  induction w generalizing ρ with
+  | nil => exact code_ext (by simp [wc, cd]) (by simp [wc, cd, col])
+  | cons x w ih =>
+    simp only [List.map_cons, wc, lc_stL, ih, List.length_cons, col_succ]
+    have : sh (fun k => ρ k ∘ Fin.castSucc) 1 = fun k => ρ (1 + k) ∘ Fin.castSucc := rfl
+    rw [this]
+    refine code_ext (by simp [cd, sh] <;> abel) ?_
+    simp only [add_js, cd, sh, ← Multiset.cons_coe, ← Multiset.singleton_add]
+    abel
+
+/-- Rename `c 1, …, c n` to `c 0`. -/
+def cr (c : ℕ → E) (n : ℕ) (x : E) : E := if ∃ k < n, c (k + 1) = x then c 0 else x
+
+/-- **A column of joins contracts**, renaming its edges to the first. -/
+theorem colAbsorb [Fintype E] (c : ℕ → E) (n : ℕ) (hinj : ∀ k k', k ≤ n → k' ≤ n → c k = c k' → k = k')
+    (D : Code E) (hD : ∀ k, 1 ≤ k → k < n → ¬ D.Occurs (c k)) (hn : 0 < n → D.Occurs (c n)) :
+    ReidemeisterEquiv ⟨E, D + cd 0 ↑(col c n)⟩ ⟨E, D.map (cr c n)⟩ := by
+  induction n generalizing D with
+  | zero =>
+    have : cr c 0 = id := funext fun x => by simp [cr]
+    rw [this, Code.map_id]
+    exact .of_eq (.refl _) (code_ext (by simp [cd]) (by simp [cd, col])) rfl
+  | succ n ih =>
+    have hc : ∀ k, k < n + 1 → c (k + 1) ≠ c 0 := fun k hk e => by
+      have := hinj _ _ (by omega) (by omega) e; omega
+    set D' := D + cd 0 {(c n, c (n + 1), 0)}
+    have key := ih (fun k k' hk hk' e => hinj k k' (by omega) (by omega) e) D'
+      (fun k hk hkn h => by
+        rw [occurs_add] at h
+        rcases h with h | ⟨_, h, _⟩ | ⟨j, hj, hm⟩
+        · exact hD k hk (by omega) h
+        · simp [cd] at h
+        · simp only [cd, Multiset.mem_singleton] at hj; subst hj
+          rcases hm with hm | hm
+          · have := hinj _ _ (by omega) (by omega) hm; omega
+          · have := hinj _ _ (by omega) (by omega) hm; omega)
+      (fun _ => (occurs_add _ _ _).2 (.inr (.inr ⟨(c n, c (n + 1), 0), by simp [cd], .inl rfl⟩)))
+    have e1 : D + cd 0 ↑(col c (n + 1)) = D' + cd 0 ↑(col c n) := by
+      refine code_ext (by simp [D', cd]) ?_
+      simp only [D', col, List.range_succ, List.map_append, List.map_cons, List.map_nil, add_js, cd,
+        ← Multiset.coe_add, Multiset.coe_singleton]
+      abel
+    refine (key.of_eq e1 rfl).trans ?_
+    have hcn : cr c n (c n) = c 0 := by
+      rcases Nat.eq_zero_or_pos n with rfl | hpos
+      · simp [cr]
+      · rw [cr, if_pos ⟨n - 1, by omega, by rw [Nat.sub_add_cancel hpos]⟩]
+    have hcn1 : cr c n (c (n + 1)) = c (n + 1) := by
+      rw [cr, if_neg]
+      rintro ⟨k, hk, e⟩
+      have := hinj _ _ (by omega) (by omega) e; omega
+    have e2 : D'.map (cr c n) = cd 0 0 + D.map (cr c n) + cd 0 {(c 0, c (n + 1), 0)} := by
+      refine code_ext (by simp [D', Code.map, cd]) ?_
+      simp [D', Code.map, cd, Prod.map, hcn, hcn1]
+    rw [e2]
+    have ab := absorb (cd 0 0) (D.map (cr c n)) (c 0) (c (n + 1)) (fun e => hc n (by omega) e)
+      (fun h => by rcases h with ⟨_, h, _⟩ | ⟨_, h, _⟩ <;> simp [cd] at h)
+      (by rw [← hcn1]; exact occurs_map_of _ (hn (by omega))) _ (.inl rfl)
+    refine ab.of_eq rfl ?_
+    have h0 : ∀ X : Code E, cd 0 0 + X = X := fun X => code_ext (by simp [cd]) (by simp [cd])
+    rw [h0, Code.map_map]
+    refine Code.map_congr_occurs _ _ _ fun x _ => ?_
+    simp only [Function.comp_apply, cr]
+    by_cases h1 : ∃ k < n, c (k + 1) = x
+    · rw [if_pos h1, if_pos (let ⟨k, hk, e⟩ := h1; ⟨k, by omega, e⟩)]
+      exact Function.update_of_ne (fun e => hc n (by omega) e.symm) _ _
+    · rw [if_neg h1]
+      by_cases h2 : x = c (n + 1)
+      · subst h2; rw [Function.update_self, if_pos ⟨n, by omega, rfl⟩]
+      · rw [Function.update_of_ne h2, if_neg]
+        · rfl
+        · rintro ⟨k, hk, e⟩
+          rcases Nat.lt_succ_iff_lt_or_eq.1 hk with hk | rfl
+          · exact h1 ⟨k, hk, e⟩
+          · exact h2 e.symm
+
 end Markov
 
 end PLDiagram
