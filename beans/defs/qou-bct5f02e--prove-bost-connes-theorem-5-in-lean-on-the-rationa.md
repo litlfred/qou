@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T01:10:28Z
-updated_at: 2026-12-23T05:21:35Z
+updated_at: 2026-12-23T05:21:49Z
 ---
 
 `bost-connes1995#theorem:5` was a named hypothesis (`BostConnes.BostConnesThm5`) with the set of extreme states and the Galois action as parameters. No block of the paper cites it.
@@ -52,6 +52,11 @@ Proposition 8 (a) for the Toeplitz C*-algebra is proved as well (`bostConnesProp
 ## 2026-12-23, backlog lane 2 (evening)
 
 2026-12-23 05:10Z: the last part is proved in Lean on branch lane2-wave9 (commit 129a115a45, not pushed yet, waits for the owner's card cmsg_01H9cBvdoT3vcjHkS7QAyTqgE8XsjGtbF4SCQXpFNK3nbF): TypeThree.bostConnesThm5_typeThree, for 0 < beta <= 1 the von Neumann algebra of the KMS state is a factor whose modular flows all have Connes spectrum R (type III_1). Axioms: propext, Classical.choice, Quot.sound. Open: independent reading, merge. Counter drain: qou-bcdrlsnx.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+2026-12-23: independent reading done: correct and faithful; one correction (exclude the zero space) made in e7efddb1a6. KG check and paper preflight pass on the branch merged with main. Waits for the owner's card.
 
 
 ## 2026-12-23, backlog lane 2 (evening)
