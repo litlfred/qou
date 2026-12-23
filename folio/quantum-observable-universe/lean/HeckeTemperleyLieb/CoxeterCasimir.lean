@@ -167,7 +167,6 @@ theorem casimir_intertwine {z u : B → K} {a b : B → A} (hA : IsBraidFamily M
     (hB : IsBraidFamily M b) (ha : ∀ s, a s * a s = z s • a s + u s • (1 : A))
     (hb : ∀ s, u s • (b s * b s) = z s • b s + 1) (s : B) :
     a s * casimir cs a b = casimir cs a b * (u s • b s) := by
-  classical
   rw [← sub_eq_zero, casimir, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib]
   have key : ∀ w : W, cs.length (cs.simple s * w) = cs.length w + 1 →
       (a s * (wprod cs a w * wprod cs b w⁻¹) - wprod cs a w * wprod cs b w⁻¹ * (u s • b s)) +
