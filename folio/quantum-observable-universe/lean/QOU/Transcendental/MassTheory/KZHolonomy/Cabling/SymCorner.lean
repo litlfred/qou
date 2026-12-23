@@ -63,7 +63,7 @@ theorem kzSymCorner_eq_pBlocks (c κ : ℂ)
               (innerRes_equivariant (permResid_equivariant (blockPermRep 2 m k) c) a) (σ i) :
               (MatN 2 (len m k))ˣ) : MatN 2 (len m k))) =
         strandBraid (d := 2) (qC κ) (qC κ)⁻¹ ⟨(k + 1) * a + i, inBlock_lt a i⟩ * U) ∧
-      toEnd ℂ (len m k) 2 ((U : MatN 2 (len m k)) *
+      toEnd ℂ (ColorConfig (len m k) 2) ((U : MatN 2 (len m k)) *
           innerSymNorm (blockPermRep 2 m k) (algebraMap ℂ (MatN 2 (len m k)) w) *
           ((U⁻¹ : (MatN 2 (len m k))ˣ) : MatN 2 (len m k))) =
         pBlocks (qC κ + (qC κ)⁻¹) (cupTL (n := len m k) (qC κ) (qC κ)⁻¹) k (m + 1) := by
@@ -118,7 +118,7 @@ theorem kzSymCorner_eq_pBlocks (c κ : ℂ)
     rw [hXdef, mul_assoc, mul_assoc, h', ← mul_assoc e, mul_smul_comm, hθr a i, smul_smul,
       hscal, smul_mul_assoc, mul_smul_comm, ← mul_assoc]
   -- the same on the linear maps
-  set E := toEnd ℂ (len m k) 2 X
+  set E := toEnd ℂ (ColorConfig (len m k) 2) X
   have hcup : ∀ a, a < m + 1 → ∀ i, 1 ≤ i → i ≤ k →
       ∃ g : Fin (len m k), a * (k + 1) + i = g.val + 1 ∧
         jEnd ℂ q q⁻¹ 2 g * E = q • E ∧ E * jEnd ℂ q q⁻¹ 2 g = q • E := by
@@ -137,18 +137,18 @@ theorem kzSymCorner_eq_pBlocks (c κ : ℂ)
     rw [hg, cupTL_succ, cup, mul_sub, hjr, mul_smul_comm, mul_one, sub_self]
   -- the rank
   have hw0 : IsUnit w := isUnit_of_mul_eq_one _ _ hw
-  have hEeq : E = (toEnd ℂ (len m k) 2 Uu * toEnd ℂ (len m k) 2 (algebraMap ℂ _ w)) *
-      toEnd ℂ (len m k) 2 (innerSym ρ) * toEnd ℂ (len m k) 2 Ui := by
+  have hEeq : E = (toEnd ℂ (ColorConfig (len m k) 2) Uu * toEnd ℂ (ColorConfig (len m k) 2) (algebraMap ℂ _ w)) *
+      toEnd ℂ (ColorConfig (len m k) 2) (innerSym ρ) * toEnd ℂ (ColorConfig (len m k) 2) Ui := by
     simp only [E, hXdef, hedef, innerSymNorm, map_mul, mul_assoc]
   have hrank : Fintype.card {c : ColorConfig (len m k) 2 // Sorted (inBlockGens (len m k) k) c} ≤
       Module.finrank ℂ (LinearMap.range E) := by
-    have ha : IsUnit (toEnd ℂ (len m k) 2 Uu * toEnd ℂ (len m k) 2 (algebraMap ℂ _ w)) :=
-      (U.isUnit.map (toEnd ℂ (len m k) 2)).mul
-        ((hw0.map (algebraMap ℂ (MatN 2 (len m k)))).map (toEnd ℂ (len m k) 2))
-    have hb : IsUnit (toEnd ℂ (len m k) 2 Ui) := (U⁻¹).isUnit.map (toEnd ℂ (len m k) 2)
+    have ha : IsUnit (toEnd ℂ (ColorConfig (len m k) 2) Uu * toEnd ℂ (ColorConfig (len m k) 2) (algebraMap ℂ _ w)) :=
+      (U.isUnit.map (toEnd ℂ (ColorConfig (len m k) 2))).mul
+        ((hw0.map (algebraMap ℂ (MatN 2 (len m k)))).map (toEnd ℂ (ColorConfig (len m k) 2)))
+    have hb : IsUnit (toEnd ℂ (ColorConfig (len m k) 2) Ui) := (U⁻¹).isUnit.map (toEnd ℂ (ColorConfig (len m k) 2))
     rw [hEeq, LinearMap.finrank_range_mul_mul ha hb]
     have h := card_sorted_le_finrank_symm (m := m) (k := k) ℂ
-    rw [← toLin'_innerSym_pairRep] at h
+    rw [← toEnd_innerSym_pairRep] at h
     exact h
   have hEi : IsIdempotentElem E := by
     unfold IsIdempotentElem; rw [← map_mul, hX.eq]

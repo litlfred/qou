@@ -8,23 +8,22 @@ import MathlibExt.KZHolonomy.InnerPerm
 /-!
 # Jimbo's braiding and permutation matrices, read as linear maps
 
-`strandBraid q qi a` (`TensorEmbeddingGL`) is Jimbo's `Ř` at the sites `a, a+1` of `(R^d)^{⊗(m+1)}` as a
-matrix; `jEnd R q qi d a` (`Sl3JimboTower`) is the same operator on functions of colourings, with no
-matrix. **`toLin'_strandBraid`**: `Matrix.toLin' (strandBraid q qi a) = jEnd R q qi d a`, for every
-`d`. The matrix sum over colourings collapses to the four colours of the two sites
-(`sum_collapse`); of those only the colouring itself and its swap contribute.
+**`toEnd`** is the algebra isomorphism from matrices indexed by a finite type `ι` to linear maps
+of functions on `ι`, and **`toEnd_apply`** says how it acts: `toEnd M f c = Σ_b M c b f(b)`. Every
+other statement is about `toEnd`, so this file names matrices only in those two.
 
-**`toEnd`** is the algebra isomorphism of matrices on colourings with linear maps of functions
-of colourings; `toEnd_strandBraid` restates the first result through it.
+* **`toEnd_strandBraid`**: `strandBraid q qi a` (`TensorEmbeddingGL`), Jimbo's `Ř` at the sites
+  `a, a+1` of `(R^d)^{⊗(m+1)}`, is `jEnd R q qi d a` (`Sl3JimboTower`), the same operator on
+  functions of colourings, for every `d`. The sum over colourings collapses to the four colours
+  of the two sites (`sum_collapse`); of those only the colouring itself and its swap contribute.
+* **`toEnd_sum_permRepN`**: for a group `G` mapped into the permutations of the sites, the sum of
+  the permutations `permRepN (ρ g)` is the symmetriser `MathlibExt.PermSymm.symm` of the action
+  `g • c = c ∘ ρ(g⁻¹)` on colourings (`siteAction`).
+* **`toEnd_innerSym_pairRep`**: the sum of the in-block permutations of `m + 1` blocks of `k + 1`
+  sites is the symmetriser of the in-block permutations acting through `blockSite`.
 
-**`toLin'_sum_permRepN`**: for a group `G` mapped into the permutations of the sites, the sum of
-the permutation matrices `permRepN (ρ g)` is the symmetriser `MathlibExt.PermSymm.symm` of the
-action `g • c = c ∘ ρ(g⁻¹)` on colourings (`siteAction`).
-
-This file is the one bridge from the matrix statements of the Kohno–Drinfeld comparison to the
+This file is the one bridge from the Kohno–Drinfeld comparison, stated with matrices, to the
 matrix-free Temperley–Lieb and Jones–Wenzl lemmas of the spin-`j` corner step.
-**`toLin'_innerSym_pairRep`**: the sum of the in-block permutations of `m + 1` blocks of `k + 1`
-sites is the symmetriser of the in-block permutations acting on colourings through `blockSite`.
 -/
 
 set_option autoImplicit false
@@ -34,14 +33,23 @@ namespace QOU.IwahoriHecke.TensorEmbedGL
 open HeckeTemperleyLieb.Sl3JimboTower HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
   QOU.MassTheory.BridgeASl3Tower
 
+/-- Matrices indexed by `ι`, as linear maps of functions on `ι`. -/
+noncomputable abbrev toEnd (R : Type*) [CommRing R] (ι : Type*) [Fintype ι] [DecidableEq ι] :
+    Matrix ι ι R ≃ₐ[R] Module.End R (ι → R) :=
+  Matrix.toLinAlgEquiv'
+
+theorem toEnd_apply {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (M : Matrix ι ι R) (f : ι → R) (c : ι) : toEnd R ι M f c = ∑ b, M c b * f b :=
+  rfl
+
 variable {R : Type*} [CommRing R] (q qi : R) {d m : ℕ}
 
-/-- **Jimbo's matrix generator is the matrix-free one.** -/
-theorem toLin'_strandBraid (a : Fin m) :
-    Matrix.toLin' (strandBraid (d := d) q qi a) = jEnd R q qi d a := by
+/-- **Jimbo's generator is the matrix-free one.** -/
+theorem toEnd_strandBraid (a : Fin m) :
+    toEnd R (ColorConfig m d) (strandBraid (d := d) q qi a) = jEnd R q qi d a := by
   have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ a).ne
   refine LinearMap.ext fun f => funext fun c => ?_
-  rw [Matrix.toLin'_apply, jEnd_apply, Matrix.mulVec, dotProduct, strandBraid, braidAt,
+  rw [toEnd_apply, jEnd_apply, strandBraid, braidAt,
     sum_collapse hij c (fun b => embedPair a.castSucc a.succ (rCheckN q qi) c b * f b)
       (fun b hb => by dsimp only; rw [embedPair_apply, if_neg hb, zero_mul])]
   simp only [embedPair_apply_update hij]
@@ -65,26 +73,17 @@ theorem toLin'_strandBraid (a : Fin m) :
       hswap]
     simp [jimboDiag, hp, hpp]
 
-/-- Matrices on colourings, as linear maps of functions of colourings. -/
-noncomputable abbrev toEnd (R : Type*) [CommRing R] (n d : ℕ) :
-    Matrix (ColorConfig n d) (ColorConfig n d) R ≃ₐ[R] Module.End R (V R n d) :=
-  Matrix.toLinAlgEquiv'
-
-theorem toEnd_strandBraid (a : Fin m) :
-    toEnd R m d (strandBraid (d := d) q qi a) = jEnd R q qi d a :=
-  toLin'_strandBraid q qi a
-
 end QOU.IwahoriHecke.TensorEmbedGL
 
 namespace QOU.Mass.KohnoAssemblyGL
 
-open MathlibExt.PermSymm
+open MathlibExt.PermSymm QOU.IwahoriHecke.TensorEmbedGL
 
 variable {R : Type*} [CommRing R] {d k : ℕ}
 
-theorem toLin'_permRepN_apply (σ : Equiv.Perm (Fin k)) (f : (Fin k → Fin d) → R)
-    (c : Fin k → Fin d) : Matrix.toLin' (permRepN (R := R) (d := d) σ) f c = f (c ∘ σ) := by
-  rw [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Finset.sum_eq_single (c ∘ σ)]
+theorem toEnd_permRepN_apply (σ : Equiv.Perm (Fin k)) (f : (Fin k → Fin d) → R)
+    (c : Fin k → Fin d) : toEnd R (Fin k → Fin d) (permRepN (R := R) (d := d) σ) f c = f (c ∘ σ) := by
+  rw [toEnd_apply, Finset.sum_eq_single (c ∘ σ)]
   · simp [permRepN]
   · intro b _ hb; simp [permRepN, hb]
   · simp
@@ -99,16 +98,16 @@ theorem toLin'_permRepN_apply (σ : Equiv.Perm (Fin k)) (f : (Fin k → Fin d) �
     rw [mul_inv_rev, map_mul, Equiv.Perm.mul_apply]
 
 /-- **The permutation matrices sum to the symmetriser of the site action.** -/
-theorem toLin'_sum_permRepN {G : Type*} [Group G] [Fintype G] (ρ : G →* Equiv.Perm (Fin k)) :
+theorem toEnd_sum_permRepN {G : Type*} [Group G] [Fintype G] (ρ : G →* Equiv.Perm (Fin k)) :
     letI := siteAction (d := d) ρ
-    Matrix.toLin' (∑ g : G, permRepN (R := R) (d := d) (ρ g)) =
+    toEnd R (Fin k → Fin d) (∑ g : G, permRepN (R := R) (d := d) (ρ g)) =
       MathlibExt.PermSymm.symm (R := R) (G := G) (X := Fin k → Fin d) := by
   letI := siteAction (d := d) ρ
   refine LinearMap.ext fun f => funext fun c => ?_
   rw [map_sum, MathlibExt.PermSymm.symm, LinearMap.coeFn_sum, LinearMap.coeFn_sum, Finset.sum_apply,
     Finset.sum_apply, Finset.sum_apply, Finset.sum_apply]
   refine Finset.sum_congr rfl fun g _ => ?_
-  rw [toLin'_permRepN_apply]
+  rw [toEnd_permRepN_apply]
   show f (c ∘ ρ g) = f (c ∘ ρ g⁻¹⁻¹)
   rw [inv_inv]
 
@@ -125,12 +124,12 @@ theorem blockSite_finProdFinEquiv (m k : ℕ) (τ : Fin (m + 1) → Equiv.Perm (
   simp [blockSite, Equiv.permCongr_apply]
 
 /-- **The in-block symmetriser is the symmetriser of the in-block site action.** -/
-theorem toLin'_innerSym_pairRep (m k : ℕ) :
+theorem toEnd_innerSym_pairRep (m k : ℕ) :
     letI := siteAction (d := d) (blockSite m k)
-    Matrix.toLin' (KZHolonomy.General.innerSym
+    toEnd R (Fin ((m + 1) * (k + 1)) → Fin d) (KZHolonomy.General.innerSym
         (KZHolonomy.General.pairRep (m := m) (k := k) (permRepN (R := R) (d := d)))) =
       MathlibExt.PermSymm.symm (R := R) (G := Fin (m + 1) → Equiv.Perm (Fin (k + 1)))
         (X := Fin ((m + 1) * (k + 1)) → Fin d) :=
-  toLin'_sum_permRepN (blockSite m k)
+  toEnd_sum_permRepN (blockSite m k)
 
 end QOU.Mass.KohnoAssemblyGL
