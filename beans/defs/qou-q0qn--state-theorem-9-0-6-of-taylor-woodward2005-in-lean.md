@@ -31,3 +31,11 @@ Places that cite it:
 - A Lean pull request has litlfred's yes on a card first.
 
 2026-12-23T22:20Z, claimed by "Prove cited information and knot results in Lean" (lane R5-N7). Order: check the seven formulas of the theorem numerically, write the statement, second reader, then the proof from the three-term recurrence of the 6j symbols (MathlibExt/QuantumSixJ/RacahRecurrence.lean).
+
+2026-12-23T22:14Z, lane R5-N7: **the printed theorem is wrong in three places**, each checked numerically with the 6j symbols themselves (40 to 60 digits, scripts num.py, num2.py, chk.py in /mnt/project-files/milestone-drain-2026-12-22/round5/taylor-woodward/):
+
+- (a) the phase is r/(2 pi) (sum theta l - 2 Vol), not + 2 Vol, with exterior angles. The Schläfli formula in Prop. "(schlafli)" of the paper has the same sign slip for kappa = -1.
+- (b) the constant is 3^(-2/3), as in Ai(0), not 3^(-1/3). Two flat tetrahedra: 1.1904 and 1.3337 (extrapolated) against 1.1906 and 1.3335 with 3^(-2/3), and 1.717 and 1.923 as printed.
+- (f) fails for j_01 = j_23 = 0, where s(k) is of order 1/r. It holds when three vertices coincide.
+
+The corrected statement is `QOU.TaylorWoodward.HyperbolicAsymptotics` (S.lean in that directory; compiles, no proof). The one block that cites the theorem uses only the reading of the edge length, which is not affected. Sent to the second reader; no proof before the signature.
