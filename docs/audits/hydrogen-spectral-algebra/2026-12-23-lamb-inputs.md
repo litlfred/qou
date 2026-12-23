@@ -81,7 +81,9 @@ Now `p` is the scale of the 2s state, so `4p²` is one rydberg (times `Z²`), th
 
    The norm `1/(4p³)` and `⟨v, (H − E)v⟩ = 2/p` are `dipTwo_norm` and `dipTwo_form`.
 
-A numerical evaluation of the right side, outside Lean, gives 2.81176989312056, the known value of `ln k₀(2S)`.
+A numerical evaluation of the right side, outside Lean, gives 2.811769893120563515, by two different quadratures. Jentschura and Mohr
+([hep-ph/0405137](https://arxiv.org/pdf/hep-ph/0405137), eq. 5b) print 2.811 769 893 120 563 520(1). The two agree to 17 digits and differ in the
+18th by more than the stated error; the cause of that last difference was not looked for.
 
 The 1s lemmas were restated at an independent coupling for this, and the 1s results are now special cases (`resC_ode`, `matC_hasSum`,
 `pairing_power`, `energy_cov`, `cutoff_limit`). For `nS` with `n ≥ 3` the integral needs principal values at the lower levels, and is not done.
