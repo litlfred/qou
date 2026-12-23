@@ -119,3 +119,16 @@ On `claude/k-one-any-ring-2026-12-22`, stacked on #17764, no PR until the owner 
 Reports from the other threads, not re-checked here: homological stability proved for Dedekind domains, range 4*(q+1) <= n, on `claude/project-thread-7txkb2`; relative Lie algebra cohomology at real and complex places, degrees n <= N, on `claude/project-thread-uq78o9`; reduction theory and finite covolume for SL_n(Z) on `claude/siegel-covolume-2026-12-23`; H_n of free groups and the acyclic cover functor on `claude/project-thread-zdegiz`.
 
 Interfaces fixed today: the ranks come from dimensions alone (Milnor-Moore), so no cup product or named generators are needed; the reduction theory has to be done for GL_N(O_F) inside G^1 with a finite set of cusps, since the Z case only gives F = Q.
+
+**2026-12-23, 02:35Z. Where each part stands.** Items marked (reported) are from the thread that did them and were not re-checked here.
+
+- Merged: K1 along local homomorphisms (#17813), homological stability (#17826, qou-hstb, reported range 2q+3 <= n for Dedekind domains), Milnor-Moore structure theorem (#17867, reported).
+- Relative Lie algebra cohomology and the rank count: proved (reported), PR #17904.
+- Vanishing in low degree (Matsushima, Kuga): proved in Lean (reported), 4q < N+2 at real and 4q < 2N at complex places. The paper argument, `slice-7f-vanishing.md`, was checked by hand here.
+- Injectivity: paper proof `slices-7a-7d-proof.md` checked by hand here; Lean needs the growth of the cutoff function on Siegel sets.
+- Reduction theory over a number field: Siegel cover proved (reported, `claude/project-thread-snidov`); finitely many overlaps and finite Haar measure are next.
+- Weak L2 decomposition: smoothing, the dictionary between forms and equivariant functions, and the analytic statements (a)-(c) are being proved.
+- K_n(R): the topological definition stays. The rational Hurewicz step is not started; missing lemmas in `/mnt/project-files/milnor-moore/rational-hurewicz-plan.md`. Until it is proved, K_n(R) (x) Q = RationalK is a hypothesis and Borel's theorem is not finished.
+- O_F to F: bean qou-kofk. It needs the stable theorem for every group commensurable with GL_N(O_F), compatible with inclusions and with conjugation by GL_N(F).
+
+Side task: PR #17812 (quasi-zeros) is held. An independent review found that UGB Theorem 2 links to `theorem2_free`, whose hypotheses differ from the statement; the owner has a card.
