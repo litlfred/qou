@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T14:37:03.359545+00:00",
-  "commitSha": "b8af4a442c6e575f8549f0af1de1111d52c95f17",
+  "computedAt": "2026-12-23T16:32:56.602997+00:00",
+  "commitSha": "b58e9ffb4bb11e97804dbfc56a4c75b280749a4c",
   "assertions": [
     {
       "name": "fcc_discrete_poisson_green_identities",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 79335,
+  "durationMs": 80584,
   "computation": "annular-blob-coulomb-and-sylvester-qvalue-probe",
   "scriptFile": "annular_blob_coulomb_and_sylvester_qvalue_probe.py",
   "scriptHash": "9766772c4b59",
-  "scriptCommitSha": "ee69a8353cc2466c7c0e159720845a44a43efe79",
+  "scriptCommitSha": "d78fdba89303270f5ac51a459fe66d00773f7345",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -59,9 +59,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
