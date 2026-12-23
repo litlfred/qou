@@ -21,4 +21,4 @@
 
 *Branch points.* The sheet map sends a small loop around a simple zero of the discriminant to a conjugate of a standard generator of $B_3$. A representation sends conjugate elements to conjugate operators. $\square$
 
-The intertwiner is not claimed to commute with the strand braidings $\check R_{12}, \check R_{23}$ on $(\mathbb{C}^3)^{\otimes 3}$, and it is not claimed that the quantum Weyl operator equals [the explicit colour swap](#prop:quantum-weyl-colour-swap). These two points are what [the colour-tube conjecture](#conj:colour-tube-monodromy-braided) still asks.
+For $V = (\mathbb{C}^3)^{\otimes 3}$ the isomorphism can be chosen so that it also carries the monodromy of the three strands to Jimbo's braidings $\check R_{12}, \check R_{23}$, and then the quantum Weyl operator is [the explicit colour swap](#prop:quantum-weyl-colour-swap). This is [the colour-tube proposition](#prop:colour-tube-monodromy-braided).
