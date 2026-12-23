@@ -6,6 +6,86 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-pkixp2/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-pkixp2/_build-record.json"
+      },
+      "slug": "claude-project-thread-pkixp2",
+      "branch": "claude/project-thread-pkixp2",
+      "commit": "e04fec14d7c45bf9dc2b8692a6f1ce8e8c0f7040",
+      "builtAt": "2026-12-23T13:10:32Z",
+      "pr": 18232,
+      "title": "N28, N44, N69: proofs for the Levi-Civita statements, the layer counts and the electron vertex"
+    },
+    {
+      "@id": "./claude-power-sum-hooks-2026-12-23/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-power-sum-hooks-2026-12-23/_build-record.json"
+      },
+      "slug": "claude-power-sum-hooks-2026-12-23",
+      "branch": "claude/power-sum-hooks-2026-12-23",
+      "commit": "7119c441f0afca3d60ab7ee3275afc93f319bb45",
+      "builtAt": "2026-12-23T13:08:34Z",
+      "pr": 18287,
+      "title": "Full proof: the hook signs in the Rosso\u2013Jones block, over every commutative ring"
+    },
+    {
+      "@id": "./claude-project-thread-ulzdgk/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
+      },
+      "slug": "claude-project-thread-ulzdgk",
+      "branch": "claude/project-thread-ulzdgk",
+      "commit": "6949ea301b4f0170ef49adb0cdb8b9327c3006fc",
+      "builtAt": "2026-12-23T13:07:50Z",
+      "pr": 18094,
+      "title": "Prove Drinfeld\u2013Kohno for every sl\u2082-module, quantum weight multiplicities and the R-matrix of every type"
+    },
+    {
+      "@id": "./claude-project-thread-e5cdx0-skein/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-e5cdx0-skein/_build-record.json"
+      },
+      "slug": "claude-project-thread-e5cdx0-skein",
+      "branch": "claude/project-thread-e5cdx0-skein",
+      "commit": "d3dbc13c89dab933508d08ef2abf04c680f7e8d8",
+      "builtAt": "2026-12-23T12:30:34Z",
+      "pr": 18229,
+      "title": "Full proof: the skein module of links in space is free on the unknot"
+    },
+    {
+      "@id": "./claude-project-thread-6o5ijh/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
+      },
+      "slug": "claude-project-thread-6o5ijh",
+      "branch": "claude/project-thread-6o5ijh",
+      "commit": "f15f7881839000ba9d8e13be6da793fe99a6f9f6",
+      "builtAt": "2026-12-23T12:28:22Z",
+      "pr": 18268,
+      "title": "Foth\u2013Leitner, Specht and Springer results over commutative rings"
+    },
+    {
       "@id": "./claude-project-thread-e5cdx0-markov/",
       "@type": [
         "prov:Entity",
@@ -20,22 +100,6 @@
       "builtAt": "2026-12-23T12:15:54Z",
       "pr": 18180,
       "title": "Full proofs of Markov's and Alexander's theorems"
-    },
-    {
-      "@id": "./claude-project-thread-ulzdgk/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
-      },
-      "slug": "claude-project-thread-ulzdgk",
-      "branch": "claude/project-thread-ulzdgk",
-      "commit": "cc6509b73241486e2a3b04e78a905d4a260bc8db",
-      "builtAt": "2026-12-23T11:56:55Z",
-      "pr": 18094,
-      "title": "Prove Drinfeld\u2013Kohno for every sl\u2082-module, quantum weight multiplicities and the R-matrix of every type"
     },
     {
       "@id": "./claude-project-thread-7qhxct/",
