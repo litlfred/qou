@@ -280,6 +280,7 @@ import HeckeTemperleyLieb.ContentCasimir
 import HeckeTemperleyLieb.CoxeterCommutingTransversal
 import HeckeTemperleyLieb.CrossingConvexity
 import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
+import HeckeTemperleyLieb.CompositionDominance
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.ExplicitCentralIdempotentHecke
 import HeckeTemperleyLieb.Fig8ClassCount
@@ -455,6 +456,7 @@ import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
+import MathlibExt.DimerSpiderMove
 import MathlibExt.ProjectiveFrame
 import MathlibExt.SubgroupsS5
 import MathlibExt.CuspShapeBarParity

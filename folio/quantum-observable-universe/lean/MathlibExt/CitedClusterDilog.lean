@@ -10,7 +10,7 @@ Results ingested for the M_tower front F10 (F12, PR #10514), stated and, where a
 
 | claim node | statement | status |
 |---|---|---|
-| `arxiv-1107.5588v2#theorem:4.7` (Goncharov–Kenyon) | the spider move acts on face weights by the cluster mutation (39), preserving the product of face weights | product preservation proved (`spider_prod`); uniqueness (from the partition function) not stated |
+| `arxiv-1107.5588v2#theorem:4.7` (Goncharov–Kenyon) | the spider move acts on face weights by the cluster mutation (39), preserving the product of face weights | product preservation proved (`spider_prod`); invariance of the partition function and uniqueness proved in `MathlibExt.DimerSpiderMove` (`spider_unique`) |
 | `arxiv-math-0311245v7#lemma:3.9` (Fock–Goncharov), classical `A₂` | `x_{m−1}x_{m+1} = 1 + x_m` has period `h + 2 = 5` | proved (`a2_period_five`) |
 | `arxiv-math-0311245v7#equation:51` | `Ψ_q(q²x) = (1+qx)Ψ_q(x)` (52) | finite form proved here (`psiTrunc_shift`); the infinite product, (52), (53) and the logarithm in `QCalculus.QExponential`, (54) in `QOU.Transcendental.QCalculus.QExponentialAsymptotics` |
 | `arxiv-1102.4148v4#theorem:1.2` (Keller; Faddeev–Kashaev) | quantum pentagon `E(y₁)E(y₂) = E(y₂)E(q^{−1/2}y₁y₂)E(y₁)` | coefficient form **proved** for all `m, n` (`pentagon_coeff`); the passage from the operator identity to coefficients is described below, not formalised |
@@ -66,8 +66,8 @@ noncomputable def spider {K : Type*} [CommRing K] (W : Kˣ) (W₁ W₂ W₃ W₄
 
 /-- **GK Thm. 4.7: the spider mutation preserves the product of the face weights**, for a unit
 `W` with `1 + W` a unit (over a field: `W ≠ 0`, `1 + W ≠ 0`).
-Cited result: arxiv-1107.5588v2#theorem:4.7 (part; missing:
-invariance of the partition function, and uniqueness) -/
+The invariance of the partition function and uniqueness are `MathlibExt.DimerSpider.spider_unique`.
+Cited result: arxiv-1107.5588v2#theorem:4.7 -/
 theorem spider_prod {K : Type*} [CommRing K] (W : Kˣ) (W₁ W₂ W₃ W₄ : K)
     (h1 : IsUnit (1 + (W : K))) :
     let w := spider W W₁ W₂ W₃ W₄

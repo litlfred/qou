@@ -1102,13 +1102,14 @@
    "block_id": "prop-page-025-01",
    "block_iri": "library/hecke-alg/blocks/prop-page-025-01",
    "claim_id": "hecke-alg#proposition:3.7",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CompositionDominance.lean:dominates_iff_bruhatLe",
     "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/DominanceIsBruhat.lean:dominance_iff_bruhatLe"
    ],
-   "needs_lean_proof": true,
-   "lean_note": "Proved when the shape is a partition (`dominance_iff_bruhatLe`); the source allows a composition. Earlier links withdrawn, not this result: `reflLe_mul_simple_of_ascent`, `reflLe_refl`, `getD_eq_getElem'`, `refTab_dOf_bruhatLe`, `rk_eq_card`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every composition, zero parts included; only the dominating tableau has to be row standard. Mathas orders the symmetric group opposite to the usual Bruhat order. `dominance_iff_bruhatLe` is the case of a partition, on Young diagrams.",
+   "lean_updated": "2026-12-23 (session_01Qmmkt4rWNKiWgFepCMM6CW)"
   },
   {
    "kind": "corollary",
