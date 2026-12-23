@@ -15,3 +15,5 @@ Proved 2026-12-23: `MathlibExt.FibreCoend.tannaka_krein_equivalence` (standard a
 Follow-on: Deligne's theorem that two fibre functors of a neutral Tannakian category over an algebraically closed field are isomorphic (cited in fibre-functor-atlas-proof, fibre-functor-gerbe).
 
 Owner tapped "Open it, merge when checks pass" 2026-12-23 09:16Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg6KzDsVWgkSojvoW8i5Mqhe). Waits for PR 18155. The follow-on is qou-dl2f.
+
+PR 18204 (issue 18203) opened 2026-12-23.
