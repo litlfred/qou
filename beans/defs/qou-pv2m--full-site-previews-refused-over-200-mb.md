@@ -9,7 +9,7 @@ tags:
     - site
     - previews
 created_at: 2026-12-22T20:25:00Z
-updated_at: 2026-12-23T09:13:31Z
+updated_at: 2026-12-23T10:44:46Z
 parent: qou-ufju
 ---
 
@@ -46,3 +46,5 @@ Run 51238660893 (head 252ec6f51f) failed in site:realisations before publishing,
 2026-12-23: rules for the check-record, footnote and block pages are written and self-tested (issue #17614, patch lane-R5-N4-pending/preview-borrow.patch). On the failed run's sizes they take off up to 29.5 MB for any branch, and up to 37 MB more when the branch changes no Lean file. Opens as a PR after #18096.
 
 2026-12-23 08:57Z: main's site run 51265574611 succeeded (published 08:19Z) and the index pages under library, tools and translation-status are live. Two previews published since (08:35Z, 08:38Z). The further trim rules (issue #17614) open in the tooling PR after #18163 and the re-pin.
+
+2026-12-23 10:50Z: preview of PR #18084 (run 51290867720) refused at 214.1 MB; en/cat-harness-tools is 36.8 MB of it, v0/papers 22.0. The rules in the pending tooling PR leave about 178 MB for that branch (it changes Lean, so v0/papers stays).
