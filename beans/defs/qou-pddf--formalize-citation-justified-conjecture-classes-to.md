@@ -9,7 +9,7 @@ tags:
     - formalization
     - conjecture-discipline
 created_at: 2026-08-01T19:00:16Z
-updated_at: 2026-12-23T00:26:00Z
+updated_at: 2026-12-23T01:14:00Z
 parent: b9cj
 ---
 
@@ -27,3 +27,7 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Two more citation-only classes proved. `LittlewoodMertens`: for every Dirichlet character, no zeros with Re s > r exactly when the twisted Mertens sums are O(n^s) for every s > r (issue #17810, owner card tapped, PR next). `FccLatticeGreen`: the lattice Green function exists and is unique in dimension at least three (issue #17815, owner card to follow).
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+`LittlewoodMertens` is on main (PR #17840, merged 2026-12-23 01:01 UTC). Two more classes are proved and removed: `WeilCriterion` (Weil positivity implies RH, so `rh_iff_weilPositivity` is unconditional; issue #17865) and `SeminormalEigenvalue` (the largest hook length counts the distinct Jucys-Murphy eigenvalues; issue #17873). Both wait on one owner card. Citation-only classes left in this list: `HaberlandFormula`, `InghamLI`, `GrossKoblitz`, `StickelbergerTateType`, `WeilKloostermanBound`, `DeligneKoblitzOgus`.
