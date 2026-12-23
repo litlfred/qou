@@ -5,7 +5,7 @@ import BraidKnotOctonion.BringTrilogDepth3Witness
 # QOU.BraidKnot.Cl3Zeta5GeometricRealization — dependent conjectural class (§3b), witness-anchored
 
 **§3b class axiomatisation** for content block
-[`conj:cl3-zeta5-geometric-realization`](../../../quantum-observable-universe/mass-theory/cl3-zeta5-geometric-realization.md):
+[`conj:cl3-zeta5-geometric-realization`](../../../quantum-observable-universe/mass-archimedean-realisation/cl3-zeta5-geometric-realization.md):
 *Geometric realisation of the depth-3 Bring trilog
 $\mathrm{Cl}_3(2\pi/5) = \mathrm{Re}\,\mathrm{Li}_3(\zeta_5)$.*
 
@@ -43,7 +43,7 @@ open Polylogarithm
     witnessed archimedean components.
 
     Conjectural class — see
-    [`conj:cl3-zeta5-geometric-realization`](../../../quantum-observable-universe/mass-theory/cl3-zeta5-geometric-realization.md). -/
+    [`conj:cl3-zeta5-geometric-realization`](../../../quantum-observable-universe/mass-archimedean-realisation/cl3-zeta5-geometric-realization.md). -/
 class Cl3Zeta5GeometricRealization [W : BringTrilogDepth3Witness] where
   /-- Candidate geometric/topological invariants (hyperbolic 4-manifold
       volume, knot Chern–Simons, $\overline{\mathcal{M}}_{0,5}$ iterated
@@ -95,7 +95,7 @@ end Cl3Zeta5GeometricRealization
 -- represents the **open conjecture** per §3b — not a missing proof.
 -- Per AGENTS.md §3b-cond we provide NO global instance.
 -- Residual: a closed Clausen `Cl₃(2π/5)` value (Mathlib gap).
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/cl3-zeta5-geometric-realization.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/cl3-zeta5-geometric-realization.ts
 -- noncomputable instance [W : BringTrilogDepth3Witness] :
 --     Cl3Zeta5GeometricRealization (W := W) := sorry
 

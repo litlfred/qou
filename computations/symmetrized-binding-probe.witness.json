@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:31:03.227305+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 24,
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T04:36:25.676184+00:00",
+  "commitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
+  "durationMs": 80,
   "computation": "symmetrized-binding-probe",
   "scriptFile": "symmetrized_binding_probe.py",
-  "scriptHash": "ff9f4afb5a60",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "ef3171da6de2",
+  "scriptCommitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -15,15 +15,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -33,8 +30,8 @@
   },
   "description": "Wires the Frobenius symmetrized constituent (h_Z/e_Z) into the canonical linear binding B=scale·(tr_free−tr_atom) for D/T/³He/⁴He. KEY STRUCTURAL RESULT: free and bound carry the SAME identical-particle symmetrization, so in the log-ratio form B_log=scale·log(tr_free/tr_atom) the free factor S_free=(h_Z h_N)/(τ^Z τ^N) CANCELS against the bound S_atom — symmetrizing tr_free ALONE is inconsistent (a spurious O(1) shift). The binding signal of identical-particle exchange is the residual log(S_free/S_atom), i.e. the exact block-swapped atom trace (task-1: |G|⁻¹Σ_{σ∈S_Z×S_N} tr_M(W_atom·σ)). Reports both candidate scales (Q_β, E_0); S_free per isotope (⁴He bosonic 2.47×) shows the exchange magnitude. tr_atom for D/T/³He/⁴He from binding-canonical.witness.json.",
   "parameters": {
-    "Q_beta_MeV": 0.78233355931,
-    "E_0_MeV": 4.185981363294476
+    "Q_beta_MeV": "0.78233355931",
+    "E_0_MeV": "4.18598136329447589694506215876"
   },
   "data": {
     "rows": [
@@ -43,76 +40,76 @@
         "Z": 1,
         "N": 1,
         "A": 2,
-        "naive_free": 0.2990150171846401,
-        "h_ZhN": 0.2990150171846401,
-        "e_ZeN": 0.2990150171846401,
-        "S_free_bosonic": 1.0,
-        "S_free_fermionic": 1.0,
-        "tr_atom": 0.1519683392042316,
-        "B_linear_Qbeta": 0.11503955096912435,
-        "B_linear_E0": 0.6155346535603541,
-        "B_logratio_Qbeta": 0.52950024538947,
-        "B_logratio_E0": 2.833162572004524,
-        "B_AME": 2.2245662,
-        "B_lin_Qbeta_over_AME": 0.05171325131575062,
-        "B_log_Qbeta_over_AME": 0.23802404504279084
+        "naive_free": "0.299015017184640076702160426771",
+        "h_ZhN": "0.299015017184640076702160426771",
+        "e_ZeN": "0.299015017184640076702160426771",
+        "S_free_bosonic": "1.0",
+        "S_free_fermionic": "1.0",
+        "tr_atom": "0.151968339204231607592665697751",
+        "B_linear_Qbeta": "0.11503955096912436008609919747",
+        "B_linear_E0": "0.615534653560354033210778647342",
+        "B_logratio_Qbeta": "0.529500245389470020671037980156",
+        "B_logratio_E0": "2.83316257200452377033781580149",
+        "B_AME": "2.2245662",
+        "B_lin_Qbeta_over_AME": "0.0517132513157506214407551447423",
+        "B_log_Qbeta_over_AME": "0.238024045042790823968753089998"
       },
       {
         "isotope": "T",
         "Z": 1,
         "N": 2,
         "A": 3,
-        "naive_free": 0.1420720567973048,
-        "h_ZhN": 0.4410948988578346,
-        "e_ZeN": -0.29902284206052976,
-        "S_free_bosonic": 3.104726635211228,
-        "S_free_fermionic": -2.104726635211228,
-        "tr_atom": 0.029144042360972067,
-        "B_linear_Qbeta": 0.08834737547978724,
-        "B_linear_E0": 0.47271456382433835,
-        "B_logratio_Qbeta": 1.2392819628117229,
-        "B_logratio_E0": 6.630945507146877,
-        "B_AME": 8.4817962,
-        "B_lin_Qbeta_over_AME": 0.010416116279684631,
-        "B_log_Qbeta_over_AME": 0.14611079228851584
+        "naive_free": "0.142072056797304797470498604255",
+        "h_ZhN": "0.441094898857834572987830391706",
+        "e_ZeN": "-0.299022842060529775517331787451",
+        "S_free_bosonic": "3.10472663521122782864126205938",
+        "S_free_fermionic": "-2.10472663521122782864126205938",
+        "tr_atom": "0.0291440423609720653572542187919",
+        "B_linear_Qbeta": "0.0883473754797872496976112180713",
+        "B_linear_E0": "0.472714563824338345034276612364",
+        "B_logratio_Qbeta": "1.2392819628117228042723456971",
+        "B_logratio_E0": "6.63094550714687709946164178635",
+        "B_AME": "8.4817962",
+        "B_lin_Qbeta_over_AME": "0.0104161162796846320945097947615",
+        "B_log_Qbeta_over_AME": "0.146110792288515822187798581756"
       },
       {
         "isotope": "3He",
         "Z": 2,
         "N": 1,
         "A": 3,
-        "naive_free": 0.18817864299948878,
-        "h_ZhN": 0.448279551941516,
-        "e_ZeN": -0.2601009089420272,
-        "S_free_bosonic": 2.38220206499594,
-        "S_free_fermionic": -1.3822020649959401,
-        "tr_atom": 0.05859625365443638,
-        "B_linear_Qbeta": 0.10137665188020906,
-        "B_linear_E0": 0.5424294668095581,
-        "B_logratio_Qbeta": 0.9127649743775671,
-        "B_logratio_E0": 4.883872264385958,
-        "B_AME": 7.71804132,
-        "B_lin_Qbeta_over_AME": 0.013135023210812384,
-        "B_log_Qbeta_over_AME": 0.11826381027687567
+        "naive_free": "0.188178642999488779263479037146",
+        "h_ZhN": "0.448279551941515976422510827153",
+        "e_ZeN": "-0.260100908942027197159031790007",
+        "S_free_bosonic": "2.3822020649959400946297599259",
+        "S_free_fermionic": "-1.3822020649959400946297599259",
+        "tr_atom": "0.0585962536544363802189567154521",
+        "B_linear_Qbeta": "0.101376651880209063082955591089",
+        "B_linear_E0": "0.542429466809558008989478016835",
+        "B_logratio_Qbeta": "0.91276497437756704211595233254",
+        "B_logratio_E0": "4.88387226438595745596877363638",
+        "B_AME": "7.71804132",
+        "B_lin_Qbeta_over_AME": "0.013135023210812385632959476186",
+        "B_log_Qbeta_over_AME": "0.118263810276875667480353983456"
       },
       {
         "isotope": "4He",
         "Z": 2,
         "N": 2,
         "A": 4,
-        "naive_free": 0.0894099805019306,
-        "h_ZhN": 0.6612839230799531,
-        "e_ZeN": 0.2601077154808774,
-        "S_free_bosonic": 7.3960862016480835,
-        "S_free_fermionic": 2.909157501440916,
-        "tr_atom": 0.01123741765976742,
-        "B_linear_Qbeta": 0.06115701932869417,
-        "B_linear_E0": 0.3272288911782613,
-        "B_logratio_Qbeta": 1.62254669179982,
-        "B_logratio_E0": 8.681655199528311,
-        "B_AME": 28.2956624,
-        "B_lin_Qbeta_over_AME": 0.002161356693621499,
-        "B_log_Qbeta_over_AME": 0.05734259438294047
+        "naive_free": "0.0894099805019306003820475658199",
+        "h_ZhN": "0.661283923079953122638639951564",
+        "e_ZeN": "0.260107715480877426395912233331",
+        "S_free_bosonic": "7.39608620164808374823525916267",
+        "S_free_fermionic": "2.90915750144091582496423717739",
+        "tr_atom": "0.0112374176597674215641995493744",
+        "B_linear_Qbeta": "0.0611570193286941694243910368604",
+        "B_linear_E0": "0.327228891178261312695788408263",
+        "B_logratio_Qbeta": "1.62254669179981982571726004948",
+        "B_logratio_E0": "8.68165519952831078509259962123",
+        "B_AME": "28.2956624",
+        "B_lin_Qbeta_over_AME": "0.00216135669362149901196131873769",
+        "B_log_Qbeta_over_AME": "0.0573425943829404688443434372289"
       }
     ],
     "structural_conclusion": {
@@ -120,24 +117,24 @@
       "log_ratio_cancellation": "B_log shift = scale·log(S_free/S_atom); if S_atom=S_free (same nucleon content) the binding is UNCHANGED.",
       "binding_signal": "the residual log(S_free/S_atom) = the exact block-swapped bound symmetrization (task-1, S_Z×S_N), the small-Z refinement.",
       "orbit_identity_does_NOT_trivialize_symmetrization": "atom_orbit_reduction.py proves tr_M(β_{Z,N})=tr_M(representative) with NO |orbit| factor — but that is RELABELING (σ leaves the word p…pn…n unchanged ⇒ conjugation β_σ W β_σ⁻¹, trace-preserving by Markov M1). The Young SYMMETRIZER is a DIFFERENT operation: it COMPOSES the block-swap braid, tr_M(W_atom·β_σ) (not conjugation), which the bonds make nontrivial. So S_atom = |G|⁻¹Σ_σ tr_M(W_atom·β_σ) is NOT trivially tr_M(W_atom); the orbit identity must not be used to shortcut it.",
-      "S_free_bosonic_4He": 7.3960862016480835
+      "S_free_bosonic_4He": "7.39608620164808374823525916267"
     },
     "upstream_witness_hashes": [
       {
         "path": "symmetrized-constituent-general.witness.json",
-        "sha256": "d44f2f9a29ce0c9b909404c6a6cfa44212616621ab8ac50bbf7ec8132e6c9507",
+        "sha256": "8804de847a401e789ef5f55b94a62bbfa82d4c2313970df2ee31727a08d5e28d",
         "size_bytes": 10381,
-        "commitSha": "28488bb4f7c533dea5ff310ea41d0cc4c50c6bd8",
-        "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-        "computedAt": "2026-11-21T02:51:06.956763+00:00"
+        "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+        "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+        "computedAt": "2026-12-22T16:59:04.460077+00:00"
       },
       {
         "path": "binding-canonical.witness.json",
-        "sha256": "351c4388781a4d51d754a1acc9773456a3dcf1c4238a1f4e21a1b9988a8ef726",
-        "size_bytes": 8575,
-        "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
-        "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
-        "computedAt": "2026-12-06T14:26:53.132227+00:00"
+        "sha256": "e31b83da29a141667826a8b4cf942018f32fc364b2dda2c0a27333c53c36b75d",
+        "size_bytes": 8533,
+        "commitSha": "1f19ad09f4e6aa1da2c3b892e3be88c2dcf38521",
+        "scriptCommitSha": "a3db1b01f2fa03eaad2d90e40099a94e8f50ed5e",
+        "computedAt": "2026-12-22T22:55:16.566497+00:00"
       }
     ]
   }

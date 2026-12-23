@@ -177,7 +177,7 @@ def main() -> int:
             "n": info["n"],
             "word": info["word"],
             "word_str": info["word_str"],
-            "m_MeV_codata": info["m_MeV"],
+            "m_MeV_codata": fmt(mp.mpf(str(info["m_MeV"]))),
             "tr_M_symbolic": fmt(tr_sym),
             "tr_M_at_q0_50dps": fmt(tr_num),
             "abs_tr_M_at_q0_50dps": fmt(abs_tr),

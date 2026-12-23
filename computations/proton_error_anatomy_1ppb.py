@@ -198,8 +198,8 @@ def main():
 
     wb.add_assertion(
         "gap_is_sub_ppm",
-        computed=abs(float(gap_ppm)),
-        expected=0.24,
+        computed=mp.nstr(mp.fabs(gap_ppm), 50),
+        expected="0.24",
         tolerance=0.05,
         unit="ppm",
         source="m_p substrate identity gap",
