@@ -80,6 +80,51 @@ theorem dist_eq_zero_of_stronglyFiltered {I : Type*} [DecidableEq I] {κ : I →
     rw [distBasis_repr, distBasis_apply, distBasis_apply]
     exact conv_single_single_eq_zero (H l) (not_le.1 hlt)
 
+/-! ### The multiplication map of a formal group law -/
+
+section Product
+
+variable {ι : Type*} [LinearOrder ι] [Fintype ι] (G : FormalGroupLaw R ι)
+
+/-- The product, in increasing order of the axes, of the distributions `δ_{x_i^{K_i}}`. It is the
+image of `⨂ δ_{x_i^{K_i}}` under the map of distributions induced by the multiplication
+`∏ H_i → G` of the coordinate axes. -/
+def axisProduct (K : ι →₀ ℕ) : List ι → DistConvAlg G
+  | [] => 1
+  | i :: l => DistPresentationFull.ofDist G (Finsupp.single (Finsupp.single i (K i)) 1) *
+      axisProduct K l
+
+lemma hasLead_axisProduct (K : ι →₀ ℕ) {l : List ι} (hl : l.Nodup) :
+    DistMultBasis.HasLead (show Dist R ι from axisProduct G K l) 1
+      (DistMultBasis.leadIdx K l) := by
+  induction l with
+  | nil => exact DistMultBasis.hasLead_one
+  | cons i l ih =>
+    rw [List.nodup_cons] at hl
+    have hd : DistMultBasis.HasLead (Finsupp.single (Finsupp.single i (K i)) (1 : R)) 1
+        (Finsupp.single i (K i)) := by
+      rw [DistMultBasis.HasLead, one_smul, sub_self]; exact zero_mem _
+    refine (hd.mul G (ih hl.2)).congr_coeff ?_
+    rw [DistMultBasis.binomC_eq_one_of_disjoint fun j => ?_, Nat.cast_one, mul_one, mul_one]
+    by_cases hj : j = i
+    · subst hj; right; rw [DistMultBasis.leadIdx_apply K hl.2, if_neg hl.1]
+    · left; exact Finsupp.single_eq_of_ne hj
+
+/-- **The multiplication `∏ H_i → G` is an isomorphism of formal varieties**, on distributions:
+the ordered products of the `δ_{x_i^{K_i}}` form an `R`-basis of `Dist(G)`. -/
+theorem exists_basis_axisProduct : ∃ b : Module.Basis (ι →₀ ℕ) R (DistConvAlg G),
+    ∀ K, b K = axisProduct G K DistPresentationFull.coords := by
+  have h : ∀ K : ι →₀ ℕ, DistMultBasis.HasLead
+      (show Dist R ι from axisProduct G K DistPresentationFull.coords) 1 K := fun K => by
+    have := hasLead_axisProduct G K DistPresentationFull.coords_nodup
+    rwa [show DistMultBasis.leadIdx K DistPresentationFull.coords = K from Finsupp.ext fun j => by
+      rw [DistMultBasis.leadIdx_apply K DistPresentationFull.coords_nodup,
+        if_pos (DistPresentationFull.mem_coords j)]] at this
+  exact ⟨DistMultBasis.triangularBasis h fun _ => isUnit_one,
+    fun K => DistMultBasis.triangularBasis_apply h (fun _ => isUnit_one) K⟩
+
+end Product
+
 end Dist
 
 /-! ### Proposition 6.2.13 and the printed hypotheses -/
@@ -96,7 +141,9 @@ that `H` is commutative, or that `R` is reduced, which implies it (Lazard).
 1. A bracket `π` on the letters that is filtered, has internal symmetry, satisfies the
    Gröbner–Shirshov condition and is strongly multiplicative integrates to a formal group law `G`
    with 1-geometric coordinates and one-parameter subgroups `Hᵢ`: `Dist(G)` is the algebra
-   presented by the letters, and the commutator of two letters is their bracket.
+   presented by the letters, and the commutator of two letters is their bracket. The multiplication
+   `∏ Hᵢ → G` is an isomorphism of formal varieties: the products `∏ᵢ δ_{xᵢ^{Kᵢ}}`, in increasing
+   order of `i`, form a basis of `Dist(G)`.
 2. A bracket on the whole free product of the algebras `Dist(Kᵢ)` that is a bi-derivation and
    strongly filtered vanishes, for commutative formal group laws `Kᵢ` of any dimensions, two of
    them of positive dimension. -/
@@ -110,10 +157,12 @@ theorem skew_poisson_integration {R : Type*} [CommRing R] {p : ℕ} [hp : Fact p
       ∃ G : FormalGroupLaw R ι, DistCommutativeModel.IsOneGeometric G H ∧
         ∃ e : (S.data H).PresentedAlg ≃ₐ[R] DistConvAlg G,
           (∀ x, e (S.q H (ofW [x])) = DistPresentationFull.gen G p x) ∧
-          ∀ η ζ : ι × ℕ, ζ.1 < η.1 →
+          (∀ η ζ : ι × ℕ, ζ.1 < η.1 →
             DistPresentationFull.gen G p η * DistPresentationFull.gen G p ζ -
               DistPresentationFull.gen G p ζ * DistPresentationFull.gen G p η =
             DistPresentationData.evalMA R (DistPresentationFull.gen G p) (S.π η ζ)) ∧
+        ∃ b : Module.Basis (ι →₀ ℕ) R (DistConvAlg G),
+          ∀ K, b K = axisProduct G K DistPresentationFull.coords) ∧
     ∀ i j, i ≠ j → Nonempty (κ i) → Nonempty (κ j) →
       ∀ π : PoissonStructure R (SplayAlgebra R fun i => CommDist (K i) (hK i)),
         π.StronglyFiltered (splayFilt (fun i => distBasis (K i) (hK i)) fun _ I => I.1.degree) →
@@ -121,11 +170,13 @@ theorem skew_poisson_integration {R : Type*} [CommRing R] {p : ℕ} [hp : Fact p
   haveI : Nontrivial R := CharP.nontrivial_of_char_ne_one (R := R) hp.out.ne_one
   refine ⟨fun S hgs hm => ?_, fun i j hij _ _ π hπ f g =>
     dist_eq_zero_of_stronglyFiltered K hK hij π hπ f g⟩
-  refine DistIntegration.integration hH ?_ hm hgs
-  rcases hc with hc | hc
-  · exact DistAffineTorsion.conv_comm_of_isComm hc
-  · exact LazardCommutativity.conv_comm_of_isProductLaw
-      (LazardCommutativity.noNilpotentTorsion_of_isReduced R) hH
+  have hcomm : ∀ μ ν : Dist R ι, conv H μ ν = conv H ν μ := by
+    rcases hc with hc | hc
+    · exact DistAffineTorsion.conv_comm_of_isComm hc
+    · exact LazardCommutativity.conv_comm_of_isProductLaw
+        (LazardCommutativity.noNilpotentTorsion_of_isReduced R) hH
+  obtain ⟨G, hG, e, he, hb⟩ := DistIntegration.integration hH hcomm hm hgs
+  exact ⟨G, hG, e, he, hb, exists_basis_axisProduct G⟩
 
 end Integration
 
