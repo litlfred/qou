@@ -2,7 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.Tactic
+import MathlibExt.CommutatorShift
 
 /-!
 # QOU.StandardModel.CrossingDressing — one crossing on the three-strand magnetic operator
@@ -12,17 +12,17 @@ The isovector magnetic operator of three strands is `∑ᵢ σᵢ ⊗ τᵢ` (up
 by conjugation with `X = Ř ⊗ Ř`. This file answers three questions about that dressing, over an
 arbitrary commutative ring.
 
-* `second_commutator`: let `f` be a linear functional on a ring `A` for which `X + X⁻¹` acts as a
-  scalar `c` from both sides. Then
+* `LinearMap.second_commutator_apply`: let `f` be a linear functional on a ring `A` for
+  which `X + X⁻¹` acts as a scalar `c` from both sides. Then
   `f [X, [X, M]] = (f (X M X⁻¹) − f M) + (f (X⁻¹ M X) − f M)`.
   So the second-order term is, exactly, the sum of the shifts by the two opposite crossings; no
   higher order is dropped. On the proton state the hypothesis holds with `c = q² + q⁻²`
   (`fst_scalar`, `snd_scalar`).
-* `shift_proportional`: if two operators satisfy `M' = r • M`, every linear dressing moves them in
+* `LinearMap.map_smul_shift`: if two operators satisfy `M' = r • M`, every linear dressing moves them in
   the same proportion. The axial and the isovector magnetic operators of the three strands are
   proportional, so no linear dressing whatever can move one and leave the other in place. A rule
   that dresses only the vector current is therefore extra data, attached to the current and not to
-  the operator (`no_selective_dressing`).
+  the operator (`LinearMap.map_fixes_smul_iff`).
 * `over_first`, `under_first`, `over_second`, `under_second`: the shift of the proton expectation
   by one crossing. The state is the sum over an orthonormal basis of the spin-½ multiplicity
   space, so the expectation of `∑ᵢ aᵢ ⊗ aᵢ` is `½ ∑ᵢ tr(P aᵢ P aᵢᵀ)` with `P` the projector. In
@@ -35,52 +35,6 @@ Nothing here derives the choice "dress once" for the magnetic current. No measur
 -/
 
 namespace QOU.StandardModel.CrossingDressing
-
-section general
-
-variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-
-/-- **The second commutator is the sum of the two one-crossing shifts.** -/
-theorem second_commutator (f : A →ₗ[R] R) (c : R) (X Xi M : A) (h1 : X * Xi = 1) (h2 : Xi * X = 1)
-    (hl : ∀ a, f ((X + Xi) * a) = c * f a) (hr : ∀ a, f (a * (X + Xi)) = c * f a) :
-    f (X * (X * M - M * X) - (X * M - M * X) * X) =
-      (f (X * M * Xi) - f M) + (f (Xi * M * X) - f M) := by
-  have e1 : f (X * (X * M)) = c * f (X * M) - f M := by
-    have := hl (X * M)
-    rw [add_mul, ← mul_assoc Xi X M, h2, one_mul, map_add] at this
-    linear_combination this
-  have e2 : f (M * X * X) = c * f (M * X) - f M := by
-    have := hr (M * X)
-    rw [mul_add, mul_assoc M X Xi, h1, mul_one, map_add] at this
-    linear_combination this
-  have e3 : f (X * M * X) = c * f (X * M) - f (X * M * Xi) := by
-    have := hr (X * M)
-    rw [mul_add, map_add] at this
-    linear_combination this
-  have e4 : f (X * M * X) = c * f (M * X) - f (Xi * M * X) := by
-    have := hl (M * X)
-    rw [add_mul, map_add, ← mul_assoc, ← mul_assoc] at this
-    linear_combination this
-  have e : X * (X * M - M * X) - (X * M - M * X) * X =
-      X * (X * M) - X * M * X - X * M * X + M * X * X := by noncomm_ring
-  rw [e]
-  simp only [map_add, map_sub]
-  linear_combination e1 + e2 - e3 - e4
-
-variable {V : Type*} [AddCommGroup V] [Module R V]
-
-/-- Proportional operators are moved in proportion by every linear dressing `D`. -/
-theorem shift_proportional (D : V →ₗ[R] V) (f : V →ₗ[R] R) (r : R) {M M' : V} (h : M' = r • M) :
-    f (D M') - f M' = r * (f (D M) - f M) := by
-  subst h; simp only [map_smul, smul_eq_mul]; ring
-
-/-- **No linear dressing is selective.** If the two operators are proportional by a unit, a dressing
-that leaves the expectation of one in place leaves that of the other in place. -/
-theorem no_selective_dressing (D : V →ₗ[R] V) (f : V →ₗ[R] R) {r : R} (hr : IsUnit r) {M M' : V}
-    (h : M' = r • M) : f (D M') = f M' ↔ f (D M) = f M := by
-  rw [← sub_eq_zero, shift_proportional D f r h, hr.mul_right_eq_zero, sub_eq_zero]
-
-end general
 
 section threeStrands
 
@@ -165,7 +119,8 @@ theorem snd_comm (h : q * p = 1) : comp (snd q p) (proj q p) = comp (proj q p) (
     | linear_combination h
     | linear_combination -h
 
-/-- The hypothesis of `second_commutator` for the first crossing: on the state `P`, on which `Ř ⊗ Ř`
+/-- The hypothesis of `LinearMap.second_commutator_apply` for the first crossing: on the
+state `P`, on which `Ř ⊗ Ř`
 acts as `P ↦ Ř P Řᵀ` with `Ř` symmetric, `X + X⁻¹` is the scalar `q² + q⁻²`. -/
 theorem fst_scalar (h : q * p = 1) (a b : Fin 3) :
     comp (comp (fst q p) (proj q p)) (fst q p) a b +

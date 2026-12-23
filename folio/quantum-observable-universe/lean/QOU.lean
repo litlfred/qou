@@ -653,6 +653,7 @@ import MathlibExt.ChartCell
 import MathlibExt.ChartCellGood
 import MathlibExt.DimensionZero
 import MathlibExt.CoefficientChange
+import MathlibExt.CommutatorShift
 import MathlibExt.CompactVanishing
 import MathlibExt.HiggsZOrdering
 import MathlibExt.QuantumTorus
