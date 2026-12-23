@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-12-23T03:52:00Z
+updated_at: 2026-12-23T04:10:00Z
 parent: qou-9nnz
 ---
 
@@ -167,3 +167,4 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 - **2026-12-23 Batch 5 (`#17954`, head `1aea85aa6bb7`, Ready, Refs `#17930`):** Cleared **15/15 `computations/probes/[a-l]*` witnesses to `0` raw float64s (`102 -> 0` raw float64 fields drained**, 0 numeric discrepancies; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 227 open PRs). **100% of fast runnable non-`qou-840k` ordinary-scalar `computations/probes/[a-l]*` EXHAUSTED** (27/27 at `0` across Batches 3+5). Cumulative `qou-sa14` (Batches 1–5 `#17936`, `#17938`, `#17945`, `#17951`, `#17954`): **74/74 witnesses cleared to `0`, -1,445 raw float64 fields drained**.
 - **2026-12-23 Batch 6 (`#17964`, head `b32e225457c0`, Ready, Refs `#17930`):** Cleared **11/11 subfolder witnesses to `0` raw float64s (`135 -> 0` raw float64 fields drained**, upgrading 4 witnesses `15 -> 70 dps` + fixing `mpf.__format__` crash in `low_isotope_binding_sweep.py`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 228 open PRs). **100% of fast runnable non-`probes/`/`qbeta/`/`root` subfolder scalar producers EXHAUSTED!** Cumulative `qou-sa14` (Batches 1–6 `#17936`, `#17938`, `#17945`, `#17951`, `#17954`, `#17964`): **85/85 witnesses cleared to `0`, -1,580 raw float64 fields drained**.
 - **2026-12-23 Batch 7 (`#17975`, head `04b44d7fa332`, Ready, Refs `#17930`):** Cleared **14/14 witnesses to `0` raw float64s (`343 -> 0` raw float64 fields drained)**: 9 top-level `computations/[a-l]*.py` (`219 -> 0`) + 5 `computations/probes/[m-z]*` (`124 -> 0`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 234 open PRs / 17,876 files). Cumulative `qou-sa14` (Batches 1–7 `#17936`, `#17938`, `#17945`, `#17951`, `#17954`, `#17964`, `#17975`): **99/99 witnesses cleared to `0`, -1,923 raw float64 fields drained**.
+- **2026-12-23 Batch 8 FINAL `[a-l]`-ROOT & `probes/[m-z]` SWEEP (`#17982`, head `792dc42f1f97`, Ready, Refs `#17930`):** Cleared **13/13 witnesses to `0` raw float64s (`37 -> 0` fields drained)**: 8 top-level `computations/[a-l]*.py` (`23 -> 0`) + 5 `computations/probes/[m-z]*` (`14 -> 0`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 232 open PRs / 17,942 files). **100% of fast runnable non-`qou-840k` ordinary-scalar dirty witnesses in `computations/[a-l]*.py` & `computations/probes/[m-z]*` EXHAUSTED!** Cumulative `qou-sa14` (Batches 1–8 `#17936`, `#17938`, `#17945`, `#17951`, `#17954`, `#17964`, `#17975`, `#17982`): **112/112 witnesses cleared to `0`, -1,960 raw float64 fields drained**.
