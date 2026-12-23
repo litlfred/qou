@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-ulzdgk",
-    "sha": "d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2",
+    "sha": "cc6509b73241486e2a3b04e78a905d4a260bc8db",
     "pr": "claude/project-thread-ulzdgk",
-    "run": "51283307709"
+    "run": "51300083468"
   },
   "@graph": [
     {
@@ -22,7 +22,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4539,
+      "fileCount": 4556,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     }
   ]

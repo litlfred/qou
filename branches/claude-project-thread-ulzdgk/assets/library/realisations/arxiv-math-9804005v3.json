@@ -26,16 +26,7 @@
       "layer": "L2",
       "text": "**Yekutieli–Zhang, Theorem 6.2** (named hypothesis), with its own hypotheses (on the Rees\nalgebra `Ã`), not those of Cor. 6.8."
      },
-     "usedBy": [
-      {
-       "label": "def:rigid-dualizing-complex",
-       "title": "Rigid dualizing complex",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-complex.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#def:rigid-dualizing-complex"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "pages": "30-31",
@@ -768,22 +759,22 @@
    "remark": 6
   },
   "citedBy": {
-   "files": 5,
+   "files": 4,
    "places": [
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2/folio/quantum-observable-universe/quantum-observable-universes"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/cc6509b73241486e2a3b04e78a905d4a260bc8db/folio/quantum-observable-universe/quantum-observable-universes"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/cc6509b73241486e2a3b04e78a905d4a260bc8db/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/cc6509b73241486e2a3b04e78a905d4a260bc8db/folio/quantum-observable-universe/mass-theory"
     }
    ]
   }

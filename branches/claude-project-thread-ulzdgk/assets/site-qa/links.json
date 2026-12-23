@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 76243,
+ "pages": 76300,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -91,36 +91,60 @@
    "href": "index.json"
   },
   {
-   "page": "en/beans/qou-crg1/index.html",
+   "page": "en/beans/qou-dsbl/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-crg1/index.html",
+   "page": "en/beans/qou-dsbl/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-khl4/index.html",
+   "page": "en/beans/qou-dsbl/index.html",
+   "href": "../qou-pcit/"
+  },
+  {
+   "page": "en/beans/qou-dsbl/index.html",
+   "href": "../qou-pcit/"
+  },
+  {
+   "page": "en/beans/qou-dsbl/index.html",
+   "href": "../qou-pcit/"
+  },
+  {
+   "page": "en/beans/qou-dsbl/index.html",
+   "href": "../qou-pcit/"
+  },
+  {
+   "page": "en/beans/qou-gtvc--gromov-thurston-part-c-straight-simplex-volume-cou/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-khl4/index.html",
+   "page": "en/beans/qou-gtvc--gromov-thurston-part-c-straight-simplex-volume-cou/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-khl4/index.html",
-   "href": "../qou-khl1/"
+   "page": "en/beans/qou-hvfr--prove-the-frobenius-formula-for-the-two-sided-hecke-algebra/index.html",
+   "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-khl4/index.html",
-   "href": "../qou-khl1/"
+   "page": "en/beans/qou-hvfr--prove-the-frobenius-formula-for-the-two-sided-hecke-algebra/index.html",
+   "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-khl4/index.html",
-   "href": "../qou-khl1/"
+   "page": "en/beans/qou-hvfr--prove-the-frobenius-formula-for-the-two-sided-hecke-algebra/index.html",
+   "href": "../qou-pcit/"
   },
   {
-   "page": "en/beans/qou-khl4/index.html",
-   "href": "../qou-khl1/"
+   "page": "en/beans/qou-hvfr--prove-the-frobenius-formula-for-the-two-sided-hecke-algebra/index.html",
+   "href": "../qou-pcit/"
+  },
+  {
+   "page": "en/beans/qou-hvfr--prove-the-frobenius-formula-for-the-two-sided-hecke-algebra/index.html",
+   "href": "../qou-pcit/"
+  },
+  {
+   "page": "en/beans/qou-hvfr--prove-the-frobenius-formula-for-the-two-sided-hecke-algebra/index.html",
+   "href": "../qou-pcit/"
   },
   {
    "page": "en/beans/qou-lrf1/index.html",
@@ -145,6 +169,14 @@
   {
    "page": "en/beans/qou-lrf1/index.html",
    "href": "../qou-59vq/"
+  },
+  {
+   "page": "en/beans/qou-uqt3drnxcok/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-uqt3drnxcok/index.html",
+   "href": "../assets/bean-page.js"
   },
   {
    "page": "en/cat-harness/bean/cat-harness-tools/index.html",
@@ -5591,566 +5623,6 @@
    "href": "../../zh/quantum-observable-universe/index.html"
   },
   {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "../dump_block_matrices/index.html"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "../src/dump_block_matrices/dump_block_matrices.rs.html#31"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_DPS.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "../dump_block_matrices/index.html"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "../src/dump_block_matrices/dump_block_matrices.rs.html#32"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/dump_block_matrices/constant.MPFR_PREC.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "../hecke/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "../src/hecke/hecke.rs.html#109-157"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke/fn.parse_decimal_to_gram_q.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "../hecke_allparts/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "../src/hecke_allparts/v17_allparts.rs.html#17"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_allparts/constant.PREC.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "../hecke_pergen/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "../src/hecke_pergen/v18_pergen.rs.html#25"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_pergen/constant.PREC.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "../hecke_qvalues/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "../src/hecke_qvalues/main.rs.html#24"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/constant.PREC.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "../hecke_qvalues/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "../src/hecke_qvalues/main.rs.html#52-54"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_abs.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "../hecke_qvalues/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "../src/hecke_qvalues/main.rs.html#32-34"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_one.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "../hecke_qvalues/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "../src/hecke_qvalues/main.rs.html#47-49"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_rat.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "../hecke_qvalues/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "../src/hecke_qvalues/main.rs.html#42-44"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_str.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "../hecke_qvalues/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "../src/hecke_qvalues/main.rs.html#37-39"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_u.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "../hecke_qvalues/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "../src/hecke_qvalues/main.rs.html#27-29"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_qvalues/fn.f_zero.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "../hecke_tensor/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "../src/hecke_tensor/v16_tensor.rs.html#26"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/constant.PREC.html",
-   "href": "sidebar-items.js"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "../hecke_tensor/index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "../src/hecke_tensor/v16_tensor.rs.html#269-279"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "../static.files/favicon-044be391.svg"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "../static.files/favicon-32x32-eab170b8.png"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "../static.files/main-1814ead3.js"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "../static.files/normalize-9960930a.css"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "../static.files/rustdoc-203241e4.css"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "../static.files/storage-41dd4d93.js"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "index.html"
-  },
-  {
-   "page": "en/rust-api/hecke_tensor/fn.sum_log_abs.html",
-   "href": "sidebar-items.js"
-  },
-  {
    "page": "en/rust-api/index.html",
    "href": "../python-api/qou_substrate.html"
   },
@@ -7379,6 +6851,14 @@
   {
    "page": "en/folio-assistant-core/bibliography/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-ulzdgk/en/folio-assistant-core/bibliography/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/chenaviercluzeaumussonleymarie2024/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-ulzdgk/en/folio-assistant-core/bibliography/references/chenaviercluzeaumussonleymarie2024/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/hellstrom2007diamond/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-ulzdgk/en/folio-assistant-core/bibliography/references/hellstrom2007diamond/"
   },
   {
    "page": "en/folio-assistant-core/glossary/index.html",

@@ -22,14 +22,15 @@
   ],
   "label": "def:observable-mtc",
   "kind": "definition",
-  "title": "Observable modular tensor category at $q = \\zeta_N$",
+  "title": "Observable modular tensor category at $q = e^{i\\pi/N}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hopf-non-cocommutativity",
     "papers/quantum-observable-universe/blocks/rem-berry-vortex-moduli"
   ],
   "cites": [
     "references/moore-seiberg1989",
-    "references/kitaev2006"
+    "references/kitaev2006",
+    "references/turaev1994"
   ],
   "tags": [
     "modular-tensor-category",
@@ -40,7 +41,7 @@
   "defines": [
     "observable-mtc"
   ],
-  "leanRef": "qou:QOU.ObservableMTC",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedMonoidal.TLMonObj",
   "text": "observable-mtc.md",
   "leanSource": "observable-mtc.lean",
   "provenance": "authored"
@@ -85,10 +86,11 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-observable-mtc</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:observable-mtc">en/quantum-observable-universe/#def:observable-mtc</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.16.31</span> <strong>Observable modular tensor category at <code class="language-math math-inline">q = \zeta_N</code>.</strong> Fix an integer <code class="language-math math-inline">N \geq 3</code> and set <code class="language-math math-inline">q = \zeta_N = e^{2\pi i / N}</code>, a primitive <code class="language-math math-inline">N</code>-th root of unity. Let <code class="language-math math-inline">\mathbf{C}_{\mathrm{any}}(N)</code> be the <em>truncated category</em>, the quotient of <code class="language-math math-inline">\mathrm{Rep}(U_q(\mathfrak{su}_2))</code> by the ideal of negligible morphisms <span class="cite" data-keys="moore-seiberg1989">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/moore-seiberg1989/">Moore and Seiberg 1989</a>]</span>.</p>
-<p>The <strong><dfn class="defterm" id="term-observable-mtc">observable modular tensor category</dfn></strong> at level <code class="language-math math-inline">N</code> is the ribbon fusion category <code class="language-math math-inline">\mathbf{C}_{\mathrm{any}}(N)</code>, equipped with the braiding <code class="language-math math-inline">c</code> and ribbon twist <code class="language-math math-inline">\varTheta</code> inherited from the quasi-triangular structure of <code class="language-math math-inline">U_q(\mathfrak{su}_2)</code> at <code class="language-math math-inline">q = \zeta_N</code>.</p>
+<p><span class="fa-block-kind">Definition II.16.31</span> <strong>Observable modular tensor category at <code class="language-math math-inline">q = e^{i\pi/N}</code>.</strong> Fix an integer <code class="language-math math-inline">N \geq 3</code> and set <code class="language-math math-inline">q = e^{i\pi/N}</code>, so that the quantum integers <code class="language-math math-inline">[n]_q = (q^n - q^{-n})/(q - q^{-1})</code> satisfy <code class="language-math math-inline">[N]_q = 0</code> and <code class="language-math math-inline">[n]_q \neq 0</code> for <code class="language-math math-inline">0 &#x3C; n &#x3C; N</code>. Let <code class="language-math math-inline">\mathbf{C}_{\mathrm{any}}(N)</code> be the <em>truncated category</em>: take the direct summands of the tensor powers of the two-dimensional representation <code class="language-math math-inline">\mathbf{V}_1</code> of <code class="language-math math-inline">U_q(\mathfrak{su}_2)</code>, and set to zero every <em>negligible</em> morphism <code class="language-math math-inline">f</code>, that is, every <code class="language-math math-inline">f</code> with <code class="language-math math-inline">\mathrm{tr}(f \circ g) = 0</code> for all <code class="language-math math-inline">g</code> <span class="cite" data-keys="moore-seiberg1989">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/moore-seiberg1989/">Moore and Seiberg 1989</a>]</span>.</p>
+<p>The <strong><dfn class="defterm" id="term-observable-mtc">observable modular tensor category</dfn></strong> at level <code class="language-math math-inline">N</code> is the ribbon category <code class="language-math math-inline">\mathbf{C}_{\mathrm{any}}(N)</code>, equipped with the braiding <code class="language-math math-inline">c</code> and ribbon twist <code class="language-math math-inline">\varTheta</code> inherited from the quasi-triangular structure of <code class="language-math math-inline">U_q(\mathfrak{su}_2)</code> at <code class="language-math math-inline">q = e^{i\pi/N}</code>.</p>
+<p>The endomorphisms of <code class="language-math math-inline">\mathbf{V}_1^{\otimes n}</code> in <code class="language-math math-inline">\mathbf{C}_{\mathrm{any}}(N)</code> form the Temperley--Lieb algebra on <code class="language-math math-inline">n</code> strands modulo the radical of its Markov trace <span class="cite" data-keys="turaev1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/turaev1994/">Turaev 1994</a>]</span>. So <code class="language-math math-inline">\mathbf{C}_{\mathrm{any}}(N)</code> can be built from these algebras alone, by gluing them along the inclusion of <code class="language-math math-inline">n</code> strands in <code class="language-math math-inline">n + 2</code> and adding direct summands. In this form it makes sense over any commutative ring, and <a href="../../../../../en/quantum-observable-universe/#prop:observable-mtc-modular">its modularity</a> is proved in this form.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/observable-mtc.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/observable-mtc.md</a>.</p>
@@ -96,12 +98,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dl>
 <dt>label</dt><dd>def:observable-mtc</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>Observable modular tensor category at $q = \zeta_N$</dd>
+<dt>title</dt><dd>Observable modular tensor category at $q = e^{i\pi/N}$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-hopf-non-cocommutativity</li><li>papers/quantum-observable-universe/blocks/rem-berry-vortex-moduli</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/moore-seiberg1989</li><li>references/kitaev2006</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/moore-seiberg1989</li><li>references/kitaev2006</li><li>references/turaev1994</li></ul></dd>
 <dt>tags</dt><dd><ul><li>modular-tensor-category</li><li>mtc</li><li>root-of-unity</li><li>anyons</li></ul></dd>
 <dt>defines</dt><dd>observable-mtc</dd>
-<dt>leanRef</dt><dd>qou:QOU.ObservableMTC</dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.TLGluedMonoidal.TLMonObj</dd>
 <dt>text</dt><dd>observable-mtc.md</dd>
 <dt>leanSource</dt><dd>observable-mtc.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
