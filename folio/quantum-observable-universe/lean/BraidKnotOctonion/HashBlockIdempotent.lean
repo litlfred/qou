@@ -284,7 +284,8 @@ theorem hash_blockIdem (lam : Nat.Partition (m + 1)) :
 omit h in
 instance (lam : Nat.Partition (m + 1)) :
     Nonempty (SeminormalGeneral.SYT (partitionShape lam) (m + 1)) :=
-  ⟨SeminormalBridge.sytEquivFilling (partitionShape_card_succ lam) (Classical.arbitrary _)⟩
+  (inferInstance : Nonempty (QOU.Mathlib.StandardYoungTableau (partitionShape lam))).map
+    (SeminormalBridge.sytEquivFilling (partitionShape_card_succ lam))
 
 omit h in
 /-- An operator commuting with all operators on functions on a non-empty finite set is a scalar. -/

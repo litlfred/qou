@@ -1,24 +1,18 @@
 The proof has two halves that meet in the middle. Uniqueness is formal: the Markov property lets one compute the trace on $H_{n+1}$ from its values on $H_n$. Existence is concrete: the trace is built as a weighted trace on the tensor power $V^{\otimes n}$ of the two-dimensional representation, and the weight $z$ comes out of one partial-trace computation. Uniqueness then pays a second time. Any other formula with the same three properties must give the same trace, so a weighted sum of irreducible characters can be compared with it, and the weights can be read off. A weight is a Schur polynomial in two letters, so it is zero as soon as the diagram has three rows. That single fact explains the vanishing blocks, the radical, the Temperley–Lieb quotient and the Catalan dimension.
 
-*Uniqueness.* Inside $H_{n+1}$ one has $H_{n+1} = H_n + H_n \sigma_n H_n$ \cite{jones1987}: a reduced word in $S_{n+1}$ can be written with at most one letter $\sigma_n$. A functional with properties 1–3 is therefore fixed on $H_{n+1}$ by its values on $H_n$, since $\mathrm{tr}_M(a \sigma_n b) = \mathrm{tr}_M(b a \sigma_n) = z\, \mathrm{tr}_M(b a)$. By induction from $\mathrm{tr}_M(1) = 1$ on $H_1 = \mathbb{C}$, there is at most one such functional.
+*Uniqueness.* Inside $H_{n+1}$ one has $H_{n+1} = H_n + H_n \sigma_n H_n$ \cite{jones1987}: a reduced word in $S_{n+1}$ can be written with at most one letter $\sigma_n$. A functional with properties 1–3 is therefore fixed on $H_{n+1}$ by its values on $H_n$, since $\mathrm{tr}_M(a \sigma_n b) = \mathrm{tr}_M(b a \sigma_n) = z\, \mathrm{tr}_M(b a)$. By induction from $\mathrm{tr}_M(1) = 1$ on $H_1 = R$, there is at most one such functional.
 
-*Existence, as a quantum trace.* Existence for every $n$, over any commutative ring in which $q$ and $1 + q^2$ are units, is [the ring-level Markov trace](#thm:markov-trace-ring-level); over $\mathbb{C}$ it is the following quantum trace. Let $V$ be the two-dimensional fundamental module of $\mathcal{U}_q(\mathfrak{sl}_2)$, with $K$ acting by $\mathrm{diag}(q, q^{-1})$. Let $\rho_n(\sigma_i) = \check R_{i,i+1}$ be the braiding of the [R-matrix](#prop:r-matrix-braiding-structure), normalised to have eigenvalues $q$ on $\mathrm{Sym}^2 V$ and $-q^{-1}$ on $\Lambda^2 V$. Then $\rho_n$ satisfies the braid relations and the quadratic relation, so it is a representation of $H_n(\mathbb{C}, q)$ on $V^{\otimes n}$. Define
+*Existence.* Existence for every $n$ is [the ring-level Markov trace](#thm:markov-trace-ring-level). The trace is built as follows. Let $V$ be free over $R$ on two colours, and let $K$ multiply the first basis vector by $q$ and the second by $q^{-1}$. Let $\rho_n(\sigma_i) = \check R_{i,i+1}$ be the braiding of the [R-matrix](#prop:r-matrix-braiding-structure) on $V^{\otimes n}$: on two factors it is multiplication by $q$ on a pair of equal colours, and on a pair of different colours it is a $2 \times 2$ block with off-diagonal entries $1$ and diagonal entries $0$ on (first, second) and $q - q^{-1}$ on (second, first). Then
 
 $$
 \tau_n(x) = \frac{\mathrm{Tr}_{V^{\otimes n}}\bigl(K^{\otimes n} \rho_n(x)\bigr)}{[2]_q^{\,n}} .
 $$
 
-The operator $K^{\otimes n} = \Delta^{(n)}(K)$ commutes with $\rho_n(H_n)$, because $\check R$ is a module map. So $\tau_n$ is a trace, and $\tau_n(1) = \mathrm{Tr}(K)^n/[2]_q^n = 1$. For the Markov property, take the partial trace of $(1 \otimes K)\,\check R$ over the second factor of $V \otimes V$. It is a module endomorphism of the simple module $V$, hence a scalar $c$. Taking the full trace gives $c\,[2]_q = q\,[3]_q - q^{-1} = q^3 + q$, using the eigenvalues of $\check R$ and the quantum dimensions $[3]_q$ and $1$ of $\mathrm{Sym}^2 V$ and $\Lambda^2 V$. So $c = q^2$. Then for $x \in H_n$,
-
-$$
-\tau_{n+1}(x \sigma_n) = \frac{c\, \mathrm{Tr}(K^{\otimes n}\rho_n(x))}{[2]_q^{\,n+1}} = \frac{q^2}{[2]_q}\, \tau_n(x) = z\, \tau_n(x).
-$$
-
-By uniqueness, $\tau_n = \mathrm{tr}_M$.
+The operator $K^{\otimes n}$ commutes with $\rho_n(H_n)$, because $\check R$ preserves the number of strands of each colour. So $\tau_n$ is a trace, and $\tau_n(1) = \mathrm{Tr}(K)^n/[2]_q^n = 1$. The partial trace of $(1 \otimes K)\,\check R$ over the second factor of $V \otimes V$ is the scalar $q^2$: it is $q \cdot q$ on the first colour, and $q^{-1} \cdot q + q(q - q^{-1})$ on the second. This gives $\tau_{n+1}(x \sigma_n) = \frac{q^2}{[2]_q}\, \tau_n(x) = z\, \tau_n(x)$. By uniqueness, $\tau_n = \mathrm{tr}_M$.
 
 *The loop value.* From $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$ one gets $e_i^2 = q^2 + 1 - [2]_q \sigma_i = [2]_q (q - \sigma_i) = [2]_q e_i$, using $q^2 + 1 = q[2]_q$. Also $\mathrm{tr}_M(e_i) = q - z = q/(q^2+1) = 1/[2]_q$.
 
-*The weights.* Since $q$ is not a root of unity, $H_n(\mathbb{C}, q) \cong \bigoplus_{\lambda \vdash n} \mathrm{End}(S_\lambda)$ is semisimple, and $S_\lambda$ has the [seminormal basis](#prop:hoefsmit-seminormal-form) of standard tableaux of shape $\lambda$. Let $\chi_\lambda$ be its character, and put
+*The weights.* First let $R$ be a field and $q$ not a root of unity. Then $H_n(R, q) \cong \prod_{\lambda \vdash n} \mathrm{End}(S_\lambda)$, and $S_\lambda$ has the [seminormal basis](#prop:hoefsmit-seminormal-form) of standard tableaux of shape $\lambda$. Let $\chi_\lambda$ be its character, and put
 
 $$
 y_\lambda = \frac{s_\lambda(q, q^{-1})}{[2]_q^{\,n}}, \qquad \tau'_n(x) = \sum_{\lambda \vdash n} y_\lambda\, \chi_\lambda(x),
@@ -42,19 +36,40 @@ $$
 \frac{q^{d+2}}{[d+2]_q}\,[d+2]_q + q\,[d]_q = q^{d+2} + q\,[d]_q = q^2\,[d+1]_q .
 $$
 
-If $\lambda$ has a third row, every weight involved is $0$. By uniqueness $\tau'_n = \mathrm{tr}_M$, so $\mathrm{tr}_M$ is $y_\lambda \chi_\lambda$ on the block of $S_\lambda$. The coefficient $[\lambda_1 - \lambda_2 + 1]_q$ is non-zero because $q$ is not a root of unity, so the weight vanishes exactly when $\ell(\lambda) \ge 3$.
+If $\lambda$ has a third row, every weight involved is $0$. By uniqueness $\tau'_n = \mathrm{tr}_M$, so $\mathrm{tr}_M$ is $y_\lambda \chi_\lambda$ on the block of $S_\lambda$.
 
-The two formulas for the trace are two sides of quantum Schur–Weyl duality \cite{jimbo1986}: $V^{\otimes n} \cong \bigoplus_{\ell(\lambda) \le 2} L_\lambda \otimes S_\lambda$, with $L_\lambda$ the simple $\mathcal{U}_q$-module of dimension $\lambda_1 - \lambda_2 + 1$, and $\mathrm{Tr}_{L_\lambda}(K) = [\lambda_1 - \lambda_2 + 1]_q$. The proof does not need the duality.
+Now let $R$ be any commutative ring in which $q$, $[2]_q$ and $s_2, \dots, s_n$ are units. The seminormal operators involve only divisions by $[\delta]_q$ with $1 \leq |\delta| \leq n - 1$, so they are defined over $R$. They split $H_n(R, q)$, by [the splitting for invertible quantum integers](#prop:hecke-separable-quantum-integers), and they are compatible with ring maps. The formula to prove is
 
-*The radical.* On a block $\mathrm{End}(S_\lambda)$ the trace form $(a, b) \mapsto \mathrm{tr}_M(ab)$ is $y_\lambda$ times the non-degenerate matrix trace form. So the radical is exactly the sum of the blocks with $\ell(\lambda) \ge 3$: an element lies in it if and only if it acts as zero on every $S_\lambda$ with at most two rows.
+$$
+  [2]_q^{\,n}\, \mathrm{tr}_M(x) \;=\; \sum_{\lambda \vdash n} s_\lambda(q, q^{-1})\, \chi_\lambda(x),
+  \qquad x \in H_n(R, q),
+$$
 
-*The Temperley–Lieb quotient.* On $V \otimes V$ the operator $q - \check R$ is zero on $\mathrm{Sym}^2 V$ and $[2]_q$ on the line $\Lambda^2 V$. So on $V^{\otimes n}$ the operators $e_i = q - \check R_{i,i+1}$ satisfy $e_i^2 = [2]_q e_i$, and a direct computation on $V^{\otimes 3}$ gives $e_i e_{i \pm 1} e_i = e_i$. An element of $H_n$ that acts as zero on $V^{\otimes n}$ lies in the radical, since $\tau_n$ is computed on $V^{\otimes n}$. The Temperley–Lieb relations therefore hold in $H_n/\mathrm{rad}$ for the classes of $q - \sigma_i$, and there is a homomorphism $\mathrm{TL}_n(q) \to H_n/\mathrm{rad}$. It is surjective, because the $\sigma_i$ generate $H_n$. Its source has dimension at most the Catalan number $C_n$, because the Jones normal forms span $\mathrm{TL}_n(q)$. To see this, take a word in the $e_i$ that is as short as possible among the words equal to it up to a power of $[2]_q$, and let $e_m$ be its letter with the largest index.
+and both sides are linear in $x$ and compatible with ring maps as well. Let $U$ be the ring $\mathbb{Z}[t, t^{-1}]$ with $[2]_t$ and the sums $1 + t^2 + \cdots + t^{2(k-1)}$, $2 \leq k \leq n$, inverted. Over the field of fractions of $U$ the formula has just been proved, so it holds over $U$. The map $t \mapsto q$ takes $U$ to $R$ and the standard basis of the Hecke algebra over $U$ to the standard basis over $R$. So the formula holds over $R$.
+
+The numerator $[\lambda_1 - \lambda_2 + 1]_q$ of a two-row weight is $s_k$ times a power of $q$, with $k = \lambda_1 - \lambda_2 + 1 \leq n + 1$, and $k = n + 1$ only for $\lambda = (n)$. So for $\lambda \neq (n)$ the weight is a unit, and for $\lambda = (n)$ it is a unit, or not a zero divisor, exactly when $s_{n+1}$ is.
+
+Over a field with $q$ not a root of unity, the two formulas for the trace are two sides of quantum Schur–Weyl duality \cite{jimbo1986}: $V^{\otimes n} \cong \bigoplus_{\ell(\lambda) \le 2} L_\lambda \otimes S_\lambda$, with $L_\lambda$ the simple $\mathcal{U}_q$-module of dimension $\lambda_1 - \lambda_2 + 1$, and $\mathrm{Tr}_{L_\lambda}(K) = [\lambda_1 - \lambda_2 + 1]_q$. The proof does not need the duality.
+
+*The radical, when $s_2, \dots, s_n$ are units.* On a block $\mathrm{End}_R(S_\lambda)$ the trace form $(a, b) \mapsto \mathrm{tr}_M(ab)$ is $y_\lambda$ times the matrix trace form, which reads off every matrix entry. If $s_{n+1}$ is not a zero divisor, then $y_\lambda$ is $0$ for $\ell(\lambda) \geq 3$ and not a zero divisor for $\ell(\lambda) \leq 2$. So the radical is exactly the sum of the blocks with $\ell(\lambda) \ge 3$: an element lies in it if and only if it acts as zero on every $S_\lambda$ with at most two rows.
+
+*The Temperley–Lieb quotient.* The map $\Phi \colon H_n(R, q) \to \mathrm{TL}_n(q)$, $\sigma_i \mapsto q - e_i$, is an algebra map: $q - e_i$ satisfies the quadratic relation because $e_i^2 = [2]_q e_i$, and the braid relation for the $q - e_i$ reduces to $e_i e_{i+1} e_i - e_i = e_{i+1} e_i e_{i+1} - e_{i+1}$, where both sides are $0$. It is surjective, because $e_i = \Phi(q - \sigma_i)$.
+
+The operator $q - \check R$ on $V \otimes V$ is $0$ on a pair of equal colours and is a block of rank one, trace $[2]_q$ and determinant $0$, on a pair of different colours. So on $V^{\otimes n}$ the operators $q - \check R_{i,i+1}$ have square $[2]_q$ times themselves, and a direct computation on $V^{\otimes 3}$ gives the relation $e_i e_{i \pm 1} e_i = e_i$ for them. Hence $\rho_n$ factors through $\Phi$. As $\tau_n$ is computed from $\rho_n$, the kernel of $\Phi$ lies in the radical, over every $R$.
+
+The module $\mathrm{TL}_n(q)$ is spanned by at most $C_n$ elements, the Jones normal forms. To see this, take a word in the $e_i$ that is as short as possible among the words equal to it up to a power of $[2]_q$, and let $e_m$ be its letter with the largest index.
 
 - *The letter $e_m$ occurs once.* Suppose that $x$ stands between two neighbouring letters $e_m$. By induction on the index, $e_{m-1}$ occurs at most once in $x$. If it does not occur, then $e_m x e_m = [2]_q\, x e_m$. If $x = a\, e_{m-1}\, b$, then $a$ and $b$ commute with $e_m$ and $e_m x e_m = a\, e_m b$. In both cases a shorter word exists.
 - *Descending runs.* Letters to the right of $e_m$ that commute with it move to its left. Then $e_{m-1}$ is the next letter, if there is one, and the same step applies to it. So the word is a product of runs $e_{i_1} e_{i_1 - 1} \cdots e_{j_1} \cdots e_{i_k} e_{i_k - 1} \cdots e_{j_k}$ with $i_1 < \cdots < i_k$ and $j_r \leq i_r$.
 - *The feet increase too.* If $j_{r+1} \leq j_r$, then the last letter $e_j$ of the run $r$, $j = j_r$, moves to the right up to $e_{j+1}$ in the next run, and $e_j e_{j+1} e_j = e_j$ shortens the word. So $j_1 < \cdots < j_k$.
 
-The points $(i_r, j_r)$ are the corners at which a lattice path from $(0, 0)$ to $(n, n)$ that stays on one side of the diagonal turns in one of the two directions, and they determine the path. There are $C_n$ such paths. On the other side, $\dim H_n/\mathrm{rad} = \sum_{\ell(\lambda) \le 2} (\dim S_\lambda)^2$, and the two-row dimensions $\binom{n}{k} - \binom{n}{k-1}$ have squares summing to $C_n$: by the symmetry $k \mapsto n + 1 - k$ the sum is half of $\sum_{k=0}^{n+1}\bigl(\binom{n}{k} - \binom{n}{k-1}\bigr)^2 = 2\binom{2n}{n} - 2\binom{2n}{n+1} = 2C_n$. A surjection from a space of dimension at most $C_n$ onto one of dimension $C_n$ is injective. So the map is an isomorphism, and the dimensions are $2, 5, 14, 42, 132, 429$ for $n = 2, \dots, 7$.
+The points $(i_r, j_r)$ are the corners at which a lattice path from $(0, 0)$ to $(n, n)$ that stays on one side of the diagonal turns in one of the two directions, and they determine the path. There are $C_n$ such paths.
+
+Let $s_2, \dots, s_n$ be units and $s_{n+1}$ no zero divisor. Then the kernel of $\Phi$ lies in the radical, which is the kernel of the surjection of $H_n(R, q)$ onto $\prod_{\ell(\lambda) \le 2} \mathrm{End}_R(S_\lambda)$. So $\mathrm{TL}_n(q)$ maps onto this product, which is free of rank $\sum_{\ell(\lambda) \le 2} (\operatorname{rank} S_\lambda)^2$. The two-row ranks $\binom{n}{k} - \binom{n}{k-1}$ have squares summing to $C_n$: by the symmetry $k \mapsto n + 1 - k$ the sum is half of $\sum_{k=0}^{n+1}\bigl(\binom{n}{k} - \binom{n}{k-1}\bigr)^2 = 2\binom{2n}{n} - 2\binom{2n}{n+1} = 2C_n$. The composite $R^{C_n} \to \mathrm{TL}_n(q) \to R^{C_n}$ is a surjective endomorphism, hence bijective. So the normal forms are a basis of $\mathrm{TL}_n(q)$, the second map is an isomorphism, and the kernel of $\Phi$ is the radical.
+
+The normal forms are a basis over every $R$. Over the ring $U$ above, with $s_{n+1} \neq 0$, this has just been shown. So they are linearly independent over $\mathbb{Z}[t, t^{-1}] \subset U$, where they also span, and the ring map $t \mapsto q$ carries this basis to a basis over $R$. This gives the rank $C_n$, with the values $2, 5, 14, 42, 132, 429$ for $n = 2, \dots, 7$.
+
+Finally let $s_3, \dots, s_{n+1}$ be no zero divisors; $s_2 = q[2]_q$ is a unit. Then $R$ embeds in the ring $R'$ obtained by inverting $s_3, \dots, s_n$, where $s_{n+1}$ is still no zero divisor. If $x$ is in the radical over $R$, then $\mathrm{tr}_M(xb) = 0$ for every $b$ in the Hecke algebra over $R'$, because these $b$ are combinations of elements over $R$. So $\Phi(x)$ is $0$ in $\mathrm{TL}_n(q)$ over $R'$. The normal forms are a basis over both rings, so $\mathrm{TL}_n(q)$ over $R$ embeds in the algebra over $R'$, and $\Phi(x) = 0$. Hence the kernel of $\Phi$ is the radical, and $H_n(R, q)/\mathrm{rad} \cong \mathrm{TL}_n(q)$.
 
 *Jones polynomial.* At $t = q^{-2}$, $\sqrt t = -q^{-1}$ the Jones polynomial $L \mapsto V_L$ is the function of oriented links that is $1$ on the unknot and satisfies the skein relation
 
@@ -70,11 +85,11 @@ $$
 u_n(\beta \sigma_i \gamma) - u_n(\beta \sigma_i^{-1} \gamma) = (q - q^{-1})\, u_n(\beta\gamma).
 $$
 
-This is the relation $\sigma_i - \sigma_i^{-1} = q - q^{-1}$ of the Hecke algebra, so $u_n$ extends to a linear functional on $H_n(\mathbb{C}, q)$. Now compare closures.
+This is the relation $\sigma_i - \sigma_i^{-1} = q - q^{-1}$ of the Hecke algebra, so $u_n$ extends to a linear functional on $H_n(R, q)$. Now compare closures.
 
 - The closures of $\alpha\beta$ and $\beta\alpha$ are the same link, so $u_n(\alpha\beta) = u_n(\beta\alpha)$.
 - The closures of $\beta\sigma_n$ and $\beta\sigma_n^{-1}$ on $n+1$ strands are $\hat\beta$, so $u_{n+1}(\beta\sigma_n) = q^2\, u_n(\beta)$.
-- The skein relation at that added crossing reads $(q^2 - q^{-2})\, V_{\hat\beta} = (q - q^{-1})\, V_{\hat\beta \sqcup \bigcirc}$. Dividing by $q - q^{-1}$ gives $u_{n+1}(\beta) = [2]_q\, u_n(\beta)$ for $\beta$ regarded as a braid on $n+1$ strands. In particular $u_n(1) = [2]_q^{\,n-1}$.
+- The skein relation at that added crossing reads $(q^2 - q^{-2})\, V_{\hat\beta} = (q - q^{-1})\, V_{\hat\beta \sqcup \bigcirc}$. Since $q - q^{-1}$ is not a zero divisor and $q^2 - q^{-2} = (q - q^{-1})[2]_q$, this gives $u_{n+1}(\beta) = [2]_q\, u_n(\beta)$ for $\beta$ regarded as a braid on $n+1$ strands. In particular $u_n(1) = [2]_q^{\,n-1}$.
 
 So the functionals $[2]_q^{\,1-n}\, u_n$ are compatible with $H_n \subset H_{n+1}$, are $1$ at the identity, and have properties 2 and 3 with $z = q^2/[2]_q$. By uniqueness they are $\mathrm{tr}_M$, which is the formula.
 
