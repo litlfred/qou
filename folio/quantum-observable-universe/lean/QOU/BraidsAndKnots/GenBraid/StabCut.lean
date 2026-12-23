@@ -425,6 +425,61 @@ lemma path_subset {T R : ℕ}
       rw [heq, ← hX] at hdm
       exact piece_mem_fanSets w b _ hr hu (Or.inl (qS_ne_nN w)) (Or.inr (by simp only [KS] at *; omega))
 
+/-- **The fan.** The lifted closure reaches the component through the crossing with the arc of
+`Q` and the strip of `N` cut away: the list from the start of the arc of `N` round to the start
+of the arc of `Q`. -/
+theorem reaches_fan {T R : ℕ}
+    (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5))
+    (hRl5 : R + 5 = (lN w b).length) :
+    (LS w b).Reaches (mS w b) (Polygon.ofList ((lN w b)[R] :: (((lN w b).drop (R + 1) ++
+      (lN w b).take T) ++ [(lN w b)[T]'(by omega)]))
+      (by simp only [List.length_cons, List.length_append, List.length_drop, List.length_take, List.length_singleton]; omega)) := by
+  have hP := two_le_period w b
+  have hRl : R < (lN w b).length := by omega
+  have hTR : T < R := by omega
+  have hTl : T < (lN w b).length := by omega
+  have hlen := lN_length w b
+  -- re-index the component to start at the pass of `nLo`
+  obtain ⟨s0, -, hs0⟩ := (mS_spec w b).exists_pow_eq'
+  have hm0 : (LS w b).comp (mS w b) = Polygon.ofList
+      (List.ofFn ((B1 w b).verts (B1 w b).perm (repOf (B1 w b).perm (mS w b)))) (by simp) :=
+    polyOf_eq_ofList _
+  have r1 := (reaches_rotate (LS w b) (mS w b) _ _ hm0 (s0 * (KS w b + 5))).congr
+    ((GenBraidZ.ofFn_verts_rotate _ _ _ s0).trans (by rw [hs0]))
+  refine r1.trans' fun L1 m1 h1 e1 => ?_
+  have r2 := (reaches_rotate L1 m1 (lN w b) _ h1 R).congr (rotate_split (lN w b) hTR hRl)
+  refine r2.trans' fun L2 m2 h2 e2 => ?_
+  -- the apex
+  have hx : (lN w b)[R] = (B1 w b).pt nN (KS w b) 0 := by
+    rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 1) (r := KS w b)
+      (by
+        have e : period (B1 w b).perm nLo - 1 = (period (B1 w b).perm nLo - 2) + 1 := by omega
+        rw [hR, hT, e]; ring) (by omega), pow_period_sub_one]
+  obtain ⟨hx2, hx0, hx1⟩ := apex_vert w b
+  rw [← hx] at hx2 hx0 hx1
+  have ht : (lN w b).drop (R + 1) ++ (lN w b).take T ≠ [] := by
+    intro h
+    have := congrArg List.length h
+    simp only [List.length_cons, List.length_append, List.length_drop, List.length_take, List.length_singleton] at this
+    simp only [List.length_nil] at this; omega
+  refine reaches_dropFan (DS_pos w) (hgt_cases w b) _ _ _ ht hx2 hx0 hx1 _ L2 m2 _ h2 ?_ ?_
+  · -- the run
+    intro p hp
+    rcases List.mem_cons.1 hp with rfl | hp
+    · exact run_vert w b hT hR hTl le_rfl hTR
+    · obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.1 hp
+      simp only [List.length_drop, List.length_take] at hj
+      rw [List.getElem_drop, List.getElem_take]
+      exact run_vert w b hT hR _ (by omega) (by omega)
+  · -- the path and the rest
+    rw [e2, e1]
+    refine union_subset ?_ (rest_subset w b)
+    have hl : ((lN w b).drop (R + 1) ++ (lN w b).take T).length = T + 4 := by
+      simp only [List.length_cons, List.length_append, List.length_drop, List.length_take, List.length_singleton]
+      omega
+    rw [← take_cons_append_cons, ← rotate_split (lN w b) hTR hRl, hl]
+    exact path_subset w b hT hR
+
 end FanStep
 
 end GenBraid

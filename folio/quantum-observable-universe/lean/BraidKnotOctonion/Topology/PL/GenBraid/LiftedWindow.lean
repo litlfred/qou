@@ -144,7 +144,6 @@ variable {n : ℕ}
 /-- **Every strand lies in the cycle of some representative.** -/
 theorem exists_rep (σ : Equiv.Perm (Fin n)) (x : Fin n) :
     ∃ a : Fin (reps σ).card, σ.SameCycle (repOf σ a) x := by
-  classical
   set S := Finset.univ.filter (fun y => σ.SameCycle y x) with hSdef
   have hS : S.Nonempty := ⟨x, by simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]; exact Equiv.Perm.SameCycle.refl _ _⟩
   have hrS : S.min' hS ∈ S := S.min'_mem hS
