@@ -9,11 +9,11 @@ set_compute_dps()
 q = q_at(); o = mp.tanh(mp.log(q))
 P = json.load(open("computations/m-p-substrate-identity-50dps.witness.json"))["data"]["predictions"]
 mp0, mn0, Q0, M0 = (mp.mpf(P[k]) for k in ("m_p_MeV", "m_n_MeV", "Q_beta_MeV", "M_N_MeV"))
+import _path_bridge  # noqa: F401
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 me = +_CODATA_M_E; D0 = mn0 - mp0
 W = {(int(r["Z"]), int(r["N"])): r for r in json.load(open("computations/mass-table-comprehensive.witness.json"))["data"]["rows"]}
 ame = json.load(open("computations/data/ame2020.json"))["entries"]
-import _path_bridge  # noqa: F401
 from codata_constants import M_P_MEV_VALIDATION as MPV, M_N_MEV_VALIDATION as MNV
 mpv, mnv = mp.mpf(str(MPV)), mp.mpf(str(MNV))
 meas = [e for e in ame if e["A"] >= 2 and not e.get("binding_energy_per_A_estimated") and e.get("binding_energy_total_keV") is not None and (int(e["Z"]), int(e["N"])) in W and W[(int(e["Z"]), int(e["N"]))].get("m_ruled_MeV") not in (None, "")]
