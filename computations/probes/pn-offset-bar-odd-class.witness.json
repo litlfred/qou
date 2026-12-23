@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:44:50.476318+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T00:27:42.184065+00:00",
+  "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "assertions": [
     {
       "name": "f_pn_strict_averaged",
@@ -159,26 +159,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 82,
   "computation": "pn-offset-bar-odd-class",
   "scriptFile": "pn_offset_bar_odd_class_probe.py",
-  "scriptHash": "c1704c786a04",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "e8d82e23ed79",
+  "scriptCommitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

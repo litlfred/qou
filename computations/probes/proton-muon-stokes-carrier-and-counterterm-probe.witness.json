@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-02T20:13:11.928537+00:00",
-  "commitSha": "c48b422b2f34e8a7f5e343ee47e6694ff00f76e3",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T00:27:43.495537+00:00",
+  "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "assertions": [
     {
       "name": "Exact identity |Vol(4_1)/hbar_q^2 - Vol(4_1)*(q/(ln q)^2)*Ahat(ln q)^2| vanishes at 85 dps",
@@ -70,27 +70,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 515,
+  "durationMs": 370,
   "computation": "proton-muon-stokes-carrier-and-counterterm-probe",
   "scriptFile": "proton_muon_stokes_carrier_and_counterterm_probe.py",
-  "scriptHash": "9729b0a523fa",
-  "scriptCommitSha": "c48b422b2f34e8a7f5e343ee47e6694ff00f76e3",
+  "scriptHash": "14cd3238ebff",
+  "scriptCommitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -164,7 +161,7 @@
           "fixed_q0_rel_ppm": "0.211205864458677006",
           "fixed_q0_sigma_ratio": "9.4936247587586",
           "repinned_q": "1.1099785827513808075916690956107688798744991218736",
-          "repinned_q_shift_ppm": "-4.21289009610249989e-83",
+          "repinned_q_shift_ppm": "-4.21289009385509618e-83",
           "repinned_mmu_me_rel_ppb": "211.205864458677006",
           "repinned_form_b_alpha_inv": "137.03599912695091242017270049642000673995567550572",
           "repinned_form_b_alpha_inv_rel_ppm": "-0.000365225837593100819"
@@ -238,7 +235,7 @@
           "k_eff_at_q0": "12.0",
           "delta_k_minus_required": "-0.0003903406006003293213101047",
           "route_B1_repinned_q": "1.1099785827513808075916690956107688798744991218736",
-          "route_B1_q_shift_ppb": "-4.2128900961025e-80",
+          "route_B1_q_shift_ppb": "-4.212890093855096e-80",
           "route_B1_mmu_me": "206.76832637067389028960958640990267593845820455103",
           "route_B1_mmu_rel_ppb": "211.205864458677",
           "route_B1_mmu_sigma_ratio": "9.49362475876",
@@ -364,7 +361,7 @@
           "k_eff_at_q0": "12.0",
           "delta_k_minus_required": "-0.0003903406006003293213101047",
           "route_B1_repinned_q": "1.1099785827513808075916690956107688798744991218736",
-          "route_B1_q_shift_ppb": "-4.2128900961025e-80",
+          "route_B1_q_shift_ppb": "-4.212890093855096e-80",
           "route_B1_mmu_me": "206.76832637067389028960958640990267593845820455103",
           "route_B1_mmu_rel_ppb": "211.205864458677",
           "route_B1_mmu_sigma_ratio": "9.49362475876",
