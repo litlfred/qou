@@ -9916,3 +9916,13 @@ import BraidKnotOctonion.OS.Letters
 import BraidKnotOctonion.OS.Braiding
 import BraidKnotOctonion.OS.Ribbon
 import BraidKnotOctonion.OS.MortonPowerSums
+import MathlibExt.HorizontalTrace
+import MathlibExt.HorizontalTraceMonoidal
+import MathlibExt.HorizontalTraceTurn
+import MathlibExt.AffineTower
+import MathlibExt.AffineTowerStrands
+import MathlibExt.StrandMoves
+import MathlibExt.StrandWords
+import MathlibExt.AnnulusStrand
+import MathlibExt.AnnulusOneStrand
+import BraidKnotOctonion.OS.MortonAnnulus
