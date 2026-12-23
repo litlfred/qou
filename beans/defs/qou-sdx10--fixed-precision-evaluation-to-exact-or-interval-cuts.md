@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T06:31:00Z
+updated_at: 2026-12-23T08:25:00Z
 parent: qou-sdx0
 ---
 
@@ -67,3 +67,5 @@ _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a34081
 - **2026-12-23 Batch 42 (`#18016`, head `4cf70bfa0ea7`, Ready):** Drained 12 moderate-runtime pure-`precision` scripts (`8` `computations/qbeta/` + `4` `computations/probes/[m-z]*`, `14 -> 0` sites; 11 witnesses restamped, fixing 2 bogus `60 -> 40` downgrades tightening identity residuals by 20 orders of magnitude `~1e-40 -> ~8e-61`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 211 open PRs). Cumulative `qou-sdx10`: **908 scripts, 1,049 `precision` sites drained across 42 Ready PRs!**
 - **2026-12-23 Batch 43 (`#18020`, head `8c706b413ff1`, Ready):** Drained 13 pure-`precision` scripts (`14 -> 0` sites: 7 fast `--A 2` Magnus probes + 3 moderate `wlambda_covariance` probes in `computations/deltalambda/` + 3 root witness producers; 4/4 witnesses 100% data-identical; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 192 open PRs). Cumulative `qou-sdx10`: **921 scripts, 1,063 `precision` sites drained across 43 Ready PRs!**
 - **2026-12-23 Batch 44 (`#18024`, head `cbac94197e63`, Ready):** Drained 12 moderate-runtime pure-`precision` scripts in `computations/probes/[h-l]*` + `gg_twist_reading3/` (`18 -> 0` sites, incl. `kashaev_weil_height_and_staged_cut_probe.py` `7 -> 0`; 9 witnesses restamped; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 195 open PRs). **100% of `<95s` runnable zero-overlap `[h-l]*` + `gg_twist_reading3/` probes EXHAUSTED!** Cumulative `qou-sdx10`: **933 scripts, 1,081 `precision` sites drained across 44 Ready PRs!**
+
+- **2026-12-23T08:25:00Z (antigravity swarm):** Batch 45 Ready PR **`#18157`** (`Refs #17642`, branch `antigravity/sdx10-precision-batch45-postmerge-2026-12-23`, head `0720e8953`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 200 open PRs): drained **19 scripts / 22 `precision` sites -> 0** (11 `qbeta/` + 8 root `*.py`; 12/12 regenerated witnesses bit-for-bit metadata-stripped value-identical).
