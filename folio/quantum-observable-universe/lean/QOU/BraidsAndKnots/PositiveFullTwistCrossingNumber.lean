@@ -26,8 +26,7 @@ the degree of `P` in `z` is at most `c' - n'`.  For `β` all three bounds are at
 So `2 n ≤ 2 n'` and `c - n ≤ c' - n'`.  The two conditions are read off at `q = -1/2`, `z = 3/2`,
 where `z` is positive and the degree in `z` is measured by the power of `2` in the denominator.
 
--- Ref: [murasugi1991] K. Murasugi, On the braid index of alternating links, Trans. Amer. Math. Soc.
---   326 (1991) 237–260.
+-- Ref: [murasugi1996] K. Murasugi, Knot Theory and Its Applications, Birkhäuser, 1996.
 -- Ref: [franks1987] J. Franks, R. F. Williams, Braids and the Jones polynomial, Trans. Amer. Math.
 --   Soc. 303 (1987) 97–108.
 -- Ref: [morton1986] H. R. Morton, Seifert circles and knot polynomials, Math. Proc. Cambridge
@@ -347,5 +346,27 @@ theorem torus_three_five_least :
       close ⟨n', wordBraid w'⟩ = close ⟨2, wordBraid (pos (torusWord 2 5))⟩ →
         3 ≤ n' + 1 ∧ 10 ≤ w'.length :=
   ⟨torusWord_length 2 5, fun _ w' hb => torus_least (n := 2) (k := 5) (by norm_num) w' hb⟩
+
+/-- **Positive closed braids with a full twist are minimal.**
+
+1. If `w` is a positive word on `n + 1` strands whose braid is `α Δ²` with `α` positive, then every
+   braid word with the same closure has at least `n + 1` strands and at least as many letters as `w`.
+2. For `k ≥ n + 1` this applies to `(σ₀ ⋯ σ_{n-1})^k`, which has `k n` letters.
+3. For `T(3,5)` the numbers are `3` strands and `10` letters. -/
+theorem positive_fullTwist_least :
+    (∀ (n : ℕ) (w a : List (Fin n)), wordBraid (pos w) = wordBraid (pos a) * braidFullTwist n →
+      ∀ (n' : ℕ) (w' : List (Letter n')),
+        close ⟨n', wordBraid w'⟩ = close ⟨n, wordBraid (pos w)⟩ →
+          n + 1 ≤ n' + 1 ∧ w.length ≤ w'.length) ∧
+    (∀ n k : ℕ, n + 1 ≤ k → (torusWord n k).length = k * n ∧
+      ∀ (n' : ℕ) (w' : List (Letter n')),
+        close ⟨n', wordBraid w'⟩ = close ⟨n, wordBraid (pos (torusWord n k))⟩ →
+          n + 1 ≤ n' + 1 ∧ k * n ≤ w'.length) ∧
+    ((torusWord 2 5).length = 10 ∧ ∀ (n' : ℕ) (w' : List (Letter n')),
+      close ⟨n', wordBraid w'⟩ = close ⟨2, wordBraid (pos (torusWord 2 5))⟩ →
+        3 ≤ n' + 1 ∧ 10 ≤ w'.length) :=
+  ⟨fun _ w a h _ w' hb => ⟨Nat.succ_le_succ (strands_le w a h _ hb), length_le w a h w' hb⟩,
+    fun n k hk => ⟨torusWord_length n k, fun _ w' hb => torus_least hk w' hb⟩,
+    torus_three_five_least⟩
 
 end QOU.LinkCarrier

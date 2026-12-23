@@ -1,3 +1,5 @@
-*The torus knot $T_{3,5}$ has crossing number $c(T_{3,5}) = 10$ and braid index $3$. The braid $(\sigma_0\sigma_1)^5 \in B_3$ closes to $T_{3,5}$ and attains both bounds: it uses the fewest strands on which $T_{3,5}$ is a closed braid, and its $10$ crossings are the fewest of any diagram of $T_{3,5}$.*
+*Let $\beta$ be a positive braid on $n + 1$ strands with $c$ crossings that contains the full twist: $\beta = \alpha\,\Delta^2$ with $\alpha$ positive. Then every braid whose closure is the closure of $\beta$ has at least $n + 1$ strands, and every word for it has at least $c$ crossings.*
 
-The reading of this knot as the box braid of the process $\gamma\gamma \to \nu\nu^{\sigma}$, and what that reading would imply for the process, are set out in the [box-braid remark](#rem:box-braid-irreducibility-interpretation).
+*In particular, for $k \ge n + 1$ the braid $(\sigma_0\sigma_1\cdots\sigma_{n-1})^k$, whose closure is the torus link $T_{n+1,k}$, has the fewest strands, $n + 1$, and the fewest crossings, $n k$, among all closed braids that represent this link. For $T_{3,5}$ the numbers are $3$ strands and $10$ crossings, attained by $(\sigma_0\sigma_1)^5 \in B_3$.*
+
+Here two braids have the same closure when they are related by conjugation and by adding or removing a strand with one crossing. The reading of $T_{3,5}$ as the box braid of the process $\gamma\gamma \to \nu\nu^{\sigma}$, and what that reading would imply for the process, are set out in the [box-braid remark](#rem:box-braid-irreducibility-interpretation).

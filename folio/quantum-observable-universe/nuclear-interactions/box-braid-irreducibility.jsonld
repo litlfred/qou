@@ -12,14 +12,12 @@
   ],
   "label": "prop:box-braid-irreducibility",
   "kind": "proposition",
-  "title": "The $T_{3,5}$ box braid is minimal: crossing number $10$ and braid index $3$",
+  "title": "Positive closed braids with a full twist are minimal; the $T_{3,5}$ box braid",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-virtual-particles-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/ex-photon-wavefront"
   ],
   "cites": [
-    "references/murasugi1996",
-    "references/lickorish1997",
     "references/franks1987",
     "references/morton1986"
   ],
@@ -34,7 +32,7 @@
     "photon",
     "virtual-particles"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.TorusKnotT35.torus_knot_t35_crossing_ten_and_braid_index_three",
+  "leanRef": "qou:QOU.LinkCarrier.positive_fullTwist_least",
   "text": "box-braid-irreducibility.md",
   "leanSource": "box-braid-irreducibility.lean",
   "provenance": "authored"
