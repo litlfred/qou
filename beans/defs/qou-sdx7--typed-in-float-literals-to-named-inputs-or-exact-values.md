@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T09:31:00Z
+updated_at: 2026-12-23T11:00:00Z
 parent: qou-sdx0
 ---
 
@@ -29,3 +29,5 @@ _2026-12-22T21:41:00Z_ — Batch 4 READY PR #17673 (Refs #17640, head `d99767719
 - **2026-12-22 Batch 7 FINAL SLOW CLEAN SWEEP (`#17757`, head `ea4a818e4b60`, Ready):** Drained 5 genuine `literal` sites (`5 -> 0`) across 2 slow producers (`four_body_term_and_the_h12_collapse_probe.py`, sharpening `ppn_triangle_diff` 2,650x from `3.69e-10 -> 1.39e-13`, and `paper_six_term_isotope_sweep.py` via `M_E_MEV * 8 * mp.catalan`; 2 witnesses restamped; all QA gates + `KG-UPDATE: PASS`, 0 conflicts). Remaining 4 candidates exceeded 360s timeout (`atom_mass_derived`, `kahler_lift`, `qbeta_5two_colored_tower_barodd_qstar_probe`, `crt_markov`). **Cumulative `qou-sdx7` non-catalogue pure-`literal` sweep complete: 7 Ready PRs (`#17641`, `#17645`, `#17661`, `#17673`, `#17701`, `#17732`, `#17757`), 76 scripts, 276 genuine `literal` sites drained.**
 
 - **2026-12-23T09:31:00Z (antigravity swarm):** Batch 8 Ready PR **`#18201`** (`Refs #17640`, branch `antigravity/sdx7-literals-batch8-postmerge-2026-12-23`, head `43b895e77bb5`, `KG-UPDATE: PASS`, 0 open-PR overlaps): drained **11 Python modules / 29 hits -> 0** (`26 literal + 3 precision`, 2 witnesses regenerated; Batches 1-7 `#17641`, `#17645`, `#17661`, `#17673`, `#17701`, `#17732`, `#17757` all MERGED onto `origin/main`).
+
+- **2026-12-23T11:00:00Z (antigravity swarm):** Batch 9 Ready PR **`#18255`** (`Refs #17640`, branch `antigravity/sdx7-literals-batch9-postmerge-2026-12-23`, head `adfa4607550f`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 177 open PRs): drained **3 scripts / 52 `literal` sites -> 0** (`witness_regen_classify.py` `41->0` 46/46 self-test PASS, `rho_k_graded_atomic_mass.py` `7->0` exact AME2020 JSON loads, `unified_low_isotope_predictor.py` `4->0` live proton-anchored `shell_shadow_price`), exhausting 100% of clean fast zero-overlap zero-raw-f64 `literal` scripts.
