@@ -3283,6 +3283,7 @@ import QOU.Transcendental.BraidKnotOctonion.GenBraid.WordBridge
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.Linear
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.Subdivide
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.Slab
+import QOU.Transcendental.BraidKnotOctonion.GenBraid.WordSlab
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.CanonicalMuLtMirror
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.ChiralSignCanonical
