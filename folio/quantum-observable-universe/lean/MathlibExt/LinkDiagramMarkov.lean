@@ -1861,6 +1861,57 @@ theorem stab_clo (w : List (Option (Fin m × Bool))) (s : Bool) :
     rw [ic_eq]
     rfl
 
+/-! ### The closure of a braid word -/
+
+omit [DecidableEq E] in
+theorem univ_val_succ (n : ℕ) :
+    (Finset.univ.val : Multiset (Fin (n + 1))) = 0 ::ₘ (Finset.univ.val : Multiset (Fin n)).map Fin.succ := by
+  rw [Fin.univ_succ]; rfl
+
+omit [DecidableEq E] in
+/-- The code of a word of letters, level by level. -/
+theorem wc_some (l : List (Fin m × Bool)) (ρ : ℕ → Fin (m + 1) → E) :
+    wc (l.map some) ρ = cd ((Finset.univ.val : Multiset (Fin l.length)).map fun k =>
+        lx (l.get k).1 (l.get k).2 (ρ k) (ρ (k + 1)))
+      ((Finset.univ.val : Multiset (Fin l.length)).bind fun k => lj (l.get k).1 (ρ k) (ρ (k + 1))) := by
+  induction l generalizing ρ with
+  | nil => exact code_ext (by simp [wc, cd]) (by simp [wc, cd])
+  | cons x l ih =>
+    rw [List.map_cons, wc, ih]
+    have e : ∀ k : Fin l.length, sh ρ 1 k = ρ (k.succ : ℕ) := fun k => by
+      simp [sh, Nat.add_comm]
+    have e' : ∀ k : Fin l.length, sh ρ 1 (k + 1) = ρ ((k.succ : ℕ) + 1) := fun k => by
+      simp [sh, Nat.add_comm, Nat.add_assoc]
+    refine code_ext ?_ ?_
+    · simp only [lc, cd, add_xs, List.length_cons, univ_val_succ, Multiset.map_cons, Multiset.map_map,
+        Function.comp_def, e, e', List.get_cons_succ, ← Multiset.singleton_add]
+      rw [Multiset.map_add, Multiset.map_singleton, Multiset.map_map]
+      rfl
+    · simp only [lc, cd, add_js, List.length_cons, univ_val_succ, Multiset.cons_bind, Multiset.bind_map,
+        e, e', List.get_cons_succ]
+      try rfl
+
+/-- **The braid closure is the closure of the word** with its canonical rows. -/
+theorem braidClosure_eq (l : List (Fin m × Bool)) : braidClosure l = clo (l.map some) (can l.length) := by
+  have h1 : ∀ k : Fin l.length, can (m := m) l.length k = fun p => (k.castSucc, p) := fun k =>
+    funext fun p => Prod.ext (Fin.ext (by simp [can])) rfl
+  have h2 : ∀ k : Fin l.length, can (m := m) l.length (k + 1) = fun p => (k.succ, p) := fun k =>
+    funext fun p => Prod.ext (Fin.ext (by simp [can]; omega)) rfl
+  rw [clo, wc_some, List.length_map]
+  refine code_ext ?_ ?_
+  · simp only [braidClosure, add_xs, cd, ic, add_zero]
+    refine Multiset.map_congr rfl fun k _ => ?_
+    rw [h1, h2]
+    cases (l.get k).2 <;> try rfl
+  · simp only [braidClosure, add_js, cd, ic]
+    congr 1
+    · refine Multiset.bind_congr fun k _ => ?_
+      rw [h1, h2]
+      try rfl
+    · refine Multiset.map_congr rfl fun p _ => ?_
+      simp only [can, Nat.min_self, Nat.zero_min]
+      rfl
+
 end Markov
 
 end PLDiagram

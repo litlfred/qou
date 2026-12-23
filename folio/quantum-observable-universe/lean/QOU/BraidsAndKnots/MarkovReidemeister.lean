@@ -116,4 +116,83 @@ theorem cloEq_conj {m : ℕ} (g v : List (Fin m × Bool)) :
     rw [e]
     exact (cloEq_conj_letter x _).trans ih
 
+/-! ### Markov moves -/
+
+theorem br_stab {m : ℕ} (l : List (Fin m × Bool)) :
+    br (l.map (Prod.map Fin.castSucc id)) = stab m (br l) := by
+  induction l with
+  | nil => simp [br, ← FreeGroup.one_eq_mk]
+  | cons x l ih =>
+    rw [List.map_cons, show Prod.map Fin.castSucc id x :: l.map (Prod.map Fin.castSucc id) =
+      [Prod.map Fin.castSucc id x] ++ l.map (Prod.map Fin.castSucc id) from rfl, br_append, ih,
+      show x :: l = [x] ++ l from rfl, br_append, map_mul]
+    congr 1
+    obtain ⟨i, b⟩ := x
+    cases b
+    · show br (FreeGroup.invRev [(i.castSucc, true)]) = stab m (br (FreeGroup.invRev [(i, true)]))
+      rw [br_invRev, br_invRev, map_inv]
+      exact congrArg _ (stab_σ m i).symm
+    · exact (stab_σ m i).symm
+
+/-- A braid closure is the closure of its word. -/
+theorem bc_cc {m : ℕ} (l : List (Fin m × Bool)) :
+    ReidemeisterEquiv ⟨_, braidClosure l⟩ ⟨_, cc (l.map some)⟩ := by
+  have := cc_embed (l.map some) (can (m := m) l.length) (by
+    intro k k' p p' hk hk' e
+    rw [List.length_map] at hk hk'
+    simp only [can, Prod.mk.injEq, Fin.mk.injEq] at e
+    exact ⟨by omega, e.2⟩)
+  rw [← braidClosure_eq] at this
+  exact this.symm
+
+theorem cloEq_stab {m : ℕ} (l l' : List (Fin m × Bool)) (s : Bool) (l₁ : List (Fin (m + 1) × Bool))
+    (h : br l₁ = br (l'.map (Prod.map Fin.castSucc id) ++ [(Fin.last m, s)])) :
+    ReidemeisterEquiv ⟨_, braidClosure l₁⟩ ⟨_, braidClosure l'⟩ := by
+  have c1 := cloEq_of_br_eq h
+  have e : (l'.map (Prod.map Fin.castSucc id) ++ [(Fin.last m, s)]).map some =
+      (l'.map some).map stL ++ [some (Fin.last m, s)] := by
+    simp [List.map_map, stL, Function.comp_def]
+  rw [e] at c1
+  exact (bc_cc l₁).trans (c1.trans ((stab_clo (l'.map some) s).trans (bc_cc l').symm))
+
+/-- **Markov moves are Reidemeister moves**: braid words whose braids are Markov equivalent have
+Reidemeister equivalent closures. -/
+theorem markov_reidemeister {a b : AnyBraid} (h : MarkovEquiv a b) :
+    ∀ (l : List (Fin a.1 × Bool)) (l' : List (Fin b.1 × Bool)), br l = a.2 → br l' = b.2 →
+      ReidemeisterEquiv ⟨_, braidClosure l⟩ ⟨_, braidClosure l'⟩ := by
+  induction h with
+  | rel a b hs =>
+    cases hs with
+    | conj m g b =>
+      intro l l' hl hl'
+      obtain ⟨lg, hg⟩ := br_surjective g
+      have e : br l = br (lg ++ l' ++ FreeGroup.invRev lg) := by
+        rw [br_append, br_append, br_invRev, hg, hl', hl]
+      exact (bc_cc l).trans (((cloEq_of_br_eq e).trans (cloEq_conj lg l')).trans (bc_cc l').symm)
+    | stabPos m b =>
+      intro l l' hl hl'
+      refine cloEq_stab l' l' true l ?_
+      rw [hl, br_append, br_stab, hl']; rfl
+    | stabNeg m b =>
+      intro l l' hl hl'
+      refine cloEq_stab l' l' false l ?_
+      rw [hl, br_append, br_stab, hl',
+        show [(Fin.last m, false)] = FreeGroup.invRev [(Fin.last m, true)] from rfl, br_invRev]; rfl
+  | refl a =>
+    intro l l' hl hl'
+    exact (bc_cc l).trans ((cloEq_of_br_eq (hl.trans hl'.symm)).trans (bc_cc l').symm)
+  | symm a b _ ih =>
+    intro l l' hl hl'
+    exact (ih l' l hl' hl).symm
+  | trans a b c _ _ ih ih' =>
+    intro l l' hl hl'
+    obtain ⟨lb, hb⟩ := br_surjective b.2
+    exact (ih l lb hl hb).trans (ih' lb l' hb hl')
+
+/-- **Markov's theorem, easy direction, on codes.** -/
+theorem braidClosure_reidemeister_of_markov {m m' : ℕ} (l : List (Fin m × Bool)) (l' : List (Fin m' × Bool))
+    (h : MarkovEquiv ⟨m, br l⟩ ⟨m', br l'⟩) :
+    ReidemeisterEquiv ⟨_, braidClosure l⟩ ⟨_, braidClosure l'⟩ :=
+  markov_reidemeister h l l' rfl rfl
+
 end QOU.LinkCarrier
