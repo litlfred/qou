@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-23T18:05:44Z
+updated_at: 2026-12-23T22:29:57Z
 parent: qou-k3er
 ---
 
@@ -40,3 +40,5 @@ Merged 2026-12-23: folio-assistant-core #1020 (Tool prose-references; replaces i
 block-manifest-audit.ts needs no port: the platform validator has the check no-unlisted-block (pipeline/validate.ts), and a listed block that does not load is already an error there. Measured on main 2026-12-23 with --orphans: 0 of 6,217 blocks do not load; 18 blocks are on disk and in no chapter list. Of these, 4 are finished proofs of results that ARE in the paper (prf:hoefsmit-ew-cell-content, prf:brunnian-property-of-borromean, prf:confinement-level-unique, prf:knot-particle-correspondence); owner card open. prop:cup-eigenspace-vacuum-algebra and its proof are both unlisted (audit 2026-12-18); the other 12 are 10 simulation blocks, one table and nuclear-interactions/wigner-su4-alpha-cluster-probe.
 
 2026-12-23: library-propose-references, library-refresh-metadata and library-resolve-duplicates were one-time clean-ups. Measured now: 2 unregistered library documents (07243231 and 2023unat1343, both with a title read wrongly from page 1), so no port is planned. library-duplicates (core) covers finding copies. Left for this bean: the Recycle Bin step after qou #18478.
+
+2026-12-23: the four unlisted proofs are in qou #18551 (owner card "Yes, show all four"). The replaced library scripts are copied to the Recycle Bin (retired-scripts/2026-12-23, bin commit ac4b1d20967); the pull request that removes them from main opens when #18551 merges (issue #18554).
