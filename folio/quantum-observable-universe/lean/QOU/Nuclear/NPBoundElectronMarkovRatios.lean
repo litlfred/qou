@@ -35,11 +35,17 @@ local notation "π" => LinearMap.proj
 /-- The trace of an endomorphism of `Fin n → R`, read in the standard basis. -/
 theorem trace_pi {n : ℕ} (f : Module.End R (Fin n → R)) :
     LinearMap.trace R _ f = ∑ i, f (Pi.single i 1) i := by
-  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R (Fin n))]
-  simp [Matrix.trace]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [show (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 from
-    funext fun j => (Pi.single_apply i 1 j).symm]
+  have hsum : f = ∑ i, (LinearMap.proj (R := R) (φ := fun _ : Fin n => R) i ∘ₗ f).smulRight
+      (Pi.single i 1) := by
+    refine LinearMap.ext fun v => ?_
+    conv_lhs => rw [← Finset.univ_sum_single (f v)]
+    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smulRight_apply,
+      LinearMap.comp_apply, LinearMap.coe_proj, Function.eval]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Pi.single_smul, smul_eq_mul, mul_one]
+  conv_lhs => rw [hsum]
+  simp only [map_sum, LinearMap.trace_smulRight, LinearMap.comp_apply, LinearMap.coe_proj,
+    Function.eval]
 
 /-- `q·σ_0` on `W_1`. -/
 def g0_1 (q : R) : Module.End R (Fin 4 → R) :=
