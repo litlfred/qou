@@ -185,6 +185,8 @@ export default chapter({
         "hilbert-series-vertex-weight",
         "fundamental-object-simple",
         "fundamental-object-simple-proof",
+        "kauffman-crossing",
+        "kauffman-crossing-proof",
         "q-chiral-root-of-vacuum-loop",
         "vacuum-loop-extension",
         "vacuum-loop-extension-proof",
