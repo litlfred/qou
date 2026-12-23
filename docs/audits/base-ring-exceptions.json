@@ -2085,6 +2085,11 @@
    "field-class": 2,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
    "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "MathlibExt/LieCohomology/UnitaryFormCount/HasCount.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-uq78o9 (issue #17599, bean qou-glrc)",
+   "reason": "Hand-reviewed 2026-12-23: the statement is about inner product spaces over ℝ and ℂ, which Mathlib presents as RCLike fields; their adjoint and orthonormal bases need the field. The count is proved over commutative rings in MathlibExt/LieCohomology/StarAlgebra.lean, and this file only applies it."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
