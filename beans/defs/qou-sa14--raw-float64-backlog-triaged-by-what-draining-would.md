@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-12-23T02:39:00Z
+updated_at: 2026-12-23T02:40:00Z
 parent: qou-9nnz
 ---
 
@@ -161,3 +161,4 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched producer-level drain of ordinary scalar raw-float64 witness payloads (mpmath/exact source computation + `mp.nstr`/string serialization; zero float64 stringification; zero baseline/exclusions JSON edits in parallel PRs).
 - **2026-12-23 Batch 2 (`#17936`, head `16983964f207`, Ready, Refs `#17930`):** Converted 15 live ordinary-scalar producers in `computations/qbeta/`, clearing **15/15 witnesses to `0` raw float64s (`174 -> 0` raw float64 fields drained**, global dirty witnesses `714 -> 699`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 234 open PRs). Only 6 fast runnable dirty `qbeta/` witnesses (12 fields) remain — queued in Batch 3.
+- **2026-12-23 Batch 1 (`#17938`, head `212ce49cb191`, Ready, Refs `#17930`):** Converted 13 pure-scalar `computations/deltalambda/` producers, clearing **13/13 witnesses to `0` raw float64s (`311 -> 0` raw float64 fields drained**, global dirty witnesses `714 -> 701`, 4 witnesses upgraded `15 -> 70 dps`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 234 open PRs). Cumulative `qou-sa14` (Batches 1+2 `#17936`, `#17938`): 28/28 witnesses cleared to `0`, **-485 raw float64 fields drained**.
