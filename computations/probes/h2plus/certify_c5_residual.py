@@ -21,12 +21,17 @@ Exact rational arithmetic. For a rational trial psi = sum c_ij xi^i eta^(2j) e^{
 from __future__ import annotations
 
 import json
+import math
 import sys
 import time
 from fractions import Fraction as F
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import q0_stamped
+
+set_compute_dps()
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -37,11 +42,19 @@ import certified_exponent as AD  # noqa: E402  (exponent(R) only)
 
 
 def pmul(P, Q):
-    out = {}
-    for (a, b), c in P.items():
-        for (d, e), g in Q.items():
-            out[(a + d, b + e)] = out.get((a + d, b + e), 0) + c * g
-    return out
+    if not P or not Q:
+        return {}
+    dP = math.lcm(*(v.denominator for v in P.values()))
+    dQ = math.lcm(*(v.denominator for v in Q.values()))
+    Pi = [(a, b, v.numerator * (dP // v.denominator)) for (a, b), v in P.items() if v]
+    Qi = [(d, e, v.numerator * (dQ // v.denominator)) for (d, e), v in Q.items() if v]
+    acc = {}
+    for a, b, c in Pi:
+        for d, e, g in Qi:
+            k = (a + d, b + e)
+            acc[k] = acc.get(k, 0) + c * g
+    den = dP * dQ
+    return {k: F(v, den) for k, v in acc.items() if v}
 
 
 def padd(*Ps):
@@ -167,17 +180,38 @@ def certify(R, I_=13, J_=6, beta=None):
 POINTS = (("3/2", "-3/5"), ("2", "-2/5"), ("3", "-1/2"))
 
 
+def _write_witness(rows, duration_ms):
+    out = {"computation": "h2plus-certified-c5-residual", "issue": 14736, "arithmetic": "exact rationals",
+           "points": rows,
+           "assertions": [{"name": "excited_weight_below_1e-10_at_every_point",
+                           "passed": all(mp.mpf(r["excited_weight_upper"]) < mp.mpf("1e-10") for r in rows)}],
+           "durationMs": int(duration_ms)}
+    out["allPassed"] = all(a["passed"] for a in out["assertions"])
+    (HERE / "h2plus-certified-c5-residual.witness.json").write_text(
+        json.dumps(q0_stamped(out, "independent",
+            reason="reads no value of q0: exact rational H2+ C5.1 residual bound in atomic units"), indent=2) + "\n")
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
     t0 = time.time()
-    if len(sys.argv) > 1:
+    if len(sys.argv) == 4 and sys.argv[1] == "--point":
+        idx = int(sys.argv[2])
+        cache_path = Path(sys.argv[3])
+        R, b = POINTS[idx]
+        row = certify(R, beta=b)
+        dt_ms = int(1000 * (time.time() - t0))
+        cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+        cache[str(idx)] = {"row": row, "durationMs": dt_ms}
+        cache_path.write_text(json.dumps(cache, indent=2) + "\n")
+        print(json.dumps(row, indent=1), dt_ms / 1000.0)
+    elif len(sys.argv) == 3 and sys.argv[1] == "--assemble":
+        cache = json.loads(Path(sys.argv[2]).read_text())
+        rows = [cache[str(i)]["row"] for i in range(len(POINTS))]
+        total_ms = sum(cache[str(i)]["durationMs"] for i in range(len(POINTS)))
+        _write_witness(rows, total_ms)
+    elif len(sys.argv) > 1:
         print(json.dumps(certify(sys.argv[1], beta=sys.argv[2]), indent=1), time.time() - t0)
     else:
         rows = [certify(R, beta=b) for R, b in POINTS]
-        out = {"computation": "h2plus-certified-c5-residual", "issue": 14736, "arithmetic": "exact rationals",
-               "points": rows,
-               "assertions": [{"name": "excited_weight_below_1e-10_at_every_point",
-                               "passed": all(mp.mpf(r["excited_weight_upper"]) < mp.mpf("1e-10") for r in rows)}],
-               "durationMs": int(1000 * (time.time() - t0))}
-        out["allPassed"] = all(a["passed"] for a in out["assertions"])
-        (HERE / "h2plus-certified-c5-residual.witness.json").write_text(json.dumps(out, indent=2) + "\n")
-        print(json.dumps(out, indent=1))
+        _write_witness(rows, int(1000 * (time.time() - t0)))

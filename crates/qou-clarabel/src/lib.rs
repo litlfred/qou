@@ -112,35 +112,36 @@ pub fn solve_lp_mpfr(
 
     // Probe actual working decimal precision of MpfrFloat
     let one = T::from_i64(1).unwrap();
-    let mut usable_dps = 0f64;
-    for k in 1..=300i32 {
-        let probe = one.clone() + T::from_f64(10f64.powi(-k)).unwrap();
+    let mut usable_dps: u32 = 0;
+    for k in 1..=300u32 {
+        let probe = one.clone() + parse_mpfr_str(&format!("1e-{k}"));
         if probe == one {
             break;
         }
-        usable_dps = f64::from(k);
+        usable_dps = k;
     }
-    let dps = (f64::from(prec_bits) * std::f64::consts::LOG10_2).min(usable_dps);
-    let e_tight = ((0.85 * dps).floor() as i32).clamp(12, 300);
-    let max_iter = 200u32 + 12 * ((dps - 16.0).max(0.0) as u32);
+    let est_dps = (u64::from(prec_bits) * 30_103 / 100_000) as u32;
+    let dps = est_dps.min(usable_dps);
+    let e_tight = ((dps * 85) / 100).clamp(12, 300) as i32;
+    let max_iter = 200u32 + 12 * dps.saturating_sub(16);
 
     let mut e_used = e_tight;
     let mut solver;
     let mut ladder: Vec<String> = Vec::new();
     loop {
-        let e_red = ((e_used as f64 * 0.625).floor() as i32).max(8);
-        let eps_i = T::from_f64(10f64.powi(-e_used)).unwrap();
-        let eps_red_i = T::from_f64(10f64.powi(-e_red)).unwrap();
+        let e_red = ((e_used * 5) / 8).max(8);
+        let eps_i = parse_mpfr_str(&format!("1e-{e_used}"));
+        let eps_red_i = parse_mpfr_str(&format!("1e-{e_red}"));
 
         // Scale Clarabel's KKT LDL regularization & iterative-refinement tolerances with `dps`
         // (Clarabel defaults hardcode `1e-8` static reg and `1e-12` refinement abstol, which
         // prematurely halts iterative refinement on singular MPFR Gram matrices at ~1e-47).
         let e_half = (e_used / 2).clamp(8, 140);
-        let static_reg = T::from_f64(10f64.powi(-e_half)).unwrap();
-        let dyn_eps = T::from_f64(10f64.powi(-(e_used + 2).clamp(13, 290))).unwrap();
-        let dyn_delta = T::from_f64(2.0 * 10f64.powi(-(e_half - 1).clamp(7, 139))).unwrap();
-        let ir_reltol = T::from_f64(10f64.powi(-(e_used + 4).clamp(13, 295))).unwrap();
-        let ir_abstol = T::from_f64(10f64.powi(-(e_used + 3).clamp(12, 295))).unwrap();
+        let static_reg = parse_mpfr_str(&format!("1e-{e_half}"));
+        let dyn_eps = parse_mpfr_str(&format!("1e-{}", (e_used + 2).clamp(13, 290)));
+        let dyn_delta = parse_mpfr_str(&format!("2e-{}", (e_half - 1).clamp(7, 139)));
+        let ir_reltol = parse_mpfr_str(&format!("1e-{}", (e_used + 4).clamp(13, 295)));
+        let ir_abstol = parse_mpfr_str(&format!("1e-{}", (e_used + 3).clamp(12, 295)));
 
         let settings = DefaultSettingsBuilder::default()
             .verbose(false)

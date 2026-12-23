@@ -177,14 +177,14 @@ def triple_invert(k_a, k_b, k_c, n_a):
 # Entropy budget (PR #1805 / C2 machinery).
 # ---------------------------------------------------------------------------
 def needed_digits(H, trials=1):
-    return PSLQ_N_TERMS * math.log10(2 * H) + BASE_MARGIN + math.log10(trials)
+    return PSLQ_N_TERMS * mp.log10(2 * mp.mpf(H)) + mp.mpf(str(BASE_MARGIN)) + mp.log10(mp.mpf(trials))
 
 
 def budget_maxcoeff(digits, trials=1):
-    margin = BASE_MARGIN + math.log10(trials)
-    if digits <= margin:
+    margin = mp.mpf(str(BASE_MARGIN)) + mp.log10(mp.mpf(trials))
+    if mp.mpf(digits) <= margin:
         return 0
-    return int(10 ** ((digits - margin) / PSLQ_N_TERMS) / 2)
+    return int(mp.floor(mp.mpf(10) ** ((mp.mpf(digits) - margin) / PSLQ_N_TERMS) / 2))
 
 
 def main():
@@ -477,16 +477,16 @@ def main():
     need5 = needed_digits(h5_proj)
     need6 = needed_digits(h6_proj)
     admissible_H = budget_maxcoeff(pinned_digits)
-    ok_budget = (needed_digits(100) - (2 * math.log10(200) + 3.0)) < 1e-9 \
+    ok_budget = abs(needed_digits(100) - (2 * mp.log10(200) + 3)) < mp.mpf("1e-9") \
         and budget_maxcoeff(20) > budget_maxcoeff(12) > 0 \
         and (admissible_H == 0
-             or needed_digits(admissible_H) <= pinned_digits + 1e-9)
+             or needed_digits(admissible_H) <= pinned_digits + mp.mpf("1e-9"))
     check("entropy_budget_arithmetic_spot_check", ok_budget,
           computed={"pinned_digits": pinned_digits,
                     "admissible_height": admissible_H,
                     "kappa5_height_projected": h5_proj,
                     "digits_needed_at_projected_height":
-                        f"{need5:.1f}"},
+                        f"{float(need5):.1f}"},
           expected="needed(H=100,n=2,m=3) = 2*log10(200)+3; inversion never "
                    "over-asks; monotone",
           source="PR #1805 entropy rule, identical machinery to "
@@ -500,12 +500,12 @@ def main():
         "budget_arithmetic": {
             "admissible_height_at_pinned_digits": admissible_H,
             "kappa5_projected_height": h5_proj,
-            "kappa5_digits_needed_at_projected_height": round(need5, 1),
+            "kappa5_digits_needed_at_projected_height": mp.nstr(need5, 10),
             "kappa5_witness_digits_available": CONFIDENT_DIGITS[5],
             "kappa5_digit_gap_even_with_witness_numerics":
-                round(need5 - CONFIDENT_DIGITS[5], 1),
+                mp.nstr(need5 - CONFIDENT_DIGITS[5], 10),
             "kappa6_projected_height": h6_proj,
-            "kappa6_digits_needed_at_projected_height": round(need6, 1),
+            "kappa6_digits_needed_at_projected_height": mp.nstr(need6, 10),
             "kappa6_witness_digits_available": CONFIDENT_DIGITS[6],
         },
         "reason": (
@@ -513,8 +513,8 @@ def main():
             f"stable digits of kappa_5 (A-spread band, frontier pair) — "
             f"far below the {PSLQ_GATE_DIGITS}-digit gate; admissible PSLQ "
             f"height at that budget is {admissible_H} < floor {H_FLOOR}. "
-            f"Even the 14 witness digits fall ~{need5 - 14:.1f} digits "
-            f"short of the ~{need5:.1f} needed at the height-growth-"
+            f"Even the 14 witness digits fall ~{float(need5 - 14):.1f} digits "
+            f"short of the ~{float(need5):.1f} needed at the height-growth-"
             f"projected kappa_5 height ~{h5_proj:.0f} (heights 108 -> "
             f"21870 on the odd sqrt3 line) — the same entropy wall that "
             f"produced the #3571-class kappa_6 false positive. Refusing "
@@ -569,7 +569,7 @@ def main():
         f"identity; consecutive triples (3,4,5)->(4,5,6) drift only "
         f"dA ~ {mp.nstr(dA_sys, 2)}, dbeta ~ {mp.nstr(db_sys, 2)}). An "
         f"exact-arithmetic kappa_5 candidate still requires "
-        f"~{need5:.0f} trusted digits at the height-projected "
+        f"~{float(need5):.0f} trusted digits at the height-projected "
         f"Q(sqrt3)*pi^5 line (have {CONFIDENT_DIGITS[5]}; the large-order "
         f"form pins only ~{pinned_digits}) — PSLQ gate NOT met, PSLQ "
         f"skipped with logged budget; the route remains the bridge-"
