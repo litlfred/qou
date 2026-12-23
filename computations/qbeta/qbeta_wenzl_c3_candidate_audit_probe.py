@@ -57,7 +57,8 @@ import sympy as sp
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(70, mp.mp.dps))  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 from qou_substrate.constants import M_E_MEV, q_at  # noqa: E402
 # The audited ledger claim was made against the AME-2020-derived decay energy,

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T01:44:48.917865+00:00",
-  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "computedAt": "2026-12-23T07:04:38.307222+00:00",
+  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "assertions": [
     {
       "name": "predicted_matches_m_p_minus_m_e_within_1000_ppb",
@@ -19,18 +19,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 17,
   "computation": "proton-m_e-anomaly-audit",
   "scriptFile": "proton_m_e_anomaly_audit.py",
-  "scriptHash": "c54cf2908688",
-  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "scriptHash": "727e38609ecb",
+  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.12.16",
@@ -50,20 +48,20 @@
   "contentBlock": "prop:full-pole-structure-mass-trace",
   "auditOnly": "docs/audits/2026-05-09-proton-m_e-anomaly.md",
   "parameters": {
-    "M_E_HECKE_placeholder": 0.0007783,
-    "M_P_HECKE_placeholder": 1.4283,
-    "M_E_MEV_codata": 0.51099895069,
-    "M_P_MEV_codata": 938.27208943
+    "M_E_HECKE_placeholder": "0.000778300000000000000000000000000000000000000000000000000000000",
+    "M_P_HECKE_placeholder": "1.42830000000000000000000000000000000000000000000000000000000",
+    "M_E_MEV_codata": "0.510998950690000000000000000000000000000000000000000000000000",
+    "M_P_MEV_codata": "938.272089430000000000000000000000000000000000000000000000000"
   },
   "data": {
-    "ratio_predicted": 1835.1535397661569,
-    "ratio_codata_m_p_over_m_e": 1836.1526734312363,
-    "ratio_codata_m_p_minus_m_e_over_m_e": 1835.1526734312363,
-    "ratio_diff_to_codata": 0.9991336650793983,
-    "ratio_diff_to_codata_minus_one": -0.0008663349206017301,
-    "m_p_predicted_MeV": 937.7615331755454,
-    "ppb_vs_codata_m_p": -544145.2007431982,
-    "ppb_vs_codata_m_p_minus_m_e": 471.820744077321,
+    "ratio_predicted": "1835.15353976615700886547603751766670949505332134138507002441",
+    "ratio_codata_m_p_over_m_e": "1836.15267343123631728097864208160258834914281925450425037936",
+    "ratio_codata_m_p_minus_m_e_over_m_e": "1835.15267343123631728097864208160258834914281925450425037936",
+    "ratio_diff_to_codata": "0.999133665079308415502604563935878854089497913119180354951744",
+    "ratio_diff_to_codata_minus_one": "-0.000866334920691584497395436064121145910502086880819645048255598",
+    "m_p_predicted_MeV": "937.761533175545419504047282538866760889117306951047154053707",
+    "ppb_vs_codata_m_p": "-544145.200743148248581402397703888301285727662096088474386970",
+    "ppb_vs_codata_m_p_minus_m_e": "471.820744117457305406462139188827983409996771509799323304448",
     "finding": "Hecke ratio sits at (m_p - m_e)/m_e to ~470 ppb. Not a Phi_q precision issue, not a convention bug, not a q_0 drift. Placeholders calibrated to wrong target (or upstream missing rest-mass anchor). NO FIX APPLIED.",
     "resolution_options": {
       "A_relabel_only": "Demote chain step to PLACEHOLDER; flag literals' provenance",
