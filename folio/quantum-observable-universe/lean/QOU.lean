@@ -7203,6 +7203,10 @@ import QOU.Transcendental.Confinement.KKTMap
 import QOU.Transcendental.Confinement.StabilityIndexAnalytic
 import QOU.Transcendental.Confinement.StabilityIndexPhase
 import QOU.Transcendental.Confinement.ConfinementPhases
+import QOU.Confinement.PiPositiveTrace
+import QOU.Transcendental.Confinement.OperatorPositiveTrace
+import QOU.Transcendental.Confinement.StrictlyFeasibleOpen
+import QOU.Transcendental.Confinement.StabilityIndexBlocks
 import QOU.RealAlgebraic.SignMatching
 import QOU.RealAlgebraic.SignFamilies
 import QOU.RealAlgebraic.Definable
