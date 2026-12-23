@@ -26,8 +26,9 @@ value, a total that satisfies the class and one that does not.
 
 Two facts about the insertion do not use C3:
 
-* `insertion_expectation`: the summed pair charge is a scalar on each nucleon, so its value in any
-  linear functional `φ` is that scalar times `φ(M)`. No braid and no power of `q` survives in the
+* `insertion_expectation`: the summed pair charge is a scalar on each nucleon
+  (`EMInsertionNeutronMass.pairSum_proton`, `pairSum_neutron`), so its value in any homogeneous
+  functional `φ` is that scalar times `φ(M)`. No braid and no power of `q` survives in the
   normalised expectation. What a derivation still needs is one coupling constant.
 * `raw_shift_bar`, `raw_shift_not_bar_odd`: under `q ↦ q⁻¹` the raw insertion is multiplied by
   `q²`. It is therefore not odd, unlike the amplitude it is added to.
@@ -43,7 +44,6 @@ namespace QOU.Nuclear.ScoredSplitExcludesCorrections
 
 open QOU.Nuclear.SplitScale QOU.Nuclear.EMInsertionNeutronMass
 open QOU.Nuclear.OneSidedVertexNormalisation QOU.QBeta.FlavourWeightSplit
-open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
 section Split
 
@@ -124,26 +124,27 @@ end Split
 
 section Undetermined
 
-variable {F : Type*} [Field F]
+variable {R : Type*} [CommRing R] [Nontrivial R]
 
 /-- **Without C3 the insertion is independent of the scored data.** For the same `q`, `m_e` and
 scored value there is a total for which the class holds and one for which it fails. -/
-theorem em_insertion_undetermined (q me qScored : F) (h9 : (9 : F) ≠ 0) :
+theorem em_insertion_undetermined (q me qScored : R) (h9 : IsUnit (9 : R)) :
     (∃ t, EMInsertionAddsToQ q me t qScored) ∧ ∃ t, ¬ EMInsertionAddsToQ q me t qScored := by
+  obtain ⟨n, hn⟩ := isUnit_iff_exists_inv.1 h9
   obtain ⟨s, hs⟩ : ∃ s, EMInsertionAddsToQ q me s qScored :=
-    ⟨(9 * qScored + me * _) / 9, ⟨mul_div_cancel₀ _ h9⟩⟩
-  refine ⟨⟨s, hs⟩, s + 1, fun h => h9 ?_⟩
+    ⟨n * (9 * qScored + me * _), ⟨by rw [← mul_assoc, hn, one_mul]⟩⟩
+  refine ⟨⟨s, hs⟩, s + 1, fun h => h9.ne_zero ?_⟩
   linear_combination h.add - hs.add
 
 /-- **Without C3 the one-sided weight is independent of the scored data**, at every vertex
 count. -/
-theorem one_sided_undetermined (k : ℕ) (q qi qScored : F) (h2q : 2 * q ≠ 0) :
+theorem one_sided_undetermined (k : ℕ) (q qi qScored : R) (h2q : IsUnit (2 * q)) :
     (∃ t, OneSidedVertexNormalised k q qi t qScored) ∧
       ∃ t, ¬ OneSidedVertexNormalised k q qi t qScored := by
-  have hk : (2 * q) ^ k ≠ 0 := pow_ne_zero k h2q
+  obtain ⟨n, hn⟩ := isUnit_iff_exists_inv.1 (h2q.pow k)
   obtain ⟨s, hs⟩ : ∃ s, OneSidedVertexNormalised k q qi s qScored :=
-    ⟨qScored * (q + qi) ^ k / (2 * q) ^ k, ⟨div_mul_cancel₀ _ hk⟩⟩
-  refine ⟨⟨s, hs⟩, s + 1, fun h => hk ?_⟩
+    ⟨qScored * (q + qi) ^ k * n, ⟨by rw [mul_assoc, mul_comm n, hn, mul_one]⟩⟩
+  refine ⟨⟨s, hs⟩, s + 1, fun h => (h2q.pow k).ne_zero ?_⟩
   linear_combination h.scale - hs.scale
 
 end Undetermined
@@ -152,14 +153,13 @@ section Insertion
 
 variable {R : Type*} [CommRing R]
 
-/-- **The insertion has no dependence on the braid.** For every linear functional `φ` on the
-sector algebra and every element `M`, the pair charge (in ninth-units) contributes `0` on the
-proton and `−3·φ(M)` on the neutron. -/
-theorem insertion_expectation (φ : Matrix (Fin 3) (Fin 3) R →ₗ[R] R)
-    (M : Matrix (Fin 3) (Fin 3) R) :
-    φ ((Q12p + Q23p + Q13p) * M) = 0 ∧ φ ((Q12n + Q23n + Q13n) * M) = -3 * φ M := by
-  rw [pairSum_proton, pairSum_neutron]
-  simp
+/-- **The insertion has no dependence on the braid.** The summed pair charge is the scalar `c` on
+each nucleon (`pairSum_proton`: `c = 0`; `pairSum_neutron`: `c = −3`, in ninth-units). On any
+algebra, a homogeneous functional `φ` reads such an insertion on `M` as `c·φ(M)`. -/
+theorem insertion_expectation {A : Type*} [Ring A] [Algebra R A] (φ : A → R)
+    (hφ : ∀ (r : R) (a : A), φ (r • a) = r * φ a) (c : R) (X M : A) (hX : X = c • (1 : A)) :
+    φ (X * M) = c * φ M := by
+  rw [hX, smul_mul_assoc, one_mul, hφ]
 
 /-- The raw insertion in units of `m_e`, times `9`, with `w` the inverse of `q⁴(q²+1)³`
 (`shift_eq`). -/
