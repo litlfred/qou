@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:54:30Z
-updated_at: 2026-12-23T01:42:00Z
+updated_at: 2026-12-23T02:07:00Z
 parent: qou-9nnz
 ---
 
@@ -1607,3 +1607,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched excision of `float()` casts on q-derived constants (`float(Q)`, `float(Q0)`, `float(HA_VAL)`, etc.) and float64 accumulators across `computations/` (zero overlap with open PRs; never editing shared baseline/exclusions JSON in parallel PRs).
+- **2026-12-23 Batch 1 (`#17924`, head `3176a21557a7`, Ready, Refs `#11337`):** Excised ~95 non-display `float()` casts + 4 bare-`Q` (`F64_IMPORT`) imports across 15 scripts in `computations/[m-z]*` & `probes/[m-z]*`, draining **-200 raw float64 witness fields** (+8 witnesses incl. `rt-w-sqrt-quantum-two-probe` `105 -> 0` and `m-p-m-e-li2q` `35 -> 0`; 14 witnesses restamped, all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 226 open PRs).
