@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-12-23T04:46:00Z
+updated_at: 2026-12-23T06:35:00Z
 parent: qou-9nnz
 ---
 
@@ -169,3 +169,4 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 - **2026-12-23 Batch 7 (`#17975`, head `04b44d7fa332`, Ready, Refs `#17930`):** Cleared **14/14 witnesses to `0` raw float64s (`343 -> 0` raw float64 fields drained)**: 9 top-level `computations/[a-l]*.py` (`219 -> 0`) + 5 `computations/probes/[m-z]*` (`124 -> 0`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 234 open PRs / 17,876 files). Cumulative `qou-sa14` (Batches 1–7 `#17936`, `#17938`, `#17945`, `#17951`, `#17954`, `#17964`, `#17975`): **99/99 witnesses cleared to `0`, -1,923 raw float64 fields drained**.
 - **2026-12-23 Batch 8 FINAL `[a-l]`-ROOT & `probes/[m-z]` SWEEP (`#17982`, head `792dc42f1f97`, Ready, Refs `#17930`):** Cleared **13/13 witnesses to `0` raw float64s (`37 -> 0` fields drained)**: 8 top-level `computations/[a-l]*.py` (`23 -> 0`) + 5 `computations/probes/[m-z]*` (`14 -> 0`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 232 open PRs / 17,942 files). **100% of fast runnable non-`qou-840k` ordinary-scalar dirty witnesses in `computations/[a-l]*.py` & `computations/probes/[m-z]*` EXHAUSTED!** Cumulative `qou-sa14` (Batches 1–8 `#17936`, `#17938`, `#17945`, `#17951`, `#17954`, `#17964`, `#17975`, `#17982`): **112/112 witnesses cleared to `0`, -1,960 raw float64 fields drained**.
 - **2026-12-23 Batch 9 (`#17999`, head `cbfd70e65d4d`, Ready, Refs `#17930`):** Cleared **14/14 witnesses to `0` raw float64s (`196 -> 0` fields drained, 14/14 zero numeric discrepancies)** across non-`qou-840k` `computations/[m-z]*.py` root + moderate-runtime scalar probes (incl. 10.7x O(N^3)->O(N^2) 70-dps speedup on `whitehead_van_der_veen.py`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 239 open PRs / 18,023 files). Cumulative `qou-sa14` (Batches 1–9 `#17936`, `#17938`, `#17945`, `#17951`, `#17954`, `#17964`, `#17975`, `#17982`, `#17999`): **126/126 witnesses cleared to `0`, -2,156 raw float64 fields drained**.
+- **2026-12-23 Batch 10 (`#18025`, head `0f5a22108a15`, Ready, Refs `#17930`):** Cleared **14/14 witnesses to `0` raw float64s (`142 -> 0` fields drained** + bonus `-1` `precision` site on `hbond_categorical_action.py`; tightened `alpha_blend_tower` proton calibration err `5.43e-15% -> 0.0` & `qbeta_c3_hopf_habiro_profile_probe` `max_im` `8.16e-56 -> 0.0`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 196 open PRs). Cumulative `qou-sa14` (Batches 1–10): **140/140 witnesses cleared to `0`, -2,298 raw float64 fields drained**.
