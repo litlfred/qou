@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-12-23T03:33:52Z
+updated_at: 2026-12-23T03:42:46Z
 parent: qou-5vkl
 ---
 
@@ -237,3 +237,7 @@ PR #17570 is on main. Fourteen producers record their checks as assertions (55 t
 ## 2026-12-23 — claimed (thread "Drain the stability backlog chores")
 
 Re-measuring the remaining live witnesses with an empty assertion list and allPassed=true, then adding the checks their producers already run.
+
+## 2026-12-23 — slice in PR #17970
+
+Re-measured on main: 39 live witnesses (outside fsh-guts) have an empty assertion list and allPassed=true. PR #17970 (issue #17969) records the existing checks of 5 of them (33 assertions, all pass, data identical on re-run): nucleon-down-quark-strand, nucleon-down-strand-self-energy, collision-open-issues-canonical-rho-gamow, photon-pair-chain-hadic, photon-pair-polygon-exact-lp. The other 34 run no explicit check: each needs a check written from its own preregistration or block claim, so they are not mechanical. Their producers take from under a second to 13 minutes.
