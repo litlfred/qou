@@ -16,7 +16,7 @@ export default theorem({
     ref: "qou:QOU.MassTheory.Backing.BirthdayAxiomsUnderdetermine.birthday_axioms_underdetermine",
     validation: "leanok",
   },
-  uses: ["prop:ideal-tetrahedron-relabelling-invariance"],
+  uses: ["prop:ideal-tetrahedron-relabelling-invariance", "thm:conway-gonshor-sign-expansion"],
   proofs: ["prf:birthday-axioms-underdetermine"],
   cites: ["conway1976", "robinson1966"],
   authorNotes: [

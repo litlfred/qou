@@ -460,6 +460,11 @@ import MathlibExt.AdicDeformationOneParameter
 import MathlibExt.AcyclicResolution
 import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
+import MathlibExt.SurrealNumbers.Cut
+import MathlibExt.SurrealNumbers.Dyadic
+import MathlibExt.SurrealNumbers.Field
+import MathlibExt.SurrealNumbers.Omega
+import MathlibExt.SurrealNumbers.SignExpansion
 import MathlibExt.GroupCohomologyDuality
 import MathlibExt.GroupCohomologyResolution
 import MathlibExt.HermitianPart
@@ -3015,6 +3020,7 @@ import QOU.Observations.FigureEightKashaevOscillation
 import QOU.Observations.GabrielsHornDifferentialRedshift
 import QOU.Observations.GenuineDyadicBirthday
 import QOU.Observations.GonshorConvergence
+import QOU.Observations.GonshorSurreal
 import QOU.Observations.H2BondMirror
 import QOU.Observations.H2RuledElectronBond
 import QOU.Observations.InhomogeneousLeptonLoopResolvent
@@ -6876,6 +6882,7 @@ import QOU.Transcendental.Observations.ConnectorVol41ChainReal.SixLobPiDivThree
 import QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004RegIsMax
 import QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004MaxValue
 import QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004MaxEqVOL41
+import QOU.Transcendental.Observations.ConwaySurrealField
 import QOU.Transcendental.Observations.CrossingDiscriminantThetaFree
 import QOU.Transcendental.Observations.DeBroglieBoostedReebPhase
 import QOU.Transcendental.Observations.DiophantineBirthdayReal
@@ -7293,6 +7300,7 @@ import QOU.Transcendental.MathlibExt.PoincareLemma
 import QOU.Transcendental.MathlibExt.PullbackSmooth
 import QOU.Transcendental.MathlibExt.SmoothForms
 import QOU.Transcendental.MathlibExt.SmoothFormsAcyclic
+import QOU.Transcendental.MathlibExt.SurrealNumbers.RealNumbers
 import QOU.Transcendental.MathlibExt.CutoffExistence
 import QOU.Transcendental.MathlibExt.InvariantFormsComparison
 import QOU.Transcendental.MathlibExt.HomogeneousForms
