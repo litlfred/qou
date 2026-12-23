@@ -1,4 +1,5 @@
 import MathlibExt.LinkDiagramTurnSlide
+import Mathlib.Tactic.FinCases
 
 /-!
 # Braid words as codes, level by level
@@ -912,6 +913,238 @@ theorem tri_nf [Fintype E] (R : Code E) {T M₁ M₂ B : Fin (m + 1) → E} (hg 
     refine Code.map_eq_self_of_occurs _ _ fun e he => ?_
     exact rn_of_not_mem fun q hq e' => hR3 (by simp at hq; rw [hq] at e'; rw [e']; exact he)
   rfl
+
+/-! ### Renaming inner edges -/
+
+/-- Send the names `x k` to `k`, and keep every other edge. -/
+def sb {n : ℕ} (x : Fin n → E) (e : E) : E ⊕ ULift.{u} (Fin n) :=
+  match (List.finRange n).find? fun k => decide (x k = e) with
+  | some k => .inr ⟨k⟩
+  | none => .inl e
+
+theorem sb_injective {n : ℕ} (x : Fin n → E) : Function.Injective (sb x) := by
+  intro e e' h
+  unfold sb at h
+  cases he : (List.finRange n).find? (fun k => decide (x k = e)) <;>
+    cases he' : (List.finRange n).find? (fun k => decide (x k = e')) <;>
+    simp only [he, he', Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ULift.up.injEq] at h
+  · exact h
+  · subst h
+    have a := List.find?_some he
+    have b := List.find?_some he'
+    simp only [decide_eq_true_eq] at a b
+    exact a.symm.trans b
+
+theorem sb_off {n : ℕ} {x : Fin n → E} {e : E} (h : ∀ k, x k ≠ e) : sb x e = .inl e := by
+  unfold sb
+  rw [List.find?_eq_none.2 fun k _ => by simpa using h k]
+
+theorem sb_on {n : ℕ} {x : Fin n → E} (hx : Function.Injective x) (k : Fin n) : sb x (x k) = .inr ⟨k⟩ := by
+  unfold sb
+  cases he : (List.finRange n).find? (fun l => decide (x l = x k)) with
+  | none => exact absurd (List.find?_eq_none.1 he k (List.mem_finRange k)) (by simp)
+  | some l =>
+    have := List.find?_some he
+    simp only [decide_eq_true_eq] at this
+    rw [hx this]
+
+/-- **Inner edges can be renamed**: two codes that become equal once the names `x k` and `y k` are
+both sent to `k` are Reidemeister equivalent. -/
+theorem rename [Fintype E] {n : ℕ} (x y : Fin n → E) (D D' : Code E)
+    (h : D.map (sb x) = D'.map (sb y)) : ReidemeisterEquiv ⟨E, D⟩ ⟨E, D'⟩ := by
+  have e1 := ReidemeisterEquiv.of_move (Move.embed ⟨_, sb_injective x⟩ D)
+  have e2 := ReidemeisterEquiv.of_move (Move.embed ⟨_, sb_injective y⟩ D')
+  refine e1.trans (ReidemeisterEquiv.trans ?_ e2.symm)
+  exact (show D.map (sb x) = D'.map (sb y) from h) ▸ ReidemeisterEquiv.refl _
+
+/-! ### The braid relation, assembled -/
+
+theorem fresh_rj {R : Code E} {O : Multiset (Fin (m + 1))} {T B : Fin (m + 1) → E} {e : E}
+    (hR : ¬ R.Occurs e) (hT : ∀ p, T p ≠ e) (hB : ∀ p, B p ≠ e) :
+    ¬ (R + cd 0 (js O T B)).Occurs e := by
+  intro h
+  rw [occurs_add] at h
+  rcases h with h | ⟨_, h, _⟩ | ⟨j, hj, hm⟩
+  · exact hR h
+  · simp [cd] at h
+  · simp only [cd, js, Multiset.mem_map] at hj
+    obtain ⟨q, _, rfl⟩ := hj
+    rcases hm with hm | hm
+    · exact hT q hm
+    · exact hB q hm
+
+omit [DecidableEq E] in
+theorem wc3 (R : Code E) (x y z : Option (Fin m × Bool)) (σ : ℕ → Fin (m + 1) → E) :
+    R + wc [x, y, z] σ = R + lc x (σ 0) (σ 1) + lc y (σ 1) (σ 2) + lc z (σ 2) (σ 3) :=
+  code_ext (by simp [wc, sh, cd, add_assoc]) (by simp [wc, sh, cd, add_assoc])
+
+omit [DecidableEq E] in
+theorem lc_some (i : Fin m) (b : Bool) (top bot : Fin (m + 1) → E) :
+    lc (some (i, b)) top bot = cd {lx i b top bot} (js (others i) top bot) := rfl
+
+theorem rn_off {S : List (Fin (m + 1))} {mid bot : Fin (m + 1) → E} {x : E} (h : ∀ q, mid q ≠ x) :
+    rn S mid bot x = x := rn_of_not_mem fun q _ e => h q e
+
+theorem rn_out {S : List (Fin (m + 1))} {mid bot : Fin (m + 1) → E} (hinj : ∀ p q, mid p = mid q → p = q)
+    {p : Fin (m + 1)} (hp : p ∉ S) : rn S mid bot (mid p) = mid p :=
+  rn_of_not_mem fun q hq e => hp (hinj q p e ▸ hq)
+
+theorem rn_in {S : List (Fin (m + 1))} {mid bot : Fin (m + 1) → E} (hinj : ∀ p q, mid p = mid q → p = q)
+    {p : Fin (m + 1)} (hp : p ∈ S) : rn S mid bot (mid p) = bot p :=
+  rn_mid (fun a _ b _ e => hinj a b e) hp
+
+/-- **The braid relation** `σᵢσᵢ₊₁σᵢ = σᵢ₊₁σᵢσᵢ₊₁`, by one Reidemeister III move. -/
+theorem loc_braid (i j : Fin m) (hj : j.val = i.val + 1) :
+    Loc.{u} [some (i, true), some (j, true), some (i, true)]
+      [some (j, true), some (i, true), some (j, true)] := by
+  intro E _ _ R ρ ρ' h h' h0 h1
+  simp only [List.length_cons, List.length_nil] at h h' h1
+  have g := good4_of_rows h
+  have g' := good4_of_rows h'
+  rw [h0, h1] at g'
+  rw [wc3, wc3, lc_some, lc_some, lc_some, lc_some, lc_some, lc_some, h0, h1]
+  set T := ρ 0
+  set M₁ := ρ 1
+  set M₂ := ρ 2
+  set B := ρ 3
+  set N₁ := ρ' 1
+  set N₂ := ρ' 2
+  set a := i.castSucc
+  set b := i.succ
+  set c := j.succ
+  have hb : j.castSucc = b := Fin.ext (by simp [b, hj])
+  have ea : i.castSucc = a := rfl
+  have eb : i.succ = b := rfl
+  have ec : j.succ = c := rfl
+  have hab : a ≠ b := fun e => by simp [a, b, Fin.ext_iff] at e
+  have hac : a ≠ c := fun e => by simp [a, c, Fin.ext_iff] at e; omega
+  have hbc : b ≠ c := fun e => by simp [b, c, Fin.ext_iff] at e; omega
+  set O := others3 i j
+  have hO : O.Nodup := others3_nodup i j
+  have aO : a ∉ O := fun h => (mem_others3.1 h).1 rfl
+  have bO : b ∉ O := fun h => (mem_others3.1 h).2.1 rfl
+  have cO : c ∉ O := fun h => (mem_others3.1 h).2.2 rfl
+  obtain ⟨si, sj⟩ := others_succ_split hj
+  rw [si, sj]
+  -- the left side in normal form
+  have nfL := tri_nf R g c a O hO cO aO hac.symm (lx i true T M₁) (lx j true M₁ M₂) (lx i true M₂ B)
+    (.inl ⟨lx j true M₁ M₂, by simp [cd], by simp [lx, Crossing.Mentions, c]⟩)
+    (.inl ⟨lx j true M₁ M₂, by simp [cd], by simp [lx, Crossing.Mentions, c]⟩)
+    (.inl ⟨lx i true M₂ B, by simp [cd], by simp [lx, Crossing.Mentions, a]⟩)
+  have cL : (((cd {lx i true T M₁, lx j true M₁ M₂, lx i true M₂ B} 0 : Code E).map
+      (rn (O ++ [c]) M₂ B)).map (rn (O ++ [c]) M₁ T)).map (rn [a] M₂ M₁) =
+      Code.ofXs (triL (T a) (M₁ b) (B c) (T b) (M₁ a) (B b) (T c) (M₂ b) (B a)) := by
+    have A1 : ∀ p, rn (O ++ [c]) M₂ B (M₁ p) = M₁ p := fun p => rn_off fun q e => g.d12 p q e.symm
+    have AT : ∀ p, rn (O ++ [c]) M₂ B (T p) = T p := fun p => rn_off fun q e => g.t2 q p e
+    have AB : ∀ p, rn (O ++ [c]) M₂ B (B p) = B p := fun p => rn_off fun q e => g.b2 q p e
+    have Aa : rn (O ++ [c]) M₂ B (M₂ a) = M₂ a := rn_out g.i2 (by simp [aO, hac])
+    have Ab : rn (O ++ [c]) M₂ B (M₂ b) = M₂ b := rn_out g.i2 (by simp [bO, hbc])
+    have Ac : rn (O ++ [c]) M₂ B (M₂ c) = B c := rn_in g.i2 (by simp)
+    have BT : ∀ p, rn (O ++ [c]) M₁ T (T p) = T p := fun p => rn_off fun q e => g.t1 q p e
+    have BB : ∀ p, rn (O ++ [c]) M₁ T (B p) = B p := fun p => rn_off fun q e => g.b1 q p e
+    have B2 : ∀ p, rn (O ++ [c]) M₁ T (M₂ p) = M₂ p := fun p => rn_off fun q e => g.d12 q p e
+    have Ba : rn (O ++ [c]) M₁ T (M₁ a) = M₁ a := rn_out g.i1 (by simp [aO, hac])
+    have Bb : rn (O ++ [c]) M₁ T (M₁ b) = M₁ b := rn_out g.i1 (by simp [bO, hbc])
+    have Bc : rn (O ++ [c]) M₁ T (M₁ c) = T c := rn_in g.i1 (by simp)
+    have CT : ∀ p, rn [a] M₂ M₁ (T p) = T p := fun p => rn_off fun q e => g.t2 q p e
+    have CB : ∀ p, rn [a] M₂ M₁ (B p) = B p := fun p => rn_off fun q e => g.b2 q p e
+    have C1 : ∀ p, rn [a] M₂ M₁ (M₁ p) = M₁ p := fun p => rn_off fun q e => g.d12 p q e.symm
+    have Ca : rn [a] M₂ M₁ (M₂ a) = M₁ a := rn_in g.i2 (by simp)
+    have Cb : rn [a] M₂ M₁ (M₂ b) = M₂ b := rn_out g.i2 (by simp [hab.symm])
+    refine code_ext ?_ rfl
+    simp only [Code.map, cd, Code.ofXs, triL, lx, if_true, Multiset.insert_eq_cons, Multiset.map_cons,
+      Multiset.map_singleton, Crossing.map, hb, ea, eb, ec]
+    simp only [A1, AT, AB, Aa, Ab, Ac, BT, BB, B2, Ba, Bb, Bc, CT, CB, C1, Ca, Cb]
+  -- the right side in normal form
+  have nfR := tri_nf R g' a c O hO aO cO hac (lx j true T N₁) (lx i true N₁ N₂) (lx j true N₂ B)
+    (.inl ⟨lx i true N₁ N₂, by simp [cd], by simp [lx, Crossing.Mentions, a]⟩)
+    (.inl ⟨lx i true N₁ N₂, by simp [cd], by simp [lx, Crossing.Mentions, a]⟩)
+    (.inl ⟨lx j true N₂ B, by simp [cd], by simp [lx, Crossing.Mentions, c]⟩)
+  have cR : (((cd {lx j true T N₁, lx i true N₁ N₂, lx j true N₂ B} 0 : Code E).map
+      (rn (O ++ [a]) N₂ B)).map (rn (O ++ [a]) N₁ T)).map (rn [c] N₂ N₁) =
+      Code.ofXs (triR (T a) (N₂ b) (B c) (T b) (N₁ c) (B b) (T c) (N₁ b) (B a)) := by
+    have A1 : ∀ p, rn (O ++ [a]) N₂ B (N₁ p) = N₁ p := fun p => rn_off fun q e => g'.d12 p q e.symm
+    have AT : ∀ p, rn (O ++ [a]) N₂ B (T p) = T p := fun p => rn_off fun q e => g'.t2 q p e
+    have AB : ∀ p, rn (O ++ [a]) N₂ B (B p) = B p := fun p => rn_off fun q e => g'.b2 q p e
+    have Aa : rn (O ++ [a]) N₂ B (N₂ a) = B a := rn_in g'.i2 (by simp)
+    have Ab : rn (O ++ [a]) N₂ B (N₂ b) = N₂ b := rn_out g'.i2 (by simp [bO, hab.symm])
+    have Ac : rn (O ++ [a]) N₂ B (N₂ c) = N₂ c := rn_out g'.i2 (by simp [cO, hac.symm])
+    have BT : ∀ p, rn (O ++ [a]) N₁ T (T p) = T p := fun p => rn_off fun q e => g'.t1 q p e
+    have BB : ∀ p, rn (O ++ [a]) N₁ T (B p) = B p := fun p => rn_off fun q e => g'.b1 q p e
+    have B2 : ∀ p, rn (O ++ [a]) N₁ T (N₂ p) = N₂ p := fun p => rn_off fun q e => g'.d12 q p e
+    have Ba : rn (O ++ [a]) N₁ T (N₁ a) = T a := rn_in g'.i1 (by simp)
+    have Bb : rn (O ++ [a]) N₁ T (N₁ b) = N₁ b := rn_out g'.i1 (by simp [bO, hab.symm])
+    have Bc : rn (O ++ [a]) N₁ T (N₁ c) = N₁ c := rn_out g'.i1 (by simp [cO, hac.symm])
+    have CT : ∀ p, rn [c] N₂ N₁ (T p) = T p := fun p => rn_off fun q e => g'.t2 q p e
+    have CB : ∀ p, rn [c] N₂ N₁ (B p) = B p := fun p => rn_off fun q e => g'.b2 q p e
+    have C1 : ∀ p, rn [c] N₂ N₁ (N₁ p) = N₁ p := fun p => rn_off fun q e => g'.d12 p q e.symm
+    have Cb : rn [c] N₂ N₁ (N₂ b) = N₂ b := rn_out g'.i2 (by simp [hbc])
+    have Cc : rn [c] N₂ N₁ (N₂ c) = N₁ c := rn_in g'.i2 (by simp)
+    refine code_ext ?_ rfl
+    simp only [Code.map, cd, Code.ofXs, triR, lx, if_true, Multiset.insert_eq_cons, Multiset.map_cons,
+      Multiset.map_singleton, Crossing.map, hb, ea, eb, ec]
+    simp only [A1, AT, AB, Aa, Ab, Ac, BT, BB, B2, Ba, Bb, Bc, CT, CB, C1, Cb, Cc]
+  refine (nfL.trans ?_).trans nfR.symm
+  rw [cL, cR]
+  -- one Reidemeister III move
+  have fr : ∀ {M : Fin (m + 1) → E}, (∀ p, ¬ R.Occurs (M p)) → (∀ p q, M p ≠ T q) →
+      (∀ p q, M p ≠ B q) → ∀ p, ¬ (R + cd 0 (js ↑O T B)).Occurs (M p) :=
+    fun hR hT hB p => fresh_rj (hR p) (fun q e => hT p q e.symm) (fun q e => hB p q e.symm)
+  have fr1 := fr g.f1 g.t1 g.b1
+  have fr2 := fr g.f2 g.t2 g.b2
+  have tT : ∀ p, T p ≠ M₁ b ∧ T p ≠ M₁ a ∧ T p ≠ M₂ b := fun p =>
+    ⟨fun e => g.t1 _ _ e.symm, fun e => g.t1 _ _ e.symm, fun e => g.t2 _ _ e.symm⟩
+  have tB : ∀ p, B p ≠ M₁ b ∧ B p ≠ M₁ a ∧ B p ≠ M₂ b := fun p =>
+    ⟨fun e => g.b1 _ _ e.symm, fun e => g.b1 _ _ e.symm, fun e => g.b2 _ _ e.symm⟩
+  have r3 := Move.r3 (R + cd 0 (js ↑O T B)) (T a) (M₁ b) (B c) (T b) (M₁ a) (B b) (T c) (M₂ b) (B a)
+    (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq]; exact ⟨fr1 b, fr1 a, fr2 b⟩)
+    (fun e => hab (g.i1 _ _ e).symm) (g.d12 b b) (g.d12 a b)
+    (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq]; exact ⟨tT a, tB c, tT b, tB b, tT c, tB a⟩)
+  refine (ReidemeisterEquiv.of_move r3).trans ?_
+  -- rename the inner edges
+  have hx : Function.Injective ![M₁ b, M₁ a, M₂ b] := by
+    intro k l e
+    fin_cases k <;> fin_cases l <;> simp at e ⊢ <;>
+      first | exact hab (g.i1 _ _ e).symm | exact hab (g.i1 _ _ e) | exact g.d12 _ _ e |
+        exact g.d12 _ _ e.symm
+  have hy : Function.Injective ![N₂ b, N₁ c, N₁ b] := by
+    intro k l e
+    fin_cases k <;> fin_cases l <;> simp at e ⊢ <;>
+      first | exact hbc (g'.i1 _ _ e) | exact hbc (g'.i1 _ _ e).symm | exact g'.d12 _ _ e |
+        exact g'.d12 _ _ e.symm
+  have fr1' := fr g'.f1 g'.t1 g'.b1
+  have fr2' := fr g'.f2 g'.t2 g'.b2
+  have frx : ∀ k, ¬ (R + cd 0 (js ↑O T B)).Occurs (![M₁ b, M₁ a, M₂ b] k) := by
+    intro k; fin_cases k <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+      Matrix.tail_cons] <;> first | exact fr1 _ | exact fr2 _
+  have fry : ∀ k, ¬ (R + cd 0 (js ↑O T B)).Occurs (![N₂ b, N₁ c, N₁ b] k) := by
+    intro k; fin_cases k <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+      Matrix.tail_cons] <;> first | exact fr1' _ | exact fr2' _
+  refine rename ![M₁ b, M₁ a, M₂ b] ![N₂ b, N₁ c, N₁ b] _ _ ?_
+  rw [map_add _ (R + cd 0 (js ↑O T B)), map_add _ (R + cd 0 (js ↑O T B))]
+  refine congrArg₂ (fun A B : Code (E ⊕ ULift.{u} (Fin 3)) => A + B) ?_ ?_
+  · refine (Code.map_congr_occurs _ Sum.inl _ fun e he =>
+        sb_off (x := ![M₁ b, M₁ a, M₂ b]) fun k hk => frx k (by rw [hk]; exact he)).trans
+      (Code.map_congr_occurs Sum.inl _ _ fun e he =>
+        (sb_off (x := ![N₂ b, N₁ c, N₁ b]) fun k hk => fry k (by rw [hk]; exact he)).symm)
+  · have s0 : sb ![M₁ b, M₁ a, M₂ b] (M₁ b) = .inr ⟨0⟩ := sb_on hx 0
+    have s1 : sb ![M₁ b, M₁ a, M₂ b] (M₁ a) = .inr ⟨1⟩ := sb_on hx 1
+    have s2 : sb ![M₁ b, M₁ a, M₂ b] (M₂ b) = .inr ⟨2⟩ := sb_on hx 2
+    have t0 : sb ![N₂ b, N₁ c, N₁ b] (N₂ b) = .inr ⟨0⟩ := sb_on hy 0
+    have t1 : sb ![N₂ b, N₁ c, N₁ b] (N₁ c) = .inr ⟨1⟩ := sb_on hy 1
+    have t2 : sb ![N₂ b, N₁ c, N₁ b] (N₁ b) = .inr ⟨2⟩ := sb_on hy 2
+    have xT : ∀ p, sb ![M₁ b, M₁ a, M₂ b] (T p) = .inl (T p) := fun p => sb_off fun k hk => by
+      fin_cases k <;> simp at hk <;> first | exact g.t1 _ _ hk | exact g.t2 _ _ hk
+    have xB : ∀ p, sb ![M₁ b, M₁ a, M₂ b] (B p) = .inl (B p) := fun p => sb_off fun k hk => by
+      fin_cases k <;> simp at hk <;> first | exact g.b1 _ _ hk | exact g.b2 _ _ hk
+    have yT : ∀ p, sb ![N₂ b, N₁ c, N₁ b] (T p) = .inl (T p) := fun p => sb_off fun k hk => by
+      fin_cases k <;> simp at hk <;> first | exact g'.t1 _ _ hk | exact g'.t2 _ _ hk
+    have yB : ∀ p, sb ![N₂ b, N₁ c, N₁ b] (B p) = .inl (B p) := fun p => sb_off fun k hk => by
+      fin_cases k <;> simp at hk <;> first | exact g'.b1 _ _ hk | exact g'.b2 _ _ hk
+    simp only [Code.ofXs, Code.map, triR, Multiset.insert_eq_cons, Multiset.map_cons,
+      Multiset.map_singleton, Multiset.map_zero, Crossing.map, s0, s1, s2, t0, t1, t2, xT, xB, yT, yB]
 
 end Markov
 
