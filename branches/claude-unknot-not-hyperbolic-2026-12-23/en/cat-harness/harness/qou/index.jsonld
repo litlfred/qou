@@ -1,0 +1,39 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/qou/branches/claude-unknot-not-hyperbolic-2026-12-23/en/cat-harness/harness/qou/",
+  "url": "https://litlfred.github.io/qou/branches/claude-unknot-not-hyperbolic-2026-12-23/en/cat-harness/harness/qou/",
+  "@type": "WebPage",
+  "name": "Quantum Observable Universe on Quantum Observable Universe",
+  "about": {
+    "@id": "https://litlfred.github.io/qou/",
+    "@type": "SoftwareSourceCode",
+    "identifier": "qou",
+    "name": "Quantum Observable Universe",
+    "description": "Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/qou",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/"
+      }
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/qou/qou.jsonld",
+      "@type": "Dataset",
+      "name": "Quantum Observable Universe knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/qou/branches/claude-unknot-not-hyperbolic-2026-12-23/",
+    "name": "Quantum Observable Universe"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/qou/qou.jsonld",
+    "https://github.com/litlfred/qou/tree/2a2282ccb03946d95f4f8673bc77a74ebb168d65",
+    "https://github.com/litlfred/qou/blob/2a2282ccb03946d95f4f8673bc77a74ebb168d65/README.md",
+    "https://github.com/litlfred/qou/blob/2a2282ccb03946d95f4f8673bc77a74ebb168d65/AGENTS.md"
+  ]
+}

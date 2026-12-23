@@ -1,0 +1,26 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/html-rendering-qc.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/unknot-not-hyperbolic-2026-12-23",
+    "sha": "2a2282ccb03946d95f4f8673bc77a74ebb168d65",
+    "pr": "claude/unknot-not-hyperbolic-2026-12-23",
+    "run": "51326726528"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/html-rendering-qc",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "html-rendering-qc",
+      "title": "HTML Rendering QC",
+      "instructionsPath": "skills/local/html-rendering-qc.md",
+      "instructionLines": 103,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

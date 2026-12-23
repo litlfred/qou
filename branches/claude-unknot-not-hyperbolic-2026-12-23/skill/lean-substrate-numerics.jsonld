@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/lean-substrate-numerics.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/unknot-not-hyperbolic-2026-12-23",
+    "sha": "2a2282ccb03946d95f4f8673bc77a74ebb168d65",
+    "pr": "claude/unknot-not-hyperbolic-2026-12-23",
+    "run": "51326726528"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/lean-substrate-numerics",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "lean-substrate-numerics",
+      "title": "QOU Substrate Numerics Skill",
+      "description": "Numerical bracket lemmas for the QOU substrate constant `substrate_q ≈ 1.1097` and its derived quantities (`Real.sqrt substrate_q`, `q^(±1/2)`).  Acts as the canonical entry point whenever a Lean goal mentions `Real.sqrt substrate_q`, `substrate_q ^ (1/2 : ℝ)`, or related half-power expressions.",
+      "instructionsPath": "skills/local/lean-substrate-numerics.md",
+      "instructionLines": 130,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

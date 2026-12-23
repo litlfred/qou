@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_WitnessRefresh/node/Task_Parity.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/unknot-not-hyperbolic-2026-12-23",
+    "sha": "2a2282ccb03946d95f4f8673bc77a74ebb168d65",
+    "pr": "claude/unknot-not-hyperbolic-2026-12-23",
+    "run": "51326726528"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_WitnessRefresh/node/Task_Parity",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Classify each: does a re-run reproduce it?",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_WitnessRefresh",
+      "inLane": "https://litlfred.github.io/qou/process/Process_WitnessRefresh/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_WitnessRefresh#flow/Flow_2"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_WitnessRefresh#flow/Flow_3"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}
