@@ -1,7 +1,8 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirTwist
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ExpIntertwine
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.MonodromySigma
-import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.GenFundOfMem
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.GenFundOfMemFin
+import MathlibExt.Intertwiner
 
 /-!
 # The monodromy of the Casimir connection on a finite-dimensional module
@@ -43,42 +44,16 @@ noncomputable def casimirRep (hx : GLRelations x) (κ : ℂ) : BraidGroup m →*
 noncomputable def halfTurnEnd {Ω : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V} (hΩ : General.FourT Ω) (κ : ℂ) (j : Fin m) :
     Module.End ℂ V := genFundOf hΩ κ j 1
 
-/-- In finite dimension every subalgebra is closed, so it contains the transports if it contains the residues. -/
-theorem genFundOf_mem_fin {A B : Type*} [Ring A] [Algebra ℂ A] [Module.Finite ℂ A] [Ring B] [Algebra ℂ B] [Module.Finite ℂ B]
-    (S : Subalgebra ℂ (A × B)) {Ω : Fin (m + 1) → Fin (m + 1) → A} {Ω' : Fin (m + 1) → Fin (m + 1) → B} (hΩ : General.FourT Ω)
-    (hΩ' : General.FourT Ω') (h : ∀ a b, a ≠ b → (Ω a b, Ω' a b) ∈ S) (κ : ℂ) (j : Fin m) :
-    (genFundOf hΩ κ j 1, genFundOf hΩ' κ j 1) ∈ S :=
-  genFundOf_mem (Submodule.closed_of_finiteDimensional (Subalgebra.toSubmodule S)) hΩ hΩ' h κ j
-
-/-- The transports of two KZ equations with intertwined residues are intertwined. -/
-theorem genFundOf_intertwine {Ω : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V} {Ω' : Fin (m + 1) → Fin (m + 1) → Module.End ℂ W}
-    (hΩ : General.FourT Ω) (hΩ' : General.FourT Ω') {L : V →ₗ[ℂ] W} (h : ∀ a b, a ≠ b → L ∘ₗ Ω a b = Ω' a b ∘ₗ L) (κ : ℂ) (j : Fin m) :
-    L ∘ₗ halfTurnEnd hΩ κ j = halfTurnEnd hΩ' κ j ∘ₗ L := by
-  let S : Subalgebra ℂ (Module.End ℂ V × Module.End ℂ W) :=
-    { carrier := {z | L ∘ₗ z.1 = z.2 ∘ₗ L}
-      mul_mem' := fun {z w} hz hw => by
-        change L ∘ₗ (z.1 ∘ₗ w.1) = (z.2 ∘ₗ w.2) ∘ₗ L
-        rw [← LinearMap.comp_assoc, show L ∘ₗ z.1 = _ from hz, LinearMap.comp_assoc, show L ∘ₗ w.1 = _ from hw]; rfl
-      add_mem' := fun {z w} hz hw => by
-        change L ∘ₗ (z.1 + w.1) = (z.2 + w.2) ∘ₗ L
-        rw [LinearMap.comp_add, LinearMap.add_comp]; exact congrArg₂ _ hz hw
-      algebraMap_mem' := fun c => LinearMap.ext fun v => map_smul L c v }
-  exact genFundOf_mem_fin S hΩ hΩ' h κ j
-
 theorem casimirRep_intertwine (hx : GLRelations x) (hy : GLRelations y) {L : V →ₗ[ℂ] W}
     (h : ∀ a b, a ≠ b → L ∘ₗ x a b = y a b ∘ₗ L) (κ : ℂ) (j : Fin m) :
     L ∘ₗ (casimirRep hx κ (σ j) : Module.End ℂ V) = (casimirRep hy κ (σ j) : Module.End ℂ W) ∘ₗ L := by
-  have hmul : ∀ {z z' : Module.End ℂ V} {w w' : Module.End ℂ W}, L ∘ₗ z = w ∘ₗ L → L ∘ₗ z' = w' ∘ₗ L →
-      L ∘ₗ (z * z') = (w * w') ∘ₗ L := fun {z z' w w'} e e' => by
-    change L ∘ₗ (z ∘ₗ z') = (w ∘ₗ w') ∘ₗ L
-    rw [← LinearMap.comp_assoc, e, LinearMap.comp_assoc, e']; rfl
   have hne := (Fin.castSucc_lt_succ (i := j)).ne
   have hneg : L ∘ₗ (-x j.succ j.castSucc) = (-y j.succ j.castSucc) ∘ₗ L := by
     rw [LinearMap.comp_neg, h _ _ hne.symm, LinearMap.neg_comp]
   rw [casimirRep, casimirRep, BraidedResidues.monodromyRep_σ, BraidedResidues.monodromyRep_σ]
-  refine hmul (hmul (hmul (exp_intertwine (h _ _ hne)) (exp_intertwine hneg)) (exp_intertwine (h _ _ hne)))
-    (genFundOf_intertwine _ _ (fun a b hab => ?_) κ j)
-  exact (LinearMap.comp_add _ _ _).trans ((congrArg₂ _ (hmul (h a b hab) (h b a hab.symm)) (hmul (h b a hab.symm) (h a b hab))).trans
+  refine LinearMap.comp_mul_of (LinearMap.comp_mul_of (LinearMap.comp_mul_of (exp_intertwine (h _ _ hne)) (exp_intertwine hneg)) (exp_intertwine (h _ _ hne)))
+    (genFundOf_mem_fin (LinearMap.intertwined L) (casimirBraided hx).fourT (casimirBraided hy).fourT (fun a b hab => ?_) κ j)
+  exact (LinearMap.comp_add _ _ _).trans ((congrArg₂ _ (LinearMap.comp_mul_of (h a b hab) (h b a hab.symm)) (LinearMap.comp_mul_of (h b a hab.symm) (h a b hab))).trans
     (LinearMap.add_comp _ _ _).symm)
 
 end KZHolonomy

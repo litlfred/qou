@@ -16,24 +16,24 @@ set_option autoImplicit false
 namespace KZHolonomy
 
 open QOU.MathlibExt.Braid QOU.KZ.AssociatorLaws KZHolonomy.Cabling QOU.Mass.KohnoAssemblyGL QOU.IwahoriHecke.TensorEmbedGL
+
 open QOU.SchurWeyl.MatrixFock QOU.SchurWeyl.GhostStrands QOU.SchurWeyl.GlCasimir QOU.SchurWeyl.PolyGl QOU.SchurWeyl.PolyR
+
 open QOU.SchurWeyl QOU.SchurWeyl.QuantumGLRing
 
 attribute [local instance] matNNormedRing matNNormedAlgebra
 
 variable {n k D m : ℕ}
+attribute [local instance 50] finNormedRing finNormedAlgebra finCompleteSpace
 
-theorem isGl_poly (mon : Num n (k + 1) D) : IsGl (polyX (R := ℂ) mon) :=
-  isGl_polyX (R := ℂ) mon fun m => isUnit_iff_ne_zero.2 (by exact_mod_cast Nat.succ_ne_zero m)
-
-theorem polyKZ_split (mon : Num n (k + 1) D) (κ : ℂ) (j : Fin m) :
+theorem polyKZ_split (mon : Num n (k + 1) D) (hg : IsGl (polyX (R := ℂ) mon)) (κ : ℂ) (j : Fin m) :
     endOf ℂ D (m + 1) (polyKZ mon κ m (σ j) : (MatN D m)ˣ) =
-        permE ℂ D (Equiv.swap j.castSucc j.succ) * halfTurnEnd (glR_fourT (n := m + 1) (isGl_poly mon)) κ j ∧
-      ∀ a g, Commute (halfTurnEnd (glR_fourT (n := m + 1) (isGl_poly mon)) κ j) (degS mon a g) := by
-  have h4 := glR_fourT (n := m + 1) (isGl_poly mon)
-  refine ⟨?_, fun a g => (genFundOf_intertwine h4 h4 (L := degS mon a g) (fun b c _ => (commute_glR_degS mon b c a g).symm.eq) κ j).symm⟩
+        permE ℂ D (Equiv.swap j.castSucc j.succ) * halfTurnEnd (glR_fourT (n := m + 1) hg) κ j ∧
+      ∀ a g, Commute (halfTurnEnd (glR_fourT (n := m + 1) hg) κ j) (degS mon a g) := by
+  have h4 := glR_fourT (n := m + 1) hg
+  refine ⟨?_, fun a g => Commute.symm (genFundOf_mem_fin (LinearMap.intertwined (degS mon a g)) h4 h4 (fun b c _ => (commute_glR_degS mon b c a g).symm.eq) κ j)⟩
   rw [polyKZ, kzBraidRepOf_σ, map_mul, endOf_perm]
   exact congrArg _ (halfTurnEnd_map (endOf ℂ D (m + 1) : MatN D m →ₐ[ℂ] Module.End ℂ (Tensor ℂ D (m + 1)))
-    (fun a b => ((endOf ℂ D (m + 1)).apply_symm_apply _).symm) (glRes_fourT (isGl_poly mon)) h4 κ j).symm
+    (fun a b => ((endOf ℂ D (m + 1)).apply_symm_apply _).symm) (glRes_fourT hg) h4 κ j).symm
 
 end KZHolonomy

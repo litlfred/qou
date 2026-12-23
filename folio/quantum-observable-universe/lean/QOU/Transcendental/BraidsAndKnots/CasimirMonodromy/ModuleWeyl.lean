@@ -1,5 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.PolynomialWeyl
-import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirNatural
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.RowsMatch
 
 /-!
 # Toledano Laredo's theorem for every finite-dimensional `𝔰𝔩_{m+1}`-module
@@ -22,17 +21,6 @@ namespace KZHolonomy
 
 open QOU.MathlibExt.Braid QOU.SchurWeyl.MatrixFock QuantumWeight QuantumWeight.QWt QOU.BraidsAndKnots.CasimirFlatness
 open QOU.KZ.AssociatorLaws KZHolonomy.Cabling QOU.Mass.KohnoAssemblyGL QOU.Mass.KohnoAssembly QOU.SchurWeyl
-
-/-- The family on polynomials. -/
-theorem rows_match {m : ℕ} {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (ν : Fin (m + 1) → ℕ) :
-    ∃ (σ' : QWt (qU κ) (cartanA m) (fun _ => 1) (Module.End ℂ (rows ℂ m ν))) (s : Fin m → Module.End ℂ (rows ℂ m ν)),
-      (lusztigSystem (qU κ) (cartanA m) fun _ => 1).T σ' s ∧ (∀ μ, σ'.P μ = (rowsClassical ℂ m ν).P μ) ∧
-        Conj (fun j => (casimirRep (rE_relations (R := ℂ) (m := m) ν) (κ / 2) (σ j) : Module.End ℂ (rows ℂ m ν))) s := by
-  obtain ⟨ht, hht⟩ := (finType_cartanA m).exists_ht
-  obtain ⟨N', hN'⟩ := exists_pow_E hht (rowsC m hκ ν)
-  obtain ⟨U, hU⟩ := polynomial_weyl hκ ν hN'
-  exact ⟨rowsC m hκ ν, (rowsC m hκ ν).lusztigT N', ⟨N', fun N'' h j => (lusztigT_stable _ (hN' j) h).symm⟩, fun μ => rfl,
-    LinearEquiv.ofBijective U.1 ((Module.End.isUnit_iff _).1 U.isUnit), fun j v => LinearMap.congr_fun (hU j) v⟩
 
 theorem casimir_weyl {m : ℕ} {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) {V W : Type} [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] {x : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V}

@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirQuantumWeyl
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirQuantumWeylBraid
 import BraidKnotOctonion.SlModule
 import MathlibExt.QuantumCasimir.Deformation
 
@@ -30,23 +30,7 @@ namespace KZHolonomy
 open QOU.MathlibExt.Braid QOU.SchurWeyl.MatrixFock QuantumWeight QuantumWeight.QWt QOU.BraidsAndKnots.CasimirFlatness QOU.KZ.AssociatorLaws
 open GenericSolution PowerSeries
 
-variable {m : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] {x : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V}
-
-/-- **For every finite-dimensional module `V` there is a module `W` of the quantum group with this property.** -/
-theorem exists_quantumWeyl (hx : GLRelations x) :
-    ∃ (W : Type) (_ : AddCommGroup W) (_ : Module ℂ⟦X⟧ W) (_ : Module.Free ℂ⟦X⟧ W) (_ : Module.Finite ℂ⟦X⟧ W)
-      (σ' : QWt qO (cartanA m) (fun _ => 1) (Module.End ℂ⟦X⟧ W)) (N : ℕ) (τ : BraidGroup m →* (Module.End ℂ⟦X⟧ W)ˣ),
-      (∀ μ, Module.finrank ℂ (weightSpace x μ) = Module.finrank ℂ⟦X⟧ (LinearMap.range (σ'.P μ))) ∧ (∀ j, σ'.E j ^ N = 0) ∧
-      (∀ j, (τ (σ j) : Module.End ℂ⟦X⟧ W) = σ'.lusztigT N j) ∧
-      ∃ U : (ℂ⟦X⟧ ⊗[ℂ] V) ≃ₗ[ℂ⟦X⟧] W, ∀ (g : BraidGroup m) z, U (formalAct (casimirFormal hx g : (Module.End ℂ V)⟦X⟧) z) = (τ g : Module.End ℂ⟦X⟧ W) (U z) := by
-  obtain ⟨ρ, -, -, hP⟩ := exists_qwt hx
-  have hT := finType_cartanA m
-  obtain ⟨W, i1, i2, i3, i4, σ', h⟩ := exists_deformation hT (fun i j h => by rcases cartanA_off i j h with h | h <;> rw [h]; decide) qO (Or.inl rfl) ρ
-  obtain ⟨ht, hht⟩ := hT.exists_ht
-  obtain ⟨N, hN⟩ := exists_pow_E_weights hht σ'.S
-  have hwt : ∀ μ, Module.finrank ℂ (weightSpace x μ) = Module.finrank ℂ⟦X⟧ (LinearMap.range (σ'.P μ)) := fun μ => by rw [h, hP]
-  obtain ⟨τ, h1, h2⟩ := casimir_quantumWeyl_braid hx σ' hwt (hN σ' rfl)
-  exact ⟨W, i1, i2, i3, i4, σ', N, τ, hwt, hN σ' rfl, h1, h2⟩
+variable {m : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
 noncomputable instance : Invertible (Fintype.card (Fin (m + 1)) : ℂ) := invertibleOfNonzero (by rw [Fintype.card_fin]; exact Nat.cast_ne_zero.2 m.succ_ne_zero)
 
@@ -66,7 +50,11 @@ theorem toledano_laredo (φ : slEnd ℂ (Fin (m + 1)) →ₗ⁅ℂ⁆ Module.End
           U (formalAct (casimirFormal hx g : (Module.End ℂ V)⟦X⟧) z) = (τ g : Module.End ℂ⟦X⟧ W) (U z) := by
   intro hx
   refine ⟨?_, fun W _ _ _ _ σ' N hwt hN => casimir_quantumWeyl_braid hx σ' hwt hN⟩
-  obtain ⟨W, i1, i2, i3, i4, σ', N, -, hwt, hN, -⟩ := exists_quantumWeyl hx
-  exact ⟨W, i1, i2, i3, i4, σ', N, hwt, hN⟩
+  obtain ⟨ρ, -, -, hP⟩ := exists_qwt hx
+  have hT := finType_cartanA m
+  obtain ⟨W, i1, i2, i3, i4, σ', h⟩ := exists_deformation hT (fun i j h => by rcases cartanA_off i j h with h | h <;> rw [h]; decide) qO (Or.inl rfl) ρ
+  obtain ⟨ht, hht⟩ := hT.exists_ht
+  obtain ⟨N, hN⟩ := exists_pow_E_weights hht σ'.S
+  exact ⟨W, i1, i2, i3, i4, σ', N, fun μ => by rw [h, hP], hN σ' rfl⟩
 
 end KZHolonomy

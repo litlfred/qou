@@ -14,9 +14,7 @@ open Set
 
 namespace KZHolonomy
 
-variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
-
-theorem genFundOf_smul {Ω Ω' : Fin (m + 1) → Fin (m + 1) → A} {c : ℂ} (h : ∀ a b, a ≠ b → Ω' a b = c • Ω a b)
+theorem genFundOf_smul {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] {Ω Ω' : Fin (m + 1) → Fin (m + 1) → A} {c : ℂ} (h : ∀ a b, a ≠ b → Ω' a b = c • Ω a b)
     (hΩ : General.FourT Ω) (hΩ' : General.FourT Ω') (κ : ℂ) (j : Fin m) :
     genFundOf hΩ' κ j 1 = genFundOf hΩ (c * κ) j 1 := by
   have hform : kzFormOf Ω' κ = kzFormOf Ω (c * κ) := funext fun z => ContinuousLinearMap.ext fun v => by

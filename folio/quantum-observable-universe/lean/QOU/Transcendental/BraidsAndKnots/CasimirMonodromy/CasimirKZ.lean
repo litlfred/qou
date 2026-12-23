@@ -27,20 +27,15 @@ set_option autoImplicit false
 namespace KZHolonomy
 
 open QOU.MathlibExt.Braid QOU.BraidsAndKnots.CasimirFlatness QOU.KZ.AssociatorLaws KZHolonomy.Cabling QOU.Mass.KohnoAssemblyGL
+
 open QOU.SchurWeyl.MatrixFock QOU.SchurWeyl.GhostStrands QOU.SchurWeyl.GlCasimir QOU.SchurWeyl.PolyGl QOU.SchurWeyl.PolyR
+
 open QOU.SchurWeyl QOU.SchurWeyl.QuantumGLRing
 
-attribute [local instance] matNNormedRing matNNormedAlgebra
+
 attribute [local instance 50] finNormedRing finNormedAlgebra finCompleteSpace
 
 variable {n k D m : ℕ}
-
-theorem comp_mul_of {R V W : Type*} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W] {L : V →ₗ[R] W}
-    {z z' : Module.End R V} {w w' : Module.End R W} (e : L ∘ₗ z = w ∘ₗ L) (e' : L ∘ₗ z' = w' ∘ₗ L) : L ∘ₗ (z * z') = (w * w') ∘ₗ L := by
-  rw [Module.End.mul_eq_comp, ← LinearMap.comp_assoc, e, LinearMap.comp_assoc, e', Module.End.mul_eq_comp, LinearMap.comp_assoc]
-
-theorem conj_cancel {A : Type*} [Monoid A] (G : Aˣ) (X : A) : (↑G⁻¹ : A) * (↑G * X * ↑G⁻¹) * ↑G = X := by
-  rw [mul_assoc (G : A), Units.inv_mul_cancel_left, Units.inv_mul_cancel_right]
 
 theorem casimir_kz (mon : Num n (k + 1) D) (κ : ℂ) (ν : Fin (n + 1) → ℕ) :
     ∃ G : (Module.End ℂ (rows ℂ m ν))ˣ, ∀ j : Fin m,
@@ -53,7 +48,12 @@ theorem casimir_kz (mon : Num n (k + 1) D) (κ : ℂ) (ν : Fin (n + 1) → ℕ)
   set L := colL ℂ m mon ∘ₗ (rows ℂ m ν).subtype with hL
   obtain ⟨G, hG⟩ := casimir_untwist (rE_relations (R := ℂ) (m := m) ν) (κ / 2)
   refine ⟨G, fun j => ?_⟩
-  have h4 := glR_fourT (n := m + 1) (isGl_poly mon)
+  have key : ∀ {V W : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] {L : V →ₗ[ℂ] W}
+      {Ω : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V} {Ω' : Fin (m + 1) → Fin (m + 1) → Module.End ℂ W} (hΩ : General.FourT Ω) (hΩ' : General.FourT Ω')
+      (_ : ∀ a b, a ≠ b → L ∘ₗ Ω a b = Ω' a b ∘ₗ L) (κ : ℂ) (j : Fin m), L ∘ₗ halfTurnEnd hΩ κ j = halfTurnEnd hΩ' κ j ∘ₗ L :=
+    fun {_ _ _ _ _ _ _ _ L _ _} hΩ hΩ' h κ j => genFundOf_mem_fin (LinearMap.intertwined L) hΩ hΩ' h κ j
+  have hg : IsGl (polyX (R := ℂ) mon) := isGl_polyX (R := ℂ) mon fun m => isUnit_iff_ne_zero.2 (by exact_mod_cast Nat.succ_ne_zero m)
+  have h4 := glR_fourT (n := m + 1) hg
   -- the lift
   have hS : L ∘ₗ titsEnd (rE ℂ m ν) j =
       (permE ℂ D (Equiv.swap j.castSucc j.succ) * degS mon j.castSucc fun d => (-1) ^ d) ∘ₗ L := by
@@ -71,7 +71,7 @@ theorem casimir_kz (mon : Num n (k + 1) D) (κ : ℂ) (ν : Fin (n + 1) → ℕ)
     rw [← h1]
     have h2 : ∀ a b, a ≠ b → L ∘ₗ casimirRest (rE ℂ m ν) a b = ((2 : ℂ) • glR (polyX mon) (m + 1) a b) ∘ₗ L := fun a b hab =>
       LinearMap.ext fun f => LinearMap.congr_fun (colL_casimirK (R := ℂ) (m := m) mon hab) f
-    exact genFundOf_intertwine _ h4' h2 _ j
+    exact key _ h4' h2 _ j
   -- the weights
   have hs : Complex.exp (2 * Real.pi * Complex.I * (κ / 2)) = sC κ := congrArg Complex.exp (by ring)
   have hE := exp_weights_rows (m := m) ν j.castSucc j.succ (2 * Real.pi * Complex.I * (κ / 2))
@@ -81,13 +81,13 @@ theorem casimir_kz (mon : Num n (k + 1) D) (κ : ℂ) (ν : Fin (n + 1) → ℕ)
     have c := fun a x => LinearMap.congr_fun (colL_degS (R := ℂ) (m := m) mon a fun d => sC κ ^ d) x
     exact (congrArg (colL ℂ m mon) (LinearMap.congr_fun hE f)).trans ((c _ _).trans (congrArg (degS mon j.castSucc fun d => sC κ ^ d) (c _ _)))
   -- the transport of the KZ equation
-  obtain ⟨hK, hc⟩ := polyKZ_split (m := m) mon κ j
+  obtain ⟨hK, hc⟩ := polyKZ_split (m := m) mon hg κ j
   have hcomm := (hc j.castSucc fun d => (-1) ^ d).symm.eq
-  have hX := conj_cancel G (titsEnd (rE ℂ m ν) j * halfTurnEnd (casimirRest_fourT (rE_relations (R := ℂ) (m := m) ν)) (κ / 2) j *
-    expEnd ((2 * Real.pi * Complex.I * (κ / 2)) • (rE ℂ m ν j.castSucc j.castSucc + rE ℂ m ν j.succ j.succ)))
+  have hX : ∀ X : Module.End ℂ (rows ℂ m ν), (↑G⁻¹ : Module.End ℂ (rows ℂ m ν)) * (↑G * X * ↑G⁻¹) * ↑G = X := fun X => by
+    rw [mul_assoc (G : Module.End ℂ (rows ℂ m ν)), Units.inv_mul_cancel_left, Units.inv_mul_cancel_right]
   rw [hG, hK]
-  refine (congrArg (L ∘ₗ ·) hX).trans ?_
-  refine (comp_mul_of (comp_mul_of hS hT) hE').trans (congrArg (· ∘ₗ L) ?_)
+  refine (congrArg (L ∘ₗ ·) (hX _)).trans ?_
+  refine (LinearMap.comp_mul_of (LinearMap.comp_mul_of hS hT) hE').trans (congrArg (· ∘ₗ L) ?_)
   rw [mul_assoc (permE ℂ D _), hcomm]
   simp only [mul_assoc]
 

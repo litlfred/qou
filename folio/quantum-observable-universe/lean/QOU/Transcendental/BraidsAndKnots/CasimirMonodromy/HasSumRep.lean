@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.HasSumDyson
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.FormalHalfTurn
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.MonodromySigma
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CoeffFormalRep
 
 /-!
 # The numerical monodromy is the sum of the formal one
@@ -19,12 +20,6 @@ namespace KZHolonomy.BraidedResidues
 open QOU.MathlibExt.Braid PowerSeries
 
 variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
-
-theorem coeff_formalRep (D : BraidedResidues m A) (j : Fin m) (n : ℕ) : coeff n (D.formalRep (σ j) : A⟦X⟧) =
-    D.S j * dyson (fun t => kzFormOf D.Ω 1 (genPath j t) (genPath' j t)) n 1 := by
-  rw [formalRep, Cocycle.rep_σ, formalHalfTurn_eq, Units.val_mul]
-  change coeff n (C (D.S j : A) * dysonSeries _ 1) = _
-  rw [coeff_C_mul, dysonSeries, coeff_mk]
 
 theorem hasSum_formalRep (D : BraidedResidues m A) (κ : ℂ) (j : Fin m) :
     HasSum (fun n => κ ^ n • coeff n (D.formalRep (σ j) : A⟦X⟧)) (D.monodromyRep κ (σ j) : A) := by

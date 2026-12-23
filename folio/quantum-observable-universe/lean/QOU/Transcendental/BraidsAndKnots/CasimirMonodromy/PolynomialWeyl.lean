@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirKZ
 import BraidKnotOctonion.MatrixQuantumModule
 import BraidKnotOctonion.QuantumWeylModule
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ParameterInt
 
 /-!
 # Toledano Laredo's theorem for `𝔰𝔩_{m+1}` on polynomials in a matrix
@@ -29,32 +30,6 @@ open QOU.SchurWeyl.MatrixFock QOU.SchurWeyl.GhostStrands QOU.SchurWeyl.PolyR QOU
 open QOU.SchurWeyl QOU.SchurWeyl.QuantumGLRing QuantumWeight QuantumWeight.QWt QOU.Mass.QuantumSl2 QOU.SchurWeyl.SiteEmbedding
 
 variable {n m : ℕ}
-
-theorem sC_pow_unit {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) : IsUnit (sC κ ^ 2 - (sC κ)⁻¹ ^ 2) ∧
-    ∀ r, IsUnit (qintOf (sC κ ^ 2) ((sC κ)⁻¹ ^ 2) (r + 1)) := by
-  have hqq : qC κ * (qC κ)⁻¹ = 1 := mul_inv_cancel₀ (qC_ne_zero κ)
-  have hsi : (sC κ)⁻¹ ^ 2 = (qC κ)⁻¹ := by rw [inv_pow, sC_sq]
-  have hpow : ∀ r, 0 < r → IsUnit (qC κ ^ r - 1) := fun r hr => isUnit_iff_ne_zero.2 (sub_ne_zero.2 (hκ r hr))
-  rw [sC_sq, hsi]
-  refine ⟨isUnit_sub_inv hqq hpow, fun r => ?_⟩
-  have := isUnit_qfactOf hqq hpow (r + 1)
-  rw [qfactOf_succ] at this
-  exact isUnit_of_mul_isUnit_right this
-
-/-- `q = e^{2πiκ}` as a unit. -/
-noncomputable def qU (κ : ℂ) : ℂˣ := Units.mk0 (qC κ) (qC_ne_zero κ)
-
-theorem qU_int {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (r : ℤ) (hr : r ≠ 0) : IsUnit (qIntZ (A := ℂ) (qU κ) r) := by
-  refine isUnit_iff_ne_zero.2 fun h0 => ?_
-  have h1 := sub_mul_qIntZ (qU κ) r
-  rw [h0, mul_zero, zpow_neg, eq_comm, sub_eq_zero] at h1
-  have h2 : (qU κ) ^ r = ((qU κ) ^ r)⁻¹ := Units.ext h1
-  have h3 : (qU κ) ^ (2 * r) = 1 := by rw [two_mul, zpow_add]; nth_rw 2 [h2]; exact mul_inv_cancel _
-  have h4 : (qU κ) ^ (2 * r).natAbs = 1 := by
-    rcases Int.natAbs_eq (2 * r) with e | e
-    · rw [e, zpow_natCast] at h3; exact h3
-    · rw [e, zpow_neg, zpow_natCast, inv_eq_one] at h3; exact h3
-  exact hκ (2 * r).natAbs (by omega) (by have := congrArg Units.val h4; rwa [Units.val_pow_eq_pow_val] at this)
 
 /-- `U_q(𝔰𝔩_{m+1})` on the polynomials with row degrees `ν`, for `q = e^{2πiκ}`. -/
 noncomputable def rowsC (m : ℕ) {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (ν : Fin (n + 1) → ℕ) :
@@ -95,7 +70,7 @@ theorem polynomial_weyl {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ
     rw [h2, h3]
     exact wop_intertwine (f := (rows ℂ m ν).subtype) (fun _ => rfl) (fun _ => rfl) K _ _
   refine ⟨u * G⁻¹, fun j => ?_⟩
-  obtain ⟨hK, hc⟩ := polyKZ_split (m := m) mon κ j
+  obtain ⟨hK, hc⟩ := polyKZ_split (m := m) mon (PolyGl.isGl_polyX (R := ℂ) mon fun m => isUnit_iff_ne_zero.2 (by exact_mod_cast Nat.succ_ne_zero m)) κ j
   set C : Module.End ℂ (rows ℂ m ν) := (casimirRep (rE_relations (R := ℂ) (m := m) ν) (κ / 2) (σ j) : Module.End ℂ (rows ℂ m ν)) with hC
   have key : (u : Module.End ℂ (rows ℂ m ν)) * ((↑G⁻¹ : Module.End ℂ (rows ℂ m ν)) * C * (G : Module.End ℂ (rows ℂ m ν))) =
       (rowsC m hκ ν).lusztigT N j * u := LinearMap.ext fun f => hinj (by

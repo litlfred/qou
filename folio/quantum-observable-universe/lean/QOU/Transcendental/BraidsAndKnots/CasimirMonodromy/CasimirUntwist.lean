@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirModule
+import QOU.BraidsAndKnots.CasimirRest
 
 /-!
 # The Casimir monodromy from the residues without their weights
@@ -29,13 +30,6 @@ variable {m : ℕ} {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensiona
 /-- The Tits lift of the transposition of `j`, `j+1`. -/
 noncomputable def titsEnd (x : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V) (j : Fin m) : Module.End ℂ V :=
   expEnd (x j.castSucc j.succ) * expEnd (-x j.succ j.castSucc) * expEnd (x j.castSucc j.succ)
-
-/-- The Casimir residues without their weights. -/
-def casimirRest (x : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V) (a b : Fin (m + 1)) : Module.End ℂ V :=
-  casimirK x a b + (-x a a + -x b b)
-
-theorem casimirRest_fourT (hx : GLRelations x) : General.FourT (casimirRest x) :=
-  ((casimirBraided hx).addWeights (titsResidues_weights hx (expRootUnits hx))).fourT
 
 theorem casimir_untwist (hx : GLRelations x) (κ : ℂ) :
     ∃ G : (Module.End ℂ V)ˣ, ∀ j : Fin m, (casimirRep hx κ (σ j) : Module.End ℂ V) =

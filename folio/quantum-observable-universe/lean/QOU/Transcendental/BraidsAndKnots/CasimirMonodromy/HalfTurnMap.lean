@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirModule
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ContinuousAlgHom
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.GenFundOfMap
 
 /-!
@@ -17,9 +18,6 @@ namespace KZHolonomy
 open QOU.KZ.AssociatorLaws
 
 attribute [local instance 50] finNormedRing finNormedAlgebra finCompleteSpace
-
-theorem continuous_algHom {A B : Type*} [NormedRing B] [NormedAlgebra ℂ B] [FiniteDimensional ℂ B] [Ring A] [Algebra ℂ A]
-    [Module.Finite ℂ A] (f : B →ₐ[ℂ] A) : Continuous f := f.toLinearMap.continuous_of_finiteDimensional
 
 theorem halfTurnEnd_map {m : ℕ} {B V : Type*} [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B] [FiniteDimensional ℂ B]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (f : B →ₐ[ℂ] Module.End ℂ V) {Ω : Fin (m + 1) → Fin (m + 1) → B}

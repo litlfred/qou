@@ -32,8 +32,4 @@ theorem hasSum_apply {A : Type*} [Ring A] [Algebra ℂ A] [Module.Finite ℂ A] 
   refine h1.congr_fun fun n => ?_
   exact ((φ.map_smul _ _).trans (smul_eq_mul _ _)).symm
 
-theorem hasSum_casimirCoeff (hx : GLRelations x) (j : Fin m) (κ : ℂ) (φ : Module.End ℂ V →ₗ[ℂ] ℂ) :
-    HasSum (fun n => κ ^ n * φ (casimirCoeff hx j n)) (φ (casimirRep hx κ (σ j) : Module.End ℂ V)) :=
-  hasSum_apply (casimirBraided hx) κ j φ
-
 end KZHolonomy

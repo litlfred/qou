@@ -16,14 +16,10 @@ open PowerSeries Filter Topology
 def res {r r' : ℝ} (hr : 0 ≤ r) (hr' : 0 ≤ r') (h : r' ≤ r) : Conv r hr →ₐ[ℂ] Conv r' hr' := Subalgebra.inclusion fun _ hp =>
   Summable.of_nonneg_of_le (fun _ => by positivity) (fun n => mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr' h n) (norm_nonneg _)) hp
 
-/-- The value near `0` is an analytic function. -/
-theorem analyticAt_ev {r : ℝ} (hr : 0 < r) (p : Conv r hr.le) : AnalyticAt ℂ (fun κ => ∑' n, coeff n p.1 * κ ^ n) 0 := by
-  obtain ⟨P, -, hP⟩ := hasFPowerSeriesAt_ev hr p
-  exact ⟨P, hP⟩
-
 theorem exists_isUnit {r : ℝ} (hr : 0 < r) (p : Conv r hr.le) (h0 : coeff 0 p.1 ≠ 0) : ∃ (r' : ℝ) (hr' : 0 < r') (h : r' ≤ r),
     IsUnit (res hr.le hr'.le h p) := by
-  have hf := analyticAt_ev hr p
+  obtain ⟨P, -, hP⟩ := hasFPowerSeriesAt_ev hr p
+  have hf : AnalyticAt ℂ (fun κ => ∑' n, coeff n p.1 * κ ^ n) 0 := ⟨P, hP⟩
   have hf0 : (∑' n, coeff n p.1 * (0 : ℂ) ^ n) ≠ 0 := by
     rwa [tsum_eq_single 0 fun n hn => by rw [zero_pow hn, mul_zero], pow_zero, mul_one]
   obtain ⟨Q, ρ, hQ⟩ := hf.inv hf0
