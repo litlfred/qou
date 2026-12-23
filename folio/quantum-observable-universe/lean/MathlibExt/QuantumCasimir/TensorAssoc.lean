@@ -4,7 +4,7 @@ import MathlibExt.QuantumCasimir.RMatrixFiniteType
 # Associativity of the tensor product of weight modules, and the trivial module
 
 * `assoc_tE`, `assoc_tF`, `assoc_tP`: the two bracketings of `ρ ⊗ σ ⊗ τ` have the same operators;
-* `QWt.triv`: the trivial module, in any algebra;
+* `QWt.trivialModule`: the trivial module, in any algebra;
 * `intertwines_assocOf`: the change of brackets is a map of modules;
 * `QWt.Comm`, `Comm.left`, `Comm.right`, `Comm.conj`: operators that commute with the action of the quantum group, on
   tensor products and along isomorphisms.
@@ -22,7 +22,7 @@ variable {I : Type*} [DecidableEq I] [Fintype I] {A : Type*} [CommRing A] {q : A
 namespace QWt
 
 /-- The trivial module. -/
-def triv (𝓔 : Type*) [Ring 𝓔] [Algebra A 𝓔] : QWt q a d 𝓔 where
+def trivialModule (𝓔 : Type*) [Ring 𝓔] [Algebra A 𝓔] : QWt q a d 𝓔 where
   E _ := 0
   F _ := 0
   S := {0}
