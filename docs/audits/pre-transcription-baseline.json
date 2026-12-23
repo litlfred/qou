@@ -3028,6 +3028,9 @@
   "QOU/MathlibExt/Bombieri/Twisted.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/Bombieri/TwistedNoDec.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/Bombieri/Vanishing.lean": {
    "stage": 4
   },
@@ -3063,6 +3066,33 @@
   },
   "QOU/MathlibExt/ConvolutionDual.lean": {
    "stage": 3
+  },
+  "QOU/MathlibExt/CurveRH/BringZeta.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveRH/ConstExtGalois.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveRH/ConstantDescent.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveRH/LocalZeta.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveRH/Main.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveRH/OneField.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveRH/RationalPlace.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveRH/RecipRoots.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveRH/Statement.lean": {
+   "stage": 4
   },
   "QOU/MathlibExt/CurveZeta/ClassCount.lean": {
    "stage": 4
@@ -3197,6 +3227,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/WeilLowerBound/Main.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/NoDec.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/WeilLowerBound/ProjectiveLine.lean": {

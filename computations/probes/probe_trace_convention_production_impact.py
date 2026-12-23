@@ -161,12 +161,11 @@ def main() -> int:
     wb.add_data("S2_tension_ratio_C_over_D_same_anchor", mp.nstr(ratio_C_over_Dp, 10))
     wb.add_data("S2_Q_beta_at_current_q0_MeV", mp.nstr(qb_D, 15))
     wb.add_data("S2_Q_beta_C_repin_MeV", mp.nstr(qb_C, 15))
-    from fractions import Fraction
     wb.add_assertion(
-        "rel_gap_matches_registry", float(rel), float(Fraction(1958, 10**7)), tolerance=2e-6,
+        "rel_gap_matches_registry", rel, "0.0001958", tolerance=2e-6,
         source="the D-C gap at q0 must reproduce the registry figure")
     wb.add_assertion(
-        "proton_repin_solves", float(m_p_pure_q(q0_C, m_e, F_Bor_C) - m_p_codata),
+        "proton_repin_solves", m_p_pure_q(q0_C, m_e, F_Bor_C) - m_p_codata,
         0.0, tolerance=1e-30,
         source="the C-convention re-pinned q0 reproduces m_p CODATA")
     path = wb.save()

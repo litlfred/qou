@@ -150,8 +150,14 @@ def run():
     return out
 
 if __name__ == "__main__":
-    res = run()
-    with open("hecke-mirror.witness.json", "w") as f:
+    from pathlib import Path
+    from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+    res = q0_stamped(
+        run(),
+        "independent",
+        reason="reads no value of q0: exact finite-field Hecke algebra mirror-trace verification",
+    )
+    with open(Path(__file__).resolve().parent / "hecke-mirror.witness.json", "w") as f:
         json.dump(res, f, indent=1)
     print(json.dumps(res, indent=1))
     sys.exit(0 if res["all_expectations_met"] else 1)

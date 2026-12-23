@@ -12,17 +12,17 @@ Archimedean step: T3 convergesTo_partialSum
 
 set_option autoImplicit false
 
-open QCalculus.GGMFigureEight.AllIndices QOU.Core.CutLimit
+open Filter Topology QCalculus.GGMFigureEight.AllIndices QOU.Core.CutLimit
 
 namespace QOU.QCalculus.GGMFigureEightNumeric
 
 /-- **The partial sums converge as located cuts**, with a rate `C/(N+1)`. -/
-theorem convergesTo_partialSum {𝕜 : Type*} [NormedField 𝕜] [CompleteSpace 𝕜] (s : 𝕜ˣ)
-    (hs : ‖(s : 𝕜)‖ < 1) (e : 𝕜) (m : ℤ) :
+theorem convergesTo_partialSum {A : Type*} [NormedCommRing A] [CompleteSpace A] (s : Aˣ)
+    (hs : Tendsto (fun n : ℕ => (s : A) ^ n) atTop (𝓝 0)) (e : A) (m : ℤ) :
     ConvergesTo (fun N => ‖∑ n ∈ Finset.range N, term s m n - G0 s m‖) 0 ∧
-      ConvergesTo (fun N => ‖∑ n ∈ Finset.range N, term s m n * (2 * (m : 𝕜) + e + 2 * harm s n) -
+      ConvergesTo (fun N => ‖∑ n ∈ Finset.range N, term s m n * (2 * (m : A) + e + 2 * harm s n) -
         G1 s e m‖) 0 := by
-  have key : ∀ f : ℕ → 𝕜, (Summable fun n : ℕ => ((n : ℝ) + 1) * ‖f n‖) →
+  have key : ∀ f : ℕ → A, (Summable fun n : ℕ => ((n : ℝ) + 1) * ‖f n‖) →
       ConvergesTo (fun N => ‖∑ n ∈ Finset.range N, f n - ∑' n, f n‖) (0 : ℝ) := by
     intro f hf
     have hf' : Summable fun n => ‖f n‖ := hf.of_nonneg_of_le (fun _ => norm_nonneg _) fun n =>
@@ -49,12 +49,12 @@ theorem convergesTo_partialSum {𝕜 : Type*} [NormedField 𝕜] [CompleteSpace 
           exact le_add_of_nonneg_left (Finset.sum_nonneg fun n _ => by positivity)
   obtain ⟨h1, h2⟩ := summable_weighted_term s hs m
   refine ⟨key _ h1, key _ ?_⟩
-  refine ((h1.mul_left ‖2 * (m : 𝕜) + e‖).add (h2.mul_left ‖(2 : 𝕜)‖)).of_nonneg_of_le
+  refine ((h1.mul_left ‖2 * (m : A) + e‖).add (h2.mul_left ‖(2 : A)‖)).of_nonneg_of_le
     (fun _ => by positivity) fun n => ?_
-  rw [show term s m n * (2 * (m : 𝕜) + e + 2 * harm s n) =
-    (2 * (m : 𝕜) + e) * term s m n + 2 * (term s m n * harm s n) by ring]
-  refine (mul_le_mul_of_nonneg_left (norm_add_le _ _) (by positivity)).trans (le_of_eq ?_)
-  rw [norm_mul, norm_mul (2 : 𝕜)]
+  rw [show term s m n * (2 * (m : A) + e + 2 * harm s n) =
+    (2 * (m : A) + e) * term s m n + 2 * (term s m n * harm s n) by ring]
+  refine (mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans
+    (add_le_add (norm_mul_le _ _) (norm_mul_le _ _))) (by positivity)).trans (le_of_eq ?_)
   ring
 
 end QOU.QCalculus.GGMFigureEightNumeric

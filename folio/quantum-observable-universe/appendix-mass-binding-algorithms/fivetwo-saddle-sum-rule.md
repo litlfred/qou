@@ -81,7 +81,7 @@ intermediate value theorem — so the closed form is a statement about the
 **actual** roots of $X^{3} - 2X^{2} + 3X - 1$, rather than about a structure
 that might be empty.
 
-**Why the shape field is $\mathbb{Q}(\sqrt{-23})$ and not something smaller**
+**Why the shape field is the cubic field of discriminant $-23$ and not something smaller**
 
 The cubic $X^3 - 2X^2 + 3X - 1$ is irreducible over $\mathbb{Q}$ with
 discriminant $-23$, so its splitting field contains the imaginary quadratic

@@ -3,12 +3,12 @@
   "description": "Pin + validate the Faddeev Phi_b substrate-regime b-map (b = sqrt(t/2pi) e^(i pi/4), q = 1/q0) at both anchors: contour vs modular-double product, shift equations, Phi(0) closed form, dual-face suppression quantified.",
   "auditOnly": true,
   "tier": "infrastructure-validation (no c_k, no wiring, no fits)",
-  "computedAt": "2026-12-23T00:07:43.930536+00:00",
-  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
+  "computedAt": "2026-12-23T07:34:29.950135+00:00",
+  "commitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
   "scriptFile": "phi_b_substrate_regime.py",
-  "scriptHash": "a8e0e564933a",
+  "scriptHash": "acfbb85146d3",
   "precision_dps": 40,
   "assertions": [
     {
@@ -62,7 +62,7 @@
     "b_map": "b = sqrt(ln q0 / (2*pi)) * exp(+i*pi/4); q = exp(2*pi*i*b^2) = 1/q0",
     "b_plus_proton": "(0.0911217356195010568296142009698 + 0.0911217356195010568296142009698j)",
     "abs_q_proton": "0.900918283955741492160822882481",
-    "log10_abs_dual_qtilde": -164.3199209986399,
+    "log10_abs_dual_qtilde": "-164.319920998639909486872355201",
     "anchor_log_phi_at_u": {
       "proton": {
         "z_u": "0.00851723455015614218925557360331",
@@ -82,7 +82,7 @@
     "s_leak_target": "docs/audits/2026-07-11-qbeta-c3-barodd-sleak-phib-target.md",
     "dual_missing_probe": "computations/qbeta/qbeta_fmap_modular_dual_missing_probe.py"
   },
-  "scriptCommitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
+  "scriptCommitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -560,8 +560,8 @@ with the weakest typeclass that admits the construction:
 | Construction | Typeclass | Example |
 |--------------|-----------|---------|
 | Polynomial identity | `[CommRing R]` | `theorem foo (x : R) : (x + 1)^2 = ...` |
-| Inverse / `x⁻¹` | `[Field R]` or `[GroupWithZero R]` | `def bar (Q : R) := 1 / (1 - Q)` |
-| Negative-integer powers `x^(n : ℤ)` | `[GroupWithZero R]` | `Q ^ (contentSum λ)` |
+| Inverse / `x⁻¹` | `[CommRing R]` with a unit | `(q : Rˣ)`, `IsUnit q`, or `q qi` with `q * qi = 1` |
+| Negative-integer powers `x^(n : ℤ)` | `[CommRing R]` with a unit | `(q : Rˣ)`, `((q ^ contentSum λ : Rˣ) : R)` |
 | Square root / radical | `ℝ` | `noncomputable def hoefsmitB (q : ℝ) := …` |
 | Ordering `0 < q` | `ℝ` (or `[LinearOrderedField R]`) | `theorem bar_inv (q : ℝ) (hq : 0 < q) : …` |
 | `Real.cos`, `Real.exp`, … | `ℝ` | `noncomputable def alpha_N1 (q : ℝ) := Real.cos …` |
@@ -599,6 +599,15 @@ Why this rule exists: the 2026-12-07 double-centraliser work was first written o
 fields, following the field-based APIs it built on, and its base-ring crossings went into
 exceptions instead of being designed away. Field-first signatures spread downstream and
 cost the strangulation milestone a refactor later.
+
+**Proofs already over a field are reproved over a commutative ring (STRICT, owner 2026-12-23).**
+Owner: *"If a proof is over a field, reprove COMMRING r"*. The ring-first rule is not only
+for new files. When you touch a file with a `[Field K]` binder, restate it by steps 1 to 3
+above, and keep the old name when the new statement contains the old one. "It fails when
+`[Field K]` is replaced by `[CommRing K]`" describes the old proof, not the theorem, so it
+is not a reason for an exception. If the statement is false over a general ring, prove it
+under the weakest hypotheses that make it true, and give the counterexample in the exception
+entry.
 
 **No fractions in a ring statement; use divided powers (STRICT, owner 2026-12-07).**
 Owner, 02:09:57Z: *"Yes ... No fractions.  Lots doing divided powers.   Follow corpus"*.

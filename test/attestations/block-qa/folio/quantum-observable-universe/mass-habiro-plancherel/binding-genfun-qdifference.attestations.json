@@ -217,6 +217,22 @@
         "reviewed_sha": "b9b285292a19fec47df4b6549736359715f5ff14",
         "evidence": "QOU.Mass.BindingGenfun.qdifference_iff_recurrence (lean/QOU/MassTheory/BindingGenfunQDifference.lean): over any CommRing K, rescale q (mk B) = mk r * mk B iff ∀ n, (q^n - r 0) * B n = ∑ j ∈ range n, r (n - j) * B j, matching the narrowed polynomial depth-d statement (r_j = 0 for j > d) in both directions and qualifying 'every term B_n with q^n != r_0 is fixed by R and earlier terms'.",
         "notes": "Independent takeover review after q^n != r_0 prose qualification in #13246; narrative statement, proof, and sorry-free Lean agree."
+      },
+      {
+        "field_hash": {
+          "md": "e707580d6e30",
+          "ts": "863627bc4521",
+          "lean": "3270bb60c50f",
+          "lean_statement": "e2da6098620f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23): narrative or remark text corrected; the formal statement and its Lean are unchanged and still match."
       }
     ],
     "proof-rater-strategy-clarity": [
