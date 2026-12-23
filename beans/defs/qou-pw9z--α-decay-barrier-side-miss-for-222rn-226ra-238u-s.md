@@ -26,3 +26,11 @@ _2026-12-22T11:54:28Z_ — Claimed by claude/project-thread-y44opg (drain round 
 * Part of the miss was bookkeeping: atomic Q values were used with a bare-nucleus barrier. With electron binding restored, 222Rn is at -0.027 and 226Ra at -0.035 dex at S = 1, so they no longer miss.
 * STILL OPEN: 238U, +0.099 dex.
 Branch claude/project-thread-geojmh, note docs/audits/2026-12-23-alpha-barrier-radius.md there. Not on main; the PR waits for the owner's card.
+
+
+## 2026-12-23 — 238U follow-up of the thread "Derive the alpha decay barrier radius" (recorded by "Close mass, binding and spectra gaps")
+Reported by that thread at a9c6aeb7a1 on claude/project-thread-geojmh:
+* Deformation: conj:prolate-fcc-quadrupole-wkb gives a 234Th shape without half-lives or quadrupole moments, assuming the 26 nucleons outside 208Pb sit at the poles. Its published factor 5.83 takes 238U from +0.099 to -0.67 dex.
+* Assault time (preregistered): with the Pauli minimum of 22 oscillator quanta, 238U goes to -0.552 dex, and none of the six emitters needs S > 1.
+* Cost: the 1/20 preformation rule for 210Po, which agreed to 0.044 dex, is then 0.74 dex too short. S is still not derived (bean qou-o6v0).
+The barrier-side miss is explained under these assumptions. Left open; close or keep when that thread's PR lands.
