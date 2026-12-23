@@ -16,10 +16,9 @@ for `σ_i^{±1}`. For the geometric closure `closureLink w ⊂ ℝ³` of
 2. every component that is not the one through the crossing's lower strand is PL
    (Δ-)equivalent to the unknot — so for the empty word every component is an unknot.
 
-Not proved here: that the component through the crossing of `σ_i^{±1}` is an unknot (the
-Reidemeister I move), and that the components are split (lie in disjoint balls), which together
-would make the closure an unlink; nor that an unlink is not hyperbolic (no hyperbolic
-3-manifold theory in Mathlib). Those stay cited to [martelli2016].
+The component through the crossing, the splitness of the closure, and the fact that these closures are not hyperbolic are
+proved in `QOU/BraidsAndKnots/ConnectedSum/OneCrossingUnlink.lean` and
+`QOU/Transcendental/HyperbolicVolume/BraidClosure.lean`.
 
 **Ground ring**: `ℝ` (the closure lives in `ℝ³`; the combinatorial part is the cycle count
 of a transposition).
@@ -27,8 +26,6 @@ of a transposition).
 Archimedean step: T3 `closureLink_of_length_le_one` (the polygonal closure in `ℝ³`).
 
 LaTeX label: `lem:degree-one-braid-trivial-volume`
-
--- Ref: [martelli2016] https://arxiv.org/abs/1610.02592 (Cor. 9.2.17, §11.2, Thm. 14.1.10)
 -/
 
 namespace QOU.MathlibExt.PL.GeomBraid

@@ -17,9 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
   "cites": [
-    "references/kashaev1997",
-    "references/martelli2016",
-    "references/thurston1978"
+    "references/kashaev1997"
   ],
   "tags": [
     "photon",
@@ -28,7 +26,7 @@
     "archimedean",
     "unknot"
   ],
-  "leanRef": "qou:QOU.Photon.linearVol_eq_zero_of_mem_span",
+  "leanRef": "qou:QOU.Photon.support_words_not_hyperbolic",
   "text": "degree-one-braid-trivial-volume.md",
   "leanSource": "degree-one-braid-trivial-volume.lean",
   "provenance": "authored"
