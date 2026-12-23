@@ -57,3 +57,5 @@ Plan (no virtual codes, no Seifert surfaces, no Whitney index):
 ### 2026-12-23 slice 2 proved (issue #18331, branch claude/link-diagram-crossing-bound-2026-12-23, 53ff78a3c8)
 `QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal`: for a positive braid with a full twist, every regular projection of every link of the type of its closure has at least as many double points as the braid has letters, and some projection has exactly this number (`crossingNumber_eq`). T(n+1,k), k >= n+1: k n; T(3,5): 10. No cited step, axioms propext, Classical.choice, Quot.sound. The block prop:box-braid-irreducibility states and explains it. Stacks on PR #18084. Next: merge checks, then the owner's card.
 Follow-up, not part of this bean: prf:em-coupling-projection (mass-theory, an earlier chapter) still cites murasugi1996 for the crossing number p(m-1) of T_{m,p}; `crossingNumber_torus` proves it for every p >= m.
+
+2026-12-23: slice 1 merged, PR #18084 (16:27Z, DR-2094): the bound for closed braids. Slice 2 (every link diagram) stays open here.
