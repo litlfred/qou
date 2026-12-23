@@ -95,13 +95,13 @@ theorem rho_surjective (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1))
   have r1 : rho q qi hq h2 t₁ = (q, -qi, S1 q qi) := by
     simp [T1, LinearMap.toMatrixAlgEquiv'_toLinAlgEquiv']
   obtain ⟨P, hP⟩ : ∃ P : Hecke R q qi 2, P = (q * v) • (t₀ + qi • 1) := ⟨_, rfl⟩
-  have rP : rho q qi hq h2 P = (1, 0, !![1, 0; 0, 0]) := by
+  have rP : rho q qi hq h2 P = (1, 0, single 0 0 1) := by
     rw [hP, map_smul, map_add, map_smul, map_one, r0]
     refine Prod.ext ?_ (Prod.ext ?_ ?_)
     · simp; grind
     · simp
     · ext i j; fin_cases i <;> fin_cases j <;> simp [S0]; grind
-  have rQ : rho q qi hq h2 (1 - P) = (0, 1, !![0, 0; 0, 1]) := by
+  have rQ : rho q qi hq h2 (1 - P) = (0, 1, single 1 1 1) := by
     rw [map_sub, map_one, rP]
     refine Prod.ext (by simp) (Prod.ext (by simp) ?_)
     ext i j; fin_cases i <;> fin_cases j <;> simp
