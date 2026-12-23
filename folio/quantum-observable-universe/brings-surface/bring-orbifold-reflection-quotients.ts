@@ -1,26 +1,21 @@
-import { remark } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
 /**
- * The non-orientable quotients B/(H x <c>) of Bring's surface: a computed table,
- * consistency-checked in Lean, not derived.
+ * The quotients B/(H x <c>) of Bring's surface by the subgroups that contain the
+ * central reflection.
  */
-export default remark({
-  label: "rem:bring-orbifold-reflection-quotients",
+export default proposition({
+  label: "prop:bring-orbifold-reflection-quotients",
   title: "The reflecting quotients of Bring's surface",
-  interprets: "prop:bring-orbifold-signatures",
-  lean: {
-    ref: "qou:QOU.Brings.OrbifoldSignatures.orbifold_rh_refl",
-    sorryFree: true,
-    validation: "not_checked",
-  },
+  lean: { ref: "qou:QOU.Brings.ReflectingQuotients.reflecting_quotient_signature" },
   uses: ["prop:bring-orbifold-signatures", "prop:bring-reflection-parity"],
-  cites: ["thurston1978"],
+  proofs: ["prf:bring-orbifold-reflection-quotients"],
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-11",
-      body: "Moved out of `prop:bring-orbifold-signatures` (items (ii) and half of (iii)) by the result-completeness drain (owner standing rule 2026-12-11, rule 3). The table `sigRefl` comes from `computations/probes/bring_orbifold_signatures_probe.py`; `BringOrbifoldSignatures.lean` checks it for consistency (`orbifold_rh_refl`, `boundary_iff_reflection`, `underlying_surfaces`, `full_quotient_is_triangle`) but does not derive it.",
+      date: "2026-12-22",
+      body: "Bean `qou-a56g`. `QOU/BringsSurface/BringReflectingQuotients.lean` proves the signature for every subgroup $H$ of $S_5$, from the 240 triangles of the $(2,4,5)$ triangulation; the probe `computations/probes/bring_orbifold_signatures_probe.py` is no longer an input. The block was a remark until then.",
     },
   ],
-  tags: ["brings-surface", "orbifold", "reflection", "computed"],
+  tags: ["brings-surface", "orbifold", "reflection", "quotients"],
 });

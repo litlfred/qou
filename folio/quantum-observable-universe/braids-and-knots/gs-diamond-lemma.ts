@@ -4,14 +4,14 @@ export default proposition({
   label: "prop:gs-diamond-lemma",
   title: "Diamond lemma for Gröbner--Shirshov bases over a commutative ring",
   lean: {
-    ref: "ugb:UGB.GrobnerShirshov.Diamond.reductionUnique",
+    ref: "ugb:UGB.GrobnerShirshov.Diamond.diamond_lemma",
     validation: "leanok",
   },
   uses: ["def:hecke-normal-form"],
-  provedIn: { cite: "bergman1978", locator: "Thm. 1.2" },
   cites: ["bergman1978", "bokutchenli2011"],
   tags: ["groebner-shirshov", "diamond-lemma", "normal-form", "rewriting"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "`provedIn` removed: the proof of Bergman's lemma is written out in full, along the same steps as the Lean. `lean.ref` is `diamond_lemma`, which states both claims together." },
     {
       kind: "status",
       date: "2026-12-19",

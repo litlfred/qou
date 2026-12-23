@@ -244,4 +244,21 @@ theorem exists_markovTraceFamily (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUni
   rw [← wenzlZR_two q (isUnit_of_mul_eq_one q qi hqi)]
   exact ⟨SeminormalRep.wenzlMarkovTraceOf q qi hqi hq2 two_ne_zero⟩
 
+/-- **The whole statement of `prop:schur-weyl-mass-decomposition`**: a Markov trace with parameter
+`q³/(q² + 1)` exists; every such trace is the sum of the irreducible characters with weights
+`s_λ(q, q⁻¹)/[2]^{n+1}`; the weights have the hook-content form; and they vanish as soon as `λ`
+has a third row. The block takes `n + 1 = 3A` and `x` the atomic braid. -/
+theorem schur_weyl_mass_decomposition (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUnits q) :
+    Nonempty (HeckeCoset.MarkovTraceFamily R q qi (q ^ 3 * Ring.inverse (q ^ 2 + 1))) ∧
+    (∀ (T : HeckeCoset.MarkovTraceFamily R q qi (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+      (n : ℕ) (x : Hecke R q qi n),
+      T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
+        schurTwo q qi ν.1 * Ring.inverse ((q + qi) ^ (n + 1))
+          * (SeminormalRep.seminormalRepOf q qi hqi hq2 n ν.2 x).trace) ∧
+    (∀ μ : YoungDiagram, schurTwo q qi μ = (∏ c ∈ μ.cells, qIntBalZ q (2 + content c))
+      * Ring.inverse (∏ c ∈ μ.cells, qIntBalZ q (hook μ c))) ∧
+    ∀ μ : YoungDiagram, 0 < μ.rowLen 2 → schurTwo q qi μ = 0 :=
+  ⟨exists_markovTraceFamily q qi hqi hq2, markov_trace_eq_sum_schur q qi hqi hq2,
+    schurTwo_eq_hook_content q qi hqi hq2, schurTwo_eq_zero_of_three_rows q qi⟩
+
 end QOU.SchurWeyl.MarkovWeights

@@ -231,13 +231,13 @@ theorem hexagon_centralN (A B C' : 𝒞.carrier X) (hA : NonResonant A) (hB : No
 
 /-- The hexagon rearranged, for any associator (for `Φ_KZ`,
 `KZHexagonCentral.hexagon_rearranged`). -/
-theorem hexagon_rearrangedN (A B C : 𝒞.carrier X) (hA : NonResonant A) (hB : NonResonant B)
-    (hC : NonResonant C) (hTA : Commute (A + B + C) A) (hTB : Commute (A + B + C) B)
+theorem hexagon_rearranged (A B C : 𝒞.carrier X) (hA : Ψ.Adm A) (hB : Ψ.Adm B)
+    (hC : Ψ.Adm C) (hTA : Commute (A + B + C) A) (hTB : Commute (A + B + C) B)
     (hTC : Commute (A + B + C) C)
-    (H : Ψ.e A * Ψ.ΦN C A hC hA * Ψ.e C * Ψ.ΦN B C hB hC * Ψ.e B * Ψ.ΦN A B hA hB =
+    (H : Ψ.e A * Ψ.Φ C A hC hA * Ψ.e C * Ψ.Φ B C hB hC * Ψ.e B * Ψ.Φ A B hA hB =
       Ψ.e (A + B + C)) :
-    Ψ.ΦN B C hB hC * Ψ.e (-(A + C)) * Ψ.ΦN A B hA hB =
-      Ψ.e (-C) * Ψ.ΦN A C hA hC * Ψ.e (-A) := by
+    Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB =
+      Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A) := by
   set T := A + B + C with hT
   have hBAC : Commute B (A + C) := by
     have : A + C = T - B := by rw [hT]; abel
@@ -245,32 +245,42 @@ theorem hexagon_rearrangedN (A B C : 𝒞.carrier X) (hA : NonResonant A) (hB : 
   have heB : Ψ.e B = Ψ.e T * Ψ.e (-(A + C)) := by
     have : T = B + (A + C) := by rw [hT]; abel
     rw [this, Ψ.add hBAC, mul_assoc, Ψ.mul_neg, mul_one]
-  have hinv := (Ψ.ΦN_swap_mul A C hA hC).2
-  have H2 : Ψ.ΦN B C hB hC * Ψ.e B * Ψ.ΦN A B hA hB =
-      Ψ.e (-C) * Ψ.ΦN A C hA hC * Ψ.e (-A) * Ψ.e T := by
+  have hinv := (Ψ.swap_mul A C hA hC).2
+  have H2 : Ψ.Φ B C hB hC * Ψ.e B * Ψ.Φ A B hA hB =
+      Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A) * Ψ.e T := by
     rw [← H]
     simp only [mul_assoc]
-    rw [← mul_assoc (Ψ.e (-A)) (Ψ.e A), Ψ.neg_mul, one_mul, ← mul_assoc (Ψ.ΦN A C hA hC),
+    rw [← mul_assoc (Ψ.e (-A)) (Ψ.e A), Ψ.neg_mul, one_mul, ← mul_assoc (Ψ.Φ A C hA hC),
       hinv, one_mul, ← mul_assoc (Ψ.e (-C)) (Ψ.e C), Ψ.neg_mul, one_mul]
   have cT : ∀ {Z : 𝒞.carrier X}, Commute T Z → Commute (Ψ.e T) Z := fun h => (Ψ.commute h.symm).symm
-  have c1 : Commute (Ψ.e T) (Ψ.ΦN B C hB hC) := cT (Ψ.commute_ΦN hB hC hTB hTC)
+  have c1 : Commute (Ψ.e T) (Ψ.Φ B C hB hC) := cT (Ψ.commute_Φ hB hC hTB hTC)
   have c2 : Commute (Ψ.e T) (Ψ.e (-C)) := cT (Ψ.commute hTC.neg_right)
-  have c3 : Commute (Ψ.e T) (Ψ.ΦN A C hA hC) := cT (Ψ.commute_ΦN hA hC hTA hTC)
+  have c3 : Commute (Ψ.e T) (Ψ.Φ A C hA hC) := cT (Ψ.commute_Φ hA hC hTA hTC)
   have c4 : Commute (Ψ.e T) (Ψ.e (-A)) := cT (Ψ.commute hTA.neg_right)
   rw [heB] at H2
-  have H3 : Ψ.e T * (Ψ.ΦN B C hB hC * Ψ.e (-(A + C)) * Ψ.ΦN A B hA hB) =
-      Ψ.e T * (Ψ.e (-C) * Ψ.ΦN A C hA hC * Ψ.e (-A)) := by
-    calc Ψ.e T * (Ψ.ΦN B C hB hC * Ψ.e (-(A + C)) * Ψ.ΦN A B hA hB)
-        = Ψ.ΦN B C hB hC * (Ψ.e T * Ψ.e (-(A + C))) * Ψ.ΦN A B hA hB := by
-          rw [← mul_assoc, ← mul_assoc, c1.eq, mul_assoc (Ψ.ΦN B C hB hC)]
-      _ = Ψ.e (-C) * Ψ.ΦN A C hA hC * Ψ.e (-A) * Ψ.e T := by rw [← H2]
+  have H3 : Ψ.e T * (Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB) =
+      Ψ.e T * (Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A)) := by
+    calc Ψ.e T * (Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB)
+        = Ψ.Φ B C hB hC * (Ψ.e T * Ψ.e (-(A + C))) * Ψ.Φ A B hA hB := by
+          rw [← mul_assoc, ← mul_assoc, c1.eq, mul_assoc (Ψ.Φ B C hB hC)]
+      _ = Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A) * Ψ.e T := by rw [← H2]
       _ = _ := by
-          rw [mul_assoc (Ψ.e (-C) * Ψ.ΦN A C hA hC), ← c4.eq, ← mul_assoc,
+          rw [mul_assoc (Ψ.e (-C) * Ψ.Φ A C hA hC), ← c4.eq, ← mul_assoc,
             mul_assoc (Ψ.e (-C)), ← c3.eq, ← mul_assoc, ← c2.eq]; simp only [mul_assoc]
   have hu : Ψ.e (-T) * Ψ.e T = 1 := Ψ.neg_mul T
-  calc _ = Ψ.e (-T) * (Ψ.e T * (Ψ.ΦN B C hB hC * Ψ.e (-(A + C)) * Ψ.ΦN A B hA hB)) := by
+  calc _ = Ψ.e (-T) * (Ψ.e T * (Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB)) := by
         rw [← mul_assoc, hu, one_mul]
     _ = _ := by rw [H3, ← mul_assoc, hu, one_mul]
+
+/-- `hexagon_rearranged` on non-resonant arguments. -/
+theorem hexagon_rearrangedN (A B C : 𝒞.carrier X) (hA : NonResonant A) (hB : NonResonant B)
+    (hC : NonResonant C) (hTA : Commute (A + B + C) A) (hTB : Commute (A + B + C) B)
+    (hTC : Commute (A + B + C) C)
+    (H : Ψ.e A * Ψ.ΦN C A hC hA * Ψ.e C * Ψ.ΦN B C hB hC * Ψ.e B * Ψ.ΦN A B hA hB =
+      Ψ.e (A + B + C)) :
+    Ψ.ΦN B C hB hC * Ψ.e (-(A + C)) * Ψ.ΦN A B hA hB =
+      Ψ.e (-C) * Ψ.ΦN A C hA hC * Ψ.e (-A) :=
+  Ψ.hexagon_rearranged A B C _ _ _ hTA hTB hTC H
 
 /-- On a ring `P` with two distinguished maps that together separate points (a product, or a
 subring of one), `Φ` is determined by its two images. -/

@@ -1,4 +1,4 @@
-**$\mathfrak{Q}_\beta$ cos-resummation (conditional on the $\beta$-decay :refterm[transfer matrix]{#transfer-matrix-operator}).**
+**$\mathfrak{Q}_\beta$ cos-resummation (the trace identity is conditional on the spectrum of the $\beta$-decay :refterm[transfer matrix]{#transfer-matrix-operator}).**
 *Let $z = q^3/(q^2+1)$ be the Markov parameter and $h = q - q^{-1}$. The cos-resummation dresses a $\mathfrak{Q}_\beta$ base by the classical cosine of the half eigenphase:*
 $$
   \mathfrak{Q}_\beta^{\mathrm{cos}}
