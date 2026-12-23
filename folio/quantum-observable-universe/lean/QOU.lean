@@ -74,7 +74,6 @@ import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeSemisimpleCriterion
 import BraidKnotOctonion.HeckeSplittingUniform
 import BraidKnotOctonion.MarkovRadicalTL
-import BraidKnotOctonion.SeminormalProjectors
 import BraidKnotOctonion.MarkovBlockWeights
 import BraidKnotOctonion.JonesMarkovCommRing
 import BraidKnotOctonion.WedderburnTraceIdentityRing
@@ -632,6 +631,8 @@ import MathlibExt.BarParityCoupling
 import MathlibExt.Cluster.QuantumClusterFunctor
 import MathlibExt.HiggsZOrdering
 import MathlibExt.QuantumStrings
+import MathlibExt.QuantumVectorModule
+import MathlibExt.QuantumAdjointModule
 import MathlibExt.QuantumTorus
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances

@@ -1,7 +1,6 @@
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import BraidKnotOctonion.ExplicitCentralIdempotentCentreBasis
 import BraidKnotOctonion.HashBlockIdempotent
-import BraidKnotOctonion.SeminormalProjectors
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.Algebra.Hom
@@ -207,7 +206,7 @@ theorem linearIndependent_blockIdem (h : QIntUnits q (m + 1)) :
 
 section Explicit
 open QOU.SchurWeyl.JMProjector QOU.SchurWeyl.SeminormalRep QOU.SchurWeyl.HeckeSeparable
-  QOU.BraidKnot.SeminormalGeneral QOU.SchurWeyl.SeminormalProjectors
+  QOU.BraidKnot.SeminormalGeneral QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis
 
 variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
   (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
@@ -259,7 +258,7 @@ theorem shell_schur_weyl_self_duality :
         ⟨conjPart m, conjPart m, conjPart_conjPart m, conjPart_conjPart m⟩
         (conjPart_conjPart m) (hash_blockIdem h) x⟩,
     fun _ _ q hq0 hq2 n =>
-      ⟨QOU.SchurWeyl.SeminormalProjectors.qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1), blockIdem_eq_centralIdem q hq0 hq2 n⟩⟩
+      ⟨QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1), blockIdem_eq_centralIdem q hq0 hq2 n⟩⟩
 
 end Ring
 end QOU.BraidKnot.ShellSchurWeylSelfDuality

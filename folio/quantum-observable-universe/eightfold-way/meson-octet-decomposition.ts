@@ -20,13 +20,12 @@ export default proposition({
   // downstream of a conjecture.
   uses: ["prop:a2-from-three-strands"],
   cites: ["fulton-harris1991"],
-  // Lean backs the canonical splitting (complementary idempotents through
-  // coevaluation, killed by evaluation, in any k-linear category), [3]_q ≠ 0
-  // for real q ≠ 0, and the numeral 9 = 8 + 1 (adjointDim is defined as
-  // N² − 1). It does NOT formalise dim ker e = 8, the irreducibility of the
-  // octet (cited, fulton-harris1991), nor the weight table.
-  lean: { ref: "qou:QOU.Eightfold.MesonOctet.meson_octet_splitting" },
+  // Lean: items 1 to 3 over any commutative ring in which q and [N]_q are units, item 4 and the
+  // weights at N = 3 (`meson_octet_three`), and the idempotent algebra in any linear category
+  // (`meson_octet_splitting`). The particle names are a dictionary.
+  lean: { ref: "qou:QOU.Eightfold.MesonOctet.meson_octet" },
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Irreducibility of the octet is proved, no longer cited: `meson_octet` classifies the submodules of $V \\otimes V^*$ stable under $U_q(\\mathfrak{sl}_N)$ over any commutative ring in which $q$ and $[N]_q$ are units, for every $N$ (`MathlibExt/QuantumVectorModule.lean`, `MathlibExt/QuantumAdjointModule.lean`); `meson_octet_three` is $N = 3$ over an ordered field, with the ranks $8$ and $1$ and the weight table. This replaces the 2026-12-07 and 2026-12-14 notes on what is not formalised." },
     { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): cited; its Lean statement is pending. | The machine-checked part is the idempotent algebra of the | table below are the narrative argument of the proof, not formalised." },
     { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the italic headline asserted $\\mathbf{3} \\otimes \\bar{\\mathbf{3}} = \\mathbf{8} \\oplus \\mathbf{1}$ unscoped, while `meson_octet_splitting` proves the idempotent algebra and the numeral $9 = 8 + 1$ with `adjointDim` defined as $N^2 - 1$. The headline now states the canonical splitting $\\operatorname{im} c \\oplus \\ker e$ of dimensions $1$ and $8$ and marks irreducibility as the cited classical decomposition (fulton-harris1991); a Scope note says $\\dim \\ker e = 8$ and the weight table are narrative, not Lean. Proof now says the rank--nullity step is not formalised. Lean that would close the gap: finrank of the kernel of the trace on $3 \\times 3$ matrices equals $8$." },
     { kind: "note", date: "2026-12-07", body: "The Lean ref now points to `QOU.Eightfold.MesonOctet.meson_octet_splitting`, which bundles the canonical trace splitting (complementary idempotents through coevaluation and killed by evaluation, from `QOU.Eightfold.TraceSplitting`), $[3]_q \\neq 0$ for real $q \\neq 0$, and $9 = 8 + 1$. The previous ref `meson_octet_at_three` checked only the dimension count. Irreducibility of the octet is not formalised." },

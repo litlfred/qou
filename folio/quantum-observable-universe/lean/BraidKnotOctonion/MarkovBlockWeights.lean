@@ -1,4 +1,4 @@
-import BraidKnotOctonion.SeminormalProjectors
+import BraidKnotOctonion.ExplicitCentralIdempotentCentreBasis
 import BraidKnotOctonion.MarkovRadicalTL
 import BraidKnotOctonion.SchurWeylMarkovWeights
 import BraidKnotOctonion.SplitTraceWeights
@@ -30,7 +30,7 @@ namespace QOU.SchurWeyl.MarkovBlockWeights
 open QOU.SchurWeyl QOU.SchurWeyl.HeckeSeparable QOU.SchurWeyl.HeckeSpecialization
 open QOU.SchurWeyl.HeckeCoset QOU.SchurWeyl.UniformSplitting QOU.SchurWeyl.MarkovRadical
 open QOU.SchurWeyl.MarkovTraceJucysMurphy QOU.SchurWeyl.MarkovWeights
-open QOU.SchurWeyl.SeminormalProjectors QOU.SchurWeyl.GenericParameter
+open QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis QOU.SchurWeyl.GenericParameter
 open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib
 open QOU.BraidKnot.ExplicitCentralIdempotentGeneral
 open scoped nonZeroDivisors
@@ -160,11 +160,11 @@ theorem trace_rep_map (h : QIntUnits q (m + 1)) (h' : QIntUnits (mapU φ q) (m +
 
 end BaseChange
 
-/-! ## The weights over a field, for `q` not a root of unity -/
+/-! ## The weights over the field of fractions of a domain, for `q` not a root of unity -/
 
 section FieldCase
 
-variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : NotRootOfUnity q) (n : ℕ)
+variable {U : Type*} [CommRing U] [IsDomain U] (q : FractionRing U) (hq0 : q ≠ 0) (hq2 : NotRootOfUnity q) (n : ℕ)
 
 /-- Every trace function on `H` is a combination of the characters of the blocks. -/
 theorem exists_weights {R : Type*} [CommRing R] {q : Rˣ} {m : ℕ} (h : QIntUnits q (m + 1))
@@ -180,11 +180,11 @@ theorem exists_weights {R : Type*} [CommRing R] {q : Rˣ} {m : ℕ} (h : QIntUni
   exact LinearMap.trace_conj' _ (e lam)
 
 theorem weights_field
-    (T : MarkovTraceFamily K q q⁻¹ (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
-    (x : Hecke K q q⁻¹ n) :
+    (T : MarkovTraceFamily (FractionRing U) q q⁻¹ (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+    (x : Hecke (FractionRing U) q q⁻¹ n) :
     T.tr n x = ∑ lam : Nat.Partition (n + 1),
       schurTwo q q⁻¹ (partitionShape lam) * Ring.inverse ((q + q⁻¹) ^ (n + 1))
-        * LinearMap.trace K _ (rep (qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1))
+        * LinearMap.trace (FractionRing U) _ (rep (qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1))
             (partitionShape lam) x) := by
   set h := qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1) with hh
   obtain ⟨y, hy⟩ := exists_weights h (T.tr n) (T.tr_cyclic n)
@@ -306,14 +306,15 @@ theorem WeightFormula.map {h : QIntUnits q (n + 1)} (h' : QIntUnits (mapU φ q) 
 noncomputable def unitT : (LaurentPolynomial ℤ)ˣ :=
   ⟨LaurentPolynomial.T 1, LaurentPolynomial.T (-1), T_mul_T_neg, by rw [mul_comm]; exact T_mul_T_neg⟩
 
-/-- Over a field and for `q` not a root of unity the formula holds. -/
-theorem weightFormula_field {K : Type*} [Field K] (v : Kˣ) (hv : NotRootOfUnity (v : K)) {n : ℕ}
-    (h : QIntUnits v (n + 1)) {z : K}
-    (hz : z * ((v : K) + ((v⁻¹ : Kˣ) : K)) = (v : K) ^ 2) : WeightFormula h z := by
+/-- Over the field of fractions of a domain, for `q` not a root of unity, the formula holds. -/
+theorem weightFormula_field {U : Type*} [CommRing U] [IsDomain U] (v : (FractionRing U)ˣ)
+    (hv : NotRootOfUnity (v : FractionRing U)) {n : ℕ}
+    (h : QIntUnits v (n + 1)) {z : FractionRing U}
+    (hz : z * ((v : FractionRing U) + ((v⁻¹ : (FractionRing U)ˣ) : FractionRing U)) = (v : FractionRing U) ^ 2) : WeightFormula h z := by
   intro x
   obtain ⟨_, rfl⟩ := param_eq v.mul_inv hz
   have h2 := isUnit_two v.mul_inv hz
-  obtain ⟨q, hq0, rfl⟩ : ∃ (q : K) (hq0 : q ≠ 0), v = Units.mk0 q hq0 :=
+  obtain ⟨q, hq0, rfl⟩ : ∃ (q : FractionRing U) (hq0 : q ≠ 0), v = Units.mk0 q hq0 :=
     ⟨v, v.ne_zero, (Units.mk0_val v v.ne_zero).symm⟩
   have e := weights_field q hq0 hv n
     (OcneanuTraceAnyRing.ocneanuTraceFamily q q⁻¹ (q ^ 3 * Ring.inverse (q ^ 2 + 1))) x
@@ -322,7 +323,7 @@ theorem weightFormula_field {K : Type*} [Field K] (v : Kˣ) (hv : NotRootOfUnity
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun lam _ => ?_
   have h3 := Ring.mul_inverse_cancel _ (h2.pow (n + 1))
-  have h4 : ∀ a b : K, (q + q⁻¹) ^ (n + 1) * (a * Ring.inverse ((q + q⁻¹) ^ (n + 1)) * b) = a * b :=
+  have h4 : ∀ a b : FractionRing U, (q + q⁻¹) ^ (n + 1) * (a * Ring.inverse ((q + q⁻¹) ^ (n + 1)) * b) = a * b :=
     fun a b => by
       have h3 : (q + q⁻¹) ^ (n + 1) * Ring.inverse ((q + q⁻¹) ^ (n + 1)) = 1 :=
         Ring.mul_inverse_cancel _ (h2.pow (n + 1))
