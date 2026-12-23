@@ -511,6 +511,7 @@ import MathlibExt.TripleChains
 import MathlibExt.StereographicCaps
 import MathlibExt.SingularSphere
 import MathlibExt.LocalHomology
+import MathlibExt.ManifoldLocalHomology
 import MathlibExt.SingularSphereBase
 import MathlibExt.SingularPairs
 import MathlibExt.SingularNaturality
