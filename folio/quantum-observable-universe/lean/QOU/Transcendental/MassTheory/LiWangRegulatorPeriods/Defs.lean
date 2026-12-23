@@ -9,6 +9,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Analysis.Meromorphic.Basic
+import QOU.Core.MilnorK.FunctionRealisation
 
 /-!
 # `LiWangRegulatorPeriods`: the curve, the periods and the statement of Theorem 3.3
@@ -48,15 +50,30 @@ noncomputable def xiPeriod (L M : ℝ → ℂ) : ℝ :=
   ∫ t in (0 : ℝ)..1,
     (Real.log ‖M t‖ * (deriv L t / L t).re + argCont L t * (deriv M t / M t).im)
 
-/-- **Foundation: an irreducible component of the A-polynomial curve through the discrete
-faithful character, with its smooth projective model punctured at the zeros and poles of
-`l, m`.** Mathlib has no A-polynomial, character variety or smooth projective model; this
-structure carries those objects as data with the properties Mathlib can express, and the torsion of
-the symbol (Prop. 3.2) as the relation `symbol_torsion`. Theorem 3.3 is proved for every instance. -/
+/-- **Foundation: an irreducible component of the A-polynomial curve, with its smooth projective model
+punctured at the zeros and poles of `l, m`.** The knot is the closure of a braid, read through its
+Artin action (`QOU.Core.MilnorK.BraidClosure`); `λ, μ` are commuting elements of its group (the
+longitude and the meridian). The component is a minimal prime `P` over the kernel of the eigenvalue
+map `(l, m) ↦ (ρ(λ)₁₁, ρ(μ)₁₁)` on the representations with `ρ(λ), ρ(μ)` upper triangular, that is, an
+irreducible component of the closure of the set of eigenvalue pairs, whose one-dimensional part is
+the zero locus `D_K` of the A-polynomial. Mathlib has no smooth projective model of a plane curve;
+the structure carries a compact connected Riemann surface `Ỹ` with meromorphic `l, m` on which a
+polynomial vanishes exactly when it lies in `P`. Nothing about the symbol `{l, m}` is assumed: its
+torsion (Prop. 3.2) is proved in `symbol_torsion_surface`, and Theorem 3.3 in `liWangThm33`. -/
 structure APolynomialCurveComponent where
-  /-- The A-polynomial `A(l, m)` of the knot; variable `0` is `l`, variable `1` is `m`. -/
-  A : MvPolynomial (Fin 2) ℤ
-  A_ne_zero : A ≠ 0
+  /-- The number of strands of the braid. -/
+  n : ℕ
+  /-- The braid, through its Artin action on the free group; its closure is the knot. -/
+  braid : QOU.Core.MilnorK.BraidClosure n
+  /-- Words for the longitude `λ` and the meridian `μ`. -/
+  longitude : FreeGroup (Fin n)
+  meridian : FreeGroup (Fin n)
+  /-- The longitude and the meridian commute in the knot group. -/
+  peripheral_comm : PresentedGroup.mk braid.rels longitude * PresentedGroup.mk braid.rels meridian =
+    PresentedGroup.mk braid.rels meridian * PresentedGroup.mk braid.rels longitude
+  /-- The component, as a prime of `ℂ[l, m]`; variable `0` is `l`, variable `1` is `m`. -/
+  P : Ideal (MvPolynomial (Fin 2) ℂ)
+  P_mem : P ∈ (RingHom.ker (QOU.Core.MilnorK.eig ℂ braid longitude meridian)).minimalPrimes
   /-- The smooth projective model `Ỹ` of the component `Y`, a compact connected Riemann surface. -/
   Ytilde : Type
   [top : TopologicalSpace Ytilde]
@@ -76,23 +93,20 @@ structure APolynomialCurveComponent where
   m_holo : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) m
   l_ne_zero : ∀ y, l y ≠ 0
   m_ne_zero : ∀ y, m y ≠ 0
-  /-- The curve lies on the zero locus `D_K` of the A-polynomial. -/
-  on_zero_locus : ∀ y, MvPolynomial.eval ![l y, m y] (MvPolynomial.map (Int.castRingHom ℂ) A) = 0
-  /-- `m` is not constant on the component (rules out the degenerate constant curve). -/
-  m_nonconst : ∃ y y', m y ≠ m y'
+  /-- `l` and `m` as functions on all of `Ỹ`, meromorphic in every chart (their values on `S` do not matter). -/
+  lTot : Ytilde → ℂ
+  mTot : Ytilde → ℂ
+  lTot_eq : ∀ y : (⟨(↑S : Set Ytilde)ᶜ, S.finite_toSet.isClosed.isOpen_compl⟩ : TopologicalSpace.Opens Ytilde), lTot y = l y
+  mTot_eq : ∀ y : (⟨(↑S : Set Ytilde)ᶜ, S.finite_toSet.isClosed.isOpen_compl⟩ : TopologicalSpace.Opens Ytilde), mTot y = m y
+  l_mero : ∀ y, MeromorphicAt (inChart y lTot) (chartPoint y)
+  m_mero : ∀ y, MeromorphicAt (inChart y mTot) (chartPoint y)
+  /-- `Ỹ` is a model of the component: a polynomial vanishes on `(l, m)` exactly when it lies in `P`. -/
+  on_component : ∀ p ∈ P, ∀ y, MvPolynomial.eval ![l y, m y] p = 0
+  generic : ∀ p ∉ P, ∃ y, MvPolynomial.eval ![l y, m y] p ≠ 0
   /-- The base point `t₀` (the discrete faithful character, or a fixed preimage of it). -/
   t0 : (⟨(↑S : Set Ytilde)ᶜ, S.finite_toSet.isClosed.isOpen_compl⟩ :
         TopologicalSpace.Opens Ytilde)
   m_t0 : m t0 = 1
-  /-- A positive integer `N` that kills the symbol `{l, m} ∈ K₂(ℂ(Y))`; the source takes its order (Prop. 3.2). -/
-  symbolOrder : ℕ
-  symbolOrder_pos : 0 < symbolOrder
-  /-- The relation `N·{l, m} = 0` in `K₂(ℂ(Y)) = ℂ(Y)ˣ ⊗ ℂ(Y)ˣ / ⟨f ⊗ (1 - f)⟩`. It involves finitely many
-  functions, so it holds over the units of `Ỹ ∖ T`, for a finite set `T ⊇ S` that contains their zeros and poles. -/
-  symbol_torsion : ∃ (T : Finset Ytilde) (hT : S ⊆ T)
-    (f g : HoloUnits (⟨(↑T : Set Ytilde)ᶜ, T.finite_toSet.isClosed.isOpen_compl⟩ : TopologicalSpace.Opens Ytilde)),
-    (∀ y, (f.1 y : ℂ) = l ⟨y.1, fun h => y.2 (hT h)⟩) ∧ (∀ y, (g.1 y : ℂ) = m ⟨y.1, fun h => y.2 (hT h)⟩) ∧
-      symbolOrder • (Additive.ofMul f ⊗ₜ[ℤ] Additive.ofMul g) ∈ steinberg _
 
 attribute [instance] APolynomialCurveComponent.top APolynomialCurveComponent.t2
   APolynomialCurveComponent.compact APolynomialCurveComponent.connected
@@ -114,6 +128,23 @@ def IsAdmissibleLoop (γ : ℝ → Y.Yh) : Prop :=
     ContDiffOn ℝ 1 (fun t => Y.l (γ t)) (Set.Icc 0 1) ∧
     ContDiffOn ℝ 1 (fun t => Y.m (γ t)) (Set.Icc 0 1)
 
+/-- `l` and `m` as units of the function field `ℂ(Y)` of the component. -/
+noncomputable def lK : (FractionRing (MvPolynomial (Fin 2) ℂ ⧸ Y.P))ˣ :=
+  letI : Y.P.IsPrime := Y.P_mem.1.1
+  Units.mk0 (algebraMap _ _ (Ideal.Quotient.mk Y.P (MvPolynomial.X 0)))
+    (QOU.Core.MilnorK.mkK_ne_zero fun h => Y.l_ne_zero Y.t0 (by simpa using Y.on_component _ h Y.t0))
+
+noncomputable def mK : (FractionRing (MvPolynomial (Fin 2) ℂ ⧸ Y.P))ˣ :=
+  letI : Y.P.IsPrime := Y.P_mem.1.1
+  Units.mk0 (algebraMap _ _ (Ideal.Quotient.mk Y.P (MvPolynomial.X 1)))
+    (QOU.Core.MilnorK.mkK_ne_zero fun h => Y.m_ne_zero Y.t0 (by simpa using Y.on_component _ h Y.t0))
+
+/-- `N`: the order of the symbol `{l, m}` in Milnor's `K₂(ℂ(Y))` (`0` if it had infinite order;
+it is finite by Prop. 3.2, proved in `symbol_torsion_surface`). -/
+noncomputable def symbolOrder : ℕ :=
+  letI : Y.P.IsPrime := Y.P_mem.1.1
+  addOrderOf (QOU.Core.MilnorK.sym2 Y.lK Y.mK)
+
 end APolynomialCurveComponent
 
 open APolynomialCurveComponent
@@ -131,10 +162,11 @@ def LiWangXiRational (Y : APolynomialCurveComponent) : Prop :=
     ∃ k : ℤ, xiPeriod (fun t => Y.l (γ t)) (fun t => Y.m (γ t)) / (4 * π ^ 2) =
       (k : ℝ) / Y.symbolOrder
 
-/-- **Li–Wang, Theorem 3.3**: clauses (i) and (ii) together. Proved for every instance in `liWangThm33`.
+/-- **Li–Wang, Theorem 3.3**: the symbol `{l, m}` has finite order `N > 0` (Prop. 3.2), and clauses
+(i) and (ii) hold. Proved for every instance in `liWangThm33`.
 
 Cited result: arxiv-math-0604057v2#theorem:3.3 -/
 def LiWangThm33 (Y : APolynomialCurveComponent) : Prop :=
-  LiWangEtaExact Y ∧ LiWangXiRational Y
+  0 < Y.symbolOrder ∧ LiWangEtaExact Y ∧ LiWangXiRational Y
 
 end QOU.MassTheory.LiWangRegulatorPeriods

@@ -22,8 +22,8 @@ theorem xi_holonomy_pow_trivial (Y : APolynomialCurveComponent)
     Complex.exp (2 * π * Complex.I *
       ((Y.symbolOrder : ℂ) *
         ((xiPeriod (fun t => Y.l (γ t)) (fun t => Y.m (γ t)) / (4 * π ^ 2) : ℝ) : ℂ))) = 1 := by
-  obtain ⟨k, hk⟩ := (liWangThm33 Y).2 γ hγ
-  have hN : (Y.symbolOrder : ℝ) ≠ 0 := by exact_mod_cast Y.symbolOrder_pos.ne'
+  obtain ⟨k, hk⟩ := (liWangThm33 Y).2.2 γ hγ
+  have hN : (Y.symbolOrder : ℝ) ≠ 0 := by exact_mod_cast (liWangThm33 Y).1.ne'
   have hmul : (Y.symbolOrder : ℝ) *
       (xiPeriod (fun t => Y.l (γ t)) (fun t => Y.m (γ t)) / (4 * π ^ 2)) = k := by
     rw [hk]; field_simp
