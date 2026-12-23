@@ -2503,6 +2503,16 @@ import QOU.MathlibExt.RiemannHurwitz.Tame
 import QOU.MathlibExt.RiemannHurwitz.Galois
 import QOU.MathlibExt.RiemannHurwitz.GaloisFormula
 import QOU.MathlibExt.RiemannHurwitz.FunctionField
+import QOU.MathlibExt.Plucker.RatFuncDeriv
+import QOU.MathlibExt.Plucker.Extend
+import QOU.MathlibExt.Plucker.Local
+import QOU.MathlibExt.Plucker.Wronskian
+import QOU.MathlibExt.Plucker.Adapted
+import QOU.MathlibExt.Plucker.Places
+import QOU.MathlibExt.Plucker.Weight
+import QOU.MathlibExt.Plucker.Different
+import QOU.MathlibExt.Plucker.DivDx
+import QOU.MathlibExt.Plucker.Main
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Equation
 import QOU.MathlibExt.Hyperelliptic.Genus

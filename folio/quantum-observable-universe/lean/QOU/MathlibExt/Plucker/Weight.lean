@@ -79,7 +79,7 @@ theorem mem_L_sub_pointDiv (W : Divisor (chart₁ k F) (chart₂ k F))
     · subst hq; rw [Finsupp.single_eq_same]; omega
     · rw [Finsupp.single_eq_of_ne hq]; have := h1 q; omega
 
-theorem L_sub_pointDiv_anti (W : Divisor (chart₁ k F) (chart₂ k F))
+theorem sub_pointDiv_le (W : Divisor (chart₁ k F) (chart₂ k F))
     (p : Place (chart₁ k F) (chart₂ k F)) (m : ℕ) :
     L k F (W - pointDiv k F p ((m + 1 : ℕ) : ℤ)) ≤ L k F (W - pointDiv k F p (m : ℤ)) := by
   refine L_mono ?_
@@ -92,7 +92,7 @@ theorem finrank_ne_iff (W : Divisor (chart₁ k F) (chart₂ k F))
     Module.finrank k (L k F (W - pointDiv k F p (m : ℤ))) ≠
         Module.finrank k (L k F (W - pointDiv k F p ((m + 1 : ℕ) : ℤ))) ↔
       ∃ f ∈ L k F W, f ≠ 0 ∧ pord p f = m - dcoeff W p := by
-  have hle := L_sub_pointDiv_anti W p m
+  have hle := sub_pointDiv_le W p m
   haveI : FiniteDimensional k (L k F (W - pointDiv k F p (m : ℤ))) := (riemann k F _).1
   constructor
   · intro hne
@@ -139,7 +139,7 @@ theorem gap_iff_exists (m : ℕ) :
   rw [deg_pointDiv, hp] at h1 h2
   have h3 := finrank_L_pointDiv_le_succ (k := k) (F := F) (p := p) (m : ℤ)
   haveI : FiniteDimensional k (L k F (W - pointDiv k F p (m : ℤ))) := (riemann k F _).1
-  have h4 := Submodule.finrank_mono (L_sub_pointDiv_anti W p m)
+  have h4 := Submodule.finrank_mono (sub_pointDiv_le W p m)
   have h3' : Module.finrank k (L k F (pointDiv k F p (m : ℤ))) ≤
       Module.finrank k (L k F (pointDiv k F p ((m + 1 : ℕ) : ℤ))) := by
     push_cast; exact h3
