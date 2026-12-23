@@ -41,6 +41,8 @@ export default chapter({
         "fold-level-ladder-scaling-proof",
         "brane-tower-q-laplacian-decay",
         "brane-tower-q-laplacian-decay-proof",
+        "bring-enstrophy-gap",
+        "bring-enstrophy-gap-proof",
       ],
     }),
 
