@@ -1,0 +1,211 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1905.03522v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1905.03522v1#theorem:3.6",
+   "kind": "theorem",
+   "number": "3.6",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidFamily.lean",
+      "line": 71
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.ElectricalBraidFamily",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalBraidFamily/MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter",
+     "description": {
+      "layer": "L2",
+      "text": "Gorbounov–Talalaev, Theorem 3.6: the Ohm-law operator solves the local Yang–Baxter\nequation `φ₁₂(x₁) φ₁₃(x₂) φ₂₃(x₃) = φ₂₃(x₃') φ₁₃(x₂') φ₁₂(x₁')`, with `x₂' = x₁ + x₃ - x₁x₂x₃`\na unit, `x₁' = x₁x₂/x₂'`, `x₃' = x₃x₂/x₂'`."
+     },
+     "usedBy": [
+      {
+       "label": "prf:ohm-local-yang-baxter",
+       "title": "Proof that Ohm",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/ohm-local-yang-baxter-proof.ts",
+       "how": "formalises",
+       "href": "en/quantum-observable-universe/#prf:ohm-local-yang-baxter"
+      },
+      {
+       "label": "prop:ohm-local-yang-baxter",
+       "title": "Ohm",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/ohm-local-yang-baxter.ts",
+       "how": "formalises",
+       "href": "en/quantum-observable-universe/#prop:ohm-local-yang-baxter"
+      }
+     ]
+    }
+   ],
+   "pages": "11",
+   "section": "3. Electrical varieties as vertex statistical models",
+   "excerpt": {
+    "text": "Ohm's-law operator φ(r) = [[r, 1+r], [1−r, −r]] satisfies the local Yang–Baxter equation φ12(x1)φ13(x2)φ23(x3) = φ23(x3x2/S)φ13(S)φ12(x1x2/S) with S = x1 + x3 − x1x2x3 (our wording).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1905.03522v1#proposition:2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "6"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "7"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#proposition:3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.5",
+    "pages": "8"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:3.6",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "3.6",
+    "pages": "11",
+    "lean": [
+     {
+      "name": "MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalBraidFamily/MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1905.03522v1#corollary:3.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.7",
+    "pages": "11"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:3.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.10",
+    "pages": "12"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "13"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#lemma:4.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5",
+    "pages": "15"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "16"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#proposition:4.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.10",
+    "pages": "18"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:4.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.11",
+    "pages": "18"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:4.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.13",
+    "pages": "19"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#corollary:4.17",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.17",
+    "pages": "20"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "21"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "22"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:5.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.4",
+    "pages": "22"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:5.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.6",
+    "pages": "24"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "26"
+   },
+   {
+    "claim": "arxiv-1905.03522v1#theorem:6.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.4",
+    "pages": "28"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "none": 18
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

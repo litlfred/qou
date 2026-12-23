@@ -1,0 +1,197 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1704.05621v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1704.05621v2#proposition:2.2",
+   "kind": "proposition",
+   "number": "2.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/QEhrhartSegment.lean",
+      "line": 133
+     },
+     "package": "qou",
+     "module": "QOU.MassTheory.QEhrhartSegment",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element",
+     "description": {
+      "layer": "L2",
+      "text": "**Kim–Song Prop. 2.2 for the one-element poset.** The order polytope is `[0, 1]`, and the\nformula gives `E(x) = 1 + q x`; this equals Chapoton's segment polynomial for `a = 0, c = 1`.\n\nposets with more than one element)"
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "4-7",
+   "section": "The main result",
+   "excerpt": {
+    "text": "Let P be a poset on {1, 2, . . . , m}. Suppose that P is naturally",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1704.05621v2/proposition-2-2.png",
+    "page": 3,
+    "width": 805,
+    "height": 324,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1704.05621v2#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-4"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#theorem:3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.5",
+    "pages": "1-4"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#conjecture:1.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-4"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-7"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#proposition:2.2",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "2.2",
+    "pages": "4-7",
+    "lean": [
+     {
+      "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1704.05621v2#proposition:2.2",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "2.2",
+    "pages": "4-7",
+    "lean": [
+     {
+      "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1704.05621v2#proposition:2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "4-7"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#theorem:2.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.5",
+    "pages": "4-7"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "7-9"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "7-9"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "7-9"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#corollary:3.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.5",
+    "pages": "7-9"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "9-12"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "9-12"
+   },
+   {
+    "claim": "arxiv-1704.05621v2#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "9-12"
+   }
+  ],
+  "tally": {
+   "proved": 2,
+   "none": 13
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials",
+  "reference": "kim-song2018",
+  "authors": [
+   "Jang Soo Kim",
+   "U-Keun Song"
+  ],
+  "issued": "2018",
+  "container": "Electronic Journal of Combinatorics",
+  "url": "https://arxiv.org/abs/1704.05621"
+ }
+}

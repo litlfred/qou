@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-action-multiplicative",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fl-action-multiplicative",
+  "kind": "proposition",
+  "title": "Proposition 5.4 (The action on $F_n$ is multiplicative)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-bruhat-quatrisson-flag",
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-mult-act",
+    "papers/fothleitner2003-quaternionic-flags/blocks/lem-fl-kappa-multiplicative"
+  ],
+  "proofs": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-action-multiplicative"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "leanRef": "fothleitner2003:FothLeitner2003.prop_5_4",
+  "text": "fl-action-multiplicative.md",
+  "provenance": "authored"
+}
