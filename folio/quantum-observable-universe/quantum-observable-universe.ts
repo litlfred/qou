@@ -159,7 +159,9 @@ export default paper({
     chapterRef({ dir: "sm-one-generation" }), // SM guide 5: sixteen states, hypercharge, charges balance
     chapterRef({ dir: "knots-particles-confinement" }), // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
     chapterRef({ dir: "eightfold-way" }), // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
-    chapterRef({ dir: "mass-theory" }), // Mass Analysis: geometric face, archimedean face, elementary particle, gauge, and nuclear mass pipeline
+    chapterRef({ dir: "mass-theory" }), // 12A Mass Analysis: pre-Archimedean Wedderburn, transfer and skein spine
+    chapterRef({ dir: "mass-habiro-plancherel" }), // 12B Habiro completion, Plancherel–Wenzl measure and the crystal tower
+    chapterRef({ dir: "mass-archimedean-realisation" }), // 12C post-wall Archimedean period and three-calibration realisation
     chapterRef({ dir: "nuclear-interactions" }), // Nuclear Interactions and Binding: Gröbner–Shirshov reduction, LP/SDP operator selection, beta decay, atomic braid mass, Q-values
     chapterRef({ dir: "molecular-construction" }), // Molecular braids: H₂ → benzene
     chapterRef({ dir: "organic-chemistry" }), // Organic chemistry (covalent / Hopf-ring)
