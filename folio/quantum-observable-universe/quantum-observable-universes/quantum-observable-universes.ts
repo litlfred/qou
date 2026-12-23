@@ -240,6 +240,8 @@ export default chapter({
         "kauffman-fusion-proof",
         "strands-are-planar",
         "strands-are-planar-proof",
+        "planar-bounds-sharp",
+        "planar-bounds-sharp-proof",
         "quantum-quotient-fusion",
         "quantum-quotient-fusion-proof",
         "first-step-causal-glide-and-spiroid-opening",

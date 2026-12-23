@@ -9045,3 +9045,4 @@ import MathlibExt.QuantumSL2.KauffmanSquare
 import MathlibExt.QuantumSL2.StrandPower
 import MathlibExt.QuantumSL2.StrandTower
 import MathlibExt.QuantumSL2.TensorTower
+import MathlibExt.QuantumSL2.NonPlanar
