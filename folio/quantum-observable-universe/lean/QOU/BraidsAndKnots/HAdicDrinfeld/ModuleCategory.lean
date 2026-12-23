@@ -1,6 +1,7 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.CasimirData
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.CategoryTheory.Category.Basic
+import Mathlib.CategoryTheory.Linear.Basic
 
 /-!
 # Modules over a Casimir datum: the category and the tensor product
@@ -115,6 +116,80 @@ theorem tensorHom_comp {X₁ X₂ X₃ Y₁ Y₂ Y₃ : Rep.{u, w, v} D} (φ₁ 
     (ψ₁ : Y₁ ⟶ Y₂) (ψ₂ : Y₂ ⟶ Y₃) :
     tensorHom (φ₁ ≫ φ₂) (ψ₁ ≫ ψ₂) = tensorHom φ₁ ψ₁ ≫ tensorHom φ₂ ψ₂ := by
   ext1; simp [TensorProduct.map_comp]
+
+/-! ### The `k`-linear structure -/
+
+section Additive
+
+variable {D : CasimirData k A} {X Y : Rep.{u, w, v} D}
+
+instance : Zero (X ⟶ Y) := ⟨⟨0, fun a => by simp⟩⟩
+instance : Add (X ⟶ Y) := ⟨fun f g => ⟨f.f + g.f, fun a => by
+  rw [LinearMap.add_comp, LinearMap.comp_add, f.comm, g.comm]⟩⟩
+instance : Neg (X ⟶ Y) := ⟨fun f => ⟨-f.f, fun a => by
+  rw [LinearMap.neg_comp, LinearMap.comp_neg, f.comm]⟩⟩
+instance : Sub (X ⟶ Y) := ⟨fun f g => ⟨f.f - g.f, fun a => by
+  rw [LinearMap.sub_comp, LinearMap.comp_sub, f.comm, g.comm]⟩⟩
+instance : SMul k (X ⟶ Y) := ⟨fun r f => ⟨r • f.f, fun a => by
+  rw [LinearMap.smul_comp, LinearMap.comp_smul, f.comm]⟩⟩
+instance : SMul ℕ (X ⟶ Y) := ⟨fun r f => ⟨r • f.f, fun a => by
+  rw [LinearMap.smul_comp, LinearMap.comp_smul, f.comm]⟩⟩
+instance : SMul ℤ (X ⟶ Y) := ⟨fun r f => ⟨r • f.f, fun a => by
+  rw [LinearMap.smul_comp, LinearMap.comp_smul, f.comm]⟩⟩
+
+theorem f_injective : Function.Injective (fun φ : X ⟶ Y => φ.f) := fun _ _ h => hom_ext h
+
+instance : AddCommGroup (X ⟶ Y) :=
+  f_injective.addCommGroup (fun φ : X ⟶ Y => φ.f) rfl (fun _ _ => rfl) (fun _ => rfl)
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+
+@[simp] theorem add_f (f g : X ⟶ Y) : (f + g).f = f.f + g.f := rfl
+@[simp] theorem smul_f (r : k) (f : X ⟶ Y) : (r • f).f = r • f.f := rfl
+
+/-- The underlying map, as an additive map. -/
+def toLin : (X ⟶ Y) →+ (X.V →ₗ[k] Y.V) where
+  toFun φ := φ.f
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+instance : Module k (X ⟶ Y) := Function.Injective.module k toLin f_injective fun _ _ => rfl
+
+end Additive
+
+variable {D : CasimirData k A}
+
+instance : Preadditive (Rep.{u, w, v} D) where
+  homGroup X Y := inferInstanceAs (AddCommGroup (X ⟶ Y))
+  add_comp _ _ _ f g h := hom_ext (LinearMap.comp_add f.f g.f h.f)
+  comp_add _ _ _ f g h := hom_ext (LinearMap.add_comp f.f h.f g.f)
+
+instance : Linear k (Rep.{u, w, v} D) where
+  homModule X Y := inferInstanceAs (Module k (X ⟶ Y))
+  smul_comp _ _ _ r f g := hom_ext (LinearMap.comp_smul g.f r f.f)
+  comp_smul _ _ _ f r g := hom_ext (LinearMap.smul_comp r g.f f.f)
+
+/-! ### Endomorphisms -/
+
+/-- The action of the invariant tensor `t` on `X ⊗ Y`. -/
+def casimirHom (X Y : Rep.{u, w, v} D) : tensorObj X Y ⟶ tensorObj X Y :=
+  ⟨pairAction X Y D.t, fun a => by
+    rw [tensorObj_ρ, ← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ← map_mul (pairAction X Y),
+      ← map_mul (pairAction X Y), (D.invariant a).eq]⟩
+
+/-- The underlying map of a conjugate `i ≫ g ≫ i⁻¹`. -/
+theorem conj_f {X Y : Rep.{u, w, v} D} (i : X ≅ Y) (g : Y ⟶ Y) (φ : X.V →ₗ[k] X.V)
+    (h : g.f ∘ₗ i.hom.f = i.hom.f ∘ₗ φ) : (i.hom ≫ g ≫ i.inv).f = φ := by
+  have e : i.inv.f ∘ₗ i.hom.f = LinearMap.id := congrArg Hom.f i.hom_inv_id
+  change (i.inv.f ∘ₗ g.f) ∘ₗ i.hom.f = φ
+  rw [LinearMap.comp_assoc, h, ← LinearMap.comp_assoc, e, LinearMap.id_comp]
+
+/-- The underlying map, as a ring map on endomorphisms. -/
+def endRingHom (X : Rep.{u, w, v} D) : End X →+* Module.End k X.V where
+  toFun φ := Hom.f φ
+  map_one' := rfl
+  map_mul' _ _ := rfl
+  map_zero' := rfl
+  map_add' _ _ := rfl
 
 end Rep
 
