@@ -1,7 +1,7 @@
 ---
 $schema: bean/1.0.0
 title: 'Correct, then prove, the rigid dualizing complex of O_q(SU(2)) (ex:rigid-dualizing-brings)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-23T03:30:00Z
@@ -18,3 +18,5 @@ Found 2026-12-23 while proving `thm:dual-rigid-bimodule` (qou-rdcx). The example
 
 ## Done when
 The example states what is proved, in Lean, for `O_q(SU(2))` over a commutative ring with q a unit, or is reworded after litlfred's card. No claim made.
+
+Claimed 2026-12-23 by thread "Complete the universe chapter, blocks A–M", https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW. Route: for A = O_q(SL_2) over a commutative ring with q a unit, b and c are normal regular elements and A/(b, c) is the Laurent polynomial ring in a, so the trivial module has an explicit free resolution of length 3; its dual is again exact; then the Hopf structure carries Ext over A to Ext over the enveloping algebra. The physical last paragraph is outside the claim and goes on a card.
