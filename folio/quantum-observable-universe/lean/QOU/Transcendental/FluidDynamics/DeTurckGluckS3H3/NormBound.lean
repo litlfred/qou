@@ -30,7 +30,8 @@ variable {g : Geometry} (X : ConstCurvature3Space g)
 
 /-- **DeTurck–Gluck Thm 7, the `S³` and `H³` clauses**: `|BS(V)|_{L²(Ω)} ≤ N(R) |V|_{L²(Ω)}`.
 
-Cited result: 0406276v1#theorem:7 -/
+Cited result: 0406276v1#theorem:7 (part; missing:
+that S^3 and H^3 satisfy the axioms assumed here) -/
 theorem deTurckGluckS3H3 : DeTurckGluckS3H3 X := by
   intro Ω hΩ _ R hR hRπ hvol V hV
   have hm : MeasurableSet Ω := hΩ.measurableSet

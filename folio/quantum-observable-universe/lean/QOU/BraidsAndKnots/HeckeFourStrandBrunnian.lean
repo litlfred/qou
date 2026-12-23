@@ -25,7 +25,8 @@ filtration of the Hecke algebra.
   is where the word `s₁s₂s₃` sends `δ_1` (`quot4_symbol`), and `h` is not a zero divisor in
   `ℤ[h]`.
 
-The trace deficit `τ(β₄) - 1` has order exactly `h⁶` when `z² ≢ 1 (mod h)`: `HeckeTraceCommutator.trace_brunnian4_exact`.
+The trace deficit `τ(β₄) - τ(1)` has order exactly `h⁶` when `2(1 - z²) ≢ 0 (mod h)`:
+`HeckeTraceCommutator.trace_brunnian4_exact`.
 
 This is the four-strand case of "an `n`-strand Brunnian braid lies in `F^{n-1}`", checked on the
 standard Brunnian word without Stanford's theorem.

@@ -131,14 +131,14 @@ def section2() -> None:
     qb_from_had = abs(dnet) * E0_had
     residual = qb_from_had - QB_CODATA
     check(
-        residual == 0,
-        "Q_beta from the HADRONIC E_0 returns CODATA, bit for bit at this dps",
+        abs(residual) <= 2 * mp.eps * QB_CODATA,
+        "Q_beta from the HADRONIC E_0 returns CODATA, to rounding at this dps",
         f"|dnet| . E0_had - Q_beta_CODATA = {mp.nstr(residual, 10)}\n"
         "The MATHEMATICAL content is that it is the same number -- E0_had was\n"
         "obtained by dividing that number by |dnet| -- so step 11 recovers its\n"
         "own input and there is no derivation here to be right or wrong.  The\n"
-        "bit-exactness is a bonus of this particular division round-tripping at\n"
-        "mp.dps = 60 and is NOT the evidence; the algebra below is.",
+        "agreement to rounding at mp.dps = 60 is NOT the evidence; the exact\n"
+        "algebra below is.",
     )
 
     # And it is convention-independent: ANY nonzero Delta gives the same identity.
@@ -146,8 +146,8 @@ def section2() -> None:
     # Demonstrated over EXACT RATIONALS, not in mpmath.  A first version of this
     # asserted bit-equality at mp.dps = 60 for an arbitrary Delta and FAILED on
     # pi/10 -- correctly, because `|d| * (Q/|d|) == Q` bit-for-bit is a claim
-    # about the ARITHMETIC, not about the mathematics, and it happens to hold
-    # for `dnet` only because that particular division round-trips.  The
+    # about the ARITHMETIC, not about the mathematics: whether the division
+    # round-trips depends on the last digit of Q.  The
     # identity being demonstrated is algebraic, so demonstrate it algebraically;
     # asserting it in floating point would be the error AGENTS.md names as
     # reporting an arithmetic floor as though it were exactness.
