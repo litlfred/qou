@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/cusped-ideal-simplicial-norm",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/cusped-ideal-simplicial-norm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bd993421430c",
+          "ts": "d4182a019793",
+          "lean": "b18b738c7d56",
+          "lean_statement": "cfd3dcab4b57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a91bedd5aed54c38541745791e23729866763e6c",
+        "severity": "info",
+        "evidence": "Hypotheses and conclusion compared clause by clause with lean.ref (CuspSystem.isGLB_l1); each proof step compared with the Lean lemma that carries it",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      }
+    ]
+  }
+}
