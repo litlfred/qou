@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:mixing-phase-three-generations</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mixing-phase-three-generations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mixing-phase-three-generations",
+  "kind": "proof",
+  "title": "Proof that a phase in the mixing matrix needs three generations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mixing-phase-three-generations"
+  ],
+  "text": "mixing-phase-three-generations-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-mixing-phase-three-generations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:mixing-phase-three-generations</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-mixing-phase-three-generations</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:mixing-phase-three-generations">en/quantum-observable-universe/#prf:mixing-phase-three-generations</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that a phase in the mixing matrix needs three generations.</strong> The quartets <code class="language-math math-inline">Q_{ik;jl}</code> contain each row and each column once with <code class="language-math math-inline">V</code> and once with <code class="language-math math-inline">\bar V</code>, so they do not see the phases. A phase that survives rephasing therefore shows up as a quartet that is not real. For two generations orthogonality of the rows forbids this, and for three the Fourier matrix has such a quartet.</p>
+<p><strong>Item 1.</strong> In <code class="language-math math-inline">Q_{ik;jl}(W)</code> the factors <code class="language-math math-inline">a_i, \bar a_i</code>, <code class="language-math math-inline">a_k, \bar a_k</code>, <code class="language-math math-inline">b_j, \bar b_j</code>, <code class="language-math math-inline">b_l, \bar b_l</code> each occur once, and their product is <code class="language-math math-inline">1</code>. If the entries of <code class="language-math math-inline">W</code> are real, a product of entries and their conjugates is real.</p>
+<p>Let <code class="language-math math-inline">n \le 2</code> and let <code class="language-math math-inline">V</code> be unitary. If <code class="language-math math-inline">i = k</code>, then <code class="language-math math-inline">Q_{ik;jl}(V) = V_{ij}\overline{V_{ij}}\,V_{il}\overline{V_{il}}</code> is real, and in the same way if <code class="language-math math-inline">j = l</code>. Otherwise <code class="language-math math-inline">j</code> and <code class="language-math math-inline">l</code> are all the columns, and orthogonality of the rows <code class="language-math math-inline">i</code> and <code class="language-math math-inline">k</code> reads <code class="language-math math-inline">V_{ij}\overline{V_{kj}} = -V_{il}\overline{V_{kl}}</code>. Therefore</p>
+<pre><code class="language-math math-display">  Q_{ik;jl}(V) \;=\; \bigl(V_{ij}\overline{V_{kj}}\bigr)\bigl(V_{kl}\overline{V_{il}}\bigr) \;=\; -\,V_{il}\overline{V_{il}}\;V_{kl}\overline{V_{kl}},</code></pre>
+<p>which is real.</p>
+<p><strong>Item 2.</strong> Let <code class="language-math math-inline">F_{ij} = r\,w^{ij}</code> for <code class="language-math math-inline">0 \le i, j \le 2</code>. Since <code class="language-math math-inline">w^3 = 1</code>, the product of row <code class="language-math math-inline">i</code> with the conjugate of row <code class="language-math math-inline">k</code> is <code class="language-math math-inline">r\bar r\,(1 + w^{i-k} + w^{2(i-k)})</code>. This is <code class="language-math math-inline">3r\bar r = 1</code> for <code class="language-math math-inline">i = k</code> and <code class="language-math math-inline">0</code> otherwise, so <code class="language-math math-inline">F</code> is unitary. For <code class="language-math math-inline">n > 3</code> take the block matrix of <code class="language-math math-inline">F</code> and an identity matrix, which is unitary too. The quartet of rows <code class="language-math math-inline">1, 2</code> and columns <code class="language-math math-inline">1, 2</code> is</p>
+<pre><code class="language-math math-display">  Q_{12;12}(F) \;=\; (r\bar r)^2\; w \cdot w^4 \cdot \overline{w^{2}} \cdot \overline{w^{2}} \;=\; (r\bar r)^2\, w^{13} \;=\; (r\bar r)^2\, w .</code></pre>
+<p>If a rephasing had real entries, this quartet would be real by item 1, so <code class="language-math math-inline">(r\bar r)^2 w = (r \bar r)^2 w^2</code>. Multiplying by <code class="language-math math-inline">9</code> gives <code class="language-math math-inline">w = w^2</code>, against the assumption.</p>
+<p><strong>Item 3.</strong> For <code class="language-math math-inline">n \ge 3</code> apply item 2 with <code class="language-math math-inline">w = e^{2\pi i/3}</code> and <code class="language-math math-inline">r = 1/\sqrt3</code>. For <code class="language-math math-inline">n = 0</code> there is nothing to show. Let <code class="language-math math-inline">n</code> be <code class="language-math math-inline">1</code> or <code class="language-math math-inline">2</code> and let <code class="language-math math-inline">V</code> be unitary. For every complex <code class="language-math math-inline">z</code> there is <code class="language-math math-inline">u</code> with <code class="language-math math-inline">|u| = 1</code> and <code class="language-math math-inline">uz</code> real: <code class="language-math math-inline">u = \bar z/|z|</code> if <code class="language-math math-inline">z \neq 0</code>, and <code class="language-math math-inline">u = 1</code> otherwise.</p>
+<p>Fix a row <code class="language-math math-inline">i_0</code>, put <code class="language-math math-inline">a_{i_0} = 1</code>, and choose the <code class="language-math math-inline">b_j</code> so that <code class="language-math math-inline">p_j := V_{i_0 j} b_j</code> is real for every <code class="language-math math-inline">j</code>. The row has norm <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">p_l \neq 0</code> for some column <code class="language-math math-inline">l</code>. This settles <code class="language-math math-inline">n = 1</code>. For <code class="language-math math-inline">n = 2</code> let <code class="language-math math-inline">i</code> be the other row and <code class="language-math math-inline">j</code> the other column. Choose <code class="language-math math-inline">a_i</code> so that <code class="language-math math-inline">y := a_i V_{ij} b_j</code> is real, and put <code class="language-math math-inline">x := a_i V_{il} b_l</code>. Rephasing keeps the rows orthogonal, so <code class="language-math math-inline">p_j\, y + p_l\, x = 0</code>. Its conjugate is <code class="language-math math-inline">p_j\, y + p_l\, \bar x = 0</code>, because <code class="language-math math-inline">p_j</code>, <code class="language-math math-inline">p_l</code> and <code class="language-math math-inline">y</code> are real. Hence <code class="language-math math-inline">p_l\,(x - \bar x) = 0</code>, and <code class="language-math math-inline">x</code> is real because <code class="language-math math-inline">p_l \neq 0</code>. All four entries are real. <code class="language-math math-inline">\square</code></p>
+<p>The argument for item 3 works for unitary matrices over every integral domain with involution in which each element becomes real after multiplication by some <code class="language-math math-inline">u</code> with <code class="language-math math-inline">u \bar u = 1</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/mixing-phase-three-generations-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/mixing-phase-three-generations-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:mixing-phase-three-generations</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that a phase in the mixing matrix needs three generations</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-mixing-phase-three-generations</dd>
+<dt>text</dt><dd>mixing-phase-three-generations-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
