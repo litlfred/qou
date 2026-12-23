@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T05:05:36Z
-updated_at: 2026-12-23T09:04:55Z
+updated_at: 2026-12-23T09:18:00Z
 ---
 
 Drain the real-analysis counters that the Bost-Connes, Kohno and type III_1 proofs add (issue #17946, branch claude/project-thread-7qhxct).
@@ -45,3 +45,8 @@ Drain:
 ## 2026-12-23, backlog lane 2 (evening)
 
 2026-12-23 09:05Z (lane 2). Ring rule applied to the Bost-Connes files, commit 6ab05306a2 on lane2-ringpass (bundle ringpass.bundle in the project files, not yet pushed, no PR). Over a commutative ring now: universal property of the cyclotomic ring (RootSystem), periodic functions and the sieve identity (PeriodicFunctions), the Fourier transform on Q/Z (Fourier), and Prop. 18, basis and presentation of the Hecke algebra (HeckeRing). The complex and rational files are special cases of these. All 27 dependent files compile. The measured growth of the analysis counter for the batch on issue #18158 is +197 in 13 files (the card said about 210). Still open here: the drain itself.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+2026-12-23 09:25Z (lane 2). The owner approved the four sets of issue #18158 (card tap 09:11:47Z, DR-1854); the branch is ready (lane2-next, kesten.bundle in the project files) and waits for PR 18038 to merge. The ring pass is issue #18184, read and passed by another thread, on its own card; measured ratchet: no growth beyond the +197 of #18158.
