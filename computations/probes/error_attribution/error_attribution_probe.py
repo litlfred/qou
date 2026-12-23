@@ -29,25 +29,44 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMP)
 sys.path.insert(0, os.path.join(COMP, "substrate"))
-sys.path.insert(0, os.path.join(COMP, "probes", "binding_error_anatomy"))
 sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
 import mpmath as mp  # noqa: E402
-
-mp.mp.dps = 85
 import _path_bridge  # noqa: F401, E402
-from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator, solve_form_b_alpha  # noqa: E402
-from binding_error_anatomy_probe import terms, lstsq, shell_dist  # noqa: E402  (reuse, same code path)
-from coulomb_energy import coulomb_energy_mev  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
+import mass_table_comprehensive as mtc  # noqa: E402
+from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator, solve_form_b_alpha  # noqa: E402
+from coulomb_energy import coulomb_energy_mev  # noqa: E402
+from nuclear_shell_term import ShellTerm  # noqa: E402
 
 T0 = time.time()
 MT = os.path.join(COMP, "mass-table-comprehensive.witness.json")
+MAGIC = [2, 8, 20, 28, 50, 82, 126, 184]
 S = mp.nstr
 F = lambda x: mp.mpf(str(x))
-HBARC = F("197.3269804")
-ALPHA_REF = 1 / F("137.035999177")  # CODATA 2022, comparison side only
-M_E = F("0.51099895069")
-DNP_EXP = F("1.29333251")  # m_n - m_p, CODATA 2022
+HBARC_STR = "197.3269804"
+ALPHA_INV_REF_STR = "137.035999177"  # CODATA 2022, comparison side only
+M_E_STR = "0.51099895069"
+DNP_EXP_STR = "1.29333251"  # m_n - m_p, CODATA 2022
+
+
+def shell_dist(x):
+    return min(abs(x - m) for m in MAGIC)
+
+
+def lstsq(X, y):
+    """Least squares via normal equations in mpmath; returns coefficients and residual sum of squares."""
+    k = len(X[0])
+    M = mp.matrix(k, k)
+    b = mp.matrix(k, 1)
+    for row, yi in zip(X, y):
+        for a in range(k):
+            b[a] += row[a] * yi
+            for c in range(k):
+                M[a, c] += row[a] * row[c]
+    coef = mp.lu_solve(M, b)
+    rss = mp.fsum((yi - mp.fsum(coef[a] * row[a] for a in range(k))) ** 2 for row, yi in zip(X, y))
+    return [coef[a] for a in range(k)], rss
 
 
 def log(msg):
@@ -61,12 +80,13 @@ def stats(errs):
 
 
 def uncapped_strong(ev, Z, N):
-    """Same four strong pieces with every port cap set to 1 (ablation of the three-strand cap)."""
+    """Same four strong pieces with every port cap and bond share set to 1 (ablation of the cap/share)."""
     A = Z + N
     comp = ev.complex_for_a(A)
     p_pref, n_pref = comp["p_pref"], comp["n_pref"]
+    z_lab = min(Z, N)
     is_p = [False] * A
-    for i in (p_pref[:Z] if Z <= len(p_pref) else p_pref + n_pref[: Z - len(p_pref)]):
+    for i in (p_pref[:z_lab] if z_lab <= len(p_pref) else p_pref + n_pref[: z_lab - len(p_pref)]):
         is_p[i] = True
     b_like = ev.b_pair_mev * ev.w_like_ratio
     nE = len(comp["edge_caps"])
@@ -119,22 +139,25 @@ def shape_shares(out, key):
 
 
 def binding_block(out, ev):
-    log("binding: corpus Coulomb production, references, ablations")
+    log("binding: production (contact budget - site-sum Coulomb + shell), references, ablations")
+    hbarc = F(HBARC_STR)
+    alpha_ref = 1 / F(ALPHA_INV_REF_STR)
     res = {}
-    res["production_B_pred"] = stats([(o["S"] - o["Cc"] - o["Bame"]) / o["Bame"] for o in out])
-    res["ablation_coulomb_off"] = stats([(o["S"] - o["Bame"]) / o["Bame"] for o in out])
-    res["ablation_lattice_casimir_coulomb"] = stats([(o["S"] - o["C"] - o["Bame"]) / o["Bame"] for o in out])
-    res["ablation_port_cap_off"] = stats([(o["Su"] - o["Cc"] - o["Bame"]) / o["Bame"] for o in out])
-    # exact split dB = dS - dC against a reference Coulomb (comparison side, two textbook radii)
+    res["production_B_pred"] = stats([(o["Bp"] - o["Bame"]) / o["Bame"] for o in out])
+    res["ablation_shell_term_off"] = stats([(o["S"] - o["Cc"] - o["Bame"]) / o["Bame"] for o in out])
+    res["ablation_coulomb_off"] = stats([(o["S"] + o["Bsh"] - o["Bame"]) / o["Bame"] for o in out])
+    res["ablation_lattice_casimir_coulomb"] = stats([(o["S"] - o["C"] + o["Bsh"] - o["Bame"]) / o["Bame"] for o in out])
+    res["ablation_port_cap_off"] = stats([(o["Su"] - o["Cc"] + o["Bsh"] - o["Bame"]) / o["Bame"] for o in out])
+    # exact split dB = dS + dC against a reference Coulomb (comparison side, two textbook radii)
     split = {}
     for r0 in ("1.2", "1.25"):
-        aC = F(3) / 5 * HBARC * ALPHA_REF / F(r0)
+        aC = F(3) / 5 * hbarc * alpha_ref / F(r0)
         sS = sC = mp.mpf(0)
         rows = []
         for o in out:
             Cref = aC * o["Z"] * (o["Z"] - 1) / F(o["A"]) ** (F(1) / 3)
-            dS = o["S"] - (o["Bame"] + Cref)   # strong-part error if Cref were the true Coulomb
-            dC = -(o["Cc"] - Cref)             # Coulomb-part contribution to dB
+            dS = (o["S"] + o["Bsh"]) - (o["Bame"] + Cref)   # strong+shell error if Cref were the true Coulomb
+            dC = -(o["Cc"] - Cref)                          # Coulomb-part contribution to dB
             sS += dS * dS
             sC += dC * dC
             rows.append((dS / o["Bame"], dC / o["Bame"]))
@@ -147,17 +170,17 @@ def binding_block(out, ev):
             "sum_sq_share_strong": S(sS / (sS + sC), 4), "sum_sq_share_coulomb": S(sC / (sS + sC), 4),
             "Pb208_C_corpus_over_C_ref": S(pb["Cc"] / Cpb, 5)}
     res["split_strong_vs_coulomb_vs_reference_coulomb"] = split
-    # strong deficit: one overall scale on the strong part with the corpus Coulomb held fixed
-    cost = lambda s: mp.fsum(abs(s * o["S"] - o["Cc"] - o["Bame"]) / o["Bame"] for o in out) / len(out)
+    # strong deficit: one overall scale on the strong part with production Coulomb and shell held fixed
+    cost = lambda s: mp.fsum(abs(s * o["S"] - o["Cc"] + o["Bsh"] - o["Bame"]) / o["Bame"] for o in out) / len(out)
     sb = golden(cost, "0.8", "2.0")
     res["strong_scale_with_corpus_coulomb"] = {"s_best_diagnostic": S(sb, 6), "mean_abs_at_s_best": S(cost(sb), 5),
                                                "mean_abs_at_1": S(cost(F(1)), 5)}
     # data side: AME uncertainty and the rounding of computations/data/ame2020.json (B total stored to 1e-3 keV)
-    rat = sorted(o["sigB"] / abs(o["S"] - o["Cc"] - o["Bame"]) for o in out)
+    rat = sorted(o["sigB"] / abs(o["Bp"] - o["Bame"]) for o in out)
     res["data_side_AME_sigma_over_residual"] = {"median": S(rat[len(rat) // 2], 4), "max": S(rat[-1], 4)}
     res["residual_shapes_production"] = shape_shares(out, "Bp")
     for o in out:
-        o["Bs"] = sb * o["S"] - o["Cc"]
+        o["Bs"] = sb * o["S"] - o["Cc"] + o["Bsh"]
     res["residual_shapes_after_strong_scale_diagnostic"] = shape_shares(out, "Bs")
     res["residual_shapes_beta_column"] = shape_shares(out, "Bb")
     bands = {}
@@ -165,8 +188,9 @@ def binding_block(out, ev):
         sel = [o for o in out if lo <= o["A"] <= hi]
         bands[f"{lo}-{hi}"] = {
             "production": stats([(o["Bp"] - o["Bame"]) / o["Bame"] for o in sel]),
-            "coulomb_off": stats([(o["S"] - o["Bame"]) / o["Bame"] for o in sel]),
-            "port_cap_off": stats([(o["Su"] - o["Cc"] - o["Bame"]) / o["Bame"] for o in sel]),
+            "shell_off": stats([(o["S"] - o["Cc"] - o["Bame"]) / o["Bame"] for o in sel]),
+            "coulomb_off": stats([(o["S"] + o["Bsh"] - o["Bame"]) / o["Bame"] for o in sel]),
+            "port_cap_off": stats([(o["Su"] - o["Cc"] + o["Bsh"] - o["Bame"]) / o["Bame"] for o in sel]),
             "mean_C_corpus_over_S": S(mp.fsum(o["Cc"] / o["S"] for o in sel) / len(sel), 4)}
     res["by_band"] = bands
     return res
@@ -236,6 +260,7 @@ def qalpha_block(byzn, alpha_err, key):
 def precision_rows(q0, sig_q0):
     """m_tau/m_e (Koide resolvent), alpha_EM Form B, m_mu: input floor, edition and measurement spread."""
     log("precision rows")
+    m_e = F(M_E_STR)
     out = {}
     hbar = 1 - 1 / q0
     vol41 = 2 * mp.clsin(2, mp.pi / 3)
@@ -254,7 +279,7 @@ def precision_rows(q0, sig_q0):
         return x ** 2
     t_model = koide_tau(F(1), mmu_me)
     t_meas = koide_tau(F(1), F("206.7682827"))
-    refs = {"CODATA2022": (F("3477.23"), F("0.23")), "PDG2024": (F("1776.93") / M_E, F("0.09") / M_E)}
+    refs = {"CODATA2022": (F("3477.23"), F("0.23")), "PDG2024": (F("1776.93") / m_e, F("0.09") / m_e)}
     out["m_tau_over_m_e"] = {"koide_with_model_mmu": S(t_model, 10), "koide_with_measured_mmu": S(t_meas, 10),
                              "mmu_input_contribution_ppm": S((t_model / t_meas - 1) * 10 ** 6, 5)}
     for k, (v, s) in refs.items():
@@ -277,7 +302,8 @@ def precision_rows(q0, sig_q0):
     return out
 
 
-if __name__ == "__main__":
+def main():
+    set_compute_dps(max(85, mtc.COMPUTE_DPS))
     mt = json.load(open(MT))
     s = mt["data"]["summary"]
     wit = {(r["Z"], r["N"]): r for r in mt["data"]["rows"] if r.get("B_pred_MeV")}
@@ -285,27 +311,41 @@ if __name__ == "__main__":
     rows = [e for e in ame if int(e["A"]) >= 2 and not e.get("binding_energy_per_A_estimated")
             and e.get("binding_energy_per_A_keV") is not None and (int(e["Z"]), int(e["N"])) in wit]
     log(f"measured rows with a production B_pred: {len(rows)}")
-    from q_parameter import q_at  # noqa: E402
-    from codata_constants import M_E_MEV  # noqa: E402
-    q0 = q_at(85)
-    ev = TetrahedralSimplicialEvaluator(q0, F(M_E_MEV), F(s["m_p_pred_MeV"]), max_a=430)
-    out, worst = [], mp.mpf(0)
+    q0 = mtc.q_at(mtc.COMPUTE_DPS)
+    m_p_pred = mtc.borromean_mass_prediction(q0, 1, 0)["m_p_pred_MeV"]
+    set_compute_dps(max(mp.mp.dps, mtc.COMPUTE_DPS))
+    ev = TetrahedralSimplicialEvaluator(q0, F(mtc.M_E_MEV), m_p_pred, max_a=430)
+    shell_term = ShellTerm(m_p_pred, q0)
+
+    # Pass 1: production strong contact budget + production site-sum Coulomb, then prefetch shell terms in parallel.
+    pre_rows = []
+    shell_items = []
     for i, e in enumerate(rows):
         Z, N = int(e["Z"]), int(e["N"])
-        E_, F_, T_, H_, C_, _ = terms(ev, Z, N)
-        Sv = E_ + F_ + T_ + H_
-        Cc = F(coulomb_energy_mev(Z, Z + N, cell="one"))
+        pcs = ev.strong_contact_budget_pieces(Z, N)
+        Sv = pcs["S"]
+        Cc = F(coulomb_energy_mev(Z, Z + N))
+        C_ = ev.evaluate(Z, N)["coul_cas_MeV"]
+        pre_rows.append((e, Z, N, Sv, C_, Cc))
+        shell_items.append((Z, N, Sv - Cc))
+        if i % 500 == 0:
+            log(f"pre {i}/{len(rows)} A={Z + N}")
+    log(f"prefetching ShellTerm for {len(shell_items)} nuclides")
+    shell_term.prefetch(shell_items)
+
+    out, worst = [], mp.mpf(0)
+    for i, (e, Z, N, Sv, C_, Cc) in enumerate(pre_rows):
+        Bsh = shell_term.delta_b(Z, N, Sv - Cc)
+        Bp = Sv - Cc + Bsh
         w = wit[(Z, N)]
-        worst = max(worst, abs(Sv - Cc - F(w["B_pred_MeV"])))
-        out.append({"Z": Z, "N": N, "A": Z + N, "S": Sv, "C": C_, "Cc": Cc, "Su": uncapped_strong(ev, Z, N),
-                    "Bp": Sv - Cc, "Bb": F(w["B_3d_beta_MeV"]),
+        worst = max(worst, abs(Bp - F(w["B_pred_MeV"])))
+        out.append({"Z": Z, "N": N, "A": Z + N, "S": Sv, "Bsh": Bsh, "C": C_, "Cc": Cc,
+                    "Su": uncapped_strong(ev, Z, N), "Bp": Bp, "Bb": F(w["B_3d_beta_MeV"]),
                     "Bame": F(e["binding_energy_total_keV"]) / 1000,
                     "sigB": F(e["binding_energy_per_A_unc_keV"]) * (Z + N) / 1000,
                     "Qb_ame": (None if e.get("beta_decay_energy_estimated") or e.get("beta_decay_energy_keV") is None
                                else F(e["beta_decay_energy_keV"]) / 1000)})
-        if i % 500 == 0:
-            log(f"{i}/{len(rows)} A={Z + N}")
-    log(f"max |S - C_corpus - B_pred(witness)| = {S(worst, 5)}")
+    log(f"max |S - C_corpus + B_shell - B_pred(witness)| = {S(worst, 5)}")
     W = {"description": __doc__.strip(), "exploratory": True, "issue": 11256, "q0Anchor": "proton",
          "n_nuclides": len(out), "reproduces_production_B_pred": bool(worst < F("1.5e-6")),
          "max_abs_diff_vs_witness_MeV": S(worst, 5)}
@@ -313,13 +353,18 @@ if __name__ == "__main__":
     dmn = F(s["m_n_pred_MeV"]) - F("939.56542194")
     W["rest_mass"] = rest_mass_block(out, dmn)
     byzn = {(o["Z"], o["N"]): o for o in out}
-    ddnp = (F(s["m_n_pred_MeV"]) - F(s["m_p_pred_MeV"])) - DNP_EXP
+    ddnp = (F(s["m_n_pred_MeV"]) - F(s["m_p_pred_MeV"])) - F(DNP_EXP_STR)
     W["composite_qbeta"] = [qbeta_block(byzn, ddnp, "Bp"), qbeta_block(byzn, ddnp, "Bb")]
     r4 = ev.evaluate(2, 2)
-    a_err_p = r4["b_strong_MeV"] - F(coulomb_energy_mev(2, 4, cell="one")) - F("28.29566")
+    bp4_pre = ev.strong_contact_budget_mev(2, 2) - F(coulomb_energy_mev(2, 4))
+    a_err_p = bp4_pre + shell_term.delta_b(2, 2, bp4_pre) - F("28.29566")
     a_err_b = r4["b_pred_beta_MeV"] - F("28.29566")
     W["derived_qalpha"] = [qalpha_block(byzn, a_err_p, "Bp"), qalpha_block(byzn, a_err_b, "Bb")]
     W["precision_rows"] = precision_rows(q0, F("9.213e-13"))
     W["seconds"] = int(time.time() - T0)
     atomic_write_json(os.path.join(HERE, "error-attribution.witness.json"), W, indent=1)
     print("wrote error-attribution.witness.json; keys:", ", ".join(k for k in W if k != "description"))
+
+
+if __name__ == "__main__":
+    main()
