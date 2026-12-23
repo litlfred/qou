@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-markov-trace-gram-determinant",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-trace-gram-determinant",
+  "kind": "proposition",
+  "title": "The Gram determinant of the Markov trace on $H_n(R, q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-gram-determinant"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/tolmachov-zhylinskyi2025",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "markov-trace",
+    "gram-determinant",
+    "jucys-murphy"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.MarkovTraceGram.markov_trace_gram",
+  "text": "markov-trace-gram-determinant.md",
+  "provenance": "authored"
+}

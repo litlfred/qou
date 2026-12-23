@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1baf8fd9b936",
+          "ts": "2f53a9217282",
+          "lean": "c6eda3a2ca74",
+          "lean_statement": "cd05338214de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:27:18.702Z",
+        "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
+        "evidence": "Characteristic-p comment moved from statement to proof; the statement's two items are knot_eigenbasis_general."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:27:18.702Z"
+}
