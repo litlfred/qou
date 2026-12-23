@@ -457,6 +457,8 @@ import MathlibExt.AdicDeformationOneParameter
 import MathlibExt.AcyclicResolution
 import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
+import MathlibExt.AveragingZigzag
+import MathlibExt.HomotopyDescent
 import MathlibExt.GroupCohomologyDuality
 import MathlibExt.GroupCohomologyResolution
 import MathlibExt.HermitianPart
@@ -7253,6 +7255,9 @@ import QOU.Transcendental.MathlibExt.UnitaryInvariantForms
 import QOU.Transcendental.MathlibExt.DiscreteLinearGroup
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology
 import QOU.Transcendental.MathlibExt.StraightSimplex
+import QOU.Transcendental.MathlibExt.PrimitiveDescent
+import QOU.Transcendental.MathlibExt.InvariantPrimitive
+import QOU.Transcendental.MathlibExt.AveragedForms
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
