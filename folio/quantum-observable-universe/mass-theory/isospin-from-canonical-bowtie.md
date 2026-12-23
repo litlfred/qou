@@ -10,5 +10,3 @@ $$
 $$
 
 The interface coefficient $h$ diverges at $q=0$. A regularised Cesàro limit extracts the finite remainder. This separates the isospin-invariant aether background from the structural isospin violation.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.
