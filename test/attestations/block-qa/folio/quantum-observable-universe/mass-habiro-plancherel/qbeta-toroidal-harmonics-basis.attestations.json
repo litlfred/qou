@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/qbeta-toroidal-harmonics-basis",
-    "path": "folio/quantum-observable-universe/mass-theory/qbeta-toroidal-harmonics-basis"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-toroidal-harmonics-basis",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-toroidal-harmonics-basis"
   },
   "criteria": {
     "trap-negation-contrast": [

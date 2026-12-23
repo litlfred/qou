@@ -32,7 +32,7 @@ export default proposition({
     "kashiwara1991",
   ],
   lean: {
-    ref: "qou:QOU.BraidKnot.CrystalRMatrix.seminormalDiag_of_le_neg_one",
+    ref: "qou:QOU.BraidKnot.CrystalRMatrix.generator_diag_pole_order",
   },
   computation: {
     engine: "python",
@@ -52,6 +52,7 @@ export default proposition({
     "hecke-branching",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Statement corrected. It spoke of the $(\\mu,\\nu)$-block of $\\sigma_i$ in the Littlewood–Richardson decomposition and took from the literature that each block is spanned by tableau vectors. That is false in general: for $\\lambda = (2,1)$, $n_1 = 1$, $n_2 = 2$ the two blocks are the eigenlines of $\\sigma_2$. The statement is now about the coefficient of $v_T$ in $\\sigma_i v_T$, which is what the computation used. Lean: `generator_diag_pole_order`, for the matrix of $\\sigma_i$ in the seminormal representation. Issue #17973." },
     {
       kind: "caveat",
       date: "2026-11-24",

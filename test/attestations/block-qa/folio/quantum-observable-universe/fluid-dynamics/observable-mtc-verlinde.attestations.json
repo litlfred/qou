@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/observable-mtc-verlinde",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/observable-mtc-verlinde"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "95e9dd95c010",
+          "ts": "233e5dc9b359",
+          "lean": "79359d07742e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T07:03:42.000Z",
+        "reviewed_sha": "69f78685fd0ddcb57c56428d688c92101dc2d7b4",
+        "evidence": "Read statement, narrative proof, TLGluedFusion.lean, TLGluedGenus.lean, RibbonVerlinde.lean, RibbonModularRelations.lean and RibbonGenusDimension.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. k = N - 2, q = -A^2, t = iota A. fusion_verlinde_sl2 is items 1 to 4: fusionN is the stated range, the Verlinde formula is multiplied by D^2, the three relations and the units D^2 and p match item 3, and D^2 N_g = sum d_l^2 (D^2/d_l^2)^g is item 4 after division by D^2. The values are genusDim_level_one, genusDim_level_two (every g), genusDim_four_level_three, genusDim_four_level_four. theta_i = iota^(i^2) A^(i(i+2)) = (-1)^i t^(i(i+2)). The last paragraph is IsModularData over a local ring. Proof steps follow the Lean: recursion with one cancelled summand, characters, reciprocity N_symm, balancing, S squared, S T S, Gauss sums, handles."
+      }
+    ]
+  }
+}
