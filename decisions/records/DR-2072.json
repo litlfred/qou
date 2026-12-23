@@ -3,7 +3,7 @@
   "id": "DR-2072",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Add the three proofs on helicity and linking (Khesin's Theorem 2.5 on R^3, Gauss's linking integral, Arnold's theorem on the 3-sphere) to the paper, and accept their 33 analytic Lean files as an exception to one archimedean statement per file",
+  "title": "Add the three proofs on helicity and linking to the paper, with their 33 analytic Lean files as an exception",
   "decides": "Add the three proofs on helicity and linking (Khesin's Theorem 2.5 on R^3, Gauss's linking integral, Arnold's theorem on the 3-sphere) to the paper, and accept their 33 analytic Lean files as an exception to one archimedean statement per file",
   "statement": "Add the three proofs on helicity and linking (Khesin's Theorem 2.5 on R^3, Gauss's linking integral, Arnold's theorem on the 3-sphere) to the paper, and accept their 33 analytic Lean files as an exception to one archimedean statement per file.",
   "topics": [
@@ -55,7 +55,7 @@
       "note": "from owner-rulings.md line 1844"
     }
   ],
-  "summary": "Add the three proofs on helicity and linking (Khesin's Theorem 2.5 on R^3, Gauss's linking integral, Arnold's theorem on the 3-sphere) to the paper, and accept their 33 analytic Lean files as an exception to one archimedean statement per file",
+  "summary": "Add the three proofs on helicity and linking to the paper, with their 33 analytic Lean files as an exception",
   "createdAt": "2026-12-23",
   "priority": "medium",
   "origin": "human",
