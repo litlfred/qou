@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-7qhxct/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-7qhxct/_build-record.json"
+      },
+      "slug": "claude-project-thread-7qhxct",
+      "branch": "claude/project-thread-7qhxct",
+      "commit": "d8a21ede7052068df06a1ca394531caf2e60e738",
+      "builtAt": "2026-12-23T09:40:53Z",
+      "pr": 18038,
+      "title": "Six sets of cited results proved in Lean: Bost\u2013Connes, Kohno type A, Fock\u2013Goncharov, surreals, helium, trace monoids"
+    },
+    {
       "@id": "./claude-project-thread-e5cdx0-crossing/",
       "@type": [
         "prov:Entity",
@@ -20,22 +36,6 @@
       "builtAt": "2026-12-23T09:07:58Z",
       "pr": 18084,
       "title": "Box braid: least strands and crossings proved for closed braids"
-    },
-    {
-      "@id": "./claude-project-thread-7qhxct/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-7qhxct/_build-record.json"
-      },
-      "slug": "claude-project-thread-7qhxct",
-      "branch": "claude/project-thread-7qhxct",
-      "commit": "5199a75e75dfe8659e42bce9d267d970195ca362",
-      "builtAt": "2026-12-23T08:34:02Z",
-      "pr": 18038,
-      "title": "Six sets of cited results proved in Lean: Bost\u2013Connes, Kohno type A, Fock\u2013Goncharov, surreals, helium, trace monoids"
     },
     {
       "@id": "./claude-project-thread-ulzdgk/",
