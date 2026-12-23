@@ -219,4 +219,64 @@ theorem adj_std_iff (hϖ : ¬IsUnit ϖ) (hinj : Function.Injective (algebraMap O
     IntervalComplex.Close]
   omega
 
+/-! ## Every lattice is a translate of a standard lattice -/
+
+/-- A lattice between `𝔪 • std b` and `std b` is a translate of a standard lattice. -/
+theorem exists_act_std_of_le (hmax : 𝔪 = Ideal.span {ϖ}) (hN : 0 < N)
+    (G : Subgroup ((Fin N → K) ≃ₗ[K] (Fin N → K)))
+    (hG : ∀ (j : Fin N) (v : Fin N → K), v j = 0 → ∃ (v' : Fin N → K) (hv' : v' j = 0),
+      τ j v' hv' ∈ G ∧ ∀ i, ∃ c : O, v' i - v i = algebraMap O K (ϖ ^ 2 * c))
+    {b : ℤ} {X : Submodule O (Fin N → K)} (hlo : 𝔪 • std K N ϖ b ≤ X)
+    (hhi : X ≤ std K N ϖ b) : ∃ h ∈ G, ∃ a, act O h (std K N ϖ a) = X := by
+  obtain ⟨h, hh, -, hd⟩ := exists_act_chain ϖ hmax hN G hG b [X] (List.pairwise_singleton _ _)
+    (by simpa using hlo) (by simpa using hhi)
+  obtain ⟨d, -, hdX⟩ := hd X List.mem_cons_self
+  exact ⟨h, hh, _, hdX⟩
+
+/-- **Vertex transitivity up to index.**  Every lattice is `g • std a` for some `g ∈ G`. -/
+theorem exists_act_std (hmax : 𝔪 = Ideal.span {ϖ}) (hN : 0 < N)
+    (G : Subgroup ((Fin N → K) ≃ₗ[K] (Fin N → K)))
+    (hG : ∀ (j : Fin N) (v : Fin N → K), v j = 0 → ∃ (v' : Fin N → K) (hv' : v' j = 0),
+      τ j v' hv' ∈ G ∧ ∀ i, ∃ c : O, v' i - v i = algebraMap O K (ϖ ^ 2 * c))
+    {L : Submodule O (Fin N → K)} (hL : L ∈ lattices 𝔪 (L₀ O K N)) :
+    ∃ g ∈ G, ∃ a, act O g (std K N ϖ a) = L := by
+  obtain ⟨n, hn⟩ := Set.mem_iUnion.1 hL
+  induction n generalizing L with
+  | zero =>
+    rw [ball_zero] at hn
+    exact ⟨1, one_mem _, 0, by rw [act_one, std_zero, hn]⟩
+  | succ m ih =>
+    let J := 𝔪 ^ m • L₀ O K N
+    let C := colon 𝔪 (L₀ O K N) m
+    let L₁ := L ⊔ J
+    let L₂ := L₁ ⊓ C
+    have hJC : J ≤ C := le_colon.2 ((smul_mono_right _ (LatticeComplex.pow_smul_le _ _)).trans (LatticeComplex.pow_smul_le _ _))
+    have hL₂ : L₂ ∈ ball 𝔪 (L₀ O K N) m :=
+      ⟨le_inf le_sup_right hJC, (smul_mono_right _ inf_le_right).trans (le_colon.1 le_rfl)⟩
+    have h21 : 𝔪 • L₁ ≤ L₂ := by
+      refine le_inf Submodule.smul_le_right (le_colon.2 ?_)
+      rw [pow_smul_smul, Submodule.smul_sup]
+      exact sup_le hn.2 ((smul_mono_right _ (LatticeComplex.pow_smul_le _ _)).trans (LatticeComplex.pow_smul_le _ _))
+    have h1L : 𝔪 • L₁ ≤ L := by
+      rw [Submodule.smul_sup, pow_succ_smul]
+      exact sup_le Submodule.smul_le_right hn.1
+    obtain ⟨g, hg, c, hc⟩ := ih (ball_subset m hL₂) hL₂
+    -- `L₁` lies above `L₂ = g • std c`
+    have hX₁lo : std K N ϖ c ≤ act O g⁻¹ L₁ := by
+      rw [← act_inv_act g (std K N ϖ c), hc]; exact act_mono inf_le_left
+    have hX₁hi : 𝔪 • act O g⁻¹ L₁ ≤ std K N ϖ c := by
+      rw [← act_smul, ← act_inv_act g (std K N ϖ c), hc]; exact act_mono h21
+    obtain ⟨h, hh, c₁, hc₁⟩ := exists_act_std_of_le ϖ hmax hN G hG (b := c + N)
+      (by rw [smul_std ϖ hmax hN, add_sub_cancel_right]; exact hX₁lo)
+      (le_std_add ϖ hmax hN hX₁hi)
+    have hL₁ : act O (g * h) (std K N ϖ c₁) = L₁ := by
+      rw [act_mul, hc₁, ← act_mul, mul_inv_cancel, act_one]
+    -- `L` lies below `L₁ = (g h) • std c₁`
+    obtain ⟨h', hh', c₂, hc₂⟩ := exists_act_std_of_le ϖ hmax hN G hG (b := c₁)
+      (X := act O (g * h)⁻¹ L)
+      (by rw [← act_inv_act (g * h) (std K N ϖ c₁), hL₁, ← act_smul]; exact act_mono h1L)
+      (by rw [← act_inv_act (g * h) (std K N ϖ c₁), hL₁]; exact act_mono le_sup_left)
+    exact ⟨g * h * h', mul_mem (mul_mem hg hh) hh', c₂, by
+      rw [act_mul, hc₂, ← act_mul, mul_inv_cancel, act_one]⟩
+
 end LatticeOrbits
