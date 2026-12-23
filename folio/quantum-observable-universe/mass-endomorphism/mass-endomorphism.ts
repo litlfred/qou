@@ -105,6 +105,8 @@ export default chapter({
         "drinfeld-kohno-theorem",
         "pentagon-pachner-moebius",
         "tetrahedral-net-symmetry",
+        "quantum-six-j-identities",
+        "quantum-six-j-identities-proof",
         "categorical-mass-markov",
         "kz-connection-sl2",
         "categorical-mass-markov-proof",
