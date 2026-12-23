@@ -10,10 +10,10 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "88b5efcdd49d",
-          "ts": "0fc1ec563f4a",
-          "lean": "757199f0340a",
-          "lean_statement": "06976103dfb0"
+          "md": "5f5a091f8779",
+          "ts": "bb5e4b1ac87f",
+          "lean": "ef42b39bde71",
+          "lean_statement": "e559a51926e4"
         },
         "result": "pass",
         "reviewer": {
@@ -21,9 +21,9 @@
           "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T03:52:28.825Z",
-        "reviewed_sha": "665fc94638f55fc12dcd72261310999f5f3a28e5",
-        "notes": "Read against arnold_sphere (ArnoldTheorem.lean) and exists_int_chartOrbit (ArnoldInteger.lean). Volume form rho*det(x,.,.,.) with rho>0 C^1, potential a C^2, existence of the flow, null orbit of the pole, chord-closed orbits in the stereographic chart, L^1 convergence as S,T go to infinity independently, integral of the limit = helicity for every C^2 potential. Lean fixes the pole (0,0,0,1) and data extended to R^4; the text reduces to this by a rotation and by extension. Proof steps match the lemmas named in the last paragraph."
+        "reviewed_at": "2026-12-23T04:17:55.603Z",
+        "reviewed_sha": "e3ae05696a6b5de1a7ba2b1f34eb98a07cbd3fd7",
+        "notes": "Read against arnold_sphere_paths and arnold_sphere (ArnoldTheorem.lean), ShortPaths and chords (TrackLinking.lean), exists_int_chartOrbit (ArnoldInteger.lean). Volume form rho*det(x,.,.,.) with rho>0 C^1, potential a C^2, existence of the flow, null orbit of the pole, orbits closed by any measurable system of short paths with a uniform bound for the round length and for the absolute Gauss integral of two paths, L^1 convergence as S,T go to infinity independently, one limit for all systems, integral = helicity for every C^2 potential. Lean asks for less than absolute continuity (a derivative at almost every time and the bounds). Lean fixes the pole (0,0,0,1) and data extended to R^4; the text reduces to this by a rotation and by extension. The integer statement is claimed and proved for segments."
       }
     ]
   }
