@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:25:00Z
-updated_at: 2026-12-23T06:10:00Z
+updated_at: 2026-12-23T06:50:00Z
 parent: qou-g7f9
 ---
 
@@ -98,7 +98,7 @@ Local branches, only in git bundles in the project files, `borel-rank-lean/`. No
   - A9 of the Milnor-Moore plan: `MathlibExt/SimplicialModuleHomology` (`SimplicialModule.exists_homologyMap_eq`, `exists_homology`).
   - A11: `MathlibExt/PrimitiveElementary` (`KTheory.primitiveHomologyEquiv`): for n >= 2 the primitive parts of H_n(E(R); k) and H_n(GL(R); k) agree, every ring R, k a commutative semisimple Q-algebra. It rests on `KanComplex/GroupExtension` and `GroupExtensionHomology` (extensions with the same quotient), `HomologyConjugate` (`homologyMap_eq_of_conj`), `BlockEmbedding` (`exists_blockSum_conj`: block sums along two injections are conjugate on finite sets by an element of E(R)), `PrimitiveProduct`, `PrimitiveExtension`, `FreeSubgroupFiniteIndex`.
 
-Axioms: propext, Classical.choice, Quot.sound. No sorry. `kan-homology` at 7ed8168df8 passes lint, the KG check and the local-classical ratchet; the full strangler run is not finished. `KanComplex/FiniteCovering` proves conjugation invariance and the finite index step by homotopies and a transfer on simplices, so no equality of group elements is decided. Slice 18 (64e6a1d2cf, now on `claude/project-thread-uq78o9`) passes the KG check; its strangler run is not finished.
+Axioms: propext, Classical.choice, Quot.sound. No sorry. `kan-homology` at 7ed8168df8 passes lint, the KG check and the strangler ratchets (against its base branches). `KanComplex/FiniteCovering` proves conjugation invariance and the finite index step by homotopies and a transfer on simplices, so no equality of group elements is decided. Slice 18 is on `claude/project-thread-uq78o9` (30d9438311), which passes lint, KG and strangler; `counts_placeField` became `LieCohomology.counts_sum`. Slice 17 (362c78b6e5): KG passes; the strangler finds three crossings, none in its own 20 files, all in files of the de Rham branch.
 
 What is left:
 
