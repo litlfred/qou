@@ -1,7 +1,7 @@
 ---
 # qou-2ilf
 title: Prove cited result arxiv-math-0612655v1#theorem:1 (butruille2010) in Lean
-status: todo
+status: in-progress
 type: task
 tags:
     - cited-result
@@ -23,3 +23,6 @@ Statement as extracted (may be garbled by PDF extraction): Nearly Kahler, 6-dime
 - [ ] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+2026-12-23 17:40Z: claimed by the thread "Prove hydrogen spectrum is complete" (branch claude/project-thread-5b6um8).
+This id is also used by beans/defs/qou-2ilf.md (icosahedral lift), which is a different, completed or running task.
