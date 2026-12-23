@@ -35,6 +35,8 @@ export default chapter({
         "colour-singlet-flavour-generator-scope",
         "colour-singlet-exterior-flavour-symmetric",
         "colour-singlet-exterior-flavour-symmetric-proof",
+        "quantum-skew-howe-duality",
+        "quantum-skew-howe-duality-proof",
         "colour-relabel-singlet",
         "colour-relabel-singlet-proof",
         "colour-braid-commuting-singlet",
