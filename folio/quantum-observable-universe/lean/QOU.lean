@@ -546,6 +546,7 @@ import MathlibExt.PosSemidefDiagZero
 import MathlibExt.QBesselContiguityRecurrence
 import MathlibExt.QCharacter
 import MathlibExt.QuadraticIrrationalBadlyApproximable
+import MathlibExt.QuantumDilogFunctionalEquation
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.DeckInvolution
 import MathlibExt.DomainWallZeroMode
@@ -639,6 +640,7 @@ import QCalculus.HabiroTailCorollaries
 import QCalculus.HabiroTailStar
 import QCalculus.HabiroTrefoil
 import QCalculus.HabiroTrefoilUniversal
+import QCalculus.MasbaumHabiroFormula
 import QCalculus.MasbaumTwistCoefficient
 import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QBorelKernel
@@ -712,6 +714,9 @@ import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 import QOU.BraidsAndKnots.CupChangeOfGenerators
 import QOU.BraidsAndKnots.TraceSideCatalan
+import QOU.BraidsAndKnots.TranCables
+import QOU.BraidsAndKnots.NguyenTranTorus
+import BraidKnotOctonion.BringHulekCraig
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import QOU.BraidsAndKnots.FigureEightSelfDuality
@@ -4675,6 +4680,8 @@ import QOU.Transcendental.MassTheory.MobiusMutualChannel.ZeroMeanMutualKernelNot
 import QOU.Transcendental.MassTheory.MobiusMutualChannel.ZeroMeanMutualKernelWIntegralZero
 import QOU.Transcendental.MassTheory.A4InterfaceMagnitude
 import QOU.Transcendental.MassTheory.AndersenMistegardBorel
+import QOU.Transcendental.MassTheory.AndersenMistegardBorel.AndersenMistegardThm2
+import QOU.Transcendental.MassTheory.AndersenMistegardBorel.PoleSetNeLiteral
 import QOU.Transcendental.MassTheory.ArchimedeanLimitAboveOne
 import QOU.Transcendental.MassTheory.ArchimedeanLimitBand
 import QOU.Transcendental.MassTheory.ArchimedeanLimitDomain
