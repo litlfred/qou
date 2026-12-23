@@ -34,24 +34,24 @@ open QOU.SchurWeyl.QuantumGL (raiseOp siteOp kap single_apply' content hwSpace I
 open QOU.Mathlib (StandardYoungTableau)
 open QOU.SchurWeyl.QuantumGLRing (hwSpaceOf weightEnd raiseEnd endOf_apply weightEnd_apply)
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## The two models agree -/
 
 theorem phiN_eq_prod (q : R) {n : ℕ} (k : Fin (n + 1)) (b : Fin (n + 1) → Fin 2) :
-    phiN q k b = ∏ l ∈ Finset.Ioi k, kap (d := 2) q q⁻¹ 0 1 (b l) := by
+    phiN q k b = ∏ l ∈ Finset.Ioi k, kap (d := 2) q (Ring.inverse q) 0 1 (b l) := by
   rw [phiN, ← Finset.prod_filter]
   refine Finset.prod_congr (by ext l; simp) fun l _ => ?_
   rcases Fin.exists_fin_two.mp ⟨b l, rfl⟩ with h | h <;> simp [h, ki, kap]
 
 /-- **The raising operator of the tensor model is `E₀₁` of the `gl_2` model.** -/
 theorem Em_eq_raiseOp (q : R) (n : ℕ) :
-    Em q n = raiseOp (d := 2) (n := n + 1) q q⁻¹ 0 1 := by
+    Em q n = raiseOp (d := 2) (n := n + 1) q (Ring.inverse q) 0 1 := by
   ext a b
   rw [Em_apply']
-  have hr : raiseOp (d := 2) (n := n + 1) q q⁻¹ 0 1 a b = ∑ k,
+  have hr : raiseOp (d := 2) (n := n + 1) q (Ring.inverse q) 0 1 a b = ∑ k,
       if (∀ l, l ≠ k → a l = b l) then
-        (if a k = 1 ∧ b k = 0 then (1 : R) else 0) * ∏ l ∈ Finset.Ioi k, kap q q⁻¹ 0 1 (b l)
+        (if a k = 1 ∧ b k = 0 then (1 : R) else 0) * ∏ l ∈ Finset.Ioi k, kap q (Ring.inverse q) 0 1 (b l)
       else 0 := by
     unfold raiseOp siteOp
     erw [Finset.sum_apply, Finset.sum_apply]
@@ -83,7 +83,7 @@ theorem Em_eq_raiseOp (q : R) (n : ℕ) :
 
 /-- **The strand braidings of the tensor model are the `gl_2` Jimbo braidings.** -/
 theorem S_eq_strandBraid (q : R) {N i : ℕ} (h : i < N) :
-    S q N i = QOU.IwahoriHecke.TensorEmbedGL.strandBraid (d := 2) q q⁻¹ (⟨i, h⟩ : Fin N) := by
+    S q N i = QOU.IwahoriHecke.TensorEmbedGL.strandBraid (d := 2) q (Ring.inverse q) (⟨i, h⟩ : Fin N) := by
   rw [S_of_lt q h]
   rfl
 
@@ -126,12 +126,12 @@ theorem El_apply (q : R) {n w : ℕ} (v : St n w → R) (a : St n (w + 1)) :
 
 theorem raiseEnd_apply_eq (q : R) {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R)
     (a : Fin (n + 1) → Fin 2) :
-    raiseEnd (d := 2) q q⁻¹ (n + 1) 0 1 f a = ∑ b, Em q n a b * f b := by
+    raiseEnd (d := 2) q (Ring.inverse q) (n + 1) 0 1 f a = ∑ b, Em q n a b * f b := by
   rw [raiseEnd, endOf_apply, Em_eq_raiseOp]
 
 /-- `E` of an extension by zero is the extension of `E`. -/
 theorem raiseEnd_extZ (q : R) {n w : ℕ} (v : St n w → R) (a : Fin (n + 1) → Fin 2) :
-    raiseEnd (d := 2) q q⁻¹ (n + 1) 0 1 (extZ n w v) a
+    raiseEnd (d := 2) q (Ring.inverse q) (n + 1) 0 1 (extZ n w v) a
       = if h : ones a = w + 1 then El q n w v ⟨a, h⟩ else 0 := by
   rw [raiseEnd_apply_eq, sum_over_weight _ w fun b hb => by simp [extZ_apply, hb]]
   split_ifs with h
@@ -148,7 +148,7 @@ theorem pairs_two {i j : Fin 2} (hij : (j : ℕ) = i + 1) : i = 0 ∧ j = 1 := b
     rcases Fin.exists_fin_two.mp ⟨j, rfl⟩ with hj | hj <;> subst hi hj <;> simp_all
 
 theorem extZ_mem (q : R) {n j : ℕ} (hj : j ≤ n + 1) (v : Wmod q n j) :
-    extZ n (n + 1 - j) v ∈ hwSpaceOf (d := 2) q q⁻¹ n (twoWeight n j) := by
+    extZ n (n + 1 - j) v ∈ hwSpaceOf (d := 2) q (Ring.inverse q) n (twoWeight n j) := by
   refine ⟨funext fun b => ?_, fun i k hik => ?_⟩
   · rw [weightEnd_apply]
     by_cases h : content b = twoWeight n j
@@ -163,14 +163,14 @@ theorem extZ_mem (q : R) {n j : ℕ} (hj : j ≤ n + 1) (v : Wmod q n j) :
     · rfl
 
 theorem support_of_mem {q : R} {n j : ℕ} (hj : j ≤ n + 1) {f : (Fin (n + 1) → Fin 2) → R}
-    (hf : f ∈ hwSpaceOf (d := 2) q q⁻¹ n (twoWeight n j)) (b : Fin (n + 1) → Fin 2)
+    (hf : f ∈ hwSpaceOf (d := 2) q (Ring.inverse q) n (twoWeight n j)) (b : Fin (n + 1) → Fin 2)
     (hb : ones b ≠ n + 1 - j) : f b = 0 := by
   have h := congrFun hf.1 b
   rw [weightEnd_apply, if_neg (by rwa [content_eq_twoWeight_iff hj])] at h
   exact h.symm
 
 theorem restrict_mem {q : R} {n j : ℕ} (hj : j ≤ n + 1) {f : (Fin (n + 1) → Fin 2) → R}
-    (hf : f ∈ hwSpaceOf (d := 2) q q⁻¹ n (twoWeight n j)) :
+    (hf : f ∈ hwSpaceOf (d := 2) q (Ring.inverse q) n (twoWeight n j)) :
     (fun s : St n (n + 1 - j) => f s.1) ∈ Wmod q n j := by
   show El q n (n + 1 - j) _ = 0
   funext a
@@ -180,10 +180,10 @@ theorem restrict_mem {q : R} {n j : ℕ} (hj : j ≤ n + 1) {f : (Fin (n + 1) �
   rfl
 
 /-- **`W_{r,j} ≅ HW_{(j, r−j)}` by extension by zero**, over any field. -/
-noncomputable def wmodEquiv (q : R) (n j : ℕ) (hj : j ≤ n + 1) :
+noncomputable def wmodEquiv {R : Type*} [Field R] (q : R) (n j : ℕ) (hj : j ≤ n + 1) :
     Wmod q n j ≃ₗ[R] hwSpace (d := 2) q n (twoWeight n j) where
-  toFun v := ⟨extZ n (n + 1 - j) v, by rw [← hwSpaceOf_inv_eq]; exact extZ_mem q hj v⟩
-  invFun f := ⟨fun s => f.1 s.1, restrict_mem hj (by rw [hwSpaceOf_inv_eq]; exact f.2)⟩
+  toFun v := ⟨extZ n (n + 1 - j) v, by rw [← hwSpaceOf_inv_eq, ← Ring.inverse_eq_inv]; exact extZ_mem q hj v⟩
+  invFun f := ⟨fun s => f.1 s.1, restrict_mem hj (by rw [Ring.inverse_eq_inv, hwSpaceOf_inv_eq]; exact f.2)⟩
   map_add' v v' := Subtype.ext (by
     show extZ n (n + 1 - j) ((v + v' : Wmod q n j) : St n (n + 1 - j) → R) = _
     rw [Submodule.coe_add, map_add]; rfl)
@@ -196,9 +196,9 @@ noncomputable def wmodEquiv (q : R) (n j : ℕ) (hj : j ≤ n + 1) :
     rw [extZ_apply]
     split_ifs with h
     · rfl
-    · exact (support_of_mem hj (by rw [hwSpaceOf_inv_eq]; exact f.2) b h).symm)
+    · exact (support_of_mem hj (by rw [Ring.inverse_eq_inv, hwSpaceOf_inv_eq]; exact f.2) b h).symm)
 
-@[simp] theorem wmodEquiv_apply_coe (q : R) {n j : ℕ} (hj : j ≤ n + 1) (v : Wmod q n j) :
+@[simp] theorem wmodEquiv_apply_coe {R : Type*} [Field R] (q : R) {n j : ℕ} (hj : j ≤ n + 1) (v : Wmod q n j) :
     (wmodEquiv q n j hj v : (Fin (n + 1) → Fin 2) → R) = extZ n (n + 1 - j) v := rfl
 
 /-! ## The Specht identification -/
@@ -230,7 +230,7 @@ a field of characteristic `0`, `q ≠ 0` not a root of unity, `2j ≤ r = n + 1`
 linear isomorphism `e : W_{r,j} ≃ S_{λ(μ)}` such that, for every `z ∈ H_r(q)` acting on
 `W_{r,j}` through the Jimbo braidings (the strand braidings `S` of the tensor model),
 `e (z · v) = ρ_{λ(μ)}(z) e(v)`. -/
-theorem wmod_equiv_specht [CharZero R] (q : R) (hq : q ≠ 0)
+theorem wmod_equiv_specht {R : Type*} [Field R] [CharZero R] (q : R) (hq : q ≠ 0)
     (hgen : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n j : ℕ) (hj : 2 * j ≤ n + 1) :
     ∃ e : Wmod q n j ≃ₗ[R]
         (StandardYoungTableau (rowDiagram (twoWeight n j) (isDom_twoWeight hj)) → R),

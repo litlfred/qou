@@ -284,7 +284,8 @@ This is the statement bean `qou-0fmb` wants. The algebra on the left is the one 
 the proved-unique Ocneanu trace (`QOU.SchurWeyl.MarkovTraceInstance.wtrace`); the algebra
 on the right is the one `QOU/IwahoriHecke/` is built on. -/
 
-/-- **`H^skein_n(q) ≃ₐ HeckeAlgebra K q² (Aₙ n)`** over a field, for `q ≠ 0`. -/
+/-- **`H^skein_n(q) ≃ₐ HeckeAlgebra K q² (Aₙ n)`** over a field, for `q ≠ 0`.
+The form over a commutative ring, for `q * qi = 1`, is `TLKernelEquality.skeinCoxeterEquivOf`. -/
 noncomputable def skeinCoxeterEquiv {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ) :
     QOU.SchurWeyl.Hecke K q q⁻¹ n ≃ₐ[K] HeckeAlgebra K (q ^ 2) (AMat n) :=
   (QOU.SchurWeyl.skeinIwahoriEquiv (mul_inv_cancel₀ hq) n).trans (coxeterCarrierEquiv K (q ^ 2) n)
@@ -298,10 +299,12 @@ fixes `q ^ 2` — lands on that object on the nose, with no transport along `pow
 This is what makes the headline claim checkable rather than asserted: the algebra on the
 left carries the proved-unique Ocneanu trace, and the algebra on the right is the one
 `IwahoriHecke/BalancedGenerators.lean` builds its §7a generators `σ_i = qi · T_i` on. -/
-noncomputable def skeinBalancedEquiv {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ) :
-    QOU.SchurWeyl.Hecke K q q⁻¹ n ≃ₐ[K] Balanced.BalancedHecke (AMat n) q :=
-  (QOU.SchurWeyl.carrierEquiv K q q⁻¹ (q * q) q⁻¹ q n
-      (by field_simp) (by field_simp) (by field_simp)).trans
+noncomputable def skeinBalancedEquiv {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) (n : ℕ) :
+    QOU.SchurWeyl.Hecke K q (Ring.inverse q) n ≃ₐ[K] Balanced.BalancedHecke (AMat n) q :=
+  (QOU.SchurWeyl.carrierEquiv K q (Ring.inverse q) (q * q) (Ring.inverse q) q n
+      (by have h := Ring.mul_inverse_cancel q hq; grind)
+      (by have h := Ring.mul_inverse_cancel q hq; grind)
+      (by have h := Ring.mul_inverse_cancel q hq; grind)).trans
     (coxeterCarrierEquiv K (q * q) n)
 
 /-- The composite sends the skein generator `σ_i` to `q⁻¹ • T_i` — the §7a rescaling,

@@ -23,8 +23,8 @@ where `i` plays `√−1` and `r` plays `1/√3`), define
   `Σ_e (f^{abe} f^{ecd} + f^{bce} f^{ead} + f^{cae} f^{ebd}) = 0`, from the matrix Jacobi identity
   and completeness.
 
-Base ring (§7c): a generic field of characteristic zero containing `i` (`i² = −1`) and `r`
-(`r² = 1/3`), as in the Fierz file. No `ℂ` is fixed.
+Base ring (§7c): a commutative ring in which `2` is a unit, containing `i` (`i² = −1`) and `r`
+(`3r² = 1`), as in the Fierz file. No `ℂ` is fixed.
 
 ## Scope
 
@@ -61,14 +61,14 @@ theorem matrix_jacobi (A B C : Matrix n n K) :
 
 end Generic
 
-variable {K : Type*} [Field K] (i r : K)
+variable {K : Type*} [CommRing K] (i r : K)
 
 /-- The structure constants `f^{abc} = −2i tr([T^a,T^b] T^c)`. -/
-def f (a b c : Fin 8) : K :=
+noncomputable def f (a b c : Fin 8) : K :=
   -2 * i * trace ((gellMann i r a * gellMann i r b - gellMann i r b * gellMann i r a) * gellMann i r c)
 
 /-- The symmetric constants `d^{abc} = 2 tr({T^a,T^b} T^c)`. -/
-def d (a b c : Fin 8) : K :=
+noncomputable def d (a b c : Fin 8) : K :=
   2 * trace ((gellMann i r a * gellMann i r b + gellMann i r b * gellMann i r a) * gellMann i r c)
 
 theorem f_antisymm (a b c : Fin 8) : f i r a b c = - f i r b a c := by
@@ -86,16 +86,20 @@ theorem d_symm (a b c : Fin 8) : d i r a b c = d i r b a c := by
 theorem d_cyclic (a b c : Fin 8) : d i r a b c = d i r b c a := by
   unfold d; rw [trace_anticomm_mul_cyclic]
 
-variable [CharZero K] (hi : i ^ 2 = -1) (hr : r ^ 2 = (3 : K)⁻¹)
-include hi hr
+variable (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K)) (hr : 3 * r ^ 2 = 1)
+include hi h2 hr
 
 set_option maxHeartbeats 2000000 in
 /-- **Orthonormality** `tr(T^a T^b) = δ^{ab}/2`. -/
 theorem trace_gellMann_mul (a b : Fin 8) :
-    trace (gellMann i r a * gellMann i r b) = if a = b then (2 : K)⁻¹ else 0 := by
+    trace (gellMann i r a * gellMann i r b) = if a = b then Ring.inverse (2 : K) else 0 := by
+  have e2 := Ring.mul_inverse_cancel (2 : K) h2
+  unfold gellMann
+  generalize Ring.inverse (2 : K) = h at e2 ⊢
+  have hu : IsUnit (12 : K) := isUnit_of_mul_eq_one _ (h ^ 2 * r ^ 2) (by
+    linear_combination 3 * r ^ 2 * (2 * h + 1) * e2 + hr)
   fin_cases a <;> fin_cases b <;>
-    simp [gellMann, trace, Fin.sum_univ_three] <;> ring_nf <;>
-    simp only [hi, hr] <;> ring_nf
+    simp [trace, Fin.sum_univ_three] <;> refine hu.mul_left_cancel ?_ <;> grind
 
 /-- **Completeness**: a traceless `3 × 3` matrix is `X = 2 Σ_e tr(X T^e) T^e`. -/
 theorem expand_traceless (X : Matrix (Fin 3) (Fin 3) K) (htr : trace X = 0) :
@@ -110,10 +114,16 @@ theorem expand_traceless (X : Matrix (Fin 3) (Fin 3) K) (htr : trace X = 0) :
   rw [Finset.sum_comm]
   simp_rw [fun a => Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
     (f := fun (e : Fin 8) (b : Fin 3) => X a b * (gellMann i r e b a * gellMann i r e c d'))]
-  simp_rw [← Finset.mul_sum, fierz i r hi hr]
+  simp_rw [← Finset.mul_sum, fierz i r hi h2 hr]
+  have e2 := Ring.mul_inverse_cancel (2 : K) h2
+  have e3 : 3 * Ring.inverse (3 : K) = 1 :=
+    Ring.mul_inverse_cancel _ (isUnit_of_mul_eq_one _ _ hr)
+  generalize Ring.inverse (2 : K) = h at e2 ⊢
+  generalize Ring.inverse (3 : K) = t at e3 ⊢
+  have hu : IsUnit (3 : K) := isUnit_of_mul_eq_one _ _ hr
   have htr' : X 0 0 + X 1 1 + X 2 2 = 0 := by simpa [trace, Fin.sum_univ_three] using htr
   fin_cases c <;> fin_cases d' <;> simp [Fin.sum_univ_three] <;>
-    first | ring1 | linear_combination (3 : K)⁻¹ * htr'
+    refine hu.mul_left_cancel ?_ <;> grind
 
 /-- **Commutator expansion** `[T^a, T^b] = i Σ_e f^{abe} T^e`. -/
 theorem comm_gellMann_expand (a b : Fin 8) :
@@ -121,7 +131,7 @@ theorem comm_gellMann_expand (a b : Fin 8) :
       = ∑ e, (i * f i r a b e) • gellMann i r e := by
   have htr : trace (gellMann i r a * gellMann i r b - gellMann i r b * gellMann i r a) = 0 := by
     rw [trace_sub, trace_mul_comm, sub_self]
-  conv_lhs => rw [expand_traceless i r hi hr _ htr]
+  conv_lhs => rw [expand_traceless i r hi h2 hr _ htr]
   rw [Finset.smul_sum]
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [smul_smul]; congr 1
@@ -139,7 +149,7 @@ theorem jacobi_f (a b c d' : Fin 8) :
   have step : ∀ x y z, -2 * i * trace (((T x * T y - T y * T x) * T z - T z * (T x * T y - T y * T x))
       * T d') = i * ∑ e, f i r x y e * f i r e z d' := by
     intro x y z
-    rw [comm_gellMann_expand i r hi hr x y, Finset.sum_mul, Finset.mul_sum, ← Finset.sum_sub_distrib,
+    rw [comm_gellMann_expand i r hi h2 hr x y, Finset.sum_mul, Finset.mul_sum, ← Finset.sum_sub_distrib,
       Finset.sum_mul, trace_sum, Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun e _ => ?_
     rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, smul_mul_assoc, trace_smul, smul_eq_mul]
@@ -148,8 +158,6 @@ theorem jacobi_f (a b c d' : Fin 8) :
   simp only [add_mul, trace_add, mul_add, zero_mul, trace_zero, mul_zero] at hjac
   rw [step a b c, step b c a, step c a b, ← mul_add, ← mul_add, ← Finset.sum_add_distrib,
     ← Finset.sum_add_distrib] at hjac
-  have hi0 : i ≠ 0 := by
-    rintro rfl; norm_num at hi
-  exact (mul_eq_zero.mp hjac).resolve_left hi0
+  exact (isUnit_of_mul_eq_one i (-i) (by linear_combination -hi)).mul_right_eq_zero.mp hjac
 
 end QOU.QFTMath.Su3

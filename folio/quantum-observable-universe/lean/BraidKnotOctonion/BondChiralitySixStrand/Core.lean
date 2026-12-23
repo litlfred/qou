@@ -1,3 +1,4 @@
+import MathlibExt.UnitSpecialization
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.FieldSimp
@@ -18,7 +19,7 @@ namespace QOU.BraidsAndKnots.BondChiralitySixStrand
 
 open Matrix
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 set_option linter.unusedVariables false
 set_option maxHeartbeats 1000000
@@ -27,18 +28,18 @@ set_option maxHeartbeats 1000000
 abbrev Letter := Fin 5 × Bool
 
 /-- `Ř` on strands `i, i+1` of `(C²)^{⊗6}`, as a `64 × 64` matrix (column `s` is `Ř e_s`). -/
-def gen64 (q : R) (i : ℕ) : Matrix (Fin 64) (Fin 64) R := fun t s =>
+noncomputable def gen64 (q : R) (i : ℕ) : Matrix (Fin 64) (Fin 64) R := fun t s =>
   if s.val.testBit i = s.val.testBit (i + 1) then (if t = s then q else 0)
   else if s.val.testBit i = false then (if t.val = s.val ^^^ (3 <<< i) then 1 else 0)
-  else (if t.val = s.val ^^^ (3 <<< i) then 1 else 0) + (if t = s then q - q⁻¹ else 0)
+  else (if t.val = s.val ^^^ (3 <<< i) then 1 else 0) + (if t = s then q - Ring.inverse q else 0)
 
 /-- A letter on the full space; the inverse crossing is `σ_i⁻¹ = σ_i − h`. -/
-def g64 (q : R) : Letter → Matrix (Fin 64) (Fin 64) R
+noncomputable def g64 (q : R) : Letter → Matrix (Fin 64) (Fin 64) R
   | (i, false) => gen64 q i.val
-  | (i, true) => gen64 q i.val - (q - q⁻¹) • 1
+  | (i, true) => gen64 q i.val - (q - Ring.inverse q) • 1
 
 /-- A braid word on the full space (product in list order). -/
-def word64 (q : R) : List Letter → Matrix (Fin 64) (Fin 64) R
+noncomputable def word64 (q : R) : List Letter → Matrix (Fin 64) (Fin 64) R
   | [] => 1
   | l :: w => g64 q l * word64 q w
 
@@ -102,11 +103,11 @@ theorem closed_g64 (idx : Fin d → Fin 64) (hsc : ∀ i : Fin 5, SwapClosed idx
     exact closed_gen64 idx i.val (hsc i) q s k hs
 
 /-- A letter restricted to the subspace. -/
-def gW (q : R) (idx : Fin d → Fin 64) (l : Letter) : Matrix (Fin d) (Fin d) R :=
+noncomputable def gW (q : R) (idx : Fin d → Fin 64) (l : Letter) : Matrix (Fin d) (Fin d) R :=
   (g64 q l).submatrix idx idx
 
 /-- A word restricted to the subspace (product in list order). -/
-def wordW (q : R) (idx : Fin d → Fin 64) : List Letter → Matrix (Fin d) (Fin d) R
+noncomputable def wordW (q : R) (idx : Fin d → Fin 64) : List Letter → Matrix (Fin d) (Fin d) R
   | [] => 1
   | l :: w => gW q idx l * wordW q idx w
 
@@ -137,7 +138,7 @@ theorem diag_word (q : R) (idx : Fin d → Fin 64) (hinj : Function.Injective id
 /-- The inverse letter on the subspace is the forward letter minus `h`. -/
 theorem gW_inv_mulVec (q : R) (idx : Fin d → Fin 64) (hinj : Function.Injective idx) (i : Fin 5)
     (v : Fin d → R) :
-    (gW q idx (i, true)).mulVec v = fun t => (gW q idx (i, false)).mulVec v t - (q - q⁻¹) * v t := by
+    (gW q idx (i, true)).mulVec v = fun t => (gW q idx (i, false)).mulVec v t - (q - Ring.inverse q) * v t := by
   funext t
   simp only [gW, g64, Matrix.mulVec, dotProduct, Matrix.submatrix_apply, Matrix.sub_apply,
     Matrix.smul_apply, Matrix.one_apply, hinj.eq_iff, sub_mul, Finset.sum_sub_distrib, smul_eq_mul,
@@ -148,6 +149,19 @@ theorem wordW_mulVec_cons (q : R) (idx : Fin d → Fin 64) (l : Letter) (w : Lis
     (v : Fin d → R) :
     (wordW q idx (l :: w)).mulVec v = (gW q idx l).mulVec ((wordW q idx w).mulVec v) := by
   simp [wordW, Matrix.mulVec_mulVec]
+
+/-- Words commute with ring homomorphisms, for a unit `q`. -/
+theorem word64_map {S : Type*} [CommRing S] (f : R →+* S) {q : R} (hq : IsUnit q)
+    (w : List Letter) (s t : Fin 64) : f (word64 q w s t) = word64 (f q) w s t := by
+  have hi := map_ringInverse f hq
+  induction w generalizing s t with
+  | nil => simp only [word64, Matrix.one_apply, apply_ite f, map_one, map_zero]
+  | cons l w ih =>
+    obtain ⟨i, b⟩ := l
+    have hg : ∀ a c, f (g64 q (i, b) a c) = g64 (f q) (i, b) a c := fun a c => by
+      cases b <;> simp only [g64, gen64, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply,
+        smul_eq_mul, map_sub, map_mul, map_add, apply_ite f, map_one, map_zero, hi]
+    simp only [word64, Matrix.mul_apply, map_sum, map_mul, hg, ih]
 
 theorem wordW_nil (q : R) (idx : Fin d → Fin 64) : wordW q idx [] = 1 := rfl
 
@@ -165,40 +179,40 @@ theorem idx1_inj : Function.Injective idx1 := by decide
 theorem idx1_sc : ∀ i : Fin 5, SwapClosed idx1 i.val := by unfold SwapClosed; decide +kernel
 
 /-- `σ_0` on the 1-zero weight space, row by row. -/
-def act1_0 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![q * v 0, q * v 1, q * v 2, q * v 3, v 5 + (q - q⁻¹) * v 4, v 4]
+noncomputable def act1_0 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![q * v 0, q * v 1, q * v 2, q * v 3, v 5 + (q - Ring.inverse q) * v 4, v 4]
 theorem bridge1_0 (q : R) (v : Fin 6 → R) :
     (gW q idx1 (0, false)).mulVec v = act1_0 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx1, act1_0] <;> (try ring)
 
 /-- `σ_1` on the 1-zero weight space, row by row. -/
-def act1_1 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![q * v 0, q * v 1, q * v 2, v 4 + (q - q⁻¹) * v 3, v 3, q * v 5]
+noncomputable def act1_1 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![q * v 0, q * v 1, q * v 2, v 4 + (q - Ring.inverse q) * v 3, v 3, q * v 5]
 theorem bridge1_1 (q : R) (v : Fin 6 → R) :
     (gW q idx1 (1, false)).mulVec v = act1_1 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx1, act1_1] <;> (try ring)
 
 /-- `σ_2` on the 1-zero weight space, row by row. -/
-def act1_2 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![q * v 0, q * v 1, v 3 + (q - q⁻¹) * v 2, v 2, q * v 4, q * v 5]
+noncomputable def act1_2 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![q * v 0, q * v 1, v 3 + (q - Ring.inverse q) * v 2, v 2, q * v 4, q * v 5]
 theorem bridge1_2 (q : R) (v : Fin 6 → R) :
     (gW q idx1 (2, false)).mulVec v = act1_2 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx1, act1_2] <;> (try ring)
 
 /-- `σ_3` on the 1-zero weight space, row by row. -/
-def act1_3 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![q * v 0, v 2 + (q - q⁻¹) * v 1, v 1, q * v 3, q * v 4, q * v 5]
+noncomputable def act1_3 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![q * v 0, v 2 + (q - Ring.inverse q) * v 1, v 1, q * v 3, q * v 4, q * v 5]
 theorem bridge1_3 (q : R) (v : Fin 6 → R) :
     (gW q idx1 (3, false)).mulVec v = act1_3 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx1, act1_3] <;> (try ring)
 
 /-- `σ_4` on the 1-zero weight space, row by row. -/
-def act1_4 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![v 1 + (q - q⁻¹) * v 0, v 0, q * v 2, q * v 3, q * v 4, q * v 5]
+noncomputable def act1_4 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![v 1 + (q - Ring.inverse q) * v 0, v 0, q * v 2, q * v 3, q * v 4, q * v 5]
 theorem bridge1_4 (q : R) (v : Fin 6 → R) :
     (gW q idx1 (4, false)).mulVec v = act1_4 q v := by
   funext t; fin_cases t <;>
@@ -212,40 +226,40 @@ theorem idx2_inj : Function.Injective idx2 := by decide
 theorem idx2_sc : ∀ i : Fin 5, SwapClosed idx2 i.val := by unfold SwapClosed; decide +kernel
 
 /-- `σ_0` on the 2-zero weight space, row by row. -/
-def act2_0 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![q * v 0, q * v 1, q * v 2, v 4 + (q - q⁻¹) * v 3, v 3, q * v 5, q * v 6, v 8 + (q - q⁻¹) * v 7, v 7, q * v 9, v 11 + (q - q⁻¹) * v 10, v 10, v 13 + (q - q⁻¹) * v 12, v 12, q * v 14]
+noncomputable def act2_0 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![q * v 0, q * v 1, q * v 2, v 4 + (q - Ring.inverse q) * v 3, v 3, q * v 5, q * v 6, v 8 + (q - Ring.inverse q) * v 7, v 7, q * v 9, v 11 + (q - Ring.inverse q) * v 10, v 10, v 13 + (q - Ring.inverse q) * v 12, v 12, q * v 14]
 theorem bridge2_0 (q : R) (v : Fin 15 → R) :
     (gW q idx2 (0, false)).mulVec v = act2_0 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx2, act2_0] <;> (try ring)
 
 /-- `σ_1` on the 2-zero weight space, row by row. -/
-def act2_1 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![q * v 0, q * v 1, v 3 + (q - q⁻¹) * v 2, v 2, q * v 4, q * v 5, v 7 + (q - q⁻¹) * v 6, v 6, q * v 8, v 10 + (q - q⁻¹) * v 9, v 9, q * v 11, q * v 12, v 14 + (q - q⁻¹) * v 13, v 13]
+noncomputable def act2_1 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![q * v 0, q * v 1, v 3 + (q - Ring.inverse q) * v 2, v 2, q * v 4, q * v 5, v 7 + (q - Ring.inverse q) * v 6, v 6, q * v 8, v 10 + (q - Ring.inverse q) * v 9, v 9, q * v 11, q * v 12, v 14 + (q - Ring.inverse q) * v 13, v 13]
 theorem bridge2_1 (q : R) (v : Fin 15 → R) :
     (gW q idx2 (1, false)).mulVec v = act2_1 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx2, act2_1] <;> (try ring)
 
 /-- `σ_2` on the 2-zero weight space, row by row. -/
-def act2_2 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![q * v 0, v 2 + (q - q⁻¹) * v 1, v 1, q * v 3, q * v 4, v 6 + (q - q⁻¹) * v 5, v 5, q * v 7, q * v 8, q * v 9, v 12 + (q - q⁻¹) * v 10, v 13 + (q - q⁻¹) * v 11, v 10, v 11, q * v 14]
+noncomputable def act2_2 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![q * v 0, v 2 + (q - Ring.inverse q) * v 1, v 1, q * v 3, q * v 4, v 6 + (q - Ring.inverse q) * v 5, v 5, q * v 7, q * v 8, q * v 9, v 12 + (q - Ring.inverse q) * v 10, v 13 + (q - Ring.inverse q) * v 11, v 10, v 11, q * v 14]
 theorem bridge2_2 (q : R) (v : Fin 15 → R) :
     (gW q idx2 (2, false)).mulVec v = act2_2 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx2, act2_2] <;> (try ring)
 
 /-- `σ_3` on the 2-zero weight space, row by row. -/
-def act2_3 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![v 1 + (q - q⁻¹) * v 0, v 0, q * v 2, q * v 3, q * v 4, q * v 5, v 9 + (q - q⁻¹) * v 6, v 10 + (q - q⁻¹) * v 7, v 11 + (q - q⁻¹) * v 8, v 6, v 7, v 8, q * v 12, q * v 13, q * v 14]
+noncomputable def act2_3 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![v 1 + (q - Ring.inverse q) * v 0, v 0, q * v 2, q * v 3, q * v 4, q * v 5, v 9 + (q - Ring.inverse q) * v 6, v 10 + (q - Ring.inverse q) * v 7, v 11 + (q - Ring.inverse q) * v 8, v 6, v 7, v 8, q * v 12, q * v 13, q * v 14]
 theorem bridge2_3 (q : R) (v : Fin 15 → R) :
     (gW q idx2 (3, false)).mulVec v = act2_3 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx2, act2_3] <;> (try ring)
 
 /-- `σ_4` on the 2-zero weight space, row by row. -/
-def act2_4 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![q * v 0, v 5 + (q - q⁻¹) * v 1, v 6 + (q - q⁻¹) * v 2, v 7 + (q - q⁻¹) * v 3, v 8 + (q - q⁻¹) * v 4, v 1, v 2, v 3, v 4, q * v 9, q * v 10, q * v 11, q * v 12, q * v 13, q * v 14]
+noncomputable def act2_4 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![q * v 0, v 5 + (q - Ring.inverse q) * v 1, v 6 + (q - Ring.inverse q) * v 2, v 7 + (q - Ring.inverse q) * v 3, v 8 + (q - Ring.inverse q) * v 4, v 1, v 2, v 3, v 4, q * v 9, q * v 10, q * v 11, q * v 12, q * v 13, q * v 14]
 theorem bridge2_4 (q : R) (v : Fin 15 → R) :
     (gW q idx2 (4, false)).mulVec v = act2_4 q v := by
   funext t; fin_cases t <;>
@@ -259,40 +273,40 @@ theorem idx4_inj : Function.Injective idx4 := by decide
 theorem idx4_sc : ∀ i : Fin 5, SwapClosed idx4 i.val := by unfold SwapClosed; decide +kernel
 
 /-- `σ_0` on the 4-zero weight space, row by row. -/
-def act4_0 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![q * v 0, v 2 + (q - q⁻¹) * v 1, v 1, v 4 + (q - q⁻¹) * v 3, v 3, q * v 5, v 7 + (q - q⁻¹) * v 6, v 6, q * v 8, q * v 9, v 11 + (q - q⁻¹) * v 10, v 10, q * v 12, q * v 13, q * v 14]
+noncomputable def act4_0 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![q * v 0, v 2 + (q - Ring.inverse q) * v 1, v 1, v 4 + (q - Ring.inverse q) * v 3, v 3, q * v 5, v 7 + (q - Ring.inverse q) * v 6, v 6, q * v 8, q * v 9, v 11 + (q - Ring.inverse q) * v 10, v 10, q * v 12, q * v 13, q * v 14]
 theorem bridge4_0 (q : R) (v : Fin 15 → R) :
     (gW q idx4 (0, false)).mulVec v = act4_0 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx4, act4_0] <;> (try ring)
 
 /-- `σ_1` on the 4-zero weight space, row by row. -/
-def act4_1 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![v 1 + (q - q⁻¹) * v 0, v 0, q * v 2, q * v 3, v 5 + (q - q⁻¹) * v 4, v 4, q * v 6, v 8 + (q - q⁻¹) * v 7, v 7, q * v 9, q * v 10, v 12 + (q - q⁻¹) * v 11, v 11, q * v 13, q * v 14]
+noncomputable def act4_1 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![v 1 + (q - Ring.inverse q) * v 0, v 0, q * v 2, q * v 3, v 5 + (q - Ring.inverse q) * v 4, v 4, q * v 6, v 8 + (q - Ring.inverse q) * v 7, v 7, q * v 9, q * v 10, v 12 + (q - Ring.inverse q) * v 11, v 11, q * v 13, q * v 14]
 theorem bridge4_1 (q : R) (v : Fin 15 → R) :
     (gW q idx4 (1, false)).mulVec v = act4_1 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx4, act4_1] <;> (try ring)
 
 /-- `σ_2` on the 4-zero weight space, row by row. -/
-def act4_2 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![q * v 0, v 3 + (q - q⁻¹) * v 1, v 4 + (q - q⁻¹) * v 2, v 1, v 2, q * v 5, q * v 6, q * v 7, v 9 + (q - q⁻¹) * v 8, v 8, q * v 10, q * v 11, v 13 + (q - q⁻¹) * v 12, v 12, q * v 14]
+noncomputable def act4_2 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![q * v 0, v 3 + (q - Ring.inverse q) * v 1, v 4 + (q - Ring.inverse q) * v 2, v 1, v 2, q * v 5, q * v 6, q * v 7, v 9 + (q - Ring.inverse q) * v 8, v 8, q * v 10, q * v 11, v 13 + (q - Ring.inverse q) * v 12, v 12, q * v 14]
 theorem bridge4_2 (q : R) (v : Fin 15 → R) :
     (gW q idx4 (2, false)).mulVec v = act4_2 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx4, act4_2] <;> (try ring)
 
 /-- `σ_3` on the 4-zero weight space, row by row. -/
-def act4_3 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![q * v 0, q * v 1, q * v 2, v 6 + (q - q⁻¹) * v 3, v 7 + (q - q⁻¹) * v 4, v 8 + (q - q⁻¹) * v 5, v 3, v 4, v 5, q * v 9, q * v 10, q * v 11, q * v 12, v 14 + (q - q⁻¹) * v 13, v 13]
+noncomputable def act4_3 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![q * v 0, q * v 1, q * v 2, v 6 + (q - Ring.inverse q) * v 3, v 7 + (q - Ring.inverse q) * v 4, v 8 + (q - Ring.inverse q) * v 5, v 3, v 4, v 5, q * v 9, q * v 10, q * v 11, q * v 12, v 14 + (q - Ring.inverse q) * v 13, v 13]
 theorem bridge4_3 (q : R) (v : Fin 15 → R) :
     (gW q idx4 (3, false)).mulVec v = act4_3 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx4, act4_3] <;> (try ring)
 
 /-- `σ_4` on the 4-zero weight space, row by row. -/
-def act4_4 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
-  ![q * v 0, q * v 1, q * v 2, q * v 3, q * v 4, q * v 5, v 10 + (q - q⁻¹) * v 6, v 11 + (q - q⁻¹) * v 7, v 12 + (q - q⁻¹) * v 8, v 13 + (q - q⁻¹) * v 9, v 6, v 7, v 8, v 9, q * v 14]
+noncomputable def act4_4 (q : R) (v : Fin 15 → R) : Fin 15 → R :=
+  ![q * v 0, q * v 1, q * v 2, q * v 3, q * v 4, q * v 5, v 10 + (q - Ring.inverse q) * v 6, v 11 + (q - Ring.inverse q) * v 7, v 12 + (q - Ring.inverse q) * v 8, v 13 + (q - Ring.inverse q) * v 9, v 6, v 7, v 8, v 9, q * v 14]
 theorem bridge4_4 (q : R) (v : Fin 15 → R) :
     (gW q idx4 (4, false)).mulVec v = act4_4 q v := by
   funext t; fin_cases t <;>
@@ -306,40 +320,40 @@ theorem idx5_inj : Function.Injective idx5 := by decide
 theorem idx5_sc : ∀ i : Fin 5, SwapClosed idx5 i.val := by unfold SwapClosed; decide +kernel
 
 /-- `σ_0` on the 5-zero weight space, row by row. -/
-def act5_0 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![v 1 + (q - q⁻¹) * v 0, v 0, q * v 2, q * v 3, q * v 4, q * v 5]
+noncomputable def act5_0 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![v 1 + (q - Ring.inverse q) * v 0, v 0, q * v 2, q * v 3, q * v 4, q * v 5]
 theorem bridge5_0 (q : R) (v : Fin 6 → R) :
     (gW q idx5 (0, false)).mulVec v = act5_0 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx5, act5_0] <;> (try ring)
 
 /-- `σ_1` on the 5-zero weight space, row by row. -/
-def act5_1 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![q * v 0, v 2 + (q - q⁻¹) * v 1, v 1, q * v 3, q * v 4, q * v 5]
+noncomputable def act5_1 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![q * v 0, v 2 + (q - Ring.inverse q) * v 1, v 1, q * v 3, q * v 4, q * v 5]
 theorem bridge5_1 (q : R) (v : Fin 6 → R) :
     (gW q idx5 (1, false)).mulVec v = act5_1 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx5, act5_1] <;> (try ring)
 
 /-- `σ_2` on the 5-zero weight space, row by row. -/
-def act5_2 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![q * v 0, q * v 1, v 3 + (q - q⁻¹) * v 2, v 2, q * v 4, q * v 5]
+noncomputable def act5_2 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![q * v 0, q * v 1, v 3 + (q - Ring.inverse q) * v 2, v 2, q * v 4, q * v 5]
 theorem bridge5_2 (q : R) (v : Fin 6 → R) :
     (gW q idx5 (2, false)).mulVec v = act5_2 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx5, act5_2] <;> (try ring)
 
 /-- `σ_3` on the 5-zero weight space, row by row. -/
-def act5_3 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![q * v 0, q * v 1, q * v 2, v 4 + (q - q⁻¹) * v 3, v 3, q * v 5]
+noncomputable def act5_3 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![q * v 0, q * v 1, q * v 2, v 4 + (q - Ring.inverse q) * v 3, v 3, q * v 5]
 theorem bridge5_3 (q : R) (v : Fin 6 → R) :
     (gW q idx5 (3, false)).mulVec v = act5_3 q v := by
   funext t; fin_cases t <;>
     simp +decide [gW, g64, gen64, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, idx5, act5_3] <;> (try ring)
 
 /-- `σ_4` on the 5-zero weight space, row by row. -/
-def act5_4 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
-  ![q * v 0, q * v 1, q * v 2, q * v 3, v 5 + (q - q⁻¹) * v 4, v 4]
+noncomputable def act5_4 (q : R) (v : Fin 6 → R) : Fin 6 → R :=
+  ![q * v 0, q * v 1, q * v 2, q * v 3, v 5 + (q - Ring.inverse q) * v 4, v 4]
 theorem bridge5_4 (q : R) (v : Fin 6 → R) :
     (gW q idx5 (4, false)).mulVec v = act5_4 q v := by
   funext t; fin_cases t <;>
@@ -367,6 +381,16 @@ def Fp64 (js : List ℕ) (W : Matrix (Fin 64) (Fin 64) R) : R :=
 /-- `F(O₋)`: the proton strands carry one zero. -/
 def Fm64 (js : List ℕ) (W : Matrix (Fin 64) (Fin 64) R) : R :=
   ∑ s, if zerosIn js s = 1 then (((zerosIn [0, 1, 2, 3, 4, 5] s : ℕ) : R) - 3) * W s s else 0
+
+theorem Fp64_map {S : Type*} [CommRing S] (f : R →+* S) {q : R} (hq : IsUnit q) (js : List ℕ)
+    (w : List Letter) : f (Fp64 js (word64 q w)) = Fp64 js (word64 (f q) w) := by
+  simp only [Fp64, map_sum, apply_ite f, map_mul, map_sub, map_natCast, map_ofNat, map_zero,
+    word64_map f hq]
+
+theorem Fm64_map {S : Type*} [CommRing S] (f : R →+* S) {q : R} (hq : IsUnit q) (js : List ℕ)
+    (w : List Letter) : f (Fm64 js (word64 q w)) = Fm64 js (word64 (f q) w) := by
+  simp only [Fm64, map_sum, apply_ite f, map_mul, map_sub, map_natCast, map_ofNat, map_zero,
+    word64_map f hq]
 
 set_option maxRecDepth 20000 in
 theorem Fp64_L_eq (W : Matrix (Fin 64) (Fin 64) R) :
@@ -488,6 +512,6 @@ set_option hygiene false in
 macro "stepTac" : tactic => `(tactic| (funext t; fin_cases t <;>
   simp [act1_0, act1_1, act1_2, act1_3, act1_4, act2_0, act2_1, act2_2, act2_3, act2_4,
     act4_0, act4_1, act4_2, act4_3, act4_4, act5_0, act5_1, act5_2, act5_3, act5_4,
-    Pi.single_apply] <;> (try field_simp) <;> (try ring)))
+    Pi.single_apply, Ring.inverse_eq_inv'] <;> (try field_simp) <;> (try ring)))
 
 end QOU.BraidsAndKnots.BondChiralitySixStrand
