@@ -42,3 +42,26 @@ For a perfect normal subgroup N of G: an acyclic group A with a homomorphism ont
 
 ## Done when
 K_n(R) is defined as above and the isomorphism of slice 5 is a Lean theorem, with no sorry and no new axioms.
+
+## State 2026-12-23, 03:00 UTC
+
+- PR #17867 (Milnor–Moore) is merged.
+- Branch claude/project-thread-zdegiz at 194a4c381a, no PR yet, owner's card posted. Ten new files, no sorry:
+  PlusConstruction, HigherKGroup (K_(n+1)(R), functorial in R), AcyclicModels, SimplicialChains
+  (homotopy invariance for simplicial sets), SingularChains (homotopy invariance), Subdivision,
+  SubdivisionMesh, SmallChains (`TopCat.isIso_homologyMap_small`), ConeAcyclic, ExcisionGluing
+  (`TopCat.isIso_homologyMap_of_cover`).
+- The topological definition stays. Plan and lists of missing lemmas:
+  /mnt/project-files/milnor-moore/rational-hurewicz-plan.md.
+- Künneth and the Wang comparison are done by the K(O_F) thread (bean qou-kofk).
+
+Next: for every simplicial set K, H(K) ≅ H(|K|). Sketch, nothing proved yet:
+1. Points of |K|: define functions on |K| with values in an indiscrete space through the adjunction.
+   Every point is [x, t]; normal form (nondegenerate y, interior point) by
+   `SSet.unique_nonDegenerate_dim/_simplex/_map`.
+2. A set in |K| is closed iff its preimages under all characteristic maps are closed (maps to the
+   Sierpinski space). So |A| → |K| is a closed embedding for a subcomplex A, points are closed, and a
+   compact set lies in the realization of a finite subcomplex.
+3. Attach one nondegenerate simplex: compare S(|F'|)/S(|F|) with S(Δ)/S(∂Δ) by excision, five lemma.
+4. Directed union over the finite subcomplexes.
+Then H(BP) ≅ H(BP⁺) by `isIso_homologyMap_of_cover`, since H(BA) is that of a point.
