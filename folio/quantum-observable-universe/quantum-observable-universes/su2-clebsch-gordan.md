@@ -8,13 +8,15 @@ $$
 
 **Proof.** The idea is to write down one highest-weight vector for each summand; everything else is a count. The decomposition is classical \cite{fulton-harris1991}.
 
-*From the group to the Lie algebra.* Finite-dimensional representations of $\mathrm{SU}(2)$ and of $\mathfrak{sl}_2\mathbb{C}$ are the same, with the same tensor products, invariant subspaces and symmetry \cite{fulton-harris1991}. The rest of the proof is for $\mathfrak{sl}_2\mathbb{C}$.
-
-*The modules.* Write $m = 2j$, $n = 2j'$, and let $V(m)$ be the module with basis $v_0, \dots, v_m$ and
+*The modules.* Write $m = 2j$ and $n = 2j'$. The representation $V_j$ is the space $V(m)$ of binary forms of degree $m$ in $x$ and $y$. A matrix with rows $(a, b)$ and $(c, d)$ in $\mathrm{SL}_2(\mathbb{C})$ acts by the substitution $x \mapsto ax + cy$, $y \mapsto bx + dy$, and $\mathrm{SU}(2)$ acts as a subgroup. The Lie algebra $\mathfrak{sl}_2\mathbb{C}$ acts by $e = x\,\partial_y$, $f = y\,\partial_x$ and $h = x\,\partial_x - y\,\partial_y$. In the basis $v_i = \binom{m}{i} x^{m-i} y^i$, $0 \le i \le m$,
 $$
   h v_i = (m - 2i)\, v_i, \qquad f v_i = (i+1)\, v_{i+1}, \qquad e v_i = (m - i + 1)\, v_{i-1},
 $$
-with $v_{-1} = v_{m+1} = 0$. This is $V_j$. If $w$ is a vector of a finite-dimensional module with $e w = 0$, $h w = N w$ and $w \neq 0$, then $N \geq 0$ and the vectors $f^i w / i!$, $0 \le i \le N$, span a copy of $V(N)$.
+with $v_{-1} = v_{m+1} = 0$. If $w$ is a vector of a finite-dimensional module with $e w = 0$, $h w = N w$ and $w \neq 0$, then $N \geq 0$ and the vectors $f^i w / i!$, $0 \le i \le N$, span a copy of $V(N)$.
+
+*From the Lie algebra to the group.* It is enough to decompose the tensor product as a module over $\mathfrak{sl}_2\mathbb{C}$, for the following reason. By the binomial theorem, the substitutions $y \mapsto y + tx$ and $x \mapsto x + ty$ act on $V(m)$ as $\exp(te)$ and $\exp(tf)$, and so they do on tensor products and direct sums. These substitutions generate $\mathrm{SL}_2(\mathbb{C})$: if $c \neq 0$, the matrix with rows $(a,b)$, $(c,d)$ is the product of those with rows $(1, \frac{a-1}{c})$, $(0, 1)$, then $(1, 0)$, $(c, 1)$, then $(1, \frac{d-1}{c})$, $(0, 1)$; and if $c = 0$, multiplying by the matrix with rows $(1,0)$, $(1,1)$ makes the entry in that place $d \neq 0$. So a linear map that commutes with $e$ and $f$ commutes with $\mathrm{SL}_2(\mathbb{C})$, and in particular with $\mathrm{SU}(2)$.
+
+*The summands are irreducible for $\mathrm{SU}(2)$.* Let $U \neq 0$ be a subspace of $V(m)$ stable under $\mathrm{SU}(2)$. The diagonal matrix with entries $\omega, \bar\omega$, where $\omega$ is a primitive root of unity of order $2m + 2$, acts on $v_i$ by $\omega^{m-2i}$, and these numbers are distinct. So $U$ contains the components of its vectors, and hence some $v_i$. The rotation with $a = d = \frac35$ and $b = -c = \frac45$ sends $v_i$ to a form with a non-zero coefficient at $x^m$, so $v_0 = x^m$ lies in $U$; and it sends $x^m$ to $(\frac35 x - \frac45 y)^m$, in which every coefficient is non-zero. So $U$ contains every $v_i$.
 
 *The highest-weight vectors.* For $0 \le k \le \min(m, n)$ put
 $$

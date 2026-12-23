@@ -18,7 +18,8 @@
         "checked": "read"
       },
       "reviewer": "agent:strangler-thread-2026-12-23",
-      "reviewed_at": "2026-12-23"
+      "reviewed_at": "2026-12-23",
+      "followup": "issue #17926"
     }
   }
 }
