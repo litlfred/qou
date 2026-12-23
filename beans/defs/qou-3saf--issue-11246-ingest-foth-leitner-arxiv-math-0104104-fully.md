@@ -65,3 +65,5 @@ Still open here: Lean for the rank 7+8(n-2) (E5.5, E7.1); Prop 3.2 on manifolds 
 2026-12-23 01:15Z: PR 17781 (errata E4.3, E5.4, E5.5, E7.1) is merged. The five further proofs are in https://github.com/litlfred/qou/pull/17875 (issue 17874, DR-2065), ready to merge. Thm 5.7: litlfred asked for a true version (DR-2066). It is proved for every n (`BruhatField.contrSpan_alephU`, `finrank_cellTangent`: the leaves are the Bruhat cells), branch fl-next, file /mnt/project-files/leitner-lean-2026-12-22/BruhatField.lean; the owner card asking to add it to the paper is open.
 
 2026-12-23 04:20Z: PR 17875 (five further proofs) and PR 17952 (corrected Theorem 5.7, DR-2068) are merged.
+
+2026-12-23 06:40Z: Prop 3.2 is proved for every Lie–Rinehart algebra (A, L), which contains multivector fields on a manifold: `Multivector.schouten_bracket` (SchoutenRinehart.lean, GradedDerivation.lean), with a written proof, branch claude/schouten-bracket-proved. Waits for an independent reading and the owner's card. Still open: Thm 6.1, the E5.1 wording.
