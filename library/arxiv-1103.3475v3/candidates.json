@@ -409,15 +409,15 @@
    "claim_id": "arxiv-1103.3475v3#corollary:4.7",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PlanarDensity.lean:corollary_4_7",
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/OrbitClosure.lean:planarResponse_subset_closure",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/OrbitClosure.lean:corollary_4_7",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PlanarPairing.lean:eq_of_interlaced_arcs",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/OrbitDensity.lean:exists_word_of_network",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/OrbitDensity.lean:exists_near_orbit",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/NetworkVector.lean:exists_vector_of_network",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/NoncrossingVectors.lean:good_can"
    ],
    "needs_lean_proof": false,
-   "lean_note": "Proved over every ordered commutative ring in which positive elements are units: every entry of a response matrix is approximated to any positive precision (corollary_4_7). Over the real numbers this is the density in the topology of the space of matrices (planarResponse_subset_closure). The proof does not use the theorem of de Verdiere, Gitler and Vertigan that the paper cites.",
+   "lean_note": "Proved over every ordered commutative ring in which positive elements are units, with the order topology: every response matrix is a limit of elements of the orbit, and all entries are approximated to any positive precision (corollary_4_7). The proof does not use the theorem of de Verdiere, Gitler and Vertigan that the paper cites.",
    "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
