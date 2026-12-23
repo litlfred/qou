@@ -1,5 +1,5 @@
 import QOU.Core.ConjPoly
-import QOU.Transcendental.MathlibExt.UpperPrimitive.PtIm
+import QOU.Transcendental.MathlibExt.UpperPrimitive.PtReIm
 import QOU.Transcendental.Zeta.HaberlandPairing.EichlerAddOne
 import QOU.Transcendental.Zeta.HaberlandPairing.NatDegreeEichlerLe
 import QOU.Transcendental.Zeta.HaberlandPairing.PeterssonEqArc
@@ -31,7 +31,7 @@ theorem haberland_even (hw : Even w) (hf : IsLevelOneCuspForm (w + 2) f)
     6 * (-2 * I) ^ (w + 1) * petersson (w + 2) f g
       = haberlandForm w (periodPolynomial (w + 2) f) (conjPoly (periodPolynomial (w + 2) g)) := by
   have hz : 0 < (pt (-(1 / 2)) 0).im := by
-    rw [pt_im, add_zero]; exact Real.sqrt_pos.mpr (by norm_num)
+    rw [(pt_re_im _ _).2, add_zero]; exact Real.sqrt_pos.mpr (by norm_num)
   have h1 := (petersson_eq_arc hw hf hg).2
   have h2 := two_mul_arc hw hf hg
   rw [eichler_add_one hw hg hz] at h2

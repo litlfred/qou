@@ -1,5 +1,5 @@
 import QOU.Transcendental.MathlibExt.UpperPrimitive.HasDerivAtArc
-import QOU.Transcendental.MathlibExt.UpperPrimitive.PtIm
+import QOU.Transcendental.MathlibExt.UpperPrimitive.PtReIm
 import QOU.Transcendental.Zeta.HaberlandPairing
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.RealDeriv

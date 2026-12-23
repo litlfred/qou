@@ -10,8 +10,7 @@ import QOU.Transcendental.MathlibExt.UpperPrimitive.HasDerivAtArc
 import QOU.Transcendental.MathlibExt.UpperPrimitive.HasDerivAtCurve
 import QOU.Transcendental.MathlibExt.UpperPrimitive.IntegrableOnStrip
 import QOU.Transcendental.MathlibExt.UpperPrimitive.IsOpenUpper
-import QOU.Transcendental.MathlibExt.UpperPrimitive.PtIm
-import QOU.Transcendental.MathlibExt.UpperPrimitive.PtRe
+import QOU.Transcendental.MathlibExt.UpperPrimitive.PtReIm
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -48,11 +47,11 @@ theorem green (hu : Decaying u) (hh : Decaying h) :
   have half : (0 : ℝ) < 1 / 2 := by norm_num
   have hJ : ∀ {x}, x ∈ J → |x| ≤ 1 / 2 := fun hx => abs_le.mpr hx
   have him : ∀ {x t : ℝ}, x ∈ J → 0 ≤ t → 1 / 2 ≤ (pt x t).im := fun hx ht => by
-    rw [pt_im]; linarith [arc_ge hx]
+    rw [(pt_re_im _ _).2]; linarith [arc_ge hx]
   have hpos : ∀ {x t : ℝ}, x ∈ J → 0 ≤ t → 0 < (pt x t).im := fun hx ht =>
     lt_of_lt_of_le half (him hx ht)
   have hexp : ∀ {x t : ℝ}, x ∈ J → 0 ≤ t → Real.exp (-(pt x t).im) ≤ Real.exp (-t) :=
-    fun hx ht => Real.exp_le_exp.mpr (by rw [pt_im]; linarith [arc_ge hx])
+    fun hx ht => Real.exp_le_exp.mpr (by rw [(pt_re_im _ _).2]; linarith [arc_ge hx])
   have hexp1 : ∀ {x t : ℝ}, x ∈ J → 0 ≤ t → Real.exp (-(pt x t).im) ≤ 1 := fun hx ht =>
     Real.exp_le_one_iff.mpr (by linarith [hpos hx ht])
   obtain ⟨U, hU0, hU⟩ := hu.bound (1 / 2) half
@@ -63,7 +62,7 @@ theorem green (hu : Decaying u) (hh : Decaying h) :
       (∀ z : ℂ, |z.re| ≤ 1 / 2 → 1 / 2 ≤ z.im → ‖F z‖ ≤ C * Real.exp (-z.im)) →
       ∀ {x t : ℝ}, x ∈ J → 0 ≤ t → ‖F (pt x t)‖ ≤ C * Real.exp (-t) ∧ ‖F (pt x t)‖ ≤ C :=
     fun hC H x t hx ht => by
-      have := H (pt x t) (by rw [pt_re]; exact hJ hx) (him hx ht)
+      have := H (pt x t) (by rw [(pt_re_im _ _).1]; exact hJ hx) (him hx ht)
       exact ⟨this.trans (mul_le_mul_of_nonneg_left (hexp hx ht) hC),
         this.trans (mul_le_of_le_one_right hC (hexp1 hx ht))⟩
   -- derivatives

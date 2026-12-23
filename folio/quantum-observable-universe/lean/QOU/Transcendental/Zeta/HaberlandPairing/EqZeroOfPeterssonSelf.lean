@@ -1,8 +1,7 @@
 import QOU.Transcendental.MathlibExt.UpperPrimitive.ArcGe
 import QOU.Transcendental.MathlibExt.UpperPrimitive.ContinuousPt
 import QOU.Transcendental.MathlibExt.UpperPrimitive.IsOpenUpper
-import QOU.Transcendental.MathlibExt.UpperPrimitive.PtIm
-import QOU.Transcendental.MathlibExt.UpperPrimitive.PtRe
+import QOU.Transcendental.MathlibExt.UpperPrimitive.PtReIm
 import QOU.Transcendental.MathlibExt.UpperPrimitive.SetIntegralDomain
 import QOU.Transcendental.Zeta.HaberlandPairing.EqZeroOfOdd
 import QOU.Transcendental.Zeta.HaberlandPairing.IntegrableOnPetersson
@@ -47,7 +46,7 @@ theorem eq_zero_of_petersson_self {k : ℕ} (hk : k ≠ 0) (hf : IsLevelOneCuspF
   have hm : MeasurableSet (Icc (-(1 / 2) : ℝ) (1 / 2) ×ˢ Ioi (0 : ℝ)) :=
     measurableSet_Icc.prod measurableSet_Ioi
   have hpos : ∀ p ∈ Icc (-(1 / 2) : ℝ) (1 / 2) ×ˢ Ioi (0 : ℝ), 0 < (pt p.1 p.2).im := fun p hp => by
-    rw [pt_im]; linarith [arc_ge hp.1, show (0 : ℝ) < p.2 from hp.2]
+    rw [(pt_re_im _ _).2]; linarith [arc_ge hp.1, show (0 : ℝ) < p.2 from hp.2]
   have hae := (setIntegral_eq_zero_iff_of_nonneg_ae (by
     filter_upwards [ae_restrict_mem hm] with p hp
     exact mul_nonneg (normSq_nonneg _) (pow_nonneg (hpos p hp).le _)) hi').mp h0
@@ -69,7 +68,7 @@ theorem eq_zero_of_petersson_self {k : ℕ} (hk : k ≠ 0) (hf : IsLevelOneCuspF
     have hp : (z.re, z.im - arc z.re) ∈ Ioo (-(1 / 2) : ℝ) (1 / 2) ×ˢ Ioi (0 : ℝ) :=
       ⟨⟨hz.1, hz.2.1⟩, by simp only [mem_Ioi]; linarith [hz.2.2]⟩
     have h2 := hz0 hp
-    have e : pt z.re (z.im - arc z.re) = z := Complex.ext (pt_re _ _) (by rw [pt_im]; ring)
+    have e : pt z.re (z.im - arc z.re) = z := Complex.ext (pt_re_im _ _).1 (by rw [(pt_re_im _ _).2]; ring)
     simp only [G, e, Pi.zero_apply, mul_eq_zero, map_eq_zero, normSq_eq_zero] at h2
     exact h2.resolve_right (pow_ne_zero w (by linarith [hz.2.2] : (0 : ℝ) < z.im).ne')
   exact (hf.1.analyticOnNhd isOpen_upper).eqOn_zero_of_preconnected_of_eventuallyEq_zero

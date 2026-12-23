@@ -2,7 +2,7 @@ import QOU.Core.ConjPoly
 import QOU.Transcendental.MathlibExt.UpperPrimitive.ArcGe
 import QOU.Transcendental.MathlibExt.UpperPrimitive.DecayingHasDerivAtPrim
 import QOU.Transcendental.MathlibExt.UpperPrimitive.HasDerivAtArc
-import QOU.Transcendental.MathlibExt.UpperPrimitive.PtIm
+import QOU.Transcendental.MathlibExt.UpperPrimitive.PtReIm
 import QOU.Transcendental.Zeta.HaberlandPairing.ArcSymm
 import QOU.Transcendental.Zeta.HaberlandPairing.HasDerivAtPt
 import QOU.Transcendental.Zeta.HaberlandPairing.IsLevelOneCuspFormDecaying
@@ -55,7 +55,7 @@ theorem two_mul_arc (hw : Even w) (hf : IsLevelOneCuspForm (w + 2) f)
     rw [eval_eq_sum_range' (Nat.lt_succ_of_le hr), Finset.mul_sum, ← Finset.sum_neg_distrib]
     exact Finset.sum_congr rfl fun n _ => by ring
   have hpos : ∀ {x : ℝ}, x ∈ Icc (-(1 / 2) : ℝ) (1 / 2) → 0 < (pt x 0).im := fun hx => by
-    rw [pt_im]; linarith [arc_ge hx]
+    rw [(pt_re_im _ _).2]; linarith [arc_ge hx]
   have hder : ∀ x ∈ uIcc (-(1 / 2) : ℝ) (1 / 2),
       HasDerivAt (fun x : ℝ => -I * conj (P (pt x 0))) (F (-x) + F x) x := fun x hx => by
     rw [hu] at hx

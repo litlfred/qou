@@ -1,12 +1,12 @@
 import QOU.Transcendental.MathlibExt.UpperPrimitive.DecayingHasDerivAtPrim
 import QOU.Transcendental.MathlibExt.UpperPrimitive.Green
 import QOU.Transcendental.MathlibExt.UpperPrimitive.HasDerivAtArc
-import QOU.Transcendental.MathlibExt.UpperPrimitive.PtIm
+import QOU.Transcendental.MathlibExt.UpperPrimitive.PtReIm
 import QOU.Transcendental.MathlibExt.UpperPrimitive.SetIntegralDomain
 import QOU.Transcendental.Zeta.HaberlandPairing.EichlerAddOne
 import QOU.Transcendental.Zeta.HaberlandPairing.IsLevelOneCuspFormDecaying
 import QOU.Transcendental.Zeta.HaberlandPairing.NatDegreeEichlerLe
-import QOU.Transcendental.Zeta.HaberlandPairing.PeterssonIntegrand
+import QOU.Core.PeterssonIntegrand
 import QOU.Transcendental.Zeta.HaberlandPairing.PrimMulPoly
 import QOU.Transcendental.Zeta.HaberlandPairing
 
@@ -44,13 +44,13 @@ theorem petersson_eq_arc (hw : Even w) (hf : IsLevelOneCuspForm (w + 2) f)
     refine Finset.sum_congr rfl fun n _ => ?_
     simp only [eval_mul, eval_C, eval_pow, eval_X, moment, map_mul, map_pow, c]
     ring
-  have hP := petersson_integrand hw f g
+  have hP := fun z => petersson_integrand hw (f z) (g z) z
   have hper : ∀ t ∈ Ioi (0 : ℝ), bdry w f g (pt (1 / 2) t) = bdry w f g (pt (-(1 / 2)) t) := by
     intro t ht
     have h1 : pt (1 / 2) t = pt (-(1 / 2)) t + 1 := by
       simp only [pt, arc]; push_cast; rw [neg_sq]; ring
     have hz : 0 < (pt (-(1 / 2)) t).im := by
-      rw [pt_im]; exact add_pos_of_nonneg_of_pos (Real.sqrt_nonneg _) ht
+      rw [(pt_re_im _ _).2]; exact add_pos_of_nonneg_of_pos (Real.sqrt_nonneg _) ht
     rw [h1, bdry, bdry, hg.2.1 _ hz, eichler_add_one hw hf hz, slashTinv, eval_comp]
     simp
   have hmem : ∀ s : ℝ, |s| = 1 / 2 → s ∈ Icc (-(1 / 2) : ℝ) (1 / 2) := fun s hs => abs_le.mp hs.le

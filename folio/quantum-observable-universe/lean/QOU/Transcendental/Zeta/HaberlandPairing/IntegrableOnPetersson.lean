@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.UpperPrimitive.Green
-import QOU.Transcendental.MathlibExt.UpperPrimitive.PtIm
+import QOU.Transcendental.MathlibExt.UpperPrimitive.PtReIm
 import QOU.Transcendental.Zeta.HaberlandPairing.IsLevelOneCuspFormDecaying
-import QOU.Transcendental.Zeta.HaberlandPairing.PeterssonIntegrand
+import QOU.Core.PeterssonIntegrand
 import QOU.Transcendental.Zeta.HaberlandPairing
 
 /-!
