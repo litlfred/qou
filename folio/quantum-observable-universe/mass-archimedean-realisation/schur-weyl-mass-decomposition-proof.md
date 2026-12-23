@@ -50,7 +50,7 @@ Setting $n = 3A$ and $x = \mathcal{A}$, the [atomic braid](#def:atomic-braid), g
 
 **Check at $A = 1$.** The weights are $w_{(3)} = [4]_q/[2]_q^3$, $w_{(2,1)} = [2]_q/[2]_q^3$ and $w_{(1,1,1)} = 0$. From $[2]_q^3 = [4]_q + 2[2]_q$ it follows that $\mathrm{tr}_M(1) = ([4]_q + 2[2]_q)/[2]_q^3 = 1$. Also $\mathrm{tr}_M(\sigma_1) = (q[4]_q + [2]_q(q - q^{-1}))/[2]_q^3 = (q^2+1)^2/[2]_q^3 = z$. So all three Wedderburn blocks of $H_3(q)$ are present, but the alternating block $(1,1,1)$ carries zero weight in $\mathrm{tr}_M$. ∎
 
-**A second derivation, by quantum Schur–Weyl duality.** The weights also have a conceptual source, which explains why a Schur polynomial in the two variables $q, q^{-1}$ appears. This derivation relies on the duality theorem of \cite{jimbo1986}.
+**A second derivation, by quantum Schur–Weyl duality.** The weights also have a conceptual source, which explains why a Schur polynomial in the two variables $q, q^{-1}$ appears. This derivation relies on [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality), Jimbo's theorem \cite{jimbo1986}.
 
 Let $V = K e_1 \oplus K e_2$ with $K = \mathbb{Q}(q)$, and let $\check R$ act on $V \otimes V$ by
 
@@ -60,7 +60,7 @@ $$
 \check R(e_2 \otimes e_1) = e_1 \otimes e_2 + h\, e_2 \otimes e_1,
 $$
 
-with $h = q - q^{-1}$. On the block spanned by $e_1 \otimes e_2$ and $e_2 \otimes e_1$, $\check R$ has trace $h$ and determinant $-1$. So $\check R$ has eigenvalue $q$ on a three-dimensional space and $-q^{-1}$ on a line, and it satisfies $\check R^2 = h\check R + 1$. It also satisfies the braid relation \cite{jimbo1986}. Letting $\sigma_i$ act as $\check R$ on factors $i, i+1$ therefore gives a representation $\rho_n$ of $H_n(q)$ on $V^{\otimes n}$. Put $D = \mathrm{diag}(q, q^{-1})$, so that $\mathrm{Tr}\,D = [2]_q$, and define
+with $h = q - q^{-1}$. On the block spanned by $e_1 \otimes e_2$ and $e_2 \otimes e_1$, $\check R$ has trace $h$ and determinant $-1$. So $\check R$ has eigenvalue $q$ on a three-dimensional space and $-q^{-1}$ on a line, and it satisfies $\check R^2 = h\check R + 1$. It also satisfies the braid relation ([the action on the tensor tower](#lem:feynman-eigenbasis-decomposition), item 1). Letting $\sigma_i$ act as $\check R$ on factors $i, i+1$ therefore gives a representation $\rho_n$ of $H_n(q)$ on $V^{\otimes n}$. Put $D = \mathrm{diag}(q, q^{-1})$, so that $\mathrm{Tr}\,D = [2]_q$, and define
 
 $$
 \theta_n(x) = [2]_q^{-n}\,\mathrm{Tr}\bigl(D^{\otimes n}\rho_n(x)\bigr).
@@ -78,7 +78,7 @@ $$
 
 By the uniqueness part of that theorem, $\theta_n = \mathrm{tr}_M$. As a check, the model reproduces $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$ of [the Markov pair identity](#prop:markov-pair-z2).
 
-By quantum Schur–Weyl duality \cite{jimbo1986}, as a $U_q(\mathfrak{gl}_2) \otimes H_n(q)$-module,
+By [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality), as a $U_q(\mathfrak{gl}_2) \otimes H_n(q)$-module,
 
 $$
 V^{\otimes n} \;\cong\; \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le 2} V(\lambda) \otimes S^\lambda .

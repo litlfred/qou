@@ -4,10 +4,10 @@ import { proposition } from "../../schema/builders";
  * Pole order at q = 0 of the seminormal diagonal entry of a boundary
  * generator: 1 iff the axial distance rho_T(i) = c(i+1) - c(i) is <= -1.
  *
- * Proved (2026-11-21) from Hoefsmit's diagonal entry
- * (q - q^-1)/(1 - q^(-2 rho)) by explicit factorisation over any field:
+ * Proved from Hoefsmit's diagonal entry (q - q^-1)/(1 - q^(-2 rho)) over
+ * any commutative ring in which q and all 1 - q^m, m != 0, are units:
  * mass-habiro-plancherel/crystal-r-matrix-sub-lemma.lean, using
- * QOU/BraidKnot/SeminormalDiagonalPoleOrder.lean. No crystal hypothesis.
+ * HeckeTemperleyLieb/SeminormalDiagonalPoleOrder.lean. No crystal hypothesis.
  * Until that date the block was stated conditional on
  * conj:crystal-graph-realization, with the boxed identity carried as a
  * class field.
