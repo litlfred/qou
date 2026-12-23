@@ -1,10 +1,11 @@
 ---
 # qou-v8x2
 title: PBW for a Lie algebra free on any basis, and U(g) ≅ S(g) in Lean
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-23T01:03:11Z
-updated_at: 2026-12-23T01:03:11Z
+updated_at: 2026-12-23T02:46:59Z
 parent: qou-1o8n
 ---
 
