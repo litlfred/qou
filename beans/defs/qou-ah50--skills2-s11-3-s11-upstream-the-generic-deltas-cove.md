@@ -10,7 +10,7 @@ tags:
     - skills2
     - upstream-fa
 created_at: 2026-10-04T16:35:51Z
-updated_at: 2026-12-23T08:15:28Z
+updated_at: 2026-12-23T15:29:18Z
 parent: qou-7vh1
 ---
 
@@ -37,3 +37,5 @@ About 60 files in skills/local/ still repeat a platform skill. Issue #18104. 11 
 2026-12-23 07:52Z, thread 'Clear the stabilization platform chores' (R5-N4), issue #18104. 26 local skills are now overlays that keep only what is qou's (842 lines added, 6,066 removed in all), local only until PR #18096 merges; backup /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/overlays-26.patch. Measured on the rest: of the files that share a name with a platform skill, about nine still repeat platform text in part (lean-witness-audit, witnessed-values, md-authoring, markdown-render-check, verify-local-substrate, critical-path-analysis, bib-qa, document-intake, lean-proof-vacuity-audit). In the others, 80% or more of the lines are qou's own, so they are not copies. Not yet done: the Recycle Bin copies of the old text.
 
 2026-12-23: 28 of the repeated skills are now overlays (issue #18104, branch waits for PR #18096 to merge; 6,300 lines out, 880 in). Old texts are in the Recycle Bin under retired-skills/platform-overlays-2026-12-23 (54714b673e0). Seven more share a name with a platform skill but are 50 to 80 percent qou's own text (lean-witness-audit, witnessed-values, md-authoring, markdown-render-check, verify-local-substrate, critical-path-analysis, lean-proof-vacuity-audit), measured section by section: no whole block to drop, so they stay.
+
+2026-12-23: the overlays merged with #18277. Still open: three generic skills that the platform lacks (sandbox-egress, language-trap-agent-audit, paper-relevance-triage) and .agents/rules/lean-infra-rule.md are still only in qou. Next: move the generic part of each to its platform layer.
