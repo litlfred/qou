@@ -117,28 +117,32 @@ lemma trichotomy (T : S.T) {x : ℝ × ℝ} (hx : x ∉ S.Zs) : x ∈ S.Rg T ∨
       · rw [← h0, add_zero] at e2; rw [← h0, e2, zero_smul, one_smul, add_zero] at e1; exact hne _ e1
   · exact Or.inr (Or.inl ((isClosed_Rc T).isOpen_compl.eventually_mem h |>.mono fun y hy h => hy (Rg_subset T h)))
 
+/-- A point of the closed triangle has inner points nearby. -/
+lemma Rc_subset_closure (T : S.T) : S.Rc T ⊆ closure (S.Rg T) := fun x h => by
+  set b := (3⁻¹ : ℝ) • (S.P (S.tri T 0) + S.P (S.tri T 1) + S.P (S.tri T 2)) with hb
+  have hbm : b ∈ S.Rg T := fun k => by
+    have ha := hS.ar_ne T
+    have : S.bary T k b = 3⁻¹ := by
+      rw [bary, div_eq_iff ha]
+      fin_cases k <;> simp only [Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk, zero_add, Fin.isValue, Fin.reduceAdd, hb, ar, side, Prod.fst_add,
+        Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] <;> ring
+    rw [this]; norm_num
+  have hc : Filter.Tendsto (fun t : ℝ => (1 - t) • x + t • b) (𝓝[>] 0) (𝓝 x) := by
+    have : Continuous fun t : ℝ => (1 - t) • x + t • b := by fun_prop
+    have h := this.tendsto 0
+    simp only [sub_zero, one_smul, zero_smul, add_zero] at h
+    exact h.mono_left nhdsWithin_le_nhds
+  refine mem_closure_of_tendsto hc ?_
+  filter_upwards [Ioo_mem_nhdsGT (zero_lt_one' ℝ)] with t ht
+  exact mem_Rg_of_mix h hbm (by linarith [ht.2]) ht.1 (by ring)
+
 /-- **Where two triangles have the same height, they have a common edge.** -/
 theorem common_edge {T T' : S.T} (hT : T ≠ T') {x : ℝ × ℝ} (hx : x ∉ S.Zs) (h : x ∈ S.Rc T) (h' : x ∈ S.Rc T') (e : S.ht T x = S.ht T' x) :
     ∃ k l, x ∈ S.ed T k ∧ S.Opp T T' k l := by
   rcases hS.trichotomy T hx with h1 | h1 | ⟨k, hk⟩
   · exact absurd e.symm (hS.ht_ne hT.symm h' h1)
   · exfalso
-    -- a point of the closed triangle has inner points nearby
-    set b := (3⁻¹ : ℝ) • (S.P (S.tri T 0) + S.P (S.tri T 1) + S.P (S.tri T 2)) with hb
-    have hbm : b ∈ S.Rg T := fun k => by
-      have ha := hS.ar_ne T
-      have : S.bary T k b = 3⁻¹ := by
-        rw [bary, div_eq_iff ha]
-        fin_cases k <;> simp only [Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk, zero_add, Fin.isValue, Fin.reduceAdd, hb, ar, side, Prod.fst_add,
-          Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] <;> ring
-      rw [this]; norm_num
-    have hc : Filter.Tendsto (fun t : ℝ => (1 - t) • x + t • b) (𝓝[>] 0) (𝓝 x) := by
-      have : Continuous fun t : ℝ => (1 - t) • x + t • b := by fun_prop
-      have h := this.tendsto 0
-      simp only [sub_zero, one_smul, zero_smul, add_zero] at h
-      exact h.mono_left nhdsWithin_le_nhds
-    obtain ⟨t, h2, h3, h4⟩ := ((hc.eventually h1).and (Ioo_mem_nhdsGT (zero_lt_one' ℝ))).exists
-    exact h2 (mem_Rg_of_mix h hbm (by linarith) h3 (by ring))
+    exact (mem_closure_iff_frequently.1 (hS.Rc_subset_closure T h)) h1
   · obtain ⟨c1, c2, -⟩ := hS.ed_coord hk
     obtain ⟨i, hi⟩ := hS.mem_of_bary_ne h h' e c1.ne'
     obtain ⟨j, hj⟩ := hS.mem_of_bary_ne h h' e c2.ne'

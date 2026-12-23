@@ -102,6 +102,13 @@ lemma exists_abv {A B : Type*} (Q : A → B → Prop) : ∃ g : A → B → Bool
   choose g hg using h
   exact ⟨g, hg⟩
 
+lemma dart_of_pair {T T' : S.T} {k j : Fin 3} (h : s(S.tri T k, S.tri T (k + 1)) = s(S.tri T' j, S.tri T' (j + 1))) :
+    (T' = T ∧ j = k) ∨ S.Opp T T' k j := by
+  rcases Sym2.eq_iff.1 h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · have := S.coherent (a₁ := (T, k)) (a₂ := (T', j)) (Prod.ext h1 h2)
+    exact Or.inl ⟨(congrArg Prod.fst this).symm, (congrArg Prod.snd this).symm⟩
+  · exact Or.inr ⟨h2.symm, h1.symm⟩
+
 namespace Generic
 
 variable (hS : S.Generic)
@@ -110,11 +117,7 @@ include hS
 /-- Two edges with a common point off the exceptional points are equal or opposite. -/
 lemma ed_pair {T T' : S.T} {k j : Fin 3} {x : ℝ × ℝ} (hx : x ∉ S.Zs) (h : x ∈ S.ed T k) (h' : x ∈ S.ed T' j) :
     (T' = T ∧ j = k) ∨ S.Opp T T' k j := by
-  have := eq_of_notMem_Zs hx (S.tri_ne T k) (S.tri_ne T' j) (openSegment_subset_segment ℝ _ _ h) (openSegment_subset_segment ℝ _ _ h')
-  rcases Sym2.eq_iff.1 this with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · have := S.coherent (a₁ := (T, k)) (a₂ := (T', j)) (Prod.ext h1 h2)
-    exact Or.inl ⟨(congrArg Prod.fst this).symm, (congrArg Prod.snd this).symm⟩
-  · exact Or.inr ⟨h2.symm, h1.symm⟩
+  exact dart_of_pair (eq_of_notMem_Zs hx (S.tri_ne T k) (S.tri_ne T' j) (openSegment_subset_segment ℝ _ _ h) (openSegment_subset_segment ℝ _ _ h'))
 
 end Generic
 
@@ -342,7 +345,9 @@ theorem boundary {f : Φ} {x : ℝ × ℝ} (hx : x ∉ S.Zs) (hxf : x ∈ openSe
       push_cast
       rw [one_mul, mul_pos_iff_of_pos_left this]
   · change C.abv f (C.tr f) = false
-    exact @decide_eq_false _ (Classical.dec _) fun ⟨p, h1, h2, _⟩ => (C.mem_Rc hS h1).2 h2
+    refine Bool.eq_false_iff.2 fun h => ?_
+    obtain ⟨p, h1, h2, -⟩ := (C.abv_def f _).1 h
+    exact (C.mem_Rc hS h1).2 h2
   · change (C.abv f T = true ∧ _) ∨ (C.abv f T = false ∧ _)
     rcases stable_of hS hx (off T hT) with h | h
     · have h1 := C.abv_iff hS hxs h
