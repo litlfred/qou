@@ -121,11 +121,19 @@
    "block_id": "thm-page-009-01",
    "block_iri": "library/pjm-v154-n1-p09-s/blocks/thm-page-009-01",
    "claim_id": "pjm-v154-n1-p09-s#theorem:2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [],
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/BringEllipticQuotients.lean:toB_eq_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringEllipticQuotients.lean:toA_eq_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringEllipticQuotients.lean:toB_mem",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringEllipticQuotients.lean:toA_mem",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringEllipticQuotients.lean:j_curveB",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringEllipticQuotients.lean:j_curveA",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringEllipticQuotients.lean:isogeny_mem"
+   ],
    "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `std_S4_fixed_is_one_dimensional`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_note": "Proved: the quotients of Bring's curve by a cyclic group of order 4 and by a Klein four-group are elliptic curves with j = -25/2 and j = -5 29^3 / 2^5, and an explicit isogeny of degree 5 joins them. Not proved: that the period matrix is tau_0 P with these j-values for the lattices of tau_0 and 5 tau_0, and that they determine tau_0 modulo Gamma_0(5).",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
