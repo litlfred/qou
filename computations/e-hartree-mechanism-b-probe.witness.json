@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:08:36.351600+00:00",
-  "commitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+  "computedAt": "2026-12-23T07:37:52.994984+00:00",
+  "commitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "assertions": [
     {
       "name": "binding vanishes at eps=0 (decoupled = separated atoms): |B(0)| ~ 0",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 33,
+  "durationMs": 104,
   "computation": "e-hartree-mechanism-b-probe",
   "scriptFile": "e_hartree_mechanism_b_probe.py",
-  "scriptHash": "04c93c366346",
-  "scriptCommitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+  "scriptHash": "e4f48e85733b",
+  "scriptCommitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -55,10 +55,10 @@
   "description": "conj:e-hartree Mechanism B probe (item 1): tests the single remaining gap — is the separated-atom point a SMOOTH facet of the binding LP (dual y_cov ~ eps^2, no linear term, alpha^2 Hartree scaling structural) or a KINK (constraint activation, generic O(eps) term)?  Faithful to h2-molecular-binding.py: interpolate every inter-atomic (covalent-channel) crossing toward identity by eps in [0,1] ((c,d)->(eps*c, 1+eps(d-1))), so eps=0 = two separated atoms, eps=1 = molecule; B(eps)=Phi_1(H2;eps)-Phi_1(2H).  Extract the leading power p in B~A*eps^p via log-log slope + B/eps, B/eps^2 ratios at q_0 (60 dps); also test whether the LP-optimal strand ordering is stable as eps->0 (ordering change = kink signature).  p~2 ⇒ Mechanism B holds; p~1 ⇒ fails as stated.  Archimedean numerical answer, not a symbolic proof; does not supply the m_e c^2 transport; no experimental comparison.",
   "contentBlock": "conj:e-hartree-categorical-derivation",
   "data": {
-    "q0": "1.1099785827513808",
-    "phi_separated": "-2.621344899674414885369598497050890698744858009143548635186466539751611",
-    "phi_full": "-2.749817626555636613850509520601898460342945722307642554748141432846342",
-    "binding_full": "-0.1284727268812217284809110235510077615980877131640939195616748930947312",
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+    "phi_separated": "-2.621344899674415865816836784066089145104897131332822356450294814275155",
+    "phi_full": "-2.749817626555636893257095816480366170471031393079890880976744291999451",
+    "binding_full": "-0.1284727268812210274402590324142770253661342617470685245264494777242959",
     "ordering_separated": [
       0,
       1,
@@ -71,38 +71,38 @@
       1,
       2
     ],
-    "leading_power_p": "1.000000764372177689961770013920250192466078957893725462695822133099402",
-    "B_over_eps_1e7": "-10.3419344083774334718892020635806997665463094235737162851410689398528",
-    "B_over_eps2_1e7": "-103419344.083774334718892020635806997665463094235737162851410689398528",
+    "leading_power_p": "1.000000764372177689962160241082439184236450209401678859260533115656372",
+    "B_over_eps_1e7": "-10.34193440837743707338987917894021802132292983890244331245461384041932",
+    "B_over_eps2_1e7": "-103419344.0837743707338987917894021802132292983890244331245461384041932",
     "active_set_stable": false,
     "grid": [
       {
         "eps": "0.1",
-        "B": "-1.338097476412912558923275121338089224612515601409697873398490748869236"
+        "B": "-1.338097476412913266869046348012778730870111254188872714490952986746243"
       },
       {
         "eps": "0.01",
-        "B": "-0.1055062098969437161006819093181860938898690397683986564457700170797997"
+        "B": "-0.1055062098969437539420336073541041816938900846397174662998465520316997"
       },
       {
         "eps": "0.001",
-        "B": "-0.01036221920608792396979274929488712865521022872010648290281853475817712"
+        "B": "-0.01036221920608792758874521702808120667033532841379428535368444022998771"
       },
       {
         "eps": "0.0001",
-        "B": "-0.001034395546104588051940821200846725317995271131592505355511682911554328"
+        "B": "-0.001034395546104588412264480825246874119401955946567642821811363511280277"
       },
       {
         "eps": "0.00001",
-        "B": "-0.0001034213463757060642730959005259258346726140632271162171203323355521496"
+        "B": "-0.0001034213463757061002898221937082176572164752102777901727632363178093721"
       },
       {
         "eps": "0.000001",
-        "B": "-0.00001034195261052876457311019362435169158333961901503006239648789032496127"
+        "B": "-0.0000103419526105287681746265020692345641007086571157555957816076830913549"
       },
       {
         "eps": "0.0000001",
-        "B": "-0.00000103419344083774334718892020635806997665463094235737162851410689398528"
+        "B": "-0.000001034193440837743707338987917894021802132292983890244331245461384041932"
       }
     ],
     "finding": "Mechanism B verdict: LINEAR — Mechanism B FAILS as stated (kink; binding has an O(alpha) term).  Leading power p=1.0; B/eps=-10.34, B/eps^2=-1.034e+8 at eps=1e-7; active-set stable as eps->0: False.  This is the archimedean LP-functional answer to the single remaining e-hartree gap; the m_e c^2 unit transport is unaffected."

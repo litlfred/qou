@@ -50,15 +50,15 @@ M_TAU_OVER_M_E = mpf("3477.23")
 from substrate.knot_volumes import vol_at as _vol_at  # noqa: E402
 
 CENSUS_LANDMARKS = {
-    "4_1": _NI.VOL_4_1_6DP,
-    "5_2": _NI.VOL_THREE_TWIST_6DP,
-    "6_1": round(float(_vol_at("6_1", 50)), 6),
-    "6_2": _NI.VOL_6_2,
-    "7_2": 3.331744,
-    "8_15 (max 8-crossing)": 9.93065,
-    "9_x max (approx)": 12.5,
-    "16-crossing max (approx)": 25.0,
-    "weaving W(5,4) (approx)": 30.0,
+    "4_1": str(_NI.VOL_4_1_6DP),
+    "5_2": str(_NI.VOL_THREE_TWIST_6DP),
+    "6_1": mp.nstr(_vol_at("6_1", 50), 30),
+    "6_2": str(_NI.VOL_6_2),
+    "7_2": "3.331744",
+    "8_15 (max 8-crossing)": "9.93065",
+    "9_x max (approx)": "12.5",
+    "16-crossing max (approx)": 25,
+    "weaving W(5,4) (approx)": 30,
 }
 
 
@@ -97,7 +97,7 @@ def main() -> None:
     wb.set_audit_only("docs/audits/2026-08-01-tau-knot-discussion-review.md")
     wb.add_assertion(
         name="k2_target_value",
-        computed=targets[2], expected=34.14, tolerance=0.05,
+        computed=targets[2], expected="34.14", tolerance="0.05",
         unit="hyperbolic volume",
         source="(m_tau/m_e)*hbar_q^2 at canonical q0.")
     wb.add_assertion(
@@ -109,7 +109,7 @@ def main() -> None:
                 "25-knot low-crossing census cannot contain it."))
     wb.add_assertion(
         name="k3_target_value",
-        computed=targets[3], expected=3.383, tolerance=0.005,
+        computed=targets[3], expected="3.383", tolerance="0.005",
         unit="hyperbolic volume",
         source="(m_tau/m_e)*hbar_q^3 at canonical q0.")
     wb.add_assertion(

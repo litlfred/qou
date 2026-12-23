@@ -62,6 +62,10 @@ s_skein = q_half - q_half_inv        # q^½ − q^{-½}
 # are unchanged by this correction.
 z_markov = q**3 / (q**2 + 1)          # convention D: q^3/(q^2+1)
 
+import mpmath as _mp
+from _precision import set_compute_dps
+set_compute_dps(max(60, _mp.mp.dps))  # 50-digit serialization needs headroom
+
 from q_parameter import Q_MP as q0_mp, Q_50_DIGIT_STR
 from experimental_constants import M_E_MEV, KAPPA
 
@@ -71,8 +75,6 @@ from experimental_constants import M_E_MEV, KAPPA
 # the float64 anchor -- NO-FLOAT64 is STRICT for producers.  `_num` evaluates
 # the exact sympy coefficient over Q(q) at the exact rational anchor and
 # returns an mpmath mpf.  float() remains permissible for DISPLAY only.
-import mpmath as _mp
-_mp.mp.dps = 60          # 50-digit serialization needs headroom
 _Q_EXACT = sp.Rational(Q_50_DIGIT_STR)
 q0 = q0_mp
 

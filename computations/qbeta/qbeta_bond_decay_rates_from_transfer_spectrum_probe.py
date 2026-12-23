@@ -163,9 +163,9 @@ import _path_bridge  # noqa: E402, F401
 import qou_substrate.constants as CONST  # noqa: E402
 from _li_2_q_util import flavor_split_leading, flavor_split_subleading  # noqa: E402
 
-mp.mp.dps = 40
-Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
-H0 = Q0 - 1 / Q0
+with mp.workdps(max(40, mp.mp.dps)):
+    Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
+    H0 = Q0 - 1 / Q0
 QS = sp.Symbol("q", positive=True)
 HS = QS - 1 / QS
 DL = sp.Symbol("delta", positive=True)
@@ -198,6 +198,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:  # noqa: C901 — one linear narrative, deliberately not split
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:  # noqa: C901 — one linear narrative, deliberately not split
     t_start = time.monotonic()
     print("=" * 78)
     print(" Step 28: the bond decay rates are the transfer matrix's spectral")

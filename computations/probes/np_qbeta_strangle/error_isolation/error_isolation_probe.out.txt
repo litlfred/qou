@@ -116,7 +116,7 @@ tau_n sensitivity: d ln tau_n / d ln Q_beta = -3.9544094 at measured Q (Fermi fu
    cand C2 flavour cell (k=1) in place of tick*count*norm    q=1      2.0  /need(i)  1.10928  Q range 0.86782..0.8822 MeV
    cand I1 isospin-1/2 isotypic only                         q=1      0.5  /need(i) 0.277319  Q range 0.21696..0.22055 MeV
    cand L9 9-strand log-law release                          q=1      0.0  /need(i)      0.0  Q range 0.0..0.0 MeV
-   small rationals (den<=12) within 1% of need(i) 1.8029775: ['18/10', '9/5', '20/11']  -> numerology guard: none sourced
+   small rationals (den<=12) within 1% of need(i) 1.8029775: ['9/5', '18/10', '20/11']  -> numerology guard: none sourced
 
 check PASS  R1 product == closed form R(q)
 check PASS  R4 == m_e + R2 tower x1 (identity)

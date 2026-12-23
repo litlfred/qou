@@ -144,7 +144,7 @@ def icosahedral_branching_table(ell_max: int = 6):
         for irrep in ICOS_IRREP_CHARS:
             m = branching_multiplicity(ell, irrep)
             m_int = int(mp.nint(m))
-            row[irrep] = {"mult": m_int, "residual": float(m - m_int)}
+            row[irrep] = {"mult": m_int, "residual": m - m_int}
         dim_sum = sum(row[i]["mult"] * ICOS_IRREP_DIM[i] for i in row)
         table[ell] = {"irreps": row, "dim_check": dim_sum, "dim_expected": 2 * ell + 1}
     return table
@@ -280,7 +280,7 @@ def _main():
             "multiplicities": mults,
             "dim_check": row["dim_check"],
             "dim_expected": row["dim_expected"],
-            "max_integrality_residual": max_resid,
+            "max_integrality_residual": mp.nstr(max_resid, 20),
         }
         print(f"  l={ell}: {mults}  sumdim={row['dim_check']} "
               f"(expect {row['dim_expected']})", flush=True)

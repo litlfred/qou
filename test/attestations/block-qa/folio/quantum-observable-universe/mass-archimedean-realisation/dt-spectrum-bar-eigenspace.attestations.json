@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/dt-spectrum-bar-eigenspace",
-    "path": "folio/quantum-observable-universe/mass-theory/dt-spectrum-bar-eigenspace"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/dt-spectrum-bar-eigenspace",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/dt-spectrum-bar-eigenspace"
   },
   "criteria": {
     "trap-negation-contrast": [
@@ -197,6 +197,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New dt_spectrum_bar_eigenspace: for every pair the swap is an involution fixing a+b, negating a-b, with 2a=even+odd, 2b=even-odd; on the cited 5_2 pair (4,3) the grading is (7,1), the pair is moved by tau, and every tau-symmetric g agrees on it and its mirror; on the 4_1 pair (3,3) the odd part is 0. Input constants are cited, as in the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "eb375b198413",
+          "ts": "3fb93e5ac481",
+          "lean": "320228b11109",
+          "lean_statement": "d254e12d8744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23): narrative or remark text corrected; the formal statement and its Lean are unchanged and still match."
       }
     ]
   }

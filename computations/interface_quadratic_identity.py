@@ -17,7 +17,7 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP
 from pathlib import Path
 from mpmath import mp, mpf, fabs
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
 
@@ -53,17 +53,19 @@ print()
 # The (σ−h/2) part has eigenvalues ±[2]/2 ≈ ±1.005
 
 n_interface_D = 5
-scalar_D = float(scalar_sq ** ((n_interface_D - 1) // 2))
-eig_plus = float(two_q / 2)
-eig_minus = float(-two_q / 2)
+scalar_D = scalar_sq ** ((n_interface_D - 1) // 2)
+eig_plus = two_q / 2
+eig_minus = -two_q / 2
+r_pred = scalar_D * eig_plus
 
-R_EXTREMAL_OBS = 1 + 5e-3  # observed R((6,)) = +1.005, R((1^6)) = -1.005 (exact 201/200)
+R_EXTREMAL_OBS = mpf(201) / mpf(200)  # observed R((6,)) = +1.005, R((1^6)) = -1.005 (exact 201/200)
+match_pct = fabs(r_pred - R_EXTREMAL_OBS) / R_EXTREMAL_OBS * 100
 print(f"DEUTERON (5 interface crossings):")
-print(f"  scalar part: (1+h²/4)² = {scalar_D:.8f}")
-print(f"  linear eigenvalues: +{eig_plus:.6f} and {eig_minus:.6f}")
-print(f"  → R(extremal) ≈ ±{scalar_D * eig_plus:.6f}")
+print(f"  scalar part: (1+h²/4)² = {float(scalar_D):.8f}")
+print(f"  linear eigenvalues: +{float(eig_plus):.6f} and {float(eig_minus):.6f}")
+print(f"  → R(extremal) ≈ ±{float(r_pred):.6f}")
 print(f"  Observed R((6,)) = +1.005, R((1⁶)) = −1.005")
-print(f"  Match: {abs(scalar_D * eig_plus - R_EXTREMAL_OBS) / R_EXTREMAL_OBS * 100:.1f}%")
+print(f"  Match: {float(match_pct):.1f}%")
 
 # Witness — routed through WitnessBuilder (cmiy/1j39: staleness-tracked,
 # replaces the hand-rolled dict + json.dump so the witness carries
@@ -75,11 +77,11 @@ data_payload = {
     "scalar_value": str(scalar_sq),
     "equals_two_q_sq_over_4": True,
     "deuteron_5_crossings": {
-        "scalar_factor": scalar_D,
-        "linear_eigenvalues": [eig_plus, eig_minus],
-        "R_extremal_predicted": scalar_D * eig_plus,
-        "R_extremal_observed": R_EXTREMAL_OBS,
-        "match_pct": abs(scalar_D * eig_plus - R_EXTREMAL_OBS) / R_EXTREMAL_OBS * 100,
+        "scalar_factor": fmt(scalar_D),
+        "linear_eigenvalues": [fmt(eig_plus), fmt(eig_minus)],
+        "R_extremal_predicted": fmt(r_pred),
+        "R_extremal_observed": fmt(R_EXTREMAL_OBS),
+        "match_pct": fmt(match_pct),
     },
 }
 wb = WitnessBuilder.wrap_legacy(
@@ -100,7 +102,7 @@ wb.add_assertion(
 )
 wb.add_assertion(
     "extremal R within 3%",
-    computed=int(bool(abs(scalar_D * eig_plus - R_EXTREMAL_OBS) < 0.03 * R_EXTREMAL_OBS)),
+    computed=int(bool(fabs(r_pred - R_EXTREMAL_OBS) < mpf('0.03') * R_EXTREMAL_OBS)),
     expected=1,
 )
 out = wb.save()

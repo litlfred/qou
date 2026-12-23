@@ -4,10 +4,10 @@ import { proposition } from "../../schema/builders";
  * Pole order at q = 0 of the seminormal diagonal entry of a boundary
  * generator: 1 iff the axial distance rho_T(i) = c(i+1) - c(i) is <= -1.
  *
- * Proved (2026-11-21) from Hoefsmit's diagonal entry
- * (q - q^-1)/(1 - q^(-2 rho)) by explicit factorisation over any field:
+ * Proved from Hoefsmit's diagonal entry (q - q^-1)/(1 - q^(-2 rho)) over
+ * any commutative ring in which q and all 1 - q^m, m != 0, are units:
  * mass-habiro-plancherel/crystal-r-matrix-sub-lemma.lean, using
- * QOU/BraidKnot/SeminormalDiagonalPoleOrder.lean. No crystal hypothesis.
+ * HeckeTemperleyLieb/SeminormalDiagonalPoleOrder.lean. No crystal hypothesis.
  * Until that date the block was stated conditional on
  * conj:crystal-graph-realization, with the boxed identity carried as a
  * class field.
@@ -32,7 +32,7 @@ export default proposition({
     "kashiwara1991",
   ],
   lean: {
-    ref: "qou:QOU.BraidKnot.CrystalRMatrix.seminormalDiag_of_le_neg_one",
+    ref: "qou:QOU.BraidKnot.CrystalRMatrix.generator_diag_pole_order",
   },
   computation: {
     engine: "python",
@@ -52,6 +52,7 @@ export default proposition({
     "hecke-branching",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Statement corrected. It spoke of the $(\\mu,\\nu)$-block of $\\sigma_i$ in the Littlewood–Richardson decomposition and took from the literature that each block is spanned by tableau vectors. That is false in general: for $\\lambda = (2,1)$, $n_1 = 1$, $n_2 = 2$ the two blocks are the eigenlines of $\\sigma_2$. The statement is now about the coefficient of $v_T$ in $\\sigma_i v_T$, which is what the computation used. Lean: `generator_diag_pole_order`, for the matrix of $\\sigma_i$ in the seminormal representation. Issue #17973." },
     {
       kind: "caveat",
       date: "2026-11-24",

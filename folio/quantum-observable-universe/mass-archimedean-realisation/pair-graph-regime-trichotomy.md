@@ -3,7 +3,7 @@ $$
 r(A)=\begin{cases}
 \mathrm{I} & \binom A3 = 0,\\
 \mathrm{II} & \binom A3>0 \text{ and } \binom A2\le 3A-6,\\
-\mathrm{III} & \binom A2 > 3A-6.
+\mathrm{III} & \binom A3>0 \text{ and } \binom A2 > 3A-6.
 \end{cases}
 $$
 *Here $\binom A3=0$ says that $K_A$ has no triangle, and $3A-6$ is the number of edges of a triangulated 2-sphere on $A$ vertices. Then, for every natural number $A$,*

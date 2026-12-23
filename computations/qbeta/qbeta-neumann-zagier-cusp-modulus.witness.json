@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T20:33:10.668727+00:00",
-  "commitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
+  "computedAt": "2026-12-23T08:18:01.804557+00:00",
+  "commitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "assertions": [
     {
       "name": "nz_series_is_odd_only_every_even_coefficient_vanishes",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1993,
+  "durationMs": 4215,
   "computation": "qbeta-neumann-zagier-cusp-modulus",
   "scriptFile": "qbeta_neumann_zagier_cusp_modulus_probe.py",
-  "scriptHash": "6ab21c7495d2",
-  "scriptCommitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
+  "scriptHash": "4e2c74a5a84d",
+  "scriptCommitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,
