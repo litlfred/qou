@@ -6,8 +6,8 @@ import Mathlib.Tactic.NormNum
 /-!
 # A quantum spider move in which every hypothesis holds
 
-The lattice is `ℤ²` with the determinant form, `K` is a field and `q ∈ Kˣ` has no odd power equal
-to `-1`. The quantum torus acts on the functions `ℤ → K` by
+The lattice is `ℤ²` with the determinant form, `K` is a commutative ring, and the elements
+`1 + q ^ (2 i + 1)` are units for a unit `q`. The quantum torus acts on the functions `ℤ → K` by
 `(X_{(a, b)} f)(n) = q ^ (a (2 n - b)) f (n - b)`. The class `(1, 0)` acts by multiplication with
 `q ^ (2 n)`, so the factors `1 + q ^ (2 i + 1) X_{(1, 0)}` are units.
 
@@ -21,7 +21,7 @@ namespace MathlibExt.Cluster.SpiderMove.Example
 
 open QuantumMutation AddMonoidAlgebra
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The determinant form on `ℤ²`. -/
 def form : ℤ × ℤ →+ ℤ × ℤ →+ ℤ :=
@@ -70,11 +70,11 @@ def mulUnit (u : ℤ → Kˣ) : (Module.End K (ℤ → K))ˣ where
     exact Units.inv_mul_cancel_left (u n) (f n)
 
 /-- The factors `1 + q ^ (2 i + 1) X_{(1, 0)}`. -/
-noncomputable def factor (q : Kˣ) (hq : ∀ i : ℤ, 1 + ((q ^ (2 * i + 1) : Kˣ) : K) ≠ 0) (i : ℤ) :
+noncomputable def factor (q : Kˣ) (hq : ∀ i : ℤ, IsUnit (1 + ((q ^ (2 * i + 1) : Kˣ) : K))) (i : ℤ) :
     (Module.End K (ℤ → K))ˣ :=
-  mulUnit fun n => Units.mk0 _ (hq (i + n))
+  mulUnit fun n => (hq (i + n)).unit
 
-theorem factors_rep (q : Kˣ) (hq : ∀ i : ℤ, 1 + ((q ^ (2 * i + 1) : Kˣ) : K) ≠ 0) :
+theorem factors_rep (q : Kˣ) (hq : ∀ i : ℤ, IsUnit (1 + ((q ^ (2 * i + 1) : Kˣ) : K))) :
     Factors q (rep q (1, 0)) (factor q hq) := by
   intro i
   refine LinearMap.ext fun f => funext fun n => ?_
@@ -102,7 +102,7 @@ theorem vectorMutation_example : VectorMutation ((1, 0) : ℤ × ℤ) (0, 0) (0,
 
 /-- The spider move of `quantum_hamiltonian_eq` for these vectors, for every function `g` with
 `g (v + (1, 0)) = g v`. -/
-theorem quantum_hamiltonian_example (q : Kˣ) (hq : ∀ i : ℤ, 1 + ((q ^ (2 * i + 1) : Kˣ) : K) ≠ 0)
+theorem quantum_hamiltonian_example (q : Kˣ) (hq : ∀ i : ℤ, IsUnit (1 + ((q ^ (2 * i + 1) : Kˣ) : K)))
     {g : ℤ × ℤ → K} (hg : ∀ v, g (v + (1, 0)) = g v) :
     quantize g (mutate form (rep q) (1, 0) (factor q hq)) (mono K (-(0, 1)) *
         partition (O := Fin 2) (extend (id : Fin 4 → Fin 4) (after (mono K (0, 0)) (mono K (1, 0))
@@ -114,10 +114,10 @@ theorem quantum_hamiltonian_example (q : Kˣ) (hq : ∀ i : ℤ, 1 + ((q ^ (2 * 
     (factors_rep q hq) hg isLocal_example vectorMutation_example
 
 theorem two_factor (i : ℤ) :
-    1 + (((Units.mk0 (2 : ℚ) two_ne_zero) ^ (2 * i + 1) : ℚˣ) : ℚ) ≠ 0 := by
+    IsUnit (1 + (((Units.mk0 (2 : ℚ) two_ne_zero) ^ (2 * i + 1) : ℚˣ) : ℚ)) := by
   rw [Units.val_zpow_eq_zpow_val, Units.val_mk0]
   have : (0 : ℚ) < 2 ^ (2 * i + 1) := zpow_pos (by norm_num) _
-  linarith
+  exact IsUnit.mk0 _ (by linarith)
 
 /-- The hypotheses hold over `ℚ` with `q = 2`. -/
 theorem quantum_hamiltonian_rat {g : ℤ × ℤ → ℚ} (hg : ∀ v, g (v + (1, 0)) = g v) :
