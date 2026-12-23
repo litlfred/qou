@@ -11,6 +11,7 @@ export default conjecture({
     "prop:observable-mtc-verlinde",
     "prop:hecke-simple-modules-restricted",
     "prop:restricted-partitions-crystal",
+    "prop:truncated-category-every-root",
   ],
   cites: [
     "kitaev2006",
@@ -29,6 +30,7 @@ export default conjecture({
     "tilting-modules",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Issue #18506: item 2 at the roots of unity other than e^{πi/ℓ} now points at prop:truncated-category-every-root, proved in Lean. Only the description by tilting modules stays cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Issue #18503: the good-node description of the labels in item 1 now points at prop:restricted-partitions-crystal, proved in Lean. Only the identification with Kashiwara's B(Lambda_0) stays cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "The labelling of the simple modules in item 1 now points at prop:hecke-simple-modules-restricted, proved in Lean; the crystal structure on the labels stays cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Item 2 at q = e^{πi/ℓ} now points at the proofs merged in PR 18092 (TLGluedModularRoot, TLGluedFusion) instead of being only cited. The conjecture itself is unchanged." },

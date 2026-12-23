@@ -119,6 +119,8 @@ export default chapter({
         "observable-mtc-modular-proof",
         "observable-mtc-verlinde",
         "observable-mtc-verlinde-proof",
+        "truncated-category-every-root",
+        "truncated-category-every-root-proof",
         "observable-mtc-remark",
         "observable-mtc-braiding",
         "bn-mtc-action",
