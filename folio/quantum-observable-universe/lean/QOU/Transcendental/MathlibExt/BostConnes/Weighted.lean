@@ -24,18 +24,26 @@ variable {X : Type*} {H : Type*} [Ring H] [StarRing H] [Algebra ℚ H]
 /-- `ℓ²(X)`. -/
 abbrev L2 (X : Type*) : Type _ := lp (fun _ : X => ℂ) 2
 
-open Classical in
 /-- The unit vector at `x`. -/
-noncomputable def pt (x : X) : L2 X := lp.single 2 x 1
+noncomputable def pt (x : X) : L2 X := ⟨Set.indicator {x} fun _ => 1, memℓp_gen (summable_of_finite_support
+  ((Set.finite_singleton x).subset fun y hy => by
+    by_contra h
+    refine hy ?_
+    show ‖Set.indicator {x} (fun _ => (1 : ℂ)) y‖ ^ (2 : ENNReal).toReal = 0
+    rw [Set.indicator_of_notMem h, norm_zero]
+    exact Real.zero_rpow (by norm_num)))⟩
+
+theorem pt_self (x : X) : pt x x = 1 :=
+  Set.indicator_of_mem (Set.mem_singleton x) fun _ => (1 : ℂ)
+
+theorem pt_of_ne {x y : X} (h : y ≠ x) : pt x y = 0 :=
+  Set.indicator_of_notMem (s := {x}) h fun _ => (1 : ℂ)
 
 theorem inner_pt (x : X) (f : L2 X) : inner ℂ (pt x) f = f x := by
-  classical
-  rw [pt, lp.inner_single_left]; simp
-
-open Classical in
-theorem pt_apply (x y : X) : pt x y = if y = x then 1 else 0 := by
-  show (lp.single (E := fun _ : X => ℂ) 2 x 1 : X → ℂ) y = _
-  rw [lp.coeFn_single, Pi.single_apply]
+  rw [lp.inner_eq_tsum, tsum_eq_single x]
+  · rw [pt_self, RCLike.inner_apply, map_one, mul_one]
+  · intro y hy
+    rw [pt_of_ne hy, inner_zero_left]
 
 /-- Rational functions of finite support as complex ones. -/
 noncomputable def toC : (X →₀ ℚ) →+ (X →₀ ℂ) := Finsupp.mapRange.addMonoidHom (Rat.castHom ℂ).toAddMonoidHom
@@ -53,17 +61,15 @@ theorem emb_single (w : X → ℚ) (x : X) (c : ℂ) :
     emb w (Finsupp.single x c) = c • ((√(w x : ℝ) : ℝ) : ℂ) • pt x := Finsupp.linearCombination_single _ _ _
 
 theorem emb_apply (w : X → ℚ) (u : X →₀ ℂ) (x : X) : emb w u x = (√(w x : ℝ) : ℝ) * u x := by
-  classical
   induction u using Finsupp.induction_linear with
   | zero => rw [map_zero, Finsupp.zero_apply, mul_zero]; rfl
   | add u v hu hv => rw [map_add, Finsupp.add_apply, mul_add, ← hu, ← hv]; rfl
   | single y c =>
     rw [emb_single]
     show c * ((√(w y : ℝ) : ℝ) * pt y x) = _
-    rw [pt_apply, Finsupp.single_apply]
-    by_cases h : x = y
-    · subst h; rw [if_pos rfl, if_pos rfl]; ring
-    · rw [if_neg h, if_neg (Ne.symm h)]; ring
+    rcases eq_or_ne x y with rfl | h
+    · rw [pt_self, Finsupp.single_eq_same]; ring
+    · rw [pt_of_ne h, Finsupp.single_eq_of_ne h]; ring
 
 theorem inner_emb_single {w : X → ℚ} (hw : ∀ x, 0 < w x) (x : X) (v : X →₀ ℂ) :
     inner ℂ (emb w (Finsupp.single x 1)) (emb w v) = (w x : ℂ) * v x := by
@@ -83,7 +89,6 @@ theorem inner_emb {w : X → ℚ} (hw : ∀ x, 0 < w x) (u v : X →₀ ℚ) :
     push_cast; ring
 
 theorem denseRange_emb {w : X → ℚ} (hw : ∀ x, 0 < w x) : DenseRange (emb w) := by
-  classical
   have h1 : (LinearMap.range (emb w)).topologicalClosure = ⊤ := by
     rw [Submodule.topologicalClosure_eq_top_iff, Submodule.eq_bot_iff]
     intro f hf

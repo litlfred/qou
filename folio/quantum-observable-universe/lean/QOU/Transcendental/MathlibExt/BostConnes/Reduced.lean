@@ -72,7 +72,7 @@ section
 
 variable {A B : Type*} [CStarAlgebra A] [CStarAlgebra B]
 
-/-- An injective `*`-homomorphism maps the closure of a subspace onto the closure of the image. -/
+/-- An isometric `*`-homomorphism maps the closure of a subspace onto the closure of the image. -/
 theorem range_eq_closure {f : A →⋆ₐ[ℂ] B} (hf : Isometry f) {S : Set A} (hS : Dense (Submodule.span ℂ S : Set A)) :
     Set.range f = closure (Submodule.span ℂ (f '' S) : Set B) := by
   have h1 : (Submodule.span ℂ (f '' S) : Set B) = f '' (Submodule.span ℂ S : Set A) := by
@@ -129,7 +129,7 @@ theorem exists_isometry (B : HeckeBasis μ e) (h18 : BostConnesProp18 H μ e) {�
 end
 
 theorem norm_pt {X : Type*} (x : X) : ‖pt x‖ = 1 := by
-  rw [@norm_eq_sqrt_re_inner ℂ, inner_pt, pt_apply, if_pos rfl]; simp
+  rw [@norm_eq_sqrt_re_inner ℂ, inner_pt, pt_self]; simp
 
 /-- **The C*-algebra of Bost and Connes.** The Hecke algebra acts on `ℓ²` of the cosets by the convolution operators
 `π T`, and the C*-algebra `CHecke` is isometrically isomorphic to the closure of their span. -/

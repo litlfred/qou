@@ -73,7 +73,8 @@ theorem bostConnesThm5_typeOne {σ : ℝ → CHecke →⋆ₐ[ℂ] CHecke} (hσ 
   typeOne_of_extreme heckeBasis bostConnesProp18_heckeQ hσ hβ hφ
 
 /-- **Bost–Connes, Theorem 5, the factor for `β ≤ 1`.** The KMS_β state `φ` has a cyclic representation `(π, ω)`, and
-for every such representation the von Neumann algebra `π(A)''` is a factor: its centre consists of the scalars. That
+for every such representation the von Neumann algebra `π(A)''` is a factor: its centre consists of the scalars.
+(`K` ranges over the Hilbert spaces in `Type`; every cyclic representation is unitarily equivalent to one of them.) That
 the type is `III_1` is not proved here. -/
 theorem bostConnesThm5_factor {σ : ℝ → CHecke →⋆ₐ[ℂ] CHecke} (hσ : IsEvolution heckeBasis.isBdd muH eH σ) {β : ℝ}
     (h0 : 0 < β) (h1 : β ≤ 1) {φ : CHecke →L[ℂ] ℂ} (hφ : φ ∈ kmsStatesCStar σ β) :

@@ -314,7 +314,8 @@ field), a unit `v` with `0 < v < 1` (`v = p^{−β}`), and an algebra `A` with `
 of an isometry `S` form a basis (the algebraic Toeplitz algebra), there is exactly one positive
 KMS functional. It gives `S^j S*^j − S^{j+1} S*^{j+1}` the weight `(1 − v) v^j`
 (`toeplitzKMS_weight`). The involution must be `K`-linear: if it conjugated `K = ℚ(√2)`, then
-`a = 1 + √2` would give `φ(star a * a) = −1`. Proved in `bostConnesProp8`.
+`a = 1 + √2` would give `φ(star a * a) = −1`. Proved in `bostConnesProp8`. The statement for the
+Toeplitz C*-algebra, with the factor of type `I_∞` and its eigenvalues, is `bostConnesProp8_toeplitz`.
 
 Cited result: bost-connes1995#proposition:8 -/
 def BostConnesProp8 : Prop :=

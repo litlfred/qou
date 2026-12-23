@@ -3545,6 +3545,7 @@ import QOU.Transcendental.MathlibExt.BostConnes.Weighted
 import QOU.Transcendental.MathlibExt.BostConnes.Faithful
 import QOU.Transcendental.MathlibExt.BostConnes.Factor
 import QOU.Transcendental.MathlibExt.BostConnes.Reduced
+import QOU.Transcendental.MathlibExt.BostConnes.Toeplitz
 import QOU.Transcendental.MathlibExt.BostConnes.Waves
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.BranchDataReflectionSum
 import QOU.Transcendental.BraidKnotOctonion.VolumeConjectureFigureEightBorromean
