@@ -702,62 +702,13 @@ set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_1^{Young} = σ_1^{orth} · hoefsmitD`. -/
 theorem orth_intertwine_1 (q : K) (hq : 1 < q) :
     hoefsmitD q * young 0 q = orth 0 q * hoefsmitD q := by
-  ext a b; fin_cases a <;> fin_cases b
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q ^ 2) * val0 q hq
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val0 q hq
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val1 q hq
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_1, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (1) * val1 q hq
+  ext a b; fin_cases a <;> fin_cases b <;> simp [hoefsmitD, young, youngP_1, orth,
+    Matrix.diagonal_mul, Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
+  · linear_combination (hB (-2) q ^ 2) * val0 q hq
+  · linear_combination (hB (-2) q) * val0 q hq
+  · linear_combination (hB (-2) q) * val1 q hq
+  · linear_combination (1) * val1 q hq
 
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
@@ -768,66 +719,17 @@ set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_2^{Young} = σ_2^{orth} · hoefsmitD`. -/
 theorem orth_intertwine_2 (q : K) (hq : 1 < q) :
     hoefsmitD q * young 1 q = orth 1 q * hoefsmitD q := by
-  ext a b; fin_cases a <;> fin_cases b
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q ^ 2) * val2 q hq
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q ^ 2) * val4 q hq
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val2 q hq
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val4 q hq
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val5 q hq
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val3 q hq
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (1) * val5 q hq
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_2, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (1) * val3 q hq
+  ext a b; fin_cases a <;> fin_cases b <;> simp [hoefsmitD, young, youngP_2, orth,
+    Matrix.diagonal_mul, Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
+  · linear_combination (hB (-2) q ^ 2) * val2 q hq
+  · linear_combination (hB (-2) q ^ 2) * val4 q hq
+  · linear_combination (hB (-2) q) * val2 q hq
+  · linear_combination (hB (-2) q) * val4 q hq
+  · linear_combination (hB (-2) q) * val5 q hq
+  · linear_combination (hB (-2) q) * val3 q hq
+  · linear_combination (1) * val5 q hq
+  · linear_combination (1) * val3 q hq
 
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
@@ -838,64 +740,15 @@ set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_3^{Young} = σ_3^{orth} · hoefsmitD`. -/
 theorem orth_intertwine_3 (q : K) (hq : 1 < q) :
     hoefsmitD q * young 2 q = orth 2 q * hoefsmitD q := by
-  ext a b; fin_cases a <;> fin_cases b
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-3) q * hB (-2) q ^ 2) * val6 q hq
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-3) q * hB (-2) q ^ 2) * val8 q hq
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q ^ 2) * val9 q hq
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q ^ 2) * val7 q hq
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val0 q hq
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val0 q hq
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_3, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (1) * val1 q hq
+  ext a b; fin_cases a <;> fin_cases b <;> simp [hoefsmitD, young, youngP_3, orth,
+    Matrix.diagonal_mul, Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val6 q hq
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val8 q hq
+  · linear_combination (hB (-2) q ^ 2) * val9 q hq
+  · linear_combination (hB (-2) q ^ 2) * val7 q hq
+  · linear_combination (hB (-2) q) * val0 q hq
+  · linear_combination (hB (-2) q) * val0 q hq
+  · linear_combination (1) * val1 q hq
 
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
@@ -906,66 +759,17 @@ set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_4^{Young} = σ_4^{orth} · hoefsmitD`. -/
 theorem orth_intertwine_4 (q : K) (hq : 1 < q) :
     hoefsmitD q * young 3 q = orth 3 q * hoefsmitD q := by
-  ext a b; fin_cases a <;> fin_cases b
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q ^ 2) * val2 q hq
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q ^ 2) * val4 q hq
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val5 q hq
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val3 q hq
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val2 q hq
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val4 q hq
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (1) * val5 q hq
-  · simp [hoefsmitD, young, youngP_4, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (1) * val3 q hq
+  ext a b; fin_cases a <;> fin_cases b <;> simp [hoefsmitD, young, youngP_4, orth,
+    Matrix.diagonal_mul, Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
+  · linear_combination (hB (-2) q ^ 2) * val2 q hq
+  · linear_combination (hB (-2) q ^ 2) * val4 q hq
+  · linear_combination (hB (-2) q) * val5 q hq
+  · linear_combination (hB (-2) q) * val3 q hq
+  · linear_combination (hB (-2) q) * val2 q hq
+  · linear_combination (hB (-2) q) * val4 q hq
+  · linear_combination (1) * val5 q hq
+  · linear_combination (1) * val3 q hq
 
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
@@ -976,62 +780,13 @@ set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_5^{Young} = σ_5^{orth} · hoefsmitD`. -/
 theorem orth_intertwine_5 (q : K) (hq : 1 < q) :
     hoefsmitD q * young 4 q = orth 4 q * hoefsmitD q := by
-  ext a b; fin_cases a <;> fin_cases b
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q ^ 2) * val0 q hq
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val1 q hq
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (hB (-2) q) * val0 q hq
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-  · simp [hoefsmitD, young, youngP_5, orth, Matrix.diagonal_mul,
-      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
-      linear_combination (1) * val1 q hq
+  ext a b; fin_cases a <;> fin_cases b <;> simp [hoefsmitD, young, youngP_5, orth,
+    Matrix.diagonal_mul, Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
+  · linear_combination (hB (-2) q ^ 2) * val0 q hq
+  · linear_combination (hB (-2) q) * val1 q hq
+  · linear_combination (hB (-2) q) * val0 q hq
+  · linear_combination (1) * val1 q hq
 
 /-! ### Consequences -/
 

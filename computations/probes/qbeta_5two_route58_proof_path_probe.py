@@ -83,7 +83,11 @@ def pentagon(x, y):
 
 
 def main() -> int:
-    mp.dps = 60
+    with mp.workdps(60):
+        return _main_impl()
+
+
+def _main_impl() -> int:
     tol = mpf(10) ** -45
     gates = []
 

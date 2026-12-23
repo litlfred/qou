@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
   "engineVersion": "numpy 2.5.5",
-  "computedAt": "2026-12-22T21:35:55.944253+00:00",
-  "commitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "computedAt": "2026-12-23T09:57:48.850501+00:00",
+  "commitSha": "65cca57c784f72a94aa280824c1447dd71d46d47",
   "assertions": [
     {
       "name": "A1_model_binds_all_three_dineutron_most",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 383,
+  "durationMs": 464,
   "computation": "two_nucleon_pattern_is_unreachable_probe",
   "scriptFile": "two_nucleon_pattern_is_unreachable_probe.py",
-  "scriptHash": "e6c5b917007b",
-  "scriptCommitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "scriptHash": "8544398af1a1",
+  "scriptCommitSha": "65cca57c784f72a94aa280824c1447dd71d46d47",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,

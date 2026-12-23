@@ -71,12 +71,9 @@ import sympy as sp
 import mpmath as mp
 from exact_algebraic import all_roots_mp  # noqa: E402
 
-# Try to import precision util; fallback OK
-try:
-    from _precision import set_compute_dps  # type: ignore
-    set_compute_dps(65)
-except Exception:
-    mp.mp.dps = 65
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(65)
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -239,7 +236,11 @@ def cyclotomic_analysis():
 
 def numerical_at_substrate():
     """P_8(u_0) at canonical substrate; check matches to known scalars."""
-    mp.mp.dps = 65
+    with mp.workdps(65):
+        return _numerical_at_substrate_impl()
+
+
+def _numerical_at_substrate_impl():
     u0 = mp.mpf(U0_STR)
     q0 = u0 * u0
 
