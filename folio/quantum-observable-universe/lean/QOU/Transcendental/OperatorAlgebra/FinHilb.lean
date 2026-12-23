@@ -38,6 +38,9 @@ abbrev FinHilb : Type 1 := MatCat ℂ
 
 namespace FinHilb
 
+instance (X Y : FinHilb) : FiniteDimensional ℂ (X ⟶ Y) :=
+  inferInstanceAs (FiniteDimensional ℂ (Y.ι → X.ι → ℂ))
+
 noncomputable section
 
 /-- The Hilbert space `ℓ²(ι)`. -/

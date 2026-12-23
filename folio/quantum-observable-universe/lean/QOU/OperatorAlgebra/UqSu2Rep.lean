@@ -4,7 +4,6 @@ import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.CategoryTheory.Monoidal.Transport
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Unitary representations of `U_q(su₂)` in a dagger tensor category
@@ -279,8 +278,8 @@ def unit : UqRep R q C where
 
 /-! ### Intertwiners -/
 
-/-- The intertwiners `V → W`. -/
-def intertwiners (V W : UqRep R q C) : Submodule R (V.X ⟶ W.X) where
+/-- The intertwiners `V → W`: the morphisms commuting with `E`, `F`, `K` and `L`. -/
+def intertwiners (V W : UqRep R q C) : AddSubgroup (V.X ⟶ W.X) where
   carrier := {f | V.E ≫ f = f ≫ W.E ∧ V.F ≫ f = f ≫ W.F ∧ V.K ≫ f = f ≫ W.K ∧
     V.L ≫ f = f ≫ W.L}
   add_mem' {f g} hf hg := by
@@ -288,9 +287,20 @@ def intertwiners (V W : UqRep R q C) : Submodule R (V.X ⟶ W.X) where
     exact ⟨by rw [hf.1, hg.1], by rw [hf.2.1, hg.2.1], by rw [hf.2.2.1, hg.2.2.1],
       by rw [hf.2.2.2, hg.2.2.2]⟩
   zero_mem' := by simp
-  smul_mem' r f hf := by
-    simp only [Set.mem_setOf_eq, Linear.comp_smul, Linear.smul_comp] at hf ⊢
+  neg_mem' {f} hf := by
+    simp only [Set.mem_setOf_eq, Preadditive.comp_neg, Preadditive.neg_comp] at hf ⊢
     exact ⟨by rw [hf.1], by rw [hf.2.1], by rw [hf.2.2.1], by rw [hf.2.2.2]⟩
+
+omit [MonoidalPreadditive C] [MonoidalLinear R C] in
+theorem smul_mem {V W : UqRep R q C} (r : R) {f : V.X ⟶ W.X} (hf : f ∈ intertwiners V W) :
+    r • f ∈ intertwiners V W := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [Linear.comp_smul, Linear.smul_comp]
+  · rw [hf.1]
+  · rw [hf.2.1]
+  · rw [hf.2.2.1]
+  · rw [hf.2.2.2]
+
+instance (V W : UqRep R q C) : SMul R (intertwiners V W) := ⟨fun r f => ⟨r • f.1, smul_mem r f.2⟩⟩
 
 variable {V W U : UqRep R q C}
 
@@ -389,8 +399,12 @@ instance : Preadditive (UqRep R q C) where
 omit [MonoidalPreadditive C] [MonoidalLinear R C] in
 @[simp] theorem add_val {V W : UqRep R q C} (f g : V ⟶ W) : (f + g).1 = f.1 + g.1 := rfl
 
+instance (V W : UqRep R q C) : SMul R (V ⟶ W) := inferInstanceAs (SMul R (intertwiners V W))
+
 instance : Linear R (UqRep R q C) where
-  homModule V W := inferInstanceAs (Module R (intertwiners V W))
+  homModule V W :=
+    Function.Injective.module R (M₂ := V ⟶ W) (intertwiners V W).subtype Subtype.val_injective
+      fun _ _ => rfl
   smul_comp _ _ _ r f g := Subtype.ext (Linear.smul_comp _ _ _ r f.1 g.1)
   comp_smul _ _ _ f r g := Subtype.ext (Linear.comp_smul _ _ _ f.1 r g.1)
 
@@ -516,13 +530,6 @@ theorem end_unit_eq_smul (hone : ∀ f : 𝟙_ C ⟶ 𝟙_ C, ∃ r : R, f = r �
     (f : 𝟙_ (UqRep R q C) ⟶ 𝟙_ (UqRep R q C)) : ∃ r : R, f = r • 𝟙 (𝟙_ (UqRep R q C)) := by
   obtain ⟨r, hr⟩ := hone f.1
   exact ⟨r, hom_ext (by simpa using hr)⟩
-
-/-- Intertwiners between finite-dimensional objects form a finite-dimensional space. -/
-instance {K : Type*} [Field K] [StarRing K] {q : Kˣ} {D : Type u} [Category.{v} D] [Preadditive D]
-    [Linear K D] [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear K D]
-    [DaggerMonoidal K D] [∀ X Y : D, FiniteDimensional K (X ⟶ Y)] (V W : UqRep K q D) :
-    FiniteDimensional K (V ⟶ W) :=
-  inferInstanceAs (FiniteDimensional K (intertwiners V W))
 
 end UqRep
 

@@ -61,6 +61,16 @@ noncomputable instance : CStarCategory (UqRep ℂ q C) where
         (hcomm _ hp.2.2.2.symm).symm⟩
     exact ⟨⟨g, hgm⟩, hom_ext hg⟩
 
+/-- Intertwiners between objects with finite-dimensional morphism spaces form a
+finite-dimensional space, over any field. -/
+instance {K : Type*} [Field K] [StarRing K] {p : Kˣ} {D : Type u} [Category.{v} D]
+    [Preadditive D] [Linear K D] [MonoidalCategory D] [MonoidalPreadditive D]
+    [MonoidalLinear K D] [DaggerMonoidal K D] [∀ X Y : D, FiniteDimensional K (X ⟶ Y)]
+    (V W : UqRep K p D) : FiniteDimensional K (V ⟶ W) :=
+  Module.Finite.of_injective
+    ({ toFun := Subtype.val, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl } :
+      (V ⟶ W) →ₗ[K] (V.X ⟶ W.X)) Subtype.val_injective
+
 end UqRep
 
 namespace FinHilb
