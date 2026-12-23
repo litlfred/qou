@@ -1,23 +1,19 @@
-**Scope.** This proof shows that the two-row share of $\mathrm{tr}_M(\beta_{{}^4\mathrm{He}})$ is exactly $1$, and so in particular at least $0.80$. It holds at every $q$ with $Q = q^2$ not a root of unity at which the trace is nonzero. The argument rests on Wenzl's identification of the Markov weights with principal specialisations of Schur functions \cite{wenzl1988}, which is cited. It does not prove that $\mathrm{tr}_M(\beta_{{}^4\mathrm{He}})$ is nonzero at the aether parameter. That fact, and the ordering of the individual blocks $c_\lambda$ inside the stratum, come only from the numerical evaluation recorded with the statement. If the trace vanished, the ratio would be undefined.
+**Idea.** Nothing about $^4\mathrm{He}$ or its braid word is used. The trace is a weighted sum $\sum_\lambda y_\lambda\,\chi^\lambda_q(\beta)$, and at the canonical Markov parameter every weight $y_\lambda$ with three or more rows is exactly zero, whatever the characters are. The proof only has to say why those weights vanish and why the others do not.
 
-The idea is that nothing about $^4\mathrm{He}$ or its braid word is used. The trace is a weighted sum $\sum_\lambda y_\lambda\,\chi^\lambda_q(\beta)$, and at the canonical Markov parameter every weight $y_\lambda$ with three or more rows is exactly zero. The characters $\chi^\lambda_q(\beta)$ can be anything. Each block outside $\Lambda^2(12)$ is $0 \cdot \chi^\lambda_q(\beta) = 0$, so the trace is the sum over the stratum alone. The proof only has to say why those weights vanish.
+**Step 1: the canonical parameter has level $2$.** Put $Q = q^2$. The [closed form of the weights](#prop:y-lambda-closed-form-wenzl-bridge) holds at every Markov parameter $z$ and is written in the variable $X$ with $X(1 - Q + qz) = qz$. For $z = q^3/(q^2+1)$ we have $qz = Q^2/(1+Q)$ and $1 - Q + qz = 1/(1+Q)$, so $X = Q^2$. (The denominator $1 + Q = (1 - Q^2)/(1 - Q)$ is a unit.) Hence $y_\lambda$ is the quotient of
 
-**Step 1: the weights as Schur specialisations.** By [the Wenzl bridge](#prop:y-lambda-closed-form-wenzl-bridge), $y_\lambda$ is proportional to $s_\lambda(1, Q, \dots, Q^{r-1})$, with a common normalising denominator. Here $Q = q^2$ and the level $r$ solves $q z = Q^r(1-Q)/(1-Q^r)$. For the canonical parameter $z = q^3/(q^2+1)$, take $r = 2$. Then
 $$
-\frac{Q^2(1-Q)}{1-Q^2} = \frac{Q^2}{1+Q} = \frac{q^4}{1+q^2} = q\cdot\frac{q^3}{q^2+1},
+s_{\lambda, Q^2}(Q) = Q^{n(\lambda)}\prod_{x\in\lambda}\frac{1 - Q^{\,2 + c(x)}}{1 - Q^{\,h(x)}}
 $$
-so the canonical trace sits at level $2$, the $\mathrm{SU}(2)$ level.
 
-**Step 2: vanishing exactly off the stratum.** Write the specialisation in hook–content form:
-$$
-s_\lambda(1, Q, \dots, Q^{r-1}) = Q^{n(\lambda)}\prod_{x\in\lambda}\frac{1 - Q^{\,r + c(x)}}{1 - Q^{\,h(x)}} ,
-$$
-where $c(x)$ is the content and $h(x) \ge 1$ the hook length of the box $x$. Because $Q$ is not a root of unity, no denominator vanishes, and a numerator factor vanishes exactly when $c(x) = -r$. If $\lambda$ has at least $r+1$ rows, the first box of row $r+1$ has content $-r$, so $s_\lambda$ is $0$. If $\lambda$ has at most $r$ rows, every content is at least $-(r-1)$, so every factor is nonzero. With $r = 2$, $y_\lambda = 0$ exactly when $\ell(\lambda) \ge 3$, that is, exactly when $\lambda \notin \Lambda^2(12)$ ([two-row stratum](#def:two-row-stratum)). At $n = 3$ this is the statement that the canonical trace kills the antisymmetriser $(1^3)$, which [the three-strand computation](#prop:convention-d-kills-antisymmetriser) derives directly from the Markov conditions without using Wenzl's theorem.
+by the common denominator $\sum_{\mu \vdash 12} d_\mu s_{\mu, Q^2}(Q)$, which the [hook-content telescope](#prop:macdonald-hook-telescope) evaluates to the unit $(1 + Q)^{12}$. Here $c(x)$ is the content and $h(x) \ge 1$ the hook length of the box $x$.
 
-**Step 3: the share.** Split the trace by stratum:
+**Step 2: which weights vanish.** If $\lambda$ has at least three rows, the first box of row $3$ has content $-2$, its factor is $1 - Q^0 = 0$, and $y_\lambda = 0$. If $\lambda$ has at most two rows, every content is at least $-1$, so every factor $1 - Q^{2 + c(x)}$ has a positive exponent and is a unit. Then $y_\lambda$ is a product of units. So $y_\lambda = 0$ for $\lambda \notin \Lambda^2(12)$, and $y_\lambda$ is a unit for $\lambda \in \Lambda^2(12)$. On three strands this is the statement that the canonical trace kills the antisymmetriser $(1^3)$, which [the three-strand computation](#prop:convention-d-kills-antisymmetriser) derives directly from the Markov conditions.
+
+**Step 3: the trace.** Split the sum by stratum:
+
 $$
 \mathrm{tr}_M(\beta) = \sum_{\lambda\in\Lambda^2(12)} y_\lambda\chi^\lambda_q(\beta) + \sum_{\ell(\lambda)\ge3} y_\lambda\chi^\lambda_q(\beta).
 $$
-By Step 2 the second sum is a sum of zeros. So the first sum equals $\mathrm{tr}_M(\beta)$, and when $\mathrm{tr}_M(\beta) \neq 0$ the ratio in the statement is $1 \ge 0.80$. The stratum is not trivially everything: $70$ of the $77$ partitions of $12$ have three or more rows and are discarded, while the seven two-row partitions all have nonzero weight by Step 2.
 
-The equality is exact, so the cancellation inside the stratum, with $(11,1)$ and $(8,4)$ entering with the opposite sign, cannot change the ratio. ∎
+By Step 2 every term of the second sum is $0 \cdot \chi^\lambda_q(\beta) = 0$, so the first sum is $\mathrm{tr}_M(\beta)$. The partitions of $12$ with at most two rows are $(12 - k, k)$ for $0 \le k \le 6$, seven of the $77$, so the other $70$ drop out. ∎

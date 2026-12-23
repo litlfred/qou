@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter",
-    "path": "folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter"
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/dirac-square-varying-parameter",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/dirac-square-varying-parameter"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
