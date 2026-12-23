@@ -73,16 +73,18 @@ theorem exists_groundRigid_inner {R P L : Type u} [CommRing R] [CommRing P] [Alg
   | add z z' h h' => exact (map_add ρ _ _).trans ((congrArg₂ (· + ·) h h').trans (map_add (innerMap _ x y) _ _).symm)
   | tmul f g => exact hρ f g
 
-/-- **The dual over a line, in degree `-1`, is a rigid dualizing complex over the ground ring**, if that ring has finite
-global dimension. -/
-theorem line_isRigidDualizing (hR : ∃ n, ∀ Y : ModuleCat.{u} R, HasProjectiveDimensionLT Y n) [Module.Finite R[X] L]
-    [Module.Projective R[X] L] [HasExt.{w} (ModuleCat.{u} (L ⊗[R] Lᵐᵒᵖ))] [HasExt.{w₁} (ModuleCat.{u} L)]
-    [HasExt.{w₂} (ModuleCat.{u} Lᵐᵒᵖ)] : IsRigidDualizing R L (Omega R[X] L) 1 := by
+/-- **The dual over a line, in degree `-1`, is a rigid dualizing complex over the ground ring**, if it has finite
+injective dimension on both sides. -/
+theorem line_isRigidDualizing_of_injectiveDimension [Module.Finite R[X] L] [Module.Projective R[X] L]
+    [HasExt.{w} (ModuleCat.{u} (L ⊗[R] Lᵐᵒᵖ))] [HasExt.{w₁} (ModuleCat.{u} L)] [HasExt.{w₂} (ModuleCat.{u} Lᵐᵒᵖ)]
+    (hl : ∃ n, HasInjectiveDimensionLT (ModuleCat.of L (Omega R[X] L)) n)
+    (hr : ∃ n, HasInjectiveDimensionLT (ModuleCat.of Lᵐᵒᵖ (Omega R[X] L)) n) :
+    IsRigidDualizing R L (Omega R[X] L) 1 := by
   haveI : Module.Projective R[X] Lᵐᵒᵖ := Module.Projective.of_equiv (opLinearEquiv R[X] (M := L))
   obtain ⟨h0, h2, θ, hθ⟩ := exists_groundRigid_inner (L := L) (isDiagonal_line R)
   exact
-  { injective_left := line_injectiveDimension hR
-    injective_right := injectiveDimension_of_iso (omegaOp R[X] L).toModuleIso (line_injectiveDimension (L := Lᵐᵒᵖ) hR)
+  { injective_left := hl
+    injective_right := hr
     rigid_vanish := fun i hi x => by
       obtain _ | _ | i := i
       · obtain ⟨φ, rfl⟩ := (Ext.mk₀_bijective _ _).2 x
@@ -95,5 +97,13 @@ theorem line_isRigidDualizing (hR : ∃ n, ∀ Y : ModuleCat.{u} R, HasProjectiv
     dual_left := omega_isDualizing.balanced
     dual_right_vanish := omega_dual_right_vanish
     dual_right := omega_dual_right }
+
+/-- The same over a ring of finite global dimension, where the injective dimension is always finite. -/
+theorem line_isRigidDualizing (hR : ∃ n, ∀ Y : ModuleCat.{u} R, HasProjectiveDimensionLT Y n) [Module.Finite R[X] L]
+    [Module.Projective R[X] L] [HasExt.{w} (ModuleCat.{u} (L ⊗[R] Lᵐᵒᵖ))] [HasExt.{w₁} (ModuleCat.{u} L)]
+    [HasExt.{w₂} (ModuleCat.{u} Lᵐᵒᵖ)] : IsRigidDualizing R L (Omega R[X] L) 1 :=
+  haveI : Module.Projective R[X] Lᵐᵒᵖ := Module.Projective.of_equiv (opLinearEquiv R[X] (M := L))
+  line_isRigidDualizing_of_injectiveDimension (line_injectiveDimension hR)
+    (injectiveDimension_of_iso (omegaOp R[X] L).toModuleIso (line_injectiveDimension (L := Lᵐᵒᵖ) hR))
 
 end MathlibExt.RigidDual

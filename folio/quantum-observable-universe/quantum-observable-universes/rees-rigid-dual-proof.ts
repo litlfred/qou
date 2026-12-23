@@ -6,5 +6,6 @@ export default proof({
   uses: [
     "thm:rees-rigid-dual",
     "thm:dual-rigid-bimodule",
+    "thm:rigid-dualizing-examples",
   ],
 });

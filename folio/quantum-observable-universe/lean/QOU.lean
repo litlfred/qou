@@ -1099,6 +1099,7 @@ import MathlibExt.RigidDual.FiniteDimension
 import MathlibExt.RigidDual.LineRigid
 import MathlibExt.RigidDual.InducedExt
 import MathlibExt.RigidDual.DualDimension
+import MathlibExt.RigidDual.LineDimension
 import MathlibExt.QuantumKoszul.Complex
 import MathlibExt.QuantumKoszul.Transfer
 import MathlibExt.QuantumKoszul.Enveloping
