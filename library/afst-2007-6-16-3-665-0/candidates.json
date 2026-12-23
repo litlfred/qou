@@ -98,12 +98,13 @@
    "lean_decls": [
     "folio/quantum-observable-universe/lean/QOU/Core/VanDerPutReversatAlgebra.lean:resER_isoRootOfUnity",
     "folio/quantum-observable-universe/lean/QOU/Core/VanDerPutReversatAlgebra.lean:resER_depends_only_on_pow",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean:finrank_resE",
     "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules/Prop13PartTwo.lean:prop1_3_part2",
     "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules/Prop13PartThree.lean:prop1_3_part3"
    ],
    "needs_lean_proof": false,
-   "lean_note": "All three parts are proved: part (1) over any commutative ring, parts (2) and (3) as stated in VanDerPutReversatPureModules.lean. Earlier link withdrawn, not this result: `riccati_top_degrees_ne`.",
-   "lean_updated": "2026-12-23 lane 2 (session_01Qmmkt4mwXFAY1uhHqJDgDA)"
+   "lean_note": "All three parts are proved, for 0 < |q| < 1. Part (1) holds over any commutative ring.",
+   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
