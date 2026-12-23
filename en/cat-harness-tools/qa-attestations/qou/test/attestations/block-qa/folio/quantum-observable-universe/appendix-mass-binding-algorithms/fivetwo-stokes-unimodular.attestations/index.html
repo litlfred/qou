@@ -201,6 +201,77 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-stokes-unimodular&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5ee9009c948e&quot;,
+        &quot;ts&quot;: &quot;1d0ee58d5b9f&quot;,
+        &quot;lean&quot;: &quot;092590e99bf6&quot;,
+        &quot;lean_statement&quot;: &quot;8a3f7b02befb&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:proof-drain-molecular-binding-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:43:03.232Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;Lean fiveTwo_stokes_unimodular: det S+(0)=det S-(0)=1, S+(0)^T S-(0)=1, det W_{-1}(0)=-2 over Q; matrices identical to the proof&#39;s. Rechecked the product, nilpotency of S-I (cube zero) and the cofactor expansion. The statement&#39;s &#39;several orders&#39; is backed by inversion_coeff1..3. Axioms standard.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;61176e6b0ec5&quot;,
+        &quot;ts&quot;: &quot;1d0ee58d5b9f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:format-carryforward-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:16:51.870479Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Carry-forward, not a re-review. The .md differs from the version reviewed by agent:proof-drain-molecular-binding-2026-12-07 at 2026-12-07T23:43:03.232Z (md hash 5ee9009c948e) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review&#39;s verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.&quot;,
+      &quot;carried_from&quot;: {
+        &quot;reviewer&quot;: &quot;agent:proof-drain-molecular-binding-2026-12-07&quot;,
+        &quot;reviewed_at&quot;: &quot;2026-12-07T23:43:03.232Z&quot;,
+        &quot;md&quot;: &quot;5ee9009c948e&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;19df45193fee&quot;,
+        &quot;ts&quot;: &quot;1d0ee58d5b9f&quot;,
+        &quot;lean&quot;: &quot;092590e99bf6&quot;,
+        &quot;lean_statement&quot;: &quot;8a3f7b02befb&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-session_0151ZZJyjnZMK9NuavehPVTU&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-19T04:06:52.437Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f3320bb83d0db1962eaf504304f8f3537e2347b7&quot;,
+      &quot;evidence&quot;: &quot;Re-review after PR 15767 exposition edit: dropped one sentence of paper history (&#39;An earlier framing assumed a fitted integer +2&#39;); determinant -2 over Q unchanged. The edit is outside the statement and proof steps; the lean.ref target and the stated claim are unchanged from the prior agent pass, so narrative and Lean still agree.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;da964f271c58&quot;,
+        &quot;ts&quot;: &quot;36da3e926c08&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:author-review-18260&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;62ae15a7583f003b29a754383544a9d82fc31f1e&quot;,
+      &quot;evidence&quot;: &quot;Statement and proof read clause by clause against the theorem named in lean.ref&quot;,
+      &quot;notes&quot;: &quot;Every clause of the statement (determinant for all m, orthogonality for m &gt;= 0, integrality, det S = 1, inversion, constant terms) is a conjunct of the Lean theorem; the narrative steps follow the Lean lemmas. Reviewed by the author of the text, not by an independent reader.&quot;
+    }
+  ],
   &quot;trap-negation-contrast&quot;: [
     {
       &quot;field_hash&quot;: {
@@ -389,45 +460,6 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates&quot;,
       &quot;notes&quot;: &quot;no manufactured construction of this class found; no fix needed&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;5ee9009c948e&quot;,
-        &quot;ts&quot;: &quot;1d0ee58d5b9f&quot;,
-        &quot;lean&quot;: &quot;092590e99bf6&quot;,
-        &quot;lean_statement&quot;: &quot;8a3f7b02befb&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:proof-drain-molecular-binding-2026-12-07&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-07T23:43:03.232Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
-      &quot;severity&quot;: &quot;Lean fiveTwo_stokes_unimodular: det S+(0)=det S-(0)=1, S+(0)^T S-(0)=1, det W_{-1}(0)=-2 over Q; matrices identical to the proof&#39;s. Rechecked the product, nilpotency of S-I (cube zero) and the cofactor expansion. The statement&#39;s &#39;several orders&#39; is backed by inversion_coeff1..3. Axioms standard.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;61176e6b0ec5&quot;,
-        &quot;ts&quot;: &quot;1d0ee58d5b9f&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:format-carryforward-2026-12-18&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-18T14:16:51.870479Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
-      &quot;evidence&quot;: &quot;Carry-forward, not a re-review. The .md differs from the version reviewed by agent:proof-drain-molecular-binding-2026-12-07 at 2026-12-07T23:43:03.232Z (md hash 5ee9009c948e) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review&#39;s verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.&quot;,
-      &quot;carried_from&quot;: {
-        &quot;reviewer&quot;: &quot;agent:proof-drain-molecular-binding-2026-12-07&quot;,
-        &quot;reviewed_at&quot;: &quot;2026-12-07T23:43:03.232Z&quot;,
-        &quot;md&quot;: &quot;5ee9009c948e&quot;
-      }
     }
   ]
 }</pre></dd>

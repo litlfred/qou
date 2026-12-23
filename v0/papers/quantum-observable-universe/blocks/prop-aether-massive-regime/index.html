@@ -22,7 +22,7 @@
   ],
   "label": "prop:aether-massive-regime",
   "kind": "proposition",
-  "title": "The Temperley--Lieb anisotropy $\\Delta = \\tfrac{1}{2}(q + q^{-1})$ exceeds unity for every real $q \\neq 1$",
+  "title": "The Temperley--Lieb anisotropy $\\Delta = \\tfrac{1}{2}(q + q^{-1})$ exceeds unity for every positive $q \\neq 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-two-row-stratum",
     "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
@@ -77,18 +77,18 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-aether-massive-regime</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:aether-massive-regime">en/quantum-observable-universe/#prop:aether-massive-regime</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>The Temperley--Lieb anisotropy <code class="language-math math-inline">\Delta = \tfrac{1}{2}(q + q^{-1})</code> exceeds unity for every real <code class="language-math math-inline">q \neq 1</code>.</strong> <em>Let <code class="language-math math-inline">q \in \mathbb{R}</code> with <code class="language-math math-inline">q > 0</code> and <code class="language-math math-inline">q \neq 1</code>, and set</em></p>
-<pre><code class="language-math math-display">  \delta(q) = q + q^{-1}, \qquad \Delta(q) = \tfrac{1}{2}\,\delta(q).</code></pre>
-<p><em>Then <code class="language-math math-inline">\Delta(q) > 1</code>.</em></p>
-<p>Here <code class="language-math math-inline">\delta</code> is the Temperley--Lieb loop weight, the balanced quantum integer <code class="language-math math-inline">[2]_q</code>, and <code class="language-math math-inline">\Delta</code> is the anisotropy of the associated spin chain. The proof is the arithmetic--geometric mean inequality in the form <code class="language-math math-inline">q + q^{-1} - 2 = (q-1)^2/q</code>, which is strictly positive exactly when <code class="language-math math-inline">q \neq 1</code>.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>The Temperley--Lieb anisotropy <code class="language-math math-inline">\Delta = \tfrac{1}{2}(q + q^{-1})</code> exceeds unity for every positive <code class="language-math math-inline">q \neq 1</code>.</strong> <em>Let <code class="language-math math-inline">R</code> be a linearly ordered commutative ring, for example <code class="language-math math-inline">\mathbb{R}</code>. Let <code class="language-math math-inline">q \in R</code> be a unit with <code class="language-math math-inline">q > 0</code> and <code class="language-math math-inline">q \neq 1</code>, and let <code class="language-math math-inline">\Delta \in R</code> satisfy</em></p>
+<pre><code class="language-math math-display">  2\Delta = \delta(q), \qquad \delta(q) = q + q^{-1}.</code></pre>
+<p><em>Then <code class="language-math math-inline">\Delta > 1</code>.</em></p>
+<p>Here <code class="language-math math-inline">\delta</code> is the Temperley--Lieb loop weight, the balanced quantum integer <code class="language-math math-inline">[2]_q</code>, and <code class="language-math math-inline">\Delta</code> is the anisotropy of the associated spin chain. Over <code class="language-math math-inline">\mathbb{R}</code> it is <code class="language-math math-inline">\Delta(q) = \tfrac12(q + q^{-1})</code>. The proof is the arithmetic--geometric mean inequality in the form <code class="language-math math-inline">q\,(q + q^{-1} - 2) = (q-1)^2</code>, which is strictly positive exactly when <code class="language-math math-inline">q \neq 1</code>.</p>
 <p>Two features of the statement matter more than its difficulty.</p>
 <p>First, the hypothesis is <em>only</em> <code class="language-math math-inline">q \neq 1</code>. No calibration input enters, and no parameter is available to adjust: the conclusion is forced by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> being a genuine deformation rather than the classical point. Writing <code class="language-math math-inline">q = e^{\lambda}</code> gives <code class="language-math math-inline">\Delta = \cosh \lambda</code>, so the inequality is the statement that a real deformation parameter cannot produce <code class="language-math math-inline">|\Delta| &#x3C; 1</code>.</p>
 <p>Second, the value <code class="language-math math-inline">\Delta = 1</code> is a phase boundary rather than an arbitrary threshold. The regime <code class="language-math math-inline">\Delta > 1</code> is the massive, Ising-like phase of the chain; the regime <code class="language-math math-inline">|\Delta| &#x3C; 1</code> is the massless phase, reached only on <code class="language-math math-inline">|q| = 1</code>. The contrapositive is recorded alongside the proposition: an anisotropy at or below unity forces <code class="language-math math-inline">q = 1</code>, so the massless phase is unreachable from a real <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a>.</p>
 <p><strong>Algebraic structure</strong></p>
-<p>The algebraic content is stated over a generic field, with no ordering and no archimedean construct, and the inequality is separated into its own section over <code class="language-math math-inline">\mathbb{R}</code>. Two scalar identities are recorded as well:</p>
-<pre><code class="language-math math-display">  2\Delta(q) + h(q) = 2q, \qquad 2\Delta(q) - h(q) = 2q^{-1},
-  \qquad h(q) = q - q^{-1},</code></pre>
-<p>which say that the anisotropy and the Hecke parameter recombine to <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code>. These are the entries in which the Temperley--Lieb generator differs from an undeformed exchange operator, and they are what the identification in the accompanying remark rests on.</p>
+<p>Two identities hold in every commutative ring, with no order:</p>
+<pre><code class="language-math math-display">  2\Delta + h(q) = 2q, \qquad 2\Delta - h(q) = 2q^{-1},
+  \qquad h(q) = q - q^{-1} .</code></pre>
+<p>They say that the anisotropy and the Hecke parameter recombine to <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code>. These are the entries in which the Temperley--Lieb generator differs from an undeformed exchange operator, and <a href="../../../../../en/quantum-observable-universe/#prop:temperley-lieb-sum-open-xxz-chain">the identification with the open spin chain</a> rests on them.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -98,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:aether-massive-regime</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>The Temperley--Lieb anisotropy $\Delta = \tfrac{1}{2}(q + q^{-1})$ exceeds unity for every real $q \neq 1$</dd>
+<dt>title</dt><dd>The Temperley--Lieb anisotropy $\Delta = \tfrac{1}{2}(q + q^{-1})$ exceeds unity for every positive $q \neq 1$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-two-row-stratum</li><li>papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-aether-massive-regime</dd>
 <dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/jimbo1986</li></ul></dd>

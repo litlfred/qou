@@ -81,10 +81,17 @@ H_{\min}(n) \;=\; \min_{\lambda \vdash n} \sum_{c \in \lambda} h(c),</code></pre
 <p>the minimum being over partitions of <code class="language-math math-inline">n</code> of the total hook length. Writing
 <code class="language-math math-inline">T_k = k(k+1)/2</code>, this minimum is itself closed-form,</p>
 <pre><code class="language-math math-display">H_{\min}(n) \;=\; 2n - 1 \;+\; \sum_{k \ge 2,\; T_k \le n-1} (n - T_k)
-\;=\; \tfrac{2\sqrt{2}}{3}\, n^{3/2} + O(n),</code></pre>
+\;=\; (k+1)\,n - \binom{k+2}{3}
+\qquad (T_k \le n \le T_{k+1}),</code></pre>
 <p>attained at the staircase <code class="language-math math-inline">(k, k-1, \dots, 1)</code> when <code class="language-math math-inline">n = T_k</code> is triangular,
 where it equals the square pyramidal number <code class="language-math math-inline">k(k+1)(2k+1)/6</code>. For
-<code class="language-math math-inline">n = 2, 3, 4, 5</code> the degrees are <code class="language-math math-inline">1, 4, 8, 14</code>.</p>
+<code class="language-math math-inline">n = 2, 3, 4, 5</code> the degrees are <code class="language-math math-inline">1, 4, 8, 14</code>. With <code class="language-math math-inline">n = T_k + r</code> the square of
+the minimum is</p>
+<pre><code class="language-math math-display">9\,H_{\min}(n)^2 \;=\; n^2(8n+1) \;+\; r\,(k+1-r)\,(8r + 3k^2 + 2k),</code></pre>
+<p>and hence</p>
+<pre><code class="language-math math-display">\frac{n}{3}\sqrt{8n+1} \;\le\; H_{\min}(n) \;\le\; \frac{n}{3}\sqrt{8n + \tfrac{17}{4}},</code></pre>
+<p>with equality on the left exactly when <code class="language-math math-inline">n</code> is triangular and on the right at
+<code class="language-math math-inline">n = 2</code>. So <code class="language-math math-inline">0 &#x3C; H_{\min}(n) - \tfrac{2\sqrt2}{3}n^{3/2} \le \tfrac{17\sqrt2}{96}\sqrt n</code>.</p>
 <p>The argument uses the notation of the proof of the identity: <code class="language-math math-inline">b(\lambda)</code>, the
 fake degree <code class="language-math math-inline">\tilde f^{\lambda}</code>, and the termwise form
 <code class="language-math math-inline">q^{n(n-1)/2}\dim_q^{\mathrm{bal}}(\lambda) = q^{\mathrm{content}(\lambda)}\tilde f^{\lambda}(q^2)</code>.</p>
@@ -99,11 +106,14 @@ so the common value is a polynomial, and highest exponent</p>
 <p>using <code class="language-math math-inline">\sum_c h(c) = b(\lambda) + b(\lambda') + n</code>. All coefficients are
 non-negative, so no cancellation occurs between shapes and the degree is
 <code class="language-math math-inline">\max_\lambda\bigl(n^2 - \sum_c h(c)\bigr) = n^2 - H_{\min}(n)</code>.</p>
-<p><em>The minimum.</em> The closed form of <code class="language-math math-inline">H_{\min}(n)</code>, its minimiser and the staircase value are proved in :ref[prop:binding-period-involution-statistic-hook-minimum], which also shows <code class="language-math math-inline">\sum_c h(c) = \sum_{(i,j) \in \lambda}(i + j - 1)</code>. Finally, with
-<code class="language-math math-inline">K = \max\{k : T_k \leq n-1\} = \sqrt{2n} + O(1)</code>,
-<code class="language-math math-inline">\sum_{k \leq K}(n - T_k) = nK - K^3/6 + O(K^2)</code>; the function <code class="language-math math-inline">nK - K^3/6</code>
-has derivative <code class="language-math math-inline">n - K^2/2 = O(\sqrt n)</code> at <code class="language-math math-inline">K = \sqrt{2n} + O(1)</code>, so the sum is
-<code class="language-math math-inline">\sqrt{2}\,n^{3/2} - \tfrac{\sqrt 2}{3}n^{3/2} + O(n) = \tfrac{2\sqrt 2}{3}n^{3/2} + O(n)</code>.</p>
+<p><em>The minimum.</em> The closed form of <code class="language-math math-inline">H_{\min}(n)</code>, its minimiser and the staircase value are proved in :ref[prop:binding-period-involution-statistic-hook-minimum], which also shows <code class="language-math math-inline">\sum_c h(c) = \sum_{(i,j) \in \lambda}(i + j - 1)</code>.</p>
+<p><em>The size of the minimum.</em> For <code class="language-math math-inline">T_k \le n \le T_{k+1}</code> the closed form is <code class="language-math math-inline">\sum_{j=0}^{k}(n - T_j)</code>, and
+<code class="language-math math-inline">\sum_{j \le k} T_j = \binom{k+2}{3}</code>, which gives <code class="language-math math-inline">H_{\min}(n) = (k+1)n - \binom{k+2}{3}</code>. Put
+<code class="language-math math-inline">n = T_k + r</code> with <code class="language-math math-inline">0 \le r \le k+1</code> and expand <code class="language-math math-inline">9H_{\min}(n)^2 - n^2(8n+1)</code>. The result factors as
+<code class="language-math math-inline">r(k+1-r)(8r + 3k^2 + 2k)</code>. It is non-negative and vanishes at both ends of the range, which are the
+triangular numbers, and this is the lower bound. For the upper bound, <code class="language-math math-inline">4r(k+1-r)(8r+3k^2+2k) \le 13n^2</code>,
+which is <code class="language-math math-inline">36H_{\min}(n)^2 \le n^2(32n + 17)</code>. The last estimate follows from
+<code class="language-math math-inline">\sqrt{8n + 17/4} - \sqrt{8n} \le \tfrac{17}{8\sqrt{8n}}</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

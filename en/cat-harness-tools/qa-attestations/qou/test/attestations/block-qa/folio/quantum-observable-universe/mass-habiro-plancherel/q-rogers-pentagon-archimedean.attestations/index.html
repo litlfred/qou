@@ -280,6 +280,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T20:56:01.573Z&quot;,
       &quot;reviewed_sha&quot;: &quot;436d2a63da2063417444f79282b3c54203b6091b&quot;,
       &quot;evidence&quot;: &quot;Statement .md:1-15 (q&gt;0, Li2^q and log_q with symmetric [n]_q, uniform C_K(q-1)^2 on compact K in (0,1)^2 for q&gt;=1/2) matches QRogersPentagonEstimate.lean:54 qRogers_pentagon_estimate (IsCompact K, K in (0,1)^2, exists C, forall q&gt;=1/2, |five-term - logq*logq| &lt;= C(q-1)^2); Li2q/logq (lines 44-49) are the stated series via symQInt (SymQIntReciprocalBound.lean:37 = (q^n-q^-n)/(q-q^-1)). No hidden hypotheses, not vacuous. Proof .md explains the Lean: Rogers-Abel in Li2 form (LiTwoFiveTermLogForm.liTwo_fiveTerm from rogersL_fiveTerm), |1/[n]_q-1/n|&lt;=n log^2 q via sinh superadditivity and cubic Taylor (inv_symQInt_bound), series comparison, max of a continuous f on compact K gives r&lt;1, log^2 q&lt;=4(q-1)^2. Compiled after rebase onto 08e06d9628 in a private overlay; #print axioms: propext, Classical.choice, Quot.sound for all four theorems. No Matrix/field_simp.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9cee48b08cf0&quot;,
+        &quot;ts&quot;: &quot;408c053c0009&quot;,
+        &quot;lean&quot;: &quot;d03163bcb754&quot;,
+        &quot;lean_statement&quot;: &quot;ba90aecdff38&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:exact-error-bounds-2026-12-23&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;44857d7abf4d7bef33d16202ef6a4b3c87c930a0&quot;,
+      &quot;evidence&quot;: &quot;Statement against qRogers_pentagon_explicit: q&gt;0, 0&lt;u,v&lt;1, alpha and beta as defined, Rem the difference of the two sides, bounds with x=(q-1)^2/q, g and e as in the .md. The proof follows the Lean route: BalancedReciprocalBound, weighted_sub_bounds, liTwo_sub_bounds, log_sub_bounds, liTwo_fiveTerm. The closing remark on compact sets follows by continuity and is proved separately as qRogers_pentagon_estimate. Reviewed by the thread that made the edit, not independently.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

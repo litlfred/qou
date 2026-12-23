@@ -233,6 +233,22 @@
       &quot;reviewed_tree&quot;: &quot;a27cf7d10dac38cb1e6379af12e961896ba85b87&quot;,
       &quot;evidence&quot;: &quot;Lean MathlibExt.SurfaceEulerNumber.euler_number_singular: for every OrientedTriangulation T and field k, FinLen/Bdd of singular chains of T.toTriSurface.Surf and Multiplicative.toAdd (cechEquiv (cechClass (chernTwoCocycle tangentCocycle ...))) = eulerChar (singular Surf) M&#39; for large M&#39;. Statement: Euler number (degree of c1 of the cone-chart tangent circle cocycle in Ȟ² ≅ ℤ) = V − E + F = singular χ over any field. Proof paragraph 1 = deg_chern_tangentCocycle + sum_faceChernInt (edge terms cancel, cone defects 1/d − 1/6 sum to V − F/2, 3F = 2E); paragraph 2 = euler_simplicial (open-star good cover, inclusion–exclusion, piece_hequiv) + face_count. Same hypotheses, same conclusion; non-vacuous (concrete degree equals concrete homological χ).&quot;,
       &quot;notes&quot;: &quot;Reviewed by lane 1 after the owner-approved restatement (card 2026-12-23).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;34b8a0b768bc&quot;,
+        &quot;ts&quot;: &quot;075f8889c412&quot;,
+        &quot;lean&quot;: &quot;dcd59383a434&quot;,
+        &quot;lean_statement&quot;: &quot;a2bc95a96001&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:illustrations-thread-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;9f155c2b69f6e74df8e5f8e0578495840c7b3f17&quot;,
+      &quot;notes&quot;: &quot;Proof first paragraph now follows the Lean step by step: tauFn (lift), tauFn_antisymm, tauFn_cob_on_face (barycentric fractions cancel to the constant faceChernInt), face_gauss_bonnet/rank_rot (integrality), deg_cob + exists_cob_of_deg_eq_zero + Vg_cocycle (degree iso), sum_faceChernInt (edge terms cancel, defects give V-E+F). Lean cone of MathlibExt.SurfaceEulerNumber rebuilt on 47959c8311: 159 modules ok. Exact rational check on 4 surfaces.&quot;
     }
   ]
 }</pre></dd>

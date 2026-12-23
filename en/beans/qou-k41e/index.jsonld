@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-k41e",
   "dcterms:title": "Settle conj:one-sided-vertex-normalisation: A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\\\beta$",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-07T23:42:44Z",
-  "dcterms:modified": "2026-12-07T23:42:44Z",
+  "dcterms:modified": "2026-12-23T16:04:22Z",
   "dcterms:isPartOf": {
     "@id": "../qou-dtrs/",
     "dcterms:identifier": "qou-dtrs",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k41e--settle-conjone-sided-vertex-normalisation-a-one-si.md"
   },
-  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.ts` (conj:one-sided-vertex-normalisation, \"A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\\\beta$\"). Lean carrier: `QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.ts` (conj:one-sided-vertex-normalisation, \"A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\\\beta$\"). Lean carrier: `QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs).\n\n## Summary of Changes\nRefuted under `conj:decay-energy-scale` (reading R2): the only vertex count that agrees with it is 0 (`one_sided_exponent_zero`, `two_vertex_excluded`). Without that premise it is undetermined: `one_sided_undetermined`. A factor on the decay rate is a different statement, which no block makes. Lean: `QOU/Nuclear/ScoredSplitExcludesCorrections.lean`. Block retired to fsh-guts `retired-blocks/observations/` (owner card tap 2026-12-23T15:57:14Z, \"Proofs and paper fixes\"). Note: `docs/audits/2026-12-23-neutron-beta-corrections.md`."
 }

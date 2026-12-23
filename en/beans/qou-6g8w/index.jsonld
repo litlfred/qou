@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-6g8w",
   "dcterms:title": "Settle conj:em-insertion-adds-to-qbeta: The raw all-pairs charge insertion adds to $Q_\\\\beta$",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-07T23:36:50Z",
-  "dcterms:modified": "2026-12-07T23:36:50Z",
+  "dcterms:modified": "2026-12-23T16:04:22Z",
   "dcterms:isPartOf": {
     "@id": "../qou-dtrs/",
     "dcterms:identifier": "qou-dtrs",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6g8w--settle-conjem-insertion-adds-to-qbeta-the-raw-all.md"
   },
-  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/em-insertion-adds-to-qbeta.ts` (conj:em-insertion-adds-to-qbeta, \"The raw all-pairs charge insertion adds to $Q_\\\\beta$\"). Lean carrier: `QOU.Nuclear.EMInsertionNeutronMass.EMInsertionAddsToQ`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/em-insertion-adds-to-qbeta.ts` (conj:em-insertion-adds-to-qbeta, \"The raw all-pairs charge insertion adds to $Q_\\\\beta$\"). Lean carrier: `QOU.Nuclear.EMInsertionNeutronMass.EMInsertionAddsToQ`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs).\n\n## Summary of Changes\nRefuted under `conj:decay-energy-scale` (reading R2), for 1 < q, q² ≤ 2, m_e ≠ 0: `em_insertion_excluded`. Without that premise it is undetermined: `em_insertion_undetermined`. Lean: `QOU/Nuclear/ScoredSplitExcludesCorrections.lean`. Block retired to fsh-guts `retired-blocks/observations/` (owner card tap 2026-12-23T15:57:14Z, \"Proofs and paper fixes\"). Note: `docs/audits/2026-12-23-neutron-beta-corrections.md`."
 }

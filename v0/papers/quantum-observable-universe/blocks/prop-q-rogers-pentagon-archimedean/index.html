@@ -41,7 +41,7 @@
     "q-logarithm",
     "log-squared-correction"
   ],
-  "leanRef": "qou:QOU.Transcendental.MassTheory.QRogersPentagonEstimate.qRogers_pentagon_estimate",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.QRogersPentagonExplicit.qRogers_pentagon_explicit",
   "text": "q-rogers-pentagon-archimedean.md",
   "provenance": "authored"
 }
@@ -81,8 +81,10 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \mathrm{Li}_2^q(z) = \sum_{n \geq 1} \frac{z^n}{n\,[n]_q}, \qquad
   \log_q(x) = \sum_{n \geq 1} \frac{(-1)^{n+1}(x - 1)^n}{[n]_q}.</code></pre>
 <p><em>For <code class="language-math math-inline">0 &#x3C; u, v &#x3C; 1</code> set <code class="language-math math-inline">\alpha = u(1-v)/(1-uv)</code> and <code class="language-math math-inline">\beta = v(1-u)/(1-uv)</code>. Then</em></p>
-<pre><code class="language-math math-display">  \mathrm{Li}_2^q(u) + \mathrm{Li}_2^q(v) - \mathrm{Li}_2^q(uv) - \mathrm{Li}_2^q(\alpha) - \mathrm{Li}_2^q(\beta) = \log_q\!\!\left(\frac{1-u}{1-uv}\right) \cdot \log_q\!\!\left(\frac{1-v}{1-uv}\right) + O\bigl((q-1)^2\bigr),</code></pre>
-<p><em>as <code class="language-math math-inline">q \to 1</code>, uniformly for <code class="language-math math-inline">(u, v)</code> in compact subsets of <code class="language-math math-inline">(0,1)^2</code>. More precisely, for each compact <code class="language-math math-inline">K \subset (0,1)^2</code> one constant <code class="language-math math-inline">C_K</code> bounds the remainder by <code class="language-math math-inline">C_K\,(q-1)^2</code> for all <code class="language-math math-inline">q \geq 1/2</code> and all <code class="language-math math-inline">(u, v) \in K</code>.</em></p>
+<pre><code class="language-math math-display">  \mathrm{Li}_2^q(u) + \mathrm{Li}_2^q(v) - \mathrm{Li}_2^q(uv) - \mathrm{Li}_2^q(\alpha) - \mathrm{Li}_2^q(\beta) = \log_q\!\!\left(\frac{1-u}{1-uv}\right) \cdot \log_q\!\!\left(\frac{1-v}{1-uv}\right) + \mathrm{Rem},</code></pre>
+<p><em>and with <code class="language-math math-inline">x = (q-1)^2/q</code>, <code class="language-math math-inline">g(z) = \dfrac{z}{1-z} - \mathrm{Li}_2(z)</code> and <code class="language-math math-inline">e(y) = \dfrac{y}{(1-y)^2} + \log(1-y)</code> the remainder satisfies, for every <code class="language-math math-inline">q > 0</code>,</em></p>
+<pre><code class="language-math math-display">  -\frac{x}{6}\bigl(g(u) + g(v)\bigr) \;\le\; \mathrm{Rem} \;\le\; \frac{x}{6}\Bigl(g(uv) + g(\alpha) + g(\beta) - \log(1-\alpha)\,e(\beta) - \log(1-\beta)\,e(\alpha)\Bigr).</code></pre>
+<p><em>Both bounds are <code class="language-math math-inline">x</code> times a continuous function of <code class="language-math math-inline">(u,v)</code> that does not depend on <code class="language-math math-inline">q</code>. So <code class="language-math math-inline">\mathrm{Rem} = O((q-1)^2)</code> as <code class="language-math math-inline">q \to 1</code>, uniformly on compact subsets of <code class="language-math math-inline">(0,1)^2</code>, and <code class="language-math math-inline">\mathrm{Rem} = 0</code> at <code class="language-math math-inline">q = 1</code>.</em></p>
 <p>The pre-<code class="language-math math-inline">\tau</code> bare pentagon of the <a href="../../../../../en/quantum-observable-universe/#def:q-dilogarithm"><code class="language-math math-inline">q</code>-dilogarithm</a> carries no log-squared term; under the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-archimedean-realization-functor">archimedean realization functor</a> the five-term relation acquires the <code class="language-math math-inline">\log_q^2</code> correction above, and the first deviation from it is of second order in <code class="language-math math-inline">q - 1</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -98,7 +100,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-q-rogers-pentagon-archimedean</dd>
 <dt>cites</dt><dd><ul><li>references/rogers1907</li><li>references/abel1826</li><li>references/lewin1981</li></ul></dd>
 <dt>tags</dt><dd><ul><li>pentagon</li><li>rogers-five-term</li><li>archimedean-wall</li><li>q-logarithm</li><li>log-squared-correction</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Transcendental.MassTheory.QRogersPentagonEstimate.qRogers_pentagon_estimate</dd>
+<dt>leanRef</dt><dd>qou:QOU.Transcendental.MassTheory.QRogersPentagonExplicit.qRogers_pentagon_explicit</dd>
 <dt>text</dt><dd>q-rogers-pentagon-archimedean.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

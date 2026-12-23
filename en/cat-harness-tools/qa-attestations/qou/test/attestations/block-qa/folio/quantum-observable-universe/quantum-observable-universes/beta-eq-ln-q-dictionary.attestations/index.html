@@ -427,6 +427,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-07T23:53:17.387Z&quot;,
       &quot;reviewed_sha&quot;: &quot;0c251307f48d7ea058125d623513c5727532312a&quot;,
       &quot;notes&quot;: &quot;Compared the .md claims (E = -ln y/ln q solves e^{-beta E}=y uniquely, order reversal E1&lt;=E2 iff y2&lt;=y1, sum d e^{-beta E} = sum d y, beta = ln q &gt; 0 for q&gt;1) with QOU.Thermo.boltzmann_energyOf / energyOf_unique / energyOf_le_iff / partition_sum_eq (Core/QBetaEnergyDictionary.lean, abstract exp/log maps) and their Real specialisations plus logPos_of_one_lt (Transcendental/Core/QBetaEnergyDictionaryReal.lean); all sorry-free, hypotheses y&gt;0 and beta!=0 match. Narrative proof is explanatory and matches step for step. Note: the closing remark ln q * t_P = 1 + hbar_q/2 + O(hbar_q^2) is argued in the proof but not formalised (proof says so); lean.ref names only the first of the four decls.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4c57a2f4500f&quot;,
+        &quot;ts&quot;: &quot;54251a0d249d&quot;,
+        &quot;lean&quot;: &quot;1c066de7e615&quot;,
+        &quot;lean_statement&quot;: &quot;5a8e96e3e41a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:exact-error-bounds-2026-12-23&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;44857d7abf4d7bef33d16202ef6a4b3c87c930a0&quot;,
+      &quot;evidence&quot;: &quot;Dictionary claims unchanged (boltzmann_energyOf, energyOf_unique, energyOf_le_iff, partition_sum_eq). New closing display: the two-sided bound is LogHbarBounds.log_mul_planckTime_bounds (q&gt;1, b=1-1/q, b^2/3 &lt;= ln q/b-1-b/2 &lt;= q b^2/3); the series is Mathlib&#39;s logarithm series, used inside that proof. lean.ref itself does not contain the closing display. Reviewed by the thread that made the edit, not independently.&quot;
     }
   ]
 }</pre></dd>

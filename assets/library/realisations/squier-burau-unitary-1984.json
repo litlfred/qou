@@ -8,13 +8,27 @@
    {
     "claim": "squier-burau-unitary-1984#thm-sec-000-01",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "pages": "1-4",
-    "block": "thm-sec-000-01"
+    "block": "thm-sec-000-01",
+    "lean": [
+     {
+      "name": "squier_1984",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "squier_laurent",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "squier",
+      "status": "unconfirmed"
+     }
+    ]
    }
   ],
   "tally": {
-   "none": 1
+   "ingest-linked": 1
   },
   "notListed": {},
   "citedBy": {
@@ -23,12 +37,12 @@
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/8964dfeccb20e6a8742c97b664d34434868654d7/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/information-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/71f89a5e09f69712dd6592e226103515d46399d8/folio/quantum-observable-universe/information-theory"
+     "href": "https://github.com/litlfred/qou/tree/8964dfeccb20e6a8742c97b664d34434868654d7/folio/quantum-observable-universe/information-theory"
     }
    ]
   }

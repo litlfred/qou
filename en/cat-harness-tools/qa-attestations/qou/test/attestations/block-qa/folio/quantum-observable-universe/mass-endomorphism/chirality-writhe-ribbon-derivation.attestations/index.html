@@ -201,25 +201,24 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
-  &quot;milnor-amalgamated-flow&quot;: [
+  &quot;proof-narrative-lean-equiv&quot;: [
     {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4a7328c9c4be&quot;,
+        &quot;ts&quot;: &quot;bc32b21f098f&quot;,
+        &quot;lean&quot;: &quot;8128a7cfac43&quot;,
+        &quot;lean_statement&quot;: &quot;974cb7d6f327&quot;
+      },
       &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Rewritten extensively to cut down verbiage and enforce H1-H8. Replaced passives with active voice.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.887736Z&quot;,
       &quot;reviewer&quot;: {
         &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;milnor-editor&quot;,
-        &quot;version&quot;: &quot;v1&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.887736Z&quot;
+        &quot;id&quot;: &quot;agent:lane2-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
       },
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;527824a245ef&quot;,
-        &quot;ts&quot;: &quot;4fad65f1cee1&quot;
-      }
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
+      &quot;reviewed_at&quot;: &quot;2026-12-22T18:48:26.437Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;eedab49d83584cb1d877a63b87e817007d8db149&quot;,
+      &quot;evidence&quot;: &quot;ribbon_framed_trace_remainder: fullTwist_zpow_scalar is Step 1 (block scalar q^{2 w c(mu)}), twist_remainder is Step 2, the finite sum over shapes is Step 3&#39;s single identity; the division by U and regularity at q=1 are the narrative&#39;s last paragraph&quot;
+    },
     {
       &quot;result&quot;: &quot;pass&quot;,
       &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found. Both Lean and MD files exist and appear substantive.&quot;,
@@ -304,6 +303,40 @@
       &quot;reviewed_sha&quot;: &quot;d9c1da69a37b4f068cf037d22a62352d9930bd2e&quot;,
       &quot;evidence&quot;: &quot;Both 12-14b defects fixed: statement now assumes y_lambda, chi^lambda(beta) rational and regular at q=1 (md:1), proof.md uses it explicitly (U nonzero near 1; Step 3 O(h^2)); Step 1 cites ram1997 Thm 3.23 inline and .ts provedIn+tracking qou-jyax, status note names it as the one cited input. Lean unchanged since 12-14b (diff touches no .lean): SeminormalFullTwist.fullTwist_eq_smul/fullTwist_hoefsmitData (Step 1, via murphy_sgen, halfTwist_sq_eq_murphy, sum_cont_eq), RibbonTwistRemainder.chirality_writhe_ribbon_remainder + rem_at_one (Steps 2-3; rem matches r_n=(q^-1+1)^2 q(q+1)G_n, r_m(1)=8m^2); no sorry/axiom in the three files. Narrative identities checked by hand (n=1 case, h^2 factorisation). Glue chi(beta Delta^2w)=q^{2w kappa}chi(beta) is narrative-only but immediate from the scalar action. Could not rebuild locally (no Mathlib oleans).&quot;,
       &quot;notes&quot;: &quot;Pass. Nit, non-blocking: closing paragraph &#39;For w = 0, for instance an amphichiral closure&#39; implies amphichiral closures have writhe 0, false for arbitrary braid representatives; reword.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;53ddc6d6fb84&quot;,
+        &quot;ts&quot;: &quot;3d19c8be79bb&quot;,
+        &quot;lean&quot;: &quot;83742e210761&quot;,
+        &quot;lean_statement&quot;: &quot;974cb7d6f327&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:exact-error-bounds-2026-12-23&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;44857d7abf4d7bef33d16202ef6a4b3c87c930a0&quot;,
+      &quot;evidence&quot;: &quot;First-order statement unchanged (ribbon_framed_trace_remainder). The added closed form is RibbonTwistExact.framing_change_exact applied to trace_mul_fullTwist_zpow; it stands outside the italic statement and is not in lean.ref. Reviewed by the thread that made the edit, not independently.&quot;
+    }
+  ],
+  &quot;milnor-amalgamated-flow&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Rewritten extensively to cut down verbiage and enforce H1-H8. Replaced passives with active voice.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.887736Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;milnor-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.887736Z&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;527824a245ef&quot;,
+        &quot;ts&quot;: &quot;4fad65f1cee1&quot;
+      }
     }
   ],
   &quot;proof-statement-integrity&quot;: [

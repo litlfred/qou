@@ -90,6 +90,12 @@ addEventListener("DOMContentLoaded", () => {
   \qquad
   \langle c\rangle_\beta = \frac{\sum_\lambda y_\lambda\,\chi^\lambda(\beta)\,\kappa_\lambda}{\sum_\lambda y_\lambda\,\chi^\lambda(\beta)},</code></pre>
 <p><em>where <code class="language-math math-inline">h = q - q^{-1}</code> and <code class="language-math math-inline">\kappa_\lambda = \sum_{x \in \lambda} c(x)</code> is the total content of <code class="language-math math-inline">\lambda</code>. In particular <code class="language-math math-inline">a^{\mathrm{fr}}_K(\beta) = 1 + w(\beta)\,h + O(h^2)</code> whenever <code class="language-math math-inline">\langle c\rangle_\beta = 1</code>.</em></p>
+<p>The expansion comes from an identity that holds at every <code class="language-math math-inline">q</code> where <code class="language-math math-inline">\mathrm{tr}_M(\beta) \neq 0</code>,</p>
+<pre><code class="language-math math-display">  a^{\mathrm{fr}}_K(\beta) - 1
+  \;=\;
+  h\,\frac{\sum_\lambda y_\lambda\,\chi^\lambda(\beta)\;q^{w\kappa_\lambda}[w\kappa_\lambda]_q}{\sum_\lambda y_\lambda\,\chi^\lambda(\beta)},
+  \qquad w = w(\beta),</code></pre>
+<p>with <code class="language-math math-inline">[m]_q = (q^m - q^{-m})/(q - q^{-1})</code>: the deviation from <code class="language-math math-inline">1</code> is <code class="language-math math-inline">h</code> times the average of <code class="language-math math-inline">q^{w\kappa}[w\kappa]_q</code>, which becomes <code class="language-math math-inline">w\,\kappa</code> at <code class="language-math math-inline">q = 1</code>.</p>
 <p>The first-order Hecke deformation factor is therefore fixed by the topological writhe, weighted by the average content. The ribbon-framed factor is read as the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-self-pairing-chirality">chirality factor</a> in the Kauffman framing; its identification with the normalised Frobenius self-pairing is pending (<a href="../../../../../en/quantum-observable-universe/#conj:chirality-from-frobenius-self-pairing">the Frobenius self-pairing chirality conjecture</a>).</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
