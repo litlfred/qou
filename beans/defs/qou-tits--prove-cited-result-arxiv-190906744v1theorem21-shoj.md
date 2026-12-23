@@ -7,7 +7,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-23T17:29:18Z
+updated_at: 2026-12-23T17:43:32Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +23,5 @@ Statement as extracted (may be garbled by PDF extraction): Let x ∈Guni. (i) Hi
 - [ ] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+2026-12-23T17:43:32Z, lane R5-N7: `SpringerThm21 S` without `PointCounts S` is a statement about arbitrary data, so it is not true for every `S`; the hypothesis cannot simply be dropped (see also qou-spg1, completed). What remains is to construct the action on the cohomology of the actual Springer fibres and prove the two counts for it. Mathlib has no etale cohomology. An algebraic route over commutative rings: the Garsia–Procesi ring of the shape (the cohomology ring of the fibre by De Concini–Procesi and Tanisaki), with the theorem that its top degree is the Specht module. That proves an algebraic model, not the etale statement.
