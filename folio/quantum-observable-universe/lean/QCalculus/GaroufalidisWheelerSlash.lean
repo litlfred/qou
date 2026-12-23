@@ -112,9 +112,7 @@ section FieldCore
 variable {K : Type*} [Field K] {P : Type*} [AddCommGroup P] [Module K P] {r : ℕ}
 
 /-- `γτ = (aτ + b)/(cτ + d)` over any `[Field K]`. -/
-def actT (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (τ : K) : K :=
-  (((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : K) * τ + ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 : K)) /
-    jfac γ τ
+def actT (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (τ : K) : K := nfac γ τ / jfac γ τ
 
 /-- The cocycle law `j(ab, τ) = j(a, bτ) j(b, τ)` of the automorphy factor. -/
 theorem jfac_mul (a b : SL(2, ℤ)) {τ : K} (h : jfac b τ ≠ 0) :

@@ -392,7 +392,8 @@ theorem genWronskian_map {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S
     (f : Fin m → R[X]) :
     genWronskian (fun j => (f j).map φ) = (genWronskian f).map φ := by
   rw [genWronskian, genWronskian, ← coe_mapRingHom, RingHom.map_det]
-  refine congrArg Matrix.det (Matrix.ext fun i j => ?_)
+  congr 1
+  ext i j : 2
   simp [iterate_derivative_map]
 
 /-- **The converse over a commutative ring without additive torsion.** Zero divisors and

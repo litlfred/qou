@@ -350,7 +350,7 @@ theorem map_mvGenWronskian {S : Type*} [CommRing S] (φ : R →+* S) {m : ℕ} (
     map φ (mvGenWronskian D f) = mvGenWronskian D fun j => map φ (f j) := by
   rw [mvGenWronskian, mvGenWronskian, RingHom.map_det]
   congr 1
-  exact Matrix.ext fun i j => map_pderivList φ (D i) (f j)
+  exact funext₂ fun i j => map_pderivList φ (D i) (f j)
 
 /-- **The bounded-order criterion over a commutative ring without additive torsion.** If every
 bounded-order generalized Wronskian vanishes, the family is dependent. Zero divisors and

@@ -92,8 +92,11 @@ theorem h2_trace_gen [Nontrivial K] (q : K) :
     simp only [h2Basis_apply, Fin.val_one, Fin.val_zero, pow_one, pow_zero, Algebra.smul_def,
       mul_one]
     rw [← pow_two, h2sigma_sq]
-  rw [Algebra.trace_eq_matrix_trace (h2Basis q), Matrix.trace_fin_two,
-    Algebra.leftMulMatrix_eq_repr_mul, Algebra.leftMulMatrix_eq_repr_mul, h0, h1]
+  rw [Algebra.trace_eq_matrix_trace (h2Basis q)]
+  refine (Fin.sum_univ_two _).trans ?_
+  change Algebra.leftMulMatrix (h2Basis q) (h2sigma q) 0 0
+    + Algebra.leftMulMatrix (h2Basis q) (h2sigma q) 1 1 = q - 1
+  rw [Algebra.leftMulMatrix_eq_repr_mul, Algebra.leftMulMatrix_eq_repr_mul, h0, h1]
   simp
 
 /-- **`tr(σ²) = q²+1` (sorry-free).**  From the root relation and the

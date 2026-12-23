@@ -66,17 +66,19 @@ theorem bilin_nondegenerate_of_det_mem_nonZeroDivisors {M : Type*} [AddCommGroup
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K M) {B : LinearMap.BilinForm K M}
     (h : (BilinForm.toMatrix b B).det ∈ nonZeroDivisors K) : B.Nondegenerate := by
   intro x hx
-  have hv : Matrix.vecMul (b.repr x) (BilinForm.toMatrix b B) = 0 := by
-    funext j
-    rw [Matrix.vecMul, dotProduct, Pi.zero_apply, ← hx (b j)]
-    simpa only [BilinForm.toMatrix_apply, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
-      using congrArg (fun y => B y (b j)) (b.sum_repr x)
-  have h0 := congrArg (Matrix.vecMul · (BilinForm.toMatrix b B).adjugate) hv
-  simp only [Matrix.vecMul_vecMul, Matrix.mul_adjugate, Matrix.vecMul_smul, Matrix.vecMul_one,
-    Matrix.zero_vecMul] at h0
-  refine b.repr.injective (Finsupp.ext fun i => ?_)
-  rw [map_zero, Finsupp.zero_apply, ← mul_left_mem_nonZeroDivisors_eq_zero_iff h]
-  exact congrFun h0 i
+  let G := BilinForm.toMatrix b B
+  have hv : ∀ j, ∑ i, b.repr x i * G i j = 0 := fun j => by
+    rw [← hx (b j)]
+    simpa only [G, BilinForm.toMatrix_apply, map_sum, map_smul, LinearMap.sum_apply,
+      LinearMap.smul_apply, smul_eq_mul] using congrArg (fun y => B y (b j)) (b.sum_repr x)
+  have hadj : ∀ i k, ∑ j, G i j * G.adjugate j k = if i = k then G.det else 0 := fun i k =>
+    (congrFun₂ G.mul_adjugate i k).trans (by by_cases hik : i = k <;> simp [hik])
+  refine b.repr.injective (Finsupp.ext fun k => ?_)
+  rw [map_zero, Finsupp.zero_apply, ← mul_right_mem_nonZeroDivisors_eq_zero_iff h]
+  calc b.repr x k * G.det = ∑ i, b.repr x i * ∑ j, G i j * G.adjugate j k := by simp [hadj]
+    _ = ∑ j, (∑ i, b.repr x i * G i j) * G.adjugate j k := by
+        simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]; exact Finset.sum_comm
+    _ = 0 := by simp [hv]
 
 /-- **Gram determinant ⟹ semisimple**, over a reduced Artinian commutative ring: it is enough
     that the determinant is not a zero divisor. -/

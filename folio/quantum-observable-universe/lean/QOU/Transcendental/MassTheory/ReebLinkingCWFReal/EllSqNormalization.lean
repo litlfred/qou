@@ -13,6 +13,6 @@ Archimedean step: T1 ell_sq_normalization
 namespace QOU.MassTheory.ReebLinkingCWF
 
 theorem ell_sq_normalization (z : ℝ) : ell z ^ 2 * (1 + z ^ 2) = z ^ 2 :=
-  ellOf_sq_normalization (isUnit_sqrt_one_add_sq z) (sq_sqrt_one_add_sq z)
+  ellOf_sq_normalization (isUnit_of_sq_eq (isUnit_one_add_sq z) (sq_sqrt_one_add_sq z)) (sq_sqrt_one_add_sq z)
 
 end QOU.MassTheory.ReebLinkingCWF

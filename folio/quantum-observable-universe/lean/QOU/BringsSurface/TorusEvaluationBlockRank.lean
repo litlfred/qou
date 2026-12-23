@@ -39,7 +39,7 @@ factors through `R^{2+2}` as `fromBlocks A 0 0 1 * fromBlocks 1 0 0 B`. -/
 theorem rank_fromBlocks_le (A : Matrix (Fin 4) (Fin 2) R) (B : Matrix (Fin 2) (Fin 3) R) :
     (fromBlocks A 0 0 B).rank ≤ 4 := by
   cases subsingleton_or_nontrivial R
-  · simp [Matrix.rank, Module.finrank_subsingleton]
+  · simp [rank, Module.finrank_subsingleton]
   have hfac : fromBlocks A 0 0 B
       = fromBlocks A (0 : Matrix (Fin 4) (Fin 2) R) (0 : Matrix (Fin 2) (Fin 2) R) 1
         * fromBlocks (1 : Matrix (Fin 2) (Fin 2) R) (0 : Matrix (Fin 2) (Fin 3) R)

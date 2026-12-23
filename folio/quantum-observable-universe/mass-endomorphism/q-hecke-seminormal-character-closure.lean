@@ -90,9 +90,9 @@ private theorem trace_seminormalRepEnd (hq2 : GenericParameter.NotRootOfUnity q)
     (n : ℕ) (hN : μ.cells.card = n + 1) (x : Hecke K q q⁻¹ n) :
     LinearMap.trace K _ (seminormalRepEnd q hq0 hq2 n hN x)
       = (seminormalRep q hq0 hq2 n hN x).trace := by
-  rw [LinearMap.trace_eq_matrix_trace K (Pi.basisFun K _), LinearMap.toMatrix_eq_toMatrix']
-  exact congrArg Matrix.trace
-    (LinearMap.toMatrixAlgEquiv'.apply_symm_apply (seminormalRep q hq0 hq2 n hN x))
+  rw [LinearMap.trace_eq_matrix_trace K (Pi.basisFun K _), LinearMap.toMatrix_eq_toMatrix',
+    show LinearMap.toMatrix' (seminormalRepEnd q hq0 hq2 n hN x) = seminormalRep q hq0 hq2 n hN x from
+      LinearMap.toMatrixAlgEquiv'.apply_symm_apply _]
 
 /-- **`prop:q-hecke-seminormal-character-closure`.** Let `q` be generic in a field `K`
 (`q ≠ 0`, not a root of unity, `q² + 1 ≠ 0`, `q²` of infinite order) and `z_D = q³/(q²+1)`.

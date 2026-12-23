@@ -21,7 +21,4 @@ noncomputable def ellDirect (z : ℝ) : ℝ := ellDirectOf (Real.sqrt (1 + z ^ 2
 theorem sq_sqrt_one_add_sq (z : ℝ) : Real.sqrt (1 + z ^ 2) ^ 2 = 1 + z ^ 2 :=
   Real.sq_sqrt (by positivity)
 
-theorem isUnit_sqrt_one_add_sq (z : ℝ) : IsUnit (Real.sqrt (1 + z ^ 2)) :=
-  (Real.sqrt_pos.mpr (by positivity)).ne'.isUnit
-
 end QOU.MassTheory.ReebLinkingCWF

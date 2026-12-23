@@ -73,6 +73,15 @@ noncomputable def ellOf (r z : K) : K := z * Ring.inverse r
     `cos θ = 1/r`. -/
 noncomputable def ellDirectOf (r : K) : K := Ring.inverse r
 
+/-- A square root of a unit is a unit; here for `r² = 1 + z²`. -/
+theorem isUnit_of_sq_eq {r z : K} (hz : IsUnit (1 + z ^ 2)) (hr : r ^ 2 = 1 + z ^ 2) : IsUnit r :=
+  (isUnit_pow_iff two_ne_zero).mp (hr ▸ hz)
+
+/-- `1 + z²` is a unit in an ordered field, being positive. -/
+theorem isUnit_one_add_sq {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (z : F) :
+    IsUnit (1 + z ^ 2) :=
+  (add_pos_of_pos_of_nonneg one_pos (sq_nonneg z)).ne'.isUnit
+
 /-- **Unit tangent (sorry-free).**  The direct and exchange components square
     to `1` — `(cos θ)² + (sin θ)² = 1` — confirming `ℓ` reads a *unit*
     tangent (the CWF normalization, step 2). -/

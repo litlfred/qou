@@ -69,7 +69,7 @@ variable {K : Type*} [CommRing K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 This is the identification under which left multiplication becomes block-diagonal. -/
 def colEquiv (K : Type*) [CommRing K] (ι : Type*) : Matrix ι ι K ≃ₗ[K] (ι → (ι → K)) where
   toFun X := fun j i => X i j
-  invFun v := Matrix.of fun i j => v j i
+  invFun v := of fun i j => v j i
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl
@@ -88,8 +88,8 @@ theorem colEquiv_lmul (M : Matrix ι ι K) :
       = (colEquiv K ι).conj (Algebra.lmul K (Matrix ι ι K) M) := by
   refine LinearMap.ext fun v => ?_
   funext j i
-  simp [piDiag_apply, LinearEquiv.conj_apply, colEquiv, Matrix.mulVec, dotProduct,
-    Matrix.mul_apply]
+  simp [piDiag_apply, LinearEquiv.conj_apply, colEquiv, mulVec, dotProduct,
+    mul_apply]
 
 /-- **The trace of left multiplication on a matrix algebra**: `card ι` copies of the ordinary
 matrix trace, one per column. -/
@@ -135,14 +135,14 @@ theorem card_mul_trace_one_eq_finrank_matrix :
 /-- **The matrix-unit Gram entries**: `tr(E_ij · E_kl) = δ_{jk} δ_{il}`, so the regular trace
 form pairs `E_ij` with `E_ji` and nothing else. -/
 theorem regTraceForm_single (i j k l : ι) :
-    regTraceForm K (Matrix ι ι K) (Matrix.single i j 1) (Matrix.single k l 1)
+    regTraceForm K (Matrix ι ι K) (single i j 1) (single k l 1)
       = (Fintype.card ι : K) * (if (j, i) = (k, l) then 1 else 0) := by
   rw [regTraceForm_matrix]
   congr 1
   rcases eq_or_ne j k with rfl | hjk
   · rcases eq_or_ne i l with rfl | hil
     · simp
-    · simp [Matrix.trace_single_eq_of_ne _ _ _ hil, Prod.ext_iff, hil]
+    · simp [trace_single_eq_of_ne _ _ _ hil, Prod.ext_iff, hil]
   · simp [Prod.ext_iff, hjk]
 
 /-- **The Gram matrix of a block, in the matrix-unit basis, is `d •` the identity with its
@@ -157,9 +157,9 @@ theorem regTraceGram_stdBasis_eq (K : Type*) [CommRing K] (ι : Type*) [Fintype 
   ext p q
   obtain ⟨i, j⟩ := p
   obtain ⟨k, l⟩ := q
-  rw [BilinForm.toMatrix_apply, Matrix.stdBasis_eq_single, Matrix.stdBasis_eq_single,
+  rw [BilinForm.toMatrix_apply, stdBasis_eq_single, stdBasis_eq_single,
     regTraceBilin_apply, regTraceForm_single]
-  simp [Matrix.submatrix_apply, Matrix.one_apply, Equiv.prodComm]
+  simp [submatrix_apply, one_apply, Equiv.prodComm]
 
 /-- **The block Gram determinant is `± d^(d²)`, sorry-free.**
 
@@ -200,8 +200,8 @@ theorem regTraceBilin_nondegenerate_matrix (h : (Fintype.card ι : K) ∈ nonZer
     (regTraceBilin K (Matrix ι ι K)).Nondegenerate := by
   intro x hx
   ext i j
-  have := hx (Matrix.single j i 1)
-  rw [regTraceBilin_apply, regTraceForm_matrix, Matrix.trace_mul_single, MulOpposite.op_one,
+  have := hx (single j i 1)
+  rw [regTraceBilin_apply, regTraceForm_matrix, trace_mul_single, MulOpposite.op_one,
       one_smul] at this
   exact (mul_left_mem_nonZeroDivisors_eq_zero_iff h).mp this
 

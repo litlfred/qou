@@ -86,9 +86,10 @@ theorem chiral_odd_rank_two {K : Type*} [CommRing K] [Nontrivial K] (d u v : K)
     exact isUnit_of_mul_eq_one _ _ this
   rw [rank_mul_eq_left_of_isUnit_det _ _ hF, rank_mul_eq_right_of_isUnit_det _ _ hF]
   -- The image of the diagonal map is the image of the injective map `(a, b) ↦ (0, ua, vb)`.
-  let g : (Fin 2 → K) →ₗ[K] (Fin 3 → K) := (!![0, 0; u, 0; 0, v] : Matrix (Fin 3) (Fin 2) K).mulVecLin
+  let g : (Fin 2 → K) →ₗ[K] (Fin 3 → K) :=
+    LinearMap.pi ![0, u • LinearMap.proj 0, v • LinearMap.proj 1]
   have hg : ∀ x, g x = ![0, u * x 0, v * x 1] := fun x => by
-    ext i; fin_cases i <;> simp [g, mulVec, dotProduct, Fin.sum_univ_two]
+    ext i; fin_cases i <;> simp [g]
   have hD : ∀ y, (diagonal ![0, u, v]).mulVecLin y = ![0, u * y 1, v * y 2] := fun y => by
     ext i; fin_cases i <;> simp [mulVec_diagonal]
   have hrange : LinearMap.range (diagonal ![0, u, v]).mulVecLin = LinearMap.range g := by
@@ -105,7 +106,7 @@ theorem chiral_odd_rank_two {K : Type*} [CommRing K] [Nontrivial K] (d u v : K)
     ext i; fin_cases i
     · exact (mul_left_mem_nonZeroDivisors_eq_zero_iff hu).mp h0
     · exact (mul_left_mem_nonZeroDivisors_eq_zero_iff hv).mp h1
-  rw [Matrix.rank, hrange, LinearMap.finrank_range_of_inj hinj]
+  rw [rank, hrange, LinearMap.finrank_range_of_inj hinj]
   simp
 
 end QOU.QTetrahedron.ChiralLabelling
