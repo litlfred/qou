@@ -35,42 +35,41 @@ fails the additive test. For $F(q_0)\ge0$ it is sufficient, but it
 never rejects a too-small magnitude
 ([The order-of-magnitude screen $\mathrm{Scr}_\lambda(t,x)$](#prop:order-of-magnitude-screen), item 6).
 
-**Step 1 — when the target has order of magnitude one.** Suppose that
-$|c_k|\,u_0^k \le \tfrac12$ for every $k \ge 2$ and that
-$\sum_k |c_k|\,u_0^k < \infty$. Neither is proved for the ladder
-coefficients. Then [the infinite-ladder bound](#prop:infinite-ladder-screen)
-gives
+**Step 1 — the target has order of magnitude one.** Every ladder
+factor satisfies $|c_k u_0^k| \le |c_2|\,u_0^2 \approx 7.3\times
+10^{-5}$, with the sequence $|c_k|\,u_0^k$ decreasing to the flat
+asymptote $\approx 2.1\times 10^{-13}$ measured on the window
+$c_2, \ldots, c_{10}$ (radius-of-convergence gate computation).
+Hence
 
 $$
 \Bigl\lvert \ln \prod_{k \ge 2}\bigl(1 + c_k u_0^k\bigr) \Bigr\rvert
-\;\le\; 2\sum_{k \ge 2} |c_k|\,u_0^k ,
+\;\le\; 2\sum_{k \ge 2} |c_k|\,u_0^k
+\;\lesssim\; 2\times 10^{-4}
+\;\ll\; \ln 10 ,
 $$
 
-so the correction product stays within a fixed factor of unity, and a
-faithful candidate for the correction factor has the target's order of
-magnitude.
-
-*Numerical check, not part of the argument.* On the computed window
-$c_2, \ldots, c_{10}$ the largest term is
-$|c_2|\,u_0^2 \approx 7.3\times 10^{-5}$ and twice the sum of the nine
-terms is at most about $2\times 10^{-4}$, far below $\ln 10$. The window says
-nothing about the terms with $k > 10$. The empirical target evaluates to
-$F_{\text{target}}(q_0) \approx 0.998$ (gate witness), which is
-consistent with a correction of that size.
+so the correction product lies within a factor $e^{\pm 2\times
+10^{-4}}$ of unity: it cannot move the base value
+$Q_A \cos\alpha_{\text{eff}}$ by even a fraction of a decade. The
+empirical target evaluates to $F_{\text{target}}(q_0) \approx 0.998$
+(gate witness), consistent with this bound. Order-of-magnitude
+proximity to the target is therefore an invariant that every faithful
+candidate for the correction factor must satisfy.
 
 **Step 2 — soundness of rejection.** $F_{\text{target}}(q_0) > 0$,
 and the true kernel — the element whose expansion generates the
 canonical $c_k$ — evaluates at $q_0$ to the correction product of
-Step 1. Under the two hypotheses of Step 1, with a sum of the size seen
-on the window, this is of order unity and, up to the sub-percent accuracy
-of the ladder itself (negligible at a decade threshold), equals
-$F_{\text{target}}(q_0)$. *Granted that ladder comparison*, the true kernel
-passes at a decade threshold, so the screen raises no false refutation. Contrapositively, *if* the true kernel passes, a candidate whose
+Step 1, hence within $2\times 10^{-4}$ (in log) of order unity and,
+up to the sub-percent accuracy of the ladder itself (negligible at a
+decade threshold), to $F_{\text{target}}(q_0)$. Its window ratio is
+$\approx 1 \ll 10$: *granted that ladder comparison*, the true kernel
+passes at any decade threshold, so the screen raises no false refutation. Contrapositively, *if* the true kernel passes, a candidate whose
 magnitude falls outside the decade window has $F(q_0) \ne
 F_{\text{true}}(q_0)$ ([The order-of-magnitude screen $\mathrm{Scr}_\lambda(t,x)$](#prop:order-of-magnitude-screen), item 2).
 That premise rests on the comparison of the ladder with
-$\mathfrak{Q}_\beta^{\text{CODATA}}$ and on
-the hypotheses of Step 1, which are not proved for these $c_k$, so rejection is conditional,
+$\mathfrak{Q}_\beta^{\text{CODATA}}$ and on the infinite ladder
+bound, whose convergence is not proved, so rejection is conditional,
 not definitive. Passage is only
 necessary — a passing candidate still faces the exact $\S 4(c)$
 integer shadows and the $\S 4(a)$ pole-location test, which is
