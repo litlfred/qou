@@ -2,13 +2,13 @@
 # qou-3xjy
 $schema: bean/1.0.0
 title: 'F1: full first-principles S(n)=Σ_λ dim_q(λ) Lean formalization — HLF-unlocked (606c6749bb); upgrade CyclotomicBoundaryKeystone from hardcoded D(n) to genuine q-involution tail. MINE, foreground, non-dup.'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T00:42:33Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-23T02:00:00Z
 parent: qou-1oif
 ---
 
@@ -28,3 +28,4 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8414, closed o
 - 2026-12-22: draft PR https://github.com/litlfred/qou/pull/17474 (issue #17472), opened on owner card "Both PRs, mark block proved"; prop:binding-period-involution-statistic now carries lean.ref binding_period_involution_statistic_general. With the merge steward; close on merge.
 - 2026-12-22: partial, merged in https://github.com/litlfred/qou/pull/17474: dimBal, Sbal, Sbal_mul_pow, tailD (InvolutionStatisticGeneral.lean). Remaining: recompute D4/D5 of CyclotomicBoundaryKeystone from tailD, and the (q−1)² factor for all n.
 - 2026-12-22: tailD_inv and tailD_sq_dvd ((q−1)² | D(n) for every n, any CommRing) in https://github.com/litlfred/qou/pull/17750 (issue #17748), opened on owner card 22:52Z. Remaining: recompute keystone D4/D5 from tailD.
+- 2026-12-23: the last part is merged in https://github.com/litlfred/qou/pull/17843 (issue #17842): KeystoneTailDerivation recomputes the keystone tails from tailD for n = 4, 5, 6, over every commutative ring and every unit q, and the block mass-theory/cyclotomic-boundary-at-keystone says so. With #17474 (general S(n), D(n)) and #17750 ((q−1)² | D(n)) merged, every part of this bean is on main. Completed.
