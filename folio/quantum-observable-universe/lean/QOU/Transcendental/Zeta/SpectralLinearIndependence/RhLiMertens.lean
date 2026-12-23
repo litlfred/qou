@@ -23,10 +23,10 @@ Archimedean step: T2 rh_li_mertens
 namespace QOU.Transcendental.Zeta.SpectralLinearIndependence
 open MertensConvolution MertensFunction QOU.Transcendental.Zeta.MertensForm
 
-/-- **Consistency of the two Mertens forms with LI.** Under Littlewood's and Ingham's cited
-theorems, RH and LI together give the `ε`-form of the Mertens bound and the failure of the
+/-- **Consistency of the two Mertens forms with LI.** Under Ingham's cited
+theorem, RH and LI together give the `ε`-form of the Mertens bound and the failure of the
 `ε = 0` form. Neither hypothesis is claimed. -/
-theorem rh_li_mertens [LittlewoodMertens] [InghamLI] (hRH : RiemannHypothesis)
+theorem rh_li_mertens [InghamLI] (hRH : RiemannHypothesis)
     (hLI : ZetaZerosLI) : MertensSqrtBound ∧ ¬ MertensEpsZeroBound :=
   ⟨LittlewoodMertens.equiv.mp hRH, InghamLI.not_epsZero hLI⟩
 

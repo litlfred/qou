@@ -2,14 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-2063",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Open and merge the pull request with the proofs of Garoufalidis–Gu–Mariño, Theorem 9 (formal series, all indices) and of the q-exponential with its asymptotics",
-  "decides": "Open and merge the pull request with the proofs of Theorem 9 of Garoufalidis, Gu and Mariño for all integer indices, as formal Laurent series, and of the q-exponential (quantum dilogarithm) with its asymptotics",
-  "statement": "Open and merge the pull request with the proofs of Theorem 9 of Garoufalidis, Gu and Mariño for all integer indices, as formal Laurent series, and of the q-exponential (quantum dilogarithm) with its asymptotics.",
+  "kind": "change-set",
+  "title": "Open and merge the two Garoufalidis–Wheeler connection formula proofs",
+  "decides": "Open and merge the two Garoufalidis–Wheeler connection formula proofs?",
+  "statement": "One pull request carries the Lean proofs of the connection formulas of Garoufalidis–Wheeler Theorem 1.7(a) (figure-eight knot) and Theorem 1.4, eq. (18) (q-hypergeometric equation of every order), with one reviewed base-ring exception entry. It merges when its checks pass, after PR 17615.",
   "topics": [
-    "lean",
     "decision-cards",
-    "swarm"
+    "lean"
   ],
   "participants": [
     {
@@ -19,25 +18,34 @@
       "role": "decider"
     },
     {
-      "id": "agent:ledger-keeper",
-      "name": "Ledger-keeping agent",
+      "id": "agent:backlog-lane-3-thread",
+      "name": "Backlog lane 3 thread agent",
       "kind": "agent",
-      "role": "triager"
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Open it only",
+      "chosen": false
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
-      "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1807",
-      "url": "https://github.com/litlfred/qou/blob/0b10f5d84/docs/coordination/owner-rulings.md#L1807",
-      "quote": "Open it, merge when checks pass"
-    },
-    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBThvGTayRJVnrJ87W91i2k"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHtpuUkVkDeUJZC42WLyWJa"
     }
   ],
+  "effects": [],
   "decidedAt": "2026-12-22",
   "raisedAt": "2026-12-22",
   "history": [
@@ -46,24 +54,16 @@
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
-    },
-    {
-      "at": "2026-12-22",
-      "transition": "backfill",
-      "by": "agent:ledger-keeper",
-      "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1807"
     }
   ],
-  "summary": "Open and merge the pull request with the proofs of Garoufalidis–Gu–Mariño, Theorem 9 (formal series, all indices) and of the q-exponential with its asymptotics",
+  "summary": "Open and merge the two Garoufalidis–Wheeler connection formula proofs",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1807",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "reviewer"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -77,8 +77,8 @@
       },
       {
         "provider": "agent",
-        "id": "ledger-keeper",
-        "displayName": "Ledger-keeping agent"
+        "id": "backlog-lane-3-thread",
+        "displayName": "Backlog lane 3 thread agent"
       }
     ],
     "references": [],
