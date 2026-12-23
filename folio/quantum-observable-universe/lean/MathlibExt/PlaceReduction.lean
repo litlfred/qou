@@ -11,13 +11,13 @@ Let `E` be a commutative star ring with places `P` on which the squared length i
 (`PlaceDefinite`), `σ : R → E` a lattice ring with `R` a domain (`PlaceLattice`), and `L` a
 fraction ring of `R` whose embedding `σL : L → E` extends `σ` (`PlaceFrac`). Assume rounding and
 simultaneous approximation for `R` in `E` (`Approx`, proved from a `ℤ`-basis in
-`MathlibExt/PlaceApprox.lean`) and unit balance (`UnitBalance`, from Dirichlet's unit theorem
-for a number field). Then there are constants `t, c` and finitely many `R`-linear automorphisms
+`MathlibExt/PlaceApprox.lean`) and unit balance (`UnitBalance`; for a number field it is Dirichlet's
+unit theorem). Then there are constants `t, c` and finitely many `R`-linear automorphisms
 `X'` of `L^N` such that every `g ∈ GL_N(E)` becomes Siegel after composing with some `X'` and
 some `γ` preserving `R^N`: `exists_siegel_cover`.
 
 The proof builds a greedy frame: at each step it takes an integral vector of least height off
-the span of the earlier ones, balances it by a unit and size-reduces it by rounding. Dirichlet
+the span of the earlier ones, balances it by a unit and size-reduces it by rounding. Simultaneous
 approximation bounds the ratio of consecutive norms and the denominators of lattice vectors
 along the frame, so the frame spans a lattice between `m R^N` and `R^N` for a fixed `m ≠ 0`,
 and there are finitely many such lattices up to `GL_N(R)`. Linear algebra over `L` uses its
@@ -54,8 +54,9 @@ def Approx : Prop := ∃ c : ℝ, 0 < c ∧
     ∃ γ α : R, γ ≠ 0 ∧ ∀ w, P.nap w (A.σ γ) ≤ M * c ∧ P.nap w (A.σ γ * μ - A.σ α) ≤ c / M
 
 variable (A) in
-/-- Units balance squared lengths up to `ρ`: for a number field, the multiplicative form of
-Dirichlet's unit theorem. -/
+/-- Units balance squared lengths up to `ρ`: every element of nonzero norm becomes balanced after
+multiplying by `ū u` for a unit `u` of `R`. For a number field this is the multiplicative form
+of Dirichlet's unit theorem. -/
 def UnitBalance (ρ : ℝ) : Prop :=
   ∀ e : E, P.norm e ≠ 0 → ∃ u : Rˣ, P.Balanced ρ (star (A.σ u) * A.σ u * e)
 
@@ -88,18 +89,18 @@ section Frame
 variable {N : ℕ} (g : (Fin N → E) ≃ₗ[E] (Fin N → E))
 
 variable (L) in
-/-- An integral vector as a vector of `K^N`. -/
+/-- An integral vector as a vector of `L^N`. -/
 def kvec (x : Fin N → R) : Fin N → L := fun i => (algebraMap R L (x i))
 
 variable (A) in
-/-- An integral vector as a vector of `E^N`, with `E = K ⊗ ℝ`. -/
+/-- An integral vector as a vector of `E^N`. -/
 noncomputable def ivec (x : Fin N → R) : Fin N → E := fun i => A.σ (x i)
 
 variable (A) in
 /-- The frame vectors `g x_j` of a sequence of integral vectors. -/
 noncomputable def frame (xs : ℕ → Fin N → R) : ℕ → Fin N → E := fun j => g (ivec A (xs j))
 
-/-- For `K`-independent integral vectors, the Gram–Schmidt lengths of the frame are units of
+/-- For `L`-independent integral vectors, the Gram–Schmidt lengths of the frame are units of
 `E`: the vectors stay independent over `E` (base change), and over `E` a vector with a
 non-unit length would give an `E`-relation. -/
 theorem isUnit_dot_gs_frame {xs : ℕ → Fin N → R} {k : ℕ}
@@ -136,7 +137,7 @@ theorem kvec_comb (a : R) (y : Fin N → R) (s : Finset ℕ) (cs : ℕ → R)
   simp [kvec, Finset.sum_apply, Algebra.smul_def]
 
 variable (L) in
-/-- The span `W_k` of the first `k` vectors, in `K^N`. -/
+/-- The span `W_k` of the first `k` vectors, in `L^N`. -/
 def wspan (xs : ℕ → Fin N → R) (k : ℕ) : Submodule L (Fin N → L) :=
   Submodule.span L (Set.range fun i : Fin k => kvec L (xs i))
 
@@ -582,7 +583,7 @@ theorem hdot_self (xs : ℕ → Fin N → R) (j : ℕ) :
   rfl
 
 /-- **The ratio bound.** For the greedy frame, the norms of consecutive squared lengths satisfy
-`N(d_j) ≤ t N(d_{j+1})`, with `t` depending only on `K` and `ρ`. -/
+`N(d_j) ≤ t N(d_{j+1})`, with `t` depending only on `A` and `ρ`. -/
 theorem exists_ratio (hA : Approx A) {ρ : ℝ} (hρ : 0 < ρ) : ∃ t : ℝ,
     ∀ (g : (Fin N → E) ≃ₗ[E] (Fin N → E))
     (xs : ℕ → Fin N → R) (k : ℕ),
@@ -866,7 +867,7 @@ theorem kvec_sum_smul {N : ℕ} (y : Fin N → R) (xs : ℕ → Fin N → R) :
   funext i
   simp [kvec, Finset.sum_apply, Algebra.smul_def]
 
-/-- `𝓞^N / m 𝓞^N` is finite for `m ≠ 0`: every class has a representative bounded at every
+/-- `R^N / m R^N` is finite for `m ≠ 0`: every class has a representative bounded at every
 place, by rounding. -/
 theorem finite_quot (hA : Approx A) (N : ℕ) {m : R} (hm : m ≠ 0) :
     Finite (intLattice R L N ⧸ LinearMap.range (LinearMap.lsmul R (intLattice R L N) m)) := by
@@ -906,10 +907,9 @@ theorem finite_quot (hA : Approx A) (N : ℕ) {m : R} (hm : m ≠ 0) :
     ext i
     simp [y', kvec, kvecₗ, Algebra.smul_def]
 
-/-- **Reduction theory for `GL_N` over a number field.** With `E = K ⊗ ℝ`, there are constants
-`t, c` and a finite set `F` of `R`-linear automorphisms of `K^N` such that every
-`g ∈ GL_N(E)` becomes Siegel after composing with some `X' ∈ F` and some `γ ∈ GL_NR`:
-`g ∈ S · F⁻¹ · GL_NR`. Unit balancing enters as the hypothesis `UnitBalance A ρ`. -/
+/-- **Reduction theory for `GL_N` over a lattice ring.** There are constants `t, c` and a
+finite set `F` of `R`-linear automorphisms of `L^N` such that every `g ∈ GL_N(E)` becomes Siegel
+after composing with some `X' ∈ F` and some `γ` preserving `R^N`: `g ∈ S · F⁻¹ · GL_N(R)`. Unit balancing enters as the hypothesis `UnitBalance A ρ`. -/
 theorem exists_siegel_cover (hA : Approx A) {N : ℕ} {ρ : ℝ} (hρ : 0 < ρ) (hb : UnitBalance A ρ) :
     ∃ t c : ℝ, ∃ F : Set ((Fin N → L) ≃ₗ[R] (Fin N → L)), F.Finite ∧
       ∀ g : (Fin N → E) ≃ₗ[E] (Fin N → E),

@@ -493,8 +493,8 @@ def siegelCoords (N : ℕ) (ρ t c : ℝ) (m : R) : Set (Fin N → Fin N → R) 
       ∀ i j : Fin N, G i j = γ i j}
 
 variable (A) in
-/-- **Finiteness property of Siegel sets over a number field, with denominators.** For a
-nonzero integer `m`, only finitely many integral matrices `γ` satisfy `m v' = v γ` and
+/-- **Finiteness property of Siegel sets over a lattice ring, with denominators.** For
+`m ∈ R` with `σ m` a unit, only finitely many integral matrices `γ` satisfy `m v' = v γ` and
 `m v = v' z` for Siegel frames `v`, `v'` of `E^N` (same constants) and an integral `z`. For
 `γ ∈ GL_N(R)` this holds with `m = 1` and `z = γ⁻¹`. -/
 theorem finite_siegel_coords (N : ℕ) {ρ t c : ℝ} (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c)

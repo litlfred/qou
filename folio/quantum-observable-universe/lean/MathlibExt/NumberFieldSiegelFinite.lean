@@ -22,27 +22,6 @@ open NumberField NumberField.InfinitePlace StarDot Finset
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-! ## The ring of integers as a lattice ring -/
-
-/-- A nonzero integer of `K` has norm at least one. -/
-theorem one_le_norm_int {z : 𝓞 K} (hz : z ≠ 0) :
-    1 ≤ mixedEmbedding.norm (mixedEmbedding K (z : K)) := by
-  rw [norm_eq_norm, ← Algebra.coe_norm_int]
-  have := Int.one_le_abs (Algebra.norm_ne_zero_iff.mpr hz)
-  have h2 : (1 : ℚ) ≤ |((Algebra.norm ℤ z : ℤ) : ℚ)| := by exact_mod_cast this
-  exact_mod_cast h2
-
-variable (K) in
-/-- The ring of integers of `K` is a lattice ring in the mixed space. -/
-noncomputable def intPlaceLattice : PlaceLattice (mixedPlaceNorm K) (𝓞 K) where
-  σ := (mixedEmbedding K).comp (algebraMap (𝓞 K) K)
-  one_le_norm _ hz := one_le_norm_int hz
-  finite_le r := finite_int_le r
-
-/-- The image of a nonzero integer is a unit of `E`. -/
-theorem isUnit_of_ne {m : 𝓞 K} (hm : m ≠ 0) : IsUnit (mixedEmbedding K (m : K)) :=
-  (isUnit_iff_ne_zero.mpr (by exact_mod_cast hm : (m : K) ≠ 0)).map (mixedEmbedding K)
-
 theorem intLattice_eq (N : ℕ) : intLattice K N = PlaceNorm.intLattice (𝓞 K) K N := rfl
 
 /-! ## The group form -/
