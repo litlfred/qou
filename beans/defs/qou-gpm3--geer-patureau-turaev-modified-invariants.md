@@ -1,7 +1,7 @@
 ---
 # qou-gpm3
 title: Prove Geer–Patureau-Mirand–Turaev 2009, Theorem 3 with Lemmas 1, 2, 11, 16 and Corollary 17 in Lean (re-normalized link invariants)
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -21,3 +21,5 @@ Plan: work in a ribbon category enriched over a commutative ring, with the parti
 
 - The statements are read against the source by an agent other than their writer, who signs here.
 - The proofs are complete (no sorry, standard axioms).
+
+Withdrawn 2026-12-23: this is a duplicate of `qou-gp7t`, which lane R5-N1 already holds. No work was done here.
