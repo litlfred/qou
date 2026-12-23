@@ -461,6 +461,7 @@ import MathlibExt.AcyclicResolution
 import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
 import MathlibExt.CausalSite
+import MathlibExt.WeightedGraph.Cheeger
 import MathlibExt.SurrealNumbers.Cut
 import MathlibExt.SurrealNumbers.Dyadic
 import MathlibExt.SurrealNumbers.Field
@@ -7306,6 +7307,12 @@ import QOU.Transcendental.MathlibExt.PoincareLemma
 import QOU.Transcendental.MathlibExt.PullbackSmooth
 import QOU.Transcendental.MathlibExt.SmoothForms
 import QOU.Transcendental.MathlibExt.SmoothFormsAcyclic
+import QOU.Transcendental.MathlibExt.Kesten.Banica
+import QOU.Transcendental.MathlibExt.Kesten.CompactQuantumGroup
+import QOU.Transcendental.MathlibExt.Kesten.Group
+import QOU.Transcendental.MathlibExt.Kesten.HalfLine
+import QOU.Transcendental.MathlibExt.Kesten.Mean
+import QOU.Transcendental.MathlibExt.Kesten.Norm
 import QOU.Transcendental.MathlibExt.SurrealNumbers.RealNumbers
 import QOU.Transcendental.MathlibExt.CutoffExistence
 import QOU.Transcendental.MathlibExt.InvariantFormsComparison
@@ -7344,4 +7351,5 @@ import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
+import QOU.Transcendental.FluidDynamics.KestenAmenability
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
