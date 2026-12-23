@@ -102,8 +102,8 @@ def DeltaTransport (hMV : MoveVertexAll) : Prop :=
       (∀ S' : AngStruct L', ∃ S : AngStruct L, S.cls hMV = S'.cls hMV)
 
 /-- **Isotopies through closed braids carry angular structures and their classes.** -/
-theorem transport (hMV : MoveVertexAll) (hΔ : DeltaTransport hMV) {B B' : ClosedBraidLink}
-    (h : Relation.EqvGen (fun B B' : ClosedBraidLink => GoodStep B.1 B'.1) B B') :
+theorem transport (hMV : MoveVertexAll) (hΔ : DeltaTransport hMV) {B B' : ClosedBraidLink ℝ}
+    (h : Relation.EqvGen (fun B B' : ClosedBraidLink ℝ => GoodStep B.1 B'.1) B B') :
     (∀ S : AngStruct B.1, ∃ S' : AngStruct B'.1, S'.cls hMV = S.cls hMV) ∧
       (∀ S' : AngStruct B'.1, ∃ S : AngStruct B.1, S.cls hMV = S'.cls hMV) := by
   induction h with
