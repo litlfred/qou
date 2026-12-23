@@ -2,14 +2,14 @@
 # qou-t3cf
 $schema: bean/1.0.0
 title: Formalise the cited confinement-phase results (Tarski-Seidenberg boundary count, analytic stability index)
-status: completed
+status: in-progress
 type: task
 priority: normal
 tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:55:00Z
-updated_at: 2026-12-22T18:45:59Z
+updated_at: 2026-12-23T00:04:40Z
 parent: qou-pcit
 ---
 
@@ -45,3 +45,6 @@ Overlaps PR 15844 (item 1 partial, now has merge conflicts). Opening the PR wait
 - 2026-12-22 18:1xZ: PR litlfred/qou#17454 (issue 17453, head bdeb8197ae) carries this result with its Lean proof. Owner card tap 17:51:12Z, "Open it, merge when checks pass". KG check, 14 ratchets and paper preflight pass; handed to the merge steward. Close on merge.
 
 - 2026-12-22 18:33Z: merged to main in PR litlfred/qou#17454 (63ede02c94). Done.
+
+## 2026-12-23T00:04:40Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+2026-12-22/23 lane R5-F5 (thread 'Complete the Standard Model and isotope results', session https://claude.ai/code/session_01Qmmkt99DZVRJ9YToqkhZCf): the two parts left out are now Lean, local commit 269f0cc90a on claude/project-thread-khtbm3: isOpen_strictlyFeasible (q-independent equations, continuous entries), isPositiveTrace_opTrace + isPositiveTrace_piTrace (basis-free operator blocks), analyticOnNhd_of_nondegenerate_blocks; confinement_phases has all four parts; proof block added; strangler clean, KG PASS. PR waits for an owner card.
