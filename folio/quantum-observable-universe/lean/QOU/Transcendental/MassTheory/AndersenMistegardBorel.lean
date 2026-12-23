@@ -15,15 +15,31 @@ import QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq
 1. unique polynomials `Z_θ` (`θ ∈ CS*_ℂ(X)`) of degree `≤ n − 3` and a series
    `Z₀ ∈ x^{-1/2} ℂ[[x^{-1}]]` with `Z̃_k(X) ∼ Σ_θ e^{2πikθ} Z_θ(k)` (Poincaré sense);
 2. the Borel transform of `Z₀` is the explicit function of `√ζ` in eq. (4);
-3. its pole set is `Ω = −2πi CS*_ℂ(X) + 2πiℤ`.
+3. its pole set is `Ω = −2πi CS*_ℂ(X)` modulo `2πiℤ`.
 
-## What is a named hypothesis
+## The data, and what is proved
 
-Mathlib has no WRT invariants, no moduli space of flat `SL₂ℂ` connections with its
-Chern–Simons action, and no resurgence. `SeifertWRTData` carries them as data: the integers
+Mathlib has no WRT invariants and no moduli space of flat `SL₂ℂ` connections with its
+Chern–Simons action. `SeifertWRTData` carries them as data: the integers
 `p_j`, the sequence `k ↦ Z̃_k(X)` and a finite set of representatives of `CS*_ℂ(X) ⊂ ℂ/ℤ`.
-`AndersenMistegardThm2` is the theorem, relative to any such data; it is a `def … : Prop`,
-not an axiom. No field is constrained beyond the topological setting; a wrong instance makes
+`AndersenMistegardThm2` is the theorem, relative to any such data; it is a `def … : Prop`.
+**It is proved** (`andersenMistegardThm2`) for `seifertSphere p`, for all pairwise coprime
+`p_j ≥ 2`, `n ≥ 3`, where both are explicit:
+
+* the invariant is the finite surgery sum of Lawrence and Rozansky,
+  `Z̃_k(X) = k⁻¹ Σ F(2πim/k) e^{−πim²/(2Pk)}` over `0 < m < 2Pk` with `k ∤ m` (`surgerySum`). That
+  this sum is the invariant defined by surgery on the link of `X` is their computation; the source
+  quotes it as an integral plus residues, and `exists_level_polys` proves that form from the sum;
+* the Chern–Simons values are `[−m²/4P]`, `m` divisible by at most `n − 3` of the `p_j` (`csSet`),
+  the source's Theorem 1.
+
+The proof: the sum is a sum of residues in a strip, so it is a Gaussian integral minus the residues at
+`2πim` (`diag_integral_eq`); each of these is a phase times a polynomial in `k` plus a multiple of `1/k`
+(`exists_residue_poly_of_laurent`); the multiples of `1/k` cancel in each phase class, because the sum of
+`F(2πim + y)` over a class is a multiple of `F(y)` (`Phi_class_sum`); Watson's lemma expands the integral
+(`gauss_expansion`); and the phases are independent (`phases_independent`), which gives uniqueness.
+
+For general data no field is constrained beyond the topological setting; a wrong instance makes
 the Prop false, never vacuously true: clause 3 forces `csStar` to be the explicit non-empty
 set of `pole_set_eq` (`m = 1` always qualifies), and clause 2 forces the coefficients `c_l`,
 hence (by clause 1) the asymptotics of `wrt`, to be non-zero.
@@ -38,7 +54,7 @@ hence (by clause 1) the asymptotics of `wrt`, to be non-zero.
   not used.
 * `pole_set_eq` — the pole set in `ζ = (w/κ)²` is `{iπm²/(2P) : m ≠ 0, …}`;
   `thm2_poles_iff` — so clause 3 is equivalent to
-  `−2πi CS*_ℂ + 2πiℤ = {iπm²/(2P)}`, i.e. `CS*_ℂ(X) = {[−m²/4P]}` (the source's Thm 1).
+  `−2πi CS*_ℂ = {iπm²/(2P)}` modulo `2πiℤ`, i.e. `CS*_ℂ(X) = {[−m²/4P]}` (the source's Thm 1).
 * `G_exp_eq` and `borel_constant_mismatch` — the source error below.
 
 ## Source error (eq. (4); found by the triage, confirmed here)
@@ -86,6 +102,12 @@ Used in `BorelClause` (clause 2). Clause 3, the pole set, does not depend on it.
 divides `m`, so `ζ = iπm²/(2P) = 2πi` is a pole while its Chern–Simons value is `[−1] = [0]`,
 which `CS*_ℂ(X)` omits. Used: the hypothesis `NoIntegralCS`. Used in `AndersenMistegardThm2`.
 
+(c) *Clause 3, equality modulo `2πiℤ`.* Printed: `Ω = −2πi CS*_ℂ(X) + 2πiℤ`. As an equality of subsets
+of `ℂ` this fails for every `X`: the poles `iπm²/(2P)` lie on the positive imaginary axis, and the
+right-hand side is invariant under `ζ ↦ ζ − 2πi` (`pole_set_ne_literal`, proved). Used: the two sets
+agree modulo `2πiℤ`, the form in which the source uses it (`WRTSeifert.tex` l. 547, `θ ∈ (i/2π) Ω mod ℤ`).
+Used in `PoleClause`.
+
 ## Provenance
 
 Source: Andersen–Mistegård, arXiv:1811.05376v4, from the TeX source held at
@@ -108,16 +130,29 @@ open Complex Filter Asymptotics Finset
 open scoped Real
 
 /-- **Clause 3 reduces to number theory.** With the proved pole set, the pole clause says
-exactly that `−2πi CS*_ℂ(X) + 2πiℤ = {iπm²/(2P) : m ≠ 0 divisible by at most n − 3 of the
-p_j}`, i.e. `CS*_ℂ(X) = {[−m²/4P]}` (the source's Theorem 1). -/
+exactly that `−2πi CS*_ℂ(X)` and `{iπm²/(2P) : m ≠ 0 divisible by at most n − 3 of the p_j}` agree
+modulo `2πiℤ`, i.e. `CS*_ℂ(X) = {[−m²/4P]}` (the source's Theorem 1). -/
 theorem thm2_poles_iff (X : SeifertWRTData) :
     X.PoleClause ↔
       {ζ : ℂ | ∃ m : ℤ, m ≠ 0 ∧ divCount X.p m + 3 ≤ X.n ∧
-          ζ = (m : ℂ) ^ 2 * π * I / (2 * X.P)} =
+          ∃ k : ℤ, ζ = (m : ℂ) ^ 2 * π * I / (2 * X.P) + 2 * π * I * k} =
         {ζ : ℂ | ∃ θ ∈ X.csStar, ∃ k : ℤ, ζ = -2 * π * I * θ + 2 * π * I * k} := by
   have hp : ∀ j, X.p j ≠ 0 := fun j => by have := X.two_le j; omega
   have hP : X.P ≠ 0 := Finset.prod_ne_zero_iff.mpr fun j _ => hp j
+  have h := fun ζ : ℂ => Set.ext_iff.1 (pole_set_eq X.p hp X.κ_sq hP) ζ
+  simp only [Set.mem_setOf_eq] at h
+  have e : {ζ : ℂ | ∃ w ≠ 0, meromorphicOrderAt (borelCore X.p) w < 0 ∧ ∃ k : ℤ, ζ = (w / X.κ) ^ 2 + 2 * π * I * k} =
+      {ζ : ℂ | ∃ m : ℤ, m ≠ 0 ∧ divCount X.p m + 3 ≤ X.n ∧
+          ∃ k : ℤ, ζ = (m : ℂ) ^ 2 * π * I / (2 * X.P) + 2 * π * I * k} := by
+    ext ζ
+    constructor
+    · rintro ⟨w, hw, ho, k, rfl⟩
+      obtain ⟨m, hm, hd, e⟩ := (h _).1 ⟨w, hw, rfl, ho⟩
+      exact ⟨m, hm, hd, k, by rw [e]⟩
+    · rintro ⟨m, hm, hd, k, rfl⟩
+      obtain ⟨w, hw, e, ho⟩ := (h _).2 ⟨m, hm, hd, rfl⟩
+      exact ⟨w, hw, ho, k, by rw [e]⟩
   unfold SeifertWRTData.PoleClause
-  rw [pole_set_eq X.p hp X.κ_sq hP]
+  rw [e]
 
 end QOU.Mass.AndersenMistegard
