@@ -82,45 +82,6 @@ namespace IsAttach
 variable {f' : F' ⟶ K'} {y' : K' _⦋m⦌} {f : F ⟶ K} {y : K _⦋m⦌} (h' : IsAttach f' y')
   (h : IsAttach f y) (p : F' ⟶ F) (q : K' ⟶ K) (w : f' ≫ q = p ≫ f) (hq : q.app _ y' = y)
 
-include h in
-theorem app_injective (n : ℕ) : Function.Injective (f.app (op ⦋n⦌)) :=
-  have := h.mono
-  (mono_iff_injective _).mp inferInstance
-
-include h in
-theorem map_epi_notMem {n : ℕ} (τ : ⦋n⦌ ⟶ ⦋m⦌) [Epi τ] (a : F _⦋n⦌) :
-    f.app _ a ≠ K.map τ.op y := by
-  intro e
-  have := isSplitEpi_of_epi τ
-  refine h.disjoint (F.map (section_ τ).op a) ?_
-  rw [FunctorToTypes.naturality, e, ← FunctorToTypes.map_comp_apply, ← op_comp, IsSplitEpi.id]
-  simp
-
-include h' h w hq in
-theorem relIso_chains :
-    RelIso ((chains k).map f') ((chains k).map f) ((chains k).map p) ((chains k).map q)
-      (by rw [← Functor.map_comp, w, Functor.map_comp]) := by
-  have im {n : ℕ} (τ : ⦋n⦌ ⟶ ⦋m⦌) : q.app _ (K'.map τ.op y') = K.map τ.op y := by
-    rw [FunctorToTypes.naturality, hq]
-  have pre (n : ℕ) (x : K' _⦋n⦌) (b) (hb : q.app _ x = f.app _ b) : ∃ a, f'.app _ a = x := by
-    rcases h'.cover n x with ha | ⟨τ, _, rfl⟩
-    · exact ha
-    · exact absurd (hb.symm.trans (im τ)) (h.map_epi_notMem τ b)
-  have sq (n : ℕ) (a : F' _⦋n⦌) : q.app _ (f'.app _ a) = f.app _ (p.app _ a) :=
-    congrFun (congrArg (fun g => NatTrans.app g (op ⦋n⦌)) w) a
-  refine relIso_of_bijective f' f p q w h'.app_injective h.app_injective (fun n x => ?_)
-    (fun n x x' e => ?_) pre
-  · rcases h.cover n x with ha | ⟨τ, _, rfl⟩
-    · exact Or.inl ha
-    · exact Or.inr ⟨_, im τ⟩
-  · rcases h'.cover n x with ha | ⟨τ, _, rfl⟩
-    · exact Or.inr ha
-    rcases h'.cover n x' with ⟨a, rfl⟩ | ⟨τ', _, rfl⟩
-    · exact Or.inr (pre n _ _ (e.trans (sq n a)))
-    · rw [im, im] at e
-      rw [K.unique_nonDegenerate_map _ τ ⟨y, h.nonDegenerate⟩ rfl τ' ⟨y, h.nonDegenerate⟩ e]
-      exact Or.inl rfl
-
 /-- The open cell. -/
 abbrev openCell (f : F ⟶ K) : Set (toTop.obj K) := (Set.range (toTop.map f))ᶜ
 

@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.RealizationTopology
-import QOU.Transcendental.MathlibExt.RelativeChains
+import MathlibExt.SimplicialAttach
+import QOU.Transcendental.MathlibExt.ExcisionGluing
 
 /-!
 # Attaching one simplex to a simplicial set
@@ -20,14 +21,6 @@ namespace SSet
 open TopCat
 
 variable {F K : SSet.{u}} {n m l : ℕ}
-
-/-- `K` is obtained from `F` by attaching the simplex `y` along its boundary. -/
-structure IsAttach (f : F ⟶ K) (y : K _⦋m⦌) : Prop where
-  mono : Mono f
-  nonDegenerate : y ∈ K.nonDegenerate m
-  cover (n : ℕ) (x : K _⦋n⦌) : (∃ a, f.app _ a = x) ∨ ∃ τ : ⦋n⦌ ⟶ ⦋m⦌, Epi τ ∧ K.map τ.op y = x
-  boundary (l : ℕ) (θ : ⦋l⦌ ⟶ ⦋m⦌) (h : ¬Epi θ) : ∃ a, f.app _ a = K.map θ.op y
-  disjoint (a : F _⦋m⦌) : f.app _ a ≠ y
 
 /-- The centre of the simplex. -/
 noncomputable def bary (m : ℕ) : simplex.{u} m := centre m m (vertices m)

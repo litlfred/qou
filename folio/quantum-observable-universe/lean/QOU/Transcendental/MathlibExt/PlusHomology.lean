@@ -17,68 +17,6 @@ universe u
 
 variable {k : Type u} [CommRing k]
 
-namespace groupHomology
-
-variable {G H : Type u} [Group G] [Group H]
-
-/-- The map of trivial representations over a homomorphism. -/
-noncomputable abbrev trivialMap (k : Type u) [CommRing k] (f : G →* H) :
-    Rep.trivial k G k ⟶ (Action.res _ f).obj (Rep.trivial k H k) := 𝟙 _
-
-theorem nerveIso_naturality (f : G →* H) :
-    (SSet.chains k).map (nerveMap (SingleObj.mapHom G H f)) ≫ (nerveIso k H).hom =
-      (nerveIso k G).hom ≫ chainsMap f (trivialMap k f) := by
-  refine HomologicalComplex.hom_ext _ _ fun n => ModuleCat.hom_ext
-    ((SSet.chainsBasis (k := k) _ n).ext fun x => ?_)
-  have single {G : Type u} [Group G] (x : (nerve (SingleObj G)) _⦋n⦌) :
-      ((nerveIso k G).hom).f n (SSet.single (k := k) x) = Finsupp.single (bar x) (1 : k) :=
-    Finsupp.domLCongr_single _ _ _
-  change ((nerveIso k H).hom).f n
-      (((SSet.chains k).map (nerveMap (SingleObj.mapHom G H f))).f n (SSet.single x)) =
-    (chainsMap f (trivialMap k f)).f n (((nerveIso k G).hom).f n (SSet.single x))
-  rw [SSet.chains_map_single, single, single, bar_map]
-  exact (chainsMap_f_single f (trivialMap k f) n (bar x) (1 : k)).symm
-
-end groupHomology
-
-namespace SSet
-
-/-- A simplicial set with one vertex and no homology in positive degrees has the chains of a
-point. -/
-theorem quasiIso_of_acyclic {K : SSet.{u}} (h₀ : Subsingleton (K _⦋0⦌)) (x₀ : K _⦋0⦌)
-    (h : ∀ n, IsZero (((chains k).obj K).homology (n + 1))) (f : K ⟶ Δ[0]) :
-    QuasiIso ((chains k).map f) := by
-  have d0 {L : SSet.{u}} (hL : Subsingleton (L _⦋0⦌)) (z : ((chains k).obj L).X 1) :
-      ((chains k).obj L).d 1 0 z = 0 := by
-    refine mem_of_single (LinearMap.ker (((chains k).obj L).d 1 0).hom) (fun x => ?_) z
-    refine (chains_d_single (k := k) x).trans ?_
-    rw [Fin.sum_univ_two, hL.elim (L.δ 0 x) (L.δ 1 x)]
-    simp
-  obtain ⟨a⟩ := uniquePoint.{u} 0
-  have ex (n) (z : ((chains k).obj (Δ[0] : SSet.{u})).X (n + 1))
-      (hz : ((chains k).obj _).d (n + 1) n z = 0) :
-      ∃ w, ((chains k).obj _).d (n + 2) (n + 1) w = z := (stdSimplexCone.{u} 0).exact n z hz
-  rw [quasiIso_iff_coneAcyclic]
-  refine ⟨fun d => ?_, fun n c d hc e => ?_⟩
-  · obtain ⟨c, hc⟩ : d ∈ LinearMap.range (((chains k).map f).f 0).hom := by
-      refine mem_of_single (LinearMap.range (((chains k).map f).f 0).hom) (fun x => ?_) d
-      exact ⟨single x₀, (chains_map_single f x₀).trans (congrArg _ (a.instSubsingleton.elim _ _))⟩
-    exact ⟨c, 0, by rw [map_zero, add_zero]; exact hc.symm⟩
-  · have hc' : ∃ c', ((chains k).obj K).d (n + 1) n c' = c := by
-      cases n with
-      | zero =>
-        refine ⟨0, ?_⟩
-        rw [map_zero]
-        refine (chains_map_injective (k := k) f 0 (fun x y _ => h₀.elim x y) ?_).symm
-        rw [e, d0 a.instSubsingleton, map_zero]
-      | succ n => exact (isZero_homology_succ_iff _ n).mp (h n) c (hc n)
-    obtain ⟨c', rfl⟩ := hc'
-    obtain ⟨w, hw⟩ := ex n (d - ((chains k).map f).f (n + 1) c') (by
-      rw [map_sub, comm_apply, e, sub_self])
-    exact ⟨c', w, rfl, by rw [hw]; abel⟩
-
-end SSet
-
 namespace classifyingSpace
 
 variable {G H : Type u} [Group G] [Group H]

@@ -4,8 +4,6 @@ import QOU.Transcendental.MathlibExt.RealizationFinite
 /-!
 # Homology of a double mapping cylinder
 
-* `ChainComplex.quasiIso_of_relIso`: if a map of pairs is an isomorphism on relative homology, and
-  the first inclusion is a quasi-isomorphism, so is the second.
 * `TopCat.doubleCylinder.quasiIso_incl`: if `g : X ⟶ V` is an isomorphism on homology, so is the
   inclusion of `Y` in the double mapping cylinder of `f : X ⟶ Y` and `g`. For `V` a point, this says
   that the mapping cone of `f` has the homology of `Y` if `X` has the homology of a point.
@@ -14,27 +12,6 @@ import QOU.Transcendental.MathlibExt.RealizationFinite
 open CategoryTheory CategoryTheory.Limits Opposite Topology unitInterval
 
 universe u
-
-namespace ChainComplex
-
-variable {k : Type u} [Ring k] {A B X Y : ChainComplex (ModuleCat.{u} k) ℕ}
-
-theorem relIso_id (p : A ⟶ B) : RelIso (𝟙 A) (𝟙 B) p p (by simp) := by
-  have a : IsZero (cokernel (𝟙 A)) := isZero_cokernel_of_epi _
-  have b : IsZero (cokernel (𝟙 B)) := isZero_cokernel_of_epi _
-  have : IsIso (cokernel.map (𝟙 A) (𝟙 B) p p (by simp)) := ⟨0, a.eq_of_src _ _, b.eq_of_src _ _⟩
-  exact inferInstanceAs (QuasiIso (cokernel.map (𝟙 A) (𝟙 B) p p (by simp)))
-
-/-- If a map of pairs is an isomorphism on relative homology, and the first inclusion is a
-quasi-isomorphism, so is the second. -/
-theorem quasiIso_of_relIso {i : A ⟶ X} {j : B ⟶ Y} [Mono i] [Mono j] {p : A ⟶ B} {q : X ⟶ Y}
-    {w : i ≫ q = p ≫ j} (h : RelIso i j p q w) (hi : QuasiIso i) : QuasiIso j := by
-  have a : RelIso (𝟙 A) i (𝟙 A) i (by simp) := RelIso.of_quasiIso _ inferInstance hi
-  have b := (relIso_id p).of_comp_left (w' := show 𝟙 B ≫ j = 𝟙 B ≫ j from rfl) (a.comp h)
-    (by rw [w])
-  exact b.quasiIso inferInstance
-
-end ChainComplex
 
 open ChainComplex
 

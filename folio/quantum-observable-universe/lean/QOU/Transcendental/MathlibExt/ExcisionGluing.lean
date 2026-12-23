@@ -4,74 +4,15 @@ import MathlibExt.ConeAcyclic
 /-!
 # Gluing isomorphisms on singular homology
 
-* `SSet.isGluing_chains`: the chains of the union of two subcomplexes.
 * `TopCat.coneAcyclic_of_cover`: let `Y` be the union of the interiors of `V₁` and `V₂`. If a map
   `f : X ⟶ Y` is an isomorphism on homology over `V₁`, over `V₂` and over `V₁ ∩ V₂`, then `f` is one.
 * `TopCat.isIso_homologyMap_of_cover`: the same for the maps on homology.
+* `TopCat.relIso_excision`: excision for two sets whose interiors cover the space.
 -/
 
-open CategoryTheory Opposite Simplicial ChainComplex
+open CategoryTheory Opposite Simplicial Limits ChainComplex
 
 universe u
-
-namespace SSet
-
-variable {k : Type u} [Ring k] {K₀ K₁ K₂ K : SSet.{u}}
-
-theorem chains_map_injective {K L : SSet.{u}} (f : K ⟶ L) (n : ℕ)
-    (h : Function.Injective (f.app (op ⦋n⦌))) : Function.Injective (((chains k).map f).f n) :=
-  Finsupp.mapDomain_injective h
-
-/-- The chains of a simplicial set that is the union of two parts. -/
-theorem isGluing_chains (p₁ : K₀ ⟶ K₁) (p₂ : K₀ ⟶ K₂) (i₁ : K₁ ⟶ K) (i₂ : K₂ ⟶ K)
-    (comm : p₁ ≫ i₁ = p₂ ≫ i₂) (h₁ : ∀ n, Function.Injective (i₁.app (op ⦋n⦌)))
-    (h₂ : ∀ n, Function.Injective (i₂.app (op ⦋n⦌)))
-    (h₀ : ∀ n, Function.Injective (p₁.app (op ⦋n⦌)))
-    (cover : ∀ n (x : K _⦋n⦌), (∃ a, i₁.app _ a = x) ∨ ∃ b, i₂.app _ b = x)
-    (inter : ∀ n (a : K₁ _⦋n⦌) (b : K₂ _⦋n⦌), i₁.app _ a = i₂.app _ b →
-      ∃ x, p₁.app _ x = a ∧ p₂.app _ x = b) :
-    IsGluing ((chains k).map p₁) ((chains k).map p₂) ((chains k).map i₁) ((chains k).map i₂) where
-  comm n x := by
-    have := ConcreteCategory.congr_hom
-      (congrArg (fun f => ((chains k).map f).f n) comm) x
-    simp only [Functor.map_comp, HomologicalComplex.comp_f] at this
-    exact this
-  inj₁ n := chains_map_injective _ n (h₁ n)
-  inj₂ n := chains_map_injective _ n (h₂ n)
-  inj n := chains_map_injective _ n (h₀ n)
-  split n z := by
-    let S : Submodule k (((chains k).obj K).X n) :=
-      LinearMap.range (((chains k).map i₁).f n).hom ⊔ LinearMap.range (((chains k).map i₂).f n).hom
-    have : z ∈ S := mem_of_single S (fun x => by
-      rcases cover n x with ⟨a, rfl⟩ | ⟨b, rfl⟩
-      · exact Submodule.mem_sup_left ⟨single a, chains_map_single _ _⟩
-      · exact Submodule.mem_sup_right ⟨single b, chains_map_single _ _⟩) z
-    obtain ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, h⟩ := Submodule.mem_sup.mp this
-    exact ⟨a, b, h.symm⟩
-  inter n a b h := by
-    change (K₁ _⦋n⦌) →₀ k at a
-    change (K₂ _⦋n⦌) →₀ k at b
-    replace h : Finsupp.mapDomain (i₁.app _) a = Finsupp.mapDomain (i₂.app _) b := h
-    have supp (x : K₁ _⦋n⦌) (hx : a x ≠ 0) : x ∈ Set.range (p₁.app (op ⦋n⦌)) := by
-      have e := Finsupp.mapDomain_apply (h₁ n) a x
-      rw [h] at e
-      obtain ⟨y, hy⟩ : i₁.app _ x ∈ Set.range (i₂.app (op ⦋n⦌)) := by
-        by_contra hn
-        exact hx (e.symm.trans (Finsupp.mapDomain_notin_range _ _ hn))
-      obtain ⟨z, hz, _⟩ := inter n x y hy.symm
-      exact ⟨z, hz⟩
-    refine ⟨Finsupp.comapDomain (p₁.app _) a (h₀ n).injOn, ?_, ?_⟩
-    · exact Finsupp.mapDomain_comapDomain _ (h₀ n) a fun x hx => supp x (by simpa using hx)
-    · refine Finsupp.mapDomain_injective (h₂ n) ?_
-      refine Eq.trans ?_ h
-      change Finsupp.mapDomain _ (Finsupp.mapDomain _ _) = _
-      have c : i₂.app (op ⦋n⦌) ∘ p₂.app _ = i₁.app _ ∘ p₁.app _ :=
-        (congrArg (fun f => NatTrans.app f (op ⦋n⦌)) comm).symm
-      rw [← Finsupp.mapDomain_comp, c, Finsupp.mapDomain_comp]
-      exact congrArg _ (Finsupp.mapDomain_comapDomain _ (h₀ n) a
-        fun x hx => supp x (by simpa using hx))
-
-end SSet
 
 namespace TopCat
 
@@ -191,5 +132,62 @@ theorem isIso_homologyMap_of_cover (f : X ⟶ Y) (V₁ V₂ : Set Y)
     (n : ℕ) : IsIso (HomologicalComplex.homologyMap ((chains k).map f) n) :=
   (coneAcyclic_iff _).mp (coneAcyclic_of_cover f V₁ V₂ hc ((coneAcyclic_iff _).mpr h₁)
     ((coneAcyclic_iff _).mpr h₂) ((coneAcyclic_iff _).mpr h₀)) n
+
+section
+
+variable {k : Type u} [Ring k] {X Y : TopCat.{u}}
+
+theorem mono_chains (f : X ⟶ Y) (hf : Function.Injective f) : Mono ((chains k).map f) :=
+  SSet.mono_chains_map (k := k) (toSSet.map f) fun _ => toSing_injective hf
+
+/-- **Excision.** If the interiors of `V₁` and `V₂` cover `Y`, the pair `(V₂, V₁ ∩ V₂)` has the
+relative homology of `(Y, V₁)`. -/
+theorem relIso_excision (V₁ V₂ : Set Y) (hc : interior V₁ ∪ interior V₂ = Set.univ) :
+    RelIso ((chains k).map (subMap (Set.inter_subset_right : V₁ ∩ V₂ ⊆ V₂)))
+      ((chains k).map (subι V₁)) ((chains k).map (subMap (Set.inter_subset_left : V₁ ∩ V₂ ⊆ V₁)))
+      ((chains k).map (subι V₂)) (by rw [← Functor.map_comp, ← Functor.map_comp]; rfl) := by
+  have cov : ∀ y, ∃ V ∈ ({V₁, V₂} : Set (Set Y)), y ∈ interior V := fun y => by
+    rcases hc.symm ▸ Set.mem_univ y with h | h
+    · exact ⟨V₁, Or.inl rfl, h⟩
+    · exact ⟨V₂, Or.inr rfl, h⟩
+  have h₁ : V₁ ∈ ({V₁, V₂} : Set (Set Y)) := Or.inl rfl
+  have h₂ : V₂ ∈ ({V₁, V₂} : Set (Set Y)) := Or.inr rfl
+  have inj {W : Set Y} (hW : W ∈ ({V₁, V₂} : Set (Set Y))) (n : ℕ) :
+      Function.Injective ((toSmall hW).app (op ⦋n⦌)) := fun a b h =>
+    toSing_injective (f := subι W) Subtype.val_injective (congrArg Subtype.val h)
+  have step := SSet.relIso_of_bijective (k := k)
+    (toSSet.map (subMap (Set.inter_subset_right : V₁ ∩ V₂ ⊆ V₂))) (toSmall h₁)
+    (toSSet.map (subMap (Set.inter_subset_left : V₁ ∩ V₂ ⊆ V₁))) (toSmall h₂) rfl
+    (fun n => toSing_injective (Set.inclusion_injective Set.inter_subset_right)) (inj h₁) (by
+      rintro n ⟨⟨f⟩, W, hW, h⟩
+      change simplex n ⟶ Y at f
+      obtain ⟨g, hg⟩ := exists_lift f fun t => h ⟨t.down, rfl⟩
+      rcases hW with rfl | rfl
+      · exact Or.inl ⟨toSing g, Subtype.ext (congrArg toSing hg)⟩
+      · exact Or.inr ⟨toSing g, Subtype.ext (congrArg toSing hg)⟩)
+    (fun n x x' h => Or.inl (inj h₂ n h)) (by
+      rintro n ⟨a⟩ ⟨b⟩ h
+      change simplex n ⟶ of V₂ at a
+      change simplex n ⟶ of V₁ at b
+      have h' (t) : (a t : Y) = b t :=
+        ConcreteCategory.congr_hom (congrArg ULift.down (congrArg Subtype.val h)) t
+      exact ⟨toSing (ofHom ⟨fun t => ⟨a t, h' t ▸ (b t).2, (a t).2⟩,
+        (continuous_subtype_val.comp a.hom.continuous).subtype_mk _⟩), rfl⟩)
+  have q : QuasiIso (smallι k ({V₁, V₂} : Set (Set Y))) := by
+    rw [quasiIso_iff_coneAcyclic, coneAcyclic_iff]
+    exact isIso_homologyMap_small _ cov
+  have m₁ := SSet.mono_chains_map (k := k) (toSmall h₁) (inj h₁)
+  have m₂ := mono_chains (k := k) (subι V₁) Subtype.val_injective
+  have step' := RelIso.of_quasiIso (i := (SSet.chains k).map (toSmall h₁))
+    (j := (chains k).map (subι V₁)) (p := 𝟙 _) (q := smallι k {V₁, V₂})
+    ((((SSet.chains k).map_comp _ _).symm.trans rfl).trans (Category.id_comp _).symm)
+    inferInstance q
+  have c := step.comp step'
+  have e : (SSet.chains k).map (toSmall h₂) ≫ smallι k {V₁, V₂} = (chains k).map (subι V₂) :=
+    ((SSet.chains k).map_comp _ _).symm
+  simp only [e, Category.comp_id] at c
+  exact c
+
+end
 
 end TopCat

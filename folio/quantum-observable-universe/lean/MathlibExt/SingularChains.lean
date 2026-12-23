@@ -1,3 +1,4 @@
+import MathlibExt.ConeAcyclic
 import MathlibExt.SimplicialChains
 import Mathlib.AlgebraicTopology.SingularSet
 import Mathlib.Topology.Homotopy.Contractible
@@ -110,15 +111,6 @@ theorem isIso_homologyMap_of_homotopic (f : X ⟶ Y) (g : Y ⟶ X)
       CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id]
   · rw [← HomologicalComplex.homologyMap_comp, ← Functor.map_comp, homologyMap_eq_of_homotopic hgf,
       CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id]
-
-/-- A complex of modules is exact at a degree if and only if it is so on elements. -/
-theorem _root_.ChainComplex.isZero_homology_succ_iff (C : ChainComplex (ModuleCat.{u} k) ℕ)
-    (n : ℕ) : Limits.IsZero (C.homology (n + 1)) ↔
-      ∀ z, C.d (n + 1) n z = 0 → ∃ w, C.d (n + 2) (n + 1) w = z := by
-  rw [← HomologicalComplex.exactAt_iff_isZero_homology,
-    HomologicalComplex.exactAt_iff' _ (n + 2) (n + 1) n (by simp) (by simp),
-    ShortComplex.moduleCat_exact_iff]
-  rfl
 
 /-- The singular simplicial set of a point is contractible. -/
 def pointCone : SSet.Cone (toSSet.obj (of PUnit.{u + 1})) where

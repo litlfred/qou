@@ -134,4 +134,28 @@ noncomputable def nerveIso (G : Type u) [Group G] :
         rw [single, bar_δ_succ, ← Int.cast_smul_eq_zsmul k]
         simp)
 
+section
+
+variable {k : Type u} [CommRing k] {G H : Type u} [Group G] [Group H]
+
+/-- The map of trivial representations over a homomorphism. -/
+noncomputable abbrev trivialMap (k : Type u) [CommRing k] (f : G →* H) :
+    Rep.trivial k G k ⟶ (Action.res _ f).obj (Rep.trivial k H k) := 𝟙 _
+
+theorem nerveIso_naturality (f : G →* H) :
+    (SSet.chains k).map (nerveMap (SingleObj.mapHom G H f)) ≫ (nerveIso k H).hom =
+      (nerveIso k G).hom ≫ chainsMap f (trivialMap k f) := by
+  refine HomologicalComplex.hom_ext _ _ fun n => ModuleCat.hom_ext
+    ((SSet.chainsBasis (k := k) _ n).ext fun x => ?_)
+  have single {G : Type u} [Group G] (x : (nerve (SingleObj G)) _⦋n⦌) :
+      ((nerveIso k G).hom).f n (SSet.single (k := k) x) = Finsupp.single (bar x) (1 : k) :=
+    Finsupp.domLCongr_single _ _ _
+  change ((nerveIso k H).hom).f n
+      (((SSet.chains k).map (nerveMap (SingleObj.mapHom G H f))).f n (SSet.single x)) =
+    (chainsMap f (trivialMap k f)).f n (((nerveIso k G).hom).f n (SSet.single x))
+  rw [SSet.chains_map_single, single, single, bar_map]
+  exact (chainsMap_f_single f (trivialMap k f) n (bar x) (1 : k)).symm
+
+end
+
 end groupHomology

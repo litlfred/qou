@@ -1,6 +1,5 @@
 import QOU.Transcendental.MathlibExt.SubdivisionMesh
-import Mathlib.Algebra.Homology.HomologySequence
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import MathlibExt.RelativeChains
 import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 
 /-!
@@ -8,64 +7,11 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 
 Let `X` be covered by the interiors of sets of a family. The singular simplices with image in one of
 the sets carry the whole homology of `X` (`TopCat.isIso_homologyMap_small`).
-
-* `ChainComplex.isIso_homologyMap_of_mono`: an injective chain map whose cokernel is exact is an
-  isomorphism on homology, with the condition stated on elements.
 -/
 
 open CategoryTheory Opposite Simplicial Limits
 
 universe u
-
-namespace ChainComplex
-
-variable {k : Type u} [Ring k] {C D : ChainComplex (ModuleCat.{u} k) ℕ}
-
-/-- Let `i : C ⟶ D` be injective in each degree. If every `z` whose boundary comes from `C` is the sum
-of a boundary and an element that comes from `C`, then `i` is an isomorphism on homology. -/
-theorem isIso_homologyMap_of_mono (i : C ⟶ D) [Mono i]
-    (h : ∀ n (z : D.X n), (∀ m, ∃ y, i.f m y = D.d n m z) →
-      ∃ w y, z = D.d (n + 1) n w + i.f n y) (n : ℕ) :
-    IsIso (HomologicalComplex.homologyMap i n) := by
-  let S := ShortComplex.mk i (cokernel.π i) (cokernel.condition i)
-  have hS : S.ShortExact := { exact := ShortComplex.exact_cokernel i }
-  have hz (n : ℕ) : IsZero ((cokernel i).homology n) := by
-    have ex (m : ℕ) : (S.map (HomologicalComplex.eval _ _ m)).ShortExact :=
-      hS.map_of_exact (HomologicalComplex.eval _ _ m)
-    have sur (m : ℕ) : Function.Surjective ((cokernel.π i).f m) :=
-      (ModuleCat.epi_iff_surjective _).mp (ex m).epi_g
-    have ker (m : ℕ) (x : D.X m) (hx : (cokernel.π i).f m x = 0) : ∃ y, i.f m y = x :=
-      (ShortComplex.moduleCat_exact_iff _).mp (ex m).exact x hx
-    have key (z' : (cokernel i).X n) (hz' : ∀ m, (cokernel i).d n m z' = 0) :
-        ∃ w, (cokernel i).d (n + 1) n w = z' := by
-      obtain ⟨z, rfl⟩ := sur n z'
-      obtain ⟨w, y, e⟩ := h n z fun m => ker m _
-        ((ConcreteCategory.congr_hom ((cokernel.π i).comm n m) z).symm.trans (hz' m))
-      refine ⟨(cokernel.π i).f (n + 1) w, ?_⟩
-      have hy : (cokernel.π i).f n (i.f n y) = 0 :=
-        ConcreteCategory.congr_hom (HomologicalComplex.congr_hom (cokernel.condition i) n) y
-      rw [e, map_add, hy, add_zero]
-      exact ConcreteCategory.congr_hom ((cokernel.π i).comm (n + 1) n) w
-    rw [← HomologicalComplex.exactAt_iff_isZero_homology]
-    cases n with
-    | zero =>
-      rw [HomologicalComplex.exactAt_iff' _ 1 0 0 (by simp) (by simp),
-        ShortComplex.moduleCat_exact_iff]
-      exact fun z _ => key z fun m => by rw [(cokernel i).shape 0 m (by simp)]; rfl
-    | succ n =>
-      rw [HomologicalComplex.exactAt_iff' _ (n + 2) (n + 1) n (by simp) (by simp),
-        ShortComplex.moduleCat_exact_iff]
-      refine fun z hz => key z fun m => ?_
-      by_cases hm : m = n
-      · subst hm; exact hz
-      · rw [(cokernel i).shape _ _ (by simpa using fun h => hm h)]; rfl
-  have : Mono (HomologicalComplex.homologyMap i n) :=
-    (hS.homology_exact₁ (n + 1) n rfl).mono_g ((hz (n + 1)).eq_of_src _ _)
-  have : Epi (HomologicalComplex.homologyMap i n) :=
-    (hS.homology_exact₂ n).epi_f ((hz n).eq_of_tgt _ _)
-  exact isIso_of_mono_of_epi _
-
-end ChainComplex
 
 namespace TopCat
 
