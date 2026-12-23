@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:temperley-lieb-comodule-maps</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-temperley-lieb-comodule-maps",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:temperley-lieb-comodule-maps",
+  "kind": "proof",
+  "title": "Proof that the Temperley--Lieb diagrams are a basis of the comodule maps",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps"
+  ],
+  "leanVerified": true,
+  "text": "temperley-lieb-comodule-maps-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-temperley-lieb-comodule-maps/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:temperley-lieb-comodule-maps</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-temperley-lieb-comodule-maps</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:temperley-lieb-comodule-maps">en/quantum-observable-universe/#prf:temperley-lieb-comodule-maps</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof that the Temperley--Lieb diagrams are a basis of the comodule maps.</strong> <strong>Diagrams give comodule maps.</strong> The relations of <code class="language-math math-inline">\mathcal{O}</code> say exactly that the cup and the cap commute with the coactions. A diagram is a composite of cups, caps and vertical strands, and composites and tensor products of comodule maps are comodule maps. The zigzag of a cup and a cap is the identity strand, so <code class="language-math math-inline">\rho</code> respects composition of diagrams, with a loop replaced by <code class="language-math math-inline">\delta</code>.</p>
+<p><strong>The diagrams are independent.</strong> Bending a strand from top to bottom is a bijection on diagrams, and it is undone by the zigzag; so it is enough to treat <code class="language-math math-inline">n = m</code>. Attach to a diagram <code class="language-math math-inline">d</code> the pair of words that puts one letter at the first end and the other letter at the second end of every cup and cap, and equal letters at the ends of each through strand. The coefficient of <code class="language-math math-inline">\rho(d)</code> at its own pair is a product of the entries <code class="language-math math-inline">1</code> and <code class="language-math math-inline">-q^{\pm 1}</code>, a unit. Order the diagrams by the number of arcs, and then by the positions of their ends. If the coefficient of another <code class="language-math math-inline">\rho(d')</code> at the pair of <code class="language-math math-inline">d</code> is not zero, then <code class="language-math math-inline">d'</code> comes before <code class="language-math math-inline">d</code>. So the coefficients form a triangular matrix with units on the diagonal, and a combination <code class="language-math math-inline">\sum c_d\, \rho(d) = 0</code> has all <code class="language-math math-inline">c_d = 0</code>, over any commutative ring.</p>
+<p><strong>It is enough to find the invariants.</strong> Let <code class="language-math math-inline">F \colon V^{\otimes (n+1)} \to V^{\otimes m}</code> be a comodule map. Bend its last input to the output with a cup: <code class="language-math math-inline">F' = (F \otimes 1)(1 \otimes \cup) \colon V^{\otimes n} \to V^{\otimes (m+1)}</code>. This is a comodule map, and <code class="language-math math-inline">F</code> comes back from <code class="language-math math-inline">F'</code> with a cap, by the zigzag. So if <code class="language-math math-inline">F'</code> is a combination of diagrams, <code class="language-math math-inline">F</code> is one too. By induction on <code class="language-math math-inline">n</code> only the case <code class="language-math math-inline">n = 0</code> is left: every invariant vector <code class="language-math math-inline">y \in V^{\otimes N}</code> is a combination of cup diagrams.</p>
+<p><strong>What invariance says.</strong> Give <code class="language-math math-inline">e_0</code> weight <code class="language-math math-inline">1</code> and <code class="language-math math-inline">e_1</code> weight <code class="language-math math-inline">-1</code>. Setting <code class="language-math math-inline">b = c = 0</code>, <code class="language-math math-inline">a = T</code> and <code class="language-math math-inline">d = T^{-1}</code> maps <code class="language-math math-inline">\mathcal{O}</code> to <code class="language-math math-inline">K[T, T^{-1}]</code>, and shows that <code class="language-math math-inline">y</code> has weight <code class="language-math math-inline">0</code>. Next let <code class="language-math math-inline">a</code>, <code class="language-math math-inline">b</code>, <code class="language-math math-inline">d</code> act on the free module on <code class="language-math math-inline">u_0, u_1, u_2, \dots</code> by <code class="language-math math-inline">u_l \mapsto p^l u_l</code>, <code class="language-math math-inline">u_l \mapsto u_{l+1}</code> and <code class="language-math math-inline">u_l \mapsto p^{-l} u_l</code>, and let <code class="language-math math-inline">c</code> act by <code class="language-math math-inline">0</code>; the relations of <code class="language-math math-inline">\mathcal{O}</code> hold. The matrix entries of the coaction from <code class="language-math math-inline">u_l</code> to <code class="language-math math-inline">u_{l+m}</code> are, up to units, the divided powers <code class="language-math math-inline">E^{(m)}</code> of the raising operator. So <code class="language-math math-inline">E^{(m)} y = 0</code> for every <code class="language-math math-inline">m \geq 1</code>. The divided powers are what makes the argument work at a root of unity: there a power <code class="language-math math-inline">E^m</code> with <code class="language-math math-inline">m \leq N</code> can be zero on all of <code class="language-math math-inline">V^{\otimes N}</code> while <code class="language-math math-inline">E^{(m)}</code> is not.</p>
+<p>Split off the last letter, <code class="language-math math-inline">y = y_0 \otimes e_0 + y_1 \otimes e_1</code>. Up to units,</p>
+<pre><code class="language-math math-display">  E^{(m)} y = \bigl(E^{(m)} y_0 + E^{(m-1)} y_1\bigr) \otimes e_0 + E^{(m)} y_1 \otimes e_1 .</code></pre>
+<p><em>(a) A vector of weight <code class="language-math math-inline">-n \leq 0</code> that is killed by <code class="language-math math-inline">E^{(m)}</code> for all <code class="language-math math-inline">m \geq n</code> is zero.</em> For <code class="language-math math-inline">n = 0</code> this holds because <code class="language-math math-inline">E^{(0)} = 1</code>. For <code class="language-math math-inline">n \geq 1</code> use induction on the number of letters. The formula shows that <code class="language-math math-inline">E^{(m)} y_1 = 0</code> for <code class="language-math math-inline">m \geq n</code>, hence <code class="language-math math-inline">E^{(m)} y_0 = 0</code> for <code class="language-math math-inline">m \geq n + 1</code>. As <code class="language-math math-inline">y_0</code> has weight <code class="language-math math-inline">-(n+1)</code>, it is zero. Then the formula gives <code class="language-math math-inline">E^{(m-1)} y_1 = 0</code> for <code class="language-math math-inline">m \geq n</code>, and <code class="language-math math-inline">y_1</code> has weight <code class="language-math math-inline">-(n-1)</code>, so it is zero.</p>
+<p><em>(b) An invariant vector whose coefficients at the ballot words vanish is zero.</em> Read words from the last letter to the first. A ballot word is one in which, at every stage, at least as many letters <code class="language-math math-inline">1</code> as letters <code class="language-math math-inline">0</code> have been read, with equality at the end. Prove more: let <code class="language-math math-inline">y</code> have weight <code class="language-math math-inline">c \geq 0</code> and be killed by <code class="language-math math-inline">E^{(m)}</code> for <code class="language-math math-inline">m \geq 1</code>, and let its coefficients vanish at the words that stay ballot when reading starts with a lead of <code class="language-math math-inline">c</code>. Then <code class="language-math math-inline">y = 0</code>. The vector <code class="language-math math-inline">y_1</code> has weight <code class="language-math math-inline">c + 1</code> and is killed by <code class="language-math math-inline">E^{(m)}</code> for <code class="language-math math-inline">m \geq 1</code>, so it is zero by induction on the number of letters. Then <code class="language-math math-inline">y_0</code> is killed by the same operators. If <code class="language-math math-inline">c \geq 1</code> it has weight <code class="language-math math-inline">c - 1 \geq 0</code> and is zero by induction. If <code class="language-math math-inline">c = 0</code> it has weight <code class="language-math math-inline">-1</code> and is zero by (a).</p>
+<p><strong>The cup diagrams give all invariants.</strong> Reading a cup diagram as opening and closing brackets matches the cup diagrams on <code class="language-math math-inline">N</code> points with the ballot words of length <code class="language-math math-inline">N</code>. Let <code class="language-math math-inline">D</code> be their number. Sending a combination of diagrams to its coefficients at the ballot words is a linear map <code class="language-math math-inline">A \colon K^D \to K^D</code>. It is surjective. To see this, let <code class="language-math math-inline">\mathfrak{m}</code> be a maximal ideal. Over the field <code class="language-math math-inline">K/\mathfrak{m}</code> the map is injective: a combination in the kernel vanishes at all ballot words, so it is zero by (b), and its coefficients are zero because the diagrams are independent. An injective endomorphism of <code class="language-math math-inline">(K/\mathfrak{m})^D</code> is surjective. So the cokernel <code class="language-math math-inline">C</code> of <code class="language-math math-inline">A</code> satisfies <code class="language-math math-inline">C = \mathfrak{m}\, C</code> for every maximal ideal <code class="language-math math-inline">\mathfrak{m}</code>, and <code class="language-math math-inline">C = 0</code> by Nakayama's lemma.</p>
+<p>Now let <code class="language-math math-inline">y</code> be an invariant vector. Since <code class="language-math math-inline">A</code> is surjective, some combination of cup diagrams has the same coefficients as <code class="language-math math-inline">y</code> at the ballot words. The difference is invariant and vanishes at the ballot words, so it is zero by (b). This proves item 1. The number of diagrams with <code class="language-math math-inline">2k</code> boundary points is the number of ballot words of length <code class="language-math math-inline">2k</code>, the Catalan number.</p>
+<p><strong>The categories.</strong> The functor <code class="language-math math-inline">\rho</code> sends the object <code class="language-math math-inline">n</code> to <code class="language-math math-inline">V^{\otimes n}</code>. By item 1 it is a bijection on morphisms, and every object of the second category is some <code class="language-math math-inline">V^{\otimes n}</code>. So it is an equivalence. A fully faithful functor stays fully faithful on idempotent completions, and an idempotent comodule map of <code class="language-math math-inline">V^{\otimes n}</code> is <code class="language-math math-inline">\rho</code> of an idempotent, so the completions are equivalent as well.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/temperley-lieb-comodule-maps-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/temperley-lieb-comodule-maps-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:temperley-lieb-comodule-maps</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the Temperley--Lieb diagrams are a basis of the comodule maps</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>temperley-lieb-comodule-maps-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
