@@ -2,13 +2,13 @@
 # qou-ufmo
 $schema: bean/1.0.0
 title: 'R11-b: Lean-formalize the interior-maximum / cone-monotonicity obstruction (P1/P2), validated on 3 ladders'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-14T02:37:36Z
-updated_at: 2026-12-23T12:47:00Z
+updated_at: 2026-12-23T17:24:00Z
 parent: qou-5vkl
 ---
 
@@ -27,3 +27,7 @@ _2026-12-23T12:46:43Z_ — Claimed by ring-followups — pushed to cat/cat-harne
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 2026-12-23 (thread "Drain the open-conjectures backlog lane"), claimed. Re-measured on main: the R11-b order lemma is already formalised in QOU/MassTheory/BindingInteriorMaxObstruction.lean (monotone_nonneg_combo, strict_decrease_not_monotone, miss_not_in_monotone_cone, ladder_miss_interior_max_nonmonotone), over ℝ, with the three ladder decreases as hypotheses (measured MeV values stay out of the proof). Local branch ring-followups 1370ff68f1 restates it over any ordered commutative semiring and any preorder domain (owner rule 2026-12-23, commutative ring). Waiting on an owner card before a PR.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Closed with evidence: the binding interior-maximum obstruction is formalised on main in folio/quantum-observable-universe/lean/QOU/MassTheory/BindingInteriorMaxObstruction.lean, and since PR #18405 (merged 2026-12-23) it is stated over [CommSemiring R][PartialOrder R][IsOrderedRing R] with a Preorder domain.
