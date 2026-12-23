@@ -92,16 +92,35 @@ def certify(R, beta, I_=13, J_=6, pool=None):
 
 
 if __name__ == "__main__":
+    import os
+    from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
     t0 = time.time()
-    from multiprocessing import Pool
-    with Pool(4) as pool:
+    workers = min(4, os.cpu_count() or 1)
+    if workers <= 1:
         if len(sys.argv) > 1:
-            print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=pool), indent=1), time.time() - t0)
+            print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=None), indent=1), time.time() - t0)
             sys.exit(0)
-        rows = [certify(R, b, pool=pool) for R, b in C5.POINTS]
+        rows = [certify(R, b, pool=None) for R, b in C5.POINTS]
+    else:
+        from multiprocessing import Pool
+        with Pool(workers) as pool:
+            if len(sys.argv) > 1:
+                print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=pool), indent=1), time.time() - t0)
+                sys.exit(0)
+            rows = [certify(R, b, pool=pool) for R, b in C5.POINTS]
     out = {"computation": "h2plus-certified-c5-darwin", "issue": 14736, "arithmetic": "exact rationals",
            "alpha": "CODATA 2022 (measured input, labelled; prefactor only)",
            "cited": ["Hardy inequality 1/r^2 <= 4|grad|^2", "hydrogen ground energy", "Temple inequality"],
            "points": rows, "durationMs": int(1000 * (time.time() - t0))}
-    (HERE / "h2plus-certified-c5-darwin.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+    (HERE / "h2plus-certified-c5-darwin.witness.json").write_text(
+        json.dumps(
+            q0_stamped(
+                out,
+                "independent",
+                reason="reads no value of q0: exact rational H2+ C5.3c Darwin term interval in atomic units",
+            ),
+            indent=2,
+        )
+        + "\n"
+    )
     print(json.dumps(out, indent=1))

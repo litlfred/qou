@@ -66,12 +66,12 @@ sys.path.insert(0, str(next(p for p in HERE.parents if p.name == "computations")
 import qbeta_e0  # noqa: E402
 
 mp = bc.mp
-mp.mp.dps = 40
 Q, H, ONE, ZERO, TOL = bc.Q, bc.H, bc.ONE, bc.ZERO, bc.TOL
 N = bc.N
 NV = N - 2
 JUNCTIONS = [sorted(J) for J in bc.JUNCTIONS]
-D2 = Q + 1 / Q
+with mp.workdps(max(40, mp.mp.dps)):
+    D2 = Q + 1 / Q
 T0 = time.time()
 LPOW = 1024     # largest power for the uniform limit; the spectral gap at A = 3 is small (|λ2/λ1| ≈ 0.95)
 
@@ -162,6 +162,11 @@ def opnorm2(M):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):

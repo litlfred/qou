@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T20:55:59.627699+00:00",
-  "commitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
+  "computedAt": "2026-12-23T09:57:31.362086+00:00",
+  "commitSha": "65cca57c784f72a94aa280824c1447dd71d46d47",
   "assertions": [
     {
       "name": "dineutron_susceptibility_strictly_between_0_and_1_and_unbound",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 266,
+  "durationMs": 576,
   "computation": "kirchhoff-tellegen-ckm-light-binding-probe",
   "scriptFile": "kirchhoff_tellegen_ckm_light_binding_probe.py",
-  "scriptHash": "0f8becbe67f8",
-  "scriptCommitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
+  "scriptHash": "cd25cd829442",
+  "scriptCommitSha": "65cca57c784f72a94aa280824c1447dd71d46d47",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

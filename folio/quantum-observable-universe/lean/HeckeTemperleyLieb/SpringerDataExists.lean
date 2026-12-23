@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.SpringerCorrespondenceProof
 /-!
 # Springer data with the right point counts exist
 
+`exists_topCounts`: for every field `k` and every non-zero commutative ring `R` in which `n!` is a
+unit there are representations with the counts that `springer_of_topCounts_ring` asks for.
+
 `exists_pointCounts`: over every algebraically closed `k`, there are Springer data satisfying
 `PointCounts`. So `springerThm21_of_pointCounts` is not vacuous, and the two counting hypotheses
 are consistent with each other and with every field of `SpringerData`. The data are
@@ -63,6 +66,124 @@ lemma nStat_ty_one : nStat (ty (Unipotent.one : Unipotent k n)) = n * (n - 1) / 
       rw [Finset.mem_range]; omega
   rw [show μ.colLen (j + 1) = 0 by omega]; rfl
 
+/-- Sign vectors transport along isomorphisms. -/
+lemma signVec_congr {R : Type} [CommRing R] {V W : Type} [AddCommGroup V] [Module R V]
+    [AddCommGroup W] [Module R W] {ρ : Representation R (Perm (Fin n)) V}
+    {σ : Representation R (Perm (Fin n)) W} (e : V ≃ₗ[R] W) (he : ∀ g v, e (ρ g v) = σ g (e v))
+    (f : Fin n → ℕ) : Nonempty (signVec ρ f ≃ₗ[R] signVec σ f) := by
+  have : (signVec ρ f).map e.toLinearMap = signVec σ f := by
+    ext w
+    constructor
+    · rintro ⟨v, hv, rfl⟩
+      exact map_signVec e.toLinearMap he hv
+    · intro hw
+      refine ⟨e.symm w, map_signVec e.symm.toLinearMap (fun g v => ?_) hw, e.apply_symm_apply w⟩
+      show e.symm (σ g v) = ρ g (e.symm v)
+      rw [LinearEquiv.symm_apply_eq, he, LinearEquiv.apply_symm_apply]
+  exact ⟨(e.submoduleMap _).trans (LinearEquiv.ofEq _ _ this)⟩
+
+/-- Every colouring with the class sizes of the columns of `ν` comes from a tableau. -/
+lemma exists_tableau_colFn {ν : YoungDiagram} (hν : nOf ν = n) {f : Fin n → ℕ}
+    (hf : Carries f ν) : ∃ t : Tableau ν, colFn hν t = f := by
+  subst hν
+  have e : ∀ c, Nonempty ({i // f i = c} ≃ {x : ν.cells // x.1.2 = c}) := by
+    intro c
+    rw [← Fintype.card_eq, Fintype.card_subtype, hf c, YoungDiagram.colLen_eq_card,
+      Fintype.card_subtype]
+    refine (Finset.card_bij (fun x _ => x.1) (fun x hx => ?_) (fun _ _ _ _ h => Subtype.ext h)
+      fun x hx => ?_).symm
+    · exact YoungDiagram.mem_col_iff.2 ⟨(YoungDiagram.mem_cells _).1 x.2,
+        (Finset.mem_filter.1 hx).2⟩
+    · obtain ⟨h1, h2⟩ := YoungDiagram.mem_col_iff.1 hx
+      exact ⟨⟨x, (YoungDiagram.mem_cells _).2 h1⟩,
+        Finset.mem_filter.2 ⟨Finset.mem_univ _, h2⟩, rfl⟩
+  let e' := fun c => (e c).some
+  exact ⟨Equiv.ofFiberEquiv (g := fun x : ν.cells => x.1.2) e',
+    funext fun i => Equiv.ofFiberEquiv_map (g := fun x : ν.cells => x.1.2) e' i⟩
+
+section Ring
+
+variable {R : Type} [CommRing R] [Nontrivial R]
+
+omit [Nontrivial R] in
+/-- **The Specht module of the type of `x` has the sign vectors that `TopCounts` asks for**, over
+any non-zero commutative ring in which `n!` is a unit. -/
+theorem sign_specht (hR : IsUnit (n.factorial : R)) {x : Unipotent k n} {μ : YoungDiagram}
+    (hx : HasJordanType x μ) (h : nOf μ = n) {ν : YoungDiagram} {f : Fin n → ℕ}
+    (hν : ν.cells.card = n) (hf : Carries f ν) (hd : nStat μ ≤ nStat ν) :
+    Nonempty (signVec (spechtRepAt (k := R) h) f ≃ₗ[R]
+      (Fin (flagCount (nil x) ⊤ ((List.range n).map ν.colLen)) → R)) := by
+  have hc : μ.cells.card = n := hx.1
+  obtain ⟨t, rfl⟩ := exists_tableau_colFn (hν : nOf ν = n) hf
+  have hu := isUnit_card_colStab hR (hν : nOf ν = n) t
+  have hJ := ((hasJordanType_iff x μ).1 hx).2
+  by_cases hne : ν = μ
+  · subst hne
+    obtain ⟨e⟩ := signVec_specht_self_free (k := R) hν t fun a ha => hu.mul_right_eq_zero.1 ha
+    rw [flagCount_cols _ le_top hJ n fun i hi => colLen_eq_zero _ (hc.le.trans hi)]
+    exact ⟨e.trans (LinearEquiv.funUnique (Fin 1) R R).symm⟩
+  · have h0 : flagCount (nil x) ⊤ ((List.range n).map ν.colLen) = 0 := by
+      unfold flagCount
+      haveI : IsEmpty {l // IsStrictFlag (nil x) ⊤ ((List.range n).map ν.colLen) l} :=
+        ⟨fun l => hne (eq_of_strictFlag hJ (by rw [finrank_fin_fun]; exact hν) hd hν l.2)⟩
+      exact Nat.card_of_isEmpty
+    have h1 : signVec (spechtRepAt (k := R) h) (colFn hν t) = ⊥ :=
+      (Submodule.eq_bot_iff _).2 fun v hv => by
+        by_contra hv0
+        refine hne (eq_of_dom_of_nStat (hν.trans hc.symm) (dom_of_signVec hν h t hv ?_) hd).symm
+        rwa [← Nat.cast_smul_eq_nsmul R, Ne, hu.smul_eq_zero]
+    rw [h0, h1]
+    exact ⟨LinearEquiv.ofSubsingleton _ _⟩
+
+/-- `f^μ` is the leading coefficient that `TopCounts` asks for. -/
+lemma full_specht {x : Unipotent k n} {μ : YoungDiagram} (hx : HasJordanType x μ) :
+    ∃ K : ℤ, ∀ (F : Type) [Field F] [Finite F] (N : End F (Fin n → F)),
+      (∀ j, finrank F (LinearMap.range (N ^ j)) = finrank k (LinearMap.range (nil x ^ j))) →
+      |(flagCount N ⊤ (List.replicate n 1) : ℤ) -
+          finrank R (SpechtSubmodule (k := R) μ) * (Nat.card F : ℤ) ^ nStat μ| * Nat.card F ≤
+        K * (Nat.card F : ℤ) ^ nStat μ := by
+  have hc : μ.cells.card = n := hx.1
+  obtain ⟨L, _, hL⟩ := card_fullFlag n μ hc
+  refine ⟨L, fun F _ _ N hN => ?_⟩
+  rw [QOU.BraidKnot.SpechtCharFreeStandardBasis.specht_finrank_eq_numSYT_charFree,
+    show QOU.BraidKnot.numSYT μ = numStandardYoungTableaux μ from
+      QOU.BraidKnot.numSYT_eq_numStandardYoungTableaux _]
+  refine hL F (Fin n → F) N ⊤ le_top ?_ (by rw [finrank_top, finrank_fin_fun])
+  refine (jType_iff_rank (by rw [finrank_fin_fun, hc])).2 fun j => ?_
+  have hle : ∑ i ∈ Finset.range j, μ.colLen i ≤ n := by
+    rw [sum_colLen]; exact (Finset.card_filter_le _ _).trans hc.le
+  have hj := hx.2 j
+  change finrank k (LinearMap.range (nil x ^ j)) = _ at hj
+  rw [hN j, hj, finrank_fin_fun]
+  omega
+
+variable (k) in
+lemma exists_ell : ∃ ell : ℕ, ell.Prime ∧ ringChar k ≠ ell := by
+  by_cases h : ringChar k = 2
+  · exact ⟨3, Nat.prime_three, by omega⟩
+  · exact ⟨2, Nat.prime_two, h⟩
+
+variable (k n) in
+/-- **Representations with the right point counts exist** over every field `k` and every non-zero
+commutative ring `R` in which `n!` is a unit: `H_x = S^μ` for `x ∈ O_μ`. So
+`springer_of_topCounts_ring` is not vacuous. -/
+theorem exists_topCounts (hR : IsUnit (n.factorial : R)) :
+    ∃ S : TopData k n R, TopCounts S := by
+  obtain ⟨ell, -, h2⟩ := exists_ell k
+  refine ⟨{ ell := ell, ell_ne_char := h2
+            dim := fun x => nStat (ty x)
+            H := fun x => SpechtSubmodule (k := R) (ty x)
+            top := fun x => spechtRepAt (k := R) (ty_spec x).1
+            nontrivial := fun x => ?_ }, fun x => ?_, fun x ν f hν hf hd => ?_⟩
+  · obtain ⟨t, _⟩ := exists_tableau (ty_spec x).1
+    exact ⟨poly R t, 0, fun h0 => one_ne_zero ((coef_poly t).symm.trans
+      ((congrArg (coef R t) h0).trans (map_zero _)))⟩
+  · obtain ⟨K, hK⟩ := full_specht (R := R) (ty_spec x)
+    exact ⟨K, fun F _ _ _ _ N hN => hK F N hN⟩
+  · exact sign_specht hR (ty_spec x) (ty_spec x).1 hν hf hd
+
+end Ring
+
 variable (C : Type) [Field C] [CharZero C]
 
 /-- `S^μ` in degree `2 n(μ)`, `0` elsewhere. -/
@@ -99,43 +220,6 @@ lemma degRep_congr {μ ν : YoungDiagram} (hμ : nOf μ = n) (hν : nOf ν = n) 
   subst h
   exact ⟨LinearEquiv.refl C (Deg C μ i), fun _ _ => rfl⟩
 
-omit [CharZero C] in
-/-- Sign vectors transport along isomorphisms. -/
-lemma finrank_signVec_congr {V W : Type} [AddCommGroup V] [Module C V] [AddCommGroup W]
-    [Module C W] {ρ : Representation C (Perm (Fin n)) V} {σ : Representation C (Perm (Fin n)) W}
-    (e : V ≃ₗ[C] W) (he : ∀ g v, e (ρ g v) = σ g (e v)) (f : Fin n → ℕ) :
-    finrank C (signVec ρ f) = finrank C (signVec σ f) := by
-  have : (signVec ρ f).map e.toLinearMap = signVec σ f := by
-    ext w
-    constructor
-    · rintro ⟨v, hv, rfl⟩
-      exact map_signVec e.toLinearMap he hv
-    · intro hw
-      refine ⟨e.symm w, map_signVec e.symm.toLinearMap (fun g v => ?_) hw, e.apply_symm_apply w⟩
-      show e.symm (σ g v) = ρ g (e.symm v)
-      rw [LinearEquiv.symm_apply_eq, he, LinearEquiv.apply_symm_apply]
-  rw [← this]
-  exact (LinearEquiv.finrank_map_eq e _).symm
-
-/-- Every colouring with the class sizes of the columns of `ν` comes from a tableau. -/
-lemma exists_tableau_colFn {ν : YoungDiagram} (hν : nOf ν = n) {f : Fin n → ℕ}
-    (hf : Carries f ν) : ∃ t : Tableau ν, colFn hν t = f := by
-  subst hν
-  have e : ∀ c, Nonempty ({i // f i = c} ≃ {x : ν.cells // x.1.2 = c}) := by
-    intro c
-    rw [← Fintype.card_eq, Fintype.card_subtype, hf c, YoungDiagram.colLen_eq_card,
-      Fintype.card_subtype]
-    refine (Finset.card_bij (fun x _ => x.1) (fun x hx => ?_) (fun _ _ _ _ h => Subtype.ext h)
-      fun x hx => ?_).symm
-    · exact YoungDiagram.mem_col_iff.2 ⟨(YoungDiagram.mem_cells _).1 x.2,
-        (Finset.mem_filter.1 hx).2⟩
-    · obtain ⟨h1, h2⟩ := YoungDiagram.mem_col_iff.1 hx
-      exact ⟨⟨x, (YoungDiagram.mem_cells _).2 h1⟩,
-        Finset.mem_filter.2 ⟨Finset.mem_univ _, h2⟩, rfl⟩
-  let e' := fun c => (e c).some
-  exact ⟨Equiv.ofFiberEquiv (g := fun x : ν.cells => x.1.2) e',
-    funext fun i => Equiv.ofFiberEquiv_map (g := fun x : ν.cells => x.1.2) e' i⟩
-
 variable [IsAlgClosed k] [IsAlgClosed C]
 
 /-- The data: `S^μ` in degree `2 n(μ)` for `x ∈ O_μ`. -/
@@ -162,52 +246,27 @@ noncomputable def modelData (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ el
 theorem modelData_pointCounts (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ ell) :
     PointCounts (modelData (k := k) (n := n) C ell h1 h2) where
   full x := by
-    obtain ⟨L, _, hL⟩ := card_fullFlag n (ty x) (ty_spec x).1
-    refine ⟨L, fun F _ _ _ _ N hN => ?_⟩
-    have hc : (ty x).cells.card = n := (ty_spec x).1
+    obtain ⟨K, hK⟩ := full_specht (R := C) (ty_spec x)
+    refine ⟨K, fun F _ _ _ _ N hN => ?_⟩
+    obtain ⟨e, _⟩ := degRep_top C (ty_spec x).1
     have hdim : finrank C ((modelData (k := k) (n := n) C ell h1 h2).topData.H x) =
-        numStandardYoungTableaux (ty x) := by
-      obtain ⟨e, _⟩ := degRep_top C (ty_spec x).1
-      refine e.finrank_eq.trans ?_
-      rw [QOU.BraidKnot.SpechtFinrankWired.specht_finrank_eq_numSYT_wired]
-      exact QOU.BraidKnot.numSYT_eq_numStandardYoungTableaux _
+        finrank C (SpechtSubmodule (k := C) (ty x)) := e.finrank_eq
     rw [hdim]
-    refine hL F (Fin n → F) N ⊤ le_top ?_ (by rw [finrank_top, finrank_fin_fun])
-    refine (jType_iff_rank (by rw [finrank_fin_fun, hc])).2 fun j => ?_
-    have hle : ∑ i ∈ Finset.range j, (ty x).colLen i ≤ n := by
-      rw [sum_colLen]; exact (Finset.card_filter_le _ _).trans hc.le
-    have hj := (ty_spec x).2 j
-    change finrank k (LinearMap.range (nil x ^ j)) = _ at hj
-    rw [hN j, hj, finrank_fin_fun]
-    omega
+    exact hK F N hN
   sign x ν f hν hf hd := by
-    have hc : (ty x).cells.card = n := (ty_spec x).1
-    obtain ⟨t, rfl⟩ := exists_tableau_colFn (hν : nOf ν = n) hf
     obtain ⟨e, he⟩ := degRep_top C (ty_spec x).1
-    have hJ := ((hasJordanType_iff x (ty x)).1 (ty_spec x)).2
-    refine (finrank_signVec_congr C e he _).trans ?_
-    by_cases hne : ν = ty x
-    · subst hne
-      rw [finrank_signVec_specht_self,
-        flagCount_cols _ le_top hJ n fun i hi => colLen_eq_zero _ (hc.le.trans hi)]
-    · have h0 : flagCount (nil x) ⊤ ((List.range n).map ν.colLen) = 0 := by
-        unfold flagCount
-        haveI : IsEmpty {l // IsStrictFlag (nil x) ⊤ ((List.range n).map ν.colLen) l} :=
-          ⟨fun l => hne (eq_of_strictFlag hJ (by rw [finrank_fin_fun]; exact hν) hd hν l.2)⟩
-        exact Nat.card_of_isEmpty
-      rw [h0]
-      refine Submodule.finrank_eq_zero.2 ((Submodule.eq_bot_iff _).2 fun v hv => ?_)
-      by_contra hv0
-      exact hne (eq_of_dom_of_nStat (hν.trans hc.symm)
-        (dom_of_signVec hν (ty_spec x).1 t hv hv0) hd).symm
+    obtain ⟨a⟩ := signVec_congr (ρ := (modelData (k := k) (n := n) C ell h1 h2).topData.top x)
+      (σ := spechtRepAt (k := C) (ty_spec x).1) e he f
+    obtain ⟨b⟩ := sign_specht (R := C)
+      (isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 n.factorial_ne_zero)) (ty_spec x) (ty_spec x).1
+      hν hf hd
+    exact ⟨a.trans b⟩
 
+variable (k n) in
 /-- **Springer data with the right point counts exist** over every algebraically closed `k`. -/
-theorem exists_pointCounts (k : Type) [Field k] [IsAlgClosed k] (n : ℕ) :
+theorem exists_pointCounts :
     ∃ S : SpringerData k n C, PointCounts S := by
-  obtain ⟨ell, h1, h2⟩ : ∃ ell : ℕ, ell.Prime ∧ ringChar k ≠ ell := by
-    by_cases h : ringChar k = 2
-    · exact ⟨3, Nat.prime_three, by omega⟩
-    · exact ⟨2, Nat.prime_two, h⟩
+  obtain ⟨ell, h1, h2⟩ := exists_ell k
   exact ⟨modelData C ell h1 h2, modelData_pointCounts C ell h1 h2⟩
 
 end QOU.Springer

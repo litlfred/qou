@@ -65,7 +65,6 @@ import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from hecke_characters import partitions_of, standard_young_tableaux  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
-from pyhecke.gram import h as _h_f  # noqa: E402
 from q_parameter import HA_MP  # noqa: E402 — exact mpf, not the f64 twin
 
 set_compute_dps()

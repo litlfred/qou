@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T20:02:42.011824+00:00",
-  "commitSha": "4f6ea5f98b79c823b7edfd7e208f8acc3df63fce",
+  "computedAt": "2026-12-23T12:05:16.232118+00:00",
+  "commitSha": "c944d69dc12b2f13d03014bbd31e259a543aabfd",
   "assertions": [
     {
       "name": "bring_adjunction_and_su4_qdim_symbolic_zero",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 163,
+  "durationMs": 134,
   "computation": "tau-satellite-41-bring-3gen-probe",
   "scriptFile": "tau_satellite_41_bring_3gen_probe.py",
-  "scriptHash": "eaa6be811383",
-  "scriptCommitSha": "4f6ea5f98b79c823b7edfd7e208f8acc3df63fce",
+  "scriptHash": "7732449ae8b9",
+  "scriptCommitSha": "c944d69dc12b2f13d03014bbd31e259a543aabfd",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,

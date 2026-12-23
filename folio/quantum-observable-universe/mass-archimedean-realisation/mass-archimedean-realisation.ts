@@ -230,9 +230,11 @@ export default chapter({
       blocks: [
         "pieri-photon-shift-borromean-bloch-intro",
         "degree-one-braid-trivial-volume",
+        "degree-one-braid-trivial-volume-proof",
+        "hyperbolic-volume-not-linear",
+        "hyperbolic-volume-not-linear-proof",
         "pieri-photon-shift",
         "pieri-photon-shift-proof",
-        "degree-one-braid-trivial-volume-proof",
         "phi-q-tower-jsj-bridge",
         "dilogarithm-archimedean-limit",
         "dilogarithm-archimedean-limit-proof",
