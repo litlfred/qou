@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove that Reeb flows are Turing complete (prop:reeb-turing-completeness-classical)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-22T23:55:00Z
+updated_at: 2026-12-23T01:25:00Z
 parent: qou-pcit
 ---
 qou-oudp was closed while part of the result stayed cited. This bean holds that part.
@@ -21,3 +21,5 @@ The block's statement is a Lean theorem with no cited step, no named hypothesis 
 Free when filed (contact structures cluster).
 
 Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread "Prove all temporarily approved results", session_01Qmmkt7CddvgCYLFbNcztr4.
+
+Claimed 2026-12-23 by thread "Complete the universe chapter, blocks A–M", https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW. Route: explicit contact form on the unit sphere in R^4 whose Reeb return map is a composition of cut-off Hamiltonian flows moving rectangles; a reversible one-tape machine as a block map of the plane; the converse of the Beltrami dictionary by an explicit metric.
