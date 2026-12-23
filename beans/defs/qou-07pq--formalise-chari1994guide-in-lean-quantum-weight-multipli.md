@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-23T00:58:03Z
+updated_at: 2026-12-23T01:12:36Z
 parent: qou-pcit
 ---
 
@@ -100,3 +100,6 @@ Size of each layer (19 files, about 4,700 lines, in MathlibExt/QuantumCasimir/):
 Strangler debt: no new admit; the ratchets are being run on the final head.
 Simplification: the general theorem contains the type A results for q not a root of unity (BraidKnotOctonion/QuantumWeightNotRootOfUnity, QuantumTensorRuleNotRoot, QuantumReducibleNotRoot) and those for transcendental q (MathlibExt/QuantumGenericTypeA). They could be retired to fsh-guts with the owner's consent; nothing was moved.
 Next: the owner's card for the PR, after PR 17838 merges (same branch).
+
+## 2026-12-23 - on the new main, owner's card posted
+Branch claude/project-thread-ulzdgk at 646180cee2b, rebased on main after PR 17838 merged. KG-UPDATE PASS; 14 strangler ratchets clean vs 14c1b512ba; no admit. Six field entries in docs/audits/base-ring-exceptions.json, each with its reason. The trace-form Casimir and the specialisation at q now hold over every commutative Q-algebra.

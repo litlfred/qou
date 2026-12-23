@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-22T23:55:30Z
+updated_at: 2026-12-23T01:12:36Z
 ---
 
 Block `prop:drinfeld-kohno-theorem` (folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem.ts) is provedIn `kassel1995` (Thm. XIX.4.2 (after Kohno 1987 and Drinfeld 1990)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-86jb"]`.
@@ -38,3 +38,6 @@ General form: `exists_conj_cable`, any 4T residues with a permutation action, no
 Size: about 45 files, 3,000 lines. One archimedean step per file, no strangler admit.
 Left: the corner. The same unit must carry each block symmetriser to the q-symmetriser, then restrict to Sym^k. Taken by the thread on branch claude/dk-cluster-scalar-2026-12-22.
 Seen on main, not from this branch: `QOU.Transcendental.BraidsAndKnots.KZShift` and `KZHexagonCentral.EPiAdd` do not compile with lean-direct from freshly rebuilt oleans ("environment already contains kzM0.eq_1" from FuchsianConvergence.KzSummable and KZShiftFormal).
+
+## 2026-12-23 - next layer claimed: R-matrix for every finite type
+PR 17838 merged (tensor powers of C^d at each point, type A). Outside type A the missing input is the R-matrix of U_q(g). Plan: quasi-R-matrix from dual bases of Lusztig's form (WordForm, CanonicalElement in MathlibExt/QuantumCasimir), weight part q^{(mu,nu)}, then intertwining, coproduct rules, Yang-Baxter, braid group action on tensor powers.
