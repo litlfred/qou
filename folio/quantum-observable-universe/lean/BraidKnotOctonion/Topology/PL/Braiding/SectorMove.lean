@@ -70,12 +70,12 @@ lemma Bs_fix (h : Move A C B₀ B₁ p) (s : ℝ) {q : Fin (m + 1)} (hq : q ≠ 
 lemma dd_Bs (s : ℝ) (x : Pr m) : dd (Bs B₀ B₁ s) x = (1 - s) * dd B₀ x + s * dd B₁ x := by
   simp only [dd, Bs, Prod.fst_add, Prod.smul_fst, smul_eq_mul]; ring
 
-lemma cont_Bs (q : Fin (m + 1)) : Continuous fun s => Bs B₀ B₁ s q := by
+lemma cont_Bs (q : Fin (m + 1)) (z : ℝ) : ContinuousAt (fun s => Bs B₀ B₁ s q) z := by
   unfold Bs; fun_prop
 
 /-- **The first sector moves one strand.** -/
 lemma Move.mva (h : Move A C B₀ B₁ p) : Mv (fun _ => A) (Bs B₀ B₁) p where
-  cA _ := continuous_const
+  cA _ _ := continuousAt_const
   cB q := cont_Bs q
   fixA _ _ _ := rfl
   fixB s q hq := by rw [Bs_fix h s hq, Bs_fix h 0 hq]
@@ -87,7 +87,7 @@ lemma Move.mva (h : Move A C B₀ B₁ p) : Mv (fun _ => A) (Bs B₀ B₁) p whe
 /-- **The second sector moves one strand.** -/
 lemma Move.mvb (h : Move A C B₀ B₁ p) : Mv (Bs B₀ B₁) (fun _ => C) p where
   cA q := cont_Bs q
-  cB _ := continuous_const
+  cB _ _ := continuousAt_const
   fixA s q hq := by rw [Bs_fix h s hq, Bs_fix h 0 hq]
   fixB _ _ _ := rfl
   endfix := Or.inr fun _ => rfl
@@ -106,7 +106,6 @@ lemma tie_flip {z : ℝ} {x : Pr m} (hz : dd (Bs B₀ B₁ z) x = 0) (s : ℝ) :
   rw [hz] at e2
   rw [e1]; linear_combination (-s) * e2
 
-open Classical in
 /-- **The tie, on the two sides of a wall**: the swaps met at the shared half-plane read the same
 letter (passing through), or a pair of letters that cancel on one side and nothing on the
 other. -/
