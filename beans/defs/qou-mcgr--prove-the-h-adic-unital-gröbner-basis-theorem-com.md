@@ -20,3 +20,13 @@ Plan:
 3. Â = closure(I) ⊕ completed span of normal words iff Â/closure(I) is h-torsion-free.
 4. S-polynomial criterion for 3 (h-adic Buchberger).
 Owner card on the statement before any PR.
+
+## 2026-12-23 progress (thread "Extend Gröbner bases to h-adic algebras")
+Owner approved the statement on the card ("Approve all four steps", 2026-12-23 00:14Z).
+All four steps proved in Lean on branch `claude/project-thread-qdy6sz` (sorry-free; `#print axioms` gives propext, Classical.choice, Quot.sound):
+- Step 1, `UGB/UnitalGroebner/Adic/TopologicalBasis.lean`: `AdicCompletion.of_bijective`, `map_bijective_of_forall`, `equivOfForallBijective` (any ideal J), `of_mem_range_map_of_surjective` (any J, no completeness), `UGB.Adic.forall_bijective_of_principal` / `equivOfPrincipal`; adic closure; `isAdicComplete_quotient`.
+- Steps 2–3, `Adic/NormalWords.lean`: `HAdicData`, `closedIdeal`, `normalMap_topologically_spanning`, `normalEquiv`, `noTorsion_of_equiv`.
+- Step 4, `Adic/Buchberger.lean`: `HAdicSPolysReduce`, `linearCombination_mem_smul` (descent), `noTorsion_of_hAdicSPolysReduce`, `hAdicNormalEquiv`, converse `hAdicSPolysReduce_of_noTorsion`.
+- `Adic/ClosedIdeal.lean`: Ī is the smallest closed two-sided ideal containing G.
+- `Adic/Example.lean`: Z_p, h = p meets every hypothesis at once (non-vacuity).
+Narrative: new section sec:ugb-hadic (5 blocks + intro). Validate OK, KG-UPDATE PASS. PR waits for the owner's card.
