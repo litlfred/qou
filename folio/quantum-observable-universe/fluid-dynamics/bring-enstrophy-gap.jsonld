@@ -27,7 +27,7 @@
     "spectral-gap",
     "established"
   ],
-  "leanRef": "qou:QOU.Brings.EnstrophyGap.bring_enstrophy_decay",
+  "leanRef": "qou:QOU.Brings.EnstrophyGap.bring_enstrophy_gap",
   "text": "bring-enstrophy-gap.md",
   "provenance": "authored"
 }

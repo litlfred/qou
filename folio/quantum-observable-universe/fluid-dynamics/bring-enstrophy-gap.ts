@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-enstrophy-gap",
   title: "Enstrophy decay on the Bring map at the exact rate $5 - \\sqrt5$",
-  lean: { ref: "qou:QOU.Brings.EnstrophyGap.bring_enstrophy_decay" },
+  lean: { ref: "qou:QOU.Brings.EnstrophyGap.bring_enstrophy_gap" },
   uses: ["lem:bring-map-euler-characteristic", "rem:bring-tree-cotree"],
   tags: ["brings-surface", "discrete-navier-stokes", "enstrophy", "spectral-gap", "established"],
   proofs: ["prf:bring-enstrophy-gap"],
