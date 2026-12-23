@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.DilogPartBBoundarySeed
+import QOU.Core.DilogPartBSchedule
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.PSeries
 
@@ -32,7 +33,7 @@ Archimedean throughout (`ℝ`): `Real.log`, `atTop` limits.
 
 Archimedean step: T2 `tendsto_boundary_majorant` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 
-Archimedean step: T3 `qSeqBC_sub_one`. The remaining 5 statement(s) of this file are one per module in the `DilogPartBAEAssembly/` chain; import `QOU.Transcendental.MassTheory.DilogPartBAEAssembly.TendstoBoundaryMajorant` for all of them.
+The schedule `qSeqBC`, the widths `epsBC` and their algebraic identities are in `QOU.Core.DilogPartBSchedule`. The remaining 5 statement(s) of this file are one per module in the `DilogPartBAEAssembly/` chain; import `QOU.Transcendental.MassTheory.DilogPartBAEAssembly.TendstoBoundaryMajorant` for all of them.
 
 -/
 
@@ -43,34 +44,7 @@ open _root_.DilogPartBBoundarySeed
 open Filter Topology
 
 
-/-- The canonical Faddeev schedule modulus `q_m := 1 + 1/(m+1) → 1⁺`. -/
-noncomputable def qSeqBC (m : ℕ) : ℝ := 1 + 1 / ((m : ℝ) + 1)
-
-/-- The canonical resonance-window widths `ε_m := 1/(m+1)² = (q_m − 1)²` (summable). -/
-noncomputable def epsBC (m : ℕ) : ℝ := 1 / ((m : ℝ) + 1) ^ 2
-
-theorem qSeqBC_sub_one (m : ℕ) : qSeqBC m - 1 = 1 / ((m : ℝ) + 1) := by
-  unfold qSeqBC; ring
-
-theorem qSeqBC_sub_one_pos (m : ℕ) : 0 < qSeqBC m - 1 := by
-  rw [qSeqBC_sub_one]; positivity
-
-
-theorem one_lt_qSeqBC (m : ℕ) : 1 < qSeqBC m := by
-  have := qSeqBC_sub_one_pos m; linarith
-
-
-theorem qSeqBC_le_two (m : ℕ) : qSeqBC m ≤ 2 := by
-  have h : 1 / ((m : ℝ) + 1) ≤ 1 := by
-    rw [div_le_one (by positivity)]
-    have : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
-    linarith
-  unfold qSeqBC; linarith
-
-
-theorem epsBC_eq_sq (m : ℕ) : epsBC m = (qSeqBC m - 1) ^ 2 := by
-  rw [qSeqBC_sub_one]; unfold epsBC; rw [div_pow, one_pow]
-
-
+/-! The schedule `qSeqBC`, the widths `epsBC` and their identities are in
+`QOU.Core.DilogPartBSchedule`. -/
 
 end QOU.Archimedean

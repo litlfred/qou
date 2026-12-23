@@ -173,10 +173,10 @@ to be uniformly bounded as $|z_i| \to q$ — equivalently, no spurious
 analytic mass leaks into $Z^{(k)}(A)$ from the divergent infinite
 product. Establishing this uniform bound is the conjectural target of
 [$z$-Habiro completion](#conj:brane-tower-z-habiro). It is not
-needed for [$\Phi_q$ categorical truncation](#conj:phi-q-categorical-truncation):
-the level-wise $\Phi_q$ identity that the bound was meant to regularise is
-false algebraically, and the centre-projection truncation is proved without
-it ([Cell-depth truncation of a trace](#prop:cell-depth-truncation)). Note also
+needed for the truncation of the centre projection, which is proved without
+it ([Cell-depth truncation of a trace](#prop:cell-depth-truncation), items
+1–3); by item 5 there, the depth strata of a trace and the truncated
+$\Phi_q$ products do not agree at every level. Note also
 that with $\Phi_q(z_i)$ a scalar the equality
 $\mathrm{tr}_M(\Phi_q(z_i)T_w)=\mathrm{tr}_M(\Phi_q^{[\le k_\star]}(z_i)T_w)$
 fails at $w=e$ unless $\prod_{j>k_\star}(1-q^{-j}z_i)^{-1}=1$, which is false

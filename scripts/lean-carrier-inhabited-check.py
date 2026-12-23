@@ -16,8 +16,8 @@ MULTI-LINE, AND THAT IS THE WHOLE POINT.  A line-anchored grep
 
     grep -E "^\\s*(instance|def)[^:]*:\\s*Bundle\\b"
 
-reports ZERO for `SkeinMultisetInvariant`, which has an instance -- because
-this corpus writes
+reported ZERO for `SkeinMultisetInvariant` (since replaced by a theorem), which
+had an instance -- because this corpus writes
 
     instance skeinMultisetInvariant_refl (config : NuclearConfig)
         (h_same : config.length = config.length)
@@ -82,7 +82,7 @@ DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|protected\s+|private
 # Known inhabited on this corpus; a run that finds none of these is measuring
 # itself.  `FiberAdjointInvolutionContext` is deliberately NOT here -- it is
 # genuinely uninhabited and its docstring says why.
-SELFTEST = ["SkeinMultisetInvariant", "HasStrongDuality",
+SELFTEST = ["LevelSufficient", "MatrixFarkas",
             "QIntRatioBoundSmall", "Term7ShellCorrectionClass"]
 
 
