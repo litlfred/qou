@@ -2,13 +2,13 @@
 # qou-wvf3
 $schema: bean/1.0.0
 title: State Theorem 1 of deturck-gluck2008 in Lean as a cited result
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T19:42:46Z
+updated_at: 2026-12-23T22:26:58Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,5 @@ Places that cite it:
 Proved: DeTurckGluck.linkingIntegrals (3-sphere with parallel transport and with left translation, hyperbolic space), branch claude/deturck-gluck-linking-lean-2026-12-23, issue #18492. Axioms propext, Classical.choice, Quot.sound. Pull request follows after the ratchets.
 
 Theorem 1 proved in Lean; PR #18504 opened and handed to the merge steward (head e017fc30b4).
+
+2026-12-23: done. Stated, signed by the second reader, proved, merged in PR 18504 (20:31Z).

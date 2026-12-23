@@ -2,13 +2,13 @@
 # qou-qt30
 $schema: bean/1.0.0
 title: State Theorem 2 of deturck-gluck2008 in Lean as a cited result
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T22:25:55Z
+updated_at: 2026-12-23T22:26:58Z
 parent: qou-5vkl
 ---
 
@@ -45,3 +45,5 @@ Statement DeTurckGluck.BiotSavartIntegrals (branch claude/deturck-gluck-biot-sav
 2026-12-23, "Clear stalled milestone items, part 1": proved in full in PR 18522 (af3e7f874f), handed to the merge steward. `DeTurckGluck.biotSavartIntegrals` carries the line `Cited result: 0406276v1#theorem:2` with both corrections named. Both corrections on H³ are proved too: `H3.exists_infinite_energy` and `H3.exists_other_operator`. Axioms: propext, Classical.choice, Quot.sound. The statement is unchanged since the second reading at 87b91e20a0. Left: `helicity-physical` still cites the theorem without the corrections; changing that text needs the owner's card.
 
 2026-12-23: PR 18522 merged.
+
+2026-12-23: done. Stated, signed by the second reader, proved, merged in PR 18522.
