@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xeb1",
+  "dcterms:title": "Exact symbolic error bounds across the paper",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T13:38:26Z",
+  "dcterms:modified": "2026-12-23T13:38:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xeb1--exact-symbolic-error-bounds.md"
+  },
+  "dcterms:description": "Owner request 2026-12-23, verbatim: \"Go through and review all results in which there are error bounds and estimates. Make these as exact as possible in symbolic form ..\". Branch `claude/project-thread-6brteg`; audit `docs/audits/2026-12-23-exact-error-bounds.md`; session https://claude.ai/code/session_01Qmmkt7aMbtG5aLD7EbsJCr.\n\n## Done on the branch\n\nThirteen O(.) terms in closed form, three explicit two-sided bounds, the isospin reading of prop:wigner-coefficient-from-channel-split corrected. Opening the pull request waits on the owner's card.\n\n## Remaining (audit section E)\n\n- [ ] fcc-site-sum-ball-limit: explicit K (see qou-ver3, qou-5m3c)\n- [ ] virtual-subword-remark: two-sided bound after -(3/4) log^4 t\n- [ ] strange-fusion-pair-selection-and-dashen-shift: write out three O(h^4) remainders\n- [ ] kashaev-surreal: order of r_N\n- [ ] volume-conjecture-figure-eight-borromean: constant in O(log N)\n- [ ] archimedean-remainder-exponential-decay: C(K), c(K)\n- [ ] hoefsmit-scattering-pipeline: C_0 is never fixed and the induction is a sketch\n- [ ] jet-convergence-classical-limit: O(1/sqrt k) is stronger than the proved q = 1 rate it cites\n- [ ] fcc-missing-bond-quadrupole-stiffness: constants in the cited expansion\n- [ ] diophantine-birthday: O(log n), constants ineffective in general\n- [ ] conj:casimir-epsilon-vacuum text, once PRs 13530 and 13512 settle (Lean is in CasimirGapBounds)"
+}

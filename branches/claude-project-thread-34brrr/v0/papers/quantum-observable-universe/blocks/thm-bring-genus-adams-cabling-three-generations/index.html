@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:bring-genus-adams-cabling-three-generations</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:bring-genus-adams-cabling-three-generations",
+  "kind": "theorem",
+  "title": "Bring genus-$4$ Seifert ceiling, Chebyshev--Adams trace cabling semigroup $V_a \\circ V_b = V_{ab}$, Seifert satellite Alexander factorisation of $T(2, 9)$, and derivation of $N_{\\mathrm{gen}} = 3$ cabling-indecomposable generations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-genus-adams-cabling-three-generations"
+  ],
+  "cites": [
+    "references/bring1786",
+    "references/klein1884ikosaeder",
+    "references/seifert1935",
+    "references/jones1987"
+  ],
+  "tags": [
+    "eightfold-way",
+    "three-generations",
+    "brings-surface",
+    "cabling",
+    "alexander-polynomial",
+    "chebyshev-polynomials"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Wall2AdamsCabling.bring_seifert_adams_primitive_generations_eq_three",
+  "text": "bring-genus-adams-cabling-three-generations.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:bring-genus-adams-cabling-three-generations</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:bring-genus-adams-cabling-three-generations">en/quantum-observable-universe/#thm:bring-genus-adams-cabling-three-generations</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.8.35</span> <strong>Bring genus-<code class="language-math math-inline">4</code> Seifert ceiling, Chebyshev--Adams trace cabling semigroup <code class="language-math math-inline">V_a \circ V_b = V_{ab}</code>, Seifert satellite Alexander factorisation of <code class="language-math math-inline">T(2, 9)</code>, and derivation of <code class="language-math math-inline">N_{\mathrm{gen}} = 3</code> cabling-indecomposable generations.</strong> Let <code class="language-math math-inline">R</code> be a nontrivial commutative ring, and for every <code class="language-math math-inline">n \in \mathbb{N}</code> let <code class="language-math math-inline">T(2, n)</code> denote the closure of <code class="language-math math-inline">\sigma_1^n \in B_2</code> (<a href="../../../../../en/quantum-observable-universe/#rem:dictionary-flavor-layer">flavour dictionary supplement</a>) with component count <code class="language-math math-inline">c(n) := \gcd(2, n)</code> and minimal Seifert surface genus <code class="language-math math-inline">g_{\mathrm{Seifert}}(T(2, n)) := (n - 1)/2</code> for odd <code class="language-math math-inline">n \ge 1</code> <span class="cite" data-keys="seifert1935">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/seifert1935/">Seifert 1935</a>]</span>:</p>
+<ol>
+<li><em>Unbounded Bring genus-<code class="language-math math-inline">4</code> Seifert ceiling.</em> Across all <code class="language-math math-inline">n \in \mathbb{N}</code>, <code class="language-math math-inline">T(2, n)</code> is a single-component non-unknot carrier (<code class="language-math math-inline">c(n) = 1</code> and <code class="language-math math-inline">g_{\mathrm{Seifert}}(T(2, n)) \ge 1</code>) whose minimal Seifert genus does not exceed the genus <code class="language-math math-inline">g(\Sigma_{\mathrm{Bring}}) = 4</code> of Bring's curve <span class="cite" data-keys="bring1786 klein1884ikosaeder">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bring1786/">Bring 1786</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/klein1884ikosaeder/">Klein 1884</a>]</span> if and only if <code class="language-math math-inline">n</code> lies in the four-element odd window</li>
+</ol>
+<pre><code class="language-math math-display">  \bigl\{\,n \in \mathbb{N} \;\big|\; \gcd(2, n) = 1 \;\wedge\; 1 \le g_{\mathrm{Seifert}}\bigl(T(2, n)\bigr) \le 4\,\bigr\}
+  \;=\;
+  \{3, 5, 7, 9\}.</code></pre>
+<ol start="2">
+<li><em>Chebyshev--Adams trace cabling semigroup over <code class="language-math math-inline">R[X]</code>.</em> Define the normalized Lucas--Chebyshev trace polynomials <code class="language-math math-inline">V_n(X) \in R[X]</code> by <code class="language-math math-inline">V_0(X) := 2</code>, <code class="language-math math-inline">V_1(X) := X</code>, and <code class="language-math math-inline">V_{n+2}(X) := X\,V_{n+1}(X) - V_n(X)</code>. For every invertible <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q \in R^\times</code> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>), <code class="language-math math-inline">V_n(q + q^{-1}) = q^n + q^{-n}</code>; for every <code class="language-math math-inline">n \ge 1</code>, <code class="language-math math-inline">V_n</code> is monic of degree <code class="language-math math-inline">n</code>; and for all <code class="language-math math-inline">a, b \in \mathbb{N}</code> and <code class="language-math math-inline">n \le m</code>, <code class="language-math math-inline">V_n</code> satisfies the product-to-sum and exact cabling composition laws <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>:</li>
+</ol>
+<pre><code class="language-math math-display">  V_m(X)\cdot V_n(X) \;=\; V_{m+n}(X) + V_{m-n}(X),
+  \qquad
+  \bigl(V_a \circ V_b\bigr)(X) \;=\; V_{a\cdot b}(X).</code></pre>
+<ol start="3">
+<li><em>Cabling indecomposability derives <code class="language-math math-inline">\{3, 5, 7\}</code> (<code class="language-math math-inline">N_{\mathrm{gen}} = 3</code>) and isolates <code class="language-math math-inline">9 = 3 \times 3</code>.</em> Call <code class="language-math math-inline">n \ge 2</code> <em>Adams-cabling decomposable</em> over <code class="language-math math-inline">R</code> if <code class="language-math math-inline">V_n = V_a \circ V_b</code> in <code class="language-math math-inline">R[X]</code> for some integers <code class="language-math math-inline">a, b \ge 2</code>. Without postulating number-theoretic primality as an external rule, <code class="language-math math-inline">n \ge 2</code> is Adams-cabling decomposable over <code class="language-math math-inline">R</code> if and only if <code class="language-math math-inline">n</code> is composite; moreover, for <code class="language-math math-inline">n \in \{3, 5, 7\}</code>, <code class="language-math math-inline">V_n</code> admits no functional decomposition <code class="language-math math-inline">P \circ Q</code> into monic polynomials <code class="language-math math-inline">P, Q \in R[X]</code> of degrees <code class="language-math math-inline">\ge 2</code> (and over an integral domain <code class="language-math math-inline">R</code>, into any polynomials <code class="language-math math-inline">P, Q \in R[X]</code> of degrees <code class="language-math math-inline">\ge 2</code>). At <code class="language-math math-inline">n = 9</code>, <code class="language-math math-inline">V_3(X) = X^3 - 3X</code> self-cables identically as</li>
+</ol>
+<pre><code class="language-math math-display">  V_9(X) \;=\; \bigl(V_3 \circ V_3\bigr)(X) \;=\; (X^3 - 3X)^3 - 3(X^3 - 3X) \;=\; X^9 - 9X^7 + 27X^5 - 30X^3 + 9X.</code></pre>
+<p>Intersecting the unbounded Bring genus-<code class="language-math math-inline">4</code> Seifert window with Adams-cabling indecomposability partitions <code class="language-math math-inline">\{3, 5, 7, 9\}</code> into three elementary fermion generation indices and one composite <code class="language-math math-inline">3 \times 3</code> self-cabled carrier:</p>
+<pre><code class="language-math math-display">  \{3, 5, 7, 9\} \;=\; \{3, 5, 7\} \;\sqcup\; \{9\},
+  \qquad
+  \bigl|\{3, 5, 7\}\bigr| \;=\; 3,
+  \qquad
+  \bigl|\{9\}\bigr| \;=\; 1.</code></pre>
+<ol start="4">
+<li><em>Seifert satellite Alexander factorisation and Hecke continuant specialization.</em> The alternating two-strand Alexander polynomial <code class="language-math math-inline">\widetilde{\Delta}_{T(2, n)}(X) := \sum_{k=0}^{n-1}(-1)^k X^k \in R[X]</code> satisfies <code class="language-math math-inline">(X + 1)\,\widetilde{\Delta}_{T(2, 2g+1)}(X) = X^{2g+1} + 1</code> and evaluates at <code class="language-math math-inline">X = -q^2</code> to the Hecke continuant <code class="language-math math-inline">\widetilde{\Delta}_{T(2, n)}(-q^2) = \sum_{k=0}^{n-1} q^{2k} = [n]_{q^2}</code>. At <code class="language-math math-inline">n = 9</code>, <code class="language-math math-inline">\widetilde{\Delta}_{T(2, 9)}(X)</code> splits over <code class="language-math math-inline">R[X]</code> into the trefoil factor times its <code class="language-math math-inline">X \mapsto X^3</code> satellite companion <span class="cite" data-keys="seifert1935">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/seifert1935/">Seifert 1935</a>]</span>,</li>
+</ol>
+<pre><code class="language-math math-display">  \widetilde{\Delta}_{T(2, 9)}(X)
+  \;=\;
+  \widetilde{\Delta}_{T(2, 3)}(X)\cdot\widetilde{\Delta}_{T(2, 3)}(X^3)
+  \;=\;
+  (X^2 - X + 1)\,(X^6 - X^3 + 1),</code></pre>
+<p>whereas under the unimodular shift <code class="language-math math-inline">X = -(1 + U)</code> in <code class="language-math math-inline">\mathbb{Z}[U]</code>, <code class="language-math math-inline">\widetilde{\Delta}_{T(2, p)}(-(1 + U)) = \sum_{j=0}^{p-1}\binom{p}{j+1} U^j</code> satisfies the Eisenstein irreducibility criterion at each <code class="language-math math-inline">p \in \{3, 5, 7\}</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:bring-genus-adams-cabling-three-generations</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Bring genus-$4$ Seifert ceiling, Chebyshev--Adams trace cabling semigroup $V_a \circ V_b = V_{ab}$, Seifert satellite Alexander factorisation of $T(2, 9)$, and derivation of $N_{\mathrm{gen}} = 3$ cabling-indecomposable generations</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bring-genus-adams-cabling-three-generations</dd>
+<dt>cites</dt><dd><ul><li>references/bring1786</li><li>references/klein1884ikosaeder</li><li>references/seifert1935</li><li>references/jones1987</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>three-generations</li><li>brings-surface</li><li>cabling</li><li>alexander-polynomial</li><li>chebyshev-polynomials</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.Wall2AdamsCabling.bring_seifert_adams_primitive_generations_eq_three</dd>
+<dt>text</dt><dd>bring-genus-adams-cabling-three-generations.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tcs1",
+  "dcterms:title": "Prove the trace monoid facts behind the causal site of a quantum universe",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-23T13:00:00Z",
+  "dcterms:modified": "2026-12-23T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tcs1.md"
+  },
+  "dcterms:description": "Owner direction, 2026-12-22 21:59Z, verbatim: \"No exceptions. Do everything as general as possible\".\n\nIssue #18316. prop:trace-prefix-causal-site cited its parts 1 and 2, and rem:trace-monoid-braid-words cited the comparison equivalence and the uniqueness of the normal form. Proved in Lean for any alphabet: QOU/PreTranscription/T1TraceMonoid, T1TraceCausalSite, T1PositiveBraidPrefixes; general part in MathlibExt/CategoryTheory/Sites/{TrivialDenseSubsite, FiniteJoinTopology}. New prop:three-strand-prefixes-not-stable. Pull request after PR 18308 merges and an owner card. Claimed by thread \"Prove all temporarily approved results\"."
+}
