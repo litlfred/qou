@@ -25,10 +25,12 @@ theorem eventually_finrank_le {N : ℕ} {ε : ℤˣ} {d : ℂˣ → Fin N → �
     ∀ᶠ κ in nhds (0 : ℂ), finrank ℂ (LinearMap.range (vecRep (sPar κ ^ 2 : ℂˣ).1
         ((sPar κ ^ 2)⁻¹ : ℂˣ).1 (d (sPar κ)) n).toLinearMap) ≤
       finrank ℂ (LinearMap.range (vecRep 1 1 (d 1) n).toLinearMap) := by
-  have key := eventually_conj_kzFam h hR hd n
-  obtain ⟨V, hV⟩ := key.self_of_nhds
+  obtain ⟨W, -, key⟩ := eventually_conj_kzFam h hR hd n
+  obtain ⟨⟨V, hVW⟩, hV⟩ := key.self_of_nhds
+  rw [← hVW] at hV
   simp only [sPar_zero, one_pow, inv_one, Units.val_one] at hV
-  filter_upwards [key] with κ ⟨U, hU⟩
+  filter_upwards [key] with κ ⟨⟨U, hUW⟩, hU⟩
+  rw [← hUW] at hU
   have conj {A : Type} [Ring A] [Algebra ℂ A] (W : Aˣ) : ∃ c : A →ₗ[ℂ] A,
       Function.Injective c ∧ ∀ a, c a = (W⁻¹ : Aˣ) * (a * W) :=
     ⟨LinearMap.mulLeft ℂ ((W⁻¹ : Aˣ) : A) ∘ₗ LinearMap.mulRight ℂ (W : A),

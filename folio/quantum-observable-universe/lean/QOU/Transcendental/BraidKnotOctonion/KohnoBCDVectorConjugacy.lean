@@ -7,7 +7,8 @@ import QOU.Transcendental.BraidKnotOctonion.KohnoBCDVectorRange
 /-!
 # The KZ monodromy of a vector family is conjugate to the `R`-matrix representation
 
-For all `κ` near `0`, on `n + 2` strands, one invertible operator conjugates the KZ monodromy with
+For all `κ` near `0`, on `n + 2` strands, one invertible operator `U_κ`, analytic in `κ`,
+conjugates the KZ monodromy with
 residues `½(P_ab - K_ab)` to the action of `Ř` with `q = e^{πiκ}`, and the tangle generators to the
 contractions. The two families agree at `κ = 0`, where the image is closed under adjoints; the KZ
 family stays in this image (`kzFam_mem_range`), and at imaginary `κ` its kernel is contained in that
@@ -28,9 +29,9 @@ theorem eventually_conj_kzFam {N : ℕ} {ε : ℤˣ} {d : ℂˣ → Fin N → �
     {dR : ℝˣ → Fin N → ℝˣ} (hR : IsVectorFamily ε dR)
     (hd : ∀ s i, d (Units.map (algebraMap ℝ ℂ).toMonoidHom s) i =
       Units.map (algebraMap ℝ ℂ).toMonoidHom (dR s i)) (n : ℕ) :
-    ∀ᶠ κ in 𝓝 (0 : ℂ), ∃ U : (Op N n)ˣ, ∀ x,
-      opA N n (vecRep (sPar κ ^ 2 : ℂˣ).1 ((sPar κ ^ 2)⁻¹ : ℂˣ).1 (d (sPar κ)) n x) * U =
-        U * kzFam h n κ x := by
+    ∃ U : ℂ → Op N n, AnalyticAt ℂ U 0 ∧ ∀ᶠ κ in 𝓝 (0 : ℂ), IsUnit (U κ) ∧ ∀ x,
+      opA N n (vecRep (sPar κ ^ 2 : ℂˣ).1 ((sPar κ ^ 2)⁻¹ : ℂˣ).1 (d (sPar κ)) n x) * U κ =
+        U κ * kzFam h n κ x := by
   let ρ (κ : ℂ) := (opA N n).comp
     (vecRep (sPar κ ^ 2 : ℂˣ).1 ((sPar κ ^ 2)⁻¹ : ℂˣ).1 (d (sPar κ)) n)
   have hB := h.isBrauer (opA N n)

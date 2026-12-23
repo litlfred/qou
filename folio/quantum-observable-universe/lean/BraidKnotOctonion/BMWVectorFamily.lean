@@ -112,7 +112,7 @@ end Kernel
 
 section Examples
 
-variable (K : Type u) [Field K] [CharZero K] (N : ℕ)
+variable (K : Type u) [CommRing K] [CharZero K] (N : ℕ)
 
 /-- **`so(N)`, every `N`.** -/
 theorem so_isVectorFamily : IsVectorFamily (K := K) (N := N) 1 soWeight where

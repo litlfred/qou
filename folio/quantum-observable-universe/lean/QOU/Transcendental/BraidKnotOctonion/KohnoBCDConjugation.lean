@@ -12,7 +12,7 @@ normed algebra, analytic in `κ` and equal at `κ₀`. Let `w_i, w'_i ∈ F` be 
 `θ_{κ₀}(w'_i)` are dual bases of the image for a functional `τ`, and `Σ_i θ_{κ₀}(w_i w'_i)` is
 invertible. If `θ_κ(F) ⊆ θ_{κ₀}(F)` and `ker θ_κ ⊆ ker ρ_κ` hold along a filter that tends to `κ₀`,
 for instance along the real axis, then `θ_κ` and `ρ_κ` are conjugate for all `κ` in a full
-neighbourhood of `κ₀`.
+neighbourhood of `κ₀`, by an element `U_κ` that is analytic at `κ₀`.
 
 The algebra (`conjElt`, `conjElt_intertwine`) is in `KohnoBCDIntertwiner`, over any commutative
 ring. Here the element `conjElt` is shown to be analytic, and the relation is continued.
@@ -38,7 +38,8 @@ theorem eventually_conj_of_analytic [l.NeBot] (hl : l ≤ 𝓝[≠] κ₀)
     (hmem : ∀ᶠ κ in l, ∀ x, θ κ x ∈ LinearMap.range (θ κ₀).toLinearMap)
     (hker : ∀ᶠ κ in l, ∀ x, θ κ x = 0 → ρ κ x = 0) {s : Set F} (hs : s.Finite)
     (hgen : Algebra.adjoin 𝕜 s = ⊤) :
-    ∀ᶠ κ in 𝓝 κ₀, ∃ U : Aˣ, ∀ x, ρ κ x * U = U * θ κ x := by
+    ∃ U : 𝕜 → A, AnalyticAt 𝕜 U κ₀ ∧
+      ∀ᶠ κ in 𝓝 κ₀, IsUnit (U κ) ∧ ∀ x, ρ κ x * U κ = U κ * θ κ x := by
   let Φ : Module.End 𝕜 (ι → 𝕜) ≃ₐ[𝕜] ((ι → 𝕜) →L[𝕜] (ι → 𝕜)) :=
     Module.End.toContinuousLinearMap (ι → 𝕜)
   have hg : AnalyticAt 𝕜 (fun κ => Φ (gram τ (θ κ) w w')) κ₀ := by
@@ -78,9 +79,9 @@ theorem eventually_conj_of_analytic [l.NeBot] (hl : l ≤ 𝓝[≠] κ₀)
     obtain ⟨y', hy'⟩ := h2 y
     rw [← hy']
     exact hspan y'
+  refine ⟨_, hA, ?_⟩
   filter_upwards [(hs.eventually_all).mpr hx,
     hA.continuousAt.eventually (Units.isOpen.mem_nhds hA0)] with κ h1 h2
-  obtain ⟨U, hUe⟩ := h2
-  exact ⟨U, fun x => hUe ▸ intertwine_of_adjoin hgen h1 x⟩
+  exact ⟨h2, intertwine_of_adjoin hgen h1⟩
 
 end QOU.KohnoBCD.Intertwiner
