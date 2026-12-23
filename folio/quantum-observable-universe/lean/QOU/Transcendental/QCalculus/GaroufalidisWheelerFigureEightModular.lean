@@ -8,10 +8,12 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.Connec
 
 `GaroufalidisWheelerFigureEight` states Theorem 1.7 as two named hypotheses. The clauses about
 the monodromy `M` and its average are proved in the chain of modules under
-`GaroufalidisWheelerFigureEightModular/`, one archimedean step each. What stays cited is
+`GaroufalidisWheelerFigureEightModular/`, one archimedean step each.
 
-* for (a): the connection formula `V⁻¹ U = M` (`GWTheorem17a_iff_monodromy`);
-* for (b): the modularity of the cocycle of `V` (`GWTheorem17b_iff_isModular_V`, here).
+* Part (a) is proved: `GWTheorem17a_holds`, from the connection formula `V⁻¹ U = M`
+  (`GaroufalidisWheelerConnection.connection_formula`) and `GWTheorem17a_iff_monodromy`.
+* For part (b), the modularity of the cocycle of `V` stays cited
+  (`GWTheorem17b_iff_isModular_V`, here).
 
 The chain is `th_S` (Mathlib's theta functional equation), `M21_generators` (the laws of `M₂₁`
 under `TST` and `STS`), `avM21_modular` (the average has weight `1` for `SL(2, ℤ)`; the algebra is

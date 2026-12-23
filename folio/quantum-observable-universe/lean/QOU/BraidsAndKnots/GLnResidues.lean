@@ -18,7 +18,8 @@ membership in two commuting variables: `p(x − y + a_j) − p(x)` is divisible 
 Consequently, if the roots are integer multiples of `c` and `c ∉ ℚ`, then `A` is non-resonant
 (`nonResonant_of_int_roots`).
 
-Base ring (§7c): generic field `K`, ring `R`. Sorry-free.
+Base ring (§7c): the statements on annihilating polynomials hold over any commutative ring `K`;
+`nonResonant_of_int_roots` divides, so it is over a field. Sorry-free.
 
 -- Ref: [leitner2026] beans/defs/qou-zoyv (stage S1)
 -/
@@ -29,7 +30,7 @@ open Polynomial QOU.KZ.FuchsianFormal
 
 section Annihilator
 
-variable {K E : Type*} [Field K] [Ring E] [Algebra K E]
+variable {K E : Type*} [CommRing K] [Ring E] [Algebra K E]
 
 /-- **Two commuting operators annihilated by the same split polynomial.** If `x, y` commute and
 `p = ∏_i (X − a_i)` kills both, then `∏_j ∏_i (X − (a_i − a_j))` kills `x − y`. -/
@@ -107,6 +108,66 @@ theorem aeval_mulRight (A : E) (f : K[X]) :
     simp [aeval_monomial, LinearMap.pow_mulRight, Algebra.smul_def, mul_assoc,
       Algebra.commutes]
 
+/-- **Scaling the roots.** If `∏_i (S − m_i) = 0` then `∏_i (c S − m_i c) = 0`. -/
+theorem aeval_smul_of_roots {ι : Type*} [Fintype ι] (m : ι → K) (c : K) (S : E)
+    (hS : aeval S (∏ i, (X - C (m i))) = 0) :
+    aeval (c • S) (∏ i, (X - C (m i * c))) = 0 := by
+  have hcomp : (∏ i, (X - C (m i * c))).comp (C c * X) = C (c ^ Fintype.card ι) *
+      ∏ i, (X - C (m i)) := by
+    rw [prod_comp, Finset.card_univ.symm, map_pow, ← Finset.prod_const, ← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun i _ => ?_
+    simp only [sub_comp, X_comp, C_comp, mul_sub, ← C_mul]
+    ring_nf
+  have hcS : aeval S (C c * X) = c • S := by
+    rw [map_mul, aeval_C, aeval_X, Algebra.smul_def]
+  rw [← hcS, ← aeval_comp, hcomp, map_mul, hS, mul_zero]
+
+/-- In an algebra over a commutative ring: if `p(T) = 0` and `p(k)` is a unit, then `k − T` is a unit. -/
+theorem isUnit_algebraMap_sub_of_aeval_of_isUnit (T : E) (p : K[X]) (hp : aeval T p = 0) (k : K)
+    (hk : IsUnit (p.eval k)) : IsUnit (algebraMap K E k - T) := by
+  obtain ⟨q, hq⟩ := X_sub_C_dvd_sub_C_eval (a := k) (p := p)
+  have e1 := congrArg (aeval T) hq
+  simp only [map_sub, map_mul, aeval_X, aeval_C, hp, zero_sub] at e1
+  have hc : Commute (algebraMap K E k - T) (aeval T q) := by
+    refine Commute.sub_left (Algebra.commutes k _) ?_
+    have := Commute.map (Commute.all (X : K[X]) q) (aeval T)
+    rwa [aeval_X] at this
+  have key : IsUnit ((algebraMap K E k - T) * aeval T q) := by
+    rw [show (algebraMap K E k - T) * aeval T q = algebraMap K E (p.eval k) by
+      rw [← neg_neg (algebraMap K E (p.eval k)), e1]; noncomm_ring]
+    exact hk.map (algebraMap K E)
+  exact (hc.isUnit_mul_iff.1 key).1
+
+/-- **Non-resonance from integer roots, over a commutative ring.** If `A` is killed by
+`∏_i (X − m_i c)` with `m_i ∈ ℤ`, and `k − n c` is a unit for all integers `k ≥ 1` and `n`, then `A` is
+non-resonant. -/
+theorem nonResonant_of_int_roots_of_isUnit {ι : Type*} [Fintype ι] (m : ι → ℤ) (c : K)
+    (hc : ∀ (k : ℕ) (n : ℤ), 0 < k → IsUnit ((k : K) - n * c)) (A : E)
+    (hA : aeval A (∏ i, (X - C ((m i : K) * c))) = 0) : NonResonant A := by
+  intro k hk
+  have h := aeval_sub_eq_zero_of_commute (fun i => (m i : K) * c) _ _
+    (LinearMap.commute_mulLeft_right (R := K) A A)
+    (by rw [aeval_mulLeft, hA, LinearMap.mulLeft_zero_eq_zero])
+    (by rw [aeval_mulRight, hA, LinearMap.mulRight_zero_eq_zero])
+  have hu := isUnit_algebraMap_sub_of_aeval_of_isUnit _ _ h (k : K) <| by
+    simp only [eval_prod, eval_sub, eval_X, eval_C]
+    refine IsUnit.prod_univ_iff.2 fun j => IsUnit.prod_univ_iff.2 fun i => ?_
+    have := hc k (m i - m j) hk
+    rwa [Int.cast_sub, sub_mul] at this
+  have e : indicial A k = ⇑(algebraMap K (Module.End K E) (k : K) -
+      (LinearMap.mulLeft K A - LinearMap.mulRight K A)) := by
+    funext X
+    rw [LinearMap.sub_apply, Module.algebraMap_end_apply, Nat.cast_smul_eq_nsmul, nsmul_eq_mul]
+    rfl
+  rw [e]
+  exact (Module.End.isUnit_iff _).1 hu
+
+end Annihilator
+
+section FieldAnnihilator
+
+variable {K E : Type*} [Field K] [Ring E] [Algebra K E]
+
 /-- **Annihilator of `ad_A`.** If `∏_i (A − a_i) = 0`, then
 `∏_j ∏_i (ad_A − (a_i − a_j)) = 0`. -/
 theorem aeval_adL_eq_zero {ι : Type*} [Fintype ι] (a : ι → K) (A : E)
@@ -136,21 +197,7 @@ theorem nonResonant_of_int_roots [CharZero K] {ι : Type*} [Fintype ι] (m : ι 
     field_simp
     linear_combination h
 
-/-- **Scaling the roots.** If `∏_i (S − m_i) = 0` then `∏_i (c S − m_i c) = 0`. -/
-theorem aeval_smul_of_roots {ι : Type*} [Fintype ι] (m : ι → K) (c : K) (S : E)
-    (hS : aeval S (∏ i, (X - C (m i))) = 0) :
-    aeval (c • S) (∏ i, (X - C (m i * c))) = 0 := by
-  have hcomp : (∏ i, (X - C (m i * c))).comp (C c * X) = C (c ^ Fintype.card ι) *
-      ∏ i, (X - C (m i)) := by
-    rw [prod_comp, Finset.card_univ.symm, map_pow, ← Finset.prod_const, ← Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun i _ => ?_
-    simp only [sub_comp, X_comp, C_comp, mul_sub, ← C_mul]
-    ring_nf
-  have hcS : aeval S (C c * X) = c • S := by
-    rw [map_mul, aeval_C, aeval_X, Algebra.smul_def]
-  rw [← hcS, ← aeval_comp, hcomp, map_mul, hS, mul_zero]
-
-end Annihilator
+end FieldAnnihilator
 
 /-! ### Sums of transpositions -/
 

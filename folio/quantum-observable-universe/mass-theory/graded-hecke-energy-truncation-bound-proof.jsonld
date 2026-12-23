@@ -5,18 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-graded-hecke-energy-truncation-bound-sketch",
+  "@id": "papers/quantum-observable-universe/blocks/prf-graded-hecke-energy-degree-bound",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
   ],
-  "label": "prf:graded-hecke-energy-truncation-bound-sketch",
+  "label": "prf:graded-hecke-energy-degree-bound",
   "kind": "proof",
-  "title": "Graded Hecke energy truncation bound: $P_K(q)$ has at most $\\ell(K, q_0) + 1$ nonzero grades",
+  "title": "Proof that $P_K(q)$ has at most as many nonzero grades as its module has degrees of generators",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-graded-hecke-energy-truncation-bound"
+    "papers/quantum-observable-universe/blocks/thm-graded-hecke-energy-degree-bound",
+    "papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr"
   ],
-  "proofSketch": true,
   "text": "graded-hecke-energy-truncation-bound-proof.md",
   "provenance": "authored"
 }

@@ -37,7 +37,8 @@ structure ElectronBaseTower (R : Type*) [CommRing R] where
   /-- The det B = 1 recurrence. -/
   recurrence : ∀ n, a (n + 2) = tau * a (n + 1) - a n
 
-/-- **CAL-1 is the base.** The `n=0` period is `m_e`. -/
+/-- **CAL-1 is the base.** The `n=0` period is `m_e`. This is the structure field
+    `base0`; the derived statement is `second_period_contains_me`. -/
 theorem electron_period_is_base (T : ElectronBaseTower R) : T.a 0 = T.m_e :=
   T.base0
 

@@ -139,6 +139,59 @@
         "reviewed_at": "2026-12-08T00:18:25.930Z",
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "evidence": "q-beta-cos-resummation.lean:513 q_beta_cos_resummation (formA*(tr M/2) = formA*cos alpha under class TransferMatrixEigenphase: tr=2cos alpha, det=1) matches the conditional trace identity; contraction :526 and bar defect markovZD_bar_ne :167, eigenphase_bar_even_sum :183, eigenphase_not_bar_odd :195 match the proof. Note: the class has no instance (only a circular rotation witness), and the narrative proof correctly states the posit as an open input; the ref decl itself is a one-line restatement of the class field."
+      },
+      {
+        "field_hash": {
+          "md": "73aa46827756",
+          "ts": "fd9a74c9aeda",
+          "lean": "673cff044639",
+          "lean_statement": "e72f590d0c46"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:07:18.618Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "evidence": "The three claims are the three conjuncts of QOU.Interactions.q_beta_cos_resummation_full: |Q cos a| <= |Q|; half the trace is cos a when the characteristic polynomial over C has roots e^{ia}, e^{-ia}; a(1/q) + a(q) = (q^2-1)^2/(2q^2), nonzero for q > 0, q != 1. The spectrum is assumed in both. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The reviewer also wrote the change."
+      },
+      {
+        "field_hash": {
+          "md": "73aa46827756",
+          "ts": "823a512effef",
+          "lean": "f2577965deae",
+          "lean_statement": "879d5280aada"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:31:00.468Z",
+        "reviewed_sha": "bde70aba6eebe1f9a2f00b57704d8004947b6a57",
+        "evidence": "The three claims are the three conjuncts of QOU.Interactions.q_beta_cos_resummation_full: |Q cos a| <= |Q|; half the trace of an operator on a finite-dimensional complex space is cos a when its characteristic polynomial has exactly the roots e^{ia}, e^{-ia}; a(1/q) + a(q) = (q^2-1)^2/(2q^2), nonzero for q > 0, q != 1. The spectrum is assumed in both text and Lean, and exists_hasEigenphase shows that it occurs. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The reviewer also wrote the change."
+      },
+      {
+        "field_hash": {
+          "md": "23023e1d7411",
+          "ts": "823a512effef",
+          "lean": "f2577965deae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:15:16.470Z",
+        "reviewed_sha": "c34e3637da0f380850feee5dfdf960ee3a38f4df",
+        "evidence": "Fresh read of the merged text (main's wording of the bar-involution paragraph together with this branch's heading), its proof and the Lean. The three claims are the three conjuncts of QOU.Interactions.q_beta_cos_resummation_full: |Q cos a| <= |Q|; half the trace of an operator on a finite-dimensional complex space is cos a when its characteristic polynomial has exactly the roots e^{ia}, e^{-ia}; a(1/q) + a(q) = (q^2-1)^2/(2q^2), and a(1/q) != -a(q), for q > 0, q != 1. The text now restricts the last claim to q > 0, which is the Lean hypothesis; z(1/q) = 1/(q^3+q) and z(1/q) != z(q) are markovZD_inv and markovZD_bar_ne. The spectrum is assumed in both text and Lean. The aside that equality holds exactly when q^4 = 1 is derived in the narrative proof and is not part of the Lean statement.",
+        "notes": "The reviewer also wrote this branch's change to the block; main's change to it came from another thread."
       }
     ],
     "milnor-amalgamated-flow": [

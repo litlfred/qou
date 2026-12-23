@@ -65,10 +65,11 @@ def BorelClause (c : ℕ → ℂ) : Prop :=
     HasSum (fun l : ℕ => c l * s ^ (2 * l) / Gamma (l + 1 / 2))
       (X.κ / (4 * π * I) * (∏ j, sinh (X.κ * s / X.p j)) / sinh (X.κ * s) ^ (X.n - 2))
 
+-- Erratum (c): equality modulo `2πiℤ`, not of subsets of `ℂ`.
 /-- Clause 3: the pole set `Ω` of the Borel transform, computed in `w = κ√ζ`, is
-`−2πi CS*_ℂ(X) + 2πiℤ`. -/
+`−2πi CS*_ℂ(X)` modulo `2πiℤ`: the two sets have the same translates by `2πiℤ`. -/
 def PoleClause : Prop :=
-  {ζ : ℂ | ∃ w ≠ 0, ζ = (w / X.κ) ^ 2 ∧ meromorphicOrderAt (borelCore X.p) w < 0} =
+  {ζ : ℂ | ∃ w ≠ 0, meromorphicOrderAt (borelCore X.p) w < 0 ∧ ∃ k : ℤ, ζ = (w / X.κ) ^ 2 + 2 * π * I * k} =
     {ζ : ℂ | ∃ θ ∈ X.csStar, ∃ k : ℤ, ζ = -2 * π * I * θ + 2 * π * I * k}
 
 /-- No irreducible flat connection has integral Chern–Simons value: `m²/(4P) ∉ ℤ` for every
@@ -80,11 +81,12 @@ def NoIntegralCS : Prop :=
 end SeifertWRTData
 
 open SeifertWRTData in
--- Erratum (a) applies to clause 2 (`BorelClause`); erratum (b) adds `NoIntegralCS`.
+-- Erratum (a) applies to clause 2 (`BorelClause`); erratum (b) adds `NoIntegralCS`; erratum (c) applies to
+-- clause 3 (`PoleClause`).
 /-- **Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree
 `≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel
 transform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is
-`−2πi CS*_ℂ(X) + 2πiℤ`. Stated under `NoIntegralCS`: without it `CS*_ℂ(X)`, which omits `[0]`,
+`−2πi CS*_ℂ(X)` modulo `2πiℤ`. Stated under `NoIntegralCS`: without it `CS*_ℂ(X)`, which omits `[0]`,
 misses a pole.
 
 Cited result: arxiv-1811.05376v4#theorem:2 -/

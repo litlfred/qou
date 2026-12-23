@@ -33,6 +33,11 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-22",
+      body: "`lean.ref` names one theorem for the whole statement, `jm_commute_central_spectrum`: the $J_k$ commute, the $e_\\ell(J_1, \\dots, J_n)$ are central, and each is the scalar $e_\\ell(\\{q^{2c(\\square)}\\})$ on the block of shape $\\lambda$, for every $n$, over any commutative ring in which $q$ and every $1 - q^m$, $m \\neq 0$, are units. Nothing is cited any more, so `provedIn` is removed.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-22",
       body: "`lean.ref` now points at `jm_esymm_central_and_spectrum` (`lean/BraidKnotOctonion/JucysMurphySpectrum.lean`), which proves the spectrum as well as the centrality, for every $n$ and every degree $\\ell$: on the seminormal representation of shape $\\lambda \\vdash n$, $e_\\ell(J_1, \\dots, J_n)$ is the scalar $e_\\ell(\\{q^{2c(\\square)} : \\square \\in \\lambda\\})$. Centrality holds over any commutative ring in which $q$ is a unit; the spectrum also needs every $1 - q^m$, $m \\neq 0$, to be a unit. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. Bean qou-x1ex. This supersedes the notes below, which describe the spectrum as cited; the `HeckeJMSpectrum` structure that assumes it stays in the sibling file.",
     },
     {
@@ -45,16 +50,11 @@ export default proposition({
   title:
     "Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block",
   lean: {
-    ref: "qou:QOU.SchurWeyl.JucysMurphySpectrum.jm_esymm_central_and_spectrum",
+    ref: "qou:QOU.SchurWeyl.JucysMurphySpectrum.jm_commute_central_spectrum",
     validation: "leanok",
   },
   uses: ["rem:hecke-algebra-from-braiding"],
   cites: ["murphy1992", "jucys1974", "kassel1995", "mathas1999"],
-  provedIn: {
-    cite: "mathas1999",
-    locator:
-      "Ch. 3, Prop. 3.26, Thm. 3.20 and Cor. 3.29 (commutation and symmetric-polynomial centrality of Jucys–Murphy elements in H_n(q) and their q^{2c(□)} content spectrum on Specht modules; after murphy1992)",
-  },
   tags: [
     "jucys-murphy",
     "central-element",

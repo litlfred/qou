@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.BraidsAndKnots.GenBraid.MoveStates
 import QOU.BraidsAndKnots.GenBraid.WordSlab
+import QOU.BraidsAndKnots.GenBraid.ZeroPieces
 
 set_option autoImplicit false
 
@@ -28,8 +29,9 @@ of one braid; the pair of `c` moves its crossing from the first two pieces of th
 last two while the pair of `d` moves its crossing the other way, in three straight-line steps
 (`pairOK_far_*`). The two pairs live in disjoint bands (`pairSt_band`).
 
-The second Reidemeister move is stated for `u ++ v ≠ []`: repeating a breakpoint needs a piece
-to repeat it on, and the braid of the empty word has none.
+The second Reidemeister move holds for every `u` and `v`: when `u ++ v = []`, the braid of the
+empty word has no piece to repeat a breakpoint on, and `deltaEquiv_stutter_all`
+(`QOU/BraidsAndKnots/GenBraid/ZeroPieces.lean`) stretches its closing squares instead.
 
 ## What is a DEFINITION here
 
@@ -195,16 +197,15 @@ lemma wordPos_rII (c : BraidCrossing n) (q : Fin n) {k : ℕ} (hk : k ≤ 4) :
         wordPos_two_four, mid_flip, mid_other c h1 h2, swap_other c h1 h2, swap_flip, pairSt,
         constSt, h1, h2]
 
-/-- **The second Reidemeister move.** For `u ++ v ≠ []`, the closures of `u ++ [c, c⁻¹] ++ v` and
-`u ++ v` are Δ-equivalent. -/
-theorem closureLink_rII (u v : BraidWord n) (c : BraidCrossing n) (huv : u ++ v ≠ []) :
+/-- **The second Reidemeister move.** The closures of `u ++ [c, c⁻¹] ++ v` and `u ++ v` are
+Δ-equivalent. -/
+theorem closureLink_rII (u v : BraidWord n) (c : BraidCrossing n) :
     DeltaEquiv (closureLink (u ++ [c, flip c] ++ v)) (closureLink (u ++ v)) := by
   rw [List.append_assoc]
   -- the braids
   have hs2 : ([c, flip c] : BraidWord n).length = 2 := rfl
   have hW : (u ++ ([c, flip c] ++ v)).length = u.length + v.length + 2 := by simp; omega
   have hUV : (u ++ v).length = u.length + v.length := by simp
-  have hK0 : 0 < 2 * (u ++ v).length := by have := List.length_pos_iff.2 huv; omega
   have hL : 2 * u.length + 4 ≤ 2 * (u ++ ([c, flip c] ++ v)).length := by omega
   have hb : 2 * u.length ≤ 2 * (u ++ v).length := by omega
   set W := u ++ ([c, flip c] ++ v) with hWdef
@@ -276,7 +277,7 @@ theorem closureLink_rII (u v : BraidWord n) (c : BraidCrossing n) (huv : u ++ v 
     · exact slabPos_out B _ 4 hL _ (st0 _ _ rfl rfl) (st4 _ _ rfl rfl) p (by omega)
   -- the straight slab is the braid of `u ++ v` with a repeated breakpoint
   have eS : DeltaEquiv (G0.genClosure hG0) (F0.genClosure hF0) := by
-    refine deltaEquiv_stutter' G0 hG0 hK0 _ hb 4 (by omega) F0 hF0 (fun p i => ?_) ?_
+    refine deltaEquiv_stutter_all' G0 hG0 _ hb 4 (by omega) F0 hF0 (fun p i => ?_) ?_
     · change slabPos B (2 * u.length) 4
         (fun p k => pairSt g rA0 rB0 constSt (endPerm u p) k) p i = G0.pos p _
       rw [geomBraid_pos (u ++ v), stutIdx_val, Fin.coe_cast]

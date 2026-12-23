@@ -30,7 +30,7 @@
     "hecke",
     "decomposition"
   ],
-  "leanRef": "qou:QOU.FeynmanEigenbasis.decomposition_proved_part",
+  "leanRef": "qou:QOU.FeynmanEigenbasis.feynman_eigenbasis_decomposition",
   "text": "feynman-eigenbasis-decomposition.md",
   "leanSource": "feynman-eigenbasis-decomposition.lean",
   "provenance": "authored"

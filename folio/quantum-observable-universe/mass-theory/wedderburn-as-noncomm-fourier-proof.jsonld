@@ -15,6 +15,7 @@
   "title": "Proof that the Wedderburn–Artin mass sum is the inverse non-commutative Fourier transform",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
