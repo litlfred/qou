@@ -1,6 +1,6 @@
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.Deformation
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.HalfSpaceForm
-import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.HalfSpaceFormula.ContinuousOnHR
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.HalfSpaceFormula.ContinuousOnHRefl
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.HalfSpaceFormula.ContinuousOnHr
 
 /-!
