@@ -2333,6 +2333,8 @@ const ORDER: Array<FileSlot | Reference> = [
   // cited from computations/ with no entry at all.
 
 
+  { id: "dubois-kashaev2007" },
+
   { id: "neumann2004" },
 
   { id: "jacoby-lawrence2004" },

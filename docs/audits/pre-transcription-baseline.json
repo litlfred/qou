@@ -1207,6 +1207,9 @@
   "QOU/Core/GrothendieckPeriodDownstreamConjectures.lean": {
    "stage": 4
   },
+  "QOU/Core/GroupAlgebraQuantumUniverse.lean": {
+   "stage": 3
+  },
   "QOU/Core/HasseDavenportProduct.lean": {
    "stage": 4
   },

@@ -96,6 +96,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17492",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "17493",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

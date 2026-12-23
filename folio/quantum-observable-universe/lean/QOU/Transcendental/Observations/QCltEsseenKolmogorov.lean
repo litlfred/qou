@@ -23,8 +23,8 @@ Combines `QCltEsseenCharFun.norm_charFun_sub_le` with
 
 `FMNCorollary30` asserts `d_Kol ≤ 76.36·(A/σ̃)³·√(D/N)`, a rate `N^{−1/2}`. The bound here is
 proved, with an explicit constant, at the weaker rate `N^{−1/6}`: Gaussian smoothing over a
-window `[−L, L]` replaces Esseen's smoothing inequality. `FMNCorollary30` itself is **not**
-proved here, and it is not derivable from `kolmogorov_atomic` (the rates differ). Only finitely
+window `[−L, L]` replaces Esseen's smoothing inequality. `FMNCorollary30` itself is
+proved in `QCltFMN`, not here: it is not derivable from `kolmogorov_atomic` (the rates differ). Only finitely
 supported laws are covered; this is every law used downstream.
 
 **Sharp rate:** `QCltEsseenSharp.kolmogorov_sharp` / `kolmogorov_atomic_sharp` prove
