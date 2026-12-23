@@ -14,24 +14,38 @@ namespace QOU.QuantumObservableUniverse
 
 open LieAlgebra.SpecialLinear
 
-/-- **Lemma.** Over an integral domain `K` with `2 ≠ 0`, the adjoint module of
-`𝔰𝔩₂(K)` has trivial invariant submodule:
-`LieModule.maxTrivSubmodule K 𝔰𝔩₂ 𝔰𝔩₂ = ⊥`.
+/-- **Lemma.** Over a commutative ring `K` the adjoint module of `𝔰𝔩₂(K)` has trivial invariant
+submodule, `LieModule.maxTrivSubmodule K 𝔰𝔩₂ 𝔰𝔩₂ = ⊥`, exactly when `2` is not a zero divisor in `K`.
 
 `maxTrivSubmodule` is the submodule of `x` with `⁅y, x⁆ = 0` for every `y`,
 which is the image of `Hom(𝟙, Ad)` (a module map from the trivial module is
 determined by the image of `1`, an invariant vector). So the statement is
 `Hom(𝟙, V₁) = 0` for the adjoint (spin-1) module `V₁`.
 
-The hypothesis `2 ≠ 0` is needed: in characteristic 2 the identity matrix
-is traceless and central, so it is a nonzero invariant.
+If `2 c = 0`, the scalar matrix `c · 1` is traceless and central, so it is an invariant.
 
 Scope. This is the Lie-algebra (`q = 1`) statement. The `U_q(𝔰𝔩₂)` statement
 at generic `q` follows because the type-1 modules there are classified by
 the same highest weights and `V₁` stays simple; that step is cited, not
 formalised [kassel1995, Ch. VII]. -/
-theorem exists_axiom_2_observability {K : Type*} [CommRing K] [IsDomain K] (h2 : (2 : K) ≠ 0) :
-    LieModule.maxTrivSubmodule K (sl (Fin 2) K) (sl (Fin 2) K) = ⊥ := by
+theorem exists_axiom_2_observability {K : Type*} [CommRing K] :
+    LieModule.maxTrivSubmodule K (sl (Fin 2) K) (sl (Fin 2) K) = ⊥ ↔
+      ∀ c : K, 2 * c = 0 → c = 0 := by
+  constructor
+  · intro h c hc
+    have ht : Matrix.trace (c • (1 : Matrix (Fin 2) (Fin 2) K)) = 0 := by
+      rw [Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul, mul_comm]
+      exact_mod_cast hc
+    let x : sl (Fin 2) K := ⟨c • 1, ht⟩
+    have hx : x ∈ LieModule.maxTrivSubmodule K (sl (Fin 2) K) (sl (Fin 2) K) := by
+      rw [LieModule.mem_maxTrivSubmodule]
+      intro y
+      apply Subtype.ext
+      rw [LieSubalgebra.coe_bracket, Ring.lie_def]
+      simp [x]
+    rw [h, LieSubmodule.mem_bot] at hx
+    simpa [x] using congrFun (congrFun (congrArg Subtype.val hx) 0) 0
+  intro h2
   ext x
   simp only [LieSubmodule.mem_bot, LieModule.mem_maxTrivSubmodule]
   constructor
@@ -52,12 +66,12 @@ theorem exists_axiom_2_observability {K : Type*} [CommRing K] [IsDomain K] (h2 :
     fin_cases i <;> fin_cases j <;> simp
     · have h : (2 : K) * (x : Matrix (Fin 2) (Fin 2) K) 0 0 = 0 := by
         linear_combination ht - b
-      exact (mul_eq_zero.mp h).resolve_left h2
+      exact h2 _ h
     · exact c
     · exact a
     · have h : (2 : K) * (x : Matrix (Fin 2) (Fin 2) K) 1 1 = 0 := by
         linear_combination ht + b
-      exact (mul_eq_zero.mp h).resolve_left h2
+      exact h2 _ h
   · rintro rfl y
     simp
 

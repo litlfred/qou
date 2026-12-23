@@ -581,6 +581,7 @@ import MathlibExt.QuadraticIrrationalBadlyApproximable
 import MathlibExt.QuantumDilogFunctionalEquation
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.DeckInvolution
+import MathlibExt.DualSurjective
 import MathlibExt.DomainWallZeroMode
 import MathlibExt.BarParityCoupling
 import MathlibExt.HiggsZOrdering
