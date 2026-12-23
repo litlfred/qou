@@ -5,7 +5,7 @@ export default remark({
   title:
     "Homological framework analytically bypasses the $k \\geq 12$ matrix-evaluation barrier",
   interprets: "conj:magic-numbers-from-q",
-  uses: ["conj:diagrammatic-double-magic-lr-fusion"],
+  uses: ["conj:homological-shell-condensation"],
   tags: [
     "magic-numbers",
     "shell-closure",

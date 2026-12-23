@@ -38,21 +38,26 @@ variable {R : Type*} [CommRing R] (q : Rˣ)
 variable (c : R)
 
 /-- `C_q = F E + c² (q K + q⁻¹ K⁻¹ − (q + q⁻¹))`; here `c = (q − q⁻¹)⁻¹`. -/
-def qCasimir : Uq q c := casimir q c (c ^ 2) - algebraMap R _ (c ^ 2 * (q + ((q⁻¹ : Rˣ) : R)))
+def qCasimir : Uq q c := casimirOf q c (c ^ 2) - algebraMap R _ (c ^ 2 * (q + ((q⁻¹ : Rˣ) : R)))
+
+/-- `C_q` is the Casimir element of `QOU.LiftingDescent.UqSl2Bialgebra`. -/
+theorem qCasimir_eq_casimir : qCasimir q c = casimir q c := by
+  simp only [qCasimir, casimirOf, casimir, qz, zpow_one, zpow_neg_one, Algebra.algebraMap_eq_smul_one]
+  module
 
 variable {c}
 
 /-- **`C_q` is central**, over every commutative ring in which `q` and `q − q⁻¹` are units. -/
 theorem qCasimir_mem_center (hc : c * (q - ((q⁻¹ : Rˣ) : R)) = 1) :
     qCasimir q c ∈ Subalgebra.center R (Uq q c) :=
-  sub_mem (casimir_mem_center q (by rw [pow_two, mul_assoc, hc, mul_one])) (Subalgebra.algebraMap_mem _ _)
+  sub_mem (casimirOf_mem_center q (by rw [pow_two, mul_assoc, hc, mul_one])) (Subalgebra.algebraMap_mem _ _)
 
 /-- The Laurent polynomial of `C_q`. -/
 def qShift (c : R) : R[T;T⁻¹] :=
   shift q (c ^ 2) - LaurentPolynomial.C (c ^ 2 * (q + ((q⁻¹ : Rˣ) : R)))
 
 theorem qCasimir_eq : qCasimir q c = F q c * E q c + cartanK q c (qShift q c) := by
-  rw [qCasimir, casimir_eq, map_add, cartan_X, cartan_C, qShift, map_sub, add_sub_assoc]
+  rw [qCasimir, casimirOf_eq, map_add, cartan_X, cartan_C, qShift, map_sub, add_sub_assoc]
   congr 2
   exact ((cartanK q c).commutes _).symm
 
@@ -183,7 +188,7 @@ theorem center_eq_qCasimir_iff (hc : c * (q - ((q⁻¹ : Rˣ) : R)) = 1) :
     Subalgebra.center R (Uq q c) = (aeval (R := R) (qCasimir q c)).range ↔ NonTorsion q := by
   have hc' : c = c ^ 2 * (q - ((q⁻¹ : Rˣ) : R)) := by rw [pow_two, mul_assoc, hc, mul_one]
   rw [← center_eq_iff hc']
-  have : (aeval (R := R) (qCasimir q c)).range = (aeval (R := R) (casimir q c (c ^ 2))).range := by
+  have : (aeval (R := R) (qCasimir q c)).range = (aeval (R := R) (casimirOf q c (c ^ 2))).range := by
     rw [← Algebra.adjoin_singleton_eq_range_aeval, ← Algebra.adjoin_singleton_eq_range_aeval]
     refine le_antisymm (Algebra.adjoin_le ?_) (Algebra.adjoin_le ?_) <;> rintro _ rfl
     · exact sub_mem (Algebra.subset_adjoin rfl) (Subalgebra.algebraMap_mem _ _)
@@ -195,13 +200,13 @@ theorem center_eq_qCasimir_iff (hc : c * (q - ((q⁻¹ : Rˣ) : R)) = 1) :
 /-- `C_q` satisfies no polynomial equation. -/
 theorem aeval_qCasimir_injective : Function.Injective (aeval (R := R) (qCasimir q c)) := by
   set r := c ^ 2 * (q + ((q⁻¹ : Rˣ) : R)) with hr
-  have h : aeval (R := R) (qCasimir q c) = (aeval (casimir q c (c ^ 2))).comp (algEquivAevalXAddC (-r)).toAlgHom := by
+  have h : aeval (R := R) (qCasimir q c) = (aeval (casimirOf q c (c ^ 2))).comp (algEquivAevalXAddC (-r)).toAlgHom := by
     refine Polynomial.algHom_ext ?_
     rw [aeval_X]
     change _ = aeval _ (aeval (X + C (-r)) X)
     rw [aeval_X, map_add, aeval_X, aeval_C, map_neg, ← sub_eq_add_neg, qCasimir]
   rw [h]
-  exact (aeval_casimir_injective q).comp (algEquivAevalXAddC (-r)).injective
+  exact (aeval_casimirOf_injective q).comp (algEquivAevalXAddC (-r)).injective
 
 /-- **The centre is the polynomial ring** in `C_q`. -/
 def qCenterEquiv (hc : c * (q - ((q⁻¹ : Rˣ) : R)) = 1) (hq : NonTorsion q) :
@@ -221,12 +226,12 @@ theorem casimirType_central_iff (hc : c * (q - ((q⁻¹ : Rˣ) : R)) = 1) (hq : 
   constructor
   · rintro ⟨r, hr⟩
     refine ⟨r + c ^ 2 * (q + ((q⁻¹ : Rˣ) : R)), hinj ?_⟩
-    rw [casimir_eq, map_add, cartan_X, cartan_C, add_assoc, add_right_inj] at hr
+    rw [casimirOf_eq, map_add, cartan_X, cartan_C, add_assoc, add_right_inj] at hr
     rw [hr, map_add, ha, qShift, map_sub, ha, map_add]
     abel
   · rintro ⟨r, rfl⟩
     refine ⟨r - c ^ 2 * (q + ((q⁻¹ : Rˣ) : R)), ?_⟩
-    rw [casimir_eq, map_add (cartan q c), cartan_X, cartan_C, map_add, ha, qShift, map_sub, ha, map_sub]
+    rw [casimirOf_eq, map_add (cartan q c), cartan_X, cartan_C, map_add, ha, qShift, map_sub, ha, map_sub]
     abel
 
 /-- **`C_q` is the only central `F E + φ(K)` with value `0` at `1`**, that is, on the trivial module. -/

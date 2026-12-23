@@ -15,10 +15,10 @@ Let `R` be a commutative ring, `q ∈ Rˣ` and `c ∈ R`, and `U = Uq q c`, with
 
 * `normalForm`: `U` is free over the commutative algebra `R[K^{±1}][F E]` on `…, F², F, 1, E, E², …`. There
   is no condition on `R`, `q` or `c`.
-* `casimir q d = F E + d (q K + q⁻¹ K⁻¹)` is central if `c = d (q − q⁻¹)` (`casimir_mem_center`). For
+* `casimirOf q d = F E + d (q K + q⁻¹ K⁻¹)` is central if `c = d (q − q⁻¹)` (`casimirOf_mem_center`). For
   `d = c² = (q − q⁻¹)⁻²` it is the quantum Casimir element.
-* `aeval_casimir_injective`: the Casimir element satisfies no polynomial equation over `R`.
-* `center_eq_iff`: the centre is `R[casimir q d]` **if and only if** no `q^{2n} − 1`, `n ≥ 1`, is a zero
+* `aeval_casimirOf_injective`: the Casimir element satisfies no polynomial equation over `R`.
+* `center_eq_iff`: the centre is `R[casimirOf q d]` **if and only if** no `q^{2n} − 1`, `n ≥ 1`, is a zero
   divisor in `R`. If `a (q^{2n} − 1) = 0`, then `a Kⁿ` is central.
 * `centerEquiv`: in that case the centre is the polynomial ring `R[X]`.
 
@@ -247,7 +247,7 @@ theorem relations : Relations (sigma q c) X (cartan q c) (E q c) (F q c) where
   ef := by rw [sigma_X, map_add, cartan_X, cartan_C_gap, E_F]
 
 /-- `U` acts on `⨁_{j ∈ ℤ} R[K^{±1}][X]`. -/
-def rep : Uq q c →ₐ[R] Module.End R (ℤ →₀ Cartan R) :=
+def cartanRep : Uq q c →ₐ[R] Module.End R (ℤ →₀ Cartan R) :=
   lift q c (up (sigma q c) X) (down (sigma q c) X) (mulD (C (T 1))) (mulD (C (T (-1))))
     (by rw [← map_mul, ← C_mul, ← T_add]; exact map_one _)
     (by rw [← map_mul, ← C_mul, ← T_add]; exact map_one _)
@@ -256,14 +256,14 @@ def rep : Uq q c →ₐ[R] Module.End R (ℤ →₀ Cartan R) :=
     (by
       rw [up_down, down_up, sigma_X, map_add, gap, ← smul_C, map_smul, C_sub, map_sub])
 
-theorem rep_cartan (x : Cartan R) : rep q c (cartan q c x) = mulD x := by
-  refine cartan_eq_top (S := AlgHom.equalizer ((rep q c).comp (cartan q c)) mulD) ?_ ?_ ?_ x
-  · change rep q c (cartan q c _) = _
-    rw [cartan_C, cartanK_T_one, rep, lift_K]
-  · change rep q c (cartan q c _) = _
-    rw [cartan_C, cartanK_T_neg_one, rep, lift_Kinv]
-  · change rep q c (cartan q c _) = _
-    rw [cartan_X, map_mul, rep, lift_F, lift_E, down_up]
+theorem cartanRep_cartan (x : Cartan R) : cartanRep q c (cartan q c x) = mulD x := by
+  refine cartan_eq_top (S := AlgHom.equalizer ((cartanRep q c).comp (cartan q c)) mulD) ?_ ?_ ?_ x
+  · change cartanRep q c (cartan q c _) = _
+    rw [cartan_C, cartanK_T_one, cartanRep, lift_K]
+  · change cartanRep q c (cartan q c _) = _
+    rw [cartan_C, cartanK_T_neg_one, cartanRep, lift_Kinv]
+  · change cartanRep q c (cartan q c _) = _
+    rw [cartan_X, map_mul, cartanRep, lift_F, lift_E, down_up]
 
 theorem adjoin_eq_top : Algebra.adjoin R (Set.range (cartan q c) ∪ {E q c, F q c}) = ⊤ := by
   refine Algebra.eq_top_iff.2 fun z => ?_
@@ -282,7 +282,7 @@ theorem adjoin_eq_top : Algebra.adjoin R (Set.range (cartan q c) ∪ {E q c, F q
 
 /-- **The normal form.** `U_q(sl₂)` is free over `R[K^{±1}][F E]` on the powers of `E` and of `F`. -/
 def normalForm : (ℤ →₀ Cartan R) ≃ₗ[R] Uq q c :=
-  GWA.equiv (relations q c) (adjoin_eq_top q c) (lift_E ..) (lift_F ..) (rep_cartan q c)
+  GWA.equiv (relations q c) (adjoin_eq_top q c) (lift_E ..) (lift_F ..) (cartanRep_cartan q c)
 
 theorem normalForm_single (j : ℤ) (x : Cartan R) :
     normalForm q c (Finsupp.single j x) = cartan q c x * word (E q c) (F q c) j := sumWords_single _ _ _ j x
@@ -296,14 +296,14 @@ theorem cartan_injective : Function.Injective (cartan q c) := fun x y h => by
 variable (d : R)
 
 /-- `F E + d (q K + q⁻¹ K⁻¹)`. For `d = (q − q⁻¹)⁻²` it is the quantum Casimir element. -/
-def casimir : Uq q c := F q c * E q c + d • ((q : R) • K q c + ((q⁻¹ : Rˣ) : R) • Kinv q c)
+def casimirOf : Uq q c := F q c * E q c + d • ((q : R) • K q c + ((q⁻¹ : Rˣ) : R) • Kinv q c)
 
 /-- `d (q T + q⁻¹ T⁻¹)`. -/
 def shift : R[T;T⁻¹] := d • ((q : R) • T 1 + ((q⁻¹ : Rˣ) : R) • T (-1))
 
-theorem casimir_eq : casimir q c d = cartan q c (X + C (shift q d)) := by
+theorem casimirOf_eq : casimirOf q c d = cartan q c (X + C (shift q d)) := by
   rw [map_add, cartan_X, cartan_C, shift, map_smul, map_add, map_smul, map_smul, cartanK_T_one, cartanK_T_neg_one,
-    casimir]
+    casimirOf]
 
 /-- `X ↦ X + d (q K + q⁻¹ K⁻¹)`, the change from `F E` to the Casimir element. -/
 def toCasimir : Cartan R ≃ₐ[R] Cartan R := (algEquivAevalXAddC (shift q d)).restrictScalars R
@@ -365,25 +365,25 @@ theorem cartan_mem_center {x : Cartan R} (hx : sigma q c x = x) : cartan q c x �
   · rw [← map_mul, mul_comm, map_mul]
 
 /-- **The Casimir element is central**, for every `q` and every `d` with `c = d (q − q⁻¹)`. -/
-theorem casimir_mem_center (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) :
-    casimir q c d ∈ Subalgebra.center R (Uq q c) := by
-  rw [casimir_eq, ← toCasimir_X]
+theorem casimirOf_mem_center (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) :
+    casimirOf q c d ∈ Subalgebra.center R (Uq q c) := by
+  rw [casimirOf_eq, ← toCasimir_X]
   refine cartan_mem_center q ?_
   rw [sigma_toCasimir q hc, coe_mapAlgEquiv, map_X]
 
-theorem aeval_casimir (p : R[X]) :
-    aeval (casimir q c d) p = cartan q c (toCasimir q d (p.map (algebraMap R R[T;T⁻¹]))) := by
-  have : aeval (casimir q c d) = ((cartan q c).comp (toCasimir q d).toAlgHom).comp
+theorem aeval_casimirOf (p : R[X]) :
+    aeval (casimirOf q c d) p = cartan q c (toCasimir q d (p.map (algebraMap R R[T;T⁻¹]))) := by
+  have : aeval (casimirOf q c d) = ((cartan q c).comp (toCasimir q d).toAlgHom).comp
       (Polynomial.mapAlgHom (Algebra.ofId R R[T;T⁻¹])) := by
     refine Polynomial.algHom_ext ?_
     rw [aeval_X]
     change _ = cartan q c (toCasimir q d (Polynomial.map _ X))
-    rw [map_X, toCasimir_X, casimir_eq]
+    rw [map_X, toCasimir_X, casimirOf_eq]
   rw [this]; rfl
 
 /-- **The Casimir element satisfies no polynomial equation** over `R`. -/
-theorem aeval_casimir_injective : Function.Injective (aeval (R := R) (casimir q c d)) := fun x y h => by
-  rw [aeval_casimir, aeval_casimir] at h
+theorem aeval_casimirOf_injective : Function.Injective (aeval (R := R) (casimirOf q c d)) := fun x y h => by
+  rw [aeval_casimirOf, aeval_casimirOf] at h
   refine Polynomial.map_injective _ (fun a b hab => ?_) ((toCasimir q d).injective (cartan_injective q c h))
   have := congrArg (fun p : R[T;T⁻¹] => p 0) hab
   simpa [LaurentPolynomial.algebraMap_apply, LaurentPolynomial.C_apply] using this
@@ -454,7 +454,7 @@ theorem NonTorsion.eq_C (hq : NonTorsion q) {p : R[T;T⁻¹]} (h : scale (q ^ 2)
 /-- **The centre of `U_q(sl₂)`** consists of the polynomials in the Casimir element, if no `q^{2n} − 1` is a
 zero divisor. -/
 theorem center_eq (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) (hq : NonTorsion q) :
-    Subalgebra.center R (Uq q c) = (aeval (R := R) (casimir q c d)).range := by
+    Subalgebra.center R (Uq q c) = (aeval (R := R) (casimirOf q c d)).range := by
   refine le_antisymm (fun z hz => ?_) ?_
   · rw [Subalgebra.mem_center_iff] at hz
     obtain ⟨v, rfl⟩ := (normalForm q c).surjective z
@@ -502,19 +502,19 @@ theorem center_eq (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) (hq : NonTorsion q) 
       have h6 := congrArg (fun x : Cartan R => x.coeff n) h5
       rw [coe_mapAlgEquiv] at h6
       exact ⟨x.coeff n 0, (hq.eq_C ((coeff_map _ _).symm.trans h6)).symm⟩
-    exact ⟨p, by change aeval _ p = _; rw [h3, ← hx, ← hp, aeval_casimir]⟩
+    exact ⟨p, by change aeval _ p = _; rw [h3, ← hx, ← hp, aeval_casimirOf]⟩
   · rintro _ ⟨p, rfl⟩
     change aeval _ p ∈ _
     induction p using Polynomial.induction_on' with
     | add p r hp hr => rw [map_add]; exact add_mem hp hr
     | monomial n a =>
       rw [aeval_monomial]
-      exact mul_mem (Subalgebra.algebraMap_mem _ a) (pow_mem (casimir_mem_center q hc) n)
+      exact mul_mem (Subalgebra.algebraMap_mem _ a) (pow_mem (casimirOf_mem_center q hc) n)
 
 /-- **The centre is generated by the Casimir element if and only if** no `q^{2n} − 1`, `n ≥ 1`, is a zero
 divisor in `R`. -/
 theorem center_eq_iff (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) :
-    Subalgebra.center R (Uq q c) = (aeval (R := R) (casimir q c d)).range ↔ NonTorsion q := by
+    Subalgebra.center R (Uq q c) = (aeval (R := R) (casimirOf q c d)).range ↔ NonTorsion q := by
   refine ⟨fun h n hn a ha => ?_, center_eq hc⟩
   have h1 : ((((q ^ 2)⁻¹ ^ (n : ℤ) : Rˣ)) : R) * a = a := by
     have h2 : (((q ^ 2) ^ n : Rˣ) : R) * a = a := by
@@ -529,7 +529,7 @@ theorem center_eq_iff (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) :
   rw [h] at h2
   obtain ⟨p, hp⟩ := h2
   change aeval _ p = _ at hp
-  rw [aeval_casimir] at hp
+  rw [aeval_casimirOf] at hp
   have h3 := cartan_injective q c hp
   rw [← toCasimir_C q d] at h3
   have h4 := congrArg (fun x : Cartan R => x.coeff 0 (n : ℤ)) ((toCasimir q d).injective h3)
@@ -544,17 +544,17 @@ theorem center_eq_iff (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) :
 /-- **The centre is the polynomial ring** in the Casimir element. -/
 def centerEquiv (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) (hq : NonTorsion q) :
     R[X] ≃ₐ[R] Subalgebra.center R (Uq q c) :=
-  (AlgEquiv.ofInjective _ (aeval_casimir_injective q)).trans (Subalgebra.equivOfEq _ _ (center_eq hc hq).symm)
+  (AlgEquiv.ofInjective _ (aeval_casimirOf_injective q)).trans (Subalgebra.equivOfEq _ _ (center_eq hc hq).symm)
 
 /-- **The central elements of the form `F E + φ(K)`** are the shifts of the Casimir element by a scalar. -/
 theorem casimirType_mem_center_iff (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) (hq : NonTorsion q) (φ : R[T;T⁻¹]) :
     F q c * E q c + cartanK q c φ ∈ Subalgebra.center R (Uq q c) ↔
-      ∃ r : R, F q c * E q c + cartanK q c φ = casimir q c d + algebraMap R _ r := by
+      ∃ r : R, F q c * E q c + cartanK q c φ = casimirOf q c d + algebraMap R _ r := by
   constructor
   · intro h
     have h1 : cartanK q c (φ - shift q d) ∈ Subalgebra.center R (Uq q c) := by
-      have h2 := sub_mem h (casimir_mem_center q hc)
-      rwa [casimir_eq, map_add, cartan_X, cartan_C, add_sub_add_left_eq_sub, ← map_sub] at h2
+      have h2 := sub_mem h (casimirOf_mem_center q hc)
+      rwa [casimirOf_eq, map_add, cartan_X, cartan_C, add_sub_add_left_eq_sub, ← map_sub] at h2
     have h3 : scale (q ^ 2)⁻¹ (φ - shift q d) = φ - shift q d := by
       have h4 := Subalgebra.mem_center_iff.1 h1 (E q c)
       rw [← cartan_C, (relations q c).e_mul, sigma_C] at h4
@@ -566,10 +566,10 @@ theorem casimirType_mem_center_iff (hc : c = d * (q - ((q⁻¹ : Rˣ) : R))) (hq
       rw [← sub_eq_iff_eq_add', ← map_sub]
       conv_lhs => rw [hq.eq_C h3]
       exact (cartanK q c).commutes _
-    rw [h5, casimir_eq, map_add, cartan_X, cartan_C, add_assoc]
+    rw [h5, casimirOf_eq, map_add, cartan_X, cartan_C, add_assoc]
   · rintro ⟨r, hr⟩
     rw [hr]
-    exact add_mem (casimir_mem_center q hc) (Subalgebra.algebraMap_mem _ r)
+    exact add_mem (casimirOf_mem_center q hc) (Subalgebra.algebraMap_mem _ r)
 
 end
 

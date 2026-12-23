@@ -60,7 +60,9 @@ from mpmath import mp
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 
-mp.dps = 65
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(65)
 
 # ---------------------------------------------------------------- A. symbolic
 

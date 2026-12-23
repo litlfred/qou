@@ -99,7 +99,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _COMP = os.path.abspath(os.path.join(_HERE, ".."))
@@ -264,11 +264,11 @@ def main() -> int:
 
     # convenience roll-ups
     rows = [
-        {"A": 3, "target": float(T3), "family_max_rho_grad": float(rho3_max),
-         "all_truncations": {str(t): float(v) for t, v in rho3.items()}},
-        {"A": 4, "target": float(T4), "det_cap": float(det_cap4),
-         "bracket_lo_droptop": float(lo), "bracket_hi_full": float(hi),
-         "all_truncations": {f"{t3},{t4}": float(rho4[(t3, t4)])
+        {"A": 3, "target": fmt(T3), "family_max_rho_grad": fmt(rho3_max),
+         "all_truncations": {str(t): fmt(v) for t, v in rho3.items()}},
+        {"A": 4, "target": fmt(T4), "det_cap": int(det_cap4),
+         "bracket_lo_droptop": fmt(lo), "bracket_hi_full": fmt(hi),
+         "all_truncations": {f"{t3},{t4}": fmt(rho4[(t3, t4)])
                              for t3 in range(3) for t4 in range(4)}},
     ]
 

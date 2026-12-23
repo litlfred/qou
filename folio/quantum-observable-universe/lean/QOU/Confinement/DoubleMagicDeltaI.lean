@@ -10,8 +10,8 @@ proton and neutron magic numbers in adjacent or equal Bring shells
 (`|Δi| ≤ 1`). This module:
 
 1. Records the empirical data as a list of (Z, N, i_Z, i_N) tuples.
-2. Proves the partial claim: all 9 observed double-magic isotopes
-   satisfy Δi ∈ {0, 1}.
+2. Proves the partial claim: the 10 listed double-magic isotopes
+   satisfy Δi ∈ {-1, 0, 1}.
 3. States the framework conjecture as a typeclass.
 4. Computes the search-space reduction (73%) for compute
    optimisation.
@@ -21,7 +21,6 @@ LaTeX label: `conj:double-magic-delta-i-bound`
 ## References
 
 - [leitner2026] observations / double-magic-delta-i-bound
-- [leitner2026] conj:diagrammatic-double-magic-lr-fusion
 - [leitner2026] rem:torus-knot-shell-binding
 -/
 
@@ -51,12 +50,13 @@ structure DoubleMagicIsotope where
 def DoubleMagicIsotope.deltaI (iso : DoubleMagicIsotope) : ℤ :=
   (iso.iN : ℤ) - (iso.iZ : ℤ)
 
-/-- The 9 empirically observed doubly-magic isotopes. -/
+/-- Ten empirically observed doubly-magic isotopes. -/
 def empiricalDoubleMagicIsotopes : List DoubleMagicIsotope := [
   ⟨"He-4", 2, 2, 1, 1, by decide, by decide, rfl, rfl⟩,
   ⟨"O-16", 8, 8, 2, 2, by decide, by decide, rfl, rfl⟩,
   ⟨"Ca-40", 20, 20, 3, 3, by decide, by decide, rfl, rfl⟩,
   ⟨"Ca-48", 20, 28, 3, 4, by decide, by decide, rfl, rfl⟩,
+  ⟨"Ni-48", 28, 20, 4, 3, by decide, by decide, rfl, rfl⟩,
   ⟨"Ni-56", 28, 28, 4, 4, by decide, by decide, rfl, rfl⟩,
   ⟨"Ni-78", 28, 50, 4, 5, by decide, by decide, rfl, rfl⟩,
   ⟨"Sn-100", 50, 50, 5, 5, by decide, by decide, rfl, rfl⟩,
@@ -66,9 +66,8 @@ def empiricalDoubleMagicIsotopes : List DoubleMagicIsotope := [
 
 /-! ## §2  The Δi ≤ 1 rule on empirical data -/
 
-/-- **Theorem (PROVED).** Every empirically observed doubly-magic
-    isotope satisfies `|Δi| ≤ 1` (in fact, `Δi ∈ {0, 1}` since
-    nuclei have N ≥ Z in stable cases). -/
+/-- **Theorem (PROVED).** Every listed doubly-magic isotope satisfies
+    `|Δi| ≤ 1`. -/
 -- Ref: [leitner2026] conj:double-magic-delta-i-bound
 theorem empirical_deltaI_le_one :
     ∀ iso ∈ empiricalDoubleMagicIsotopes, |iso.deltaI| ≤ 1 := by
@@ -76,11 +75,12 @@ theorem empirical_deltaI_le_one :
   -- Case-split on which isotope.
   fin_cases h <;> decide
 
-/-- **Theorem.** All 9 empirical doubly-magic isotopes have
-    `Δi ∈ {0, 1}` (non-negative). -/
+/-- **Theorem.** Every listed doubly-magic isotope other than the
+    proton-rich `⁴⁸Ni` has `Δi ∈ {0, 1}`. -/
 -- Ref: [leitner2026] conj:double-magic-delta-i-bound
 theorem empirical_deltaI_in_zero_one :
-    ∀ iso ∈ empiricalDoubleMagicIsotopes, iso.deltaI ∈ ({0, 1} : Set ℤ) := by
+    ∀ iso ∈ empiricalDoubleMagicIsotopes, iso.name ≠ "Ni-48" →
+      iso.deltaI ∈ ({0, 1} : Set ℤ) := by
   intro iso h
   fin_cases h <;>
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] <;>
@@ -96,10 +96,10 @@ theorem empirical_deltaI_in_zero_one :
     prediction. -/
 -- Ref: [leitner2026] conj:double-magic-delta-i-bound
 class DeltaIBoundConjecture where
-  /-- Predicate: is the (iZ, iN)-shell pair LR-fusion-compatible
-      (=> can support a doubly-magic isotope)? -/
+  /-- Predicate: can the (iZ, iN)-shell pair support a doubly-magic
+      isotope? -/
   IsLRCompatible : ℕ → ℕ → Prop
-  /-- The conjectural iff: LR-fusion is compatible iff `|Δi| ≤ 1`. -/
+  /-- The conjectural iff: the pair is compatible iff `|Δi| ≤ 1`. -/
   compatible_iff_deltaI_le_one :
     ∀ (iZ iN : ℕ), 1 ≤ iZ → iZ ≤ 7 → 1 ≤ iN → iN ≤ 7 →
       (IsLRCompatible iZ iN ↔ |((iN : ℤ) - iZ)| ≤ 1)
@@ -112,7 +112,7 @@ def allShellPairs : List (ℕ × ℕ) :=
   idx.product idx
 
 /-- The set of (iZ, iN) pairs with |Δi| ≤ 1 — the
-    LR-fusion-compatible band. -/
+    compatible band. -/
 def lrCompatiblePairs : List (ℕ × ℕ) :=
   allShellPairs.filter (fun ⟨iZ, iN⟩ =>
     decide (|((iN : ℤ) - iZ)| ≤ 1))
@@ -123,7 +123,7 @@ theorem allShellPairs_card : allShellPairs.length = 49 := by
 
 /-- **Theorem (compute speedup).** The LR-compatible band has 19
     ordered pairs out of 49 — both orderings (iZ, iN) and (iN, iZ)
-    are included since the LR-fusion is non-commutative. -/
+    are included. -/
 -- Ref: [leitner2026] conj:double-magic-delta-i-bound §compute-optimisations
 theorem lrCompatiblePairs_card : lrCompatiblePairs.length = 19 := by
   decide

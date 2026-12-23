@@ -298,10 +298,6 @@ export default chapter({
         // trace-ratio table extracted from
         // trace-ratio-interpretation.md.
         "trace-ratio-interpretation-table-data",
-        "diagrammatic-double-magic-lr-fusion",
-        "diagrammatic-double-magic-lr-fusion-context",
-        "double-magic-Ca40-diagram",
-        "double-magic-Ca40-diagram-table-data",
         "double-magic-delta-i-bound",
       ],
     }),
@@ -310,7 +306,6 @@ export default chapter({
       label: "sec:beta-decay-magic-shells-k12-barrier-bypass",
       blocks: [
         "beta-decay-magic-shells-k12-barrier-bypass-intro",
-        "double-magic-delta-i-bound-table2-data",
         "double-magic-delta-i-bound-table1-data",
         "magic-numbers-from-q",
         "magic-numbers-from-q-computation",
@@ -324,9 +319,7 @@ export default chapter({
         "magic-numbers-bring",
         "k12-barrier-bypass",
         "q-deformed-nuclear-models-comparison",
-        "non-magic-Li6-diagram",
         "shell-threading-conjecture",
-        "single-magic-O18-diagram",
         "bw-mass-decomposition-dictionary",
         // Detangler R3 (2026-05-23): 7-row BW-to-Schur-Weyl
         // dictionary extracted from bw-mass-decomposition-dictionary.md.

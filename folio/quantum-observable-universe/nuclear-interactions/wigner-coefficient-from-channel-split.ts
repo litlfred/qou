@@ -21,6 +21,7 @@ export default proposition({
     "bond-network",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-23", body: "RT-3 pass 35 (owner card 2026-12-23, \"Fix all 43, one PR\"): the leading-term count is corrected. A spin–isospin shape has at most four rows, so $N_{\\mathrm{even}} \\le 3A^2/16 + O(A)$ (equality on the balanced shape), not $A^2/4 + O(A)$; hence $\\kappa_W = 2z\\Delta/3$, which is $\\tfrac{32}{3}(w_{pn} - w_{\\mathrm{like}})$ at $z = 12$, not $8(w_{pn} - w_{\\mathrm{like}})$. Item 4 and `kappa_W_from_edge_weights` now carry $3\\kappa_W = 2z\\Delta$. Downstream runs that used $\\kappa_W = 8(w_{pn} - w_{\\mathrm{like}})$ (computations/nuclear/RESULTS_wigner_kappa_w_three_arms.md, its preregistration, and surface_symmetry_skin_and_alpha_quartet_probe.py) are preregistered and are not edited. Owner card 2026-12-23, \"Fix both, report the miss\": the three arms were preregistered again at the corrected coefficient (computations/nuclear/PREREGISTRATION_wigner_kappa_w_corrected_coefficient.md) and run (RESULTS_wigner_kappa_w_corrected_coefficient.md). At $\\kappa_W = 5.1496$ MeV every arm is still far worse than the production symmetry term (best binding median 2.56 % against 0.754 %), so the 2026-12-11 conclusion stands." },
     {
       kind: "status",
       date: "2026-12-11",

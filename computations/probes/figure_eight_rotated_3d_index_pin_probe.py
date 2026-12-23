@@ -61,7 +61,6 @@ OUT_DPS: int = 85
 Q_ORDER: int = 14  # exact integer q-series certified through q^14 (15 coefficients)
 
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 PRINTED_EQ61: list[int] = [1, -8, -9, 18, 46, 90, 62]
 PRINTED_RATIO62: list[int] = [3, 9, 75, 642, 5580, 48558, 422865]
@@ -400,6 +399,11 @@ def evaluate_substrate_95dps(q_sub: mp.mpf) -> dict[str, mp.mpf]:
 
 
 def main() -> int:
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0_proton = q_at(WORK_DPS)
     q_sub = mp.mpf(1) / q0_proton
 

@@ -9,7 +9,6 @@ export default conjecture({
     validation: "leanok",
   },
   uses: [
-    "conj:pentagon-uv-commutation",
     "prop:q-rogers-pentagon-archimedean",
     "conj:quantum-dilogarithm-stratified",
     "def:quantum-dilogarithm-disambiguation",

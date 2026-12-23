@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T21:28:41.607995+00:00",
-  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "computedAt": "2026-12-23T11:51:15.324017+00:00",
+  "commitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "assertions": [
     {
       "name": "eps_expansion_covers_six_orders_by_three_ansaetze",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 26,
   "computation": "qbeta-multi-block-eigenphase-full-eps-probe",
   "scriptFile": "qbeta_multi_block_eigenphase_full_eps_probe.py",
-  "scriptHash": "1c1a3925a78f",
-  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "scriptHash": "545928ac7e50",
+  "scriptCommitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -134,15 +134,15 @@
     },
     "q0_stability": {
       "cos": {
-        "drift_pct": 0.0002885450148244137,
+        "drift_pct": "0.000288545014824413700615890459306",
         "stable_under_0.01_pct": true
       },
       "exp": {
-        "drift_pct": 2.8224916077800984e-05,
+        "drift_pct": "0.0000282249160778009840601394515932",
         "stable_under_0.01_pct": true
       },
       "1+α": {
-        "drift_pct": 2.757452680880446e-05,
+        "drift_pct": "0.0000275745268088044576372357199938",
         "stable_under_0.01_pct": true
       }
     },
@@ -150,7 +150,7 @@
       "classification": "OPEN (cos: q₀-stable but residual -1.131e+7 ppb)",
       "best_ansatz": "cos",
       "best_err_ppb_canonical": "-11314761.8777",
-      "best_q0_drift_pct": 0.0002885450148244137,
+      "best_q0_drift_pct": "0.000288545014824413700615890459306",
       "production_action": "Q_β stays at Q_N2 (1279 ppb)"
     }
   },

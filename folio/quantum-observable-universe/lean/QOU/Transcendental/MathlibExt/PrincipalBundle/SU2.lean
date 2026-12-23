@@ -107,7 +107,7 @@ theorem mem_sphere_iff (z : ℂ²) :
 /-- The first row of an element of `SU(2)`. -/
 def row (u : SU₂) : sphere (0 : ℂ²) 1 := ⟨!₂[(toSL2 u).a, (toSL2 u).b], (mem_sphere_iff _).2 (by
   have hd := (toSL2 u).det
-  rw [(toSL2_mem u).1, (toSL2_mem u).2] at hd
+  rw [(isSU2.mem u).1, (isSU2.mem u).2] at hd
   change (toSL2 u).a * star (toSL2 u).a + (toSL2 u).b * star (toSL2 u).b = 1
   linear_combination hd)⟩
 
@@ -117,8 +117,8 @@ theorem row_bijective : Function.Bijective row := by
     have ha : (toSL2 u).a = (toSL2 v).a := congrArg (fun z : sphere (0 : ℂ²) 1 => z.1 0) h
     have hb : (toSL2 u).b = (toSL2 v).b := congrArg (fun z : sphere (0 : ℂ²) 1 => z.1 1) h
     refine isSU2.inj (SL2.ext ha hb ?_ ?_)
-    · rw [(toSL2_mem u).2, (toSL2_mem v).2, hb]
-    · rw [(toSL2_mem u).1, (toSL2_mem v).1, ha]
+    · rw [(isSU2.mem u).2, (isSU2.mem v).2, hb]
+    · rw [(isSU2.mem u).1, (isSU2.mem v).1, ha]
   · intro z
     obtain ⟨u, hu⟩ := isSU2.surj ⟨z.1 0, z.1 1, -star (z.1 1), star (z.1 0), by
       linear_combination (mem_sphere_iff z.1).1 z.2⟩ ⟨rfl, rfl⟩
@@ -176,10 +176,10 @@ instance lieGroup : LieGroup (𝓡 3) ∞ SU₂ := by
       fin_cases i
       · change (toSL2 (p.1 * p.2)).a = (toSL2 p.1).a * (toSL2 p.2).a -
           (toSL2 p.1).b * star (toSL2 p.2).b
-        rw [hm, SL2.mul_a, (toSL2_mem p.2).2]; ring
+        rw [hm, SL2.mul_a, (isSU2.mem p.2).2]; ring
       · change (toSL2 (p.1 * p.2)).b = (toSL2 p.1).a * (toSL2 p.2).b +
           (toSL2 p.1).b * star (toSL2 p.2).a
-        rw [hm, SL2.mul_b, (toSL2_mem p.2).1]
+        rw [hm, SL2.mul_b, (isSU2.mem p.2).1]
     refine (ss.comp (h1.codRestrict_sphere fun p => (homeo (p.1 * p.2)).2)).congr fun p => ?_
     exact (homeo.symm_apply_apply _).symm
   have hinv : ContMDiff (𝓡 3) (𝓡 3) ∞ fun u : SU₂ => u⁻¹ := by
@@ -194,7 +194,7 @@ instance lieGroup : LieGroup (𝓡 3) ∞ SU₂ := by
       ext i
       fin_cases i
       · change (toSL2 u⁻¹).a = star (toSL2 u).a
-        rw [hm, SL2.inv_a, (toSL2_mem u).1]
+        rw [hm, SL2.inv_a, (isSU2.mem u).1]
       · change (toSL2 u⁻¹).b = -(toSL2 u).b
         rw [hm, SL2.inv_b]
     refine (ss.comp (h1.codRestrict_sphere fun u => (homeo u⁻¹).2)).congr fun p => ?_

@@ -113,6 +113,7 @@ export default chapter({
             "proton-normaliser-kl-coordinate",
             "borromean-word-minimal",
             "borromean-character-fibre",
+            "virtual-subword",
           ],
         }),
         section({
@@ -129,7 +130,9 @@ export default chapter({
             "artin-faithful-action-proof",
             "polygonal-link-type",
             "alexander-theorem",
+            "alexander-theorem-proof",
             "markov-theorem",
+            "markov-theorem-proof",
             "milnor-triple-number",
             "milnor-triple-number-proof",
             "closure-unseen-subword",
@@ -212,6 +215,9 @@ export default chapter({
         "braid-closure-geometry",
         "braid-closure-geometry-proof",
         "braid-closure-sim",
+        "embeddable-knot-operator",
+        "bond-order-le-three",
+        "bond-order-le-three-proof",
       ],
     }),
 

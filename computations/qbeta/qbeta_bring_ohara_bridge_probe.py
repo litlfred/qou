@@ -108,8 +108,7 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 import mpmath as mp  # noqa: E402
 
-set_compute_dps(40)
-mp.mp.dps = 40
+set_compute_dps(max(40, mp.mp.dps))
 
 Q0 = Q_MP
 
