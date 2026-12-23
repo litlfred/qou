@@ -26,11 +26,11 @@ The four parts are established in order.
    $$
 
    This step uses only ring arithmetic, so it holds for any offset and in any
-   commutative ring; the unit hypotheses serve only to give $\mathfrak{m}_\mu$
-   and $F_{\mathrm{Bor}}(q)$ their denominators. A difference in the predicted muon value is therefore
+   commutative ring; the field is needed only because $\mathfrak{m}_\mu$ divides
+   by $\hbar_q^{2}$. A difference in the predicted muon value is therefore
    read off directly as a difference of offsets, scaled by
-   $2F_{\mathrm{Bor}}(q)$. When $2$, $r_\mu$ and $F_{\mathrm{Bor}}(q)$ are units,
-   the product $2\,r_\mu\,F_{\mathrm{Bor}}(q)$ is a unit, and dividing both sides
+   $2F_{\mathrm{Bor}}(q)$. When $2$, $r_\mu$ and $F_{\mathrm{Bor}}(q)$ are nonzero,
+   the product $2\,r_\mu\,F_{\mathrm{Bor}}(q)$ is nonzero, and dividing both sides
    by it gives the relative form.
 
 2. **Formal $\widehat{A}$-genus series and divided-power jet.**
@@ -89,4 +89,4 @@ The four parts are established in order.
    $P_{(1^3)}^{\mathrm{Iw}}(q)$ and multiplying numerator and denominator by
    $q^{3}$ turns $q^{-3}/\bigl((1 + q^{-1})(1 + q^{-1} + q^{-2})\bigr)$ into
    $1/\bigl((q + 1)(q^{2} + q + 1)\bigr) = P_{(3)}^{\mathrm{Iw}}(q)$. At
-   $q = 1$, each denominator evaluates to $2 \cdot 3 = 6$, a unit. $\square$
+   $q = 1$, each denominator evaluates to $2 \cdot 3 = 6$. $\square$

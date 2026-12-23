@@ -22,8 +22,9 @@ from pathlib import Path
 from mpmath import mp, mpf, log, sqrt, atan, acosh, catalan, nstr
 
 import qou_substrate.constants as C
+from qou_substrate.precision import set_compute_dps
 
-mp.dps = 60
+set_compute_dps(max(60, mp.dps))
 HERE = Path(__file__).resolve().parent
 
 q = mpf(C.Q_50_DIGIT_STR)           # proton pin

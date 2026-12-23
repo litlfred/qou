@@ -8,11 +8,11 @@ repo_root = next((_a for _a in Path(__file__).resolve().parents
 sys.path.insert(0, str(repo_root / "tools" / "qou-substrate" / "python"))
 
 from qou_substrate.constants import q_at, vol_4_1_at, MASS_RATIO_P_E_STR, MASS_RATIO_MU_E_STR, M_P_MEV, M_N_MEV, M_E_MEV
+from qou_substrate.precision import set_compute_dps
 
-# `mp` is the mpmath MODULE here, so a bare `mp.dps = ...` sets a stray
-# attribute and leaves the working context at the default 15. Precision
-# lives on the context: `mp.mp.dps`.
-mp.mp.dps = 50
+# Precision lives on the mpmath context via set_compute_dps() (not a bare
+# attribute on the mpmath module).
+set_compute_dps()
 q0 = q_at(50)
 vol_4_1 = vol_4_1_at(50)
 

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/molecular-construction/lattice-green-function-decay",
+    "path": "folio/quantum-observable-universe/molecular-construction/lattice-green-function-decay"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fbbeba14b8e2",
+          "ts": "8c6ffc51eaf9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18362",
+          "version": "v1"
+        },
+        "reviewed_tree": "9273ea690acdfb87f2dea97ff87e49b1b59b12e5",
+        "evidence": "Compared the text with the Lean statement and proof (LatticeGreen/Decay)",
+        "notes": "Text and Lean state the same facts; proof steps match"
+      }
+    ]
+  }
+}

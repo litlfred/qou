@@ -183,7 +183,7 @@
    "reason": "Hand-reviewed 2026-12-22: one file-level binder, any field, no order and no characteristic. The statements compare dimensions of highest-weight spaces, use simple modules and the bicommutant of a semisimple module. Same stack as QuantumGLIsotypic.lean and QuantumGLGenericField.lean, already excepted under qou-gl34: heckeWedderburnF is proved only over fields, because over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit."
   },
   "BraidKnotOctonion/QuantumSl2FiniteDimBraiding.lean": {
-   "field-class": 2,
+   "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-saiv; stack of qou-kd9k)",
    "reason": "Hand-reviewed 2026-12-22, instantiation layer of the U_q(sl2) stack excepted under qou-kd9k. The hexagons, Yang-Baxter and the braid action are proved over any commutative ring for weight modules (QuantumSl2WeightRMatrix, QuantumSl2WeightBraidAction); this file only shows that finite-dimensional type-1 modules over a field are weight modules. The ring statement fails over Z[q,q^-1]: in V_0 + V_2 with weight vectors v and w_2, w_0, w_-2, the submodule spanned by v + w_2, (q^2-1)w_2, [2]w_2, w_0, w_-2 is stable but does not contain w_2, because (q^2-1, q+q^-1) is a proper ideal."
   },
@@ -309,93 +309,42 @@
   "HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
    "field-class": 4,
    "pr": "#11438",
-   "reason": "Springer correspondence for GL_n: nilpotent orbits over an algebraically closed field k and representations over an algebraically closed char-0 field C (IsAlgClosed)."
+   "reason": "The source's setting: SpringerData and SpringerThm21 state Shoji's Theorem 2.1 for l-adic cohomology, with both fields algebraically closed. The group, the unipotents, conjugation and IsoToSpecht are over any commutative ring."
   },
   "HeckeTemperleyLieb/HyperplaneCount.lean": {
    "field-class": 1,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "The statement counts hyperplanes over a field with q elements: theta*(q-1)+1 = q^(dim W - dim A). Over the ring Z/4 it fails: (Z/4)^2 has 3 maximal submodules, not (16-1)/(4-1) = 5."
+   "reason": "The count theta*(q-1)+1 = q^(dim W - dim A) holds over a field with q elements only. Over Z/4 there are 16-4 linear maps of R^2 onto R and two units, so theta = 6 and 6*3+1 is not 16. The count over any commutative ring is card_rankOneQuot (FreeFlag.lean), from which this file derives the field case."
   },
   "HeckeTemperleyLieb/NilpotentJordanType.lean": {
-   "field-class": 2,
+   "field-class": 1,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Existence and uniqueness of the Jordan form. False over a ring: on Z^2 the nilpotents e2 -> e1 and e2 -> 2 e1 have the same ranks and are not conjugate."
+   "reason": "The type read from ranks, which determines the class only over a field: on Z^2 the nilpotents e2 -> e1 and e2 -> 2 e1 have the same ranks and are not conjugate. The Jordan form over any ring, read from the modules Q_j, is NilpotentOverRing.lean."
   },
   "HeckeTemperleyLieb/SpechtSignCharacterisation.lean": {
    "field-class": 1,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Characteristic 0 field: the proof and the statement need complete reducibility. Over Z, or in characteristic p <= n, a representation with the dimension and sign vectors of a Specht module need not be isomorphic to it (for example the dual lattice)."
+   "reason": "Two statements that are false over a ring: every invariant submodule has an invariant complement (2Z in Z has none), and a non-zero vector survives in a map to some Specht module (Z/2 over Z has no non-zero map to a free module). Everything else in the file is over any commutative ring, and the recognition theorem is over any commutative ring with n! a unit (SpechtRecognition.lean)."
   },
   "HeckeTemperleyLieb/SpringerCorrespondenceProof.lean": {
    "field-class": 6,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Springer's theorem for GL_n: unipotents over an algebraically closed field k, representations over an algebraically closed field of characteristic 0, point counts over finite fields; the source's setting (as SpringerCorrespondenceGLn.lean)."
+   "reason": "The base k is a field: the hypotheses count points over the finite fields of the characteristic of k and compare unipotents by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring with n! a unit (springer_of_topCounts_ring); the clauses about irreducible representations are for a coefficient field of characteristic 0."
   },
   "HeckeTemperleyLieb/SpringerDataExists.lean": {
    "field-class": 3,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "An instance of SpringerData, whose fields are an algebraically closed k and an algebraically closed C of characteristic 0 (as SpringerCorrespondenceGLn.lean)."
+   "reason": "The base k is a field as in SpringerCorrespondenceProof.lean. The representations exist over every non-zero commutative ring with n! a unit (exists_topCounts); the instance of SpringerData needs that structure's algebraically closed fields."
   },
   "HeckeTemperleyLieb/StrictFlagCount.lean": {
    "field-class": 2,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Jordan types by the dimensions of N^j W, and flag counts over F_q. Over a ring the images N^j W need not be free: on Z/4 the nilpotent 2 is non-zero and its image is not free, so no Young diagram records it."
+   "reason": "Counts over F_q, uniform in q: f^lambda q^n(lambda) + O(q^(n(lambda)-1)). It rests on card_hyper, which fails over Z/4 (see HyperplaneCount). The uniqueness of the flag of columns is over any commutative ring (freeFlag_cols in FreeFlag.lean)."
   },
   "HeckeTemperleyLieb/StrictFlagDominance.lean": {
    "field-class": 2,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Which flags a nilpotent of given Jordan type admits; the type is given by dimensions, and over Z/4 the nilpotent 2 on a free module of rank 1 has none (see NilpotentJordanType)."
-  },
-  "HeckeTemperleyLieb/TLBraidedModular.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the braid-derived S-matrix equals S via the vacuum and cable rows; S-matrix nondegeneracy itself is over a domain"
-  },
-  "HeckeTemperleyLieb/TLCableLoop.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the cable recursion and cable_trace are over a commutative ring with A and [k] units"
-  },
-  "HeckeTemperleyLieb/TLCupCapCorner.lean": {
-   "field-class": 3,
-   "pr": "#11438",
-   "reason": "Completeness of the simples of the semisimplified Temperley–Lieb tower; classifying simple idempotents up to equivalence needs a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLGaussSumModulus.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "upstream-bound: level_functional_equation_and_modulus uses braid_modular_relation of TLBraidedModular, which is field-bound at a primitive root of unity; the Gauss-sum identity itself is over a commutative ring"
-  },
-  "HeckeTemperleyLieb/TLGlued.lean": {
-   "field-class": 1,
-   "pr": "#11438",
-   "reason": "The glued K-linear category of the semisimplified Temperley–Lieb tower over all strand counts; built on the negligible quotient over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLHopfLinkRow.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the Hopf trace and e·p·e identity are over a commutative ring with A and [k] units"
-  },
-  "HeckeTemperleyLieb/TLNegligibleQuotient.lean": {
-   "field-class": 2,
-   "pr": "#11438",
-   "reason": "Quotient of the Temperley–Lieb tower by the negligible ideal at a primitive root of unity, and its list of simples; semisimplification needs a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLQuotientModularData.lean": {
-   "field-class": 1,
-   "pr": "#11438",
-   "reason": "Braiding and S/T modular data on the semisimplified Temperley–Lieb quotient; a modular category over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLSemisimpleQuotient.lean": {
-   "field-class": 1,
-   "pr": "#11438",
-   "reason": "Which Jones–Wenzl projectors survive semisimplification at a root of unity; semisimplification and simple objects need a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLSpinChainMarkovTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 8,
-   "pr": "#11601",
-   "reason": "the vacuum row from the spin-chain Markov trace is field-bound at a primitive root of unity (as TLVacuumRowFromJonesWenzl); the U_q(sl₂) spin-chain representation itself is restatable with q a unit (follow-up)"
+   "reason": "The field case, in terms of dimensions, of dom_of_freeFlag (FreeFlag.lean), which is over any non-zero commutative ring; and the equality case, which compares dimensions n(nu) and n(mu) through it."
   },
   "HeckeTemperleyLieb/TLVacuumRowFromJonesWenzl.lean": {
    "field-class": 1,
@@ -418,11 +367,6 @@
    "field-tactic": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (10 errors; first: typeclass instance problem is stuck, it is often due to metavariables HDiv (?m.47 k) K K /home/user/qou/folio/). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "MathlibExt/BostConnesCited.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "MathlibExt/CellularHodgeAndDolbeaultSplit.lean": {
    "field-class": 2,
@@ -584,11 +528,6 @@
    "pr": "#11573",
    "reason": "Gauss and Jacobi sums over a finite field: Mathlib's gaussSum and jacobiSum take a multiplicative character of a finite field F (the field structure supplies F^× as a cyclic group and the character orthogonality), so the binder is the hypothesis of the Mathlib API, not a division in this file."
   },
-  "MathlibExt/HasseDavenportTwo.lean": {
-   "field-class": 1,
-   "pr": "#11573",
-   "reason": "Hasse-Davenport for a character of order two over a finite field: Mathlib's gaussSum, jacobiSum and quadraticChar take a finite field F (cyclic F^×, the square-root count and the substitution x = (1+y)/2 need 2 invertible in F). The coefficient ring R stays a commutative domain."
-  },
   "MathlibExt/KZHolonomy/AlgebraicCurvatureAndBraidPerm.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
@@ -659,11 +598,6 @@
    "field-class": 1,
    "pr": "branch claude/sl2-spin-labels",
    "reason": "Hand-reviewed 2026-12-15 (qou-kd9k, owner tap 'A: both, build U_q layer'): the binder of the combined spin_labels statement, which only restates the two field-level classifications (Sl2Classification, UqSl2Classification)."
-  },
-  "MathlibExt/StarGramSchmidtOrth.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder. It identifies StarDot Gram-Schmidt with LatticeReduction.orth, which is defined over a field (it divides by the torus coordinates, with x / 0 = 0); over a ring Ring.inverse and division differ, so the identification is a statement about fields. The ring-level Gram-Schmidt is in StarGramSchmidt.lean."
   },
   "MathlibExt/Tetrahedron/KunibaOkadoTriad.lean": {
    "field-class": 2,
@@ -754,8 +688,7 @@
    "reason": "non-resonance of c·(a+b+c') and c·(a+b) for c not the image of a rational is a statement about the integer roots of ad in a field: it separates them through K-linear root factors (nonResonant_of_int_roots, FuchsianFormal), which needs K to be a field of characteristic zero"
   },
   "QOU/BraidsAndKnots/GammaGammaEndpointSelection.lean": {
-   "field-class": 17,
-   "field-tactic": 3,
+   "field-class": 16,
    "pr": "#11596",
    "reason": "Ordered remainder after qou-gg5r 1/5 to 5/5: the 1 < q <= 23/20 vertex-chain sign table, positivity and boundary lemmas (onZeroBoundary, strictlyInterior, full-twist invariance), the ElectronNotTwoPhoton-bound neutral-pair factorisation and the master theorem stay over an ordered field (hub ruling: sign tables that need an order may stay, with a reduced count). All algebra is over a commutative ring with IsUnit q (shrink-only entry)."
   },
@@ -763,16 +696,6 @@
    "field-class": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/BraidsAndKnots/RationalAssociator/KZTowerLowLevels.lean": {
-   "field-class": 1,
-   "pr": "qou-tnz5",
-   "reason": "same K-associator tower as KZTowerTarget (KZAssociatorExists K over a field K, from RationalAssociator.GroupLikeK); the file adds no division of its own"
-  },
-  "QOU/BraidsAndKnots/RationalAssociator/KZTowerTarget.lean": {
-   "field-class": 1,
-   "pr": "qou-tnz5",
-   "reason": "restates the K-associator tower GroupLikeKAssociatorTower K / AssocK K N / GLK K N of RationalAssociator.GroupLikeK and BaseChange, which are defined over a field K (the descent K ⊗ ℚ⟨X,Y⟩ → ℚ⟨X,Y⟩); the file adds no division of its own"
   },
   "QOU/BraidsAndKnots/SpinSectorMassFormula.lean": {
    "field-class": 1,
@@ -794,11 +717,6 @@
    "field-class": 6,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Free K L'). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/Confinement/KIndependenceNearOne.lean": {
-   "field-class": 1,
-   "pr": "#11409",
-   "reason": "the witness ε = min 1 (|r₀|/B) divides by a Lipschitz bound B that is an arbitrary positive element, not a unit of a general ordered ring"
   },
   "QOU/Confinement/QBetaIsospinHalfBlind.lean": {
    "field-class": 1,
@@ -858,11 +776,6 @@
    "field-class": 8,
    "pr": "#11549",
    "reason": "bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity are a GL₂ normal form over an ordered field: they divide by arbitrary nonzero entries (α, Δ, b − c, q + 1, det E) and build an explicit inverse; a ring version would need every pivot a unit. The rest of the file is already CommRing."
-  },
-  "QOU/Core/HasseDavenportProduct.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: F is the finite field of the Gauss sums (MulChar F C, AddChar F C, Fintype F); Hasse-Davenport is a statement about finite fields. The four binders are folded into one section variable."
   },
   "QOU/Core/HeckeBlockBondCubicY2111.lean": {
    "field-class": 1,
@@ -1311,23 +1224,6 @@
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/MassTheory/RacahSchultenGordonBoundary.lean": {
-   "field-class": 2,
-   "pr": "#11537",
-   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file closes the field engine at the boundary rows; the field statement qSchultenGordon_holds is the input the transfer evaluates at the generic point"
-  },
-  "QOU/MassTheory/RacahSchultenGordonHalf.lean": {
-   "field-class": 2,
-   "field-tactic": 30,
-   "pr": "#11537",
-   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the half-step part of the field engine that only checks the q-Zeilberger certificate by field_simp, used once at the generic point"
-  },
-  "QOU/MassTheory/RacahSchultenGordonProof.lean": {
-   "field-class": 5,
-   "field-tactic": 2,
-   "pr": "#11537",
-   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the field engine that only checks the q-Zeilberger certificate (division by [n] and q-q^-1), used once at the generic point"
-  },
   "QOU/MassTheory/TetraplecticNahmQuadraticClassification.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep final batch)",
@@ -1570,37 +1466,12 @@
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Ocneanu weights y2 = (q^4+q^2+1)/(q^2+1)^2 and y11 = q^2/(q^2+1)^2 on H2(q) are quotients by (q^2+1)^2, cleared with field_simp. Tried CommRing: 53 errors."
   },
-  "QOU/Observations/QCltMarkovCumulantBound.lean": {
-   "field-class": 3,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
   "QOU/Observations/QCltMarkovCumulantSlopeSharp.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
   },
-  "QOU/Observations/QCltMarkovCumulants.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
   "QOU/Observations/QCltMarkovCumulantsAllOrders.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovCumulantsGeneral.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovFourthMoment.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovGapFactor.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
@@ -1612,11 +1483,6 @@
    "reason": "Ordered-field argument: the AM-GM bound 2 <= q + q^-1 and delta ne 0 for q > 0 divide by q and field_simp over a LinearOrder field K; it feeds the field-bound TL Markov trace (TLSpinChainMarkovTrace). Tried CommRing in place of Field: fails (inverses)."
   },
   "QOU/Observations/QCltMarkovSecondMoment.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovShift.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
@@ -1686,8 +1552,8 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (24 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/StandardModel/TransferMatrixLie.lean": {
-   "field-class": 2,
-   "field-tactic": 2,
+   "field-class": 1,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1761,17 +1627,17 @@
   "MathlibExt/DirichletApprox.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statement is about a number field K, its ring of integers and its infinite places (mixedEmbedding, normAtPlace, the integral basis); a number field is a field by definition, so there is no ring to restate it over. The pigeonhole itself is in the integer coordinates of the integral basis."
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of the lattice-ring theory: it shows that the infinite places of a number field K are places on its mixed space and that O_K is a lattice ring there with fraction field K, and it obtains Dirichlet approximation from the general PlaceNorm.exists_approx with the integral basis. The statements name K, its ring of integers and its places, so there is no ring to restate them over; the proofs are in PlaceNorm.lean and PlaceApprox.lean, over a commutative star ring."
   },
   "MathlibExt/NumberFieldReduction.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statements are about a number field K, its ring of integers, its infinite places and the mixed space K tensor R (mixedEmbedding, normAtPlace, K-linear independence of integral vectors); a number field is a field by definition, so there is no ring to restate it over. The Gram-Schmidt algebra itself is over any star ring, in StarGramSchmidt.lean."
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of reduction theory for a lattice ring: exists_siegel_cover and finite_quot are one-line applications of PlaceNorm.exists_siegel_cover and PlaceNorm.finite_quot (PlaceReduction.lean, over a commutative star ring and a domain R with fraction ring L). The statements name K, O_K, its infinite places and the mixed space, so there is no ring to restate them over."
   },
   "MathlibExt/NumberFieldSiegelFinite.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The finiteness property of Siegel sets is about a number field K, its ring of integers (norms of nonzero integers at least one, fractions of integers), its infinite places and the mixed space K tensor R; a number field is a field by definition, so there is no ring to restate it over."
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of the finiteness of Siegel sets for a lattice ring: finite_siegel_equiv and finite_siegel_equiv_denom apply PlaceNorm.finite_siegel_coords and PlaceNorm.finite_siegel_equiv_denom (PlaceSiegelFinite.lean, over a commutative star ring). The statements name K, O_K and GL_N(O_K), so there is no ring to restate them over."
   },
   "MathlibExt/SiegelSetGL.lean": {
    "field-class": 1,
@@ -2116,6 +1982,550 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
    "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "MathlibExt/BringTritangentOrbits.lean": {
+   "field-class": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: planes and points of contact are projective, a point is a scalar multiple of a listed one and the scalar is a quotient of coordinates, which need not exist over a domain. Probe over [CommRing] [IsDomain]: 57 errors, first: failed to synthesize HDiv K K ?m.202."
+  },
+  "MathlibExt/BringTritangentPlanes.lean": {
+   "field-class": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: planes and points of contact are projective, a point is a scalar multiple of a listed one and the scalar is a quotient of coordinates, which need not exist over a domain. Probe over [CommRing] [IsDomain]: 4 errors, first: failed to synthesize HDiv K K ?m.7467."
+  },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroup.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 3 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroupAnyField.lean": {
+   "field-class": 7,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 11 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/Automorphisms.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 38 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/BaseChangeDegree.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/BringGenus/CanonicalMap.lean": {
+   "field-class": 3,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 62 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/EqualCoordinates.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 5 errors, first: failed to synthesize Inv k."
+  },
+  "QOU/MathlibExt/BringGenus/FourierPoint.lean": {
+   "field-class": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 3 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/LocalContact.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/LowDegree.lean": {
+   "field-class": 10,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 78 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/LowDegreeModel.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperelliptic.lean": {
+   "field-class": 10,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 22 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperellipticAnyField.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 10 errors, first: failed to synthesize DivisionRing K."
+  },
+  "QOU/MathlibExt/BringGenus/PermutationAutomorphisms.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 78 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/PlaceOrders.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/PlacesOfPoints.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 59 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/PointsAtPlaces.lean": {
+   "field-class": 9,
+   "field-tactic": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 44 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/PoleDegree.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 71 errors, first: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached."
+  },
+  "QOU/MathlibExt/BringGenus/SectionDegree.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassCanonical.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 33 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassLocal.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 40 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassPoints.lean": {
+   "field-class": 8,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 45 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean": {
+   "field-class": 7,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 9 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassValues.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Adapted.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/Plucker/Different.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 7 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/Plucker/DivDx.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Extend.lean": {
+   "field-class": 3,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize DivisionRing K."
+  },
+  "QOU/MathlibExt/Plucker/Local.lean": {
+   "field-class": 4,
+   "field-tactic": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/Plucker/Main.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 26 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Places.lean": {
+   "field-class": 6,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 52 errors, first: Type mismatch (algebraMap k[X] (RatFunc k)) (derivative p)."
+  },
+  "QOU/MathlibExt/Plucker/RatFuncDeriv.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 6 errors, first: Type mismatch quotDeriv p q."
+  },
+  "QOU/MathlibExt/Plucker/Weight.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 89 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Wronskian.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 8 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
+   "field-class": 2,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 76 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 74 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringRulings.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTheta.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCover.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 97 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCoverOrders.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field E."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicStabilizer.lean": {
+   "field-class": 4,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 18 errors, first: failed to synthesize Field E."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/DoubleCover.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 80 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPointCounts.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 39 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPoints.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointCover.lean": {
+   "field-class": 2,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointSymmetry.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourMaximal.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 53 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder120.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 89 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 82 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Differential.lean": {
+   "field-class": 7,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 80 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Hurwitz.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 20 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60PowerSums.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
+   "field-class": 8,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 61 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 69 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PlaceOrbits.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 39 errors, first: failed to synthesize DivisionRing K."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointDivisors.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointValues.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 19 errors, first: failed to synthesize Field E."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuadraticOverLine.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 25 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuotientByGroup.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/RamifiedOrders.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field L."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Signature.lean": {
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: no field binder; the counts are field_simp in the Hurwitz bound 1 - sum 1/a_i >= 1/42, proved in the ordered field Q with linarith, an order construct the base-ring rule exempts. Restating it over N with denominators cleared is tracked in the bean."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 79 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCurves.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveOrders.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 33 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveSignature.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 55 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveWeierstrass.lean": {
+   "field-class": 15,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 17 errors, first: failed to synthesize Field k."
+  },
+  "HeckeTemperleyLieb/SpechtRecognition.lean": {
+   "field-class": 1,
+   "pr": "ring versions of the Specht and Springer files (refs #18078)",
+   "reason": "One corollary, iso_specht_of_signVec: over a field the condition that a linear form takes the value 1 at v becomes v != 0, which is false over a ring (v = 2 in Z). The theorem itself, iso_specht_of_signVec_ring, is over any commutative ring with n! a unit."
+  },
+  "MathlibExt/HasseDavenportNorm.lean": {
+   "field-class": 1,
+   "pr": "qou-hdp1 slice C (Hasse-Davenport absolute values)",
+   "reason": "Only exists_pow_eq_one_of_lhs_eq_mul_rhs keeps [Field K] [NumberField K]: it is Kronecker's theorem (NumberField.Embeddings.pow_eq_one_of_norm_eq_one), which needs every conjugate of R, and the conjugates are the images under the embeddings K -> C only for a finite extension of Q. The finite field F is a finite integral domain (field structure derived), and every other value ring is a commutative domain."
+  },
+  "MathlibExt/NormBound.lean": {
+   "field-class": 1,
+   "pr": "qou-hdp1 (Jakubec route, norm step)",
+   "reason": "The statement is about a number field K and its norm N_{K/Q}, whose product over the embeddings into C (Algebra.norm_eq_prod_embeddings) needs a separable field extension; there is no ring version of the conjugate product."
+  },
+  "QOU/MathlibExt/CurveRH/BringZeta.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/ConstExtGalois.lean": {
+   "field-class": 10,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/Main.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/OneField.lean": {
+   "field-class": 7,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+  },
+  "QOU/MathlibExt/Bombieri/TwistedNoDec.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F."
+  },
+  "QOU/MathlibExt/WeilLowerBound/NoDec.lean": {
+   "field-class": 5,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F."
+  },
+  "QOU/MathlibExt/CurveRH/ConstantDescent.lean": {
+   "field-class": 5,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/LocalZeta.lean": {
+   "field-class": 2,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/RationalPlace.lean": {
+   "field-class": 6,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/RecipRoots.lean": {
+   "field-class": 3,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "QOU/MathlibExt/CurveRH/Statement.lean": {
+   "field-class": 2,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "MathlibExt/QuantumCasimir/ClassicalSimplicity.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: dual bases of two subspaces that a form pairs without radical (false over Z for the form 2xy), and the simplicity of highest-weight modules of g, false over k[t]. The Casimir computation itself is over a commutative ring."
+  },
+  "MathlibExt/QuantumCasimir/CanonicalElement.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: one section, for the existence of a dual system of a form with a radical. It needs a complement of the image, and Z with the form 2xy has none. The rest of the file is over a commutative ring, with the dual system as data."
+  },
+  "MathlibExt/QuantumCasimir/Simplicity.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: one section, whose conclusion is that a highest-weight module is simple. This is false over a ring that is not a field, since an ideal of scalars gives a submodule."
+  },
+  "BraidKnotOctonion/JimboRangeAtOne.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: the dimension of the algebra generated by Jimbo's braidings does not depend on q and is the sum of the squares of the numbers of tableaux. A dimension, and semisimplicity of the Hecke algebra, which fails over a ring with a non-invertible quantum integer."
+  },
+  "MathlibExt/QuantumCasimir/AllTypes.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: the field L that contains q and the field k for q = 1. The conclusions (highest-weight modules are simple and determined by the weight, complete reducibility) fail over k[t] (see QuantumWeightReducibility.lean). The specialisation at q is stated for every commutative Q-algebra."
+  },
+  "MathlibExt/QuantumCasimir/WeylInvariance.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: only the final theorem, over the field L that contains q and the field k for q = 1. It includes complete reducibility and simplicity, false over k[t]. The invariance of the multiplicities under reflections is over any commutative ring in which the quantum integers are units."
+  },
+  "BraidKnotOctonion/ModulePieces.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: every finite-dimensional sl2-module is a sum of images of idempotents of tensor powers. This is complete reducibility, false over Z and over k[t] (see QuantumWeightReducibility.lean)."
+  },
+  "BraidKnotOctonion/SymPowerModel.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: one section, the symmetriser (it divides by n!) and the existence of a simple summand of every highest weight. The operators on words are over a commutative ring."
+  },
+  "BraidKnotOctonion/MatrixPrimitive.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: dimensions of the spaces of highest-weight vectors, and complete reducibility of finite-dimensional sl_n-modules, false over Z and over k[t]. The construction of the highest-weight vectors (MatrixMinors.lean) and the leading term (MatrixDominance.lean) are over commutative rings."
+  },
+  "BraidKnotOctonion/SymmetricRange.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: one section: the ranks of the images of symmetrisers, and a retraction built from equality of dimensions. Equal ranks do not give equal submodules over Z."
+  },
+  "MathlibExt/QuantumCasimir/Deformation.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: the deformation W is over a principal ideal domain; the field k is for the given module V only, which has to be a direct sum of simple modules."
+  },
+  "MathlibExt/InjectiveIntertwiner.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: an injective map of largest rank in a space of intertwiners, by comparison of dimensions and complements of kernels. A submodule over a ring need not have a complement."
+  },
+  "MathlibExt/SaturatedReduction.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: the base ring is a principal ideal domain O; the field k is its residue field, where the dimension is taken."
+  },
+  "MathlibExt/QuantumCasimir/Comparison.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: two finite-dimensional modules at q and q' with the same weight multiplicities have matching simple summands. This is complete reducibility, false over k[t]."
+  },
+  "MathlibExt/LiftedIntertwiner.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: the base ring is a principal ideal domain O; the field k is its residue field, where dimensions are compared."
+  },
+  "BraidKnotOctonion/RowsComparison.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: the comparison of a classical and a quantum module with the same weight multiplicities uses complete reducibility on both sides, false over k[t]."
+  },
+  "BraidKnotOctonion/RowsSeparate.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: finitely many maps to the modules of polynomials separate the vectors of a finite-dimensional module. It uses complete reducibility and a descending chain of subspaces."
+  },
+  "BraidKnotOctonion/Topology/PL/Seifert/ColourSystem.lean": {
+   "field-class": 1,
+   "pr": "branch claude/seifert-genus-lower-bound-2026-12-23 (bean qou-t0no)",
+   "reason": "Hand-reviewed 2026-12-23: the comparison of colourings with solutions is over any commutative ring; only the last two theorems (finite dimension, lower bound by the span of the determinant) are over a field. The ring statement is false: over Z the 1 x 1 system with determinant 2 T - 1 has span 1, but 2 y(k+1) = y(k) has only the solution 0 in functions Z -> Z, and the cokernel Z[1/2] is not finitely generated. The final results (GenBraid/ConwayGenus.lean) are over Z and every commutative ring."
+  },
+  "MathlibExt/LaurentCokernel.lean": {
+   "field-class": 1,
+   "pr": "branch claude/seifert-genus-lower-bound-2026-12-23 (bean qou-t0no)",
+   "reason": "Hand-reviewed 2026-12-23: the dimension of the cokernel of a square matrix over K[T, T^-1] is computed from its Smith normal form, which needs K[T, T^-1] to be a principal ideal ring, so K a field. The ring statement is false: over Z the 1 x 1 system with determinant 2 T - 1 has span 1, but 2 y(k+1) = y(k) has only the solution 0 in functions Z -> Z, and the cokernel Z[1/2] is not finitely generated."
+  },
+  "MathlibExt/LaurentSystem.lean": {
+   "field-class": 1,
+   "pr": "branch claude/seifert-genus-lower-bound-2026-12-23 (bean qou-t0no)",
+   "reason": "Hand-reviewed 2026-12-23: the pairing, the solution space and its description as a dual module are over any commutative ring; only the finiteness and the lower bound for the dimension are over a field. The ring statement is false: over Z the 1 x 1 system with determinant 2 T - 1 has span 1, but 2 y(k+1) = y(k) has only the solution 0 in functions Z -> Z, and the cokernel Z[1/2] is not finitely generated."
+  },
+  "MathlibExt/CategoryTheory/Linear/Regular.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: one section, decomposition into indecomposables with multiplicities. Induction on the dimension of End, and Schur's lemma, which needs an algebraically closed field. Direct sums and generalised inverses are over a commutative ring."
+  },
+  "HeckeTemperleyLieb/FusionGraphOfFunctor.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the graph of multiplicities of a self-adjoint functor. Multiplicities are dimensions of Hom spaces, and their symmetry is Schur's lemma over an algebraically closed field."
+  },
+  "HeckeTemperleyLieb/KirillovOstrikEveryLevel.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the classification is stated by dimensions of Hom spaces and uses the graph of multiplicities, so it needs an algebraically closed field. The combinatorics of the graphs is over the integers."
+  },
+  "HeckeTemperleyLieb/KirillovOstrikTypeD.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the statement in terms of dimensions of Hom spaces. The construction is over any commutative ring in OrderTwoAlgebra.lean and TLGluedTypeD.lean."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",

@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T06:37:20.615226+00:00",
-  "commitSha": "439a4f133ba70d86a484ac5edd502af6be4ec056",
+  "computedAt": "2026-12-23T11:33:07.246258+00:00",
+  "commitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
   "assertions": [
     {
       "name": "no_existing_candidate_predicts_c_3_eq_neg_2_structurally",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 637,
+  "durationMs": 2274,
   "computation": "qbeta-c3-candidate-audit",
   "scriptFile": "qbeta_c3_candidate_audit.py",
-  "scriptHash": "9340fac1f28b",
-  "scriptCommitSha": "439a4f133ba70d86a484ac5edd502af6be4ec056",
+  "scriptHash": "58f3ecb165a0",
+  "scriptCommitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -129,7 +129,7 @@
       "c_3_status": "empirical near-match; no structural derivation",
       "candidates_predicting_c3_neg_2_structurally": 0,
       "empirical_c3_target": -2,
-      "j_hopf_q0_value": -2.043706208532522
+      "j_hopf_q0_value": "-2.0437062085325219894020193356773883097682139607135"
     }
   }
 }

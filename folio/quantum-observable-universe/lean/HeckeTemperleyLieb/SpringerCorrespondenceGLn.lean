@@ -54,8 +54,8 @@ Jordan type), which is what makes (iii) and (iv) compatible.
 
 ## Base ring (§7c)
 
-`GL_n(k)` is the group of units of `Module.End k (Fin n → k)`, `k` the algebraically closed
-field of the source. Cohomology and representations
+`GL_n(k)`, unipotent elements, conjugation and `hasJordanType_conj` are over any commutative ring
+`k`. `SpringerData` and `SpringerThm21` take for `k` the algebraically closed field of the source. Cohomology and representations
 are over a field `C` standing for `Q̄_ℓ`, `ℓ ≠ char k` (the `ell` fields): `C` is any
 algebraically closed field of characteristic `0`, and the source's statement is the instance
 `C = AlgebraicClosure ℚ_[ℓ]`. `C` is a parameter rather than that closure only because
@@ -68,7 +68,11 @@ namespace QOU.Springer
 
 open QOU.BraidKnot.Specht Module
 
-variable (k : Type) [Field k] (n : ℕ)
+section Ring
+
+/-! `GL_n`, unipotent elements and conjugation make sense over any commutative ring. -/
+
+variable (k : Type) [CommRing k] (n : ℕ)
 
 /-- `GL_n(k)`, the units of `End(k^n)`. -/
 abbrev GLn : Type := LinearMap.GeneralLinearGroup k (Fin n → k)
@@ -132,6 +136,8 @@ theorem hasJordanType_conj (g : GLn k n) {x : Unipotent k n} {μ : YoungDiagram}
   rw [hr]
   exact LinearEquiv.finrank_map_eq (LinearMap.GeneralLinearGroup.generalLinearEquiv k _ g) _
 
+end Ring
+
 /-- Two representations of one group are isomorphic. -/
 def RepEquivalent {C G V W : Type} [CommRing C] [Group G] [AddCommGroup V] [Module C V]
     [AddCommGroup W] [Module C W] (ρ : Representation C G V) (σ : Representation C G W) : Prop :=
@@ -174,7 +180,7 @@ structure SpringerData (k : Type) [Field k] [IsAlgClosed k] (n : ℕ) (C : Type)
 
 attribute [instance] SpringerData.acg SpringerData.mod SpringerData.fin
 
-variable [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
+variable {k : Type} [Field k] [IsAlgClosed k] {n : ℕ} {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
 
 /-- The top Springer representation `H^{2d_x}(𝓑_x)`. -/
 abbrev SpringerData.top (S : SpringerData k n C) (x : Unipotent k n) :
@@ -182,7 +188,7 @@ abbrev SpringerData.top (S : SpringerData k n C) (x : Unipotent k n) :
   S.act x (2 * S.dim x)
 
 /-- `H ≅ S^μ` as `S_n`-modules, `S_n` acting on `M^μ` through `Fin n ≃ Fin |μ|`. -/
-def IsoToSpecht {V : Type} [AddCommGroup V] [Module C V]
+def IsoToSpecht {C : Type} [CommRing C] {V : Type} [AddCommGroup V] [Module C V]
     (ρ : Representation C (Equiv.Perm (Fin n)) V) (μ : YoungDiagram) (h : n = nOf μ) :
     Prop :=
   ∃ e : V ≃ₗ[C] SpechtSubmodule (k := C) μ, ∀ σ v,

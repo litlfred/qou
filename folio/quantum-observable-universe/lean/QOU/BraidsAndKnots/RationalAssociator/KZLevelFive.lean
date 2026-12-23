@@ -6,7 +6,7 @@ import QOU.BraidsAndKnots.RationalAssociator.ExplicitLevelFive
 The cited result `KZAssociatorExists K` (Drinfeld 1991 §5; Drinfeld 1990 §2) asserts that for
 every `N ≥ 2` there is a `K`-associator modulo `N` for the exponential `expHalfTrunc N`, that is
 `exp(X/2)` truncated at degree `N`, which is group-like modulo `FF2K K N`. This file proves the
-cases `N = 2, 3, 4, 5` over every field `K` of characteristic zero (every field with an
+cases `N = 2, 3, 4, 5` over every commutative `ℚ`-algebra `K` (every field with an
 `Algebra ℚ K` structure), with no analysis: each is the base change `1 ⊗ Φ` of an explicit
 rational associator.
 
@@ -38,28 +38,28 @@ theorem assocU4_two : AssocU4 2 (expHalfTrunc 2) (phiPoly (1 / 24)) := by
 theorem GL_two (c : ℚ) : GL 2 (phiPoly c) :=
   FF2_anti (by norm_num : 2 ≤ 3) (GL_three c)
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
-/-- **The KZ hypothesis at level `2`.** Over every field `K` there is a group-like
+/-- **The KZ hypothesis at level `2`.** Over every commutative `ℚ`-algebra `K` there is a group-like
 `K`-associator modulo `2` for `expHalfTrunc 2`: the base change of `1 + [X, Y]/24`. -/
 theorem kzLevel_two :
     ∃ Ψ : K ⊗[ℚ] F2, AssocK K 2 (expHalfTrunc 2) Ψ ∧ GLK K 2 Ψ :=
   ⟨(1 : K) ⊗ₜ phiPoly (1 / 24), assocK_of_assocU4 assocU4_two, GLK_of_GL (GL_two _)⟩
 
-/-- **The KZ hypothesis at level `4`.** Over every field `K` there is a group-like
+/-- **The KZ hypothesis at level `4`.** Over every commutative `ℚ`-algebra `K` there is a group-like
 `K`-associator modulo `4` for `expHalfTrunc 4`: the base change of `1 + [X, Y]/24`. -/
 theorem kzLevel_four :
     ∃ Ψ : K ⊗[ℚ] F2, AssocK K 4 (expHalfTrunc 4) Ψ ∧ GLK K 4 Ψ :=
   ⟨(1 : K) ⊗ₜ phiPoly (1 / 24), assocK_of_assocU4 assocU4_four, GLK_of_GL (GL_four _)⟩
 
-/-- **The KZ hypothesis at level `5`.** Over every field `K` there is a group-like
+/-- **The KZ hypothesis at level `5`.** Over every commutative `ℚ`-algebra `K` there is a group-like
 `K`-associator modulo `5` for `expHalfTrunc 5`: the base change of `Φ₅`. -/
 theorem kzLevel_five :
     ∃ Ψ : K ⊗[ℚ] F2, AssocK K 5 (expHalfTrunc 5) Ψ ∧ GLK K 5 Ψ :=
   ⟨(1 : K) ⊗ₜ phi5Poly, assocK_of_assocU4 assocU4_five, GLK_of_GL GL_five⟩
 
 variable (K) in
-/-- **The KZ hypothesis at levels `2` to `5`.** For every field `K` with `Algebra ℚ K` and every
+/-- **The KZ hypothesis at levels `2` to `5`.** For every commutative `ℚ`-algebra `K` and every
 `N` with `2 ≤ N ≤ 5` there is a `K`-associator modulo `N` for `expHalfTrunc N`, group-like
 modulo `FF2K K N`. This is the statement of `KZAssociatorExists K` restricted to `N ≤ 5`. -/
 theorem kzAssociatorExists_le_five : ∀ N : ℕ, 2 ≤ N → N ≤ 5 →

@@ -8,10 +8,10 @@ import QOU.LiftingDescent.DeformationClasses
 /-!
 # The undeformed sheaf deformation
 
-For a sheaf `𝒪` of commutative algebras over a field `k`, power series with coefficients in `𝒪` are
+For a sheaf `𝒪` of flat commutative algebras over a Noetherian ring `k`, power series with coefficients in `𝒪` are
 a sheaf deformation of `𝒪` over `k[[X]]` (`SheafDeformation.series`), so the definitions of
-`QOU.LiftingDescent.DeformationClasses` are inhabited for every `𝒪`. The hypotheses `IsDomain k`,
-`IsArtinianRing k` say that `k` is a field.
+`QOU.LiftingDescent.DeformationClasses` are inhabited for every such `𝒪`. Flatness
+is necessary, since `𝒪 = 𝒪[[X]]/(X)`, and it is automatic over a field.
 
 No `sorry`, no axiom, no empirical input.
 
@@ -82,14 +82,15 @@ theorem series_hasGluing {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k} (h : HasG
     exact e'
 
 /-- **The undeformed sheaf deformation** `𝒪[[X]]`. -/
-noncomputable def SheafDeformation.series [IsDomain k] [IsArtinianRing k]
-    (𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k) (h : HasGluing ⊤ (asAlg 𝒪)) :
+noncomputable def SheafDeformation.series [IsNoetherianRing k]
+    (𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} k) (h𝒪 : IsFlatPresheaf k 𝒪)
+    (h : HasGluing ⊤ (asAlg 𝒪)) :
     SheafDeformation (Ideal.span {(PowerSeries.X : PowerSeries k)}) (atZero 𝒪) where
   A := LiftingDescent.series 𝒪
   π T := Series.eval k (𝒪.obj T)
   π_map _ x := Series.eval_map k _ _ x
   gluing := series_hasGluing h
   locally_formal := ⟨PUnit, fun _ => ⊤, iSup_const, fun _ T _ =>
-    isAdicDeformation_series k (𝒪.obj (op T))⟩
+    h𝒪.isAdicDeformation_series (op T)⟩
 
 end QOU.LiftingDescent

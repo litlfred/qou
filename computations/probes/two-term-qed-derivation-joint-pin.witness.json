@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:37:17.269847+00:00",
-  "commitSha": "69014090c7d5c1c84a82627717e22b3bb4ab7081",
+  "computedAt": "2026-12-23T10:50:18.582002+00:00",
+  "commitSha": "9e69d5d9d37c97d6401388f273f185bfad0a762c",
   "assertions": [
     {
       "name": "alpha_pin_near_proton_pin",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4996,
+  "durationMs": 13348,
   "computation": "two-term-qed-derivation-joint-pin",
   "scriptFile": "two_term_qed_derivation_joint_pin_probe.py",
-  "scriptHash": "1474344edf18",
-  "scriptCommitSha": "69014090c7d5c1c84a82627717e22b3bb4ab7081",
+  "scriptHash": "2d28af43f514",
+  "scriptCommitSha": "9e69d5d9d37c97d6401388f273f185bfad0a762c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

@@ -17,20 +17,20 @@ opposite one-dimensional slice and the criterion behind both.
   flavour column `(1³)`.
 
 Together with `singlet_exterior_iff` this gives both one-dimensional slices of the pairing
-`λ ↔ λ′`. The mixed shape `(2,1)` is two-dimensional on each side and is not covered here.
+`λ ↔ λ′`.
 
-## Cited results
+## The general pairing
 
-The general statement, that the q-exterior algebra of colour ⊗ flavour decomposes as
-`⊕_λ V_λ ⊗ V_{λ′}` under `U_q(gl_m) × U_q(gl_n)`, is quantum skew Howe duality. It is cited,
-not proved, because the library has no `U_q(gl_m)`-module category to state it in.
+The general statement, that the q-exterior states of colour ⊗ flavour decompose as
+`⊕_λ (π_T C) ⊗ (π_{T′} F)` on any number of strands, is quantum skew Howe duality. It is proved in
+`BraidKnotOctonion.SkewHowe.SkewHowe` (`QOU.SkewHowe.quantum_skew_howe_duality`).
 The Hecke involution `σ ↦ −σ⁻¹` used above is Jimbo's.
 
 No numerical input enters any proof. Coefficients lie in an arbitrary commutative ring `K`, with
 `c⁻¹` read as `Ring.inverse c`.
 -/
 
--- Ref: [cautis-kamnitzer-morrison2014] S. Cautis, J. Kamnitzer, S. Morrison, Webs and quantum skew Howe duality, Math. Ann. 360 (2014). Cited result: quantum skew Howe duality (Thm 4.2.2 / §4).
+-- Ref: [cautis-kamnitzer-morrison2014] S. Cautis, J. Kamnitzer, S. Morrison, Webs and quantum skew Howe duality, Math. Ann. 360 (2014). Quantum skew Howe duality (Thm 4.2.2 / §4).
 -- Ref: [jimbo1986] M. Jimbo, A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang–Baxter equation, Lett. Math. Phys. 11 (1986). The braiding `Ř` and its Hecke relation.
 -- Ref: [letzter2001] G. Letzter, Coideal subalgebras and quantum symmetric pairs (the coideal route).
 -- Ref: [kolb2014] S. Kolb, Quantum symmetric Kac–Moody pairs, Adv. Math. 267 (2014) (the coideal route).

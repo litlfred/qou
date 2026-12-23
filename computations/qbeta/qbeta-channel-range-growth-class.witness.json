@@ -174,13 +174,13 @@
     ]
   },
   "provenance": {
-    "headSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
+    "headSha": "a28252450767486fadd8e3273f745ef2d91914bd",
     "producer": "computations/qbeta/qbeta_channel_range_growth_class_probe.py",
-    "elapsed_s": 0.008
+    "elapsed_s": 0.046
   },
   "engine": "python",
-  "computedAt": "2026-12-23T06:26:15.600327+00:00",
+  "computedAt": "2026-12-23T09:30:35.506296+00:00",
   "scriptFile": "qbeta_channel_range_growth_class_probe.py",
-  "scriptHash": "c834ed42d734",
-  "commitSha": "3177f209b658fb8d7bd713fd1f0719233548995c"
+  "scriptHash": "f0d30af6dcdb",
+  "commitSha": "a28252450767486fadd8e3273f745ef2d91914bd"
 }

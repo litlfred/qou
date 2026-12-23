@@ -51,5 +51,3 @@ $$
 2(x + y)^{2} = m^{2}(1 - xy) .
 $$
 For each $y \ge 0$ this curve has at most one point with $x > 0$. At $y = 0$ it is the square strip $2x^{2} = m^{2}$ of item 5, and its only mirror-symmetric points $x = y$ are given by $x^{2}(8 + m^{2}) = m^{2}$.
-
-The identities in items 1, 2, 3 and 7 hold in any commutative ring in which $q$, $h$ and the elements divided by are units, and $2$ as well in item 2. The order is used only for the inequalities.
