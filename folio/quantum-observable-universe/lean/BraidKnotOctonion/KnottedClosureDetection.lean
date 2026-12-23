@@ -14,14 +14,15 @@ strands, every exponent `3` or `5` (`runWord`).
   Jones polynomial at `q = 2` is a product with one factor for each generator, by the Markov
   property, and the factors `67/256` (exponent `3`) and `1075/16384` (exponent `5`) lie strictly
   between `0` and `1`.
-* `exists_runWord_ne_zero`: a linear functional that is nonzero at `1` is nonzero on one of these
-  words, over any commutative ring without zero divisors in which `q ≠ q⁻¹`.
-* `knot_eigenbasis_detection`: for every shape with at most two rows, the component of its block in
-  the Markov trace is nonzero on one of these words.
+* `one_mem_of_runWord`: if a linear functional takes values in an ideal on all these words, its value
+  at `1` lies in that ideal, over any commutative ring in which `q - q⁻¹` is a unit.
+* `knot_eigenbasis_detection`: for every shape with at most two rows, the components of its block in
+  the Markov trace on these words generate an ideal containing the number of standard tableaux of
+  the shape. If that number is nonzero in the ring, one of the components is nonzero.
 
 ## Base ring (§7c)
 
-A commutative domain of characteristic zero in which `q` and all `1 - q^m`, `m ≠ 0`, are units. The
+Any nonzero commutative ring in which `q` and all `1 - q^m`, `m ≠ 0`, are units. The
 statement on the unknot has no ring; its proof specialises to `ℚ`.
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
@@ -130,28 +131,29 @@ theorem sigma_pow {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1) (m : �
       = coefA (q - qi) b • Hecke.σ R q qi m i + coefB (q - qi) b • 1 :=
   pow_pw (by rw [Hecke.σ_quadratic, hqi]) b
 
-/-- **Detection.** A linear functional that is nonzero at `1` is nonzero on one of the words. -/
-theorem exists_runWord_ne_zero {R : Type*} [CommRing R] [NoZeroDivisors R] {q qi : R}
-    (hqi : q * qi = 1) (ha : q - qi ≠ 0) : ∀ (m : ℕ) (ψ : Hecke R q qi m →ₗ[R] R), ψ 1 ≠ 0 →
-      ∃ c : ℕ → Bool, ψ (heckeWord q qi (runWord c m)) ≠ 0
-  | 0, ψ, h => ⟨fun _ => false, h⟩
+/-- **Detection.** If a linear functional takes its values at all the words in an ideal, then its value
+at `1` lies in that ideal. -/
+theorem one_mem_of_runWord {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1)
+    (ha : IsUnit (q - qi)) (I : Ideal R) : ∀ (m : ℕ) (ψ : Hecke R q qi m →ₗ[R] R),
+      (∀ c : ℕ → Bool, ψ (heckeWord q qi (runWord c m)) ∈ I) → ψ 1 ∈ I
+  | 0, _, h => h fun _ => false
   | m + 1, ψ, h => by
-    obtain ⟨b, hb⟩ : ∃ b, ψ (Hecke.σ R q qi (m + 1) (Fin.last m) ^ pw b) ≠ 0 := by
-      by_contra hne
-      push_neg at hne
-      have h3 := hne false
-      have h5 := hne true
-      rw [sigma_pow hqi, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul] at h3 h5
-      refine mul_ne_zero ha h ?_
-      rw [← det_eq (q - qi)]
-      linear_combination coefA (q - qi) false * h5 - coefA (q - qi) true * h3
-    obtain ⟨c, hc⟩ := exists_runWord_ne_zero hqi ha m
-      (ψ ∘ₗ (LinearMap.mulRight R (Hecke.σ R q qi (m + 1) (Fin.last m) ^ pw b))
-        ∘ₗ (heckeIncl R q qi m).toLinearMap) (by simpa using hb)
-    refine ⟨Function.update c m b, ?_⟩
-    rw [heckeWord_runWord_succ, runWord_congr (c' := c) m fun i hi =>
-      Function.update_of_ne hi.ne _ _, ex, Function.update_self]
-    exact hc
+    have hb : ∀ b, ψ (Hecke.σ R q qi (m + 1) (Fin.last m) ^ pw b) ∈ I := fun b => by
+      have := one_mem_of_runWord hqi ha I m
+        (ψ ∘ₗ (LinearMap.mulRight R (Hecke.σ R q qi (m + 1) (Fin.last m) ^ pw b))
+          ∘ₗ (heckeIncl R q qi m).toLinearMap) fun c => by
+        have hc := h (Function.update c m b)
+        rwa [heckeWord_runWord_succ, runWord_congr (c' := c) m fun i hi =>
+          Function.update_of_ne hi.ne _ _, ex, Function.update_self] at hc
+      simpa using this
+    have h3 := hb false
+    have h5 := hb true
+    rw [sigma_pow hqi, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul] at h3 h5
+    refine (Ideal.unit_mul_mem_iff_mem I ha).1 ?_
+    have e := I.sub_mem (I.mul_mem_left (coefA (q - qi) false) h5)
+      (I.mul_mem_left (coefA (q - qi) true) h3)
+    convert e using 1
+    linear_combination (-(ψ 1)) * det_eq (q - qi)
 
 /-! ## The closure is not the unknot -/
 
@@ -212,35 +214,42 @@ theorem runWord_ne_unknot (c : ℕ → Bool) (m : ℕ) :
 
 /-! ## The summands -/
 
-/-- The component of a block with a unit weight is nonzero on one of the words. -/
-theorem exists_component_ne_zero {R : Type*} [CommRing R] [IsDomain R] [CharZero R] (q : Rˣ)
+/-- `q - q⁻¹` is a unit. -/
+theorem isUnit_sub_inv {R : Type*} [CommRing R] (q : Rˣ) (hq : GenericUnits (q : R)) :
+    IsUnit ((q : R) - (↑q⁻¹ : R)) := by
+  have h2 := hq.isUnit (m := 2) (by norm_num)
+  rw [show rzpow (q : R) 2 = (q : R) ^ 2 by exact_mod_cast rzpow_natCast (q : R) 2] at h2
+  have e : (q : R) - (↑q⁻¹ : R) = -((↑q⁻¹ : R) * (1 - (q : R) ^ 2)) := by
+    linear_combination (-(q : R)) * Units.inv_mul q
+  rw [e]
+  exact ((Units.isUnit _).mul h2).neg
+
+/-- If the components of a block with a unit weight on all the words lie in an ideal, so does the
+number of standard tableaux of the block. -/
+theorem card_mem_of_component {R : Type*} [CommRing R] (q : Rˣ)
     (hq : GenericUnits (q : R)) {u : R} (hu : IsUnit u) (m : ℕ)
-    (ν : {ν : YoungDiagram // ν.cells.card = m + 1}) :
-    ∃ c : ℕ → Bool, u * (SeminormalRep.seminormalRepOf (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq m ν.2
-      (heckeWord (q : R) (↑q⁻¹ : R) (runWord c m))).trace ≠ 0 := by
-  have hqi : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
-  have ha : (q : R) - (↑q⁻¹ : R) ≠ 0 := fun h => by
-    have h2 := (hq.isUnit (m := 2) (by norm_num)).ne_zero
-    apply h2
-    rw [show rzpow (q : R) 2 = (q : R) ^ 2 by exact_mod_cast rzpow_natCast (q : R) 2]
-    linear_combination (-(q : R)) * h - hqi
+    (ν : {ν : YoungDiagram // ν.cells.card = m + 1}) (I : Ideal R)
+    (h : ∀ c : ℕ → Bool, u * (SeminormalRep.seminormalRepOf (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq
+      m ν.2 (heckeWord (q : R) (↑q⁻¹ : R) (runWord c m))).trace ∈ I) :
+    (Fintype.card (StandardYoungTableau ν.1) : R) ∈ I := by
   let ρ := SeminormalRep.seminormalRepOf (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq m ν.2
   let χ : Hecke R (q : R) (↑q⁻¹ : R) m →ₗ[R] R :=
     { toFun := fun x => (ρ x).trace
       map_add' := fun x y => by simp
       map_smul' := fun r x => by simp }
-  haveI : Nonempty (StandardYoungTableau ν.1) := inferInstance
-  have h1 : χ 1 ≠ 0 := by
-    show (ρ 1).trace ≠ 0
+  have h1 : χ 1 = (Fintype.card (StandardYoungTableau ν.1) : R) := by
+    show (ρ 1).trace = _
     simp
-  obtain ⟨c, hc⟩ := exists_runWord_ne_zero hqi ha m χ h1
-  exact ⟨c, mul_ne_zero hu.ne_zero hc⟩
+  rw [← h1]
+  exact one_mem_of_runWord (Units.mul_inv q) (isUnit_sub_inv q hq) I m χ fun c =>
+    (Ideal.unit_mul_mem_iff_mem I hu).1 (h c)
 
 /-- **`prop:knot-eigenbasis-detection`.** The Markov trace is a sum over the blocks `ν` of the Hecke
-algebra of `w_ν` times the character of `ν`. On `m + 2` strands, for every `ν` with at most two rows,
-some word `σ₁^{e₁} ⋯ σ_{m+1}^{e_{m+1}}` with exponents `3` and `5` has a nonzero component
-`w_ν χ_ν`; and the closure of every such word is a knot, one component, that is not the unknot. -/
-theorem knot_eigenbasis_detection {R : Type*} [CommRing R] [IsDomain R] [CharZero R] (q : Rˣ)
+algebra of `w_ν` times the character of `ν`. On `m + 2` strands let `ν` have at most two rows. The
+components `w_ν χ_ν` on the words `σ₁^{e₁} ⋯ σ_{m+1}^{e_{m+1}}` with exponents `3` and `5` generate an
+ideal that contains the number `f^ν` of standard tableaux of shape `ν`; so one of them is nonzero if
+`f^ν ≠ 0` in `R`. The closure of every such word is a knot, one component, that is not the unknot. -/
+theorem knot_eigenbasis_detection {R : Type*} [CommRing R] [Nontrivial R] (q : Rˣ)
     (hq : GenericUnits (q : R)) :
     ∃ T : HeckeCoset.MarkovTraceFamily R (q : R) (↑q⁻¹ : R)
         ((q : R) ^ 3 * Ring.inverse ((q : R) ^ 2 + 1)),
@@ -248,15 +257,25 @@ theorem knot_eigenbasis_detection {R : Type*} [CommRing R] [IsDomain R] [CharZer
         (∀ m x, T.tr m x = ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1}, w m ν.1
           * (SeminormalRep.seminormalRepOf (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq m ν.2 x).trace) ∧
         ∀ m, (∀ ν : {ν : YoungDiagram // ν.cells.card = m + 1 + 1}, ν.1.rowLen 2 = 0 →
-          ∃ c : ℕ → Bool, w (m + 1) ν.1 * (SeminormalRep.seminormalRepOf (q : R) (↑q⁻¹ : R)
-            (Units.mul_inv q) hq (m + 1) ν.2
-              (heckeWord (q : R) (↑q⁻¹ : R) (runWord c (m + 1)))).trace ≠ 0) ∧
+          (Fintype.card (StandardYoungTableau ν.1) : R) ∈ Ideal.span (Set.range fun c : ℕ → Bool =>
+            w (m + 1) ν.1 * (SeminormalRep.seminormalRepOf (q : R) (↑q⁻¹ : R)
+              (Units.mul_inv q) hq (m + 1) ν.2
+                (heckeWord (q : R) (↑q⁻¹ : R) (runWord c (m + 1)))).trace) ∧
+          ((Fintype.card (StandardYoungTableau ν.1) : R) ≠ 0 →
+            ∃ c : ℕ → Bool, w (m + 1) ν.1 * (SeminormalRep.seminormalRepOf (q : R) (↑q⁻¹ : R)
+              (Units.mul_inv q) hq (m + 1) ν.2
+                (heckeWord (q : R) (↑q⁻¹ : R) (runWord c (m + 1)))).trace ≠ 0)) ∧
           ∀ c, (∀ i j, (wordPerm (runWord c (m + 1))).SameCycle i j) ∧
             ¬ ReidemeisterEquiv (bc (runWord c (m + 1))) (bc ([] : List (Fin 0 × Bool))) := by
   obtain ⟨T, -, ht, hw, -⟩ := jones_markov_trace_closure q hq
   refine ⟨T, fun n ν => schurTwo (q : R) (↑q⁻¹ : R) ν
-    * Ring.inverse (((q : R) + (↑q⁻¹ : R)) ^ (n + 1)), ht, fun m => ⟨fun ν hν =>
-    exists_component_ne_zero q hq ((hw (m + 1) ν.1).2 hν) (m + 1) ν, fun c =>
-    ⟨sameCycle_runWord c _, runWord_ne_unknot c m⟩⟩⟩
+    * Ring.inverse (((q : R) + (↑q⁻¹ : R)) ^ (n + 1)), ht, fun m => ⟨fun ν hν => ⟨?_, fun h => ?_⟩,
+    fun c => ⟨sameCycle_runWord c _, runWord_ne_unknot c m⟩⟩⟩
+  · exact card_mem_of_component q hq ((hw (m + 1) ν.1).2 hν) (m + 1) ν _ fun c =>
+      Ideal.subset_span ⟨c, rfl⟩
+  · by_contra hne
+    push_neg at hne
+    exact h (Ideal.mem_bot.1 (card_mem_of_component q hq ((hw (m + 1) ν.1).2 hν) (m + 1) ν ⊥
+      fun c => Ideal.mem_bot.2 (hne c)))
 
 end QOU.SchurWeyl.KnottedClosureDetection

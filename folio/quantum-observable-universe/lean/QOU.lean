@@ -66,6 +66,9 @@ import BraidKnotOctonion.HeckeIntertwiner
 import BraidKnotOctonion.SiteReversal
 import MathlibExt.Polylog.DepthTwo
 import MathlibExt.SymmetricCasimir
+import MathlibExt.BringHodgeSplitting
+import MathlibExt.UqRankTwoFibre
+import MathlibExt.BringMirrorCohomology
 import MathlibExt.StereographicAlgebra
 import MathlibExt.MonopoleAlgebra
 import BraidKnotOctonion.HeckeCharacterTable
@@ -200,6 +203,9 @@ import BraidKnotOctonion.RibbonFramedTrace
 import BraidKnotOctonion.SchurWeylLetterSwap
 import BraidKnotOctonion.TensorTowerDecomposition
 import BraidKnotOctonion.TensorTowerDetection
+import BraidKnotOctonion.TensorTowerComplete
+import BraidKnotOctonion.TensorTowerTrace
+import BraidKnotOctonion.TensorTowerGeneral
 import BraidKnotOctonion.RSKSubstrateInstances
 import BraidKnotOctonion.RademacherReversible
 import BraidKnotOctonion.RamificationParityMonodromy
