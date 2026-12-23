@@ -13,6 +13,5 @@ Owner direction, 2026-12-22 21:59Z, verbatim: "No exceptions. Do everything as g
 Library claim arxiv-1107.5588v2#proposition:4.9 was cited with no Lean. Claimed by thread "Prove all temporarily approved results".
 
 ## Proved, not merged (2026-12-23)
-`MathlibExt/Cluster/QuantumMutation.lean`, `QuantumSpiderMove.lean` (`quantum_hamiltonian_eq`, `quantum_hamiltonian_conj`), `QuantumSpiderExample.lean`, on branch claude/project-thread-u2h2qw, commit d8f479bc0f. Any commutative ring, any outside graph, any realisation of the quantum torus in which the factors 1 + q^(2i+1) X_W are units.
-The graph enters through the classes of its edges and their pairing with the central face (`IsLocal`, `VectorMutation`); these are hypotheses, checked in an example, and not derived from a surface graph.
+On branch claude/project-thread-u2h2qw, commit 3467539bac, in `MathlibExt/Cluster/`: `QuantumMutation`, `QuantumSpiderMove`, `ConjugateSurfacePairing`, `QuantumSpiderGraph` (`spider_hamiltonian`), `QuantumSpiderTorus` (`form_transfer`, `isTorus_spider`, `spider_casimir`), `QuantumSpiderExample`. For the dimer covers of any bipartite ribbon graph with the face of the move, over any commutative ring, in any realisation of the quantum torus in which the factors 1 + q^(2i+1) X_F are units. The intersection form is derived from the cyclic orders of the graph.
 This bean closes when the PR merges (same PR as qou-klsh).
