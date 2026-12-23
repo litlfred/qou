@@ -157,8 +157,8 @@ theorem exists_cuspWeights (hwf : G.WellFormed)
     rw [linSL_smul, linSL_smul, e2, linSL_smul, h2, smul_smul, smul_smul]
     congr 1
     ring)
-  have h3 := hκ0 (i, m)
-  field_simp at hclosed
-  linear_combination hclosed
+  have h3 : κ (i, m) * (κ (i, m))⁻¹ = 1 := mul_inv_cancel₀ (hκ0 _)
+  linear_combination κ (i, m) ^ 2 * hclosed -
+    c ^ 2 * κ c' ^ 2 * (κ (i, m) * (κ (i, m))⁻¹ + 1) * h3
 
 end QOU.Core.CuspScaling
