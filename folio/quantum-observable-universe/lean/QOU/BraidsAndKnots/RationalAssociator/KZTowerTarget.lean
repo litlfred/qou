@@ -179,9 +179,8 @@ variable (K) in
 /-- **The KZ hypothesis, per level.** For every `N ≥ 2` there is a `K`-associator modulo `N`
 for the exponential `expHalfTrunc N`, group-like modulo `FF2K N`. For `K = ℂ` this is the
 content of Drinfeld's theorem that `Φ_KZ(t/(2πi))` satisfies inversion, the pentagon and the
-hexagon with `e^{t/2}` and is group-like; that theorem is **not** proved in this repository in
-this form (`AssociatorKZ.lean` builds `Φ_KZ` as an evaluated connection matrix, not as an element
-of `ℂ ⊗ ℚ⟨X, Y⟩` modulo degree `N`). No instance is declared. -/
+hexagon with `e^{t/2}` and is group-like; the instance for `ℂ` is
+proved in `QOU/Transcendental/BraidsAndKnots/NilAssociatorKZ.lean`. -/
 class KZAssociatorExists : Prop where
   exists_assoc : ∀ N : ℕ, 2 ≤ N →
     ∃ Ψ : K ⊗[ℚ] F2, AssocK K N (expHalfTrunc N) Ψ ∧ GLK K N Ψ
