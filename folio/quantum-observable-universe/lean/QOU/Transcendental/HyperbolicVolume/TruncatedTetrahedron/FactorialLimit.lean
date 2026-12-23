@@ -6,7 +6,7 @@ import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.FactorialGrowth
 Archimedean step: T3 tendsto_log_regFact
 
 -- Ref: [costantino2007] F. Costantino, 6j-symbols, hyperbolic structures and the volume
---   conjecture, Lemmas 3.6 and 3.10.
+--   conjecture, Lemmas 3.7 and 3.11.
 -/
 
 set_option autoImplicit false

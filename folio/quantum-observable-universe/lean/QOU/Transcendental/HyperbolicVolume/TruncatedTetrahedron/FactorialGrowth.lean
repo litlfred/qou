@@ -14,7 +14,7 @@ like `exp(-(n/π) Λ(πk/n))`, uniformly in `k`.
 Archimedean step: T3 exists_factorial_growth
 
 -- Ref: [costantino2007] F. Costantino, 6j-symbols, hyperbolic structures and the volume
---   conjecture, Lemma 3.6 (after Garoufalidis and Le).
+--   conjecture, Lemma 3.7 (after Garoufalidis and Le).
 -/
 
 set_option autoImplicit false

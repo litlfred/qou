@@ -9,7 +9,7 @@ occurs exactly once in each factorial `{Tᵢ + 1}!` and `{z + 1}!` of the `6j`-s
 that make the term vanish. It is split off here, and the remaining sum has terms of one phase.
 
 -- Ref: [costantino2007] F. Costantino, 6j-symbols, hyperbolic structures and the volume
---   conjecture, Proposition 3.7 and the proof of Theorem 3.9.
+--   conjecture, Proposition 3.8 and the proof of Theorem 3.9.
 -/
 
 set_option autoImplicit false

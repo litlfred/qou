@@ -12,7 +12,7 @@ Yano and of Ushijima, which the source cites and which is not proved here.
 Archimedean step: T3 tendsto_growth
 
 -- Ref: [costantino2007] F. Costantino, 6j-symbols, hyperbolic structures and the volume
---   conjecture, Theorems 1.2, 2.6 and 3.9.
+--   conjecture, Theorems 1.2, 2.5 and 3.9.
 -/
 
 set_option autoImplicit false
