@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
   "engineVersion": "numpy 2.5.5",
-  "computedAt": "2026-12-22T22:57:58.667550+00:00",
-  "commitSha": "d4222d2175c6a1a577bd05da4e17f3300a3e111d",
+  "computedAt": "2026-12-23T14:08:29.642794+00:00",
+  "commitSha": "a9b07362aeb8835f02ee167faa2a037353f9b083",
   "assertions": [
     {
       "name": "A1_convention_D_collapses_to_two_row_blocks",
@@ -18,7 +18,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "7 blocks, max dim 297, sum y.dim=1.000000000000, built 0.09s; reach by A: {4: 297, 5: 2002, 6: 13260, 7: 90440}"
+      "source": "7 blocks, max dim 297, sum y.dim=1.000000000000, built 0.14s; reach by A: {4: 297, 5: 2002, 6: 13260, 7: 90440}"
     },
     {
       "name": "A3_h12_reproduces_the_h6_h9_numbers",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 32,
+  "durationMs": 29,
   "computation": "four_body_term_and_the_h12_collapse_probe",
   "scriptFile": "four_body_term_and_the_h12_collapse_probe.py",
-  "scriptHash": "66fb9845849b",
-  "scriptCommitSha": "d4222d2175c6a1a577bd05da4e17f3300a3e111d",
+  "scriptHash": "04a5fe9dee3c",
+  "scriptCommitSha": "a9b07362aeb8835f02ee167faa2a037353f9b083",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,
@@ -118,7 +118,7 @@
       ],
       "largest": 297,
       "sum_y_dim": "1.000000000000000",
-      "build_seconds": "0.09",
+      "build_seconds": "0.14",
       "largest_block_by_A": {
         "4": 297,
         "5": 2002,
