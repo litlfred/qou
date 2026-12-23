@@ -144,9 +144,7 @@ theorem act_eq (x : TLFin K δ n) : ∀ (z : IPath A → K) (p : IPath A),
                exact h)
         · rw [dif_neg ht]
           have := i.2
-          split_ifs <;> first | omega | rfl | exact congrArg p.1 (by omega) |
-              (obtain rfl : t = i.val + 2 := by omega
-               exact h)
+          split_ifs <;> first | omega | rfl | exact congrArg p.1 (by omega)
       · rw [dif_neg (by rw [e]; exact hx), if_neg (show ¬ A ((tr n p).1 (pa i)) x from hx)]
     · rw [dif_neg h, if_neg (by rw [ha, hc]; exact h)]
   | algebraMap r =>
