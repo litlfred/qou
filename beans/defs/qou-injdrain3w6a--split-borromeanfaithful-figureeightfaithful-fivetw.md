@@ -1,12 +1,11 @@
 ---
 # qou-injdrain3w6a
-$schema: bean/1.0.0
 title: 'Split BorromeanFaithful, FigureEightFaithful, FiveTwoFaithful: drain 9 of per-theorem debt'
 status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T15:59:01Z
-updated_at: 2026-12-23T15:59:01Z
+updated_at: 2026-12-23T16:51:00Z
 ---
 
 Owner card 2026-12-23 15:57:54Z ("Add both, merge with the fifteen", DR-1857) admits a growth of 9 on the ratchet
@@ -17,3 +16,8 @@ FiveTwoFaithful. Temporary: owner ruling 2026-12-19, "Not permanent admit on str
 - each of the three files holds one archimedean statement; the algebra over ℤ[i], ℤ[ω] and the cubic ring lives outside QOU/Transcendental;
 - `scripts/transcendental-per-theorem-audit.py` shows debt 0 for the three files;
 - the baseline is shrunk, not grown.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+2026-12-23 17:05Z: done on branches lane2-uqcentre and lane2-torus, before any growth reached main. Each of the three theorems now also proves that every element except 1 moves every point of H^3 (placed_free), so each file has one archimedean statement; transcendental-per-theorem-audit gives debt 0 for all three. Close when the seventeen-set pull request merges.
