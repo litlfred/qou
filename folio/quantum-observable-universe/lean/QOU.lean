@@ -490,6 +490,8 @@ import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
+import MathlibExt.LaurentReciprocalQuadratic
+import MathlibExt.ShiftRecurrence
 import MathlibExt.EulerCharExactSequence
 import MathlibExt.LinearSimplices
 import MathlibExt.MayerVietorisChains
@@ -734,8 +736,14 @@ import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 import QOU.BraidsAndKnots.CupChangeOfGenerators
+import QOU.BraidsAndKnots.FigureEightJones
+import QOU.BraidsAndKnots.FigureEightJonesDegree
+import QOU.BraidsAndKnots.FigureEightReduction
+import QOU.BraidsAndKnots.FigureEightSymmetricOperator
+import QOU.BraidsAndKnots.StrongAJFigureEightTheorem
 import QOU.BraidsAndKnots.TraceSideCatalan
 import QOU.BraidsAndKnots.TranCables
+import QOU.BraidsAndKnots.TranCablesOrderOne
 import QOU.BraidsAndKnots.NguyenTranTorus
 import BraidKnotOctonion.BringHulekCraig
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
@@ -861,7 +869,14 @@ import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import MathlibExt.CupEigenspace
+import MathlibExt.InjectionMeasurable
+import MathlibExt.InjectionPairs
+import MathlibExt.PairPartitionWeight
+import MathlibExt.PairPatternWords
+import MathlibExt.QCommutationWord
+import MathlibExt.QPairWord
 import MathlibExt.SymplecticLefschetz
+import MathlibExt.TruncatedEdgeProduct
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.Sl2WeightBound
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
@@ -4260,6 +4275,7 @@ import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation.HoefsmitBS
 import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation.DWeightsAtOne
 import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation.HoefsmitBSqEqBracketThreeDivBracketTwoSq
 import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation.N2FactorEqBracketRatio
+import QOU.Transcendental.BraidsAndKnots.ClassicalMobiusEnergyOfCurve
 import QOU.Transcendental.BraidsAndKnots.MobiusEnergyClassicalLimit
 import QOU.Transcendental.BraidsAndKnots.MobiusFrobeniusKernelReal
 import QOU.Transcendental.BraidsAndKnots.MuonKashaevReading
@@ -6169,6 +6185,8 @@ import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoTerm
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TermCoeffLe
 import QOU.Transcendental.MathlibExt.QGevreyOrder.ThetaEqHalfGsBridge
 import QOU.Transcendental.MathlibExt.FaddeevIntegral
+import QOU.Transcendental.MathlibExt.InjectionStrongLaw
+import QOU.Transcendental.MathlibExt.MobiusEnergy
 import QOU.Transcendental.MathlibExt.RamanujanMaster.GrowthConditionSharp
 import QOU.Transcendental.MathlibExt.RatioEntireOfSameDivisor
 import QOU.Transcendental.MathlibExt.RigidityReductionScope
@@ -6954,6 +6972,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.Coc
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.EntryModular
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.EulerCubeInversion
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.OmegaSModularHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashReal
@@ -7201,6 +7220,7 @@ import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
 import QOU.Transcendental.Analysis.AnalyticImplicit
+import QOU.Transcendental.Analysis.BlitvicTwoParameterClt
 import QOU.Transcendental.Confinement.KKTMap
 import QOU.Transcendental.Confinement.StabilityIndexAnalytic
 import QOU.Transcendental.Confinement.StabilityIndexPhase
@@ -7223,4 +7243,5 @@ import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
+import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
