@@ -3613,6 +3613,8 @@ import QOU.BraidsAndKnots.ConnectedSum.WordPad
 import QOU.BraidsAndKnots.ConnectedSum.MoveStrand
 import QOU.BraidsAndKnots.ConnectedSum.Words
 import QOU.BraidsAndKnots.ConnectedSum.SumOfBraids
+import QOU.BraidsAndKnots.HomflySplit
+import QOU.BraidsAndKnots.ConnectedSum.ProductFormula
 import QOU.BraidsAndKnots.ConnectedSum.Unknot
 import BraidKnotOctonion.Topology.PL.FanDrop
 import BraidKnotOctonion.Topology.PL.InsertAll

@@ -17,7 +17,7 @@ position `q < k` runs straight past `B₂`, and a strand at a position `q > k` r
 In the side closure of `B` each of these straight runs lies, with its closing arc, in a plane of
 its own. So the arc can be pulled back, within that plane, until it goes up at the end of `B₁`
 (for `q < k`) or comes down at the start of `B₂` (for `q > k`). What is left is the picture of
-`GenBraid.exists_planeSplit`: the two side closures next to each other, joined along the strand
+`GenBraid.exists_splitAt`: the two side closures next to each other, joined along the strand
 at position `k`.
 
 ## What is a DEFINITION here
