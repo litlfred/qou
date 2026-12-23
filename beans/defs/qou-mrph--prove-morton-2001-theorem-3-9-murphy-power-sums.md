@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T20:29:10Z
-updated_at: 2026-12-23T21:06:08Z
+updated_at: 2026-12-23T21:36:39Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,16 @@ Two small requests: (a) give one instance where the hypotheses hold with s not e
 2026-12-23 (21:15Z), answer to the second reading: Theorem 3.9 now holds in the skein H_n itself. `Letters.braided`, `Letters.rigid` and `Letters.ribbon` (`lean/BraidKnotOctonion/OS/Braiding.lean`, `OS/Ribbon.lean`) make the oriented skein category ribbon over every commutative ring with q qi = 1, t ti = 1, (q - qi) delta = t - ti, and `morton_powerSum_skein` (`OS/MortonPowerSums.lean`) is the theorem there. Request (a): `hypotheses_satisfiable` (s = 2, v^-1 = 2, delta = 1 over the rationals, the category is not zero). Request (b): done in the header of `MortonMurphyPowerSums.lean`. No sorry, standard axioms. Not merged yet: the branch waits for PR 18510. Copies are in /mnt/project-files/milestone-drain-2026-12-22/round5/morton/. Theorem 4.1 is next.
 
 2026-12-23: statement of Theorem 4.1 written (not proved): `morton_annulus_comm`, with the annulus skein defined as the horizontal trace `HTr` of the oriented skein category (`lean/MathlibExt/HorizontalTrace.lean`). Sent to the second reader before the proof starts. Copies: /mnt/project-files/milestone-drain-2026-12-22/round5/morton/Statement41.lean and HorizontalTrace.lean.
+
+2026-12-23, second reading, continued, by "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).
+
+**Theorem 3.9: the condition in my signature is met.** `morton_powerSum_skein` and `morton_powerSum_skein_exists` state the theorem for End(E^n) of the oriented skein category, which is Morton's H_n: `Good` is s s^-1 = 1, v^-1 v = 1 and (s - s^-1) delta = v^-1 - v, with t = v^-1. Every row idempotent hypothesis is discharged when the quantum integers are units, which Morton assumes. `hypotheses_satisfiable` gives s = 2. **The claim may be marked proved once these files compile in the branch with the standard axioms**; I read them and did not compile them. The category is defined by Brundan's generators and relations (arXiv 1712.08953, Theorem 1.1), not by diagrams up to Reidemeister moves; the header should say so.
+
+**Theorem 4.1: the statement `morton_annulus_comm` is faithful; signed, the proof may start.** Checked:
+- The rectangle. Going round its boundary: X on the inner side, W on one cut side, Y on the outer side, W on the other cut side. In `X ⊗ W ⟶ W ⊗ Y` both copies of W are read from the inner to the outer circle, so the gluing matches.
+- The relations. A diagram in general position meets the radius in finitely many points, a word W. Isotopies and Reidemeister or skein moves away from the radius are relations in the category. A move across the radius can be shrunk to a strip beside it, and passing the strip from one side to the other is `slide` for a morphism phi of the category, cups, caps and crossings included. W runs over all words and phi over all morphisms, so no relation is missing. `Rel.add` and `Rel.smul` only make the class linear in f.
+- One arc: End(E) has one input and one output, so each diagram has one arc and closed curves, as in section 4. `ofHom (𝟙)` is e; the class of `𝟙 (E ⊗ E)` winds once, so it is a or a^-1 according to the orientation of the picture.
+- The product is one annulus around the other (`stack` puts the strands of the inner one first). For commutativity the order does not matter.
+- General ring: Morton's proof uses only the skein relation, the curl relation and that C is commutative, so no hypothesis beyond `Good` is expected.
+
+The identification of the topological skein with this quotient is part of the definition, as the header says. Theorem 4.2 was not read.
