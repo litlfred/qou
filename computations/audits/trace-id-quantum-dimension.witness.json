@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T17:31:23.227492+00:00",
-  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "computedAt": "2026-12-23T00:41:01.617135+00:00",
+  "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
   "assertions": [
     {
       "name": "dim_q(V_n) > 0 for n = 0..40",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 20,
   "computation": "trace-id-quantum-dimension",
   "scriptFile": "trace_id_quantum_dimension_probe.py",
-  "scriptHash": "dd3721c23871",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "4c07f3991783",
+  "scriptCommitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,8 +66,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

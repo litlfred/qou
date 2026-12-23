@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-06T06:52:46.418345+00:00",
-  "commitSha": "14f16b7d05582cbc533dfa96bbf9a624c728ae5d",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T00:41:26.634322+00:00",
+  "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
   "assertions": [
     {
       "name": "cached_y_lambda_agrees_with_independent_reference_count",
@@ -13,19 +13,19 @@
     },
     {
       "name": "cached_y_lambda_worst_relative_error",
-      "computed": "7.56475808105552825188174190817507290342901981525949185950083e-50",
+      "computed": "3.505558020328119826289623789535726318112960991204300853779171453566223e-51",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-15",
-      "source": "largest per-atom relative error across `sanity_check`; computed at mp.dps = 50, so the 1e-15 bar is well above the arithmetic floor rather than at it"
+      "source": "largest per-atom relative error across `sanity_check`; computed at 50 dps, so the 1e-15 bar is well above the arithmetic floor rather than at it"
     }
   ],
   "allPassed": true,
-  "durationMs": 82,
+  "durationMs": 215,
   "computation": "y-lambda-at-q0",
   "scriptFile": "y_lambda_at_q0_cache.py",
-  "scriptHash": "3f1bf04589e5",
-  "scriptCommitSha": "268feaabe20efb85124ba6cc162a937676269fec",
+  "scriptHash": "e812efc9db9a",
+  "scriptCommitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,14 +33,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -51,7 +49,7 @@
   "description": "Numeric cache of y_λ(q_0) at 50 dps for n ∈ {2, ..., 12}, evaluated from y-lambda-wenzl-bridge-symbolic-witness.json in parallel via multiprocessing.Pool. Pre-computes the expensive symbolic-to-numeric step so downstream consumers (delta_lambda_empirical_tabulation.py and other ρ_K Wedderburn-weighted formulas) can load instantly. Output strings trimmed to exactly 50 dps via mp.nstr.",
   "contentBlock": "prop:y-lambda-closed-form-wenzl-bridge",
   "parameters": {
-    "q_0": "1.10997858275138080759166909561076887987449912187357763605672",
+    "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
     "precision_dps": 50,
     "n_values": [
       2,
@@ -2658,9 +2656,9 @@
         "lambda": [
           12
         ],
-        "ref_y_at_q0": "0.003965758016123106798450454661379478028322498002157",
+        "ref_y_at_q0": "0.003965758016123106798450454661379478028322498002156713902194820100890176",
         "cached_y_at_q0": "0.0039657580161231067984504546613794780283224980021567",
-        "rel_err": "7.56475808105552825188174190817507290342901981525949185950083e-50",
+        "rel_err": "3.505558020328119826289623789535726318112960991204300853779171453566223e-51",
         "agrees_to_1e_minus_15": true
       }
     }
