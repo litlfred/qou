@@ -52,6 +52,7 @@ theorem hasseDavenportProduct_two (ρ χ : MulChar F ℂ)
   rw [HasseDavenport.gaussSum_mul_gaussSum_of_orderOf_eq_two hρ h0 h1 hψ hq]
   norm_num
 
+omit [IsDomain F] in
 /-- **Hasse–Davenport, order one (trivial).** -/
 theorem hasseDavenportProduct_one (ρ χ : MulChar F ℂ)
     (ψ : AddChar F ℂ) :
