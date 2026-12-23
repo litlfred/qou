@@ -26,7 +26,9 @@ open Set
 
 namespace QOU.FluidDynamics.DeTurckGluck
 
-/-- **DeTurck–Gluck, Theorem 1.** -/
+/-- **DeTurck–Gluck, Theorem 1.**
+
+Cited result: 0406276v1#theorem:1 -/
 theorem linkingIntegrals : LinkingIntegrals :=
   ⟨fun _ _ _ _ hγ hη hd _ h1 h2 => ⟨S3.link_leftInt hγ hη hd h1 h2, S3.link_parInt hγ hη hd h1 h2⟩,
     fun _ _ _ _ hγ hη hd => H3.link_parInt hγ hη hd⟩
