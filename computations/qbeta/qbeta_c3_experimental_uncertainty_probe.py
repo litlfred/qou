@@ -66,7 +66,10 @@ import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
-from qou_substrate.constants import M_E_MEV, M_N_MEV  # noqa: E402
+from qou_substrate.constants import M_E_MEV  # noqa: E402
+# The CODATA-vs-AME split below needs both values; the default M_N_MEV is
+# CODATA 2022 since the owner ruling of 2026-12-22, so AME is read by name.
+from codata_2022_source import M_N_MEV_AME_DERIVED as M_N_MEV  # noqa: E402
 from codata_constants import (  # noqa: E402
     M_P_MEV_VALIDATION, M_N_MEV_VALIDATION,
     M_P_MEV_VALIDATION_ERR, M_N_MEV_VALIDATION_ERR)

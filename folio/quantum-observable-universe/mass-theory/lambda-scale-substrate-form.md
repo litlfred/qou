@@ -7,4 +7,4 @@ $$
 
 *where $h = q - q^{-1}$ is the Hecke deformation. All odd-$h$ coefficients vanish by $q \leftrightarrow q^{-1}$ symmetry.*
 
-The partition spectrum at $H_4(q)$ is $p(4) = 5$. The half-symmetric count over conjugate pairs yields exactly $5/2$. This structurally derives the leading volume-density term. The evaluation of higher $h^2$ corrections remains an active research direction.
+The $q = 1$ value $5/2$ is $\sum_\lambda f^\lambda / 4 = 10/4$, from the dimensions $1, 3, 2, 3, 1$ of the irreducible $H_4$-modules; that it equals $p(4)/2$ is a coincidence. The link to the leading volume-density term is not shown here. The evaluation of higher $h^2$ corrections remains an active research direction.
