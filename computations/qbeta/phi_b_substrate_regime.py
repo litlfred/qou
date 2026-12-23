@@ -144,9 +144,9 @@ def main() -> int:
               f"   |q̃| = {mp.nstr(mp.fabs(qt_p), 4)}")
         check("bmap_q_is_inverse_q0", _relerr(mp.fabs(qq_p), 1 / q_p) < 1e-35,
               f"|e^(2pi i b_+^2)| = 1/q0  (rel {_relerr(mp.fabs(qq_p), 1 / q_p):.1e})")
-        dual_log10 = float(mp.log10(mp.fabs(qt_p)))
+        dual_log10 = mp.log10(mp.fabs(qt_p))
         check("dual_suppression_scale", -170 < dual_log10 < -155,
-              f"log10|q~| = {dual_log10:.1f} (expected ~ -164 = -4*pi^2/(t*ln10))")
+              f"log10|q~| = {float(dual_log10):.1f} (expected ~ -164 = -4*pi^2/(t*ln10))")
 
         # ---- S1: Φ_b(0) vs closed form (measured V4 constant at z = 0) ----
         cb = mp.mpc(0, 1) * (bp + 1 / bp) / 2
@@ -208,7 +208,7 @@ def main() -> int:
         # (numerical zero given dps=40) — i.e. the compact half IS Φ_b to 40 dps.
         check("S6_dual_face_suppressed_at_real_z", e_s6 < 1e-35,
               f"compact half-product vs Phi_b at z=u: rel {e_s6:.1e} "
-              f"(dual half ~ |q~|^(1/2) ~ 1e{int(dual_log10 // 2)})")
+              f"(dual half ~ |q~|^(1/2) ~ 1e{int(float(dual_log10) // 2)})")
 
         # ---- S7: anchor measurement at z = u (for the argument-scan probe) ----
         s7 = {}
@@ -262,7 +262,7 @@ def main() -> int:
                 "b_map": "b = sqrt(ln q0 / (2*pi)) * exp(+i*pi/4); q = exp(2*pi*i*b^2) = 1/q0",
                 "b_plus_proton": mp.nstr(bp, 30),
                 "abs_q_proton": mp.nstr(mp.fabs(qq_p), 30),
-                "log10_abs_dual_qtilde": dual_log10,
+                "log10_abs_dual_qtilde": mp.nstr(dual_log10, 30),
                 "anchor_log_phi_at_u": s7,
                 "verdict": verdict,
             },
