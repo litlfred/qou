@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-ulzdgk/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
-      },
-      "slug": "claude-project-thread-ulzdgk",
-      "branch": "claude/project-thread-ulzdgk",
-      "commit": "3c23895fb3ca2c92501b92999578997d8d48d7d8",
-      "builtAt": "2026-12-23T19:56:33Z",
-      "pr": 18500,
-      "title": "Twenty-two cited results proved or linked in Lean: modified traces, cellular algebras, central limit theorems"
-    },
-    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
@@ -32,10 +16,42 @@
       },
       "slug": "claude-project-thread-7qhxct",
       "branch": "claude/project-thread-7qhxct",
-      "commit": "72953db3a06249fb1011647229d9708955556ce9",
-      "builtAt": "2026-12-23T18:58:51Z",
+      "commit": "424c31e3c73672564533beca0335f277296efb30",
+      "builtAt": "2026-12-23T20:24:01Z",
       "pr": 18497,
       "title": "Seventeen cited or partial results proved in Lean: Hecke algebras, Demazure characters, Artin, Milnor, ideal gluings"
+    },
+    {
+      "@id": "./claude-project-thread-eqj6vt/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-eqj6vt/_build-record.json"
+      },
+      "slug": "claude-project-thread-eqj6vt",
+      "branch": "claude/project-thread-eqj6vt",
+      "commit": "e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a",
+      "builtAt": "2026-12-23T20:17:34Z",
+      "pr": 18384,
+      "title": "Beta decay inputs: what is proved about the step scale, the volume ratio and the \u00b3H/\u00b3He lattice step"
+    },
+    {
+      "@id": "./claude-status-notes-prose/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-status-notes-prose/_build-record.json"
+      },
+      "slug": "claude-status-notes-prose",
+      "branch": "claude/status-notes-prose",
+      "commit": "0161c0b25289baf32e800e61cda7eafba77d0541",
+      "builtAt": "2026-12-23T20:15:12Z",
+      "pr": 18494,
+      "title": "Refresh the q* values and reword status notes"
     },
     {
       "@id": "./claude-review-proof-text/",
@@ -52,22 +68,6 @@
       "builtAt": "2026-12-23T18:40:21Z",
       "pr": 18477,
       "title": "Clean up seven pages of proof text and re-read 93 review verdicts"
-    },
-    {
-      "@id": "./claude-project-thread-eqj6vt/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-eqj6vt/_build-record.json"
-      },
-      "slug": "claude-project-thread-eqj6vt",
-      "branch": "claude/project-thread-eqj6vt",
-      "commit": "f9c4329e8aeba8700995a568b5c996ef6e8ecdf0",
-      "builtAt": "2026-12-23T18:17:37Z",
-      "pr": 18384,
-      "title": "Beta decay inputs: what is proved about the step scale, the volume ratio and the \u00b3H/\u00b3He lattice step"
     },
     {
       "@id": "./claude-homological-shell-evidence/",
