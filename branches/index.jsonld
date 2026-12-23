@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-cos-resummation-no-go-1797990875/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-cos-resummation-no-go-1797990875/_build-record.json"
+      },
+      "slug": "claude-cos-resummation-no-go-1797990875",
+      "branch": "claude/cos-resummation-no-go-1797990875",
+      "commit": "9b713ec3545bda8b3522e72c339236386202f88b",
+      "builtAt": "2026-12-23T04:03:36Z",
+      "pr": 17935,
+      "title": "Prove no Hecke element has the cosine-resummation eigenphases"
+    },
+    {
       "@id": "./claude-project-thread-8unp5j/",
       "@type": [
         "prov:Entity",
