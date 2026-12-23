@@ -10,7 +10,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:40:00Z
-updated_at: 2026-12-23T18:10:28Z
+updated_at: 2026-12-23T19:42:46Z
 parent: qou-pcit
 ---
 
@@ -41,3 +41,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE ; the knot-layer thread,
 2026-12-23: branch claude/seifert-genus-lower-bound-2026-12-23 pushed. Proved: colouring determinant = Conway solution (Shadow.colourDet_eq); points beside strands (Seifert/PlanePaths.lean). Plan of the rest: /mnt/project-files/seifert-genus/lower-bound-plan.md. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-23: proved in Lean, PR #18487 (Lean only, contains #18482). deg of the Conway polynomial <= 1 - chi(S) for every connected Seifert surface (SeifertSurface.exists_conway, over Z); exact genus of closed positive braids and all torus links (seifertGenus_positive, seifertGenus_torus). Left: the paper blocks that still cite exact genera, prop:torus-link-t2n-genus first (paper text, owner card).
+
+#18487 (Lean) merged 2026-12-23 19:07Z. Text branch claude/torus-genus-paper-2026-12-23 waits for the owner's card.

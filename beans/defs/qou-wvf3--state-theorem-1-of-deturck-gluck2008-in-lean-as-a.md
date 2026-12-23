@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T19:33:17Z
+updated_at: 2026-12-23T19:42:46Z
 parent: qou-5vkl
 ---
 
@@ -39,3 +39,5 @@ Places that cite it:
 2026-12-23, second reader: "Prove cited information and knot results in Lean" (lane R5-N7, https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H). **Signed off: `DeTurckGluck.LinkingIntegrals` at 45c0392f8f matches Theorem 1 of arXiv math/0406276, and the proof may start.** Read against the extracted text of section 1 (library/0406276v1), not against the printed page. Checked: the three kernels, prefactors and the sign of the extra term; `triple u v w = (u x v) . w`; the frame coordinates (left translation is the identity in them); the gradient of the distance and both transports; the regularity class contains smooth closed curves; `gauss` has the source's sign (x - y). A separate numerical test (own code, spectral quadrature) on four pairs of closed curves on S3 with linking numbers 1, 2, -1, 6 and three pairs in H3 with -1, -2, 1 agrees with all three formulas to 14 digits, and the S3 linking number did not depend on the projection point. Two remarks, neither blocking: (a) the source does not state the orientation of S3 in section 1; the extra term in (1) makes the formula true for one orientation only, and it is the one used here; (b) the statement quantifies over every point p off both curves, so the proof file should also say, or prove, that such a point exists.
 
 Proved: DeTurckGluck.linkingIntegrals (3-sphere with parallel transport and with left translation, hyperbolic space), branch claude/deturck-gluck-linking-lean-2026-12-23, issue #18492. Axioms propext, Classical.choice, Quot.sound. Pull request follows after the ratchets.
+
+Theorem 1 proved in Lean; PR #18504 opened and handed to the merge steward (head e017fc30b4).
