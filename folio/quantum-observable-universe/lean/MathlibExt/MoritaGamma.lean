@@ -24,9 +24,9 @@ limit `ℤ_p = lim ZMod (p^e)`.
 * `gaussSum_eq_or_neg` : **the quadratic Gross–Koblitz formula up to sign.** In any domain where
   `π^{p−1} = −p`, the quadratic Gauss sum is `± π^{(p−1)/2} Γ_p(1/2)`; with Mathlib's
   `gaussSum_sq` this applies to `gaussSum χ ψ` for the quadratic character.
-* `GrossKoblitz` : the general Gross–Koblitz formula (Gross–Koblitz 1979), as a named cited
-  class. Its proof (Dwork's Frobenius / Coleman) is not formalised here; only the quadratic case
-  up to sign is proved.
+* The general Gross–Koblitz formula (Gross–Koblitz 1979) is proved in
+  `QOU.Transcendental.MathlibExt.GrossKoblitz.Formula` (`MoritaGamma.gaussSum_eq`), through Dwork's
+  exponential; it needs `p`-adic analysis, so it lives behind the transcendental boundary.
 
 Link to the finite level: `HeckeTemperleyLieb/TLGaussSumModulus.lean` proves the norm identity
 `G(ω)G(ω⁻¹) = ±ℓ` for the Temperley–Lieb Gauss sums; Gross–Koblitz expresses the same Gauss sums
@@ -419,38 +419,5 @@ theorem gaussSum_eq_or_neg {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2)
   · rw [show 2 * ((p - 1) / 2) = p - 1 by omega, hπ]
   · rw [← map_pow, gammaZp_half_sq hp2 hh, show (p - 1) / 2 + 1 = (p + 1) / 2 by omega]
     simp
-
-/-! ## The general Gross–Koblitz formula (named, cited) -/
-
-/-- Data for the Gross–Koblitz formula at an odd prime `p`: a domain `K` over `ℤ_p`, a
-primitive additive character `ψ` of `ZMod p`, Dwork's `π` (`π^{p−1} = −p`, `ψ(1) ≡ 1 + π
-mod π²` in `ℤ_p[π]`), and the Teichmüller character `ω` (values in `ℤ_p`, reducing to the
-identity mod `p`). -/
-structure GKDatum (p : ℕ) [Fact p.Prime] where
-  K : Type
-  [ring : CommRing K]
-  [domain : IsDomain K]
-  [alg : Algebra ℤ_[p] K]
-  ψ : AddChar (ZMod p) K
-  primitive : ψ.IsPrimitive
-  π : K
-  pi_pow : π ^ (p - 1) = -(p : K)
-  dwork : ∃ r ∈ Algebra.adjoin ℤ_[p] ({π} : Set K), ψ 1 = 1 + π + π ^ 2 * r
-  ω : MulChar (ZMod p) ℤ_[p]
-  teichmuller : ∀ a : ZMod p, toZModPow 1 (ω a) = ZMod.cast a
-
-attribute [instance] GKDatum.ring GKDatum.domain GKDatum.alg
-
-/-- **Gross–Koblitz formula** (Gross–Koblitz, Ann. of Math. 109 (1979) 569–581), cited, not
-proved: for `0 ≤ a < p − 1` and any `t ∈ ℤ_p` with `(p − 1) t = a`,
-
-  `gaussSum ω^{−a} ψ = −π^a Γ_p(t)`,
-
-with Mathlib's normalisation `gaussSum χ ψ = Σ χ(x) ψ(x)`. Only the quadratic case up to sign is
-proved in this file (`gaussSum_eq_or_neg`). -/
-class GrossKoblitz (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) : Prop where
-  formula : ∀ (D : GKDatum p) (a : ℕ), a < p - 1 → ∀ t : ℤ_[p], ((p - 1 : ℕ) : ℤ_[p]) * t = a →
-    gaussSum ((D.ω ^ a)⁻¹.ringHomComp (algebraMap ℤ_[p] D.K)) D.ψ =
-      -(D.π ^ a * algebraMap ℤ_[p] D.K (gammaZp hp2 t))
 
 end MoritaGamma
