@@ -4,19 +4,19 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-7qhxct",
-    "sha": "b9c01fa56252c721585ad43436ffe1e978a7291e",
+    "sha": "31be89393892b18c2e1d8eb104df4749009ca1b8",
     "pr": "claude/project-thread-7qhxct",
-    "run": "51358437149"
+    "run": "51380301636"
   },
   "@graph": [
     {
       "@id": "https://litlfred.github.io/qou/skill/q-usage-watcher",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "q-usage-watcher",
-      "title": "/q-usage-watcher",
-      "description": "q-usage integration watcher — detects how each content block treats the substrate parameter $q$ (symbolic / generic-R / real-positive / q > 1 / |q| > 1 / unit-circle / root-of-unity / fixed q_0 / n/a) and cross-checks the detected regime vector against the chapter's narrative-expected profile. Emits per-block `<block>.qa.json` sidecars under the `q-usage-*` criteria and a global witness JSON. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake) from `local/integration-watcher`.",
+      "title": "q-usage-watcher (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `q-usage-watcher` skill: detect how each block treats the parameter q and report where that differs from what its chapter expects. Holds only qou's chapter profile, its paths and the state of the axis in qou.",
       "instructionsPath": "skills/local/q-usage-watcher.md",
-      "instructionLines": 323,
+      "instructionLines": 60,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

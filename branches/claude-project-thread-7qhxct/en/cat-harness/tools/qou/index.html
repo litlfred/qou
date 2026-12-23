@@ -291,9 +291,9 @@ is <code class="language-plaintext highlighter-rouge">satisfies</code>, and it r
 to do that</em>, never <em>this skill is a tool</em>.</p>
 
 <div class="tg-grid">
-<a class="tg-stat" href="#every-tool"><b>463</b><span>Tool nodes</span></a>
-<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>6</b><span>skills satisfied</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>463</b><span>invoked as a shell command</span></a>
+<a class="tg-stat" href="#every-tool"><b>487</b><span>Tool nodes</span></a>
+<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>16</b><span>skills satisfied</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>487</b><span>invoked as a shell command</span></a>
 <a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>0</b><span>reachable over MCP</span></a>
 </div>
 
@@ -318,7 +318,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td>463</td>
+      <td>487</td>
     </tr>
   </tbody>
 </table></div>
@@ -333,7 +333,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">none</code></td>
-      <td>463</td>
+      <td>487</td>
     </tr>
   </tbody>
 </table></div>
@@ -346,7 +346,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
 </h2>
     
 
-<p>Yes — all <strong>6</strong> skills named across <strong>463</strong> tools resolve to a
+<p>Yes — all <strong>16</strong> skills named across <strong>487</strong> tools resolve to a
 skill document in this checkout. A <code class="language-plaintext highlighter-rouge">satisfies</code> pointing at nothing would be a
 tool advertising a capability the graph cannot locate.</p>
 <h2 id="every-tool">
@@ -358,7 +358,7 @@ tool advertising a capability the graph cannot locate.</p>
 </h2>
     
 
-<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (25)</button><button type="button" aria-pressed="false" data-surface="shell">cli (463)</button><span><span id="tg-shown">463</span> of 463 shown</span></div>
+<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (487)</button><span><span id="tg-shown">487</span> of 487 shown</span></div>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -563,6 +563,198 @@ tool advertising a capability the graph cannot locate.</p>
       <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
       <td>0 in / 0 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">pass</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-arity-conflation-candidates"></a><a href="content-audit-arity-conflation-candidates/"><code class="language-plaintext highlighter-rouge">content-audit-arity-conflation-candidates</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-arity-conflation-candidates.jsonld">JSON-LD</a><br />List arity-conflation candidates</td>
+      <td>List paragraphs that may confuse a predicate that varies over states, levels or instances with the truth value of its universal closure. A candidate lister, not a gate. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/arity-conflation-candidates.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">content-validation</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-block-manifest-audit"></a><a href="content-audit-block-manifest-audit/"><code class="language-plaintext highlighter-rouge">content-audit-block-manifest-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-block-manifest-audit.jsonld">JSON-LD</a><br />Find blocks the pipeline cannot load</td>
+      <td>Find content blocks whose <code class="language-plaintext highlighter-rouge">.ts</code> manifest does not import, has no default export or carries a label the schema rejects, so that they never enter the paper. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/block-manifest-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">content-validation</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-braid-word-closure-check"></a><a href="content-audit-braid-word-closure-check/"><code class="language-plaintext highlighter-rouge">content-audit-braid-word-closure-check</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-braid-word-closure-check.jsonld">JSON-LD</a><br />Check braid words against their table columns</td>
+      <td>Compare each braid word in a content table with the crossing number, component count and T(p,q) symbol beside it. Rows that give a stabilised word for a torus link are reported and need reading. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/braid-word-closure-check.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">content-validation</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-circular-anchor-audit"></a><a href="content-audit-circular-anchor-audit/"><code class="language-plaintext highlighter-rouge">content-audit-circular-anchor-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-circular-anchor-audit.jsonld">JSON-LD</a><br />Find probes whose confirmation is a round trip</td>
+      <td>Find computations that derive a value by inverting a relation at a fixed constant and then report the constant as recovered. Exit 1 when a flagged probe is missing from the review ledger. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/circular-anchor-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-definition-clarity-audit"></a><a href="content-audit-definition-clarity-audit/"><code class="language-plaintext highlighter-rouge">content-audit-definition-clarity-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-definition-clarity-audit.jsonld">JSON-LD</a><br />Audit definitions for clarity</td>
+      <td>Report definitions whose defined term is not emphasised, that open with motivation, or that define several things in one block. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/definition-clarity-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">definition-clarity-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-ega-sga-remarks-audit"></a><a href="content-audit-ega-sga-remarks-audit/"><code class="language-plaintext highlighter-rouge">content-audit-ega-sga-remarks-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-ega-sga-remarks-audit.jsonld">JSON-LD</a><br />Audit the spine, exercises and remarks of pure-mathematics chapters</td>
+      <td>Check each pure-mathematics chapter against its three-part order and the committed baseline of blocks still to move. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/ega-sga-remarks-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">one-voice-style-guide</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-fence-close-check"></a><a href="content-audit-fence-close-check/"><code class="language-plaintext highlighter-rouge">content-audit-fence-close-check</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-fence-close-check.jsonld">JSON-LD</a><br />Find fenced blocks that are never closed</td>
+      <td>Find a code or TeX fence that has no closing fence, which makes the rest of the file raw text and stops the LaTeX build. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/fence-close-check.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">markdown-render-check</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-glued-macro-scan"></a><a href="content-audit-glued-macro-scan/"><code class="language-plaintext highlighter-rouge">content-audit-glued-macro-scan</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-glued-macro-scan.jsonld">JSON-LD</a><br />Find LaTeX commands glued to the next letter</td>
+      <td>Find control sequences such as <code class="language-plaintext highlighter-rouge">\\pic</code> for <code class="language-plaintext highlighter-rouge">\\pi c</code>, which print the wrong mathematics when the glued name happens to be defined. Candidates, not verdicts. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/glued-macro-scan.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">markdown-render-check</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-lean-orphan-audit"></a><a href="content-audit-lean-orphan-audit/"><code class="language-plaintext highlighter-rouge">content-audit-lean-orphan-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-lean-orphan-audit.jsonld">JSON-LD</a><br />List Lean modules outside the umbrella import</td>
+      <td>List the <code class="language-plaintext highlighter-rouge">.lean</code> modules of the QOU library that nothing imports. It does not measure build coverage, which the lakefile globs give. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/lean-orphan-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
+      <td><code class="language-plaintext highlighter-rouge">lean-completeness-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-lean-vacuity-axiom-audit"></a><a href="content-audit-lean-vacuity-axiom-audit/"><code class="language-plaintext highlighter-rouge">content-audit-lean-vacuity-axiom-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-lean-vacuity-axiom-audit.jsonld">JSON-LD</a><br />Find vacuous Lean proofs and provable axioms</td>
+      <td>Find Lean declarations that assume their conclusion, conclude a tautology or rest on an impossible premise. Candidates for the agent-checked criterion; exit 1 when the ledger lacks one. Naming the root keeps it from rewriting the committed report. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/lean-vacuity-axiom-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
+      <td><code class="language-plaintext highlighter-rouge">lean-proof-vacuity-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-negative-voice-audience-audit"></a><a href="content-audit-negative-voice-audience-audit/"><code class="language-plaintext highlighter-rouge">content-audit-negative-voice-audience-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-negative-voice-audience-audit.jsonld">JSON-LD</a><br />Find internal discussion in paper prose</td>
+      <td>Find agent-to-author discussion, audit notes and prose that does not address the chapter’s reader, in every narrative block. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/negative-voice-audience-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">one-voice-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-paper-commentary-audit"></a><a href="content-audit-paper-commentary-audit/"><code class="language-plaintext highlighter-rouge">content-audit-paper-commentary-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-paper-commentary-audit.jsonld">JSON-LD</a><br />Find audit commentary in paper prose</td>
+      <td>Find formalisation bookkeeping, ledger remarks and session commentary in the paper’s <code class="language-plaintext highlighter-rouge">.md</code> files. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/paper-commentary-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">one-voice-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-prefixless-ref-audit"></a><a href="content-audit-prefixless-ref-audit/"><code class="language-plaintext highlighter-rouge">content-audit-prefixless-ref-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-prefixless-ref-audit.jsonld">JSON-LD</a><br />Resolve references that have no kind prefix</td>
+      <td>Say for each reference without a kind prefix whether it is legitimate, breaks the convention or points at nothing. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/prefixless-ref-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">content-validation</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-agent-entry"></a><a href="content-audit-qa-agent-entry/"><code class="language-plaintext highlighter-rouge">content-audit-qa-agent-entry</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-qa-agent-entry.jsonld">JSON-LD</a><br />Record an agent’s QA verdict on a block</td>
+      <td>Append one reviewer verdict to a block’s QA record, with qou’s Lean packages installed first so that the verdict carries the Lean hash. The one entry here that writes: the attestation it is given. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/qa-agent-entry.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">integration-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-content-audit"></a><a href="content-audit-qa-content-audit/"><code class="language-plaintext highlighter-rouge">content-audit-qa-content-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-qa-content-audit.jsonld">JSON-LD</a><br />Hold the content-QA counts to their baseline</td>
+      <td>Count agent-voiced titles, gaps stated in prose, off-vocabulary status words and the two other content criteria, and exit 1 when a count grows past the baseline. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/qa-content-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">one-voice-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-evidence-audit"></a><a href="content-audit-qa-evidence-audit/"><code class="language-plaintext highlighter-rouge">content-audit-qa-evidence-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-qa-evidence-audit.jsonld">JSON-LD</a><br />Find QA verdicts that cite no evidence</td>
+      <td>Report agent <code class="language-plaintext highlighter-rouge">fail</code> and <code class="language-plaintext highlighter-rouge">warn</code> verdicts whose evidence field is empty. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/qa-evidence-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">integration-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-evidence-migrate"></a><a href="content-audit-qa-evidence-migrate/"><code class="language-plaintext highlighter-rouge">content-audit-qa-evidence-migrate</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-qa-evidence-migrate.jsonld">JSON-LD</a><br />Preview moving misfiled verdict reasons</td>
+      <td>List the verdicts whose reason was filed under another key and would be copied into <code class="language-plaintext highlighter-rouge">evidence</code>. A dry run; <code class="language-plaintext highlighter-rouge">--apply</code> writes and is not declared. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/qa-evidence-migrate.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">integration-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-qa-flag-preservation-audit"></a><a href="content-audit-qa-flag-preservation-audit/"><code class="language-plaintext highlighter-rouge">content-audit-qa-flag-preservation-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-qa-flag-preservation-audit.jsonld">JSON-LD</a><br />Find QA flags cleared without a reason</td>
+      <td>Find a <code class="language-plaintext highlighter-rouge">fail</code> or <code class="language-plaintext highlighter-rouge">warn</code> that a later <code class="language-plaintext highlighter-rouge">n/a</code> discarded only because the earlier verdict was distrusted. Exit 1 on a finding. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/qa-flag-preservation-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">integration-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-superseded-block-lean-audit"></a><a href="content-audit-superseded-block-lean-audit/"><code class="language-plaintext highlighter-rouge">content-audit-superseded-block-lean-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-superseded-block-lean-audit.jsonld">JSON-LD</a><br />Find Lean that still states a superseded form</td>
+      <td>Find blocks whose prose says it replaced an earlier formula while the Lean sibling may still state the old one. A lower bound: a silent correction is not seen. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/superseded-block-lean-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">proof-narrative-lean-equivalence</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-trace-convention-audit"></a><a href="content-audit-trace-convention-audit/"><code class="language-plaintext highlighter-rouge">content-audit-trace-convention-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-trace-convention-audit.jsonld">JSON-LD</a><br />Find trace values that name no convention</td>
+      <td>Find quoted Markov-trace values, and comparisons between them, that do not name a convention from the trace-convention registry. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/trace-convention-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-voice-leak-audit"></a><a href="content-audit-voice-leak-audit/"><code class="language-plaintext highlighter-rouge">content-audit-voice-leak-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-voice-leak-audit.jsonld">JSON-LD</a><br />Find formalisation talk and names in prose</td>
+      <td>Find the leak classes the commentary audit does not see: talk about Lean, Lean identifiers and people’s names in the prose. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/voice-leak-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">one-voice-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-voice-leak-diff"></a><a href="content-audit-voice-leak-diff/"><code class="language-plaintext highlighter-rouge">content-audit-voice-leak-diff</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-voice-leak-diff.jsonld">JSON-LD</a><br />List the voice leaks a branch adds</td>
+      <td>Compare the leak counts of the prose files a branch changes with the merge base. A warning for the merge queue, never a block. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/voice-leak-diff.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">one-voice-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-voice-leak-ratchet"></a><a href="content-audit-voice-leak-ratchet/"><code class="language-plaintext highlighter-rouge">content-audit-voice-leak-ratchet</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-voice-leak-ratchet.jsonld">JSON-LD</a><br />Hold the voice-leak counts to their baseline</td>
+      <td>Compare the live leak counts per file with the committed baseline, and exit 1 when one grows. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/voice-leak-ratchet.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">one-voice-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="content-audit-witness-substitution-audit"></a><a href="content-audit-witness-substitution-audit/"><code class="language-plaintext highlighter-rouge">content-audit-witness-substitution-audit</code></a> · <a href="https://litlfred.github.io/qou/tools/content-audit-witness-substitution-audit.jsonld">JSON-LD</a><br />Trace quoted numbers to a producer</td>
+      <td>Say for each number quoted in a block with a computation whether its witness, a citation or nothing accounts for it. Takes about two minutes on the whole paper. Source: <code class="language-plaintext highlighter-rouge">folio/pipeline/witness-substitution-audit.ts</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">witnessed-values</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
       <td><a id="crate-borromean-recurrence-crt"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/qou/crate-borromean-recurrence-crt/"><code class="language-plaintext highlighter-rouge">crate-borromean-recurrence-crt</code></a> · <a href="https://litlfred.github.io/qou/tools/crate-borromean-recurrence-crt.jsonld">JSON-LD</a><br />Rust crate borromean-recurrence-crt (crates/borromean-recurrence-crt)</td>

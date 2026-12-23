@@ -4,19 +4,19 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-7qhxct",
-    "sha": "b9c01fa56252c721585ad43436ffe1e978a7291e",
+    "sha": "31be89393892b18c2e1d8eb104df4749009ca1b8",
     "pr": "claude/project-thread-7qhxct",
-    "run": "51358437149"
+    "run": "51380301636"
   },
   "@graph": [
     {
       "@id": "https://litlfred.github.io/qou/skill/proof-integration-watcher",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "proof-integration-watcher",
-      "title": "/proof-integration-watcher",
-      "description": "Proof-QA integration watcher — watches origin/main + open active PRs + newly-opened PRs for narrative-proof (`.md`) or Lean-proof (`.lean`) changes, runs the proof QA skill suite on every detected change, queues gaps, attempts auto-discharge for easy sorries / naked conjectures with provable scaffolding, and escalates the rest to the author. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake, post-completion one-voice, sibling-PR comment protocol) from `local/integration-watcher`.",
+      "title": "Proof Integration Watcher (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `proof-integration-watcher` skill: run the proof QA suite on every narrative-proof or Lean-proof change on main and on open pull requests. Holds only qou's extra gates, thresholds measured here and the post-publication check.",
       "instructionsPath": "skills/local/proof-integration-watcher.md",
-      "instructionLines": 460,
+      "instructionLines": 64,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
