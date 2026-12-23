@@ -47,10 +47,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 
-try:
-    from _precision import set_compute_dps  # noqa: E402
-except ImportError:
-    def set_compute_dps(): mp.mp.dps = 50
+from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
 try:
