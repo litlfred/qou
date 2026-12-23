@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:markov-theorem</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-theorem",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-theorem",
+  "kind": "proof",
+  "title": "Proof that closed braids are isotopic exactly when the braids are Markov equivalent",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
+    "papers/quantum-observable-universe/blocks/def-polygonal-link-type"
+  ],
+  "cites": [
+    "references/markov1936",
+    "references/birman1974"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.markovTheorem_linkTypes",
+  "leanVerified": true,
+  "text": "markov-theorem-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-markov-theorem/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:markov-theorem</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-markov-theorem</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:markov-theorem">en/quantum-observable-universe/#prf:markov-theorem</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof that closed braids are isotopic exactly when the braids are Markov equivalent.</strong> <strong>Proof.</strong> This is Markov's theorem <span class="cite" data-keys="markov1936">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/markov1936/">Markov 1936</a>]</span>. The first complete proof is in <span class="cite" data-keys="birman1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/birman1974/">Birman 1974</a>]</span>. The proof below follows the same idea: it compares closed braids in space, by throwing edges across the axis.</p>
+<p><strong>Markov equivalent braids have the same closure.</strong> The closure must first be a function of the braid and not only of the word. The relations <code class="language-math math-inline">\sigma_i\sigma_i^{-1} = 1</code>, <code class="language-math math-inline">\sigma_i\sigma_j = \sigma_j\sigma_i</code> for <code class="language-math math-inline">|i - j| \ge 2</code> and <code class="language-math math-inline">\sigma_i\sigma_{i+1}\sigma_i = \sigma_{i+1}\sigma_i\sigma_{i+1}</code> are each realised by moving a few strands along straight lines so that no two strands meet. Such a motion is a sequence of <code class="language-math math-inline">\Delta</code>-moves. For conjugation, slide the first crossing of a word once round the closing arcs to the end of the word. So <code class="language-math math-inline">\alpha\gamma</code> and <code class="language-math math-inline">\gamma\alpha</code> have the same closure, and hence so do <code class="language-math math-inline">\alpha\gamma\alpha^{-1}</code> and <code class="language-math math-inline">\gamma</code>. For stabilisation, the last crossing and the closing arc of the added strand form a loop that is above or below everything else, and it can be pulled straight.</p>
+<p><strong>Closed braids in space.</strong> For the converse we use the vertical axis and the closed braids of the proof of <a href="../../../../../en/quantum-observable-universe/#prop:alexander-theorem">Alexander's theorem</a>: links all of whose edges turn positively round the axis. Two kinds of moves lead from one closed braid to another.</p>
+<ul>
+<li>An <em>isotopy step</em> is a <code class="language-math math-inline">\Delta</code>-move in which the old edge and the two new edges turn positively.</li>
+<li>A <em>stabilisation in space</em> replaces an edge <code class="language-math math-inline">(a, b)</code> by <code class="language-math math-inline">(a, m), (m, b)</code>, of which one turns positively and one negatively, and then throws the negative edge across the axis. That is, a <code class="language-math math-inline">\Delta</code>-move replaces it by two edges that turn positively. The new closed braid winds once more round the axis.</li>
+</ul>
+<p>The proof has two halves. First, closed braids with the same link type are related by these moves. Second, an isotopy step does not change the braid up to conjugation, and a stabilisation in space is a stabilisation of the braid. Every braid word is read from some closed braid in space with the link type of its closure, so the two halves together prove the theorem.</p>
+<p><strong>First half: closed braids with the same link type.</strong> Let <code class="language-math math-inline">\Delta</code>-moves lead from one closed braid to another through links that need not be closed braids. Apply to the whole sequence the affine map <code class="language-math math-inline">(x, y, z) \mapsto (x + tz + t^4,\ y + t^2z + t^8,\ z)</code>. For all small <code class="language-math math-inline">t > 0</code> no edge then lies in a plane through the axis and no triangle of the sequence is parallel to it, since each of these events is a zero of a nonzero polynomial in <code class="language-math math-inline">t</code>. The two ends have moved only a little, which is an isotopy through closed braids. So we may assume this general position.</p>
+<p><em>The closed braid of a link.</em> Turn every link of the sequence into a closed braid by throwing its negative edges. For this, cut a negative edge into short pieces and give each piece <code class="language-math math-inline">[s, s']</code> an apex <code class="language-math math-inline">c</code> just beyond the axis, on the line from a point of the piece through a point <code class="language-math math-inline">d</code> of the axis. The triangles of the pieces form a <em>fan</em>. From a given point of the edge, any other edge hides at most one point of the axis. So there is always a point <code class="language-math math-inline">d</code> for which the triangle avoids the rest of the link.</p>
+<p><em>The result does not depend on the choices.</em> We claim that all closed braids obtained from one link are related by isotopy steps and stabilisations in space.</p>
+<p>Let there be only one negative edge, thrown once with apex <code class="language-math math-inline">c</code> and once with apex <code class="language-math math-inline">e</code>. Choose a point <code class="language-math math-inline">m</code> of the edge between the points opposite <code class="language-math math-inline">c</code> and <code class="language-math math-inline">e</code>. The closed braid that runs through <code class="language-math math-inline">c</code>, <code class="language-math math-inline">m</code> and <code class="language-math math-inline">e</code> in turn is one stabilisation away from each of the two results. For fans with several pieces, pass to a common subdivision and change one apex at a time.</p>
+<p>Now use induction on the number of negative edges. The triangles of all fans on one edge lie in planes through that edge, on the side of the axis. Such a set never hides the whole axis from a point of another edge. So two different first throws on the same edge can both be combined with one throw on another edge, and throws on different edges can be made in either order. In both cases the induction hypothesis applies to links with one negative edge fewer.</p>
+<p><em>A <code class="language-math math-inline">\Delta</code>-move does not change the result.</em> Let the move replace <code class="language-math math-inline">(a, b)</code> by <code class="language-math math-inline">(a, x), (x, b)</code>. First throw all other negative edges, with fans that avoid the triangle. The remaining cases are distinguished by the signs of the three edges.</p>
+<ul>
+<li>All three are positive: the move is an isotopy step.</li>
+<li><code class="language-math math-inline">(a, b)</code> and one new edge are positive: the other new edge is negative, and throwing it with a fan undoes itself piece by piece, each piece being one stabilisation in space.</li>
+<li><code class="language-math math-inline">(a, b)</code> is negative and both new edges are positive: the move is itself a throw, and throws of one edge have the same result.</li>
+<li><code class="language-math math-inline">(a, b)</code> is positive and both new edges are negative: the axis passes through the triangle. Cut the triangle from <code class="language-math math-inline">x</code> to a point of <code class="language-math math-inline">[a, b]</code> and use the previous cases for the two parts.</li>
+<li><code class="language-math math-inline">(a, b)</code> and at least one new edge are negative: cut the triangle into small ones. For a small triangle there is one apex <code class="language-math math-inline">c</code> beyond the axis that sees all three sides. Throw the negative sides to <code class="language-math math-inline">c</code>. The two results then differ by a <code class="language-math math-inline">\Delta</code>-move whose old edge has <code class="language-math math-inline">c</code> as an end and turns positively, and this is a case already treated.</li>
+</ul>
+<p>The two ends of the sequence are closed braids, and nothing has to be thrown there. So they are related by isotopy steps and stabilisations in space.</p>
+<p><strong>Second half: reading braids.</strong> Cut a closed braid by finitely many half-planes from the axis, so that the strands run straight in the sectors between them. In each half-plane a strand is given by its distance from the axis and its height, in suitable projective coordinates. These numbers are the <em>data</em> of the closed braid. For data in general position the distances of the strands are different on every half-plane, and at most one pair of strands changes places at a time. Each change of places is a letter <code class="language-math math-inline">\sigma_i^{\pm 1}</code>, where <code class="language-math math-inline">i</code> is the place of the pair, counted from the axis, and the sign says which strand is higher. Going once round the axis gives a word.</p>
+<p><em>The braid of the data.</em> Move one strand in one half-plane along a segment, so that no two strands meet on the way. The crossings of the word then change only as the lines of three strands, or of two disjoint pairs of strands, pass over each other, or as two crossings appear or cancel. These are the relations of the braid group. If the change happens at the first half-plane, a letter goes from the front of the word to its back, which is a conjugation. So the braid is unchanged up to conjugation. Any two data in general position close to given ones are joined by such one-strand motions. So every closed braid, in general position or not, has a well-defined conjugacy class of braids. This class is locally constant, and therefore constant along every segment of data along which the strands stay apart.</p>
+<p><em>The half-planes do not matter.</em> A new half-plane between two old ones does not change the word of data close to the given ones in general position. Two choices of half-planes for one closed braid therefore have a common refinement with the same classes. On the same half-planes the data can differ only by the scale on each half-plane, by the half-plane that is counted first and by the names of the strands. Changing the scale is a motion along a segment, changing the first half-plane is a conjugation, and the names do not enter the word. So the class depends only on the closed braid.</p>
+<p><em>Isotopy steps.</em> Let an isotopy step replace <code class="language-math math-inline">(a, b)</code> by <code class="language-math math-inline">(a, x), (x, b)</code>, all turning positively. The path <code class="language-math math-inline">a, x, b</code> meets each half-plane at most once, and so does <code class="language-math math-inline">[a, b]</code>. Slide each point of the path along its half-plane to the point of <code class="language-math math-inline">[a, b]</code>. All segments of this motion lie in the triangle, which the other strands meet at most in <code class="language-math math-inline">a</code> or <code class="language-math math-inline">b</code>. So no two strands meet, and the class does not change.</p>
+<p><em>Stabilisations in space.</em> After isotopy steps, the old edge <code class="language-math math-inline">(a, b)</code> and the new path <code class="language-math math-inline">a, p, q, b</code> are edges of a thin tetrahedron that the axis pierces and that the rest of the link does not enter. Inside the tetrahedron, move <code class="language-math math-inline">[a, b]</code> close to the axis and the new path still closer. The new closed braid then has one more strand, which is nearer to the axis than all others. It changes places once with its neighbour, the strand of <code class="language-math math-inline">(a, b)</code>. If the old closed braid reads the word <code class="language-math math-inline">uv</code>, the new one reads <code class="language-math math-inline">u'\,\sigma_1^{\pm 1}\,v'</code>, where <code class="language-math math-inline">u'</code> and <code class="language-math math-inline">v'</code> are <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> with every index raised by one.</p>
+<p>This is a stabilisation on the inner side, and the theorem adds the strand on the outer side. Both agree up to conjugation. Rotate the word so that the new letter is at the end, and let <code class="language-math math-inline">\gamma \in B_k</code> be the braid of <code class="language-math math-inline">vu</code> and <code class="language-math math-inline">\gamma'</code> the braid with raised indices. The braid <code class="language-math math-inline">c = \sigma_k \cdots \sigma_2\sigma_1</code> carries the first strand across all others, and <code class="language-math math-inline">c\,\sigma_{i+1} = \sigma_i\,c</code>. With <code class="language-math math-inline">C = \sigma_{k-1}\cdots\sigma_1</code> we have <code class="language-math math-inline">c = \sigma_k C</code>, and the braid relations give <code class="language-math math-inline">c\,\sigma_1 c^{-1} = C^{-1}\sigma_k C</code>. Hence</p>
+<pre><code class="language-math math-display">c\,\bigl(\gamma'\,\sigma_1^{\pm 1}\bigr)\,c^{-1} = \gamma\,C^{-1}\sigma_k^{\pm 1}C, \qquad C\,\bigl(\gamma\,C^{-1}\sigma_k^{\pm 1}C\bigr)\,C^{-1} = \bigl(C\gamma C^{-1}\bigr)\,\sigma_k^{\pm 1}.</code></pre>
+<p>The last braid is a stabilisation of a conjugate of <code class="language-math math-inline">\gamma</code>. So a stabilisation in space changes the braid by conjugations and one stabilisation.</p>
+<p><strong>Conclusion.</strong> Let <code class="language-math math-inline">\hat\beta</code> and <code class="language-math math-inline">\hat\beta'</code> have the same link type. Realise both as closed braids in space that read <code class="language-math math-inline">\beta</code> and <code class="language-math math-inline">\beta'</code>. By the first half they are joined by isotopy steps and stabilisations in space, and by the second half each step changes the braid by Markov moves. So <code class="language-math math-inline">\beta</code> and <code class="language-math math-inline">\beta'</code> are Markov equivalent. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/markov-theorem-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/markov-theorem-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:markov-theorem</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that closed braids are isotopic exactly when the braids are Markov equivalent</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-markov-theorem</li><li>papers/quantum-observable-universe/blocks/prop-alexander-theorem</li><li>papers/quantum-observable-universe/blocks/def-polygonal-link-type</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/markov1936</li><li>references/birman1974</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MathlibExt.PL.GeomBraid.markovTheorem_linkTypes</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>markov-theorem-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
