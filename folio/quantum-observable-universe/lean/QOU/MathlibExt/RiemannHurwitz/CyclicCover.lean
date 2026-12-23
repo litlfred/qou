@@ -25,6 +25,29 @@ namespace RiemannRoch
 
 variable {k : Type*} [Field k] {E : Type*} [Field E] [Algebra k E]
 
+/-- A monic polynomial is the product of the powers of its root factors. -/
+theorem eq_prod_rootMultiplicity [IsAlgClosed k] {ι : Type*} [Fintype ι] {c : ι → k}
+    (hc : Function.Injective c) {P : k[X]} (hP : P.Monic) (h : ∀ a, P.IsRoot a → ∃ i, c i = a) :
+    P = ∏ i, (X - C (c i)) ^ P.rootMultiplicity (c i) := by
+  obtain ⟨R, hR⟩ : ∏ i, (X - C (c i)) ^ P.rootMultiplicity (c i) ∣ P :=
+    Finset.prod_dvd_of_coprime (fun i _ j _ hij => IsCoprime.pow
+      (isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.2 (hc.ne hij)).isUnit))
+      fun i _ => pow_rootMultiplicity_dvd P (c i)
+  have hQ : (∏ i, (X - C (c i)) ^ P.rootMultiplicity (c i)).Monic :=
+    monic_prod_of_monic _ _ fun i _ => (monic_X_sub_C _).pow _
+  have hRm : R.Monic := hQ.of_mul_monic_left (hR ▸ hP)
+  have hdeg : R.degree = 0 := by
+    by_contra h0
+    obtain ⟨a, ha⟩ := IsAlgClosed.exists_root R h0
+    obtain ⟨i, rfl⟩ := h a (by rw [IsRoot, hR, eval_mul, ha, mul_zero])
+    refine pow_rootMultiplicity_not_dvd hP.ne_zero (c i) ?_
+    conv_rhs => rw [hR]
+    rw [pow_succ]
+    exact mul_dvd_mul (Finset.dvd_prod_of_mem (fun i => (X - C (c i)) ^ P.rootMultiplicity (c i))
+      (Finset.mem_univ i)) (dvd_iff_isRoot.2 ha)
+  have hR1 : R = 1 := hRm.natDegree_eq_zero.1 (natDegree_eq_of_degree_eq_some hdeg)
+  conv_lhs => rw [hR, hR1, mul_one]
+
 /-- The normal form `yᵖ = P(x)` of a cyclic cover of the line. -/
 structure IsCyclicModel (σ : E ≃ₐ[k] E) (p : ℕ) (ζ : k) (ν₀ : curvePoints k E) (x y : E)
     (P : k[X]) : Prop where
@@ -349,8 +372,7 @@ theorem IsCyclicModel.eq_of_value {μ μ' : curvePoints k E} {c : k} (h : σ •
 
 include hσ hq hζ hν in
 /-- **The number of roots of `P`** is one less than the number of fixed points. -/
-theorem IsCyclicModel.card_roots [DecidableEq k] :
-    P.roots.toFinset.card + 1 = fixCount σ := by
+theorem IsCyclicModel.card_roots : {c | P.IsRoot c}.ncard + 1 = fixCount σ := by
   haveI : Nonempty (curvePoints k E) := ⟨ν₀⟩
   have hP := m.monic.ne_zero
   have hinf : ∀ c, ¬ Near ν₀.1 1 (x - algebraMap k E c) := fun c hc => by
@@ -360,32 +382,30 @@ theorem IsCyclicModel.card_roots [DecidableEq k] :
     have h3 := m.pole
     have := hp.out.pos
     omega
-  have h1 : ∀ c ∈ P.roots.toFinset, ∃ μ : curvePoints k E, μ ∈ fixedBy (curvePoints k E) σ \ {ν₀} ∧
+  have h1 : ∀ c ∈ {c | P.IsRoot c}, ∃ μ : curvePoints k E, μ ∈ fixedBy (curvePoints k E) σ \ {ν₀} ∧
       Near μ.1 1 (x - algebraMap k E c) := fun c hc => by
     obtain ⟨μ, hμ⟩ := exists_point_value m.trans c
-    rw [Multiset.mem_toFinset, mem_roots hP] at hc
     exact ⟨μ, ⟨(m.fixed_iff hσ hq hζ hμ).2 hc, fun h => hinf c (by
       rw [← Set.mem_singleton_iff.1 h]; exact hμ)⟩, hμ⟩
   choose! f hf hfv using h1
-  have h2 : (fixedBy (curvePoints k E) σ \ {ν₀}) = f '' (P.roots.toFinset : Set k) := by
+  have h2 : (fixedBy (curvePoints k E) σ \ {ν₀}) = f '' {c | P.IsRoot c} := by
     ext μ
     constructor
     · rintro ⟨h3, h4⟩
       obtain ⟨c, hc⟩ := m.exists_value h4
-      have h5 : c ∈ P.roots.toFinset := by
-        rw [Multiset.mem_toFinset, mem_roots hP]; exact (m.fixed_iff hσ hq hζ hc).1 h3
+      have h5 : c ∈ {c | P.IsRoot c} := (m.fixed_iff hσ hq hζ hc).1 h3
       exact ⟨c, h5, m.eq_of_value hσ hq h3 hc (hfv c h5)⟩
     · rintro ⟨c, hc, rfl⟩
       exact hf c hc
-  have h3 : Set.InjOn f (P.roots.toFinset : Set k) := fun c hc d hd h => by
+  have h3 : Set.InjOn f {c | P.IsRoot c} := fun c hc d hd h => by
     have h4 := hfv c hc
     have h5 := hfv d hd
     rw [h] at h4
     exact Near.value_unique (f d).2.1 (f d).2.2.2 h4 h5
-  have h4 : (fixedBy (curvePoints k E) σ \ {ν₀}).ncard = P.roots.toFinset.card := by
-    rw [h2, Set.ncard_image_of_injOn h3, Set.ncard_coe_finset]
+  have h4 : (fixedBy (curvePoints k E) σ \ {ν₀}).ncard = {c | P.IsRoot c}.ncard := by
+    rw [h2, Set.ncard_image_of_injOn h3]
   have h5 : (fixedBy (curvePoints k E) σ \ {ν₀}).Finite := by
-    rw [h2]; exact (Finset.finite_toSet _).image _
+    rw [h2]; exact (finite_setOf_isRoot hP).image _
   rw [← h4, fixCount, Set.ncard_diff_singleton_add_one
     (show ν₀ ∈ fixedBy (curvePoints k E) σ from hν) (h5.of_diff (Set.finite_singleton _))]
 

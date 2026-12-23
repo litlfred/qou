@@ -75,10 +75,9 @@ theorem exists_involution [CharZero k] (K : IntermediateField k E) {s : E} (hs :
     have h4 : Subgroup.zpowers t = ⊤ :=
       Subgroup.eq_top_of_card_eq _ (by rw [Nat.card_zpowers, ht, hcard])
     have h5 : τ ∈ Subgroup.zpowers t := h4 ▸ Subgroup.mem_top τ
-    haveI := Classical.decEq (E ≃ₐ[K] E)
-    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1
-      ((isOfFinOrder_of_finite t).mem_zpowers_iff_mem_range_orderOf.1 h5)
-    rw [ht, Finset.mem_range] at hi
+    obtain ⟨j, hj⟩ := (isOfFinOrder_of_finite t).mem_powers_iff_mem_zpowers.2 h5
+    obtain ⟨i, hi, rfl⟩ : ∃ i < 2, t ^ i = τ :=
+      ⟨j % 2, Nat.mod_lt _ two_pos, by rw [← ht, pow_mod_orderOf]; exact hj⟩
     interval_cases i
     · exact .inl (pow_zero t)
     · exact .inr (pow_one t)

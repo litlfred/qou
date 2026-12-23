@@ -54,10 +54,8 @@ theorem hurwitz_powers {σ : E ≃ₐ[k] E} {n : ℕ} (hn : 0 < n) (hσ : orderO
       (∀ i ∈ Finset.Ico 1 n, (fixedBy (curvePoints k E) (σ ^ i)).Finite) ∧
       (2 * genus k E - 2 : ℤ) = n * (2 * g' - 2) +
         ∑ i ∈ Finset.Ico 1 n, (fixCount (σ ^ i) : ℤ) := by
-  classical
   have hfin : IsOfFinOrder σ := orderOf_pos_iff.1 (hσ ▸ hn)
   haveI : Finite (Subgroup.zpowers σ) := hfin.finite_zpowers
-  haveI := Fintype.ofFinite (Subgroup.zpowers σ)
   obtain ⟨g', h⟩ := exists_quotient (k := k) (E := E) (Subgroup.zpowers σ)
   obtain ⟨T, hT, hRH⟩ := h.hurwitz
   have hne : ∀ i ∈ Finset.Ico 1 n, σ ^ i ≠ 1 := fun i hi => by
@@ -69,21 +67,22 @@ theorem hurwitz_powers {σ : E ≃ₐ[k] E} {n : ℕ} (hn : 0 < n) (hσ : orderO
         stabilizer (Subgroup.zpowers σ) μ := hμ
     rw [hT μ hμT, Subgroup.mem_bot] at h1
     exact hne i hi (congrArg Subtype.val h1)
-  · rw [hRH, Nat.card_zpowers, hσ, sum_card_stabilizer_sub_one T hT, ← Nat.cast_sum]
+  · haveI := Fintype.ofFinite {τ : Subgroup.zpowers σ // τ ≠ 1}
+    rw [hRH, Nat.card_zpowers, hσ, sum_card_stabilizer_sub_one T hT, ← Nat.cast_sum]
     congr 2
     symm
-    refine Finset.sum_nbij (fun i => (⟨σ ^ i, i, by simp⟩ : Subgroup.zpowers σ))
-      (fun i hi => ?_) (fun i hi j hj hij => ?_) (fun τ hτ => ?_) fun i _ => rfl
-    · exact Finset.mem_erase.2 ⟨fun h => hne i hi (congrArg Subtype.val h), Finset.mem_univ _⟩
-    · rw [Finset.mem_coe, Finset.mem_Ico] at hi hj
+    refine Finset.sum_bij (fun i hi => (⟨⟨σ ^ i, i, by simp⟩,
+        fun h => hne i hi (congrArg Subtype.val h)⟩ : {τ : Subgroup.zpowers σ // τ ≠ 1}))
+      (fun i hi => Finset.mem_univ _) (fun i hi j hj hij => ?_) (fun τ _ => ?_) fun i _ => rfl
+    · rw [Finset.mem_Ico] at hi hj
       exact pow_injOn_Iio_orderOf (hσ ▸ hi.2 : i < orderOf σ) (hσ ▸ hj.2 : j < orderOf σ)
-        (congrArg Subtype.val hij)
-    · obtain ⟨τ, h1⟩ := τ
-      obtain ⟨i, hi, rfl⟩ := (hfin.mem_zpowers_iff_mem_range_orderOf.1 h1 |> Finset.mem_image.1)
-      have h0 : i ≠ 0 := by
-        rintro rfl
-        exact (Finset.mem_erase.1 hτ).1 (Subtype.ext (pow_zero σ))
-      exact ⟨i, by rw [Finset.mem_coe, Finset.mem_Ico]; have := Finset.mem_range.1 hi; omega, rfl⟩
+        (congrArg (fun τ => τ.1.1) hij)
+    · obtain ⟨⟨τ, h1⟩, h2⟩ := τ
+      obtain ⟨i, hi⟩ := (hfin.mem_powers_iff_mem_zpowers.2 h1 : τ ∈ Submonoid.powers σ)
+      have hi' : σ ^ (i % n) = τ := by rw [← hσ, pow_mod_orderOf]; exact hi
+      have h0 : i % n ≠ 0 := fun h0 => h2 (Subtype.ext
+        (hi'.symm.trans (by rw [h0, pow_zero]; rfl)))
+      exact ⟨i % n, Finset.mem_Ico.2 ⟨by omega, Nat.mod_lt _ hn⟩, Subtype.ext (Subtype.ext hi')⟩
 
 /-- The genus of the quotient is `⌊g / n⌋` if `σ` fixes a point that is not a Weierstrass point. -/
 theorem hurwitz_cyclic {σ : E ≃ₐ[k] E} {n : ℕ} (hn : 0 < n) (hσ : orderOf σ = n)
@@ -129,26 +128,31 @@ the number of fixed points of `t`. -/
 theorem dvd_fixCount {t u : E ≃ₐ[k] E} {p : ℕ} [hp : Fact p.Prime] (hu : u ^ p = 1)
     (htu : t * u = u * t) (hfin : (fixedBy (curvePoints k E) t).Finite)
     (hfix : ∀ ν : curvePoints k E, t • ν = ν → u • ν ≠ ν) : p ∣ fixCount t := by
-  classical
-  haveI := hfin.fintype
+  haveI := hfin.to_subtype
+  have hcomm : ∀ v ∈ Subgroup.zpowers u, t * v = v * t := fun v hv => by
+    obtain ⟨i, rfl⟩ := hv
+    exact (show Commute t u from htu).zpow_right i
   have hmem : ∀ v : E ≃ₐ[k] E, t * v = v * t → ∀ ν ∈ fixedBy (curvePoints k E) t,
       v • ν ∈ fixedBy (curvePoints k E) t := fun v hv ν hν => by
     rw [mem_fixedBy, ← mul_smul, hv, mul_smul, mem_fixedBy.1 hν]
-  let π : Function.End (fixedBy (curvePoints k E) t) := fun ν => ⟨u • ν.1, hmem u htu ν.1 ν.2⟩
-  have hπ : ∀ n : ℕ, ∀ ν, ((π ^ n) ν).1 = u ^ n • ν.1 := fun n => by
-    induction n with
-    | zero => intro ν; rw [pow_zero, pow_zero, one_smul]; rfl
-    | succ n ih =>
-      intro ν
-      rw [pow_succ', pow_succ', mul_smul, ← ih]; rfl
-  have h1 : π ^ p ^ 1 = 1 := funext fun ν => Subtype.ext (by
-    rw [pow_one, hπ, hu, one_smul]; rfl)
-  have h2 := Equiv.Perm.card_fixedPoints_modEq h1
-  have h3 : Fintype.card (Function.fixedPoints π) = 0 :=
-    Fintype.card_eq_zero_iff.2 ⟨fun ν => hfix ν.1.1 ν.1.2 (congrArg Subtype.val ν.2)⟩
+  letI : MulAction (Subgroup.zpowers u) (fixedBy (curvePoints k E) t) :=
+    { smul := fun v ν => ⟨v.1 • ν.1, hmem v.1 (hcomm v.1 v.2) ν.1 ν.2⟩
+      one_smul := fun ν => Subtype.ext (one_smul _ ν.1)
+      mul_smul := fun v w ν => Subtype.ext (mul_smul v.1 w.1 ν.1) }
+  have hP : IsPGroup p (Subgroup.zpowers u) := fun v => ⟨1, by
+    obtain ⟨_, i, rfl⟩ := v
+    refine Subtype.ext ?_
+    change (u ^ i) ^ p ^ 1 = 1
+    rw [pow_one, ← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast, hu, one_zpow]⟩
+  have h2 := hP.card_modEq_card_fixedPoints (fixedBy (curvePoints k E) t)
+  haveI : IsEmpty (fixedPoints (Subgroup.zpowers u) (fixedBy (curvePoints k E) t)) :=
+    ⟨fun ν => hfix ν.1.1 ν.1.2
+      (congrArg Subtype.val (ν.2 ⟨u, Subgroup.mem_zpowers u⟩))⟩
+  have h3 : Nat.card (fixedPoints (Subgroup.zpowers u) (fixedBy (curvePoints k E) t)) = 0 :=
+    Nat.card_of_isEmpty
   rw [h3] at h2
-  have h4 := Nat.modEq_zero_iff_dvd.1 h2
-  rwa [fixCount, ← Nat.card_coe_set_eq, Nat.card_eq_fintype_card]
+  rw [fixCount, ← Nat.card_coe_set_eq]
+  exact Nat.modEq_zero_iff_dvd.1 h2
 
 section orders
 

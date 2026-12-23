@@ -41,7 +41,6 @@ variable {k : Type*} [Field k] {E : Type*} [Field E] [Algebra k E]
 theorem eq_zero_of_zeros {f : E} {ν₀ : curvePoints k E} {n : ℕ} (h0 : Near ν₀.1 (-(n : ℤ)) f)
     (h1 : ∀ ν : curvePoints k E, ν ≠ ν₀ → Near ν.1 0 f) (T : Finset (curvePoints k E))
     (hT0 : ν₀ ∉ T) (hT : ∀ ν ∈ T, Near ν.1 1 f) (hn : n < T.card) : f = 0 := by
-  classical
   by_contra hf
   replace h0 := h0.resolve_left hf
   replace h1 := fun ν hν => (h1 ν hν).resolve_left hf
@@ -51,13 +50,13 @@ theorem eq_zero_of_zeros {f : E} {ν₀ : curvePoints k E} {n : ℕ} (h0 : Near 
   have hdeg : ∀ S : Finset (Place (chart₁ k E) (chart₂ k E)),
       deg k (divEquiv k E (Finsupp.single P (n : ℤ) + ∑ q ∈ S, Finsupp.single q (-1))) =
         n - S.card := fun S => by
-    induction S using Finset.induction_on with
+    induction S using Finset.cons_induction_on with
     | empty =>
       rw [Finset.sum_empty, add_zero, deg_divEquiv_single, placeDeg_eq_one (k := k)]
       simp
-    | insert q S hq ih =>
-      rw [Finset.sum_insert hq, add_left_comm, map_add, deg_add, ih, deg_divEquiv_single,
-        placeDeg_eq_one (k := k), Finset.card_insert_of_notMem hq]
+    | cons q S hq ih =>
+      rw [Finset.sum_cons, add_left_comm, map_add, deg_add, ih, deg_divEquiv_single,
+        placeDeg_eq_one (k := k), Finset.card_cons]
       push_cast; ring
   have h2 : L k E (divEquiv k E (Finsupp.single P (n : ℤ) + ∑ q ∈ S, Finsupp.single q (-1))) = ⊥ := by
     refine L_eq_bot_of_deg_neg _ (riemann k E) ?_
@@ -68,17 +67,24 @@ theorem eq_zero_of_zeros {f : E} {ν₀ : curvePoints k E} {n : ℕ} (h0 : Near 
     have hp : pord p f = (e p).1 f := rfl
     have hmem : p ∈ S ↔ e p ∈ T := by
       simp only [S, Finset.mem_map_equiv, Equiv.symm_symm]
+    have hoff : ∀ (A B : Place (chart₁ k E) (chart₂ k E)) (a : ℤ), A ≠ B →
+        Finsupp.single A a B = 0 := fun A B a hAB => by first
+      | exact Finsupp.single_eq_of_ne hAB
+      | exact Finsupp.single_eq_of_ne hAB.symm
+    have hout : e p ∉ T → ∑ q ∈ S, Finsupp.single q (-1 : ℤ) p = 0 := fun h5 =>
+      Finset.sum_eq_zero fun q hq => hoff _ _ _ fun h6 => h5 (hmem.1 (h6 ▸ hq))
     rw [dcoeff_divEquiv, hp, Finsupp.add_apply, Finsupp.finset_sum_apply]
-    simp only [Finsupp.single_apply, Finset.sum_ite_eq', hmem]
     by_cases h4 : e p = ν₀
-    · rw [if_pos (show e.symm ν₀ = p by rw [← h4]; exact e.symm_apply_apply p), if_neg (h4 ▸ hT0), h4]
+    · have h5 : P = p := by rw [← e.symm_apply_apply p, h4]
+      rw [hout (h4 ▸ hT0), h5, Finsupp.single_eq_same, h4]
       simpa using h0
-    · rw [if_neg (fun h => h4 (by rw [← h]; exact e.apply_symm_apply ν₀))]
+    · rw [hoff _ _ _ fun h => h4 (by rw [← h]; exact e.apply_symm_apply ν₀)]
       by_cases h5 : e p ∈ T
-      · rw [if_pos h5]
+      · rw [Finset.sum_eq_single p (fun q _ hq => hoff _ _ _ hq)
+          (fun h6 => absurd (hmem.2 h5) h6), Finsupp.single_eq_same]
         have := (hT _ h5).resolve_left hf
         omega
-      · rw [if_neg h5]
+      · rw [hout h5]
         have := h1 _ h4
         omega
   rw [h2] at h3
@@ -110,7 +116,6 @@ theorem finite_of_fix {f : E} (hf : Transcendental k f) :
 /-- **`Aut_k E` is finite** if the curve has more than `g + 1` Weierstrass points. -/
 theorem finite_autEquiv (hW : genus k E + 1 < (weierstrassSet k E (genus k E)).ncard) :
     Finite (E ≃ₐ[k] E) := by
-  classical
   set g := genus k E with hg
   have hfin : (weierstrassSet k E g).Finite := Set.finite_of_ncard_ne_zero (by omega)
   let W : Set (curvePoints k E) := {ν | ν.1 ∈ weierstrassSet k E g}
@@ -126,8 +131,8 @@ theorem finite_autEquiv (hW : genus k E + 1 < (weierstrassSet k E (genus k E)).n
   -- the automorphisms that fix all Weierstrass points
   have hker : {σ : E ≃ₐ[k] E | ∀ ν ∈ W, σ • ν = ν}.Finite := by
     refine (finite_of_fix hft).subset fun σ hσ => ?_
-    refine sub_eq_zero.1 (eq_zero_of_zeros (ν₀ := ν₀) (n := g) ?_ ?_ (hWfin.toFinset.erase ν₀)
-      (Finset.notMem_erase _ _) ?_ ?_)
+    refine sub_eq_zero.1 (eq_zero_of_zeros (ν₀ := ν₀) (n := g) ?_ ?_ (hWfin.diff (t := {ν₀})).toFinset
+      (by simp) ?_ ?_)
     · exact Near.sub ν₀.2.1 (.inr (by rw [apply_of_fix (hσ ν₀ hν₀)]; exact hf0)) (.inr hf0)
     · intro ν hν
       have h2 : ∀ μ : curvePoints k E, μ ≠ ν₀ → 0 ≤ μ.1 f := fun μ hμ =>
@@ -136,15 +141,15 @@ theorem finite_autEquiv (hW : genus k E + 1 < (weierstrassSet k E (genus k E)).n
       have h3 := h2 (σ⁻¹ • ν) fun h => hν (by rw [← hσ ν₀ hν₀, ← h, smul_inv_smul])
       rwa [← smul_apply_apply σ, smul_inv_smul] at h3
     · intro ν hν
-      rw [Finset.mem_erase, Set.Finite.mem_toFinset] at hν
+      rw [Set.Finite.mem_toFinset] at hν
       obtain ⟨c, hc⟩ := exists_value_of_nonneg ν f
-        (.inr (hf1 _ ν.2 fun h => hν.1 (Subtype.ext h)))
+        (.inr (hf1 _ ν.2 fun h => hν.2 (Subtype.ext h)))
       have h1 : Near ν.1 1 (σ (f - algebraMap k E c)) := hc.imp (fun h => by rw [h, map_zero])
-        fun h => by rwa [apply_of_fix (hσ ν hν.2)]
+        fun h => by rwa [apply_of_fix (hσ ν hν.1)]
       rw [map_sub, σ.commutes] at h1
       have h2 := Near.sub ν.2.1 h1 hc
       rwa [sub_sub_sub_cancel_right] at h2
-    · rw [Finset.card_erase_of_mem (hWfin.mem_toFinset.2 hν₀), ← Set.ncard_eq_toFinset_card _ hWfin]
+    · rw [← Set.ncard_eq_toFinset_card _ hWfin.diff, Set.ncard_diff_singleton_of_mem hν₀]
       omega
   -- the action on the Weierstrass points
   have hmaps : ∀ (σ : E ≃ₐ[k] E) (ν : W), σ • ν.1 ∈ W := fun σ ν =>

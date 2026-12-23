@@ -67,7 +67,6 @@ theorem IsTransitiveType.sum_fixCount
     (A : Finset (E ≃ₐ[k] E)) (hA : ∀ σ, σ ∈ A ↔ orderOf σ = d) :
     ∑ σ ∈ A, fixCount σ = 60 * (if d ∣ 2 then d.totient else 0) +
       (30 * (if d ∣ 4 then d.totient else 0) + 24 * (if d ∣ 5 then d.totient else 0)) := by
-  classical
   let s : curvePoints k E → ℕ := fun ν => Nat.card (stabilizer (⊤ : Subgroup (E ≃ₐ[k] E)) ν)
   have hcard : ∀ n m : ℕ, List.count n [2, 4, 5] = 1 → 2 ≤ n → m * n = 120 →
       {ν | s ν = n}.ncard = m := fun n m h1 h2 h3 => by
@@ -80,62 +79,66 @@ theorem IsTransitiveType.sum_fixCount
   have f2 : {ν | s ν = 2}.Finite := Set.finite_of_ncard_ne_zero (by omega)
   have f4 : {ν | s ν = 4}.Finite := Set.finite_of_ncard_ne_zero (by omega)
   have f5 : {ν | s ν = 5}.Finite := Set.finite_of_ncard_ne_zero (by omega)
-  let T := f2.toFinset ∪ (f4.toFinset ∪ f5.toFinset)
-  have hT : ∀ ν, ν ∈ T ↔ s ν = 2 ∨ s ν = 4 ∨ s ν = 5 := fun ν => by simp [T]
+  haveI := f2.fintype
+  haveI := f4.fintype
+  haveI := f5.fintype
   -- the elements of order `d` that fix a point
-  have hloc : ∀ ν, (A.filter fun σ => σ • ν = ν).card = if d ∣ s ν then d.totient else 0 := by
+  have hloc : ∀ ν, Nat.card {σ : A // σ.1 • ν = ν} = if d ∣ s ν then d.totient else 0 := by
     intro ν
-    haveI := isCyclic_stabilizer (⊤ : Subgroup (E ≃ₐ[k] E)) ν
-    haveI := Fintype.ofFinite (stabilizer (⊤ : Subgroup (E ≃ₐ[k] E)) ν)
-    have key : (A.filter fun σ => σ • ν = ν).card =
-        (Finset.univ.filter fun a : stabilizer (⊤ : Subgroup (E ≃ₐ[k] E)) ν => orderOf a = d).card := by
-      refine (Finset.card_bij (fun a _ => a.1.1) (fun a ha => ?_) (fun a _ b _ hab => ?_)
-        fun σ hσ => ?_).symm
-      · rw [Finset.mem_filter] at ha ⊢
-        refine ⟨(hA _).2 ?_, a.2⟩
-        rw [Subgroup.orderOf_coe, Subgroup.orderOf_coe]; exact ha.2
-      · exact Subtype.ext (Subtype.ext hab)
-      · rw [Finset.mem_filter] at hσ
-        refine ⟨⟨⟨σ, Subgroup.mem_top σ⟩, hσ.2⟩, ?_, rfl⟩
-        rw [Finset.mem_filter]
-        refine ⟨Finset.mem_univ _, ?_⟩
-        rw [← Subgroup.orderOf_coe, ← Subgroup.orderOf_coe]
-        exact (hA _).1 hσ.1
-    rw [key]
+    have e : {σ : A // σ.1 • ν = ν} ≃
+        {a : stabilizer (⊤ : Subgroup (E ≃ₐ[k] E)) ν // orderOf a = d} :=
+      ⟨fun σ => ⟨⟨⟨σ.1.1, Subgroup.mem_top _⟩, σ.2⟩, by
+          rw [← Subgroup.orderOf_coe, ← Subgroup.orderOf_coe]; exact (hA _).1 σ.1.2⟩,
+        fun a => ⟨⟨a.1.1.1, (hA _).2 (by
+          rw [Subgroup.orderOf_coe, Subgroup.orderOf_coe]; exact a.2)⟩, a.1.2⟩,
+        fun _ => rfl, fun _ => rfl⟩
+    rw [Nat.card_congr e]
     split_ifs with hdv
-    · exact IsCyclic.card_orderOf_eq_totient (by rw [← Nat.card_eq_fintype_card]; exact hdv)
-    · rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
-      intro a _ ha
-      exact hdv (ha ▸ orderOf_dvd_natCard a)
-  have hfix : ∀ σ ∈ A, fixCount σ = (T.filter fun ν => σ • ν = ν).card := fun σ hσ => by
-    rw [fixCount, ← Set.ncard_coe_finset]
-    congr 1
-    ext ν
-    rw [Finset.coe_filter, Set.mem_setOf_eq, hT, mem_fixedBy]
-    refine ⟨fun h1 => ⟨?_, h1⟩, And.right⟩
-    have h2 := orderOf_dvd_stabilizer (G := ⊤) (ν := ν) ⟨σ, Subgroup.mem_top σ⟩ h1
-    rw [← Subgroup.orderOf_coe, (hA σ).1 hσ] at h2
-    rcases h.mem ν with h3 | h3
-    · rw [h3] at h2
-      have := Nat.le_of_dvd one_pos h2
-      omega
-    · simpa using h3
-  rw [Finset.sum_congr rfl hfix]
-  simp only [Finset.card_filter]
-  rw [Finset.sum_comm]
-  simp only [← Finset.card_filter, hloc]
-  have d45 : Disjoint f4.toFinset f5.toFinset := Finset.disjoint_left.2 fun ν h1 h2 => by
-    simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq] at h1 h2; omega
-  have d2 : Disjoint f2.toFinset (f4.toFinset ∪ f5.toFinset) :=
-    Finset.disjoint_left.2 fun ν h1 h2 => by
-      simp only [Finset.mem_union, Set.Finite.mem_toFinset, Set.mem_setOf_eq] at h1 h2; omega
-  have hsum : ∀ (n : ℕ) (hf : {ν | s ν = n}.Finite),
-      ∑ ν ∈ hf.toFinset, (if d ∣ s ν then d.totient else 0) =
-        {ν | s ν = n}.ncard * (if d ∣ n then d.totient else 0) := fun n hf => by
-    rw [Set.ncard_eq_toFinset_card _ hf, ← smul_eq_mul, ← Finset.sum_const]
-    refine Finset.sum_congr rfl fun ν hν => ?_
-    rw [show s ν = n from hf.mem_toFinset.1 hν]
-  rw [Finset.sum_union d2, Finset.sum_union d45, hsum, hsum, hsum, c2, c4, c5]
+    · exact card_orderOf_stabilizer hdv
+    · haveI : IsEmpty {a : stabilizer (⊤ : Subgroup (E ≃ₐ[k] E)) ν // orderOf a = d} :=
+        ⟨fun a => hdv (a.2 ▸ orderOf_dvd_natCard a.1)⟩
+      exact Nat.card_of_isEmpty
+  have hfix : ∀ σ : A, fixCount σ.1 = Nat.card {ν : {ν | s ν = 2} // σ.1 • ν.1 = ν.1} +
+      (Nat.card {ν : {ν | s ν = 4} // σ.1 • ν.1 = ν.1} +
+        Nat.card {ν : {ν | s ν = 5} // σ.1 • ν.1 = ν.1}) := fun σ => by
+    rw [← Nat.card_sum, ← Nat.card_sum, fixCount, ← Nat.card_coe_set_eq]
+    refine (Nat.card_congr (Equiv.ofBijective (fun x => match x with
+      | .inl ν => ⟨ν.1.1, ν.2⟩
+      | .inr (.inl ν) => ⟨ν.1.1, ν.2⟩
+      | .inr (.inr ν) => ⟨ν.1.1, ν.2⟩) ⟨?_, ?_⟩)).symm
+    · have hs : ∀ (n m : ℕ) (a : {ν | s ν = n}) (b : {ν | s ν = m}), a.1 = b.1 → n = m :=
+        fun n m a b hab => (show s a.1 = n from a.2).symm.trans (hab ▸ b.2)
+      rintro (a | a | a) (b | b | b) hab <;> have hab' := congrArg Subtype.val hab
+      · exact congrArg Sum.inl (Subtype.ext (Subtype.ext hab'))
+      · exact absurd (hs _ _ a.1 b.1 hab') (by norm_num)
+      · exact absurd (hs _ _ a.1 b.1 hab') (by norm_num)
+      · exact absurd (hs _ _ a.1 b.1 hab') (by norm_num)
+      · exact congrArg (Sum.inr ∘ Sum.inl) (Subtype.ext (Subtype.ext hab'))
+      · exact absurd (hs _ _ a.1 b.1 hab') (by norm_num)
+      · exact absurd (hs _ _ a.1 b.1 hab') (by norm_num)
+      · exact absurd (hs _ _ a.1 b.1 hab') (by norm_num)
+      · exact congrArg (Sum.inr ∘ Sum.inr) (Subtype.ext (Subtype.ext hab'))
+    · rintro ⟨ν, hν⟩
+      have h2 := orderOf_dvd_stabilizer (G := ⊤) (ν := ν) ⟨σ.1, Subgroup.mem_top _⟩ hν
+      rw [← Subgroup.orderOf_coe, (hA σ.1).1 σ.2] at h2
+      rcases h.mem ν with h3 | h3
+      · rw [h3] at h2
+        have := Nat.le_of_dvd one_pos h2
+        omega
+      · simp only [List.mem_cons, List.not_mem_nil, or_false] at h3
+        rcases h3 with h3 | h3 | h3
+        · exact ⟨.inl ⟨⟨ν, h3⟩, hν⟩, rfl⟩
+        · exact ⟨.inr (.inl ⟨⟨ν, h3⟩, hν⟩), rfl⟩
+        · exact ⟨.inr (.inr ⟨⟨ν, h3⟩, hν⟩), rfl⟩
+  have hsum : ∀ (n : ℕ) [Fintype {ν | s ν = n}],
+      ∑ σ : A, Nat.card {ν : {ν | s ν = n} // σ.1 • ν.1 = ν.1} =
+        {ν | s ν = n}.ncard * (if d ∣ n then d.totient else 0) := fun n _ => by
+    rw [sum_card_comm fun (σ : A) (ν : {ν | s ν = n}) => σ.1 • ν.1 = ν.1, ← Nat.card_coe_set_eq,
+      Nat.card_eq_fintype_card, ← smul_eq_mul, ← Finset.card_univ, ← Finset.sum_const]
+    refine Finset.sum_congr rfl fun ν _ => ?_
+    rw [hloc, show s ν.1 = n from ν.2]
+  rw [← Finset.sum_coe_sort, Finset.sum_congr rfl fun σ _ => hfix σ, Finset.sum_add_distrib,
+    Finset.sum_add_distrib, hsum, hsum, hsum, c2, c4, c5]
 
 omit [IsAlgClosed k] [CharZero k] [Algebra k[X] E] [Algebra (RatFunc k) E]
   [IsScalarTower k[X] (RatFunc k) E] [IsScalarTower k k[X] E] [IsScalarTower k (RatFunc k) E]
@@ -143,16 +146,14 @@ omit [IsAlgClosed k] [CharZero k] [Algebra k[X] E] [Algebra (RatFunc k) E]
 /-- The genus of the quotient is determined by the group. -/
 theorem IsQuotientGenus.unique {H : Subgroup (E ≃ₐ[k] E)} [Finite H] {g g₁ g₂ : ℕ}
     (h₁ : IsQuotientGenus k H g g₁) (h₂ : IsQuotientGenus k H g g₂) : g₁ = g₂ := by
-  classical
   obtain ⟨T₁, hT₁, e₁⟩ := h₁.hurwitz
   obtain ⟨T₂, hT₂, e₂⟩ := h₂.hurwitz
   have key : ∀ T T' : Finset (curvePoints k E), (∀ ν ∉ T, stabilizer H ν = ⊥) →
-      ∑ ν ∈ T, (Nat.card (stabilizer H ν) - 1 : ℕ) =
-        ∑ ν ∈ T ∪ T', (Nat.card (stabilizer H ν) - 1 : ℕ) := fun T T' hT =>
-    Finset.sum_subset Finset.subset_union_left fun ν _ hν => by
-      rw [hT ν hν, Subgroup.card_bot]; rfl
-  have h3 := (key T₁ T₂ hT₁).trans ((congrArg (fun S => ∑ ν ∈ S,
-    (Nat.card (stabilizer H ν) - 1 : ℕ)) (Finset.union_comm T₁ T₂)).trans (key T₂ T₁ hT₂).symm)
+      (∀ ν ∉ T', stabilizer H ν = ⊥) → ∑ ν ∈ T, (Nat.card (stabilizer H ν) - 1 : ℕ) =
+        ∑ ν ∈ T', (Nat.card (stabilizer H ν) - 1 : ℕ) := fun T T' hT hT' => by
+    haveI := Fintype.ofFinite {σ : H // σ ≠ 1}
+    rw [sum_card_stabilizer_sub_one T hT, sum_card_stabilizer_sub_one T' hT']
+  have h3 := key T₁ T₂ hT₁ hT₂
   rw [h3] at e₁
   have hpos : (0 : ℤ) < Nat.card H := by exact_mod_cast Nat.card_pos
   have h5 : (Nat.card H : ℤ) * (2 * g₁ - 2) = Nat.card H * (2 * g₂ - 2) := by linarith

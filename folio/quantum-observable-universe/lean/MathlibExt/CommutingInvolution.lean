@@ -83,7 +83,6 @@ order 3 there would be 25 elements. -/
 theorem not_central (hG : Nat.card G = 24) (h3 : 8 ≤ {x : G | orderOf x = 3}.ncard) {z : G}
     (hz : orderOf z = 2) (hc : ∀ x, z * x = x * z) (B : Set G) (hB : 7 ≤ B.ncard)
     (hB4 : ∀ x ∈ B, x ^ 4 = 1 ∧ x ≠ 1 ∧ x ≠ z) : False := by
-  classical
   haveI : Finite G := Nat.finite_of_card_ne_zero (by rw [hG]; norm_num)
   have h6 : 8 ≤ {x : G | orderOf x = 6}.ncard := by
     rw [← Set.ncard_image_of_injective _ (mul_right_injective z)] at h3
@@ -124,7 +123,6 @@ theorem not_central (hG : Nat.card G = 24) (h3 : 8 ≤ {x : G | orderOf x = 3}.n
 theorem nonempty_mulEquiv_perm_four (hG : Nat.card G = 24)
     (h3 : 8 ≤ {x : G | orderOf x = 3}.ncard)
     (h2 : ∀ z : G, orderOf z = 2 → ∃ x, z * x ≠ x * z) : Nonempty (G ≃* Equiv.Perm (Fin 4)) := by
-  classical
   haveI : Finite G := Nat.finite_of_card_ne_zero (by rw [hG]; norm_num)
   haveI hp : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have hcard : ∀ P : Sylow 3 G, Nat.card P = 3 := fun P => by
@@ -226,14 +224,13 @@ theorem nonempty_mulEquiv_perm_four (hG : Nat.card G = 24)
     rw [← MonoidHom.ker_eq_bot_iff]
     exact card_eq_one.1 hK1
   haveI := Fintype.ofFinite (Sylow 3 G)
-  haveI := Fintype.ofFinite G
-  have hbij : Function.Bijective φ := by
-    rw [Fintype.bijective_iff_injective_and_card]
-    refine ⟨hinj, ?_⟩
-    rw [Fintype.card_perm, ← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card, hG, hn]
-    rfl
   obtain ⟨ε⟩ : Nonempty (Sylow 3 G ≃ Fin 4) :=
     ⟨Fintype.equivFinOfCardEq (by rw [← Nat.card_eq_fintype_card, hn])⟩
+  have hbij : Function.Bijective φ := by
+    rw [Nat.bijective_iff_injective_and_card]
+    refine ⟨hinj, ?_⟩
+    rw [hG, Nat.card_congr ε.permCongr, Nat.card_eq_fintype_card, Fintype.card_perm]
+    rfl
   exact ⟨(MulEquiv.ofBijective φ hbij).trans ε.permCongrHom⟩
 
 end CommutingInvolution

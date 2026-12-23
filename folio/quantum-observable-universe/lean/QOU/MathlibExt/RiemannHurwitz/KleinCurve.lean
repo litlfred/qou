@@ -194,21 +194,31 @@ theorem isKlein_or_quadratic [IsAlgClosed k] {x y : E} (hx : Transcendental k x)
       rwa [sub_sub_cancel] at this
 
 /-- A cover `yᵖ = P(x)` with two finite branch points, normalised to 0 and 1. -/
-theorem exists_two_points [IsAlgClosed k] [DecidableEq k] {p : ℕ} (hp : 0 < p) {x y : E}
+theorem exists_two_points [IsAlgClosed k] {p : ℕ} (hp : 0 < p) {x y : E}
     {P : k[X]} (hx : Transcendental k x) (hP : P.Monic) (h : y ^ p = aeval x P) (hy : y ≠ 0)
     (hgen : adjoin k {x, y} = ⊤) (hmult : ∀ c, P.rootMultiplicity c < p)
-    (h2 : P.roots.toFinset.card = 2) :
+    (h2 : {c | P.IsRoot c}.ncard = 2) :
     ∃ (x' y' : E) (a b : ℕ), Transcendental k x' ∧ y' ≠ 0 ∧ 0 < a ∧ a < p ∧ 0 < b ∧ b < p ∧
       a + b = P.natDegree ∧ y' ^ p = x' ^ a * (x' - 1) ^ b ∧ adjoin k {x', y'} = ⊤ := by
-  obtain ⟨c₁, c₂, hc, hR⟩ := Finset.card_eq_two.1 h2
+  obtain ⟨c₁, c₂, hc, hR⟩ := Set.ncard_eq_two.1 h2
   have hd : c₂ - c₁ ≠ 0 := sub_ne_zero.2 hc.symm
-  have hroot : ∀ c ∈ P.roots.toFinset, 0 < P.rootMultiplicity c := fun c hc' => by
-    rw [Multiset.mem_toFinset, mem_roots hP.ne_zero] at hc'
-    exact (rootMultiplicity_pos hP.ne_zero).2 hc'
+  have hroot : ∀ c ∈ {c | P.IsRoot c}, 0 < P.rootMultiplicity c := fun c hc' =>
+    (rootMultiplicity_pos hP.ne_zero).2 hc'
   have hprod : P = (X - C c₁) ^ P.rootMultiplicity c₁ * (X - C c₂) ^ P.rootMultiplicity c₂ := by
-    have h3 := (eq_prod_roots_of_monic_of_splits_id hP (IsAlgClosed.splits P))
-    conv_lhs => rw [h3]
-    rw [Finset.prod_multiset_map_count, hR, Finset.prod_pair hc, count_roots, count_roots]
+    have hinj : Function.Injective ![c₁, c₂] := by
+      intro i j hij
+      fin_cases i <;> fin_cases j
+      · rfl
+      · exact absurd hij hc
+      · exact absurd hij.symm hc
+      · rfl
+    have h3 := eq_prod_rootMultiplicity hinj hP fun a ha => by
+      have h4 : a ∈ {c | P.IsRoot c} := ha
+      rw [hR] at h4
+      rcases h4 with rfl | rfl
+      · exact ⟨0, rfl⟩
+      · exact ⟨1, rfl⟩
+    rwa [Fin.prod_univ_two] at h3
   have hdeg : P.rootMultiplicity c₁ + P.rootMultiplicity c₂ = P.natDegree := by
     conv_rhs => rw [hprod]
     rw [natDegree_mul (pow_ne_zero _ (X_sub_C_ne_zero _)) (pow_ne_zero _ (X_sub_C_ne_zero _)),
@@ -283,7 +293,6 @@ theorem exists_primitiveRoot {n : ℕ} (hn : n ≠ 0) : ∃ ζ : k, IsPrimitiveR
 Weierstrass points and an automorphism of order 7 is Klein's quartic. -/
 theorem exists_isKlein (hg : genus k E = 3) (hW : 8 < (weierstrassSet k E (genus k E)).ncard)
     {σ : E ≃ₐ[k] E} (hσ : orderOf σ = 7) : ∃ u v : E, IsKlein k u v := by
-  classical
   haveI : Fact (Nat.Prime 7) := ⟨by norm_num⟩
   obtain ⟨g', hq, hRH⟩ := hurwitz_prime hσ
   rw [hg] at hRH

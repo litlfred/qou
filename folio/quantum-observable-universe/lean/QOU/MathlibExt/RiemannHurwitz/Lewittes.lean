@@ -80,7 +80,6 @@ theorem gap_iff (p : Place (chart₁ k F) (chart₂ k F)) {n : ℕ} (hn : 1 ≤ 
 /-- At a point that is not a Weierstrass point all numbers above the genus are orders of poles. -/
 theorem isPoleOrder_of_not_isWeierstrass {p : Place (chart₁ k F) (chart₂ k F)}
     (hp : ¬ IsWeierstrass k F p) {n : ℕ} (hn : 1 ≤ n) : IsPoleOrder p n ↔ genus k F < n := by
-  classical
   have hcl : ∀ f : F, IsAlgebraic k f → f ∈ Set.range (algebraMap k F) := mem_range_of_isAlgClosed
   have hdeg := placeDeg_eq_one (k := k) p
   have h1 : ∀ m : ℕ, 1 ≤ m → m ≤ genus k F → ¬ IsPoleOrder p m := by

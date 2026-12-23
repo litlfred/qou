@@ -37,6 +37,15 @@ theorem orderOf_dvd_stabilizer {ν : curvePoints k E} (σ : G) (h : σ.1 • ν 
     orderOf σ ∣ Nat.card (stabilizer G ν) :=
   Subgroup.orderOf_dvd_natCard _ (show σ ∈ stabilizer G ν from h)
 
+/-- A stabiliser is cyclic, so it has `φ(d)` elements of each order `d` that divides its order. -/
+theorem card_orderOf_stabilizer {ν : curvePoints k E} {d : ℕ}
+    (hd : d ∣ Nat.card (stabilizer G ν)) :
+    Nat.card {a : stabilizer G ν // orderOf a = d} = d.totient := by
+  haveI := isCyclic_stabilizer G ν
+  haveI := Fintype.ofFinite (stabilizer G ν)
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+  exact IsCyclic.card_orderOf_eq_totient (by rwa [← Nat.card_eq_fintype_card])
+
 variable (h : IsTransitiveType G (genus k E) e m)
 include h
 
@@ -81,7 +90,6 @@ theorem IsTransitiveType.count_elements {n c : ℕ} (h2 : 2 ≤ n) (hne : n ≠ 
       orderOf σ = n → fixCount σ ≤ c) :
     m.count n * Nat.card G * n.totient ≤ n * ({σ : G | orderOf σ = n ∧
       ∃ ν : curvePoints k E, ν.1 ∉ weierstrassSet k E (genus k E) ∧ σ • ν = ν}.ncard * c) := by
-  classical
   haveI := Fintype.ofFinite G
   set X := {ν : curvePoints k E | Nat.card (stabilizer G ν) = n} with hX
   set A := {σ : G | orderOf σ = n ∧
@@ -92,31 +100,28 @@ theorem IsTransitiveType.count_elements {n c : ℕ} (h2 : 2 ≤ n) (hne : n ≠ 
   swap
   · rw [Set.Infinite.ncard hXf, zero_mul]; exact Nat.zero_le _
   have hAf : A.Finite := Set.toFinite A
-  rw [Set.ncard_eq_toFinset_card X hXf, Set.ncard_eq_toFinset_card A hAf]
-  have hdouble : ∑ ν ∈ hXf.toFinset, (hAf.toFinset.filter fun σ => σ • ν = ν).card =
-      ∑ σ ∈ hAf.toFinset, (hXf.toFinset.filter fun ν => σ • ν = ν).card := by
-    simp only [Finset.card_filter]
-    exact Finset.sum_comm
-  refine (Finset.card_nsmul_le_sum _ _ _ fun ν hν => ?_).trans
-    (hdouble.le.trans (Finset.sum_le_card_nsmul _ _ _ fun σ hσ => ?_))
-  · have hν' : Nat.card (stabilizer G ν) = n := hXf.mem_toFinset.1 hν
-    haveI := isCyclic_stabilizer G ν
-    haveI := Fintype.ofFinite (stabilizer G ν)
-    have h3 := IsCyclic.card_orderOf_eq_totient (α := stabilizer G ν) (d := n)
-      (by rw [← Nat.card_eq_fintype_card, hν'])
-    rw [← h3, ← Finset.card_map (Function.Embedding.subtype _)]
-    refine Finset.card_le_card fun σ hσ => ?_
-    obtain ⟨τ, hτ, rfl⟩ := Finset.mem_map.1 hσ
-    have h4 : orderOf τ.1 = n := by
-      rw [Subgroup.orderOf_coe]; exact (Finset.mem_filter.1 hτ).2
-    exact Finset.mem_filter.2 ⟨hAf.mem_toFinset.2 ⟨h4, ν, h.notMem (hν' ▸ hne), τ.2⟩, τ.2⟩
-  · obtain ⟨h3, ν, h4, h5⟩ := hAf.mem_toFinset.1 hσ
-    have h6 : orderOf σ.1 = n := by rw [Subgroup.orderOf_coe, h3]
+  haveI := hXf.fintype
+  haveI := hAf.fintype
+  have hdouble := sum_card_comm fun (ν : X) (σ : A) => σ.1 • ν.1 = ν.1
+  rw [← Nat.card_coe_set_eq X, ← Nat.card_coe_set_eq A, Nat.card_eq_fintype_card,
+    Nat.card_eq_fintype_card, ← smul_eq_mul, ← smul_eq_mul]
+  refine (Finset.card_nsmul_le_sum _ _ _ fun ν _ => ?_).trans
+    (hdouble.le.trans (Finset.sum_le_card_nsmul _ _ _ fun σ _ => ?_))
+  · have hν' : Nat.card (stabilizer G ν.1) = n := ν.2
+    rw [← card_orderOf_stabilizer (G := G) (ν := ν.1) (d := n) (by rw [hν'])]
+    refine Nat.card_le_card_of_injective (fun a => ⟨⟨a.1.1, ?_, ν.1, ?_, a.1.2⟩, a.1.2⟩)
+      fun a b hab => Subtype.ext (Subtype.ext (congrArg (fun x => x.1.1) hab))
+    · rw [Subgroup.orderOf_coe]; exact a.2
+    · exact h.notMem (hν' ▸ hne)
+  · obtain ⟨h3, ν, h4, h5⟩ := σ.2
+    have h6 : orderOf σ.1.1 = n := by rw [Subgroup.orderOf_coe, h3]
     have h7 := (hurwitz_cyclic (by omega) h6 h4 h5).1 1 (Finset.mem_Ico.2 ⟨le_rfl, by omega⟩)
     rw [pow_one] at h7
-    refine le_trans ?_ (hc σ.1 σ.2 ν h4 h5 h6)
-    rw [fixCount, ← Set.ncard_coe_finset]
-    exact Set.ncard_le_ncard (fun μ hμ => (Finset.mem_filter.1 hμ).2) h7
+    refine le_trans ?_ (hc σ.1.1 σ.1.2 ν h4 h5 h6)
+    haveI := h7.to_subtype
+    rw [fixCount, ← Nat.card_coe_set_eq]
+    exact Nat.card_le_card_of_injective (fun μ => (⟨μ.1.1, μ.2⟩ : fixedBy (curvePoints k E) σ.1.1))
+      fun a b hab => Subtype.ext (Subtype.ext (congrArg (fun x => x.1) hab))
 
 omit h [Finite G] in
 theorem fixCount_order_two (hg : genus k E = 3) {σ : E ≃ₐ[k] E} {ν : curvePoints k E}

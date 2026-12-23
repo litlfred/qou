@@ -99,25 +99,22 @@ theorem exists_fourPoint_of_model {σ : E ≃ₐ[k] E} (hσ : orderOf σ = 5) {g
     (hq : IsQuotientGenus k (Subgroup.zpowers σ) g 0) {ν₀ : curvePoints k E} (hν : σ • ν₀ = ν₀)
     {ζ : k} (hζ : IsPrimitiveRoot ζ 5) {x y : E} {P : k[X]} (m : IsCyclicModel σ 5 ζ ν₀ x y P)
     (h4 : fixCount σ = 4) : ∃ μ c n, IsFourPoint σ ν₀ x y μ c n := by
-  classical
   haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   have h1 := m.card_roots hσ hq hν hζ
   have hP := m.monic
-  have h3 : P.roots.toFinset.card = 3 := by omega
-  let e := P.roots.toFinset.equivFinOfCardEq h3
+  have h3 : {c | P.IsRoot c}.ncard = 3 := by omega
+  haveI : Finite {c | P.IsRoot c} := finite_setOf_isRoot hP.ne_zero
+  haveI := Fintype.ofFinite {c | P.IsRoot c}
+  let e := Fintype.equivFinOfCardEq (α := {c | P.IsRoot c}) (n := 3)
+    (by rw [← Nat.card_eq_fintype_card]; exact h3)
   let c : Fin 3 → k := fun i => (e.symm i).1
   have hinj : Function.Injective c := Subtype.val_injective.comp e.symm.injective
-  have hroot : ∀ i, P.IsRoot (c i) := fun i => by
-    have := (e.symm i).2
-    rwa [Multiset.mem_toFinset, mem_roots hP.ne_zero] at this
+  have hroot : ∀ i, P.IsRoot (c i) := fun i => (e.symm i).2
   choose μ hμ using fun i => exists_point_value m.trans (c i)
   have hfix : ∀ i, σ • μ i = μ i := fun i => (m.fixed_iff hσ hq hζ (hμ i)).2 (hroot i)
   have hne : ∀ i, μ i ≠ ν₀ := fun i => m.ne_base (hμ i)
-  have hprod : P = ∏ i, (X - C (c i)) ^ P.rootMultiplicity (c i) := by
-    have h3 := (eq_prod_roots_of_monic_of_splits_id hP (IsAlgClosed.splits P))
-    conv_lhs => rw [h3]
-    rw [Finset.prod_multiset_map_count, ← Finset.prod_coe_sort, ← Equiv.prod_comp e.symm]
-    exact Finset.prod_congr rfl fun i _ => by rw [count_roots]
+  have hprod : P = ∏ i, (X - C (c i)) ^ P.rootMultiplicity (c i) :=
+    eq_prod_rootMultiplicity hinj hP fun a ha => ⟨e ⟨a, ha⟩, by simp [c]⟩
   have hdeg : P.natDegree = ∑ i, P.rootMultiplicity (c i) := by
     conv_lhs => rw [hprod]
     rw [natDegree_prod _ _ fun i _ => pow_ne_zero _ (X_sub_C_ne_zero _)]
@@ -142,8 +139,7 @@ theorem exists_fourPoint_of_model {σ : E ≃ₐ[k] E} (hσ : orderOf σ = 5) {g
       · exact .inl h0
       obtain ⟨d, hd⟩ := m.exists_value h0
       have hr := (m.fixed_iff hσ hq hζ hd).1 hν'
-      have hmem : d ∈ P.roots.toFinset := by
-        rw [Multiset.mem_toFinset, mem_roots hP.ne_zero]; exact hr
+      have hmem : d ∈ {c | P.IsRoot c} := hr
       have hc : c (e ⟨d, hmem⟩) = d := by simp [c]
       refine .inr ⟨e ⟨d, hmem⟩, m.eq_of_value hσ hq (hfix _) (hμ _) ?_⟩
       rw [hc]; exact hd
