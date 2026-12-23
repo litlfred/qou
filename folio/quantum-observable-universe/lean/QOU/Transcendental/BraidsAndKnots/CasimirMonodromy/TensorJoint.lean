@@ -1,5 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.JointMonodromy
-import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.KzBraidRepOfMem
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.KzCommute
 import BraidKnotOctonion.HeckeMatrixUnits
 import BraidKnotOctonion.TensorWeightPair
 
@@ -12,7 +12,7 @@ import BraidKnotOctonion.TensorWeightPair
 **`tensor_joint`**: then one operator carries the KZ monodromy to `b` and the monodromy of the Casimir connection to Lusztig's operators of `ρ`.
 
 *Proof.* The Hecke algebra also acts by `Θ⁻¹ b Θ`. There `σ_j` acts by the KZ monodromy, which commutes with `𝔤𝔩_{k+1}` because the residues are exchanges of
-two factors. The Hecke algebra has matrix units (`heckeUnits`), so `joint_monodromy` applies. ∎
+two factors (`kz_commute`). The Hecke algebra has matrix units (`heckeUnits`), so `joint_monodromy` applies. ∎
 
 -- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
@@ -46,13 +46,8 @@ theorem tensor_joint {h : ℂ} (hh : ∀ r : ℕ, 0 < r → Complex.exp (2 * Rea
   let a : Hecke ℂ (qC h) (qC h)⁻¹ n →ₐ[ℂ] Module.End ℂ (Tensor ℂ (k + 1) (n + 1)) := ((Θ.symm.algConj ℂ).toAlgHom).comp b
   have hab : ∀ t v, Θ (a t v) = b t (Θ v) := fun t v => Θ.apply_symm_apply _
   have hσ : ∀ j v, a (Hecke.σ ℂ (qC h) (qC h)⁻¹ n j) v = E (kzBraidRep permRepN h 0 (σ j) : (MatN (k + 1) n)ˣ) v := fun j v => Θ.injective (by rw [hab, hΘ])
-  have hKZ : ∀ (j : Fin n) (i i' : Fin (k + 1)), Commute (E (kzBraidRep permRepN h 0 (σ j) : (MatN (k + 1) n)ˣ)) (vecX ℂ k (n + 1) i i') := fun j i i' => by
-    let S : Subalgebra ℂ (MatN (k + 1) n) := (Subalgebra.centralizer ℂ {vecX ℂ k (n + 1) i i'}).comap E.toAlgHom
-    have hperm : ∀ π, (permRepN π : MatN (k + 1) n) ∈ S := fun π => (Subalgebra.mem_centralizer_iff ℂ).2 fun g hg => by
-      rw [Set.mem_singleton_iff.1 hg]
-      exact ((congrArg (· * _) (endOf_perm π)).trans ((permE_commute_tot π i' i).eq.trans (congrArg (_ * ·) (endOf_perm π).symm))).symm
-    exact ((Subalgebra.mem_centralizer_iff ℂ).1 (kzBraidRepOf_mem S (Submodule.closed_of_finiteDimensional (Subalgebra.toSubmodule S))
-      (fun _ _ => sub_mem (hperm _) (Subalgebra.algebraMap_mem _ _)) hperm (kzResidue_fourT _ 0) (General.permResid_equivariant _ 0) h (σ j)) _ rfl).symm
+  have hKZ : ∀ (j : Fin n) (i i' : Fin (k + 1)), Commute (E (kzBraidRep permRepN h 0 (σ j) : (MatN (k + 1) n)ˣ)) (vecX ℂ k (n + 1) i i') := fun j i i' =>
+    kz_commute h (fun π => permE_commute_tot π i' i) j
   have ha : ∀ t i i', Commute (a t) (vecX ℂ k (n + 1) i i') := fun t i i' => by
     have hle : Algebra.adjoin ℂ (Set.range (Hecke.σ ℂ (qC h) (qC h)⁻¹ n)) ≤ (Subalgebra.centralizer ℂ {vecX ℂ k (n + 1) i i'}).comap a := by
       refine Algebra.adjoin_le ?_

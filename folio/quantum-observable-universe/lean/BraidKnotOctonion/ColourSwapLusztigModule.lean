@@ -6,6 +6,7 @@ import BraidKnotOctonion.ColourSwapModule
 `tensRev 2 q 3` is the action of `U_q(𝔰𝔩₃)` on `(K³)^{⊗3}` that commutes with the braidings of the paper. `Tw q` is the explicit table of the colour swap `0 ↔ 1`.
 
 * **`cur_lusztigT`**: in coordinates, Lusztig's operator `T₀` of `tensRev 2 q 3` is `Tw q`. The divided powers need `[2]_q` and `[3]_q` invertible.
+* `cur_braid_zero`, `cur_braid_one`: in coordinates, the braidings that commute with this action are `Ř₁₂` and `Ř₂₃` of the paper.
 
 *Proof.* On a vector of weight `n` for the simple root `0 ↔ 1`, Lusztig's operator is the sum of `(−q)^j q^{−ik} E^{(i)} F^{(j)} E^{(k)}` over `j = i + k + n`. The
 divided powers are the tables `dE2`, `dE3`, `dF2`, `dF3` (`cur_divPow`), and the fourth powers vanish. So the sum is the list `lusztigWn` of the paper
@@ -35,81 +36,60 @@ def tSum (q qi : K) (n : ℤ) (w : T3 K) : T3 K := ∑ i ∈ Finset.range 4, ∑
   ((-q) ^ ((i : ℤ) + k + n).toNat * qi ^ (i * k)) • tE q qi i (tF q qi ((i : ℤ) + k + n).toNat (tE q qi k w)) else 0
 
 theorem tabWm3 (q qi : K) (hq : q * qi = 1) (w : T3 K) : tSum q qi (-3) w = lusztigWm3 q qi w := by
-  have z := tE_zero q qi
-  simp only [tE] at z
-  have z1 := z 1
-  have z2 := z 2
-  have z3 := z 3
-  simp only [tE] at z1 z2 z3
   simp only [tSum, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   norm_num only [Int.toNat, coeff q qi hq, tE, tF, lusztigWm3, id, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, if_true, if_false]
-  simp only [one_mul, neg_one_mul, zero_add, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
+  simp only [one_mul, neg_one_mul, zero_add, add_assoc]
 
 theorem tabWm2 (q qi : K) (hq : q * qi = 1) (w : T3 K) : tSum q qi (-2) w = lusztigWm2 q qi w := by
-  have z := tE_zero q qi
-  simp only [tE] at z
-  have z1 := z 1
-  have z2 := z 2
-  have z3 := z 3
-  simp only [tE] at z1 z2 z3
+  have z3 : dE3 q qi 0 = 0 := tE_zero q qi 3
   simp only [tSum, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   norm_num only [Int.toNat, coeff q qi hq, tE, tF, lusztigWm2, id, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, if_true, if_false]
-  simp only [one_mul, neg_one_mul, zero_add, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
+  simp only [one_mul, neg_one_mul, zero_add, add_zero, add_assoc, Pi.zero_apply, z3, smul_zero]
 
 theorem tabWm1 (q qi : K) (hq : q * qi = 1) (w : T3 K) : tSum q qi (-1) w = lusztigWm1 q qi w := by
-  have z := tE_zero q qi
-  simp only [tE] at z
-  have z1 := z 1
-  have z2 := z 2
-  have z3 := z 3
-  simp only [tE] at z1 z2 z3
+  have z2 : dE2 q qi 0 = 0 := tE_zero q qi 2
+  have z3 : dE3 q qi 0 = 0 := tE_zero q qi 3
   simp only [tSum, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   norm_num only [Int.toNat, coeff q qi hq, tE, tF, lusztigWm1, id, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, if_true, if_false]
-  simp only [one_mul, neg_one_mul, zero_add, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
+  simp only [one_mul, neg_one_mul, zero_add, add_zero, add_assoc, Pi.zero_apply, z2, z3, smul_zero]
 
 theorem tabW0 (q qi : K) (hq : q * qi = 1) (w : T3 K) : tSum q qi (0) w = lusztigW0 q qi w := by
-  have z := tE_zero q qi
-  simp only [tE] at z
-  have z1 := z 1
-  have z2 := z 2
-  have z3 := z 3
-  simp only [tE] at z1 z2 z3
+  have z1 : QuantumWeylColourSwapLusztig.DE q qi 0 = 0 := tE_zero q qi 1
+  have z2 : dE2 q qi 0 = 0 := tE_zero q qi 2
+  have z3 : dE3 q qi 0 = 0 := tE_zero q qi 3
   simp only [tSum, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   norm_num only [Int.toNat, coeff q qi hq, tE, tF, lusztigW0, id, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, if_true, if_false]
-  simp only [one_mul, neg_one_mul, zero_add, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
+  simp only [one_mul, neg_one_mul, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
 
 theorem tabW1 (q qi : K) (hq : q * qi = 1) (w : T3 K) : tSum q qi (1) w = lusztigW1 q qi w := by
-  have z := tE_zero q qi
-  simp only [tE] at z
-  have z1 := z 1
-  have z2 := z 2
-  have z3 := z 3
-  simp only [tE] at z1 z2 z3
+  have z1 : QuantumWeylColourSwapLusztig.DE q qi 0 = 0 := tE_zero q qi 1
+  have z2 : dE2 q qi 0 = 0 := tE_zero q qi 2
+  have z3 : dE3 q qi 0 = 0 := tE_zero q qi 3
   simp only [tSum, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   norm_num only [Int.toNat, coeff q qi hq, tE, tF, lusztigW1, id, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, if_true, if_false]
-  simp only [one_mul, neg_one_mul, zero_add, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
+  simp only [one_mul, neg_one_mul, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
 
 theorem tabW2 (q qi : K) (hq : q * qi = 1) (w : T3 K) : tSum q qi (2) w = lusztigW2 q qi w := by
-  have z := tE_zero q qi
-  simp only [tE] at z
-  have z1 := z 1
-  have z2 := z 2
-  have z3 := z 3
-  simp only [tE] at z1 z2 z3
+  have z1 : QuantumWeylColourSwapLusztig.DE q qi 0 = 0 := tE_zero q qi 1
+  have z2 : dE2 q qi 0 = 0 := tE_zero q qi 2
+  have z3 : dE3 q qi 0 = 0 := tE_zero q qi 3
   simp only [tSum, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   norm_num only [Int.toNat, coeff q qi hq, tE, tF, lusztigW2, id, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, if_true, if_false]
-  simp only [one_mul, neg_one_mul, zero_add, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
+  simp only [one_mul, neg_one_mul, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
 
 theorem tabW3 (q qi : K) (hq : q * qi = 1) (w : T3 K) : tSum q qi (3) w = lusztigW3 q qi w := by
-  have z := tE_zero q qi
-  simp only [tE] at z
-  have z1 := z 1
-  have z2 := z 2
-  have z3 := z 3
-  simp only [tE] at z1 z2 z3
+  have z1 : QuantumWeylColourSwapLusztig.DE q qi 0 = 0 := tE_zero q qi 1
+  have z2 : dE2 q qi 0 = 0 := tE_zero q qi 2
+  have z3 : dE3 q qi 0 = 0 := tE_zero q qi 3
   simp only [tSum, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   norm_num only [Int.toNat, coeff q qi hq, tE, tF, lusztigW3, id, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, if_true, if_false]
-  simp only [one_mul, neg_one_mul, zero_add, add_zero, add_assoc, Pi.zero_apply, z1, z2, z3, smul_zero]
+  simp only [one_mul, neg_one_mul, add_zero, Pi.zero_apply, z1, z2, z3, smul_zero]
+
+/-- `E₀⁴ = 0` on three factors. -/
+theorem tensRev_E_pow (q : Kˣ) : (tensRev (A := K) 2 q 3).E 0 ^ 4 = 0 := by
+  have h4 : ∀ (X : Module.End K (Tensor K 3 3)) w, (X ^ 4) w = X (X (X (X w))) := fun _ _ => rfl
+  exact LinearMap.ext fun w => cur.injective (by
+    rw [h4, cur_E, cur_E, cur_E, cur_E, DE_pow_four, LinearMap.zero_apply, map_zero])
 
 theorem tensUp_P_wt (q : Kˣ) {μ : Fin 2 → ℤ} {w : Tensor K 3 3} (hw : (tensRev 2 q 3).P μ w = w) (a b c : Fin 3) (h : wt1 a + wt1 b + wt1 c ≠ μ 0) :
     cur w a b c = 0 := by
@@ -174,5 +154,23 @@ theorem cur_lusztigT (q : Kˣ) (h2 : IsUnit ((q : K) + ((q⁻¹ : Kˣ) : K))) (h
   rw [hs]
   refine hT _ _ fun μ => key μ _ ?_
   rw [← Module.End.mul_apply, (tensRev 2 q 3).P_mul, if_pos rfl]
+
+/-- The first braiding in coordinates. -/
+theorem cur_braid_zero (q : Kˣ) (w : Tensor K 3 3) :
+    cur (revL K 2 3 (braidEnd (q : K) ((q⁻¹ : Kˣ) : K) (0 : Fin 2) (revL K 2 3 w))) = R12 (q : K) (cur w) := funext fun a => funext fun b => funext fun c => by
+  have hs : (![a.rev, b.rev, c.rev] : Fin 3 → Fin 3) ∘ Equiv.swap ((0 : Fin 2).castSucc) ((0 : Fin 2).succ) = ![b.rev, a.rev, c.rev] := funext fun x => by
+    fin_cases x <;> rfl
+  rw [cur_apply, revL_apply, SiteRMatrix.braidEnd_apply, rev_vec, hs, revL_apply, revL_apply, rev_vec, rev_vec, R12, R, Ring.inverse_unit]
+  simp only [Fin.rev_rev, cur_apply]
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp <;> ring
+
+/-- The second braiding in coordinates. -/
+theorem cur_braid_one (q : Kˣ) (w : Tensor K 3 3) :
+    cur (revL K 2 3 (braidEnd (q : K) ((q⁻¹ : Kˣ) : K) (1 : Fin 2) (revL K 2 3 w))) = R23 (q : K) (cur w) := funext fun a => funext fun b => funext fun c => by
+  have hs : (![a.rev, b.rev, c.rev] : Fin 3 → Fin 3) ∘ Equiv.swap ((1 : Fin 2).castSucc) ((1 : Fin 2).succ) = ![a.rev, c.rev, b.rev] := funext fun x => by
+    fin_cases x <;> rfl
+  rw [cur_apply, revL_apply, SiteRMatrix.braidEnd_apply, rev_vec, hs, revL_apply, revL_apply, rev_vec, rev_vec, R23, R, Ring.inverse_unit]
+  simp only [Fin.rev_rev, cur_apply]
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp <;> ring
 
 end QOU.Braiding.ColourSwapModule
