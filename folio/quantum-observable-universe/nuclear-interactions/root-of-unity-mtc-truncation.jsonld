@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/prop-observable-mtc-verlinde",
     "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted",
     "papers/quantum-observable-universe/blocks/prop-restricted-partitions-crystal",
-    "papers/quantum-observable-universe/blocks/prop-truncated-category-every-root"
+    "papers/quantum-observable-universe/blocks/prop-truncated-category-every-root",
+    "papers/quantum-observable-universe/blocks/prop-tilting-modules-tensor-powers"
   ],
   "cites": [
     "references/kitaev2006",

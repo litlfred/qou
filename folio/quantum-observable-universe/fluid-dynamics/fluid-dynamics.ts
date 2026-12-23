@@ -121,6 +121,8 @@ export default chapter({
         "observable-mtc-verlinde-proof",
         "truncated-category-every-root",
         "truncated-category-every-root-proof",
+        "tilting-modules-tensor-powers",
+        "tilting-modules-tensor-powers-proof",
         "observable-mtc-remark",
         "observable-mtc-braiding",
         "bn-mtc-action",
