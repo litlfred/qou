@@ -113,7 +113,7 @@ namespace PanelRankDecomposition
     Given the within-μ nesting and across-μ independence
     hypotheses, the total rank of the panel matrix is the sum
     over μ of the maximum over ν of the per-block rank.  Pure ℕ
-    arithmetic — proved unconditionally from the class fields. -/
+    arithmetic, conditional on the two class fields. -/
 theorem rank_formula
     {μIdx : Type} [Fintype μIdx]
     {νIdx : μIdx → Type} [∀ μ, Fintype (νIdx μ)]

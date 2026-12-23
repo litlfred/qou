@@ -105,6 +105,23 @@
         "severity": "minor",
         "evidence": "bar_apply_transfer_statement (bar-apply-transfer.lean:152; lean-verify exit 0, sorry-free; axioms propext/Classical.choice/Quot.sound) for BarInvariant P, a>0 states: part 1 lower-bound iff; part 2 for a<1, a bar-invariant Q holding on (a,a^-1) but not on R>0\\{a,a^-1} exists (does not follow in general), and P with clopen truth set in R>0 holding on (a,a^-1) holds on all of R>0; part 3 negation iff. Matches md parts 1-3; the clopen reading of 'continuous P' is the one the proof block defines (indicator continuous into discrete {0,1}). The clopen clause does not need bar-invariance (slightly more general, not overreach). Proof block argues the same three parts.",
         "notes": "Optional: say in the md statement that 'P continuous' means its truth set is clopen in R>0 (currently only defined in the proof). Base ring R is genuine here (order, inverse, connectedness of R>0); parts 1 and 3 would hold over any linear ordered field."
+      },
+      {
+        "field_hash": {
+          "md": "d5369f70601d",
+          "ts": "f80fe73b48d6",
+          "lean": "d6865feae35b"
+        },
+        "result": "pass",
+        "evidence": "QOU.Archimedean.BarApplyTransfer.bar_apply_transfer_statement proves parts 1 and 3 as iffs and both clauses of part 2 (bar-invariant counterexample; extension when the truth set is clopen in R_{>0}), matching the proof's reading of continuity. The domain R_{>0} is in the statement.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -910,6 +927,25 @@
         "reviewed_at": "2026-08-22T01:30:56.080Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of the proposition: bar-invariance setup, three transfer clauses, archimedean-specialisation banner. All ten categories judged; nothing found. Clauses 1 and 3 recomputed by hand (q in (0,a) <-> 1/q in (1/a, infinity)) and are correct."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "d5369f70601d",
+          "ts": "f80fe73b48d6",
+          "lean": "d6865feae35b"
+        },
+        "result": "pass",
+        "evidence": "QOU.Archimedean.BarApplyTransfer.bar_apply_transfer_statement proves parts 1 and 3 as iffs and both clauses of part 2 (bar-invariant counterexample; extension when the truth set is clopen in R_{>0}), matching the proof's reading of continuity. The domain R_{>0} is in the statement.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

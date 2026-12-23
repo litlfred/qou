@@ -110,10 +110,10 @@ M_E_MEV_ERR = _M_E_MEV_ERR   # CODATA 2022: 0.51099895069(16) MeV
 M_P_MEV     = _M_P_MEV       # CODATA 2022: 938.27208943(29) MeV
 M_P_MEV_ERR = _M_P_MEV_ERR
 
-# NOTE: the registry's default M_N_MEV is the AME-2020-derived neutron mass
-# rebuilt on the CODATA-2022 proton (939.56542179(60) MeV), alongside the
-# direct CODATA-2022 measurement M_N_MEV_CODATA_DIRECT = 939.56542194(48) MeV
-# (see codata_2022_source; both agree within 0.16 ppb = 0.31 sigma).
+# NOTE: the registry's default M_N_MEV is the CODATA-2022 neutron mass
+# 939.56542194(48) MeV, the same value as M_N_MEV_CODATA_DIRECT (owner ruling
+# 2026-12-22). Until then it was the AME-2020-derived 939.56542179(60) MeV,
+# still available as codata_2022_source.M_N_MEV_AME_DERIVED.
 M_N_MEV                   = _M_N_MEV
 M_N_MEV_ERR               = _M_N_MEV_ERR
 M_N_MEV_CODATA_DIRECT     = _M_N_MEV_CODATA_DIRECT
@@ -128,12 +128,13 @@ M_N_MEV_CODATA_DIRECT_ERR = _M_N_MEV_CODATA_DIRECT_ERR
 #   CODATA 2022 (Rev. Mod. Phys. 97, 025002, p. 47)
 #   => Q_β(CODATA direct) = 1.29333251 − 0.51099895069 = 0.78233355931(38) MeV.
 #
-# Registry 3-input decomposition (using M_N_MEV = M_N_MEV_AME_DERIVED):
+# Registry 3-input decomposition (using M_N_MEV = M_N_MEV_CODATA_DIRECT):
 #   Q_NEUTRON = m_n − m_p − m_e
-#             = 939.56542179 − 938.27208943 − 0.51099895069
-#             = 0.78233340931 MeV
+#             = 939.56542194 − 938.27208943 − 0.51099895069
+#             = 0.78233355931 MeV
 #   δQ = sqrt(δm_n² + δm_p² + δm_e²)
-#      = sqrt(6.0e-7² + 2.9e-7² + 1.6e-10²) ≈ 6.664e-7 MeV
+#      = sqrt(4.8e-7² + 2.9e-7² + 1.6e-10²) ≈ 5.608e-7 MeV
+#   (uncorrelated sum; the directly adjusted difference above has 3.8e-7 MeV)
 # Sourced from `codata_2022_source`, where `codata_table_vintage_audit.py`
 # and `experimental_constants_codata2022_crosscheck_probe.py` verify every
 # entry against the primary NIST CODATA-2022 table (bean qou-f0qa).
@@ -233,7 +234,7 @@ with _mpm.workdps(_CONST_DPS):
     # Inside the pin: at ambient dps-15 both differences below were binary64 values in an mpf
     # (measured 2026-10-05: m_n_derived_3input == mpf(float(...)) was True and it differed from
     # M_N_MEV, the value the comment below says it equals by construction).
-    Q_NEUTRON_MEV     = M_N_MEV - M_P_MEV - M_E_MEV            # 0.78233340931 MeV (AME-rebuilt M_N_MEV)
+    Q_NEUTRON_MEV     = M_N_MEV - M_P_MEV - M_E_MEV            # 0.78233355931 MeV (CODATA 2022)
     Q_NEUTRON_MEV_ERR = _mpm.sqrt(M_N_MEV_ERR**2 + M_P_MEV_ERR**2 + M_E_MEV_ERR**2)
 
 # m_n via the 3-input scheme (m_n = m_p + Q_β + m_e) — the canonical anchor

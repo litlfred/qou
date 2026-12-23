@@ -45,12 +45,10 @@ arbitrary quadratic relation, which is what Markov uniqueness needs.
   algebra with quadratic `s² = (q − qi)s + q·qi` over any nontrivial commutative ring in
   `QOU.IwahoriHecke.JonesWordsIndependent`.)
 * **Existence** of the Markov trace (Ocneanu) — uniqueness says at most one.
-* The Rosso–Jones torus-knot formula for general `r` (bean `qou-q425`): uniqueness reduces
-  `tr((s₀⋯s_{r-2})^s)` to a computation in the normal form, but evaluating it in closed
-  form for general `r` needs the Wedderburn/Ocneanu-weight structure (or an equivalent
-  recursion), which is not formalised. Only `r = 2, 3, 4` are proved
-  (`QOU.Archimedean.rj_canonical_inner_product`, `QOU.Archimedean.RossoJonesH4`);
-  `QOU.IwahoriHecke.MarkovTransfer` shows the value does not depend on the algebra.
+* The Rosso–Jones torus-knot formula. Uniqueness lets it be computed in one model, the
+  `R`-matrix representation; that is done for every `r` in
+  `QOU.Archimedean.RossoJonesGeneral.markov_rossoJones` (`BraidKnotOctonion/RossoJonesMiddle.lean`)
+  and stated for the presented algebra in `QOU.SchurWeyl.RossoJonesForm.torus_trace`.
 * It did not discharge `QOU.Hecke.markov_trace_unique_axiom`, which quantified over the
   class `QOU.Hecke.MarkovTrace` without the cross-level Markov property — and was **false**
   (`QOU.Hecke.MarkovTraceClassNotUnique.markov_trace_unique_axiom_false`). The axiom is

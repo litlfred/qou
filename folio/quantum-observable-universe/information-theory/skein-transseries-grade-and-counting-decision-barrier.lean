@@ -21,6 +21,28 @@ namespace QOU.Information
 
 open SkeinObservationSystem
 
+/-- **Item 2, the counting-to-decision transfer, in the propositional model.** In every world
+    `W = (PEqNP, FPEqSharpP, toda)` a decision separation forces a counting separation; the
+    converse transfer fails in some world, and holds together with both separations in another.
+    The statement is about the propositional model, not about the complexity classes. -/
+theorem counting_decision_transfer_independent :
+    (∀ (W : CountingDecisionWorld), ¬ W.pEqNp → ¬ W.fpEqSharpP) ∧
+      (∃ W : CountingDecisionWorld, ¬ W.Transfer) ∧
+      (∃ W : CountingDecisionWorld, W.Transfer ∧ ¬ W.pEqNp ∧ ¬ W.fpEqSharpP) :=
+  ⟨fun W h => W.fpNe_of_pNe h, transfer_not_entailed_by_toda, transfer_consistent_with_toda⟩
+
+/-- **Item 3, Zariski genericity, over any infinite integral domain.** A non-zero polynomial
+    is non-zero at infinitely many points. -/
+theorem nonvanishing_locus_infinite {D : Type*} [CommRing D] [IsDomain D] [Infinite D]
+    {f : Polynomial D} (hf : f ≠ 0) : {q : D | f.eval q ≠ 0}.Infinite :=
+  obstruction_nonvanishing_locus_infinite hf
+
+/-- **Item 4, for any three propositions.** If `V_C` holds and `V_R` fails, the single-verdict
+    coupling `(V_C ↔ V_NS) ∧ (V_C ↔ V_R)` is false, whatever `V_NS` is. -/
+theorem verdicts_not_coupled {VanC VanNS VanR : Prop} (hC : VanC) (hR : ¬ VanR) :
+    ¬ SingleVerdict VanC VanNS VanR :=
+  single_verdict_refuted_by_counter_model hC hR
+
 /-- A cost bounded by `C * n ^ k + C` has polynomial growth. The additive constant matters
     at `n = 0`: `n ↦ n + 1` has such a bound, and none of the form `C * n ^ k`. -/
 theorem polyGrowth_of_le_pow_add {g : ℕ → ℕ} (h : ∃ C k : ℕ, ∀ n, g n ≤ C * n ^ k + C) :
@@ -59,12 +81,12 @@ theorem skein_transseries_grade_and_counting_decision_barrier
         jvwOrdersTeqQ2 ≠ kummerDivisorsSix) ∧
       (∀ {f : Polynomial D}, f ≠ 0 → {q : D | f.eval q ≠ 0}.Infinite)) ∧
     (∀ {VanC VanNS VanR : Prop}, VanC → ¬ VanR →
-      ¬ SingleVerdict VanC VanNS VanR ∧ (VanC ∧ ¬ VanR)) := by
+      ¬ SingleVerdict VanC VanNS VanR) := by
   refine ⟨⟨sys.birthdayShadow_lt_omega0, ?_, ?_⟩,
     ⟨fun W h => W.fpNe_of_pNe h, transfer_not_entailed_by_toda,
       transfer_consistent_with_toda, fun [_] => generic_transfer_false⟩,
     ⟨chiResidual_ne_zero (R := R), ?_, fun hf => obstruction_nonvanishing_locus_infinite hf⟩,
-    fun hC hR => legs_independent_of_counter_model hC hR⟩
+    fun hC hR => verdicts_not_coupled hC hR⟩
   · intro lenFamily hlin
     exact ⟨horizonCostOfLen_levelGeOne hlin, fun h =>
       not_polyGrowth_of_superPolynomial (horizonCostOfLen_levelGeOne hlin)

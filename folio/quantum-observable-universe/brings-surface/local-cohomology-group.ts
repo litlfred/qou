@@ -4,7 +4,7 @@ export default definition({
   label: "def:local-cohomology-group",
   defines: ["local-cohomology-group"],
   title: "Local cohomology at the unit defect",
-  lean: { ref: "qou:QOU.AlgebraicSubstrate.LocalCohomologyGroup",
+  lean: { ref: "qou:LocalCohomologyPrincipal.H1",
     validation: "not_checked",
   },
   uses: ["def:maximal-ideal-defect"],
