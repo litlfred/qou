@@ -32,6 +32,8 @@ structure Sheets (τ Φ : Type*) where
   /-- The region under the open triangle `T`. -/
   R : τ → Set (ℝ × ℝ)
   dec : ∀ T p, Decidable (p ∈ R T)
+  isOpen : ∀ T, IsOpen (R T)
+  convex : ∀ T, Convex ℝ (R T)
   /-- The height of the triangle `T`. -/
   z : τ → ℝ × ℝ → ℝ
   /-- The orientation sign. -/
@@ -39,6 +41,8 @@ structure Sheets (τ Φ : Type*) where
   /-- The strands run from `t f` to `h f`. -/
   t : Φ → ℝ × ℝ
   h : Φ → ℝ × ℝ
+  /-- The point lies on an interior edge, common to the two triangles. -/
+  edge : ℝ × ℝ → τ → τ → Prop
   /-- The strand `f` lies above the triangle `T` somewhere. -/
   abv : Φ → τ → Bool
   /-- The points off all edges. -/
@@ -60,8 +64,8 @@ instance (T : τ) (p : ℝ × ℝ) : Decidable (p ∈ S.R T) := S.dec T p
 /-- `P` holds at all points of `W` near `x`. -/
 def Ev (x : ℝ × ℝ) (P : ℝ × ℝ → Prop) : Prop := ∀ᶠ y in nhds x, y ∈ S.W → P y
 
-/-- The region `R T` contains all points near `x`, or none. -/
-def Stable (x : ℝ × ℝ) (T : τ) : Prop := S.Ev x (fun y => y ∈ S.R T) ∨ S.Ev x fun y => y ∉ S.R T
+/-- The region `R T` contains `x`, or no point near `x`. -/
+def Stable (x : ℝ × ℝ) (T : τ) : Prop := x ∈ S.R T ∨ S.Ev x fun y => y ∉ S.R T
 
 /-- Near `x` the sheet `T` lies below `T'`. -/
 def Lt (x : ℝ × ℝ) (T T' : τ) : Prop := S.Ev x fun y => y ∈ S.R T → y ∈ S.R T' → S.z T y < S.z T' y
@@ -70,11 +74,13 @@ def Lt (x : ℝ × ℝ) (T T' : τ) : Prop := S.Ev x fun y => y ∈ S.R T → y 
 def Ordered (x : ℝ × ℝ) : Prop := ∀ T T', T ≠ T' → S.Lt x T T' ∨ S.Lt x T' T
 
 /-- `x` lies on no edge. -/
-def Regular (x : ℝ × ℝ) : Prop := ∀ T, S.Stable x T
+def Regular (x : ℝ × ℝ) : Prop := (∀ T, S.Stable x T) ∧ ∀ f, x ∉ segment ℝ (S.t f) (S.h f)
 
 /-- `x` lies on one edge, common to the triangles `T₀` and `T₁`. -/
 structure Interior (x : ℝ × ℝ) (T₀ T₁ : τ) : Prop where
   ne : T₀ ≠ T₁
+  edge : S.edge x T₀ T₁
+  off : ∀ f, x ∉ segment ℝ (S.t f) (S.h f)
   stable : ∀ T, T ≠ T₀ → T ≠ T₁ → S.Stable x T
   together : ∀ T, T ≠ T₀ → T ≠ T₁ → (S.Lt x T T₀ ∧ S.Lt x T T₁) ∨ (S.Lt x T₀ T ∧ S.Lt x T₁ T)
   pair : (S.s T₀ = S.s T₁ ∧ S.Ev x fun y => (y ∈ S.R T₀ ↔ y ∉ S.R T₁)) ∨
@@ -96,6 +102,9 @@ lemma Ev.mono {x : ℝ × ℝ} {P Q : ℝ × ℝ → Prop} (h : S.Ev x P) (h' : 
   filter_upwards [h] with y h1 hy using h' y (h1 hy)
 
 lemma Ev.of_forall {x : ℝ × ℝ} {P : ℝ × ℝ → Prop} (h : ∀ y, P y) : S.Ev x P := Filter.Eventually.of_forall fun y _ => h y
+
+lemma Stable.ev {x : ℝ × ℝ} {T : τ} (h : S.Stable x T) : S.Ev x (fun y => y ∈ S.R T) ∨ S.Ev x fun y => y ∉ S.R T :=
+  h.imp_left fun h => Filter.mem_of_superset ((S.isOpen T).mem_nhds h) fun _ hy _ => hy
 
 lemma ev_all [Finite τ] {x : ℝ × ℝ} {P : τ → ℝ × ℝ → Prop} (h : ∀ T, S.Ev x (P T)) : S.Ev x fun y => ∀ T, P T y := by
   have := Filter.eventually_all.2 h
@@ -171,7 +180,7 @@ lemma term_of_gt {T T' : τ} {y : ℝ × ℝ} (h : y ∈ S.R T' → S.z T' y < S
   if_neg fun h1 => lt_asymm h1.2 (h h1.1)
 
 lemma Stable.ite {G : Type*} {T : τ} (h : S.Stable x T) (a b : G) : ∃ m, S.Ev x fun y => (if y ∈ S.R T then a else b) = m := by
-  rcases h with h | h
+  rcases h.ev with h | h
   · exact ⟨a, h.mono fun y hy => if_pos hy⟩
   · exact ⟨b, h.mono fun y hy => if_neg hy⟩
 
@@ -217,7 +226,7 @@ lemma lvl_const (ho : S.Ordered x) (hx : S.Regular x ∨ ∃ T₀ T₁, S.Interi
     obtain ⟨m, hm⟩ := h
     exact ⟨m + (S.s T - 1) / 2, hm.mono fun y hy hT => by unfold lvl; rw [hy hT]⟩
   rcases hx with hx | ⟨T₀, T₁, hI⟩
-  · exact sum_ev _ fun T' _ => term_const T T' (hx T') ho
+  · exact sum_ev _ fun T' _ => term_const T T' (hx.1 T') ho
   obtain ⟨m, hm⟩ : ∃ m, S.Ev x fun y => y ∈ S.R T → ∑ T' ∈ (Finset.univ.erase T₀).erase T₁, S.term T T' y = m :=
     sum_ev _ fun T' hT' => term_const T T'
       (hI.stable T' (Finset.ne_of_mem_erase (Finset.mem_of_mem_erase hT')) (Finset.ne_of_mem_erase hT')) ho
@@ -364,7 +373,7 @@ lemma sweep_eq (C : Finset τ) (p : ℝ × ℝ) : S.sweep g C p = ∑ T ∈ C, i
 lemma part_const {T : τ} (hs : S.Stable x T) (h : ∃ c, S.Ev x fun y => y ∈ S.R T → S.cell g T y = c) :
     ∃ c, S.Ev x fun y => True → (if y ∈ S.R T then S.s T • S.cell g T y else 0) = c := by
   obtain ⟨c, hc⟩ := h
-  rcases hs with hs | hs
+  rcases hs.ev with hs | hs
   · exact ⟨S.s T • c, (hs.and hc).mono fun y hy _ => by rw [if_pos hy.1, hy.2 hy.1]⟩
   · exact ⟨0, hs.mono fun y hy _ => if_neg hy⟩
 
@@ -387,7 +396,7 @@ theorem sweep_const (hP : S.Potential u g X) (ho : S.Ordered x) {C : Finset τ} 
       obtain ⟨m, hm⟩ := (hD T hT).1.ite (S.s T) 0
       exact ⟨m, hm.mono fun y hy _ => hy⟩, sum_ev D fun T hT => part_const (hD T hT).1 (hD T hT).2⟩
   rcases hC with hR | ⟨T₀, T₁, hI, hC⟩ | ⟨T₀, f, hB, h0, hC⟩
-  · exact base C fun T _ => ⟨hR T, cell_const (lvl_const ho (Or.inl hR) T) (hP.regular x hx hR T)⟩
+  · exact base C fun T _ => ⟨hR.1 T, cell_const (lvl_const ho (Or.inl hR) T) (hP.regular x hx hR T)⟩
   · have hc : ∀ T, ∃ c, S.Ev x fun y => y ∈ S.R T → S.cell g T y = c := fun T =>
       cell_const (lvl_const ho (Or.inr ⟨T₀, T₁, hI⟩) T) (hP.interior x hx _ _ hI T)
     by_cases h0 : T₀ ∈ C
@@ -442,7 +451,7 @@ theorem shift_eq (hP : S.Potential u g X) (ho : S.Ordered x) (hx : x ∈ X) {T�
   have a2 : ∀ T, ∃ P : Prop, S.Ev x fun y => T ∉ C → (y ∈ S.R T ↔ P) := fun T => by
     by_cases h : T ∈ C
     · exact ⟨True, .of_forall fun y h' => absurd h h'⟩
-    · rcases hB.stable T (hne T h) with h' | h'
+    · rcases (hB.stable T (hne T h)).ev with h' | h'
       · exact ⟨True, h'.mono fun y hy _ => iff_true_intro hy⟩
       · exact ⟨False, h'.mono fun y hy _ => iff_false_intro hy⟩
   choose P a2 using a2

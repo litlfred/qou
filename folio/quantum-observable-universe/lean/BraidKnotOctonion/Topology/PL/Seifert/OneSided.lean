@@ -86,7 +86,7 @@ include H
 omit [Finite V] in
 /-- Near points off the exceptional set and off the strands, the signed sum of all sheets is constant. -/
 lemma quiet_univ {x : ℝ × ℝ} (hx : x ∉ S.Z) (hs : ∀ f, x ∉ segment ℝ (S.t f) (S.h f)) : S.Quiet Finset.univ x := by
-  rcases (H.pic x hx).2 with ⟨h | ⟨T₀, T₁, h⟩, -⟩ | ⟨T₀, f, h⟩
+  rcases (H.pic x hx).2 with h | ⟨T₀, T₁, h⟩ | ⟨T₀, f, h⟩
   · exact Or.inl h
   · exact Or.inr (Or.inl ⟨T₀, T₁, h, by simp⟩)
   · exact absurd (openSegment_subset_segment ℝ _ _ h.mem) (hs f)
@@ -217,7 +217,7 @@ theorem exists_oneSided (hy : IsCol σ a c ε y) (hP : S.Potential (half σ y) g
   have half0 : ∀ v, half σ y (v, false) = y v := fun v => rfl
   have half1 : ∀ v, half σ y (v, true) = y (σ v) := fun v => rfl
   have next : ∀ v, Y (v, true) = Y (σ v, false) := fun v => by
-    obtain ⟨p, q, h1, h2, h3, h4⟩ := H.corner_r v
+    obtain ⟨p, q, h1, h2, h3, h4⟩ := H.corner_r v Filter.univ_mem
     rw [hY _ p q h1 h3, hY _ p q h2 h4, half0, half1]
   have top : ∀ x, Y (ovr a c ε x, true) = Y (ovr a c ε x, false) := fun x => by
     obtain ⟨p, q, p', q', w1, w2, w3, w4, h1, h2, h3, h4, e⟩ := H.shift_top hy.top hP x
@@ -228,7 +228,7 @@ theorem exists_oneSided (hy : IsCol σ a c ε y) (hP : S.Potential (half σ y) g
       (ε x = false → ∀ k, Y (und a c ε x, false) k - Y (ovr a c ε x, false) k =
       Y (und a c ε x, true) (k + 1) - Y (ovr a c ε x, false) (k + 1)) := by
     intro x
-    obtain ⟨δ, p₁, p₂, p₃, p₄, hδ, hδ0, a1, b1, a2, b2, a3, b3, a4, b4⟩ := H.corners x
+    obtain ⟨δ, p₁, p₂, p₃, p₄, hδ, hδ0, a1, b1, a2, b2, a3, b3, a4, b4⟩ := H.corners x Filter.univ_mem
     have hor := H.eq_or x
     set o := ovr a c ε x with ho
     set w := und a c ε x with hw
@@ -263,8 +263,9 @@ theorem exists_oneSided (hy : IsCol σ a c ε y) (hP : S.Potential (half σ y) g
         · rw [he] at h; exact absurd h (by decide)
         · rw [hyo, half0, half1, h1, h2]; exact hy.neg x he k
   refine ⟨fun v => Y (v, false), ⟨fun v hv => ?_, fun x => ?_, fun x he k => ?_, fun x he k => ?_⟩, Fintype.card τ + 2, fun v k => ?_⟩
-  · obtain ⟨p, q, h1, h2, h3, h4⟩ := H.corner_m v hv
-    change Y (σ v, false) = Y (v, false)
+  · obtain ⟨p, q, h1, h2, h3, h4⟩ := H.corner_m v (Ab := univ) (U := univ) (fun k _ hk => by
+      rcases H.at_m v k hk with h | ⟨x, ⟨h, -⟩ | ⟨h, -⟩⟩
+      exacts [h, ((hv x).1 h).elim, ((hv x).2 h).elim]) Filter.univ_mem
     rw [← next, hY _ p q h1 h3, hY _ p q h2 h4, half0, half1, hy.off v hv]
   · change Y (σ _, false) = Y (_, false); rw [← next, top]
   · have := (rel x).1 he k

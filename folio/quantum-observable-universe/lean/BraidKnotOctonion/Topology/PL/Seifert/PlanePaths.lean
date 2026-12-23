@@ -40,6 +40,12 @@ def Beside (σ : ℝ) (f : Φ) (p : ℝ × ℝ) : Prop := p ∈ U ∧ 0 < σ * s
 
 variable {t h Ab U}
 
+omit [Finite Φ] in
+lemma Beside.mono {σ : ℝ} {f : Φ} {p : ℝ × ℝ} (H : Beside t h Ab U σ f p) {Ab' : Set Φ} {U' : Set (ℝ × ℝ)} (hU : U ⊆ U') (hA : Ab' ⊆ Ab) :
+    Beside t h Ab' U' σ f p := by
+  obtain ⟨h1, h2, z, h3, h4, h5⟩ := H
+  exact ⟨hU h1, h2, z, h3, hU h4, fun g hg => h5 g (hA hg)⟩
+
 lemma side_smul_add (a b x v : ℝ × ℝ) (r : ℝ) :
     side a b (x + r • v) = side a b x + r * (side a b (x + v) - side a b x) := by
   simp only [side, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring

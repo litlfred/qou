@@ -55,8 +55,7 @@ structure Strands {τ V X : Type*} (S : Sheets τ (V × Bool)) (σ : Equiv.Perm 
   inj : ∀ x y, (a x = a y → x = y) ∧ (c x = c y → x = y) ∧ a x ≠ c y
   cross : ∀ x, m (a x) = m (c x)
   dir : ∀ x, 0 < det2 (r (a x) - m (a x)) (r (c x) - m (c x))
-  pic : ∀ p, p ∉ S.Z → S.Ordered p ∧ (((S.Regular p ∨ ∃ T₀ T₁, S.Interior p T₀ T₁) ∧ ∀ f, p ∉ segment ℝ (S.t f) (S.h f)) ∨
-    ∃ T₀ f, S.Boundary p T₀ f)
+  pic : ∀ p, p ∉ S.Z → S.Ordered p ∧ (S.Regular p ∨ (∃ T₀ T₁, S.Interior p T₀ T₁) ∨ ∃ T₀ f, S.Boundary p T₀ f)
   cut : ∀ x, ∃ (C : Finset τ), ∃ O ∈ nhds (m (ovr a c ε x)), ∀ p ∈ O, p ≠ m (ovr a c ε x) →
     (∀ i, p ∈ openSegment ℝ (S.t (ovr a c ε x, i)) (S.h (ovr a c ε x, i)) → ∃ T₀ ∈ C, S.Boundary p T₀ (ovr a c ε x, i) ∧
       ∀ T, T ∉ C → S.Ev p (fun y => y ∉ S.R T) ∨ (S.abv (ovr a c ε x, i) T = true ∧ ∀ T' ∈ C, S.Lt p T T')) ∧
@@ -95,9 +94,10 @@ lemma rayt (f : V × Bool) : Ray S.t S.h f (S.t f) (S.h f - S.t f) 1 := ⟨1, on
 
 omit H in
 /-- On a ray there are points near `p`, inside of the strand and off the exceptional points. -/
-lemma exists_inner {f : V × Bool} {p α : ℝ × ℝ} {s : ℝ} (hR : Ray S.t S.h f p α s) (hα : α ≠ 0) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds p) :
+lemma exists_inner_of {f : V × Bool} {p α : ℝ × ℝ}
+    (hR : ∃ e₀ > (0 : ℝ), ∀ e : ℝ, 0 < e → e < e₀ → p + e • α ∈ openSegment ℝ (S.t f) (S.h f)) (hα : α ≠ 0) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds p) :
     ∃ x ∈ O, x ∈ openSegment ℝ (S.t f) (S.h f) ∧ x ∉ S.Z ∧ x ≠ p := by
-  obtain ⟨e₀, he, h⟩ := hR.openSegment
+  obtain ⟨e₀, he, h⟩ := hR
   have hZ : (S.Z \ {p})ᶜ ∈ nhds p := (S.hZ.subset diff_subset).isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl
   obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem hO hZ)
   have hα' : 0 < ‖α‖ := norm_pos_iff.2 hα
@@ -111,13 +111,30 @@ lemma exists_inner {f : V × Bool} {p α : ℝ × ℝ} {s : ℝ} (hR : Ray S.t S
       _ < r := by linarith
   exact ⟨_, (hb hm).1, h e he0 ((min_le_left _ _).trans_lt (by linarith)), fun hZ => (hb hm).2 ⟨hZ, hne⟩, hne⟩
 
+omit H in
+lemma exists_inner {f : V × Bool} {p α : ℝ × ℝ} {s : ℝ} (hR : Ray S.t S.h f p α s) (hα : α ≠ 0) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds p) :
+    ∃ x ∈ O, x ∈ openSegment ℝ (S.t f) (S.h f) ∧ x ∉ S.Z ∧ x ≠ p := exists_inner_of hR.openSegment hα hO
+
+/-- Near an inner point of a strand there are inner points off the exceptional points. -/
+lemma exists_inner_near {f : V × Bool} {z : ℝ × ℝ} (hz : z ∈ openSegment ℝ (S.t f) (S.h f)) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds z) :
+    ∃ x ∈ O, x ∈ openSegment ℝ (S.t f) (S.h f) ∧ x ∉ S.Z := by
+  have hne : S.h f ≠ z := fun e => by rw [← e] at hz; exact H.nondeg f (right_mem_openSegment_iff.1 hz)
+  have key : ∃ e₀ > (0 : ℝ), ∀ e : ℝ, 0 < e → e < e₀ → z + e • (S.h f - z) ∈ openSegment ℝ (S.t f) (S.h f) := by
+    refine ⟨1, one_pos, fun e he he1 => ?_⟩
+    obtain ⟨s, t, hs, ht, hst, rfl⟩ := hz
+    refine ⟨(1 - e) * s, (1 - e) * t + e, mul_pos (by linarith) hs, by nlinarith, by linear_combination (1 - e) * hst, ?_⟩
+    module
+  obtain ⟨x, h1, h2, h3, -⟩ := exists_inner_of key (sub_ne_zero.2 hne) hO
+  exact ⟨x, h1, h2, h3⟩
+
 lemma exists_inner' (f : V × Bool) : ∃ x, x ∈ openSegment ℝ (S.t f) (S.h f) ∧ x ∉ S.Z := by
   obtain ⟨x, -, h1, h2, -⟩ := exists_inner (H.rayt f) (sub_ne_zero.2 (H.nondeg f).symm) Filter.univ_mem
   exact ⟨x, h1, h2⟩
 
 lemma boundary {p : ℝ × ℝ} (hp : p ∉ S.Z) {f : V × Bool} (hf : p ∈ openSegment ℝ (S.t f) (S.h f)) : ∃ T₀, S.Boundary p T₀ f := by
-  rcases (H.pic p hp).2 with ⟨-, h⟩ | ⟨T₀, g, h⟩
-  · exact absurd (openSegment_subset_segment ℝ _ _ hf) (h f)
+  rcases (H.pic p hp).2 with h | ⟨T₀, T₁, h⟩ | ⟨T₀, g, h⟩
+  · exact absurd (openSegment_subset_segment ℝ _ _ hf) (h.2 f)
+  · exact absurd (openSegment_subset_segment ℝ _ _ hf) (h.off f)
   · by_cases e : g = f
     · exact ⟨T₀, e ▸ h⟩
     · exact absurd (openSegment_subset_segment ℝ _ _ hf) (Set.disjoint_left.1 (H.disj g f e) h.mem)
@@ -125,12 +142,12 @@ lemma boundary {p : ℝ × ℝ} (hp : p ∉ S.Z) {f : V × Bool} (hf : p ∈ ope
 variable [Finite V]
 
 /-- Points of `W` on both sides near an inner point of a strand. -/
-lemma exists_beside {f : V × Bool} {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ (S.t f) (S.h f)) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds x) :
-    ∃ p ∈ O, ∃ q ∈ O, p ∈ S.W ∧ q ∈ S.W ∧ Beside S.t S.h univ univ 1 f p ∧ Beside S.t S.h univ univ (-1) f q := by
+lemma exists_beside' {f : V × Bool} {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ (S.t f) (S.h f)) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds x) :
+    ∃ p ∈ O, ∃ q ∈ O, p ∈ S.W ∧ q ∈ S.W ∧ Beside S.t S.h univ O 1 f p ∧ Beside S.t S.h univ O (-1) f q := by
   obtain ⟨δ, hδ, hm⟩ := exists_margin (t := S.t) (h := S.h) {g | g ≠ f} (isCompact_singleton (x := x))
     fun g hg => Set.disjoint_singleton_left.2 (Set.disjoint_left.1 (H.disj f g (Ne.symm hg)) hx)
   obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem hO (Metric.ball_mem_nhds x hδ))
-  have key : ∀ σ' : ℝ, σ' = 1 ∨ σ' = -1 → ∃ p ∈ O, p ∈ S.W ∧ Beside S.t S.h univ univ σ' f p := by
+  have key : ∀ σ' : ℝ, σ' = 1 ∨ σ' = -1 → ∃ p ∈ O, p ∈ S.W ∧ Beside S.t S.h univ O σ' f p := by
     intro σ' hσ
     obtain ⟨v, hv⟩ := exists_side_ne (H.nondeg f) x
     set d := side (S.t f) (S.h f) (x + v) - side (S.t f) (S.h f) x with hd
@@ -160,22 +177,27 @@ lemma exists_beside {f : V × Bool} {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ
     have ho : IsOpen {p | 0 < σ' * side (S.t f) (S.h f) p} := by
       unfold side; exact isOpen_lt (by fun_prop) (by fun_prop)
     obtain ⟨p, ⟨h1, h2⟩, h3⟩ := S.hW.exists_near (Filter.inter_mem (Metric.isOpen_ball.mem_nhds hy) (ho.mem_nhds hs))
-    refine ⟨p, (hb h1).1, h3, mem_univ _, h2, x, hx, mem_univ _, fun g _ hg => Set.disjoint_left.2 fun z hz hz' => ?_⟩
+    refine ⟨p, (hb h1).1, h3, (hb h1).1, h2, x, hx, mem_of_mem_nhds hO, fun g _ hg => Set.disjoint_left.2 fun z hz hz' => ?_⟩
     have := (convex_ball x r).segment_subset (Metric.mem_ball_self hr) h1 hz
     exact hm x rfl z (hb this).2 g hg hz'
   obtain ⟨p, h1, h2, h3⟩ := key 1 (Or.inl rfl)
   obtain ⟨q, k1, k2, k3⟩ := key (-1) (Or.inr rfl)
   exact ⟨p, h1, q, k1, h2, k2, h3, k3⟩
 
+lemma exists_beside {f : V × Bool} {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ (S.t f) (S.h f)) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds x) :
+    ∃ p ∈ O, ∃ q ∈ O, p ∈ S.W ∧ q ∈ S.W ∧ Beside S.t S.h univ univ 1 f p ∧ Beside S.t S.h univ univ (-1) f q := by
+  obtain ⟨p, h1, q, h2, h3, h4, h5, h6⟩ := H.exists_beside' hx hO
+  exact ⟨p, h1, q, h2, h3, h4, h5.mono (subset_univ _) subset_rfl, h6.mono (subset_univ _) subset_rfl⟩
+
 /-- **Two points beside both strands at a vertex.** -/
-lemma corner_r (v : V) : ∃ p q, Beside S.t S.h univ univ 1 (v, true) p ∧ Beside S.t S.h univ univ 1 (σ v, false) p ∧
-    Beside S.t S.h univ univ (-1) (v, true) q ∧ Beside S.t S.h univ univ (-1) (σ v, false) q := by
+lemma corner_r (v : V) {U : Set (ℝ × ℝ)} (hU : U ∈ nhds (H.r (σ v))) : ∃ p q, Beside S.t S.h univ U 1 (v, true) p ∧
+    Beside S.t S.h univ U 1 (σ v, false) p ∧ Beside S.t S.h univ U (-1) (v, true) q ∧ Beside S.t S.h univ U (-1) (σ v, false) q := by
   have R1 : Ray S.t S.h (v, true) (H.r (σ v)) (H.m v - H.r (σ v)) (-1) := ⟨1, one_pos, Or.inr ⟨rfl, H.h1 v, by rw [H.t1]; module⟩⟩
   have R2 : Ray S.t S.h (σ v, false) (H.r (σ v)) (H.m (σ v) - H.r (σ v)) 1 :=
     ⟨1, one_pos, Or.inl ⟨rfl, H.t0 _, by rw [H.h0]; module⟩⟩
   have hne : H.m v - H.r (σ v) ≠ 0 := sub_ne_zero.2 fun e => by
     have := H.nondeg (v, true); rw [H.t1, H.h1] at this; exact this e
-  refine exists_beside_corner R1 R2 Filter.univ_mem hne (fun l hl e => ?_) fun k _ h1 h2 hk => ?_
+  refine exists_beside_corner R1 R2 hU hne (fun l hl e => ?_) fun k _ h1 h2 hk => ?_
   · rcases hl.eq_or_lt with rfl | hl
     · rw [zero_smul, sub_eq_zero] at e; exact H.ne _ e.symm
     · obtain ⟨e₁, k1, k2⟩ := R1.openSegment
@@ -193,21 +215,19 @@ lemma corner_r (v : V) : ∃ p q, Beside S.t S.h univ univ 1 (v, true) p ∧ Bes
     · exact h2 h
     · exact h1 h
 
-/-- **Two points beside both halves of an edge without crossing.** -/
-lemma corner_m (v : V) (hv : ∀ x, v ≠ a x ∧ v ≠ c x) : ∃ p q, Beside S.t S.h univ univ 1 (v, false) p ∧
-    Beside S.t S.h univ univ 1 (v, true) p ∧ Beside S.t S.h univ univ (-1) (v, false) q ∧ Beside S.t S.h univ univ (-1) (v, true) q := by
+/-- **Two points beside both halves of an edge** if no other strand from `Ab` passes through the middle. -/
+lemma corner_m (v : V) {Ab : Set (V × Bool)} (hv : ∀ k ∈ Ab, H.m v ∈ segment ℝ (S.t k) (S.h k) → k.1 = v) {U : Set (ℝ × ℝ)}
+    (hU : U ∈ nhds (H.m v)) : ∃ p q, Beside S.t S.h Ab U 1 (v, false) p ∧
+    Beside S.t S.h Ab U 1 (v, true) p ∧ Beside S.t S.h Ab U (-1) (v, false) q ∧ Beside S.t S.h Ab U (-1) (v, true) q := by
   have hne : H.r v - H.m v ≠ 0 := sub_ne_zero.2 (H.ne v)
-  refine exists_beside_corner (H.ray0 v) (H.ray1 v) Filter.univ_mem hne (fun l hl e => ?_) fun k _ h1 h2 hk => ?_
+  refine exists_beside_corner (H.ray0 v) (H.ray1 v) hU hne (fun l hl e => ?_) fun k hkA h1 h2 hk => ?_
   · have : (l + 1) • (H.r v - H.m v) = 0 := by rw [add_smul, ← e]; module
     exact hne ((smul_eq_zero.1 this).resolve_left (by linarith))
-  · rcases H.at_m v k hk with h | ⟨x, ⟨h, -⟩ | ⟨h, -⟩⟩
-    · obtain ⟨w, i⟩ := k
-      obtain rfl : w = v := h
-      cases i
-      · exact h1 rfl
-      · exact h2 rfl
-    · exact (hv x).1 h
-    · exact (hv x).2 h
+  · obtain ⟨w, i⟩ := k
+    obtain rfl : w = v := hv _ hkA hk
+    cases i
+    · exact h1 rfl
+    · exact h2 rfl
 
 omit [Finite V] in
 lemma eq_or (x : X) : (ovr a c ε x = a x ∧ und a c ε x = c x ∧ ε x = true) ∨ (ovr a c ε x = c x ∧ und a c ε x = a x ∧ ε x = false) := by
@@ -229,11 +249,11 @@ lemma m_und (x : X) : H.m (und a c ε x) = H.m (ovr a c ε x) := by
   rcases H.eq_or x with ⟨e1, e2, -⟩ | ⟨e1, e2, -⟩ <;> rw [e1, e2, H.cross]
 
 /-- **The four corners at a crossing.** With `δ` the determinant of the two directions, the signs say on which side of the strands they lie. -/
-lemma corners (x : X) : ∃ (δ : ℝ) (P₁ P₂ P₃ P₄ : ℝ × ℝ), (0 < δ ↔ ε x = true) ∧ δ ≠ 0 ∧
-    Beside S.t S.h univ univ (-δ) (ovr a c ε x, false) P₁ ∧ Beside S.t S.h univ univ δ (und a c ε x, false) P₁ ∧
-    Beside S.t S.h univ univ δ (ovr a c ε x, false) P₂ ∧ Beside S.t S.h univ univ δ (und a c ε x, true) P₂ ∧
-    Beside S.t S.h univ univ δ (ovr a c ε x, true) P₃ ∧ Beside S.t S.h univ univ (-δ) (und a c ε x, true) P₃ ∧
-    Beside S.t S.h univ univ (-δ) (ovr a c ε x, true) P₄ ∧ Beside S.t S.h univ univ (-δ) (und a c ε x, false) P₄ := by
+lemma corners (x : X) {U : Set (ℝ × ℝ)} (hU : U ∈ nhds (H.m (ovr a c ε x))) : ∃ (δ : ℝ) (P₁ P₂ P₃ P₄ : ℝ × ℝ), (0 < δ ↔ ε x = true) ∧ δ ≠ 0 ∧
+    Beside S.t S.h univ U (-δ) (ovr a c ε x, false) P₁ ∧ Beside S.t S.h univ U δ (und a c ε x, false) P₁ ∧
+    Beside S.t S.h univ U δ (ovr a c ε x, false) P₂ ∧ Beside S.t S.h univ U δ (und a c ε x, true) P₂ ∧
+    Beside S.t S.h univ U δ (ovr a c ε x, true) P₃ ∧ Beside S.t S.h univ U (-δ) (und a c ε x, true) P₃ ∧
+    Beside S.t S.h univ U (-δ) (ovr a c ε x, true) P₄ ∧ Beside S.t S.h univ U (-δ) (und a c ε x, false) P₄ := by
   set o := ovr a c ε x with ho
   set w := und a c ε x with hw
   set p := H.m o with hp
@@ -263,8 +283,8 @@ lemma corners (x : X) : ∃ (δ : ℝ) (P₁ P₂ P₃ P₄ : ℝ × ℝ), (0 < 
   have hδ' : det2 γ α ≠ 0 := by rw [swp]; exact neg_ne_zero.2 hδ.2
   have key : ∀ (f : V × Bool) (α' γ' : ℝ × ℝ) (s : ℝ), Ray S.t S.h f p α' s → det2 α' γ' ≠ 0 → s = 1 ∨ s = -1 →
       (∀ k, k ≠ f → p ∈ segment ℝ (S.t k) (S.h k) → ∃ s₁, Ray S.t S.h k p (-α') s₁ ∨ Ray S.t S.h k p γ' s₁ ∨ Ray S.t S.h k p (-γ') s₁) →
-      ∃ e₀ > (0 : ℝ), ∀ e : ℝ, 0 < e → e < e₀ → Beside S.t S.h univ univ (s * det2 α' γ') f (p + e • (α' + γ')) :=
-    fun f α' γ' s h1 h2 h3 h4 => beside_cross h1 Filter.univ_mem h2 h3 rfl fun k _ => h4 k
+      ∃ e₀ > (0 : ℝ), ∀ e : ℝ, 0 < e → e < e₀ → Beside S.t S.h univ U (s * det2 α' γ') f (p + e • (α' + γ')) :=
+    fun f α' γ' s h1 h2 h3 h4 => beside_cross h1 hU h2 h3 rfl fun k _ => h4 k
   have co0 : ∀ γ', γ' = γ ∨ γ' = -γ → ∀ k, k ≠ (o, false) → p ∈ segment ℝ (S.t k) (S.h k) →
       ∃ s₁, Ray S.t S.h k p (-α) s₁ ∨ Ray S.t S.h k p γ' s₁ ∨ Ray S.t S.h k p (-γ') s₁ := by
     intro γ' h k hk hpk
