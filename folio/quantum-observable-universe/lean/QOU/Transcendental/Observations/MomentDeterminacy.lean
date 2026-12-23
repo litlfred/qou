@@ -1,6 +1,4 @@
-import Mathlib.Probability.Moments.ComplexMGF
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+import QOU.Transcendental.Observations.MomentDeterminacy.MemStrip
 
 /-!
 # Moment determinacy with an exponential weight
@@ -23,81 +21,6 @@ namespace QOU.Transcendental.Observations.MomentDeterminacy
 open MeasureTheory ProbabilityTheory Set Filter Topology Complex
 
 variable {m : Measure ℝ} {g : ℝ → ℝ} {δ : ℝ}
-
-/-- The measure with density the positive part of `g`. -/
-noncomputable def pos (m : Measure ℝ) (g : ℝ → ℝ) : Measure ℝ :=
-  m.withDensity fun x => ((g x).toNNReal : ENNReal)
-
-theorem integrable_exp (hm : AEStronglyMeasurable g m)
-    (hg : Integrable (fun x => Real.exp (δ * |x|) * g x) m) {t : ℝ} (ht : |t| ≤ δ) :
-    Integrable (fun x => Real.exp (t * x) * g x) m := by
-  refine hg.mono ((by fun_prop : Measurable fun x : ℝ => Real.exp (t * x)).aestronglyMeasurable.mul
-    hm) (Eventually.of_forall fun x => ?_)
-  rw [norm_mul, norm_mul, Real.norm_of_nonneg (Real.exp_pos _).le,
-    Real.norm_of_nonneg (Real.exp_pos _).le]
-  refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ?_) (norm_nonneg _)
-  calc t * x ≤ |t * x| := le_abs_self _
-    _ = |t| * |x| := abs_mul _ _
-    _ ≤ δ * |x| := by gcongr
-
-theorem integrable_pow (hδ : 0 < δ) (hm : AEStronglyMeasurable g m)
-    (hg : Integrable (fun x => Real.exp (δ * |x|) * g x) m) (n : ℕ) :
-    Integrable (fun x => x ^ n * g x) m := by
-  refine (hg.const_mul (n.factorial / δ ^ n)).mono
-    ((by fun_prop : Measurable fun x : ℝ => x ^ n).aestronglyMeasurable.mul hm)
-    (Eventually.of_forall fun x => ?_)
-  rw [← mul_assoc, norm_mul, norm_mul]
-  refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
-  have h := Real.pow_div_factorial_le_exp (δ * |x|) (by positivity) n
-  have h2 : (0 : ℝ) ≤ n.factorial / δ ^ n * Real.exp (δ * |x|) := by positivity
-  rw [Real.norm_of_nonneg h2, norm_pow, Real.norm_eq_abs]
-  rw [mul_pow, div_le_iff₀ (by positivity)] at h
-  rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
-  linarith
-
-theorem integrable_pos (hm : AEStronglyMeasurable g m) {φ : ℝ → ℝ} (hφ : Measurable φ)
-    (h : Integrable (fun x => φ x * g x) m) : Integrable φ (pos m g) := by
-  rw [pos, integrable_withDensity_iff_integrable_smul₀ hm.aemeasurable.real_toNNReal]
-  refine h.mono ?_ (Eventually.of_forall fun x => ?_)
-  · exact (hm.aemeasurable.real_toNNReal.coe_nnreal_real.mul
-      hφ.aemeasurable).aestronglyMeasurable
-  · rw [NNReal.smul_def, smul_eq_mul, norm_mul, norm_mul, mul_comm]
-    refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-    rw [Real.norm_eq_abs, Real.norm_eq_abs, NNReal.abs_eq, Real.coe_toNNReal']
-    exact max_le (le_abs_self _) (abs_nonneg _)
-
-theorem integral_pos_sub (hm : AEStronglyMeasurable g m) {φ : ℝ → ℂ} (hφ : Measurable φ)
-    (h : Integrable (fun x => (g x : ℂ) * φ x) m) :
-    ∫ x, φ x ∂(pos m g) - ∫ x, φ x ∂(pos m (-g)) = ∫ x, (g x : ℂ) * φ x ∂m := by
-  have hb : ∀ s : ℝ → ℝ, AEStronglyMeasurable s m → (∀ x, |s x| = |g x|) →
-      Integrable (fun x => (s x).toNNReal • φ x) m := by
-    intro s hs hsg
-    refine h.mono ?_ (Eventually.of_forall fun x => ?_)
-    · exact ((Complex.measurable_ofReal.comp_aemeasurable
-        hs.aemeasurable.real_toNNReal.coe_nnreal_real).mul hφ.aemeasurable).aestronglyMeasurable
-    · rw [NNReal.smul_def, norm_smul, norm_mul, Complex.norm_real]
-      refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
-      rw [Real.norm_eq_abs, Real.norm_eq_abs, NNReal.abs_eq, Real.coe_toNNReal', ← hsg x]
-      exact max_le (le_abs_self _) (abs_nonneg _)
-  rw [pos, pos, integral_withDensity_eq_integral_smul₀ hm.aemeasurable.real_toNNReal,
-    integral_withDensity_eq_integral_smul₀ hm.neg.aemeasurable.real_toNNReal,
-    ← integral_sub (hb g hm fun _ => rfl) (hb (-g) hm.neg fun x => by simp)]
-  refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-  simp only [NNReal.smul_def, Real.coe_toNNReal', Pi.neg_apply, Complex.real_smul, ← sub_mul,
-    ← Complex.ofReal_sub, max_zero_sub_max_neg_zero_eq_self]
-
-theorem finite_pos (hδ : 0 < δ) (hm : AEStronglyMeasurable g m)
-    (hg : Integrable (fun x => Real.exp (δ * |x|) * g x) m) : IsFiniteMeasure (pos m g) := by
-  have h := integrable_pos hm (φ := fun _ => 1) measurable_const
-    (by simpa using integrable_exp hm hg (t := 0) (by simpa using hδ.le))
-  rw [integrable_const_iff] at h
-  exact h.resolve_left one_ne_zero
-
-theorem mem_strip (hm : AEStronglyMeasurable g m)
-    (hg : Integrable (fun x => Real.exp (δ * |x|) * g x) m) {t : ℝ} (ht : t ∈ Ioo (-δ) δ) :
-    t ∈ interior (integrableExpSet id (pos m g)) := by
-  refine mem_interior.2 ⟨Ioo (-δ) δ, fun s hs => ?_, isOpen_Ioo, ht⟩
-  exact integrable_pos hm (by fun_prop) (integrable_exp hm hg (abs_le.2 ⟨hs.1.le, hs.2.le⟩))
 
 /-- **Moment determinacy.** -/
 theorem ae_eq_zero_of_moments (hδ : 0 < δ) (hm : AEStronglyMeasurable g m)

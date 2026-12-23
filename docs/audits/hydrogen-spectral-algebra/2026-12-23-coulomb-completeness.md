@@ -14,6 +14,7 @@ Notation: `ν = ℓ + 1`, `b` the Coulomb coupling, `H = −d² + ν(ν − 1)/r
 |---|---|---|
 | The Laguerre states of one scale `p` have a three-term recurrence; `H − E` is tridiagonal on them, and diagonal at `E = −p²` | `CoulombSturmianMatrix`: `lagA_recurrence`, `hamiltonian_apply`, `hamiltonian_ne`, `mass_far` | any commutative ring |
 | For finitely many levels with unit differences, `Σ P_i = 1`, and `⟨x, f(s) x⟩ = Σ f(v_i) ⟨P_i x, P_i x⟩` | `SpectralResolution`: `sum_proj`, `pairing_eq_sum` | any commutative ring |
+| `H + c` on polynomials: diagonal on the Laguerre states, onto when the coupling is zero; the level scales are ordered and distinct | `CoulombFormAlgebra`: `hamPoly_lag`, `hamPoly_surjective`, `lag_induction`, `ladder_injective` | commutative rings with the needed units; ordered commutative rings |
 | The Laguerre states of any one scale are dense in the energy norm | `CoulombFormDomain.core_dense` | `ℝ`, `ℂ` |
 | There is no bound state at energy `≥ 0` | `CoulombLevels.no_level` | `ℝ`, `ℂ` |
 | Below `0` the spectrum is the ladder `−(b/(n + ν))²`, and each eigenspace is spanned by the explicit state | `CoulombLevels.eigen_eq_smul`, `CoulombSpectrum.ae_level` | `ℝ`, `ℂ` |
@@ -67,8 +68,6 @@ density statement. It is proved here (`core_dense`) and not assumed.
   identified here with a Sobolev space.
 * The continuum enters through its measure. Its density in terms of Coulomb wave functions is not
   computed.
-* Several analytic files contain more than one archimedean statement; the per-theorem audit counts
-  these as debt (it warns and does not block).
 
 ## Literature
 

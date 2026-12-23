@@ -2,7 +2,6 @@ import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -15,8 +14,9 @@ units, with `∏ (s − v i) = 0`. Put `P i = ∏_{j ≠ i} (s − v j) / (v i �
 * `aeval_eq_sum`: `f(s) = Σ f(v i) P i` for every polynomial `f`;
 * `sum_proj`: `Σ P i = 1`, the resolution of the identity;
 * `proj_mul_proj`: `P i P j = 0` for `i ≠ j` and `P i ² = P i`;
-* `pairing_eq_sum`: if `s` is an endomorphism, self-adjoint for a bilinear pairing `B`, then
-  `B x (f(s) x) = Σ f(v i) B (P i x) (P i x)`: the finite sum over states, with no error term.
+* `pairing_eq_sum`: if `A` acts on a group of states with a bilinear pairing `B` for which `s` is
+  self-adjoint, then `B x (f(s) x) = Σ f(v i) B (P i x) (P i x)`: the finite sum over states, with no
+  error term.
 
 The units are needed: over `ℤ` with `s = v` ranging over the two nodes `0, 2` in `ℤ × ℤ`, the
 element `s = (0, 2)` satisfies `s (s − 2) = 0`, but its projectors `(1, 0)` and `(0, 1)` are not
@@ -118,35 +118,55 @@ end Algebra
 
 section Pairing
 
-variable {M : Type*} [AddCommGroup M] [Module R M] {B : LinearMap.BilinForm R M}
-  {s : Module.End R M}
+/-! `A` acts on a group `M` of states by `ρ`, and `B` is a pairing on `M` that is `R`-bilinear for that
+action. -/
 
-/-- Polynomials in a self-adjoint endomorphism are self-adjoint. -/
-theorem adjoint_aeval (h : ∀ x y, B (s x) y = B x (s y)) (f : R[X]) (x y : M) :
-    B (aeval s f x) y = B x (aeval s f y) := by
+variable {A : Type*} [Ring A] [Algebra R A] {s : A} {M : Type*} [AddCommGroup M]
+  {ρ : A →+* AddMonoid.End M} {B : M →+ M →+ R}
+
+/-- Polynomials in a self-adjoint element are self-adjoint. -/
+theorem adjoint_aeval (hl : ∀ r x y, B (ρ (algebraMap R A r) x) y = r * B x y)
+    (hr : ∀ r x y, B x (ρ (algebraMap R A r) y) = r * B x y)
+    (h : ∀ x y, B (ρ s x) y = B x (ρ s y)) (f : R[X]) (x y : M) :
+    B (ρ (aeval s f) x) y = B x (ρ (aeval s f) y) := by
   induction f using Polynomial.induction_on' with
-  | add f g hf hg => simp [hf, hg]
+  | add f g hf hg =>
+    have e : ∀ z, ρ (aeval s (f + g)) z = ρ (aeval s f) z + ρ (aeval s g) z := by
+      intro z; rw [map_add, map_add]; rfl
+    rw [e, e, map_add, map_add, AddMonoidHom.add_apply, hf, hg]
   | monomial n r =>
-    have : ∀ x y, B ((s ^ n) x) y = B x ((s ^ n) y) := by
+    have hp : ∀ x y, B (ρ (s ^ n) x) y = B x (ρ (s ^ n) y) := by
       induction n with
       | zero => intro x y; simp
       | succ n ih =>
         intro x y
-        rw [pow_succ, Module.End.mul_apply, ih, h, ← Module.End.mul_apply, ← pow_succ', pow_succ]
-    simp [aeval_monomial, Module.algebraMap_end_apply, this]
+        have e1 : ρ (s ^ (n + 1)) x = ρ (s ^ n) (ρ s x) := by rw [pow_succ, map_mul]; rfl
+        have e2 : ρ (s ^ (n + 1)) y = ρ s (ρ (s ^ n) y) := by rw [pow_succ', map_mul]; rfl
+        rw [e1, e2, ih, h]
+    have e : ∀ z, ρ (aeval s (monomial n r)) z = ρ (algebraMap R A r) (ρ (s ^ n) z) := by
+      intro z; rw [aeval_monomial, map_mul]; rfl
+    rw [e, e, hl, hr, hp]
 
 /-- **The exact finite sum over states**: `B x (f(s) x) = Σ f(v i) B (P i x) (P i x)`. -/
 theorem pairing_eq_sum (hv : Pairwise fun i j => IsUnit (v i - v j))
-    (hs : aeval s (∏ i, (X - C (v i))) = 0) (h : ∀ x y, B (s x) y = B x (s y)) (f : R[X]) (x : M) :
-    B x (aeval s f x) = ∑ i, f.eval (v i) * B (proj v s i x) (proj v s i x) := by
-  rw [aeval_eq_sum hv hs f, LinearMap.sum_apply, map_sum]
+    (hs : aeval s (∏ i, (X - C (v i))) = 0)
+    (hl : ∀ r x y, B (ρ (algebraMap R A r) x) y = r * B x y)
+    (hr : ∀ r x y, B x (ρ (algebraMap R A r) y) = r * B x y)
+    (h : ∀ x y, B (ρ s x) y = B x (ρ s y)) (f : R[X]) (x : M) :
+    B x (ρ (aeval s f) x) = ∑ i, f.eval (v i) * B (ρ (proj v s i) x) (ρ (proj v s i) x) := by
+  have e : ρ (aeval s f) x = ∑ i, ρ (algebraMap R A (f.eval (v i))) (ρ (proj v s i) x) := by
+    rw [aeval_eq_sum hv hs f, map_sum, AddMonoidHom.finset_sum_apply]
+    exact sum_congr rfl fun i _ => by rw [Algebra.smul_def, map_mul]; rfl
+  rw [e, map_sum]
   refine sum_congr rfl fun i _ => ?_
-  have h1 : proj v s i (proj v s i x) = proj v s i x := by
-    have := congrArg (· x) (proj_mul_proj hv hs i i)
-    simpa using this
-  have h2 := adjoint_aeval h (basis v i) x (proj v s i x)
+  have h1 : ρ (proj v s i) (ρ (proj v s i) x) = ρ (proj v s i) x := by
+    have := proj_mul_proj hv hs i i
+    rw [if_pos rfl] at this
+    conv_rhs => rw [← this, map_mul]
+    rfl
+  have h2 := adjoint_aeval hl hr h (basis v i) x (ρ (proj v s i) x)
   rw [show aeval s (basis v i) = proj v s i from rfl, h1] at h2
-  rw [LinearMap.smul_apply, map_smul, smul_eq_mul, h2]
+  rw [hr, h2]
 
 end Pairing
 
