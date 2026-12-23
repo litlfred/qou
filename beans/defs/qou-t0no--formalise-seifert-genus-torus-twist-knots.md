@@ -10,7 +10,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:40:00Z
-updated_at: 2026-12-23T15:00:11Z
+updated_at: 2026-12-23T15:47:55Z
 parent: qou-pcit
 ---
 
@@ -37,3 +37,5 @@ RESEARCH: no Seifert surfaces/genus/Alexander polynomial in Mathlib or the repo;
 https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE ; the knot-layer thread, which sized this item, has been told. New files only, on top of the diagram files of issue #18331. Goal: embedded triangulated Seifert surfaces of a PolygonalLink, the surface of a closed braid, and deg of the Conway polynomial at most 1 - chi for every Seifert surface. Nothing is proved yet.
 
 2026-12-23: slice 1 proved on branch claude/seifert-surfaces-2026-12-23 (head 72696da250, issue #18391). Lean: SeifertSurface, seifertGenus, braidSurface (chi = strands - letters, boundary = closed braid), components_torus (gcd), genus_torusType_le ((p-1)(q-1)/2), embeddability_closure (the block thm:embeddability-closure, no citation left), braid_closure_geometry item 3 for the real closed braid. Open: the lower bound (genera exact), and genus 1 for 5_2 (the braid surface gives 2). Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-23: branch claude/seifert-genus-lower-bound-2026-12-23 pushed. Proved: colouring determinant = Conway solution (Shadow.colourDet_eq); points beside strands (Seifert/PlanePaths.lean). Plan of the rest: /mnt/project-files/seifert-genus/lower-bound-plan.md. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
