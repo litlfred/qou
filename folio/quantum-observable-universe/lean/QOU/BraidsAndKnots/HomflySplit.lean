@@ -180,31 +180,4 @@ theorem homflyBraid_one : homflyBraid q qi zinv hqi ⟨0, 1⟩ = 1 := by
   rw [_root_.map_one, Units.val_one] at h
   simp [homflyBraid, h, Hom]
 
-/-- **The skein relation**: `v⁻¹ P(a σᵢ b) − v P(a σᵢ⁻¹ b) = (q − qi) P(a b)`, `v = T 1`. -/
-theorem homflyBraid_skein {m : ℕ} (a b : Braid m) (i : Fin m) :
-    T (-1) * homflyBraid q qi zinv hqi ⟨m, a * σ i * b⟩
-        - T 1 * homflyBraid q qi zinv hqi ⟨m, a * (σ i)⁻¹ * b⟩
-      = C (q - qi) * homflyBraid q qi zinv hqi ⟨m, a * b⟩ := by
-  set A : Hecke K q qi m := (heckeRep q qi hqi m a : Hecke K q qi m)
-  set B : Hecke K q qi m := (heckeRep q qi hqi m b : Hecke K q qi m)
-  have h1 : ((heckeRep q qi hqi m (a * σ i * b) : _ˣ) : Hecke K q qi m) =
-      A * Hecke.σ K q qi m i * B := by
-    rw [_root_.map_mul, _root_.map_mul, Units.val_mul, Units.val_mul, heckeRep_σ]
-  have h2 : ((heckeRep q qi hqi m (a * (σ i)⁻¹ * b) : _ˣ) : Hecke K q qi m) =
-      A * Hecke.σ K q qi m i * B - (q - qi) • (A * B) := by
-    rw [_root_.map_mul, _root_.map_mul, _root_.map_inv, Units.val_mul, Units.val_mul]
-    have : (((heckeRep q qi hqi m (σ i))⁻¹ : _ˣ) : Hecke K q qi m) =
-        Hecke.σ K q qi m i - (q - qi) • 1 := by
-      simp [heckeRep, σUnit, σInv]
-    rw [this, mul_sub, sub_mul, mul_smul_comm, mul_one, smul_mul_assoc]
-  have h0 : ((heckeRep q qi hqi m (a * b) : _ˣ) : Hecke K q qi m) = A * B := by
-    rw [_root_.map_mul, Units.val_mul]
-  simp only [homflyBraid]
-  rw [h1, h2, h0, map_sub, map_smul, sub_eq_add_neg (ptr q qi m _), Hom_add, ← neg_smul, Hom_smul,
-    map_neg]
-  simp only [_root_.map_mul, _root_.map_inv, writhe_σ, toAdd_mul, toAdd_inv, toAdd_ofAdd, T_add]
-  have e : (T (-1) : K[T;T⁻¹]) * T 1 = 1 := by rw [← T_add]; simp
-  linear_combination (C (q - qi) * T (Multiplicative.toAdd (writhe m a)) *
-    T (Multiplicative.toAdd (writhe m b)) * Hom zinv m (ptr q qi m (A * B))) * e
-
 end QOU.LinkCarrier

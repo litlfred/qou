@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import QOU.BraidsAndKnots.ConnectedSum.SumOfBraids
 import QOU.BraidsAndKnots.GenBraid.LinkTypes
 import QOU.BraidsAndKnots.HomflySplit
+import HeckeTemperleyLieb.SkeinModuleFree
 
 set_option autoImplicit false
 
@@ -96,7 +97,7 @@ theorem linkHomfly_skein {m : ℕ} (a b : Braid m) (i : Fin m) :
         - T 1 * linkHomfly q qi zinv hqi hz (linkTypes.close ⟨m, a * (σ i)⁻¹ * b⟩)
       = C (q - qi) * linkHomfly q qi zinv hqi hz (linkTypes.close ⟨m, a * b⟩) := by
   rw [linkHomfly_close, linkHomfly_close, linkHomfly_close]
-  exact homflyBraid_skein q qi zinv hqi a b i
+  exact homflyBraid_skein q qi zinv hqi m a b i
 
 /-- The polynomial of a link that is the closure of a word. -/
 theorem linkHomfly_of_closureLink {L : PolygonalLink ℝ (Fin 3 → ℝ)} (h0 : 0 < L.k) {m : ℕ}
