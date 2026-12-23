@@ -29,7 +29,9 @@ set_option autoImplicit false
 
 namespace QOU.SchurWeyl.TwoRow
 
-open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.SemisimpleCriterion
+open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.UniformSplitting
+open QOU.SchurWeyl.SemisimpleCriterion hiding rep rep_σ rep_qJM repAll repAll_apply repAll_bijective
+  repAll_surjective diagAlg isUnit_coupling single_elem_mem single_elem_self_mem
 open QOU.SchurWeyl.QuantumGLRing (Tensor braidEnd rhoGL rhoGL_σ raiseEnd lowerEnd weightEnd)
 open QOU.SchurWeyl.SeparatedRing
 open QOU.SchurWeyl.QuantumGL (braidEnd_apply_word)
@@ -360,21 +362,20 @@ def cupTab (h : TwoRows μ m l d) : SeminormalGeneral.SYT μ (m + 1) :=
 theorem cupTab_apply (h : TwoRows μ m l d) (k : Fin (m + 1)) :
     ((cupTab h).1 k).1 = cupCell l k := rfl
 
-theorem wed_σ (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1))
+theorem wed_σ (h : QIntUnits (R := R) q (m + 1)) (lam : Nat.Partition (m + 1))
     (S T : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) (a : Fin m) :
     wed h (Hecke.σ R (q : R) ((q⁻¹ : Rˣ) : R) m a) lam S T
-      = gen (partitionShape lam) (hoefsmitScalars q fun x => Ring.inverse (qpow2 q x - 1))
-          a.castSucc a.succ (Pi.single T 1) S := by
+      = gen (partitionShape lam) (scal q) a.castSucc a.succ (Pi.single T 1) S := by
   rw [wed_apply, rep_σ, genLin_apply]
 
 /-- If the entries `a, a + 1` of `T` are next to each other in a row or a column, `σ_a` multiplies
 the vector of `T` by the diagonal entry. -/
-theorem braidEnd_E_of_not_swap (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1))
+theorem braidEnd_E_of_not_swap (h : QIntUnits (R := R) q (m + 1)) (lam : Nat.Partition (m + 1))
     (T b : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) (a : Fin m)
     (hs : ¬ IsStd (partitionShape lam) (m + 1) (T.1 ∘ Equiv.swap a.castSucc a.succ))
     (x : Tensor R 2 (m + 1)) :
     braidEnd (q : R) ((q⁻¹ : Rˣ) : R) a (Module.SplitIsotypic.E (wed h) (act 2 m q) lam T b x)
-      = aR q (fun x => Ring.inverse (qpow2 q x - 1)) (rho T.1 a.castSucc a.succ) •
+      = (scal q).a (rho T.1 a.castSucc a.succ) •
         Module.SplitIsotypic.E (wed h) (act 2 m q) lam T b x := by
   have e := Module.SplitIsotypic.rep_E (wed h) (act 2 m q)
     (Hecke.σ R (q : R) ((q⁻¹ : Rˣ) : R) m a) lam T b x
@@ -396,11 +397,15 @@ theorem braidEnd_E_of_not_swap (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat
 theorem isUnit_qpow2_one (h : SeparatedUpTo (R := R) q (m + 1)) :
     IsUnit (qpow2 q 1 - 1 : R) := h 1 (by decide) (by simp)
 
-theorem isUnit_qpow2_neg_one (h : SeparatedUpTo (R := R) q (m + 1)) :
-    IsUnit (qpow2 q (-1) - 1 : R) := h (-1) (by decide) (by simp)
+theorem scal_a_one : (scal q).a 1 = (q : R) :=
+  aU_one (d := fun x => Ring.inverse (qz q x)) (Ring.mul_inverse_cancel _ (by simp [qz]))
+
+theorem scal_a_neg_one : (scal q).a (-1) = -((q⁻¹ : Rˣ) : R) :=
+  aU_neg_one (d := fun x => Ring.inverse (qz q x)) (Ring.mul_inverse_cancel _ (by simp [qz]))
+    (Ring.mul_inverse_cancel _ (by rw [qz_neg]; exact ((isUnit_qpow2 q _).mul (by simp [qz])).neg))
 
 /-- The vectors of the tableau `cupTab` lie in `cupSpace`. -/
-theorem E_mem_cupSpace (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Partition (m + 1)}
+theorem E_mem_cupSpace (h : QIntUnits (R := R) q (m + 1)) {lam : Nat.Partition (m + 1)}
     (hT : TwoRows (partitionShape lam) m l d)
     (b : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) (x : Tensor R 2 (m + 1)) :
     Module.SplitIsotypic.E (wed h) (act 2 m q) lam (cupTab hT) b x ∈ cupSpace q m l := by
@@ -415,15 +420,14 @@ theorem E_mem_cupSpace (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Partiti
       rw [if_pos (by omega), if_pos h1, if_neg (by omega), if_pos h3]; omega
     rw [braidEnd_E_of_not_swap h lam _ b a (fun hs =>
         (SeminormalBridge.rho_ne_of_isStd_swap (cupTab hT).2 (by simp) hs).2.2.2 hr) x, hr,
-      aR_neg_one q (Ring.mul_inverse_cancel _ (isUnit_qpow2_one h))
-        (Ring.mul_inverse_cancel _ (isUnit_qpow2_neg_one h))]
+      scal_a_neg_one]
   · intro h1
     have hr : rho (cupTab hT).1 a.castSucc a.succ = 1 := by
       rw [hrho]; unfold colContent
       rw [if_neg (by omega), if_neg (by omega)]; push_cast; ring
     rw [braidEnd_E_of_not_swap h lam _ b a (fun hs =>
         (SeminormalBridge.rho_ne_of_isStd_swap (cupTab hT).2 (by simp) hs).2.2.1 hr) x, hr,
-      aR_one q (Ring.mul_inverse_cancel _ (isUnit_qpow2_one h))]
+      scal_a_one]
 
 theorem isUnit_two (h : SeparatedUpTo (R := R) q (m + 1)) (hm : 1 ≤ m) :
     IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R)) := by
@@ -439,10 +443,10 @@ theorem isUnit_two (h : SeparatedUpTo (R := R) q (m + 1)) (hm : 1 ≤ m) :
 theorem E_cupTab_eq_self (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Partition (m + 1)}
     (hT : TwoRows (partitionShape lam) m l d) {x : Tensor R 2 (m + 1)}
     (hx : x ∈ cupSpace q m l) :
-    Module.SplitIsotypic.E (wed h) (act 2 m q) lam (cupTab hT) (cupTab hT) x = x := by
+    Module.SplitIsotypic.E (wed h.qIntUnits) (act 2 m q) lam (cupTab hT) (cupTab hT) x = x := by
   have hE : ∀ (nu : Nat.Partition (m + 1)) (T : SeminormalGeneral.SYT (partitionShape nu) (m + 1)),
       (⟨nu, T⟩ : Σ nu, SeminormalGeneral.SYT (partitionShape nu) (m + 1)) ≠ ⟨lam, cupTab hT⟩ →
-      Module.SplitIsotypic.E (wed h) (act 2 m q) nu T T x = 0 := by
+      Module.SplitIsotypic.E (wed h.qIntUnits) (act 2 m q) nu T T x = 0 := by
     intro nu T hne
     obtain ⟨k0, hk0⟩ := exists_cell_ne (partitionShape_injective (n := m + 1)) hne
     obtain ⟨k, hk1, hk2⟩ := exists_cont_ne T.2 (cupTab hT).2 ⟨k0, hk0⟩
@@ -451,13 +455,13 @@ theorem E_cupTab_eq_self (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Parti
     have hJ : ∀ (rho' : Nat.Partition (m + 1))
         (S : SeminormalGeneral.SYT (partitionShape rho') (m + 1)) (y : Tensor R 2 (m + 1)),
         act 2 m q (qJM R (q : R) ((q⁻¹ : Rˣ) : R) m k)
-          (Module.SplitIsotypic.E (wed h) (act 2 m q) rho' S S y)
-        = qpow2 q (cont (S.1 k).1) • Module.SplitIsotypic.E (wed h) (act 2 m q) rho' S S y := by
+          (Module.SplitIsotypic.E (wed h.qIntUnits) (act 2 m q) rho' S S y)
+        = qpow2 q (cont (S.1 k).1) • Module.SplitIsotypic.E (wed h.qIntUnits) (act 2 m q) rho' S S y := by
       intro rho' S y
       rw [Module.SplitIsotypic.rep_E, Finset.sum_eq_single S]
-      · rw [wed_apply, rep_qJM h _ k k.isLt, Pi.single_eq_same, mul_one]
+      · rw [wed_apply, rep_qJM h.qIntUnits _ k k.isLt, Pi.single_eq_same, mul_one]
       · intro U _ hU
-        rw [wed_apply, rep_qJM h _ k k.isLt, Pi.single_eq_of_ne hU, mul_zero, zero_smul]
+        rw [wed_apply, rep_qJM h.qIntUnits _ k k.isLt, Pi.single_eq_of_ne hU, mul_zero, zero_smul]
       · exact fun hn => absurd (Finset.mem_univ _) hn
     have hm : m ≠ 0 ∨ m = 0 := (ne_or_eq m 0)
     have e1 : act 2 m q (qJM R (q : R) ((q⁻¹ : Rˣ) : R) m k) x
@@ -469,21 +473,21 @@ theorem E_cupTab_eq_self (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Parti
         have hl : l = 0 := by have := hT.card; omega
         rw [this, hl, qJM_zero, map_one]; simp [colContent, qpow2]
     -- apply the idempotent of `T` to both expansions
-    have hcomm : Module.SplitIsotypic.E (wed h) (act 2 m q) nu T T
+    have hcomm : Module.SplitIsotypic.E (wed h.qIntUnits) (act 2 m q) nu T T
           (act 2 m q (qJM R (q : R) ((q⁻¹ : Rˣ) : R) m k) x)
-        = qpow2 q (cont (T.1 k).1) • Module.SplitIsotypic.E (wed h) (act 2 m q) nu T T x := by
-      conv_lhs => rw [← Module.SplitIsotypic.sum_E_diag (wed h) (act 2 m q) x]
+        = qpow2 q (cont (T.1 k).1) • Module.SplitIsotypic.E (wed h.qIntUnits) (act 2 m q) nu T T x := by
+      conv_lhs => rw [← Module.SplitIsotypic.sum_E_diag (wed h.qIntUnits) (act 2 m q) x]
       simp only [map_sum, hJ, map_smul]
       rw [Finset.sum_eq_single nu, Finset.sum_eq_single T, Module.SplitIsotypic.E_E_same]
       · intro U _ hU
-        rw [Module.SplitIsotypic.E_E_of_ne (wed h) (act 2 m q) nu T T U U hU.symm, smul_zero]
+        rw [Module.SplitIsotypic.E_E_of_ne (wed h.qIntUnits) (act 2 m q) nu T T U U hU.symm, smul_zero]
       · exact fun hn => absurd (Finset.mem_univ _) hn
       · intro rho' _ hr
         refine Finset.sum_eq_zero fun U _ => ?_
         rw [Module.SplitIsotypic.E_E_of_ne_block _ _ hr.symm, smul_zero]
       · exact fun hn => absurd (Finset.mem_univ _) hn
     rw [e1, map_smul] at hcomm
-    set y := Module.SplitIsotypic.E (wed h) (act 2 m q) nu T T x
+    set y := Module.SplitIsotypic.E (wed h.qIntUnits) (act 2 m q) nu T T x
     have e2 : (qpow2 q (cont ((cupTab hT).1 k).1) *
         (qpow2 q (cont (T.1 k).1 - cont ((cupTab hT).1 k).1) - 1)) • y = 0 := by
       rw [mul_sub, ← qpow2_add, mul_one, sub_smul, hcomm]
@@ -491,7 +495,7 @@ theorem E_cupTab_eq_self (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Parti
         = cont (T.1 k).1 by ring, sub_self]
     have hu2 : IsUnit (qpow2 q (cont ((cupTab hT).1 k).1) : R) := Units.isUnit _
     exact (hu2.mul hu).smul_eq_zero.1 e2
-  conv_rhs => rw [← Module.SplitIsotypic.sum_E_diag (wed h) (act 2 m q) x]
+  conv_rhs => rw [← Module.SplitIsotypic.sum_E_diag (wed h.qIntUnits) (act 2 m q) x]
   rw [Finset.sum_eq_single lam, Finset.sum_eq_single (cupTab hT)]
   · intro T _ hT'
     exact hE lam T fun e => hT' (by simpa using e)
@@ -503,11 +507,11 @@ theorem E_cupTab_eq_self (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Parti
 /-- **`M_λ = cupSpace`** for a shape with rows `l + d` and `l`. -/
 theorem range_E_cupTab (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Partition (m + 1)}
     (hT : TwoRows (partitionShape lam) m l d) :
-    LinearMap.range (Module.SplitIsotypic.E (wed h) (act 2 m q) lam (cupTab hT) (cupTab hT))
+    LinearMap.range (Module.SplitIsotypic.E (wed h.qIntUnits) (act 2 m q) lam (cupTab hT) (cupTab hT))
       = cupSpace q m l := by
   refine le_antisymm ?_ fun x hx => ⟨x, E_cupTab_eq_self h hT hx⟩
   rintro _ ⟨x, rfl⟩
-  exact E_mem_cupSpace h hT _ x
+  exact E_mem_cupSpace h.qIntUnits hT _ x
 
 /-! ## A weight basis of `cupSpace` -/
 
