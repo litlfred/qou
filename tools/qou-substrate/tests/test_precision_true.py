@@ -23,8 +23,9 @@ def setup_module(_):
 
 def test_f64_sourced_value_is_written_short():
     """A value that reached mpf from a 53-bit source must not print 50 dps."""
-    v = mpf(float(1.5597586581034242))          # numpy trace -> mpf
-    assert str_at_true_precision(v) == "1.5597586581034242"
+    expected = "1.5597586581034242"
+    v = mpf(float(expected))          # numpy trace -> mpf
+    assert str_at_true_precision(v) == expected
     # and that is exactly what fmt would have overstated
     assert fmt(v).startswith("1.5597586581034241781")
 
@@ -45,7 +46,7 @@ def test_value_preserving_in_both_directions():
 def test_representable_by_coincidence_loses_nothing():
     """A full-precision result that happens to be a double is exact short."""
     v = mpf(2) ** 10          # 1024, exactly representable
-    assert float(str_at_true_precision(v)) == 1024.0
+    assert float(str_at_true_precision(v)) == float(2 ** 10)
 
 
 def test_non_mpf_falls_through_to_str():
@@ -62,7 +63,7 @@ def test_untouched_path_matches_str_not_fmt():
     fmt would rewrite values this helper is not meant to affect.
     """
     from qou_substrate.precision import OUTPUT_DPS
-    mp.dps = OUTPUT_DPS + 10
+    set_compute_dps(OUTPUT_DPS + 10)
     v = mpf(1) / mpf(7)               # not representable -> untouched path
     assert str_at_true_precision(v) == str(v)
     set_compute_dps()
