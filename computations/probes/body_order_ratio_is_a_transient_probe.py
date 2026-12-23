@@ -136,8 +136,9 @@ for k in range(2, 17):
     mark = "   <- earlier window ends here" if k == 7 else ""
     print(f"   {k:>2} {mp.nstr(mu[k], 9):>16} {r}{mark}")
 
+from fractions import Fraction
 check("k=7 ratio reproduces the recorded 2.2468",
-      abs(abs(float(rat[7])) - 2.2468) < 1e-3, True, f"{float(rat[7]):.4f}")
+      abs(abs(float(rat[7])) - Fraction(22468, 10000)) < 1e-3, True, f"{float(rat[7]):.4f}")
 check("k=7 is NOT the limit — |ratio| falls below 2 by k=8",
       abs(float(rat[8])) < 2, True, f"{float(rat[8]):.4f}")
 tail = [float(rat[k]) for k in range(10, 17)]

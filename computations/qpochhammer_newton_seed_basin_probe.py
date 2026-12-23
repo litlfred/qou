@@ -70,7 +70,7 @@ count with no control says nothing: the conjecture's claim is comparative
 ("instead of ... a generic universal z_q"), so a bare count cannot test it.
 
 Bean qou-v57s; carrier
-folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.md.
+folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.md.
 """
 from __future__ import annotations
 

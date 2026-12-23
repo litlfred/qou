@@ -156,23 +156,23 @@ def evaluate_dyadic_tower(partials: list[sp.Poly], u_sym: sp.Symbol) -> dict:
 
 def evaluate_habiro_jet_tower(partials: list[sp.Poly], q0: mp.mpf) -> dict:
     """Tower 2: Truncated Habiro jet counting rings Z[u] / (u^{N+1}) (N = 0..8) and proton-pin convergence."""
-    def jet_trunc(poly: sp.Poly, order_n: int) -> tuple[int, ...]:
+    def jet_mod_u(poly: sp.Poly, order_n: int) -> tuple[int, ...]:
         return tuple(int(poly.nth(k)) for k in range(order_n + 1))
 
     u_sym = partials[0].gens[0]
     unknot_poly = sp.Poly(1, u_sym, domain="ZZ")
 
     # Exact checks mirroring Lean `habiro_unknot_and_fourOne_jet_thresholds`
-    j2_blind_n0 = jet_trunc(unknot_poly, 0) == jet_trunc(partials[2], 0)
-    j2_sep_n1 = jet_trunc(unknot_poly, 1) != jet_trunc(partials[2], 1)
-    j2_j3_blind_n1 = jet_trunc(partials[2], 1) == jet_trunc(partials[3], 1)
-    j2_j3_sep_n2 = jet_trunc(partials[2], 2) != jet_trunc(partials[3], 2)
+    j2_blind_n0 = jet_mod_u(unknot_poly, 0) == jet_mod_u(partials[2], 0)
+    j2_sep_n1 = jet_mod_u(unknot_poly, 1) != jet_mod_u(partials[2], 1)
+    j2_j3_blind_n1 = jet_mod_u(partials[2], 1) == jet_mod_u(partials[3], 1)
+    j2_j3_sep_n2 = jet_mod_u(partials[2], 2) != jet_mod_u(partials[3], 2)
 
     # Stepwise separation across N = 0..7: J_{N+1} vs J_{N+2} blind at N and separated at N+1
     stepwise_jet_ok = True
     for n in range(8):
-        blind_n = jet_trunc(partials[n + 1], n) == jet_trunc(partials[n + 2], n)
-        sep_succ = jet_trunc(partials[n + 1], n + 1) != jet_trunc(partials[n + 2], n + 1)
+        blind_n = jet_mod_u(partials[n + 1], n) == jet_mod_u(partials[n + 2], n)
+        sep_succ = jet_mod_u(partials[n + 1], n + 1) != jet_mod_u(partials[n + 2], n + 1)
         if not (blind_n and sep_succ):
             stepwise_jet_ok = False
 

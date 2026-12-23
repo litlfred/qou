@@ -227,9 +227,10 @@ def main() -> int:
     print(f"  map §5.")
     print()
 
+    from decimal import Decimal
     builder.add_data("targets",
                      [{"numerator": t.numerator, "denominator": t.denominator,
-                       "decimal": float(t)} for t in TARGETS])
+                       "decimal": str(Decimal(t.numerator) / Decimal(t.denominator))} for t in TARGETS])
     builder.add_data("matches_specht_dim_over_small_int", [
         {"n": n, "partition": list(p), "f_lambda": f, "denominator": d,
          "target": f"{t.numerator}/{t.denominator}"}

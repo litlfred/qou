@@ -137,9 +137,17 @@ def main() -> int:
         "Σ y_λ dim_q² (Frob self-dual)": lambda n: frob(n, 2),
         "Σ y_λ (total weight)": sumy,
     }
-    # Target ratios and the acceptance window the verdict is decided on. Named
-    # once so the console verdict and the witness assertion cannot drift apart.
-    TARGET_R32, TARGET_R43, WINDOW = 2.144, 1.706, 0.2
+    # Target ratios (derived live from sibling binding-wn-link-volume-probe.witness.json)
+    # and the acceptance window the verdict is decided on. Named once so the console
+    # verdict and the witness assertion cannot drift apart.
+    import json as _json
+    from pathlib import Path as _Path
+    _wu = _json.loads(
+        (_Path(__file__).resolve().parent / "binding-wn-link-volume-probe.witness.json").read_text(encoding="utf-8")
+    )["data"]["w_universal"]
+    TARGET_R32 = float(_wu["3"]) / float(_wu["2"])
+    TARGET_R43 = float(_wu["4"]) / float(_wu["3"])
+    WINDOW = 0.2
 
     print(f"{'candidate':<32} {'ratio 3/2':>10} {'ratio 4/3':>10}  verdict")
     rows = {}

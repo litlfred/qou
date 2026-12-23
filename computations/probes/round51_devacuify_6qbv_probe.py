@@ -102,8 +102,7 @@ def mat2_max_abs(A: list[list[mp.mpf]]) -> mp.mpf:
 
 def main() -> int:
     t0 = time.monotonic()
-    set_compute_dps()
-    mp.mp.dps = 80
+    set_compute_dps(80)
 
     builder = WitnessBuilder(
         "round51-devacuify-6qbv",

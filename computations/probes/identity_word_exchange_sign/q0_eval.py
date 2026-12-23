@@ -3,10 +3,11 @@
 import importlib.util, json, sys
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 P=Path(__file__).resolve().parent.parent
 spec=importlib.util.spec_from_file_location("edge",P/"edge_isospin_channels"/"edge_isospin_channel_probe.py")
 edge=importlib.util.module_from_spec(spec); spec.loader.exec_module(edge)
-mp.mp.dps=40
+set_compute_dps(max(40, mp.mp.dps))
 V,wm,ktrace=edge.V,edge.word_matrix,edge.ktrace
 def setup(q):
     n,N=6,64

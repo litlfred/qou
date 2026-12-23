@@ -1,7 +1,7 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-24T13:49:11.936108+00:00",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:44:18.212369+00:00",
   "computation": "delta-lambda-multi-atom-crosscheck",
   "scriptFile": "delta_lambda_multi_atom_crosscheck.py",
   "description": "Multi-atom cross-validation of the signed-dim_q \u0394_\u03bb ansatz. Tests whether \u0394_\u03bb = C \u00d7 (-1)^{n(\u03bb)} \u00d7 dim_q(\u03bb) gives consistent C_knot across D, T, \u00b3He. Uses q-Schur y_\u03bb closed form.",
@@ -9,32 +9,32 @@
     "D": {
       "n_strands": 6,
       "n_partitions": 11,
-      "sum_signed_dimq": 0.01948025671891073,
-      "sum_dimq": 0.0046802781248362554,
-      "sum_yc": 0.006628323940786251,
-      "B_naive_MeV": 0.009954390742535207,
-      "B_AME_MeV": 2.22452,
-      "C_knot_needed": 223.47123571255895
+      "sum_signed_dimq": "0.0194802567189107325237648551072",
+      "sum_dimq": "0.00468027812483625537474137826495",
+      "sum_yc": "0.00662832394078625112318827905596",
+      "B_naive_MeV": "0.00995439074253520659942309644809",
+      "B_AME_MeV": "2.22452",
+      "C_knot_needed": "223.471235712558963547405028061"
     },
     "T": {
       "n_strands": 9,
       "n_partitions": 30,
-      "sum_signed_dimq": 2.3301597982966268e-05,
-      "sum_dimq": 1.446272746135935e-05,
-      "sum_yc": 8.55843224163997e-05,
-      "B_naive_MeV": 1.1907092118695984e-05,
-      "B_AME_MeV": 8.4817962,
-      "C_knot_needed": 712331.4504875848
+      "sum_signed_dimq": "0.0000233015979829662690074899834342",
+      "sum_dimq": "0.0000144627274613593500577422310443",
+      "sum_yc": "0.0000855843224163997062189267321266",
+      "B_naive_MeV": "0.0000119070921186959839564916492856",
+      "B_AME_MeV": "8.4817962",
+      "C_knot_needed": "712331.450487584842816466343852"
     },
     "3He": {
       "n_strands": 9,
       "n_partitions": 30,
-      "sum_signed_dimq": 5.4696872393995923e-05,
-      "sum_dimq": 3.424269501834161e-05,
-      "sum_yc": 0.0001429103491481259,
-      "B_naive_MeV": 2.7950044399356745e-05,
-      "B_AME_MeV": 7.71804132,
-      "C_knot_needed": 276136.99676905083
+      "sum_signed_dimq": "0.0000546968723939959251880798655299",
+      "sum_dimq": "0.0000342426950183416059610842417719",
+      "sum_yc": "0.000142910349148125914536152951779",
+      "B_naive_MeV": "0.0000279500443993567460272445521817",
+      "B_AME_MeV": "7.71804132",
+      "C_knot_needed": "276136.996769050793357467803567"
     }
   },
   "assertions": [
@@ -44,9 +44,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "3bfc6d577652",
-  "scriptCommitSha": "7d0af73553aa5b427a2f4cbf3e425ca717631771",
-  "commitSha": "acb646cc6fe482bb452007b31eba2d1d358cefe0",
+  "scriptHash": "29f96c321ce5",
+  "scriptCommitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "commitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

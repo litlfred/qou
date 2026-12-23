@@ -31,7 +31,7 @@ existed in this file. What stood in its place was a tautology under
 the similar name `structurallyValidBinding_necessary`, removed on
 2026-08-30 (see the note at the foot of this file). The predicate
 itself is `BraidWord.structurallyValidBinding` in
-`mass-theory/conj-canonical-knot-id-sdp.lean`; the necessity claim
+`mass-archimedean-realisation/conj-canonical-knot-id-sdp.lean`; the necessity claim
 awaits the same algebra-evaluation map as its `evenPower` sibling.
 
 ## Mathematical content
@@ -126,7 +126,7 @@ available here and was not made.
 
 It is a removal rather than a renaming because the predicate **already has a
 canonical name elsewhere**: `BraidWord.structurallyValidBinding` in
-[`mass-theory/conj-canonical-knot-id-sdp.lean:156`], a `@[reducible] def`
+[`mass-archimedean-realisation/conj-canonical-knot-id-sdp.lean:156`], a `@[reducible] def`
 with roughly twenty use sites, whose body unfolds to exactly the proposition
 restated above. Defining a second copy here would have been the worse fix.
 
