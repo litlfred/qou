@@ -22,22 +22,6 @@
       "title": "Prove no Hecke element has the cosine-resummation eigenphases"
     },
     {
-      "@id": "./claude-project-thread-8unp5j/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-8unp5j/_build-record.json"
-      },
-      "slug": "claude-project-thread-8unp5j",
-      "branch": "claude/project-thread-8unp5j",
-      "commit": "6dc3036edd06a0016bb26085b05af15792d8bfa3",
-      "builtAt": "2026-12-23T02:45:49Z",
-      "pr": 17891,
-      "title": "Site previews: more headroom under the 200 MB limit"
-    },
-    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
