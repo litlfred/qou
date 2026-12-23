@@ -22,22 +22,6 @@
       "title": "Ten sets of cited results proved in Lean: Kesten\u2013Banica amenability, Axiom 2, the centre of U_q(sl2), Morton's formula and others"
     },
     {
-      "@id": "./claude-project-thread-6o5ijh/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
-      },
-      "slug": "claude-project-thread-6o5ijh",
-      "branch": "claude/project-thread-6o5ijh",
-      "commit": "74814ae2ba8debf6b279d1943707ee82ac10c7c4",
-      "builtAt": "2026-12-23T16:49:26Z",
-      "pr": 18454,
-      "title": "The algebra under the helicity and linking theorems, over any commutative ring"
-    },
-    {
       "@id": "./claude-project-thread-eqj6vt/",
       "@type": [
         "prov:Entity",
