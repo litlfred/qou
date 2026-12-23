@@ -222,7 +222,8 @@ theorem step_of_claim (hp : p ∉ S) (hN : 0 < N) (hC : Claim N k n S) (D : Data
     intro l hl t ht
     exact hC (upd D p (stdSet N p l)) (upd D p (stdAll N p))
       (std_upd hDs (stdSet_nonempty hl) (stdSet_subset l))
-      (std_upd hDs (stdAll_nonempty p) subset_rfl) (good_upd ⟨T, hT, M, hA⟩ (stdSet_subset l)) (good_upd ⟨T, hT, M, hA⟩ subset_rfl) _ t ht
+      (std_upd hDs (stdAll_nonempty p) subset_rfl) (good_upd ⟨T, hT, M, hA⟩ (stdSet_subset l))
+      (good_upd ⟨T, hT, M, hA⟩ subset_rfl) _ t ht
   exact step_bijective hp D hN k hflat hG hH hq
 
 omit [DecidableEq (FractionRing R)] in
@@ -273,7 +274,8 @@ theorem bijective_insert (hp : p ∉ S) (hN : 0 < N) (hC : Claim N k n S) (D : D
     (Subgroup.inclusion (upd_le hp D (stdAll N p))) rfl t
     (hC _ _ hDs (std_upd hDs (stdAll_nonempty p) subset_rfl) hgood (good_upd hD subset_rfl) hle t
       ht)
-    (by simpa using (_root_.homologyMap_equiv_bijective k (MulEquiv.refl (Γ₀ R S (upd D p (stdAll N p)))) t))
+    (by simpa using (_root_.homologyMap_equiv_bijective k
+      (MulEquiv.refl (Γ₀ R S (upd D p (stdAll N p)))) t))
     (step_of_claim hflat hp hN hC D hDs hD ht)
 
 end Induction
