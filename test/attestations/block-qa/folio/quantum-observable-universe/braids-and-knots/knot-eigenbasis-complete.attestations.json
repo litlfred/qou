@@ -314,8 +314,8 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T14:43:34.000Z",
-        "reviewed_sha": "cbc597ba17c67085aa883a0bf4893f3cf0431c15",
+        "reviewed_at": "2026-12-23T14:59:44.000Z",
+        "reviewed_sha": "90f5ac42b8ee2bd29b99be91212a5b15c0e6347c",
         "evidence": "Read statement, narrative proof and BraidKnotOctonion/TwoRowMultiplicity.lean, TensorTowerRing.lean, TemperleyLiebFaithfulRing.lean, TensorTowerComplete.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. TwoRow.tensor_tower_decomposition: commutative ring, q and q^(2k) - 1 units for 1 <= k <= max(n, 2). Item 1 repAll_bijective; item 2 heckeToTL_surjective, tlEquivCommutant, tlAct_heckeToTL, heckeToTL_sigma; item 3 exists_isotypic, mult_eq_bot, cupSpace; item 4 exists_weight_basis; item 5 exists_act_mult, mult_simple, mult_hom_eq_zero, seminormal_simple, seminormal_hom_eq_zero. Proof text follows range_E_cupTab, coord_mem, E_fVec_succ, isUnit_fVec, topProj_fVec, exists_coeff, tlAct_injective. The closing field paragraph is the case of ideals 0 and R (isSemisimpleRing_of_separated)."
       }

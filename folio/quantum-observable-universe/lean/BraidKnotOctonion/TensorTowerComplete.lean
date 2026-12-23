@@ -253,12 +253,15 @@ theorem nonempty_SYT (lam : Nat.Partition (m + 1)) :
     numStandardYoungTableaux_pos (partitionShape lam))).1.map (sytEquivFilling (partitionShape_card_succ lam))
 
 /-- **The isotypic decomposition**: `(R²)^{⊗(m+1)} ≅ ⊕_λ M_λ ⊗ S_λ`, `S_λ` free on the standard
-tableaux with the seminormal action of `H_{m+1}(q)`. -/
+tableaux with the seminormal action of `H_{m+1}(q)`. An operator that commutes with `H_{m+1}(q)` acts
+on the factors `M_λ`. -/
 theorem exists_isotypic (h : SeparatedUpTo (R := R) q (m + 1)) :
     ∃ Φ : (Π lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1) →
         mult (R := R) q lam) ≃ₗ[R] Tensor R 2 (m + 1),
-      ∀ (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) f, act 2 m q x (Φ f) = Φ fun lam S =>
-        ∑ T, rep h (partitionShape lam) x (Pi.single T 1) S • f lam T := by
+      (∀ (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) f, act 2 m q x (Φ f) = Φ fun lam S =>
+        ∑ T, rep h (partitionShape lam) x (Pi.single T 1) S • f lam T) ∧
+      ∀ u : Module.End R (Tensor R 2 (m + 1)), (∀ x, act 2 m q x * u = u * act 2 m q x) →
+        ∀ f g, (∀ lam S, (g lam S : Tensor R 2 (m + 1)) = u (f lam S)) → u (Φ f) = Φ g := by
   have hb : ∀ lam : Nat.Partition (m + 1),
       ∃ T : SeminormalGeneral.SYT (partitionShape lam) (m + 1),
         LinearMap.range (E (wed h) (act 2 m q) lam T T) = mult q lam := by
@@ -273,7 +276,17 @@ theorem exists_isotypic (h : SeparatedUpTo (R := R) q (m + 1)) :
   let e := LinearEquiv.piCongrRight fun lam : Nat.Partition (m + 1) =>
     LinearEquiv.piCongrRight fun _ : SeminormalGeneral.SYT (partitionShape lam) (m + 1) =>
       LinearEquiv.ofEq _ _ (hb lam).symm
-  refine ⟨e.trans (isotypicEquiv (wed h) (act 2 m q) b), fun x f => ?_⟩
+  refine ⟨e.trans (isotypicEquiv (wed h) (act 2 m q) b), fun x f => ?_,
+    fun u hu f g hg => ?_⟩
+  swap
+  · have e1 : ∀ f, (e.trans (isotypicEquiv (wed h) (act 2 m q) b)) f
+        = ∑ lam, ∑ S, E (wed h) (act 2 m q) lam S (b lam) (f lam S) := fun f => rfl
+    rw [e1, e1, map_sum]
+    refine Finset.sum_congr rfl fun lam _ => ?_
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun S _ => ?_
+    rw [hg]
+    exact (LinearMap.congr_fun (hu (unitA (wed h) lam S (b lam))) (f lam S : Tensor R 2 (m + 1))).symm
   refine (rep_isotypicEquiv (wed h) (act 2 m q) b x (e f)).trans ?_
   refine congrArg (isotypicEquiv (wed h) (act 2 m q) b) ?_
   funext lam S
@@ -437,8 +450,10 @@ theorem tensor_tower_decomposition (hq : ∀ k : ℕ, 0 < k → k ≤ max (m + 1
     -- `V^{⊗n} ≅ ⊕_λ M_λ ⊗ S_λ`, over the `λ` with at most two rows
     (∃ Φ : (Π lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1) →
         mult (R := R) q lam) ≃ₗ[R] Tensor R 2 (m + 1),
-      ∀ (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) f, act 2 m q x (Φ f) = Φ fun lam S =>
+      (∀ (x : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) f, act 2 m q x (Φ f) = Φ fun lam S =>
         ∑ T, rep h (partitionShape lam) x (Pi.single T 1) S • f lam T) ∧
+      ∀ u ∈ slAlg (R := R) q m, ∀ f g,
+        (∀ lam S, (g lam S : Tensor R 2 (m + 1)) = u (f lam S)) → u (Φ f) = Φ g) ∧
     (∀ lam : Nat.Partition (m + 1), 2 < (partitionShape lam).colLen 0 →
       mult (R := R) q lam = ⊥) ∧
     -- `M_λ` is free with a weight basis `v, Fv, …, F^d v`, `d = λ₁ - λ₂`, `Ev = 0`
@@ -477,7 +492,8 @@ theorem tensor_tower_decomposition (hq : ∀ k : ℕ, 0 < k → k ≤ max (m + 1
     rw [e] at h3
     exact isUnit_of_mul_isUnit_left h3
   exact ⟨h, repAll_bijective h, ⟨heckeToTL_surjective, tlEquivCommutant h h2, tlAct_heckeToTL⟩,
-    exists_isotypic h, fun lam hl => mult_eq_bot hl, fun lam hl => exists_weight_basis h h2 hl,
+    (exists_isotypic h).imp fun _ hΦ => ⟨hΦ.1, fun u hu => hΦ.2 u (comm_sl hu)⟩,
+    fun lam hl => mult_eq_bot hl, fun lam hl => exists_weight_basis h h2 hl,
     exists_act_mult h h2⟩
 
 end
