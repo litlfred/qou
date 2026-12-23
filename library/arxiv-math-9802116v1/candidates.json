@@ -70,10 +70,13 @@
    "block_id": "prop-sec-001-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-001-01",
    "claim_id": "arxiv-math-9802116v1#proposition:2.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this for a general dual quasi-Hopf algebra H. The case of a group algebra H = kG acting on kG is Corollary 2.4. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComoduleAlgebra.lean:twist",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/Twist.lean:twist"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every dual quasi-bialgebra over any commutative ring and every comodule quasialgebra over it. No antipode is used or twisted.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -681,10 +684,12 @@
    "block_id": "prop-sec-007-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-01",
    "claim_id": "arxiv-math-9802116v1#proposition:6.1",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/Comeasuring.lean:quasiPresented"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every monoid G, 3-cocycle with values in the units of a commutative ring and finite homogeneous basis, as a dual quasi-bialgebra. The paper says dual quasi-Hopf algebra but gives no antipode, and none is proved here.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -708,10 +713,13 @@
    "block_id": "prop-sec-007-02",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-02",
    "claim_id": "arxiv-math-9802116v1#proposition:6.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:quasitriangular",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/Quasitriangular.lean:quasitriangularOfGroup"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every commutative monoid G and every quasi-bicharacter, including that the functional is well defined on the quotient, which the paper omits.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -737,10 +745,14 @@
    "block_id": "prop-sec-007-03",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-03",
    "claim_id": "arxiv-math-9802116v1#proposition:6.3",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean:comeasuringCoaction",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean:comeasuringCoaction_mul",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean:corep_mul_iff"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every algebra with a finite basis over a commutative ring; corep_mul_iff proves the remark that the relations are the least ones.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -764,10 +776,16 @@
    "block_id": "prop-sec-007-04",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-04",
    "claim_id": "arxiv-math-9802116v1#proposition:6.4",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:diag_assoc",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:diag_comm",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:diag_comeasure",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:existsUnique_diagLift",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:groupLike_diag"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved with the universal property of the associative algebra with the printed relations, as a bialgebra. The paper says Hopf algebra but gives no antipode, and none is proved here.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -791,10 +809,15 @@
    "block_id": "prop-sec-007-05",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-05",
    "claim_id": "arxiv-math-9802116v1#proposition:6.5",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:reduced_relation",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:reduced_form",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringQuotients.lean:reduced_trilinear",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean:comeasuringComodule"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved, with the preserved bilinear and trilinear forms, as a dual quasi-bialgebra over which the algebra is a comodule quasialgebra.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -818,10 +841,14 @@
    "block_id": "cor-sec-007-06",
    "block_iri": "library/arxiv-math-9802116v1/blocks/cor-sec-007-06",
    "claim_id": "arxiv-math-9802116v1#corollary:6.6",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean:diagonalReducedEquiv",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean:diagonalEquiv_apply",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean:quasiPresented_\u03c6"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every finite monoid G and any product x.y = u(x,y)xy with unit values u.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -867,10 +894,15 @@
    "block_id": "prop-sec-007-08",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-08",
    "claim_id": "arxiv-math-9802116v1#proposition:6.8",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringExamples.lean:quaternion_relations",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringExamples.lean:quaternion_det",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringExamples.lean:quaternion_anticomm",
+    "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringExamples.lean:exists_rotation"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "The relations of M_0(H) are proved over any commutative ring. The last sentence is false as printed: in M_0(R) distinct entries of one column anticommute and have product zero up to a factor 2 (quaternion_anticomm), while a rational rotation gives commuting entries for which that product is not zero (exists_rotation).",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -894,10 +926,13 @@
    "block_id": "prop-sec-008-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-008-01",
    "claim_id": "arxiv-math-9802116v1#proposition:7.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/InternalEnd.lean:endMonObj",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/InternalEnd.lean:actEquivRep"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved in every monoidal category for an object with a dual.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -921,10 +956,14 @@
    "block_id": "prop-sec-008-02",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-008-02",
    "claim_id": "arxiv-math-9802116v1#proposition:7.3",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean:equivRep",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean:isGradedQuasialgebra",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean:regular_toRep_injective"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every group G and any finite index set over a commutative ring.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   }
  ]
