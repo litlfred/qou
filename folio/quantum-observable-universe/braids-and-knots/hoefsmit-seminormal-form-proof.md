@@ -69,9 +69,24 @@ $$
 which vanishes too. This proves $\sigma_i \sigma_{i+1} \sigma_i = \sigma_{i+1} \sigma_i \sigma_{i+1}$,
 so $\rho_\lambda$ is a representation.
 
-That the $\rho_\lambda$, $\lambda \vdash n$, are irreducible, pairwise non-isomorphic and
-exhaust the irreducibles is Hoefsmit's theorem \cite{hoefsmit1974} (§2.3, Theorem (2.3.1)),
-in the form given by Ram \cite{ram1997} (§3, Theorem 3.23), cited here.
+*The $\rho_\lambda$ are the irreducible representations.* This is Hoefsmit's theorem
+\cite{hoefsmit1974} (§2.3, Theorem (2.3.1)), in the form given by Ram \cite{ram1997} (§3,
+Theorem 3.23). The Jucys–Murphy elements $J_1 = 1$, $J_{k+1} = \sigma_k J_k \sigma_k$ act diagonally:
+$J_k v_s = q^{2c(s,k)} v_s$, by induction on $k$ from the formula for $\sigma_k$. A standard tableau is
+determined by its sequence of contents, since the content of the cell holding $k$ says on which
+diagonal the next cell was added. As $q$ is not a root of unity, different tableaux, of the same shape
+or not, therefore have different joint eigenvalues, and some polynomial in the $J_k$ acts as the
+projection onto a given $v_s$ and as $0$ on every other tableau vector of every shape.
+
+So a non-zero submodule of $\rho_\lambda$ contains some $v_s$. The coefficient
+$c_\rho = q^{-1}(q^2 - q^{-2\rho})/(1 - q^{-2\rho})$ of $v_{s_i s}$ in $\sigma_i v_s$ is zero only for
+$\rho = -1$, when $s_i s$ is not standard. Hence the submodule contains $v_{s_i s}$ whenever $s_i s$ is
+standard, and any two standard tableaux of one shape are joined by such swaps, so it is everything:
+$\rho_\lambda$ is irreducible. Two different shapes have different joint eigenvalues, so the
+$\rho_\lambda$ are pairwise non-isomorphic. The same projections and swaps produce every matrix unit of
+every block, so $H_n(R,q) \to \prod_{\lambda \vdash n} \mathrm{End}(V_\lambda)$ is onto. The two sides
+have the same dimension, $n! = \sum_\lambda d_\lambda^2$, so the map is an isomorphism, and the
+$\rho_\lambda$ are all the irreducible representations.
 
 **(ii) The $2\times 2$ blocks.** Fix $s$ with $s_i s$ standard, so $i$ and $i{+}1$ lie in
 different rows and columns and $\rho \neq 0$; swapping them reverses the axial distance,
