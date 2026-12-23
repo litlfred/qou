@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-frobenius-transposition-ratio",
+  "branch": "claude/frobenius-transposition-ratio",
+  "pr": 17706,
+  "prClosedAt": "2026-12-22T23:18:26Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T23:53:41Z",
+    "commit": "c65091a2ee32d921d29d15244fa2544d29771d45",
+    "base": "ad4d4255344e4028ca1e715606a9fa70219a2a39",
+    "builder": "agent"
+  }
+}

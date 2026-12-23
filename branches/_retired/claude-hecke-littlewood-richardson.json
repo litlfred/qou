@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-hecke-littlewood-richardson",
+  "branch": "claude/hecke-littlewood-richardson",
+  "pr": 17719,
+  "prClosedAt": "2026-12-22T23:19:20Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T23:51:09Z",
+    "commit": "9f40d03958c0acb864c745498bc47bbe968ad3a9",
+    "base": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "builder": "agent"
+  }
+}
