@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/dt-spectrum-bar-eigenspace",
-    "path": "folio/quantum-observable-universe/mass-theory/dt-spectrum-bar-eigenspace"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/dt-spectrum-bar-eigenspace",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/dt-spectrum-bar-eigenspace"
   },
   "criteria": {
     "trap-negation-contrast": [

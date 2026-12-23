@@ -589,6 +589,7 @@
     "folio/quantum-observable-universe/lean/MathlibExt/Cluster/SpiderMovePartition.lean:faceMutation_of_modified_partition_eq",
     "folio/quantum-observable-universe/lean/MathlibExt/Cluster/SpiderMovePartition.lean:exists_after",
     "folio/quantum-observable-universe/lean/MathlibExt/Cluster/SpiderMovePartition.lean:faceMutation_of_isMutX",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:spider",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:spider_prod"
    ],
    "needs_lean_proof": false,
@@ -640,14 +641,18 @@
    "block_id": "prop-sec-054-01",
    "block_iri": "library/arxiv-1107.5588v2/blocks/prop-sec-054-01",
    "claim_id": "arxiv-1107.5588v2#proposition:4.9",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderGraph.lean:spider_hamiltonian",
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderTorus.lean:spider_casimir",
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderMove.lean:quantum_hamiltonian_conj"
+   ],
+   "needs_lean_proof": false,
    "extracted_statement": "Let Γ→ Γ ′ be a spider move. Then the corresponding quantum cluster",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F10",
-   "lean_note": "Not stated: needs quantum tori with Ad Psi_q and dimer Hamiltonians (no Mathlib infrastructure).",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+   "lean_note": "Proved for the dimer covers of any bipartite ribbon graph with the face of the move, over any commutative ring, in any realisation of the quantum torus in which the factors 1 + q^(2i+1) X_F are units (`spider_hamiltonian`), and for the Casimirs (`spider_casimir`). The reference chain has total weight one on the four sides of the face.",
+   "lean_updated": "2026-12-23 qou-klsh (session_01Qmmkt7CddvgCYLFbNcztr4)"
   },
   {
    "kind": "theorem",
@@ -925,7 +930,10 @@
     "folio/quantum-observable-universe/lean/MathlibExt/Cluster/StarTriangleMutations.lean:seqE_eq",
     "folio/quantum-observable-universe/lean/MathlibExt/Cluster/StarTriangleMutations.lean:seqA_star",
     "folio/quantum-observable-universe/lean/MathlibExt/Cluster/StarTriangleMutations.lean:seqX_star",
-    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/StarTriangleMutations.lean:cube_recurrence_iff"
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/StarTriangleMutations.lean:cube_recurrence_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gkFour",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk_mutation_fixes_locus",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk_locus_is_kennelly_ratio"
    ],
    "needs_lean_proof": false,
    "extracted_statement": "The Y − ∆ move G→ G′ is a composition of four cluster mutations.",

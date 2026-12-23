@@ -1221,7 +1221,8 @@
    "lean_status": "proved-here",
    "lean_decls": [
     "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumRankTwoPeriodicity.lean:periodic",
-    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumRankTwoPeriodicity.lean:printed_c_zero_not_periodic"
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumRankTwoPeriodicity.lean:printed_c_zero_not_periodic",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:a2_period_five"
    ],
    "needs_lean_proof": false,
    "extracted_statement": "For any integer m one has Xm+h+2 =Xm.",
