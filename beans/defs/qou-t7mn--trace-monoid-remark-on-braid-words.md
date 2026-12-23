@@ -1,5 +1,6 @@
 ---
 # qou-t7mn
+$schema: bean/1.0.0
 title: Trace-monoid remark on braid words (cited)
 status: in-progress
 type: task

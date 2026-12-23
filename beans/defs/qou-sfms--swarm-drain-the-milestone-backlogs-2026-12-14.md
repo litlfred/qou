@@ -1,5 +1,6 @@
 ---
 # qou-sfms
+$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task

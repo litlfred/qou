@@ -1,5 +1,6 @@
 ---
 # qou-atpth8ap7
+$schema: bean/1.0.0
 title: 848 review records name the block's old path; new reviews cannot be written
 status: in-progress
 type: task

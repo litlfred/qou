@@ -1,5 +1,6 @@
 ---
 # qou-surnomdl4xpz
+$schema: bean/1.0.0
 title: 'SurrealField has no model: repair two axioms and construct Conway''s surreals'
 status: in-progress
 type: task
