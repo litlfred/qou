@@ -6,7 +6,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T22:21:22Z
-updated_at: 2026-12-21T22:28:53Z
+updated_at: 2026-12-23T03:30:30Z
 parent: qou-5vkl
 ---
 
@@ -34,3 +34,7 @@ Carries the fix described above; handed to the merge steward.
 
 ## 2026-12-22
 PR #17241 merged with the r5full probe. Still open here: `forward_vs_average_step/tables` does not start.
+
+## 2026-12-23 — claimed (thread "Drain the stability backlog chores")
+
+Taking the remaining item: `computations/probes/forward_vs_average_step/tables.py` does not start.
