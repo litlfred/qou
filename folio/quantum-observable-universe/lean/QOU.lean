@@ -983,6 +983,11 @@ import MathlibExt.QuantumKoszul.Bimodule
 import MathlibExt.QuantumKoszul.Operators
 import MathlibExt.QuantumKoszul.ProjectiveDimension
 import MathlibExt.QuantumKoszul.Duality
+import MathlibExt.QuantumKoszul.ExtClassNaturality
+import MathlibExt.QuantumKoszul.DerivedShift
+import MathlibExt.QuantumKoszul.ProjectiveCoefficients
+import MathlibExt.QuantumKoszul.VanDenBergh
+import MathlibExt.QuantumKoszul.Hochschild
 import CompactQuantumMetrics.OqSU2Hopf
 import CompactQuantumMetrics.OqSU2Regular
 import CompactQuantumMetrics.OqSU2Dualizing
