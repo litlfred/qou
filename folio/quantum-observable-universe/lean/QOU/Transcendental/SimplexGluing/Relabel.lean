@@ -5,7 +5,7 @@ import QOU.Core.SimplexGluingRelabel
 # SimplexGluing: a relabelled gluing has the same space
 
 * `Glue.IsIso.exists_homeomorph`: renaming the simplices and their vertices gives a homeomorphism of the
-  glued spaces.
+  glued spaces: a bijection that is continuous in both directions.
 
 Archimedean step: T3 `Glue.IsIso.exists_homeomorph`
 -/
@@ -23,7 +23,8 @@ variable {T T' V R : Type*} [Fintype V] [DecidableEq V] [CommRing R] [LinearOrde
 
 /-- **Renaming is a homeomorphism.** -/
 theorem IsIso.exists_homeomorph (h : IsIso G G' e α) :
-    ∃ f : Space G R c ≃ₜ Space G' R c, ∀ t p, f (pt G t p) = pt G' (e t) (p.map (α t)) := by
+    ∃ f : Space G R c ≃ Space G' R c, Continuous f ∧ Continuous f.symm ∧
+      ∀ t p, f (pt G t p) = pt G' (e t) (p.map (α t)) := by
   have hco : ∀ i, Continuous fun p : Point V R c => p.coord i := fun i =>
     (continuous_apply i).comp continuous_induced_dom
   have hmap : ∀ σ : Equiv.Perm V, Continuous fun p : Point V R c => p.map σ := fun σ =>
@@ -50,7 +51,7 @@ theorem IsIso.exists_homeomorph (h : IsIso G G' e α) :
     rw [e.apply_symm_apply]
     exact congrArg (pt G' t) (Point.ext (funext fun i =>
       congrArg p.coord ((α (e.symm t)).apply_symm_apply i)))
-  exact ⟨⟨⟨F, F', h1, h2⟩, hF, hF'⟩, fun _ _ => rfl⟩
+  exact ⟨⟨F, F', h1, h2⟩, hF, hF', fun _ _ => rfl⟩
 
 end Glue
 
