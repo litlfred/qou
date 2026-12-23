@@ -9,7 +9,7 @@ tags:
     - saddle-exactness
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T03:35:00Z
+updated_at: 2026-12-23T04:00:00Z
 parent: qou-sdx0
 ---
 
@@ -28,3 +28,4 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 PR #17570 is on main. Ten saddle probes take their roots from the exact polynomial solver. Baselines after it: Lean 6 files, paper 6, compute 54. Still open: those.
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched drain of remaining `saddle-exactness-audit.py` compute scripts (replacing numeric saddle root-finders with exact algebraic roots / certified brackets; zero edits to Lean docs, paper prose, or shared baseline JSON in parallel PRs).
+- **2026-12-23 Compute Batch 1 (`#17978`, head `390e6f46b7af`, Ready, Refs `#12609`):** Drained **9 compute scripts / 15 saddle-exactness hits** (`saddle-exactness-audit --scope compute`: `44/119 -> 36/104`, 8 files -> 0; 8/8 witnesses `max_rel = 0.000e+00`, all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 231 open PRs; zero `.lean` or `folio/` edits). Exhausts 100% of fast runnable open-PR-free algebraic/real-bracket saddle compute rootfinders (remaining 36 compute files triaged: 23 in open PRs, 4 historical-filename imports, 6 non-rootfinder exclusion candidates, 3 complex/slow/pre-crashing).
