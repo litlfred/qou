@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.AnalyticInCoupling.ExistsPrimitive
-import QOU.Transcendental.MassTheory.KZHolonomy.AnalyticInCoupling.KzBraidRepOfDifferentiable
+import QOU.Transcendental.MassTheory.KZHolonomy.AnalyticInCoupling.KzFormOfSmul
+import QOU.Transcendental.MassTheory.KZHolonomy.AnalyticInCoupling.Variation
 
 /-!
 # The first-order term of the KZ monodromy

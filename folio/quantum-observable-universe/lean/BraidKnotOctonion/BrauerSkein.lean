@@ -117,4 +117,20 @@ theorem threeStrand_of_conj (h : BrauerPair P K ε nN i2 iN) (qq : q * q' = 1) (
   · rw [cc, ee, cs]
   · rw [cc, cc, ee, cs, cs]
 
+theorem e0_one : e0 (1 : R) (1 : k) = 1 := by rw [e0, one_smul]
+
+/-- For `K = P = 1`, the case of `so(1)`, the braid generator is `r`. -/
+theorem braidGen_one : braidGen (1 : R) 1 (1 : k) i2 1 q q' r = r • (1 : R) := by
+  simp only [braidGen, eS, eA, e0, pS, cS]
+  match_scalars
+  ring
+
 end QOU.KohnoBCD.BrauerSpectral
+
+namespace QOU.KohnoBCD
+
+/-- The tangle generator defined by the skein relation from `t`. -/
+def tangle {k R : Type*} [DivisionRing k] [Ring R] [Module k R] (z r : k) (t : R) : R :=
+  (z * r)⁻¹ • (1 + z • t - t * t)
+
+end QOU.KohnoBCD
