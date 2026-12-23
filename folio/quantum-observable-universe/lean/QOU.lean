@@ -1088,6 +1088,14 @@ import MathlibExt.RigidDual.Dualizing
 import MathlibExt.RigidDual.Frobenius
 import MathlibExt.RigidDual.Enveloping
 import MathlibExt.RigidDual.ExtVanishing
+import MathlibExt.RigidDual.BaseChange
+import MathlibExt.RigidDual.Rees
+import MathlibExt.RigidDual.ReesFibres
+import MathlibExt.RigidDual.ReesDual
+import MathlibExt.RigidDual.ExtQuotient
+import MathlibExt.RigidDual.GroundRing
+import MathlibExt.RigidDual.LineCover
+import MathlibExt.RigidDual.LineRigid
 import MathlibExt.QuantumKoszul.Complex
 import MathlibExt.QuantumKoszul.Transfer
 import MathlibExt.QuantumKoszul.Enveloping

@@ -49,6 +49,10 @@ the derived category; the named hypothesis is meaningful only for the intended i
 §7c: the base ring is a field `k`, as in the source (`k`-algebras, `dim_k Fₙ A < ∞`); `A` is an
 arbitrary (noncommutative) ring, and the filtration is indexed by `ℤ` as in the source.
 
+**Proved case.** For an algebra that is finitely generated as a module, part 1 is a theorem, over every commutative ring
+with projective quotients of the filtration: `QOU.QuantumObservableUniverses.rees_rigid_dual`
+(`MathlibExt/RigidDual/ReesDual.lean`, `MathlibExt/RigidDual/LineRigid.lean`).
+
 The cited result is the named hypothesis `YekutieliZhangThm62`; no axiom, no `sorry`.
 -/
 
