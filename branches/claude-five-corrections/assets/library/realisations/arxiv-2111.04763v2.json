@@ -1,0 +1,138 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2111.04763v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2111.04763v2#prop-sec-001-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4",
+    "block": "prop-sec-001-01"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#theorem:3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "7-12",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#theorem:4",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4",
+    "pages": "7-12",
+    "block": "thm-sec-006-02"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#prop-sec-009-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "19-23",
+    "block": "prop-sec-009-01"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#theorem:11",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "11",
+    "pages": "23-27",
+    "block": "thm-sec-010-01"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#theorem:12",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "12",
+    "pages": "23-27",
+    "block": "thm-sec-010-02"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#corollary:13",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "13",
+    "pages": "23-27",
+    "block": "cor-sec-010-03"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#theorem:17",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "17",
+    "pages": "37-42",
+    "block": "thm-sec-015-01"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#conjecture:18",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "18",
+    "pages": "37-42",
+    "block": "conj-sec-015-02"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#conjecture:19",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "19",
+    "pages": "37-42",
+    "block": "conj-sec-015-03"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#conjecture:20",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "20",
+    "pages": "42-47",
+    "block": "conj-sec-016-01"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#conjecture:21",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "21",
+    "pages": "42-47",
+    "block": "conj-sec-016-02"
+   },
+   {
+    "claim": "arxiv-2111.04763v2#conjecture:24",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "24",
+    "pages": "54-56",
+    "block": "conj-sec-021-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 6,
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d7a4b8602c7562f54bf77f77483776823eba1ed6/folio/quantum-observable-universe/lean/QCalculus"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "RESURGENCE OF CHERN–SIMONS THEORY AT THE TRIVIAL FLAT CONNECTION",
+  "reference": "garoufalidis2021a",
+  "authors": [
+   "STAVROS GAROUFALIDIS",
+   "JIE GU",
+   "MARCOS MARIÑO",
+   "CAMPBELL WHEELER"
+  ],
+  "url": "https://arxiv.org/abs/2111.04763"
+ }
+}

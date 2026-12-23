@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-slice-index/v1",
+  "slices": [
+    {
+      "slice": "kg",
+      "manifest": "kg.sqlite3.json",
+      "title": "The whole knowledge graph",
+      "bytes": 4427776,
+      "rows": {
+        "nodes": 4624,
+        "edges": 14348,
+        "dangling": 122
+      }
+    }
+  ]
+}

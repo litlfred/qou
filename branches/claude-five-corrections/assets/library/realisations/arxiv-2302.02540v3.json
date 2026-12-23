@@ -1,0 +1,246 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2302.02540v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2302.02540v3#theorem:6.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.4",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:7.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.8",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:8.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.3",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:9.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.5",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:10.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10.2",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "10-11"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:6.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.4",
+    "pages": "12-19"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#lemma:6.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.7",
+    "pages": "12-19"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#lemma:6.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.8",
+    "pages": "12-19"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#lemma:6.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.8",
+    "pages": "12-19"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#lemma:6.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.9",
+    "pages": "12-19"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#corollary:6.10",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.10",
+    "pages": "12-19"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "19-21"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#definition:7.3",
+    "kind": "definition",
+    "status": "none",
+    "number": "7.3",
+    "pages": "19-21"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "19-21"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#lemma:7.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.4",
+    "pages": "19-21"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "19-21"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#proposition:7.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.5",
+    "pages": "22-25"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#lemma:7.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.7",
+    "pages": "22-25"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#corollary:6.10",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.10",
+    "pages": "22-25"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:7.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.8",
+    "pages": "22-25"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "25-26"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:8.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.3",
+    "pages": "28-32"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:9.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.1",
+    "pages": "32-33"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#lemma:9.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.2",
+    "pages": "33-36"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#proposition:9.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.3",
+    "pages": "36-39"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:9.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.5",
+    "pages": "36-39"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:10.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10.1",
+    "pages": "39-40"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#theorem:10.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10.2",
+    "pages": "40-43"
+   },
+   {
+    "claim": "arxiv-2302.02540v3#conjecture:10.4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "10.4",
+    "pages": "43-45"
+   }
+  ],
+  "tally": {
+   "none": 30
+  },
+  "notListed": {
+   "remark": 13
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d7a4b8602c7562f54bf77f77483776823eba1ed6/folio/quantum-observable-universe/brings-surface"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Linear programming bounds for hyperbolic surfaces",
+  "reference": "fortierbourque2023",
+  "authors": [
+   "Maxime Fortier Bourque",
+   "Bram Petri"
+  ],
+  "issued": "2023",
+  "url": "https://arxiv.org/abs/2302.02540"
+ }
+}
