@@ -11,6 +11,7 @@ import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Data.Fin.Rev
+import BraidKnotOctonion.KohnoBCDRMatrixBraid
 import Mathlib.Algebra.Group.Units.Hom
 import Mathlib.Algebra.Group.Int.Defs
 import Mathlib.Algebra.Group.Basic
@@ -778,11 +779,27 @@ def spExp (N : ℕ) (i : Fin N) : ℤ :=
 /-- The sign `ε_i` for `sp(N)`. -/
 def spSign (N : ℕ) (i : Fin N) : Kˣ := if 2 * i.val + 1 < N then 1 else -1
 
-/-- Jimbo's weights for `so(N)`: `d_i = s^{2ρ_i}`. -/
-def soWeight (s : Kˣ) (i : Fin N) : Kˣ := s ^ soExp N i
+open QOU.KohnoBCD.RMatrixBraid (soWeight spWeight)
 
-/-- Jimbo's weights for `sp(N)`: `d_i = ε_i s^{2ρ_i}`. -/
-def spWeight (s : Kˣ) (i : Fin N) : Kˣ := spSign N i * s ^ spExp N i
+/-- Jimbo's `so(N)` weights (`RMatrixBraid.soWeight`) are `d_i = s^{2ρ_i}`. -/
+lemma soWeight_eq (s : Kˣ) (i : Fin N) : soWeight s i = s ^ soExp N i := by
+  unfold soWeight soExp
+  have h1 : (i < i.rev) ↔ 2 * i.val + 1 < N := by rw [Fin.lt_iff_val_lt_val, Fin.val_rev]; omega
+  have h2 : (i = i.rev) ↔ 2 * i.val + 1 = N := by rw [Fin.ext_iff, Fin.val_rev]; omega
+  by_cases a1 : 2 * i.val + 1 < N
+  · rw [if_pos (h1.mpr a1), if_pos a1]; congr 1; ring
+  · rw [if_neg (fun h => a1 (h1.mp h)), if_neg a1]
+    by_cases a2 : 2 * i.val + 1 = N
+    · rw [if_pos (h2.mpr a2), if_pos a2, zpow_zero]
+    · rw [if_neg (fun h => a2 (h2.mp h)), if_neg a2]
+
+/-- Jimbo's `sp(N)` weights (`RMatrixBraid.spWeight`) are `d_i = ε_i s^{2ρ_i}`. -/
+lemma spWeight_eq (s : Kˣ) (i : Fin N) : spWeight s i = spSign N i * s ^ spExp N i := by
+  unfold spWeight spSign spExp
+  have h1 : (i < i.rev) ↔ 2 * i.val + 1 < N := by rw [Fin.lt_iff_val_lt_val, Fin.val_rev]; omega
+  by_cases a1 : 2 * i.val + 1 < N
+  · rw [if_pos (h1.mpr a1), if_pos a1, if_pos a1, one_mul]
+  · rw [if_neg (fun h => a1 (h1.mp h)), if_neg a1, if_neg a1, neg_one_mul]; congr 2; ring
 
 lemma soExp_rev (i : Fin N) : soExp N (Fin.rev i) = - soExp N i := by
   unfold soExp; rw [Fin.val_rev]
@@ -796,13 +813,13 @@ lemma spExp_rev (hN : Even N) (i : Fin N) : spExp N (Fin.rev i) = - spExp N i :=
 
 lemma rW_so (s : Kˣ) (i : Fin N) :
     rW Fin.rev (soWeight s) i = ((s ^ (2 * soExp N i) : Kˣ) : K) := by
-  unfold rW soWeight
-  rw [soExp_rev, ← Units.val_mul, ← zpow_neg, neg_neg, ← zpow_add, two_mul]
+  unfold rW
+  rw [soWeight_eq, soWeight_eq, soExp_rev, ← Units.val_mul, ← zpow_neg, neg_neg, ← zpow_add, two_mul]
 
 lemma rW_sp (hN : Even N) (s : Kˣ) (i : Fin N) :
     rW Fin.rev (spWeight s) i = -((s ^ (2 * spExp N i) : Kˣ) : K) := by
-  unfold rW spWeight
-  rw [spExp_rev hN, ← Units.val_mul, mul_inv, ← zpow_neg, neg_neg]
+  unfold rW
+  rw [spWeight_eq, spWeight_eq, spExp_rev hN, ← Units.val_mul, mul_inv, ← zpow_neg, neg_neg]
   have hs : spSign N i * (spSign (K := K) N (Fin.rev i))⁻¹ = -1 := by
     unfold spSign; rw [Fin.val_rev]
     have := i.isLt; obtain ⟨n, hn⟩ := hN
