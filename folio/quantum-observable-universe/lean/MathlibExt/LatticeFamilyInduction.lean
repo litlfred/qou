@@ -45,6 +45,33 @@ theorem act_τ_std_le (a : ℤ) (j : Fin N) (w : Fin N → K) (hw : w j = 0)
   exact mul_mem_integral (hx j) (mul_mem_integral (zpow_u_mem_integral ϖ (ex_sub_ge a i j))
     ⟨o, rfl⟩)
 
+theorem ex_zero (i : Fin N) : ex N 0 i = 0 := by
+  unfold ex
+  rw [Int.zero_ediv, Int.zero_emod, if_neg (by omega), add_zero]
+
+theorem act_τ_std_zero_le (j : Fin N) (w : Fin N → K) (hw : w j = 0)
+    (hwi : ∀ i, ∃ o : O, w i = algebraMap O K o) :
+    act O (CoordTransvection.τ j w hw) (std K N ϖ 0) ≤ std K N ϖ 0 := by
+  rintro _ ⟨x, hx, rfl⟩ i
+  change ((u K ϖ ^ ex N 0 i : Kˣ) : K) * (x i + x j * w i) ∈ integral O K
+  have hx' := fun i => hx i
+  simp only [ex_zero, zpow_zero, Units.val_one, one_mul] at hx' ⊢
+  obtain ⟨o, ho⟩ := hwi i
+  exact add_mem (hx' i) (mul_mem_integral (hx' j) ⟨o, ho.symm⟩)
+
+/-- A transvection with entries in `O` fixes `std 0 = O^N`. -/
+theorem act_τ_std_zero (j : Fin N) (w : Fin N → K) (hw : w j = 0)
+    (hwi : ∀ i, ∃ o : O, w i = algebraMap O K o) :
+    act O (CoordTransvection.τ j w hw) (std K N ϖ 0) = std K N ϖ 0 := by
+  refine le_antisymm (act_τ_std_zero_le ϖ j w hw hwi) ?_
+  have hneg : ∀ i, ∃ o : O, (-w) i = algebraMap O K o := fun i => by
+    obtain ⟨o, ho⟩ := hwi i
+    exact ⟨-o, by rw [Pi.neg_apply, ho, map_neg]⟩
+  have h : act O (CoordTransvection.τ j w hw) (act O (CoordTransvection.τ j (-w) (by simp [hw]))
+      (std K N ϖ 0)) ≤ act O (CoordTransvection.τ j w hw) (std K N ϖ 0) :=
+    Submodule.map_mono (act_τ_std_zero_le ϖ j (-w) (by simp [hw]) hneg)
+  rwa [← LatticeFlags.τ_inv j w hw, ← act_mul, mul_inv_cancel, act_one] at h
+
 /-- **A transvection with entries in `ϖ O` fixes every standard lattice.** -/
 theorem act_τ_std (a : ℤ) (j : Fin N) (w : Fin N → K) (hw : w j = 0)
     (hwi : ∀ i, ∃ o : O, w i = algebraMap O K (ϖ * o)) :
@@ -198,5 +225,60 @@ theorem bijective_insert (hp : p ∉ S) (hN : 0 < N) (hC : Claim N k n S) (D : D
     (step_of_claim hflat hp hN hC D hD ht)
 
 end Induction
+
+/-! ## All finite sets of primes -/
+
+section Finite
+
+variable (N) in
+/-- The default data: `O_v^N` at every prime. -/
+def def0 : Data R N := fun v => {std K N (DedekindLocal.ϖ v) 0}
+
+theorem good_def0 (S : Set (HeightOneSpectrum R)) : Good N S (def0 N) := by
+  refine ⟨∅, Set.finite_empty, 0, fun v _ L hL j w hw hint _ => ?_⟩
+  rw [hL]
+  exact act_τ_std_zero (DedekindLocal.ϖ v) j w hw hint
+
+theorem def0_subset (p : HeightOneSpectrum R) : def0 N p ⊆ stdAll N p := by
+  rintro L rfl; exact ⟨0, rfl⟩
+
+variable {k : Type} [CommRing k] [DecidableEq (FractionRing R)]
+  (hflat : ∀ (M : Type) [AddCommGroup M] [Module k M], Module.Flat k M) {n : ℕ}
+
+include hflat in
+/-- **The comparison statement for every finite set of primes**, from the one at `S = ∅`. -/
+theorem claim_of_finite (hN : 0 < N) (h0 : Claim (R := R) N k n ∅) {S : Set (HeightOneSpectrum R)}
+    (hS : S.Finite) : Claim N k n S := by
+  induction S, hS using Set.Finite.induction_on with
+  | empty => exact h0
+  | insert hp _ ih => exact claim_insert hflat hp hN ih
+
+omit [IsDedekindDomain R] [DecidableEq (FractionRing R)] in
+theorem Γ₀_mono {S S' : Set (HeightOneSpectrum R)} (h : S ⊆ S') (D : Data R N) :
+    Γ₀ R S D ≤ Γ₀ R S' D := fun _ hg => ⟨hg.1, fun v hv => hg.2 v fun h' => hv (h h')⟩
+
+include hflat in
+/-- **Inverting finitely many primes does not change the homology**: for `S` finite,
+`H_t(Γ₀ ∅ def0; k) → H_t(Γ₀ S def0; k)` is bijective for `t ≤ n`. -/
+theorem bijective_finite (hN : 0 < N) (h0 : Claim (R := R) N k n ∅) {S : Set (HeightOneSpectrum R)}
+    (hS : S.Finite) {t : ℕ} (ht : t ≤ n) :
+    Function.Bijective (KTheory.homologyMap k
+      (Subgroup.inclusion (Γ₀_mono (Set.empty_subset S) (def0 N))) t) := by
+  induction S, hS using Set.Finite.induction_on with
+  | empty => simpa using (_root_.homologyMap_equiv_bijective k
+      (MulEquiv.refl (Γ₀ R ∅ (def0 N))) t)
+  | @insert p s hp hs ih =>
+    have h1 := bijective_insert hflat hp hN (claim_of_finite hflat hN h0 hs) (def0 N)
+      (good_def0 _) (def0_subset p) ht
+    have h2 := h1.comp ih
+    have e : KTheory.homologyMap k (Subgroup.inclusion (Γ₀_mono (Set.subset_insert p s) (def0 N)))
+        t ∘ KTheory.homologyMap k (Subgroup.inclusion (Γ₀_mono (Set.empty_subset s) (def0 N))) t =
+        KTheory.homologyMap k (Subgroup.inclusion (Γ₀_mono (Set.empty_subset (insert p s))
+          (def0 N))) t := by
+      funext x; simp only [Function.comp_apply]; rw [← KTheory.homologyMap_comp]; rfl
+    rw [← e]
+    exact h2
+
+end Finite
 
 end LatticeFamily
