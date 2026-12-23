@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lrbl",
+  "dcterms:title": "Library rows that lag behind their Lean proofs, and the helicity bound of DeTurck-Gluck on S3 and H3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T04:44:03Z",
+  "dcterms:modified": "2026-12-23T07:56:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fpjy/",
+    "dcterms:identifier": "qou-fpjy",
+    "dcterms:title": "Class-carried external inputs are invisible to #print axioms and the vacuity audit"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lrbl--set-library-rows-behind-their-lean-proofs.md"
+  },
+  "dcterms:description": "On main, 25 rows of `library/*/candidates.json` said unformalized or stated while a Lean docstring cited them as proved.\n\n## Done when\nEach row states what Lean proves and what it does not, after reading the Lean statement against the source.\n\n2026-12-23: branch `claude/library-rows-behind-lean-2026-12-23` (thread \"Clear stalled milestone items, part 1\",\nhttps://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).\n- DeTurck-Gluck Theorem 7: the helicity bound on S3 and H3 was missing; proved (`abs_helicity_le_S3`, `abs_helicity_le_H3`).\n- 8 rows set to proved-here, 9 to stated with the missing part named.\n- Left to the threads that hold them: Kohno 1.2.8, Bost-Connes 5 and 8, Springer 2.1, Khesin 2.5, GGM 9, Reyes-Carocca 2, Drinfeld A.\n\n2026-12-23: branch claude/library-rows-behind-lean-2026-12-23 at 6dea3714be. DeTurck-Gluck Theorem 7 proved on S^3 and H^3 (abs_helicity_le_S3, abs_helicity_le_H3; standard axioms). 17 library rows corrected: 8 proved-here, 9 stated with the missing part named. 14 ratchets 0, KG check passes. Owner card out for open and merge. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE\n\n2026-12-23: PR #18052 merged (38e8fba6cd5d), issue #18043 closed."
+}
