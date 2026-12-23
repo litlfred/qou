@@ -3,11 +3,12 @@ import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Abel
 
 /-!
-# Comparing two idempotents by absorption and trace
+# Comparing two idempotents by absorption
 
 For idempotents `e ≤ f` in any ring (that is, `f e = e = e f`) the difference `f - e` is again an
-idempotent. Over a field of characteristic zero its trace is the dimension of its range, so equal
-traces force `e = f` (`QOU.Mass.IdempotentTraceRigidity.eq_of_le_of_trace_eq`).
+idempotent, orthogonal to `e`. So `e = f` as soon as `f - e` vanishes, which a count of
+independent vectors decides over any integral domain
+(`HeckeTemperleyLieb.Sl3JimboTower.eq_of_le_of_linearIndependent`).
 -/
 
 namespace IsIdempotentElem

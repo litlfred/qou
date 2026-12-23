@@ -9,28 +9,14 @@ import MathlibExt.KZHolonomy.InnerSortedOrbit
 in-block generator sees the descent `1, 0` (`Sorted (inBlockGens _ k)`). Through `finProdFinEquiv`
 a sorted colouring is monotone on each block, and a colouring sorted in every block is the only
 one in its orbit under the in-block permutations (`KZHolonomy.General.comp_innerPerm_eq_of_monotone`).
-So **`card_sorted_le_finrank_symm`**: the symmetriser of the in-block permutations has rank at
-least the number of sorted colourings (`MathlibExt.PermSymm.card_le_finrank_range_symm`).
-
-**`finrank_range_mul_mul`**: multiplying a linear map by units on both sides keeps its rank.
+So **`exists_sorted_family`**: the symmetrised sorted colourings are linearly independent vectors
+in the range of the symmetriser of the in-block permutations
+(`MathlibExt.PermSymm.linearIndependent_symm_single`), over any domain of characteristic zero.
+Characteristic zero is needed: a colouring is fixed by `(k+1)!` permutations of a constant block,
+and that count must not vanish.
 -/
 
 set_option autoImplicit false
-
-namespace LinearMap
-
-variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
-
-/-- **Units on both sides keep the rank.** -/
-theorem finrank_range_mul_mul {a b : Module.End R M} (ha : IsUnit a) (hb : IsUnit b)
-    (f : Module.End R M) :
-    Module.finrank R (range (a * f * b)) = Module.finrank R (range f) := by
-  have hb' : range b = ⊤ := range_eq_top.mpr ((Module.End.isUnit_iff b).mp hb).2
-  have h1 : range (f * b) = range f := range_comp_of_range_eq_top f hb'
-  rw [mul_assoc, Module.End.mul_eq_comp a, range_comp, h1]
-  exact LinearEquiv.finrank_map_eq (LinearEquiv.ofBijective a ((Module.End.isUnit_iff a).mp ha)) _
-
-end LinearMap
 
 namespace QOU.Mass.KohnoAssemblyGL
 
@@ -94,15 +80,22 @@ theorem sorted_orbit :
   show x (finProdFinEquiv p) = x (blockSite m k g⁻¹ (finProdFinEquiv p))
   rw [blockSite_finProdFinEquiv, this]
 
-/-- **The block symmetriser has rank at least the number of sorted colourings.** -/
-theorem card_sorted_le_finrank_symm (R : Type*) [CommRing R] [IsDomain R] [CharZero R] :
+/-- **The block symmetriser has as many independent vectors in its range as there are sorted
+colourings**: the symmetrised sorted colourings, over any domain of characteristic zero. -/
+theorem exists_sorted_family (R : Type*) [CommRing R] [IsDomain R] [CharZero R] :
     letI := siteAction (d := 2) (blockSite m k)
-    Fintype.card {c : Fin ((m + 1) * (k + 1)) → Fin 2 //
-        Sorted (inBlockGens ((m + 1) * k + m) k) c} ≤
-      Module.finrank R (LinearMap.range (MathlibExt.PermSymm.symm (R := R)
-        (G := Fin (m + 1) → Equiv.Perm (Fin (k + 1))) (X := Fin ((m + 1) * (k + 1)) → Fin 2))) := by
+    ∃ v : Fin (Finset.univ.filter fun c : Fin ((m + 1) * (k + 1)) → Fin 2 =>
+        Sorted (inBlockGens ((m + 1) * k + m) k) c).card →
+        ((Fin ((m + 1) * (k + 1)) → Fin 2) → R),
+      (∀ i, v i ∈ LinearMap.range (MathlibExt.PermSymm.symm (R := R)
+        (G := Fin (m + 1) → Equiv.Perm (Fin (k + 1))) (X := Fin ((m + 1) * (k + 1)) → Fin 2))) ∧
+      LinearIndependent R v := by
   letI := siteAction (d := 2) (blockSite m k)
-  rw [Fintype.card_subtype]
-  exact MathlibExt.PermSymm.card_le_finrank_range_symm _ sorted_orbit
+  set T := Finset.univ.filter fun c : Fin ((m + 1) * (k + 1)) → Fin 2 =>
+    Sorted (inBlockGens ((m + 1) * k + m) k) c
+  exact ⟨fun i => MathlibExt.PermSymm.symm (Pi.single (T.equivFin.symm i : _) 1),
+    fun i => LinearMap.mem_range_self _ _,
+    (MathlibExt.PermSymm.linearIndependent_symm_single T sorted_orbit).comp _
+      T.equivFin.symm.injective⟩
 
 end QOU.Mass.KohnoAssemblyGL

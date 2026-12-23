@@ -9,8 +9,9 @@ In any algebra with elements `e 1, e 2, …`, Wenzl's recursion
 `e_i` and no genericity of the Chebyshev numbers is used: by induction `p_{k+1} x = x`, and then the
 correction term is `p_{k+1} e_{k+1} (p_{k+1} x) = p_{k+1} (e_{k+1} x) = 0`.
 
-So an idempotent `f` with `e_i f = 0 = f e_i` satisfies `p_n f = f = f p_n`: `f ≤ p_n`. With equal
-traces this gives `f = p_n` (`QOU.Mass.IdempotentTraceRigidity.eq_of_le_of_trace_eq`).
+So an idempotent `f` with `e_i f = 0 = f e_i` satisfies `p_n f = f = f p_n`: `f ≤ p_n`. With
+enough independent vectors in the range of `f` this gives `f = p_n`
+(`HeckeTemperleyLieb.Sl3JimboTower.eq_of_le_of_linearIndependent`).
 -/
 
 namespace RTL

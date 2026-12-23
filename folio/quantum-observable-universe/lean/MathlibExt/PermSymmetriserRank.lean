@@ -40,12 +40,10 @@ theorem symm_single_apply (x y : X) :
   · simp [h, Pi.single_apply]
   · simp [h, Pi.single_apply]
 
-/-- **Rank at least the number of orbits.** -/
-theorem card_le_finrank_range_symm [IsDomain R] [CharZero R] (T : Finset X)
+/-- **The symmetrised points of distinct orbits are independent.** -/
+theorem linearIndependent_symm_single [IsDomain R] [CharZero R] (T : Finset X)
     (hT : ∀ x ∈ T, ∀ y ∈ T, ∀ g : G, g • x = y → x = y) :
-    T.card ≤ Module.finrank R (LinearMap.range (symm (R := R) (G := G) (X := X))) := by
-  let v : T → LinearMap.range (symm (R := R) (G := G) (X := X)) := fun x =>
-    ⟨symm (Pi.single x.1 1), LinearMap.mem_range_self _ _⟩
+    LinearIndependent R fun x : T => symm (R := R) (G := G) (X := X) (Pi.single x.1 1) := by
   have hdiag : ∀ x : X,
       ((Finset.univ.filter fun g : G => g⁻¹ • x = x).card : R) ≠ 0 := by
     intro x
@@ -57,17 +55,24 @@ theorem card_le_finrank_range_symm [IsDomain R] [CharZero R] (T : Finset X)
     rw [Nat.cast_eq_zero, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
     intro g _ hg
     exact hxy (hT x hx y hy g (by rw [← hg, smul_inv_smul]))
-  have hli : LinearIndependent R v := by
-    rw [linearIndependent_iff']
-    intro s a hs y hy
-    have h := congrArg (fun w : LinearMap.range (symm (R := R) (G := G) (X := X)) =>
-      (w : X → R) y.1) hs
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
-      smul_eq_mul, v, symm_single_apply, Submodule.coe_zero, Pi.zero_apply] at h
-    rw [Finset.sum_eq_single y (fun x _ hxy => by
-      rw [hoff x.1 x.2 y.1 y.2 (fun h => hxy (Subtype.ext h)), mul_zero])
-      (fun h => absurd hy h)] at h
-    exact (mul_eq_zero.mp h).resolve_right (hdiag y.1)
+  rw [linearIndependent_iff']
+  intro s a hs y hy
+  have h := congrFun hs y.1
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, symm_single_apply,
+    Pi.zero_apply] at h
+  rw [Finset.sum_eq_single y (fun x _ hxy => by
+    rw [hoff x.1 x.2 y.1 y.2 (fun h => hxy (Subtype.ext h)), mul_zero])
+    (fun h => absurd hy h)] at h
+  exact (mul_eq_zero.mp h).resolve_right (hdiag y.1)
+
+/-- **Rank at least the number of orbits.** -/
+theorem card_le_finrank_range_symm [IsDomain R] [CharZero R] (T : Finset X)
+    (hT : ∀ x ∈ T, ∀ y ∈ T, ∀ g : G, g • x = y → x = y) :
+    T.card ≤ Module.finrank R (LinearMap.range (symm (R := R) (G := G) (X := X))) := by
+  let v : T → LinearMap.range (symm (R := R) (G := G) (X := X)) := fun x =>
+    ⟨symm (Pi.single x.1 1), LinearMap.mem_range_self _ _⟩
+  have hli : LinearIndependent R v :=
+    LinearIndependent.of_comp (LinearMap.range _).subtype (linearIndependent_symm_single T hT)
   simpa using hli.fintype_card_le_finrank
 
 end MathlibExt.PermSymm

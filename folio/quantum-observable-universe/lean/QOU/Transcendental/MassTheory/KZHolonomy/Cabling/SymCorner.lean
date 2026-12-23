@@ -22,9 +22,10 @@ conjugate to Jimbo's braiding on it.
 permutation trivially (`resid_mul_innerSymNorm`, `innerHom_mul_innerSymNorm`), so
 `θ_a(σ_i) e = e^{2πiκ(1−c)} e`, on either side (`kzBraidRepOf_mul_eq_exp`,
 `mul_kzBraidRepOf_eq_exp`). With the factor `e^{2πiκc}` of the comparison, `Ř_i U e U⁻¹ = q U e U⁻¹`
-and on the right too: the in-block cups `q − Ř_i` kill `U e U⁻¹` on both sides. Its rank is the
-rank of the symmetriser, at least the number of colourings sorted in every block
-(`card_sorted_le_finrank_symm`). `eq_pBlocks` then identifies it. The Chebyshev numbers are units
+and on the right too: the in-block cups `q − Ř_i` kill `U e U⁻¹` on both sides. The
+symmetrised sorted colourings, moved by `U`, are as many independent vectors in its range as
+there are colourings sorted in every block (`exists_sorted_family`). `eq_pBlocks` then
+identifies it. The Chebyshev numbers are units
 because `q^j ≠ q^{−j}` for `j ≥ 1`.
 
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987), Thm 1.2.8, §2.2.
@@ -135,31 +136,41 @@ theorem kzSymCorner_eq_pBlocks (c κ : ℂ)
     intro a ha i h1 h2
     obtain ⟨g, hg, -, hjr⟩ := hcup a ha i h1 h2
     rw [hg, cupTL_succ, cup, mul_sub, hjr, mul_smul_comm, mul_one, sub_self]
-  -- the rank
+  -- independent vectors in the range: the symmetrised sorted colourings, moved by `U`
+  set T := toEnd ℂ (ColorConfig (len m k) 2)
   have hw0 : IsUnit w := isUnit_of_mul_eq_one _ _ hw
-  have hEeq : E = (toEnd ℂ (ColorConfig (len m k) 2) Uu * toEnd ℂ (ColorConfig (len m k) 2) (algebraMap ℂ _ w)) *
-      toEnd ℂ (ColorConfig (len m k) 2) (innerSym ρ) * toEnd ℂ (ColorConfig (len m k) 2) Ui := by
-    simp only [E, hXdef, hedef, innerSymNorm, map_mul, mul_assoc]
+  set A : Module.End ℂ (V ℂ (len m k) 2) := T Uu * T (algebraMap ℂ _ w)
+  have hEeq : E = A * T (innerSym ρ) * T Ui := by
+    simp only [E, A, T, hXdef, hedef, innerSymNorm, map_mul, mul_assoc]
+  have hA : Function.Injective A := ((Module.End.isUnit_iff A).mp
+    ((U.isUnit.map T).mul ((hw0.map (algebraMap ℂ (MatN 2 (len m k)))).map T))).1
+  have hTUU : T Ui * T Uu = 1 := by rw [← map_mul, hUi, map_one]
+  obtain ⟨v, hv, hli⟩ := exists_sorted_family (m := m) (k := k) ℂ
+  rw [← toEnd_innerSym_pairRep] at hv
+  have hv' : ∀ i, A (v i) ∈ LinearMap.range E := by
+    intro i
+    obtain ⟨y, hy⟩ := hv i
+    refine ⟨T Uu y, ?_⟩
+    rw [hEeq, Module.End.mul_apply, ← Module.End.mul_apply (T Ui), hTUU, Module.End.one_apply,
+      Module.End.mul_apply]
+    exact congrArg A hy
+  have hli' : LinearIndependent ℂ fun i => A (v i) :=
+    hli.map' A (LinearMap.ker_eq_bot.mpr hA)
   have hrank : Fintype.card {c : ColorConfig (len m k) 2 // Sorted (inBlockGens (len m k) k) c} ≤
-      Module.finrank ℂ (LinearMap.range E) := by
-    have ha : IsUnit (toEnd ℂ (ColorConfig (len m k) 2) Uu * toEnd ℂ (ColorConfig (len m k) 2) (algebraMap ℂ _ w)) :=
-      (U.isUnit.map (toEnd ℂ (ColorConfig (len m k) 2))).mul
-        ((hw0.map (algebraMap ℂ (MatN 2 (len m k)))).map (toEnd ℂ (ColorConfig (len m k) 2)))
-    have hb : IsUnit (toEnd ℂ (ColorConfig (len m k) 2) Ui) := (U⁻¹).isUnit.map (toEnd ℂ (ColorConfig (len m k) 2))
-    rw [hEeq, LinearMap.finrank_range_mul_mul ha hb]
-    have h := card_sorted_le_finrank_symm (m := m) (k := k) ℂ
-    rw [← toEnd_innerSym_pairRep] at h
-    exact h
+      (Finset.univ.filter fun c : Fin ((m + 1) * (k + 1)) → Fin 2 =>
+        Sorted (inBlockGens ((m + 1) * k + m) k) c).card :=
+    le_of_eq (Fintype.card_subtype _)
   have hEi : IsIdempotentElem E := by
     unfold IsIdempotentElem; rw [← map_mul, hX.eq]
   have hn : (m + 1) * (k + 1) = len m k + 1 := by unfold len; ring
-  have hq : ∀ j ≤ k, q ^ (j + 1) - q⁻¹ ^ (j + 1) ≠ 0 := by
-    intro j _ h
+  have hq : ∀ j ≤ k, IsUnit (q ^ (j + 1) - q⁻¹ ^ (j + 1)) := by
+    intro j _
+    refine isUnit_iff_ne_zero.mpr fun h => ?_
     have h' : q ^ (j + 1) = q⁻¹ ^ (j + 1) := sub_eq_zero.mp h
     refine hκ (2 * (j + 1)) (by omega) ?_
     rw [two_mul, pow_add]
     nth_rewrite 2 [h']
     rw [← mul_pow, hqi, one_pow]
-  exact eq_pBlocks hqi hn hq hEi hKl hKr hrank
+  exact eq_pBlocks hqi hn hq hEi hKl hKr _ hv' hli' hrank
 
 end KZHolonomy.Cabling
