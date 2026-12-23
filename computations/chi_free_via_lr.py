@@ -60,14 +60,16 @@ FREE_WITNESS = {
 }
 
 
+from _dps_floor import dps_floor  # noqa: E402
+
+
+@dps_floor
 def load_nucleon_chi(dps: int = 50) -> dict[str, dict[tuple, "mp.mpf"]]:
     """The 6 base nucleon characters χ^{μ⊢3}(β_{p,n}) at MPFR.
 
     Read from the chi-{proton,neutron}-h3-at-q0-50dps witnesses (the
     per-nucleon H_3 characters). Computed once; reused for every atom.
     """
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     files = {"p": "chi-proton-h3-at-q0-50dps.witness.json",
              "n": "chi-neutron-h3-at-q0-50dps.witness.json"}
     cache: dict[str, dict[tuple, mp.mpf]] = {}
@@ -79,11 +81,10 @@ def load_nucleon_chi(dps: int = 50) -> dict[str, dict[tuple, "mp.mpf"]]:
     return cache
 
 
+@dps_floor
 def chi_free_lr(Z: int, N: int, *, dps: int = 50,
                 nuc_chi: dict | None = None) -> dict[tuple, "mp.mpf"]:
     """`{λ ⊢ 3A: χ^λ(β_free)}` via the nucleon-cache + active-set LR sum."""
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     A = Z + N
     if nuc_chi is None:
         nuc_chi = load_nucleon_chi(dps)

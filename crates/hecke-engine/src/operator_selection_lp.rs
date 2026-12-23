@@ -541,7 +541,7 @@ mod tests {
         .expect("solve");
         assert!(r.feasible, "status {}", r.status);
         assert_eq!(r.x_star.len(), 3);
-        assert!((r.primal_obj - 0.16875).abs() < 1e-4, "primal {}", r.primal_obj);
+        assert!((r.primal_obj - 27.0 / 160.0).abs() < 1e-4, "primal {}", r.primal_obj);
         assert_eq!(r.active_set, vec![0, 1]);
         assert!(r.primal_obj_str.len() >= 20, "str too short: {}", r.primal_obj_str);
     }

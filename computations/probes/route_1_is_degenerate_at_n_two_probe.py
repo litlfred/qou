@@ -96,12 +96,12 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 50
 
 from qou_substrate.constants import q_at  # noqa: E402
 
 Q = q_at(45)
-EXACT = mp.mpf("1e-40")
+with mp.workdps(max(50, mp.mp.dps)):
+    EXACT = mp.mpf("1e-40")
 NUCLEAR = [3, 6, 9, 12]          # n = 3A for A = 1, 2, 3, 4
 
 
@@ -209,6 +209,11 @@ def stratum_mass(w: dict, k_min: int) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     checks: list[tuple[str, bool, str]] = []
 
     # ---- A/B. both horns: normalised, and ZERO on depth >= 2 -------------
