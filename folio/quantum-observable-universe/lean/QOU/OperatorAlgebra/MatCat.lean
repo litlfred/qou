@@ -3,7 +3,6 @@ import Mathlib.CategoryTheory.Monoidal.Preadditive
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Matrices over a commutative `*`-ring form a dagger monoidal category
@@ -78,9 +77,6 @@ theorem add_apply {X Y : MatCat R} (f g : X ⟶ Y) (j : Y.ι) (i : X.ι) :
 
 theorem smul_apply {X Y : MatCat R} (r : R) (f : X ⟶ Y) (j : Y.ι) (i : X.ι) :
     (r • f) j i = r * f j i := rfl
-
-instance {K : Type u} [Field K] (X Y : MatCat K) : FiniteDimensional K (X ⟶ Y) :=
-  inferInstanceAs (FiniteDimensional K (Y.ι → X.ι → K))
 
 theorem zero_apply {X Y : MatCat R} (j : Y.ι) (i : X.ι) : (0 : X ⟶ Y) j i = 0 := rfl
 
