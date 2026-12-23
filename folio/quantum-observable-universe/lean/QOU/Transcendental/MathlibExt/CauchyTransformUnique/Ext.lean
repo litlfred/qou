@@ -1,10 +1,11 @@
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.SpanAlgebra
+import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Mass
 import Mathlib.MeasureTheory.Measure.FiniteMeasureExt
 
 /-!
 # The Cauchy transform determines a measure
 
-Two finite measures on the real line with the same total mass and the same Cauchy transform
+Two finite measures on the real line with the same Cauchy transform
 `∫ dP(x) / (z - x)` at every `z` off the real axis are equal (`ext_of_cauchyTransform`).
 
 **Why.** The functions `r_z(x) = 1 / (z - x)` separate the points of the line. By
@@ -43,9 +44,10 @@ noncomputable def resAlg : StarSubalgebra ℂ (ℝ →ᵇ ℂ) where
     convert resSpan_mul_star.2 _ hf using 1
     rw [star_sub, algebraMap_star_comm]
 
-/-- **The Cauchy transform determines a finite measure on the line of known mass.** -/
-theorem ext_of_cauchyTransform {P Q : Measure ℝ} [IsFiniteMeasure P] [IsFiniteMeasure Q] (h0 : P Set.univ = Q Set.univ)
+/-- **The Cauchy transform determines a finite measure on the line.** -/
+theorem ext_of_cauchyTransform {P Q : Measure ℝ} [IsFiniteMeasure P] [IsFiniteMeasure Q]
     (h : ∀ z : ℂ, z.im ≠ 0 → ∫ x, 1 / (z - x) ∂P = ∫ x, 1 / (z - x) ∂Q) : P = Q := by
+  have h0 := mass_eq_of_cauchyTransform h
   refine ext_of_forall_mem_subalgebra_integral_eq_of_pseudoEMetric_complete_countable (𝕜 := ℂ) (A := resAlg) ?_ ?_
   · intro x y hxy
     refine ⟨fun x => (Complex.I - x)⁻¹, ⟨_, ⟨res Complex.I (by simp), ⟨0, ?_⟩, rfl⟩, rfl⟩, fun he => hxy ?_⟩

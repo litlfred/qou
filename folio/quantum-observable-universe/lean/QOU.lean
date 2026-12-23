@@ -9773,6 +9773,7 @@ import QOU.Core.YoungBoundary
 import QOU.Core.YoungBoundaryExcess
 import QOU.Core.YoungContentSecondDifference
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Ext
+import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Mass
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Resolvent
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.SpanAlgebra
 import QOU.Transcendental.Observations.BianeConcentration.TentDerivative
