@@ -407,7 +407,7 @@ theorem carries {p' q' : E} {R₀ : Set (E × E)} (hX : ArcSplit X R₀ s t p' q
     have h7 := inner θ (g θ y) (h6.imp (congrArg _) (congrArg _))
     obtain ⟨n1, n2, -⟩ := openSegment_facts hne h7
     exact (h2 (openSegment_subset_segment ℝ _ _ h7)).elim n1 n2
-  have S : ∀ θ, EdgeSystem
+  have S : ∀ θ, EdgeSystem ℝ
       (IsTangle.insS (fun e : Others N p q => e.1.1) p (fun i => g θ (s i)) (g θ q'))
       (IsTangle.insT (fun e : Others N p q => e.1.2) q (fun i => g θ (t i)) (g θ p')) := fun θ =>
     (T θ).edgeSystem_ins (hostSystem hpq) (P θ) (D θ)

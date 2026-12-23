@@ -90,7 +90,7 @@ lemma exists_ball_point {z : E} {Z : Set E} (hZ : IsClosed Z) (h : z ∉ Z) :
 Δ-equivalent.** -/
 theorem EdgeSystem.deltaEquiv_of_straight {I : Type*} [Finite I] (s t : unitInterval → I → E)
     (hs : ∀ i, Straight fun x => s x i) (ht : ∀ i, Straight fun x => t x i)
-    (h : ∀ x, EdgeSystem (s x) (t x)) {L L' : PolygonalLink ℝ E}
+    (h : ∀ x, EdgeSystem ℝ (s x) (t x)) {L L' : PolygonalLink ℝ E}
     (hL : L.dedges = edgeSet (s 0) (t 0)) (hL' : L'.dedges = edgeSet (s 1) (t 1)) :
     DeltaEquiv L L' :=
   EdgeSystem.deltaEquiv_of_family s t
@@ -110,7 +110,7 @@ theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {
     (hN : N \ {(a, b 0)} = edgeSet (sh 0) (th 0)) (hN' : N' \ {(a, b 1)} = edgeSet (sh 1) (th 1))
     (cb : Straight b) (cs : ∀ j, Straight fun θ => sh θ j)
     (ct : ∀ j, Straight fun θ => th θ j)
-    (H : ∀ θ, EdgeSystem (fun o : Option J => o.elim a (sh θ)) (fun o => o.elim (b θ) (th θ)))
+    (H : ∀ θ, EdgeSystem ℝ (fun o : Option J => o.elim a (sh θ)) (fun o => o.elim (b θ) (th θ)))
     (g : unitInterval → E →ᵃ[ℝ] E) (g0 : ∀ x, g 0 x = x) (cg : ∀ x, Straight fun θ => g θ x)
     (hg : ∀ θ, Function.Injective (g θ))
     (hpl : ∀ θ, ∀ φ : E →ₗ[ℝ] ℝ, ∀ c, ∃ (ψ : E →ₗ[ℝ] ℝ) (d k : ℝ), 0 < k ∧
@@ -141,7 +141,7 @@ theorem Carries.transport {M M₁ : PolygonalLink ℝ E} {N N' : Set (E × E)} {
     exact hball θ η y (hb i hy)
   have P : ∀ θ, Placed a (b θ) (g θ p) (g θ q) := fun θ =>
     hP θ p q (ball_subset_ball h1 (hT.start_ball hb)) (ball_subset_ball h1 (hT.end_ball hb)) hpq
-  have S : ∀ θ, EdgeSystem (IsTangle.insS (sh θ) a (fun i => g θ (s i)) (g θ q))
+  have S : ∀ θ, EdgeSystem ℝ (IsTangle.insS (sh θ) a (fun i => g θ (s i)) (g θ q))
       (IsTangle.insT (th θ) (b θ) (fun i => g θ (t i)) (g θ p)) := fun θ =>
     (T θ).edgeSystem_ins (H θ) (P θ) fun j i =>
       ((hdis θ j).mono_left ((seg θ i).trans (ball_subset_ball h2))).symm

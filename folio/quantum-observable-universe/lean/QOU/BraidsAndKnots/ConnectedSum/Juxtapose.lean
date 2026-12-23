@@ -226,7 +226,7 @@ theorem edgeSystem (h : Juxt B B₁ B₂ π) (hK₁ : 0 < K₁) (hK₂ : 0 < K�
     (hA : ∀ q, ∀ j < M, ∀ u ∈ Ico (0 : ℝ) 1, ∀ x z, left B q ≤ x → x < right B q → z < H →
       (x = left B q → z = 0) → (1 - u) • a q j + u • a q (j + 1) ≠ (x, z))
     (h0 : ∀ q, a q 0 = (right B q, 0)) (h1 : ∀ q, a q M = (left B q, 0)) :
-    EdgeSystem (srcA B π M a) (tgtA B π M a) := by
+    EdgeSystem ℝ (srcA B π M a) (tgtA B π M a) := by
   have x0 : 0 < B.xn K₁ := by rw [← B.xn_zero]; exact B.xn_lt hK₁ (by omega)
   have xK : B.xn K₁ < B.xn (K₁ + K₂) := B.xn_lt (by omega) le_rfl
   have xl : B.xn (K₁ + K₂) = B.x (Fin.last (K₁ + K₂)) := B.xn_last
@@ -400,7 +400,7 @@ lemma arcOK (hK₁ : 0 < K₁) (hK₂ : 0 < K₂) {H : ℝ} (hH0 : 0 < H) {t : �
 
 lemma edgeSystem_pull (h : Juxt B B₁ B₂ π) (hK₁ : 0 < K₁) (hK₂ : 0 < K₂) (hB : B.Distinct)
     {H : ℝ} (hH0 : 0 < H) (hH : ∀ p j, (B.pos p j).2 < H) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    EdgeSystem (srcA B π 5 (pullArc B H t)) (tgtA B π 5 (pullArc B H t)) :=
+    EdgeSystem ℝ (srcA B π 5 (pullArc B H t)) (tgtA B π 5 (pullArc B H t)) :=
   h.edgeSystem hK₁ hK₂ hB hH (by norm_num) (fun q => arc₅_pathInj (arcOK hK₁ hK₂ hH0 ht0 ht1 q))
     (fun q _ hj _ hu _ _ hx hx' hz h0 =>
       arc₅_avoid (arcOK hK₁ hK₂ hH0 ht0 ht1 q) hj hu hx hx' hz h0)
@@ -608,7 +608,7 @@ theorem deltaEquiv_join (h : Juxt B B₁ B₂ π) (hK₁ : 0 < K₁) (hK₂ : 0 
   have x0 : 0 < B.xn K₁ := by rw [← B.xn_zero]; exact B.xn_lt hK₁ (by omega)
   have xK : B.xn K₁ < B.xn (K₁ + K₂) := B.xn_lt (by omega) le_rfl
   -- the pulled back arcs, without and with corners
-  have E3 : EdgeSystem (srcA B π 3 fun q => arc₃ (left B q) (right B q) H)
+  have E3 : EdgeSystem ℝ (srcA B π 3 fun q => arc₃ (left B q) (right B q) H)
       (tgtA B π 3 fun q => arc₃ (left B q) (right B q) H) :=
     h.edgeSystem hK₁ hK₂ hB hH (by norm_num)
       (fun q => arc₃_pathInj (left_lt_right hK₁ hK₂ q) hH0)

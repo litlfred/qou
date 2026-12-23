@@ -97,7 +97,7 @@ lemma PolygonalLink.IsDelta.tri_cases (h : IsDelta N N' a b c) {e : E × E}
 /-- **The host stays an edge system during the turn.** -/
 theorem turn_system (h : IsDelta N N' a b c) (hb : lam (b - a) = 1) (hc : lam (c - a) = 1)
     {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1) :
-    EdgeSystem (fun o : Option (Others N a b ⊕ Bool) => o.elim a (turnS N a b c (turnV a b c θ)))
+    EdgeSystem ℝ (fun o : Option (Others N a b ⊕ Bool) => o.elim a (turnS N a b c (turnV a b c θ)))
       (fun o => o.elim (turnV a b c θ) (turnT N a b c)) := by
   set m := turnV a b c θ with hm
   have hlm : lam (m - a) = 1 / 2 := lam_turnV hb hc θ

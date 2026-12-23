@@ -44,7 +44,7 @@ namespace EdgeSystem
 
 /-- **Translating an edge system gives a Δ-equivalent link.** -/
 theorem deltaEquiv_translate {E I : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finite I]
-    {s t : I → E} (h : EdgeSystem s t) (e : E) {L L' : PolygonalLink ℝ E}
+    {s t : I → E} (h : EdgeSystem ℝ s t) (e : E) {L L' : PolygonalLink ℝ E}
     (hL : L.dedges = edgeSet s t)
     (hL' : L'.dedges = edgeSet (fun i => s i + e) (fun i => t i + e)) : DeltaEquiv L L' := by
   refine deltaEquiv_of_family (fun x i => s i + x.1 • e) (fun x i => t i + x.1 • e)
@@ -88,7 +88,7 @@ theorem exists_planeSplit (B₁ : GenBraid (k + 1) K₁) (B₂ : GenBraid (b + 1
   have E₁ := edgeSystem_side₃ hK₁ h₁ hH0 hH₁
   have E₂ := edgeSystem_side₃ hK₂ h₂ hH0 hH₂
   have E₂' := E₂.translate v
-  let φ := subYX
+  let φ := subYX (𝕜 := ℝ)
   have hφ : ∀ x : Fin 3 → ℝ, φ x = x 0 - x 1 := fun x => rfl
   let q : Fin 3 → ℝ := ![m, -((k : ℝ) + 1), 0]
   let p : Fin 3 → ℝ := ![m, -((k : ℝ) + 1), H]

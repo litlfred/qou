@@ -65,7 +65,8 @@ lemma mem_pathCarrier {l : List E} {z : E} :
 namespace Polygon
 
 /-- **Extensionality** with a size equation. -/
-theorem ext' {P Q : Polygon ℝ E} (hn : P.n = Q.n)
+theorem ext' {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    {E : Type*} [AddCommGroup E] [Module 𝕜 E] {P Q : Polygon 𝕜 E} (hn : P.n = Q.n)
     (hv : ∀ i : Fin (P.n + 1), P.v i = Q.v (Fin.cast (by rw [hn]) i)) : P = Q := by
   cases P with
   | mk n h v =>
