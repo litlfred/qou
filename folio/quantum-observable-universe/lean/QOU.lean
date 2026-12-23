@@ -2441,6 +2441,7 @@ import QOU.Core.TLBraidingQuadratic
 import QOU.Core.TaitEdgeWeight
 import QOU.Core.TaitEdgeWeightTests
 import QOU.Core.ComponentChirality
+import QOU.Core.ConeQuadraticBounds
 import QOU.Core.CosetAverageInvariant
 import QOU.Core.CrushedGluing
 import QOU.Core.CrushedPaths
@@ -2449,6 +2450,7 @@ import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
 import QOU.Core.EdgeCrushing
 import QOU.Core.ExactJetRemainders
+import QOU.Core.HalfSpaceGroup
 import QOU.Core.HermitianCone
 import QOU.Core.HermitianFrame
 import QOU.Core.IdealGluingCyclesMap
@@ -5971,6 +5973,7 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Measurability
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.HelicityBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.NotUnique
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.Bkm
