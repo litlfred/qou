@@ -521,13 +521,25 @@ def IsTypeOne (ρ : QRep q W) : Prop :=
 
 /-- **The simple type-1 modules over a commutative ring.** Let `q^m − 1` be a unit for every
 `m ≥ 1`. A simple `U_q(𝔰𝔩₂)`-module of type 1 that is finitely generated over `R` is
-`V_{1,n} / 𝔪 V_{1,n}` for a maximal ideal `𝔪` and exactly one number `n`. -/
+`V_{1,n} / 𝔪 V_{1,n}` for exactly one number `n`, where `𝔪`, the annihilator of the module, is a
+maximal ideal. -/
 theorem exists_quotient_of_isTypeOne (hq : ∀ m : ℕ, 0 < m → IsUnit ((q : R) ^ m - 1))
     [Module.Finite R W] (ρ : QRep q W) (hs : ρ.IsSimple) (ht : IsTypeOne ρ) :
-    ∃ m : Ideal R, m.IsMaximal ∧ ∃! n : ℕ, ∃ ψ : (Fin (n + 1) → R) →ₗ[R] W,
+    (Module.annihilator R W).IsMaximal ∧ ∃! n : ℕ, ∃ ψ : (Fin (n + 1) → R) →ₗ[R] W,
       QIntertwines (V q n (one_mul (1 : R))) ρ ψ ∧ Function.Surjective ψ ∧
-        ∀ v, ψ v = 0 ↔ ∀ i, v i ∈ m := by
+        ∀ v, ψ v = 0 ↔ ∀ i, v i ∈ Module.annihilator R W := by
   obtain ⟨m, hm, n, ε, hε, -, ψ, hψ, hsurj, hker⟩ := exists_quotient_of_isSimple hq ρ hs
+  have hann : Module.annihilator R W = m := Ideal.ext fun r => by
+    rw [Module.mem_annihilator]
+    constructor
+    · intro h
+      have h1 := (hker (r • (Pi.single 0 1 : Fin (n + 1) → R))).1 ((map_smul ψ _ _).trans (h _)) 0
+      simpa using h1
+    · intro h w
+      obtain ⟨v, rfl⟩ := hsurj w
+      rw [← map_smul]
+      exact (hker _).2 fun i => m.mul_mem_right (v i) h
+  rw [hann]
   have hq1 : ∀ (a b : ℕ) (w : W), ((q : R) ^ a) • w = ((q : R) ^ b) • w → a ≠ b → w = 0 := by
     have : ∀ (a d : ℕ) (w : W), 0 < d → ((q : R) ^ a) • w = ((q : R) ^ (a + d)) • w → w = 0 := by
       intro a d w hd h
@@ -599,7 +611,7 @@ theorem exists_quotient_of_isTypeOne (hq : ∀ m : ℕ, 0 < m → IsUnit ((q : R
       refine congrArg ψ (funext fun i => ?_)
       rw [Pi.smul_apply, smul_eq_mul, v_k, v_k, kV_apply, kV_apply]
       ring
-  refine ⟨m, hm, n, ⟨ψ, hψ1, hsurj, hker⟩, ?_⟩
+  refine ⟨hm, n, ⟨ψ, hψ1, hsurj, hker⟩, ?_⟩
   rintro n' ⟨ψ', hψ', -, hker'⟩
   by_contra hne
   obtain ⟨v, hv⟩ := hsurj (ψ' (Pi.single 0 1))
@@ -647,8 +659,8 @@ end Reduce
    exactly when `q + q⁻¹` is not a zero divisor.
 4. Let `q^m − 1` be a unit for every `m ≥ 1`. The stable submodules of `V_{1,n}` are the
    `I · V_{1,n}`; a simple type-1 module that is finitely generated over `R` is
-   `V_{1,n} / 𝔪 V_{1,n}` for a maximal ideal `𝔪` and exactly one `n`; and `Hom(𝟙, V_{1,n}) = 0` for
-   `n ≥ 1`. -/
+   `V_{1,n} / 𝔪 V_{1,n}` for exactly one `n`, where `𝔪`, its annihilator, is a maximal ideal; and
+   `Hom(𝟙, V_{1,n}) = 0` for `n ≥ 1`. -/
 theorem spin_one_invariants (R : Type*) [CommRing R] :
     (∀ x : sl (Fin 2) R, x ∈ LieModule.maxTrivSubmodule R (sl (Fin 2) R) (sl (Fin 2) R) ↔
       ∃ a : R, 2 * a = 0 ∧ x = slMk a 0 0) ∧
@@ -669,10 +681,10 @@ theorem spin_one_invariants (R : Type*) [CommRing R] :
         (∀ (n : ℕ) (S : Submodule R (Fin (n + 1) → R)), (V q n (one_mul (1 : R))).Stable S ↔
           ∃ J : Ideal R, ∀ v, v ∈ S ↔ ∀ i, v i ∈ J) ∧
         (∀ (W : Type*) [AddCommGroup W] [Module R W] [Module.Finite R W] (ρ : QRep q W),
-          ρ.IsSimple → IsTypeOne ρ → ∃ m : Ideal R, m.IsMaximal ∧
+          ρ.IsSimple → IsTypeOne ρ → (Module.annihilator R W).IsMaximal ∧
             ∃! n : ℕ, ∃ ψ : (Fin (n + 1) → R) →ₗ[R] W,
               QIntertwines (V q n (one_mul (1 : R))) ρ ψ ∧ Function.Surjective ψ ∧
-                ∀ v, ψ v = 0 ↔ ∀ i, v i ∈ m) ∧
+                ∀ v, ψ v = 0 ↔ ∀ i, v i ∈ Module.annihilator R W) ∧
         ∀ n, 1 ≤ n → ∀ φ : (Fin 1 → R) →ₗ[R] (Fin (n + 1) → R),
           QIntertwines (V q 0 (one_mul (1 : R))) (V q n (one_mul (1 : R))) φ → φ = 0) :=
   ⟨mem_maxTriv_iff, maxTriv_eq_bot_iff, adjointEquiv_action, fun q =>
