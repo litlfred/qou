@@ -2,6 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import MathlibExt.RibbonSelfBraiding
+import MathlibExt.ModifiedTrace.Cut
 
 set_option autoImplicit false
 
@@ -65,7 +66,7 @@ theorem psi_naturality {X X' Y : C} (f : X ⟶ X') (g : Y ⟶ Y) :
   rw [whisker_exchange, ← braiding_naturality_right_assoc, ← braiding_naturality_left_assoc]
 
 /-- A closed strand that passes `E`, does `f` with `X` and comes back passes `E` for free. -/
-theorem ptrR_conj (X E : C) {Y : C} (f : X ⊗ Y ⟶ X ⊗ Y) :
+theorem ptrR_braid_conj (X E : C) {Y : C} (f : X ⊗ Y ⟶ X ⊗ Y) :
     ptrR ((α_ X E Y).hom ≫ X ◁ (β_ Y E).inv ≫ (α_ X Y E).inv ≫ f ▷ E ≫ (α_ X Y E).hom ≫
       X ◁ (β_ Y E).hom ≫ (α_ X E Y).inv) = ptrR f ▷ E := by
   have hcup : 𝟙 E ⊗≫ E ◁ η_ Y Yᘁ ⊗≫ (β_ Y E).inv ▷ Yᘁ ⊗≫ 𝟙 (Y ⊗ E ⊗ Yᘁ) =
@@ -106,17 +107,12 @@ theorem Lam_inv_monodromy (X E : C) {Y : C} (g : Y ⟶ Y) :
     Lam X E (E ◁ g ≫ (β_ Y E).inv ≫ (β_ E Y).inv) = psi X g ▷ E := by
   have h : E ◁ g ≫ (β_ Y E).inv = (β_ Y E).inv ≫ g ▷ E := by
     rw [braiding_inv_naturality_right]
-  rw [psi, ptrR_comp_comm, ← ptrR_conj, Lam]
+  rw [psi, ptrR_comp_comm, ← ptrR_braid_conj, Lam]
   congr 1
   rw [braiding_tensor_left_hom, braiding_tensor_right_hom]
   calc _ = 𝟙 _ ⊗≫ X ◁ (E ◁ g ≫ (β_ Y E).inv) ⊗≫ X ◁ ((β_ E Y).inv ≫ (β_ E Y).hom) ⊗≫
         ((β_ X Y).hom ≫ (β_ Y X).hom) ▷ E ⊗≫ X ◁ (β_ Y E).hom ⊗≫ 𝟙 _ := by monoidal
     _ = _ := by rw [h, Iso.inv_hom_id]; monoidal
-
-/-- A strand to the left of a partial trace. -/
-theorem ptrR_whiskerLeft (X : C) {A Y : C} (f : A ⊗ Y ⟶ A ⊗ Y) :
-    ptrR ((α_ X A Y).hom ≫ X ◁ f ≫ (α_ X A Y).inv) = X ◁ ptrR f := by
-  rw [ptrR, ptrR]; monoidal
 
 /-- An endomorphism of the open strand leaves the partial trace on the right. -/
 theorem ptrR_comp_whiskerRight {X Y : C} (f : X ⊗ Y ⟶ X ⊗ Y) (g : X ⟶ X) :
@@ -127,13 +123,8 @@ theorem ptrR_comp_whiskerRight {X Y : C} (f : X ⊗ Y ⟶ X ⊗ Y) (g : X ⟶ X)
         (g ▷ (Y ⊗ Yᘁ) ≫ X ◁ rcap Y) ⊗≫ 𝟙 X := by rw [ptrR, hθ]; monoidal
     _ = _ := by rw [← whisker_exchange, ptrR]; monoidal
 
-/-- Morphisms of the open strand leave the partial trace on both sides. -/
-theorem ptrR_sandwich {X X' Y : C} (g : X ≅ X') (f : X' ⊗ Y ⟶ X' ⊗ Y) (k : X' ⟶ X) :
-    ptrR (g.hom ▷ Y ≫ f ≫ k ▷ Y) = g.hom ≫ ptrR f ≫ k := by
-  have := ptrR_naturality g.hom (f := g.hom ▷ Y ≫ f ≫ k ▷ Y) (f' := f ≫ (k ≫ g.hom) ▷ Y)
-    (by simp)
-  rw [ptrR_comp_whiskerRight] at this
-  rw [← cancel_mono g.hom, this]; simp
+/-- For an endomorphism, `ptrH` is the partial trace. -/
+theorem ptrH_eq_ptrR {X Y : C} (f : X ⊗ Y ⟶ X ⊗ Y) : ptrH f = ptrR f := rfl
 
 /-- **Closing a kink.** If `E` crosses the first closed strand once, the two become one strand, which
 passes around `X` with one curl. -/
@@ -172,12 +163,12 @@ theorem Lam_kink (X E : C) {Y : C} (w : E ⊗ Y ⟶ E ⊗ Y) :
           (α_ X E E).hom ≫ X ◁ (β_ E E).hom ≫ (α_ X E E).inv) ⊗≫ 𝟙 _ := by monoidal
       _ = _ := by rw [h]; monoidal
   rw [Lam, ptrR_tensor, h1]
-  have h3 := ptrR_sandwich (Y := Y) (whiskerRightIso (β_ X E) E ≪≫ α_ E X E)
+  have h3 := ptrR_sandwich (Y := Y) (whiskerRightIso (β_ X E) E ≪≫ α_ E X E).hom
     ((α_ E (X ⊗ E) Y).hom ≫ E ◁ (((α_ X E Y).hom ≫ X ◁ w ≫ (α_ X E Y).inv) ≫
           (β_ (X ⊗ E) Y).hom ≫ (β_ Y (X ⊗ E)).hom) ≫ (α_ E (X ⊗ E) Y).inv)
     ((α_ E X E).inv ≫ (β_ E X).hom ▷ E ≫ (α_ X E E).hom ≫ X ◁ (β_ E E).hom ≫ (α_ X E E).inv)
   simp only [Iso.trans_hom, whiskerRightIso_hom] at h3
-  rw [h3, ptrR_whiskerLeft]
+  rw [h3, ptrH_eq_ptrR, ptrR_whiskerLeft]
   change ptrR (((β_ X E).hom ▷ E ≫ (α_ E X E).hom) ≫ E ◁ Lam X E w ≫ _) = _
   rw [h2, ptrR_whiskerRight_comp, ptrR_comp_whiskerRight, ptrR_whiskerLeft, ptrR_braiding]
 
@@ -192,7 +183,7 @@ theorem psi_trace (X : C) {Y Z : C} (a : Y ⟶ Z) (b : Z ⟶ Y) : psi X (a ≫ b
 /-- A closed diagram beside `X ⊗ E` is a closed diagram beside `X`. -/
 theorem beside_whiskerLeft (X E : C) {Y : C} (g : Y ⟶ Y) :
     ptrR ((X ⊗ E) ◁ g) = ptrR (X ◁ g) ▷ E := by
-  rw [← ptrR_conj]
+  rw [← ptrR_braid_conj]
   have h : E ◁ g = (β_ Y E).inv ≫ g ▷ E ≫ (β_ Y E).hom := by
     rw [braiding_naturality_left, Iso.inv_hom_id_assoc]
   congr 1
@@ -219,10 +210,10 @@ theorem psi_tensor (X : C) {Y Z : C} (f : Y ⟶ Y) (g : Z ⟶ Z) :
     calc _ = 𝟙 _ ⊗≫ (β_ X Y).hom ▷ Z ⊗≫ Y ◁ ((β_ X Z).hom ≫ (β_ Z X).hom) ⊗≫
           ((β_ Y X).hom ▷ Z ≫ (X ⊗ Y) ◁ g) ⊗≫ X ◁ f ▷ Z ⊗≫ 𝟙 _ := by monoidal
       _ = _ := by rw [← whisker_exchange]; monoidal
-  have h2 := ptrR_sandwich (Y := Z) (β_ X Y)
+  have h2 := ptrR_sandwich (Y := Z) (β_ X Y).hom
     ((α_ Y X Z).hom ≫ Y ◁ (((β_ X Z).hom ≫ (β_ Z X).hom) ≫ X ◁ g) ≫ (α_ Y X Z).inv)
     ((β_ Y X).hom ≫ X ◁ f)
-  rw [psi, ptrR_tensor, h, h2, ptrR_whiskerLeft]
+  rw [psi, ptrR_tensor, h, h2, ptrH_eq_ptrR, ptrR_whiskerLeft]
   change ptrR ((β_ X Y).hom ≫ Y ◁ psi X g ≫ (β_ Y X).hom ≫ X ◁ f) = _
   rw [← braiding_naturality_left_assoc, ptrR_whiskerRight_comp]
   simp only [psi, Category.assoc]

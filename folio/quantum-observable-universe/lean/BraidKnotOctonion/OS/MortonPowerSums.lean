@@ -13,7 +13,8 @@ set_option linter.unusedSectionVars false
 
 `OSCat q qi t δ` is the skein category of oriented tangles: words in `E` (up) and `F` (down), and
 tangles modulo the Homfly relations with `q = s`, `qi = s⁻¹`, `t = v⁻¹` and
-`(s - s⁻¹) δ = v⁻¹ - v` (`Good`). Its endomorphisms of `n` upward strands are Morton's skein `H_n`.
+`(s - s⁻¹) δ = v⁻¹ - v` (`Good`). It is defined by Brundan's generators and relations, not by
+diagrams up to Reidemeister moves. Its endomorphisms of `n` upward strands are Morton's skein `H_n`.
 
 * `Letters.ribbon` (in `OS.Ribbon`): the category is ribbon, over every commutative ring.
 * `morton_powerSum_skein`: Theorem 3.9 in the skein itself,
