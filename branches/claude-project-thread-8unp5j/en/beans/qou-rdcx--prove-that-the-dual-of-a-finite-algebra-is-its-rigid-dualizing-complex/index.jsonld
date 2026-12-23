@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rdcx--prove-that-the-dual-of-a-finite-algebra-is-its-rigid-dualizing-complex",
+  "dcterms:title": "Prove that the dual of a finite algebra is its rigid dualizing complex (remark of thm:aether-self-duality)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T02:53:11Z",
+  "dcterms:modified": "2026-12-23T02:53:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rdcx--prove-that-the-dual-of-a-finite-algebra-is-its-rigid-dualizing-complex.md"
+  },
+  "dcterms:description": "The remark in quantum-observable-universes/substrate-self-duality.md says that for an algebra finite over a field the linear dual A^* is the rigid dualizing complex, unique up to unique isomorphism, with a Serre-type duality, and adds \"These consequences are cited or argued here in outline and are not proved in this paper.\"\n\nOwner direction, 2026-12-22 22:52Z, verbatim: \"There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories\"; 22:57Z: \"Do all formalization that is necessary\".\n\n## Missing\n1. A^* is injective on both sides, and Ext^i_A(M, A^*) is M^* for i = 0 and 0 for i > 0.\n2. Ext^i over A^e of (A, A^* ⊗ A^*) is A^* as a bimodule for i = 0 and 0 for i > 0. This holds for A finite projective over any commutative ring.\n3. Uniqueness: at least among bimodules (complexes concentrated in degree 0), a rigid dualizing bimodule is unique up to a unique rigid isomorphism.\n4. The Nakayama twist for a Frobenius form that is not symmetric, and uniqueness of the form up to units.\n\n## Done when\nEvery sentence of the remark is a Lean theorem or is reworded to what is proved.\n\nClaimed 2026-12-23 by thread \"Complete the universe chapter, blocks A–M\", https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW. Relation: qou-cxac (evaluation Geom(K)) uses the dualizing complex of def:rigid-dualizing-complex.\n\n2026-12-23: proved in Lean over any commutative ring, standard axioms only, branch `claude/rigid-dual-finite-algebra`: `QOU.QuantumObservableUniverses.aether_self_duality` (Nakayama automorphism, twisted isomorphism, Frobenius forms up to units, symmetric forms) and `dual_rigid_bimodule` (rigidity, Hom and Ext over the enveloping algebra, uniqueness among dualizing bimodules, vanishing of higher Ext). Uniqueness among all complexes in the derived category is not claimed in the new text. Next: KG nodes, ratchets, independent reading, card."
+}
