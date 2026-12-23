@@ -20,6 +20,12 @@ theorem ringInverse_pos {a : R} (ha : 0 < a) (hu : IsUnit a) : 0 < Ring.inverse 
   rw [Ring.mul_inverse_cancel _ hu] at h1
   exact absurd h1 (not_le.mpr one_pos)
 
+/-- `Ring.inverse` of a nonnegative element is nonnegative (it is `0` off the units). -/
+theorem ringInverse_nonneg {a : R} (ha : 0 ≤ a) : 0 ≤ Ring.inverse a := by
+  by_cases hu : IsUnit a
+  · exact (ringInverse_pos (lt_of_le_of_ne ha hu.ne_zero.symm) hu).le
+  · rw [Ring.inverse_non_unit _ hu]
+
 /-- `Ring.inverse` reverses strict inequalities between positive units. -/
 theorem ringInverse_lt_ringInverse {a b : R} (ha : 0 < a) (hab : a < b) (hua : IsUnit a)
     (hub : IsUnit b) : Ring.inverse b < Ring.inverse a := by
