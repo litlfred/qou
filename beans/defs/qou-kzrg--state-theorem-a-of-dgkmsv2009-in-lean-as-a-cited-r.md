@@ -8,7 +8,7 @@ priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T22:47:38Z
+updated_at: 2026-12-23T22:55:30Z
 parent: qou-5vkl
 ---
 
@@ -40,3 +40,11 @@ Second reading, 2026-12-23, by "Prove cited information and knot results in Lean
 - **(2) mu.** The third condition fixes `m`: two choices of `φ` differ by `α a + β b` on `z`, which vanishes on `Z` modulo `d`. `φ` exists since lk(X, Y) = 0 modulo `d`. The sign of the linking number does not matter (`(a, b) ↦ (-a, -b)` fixes `z`); the order of the product of loops does, and first-then-second with `z + z' + a b'` gives `xyx⁻¹y⁻¹ ↦ +1`.
 - **(3) Sign, checked independently** (second_reader_sign_check.py in the project files): X and Y two round circles with disjoint discs, Z a curve that crosses the discs in the order `x y x⁻¹ y⁻¹`, so mu = +1 without any diagram convention. The Hopf integral of the characteristic map, from exact solid angles on grids of 96³ and 128³, is 2.000007 and 2.000004; the other projection of the Grassmannian gives the same. So nu = +2 mu.
 - **(4) Links.** C¹ simple closed curves with non-zero velocity are enough for the source's statement.
+
+2026-12-23, plan of the proof of `PontryaginEqTwoMilnor` (statement signed at 295c1cf2ab):
+1. Indeterminacy: w = exp(2 pi (a.x) g') commutes with g' and has degree +-2 a.(p,q,r), so nu is defined at best modulo 2d; the converse needs step 2.
+2. For fixed X, Y the characteristic map is a map from the complement U to Maps(T^2, S^2). Invariants of loops of such maps: the two degrees, and nu with the composition law z(ll') = z + z' + 2(product of degrees), modulo 2r.
+3. The loops in U are products of conjugates of meridians of X and Y (cone over a loop from a generic point; the crossing files of MathlibExt/GaussLinking do the count already). This gives the uniqueness of mu, and with step 2 its existence and nu = 2 mu when only Z changes.
+4. Two links with the same linking numbers are joined by a chain of links in which one component changes at a time and all linking numbers stay the same (choose Z'' and then Y'' with the right linking numbers with both links).
+5. The invariance of mu under cyclic permutations, for the steps in which X or Y changes. The braid version is `milnor_triple_number`, item 3.
+Size: several thousand lines.
