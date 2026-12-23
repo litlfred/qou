@@ -2,7 +2,7 @@
 # hkmt
 $schema: bean/1.0.0
 title: 'BWH-1: the root-of-unity Hecke/TL quotient is a modular tensor category (S,T from Markov trace)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -164,3 +164,4 @@ Still open (the whole of what remains): no `ModularCategory` notion exists in Ma
 
 - 2026-12-22 (thread "Build knot-theory Lean layer"): state on main after #16216: generic balancing formula (MathlibExt/RibbonHopfLink: smul_sR_eq_split, twist_eq_smul_of_iso) and S column sR(p_n, V) as ring-first equations (TLGluedHopfLink.sR_jw_strand_succ/zero). Remaining plan for S_ij = [(i+1)(j+1)]: (1) MathlibExt: right partial trace ptrR_Y : (X⊗Y ⟶ X⊗Y) → (X ⟶ X) with trR (ptrR f) = trR f; (2) for X with End X = R·𝟙 (TL: KaroubiTLJW.endJW_eq_smul gives this for p_n), the open Hopf link ptrR(monodromy X Y) = s_X(Y)•𝟙, s_X additive over splittings in Y and multiplicative s_X(Y⊗Z) = s_X(Y) s_X(Z) (hexagon); (3) s_X(V) from sR_jw_strand / dim p_n; Chebyshev recursion over p_m ⊗ V ≅ p_{m+1} ⊕ p_{m-1} gives sR(p_n, p_m); (4) closed form [(n+1)(m+1)] needs qint in A (A^{2k}-A^{-2k})/(A^2-A^{-2}) identity. Step (1)-(2) is generic coherence work, est. several sessions. Unclaimed; pick up from here.
 - 2026-12-22: note for step (1)-(2): `BraidKnotOctonion/CategoricalSMatrix.lean` already has `sMatrix` (pivotal trace of monodromy) with `sMatrix_comm`, `monodromy_naturality`, `sMatrix_congr_iso`; `MathlibExt/RibbonHopfLink.sR` is the ribbon-trace version. Bridge the two before building the partial trace, rather than a third S.
+- 2026-12-23 claimed by thread "Prove cited information and knot results in Lean" (session_01Qmmkt6Vx9S8JDg5t5LMy6H), from the remaining plan of 2026-12-22.
