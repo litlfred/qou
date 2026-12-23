@@ -124,8 +124,10 @@ end Cross
 lemma Meets.apex_lt (A : AngData M σ d D) (hX : Meets M σ D s t) :
     (D t 0).2 < (D s 0).1 * apexPt (angVert d D s 0) (angVert d D t 0) 2 := by
   have hY := A.pos s 0 (by have := A.three; omega)
-  have h1 : (D s 0).1 * angVert d D s 0 2 = (D s 0).2 := by rw [vert_2]; field_simp
-  have h2 : (D s 0).1 * angVert d D t 0 2 = (D t 0).2 := by rw [vert_2, ← hX.tie]; field_simp
+  have h1 : (D s 0).1 * angVert d D s 0 2 = (D s 0).2 := by
+    rw [vert_2, mul_inv_cancel_left₀ hY.ne']
+  have h2 : (D s 0).1 * angVert d D t 0 2 = (D t 0).2 := by
+    rw [vert_2, ← hX.tie, mul_inv_cancel_left₀ hY.ne']
   have := hX.up
   simp only [apexPt, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   nlinarith
@@ -147,9 +149,11 @@ lemma exists_between {x u v : Fin 3 → ℝ} {μ₀ α β : ℝ} (h0 : 0 < μ₀
   have e1 : 0 < α * μ₀ := mul_pos hα h0
   have e2 : 0 < β * (1 - μ₀) := mul_pos hβ (sub_pos.2 h1)
   have e3 : α * μ₀ + β * (1 - μ₀) ≠ 0 := by positivity
+  have e4 := div_mul_cancel₀ (α * μ₀) e3
   refine ⟨α * μ₀ / (α * μ₀ + β * (1 - μ₀)), by positivity, (div_lt_one (by positivity)).2 (by linarith), ?_⟩
+  generalize α * μ₀ / (α * μ₀ + β * (1 - μ₀)) = r at e4
   rw [← h]; ext i
   simp only [pt, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-  field_simp; ring
+  linear_combination (v i - u i) * e4
 
 end QOU.MathlibExt.PL

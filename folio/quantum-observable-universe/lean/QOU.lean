@@ -459,6 +459,7 @@ import HeckeTemperleyLieb.YoungLatticeUpOperator
 import HeckeTemperleyLieb.YoungTableaux
 import HeckeTemperleyLieb.q_oper_hecke
 import HeckeTemperleyLieb.SkeinModuleFree
+import HeckeTemperleyLieb.LinkSkeinModule
 import HeckeTemperleyLieb.SkeinModuleSpanning
 import MathlibExt.AffineSimplicialEmbedding
 import MathlibExt.AffineSimplicialSSet
@@ -3679,7 +3680,7 @@ import QOU.BraidsAndKnots.GenBraid.MarkovHard
 import QOU.BraidsAndKnots.GenBraid.LinkTypes
 import QOU.BraidsAndKnots.GenBraid.SkeinBackward
 import QOU.BraidsAndKnots.GenBraid.SkeinForward
-import QOU.BraidsAndKnots.GenBraid.SkeinModule
+import QOU.BraidsAndKnots.GenBraid.SkeinTypes
 import QOU.BraidsAndKnots.GenBraid.Linear
 import QOU.BraidsAndKnots.GenBraid.Subdivide
 import QOU.BraidsAndKnots.GenBraid.Slab
