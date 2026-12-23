@@ -1,4 +1,4 @@
-import MathlibExt.PathGeneration
+import QOU.Transcendental.MathlibExt.PathGeneration
 
 /-!
 # Classes of paths as morphisms of the fundamental groupoid

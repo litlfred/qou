@@ -1,5 +1,5 @@
-import MathlibExt.EdgeLoops
-import MathlibExt.PlusHomology
+import QOU.Transcendental.MathlibExt.EdgeLoops
+import QOU.Transcendental.MathlibExt.PlusHomology
 
 /-!
 # The plus construction of a perfect group is simply connected

@@ -1,5 +1,5 @@
-import MathlibExt.PathGeneration
-import MathlibExt.RealizationComparison
+import QOU.Transcendental.MathlibExt.PathGeneration
+import QOU.Transcendental.MathlibExt.RealizationComparison
 
 /-!
 # Paths in the realization of a simplicial set

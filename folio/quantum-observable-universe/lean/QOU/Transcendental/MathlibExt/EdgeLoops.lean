@@ -1,5 +1,5 @@
-import MathlibExt.PathClass
-import MathlibExt.RealizationPaths
+import QOU.Transcendental.MathlibExt.PathClass
+import QOU.Transcendental.MathlibExt.RealizationPaths
 
 /-!
 # Loops in the realization are products of edges
@@ -27,7 +27,6 @@ noncomputable def along (φ : C(toTop.obj K, Z)) (x : K _⦋n⦌) : C(simplex.{u
 
 theorem push_vertices (θ : ⦋m⦌ ⟶ ⦋n⦌) (i : Fin (m + 1)) :
     push θ (vertices.{u} m i) = vertices n (θ.toOrderHom i) := by
-  classical
   refine hom_ext_coord fun j => (push_apply θ _ j).trans ?_
   simp [vertices, Pi.single_apply, eq_comm]
 
