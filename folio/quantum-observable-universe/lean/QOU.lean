@@ -3311,6 +3311,7 @@ import QOU.Nuclear.UniversalScaleMinimax
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
 import QOU.Nuclear.NucleonPairSums
 import QOU.Nuclear.FrobeniusTwoRow
+import QOU.Nuclear.PauliRelativeQuanta
 import QOU.Nuclear.QHaarChannelSplit
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirFromFullTwist
@@ -6955,6 +6956,9 @@ import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.ReExpSumLe
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.NormOneSubWeierstrassFactorLe
 import QOU.Transcendental.Molecular.RydbergBindingCurve
 import QOU.Transcendental.Nuclear.AfreeThetaConstraintReal
+import QOU.Transcendental.Nuclear.AlphaAssaultReal
+import QOU.Transcendental.Nuclear.AlphaAssaultReal.ExponentMono
+import QOU.Transcendental.Nuclear.AlphaAssaultReal.PhaseGtOfNodes
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection.NzImVolumePhaseEven
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection.NzImVolumeQuarterTurn

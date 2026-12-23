@@ -68,8 +68,55 @@ result. They give +0.06 and +0.11 for ²³⁸U and leave ²²²Rn and ²²⁶Ra 
 
 **The rest has the right sign for deformation.** The ²³⁴Th daughter of ²³⁸U is deformed, and
 `transmission_le_average` says the ball gives the longest half-life among shapes of equal volume. The
-size of that effect is not computed here. The thickness hypothesis was checked numerically for all six
+size of that effect is not derived here. The thickness hypothesis was checked numerically for all six
 emitters, for surface radii from 0.05 to 3.3 times the ball radius.
+
+## The rest of the ²³⁸U miss: the assault time (added later the same day)
+
+The assault time `2R/v` was taken with `½μv² = Q`, as if the α had no potential energy inside the
+nucleus. The Pauli principle does not allow that slow a motion.
+
+| Statement | Lean |
+|---|---|
+| If a daughter fills all oscillator shells below `n`, each added nucleon carries at least `n` quanta. For an α on 82 or more protons and 112 or more neutrons in filled lowest shells: at least 22 | `Nuclear.PauliRelativeQuanta.added_quanta_ge`, `alpha_quanta_ge` |
+| In a flat well, `m` interior nodes and a decaying wave outside force `KR > (m + ½)π` | `AlphaAssaultReal.phase_gt_of_nodes` |
+| For a given interior phase the flat well has the shortest crossing time | `AlphaAssaultReal.flat_well_fastest` |
+| A potential lower everywhere in the barrier gives a smaller exponent, a higher one a larger exponent | `AlphaAssaultReal.exponent_mono` |
+
+With `ℓ = 0` and no internal quanta, 22 quanta are 11 nodes. Preregistered probe:
+`computations/probes/alpha_assault_speed/`. `log₁₀(T_calculated / T_measured)` at `S = 1`, nuclear `Q`:
+
+| Nuclide | Before | Flat well | Oscillator spacing | `S` needed (flat well) |
+|---|---:|---:|---:|---:|
+| ²¹²Po | −0.425 | −0.930 | −0.883 | 0.118 |
+| ²¹⁴Po | −0.233 | −0.766 | −0.720 | 0.172 |
+| ²²²Rn | −0.027 | −0.628 | −0.586 | 0.235 |
+| ²²⁶Ra | −0.035 | −0.664 | −0.623 | 0.217 |
+| ²³⁸U | +0.099 | −0.552 | −0.516 | 0.280 |
+| ²¹⁰Po | −1.427 | −2.042 | −1.994 | 0.0091 |
+
+All four preregistered predictions held (they were not blind). No emitter now needs `S > 1`, and no
+larger radius is needed.
+
+**What this costs.** The `1/20` rule for ²¹⁰Po agreed to 0.044 with the old prefactor and the atomic
+`Q`. With both corrections it is 0.74 too short. That earlier agreement relied on two compensating
+omissions.
+
+**What this does not do.** It does not predict a half-life: the preformation `S`, now 0.12 to 0.28 for
+the five open-shell emitters, is not derived. The oscillator shells, the undisturbed daughter and the
+flat interior are model assumptions. By `flat_well_fastest` another well with the same interior phase
+gives a smaller correction. With the spin-orbit order the two neutrons taken from ²¹⁰Po lie in the
+`N = 5` shell, which gives 20 quanta instead of 22 there; the preregistered rule used 22 throughout.
+
+**Which assumptions cannot shorten the half-life:** preformation `S ≤ 1` (`AlphaPreformationBound`),
+and any added repulsion such as an angular-momentum barrier (`exponent_mono`). **Which can:** the
+interior speed, an outer nuclear attraction, and deformation (`transmission_le_average`).
+
+**Deformation.** `conj:prolate-fcc-quadrupole-wkb` does supply a shape for ²³⁴Th without a half-life or
+a measured quadrupole moment. What it assumes instead is that the 26 nucleons outside ²⁰⁸Pb sit at the
+poles. Its published factor for ²³⁸U is 5.83, so it was not run again. That alone would also remove the
+miss (+0.099 becomes −0.67). With the interior speed it would leave `S` near 0.05. So the ²³⁸U
+half-life does not decide whether the conjecture holds.
 
 ## Error found in the paper
 
@@ -84,3 +131,5 @@ Gamow, Z. Phys. 51 (1928) 204 (the integral). Fröman, Mat. Fys. Skr. Dan. Vid. 
 (deformed barriers). Perlman and Rasmussen, Handbuch der Physik 42 (1957) (electron correction). These
 are cited from memory and were not re-read. No source was found for the equal-volume inequality in the
 form proved here; the search was short, so no novelty is claimed.
+The node count is the Wildermuth–Tang rule, and its effect on the assault frequency is studied in
+arXiv:2607.14540, which was consulted for the rule and also uses 22 for ²¹²Po and ²¹⁴Po, 20 for ²¹⁰Po.
