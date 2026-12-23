@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T09:29:50.627483+00:00",
-  "commitSha": "be0795b0c101cbaab51379ce1d07aa3c2dee6815",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T22:11:52.389034+00:00",
+  "commitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
   "assertions": [
     {
       "name": "c_3_exact_match",
@@ -32,11 +32,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 36,
   "computation": "khovanov-klr-rank-cohomology-probe",
   "scriptFile": "khovanov_klr_rank_cohomology_probe.py",
-  "scriptHash": "854ab6723e12",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "671be67effce",
+  "scriptCommitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,14 +44,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

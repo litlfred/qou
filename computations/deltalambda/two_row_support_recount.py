@@ -70,7 +70,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(REPO / "computations"))
 
-mp.dps = 65
+_WORK_DPS = 65
 
 
 def dim_irrep(lam: tuple[int, ...]) -> int:
@@ -101,6 +101,11 @@ def catalan(n: int) -> int:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     from qou_substrate.constants import Q_MP as Q_PROTON
     import schur_principal_mpmath as spm
 

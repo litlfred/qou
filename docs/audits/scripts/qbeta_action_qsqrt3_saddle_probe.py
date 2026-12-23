@@ -69,12 +69,32 @@ def log_kashaev_4_1(N):
     return m + mp.log(mp.fsum(mp.exp(t - m) for t in logterms))
 
 
-def is_rational(x, tol=mp.mpf(10) ** (-22)):
-    r = mp.pslq([x, mp.mpf(1)], maxcoeff=10 ** 7, maxsteps=20000)
-    if r and r[0] != 0:
-        q = mp.mpf(-r[1]) / mp.mpf(r[0])
-        if abs(x - q) < tol:
-            return q
+def is_rational(x, tol=mp.mpf(10) ** (-22), maxcoeff=10 ** 7):
+    """Exact continued-fraction rational recognition for |p|, |q| <= maxcoeff
+    and |x - p/q| < tol (since tol < 1/(2*maxcoeff^2), Legendre's theorem
+    guarantees any matching rational is a convergent; sdx8, replaces 2-term pslq)."""
+    if not mp.isfinite(x):
+        return None
+    sgn = -1 if x < 0 else 1
+    rem = abs(x)
+    p_prev, p_curr = 0, 1
+    q_prev, q_curr = 1, 0
+    for _ in range(128):
+        a = int(mp.floor(rem))
+        p_next = a * p_curr + p_prev
+        q_next = a * q_curr + q_prev
+        if q_next > maxcoeff:
+            break
+        if abs(p_next) <= maxcoeff:
+            cand = mp.mpf(sgn * p_next) / mp.mpf(q_next)
+            if abs(x - cand) < tol:
+                return cand
+        p_prev, p_curr = p_curr, p_next
+        q_prev, q_curr = q_curr, q_next
+        frac = rem - a
+        if frac == 0:
+            break
+        rem = mp.mpf(1) / frac
     return None
 
 

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T14:56:00.513591+00:00",
-  "commitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T22:34:57.727185+00:00",
+  "commitSha": "d42b05da1eea7f2e746a98ff1e29384da4e0cb3c",
   "assertions": [
     {
       "name": "H₂S resolved by the pure-p base within ~2° (not a weight anomaly)",
@@ -13,23 +13,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 23,
   "computation": "molecular-braid-angle-table",
   "scriptFile": "molecular_braid_angle_table.py",
-  "scriptHash": "2fecb68e41aa",
-  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
+  "scriptHash": "a8a5bd1dab54",
+  "scriptCommitSha": "d42b05da1eea7f2e746a98ff1e29384da4e0cb3c",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 100,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 40,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

@@ -38,7 +38,7 @@ identities:
 Base ring §7c: everything is a `CommRing` identity except the last corollary (`Field`, `CharZero`).
 
 -- Ref: [leitner2026] computations/probes/colour_cubic_braid_monodromy_probe.py
--- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/hecke-monodromy-step-two.md
+-- Ref: [leitner2026] folio/quantum-observable-universe/mass-archimedean-realisation/hecke-monodromy-step-two.md
 -/
 
 namespace ColourCubicHomogeneous

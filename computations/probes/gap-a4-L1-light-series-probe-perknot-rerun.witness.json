@@ -1,13 +1,13 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:21:26.791681+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T01:44:55.387725+00:00",
+  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "assertions": [
     {
       "name": "L1a_lambdaA_proton_gap_matches_documented",
       "computed": "0.0296052023176693883956939211790043039846881037097470687721078",
-      "expected": 0.0296,
+      "expected": "0.0296",
       "passed": true,
       "tolerance": "0.002",
       "source": "PR #1874 / AGENTS.md documented +2.96% lambda_A proton gap (lambda_A ~ 2.533 vs CODATA-implied ~ 2.46)."
@@ -15,18 +15,18 @@
     {
       "name": "L1a_lambdaA_worst_at_4He_matches_documented",
       "computed": "-0.555973489491752675861456793626001738170549413396595910020854",
-      "expected": -0.556,
+      "expected": "-0.556",
       "passed": true,
       "tolerance": "0.005",
       "source": "PR #1874 L1a worst-rel ~ -55.6% at 4He (lambda_A constant vs growing lambda_emp)."
     }
   ],
   "allPassed": true,
-  "durationMs": 86,
+  "durationMs": 199,
   "computation": "gap-a4-L1-light-series-probe-perknot-rerun",
   "scriptFile": "gap_a4_L1_light_series_probe_perknot_rerun.py",
-  "scriptHash": "28c4679da3d6",
-  "scriptCommitSha": "ae77e13bf6838faeac8a3348dbd75218c8e0fa9c",
+  "scriptHash": "0ff0b604545a",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
