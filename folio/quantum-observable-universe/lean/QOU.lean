@@ -501,6 +501,7 @@ import MathlibExt.ShiftRecurrence
 import MathlibExt.EulerCharExactSequence
 import MathlibExt.EulerCharFinite
 import MathlibExt.FaceCount
+import MathlibExt.SphereFaceCount
 import MathlibExt.LinearSimplices
 import MathlibExt.MayerVietorisChains
 import MathlibExt.MayerVietorisEuler
@@ -5671,6 +5672,9 @@ import QOU.Transcendental.MathlibExt.SimplicialPieceContractible
 import QOU.Transcendental.MathlibExt.FibreRestrictTrivial
 import QOU.Transcendental.MathlibExt.FibreEulerTriangulated
 import QOU.Transcendental.MathlibExt.SurfaceEulerNumber
+import QOU.Transcendental.MathlibExt.SimplexBoundarySphere
+import QOU.Transcendental.MathlibExt.SphereEuler
+import QOU.Transcendental.MathlibExt.SphereBundleEuler
 import QOU.Transcendental.MathlibExt.SingularAffine
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import QOU.Transcendental.MathlibExt.SingularLebesgue
