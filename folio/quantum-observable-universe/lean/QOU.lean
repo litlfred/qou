@@ -1004,6 +1004,7 @@ import QOU.BraidsAndKnots.TranCables
 import QOU.BraidsAndKnots.TranCablesOrderOne
 import QOU.BraidsAndKnots.NguyenTranTorus
 import BraidKnotOctonion.BringHulekCraig
+import BraidKnotOctonion.ColouredJonesClosedBraid
 import BraidKnotOctonion.EnhancedClosureValue
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
