@@ -85,20 +85,25 @@ section Near
 
 variable {K : Type u} [CommRing K] {c : K} {N : ℕ}
 
+/-- An operator whose matrix coefficients are multiples of `c` is a multiple of `c`. -/
+theorem exists_smul_of_coeff {n : ℕ} {x : Module.End K (TPow K (Fin N → K) n)}
+    (h : ∀ i l, ∃ y, coeffEnd K N n i l x = c * y) : ∃ y, x = c • y := by
+  choose y hy using h
+  refine ⟨(powBasis K N n).constr K fun i => ∑ l, y i l • powBasis K N n l, ?_⟩
+  refine (powBasis K N n).ext fun i => (powBasis K N n).ext_elem fun l => ?_
+  rw [LinearMap.smul_apply, Module.Basis.constr_basis, map_smul, Finsupp.smul_apply,
+    Module.Basis.repr_sum_self, smul_eq_mul]
+  exact hy i l
+
 /-- Operators that agree over `K / (c)` agree modulo `c`. -/
 theorem near_of_quot {n : ℕ} {x x' : Module.End K (TPow K (Fin N → K) n)}
     (h : liftEnd (Ideal.Quotient.mk (Ideal.span {c})) N n x =
       liftEnd (Ideal.Quotient.mk (Ideal.span {c})) N n x') : ∃ y, x - x' = c • y := by
-  have h1 (i l : Idx N n) : ∃ y, coeffEnd K N n i l x - coeffEnd K N n i l x' = c * y := by
-    have h2 := congrArg (coeffEnd _ N n i l) h
-    rw [coeffEnd_liftEnd, coeffEnd_liftEnd, Ideal.Quotient.eq, Ideal.mem_span_singleton] at h2
-    exact h2
-  choose y hy using h1
-  refine ⟨(powBasis K N n).constr K fun i => ∑ l, y i l • powBasis K N n l, ?_⟩
-  refine (powBasis K N n).ext fun i => (powBasis K N n).ext_elem fun l => ?_
-  rw [LinearMap.sub_apply, LinearMap.smul_apply, Module.Basis.constr_basis, map_sub, map_smul,
-    Finsupp.sub_apply, Finsupp.smul_apply, Module.Basis.repr_sum_self, smul_eq_mul]
-  exact hy i l
+  refine exists_smul_of_coeff fun i l => ?_
+  have h2 := congrArg (coeffEnd _ N n i l) h
+  rw [coeffEnd_liftEnd, coeffEnd_liftEnd, Ideal.Quotient.eq, Ideal.mem_span_singleton] at h2
+  rw [map_sub]
+  exact h2
 
 variable {s : Kˣ} (hs : ∃ y, (s : K) - 1 = c * y) (t : VecType)
 
