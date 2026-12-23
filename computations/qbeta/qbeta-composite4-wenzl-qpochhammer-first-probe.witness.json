@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:45:54.110795+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-23T02:32:49.153740+00:00",
+  "commitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
   "assertions": [
     {
       "name": "composite4_qpochhammer_at_least_one_closes_10_ppm",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 18,
   "computation": "qbeta-composite4-wenzl-qpochhammer-first-probe",
   "scriptFile": "qbeta_composite4_wenzl_qpochhammer_first_probe.py",
-  "scriptHash": "bcebd7213842",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "fee4c7d9c16b",
+  "scriptCommitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,8 +25,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -54,47 +54,47 @@
     "per_candidate_results": {
       "P1. base·(1 + ℏ_q·(1-(q⁻¹;q⁻¹)_3))": {
         "c3_pred": "-2.24518449266912523972509",
-        "miss_ppm": 275343.4045993292,
+        "miss_ppm": "275343.404599329196689226304036",
         "passed": false
       },
       "P2. base·(1 + ℏ_q²·(q⁻¹;q⁻¹)_2)": {
         "c3_pred": "-2.0440806259049478723931",
-        "miss_ppm": 161109.36683782173,
+        "miss_ppm": "161109.366837821725021781232594",
         "passed": false
       },
       "P3. base·(2 - (q⁻¹;q⁻¹)_∞≈_6)": {
         "c3_pred": "-4.0867508744941340479626",
-        "miss_ppm": 1321417.589977419,
+        "miss_ppm": "1321417.58997741897463845194852",
         "passed": false
       },
       "P4. base·(1 + ℏ_q·[3]_q·(q⁻¹;q⁻¹)_4/25)": {
         "c3_pred": "-2.04374840073138152695454",
-        "miss_ppm": 160920.65130672255,
+        "miss_ppm": "160920.651306722540976257522244",
         "passed": false
       },
       "P5. -[3]_q·(q⁻¹;q⁻¹)_2": {
         "c3_pred": "-0.0568006384906434086906088",
-        "miss_ppm": 967735.2485229602,
+        "miss_ppm": "967735.248522960264389296391107",
         "passed": false
       },
       "P6. -[3]_q/(q⁻¹;q⁻¹)_3": {
         "c3_pred": "-606.844531000760590987772",
-        "miss_ppm": 343708941.62863284,
+        "miss_ppm": "343708941.628632864606785945726",
         "passed": false
       },
       "P7. base·(1 + ℏ_q·[3]_q/25 + (q⁻¹;q⁻¹)_5·ℏ_q³)": {
         "c3_pred": "-2.06836087133138554952437",
-        "miss_ppm": 174901.39638718302,
+        "miss_ppm": "174901.396387183018069043228428",
         "passed": false
       },
       "P8. base·(1 + (1-(q⁻¹;q⁻¹)_∞≈_6)·ℏ_q²·b)": {
         "c3_pred": "-2.06110729914896244606778",
-        "miss_ppm": 170781.1134113992,
+        "miss_ppm": "170781.113411399181243090014132",
         "passed": false
       }
     },
     "best_candidate_name": "P4. base·(1 + ℏ_q·[3]_q·(q⁻¹;q⁻¹)_4/25)",
-    "best_candidate_miss_ppm": 160920.65130672255,
+    "best_candidate_miss_ppm": "160920.651306722540976257522244",
     "any_candidate_passes_10_ppm": false,
     "machinery_exercised": "QOU.Machinery.QPochhammer (PR #1791) — Python mirror of qPochhammerFinite / qPochhammerDiag",
     "interpretation": "Composite 4 first probe: 8 Wenzl × truncated-q-Pochhammer composites, best P4. base·(1 + ℏ_q·[3]_q·(q⁻¹;q⁻¹)_4/25) at 160920.7 ppm — NEGATIVE. The archimedean (real q₀ > 1) q-Pochhammer truncation does not supply residue A. The real Composite 4 is a FIBRE-level Habiro-ring element (formal q at roots of unity, pre-τ), gated on the pyhecke linear-combination tr_M extension. Cumulative NEGATIVE bracket: 42."

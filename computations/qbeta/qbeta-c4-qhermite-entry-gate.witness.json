@@ -1,40 +1,40 @@
 {
   "engine": "sympy",
-  "engineVersion": "sympy 1.14.0 + mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:46:58.791509+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "sympy 1.14.0 + mpmath 1.3.0",
+  "computedAt": "2026-12-23T02:32:52.361835+00:00",
+  "commitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
   "assertions": [
     {
       "name": "G1_cumulant_has_q1_pole",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.5",
       "source": "κ_n=2cos(nθ)/(1-q^n) simple pole at q=1 for structural θ"
     },
     {
       "name": "G2_c2_anchor_diverges",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.5",
       "source": "κ_2 diverges as q→1 (t∝u), cannot equal finite c_2=-1"
     },
     {
       "name": "G3_moment_route_excluded",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.5",
       "source": "q-Hermite moments positive-growing vs c_k small mixed-sign"
     }
   ],
   "allPassed": true,
-  "durationMs": 161,
+  "durationMs": 309,
   "computation": "qbeta-c4-qhermite-entry-gate",
   "scriptFile": "qbeta_c4_qhermite_entry_gate_probe.py",
-  "scriptHash": "dcfe9ac029ce",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "449adb22478a",
+  "scriptCommitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -102,20 +99,20 @@
     "g2_c2_anchor_rows": [
       {
         "theta": "pi/3",
-        "kappa2_eps_1e-2": "-5.0251e+01",
-        "kappa2_eps_1e-6": "-5.0000e+05",
+        "kappa2_eps_1e-2": "-50.2512562814",
+        "kappa2_eps_1e-6": "-500000.25",
         "diverges": true
       },
       {
         "theta": "pi/2",
-        "kappa2_eps_1e-2": "-1.0050e+02",
-        "kappa2_eps_1e-6": "-1.0000e+06",
+        "kappa2_eps_1e-2": "-100.502512563",
+        "kappa2_eps_1e-6": "-1000000.5",
         "diverges": true
       },
       {
         "theta": "2pi/5",
-        "kappa2_eps_1e-2": "-8.1308e+01",
-        "kappa2_eps_1e-6": "-8.0902e+05",
+        "kappa2_eps_1e-2": "-81.3082406407",
+        "kappa2_eps_1e-6": "-809017.398884",
         "diverges": true
       }
     ],
@@ -127,11 +124,11 @@
       105
     ],
     "g3_ck_sdp_extracted": {
-      "2": -1.0171,
-      "3": -2.0097,
-      "4": -1.1435,
-      "5": -1.2229,
-      "6": 3.4976
+      "2": "-1.0171",
+      "3": "-2.0097",
+      "4": "-1.1435",
+      "5": "-1.2229",
+      "6": "3.4976"
     },
     "g2_c2_structural_target": -1,
     "qhermite_face": "bar-even (gen func = product of compact Φ_q); c_4 even-order ⇒ correct face",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:45:54.684435+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-23T02:32:49.653724+00:00",
+  "commitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
   "assertions": [
     {
       "name": "composite_first_test_at_least_one_passes_10_ppm",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 78,
   "computation": "qbeta-composite-operator-first-test",
   "scriptFile": "qbeta_composite_operator_first_test.py",
-  "scriptHash": "ba4428bdcec4",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "e26b4161d4af",
+  "scriptCommitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,8 +25,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -52,37 +52,37 @@
     "per_candidate_results": {
       "C1. Demazure(2,1) x (q;q)_3": {
         "computed": "0.0571012490307995752414380974324",
-        "err_ppm": 1032435.508789409,
+        "err_ppm": "1032435.50878940894592970125315",
         "passed": false
       },
       "C2. tr_M(p_3^JW) x (q;q)_3": {
         "computed": "-0.00308184045700292221620430665535",
-        "err_ppm": 998249.4067130343,
+        "err_ppm": "998249.406713034300938072271267",
         "passed": false
       },
       "C3. tr_M(p_3^JW) + K_3^Kashaev": {
         "computed": "0.319166604438136684062378805828",
-        "err_ppm": 1181297.8066023581,
+        "err_ppm": "1181297.80660235812479186100043",
         "passed": false
       },
       "C4. -SYT_maj(2,1) x (q;q)_3": {
         "computed": "0.0219687591893769008921821183656",
-        "err_ppm": 1012479.0244324619,
+        "err_ppm": "1012479.0244324619653595612431",
         "passed": false
       },
       "C5. -(q^2 + q^-2) x (1 - 2*hbar_q^2)": {
         "computed": "-2.00357931871867530110746070207",
-        "err_ppm": 138103.20624553214,
+        "err_ppm": "138103.206245532128753447531123",
         "passed": false
       },
       "C6. -Demazure(2,1) x J_Hopf(q) / 2": {
         "computed": "12.3410205532419617064734940202",
-        "err_ppm": 8010131.782039426,
+        "err_ppm": "8010131.78203942649703179717488",
         "passed": false
       }
     },
     "best_candidate_name": "C5. -(q^2 + q^-2) x (1 - 2*hbar_q^2)",
-    "best_candidate_err_ppm": 138103.20624553214,
+    "best_candidate_err_ppm": "138103.206245532128753447531123",
     "any_candidate_passes_10_ppm": false,
     "interpretation": "Composite-operator first-test (6 candidates). Best: 'C5. -(q^2 + q^-2) x (1 - 2*hbar_q^2)' at 138103.21 ppm. NEGATIVE — simple 2-factor product space exhausted. Search becomes upstream-infra-gated (infinite Habiro products / KLR / Demazure)."
   },
