@@ -80,25 +80,39 @@ lemma eV_mem {x : List I →₀ A} (hx : x ∈ sN q a d lam) (i : I) :
 
 /-- `E_i w` is a combination of words with one letter `i` less. -/
 lemma eW_supp (i : I) (w : List I) :
-    eW q a d lam i w ∈ Finsupp.supported A A {u | rt a u + root a i = rt a w} := by
+    eW q a d lam i w ∈ Finsupp.supported A A {u | (i :: u).Perm w} := by
   induction w with
   | nil => exact Submodule.zero_mem _
   | cons j w ih =>
     refine Submodule.add_mem _ ?_ ?_
-    · have h : Finsupp.supported A A {u | rt a u + root a i = rt a w}
-          ≤ (Finsupp.supported A A {u | rt a u + root a i = rt a (j :: w)}).comap (cons j) := by
+    · have h : Finsupp.supported A A {u | (i :: u).Perm w}
+          ≤ (Finsupp.supported A A {u | (i :: u).Perm (j :: w)}).comap (cons j) := by
         rw [Finsupp.supported_eq_span_single, Submodule.span_le]
         rintro _ ⟨u, hu, rfl⟩
-        change cons j (wd A u) ∈ Finsupp.supported A A {u | rt a u + root a i = rt a (j :: w)}
+        change cons j (wd A u) ∈ Finsupp.supported A A {u | (i :: u).Perm (j :: w)}
         rw [cons_wd]
-        refine Finsupp.single_mem_supported A 1 ?_
-        rw [Set.mem_setOf_eq, rt_cons, rt_cons, add_assoc, show rt a u + root a i = _ from hu]
+        exact Finsupp.single_mem_supported A 1
+          ((List.Perm.swap j i u).trans (List.Perm.cons j hu))
       exact h ih
     · split_ifs with hij
       · subst hij
-        refine Submodule.smul_mem _ _ (Finsupp.single_mem_supported A 1 ?_)
-        rw [Set.mem_setOf_eq, rt_cons, add_comm]
+        exact Submodule.smul_mem _ _ (Finsupp.single_mem_supported A 1 (List.Perm.refl _))
       · exact Submodule.zero_mem _
+
+lemma eV_mem_G {i : I} {w : List I} {x : List I →₀ A} (hx : x ∈ G A (i :: w)) :
+    eV q a d lam i x ∈ G A w :=
+  mem_of_words _ _ (fun u hu => by
+    rw [eV_wd]
+    exact Finsupp.supported_mono (fun v hv => (List.perm_cons i).mp (hv.trans hu)) (eW_supp i u)) hx
+
+lemma eV_eq_zero {i : I} {w : List I} (h : i ∉ w) {x : List I →₀ A} (hx : x ∈ G A w) :
+    eV q a d lam i x = 0 :=
+  eq_of_words (g := 0) (fun u hu => by
+    have h1 := eW_supp (q := q) (a := a) (d := d) (lam := lam) i u
+    rw [show {v | (i :: v).Perm u} = ∅ from Set.eq_empty_iff_forall_notMem.mpr fun v hv =>
+      h (hu.mem_iff.mp ((hv : (i :: v).Perm u).mem_iff.mp List.mem_cons_self)),
+      Finsupp.supported_empty, Submodule.mem_bot] at h1
+    rw [eV_wd, h1, LinearMap.zero_apply]) hx
 
 /-- The coefficient of `∅` in `E_u w` is `0` unless `u` and `w` have the same weight. -/
 lemma eps_eU {u w : List I} (h : rt a w ≠ rt a u) : eps (eU q a d lam u (wd A w)) = 0 := by
@@ -108,13 +122,13 @@ lemma eps_eU {u w : List I} (h : rt a w ≠ rt a u) : eps (eU q a d lam u (wd A 
     | nil => exact absurd rfl h
     | cons i w => rw [← cons_wd]; exact eps_cons i _
   | cons i u ih =>
-    have h1 : Finsupp.supported A A {v | rt a v + root a i = rt a w}
+    have h1 : Finsupp.supported A A {v | (i :: v).Perm w}
         ≤ LinearMap.ker (eps ∘ₗ eU q a d lam u) := by
       rw [Finsupp.supported_eq_span_single, Submodule.span_le]
       rintro _ ⟨v, hv, rfl⟩
       refine LinearMap.mem_ker.mpr (ih fun h' => h ?_)
-      rw [← show rt a v + root a i = _ from hv, h', rt_cons, add_comm]
-    have h2 := h1 (eW_supp (q := q) (d := d) (lam := lam) i w)
+      rw [← rt_perm a (show (i :: v).Perm w from hv), rt_cons, rt_cons, h']
+    have h2 := h1 (eW_supp (q := q) (a := a) (d := d) (lam := lam) i w)
     rw [eU, LinearMap.comp_apply, eV_wd]
     exact LinearMap.mem_ker.mp h2
 
