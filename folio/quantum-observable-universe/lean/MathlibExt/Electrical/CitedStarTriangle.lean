@@ -68,7 +68,9 @@ Ref: [goncharov-kenyon2013] eq. (49), §5.1.4. Cited result: arxiv-1107.5588v2#e
 def gk49 (a b c : K) : K × K × K :=
   (b * c / (a + b + c), a * c / (a + b + c), a * b / (a + b + c))
 
-/-- **Linkage.** Goncharov–Kenyon's (49) is Lam–Pylyavskyy's (Kennelly's) Y→Δ map. -/
+/-- **Linkage.** Goncharov–Kenyon's (49) is Lam–Pylyavskyy's (Kennelly's) Y→Δ map.
+
+Cited result: arxiv-1107.5588v2#equation:49 -/
 theorem gk_49_eq_kennelly (a b c : K) : gk49 a b c = kennellyYDelta a b c := rfl
 
 /-- **Lam–Pylyavskyy Prop. 2.2, the parametrisation half: Δ→Y undoes Y→Δ.**

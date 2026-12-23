@@ -175,10 +175,11 @@ structure Fine : Prop where
   apart : ∀ p q x y p' q' x' y', x ∈ L.seg p → y ∈ L.seg q → pr x = pr y → x ≠ y → x' ∈ L.seg p' → y' ∈ L.seg q' →
     pr x' = pr y' → x' ≠ y' → pr x ≠ pr x' → Disjoint (L.hull₂ p q) (L.hull₂ p' q')
 
-/-- **A link with short edges at the crossings is a lift of a shadow** whose crossings are the double points. -/
-theorem Fine.exists_shadow (h : L.Fine) [Fintype L.doublePoints] [DecidableEq L.doublePoints] :
-    ∃ (D : Shadow L.Vtx L.doublePoints) (ε : L.doublePoints → Bool) (h : L.Vtx → ℝ),
-      D.Fits Finset.univ ε h ∧ D.IsLift Finset.univ h L := by
+/-- **A link with short edges at the crossings is a lift of a shadow** on its own vertices, whose crossings are the double points. -/
+theorem Fine.exists_shadow_vert (h : L.Fine) [Fintype L.doublePoints] [DecidableEq L.doublePoints] :
+    ∃ (D : Shadow L.Vtx L.doublePoints) (ε : L.doublePoints → Bool),
+      D.Fits Finset.univ ε (fun p => L.vert p 2) ∧ D.IsLift Finset.univ (fun p => L.vert p 2) L ∧ D.r = L.pt ∧ D.σ = L.succ ∧
+      ∀ x, x.1 ∈ segment ℝ (D.r (D.a x)) (D.r (D.σ (D.a x))) ∧ x.1 ∈ segment ℝ (D.r (D.c x)) (D.r (D.σ (D.c x))) := by
   have hL := h.reg
   have key : ∀ z : L.doublePoints, ∃ p q x y, x ∈ L.seg p ∧ y ∈ L.seg q ∧ x ≠ y ∧ pr x = z.1 ∧ pr y = z.1 ∧
       Crosses (L.pt p) (L.pt (L.succ p)) (L.pt q) (L.pt (L.succ q)) := by
@@ -233,7 +234,7 @@ theorem Fine.exists_shadow (h : L.Fine) [Fintype L.doublePoints] [DecidableEq L.
     rcases D.next_cases Finset.univ v with ⟨h, -⟩ | ⟨x, hx, -⟩
     · exact h
     · exact absurd (Finset.mem_univ x) hx
-  refine ⟨D, fun d => decide (y d 2 < x d 2), fun p => L.vert p 2, fun d _ => ⟨fun e => ?_, fun e => ?_⟩, ?_⟩
+  refine ⟨D, fun d => decide (y d 2 < x d 2), fun d _ => ⟨fun e => ?_, fun e => ?_⟩, ?_, rfl, rfl, fun d => ?_⟩
   · exact h.height _ _ _ _ (hc d) (ha d) ((hy d).trans (hx d).symm) (of_decide_eq_true e)
   · have h1 : x d 2 ≠ y d 2 := fun e => hxy d (by
       rw [← above_pr (x d), ← above_pr (y d), hx d, hy d, e])
@@ -245,6 +246,14 @@ theorem Fine.exists_shadow (h : L.Fine) [Fintype L.doublePoints] [DecidableEq L.
     congr 1
     · funext p; exact (e p).symm
     · funext p; exact (e _).symm
+  · exact ⟨hx d ▸ pr_mem_segment (ha d), hy d ▸ pr_mem_segment (hc d)⟩
+
+/-- **A link with short edges at the crossings is a lift of a shadow** whose crossings are the double points. -/
+theorem Fine.exists_shadow (h : L.Fine) [Fintype L.doublePoints] [DecidableEq L.doublePoints] :
+    ∃ (D : Shadow L.Vtx L.doublePoints) (ε : L.doublePoints → Bool) (h : L.Vtx → ℝ),
+      D.Fits Finset.univ ε h ∧ D.IsLift Finset.univ h L :=
+  let ⟨D, ε, h1, h2, _⟩ := h.exists_shadow_vert
+  ⟨D, ε, _, h1, h2⟩
 
 end PolygonalLink
 
