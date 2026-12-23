@@ -169,7 +169,7 @@ from pathlib import Path as _Path
 _descartes_w = json.loads(
     (_Path(__file__).resolve().parent / "lever1-descartes-eq-qfamily-geometry.witness.json").read_text(encoding="utf-8")
 )
-_j_q0_corpus = float(next(a["computed"] for a in _descartes_w["assertions"] if a["name"] == "j_at_q0_eq_129_86"))
+_j_q0_corpus = str(next(a["computed"] for a in _descartes_w["assertions"] if a["name"] == "j_at_q0_eq_129_86"))
 jk = mp.re(1728*mp.kleinj(tau_mod))
 witness = {
   "description": ("z2bn lever-1 τ-derivation — FIRST non-fitted geometric probe. Establishes the "

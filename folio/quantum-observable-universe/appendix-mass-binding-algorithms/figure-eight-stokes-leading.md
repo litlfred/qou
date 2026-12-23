@@ -1,4 +1,4 @@
-*For $m \in \mathbb{Z}$ let*
+*For $m \in \mathbb{Z}$ with $m \ge -1$ let*
 
 $$
 G^{0}_{m}(q) = \sum_{n \ge 0} \frac{(-1)^n q^{\,n(n+1)/2 + mn}}{(q;q)_n^{2}},

@@ -165,6 +165,7 @@ def _main() -> int:
     ok = a_ok and (distinct >= 3) and t_is_imag and none_match
 
     try:
+        from _precision import fmt
         from witness_base import WitnessBuilder
         wb = WitnessBuilder("qbeta-phib-genuine-4one-2loop-is-quantum-dilog", engine="mpmath")
         wb.set_description(
@@ -180,15 +181,15 @@ def _main() -> int:
             "Feynman 2-loop PLUS the ℏ¹ quantum-content (Dimofte-Garoufalidis) of Φ_b, = κ₁, already in "
             "the corpus via the Kashaev fit. Scope-(a): #3874's number stands as the z-coord naive "
             "2-loop; only 'the state integral' identification was wrong. No c_k wired; L2 2/7.")
-        wb.add_data("a1_phys_kashaev", float(a1_phys))
-        wb.add_data("dg_dimensionless_2loop", float(dg))
-        wb.add_data("ohtsuki_kappa1", float(kappa1))
-        wb.add_data("kashaev_rel_err", float(rel))
-        wb.add_data("naive_2loop_z", [float(mp.re(vals["z  (z*=e^{iπ/3})"])),
-                                      float(mp.im(vals["z  (z*=e^{iπ/3})"]))])
-        wb.add_data("naive_2loop_t", [float(mp.re(t_val)), float(mp.im(t_val))])
-        wb.add_data("naive_2loop_s", [float(mp.re(vals["s  (z=1/(1-s))"])),
-                                      float(mp.im(vals["s  (z=1/(1-s))"]))])
+        wb.add_data("a1_phys_kashaev", fmt(a1_phys))
+        wb.add_data("dg_dimensionless_2loop", fmt(dg))
+        wb.add_data("ohtsuki_kappa1", fmt(kappa1))
+        wb.add_data("kashaev_rel_err", fmt(rel))
+        wb.add_data("naive_2loop_z", [fmt(mp.re(vals["z  (z*=e^{iπ/3})"])),
+                                      fmt(mp.im(vals["z  (z*=e^{iπ/3})"]))])
+        wb.add_data("naive_2loop_t", [fmt(mp.re(t_val)), fmt(mp.im(t_val))])
+        wb.add_data("naive_2loop_s", [fmt(mp.re(vals["s  (z=1/(1-s))"])),
+                                      fmt(mp.im(vals["s  (z=1/(1-s))"]))])
         wb.add_data("naive_2loop_distinct_of_4", int(distinct))
         wb.add_data("t_coord_is_pure_imaginary", bool(t_is_imag))
         wb.add_data("convention_kappa1_eq_2pi_times_dg", True)
