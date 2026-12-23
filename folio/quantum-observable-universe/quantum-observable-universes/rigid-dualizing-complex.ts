@@ -19,7 +19,16 @@ export default definition({
         "Item 2 previously gave the rigidifying isomorphism as $\\omega_A \\simeq R\\mathrm{Hom}_{A^e}(A, A^e)$. " +
         "That complex is the inverse dualizing complex; rigidity is " +
         "$\\omega_A \\simeq R\\mathrm{Hom}_{A^e}(A, \\omega_A \\otimes \\omega_A)$ (Van den Bergh 1997; " +
-        "Yekutieli–Zhang 1999). Corrected (issue #9179). Item 3 is unchanged.",
+        "Yekutieli–Zhang 1999). Corrected (issue #9179).",
+    },
+    {
+      kind: "caveat",
+      date: "2026-12-23",
+      body:
+        "Item 3 is the dualizing property of Yekutieli and Zhang. It replaces a duality for all finitely generated bimodules " +
+        "whose terms were not defined; for $\\mathcal{O}_q(\\mathrm{SU}(2))$ such a duality is `thm:van-den-bergh-duality-oq-su2`. " +
+        "The Lean definition has all three conditions, for a complex with one nonzero term over a semisimple base ring; complexes " +
+        "with more than one nonzero term are not covered. `thm:rigid-dualizing-examples` gives two examples.",
     },
   ],
   tags: ["dualizing-complex", "derived-category", "yekutieli", "self-duality"],
