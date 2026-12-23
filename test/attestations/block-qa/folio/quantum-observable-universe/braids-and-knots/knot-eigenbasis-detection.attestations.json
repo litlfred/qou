@@ -23,6 +23,22 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1c550eab980e",
+          "ts": "c2d3f30d6b02"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity and n >= 2, every two-row summand has a non-zero component in the Markov trace of some word sigma_1^{m_1}...sigma_{n-1}^{m_{n-1}} with exponents 3 and 5; every such closure has one component and is not the unknot. Lean: knot_eigenbasis_detection: the same three clauses over any domain of characteristic zero in which q and all 1 - q^m are units, one component as a full cycle of the strand permutation, not Reidemeister equivalent to the closure of the empty word on one strand. Same hypotheses and conclusions, the Lean over more rings; factors 67/256 and 1075/16384 and the product rule recomputed exactly.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:29:37.000Z",
+        "reviewed_sha": "b27b007813bbda394d931c25b0f90821cbd8608b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -36,6 +52,22 @@
         "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
         "reviewed_at": "2026-12-23T04:28:31.000Z",
         "reviewed_sha": "07b525547cc8dd54f85cfa05e906be5aeac1a149",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "1c550eab980e",
+          "ts": "c2d3f30d6b02"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity and n >= 2, every two-row summand has a non-zero component in the Markov trace of some word sigma_1^{m_1}...sigma_{n-1}^{m_{n-1}} with exponents 3 and 5; every such closure has one component and is not the unknot. Lean: knot_eigenbasis_detection: the same three clauses over any domain of characteristic zero in which q and all 1 - q^m are units, one component as a full cycle of the strand permutation, not Reidemeister equivalent to the closure of the empty word on one strand. Same hypotheses and conclusions, the Lean over more rings; factors 67/256 and 1075/16384 and the product rule recomputed exactly.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:29:37.000Z",
+        "reviewed_sha": "b27b007813bbda394d931c25b0f90821cbd8608b",
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-a49d84de",
