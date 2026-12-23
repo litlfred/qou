@@ -7,7 +7,7 @@ $$
 2. Suppose that $\delta^2 - 4$ is not a zero divisor. Then for every $f \in \operatorname{End}_{\mathbf{C}}(V_0)$ there is exactly one $s \in R$ with $\tau(f) = s \cdot \mathrm{id}_V$. If also $\mathbf{C}$ and $\tau$ are $R$-linear and $\tau$ is injective on $\operatorname{End}_{\mathbf{C}}(V_0)$, then $\operatorname{End}_{\mathbf{C}}(V_0) = R \cdot \mathrm{id}_{V_0} \cong R$.
 3. Suppose instead only that $\tau(\beta_{V_0,V_0}) = r\,c_q$ in some basis of $V$, where $q, r \in R^\times$, $c_q$ is the [standard rank-two braiding](#thm:vacuum-ring-sqrt-q), and $q^2 - 1$ is not a zero divisor. Then the braiding has the form above, with $a = r q$ and $b = r$.
 
-The crossing of item 1 is the crossing $A + A^{-1} e$ of the Kauffman bracket \cite{kauffman1987}, with $A = a$. There the relations $A B = 1$ and $\delta = -A^2 - A^{-2}$ are imposed to make the bracket invariant under the second Reidemeister move. Here they follow from the naturality of the braiding on the cup.
+The crossing of item 1 is the crossing $A + A^{-1} e$ of the Kauffman bracket, with $A = a$. There the relations $A B = 1$ and $\delta = -A^2 - A^{-2}$ are imposed to make the bracket invariant under the second Reidemeister move \cite[Lemma 2.3]{kauffman1987}. Here they follow from the naturality of the braiding on the cup.
 
 No basis of $V$ is singled out in items 1 and 2, and nothing is assumed about the shape of $\epsilon$. Item 3 shows that the hypothesis covers the braiding for which the [square root of $q$](#thm:vacuum-ring-sqrt-q) and the [simplicity of $V_0$](#thm:fundamental-object-simple) are stated. For $\delta = -(q + q^{-1})$ the element $\delta^2 - 4 = (q - q^{-1})^2$ is not a zero divisor if and only if $q^2 - 1$ is not one.
 
