@@ -148,10 +148,13 @@
    "claim_id": "modularqholonomicmodules#theorem:1.4",
    "lean_status": "stated",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricConnection.lean:connection_formula",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular.lean:Mexp_modular",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular/CocycleEq.lean:cocycles_eq_of_connection",
     "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometric.lean:GWTheorem14"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Named hypothesis; no Lean proof.",
+   "lean_note": "Proved: the monodromy matrix (18), its modular law, and that the two cocycles are equal, for all parameters. Not proved: that the cocycle is modular.",
    "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -234,10 +237,11 @@
    "lean_status": "stated",
    "lean_decls": [
     "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular/MonodromyTheorem.lean:GWTheorem17a_holds",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular/CocycleEq.lean:cocycle_AvU_eq_V",
     "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEight.lean:GWTheorem17b"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Proved: part (a). Part (b) is stated as the named hypothesis GWTheorem17b.",
+   "lean_note": "Proved: part (a), and that the two cocycles of part (b) are equal. Not proved: that the cocycle is modular.",
    "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
