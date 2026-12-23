@@ -649,7 +649,6 @@ theorem PolygonalLink.IsBraided.exists_nhd (hL : L.IsBraided) :
     ∃ ε > 0, ∀ f : (Fin 3 → ℝ) → Fin 3 → ℝ, (∀ e ∈ L.dedges, dist (f e.1) e.1 < ε) →
       ∀ K : PolygonalLink ℝ (Fin 3 → ℝ), K.dedges = Prod.map f f '' L.dedges →
         GoodEquiv L K := by
-  classical
   obtain ⟨σ, hσ⟩ := L.edgeSystem.exists_perm
   set V : L.dedges → Fin 3 → ℝ := fun e => e.1.1 with hV
   have e0 : (fun e : L.dedges => e.1.2) = V ∘ σ := funext hσ
