@@ -47,7 +47,7 @@ theorem exists_signUnit [IsDomain R] {w : Rˣ} (h : w * w = 1) : ∃ u, signUnit
 
 end signUnit
 
-private theorem label_aux : ∀ k l : Fin 4, k ≠ l →
+theorem rotFace_table : ∀ k l : Fin 4, k ≠ l →
     rotFace k l ≠ k ∧ rotFace k l ≠ l ∧ rotFace l k ≠ k ∧ rotFace l k ≠ l ∧
     rotFace k l ≠ rotFace l k ∧ rotFace k (rotFace k l) = rotFace l k ∧
     rotFace l (rotFace l k) = rotFace k l ∧ rotFace l (rotFace k l) = k ∧
@@ -58,7 +58,7 @@ private theorem label_aux : ∀ k l : Fin 4, k ≠ l →
 
 theorem prod_four {M : Type*} [CommMonoid M] (f : Fin 4 → M) {k l : Fin 4} (h : k ≠ l) :
     ∏ m, f m = f k * (f l * (f (rotFace k l) * f (rotFace l k))) := by
-  obtain ⟨h1, h2, h3, h4, h5, -⟩ := label_aux k l h
+  obtain ⟨h1, h2, h3, h4, h5, -⟩ := rotFace_table k l h
   have : (Finset.univ : Finset (Fin 4)) = {k, l, rotFace k l, rotFace l k} := by
     revert k l
     decide
@@ -100,7 +100,7 @@ theorem exists_pairingSigns (h : G.WellFormed) (hr : NoReversedEdge G)
         I * lam φ.1 φ.2.2 (rotFace φ.2.1 φ.2.2) * s (φ.1, φ.2.2) := fun ⟨i, k, l⟩ => by
     by_cases hkl : k = l
     · exact ⟨1, fun hn => absurd hkl hn⟩
-    obtain ⟨h1, h2, h3, h4, h5, -⟩ := label_aux k l hkl
+    obtain ⟨h1, h2, h3, h4, h5, -⟩ := rotFace_table k l hkl
     have key : (I * lam i l (rotFace k l) * s (i, l)) * (I * lam i l (rotFace k l) * s (i, l)) =
         (s (i, k) * lam i k (rotFace k l) * q (i, edgeLabel k l)) *
           (s (i, k) * lam i k (rotFace k l) * q (i, edgeLabel k l)) := by
@@ -125,7 +125,7 @@ theorem exists_pairingSigns (h : G.WellFormed) (hr : NoReversedEdge G)
   have inj := signUnit_injective (R := R)
   have t1 : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → t (flip φ) = -t φ := fun ⟨i, k, l⟩ hkl => by
     change k ≠ l at hkl
-    obtain ⟨h1, h2, h3, h4, h5, -, -, -, -, -, h6, -⟩ := label_aux k l hkl
+    obtain ⟨h1, h2, h3, h4, h5, -, -, -, -, -, h6, -⟩ := rotFace_table k l hkl
     have a1 := congrArg Units.val (ht (i, k, l) hkl)
     have a2 := congrArg Units.val (ht (i, l, k) hkl.symm)
     have a3 := congrArg Units.val (hq i k l hkl)
@@ -148,7 +148,7 @@ theorem exists_pairingSigns (h : G.WellFormed) (hr : NoReversedEdge G)
       mul_one]
   have t2 : ∀ (i : Fin n) (k l : Fin 4), k ≠ l →
       t (i, k, l) * t (i, l, rotFace k l) * t (i, rotFace k l, k) = 1 := fun i k l hkl => by
-    obtain ⟨h1, h2, h3, h4, h5, -, -, r1, r2, -, -, -, l1, l2, l3⟩ := label_aux k l hkl
+    obtain ⟨h1, h2, h3, h4, h5, -, -, r1, r2, -, -, -, l1, l2, l3⟩ := rotFace_table k l hkl
     have a1 := ht (i, k, l) hkl
     have a2 := ht (i, l, rotFace k l) h2.symm
     have a3 := ht (i, rotFace k l, k) h1
@@ -175,13 +175,13 @@ theorem exists_pairingSigns (h : G.WellFormed) (hr : NoReversedEdge G)
   -- the signs at the faces
   have p0 : ∀ i k l, k ≠ l → rotFace (G.perm i k k) (G.perm i k l) = G.perm i k (rotFace l k) ∧
       rotFace (G.perm i k l) (G.perm i k k) = G.perm i k (rotFace k l) := fun i k l hkl => by
-    obtain ⟨-, -, -, -, -, h6, h7, -⟩ := label_aux k l hkl
+    obtain ⟨-, -, -, -, -, h6, h7, -⟩ := rotFace_table k l hkl
     exact ⟨by rw [rotFace_perm h _ _ _ _ hkl, h6], by rw [rotFace_perm h _ _ _ _ hkl.symm, h7]⟩
   have q0 : ∀ k : Fin 4, k ≠ if k = 0 then 1 else 0 := by decide
   have n0 : ∀ f : Fin n × Fin 4, ∃ u : ℤˣ, s (G.partner f.1 f.2) = I * signUnit R u * s f :=
       fun ⟨i, k⟩ => by
     obtain ⟨l, hkl⟩ : ∃ l, k ≠ l := ⟨_, q0 k⟩
-    obtain ⟨h1, h2, h3, h4, h5, -⟩ := label_aux k l hkl
+    obtain ⟨h1, h2, h3, h4, h5, -⟩ := rotFace_table k l hkl
     have hinj := perm_injective h i k
     have key : s (G.partner i k) * s (G.partner i k) = I * s (i, k) * (I * s (i, k)) := by
       have b1 := hs (G.partner i k).1 (G.perm i k k) (G.perm i k l) (hinj.ne hkl)
@@ -277,7 +277,7 @@ theorem exists_pairingSigns (h : G.WellFormed) (hr : NoReversedEdge G)
   have s1 : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → signUnit R (X (exitFace φ)) * E φ * B (G.next φ) = A φ :=
       fun ⟨i, k, l⟩ hkl => by
     change k ≠ l at hkl
-    obtain ⟨h1, h2, h3, h4, h5, -⟩ := label_aux k l hkl
+    obtain ⟨h1, h2, h3, h4, h5, -⟩ := rotFace_table k l hkl
     have c := hel i k l _ hkl.symm h1 h2.symm
     have d := he i k _ h3
     simp only [A, B, E, Gluing.next, exitFace]
