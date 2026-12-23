@@ -28,8 +28,11 @@ Ladder status (cited-result escalation):
   (`beckKunze_segment_cleared`); its leading term comes from the `λ`-maximal vertex `b` (their Cor. 5).
 * Kim–Song Prop. 2.2 for the one-element poset (order polytope `[0, 1]`): **proved** as an instance
   (`kimSong_one_element`).
-* General Chapoton Thm 2.1 / 2.5 (reciprocity), Beck–Kunze Thm 3 (poles) and Kim–Song Thm 2.5
-  (Newton polygon): not stated here; they need a lattice-polytope API and stay claim nodes.
+* The general statements are **proved** elsewhere: Chapoton Thm 2.1 and Beck–Kunze Thm 2 for every
+  lattice polytope in `MathlibExt/QEhrhartPolynomial.lean` (`chapoton`, `beckKunze`), and Kim–Song
+  Prop. 2.2 for every poset in `MathlibExt/OrderPolytopeQEhrhart.lean` (`kimSong`).
+* Chapoton Thm 2.5 (reciprocity), Beck–Kunze Thm 3 (poles, by primitive edge vectors) and Kim–Song
+  Thm 2.5 (Newton polygon) are not stated in Lean and stay claim nodes.
 
 No `sorry`, no axiom.
 -/

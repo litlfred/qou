@@ -56,6 +56,13 @@ theorem ratForm_comb (s : Fin n → Fin d → ℤ) (ℓ : (Fin d → ℤ) →+ �
 
 /-! ### Clearing the denominators -/
 
+/-- The value at `q` of a polynomial with integer coefficients. -/
+noncomputable def ev (q : R) : ℤ[X] →+* R := eval₂RingHom (Int.castRingHom R) q
+
+@[simp] theorem ev_X (q : R) : ev q X = q := eval₂_X _ _
+
+@[simp] theorem ev_C (q : R) (a : ℤ) : ev q (C a) = a := eval₂_C _ _
+
 /-- The sum of the drops of `ℓ` along the descending edges at `sᵢ`. -/
 noncomputable def drop (s : Fin n → Fin d → ℤ) (ℓ : (Fin d → ℤ) →+ ℤ) (i : Fin n) : ℕ :=
   ∑ k ∈ nbrs s i, (ℓ (s i) - ℓ (s k)).toNat
@@ -152,7 +159,7 @@ theorem numerator_top {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ :
 polynomial in `q`, and a non-zero one when all edges at `sᵢ` descend. -/
 theorem exists_poly_mul [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVertexList s)
     {ℓ : (Fin d → ℤ) →+ ℤ} {q : Rˣ} (i : Fin n) {ρ : R} (hρ : HasValue (wt q ℓ) (ind (· ∈ vertexCone s i)) ρ) :
-    ∃ P : ℤ[X], ρ * edgeProd s ℓ i (q : R) = aeval (q : R) P ∧
+    ∃ P : ℤ[X], ρ * edgeProd s ℓ i (q : R) = ev (q : R) P ∧
       ((∀ k ∈ nbrs s i, ℓ (s k) < ℓ (s i)) → P ≠ 0) := by
   classical
   obtain ⟨N, hN, hsupp⟩ := exists_denominator hs i
@@ -170,11 +177,11 @@ theorem exists_poly_mul [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVerte
     refine mul_left_cancel₀ hD' ?_
     linear_combination -h2
   let P : ℤ[X] := ∑ x ∈ N.support, C (N x) * X ^ (ℓ x + drop s ℓ i).toNat
-  have hP : aeval (q : R) P = (q : R) ^ drop s ℓ i * wt q ℓ N := by
+  have hP : ev (q : R) P = (q : R) ^ drop s ℓ i * wt q ℓ N := by
     rw [wt_apply, mul_sum, map_sum]
     refine sum_congr rfl fun x hx => ?_
     have h0 := neg_drop_le (ℓ := ℓ) (hsupp x (Finsupp.mem_support_iff.1 hx))
-    rw [map_mul, map_pow, aeval_X, aeval_C, algebraMap_int_eq, eq_intCast,
+    rw [map_mul, map_pow, ev_X, ev_C,
       ← Units.val_pow_eq_pow_val, ← zpow_natCast, Int.toNat_of_nonneg h0, zpow_add, Units.val_mul,
       zpow_natCast, Units.val_pow_eq_pow_val]
     ring
@@ -238,7 +245,6 @@ theorem lt_of_ne_top {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : 
     {i : Fin n} (htop : ∀ k ∈ nbrs s i, ℓ (s k) < ℓ (s i)) (hmax : ∀ k, ℓ (s k) ≤ ℓ (s i))
     {k : Fin n} (hk : k ≠ i) : ℓ (s k) < ℓ (s i) := by
   refine lt_of_le_of_ne (hmax k) fun he => hk ?_
-  have h1 := numerator_top (s := s) hs (ℓ := ℓ) (i := i) htop
   -- the difference lies in the vertex cone and has weight zero
   have hmem : InCone (diff (ratPts s) i) (diff (ratPts s) i k) :=
     ⟨e k, fun j => by
@@ -263,7 +269,7 @@ theorem lt_of_ne_top {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : 
 theorem natDegree_vertexPoly [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVertexList s)
     {ℓ : (Fin d → ℤ) →+ ℤ} {q : Rˣ} (hq : (q : R) ≠ 1) {ρ : Fin n → R} {i : Fin n} {m : ℕ}
     (hm : ℓ (s i) = m) (htop : ∀ k ∈ nbrs s i, ℓ (s k) < ℓ (s i))
-    (hmax : ∀ k, ℓ (s k) ≤ ℓ (s i)) (hρ : ρ i ≠ 0) : (vertexPoly s ℓ q ρ).natDegree = m := by
+    (hmax : ∀ k, ℓ (s k) ≤ ℓ (s i)) (hpos : ∀ k, 0 ≤ ℓ (s k)) (hρ : ρ i ≠ 0) : (vertexPoly s ℓ q ρ).natDegree = m := by
   refine le_antisymm (natDegree_sum_le_of_forall_le _ _ fun k _ => ?_)
     (le_natDegree_of_ne_zero ?_)
   · refine (natDegree_C_mul_le _ _).trans ((natDegree_factor_le q _).trans ?_)
@@ -277,28 +283,28 @@ theorem natDegree_vertexPoly [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : Is
       simpa [coeff_one] using mul_ne_zero hρ (pow_ne_zero m (sub_ne_zero.2 hq))
     · rw [coeff_C_mul, coeff_eq_zero_of_natDegree_lt, mul_zero]
       refine (natDegree_factor_le q _).trans_lt ?_
-      have := lt_of_ne_top hs htop hmax hk; omega
+      have h1 := lt_of_ne_top hs htop hmax hk; have h2 := hpos k; omega
 
 /-- The coefficients of the factors are integral polynomials in `q`. -/
 theorem coeff_factor (q : Rˣ) (e c : ℕ) : ∃ P : ℤ[X],
-    ((C ((q : R) - 1) * X + 1) ^ e).coeff c = aeval (q : R) P := by
+    ((C ((q : R) - 1) * X + 1) ^ e).coeff c = ev (q : R) P := by
   refine ⟨((C (X - 1 : ℤ[X]) * X + 1) ^ e).coeff c, ?_⟩
   have h : (C ((q : R) - 1) * X + 1) ^ e =
-      ((C (X - 1 : ℤ[X]) * X + 1) ^ e).map (aeval (q : R) : ℤ[X] →ₐ[ℤ] R).toRingHom := by
+      ((C (X - 1 : ℤ[X]) * X + 1) ^ e).map (ev (q : R)) := by
     simp [Polynomial.map_pow]
-  rw [h, coeff_map]; rfl
+  rw [h, coeff_map]
 
 /-- **The poles of the coefficients.** Multiplied by the product over all edges at all vertices, every
 coefficient is an integral polynomial in `q`. -/
 theorem coeff_vertexPoly_mul [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVertexList s)
     {ℓ : (Fin d → ℤ) →+ ℤ} {q : Rˣ} {ρ : Fin n → R}
     (hρ : ∀ i, HasValue (wt q ℓ) (ind (· ∈ vertexCone s i)) (ρ i)) (c : ℕ) :
-    ∃ P : ℤ[X], (vertexPoly s ℓ q ρ).coeff c * ∏ i, edgeProd s ℓ i (q : R) = aeval (q : R) P := by
+    ∃ P : ℤ[X], (vertexPoly s ℓ q ρ).coeff c * ∏ i, edgeProd s ℓ i (q : R) = ev (q : R) P := by
   classical
   choose P hP _ using fun i => exists_poly_mul hs i (hρ i)
   choose Q hQ using fun i => coeff_factor (R := R) q (ℓ (s i)).toNat c
   refine ⟨∑ i, P i * Q i * ∏ k ∈ univ.erase i, edgeProd s ℓ k (X : ℤ[X]), ?_⟩
-  have hE : ∀ k, aeval (q : R) (edgeProd s ℓ k (X : ℤ[X])) = edgeProd s ℓ k (q : R) := fun k => by
+  have hE : ∀ k, ev (q : R) (edgeProd s ℓ k (X : ℤ[X])) = edgeProd s ℓ k (q : R) := fun k => by
     simp [edgeProd, map_prod]
   rw [vertexPoly, finset_sum_coeff, sum_mul, map_sum]
   refine sum_congr rfl fun i _ => ?_
@@ -314,7 +320,7 @@ theorem ratQ_zpow_ne_one (k : ℤ) (hk : k ≠ 0) : ratQ ^ k ≠ 1 := by
     refine hj (qz_ratQ_injective ?_)
     have hne : (ratQ : RatFunc ℚ) - 1 ≠ 0 := fun h0 => by
       have h2 : (ratQ : RatFunc ℚ) = 1 := sub_eq_zero.1 h0
-      have h3 : qz ratQ ((2 : ℕ) : ℤ) = 2 := by rw [qz_natCast]; simp [sum_range_succ, h2]; norm_num
+      have h3 : qz ratQ ((2 : ℕ) : ℤ) = 2 := by rw [qz_natCast]; simp [h2]
       have h4 := congrArg natDegree (RatFunc.algebraMap_injective ℚ
         (show algebraMap ℚ[X] (RatFunc ℚ) X = algebraMap ℚ[X] (RatFunc ℚ) 1 by
           rw [RatFunc.algebraMap_X, map_one]; exact h2))
@@ -330,14 +336,11 @@ theorem ratQ_zpow_ne_one (k : ℤ) (hk : k ≠ 0) : ratQ ^ k ≠ 1 := by
   · rw [h1, zpow_natCast] at h; exact hnat _ (Int.natAbs_ne_zero.2 hk) h
   · rw [h1, zpow_neg, zpow_natCast, inv_eq_one] at h; exact hnat _ (Int.natAbs_ne_zero.2 hk) h
 
-theorem aeval_ratQ_ne_zero {P : ℤ[X]} (hP : P ≠ 0) : aeval (ratQ : RatFunc ℚ) P ≠ 0 := by
-  have h : aeval (ratQ : RatFunc ℚ) P =
-      algebraMap ℚ[X] (RatFunc ℚ) (P.map (Int.castRingHom ℚ)) := by
-    have h1 : (ratQ : RatFunc ℚ) = algebraMap ℚ[X] (RatFunc ℚ) X := RatFunc.algebraMap_X.symm
-    rw [h1, aeval_algebraMap_apply]
-    congr 1
-    rw [aeval_def, ← eval₂_map, eval₂_eq_eval_map]
-    sorry
+theorem ev_ratQ_ne_zero {P : ℤ[X]} (hP : P ≠ 0) : ev (ratQ : RatFunc ℚ) P ≠ 0 := by
+  have h : ev (ratQ : RatFunc ℚ) =
+      (algebraMap ℚ[X] (RatFunc ℚ)).comp (mapRingHom (Int.castRingHom ℚ)) := by
+    refine Polynomial.ringHom_ext (fun a => by simp) ?_
+    rw [ev_X, RingHom.comp_apply, coe_mapRingHom, map_X, RatFunc.algebraMap_X]; rfl
   rw [h]
   refine (map_ne_zero_iff _ (RatFunc.algebraMap_injective ℚ)).2 ?_
   exact (Polynomial.map_ne_zero_iff (Int.cast_injective (α := ℚ))).2 hP
@@ -364,7 +367,7 @@ theorem chapoton {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin
       L.natDegree = m ∧
       ∃ J : Multiset ℕ, (∀ j ∈ J, 1 ≤ j ∧ j ≤ m) ∧ ∀ c, ∃ P : ℤ[X],
         L.coeff c * (J.map fun j => 1 - (ratQ : RatFunc ℚ) ^ j).prod =
-          aeval (ratQ : RatFunc ℚ) P := by
+          ev (ratQ : RatFunc ℚ) P := by
   obtain ⟨⟨i, hi⟩, hmax⟩ := hm
   have hi : ℓ (s i) = m := hi
   have hmax : ∀ k, ℓ (s k) ≤ ℓ (s i) := fun k => hi ▸ hmax ⟨k, rfl⟩
@@ -376,13 +379,13 @@ theorem chapoton {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin
   have hρi : ρ i ≠ 0 := fun h0 => by
     obtain ⟨P, hP, hP0⟩ := exists_poly_mul hs i (hρ i)
     rw [h0, zero_mul] at hP
-    exact aeval_ratQ_ne_zero (hP0 htop) hP.symm
+    exact ev_ratQ_ne_zero (hP0 htop) hP.symm
   refine ⟨_, hL, fun L' hL' => ?_, ?_, ∑ i, (nbrs s i).val.map fun k => (ℓ (s k) - ℓ (s i)).natAbs,
     fun j hj => ?_, fun c => ?_⟩
   · refine eq_of_infinite_eval_eq _ _ ((Set.infinite_range_of_injective qz_ratQ_injective).mono ?_)
     rintro _ ⟨t, rfl⟩
     exact (hL' t).trans (hL t).symm
-  · refine natDegree_vertexPoly hs (fun h => ratQ_zpow_ne_one 1 one_ne_zero ?_) hi htop hmax hρi
+  · refine natDegree_vertexPoly hs (fun h => ratQ_zpow_ne_one 1 one_ne_zero ?_) hi htop hmax hpos hρi
     rw [zpow_one]; exact Units.ext h
   · obtain ⟨i', -, hj⟩ := Multiset.mem_sum.1 hj
     obtain ⟨k, hk, rfl⟩ := Multiset.mem_map.1 hj
@@ -393,7 +396,8 @@ theorem chapoton {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin
     refine ⟨P, ?_⟩
     rw [← hP]
     congr 1
-    simp only [edgeProd, Multiset.map_sum, Multiset.prod_sum, Multiset.map_map]
-    rfl
+    rw [← Multiset.coe_mapAddMonoidHom, map_sum, Multiset.prod_sum]
+    refine prod_congr rfl fun i _ => ?_
+    rw [Multiset.coe_mapAddMonoidHom, Multiset.map_map]; rfl
 
 end MathlibExt.QEhrhartPolynomial
