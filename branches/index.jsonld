@@ -22,22 +22,6 @@
       "title": "Foth\u2013Leitner: corrected Theorem 5.7 for every n, proved in Lean"
     },
     {
-      "@id": "./claude-project-thread-cvx9e5/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-cvx9e5/_build-record.json"
-      },
-      "slug": "claude-project-thread-cvx9e5",
-      "branch": "claude/project-thread-cvx9e5",
-      "commit": "a7c9fd3658db9fe57db814db6604f357af9b0638",
-      "builtAt": "2026-12-23T02:51:56Z",
-      "pr": 17806,
-      "title": "\u03b2-decay benchmarks: allowed orbital pairs for \u2076\u2070Co and \u00b9\u00b3\u2077Cs, tritium text, four sources"
-    },
-    {
       "@id": "./claude-project-thread-8unp5j/",
       "@type": [
         "prov:Entity",
