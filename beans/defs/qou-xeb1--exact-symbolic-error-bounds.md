@@ -15,7 +15,7 @@ Owner request 2026-12-23, verbatim: "Go through and review all results in which 
 
 Thirteen O(.) terms in closed form, three explicit two-sided bounds, the isospin reading of prop:wigner-coefficient-from-channel-split corrected. Pull request 18365, merged 2026-12-23 15:12Z. Second batch started the same day.
 
-## Second batch (branch `claude/project-thread-6brteg`, waits on the owner's card)
+## Second batch (branch `claude/project-thread-6brteg`, pull request 18530, approved on the owner's card 2026-12-23 21:38Z)
 
 - [x] q-cell-fcc-deficit-closed-form, fcc-site-sum-ball-limit, virtual-subword-remark (corrected), strange-fusion remainders, volume-conjecture bounds, kashaev-surreal 1/N term
 
