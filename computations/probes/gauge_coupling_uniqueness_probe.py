@@ -117,9 +117,8 @@ def main() -> int:
 
     # Numerical evaluation at the substrate q_0 ≈ 1.110
     q_0 = sp.Float(Q_50_DIGIT_STR, 50)
-    tr_e_plus_num = float(sp.N(tr_e_plus.subs(q, q_0), 30))
-    tr_e_minus_num = float(sp.N(tr_e_minus.subs(q, q_0), 30))
-    tr_total_num = float(sp.N(tr_total.subs(q, q_0), 30))
+    tr_e_plus_num = sp.N(tr_e_plus.subs(q, q_0), 30)
+    tr_e_minus_num = sp.N(tr_e_minus.subs(q, q_0), 30)
 
     b = (
         WitnessBuilder("gauge-coupling-uniqueness-probe", engine="sympy")
@@ -140,8 +139,8 @@ def main() -> int:
         .add_parameter("e_minus_symbolic", f"({e_minus[0]}) + ({e_minus[1]})·σ")
         .add_parameter("tr_M_e_plus_symbolic", str(tr_e_plus))
         .add_parameter("tr_M_e_minus_symbolic", str(tr_e_minus))
-        .add_parameter("tr_M_e_plus_at_q0", tr_e_plus_num)
-        .add_parameter("tr_M_e_minus_at_q0", tr_e_minus_num)
+        .add_parameter("tr_M_e_plus_at_q0", str(tr_e_plus_num))
+        .add_parameter("tr_M_e_minus_at_q0", str(tr_e_minus_num))
         .add_data("symbolic_checks", {
             "completeness_residue_a": str(completeness_a),
             "completeness_residue_b": str(completeness_b),
@@ -160,14 +159,14 @@ def main() -> int:
         # and no cast. Bean qou-58zw.
             name="completeness_e_plus_plus_e_minus_eq_1",
             computed=sp.N(sp.Abs(completeness_a) + sp.Abs(completeness_b), 50),
-            expected=0.0, tolerance=1e-30,
+            expected=0, tolerance=1e-30,
             unit="|residue of (e_+ + e_-) − 1|",
             source="Idempotent completeness in H_2(q).",
         )
         .add_assertion(
             name="orthogonality_e_plus_e_minus_eq_0",
             computed=sp.N(sp.Abs(orth_a) + sp.Abs(orth_b), 50),
-            expected=0.0, tolerance=1e-30,
+            expected=0, tolerance=1e-30,
             unit="|residue of e_+ · e_-|",
             source="Central-idempotent orthogonality.",
         )
@@ -177,14 +176,14 @@ def main() -> int:
                 sp.Abs(idem_plus_a) + sp.Abs(idem_plus_b) +
                 sp.Abs(idem_minus_a) + sp.Abs(idem_minus_b), 50
             ),
-            expected=0.0, tolerance=1e-30,
+            expected=0, tolerance=1e-30,
             unit="|sum of (e_±² − e_±) residues|",
             source="e_+² = e_+ and e_-² = e_-.",
         )
         .add_assertion(
             name="tr_M_e_minus_nonzero_at_q_0",
-            computed=1.0 if abs(tr_e_minus_num) > 1e-6 else 0.0,
-            expected=1.0, tolerance=0.0,
+            computed=1 if sp.Abs(tr_e_minus_num) > sp.Rational(1, 10**6) else 0,
+            expected=1, tolerance=0,
             unit="boolean (1 = singlet-coupling is non-degenerate)",
             source=(
                 "tr_M(e_-) is the scalar multiplier in the "

@@ -33,6 +33,7 @@ No fit; consumes the canonical deuteron LP-dual witness; audit-only.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import json
 import pathlib
 
@@ -52,10 +53,11 @@ def main():
     W = json.loads(SDP.read_text(encoding="utf-8"))
     parts = [tuple(int(x) for x in p.strip("()").rstrip(",").split(",") if x.strip())
              for p in W["data"]["partitions"]]
-    ystar = W["data"]["lp"]["y_star"]
-    ystar_str = W["data"]["lp"].get("y_star_str") or [None] * len(ystar)
-    active = set(W["data"]["lp"]["active_set"])
-    dgap = W["data"]["lp"].get("duality_gap")
+    lp_data = W["data"]["lp"]
+    ystar_str = lp_data["y_star_str"]
+    ystar_dec = [Decimal(s) for s in ystar_str]
+    active = set(lp_data["active_set"])
+    dgap_str = lp_data["duality_gap_str"]
 
     rows_data = []
     print(f"{'block':<16}{'rows':>4}{'cols':>5}{'n(λ)':>5}{'chir':>5}{'y_star':>9}{'active':>7}")
@@ -64,10 +66,10 @@ def main():
         chir = (-1) ** (n % 2)
         act = i in active
         rows_data.append({"block": list(lam), "rows": r, "cols": c, "n_lambda": n,
-                          "chirality": chir, "y_star": ystar[i],
+                          "chirality": chir, "y_star": ystar_str[i],
                           "y_star_str": ystar_str[i], "active": act,
                           "self_conjugate": lam == conj(lam)})
-        print(f"{str(list(lam)):<16}{r:>4}{c:>5}{n:>5}{chir:>+5}{ystar[i]:>9.3f}"
+        print(f"{str(list(lam)):<16}{r:>4}{c:>5}{n:>5}{chir:>+5}{float(ystar_dec[i]):>9.3f}"
               f"{'YES' if act else 'no':>7}")
 
     # separating-rule tests
@@ -80,7 +82,7 @@ def main():
 
     fully_anti = next(d for d in rows_data if d["block"] == [1, 1, 1, 1, 1, 1])
     fully_sym = next(d for d in rows_data if d["block"] == [6])
-    most_active = max(rows_data, key=lambda d: d["y_star"])
+    most_active = max(rows_data, key=lambda d: Decimal(d["y_star_str"]))
     pauli_endpoints_ok = (not fully_anti["active"]) and fully_sym["active"]
     any_clean_rule = any(s["cleanly_separates"] for s in sep.values())
 
@@ -89,10 +91,10 @@ def main():
         print(f"  {k:10s}: active={s['active_values']}  inactive={s['inactive_values']}  "
               f"clean={s['cleanly_separates']}")
     print(f"\n  Pauli endpoints consistent ([6] active & [1⁶] inactive): {pauli_endpoints_ok}")
-    print(f"  most-active block: {most_active['block']} (y_star {most_active['y_star']:.1f}, "
+    print(f"  most-active block: {most_active['block']} (y_star {float(Decimal(most_active['y_star_str'])):.1f}, "
           f"n(λ)={most_active['n_lambda']}) — near-antisymmetric yet most active ⇒ "
           f"no symmetry gradient")
-    print(f"  deuteron LP duality_gap = {dgap} (≫0 ⇒ degenerate; shadow-price magnitudes unreliable)")
+    print(f"  deuteron LP duality_gap = {dgap_str} (≫0 ⇒ degenerate; shadow-price magnitudes unreliable)")
 
     # The verdict follows the measurements above (bean qou-ncyx, 2026-12-22).
     # It used to be one fixed string naming [1^6] and [3,2,1] as inactive; after
@@ -115,8 +117,8 @@ def main():
         + (" — consistent with lever-2's Pauli reading. " if pauli_endpoints_ok else
            " — the Pauli-endpoint agreement does NOT hold on this LP. ")
         + f"The most active block is {most_active['block']} "
-        f"(y_star {most_active['y_star']:.3f}). (4) The recorded LP duality_gap is "
-        f"{dgap}, so shadow-price magnitudes are not relied on. The block active set "
+        f"(y_star {float(Decimal(most_active['y_star_str'])):.3f}). (4) The recorded LP duality_gap is "
+        f"{dgap_str}, so shadow-price magnitudes are not relied on. The block active set "
         "is NOT lever-2's bond-occupancy answer."
     )
     print("\nVERDICT:", verdict)
@@ -135,7 +137,7 @@ def main():
         "pauli_endpoints_consistent": pauli_endpoints_ok,
         "any_clean_block_rule": any_clean_rule,
         "most_active_block": most_active["block"],
-        "deuteron_lp_duality_gap": dgap,
+        "deuteron_lp_duality_gap": dgap_str,
         "connection_holds": False,
         "verdict": verdict,
     }

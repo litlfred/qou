@@ -80,11 +80,11 @@ def main() -> int:
     )
 
     # Numerical eigenvalues at q_0
-    lam_plus_q0 = float(sp.N(q.subs(q, q_0), 30))
-    lam_minus_q0 = float(sp.N(-qi.subs(q, q_0), 30))
+    lam_plus_q0 = sp.N(q.subs(q, q_0), 30)
+    lam_minus_q0 = sp.N(-qi.subs(q, q_0), 30)
     # Verify (λ − q)(λ + q⁻¹) = 0 at each
-    check_plus = float(sp.N(((q - q) * (q + qi)).subs(q, q_0), 30))
-    check_minus = float(sp.N(((-qi - q) * (-qi + qi)).subs(q, q_0), 30))
+    check_plus = sp.N(((q - q) * (q + qi)).subs(q, q_0), 50)
+    check_minus = sp.N(((-qi - q) * (-qi + qi)).subs(q, q_0), 50)
 
     # Claim 2 — Schur-Weyl partition counts for n in {2..8}
     sw_rows = []
@@ -119,8 +119,8 @@ def main() -> int:
         )
         .set_content_block("cor:archimedean-knot-eigenbasis")
         .add_parameter("q_0_50dps", str(q_0))
-        .add_parameter("eigenvalue_plus_at_q_0", lam_plus_q0)
-        .add_parameter("eigenvalue_minus_at_q_0", lam_minus_q0)
+        .add_parameter("eigenvalue_plus_at_q_0", str(lam_plus_q0))
+        .add_parameter("eigenvalue_minus_at_q_0", str(lam_minus_q0))
         .add_parameter("quadratic_expanded", str(expanded))
         .add_data("schur_weyl_partition_counts", sw_rows)
         .add_data("structural_claims_not_probed", [
@@ -129,8 +129,8 @@ def main() -> int:
         ])
         .add_assertion(
             name="braiding_quadratic_matches_c_sq_minus_h_c_minus_1",
-            computed=float(sp.N(eigenvalue_quadratic_residue)),
-            expected=0.0, tolerance=1e-30,
+            computed=sp.N(eigenvalue_quadratic_residue, 50),
+            expected=0, tolerance=1e-30,
             unit="|residue of (c − q)(c + q⁻¹) − (c² − (q − q⁻¹)c − 1)|",
             source=(
                 "Claim 1: R-matrix eigenvalues are q and −q⁻¹ "
@@ -139,8 +139,8 @@ def main() -> int:
         )
         .add_assertion(
             name="schur_weyl_two_part_partition_counts",
-            computed=1.0 if sw_count_correct else 0.0,
-            expected=1.0, tolerance=0.0,
+            computed=1 if sw_count_correct else 0,
+            expected=1, tolerance=0,
             unit="boolean (1 = all counts = ⌊n/2⌋ + 1 for n=2..8)",
             source=(
                 "Claim 2: V^⊗n decomposes by H_n(q) Schur–Weyl into "
@@ -150,8 +150,8 @@ def main() -> int:
         )
         .add_assertion(
             name="eigenvalues_root_quadratic_at_q_0",
-            computed=abs(check_plus) + abs(check_minus),
-            expected=0.0, tolerance=1e-20,
+            computed=sp.N(sp.Abs(check_plus) + sp.Abs(check_minus), 50),
+            expected=0, tolerance=1e-20,
             unit="|(λ − q)(λ + q⁻¹) at λ = q| + |…at λ = −q⁻¹| at q_0",
             source="Direct evaluation of the root quadratic at q_0.",
         )

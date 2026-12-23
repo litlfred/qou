@@ -90,7 +90,6 @@ def main() -> int:
     s1_h3, s2_h3 = sigmas_21_h3
     beta_single_h3 = s1_h3 * (s2_h3 ** (-1)) * s1_h3 * (s2_h3 ** (-1))
     chi_21_single_mp = sum(beta_single_h3[i, i] for i in range(dim_21_h3))
-    chi_21_single_num = float(chi_21_single_mp)
 
     # === Single-component squares for reference ===
     # The 1-dim blocks (3) and (1^3) carry a 1-dim disjoint product,
@@ -98,9 +97,9 @@ def main() -> int:
     # squaring at those blocks (no independent matrix check is
     # possible).  We record these expected products for the witness
     # data block; the structural check below is at the H_6 level.
-    chi_3_bor2_expected = float(chi_3_single ** 2)
-    chi_21_bor2_expected = chi_21_single_num ** 2
-    chi_alt_bor2_expected = float(chi_alt_single ** 2)
+    chi_3_bor2_expected = chi_3_single ** 2
+    chi_21_bor2_expected = chi_21_single_mp ** 2
+    chi_alt_bor2_expected = chi_alt_single ** 2
 
     # === GENUINE Brunnian-decoupling witness: H_6 Hoefsmit ===
     # Per Copilot follow-up review on PR #818: the original
@@ -204,24 +203,24 @@ def main() -> int:
         )
         .set_content_block("cor:knot-factor-borromean-composite")
         .add_parameter("q_0_50dps", str(q_0))
-        .add_parameter("chi_3_single_4_1", float(chi_3_single))
+        .add_parameter("chi_3_single_4_1", mp.nstr(chi_3_single, 30))
         .add_parameter("chi_21_single_4_1_at_q0",
-                       chi_21_single_num)
-        .add_parameter("chi_alt_single_4_1", float(chi_alt_single))
+                       mp.nstr(chi_21_single_mp, 30))
+        .add_parameter("chi_alt_single_4_1", mp.nstr(chi_alt_single, 30))
         .add_parameter("chi_33_h6_direct_trace_at_q0",
-                       float(chi_33_h6_trace))
+                       mp.nstr(chi_33_h6_trace, 30))
         .add_parameter("chi_33_h6_branching_predicted",
-                       float(chi_33_h6_predicted))
-        .add_parameter("chi_33_h6_residue", chi_33_h6_residue)
+                       mp.nstr(chi_33_h6_predicted, 30))
+        .add_parameter("chi_33_h6_residue", mp.nstr(chi_33_h6_residue, 30))
         .add_parameter("chi_42_h6_direct_trace_at_q0",
-                       float(chi_42_h6_trace))
+                       mp.nstr(chi_42_h6_trace, 30))
         .add_parameter("chi_42_h6_branching_predicted",
-                       float(chi_42_h6_predicted))
-        .add_parameter("chi_42_h6_residue", chi_42_h6_residue)
+                       mp.nstr(chi_42_h6_predicted, 30))
+        .add_parameter("chi_42_h6_residue", mp.nstr(chi_42_h6_residue, 30))
         .add_data("brunnian_decoupling_k2_expected", {
-            "chi_3_Bor_2": float(chi_3_bor2_expected),
-            "chi_21_Bor_2_single_squared": chi_21_bor2_expected,
-            "chi_alt_Bor_2": float(chi_alt_bor2_expected),
+            "chi_3_Bor_2": mp.nstr(chi_3_bor2_expected, 30),
+            "chi_21_Bor_2_single_squared": mp.nstr(chi_21_bor2_expected, 30),
+            "chi_alt_Bor_2": mp.nstr(chi_alt_bor2_expected, 30),
             "rule": "χ_λ(β_Bor_k) = ∏_i χ_λ(β_{4_1}^(i))  on each λ",
         })
         .add_data("h6_lr_branching_predictions", {
@@ -232,7 +231,7 @@ def main() -> int:
                 {"mu": "(2,1)", "nu": "(2,1)", "c_mu_nu": 1,
                  "dim_block": 4},
             ],
-            "lambda_3_3_predicted_trace": float(chi_33_h6_predicted),
+            "lambda_3_3_predicted_trace": mp.nstr(chi_33_h6_predicted, 30),
             "lambda_4_2_dim": dim_42,
             "lambda_4_2_branching": [
                 {"mu": "(3)", "nu": "(3)", "c_mu_nu": 1,
@@ -244,7 +243,7 @@ def main() -> int:
                 {"mu": "(2,1)", "nu": "(2,1)", "c_mu_nu": 1,
                  "dim_block": 4},
             ],
-            "lambda_4_2_predicted_trace": float(chi_42_h6_predicted),
+            "lambda_4_2_predicted_trace": mp.nstr(chi_42_h6_predicted, 30),
             "lambda_4_2_predicted_trace_note": (
                 "Predicted = (1 + χ_(2,1))² ≈ (1 − 0.9107)² ≈ 0.0080.  "
                 "Tight test — random arithmetic on a product of 8 "
@@ -263,7 +262,7 @@ def main() -> int:
         .add_assertion(
             name="chi_33_h6_decoupling_matches_lr_branching",
             computed=chi_33_h6_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=1e-40,
             unit=(
                 "|tr_H6 ρ_(3,3)(β_Bor_2) − Σ_(μ,ν) c^(3,3)_{μν} "
                 "χ_μ(β_{4_1}) χ_ν(β_{4_1})|"
@@ -281,7 +280,7 @@ def main() -> int:
         .add_assertion(
             name="chi_42_h6_decoupling_matches_lr_branching",
             computed=chi_42_h6_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=1e-40,
             unit=(
                 "|tr_H6 ρ_(4,2)(β_Bor_2) − (1 + χ_(2,1))²|"
             ),

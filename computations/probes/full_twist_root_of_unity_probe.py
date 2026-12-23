@@ -141,12 +141,18 @@ def main() -> int:
                     inv_sum_dim += d
                     inv_sum_dim_sq += d * d
             # Ratio of |S_n|: invariant fraction of the regular rep.
-            ratio_Sn = (inv_sum_dim_sq / per_n["Sn_order_factorial"]
-                        if per_n["Sn_order_factorial"] else 0)
+            from decimal import Decimal, localcontext
+            with localcontext() as _ctx:
+                _ctx.prec = 30
+                ratio_Sn = (
+                    Decimal(inv_sum_dim_sq) / Decimal(per_n["Sn_order_factorial"])
+                    if per_n["Sn_order_factorial"] else Decimal(0)
+                )
+                ratio_Sn_str = str(+ratio_Sn)
             per_n["by_root_of_unity"][ell] = {
                 "invariant_sum_dim": inv_sum_dim,
                 "invariant_sum_dim_sq": inv_sum_dim_sq,
-                "ratio_in_Sn": ratio_Sn,
+                "ratio_in_Sn": ratio_Sn_str,
                 "invariant_blocks": inv_lambdas,
             }
             lam_summary = ", ".join(
@@ -155,7 +161,7 @@ def main() -> int:
             )
             if len(inv_lambdas) > 6:
                 lam_summary += ", ..."
-            print(f"  {ell:>4}{inv_sum_dim_sq:>14}{ratio_Sn:>14.4f}  "
+            print(f"  {ell:>4}{inv_sum_dim_sq:>14}{float(ratio_Sn):>14.4f}  "
                   f"{lam_summary}")
         findings[n] = per_n
 

@@ -232,19 +232,19 @@ def main():
 
     m_H_W_baseline = m_W * (P_dict[4] / P_dict[2]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
     m_H_Z_baseline = m_Z * (P_dict[4] / P_dict[3]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
-    dev_W = float((m_H_W_baseline - m_H_measured) / m_H_measured * 100)
-    dev_Z = float((m_H_Z_baseline - m_H_measured) / m_H_measured * 100)
+    dev_W = (m_H_W_baseline - m_H_measured) / m_H_measured * 100
+    dev_Z = (m_H_Z_baseline - m_H_measured) / m_H_measured * 100
 
     # "Required correction" to close each anchor's residual:
-    factor_W = float(m_H_measured / m_H_W_baseline)
-    factor_Z = float(m_H_measured / m_H_Z_baseline)
-    print(f"  Baseline residuals: W = {dev_W:+.4f}%, Z = {dev_Z:+.4f}%")
+    factor_W = m_H_measured / m_H_W_baseline
+    factor_Z = m_H_measured / m_H_Z_baseline
+    print(f"  Baseline residuals: W = {float(dev_W):+.4f}%, Z = {float(dev_Z):+.4f}%")
     print(f"  Required multiplier from baseline → measured:")
-    print(f"    W: {factor_W:.6f} (anchor underestimates; need +{(factor_W-1)*100:+.4f}%)")
-    print(f"    Z: {factor_Z:.6f} (anchor overestimates; need {(factor_Z-1)*100:+.4f}%)")
+    print(f"    W: {float(factor_W):.6f} (anchor underestimates; need +{float((factor_W-1)*100):+.4f}%)")
+    print(f"    Z: {float(factor_Z):.6f} (anchor overestimates; need {float((factor_Z-1)*100):+.4f}%)")
     print()
-    print(f"  Mean factor: {(factor_W + factor_Z) / 2:.6f}")
-    print(f"  W/Z asymmetry: {(factor_W - factor_Z) * 100:+.4f}%")
+    print(f"  Mean factor: {float((factor_W + factor_Z) / 2):.6f}")
+    print(f"  W/Z asymmetry: {float((factor_W - factor_Z) * 100):+.4f}%")
     print()
 
     # Bridge candidates: structural cross-algebra factors that might fit
@@ -252,8 +252,8 @@ def main():
     print("§5. Structural bridge candidates (no fitting)")
     print("=" * 80)
     print()
-    print(f"  Required factor from W: {factor_W:.6f}")
-    print(f"  Required factor from Z: {factor_Z:.6f}")
+    print(f"  Required factor from W: {float(factor_W):.6f}")
+    print(f"  Required factor from Z: {float(factor_Z):.6f}")
     print()
     print(f"  Bridge candidate                            value      W-gap%    Z-gap%")
     print(f"  ----------------------------------------- ---------- --------- ---------")
@@ -281,13 +281,13 @@ def main():
                 val_mp = mpf("1")
         else:
             val_mp = mpf(int(val.p)) / mpf(int(val.q))
-        gap_W = float((val_mp - factor_W) * 100)
-        gap_Z = float((val_mp - factor_Z) * 100)
+        gap_W = (val_mp - factor_W) * 100
+        gap_Z = (val_mp - factor_Z) * 100
         match = ""
-        if abs(gap_W) < 0.5 and abs(gap_Z) < 0.5:
+        if abs(gap_W) < mpf("0.5") and abs(gap_Z) < mpf("0.5"):
             match = "  ← potential match"
-            structural_matches.append((name, float(val_mp)))
-        print(f"  {name:<42} {float(val_mp):>10.6f} {gap_W:+8.4f}%  {gap_Z:+8.4f}%{match}")
+            structural_matches.append((name, val_mp))
+        print(f"  {name:<42} {float(val_mp):>10.6f} {float(gap_W):+8.4f}%  {float(gap_Z):+8.4f}%{match}")
     print()
 
     # =====================================================================
@@ -301,7 +301,7 @@ def main():
         print(f"  Found {len(structural_matches)} structural candidate(s)")
         print(f"  within 0.5% of the required factor for both anchors:")
         for name, val in structural_matches:
-            print(f"    - {name}: {val:.6f}")
+            print(f"    - {name}: {float(val):.6f}")
         print()
         print("  These are CANDIDATES, not derivations. A categorical")
         print("  justification is required before any could be admitted")
@@ -331,12 +331,12 @@ def main():
     print(f"  W-anchor m_W/m_Z required for prediction agreement:")
     # From higgsMassFormula matching higgsMassFromZ:
     #   m_W · (P_4/P_2) = m_Z · (P_4/P_3)   ⇒   m_W/m_Z = P_2/P_3
-    expected_WZ = float(P_dict[2] / P_dict[3])
-    observed_WZ = float(m_W / m_Z)
-    print(f"    expected:  P_2/P_3 at substrate = {expected_WZ:.6f}")
-    print(f"    observed:  m_W/m_Z (PDG)         = {observed_WZ:.6f}")
-    print(f"    ratio:     {observed_WZ/expected_WZ:.6f}")
-    print(f"    gap:       {(observed_WZ - expected_WZ)/expected_WZ*100:+.4f}%   (relative)")
+    expected_WZ = P_dict[2] / P_dict[3]
+    observed_WZ = m_W / m_Z
+    print(f"    expected:  P_2/P_3 at substrate = {float(expected_WZ):.6f}")
+    print(f"    observed:  m_W/m_Z (PDG)         = {float(observed_WZ):.6f}")
+    print(f"    ratio:     {float(observed_WZ/expected_WZ):.6f}")
+    print(f"    gap:       {float((observed_WZ - expected_WZ)/expected_WZ*100):+.4f}%   (relative)")
     print()
     print("  → The W/Z anchor asymmetry IS the residual.")
     print("    Per Path A: this gap reflects the SM electroweak mixing")
@@ -344,6 +344,8 @@ def main():
     print("    formula alone does not capture. Closure requires substrate")
     print("    derivation of v (declined 2026-05-08 by policy).")
     print()
+
+    wz_asym_pct = (m_H_Z_baseline - m_H_W_baseline) / m_H_W_baseline * 100
 
     # Witness
     witness = {
@@ -370,16 +372,15 @@ def main():
             "source": "PR #1159 categorical Higgs mass formula",
         },
         "baseline_residuals": {
-            "W_anchor_deviation_percent": dev_W,
-            "Z_anchor_deviation_percent": dev_Z,
-            "required_factor_W": factor_W,
-            "required_factor_Z": factor_Z,
-            "WZ_asymmetry_percent": float((m_H_Z_baseline - m_H_W_baseline) /
-                                          m_H_W_baseline * 100),
+            "W_anchor_deviation_percent": mp.nstr(dev_W, 30),
+            "Z_anchor_deviation_percent": mp.nstr(dev_Z, 30),
+            "required_factor_W": mp.nstr(factor_W, 30),
+            "required_factor_Z": mp.nstr(factor_Z, 30),
+            "WZ_asymmetry_percent": mp.nstr(wz_asym_pct, 30),
         },
         "structural_candidates_searched": [name for name, _ in candidates],
         "candidates_within_0_5_percent": [
-            {"name": name, "value": val} for name, val in structural_matches
+            {"name": name, "value": mp.nstr(val, 30)} for name, val in structural_matches
         ],
         "verdict": (
             f"Found {len(structural_matches)} structural candidates within "
@@ -393,9 +394,9 @@ def main():
         "fundamental_obstruction": (
             "Higgs prediction consistency requires m_W/m_Z = P_2/P_3 "
             "(from PR #1159 theorem higgs_W_Z_predictions_consistent_hypothesis). "
-            f"Observed m_W/m_Z = {float(m_W/m_Z):.6f}; "
-            f"predicted P_2/P_3 = {expected_WZ:.6f}; "
-            f"relative gap = {(float(m_W/m_Z) - expected_WZ)/expected_WZ*100:.4f}%. "
+            f"Observed m_W/m_Z = {float(observed_WZ):.6f}; "
+            f"predicted P_2/P_3 = {float(expected_WZ):.6f}; "
+            f"relative gap = {float((observed_WZ - expected_WZ)/expected_WZ*100):.4f}%. "
             "This ~1.1% gap IS the W/Z anchor asymmetry seen as the Higgs "
             "residual — reflecting SM electroweak mixing not in the H_2(q) "
             "trace formula."

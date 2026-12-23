@@ -147,35 +147,42 @@ def main():
     print(f"{'candidate C_6':<45} {'value':>14} {'dev':>14}")
     print("-" * 75)
     results = []
+    results_mp = []
     for label, val in C_6_candidates:
-        dev = float((val - C_6_target) / C_6_target * 100)
+        dev = (val - C_6_target) / C_6_target * 100
         marker = "  ★★★ <5%" if abs(dev) < 5 else "  ★★ <20%" if abs(dev) < 20 else ""
-        print(f"{label:<45} {float(val):>14.4f} {dev:>+13.2f}%{marker}")
-        results.append({"label": label, "value": float(val), "dev_pct": dev})
+        print(f"{label:<45} {float(val):>14.4f} {float(dev):>+13.2f}%{marker}")
+        entry = {"label": label, "value": mp.nstr(val, 30), "dev_pct": mp.nstr(dev, 30)}
+        results.append(entry)
+        results_mp.append((entry, val, dev))
 
-    sorted_results = sorted(results, key=lambda r: abs(r["dev_pct"]))
+    sorted_pairs = sorted(results_mp, key=lambda item: abs(item[2]))
     print("\n" + "=" * 80)
     print("BEST 5 matches:")
     print("=" * 80)
-    for i, r in enumerate(sorted_results[:5]):
-        print(f"  {i+1}. {r['label']:<45} dev = {r['dev_pct']:+.2f}%")
+    for i, (r, _v, d) in enumerate(sorted_pairs[:5]):
+        print(f"  {i+1}. {r['label']:<45} dev = {float(d):+.2f}%")
 
     # Verify cross-anchor consistency with best match
-    best = sorted_results[0]
-    if abs(best["dev_pct"]) < 5:
-        print(f"\n✓ Best candidate {best['label']} = {best['value']:.4f}")
+    best, best_val, best_dev = sorted_pairs[0]
+    if abs(best_dev) < 5:
+        print(f"\n✓ Best candidate {best['label']} = {float(best_val):.4f}")
         print(f"  Refined formula: m_H = m_W · (P_4/P_2) · (6/5) · (1-h^4·2G) · (1+h^6·C_6)")
-        C_6_best = mpf(best["value"])
+        C_6_best = best_val
         h6_factor = 1 + H_0 ** 6 * C_6_best
         m_H_with_h6_W = m_H_no_h6_from_W * h6_factor
         m_H_with_h6_Z = m_H_no_h6_from_Z * h6_factor
-        print(f"\n  Verification with C_6 = {best['value']}:")
+        print(f"\n  Verification with C_6 = {float(best_val)}:")
         print(f"    From m_W: {float(m_H_with_h6_W):.6f} GeV (dev {float((m_H_with_h6_W - M_H_GEV)/M_H_GEV*100):+.4f}%)")
         print(f"    From m_Z: {float(m_H_with_h6_Z):.6f} GeV (dev {float((m_H_with_h6_Z - M_H_GEV)/M_H_GEV*100):+.4f}%)")
     else:
         print(f"\n✗ No close structural match for C_6 ≈ {float(C_6_target):.2f}")
         print(f"  The W/Z anchor inconsistency (Δ = {float(C_6_from_W - C_6_from_Z):.2f}) likely indicates")
         print(f"  the residual has multiple terms, not a single h^6 coefficient")
+
+    dev_W_pct = (m_H_no_h6_from_W - M_H_GEV) / M_H_GEV * 100
+    dev_Z_pct = (m_H_no_h6_from_Z - M_H_GEV) / M_H_GEV * 100
+    anchor_diff = C_6_from_W - C_6_from_Z
 
     # Witness
     witness = {
@@ -194,24 +201,24 @@ def main():
             "VOL_B3": str(VOL_B3),
         },
         "predictions_without_h6": {
-            "from_W_GeV": float(m_H_no_h6_from_W),
-            "from_Z_GeV": float(m_H_no_h6_from_Z),
-            "measured_GeV": float(M_H_GEV),
-            "dev_W_pct": float((m_H_no_h6_from_W - M_H_GEV) / M_H_GEV * 100),
-            "dev_Z_pct": float((m_H_no_h6_from_Z - M_H_GEV) / M_H_GEV * 100),
+            "from_W_GeV": mp.nstr(m_H_no_h6_from_W, 30),
+            "from_Z_GeV": mp.nstr(m_H_no_h6_from_Z, 30),
+            "measured_GeV": mp.nstr(M_H_GEV, 30),
+            "dev_W_pct": mp.nstr(dev_W_pct, 30),
+            "dev_Z_pct": mp.nstr(dev_Z_pct, 30),
         },
         "required_C_6": {
-            "from_W": float(C_6_from_W),
-            "from_Z": float(C_6_from_Z),
-            "average_target": float(C_6_target),
-            "anchor_difference": float(C_6_from_W - C_6_from_Z),
-            "anchors_consistent": bool(abs(float(C_6_from_W - C_6_from_Z)) < 50),
+            "from_W": mp.nstr(C_6_from_W, 30),
+            "from_Z": mp.nstr(C_6_from_Z, 30),
+            "average_target": mp.nstr(C_6_target, 30),
+            "anchor_difference": mp.nstr(anchor_diff, 30),
+            "anchors_consistent": bool(abs(anchor_diff) < 50),
         },
         "candidates": results,
         "best_match": best,
         "verdict": (
-            f"Best candidate: {best['label']} = {best['value']:.4f}, "
-            f"dev {best['dev_pct']:+.2f}% from required"
+            f"Best candidate: {best['label']} = {float(best_val):.4f}, "
+            f"dev {float(best_dev):+.2f}% from required"
         ),
         "interpretation": (
             "If a clean substrate-natural C_6 matches AND W/Z anchors give "

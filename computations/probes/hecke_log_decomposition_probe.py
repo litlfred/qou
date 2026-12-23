@@ -78,11 +78,11 @@ def main() -> int:
 
         results.append({
             "label": label,
-            "q": float(q),
-            "h": float(h),
-            "hbar_q": float(hbar_q),
-            "factorisation_residue": factor_residue,
-            "log_form_residue": log_residue,
+            "q": mp.nstr(q, 30),
+            "h": mp.nstr(h, 30),
+            "hbar_q": mp.nstr(hbar_q, 30),
+            "factorisation_residue": mp.nstr(factor_residue, 30),
+            "log_form_residue": mp.nstr(log_residue, 30),
         })
 
     (
@@ -98,14 +98,14 @@ def main() -> int:
         .set_content_block("prop:hecke-log-decomposition")
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
         .add_parameter("max_factorisation_residue",
-                       float(max_factor_residue))
+                       mp.nstr(max_factor_residue, 30))
         .add_parameter("max_log_form_residue",
-                       float(max_log_residue))
+                       mp.nstr(max_log_residue, 30))
         .add_data("per_q_value_results", results)
         .add_assertion(
             name="factorisation_h_equals_hbar_q_times_q_plus_1",
             computed=max_factor_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=1e-40,
             unit="max over {q_0, 1.5, 2} of |h − ℏ_q · (q+1)|",
             source=(
                 "Direct algebraic chain: h = (q²−1)/q "
@@ -115,7 +115,7 @@ def main() -> int:
         .add_assertion(
             name="log_decomposition_identity",
             computed=max_log_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=1e-40,
             unit=(
                 "max over {q_0, 1.5, 2} of "
                 "|log(1/h) − log(1/ℏ_q) + log(1+q)|"
@@ -132,10 +132,10 @@ def main() -> int:
     print()
     print(f"{'test':<25} {'q':<10} {'h':<15} {'ℏ_q':<15} {'factor_res':<12} {'log_res':<12}")
     for r in results:
-        print(f"  {r['label']:<23} {float(r['q']):<10.6f} "
-              f"{float(r['h']):<15.10f} {float(r['hbar_q']):<15.10f} "
-              f"{float(r['factorisation_residue']):<12.2e} "
-              f"{float(r['log_form_residue']):<12.2e}")
+        print(f"  {r['label']:<23} {float(mp.mpf(r['q'])):<10.6f} "
+              f"{float(mp.mpf(r['h'])):<15.10f} {float(mp.mpf(r['hbar_q'])):<15.10f} "
+              f"{float(mp.mpf(r['factorisation_residue'])):<12.2e} "
+              f"{float(mp.mpf(r['log_form_residue'])):<12.2e}")
     return 0
 
 
