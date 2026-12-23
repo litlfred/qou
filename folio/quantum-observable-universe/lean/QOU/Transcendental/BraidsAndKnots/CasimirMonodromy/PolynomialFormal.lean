@@ -2,6 +2,7 @@ import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.GenericPoints
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirCoeff
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.PolynomialWeyl
 import BraidKnotOctonion.RowsGeneric
+import MathlibExt.FormalIntertwine
 
 /-!
 # Toledano Laredo's theorem on polynomials, over the fractions of power series
@@ -50,10 +51,6 @@ theorem sK_notRoot (n : ℕ) (hn : 0 < n) : (sK ^ 2) ^ n ≠ 1 := fun e => by
   have h2 := congrArg (ev zero_le_one hI) h1
   rw [map_pow, map_pow, map_one, ev_sS, sC_sq] at h2
   exact notRoot_of_im (h := Complex.I) (by simp) n hn h2
-
-/-- The operator over `ℂ⟦h⟧` with the coefficients `c n` of `hⁿ`. -/
-noncomputable def expand {ι : Type*} [Fintype ι] [DecidableEq ι] (c : ℕ → Module.End ℂ (ι → ℂ)) : Module.End ℂ⟦X⟧ (ι → ℂ⟦X⟧) :=
-  ofEnt fun a b => mk fun n => ent (c n) a b
 
 variable {m n : ℕ}
 
