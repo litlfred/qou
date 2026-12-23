@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Artin: generators of the pure braid group (cited in the h^4 trace law)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-22T23:56:00Z
-updated_at: 2026-12-23T00:20:00Z
+updated_at: 2026-12-23T02:32:00Z
 parent: qou-pcit
 ---
 Owner direction, 2026-12-22 22:52Z, verbatim: "There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories"; and 21:59Z: "No exceptions. Do everything as general as possible".
@@ -19,3 +19,6 @@ Claimed by thread "Prove all temporarily approved results".
 PROVED, standard axioms, branch claude/project-thread-u2h2qw at e7749a6762; the PR waits for an owner card. `QOU.BraidsAndKnots.PureBraid.ker_braidPerm_eq_closure` (every n), `mem_commutator_iff` (linking numbers read the abelianisation), `trace_h4_law_P₃` (the trace law with no hypothesis on the group).
 
 Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread "Prove all temporarily approved results", session_01Qmmkt7CddvgCYLFbNcztr4.
+
+## Done (2026-12-23)
+Merged to main in PR 17834 at 01:34Z (owner card 2026-12-23 00:23Z, "Open it, merge when checks pass"). Issue 17833.
