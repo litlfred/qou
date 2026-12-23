@@ -1,15 +1,14 @@
 ---
 # qou-aq9i
-$schema: bean/1.0.0
 title: '[TOOLS T11] Reconcile and retire 8 forked scripts, 3 forked pipeline modules and lake-cache-refresh.yml'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-22T09:17:44Z
+updated_at: 2026-12-23T03:09:15Z
 parent: qou-k3er
 ---
 
@@ -79,3 +78,7 @@ Next: lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need plat
 - 9 qa-agent-entry.ts: platform copy has the fork's guards (tests ported); qou PR 17871 makes qou's a wrapper that installs the Lean layer first (library-Lean blocks keep lean + lean_statement), fork + 2 tests to fsh-guts.
 - 10 lake-cache-refresh.yml: not a fork — no platform copy exists (cat-harness-tools and sci carry no lake-cache workflow). It is dispatch-only and its cleanup job only reports prune candidates, never deletes (lines 134–209). Stays qou's own, like lean-build-bg.sh. No change.
 - Open PRs with the merge steward: 17770, 17853, 17863, 17871. Close this bean when they merge.
+
+
+## 2026-12-23 03:30Z — closed
+All four PRs merged: 17770, 17853, 17863, 17871. Every file on the T11 list is a wrapper over the platform, retired to fsh-guts, or (lake-cache-refresh.yml) recorded as qou's own. Thread "Catch unresolved value tokens in rendering".
