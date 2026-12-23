@@ -49,12 +49,12 @@ POINTS = [
 Z_GRID = [mp.mpf("0"), mp.mpf("0.1"), mp.mpf("0.25")]
 
 
-def shift_check(b) -> float:
+def shift_check(b):
     """Local shift-equation residual at this b (gates the row)."""
     z = mp.mpf("0.13")
     lhs = phi_b(z - mp.mpc(0, 1) * b / 2, b) / phi_b(z + mp.mpc(0, 1) * b / 2, b)
     tgt = 1 + mp.e ** (2 * mp.pi * b * z)
-    return float(mp.fabs(lhs - tgt) / mp.fabs(tgt))
+    return mp.fabs(lhs - tgt) / mp.fabs(tgt)
 
 
 def main() -> int:
@@ -76,42 +76,43 @@ def main() -> int:
     )
     wb.set_content_block("prop:phi-b-unitary-bar-odd")
     rows = []
-    max_shift_err = 0.0
-    max_unimod_err = 0.0
-    max_special_err = 0.0
+    max_shift_err = mp.mpf(0)
+    max_unimod_err = mp.mpf(0)
+    max_special_err = mp.mpf(0)
     ok_all = True
     for label, b2 in POINTS:
         b = mp.sqrt(b2)
         q = mp.e ** (2 * mp.pi * mp.mpc(0, 1) * b2)
         err = shift_check(b)
-        gate = err < 1e-15
+        gate = err < mp.mpf("1e-15")
         ok_all = ok_all and gate
         print(f"\n  {label}:  b = {mp.nstr(b, 10)},  q = {mp.nstr(q, 8)}")
-        print(f"     shift-equation gate at this b: rel.err {err:.1e}  {'OK' if gate else 'FAIL'}")
+        print(f"     shift-equation gate at this b: rel.err {float(err):.1e}  {'OK' if gate else 'FAIL'}")
         # special value Φ_b(0) vs ±e^{iπ(b²+b⁻²)/24}
         v0 = phi_b(0, b)
         cand = mp.e ** (mp.mpc(0, 1) * mp.pi * (b2 + 1 / b2) / 24)
-        ep = float(mp.fabs(v0 - cand) / mp.fabs(cand))
-        em = float(mp.fabs(v0 + cand) / mp.fabs(cand))
+        ep = mp.fabs(v0 - cand) / mp.fabs(cand)
+        em = mp.fabs(v0 + cand) / mp.fabs(cand)
         sign = "+" if ep < em else "−"
+        sp_err = min(ep, em)
         print(f"     Φ_b(0) = {mp.nstr(v0, 16)}")
-        print(f"       vs {sign}e^(iπ(b²+b⁻²)/24): rel.err {min(ep, em):.1e}"
-              f"  {'OK' if min(ep, em) < 1e-15 else 'reported'}")
+        print(f"       vs {sign}e^(iπ(b²+b⁻²)/24): rel.err {float(sp_err):.1e}"
+              f"  {'OK' if sp_err < mp.mpf('1e-15') else 'reported'}")
         max_shift_err = max(max_shift_err, err)
-        max_special_err = max(max_special_err, min(ep, em))
+        max_special_err = max(max_special_err, sp_err)
         vals = []
         for z in Z_GRID[1:]:
             v = phi_b(z, b)
-            unimod = abs(float(mp.fabs(v)) - 1.0)
+            unimod = mp.fabs(mp.fabs(v) - 1)
             max_unimod_err = max(max_unimod_err, unimod)
             vals.append({"z": mp.nstr(mp.mpf(z), 6), "Phi_b": mp.nstr(v, 30),
-                         "abs_minus_1": f"{unimod:.3e}"})
+                         "abs_minus_1": mp.nstr(unimod, 4)})
             print(f"     Φ_b({mp.nstr(z, 3)}) = {mp.nstr(v, 16)}   |Φ| = {mp.nstr(mp.fabs(v), 12)}")
         rows.append({
             "point": label, "b_sq": mp.nstr(mp.mpf(b2), 12), "b": mp.nstr(b, 30),
-            "q": mp.nstr(q, 30), "shift_gate_rel_err": f"{err:.3e}",
+            "q": mp.nstr(q, 30), "shift_gate_rel_err": mp.nstr(err, 4),
             "Phi_b_0": mp.nstr(v0, 30), "special_value_sign": sign,
-            "special_value_rel_err": f"{min(ep, em):.3e}", "values": vals,
+            "special_value_rel_err": mp.nstr(sp_err, 4), "values": vals,
         })
     print()
     print("  SCOPE: reference data for the F_odd (bar-odd / fibre-saddle) build.")
@@ -124,17 +125,17 @@ def main() -> int:
     wb.add_data("evaluator", "computations/qbeta/phi_b_evaluator.py (battery-gated)")
     wb.add_assertion(
         "shift_equation_gate_all_points",
-        computed=max_shift_err, expected=0.0, tolerance=1e-15,
+        computed=mp.nstr(max_shift_err, 50), expected="0", tolerance="1e-15",
         source="Faddeev shift equation (Hikami math/0604094 eq 2.4a) at each b",
     )
     wb.add_assertion(
         "unimodularity_fibre_saddle",
-        computed=max_unimod_err, expected=0.0, tolerance=1e-25,
+        computed=mp.nstr(max_unimod_err, 50), expected="0", tolerance="1e-25",
         source="|Φ_b(z)| = 1 at real b, real z — the pure-phase fact behind prop:phi-b-unitary-bar-odd",
     )
     wb.add_assertion(
         "phi_b_zero_special_value",
-        computed=max_special_err, expected=0.0, tolerance=1e-15,
+        computed=mp.nstr(max_special_err, 50), expected="0", tolerance="1e-15",
         source="Φ_b(0) = +e^{iπ(b²+b⁻²)/24} (Hikami eq 2.3 at φ=0)",
     )
     wb.save()

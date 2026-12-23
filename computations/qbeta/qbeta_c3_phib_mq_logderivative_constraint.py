@@ -109,23 +109,23 @@ def main() -> int:
             "dS_dq": mp.nstr(Sp, 25), "A_prime": mp.nstr(Ap, 20),
             "static_term_Aprime_over_u3": mp.nstr(main_t, 25),
             "logderiv_term": mp.nstr(lever, 20),
-            "identity_closure_rel": float(closure),
-            "static_term_fraction": float(frac_main)})
+            "identity_closure_rel": mp.nstr(closure, 50),
+            "static_term_fraction": mp.nstr(frac_main, 50)})
 
     # finite-difference closure check of the (exact-in-calculus) identity:
     # the NUMERICAL residual is small (step h = 1e-20 at 70 dps), not exact
-    worst_closure = max(float(r["closure"]) for r in results.values())
+    worst_closure = max(r["closure"] for r in results.values())
     wb.add_assertion("quotient_rule_identity_closes",
-                     computed=worst_closure, expected=0.0, tolerance=1e-8,
+                     computed=mp.nstr(worst_closure, 50), expected="0", tolerance="1e-8",
                      source="finite-difference closure of dS/dq = A'/u^3 - "
                            "3(u'/u)(S - Vol41); the identity itself is exact "
                            "calculus, machine-checked in Lean "
                            "(QOU.QBeta.LeverLogDerivative); this numeric check "
                            "verifies the implementation at step h=1e-20/70 dps")
     # the static-amplification term dominates (the corrected law)
-    worst_dom = min(float(r["frac_main"]) for r in results.values())
+    worst_dom = min(r["frac_main"] for r in results.values())
     wb.add_assertion("static_amplification_dominates",
-                     computed=worst_dom, expected=1.0, tolerance=0.01,
+                     computed=mp.nstr(worst_dom, 50), expected="1", tolerance="0.01",
                      source="A'/u^3 carries >99% of dS/dq at both anchors: the "
                            "hypersensitivity is STATIC 1/u^3 amplification of the "
                            "smooth slope A' ~ +2.37 (= round-1 dr/dq, consistency)")
@@ -133,11 +133,11 @@ def main() -> int:
     dq_anch = anchors["proton"] - anchors["muon"]
     fd = (S_of(anchors["proton"]) - S_of(anchors["muon"])) / dq_anch
     loc = results["proton"]["dS_dq"]
-    agree = float(mp.fabs(fd / loc - 1))
+    agree = mp.fabs(fd / loc - 1)
     print(f"\n  cross-check: anchor finite-diff dS/dq = {mp.nstr(fd, 10)} "
-          f"vs local {mp.nstr(loc, 10)}  (rel {agree:.2e})")
+          f"vs local {mp.nstr(loc, 10)}  (rel {float(agree):.2e})")
     wb.add_assertion("anchor_fd_matches_local_derivative",
-                     computed=agree, expected=0.0, tolerance=1e-4,
+                     computed=mp.nstr(agree, 50), expected="0", tolerance="1e-4",
                      source="S is smooth between the anchors; the two-anchor swing "
                            "is the same lever derivative (no hidden discontinuity)")
 
