@@ -18,10 +18,11 @@ open Finset Filter Topology MathlibExt.NestedSum
 
 variable {A : Type*} [NormedCommRing A] [NormOneClass A] [CompleteSpace A]
 
-/-- `nestedSum f` is the limit of the truncated sums when each `fᵢ` is absolutely summable. The list
+/-- The nested sum converges and is the limit of the truncated sums, when each `fᵢ` is absolutely
+summable. The list
 is reversed because `trunc` starts from the largest index. -/
 theorem tendsto_trunc {m : ℕ} (f : Fin m → ℕ → A) (hf : ∀ i, Summable fun k => ‖f i k‖) :
-    Tendsto (trunc (List.ofFn fun i => f i.rev)) atTop (𝓝 (nestedSum f)) := by
+    ∃ s, HasNestedSum f s ∧ Tendsto (trunc (List.ofFn fun i => f i.rev)) atTop (𝓝 s) := by
   have hs : Summable fun k : Fin m → ℕ => ∏ i, f i (k i) := by
     refine Summable.of_norm (summable_of_sum_le (c := ∏ i, ∑' k, ‖f i k‖)
       (fun _ => norm_nonneg _) fun u => ?_)
@@ -46,7 +47,7 @@ theorem tendsto_trunc {m : ℕ} (f : Fin m → ℕ → A) (hf : ∀ i, Summable 
     · rw [hmem] at hk ⊢; exact fun i => (hk i).trans_le hab
     · exact ⟨univ.sup k.1 + 1, (hmem _ _).mpr fun i =>
         Nat.lt_succ_of_le (le_sup (f := k.1) (mem_univ i))⟩
-  refine (h1.comp hu).congr fun N => ?_
+  refine ⟨_, h1, (h1.comp hu).congr fun N => ?_⟩
   rw [trunc_ofFn]
   refine sum_nbij' (fun k => k.1 ∘ Fin.rev)
     (fun k => if h : StrictMono (k ∘ Fin.rev) then ⟨k ∘ Fin.rev, h⟩ else ⟨fun i => i, fun _ _ h => h⟩)
