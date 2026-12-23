@@ -2,7 +2,7 @@
 # qou-mtdz
 $schema: bean/1.0.0
 title: 'Exact Markov parameters where the Ocneanu trace on H_n(q) is degenerate'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -27,3 +27,5 @@ q(q^{2m}-1)z != q^{2m}(q^2-1) and q(q^{2m}-1)z != -(q^2-1).
 
 ## Done when
 - the Lean-only PR is merged (owner card first).
+
+2026-12-23: merged as PR #17792.
