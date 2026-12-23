@@ -75,4 +75,10 @@ theorem casimirCoeff_sq (hx : GLRelations x) (j : Fin m) : casimirCoeff hx j 0 *
     (4 * (Real.pi * Complex.I)) • (casimirK x j.castSucc j.succ * (titsEnd x j * titsEnd x j)) := by
   exact coeff_one_sq_sum (casimirBraided hx) j
 
+/-- The Tits lift `S_j` commutes with `Ω_{j,j+1}`. -/
+theorem titsEnd_casimirK (hx : GLRelations x) (j : Fin m) : titsEnd x j * casimirK x j.castSucc j.succ = casimirK x j.castSucc j.succ * titsEnd x j := by
+  let D := casimirBraided hx
+  have h1 : titsEnd x j * casimirK x j.castSucc j.succ = casimirK x (adjSwap j j.castSucc) (adjSwap j j.succ) * titsEnd x j := D.carries j _ _
+  rw [h1, adjSwap, Equiv.swap_apply_left, Equiv.swap_apply_right, casimirK_symm]
+
 end KZHolonomy

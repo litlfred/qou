@@ -72,7 +72,7 @@ theorem coeff_natural_rows (hx : GLRelations x) (ν : Fin (n + 1) → ℕ) (G : 
 theorem formal_natural_rows (hx : GLRelations x)
     (ν : Fin (n + 1) → ℕ) (f : (ι → KS) →ₗ[KS] rows KS m ν) (hE : ∀ (i : Fin m) v, f (mapEnd cK (x i.castSucc i.succ) v) = rE KS m ν i.castSucc i.succ (f v))
     (hF : ∀ (i : Fin m) v, f (mapEnd cK (x i.succ i.castSucc) v) = rE KS m ν i.succ i.castSucc (f v)) (j : Fin m) (v : ι → KS) :
-    f (mapEnd (algebraMap ℂ⟦X⟧ KS) (expand (casimirCoeff hx j)) v) = casimirK ν j (f v) := by
+    f (mapEnd (algebraMap ℂ⟦X⟧ KS) (expand (casimirCoeff hx j)) v) = rowsMonoK ν j (f v) := by
   let g : (ι → KS) →ₗ[KS] (rowSet m ν → KS) := (rowsCoord KS m ν).toLinearMap ∘ₗ f
   have hf : ∀ w, (rowsCoord KS m ν).symm (g w) = f w := fun w => (rowsCoord KS m ν).symm_apply_apply _
   have hc : ∀ a b, (∀ v, f (mapEnd cK (x a b) v) = rE KS m ν a b (f v)) → g ∘ₗ mapEnd cK (x a b) = mapEnd cK (coordE ℂ m ν (rE ℂ m ν a b)) ∘ₗ g :=
@@ -81,8 +81,8 @@ theorem formal_natural_rows (hx : GLRelations x)
       exact (coord_iff (rowsCoord KS m ν) (coordE_apply ν (rE KS m ν a b)) g _).2 fun w => by rw [hf, hf, h]
   have h := formal_intertwine (K := KS) (x := simples x) (y := simples fun a b => coordE ℂ m ν (rE ℂ m ν a b)) (coeff_natural_rows hx ν · · j) (g := g)
     (Sum.rec (fun i => hc _ _ (hE i)) fun i => hc _ _ (hF i))
-  have hK : ∀ v, mapEnd (algebraMap ℂ⟦X⟧ KS) (expand (rowsCoeff ν j)) (rowsCoord KS m ν v) = rowsCoord KS m ν (casimirK ν j v) := fun v => by
-    rw [← coordE_apply, casimirK, AlgEquiv.apply_symm_apply]
+  have hK : ∀ v, mapEnd (algebraMap ℂ⟦X⟧ KS) (expand (rowsCoeff ν j)) (rowsCoord KS m ν v) = rowsCoord KS m ν (rowsMonoK ν j v) := fun v => by
+    rw [← coordE_apply, rowsMonoK, AlgEquiv.apply_symm_apply]
   have h2 := (coord_iff (rowsCoord KS m ν) hK g _).1 h v
   rwa [hf, hf] at h2
 
@@ -95,7 +95,7 @@ theorem relations_map {A B : Type*} [Ring A] [Ring B] (f : A →+* B) {x : Fin (
 
 /-- Maps between polynomials commute with the formal monodromy. -/
 theorem formal_natural_mor (ν ν' : Fin (n + 1) → ℕ) (f : rows KS m ν →ₗ[KS] rows KS m ν') (hf : Intertwines (rowsClassical KS m ν) (rowsClassical KS m ν') f)
-    (j : Fin m) (v : rows KS m ν) : f (casimirK ν j v) = casimirK ν' j (f v) := by
+    (j : Fin m) (v : rows KS m ν) : f (rowsMonoK ν j v) = rowsMonoK ν' j (f v) := by
   let d := rowsCoord KS m ν
   have hx := relations_map (coordE ℂ m ν : Module.End ℂ (rows ℂ m ν) →+* Module.End ℂ (rowSet m ν → ℂ)) (rE_relations (R := ℂ) (m := m) ν)
   have hE : ∀ (a b : Fin (m + 1)) (w : rowSet m ν → KS), d.symm (mapEnd cK (coordE ℂ m ν (rE ℂ m ν a b)) w) = rE KS m ν a b (d.symm w) := fun a b w => by
@@ -109,8 +109,8 @@ theorem formal_natural_mor (ν ν' : Fin (n + 1) → ℕ) (f : rows KS m ν →�
   have h := formal_natural_rows hx ν' (f ∘ₗ d.symm.toLinearMap) (fun i w => (congrArg f (hE _ _ w)).trans (hf.E i _))
     (fun i w => (congrArg f (hE _ _ w)).trans (hf.F i _)) j (d v)
   rw [hcoeff] at h
-  have h3 : mapEnd (algebraMap ℂ⟦X⟧ KS) (expand (rowsCoeff ν j)) (d v) = d (casimirK ν j v) := by
-    rw [← coordE_apply, casimirK, AlgEquiv.apply_symm_apply]
+  have h3 : mapEnd (algebraMap ℂ⟦X⟧ KS) (expand (rowsCoeff ν j)) (d v) = d (rowsMonoK ν j v) := by
+    rw [← coordE_apply, rowsMonoK, AlgEquiv.apply_symm_apply]
   rw [h3] at h
   simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at h
   exact h
@@ -120,7 +120,7 @@ noncomputable def qK : KSˣ := sqU sK_mul
 
 theorem rows_match_formal (ν : Fin (n + 1) → ℕ) :
     ∃ (σ' : QWt qK (cartanA m) (fun _ => 1) (Module.End KS (rows KS m ν))) (s : Fin m → Module.End KS (rows KS m ν)),
-      (lusztigSystem qK (cartanA m) fun _ => 1).T σ' s ∧ (∀ μ, σ'.P μ = (rowsClassical KS m ν).P μ) ∧ Conj (casimirK ν) s := by
+      (lusztigSystem qK (cartanA m) fun _ => 1).T σ' s ∧ (∀ μ, σ'.P μ = (rowsClassical KS m ν).P μ) ∧ Conj (rowsMonoK ν) s := by
   obtain ⟨ht, hht⟩ := (finType_cartanA m).exists_ht
   obtain ⟨N, hN⟩ := exists_pow_E_weights hht (rowWts m ν)
   obtain ⟨U, hU⟩ := polynomial_formal (m := m) ν (N := N) fun hκ => hN (rowsC m hκ ν) rfl
@@ -140,7 +140,7 @@ theorem module_formal {ι : Type} [Fintype ι] [DecidableEq ι] {x : Fin (m + 1)
   haveI := finite_coord KS ι
   have hinj : Function.Injective cK := cK.injective
   have hid : ∀ T : Module.End ℂ (ι → ℂ), mapEnd (RingHom.id ℂ) T = T := fun T => ext_ent fun a b => ent_mapEnd _ _ _ _
-  refine conj_all (q := qK) (ρ := oneMap cK (mapEnd cK) (mapEnd_smul cK) ρ) (Or.inr sK_notRoot) (M := fun ν => casimirK ν)
+  refine conj_all (q := qK) (ρ := oneMap cK (mapEnd cK) (mapEnd_smul cK) ρ) (Or.inr sK_notRoot) (M := fun ν => rowsMonoK ν)
     (fun f hf j v => formal_natural_mor _ _ f hf j v) _ rows_match_formal (fun μ => ?_) (fun ν f hf j v => ?_) h4
   · rw [← hwt μ, oneMap, e3]
     have hP : ρ.P μ * ρ.P μ = ρ.P μ := by rw [ρ.P_mul, if_pos rfl]

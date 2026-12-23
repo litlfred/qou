@@ -59,7 +59,7 @@ noncomputable def rowsCoeff (ν : Fin (n + 1) → ℕ) (j : Fin m) (k : ℕ) : M
   coordE ℂ m ν (casimirCoeff (rE_relations (R := ℂ) (m := m) ν) j k)
 
 /-- The formal monodromy of `σ_j` on `rows ν`, over `K`. -/
-noncomputable def casimirK (ν : Fin (n + 1) → ℕ) (j : Fin m) : Module.End KS (rows KS m ν) :=
+noncomputable def rowsMonoK (ν : Fin (n + 1) → ℕ) (j : Fin m) : Module.End KS (rows KS m ν) :=
   (coordE KS m ν).symm (mapEnd (algebraMap ℂ⟦X⟧ KS) (expand (rowsCoeff ν j)))
 
 theorem hasSum_ent (ν : Fin (n + 1) → ℕ) (j : Fin m) (κ : ℂ) (a b : rowSet m ν) : HasSum (fun k => ent (rowsCoeff ν j k) a b * κ ^ k)
@@ -108,7 +108,7 @@ theorem exists_unit_disc (k : ℕ) : ∃ (r : ℝ) (hr : 0 < r), ∀ l ≤ k, Is
 theorem polynomial_formal (ν : Fin (n + 1) → ℕ) {N : ℕ}
     (hN : ∀ {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (j : Fin m), (rowsC m hκ ν).E j ^ N = 0) :
     ∃ U : (Module.End KS (rows KS m ν))ˣ, ∀ j : Fin m,
-      (U : Module.End KS (rows KS m ν)) * casimirK ν j = (rowsF sK_mul sK_notRoot ν).lusztigT N j * U := by
+      (U : Module.End KS (rows KS m ν)) * rowsMonoK ν j = (rowsF sK_mul sK_notRoot ν).lusztigT N j * U := by
   obtain ⟨k, hk⟩ := ((rowWts m ν).biUnion fun μ => Finset.univ.image fun j => 2 * N + (μ j).toNat).exists_le
   have hk' : ∀ (j : Fin m), ∀ μ ∈ rowWts m ν, 2 * N + (μ j).toNat ≤ k := fun j μ hμ =>
     hk _ (Finset.mem_biUnion.2 ⟨μ, hμ, Finset.mem_image_of_mem _ (Finset.mem_univ j)⟩)
@@ -128,7 +128,7 @@ theorem polynomial_formal (ν : Fin (n + 1) → ℕ) {N : ℕ}
         rw [ev_sS, ev_siS, rowsC, lusztigT_rowsQuantum]
   obtain ⟨U, hU⟩ := exists_unit_of_det (toK_injective hr.le) ν hX hXA
   refine ⟨U, fun j => ?_⟩
-  have hA : casimirK ν j = (coordE KS m ν).symm (mapEnd (toK hr.le) (rowsA r hr.le ν j)) := congrArg (coordE KS m ν).symm (ext_ent fun a b => by
+  have hA : rowsMonoK ν j = (coordE KS m ν).symm (mapEnd (toK hr.le) (rowsA r hr.le ν j)) := congrArg (coordE KS m ν).symm (ext_ent fun a b => by
     rw [ent_mapEnd, ent_mapEnd, expand, ent_ofEnt, rowsA, ent_ofEnt]; rfl)
   have hB : (rowsF sK_mul sK_notRoot ν).lusztigT N j = (coordE KS m ν).symm (mapEnd (toK hr.le) (B j)) := by
     rw [lusztigT_rowsF, ← coordE_rowsMap, map_rowT _ hu (hk' j)]
