@@ -1280,6 +1280,7 @@ import QOU.BringsSurface.BringG2OddTwist
 import QOU.BringsSurface.BringH1Standard
 import QOU.BringsSurface.BringH1ModTwo
 import QOU.BringsSurface.BringH1Cup
+import QOU.BringsSurface.BringH1ThetaModel
 import QOU.BringsSurface.BringHeckeCommensurability
 import QOU.BringsSurface.BringLatticeSpan
 import QOU.BringsSurface.BringLatticeSpanFiniteQuotient
