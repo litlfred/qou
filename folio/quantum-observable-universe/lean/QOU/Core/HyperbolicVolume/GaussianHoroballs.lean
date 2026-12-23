@@ -1,3 +1,4 @@
+import Mathlib.Data.Int.Interval
 import QOU.Core.HyperbolicVolume.ParabolicColours
 
 /-!
@@ -53,5 +54,18 @@ theorem dt_eq_zero_of_mem {u v : Vec GaussianInt} {z : ℂ} {t : ℝ}
   have h5 : (dt u v).norm < 1 := by exact_mod_cast h3
   have h6 : 0 ≤ (dt u v).norm := GaussianInt.norm_nonneg _
   exact GaussianInt.norm_eq_zero.1 (by omega)
+
+/-- Finitely many Gaussian integers have bounded norm. -/
+theorem finite_normSq_le (r : ℝ) : {x : GaussianInt | normSq (GaussianInt.toComplex x) ≤ r}.Finite := by
+  obtain ⟨n, hn⟩ := exists_nat_ge r
+  refine Set.Finite.subset (((Set.finite_Icc (-(n : ℤ)) n).prod
+    (Set.finite_Icc (-(n : ℤ)) n)).image fun p => (⟨p.1, p.2⟩ : GaussianInt)) fun x hx => ?_
+  have h : x.norm ≤ n := by
+    have h1 : (x.norm : ℝ) ≤ n := by rw [GaussianInt.intCast_real_norm]; exact hx.trans hn
+    exact_mod_cast h1
+  rw [Zsqrtd.norm_def] at h
+  have key : ∀ a b : ℤ, a * a + b * b ≤ n → -(n : ℤ) ≤ a ∧ a ≤ n := fun a b hab => by
+    constructor <;> nlinarith [mul_self_nonneg b, Int.le_self_sq a, Int.le_self_sq (-a)]
+  exact ⟨(x.re, x.im), ⟨key x.re x.im (by linarith), key x.im x.re (by linarith)⟩, rfl⟩
 
 end QOU.HyperbolicVolume

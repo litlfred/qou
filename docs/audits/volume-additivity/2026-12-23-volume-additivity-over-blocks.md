@@ -57,16 +57,20 @@ For the nucleon block the colouring is by vectors over the Gaussian integers
 (`ParabolicColours.borromean_closed`), and the 24 tetrahedra at the crossings are sorted by exact
 arithmetic (`borromean_cells`).
 
-Towards the upper bound for the nucleon block, also proved: the horoballs of Gaussian vectors are
-disjoint (`dt_eq_zero_of_mem`); the group of the block has at most 24 cosets in `PSL₂(ℤ[i])`
-(`exists_borGroup_mul_rep`); and each cusp of `SL₂(ℤ[i])` is one of its three cusps
-(`exists_borGroup_smul_borVec`).
+Towards the upper bound for the nucleon block, also proved (`LinkVolume.borromean_cusp_system`): the
+group of the block acts on `ℍ³` through `SL₂(ℤ[i])` with horoballs at the fixed points of its meridians,
+and `ℍ³` is compact modulo the group outside them. If the representation is injective, the horoballs
+are disjoint and the group is discrete. The ingredients are exact arithmetic over `ℤ[i]`: the group has
+at most 24 cosets in `PSL₂(ℤ[i])` (`exists_borGroup_mul_rep`), its three cusps are distinct
+(`borromean_cusps`), and each point can be reduced to a fixed box (`exists_reduced`).
 
 ## What stays cited
 
 * The upper bound `v₃ · linkVol ≤ Vol` for a block with cusps. The thread "Prove the smearing step for
   simplicial volume" has proved it for a cusped quotient of `ℍ³` in files that are not on this
-  branch (`CuspSystem.isGLB_l1`). For the nucleon block it still needs the hypotheses of that theorem.
+  branch (`CuspSystem.isGLB_l1`). For the nucleon block two of its
+  hypotheses are open here: the representation is injective, and the action on `ℍ³` is free. Both are
+  proved on other branches (issue #18369 and pull request #18313).
 * That the signed ideal volume of the crossings is the hyperbolic volume of the complement (Inoue and
   Kabaya, arXiv:1012.2923, Theorem 7.5). For the nucleon block both numbers are `8 G`, the second one
   cited.

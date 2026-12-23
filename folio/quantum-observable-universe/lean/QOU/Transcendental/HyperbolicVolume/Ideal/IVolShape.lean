@@ -1,3 +1,4 @@
+import QOU.Transcendental.HyperbolicVolume.Ideal.Det4Infty
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolSymmetry
 import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
 
@@ -12,11 +13,6 @@ Archimedean step: T3 `iVol_infty_shape`
 open MeasureTheory Set Complex QOU.FluidDynamics QOU.Archimedean.FiveTermProof QOU.Archimedean.Cl2PentagonFromBlochWigner
 
 namespace QOU.HyperbolicVolume
-
-/-- The orientation of `∞, u, v, w` is that of the triangle `u, v, w`. -/
-theorem det4_infty (u v w : ℂ) : det4 (liftB ∘ ![none, some u, some v, some w])
-    = (v.re - u.re) * (w.im - u.im) - (v.im - u.im) * (w.re - u.re) := by
-  simp [det4, d4, liftB]; ring
 
 /-- **The shape `ε i`, `ε ∈ {1, 0, -1}`, with first vertex at infinity**, where `0` stands for the flat
 shape `-1`: the signed volume is `ε G`, with `G = Cl₂(π/2)` Catalan's constant. -/

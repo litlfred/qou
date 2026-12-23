@@ -110,6 +110,9 @@ def borWord : Word := [(0, true), (1, false), (0, true), (1, false), (0, true), 
 def borVec (k : ℕ) : Vec GaussianInt :=
   if k = 0 then ⟨1, 0⟩ else if k = 1 then ⟨0, ⟨1, 1⟩⟩ else ⟨⟨0, -1⟩, ⟨1, 1⟩⟩
 
+theorem borVec_ne (k : ℕ) : borVec k ≠ ⟨0, 0⟩ := by
+  rw [borVec]; split_ifs <;> decide
+
 /-- The determinant of two vectors. -/
 def dt (u v : Vec R) : R := u.a * v.b - u.b * v.a
 
