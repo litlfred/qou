@@ -16,14 +16,13 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
     "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/prop-weyl-module-dimension",
     "papers/quantum-observable-universe/blocks/rem-eightfold-open-problems"
   ],
   "cites": [
-    "references/jimbo1986",
-    "references/fulton1997",
     "references/gunaydin-gursey1973"
   ],
-  "leanRef": "qou:RowCapObstruction.row_cap_arithmetic",
+  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.eightfold_channels",
   "text": "schur-weyl-eightfold.md",
   "provenance": "authored"
 }
