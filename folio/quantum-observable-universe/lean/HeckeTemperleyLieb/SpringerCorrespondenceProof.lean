@@ -54,10 +54,11 @@ section Data
 
 variable [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
 
+variable (k n C) in
 /-- A non-zero representation of `S_n` and an integer for each unipotent `x`: what the proof uses
 of the top cohomology `H^{2d_x}(𝓑_x)` and of `d_x = dim 𝓑_x`. No compatibility between different
 `x`, not even for conjugate ones, is asked for. -/
-structure TopData (k : Type) [Field k] (n : ℕ) (C : Type) [Field C] where
+structure TopData where
   /-- A prime, or any number, other than the characteristic of `k`. Finite fields of characteristic
   `ell` are left out of the count. -/
   ell : ℕ
@@ -353,6 +354,7 @@ lemma irreducible_of_equiv {V W : Type} [AddCommGroup V] [Module C V] [AddCommGr
     obtain ⟨u, hu, huv⟩ : e v ∈ U.map e.toLinearMap := h ▸ Submodule.mem_top
     exact e.injective huv ▸ hu
 
+omit [IsAlgClosed k] [IsAlgClosed C] in
 /-- **Springer's theorem for `GL_n` from point counts**, for any non-zero representations `H_x`
 and integers `d_x` with the two counts: every `H_x` is irreducible; `H_x ≅ H_y` exactly when `x`
 and `y` are conjugate; every irreducible representation occurs; and for `x` of type `μ`,
