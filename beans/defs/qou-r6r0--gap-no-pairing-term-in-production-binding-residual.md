@@ -2,10 +2,10 @@
 # qou-r6r0
 $schema: bean/1.0.0
 title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
-status: in-progress
+status: todo
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-23T14:10:00Z
+updated_at: 2026-12-23T22:18:00Z
 parent: qou-v2om
 ---
 
@@ -51,3 +51,6 @@ On branch claude/project-thread-tlhozq, 802a3f71d1; audit docs/audits/2026-12-23
 
 ## 2026-12-23 PR 18356 with the merge steward
 Head b3988ff79f, issue #18350, owner tap 13:55:25Z covers the merge. Follow-up (owner tap 13:57:41Z, "Yes, derive both quantities"), not yet in a PR: hop t = hbar^2/(4 m d^2) and on-site cost U = 7/6 or 3/2 of the Delta-N splitting, on premises H1-H3 of the note 2026-12-23-hop-size-and-on-site-cost.md. U/t is about 138, so nucleons stay one per site; hopping gives at most 288 t^2/U, about 4.8 MeV per nucleon, against 8.3 missing. Bean stays open: needs more sites than nucleons, or another premise.
+
+## 2026-12-23 PR 18416 merged (3499993eea), claim released
+The hop and on-site cost result is on main: docs/audits/2026-12-23-hop-size-and-on-site-cost.md, Lean `QOU/Nuclear/OnSiteCostAndHop.lean`. This bean stays open. Open work: a derivation with more sites than nucleons (or another premise for the kinetic part), the spacing d, and the pairing strength G. Not in Lean: the operator-norm step of the 288 t^2/U bound.
