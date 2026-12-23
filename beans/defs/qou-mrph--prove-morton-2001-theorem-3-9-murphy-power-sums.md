@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T20:29:10Z
-updated_at: 2026-12-23T21:36:39Z
+updated_at: 2026-12-23T22:08:00Z
 parent: qou-5vkl
 ---
 
@@ -54,3 +54,5 @@ Two small requests: (a) give one instance where the hypotheses hold with s not e
 - General ring: Morton's proof uses only the skein relation, the curl relation and that C is commutative, so no hypothesis beyond `Good` is expected.
 
 The identification of the topological skein with this quotient is part of the definition, as the header says. Theorem 4.2 was not read.
+
+2026-12-23T22:08Z, lane R5-N7: **Theorem 4.1 is proved** in the signed form, `QOU.OrientedSkein.OS.morton_annulus_comm` (`lean/BraidKnotOctonion/OS/MortonAnnulus.lean`), over any commutative ring, for any parameters with `Good`. It compiles with the axioms propext, Classical.choice and Quot.sound. The proof goes through the horizontal trace of any braided linear category and a partial trace on affine Hecke algebras (ten new files). Copies: /mnt/project-files/milestone-drain-2026-12-22/round5/morton/. Its pull request waits for PR 18526, which carries Theorem 3.9.
