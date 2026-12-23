@@ -1,35 +1,30 @@
-import { conjecture } from "../../schema/builders";
+import { theorem } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:graded-hecke-energy-truncation-bound",
-  proofs: ["prf:graded-hecke-energy-truncation-bound-sketch"],
-  renamedFrom: ["prop:graded-hecke-energy-truncation-bound"],
+export default theorem({
+  label: "thm:graded-hecke-energy-degree-bound",
+  proofs: ["prf:graded-hecke-energy-degree-bound"],
+  renamedFrom: [
+    "prop:graded-hecke-energy-truncation-bound",
+    "conj:graded-hecke-energy-truncation-bound",
+  ],
   title:
-    "Graded Hecke energy truncation bound: $P_K(q)$ has at most $\\ell(K, q_0) + 1$ nonzero grades",
+    "Graded Hecke energy bound: $P_K(q)$ has at most as many nonzero grades as its module has degrees of generators",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.graded_hecke_energy_truncation_bound",
-    validation: "not_checked",
+    ref: "qou:MathlibExt.KLR.IsGradedModule.hom_degrees_bound",
+    validation: "validated",
   },
   uses: [
     "rem:mass-spectrum-generating-function",
-    "conj:gs-graded-markov-trace-existence",
+    "thm:hecke-level-one-klr",
   ],
   cites: ["khovanovlauda2009", "brundankleshchev2009"],
   tags: [
     "graded-hecke-energy",
-    "confinement-level",
     "truncation",
-    "stratified-cache",
     "computational-bound",
     "klr-module",
   ],
   authorNotes: [
-    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:gs-graded-markov-trace-existence` (owner: propagation runs both ways). Flip back when `conj:gs-graded-markov-trace-existence` is proved." },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration graded_hecke_energy_truncation_bound proves the vanishing of the coefficients outside $[0, \\ell(K,q)]$ by projecting the fields vanishes_above and vanishes_below of the hypothesis class GradedMarkovTraceDescent, so it assumes the conclusion; the bound for the graded dimensions of Hom spaces into the KLR module $\\mathfrak{M}_K$ is not formalised." },
-    {
-      kind: "caveat",
-      date: "2026-09-06",
-      body: "The scope note was added because this block's premise read as though the atomic word satisfied the braid hypothesis. The producer's docstring has carried the averaged-letter misnomer note since 2026-08-25 (PR #5765).",
-    },
+    { kind: "status", date: "2026-12-23", body: "Bean qou-51qt; owner card tap 01:48:49Z, option \"Replace both and merge\". Lean: `hom_degrees_bound` for the number of nonzero terms, over any commutative ring; the indecomposable case and the realisation of every finite set of degrees are in the same file, `MathlibExt/KLR/Grading.lean`. The module of a knot is read as a graded module over one level-one algebra. The former bound by the confinement level and its table are in the Recycle Bin, retired-blocks/mass-theory." },
   ],
 });
