@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/quantum-observable-universes/loop-parameter-lift",
-    "path": "folio/quantum-observable-universe/quantum-observable-universes/loop-parameter-lift"
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/loop-parameter-lift",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/loop-parameter-lift"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

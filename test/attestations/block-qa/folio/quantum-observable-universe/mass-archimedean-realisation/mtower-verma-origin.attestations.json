@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/mtower-verma-origin",
-    "path": "folio/quantum-observable-universe/mass-theory/mtower-verma-origin"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/mtower-verma-origin",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/mtower-verma-origin"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

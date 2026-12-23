@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/jet-prefix-gb-filtration",
-    "path": "folio/quantum-observable-universe/mass-theory/jet-prefix-gb-filtration"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/jet-prefix-gb-filtration",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/jet-prefix-gb-filtration"
   },
   "criteria": {
     "milnor-amalgamated-flow": [
