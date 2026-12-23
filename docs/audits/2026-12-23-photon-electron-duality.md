@@ -59,17 +59,33 @@ the charge, are not seen by the block, so what follows compares words only.
     and full twists.
 11. `e = e²·e⁻¹`, but `e` is not conjugate to `e⁻¹`: the writhes are `3` and `−3`. The vertex `V` is
     conjugate to `V⁻¹`.
-12. No nonzero power of `σ₀` (neutrino, pion, gluon, W, Z, Higgs boson), nor the muon, the tau or a
-    three-strand lift word of the nucleons, is equal to its inverse up to full twists.
+12. `x` equals `x⁻¹` up to full twists exactly when `x` is central or its image in `SL(2, ℤ)` has
+    trace zero (`self_dual_iff_trace`). One number decides every word:
+    - `σ₀ⁿσ₁ᵐ` has trace `2 − nm`, so it is of this kind exactly when it is trivial or `nm = 2`
+      (`two_block_self_dual_iff`). The neutrino, pion, gluon, W, Z and Higgs boson have `m = 0`,
+      `n ≠ 0`; the muon has `nm = −4`, the tau `nm = −6`. The electron is conjugate to `σ₀²σ₁`.
+    - The nucleon lifts `V³σ₀ᵃσ₁^{±1}σ₀²` have trace `16 − 21a` or `52 + 37a`, never zero.
+13. The non-central braids of item 10 are the conjugates of the braids that invert `V`
+    (`self_dual_iff_conj_inverts_vertex`). Self-duality and inverting the photon are one property.
+
+The proof of item 10 tests no words. If `x = Δ^{2k}x⁻¹` then `x²` is central, so the image of `x` in
+`SL(2, ℤ)` has square `±1`. It is then `±1`, or has trace zero and is conjugate to `S^{±1}`, the image
+of `Δ^{∓1}`. The kernel `⟨Δ⁴⟩` gives the rest. In other words, `B₃/⟨Δ²⟩ = ℤ/2 * ℤ/3` has one conjugacy
+class of elements of order two.
+
+**On `n` strands** the same statement follows from a cited theorem and is not in Lean. If
+`x = Δ^{2k}x⁻¹` then `x² = (Δᵏ)²`, and two braids with equal squares are conjugate (González-Meneses
+2003). So `x` is conjugate to `Δᵏ`: central for `k` even, a conjugate of an odd power of the half
+twist for `k` odd. The converse is immediate.
 
 `QOU/StandardModel/ParticleSelfDuality.lean`, on the blocks of `H₃(q)`:
 
-13. `e` and its mirror are the same matrix on the two-dimensional block, of square `1`. On the
+14. `e` and its mirror are the same matrix on the two-dimensional block, of square `1`. On the
     one-dimensional blocks they agree exactly when `q⁶ = 1`.
-14. Over an ordered ring with `h ≠ 0`, no other word treated is a scalar multiple of its mirror.
+15. Over an ordered ring with `h ≠ 0`, no other word treated is a scalar multiple of its mirror.
     Even powers of `σ₀` are conjugate to their mirror; muon and tau are not.
-15. At `h = 0` every generator is its own inverse, so every word equals its mirror.
-16. `det w = (−1)^(writhe)`, and `h ↦ −h` multiplies the matrix of `w` by `(−1)^(writhe)`. At
+16. At `h = 0` every generator is its own inverse, so every word equals its mirror.
+17. `det w = (−1)^(writhe)`, and `h ↦ −h` multiplies the matrix of `w` by `(−1)^(writhe)`. At
     `h = 0` a word of odd writhe has trace `0` and one of even writhe has trace `2` or `−1`.
 
 **Odd writhe does not separate muon from electron.** Both have writhe `3`; neutrino has `1`, tau
@@ -97,4 +113,6 @@ singled out because its square is the full twist.
 Elements of the modular group conjugate to their inverse: Sarnak, *Reciprocal geodesics* (2007).
 Centralisers of braids: González-Meneses and Wiest, *On the structure of the centralizer of a braid*,
 arXiv:math/0305156. Found by search, not read in full; the proofs here do not use them.
+Roots of braids are unique up to conjugacy: J. González-Meneses, *The nth root of a braid is unique
+up to conjugacy*, Algebr. Geom. Topol. 3 (2003) 1103, arXiv:math/0306070; abstract read, proof not.
 The kernel of `B₃ → SL(2,ℤ)` is `kernelIsDeltaFour`, already on main.
