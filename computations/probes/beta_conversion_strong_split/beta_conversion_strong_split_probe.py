@@ -18,32 +18,18 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import mass_table_comprehensive as mtc  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from coulomb_energy import coulomb_energy_mev  # noqa: E402
+from nuclear_shell_term import ShellTerm  # noqa: E402
 
 PIECES = ("E", "F", "T", "H")
 
 
-def pieces(ev, Z, N):
-    """Same arithmetic as TetrahedralSimplicialEvaluator.evaluate, kept per piece."""
+def pieces(ev, shell_term, Z, N):
+    """Production binding pieces: strong contact budget (E, F, T, H), corpus Coulomb C, and shell term Sh."""
     A = Z + N
-    comp = ev.complex_for_a(A)
-    is_p = [False] * A
-    p_pref, n_pref = comp["p_pref"], comp["n_pref"]
-    if Z <= len(p_pref):
-        for i in p_pref[:Z]:
-            is_p[i] = True
-    else:
-        for i in p_pref:
-            is_p[i] = True
-        for i in n_pref[: Z - len(p_pref)]:
-            is_p[i] = True
-    b_like = ev.b_pair_mev * ev.w_like_ratio
-    pn = mp.fsum(c for u, v, c in comp["edge_caps"] if is_p[u] != is_p[v])
-    e = b_like * comp["sum_all_ce"] + (ev.b_pair_mev - b_like) * pn
-    f = ev.b_pair_mev * ev.rho_q1 * mp.fsum(c for i, j, k, c in comp["tri_caps"] if (is_p[i] + is_p[j] + is_p[k]) in (1, 2))
-    t = ev.b_pair_mev * ev.rho_q1 ** 2 * mp.fsum(c for i, j, k, m, c in comp["tet_caps"] if (is_p[i] + is_p[j] + is_p[k] + is_p[m]) == 2)
-    h = ev.w_hinge * mp.fsum(c for _u, _v, t1, t2, c in comp["hinge_caps"]
-                             if sum(is_p[x] for x in t1) == 2 and sum(is_p[x] for x in t2) == 2)
-    return dict(E=e, F=f, T=t, H=h, C=mpf(coulomb_energy_mev(Z, A)))
+    pcs = ev.strong_contact_budget_pieces(Z, N)
+    c_val = mpf(coulomb_energy_mev(Z, A))
+    sh_val = shell_term.delta_b(Z, N, pcs["S"] - c_val)
+    return dict(E=pcs["E"], F=pcs["F"], T=pcs["T"], H=pcs["H"], C=c_val, Sh=sh_val)
 
 
 def median(xs):
@@ -64,11 +50,12 @@ def ols(X, y):
 
 
 def main():
-    set_compute_dps(50)
+    set_compute_dps(max(50, mtc.COMPUTE_DPS))
     q = mtc.q_at(mtc.COMPUTE_DPS)
     m_p = mtc.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
     set_compute_dps(max(mp.mp.dps, mtc.COMPUTE_DPS))
     ev = TetrahedralSimplicialEvaluator(q, mpf(str(mtc.M_E_MEV)), m_p, max_a=430)
+    shell_term = ShellTerm(m_p, q)
     w = json.load(open(os.path.join(ROOT, "computations/mass-table-comprehensive.witness.json")))
     bpred = {(r["A"], r["Z"]): mpf(r["B_pred_MeV"]) for r in w["data"]["rows"] if r.get("B_pred_MeV")}
     ame = json.load(open(os.path.join(ROOT, "computations/data/ame2020.json")), parse_float=str)
@@ -81,17 +68,29 @@ def main():
             qv = mpf(str(e["beta_decay_energy_keV"])) / 1000
             if qv > mpf("0.01"):
                 meas[(A, Z)] = qv
-    rows, cache, idmax = [], {}, mpf(0)
     keys = sorted(k for k in meas if k in bpred and (k[0], k[1] + 1) in bpred and k in bame and (k[0], k[1] + 1) in bame)
+    # Precompute strong + Coulomb and prefetch production shell terms in parallel.
+    uniq_az = sorted({az for A, Z in keys for az in ((A, Z), (A, Z + 1))})
+    pre = {}
+    shell_items = []
+    for A, z in uniq_az:
+        pcs = ev.strong_contact_budget_pieces(z, A - z)
+        c_val = mpf(coulomb_energy_mev(z, A))
+        pre[(A, z)] = (pcs, c_val)
+        shell_items.append((z, A - z, pcs["S"] - c_val))
+    shell_term.prefetch(shell_items)
+    cache = {
+        (A, z): dict(E=pcs["E"], F=pcs["F"], T=pcs["T"], H=pcs["H"], C=c_val,
+                     Sh=shell_term.delta_b(z, A - z, pcs["S"] - c_val))
+        for (A, z), (pcs, c_val) in pre.items()
+    }
+    rows, idmax = [], mpf(0)
     for A, Z in keys:
-        for z in (Z, Z + 1):
-            if (A, z) not in cache:
-                cache[(A, z)] = pieces(ev, z, A - z)
         a, b = cache[(A, Z)], cache[(A, Z + 1)]
-        d = {p: b[p] - a[p] for p in PIECES + ("C",)}
+        d = {p: b[p] - a[p] for p in PIECES + ("C", "Sh")}
         dS = sum(d[p] for p in PIECES)
         ddb_model = bpred[(A, Z + 1)] - bpred[(A, Z)]
-        idmax = max(idmax, abs((dS - d["C"]) - ddb_model))
+        idmax = max(idmax, abs((dS - d["C"] + d["Sh"]) - ddb_model))
         resid = ddb_model - (bame[(A, Z + 1)] - bame[(A, Z)])
         rows.append(dict(A=A, Z=Z, N=A - Z, d=d, dS=dS, resid=resid))
     n = len(rows)
@@ -99,11 +98,11 @@ def main():
     band_means = {}
     for lo, hi in bands:
         S = [r for r in rows if lo <= r["A"] < hi]
-        band_means[f"{lo}-{hi - 1}"] = dict(n=len(S), **{p: mp.fsum(r["d"][p] for r in S) / len(S) for p in PIECES + ("C",)},
+        band_means[f"{lo}-{hi - 1}"] = dict(n=len(S), **{p: mp.fsum(r["d"][p] for r in S) / len(S) for p in PIECES + ("C", "Sh")},
                                             S=mp.fsum(r["dS"] for r in S) / len(S),
                                             resid=mp.fsum(r["resid"] for r in S) / len(S))
     t1 = {}
-    for p in PIECES + ("S",):
+    for p in PIECES + ("S", "Sh"):
         vals = [bm[p] for bm in band_means.values()]
         spread = max(vals) - min(vals); common = mp.fsum(vals) / len(vals)
         t1[p] = dict(spread=spread, common=common,
@@ -120,7 +119,7 @@ def main():
     y = [r["resid"] for r in rows]
     c0, rms0 = ols(base, y)
     t2 = {}
-    for p in PIECES + ("S",):
+    for p in PIECES + ("S", "Sh"):
         X = [row + [r["dS"] if p == "S" else r["d"][p]] for row, r in zip(base, rows)]
         c, rms = ols(X, y)
         t2[p] = dict(const=c[3], coeff=c[4], rms=rms, asym=c[0], pairing=c[1], coulomb=c[2],
