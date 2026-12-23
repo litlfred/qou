@@ -140,9 +140,22 @@ theorem HasValue.add [IsDomain R] {f g : A → ℤ} {ρ ρ' : R} (h : HasValue �
   · rw [map_add, act_mul D D' g, hg, mul_comm D D', act_mul, hf, act_coe, act_coe]; rfl
   · rw [map_mul, map_add, map_mul, map_mul, ← hρ, ← hρ']; ring
 
+theorem HasValue.neg {f : A → ℤ} {ρ : R} (h : HasValue φ f ρ) : HasValue φ (-f) (-ρ) := by
+  obtain ⟨D, N, hD, hf, hρ⟩ := h
+  exact ⟨D, -N, hD, by rw [map_neg, hf]; rfl, by rw [map_neg, neg_mul, hρ]⟩
+
 /-- A finitely supported function has the obvious value. -/
 theorem hasValue_coe [Nontrivial R] (N : AddMonoidAlgebra ℤ A) : HasValue φ (fun x => N x) (φ N) :=
   ⟨1, N, by simp, by rw [map_one]; rfl, by simp⟩
+
+theorem hasValue_sum [IsDomain R] {ι : Type*} (s : Finset ι) (f : ι → A → ℤ) (ρ : ι → R)
+    (h : ∀ i ∈ s, HasValue φ (f i) (ρ i)) : HasValue φ (∑ i ∈ s, f i) (∑ i ∈ s, ρ i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using hasValue_coe φ (0 : AddMonoidAlgebra ℤ A)
+  | insert i s hi ih =>
+    rw [sum_insert hi, sum_insert hi]
+    exact (h i (mem_insert_self _ _)).add φ (ih fun j hj => h j (mem_insert_of_mem hj))
 
 /-- Translation multiplies the value by `φ (zᵃ)`. -/
 theorem HasValue.shift {f : A → ℤ} {ρ : R} (h : HasValue φ f ρ) (a : A) :

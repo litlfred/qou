@@ -37,7 +37,8 @@ theorem ind_of {A : Type*} {P : A → Prop} {x : A} (h : P x) : ind P x = 1 := i
 
 theorem ind_of_not {A : Type*} {P : A → Prop} {x : A} (h : ¬ P x) : ind P x = 0 := if_neg h
 
-theorem ind_congr {A : Type*} {P Q : A → Prop} {x y : A} (h : P x ↔ Q y) : ind P x = ind Q y := by
+theorem ind_congr {A B : Type*} {P : A → Prop} {Q : B → Prop} {x : A} {y : B}
+    (h : P x ↔ Q y) : ind P x = ind Q y := by
   by_cases hx : P x
   · rw [ind_of hx, ind_of (h.1 hx)]
   · rw [ind_of_not hx, ind_of_not (mt h.2 hx)]
@@ -165,7 +166,8 @@ theorem isTorsion_simplex (hs : Function.Injective s) {ht : W →ₗ[ℚ] ℚ} (
     have h0 := sum_part_eq_zero hv hF he hpos (hy x)
     have hnot : F ∉ F.image F.erase := fun h => by
       obtain ⟨i, hi, h⟩ := mem_image.1 h
-      exact notMem_erase i F (h ▸ hi)
+      have h1 : i ∈ F.erase i := by rw [show F.erase i = F from h]; exact hi
+      exact notMem_erase i F h1
     have hinj : Set.InjOn F.erase F := fun i hi j hj h => by
       by_contra hne
       have h1 : i ∈ F.erase j := mem_erase.2 ⟨hne, hi⟩
