@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-12-22T22:41:00Z
+updated_at: 2026-12-23T00:26:00Z
 parent: qou-r9ih
 ---
 
@@ -134,3 +134,7 @@ Ohtsuki's Proposition 3.2 is proved in Lean, with an analytic amplitude added; i
 - `GaussianSaddle.exists_saddle_expansion`: the full expansion for every path near the critical point between the two components.
 
 Open: formula (16) for the coefficients; Propositions 3.4 and 3.5 (several variables, which need the holomorphic Morse lemma in n variables); sections 5.3 and 5.4, the hypotheses for the potential of 5_2.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20, issue #17720, DR-1917): the saddle point expansion to all orders in one variable, `GaussianSaddle.exists_saddle_expansion`. The open items listed above stay open.

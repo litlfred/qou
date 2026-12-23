@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:33:15Z
-updated_at: 2026-12-23T00:25:49Z
+updated_at: 2026-12-23T00:26:00Z
 parent: qou-59vq
 ---
 
@@ -85,3 +85,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8340, closed o
 - 2026-12-22: depends on qou-anpu (Stanley q-hook/maj + RSK involution symmetry), which is being built in stages. Left unclaimed until it lands.
 
 _2026-12-23T00:25:49Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+R2-inst proved for every n, over every field of characteristic zero, q nonzero and not a root of unity, every z: every Markov trace on the Hecke tower is the Ocneanu-weighted sum of the seminormal characters, so `HeckeWedderburnData` has an instance with the actual Markov trace (`markovWedderburnData`, `ocneanuWedderburnData`; issue #17828). The double centraliser is on main (`QuantumGL.quantum_schur_weyl_duality`). Waits for an owner card.
