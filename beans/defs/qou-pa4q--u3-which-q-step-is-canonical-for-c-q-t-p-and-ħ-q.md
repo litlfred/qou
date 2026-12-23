@@ -5,7 +5,7 @@ title: 'U3: which q-step is canonical for c_q, t_P and ħ_q (investigate; downst
 status: in-progress
 type: task
 created_at: 2026-11-30T18:57:54Z
-updated_at: 2026-12-23T10:30:00Z
+updated_at: 2026-12-23T09:13:00Z
 parent: qou-s028
 ---
 
