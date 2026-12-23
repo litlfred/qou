@@ -40,7 +40,7 @@ The missing statement is what would have to be proved to remove the choice. Open
 | N70 | open | A construction of the integral on Bring's surface and of its pole |
 | N47 | open | A condition that selects `d = 3a`; the density does not |
 | N63 | open | Only finitely many term dimensions carry a coupling |
-| N69 | open | The projection to the centre of `H_3` is the only admissible one |
+| N69 | narrowed ([audit](2026-12-23-n69-charge-part-forced.md)) | A reason why the charge part commutes with `H_3` and keeps the trace against its shapes `(3)` and `(1,1,1)` |
 | N43 | open | A carrier for the vector channel of the well |
 | N64 | open | The long-wavelength effective action itself; its unit weight is derived |
 | N66 | open; the thermal circle is excluded on main | The hopping has an extra direction with a boundary |

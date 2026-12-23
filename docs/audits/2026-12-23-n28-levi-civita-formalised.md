@@ -46,7 +46,9 @@ New sentence:
 
 > The uniqueness of the metric and of the lift, the absence of a strict connection, and the existence and uniqueness of each of the two connections among bicovariant bimodule connections are proved over any commutative ring in which no `qⁿ - 1` is a zero divisor, under explicit divisibility conditions. Uniqueness of the two connections among all bicovariant left connections, and the identification of the coordinates with those of Heckenberger and Schmüdgen, rest on the literature and on an exact symbolic computation.
 
-The clause "Uniqueness of the two connections among all bicovariant left connections … rest on the literature and on an exact symbolic computation" is out of date since the proofs `hs_left_unique` and `bm_left_unique` were added later the same day. The row is unchanged until the owner decides.
+After the uniqueness proofs `hs_left_unique` and `bm_left_unique`, a second owner card the same day replaced it by:
+
+> The uniqueness of the metric and of the lift, the absence of a strict connection, and the existence and uniqueness of each of the two connections among all bicovariant left connections are proved over any commutative ring in which no `qⁿ - 1` is a zero divisor, under explicit regularity and divisibility conditions. The identification of the coordinates with those of Heckenberger and Schmüdgen rests on an exact symbolic computation.
 
 ## Literature
 
