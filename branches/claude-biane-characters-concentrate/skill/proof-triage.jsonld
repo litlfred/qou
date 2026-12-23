@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/proof-triage.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/biane-characters-concentrate",
+    "sha": "a17782b4cd12a5bd58f55198ab7a4d328b721684",
+    "pr": "claude/biane-characters-concentrate",
+    "run": "51186463760"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/proof-triage",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "proof-triage",
+      "title": "Proof Triage & Resolution",
+      "description": "Systematically triages and resolves `sorry` stubs across the Lean codebase. Inventories all sorry sites, orders them by dependency, attempts proofs using mathlib/library search, and escalates to a proof writer with similar-lemma suggestions when stuck.",
+      "instructionsPath": "skills/local/proof-triage.md",
+      "instructionLines": 378,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

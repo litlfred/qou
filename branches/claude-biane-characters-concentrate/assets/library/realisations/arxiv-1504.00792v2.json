@@ -1,0 +1,365 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1504.00792v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1504.00792v2#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-6"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "1-6"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "1-6"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:25",
+    "kind": "theorem",
+    "status": "none",
+    "number": "25",
+    "pages": "1-6"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "1-6"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "1-6"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#proposition:6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6",
+    "pages": "12-14"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "12-14"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "12-14"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#proposition:8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8",
+    "pages": "14-17"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#proposition:8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8",
+    "pages": "14-17"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9",
+    "pages": "17-18"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#proposition:11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "11",
+    "pages": "18-19"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12",
+    "pages": "20-24"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12",
+    "pages": "20-24"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "20-24"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "14",
+    "pages": "24-28"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "15",
+    "pages": "24-28"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "16",
+    "pages": "24-28"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#proposition:18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "18",
+    "pages": "24-28"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "14",
+    "pages": "28-29"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "19",
+    "pages": "30-33"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#corollary:20",
+    "kind": "corollary",
+    "status": "none",
+    "number": "20",
+    "pages": "30-33"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#proposition:21",
+    "kind": "proposition",
+    "status": "none",
+    "number": "21",
+    "pages": "34-37"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:22",
+    "kind": "lemma",
+    "status": "none",
+    "number": "22",
+    "pages": "34-37"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:23",
+    "kind": "lemma",
+    "status": "none",
+    "number": "23",
+    "pages": "34-37"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:25",
+    "kind": "theorem",
+    "status": "none",
+    "number": "25",
+    "pages": "37-38"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:26",
+    "kind": "theorem",
+    "status": "none",
+    "number": "26",
+    "pages": "37-38"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:27",
+    "kind": "lemma",
+    "status": "none",
+    "number": "27",
+    "pages": "38-40"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#proposition:28",
+    "kind": "proposition",
+    "status": "none",
+    "number": "28",
+    "pages": "38-40"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:29",
+    "kind": "lemma",
+    "status": "none",
+    "number": "29",
+    "pages": "40-42"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:30",
+    "kind": "lemma",
+    "status": "none",
+    "number": "30",
+    "pages": "40-42"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:29",
+    "kind": "lemma",
+    "status": "none",
+    "number": "29",
+    "pages": "40-42"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:32",
+    "kind": "theorem",
+    "status": "none",
+    "number": "32",
+    "pages": "45-47"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:33",
+    "kind": "theorem",
+    "status": "none",
+    "number": "33",
+    "pages": "45-47"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:34",
+    "kind": "theorem",
+    "status": "none",
+    "number": "34",
+    "pages": "47-48"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:36",
+    "kind": "theorem",
+    "status": "none",
+    "number": "36",
+    "pages": "48-54"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12",
+    "pages": "54-54"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:41",
+    "kind": "theorem",
+    "status": "none",
+    "number": "41",
+    "pages": "54-54"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:41",
+    "kind": "theorem",
+    "status": "none",
+    "number": "41",
+    "pages": "58-59"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:44",
+    "kind": "lemma",
+    "status": "none",
+    "number": "44",
+    "pages": "60-62"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:45",
+    "kind": "lemma",
+    "status": "none",
+    "number": "45",
+    "pages": "60-62"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:46",
+    "kind": "lemma",
+    "status": "none",
+    "number": "46",
+    "pages": "62-63"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:47",
+    "kind": "lemma",
+    "status": "none",
+    "number": "47",
+    "pages": "63-64"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:48",
+    "kind": "theorem",
+    "status": "none",
+    "number": "48",
+    "pages": "66-67"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#theorem:49",
+    "kind": "theorem",
+    "status": "none",
+    "number": "49",
+    "pages": "66-67"
+   },
+   {
+    "claim": "arxiv-1504.00792v2#lemma:50",
+    "kind": "lemma",
+    "status": "none",
+    "number": "50",
+    "pages": "67-68"
+   }
+  ],
+  "tally": {
+   "none": 47
+  },
+  "notListed": {
+   "remark": 10
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a17782b4cd12a5bd58f55198ab7a4d328b721684/folio/quantum-observable-universe/braids-and-knots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The Z-invariant massive Laplacian on isoradial graphs",
+  "reference": "boutillier-detiliere-raschel2017",
+  "authors": [
+   "Cédric Boutillier",
+   "Béatrice de Tilière",
+   "Kilian Raschel"
+  ],
+  "issued": "2017",
+  "container": "Inventiones Mathematicae",
+  "url": "https://arxiv.org/abs/1504.00792"
+ }
+}

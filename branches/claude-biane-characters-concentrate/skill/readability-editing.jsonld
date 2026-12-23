@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/readability-editing.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/biane-characters-concentrate",
+    "sha": "a17782b4cd12a5bd58f55198ab7a4d328b721684",
+    "pr": "claude/biane-characters-concentrate",
+    "run": "51186463760"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/readability-editing",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "readability-editing",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/readability-editing.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

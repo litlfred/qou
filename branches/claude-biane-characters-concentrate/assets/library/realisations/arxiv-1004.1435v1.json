@@ -1,0 +1,61 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1004.1435v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1004.1435v1#equation:22",
+    "kind": "equation",
+    "status": "none",
+    "number": "22",
+    "pages": "7-8",
+    "block": "equ-f12-22"
+   },
+   {
+    "claim": "arxiv-1004.1435v1#display:p4-watson",
+    "kind": "display",
+    "status": "ingest-linked",
+    "number": "p4-watson",
+    "pages": "4-5",
+    "block": "dis-f12-p4-watson",
+    "lean": [
+     {
+      "name": "WatsonFCC",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "watsonFCC",
+      "status": "unconfirmed"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "ingest-linked": 1,
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/a17782b4cd12a5bd58f55198ab7a4d328b721684/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Lattice Green functions in all dimensions",
+  "reference": "guttmann2010",
+  "authors": [
+   "Anthony J. Guttmann"
+  ],
+  "issued": "2010",
+  "container": "Journal of Physics A: Mathematical and Theoretical",
+  "url": "https://arxiv.org/abs/1004.1435"
+ }
+}
