@@ -751,6 +751,7 @@ by Lean modulo a single, named, axiomatised input.
 | Module | Source |
 |--------|--------|
 | `FothLeitner2003.Bruhat` | `Bruhat.lean` |
+| `FothLeitner2003.BruhatField` | `BruhatField.lean` |
 | `FothLeitner2003.BruhatQuatrisson` | `BruhatQuatrisson.lean` |
 | `FothLeitner2003.BruhatQuatrissonBlocks` | `BruhatQuatrissonBlocks.lean` |
 | `FothLeitner2003.Cited` | `Cited.lean` |
