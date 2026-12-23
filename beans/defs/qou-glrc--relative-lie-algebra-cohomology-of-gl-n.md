@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:25:00Z
-updated_at: 2026-12-23T03:20:00Z
+updated_at: 2026-12-23T03:00:00Z
 parent: qou-g7f9
 ---
 
@@ -77,9 +77,15 @@ Axioms: propext, Classical.choice, Quot.sound. No sorry. Slices 11 to 15 are not
 
 Axioms: propext, Classical.choice, Quot.sound. No sorry. Slices 11 to 17 are not in a pull request yet. Slice 17 imports the files `SmoothVectors*` of the de Rham work (qou-drmc), which are not on main. Until then the commits are only in git bundles in the project files, `borel-rank-lean/slices-12-16.bundle` and `borel-rank-lean/slice-17/slice17.bundle`.
 
+## 2026-12-23 — PR 17904 merged; homotopy groups of Kan complexes
+
+- PR 17904 is on main (9daf5f77fe). Branch `claude/project-thread-uq78o9` at bb1d0b744e holds slices 11 to 16 and the imports in `QOU.lean`; lint, KG, deletion guard and strangler checks pass. A card for that pull request and the one for slice 17 waits for the owner.
+- For the rational Hurewicz step (list A of the Milnor-Moore plan, items A1 and A2), local branch `kan-homotopy`, bundle in the project files, `borel-rank-lean/kan/`: `MathlibExt/KanComplex/HomotopyGroup.lean` (`SSet.KanPi`, a group, commutative from degree 2), `FaceRelation.lean` (`SSet.KanPi.prod_faces`, the homotopy addition theorem), `HurewiczReduced.lean` (`SSet.Hurewicz.homologyEquiv`: for a Kan complex with one simplex of dimension m - 1, m >= 2, cycles modulo boundaries of degree m with coefficients in any ring k are k tensor pi_m).
+- Not done there: the reduction of an (m-1)-connected Kan complex to that case, m = 1 with abelian pi_1, `HornFilling` from Mathlib's `KanComplex`, and the long exact sequence for a free action of a simplicial group.
+
 What is left:
 
-- [ ] Merge of PR 17904.
+- [x] Merge of PR 17904.
 - [ ] A card, then a second pull request, for slices 11 to 16. It also adds the modules of both pull requests to `QOU.lean`.
 - [ ] Slice 17, once the `SmoothVectors*` files are on main.
 - [ ] The step to `HermitianSquares.unitaryInvariants` (#17858), once that is on main.
