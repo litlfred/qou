@@ -269,7 +269,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
         "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
         "theorem rank_two_fermi_hop_sylvester",
         "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination "
-        "damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC "
+        "damping proved over CommRing R, evaluated with Weyl kinetic symmetry 11.6823 MeV and discrete FCC "
         "Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum "
         "Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
     ),

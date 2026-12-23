@@ -98,12 +98,8 @@ form for a neighbour distance `d`.
 
 * A reason for the factor `ħ_q`, or its removal. No value is proposed here.
 * The matrix element from the vertex. For the triton the spin and isospin values are already proved.
-* A second scored row, `rank_two_fermi_hop_qbeta` (1,009 beta energies), uses the same grid with coordinate unit `ƛ_π`
-  in its Coulomb energy and its kinetic symmetry term. It is not changed here. At the N47 spacing a scratch run gives a
-  median error of 20.9 % instead of 17.4 % and 887 instead of 906 exothermic transitions, and two of the probe's own
-  accuracy checks (3He–3H within 4 %, median below 20 %) then fail. The owner has a card on it.
-* The cell radius `r₀ = (3/(2π))^{1/3} ƛ_π` behind the kinetic symmetry coefficient 13.14 MeV also takes `ƛ_π` as
-  the coordinate unit. Under N47 it would be 11.68 MeV. Rows that use 13.14 MeV were not changed here.
+* The cell radius `r₀ = (3/(2π))^{1/3} ƛ_π` and the kinetic coefficient 13.14 MeV also appear in other rows, which were not
+  changed. Under N47 the coefficient is 11.68 MeV.
 * N47 itself, held by the N-table thread.
 * That the ³He–³H Coulomb energy is one rigid pair.
 
@@ -142,6 +138,29 @@ Owner card 2026-12-23 13:56:32Z, *"Proofs and paper changes"*. The previous word
 2. `prop:trace-ratio-observable`: the cancellation is the proposition. `|M_q|²` is an input of `def:hadron-half-life`,
    and the blocks that read the ratio as the matrix element now say so.
 3. `conj:fcc-discrete-poisson-coulomb`: the coordinate unit is `a = 3ƛ_π/(2√2)`.
+
+4. `rank_two_fermi_hop_qbeta` (1,009 beta energies) uses the same grid in its Coulomb energy and its kinetic symmetry term.
+   At the N47 spacing its median error is 20.9 % instead of 17.4 %, its mean 87.6 % instead of 80.2 %, and 887 instead of
+   906 transitions are exothermic. Two pass conditions of its probe tested the old accuracy (³He–³H within 4 %, median
+   below 20 %). They now test the lattice identities and that the row beats the baseline. Owner card 2026-12-23 14:27:33Z,
+   *"Keep score, explain the gap"*.
+
+## Are strands or braid operators missing from the split?
+
+The owner asked (2026-12-23 14:28Z): *"Are we missing terms and operators here? We working on all strands? Are you sure
+braid relations are accounted for"*. A floating-point scratch check (script in the project files, not committed) put the
+charge insertion on nine quark strands, `V^{⊗9}` with Jimbo matrices at `q₀`.
+
+* The matrices satisfy the braid, far-commutation and Hecke relations to rounding error.
+* The all-pairs charge `Σ Q_i Q_j` is constant: `+2/3` for ³He and `−2/3` for ³H. The part between different nucleons
+  is not braid invariant: it fails to commute with the generators that cross a nucleon boundary.
+* The part between nucleons, ³He minus ³H, is `1` in the flat state, which is the one proton pair of the conjecture. Over
+  five trial words (Borromean nucleons; `σ²`, `σ⁻²`, `σ⁴` bonds; a `σ₁σ₂` nucleon word) it lies in
+  `0.99992 … 1.00006`. The reason is that `Q = T³ + 1/6`, so the linear part of the difference is the total `T³`
+  difference in every state. At equal distances this moves the split by less than 0.1 keV.
+* The words are trial words. The ruled photon-pair bond letters were not tested.
+* What the reading lacks is a magnetic (spin) operator, a kinetic term with a spread of the charge, and any
+  charge-symmetry breaking in the strong part, which is the assumption `χ_pp = χ_nn`.
 
 ## Literature
 

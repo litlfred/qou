@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-23T14:04:18.639291+00:00",
-  "commitSha": "734f22a83eb8d88407df4ac175723fc64bc3ca9d",
+  "computedAt": "2026-12-23T14:37:04.128969+00:00",
+  "commitSha": "b8af4a442c6e575f8549f0af1de1111d52c95f17",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "9de0c76e2953",
-  "scriptCommitSha": "d27f020e0a69ec8471c02907b2b7bde31fd12523",
+  "scriptHash": "bc83b5c4d1d3",
+  "scriptCommitSha": "8b30e1d7d3f43b26170b91dd0bb9084c9d8951eb",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -871,7 +871,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
         "basis_excerpt": "theorem rank_two_fermi_hop_sylvester",
-        "gloss": "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
+        "gloss": "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination damping proved over CommRing R, evaluated with Weyl kinetic symmetry 11.6823 MeV and discrete FCC Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
         "conjectures": [
           {
             "label": "conj:annular-blob-coulomb-and-sylvester-decay",
