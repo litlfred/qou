@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T07:11:50.550206+00:00",
-  "commitSha": "b57e4933f7e706aabdc83710ba04e277241af09b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:12:51.809550+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "standard_channel_scan_completed",
@@ -14,26 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 4,
   "computation": "mn-standard-channel-correction",
   "scriptFile": "mn_standard_channel_correction.py",
-  "scriptHash": "cc98681eda19",
-  "scriptCommitSha": "592fe76b52d8ec3f79c8f3fc50f4f93be1277551",
+  "scriptHash": "c40c0280a92d",
+  "scriptCommitSha": "ae47d76d377cef4eb1e2cd6abcaa9d1355a1a285",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -47,11 +48,11 @@
     "mp_dps_runtime": "80"
   },
   "data": {
-    "delta_extra": "0.000001759130890741501981302377",
-    "standard_piece_target": "0.000002638696336112252971953565",
+    "delta_extra": "0.000001759290538942048881521231",
+    "standard_piece_target": "0.000002638935808413073322281847",
     "best_candidate": "(b) (α_em/π) · h⁴ / 2",
-    "best_rel_pct": "-15.9220112592",
-    "verdict": "NULL — no natural categorical candidate matches the standard-channel piece needed (2.6387e-6). May need q-deformed Plancherel or non-Hecke operator."
+    "best_rel_pct": "-15.9296410393",
+    "verdict": "NULL — no natural categorical candidate matches the standard-channel piece needed (2.63894e-6). May need q-deformed Plancherel or non-Hecke operator."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
