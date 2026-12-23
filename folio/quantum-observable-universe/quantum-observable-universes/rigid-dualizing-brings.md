@@ -1,4 +1,4 @@
-Let $k$ be a field, $q \in k^\times$ and $A = \mathcal{O}_q(\mathrm{SU}(2))$. By [the theorem on $\mathcal{O}_q(\mathrm{SU}(2))$](#thm:rigid-dualizing-oq-su2), $A$ has a :refterm[rigid dualizing complex]{#rigid-dualizing-complex} $\omega[3]$: the bimodule $A$, placed in degree $-3$, with right action twisted by $\nu^{-1}$, where $\nu$ is the automorphism $(\alpha, \beta, \gamma, \delta) \mapsto (q^2\alpha, \beta, \gamma, q^{-2}\delta)$. We look at what it says in small cases.
+Let $k$ be a field, $q \in k^\times$ and $A = \mathcal{O}_q(\mathrm{SU}(2))$. Let $\nu$ be the automorphism $(\alpha, \beta, \gamma, \delta) \mapsto (q^2\alpha, \beta, \gamma, q^{-2}\delta)$, and let $\omega$ be the bimodule $A$ with right action twisted by $\nu^{-1}$. By [the theorem on $\mathcal{O}_q(\mathrm{SU}(2))$](#thm:rigid-dualizing-oq-su2), the complex $\omega[3]$, which is $\omega$ in degree $-3$, satisfies conditions 1 and 2 of the definition of a :refterm[rigid dualizing complex]{#rigid-dualizing-complex}. We look at what it says in small cases.
 
 **The top group for $N = A$.** Item 4 of the theorem gives
 $$
