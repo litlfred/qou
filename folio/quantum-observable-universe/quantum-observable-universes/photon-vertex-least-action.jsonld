@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-photon-vertex-least-action",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:photon-vertex-least-action",
+  "kind": "theorem",
+  "title": "The photon vertex is the braid of least action among those of exponent sum zero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-dequantised-action",
+    "papers/quantum-observable-universe/blocks/prop-positive-word-degree",
+    "papers/quantum-observable-universe/blocks/prop-photon-electron-minimal-pair",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-muon"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-vertex-least-action"
+  ],
+  "tags": [
+    "least-action",
+    "hecke-algebra",
+    "markov-trace",
+    "photon",
+    "electron",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.PhotonLeastAction.photon_electron_muon_action",
+  "text": "photon-vertex-least-action.md",
+  "provenance": "authored"
+}
