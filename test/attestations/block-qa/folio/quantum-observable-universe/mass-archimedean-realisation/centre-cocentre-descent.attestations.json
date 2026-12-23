@@ -94,6 +94,22 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0ac31fdeea2d",
+          "ts": "b90132eb3ec7",
+          "lean": "24460ecab8fc",
+          "lean_statement": "6d482e830812"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
+        "notes": "Read against centre_cocentre_descent and hecke_desc_quantum_integers: item 6 transports the splitting of a product of matrix algebras along the quantum-integer splitting; same steps."
       }
     ],
     "proof-substantive": [

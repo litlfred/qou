@@ -249,6 +249,22 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "80d5dd3288d9",
+          "ts": "3c54ef514129",
+          "lean": "5e2442ddda90",
+          "lean_statement": "e15519f94ead"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
+        "notes": "Read against shell_schur_weyl_self_duality: # sends additive Jucys-Murphy elements to those of the transposed tableau, projections are products of unit multiples of factors, independence of the e_lambda over a ring; same steps."
       }
     ],
     "proof-rater-strategy-clarity": [
