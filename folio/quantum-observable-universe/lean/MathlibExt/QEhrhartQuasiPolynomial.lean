@@ -281,4 +281,227 @@ theorem exists_poly_mul_at [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVe
     rw [hP0, coeff_zero] at hcoef
     exact lt_irrefl _ hcoef
 
+/-! ### The coefficients and the two special values -/
+
+/-- **Beck and Kunze, Corollary 4.** The coefficient of `x^c` is
+`(q - 1)^c Σᵢ binom(ℓ(sᵢ), c) ρᵢ`. -/
+theorem coeff_vertexPoly (s : Fin n → Fin d → ℤ) (ℓ : (Fin d → ℤ) →+ ℤ) (q : Rˣ) (ρ : Fin n → R)
+    (c : ℕ) : (vertexPoly s ℓ q ρ).coeff c =
+      ((q : R) - 1) ^ c * ∑ i, ((ℓ (s i)).toNat.choose c : R) * ρ i := by
+  rw [vertexPoly, finset_sum_coeff, mul_sum]
+  refine sum_congr rfl fun i _ => ?_
+  have h : (C ((q : R) - 1) * X + 1) ^ (ℓ (s i)).toNat =
+      ((X + 1) ^ (ℓ (s i)).toNat).comp (C ((q : R) - 1) * X) := by simp
+  rw [coeff_C_mul, h, comp_C_mul_X_coeff, coeff_X_add_one_pow]
+  ring
+
+/-- **Beck and Kunze, Corollary 5.** If `ℓ` has its largest value `m` at `sᵢ`, the coefficient of
+`x^m` is `(q - 1)^m ρᵢ`. -/
+theorem coeff_top {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin d → ℤ) →+ ℤ}
+    (q : Rˣ) (ρ : Fin n → R) {i : Fin n} {m : ℕ} (hm : ℓ (s i) = m)
+    (htop : ∀ k ∈ nbrs s i, ℓ (s k) < ℓ (s i)) (hmax : ∀ k, ℓ (s k) ≤ ℓ (s i))
+    (hpos : ∀ k, 0 ≤ ℓ (s k)) :
+    (vertexPoly s ℓ q ρ).coeff m = ((q : R) - 1) ^ m * ρ i := by
+  rw [coeff_vertexPoly, sum_eq_single_of_mem i (mem_univ i) fun k _ hk => ?_, hm,
+    Int.toNat_natCast, Nat.choose_self, Nat.cast_one, one_mul]
+  have h1 := lt_of_ne_top hs htop hmax hk
+  have h2 := hpos k
+  rw [Nat.choose_eq_zero_of_lt (by omega), Nat.cast_zero, zero_mul]
+
+/-- `ℓ` has at most one zero among the vertices. -/
+theorem eq_of_zero {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin d → ℤ) →+ ℤ}
+    (hℓ : IsGeneric s ℓ) (hpos : ∀ i, 0 ≤ ℓ (s i)) {i k : Fin n} (hi : ℓ (s i) = 0)
+    (hk : ℓ (s k) = 0) : k = i := by
+  by_contra hne
+  have h1 := lt_of_ne_top hs (ℓ := -ℓ) (i := i) (fun j hj => ?_) (fun j => ?_) hne
+  · rw [AddMonoidHom.neg_apply, AddMonoidHom.neg_apply, hi, hk] at h1
+    exact lt_irrefl _ h1
+  · have h2 := hℓ i j (mem_nbrs.1 hj)
+    have h3 := hpos j
+    rw [AddMonoidHom.neg_apply, AddMonoidHom.neg_apply]; omega
+  · have h3 := hpos j
+    rw [AddMonoidHom.neg_apply, AddMonoidHom.neg_apply]; omega
+
+/-- **Beck and Kunze, Corollaries 6 and 10, corrected.** At `x = 1 / (1 - q)` the polynomial has the
+value `ρᵢ` if `ℓ(sᵢ) = 0`, and `0` if `ℓ` is positive at all vertices. -/
+theorem eval_limit {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin d → ℤ) →+ ℤ}
+    (hℓ : IsGeneric s ℓ) (hpos : ∀ i, 0 ≤ ℓ (s i)) {q : Rˣ} (ρ : Fin n → R) {x : R}
+    (hx : x * (1 - (q : R)) = 1) :
+    (∀ i, ℓ (s i) = 0 → (vertexPoly s ℓ q ρ).eval x = ρ i) ∧
+      ((∀ i, ℓ (s i) ≠ 0) → (vertexPoly s ℓ q ρ).eval x = 0) := by
+  have h0 : ((q : R) - 1) * x + 1 = 0 := by linear_combination -hx
+  have hterm : ∀ k, ℓ (s k) ≠ 0 → ρ k * (((q : R) - 1) * x + 1) ^ (ℓ (s k)).toNat = 0 :=
+    fun k hk => by
+      have := hpos k
+      rw [h0, zero_pow (by omega), mul_zero]
+  constructor
+  · intro i hi
+    rw [eval_vertexPoly, sum_eq_single_of_mem i (mem_univ i) fun k _ hk =>
+      hterm k fun hk0 => hk (eq_of_zero hs hℓ hpos hi hk0), hi, Int.toNat_zero, pow_zero, mul_one]
+  · intro h
+    rw [eval_vertexPoly]
+    exact sum_eq_zero fun k _ => hterm k (h k)
+
+/-! ### Over `ℚ(q)` -/
+
+/-- Over `ℚ(q)` every cone `u sᵢ + Kᵢ` has a value at `q^ℓ`. -/
+theorem exists_value_at {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin d → ℤ) →+ ℤ}
+    (hℓ : IsGeneric s ℓ) (u : ℚ) (i : Fin n) :
+    ∃ ρ : RatFunc ℚ, HasValue (wt ratQ ℓ) (ind (· ∈ coneAt s i u)) ρ := by
+  obtain ⟨N, hN, -⟩ := exists_denominator_at hs (isEdgeDirection_sub s i) u
+  have h0 := wt_denominator (R := RatFunc ℚ) hℓ ratQ_zpow_ne_one i
+  exact ⟨_, _, N, h0, hN, div_mul_cancel₀ (wt ratQ ℓ N) h0⟩
+
+theorem wt_inv_neg (q : Rˣ) (ℓ : (Fin d → ℤ) →+ ℤ) : wt q⁻¹ (-ℓ) = wt q ℓ := by
+  refine RingHom.ext fun N => ?_
+  rw [wt_apply, wt_apply]
+  simp only [AddMonoidHom.neg_apply, inv_zpow, zpow_neg, inv_inv]
+
+theorem ev_ratQ_inv_ne_zero {P : ℤ[X]} (hP : P ≠ 0) :
+    ev ((ratQ⁻¹ : (RatFunc ℚ)ˣ) : RatFunc ℚ) P ≠ 0 := by
+  letI : Invertible ((ratQ⁻¹ : (RatFunc ℚ)ˣ) : RatFunc ℚ) := ⟨ratQ, by simp, by simp⟩
+  have h := eval₂_reverse_mul_pow (Int.castRingHom (RatFunc ℚ))
+    ((ratQ⁻¹ : (RatFunc ℚ)ˣ) : RatFunc ℚ) P
+  show eval₂ _ _ P ≠ 0
+  rw [← h]
+  exact mul_ne_zero (ev_ratQ_ne_zero (mt reverse_eq_zero.1 hP)) (pow_ne_zero _ (Units.ne_zero _))
+
+/-- At a vertex where `ℓ` vanishes the value `ρᵢ` is not zero. -/
+theorem value_ne_zero_of_zero {s : Fin n → Fin d → ℤ} (hs : IsVertexList s)
+    {ℓ : (Fin d → ℤ) →+ ℤ} (hℓ : IsGeneric s ℓ) (hpos : ∀ i, 0 ≤ ℓ (s i)) {i : Fin n}
+    (hi : ℓ (s i) = 0) {u : ℚ} (hu : (affinePts s u).Nonempty) {ρ : RatFunc ℚ}
+    (hρ : HasValue (wt ratQ ℓ) (ind (· ∈ coneAt s i u)) ρ) : ρ ≠ 0 := by
+  rw [← wt_inv_neg] at hρ
+  obtain ⟨P, hP, hP0⟩ := exists_poly_mul_at hs (isEdgeDirection_sub s i)
+    (by rw [AddMonoidHom.neg_apply, hi]; simp) hρ
+  intro h0
+  rw [h0, zero_mul] at hP
+  refine ev_ratQ_inv_ne_zero (hP0 (fun k hk => ?_) hu) hP.symm
+  have h1 := hℓ i k (mem_nbrs.1 hk)
+  have h2 := hpos k
+  rw [AddMonoidHom.neg_apply, AddMonoidHom.neg_apply]; omega
+
+theorem ratQ_ne_one : (ratQ : RatFunc ℚ) ≠ 1 := fun h =>
+  ratQ_zpow_ne_one 1 one_ne_zero (by rw [zpow_one]; exact Units.ext h)
+
+/-- **The `q`-Ehrhart quasi-polynomial** (Beck and Kunze, Theorems 1, 3, 9 and 12). Let `s` list the
+vertices of a lattice polytope `P` of dimension `D`, let the integral form `ℓ` be non-negative at the
+vertices, with largest value `m`, and take different values at the ends of every edge, and let
+`u ≥ 0` be rational. There is a polynomial `L` over `ℚ(q)` such that
+
+* `L([k])` is the sum of `q^ℓ(x)` over the lattice points `x` of `(u + k) P`, for every `k ≥ 0`, and
+  `L` is the only polynomial with this property;
+* `L` has degree `m` if the affine hull of `u P` contains a lattice point, and `L = 0` if not;
+* `L([-k])` is `(-1)^D` times the sum of `q^(-ℓ(x))` over the lattice points of the relative interior
+  of `(k - u) P`, for every `k > u`;
+* `∏ (1 - q^|ℓ(g)|)` clears the denominators of the coefficients, where the product runs over all
+  edges at all vertices and `g` is any chosen lattice vector along the edge;
+* the constant term is the sum of `q^ℓ(x)` over the lattice points of `u P`. -/
+theorem quasiPolynomial {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin d → ℤ) →+ ℤ}
+    (hℓ : IsGeneric s ℓ) (hpos : ∀ i, 0 ≤ ℓ (s i)) {m : ℕ}
+    (hm : IsGreatest (Set.range fun i => ℓ (s i)) m) {u : ℚ} (hu : 0 ≤ u) :
+    ∃ L : (RatFunc ℚ)[X], (∀ k : ℕ, L.eval (qz ratQ k) = weightAt s ℓ ratQ (u + k)) ∧
+      (∀ L' : (RatFunc ℚ)[X],
+        (∀ k : ℕ, L'.eval (qz ratQ k) = weightAt s ℓ ratQ (u + k)) → L' = L) ∧
+      ((affinePts s u).Nonempty → L.degree = m) ∧ (¬ (affinePts s u).Nonempty → L = 0) ∧
+      (∀ k : ℕ, u < k → L.eval (qz ratQ (-(k : ℤ))) =
+        (-1) ^ dim s * interiorWeight s ℓ ratQ⁻¹ (k - u)) ∧
+      (∀ g : Fin n → Fin n → Fin d → ℤ, (∀ i, IsEdgeDirection s i (g i)) → ∀ c, ∃ P : ℤ[X],
+        L.coeff c * ∏ i, ∏ k ∈ nbrs s i, (1 - (ratQ : RatFunc ℚ) ^ (ℓ (g i k)).natAbs) =
+          ev (ratQ : RatFunc ℚ) P) ∧
+      L.coeff 0 = weightAt s ℓ ratQ u := by
+  obtain ⟨⟨i, hi⟩, hmax⟩ := hm
+  have hi : ℓ (s i) = m := hi
+  have hmax : ∀ k, ℓ (s k) ≤ ℓ (s i) := fun k => hi ▸ hmax ⟨k, rfl⟩
+  have htop : ∀ k ∈ nbrs s i, ℓ (s k) < ℓ (s i) := fun k hk =>
+    lt_of_le_of_ne (hmax k) (hℓ i k (mem_nbrs.1 hk)).symm
+  choose ρ hρ using exists_value_at hs hℓ u
+  have hupos : ∀ i, 0 ≤ u * ℓ (s i) := fun i => mul_nonneg hu (by exact_mod_cast hpos i)
+  have hev : ∀ k : ℤ, (vertexPoly s ℓ ratQ ρ).eval (qz ratQ k) =
+      ∑ i, ρ i * ((ratQ ^ (k * ℓ (s i)) : (RatFunc ℚ)ˣ) : RatFunc ℚ) := fun k => by
+    rw [eval_vertexPoly]
+    refine sum_congr rfl fun i _ => ?_
+    obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le (hpos i)
+    rw [sub_one_mul_qz_int, hj, Int.toNat_natCast, zpow_mul, zpow_natCast,
+      Units.val_pow_eq_pow_val]
+  have hL : ∀ k : ℕ, (vertexPoly s ℓ ratQ ρ).eval (qz ratQ k) = weightAt s ℓ ratQ (u + k) :=
+    fun k => by
+      have h := vertex_formula_at i.pos hs hρ (k := k) (by positivity)
+      rw [hev, ← h, Int.cast_natCast]
+  refine ⟨_, hL, fun L' hL' => ?_, fun hne => ?_, fun hne => ?_, fun k hk => ?_, fun g hg c => ?_, ?_⟩
+  · refine eq_of_infinite_eval_eq _ _ ((Set.infinite_range_of_injective qz_ratQ_injective).mono ?_)
+    rintro _ ⟨t, rfl⟩
+    exact (hL' t).trans (hL t).symm
+  · have hρi : ρ i ≠ 0 := fun h0 => by
+      obtain ⟨P, hP, hP0⟩ := exists_poly_mul_at hs (isEdgeDirection_sub s i) (hupos i) (hρ i)
+      rw [h0, zero_mul] at hP
+      exact ev_ratQ_ne_zero (hP0 htop hne) hP.symm
+    have h1 : (vertexPoly s ℓ ratQ ρ).coeff m ≠ 0 := by
+      rw [coeff_top hs ratQ ρ hi htop hmax hpos]
+      exact mul_ne_zero (pow_ne_zero _ (sub_ne_zero.2 ratQ_ne_one)) hρi
+    have h2 : vertexPoly s ℓ ratQ ρ ≠ 0 := fun h => h1 (by rw [h, coeff_zero])
+    rw [degree_eq_natDegree h2, natDegree_vertexPoly hs ratQ_ne_one hi htop hmax hpos hρi]
+  · have h0 : ∀ i, ρ i = 0 := fun i => by
+      have h1 : ind (· ∈ coneAt s i u) = 0 := funext fun x => ind_of_not fun hx =>
+        hne (coneAt_nonempty_iff.1 ⟨x, hx⟩)
+      have h2 := hρ i
+      rw [h1] at h2
+      exact h2.eq_zero_of_isTorsion _ isTorsion_zero
+    rw [vertexPoly]
+    exact sum_eq_zero fun i _ => by rw [h0 i, C_0, zero_mul]
+  · have h := vertex_reciprocity_at i.pos hs hρ (k := -(k : ℤ)) (by push_cast; linarith)
+    rw [hev, h]
+    congr 2; push_cast; ring
+  · choose P hP _ using fun i => exists_poly_mul_at hs (hg i) (hupos i) (hρ i)
+    choose Q hQ using fun i => coeff_factor (R := RatFunc ℚ) ratQ (ℓ (s i)).toNat c
+    refine ⟨∑ i, P i * Q i * ∏ k ∈ univ.erase i, ∏ l ∈ nbrs s k,
+      (1 - (X : ℤ[X]) ^ (ℓ (g k l)).natAbs), ?_⟩
+    have hE : ∀ k, ev (ratQ : RatFunc ℚ) (∏ l ∈ nbrs s k, (1 - (X : ℤ[X]) ^ (ℓ (g k l)).natAbs)) =
+        ∏ l ∈ nbrs s k, (1 - (ratQ : RatFunc ℚ) ^ (ℓ (g k l)).natAbs) := fun k => by
+      simp [map_prod]
+    rw [vertexPoly, finset_sum_coeff, sum_mul, map_sum]
+    refine sum_congr rfl fun i _ => ?_
+    rw [map_mul, map_mul, map_prod, prod_congr rfl fun k _ => hE k, ← hP, ← hQ, coeff_C_mul,
+      ← mul_prod_erase univ _ (mem_univ i)]
+    ring
+  · have h := hL 0
+    rwa [Nat.cast_zero, Nat.cast_zero, qz_zero, add_zero, ← coeff_zero_eq_eval_zero] at h
+
+/-- **Beck and Kunze, Corollary 7.** For `u = 0` the sum over the lattice points of `u P` is `1`. -/
+theorem coeff_zero_eq [Nontrivial R] (hn : 0 < n) (s : Fin n → Fin d → ℤ) (ℓ : (Fin d → ℤ) →+ ℤ)
+    (q : Rˣ) : weightAt s ℓ q 0 = 1 := by
+  have h : dilatePts s 0 = {0} := by
+    ext x
+    rw [mem_dilatePts_iff hn le_rfl, inCone_ptAt_iff, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨a, h0, h1, h2⟩
+      have ha : a = 0 := funext fun k =>
+        (sum_eq_zero_iff_of_nonneg fun k _ => h0 k).1 h1 k (mem_univ k)
+      refine rat_injective ?_
+      rw [← h2, ha, map_zero]; simp [comb]
+    · rintro rfl
+      exact ⟨0, fun _ => le_rfl, by simp, by simp [comb]⟩
+  rw [weightAt, h, finsum_mem_singleton, map_zero, zpow_zero, Units.val_one]
+
+/-- **The printed Corollary 6 fails** for every lattice polytope with a vertex `sᵢ` at which `ℓ`
+vanishes, unless `sᵢ` is the origin: the value of the `q`-Ehrhart polynomial at `1 / (1 - q)` is not
+zero, although the origin is not a vertex. -/
+theorem limit_ne_zero {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin d → ℤ) →+ ℤ}
+    (hℓ : IsGeneric s ℓ) (hpos : ∀ i, 0 ≤ ℓ (s i)) {i : Fin n} (hi : ℓ (s i) = 0) (h0 : s i ≠ 0)
+    {L : (RatFunc ℚ)[X]} (hL : ∀ t : ℕ, L.eval (qz ratQ t) = weight s ℓ ratQ t) :
+    L.eval (1 / (1 - (ratQ : RatFunc ℚ))) ≠ 0 ∧ ∀ k, s k ≠ 0 := by
+  have hq : (1 : RatFunc ℚ) - ratQ ≠ 0 := sub_ne_zero.2 ratQ_ne_one.symm
+  choose ρ hρ using exists_value_at hs hℓ 0
+  have h1 : L = vertexPoly s ℓ ratQ ρ := by
+    refine eq_of_infinite_eval_eq _ _ ((Set.infinite_range_of_injective qz_ratQ_injective).mono ?_)
+    rintro _ ⟨t, rfl⟩
+    exact (hL t).trans (by
+      rw [eval_vertexPoly, beckKunze i.pos hs hpos fun k => by rw [← coneAt_zero]; exact hρ k])
+  refine ⟨?_, fun k hk => h0 ?_⟩
+  · rw [h1, (eval_limit hs hℓ hpos ρ (div_mul_cancel₀ 1 hq)).1 i hi]
+    have h2 := affinePts_intCast_nonempty i.pos s 0
+    rw [Int.cast_zero] at h2
+    exact value_ne_zero_of_zero hs hℓ hpos hi h2 (hρ i)
+  · rw [← eq_of_zero hs hℓ hpos hi (k := k) (by rw [hk, map_zero])]; exact hk
+
 end MathlibExt.QEhrhartQuasiPolynomial
