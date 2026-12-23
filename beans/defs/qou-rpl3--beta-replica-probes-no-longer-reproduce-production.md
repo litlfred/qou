@@ -2,7 +2,7 @@
 # qou-rpl3
 $schema: bean/1.0.0
 title: Three beta probes no longer reproduce the production B_pred they copy
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
@@ -24,3 +24,4 @@ Owner card 2026-12-22 ("Refresh, work items for bugs"): these three are not refr
 - **2026-12-23T08:46:00Z (antigravity swarm):** Claimed (`todo -> in-progress`) by Worker 4 (branch `antigravity/rpl3-beta-probes-production-bpred-2026-12-23`): update `beta_conversion_strong_split_probe`, `mirror_placement_probe`, and `error_attribution_probe` to import/reproduce current production `B_pred` (site-sum Coulomb + shell-term Richardson extrapolation) and regenerate witnesses cleanly.
 
 - **2026-12-23T10:01:00Z (antigravity swarm):** Ready PR **`#18218`** (`Closes #18217`, branch `antigravity/rpl3-beta-probes-production-bpred-2026-12-23`, head `3d831e59f427`, `MERGEABLE`, `KG-UPDATE: PASS`, all QA gates green, 0 overlaps across 182 open PRs): added `TetrahedralSimplicialEvaluator.strong_contact_budget_pieces()` and updated all 3 probes to import live production pieces (`strong_contact_budget_pieces` + Rule M, default site-sum `coulomb_energy_mev`, Richardson `ShellTerm`). Residuals dropped: `beta-conversion-strong-split` `5.405 MeV -> 9.2e-7 MeV` (`allPassed: true`), `mirror-placement` `73.42 MeV -> 4.994e-7 MeV` (`allPassed: true`), `error-attribution` `336.18 MeV -> 4.9993e-7 MeV` across all 2,542 nuclides (`reproduces_production_B_pred: true`, `precision: 1 -> 0`); updated both cited `docs/audits/` notes with 2026-12-23 refresh callouts.
+- **2026-12-23:** PR #18218 merged onto `main` (closed #18217). Marking `completed`.
