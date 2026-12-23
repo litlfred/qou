@@ -23,7 +23,7 @@
     "sl2",
     "quantum-group"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverse.spin_one_invariants",
+  "leanRef": "qou:UqSl2Mod.spin_one_invariants",
   "text": "qou-exists-axiom-2.md",
   "provenance": "authored"
 }
