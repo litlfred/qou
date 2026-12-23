@@ -41,120 +41,120 @@ from pathlib import Path
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 50
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+with mp.workdps(max(50, mp.mp.dps)):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-q, z = sp.symbols('q z')
-
-
-def cells(s):
-    return [(i, j) for i, r in enumerate(s) for j in range(r)]
+    q, z = sp.symbols('q z')
 
 
-def hooks(s):
-    rows = list(s)
-    mc = rows[0] if rows else 0
-    cols = [sum(1 for r in rows if r > j) for j in range(mc)]
-    return {(i, j): (rows[i] - j - 1) + (cols[j] - i - 1) + 1 for (i, j) in cells(s)}
+    def cells(s):
+        return [(i, j) for i, r in enumerate(s) for j in range(r)]
 
 
-def dim(s):
-    d = math.factorial(sum(s))
-    for h in hooks(s).values():
-        d //= h
-    return d
+    def hooks(s):
+        rows = list(s)
+        mc = rows[0] if rows else 0
+        cols = [sum(1 for r in rows if r > j) for j in range(mc)]
+        return {(i, j): (rows[i] - j - 1) + (cols[j] - i - 1) + 1 for (i, j) in cells(s)}
 
 
-# ---------------------------------------------------- part 1: exact, symbolic
-print("=" * 74)
-print("PART 1 -- which z kills which content (exact, sympy over Q(q,z))")
-print("=" * 74)
-kills = {}
-for c in range(-4, 5):
-    fac = (q**2 - 1) + z * q * (q**(2 * c) - 1)
-    sol = sp.solve(sp.Eq(fac, 0), z)
-    if sol:
-        kills[c] = sp.simplify(sol[0])
-        print(f"  content c = {c:+d}:  z = {kills[c]}")
-    else:
-        print(f"  content c = {c:+d}:  none (factor is the constant q^2 - 1)")
-
-zD = q**3 / (q**2 + 1)
-zC = sp.sqrt(q) / (q + 1)
-print()
-print(f"  convention D  z_D = {zD}")
-hitD = [c for c in kills if sp.simplify(kills[c] - zD) == 0]
-print(f"      kills content(s): {hitD}   -> every diagram containing the cell (2,0),")
-print("      i.e. every partition with THREE OR MORE ROWS")
-print(f"  convention C  z_C = {zC}")
-hitC = [c for c in range(-6, 7)
-        if sp.simplify((q**2 - 1) + zC * q * (q**(2 * c) - 1)) == 0]
-print(f"      kills content(s): {hitC if hitC else 'none at any integer content'}")
-assert hitD == [-2], hitD
-assert not hitC, hitC
-
-# ------------------------------- part 2: cross-check vs the corpus inversion
-print()
-print("=" * 74)
-print("PART 2 -- cross-check vs computations/ocneanu_weights.py (mpf inversion)")
-print("=" * 74)
-try:
-    import ocneanu_weights as ow
-except Exception as exc:                                    # pragma: no cover
-    print(f"  SKIPPED: {type(exc).__name__}: {exc}")
-    raise SystemExit(0)
-
-Q0 = +ow.Q0          # mpf since 2026-11-22; `mp.mpf(repr(.))` would raise on it
-Z0 = Q0**3 / (Q0**2 + 1)
-print(f"  q0     = {mp.nstr(Q0, 17)}")
-print(f"  z_num  = {mp.nstr(Z0, 17)}   (module defines z_num = Q0**3/(Q0**2+1))")
-print(f"  q^3/(q^2+1) at that q0 = {mp.nstr(Q0**3 / (Q0**2 + 1), 17)}   -> convention D")
-print()
-print("  NOTE: that module's docstring declared convention C until 2026-10-10 (bean")
-print("        qou-pc7l); its code was always convention D, and both now say D.")
-print()
+    def dim(s):
+        d = math.factorial(sum(s))
+        for h in hooks(s).values():
+            d //= h
+        return d
 
 
-def W(s):
-    num = mp.mpf(1)
-    den = mp.mpf(1)
-    for (i, j) in cells(s):
-        num *= Q0**(2 * i) * (Q0**2 - 1 - Q0 * Z0) + Q0**(2 * j + 1) * Z0
-    for h in hooks(s).values():
-        den *= Q0**(2 * h) - 1
-    return num / den
+    # ---------------------------------------------------- part 1: exact, symbolic
+    print("=" * 74)
+    print("PART 1 -- which z kills which content (exact, sympy over Q(q,z))")
+    print("=" * 74)
+    kills = {}
+    for c in range(-4, 5):
+        fac = (q**2 - 1) + z * q * (q**(2 * c) - 1)
+        sol = sp.solve(sp.Eq(fac, 0), z)
+        if sol:
+            kills[c] = sp.simplify(sol[0])
+            print(f"  content c = {c:+d}:  z = {kills[c]}")
+        else:
+            print(f"  content c = {c:+d}:  none (factor is the constant q^2 - 1)")
+
+    zD = q**3 / (q**2 + 1)
+    zC = sp.sqrt(q) / (q + 1)
+    print()
+    print(f"  convention D  z_D = {zD}")
+    hitD = [c for c in kills if sp.simplify(kills[c] - zD) == 0]
+    print(f"      kills content(s): {hitD}   -> every diagram containing the cell (2,0),")
+    print("      i.e. every partition with THREE OR MORE ROWS")
+    print(f"  convention C  z_C = {zC}")
+    hitC = [c for c in range(-6, 7)
+            if sp.simplify((q**2 - 1) + zC * q * (q**(2 * c) - 1)) == 0]
+    print(f"      kills content(s): {hitC if hitC else 'none at any integer content'}")
+    assert hitD == [-2], hitD
+    assert not hitC, hitC
+
+    # ------------------------------- part 2: cross-check vs the corpus inversion
+    print()
+    print("=" * 74)
+    print("PART 2 -- cross-check vs computations/ocneanu_weights.py (mpf inversion)")
+    print("=" * 74)
+    try:
+        import ocneanu_weights as ow
+    except Exception as exc:                                    # pragma: no cover
+        print(f"  SKIPPED: {type(exc).__name__}: {exc}")
+        raise SystemExit(0)
+
+    Q0 = +ow.Q0          # mpf since 2026-11-22; `mp.mpf(repr(.))` would raise on it
+    Z0 = Q0**3 / (Q0**2 + 1)
+    print(f"  q0     = {mp.nstr(Q0, 17)}")
+    print(f"  z_num  = {mp.nstr(Z0, 17)}   (module defines z_num = Q0**3/(Q0**2+1))")
+    print(f"  q^3/(q^2+1) at that q0 = {mp.nstr(Q0**3 / (Q0**2 + 1), 17)}   -> convention D")
+    print()
+    print("  NOTE: that module's docstring declared convention C until 2026-10-10 (bean")
+    print("        qou-pc7l); its code was always convention D, and both now say D.")
+    print()
 
 
-FLOOR = mp.mpf('1e-40')
-worst = mp.mpf(0)
-bad = []
-for n in (2, 3, 4, 5):
-    theirs = ow.omega_lambda_via_inversion(n)
-    print(f"  --- n = {n} ---")
-    for shape, om in sorted(theirs.items()):
-        s = tuple(shape)
-        mine = dim(s) * W(s)                       # their omega_lam = d_lam * W_lam
-        t = +om
-        d = abs(mine - t)
-        worst = max(worst, d)
-        rows = len(s)
-        pred = "0 (>=3 rows)" if rows >= 3 else ""
-        if rows >= 3 and abs(mine) > FLOOR:
-            bad.append(("closed form nonzero on a >=3-row shape", n, s))
-        if rows >= 3 and abs(t) > FLOOR:
-            bad.append(("inversion nonzero on a >=3-row shape", n, s))
-        if d > FLOOR:
-            bad.append(("disagreement above the 1e-40 floor", n, s))
-        print(f"    {str(s):18s} inversion={mp.nstr(t, 17):>22s}  closed={mp.nstr(mine, 17):>22s}"
-              f"  |diff|={mp.nstr(d, 3):>9s}  {pred}")
+    def W(s):
+        num = mp.mpf(1)
+        den = mp.mpf(1)
+        for (i, j) in cells(s):
+            num *= Q0**(2 * i) * (Q0**2 - 1 - Q0 * Z0) + Q0**(2 * j + 1) * Z0
+        for h in hooks(s).values():
+            den *= Q0**(2 * h) - 1
+        return num / den
 
-print()
-print(f"  worst |diff| over n = 2..5: {mp.nstr(worst, 3)}")
-print("  -- both sides mpf at 50 dps: agreement and the >=3-row zeros are checked")
-print("     against a 1e-40 floor, not the float64 floor this used to be limited to.")
-print("  The qualitative half: the closed form predicts WHICH weights vanish (exactly")
-print("  the >=3-row shapes), and the inversion returns zero to that floor on precisely")
-print("  those and nothing else.")
-print()
-print("VERDICT:", "consistent" if not bad else f"FAILURES: {bad}")
-sys.exit(0 if not bad else 1)
+
+    FLOOR = mp.mpf('1e-40')
+    worst = mp.mpf(0)
+    bad = []
+    for n in (2, 3, 4, 5):
+        theirs = ow.omega_lambda_via_inversion(n)
+        print(f"  --- n = {n} ---")
+        for shape, om in sorted(theirs.items()):
+            s = tuple(shape)
+            mine = dim(s) * W(s)                       # their omega_lam = d_lam * W_lam
+            t = +om
+            d = abs(mine - t)
+            worst = max(worst, d)
+            rows = len(s)
+            pred = "0 (>=3 rows)" if rows >= 3 else ""
+            if rows >= 3 and abs(mine) > FLOOR:
+                bad.append(("closed form nonzero on a >=3-row shape", n, s))
+            if rows >= 3 and abs(t) > FLOOR:
+                bad.append(("inversion nonzero on a >=3-row shape", n, s))
+            if d > FLOOR:
+                bad.append(("disagreement above the 1e-40 floor", n, s))
+            print(f"    {str(s):18s} inversion={mp.nstr(t, 17):>22s}  closed={mp.nstr(mine, 17):>22s}"
+                  f"  |diff|={mp.nstr(d, 3):>9s}  {pred}")
+
+    print()
+    print(f"  worst |diff| over n = 2..5: {mp.nstr(worst, 3)}")
+    print("  -- both sides mpf at 50 dps: agreement and the >=3-row zeros are checked")
+    print("     against a 1e-40 floor, not the float64 floor this used to be limited to.")
+    print("  The qualitative half: the closed form predicts WHICH weights vanish (exactly")
+    print("  the >=3-row shapes), and the inversion returns zero to that floor on precisely")
+    print("  those and nothing else.")
+    print()
+    print("VERDICT:", "consistent" if not bad else f"FAILURES: {bad}")
+    sys.exit(0 if not bad else 1)
