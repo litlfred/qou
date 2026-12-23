@@ -58,6 +58,7 @@ export default chapter({
         "full-twist-twists-proof",
         "ribbon-twist-jets-from-braiding",
         "coend-ribbon-functional",
+        "coend-ribbon-functional-proof",
       ],
     }),
 
