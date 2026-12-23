@@ -68,8 +68,9 @@ passes at any decade threshold, so the screen raises no false refutation. Contra
 magnitude falls outside the decade window has $F(q_0) \ne
 F_{\text{true}}(q_0)$ ([The order-of-magnitude screen $\mathrm{Scr}_\lambda(t,x)$](#prop:order-of-magnitude-screen), item 2).
 That premise rests on the comparison of the ladder with
-$\mathfrak{Q}_\beta^{\text{CODATA}}$ and on the infinite ladder
-bound, whose convergence is not proved, so rejection is conditional,
+$\mathfrak{Q}_\beta^{\text{CODATA}}$ and on
+[the infinite-ladder bound](#prop:infinite-ladder-screen), whose hypothesis
+$\sum_k |c_k|\,u_0^k < \infty$ is not proved for these $c_k$, so rejection is conditional,
 not definitive. Passage is only
 necessary — a passing candidate still faces the exact $\S 4(c)$
 integer shadows and the $\S 4(a)$ pole-location test, which is

@@ -243,6 +243,8 @@ export default chapter({
         "q-beta-q-eq-one-shadow-gate-proof",
         "order-of-magnitude-screen",
         "order-of-magnitude-screen-proof",
+        "infinite-ladder-screen",
+        "infinite-ladder-screen-proof",
         "q-beta-direction-sanity-gate",
         "qbeta-formalize-first-gates-intro",
         "q-beta-c-k-leading-bias-correction-identity",
