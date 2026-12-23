@@ -5,7 +5,7 @@ title: 'GAP: binding asymmetry term is about half the textbook size in the 3D te
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-23T13:10:00Z
+updated_at: 2026-12-23T14:10:00Z
 parent: qou-v2om
 ---
 
@@ -33,3 +33,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-23 claimed (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
 Question taken: can the packed one-nucleon-per-site network give the missing symmetry energy or any pairing strength? Lean first, over commutative rings; no measured value enters. Not taken: qou-qve5 and qou-8d6i (other threads), the bond weight, the shell term.
+
+## 2026-12-23 result (thread "Derive the asymmetry and pairing energy")
+With one nucleon per site, any hop between sites has zero compression to the packed states (Lean `PackedNetworkNoTransfer`: `CAR.hop_compression`). So the kinetic half of the symmetry energy cannot come from the bond network; it needs the premise that nucleons spread over several sites, with a hop size (through d) and a double-occupancy cost U. At second order label exchange survives (`CAR.hop_mul_hop`). For filled levels the sign of the symmetry term is proved for any non-decreasing spectrum (`LevelFillingAnySpectrum.sym_nonneg`). Not excluded: another like/unlike bond weight. Still open: the hop, U, d.
+On branch claude/project-thread-tlhozq, 802a3f71d1; audit docs/audits/2026-12-23-packed-network-asymmetry-pairing.md. Owner card pending on the PR.
