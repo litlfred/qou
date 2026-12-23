@@ -60,7 +60,8 @@ theorem key (hm : f.Monic) {d : ℤ} (hd : Algebra.discr ℚ (pb f).basis = d)
   set P := ω.toMatrix (pow f hm)
   have hP : ω'.toMatrix (pb f).basis = P.map (algebraMap ℤ ℚ) := by
     ext i j
-    simp only [Basis.toMatrix_apply, Matrix.map_apply, P, ω, ω']
+    change _ = algebraMap ℤ ℚ (P i j)
+    simp only [Basis.toMatrix_apply, P, ω, ω']
     have h : (pb f).basis j = algebraMap (𝓞 (Fld f)) (Fld f) (pow f hm j) := by
       exact (pb f).basis_eq_pow j
     rw [Basis.repr_reindex_apply, Basis.repr_reindex_apply, h, integralBasis_repr_apply]

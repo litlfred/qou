@@ -7,7 +7,7 @@ export default proposition({
     validation: "not_checked",
   },
   title:
-    "The $5_2$ saddle sum rule: the dilogarithm trace over the three tetrahedron shapes closes to $-\\pi^2/6 - \\tfrac12\\log^2 t + \\tfrac23(\\arg a - \\pi)^2$",
+    "The $5_2$ saddle sum rule: the dilogarithm trace over the three roots of the saddle cubic closes to $-\\pi^2/6 - \\tfrac12\\log^2 t + \\tfrac23(\\arg a - \\pi)^2$",
   tags: [
     "five-two",
     "saddle-sum-rule",

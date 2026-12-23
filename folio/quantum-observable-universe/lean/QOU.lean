@@ -321,6 +321,7 @@ import HeckeTemperleyLieb.CoxeterCommutingTransversal
 import HeckeTemperleyLieb.CrossingConvexity
 import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
 import HeckeTemperleyLieb.DominanceIsBruhat
+import HeckeTemperleyLieb.DominoPatternCount
 import HeckeTemperleyLieb.ExplicitCentralIdempotentHecke
 import HeckeTemperleyLieb.Fig8ClassCount
 import HeckeTemperleyLieb.SeminormalSigmaOnePower
@@ -5224,7 +5225,7 @@ import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic.CarlemanDiver
 import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic.KernelMomentsEqSchwinger
 import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 import QOU.Transcendental.Knot.FenchelPolygon
-import QOU.Transcendental.Knot.FiveTwoCubicSignature
+import MathlibExt.FiveTwoCubicSignature
 import QOU.Transcendental.Knot.MilnorCrofton
 import QOU.Transcendental.Knot.MilnorCrofton.ContinuousInnerLeftPrime
 import QOU.Transcendental.Knot.MilnorCrofton.IsOpenPos

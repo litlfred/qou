@@ -2,7 +2,7 @@ import Mathlib.RingTheory.Int.Basic
 import MathlibExt.FiveTwoCubicRational
 import MathlibExt.SquarefreeDiscriminant
 import MathlibExt.CubicSplittingField
-import QOU.Transcendental.Knot.FiveTwoCubicSignature
+import MathlibExt.FiveTwoCubicSignature
 
 /-!
 # `prop:fivetwo-cubic-field` — the field of the `5₂` saddle cubic
@@ -111,7 +111,7 @@ theorem fivetwo_cubic_field :
     SquarefreeDiscriminant.integralClosure_eq_adjoin_of_squarefree poly monic_poly discr_pb
       squarefree_neg_23,
     SquarefreeDiscriminant.discr_eq_of_squarefree poly monic_poly discr_pb squarefree_neg_23,
-    (fiveTwo_signature poly map_poly).1, (fiveTwo_signature poly map_poly).2, fun E hE => ?_⟩, ?_, ?_, ⟨δ, hδ, ?_⟩,
+    (FiveTwoCubicField.fiveTwo_signature poly map_poly).1, (FiveTwoCubicField.fiveTwo_signature poly map_poly).2, fun E hE => ?_⟩, ?_, ?_, ⟨δ, hδ, ?_⟩,
     fun ε hε y hy σ h1 h2 x => CubicSplittingField.odd_iff irreducible_fiveTwoCubic
       natDegree_fiveTwoCubic hε h23 hy σ h1 h2 x,
     fun ε hε y₁ y₂ h1 h2 P c hc => CubicSplittingField.sub_eq_mul_sqrt irreducible_fiveTwoCubic

@@ -24,9 +24,9 @@ This is the *$5_2$ saddle sum rule*.
 
 **What the statement says**
 
-The left-hand side is the dilogarithm potential evaluated at all three
-tetrahedron shapes of the $5_2$ complement at once — the geometric shape $a$,
-its complex conjugate, and the real shape $t$. Summing over the three
+The left-hand side is the dilogarithm potential evaluated at the three roots
+of the saddle cubic at once — the geometric shape parameter $a$, its complex
+conjugate, and the real root $t$. Summing over the three
 embeddings of the trace field is a Galois trace, and the assertion is that this
 trace *closes*: it equals a combination of $\pi^{2}$, a squared logarithm, and
 a squared argument, with no dilogarithm left over.
@@ -65,7 +65,7 @@ supplies $t$, and the geometric root supplies $a$. It is not the assertion that
 $\mathrm{Li}_2^{\mathrm{ext}}$ is the corpus's integral continuation of the
 dilogarithm; it agrees with the principal branch off $[1,\infty)$ and extends
 across the cut so that the continuation used in the proof stays single-valued
-along the transport path between the three shapes.
+along the transport path between the three roots.
 
 The branch bookkeeping is where the $(\arg a - \pi)^{2}$ term comes from: it
 records how far the geometric shape's argument has been carried, and it is why
@@ -94,7 +94,7 @@ $\langle 4_1\rangle_N$, which $\langle 5_2\rangle_N$ does not have.
 
 **What this does and does not establish**
 
-It establishes an exact, parameter-free relation among the three shapes of a
+It establishes an exact, parameter-free relation among the three values of the shape parameter of a
 chiral hyperbolic knot — the analogue, for $5_2$, of the closures available for
 the amphichiral $4_1$.
 
