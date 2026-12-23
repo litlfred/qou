@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T09:54:47.249473+00:00",
-  "commitSha": "dd825ca902c11033bc23cd1e435dc722fd6eb800",
+  "computedAt": "2026-12-22T23:39:31.306371+00:00",
+  "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "60df06b733aa",
-  "scriptCommitSha": "dd825ca902c11033bc23cd1e435dc722fd6eb800",
+  "scriptHash": "69a761281d82",
+  "scriptCommitSha": "ddbdefb88b8ca1f3a7acd90bc9aeb370aaae7577",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -29,7 +29,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -2251,7 +2251,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
         "basis_excerpt": "class FccGamowTellerSelectionClass",
-        "gloss": "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 2d_{3/2}, proved Mayer-Jensen S_MJ = 1/48, Behrens-Buhring 1u shape factor at ENSDF endpoint: 1.0391e9 s vs 9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
+        "gloss": "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 1g_{7/2}, proved Mayer-Jensen S_MJ = 1/96, Behrens-Buhring 1u shape factor at ENSDF endpoint: 2.0782e9 s vs 9.490e8 s, +118.99%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",

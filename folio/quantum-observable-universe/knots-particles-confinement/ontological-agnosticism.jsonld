@@ -14,7 +14,6 @@
   "kind": "remark",
   "title": "Crystal-limit observables transport flatly to the generic fibre",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-confinement-grading-correspondence",
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
     "papers/quantum-observable-universe/blocks/def-cemetery-group",
     "papers/quantum-observable-universe/blocks/def-exceptional-divisor"

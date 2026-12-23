@@ -14,8 +14,7 @@
   "kind": "definition",
   "title": "Jet-level prefix as the block-idempotent component of the confinement filtration (candidate Term 6)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-confinement-level",
-    "papers/quantum-observable-universe/blocks/conj-confinement-grading-correspondence"
+    "papers/quantum-observable-universe/blocks/def-confinement-level"
   ],
   "tags": [
     "jet-level",
