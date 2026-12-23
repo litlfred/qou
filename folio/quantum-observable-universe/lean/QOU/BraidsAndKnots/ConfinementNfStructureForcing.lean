@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.BraidKnot.ConfinementNfStructureForcing — conjectural class (§3b), content-bearing
 
 **§3b class axiomatisation** for content block
-[`conj:confinement-nf-structure-forcing`](../../../quantum-observable-universe/mass-theory/confinement-nf-structure-forcing.md):
+[`conj:confinement-nf-structure-forcing`](../../../quantum-observable-universe/mass-habiro-plancherel/confinement-nf-structure-forcing.md):
 *Confinement → NF-structure forcing.*
 
 Given a compound braid `β = β₁ ⋆ I ⋆ β₂ ∈ Bₙ` across a basis interface
@@ -42,7 +42,7 @@ namespace QOU.BraidKnot
     the localisation + duality-bounded-shift content.
 
     Conjectural class — see
-    [`conj:confinement-nf-structure-forcing`](../../../quantum-observable-universe/mass-theory/confinement-nf-structure-forcing.md). -/
+    [`conj:confinement-nf-structure-forcing`](../../../quantum-observable-universe/mass-habiro-plancherel/confinement-nf-structure-forcing.md). -/
 class ConfinementNfStructureForcing where
   -- Witness: computations/none
   /-- The active LP/SDP set `A ⊆ {λ ⊢ n}` of partition labels with
@@ -98,6 +98,6 @@ end ConfinementNfStructureForcing
 -- instance — an instance is exactly the open conjecture (see the module
 -- docstring).  Honest open state (§3b-tax): content-bearing class, no
 -- instance.
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/confinement-nf-structure-forcing.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/confinement-nf-structure-forcing.ts
 
 end QOU.BraidKnot

@@ -1,32 +1,32 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T00:32:02.687858+00:00",
-  "commitSha": "a9516020cf72858153ad8132fa389382eb7e0d58",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T02:11:40.306066+00:00",
+  "commitSha": "1ca5534b78bb1916ef2a22810ddbbfb81df76d2a",
   "assertions": [
     {
       "name": "trM_log10_quadratic_fit_excellent",
-      "computed": 0.999932,
-      "expected": 1.0,
+      "computed": "0.99993201164133658461949507887013484570721459211351",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.001",
-      "source": "log10|tr_M| ~ aA²+bA+c lstsq R² (crossing-count law)"
+      "source": "log10|tr_M| ~ aA²+bA+c normal-equations R² (crossing-count law)"
     },
     {
       "name": "binding_linear_in_A",
-      "computed": 0.991521,
-      "expected": 1.0,
+      "computed": "0.99152129371780427839144429092505949231579688865778",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.02",
-      "source": "B ~ mA+c lstsq R² (linear binding curve)"
+      "source": "B ~ mA+c normal-equations R² (linear binding curve)"
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 1273,
   "computation": "delta-lambda-feed-analysis",
   "scriptFile": "delta_lambda_feed_analysis.py",
-  "scriptHash": "04f24865f1da",
-  "scriptCommitSha": "a14bbc3daaed9aa92595e8ba18df8670ff5e0b6a",
+  "scriptHash": "90772761f0f8",
+  "scriptCommitSha": "1ca5534b78bb1916ef2a22810ddbbfb81df76d2a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -54,41 +52,41 @@
     "n_nuclei": 3554,
     "trM_log10_vs_A": {
       "quadratic_fit_aA2_bA_c": [
-        0.012404523628647312,
-        -0.1855670014271502,
-        1.2010728587196309
+        "0.01240452362864731038519773",
+        "-0.1855670014271498196128322",
+        "1.201072858719592779996322"
       ],
-      "R2_quadratic": 0.999932,
-      "R2_linear_only": 0.930129,
-      "R2_vs_crossing_count_T": 0.999002,
-      "trM_log10_max": 1024.6518
+      "R2_quadratic": "0.9999320116413365846194951",
+      "R2_linear_only": "0.9301288002525841009646764",
+      "R2_vs_crossing_count_T": "0.9990019471094076182794204",
+      "trM_log10_max": "1024.6518"
     },
     "binding_vs_A": {
       "linear_fit_mA_c": [
-        7.336245974318641,
-        80.32879754211118
+        "7.336245974438688676662798",
+        "80.32879752467356756074549"
       ],
-      "R2_linear": 0.991521,
+      "R2_linear": "0.9915212937178042783914443",
       "B_per_A_range_MeV": [
-        0.018,
-        8.7945555
+        "0.018",
+        "8.7945555"
       ],
-      "corr_BperA_vs_log10TrM": -0.2883,
-      "log10_B_max": 3.3196098402158487
+      "corr_BperA_vs_log10TrM": "-0.2883162521445355033449937",
+      "log10_B_max": "3.319609840215848506692991"
     },
     "required_Delta_alt": {
       "is_constant": false,
       "log10_range": [
-        -392.82988631478264,
-        66.18372797709391
+        "-392.8298863147826401547034",
+        "66.18372797709390585616805"
       ],
-      "orders_of_magnitude_spread": 459.0,
+      "orders_of_magnitude_spread": "459.0136142918765460108715",
       "quadratic_in_A_fit_aA2_bA_c": [
-        -0.0067577451377462934,
-        0.508901219142333,
-        43.71963555566182
+        "-0.006757745137754266467231787",
+        "0.5089012191451030074403049",
+        "43.71963555545324072629314"
       ],
-      "R2_quadratic": 0.941749,
+      "R2_quadratic": "0.9417493994326346292224406",
       "interpretation": "required Δ_alt(K) spans ~459 orders of magnitude and is quadratic in A (R²=0.9417) — a constant Δ_λ is refuted; Δ_λ must be a per-nucleus ~10^(−cA²) normalization (inverse crossing-count / hyperbolic-volume scale)."
     },
     "feed_sample": [
@@ -102,7 +100,7 @@
         "log10_chi_sym": "0.3002",
         "log10_chi_alt": "-0.2436",
         "log10_absTrM": "0.2000",
-        "log10_required_Delta_alt": 54.923
+        "log10_required_Delta_alt": "54.923308040592976498"
       },
       {
         "ZN": [
@@ -114,7 +112,7 @@
         "log10_chi_sym": "0.9573",
         "log10_chi_alt": "-0.6741",
         "log10_absTrM": "0.7533",
-        "log10_required_Delta_alt": 55.867
+        "log10_required_Delta_alt": "55.866638823541032453"
       },
       {
         "ZN": [
@@ -126,7 +124,7 @@
         "log10_chi_sym": "1.3141",
         "log10_chi_alt": "-0.8610",
         "log10_absTrM": "1.2777",
-        "log10_required_Delta_alt": 56.195
+        "log10_required_Delta_alt": "56.194904590736218518"
       },
       {
         "ZN": [
@@ -138,7 +136,7 @@
         "log10_chi_sym": "3.8516",
         "log10_chi_alt": "-1.5862",
         "log10_absTrM": "15.1760",
-        "log10_required_Delta_alt": 57.348
+        "log10_required_Delta_alt": "57.348280549266174205"
       },
       {
         "ZN": [
@@ -150,7 +148,7 @@
         "log10_chi_sym": "0.8361",
         "log10_chi_alt": "3.3738",
         "log10_absTrM": "30.6426",
-        "log10_required_Delta_alt": 52.546
+        "log10_required_Delta_alt": "52.546382687426080666"
       },
       {
         "ZN": [
@@ -162,7 +160,7 @@
         "log10_chi_sym": "-167.8583",
         "log10_chi_alt": "218.5846",
         "log10_absTrM": "499.6366",
-        "log10_required_Delta_alt": -162.143
+        "log10_required_Delta_alt": "-162.14271432637985803"
       }
     ],
     "findings": [
