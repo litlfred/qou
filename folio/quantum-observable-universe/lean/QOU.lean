@@ -581,6 +581,7 @@ import MathlibExt.HochschildSeparableHomology
 import MathlibExt.HurwitzBessel
 import MathlibExt.LatticeConeCount
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
+import MathlibExt.KashiwaraOperators
 import MathlibExt.KleinIcosahedral.Theorem
 import MathlibExt.LaurentTwoValuation
 import MathlibExt.LexMinimalCone
@@ -621,6 +622,7 @@ import MathlibExt.DomainWallZeroMode
 import MathlibExt.BarParityCoupling
 import MathlibExt.Cluster.QuantumClusterFunctor
 import MathlibExt.HiggsZOrdering
+import MathlibExt.QuantumStrings
 import MathlibExt.QuantumTorus
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances
