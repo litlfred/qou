@@ -158,6 +158,23 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cb39ad0f2d9a",
+          "ts": "e6af9c5f113a",
+          "lean": "82c1353acf9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T12:50:12.000Z",
+        "reviewed_sha": "c56311add817ab65fc593699a6ea796e60ab01ee",
+        "evidence": "Read statement, narrative proof and the block Lean file side by side.",
+        "notes": "Reviewed by the agent that edited the block. frobenius_lepton_meson_bridge: any nontrivial commutative ring, [2]_q not a zero divisor; the splitting itself needs only the Hoefsmit parameters."
       }
     ],
     "proof-statement-integrity": [

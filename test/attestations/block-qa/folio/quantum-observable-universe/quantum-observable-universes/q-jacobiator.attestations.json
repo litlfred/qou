@@ -284,6 +284,23 @@
         "reviewed_at": "2026-12-14T21:13:48.747Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 changed only the last sentence of the 'Remark (not part of the proved statement)' at .md:9: 'This extension is cited; its Lean statement is pending' became 'cited and used as an input, not reproved'; old wording kept as a .ts authorNote. The Darboux extension to all of M remains marked as outside the proved (model-chart) statement. Statement, proof, lean.ref and q-jacobiator.lean (q_jacobiator_statement) are unchanged; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "a327ffc84806",
+          "ts": "dfc4948d08ba",
+          "lean": "73f89ccfc1b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T12:50:12.000Z",
+        "reviewed_sha": "c56311add817ab65fc593699a6ea796e60ab01ee",
+        "evidence": "Read statement, narrative proof and the block Lean file side by side.",
+        "notes": "Reviewed by the agent that edited the block. q_jacobiator_statement: any commutative ring, q a unit different from 1; the witness is nonzero exactly when p(1-p) is (darboux_jac_ne_zero_iff)."
       }
     ],
     "proof-rater-strategy-clarity": [
