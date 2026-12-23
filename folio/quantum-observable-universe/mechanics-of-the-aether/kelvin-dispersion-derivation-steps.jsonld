@@ -12,7 +12,7 @@
   ],
   "label": "rem:kelvin-dispersion-derivation-steps",
   "kind": "remark",
-  "title": "Derivation of the Kelvin dispersion from the $q$-Laplacian eigenvalue problem",
+  "title": "The $q$-deformed Kelvin frequencies from an assumed damped wave equation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-step",
     "papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation",
