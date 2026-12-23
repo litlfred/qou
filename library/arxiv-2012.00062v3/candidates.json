@@ -112,7 +112,7 @@
     "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean:W_J_W_transpose_SL"
    ],
    "needs_lean_proof": false,
-   "lean_note": "Proved for all integers m, l: for numerical q with |q| != 1 in any complete normed field (so for complex q), and as formal Laurent series over any commutative ring. The symmetry (53) is proved in corrected form: W_m(q^-1) = (0 1; 1 0) W_{-m-1}(q) diag(1, -1), and the printed form is proved false. In (54) and (55) the source prints the factor 1/2; the extracted statement above shows it as 2. W_m J W_l^T is twice an element of SL(2, Z[q, q^-1]). Earlier links withdrawn, not this result: `detW0`, `binding_formula_of_imV`.",
+   "lean_note": "Proved for all integers m, l: for numerical q with |q| != 1 in any complete normed field (so for complex q), and as formal Laurent series over any commutative ring. The symmetry (53) is proved in corrected form: W_m(q^-1) = (0 1; 1 0) W_{-m-1}(q) diag(1, -1), and the printed form is false: over Laurent series with 4 != 0 this is a Lean theorem, and for numerical q the two sides have determinants 2 and -2. The extension printed below (51), G^j_m(q^-1) = (-1)^j G^j_m(q), also has a misprinted index: it has to be -m on the right. In (54) and (55) the source prints the factor 1/2; the extracted statement above shows it as 2. W_m J W_l^T is twice an element of SL(2, Z[q, q^-1]). Earlier links withdrawn, not this result: `detW0`, `binding_formula_of_imV`.",
    "lean_updated": "2026-12-23 (session_01Qmmkt4rWNKiWgFepCMM6CW)"
   },
   {
