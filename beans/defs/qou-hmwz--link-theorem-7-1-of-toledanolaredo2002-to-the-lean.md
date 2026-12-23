@@ -1,0 +1,44 @@
+---
+# qou-hmwz
+$schema: bean/1.0.0
+title: Link Theorem 7.1 of toledanolaredo2002 to the Lean that carries it, after a second reader compares them
+status: todo
+type: task
+priority: normal
+tags:
+    - cited-result
+created_at: 2026-12-23T17:43:31Z
+updated_at: 2026-12-23T17:43:31Z
+parent: qou-5vkl
+---
+
+**2 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.
+
+Blocks that cite it: `prop:colour-tube-monodromy-quantum-weyl`.
+
+The count is an upper bound on reach. It does not say that each proof uses the result.
+
+Claim: `arxiv-math-0205185v1#theorem:7.1` in `library/arxiv-math-0205185v1/candidates.json`.
+
+Lean that cites it and looks like it: `casimir_quantumWeyl` in `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/CasimirQuantumWeyl.lean`. This was matched by name and reference only. It has no `Cited result: arxiv-math-0205185v1#theorem:7.1` line, so the audit counts the result as not stated.
+
+Places that cite it:
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/CasimirQuantumWeyl.lean:22`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/CasimirQuantumWeylBraid.lean:9`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/CasimirTwist.lean:18`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/FormalHalfTurn.lean:24`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/FormalWeyl.lean:18`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/JointMonodromy.lean:18`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/ModuleFormal.lean:16`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/ModuleWeyl.lean:13`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/NumericMonodromy.lean:14`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/PolynomialFormal.lean:19`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/PolynomialWeyl.lean:19`
+- `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/QuantumWeylMonodromy.lean:21`
+
+## Done when
+
+- The Lean declaration is compared with the source, and carries the line `Cited result: <claim id>` for `arxiv-math-0205185v1#theorem:7.1`, marked `(part; missing: ...)` if it covers less than the source.
+- **Before any proof starts, an agent other than the one who wrote the Lean statement reads it against the source and signs off here, by name and date.**
+- `python3 scripts/library-claim-citation-audit.py` shows the result as stated, partial or proved.
+- A Lean pull request has litlfred's yes on a card first.
