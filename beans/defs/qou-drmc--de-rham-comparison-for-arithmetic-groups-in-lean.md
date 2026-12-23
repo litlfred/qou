@@ -2,12 +2,12 @@
 # qou-drmc
 $schema: bean/1.0.0
 title: De Rham comparison for arithmetic groups, then Borel's stable range, in Lean
-status: in-progress
+status: completed
 type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:11:24Z
-updated_at: 2026-12-23T12:35:00Z
+updated_at: 2026-12-23T15:07:00Z
 parent: qou-g7f9
 ---
 
@@ -120,13 +120,12 @@ group.
 Betti numbers, and 7e and 7f the upper bound. If slice 7f proves hard, injectivity alone already gives
 that the rank of the homology is at least Borel's value.
 
-## Status (2026-12-23, 12:35Z)
+## Status (2026-12-23, 15:07Z)
 S1 to S7 are proved in Lean, with no sorry and no new axioms. Main statement: `MathlibExt.GeneralLinear.stable_rational_homology`, for 1 ≤ q and 16 q + 2 ≤ N. The proof follows 7a to 7g above.
 - Part 1, general theory: PR 18085, merged.
 - Part 2, square-integrable forms: PR 18239, merged.
-- Part 3, comparison theorem and homology theorem: PR 18295, open, with the merge steward.
+- Part 3, comparison theorem and homology theorem: PR 18295, merged.
 It uses the vanishing theorem and form counts of PR 18099 and the reduction theory of PRs 18088 and 18164 (all merged). The final statement for K-theory is assembled in qou-g7f9.
-This bean can close when PR 18295 is on main.
 
 ## Done when
 S1 to S7 are proved in Lean with no sorry and no new axioms. A finished slice does not close this bean.
