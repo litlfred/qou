@@ -233,4 +233,35 @@ theorem exists_pow_eq_one_of_lhs_eq_mul_rhs {K : Type*} [Field K]
   rw [hR, map_mul, norm_mul] at he
   exact (mul_eq_right₀ hpos.ne').1 he
 
+/-- **The two sides scale alike when `ψ` is rescaled.** Replacing `ψ` by `ψ(a ·)` multiplies
+each Gauss sum `g(η, ψ)` by `η(a)⁻¹`; the characters on the two sides have the same product
+`χ^n ρ^{0+1+⋯+(n-1)}`, so the quotient of the two sides does not depend on the primitive
+character `ψ`. Stated cross-multiplied, over any commutative ring. -/
+theorem lhs_mul_rhs_mulShift {R : Type*} [CommRing R] (n : ℕ) (χ ρ : MulChar F R)
+    (ψ : AddChar F R) (a : Fˣ) :
+    (∏ j ∈ range n, gaussSum (χ * ρ ^ j) (ψ.mulShift a)) *
+        ((χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ) =
+      (∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ) *
+        ((χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) (ψ.mulShift a) *
+          ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) (ψ.mulShift a)) := by
+  have hl : (∏ j ∈ range n, (χ * ρ ^ j) a) * ∏ j ∈ range n, gaussSum (χ * ρ ^ j) (ψ.mulShift a) =
+      ∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ := by
+    rw [← prod_mul_distrib]
+    exact prod_congr rfl fun j _ => gaussSum_mulShift _ _ a
+  have hr : ((χ ^ n) a * ∏ j ∈ Ico 1 n, (ρ ^ j) a) *
+      ((χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) (ψ.mulShift a) *
+        ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) (ψ.mulShift a)) =
+      (χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ := by
+    rw [← gaussSum_mulShift (χ ^ n) ψ a, ← prod_congr rfl fun j _ => gaussSum_mulShift (ρ ^ j) ψ a,
+      prod_mul_distrib]
+    ring
+  have hc : ∏ j ∈ range n, (χ * ρ ^ j) a = (χ ^ n) a * ∏ j ∈ Ico 1 n, (ρ ^ j) a := by
+    simp only [MulChar.coeToFun_mul, Pi.mul_apply, prod_mul_distrib, prod_const, card_range,
+      MulChar.pow_apply_coe]
+    rcases n with _ | n
+    · simp
+    · rw [prod_range_eq_mul_Ico _ (Nat.succ_pos n), pow_zero, one_mul]
+  rw [← hl, ← hr, hc]
+  ring
+
 end HasseDavenport
