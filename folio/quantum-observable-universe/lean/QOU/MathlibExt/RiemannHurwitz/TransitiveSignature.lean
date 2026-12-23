@@ -133,20 +133,6 @@ theorem signature_of_list {g h n e : ℕ} (hg : 3 ≤ g) (hn : n = e * (g ^ 3 - 
     (hRH : (2 * g - 2 : ℚ) = n * (2 * h - 2 + (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum)) :
     h = 0 ∧ ∃ m : List ℕ, m.Perm (l.filter (2 ≤ ·)) ∧ ((g = 3 ∧ e = 1 ∧ m = [2, 2, 2, 3]) ∨
       ∃ a b c, m = [a, b, c] ∧ (g, e, a, b, c) ∈ WeierstrassSignature.triangleCases) := by
-  have hsum : ∀ l : List ℕ, (∀ a ∈ l, 1 ≤ a) → ((l.filter (2 ≤ ·)).map
-      fun a : ℕ => 1 - (a : ℚ)⁻¹).sum = (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum := by
-    intro l
-    induction l with
-    | nil => intro _; rfl
-    | cons a l ih =>
-      intro h
-      have h1 := h a (List.mem_cons_self ..)
-      have h2 := ih fun b hb => h b (List.mem_cons_of_mem _ hb)
-      rcases Nat.lt_or_ge a 2 with ha | ha
-      · obtain rfl : a = 1 := by omega
-        rw [List.filter_cons_of_neg (by simp), h2]; simp
-      · rw [List.filter_cons_of_pos (by simpa using ha), List.map_cons, List.sum_cons, h2,
-          List.map_cons, List.sum_cons]
   let m := (l.filter (2 ≤ ·)).insertionSort (· ≤ ·)
   have hp : m.Perm (l.filter (2 ≤ ·)) := List.perm_insertionSort _ _
   have hg3 : g ≤ g ^ 3 := by nlinarith [Nat.pow_le_pow_left hg 2, pow_succ g 2]
@@ -156,7 +142,7 @@ theorem signature_of_list {g h n e : ℕ} (hg : 3 ≤ g) (hn : n = e * (g ^ 3 - 
   have he0 : (1 : ℚ) ≤ e := by exact_mod_cast he
   have key : 2 * (h : ℚ) - 2 + (m.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum =
       2 * ((e * (g * (g + 1)) : ℕ) : ℚ)⁻¹ := by
-    rw [(hp.map _).sum_eq, hsum l hl]
+    rw [(hp.map _).sum_eq, WeierstrassSignature.sum_filter_two_le l hl]
     rw [hn, Nat.cast_mul, hG] at hRH
     generalize (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum = S at hRH
     have h1 : (g : ℚ) - 1 ≠ 0 := by linarith

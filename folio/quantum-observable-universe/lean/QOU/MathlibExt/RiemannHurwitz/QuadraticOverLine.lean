@@ -102,11 +102,13 @@ variable [IsAlgClosed k] [CharZero k] [Algebra k[X] E]
   [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E]
   [Algebra.IsSeparable (RatFunc k) E]
 
-/-- **A curve with a function of degree 2 has at most `2 g + 2` Weierstrass points.** -/
-theorem ncard_weierstrass_le (hg : genus k E ≠ 0) {w s b c : E} (hw : Transcendental k w)
+/-- **A function of degree 2 gives an involution with a quotient of genus 0.** -/
+theorem exists_hyperelliptic (hg : genus k E ≠ 0) {w s b c : E} (hw : Transcendental k w)
     (hb : b ∈ IntermediateField.adjoin k {w}) (hc : c ∈ IntermediateField.adjoin k {w})
     (hrel : s ^ 2 = b * s + c) (hgen : IntermediateField.adjoin k {w, s} = ⊤) :
-    (weierstrassSet k E (genus k E)).ncard ≤ 2 * genus k E + 2 := by
+    ∃ t : E ≃ₐ[k] E, orderOf t = 2 ∧
+      IsQuotientGenus k (Subgroup.zpowers t) (genus k E) 0 ∧
+      (fixedBy (curvePoints k E) t).Finite ∧ fixCount t = 2 * genus k E + 2 := by
   have hgen' : IntermediateField.adjoin k {w} ⊔ IntermediateField.adjoin k {s} = ⊤ := by
     rw [← IntermediateField.adjoin_union, Set.singleton_union, hgen]
   have hs : s ∉ IntermediateField.adjoin k {w} := fun hs => by
@@ -116,16 +118,28 @@ theorem ncard_weierstrass_le (hg : genus k E ≠ 0) {w s b c : E} (hw : Transcen
     have h2 : IsRational k w := ⟨hw, h1⟩
     exact hg (genus_rational h2).1
   obtain ⟨t, ht, h1, h2⟩ := exists_involution _ hs hb hc hrel hgen'
-  by_contra hW
-  push_neg at hW
   obtain ⟨g', hq, h3, h4⟩ := hurwitz_powers (k := k) (by norm_num) ht
   have h8 : t w = w := h1 w (IntermediateField.mem_adjoin_simple_self k w)
   have h9 : ∀ f : E, (∀ σ ∈ Subgroup.zpowers t, σ f = f) →
       f ∈ IntermediateField.adjoin k {w} := fun f hf => h2 f (hf t (Subgroup.mem_zpowers t))
   have h5 : g' = 0 := hq.rational w hw (mem_zpowers_fix h8) h9
-  obtain ⟨-, g'', h6, h7⟩ := hurwitz_involution ht hW
+  have h6 := h3 1 (by simp)
+  rw [pow_one] at h6
   simp only [show Finset.Ico 1 2 = {1} from rfl, Finset.sum_singleton, pow_one, h5] at h4
   push_cast at h4
+  exact ⟨t, ht, h5 ▸ hq, h6, by omega⟩
+
+/-- **A curve with a function of degree 2 has at most `2 g + 2` Weierstrass points.** -/
+theorem ncard_weierstrass_le (hg : genus k E ≠ 0) {w s b c : E} (hw : Transcendental k w)
+    (hb : b ∈ IntermediateField.adjoin k {w}) (hc : c ∈ IntermediateField.adjoin k {w})
+    (hrel : s ^ 2 = b * s + c) (hgen : IntermediateField.adjoin k {w, s} = ⊤) :
+    (weierstrassSet k E (genus k E)).ncard ≤ 2 * genus k E + 2 := by
+  obtain ⟨t, ht, -, -, h4⟩ := exists_hyperelliptic hg hw hb hc hrel hgen
+  by_contra hW
+  push_neg at hW
+  obtain ⟨-, g'', h6, h7⟩ := hurwitz_involution ht hW
+  rw [h4] at h7
+  push_cast at h7
   omega
 
 end RiemannRoch

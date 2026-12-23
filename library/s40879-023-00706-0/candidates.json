@@ -249,15 +249,13 @@
    "block_id": "prop-sec-006-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-006-01",
    "claim_id": "s40879-023-00706-0#proposition:2.11",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourMaximal.lean:card_le_of_genus_four"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved for function fields of genus 4: a finite group of automorphisms has at most 120 elements, and if it has 120 elements the curve is Bring's curve. That the automorphism group of Bring's curve is S5 is autEquivPerm'. Not proved: that the automorphism group of each curve of genus 4 is finite, and the link from Riemann surfaces to function fields.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",

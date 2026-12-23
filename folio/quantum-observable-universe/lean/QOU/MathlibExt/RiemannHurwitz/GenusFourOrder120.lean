@@ -4,7 +4,7 @@ import QOU.MathlibExt.RiemannHurwitz.FourPointSymmetry
 # 120 automorphisms in genus 4: Bring's curve
 
 * `IsFourPoint.exists_isBringModel`: a cyclic cover of degree 5 with four symmetric branch points
-  and more than `2 g + 2` Weierstrass points is Bring's curve.
+  and no involution with a quotient of genus 0 is Bring's curve.
 * `exists_fourPoint`: an automorphism of order 5 of a curve of genus 4 gives such a cover.
 * `IsTransitiveType.exists_isBringModel`: a group of order 120 that permutes the 60 Weierstrass
   points of a curve of genus 4 transitively gives Bring's curve.
@@ -60,7 +60,8 @@ theorem IsFourPoint.exists_reduced {σ : E ≃ₐ[k] E} {ν₀ : curvePoints k E
 theorem IsFourPoint.exists_isBringModel {σ : E ≃ₐ[k] E} {ν₀ : curvePoints k E} {x y : E}
     {μ : Fin 3 → curvePoints k E} {c : Fin 3 → k} {n : Fin 3 → ℕ}
     (h : IsFourPoint σ ν₀ x y μ c n) (hs : IsSymmetric σ) (hg : genus k E ≠ 0)
-    (hW : 2 * genus k E + 2 < (weierstrassSet k E (genus k E)).ncard) :
+    (hW : ∀ t : E ≃ₐ[k] E, orderOf t = 2 → IsQuotientGenus k (Subgroup.zpowers t) (genus k E) 0 →
+      (fixedBy (curvePoints k E) t).Finite → fixCount t ≠ 2 * genus k E + 2) :
     ∃ x' t : E, IsBringModel k x' t := by
   haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   obtain ⟨e, u, v, huv, h0, h1, h2⟩ := h.exponents hs
@@ -83,8 +84,8 @@ theorem IsFourPoint.exists_isBringModel {σ : E ≃ₐ[k] E} {ν₀ : curvePoint
     rw [pow_one] at hrel
     obtain ⟨hzt, B, hB, D, hD, hq, hg'⟩ := quadratic_of_exponents h.trans
       (h.inj.ne (by decide)) (h.inj.ne (by decide)) hz hgen hrel
-    have := ncard_weierstrass_le hg hzt hB hD hq hg'
-    omega
+    obtain ⟨t, t1, t2, t3, t4⟩ := exists_hyperelliptic hg hzt hB hD hq hg'
+    exact hW t t1 t2 t3 t4
   · have e2 := hcast _ 3 u (by push_cast; exact h2)
     obtain ⟨z, hz, hgen, hrel⟩ := h.exists_reduced (u := u.val) (v := v.val) (r := 2)
       (l := v.val * u.val / 5) (j₀ := n (e 0) * u.val / 5) (j₁ := (n (e 1) * u.val + 1) / 5)
@@ -232,7 +233,7 @@ theorem IsTransitiveType.exists_isBringModel {G : Subgroup (E ≃ₐ[k] E)} [Fin
     (by norm_num) dvd_rfl
   obtain ⟨ν₀, x, y, μ, c, n, hF⟩ := exists_fourPoint hg hσ
   refine hF.exists_isBringModel (isSymmetric_of_count hσG hσ (fun ν hν => ?_) ?_) (by omega)
-    (by rw [hcard, hg]; norm_num)
+    fun t ht _ _ h4 => ?_
   · let s : stabilizer G ν := ⟨⟨σ, hσG⟩, hν⟩
     have hs : orderOf s = 5 := by
       rw [← Subgroup.orderOf_coe, ← Subgroup.orderOf_coe]; exact hσ
@@ -243,5 +244,9 @@ theorem IsTransitiveType.exists_isBringModel {G : Subgroup (E ≃ₐ[k] E)} [Fin
       omega
   · have := h.count 5 (by norm_num)
     rwa [show List.count 5 [2, 4, 5] = 1 by decide, one_mul] at this
+  · obtain ⟨-, g'', h6, h7⟩ := hurwitz_involution ht (by rw [hcard, hg]; norm_num)
+    rw [h4] at h7
+    push_cast at h7
+    omega
 
 end RiemannRoch

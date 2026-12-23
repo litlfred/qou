@@ -2554,6 +2554,7 @@ import QOU.MathlibExt.RiemannHurwitz.BringQuotients
 import QOU.MathlibExt.RiemannHurwitz.PointDivisors
 import QOU.MathlibExt.RiemannHurwitz.BringRulings
 import QOU.MathlibExt.RiemannHurwitz.BringTheta
+import QOU.MathlibExt.RiemannHurwitz.GenusFourMaximal
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Equation
 import QOU.MathlibExt.Hyperelliptic.Genus

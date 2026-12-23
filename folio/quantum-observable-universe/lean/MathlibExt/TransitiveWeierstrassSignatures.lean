@@ -203,6 +203,20 @@ theorem branch_bounds (l : List ℕ) (hl : ∀ a ∈ l, 2 ≤ a) :
     push_cast
     constructor <;> linarith
 
+/-- Indices equal to 1 do not contribute to the Riemann–Hurwitz sum. -/
+theorem sum_filter_two_le (l : List ℕ) (h : ∀ a ∈ l, 1 ≤ a) : ((l.filter (2 ≤ ·)).map
+    fun a : ℕ => 1 - (a : ℚ)⁻¹).sum = (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    have h1 := h a (List.mem_cons_self ..)
+    have h2 := ih fun b hb => h b (List.mem_cons_of_mem _ hb)
+    rcases Nat.lt_or_ge a 2 with ha | ha
+    · obtain rfl : a = 1 := by omega
+      rw [List.filter_cons_of_neg (by simp), h2]; simp
+    · rw [List.filter_cons_of_pos (by simpa using ha), List.map_cons, List.sum_cons, h2,
+        List.map_cons, List.sum_cons]
+
 /-- **The solutions of the Riemann–Hurwitz equation for a transitive action on `g³ - g` Weierstrass
 points**, with the branch indices in increasing order. -/
 theorem signature_table {g e h : ℕ} (hg : 3 ≤ g) (he : 1 ≤ e) {l : List ℕ}
