@@ -25,7 +25,8 @@ Locality of the `n`-body sector holds in every braided category (`BridgeAHeckeNS
 * `z2_heckeCrossing`: the `ℤ/2` model does have a Hecke crossing (at `p = 1`; it is not chiral).
   So the Lean structure neither proves nor refutes the relation;
 
-The premise that is missing, and that it is the right one, is in `BridgeAHeckePremise`.
+The premise that is missing is in `BridgeAHeckePremise`. `BridgeALoopValue` derives it when the loop
+value `δ` of the fundamental object is not `±2`; this model has `δ² = 4`.
 
 Ring-first; no measured value.
 -/

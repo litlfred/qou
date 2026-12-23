@@ -771,6 +771,7 @@ import MathlibExt.QuantumTorus
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances
 import MathlibExt.RankMinor
+import MathlibExt.RankTwoCrossing
 import MathlibExt.ReebVector
 import MathlibExt.RegularHom
 import MathlibExt.RepresentationCharacter
@@ -2582,6 +2583,7 @@ import QOU.MassTheory.BridgeAHeckeIndependence
 import QOU.MassTheory.BridgeAHeckeNStrand
 import QOU.MassTheory.BridgeAHeckePremise
 import QOU.MassTheory.BridgeAHeckeTypeFromFusion
+import QOU.MassTheory.BridgeALoopValue
 import QOU.MassTheory.BridgeAP1FromAether
 import QOU.MassTheory.BridgeASimpleFibreNotHecke
 import QOU.MassTheory.BridgeASl3Tower

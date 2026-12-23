@@ -13,6 +13,8 @@ combination of the identity and the cup-cap.
 * `heckeCrossing_iff_span`: over a domain, for a two-strand chiral universe with free fibre, a Hecke
   crossing with `p⁴ ≠ 1` exists iff the premise holds with `a⁴ ≠ 1`.
 
+`BridgeALoopValue` derives the premise when the loop value of the fundamental object is not `±2`.
+
 Ring-first; no measured value.
 -/
 

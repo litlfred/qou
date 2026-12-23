@@ -1,11 +1,14 @@
-# Bridge A: locality is a theorem, the Hecke relation is independent of the axioms
+# Bridge A: locality is a theorem, and the Hecke relation holds exactly when the loop value is not ±2
 
 **Date:** 2026-12-23 · beans `qou-3ewg`, `qou-xp08` · conjecture `conj:bridge-a-factorizable-action`
 **Lean** (no `sorry`; axioms among `propext`, `Classical.choice`, `Quot.sound`):
 [`BridgeAActionSector`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAActionSector.lean),
 [`BridgeAHeckeIndependence`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeIndependence.lean),
 [`BridgeAHeckePremise`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckePremise.lean),
-[`BridgeASimpleFibreNotHecke`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeASimpleFibreNotHecke.lean)
+[`BridgeASimpleFibreNotHecke`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeASimpleFibreNotHecke.lean),
+[`BridgeALoopValue`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeALoopValue.lean),
+[`RankTwoCrossing`](../../folio/quantum-observable-universe/lean/MathlibExt/RankTwoCrossing.lean),
+coordinates in [`FibreTorsionFree`](../../folio/quantum-observable-universe/lean/MathlibExt/FibreTorsionFree.lean)
 **Earlier:** [`2026-12-07-bridge-a-one-postulate.md`](2026-12-07-bridge-a-one-postulate.md),
 [`2026-12-08-bridge-a-p1-from-aether.md`](2026-12-08-bridge-a-p1-from-aether.md),
 [`2026-12-21-coform-forces-kauffman-crossing.md`](2026-12-21-coform-forces-kauffman-crossing.md)
@@ -25,12 +28,20 @@ The conjecture contains two claims, and they have different answers.
    quantum observable universe already in the repository satisfies every axiom of the Lean
    structure and is two-strand chiral, and its crossing has the three eigenvalues `q, q⁻¹, −q⁻¹`.
 
-So Bridge A cannot be derived from the axioms as they stand. What is missing is one equation:
+The Hecke relation follows from one equation:
 
 > `B = a + b (ε ≫ η)`: the crossing of `V` is a combination of the identity and the cup-cap.
 
-It suffices over any commutative ring. Over a domain, for a chiral universe with free fibre and
-`a⁴ ≠ 1`, it is also necessary.
+It suffices over any commutative ring.
+
+3. **That equation follows from the loop value: proved.** Let `δ` be the loop value of `V`, the
+   scalar `ε ∘ η`. Over a domain, for a chiral universe with free fibre:
+
+> a Hecke crossing with `p⁴ ≠ 1` exists **if and only if** `δ² ≠ 4`.
+
+So the missing premise is one scalar inequality. In the paper the aether parameter `q` is a root
+of `x² − δx + 1` (`def:aether-parameter`), so `δ² ≠ 4` says `q ≠ q⁻¹`. The counterexample of item 2
+has `δ² = 4`: its twist parameter is generic, but it is not a root of the loop quadratic.
 
 ## 2. Proved
 
@@ -46,6 +57,19 @@ It suffices over any commutative ring. Over a domain, for a chiral universe with
 | in the same model the braiding of `A`, where `ℒ_q` lives, is an involution | `braiding_objA_sq` |
 | the `ℤ/2` model has a Hecke crossing, at `p = 1` | `z2_heckeCrossing` |
 | the missing equation suffices, and is necessary under the conditions above | `heckeCrossing_of_span`, `heckeCrossing_iff_span` |
+| a rank-two crossing that slides past a form of loop value `δ² ≠ 4` is `a + b (c ⊗ d)` with `ab = 1`, over any domain | `RankTwoCrossing.exists_eq_kauffman` |
+| so the missing equation holds, and with it the Hecke relation | `crossingInSpan_of_loopScalar`, `heckeCrossing_of_loopScalar` |
+| the equivalence with `δ² ≠ 4` | `heckeCrossing_iff_loopScalar` |
+| the counterexample has `δ² = 4`, for every admissible `q` | `qFaithful_loopScalar_sq` |
+
+**How the third result goes.** Chirality and condition 3(b) make the fibre of rank two. A strand
+slides past the volume form, which says that turning the crossing by a quarter gives its inverse,
+and turning the inverse gives the crossing back. In a basis of two isotropic vectors, with
+`d(e₀, e₁) = x` and `d(e₁, e₀) = y`, a half turn multiplies each coefficient that changes the
+number of `e₁` strands by a ratio of `x²` and `y²`. So these coefficients vanish when `x² ≠ y²`,
+which is `δ² ≠ 4`. The volume form being an eigenvector fixes the rest up to two parameters. The
+isotropic basis needs an algebraic closure; the two coefficients are then shown to lie in `R`. The
+braid relation is not used, and nothing is assumed about the endomorphisms of `V` or `V ⊗ V`.
 
 This closes the point left open on 2026-12-21, where the diagonal crossing was known to pass the
 coform and volume conditions but had not been checked against the remaining axioms.
@@ -54,7 +78,7 @@ coform and volume conditions but had not been checked against the remaining axio
 the crossing of `V`. In the `q`-faithful model the crossing of `A` is an involution and the crossing
 of `V` is not, so the sector built on `A` is not the tower built on `V`.
 
-## 3. A simple fundamental object is not enough
+## 3. A simple fundamental object is not enough, and not needed
 
 In the model above `V` is a sum of two weight lines, so one could hope that requiring `V` simple
 (named choice N68) removes the counterexample. It does not, at the level of the fibre operators.
@@ -66,14 +90,22 @@ sliding past the volume form, eigenvalue `−q⁻¹` on it, `B² ≠ 1`, no quad
 
 The loop value there is `−2` for every `q`. The 2026-12-08 audit (§2g) argues that `V` simple with
 `q` generic suffices, through Podleś's list of quantum subgroups. There `q` must be the parameter of
-the **loop value**, not of the twist: here the twist is generic and the loop is classical.
+the **loop value**, not of the twist: here the twist is generic and the loop is classical. By §1 the condition on the
+loop value alone suffices, and simplicity of `V` is not needed.
+
+The span of `1` and `ε ≫ η` being all of `End(V ⊗ V)` would give the equation at once, and over a
+field so would rank two of `End(V ⊗ V)` with `1`, `ε ≫ η` independent. No axiom gives that rank; in
+the model of §1 the crossing has three eigenvalues, so the rank is at least three.
 
 ## 4. What is not shown
 
-* **The other half of independence is weak.** The `ℤ/2` model shows that the Lean axioms do not
-  refute the relation, but it is not chiral. No chiral quantum observable universe with a Hecke
-  crossing at `p⁴ ≠ 1` is built in Lean. The Temperley–Lieb category (`BridgeACupCapTLInstance`)
-  has the crossing, but is not shown to satisfy the axioms on `A`.
+* **`δ² ≠ 4` is not an axiom.** It is stated nowhere in the definition of a quantum observable
+  universe, and chirality does not imply it: the model of §1 is chiral with `δ² = 4`. The text of
+  `thm:fundamental-object-simple`, which reads chirality as `q − q⁻¹ ≠ 0`, uses the Kauffman form of
+  the crossing.
+* **No chiral model with a Hecke crossing at `p⁴ ≠ 1` is built in Lean**, so the equivalence of §1 is
+  not shown to have an instance on its positive side. The Temperley–Lieb category
+  (`BridgeACupCapTLInstance`) has the crossing, but is not shown to satisfy the axioms on `A`.
 * "Every axiom" means every field of `QOU.QuantumObservableUniverse`, plus chirality.
 * §3 is about operators on the fibre. The category of `N`-modules, and an object `A` in it
   satisfying the axioms, are not built.
@@ -82,9 +114,9 @@ the **loop value**, not of the twist: here the twist is generic and the loop is 
 
 ## 5. Consequence for the scorecard
 
-The rows that list `conj:bridge-a-factorizable-action` stay conditional. Their premise can be
-narrowed from "the `n`-body sector is a factorizable local system" to the one equation of §1.
-Adding it as an axiom, or restating the conjecture, is the owner's decision.
+Nothing is changed here. The rows that list `conj:bridge-a-factorizable-action` could replace it by
+`δ² ≠ 4` together with the definition of the `n`-body sector as `V^{⊗n}`. That is content and scoring,
+so it is the owner's decision.
 
 ## 6. Literature
 
@@ -93,3 +125,10 @@ Adding it as an axiom, or restating the conjecture, is the owner's decision.
 * Kazhdan–Wenzl 1993 (`kazhdanwenzl1993`): reconstruction from the `SL_N` fusion rules. The fusion
   rule `End(V ⊗ V) = K × K` is the stronger, standard form of the missing premise.
 * Podleś 1995 (`podles1995`): quantum subgroups of `SU_q(2)`; used only in the remark of §3.
+* Bichon 2003 (`bichon2003`, arXiv math/0111114): the quantum group of a non-degenerate bilinear form
+  is monoidally equivalent to `SL_q(2)`, `q` a root of the loop quadratic. It classifies the monoidal
+  category of the form, not the braidings of a larger category containing it.
+* Morrison–Peters–Snyder 2017 (`morrison-peters-snyder2017`), as cited in `prop:tl-braiding-quadratic`,
+  and Akueson–Gurevich 1997 (arXiv q-alg/9703041), read in abstract only: braidings on Temperley–Lieb
+  type categories. There the crossing lies in the Temperley–Lieb algebra by hypothesis; here that is
+  the conclusion. No source was found that states the equivalence of §1. The search was short.
