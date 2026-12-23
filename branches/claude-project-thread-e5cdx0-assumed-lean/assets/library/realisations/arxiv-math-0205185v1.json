@@ -1,0 +1,179 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0205185v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0205185v1#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "3-3"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#proposition:2.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3",
+    "pages": "4-4"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#example:3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1",
+    "pages": "5-5"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#example:3.2",
+    "kind": "example",
+    "status": "none",
+    "number": "3.2",
+    "pages": "5-5"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "7-7"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#example:4.2",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2",
+    "pages": "8-8"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#proposition:4.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3",
+    "pages": "8-8"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "8-8"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#example:5.2",
+    "kind": "example",
+    "status": "none",
+    "number": "5.2",
+    "pages": "9-9"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#theorem:6.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2",
+    "pages": "12-12"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "12-12"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "14-14"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#theorem:8.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.3",
+    "pages": "15-15"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#proposition:8.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.4",
+    "pages": "16-16"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#proposition:8.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.5",
+    "pages": "17-17"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#proposition:9.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "17-17"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#proposition:9.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "18-18"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#proposition:9.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.2",
+    "pages": "18-18"
+   },
+   {
+    "claim": "arxiv-math-0205185v1#proposition:9.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.3",
+    "pages": "18-18"
+   }
+  ],
+  "tally": {
+   "none": 19
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 10,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Flat Connections and Quantum Groups",
+  "reference": "toledanolaredo2002",
+  "authors": [
+   "Valerio Toledano-Laredo"
+  ],
+  "issued": "2002",
+  "container": "Acta Applicandae Mathematicae",
+  "url": "https://arxiv.org/abs/math/0205185"
+ }
+}

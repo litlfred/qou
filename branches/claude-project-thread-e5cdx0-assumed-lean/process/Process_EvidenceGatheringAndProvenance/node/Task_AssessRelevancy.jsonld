@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Task_AssessRelevancy.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-e5cdx0-assumed-lean",
+    "sha": "06564417201d2199a3e6f18a28d451605090af28",
+    "pr": "claude/project-thread-e5cdx0-assumed-lean",
+    "run": "51187265583"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Task_AssessRelevancy",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Triage relevancy & in-paper claim scope",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance",
+      "inLane": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_4"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_5"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "angled-survey",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "angled-survey#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-4",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "angled-survey#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-4",
+    "block": "thm-sec-000-02"
+   },
+   {
+    "claim": "angled-survey#definition:2.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-7",
+    "block": "def-sec-001-01"
+   },
+   {
+    "claim": "angled-survey#definition:2.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "4-7",
+    "block": "def-sec-001-02"
+   },
+   {
+    "claim": "angled-survey#definition:2.3",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.3",
+    "pages": "4-7",
+    "block": "def-sec-001-03"
+   },
+   {
+    "claim": "angled-survey#proposition:2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "4-7",
+    "block": "prop-sec-001-04"
+   },
+   {
+    "claim": "angled-survey#definition:3.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "7-10",
+    "block": "def-sec-002-01"
+   },
+   {
+    "claim": "angled-survey#proposition:3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2",
+    "pages": "7-10",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "angled-survey#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "7-10",
+    "block": "lem-sec-002-03"
+   },
+   {
+    "claim": "angled-survey#prop-sec-002-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-10",
+    "block": "prop-sec-002-04"
+   },
+   {
+    "claim": "angled-survey#prop-sec-002-05",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-10",
+    "block": "prop-sec-002-05"
+   },
+   {
+    "claim": "angled-survey#example:4.2",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2",
+    "pages": "10-16",
+    "block": "ex-sec-003-01"
+   },
+   {
+    "claim": "angled-survey#definition:4.3",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.3",
+    "pages": "10-16",
+    "block": "def-sec-003-02"
+   },
+   {
+    "claim": "angled-survey#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "10-16",
+    "block": "lem-sec-003-03"
+   },
+   {
+    "claim": "angled-survey#lemma:4.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5",
+    "pages": "10-16",
+    "block": "lem-sec-003-04"
+   },
+   {
+    "claim": "angled-survey#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "16-19",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "angled-survey#proposition:5.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.4",
+    "pages": "16-19",
+    "block": "prop-sec-004-02"
+   },
+   {
+    "claim": "angled-survey#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "16-19",
+    "block": "thm-sec-004-03"
+   },
+   {
+    "claim": "angled-survey#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "19-23",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "angled-survey#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "19-23",
+    "block": "thm-sec-005-02"
+   },
+   {
+    "claim": "angled-survey#theorem:6.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2",
+    "pages": "19-23",
+    "block": "thm-sec-005-03"
+   },
+   {
+    "claim": "angled-survey#theorem:6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3",
+    "pages": "19-23",
+    "block": "thm-sec-005-04"
+   },
+   {
+    "claim": "angled-survey#theorem:6.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.4",
+    "pages": "19-23",
+    "block": "thm-sec-005-05"
+   }
+  ],
+  "tally": {
+   "none": 23
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 10,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "From angled triangulations to hyperbolic structures",
+  "reference": "futer-gueritaud-angled",
+  "authors": [
+   "David Futer",
+   "François Guéritaud"
+  ],
+  "container": "Contemporary Mathematics"
+ }
+}

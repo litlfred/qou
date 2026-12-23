@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:atom-braid-word-commutative</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-atom-braid-word-commutative",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:atom-braid-word-commutative",
+  "kind": "proposition",
+  "title": "A one-element subalgebra is commutative; commuting generators give binomial ranks in the length-graded Hecke algebra",
+  "tags": [
+    "tier:S",
+    "atom-braid",
+    "truncated-polynomial-algebra",
+    "negative-result",
+    "schur-weyl",
+    "crystal-basis",
+    "hecke-algebra",
+    "R5-full"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.AtomBraidWord.adjoin_singleton_mul_comm",
+  "text": "conj-atom-braid-exterior-algebra.md",
+  "leanSource": "conj-atom-braid-exterior-algebra.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-atom-braid-word-commutative/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:atom-braid-word-commutative</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-atom-braid-word-commutative</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:atom-braid-word-commutative">en/quantum-observable-universe/#prop:atom-braid-word-commutative</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.9.347</span> <strong>A one-element subalgebra is commutative; commuting generators give binomial ranks in the length-graded Hecke algebra.</strong> Let <code class="language-math math-inline">H_n(q)</code> be the Iwahori--Hecke algebra over a commutative ring <code class="language-math math-inline">R \neq 0</code> with parameter <code class="language-math math-inline">q \in R</code>, with basis <code class="language-math math-inline">\{T_w : w \in S_n\}</code> and generators <code class="language-math math-inline">T_i = T_{s_i}</code>, <code class="language-math math-inline">1 \le i \le n-1</code>. For a nucleus with <code class="language-math math-inline">A</code> nucleons and <code class="language-math math-inline">Z</code> protons the nuclear core lives in <code class="language-math math-inline">H_{3A}(q)</code>, three strands per nucleon. Its <strong>length filtration</strong> is <code class="language-math math-inline">F_k = \mathrm{span}_R\{T_w : \ell(w) \le k\}</code>, and <code class="language-math math-inline">\mathrm{gr}\,H_n = \bigoplus_k F_k/F_{k-1}</code> is the associated graded algebra; write <code class="language-math math-inline">t_w</code> for the image of <code class="language-math math-inline">T_w</code>.</p>
+<p><strong>Proposition.</strong></p>
+<p><em>(a) For every element <code class="language-math math-inline">x</code> of an <code class="language-math math-inline">R</code>-algebra, the subalgebra generated by <code class="language-math math-inline">x</code> is commutative. Hence, when <code class="language-math math-inline">2</code> is invertible in <code class="language-math math-inline">R</code>, the subalgebra of <code class="language-math math-inline">H_{3A}(q)</code> generated by any single element is not isomorphic to the exterior algebra <code class="language-math math-inline">\Lambda^*(R^{3A-Z})</code> once <code class="language-math math-inline">3A - Z \ge 2</code>.</em></p>
+<p><em>(b) Let <code class="language-math math-inline">i_1 &#x3C; \dots &#x3C; i_m</code> be indices with <code class="language-math math-inline">i_{a+1} - i_a \ge 2</code>, so that the <code class="language-math math-inline">T_{i_a}</code> pairwise commute. The subalgebra of <code class="language-math math-inline">\mathrm{gr}\,H_n</code> generated by <code class="language-math math-inline">t_{i_1}, \dots, t_{i_m}</code> is the truncated polynomial algebra <code class="language-math math-inline">R[t_{i_1}, \dots, t_{i_m}]/(t_{i_a}^2)</code>. Its degree-<code class="language-math math-inline">k</code> part is free of rank <code class="language-math math-inline">\binom{m}{k}</code>, and its total rank is <code class="language-math math-inline">2^m</code>.</em></p>
+<p><em>(c) At most <code class="language-math math-inline">\lceil (n-1)/2 \rceil</code> generators of <code class="language-math math-inline">H_n(q)</code> pairwise commute. For <code class="language-math math-inline">{}^4\mathrm{He}</code>, <code class="language-math math-inline">n = 3A = 12</code> allows at most <code class="language-math math-inline">6</code>, so a rank <code class="language-math math-inline">2^{3A-Z} = 2^{10}</code> for <code class="language-math math-inline">{}^4\mathrm{He}</code> cannot come from (b) applied to commuting generators.</em></p>
+<p><em>Proof.</em> (a) Every element of the subalgebra generated by <code class="language-math math-inline">x</code> is a polynomial in <code class="language-math math-inline">x</code> with coefficients in <code class="language-math math-inline">R</code>, and polynomials in one element commute. In <code class="language-math math-inline">\Lambda^*(R^m)</code> with <code class="language-math math-inline">m \ge 2</code>, the basis vectors satisfy <code class="language-math math-inline">e_1 e_2 = -e_2 e_1</code>, and <code class="language-math math-inline">e_1 e_2</code> is a basis element of <code class="language-math math-inline">\Lambda^2</code>. If they commuted, <code class="language-math math-inline">2\,e_1 e_2 = 0</code>, which fails when <code class="language-math math-inline">2</code> is invertible. A commutative algebra is therefore not isomorphic to it.</p>
+<p>(b) For a simple reflection <code class="language-math math-inline">s</code> and <code class="language-math math-inline">w \in S_n</code>, <code class="language-math math-inline">T_s T_w = T_{sw}</code> if <code class="language-math math-inline">\ell(sw) > \ell(w)</code>, and <code class="language-math math-inline">T_s T_w = (q-1) T_w + q\,T_{sw}</code> otherwise. So <code class="language-math math-inline">F_j F_k \subseteq F_{j+k}</code>, and in <code class="language-math math-inline">\mathrm{gr}\,H_n</code> the product <code class="language-math math-inline">t_s t_w</code> is <code class="language-math math-inline">t_{sw}</code> when the length goes up and <code class="language-math math-inline">0</code> when it goes down. In particular <code class="language-math math-inline">t_s^2 = 0</code>. For a subset <code class="language-math math-inline">S \subseteq \{i_1, \dots, i_m\}</code> the reflections <code class="language-math math-inline">s_i</code>, <code class="language-math math-inline">i \in S</code>, are disjoint transpositions; their product <code class="language-math math-inline">w_S</code> has length <code class="language-math math-inline">|S|</code>, so <code class="language-math math-inline">\prod_{i \in S} t_i = t_{w_S}</code>, a basis element of degree <code class="language-math math-inline">|S|</code>. Different subsets give different permutations <code class="language-math math-inline">w_S</code>. So the monomials without squares are linearly independent, every other monomial is <code class="language-math math-inline">0</code>, and the degree-<code class="language-math math-inline">k</code> part has the basis <code class="language-math math-inline">\{t_{w_S} : |S| = k\}</code>, of rank <code class="language-math math-inline">\binom{m}{k}</code>. Commuting generators with squares zero and these independent monomials give exactly the truncated polynomial algebra.</p>
+<p>(c) <code class="language-math math-inline">T_i</code> and <code class="language-math math-inline">T_{i+1}</code> do not commute, since <code class="language-math math-inline">T_i T_{i+1} = T_{s_i s_{i+1}}</code> and <code class="language-math math-inline">T_{i+1} T_i = T_{s_{i+1} s_i}</code> are distinct basis elements. A set of indices in <code class="language-math math-inline">\{1, \dots, n-1\}</code> with no two consecutive meets each pair <code class="language-math math-inline">\{2j-1, 2j\}</code> at most once, so it has at most <code class="language-math math-inline">\lceil (n-1)/2 \rceil</code> elements. For <code class="language-math math-inline">n = 12</code> that is <code class="language-math math-inline">6 &#x3C; 10</code>. <code class="language-math math-inline">\square</code></p>
+<p>The truncated polynomial algebra of (b) has the same ranks as the exterior algebra, which is why the binomial shape appears. It is commutative, so for <code class="language-math math-inline">m \ge 2</code> the two agree only when <code class="language-math math-inline">2 = 0</code> in <code class="language-math math-inline">R</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:atom-braid-word-commutative</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A one-element subalgebra is commutative; commuting generators give binomial ranks in the length-graded Hecke algebra</dd>
+<dt>tags</dt><dd><ul><li>tier:S</li><li>atom-braid</li><li>truncated-polynomial-algebra</li><li>negative-result</li><li>schur-weyl</li><li>crystal-basis</li><li>hecke-algebra</li><li>R5-full</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.AtomBraidWord.adjoin_singleton_mul_comm</dd>
+<dt>text</dt><dd>conj-atom-braid-exterior-algebra.md</dd>
+<dt>leanSource</dt><dd>conj-atom-braid-exterior-algebra.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

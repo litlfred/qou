@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s1ty",
+  "dcterms:title": "Bring's curve as a genus-4 function field over F_q in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-22T23:26:27Z",
+  "dcterms:modified": "2026-12-22T23:26:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-8e6n/",
+      "dcterms:identifier": "qou-8e6n",
+      "dcterms:title": "Formalise Weil's bound for curves over finite fields in Lean (thm:hasse-weil-bound, provedIn weil1948)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s1ty--brings-curve-as-a-genus-4-function-field-over-f-q.md"
+  },
+  "dcterms:description": "Lean files K1-K11 with K-README.md in the project folder weil-riemann-roch/ (not in qou yet; port needs an owner card).\n\nProved, no sorry, standard axioms: for every field k with 10 nonzero there is a function field F generated over k by the ratios of a solution of e1 = e2 = e3 = 0 in P^4, finite separable over k(x), with genus k F = 4 and constant field k; genus 4 holds for every separating coordinate; the field is unique up to isomorphism. For finite k its zeta function is a LocalQZetaFunction, and IsWeilZeta follows from OneFieldLowerBound (still an input).\n\n## Done when\n- [x] genus 4 in Lean for every characteristic except 2 and 5\n- [ ] ported into qou after the owner's card\n- [ ] OneFieldLowerBound discharged, so IsWeilZeta is unconditional"
+}

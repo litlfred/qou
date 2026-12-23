@@ -1,0 +1,1240 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "hecke-alg",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "hecke-alg#lemma:3.2",
+   "kind": "lemma",
+   "number": "3.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.CompositionMurphy.xComp_mul_Tw",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MathasYoungEigen.lean",
+      "line": 67
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.MathasYoungEigen",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MathasYoungEigen/QOU.BraidKnot.CompositionMurphy.xComp_mul_Tw",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas (1999), Lemma 3.2.** For a composition `μ` of `n+1` and every `w` in its Young\nsubgroup `S_μ`, `m_μ T_w = q^{ℓ(w)} m_μ`, where `m_μ = Σ_{v ∈ S_μ} T_v` (`xComp`) and `ℓ` is\nthe Coxeter length."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "23-23",
+   "section": "Page 23",
+   "sectionFile": "sections/page-023.md",
+   "block": "lem-page-023-02",
+   "excerpt": {
+    "text": "Suppose that pt is a composition of n and let w be an element of Gy.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "hecke-alg#lemma:1.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.2",
+    "pages": "6-6",
+    "block": "lem-page-006-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:1.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "1.3",
+    "pages": "7-7",
+    "block": "prop-page-007-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:1.4",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1.4",
+    "pages": "7-7",
+    "block": "cor-page-007-02"
+   },
+   {
+    "claim": "hecke-alg#proposition:1.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "1.3",
+    "pages": "7-7",
+    "block": "prop-page-007-03"
+   },
+   {
+    "claim": "hecke-alg#proposition:1.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "1.3",
+    "pages": "7-7",
+    "block": "prop-page-007-04"
+   },
+   {
+    "claim": "hecke-alg#corollary:1.6",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1.6",
+    "pages": "7-7",
+    "block": "cor-page-007-05"
+   },
+   {
+    "claim": "hecke-alg#corollary:1.7",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1.7",
+    "pages": "8-8",
+    "block": "cor-page-008-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:1.11",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "1.11",
+    "pages": "9-9",
+    "block": "thm-page-009-01",
+    "lean": [
+     {
+      "name": "colSuperstandard_trans_dOf",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "hecke-alg#corollary:1.12",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1.12",
+    "pages": "10-10",
+    "block": "cor-page-010-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:1.13",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1.13",
+    "pages": "10-10",
+    "block": "cor-page-010-02"
+   },
+   {
+    "claim": "hecke-alg#proposition:1.14",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "1.14",
+    "pages": "10-10",
+    "block": "prop-page-010-03"
+   },
+   {
+    "claim": "hecke-alg#corollary:1.15",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1.15",
+    "pages": "11-11",
+    "block": "cor-page-011-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:1.16",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "1.16",
+    "pages": "11-11",
+    "block": "thm-page-011-02"
+   },
+   {
+    "claim": "hecke-alg#corollary:2.3",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2.3",
+    "pages": "15-15",
+    "block": "cor-page-015-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:2.7",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.7",
+    "pages": "16-16",
+    "block": "prop-page-016-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:2.9",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.9",
+    "pages": "16-16",
+    "block": "prop-page-016-02"
+   },
+   {
+    "claim": "hecke-alg#proposition:2.10",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.10",
+    "pages": "16-16",
+    "block": "prop-page-016-03"
+   },
+   {
+    "claim": "hecke-alg#corollary:2.11",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2.11",
+    "pages": "17-17",
+    "block": "cor-page-017-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:2.12",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.12",
+    "pages": "17-17",
+    "block": "lem-page-017-02"
+   },
+   {
+    "claim": "hecke-alg#theorem:2.13",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.13",
+    "pages": "17-17",
+    "block": "thm-page-017-03"
+   },
+   {
+    "claim": "hecke-alg#corollary:2.14",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2.14",
+    "pages": "18-18",
+    "block": "cor-page-018-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:2.15",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.15",
+    "pages": "18-18",
+    "block": "lem-page-018-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:2.16",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.16",
+    "pages": "18-18",
+    "block": "lem-page-018-03"
+   },
+   {
+    "claim": "hecke-alg#theorem:2.17",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.17",
+    "pages": "19-19",
+    "block": "thm-page-019-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:2.18",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2.18",
+    "pages": "19-19",
+    "block": "cor-page-019-02"
+   },
+   {
+    "claim": "hecke-alg#corollary:2.19",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2.19",
+    "pages": "20-20",
+    "block": "cor-page-020-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:2.20",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.20",
+    "pages": "20-20",
+    "block": "lem-page-020-02"
+   },
+   {
+    "claim": "hecke-alg#theorem:2.21",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.21",
+    "pages": "20-20",
+    "block": "thm-page-020-03"
+   },
+   {
+    "claim": "hecke-alg#example:3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1",
+    "pages": "23-23",
+    "block": "ex-page-023-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.2",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "3.2",
+    "pages": "23-23",
+    "block": "lem-page-023-02",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.CompositionMurphy.xComp_mul_Tw",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MathasYoungEigen/QOU.BraidKnot.CompositionMurphy.xComp_mul_Tw"
+     }
+    ]
+   },
+   {
+    "claim": "hecke-alg#proposition:3.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.3",
+    "pages": "23-23",
+    "block": "prop-page-023-03"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.4",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.4",
+    "pages": "24-24",
+    "block": "cor-page-024-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:1.11",
+    "kind": "theorem",
+    "status": "ingest-linked",
+    "number": "1.11",
+    "pages": "24-24",
+    "block": "thm-page-024-02",
+    "lean": [
+     {
+      "name": "colSuperstandard_trans_dOf",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "hecke-alg#example:3.6",
+    "kind": "example",
+    "status": "none",
+    "number": "3.6",
+    "pages": "24-24",
+    "block": "ex-page-024-03"
+   },
+   {
+    "claim": "hecke-alg#proposition:3.7",
+    "kind": "proposition",
+    "status": "ingest-linked",
+    "number": "3.7",
+    "pages": "25-25",
+    "block": "prop-page-025-01",
+    "lean": [
+     {
+      "name": "reflLe_mul_simple_of_ascent",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "reflLe_refl",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "getD_eq_getElem'",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "refTab_dOf_bruhatLe",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "rk_eq_card",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "hecke-alg#corollary:3.8",
+    "kind": "corollary",
+    "status": "ingest-linked",
+    "number": "3.8",
+    "pages": "25-25",
+    "block": "cor-page-025-02",
+    "lean": [
+     {
+      "name": "refTab_dOf_bruhatLe",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "hecke-alg#lemma:3.9",
+    "kind": "lemma",
+    "status": "ingest-linked",
+    "number": "3.9",
+    "pages": "25-25",
+    "block": "lem-page-025-03",
+    "lean": [
+     {
+      "name": "colSuperstandard_trans_dOf",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "hecke-alg#proposition:3.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.3",
+    "pages": "26-26",
+    "block": "prop-page-026-01"
+   },
+   {
+    "claim": "hecke-alg#example:3.10",
+    "kind": "example",
+    "status": "none",
+    "number": "3.10",
+    "pages": "26-26",
+    "block": "ex-page-026-02"
+   },
+   {
+    "claim": "hecke-alg#example:3.11",
+    "kind": "example",
+    "status": "none",
+    "number": "3.11",
+    "pages": "26-26",
+    "block": "ex-page-026-03"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.12",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.12",
+    "pages": "27-27",
+    "block": "lem-page-027-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.13",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.13",
+    "pages": "27-27",
+    "block": "lem-page-027-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.14",
+    "kind": "lemma",
+    "status": "ingest-linked",
+    "number": "3.14",
+    "pages": "27-27",
+    "block": "lem-page-027-03",
+    "lean": [
+     {
+      "name": "colSuperstandard_trans_dOf",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "isRowStandard_of_no_second_column",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "hecke-alg#lemma:3.12",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.12",
+    "pages": "27-27",
+    "block": "lem-page-027-04"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.15",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.15",
+    "pages": "28-28",
+    "block": "cor-page-028-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:3.16",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.16",
+    "pages": "28-28",
+    "block": "prop-page-028-02"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.17",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.17",
+    "pages": "29-29",
+    "block": "cor-page-029-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.19",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.19",
+    "pages": "30-30",
+    "block": "cor-page-030-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:3.20",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.20",
+    "pages": "30-30",
+    "block": "prop-page-030-02"
+   },
+   {
+    "claim": "hecke-alg#theorem:3.21",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.21",
+    "pages": "31-31",
+    "block": "thm-page-031-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.22",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.22",
+    "pages": "31-31",
+    "block": "cor-page-031-02"
+   },
+   {
+    "claim": "hecke-alg#example:3.23",
+    "kind": "example",
+    "status": "none",
+    "number": "3.23",
+    "pages": "31-31",
+    "block": "ex-page-031-03"
+   },
+   {
+    "claim": "hecke-alg#proposition:3.24",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.24",
+    "pages": "31-31",
+    "block": "prop-page-031-04"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.25",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.25",
+    "pages": "31-31",
+    "block": "cor-page-031-05"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.26",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.26",
+    "pages": "32-32",
+    "block": "lem-page-032-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.22",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.22",
+    "pages": "32-32",
+    "block": "cor-page-032-02"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.4",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.4",
+    "pages": "32-32",
+    "block": "cor-page-032-03"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.27",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.27",
+    "pages": "32-32",
+    "block": "lem-page-032-04"
+   },
+   {
+    "claim": "hecke-alg#example:3.29",
+    "kind": "example",
+    "status": "none",
+    "number": "3.29",
+    "pages": "33-33",
+    "block": "ex-page-033-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:3.30",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.30",
+    "pages": "33-33",
+    "block": "thm-page-033-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.32",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.32",
+    "pages": "34-34",
+    "block": "lem-page-034-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:3.33",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.33",
+    "pages": "35-35",
+    "block": "prop-page-035-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:3.34",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.34",
+    "pages": "35-35",
+    "block": "thm-page-035-02"
+   },
+   {
+    "claim": "hecke-alg#proposition:3.33",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.33",
+    "pages": "36-36",
+    "block": "prop-page-036-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:3.33",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.33",
+    "pages": "36-36",
+    "block": "prop-page-036-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.35",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.35",
+    "pages": "37-37",
+    "block": "lem-page-037-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.37",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.37",
+    "pages": "37-37",
+    "block": "lem-page-037-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.38",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.38",
+    "pages": "38-38",
+    "block": "lem-page-038-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:3.18",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.18",
+    "pages": "38-38",
+    "block": "thm-page-038-02"
+   },
+   {
+    "claim": "hecke-alg#theorem:3.39",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.39",
+    "pages": "39-39",
+    "block": "thm-page-039-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:2.18",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2.18",
+    "pages": "39-39",
+    "block": "cor-page-039-02"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.40",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.40",
+    "pages": "39-39",
+    "block": "cor-page-039-03"
+   },
+   {
+    "claim": "hecke-alg#theorem:3.39",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.39",
+    "pages": "39-39",
+    "block": "thm-page-039-04"
+   },
+   {
+    "claim": "hecke-alg#corollary:3.41",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.41",
+    "pages": "39-39",
+    "block": "cor-page-039-05"
+   },
+   {
+    "claim": "hecke-alg#proposition:4.5",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.5",
+    "pages": "42-42",
+    "block": "prop-page-042-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:3.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.3",
+    "pages": "42-42",
+    "block": "prop-page-042-02"
+   },
+   {
+    "claim": "hecke-alg#example:4.6",
+    "kind": "example",
+    "status": "none",
+    "number": "4.6",
+    "pages": "43-43",
+    "block": "ex-page-043-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:4.8",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.8",
+    "pages": "43-43",
+    "block": "thm-page-043-02"
+   },
+   {
+    "claim": "hecke-alg#corollary:4.9",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "4.9",
+    "pages": "43-43",
+    "block": "cor-page-043-03"
+   },
+   {
+    "claim": "hecke-alg#theorem:4.10",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.10",
+    "pages": "44-44",
+    "block": "thm-page-044-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:4.11",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "4.11",
+    "pages": "45-45",
+    "block": "cor-page-045-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:4.12",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "4.12",
+    "pages": "45-45",
+    "block": "cor-page-045-02"
+   },
+   {
+    "claim": "hecke-alg#proposition:4.15",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.15",
+    "pages": "47-47",
+    "block": "prop-page-047-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:4.16",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.16",
+    "pages": "47-47",
+    "block": "thm-page-047-02"
+   },
+   {
+    "claim": "hecke-alg#corollary:4.17",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "4.17",
+    "pages": "48-48",
+    "block": "cor-page-048-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:4.18",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "4.18",
+    "pages": "48-48",
+    "block": "cor-page-048-02"
+   },
+   {
+    "claim": "hecke-alg#proposition:4.19",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.19",
+    "pages": "48-48",
+    "block": "prop-page-048-03"
+   },
+   {
+    "claim": "hecke-alg#theorem:4.20",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.20",
+    "pages": "49-49",
+    "block": "thm-page-049-01"
+   },
+   {
+    "claim": "hecke-alg#example:5.2",
+    "kind": "example",
+    "status": "none",
+    "number": "5.2",
+    "pages": "51-51",
+    "block": "ex-page-051-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:5.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.3",
+    "pages": "51-51",
+    "block": "thm-page-051-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.4",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.4",
+    "pages": "52-52",
+    "block": "lem-page-052-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:5.6",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.6",
+    "pages": "52-52",
+    "block": "cor-page-052-02"
+   },
+   {
+    "claim": "hecke-alg#example:5.7",
+    "kind": "example",
+    "status": "none",
+    "number": "5.7",
+    "pages": "53-53",
+    "block": "ex-page-053-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.8",
+    "pages": "53-53",
+    "block": "lem-page-053-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.9",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.9",
+    "pages": "53-53",
+    "block": "lem-page-053-03"
+   },
+   {
+    "claim": "hecke-alg#proposition:5.10",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "5.10",
+    "pages": "53-53",
+    "block": "prop-page-053-04"
+   },
+   {
+    "claim": "hecke-alg#corollary:5.11",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.11",
+    "pages": "54-54",
+    "block": "cor-page-054-01"
+   },
+   {
+    "claim": "hecke-alg#example:5.12",
+    "kind": "example",
+    "status": "none",
+    "number": "5.12",
+    "pages": "54-54",
+    "block": "ex-page-054-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.13",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.13",
+    "pages": "54-54",
+    "block": "lem-page-054-03"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.14",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.14",
+    "pages": "55-55",
+    "block": "lem-page-055-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:3.2",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "3.2",
+    "pages": "55-55",
+    "block": "lem-page-055-02",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.CompositionMurphy.xComp_mul_Tw",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MathasYoungEigen/QOU.BraidKnot.CompositionMurphy.xComp_mul_Tw"
+     }
+    ]
+   },
+   {
+    "claim": "hecke-alg#lemma:5.15",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.15",
+    "pages": "55-55",
+    "block": "lem-page-055-03"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.16",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.16",
+    "pages": "55-55",
+    "block": "lem-page-055-04"
+   },
+   {
+    "claim": "hecke-alg#proposition:5.5",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "5.5",
+    "pages": "56-56",
+    "block": "prop-page-056-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.14",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.14",
+    "pages": "56-56",
+    "block": "lem-page-056-02"
+   },
+   {
+    "claim": "hecke-alg#proposition:5.5",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "5.5",
+    "pages": "56-56",
+    "block": "prop-page-056-03"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.17",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.17",
+    "pages": "56-56",
+    "block": "lem-page-056-04"
+   },
+   {
+    "claim": "hecke-alg#theorem:5.18",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.18",
+    "pages": "56-56",
+    "block": "thm-page-056-05"
+   },
+   {
+    "claim": "hecke-alg#corollary:5.19",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.19",
+    "pages": "57-57",
+    "block": "cor-page-057-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:5.5",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "5.5",
+    "pages": "57-57",
+    "block": "prop-page-057-02"
+   },
+   {
+    "claim": "hecke-alg#example:5.20",
+    "kind": "example",
+    "status": "none",
+    "number": "5.20",
+    "pages": "57-57",
+    "block": "ex-page-057-03"
+   },
+   {
+    "claim": "hecke-alg#lem-page-059-01",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "pages": "59-59",
+    "block": "lem-page-059-01"
+   },
+   {
+    "claim": "hecke-alg#example:5.25",
+    "kind": "example",
+    "status": "none",
+    "number": "5.25",
+    "pages": "60-60",
+    "block": "ex-page-060-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.26",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.26",
+    "pages": "61-61",
+    "block": "lem-page-061-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:5.27",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.27",
+    "pages": "61-61",
+    "block": "thm-page-061-02"
+   },
+   {
+    "claim": "hecke-alg#example:5.28",
+    "kind": "example",
+    "status": "none",
+    "number": "5.28",
+    "pages": "62-62",
+    "block": "ex-page-062-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.29",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.29",
+    "pages": "62-62",
+    "block": "lem-page-062-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.30",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.30",
+    "pages": "63-63",
+    "block": "lem-page-063-01"
+   },
+   {
+    "claim": "hecke-alg#corollary:5.32",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.32",
+    "pages": "64-64",
+    "block": "cor-page-064-01"
+   },
+   {
+    "claim": "hecke-alg#example:5.33",
+    "kind": "example",
+    "status": "none",
+    "number": "5.33",
+    "pages": "64-64",
+    "block": "ex-page-064-02"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.34",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.34",
+    "pages": "66-66",
+    "block": "lem-page-066-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.35",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.35",
+    "pages": "66-66",
+    "block": "lem-page-066-02"
+   },
+   {
+    "claim": "hecke-alg#theorem:5.36",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.36",
+    "pages": "66-66",
+    "block": "thm-page-066-03"
+   },
+   {
+    "claim": "hecke-alg#corollary:5.37",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.37",
+    "pages": "67-67",
+    "block": "cor-page-067-01"
+   },
+   {
+    "claim": "hecke-alg#proposition:5.38",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "5.38",
+    "pages": "67-67",
+    "block": "prop-page-067-02"
+   },
+   {
+    "claim": "hecke-alg#theorem:5.39",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.39",
+    "pages": "68-68",
+    "block": "thm-page-068-01"
+   },
+   {
+    "claim": "hecke-alg#theorem:5.40",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.40",
+    "pages": "68-68",
+    "block": "thm-page-068-02"
+   },
+   {
+    "claim": "hecke-alg#theorem:5.27",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.27",
+    "pages": "69-69",
+    "block": "thm-page-069-01"
+   },
+   {
+    "claim": "hecke-alg#lemma:5.41",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.41",
+    "pages": "69-69",
+    "block": "lem-page-069-02"
+   },
+   {
+    "claim": "hecke-alg#theorem:5.42",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.42",
+    "pages": "70-70",
+    "block": "thm-page-070-01"
+   },
+   {
+    "claim": "hecke-alg#example:5.43",
+    "kind": "example",
+    "status": "none",
+    "number": "5.43",
+    "pages": "70-70",
+    "block": "ex-page-070-02"
+   }
+  ],
+  "tally": {
+   "proved": 2,
+   "ingest-linked": 6,
+   "paper-cited": 108,
+   "none": 15
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 47,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 17,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
+     "files": 13,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/06564417201d2199a3e6f18a28d451605090af28/folio/quantum-observable-universe/lean/QOU/MassTheory/MTower"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Iwahori–Hecke Algebras and Schur Algebras of the Symmetric Group",
+  "reference": "mathas1999",
+  "authors": [
+   "Andrew Mathas"
+  ],
+  "issued": "1999",
+  "url": "https://doi.org/10.1090/ulect/015"
+ }
+}
