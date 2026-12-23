@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-22T18:57:22.165Z",
         "reviewed_sha": "e2a96a68ebe0063d0003f4a365c8c28a7e4047a7",
         "evidence": "schur_weyl_mass_decomposition: existence, the weighted character sum, the hook-content form (Step 5) and vanishing for three rows (Step 1) as in the first derivation"
+      },
+      {
+        "field_hash": {
+          "md": "41b33cf47d6a",
+          "ts": "cb36847027e5",
+          "lean": "a388cba9bba4",
+          "lean_statement": "5a204e0fe30b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:backlog-lane-2-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:11:59.346Z",
+        "reviewed_sha": "255441589cf8b6aa1d3e3d3c6470a53ebece5e59",
+        "notes": "Re-read after main removed the stock closing paragraph. Statement (decomposition over partitions, Schur and hook-content weights, vanishing for three or more rows) is MarkovWeights.schur_weyl_mass_decomposition with n+1 = 3A; the remaining paragraphs are marked as a pending physical reading."
       }
     ]
   },
-  "updated_at": "2026-12-22T18:57:22.165Z"
+  "updated_at": "2026-12-23T00:11:59.346Z"
 }
