@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:46:00Z
+updated_at: 2026-12-23T18:10:01Z
 parent: qou-5vkl
 ---
 
@@ -30,3 +30,5 @@ Places that cite it:
 - A Lean pull request has litlfred's yes on a card first.
 
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:46Z.
+
+Lane 3, 2026-12-23: stated in Lean (MathlibExt/Polylog/GanglWeightFour.lean Prop1, with symbol framework GoncharovSymbol.lean; copies in /mnt/project-files/milestone-drain-2026-12-22/round5/gangl/). Computer check at symbol level: (a) holds as printed; (b) fails as printed, holds for I_{111} = -Li_{111}(z,y,x) and with Li3(y/(y-1)) for Li3(y/(1-y)); Lean states the corrected form. Second reading requested from the volume thread before any proof.

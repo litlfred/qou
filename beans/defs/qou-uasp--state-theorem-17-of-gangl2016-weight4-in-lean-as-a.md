@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:46:00Z
+updated_at: 2026-12-23T18:10:01Z
 parent: qou-5vkl
 ---
 
@@ -30,3 +30,5 @@ Places that cite it:
 - A Lean pull request has litlfred's yes on a card first.
 
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:46Z.
+
+Lane 3, 2026-12-23: stated in Lean (GanglWeightFour.lean Thm17: ∃ 122 terms with Σ c Li4 ≐ I31(V0(x,y),z)). Computer check: the printed 122 terms give ≐ -4·I31(V0(x,y),z) (six-variable form ≐ 4 Σ I31(g,x_i)), so the printed normalisation is off by -4; the existence statement holds after rescaling. Second reading requested before any proof.
