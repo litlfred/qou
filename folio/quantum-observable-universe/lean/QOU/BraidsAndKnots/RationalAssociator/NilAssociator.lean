@@ -16,7 +16,7 @@ is a group-like `K`-associator modulo `N` (`NilAssociator.exists_assoc`), which 
 The rule is constructed over `ℂ`, from the Knizhnik–Zamolodchikov equation, in
 `QOU/Transcendental/BraidsAndKnots/NilAssociatorKZ.lean`; nothing here is analytic.
 
-Base ring (§7c): a commutative domain `K` over `ℚ`. Sorry-free.
+Base ring (§7c): a commutative `ℚ`-algebra `K`. Sorry-free.
 -/
 
 namespace QOU.BraidsAndKnots.RationalAssociator
@@ -89,7 +89,7 @@ end NilAssociator
 
 section Finite
 
-variable (K : Type u) [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable (K : Type u) [CommRing K] [Algebra ℚ K]
 
 /-- The free algebra modulo the words of length `N`: the ideal. -/
 def wordIdeal (N : ℕ) : Ideal (K ⊗[ℚ] F2) where
@@ -123,7 +123,8 @@ lemma finite_words {X : Type*} [Finite X] (N : ℕ) : {w : List X | w.length < N
     Set.finite_range fun v : Fin i → X => List.ofFn v).subset fun w hw => ?_
   exact Set.mem_iUnion.mpr ⟨⟨w.length, hw⟩, w.get, List.ofFn_get w⟩
 
-/-- A quotient of a `K`-algebra is finite if all but finitely many elements of a spanning family lie in
+/-- A quotient of a `K`-algebra is finite if all but finitely many elements of a spanning family
+lie in
 the ideal. -/
 theorem finite_quotient {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A] (I : Ideal A)
     [I.IsTwoSided] {ι : Type*} (g : ι → A) (hg : ∀ x, x ∈ Submodule.span K (Set.range g))
@@ -142,7 +143,6 @@ theorem finite_quotient {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K
     rw [Ideal.Quotient.eq_zero_iff_mem.mpr (hI i hi)]
     exact zero_mem _
 
-omit [IsDomain K] in
 lemma span_words (x : K ⊗[ℚ] F2) : x ∈ Submodule.span K (Set.range fun w : List (Fin 2) =>
     (1 : K) ⊗ₜ[ℚ] (w.map (FreeAlgebra.ι ℚ)).prod) := by
   have hk (k : K) (y : F2) : k ⊗ₜ[ℚ] y = k • ((1 : K) ⊗ₜ[ℚ] y) := by
@@ -187,7 +187,6 @@ instance finite_word (N : ℕ) : Module.Finite K ((K ⊗[ℚ] F2) ⧸ wordIdeal 
 def word₂ (w : List (Fin 2) × List (Fin 2)) : Square K :=
   (1 : K) ⊗ₜ[ℚ] ((w.1.map (FreeAlgebra.ι ℚ)).prod ⊗ₜ[ℚ] (w.2.map (FreeAlgebra.ι ℚ)).prod)
 
-omit [IsDomain K] in
 lemma word₂_mem (N : ℕ) (w : List (Fin 2) × List (Fin 2))
     (hw : w ∉ {w : List (Fin 2) | w.length < N} ×ˢ {w : List (Fin 2) | w.length < N}) :
     word₂ K w ∈ FF2K K N := by
@@ -261,7 +260,6 @@ lemma eval_expHalf {B : Type*} [Ring B] [Algebra K B] [Algebra ℚ B] [IsScalarT
   refine Finset.sum_congr rfl fun n _ => ?_
   rw [map_smul, map_pow, eval_X, algebraMap_smul]
 
-variable [IsDomain K]
 
 section Square
 

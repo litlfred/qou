@@ -657,18 +657,34 @@ abbrev SpinIdx := Σ n : ℕ, Fin (n + 1) × Fin (n + 1)
 /-- The family of all matrix coefficients. -/
 noncomputable def spinFamily (x : SpinIdx) : A := spinCoeff q x.1 x.2.1 x.2.2
 
-/-- **Completeness**: the matrix coefficients of all spins span `O_q(SU(2))`. -/
-theorem span_spinCoeff : Submodule.span K (Set.range (spinFamily (K := K) q)) = ⊤ := by
-  set W := Submodule.span K (Set.range (spinFamily (K := K) q)) with hW
-  have hraw : ∀ {n i j : ℕ}, i ≤ n → j ≤ n → raw q n i j ∈ W := by
-    intro n i j hi hj
-    have hm : spinCoeff q n i j ∈ W :=
-      Submodule.subset_span ⟨⟨n, ⟨i, by omega⟩, ⟨j, by omega⟩⟩, rfl⟩
-    have h := Submodule.smul_mem W (norm q n i) hm
-    rwa [spinCoeff, smul_smul, Ring.mul_inverse_cancel _ (isUnit_norm q hq hi), one_smul] at h
-  have key : ∀ N, low q N ≤ W := by
-    intro N
-    induction N with
+/-- The Peter–Weyl piece: the span of the matrix coefficients `D^n_ij` with `n < N`. -/
+def spinTrunc (N : ℕ) : Submodule K A := Submodule.span K (spinFamily (K := K) q '' {x | x.1 < N})
+
+omit hq in
+theorem spinCoeff_mem_spinTrunc {n i j N : ℕ} (hn : n < N) (hi : i ≤ n) (hj : j ≤ n) :
+    spinCoeff q n i j ∈ spinTrunc (K := K) q N :=
+  Submodule.subset_span ⟨⟨n, ⟨i, by omega⟩, ⟨j, by omega⟩⟩, hn, rfl⟩
+
+omit hq in
+theorem spinTrunc_mono {M N : ℕ} (h : M ≤ N) : spinTrunc (K := K) q M ≤ spinTrunc q N :=
+  Submodule.span_mono (Set.image_mono fun _ hx => lt_of_lt_of_le hx h)
+
+/-- **The Peter–Weyl pieces are the pieces of the degree filtration.** -/
+theorem spinTrunc_eq_low (N : ℕ) : spinTrunc (K := K) q N = low q N := by
+  refine le_antisymm (Submodule.span_le.2 ?_) ?_
+  · rintro _ ⟨⟨n, i, j⟩, hn, rfl⟩
+    obtain ⟨u, -, h⟩ := raw_lead q hq (Nat.lt_succ_iff.1 i.2) (Nat.lt_succ_iff.1 j.2)
+    have hn : n < N := hn
+    have hi := i.2
+    have hj := j.2
+    have h1 : low q n ≤ low (K := K) q N :=
+      Submodule.span_mono (Set.image_mono fun _ hx => lt_trans hx hn)
+    have h2 := Submodule.add_mem _ (h1 h) (Submodule.smul_mem _ u (pbwMono_mem_low (K := K) q
+      (i := ((n : ℤ) - i - j, min (j : ℕ) (n - i), min (i : ℕ) (n - j))) (N := N)
+      (by simp only [pbwDeg]; omega)))
+    rw [sub_add_cancel] at h2
+    exact Submodule.smul_mem _ _ h2
+  · induction N with
     | zero =>
       rw [low, Submodule.span_le]
       rintro _ ⟨i, hi, -⟩
@@ -677,8 +693,9 @@ theorem span_spinCoeff : Submodule.span K (Set.range (spinFamily (K := K) q)) = 
       rw [low, Submodule.span_le]
       rintro _ ⟨⟨a, b, c⟩, hi, rfl⟩
       simp only [Set.mem_setOf_eq, pbwDeg] at hi
+      have ih' := ih.trans (spinTrunc_mono q (Nat.le_succ N))
       rcases Nat.lt_or_ge (a.natAbs + b + c) N with h | h
-      · exact ih (pbwMono_mem_low q h)
+      · exact ih' (pbwMono_mem_low q h)
       · have hN : N = a.natAbs + b + c := by omega
         obtain ⟨i, j, hi', hj', e⟩ : ∃ i j : ℕ, i ≤ N ∧ j ≤ N ∧
             (((N : ℤ) - i - j, min j (N - i), min i (N - j)) : MonoIdx) = (a, b, c) := by
@@ -689,13 +706,21 @@ theorem span_spinCoeff : Submodule.span K (Set.range (spinFamily (K := K) q)) = 
               Prod.ext (by simp only; omega) (Prod.ext (by simp only; omega) (by simp only; omega))⟩
         obtain ⟨u, ⟨u, rfl⟩, hlow⟩ := raw_lead q hq hi' hj'
         rw [e] at hlow
-        have h1 := Submodule.sub_mem W (hraw hi' hj') (ih hlow)
+        have hraw : raw q N i j ∈ spinTrunc (K := K) q (N + 1) := by
+          have h := Submodule.smul_mem _ (norm q N i)
+            (spinCoeff_mem_spinTrunc (K := K) q (Nat.lt_succ_self N) hi' hj')
+          rwa [spinCoeff, smul_smul, Ring.mul_inverse_cancel _ (isUnit_norm q hq hi'), one_smul] at h
+        have h1 := Submodule.sub_mem _ hraw (ih' hlow)
         rw [sub_sub_cancel] at h1
-        have h2 := Submodule.smul_mem W ((u⁻¹ : Kˣ) : K) h1
+        have h2 := Submodule.smul_mem _ ((u⁻¹ : Kˣ) : K) h1
         rwa [smul_smul, Units.inv_mul, one_smul] at h2
+
+/-- **Completeness**: the matrix coefficients of all spins span `O_q(SU(2))`. -/
+theorem span_spinCoeff : Submodule.span K (Set.range (spinFamily (K := K) q)) = ⊤ := by
   rw [eq_top_iff, ← pbwMono_span q, monoSpan, Submodule.span_le]
   rintro _ ⟨i, rfl⟩
-  exact key (pbwDeg i + 1) (pbwMono_mem_low q (Nat.lt_succ_self _))
+  have h := (spinTrunc_eq_low q hq (pbwDeg i + 1)).ge (pbwMono_mem_low q (Nat.lt_succ_self _))
+  exact Submodule.span_mono (Set.image_subset_range _ _) h
 
 /-- The matrix coefficients are linearly independent, by orthogonality. -/
 theorem linearIndependent_spinFamily : LinearIndependent K (spinFamily (K := K) q) := by
