@@ -32,6 +32,12 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
+import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import q0_stamped
+
+set_compute_dps()
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1]))
@@ -45,6 +51,10 @@ LIMIT = MU / 2
 PI2_UP = F(22, 7) ** 2
 WIT = HERE / "h2plus-hpos-large.witness.json"
 BETAS = [F(-1, 5), F(-1, 4), F(-3, 10), F(-7, 20), F(-2, 5), F(-9, 20), F(-1, 2)]
+
+
+def _dec(x: F, digits: int = 20) -> str:
+    return mp.nstr(mp.mpf(x.numerator) / x.denominator, digits)
 
 
 def e_bounds():
@@ -98,8 +108,8 @@ def run():
         # the bounds below hold at every R in the cell: each is evaluated with R -> R0 in 1/R^2 and
         # with R -> R1 inside c (both worst cases)
         T, wp, wq = bounds_cell(R0, R1, E_lo, E_hi, g_sig, g_pi)
-        cells.append({"R": [str(R0), str(R1)], "beta": str(beta), "T_max": float(T),
-                      "W_par_max": float(wp), "W_perp_R2_max": float(wq)})
+        cells.append({"R": [str(R0), str(R1)], "beta": str(beta), "T_max": _dec(T),
+                      "W_par_max": _dec(wp), "W_perp_R2_max": _dec(wq)})
         worst_par, worst_perp = max(worst_par, wp), max(worst_perp, wq)
     # tail R >= R_last
     E_lo, E_hi = E[R_last][0], F(-1, 2)
@@ -107,8 +117,8 @@ def run():
     g = lvl - E_hi
     assert g > 0
     T, wp, wq = bounds(R_last, E_lo, E_hi, g, max(g, F(-1, 2) - E_hi))
-    tail = {"from": str(R_last), "gap": float(g), "T_max": float(T), "W_par_max": float(wp),
-            "W_perp_R2_max": float(wq)}
+    tail = {"from": str(R_last), "gap": _dec(g), "T_max": _dec(T), "W_par_max": _dec(wp),
+            "W_perp_R2_max": _dec(wq)}
     worst_par, worst_perp = max(worst_par, wp), max(worst_perp, wq)
     return cells, tail, worst_par, worst_perp
 
@@ -130,12 +140,13 @@ if __name__ == "__main__":
     cells, tail, wp, wq = run()
     ok = wp <= LIMIT and wq <= LIMIT
     out = {"computation": "h2plus-hpos-large", "issue": 16411, "arithmetic": "exact rationals",
-           "range": "R >= 61/10", "limit_mu_over_2": float(LIMIT),
-           "W_par_max": float(wp), "W_perp_R2_max": float(wq), "cells": cells, "tail": tail,
+           "range": "R >= 61/10", "limit_mu_over_2": _dec(LIMIT),
+           "W_par_max": _dec(wp), "W_perp_R2_max": _dec(wq), "cells": cells, "tail": tail,
            "theorem": "for every R >= 61/10: W_par <= mu/2 and W_perp/R^2 <= mu/2 (so c >= 0, c_perp >= 0)",
            "assertions": [{"name": "W_par_below_mu_over_2", "passed": wp <= LIMIT},
                           {"name": "W_perp_R2_below_mu_over_2", "passed": wq <= LIMIT}]}
     out["allPassed"] = ok
-    WIT.write_text(json.dumps(out, indent=2) + "\n")
+    WIT.write_text(json.dumps(q0_stamped(out, "independent",
+        reason="reads no value of q0: exact rational H2+ H_pos bound on R >= 61/10 in atomic units"), indent=2) + "\n")
     print(json.dumps({k: out[k] for k in ("W_par_max", "W_perp_R2_max", "tail", "allPassed")}, indent=2))
     sys.exit(0 if ok else 1)
