@@ -567,6 +567,7 @@ import BraidKnotOctonion.Topology.PL.StdTriangleEdges
 import QOU.Transcendental.MathlibExt.FundamentalSet.MeasureLeOfDisjointImages
 import QOU.Transcendental.MathlibExt.FundamentalSet.VolumeStrip
 import QOU.Transcendental.MathlibExt.FundamentalSet
+import QOU.Transcendental.HyperbolicVolume.ConjH
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolSlab
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolEqTopOfSimilarity
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.IsomApply
@@ -1395,6 +1396,9 @@ import QOU.BringsSurface.BringFourValentUqLatticeGauge
 import QOU.BringsSurface.BringFrobeniusTraces
 import QOU.BringsSurface.BringG2OddTwist
 import QOU.BringsSurface.BringH1Standard
+import QOU.BringsSurface.BringH1ModTwo
+import QOU.BringsSurface.BringH1Cup
+import QOU.BringsSurface.BringH1ThetaModel
 import QOU.BringsSurface.BringHeckeCommensurability
 import QOU.BringsSurface.BringLatticeSpan
 import QOU.BringsSurface.BringLatticeSpanFiniteQuotient
