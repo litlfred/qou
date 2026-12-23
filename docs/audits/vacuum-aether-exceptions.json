@@ -803,7 +803,7 @@
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are over a commutative ring; the sentence translates the trivial radical to a field, where a finite-dimensional pairing is then perfect."
   },
   "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md": {
-   "field_on_ring_algebra": 2,
+   "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): part 4 is over a commutative ring; one sentence translates its unit hypothesis to a field, and the remark compares it with the classification over a field."
   },
