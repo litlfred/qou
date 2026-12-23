@@ -91,7 +91,6 @@ coefficients. -/
 theorem ct_sum_sq {ι : Type*} (s : Finset ι) (x : ι → ℤ) (f : ι → ℤ × ℤ × ℤ) (hf : ∀ i ∈ s, ∀ j ∈ s, f i = f j → i = j) :
     ct ((∑ i ∈ s, (x i : Laurent) * mon (f i).1 (f i).2.1 (f i).2.2)
         * ∑ j ∈ s, (x j : Laurent) * mon (-(f j).1) (-(f j).2.1) (-(f j).2.2)) = ∑ i ∈ s, x i ^ 2 := by
-  classical
   rw [ct_sum_mul_sum]
   refine sum_congr rfl fun i hi => ?_
   rw [sum_eq_single_of_mem i hi fun j hj hne => if_neg fun h => hne (hf i hi j hj h).symm, if_pos rfl, pow_two]
