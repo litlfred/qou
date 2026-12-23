@@ -335,12 +335,6 @@
    "pr": "#11432",
    "reason": "Haar budget sign for 0 < q: the statement is an inequality over a strictly ordered field and divides by positive q-numbers; its ring core is OqSU2BudgetLittleQJacobi (CommRing, IsUnit hypotheses)."
   },
-  "CompactQuantumMetrics/OqSU2HaarHankel.lean": {
-   "field-class": 1,
-   "field-tactic": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (2 errors; first: Tactic `rewrite` failed: Did not find an occurrence of the pattern (haarState ?q) (zeta ?q ^ ?k) in the target). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "CompactQuantumMetrics/OqSU2HaarPositivity.lean": {
    "field-class": 5,
    "field-tactic": 1,
@@ -840,6 +834,11 @@
    "field-tactic": 3,
    "pr": "#11519",
    "reason": "The cited Kuniba-Okado birational 3D R (eq. 2.42) is defined through a generic Div, shared verbatim with the tropical semiring; a commutative ring has no Div, so the rational-map statements need a field."
+  },
+  "MathlibExt/TorsionFreeDependence.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-eajhj5",
+   "reason": "Hand-reviewed 2026-12-23: the result is over any commutative ring without additive torsion. The one [Field K] sits in the hypothesis, which quantifies over the fields of characteristic zero that decide the question; the clearing-of-denominators lemma is over any localization."
   },
   "MathlibExt/TowerMittagLeffler.lean": {
    "field-class": 1,
