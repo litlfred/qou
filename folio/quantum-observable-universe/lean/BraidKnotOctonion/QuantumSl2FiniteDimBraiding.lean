@@ -1,29 +1,31 @@
-import BraidKnotOctonion.QuantumSl2CompletionEmbedding
+import BraidKnotOctonion.QuantumSl2TypeOne
 import MathlibExt.UqSl2CompleteReducibility
-import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Data.Int.Interval
+import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 
 /-!
-# The R-matrix braiding on finite-dimensional type-1 modules of `U_q(sl₂)`
+# The R-matrix braiding on type-1 modules of `U_q(sl₂)`
 
-Let `𝕜` be a field with `2 ≠ 0`, `q = s²` with `s ∈ 𝕜ˣ` not a root of unity. By complete
-reducibility, `k` is diagonalisable on every finite-dimensional module, so a module of type 1 (no
-weight `−qⁿ`) is a weight module (`exists_wtRep`). The results of `QuantumSl2WeightRMatrix` and
-`QuantumSl2WeightBraidAction` then hold with no hypothesis beyond "finite-dimensional of type 1":
+Let `R` be a commutative ring, `q = s²` with `s ∈ Rˣ`, and let every `qⁿ − 1`, `n ≥ 1`, be a unit. A
+module is of type 1 when `∏_{a ∈ S} (K − q^a) = 0` for some finite `S ⊂ ℤ`; no finiteness over `R` is
+assumed. By `QuantumSl2TypeOne` it is a weight module, so the results of `QuantumSl2WeightRMatrix` and
+`QuantumSl2WeightBraidAction` hold for it:
 
-* `finiteDim_yang_baxter`: `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂` on any three such modules;
-* `finiteDim_braiding`: `σ_i ↦ Ř = P R` on the factors `i, i + 1` is a homomorphism from the braid
+* `typeOne_yang_baxter`: `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂` on any three such modules;
+* `typeOne_braiding`: `σ_i ↦ Ř = P R` on the factors `i, i + 1` is a homomorphism from the braid
   group on `n + 2` strands to `GL(M^{⊗(n+2)})`, for every such `M` and every `n`
   [kassel1995, Ch. X.6 and XVII]. Different factors are the case `M = M₁ ⊕ ⋯ ⊕ M_r` (`rOp_dsum`);
-* `rMatrix_braiding_structure`: the universal R-matrix, one element of the completed tensor square,
-  is quasitriangular and satisfies Yang–Baxter, and `Ř` above is the flip of its action;
-* `uq_rMatrix_braiding_structure`: the previous theorem together with the embedding of `U_q(sl₂)` and
-  its tensor powers in the completions and the two Hecke channels on the fundamental module.
+* `uq_rMatrix_braiding_structure`: the embedding of `U_q(sl₂)` and its tensor powers in the
+  completions, the quasitriangularity and Yang–Baxter equation of the universal R-matrix, the braid
+  representations, and the two Hecke channels on the fundamental module.
 
-The field is used only here, to produce the weight decomposition that the ring theorems take as
-their hypothesis. Over `ℤ[q, q⁻¹]` it can fail: in `V_0 ⊕ V_2`, with weight vectors `v` and
-`w₂, w₀, w₋₂`, the submodule spanned by `v + w₂`, `(q² − 1) w₂`, `[2] w₂`, `w₀`, `w₋₂` is stable but does
-not contain `w₂`, so it is not the sum of its weight spaces.
+Over a field with `2 ≠ 0` complete reducibility gives the hypothesis for every finite-dimensional
+module on which the eigenvalues of `K` are integer powers of `q` (`isTypeOneRing_of_eigenvalues`). For
+`2 = 0` this fails: `K = (1 1; 0 1)`, `E = F = 0` is a module, and `K` is not diagonalisable. Over a
+ring the product condition cannot be dropped either: over `ℤ[q, q⁻¹]`, in `V_0 ⊕ V_2` with weight
+vectors `v` and `w₂, w₀, w₋₂`, the submodule spanned by `v + w₂`, `(q² − 1) w₂`, `[2] w₂`, `w₀`, `w₋₂` is
+stable but does not contain `w₂`, so it is not the sum of its weight spaces. There `q² − 1` is not a
+unit.
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VII–VIII, X.6, XVII
 -/
@@ -32,6 +34,8 @@ namespace QOU.Mass.QuantumSl2.Alg
 
 open QOU.Mass.QuantumSl2 UqSl2Mod
 open scoped TensorProduct
+
+section Field
 
 variable {𝕜 : Type*} [Field 𝕜] {s si : 𝕜} {W : Type*} [AddCommGroup W] [Module 𝕜 W]
 
@@ -85,17 +89,20 @@ lemma zpowOf_inj (hs : Generic s) (hsi : s * si = 1) {a b : ℤ}
 
 variable [FiniteDimensional 𝕜 W]
 
+/-- `s` not a root of unity in a field makes every `qⁿ − 1` a unit. -/
+lemma Generic.unitGeneric (hs : Generic s) : UnitGeneric s := fun n hn =>
+  isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (by rw [← pow_mul]; exact hs _ (by omega)))
+
 open Polynomial in
-/-- **Every finite-dimensional type-1 module is a weight module.** -/
-theorem exists_wtRep (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (hsi : s * si = 1)
-    (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 W)) (h1 : IsTypeOne ρ) :
-    ∃ ρ' : WtRep hsi (Module.End 𝕜 W), ρ'.toRepIn = ρ := by
+/-- **Every finite-dimensional module with no weight `−qⁿ` is of type 1**: `K` is killed by
+`∏ (X − q^a)`, `|a| ≤ dim W`. -/
+theorem isTypeOneRing_of_field (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (hsi : s * si = 1)
+    (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 W)) (h1 : IsTypeOne ρ) : IsTypeOneRing hsi ρ := by
   have hq := hs.sq hsi
   set σ := ρ.toQRep hsi
   set d := Module.finrank 𝕜 W
   set S : Finset ℤ := Finset.Icc (-(d : ℤ)) d
   set v : ℤ → 𝕜 := fun a => zpowOf s si hsi (2 * a)
-  have hv : Set.InjOn v S := fun a _ b _ h => by have := zpowOf_inj hs hsi h; omega
   -- eigenvectors with weight in `S` span
   have hspan : Submodule.span 𝕜 {x : W | ∃ c ∈ S, ρ.Kp x = v c • x} = ⊤ := by
     rw [eq_top_iff, ← QRep.hwSpan_eq_top hq h2 σ]
@@ -130,160 +137,74 @@ theorem exists_wtRep (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (hsi : s * si = 1)
       rw [show 2 * ((n : ℤ) - 2 * l) = -((4 * l : ℕ) : ℤ) + ((2 * n : ℕ) : ℤ) by push_cast; ring,
         ← zpowOf_mul, zpowOf_neg_natCast, zpowOf_natCast, ← pow_mul, ← pow_mul]
       congr 2; ring
-  have hext : ∀ {X Y : Module.End 𝕜 W},
-      (∀ c x, ρ.Kp x = v c • x → X x = Y x) → X = Y := fun {X Y} h => by
-    refine LinearMap.ext_on hspan ?_
-    rintro x ⟨c, -, hc⟩
-    exact h c x hc
-  have haev : ∀ (f : 𝕜[X]) (c : ℤ) (x : W), ρ.Kp x = v c • x →
-      aeval ρ.Kp f x = f.eval (v c) • x := by
-    intro f c x hc
-    induction f using Polynomial.induction_on' with
-    | add f g hf hg => rw [map_add, LinearMap.add_apply, hf, hg, eval_add, add_smul]
-    | monomial n a =>
-      have hpow : ∀ n : ℕ, (ρ.Kp ^ n) x = v c ^ n • x := by
-        intro n
-        induction n with
-        | zero => simp
-        | succ n ih => rw [pow_succ', Module.End.mul_apply, ih, map_smul, hc, smul_smul, pow_succ]
-      rw [aeval_monomial, eval_monomial, Module.End.mul_apply, hpow, Module.algebraMap_end_apply,
-        smul_smul]
-  -- an eigenvector with weight outside `S` is zero
-  have hout : ∀ c x, ρ.Kp x = v c • x → c ∉ S → x = 0 := by
-    intro c x hc hcS
-    have h0 : aeval ρ.Kp (∏ b ∈ S, (X - C (v b))) = 0 := by
-      refine LinearMap.ext_on hspan ?_
-      rintro y ⟨b, hb, hy⟩
-      rw [haev _ b y hy, eval_prod, Finset.prod_eq_zero hb (by simp), zero_smul]; rfl
-    have h3 := haev (∏ b ∈ S, (X - C (v b))) c x hc
-    rw [h0, LinearMap.zero_apply, eq_comm, smul_eq_zero, eval_prod, Finset.prod_eq_zero_iff] at h3
-    refine h3.resolve_left ?_
-    rintro ⟨b, hb, hb0⟩
-    rw [eval_sub, eval_X, eval_C, sub_eq_zero] at hb0
-    have := zpowOf_inj hs hsi hb0
-    exact hcS (by rwa [show c = b by omega])
-  set P : ℤ → Module.End 𝕜 W := fun a =>
-    if a ∈ S then aeval ρ.Kp (Lagrange.basis S v a) else 0
-  have hP : ∀ a c x, ρ.Kp x = v c • x → P a x = if a = c then x else 0 := by
-    intro a c x hc
-    by_cases hcS : c ∈ S
-    · by_cases ha : a ∈ S
-      · simp only [P, if_pos ha]
-        rw [haev _ c x hc]
-        by_cases hac : a = c
-        · subst hac; rw [Lagrange.eval_basis_self hv ha, one_smul, if_pos rfl]
-        · rw [Lagrange.eval_basis_of_ne hac hcS, zero_smul, if_neg hac]
-      · simp only [P, if_neg ha]
-        rw [if_neg (by rintro rfl; exact ha hcS)]; rfl
-    · rw [hout c x hc hcS, map_zero, ite_self]
-  have hE : ∀ c x, ρ.Kp x = v c • x → ρ.Kp (ρ.E x) = v (c + 2) • ρ.E x := by
-    intro c x hc
-    have h3 : ρ.Kp (ρ.E x) = (s ^ 2) ^ 2 • ρ.E (ρ.Kp x) := LinearMap.congr_fun σ.ke x
-    rw [h3, hc, map_smul, smul_smul]
-    congr 1
-    change _ * zpowOf s si hsi (2 * c) = zpowOf s si hsi (2 * (c + 2))
-    rw [show 2 * (c + 2) = ((4 : ℕ) : ℤ) + 2 * c by push_cast; ring, ← zpowOf_mul, zpowOf_natCast,
-      ← pow_mul]
-  have hF : ∀ c x, ρ.Kp x = v c • x → ρ.Kp (ρ.F x) = v (c - 2) • ρ.F x := by
-    intro c x hc
-    have h3 : ρ.Kp (ρ.F x) = (si ^ 2) ^ 2 • ρ.F (ρ.Kp x) := LinearMap.congr_fun ρ.Kp_F x
-    rw [h3, hc, map_smul, smul_smul]
-    congr 1
-    change _ * zpowOf s si hsi (2 * c) = zpowOf s si hsi (2 * (c - 2))
-    rw [show 2 * (c - 2) = -((4 : ℕ) : ℤ) + 2 * c by push_cast; ring, ← zpowOf_mul,
-      zpowOf_neg_natCast, ← pow_mul]
-  refine ⟨{ toRepIn := ρ, S := S, P := P, P_mul := ?_, P_sum := ?_, Kp_P := ?_, E_P := ?_,
-            F_P := ?_ }, rfl⟩
-  · intro a b
-    refine hext fun c x hc => ?_
-    rw [Module.End.mul_apply, hP b c x hc]
-    by_cases hb : b = c
-    · rw [if_pos hb, hP a c x hc]
-      by_cases ha : a = b
-      · rw [if_pos (ha.trans hb), if_pos ha, hP a c x hc, if_pos (ha.trans hb)]
-      · rw [if_neg (fun h => ha (h.trans hb.symm)), if_neg ha]; rfl
-    · rw [if_neg hb, map_zero]
-      by_cases ha : a = b
-      · rw [if_pos ha, hP a c x hc, if_neg (fun h => hb (ha.symm.trans h))]
-      · rw [if_neg ha]; rfl
-  · refine hext fun c x hc => ?_
-    rw [LinearMap.sum_apply, Finset.sum_congr rfl fun a _ => hP a c x hc, Finset.sum_ite_eq',
-      Module.End.one_apply]
-    by_cases hcS : c ∈ S
-    · rw [if_pos hcS]
-    · rw [if_neg hcS, hout c x hc hcS]
-  · intro a
-    refine hext fun c x hc => ?_
-    rw [Module.End.mul_apply, LinearMap.smul_apply, hP a c x hc]
-    by_cases ha : a = c
-    · rw [if_pos ha, hc, ha]
-    · rw [if_neg ha, map_zero, smul_zero]
-  · intro a
-    refine hext fun c x hc => ?_
-    rw [Module.End.mul_apply, Module.End.mul_apply, hP a c x hc, hP _ _ _ (hE c x hc)]
-    by_cases ha : a = c
-    · rw [if_pos ha, if_pos (by omega)]
-    · rw [if_neg ha, if_neg (by omega), map_zero]
-  · intro a
-    refine hext fun c x hc => ?_
-    rw [Module.End.mul_apply, Module.End.mul_apply, hP a c x hc, hP _ _ _ (hF c x hc)]
-    by_cases ha : a = c
-    · rw [if_pos ha, if_pos (by omega)]
-    · rw [if_neg ha, if_neg (by omega), map_zero]
+  refine ⟨S, LinearMap.ext_on hspan ?_⟩
+  rintro x ⟨c, hcS, hc⟩
+  rw [LinearMap.zero_apply]
+  by_cases hx : x = 0
+  · rw [hx, map_zero]
+  · refine (Module.End.aeval_apply_of_hasEigenvector
+      ⟨Module.End.mem_eigenspace_iff.mpr hc, hx⟩).trans ?_
+    rw [eval_prod, Finset.prod_eq_zero hcS
+      (by rw [eval_sub, eval_X, eval_C, sub_self]), zero_smul]
 
-omit [FiniteDimensional 𝕜 W] in
-/-- The quantum factorials are units when `s` is not a root of unity. -/
-lemma isUnit_qfactOf (hs : Generic s) (hsi : s * si = 1) (n : ℕ) :
-    IsUnit (qfactOf (s ^ 2) (si ^ 2) n) := by
-  refine isUnit_iff_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun k _ hk => ?_)
-  have h1 := qintOf_mul_sub (s ^ 2) (si ^ 2) (k + 1)
-  rw [hk, zero_mul, eq_comm, sub_eq_zero] at h1
-  refine hs (4 * (k + 1)) (by omega) ?_
-  calc s ^ (4 * (k + 1)) = (s ^ 2) ^ (k + 1) * (s ^ 2) ^ (k + 1) := by ring
-    _ = (s ^ 2) ^ (k + 1) * (si ^ 2) ^ (k + 1) := congrArg _ h1
-    _ = (s * si) ^ (2 * (k + 1)) := by ring
-    _ = 1 := by rw [hsi, one_pow]
+/-- **Over a field with `2 ≠ 0`**, a finite-dimensional module on which every eigenvalue of `K` is an
+integer power of `q` is of type 1. -/
+theorem isTypeOneRing_of_eigenvalues (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (hsi : s * si = 1)
+    (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 W))
+    (h1 : ∀ (c : 𝕜) (x : W), x ≠ 0 → ρ.Kp x = c • x → ∃ a : ℤ, c = zpowOf s si hsi (2 * a)) :
+    IsTypeOneRing hsi ρ := by
+  refine isTypeOneRing_of_field h2 hs hsi ρ fun n x hx => ?_
+  by_contra hx0
+  obtain ⟨a, ha⟩ := h1 _ x hx0 hx
+  have hn : (s ^ 2) ^ n = zpowOf s si hsi (2 * (n : ℤ)) := by
+    rw [← pow_mul, ← zpowOf_natCast s si hsi]; push_cast; rfl
+  have h3 : zpowOf s si hsi (2 * (n : ℤ) + 2 * n) = zpowOf s si hsi (2 * a + 2 * a) := by
+    rw [← zpowOf_mul, ← zpowOf_mul, ← ha, ← hn]; ring
+  have h4 : a = n := by have := zpowOf_inj hs hsi h3; omega
+  rw [h4, ← hn] at ha
+  have h5 : (2 : 𝕜) * (s ^ 2) ^ n = 0 := by linear_combination -ha
+  have hs0 : s ≠ 0 := left_ne_zero_of_mul_eq_one hsi
+  exact mul_ne_zero h2 (pow_ne_zero _ (pow_ne_zero _ hs0)) h5
 
-lemma isUnit_sub (hs : Generic s) (hsi : s * si = 1) : IsUnit (s ^ 2 - si ^ 2) := by
-  refine isUnit_iff_ne_zero.mpr fun h => hs 4 (by omega) ?_
-  rw [sub_eq_zero] at h
-  calc s ^ 4 = s ^ 2 * s ^ 2 := by ring
-    _ = s ^ 2 * si ^ 2 := by rw [← h]
-    _ = 1 := sq_mul_sq hsi
+end Field
 
-/-- **The Yang–Baxter equation on finite-dimensional type-1 modules**: there are weight
-decompositions of the three modules and a bound `k` for which the truncated R-matrices are
+section Ring
+
+variable {R : Type*} [CommRing R] {s si : R}
+
+/-- **The Yang–Baxter equation on type-1 representations**, in three algebras over a commutative
+ring: there are weight decompositions and a bound `k` for which the truncated R-matrices are
 invertible, intertwine `Δ` with `Δ^op`, and satisfy `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂`
-[kassel1995, §VIII.2–3, Ch. XVII]. -/
-theorem finiteDim_yang_baxter {U V : Type*} [AddCommGroup U] [Module 𝕜 U] [FiniteDimensional 𝕜 U]
-    [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V] (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s)
-    (hsi : s * si = 1) (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 U))
-    (σ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 V)) (τ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 W))
-    (hρ : IsTypeOne ρ) (hσ : IsTypeOne σ) (hτ : IsTypeOne τ) :
-    ∃ (ρ' : WtRep hsi (Module.End 𝕜 U)) (σ' : WtRep hsi (Module.End 𝕜 V))
-      (τ' : WtRep hsi (Module.End 𝕜 W)) (k : ℕ),
+[kassel1995, §VIII.2–3, Ch. XVII]. A module is the case `A = Module.End R M`. -/
+theorem typeOne_yang_baxter {A B C : Type*} [Ring A] [Algebra R A] [Ring B] [Algebra R B]
+    [Ring C] [Algebra R C] (hs : UnitGeneric s) (hsi : s * si = 1)
+    (ρ : RepIn (s ^ 2) (si ^ 2) A) (σ : RepIn (s ^ 2) (si ^ 2) B) (τ : RepIn (s ^ 2) (si ^ 2) C)
+    (hρ : IsTypeOneRing hsi ρ) (hσ : IsTypeOneRing hsi σ) (hτ : IsTypeOneRing hsi τ) :
+    ∃ (ρ' : WtRep hsi A) (σ' : WtRep hsi B) (τ' : WtRep hsi C) (k : ℕ),
       ρ'.toRepIn = ρ ∧ σ'.toRepIn = σ ∧ τ'.toRepIn = τ ∧ IsUnit (rmat ρ' σ' k) ∧
-      rmat ρ' σ' k * (ρ.E ⊗ₜ[𝕜] σ.Kp + 1 ⊗ₜ[𝕜] σ.E) =
-        (ρ.Kp ⊗ₜ[𝕜] σ.E + ρ.E ⊗ₜ[𝕜] 1) * rmat ρ' σ' k ∧
-      rmat ρ' σ' k * (ρ.F ⊗ₜ[𝕜] 1 + ρ.Km ⊗ₜ[𝕜] σ.F) =
-        (1 ⊗ₜ[𝕜] σ.F + ρ.F ⊗ₜ[𝕜] σ.Km) * rmat ρ' σ' k ∧
-      rmat ρ' σ' k * (ρ.Kp ⊗ₜ[𝕜] σ.Kp) = (ρ.Kp ⊗ₜ[𝕜] σ.Kp) * rmat ρ' σ' k ∧
+      rmat ρ' σ' k * (ρ.E ⊗ₜ[R] σ.Kp + 1 ⊗ₜ[R] σ.E) =
+        (ρ.Kp ⊗ₜ[R] σ.E + ρ.E ⊗ₜ[R] 1) * rmat ρ' σ' k ∧
+      rmat ρ' σ' k * (ρ.F ⊗ₜ[R] 1 + ρ.Km ⊗ₜ[R] σ.F) =
+        (1 ⊗ₜ[R] σ.F + ρ.F ⊗ₜ[R] σ.Km) * rmat ρ' σ' k ∧
+      rmat ρ' σ' k * (ρ.Kp ⊗ₜ[R] σ.Kp) = (ρ.Kp ⊗ₜ[R] σ.Kp) * rmat ρ' σ' k ∧
       l12 (rmat ρ' σ' k) * l13 (rmat ρ' τ' k) * l23 (rmat σ' τ' k) =
         l23 (rmat σ' τ' k) * l13 (rmat ρ' τ' k) * l12 (rmat ρ' σ' k) := by
-  obtain ⟨ρ', rfl⟩ := exists_wtRep h2 hs hsi ρ hρ
-  obtain ⟨σ', rfl⟩ := exists_wtRep h2 hs hsi σ hσ
-  obtain ⟨τ', rfl⟩ := exists_wtRep h2 hs hsi τ hτ
+  obtain ⟨ρ', rfl⟩ := exists_wtRep_of_typeOne hs hsi ρ hρ
+  obtain ⟨σ', rfl⟩ := exists_wtRep_of_typeOne hs hsi σ hσ
+  obtain ⟨τ', rfl⟩ := exists_wtRep_of_typeOne hs hsi τ hτ
   obtain ⟨a, ha⟩ := ρ'.exists_nil
   obtain ⟨b, hb⟩ := σ'.exists_nil
   obtain ⟨c, hc⟩ := τ'.exists_nil
-  have hu := isUnit_sub hs hsi
+  have hu := hs.sub hsi
   have hE := (ha.mono (show a ≤ a + b + c by omega)).1
   have hF := (hb.mono (show b ≤ a + b + c by omega)).2
   have hi : ∀ j < a + b + c, IsUnit (qfactOf (s ^ 2) (si ^ 2) (j + 1)) := fun j _ =>
-    isUnit_qfactOf hs hsi _
+    hs.qfactOf hsi _
   exact ⟨ρ', σ', τ', a + b + c, rfl, rfl, rfl, isUnit_rmat ρ' σ' hE, rmat_E ρ' σ' hu hE hi,
     rmat_F ρ' σ' hu hF hi, rmat_Kp ρ' σ' _,
-    yang_baxter ρ' σ' τ' hu hE (hc.mono (by omega)).2 (isUnit_qfactOf hs hsi _)⟩
+    yang_baxter ρ' σ' τ' hu hE (hc.mono (by omega)).2 (hs.qfactOf hsi _)⟩
+
+end Ring
 
 section Braid
 
@@ -291,76 +212,57 @@ open HeckeTemperleyLieb.YangBaxterBraidAction QOU.MathlibExt.Braid QOU.UqSl2
 
 universe u
 
-variable {𝕜 : Type u} [Field 𝕜] {s si : 𝕜}
+variable {R : Type u} [CommRing R] {s si : R}
 
-/-- **The braid representation on finite-dimensional type-1 modules**: for every such `M` and
-every `n`, `σ_i ↦ Ř = P R` on the factors `i, i + 1` is a homomorphism from the braid group on
-`n + 2` strands to `GL(M^{⊗(n+2)})`, and `Ř` is a map of `U_q(sl₂)`-modules
-[kassel1995, Ch. X.6 and XVII]. -/
-theorem finiteDim_braiding {M : Type u} [AddCommGroup M]
-    [Module 𝕜 M] [FiniteDimensional 𝕜 M] (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (hsi : s * si = 1)
-    (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 M)) (hρ : IsTypeOne ρ) :
-    ∃ (ρ' : WtRep hsi (Module.End 𝕜 M)) (k : ℕ), ρ'.toRepIn = ρ ∧ ρ'.Nil k ∧
+/-- **The braid representation on type-1 modules**: for every such `M` and every `n`,
+`σ_i ↦ Ř = P R` on the factors `i, i + 1` is a homomorphism from the braid group on `n + 2` strands to
+`GL(M^{⊗(n+2)})`, and `Ř` is a map of `U_q(sl₂)`-modules [kassel1995, Ch. X.6 and XVII]. -/
+theorem typeOne_braiding {M : Type u} [AddCommGroup M] [Module R M] (hs : UnitGeneric s)
+    (hsi : s * si = 1) (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End R M)) (hρ : IsTypeOneRing hsi ρ) :
+    ∃ (ρ' : WtRep hsi (Module.End R M)) (k : ℕ), ρ'.toRepIn = ρ ∧ ρ'.Nil k ∧
       (rCheckWt ρ' ρ' k ∘ₗ Quasitriangular.endTensor M M (ρ'.tensor ρ').E =
           Quasitriangular.endTensor M M (ρ'.tensor ρ').E ∘ₗ rCheckWt ρ' ρ' k ∧
         rCheckWt ρ' ρ' k ∘ₗ Quasitriangular.endTensor M M (ρ'.tensor ρ').F =
           Quasitriangular.endTensor M M (ρ'.tensor ρ').F ∘ₗ rCheckWt ρ' ρ' k ∧
         rCheckWt ρ' ρ' k ∘ₗ Quasitriangular.endTensor M M (ρ'.tensor ρ').Kp =
           Quasitriangular.endTensor M M (ρ'.tensor ρ').Kp ∘ₗ rCheckWt ρ' ρ' k) ∧
-      ∀ n, ∃ β : BraidGroup (n + 1) →* (Module.End 𝕜 (TPow 𝕜 M (n + 2)))ˣ,
-        ∀ i : Fin (n + 1), ((β (σ i) : (Module.End 𝕜 (TPow 𝕜 M (n + 2)))ˣ) :
-          Module.End 𝕜 (TPow 𝕜 M (n + 2))) = strand (rCheckWt ρ' ρ' k) n i := by
-  obtain ⟨ρ', rfl⟩ := exists_wtRep h2 hs hsi ρ hρ
+      ∀ n, ∃ β : BraidGroup (n + 1) →* (Module.End R (TPow R M (n + 2)))ˣ,
+        ∀ i : Fin (n + 1), ((β (σ i) : (Module.End R (TPow R M (n + 2)))ˣ) :
+          Module.End R (TPow R M (n + 2))) = strand (rCheckWt ρ' ρ' k) n i := by
+  obtain ⟨ρ', rfl⟩ := exists_wtRep_of_typeOne hs hsi ρ hρ
   obtain ⟨k, hk⟩ := ρ'.exists_nil
-  have hu := isUnit_sub hs hsi
-  have hf := isUnit_qfactOf hs hsi (2 * k)
+  have hu := hs.sub hsi
+  have hf := hs.qfactOf hsi (2 * k)
   exact ⟨ρ', k, rfl, hk,
-    rCheckWt_intertwines ρ' ρ' hu hk.1 hk.2 fun j _ => isUnit_qfactOf hs hsi _,
+    rCheckWt_intertwines ρ' ρ' hu hk.1 hk.2 fun j _ => hs.qfactOf hsi _,
     fun n => ⟨weightBraidAction ρ' hu hk hf n, weightBraidAction_σ ρ' hu hk hf n⟩⟩
 
-/-- **The braiding structure of the universal R-matrix.** For `q = s²`, `s` not a root of unity,
-the element `R` of the completed tensor square of `U_q(sl₂)` is invertible, satisfies the three
-quasitriangularity axioms and `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂`; and on every finite-dimensional type-1
-module `M`, `σ_i ↦ Ř = P R` represents the braid group on `n + 2` strands on `M^{⊗(n+2)}`
-[kassel1995, §VIII.2, Ch. X.6, XVII]. -/
-theorem rMatrix_braiding_structure (h2 : (2 : 𝕜) ≠ 0)
-    (hs : Generic s) (hsi : s * si = 1) :
-    (IsUnit (universalR hsi) ∧
-      (∀ x, universalR hsi * comulHat x = flipHat (comulHat x) * universalR hsi) ∧
-      comulLeft (universalR hsi) = leg13 (universalR hsi) * leg23 (universalR hsi) ∧
-      comulRight (universalR hsi) = leg13 (universalR hsi) * leg12 (universalR hsi) ∧
-      leg12 (universalR hsi) * leg13 (universalR hsi) * leg23 (universalR hsi) =
-        leg23 (universalR hsi) * leg13 (universalR hsi) * leg12 (universalR hsi)) ∧
-    ∀ (M : Type u) [AddCommGroup M] [Module 𝕜 M] [FiniteDimensional 𝕜 M]
-      (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 M)), IsTypeOne ρ →
-      ∃ (ρ' : WtRep hsi (Module.End 𝕜 M)) (k : ℕ), ρ'.toRepIn = ρ ∧
-        rmat ρ' ρ' k = (universalR hsi).1 (⟨Module.End 𝕜 M, ρ'⟩, ⟨Module.End 𝕜 M, ρ'⟩) ∧
-        ∀ n, ∃ β : BraidGroup (n + 1) →* (Module.End 𝕜 (TPow 𝕜 M (n + 2)))ˣ,
-          ∀ i : Fin (n + 1), ((β (σ i) : (Module.End 𝕜 (TPow 𝕜 M (n + 2)))ˣ) :
-            Module.End 𝕜 (TPow 𝕜 M (n + 2))) = strand (rCheckWt ρ' ρ' k) n i := by
-  refine ⟨universalR_quasitriangular (isUnit_sub hs hsi) (isUnit_qfactOf hs hsi), ?_⟩
-  intro M _ _ _ ρ hρ
-  obtain ⟨ρ', k, h1, hk, -, h3⟩ := finiteDim_braiding h2 hs hsi ρ hρ
-  exact ⟨ρ', k, h1, (rAt_eq ⟨Module.End 𝕜 M, ρ'⟩ ⟨Module.End 𝕜 M, ρ'⟩ (Or.inl hk.1)).symm, h3⟩
+/-- `isTypeOneRing_of_eigenvalues` for a commutative ring that is a field. -/
+theorem isTypeOneRing_of_isField (hR : IsField R) (h2 : (2 : R) ≠ 0) (hs : UnitGeneric s)
+    (hsi : s * si = 1) (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M]
+    (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End R M))
+    (h1 : ∀ (c : R) (x : M), x ≠ 0 → ρ.Kp x = c • x → ∃ a : ℤ, c = zpowOf s si hsi (2 * a)) :
+    IsTypeOneRing hsi ρ := by
+  obtain ⟨F, hF⟩ : ∃ F : Field R, F.toCommRing = ‹CommRing R› := ⟨hR.toField, rfl⟩
+  subst hF
+  refine isTypeOneRing_of_eigenvalues h2 (fun n hn h => ?_) hsi ρ h1
+  have h3 := hs n hn
+  rw [← pow_mul, mul_comm, pow_mul, h, one_pow, sub_self] at h3
+  exact not_isUnit_zero h3
 
-/-- Over a field, `s` not a root of unity gives the hypothesis of the embedding theorems. -/
-lemma Generic.genericOn (hs : Generic s) (hsi : s * si = 1) : GenericOn (sqUnit hsi) 𝕜 :=
-  fun k hk => smul_right_injective 𝕜 (sub_ne_zero.mpr (by
-    change (s ^ 2) ^ k ≠ 1
-    rw [← pow_mul]; exact hs _ (by omega)))
-
-/-- **The R-matrix braiding of `U_q(sl₂)`.** Let `q = s²` in a field of characteristic other than
-`2`, `s` not a root of unity, `U = U_q(sl₂)`.
+/-- **The R-matrix braiding of `U_q(sl₂)`.** Let `R` be a commutative ring, `q = s²` with `s` a unit,
+every `qⁿ − 1`, `n ≥ 1`, a unit, and `U = U_q(sl₂)` over `R`.
 1. `U`, `U ⊗ U` and `(U ⊗ U) ⊗ U` embed in `Hat1`, `Hat2` and `Hat3`, and the embeddings carry `Δ`
    to `Δ`: `Hat2` is a completion of `U ⊗ U`.
 2. The universal R-matrix `R ∈ Hat2` is invertible, satisfies the three quasitriangularity axioms
    and `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂`.
-3. On every finite-dimensional type-1 module `M`, `σ_i ↦ Ř = P R` represents the braid group on
-   `n + 2` strands on `M^{⊗(n+2)}`.
+3. On every module `M` of type 1, `σ_i ↦ Ř = P R` represents the braid group on `n + 2` strands on
+   `M^{⊗(n+2)}`. If `R` is a field with `2 ≠ 0`, every finite-dimensional module on which the
+   eigenvalues of `K` are integer powers of `q` is of type 1.
 4. On `V_2 ⊗ V_2` the normalised braiding `T = s Ř` satisfies `T² = (q − q⁻¹) T + 1`, with
    eigenvalues `q` and `−q⁻¹`. -/
-theorem uq_rMatrix_braiding_structure (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (hsi : s * si = 1)
-    {c : 𝕜} (hc : c * (s ^ 2 - si ^ 2) = 1) :
+theorem uq_rMatrix_braiding_structure (hs : UnitGeneric s) (hsi : s * si = 1)
+    {c : R} (hc : c * (s ^ 2 - si ^ 2) = 1) :
     (Function.Injective (toHat1 hsi hc) ∧ Function.Injective (toHat2 hsi hc) ∧
       Function.Injective (toHat3 hsi hc) ∧
       ∀ x, comulHat (toHat1 hsi hc x) = toHat2 hsi hc (comul (sqUnit hsi) c x)) ∧
@@ -370,22 +272,30 @@ theorem uq_rMatrix_braiding_structure (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (
       comulRight (universalR hsi) = leg13 (universalR hsi) * leg12 (universalR hsi) ∧
       leg12 (universalR hsi) * leg13 (universalR hsi) * leg23 (universalR hsi) =
         leg23 (universalR hsi) * leg13 (universalR hsi) * leg12 (universalR hsi)) ∧
-    (∀ (M : Type u) [AddCommGroup M] [Module 𝕜 M] [FiniteDimensional 𝕜 M]
-      (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 M)), IsTypeOne ρ →
-      ∃ (ρ' : WtRep hsi (Module.End 𝕜 M)) (k : ℕ), ρ'.toRepIn = ρ ∧
-        rmat ρ' ρ' k = (universalR hsi).1 (⟨Module.End 𝕜 M, ρ'⟩, ⟨Module.End 𝕜 M, ρ'⟩) ∧
-        ∀ n, ∃ β : BraidGroup (n + 1) →*
-            (Module.End 𝕜 (TPow 𝕜 M (n + 2)))ˣ,
-          ∀ i : Fin (n + 1), ((β (σ i) : (Module.End 𝕜 _)ˣ) : Module.End 𝕜 _) =
-            strand (rCheckWt ρ' ρ' k) n i) ∧
+    ((∀ (M : Type u) [AddCommGroup M] [Module R M] (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End R M)),
+        IsTypeOneRing hsi ρ →
+        ∃ (ρ' : WtRep hsi (Module.End R M)) (k : ℕ), ρ'.toRepIn = ρ ∧
+          rmat ρ' ρ' k = (universalR hsi).1 (⟨Module.End R M, ρ'⟩, ⟨Module.End R M, ρ'⟩) ∧
+          ∀ n, ∃ β : BraidGroup (n + 1) →* (Module.End R (TPow R M (n + 2)))ˣ,
+            ∀ i : Fin (n + 1), ((β (σ i) : (Module.End R _)ˣ) : Module.End R _) =
+              strand (rCheckWt ρ' ρ' k) n i) ∧
+      (IsField R → (2 : R) ≠ 0 → ∀ (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M]
+        (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End R M)),
+        (∀ (c : R) (x : M), x ≠ 0 → ρ.Kp x = c • x → ∃ a : ℤ, c = zpowOf s si hsi (2 * a)) →
+        IsTypeOneRing hsi ρ)) ∧
     (heckeR hsi ∘ₗ heckeR hsi = (s ^ 2 - si ^ 2) • heckeR hsi + LinearMap.id ∧
-      heckeR hsi (vb 1 0 ⊗ₜ vb 1 0) = s ^ 2 • (vb 1 0 ⊗ₜ[𝕜] vb 1 0) ∧
+      heckeR hsi (vb 1 0 ⊗ₜ vb 1 0) = s ^ 2 • (vb 1 0 ⊗ₜ[R] vb 1 0) ∧
       heckeR hsi (vb 1 0 ⊗ₜ vb 1 1 - si ^ 2 • (vb 1 1 ⊗ₜ vb 1 0)) =
-        (-si ^ 2) • (vb 1 0 ⊗ₜ[𝕜] vb 1 1 - si ^ 2 • (vb 1 1 ⊗ₜ vb 1 0))) :=
+        (-si ^ 2) • (vb 1 0 ⊗ₜ[R] vb 1 1 - si ^ 2 • (vb 1 1 ⊗ₜ vb 1 0))) := by
   have hq := hs.genericOn hsi
-  have h := rMatrix_braiding_structure h2 hs hsi
-  ⟨⟨toHat1_injective hsi hc hq, toHat2_injective hsi hc hq, toHat3_injective hsi hc hq,
-    comulHat_toHat1 hsi hc⟩, h.1, h.2, heckeR_channels hsi⟩
+  refine ⟨⟨toHat1_injective hsi hc hq, toHat2_injective hsi hc hq, toHat3_injective hsi hc hq,
+    comulHat_toHat1 hsi hc⟩, universalR_quasitriangular (hs.sub hsi) (hs.qfactOf hsi), ⟨?_, ?_⟩,
+    heckeR_channels hsi⟩
+  · intro M _ _ ρ hρ
+    obtain ⟨ρ', k, h1, hk, -, h3⟩ := typeOne_braiding hs hsi ρ hρ
+    exact ⟨ρ', k, h1, (rAt_eq ⟨Module.End R M, ρ'⟩ ⟨Module.End R M, ρ'⟩ (Or.inl hk.1)).symm, h3⟩
+  · intro hR h2 M _ _ _ ρ h1
+    exact isTypeOneRing_of_isField hR h2 hs hsi M ρ h1
 
 end Braid
 
