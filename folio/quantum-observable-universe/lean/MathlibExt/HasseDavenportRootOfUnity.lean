@@ -64,7 +64,6 @@ theorem eq_one_of_red_eq_one (H : Stickelberger.InverseTeichmuller red ι τ) (p
   let K := FractionRing O
   let j : O →+* K := algebraMap O K
   have hj : Function.Injective j := IsFractionRing.injective O K
-  haveI : CharZero K := charZero_of_injective_ringHom hj
   set ζ' := j (τ g)
   have hζ' : IsPrimitiveRoot ζ' (Fintype.card F - 1) := hτg.map_of_injective hj
   let S : Subring O := (IntermediateField.adjoin ℚ {ζ'}).toSubalgebra.toSubring.comap j

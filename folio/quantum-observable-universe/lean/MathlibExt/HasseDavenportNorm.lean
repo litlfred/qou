@@ -13,11 +13,10 @@ multiplicative character of order `n` and `χ` a multiplicative character with
   `∏_{j<n} g(χ ρ^j) = χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j)`.
 
 Here we prove that both sides have absolute value `q^{n/2}` (`norm_sq_lhs`, `norm_sq_rhs`).
-For characters with values in any field `K`, the same holds after any embedding `σ : K →+* ℂ`
-(`norm_map_lhs_eq_norm_map_rhs`), because `σ` carries Gauss sums to Gauss sums of the composed
-characters (`map_gaussSum`). So for `K` a number field, an algebraic integer `R` with
-`∏_{j<n} g(χ ρ^j) = R · χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j)` is a root of unity
-(`exists_pow_eq_one_of_lhs_eq_mul_rhs`, by Kronecker's theorem). The input is `|g(χ)|² = q`
+For characters with values in any domain `K`, the same holds after any injective
+`σ : K →+* ℂ` (`norm_map_lhs_eq_norm_map_rhs`), because `σ` carries Gauss sums to Gauss sums of
+the composed characters (`map_gaussSum`). `F` is a finite integral domain, hence a field (the
+structure is derived, `Finite.isField_of_domain`). The input is `|g(χ)|² = q`
 for `χ ≠ 1` (`gaussSum_mul_gaussSum_eq_card`), with complex conjugation acting on characters
 as inversion.
 -/
@@ -26,7 +25,10 @@ namespace HasseDavenport
 
 open Finset
 
-variable {F : Type*} [Field F] [Fintype F]
+variable {F : Type*} [CommRing F] [IsDomain F] [Fintype F]
+
+/-- A finite integral domain is a field. -/
+noncomputable local instance instFieldOfFiniteNorm : Field F := (Finite.isField_of_domain F).toField
 
 /-- An additive character of a finite field takes values on the unit circle, so complex
 conjugation inverts it. -/
@@ -83,7 +85,6 @@ lemma natCast_orderOf_ne_zero {R : Type*} [CommMonoidWithZero R] (ρ : MulChar F
   rw [Nat.cast_add, hq1, hq, zero_add, Nat.cast_one] at h1
   exact one_ne_zero h1
 
-omit [Fintype F] in
 /-- A multiplicative character of a finite field is determined by its value at a generator
 of `Fˣ`. -/
 lemma mulChar_eq_of_apply_generator {K : Type*} [CommRing K] {g : Fˣ}
@@ -196,42 +197,6 @@ theorem norm_map_lhs_eq_norm_map_rhs {K : Type*} [CommRing K] [IsDomain K] {σ :
   rw [hl, hr]
   refine (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
   rw [norm_sq_lhs n χ' ρ' hψ' h', norm_sq_rhs χ' hρ' hχ' hψ']
-
-/-- **The quotient of the two sides is a root of unity, once it is integral.** Let the
-characters take values in a number field `K`, with the hypotheses of
-`norm_map_lhs_eq_norm_map_rhs`. If `∏_{j<n} g(χ ρ^j) = R · χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j)`
-with `R` an algebraic integer, then `R^m = 1` for some `m > 0`. -/
-theorem exists_pow_eq_one_of_lhs_eq_mul_rhs {K : Type*} [Field K]
-    [NumberField K] {n : ℕ} (χ : MulChar F K) {ρ : MulChar F K}
-    (hρ : orderOf ρ = n) (h : ∀ j < n, χ * ρ ^ j ≠ 1) {ψ : AddChar F K}
-    (hψ : ψ.IsPrimitive) {R : K} (hRi : IsIntegral ℤ R)
-    (hR : ∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ =
-      R * ((χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ)) :
-    ∃ (m : ℕ) (_ : 0 < m), R ^ m = 1 := by
-  refine NumberField.Embeddings.pow_eq_one_of_norm_eq_one K ℂ hRi fun σ => ?_
-  have hχ : χ ^ n ≠ 1 := pow_ne_one_of_mul_pow_ne_one χ hρ h
-  have he := norm_map_lhs_eq_norm_map_rhs σ.injective χ hρ h hψ
-  set r := (χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ
-  have hpos : 0 < ‖σ r‖ := by
-    have hsq := norm_sq_rhs (χ.ringHomComp σ) ((orderOf_ringHomComp σ.injective ρ).trans hρ)
-      (by rw [MulChar.ringHomComp_pow, MulChar.ringHomComp_ne_one_iff σ.injective]; exact hχ)
-      (hψ.compMulHom_of_isPrimitive (f := σ.toMonoidHom) σ.injective)
-    have hq : (0 : ℝ) < (Fintype.card F : ℝ) ^ n := pow_pos (by exact_mod_cast Fintype.card_pos) n
-    have hl := he
-    rw [hR, map_mul, norm_mul] at hl
-    by_contra hz
-    have h0 : ‖σ r‖ = 0 := le_antisymm (not_lt.1 hz) (norm_nonneg _)
-    have : (σ r) = 0 := norm_eq_zero.1 h0
-    have hr' : σ r = (((χ.ringHomComp σ))⁻¹ (n : F)) ^ n * gaussSum ((χ.ringHomComp σ) ^ n)
-        (σ.toMonoidHom.compAddChar ψ) * ∏ j ∈ Ico 1 n, gaussSum ((ρ.ringHomComp σ) ^ j)
-        (σ.toMonoidHom.compAddChar ψ) := by
-      simp only [r, map_mul, map_pow, map_prod, map_gaussSum, MulChar.ringHomComp_inv,
-        MulChar.ringHomComp_apply, MulChar.ringHomComp_pow]
-    rw [← hr', this, norm_zero] at hsq
-    have : (0 : ℝ) = (Fintype.card F : ℝ) ^ n := by rw [← hsq]; norm_num
-    linarith
-  rw [hR, map_mul, norm_mul] at he
-  exact (mul_eq_right₀ hpos.ne').1 he
 
 /-- **The two sides scale alike when `ψ` is rescaled.** Replacing `ψ` by `ψ(a ·)` multiplies
 each Gauss sum `g(η, ψ)` by `η(a)⁻¹`; the characters on the two sides have the same product

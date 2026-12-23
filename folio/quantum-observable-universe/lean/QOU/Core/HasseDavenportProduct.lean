@@ -20,7 +20,7 @@ open Complex
 
 section Spectral
 
-variable {F : Type*} [Field F] [Fintype F]
+variable {F : Type*} [CommRing F] [IsDomain F] [Fintype F]
 
 variable (F) in
 /-- **Hasse–Davenport product formula (cited theorem, Mathlib gap).** For `ρ` of exact order
