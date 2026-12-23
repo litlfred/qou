@@ -26,10 +26,9 @@ open Finset
 
 namespace MathlibExt
 
-theorem summable_prod_finset {ι : Type*} {a : ι → ℝ} (ha : ∀ i, 0 ≤ a i) (hs : Summable a) :
+theorem summable_prod_finset {ι : Type*} [DecidableEq ι] {a : ι → ℝ} (ha : ∀ i, 0 ≤ a i) (hs : Summable a) :
     Summable (fun S : Finset ι => ∏ j ∈ S, a j) ∧
       ∑' S : Finset ι, ∏ j ∈ S, a j ≤ Real.exp (∑' i, a i) := by
-  classical
   have hb : ∀ F : Finset (Finset ι), ∑ S ∈ F, ∏ j ∈ S, a j ≤ Real.exp (∑' i, a i) := by
     intro F
     set U := F.biUnion id
