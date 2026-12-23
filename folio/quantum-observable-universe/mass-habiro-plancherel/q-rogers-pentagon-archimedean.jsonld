@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
-    "papers/quantum-observable-universe/blocks/rem-pre-tau-vs-post-tau"
+    "papers/quantum-observable-universe/blocks/def-q-dilogarithm"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-q-rogers-pentagon-archimedean"

@@ -12,7 +12,7 @@ Owner instruction 2026-11-20: "Derive to make two-term primary". Companion to
 
 This probe (a) recomputes the V³ crossing data EXACTLY (Fraction), for proton and
 neutron charges, including the non-covariant double sum the Lean shows is not an
-invariant; and (b) evaluates, at mp.dps = 70, the three q-pins the corpus's own
+invariant; and (b) evaluates, at 70 dps, the three q-pins the corpus's own
 closed forms define — the substrate proton identity, the muon identity and the
 α_em form-B tower — to answer the joint question independent of any QED term:
 a correction that acts ONLY on the proton identity moves q₀ along one line, and
@@ -38,12 +38,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
 from exact_algebraic import schwinger_branch  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+set_compute_dps(70)
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import q0_comparison  # noqa: E402
 from qou_substrate import codata as C  # noqa: E402
 
-mp.mp.dps = 70
 mf = mp.mpf
 
 # ── (a) exact V³ crossing data ─────────────────────────────────────────────

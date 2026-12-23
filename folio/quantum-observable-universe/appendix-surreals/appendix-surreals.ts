@@ -74,6 +74,8 @@ export default chapter({
       blocks: [
         "surreal-construction-grading-intro",
         "birthday-grading",
+        "conway-gonshor-sign-expansion",
+        "conway-gonshor-sign-expansion-proof",
         "sign-sequence-of-braid",
         "hoefsmit-is-surreal-construction",
         "jones-birthday",

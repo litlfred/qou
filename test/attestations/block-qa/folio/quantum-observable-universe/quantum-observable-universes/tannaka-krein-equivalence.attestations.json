@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-equivalence",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-equivalence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "49424883d009",
+          "ts": "679bc3fa5c91",
+          "lean": "abdd7bbeda23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T09:00:52.000Z",
+        "reviewed_sha": "eae31ed1fec9673acd66b7351fc9ec7b6d10eaf0",
+        "evidence": "Read statement, narrative proof, TannakaKrein.lean, TannakaCriterion.lean, TannakaEquivalence.lean, TannakaMonoidal.lean, TannakaUniversal.lean, FibreCoendAntipode.lean and FibreCoendBraided.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. tannaka_krein_equivalence: conjunct 1 is item 1 (compare is an equivalence, is monoidal, and composed with forget is T), conjunct 2 is item 2 (FibreCoaction is a natural family of coactions compatible with unit and tensor products), conjunct 3 is item 3, conjunct 4 is item 4. Hypotheses in Lean: C monoidal, abelian, R-linear; T additive, R-linear, monoidal, faithful, preserving finite limits and colimits; T X finitely generated projective; R any commutative ring. They are satisfiable: finitely generated projective modules over a field with T the inclusion. The proof paragraphs follow Trivial / trivial_of_rel / coeff_eq_zero_iff, flat, exists_subobject, compare_full, exists_kill / exists_embedding / compare_essSurj, coact_mu, existsUnique_bialgHom, antipode_coeff and rForm."
+      }
+    ]
+  }
+}

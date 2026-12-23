@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T21:10:56.526044+00:00",
-  "commitSha": "64f8b561769ca1d1a9cf5567c2405408d81c6667",
+  "computedAt": "2026-12-23T10:50:25.123477+00:00",
+  "commitSha": "9e69d5d9d37c97d6401388f273f185bfad0a762c",
   "assertions": [
     {
       "name": "tower1_dyadic_blindness_resolution_and_monotone_classes",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 54,
+  "durationMs": 334,
   "computation": "ontological-transcription-counting-tower-probe",
   "scriptFile": "ontological_transcription_counting_tower_probe.py",
-  "scriptHash": "60971db6ae77",
-  "scriptCommitSha": "64f8b561769ca1d1a9cf5567c2405408d81c6667",
+  "scriptHash": "da086efeba4e",
+  "scriptCommitSha": "9e69d5d9d37c97d6401388f273f185bfad0a762c",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,

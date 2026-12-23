@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T21:59:57.044131+00:00",
-  "commitSha": "59d959e3e123a01c00a4f3ebaaa99c7036cda176",
+  "computedAt": "2026-12-23T11:52:33.032493+00:00",
+  "commitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "assertions": [
     {
       "name": "integer_M_derived",
@@ -33,8 +33,8 @@
   "durationMs": 17,
   "computation": "qbeta-g3-ggm-eq48-bridge-41",
   "scriptFile": "qbeta_g3_ggm_eq48_bridge_41.py",
-  "scriptHash": "a6022dbdc561",
-  "scriptCommitSha": "59d959e3e123a01c00a4f3ebaaa99c7036cda176",
+  "scriptHash": "17c6995d8737",
+  "scriptCommitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
