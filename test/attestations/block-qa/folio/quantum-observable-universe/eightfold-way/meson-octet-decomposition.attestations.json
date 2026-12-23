@@ -312,6 +312,23 @@
         "reviewed_at": "2026-12-14T21:12:55.596Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:8 'cited; its Lean statement is pending' became 'a cited input'; .md:10,14 'machine-checked part' became 'part proved in full generality', and 'not formalised' became 'follow from the narrative argument of the proof'. The Scope note still separates the idempotent algebra, [3]_q != 0 and 9 = 8 + 1 (meson-octet-decomposition.lean:62 meson_octet_splitting) from dim ker e = 8 and the weight table, and irreducibility is still cited (fulton-harris1991). The agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "87e38fe42ab8",
+          "ts": "0db29ac2cb55",
+          "lean": "e0fbf73a1081"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T10:34:37.000Z",
+        "reviewed_sha": "1de500503d08fc97f5b652546731cf24a76d69fc",
+        "evidence": "Read statement, scope note, narrative proof, meson-octet-decomposition.lean, AdjointUnits.lean, AdjointUnitary.lean and AdjointQuantum.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. meson_octet_decomposition: conjunct 1 the idempotent splitting over a commutative ring with d a unit; conjunct 2 rank ker tr = 8; conjunct 3 item 1 (with converse); conjunct 4 item 2, stability under linear isometries of determinant one; conjunct 5 item 3 with rank 8. General n: special_stable_iff, special_unitary_irreducible, quantum_stable_iff, finrank_ker_trace, finrank_ker_qtr. Proof paragraphs follow Stable.step, Stable.cross, Stable.coord_smul_unit, stable_eq; SpecialUnitaryStable.unitary, rotation_mul, SpecialUnitaryStable.commutator; exists_component, QStable.row/col/cross, QStable.eq_ideal. The weight table is narrative only, and the scope note says so."
       }
     ]
   }

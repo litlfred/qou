@@ -155,8 +155,7 @@ Q_TRITIUM_KEV = float(_nuclide("H3").ame2020("beta_decay_energy_keV"))
 
 
 def substrate(dps: int):
-    mp.mp.dps = dps
-    q = q_at(mp.mp.dps)
+    q = q_at(dps)
     return q, q - 1 / q
 
 
@@ -204,6 +203,11 @@ def betas_of(quarks, h):
 
 
 def main() -> int:
+    with mp.workdps(50):
+        return _main_impl()
+
+
+def _main_impl() -> int:
     assertions = []
     print("t7qv — the weak channel: a flavour flip, not a crossing")
     q, h = substrate(50)
@@ -265,13 +269,14 @@ def main() -> int:
     print("\n  4. W avoids the STRONG generator — but only one way round")
     fwd, rev = {}, {}
     for dps in (30, 50, 80):
-        qq, hh = substrate(dps)
-        a, b = nf(B_P, hh), nf(B_N, hh)
-        Wf, _d, _e = transition(b, a, hh)
-        Wr, _d2, _e2 = transition(a, b, hh)
-        fwd[dps], rev[dps] = Wf[1], Wr[1]
-        print(f"     dps {dps:2d}   W(n->p)[sigma_0] = {mp.nstr(Wf[1], 6):>14s}"
-              f"     W(p->n)[sigma_0] = {mp.nstr(Wr[1], 6)}")
+        with mp.workdps(dps):
+            qq, hh = substrate(dps)
+            a, b = nf(B_P, hh), nf(B_N, hh)
+            Wf, _d, _e = transition(b, a, hh)
+            Wr, _d2, _e2 = transition(a, b, hh)
+            fwd[dps], rev[dps] = Wf[1], Wr[1]
+            print(f"     dps {dps:2d}   W(n->p)[sigma_0] = {mp.nstr(Wf[1], 6):>14s}"
+                  f"     W(p->n)[sigma_0] = {mp.nstr(Wr[1], 6)}")
     shrinks = abs(fwd[80]) < abs(fwd[30]) * mp.mpf("1e-20")
     stable = abs(abs(rev[80]) / abs(rev[30]) - 1) < mp.mpf("1e-6")
     ok = bool(shrinks and stable)

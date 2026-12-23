@@ -91,13 +91,6 @@ section Reach
 variable {X : Type} [TopologicalSpace X] (G : Type) [TopologicalSpace G] [CommGroup G]
   [IsTopologicalGroup G] [DiscreteTopology G] {ι₀ : Type} (U₀ : ι₀ → Opens X)
 
-theorem H2.pull_pull'' {ι κ μ : Type} {U : ι → Opens X} {V : κ → Opens X} {W : μ → Opens X}
-    (r : κ → ι) (f : ∀ j, V j ⟶ U (r j)) (r' : μ → κ) (f' : ∀ m, W m ⟶ V (r' m))
-    (z : H2 U (contPresheaf X G)) :
-    H2.pull r' f' (H2.pull r f z) = H2.pull (r ∘ r') (fun m => f' m ≫ f (r' m)) z := by
-  induction z using Quot.ind with
-  | mk c => rfl
-
 /-- A family is **reached** from `U₀` if pulling `H²` back from `U₀` along some
 refinement is a bijection. -/
 def Reach {κ : Type} (W : κ → Opens X) : Prop :=
@@ -115,7 +108,7 @@ theorem reach_of_pull {κ μ : Type} {W : κ → Opens X} {W' : μ → Opens X} 
   have e : H2.pull (𝒜 := contPresheaf X G) (U := U₀) (r ∘ r')
       (fun m => homOfLE ((hr' m).trans (hr _))) =
       (H2.pull r' (fun m => homOfLE (hr' m))) ∘ (H2.pull r (fun j => homOfLE (hr j))) :=
-    funext fun z => (H2.pull_pull'' G _ _ _ _ z).symm
+    funext fun z => (H2.pull_pull _ _ _ _ z).symm
   rw [e]; exact hb.comp hbij
 
 theorem reach_congr {κ : Type} {W W' : κ → Opens X} (e : W = W') (h : Reach G U₀ W) :

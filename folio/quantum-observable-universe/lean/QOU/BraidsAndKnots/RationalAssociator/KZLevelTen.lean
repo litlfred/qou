@@ -9,7 +9,7 @@ Bean `qou-rat8`. `Φ₉ = 1 + Φ₂ + Φ₄ + Φ₆ + Φ₈` (`phiDeg2`, …, `p
 `assocU4_ten`, `GL_ten`. Consequences:
 
 * In `KZTowerLowLevels.lean`, `kzAssociatorExists_le_ten`: the KZ hypothesis holds at every level
-  `N ≤ 10`, over every domain containing `ℚ`, with no analysis, so `KZAssociatorExists K` reduces
+  `N ≤ 10`, over every commutative `ℚ`-algebra, with no analysis, so `KZAssociatorExists K` reduces
   to its levels `N ≥ 11`.
 * `steps_expHalfTrunc_le_nine`, `rationalTower_iff_steps_ten`: the lifting step of
   `GeneralStep.lean` is proved in degrees `3 ≤ d ≤ 9`, so the rational tower rests on `d ≥ 10`.
