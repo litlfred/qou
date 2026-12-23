@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T05:20:00Z
-updated_at: 2026-12-22T11:59:21Z
+updated_at: 2026-12-23T03:49:52Z
 parent: qou-5vkl
 ---
 
@@ -615,3 +615,13 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 On main `11ee557d6c` the status checker reported 2 disagreements (q-beta c2 and deuteron dressing blocks say failed, witnesses pass), plus 4 vacuous and 8 verified-without-witness blocks (report only). PR #17205 (issue #17204) fixes the 2 disagreements; on its head the checker reports 0. The systemic fix this item proposes (derive status, drop the field) is not done here.
 
 2026-12-22: PR #17205 merged. The two disagreements are fixed on main. The systemic proposal (derive status, drop the field) stays open.
+
+## 2026-12-23 — re-measured on main (thread "Drain the stability backlog chores")
+
+`python3 scripts/check-computation-status.py` on origin/main: **0 disagreements** over 500 block/witness pairs; **3** `verified` claims backed by a vacuous witness (was 41 on 2026-08-23); 8 `verified` blocks cite no witness (report only).
+
+The 3, opened:
+- `def:six-term-mass-expression` → `term6-residues-at-roots.witness.json`. The committed witness is **stale**: it records a `ValueError` (LaurentQ.from_sympy, non-Laurent factor) for 4 of 6 atoms. Re-run on current code (not committed): all 6 atoms compute. The witness stores the values as float64 (`term6_at_q0_real`), so a refresh needs the moved-values procedure and an exact-arithmetic output, not a plain re-run. Not refreshed.
+- `prose:intro-key-results` → `accuracy-headlines.witness.json` (scorecard generator): descriptive, nothing to assert.
+- `tbl:sigma-shell-from-beta-chain-derivation-table-data` → `sigma-shell-from-beta-chain.witness.json`: a comparison with a measured benchmark (12 % agreement), nothing to assert honestly.
+For the last two the honest outcome is a status change, not an assertion: an owner decision (card posted).
