@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Restated over a commutative ring under the exact condition that no q^{2n} − 1 is a zero divisor (owner ruling 2026-12-23: reprove field proofs over a commutative ring); QOU/LiftingDescent/UqSl2Casimir.lean, casimirType_unique, with the action on highest-weight vectors in casimirType_smul. The centre is prop:q-casimir-centre." },
     {
       kind: "status",
       date: "2026-12-11",
@@ -17,7 +18,7 @@ export default proposition({
   ],
   label: "prop:q-casimir-unique",
   title: "Uniqueness of the $q$-Casimir element among Casimir-type elements",
-  lean: { ref: "qou:QOU.QCasimirUnique.eq_paperCasimir_of_hwValue",
+  lean: { ref: "qou:QOU.UqSl2.casimirType_unique",
     validation: "not_checked",
   },
   uses: ["prop:q-casimir-exists"],

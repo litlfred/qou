@@ -562,6 +562,7 @@ import MathlibExt.FormalBorelDividedPower
 import MathlibExt.FormalWeierstrassLaurentODE
 import MathlibExt.GaussianWindowSum
 import MathlibExt.GenWronskian
+import MathlibExt.GeneralizedWeylAlgebra
 import MathlibExt.GenericConeDecomposition
 import MathlibExt.GerbeCentralExtensionAndCocycleComparison
 import MathlibExt.GermStabiliserCyclic
@@ -2154,6 +2155,8 @@ import QOU.LiftingDescent.RegularDimension
 import QOU.LiftingDescent.TangentNoIntegral
 import QOU.LiftingDescent.Torsion
 import QOU.LiftingDescent.UqSl2Bialgebra
+import QOU.LiftingDescent.UqSl2Casimir
+import QOU.LiftingDescent.UqSl2Center
 import QOU.LiftingDescent.YekutieliGerbeTower
 import QOU.LiftingDescent.algebraic_filter_classification
 import QOU.LiftingDescent.ccg_cosimplicial_identities

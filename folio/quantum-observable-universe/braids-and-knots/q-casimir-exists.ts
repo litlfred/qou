@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Restated over a commutative ring in which q and q − q⁻¹ are units (owner ruling 2026-12-23: reprove field proofs over a commutative ring); QOU/LiftingDescent/UqSl2Casimir.lean, qCasimir_mem_center." },
     { kind: "note", date: "2026-12-11", body: "Statement narrowed (owner standing rule 2026-12-11, rules 2 and 3): it now names the Lean's hypotheses (a field k, q ≠ 0, q − q⁻¹ ≠ 0) and the presentation, and claims centrality only, which Uq.casimir_central proves. The eigenvalue on V_j and the general-ring reading moved to rem:q-casimir-eigenvalue." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration Uq.casimir_central proves that FE + (qK + q⁻¹K⁻¹)/(q − q⁻¹)² is central in U_q(sl₂) over a field with q ≠ 0 and q − q⁻¹ ≠ 0; the action by [j]_q[j+1]_q on V_j and the case of a general ground ring are not formalised." },
     {
@@ -15,7 +16,7 @@ export default proposition({
   ],
   label: "prop:q-casimir-exists",
   title: "Existence of the $q$-Casimir element",
-  lean: { ref: "qou:QOU.UqSl2.Uq.casimir_central",
+  lean: { ref: "qou:QOU.UqSl2.qCasimir_mem_center",
     validation: "not_checked",
   },
   uses: ["def:q-casimir"],
