@@ -234,6 +234,8 @@ export default chapter({
         "q-casimir-eigenvalue",
         "q-casimir-unique",
         "q-casimir-unique-proof",
+        "q-casimir-centre",
+        "q-casimir-centre-proof",
         "q-casimir-normalisation",
         "hecke-standard-basis",
         "hecke-standard-basis-proof",
