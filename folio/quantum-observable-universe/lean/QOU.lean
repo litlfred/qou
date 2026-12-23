@@ -8332,6 +8332,7 @@ import QOU.Transcendental.MathlibExt.HomogeneousForms
 import QOU.Transcendental.MathlibExt.HermitianSquares
 import QOU.Transcendental.MathlibExt.ConeCohomology
 import QOU.Transcendental.MathlibExt.ConeCoverHomology
+import QOU.Transcendental.MathlibExt.RationalPlus
 import QOU.Transcendental.MathlibExt.UnitaryInvariantForms
 import QOU.Transcendental.MathlibExt.DiscreteLinearGroup
 import QOU.Transcendental.MathlibExt.EuclideanCharts
