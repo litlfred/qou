@@ -1,14 +1,13 @@
 import MathlibExt.IdempotentRankAtStalk
 import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 /-!
 # A stably free module of rank one is free
 
 Let `K` be a commutative ring, `φ : Kᵐ → Kᵐ⁺¹` a linear map with a left inverse `r`. Then
 `y ↦ det (y, φ e₁, …, φ e_m)` takes the value `1` at some `w`, so `w, φ e₁, …, φ e_m` is a basis.
+The vector `w` is explicit: with `b_o = det (x ↦ (x_o, r x))` the products `b_o det (e_p, φ e₁, …)`
+are the entries of the idempotent `1 - φ r`, which has trace `1`.
 Hence the complement `ker r` of the image of `φ` is free with one generator.
 
 * `exists_det_eq_one`: the vector `w`;
@@ -38,20 +37,36 @@ theorem apply_eq_sum {ι' M : Type*} [Fintype ι'] [DecidableEq ι'] [AddCommGro
   funext j
   simp [Pi.single_apply, eq_comm]
 
-/-- Over a field `m` independent vectors of `Fᵐ⁺¹` can be completed to a basis. -/
-theorem exists_det_ne_zero {F : Type*} [Field F] {v : ι → Option ι → F}
-    (hv : LinearIndependent F v) : ∃ x : Option ι → F,
-      (Pi.basisFun F (Option ι)).det (fun o => o.elim x v) ≠ 0 := by
-  have hs : Submodule.span F (Set.range v) ≠ ⊤ := fun e => by
-    have h1 := finrank_span_eq_card hv
-    rw [e, finrank_top, finrank_fintype_fun_eq_card, Fintype.card_option] at h1
-    omega
-  obtain ⟨x, hx⟩ : ∃ x, x ∉ Submodule.span F (Set.range v) := by
-    by_contra hx; push_neg at hx; exact hs (Submodule.eq_top_iff'.2 hx)
-  have hu : LinearIndependent F (fun o : Option ι => o.elim x v) :=
-    linearIndependent_option.2 ⟨hv, hx⟩
-  exact ⟨x, (((Pi.basisFun F (Option ι)).is_basis_iff_det).1
-    ⟨hu, hu.span_eq_top_of_card_eq_finrank' (by rw [finrank_fintype_fun_eq_card])⟩).ne_zero⟩
+/-- An alternating map does not see multiples of one vector added to the others. -/
+theorem alternating_shear {W M : Type*} [AddCommGroup W] [Module K W] [AddCommGroup M] [Module K M]
+    (f : W [⋀^Option ι]→ₗ[K] M) (x : W) (u : ι → W) (β : ι → K) :
+    f (fun o => o.elim x fun i => u i + β i • x) = f (fun o => o.elim x u) := by
+  have key : ∀ s : Finset ι, f (fun o => o.elim x fun i => if i ∈ s then u i + β i • x else u i) =
+      f (fun o => o.elim x u) := fun s => by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | insert a s ha ih =>
+      let g : Option ι → W := fun o => o.elim x fun i => if i ∈ s then u i + β i • x else u i
+      have h1 : (fun o : Option ι => o.elim x fun i =>
+            if i ∈ insert a s then u i + β i • x else u i)
+          = Function.update g (some a) (u a + β a • x) := by
+        funext o
+        cases o with
+        | none => rw [Function.update_of_ne (by simp)]; rfl
+        | some i =>
+          by_cases hi : i = a
+          · subst hi; simp
+          · rw [Function.update_of_ne (by simpa using hi)]
+            simp [g, Finset.mem_insert, hi]
+      have h2 : Function.update g (some a) (u a) = g := by
+        rw [Function.update_eq_self_iff]
+        simp [g, ha]
+      rw [h1, f.map_update_add, f.map_update_smul, h2,
+        f.map_eq_zero_of_eq (Function.update g (some a) x) (i := none) (j := some a)
+          (by rw [Function.update_of_ne (by simp), Function.update_self]; rfl) (by simp),
+        smul_zero, add_zero]
+      exact ih
+  simpa using key Finset.univ
 
 /-- `y ↦ det (y, φ e₁, …, φ e_m)`. -/
 noncomputable def detWith : (Option ι → K) →ₗ[K] K :=
@@ -75,43 +90,88 @@ theorem detWith_apply_range (c : ι → K) : detWith φ (φ c) = 0 := by
 variable {φ r} (h : ∀ c, r (φ c) = c)
 include h
 
+theorem det_mul_det (o : Option ι) (y : Option ι → K) :
+    LinearMap.det ((LinearMap.pi fun p : Option ι => p.elim (LinearMap.proj o)
+      fun i => LinearMap.proj i ∘ₗ r) : (Option ι → K) →ₗ[K] (Option ι → K)) * detWith φ y =
+        y o - φ (r y) o := by
+  let R : (Option ι → K) →ₗ[K] (Option ι → K) := LinearMap.pi fun p : Option ι =>
+    p.elim (LinearMap.proj o) fun i => LinearMap.proj i ∘ₗ r
+  let D := (Pi.basisFun K (Option ι)).det
+  let u : ι → Option ι → K := fun i => Pi.single (some i) 1
+  let x₀ : Option ι → K := Pi.single none 1
+  have hD : D (fun p => p.elim x₀ u) = 1 := by
+    rw [← (Pi.basisFun K (Option ι)).det_self]
+    congr 1
+    funext p
+    cases p <;> simp [x₀, u]
+  -- the images of the vectors under `R`
+  have hφ : ∀ i, R (φ (Pi.single i 1)) = u i + φ (Pi.single i 1) o • x₀ := fun i => by
+    funext p
+    cases p with
+    | none => simp [R, u, x₀]
+    | some j => simp [R, u, x₀, h, Pi.single_apply]
+  have hsum : ∑ i, r y i • φ (Pi.single i 1) o = φ (r y) o := by
+    conv_rhs => rw [apply_eq_sum φ (r y), Finset.sum_apply]
+    rfl
+  have hy : R y = (y o - φ (r y) o) • x₀ + ∑ i, r y i • (u i + φ (Pi.single i 1) o • x₀) := by
+    funext p
+    rw [Pi.add_apply, Finset.sum_apply]
+    cases p with
+    | none =>
+      have : ∑ i, (r y i • (u i + φ (Pi.single i 1) o • x₀)) none = φ (r y) o := by
+        rw [← hsum]; exact Finset.sum_congr rfl fun i _ => by simp [u, x₀]
+      rw [this]; simp [R, x₀]
+    | some j => simp [R, u, x₀, Pi.single_apply]
+  let v : ι → Option ι → K := fun i => u i + φ (Pi.single i 1) o • x₀
+  have hup : ∀ z : Option ι → K, (fun p : Option ι => p.elim z v) =
+      Function.update (fun p : Option ι => p.elim x₀ v) none z := fun z => by
+    funext p
+    cases p with
+    | none => simp
+    | some i => rw [Function.update_of_ne (by simp)]; rfl
+  calc _ = LinearMap.det R * D (fun p => p.elim y fun i => φ (Pi.single i 1)) := by
+        rw [detWith_apply]
+    _ = D (fun p => p.elim (R y) v) := by
+        rw [← Module.Basis.det_comp]
+        congr 1
+        funext p
+        cases p with
+        | none => rfl
+        | some i => exact hφ i
+    _ = y o - φ (r y) o := by
+        rw [hy, hup, D.map_update_add, D.map_update_smul, D.map_update_sum]
+        have h0 : ∑ i, D (Function.update (fun p : Option ι => p.elim x₀ v) none (r y i • v i)) =
+            0 := Finset.sum_eq_zero fun i _ => by
+          rw [D.map_update_smul, D.map_eq_zero_of_eq _ (i := none) (j := some i)
+            (by rw [Function.update_self, Function.update_of_ne (by simp)]; rfl) (by simp),
+            smul_zero]
+        rw [h0, add_zero, ← hup, alternating_shear D x₀ u, hD, smul_eq_mul, mul_one]
+
+/-- The trace of `1 - φ r` is `1`, so the vector of the `b_o` has determinant `1`. -/
 theorem exists_det_eq_one : ∃ w, detWith φ w = 1 := by
-  by_contra hw
-  have hI : LinearMap.range (detWith φ) ≠ ⊤ := fun e => hw (by
-    have : (1 : K) ∈ LinearMap.range (detWith φ) := e ▸ Submodule.mem_top
-    exact this)
-  obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal (LinearMap.range (detWith φ) : Ideal K) hI
-  letI : Field (K ⧸ m) := Ideal.Quotient.field m
-  let π := Ideal.Quotient.mk m
-  -- the images of `φ e_i` are independent
-  let v : ι → Option ι → K ⧸ m := fun i o => π (φ (Pi.single i 1) o)
-  have hr : ∀ y : Option ι → K, (∀ o, y o ∈ m) → ∀ i, r y i ∈ m := fun y hy i => by
-    rw [apply_eq_sum r y, Finset.sum_apply]
-    exact m.sum_mem fun o _ => Ideal.mul_mem_right _ _ (hy o)
-  have hv : LinearIndependent (K ⧸ m) v := by
-    rw [Fintype.linearIndependent_iff]
-    intro g hg i
-    choose c hc using fun i => Ideal.Quotient.mk_surjective (I := m) (g i)
-    have h1 : ∀ o, φ c o ∈ m := fun o => by
-      rw [← Ideal.Quotient.eq_zero_iff_mem, apply_eq_sum φ c, Finset.sum_apply, map_sum]
-      refine Eq.trans ?_ (congrFun hg o)
-      rw [Finset.sum_apply]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      show π (c i * _) = g i * _
-      rw [map_mul, ← hc i]
-    have h2 := hr _ h1 i
-    rw [h] at h2
-    rw [← hc i]; exact Ideal.Quotient.eq_zero_iff_mem.2 h2
-  obtain ⟨x, hx⟩ := exists_det_ne_zero hv
-  choose y hy using fun o => Ideal.Quotient.mk_surjective (I := m) (x o)
-  apply hx
-  have h3 : π (detWith φ y) = 0 := Ideal.Quotient.eq_zero_iff_mem.2 (hle ⟨y, rfl⟩)
-  rw [← h3, detWith_apply, Pi.basisFun_det_apply, Pi.basisFun_det_apply, RingHom.map_det]
-  congr 1
-  funext o p
-  cases o with
-  | none => exact (hy p).symm
-  | some i => rfl
+  let b : Option ι → K := fun o => LinearMap.det ((LinearMap.pi fun p : Option ι =>
+    p.elim (LinearMap.proj o) fun i => LinearMap.proj i ∘ₗ r) :
+      (Option ι → K) →ₗ[K] (Option ι → K))
+  refine ⟨b, ?_⟩
+  have h1 : ∑ o, φ (r (Pi.single o 1)) o = Fintype.card ι := by
+    have e : ∀ o, φ (r (Pi.single o 1)) o =
+        ∑ i, r (Pi.single o 1) i * φ (Pi.single i 1) o := fun o => by
+      conv_lhs => rw [apply_eq_sum φ (r (Pi.single o 1)), Finset.sum_apply]
+      rfl
+    simp_rw [e]
+    rw [Finset.sum_comm]
+    have e2 : ∀ i, ∑ o, r (Pi.single o 1) i * φ (Pi.single i 1) o = 1 := fun i => by
+      have h2 := congrFun (h (Pi.single i 1)) i
+      rw [apply_eq_sum r (φ (Pi.single i 1)), Finset.sum_apply, Pi.single_eq_same] at h2
+      exact (Finset.sum_congr rfl fun o _ => mul_comm _ _).trans h2
+    simp_rw [e2]
+    simp
+  rw [apply_eq_sum (detWith φ) b]
+  have h3 : ∀ o, b o • detWith φ (Pi.single o 1) = 1 - φ (r (Pi.single o 1)) o := fun o => by
+    rw [smul_eq_mul, det_mul_det h o, Pi.single_eq_same]
+  simp_rw [h3]
+  rw [Finset.sum_sub_distrib, h1]
+  simp
 
 /-- **The complement of `Kᵐ` in `Kᵐ⁺¹` is free on one generator.** -/
 theorem exists_generator : ∃ w, r w = 0 ∧ (∀ y, r y = 0 → ∃ c : K, y = c • w) ∧
