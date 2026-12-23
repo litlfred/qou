@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-23T15:58:49Z
+updated_at: 2026-12-23T16:04:28Z
 parent: qou-n4r9
 ---
 
@@ -78,3 +78,5 @@ P2, audit and QA tools: folio-assistant-core #1009, folio-assistant-sci #354, fo
 Next P2 piece ready locally (patches lane-R5-N4-pending/{sci,core}-build-tool.patch; push after core #1013 and sci #356 merge; needs an owner card to merge). content_build moves from core to the sci paper adapter; it pointed at folio/pipeline/build.ts, which no longer exists, so it failed on every paper. Also: resolveLeanFile re-read the whole Lean tree for each block; now it indexes the tree once. Main paper LaTeX generation 3 min 4 s to 58 s; same file found for all 2,059 distinct Lean names qou refers to.
 
 Merged on the owner tap of 15:56Z: tools #2732 (de94e8dc), core #1013 (b5ac7202), sci #356 (3edc5d1b). Next piece open: sci #360 then core #1017 (content_build, one-pass Lean lookup, general skills for qou-ah50). Main paper LaTeX: 58 s complete; the old lookup had taken 3 min 4 s when it stopped before the last chapters.
+
+2026-12-23 16:03Z: sci #360 (87a0d322) and core #1017 (25929ec5) merged.
