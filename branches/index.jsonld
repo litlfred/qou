@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-unknot-not-hyperbolic-2026-12-23/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-unknot-not-hyperbolic-2026-12-23/_build-record.json"
+      },
+      "slug": "claude-unknot-not-hyperbolic-2026-12-23",
+      "branch": "claude/unknot-not-hyperbolic-2026-12-23",
+      "commit": "2a2282ccb03946d95f4f8673bc77a74ebb168d65",
+      "builtAt": "2026-12-23T13:32:47Z",
+      "pr": 18286,
+      "title": "Full proof: braid words that use each generator at most once have non-hyperbolic closures"
+    },
+    {
       "@id": "./claude-two-conjecture-edge-cases/",
       "@type": [
         "prov:Entity",
@@ -100,22 +116,6 @@
       "builtAt": "2026-12-23T12:28:22Z",
       "pr": 18268,
       "title": "Foth\u2013Leitner, Specht and Springer results over commutative rings"
-    },
-    {
-      "@id": "./claude-project-thread-e5cdx0-markov/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-e5cdx0-markov/_build-record.json"
-      },
-      "slug": "claude-project-thread-e5cdx0-markov",
-      "branch": "claude/project-thread-e5cdx0-markov",
-      "commit": "65b301fe4727054de6dedf752d73aaad291507c6",
-      "builtAt": "2026-12-23T12:15:54Z",
-      "pr": 18180,
-      "title": "Full proofs of Markov's and Alexander's theorems"
     },
     {
       "@id": "./claude-project-thread-7qhxct/",

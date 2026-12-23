@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["PREC"],"fn":["apply_crossing_to_vec","apply_knot_to_vec","codata_mpfr","compute_q0","fi","fparse","fpowi","fstr","garside_crossings","garside_trace","garside_trace_pair","garside_vec_action","generate_syt","isqrt_usize","knot_braid","knot_eigenvector_min","run","seminormal_entry","syt_content","syt_swap","vec_norm","vol_figure_eight"]};

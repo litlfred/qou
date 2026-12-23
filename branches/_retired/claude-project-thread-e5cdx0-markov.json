@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-project-thread-e5cdx0-markov",
+  "branch": "claude/project-thread-e5cdx0-markov",
+  "pr": 18180,
+  "prClosedAt": "2026-12-23T13:36:37Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T12:15:54Z",
+    "commit": "65b301fe4727054de6dedf752d73aaad291507c6",
+    "base": "96ea7b0aa606bcda49faa6ee2d9800b3cc2a604f",
+    "builder": "agent"
+  }
+}
