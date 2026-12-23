@@ -50,8 +50,8 @@ variable {m : ℕ}
 
 /-- **A sector that moves one strand** `p`. -/
 structure Mv (A B : ℝ → Fin (m + 1) → ℝ × ℝ) (p : Fin (m + 1)) : Prop where
-  cA : ∀ q, Continuous fun s => A s q
-  cB : ∀ q, Continuous fun s => B s q
+  cA : ∀ q z, ContinuousAt (fun s => A s q) z
+  cB : ∀ q z, ContinuousAt (fun s => B s q) z
   fixA : ∀ s q, q ≠ p → A s q = A 0 q
   fixB : ∀ s q, q ≠ p → B s q = B 0 q
   endfix : (∀ s, A s = A 0) ∨ (∀ s, B s = B 0)
@@ -101,7 +101,7 @@ lemma flip (h : Mv A B p) {z : ℝ} {x y : Pr m} (hz : pq (A z) (B z) x y = 0) (
 
 lemma cAt (h : Mv A B p) (z : ℝ) : (∀ q, ContinuousAt (fun s => A s q) z) ∧
     ∀ q, ContinuousAt (fun s => B s q) z :=
-  ⟨fun q => (h.cA q).continuousAt, fun q => (h.cB q).continuousAt⟩
+  ⟨fun q => h.cA q z, fun q => h.cB q z⟩
 
 end Mv
 

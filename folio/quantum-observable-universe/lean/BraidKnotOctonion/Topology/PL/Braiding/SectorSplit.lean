@@ -37,7 +37,6 @@ open Set Filter Topology Finset
 
 variable {m : ℕ}
 
-open Classical in
 /-- **A list ordered by a key is its groups, key by key.** -/
 lemma eq_flatMap_groups {α : Type*} (κ : α → ℝ) :
     ∀ (V : List ℝ) (l : List α), l.Pairwise (fun a b => κ a ≤ κ b) → V.Pairwise (· < ·) →
@@ -158,25 +157,21 @@ lemma ev_order (h : Mv A B p) (z : ℝ) : ∀ᶠ s in 𝓝 z, ∀ e f, Rel A B z
   · exact Eventually.of_forall fun _ _ _ h' => absurd h' hlt
   filter_upwards [ev_mt_lt hA hB he.den hf.den hlt] with s hs _ _ _ using hs
 
-open Classical in
 /-- **The places inside the sector where swaps are met at `z`**, in order. -/
 noncomputable def vals (A B : ℝ → Fin (m + 1) → ℝ × ℝ) (z : ℝ) : List ℝ :=
   ((Finset.univ.filter fun g : Pr m => SW (A z) (B z) g).image (mt (A z) (B z))).sort (· ≤ ·)
 
-open Classical in
 lemma mem_vals {z v : ℝ} : v ∈ vals A B z ↔ ∃ g, SW (A z) (B z) g ∧ mt (A z) (B z) g = v := by
   unfold vals
   rw [Finset.mem_sort, Finset.mem_image]
   simp
 
-open Classical in
 lemma vals_sorted (z : ℝ) : (vals A B z).Pairwise (· < ·) := by
   have := Finset.sort_sorted_lt (((Finset.univ.filter fun g : Pr m => SW (A z) (B z) g).image
     (mt (A z) (B z))))
   unfold vals
   convert this
 
-open Classical in
 /-- **Near a wall, the swaps are read group by group**: those met at the start at `z`, then those
 met at each place inside, then those met at the end. -/
 theorem split_near (h : Mv A B p) (z : ℝ) : ∀ᶠ s in 𝓝 z, ∀ l : List (Pr m), IsEv (A s) (B s) l →

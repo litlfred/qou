@@ -60,6 +60,9 @@ end. -/
 def Swaps (k : ℕ) (p q : Fin (m + 1)) : Prop :=
   (D q k).1 < (D p k).1 ∧ (angDataNext M σ D p k).1 < (angDataNext M σ D q k).1
 
+noncomputable instance (k : ℕ) (p q : Fin (m + 1)) : Decidable (Swaps M σ D k p q) :=
+  inferInstanceAs (Decidable (_ < _ ∧ _ < _))
+
 /-- **A generic angular braid**: `Y` is injective on every half-plane, and every sector has at
 most one swapping pair. -/
 structure Generic : Prop where
@@ -154,7 +157,6 @@ lemma Swaps.rank_outer (hG : Generic M σ D) {k : ℕ} (hk : k < M) {p q : Fin (
       · exact h.1.trans hr
   rw [e, Finset.card_insert_of_notMem (by simp)]
 
-open Classical in
 /-- **The letter read in sector `k`**: `σ_i^{±1}` with `i` the rank of the inner strand of the
 swap, positive when the inner strand passes over; nothing when no pair swaps. -/
 noncomputable def letter (k : ℕ) : Option (Fin m × Bool) :=

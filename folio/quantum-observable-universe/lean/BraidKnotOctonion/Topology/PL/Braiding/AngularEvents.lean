@@ -119,7 +119,6 @@ section cut
 variable {N : ℕ} {c : ℕ → ℝ} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
   (hmono : ∀ a b, a < b → b ≤ N → c a < c b) (hG : Generic (M * N) σ (cutDat M N c σ D))
 
-open Classical in
 /-- **The swap read in a new sector**, if any. -/
 noncomputable def cutEvent (M N : ℕ) (c : ℕ → ℝ) (σ : Equiv.Perm (Fin (m + 1)))
     (D : Fin (m + 1) → ℕ → ℝ × ℝ) (i j : ℕ) : Option (Fin (m + 1) × Fin (m + 1)) :=
@@ -134,7 +133,6 @@ lemma cut_lt {i j : ℕ} (hi : i < M) (hj : j < N) : N * i + j < M * N := by
 include hN hG in
 lemma cutEvent_eq_some {i j : ℕ} (hi : i < M) (hj : j < N) (x : Fin (m + 1) × Fin (m + 1)) :
     cutEvent M N c σ D i j = some x ↔ Swaps (M * N) σ (cutDat M N c σ D) (N * i + j) x.1 x.2 := by
-  classical
   unfold cutEvent
   constructor
   · intro h
@@ -148,7 +146,6 @@ lemma cutEvent_eq_some {i j : ℕ} (hi : i < M) (hj : j < N) (x : Fin (m + 1) ×
 
 lemma cutEvent_eq_none {i j : ℕ} (h : cutEvent M N c σ D i j = none) (p q : Fin (m + 1)) :
     ¬ Swaps (M * N) σ (cutDat M N c σ D) (N * i + j) p q := by
-  classical
   intro hs
   unfold cutEvent at h
   rw [dif_pos ⟨(p, q), hs⟩] at h
