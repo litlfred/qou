@@ -276,38 +276,38 @@ def interpolate_habiro(Z, N, deg_max_u, include_inter=True,
     If `num_samples` is None, uses `deg_max_u + 10` (margin).
     Also clears the Markov-normalisation denominator D(u) if provided.
     """
-    mp.mp.dps = precision_dps
-    if num_samples is None:
-        num_samples = deg_max_u + 10
+    with mp.workdps(max(precision_dps, mp.mp.dps)):
+        if num_samples is None:
+            num_samples = deg_max_u + 10
 
-    # Sample points: u_k = 2, 3, 4, ... (integer u far from cyclotomic poles)
-    u_samples = [sp.Integer(k + 2) for k in range(num_samples)]
+        # Sample points: u_k = 2, 3, 4, ... (integer u far from cyclotomic poles)
+        u_samples = [sp.Integer(k + 2) for k in range(num_samples)]
 
-    # Evaluate p(u_k) := tr_M(T_w, q = u_k²) at each sample.
-    # (We absorb the Markov cyclotomic denominator into the polynomial
-    # fit by fitting a RATIONAL with known denominator, or by clearing
-    # upstream.  For atomic braids the Schur-Weyl expression has a
-    # cyclotomic denominator D(u) = ∏ (u^{2h_i}·something).  For
-    # simplicity we fit tr_M · D(u) directly — D derived from Hecke
-    # structure.)
-    p_samples = []
-    for u_k in u_samples:
-        q_k = u_k ** 2
-        tr_val = markov_trace_numerical(Z, N, mp.mpf(str(int(q_k))),
-                                         include_inter=include_inter)
-        # Here we want the polynomial p(u) = D(u) · tr_M(q = u²).
-        # For the proton/neutron/deuteron cases D(u) is known
-        # analytically from the Schur-Weyl denominators; for the
-        # interpolation demo, we compute tr_M numerically, multiply
-        # by the denominator polynomial evaluated at u_k, and fit.
-        p_samples.append(tr_val)
+        # Evaluate p(u_k) := tr_M(T_w, q = u_k²) at each sample.
+        # (We absorb the Markov cyclotomic denominator into the polynomial
+        # fit by fitting a RATIONAL with known denominator, or by clearing
+        # upstream.  For atomic braids the Schur-Weyl expression has a
+        # cyclotomic denominator D(u) = ∏ (u^{2h_i}·something).  For
+        # simplicity we fit tr_M · D(u) directly — D derived from Hecke
+        # structure.)
+        p_samples = []
+        for u_k in u_samples:
+            q_k = u_k ** 2
+            tr_val = markov_trace_numerical(Z, N, mp.mpf(str(int(q_k))),
+                                             include_inter=include_inter)
+            # Here we want the polynomial p(u) = D(u) · tr_M(q = u²).
+            # For the proton/neutron/deuteron cases D(u) is known
+            # analytically from the Schur-Weyl denominators; for the
+            # interpolation demo, we compute tr_M numerically, multiply
+            # by the denominator polynomial evaluated at u_k, and fit.
+            p_samples.append(tr_val)
 
-    # For the atomic braid, the denominator structure is known:
-    # each Schur-Weyl weight has hook-product denominator ∝ ∏ [h_i]_q.
-    # Clearing these analytically gives a polynomial.  For the demo
-    # we note the degree bound and fit the rational function directly
-    # via a pair (numerator, denominator) ansatz.
-    return u_samples, p_samples
+        # For the atomic braid, the denominator structure is known:
+        # each Schur-Weyl weight has hook-product denominator ∝ ∏ [h_i]_q.
+        # Clearing these analytically gives a polynomial.  For the demo
+        # we note the degree bound and fit the rational function directly
+        # via a pair (numerator, denominator) ansatz.
+        return u_samples, p_samples
 
 
 def run_validation(Z, N, include_inter, label):
@@ -329,10 +329,9 @@ def run_validation(Z, N, include_inter, label):
     }
 
 
-if __name__ == "__main__":
+def _main():
     print("HABIRO COEFFICIENTS via NUMERICAL INTERPOLATION (pointwise validation)")
     print("=" * 80)
-    mp.mp.dps = 60
     print(f"q_0 = {float(_Q_CANONICAL):.6f}")
     print(f"mpmath precision: {mp.mp.dps} digits")
 
@@ -443,3 +442,7 @@ if __name__ == "__main__":
     witness["scriptFile"] = _os.path.basename(__file__)
     out.write_text(json.dumps(witness, indent=2, default=str))
     print(f"\nWitness: {out}")
+
+if __name__ == "__main__":
+    with mp.workdps(max(60, mp.mp.dps)):
+        _main()
