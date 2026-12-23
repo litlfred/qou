@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition",
-    "path": "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/y-lambda-recipe-from-partition",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/y-lambda-recipe-from-partition"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -1916,6 +1916,26 @@
    "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
    "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
   },
+  "MathlibExt/DirichletApprox.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statement is about a number field K, its ring of integers and its infinite places (mixedEmbedding, normAtPlace, the integral basis); a number field is a field by definition, so there is no ring to restate it over. The pigeonhole itself is in the integer coordinates of the integral basis."
+  },
+  "MathlibExt/NumberFieldReduction.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statements are about a number field K, its ring of integers, its infinite places and the mixed space K tensor R (mixedEmbedding, normAtPlace, K-linear independence of integral vectors); a number field is a field by definition, so there is no ring to restate it over. The Gram-Schmidt algebra itself is over any star ring, in StarGramSchmidt.lean."
+  },
+  "MathlibExt/NumberFieldSiegelFinite.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The finiteness property of Siegel sets is about a number field K, its ring of integers (norms of nonzero integers at least one, fractions of integers), its infinite places and the mixed space K tensor R; a number field is a field by definition, so there is no ring to restate it over."
+  },
+  "MathlibExt/StarGramSchmidtOrth.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder. It identifies StarDot Gram-Schmidt with LatticeReduction.orth, which is defined over a field (it divides by the torus coordinates, with x / 0 = 0); over a ring Ring.inverse and division differ, so the identification is a statement about fields. The ring-level Gram-Schmidt is in StarGramSchmidt.lean."
+  },
   "MathlibExt/SiegelSetGL.lean": {
    "field-class": 1,
    "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
