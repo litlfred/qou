@@ -1,106 +1,107 @@
 import BraidKnotOctonion.HeckeWedderburnGeneral
+import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
+import BraidKnotOctonion.SchenstedPartitionShape
 import HeckeTemperleyLieb.QSchurWeyl
 
 /-!
 # QOU.SchurWeyl.HeckeWedderburnDataGeneral — `HeckeWedderburnData` at every `n`
 
-`HeckeWedderburnData` (`QSchurWeyl.lean`) is the structure the R2 results consume: a
-partition-indexed Wedderburn isomorphism together with a Markov trace realised as the weighted
-character sum `tr_M = Σ_λ w_λ χ_λ`.  Only `HeckeWedderburnData3` existed, at `n = 3`.
+`HeckeWedderburnData` (`QSchurWeyl.lean`) is a partition-indexed Wedderburn isomorphism of
+`H_{n+1}(q)` together with a trace equal to the weighted character sum `Σ_λ w_λ χ_λ`. This file
+builds it for every `n`, over every field of characteristic zero, at every nonzero `q` that is not
+a root of unity.
 
-`heckeWedderburn` (SW-7) supplies the isomorphism at **every** `n`, so the structure can now be
-built at every `n` — after reindexing each block from `SYT λ` to `Fin d_λ`, which is what the
-structure's `Matrix (Fin (dim l))` field asks for.
+* `heckeWedderburnDataOfWeights`: for an arbitrary weight family `w`, with the functional
+  `Σ_λ w_λ χ_λ`. Here the weights are an input and `markov_eq` holds by definition; the functional
+  is a trace, but not a Markov trace in general.
+* `markovWedderburnData`: for **any** Markov trace on the tower `H_1(q) ⊂ H_2(q) ⊂ …`,
+  with any parameter `z`. The functional is the given trace, and the weights are the Ocneanu
+  weights `w_λ(q, z)`, a product over the cells of `λ`. The character formula `markov_eq` is then
+  a theorem: the seminormal trace with these weights satisfies the Markov property, and a Markov
+  trace is determined by `z`.
+* `markovTrace_eq_sum_character`: the same formula written out,
+  `tr(x) = Σ_{λ ⊢ n+1} w_λ(q, z) · tr(ρ_λ(x))`.
+* `ocneanuWedderburnData`: the case of Ocneanu's trace, which exists at every `z`.
 
-## What is honestly delivered, and what is not
-
-The **weights are a parameter of this construction, not a result of it.**  Given *any* family
-`w : λ ↦ ℝ`, the functional `Σ_λ w_λ χ_λ` is well defined and `markov_eq` holds by `rfl` — it is a
-definition, not a theorem.  So this file delivers the *structural* half of SW-8 at general `n`: the
-partition-indexed block decomposition, in the packaging downstream results consume.
-
-It does **not** deliver a Markov trace.  What makes a weight family the *Ocneanu* one is the pair of
-properties `tr(xy) = tr(yx)` and the Markov condition `tr(x·σ_n) = z·tr(x)`, and those single out a
-specific `w_λ(q, z)`.  At `n = 3` those are proved (`HeckeMarkov3.markovWeights_markov_σ1`); at
-general `n` they are open, and nothing here should be read as closing them.  Instantiating the
-structure with an arbitrary `w` would let a downstream consumer *call* the result a Markov trace
-without it being one — so the naming below keeps `weight` visibly a parameter.
-
-## Base ring (§7c)
-
-Same inherited-`ℝ` case as `HeckeProductSurjective`: every `ℝ` here comes from `heckeWedderburn`,
-hence from `seminormalRep`.  `check-sidecars.sh` flags it as "likely gratuitous" because the
-archimedean construct is one import away rather than in this file.  Checker gap tracked as
-`qou-9e7p`.
-
-🛑 **The lemma this paragraph cited does not exist, and the reason it gave is
-wrong (measured 2026-09-26, bean `qou-9e7p`).** `OffDiagNonvanishing.sq_geom_lt` has
-**zero declarations** anywhere in the tree — `grep -rE '(theorem|lemma|def) +sq_geom_lt'`
-returns 0, and the string occurs only in this sentence and two siblings. The real lemma is
-`OffDiagNonvanishing.offDiag_axialDist_ne_zero`, and it is **order-free**: its file's whole
-variable block is `{K : Type*} [Field K] (q : K)`, its conclusion is an *inequation*
-`offDiag q (axialDist T k) ≠ 0`, and its hypotheses are `q ≠ 0` and `NotRootOfUnity q`.
-Nor is `seminormalRep` `ℝ`-only: `SeminormalRep.lean:73` declares
-`variable {μ : YoungDiagram} {K : Type*} [Field K] (q : K)`, `genMat` returns
-`Matrix _ _ K`, and `Real.sqrt` appears nowhere in that file or in `HoefsmitRep.lean`.
-
-**What is NOT established:** that the `ℝ` here can actually be removed. That needs an
-attempted generalisation and a compile, and has not been done. The claim being retracted is
-only the *stated justification* — "an inequality in an ordered field" — not the conclusion
-that `ℝ` is needed. It may well be, for some other reason; nothing in the corpus currently
-names one.
-
-This site also carried *"the suggested generalisation to `[Field R]` is impossible, not merely
-unnecessary"*.  That is withdrawn: it was inferred from the non-existent lemma, and nothing
-measured supports **impossible**.
+The Wedderburn isomorphism is Hoefsmit's seminormal form (`heckeWedderburn`), with each block
+reindexed from standard tableaux to `Fin d_λ`.
 
 LaTeX label: `def:hecke-wedderburn-data-general`
 -/
 
 namespace QOU.SchurWeyl
 
-open QOU.Mathlib (StandardYoungTableau)
+open QOU.Mathlib (StandardYoungTableau partitionShape partitionShapeEquiv)
+open QOU.SchurWeyl.SeminormalRep QOU.SchurWeyl.HeckeCoset
+
+variable {K : Type*} [Field K] [CharZero K]
 
 /-- Reindex every block from its `SYT` index to `Fin d_λ`, the shape `HeckeWedderburnData` wants. -/
 noncomputable def blockFinReindex (n : ℕ) :
     (∀ lam : Partition (n + 1),
-        Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
-          (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) ℝ)
-      ≃ₐ[ℝ] (∀ lam : Partition (n + 1),
-        Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) ℝ) :=
+        Matrix (StandardYoungTableau (partitionShape lam))
+          (StandardYoungTableau (partitionShape lam)) K)
+      ≃ₐ[K] (∀ lam : Partition (n + 1),
+        Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K) :=
   AlgEquiv.piCongrRight fun lam =>
-    Matrix.reindexAlgEquiv ℝ ℝ (Fintype.equivFin (StandardYoungTableau
-      (QOU.Mathlib.partitionShape lam)))
+    Matrix.reindexAlgEquiv K K (Fintype.equivFin (StandardYoungTableau (partitionShape lam)))
 
-/-- The Wedderburn isomorphism in `HeckeWedderburnData`'s indexing.
+/-- The Wedderburn isomorphism in `HeckeWedderburnData`'s indexing. -/
+noncomputable def heckeWedderburnFin (q : K) (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    Hecke K q q⁻¹ n ≃ₐ[K]
+      (∀ lam : Partition (n + 1), Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K) :=
+  (heckeWedderburn q hq0 hq2 n).trans (blockFinReindex n)
 
-`hq2` stays in the `q ^ 2 ≠ 1` form rather than being retyped to
-`GenericParameter.NotRootOfUnity`: this file is `ℝ`-typed throughout, where the two are
-equivalent (`GenericParameter.ofSqNeOne`), and `q ^ 2 ≠ 1` is what an `ℝ` caller naturally
-has.  The conversion happens at the call, exactly as in `HeckeSemisimpleReal`.
+/-- The trace of the `λ`-block is the character of the seminormal representation of shape `λ`. -/
+theorem trace_heckeWedderburnFin (q : K) (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (x : Hecke K q q⁻¹ n)
+    (lam : Partition (n + 1)) :
+    (heckeWedderburnFin q hq0 hq2 n x lam).trace
+      = (seminormalRep q hq0 hq2 n (partitionShapeEquiv (n + 1) lam).2 x).trace :=
+  Equiv.sum_comp (Fintype.equivFin (StandardYoungTableau (partitionShape lam))).symm
+    fun T => heckeWedderburn q hq0 hq2 n x lam T T
 
-(The file carries a **pre-existing** §7c flag — `ℝ` in the types with no archimedean
-construct anywhere, measured 0 before and after this edit.  Generalising it is real work and
-is deliberately NOT done here: this is a main-red fix and widening it would bury the
-one-line repair.) -/
-noncomputable def heckeWedderburnFin (q : ℝ) (hq0 : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (n : ℕ) :
-    Hecke ℝ q q⁻¹ n ≃ₐ[ℝ]
-      (∀ lam : Partition (n + 1), Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) ℝ) :=
-  (heckeWedderburn q hq0 (QOU.SchurWeyl.GenericParameter.ofSqNeOne hq0 hq2) n).trans
-    (blockFinReindex n)
-
-/-- **`HeckeWedderburnData` for `H_{n+1}(q)`, at every `n`.**
-
-The weight family `w` is an **input**.  `markov_eq` is true by `rfl`, because `markov` is *defined*
-as the weighted character sum — so this packages the block decomposition and says nothing about
-which `w` makes the functional a Markov trace.  See the module docstring. -/
-noncomputable def heckeWedderburnDataOfWeights (q : ℝ) (hq0 : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (n : ℕ)
-    (w : Partition (n + 1) → ℝ) :
-    HeckeWedderburnData ℝ (Partition (n + 1)) (Hecke ℝ q q⁻¹ n) where
+/-- **`HeckeWedderburnData` for `H_{n+1}(q)` with an arbitrary weight family.** `markov_eq` is true
+by definition. -/
+noncomputable def heckeWedderburnDataOfWeights (q : K) (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (w : Partition (n + 1) → K) :
+    HeckeWedderburnData K (Partition (n + 1)) (Hecke K q q⁻¹ n) where
   dim := dLambda
   weight := w
   iso := heckeWedderburnFin q hq0 hq2 n
   markov := fun h => ∑ l, w l * ((heckeWedderburnFin q hq0 hq2 n h) l).trace
   markov_eq := fun _ => rfl
+
+/-- **Every Markov trace is the Ocneanu-weighted sum of the irreducible characters**, for every
+parameter `z` and every `n`. -/
+theorem markovTrace_eq_sum_character {q z : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (T : MarkovTraceFamily K q q⁻¹ z) (n : ℕ)
+    (x : Hecke K q q⁻¹ n) :
+    T.tr n x = ∑ lam : Partition (n + 1), ocneanuWeight q z (partitionShape lam)
+      * (heckeWedderburnFin q hq0 hq2 n x lam).trace := by
+  rw [eq_ocneanuWtrace_of_markov q hq0 hq2
+    (fun _ hk => GenericParameter.zpow_ne_one (GenericParameter.pow_notRootOfUnity hq2 two_pos) hk) z T n x]
+  refine (Equiv.sum_comp (partitionShapeEquiv (n + 1)) fun ν =>
+    ocneanuWeight q z ν.1 * (seminormalRep q hq0 hq2 n ν.2 x).trace).symm.trans ?_
+  exact Finset.sum_congr rfl fun lam _ => by rw [trace_heckeWedderburnFin]; rfl
+
+/-- **`HeckeWedderburnData` of a Markov trace on `H_{n+1}(q)`**: the functional is the trace, the
+weights are the Ocneanu weights. -/
+noncomputable def markovWedderburnData {q z : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (T : MarkovTraceFamily K q q⁻¹ z) (n : ℕ) :
+    HeckeWedderburnData K (Partition (n + 1)) (Hecke K q q⁻¹ n) where
+  dim := dLambda
+  weight := fun lam => ocneanuWeight q z (partitionShape lam)
+  iso := heckeWedderburnFin q hq0 hq2 n
+  markov := T.tr n
+  markov_eq := markovTrace_eq_sum_character hq0 hq2 T n
+
+/-- **The data of Ocneanu's trace**, at every parameter `z` and every `n`. -/
+noncomputable def ocneanuWedderburnData (q : K) (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (z : K) (n : ℕ) :
+    HeckeWedderburnData K (Partition (n + 1)) (Hecke K q q⁻¹ n) :=
+  markovWedderburnData hq0 hq2 (ocneanuMarkovTraceEveryZ q hq0 hq2
+    (fun _ hk => GenericParameter.zpow_ne_one (GenericParameter.pow_notRootOfUnity hq2 two_pos) hk) z) n
 
 end QOU.SchurWeyl
