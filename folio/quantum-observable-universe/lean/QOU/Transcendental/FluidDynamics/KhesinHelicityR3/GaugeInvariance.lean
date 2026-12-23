@@ -20,7 +20,7 @@ open MeasureTheory
 potentials `A`, `A'` of `ξ`, `H(ξ, A) = H(ξ, A')`. This is the clause of Khesin's Def. 2.1 that
 the helicity is independent of the choice of primitive.
 
-Cited result: helicity03mmj#definition:2.1 -/
+Cited result: helicity03mmj#definition:2.1 (part; missing: manifolds other than R^3) -/
 theorem helicity_gauge_invariance {ξ A A' : E3 → E3} (hξ : HasCompactSupport ξ)
     (hA : ContDiff ℝ 1 A) (hA' : ContDiff ℝ 1 A') (hcurl : ∀ y, curl A y = ξ y)
     (hcurl' : ∀ y, curl A' y = ξ y) : helicity ξ A = helicity ξ A' := by

@@ -5,11 +5,6 @@ export default proposition({
   title:
     "Littlewood-Richardson coefficient $c^\\lambda_{\\mu\\nu}$ for Iwahori-Hecke branching",
   cites: ["wenzl1988", "ariki1996", "ram1991", "macdonald1995", "geckpfeiffer2000", "stanley1999"],
-  provedIn: {
-    cite: "macdonald1995",
-    locator:
-      "Ch. I, §9 (Littlewood–Richardson rule and Yamanouchi skew-tableau count); q-invariance of parabolic restriction multiplicities for semisimple H_n(q) via Tits's deformation theorem in geckpfeiffer2000, Ch. 7",
-  },
   uses: [],
   proofs: ["prf:lr-coefficient-hecke"],
   defines: [],
@@ -21,10 +16,15 @@ export default proposition({
     "non-negative-integer",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.HeckeBranchingLR.hecke_littlewood_richardson_branching",
+    ref: "qou:QOU.SchurWeyl.HeckeLR.pairMult_eq_lrCoeff",
     validation: "leanok",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "The tableau rule is now proved here, where it was cited to Macdonald §I.9 before. `lean.ref` points at `QOU.SchurWeyl.HeckeLR.pairMult_eq_lrCoeff` (`BraidKnotOctonion/HeckeLittlewoodRichardson.lean`): over a field of characteristic zero, $q \\neq 0$ not a root of unity, $n_1, n_2 \\ge 1$, the multiplicity of $V_\\mu \\otimes V_\\nu$ in the restriction of $V_\\lambda$ is the number of Littlewood–Richardson tableaux of shape $\\lambda/\\mu$ and content $\\nu$. `heckeChar_pair` is the character identity for all pairs of elements over any field, and `character_word_append` is the identity on words over any commutative ring in which $q$ and the $1 - q^m$ are units. The parts are Jacobi–Trudi (`HeckeTemperleyLieb/JacobiTrudi.lean`), products of complete symmetric polynomials (`SchurCauchy.lean`), $s_\\mu s_\\nu = \\sum c^\\lambda_{\\mu\\nu} s_\\lambda$ (`SchurProduct.lean`, over any commutative ring), Stembridge's identity (`MathlibExt/LRSymmetry/Stembridge.lean`) and the Frobenius formula (`HeckeFrobeniusFormula.lean`). Axioms: propext, Classical.choice, Quot.sound. The point $q = 1$ (Step 5 of the proof) is proved in the text only. This supersedes the status notes below.",
+    },
     {
       kind: "note",
       date: "2026-12-16",
@@ -34,7 +34,7 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring." },
     {
       kind: "status",
-      body: "**Statement.** Proven in the symmetric-function literature\n(\\cite{macdonald1995} §I.9, \\cite{stanley1999} §A1.3) and the\nHecke deformation (\\cite{ariki1996}). For QOU, the proof is consumed\nas a class hypothesis via the\n[`LRCoefficientHecke`](#prop:lr-coefficient-hecke) Lean class — the\nnon-negativity, integrality, and the LR-tableau formula are all\nrecorded as class fields, sorry-free per AGENTS.md §3b-cond.\n\nDownstream consumers ([`def:wenzl-A-operator`](wenzl-A-operator.md),\n[`prop:crystal-r-matrix-sub-lemma`](crystal-r-matrix-sub-lemma.md),\n[`conj:operator-valued-combiner-convergence`](operator-valued-combiner-convergence.md))\ntake `[LRCoefficientHecke]` as an explicit class hypothesis.",
+      body: "**Statement.** Proven in the symmetric-function literature\n(\\cite{macdonald1995} §I.9, \\cite{stanley1999} §A1.3) and the\nHecke deformation (\\cite{ariki1996}). For QOU, the proof is consumed\nas a class hypothesis via the\n[`LRCoefficientHecke`](#prop:lr-coefficient-hecke) Lean class — the\nnon-negativity, integrality, and the LR-tableau formula are all\nrecorded as class fields, sorry-free per AGENTS.md §3b-cond.\n\nDownstream consumers ([`def:wenzl-A-operator`](wenzl-A-operator.md),\n[`prop:crystal-r-matrix-sub-lemma`](crystal-r-matrix-sub-lemma.md))\ntake `[LRCoefficientHecke]` as an explicit class hypothesis.",
     },
   ],
 });

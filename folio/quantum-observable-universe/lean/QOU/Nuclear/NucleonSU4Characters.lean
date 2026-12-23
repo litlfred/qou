@@ -17,8 +17,8 @@ finite exact computation or a polynomial identity over `Int`.
    `casimir4x λ = 4·C₂(λ)` with `C₂ = Σ λᵢ² + Σ λᵢ(5 − 2i) − n²/4` (Racah 1943). It equals
    `8·content(λ) + 16 n − n²`, where `content` is the sum of `col − row` over the cells
    (`casimir4x_eq_content`, for every shape). The content sum is the eigenvalue of the class sum
-   of all transpositions of `S_n` on the block `λ` (Frobenius; Jucys 1966; Murphy 1981 — cited, not
-   formalised here). So the Casimir is twice the central character of the *pair-exchange* class.
+   of all transpositions of `S_n` on the block `λ` (Frobenius; Jucys 1966; Murphy 1981; proved in
+   `GelfandZetlinTrace.sum_jucysMurphy_acts`). So the Casimir is twice the central character of the *pair-exchange* class.
 2. **Most symmetric shape.** Rows `(a+u, a+v, a−v, a−u)` have `4 C₂ = 4(S² + T² + 2S + 4T)` with
    `S = u − v`, `T = u + v` (`casimir4x_symmetric_shape`).
 3. **s-shell.** The Pauli-allowed shapes of four nucleons in one orbital are the columns `[1^k]`,
@@ -39,7 +39,8 @@ finite exact computation or a polynomial identity over `Int`.
 
 ## Not proved
 
-* That the class sum of transpositions acts by the content sum (cited).
+* That the class sum of transpositions acts by the content sum: proved elsewhere, in
+  `QOU.BraidKnot.GelfandZetlinTrace.sum_jucysMurphy_acts`.
 * That any nuclide's ground state lies in a given supermultiplet (that is dynamics, not Pauli).
 * Any energy scale `κ`. Nothing is wired.
 -/
