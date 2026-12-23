@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -17,13 +18,10 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.NormCoeEqMin
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcMem
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcLengthPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurvePeriodicDeriv
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveSpeedPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveContDiffSpeed
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveArc
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurvePeriodicIntegrand
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurvePeriodicIntegrandLeft
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveIntegrandSymm
@@ -60,7 +58,7 @@ theorem exists_bound : ∃ C, ∀ t s, |integrand p γ t s| ≤ C := by
     (h.contDiff_speed.continuous.inv₀ fun t => (h.speed_pos t).ne') (fun t => by rw [h.periodic_deriv])
   have hm (x : ℝ) : W⁻¹ ≤ ‖deriv γ x‖ := inv_le_of_inv_le₀ (h.speed_pos x) ((le_abs_self _).trans (hW' x))
   have hVb (x : ℝ) : ‖deriv γ x‖ ≤ V := (le_abs_self _).trans (hV' x)
-  have hl := h.arc.length_pos
+  have hl := ((strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).pos_of_map_add h.arc.per h.arc.pos)
   have hp := h.pos
   obtain ⟨δ, hδ, hδ1, hδ2⟩ : ∃ δ, 0 < δ ∧ V * δ ≤ arcLength γ p / 2 ∧ M * δ ^ 2 ≤ W⁻¹ / 2 := by
     have c1 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), V * δ < arcLength γ p / 2 := by
@@ -86,12 +84,12 @@ theorem exists_bound : ∃ C, ∀ t s, |integrand p γ t s| ≤ C := by
     refine ContinuousOn.mul (ContinuousOn.sub ?_ ?_)
       ((hv.comp (by fun_prop : Continuous fun z : ℝ × ℝ => z.1 + z.2)).mul (hv.comp continuous_fst)).continuousOn
     · refine continuousOn_const.div (by fun_prop) fun z hz => ?_
-      exact pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (h.ne_of_mem_Ioo (hin z hz))))
+      exact pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (h.periodic.ne_of_mem_Ioo h.pos h.injOn (hin z hz))))
     · have hq : Continuous fun z : ℝ × ℝ =>
           ((arcLength γ (z.1 + z.2) - arcLength γ z.1 : ℝ) : AddCircle (arcLength γ p)) :=
         (AddCircle.continuous_mk' _).comp (by fun_prop)
       refine continuousOn_const.div (hq.norm.pow 2).continuousOn fun z hz => ?_
-      have := h.arc.mem (hin z hz)
+      have := (strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).sub_mem_Ioo_of_map_add h.arc.per (hin z hz)
       rw [norm_coe_eq_min this.1.le this.2.le]
       exact pow_ne_zero 2 (lt_min this.1 (sub_pos.2 this.2)).ne'
   obtain ⟨C₂, hC₂⟩ := (isCompact_Icc.prod isCompact_Icc).exists_bound_of_continuousOn hKc

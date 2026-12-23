@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -17,7 +18,6 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveHasDerivAt
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.HasDerivAtView
 
 /-!
@@ -40,7 +40,7 @@ variable {p : ℝ} {γ : ℝ → E} (h : IsClosedCurve p γ)
 include h
 
 theorem differentiableAt_view {t s : ℝ} (hs : s ∈ Ioo t (t + p)) : DifferentiableAt ℝ (view γ t) s :=
-  (hasDerivAt_view (h.hasDerivAt s) (h.ne_of_mem_Ioo hs)).differentiableAt
+  (hasDerivAt_view (h.hasDerivAt s) (h.periodic.ne_of_mem_Ioo h.pos h.injOn hs)).differentiableAt
 
 end IsClosedCurve
 end MobiusEnergy

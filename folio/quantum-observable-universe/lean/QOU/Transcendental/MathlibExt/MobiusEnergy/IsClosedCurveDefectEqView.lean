@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -17,7 +18,6 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveHasDerivAt
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.DefectEq
 
 /-!
@@ -41,7 +41,7 @@ include h
 
 theorem defect_eq_view {t s : ℝ} (hs : s ∈ Ioo t (t + p)) : defect γ t s
     = ‖deriv γ t‖ * ‖deriv (view γ t) s‖ + ⟪deriv (view γ t) s, deriv γ t⟫ :=
-  defect_eq (h.hasDerivAt s).differentiableAt (h.ne_of_mem_Ioo hs)
+  defect_eq (h.hasDerivAt s).differentiableAt (h.periodic.ne_of_mem_Ioo h.pos h.injOn hs)
 
 end IsClosedCurve
 end MobiusEnergy

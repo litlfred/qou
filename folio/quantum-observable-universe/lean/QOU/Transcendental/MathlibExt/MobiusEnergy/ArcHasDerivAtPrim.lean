@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -17,7 +18,6 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.HasDerivAtPrim
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcMem
 
 /-!
 # The Möbius energy of a closed curve: `hasDerivAt_prim`
@@ -38,7 +38,7 @@ include h
 
 theorem hasDerivAt_prim {t s : ℝ} (hs : s ∈ Ioo t (t + p)) :
     HasDerivAt (fun s => v t * prim ℓ (S s - S t)) (v s * v t / ‖((S s - S t : ℝ) : AddCircle ℓ)‖ ^ 2) s := by
-  have hm := h.mem hs
+  have hm := (strictMono_of_hasDerivAt_pos h.hasDeriv h.speed).sub_mem_Ioo_of_map_add h.per hs
   have := ((MobiusEnergy.hasDerivAt_prim hm.1 hm.2).comp s ((h.hasDeriv s).sub_const (S t))).const_mul (v t)
   exact this.congr_deriv (by ring)
 

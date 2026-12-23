@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -18,7 +19,6 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveHasDerivAt
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveSpeedPos
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.InversionLine
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveTendstoInnerViewRight
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveTendstoInnerViewLeft
@@ -90,7 +90,7 @@ theorem isRoundCircle_of_defect {t : ℝ} (h0 : ∀ s ∈ Ioo t (t + p), defect 
     simp only [hvw, inner_smul_right] at e
     exact mul_left_cancel₀ hv.ne' e
   have hback (s : ℝ) (hs : s ∈ Ioo t (t + p)) : γ s = γ t + (‖view γ t s‖ ^ 2)⁻¹ • view γ t s := by
-    have h1 : ‖γ s - γ t‖ ≠ 0 := norm_ne_zero_iff.2 (sub_ne_zero.2 (h.ne_of_mem_Ioo hs))
+    have h1 : ‖γ s - γ t‖ ≠ 0 := norm_ne_zero_iff.2 (sub_ne_zero.2 (h.periodic.ne_of_mem_Ioo h.pos h.injOn hs))
     rw [view, norm_smul, smul_smul, norm_inv, norm_pow, norm_norm]
     rw [show ((‖γ s - γ t‖ ^ 2)⁻¹ * ‖γ s - γ t‖) ^ 2 = (‖γ s - γ t‖ ^ 2)⁻¹ by field_simp, inv_inv,
       mul_inv_cancel₀ (pow_ne_zero 2 h1), one_smul, add_sub_cancel]
@@ -101,7 +101,7 @@ theorem isRoundCircle_of_defect {t : ℝ} (h0 : ∀ s ∈ Ioo t (t + p), defect 
     rw [hn, e, zero_smul, add_zero] at h1
     have h2 := hback s hs
     rw [h1, smul_zero, add_zero] at h2
-    exact h.ne_of_mem_Ioo hs h2
+    exact h.periodic.ne_of_mem_Ioo h.pos h.injOn hs h2
   refine ⟨_, w, ‖n‖⁻¹ • n, (2 * ‖n‖)⁻¹, by have := norm_pos_iff.2 hn; positivity, hw1, ?_, ?_,
     Eq.trans ?_ (inversion_line (b := γ t) hn hw1 hwn)⟩
   · rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 hn)]

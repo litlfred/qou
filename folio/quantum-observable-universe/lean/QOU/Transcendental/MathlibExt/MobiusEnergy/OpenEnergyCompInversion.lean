@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -18,7 +19,6 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveHasDerivAt
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveSpeedPos
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.SpeedOfChord
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsMobiusExistsFactor
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsOpenCurveHasDerivAt
@@ -49,7 +49,7 @@ theorem openEnergy_comp_inversion {T : E → E} {c R : ℝ} (h : IsClosedCurve p
   have hlt : t < t + p := by linarith [h.pos]
   obtain ⟨ρ, h1, h2, h3, h4⟩ := ((IsMobius.inversion (γ t) hR).comp (.similarity hc hT)).exists_factor
   have hU (s : ℝ) (hs : s ∈ Ioo t (t + p)) : γ s ∈ ({γ t}ᶜ ∩ EuclideanGeometry.inversion (γ t) R ⁻¹' univ : Set E) :=
-    ⟨h.ne_of_mem_Ioo hs, mem_univ _⟩
+    ⟨h.periodic.ne_of_mem_Ioo h.pos h.injOn hs, mem_univ _⟩
   set η := fun s => T (EuclideanGeometry.inversion (γ t) R (γ s))
   have hr : ChordRelatedOn γ η (ρ ∘ γ) (Ioo t (t + p)) := ⟨fun s hs => h1 _ (hU s hs),
     h2.comp h.smooth.continuous.continuousOn hU, fun s hs x hx => h4 _ (hU s hs) _ (hU x hx)⟩
@@ -60,7 +60,7 @@ theorem openEnergy_comp_inversion {T : E → E} {c R : ℝ} (h : IsClosedCurve p
     have a1 : Tendsto (fun s => ‖γ s - γ t‖) l (𝓝[>] 0) := by
       refine tendsto_nhdsWithin_iff.2 ⟨by simpa using (hl'.sub_const (γ t)).norm, ?_⟩
       filter_upwards [hl] with s hs
-      exact norm_pos_iff.2 (sub_ne_zero.2 (h.ne_of_mem_Ioo hs))
+      exact norm_pos_iff.2 (sub_ne_zero.2 (h.periodic.ne_of_mem_Ioo h.pos h.injOn hs))
     have a2 := (tendsto_inv_nhdsGT_zero.comp a1).const_mul_atTop (show 0 < c * R ^ 2 by positivity)
     refine tendsto_atTop_mono (fun s => ?_) (tendsto_atTop_add_const_right l (-‖T (γ t)‖) a2)
     have a3 := norm_sub_norm_le (η s) (T (γ t))
