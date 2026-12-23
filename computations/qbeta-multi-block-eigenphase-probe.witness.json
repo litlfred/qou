@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T00:14:54.374703+00:00",
-  "commitSha": "549a905e67b03352e855c53359d5df35427fb12d",
+  "computedAt": "2026-12-23T08:44:45.618406+00:00",
+  "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
   "assertions": [
     {
       "name": "q0_drift_within_discipline_lock_threshold",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 51,
   "computation": "qbeta-multi-block-eigenphase-probe",
   "scriptFile": "qbeta_multi_block_eigenphase_probe.py",
-  "scriptHash": "020ef6c0260f",
-  "scriptCommitSha": "549a905e67b03352e855c53359d5df35427fb12d",
+  "scriptHash": "83b034920750",
+  "scriptCommitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -78,7 +78,7 @@
       "Q_bridge_stale_MeV": "0.773025954536801481",
       "err_canonical_ppb": "-11897200.4285",
       "err_stale_ppb": "-11897233.1718",
-      "q0_drift_pct": 0.0002752181376067523
+      "q0_drift_pct": "0.000275218137606752283944797436544"
     },
     "verdict": {
       "classification": "open (q₀-stable but not Taylor-exact)",

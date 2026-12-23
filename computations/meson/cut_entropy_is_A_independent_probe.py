@@ -87,7 +87,6 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV, ame_binding_mev  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 from witness_base import WitnessBuilder  # noqa: E402
 

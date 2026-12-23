@@ -175,13 +175,13 @@ def main() -> int:
     Pt = PhiPhi(bt)
     phit = mp.mpf("0.31") + mp.mpc(0, 1) * mp.mpf("0.2")
     hh = mp.mpf(10) ** (-18)
-    e_v1 = 0.0
+    e_v1 = mp.mpf(0)
     for pt in (phit, -phit):
         fd = (Pt.L(pt + hh) - Pt.L(pt - hh)) / (2 * hh)
-        e_v1 = max(e_v1, float(mp.fabs(Pt.g(pt) - fd)
-                               / max(mp.fabs(fd), mp.mpf("1e-30"))))
-    print(f"\n[V1] g vs numeric dL/dφ at ±φ: rel {e_v1:.1e}")
-    wb.add_assertion("v1_g_matches_dL", computed=e_v1, expected=0.0, tolerance=1e-12,
+        e_v1 = max(e_v1, mp.fabs(Pt.g(pt) - fd)
+                   / max(mp.fabs(fd), mp.mpf("1e-30")))
+    print(f"\n[V1] g vs numeric dL/dφ at ±φ: rel {float(e_v1):.1e}")
+    wb.add_assertion("v1_g_matches_dL", computed=mp.nstr(e_v1, 50), expected="0", tolerance="1e-12",
                      source="term-wise product derivative == numeric dL/dphi")
 
     # ---- V2: dual quasi-period relation, one step:
@@ -190,10 +190,10 @@ def main() -> int:
     w2 = mp.e ** ((phit + mp.pi * mp.mpc(0, 1)) / Pt.b2)
     rhs2 = Pt.L(phit) - (mp.log1p(w2) if mp.fabs(w2) < 1
                          else mp.log(w2) + mp.log1p(1 / w2))
-    e_v2 = float(mp.fabs(lhs2 - rhs2) / max(mp.fabs(rhs2), mp.mpf(1)))
-    print(f"[V2] dual quasi-period relation (one step): rel {e_v2:.1e}")
-    wb.add_assertion("v2_reduction_consistent", computed=e_v2, expected=0.0,
-                     tolerance=1e-12,
+    e_v2 = mp.fabs(lhs2 - rhs2) / max(mp.fabs(rhs2), mp.mpf(1))
+    print(f"[V2] dual quasi-period relation (one step): rel {float(e_v2):.1e}")
+    wb.add_assertion("v2_reduction_consistent", computed=mp.nstr(e_v2, 50), expected="0",
+                     tolerance="1e-12",
                      source="L(phi+2pi i) == L(phi) - log(1+e^((phi+i pi)/b^2))")
 
     # ---- STAGE GATE: branch prescription (recorded blocker) ----

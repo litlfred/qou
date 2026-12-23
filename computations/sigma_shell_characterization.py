@@ -63,7 +63,8 @@ from datetime import datetime, timezone
 import mpmath
 
 sys.path.insert(0, str(Path(__file__).parent))
-from mass_endomorphism import q0 as q0_f, qi0 as qi_f, z_mark, HA as h
+import _path_bridge  # noqa: E402, F401
+from q_parameter import q_at  # noqa: E402
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
@@ -72,7 +73,7 @@ from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
 _WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 with mpmath.workdps(max(_WORK_DPS, mpmath.mp.dps)):
-    q0 = mpmath.mpf(str(q0_f))
+    q0 = q_at(max(_WORK_DPS, mpmath.mp.dps))
     qi = 1 / q0
 
 
@@ -316,15 +317,21 @@ def _run_main() -> None:
             y_data = shadow_price_at_partition(p, k)
             if y_data is None:
                 continue
-            y_abs = float(y_data["shadow_price_abs"])
-            if 1e-4 < y_abs < 1e0:
-                candidates.append((p, y_abs, float(y_data["wedderburn_weight"])))
+            y_abs = y_data["shadow_price_abs"]
+            if mpmath.mpf("1e-4") < y_abs < mpmath.mpf(1):
+                candidates.append((p, y_abs, y_data["wedderburn_weight"]))
         candidates.sort(key=lambda x: -x[1])
         print(f"  {'partition':>25} {'|y|':>14} {'w_λ':>14}")
         for p, y, w in candidates[:8]:
-            print(f"  {str(p):>25} {y:>14.4e} {w:>14.4e}")
-        enum_data[A_m] = [{"partition": str(p), "y_abs": y, "w_lam": w}
-                           for p, y, w in candidates[:15]]
+            print(f"  {str(p):>25} {float(y):>14.4e} {float(w):>14.4e}")
+        enum_data[A_m] = [
+            {
+                "partition": str(p),
+                "y_abs": mpmath.nstr(y, 50),
+                "w_lam": mpmath.nstr(w, 50),
+            }
+            for p, y, w in candidates[:15]
+        ]
 
     # σ_shell parameters
     params = shell_sigma_parameters()

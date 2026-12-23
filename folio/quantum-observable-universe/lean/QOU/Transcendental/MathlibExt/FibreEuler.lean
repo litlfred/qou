@@ -3,12 +3,14 @@ import QOU.Transcendental.MathlibExt.FibreEulerBase
 /-!
 # Multiplicativity of the Euler characteristic of a fibre bundle
 
-Let `p : E → B` be continuous and `F` a space with finite singular homology over a field `k`
-(any ring simple as a module over itself), vanishing above degree `N`. Suppose `B` is covered by
+Let `p : E → B` be continuous and `F` a space with finite singular homology over a commutative
+Artinian ring `k` (for instance a field), vanishing above degree `N`. Suppose `B` is covered by
 finitely many open sets `W i` from a family `𝒢` of open sets closed under intersection, each
 member of which is empty or contractible with `p⁻¹(W)` homotopy equivalent to `F`; for a fibre
 bundle with fibre `F` over a manifold, a good cover by trivialising balls is such a family. Then
-`E` and `B` have finite homology and `χ(E) = χ(F) · χ(B)` (`euler_mul`).
+`E` and `B` have finite homology and `ℓ(k) · χ(E) = χ(F) · χ(B)` (`euler_mul`), where `ℓ(k)`
+is the length of `k`, the Euler characteristic of a point; over a field `ℓ(k) = 1`. Artinian is
+the weakest hypothesis under which homology lengths are finite, since a point has `H₀ = k`.
 
 **Why.** By induction on the number of sets, every finite union `V` of members of `𝒢` is good
 (`MathlibExt.FibreEulerStep.Good`): a single member is good by
@@ -36,8 +38,8 @@ variable (k : Type u) [CommRing k] {E B F : Type u} [TopologicalSpace E] [Topolo
 
 local notation "χ" => EulerCharExactSequence.eulerChar
 
-/-- **`χ(E) = χ(F) · χ(B)` over a finite good trivialising cover.** -/
-theorem euler_mul [IsSimpleModule k k] {ι : Type*} [DecidableEq ι] (p : C(E, B)) {N : ℕ}
+/-- **`ℓ(k) · χ(E) = χ(F) · χ(B)` over a finite good trivialising cover.** -/
+theorem euler_mul [IsArtinianRing k] {ι : Type*} [DecidableEq ι] (p : C(E, B)) {N : ℕ}
     (fF : FinLen (fullCpx k (singular F))) (bF : Bdd (fullCpx k (singular F)) N)
     (𝒢 : Set (Set B)) (hopen : ∀ W ∈ 𝒢, IsOpen W) (hinter : ∀ W ∈ 𝒢, ∀ W' ∈ 𝒢, W ∩ W' ∈ 𝒢)
     (htriv : ∀ W ∈ 𝒢, W = ∅ ∨ (Nonempty (ContinuousMap.HomotopyEquiv W PUnit.{u + 1}) ∧
@@ -45,8 +47,8 @@ theorem euler_mul [IsSimpleModule k k] {ι : Type*} [DecidableEq ι] (p : C(E, B
     (s : Finset ι) (W : ι → Set B) (hW : ∀ i ∈ s, W i ∈ 𝒢) (hcover : ⋃ i ∈ s, W i = univ) :
     FinLen (fullCpx k (singular E)) ∧ FinLen (fullCpx k (singular B)) ∧ ∃ M,
       Bdd (fullCpx k (singular E)) M ∧ Bdd (fullCpx k (singular B)) M ∧ ∀ M', M ≤ M' →
-        χ (fullCpx k (singular E)) M' = χ (fullCpx k (singular F)) N *
-          χ (fullCpx k (singular B)) M' := by
+        EulerCharExactSequence.len (k := k) k * χ (fullCpx k (singular E)) M' =
+          χ (fullCpx k (singular F)) N * χ (fullCpx k (singular B)) M' := by
   have key : ∀ (s : Finset ι) (W : ι → Set B), (∀ i ∈ s, W i ∈ 𝒢) →
       Good k p F N (⋃ i ∈ s, W i) := by
     intro s

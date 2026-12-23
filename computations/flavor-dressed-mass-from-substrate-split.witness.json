@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T01:44:51.287185+00:00",
-  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "computedAt": "2026-12-23T08:43:55.251966+00:00",
+  "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
   "assertions": [
     {
       "name": "mu_d_minus_mu_u_identity_form",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 33,
   "computation": "flavor-dressed-mass-from-substrate-split",
   "scriptFile": "probe_flavor_dressed_mass_from_substrate_split.py",
-  "scriptHash": "d8834ec47159",
-  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "scriptHash": "ccac07333e83",
+  "scriptCommitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -89,14 +89,14 @@
     "substrate_factor_identity_form": "0.001375710807027096008551109274106550622225476011937",
     "skein_factor": "0.98394615542663622206907301902625418751022481062092",
     "mu_d_minus_mu_u_MeV": "1.2709442382553382767359663443896747841520153349322",
-    "mu_d_minus_mu_u_MeV_float": 1.2709442382553382,
+    "mu_d_minus_mu_u_MeV_float": "1.2709442382553382767359663443896747841520153349322",
     "substrate_bound_MeV": "3.8750420373488644152835129181117583009822193279042",
-    "substrate_bound_MeV_float": 3.8750420373488645,
+    "substrate_bound_MeV_float": "3.8750420373488644152835129181117583009822193279042",
     "slack_ratio": "0.32798205180887874068969100634208472917007493687364",
     "slack_ratio_closed_form": "0.32798205180887874068969100634208472917007493687364",
     "m_n_minus_m_p_predicted_MeV": "1.2916806791162881384278376393705861003274064426347",
     "m_n_minus_m_p_codata_MeV": "1.2933325100000000000000000000000000000000000000001",
-    "m_n_minus_m_p_residual_fraction": -0.001277189640668556
+    "m_n_minus_m_p_residual_fraction": "-0.00127718964066855597108771403992148907831409678658"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

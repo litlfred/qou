@@ -21,7 +21,7 @@ omit [CompleteSpace 𝕜] in
 /-- `‖zⁿ/(q;q)_n‖` grows with `‖z‖`. -/
 theorem norm_recTerm_mono (q : 𝕜) {z w : 𝕜} (h : ‖z‖ ≤ ‖w‖) (n : ℕ) :
     ‖recTerm q z n‖ ≤ ‖recTerm q w n‖ := by
-  rw [recTerm, recTerm, norm_div, norm_div, norm_pow, norm_pow]
-  exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg z) h n) (norm_nonneg _)
+  rw [recTerm, recTerm, norm_mul, norm_mul, norm_pow, norm_pow]
+  exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg z) h n) (norm_nonneg _)
 
 end MathlibExt.QEulerSeries

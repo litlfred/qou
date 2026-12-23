@@ -72,6 +72,22 @@
         "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
         "evidence": "Only change: 'the zeta_5 result' gains a back-link to prop:bring-trilog-imaginary-tate-rational. Statement unchanged.",
         "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "3d533a4ceb7b",
+          "ts": "f499594cd4f0",
+          "lean": "88c9da9a8fff",
+          "lean_statement": "d72719ec6950"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ],
     "proof-statement-integrity": [

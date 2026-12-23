@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T00:41:16.787198+00:00",
-  "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+  "computedAt": "2026-12-23T08:44:52.374565+00:00",
+  "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
   "assertions": [
     {
       "name": "cosh(2λ) = (q²+q⁻²)/2 (algebraic = transcendental)",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 37,
   "computation": "vdw-pskew-sinh-probe",
   "scriptFile": "vdw_pskew_sinh_probe.py",
-  "scriptHash": "f5870801683b",
-  "scriptCommitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+  "scriptHash": "22d2467d794e",
+  "scriptCommitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,14 +58,14 @@
     "q": "1.10997858275138080759166909561076887987449912187357873607281"
   },
   "data": {
-    "rapidity_lambda": 0.10434072031951953,
+    "rapidity_lambda": "0.104340720319519512315906279973072397053744280828984303250862",
     "cosh_2lambda": "1.02185310426626099470100966783869415488410698035675305451798",
     "sinh_2lambda": "0.210199349900502936568794845696942029965574442560246746965312",
     "e_plus": "0.752702113251965401593779351620236137830175598874904681326028",
     "e_minus": "0.247297886748034598406220648379763862169824401125095318673972",
     "e_diff": "0.505404226503930803187558703240472275660351197749809362652056",
     "vdw_bar_odd_residual": "0.106235639848092790892141987160551894399375838398455711118223",
-    "vdw_residual_imag_at_real_q": 0.0,
+    "vdw_residual_imag_at_real_q": "0.0",
     "alpha_em_carrier_2coshlambda": "2.01089686670712229975249197809186281588924074848413291676393",
     "finding": "van der Waals is the bar-odd (sinh / P_skew) residual of the Hopf link: 2σ₁² = 2cosh(2λ)·𝟙 + 2sinh(2λ)·(e₊−e₋), with the cosh part the retained P_avg carrier and the sinh·(e₊−e₋)=0.1062 part the discarded Coulomb-EM channel = vdW. This narrows the probe to the EXACT bar-odd q-expression (no h^k fit, no cosh-on-covalent factor). The residual is real at real q (P_skew ≠ Im(q)). Lean prop:vdw-pskew-isolation proves the decomposition sorry-free. α_EM Habiro is the bar-even sibling. Open: the archimedean 1/r⁶ separation to the molecular energy (not fitted)."
   },

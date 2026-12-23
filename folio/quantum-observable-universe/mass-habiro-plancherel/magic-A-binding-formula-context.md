@@ -8,19 +8,14 @@ regimes**:
 | Hyperbolic | $\mathfrak{B} = \mathfrak{m}_e \cdot \rho_0 \cdot \alpha_{\mathrm{shift}}(T(p, k))$ | per-rep Reeb phase at force-carrier torus knot $T(p, k)$ |
 | Doubly-magic | $\mathfrak{B} = \rho_F \cdot \mathfrak{m}_e \cdot A \cdot 8G$ | Borromean residue prefactor $\times$ nucleon count, no per-knot evaluation |
 
-The dispatch is determined by the aether:
-[Conjecture (diagrammatic double-magic): LR-fusion rigidity at $Z, N \in \mathfrak{M}$](../observations/diagrammatic-double-magic-lr-fusion.md)
-proves that at a doubly-magic level $A = Z + N$ with both $Z, N \in
-\mathfrak{M}$, the Littlewood–Richardson fusion of the $Z$-block and
-$N$-block collapses to a **single** self-conjugate Specht module —
-there is **no Wedderburn channel** to absorb further binding through
-Hecke crossings. The per-rep Reeb phase mechanism that generates
-$\alpha_{\mathrm{shift}}$ vanishes (no hyperbolic knot), and the
-binding is set by the universal Borromean residue $8G$ scaled by
-nucleon count.
+The split into two regimes is an assumption of the formula. In the
+doubly-magic regime no single hyperbolic force-carrier knot is assigned
+to the nucleus, so there is no per-rep Reeb phase
+$\alpha_{\mathrm{shift}}$, and the binding is taken to be the Borromean
+residue $8G$ scaled by the nucleon count.
 
 [Strutinsky's shell correction as the categorical residue sum](../observations/strutinsky-from-graded-trace.md)
-makes the regime split forced by the filtered-algebra structure: the
+suggests the split through the filtered-algebra structure: the
 decomposition
 
 $$
