@@ -10,7 +10,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import QOU.BraidsAndKnots.CemeteryGroupEmergence
-import QOU.BraidsAndKnots.ConfinementGradingCorrespondence
 import QOU.Confinement.AtomicityRankOneOrderSeparation
 import QOU.Confinement.ConfinementSDP
 import QOU.Core.OperatorSelectionLP
@@ -241,16 +240,6 @@ theorem sl2NonzeroCemeteryModel_nondegenerate {R : Type} [CommRing R] [Nontrivia
   · intro i v w hv hlow
     subst hv
     simp [sl2TensorLowering] at hlow
-
-/-- Non-constant 2-level Coxeter/KLR grading model on `sl2TensorTwoCrystal` (`0` on identity
-summand, `2` on Temperley–Lieb summand; kept as an explicit `def` rather than a global `instance`
-because general `conj:confinement-grading-correspondence` remains open). -/
-def sl2TwoLevelGradingModel (R : Type) [CommRing R] (q : R) :
-    @QOU.BraidKnot.ConfinementGradingCorrespondence R _ q (sl2TensorTwoCrystal R q) :=
-  @QOU.BraidKnot.ConfinementGradingCorrespondence.mk R _ q (sl2TensorTwoCrystal R q)
-    (fun (b : Bool) => if b then 2 else 0)
-    (fun (b : Bool) => if b then 2 else 0)
-    (fun _ => rfl)
 
 end CrystalAndCemeteryModels
 
