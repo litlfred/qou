@@ -42,7 +42,7 @@ theorem walk_properStep (h : G.WellFormed) (d : ProperSide n) (b : ℕ → Bool)
   | succ j ih => rw [walk, walk, ← ih, properStep]
 
 /-- **The triangles can be scaled to fit together.** -/
-theorem exists_scaling [LinearOrder R] [IsStrictOrderedRing R] (h : G.WellFormed)
+theorem exists_scaling (h : G.WellFormed)
     (L : Fin n × Fin 3 → R)
     (h0 : ∀ d : Side n, d.2.1 ≠ d.2.2 → ∀ (b : ℕ → Bool) (N : ℕ), walk (step G) d b N = d →
       ∑ j ∈ Finset.range N, (L (sideKey (exitSide (b j) (walk (step G) d b j))) -
@@ -63,7 +63,7 @@ theorem exists_scaling [LinearOrder R] [IsStrictOrderedRing R] (h : G.WellFormed
       Subtype.ext (by simp [properStep, step, exitSide, rot_rot_rot])
     rw [e, b] at a
     simp only [exitSide, if_true, Bool.false_eq_true, if_false, rot_rot_rot] at a
-    linarith
+    linear_combination -a
   have s1 : ∀ (d : Side n) (hd : d.2.1 ≠ d.2.2), u ⟨rot d, rot_ne hd⟩ - L (sideKey (rot d)) =
       u ⟨d, hd⟩ - L (sideKey d) := fun d hd => by
     have := s2 (rot d) (rot_ne hd)
@@ -83,6 +83,6 @@ theorem exists_scaling [LinearOrder R] [IsStrictOrderedRing R] (h : G.WellFormed
       Subtype.ext (by simp [properStep, step, exitSide, rot_rot_rot])
     rw [e] at a
     simp only [exitSide, if_true, rot_rot_rot] at a
-    linarith [s2 d hd]
+    linear_combination a + s2 d hd
 
 end QOU.Core.AngledGluing
