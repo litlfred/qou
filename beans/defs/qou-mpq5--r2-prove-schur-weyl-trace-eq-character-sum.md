@@ -2,13 +2,13 @@
 # qou-mpq5
 $schema: bean/1.0.0
 title: 'R2: prove (1)↔(2) Schur-Weyl — tr over (ℂ^N)^{⊗n} = Σ_{λ⊢n}(dim V_λ)χ_λ (partition fn = character sum)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:33:15Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-23T00:25:49Z
 parent: qou-59vq
 ---
 
@@ -83,3 +83,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8340, closed o
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-19: "beans(qou-jr8y): closed -- the orphaned mpq5 fragment landed with #4600"). The work may be partly or fully done. Read the bean before you close it.
 - 2026-12-22: depends on qou-anpu (Stanley q-hook/maj + RSK involution symmetry), which is being built in stages. Left unclaimed until it lands.
+
+_2026-12-23T00:25:49Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
