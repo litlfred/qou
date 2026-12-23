@@ -227,6 +227,7 @@ import BraidKnotOctonion.ThreeRowSignCrossing
 import BraidKnotOctonion.ThreeStrandCharacters
 import BraidKnotOctonion.Topology.PL.BraidClosureUnknot
 import BraidKnotOctonion.Topology.PL.BraidClosureComponents
+import BraidKnotOctonion.Topology.PL.Braided
 import BraidKnotOctonion.Topology.PL.CornerAlgebra
 import BraidKnotOctonion.Topology.PL.CornerPolygon
 import BraidKnotOctonion.Topology.PL.GeneralPosition
