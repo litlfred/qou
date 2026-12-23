@@ -123,43 +123,43 @@ def main() -> int:
         q_sq_sympy = sp.Float(str(q_val * q_val), 50)
         T_at_q = mp.mpf(str(sp.N(T_expr.subs(q, q_sympy), 50)))
         T_at_qsq = mp.mpf(str(sp.N(T_expr.subs(q, q_sq_sympy), 50)))
-        print(f"  q = {float(q_val):.7f}:")
-        print(f"    tr_M^3(𝓑_p, q)  = {float(tau_canonical):.16f}")
-        print(f"    T(B_p, q)       = {float(T_at_q):.16f}  ratio_A = {float(tau_canonical/T_at_q):.10f}")
-        print(f"    T(B_p, q^2)     = {float(T_at_qsq):.16f}  ratio_B = {float(tau_canonical/T_at_qsq):.10f}")
+        print(f"  q = {mp.nstr(q_val, 8)}:")
+        print(f"    tr_M^3(𝓑_p, q)  = {mp.nstr(tau_canonical, 16)}")
+        print(f"    T(B_p, q)       = {mp.nstr(T_at_q, 16)}  ratio_A = {mp.nstr(tau_canonical/T_at_q, 12)}")
+        print(f"    T(B_p, q^2)     = {mp.nstr(T_at_qsq, 16)}  ratio_B = {mp.nstr(tau_canonical/T_at_qsq, 12)}")
         if T_at_q != 0:
             ratios_A.append({
-                "q": float(q_val),
-                "ratio": float(tau_canonical / T_at_q),
+                "q": mp.nstr(q_val, 50),
+                "ratio": mp.nstr(tau_canonical / T_at_q, 30),
                 "ratio_str": mp.nstr(tau_canonical / T_at_q, 30),
             })
         if T_at_qsq != 0:
             ratios_B.append({
-                "q": float(q_val),
-                "ratio": float(tau_canonical / T_at_qsq),
+                "q": mp.nstr(q_val, 50),
+                "ratio": mp.nstr(tau_canonical / T_at_qsq, 30),
                 "ratio_str": mp.nstr(tau_canonical / T_at_qsq, 30),
             })
 
-    def assess(ratios: list[dict], label: str) -> tuple[str, float, float]:
+    def assess(ratios: list[dict], label: str) -> tuple[str, mp.mpf, mp.mpf]:
         if len(ratios) < 2:
             print(f"  [{label}] insufficient data")
-            return "insufficient-data", 1.0, 0.0
+            return "insufficient-data", mp.mpf(1), mp.mpf(0)
         r_values = [mp.mpf(r["ratio_str"]) for r in ratios]
         r_min, r_max = min(r_values), max(r_values)
         r_mean = sum(r_values) / len(r_values)
         rel_spread = (r_max - r_min) / abs(r_mean) if r_mean != 0 else mp.mpf("inf")
         print(f"  [{label}] ratio range across {len(ratios)} q-points:")
-        print(f"    min  = {float(r_min):.16f}")
-        print(f"    max  = {float(r_max):.16f}")
-        print(f"    mean = {float(r_mean):.16f}")
-        print(f"    relative spread = {float(rel_spread):.4e}")
+        print(f"    min  = {mp.nstr(r_min, 16)}")
+        print(f"    max  = {mp.nstr(r_max, 16)}")
+        print(f"    mean = {mp.nstr(r_mean, 16)}")
+        print(f"    relative spread = {mp.nstr(rel_spread, 5)}")
         if rel_spread < mp.mpf("1e-40"):
             v = "q-independent-confirmed-50dps"
         elif rel_spread < mp.mpf("1e-10"):
             v = "q-independent-confirmed-10dps"
         else:
             v = "ratio-q-dependent"
-        return v, float(rel_spread), float(r_mean)
+        return v, rel_spread, r_mean
 
     print()
     print("=== Verdict ===\n")
@@ -171,12 +171,12 @@ def main() -> int:
     if verdict_A.startswith("q-independent"):
         verdict = verdict_A + "-A"
         c_normalization = mean_A
-        print(f"  ✓ HYP A CONFIRMED: normalization c = {mean_A:.20f}")
+        print(f"  ✓ HYP A CONFIRMED: normalization c = {mp.nstr(mean_A, 22)}")
     elif verdict_B.startswith("q-independent"):
         verdict = verdict_B + "-B"
         c_normalization = mean_B
         print(f"  ✓ HYP B CONFIRMED: T_5l.1 uses Q = q^2 convention;")
-        print(f"    canonical normalization c = {mean_B:.20f}")
+        print(f"    canonical normalization c = {mp.nstr(mean_B, 22)}")
     else:
         verdict = "both-hypotheses-falsified"
         c_normalization = None
@@ -187,13 +187,13 @@ def main() -> int:
         print(f"    y_λ implementation uses a different (Q, h) convention.")
 
     builder.add_data("hypothesis_A_ratios", ratios_A)
-    builder.add_data("hypothesis_A_relative_spread", spread_A)
-    builder.add_data("hypothesis_A_mean_ratio", mean_A)
+    builder.add_data("hypothesis_A_relative_spread", mp.nstr(spread_A, 30))
+    builder.add_data("hypothesis_A_mean_ratio", mp.nstr(mean_A, 30))
     builder.add_data("hypothesis_B_ratios", ratios_B)
-    builder.add_data("hypothesis_B_relative_spread", spread_B)
-    builder.add_data("hypothesis_B_mean_ratio", mean_B)
+    builder.add_data("hypothesis_B_relative_spread", mp.nstr(spread_B, 30))
+    builder.add_data("hypothesis_B_mean_ratio", mp.nstr(mean_B, 30))
     if c_normalization is not None:
-        builder.add_data("normalization_constant", c_normalization)
+        builder.add_data("normalization_constant", mp.nstr(c_normalization, 30))
     rel_spread = min(spread_A, spread_B)
 
     builder.set_description(
@@ -218,21 +218,21 @@ def main() -> int:
     # factor unaccounted for).  Phase 5l.2 outcome: SIMPLE
     # MULTIPLICATIVE RECONCILIATION REFUTED.
     simple_reconciliation_refuted = (
-        spread_A > 1e-3 and spread_B > 1e-3
+        spread_A > mp.mpf("1e-3") and spread_B > mp.mpf("1e-3")
     )
     builder.add_assertion(
         name="phase_5l_2_simple_reconciliation_refuted",
-        computed=float(1.0 if simple_reconciliation_refuted else 0.0),
-        expected=1.0,
-        tolerance=0.5,  # binary
+        computed=1 if simple_reconciliation_refuted else 0,
+        expected=1,
+        tolerance=0,  # exact integer boolean
         unit="dimensionless (refutation-confirmed boolean)",
         source=(
             f"Phase 5l.2 reconciliation probe: tested two simple "
             f"hypotheses for relating Phase 5l.1's symbolic T(B_p, q) "
             f"(Wenzl-bridge SYMBOLIC) to canonical tr_M^3(𝓑_p, q) "
             f"(Phase 5l, mpfr-50-dps NUMERIC):\n"
-            f"  Hyp A: T evaluated at q — rel.spread = {spread_A:.4e}\n"
-            f"  Hyp B: T evaluated at q^2 — rel.spread = {spread_B:.4e}\n"
+            f"  Hyp A: T evaluated at q — rel.spread = {mp.nstr(spread_A, 5)}\n"
+            f"  Hyp B: T evaluated at q^2 — rel.spread = {mp.nstr(spread_B, 5)}\n"
             f"Both spreads exceed 0.1% across the 5-point substrate window, "
             f"refuting the simple-multiplicative-constant hypothesis for "
             f"both q and q^2 interpretations.  The Wenzl-bridge symbolic "

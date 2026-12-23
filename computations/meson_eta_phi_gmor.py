@@ -47,8 +47,8 @@ def main():
     print("  η and φ under the GMOR/GMO squared-ratio lens")
     print("=" * 70)
     print()
-    print(f"  baseline (from #1396): m_K²/m_π² = [3]_q·[4]_q = {float(prod_34):.6f}")
-    print(f"                         measured  = {float((m_K/m_pi)**2):.6f}  (203 ppm)")
+    print(f"  baseline (from #1396): m_K²/m_π² = [3]_q·[4]_q = {mp.nstr(prod_34, 8)}")
+    print(f"                         measured  = {mp.nstr((m_K/m_pi)**2, 8)}  (203 ppm)")
     print()
 
     # ---------------------------------------------------------------
@@ -61,16 +61,16 @@ def main():
     print()
     eta_sq_measured = (m_eta / m_pi)**2
     eta_sq_gmo = (4 * prod_34 - 1) / 3
-    print(f"  m_η²/m_π² measured          = {float(eta_sq_measured):.6f}")
-    print(f"  GMO from fusion (4[3][4]−1)/3 = {float(eta_sq_gmo):.6f}")
-    miss_eta = abs(float(eta_sq_gmo / eta_sq_measured - 1))
-    print(f"  miss = {miss_eta*100:.2f}%  ({'within η-η′ mixing' if miss_eta < 0.1 else 'large'})")
+    print(f"  m_η²/m_π² measured          = {mp.nstr(eta_sq_measured, 8)}")
+    print(f"  GMO from fusion (4[3][4]−1)/3 = {mp.nstr(eta_sq_gmo, 8)}")
+    miss_eta = abs(eta_sq_gmo / eta_sq_measured - 1)
+    print(f"  miss = {mp.nstr(miss_eta*100, 4)}%  ({'within η-η′ mixing' if miss_eta < mp.mpf('0.1') else 'large'})")
     print()
-    print(f"  (GMO is leading-order; the ~{miss_eta*100:.0f}% gap is the known")
+    print(f"  (GMO is leading-order; the ~{mp.nstr(miss_eta*100, 2)}% gap is the known")
     print(f"   η-η′ singlet mixing, a real physical effect not in octet GMO.)")
     print()
     # Direct q-fusion candidates for m_η²/m_π² (no GMO):
-    print(f"  Direct q-integer candidates for m_η²/m_π² = {float(eta_sq_measured):.4f}:")
+    print(f"  Direct q-integer candidates for m_η²/m_π² = {mp.nstr(eta_sq_measured, 6)}:")
     cands_eta = [
         ("[3]_q·[5]_q", q_int(3, q) * q_int(5, q)),
         ("[4]_q²", q_int(4, q)**2),
@@ -79,11 +79,11 @@ def main():
     ]
     best_eta = None
     for name, val in cands_eta:
-        m = abs(float(val/eta_sq_measured - 1))*100
+        m = abs(val / eta_sq_measured - 1) * 100
         if best_eta is None or m < best_eta[2]:
             best_eta = (name, val, m)
-        print(f"    {name:<22s} = {float(val):>9.4f}  ({m:.2f}%)")
-    print(f"  Best direct: {best_eta[0]} ({best_eta[2]:.2f}%)")
+        print(f"    {name:<22s} = {mp.nstr(val, 6):>9s}  ({mp.nstr(m, 4)}%)")
+    print(f"  Best direct: {best_eta[0]} ({mp.nstr(best_eta[2], 4)}%)")
     print()
 
     # ---------------------------------------------------------------
@@ -96,7 +96,7 @@ def main():
     print("-" * 70)
     print()
     phi_sq_measured = (m_phi / m_pi)**2
-    print(f"  m_φ²/m_π² measured = {float(phi_sq_measured):.4f}")
+    print(f"  m_φ²/m_π² measured = {mp.nstr(phi_sq_measured, 6)}")
     print(f"  Direct q-integer candidates:")
     cands_phi = [
         ("[5]_q·[4]_q·[3]_q", q_int(5, q)*q_int(4, q)*q_int(3, q)),
@@ -107,11 +107,11 @@ def main():
     ]
     best_phi = None
     for name, val in cands_phi:
-        m = abs(float(val/phi_sq_measured - 1))*100
+        m = abs(val / phi_sq_measured - 1) * 100
         if best_phi is None or m < best_phi[2]:
             best_phi = (name, val, m)
-        print(f"    {name:<24s} = {float(val):>9.4f}  ({m:.2f}%)")
-    print(f"  Best φ: {best_phi[0]} ({best_phi[2]:.2f}%)")
+        print(f"    {name:<24s} = {mp.nstr(val, 6):>9s}  ({mp.nstr(m, 4)}%)")
+    print(f"  Best φ: {best_phi[0]} ({mp.nstr(best_phi[2], 4)}%)")
     print()
 
     # ---------------------------------------------------------------
@@ -119,11 +119,11 @@ def main():
     print("  VERDICT")
     print("=" * 70)
     print()
-    print(f"  η (GMO from fusion): {miss_eta*100:.1f}% — consistent with the")
+    print(f"  η (GMO from fusion): {mp.nstr(miss_eta*100, 3)}% — consistent with the")
     print(f"     known η-η′ singlet-mixing correction; the OCTET part is")
     print(f"     carried by the same [3]_q[4]_q fusion as the kaon. This is")
     print(f"     a derived-candidate modulo singlet mixing.")
-    print(f"  φ: best q-fusion {best_phi[2]:.1f}% — φ is a VECTOR meson, not a")
+    print(f"  φ: best q-fusion {mp.nstr(best_phi[2], 3)}% — φ is a VECTOR meson, not a")
     print(f"     pseudoscalar Goldstone; GMOR/GMO and the chiral-condensate")
     print(f"     scale don't apply. No clean q-fusion expected, confirmed.")
     print(f"     φ needs the constituent (vector) sector, not GMOR.")
@@ -132,20 +132,20 @@ def main():
     w = WitnessBuilder("meson-eta-phi-gmor", engine="mpmath", start_time=_t0)
     w.set_description(
         f"η/φ under the GMOR squared-ratio lens. η: Gell-Mann–Okubo "
-        f"(4[3]_q[4]_q−1)/3 misses m_η²/m_π² by {miss_eta*100:.1f}% (η-η′ "
+        f"(4[3]_q[4]_q−1)/3 misses m_η²/m_π² by {mp.nstr(miss_eta*100, 3)}% (η-η′ "
         f"singlet mixing). φ (vector meson) has no clean q-fusion "
-        f"(best {best_phi[2]:.1f}%) — GMOR doesn't apply to vectors. "
+        f"(best {mp.nstr(best_phi[2], 3)}%) — GMOR doesn't apply to vectors. "
         f"Confirms the GMOR fusion is pseudoscalar-octet-specific."
     )
     w.set_audit_only("docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md")
-    w.add_data("eta_sq_measured", float(eta_sq_measured))
-    w.add_data("eta_sq_gmo_from_fusion", float(eta_sq_gmo))
-    w.add_data("eta_gmo_miss_pct", miss_eta*100)
-    w.add_data("phi_sq_measured", float(phi_sq_measured))
+    w.add_data("eta_sq_measured", mp.nstr(eta_sq_measured, 25))
+    w.add_data("eta_sq_gmo_from_fusion", mp.nstr(eta_sq_gmo, 25))
+    w.add_data("eta_gmo_miss_pct", mp.nstr(miss_eta * 100, 25))
+    w.add_data("phi_sq_measured", mp.nstr(phi_sq_measured, 25))
     w.add_data("phi_best_candidate", best_phi[0])
-    w.add_data("phi_best_miss_pct", best_phi[2])
+    w.add_data("phi_best_miss_pct", mp.nstr(best_phi[2], 25))
     w.add_assertion("eta_gmo_octet_consistent",
-                    computed=1 if miss_eta < 0.15 else 0,
+                    computed=1 if miss_eta < mp.mpf("0.15") else 0,
                     expected=1, tolerance=0,
                     source="η GMO from [3]_q[4]_q fusion within η-η′ mixing scale")
     print(f"  Witness: {w.save()}")

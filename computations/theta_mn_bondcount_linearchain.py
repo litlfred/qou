@@ -99,9 +99,9 @@ def binding(chain: str, vol4=None):
 
 
 def main() -> int:
-    print(f"  m_e = {float(M_E):.6f} MeV   (CAL-1)")
+    print(f"  m_e = {mp.nstr(M_E, 8)} MeV   (CAL-1)")
     print("  M_n per consecutive n-cluster = (n−1) bonds  [derived, linear chain]")
-    print(f"  Vol: 2-body Hopf=0  |  3-body ppn(L6a4)={float(VOL_PPN):.3f}  pnn(8_11)={float(VOL_PNN):.3f}\n")
+    print(f"  Vol: 2-body Hopf=0  |  3-body ppn(L6a4)={mp.nstr(VOL_PPN, 5)}  pnn(8_11)={mp.nstr(VOL_PNN, 5)}\n")
 
     # ── Lean cross-check: aggregate cluster measure = C(A+1,3) (linear_chain_cluster_measure) ──
     print("  Lean-proved combinatorial identity (QOU.Mass.linear_chain_cluster_measure):")
@@ -121,8 +121,8 @@ def main() -> int:
         if K != "D":
             worst3 = max(worst3, abs(err))
         note = "  ← Hopf Vol=0 ⇒ B=0 (2-body bond non-hyperbolic; structural exception)" if K == "D" else ""
-        print(f"     {K:<4} ({CHAIN[K]})  B={float(B):8.4f}  AME={float(AME[K]):8.4f}  err={float(err)*100:+7.2f}%{note}")
-    print(f"     ⇒ worst |err| for ³H/³He (zero fitted parameters) = {float(worst3)*100:.2f}%\n")
+        print(f"     {K:<4} ({CHAIN[K]})  B={mp.nstr(B, 6):>8s}  AME={mp.nstr(AME[K], 6):>8s}  err={mp.nstr(err*100, 4):>7s}%{note}")
+    print(f"     ⇒ worst |err| for ³H/³He (zero fitted parameters) = {mp.nstr(worst3*100, 4)}%\n")
 
     # ⁴He: back out the (untabulated) 4-body link volume as a falsifiable prediction
     B_lo, c = binding(CHAIN["4He"], vol4=mp.mpf(0))   # n=2,3 only
@@ -130,14 +130,14 @@ def main() -> int:
     n4_mult = (4 - 1)                                  # 3 bonds
     vol4_pred = resid / (M_E * n4_mult)
     print("  ⁴He (ppnn): n=2 (Hopf,0) + n=3 (2×(ppn+pnn)) known; n=4 predicts Vol₄:")
-    print(f"     n=2,3 contribution = {float(B_lo):.4f} MeV  ({float(B_lo/AME['4He'])*100:.1f}% of AME)")
-    print(f"     residual (n=4 term) = {float(resid):.4f} MeV = m_e·3·Vol₄")
-    print(f"     ⇒ PREDICTED 4-body link volume Vol₄ = {float(vol4_pred):.3f}")
+    print(f"     n=2,3 contribution = {mp.nstr(B_lo, 6)} MeV  ({mp.nstr(B_lo/AME['4He']*100, 4)}% of AME)")
+    print(f"     residual (n=4 term) = {mp.nstr(resid, 6)} MeV = m_e·3·Vol₄")
+    print(f"     ⇒ PREDICTED 4-body link volume Vol₄ = {mp.nstr(vol4_pred, 5)}")
     print(f"       (falsifiable: compare to SnapPy volume of the ⁴He 4-component link;")
-    print(f"        8_11=8.29, L6a4=7.33 for scale — {float(vol4_pred):.2f} is in-family, plausible)\n")
+    print(f"        8_11=8.29, L6a4=7.33 for scale — {mp.nstr(vol4_pred, 4)} is in-family, plausible)\n")
 
     print("### Verdict — M_n(A) DERIVED as the linear-chain bond count (n−1)")
-    print(f"  • ³H binding reproduced to {float((binding(CHAIN['T'])[0]-AME['T'])/AME['T'])*100:+.2f}% with ZERO")
+    print(f"  • ³H binding reproduced to {mp.nstr((binding(CHAIN['T'])[0]-AME['T'])/AME['T']*100, 4)}% with ZERO")
     print("    fitted parameters — m_e (CAL-1) × (n−1) bonds [derived] × Vol(8_11)")
     print("    [topological]. ³He to −3%. This DERIVES the multiplicity M_n=(n−1).")
     print("  • The linear-chain structure (A−n+1 consecutive n-clusters) is DERIVED")
@@ -145,7 +145,7 @@ def main() -> int:
     print("  • Deuteron is the one structural EXCEPTION: its single 2-body bond is the")
     print("    Hopf link (Vol=0, Seifert-fibred) ⇒ B=0; the 2-body sector needs")
     print("    separate (non-hyperbolic) treatment.")
-    print(f"  • ⁴He 4-body link volume is PREDICTED at {float(vol4_pred):.2f} (falsifiable via SnapPy).")
+    print(f"  • ⁴He 4-body link volume is PREDICTED at {mp.nstr(vol4_pred, 4)} (falsifiable via SnapPy).")
     print("  • So w_n(K) = (n−1)·Vol_n(K) — BOTH factors now derived (bond count +")
     print("    hyperbolic volume); no fitted constant, modulo the Hopf-Vol=0 deuteron")
     print("    and the ⁴He Vol₄ cross-check.")
@@ -160,14 +160,14 @@ def main() -> int:
                 "volume). Deuteron Hopf Vol=0 is a structural exception; ⁴He 4-body Vol "
                 "predicted (falsifiable). Linear-chain structure derived from the braid "
                 "recipe. No fit.")
-            wb.add_data("predictions", {K: float(binding(CHAIN[K])[0]) for K in ("T", "3He")})
-            wb.add_data("vol4_He4_predicted", float(vol4_pred))
+            wb.add_data("predictions", {K: mp.nstr(binding(CHAIN[K])[0], 25) for K in ("T", "3He")})
+            wb.add_data("vol4_He4_predicted", mp.nstr(vol4_pred, 25))
             wb.add_assertion(
                 name="Mn_derived_as_bondcount_3H_within_1pct",
                 computed=str(int(abs((binding(CHAIN['T'])[0]-AME['T'])/AME['T']) < mp.mpf('0.01'))),
                 expected="1", tolerance=0,
-                source=(f"³H binding = m_e·2·Vol(8_11) = {float(binding(CHAIN['T'])[0]):.4f} vs "
-                        f"AME {float(AME['T']):.4f} ({float((binding(CHAIN['T'])[0]-AME['T'])/AME['T'])*100:+.2f}%), "
+                source=(f"³H binding = m_e·2·Vol(8_11) = {mp.nstr(binding(CHAIN['T'])[0], 6)} vs "
+                        f"AME {mp.nstr(AME['T'], 6)} ({mp.nstr((binding(CHAIN['T'])[0]-AME['T'])/AME['T']*100, 4)}%), "
                         "zero fitted parameters — M_n=(n−1) bond count derived from the linear chain."))
             out = wb.save()
             print(f"\nWitness: {out}")

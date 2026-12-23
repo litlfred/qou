@@ -130,18 +130,18 @@ def main() -> int:
     ]
 
     print(f"=== Substrate ===")
-    print(f"  q_0 = {float(q0):.10f}")
-    print(f"  ℏ_q² = {float(hbar_q_sq):.10f}")
-    print(f"  1/ℏ_q² = {float(1/hbar_q_sq):.6f}")
-    print(f"  CODATA m_τ/m_e = {float(cal_tau_e):.4f}")
+    print(f"  q_0 = {mp.nstr(q0, 12)}")
+    print(f"  ℏ_q² = {mp.nstr(hbar_q_sq, 12)}")
+    print(f"  1/ℏ_q² = {mp.nstr(1/hbar_q_sq, 8)}")
+    print(f"  CODATA m_τ/m_e = {mp.nstr(cal_tau_e, 8)}")
     print()
 
     # Reference: muon at 4_1 closes exactly via Vol(4_1)/ℏ_q²
     print(f"=== Muon sanity check ===")
     muon_pred = Vol_4_1 / hbar_q_sq
-    print(f"  Vol(4_1)/ℏ_q² = {float(muon_pred):.10f}")
-    print(f"  CODATA m_μ/m_e = {float(cal2_target):.10f}")
-    print(f"  Match: {float(mp.fabs(muon_pred - cal2_target) / cal2_target):.2e}")
+    print(f"  Vol(4_1)/ℏ_q² = {mp.nstr(muon_pred, 12)}")
+    print(f"  CODATA m_μ/m_e = {mp.nstr(cal2_target, 12)}")
+    print(f"  Match: {mp.nstr(mp.fabs(muon_pred - cal2_target) / cal2_target, 4)}")
     print()
 
     # Test each amphichiral candidate under formulas (a) Vol/ℏ_q^k for k=2,3,4
@@ -160,9 +160,9 @@ def main() -> int:
         best_k = min(diffs, key=lambda k: mp.fabs(diffs[k]))
         best_diff = diffs[best_k]
         marker = " ✓✓ <1%" if mp.fabs(best_diff) < 1 else (" ✓ <5%" if mp.fabs(best_diff) < 5 else "")
-        print(f"  {knot_name:10s}  {float(vol):10.4f}  {float(ratios['k=2']):14.4f}  {float(ratios['k=3']):14.4f}  {float(ratios['k=4']):14.4f}  best ({best_k}): {float(best_diff):+8.3f}%{marker}")
+        print(f"  {knot_name:10s}  {mp.nstr(vol, 6):>10s}  {mp.nstr(ratios['k=2'], 8):>14s}  {mp.nstr(ratios['k=3'], 8):>14s}  {mp.nstr(ratios['k=4'], 8):>14s}  best ({best_k}): {mp.nstr(best_diff, 5):>8s}%{marker}")
         if mp.fabs(best_diff) < 5:
-            best_matches.append((knot_name, best_k, float(ratios[best_k]), float(best_diff)))
+            best_matches.append((knot_name, best_k, ratios[best_k], best_diff))
     print()
 
     # Apply q-bracket correction factor candidates (in spirit of muon ξ_2 = [3]_q·[2]_q/[4]_q)
@@ -200,17 +200,17 @@ def main() -> int:
             continue  # muon
         required_xi = cal_tau_e * hbar_q_sq / vol
         # Find best q-bracket match
-        best_name, best_val, best_pct = None, None, float("inf")
+        best_name, best_val, best_pct = None, None, mp.mpf("inf")
         for q_name, q_val in q_bracket_candidates:
-            diff_pct = float((q_val - required_xi) / required_xi * 100)
-            if abs(diff_pct) < abs(best_pct):
+            diff_pct = (q_val - required_xi) / required_xi * 100
+            if mp.fabs(diff_pct) < mp.fabs(best_pct):
                 best_pct = diff_pct
                 best_name = q_name
                 best_val = q_val
-        marker = " ✓✓ <0.5%" if abs(best_pct) < 0.5 else (" ✓ <2%" if abs(best_pct) < 2 else "")
-        print(f"  {knot_name:10s}  {float(vol):10.4f}  {float(required_xi):14.4f}  {best_name + f'={float(best_val):.4f}({best_pct:+.2f}%)':>40s}{marker}")
-        if abs(best_pct) < 2:
-            closeup_finds.append((knot_name, best_name, float(best_val), best_pct))
+        marker = " ✓✓ <0.5%" if mp.fabs(best_pct) < mp.mpf("0.5") else (" ✓ <2%" if mp.fabs(best_pct) < 2 else "")
+        print(f"  {knot_name:10s}  {mp.nstr(vol, 6):>10s}  {mp.nstr(required_xi, 6):>14s}  {best_name + f'={mp.nstr(best_val, 6)}({mp.nstr(best_pct, 4)}%)':>40s}{marker}")
+        if mp.fabs(best_pct) < 2:
+            closeup_finds.append((knot_name, best_name, best_val, best_pct))
 
     print()
 
@@ -219,11 +219,11 @@ def main() -> int:
     if best_matches:
         print(f"  PR #1250-style: best amphichiral candidates within 5% (no q-bracket):")
         for k, kk, v, d in best_matches:
-            print(f"    {k} via {kk}: {v:.4f} ({d:+.3f}%)")
+            print(f"    {k} via {kk}: {mp.nstr(v, 8)} ({mp.nstr(d, 5)}%)")
     if closeup_finds:
         print(f"  With q-bracket correction: best matches within 2%:")
         for k, qn, v, d in closeup_finds:
-            print(f"    {k} × {qn} = {v:.4f} → {d:+.2f}%")
+            print(f"    {k} × {qn} = {mp.nstr(v, 6)} → {mp.nstr(d, 4)}%")
     if not best_matches and not closeup_finds:
         print(f"  NO amphichiral candidate closes tau to within 2% under tested formulas.")
         print(f"  Either: (i) tau is non-amphichiral hyperbolic, (ii) tau requires")
@@ -266,11 +266,11 @@ def main() -> int:
         for k, v in amphichiral_knots
     ])
     w.add_data("best_simple_matches", [
-        {"knot": k, "formula": f"Vol/ℏ_q^{kk[2:]}", "predicted": v, "rel_err_percent": d}
+        {"knot": k, "formula": f"Vol/ℏ_q^{kk[2:]}", "predicted": mp.nstr(v, 25), "rel_err_percent": mp.nstr(d, 25)}
         for k, kk, v, d in best_matches
     ])
     w.add_data("best_with_q_bracket_correction", [
-        {"knot": k, "q_bracket": qn, "predicted_xi_3": v, "rel_err_percent": d}
+        {"knot": k, "q_bracket": qn, "predicted_xi_3": mp.nstr(v, 25), "rel_err_percent": mp.nstr(d, 25)}
         for k, qn, v, d in closeup_finds
     ])
     # Headline assertion: muon sanity reproduces CODATA to ≤ 1e-40 at 50 dps

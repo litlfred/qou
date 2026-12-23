@@ -69,14 +69,14 @@ def main():
     print("  SQUARED (GMOR) ratio hits. [3]_q⊗[4]_q = [2]+[4]+[6] is the")
     print("  SU(2)_q fusion of the pair's two channels.")
     print()
-    print(f"  [3]_q⊗[4]_q = {float(prod_34):.6f}")
-    print(f"  [2]+[4]+[6] = {float(q_int(2,q)+q_int(4,q)+q_int(6,q)):.6f}  (CG identity)")
+    print(f"  [3]_q⊗[4]_q = {mp.nstr(prod_34, 8)}")
+    print(f"  [2]+[4]+[6] = {mp.nstr(q_int(2,q)+q_int(4,q)+q_int(6,q), 8)}  (CG identity)")
     print()
     # The specific 3,4 reduces (GMOR, isospin-symmetric) to m_s/m_d:
     ms_md = 2*prod_34 - 1
     print("  GMOR (isospin-symmetric m_u=m_d): m_K²/m_π² = (m_d+m_s)/(2m_d)")
-    print(f"  ⟹ m_s/m_d = 2·[3]_q[4]_q − 1 = {float(ms_md):.4f}")
-    print(f"  PDG m_s/m_d ≈ 17–22 (scheme-dependent); 2[3][4]−1 = {float(ms_md):.1f}")
+    print(f"  ⟹ m_s/m_d = 2·[3]_q[4]_q − 1 = {mp.nstr(ms_md, 6)}")
+    print(f"  PDG m_s/m_d ≈ 17–22 (scheme-dependent); 2[3][4]−1 = {mp.nstr(ms_md, 4)}")
     print(f"  → 'why 3⊗4' reduces to deriving the quark-mass ratio m_s/m_d")
     print(f"     as this q-integer. That reduction is the genuine advance;")
     print(f"     a first-principles m_s/m_d from the knot assignment remains")
@@ -90,23 +90,23 @@ def main():
     print("  #3  Is the residual the EM correction?")
     print("-" * 70)
     print()
-    print(f"  m_K±²/m_π±² (charged, measured) = {float(ratio_sq_charged):.6f}")
-    print(f"  [3]_q[4]_q (strong prediction)  = {float(prod_34):.6f}")
-    print(f"  Residual = {float(resid_charged)*1e6:.1f} ppm")
+    print(f"  m_K±²/m_π±² (charged, measured) = {mp.nstr(ratio_sq_charged, 8)}")
+    print(f"  [3]_q[4]_q (strong prediction)  = {mp.nstr(prod_34, 8)}")
+    print(f"  Residual = {mp.nstr(resid_charged*mp.mpf('1e6'), 5)} ppm")
     print()
     # Residual translated to a mass² shift on the kaon scale:
     resid_MeV2 = resid_charged * m_K_pm**2
-    print(f"  Residual as Δ(m_K²) = {float(resid_MeV2):.1f} MeV²")
+    print(f"  Residual as Δ(m_K²) = {mp.nstr(resid_MeV2, 5)} MeV²")
     print()
     # EM scale: the π±−π⁰ splitting is almost pure EM (Dashen).
     em_pi = m_pi_pm**2 - m_pi_0**2
     em_K = m_K_pm**2 - m_K_0**2
     print(f"  EM reference scales:")
-    print(f"    m_π±² − m_π⁰² = {float(em_pi):.1f} MeV²  (≈ pure EM, Dashen)")
-    print(f"    m_K±² − m_K⁰² = {float(em_K):.1f} MeV²  (EM + (m_d−m_u))")
+    print(f"    m_π±² − m_π⁰² = {mp.nstr(em_pi, 6)} MeV²  (≈ pure EM, Dashen)")
+    print(f"    m_K±² − m_K⁰² = {mp.nstr(em_K, 6)} MeV²  (EM + (m_d−m_u))")
     print()
-    print(f"  Residual ({float(resid_MeV2):.1f} MeV²) vs EM scale ({float(em_pi):.0f} MeV²):")
-    print(f"    ratio = {float(resid_MeV2/em_pi):.3f}  → residual is ~{abs(float(resid_MeV2/em_pi))*100:.0f}% of")
+    print(f"  Residual ({mp.nstr(resid_MeV2, 5)} MeV²) vs EM scale ({mp.nstr(em_pi, 4)} MeV²):")
+    print(f"    ratio = {mp.nstr(resid_MeV2/em_pi, 4)}  → residual is ~{mp.nstr(abs(resid_MeV2/em_pi)*100, 3)}% of")
     print(f"    the full π EM splitting — same order, smaller (an NLO/")
     print(f"    partial-EM piece, consistent with #1420's 'EM is the lead').")
     print()
@@ -120,9 +120,9 @@ def main():
     ratio_strong = mK2_strong / mpi2_strong
     resid_strong = ratio_strong / prod_34 - 1
     print(f"  Dashen-LO EM-subtracted (remove π EM self-energy from both):")
-    print(f"    m_K²(strong)/m_π²(strong) = {float(ratio_strong):.4f}")
-    print(f"    residual vs [3][4] = {float(resid_strong)*1e6:.0f} ppm")
-    print(f"    (charged residual {float(resid_charged)*1e6:.0f} ppm → "
+    print(f"    m_K²(strong)/m_π²(strong) = {mp.nstr(ratio_strong, 6)}")
+    print(f"    residual vs [3][4] = {mp.nstr(resid_strong*mp.mpf('1e6'), 5)} ppm")
+    print(f"    (charged residual {mp.nstr(resid_charged*mp.mpf('1e6'), 5)} ppm → "
           f"{'reduced' if abs(resid_strong)<abs(resid_charged) else 'not reduced'} "
           f"after crude EM subtraction)")
     print()
@@ -153,23 +153,23 @@ def main():
         "is structurally required (meson = 2-body qq̄ → mass² on the fusion "
         "product H⊗H; this is why the 1-body character ratio missed 71%); "
         "'why 3,4' reduces to m_s/m_d = 2[3]_q[4]_q−1. #3: the 203 ppm "
-        f"residual ({float(resid_MeV2):.0f} MeV²) sits at the EM scale "
-        f"(~{abs(float(resid_MeV2/em_pi))*100:.0f}% of the π± EM splitting), "
+        f"residual ({mp.nstr(resid_MeV2, 3)} MeV²) sits at the EM scale "
+        f"(~{mp.nstr(abs(resid_MeV2/em_pi)*100, 2)}% of the π± EM splitting), "
         "supporting the EM-correction lead."
     )
     w.set_audit_only("docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md")
-    w.add_data("ms_md_from_fusion", float(ms_md))
-    w.add_data("residual_charged_ppm", float(resid_charged)*1e6)
-    w.add_data("residual_MeV2", float(resid_MeV2))
-    w.add_data("em_pi_splitting_MeV2", float(em_pi))
-    w.add_data("residual_over_em_scale", float(resid_MeV2/em_pi))
-    w.add_data("residual_strong_dashen_ppm", float(resid_strong)*1e6)
+    w.add_data("ms_md_from_fusion", mp.nstr(ms_md, 25))
+    w.add_data("residual_charged_ppm", mp.nstr(resid_charged * mp.mpf("1e6"), 25))
+    w.add_data("residual_MeV2", mp.nstr(resid_MeV2, 25))
+    w.add_data("em_pi_splitting_MeV2", mp.nstr(em_pi, 25))
+    w.add_data("residual_over_em_scale", mp.nstr(resid_MeV2 / em_pi, 25))
+    w.add_data("residual_strong_dashen_ppm", mp.nstr(resid_strong * mp.mpf("1e6"), 25))
     w.add_assertion("fusion_cg_identity",
                     computed=1 if abs(prod_34-(q_int(2,q)+q_int(4,q)+q_int(6,q))) < mp.mpf("1e-30") else 0,
                     expected=1, tolerance=0,
                     source="[3]_q[4]_q = [2]_q+[4]_q+[6]_q (2-body fusion)")
     w.add_assertion("residual_at_em_scale",
-                    computed=1 if abs(resid_MeV2/em_pi) < 0.2 else 0,
+                    computed=1 if abs(resid_MeV2/em_pi) < mp.mpf("0.2") else 0,
                     expected=1, tolerance=0,
                     source="residual is a sub-fraction of the π± EM splitting")
     print(f"  Witness: {w.save()}")

@@ -134,16 +134,17 @@ def main() -> int:
         # Sort by magnitude
         dims.sort(key=lambda x: mp.fabs(x[1]), reverse=True)
         max_p, max_d = dims[0]
-        ratio = float(rho_k_codata / max_d) if max_d != 0 else float("inf")
+        rho_k_mp = mpf(str(rho_k_codata))
+        ratio = rho_k_mp / max_d if max_d != 0 else mpf("inf")
         results.append({
             "atom": atom, "A": A, "n_0": n0,
             "max_dim_q_partition": list(max_p),
             "max_dim_q_value": str(max_d),
-            "rho_K_CODATA": rho_k_codata,
-            "ratio": str(ratio),
+            "rho_K_CODATA": mp.nstr(rho_k_mp, 10),
+            "ratio": mp.nstr(ratio, 25) if not mp.isinf(ratio) else "inf",
         })
         print(f"  {atom:6} {A:>2} {n0:>6} "
-              f"{mp.nstr(max_d, 12):>18} {rho_k_codata:>14.1f} {ratio:>10.4f}")
+              f"{mp.nstr(max_d, 12):>18} {mp.nstr(rho_k_mp, 10):>14} {mp.nstr(ratio, 8):>10}")
 
     print()
     print("  Top-5 partitions of n_0 by dim_q for each atom (diagnostic):")
@@ -174,9 +175,10 @@ def main() -> int:
         n0 = 3 * A
         parts = partitions(n0)
         sum_dim_sq = sum(dim_q_partition(p) ** 2 for p in parts)
-        ratio = float(rho_k_codata / sum_dim_sq) if sum_dim_sq != 0 else float("inf")
+        rho_k_mp = mpf(str(rho_k_codata))
+        ratio = rho_k_mp / sum_dim_sq if sum_dim_sq != 0 else mpf("inf")
         print(f"    {atom:6} A={A}: Σ dim_q² = {mp.nstr(sum_dim_sq, 12):>18}, "
-              f"ρ_K_CODATA = {rho_k_codata:>10.1f}, ratio = {ratio:.4f}")
+              f"ρ_K_CODATA = {mp.nstr(rho_k_mp, 10):>10}, ratio = {mp.nstr(ratio, 8)}")
 
     # Witness emission
     from witness_base import WitnessBuilder
@@ -188,10 +190,10 @@ def main() -> int:
                "atomic-mass-gb-nf.md line 131-142 (binding operator K in H_{3A})")
 
     # Assertion: does the simple max_dim_q rule close ρ_K?
-    closes_for_any = any(abs(float(r["ratio"]) - 1.0) < 0.1 for r in results)
+    closes_for_any = any(mp.fabs(mpf(r["ratio"]) - 1) < mpf("0.1") for r in results)
     w.add_assertion("max_dim_q_closes_rho_K_for_any_atom",
-                    computed=1.0 if closes_for_any else 0.0,
-                    expected=0.0)  # we EXPECT it to fail per our analysis
+                    computed=1 if closes_for_any else 0,
+                    expected=0)  # we EXPECT it to fail per our analysis
     out = w.save()
     print(f"\n  Witness: {out.name}")
     return 0

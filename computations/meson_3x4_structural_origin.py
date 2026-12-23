@@ -49,8 +49,8 @@ def main():
     print("  Structural origin of m_K²/m_π² = [3]_q·[4]_q")
     print("=" * 70)
     print()
-    print(f"  m_K²/m_π² (measured) = {float(target):.8f}")
-    print(f"  [3]_q·[4]_q          = {float(prod_34):.8f}  (203 ppm)")
+    print(f"  m_K²/m_π² (measured) = {mp.nstr(target, 10)}")
+    print(f"  [3]_q·[4]_q          = {mp.nstr(prod_34, 10)}  (203 ppm)")
     print()
 
     # ---------------------------------------------------------------
@@ -69,20 +69,20 @@ def main():
     ms_md = 2 * target - 1
     ms_md_fusion = 2 * prod_34 - 1
     print(f"  Isospin-symmetric GMOR: m_s/m_d = 2(m_K²/m_π²) − 1")
-    print(f"  From measured:  m_s/m_d = {float(ms_md):.6f}")
-    print(f"  From fusion:    m_s/m_d = {float(ms_md_fusion):.6f}")
+    print(f"  From measured:  m_s/m_d = {mp.nstr(ms_md, 8)}")
+    print(f"  From fusion:    m_s/m_d = {mp.nstr(ms_md_fusion, 8)}")
     print(f"  PDG m_s/m_d ≈ 20.0 (consistent — same ballpark)")
     print()
     # Is m_s/m_d = 2·[3]_q[4]_q − 1 a clean q-form?
-    print(f"  Candidates for m_s/m_d = {float(ms_md_fusion):.4f}:")
+    print(f"  Candidates for m_s/m_d = {mp.nstr(ms_md_fusion, 6)}:")
     for name, val in [
         ("[5]_q·[4]_q/...", q_int(5, q) * q_int(4, q)),
         ("[6]_q·[4]_q", q_int(6, q) * q_int(4, q)),
         ("2[3]_q[4]_q−1", 2 * prod_34 - 1),
         ("[5]_q² − [2]_q", q_int(5, q)**2 - q_int(2, q)),
     ]:
-        miss = abs(float(val / ms_md_fusion - 1)) * 100
-        print(f"    {name:<20s} = {float(val):>9.4f}  ({miss:.2f}%)")
+        miss = abs(val / ms_md_fusion - 1) * 100
+        print(f"    {name:<20s} = {mp.nstr(val, 6):>9s}  ({mp.nstr(miss, 4)}%)")
     print()
 
     # ---------------------------------------------------------------
@@ -105,14 +105,14 @@ def main():
     # divided out). Test: m_K²/m_π² = [4]_q/[3]_q · [3]_q²/[3]_q?
     # i.e., is the ratio really [4]_q/[3]_q × [3]_q (the extra strange
     # spin-3/2 slot over the spin-1 baseline)?
-    print(f"  pion baseline (gen-1⊗gen-1):  [3]_q   = {float(q_int(3,q)):.6f}")
+    print(f"  pion baseline (gen-1⊗gen-1):  [3]_q   = {mp.nstr(q_int(3,q), 8)}")
     print(f"  kaon channel (gen-1⊗strange): [3]_q·[4]_q/[3]_q × [3]_q")
     print(f"  Net m_K²/m_π² = [4]_q · ([3]_q/[3]_q)·... = [3]_q[4]_q? ")
     print()
     # Cleaner test: m_K²/m_π² = [3]_q·[4]_q means the strange quark
     # contributes a [4]_q (spin-3/2) factor relative to [3]_q (spin-1).
     # Ratio of the two added channels:
-    print(f"  [4]_q/[3]_q = {float(q_int(4,q)/q_int(3,q)):.6f}  (strange/down spin lift)")
+    print(f"  [4]_q/[3]_q = {mp.nstr(q_int(4,q)/q_int(3,q), 8)}  (strange/down spin lift)")
     print(f"  This is the per-flavor mass-squared lift s vs d.")
     print()
 
@@ -128,7 +128,7 @@ def main():
     print(f"  [3]_q·[4]_q at q→1 = 3·4 = 12")
     print(f"  3 = crossings(trefoil T(2,3) = down/gen-1 knot)")
     print(f"  4 = crossings(figure-eight 4₁ = pion transition knot)")
-    print(f"  q-deformation lifts 12 → {float(prod_34):.4f} (substrate correction)")
+    print(f"  q-deformation lifts 12 → {mp.nstr(prod_34, 6)} (substrate correction)")
     print(f"  m_K²/m_π² → 12 in the classical limit is the leading")
     print(f"  integer; the q₀-deformation supplies the rest.")
     print()
@@ -141,7 +141,7 @@ def main():
     print("-" * 70)
     print()
     resid = target / prod_34 - 1
-    print(f"  m_K²/m_π² / [3]_q[4]_q − 1 = {float(resid):.3e} ({float(resid)*1e6:.0f} ppm)")
+    print(f"  m_K²/m_π² / [3]_q[4]_q − 1 = {mp.nstr(resid, 5)} ({mp.nstr(resid*mp.mpf('1e6'), 4)} ppm)")
     # Next fusion: spin-1⊗spin-2 = [3]⊗[5] adds [7]; spin-3/2⊗spin-3/2...
     # Try the isospin-breaking term (m_d−m_u) which π/K both feel.
     # m_u≠m_d correction to GMOR is O((m_d−m_u)/(m_s)) ~ small.
@@ -151,7 +151,7 @@ def main():
         ("1/[6]_q²", 1/q_int(6, q)**2),
         ("ℏ²/5", ((q-1)/q)**2 / 5),
     ]:
-        print(f"    candidate {name:<26s} = {float(val):.6e}  (target {float(resid):.3e})")
+        print(f"    candidate {name:<26s} = {mp.nstr(val, 7)}  (target {mp.nstr(resid, 5)})")
     print()
 
     # ---------------------------------------------------------------
@@ -187,13 +187,13 @@ def main():
     )
     w.set_audit_only("docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md")
     w.add_data("classical_limit", "3·4 = 12 (crossing product trefoil×fig-8)")
-    w.add_data("ms_md_from_fusion", float(ms_md_fusion))
-    w.add_data("ms_md_pdg_approx", 20.0)
-    w.add_data("residual_ppm", float(resid) * 1e6)
+    w.add_data("ms_md_from_fusion", mp.nstr(ms_md_fusion, 25))
+    w.add_data("ms_md_pdg_approx", 20)
+    w.add_data("residual_ppm", mp.nstr(resid * mp.mpf("1e6"), 25))
     w.add_data("strongest_reading", "classical crossing-product 3·4 + GMOR isospin-symmetric")
 
     w.add_assertion("classical_limit_is_12",
-                    computed=1 if abs(float(prod_34) - 12) < 1 else 0,
+                    computed=1 if abs(prod_34 - 12) < 1 else 0,
                     expected=1, tolerance=0,
                     source="[3]_q[4]_q → 12 = 3·4 at q→1")
 

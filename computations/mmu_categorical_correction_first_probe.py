@@ -152,38 +152,38 @@ def main() -> int:
     for name, formula in candidates.items():
         try:
             value = formula(q_mp)
-            err_rel = float(abs(value - target_delta) / target_delta)
-            err_ppm = err_rel * 1e6
-            ok = err_ppm <= 10.0
+            err_rel = abs(value - target_delta) / target_delta
+            err_ppm = err_rel * mp.mpf("1e6")
+            ok = bool(err_ppm <= mp.mpf("10"))
             status = "PASS" if ok else "FAIL"
         except Exception as e:
             value = mpf("nan")
-            err_rel = float("inf")
-            err_ppm = float("inf")
+            err_rel = mpf("inf")
+            err_ppm = mpf("inf")
             ok = False
             status = f"ERROR: {e}"
 
         print(f"  {name}")
-        print(f"     δ_pred = {mp.nstr(value, 12):>22}  miss: {err_ppm:>12.2f} ppm  {status}")
+        print(f"     δ_pred = {mp.nstr(value, 12):>22}  miss: {mp.nstr(err_ppm, 8):>12} ppm  {status}")
 
         results[name] = {
             "computed_delta": mp.nstr(value, 30) if not mp.isnan(value) else "nan",
-            "err_ppm_vs_target": err_ppm,
+            "err_ppm_vs_target": mp.nstr(err_ppm, 25) if not mp.isinf(err_ppm) else "inf",
             "passed": ok,
         }
         if ok:
             any_pass = True
-        if mpf(err_rel) < best_err_rel:
-            best_err_rel = mpf(err_rel)
+        if err_rel < best_err_rel:
+            best_err_rel = err_rel
             best_name = name
 
-    best_err_ppm = float(best_err_rel) * 1e6
+    best_err_ppm = best_err_rel * mp.mpf("1e6")
 
     print()
     print("=" * 76)
     print(" VERDICT")
     print("=" * 76)
-    print(f"  Best candidate: {best_name}  ({best_err_ppm:.2f} ppm)")
+    print(f"  Best candidate: {best_name}  ({mp.nstr(best_err_ppm, 8)} ppm)")
     print()
     if any_pass:
         print("  POSITIVE — at least one categorical correction matches the target δ")
@@ -215,12 +215,12 @@ def main() -> int:
     wb.add_data("candidates_tested", list(candidates.keys()))
     wb.add_data("per_candidate_results", results)
     wb.add_data("best_candidate_name", best_name)
-    wb.add_data("best_candidate_err_ppm", best_err_ppm)
+    wb.add_data("best_candidate_err_ppm", mp.nstr(best_err_ppm, 25))
     wb.add_data("any_candidate_passes_10_ppm", any_pass)
     wb.add_data("interpretation", (
         f"m_μ categorical-correction first-probe: 8 closed-form δ(q) candidates "
         f"tested at proton-pinned q₀ against target δ ≈ 2.1e-7. Best: "
-        f"'{best_name}' at {best_err_ppm:.2f} ppm. "
+        f"'{best_name}' at {mp.nstr(best_err_ppm, 8)} ppm. "
         + ("POSITIVE — closed-form m_μ correction candidate identified."
            if any_pass else
            "NEGATIVE — no simple categorical correction matches. m_μ residue "

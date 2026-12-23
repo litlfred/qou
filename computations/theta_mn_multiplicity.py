@@ -64,20 +64,20 @@ def main() -> int:
     print("  Extracted multiplicity  M_A(A) = B_AME / (m_e·Vol_A):")
     for K in AME:
         flag = "  (Hopf Vol=0 → effective vol; ILL-DEFINED)" if K == "D" else ""
-        print(f"     {K:<4} A={A[K]}  M={float(M[K]):.4f}{flag}")
+        print(f"     {K:<4} A={A[K]}  M={mp.nstr(M[K], 6)}{flag}")
 
     # ── (1) isospin-independence of the multiplicity (the robust result) ───────
     split_B = abs(AME["T"] - AME["3He"]) / ((AME["T"] + AME["3He"]) / 2)
     split_V = abs(VOL["T"] - VOL["3He"]) / ((VOL["T"] + VOL["3He"]) / 2)
     split_M = abs(M["T"] - M["3He"]) / ((M["T"] + M["3He"]) / 2)
     print(f"\n  ISOSPIN split (³H vs ³He):")
-    print(f"     binding      B: {float(split_B)*100:5.1f}%")
-    print(f"     volume       V: {float(split_V)*100:5.1f}%   (carries the isospin)")
-    print(f"     multiplicity M: {float(split_M)*100:5.1f}%   ← residual after dividing out V")
+    print(f"     binding      B: {mp.nstr(split_B*100, 4)}%")
+    print(f"     volume       V: {mp.nstr(split_V*100, 4)}%   (carries the isospin)")
+    print(f"     multiplicity M: {mp.nstr(split_M*100, 4)}%   ← residual after dividing out V")
     iso_indep = split_M < mp.mpf("0.05")
     frac_explained = 1 - split_M / split_B
-    print(f"     ⇒ volume explains {float(frac_explained)*100:.0f}% of the binding split;")
-    print(f"       M is isospin-independent to {float(split_M)*100:.1f}% (< 5%: {bool(iso_indep)})")
+    print(f"     ⇒ volume explains {mp.nstr(frac_explained*100, 3)}% of the binding split;")
+    print(f"       M is isospin-independent to {mp.nstr(split_M*100, 3)}% (< 5%: {bool(iso_indep)})")
 
     # ── (2) combinatorial candidates for M_A(A) — NO FIT, report hits/misses ───
     print(f"\n  M_A(A) vs parameter-free combinatorial counts (M_3 uses ³H/³He mean):")
@@ -91,15 +91,15 @@ def main() -> int:
         "Cayley A^(A−2)": lambda a: a ** (a - 2),
     }
     for name, f in cands.items():
-        row = "  ".join(f"A={a}:{float(obs[a]):.2f}/{f(a)}" for a in (2, 3, 4))
+        row = "  ".join(f"A={a}:{mp.nstr(obs[a], 4)}/{f(a)}" for a in (2, 3, 4))
         # a clean hit = all three within 10% (excluding the flagged deuteron)
-        hits34 = all(abs(float(obs[a]) - f(a)) / f(a) < 0.10 for a in (3, 4) if f(a))
+        hits34 = all(abs(obs[a] - f(a)) / f(a) < mp.mpf("0.10") for a in (3, 4) if f(a))
         print(f"     {name:<16} {row}   {'✓ A=3,4 within 10%' if hits34 else '✗'}")
 
     print("\n### Verdict — M_n(A)")
     print("  • ROBUST (derived): the multiplicity M_n(A) is ISOSPIN-INDEPENDENT —")
-    print(f"    the {float(split_V)*100:.0f}% volume split explains ~all of the {float(split_B)*100:.0f}% binding")
-    print(f"    split, leaving M isospin-residual {float(split_M)*100:.1f}%. This VALIDATES the")
+    print(f"    the {mp.nstr(split_V*100, 3)}% volume split explains ~all of the {mp.nstr(split_B*100, 3)}% binding")
+    print(f"    split, leaving M isospin-residual {mp.nstr(split_M*100, 3)}%. This VALIDATES the")
     print("    option-1 picture: isospin lives entirely in the link volume, and M_n(A)")
     print("    is a pure (n,A) combinatorial count.")
     print("  • OPEN (not fitted): the closed form of M_n(A) is NOT pinned by 3 light")
@@ -115,17 +115,17 @@ def main() -> int:
             wb.set_description(
                 "Body-order multiplicity M_n(A) of the θ_λ weight w_n=M_n(A)·Vol_n. "
                 "ROBUST: M is isospin-independent (volume explains ~all the ³H/³He split, "
-                f"M residual {float(split_M)*100:.1f}%), validating volume-as-isospin-carrier. "
+                f"M residual {mp.nstr(split_M*100, 3)}%), validating volume-as-isospin-carrier. "
                 "OPEN: closed form not pinned by 3 anchors (M_3≈(A−1)! is one coincidence, "
                 "not a derivation); needs per-n-body sub-link decomposition. No fit.")
-            wb.add_data("M_A_A", {K: float(M[K]) for K in M})
-            wb.add_data("isospin_split", {"binding": float(split_B), "volume": float(split_V),
-                                          "multiplicity_residual": float(split_M)})
+            wb.add_data("M_A_A", {K: mp.nstr(M[K], 25) for K in M})
+            wb.add_data("isospin_split", {"binding": mp.nstr(split_B, 25), "volume": mp.nstr(split_V, 25),
+                                          "multiplicity_residual": mp.nstr(split_M, 25)})
             wb.add_assertion(
                 name="multiplicity_is_isospin_independent",
                 computed=str(int(iso_indep)), expected="1", tolerance=0,
-                source=(f"³H/³He multiplicity residual {float(split_M)*100:.1f}% (< 5%) after "
-                        f"dividing out the {float(split_V)*100:.0f}% volume split — isospin is in "
+                source=(f"³H/³He multiplicity residual {mp.nstr(split_M*100, 3)}% (< 5%) after "
+                        f"dividing out the {mp.nstr(split_V*100, 3)}% volume split — isospin is in "
                         "the volume; M_n(A) is a pure (n,A) count. Closed form left OPEN (no fit)."))
             out = wb.save()
             print(f"\nWitness: {out}")
