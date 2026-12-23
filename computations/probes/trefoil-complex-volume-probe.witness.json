@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python (stdlib decimal, 60 dps)",
-  "computedAt": "2026-12-22T16:41:39.616066+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2026-12-23T00:53:41.428074+00:00",
+  "commitSha": "5482cbdc8f86ef962f8e0cefe281b83480370d40",
   "assertions": [
     {
       "name": "trefoil_markov_trace_nonzero",
@@ -29,8 +29,8 @@
   "durationMs": 0,
   "computation": "trefoil-complex-volume-probe",
   "scriptFile": "trefoil_complex_volume_probe.py",
-  "scriptHash": "37fd6fd0fa5c",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "0f7d5dc91cce",
+  "scriptCommitSha": "5482cbdc8f86ef962f8e0cefe281b83480370d40",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 30,

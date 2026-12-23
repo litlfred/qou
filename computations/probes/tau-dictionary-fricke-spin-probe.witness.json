@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-24T00:42:15.286692+00:00",
-  "commitSha": "8c062ae7269528dc829214939da5027fd85bb3f2",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:53:38.240949+00:00",
+  "commitSha": "5482cbdc8f86ef962f8e0cefe281b83480370d40",
   "assertions": [
     {
       "name": "cusp_coefficients_exact",
@@ -13,26 +13,26 @@
     },
     {
       "name": "cusp_form_matches_eta_product_both_pins",
-      "computed": "4.80199e-119",
+      "computed": "4.80199000000000000000000000000000000000000000000000000000000e-119",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-60",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-60",
       "source": "t5(i|ln q0|/(2pi)) direct eta-product vs 125*qt*sum(c_k qt^k) at dps 120, both q0 pins — the nome dictionary is exponentially cusp-suppressed at theorem level."
     },
     {
       "name": "fricke_fixed_point_exact_value",
-      "computed": "1.44890865261227397880145908654204668490920499170226211033321838238968e-70",
+      "computed": "1.44890865261227397880145908654204668490920499170226211033322e-70",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-40",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40",
       "source": "|t5(i/sqrt5) - 5*sqrt5| (Fricke-fixed => t5^2 = 125)."
     },
     {
       "name": "w5_circle_family_excluded",
-      "computed": "4.9842457649862224870770192577046405960876651714557816595462712354205e-68",
+      "computed": "4.98424576498622248707701925770464059608766517145578165954627e-68",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-40",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40",
       "source": "||t5|^2 - 125| on the bar<->Fricke-equivariant circle family (both pins) — |t5| = 5*sqrt5 != 10 excludes every parametrization of the W5-fixed circle (proved invariant)."
     },
     {
@@ -53,11 +53,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2324,
+  "durationMs": 16008,
   "computation": "tau-dictionary-fricke-spin-probe",
   "scriptFile": "tau_dictionary_fricke_spin_probe.py",
-  "scriptHash": "7860c4eaa900",
-  "scriptCommitSha": "8c062ae7269528dc829214939da5027fd85bb3f2",
+  "scriptHash": "da91a4b4faf8",
+  "scriptCommitSha": "5482cbdc8f86ef962f8e0cefe281b83480370d40",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -65,14 +65,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

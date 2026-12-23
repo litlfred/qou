@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T18:50:27.732290+00:00",
-  "commitSha": "e5cf0d4e4b6f0bfbb0d04a5ef3a892c7e859ce14",
+  "computedAt": "2026-12-23T00:53:47.592691+00:00",
+  "commitSha": "5482cbdc8f86ef962f8e0cefe281b83480370d40",
   "assertions": [
     {
       "name": "S_REEB_PLANCK (s_*) is mpf",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 65,
   "computation": "uic-float64-excision",
   "scriptFile": "uic_float64_excision_probe.py",
-  "scriptHash": "1369bc185ded",
-  "scriptCommitSha": "e5cf0d4e4b6f0bfbb0d04a5ef3a892c7e859ce14",
+  "scriptHash": "3a4baed73154",
+  "scriptCommitSha": "5482cbdc8f86ef962f8e0cefe281b83480370d40",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
