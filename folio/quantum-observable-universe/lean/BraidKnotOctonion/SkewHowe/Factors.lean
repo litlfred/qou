@@ -10,13 +10,14 @@ range of the idempotent of `T`.
 
 * `trace_cartan_tabIdem`: the diagonal operator of `x_1, …, x_d` has the trace `s_λ(x_1, …, x_d)` on
   it, over every commutative ring in which `q` and every `1 - q^k`, `k ≠ 0`, are units;
-* over a field, for `q` not a root of unity, it is `0` exactly when `λ` has more than `d` rows
-  (`tabPart_eq_bot_iff`), and `U_q(gl_d)` carries every nonzero vector to every other
-  (`exists_move`).
+* `exists_move`: over the same rings, the operators that commute with the Hecke algebra carry a
+  vector `x` of the part to every vector of the part, as soon as a functional takes the value `1` at
+  `x`. Over a field this is every `x ≠ 0`, so the part is simple or `0`;
+* `tabPart_eq_bot_iff`: over a field, for `q` not a root of unity, it is `0` exactly when `λ` has
+  more than `d` rows.
 
-So it is the simple module of `U_q(gl_d)` with the character `s_λ`, or `0`.
-
-**Base ring (§7c).** Simplicity is a statement over a field.
+**Base ring (§7c).** A commutative ring, except in `tabPart_eq_bot_iff`, which takes the count of
+highest weight vectors from the field case.
 
 -- Ref: [cautis-kamnitzer-morrison2014] Theorem 4.2.2 (3).
 -/
@@ -76,101 +77,83 @@ theorem trace_cartan_tabIdem (hqi : q * qi = 1) (hq : GenericUnits q)
 
 end Character
 
-section Field
+section Units
 
-variable {K : Type*} [Field K] (p : K) (hp : p ≠ 0) (hp2 : NotRootOfUnity p) {d m : ℕ}
+variable {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1) (hq : GenericUnits q) {m : ℕ}
+variable {C : Type*} [AddCommGroup C] [Module R C] (ρ : Hecke R q qi m →ₐ[R] Module.End R C)
 
-/-- The idempotent of a tableau is the diagonal matrix unit of its block. -/
-theorem tabIdem_eq_unitA {lam : Nat.Partition (m + 1)} (T : Tab lam) :
-    tabIdem p p⁻¹ m T = unitA (AnyChar.heckeWedderburnF p hp hp2 m) lam T T := by
-  refine (AnyChar.heckeWedderburnF p hp hp2 m).injective ?_
-  rw [W_unitA]
-  funext mu
-  have h := congrFun (heckeBlocks_tabIdem p p⁻¹ (mul_inv_cancel₀ hp)
-    (notRootOfUnity_iff_genericUnits.1 hp2) m T) mu
-  have h' : AnyChar.heckeWedderburnF p hp hp2 m (tabIdem p p⁻¹ m T) mu
-      = LinearMap.toMatrixAlgEquiv' (heckeBlocks p p⁻¹ (mul_inv_cancel₀ hp)
-        (notRootOfUnity_iff_genericUnits.1 hp2) m (tabIdem p p⁻¹ m T) mu) :=
-    (LinearMap.toMatrixAlgEquiv'.apply_symm_apply _).symm
-  rw [h', h]
-  by_cases e : mu = lam
-  · subst e
-    rw [Pi.single_eq_same, Pi.single_eq_same]
-    ext i j
-    rw [LinearMap.toMatrixAlgEquiv'_apply, coordUnit, LinearMap.comp_apply, Matrix.single, Matrix.of_apply]
-    change (Pi.single T (if T = j then (1 : K) else 0) : Tab mu → K) i = _
-    by_cases h1 : i = T
-    · subst h1
-      rw [Pi.single_eq_same]
-      simp only [true_and]
-    · rw [Pi.single_eq_of_ne h1, if_neg fun h => h1 h.1.symm]
-  · rw [Pi.single_eq_of_ne e, Pi.single_eq_of_ne e, map_zero]
+include hqi hq
 
-variable (d) in
-/-- `E^λ_{bT}`, from the part of `T` to the multiplicity space. -/
-noncomputable abbrev unitOp {lam : Nat.Partition (m + 1)} (S T : Tab lam) :
-    Module.End K (Tensor K d (m + 1)) :=
-  Module.SplitIsotypic.E (AnyChar.heckeWedderburnF p hp hp2 m) (QuantumGL.rho d p hp m) lam S T
+/-- The parts of two tableaux of one shape vanish together. -/
+theorem tabPart_eq_bot_of {lam : Nat.Partition (m + 1)} (S T : Tab lam)
+    (h : tabPart ρ S = ⊥) : tabPart ρ T = ⊥ := by
+  set E := fun A B : Tab lam =>
+    (heckeBlocks q qi hqi hq m).symm (Pi.single lam (coordUnit R A B)) with hE
+  have h1 : ∀ A : Tab lam, tabIdem q qi m A = E A A := fun A =>
+    ((AlgEquiv.symm_apply_eq _).2 (heckeBlocks_tabIdem q qi hqi hq m A).symm).symm
+  have h2 : ∀ A B D : Tab lam, E A B * E B D = E A D := fun A B D => by
+    simp only [hE]
+    rw [← map_mul, ← Pi.single_mul, coordUnit_mul]
+  have h0 : ∀ z, ρ (E S S) z = 0 := fun z => by
+    have : ρ (tabIdem q qi m S) z ∈ tabPart ρ S := ⟨z, rfl⟩
+    rwa [h, Submodule.mem_bot, h1] at this
+  rw [Submodule.eq_bot_iff]
+  rintro _ ⟨z, rfl⟩
+  rw [h1, ← h2 T S T, ← h2 S S T, map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, h0,
+    map_zero]
 
-theorem unitOp_unitOp {lam : Nat.Partition (m + 1)} (S T U : Tab lam) (v) :
-    unitOp p hp hp2 d S T (unitOp p hp hp2 d T U v) = unitOp p hp hp2 d S U v :=
-  E_E_same _ _ lam S T U v
+/-- **The commutant moves a unimodular vector of a part to every vector of the part.** -/
+theorem exists_move {lam : Nat.Partition (m + 1)} {T : Tab lam} {x y : C} (hx : x ∈ tabPart ρ T)
+    (hy : y ∈ tabPart ρ T) (ψ : C →ₗ[R] R) (hψ : ψ x = 1) :
+    ∃ u ∈ Subalgebra.centralizer R (Set.range ρ), u x = y := by
+  set Q := heckeSplit hqi hq (Function.update (QuantumGL.baseTab m) lam T)
+  have hQ : leftPart ρ Q lam = tabPart ρ T := by
+    rw [leftPart, heckeSplit_e, Function.update_self]
+  refine ⟨rankOne ρ Q lam ⟨y, hQ ▸ hy⟩ (ψ ∘ₗ Submodule.subtype _),
+    (Subalgebra.mem_centralizer_iff R).2 ?_, ?_⟩
+  · rintro _ ⟨h, rfl⟩
+    exact (rankOne_commute ρ Q lam _ _ h).symm
+  · refine (rankOne_part ρ Q lam ⟨y, hQ ▸ hy⟩ ⟨x, hQ ▸ hx⟩ _).trans ?_
+    change ψ x • y = y
+    rw [hψ, one_smul]
 
-theorem mem_tabPart {lam : Nat.Partition (m + 1)} {T : Tab lam} {x : Tensor K d (m + 1)}
-    (hx : x ∈ tabPart (QuantumGL.rho d p hp m) T) : unitOp p hp hp2 d T T x = x := by
-  obtain ⟨w, rfl⟩ := hx
-  rw [tabIdem_eq_unitA p hp hp2]
-  exact unitOp_unitOp p hp hp2 T T T w
+end Units
 
-theorem unitOp_mem {lam : Nat.Partition (m + 1)} (S T : Tab lam) (x : Tensor K d (m + 1)) :
-    unitOp p hp hp2 d S T x ∈ tabPart (QuantumGL.rho d p hp m) S :=
-  ⟨unitOp p hp hp2 d S T x, by
-    rw [tabIdem_eq_unitA p hp hp2]; exact unitOp_unitOp p hp hp2 S S T x⟩
-
-theorem mult_eq (lam : Nat.Partition (m + 1)) : QuantumGL.mult d p hp hp2 m lam
-    = tabPart (QuantumGL.rho d p hp m) (QuantumGL.baseTab m lam) := by
-  rw [tabPart, tabIdem_eq_unitA p hp hp2]; rfl
-
-include hp2 in
-/-- The part of a tableau is `0` exactly when the shape has more than `d` rows. -/
-theorem tabPart_eq_bot_iff [NeZero d] {lam : Nat.Partition (m + 1)} (T : Tab lam) :
-    tabPart (QuantumGL.rho d p hp m) T = ⊥ ↔ d < (partitionShape lam).colLen 0 := by
-  rw [← QuantumGL.mult_eq_bot_iff_notRoot p hp hp2 m lam, mult_eq]
-  have key : ∀ S U : Tab lam, tabPart (QuantumGL.rho d p hp m) S = ⊥ →
-      tabPart (QuantumGL.rho d p hp m) U = ⊥ := by
-    intro S U h
-    rw [eq_bot_iff]
-    intro x hx
-    have h0 : unitOp p hp hp2 d S U x = 0 := by
-      have := unitOp_mem p hp hp2 S U x
-      rwa [h, Submodule.mem_bot] at this
-    rw [Submodule.mem_bot, ← mem_tabPart p hp hp2 hx, ← unitOp_unitOp p hp hp2 U S U, h0, map_zero]
-  exact ⟨key _ _, key _ _⟩
-
-include hp2 in
-/-- **The part of a tableau is a simple module**: `U_q(gl_d)` carries every nonzero vector to every
-other. -/
-theorem exists_move [NeZero d] {lam : Nat.Partition (m + 1)} {T : Tab lam} {x y : Tensor K d (m + 1)}
-    (hx : x ∈ tabPart (QuantumGL.rho d p hp m) T) (hy : y ∈ tabPart (QuantumGL.rho d p hp m) T)
-    (h0 : x ≠ 0) : ∃ u ∈ QuantumGL.uqImage d p m, u x = y := by
+/-- **Over a field, the part of a tableau is `0` exactly when the shape has more than `d` rows.** -/
+theorem tabPart_eq_bot_iff {K : Type*} [CommRing K] (hK : IsField K) {p pi : K} (hpi : p * pi = 1)
+    (hroot : ∀ k : ℕ, 0 < k → p ^ k ≠ 1) {d m : ℕ} [NeZero d] {lam : Nat.Partition (m + 1)} (T : Tab lam) :
+    tabPart (rhoGL (d := d) p pi hpi m) T = ⊥ ↔ d < (partitionShape lam).colLen 0 := by
+  letI := hK.toField
+  have hp2 : NotRootOfUnity p := fun k hk => hroot k hk
+  have hp : p ≠ 0 := left_ne_zero_of_mul_eq_one hpi
+  obtain rfl : pi = p⁻¹ := (inv_eq_of_mul_eq_one_right hpi).symm
+  have hg : GenericUnits p := notRootOfUnity_iff_genericUnits.1 hp2
+  set W := AnyChar.heckeWedderburnF p hp hp2 m
   set b := QuantumGL.baseTab m lam
-  have hU := QuantumGL.uqImage_eq_centralizer_notRoot (d := d) p hp hp2 m
-  have back : ∀ z ∈ tabPart (QuantumGL.rho d p hp m) T,
-      unitOp p hp hp2 d T b (unitOp p hp hp2 d b T z) = z := fun z hz => by
-    rw [unitOp_unitOp, mem_tabPart p hp hp2 hz]
-  have hm : ∀ z, unitOp p hp hp2 d b T z ∈ QuantumGL.mult d p hp hp2 m lam := fun z => by
-    rw [mult_eq]; exact unitOp_mem p hp hp2 b T z
-  obtain ⟨u, hu, h1, -⟩ := QuantumGL.exists_uqImage_map hp hp2 hU ⟨_, hm x⟩ ⟨_, hm y⟩
-    fun h => h0 (by rw [← back x hx, show unitOp p hp hp2 d b T x = 0 from congrArg Subtype.val h,
-      map_zero])
-  refine ⟨u, hu, ?_⟩
-  have hc : ∀ z, u (unitOp p hp hp2 d T b z) = unitOp p hp hp2 d T b (u z) := fun z => by
-    have h2 := hu
-    rw [hU, Subalgebra.mem_centralizer_iff] at h2
-    exact (LinearMap.congr_fun (h2 _ ⟨_, rfl⟩) z).symm
-  rw [← back x hx, hc, show u (unitOp p hp hp2 d b T x) = unitOp p hp hp2 d b T y from h1,
-    back y hy]
-
-end Field
+  have hb : tabIdem p p⁻¹ m b = unitA W lam b b := by
+    refine W.injective ?_
+    rw [W_unitA]
+    funext mu
+    have h' : W (tabIdem p p⁻¹ m b) mu
+        = LinearMap.toMatrixAlgEquiv' (heckeBlocks p p⁻¹ hpi hg m (tabIdem p p⁻¹ m b) mu) :=
+      (LinearMap.toMatrixAlgEquiv'.apply_symm_apply _).symm
+    rw [h', heckeBlocks_tabIdem]
+    by_cases e : mu = lam
+    · subst e
+      rw [Pi.single_eq_same, Pi.single_eq_same]
+      ext i j
+      rw [LinearMap.toMatrixAlgEquiv'_apply]
+      change (Pi.single b (if b = j then (1 : K) else 0) : Tab mu → K) i
+        = if b = i ∧ b = j then (1 : K) else 0
+      by_cases h1 : i = b
+      · subst h1
+        rw [Pi.single_eq_same]
+        simp only [true_and]
+      · rw [Pi.single_eq_of_ne h1, if_neg fun h => h1 h.1.symm]
+    · rw [Pi.single_eq_of_ne e, Pi.single_eq_of_ne e, map_zero]
+  have hm : QuantumGL.mult d p hp hp2 m lam = tabPart (rhoGL (d := d) p p⁻¹ hpi m) b := by
+    rw [tabPart, hb]; rfl
+  rw [← QuantumGL.mult_eq_bot_iff_notRoot p hp hp2 m lam, hm]
+  exact ⟨tabPart_eq_bot_of hpi hg _ _ _, tabPart_eq_bot_of hpi hg _ _ _⟩
 
 end QOU.SkewHowe

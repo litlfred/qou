@@ -9,8 +9,8 @@ import Mathlib.RingTheory.TensorProduct.Basic
 
 * `baseChange`: `S ⊗_R QExt q n m ≃ QExt q_S n m` for every `R`-algebra `S`, where `q_S` is the image
   of `q`. With `S = R / (q - 1)` the right-hand side is the algebra at `q = 1`.
-* `classical`: `QExt 1 n m` is the exterior algebra of `R^n ⊗ R^m`, with `z_{ij} ↦ e_i ⊗ e_j`.
-* `classical_derivation`: an operator that satisfies the product rule and acts on the generators by
+* `toExterior`: `QExt 1 n m` is the exterior algebra of `R^n ⊗ R^m`, with `z_{ij} ↦ e_i ⊗ e_j`.
+* `toExterior_derivation`: an operator that satisfies the product rule and acts on the generators by
   `f` corresponds to `v_1 ∧ ⋯ ∧ v_K ↦ ∑_k v_1 ∧ ⋯ ∧ f v_k ∧ ⋯ ∧ v_K`.
 
 ## Base ring (§7c)
@@ -176,10 +176,9 @@ theorem IsQExt.anticomm {z : Fin n → Fin m → A} (h : IsQExt (1 : Rˣ) z) (i 
   · rw [add_comm]; exact key l i p j hil
 
 /-- A combination of anticommuting elements of square zero has square zero. -/
-theorem sq_sum_eq_zero {X : Type*} (s : Finset X) (z : X → A) (c : X → R)
+theorem sq_sum_eq_zero {X : Type*} [DecidableEq X] (s : Finset X) (z : X → A) (c : X → R)
     (h2 : ∀ x, z x * z x = 0) (h : ∀ x y, z x * z y + z y * z x = 0) :
     (∑ x ∈ s, c x • z x) * ∑ x ∈ s, c x • z x = 0 := by
-  classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert a s ha ih =>
@@ -229,7 +228,7 @@ theorem genMap_sq (v : (Fin n → R) ⊗[R] (Fin m → R)) : genMap R n m v * ge
 
 variable (R n m) in
 /-- **At `q = 1` the quantum exterior algebra is the exterior algebra of `R^n ⊗ R^m`.** -/
-noncomputable def classical :
+noncomputable def toExterior :
     QExt (1 : Rˣ) n m ≃ₐ[R] ExteriorAlgebra R ((Fin n → R) ⊗[R] (Fin m → R)) :=
   AlgEquiv.ofAlgHom (lift isQExt_exterior) (ExteriorAlgebra.lift R ⟨genMap R n m, genMap_sq⟩)
     (ExteriorAlgebra.hom_ext ((tensorBasis R n m).ext fun p => by
@@ -238,40 +237,40 @@ noncomputable def classical :
     (algHom_ext fun i j => by
       rw [AlgHom.comp_apply, lift_gen, ExteriorAlgebra.lift_ι_apply, genMap_basis, AlgHom.id_apply])
 
-@[simp] theorem classical_gen (i : Fin n) (j : Fin m) :
-    classical R n m (gen 1 i j) = ExteriorAlgebra.ι R (Pi.single i 1 ⊗ₜ Pi.single j 1) := by
+@[simp] theorem toExterior_gen (i : Fin n) (j : Fin m) :
+    toExterior R n m (gen 1 i j) = ExteriorAlgebra.ι R (Pi.single i 1 ⊗ₜ Pi.single j 1) := by
   rw [← tensorBasis_apply (i, j)]
   exact lift_gen isQExt_exterior i j
 
-theorem classical_genMap (v : (Fin n → R) ⊗[R] (Fin m → R)) :
-    classical R n m (genMap R n m v) = ExteriorAlgebra.ι R v := by
+theorem toExterior_genMap (v : (Fin n → R) ⊗[R] (Fin m → R)) :
+    toExterior R n m (genMap R n m v) = ExteriorAlgebra.ι R v := by
   rw [← AlgEquiv.eq_symm_apply]
   exact (ExteriorAlgebra.lift_ι_apply R _ genMap_sq v).symm
 
 /-- **An operator with the product rule acts on a product of vectors by the sum over the factors.** -/
-theorem classical_derivation (D : Module.End R (QExt (1 : Rˣ) n m))
+theorem toExterior_derivation (D : Module.End R (QExt (1 : Rˣ) n m))
     (f : Module.End R ((Fin n → R) ⊗[R] (Fin m → R))) (h1 : D 1 = 0)
     (hD : ∀ a b, D (a * b) = a * D b + D a * b)
-    (hf : ∀ i j, classical R n m (D (gen 1 i j))
+    (hf : ∀ i j, toExterior R n m (D (gen 1 i j))
       = ExteriorAlgebra.ι R (f (Pi.single i 1 ⊗ₜ Pi.single j 1)))
     {K : ℕ} (v : Fin K → (Fin n → R) ⊗[R] (Fin m → R)) :
-    classical R n m (D ((classical R n m).symm (ExteriorAlgebra.ιMulti R K v)))
+    toExterior R n m (D ((toExterior R n m).symm (ExteriorAlgebra.ιMulti R K v)))
       = ∑ k, ExteriorAlgebra.ιMulti R K (Function.update v k (f (v k))) := by
-  have hι : ∀ v, classical R n m (D (genMap R n m v)) = ExteriorAlgebra.ι R (f v) := by
+  have hι : ∀ v, toExterior R n m (D (genMap R n m v)) = ExteriorAlgebra.ι R (f v) := by
     intro v
-    suffices H : (classical R n m).toLinearMap ∘ₗ D ∘ₗ genMap R n m = ExteriorAlgebra.ι R ∘ₗ f from
+    suffices H : (toExterior R n m).toLinearMap ∘ₗ D ∘ₗ genMap R n m = ExteriorAlgebra.ι R ∘ₗ f from
       LinearMap.congr_fun H v
     refine (tensorBasis R n m).ext fun p => ?_
     rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply, genMap_basis,
       tensorBasis_apply]
     exact hf p.1 p.2
-  have hs : ∀ v, (classical R n m).symm (ExteriorAlgebra.ι R v) = genMap R n m v := fun v => by
-    rw [AlgEquiv.symm_apply_eq, classical_genMap]
+  have hs : ∀ v, (toExterior R n m).symm (ExteriorAlgebra.ι R v) = genMap R n m v := fun v => by
+    rw [AlgEquiv.symm_apply_eq, toExterior_genMap]
   induction K with
   | zero => simp [h1]
   | succ K ih =>
     rw [ExteriorAlgebra.ιMulti_succ_apply, map_mul, hs, hD, map_add, map_mul, map_mul, hι, ih,
-      classical_genMap, AlgEquiv.apply_symm_apply, Fin.sum_univ_succ, add_comm]
+      toExterior_genMap, AlgEquiv.apply_symm_apply, Fin.sum_univ_succ, add_comm]
     congr 1
     · rw [ExteriorAlgebra.ιMulti_succ_apply, Function.update_self]
       congr 2
@@ -283,16 +282,16 @@ theorem classical_derivation (D : Module.End R (QExt (1 : Rˣ) n m))
       simp only [Matrix.vecTail, Function.comp_apply, Function.update_apply, Fin.succ_inj]
 
 /-- An algebra map that scales the generators is the exterior power of the map on the vectors. -/
-theorem classical_map (D : QExt (1 : Rˣ) n m →ₐ[R] QExt (1 : Rˣ) n m)
+theorem toExterior_map (D : QExt (1 : Rˣ) n m →ₐ[R] QExt (1 : Rˣ) n m)
     (f : Module.End R ((Fin n → R) ⊗[R] (Fin m → R)))
-    (hf : ∀ i j, classical R n m (D (gen 1 i j))
+    (hf : ∀ i j, toExterior R n m (D (gen 1 i j))
       = ExteriorAlgebra.ι R (f (Pi.single i 1 ⊗ₜ Pi.single j 1))) (a : QExt (1 : Rˣ) n m) :
-    classical R n m (D a) = ExteriorAlgebra.map f (classical R n m a) := by
-  suffices H : (classical R n m).toAlgHom.comp D
-      = (ExteriorAlgebra.map f).comp (classical R n m).toAlgHom from AlgHom.congr_fun H a
+    toExterior R n m (D a) = ExteriorAlgebra.map f (toExterior R n m a) := by
+  suffices H : (toExterior R n m).toAlgHom.comp D
+      = (ExteriorAlgebra.map f).comp (toExterior R n m).toAlgHom from AlgHom.congr_fun H a
   refine algHom_ext fun i j => ?_
-  change classical R n m (D (gen 1 i j)) = ExteriorAlgebra.map f (classical R n m (gen 1 i j))
-  rw [hf, classical_gen, ExteriorAlgebra.map_apply_ι]
+  change toExterior R n m (D (gen 1 i j)) = ExteriorAlgebra.map f (toExterior R n m (gen 1 i j))
+  rw [hf, toExterior_gen, ExteriorAlgebra.map_apply_ι]
 
 end One
 

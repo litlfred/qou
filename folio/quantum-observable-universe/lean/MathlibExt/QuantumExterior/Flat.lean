@@ -18,7 +18,8 @@ parameter: `q = 1` gives the classical algebra (`q = 1` is allowed here).
 (`transpose`), so the algebra of one column is the algebra of one row, and `mulEquiv` reduces it to
 one generator with `z² = 0`.
 
--- Ref: [cautis-kamnitzer-morrison2014] §4.2 (the source cites Berenstein–Zwicknagl, Prop 2.33).
+-- Ref: [cautis-kamnitzer-morrison2014] §4.2; the source credits the statement to Berenstein and
+Zwicknagl.
 -/
 
 set_option autoImplicit false

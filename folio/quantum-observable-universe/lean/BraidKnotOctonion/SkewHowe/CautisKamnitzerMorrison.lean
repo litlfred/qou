@@ -75,43 +75,43 @@ theorem colK_one (a : QExt (1 : Sˣ) n m) : colK 1 (fun _ => 1) a = a :=
   AlgHom.congr_fun (algHom_ext (g := AlgHom.id S _) fun i j => by simp) a
 
 /-- At `q = 1` the Chevalley operators of the rows are the derivations of `e_s ↦ e_t`. -/
-theorem classical_rowOp (μ : Move n) {K : ℕ} (v : Fin K → (Fin n → S) ⊗[S] (Fin m → S)) :
-    classical S n m (rowOp μ ((classical S n m).symm (ExteriorAlgebra.ιMulti S K v)))
+theorem toExterior_rowOp (μ : Move n) {K : ℕ} (v : Fin K → (Fin n → S) ⊗[S] (Fin m → S)) :
+    toExterior S n m (rowOp μ ((toExterior S n m).symm (ExteriorAlgebra.ιMulti S K v)))
       = ∑ k, ExteriorAlgebra.ιMulti S K
           (Function.update v k (TensorProduct.map (unitMapEnd S μ) 1 (v k))) :=
-  classical_derivation _ _ (rowOp_one μ)
+  toExterior_derivation _ _ (rowOp_one μ)
     (fun a b => by rw [rowOp_mul, wt_one, rowK_one])
     (fun i j => by
       rw [rowOp_gen, TensorProduct.map_tmul, unitMapEnd_single]
       split_ifs
-      · exact classical_gen _ _
+      · exact toExterior_gen _ _
       · rw [map_zero, TensorProduct.zero_tmul, map_zero]) v
 
 /-- At `q = 1` the Chevalley operators of the columns are the derivations of `e_s ↦ e_t`. -/
-theorem classical_colOp (μ : Move m) {K : ℕ} (v : Fin K → (Fin n → S) ⊗[S] (Fin m → S)) :
-    classical S n m (colOp 1 μ ((classical S n m).symm (ExteriorAlgebra.ιMulti S K v)))
+theorem toExterior_colOp (μ : Move m) {K : ℕ} (v : Fin K → (Fin n → S) ⊗[S] (Fin m → S)) :
+    toExterior S n m (colOp 1 μ ((toExterior S n m).symm (ExteriorAlgebra.ιMulti S K v)))
       = ∑ k, ExteriorAlgebra.ιMulti S K
           (Function.update v k (TensorProduct.map 1 (unitMapEnd S μ) (v k))) :=
-  classical_derivation _ _ (colOp_one 1 μ)
+  toExterior_derivation _ _ (colOp_one 1 μ)
     (fun a b => by rw [colOp_mul, wt_one, colK_one])
     (fun i j => by
       rw [colOp_gen, TensorProduct.map_tmul, unitMapEnd_single]
       split_ifs
-      · exact classical_gen _ _
+      · exact toExterior_gen _ _
       · rw [map_zero, TensorProduct.tmul_zero, map_zero]) v
 
-theorem classical_rowK (c : Fin n → S) (a : QExt (1 : Sˣ) n m) :
-    classical S n m (rowK c a)
-      = ExteriorAlgebra.map (TensorProduct.map (diagEnd c) 1) (classical S n m a) :=
-  classical_map _ _ (fun i j => by
-    rw [rowK_gen, map_smul, classical_gen, TensorProduct.map_tmul, diagEnd_single,
+theorem toExterior_rowK (c : Fin n → S) (a : QExt (1 : Sˣ) n m) :
+    toExterior S n m (rowK c a)
+      = ExteriorAlgebra.map (TensorProduct.map (diagEnd c) 1) (toExterior S n m a) :=
+  toExterior_map _ _ (fun i j => by
+    rw [rowK_gen, map_smul, toExterior_gen, TensorProduct.map_tmul, diagEnd_single,
       ← TensorProduct.smul_tmul', map_smul]; rfl) a
 
-theorem classical_colK (c : Fin m → S) (a : QExt (1 : Sˣ) n m) :
-    classical S n m (colK 1 c a)
-      = ExteriorAlgebra.map (TensorProduct.map 1 (diagEnd c)) (classical S n m a) :=
-  classical_map _ _ (fun i j => by
-    rw [colK_gen, map_smul, classical_gen, TensorProduct.map_tmul, diagEnd_single,
+theorem toExterior_colK (c : Fin m → S) (a : QExt (1 : Sˣ) n m) :
+    toExterior S n m (colK 1 c a)
+      = ExteriorAlgebra.map (TensorProduct.map 1 (diagEnd c)) (toExterior S n m a) :=
+  toExterior_map _ _ (fun i j => by
+    rw [colK_gen, map_smul, toExterior_gen, TensorProduct.map_tmul, diagEnd_single,
       TensorProduct.tmul_smul, map_smul]; rfl) a
 
 variable {A : Type*} [CommRing A] [Algebra A S]
@@ -181,15 +181,15 @@ theorem specialization (t : Aˣ) (ht : algebraMap A S t = 1) :
       baseChange_rowK S t, baseChange_colK t⟩
   generalize unitMap S t = u at h1 B b1 b2 b3 b4 b5
   subst h1
-  refine ⟨B.trans (classical S n m), fun i j => ?_, fun μ a K v h => ?_, fun μ a K v h => ?_,
+  refine ⟨B.trans (toExterior S n m), fun i j => ?_, fun μ a K v h => ?_, fun μ a K v h => ?_,
     fun c a => ?_, fun c a => ?_⟩
-  · rw [AlgEquiv.trans_apply, b1, classical_gen]
+  · rw [AlgEquiv.trans_apply, b1, toExterior_gen]
   · rw [AlgEquiv.trans_apply] at h ⊢
-    rw [b2, ← classical_rowOp, ← h, AlgEquiv.symm_apply_apply]
+    rw [b2, ← toExterior_rowOp, ← h, AlgEquiv.symm_apply_apply]
   · rw [AlgEquiv.trans_apply] at h ⊢
-    rw [b3, ← classical_colOp, ← h, AlgEquiv.symm_apply_apply]
-  · rw [AlgEquiv.trans_apply, AlgEquiv.trans_apply, b4, classical_rowK]
-  · rw [AlgEquiv.trans_apply, AlgEquiv.trans_apply, b5, classical_colK]
+    rw [b3, ← toExterior_colOp, ← h, AlgEquiv.symm_apply_apply]
+  · rw [AlgEquiv.trans_apply, AlgEquiv.trans_apply, b4, toExterior_rowK]
+  · rw [AlgEquiv.trans_apply, AlgEquiv.trans_apply, b5, toExterior_colK]
 
 end One
 
@@ -250,21 +250,11 @@ theorem isWeyl_tabPart (hL : IsField L) (hq : ∀ k : ℕ, 0 < k → (q : L) ^ k
     rintro rfl x; exact funext fun c => (c 0).elim0
   refine ⟨fun u hu x hx => ?_, fun x hx hne y hy => ?_, ?_, fun c h => ?_⟩
   · exact (onPart q ⟨u, uqTensor_le q G hu⟩ T ⟨x, hx⟩).2
-  · rcases Nat.eq_zero_or_pos d with hd | hd
-    · exact absurd (h0 hd x) hne
-    · haveI : NeZero d := ⟨hd.ne'⟩
-      have key : ∀ (qi : L) (h : ((q⁻¹ : Lˣ) : L) * qi = 1),
-          x ∈ tabPart (rhoGL (d := d) ((q⁻¹ : Lˣ) : L) qi h r) T →
-          y ∈ tabPart (rhoGL (d := d) ((q⁻¹ : Lˣ) : L) qi h r) T →
-          ∃ u ∈ Subalgebra.centralizer L
-            (Set.range (rhoGL (d := d) ((q⁻¹ : Lˣ) : L) qi h r)), u x = y := by
-        intro qi h hx hy
-        obtain rfl : qi = (((q⁻¹ : Lˣ) : L))⁻¹ := (inv_eq_of_mul_eq_one_right h).symm
-        obtain ⟨u, hu, e⟩ := exists_move _ (Units.ne_zero _) hp hx hy hne
-        rw [QuantumGL.uqImage_eq_centralizer_notRoot _ (Units.ne_zero _) hp] at hu
-        exact ⟨u, hu, e⟩
-      obtain ⟨u, hu, e⟩ := key _ q.inv_mul hx hy
-      exact ⟨u, braidComm_le hL hq hG hu, e⟩
+  · obtain ⟨c, hc⟩ := Function.ne_iff.1 hne
+    obtain ⟨r, hr⟩ := hL.mul_inv_cancel hc
+    obtain ⟨u, hu, e⟩ := exists_move q.inv_mul hg (rhoInv q d _) hx hy (r • LinearMap.proj c)
+      (by rw [LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul, mul_comm]; exact hr)
+    exact ⟨u, braidComm_le hL hq hG hu, e⟩
   · rcases Nat.eq_zero_or_pos d with hd | hd
     · have h1 : tabPart (rhoInv q d r) T = ⊥ := (Submodule.eq_bot_iff _).2 fun x _ => h0 hd x
       refine iff_of_true h1 ?_
@@ -274,13 +264,7 @@ theorem isWeyl_tabPart (hL : IsField L) (hq : ∀ k : ℕ, 0 < k → (q : L) ^ k
       obtain ⟨⟨i, j⟩, hij⟩ := Finset.card_pos.1 hc
       exact (partitionShape lam).up_left_mem (Nat.zero_le i) (Nat.zero_le j) hij
     · haveI : NeZero d := ⟨hd.ne'⟩
-      have key : ∀ (qi : L) (h : ((q⁻¹ : Lˣ) : L) * qi = 1),
-          tabPart (rhoGL (d := d) ((q⁻¹ : Lˣ) : L) qi h r) T = ⊥
-            ↔ d < (partitionShape lam).colLen 0 := by
-        intro qi h
-        obtain rfl : qi = (((q⁻¹ : Lˣ) : L))⁻¹ := (inv_eq_of_mul_eq_one_right h).symm
-        exact tabPart_eq_bot_iff _ (Units.ne_zero _) hp T
-      exact key _ q.inv_mul
+      exact tabPart_eq_bot_iff hL q.inv_mul hp T
   · refine (QuantumGL.trace_restrict_range_of_idempotent (rhoInv q d r (tabIdem _ _ r T))
       (cartanEnd c) ?_ ?_ h).trans (trace_cartan_tabIdem q.inv_mul hg T c)
     · rw [← map_mul, tabIdem_mul_self hg]
