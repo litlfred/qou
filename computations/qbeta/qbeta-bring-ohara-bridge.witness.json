@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T16:31:00.198655+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T20:33:08.190865+00:00",
+  "commitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
   "assertions": [
     {
       "name": "the_lattice_window_is_converged",
@@ -23,14 +23,14 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "three scales spanning 1e-1 to 1e3 agree to 2.216e-41 relative. Moebius energy is scale-invariant, so the ln q0 prefactor of the log-holonomy DROPS OUT. Consequence: this energy cannot be the 'evaluated at q_0' quantity the 2026-08-01 method redirect asked for -- it does not see q0 at all"
+      "source": "three scales spanning 1e-1 to 1e3 agree to 6.647e-41 relative. Moebius energy is scale-invariant, so the ln q0 prefactor of the log-holonomy DROPS OUT. Consequence: this energy cannot be the 'evaluated at q_0' quantity the 2026-08-01 method redirect asked for -- it does not see q0 at all"
     },
     {
       "name": "every_energy_is_non_negative",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "min over candidates = 22.4666084053. O'Hara energy is an integral of `1/d_ambient^2 - 1/d_arc^2` with `d_ambient <= d_arc` pointwise, so it cannot be negative. The first build of this probe returned ~-4e44 here -- catastrophic cancellation at the endpoints, where the integrand is analytically zero and was being evaluated as 1e80 - 1e80. This assertion and [C3] are what caught it"
+      "source": "min over candidates = 22.4667250109. O'Hara energy is an integral of `1/d_ambient^2 - 1/d_arc^2` with `d_ambient <= d_arc` pointwise, so it cannot be negative. The first build of this probe returned ~-4e44 here -- catastrophic cancellation at the endpoints, where the integrand is analytically zero and was being evaluated as 1e80 - 1e80. This assertion and [C3] are what caught it"
     },
     {
       "name": "the_cusp_torus_class_is_writhe_and_strands_only",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 69848,
+  "durationMs": 134,
   "computation": "qbeta-bring-ohara-bridge",
   "scriptFile": "qbeta_bring_ohara_bridge_probe.py",
-  "scriptHash": "0406617faf44",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "scriptHash": "4c277c76e716",
+  "scriptCommitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,
@@ -69,15 +69,12 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -100,7 +97,7 @@
           3
         ],
         "geodesic_length": "3.0",
-        "ohara_energy": "1228769.506253411292996958"
+        "ohara_energy": null
       },
       "sigma_1": {
         "writhe": 1,
@@ -109,7 +106,7 @@
           3
         ],
         "geodesic_length": "3.605551275463989293119221",
-        "ohara_energy": "66.32167843605995369595766"
+        "ohara_energy": "66.32146938384963711927372"
       },
       "sigma_1^-1": {
         "writhe": -1,
@@ -118,7 +115,7 @@
           3
         ],
         "geodesic_length": "2.645751311064590590501616",
-        "ohara_energy": "22.4666084053416493686167"
+        "ohara_energy": "22.46672501089288258703987"
       },
       "sigma_1 sigma_0": {
         "writhe": 2,
@@ -127,7 +124,7 @@
           3
         ],
         "geodesic_length": "4.358898943540673552236982",
-        "ohara_energy": "122.2055221072557798765323"
+        "ohara_energy": "122.2052030915961010977796"
       },
       "sigma_0 sigma_1": {
         "writhe": 2,
@@ -136,7 +133,7 @@
           3
         ],
         "geodesic_length": "4.358898943540673552236982",
-        "ohara_energy": "122.2055221072557798765323"
+        "ohara_energy": "122.2052030915961010977796"
       },
       "sigma_1 sigma_1": {
         "writhe": 2,
@@ -145,7 +142,7 @@
           3
         ],
         "geodesic_length": "4.358898943540673552236982",
-        "ohara_energy": "122.2055221072557798765323"
+        "ohara_energy": "122.2052030915961010977796"
       },
       "sigma_0 sigma_0 (LIVE)": {
         "writhe": 2,
@@ -154,7 +151,7 @@
           3
         ],
         "geodesic_length": "4.358898943540673552236982",
-        "ohara_energy": "122.2055221072557798765323"
+        "ohara_energy": "122.2052030915961010977796"
       }
     },
     "verdict": {

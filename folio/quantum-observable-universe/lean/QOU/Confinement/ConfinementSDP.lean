@@ -117,7 +117,7 @@ from the Lean residual PRs should I apply?": "Do all of these".
 The real program that `prop:confinement-sdp` describes is proved strongly dual
 over `ℝ` in `QOU.Mathlib.SDPStrongDuality.confinement_strong_duality`
 (`QOU/Core/SDPStrongDuality.lean`), and the block sibling
-`mass-theory/confinement-sdp.lean` instantiates it as `realConfinementSDP`. -/
+`mass-habiro-plancherel/confinement-sdp.lean` instantiates it as `realConfinementSDP`. -/
 
 /-- **The Slater hypothesis `slaterStrict` is still freely
     dischargeable — by a different route since 2026-09-07.**
