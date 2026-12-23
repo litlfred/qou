@@ -281,7 +281,8 @@ theorem sum_card_sphere_mul {n : ℕ} (hι : Fintype.card ι = n + 1) (M : ℕ) 
 open PowerSeries in
 /-- **The coordinator polynomial of `A_n`**: the generating function of the spheres is
 `(∑ₖ C(n, k)² xᵏ) / (1 - x)ⁿ`, for every `n`.
-Cited result: conway-sloane1997#equation:3.7; arxiv-0809.5123v1#theorem:13 -/
+Cited result: conway-sloane1997#equation:3.7
+Cited result: arxiv-0809.5123v1#theorem:13 -/
 theorem coordinator {n : ℕ} (hι : Fintype.card ι = n + 1) :
     (PowerSeries.mk fun m => ((sphere ι m).card : ℤ)) * (1 - X) ^ n =
       ∑ k ∈ range (n + 1), PowerSeries.C ((n.choose k : ℤ) ^ 2) * X ^ k := by

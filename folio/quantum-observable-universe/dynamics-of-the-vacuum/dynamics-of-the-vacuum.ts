@@ -85,6 +85,8 @@ export default chapter({
         "wz-eps-laplacian-vanishes-proof",
         "q-casimir-from-dilatation",
         "q-casimir-from-dilatation-proof",
+        "quantum-plane-invariant-form",
+        "quantum-plane-invariant-form-proof",
         "wz-laplacian-is-casimir",
       ],
     }),

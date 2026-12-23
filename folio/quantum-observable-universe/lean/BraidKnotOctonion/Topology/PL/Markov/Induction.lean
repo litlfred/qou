@@ -24,7 +24,8 @@ section
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {L L' : PolygonalLink ℝ E} {a b x : E}
 
 /-- **A Δ-move is flat only when it inserts a point of the edge.** -/
-theorem PolygonalLink.IsDelta.flat_or_frame (h : IsDelta L L' a b x) : x ∈ openSegment ℝ a b ∨ Frame a b x := by
+theorem PolygonalLink.IsDelta.flat_or_frame (h : IsDelta L L' a b x) :
+    x ∈ openSegment ℝ a b ∨ Frame ℝ a b x := by
   by_contra hc
   push_neg at hc
   obtain ⟨h1, h2⟩ := hc
