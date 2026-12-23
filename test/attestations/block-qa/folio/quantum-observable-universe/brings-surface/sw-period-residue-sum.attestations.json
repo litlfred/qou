@@ -372,6 +372,22 @@
         "reviewed_at": "2026-12-22T19:32:06.086Z",
         "reviewed_sha": "2f56ae3f01ae64c8b26e6f0e94152e8036435959",
         "notes": "Read the statement and the proof against QOU.Transcendental.Brings.SWPeriodResidueSum.sw_period_residue_sum (the library declaration that lean.ref names, not the older sibling file). (1) The displayed formula, for every closed piecewise C1 curve that avoids the poles; 'bounds a region containing exactly E' is winding number 1 on E and 0 on the other poles, as the proof says. (2) Residues of a form on P1 sum to zero. (3) Residue zero for a derivative. (4) Palindromic polynomial, six distinct roots, 2+4 position. (5) p(n) > 6 for n >= 5. Not in the Lean, and recorded in the status note: H_1(P1) = 0 and the decimal values 0.943 and 1.060. The proof steps are exists_decomposition, IsClosedCurve.integral_deriv, residue_theorem, sum_residues_eq_zero, isResidue_deriv."
+      },
+      {
+        "field_hash": {
+          "md": "8c8a09a7b836",
+          "ts": "b4d42971f17a",
+          "lean": "33fa7f3009fd",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ],
     "proof-rater-strategy-clarity": [

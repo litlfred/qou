@@ -330,6 +330,23 @@
         "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
         "evidence": "Statement (H3(q), (2,1) and both 1-dim characters, every braid word) matches c_equals_bar_H3 (c-equals-bar-iff-all-1dim.lean:172-181): Hecke quadratic/braid/inverse for gen, trace(eval q qi (conj w)) = trace(eval qi q w) via intertwiner P=diag(1,q^2) (P_eval_conj, P_mul_P), char1 identities for sigma->q and sigma->-qi. Over CommRing with q*qi=1, ring-first. Classification and general-n Tits extension are in remarks marked not formalised/cited. Narrative proof opens with the mechanism (conjugation by fixed P, traces invariant).",
         "notes": "Minor: char1_quadratic (1-dim reps satisfy the Hecke quadratic) is not a conjunct of c_equals_bar_H3; could be added."
+      },
+      {
+        "field_hash": {
+          "md": "295f0ffed197",
+          "ts": "92930f5099af",
+          "lean": "63bb4fdbcb64"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For every n and every partition, the character value of the inverted generators at q is the bar image of the character value, from the entrywise identity in the seminormal form. Lean: c_equals_bar: the same for every n and partition over a ring with the generic units, plus the H_3 statements. Independent reader 2026-12-23 checked the argument by hand and by exact/symbolic computation; corrections to wording applied.",
+        "notes": "Independent read by a reviewer agent that did not write the text; the wording defects it reported were repaired with its replacement wording.",
+        "reviewed_at": "2026-12-23T05:12:24.000Z",
+        "reviewed_sha": "bf3d4627b38efdea05359c04da268c8b7700bdae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-af49e6f5",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1346,6 +1363,25 @@
         "reviewed_at": "2026-11-21T13:18:37.000Z",
         "reviewed_sha": "9c43cdd0c038721f7a2df71ff6deeac806917dd9",
         "evidence": "Full re-read of the proposition at 9c43cdd0 (scoped to H_3(q) on (2,1) by the fix). No instance."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "295f0ffed197",
+          "ts": "92930f5099af",
+          "lean": "63bb4fdbcb64"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For every n and every partition, the character value of the inverted generators at q is the bar image of the character value, from the entrywise identity in the seminormal form. Lean: c_equals_bar: the same for every n and partition over a ring with the generic units, plus the H_3 statements. Independent reader 2026-12-23 checked the argument by hand and by exact/symbolic computation; corrections to wording applied.",
+        "notes": "Independent read by a reviewer agent that did not write the text; the wording defects it reported were repaired with its replacement wording.",
+        "reviewed_at": "2026-12-23T05:12:24.000Z",
+        "reviewed_sha": "bf3d4627b38efdea05359c04da268c8b7700bdae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-af49e6f5",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

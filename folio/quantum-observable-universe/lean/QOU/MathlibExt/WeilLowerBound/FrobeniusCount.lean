@@ -1,0 +1,97 @@
+import QOU.MathlibExt.WeilLowerBound.GaloisAction
+
+/-!
+# Counting Frobenius places of a Galois chart
+
+`frobCount k B f` is the number of maximal ideals `Q` of `B` at which the map `f` acts as the
+`q`-th power map, each counted with its degree `[B ⧸ Q : k]`. In the `AKLB` setting with
+`L / K` Galois, summing over the Galois group gives `[L : K]` times the number of maximal ideals
+of `A` with residue field `k` (`sum_frobCount`).
+-/
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+namespace GaloisCount
+
+/-- The Frobenius places of `f`, counted with degree. -/
+noncomputable def frobCount (k : Type*) [Field k] [Fintype k] (B : Type*) {L : Type*} [CommRing B]
+    [CommRing L] [Algebra B L] [Algebra k B] (f : L → L) : ℕ :=
+  ∑ᶠ (Q : Ideal B) (_ : Q ∈ {Q : Ideal B | Q.IsMaximal ∧ IsFrobOn k f Q}),
+    Module.finrank k (B ⧸ Q)
+
+section invariant
+
+variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
+variable {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
+  [Finite G] [Algebra.IsInvariant A B G]
+
+variable (G) in
+include G in
+/-- Finitely many primes over a prime: they form one orbit. -/
+theorem finite_primesOver (P : Ideal A) : (P.primesOver B).Finite := by
+  rcases (P.primesOver B).eq_empty_or_nonempty with h | ⟨Q, hQ⟩
+  · rw [h]; exact Set.finite_empty
+  · haveI := hQ.1
+    haveI := hQ.2
+    rw [← Algebra.IsInvariant.orbit_eq_primesOver A B G P Q]
+    exact Set.finite_range _
+
+end invariant
+
+variable (k : Type*) [Field k] [Fintype k]
+variable {A K L B : Type*} [CommRing A] [CommRing B] [Field K] [Field L]
+  [Algebra A K] [Algebra B L] [IsFractionRing A K] [IsFractionRing B L]
+  [Algebra A B] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L]
+  [IsIntegrallyClosed A] [IsIntegralClosure B A L] [FiniteDimensional K L] [IsGalois K L]
+  [Algebra k A] [Algebra k B] [IsScalarTower k A B] [IsDomain B] [NoZeroSMulDivisors A B]
+
+/-- The Frobenius places of an automorphism are finite in number. -/
+theorem finite_frob (Ps : Finset (Ideal A))
+    (hPs : ∀ P, P ∈ Ps ↔ P.IsMaximal ∧ Nat.card (A ⧸ P) = Fintype.card k) (σ : L ≃ₐ[K] L) :
+    {Q : Ideal B | Q.IsMaximal ∧ IsFrobOn k σ Q}.Finite := by
+  letI := galAction A K L B
+  haveI := smulCommClass_galAction A K L B
+  haveI := Algebra.isInvariant_of_isGalois A K L B
+  haveI := Algebra.IsInvariant.isIntegral A B (L ≃ₐ[K] L)
+  refine (Ps.finite_toSet.biUnion fun P _ => finite_primesOver (L ≃ₐ[K] L) (B := B) P).subset ?_
+  rintro Q ⟨hQ, hF⟩
+  haveI := hQ
+  have h := under_of_isFrobAt (A := A) ((isFrobAt_iff_on k σ Q).2 hF)
+  exact Set.mem_biUnion ((hPs _).2 h) ⟨hQ.isPrime, ⟨rfl⟩⟩
+
+/-- **The Galois count.** `Ps` is the finite set of maximal ideals of `A` with residue field
+`k`. Then `∑_{σ ∈ Gal(L/K)} frobCount σ = [L : K] · |Ps|`. -/
+theorem sum_frobCount [Fintype (L ≃ₐ[K] L)] (Ps : Finset (Ideal A))
+    (hPs : ∀ P, P ∈ Ps ↔ P.IsMaximal ∧ Nat.card (A ⧸ P) = Fintype.card k) :
+    ∑ σ : L ≃ₐ[K] L, frobCount k B (σ : L → L) = Module.finrank K L * Ps.card := by
+  letI := galAction A K L B
+  haveI := smulCommClass_galAction A K L B
+  haveI := Algebra.isInvariant_of_isGalois A K L B
+  haveI := Algebra.IsInvariant.isIntegral A B (L ≃ₐ[K] L)
+  have hWfin : {Q : Ideal B | Q.IsMaximal ∧ Q.under A ∈ Ps}.Finite := by
+    refine (Ps.finite_toSet.biUnion fun P _ => finite_primesOver (L ≃ₐ[K] L) (B := B) P).subset ?_
+    rintro Q ⟨hQ, hP⟩
+    exact Set.mem_biUnion hP ⟨hQ.isPrime, ⟨rfl⟩⟩
+  have hTfin : ∀ σ : L ≃ₐ[K] L, {Q : Ideal B | Q.IsMaximal ∧ IsFrobOn k σ Q}.Finite :=
+    finite_frob k Ps hPs
+  have key := sum_twisted_eq (k := k) (G := L ≃ₐ[K] L) Ps hWfin.toFinset hPs (fun Q => by simp)
+    (fun P hP => by
+      obtain ⟨hPm, -⟩ := (hPs P).1 hP
+      haveI := hPm
+      obtain ⟨Q, hQ, hQo⟩ := Ideal.exists_ideal_liesOver_maximal_of_isIntegral P B
+      exact ⟨Q, by simpa [← hQo.over] using ⟨hQ, hP⟩, hQo.over.symm⟩)
+    (fun σ => (hTfin σ).toFinset) (fun σ Q => by
+      rw [Set.Finite.mem_toFinset, Set.Finite.mem_toFinset, isFrobAt_iff_on]
+      constructor
+      · rintro ⟨hQ, hF⟩
+        haveI := hQ
+        exact ⟨⟨hQ, (hPs _).2 (under_of_isFrobAt (A := A) ((isFrobAt_iff_on k σ Q).2 hF))⟩, hF⟩
+      · rintro ⟨⟨hQ, -⟩, hF⟩
+        exact ⟨hQ, hF⟩)
+  rw [IsGalois.card_aut_eq_finrank] at key
+  rw [← key]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  exact finsum_mem_eq_finite_toFinset_sum _ (hTfin σ)
+
+end GaloisCount
