@@ -3435,6 +3435,8 @@ import QOU.Observations.ClassicalLimitStpart
 import QOU.Observations.ColouredLadderTwist
 import QOU.Observations.ConditionalRowConjectures
 import QOU.Observations.ConfinementLayerMullikenStoichiometry
+import QOU.Observations.CoulombGreenChirality
+import QOU.Observations.StaticLatticeReduction
 import QOU.Observations.CrossingChainTangentNumbers
 import QOU.Observations.CrossingEnergyBarSplit
 import QOU.Observations.DiophantineBirthday
@@ -6476,6 +6478,16 @@ import QOU.Transcendental.MathlibExt.LinearSimplexContinuity
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.SimplicialComplexEuler
 import QOU.Transcendental.MathlibExt.SimplicialPieceEuler
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.Basic
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.Compare
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.GaussianTransform
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.HeatIntegral
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.Pointwise
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.ShiftedSymbol
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.SymbolLower
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.TimeIntegral
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.TorusShift
 import QOU.Transcendental.MathlibExt.SimplicialPieceContractible
 import QOU.Transcendental.MathlibExt.FibreRestrictTrivial
 import QOU.Transcendental.MathlibExt.FibreEulerTriangulated
@@ -7878,6 +7890,8 @@ import QOU.Transcendental.Observations.collatz_three_forms_bridge
 import QOU.Transcendental.Observations.collatz_three_forms_bridge.QIntContactThresholdMemIoo
 import QOU.Transcendental.Observations.collatz_three_forms_bridge.AgreesWithLanded
 import QOU.Transcendental.Observations.h2_lp_dual_bindingReal
+import QOU.Transcendental.Observations.CoulombPiFactor
+import QOU.Transcendental.Observations.StaticStarGreen
 import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
 import QOU.Transcendental.QCalculus.BraidKnot.TowerRatioSign
