@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/straight-volume-fundamental-cycle",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/straight-volume-fundamental-cycle"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4a87bb0c15cb",
+          "ts": "167fce461cb2",
+          "lean": "b92930d9f198",
+          "lean_statement": "16113d50e2b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_tree": "adb7413df6b72cf0c2b6fba98a4ad543128fb7c4",
+        "evidence": "SECOND READING, after the fail at 6fcdb23a82. All four omissions are repaired, and the repairs were checked by hand against the Lean.\nSTATEMENT: agrees with MathlibExt.StraightDegree.Geom.Quot.exists_fundamental_volume, together with Geom.Full.exists_chart_quot (M is an n-manifold), Geom.svol_univ (integral of the degree = orientation times measure of the hull) and Geom.Cover.exists_orientation (uniqueness in item 2). The new definition of a small positive simplex is Geom.Marks: faces in the hulls of their vertices, x in the hull and off the faces, orientation +1 (with x in the hull this is degree 1 at x), image and hull in an open set on which p is injective. Item 1 now speaks of a set with one point of each fibre, which is what the Lean gives. The hyperboloid is moved to height 1 along rays, which is a geometry in the sense of the text.\nPROOF. Step 1: the case where all coefficients of the relation vanish is covered. Step 2: additivity is stated for disjoint measurable sets. Step 3: existence (Full.exists_small); the degree of a chain of class zero vanishes at points arbitrarily near x, off the exceptional hyperplanes (Full.exists_generic, degGerm_eq_zero); the degree of tau is 1 near x (isOpen_dg); generation through a residue field (isUnit_class); w = 1 (class_eq). Step 4: flat means degree zero everywhere, the hull of a tuple that is not flat is the set where the degree is not zero, and the faces are found by replacing a vertex (DegSym.hull_face); local consistency and uniqueness (exists_orientation). Steps 5 to 7 are as at the first reading, where they were found right, apart from the words on additivity in Step 6.\nOPTIONAL, not needed for the pass: Step 3 can say that the vertices of the small linear simplex are numbered so that its orientation is +1.\nNOT FORMALISED, and the authorNote says so: the hyperbolic example, the bound v_3 for simplices of H^3, and the last inequality, which is cited.\nCOMPILED: the three files changed since 6fcdb23a82 are the text and the block manifest, no Lean. At that commit FundamentalVolume and the 43 modules in its cone that were not already built compiled with no error; #print axioms of exists_fundamental_volume, exists_chart_quot, exists_orientation and svol_univ: propext, Classical.choice, Quot.sound. NOT compiled: the root QOU.lean and the Euclidean modules. NOT checked: the entries thurston1978 and gromov1982 against the sources.\nINDEPENDENCE: the reviewer wrote FundamentalClass.lean and the local homology files that this theorem uses, but no part of the StraightDegree files or of the text."
+      }
+    ]
+  }
+}
