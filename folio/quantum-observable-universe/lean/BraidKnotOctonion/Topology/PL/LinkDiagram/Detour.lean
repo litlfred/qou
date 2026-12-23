@@ -87,7 +87,7 @@ variable {D} {A : Finset X} {ε : X → Bool} {k : V → ℝ} {x : X} {q : ℝ �
 theorem edgeSystem_detour (hx : x ∈ A) (hk : D.Fits (A.erase x) ε k)
     (hq : q ∈ segment ℝ (D.r (D.a x)) (D.r (D.σ (D.a x)))) (hq' : side (D.r (D.c x)) (D.r (D.σ (D.c x))) q = 0)
     (hc : l < k (D.c x)) (hd : l < k (D.σ (D.c x))) :
-    EdgeSystem (D.detS k (above q l)) (D.detT A x k (above q l)) := by
+    EdgeSystem ℝ (D.detS k (above q l)) (D.detT A x k (above q l)) := by
   have hX := D.cross x
   have hna := next_a (D := D) hx
   have hnc := next_c (D := D) hx
@@ -269,7 +269,7 @@ theorem exists_detour (hx : x ∈ A) (hk : D.Fits (A.erase x) ε k)
   obtain ⟨K', hKK', hK'⟩ := PolygonalLink.exists_insert K hmem hm
   rw [hK, edgeSet_detour _ hna] at hK'
   -- lift the ends
-  have sys : ∀ t : unitInterval, EdgeSystem (D.detS (fun v => (1 - t.1) * h v + t.1 * k v) (above q l))
+  have sys : ∀ t : unitInterval, EdgeSystem ℝ (D.detS (fun v => (1 - t.1) * h v + t.1 * k v) (above q l))
       (D.detT A x (fun v => (1 - t.1) * h v + t.1 * k v) (above q l)) := fun t => by
     refine edgeSystem_detour hx (hf'.convex hk t.2.1 t.2.2) hq1 hq' ?_ ?_
     · rw [hc']; linarith

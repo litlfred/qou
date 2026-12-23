@@ -14,7 +14,9 @@
   "kind": "proposition",
   "title": "Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-klein-bring-icosahedral-bridge"
+    "papers/quantum-observable-universe/blocks/conj-klein-bring-icosahedral-bridge",
+    "papers/quantum-observable-universe/blocks/prop-separable-algebras-level-k",
+    "papers/quantum-observable-universe/blocks/prop-type-d-algebra-level-k"
   ],
   "cites": [
     "references/kirillov-ostrik2002",
