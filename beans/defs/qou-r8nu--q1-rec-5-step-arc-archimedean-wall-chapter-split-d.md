@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-09T16:44:56Z
-updated_at: 2026-12-23T00:53:36Z
+updated_at: 2026-12-23T03:17:27Z
 parent: qou-aajn
 ---
 
@@ -27,3 +27,7 @@ litlfred chose "Approve, complements follow citations" on the card "Approve this
 ## 2026-12-23 00:22Z — the post-wall tier goes to Volume II chapter 12C
 
 litlfred chose "New chapter 12C in Volume II" on the card "Put the post-wall tier in a third Volume II chapter instead?". The 2026-12-18 ruling makes Volume III the comparison quarantine, and other Volume II chapters cite the post-wall blocks 47 times. So the post-wall tier (424 blocks, with the Vassiliev, Jucys–Murphy and crystal complements) becomes a new Volume II chapter placed after 12B. The rest of the plan is unchanged. Both rulings are recorded in owner-rulings.md by PR #17855 (issue #17854). The move still waits for #17668.
+
+## 2026-12-23 — move done, PR #17910 with the steward
+
+PR #17910 (issue #17909), head a3c00bb0ba. The plan's count was low: its parser missed 15 of the 77 sections, which use String.raw titles and nested block lists. The manifest really lists about 1,079 blocks: 12A mass-theory about 207, 12B mass-habiro-plancherel about 315, 12C mass-archimedean-realisation about 557. Only 18 blocks are in no manifest, not 161. The move covers 2,892 block files and 647 QA attestations as renames, plus three manifests, registration in the paper manifest and in Volume II, path rewrites in about 300 files, and renamed baseline keys. Gates: preflight --base pass, KG PASS, deletion guard OK, and the 14 strict ratchets show nothing new in changed files. 34 forward uses[] edges remain (12A/12B into 12C), left for content decisions. Close once #17910 merges.

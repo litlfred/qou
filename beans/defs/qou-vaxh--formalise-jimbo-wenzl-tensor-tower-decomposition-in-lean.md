@@ -1,5 +1,6 @@
 ---
 # qou-vaxh
+$schema: bean/1.0.0
 title: Formalise in Lean the cited decomposition of the tensor tower (prop:knot-eigenbasis-complete, provedIn jimbo1986/wenzl1988)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qy9v
+$schema: bean/1.0.0
 title: Formalise in Lean the U_q(sl2)-H_n(q) Schur-Weyl decomposition of V^{⊗n} for q not a root of unity (cited jimbo1986 in cor:descartes-knot-eigenbasis)
 status: completed
 type: task

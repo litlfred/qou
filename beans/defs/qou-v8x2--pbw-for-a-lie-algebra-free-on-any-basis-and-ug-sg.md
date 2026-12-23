@@ -1,5 +1,6 @@
 ---
 # qou-v8x2
+$schema: bean/1.0.0
 title: PBW for a Lie algebra free on any basis, and U(g) ≅ S(g) in Lean
 status: in-progress
 type: task

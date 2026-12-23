@@ -1,5 +1,6 @@
 ---
 # qou-bct5f02e
+$schema: bean/1.0.0
 title: Prove Bost-Connes Theorem 5 in Lean on the rational Hecke algebra (named hypothesis bost-connes1995#theorem:5)
 status: in-progress
 type: task
