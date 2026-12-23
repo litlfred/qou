@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1887",
-      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1887",
+      "ref": "docs/coordination/owner-rulings.md#L1867",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1867",
       "quote": "Open it, merge when green"
     },
     {
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:ledger-keeper",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1887"
+      "note": "from owner-rulings.md line 1867"
     }
   ],
   "summary": "Open one pull request with the commutative ring versions of the Foth–Leitner rank and Bruhat results, nilpotent Jordan form, Specht recognition and Springer from point counts, with their texts, and merge it when the checks pass",
   "createdAt": "2026-12-23",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1887",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1867",
   "tags": {
     "roles": [
       "adjudicator",
