@@ -557,7 +557,7 @@ import QOU.Transcendental.Electrical.FosterReactance
 import MathlibExt.Electrical.MatrixTree
 import MathlibExt.Electrical.SpanningTreeCount
 import MathlibExt.Electrical.TopologicalFoldingRebound
-import MathlibExt.EndSemisimple
+import MathlibExt.EndSemisimpleGeneral
 import MathlibExt.FiveTwoFiveTermArguments
 import MathlibExt.FiveTwoLevelSevenLadder
 import MathlibExt.FiveTwoRogersExtend

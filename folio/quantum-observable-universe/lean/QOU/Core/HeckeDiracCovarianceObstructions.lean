@@ -259,9 +259,10 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 einbein Lagrangian's stationary value is `-(m t) r`. -/
 theorem einbein_value_of_scaled_cone {t r m : K} (ht : 0 < t) (hr : 0 < r) (hm : 0 < m) :
     -((t * t) * (r * r)) / (2 * ((t * r) / m)) - ((t * r) / m) * m ^ 2 / 2 = -(m * t) * r := by
-  have h := (QOU.Core.ReebWorldlineSignature.einbein_stationary_value
-    (Q := (t * r) * (t * r)) (mul_pos ht hr) hm rfl).2
-  rw [show (t * t) * (r * r) = (t * r) * (t * r) by ring, h]
+  have he : m * ((t * r) / m) = t * r := mul_div_cancel₀ _ hm.ne'
+  have h := (QOU.Core.ReebWorldlineSignature.einbein_stationary_value he rfl).2
+  have he0 : 0 < (t * r) / m := div_pos (mul_pos ht hr) hm
+  field_simp
   ring
 
 /-- **M1, compact form.** For a real skew matrix `Z`, `tr(Z²) = -Σ Z_ij² ≤ 0`. -/
