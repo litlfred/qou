@@ -98,8 +98,9 @@ def actT (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (τ : K) : K :=
 /-- The cocycle law `j(ab, τ) = j(a, bτ) j(b, τ)` of the automorphy factor. -/
 theorem jfac_mul (a b : SL(2, ℤ)) {τ : K} (h : jfac b τ ≠ 0) :
     jfac (a * b) τ = jfac a (actT b τ) * jfac b τ := by
-  simp only [jfac, actT, SpecialLinearGroup.coe_mul, mul_apply, Fin.sum_univ_two] at h ⊢
-  push_cast; field_simp; ring
+  rw [jfac, jfac, add_mul, mul_assoc, actT, div_mul_cancel₀ _ h]
+  simp only [jfac, SpecialLinearGroup.coe_mul, mul_apply, Fin.sum_univ_two]
+  push_cast; ring
 
 /-- `(ab)τ = a(bτ)`. -/
 theorem actT_mul (a b : SL(2, ℤ)) {τ : K} (h : jfac b τ ≠ 0) :

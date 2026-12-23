@@ -1,5 +1,5 @@
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashUpperHalfPlane
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.EntryModular
 
 /-!
@@ -39,9 +39,13 @@ parameter vector. -/
 theorem Mexp_modular (γ : SL(2, ℤ)) (z : ℂ) (p : Param n) {τ : ℂ} (hτ : 0 < τ.im) :
     MonodromyLawAt kappaU kappaV Mexp γ z p τ := by
   have hj : ∀ (γ : SL(2, ℤ)) {σ : ℂ}, 0 < σ.im → jfac γ σ ≠ 0 :=
-    fun γ _ hσ => (jfac_ne_zero_and_actT_im_pos γ hσ).1
+    fun γ σ hσ => by
+      simpa [UpperHalfPlane.denom, jfac] using
+        UpperHalfPlane.denom_ne_zero (γ : GL (Fin 2) ℝ) ⟨σ, hσ⟩
   have him : ∀ (γ : SL(2, ℤ)) {σ : ℂ}, 0 < σ.im → 0 < (actT γ σ).im :=
-    fun γ _ hσ => (jfac_ne_zero_and_actT_im_pos γ hσ).2
+    fun γ σ hσ => by
+      have := (γ • UpperHalfPlane.mk σ hσ).im_pos
+      rwa [← UpperHalfPlane.coe_im, UpperHalfPlane.coe_specialLinearGroup_apply] at this
   -- the weight `1` law of an entry, for all of `SL(2, ℤ)`
   have law : ∀ (γ : SL(2, ℤ)) (z α β σ : ℂ), 0 < σ.im →
       entry (z / jfac γ σ) (α / jfac γ σ) (β / jfac γ σ) (actT γ σ) =

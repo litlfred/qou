@@ -1,6 +1,6 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.M21Generators
-import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashUpperHalfPlane
 import QOU.Core.CosetAverageInvariant
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 
 /-!
@@ -30,8 +30,12 @@ def avM21 (z u τ : ℂ) : ℂ :=
 theorem avM21_modular (γ : SL(2, ℤ)) (z u : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     jfac γ τ ≠ 0 ∧ 0 < (actT γ τ).im ∧
       avM21 (z / jfac γ τ) (u / jfac γ τ) (actT γ τ) = avM21 z u τ / jfac γ τ := by
-  have hj : ∀ γ : SL(2, ℤ), jfac γ τ ≠ 0 := fun γ => (jfac_ne_zero_and_actT_im_pos γ hτ).1
-  have him : ∀ γ : SL(2, ℤ), 0 < (actT γ τ).im := fun γ => (jfac_ne_zero_and_actT_im_pos γ hτ).2
+  have hj : ∀ γ : SL(2, ℤ), jfac γ τ ≠ 0 := fun γ => by
+    simpa [UpperHalfPlane.denom, jfac] using
+      UpperHalfPlane.denom_ne_zero (γ : GL (Fin 2) ℝ) ⟨τ, hτ⟩
+  have him : ∀ γ : SL(2, ℤ), 0 < (actT γ τ).im := fun γ => by
+    have := (γ • UpperHalfPlane.mk τ hτ).im_pos
+    rwa [← UpperHalfPlane.coe_im, UpperHalfPlane.coe_specialLinearGroup_apply] at this
   have hmul : ∀ (a b : SL(2, ℤ)) (i k : Fin 2), (a * b) i k = a i 0 * b 0 k + a i 1 * b 1 k :=
     fun a b i k => Fin.sum_univ_two (fun l => a i l * b l k)
   set f : SL(2, ℤ) → ℂ := fun γ => jfac γ τ * M21 (z / jfac γ τ) (u / jfac γ τ) (actT γ τ)

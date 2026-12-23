@@ -7589,7 +7589,6 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theo
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.OmegaSModularHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashReal
-import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashUpperHalfPlane
 import QOU.Transcendental.QCalculus.HadamardApplicability
 import QOU.Transcendental.QCalculus.HadamardAssembly
 import QOU.Transcendental.QCalculus.HadamardAssembly.ExistsPolynomialOfEqExpMulCanonicalProduct
@@ -7902,6 +7901,7 @@ import QOU.Transcendental.MathlibExt.FormsFromFunctions
 import QOU.Transcendental.MathlibExt.ConeMeasure
 import QOU.Transcendental.MathlibExt.ConeTransitive
 import QOU.Transcendental.MathlibExt.InfinitesimalEquivariance
+import QOU.Transcendental.MathlibExt.QPochhammerTheta.Reflection
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite

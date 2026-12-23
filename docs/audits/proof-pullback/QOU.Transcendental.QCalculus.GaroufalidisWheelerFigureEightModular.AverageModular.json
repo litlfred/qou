@@ -3,7 +3,7 @@
   "file": "QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular/AverageModular.lean",
   "verdicts": {
     "avM21_modular": {
-      "hash": "fb626366933e",
+      "hash": "5c50e8fde4aa",
       "pullback": {
         "result": "done",
         "to": "T0",
@@ -13,7 +13,7 @@
       },
       "simpler": {
         "result": "done",
-        "route": "use those two lemmas and jfac_ne_zero_and_actT_im_pos",
+        "route": "use those two lemmas and Mathlib's action on the upper half-plane",
         "evidence": "Five local claims were proved again in Mexp_modular; both proofs now share one copy.",
         "checked": "lean"
       },

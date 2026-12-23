@@ -3,7 +3,7 @@
   "file": "QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular.lean",
   "verdicts": {
     "Mexp_modular": {
-      "hash": "148feb40baa6",
+      "hash": "43fc347bf0b4",
       "pullback": {
         "result": "done",
         "to": "T0",
@@ -13,7 +13,7 @@
       },
       "simpler": {
         "result": "done",
-        "route": "use those two lemmas and jfac_ne_zero_and_actT_im_pos",
+        "route": "use those two lemmas and Mathlib's action on the upper half-plane",
         "evidence": "The induction over the generators S and T is unchanged; only the action laws moved.",
         "checked": "lean"
       },
