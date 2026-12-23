@@ -22,22 +22,6 @@
       "title": "Lean: quantum sl(n) for every q that is not a root of unity, and Kohno\u2013Drinfeld for cabled points"
     },
     {
-      "@id": "./claude-project-thread-e5cdx0-assumed-lean/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-e5cdx0-assumed-lean/_build-record.json"
-      },
-      "slug": "claude-project-thread-e5cdx0-assumed-lean",
-      "branch": "claude/project-thread-e5cdx0-assumed-lean",
-      "commit": "06564417201d2199a3e6f18a28d451605090af28",
-      "builtAt": "2026-12-23T00:14:38Z",
-      "pr": 17668,
-      "title": "Prove Lean results that assumed their conclusion: braid moves, cosine factor, two library lemmas"
-    },
-    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
