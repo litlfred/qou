@@ -519,6 +519,7 @@ import MathlibExt.FaceCount
 import MathlibExt.SphereFaceCount
 import MathlibExt.LinearSimplices
 import MathlibExt.MayerVietorisChains
+import MathlibExt.AffineRelativeChains
 import MathlibExt.MayerVietorisEuler
 import MathlibExt.MayerVietorisFinite
 import MathlibExt.ProjectiveFrame
@@ -5944,6 +5945,7 @@ import QOU.Transcendental.MathlibExt.SimplexBoundarySphere
 import QOU.Transcendental.MathlibExt.SphereEuler
 import QOU.Transcendental.MathlibExt.SphereBundleEuler
 import QOU.Transcendental.MathlibExt.SingularAffine
+import QOU.Transcendental.MathlibExt.SingularExcision
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import QOU.Transcendental.MathlibExt.SingularLebesgue
 import QOU.Transcendental.MathlibExt.SingularMayerVietorisEuler
