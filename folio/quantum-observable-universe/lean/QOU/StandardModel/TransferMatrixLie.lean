@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import QOU.Nuclear.PhotonVertexEigenphase
-import QOU.StandardModel.BaxterisedMonodromy
+import HeckeTemperleyLieb.BaxterisedMonodromy
 
 /-!
 # Transfer matrices, the Lie algebra and the photon vertex
@@ -42,7 +42,7 @@ matrix and the photon vertex relative to a Lie algebra.
   `R(u) = (u − u⁻¹)σ + u⁻¹h`, which equals `uσ − u⁻¹σ⁻¹` because `σ⁻¹ = σ − h`
   (`baxter_eq`), satisfies the Yang–Baxter equation with spectral parameter:
   `R₀(u) R₁(uv) R₀(v) = R₁(v) R₀(uv) R₁(u)`, for units `u, v` of any commutative ring. The
-  commuting transfer matrices it gives are in `QOU.StandardModel.BaxterisedChain`.
+  commuting transfer matrices it gives are in `HeckeTemperleyLieb.BaxterisedChain`.
 
 No measured value enters any statement. R1 and R2 are group theory over any group; R4 and E
 hold in any algebra over a commutative ring with the Hecke quadratic; only R3 uses an order.
@@ -269,14 +269,7 @@ theorem baxter_ybe {h : K} (u v : Kˣ) {σ₀ σ₁ : A}
     (Hb : σ₀ * σ₁ * σ₀ = σ₁ * σ₀ * σ₁) :
     baxter h u σ₀ * baxter h (u * v) σ₁ * baxter h v σ₀
       = baxter h v σ₁ * baxter h (u * v) σ₀ * baxter h u σ₁ := by
-  have key := QOU.BaxterisedTransfer.baxter_hom_aux H1 H0 Hb.symm
-    ((u * v : Kˣ) : K) ((u * v)⁻¹ : Kˣ) (v : K) (v⁻¹ : Kˣ)
-  have e1 : ((u * v : Kˣ) : K) * (v⁻¹ : Kˣ) = u := by
-    rw [← Units.val_mul, mul_inv_cancel_right]
-  have e2 : (((u * v)⁻¹ : Kˣ) : K) * v = (u⁻¹ : Kˣ) := by
-    rw [← Units.val_mul, mul_inv_rev, mul_comm v⁻¹, inv_mul_cancel_right]
-  rw [e1, e2] at key
-  exact key
+  exact QOU.BaxterisedTransfer.baxter_units u v H0 H1 Hb
 
 end Baxter
 

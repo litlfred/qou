@@ -1,10 +1,10 @@
-import QOU.StandardModel.BaxterisedTransfer
+import HeckeTemperleyLieb.BaxterisedTransfer
 import Mathlib.Algebra.DualNumber
 
 /-!
 # The first-order term of the Baxterised transfer matrix
 
-Setting as in `QOU.StandardModel.BaxterisedTransfer`: sites `l = [eₙ, …, e₁]`, `n ≥ 2`, and a trace
+Setting as in `HeckeTemperleyLieb.BaxterisedTransfer`: sites `l = [eₙ, …, e₁]`, `n ≥ 2`, and a trace
 `τ` normalised by `(τ ⊗ 1) P = 1`. Put `H = σ + (σ - h)`, which is `σ + σ⁻¹`.
 
 * `cyc_eq`, `cyc_mul_site`, `cyc_mul_last`: the traced product of flips is the cyclic shift `S`.

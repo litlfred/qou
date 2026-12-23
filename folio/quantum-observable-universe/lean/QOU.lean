@@ -292,6 +292,7 @@ import CompactQuantumMetrics.SDPEmptyConstraints
 import CompactQuantumMetrics.SDPRealUniqueness
 import CompactQuantumMetrics.UniversalDifferentials
 import HeckeTemperleyLieb.AlternantWalk
+import HeckeTemperleyLieb.BaxterisedChain
 import HeckeTemperleyLieb.DemazureFiberTrace
 import HeckeTemperleyLieb.A3BranchingModulusReflection
 import HeckeTemperleyLieb.AxialDistanceBound
@@ -3497,10 +3498,6 @@ import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
 import QOU.StandardModel.AxialVectorCoincidence
 import QOU.StandardModel.BTestWeinbergRG
-import QOU.StandardModel.BaxterisedMonodromy
-import QOU.StandardModel.BaxterisedTransfer
-import QOU.StandardModel.BaxterisedHamiltonian
-import QOU.StandardModel.BaxterisedChain
 import QOU.StandardModel.BarEvenVertexConjugateMass
 import QOU.StandardModel.BondWordFermiChannel
 import QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26

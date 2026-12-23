@@ -1,4 +1,4 @@
-import QOU.StandardModel.BaxterisedMonodromy
+import HeckeTemperleyLieb.BaxterisedMonodromy
 import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Algebra.Polynomial.Eval.Coeff
 import Mathlib.Algebra.Polynomial.AlgebraMap

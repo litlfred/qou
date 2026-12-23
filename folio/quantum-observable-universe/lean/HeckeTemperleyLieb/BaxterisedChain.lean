@@ -1,5 +1,4 @@
-import QOU.StandardModel.BaxterisedHamiltonian
-import QOU.StandardModel.TransferMatrixLie
+import HeckeTemperleyLieb.BaxterisedHamiltonian
 import MathlibExt.PiTensorMonomialBasis
 import Mathlib.LinearAlgebra.Contraction
 import Mathlib.LinearAlgebra.PiTensorProduct
@@ -521,9 +520,13 @@ written without the division. (4) `S` is the cyclic shift. (5) `∑ᵢ (sᵢ + s
 theorem baxterised_hecke_chain [DecidableEq ι] {A : Type*} [Ring A] [Algebra k A] {σ₀ σ₁ : A}
     (h0 : σ₀ * σ₀ = h • σ₀ + 1) (h1 : σ₁ * σ₁ = h • σ₁ + 1) (hb : σ₀ * σ₁ * σ₀ = σ₁ * σ₀ * σ₁)
     (hs : IsHeckeOp h s) :
-    (∀ u v : kˣ, TransferMatrixLie.baxter h u σ₀ * TransferMatrixLie.baxter h (u * v) σ₁
-        * TransferMatrixLie.baxter h v σ₀ = TransferMatrixLie.baxter h v σ₁
-        * TransferMatrixLie.baxter h (u * v) σ₀ * TransferMatrixLie.baxter h u σ₁) ∧
+    (∀ u v : kˣ,
+      (((u : k) - (u⁻¹ : kˣ)) • σ₀ + (h * (u⁻¹ : kˣ)) • (1 : A))
+          * ((((u * v : kˣ) : k) - ((u * v)⁻¹ : kˣ)) • σ₁ + (h * ((u * v)⁻¹ : kˣ)) • (1 : A))
+          * (((v : k) - (v⁻¹ : kˣ)) • σ₀ + (h * (v⁻¹ : kˣ)) • (1 : A))
+        = (((v : k) - (v⁻¹ : kˣ)) • σ₁ + (h * (v⁻¹ : kˣ)) • (1 : A))
+          * ((((u * v : kˣ) : k) - ((u * v)⁻¹ : kˣ)) • σ₀ + (h * ((u * v)⁻¹ : kˣ)) • (1 : A))
+          * (((u : k) - (u⁻¹ : kˣ)) • σ₁ + (h * (u⁻¹ : kˣ)) • (1 : A))) ∧
     (∀ (n : ℕ) (u v : kˣ), Commute (chainTransfer b h s n u) (chainTransfer b h s n v)) ∧
     (∀ (m : ℕ) (ε : k) (u : kˣ), ε * ε = 0 → (u : k) = 1 + ε →
       chainTransfer b h s (m + 2) u = h ^ (m + 2) • chainShift b (m + 2)
@@ -533,7 +536,7 @@ theorem baxterised_hecke_chain [DecidableEq ι] {A : Type*} [Ring A] [Algebra k 
       = PiTensorProduct.tprod k fun i => v (i - 1)) ∧
     (IsSMulRegular k h → ∀ (m : ℕ) (u : kˣ),
       Commute (chainHamiltonian (h := h) (s := s) b (m + 1)) (chainTransfer b h s (m + 2) u)) :=
-  ⟨fun u v => TransferMatrixLie.baxter_ybe u v h0 h1 hb, chain_commute b hs,
+  ⟨fun u v => baxter_units u v h0 h1 hb, chain_commute b hs,
     fun m _ u hε hu => chain_first_order b m hε u hu, chainShift_tprod b,
     fun hh => chain_hamiltonian_commute_of_regular b hs hh⟩
 

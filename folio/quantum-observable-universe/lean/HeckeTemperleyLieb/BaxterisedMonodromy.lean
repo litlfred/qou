@@ -205,6 +205,26 @@ theorem baxter_hom_aux {Z : Type*} [CommRing Z] [Algebra Z C] {h : Z} {s t : C}
     smul_smul, mul_assoc, hs, ht, hb2]
   match_scalars <;> ring1
 
+/-- **The Baxterised Yang–Baxter equation for units.** With
+`R(u) = (u - u⁻¹) σ + h u⁻¹`, `R₀(u) R₁(uv) R₀(v) = R₁(v) R₀(uv) R₁(u)`. -/
+theorem baxter_units {h : k} (u v : kˣ) {σ₀ σ₁ : C}
+    (H0 : σ₀ * σ₀ = h • σ₀ + 1) (H1 : σ₁ * σ₁ = h • σ₁ + 1)
+    (Hb : σ₀ * σ₁ * σ₀ = σ₁ * σ₀ * σ₁) :
+    (((u : k) - (u⁻¹ : kˣ)) • σ₀ + (h * (u⁻¹ : kˣ)) • (1 : C))
+        * ((((u * v : kˣ) : k) - ((u * v)⁻¹ : kˣ)) • σ₁ + (h * ((u * v)⁻¹ : kˣ)) • (1 : C))
+        * (((v : k) - (v⁻¹ : kˣ)) • σ₀ + (h * (v⁻¹ : kˣ)) • (1 : C))
+      = (((v : k) - (v⁻¹ : kˣ)) • σ₁ + (h * (v⁻¹ : kˣ)) • (1 : C))
+        * ((((u * v : kˣ) : k) - ((u * v)⁻¹ : kˣ)) • σ₀ + (h * ((u * v)⁻¹ : kˣ)) • (1 : C))
+        * (((u : k) - (u⁻¹ : kˣ)) • σ₁ + (h * (u⁻¹ : kˣ)) • (1 : C)) := by
+  have key := baxter_hom_aux H1 H0 Hb.symm
+    ((u * v : kˣ) : k) ((u * v)⁻¹ : kˣ) (v : k) (v⁻¹ : kˣ)
+  have e1 : ((u * v : kˣ) : k) * (v⁻¹ : kˣ) = u := by
+    rw [← Units.val_mul, mul_inv_cancel_right]
+  have e2 : (((u * v)⁻¹ : kˣ) : k) * v = (u⁻¹ : kˣ) := by
+    rw [← Units.val_mul, mul_inv_rev, mul_comm v⁻¹, inv_mul_cancel_right]
+  rw [e1, e2] at key
+  exact key
+
 /-- **The Baxterised Yang–Baxter equation, homogeneous form.** For central elements
 `a, b, a', b'`. With `a/b = u²`, `a'/b' = v²` the three parameters are `u/v`, `u`, `v`. -/
 theorem baxter_hom {h : k} {s t a b a' b' : C}

@@ -11,7 +11,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "Issue #18289. The consequences previously taken from the literature are proved over every commutative ring. Lean, in `QOU/StandardModel/`: `BaxterisedMonodromy` (`baxter_hom`, `rMat_ybe`, `train`), `BaxterisedTransfer` (`transfer_commute`, `transfer_commute_cyc`, for any algebra with a cyclic trace and a flip element), `BaxterisedHamiltonian` (`transfer_first_order`, `hamiltonian_commute`), `BaxterisedChain` (`chain_commute`, `chain_first_order`, `chainShift_tprod`, `chain_hamiltonian_commute_of_regular`, `jimboOp_isHeckeOp`, and `baxterised_hecke_chain`, which joins them). Part 1 is `QOU.TransferMatrixLie.baxter_ybe`, restated from a field to a commutative ring.",
+      body: "Issue #18289. The consequences previously taken from the literature are proved over every commutative ring. Lean, in `HeckeTemperleyLieb/`: `BaxterisedMonodromy` (`baxter_hom`, `rMat_ybe`, `train`), `BaxterisedTransfer` (`transfer_commute`, `transfer_commute_cyc`, for any algebra with a cyclic trace and a flip element), `BaxterisedHamiltonian` (`transfer_first_order`, `hamiltonian_commute`), `BaxterisedChain` (`chain_commute`, `chain_first_order`, `chainShift_tprod`, `chain_hamiltonian_commute_of_regular`, `jimboOp_isHeckeOp`, and `baxterised_hecke_chain`, which joins them). Part 1 is `QOU.TransferMatrixLie.baxter_ybe`, restated from a field to a commutative ring.",
     },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"These consequences are standard and are not formalised here.\"" },
     {
