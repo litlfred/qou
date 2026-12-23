@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:fibre-polynomial-growth</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:fibre-polynomial-growth",
+  "kind": "conjecture",
+  "title": "Polynomial growth of the fibre (named choice N46)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
+  ],
+  "cites": [
+    "references/bichon2003",
+    "references/bichon-derijdt-vaes2006",
+    "references/woronowicz1987",
+    "references/walton-wang2016",
+    "references/chirvasitu-walton-wang2019"
+  ],
+  "tags": [
+    "fibre-functor",
+    "growth",
+    "named-choice",
+    "conditional"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth",
+  "text": "fibre-polynomial-growth.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:fibre-polynomial-growth</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:fibre-polynomial-growth">en/quantum-observable-universe/#conj:fibre-polynomial-growth</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture I.3.8</span> <strong>Polynomial growth of the fibre (named choice N46).</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a model of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> over a commutative counting ring <code class="language-math math-inline">R</code> whose fundamental object <code class="language-math math-inline">V = V_1</code> has a free transcribed fibre <code class="language-math math-inline">\tau(V) \cong R^n</code> and generates a semisimple Temperley–Lieb sector at generic loop value <code class="language-math math-inline">\delta</code>, with simple objects <code class="language-math math-inline">V_k</code>, <code class="language-math math-inline">V_0 = \mathbf{1}</code>, and Clebsch–Gordan rule <code class="language-math math-inline">V_1 \otimes V_{k+1} \cong V_k \oplus V_{k+2}</code>. Write <code class="language-math math-inline">d_k = \operatorname{rank}_R \tau(V_k)</code>. Because <code class="language-math math-inline">\tau</code> is additive and strong monoidal,</p>
+<pre><code class="language-math math-display">  d_0 = 1, \qquad d_1 = n, \qquad d_{k+2} = n\, d_{k+1} - d_k .</code></pre>
+<p>Representing the rigid duality pairing <code class="language-math math-inline">(\mathrm{ev}_V, \mathrm{coev}_V)</code> on <code class="language-math math-inline">\tau(V) \cong R^n</code> by an invertible bilinear form <code class="language-math math-inline">E \in \mathrm{GL}_n(R)</code> with loop scalar <code class="language-math math-inline">\delta = \operatorname{Tr}(E^{-1}E^{\mathsf{T}})</code> <span class="cite" data-keys="bichon2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span>, the modular matrix <code class="language-math math-inline">M_E := E^{-1}E^{\mathsf{T}} \in \mathrm{GL}_n(R)</code> <span class="cite" data-keys="woronowicz1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1987/">Woronowicz 1987</a>]</span> defines the intrinsic modular gauge character</p>
+<pre><code class="language-math math-display">  U_* := E^{-\mathsf{T}} E = M_E^{-1} \in \mathrm{Aut}^{\otimes}(\tau)(R) ,</code></pre>
+<p>which satisfies <code class="language-math math-inline">U_*^{\mathsf{T}} E U_* = E</code> over <code class="language-math math-inline">R</code> itself and commutes with every bilinear-form automorphism (<code class="language-math math-inline">U^{\mathsf{T}} E U = E \implies M_E U = U M_E</code>). Constructing <code class="language-math math-inline">U_*</code> requires neither an external torus, a field or eigenvalue-splitting assumption, a deformation parameter, a classical limit, nor an asymptotic limit <code class="language-math math-inline">k \to \infty</code>: <code class="language-math math-inline">U_*</code> advances the fibre by one tick of its intrinsic modular clock.</p>
+<p><strong>Status.</strong> Since the owner ruling of 2026-12-18 this is no longer a named choice: the transcribed <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-vacuum-algebra">vacuum algebra</a> has rank <code class="language-math math-inline">d_k</code> in degree <code class="language-math math-inline">k</code> (Hilbert series <code class="language-math math-inline">1/(1 - nt + t^2)</code>), and condition 3(b) of the <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>, that it is Noetherian, holds exactly when <code class="language-math math-inline">n = 2</code> <span class="cite" data-keys="zhang1998">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/zhang1998/">Zhang 1998</a>]</span> <span class="cite" data-keys="walton-wang2016">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/walton-wang2016/">Walton and Wang 2016</a>]</span>. Every form below is therefore derived. <strong>Former named choice N46 (modular-clock tomographic completeness and polynomial fibre growth).</strong> On the two-strand fibre <code class="language-math math-inline">\tau(V \otimes V) \cong \tau(\mathbf{1}) \oplus \tau(V_2)</code>, the joint observer algebra <code class="language-math math-inline">\mathrm{TL}_2(\delta) \cdot R[U_* \otimes U_*]</code> generated by the two-strand Temperley–Lieb fusion process together with the diagonal modular clock <code class="language-math math-inline">U_* \otimes U_*</code> contains a complete set of commuting observables resolving <code class="language-math math-inline">\tau(V \otimes V)</code> without unresolved internal multiplicity. Equivalently, the simple-object fibre ranks <code class="language-math math-inline">d_k = \operatorname{rank}_R \tau(V_k)</code> grow at most polynomially in <code class="language-math math-inline">k</code>: there are <code class="language-math math-inline">C</code> and <code class="language-math math-inline">m</code> with <code class="language-math math-inline">d_k \le C (k+1)^m</code> for every <code class="language-math math-inline">k</code>, so by the Peter–Weyl decomposition <code class="language-math math-inline">\tau(A) \cong \bigoplus_k \tau(V_k)^{\vee} \otimes \tau(V_k)</code> the truncations <code class="language-math math-inline">A_{\le J}</code> have polynomially growing rank and <code class="language-math math-inline">\tau(A)</code> has finite Gelfand–Kirillov dimension <span class="cite" data-keys="walton-wang2016">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/walton-wang2016/">Walton and Wang 2016</a>]</span> <span class="cite" data-keys="chirvasitu-walton-wang2019">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chirvasitu-walton-wang2019/">Chirvasitu et al. 2019</a>]</span>. Neither formulation mentions a deformation parameter or a classical limit.</p>
+<p>The following are proved and do not depend on the choice.</p>
+<ol>
+<li><em>Non-negativity bound.</em> Ranks are non-negative, so <code class="language-math math-inline">n \ge 2</code>: for <code class="language-math math-inline">n = 0</code> one would have <code class="language-math math-inline">d_2 = -1</code>, and for <code class="language-math math-inline">n = 1</code> one would have <code class="language-math math-inline">d_3 = -1</code>. If <code class="language-math math-inline">n = 2</code>, then <code class="language-math math-inline">d_k = k + 1</code> for every <code class="language-math math-inline">k \ge 0</code>; if <code class="language-math math-inline">n \ge 3</code>, then <code class="language-math math-inline">d_k \ge 2^k</code> for every <code class="language-math math-inline">k \ge 0</code>.</li>
+<li><em>Two-strand process-and-clock rank bound.</em> By Cayley–Hamilton on <code class="language-math math-inline">R^n</code>, <code class="language-math math-inline">R[U_*]</code> is spanned over <code class="language-math math-inline">R</code> by <code class="language-math math-inline">\{I_n, U_*, \dots, U_*^{n-1}\}</code>, so all two-strand modular clock powers <code class="language-math math-inline">(U_* \otimes U_*)^m = U_*^m \otimes U_*^m</code> lie inside the symmetric-square submodule <code class="language-math math-inline">\mathrm{Sym}^2(R[U_*]) \subset \operatorname{End}_R(\tau(V \otimes V))</code> generated by the <code class="language-math math-inline">\binom{n+1}{2} = \frac{n(n+1)}{2}</code> symmetrized operators <code class="language-math math-inline">U_*^i \otimes U_*^i</code> (<code class="language-math math-inline">0 \le i &#x3C; n</code>) and <code class="language-math math-inline">U_*^i \otimes U_*^j + U_*^j \otimes U_*^i</code> (<code class="language-math math-inline">0 \le i &#x3C; j &#x3C; n</code>). Together with the central Temperley–Lieb singlet projector separating <code class="language-math math-inline">\tau(\mathbf{1})</code> from <code class="language-math math-inline">\tau(V_2)</code>, any commuting observable subalgebra inside <code class="language-math math-inline">\mathrm{TL}_2(\delta) \cdot R[U_* \otimes U_*]</code> has <code class="language-math math-inline">R</code>-rank at most <code class="language-math math-inline">1 + \frac{n(n+1)}{2}</code>, whereas <code class="language-math math-inline">\operatorname{rank}_R \tau(V \otimes V) = n^2</code> (<code class="language-math math-inline">\operatorname{rank}_R \tau(V_2) = n^2 - 1</code>). Because
+<pre><code class="language-math math-display">  2n^2 - \bigl(2 + n(n + 1)\bigr) = (n - 2)(n + 1) ,</code></pre>
+two-strand process-and-clock completeness <code class="language-math math-inline">1 + \frac{n(n+1)}{2} \ge n^2</code> holds for <code class="language-math math-inline">n \ge 2</code> if and only if <code class="language-math math-inline">n = 2</code>.</li>
+<li><em>Weight multiplicity-freeness and tomographically dark states.</em> For any abelian weight assignment <code class="language-math math-inline">w \colon \{1, \dots, n\} \to W</code> on <code class="language-math math-inline">\tau(V)</code>, commutativity <code class="language-math math-inline">w(a) + w(b) = w(b) + w(a)</code> bounds the number of distinct two-strand weights on <code class="language-math math-inline">\tau(V \otimes V)</code> by <code class="language-math math-inline">\frac{n(n+1)}{2}</code>, tightened to <code class="language-math math-inline">\lfloor n^2/2 \rfloor + 1</code> when weights pair into opposite self-dual characters <code class="language-math math-inline">(-\chi, +\chi)</code> (plus <code class="language-math math-inline">0</code> for odd <code class="language-math math-inline">n</code>) under <code class="language-math math-inline">U^{\mathsf{T}} E U = E</code>. Thus <code class="language-math math-inline">\tau(V_2)</code> is weight multiplicity-free (<code class="language-math math-inline">n^2 - 1 \le \frac{n(n+1)}{2}</code>) if and only if <code class="language-math math-inline">n = 2</code>, where every simple sector <code class="language-math math-inline">\tau(V_k)</code> splits into <code class="language-math math-inline">k + 1</code> distinct weights <code class="language-math math-inline">\{k, k - 2, \dots, -k\}</code> of multiplicity one and <code class="language-math math-inline">\sum_k (k + 1)\operatorname{rank}_R \mathrm{Mult}_k(m) = 2^m</code> resolves every <code class="language-math math-inline">m</code>-strand fibre alongside its Gelfand–Tsetlin fusion history with zero tomographically dark multiplicity (whereas <code class="language-math math-inline">\tau(V_2)</code> carries at least <code class="language-math math-inline">8 - 5 = 3</code> self-dual dark states at <code class="language-math math-inline">n = 3</code> and <code class="language-math math-inline">15 - 9 = 6</code> at <code class="language-math math-inline">n = 4</code>).</li>
+<li><em>Equivalence with polynomial growth, coend dimension, and modular–loop alignment.</em> For non-negative ranks (<code class="language-math math-inline">n \ge 2</code>), two-strand process-and-clock completeness, weight multiplicity-freeness of <code class="language-math math-inline">\tau(V_2)</code>, polynomial growth <code class="language-math math-inline">d_k \le C(k+1)^m</code>, the single-level bound <code class="language-math math-inline">d_k &#x3C; 2^k</code> for some <code class="language-math math-inline">k \ge 2</code>, and cubic coend growth <code class="language-math math-inline">6\sum_{k=0}^J d_k^2 = (J+1)(J+2)(2J+3)</code> (<code class="language-math math-inline">\operatorname{GKdim}\tau(A) = 3</code>, versus <code class="language-math math-inline">4^J \le \sum_{k=0}^J d_k^2</code> for <code class="language-math math-inline">n \ge 3</code>) are all equivalent to <code class="language-math math-inline">n = 2</code>. Likewise, modular–loop thermal alignment <code class="language-math math-inline">M_E + M_E^{-1} = \delta I_n</code> with <code class="language-math math-inline">\operatorname{Tr}(M_E) = \operatorname{Tr}(M_E^{-1}) = \delta</code> yields <code class="language-math math-inline">(n - 2)\delta = 0</code>, forcing <code class="language-math math-inline">n = 2</code> whenever <code class="language-math math-inline">\delta \neq 0</code>.</li>
+<li><em>Division-free independence witness at rank three.</em> Over the integer Laurent polynomial ring <code class="language-math math-inline">\mathbb{Z}[u, u^{-1}]</code> in an invertible indeterminate <code class="language-math math-inline">u</code> (or any commutative ring <code class="language-math math-inline">R</code> with a unit <code class="language-math math-inline">u</code>, adjoining no roots), the unimodular companion form
+<pre><code class="language-math math-display">  E = \begin{pmatrix} 0 &#x26; 1 &#x26; 0 \\ 0 &#x26; 0 &#x26; 1 \\ 1 &#x26; 0 &#x26; u + u^{-1} \end{pmatrix} \in \mathrm{SL}_3(\mathbb{Z}[u, u^{-1}]), \qquad
+  E^{-1} = \begin{pmatrix} 0 &#x26; -(u + u^{-1}) &#x26; 1 \\ 1 &#x26; 0 &#x26; 0 \\ 0 &#x26; 1 &#x26; 0 \end{pmatrix},</code></pre>
+satisfies <code class="language-math math-inline">\det E = 1</code>, <code class="language-math math-inline">\operatorname{Tr}(E^{-1}E^{\mathsf{T}}) = -(u + u^{-1})</code>, unit-surjective evaluation, both planar snake identities, the Temperley–Lieb projector relations <code class="language-math math-inline">e^2 = -(u + u^{-1})e</code> and <code class="language-math math-inline">e_1 e_2 e_1 = e_1</code>, <code class="language-math math-inline">e_2 e_1 e_2 = e_2</code>, and the chiral quadratic braiding <code class="language-math math-inline">\beta_E = u\,\mathrm{id} + e</code> (<code class="language-math math-inline">(\beta_E - u\,\mathrm{id})(\beta_E + u^{-1}\mathrm{id}) = 0</code>, <code class="language-math math-inline">\beta_E - \beta_E^{-1} = (u - u^{-1})\,\mathrm{id}</code>, <code class="language-math math-inline">\beta_1 \beta_2 \beta_1 = \beta_2 \beta_1 \beta_2</code>), meeting all five axioms of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> at <code class="language-math math-inline">n = 3</code> with Fibonacci simple-object ranks <code class="language-math math-inline">d_k = F_{2k+2}</code> (<code class="language-math math-inline">1, 3, 8, 21, 55, \dots</code>) <span class="cite" data-keys="bichon2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span> <span class="cite" data-keys="bichon-derijdt-vaes2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bichon-derijdt-vaes2006/">Bichon et al. 2006</a>]</span>. It violates N46 already at two strands: <code class="language-math math-inline">\operatorname{rank} \tau(V_2) = 8</code> exceeds the five self-dual two-strand weights by three tomographically dark states (growing as <code class="language-math math-inline">F_{2k+2} - \binom{k+2}{2}</code> for <code class="language-math math-inline">k \ge 2</code>), while <code class="language-math math-inline">M_E = E^{-1}E^{\mathsf{T}}</code> has characteristic polynomial <code class="language-math math-inline">(x - 1)(x^2 + (u + u^{-1} + 1)x + 1)</code> and fixes the neutral vector <code class="language-math math-inline">(1, 1, 1)^{\mathsf{T}}</code> (<code class="language-math math-inline">U_*(1, 1, 1)^{\mathsf{T}} = (1, 1, 1)^{\mathsf{T}}</code>).</li>
+</ol>
+<p>The recurrence follows from the Clebsch–Gordan rule for any rank that is invariant under isomorphism, additive, multiplicative and one on the unit. <a href="../../../../../en/quantum-observable-universe/#conj:fibre-rank-naturality">Fibre-rank naturality</a> is an equivalent reading of the same rank-two selection at the classical point; N46 replaces it intrinsically over <code class="language-math math-inline">R</code> without a classical limit.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fibre-polynomial-growth.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fibre-polynomial-growth.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:fibre-polynomial-growth</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Polynomial growth of the fibre (named choice N46)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/bichon2003</li><li>references/bichon-derijdt-vaes2006</li><li>references/woronowicz1987</li><li>references/walton-wang2016</li><li>references/chirvasitu-walton-wang2019</li></ul></dd>
+<dt>tags</dt><dd><ul><li>fibre-functor</li><li>growth</li><li>named-choice</li><li>conditional</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth</dd>
+<dt>text</dt><dd>fibre-polynomial-growth.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
