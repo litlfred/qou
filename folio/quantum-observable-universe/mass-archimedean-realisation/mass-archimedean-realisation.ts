@@ -123,6 +123,8 @@ export default chapter({
         "smearing-simplicial-volume-proof",
         "gromov-thurston-volume",
         "gromov-thurston-volume-proof",
+        "cusped-ideal-simplicial-norm",
+        "cusped-ideal-simplicial-norm-proof",
         "borromean-octahedral-tiling",
         "borromean-octahedral-tiling-proof",
         "rivin-concavity-one-tetrahedron",
