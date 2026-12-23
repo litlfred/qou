@@ -1,5 +1,7 @@
 import BraidKnotOctonion.ContentWords
-import BraidKnotOctonion.HeckeWedderburnAnyChar
+import BraidKnotOctonion.HeckeWedderburnGeneral
+import BraidKnotOctonion.SeminormalRangeTop
+import Mathlib.Algebra.Algebra.Bilinear
 import BraidKnotOctonion.SchenstedPartitionShape
 
 /-!
@@ -8,10 +10,11 @@ import BraidKnotOctonion.SchenstedPartitionShape
 This is the theorem of Brundan and Kleshchev when `q` is not a root of unity, with a proof that does
 not use theirs. For a partition `λ` let `contents λ` be the multiset of contents of its cells.
 
-* `heckeEquivKLR`: `H_{n+1}(q) ≃ ∏_λ LevelOneKLRAlgebra K (contents λ)` over any field, for `q ≠ 0`
-  not a root of unity.
-* `heckeEquivKLR_jmProj`: the Jucys–Murphy projector of a standard tableau goes to the idempotent
-  `e(i)` of its content word.
+* `heckeEquivKLR`: `H_{n+1}(q) ≃ ∏_λ LevelOneKLRAlgebra K (contents λ)` over any commutative ring
+  in which `q` and every `1 - q^m`, `m ≠ 0`, are invertible. Over a field: `q` is not `0` and not a
+  root of unity.
+* `heckeEquivKLR_qJM`: `e(i)` is the projector onto the joint eigenspace of the Jucys–Murphy
+  elements with eigenvalues `q^{2 i_k}`.
 * `eq_contents_of_nontrivial`: the blocks of other letters are `0`, so the product is over all
   blocks.
 
@@ -64,7 +67,7 @@ theorem eq_contents_of_nontrivial {k : Type*} [CommRing k] (α : Multiset ℤ)
     exact hno ν ((LevelOneKLRAlgebra.coe_eq_of_mem hi).symm.trans (coe_word T))
   exact one_ne_zero h0
 
-variable (K : Type*) [Field K]
+variable (K : Type*) [CommRing K]
 
 /-- Functions on the admissible words are functions on the tableaux. -/
 noncomputable def toTableaux (μ : YoungDiagram) :
@@ -113,37 +116,156 @@ theorem blockEquiv_e (T : StandardYoungTableau μ) (g : StandardYoungTableau μ 
   · have : word T ≠ word S := fun e => h (word_injective e).symm
     simp [delta, this, h]
 
-variable {K} (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+/-! ## Interpolation in an algebra of functions -/
 
-/-- **The Hecke algebra `H_{n+1}(q)`, for `q` not a root of unity, is the level-one KLR algebra of
-type `A_∞`** (Brundan–Kleshchev). -/
+/-- If a subalgebra of the functions on a finite set separates points by units, it contains the
+characteristic function of every point. -/
+theorem single_mem_of_separating {K ι : Type*} [CommRing K] [Fintype ι] [DecidableEq ι]
+    (D : Subalgebra K (ι → K)) (t : ι) (h : ∀ s, s ≠ t → ∃ v ∈ D, IsUnit (v t - v s)) :
+    Pi.single t (1 : K) ∈ D := by
+  have key : ∀ F : Finset ι, t ∉ F → ∃ w ∈ D, w t = 1 ∧ ∀ s ∈ F, w s = 0 := by
+    intro F
+    induction F using Finset.induction_on with
+    | empty => exact fun _ => ⟨1, D.one_mem, rfl, by simp⟩
+    | insert s F _ ih =>
+      intro ht
+      obtain ⟨w, hw, h1, h2⟩ := ih fun h' => ht (Finset.mem_insert_of_mem h')
+      obtain ⟨v, hv, u, hu⟩ := h s fun e => ht (e ▸ Finset.mem_insert_self _ _)
+      refine ⟨(↑u⁻¹ : K) • (v - algebraMap K _ (v s)) * w,
+        D.mul_mem (D.smul_mem (D.sub_mem hv (D.algebraMap_mem _)) _) hw, ?_, fun r hr => ?_⟩
+      · simp [h1, ← hu]
+      · rcases Finset.mem_insert.1 hr with rfl | hr
+        · simp
+        · simp [h2 r hr]
+  obtain ⟨w, hw, h1, h2⟩ := key (Finset.univ.erase t) (Finset.notMem_erase _ _)
+  have : w = Pi.single t 1 := by
+    funext s
+    by_cases hs : s = t
+    · subst hs; rw [h1, Pi.single_eq_same]
+    · rw [h2 s (Finset.mem_erase.2 ⟨hs, Finset.mem_univ s⟩), Pi.single_eq_of_ne hs]
+  exact this ▸ hw
+
+/-! ## The isomorphism -/
+
+variable {K} (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+
+/-- The seminormal representations, on functions on the standard tableaux. -/
+noncomputable def seminormalMap :
+    Hecke K q qi n →ₐ[K] (∀ lam : Nat.Partition (n + 1),
+      Module.End K (StandardYoungTableau (partitionShape lam) → K)) :=
+  (AlgEquiv.piCongrRight fun _ => algEquivMatrix'.symm).toAlgHom.comp
+    (heckeProductOf q qi hqi hq2 n)
+
+/-- Multiplication by a function on all standard tableaux of all shapes. -/
+def mulFun : ((Σ lam : Nat.Partition (n + 1), StandardYoungTableau (partitionShape lam)) → K) →ₐ[K]
+    (∀ lam : Nat.Partition (n + 1), Module.End K (StandardYoungTableau (partitionShape lam) → K)) :=
+  Pi.algHom _ _ fun lam => (Algebra.lmul K (StandardYoungTableau (partitionShape lam) → K)).comp
+    (Pi.algHom _ _ fun T => Pi.evalAlgHom K _ ⟨lam, T⟩)
+
+/-- **The Jucys–Murphy element `L_k` multiplies by `q^{2c}`**, where `c` is the content of the cell
+labelled `k + 1`. -/
+theorem seminormalMap_qJM {k : ℕ} (hk : k ≤ n) :
+    seminormalMap q qi hqi hq2 n (qJM K q qi n k)
+      = mulFun n fun s => GenericParameter.rzpow q (2 * contentVec s.2 k) := by
+  funext lam
+  change algEquivMatrix'.symm (seminormalRepOf q qi hqi hq2 n _ (qJM K q qi n k)) = _
+  rw [seminormalRepOf_qJM q qi hqi hq2 n _ k hk]
+  refine LinearMap.ext fun g => funext fun S => ?_
+  change ∑ T, jmDiagValR q (k + 1) S T * g T
+    = GenericParameter.rzpow q (2 * contentVec S k) * g S
+  rw [Finset.sum_eq_single S, jmDiagValR_diag, contentVec]
+  · intro T _ hT
+    rw [jmDiagValR_of_ne q (k + 1) hT.symm, zero_mul]
+  · exact fun h => absurd (Finset.mem_univ S) h
+
+theorem exists_contentVec_ne {s t : Σ lam : Nat.Partition (n + 1),
+    StandardYoungTableau (partitionShape lam)} (h : s ≠ t) :
+    ∃ k ≤ n, contentVec t.2 k ≠ contentVec s.2 k := by
+  by_contra hno
+  push_neg at hno
+  obtain ⟨lam, T⟩ := s
+  obtain ⟨mu, S⟩ := t
+  have hw : word T = word S := by
+    rw [word, word, partitionShape_card, partitionShape_card]
+    exact List.map_congr_left fun k hk => (hno k (by rw [List.mem_range] at hk; omega)).symm
+  obtain rfl : lam = mu := partitionShape_injective (shape_eq_of_perm T S (hw ▸ .refl _))
+  exact h (by rw [word_injective hw])
+
+/-- **The seminormal representations together are onto**, over any commutative ring in which every
+`1 - q^m`, `m ≠ 0`, is invertible. -/
+theorem seminormalMap_surjective : Function.Surjective (seminormalMap q qi hqi hq2 n) := by
+  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hsingle : ∀ t, mulFun n (Pi.single t (1 : K)) ∈ (seminormalMap q qi hqi hq2 n).range :=
+    fun t => single_mem_of_separating ((seminormalMap q qi hqi hq2 n).range.comap (mulFun n)) t
+      fun s hs => by
+        obtain ⟨k, hk, hne⟩ := exists_contentVec_ne n hs
+        exact ⟨_, ⟨_, seminormalMap_qJM q qi hqi hq2 n hk⟩, isUnit_rzpow_two_mul_sub hq hq2 hne⟩
+  rw [← AlgHom.range_eq_top, eq_top_iff]
+  intro f _
+  have hblock : ∀ lam, ∃ x, seminormalMap q qi hqi hq2 n x lam = f lam := fun lam => by
+    have hx : algEquivMatrix' (f lam)
+        ∈ (seminormalRepOf q qi hqi hq2 n (partitionShape_card_succ lam)).range := by
+      rw [seminormalRepOf_range_eq_top]; trivial
+    obtain ⟨x, hx⟩ := hx
+    exact ⟨x, (AlgEquiv.symm_apply_eq _).2 hx⟩
+  have hsum : f = ∑ t, f * mulFun n (Pi.single t (1 : K)) := by
+    have h1 : ∑ t, Pi.single t (1 : K)
+        = (1 : (Σ lam : Nat.Partition (n + 1), StandardYoungTableau (partitionShape lam)) → K) :=
+      Finset.univ_sum_single 1
+    rw [← Finset.mul_sum, ← map_sum, h1, map_one, mul_one]
+  rw [hsum]
+  refine Subalgebra.sum_mem _ fun t _ => ?_
+  obtain ⟨x, hx⟩ := hblock t.1
+  have : f * mulFun n (Pi.single t (1 : K))
+      = seminormalMap q qi hqi hq2 n x * mulFun n (Pi.single t (1 : K)) := by
+    funext lam
+    rw [Pi.mul_apply, Pi.mul_apply]
+    by_cases h : lam = t.1
+    · subst h; rw [hx]
+    · have h0 : mulFun n (Pi.single t (1 : K)) lam = 0 := by
+        refine LinearMap.ext fun g => funext fun S => ?_
+        change (Pi.single t (1 : K) : _ → K) ⟨lam, S⟩ * g S = 0
+        rw [Pi.single_eq_of_ne fun e => h (congrArg Sigma.fst e), zero_mul]
+      rw [h0, mul_zero, mul_zero]
+  rw [this]
+  exact Subalgebra.mul_mem _ ⟨x, rfl⟩ (hsingle t)
+
+theorem seminormalMap_bijective : Function.Bijective (seminormalMap q qi hqi hq2 n) := by
+  let e := AlgEquiv.piCongrRight (R := K) fun lam : Nat.Partition (n + 1) =>
+    (algEquivMatrix' (R := K) (n := StandardYoungTableau (partitionShape lam))).symm
+  have h1 : Function.Surjective (heckeProductOf q qi hqi hq2 n) := fun y => by
+    obtain ⟨x, hx⟩ := seminormalMap_surjective q qi hqi hq2 n (e y)
+    exact ⟨x, e.injective hx⟩
+  exact e.bijective.comp (heckeProductOf_bijective_of_surjective q qi hqi hq2 n h1)
+
+/-- **The Hecke algebra `H_{n+1}(q)` is the level-one KLR algebra of type `A_∞`**, over any
+commutative ring in which `q` and every `1 - q^m`, `m ≠ 0`, are invertible. Over a field this is the
+theorem of Brundan and Kleshchev for `q` not a root of unity. -/
 noncomputable def heckeEquivKLR :
-    Hecke K q q⁻¹ n ≃ₐ[K]
+    Hecke K q qi n ≃ₐ[K]
       (∀ lam : Nat.Partition (n + 1), LevelOneKLRAlgebra K (contents (partitionShape lam))) :=
-  (AnyChar.heckeWedderburnF q hq0 hq2 n).trans
-    (AlgEquiv.piCongrRight fun _ => algEquivMatrix'.symm.trans (blockEquiv K _).symm)
+  (AlgEquiv.ofBijective _ (seminormalMap_bijective q qi hqi hq2 n)).trans
+    (AlgEquiv.piCongrRight fun _ => (blockEquiv K _).symm)
 
-/-- **The Jucys–Murphy projector of `T` is the idempotent `e(i)` of its content word.** -/
-theorem heckeEquivKLR_jmProj (lam : Nat.Partition (n + 1))
-    (T : StandardYoungTableau (partitionShape lam)) :
-    heckeEquivKLR q hq0 hq2 n (jmProjIn q (σ K q q⁻¹ n) (contentVec T))
-      = Pi.single lam ((LevelOneKLRAlgebra.system K _).e (word T)) := by
-  funext mu
-  have key := congrFun (AnyChar.heckeProductF_jmProj q hq0 hq2 n lam T) mu
-  change (blockEquiv K _).symm (algEquivMatrix'.symm (AnyChar.heckeProductF q hq0 hq2 n
-    (jmProjIn q (σ K q q⁻¹ n) (contentVec T)) mu)) = _
-  rw [key]
-  by_cases h : mu = lam
-  · subst h
-    rw [Pi.single_eq_same, Pi.single_eq_same, AlgEquiv.symm_apply_eq]
-    refine LinearMap.ext fun g => ?_
-    rw [blockEquiv_e]
-    funext S
-    change (Matrix.single T T (1 : K)).mulVec g S = _
-    by_cases hS : S = T
-    · subst hS; simp [Matrix.mulVec, dotProduct, Matrix.single]
-    · simp [Matrix.mulVec, dotProduct, Matrix.single, hS, Ne.symm hS]
-  · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne h, map_zero, map_zero]
+/-- **The Jucys–Murphy element `L_k` acts on `e(i)` by `q^{2 i_k}`**: its image is the sum of
+`q^{2c} e(i)` over the content words `i`, with `c` the letter of `i` in place `k`. So `e(i)` is the
+projector onto the joint eigenspace of the Jucys–Murphy elements with eigenvalues `q^{2 i_k}`. -/
+theorem heckeEquivKLR_qJM {k : ℕ} (hk : k ≤ n) (lam : Nat.Partition (n + 1)) :
+    heckeEquivKLR q qi hqi hq2 n (qJM K q qi n k) lam
+      = ∑ T : StandardYoungTableau (partitionShape lam),
+          GenericParameter.rzpow q (2 * contentVec T k)
+            • (LevelOneKLRAlgebra.system K _).e (word T) := by
+  change (blockEquiv K _).symm (seminormalMap q qi hqi hq2 n (qJM K q qi n k) lam) = _
+  rw [seminormalMap_qJM q qi hqi hq2 n hk, AlgEquiv.symm_apply_eq]
+  refine LinearMap.ext fun g => ?_
+  rw [map_sum, LinearMap.sum_apply]
+  simp only [map_smul, LinearMap.smul_apply, blockEquiv_e]
+  funext S
+  change GenericParameter.rzpow q (2 * contentVec S k) * g S = _
+  rw [Finset.sum_apply, Finset.sum_eq_single S]
+  · simp
+  · intro T _ hT; simp [Pi.single_eq_of_ne (Ne.symm hT)]
+  · exact fun h => absurd (Finset.mem_univ S) h
 
 /-- **The product runs over all blocks**: a block with `n + 1` letters is nonzero only if its
 letters are the contents of a partition of `n + 1`. -/
