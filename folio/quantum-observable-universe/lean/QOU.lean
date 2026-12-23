@@ -9135,3 +9135,14 @@ import QOU.BraidsAndKnots.GenBraid.DiagramCrossings
 import QOU.BraidsAndKnots.GenBraid.DiagramCrossingNumber
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.SkewIsotopy
 import QOU.BraidsAndKnots.GenBraid.CrossingNumber
+import BraidKnotOctonion.Topology.PL.ComponentType
+import BraidKnotOctonion.Topology.PL.Seifert.Surface
+import BraidKnotOctonion.Topology.PL.Seifert.NestedCones
+import BraidKnotOctonion.Topology.PL.Seifert.BandCoordinates
+import BraidKnotOctonion.Topology.PL.Seifert.Bands
+import BraidKnotOctonion.Topology.PL.Seifert.BandEdges
+import BraidKnotOctonion.Topology.PL.Seifert.ClosedBraidSurface
+import QOU.BraidsAndKnots.GenBraid.SeifertSurface
+import QOU.BraidsAndKnots.GenBraid.TorusLinkGenus
+import QOU.BraidsAndKnots.BraidClosureSurface
+import QOU.BringsSurface.EmbeddabilityClosure
