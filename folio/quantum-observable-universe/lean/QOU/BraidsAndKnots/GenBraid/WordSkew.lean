@@ -4,7 +4,6 @@ Released under Apache 2.0 license.
 -/
 import QOU.BraidsAndKnots.GenBraid.WordList
 import QOU.BraidsAndKnots.GenBraid.TripStates
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.WordArch
 import BraidKnotOctonion.Topology.PL.GenBraid.Refine
 
 set_option autoImplicit false
@@ -22,8 +21,8 @@ distinct strands never meet at equal times. They do not meet at nearly equal tim
 some `N`, `P_p(t) ≠ P_q(t')` whenever `N |t - t'| ≤ 1` (`exists_skew`). The difference
 `P_p(t) - P_q(t)` runs along a segment that misses the origin, so one linear functional `ℓ` is
 positive at both ends (`sep_pos`), with margin `m > 0`; moving `q` by `t' - t` changes `ℓ` by at
-most `|t - t'| · c`, and `N m > c` for one `N` and all strands and pieces at once (the
-Archimedean step `exists_nat_mul_gt`).
+most `|t - t'| · c`, and `N m > c` for one `N` and all strands and pieces at once: take `N`
+above the sum of the ratios `|c| / m` (`exists_nat_mul_gt`).
 
 So a configuration in which every strand `p` is at some time `τ p` of piece `j`, with the times
 within `1 / N` of each other, has its strands apart, and so does every piece between two such
@@ -43,6 +42,7 @@ isotopy (`leq_iso`) from `s = 0`, where every configuration of piece `j` is `P(0
 
 ## What is a THEOREM here
 
+* `GenBraid.exists_nat_mul_gt` — one natural number `N` has `c i < N * m i` for all `i`.
 * `GenBraid.sep_pos` — **a segment that misses the origin has a functional positive at both
   ends.**
 * `GenBraid.exists_skew` — **strands at nearly equal times never meet.**
@@ -61,6 +61,20 @@ open GeomBraid (lvl)
 namespace GenBraid
 
 variable {n : ℕ}
+
+/-- **One natural number beats finitely many ratios.** -/
+theorem exists_nat_mul_gt {ι : Type*} [Fintype ι] (m c : ι → ℝ) (hm : ∀ i, 0 < m i) :
+    ∃ N : ℕ, 0 < N ∧ ∀ i, c i < N * m i := by
+  obtain ⟨N, hN⟩ := exists_nat_gt (∑ i, |c i| / m i)
+  have h0 : 0 ≤ ∑ i, |c i| / m i :=
+    Finset.sum_nonneg fun i _ => div_nonneg (abs_nonneg _) (hm i).le
+  refine ⟨N, by exact_mod_cast (h0.trans_lt hN), fun i => ?_⟩
+  have h1 : |c i| / m i ≤ ∑ i, |c i| / m i :=
+    Finset.single_le_sum (f := fun i => |c i| / m i)
+      (fun i _ => div_nonneg (abs_nonneg _) (hm i).le) (Finset.mem_univ i)
+  have h2 : |c i| / m i < N := h1.trans_lt hN
+  rw [div_lt_iff₀ (hm i)] at h2
+  exact (le_abs_self _).trans_lt h2
 
 /-! ## 1. A functional positive along a segment that misses the origin -/
 

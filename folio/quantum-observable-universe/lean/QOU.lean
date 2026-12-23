@@ -3535,7 +3535,6 @@ import QOU.BraidsAndKnots.GenBraid.StabIdent
 import QOU.BraidsAndKnots.GenBraid.Conjugation
 import QOU.BraidsAndKnots.GenBraid.MarkovLink
 import QOU.BraidsAndKnots.GenBraid.WordList
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.WordArch
 import QOU.BraidsAndKnots.GenBraid.WordSkew
 import QOU.BraidsAndKnots.GenBraid.WordRank
 import QOU.BraidsAndKnots.GenBraid.WordPic
