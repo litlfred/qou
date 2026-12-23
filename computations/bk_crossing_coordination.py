@@ -133,10 +133,11 @@ def main() -> int:
     rows = {}
     for K, d in BK.items():
         A = d["A"]
+        vol_mp = mp.mpf(d["vol"])
         rows[K] = dict(z=z_coord(A), bonds=total_bonds(A), cross=d["cross"],
-                       comp=d["comp"], vol=float(mp.mpf(d["vol"])))
+                       comp=d["comp"], vol=vol_mp)
         print(f"  {K:<4}{A:>2} {d['link']:<11}{d['comp']:>5}{d['cross']:>8}"
-              f"{z_coord(A):>7}{total_bonds(A):>8}{rows[K]['vol']:>9.3f}")
+              f"{z_coord(A):>7}{total_bonds(A):>8}{float(vol_mp):>9.3f}")
     print()
 
     # ---- needed multiplicity vs topological candidates -----------------------
@@ -149,19 +150,19 @@ def main() -> int:
         M_need = AME[K] / (M_E * mp.mpf(BK[K]["vol"]))
         z = z_coord(A)
         z_aD = z * aD[A]
-        results[K] = dict(M_need=float(M_need), z=z, z_aD=float(z_aD),
+        results[K] = dict(M_need=M_need, z=z, z_aD=z_aD,
                           bonds=total_bonds(A), cross=BK[K]["cross"])
         print(f"  {K:<4}{float(M_need):>8.3f}{z:>7}{float(z_aD):>9.3f}"
               f"{total_bonds(A):>8}{BK[K]['cross']:>8}")
 
     # errors of the two best candidates
     def err(cand, K):
-        return float((mp.mpf(cand) - results[K]["M_need"]) / results[K]["M_need"])
+        return (mp.mpf(cand) - results[K]["M_need"]) / results[K]["M_need"]
     print("\n  candidate errors vs M_need:")
     for K in ("T", "3He", "4He"):
         e_z = err(results[K]["z"], K) * 100
         e_zaD = err(results[K]["z_aD"], K) * 100
-        print(f"     {K:<4}  z=A-1: {e_z:+6.1f}%    z·a_D^A: {e_zaD:+6.1f}%")
+        print(f"     {K:<4}  z=A-1: {float(e_z):+6.1f}%    z·a_D^A: {float(e_zaD):+6.1f}%")
 
     # ---- deuteron Hopf: crossing number as the Vol=0 survivor -----------------
     print("\n### Deuteron (A=2) — Hopf Vol=0 wall")
@@ -195,20 +196,20 @@ def main() -> int:
         resid = B - na * B_alpha
         per = resid / Cn2 if Cn2 else mp.mpf(0)
         simplex = na <= 4          # complete α-graph 3D-realisable only for n_α ≤ 4
-        alpha_rows[nm] = dict(n_alpha=na, bonds=Cn2, B=float(B),
-                              resid=float(resid), per_bond=float(per), simplex=simplex)
+        alpha_rows[nm] = dict(n_alpha=na, bonds=Cn2, B=B,
+                              resid=resid, per_bond=per, simplex=simplex)
         print(f"  {nm:<5}{na:>4}{Cn2:>7}{float(B):>9.2f}{float(resid):>8.2f}"
               f"{float(per):>9.3f}{'  yes' if simplex else '  no':>9}")
     # b_αα read off the two clean simplex clusters ¹²C, ¹⁶O
     b_aa = (alpha_rows["12C"]["per_bond"] + alpha_rows["16O"]["per_bond"]) / 2
     print(f"\n  • Simplex clusters n_α≤4 (⁸Be,¹²C,¹⁶O): per-bond ≈ constant "
-          f"b_αα≈{b_aa:.2f} MeV (¹²C {alpha_rows['12C']['per_bond']:.3f}, "
-          f"¹⁶O {alpha_rows['16O']['per_bond']:.3f}; ⁸Be≈0 — the isolated α–α pair is")
+          f"b_αα≈{float(b_aa):.2f} MeV (¹²C {float(alpha_rows['12C']['per_bond']):.3f}, "
+          f"¹⁶O {float(alpha_rows['16O']['per_bond']):.3f}; ⁸Be≈0 — the isolated α–α pair is")
     print(f"    unbound, the reason for the triple-α process). This is the classical")
     print(f"    Hafstad–Teller α-bond model; QOU reads N_bonds as the α-cluster")
     print(f"    COORDINATION number — the same principle as z=A-1, one level up.")
     print(f"  • n_α≥5 (²⁰Ne,²⁴Mg,⁴⁰Ca): per-C(n,2) drops "
-          f"({alpha_rows['20Ne']['per_bond']:.2f}→{alpha_rows['40Ca']['per_bond']:.2f}) —")
+          f"({float(alpha_rows['20Ne']['per_bond']):.2f}→{float(alpha_rows['40Ca']['per_bond']):.2f}) —")
     print(f"    C(n_α,2) OVERCOUNTS: not all pairs can be nearest neighbours in 3D.")
     print(f"    ⇒ coordination SATURATES to a geometric (close-packing) count beyond")
     print(f"    the tetrahedron. ⁴⁰Ca needs the packing coordination, not C(10,2)=45.")
@@ -217,19 +218,19 @@ def main() -> int:
     print(f"    binding of larger α-nuclei is carried by the α–α COORDINATION count.")
 
     # ---- verdict -------------------------------------------------------------
-    z_pair_ok = abs(err(2, "T")) < 0.05 and abs(err(2, "3He")) < 0.05
-    simplex_ok = abs(alpha_rows["12C"]["per_bond"] - alpha_rows["16O"]["per_bond"]) < 0.1
+    z_pair_ok = abs(err(2, "T")) < mp.mpf("0.05") and abs(err(2, "3He")) < mp.mpf("0.05")
+    simplex_ok = abs(alpha_rows["12C"]["per_bond"] - alpha_rows["16O"]["per_bond"]) < mp.mpf("0.1")
     print("\n### Verdict — crossing/coordination as M_n(A)  (scope-limited (a))")
     print(f"  • Per-nucleon coordination z=A-1 = 2 matches the NON-MAGIC A=3 pair:")
-    print(f"      M_need(³H)={results['T']['M_need']:.3f}, M_need(³He)="
-          f"{results['3He']['M_need']:.3f}  (both ≈ 2, |err|<3%).  "
+    print(f"      M_need(³H)={float(results['T']['M_need']):.3f}, M_need(³He)="
+          f"{float(results['3He']['M_need']):.3f}  (both ≈ 2, |err|<3%).  "
           f"[{'CONFIRMED' if z_pair_ok else 'no'}]")
-    print(f"  • Doubly-magic ⁴He is NOT closed by z=A-1=3 (needs {results['4He']['M_need']:.2f}).")
+    print(f"  • Doubly-magic ⁴He is NOT closed by z=A-1=3 (needs {float(results['4He']['M_need']):.2f}).")
     print(f"    The magic enhancement over the coordination number is ≈ "
-          f"{results['4He']['M_need']/3:.2f} ≈ a_D^(4)={float(aD[4]):.2f}:")
-    print(f"      z·a_D^A err: ³H {err(results['T']['z_aD'],'T')*100:+.1f}%,  "
-          f"³He {err(results['3He']['z_aD'],'3He')*100:+.1f}%,  "
-          f"⁴He {err(results['4He']['z_aD'],'4He')*100:+.1f}%.")
+          f"{float(results['4He']['M_need']/3):.2f} ≈ a_D^(4)={float(aD[4]):.2f}:")
+    print(f"      z·a_D^A err: ³H {float(err(results['T']['z_aD'],'T')*100):+.1f}%,  "
+          f"³He {float(err(results['3He']['z_aD'],'3He')*100):+.1f}%,  "
+          f"⁴He {float(err(results['4He']['z_aD'],'4He')*100):+.1f}%.")
     print(f"  • This CONFIRMS option 1's 'different objects' reading: the light-nucleus")
     print(f"    multiplicity is the topological coordination number z=A-1 (no fit),")
     print(f"    while ⁴He carries an ADDITIONAL super-exp a_D^(A) magic factor.")
@@ -258,29 +259,38 @@ def main() -> int:
                 "clusters ⁸Be/¹²C/¹⁶O (n_α≤4), saturating for ⁴⁰Ca (n_α=10). b_αα is a "
                 "single empirical constant, not derived. Scope-limited (a): tested alone, "
                 "not a structural exclusion.")
-            wb.add_data("q0", float(q))
-            wb.add_data("bk_structure", {K: rows[K] for K in rows})
-            wb.add_data("M_need", {K: results[K]["M_need"] for K in results})
-            wb.add_data("candidates_z_aD", {K: results[K]["z_aD"] for K in results})
-            wb.add_data("a_D", {str(A): float(aD[A]) for A in aD})
+            wb.add_data("q0", Q_50_DIGIT_STR)
+            wb.add_data("bk_structure", {
+                K: {k: (mp.nstr(v, 20) if k == "vol" else v) for k, v in rows[K].items()}
+                for K in rows
+            })
+            wb.add_data("M_need", {K: mp.nstr(results[K]["M_need"], 20) for K in results})
+            wb.add_data("candidates_z_aD", {K: mp.nstr(results[K]["z_aD"], 20) for K in results})
+            wb.add_data("a_D", {str(A): mp.nstr(aD[A], 20) for A in aD})
             wb.add_data("strand_crossings_Tw", sc)
-            wb.add_data("alpha_cluster_coordination", alpha_rows)
-            wb.add_data("b_alpha_alpha_MeV_empirical", b_aa)
+            wb.add_data("alpha_cluster_coordination", {
+                nm: {
+                    k: (mp.nstr(v, 20) if k in ("B", "resid", "per_bond") else v)
+                    for k, v in row.items()
+                }
+                for nm, row in alpha_rows.items()
+            })
+            wb.add_data("b_alpha_alpha_MeV_empirical", mp.nstr(b_aa, 20))
             wb.add_assertion(
                 name="alpha_cluster_coordination_constant_for_simplex_nuclei",
                 computed=str(int(simplex_ok)), expected="1", tolerance=0,
-                source=(f"per-bond residual is ≈constant b_αα≈{b_aa:.2f} MeV for the simplex "
-                        f"α-clusters ¹²C ({alpha_rows['12C']['per_bond']:.3f}) and ¹⁶O "
-                        f"({alpha_rows['16O']['per_bond']:.3f}) using complete-graph "
-                        f"C(n_α,2) bonds; n_α≥5 saturates (⁴⁰Ca {alpha_rows['40Ca']['per_bond']:.2f}). "
+                source=(f"per-bond residual is ≈constant b_αα≈{mp.nstr(b_aa, 4)} MeV for the simplex "
+                        f"α-clusters ¹²C ({mp.nstr(alpha_rows['12C']['per_bond'], 5)}) and ¹⁶O "
+                        f"({mp.nstr(alpha_rows['16O']['per_bond'], 5)}) using complete-graph "
+                        f"C(n_α,2) bonds; n_α≥5 saturates (⁴⁰Ca {mp.nstr(alpha_rows['40Ca']['per_bond'], 4)}). "
                         f"b_αα is a single empirical residual constant, NOT derived."))
             wb.add_assertion(
                 name="per_nucleon_coordination_matches_A3_multiplicity",
                 computed=str(int(z_pair_ok)), expected="1", tolerance=0,
-                source=(f"z=A-1=2 matches M_need(³H)={results['T']['M_need']:.3f} and "
-                        f"M_need(³He)={results['3He']['M_need']:.3f} to <3% with no fit; "
-                        f"⁴He carries an additional a_D^(4)≈{float(aD[4]):.2f} magic factor "
-                        f"(z·a_D^A err {err(results['4He']['z_aD'],'4He')*100:+.1f}%)."))
+                source=(f"z=A-1=2 matches M_need(³H)={mp.nstr(results['T']['M_need'], 5)} and "
+                        f"M_need(³He)={mp.nstr(results['3He']['M_need'], 5)} to <3% with no fit; "
+                        f"⁴He carries an additional a_D^(4)≈{mp.nstr(aD[4], 4)} magic factor "
+                        f"(z·a_D^A err {mp.nstr(err(results['4He']['z_aD'],'4He')*100, 3)}%)."))
             out = wb.save()
             print(f"\nWitness: {out}")
         except Exception as e:

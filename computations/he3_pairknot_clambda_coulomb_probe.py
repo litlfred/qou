@@ -160,8 +160,8 @@ def main() -> int:
         struct = mp.mpf(Z * (Z - 1)) / mp.power(A, mp.mpf(1) / 3)
         skein_coul = a_C_empirical * struct
         iso_rows.append({"atom": name, "Z": Z, "N": N, "A": A,
-                         "ZZ1_over_A13": float(struct),
-                         "skein_coulomb_MeV_empirical_aC": float(skein_coul)})
+                         "ZZ1_over_A13": mp.nstr(struct, 20),
+                         "skein_coulomb_MeV_empirical_aC": mp.nstr(skein_coul, 20)})
         print(f"  {name:4s} Z(Z−1)/A^(1/3) = {float(struct):.3f}   "
               f"Skein L_Coul(empirical a_C) = {float(skein_coul):.4f} MeV")
     dHe_skein = a_C_empirical * mp.mpf(2) / mp.power(mp.mpf(3), mp.mpf(1) / 3)
@@ -172,7 +172,7 @@ def main() -> int:
     print(f"  derived tanh(ln q₀)·B_pp        = {float(dHe_derived):.4f} MeV  ({float(dHe_derived/split*100):5.1f}%, UNDER)")
     print(f"  AME T−³He split                = {float(split):.4f} MeV  (target)")
     print(f"  Skein a_C·Z(Z−1)/A^{{1/3}}        = {float(dHe_skein):.4f} MeV  ({float(dHe_skein/split*100):5.1f}%, OVER)")
-    brackets = float(dHe_derived) < float(split) < float(dHe_skein)
+    brackets = dHe_derived < split < dHe_skein
     print(f"  derived < split < skein-empirical : {brackets}")
     print(f"  → The explicit C_λ are derived (no fit); with S_λ=Z(Z−1) at the m_e scale they")
     print(f"    give only {float(dHe_clambda/split*100):.1f}%. The charge-type S_λ normalisation (the brane-pairing")
@@ -181,27 +181,27 @@ def main() -> int:
     # ---- witness (audit-only; assert the EXPECTED structural outcome) ----
     wb = WitnessBuilder("he3-pairknot-clambda-coulomb-probe", engine="mpmath")
     wb.data["q_0"] = str(Q0)
-    wb.data["E0_MeV"] = float(E0)
+    wb.data["E0_MeV"] = mp.nstr(E0, 20)
     wb.data["h6_block_classification"] = block_rows
     wb.data["charge_type_blocks_c_lt_0"] = [list(b) for b in charge_blocks]
     wb.data["isospin_type_blocks_c_eq_0"] = [list(b) for b in isospin_blocks]
-    wb.data["C_lambda_charge_blocks"] = {str(list(k)): float(v) for k, v in C_charge.items()}
-    wb.data["sum_C_lambda_charge"] = float(sum_C_charge)
+    wb.data["C_lambda_charge_blocks"] = {str(list(k)): mp.nstr(v, 20) for k, v in C_charge.items()}
+    wb.data["sum_C_lambda_charge"] = mp.nstr(sum_C_charge, 20)
     wb.data["C_lambda_formula"] = "C_λ = w̃_λ·h/2, w̃_λ = dim_q(λ)²/[6]_q!, h=q−q⁻¹ (prop:wedderburn-weight-canonical)"
-    wb.data["B_charge_he3_clambda_ZZ1_MeV"] = float(dHe_clambda)
-    wb.data["fraction_covered_clambda_ZZ1"] = float(dHe_clambda / split)
-    wb.data["B_pp_strong_MeV"] = float(B_pp)
-    wb.data["coulomb_strong_ratio_tanh_ln_q0"] = float(ratio)
-    wb.data["derived_pp_coulomb_MeV"] = float(dHe_derived)
-    wb.data["ame_split_MeV"] = float(split)
-    wb.data["skein_coulomb_empirical_aC_MeV"] = float(dHe_skein)
+    wb.data["B_charge_he3_clambda_ZZ1_MeV"] = mp.nstr(dHe_clambda, 20)
+    wb.data["fraction_covered_clambda_ZZ1"] = mp.nstr(dHe_clambda / split, 20)
+    wb.data["B_pp_strong_MeV"] = mp.nstr(B_pp, 20)
+    wb.data["coulomb_strong_ratio_tanh_ln_q0"] = mp.nstr(ratio, 20)
+    wb.data["derived_pp_coulomb_MeV"] = mp.nstr(dHe_derived, 20)
+    wb.data["ame_split_MeV"] = mp.nstr(split, 20)
+    wb.data["skein_coulomb_empirical_aC_MeV"] = mp.nstr(dHe_skein, 20)
     wb.data["isotope_structure"] = iso_rows
-    wb.data["fraction_covered_derived"] = float(dHe_derived / split)
+    wb.data["fraction_covered_derived"] = mp.nstr(dHe_derived / split, 20)
     wb.data["three_parameter_free_estimates_MeV"] = {
-        "C_lambda_ZZ1_m_e": float(dHe_clambda),
-        "derived_tanh_B_pp": float(dHe_derived),
-        "skein_aC_ZZ1_over_A13": float(dHe_skein),
-        "ame_split": float(split),
+        "C_lambda_ZZ1_m_e": mp.nstr(dHe_clambda, 20),
+        "derived_tanh_B_pp": mp.nstr(dHe_derived, 20),
+        "skein_aC_ZZ1_over_A13": mp.nstr(dHe_skein, 20),
+        "ame_split": mp.nstr(split, 20),
     }
     wb.data["probe_diagnostics"] = {
         "gb_filtration": "H_6 diproton pair-knot, ℓ ≤ 15",
@@ -222,18 +222,18 @@ def main() -> int:
                      computed=1 * 0, expected=0, tolerance=0,
                      source="Z(Z−1)=0 for Z=1 — T carries no pp-Coulomb (correct mirror sign)")
     wb.add_assertion("derived_brackets_split_from_below",
-                     computed=1 if float(dHe_derived) < float(split) else 0,
+                     computed=1 if dHe_derived < split else 0,
                      expected=1, tolerance=0,
                      source="derived pp-Coulomb (no fit) < AME split")
     wb.add_assertion("skein_empirical_brackets_split_from_above",
-                     computed=1 if float(dHe_skein) > float(split) else 0,
+                     computed=1 if dHe_skein > split else 0,
                      expected=1, tolerance=0,
                      source="Skein a_C·Z(Z−1)/A^{1/3} > AME split")
     wb.add_assertion("five_charge_type_blocks_at_H6",
                      computed=len(charge_blocks), expected=5, tolerance=0,
                      source="partitions of 6 with content sum < 0")
     wb.add_assertion("bare_clambda_ZZ1_far_short",
-                     computed=1 if float(dHe_clambda / split) < 0.1 else 0,
+                     computed=1 if dHe_clambda / split < mp.mpf("0.1") else 0,
                      expected=1, tolerance=0,
                      source="C_λ·Z(Z−1)·m_e covers <10% of split (22.6× short) — S_λ=Z(Z−1) ruled out")
     wb.set_audit_only("docs/audits/2026-06-22-he3-pairknot-clambda-coulomb-probe.md")

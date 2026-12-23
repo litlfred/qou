@@ -56,22 +56,22 @@ def clean_ratio(x):
 results = []
 for k, v in cands.items():
     r = t_add / v
-    results.append({"class": k, "D_value": float(v),
-                    "ratio_2over3pi": float(r), "clean_rational": clean_ratio(r)})
+    results.append({"class": k, "D_value": mp.nstr(v, 20),
+                    "ratio_2over3pi": mp.nstr(r, 20), "clean_rational": clean_ratio(r)})
 
 # The single-power-of-pi signature test: D(z)=2pi/3 would be needed for a bare-D
 # origin of 2/(3pi)=(2/3)(1/pi).  Nearest natural value:
 need = 2*pi/3
 vol41 = 2*D(expjpi(mpf(1)/3))
 signature = {
-  "target_2over3pi": float(t_add),
-  "target_1over8pi": float(t_loop),
+  "target_2over3pi": mp.nstr(t_add, 20),
+  "target_1over8pi": mp.nstr(t_loop, 20),
   "single_pi_power": True,   # 2/(3pi) = (2/3)*(1/pi)
   "gauge_signature": "1/(4pi) single-pi  (favours #3810)",
   "dilog_signature_would_be": "pi^2 (Rogers) or O(1) real (D)  -- NOT single 1/pi",
-  "D_needed_for_bareD_origin": float(need),      # 2pi/3 = 2.0944
-  "nearest_natural_value_Vol41": float(vol41),   # 2.0299
-  "bareD_mismatch_pct": float(100*(need-vol41)/need),
+  "D_needed_for_bareD_origin": mp.nstr(need, 20),      # 2pi/3 = 2.0944
+  "nearest_natural_value_Vol41": mp.nstr(vol41, 20),   # 2.0299
+  "bareD_mismatch_pct": mp.nstr(100*(need-vol41)/need, 20),
 }
 verdict = ("scope-(a) NEGATIVE for the simplest dilog identification: no natural "
            "Bring/4_1/golden bare Bloch-Wigner D-value reproduces 2/(3pi) or "
@@ -84,7 +84,7 @@ witness = {
   "schema": "probe/v0",
   "description": "alpha_EM 2/(3pi) vs Bloch-Wigner dilog discriminant probe (#3824 vs #3810)",
   "computation": "computations/alphaem_dilog_bloch_probe.py",
-  "targets": {"2/(3pi)": float(t_add), "1/(8pi)": float(t_loop)},
+  "targets": {"2/(3pi)": mp.nstr(t_add, 20), "1/(8pi)": mp.nstr(t_loop, 20)},
   "candidate_dilog_values": results,
   "arithmetic_signature": signature,
   "verdict": verdict,

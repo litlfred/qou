@@ -58,7 +58,7 @@ from witness_polynomial import expose_polynomial  # noqa: F401
 from sympy import Symbol, Rational, Integer, simplify, together, nsimplify
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as _Q_CANONICAL
+from q_parameter import Q_50_DIGIT_STR
 from hecke_character_symbolic import q_character_on_braid_word
 from canonical_braid_crossings import atom_canonical_crossings as atomic_braid_to_crossings
 from schur_weyl_symbolic import partitions_of
@@ -662,8 +662,8 @@ def analyse_atomic_braid(label, Z, N, include_inter, q):
         print(f"  ✓ reconstruction matches  Σ a_m·(check_q;check_q)_m  =  p(check_q)")
     else:
         print(f"  ✗ reconstruction error:  diff = {diff}")
-    # Numerical check
-    q0 = Rational(int(_Q_CANONICAL * 10 ** 16), 10 ** 16)
+    # Numerical check — exact 50-digit rational q0 (was truncated float64)
+    q0 = Rational(Q_50_DIGIT_STR)
     u0 = sp.sqrt(q0)
     # Keep substrate precision via mp.mpf (was float() — flagged by
     # compute_no_mpf_to_float_cast). The witness field "tr_M_at_q0"
@@ -720,7 +720,7 @@ if __name__ == "__main__":
         raise SystemExit(_selftest())
     print("HABIRO CYCLOTOMIC COEFFICIENTS — atomic braids")
     print("=" * 80)
-    print(f"q_0 = {mp.nstr(_Q_CANONICAL, 7)}")
+    print(f"q_0 = {mp.nstr(mp.mpf(Q_50_DIGIT_STR), 7)}")
 
     q = sp.Symbol('q', positive=True, real=True)
 
@@ -813,23 +813,7 @@ if __name__ == "__main__":
         ],
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {
-            # STRING, not float(): `float(_Q_CANONICAL)` put a raw float64
-            # into the witness -- the one dirty field the qou-mass
-            # raw-float64 ratchet flags.
-            #
-            # This is NOT a 50-digit anchor stringified down, and it is not
-            # the "stringify the float" move the rule forbids. This producer
-            # computes at a SIXTEEN-DIGIT q by construction: see
-            # `q0 = Rational(int(_Q_CANONICAL * 10**16), 10**16)` above, which
-            # builds an exact rational from 16 decimal digits. The string
-            # below is that rational's exact decimal form, so the witness now
-            # records precisely the value the computation used.
-            #
-            # The 16-digit q IS a real precision limitation of this producer,
-            # and it is NOT fixed here: raising it changes the committed a_m
-            # coefficients, which is a canonical-value change and wants its
-            # own decision. Recorded rather than silently widened.
-            "q_0": mp.nstr(_Q_CANONICAL, 17),
+            "q_0": Q_50_DIGIT_STR,
             "engine": "sympy Poly + sequential cyclotomic division",
         },
         "results": results,
