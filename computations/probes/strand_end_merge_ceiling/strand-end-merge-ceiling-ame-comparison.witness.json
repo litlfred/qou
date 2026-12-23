@@ -138,5 +138,9 @@
       "mean_ratio_A_ge_16": "0.527274",
       "sd": "0.03461"
     }
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-23T01:35:00.397291+00:00",
+  "scriptHash": "63262e548dc6",
+  "commitSha": "bb9defdae5aa1aa29144b49106494bb72d95b5fb"
 }
