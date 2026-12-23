@@ -65,8 +65,9 @@ def CompletenessEquations (G : Gluing n) (z : Fin n × Fin 3 → ℂ) : Prop :=
 Cited result: angled-survey#theorem:1.2 (part; missing: that the solutions of the gluing equations
 are the complete metrics, which is `GluingEquations`) -/
 def VolumeMaximization : Prop :=
-  ∀ (n : ℕ) (G : Gluing n), G.WellFormed → NoReversedEdge G → ∀ p : Fin n × Fin 3 → ℝ, IsAngled G Real.pi p →
-    (IsCritical G p ↔ EdgeEquations G (shape p) ∧ CompletenessEquations G (shape p))
+  ∀ (n : ℕ) (G : Gluing n), G.WellFormed → NoReversedEdge G →
+    ∀ p : Fin n × Fin 3 → ℝ, IsAngled G Real.pi p →
+      (IsCritical G p ↔ EdgeEquations G (shape p) ∧ CompletenessEquations G (shape p))
 
 /-- **Futer–Guéritaud, Proposition 2.5**, the completeness criterion.
 Cited result: angled-survey#proposition:2.5 (part; missing: the incomplete metric that the edge
@@ -74,7 +75,8 @@ equations alone give) -/
 def GluingEquations : Prop :=
   ∀ (n : ℕ) [NeZero n] (G : Gluing n), G.WellFormed →
     (∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j) →
-    NoReversedEdge G → ∀ p : Fin n × Fin 3 → ℝ, IsAngled G Real.pi p → EdgeEquations G (shape p) →
+    NoReversedEdge G → ∀ p : Fin n × Fin 3 → ℝ, IsAngled G Real.pi p →
+      EdgeEquations G (shape p) →
       ((∃ D : PlacedIdealGluing n, D.toGluing = G ∧ D.angleOf = p ∧ D.Conditions) ↔
         CompletenessEquations G (shape p))
 
