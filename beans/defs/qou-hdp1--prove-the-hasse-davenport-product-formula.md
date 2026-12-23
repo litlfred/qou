@@ -90,3 +90,4 @@ independent review, the open-conjectures Stickelberger PR landing, the owner car
 the owner's word on the content block that still calls this a cited theorem.
 
 - 2026-12-23: per owner rule "If a proof is over a field, reprove COMMRING r", the lane is restated over commutative rings: CyclotomicDegree over any char-0 domain (fraction field), HasseDavenportTwo/Norm/Product over a finite integral domain (field derived). Four base-ring exceptions removed. Strangler clean (14 ratchets), KG PASS, axioms standard. Branch head 856c5dda3c (local; bundle in project files /hasse-davenport-lane/).
+- 2026-12-23: PR 18100 (Stickelberger files) merged; HD branch merged with main at fe7ec0a6bb, cone compiles, KG PASS; strangler running, then the owner card.
