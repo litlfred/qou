@@ -497,8 +497,7 @@ section FieldCase
 variable {K : Type*} [Field K]
 
 /-- The `gl_d` Jimbo action on the skein Hecke algebra. -/
-noncomputable def jimbo (d : ℕ) (q : K) (hq : q ≠ 0) (m : ℕ) :
-    Hecke K q q⁻¹ m →ₐ[K] Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K :=
+noncomputable def jimbo (d : ℕ) (q : K) (hq : q ≠ 0) (m : ℕ) :=
   jimboOf d q q⁻¹ (hqi hq) m
 
 @[simp] theorem jimbo_σ (q : K) (hq : q ≠ 0) (m : ℕ) (i : Fin m) :
@@ -509,7 +508,7 @@ theorem jimbo_apply (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
     jimbo d q hq m x = heckeActionGL q q⁻¹ (hqi hq) (skeinCoxAEquiv q hq m x) := rfl
 
 theorem jimbo_mem (q : K) (hq : q ≠ 0) (m : ℕ)
-    (S : Subalgebra K (Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K))
+    (S : Subalgebra K _)
     (h : ∀ i, strandBraid q q⁻¹ i ∈ S) (x : Hecke K q q⁻¹ m) : jimbo d q hq m x ∈ S :=
   jimboOf_mem q q⁻¹ (hqi hq) m S h x
 
@@ -521,10 +520,9 @@ theorem qtr_jimbo_comm (q : K) (hq : q ≠ 0) (m : ℕ) (x y : Hecke K q q⁻¹ 
     qtr q (jimbo d q hq m (x * y)) = qtr q (jimbo d q hq m (y * x)) :=
   qtr_jimboOf_comm q q⁻¹ (hqi hq) m x y
 
-open scoped Matrix in
 /-- **The image of the Jimbo action is closed under transpose.** -/
 theorem transpose_jimbo_mem_range (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
-    ∃ y, jimbo d q hq m y = (jimbo d q hq m x)ᵀ :=
+    ∃ y, jimbo d q hq m y = (jimbo d q hq m x).transpose :=
   transpose_jimboOf_mem_range q q⁻¹ (hqi hq) m x
 
 variable [NeZero d]

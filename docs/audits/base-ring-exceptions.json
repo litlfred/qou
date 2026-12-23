@@ -2766,6 +2766,21 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
    "reason": "Hand-reviewed 2026-12-23: the statement in terms of dimensions of Hom spaces. The construction is over any commutative ring in OrderTwoAlgebra.lean and TLGluedTypeD.lean."
+  },
+  "BraidKnotOctonion/HeckeCharacterBaseChange.lean": {
+   "field-class": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: one theorem of the file, blockChar_eq_character, has a field binder. It compares the ring character with the seminormal character, which is defined over a field, and is applied to the fraction field of the universal ring Z[t^±1, [k]^-1]. Every other declaration, and every result that uses it, is over a commutative ring."
+  },
+  "BraidKnotOctonion/HeckeCharacterPairQuantumIntegers.lean": {
+   "field-class": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: one section has a field binder: the identity over the fraction field of the universal ring Z[t^±1, [k]^-1], where the seminormal characters are defined. The results of the file, char_parabolic and char_pair, are over a commutative ring and follow by base change."
+  },
+  "BraidKnotOctonion/TensorTowerDecompositionRing.lean": {
+   "field-class": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: tensor_tower_split is over a commutative ring. The field binder is in the second half of tensor_tower_complete, which says that modules are simple, semisimple and pairwise non-isomorphic; simplicity is false over a ring with a proper nonzero ideal."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",

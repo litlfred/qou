@@ -1,8 +1,8 @@
 import BraidKnotOctonion.HeckeCharacterTableInvertible
 import BraidKnotOctonion.HeckeSplitQuantumIntegers
 import BraidKnotOctonion.QuantumGLIsotypic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Pi
+import Mathlib.RingTheory.OrzechProperty
 import Mathlib.LinearAlgebra.Trace
 
 /-!
@@ -73,40 +73,93 @@ theorem blockChar_surjective [∀ l, Nonempty (T l)] :
   refine ⟨e.symm X, funext fun l => ?_⟩
   rw [LinearMap.pi_apply, blockChar_apply, AlgEquiv.apply_symm_apply, hX]
 
-/-- **The table** `A_{μλ} = χ_λ(w_μ)`. -/
-noncomputable def charTable : Matrix (Nat.Partition (m + 1)) (Nat.Partition (m + 1)) R :=
-  fun mu l => blockChar e l (cycleWord q qi m mu)
+/-- **The table** `A_{μλ} = χ_λ(w_μ)`, as the map `y ↦ (μ ↦ Σ_λ χ_λ(w_μ) y_λ)`. -/
+noncomputable def charTable : Module.End R (Nat.Partition (m + 1) → R) :=
+  LinearMap.pi fun mu => ∑ l, blockChar e l (cycleWord q qi m mu) • LinearMap.proj l
 
-/-- **The character table of a split Hecke algebra is invertible**, over any commutative ring. -/
-theorem isUnit_charTable (hq : q * qi = 1) [∀ l, Nonempty (T l)] : IsUnit (charTable e) := by
-  rw [← Matrix.vecMul_surjective_iff_isUnit]
-  let N := Submodule.span R (Set.range (charTable e))
+omit [∀ l, Fintype (T l)] [∀ l, DecidableEq (T l)] in
+theorem charTable_apply (y : Nat.Partition (m + 1) → R) (mu : Nat.Partition (m + 1)) :
+    charTable e y mu = ∑ l, blockChar e l (cycleWord q qi m mu) * y l := by
+  simp [charTable, LinearMap.sum_apply]
+
+/-- The combinations of the rows `(χ_λ(w_μ))_λ`: the transpose of the table. -/
+noncomputable def rowSum : Module.End R (Nat.Partition (m + 1) → R) :=
+  LinearMap.pi fun l => ∑ mu, blockChar e l (cycleWord q qi m mu) • LinearMap.proj mu
+
+omit [∀ l, Fintype (T l)] [∀ l, DecidableEq (T l)] in
+theorem rowSum_apply (c : Nat.Partition (m + 1) → R) (l : Nat.Partition (m + 1)) :
+    rowSum e c l = ∑ mu, blockChar e l (cycleWord q qi m mu) * c mu := by
+  simp [rowSum, LinearMap.sum_apply]
+
+theorem sum_rowSum_mul (c y : Nat.Partition (m + 1) → R) :
+    ∑ l, rowSum e c l * y l = ∑ mu, c mu * charTable e y mu := by
+  simp only [rowSum_apply, charTable_apply, sum_mul, mul_sum]
+  rw [sum_comm]
+  exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
+
+/-- The rows span. -/
+theorem rowSum_surjective (hq : q * qi = 1) [∀ l, Nonempty (T l)] :
+    Function.Surjective (rowSum e) := by
+  rw [← LinearMap.range_eq_top]
+  set N := LinearMap.range (rowSum e) with hN
   have h0 : N.mkQ ∘ₗ LinearMap.pi (blockChar e) = 0 := by
     refine trace_eq_zero_of_cycleWord hq m _ (fun x y => ?_) fun mu => ?_
     · refine congrArg N.mkQ (funext fun l => ?_)
       exact blockChar_cyclic e l x y
-    · exact (Submodule.Quotient.mk_eq_zero N).2 (Submodule.subset_span ⟨mu, rfl⟩)
-  intro v
+    · refine (Submodule.Quotient.mk_eq_zero N).2 ⟨Pi.single mu 1, funext fun l => ?_⟩
+      rw [rowSum_apply, LinearMap.pi_apply, sum_eq_single mu]
+      · rw [Pi.single_eq_same, mul_one]
+      · intro nu _ hn; rw [Pi.single_eq_of_ne hn, mul_zero]
+      · simp
+  refine eq_top_iff.2 fun v _ => ?_
   obtain ⟨x, hx⟩ := blockChar_surjective e v
-  have hv : v ∈ N := by
-    rw [← Submodule.Quotient.mk_eq_zero N, ← hx]
-    exact LinearMap.congr_fun h0 x
-  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 hv
-  refine ⟨c, ?_⟩
-  rw [← hc]
-  funext l
-  simp [Matrix.vecMul, dotProduct]
+  rw [← Submodule.Quotient.mk_eq_zero N, ← hx]
+  exact LinearMap.congr_fun h0 x
+
+/-- **The character table of a split Hecke algebra is invertible**, over any commutative ring. A
+surjective endomorphism of a finite module is bijective, so the rows form a basis; pairing with the
+rows then gives injectivity and a solution. -/
+theorem isUnit_charTable (hq : q * qi = 1) [∀ l, Nonempty (T l)] : IsUnit (charTable e) := by
+  have hs := rowSum_surjective e hq
+  let r := LinearEquiv.ofBijective (rowSum e)
+    ⟨OrzechProperty.injective_of_surjective_endomorphism _ hs, hs⟩
+  rw [Module.End.isUnit_iff]
+  constructor
+  · refine (injective_iff_map_eq_zero _).2 fun y hy => funext fun l => ?_
+    obtain ⟨c, hc⟩ := hs (Pi.single l 1)
+    have h := sum_rowSum_mul e c y
+    rw [hc, hy] at h
+    simpa [Pi.single_apply] using h
+  · intro b
+    refine ⟨fun l => ∑ mu, r.symm (Pi.single l 1) mu * b mu, funext fun nu => ?_⟩
+    have h := sum_rowSum_mul e (Pi.single nu 1) fun l => ∑ mu, r.symm (Pi.single l 1) mu * b mu
+    have h1 : ∑ mu, (Pi.single nu 1 : _ → R) mu
+        * charTable e (fun l => ∑ mu, r.symm (Pi.single l 1) mu * b mu) mu
+        = charTable e (fun l => ∑ mu, r.symm (Pi.single l 1) mu * b mu) nu := by
+      simp [Pi.single_apply]
+    rw [h1] at h
+    rw [← h]
+    have h2 : ∀ mu, ∑ l, rowSum e (Pi.single nu 1) l * r.symm (Pi.single l 1) mu
+        = (Pi.single nu 1 : _ → R) mu := fun mu => by
+      have h3 : ∑ l, rowSum e (Pi.single nu 1) l • (Pi.single l 1 : Nat.Partition (m + 1) → R)
+          = r (Pi.single nu 1) := funext fun k => by simp [Finset.sum_apply, Pi.single_apply, r]
+      have h4 := congrFun (congrArg r.symm h3) mu
+      rw [LinearEquiv.symm_apply_apply, map_sum] at h4
+      simpa [Finset.sum_apply] using h4
+    simp only [mul_sum]
+    rw [sum_comm]
+    simp only [← mul_assoc, ← sum_mul, h2]
+    simp [Pi.single_apply]
 
 /-- **The table system has exactly one solution**, for every right-hand side. -/
 theorem charTable_existsUnique (hq : q * qi = 1) [∀ l, Nonempty (T l)]
     (b : Nat.Partition (m + 1) → R) :
     ∃! y : Nat.Partition (m + 1) → R, ∀ mu,
       ∑ l, blockChar e l (cycleWord q qi m mu) * y l = b mu := by
-  have h : Function.Bijective (charTable e).mulVec :=
-    ⟨Matrix.mulVec_injective_of_isUnit (isUnit_charTable e hq),
-      Matrix.mulVec_surjective_iff_isUnit.2 (isUnit_charTable e hq)⟩
-  obtain ⟨y, hy, hu⟩ := h.existsUnique b
-  exact ⟨y, fun mu => congrFun hy mu, fun y' hy' => hu y' (funext hy')⟩
+  obtain ⟨y, hy, hu⟩ := ((Module.End.isUnit_iff _).1 (isUnit_charTable e hq)).existsUnique b
+  refine ⟨y, fun mu => ?_, fun y' hy' => hu y' (funext fun mu => ?_)⟩
+  · rw [← charTable_apply, hy]
+  · rw [charTable_apply, hy']
 
 omit [∀ l, Fintype (T l)] [∀ l, DecidableEq (T l)] in
 /-- A trace is `Σ_λ y_λ χ_λ` exactly when `y` solves the system with its values on the words. -/
