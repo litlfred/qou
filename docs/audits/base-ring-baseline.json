@@ -1857,9 +1857,6 @@
   "QOU/BringsSurface/WignerAxiom.lean": {
    "field-class": 1
   },
-  "QOU/Confinement/AtomicityFromSelfDuality.lean": {
-   "field-class": 1
-  },
   "QOU/Confinement/AtomicityLieRank.lean": {
    "field-class": 10
   },
@@ -1918,9 +1915,6 @@
    "field-tactic": 1
   },
   "QOU/Confinement/LeftLineDefinition.lean": {
-   "field-class": 1
-  },
-  "QOU/Confinement/LeptonStrandPremise.lean": {
    "field-class": 1
   },
   "QOU/Confinement/NucleonPhotonColourWeights.lean": {
@@ -2146,9 +2140,6 @@
   },
   "QOU/FluidDynamics/TwistedHarmonicBound.lean": {
    "field-class": 1
-  },
-  "QOU/FluidDynamics/low_mode_block_global.lean": {
-   "field-class": 2
   },
   "QOU/FluidDynamics/pair_phase1_riccati.lean": {
    "field-class": 1,
@@ -2812,9 +2803,6 @@
   },
   "QOU/Nuclear/FiveTwoCuspShapeBarParity.lean": {
    "field-class": 2
-  },
-  "QOU/Nuclear/FiveTwoDeformedSaddle.lean": {
-   "field-class": 1
   },
   "QOU/Nuclear/FiveTwoDiscriminant.lean": {
    "field-tactic": 1
