@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-12-22T19:28:14Z
+updated_at: 2026-12-23T08:23:00Z
 parent: qou-cdx1
 ---
 
@@ -394,3 +394,5 @@ _2026-12-22T19:05:26Z_ — Batch 1 READY PR #17558 (Refs #17155, head `6b951a7f5
 
 _2026-12-22T19:28:14Z_ — Batch 2 READY PR #17573 (Refs #17155, head `f9cbeffda272`, KG-UPDATE PASS): 3 more witnesses stamped (`c1-third-site-apparent` also drained `10 -> 0` raw float64, `weak-vertex-triplet-channel`, `h2plus-hcut-ims`); combined with Batch 1 PR #17558 drains `q0_anchor_ratchet.py --strict` **NEW 60 -> 31** and `witness_raw_float64_audit.py --strict` **NEW 3 -> 2**.
 - Remaining 31 triaged: 2 slow raw-float64 h2plus (`certify_hpos_large` ~20m, `certify_hpos_small` ~40-75m), 17 slow/heavy >3m runs, 7 value-moving on re-run (including `beta-asymmetry-shape`), 5 failing/missing container dep (`highspy`/`msolve`/assertion).
+
+- **2026-12-23T08:23:00Z (antigravity swarm):** Gate-Greening Batch 3 Ready PR **`#18153`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-green-q0-anchor-and-never-raises-2026-12-23`, head `3224073fc8e5`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 202 open PRs): turned **`never_raises_dps_audit.py --strict` EXIT 0 GREEN** (`1 -> 0` NEW via `gram_h3_det_factorization.py`), confirmed **`mpf_import_time_dps_audit.py --strict` EXIT 0 GREEN**, and drained **`q0_anchor_ratchet.py --strict` `26 -> 20` NEW** (`19` once `#18091` merges) across 6 fast producers (with `#18023` already MERGED onto `origin/main`!).
