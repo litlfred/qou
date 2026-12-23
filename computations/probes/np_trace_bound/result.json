@@ -1,0 +1,8 @@
+{
+  "wired_MeV": "1.276089436",
+  "upper_bound_MeV": "1.278567379",
+  "measured_MeV": "1.293332510",
+  "wired_percent": "-1.3332",
+  "upper_bound_percent": "-1.1416",
+  "bound_below_measured": true
+}
