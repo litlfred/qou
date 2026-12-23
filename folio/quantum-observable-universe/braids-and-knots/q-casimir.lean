@@ -5,6 +5,7 @@ import Mathlib.Data.Int.Basic
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Order.Filter.Basic
 import HeckeTemperleyLieb.QIntegerCanonical
+import MathlibExt.QuantumCasimirEigenvalue
 
 
 /-!
@@ -837,6 +838,107 @@ theorem QCasimirEigenvalue_weyl {K : Type*} [Field K] (q : K) (j : ℤ) :
   rw [hArg]
   rw [qNumberSym_neg q (j + 1), qNumberSym_neg q j]
   ring
+
+/-! ## The modules `V_j`
+
+The relations `QuantumSu2Relations` hold in the endomorphism ring of every weight module of
+`𝒰_q(𝔰𝔩₂)` over `R_q = ℚ(q)` (`QuantumWeight.QWt`). On the module `V_j` of highest weight `2j` the
+element `C_q` is `[j]_q [j+1]_q`. -/
+
+/-- `q` as a unit of `ℚ(q)`. -/
+def qUnit : R_qˣ := Units.mk0 q_param RatFunc.X_ne_zero
+
+/-- `q² ≠ 1` in `ℚ(q)`. -/
+theorem q_param_sq_ne_one : q_param ^ 2 ≠ 1 := by
+  intro h
+  have h1 : algebraMap (Polynomial ℚ) R_q (Polynomial.X ^ 2) = algebraMap (Polynomial ℚ) R_q 1 := by
+    rw [map_pow, RatFunc.algebraMap_X, map_one]; exact h
+  have h2 := congrArg (Polynomial.eval 2) (RatFunc.algebraMap_injective ℚ h1)
+  norm_num at h2
+
+theorem q_sub_inv_ne_zero : q_param - q_param⁻¹ ≠ 0 := fun h => q_param_sq_ne_one (by
+  have h0 : q_param ≠ 0 := RatFunc.X_ne_zero
+  have h1 := sub_eq_zero.mp h
+  rw [pow_two]
+  nth_rewrite 2 [h1]
+  exact mul_inv_cancel₀ h0)
+
+/-- `δ = q − q⁻¹` as a unit of `ℚ(q)`. -/
+def deltaUnit : R_qˣ := Units.mk0 (q_param - q_param⁻¹) q_sub_inv_ne_zero
+
+/-- Found by hand: the search for it in `ℚ(q)` is slow. -/
+local instance : SMul R_q R_q := Algebra.toSMul
+
+section WeightModule
+
+open QuantumWeight QuantumWeight.QWt
+
+variable {V : Type} [AddCommGroup V] [Module R_q V]
+  (ρ : QWt qUnit (cartanA 1) (fun _ => 1) (Module.End R_q V))
+
+/-- The generators of `𝒰_q(𝔰𝔲(2))` on a weight module. -/
+abbrev weightSu2 : QuantumSu2.{0} where
+  q := q_param
+  q_ne_one := fun h => q_param_sq_ne_one (by rw [h, one_pow])
+  Algebra := Module.End R_q V
+  E := ρ.E 0
+  F := ρ.F 0
+  K := ρ.Kz 0 1
+  K_inv := ρ.Kz 0 (-1)
+  K_inv_left := K_inv_mul_K ρ
+  K_inv_right := K_mul_K_inv ρ
+
+/-- The scalars that the definition of `C_q` needs. -/
+abbrev weightSu2Data : QCasimirData (weightSu2 ρ) where
+  qInv := q_param⁻¹
+  qInv_left := inv_mul_cancel₀ RatFunc.X_ne_zero
+  qInv_right := mul_inv_cancel₀ RatFunc.X_ne_zero
+  ι := algebraMap R_q (Module.End R_q V)
+  ι_central := Algebra.commutes (A := Module.End R_q V)
+  invQm := algebraMap R_q (Module.End R_q V) (q_param - q_param⁻¹)⁻¹
+  invQm_left := (map_mul (algebraMap R_q (Module.End R_q V)) _ _).symm.trans
+    ((congrArg _ (inv_mul_cancel₀ q_sub_inv_ne_zero)).trans (map_one _))
+  invQm_right := (map_mul (algebraMap R_q (Module.End R_q V)) _ _).symm.trans
+    ((congrArg _ (mul_inv_cancel₀ q_sub_inv_ne_zero)).trans (map_one _))
+  invQm_central := Algebra.commutes (A := Module.End R_q V) _
+
+/-- **The relations of `𝒰_q(𝔰𝔲(2))` hold on every weight module.** -/
+instance weightSu2Relations : QuantumSu2Relations (weightSu2 ρ) (weightSu2Data ρ) where
+  K_mul_E := (K_mul_E ρ).trans (Algebra.smul_def (A := Module.End R_q V) _ _)
+  K_mul_F := (K_mul_F ρ).trans (Algebra.smul_def (A := Module.End R_q V) _ _)
+  E_F_comm := (EF_comm deltaUnit rfl ρ).trans
+    ((Algebra.smul_def (A := Module.End R_q V) _ _).trans (Algebra.commutes _ _))
+
+/-- `C_q` is the Casimir element of the weight module. -/
+theorem QCasimir_weightSu2 :
+    QCasimir (weightSu2 ρ) (weightSu2Data ρ) = ρ.casimir deltaUnit := by
+  change ρ.F 0 * ρ.E 0 + (algebraMap R_q (Module.End R_q V) q_param * ρ.Kz 0 1
+      + algebraMap R_q (Module.End R_q V) q_param⁻¹ * ρ.Kz 0 (-1)
+      - algebraMap R_q (Module.End R_q V) (q_param + q_param⁻¹))
+      * algebraMap R_q (Module.End R_q V) (q_param - q_param⁻¹)⁻¹
+      * algebraMap R_q (Module.End R_q V) (q_param - q_param⁻¹)⁻¹ = _
+  rw [mul_assoc, ← map_mul, ← Algebra.commutes, ← Algebra.smul_def, ← Algebra.smul_def,
+    ← Algebra.smul_def, ← pow_two, Algebra.algebraMap_eq_smul_one (q_param + q_param⁻¹)]
+  rfl
+
+/-- **The eigenvalue of `C_q` on `V_j` is `[j]_q [j+1]_q`.** -/
+theorem QCasimir_eigenvalue {j : ℤ} {v : V} (hv : ρ.IsHighest (fun _ => 2 * j) v) (x : V) :
+    (show Module.End R_q V from QCasimir (weightSu2 ρ) (weightSu2Data ρ)) x
+      = (qIntZ qUnit j * qIntZ qUnit (j + 1)) • x :=
+  (LinearMap.congr_fun (QCasimir_weightSu2 ρ) x).trans (casimir_highest_even deltaUnit rfl hv x)
+
+/-- **The modules `V_j` exist** for every `j ≥ 0`, and `C_q` acts on them by `[j]_q [j+1]_q`. -/
+theorem exists_QCasimir_eigenvalue (j : ℕ) :
+    ∃ (V : Type) (_ : AddCommGroup V) (_ : Module R_q V)
+      (ρ : QWt qUnit (cartanA 1) (fun _ => 1) (Module.End R_q V)) (v : V), v ≠ 0 ∧
+      ρ.IsHighest (fun _ => 2 * (j : ℤ)) v ∧
+      ∀ x, (show Module.End R_q V from QCasimir (weightSu2 ρ) (weightSu2Data ρ)) x
+        = (qIntZ qUnit j * qIntZ qUnit (j + 1)) • x := by
+  obtain ⟨V, i1, i2, -, ρ, v, hv0, hv⟩ := exists_highest qUnit (n := 1) fun _ => 2 * j
+  push_cast at hv
+  exact ⟨V, i1, i2, ρ, v, hv0, hv, QCasimir_eigenvalue ρ hv⟩
+
+end WeightModule
 
 /-! ## Classical limit (separated)
 

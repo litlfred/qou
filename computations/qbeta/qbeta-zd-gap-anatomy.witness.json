@@ -1,17 +1,17 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:16:31.551979+00:00",
-  "commitSha": "266c147ee39666e932727287228d9e48d3b84a5c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:17:00.403974+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
-      "name": "ladder factor x functional factor reproduces the total -- 1311.63 x 257.26 = 337429.0",
+      "name": "ladder factor x functional factor reproduces the total -- 1311.48 x 257.29 = 337429.1",
       "computed": "true",
       "expected": "true",
       "passed": true
     },
     {
-      "name": "the MISSING LADDER is the larger factor -- ladder 1311.63x > functional 257.26x -- so most of the degradation is 'no ladder yet', not convention D",
+      "name": "the MISSING LADDER is the larger factor -- ladder 1311.48x > functional 257.29x -- so most of the degradation is 'no ladder yet', not convention D",
       "computed": "true",
       "expected": "true",
       "passed": true
@@ -29,7 +29,7 @@
       "passed": true
     },
     {
-      "name": "z* is within 0.2% of the INADMISSIBLE z = 1 -- z* = 0.9985003036, i.e. 0.1502% from z=1 -- the published 0.168% was a property of an inadmissible functional, not of the framework",
+      "name": "z* is within 0.2% of the INADMISSIBLE z = 1 -- z* = 0.998500475, i.e. 0.1502% from z=1 -- the published 0.168% was a property of an inadmissible functional, not of the framework",
       "computed": "true",
       "expected": "true",
       "passed": true
@@ -53,7 +53,7 @@
       "passed": true
     },
     {
-      "name": "the E_0 discrepancy is real but cannot explain the 257x -- E_0 moves the row 0.9915%, the functional moves it 257.26x -- two different orders of magnitude",
+      "name": "the E_0 discrepancy is real but cannot explain the 257x -- E_0 moves the row 0.9915%, the functional moves it 257.29x -- two different orders of magnitude",
       "computed": "true",
       "expected": "true",
       "passed": true
@@ -63,8 +63,8 @@
   "durationMs": 4,
   "computation": "qbeta-zd-gap-anatomy",
   "scriptFile": "qbeta_zd_gap_anatomy_probe.py",
-  "scriptHash": "c5a35c6dc0eb",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "e2a3e58befb6",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -72,14 +72,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -90,16 +91,16 @@
   "description": "Anatomy of the z_D Q_beta gap. Decomposes the 337,429x apparent degradation into 1312x MISSING LADDER and 257x FUNCTIONAL (base to base); shows tr^z(Delta_S) = h^2/2 - z*h so Q_beta is nearly proportional to z and the published 0.168% was reachable only within 0.15% of the INADMISSIBLE z = 1; refutes the missing-normalisation hypothesis (Sum y_lam f^lam = 1 exactly at n = 3..12); and measures what D's two-row truncation kills in the binding Frobenius sum (A=4 keeps 0.043% of the dimension). Measures only.",
   "data": {
     "degradation_factors": {
-      "missing_ck_ladder": "1311.6253",
-      "functional_base_to_base": "257.26025",
-      "product": "337429.05",
+      "missing_ck_ladder": "1311.4751",
+      "functional_base_to_base": "257.28977",
+      "product": "337429.13",
       "note": "1279 ppb is POST-ladder and 4.316e+8 ppb is a BASE; relating them directly is the comparison the corpus forbids."
     },
-    "z_star_reproducing_codata": "0.9985003036227818",
+    "z_star_reproducing_codata": "0.9985004750274583",
     "distance_from_z_star_pct": {
-      "z=1 (inadmissible)": "0.15019488",
-      "z=q (augmentation)": "11.164571",
-      "z_D (ruled)": "-38.639174"
+      "z=1 (inadmissible)": "0.15017769",
+      "z=q (augmentation)": "11.164552",
+      "z_D (ruled)": "-38.639184"
     },
     "binding_two_row_truncation": {
       "1": {

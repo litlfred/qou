@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-06T14:36:30.202772+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "computedAt": "2026-12-22T22:11:29.781715+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "per_block_archimedean_derivation_computed_zero_fit",
@@ -18,7 +18,7 @@
   "computation": "derive-binding-per-block-archimedean",
   "scriptFile": "derive_binding_per_block_archimedean.py",
   "scriptHash": "a3415807a99a",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,14 +27,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -45,7 +45,7 @@
   "description": "DERIVATION (0 fit): per-block archimedean realization of binding B = E_0·Σ_λ y_λ(|χ^λ_free|−|χ^λ_atom|), E_0 calibration-fixed (𝔈₀=m_e/(q₀(q₀−1)) and Q_β). Observe-per-block (Σ|·|) vs scalar collapse (|Σ·|). y_λ Wenzl, χ^λ Hoefsmit. AME comparison only.",
   "parameters": {
     "E0_substrate_MeV": 4.185981363294476,
-    "E0_qbeta_MeV": 0.78233340931
+    "E0_qbeta_MeV": 0.78233355931
   },
   "data": {
     "per_atom": {
@@ -55,10 +55,10 @@
         "err_perblock_𝔈₀": -0.9260304215817946,
         "B_scalar_𝔈₀": 0.6155346535603541,
         "err_scalar_𝔈₀": -0.7233012649565771,
-        "B_perblock_Qβ": 0.03075339485640676,
-        "err_perblock_Qβ": -0.9861755542018005,
-        "B_scalar_Qβ": 0.11503952891212266,
-        "err_scalar_Qβ": -0.9482867585994417
+        "B_perblock_Qβ": 0.030753400752881556,
+        "err_perblock_Qβ": -0.9861755515511826,
+        "B_scalar_Qβ": 0.11503955096912435,
+        "err_scalar_Qβ": -0.9482867486842493
       },
       "T": {
         "AME": 8.4817962,
@@ -66,10 +66,10 @@
         "err_perblock_𝔈₀": -0.9667498644648391,
         "B_scalar_𝔈₀": 0.47271456382433835,
         "err_scalar_𝔈₀": -0.9442671631482564,
-        "B_perblock_Qβ": 0.052707915325792484,
-        "err_perblock_Qβ": -0.9937857602230772,
-        "B_scalar_Qβ": 0.08834735854058508,
-        "err_scalar_Qβ": -0.9895838857174397
+        "B_perblock_Qβ": 0.05270792543169772,
+        "err_perblock_Qβ": -0.9937857590315955,
+        "B_scalar_Qβ": 0.08834737547978724,
+        "err_scalar_Qβ": -0.9895838837203154
       },
       "3He": {
         "AME": 7.718,
@@ -77,10 +77,10 @@
         "err_perblock_𝔈₀": -0.9529593581706418,
         "B_scalar_𝔈₀": 0.5424294668095581,
         "err_scalar_𝔈₀": -0.929718908161498,
-        "B_perblock_Qβ": 0.06785355394832016,
-        "err_perblock_Qβ": -0.9912084019242913,
-        "B_scalar_Qβ": 0.10137663244285067,
-        "err_scalar_Qβ": -0.9868649089864148
+        "B_perblock_Qβ": 0.06785356695816094,
+        "err_perblock_Qβ": -0.991208400238642,
+        "B_scalar_Qβ": 0.10137665188020906,
+        "err_scalar_Qβ": -0.9868649064679698
       },
       "4He": {
         "AME": 28.2956624,
@@ -88,10 +88,10 @@
         "err_perblock_𝔈₀": -0.9908475371225669,
         "B_scalar_𝔈₀": 0.3272288911782613,
         "err_scalar_𝔈₀": -0.9884353691193933,
-        "B_perblock_Qβ": 0.048400787500988245,
-        "err_perblock_Qβ": -0.9982894626456602,
-        "B_scalar_Qβ": 0.061157007602809746,
-        "err_scalar_Qβ": -0.9978386437207842
+        "B_perblock_Qβ": 0.04840079678107016,
+        "err_perblock_Qβ": -0.9982894623176919,
+        "B_scalar_Qβ": 0.06115701932869417,
+        "err_scalar_Qβ": -0.9978386433063785
       }
     },
     "derived_A_growth_perblock_E0": 1.5738355952889234

@@ -188,15 +188,17 @@ theorem t_beta_markov_min_frobenius_collapse_substrate {R : Type u} [CommRing R]
     X * X = S * S := by
   rw [h_constraint]
 
-/-- **Corollary (min-norm value in substrate model).**
+/-- **Value at the constrained point in the one-dimensional model.**
 
-    The minimum-norm element of `R` satisfying `X = S` is `S`, with
-    norm² = S².  At Hecke-algebra level this lifts to: the
+    The level set `X = S` is the single point `S`, whose square is `S²`; the
+    statement below is that identity and holds by `rfl`.  It proves no
+    minimisation.  The Hecke-algebra statement is
+    `QOU.QBeta.MarkovFrobeniusCollapse.t_beta_collapse`: the
     minimum-Frobenius-norm element of `H_n(R, q)` with `τ_M(T_β) = S`
     is `T_β = S · 1`, with `‖T_β‖²_τ_M = S²`. -/
 theorem t_beta_markov_min_norm_value_substrate {R : Type u} [CommRing R]
     (S : R) :
-    -- The constrained minimum of X² over the level set X = S is S².
+    -- The square at the one point of the level set X = S.
     (S : R) * S = S * S := rfl
 
 end QOU.BraidKnot

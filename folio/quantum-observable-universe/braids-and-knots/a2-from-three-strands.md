@@ -49,7 +49,7 @@ the presentation; it is not an independent derivation of the Cartan data.*
    \pm\alpha_2, \pm(\alpha_1 + \alpha_2)\}$, where $\alpha_1, \alpha_2$
    are the simple roots associated to $T_1, T_2$.  Adjacent roots are
    $\pi/3$ apart, and the simple roots $\alpha_1, \alpha_2$ meet at
-   $2\pi/3$ ($120°$), reflecting the Coxeter number $h = 3$ of $A_2$.  The Weyl
+   $2\pi/3$ ($120°$), which is $\pi - \pi/m_{12}$ for the Coxeter exponent $m_{12} = 3$ of the braid relation $T_1T_2T_1 = T_2T_1T_2$.  The Weyl
    group $W(A_2) \cong S_3$ acts by permuting the three strands.*
 
 4. *At $q = 1$ (the :refterm[classical limit]{#classical-limit-functor}), $H_3(q)$ reduces to the group
@@ -73,6 +73,6 @@ $$
 $$
 
 The fundamental representation $\mathbf{3}$ has weights
-$\{(1,0), (0,1), (-1,-1)\}$, forming an equilateral triangle.
+$\{(1,0), (0,1), (-1,-1)\}$, forming an equilateral triangle in the Killing-form metric.
 The adjoint representation $\mathbf{8}$ has weights forming
 a regular hexagon with multiplicity $2$ at the origin.
