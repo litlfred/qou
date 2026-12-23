@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/birthday-axioms-underdetermine",
-    "path": "folio/quantum-observable-universe/mass-theory/birthday-axioms-underdetermine"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/birthday-axioms-underdetermine",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/birthday-axioms-underdetermine"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -45,6 +45,22 @@
           "reviewed_at": "2026-12-07T19:11:32.184Z",
           "md": "159eba54789e"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5d9545b16c6e",
+          "ts": "58de4868dc0c",
+          "lean": "2ac2c47153c5",
+          "lean_statement": "3807acb02c3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "fc3a35bfc1cc88786fc51ccc511f1ef22e7a5a5f",
+        "evidence": "Read 2026-12-23 against the Lean: the six bounds for beta, beta 2 = 1 and beta(omega) < omega are the clauses of birthday_axioms_underdetermine; the only change is that the axiom class asks the average bound for finite birthdays, and beta satisfies the unrestricted bound."
       }
     ]
   }
