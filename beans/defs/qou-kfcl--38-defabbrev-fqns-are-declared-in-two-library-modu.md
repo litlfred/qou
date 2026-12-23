@@ -2,13 +2,13 @@
 # qou-kfcl
 $schema: bean/1.0.0
 title: 38 def/abbrev FQNs are declared in two library modules each — those module pairs can never be imported together, and QOU.R_q means two different rings
-status: completed
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:49:53Z
-updated_at: 2026-12-23T11:01:25Z
+updated_at: 2026-12-23T11:01:43Z
 parent: qou-rtxm
 ---
 
@@ -411,3 +411,5 @@ Issue #14751, PR #14752: all 11 FQNs compiler-confirmed on main and renamed on o
 PR #14752 merged; duplicate-name audit 0.
 
 2026-12-23: name clashes inside the QOU umbrella, found with a scan for equal full names and then checked by importing both files. Confirmed: `QOU.MathlibExt.PL.Polygon.mem_edge_iff` (`BraidKnotOctonion/PLInscribed` and `BraidKnotOctonion/Topology/PL/PieceInjective`), fixed on the branch of PR 18175; `QOU.Machinery.H4.mulNF` (`HeckeTemperleyLieb/MarkovTraceH4` and `QOU/MassTheory/MTower/HeckeH4Model`), open, and the two bodies differ. Same full name, import not tested because an olean was missing: `CentralExtension.Cech.val`, `LieCohomology.reTrace`, `MathlibExt.Electrical.RNetwork` (`RingKirchhoff`, `TopologicalFoldingRebound`), `OqSU2.counit_alpha/beta/gamma/delta`, `BlochWignerPositive.lob_sum_pos`, `PL.isCompact_segment'`. Until the clashes are gone `import QOU` cannot succeed. Two theorems with the same name and the same statement import together without an error.
+
+2026-12-23: reopened for the clashes in the note above.
