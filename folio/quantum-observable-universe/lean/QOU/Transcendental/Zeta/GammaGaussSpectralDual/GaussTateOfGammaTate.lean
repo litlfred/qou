@@ -23,7 +23,8 @@ open BetaSystem Complex
 /-- **Rohrlich–Lang in dual form, the conditional half proved.** Under Stickelberger (cited) and
 the balanced form of Rohrlich's conjecture (named, open): a level-`N` `Γ` monomial of Tate type
 has a matching Gauss monomial of Tate type, for every finite field and character of order `N`.
-The period side implies the spectral side; the converse is `DeligneKoblitzOgus`. -/
+The period side implies the spectral side; the converse is
+`gammaTate_of_gaussTate`. -/
 theorem gaussTate_of_gammaTate [StickelbergerTateType] [RohrlichBalancedForm]
     {F : Type} [Field F] [Fintype F] {N : ℕ} (hN : 0 < N) {χ : MulChar F ℂ}
     (hχ : orderOf χ = N) {ψ : AddChar F ℂ} (hψ : ψ.IsPrimitive) {m : Monomial}
