@@ -12,7 +12,8 @@ family `v` of vectors indexed like `e` (any finite index type),
 
 `‖det_e v‖ ≤ ∏ᵢ ‖vᵢ‖` (`norm_det_le_prod_norm`).
 
-After indexing by `Fin n`, Gram–Schmidt applied to `v` gives an orthonormal basis `g` in which `v` is triangular, so
+After indexing by `Fin n`, Gram–Schmidt applied to `v` gives an orthonormal basis `g` in which
+`v` is triangular, so
 `det_g v = ∏ᵢ ⟪gᵢ, vᵢ⟫`, and each factor is at most `‖vᵢ‖` by Cauchy–Schwarz. Changing from `g`
 to `e` multiplies the determinant by `det_e g`, which has norm one because both bases are
 orthonormal. Mathlib has the real case for the volume form of an oriented space

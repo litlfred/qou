@@ -37,7 +37,8 @@ theorem summable_norm_inner_comp (b : HilbertBasis ι 𝕜 E) (A : F →L[𝕜] 
     rw [← ENNReal.tsum_coe_ne_top_iff_summable]
     simp only [g, ENNReal.coe_add, ENNReal.coe_pow, ENNReal.tsum_add, enorm_eq_nnnorm] at hA hB ⊢
     exact ENNReal.add_ne_top.mpr ⟨hA, hB⟩
-  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun i => ?_) (NNReal.summable_coe.mpr hg)
+  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun i => ?_)
+    (NNReal.summable_coe.mpr hg)
   rw [ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.adjoint_inner_left]
   simp only [g, NNReal.coe_add, NNReal.coe_pow, coe_nnnorm]
   have := norm_inner_le_norm (𝕜 := 𝕜) (ContinuousLinearMap.adjoint A (b i)) (B (b i))

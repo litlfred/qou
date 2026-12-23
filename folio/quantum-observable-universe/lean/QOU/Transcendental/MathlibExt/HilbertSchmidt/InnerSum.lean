@@ -73,7 +73,8 @@ theorem tsum_inner_apply_eq_adjoint (b : HilbertBasis ι 𝕜 E) (c : HilbertBas
         refine tsum_congr fun j => ?_
         rw [← b.tsum_inner_mul_inner]
         refine tsum_congr fun i => ?_
-        simp only [f, ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.adjoint_inner_right]
+        simp only [f, ContinuousLinearMap.adjoint_inner_left,
+          ContinuousLinearMap.adjoint_inner_right]
         ring
 
 end MathlibExt
