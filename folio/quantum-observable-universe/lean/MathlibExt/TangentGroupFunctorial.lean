@@ -15,6 +15,7 @@ group `G`, and `T(A)` its tangent algebra, the coordinate algebra of `TG`.
   `r : T(A) → A` the zero section `G → TG`.
 * `TangentGroup.lieIncl`: the inclusion `Lie(G)(B) → TG(B)`, with image the kernel of the projection
   (`comap_inclHom_eq_one_iff`).
+* `TangentGroup.lieIncl_central_iff`: that kernel is central exactly when the adjoint action is trivial.
 * `TangentGroup.average`: let `ρᵢ : B → Bᵢ` be algebra maps and `P : ∏ᵢ Bᵢ → B` an additive map with
   `P(ρᵢ(b) fᵢ) = b P(f)`, such as a sum weighted by a partition of unity. Then `P` sends a family of
   tangent vectors `vᵢ ∈ Lie(G)(Bᵢ)` to a tangent vector in `Lie(G)(B)`.
@@ -121,6 +122,19 @@ theorem lieIncl_conj (F : Pts R (TangentAlgebra R A) B) (v : Multiplicative (lie
   rw [← hc ((splitting R A B).conjAct _ v), h]
   conv_lhs => rw [hE]
   group
+
+/-- **`Lie(G)(B)` is central in `TG(B)` exactly when the adjoint action of `G(B)` is trivial.** -/
+theorem lieIncl_central_iff :
+    (∀ (F : Pts R (TangentAlgebra R A) B) v, F * lieIncl R A B v = lieIncl R A B v * F) ↔
+      ∀ (g : Pts R A B) v, (splitting R A B).conjAct g v = v := by
+  constructor
+  · intro h g v
+    apply lieIncl_injective
+    have h1 := lieIncl_conj (Pts.comap (retrHom R A) g) v
+    rw [comap_inclHom_comap_retrHom] at h1
+    rw [← h1, h, mul_inv_cancel_right]
+  · intro h F v
+    rw [← mul_inv_eq_iff_eq_mul, lieIncl_conj, h]
 
 section Average
 

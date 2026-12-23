@@ -2,17 +2,17 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "DRAFT, not approved (asked on a card 2026-12-23): the statement is split in two. It is now the lifting criterion for any sequence of central extensions of gerbes, which `QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff` proves in full; the citation in provedIn and the tracking beans are removed (beans qou-plof, qou-x2ob). The assumption that the stacks of Hopf lifts of the brane tower form such extensions is gone, because the kernel of $TG \\to G$ is $\\mathrm{Lie}(G)$ with the adjoint action, which is central only when that action is trivial; what holds for the tower is `prop:tangent-torsor-lifting`. The paragraph on closed surfaces moved to `rem:yekutieli-archimedean-band`. The previous text read: \"Let $\\mathfrak{G}_n$ be the stack of Hopf lifts over the Hopf algebra $T(A)$ supplied by the [jet prolongation](#prop:jet-prolongation) at level $n$ (with its splitting $r \\circ \\ell = \\mathrm{id}_A$); it is not a stack of quantum observable universes. Assume that each $\\mathfrak{G}_n$ is a gerbe banded by a sheaf of abelian groups $\\mathcal{B}$, and that the transition maps form central extensions of gerbes $$ 1 \\longrightarrow \\mathcal{B} \\longrightarrow \\mathfrak{G}_{n+1} \\longrightarrow \\mathfrak{G}_n \\longrightarrow 1. $$\" The previous title was \"Categorical lifting condition holds in the brane tower\"." },
     { kind: "status", date: "2026-12-22", body: "lean.ref moved from the group-level `lift_iff` to `yekutieli_gerbe_tower_lift_iff` (`lean/QOU/LiftingDescent/YekutieliGerbeTower.lean`): for a tower of central extensions of gerbes over a site, an object lifts if and only if its Čech obstruction class vanishes, and persistence of a nonzero class forbids a lift at every level. The covering hypotheses are now in the statement. Not formalised: the gerbe and banding hypotheses for the stacks of Hopf lifts (assumed in the statement, tracked by qou-plof) and the vanishing $H^2(M, \\mathcal{O}_M^\\times) = 0$ on a closed surface (qou-x2ob). The caveat of 2026-11-29 describes the earlier target." },
     { kind: "refined-framing", date: "2026-12-07", body: "Gerbe hypothesis made explicit (owner: \"Fix all as proposed\", 2026-12-07). The previous text read: \"The [jet prolongation](#prop:jet-prolongation) produces central extensions of gerbes: $1 \\to \\mathcal{B} \\to \\mathfrak{G}_{n+1} \\to \\mathfrak{G}_n \\to 1$. [...] Suppose this stack is a gerbe banded by $\\mathcal{B}$.\" The jet prolongation supplies the Hopf algebra $T(A)$ and its splitting; that the stacks of Hopf lifts are $\\mathcal{B}$-banded gerbes forming central extensions is now an assumption of the statement." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `lift_iff` proves the group-level reduction: in a tower of central group extensions a homomorphism lifts if and only if its obstruction class is trivial; the gerbe extensions $1 \\to \\mathcal{B} \\to \\mathfrak{G}_{n+1} \\to \\mathfrak{G}_n \\to 1$, the lifting of the Frobenius–Hopf object, and the vanishing $H^2(M,\\mathcal{O}_M^\\times) = 0$ on a closed surface are not formalised." },
   ],
   label: "prop:yekutieli-lifting",
-  lean: { ref: "qou:QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff", validation: "not_checked" },
-  title: "Categorical lifting condition holds in the brane tower",
-  tags: ["yekutieli", "lifting", "brane-tower"],
+  lean: { ref: "qou:QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff", validation: "leanok" },
+  title: "Lifting criterion for central extensions of gerbes",
+  tags: ["yekutieli", "lifting", "gerbes"],
   examples: ["ex:yekutieli-lifting-su2"],
-  uses: ["def:quantum-characteristic-classes"],
-  provedIn: { cite: "yekutieli2010", locator: "Theorem 4.17, for the lifting criterion; its Čech form is proved in Lean here" },
-  tracking: ["qou-plof", "qou-x2ob"],
+  uses: ["def:quantum-characteristic-classes", "def:yekutieli-lifting-condition"],
+  cites: ["yekutieli2010"],
   proofs: ["prf:yekutieli-lifting"],
 });
