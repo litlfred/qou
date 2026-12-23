@@ -275,8 +275,8 @@ theorem mutFamily_uTorus (s : QSeed F) (k : ↥Fᶜ) : UTorus q (s.mutate k).for
 noncomputable def mutHom (s : QSeed F) (k : ↥Fᶜ) :
     SeedField q (s.mutate k) →ₐ[K] SeedField q s :=
   fieldHom (torusHom (mutFamily_uTorus q s k).isTorus)
-    (mutate_injective (facs_factors q s k) (κ := Finsupp.applyAddHom k) (by simp)
-      (Function.LeftInverse.injective (s.baseChange_baseChange k)) (s.exponent k) _)
+    (isUnit_of_injective _ (mutate_injective (facs_factors q s k) (κ := Finsupp.applyAddHom k)
+      (by simp) (Function.LeftInverse.injective (s.baseChange_baseChange k)) (s.exponent k) _))
 
 theorem mutHom_gen (s : QSeed F) (k : ↥Fᶜ) (v : I →₀ ℤ) :
     Units.map (mutHom q s k : SeedField q (s.mutate k) →* SeedField q s) (gen q (s.mutate k).form v)
@@ -319,7 +319,7 @@ theorem mutHom_isQMut (s : QSeed F) (k : ↥Fᶜ) :
 
 /-! ### Homomorphisms on coordinates -/
 
-variable {q} {D : Type*} [DivisionRing D] [Algebra K D]
+variable {q} {D : Type*} [Ring D] [Algebra K D]
 
 omit [DecidablePred (· ∈ F)] in
 /-- Homomorphisms from the skew field are determined by the images of the coordinates. -/

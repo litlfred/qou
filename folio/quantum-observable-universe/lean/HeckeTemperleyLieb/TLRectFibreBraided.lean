@@ -40,7 +40,7 @@ Parameters: `s : Kˣ`, `A = s`, `q = qS s = s⁻²`, `δ = δS s = −(s² + s�
 * `brC s X Y : X ⊗ Y ⟶ Y ⊗ X` and `tpBraided s : BraidedCategory (TPComod K (s ^ 2))`.
 * `rhoS_braiding : (rhoS s).map (β_ X Y).hom = brC s (ρX) (ρY)` (with `kaufS s`).
 * `rhoSBraided s : (rhoS s).Braided` — `ρ` is a braided monoidal functor.
-* `karoubiRhoSBraided s`, `karoubiTLEquivComodBraided s hg`: the functor of the Karoubi
+* `karoubiRhoSBraided s`, `karoubiTLEquivComodBraided s`: the functor of the Karoubi
   equivalence `Karoubi (TLCat K δ) ≌ Karoubi (TPComod K (s²))` is braided monoidal, for the
   braidings `karoubiKaufBraided` and `KaroubiBraided.braided (tpBraided s)`.
 * Non-vacuity over `ℚ` at `s = 2` (`q = s⁻² = 2⁻²`): `isUnit_qint_A2` (every `[k + 1]` a unit), the
@@ -712,11 +712,10 @@ noncomputable def karoubiRhoSBraided :
       erw [brC_naturality_assoc] }
 
 /-- **The Karoubi equivalence is braided monoidal.** -/
-noncomputable def karoubiTLEquivComodBraided [IsDomain K]
-    (hg : ∀ k : ℕ, IsUnit (qint (δS s) (k + 1))) :
+noncomputable def karoubiTLEquivComodBraided :
     letI := karoubiKaufBraided s (δ := δS s) rfl
     letI : BraidedCategory (Karoubi (TPComod K (s ^ 2))) := @braided _ _ _ (tpBraided s)
-    (karoubiTLEquivComod (qS_isUnit s) (δS_eq s) (pS_eq s) hg).functor.Braided :=
+    (karoubiTLEquivComod (qS_isUnit s) (δS_eq s) (pS_eq s)).functor.Braided :=
   karoubiRhoSBraided s
 
 end KaroubiBraidedRho
@@ -738,8 +737,8 @@ theorem isUnit_qint_A2 (k : ℕ) : IsUnit (qint (δS A2) (k + 1)) := by
 noncomputable example :
     letI := karoubiKaufBraided A2 (δ := δS A2) rfl
     letI : BraidedCategory (Karoubi (TPComod ℚ (A2 ^ 2))) := @braided _ _ _ (tpBraided A2)
-    (karoubiTLEquivComod (qS_isUnit A2) (δS_eq A2) (pS_eq A2) isUnit_qint_A2).functor.Braided :=
-  karoubiTLEquivComodBraided A2 isUnit_qint_A2
+    (karoubiTLEquivComod (qS_isUnit A2) (δS_eq A2) (pS_eq A2)).functor.Braided :=
+  karoubiTLEquivComodBraided A2
 
 /-- **The R-matrix braiding of `TPComod ℚ 4` is not symmetric**: `c_{1,1} ∘ c_{1,1} ≠ 1`. -/
 theorem brC_sq_ne_id_A2 : brC A2 ⟨1⟩ ⟨1⟩ ≫ brC A2 ⟨1⟩ ⟨1⟩ ≠ 𝟙 _ := by
