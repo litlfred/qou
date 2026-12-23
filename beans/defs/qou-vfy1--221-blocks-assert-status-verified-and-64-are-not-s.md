@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T05:20:00Z
-updated_at: 2026-12-23T03:49:52Z
+updated_at: 2026-12-23T04:40:33Z
 parent: qou-5vkl
 ---
 
@@ -625,3 +625,9 @@ The 3, opened:
 - `prose:intro-key-results` → `accuracy-headlines.witness.json` (scorecard generator): descriptive, nothing to assert.
 - `tbl:sigma-shell-from-beta-chain-derivation-table-data` → `sigma-shell-from-beta-chain.witness.json`: a comparison with a measured benchmark (12 % agreement), nothing to assert honestly.
 For the last two the honest outcome is a status change, not an assertion: an owner decision (card posted).
+
+## 2026-12-23 — term6 redone exactly (PR #17992)
+
+term6-residues-at-roots now carries 42 assertions from the definition of Term 6 (all pass), exact 50-digit values, all 6 atoms. Unbacked verified: 3 → 2 once it merges (the other two are on the owner card).
+
+**Finding, not fixed:** the closed-form pole order 18Z + 21N + 1 of `computations/d_u_closed_form_proof.py` (PR #539, "categorically proved") disagrees with the reduced fraction for deuteron (46 vs 40), tritium (66 vs 61) and helium-4 (78 vs 79); helium-3 agrees (58). The non-zero-pole factor is (u^4+1)^m (q = ±i), not the stated (1+u^2)^(3A−1). It is recorded per row as `closed_form_match`, not asserted. Which trace the closed form was derived for (the older sympy tr_M_atomic or the LaurentQ fast path) needs checking before anything is called wrong.
