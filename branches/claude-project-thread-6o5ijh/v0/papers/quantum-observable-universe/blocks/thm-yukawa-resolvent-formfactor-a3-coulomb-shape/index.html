@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:yukawa-resolvent-formfactor-a3-coulomb-shape</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:yukawa-resolvent-formfactor-a3-coulomb-shape",
+  "kind": "theorem",
+  "title": "Discrete graph-Laplacian $k$-pole Yukawa resolvent form-factor hierarchy, exact lattice second-moment invariance, minimal cusp-free $k = 3$ origin regularity, and rational-square Wallis Coulomb shape descent",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-yukawa-resolvent-formfactor-a3-coulomb-shape"
+  ],
+  "cites": [
+    "references/bozejko-speicher1991",
+    "references/nolen-schiffer1969",
+    "references/koelink-swarttouw-1994"
+  ],
+  "tags": [
+    "mirror-nuclei",
+    "coulomb",
+    "yukawa-potential",
+    "form-factor",
+    "three-body",
+    "borromean"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.yukawaWallisBinom_shape_sq_strict_descent",
+  "text": "yukawa-resolvent-formfactor-a3-coulomb-shape.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:yukawa-resolvent-formfactor-a3-coulomb-shape</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:yukawa-resolvent-formfactor-a3-coulomb-shape">en/quantum-observable-universe/#thm:yukawa-resolvent-formfactor-a3-coulomb-shape</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Discrete graph-Laplacian <code class="language-math math-inline">k</code>-pole Yukawa resolvent form-factor hierarchy, exact lattice second-moment invariance, minimal cusp-free <code class="language-math math-inline">k = 3</code> origin regularity, and rational-square Wallis Coulomb shape descent.</strong> Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring. On any locally varying deformed patch with invertible <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q \in R^\times</code> satisfying <code class="language-math math-inline">q > 1</code> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>) and deformation quantum <code class="language-math math-inline">\hbar_q := 1 - q^{-1} > 0</code>, let <code class="language-math math-inline">\Lambda > 0</code> be a screening scale in <code class="language-math math-inline">R</code>, let <code class="language-math math-inline">a_q := \hbar_q\,\ell_0 > 0</code> be the lattice spacing for <code class="language-math math-inline">\ell_0 > 0</code>, and let <code class="language-math math-inline">\widehat{\Delta}_{\mathrm{lat}} \ge 0</code> be a non-negative discrete graph-Laplacian symbol on the Brillouin zone:</p>
+<ol>
+<li><em>Brillouin-zone resolvent positivity versus compact-support <code class="language-math math-inline">q</code>-Gaussian sign obstruction.</em> Because <code class="language-math math-inline">q > 1</code>, the compact-support parameter <code class="language-math math-inline">1 - q &#x3C; 0</code> (and <code class="language-math math-inline">1 - q^2 &#x3C; 0</code>) violates the positivity domain <code class="language-math math-inline">|q_{\mathrm{BS}}| &#x3C; 1</code> of the one-dimensional Bożejko--Speicher <code class="language-math math-inline">q_{\mathrm{BS}}</code>-Gaussian state <span class="cite" data-keys="bozejko-speicher1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bozejko-speicher1991/">Bożejko and Speicher 1991</a>]</span>. By contrast, for every pole order <code class="language-math math-inline">k \ge 1</code> and every <code class="language-math math-inline">\widehat{\Delta}_{\mathrm{lat}} \ge 0</code>, the cleared <code class="language-math math-inline">k</code>-pole Helmholtz--Yukawa resolvent denominator satisfies</li>
+</ol>
+<pre><code class="language-math math-display">  0 \;&#x3C;\; \Lambda^{2k} \;\le\; \bigl(\Lambda^2 + \widehat{\Delta}_{\mathrm{lat}}\bigr)^k.</code></pre>
+<ol start="2">
+<li><em>Exact lattice-spacing invariance of the second radial moment and quadratic fourth-moment shift.</em> Let <code class="language-math math-inline">k \ge 1</code> be an integer pole order, take the second-order nearest-neighbour dispersion jet <code class="language-math math-inline">\widehat{\Delta}_{\mathrm{lat}}(u; a_q) = u - c_{\mathrm{lat}}\,a_q^2\,u^2</code> in <code class="language-math math-inline">u = Q^2</code>, and let <code class="language-math math-inline">J_k(u) := 2 - 2k\Lambda^{-2}u + \bigl(k(k + 1)\Lambda^{-4} + 2k\,c_{\mathrm{lat}}\,a_q^2\,\Lambda^{-2}\bigr)u^2</code>. Then <code class="language-math math-inline">J_k(u)\,\bigl(1 + \Lambda^{-2}\widehat{\Delta}_{\mathrm{lat}}(u; a_q)\bigr)^k = 2 + u^3\,Q_k(u)</code> for an explicit polynomial <code class="language-math math-inline">Q_k</code>, so <code class="language-math math-inline">J_k</code> is the quadratic jet of <code class="language-math math-inline">2\bigl(1 + \Lambda^{-2}\widehat{\Delta}_{\mathrm{lat}}\bigr)^{-k}</code>. Define the radial moments <code class="language-math math-inline">M_2^{(k)}, M_4^{(k)}</code> by matching this jet with the moment expansion <code class="language-math math-inline">1 - \tfrac{1}{6}M_2 u + \tfrac{1}{120}M_4 u^2</code> of the form factor, cleared as <code class="language-math math-inline">60\,J_k(u) = 120 - 20\,M_2\,u + M_4\,u^2</code> for all <code class="language-math math-inline">u \in R</code>. The matching determines both moments; the second is independent of <code class="language-math math-inline">a_q</code>, <code class="language-math math-inline">c_{\mathrm{lat}}</code>, and <code class="language-math math-inline">\hbar_q</code>, while discretization enters first at fourth order:</li>
+</ol>
+<pre><code class="language-math math-display">  M_2^{(k)} \;=\; 6k\,\Lambda^{-2},
+  \qquad
+  M_{4,\mathrm{lat}}^{(k)} - M_{4,\mathrm{cont}}^{(k)} \;=\; 120\,k\,c_{\mathrm{lat}}\,\ell_0^2\,\hbar_q^2\,\Lambda^{-2},
+  \qquad
+  3k\,M_{4,\mathrm{cont}}^{(k)} \;=\; 5(k + 1)\,\bigl(M_2^{(k)}\bigr)^2,</code></pre>
+<p>where <code class="language-math math-inline">M_{4,\mathrm{cont}}^{(k)} := 60k(k + 1)\Lambda^{-4}</code> is the value at <code class="language-math math-inline">a_q = 0</code>.</p>
+<ol start="3">
+<li><em>Minimal cusp-free three-dimensional origin regularity at <code class="language-math math-inline">k = 3</code>.</em> Write the radial profile of the <code class="language-math math-inline">k</code>-pole charge density as <code class="language-math math-inline">\rho_{(k)} = e^{-s}F_k(s)/s</code> with <code class="language-math math-inline">s = \Lambda r</code>, and assume (the inverse Fourier transform of <code class="language-math math-inline">(1 + Q^2/\Lambda^2)\,G_E^{(k)} = G_E^{(k-1)}</code>) that the profiles obey the Helmholtz step-down <code class="language-math math-inline">(\Lambda^2 - \nabla^2)\rho_{(k)} = c_k\Lambda^2\rho_{(k-1)}</code> with <code class="language-math math-inline">c_k > 0</code>, starting from the Yukawa profile <code class="language-math math-inline">F_1 = 1</code>, and that for <code class="language-math math-inline">k \ge 2</code> the numerator <code class="language-math math-inline">F_k</code> is a polynomial with <code class="language-math math-inline">F_k(0) = 0</code>. In radial form the step-down reads <code class="language-math math-inline">2F_k' - F_k'' = c_k F_{k-1}</code>, and it determines <code class="language-math math-inline">F_k</code> up to a positive factor: <code class="language-math math-inline">F_2 \propto s</code>, <code class="language-math math-inline">F_3 \propto s + s^2</code>, <code class="language-math math-inline">F_4 \propto 3s + 3s^2 + s^3</code>. Representing the envelope <code class="language-math math-inline">F_k(s)/s = a_0 + a_1 s + a_2 s^2 + \dots</code> of <code class="language-math math-inline">\rho_{(k)} = (a_0 + a_1 s + a_2 s^2 + \dots)e^{-s}</code> by its origin jet <code class="language-math math-inline">(a_0, a_1, a_2) \in R^3</code>, the radial derivative at the origin has cleared slope <code class="language-math math-inline">S_1 := a_1 - a_0</code> and cleared second derivative <code class="language-math math-inline">S_2 := 2a_2 - 2a_1 + a_0</code>. The monopole order <code class="language-math math-inline">k = 1</code> carries a <code class="language-math math-inline">1/r</code> pole (<code class="language-math math-inline">F_1(0) = 1 \ne 0</code>); the dipole order <code class="language-math math-inline">k = 2</code>, with jet proportional to <code class="language-math math-inline">(1, 0, 0)</code>, is finite at the origin with a non-zero conical cusp (<code class="language-math math-inline">2S_1 = -c_2 \ne 0</code>); and <code class="language-math math-inline">k = 3</code>, with jet proportional to <code class="language-math math-inline">(1, 1, 0)</code>, is the smallest positive integer pole order that is finite and cusp-free at the origin with a strictly concave maximum:</li>
+</ol>
+<pre><code class="language-math math-display">  S_1(1, 1, 0) \;=\; 0,
+  \qquad
+  S_2(1, 1, 0) \;=\; -1 \;&#x3C;\; 0.</code></pre>
+<ol start="4">
+<li><em>Rational-square Wallis Coulomb shape hierarchy, universal strict descent, and Helmholtz pair-potential ladder.</em> Define the scale-free rational shape squares</li>
+</ol>
+<pre><code class="language-math math-display">  f_{(k)}^2 \;:=\; \frac{6k\,\binom{4k - 2}{2k - 1}^2}{2^{8k - 2}} \;\in\; \mathbb{Q}
+  \qquad (k \ge 1).</code></pre>
+<p>Then <code class="language-math math-inline">f_{(1)}^2 = \tfrac{3}{8}</code>, <code class="language-math math-inline">f_{(2)}^2 = \tfrac{75}{256}</code>, <code class="language-math math-inline">f_{(3)}^2 = \tfrac{35721}{131072}</code> (corresponding in <code class="language-math math-inline">\mathbb{R}</code> to <code class="language-math math-inline">f_{(3)} = \tfrac{189\sqrt{2}}{512}</code>), <code class="language-math math-inline">f_{(4)}^2 = \tfrac{552123}{2097152}</code>, and <code class="language-math math-inline">f_{(5)}^2 = \tfrac{2216160375}{8589934592}</code>. Across all <code class="language-math math-inline">k \ge 1</code>, the sequence obeys strict monotone descent in <code class="language-math math-inline">R</code> <span class="cite" data-keys="nolen-schiffer1969 koelink-swarttouw-1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nolen-schiffer1969/">Nolen and Schiffer 1969</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/koelink-swarttouw-1994/">Koelink and Swarttouw 1994</a>]</span>:</p>
+<pre><code class="language-math math-display">  f_{(k+1)}^2 \;&#x3C;\; f_{(k)}^2,
+  \qquad
+  \frac{1}{12} \;&#x3C;\; \frac{27}{125} \;&#x3C;\; \frac{1}{4} \;&#x3C;\; f_{(5)}^2 \;&#x3C;\; f_{(4)}^2 \;&#x3C;\; f_{(3)}^2 \;&#x3C;\; f_{(2)}^2 \;&#x3C;\; f_{(1)}^2.</code></pre>
+<p>Moreover, the cleared two-center screening polynomials <code class="language-math math-inline">P_{[2]}(x) := 2 + x</code>, <code class="language-math math-inline">P_{[4]}(x) := 48 + 33x + 9x^2 + x^3</code>, and <code class="language-math math-inline">P_{[6]}(x) := 3840 + 2895x + 975x^2 + 185x^3 + 20x^4 + x^5</code> in <code class="language-math math-inline">R[x]</code> step down under the shifted radial Helmholtz operator <code class="language-math math-inline">\mathcal{D}(F) := 2F' - F''</code> via</p>
+<pre><code class="language-math math-display">  \mathcal{D}^2\bigl(P_{[6]}\bigr) \;=\; 80\,P_{[4]},
+  \qquad
+  \mathcal{D}^2\bigl(P_{[4]}\bigr) \;=\; 24\,P_{[2]},
+  \qquad
+  \mathcal{D}\bigl(P_{[2]}\bigr) \;=\; 2.</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:yukawa-resolvent-formfactor-a3-coulomb-shape</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Discrete graph-Laplacian $k$-pole Yukawa resolvent form-factor hierarchy, exact lattice second-moment invariance, minimal cusp-free $k = 3$ origin regularity, and rational-square Wallis Coulomb shape descent</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-yukawa-resolvent-formfactor-a3-coulomb-shape</dd>
+<dt>cites</dt><dd><ul><li>references/bozejko-speicher1991</li><li>references/nolen-schiffer1969</li><li>references/koelink-swarttouw-1994</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mirror-nuclei</li><li>coulomb</li><li>yukawa-potential</li><li>form-factor</li><li>three-body</li><li>borromean</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.yukawaWallisBinom_shape_sq_strict_descent</dd>
+<dt>text</dt><dd>yukawa-resolvent-formfactor-a3-coulomb-shape.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
