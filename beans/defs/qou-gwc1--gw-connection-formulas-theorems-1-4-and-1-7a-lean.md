@@ -2,13 +2,13 @@
 # qou-gwc1
 $schema: bean/1.0.0
 title: 'Prove the Garoufalidis–Wheeler connection formulas (Theorems 1.4 eq. (18) and 1.7(a)) in Lean'
-status: in-progress
+status: completed
 type: task
 tags:
     - github-issue
     - filed-2026-12-22
 created_at: 2026-12-22T21:50:00Z
-updated_at: 2026-12-22T22:27:00Z
+updated_at: 2026-12-23T02:55:00Z
 parent: qou-rtxm
 ---
 
@@ -20,3 +20,5 @@ GitHub issue https://github.com/litlfred/qou/issues/17709 (#17709). Session http
 ## Done when
 
 Both theorems are on main.
+
+- 2026-12-23: PR #17717 merged 2026-12-23T01:41Z; both connection formulas on main. Completed.
