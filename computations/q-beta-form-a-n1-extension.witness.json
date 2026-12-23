@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T18:06:58.405654+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-23T03:45:16.230672+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "geometric_N1_lift_overshoots_per_braid_ceiling",
@@ -12,8 +12,8 @@
     },
     {
       "name": "factor_N1_equals_2q_squared_minus_2q_plus_1_over_q_squared",
-      "computed": "1.0098171864542750738105690571795642528890492845754",
-      "expected": "1.00981718645427507381056905717956425288904928457539794617042749924236",
+      "computed": "1.00981718645427507381056905717956425288904928457540000000000",
+      "expected": "1.00981718645427507381056905717956425288904928457539794617043",
       "passed": true,
       "tolerance": "1e-40"
     },
@@ -25,11 +25,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 411,
+  "durationMs": 630,
   "computation": "q-beta-form-a-n1-extension",
   "scriptFile": "q_beta_form_a_n1_extension.py",
-  "scriptHash": "c43926ed29a8",
-  "scriptCommitSha": "884e4ab20d628ae6f6261536cbbfb7bd043e5083",
+  "scriptHash": "aedd4b5f719f",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -37,14 +37,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -67,18 +65,18 @@
     "E0_full_MeV_50dps": "4.22748335562903055026805602658721115361518419806560971989079619155913",
     "E0_full_li2q_MeV_50dps": "4.226976042529561596920990827426593659826561031821570544190745989977847",
     "E0_calibrated_MeV_50dps": "4.178971653716165435277814966947362710269345829511388885502543460060287",
-    "E0_full_vs_calibrated_pct": 1.1608526195607456,
-    "E0_full_li2q_vs_calibrated_pct": 1.1487129559902156,
-    "E0_N0_vs_calibrated_pct": 0.1677376675210767,
+    "E0_full_vs_calibrated_pct": "1.160852619560745552978508",
+    "E0_full_li2q_vs_calibrated_pct": "1.148712955990215626902121",
+    "E0_N0_vs_calibrated_pct": "0.1677376675210766850951889",
     "Q_beta_N0_MeV": "0.78364582737462121307493975134139689052573644103029",
     "Q_beta_N1_MeV": "0.79133902457607252727519257619382222324755888249807",
     "Q_beta_full_MeV": "0.7914152989269529539721893000491746460838674556801318346035208285073084",
-    "N0_residual_keV": 1.312268064621213,
-    "N0_residual_pct": 0.1677376675210767,
-    "N1_residual_keV": 9.005465266072527,
-    "N1_residual_pct": 1.1511030249060437,
-    "N1_residual_ppm": 11511.030249060437,
-    "per_braid_ceiling_N1_pct": 0.009733268297486105,
+    "N0_residual_keV": "1.312268064621213074939751",
+    "N0_residual_pct": "0.1677376675210766850951889",
+    "N1_residual_keV": "9.005465266072527275192576",
+    "N1_residual_pct": "1.151103024906043676183887",
+    "N1_residual_ppm": "11511.03024906043676183887",
+    "per_braid_ceiling_N1_pct": "0.009733268297486105190328905",
     "hbar_q_50dps": "0.09908171604425850783917711751890606398525837338944581930888181427717694"
   },
   "q0Anchor": "proton",

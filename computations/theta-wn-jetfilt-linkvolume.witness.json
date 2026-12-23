@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:58:53.407936+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:45:21.490111+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "aDn_times_volume_does_not_close_magnitude",
@@ -10,15 +10,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "super-exp a_D^(n)·Vol worst |err| = 100% (>5%): volume is the isospin carrier but a_D^(n) ≠ the magic-shell 2·A multiplicity; closure needs (multiplicity)×Vol_n(K), Hopf-Vol=0 deuteron separate."
+      "source": "super-exp a_D^(n)·Vol worst |err| = 100.0% (>5%): volume is the isospin carrier but a_D^(n) ≠ the magic-shell 2·A multiplicity; closure needs (multiplicity)×Vol_n(K), Hopf-Vol=0 deuteron separate."
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 17,
   "computation": "theta-wn-jetfilt-linkvolume",
   "scriptFile": "theta_wn_jetfilt_linkvolume.py",
-  "scriptHash": "5496e8ec14cd",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "905a1f17b11f",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -45,15 +42,15 @@
   "description": "Closure option 1 refined: jet-filtration × hyperbolic link-volume. The volume is the correct isospin carrier (³H>³He), but a_D^(n)·Vol does not close the magnitude — ⁴He magic shell wants 2·A multiplicity ≠ a_D^(4); deuteron Hopf Vol=0 is a structural wall. Narrows w_n(K) to (multiplicity)×Vol_n(K). No fit.",
   "data": {
     "worst_err": {
-      "raw": 1.0,
-      "jet_super_exp": 1.0,
-      "magic_2A": 1.9953319550291027
+      "raw": "1.0",
+      "jet_super_exp": "1.0",
+      "magic_2A": "1.995331955029102630664881"
     },
     "volumes": {
-      "D": 0.0,
-      "T": 8.286316817806593,
-      "3He": 7.327724753417752,
-      "4He": 7.327724753417752
+      "D": "0.0",
+      "T": "8.286316817806593",
+      "3He": "7.327724753417752",
+      "4He": "7.327724753417752"
     }
   }
 }

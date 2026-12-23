@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:37:58.693857+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:45:07.305500+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "r9_within_codata_sigma_exp",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 7,
+  "durationMs": 27,
   "computation": "mmu-r9-consistency-check",
   "scriptFile": "mmu_r9_consistency_check.py",
-  "scriptHash": "06589339947a",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "58e7baee3787",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,14 +32,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -51,16 +49,16 @@
     "q_substrate": "1.10997858275138080759166909561",
     "m_mu_codata_MeV": "105.6583755",
     "sigma_exp_MeV": "0.0000023",
-    "sigma_exp_ppb": 21.76826956799085,
-    "target_100x_ppb": 0.2176826956799085,
+    "sigma_exp_ppb": "21.76826956799084990664086",
+    "target_100x_ppb": "0.2176826956799084990664086",
     "m_mu_pred_bare_MeV": "105.658397811341813926170678865",
-    "bare_err_ppb": 211.16491436049168,
-    "bare_miss_factor": 970.0583397359205,
+    "bare_err_ppb": "211.1649143604916647508481",
+    "bare_miss_factor": "970.0583397359204642984881",
     "delta_r9": "0.000000210041791166587192453879270148",
     "m_mu_pred_r9_MeV": "105.658375618662685840120118057",
-    "r9_err_ppb": 1.1230788404476284,
-    "r9_miss_factor": 5.159247210440005,
-    "improvement_factor": 188.0232328803623,
+    "r9_err_ppb": "1.123078840447628480309722",
+    "r9_miss_factor": "5.159247210440005132915608",
+    "improvement_factor": "188.0232328803622644637224",
     "r9_within_codata_sigma_exp": true,
     "r9_meets_l2_100x": false,
     "delta_lambda_gate_status": "near-match (fit pattern, not derived)",
