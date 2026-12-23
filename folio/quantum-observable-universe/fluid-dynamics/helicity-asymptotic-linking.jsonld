@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-helicity-asymptotic-linking",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:helicity-asymptotic-linking",
+  "kind": "theorem",
+  "title": "Helicity is the mean asymptotic linking number, for fields on $\\mathbb{R}^3$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-helicity-asymptotic-linking"
+  ],
+  "cites": [
+    "references/khesin2003"
+  ],
+  "tags": [
+    "helicity",
+    "linking-number",
+    "ergodic-theorem"
+  ],
+  "leanRef": "qou:MathlibExt.AsymptoticLinking.asymptotic_linking",
+  "text": "helicity-asymptotic-linking.md",
+  "provenance": "authored"
+}
