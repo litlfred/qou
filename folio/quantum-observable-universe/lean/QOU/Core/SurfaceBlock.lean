@@ -8,8 +8,7 @@ other, their third sides are glued to `1` and to `2`, and `1`, `2` have two side
 
 * `chain_isSurf`: this is a closed surface.
 * `chain_block`: flip the edge between `0` and `1`, then one between `2` and `0`, then one between `1` and `0`.
-  The result is `chain` again, up to the names of the vertices of the triangle `2`. The same holds from the
-  other end.
+  Up to the names of the vertices, the result is `chain` again. The same holds from the other end.
 
 For a 2-bridge word these are the three tetrahedra of one crossing, from one end or the other according to
 whether the letter changes.
@@ -57,15 +56,19 @@ theorem chain_isSurf : IsSurf chain where
     have := key s k
     rwa [show chainFun s k = (s', σ) from h] at this
 
-/-- The names of the triangles from one end or from the other. -/
-def slot (b : Bool) (s : Fin 4) : Fin 4 := if b then Fin.rev s else s
+/-- The two triangles of the flip `j`. The letter `b` says from which end of the row the flips are made. -/
+def blockF (b : Bool) (j : Fin 3) : Fin 4 := if b then ![3, 1, 3] j else ![0, 2, 1] j
 
-/-- The names of the vertices before the three flips, and after the last one. -/
-def blockρ (b : Bool) (j : Fin 4) (s : Fin 4) : Equiv.Perm (Fin 3) :=
-  if j = 1 then (if s = slot b 2 then finRotate 3 else if s = slot b 0 then Equiv.swap 0 2 else 1)
-  else if j = 2 then (if s = slot b 0 then finRotate 3 else 1)
-  else if j = 3 then (if s = slot b 2 then Equiv.swap 1 2 else 1)
-  else 1
+@[inherit_doc blockF]
+def blockG (b : Bool) (j : Fin 3) : Fin 4 := if b then 2 else ![1, 0, 0] j
+
+/-- The names of the vertices after the flip `j`. -/
+def blockρ (b : Bool) (j : Fin 3) : Fin 4 → Equiv.Perm (Fin 3) :=
+  if b then
+    ![![1, Equiv.swap 1 2, Equiv.swap 0 2, 1], ![1, 1, Equiv.swap 0 2, Equiv.swap 0 1],
+      ![1, (finRotate 3)⁻¹, Equiv.swap 0 1, Equiv.swap 0 1]] j
+  else
+    ![![Equiv.swap 0 2, 1, finRotate 3, 1], ![finRotate 3, 1, 1, 1], ![1, 1, Equiv.swap 1 2, 1]] j
 
 section Decide
 
@@ -91,20 +94,22 @@ end Decide
 def block₁ (b : Bool) : Fin 4 → Fin 3 → Fin 4 × Equiv.Perm (Fin 3) :=
   if b then
     ![![(0, Equiv.swap 0 1), (0, Equiv.swap 0 1), (1, 1)],
-      ![(3, Equiv.swap 1 2), (2, (finRotate 3)⁻¹), (0, 1)], ![(1, finRotate 3), (3, 1), (3, 1)],
+      ![(3, Equiv.swap 1 2), (2, (finRotate 3)⁻¹), (0, 1)],
+      ![(1, finRotate 3), (3, 1), (3, 1)],
       ![(1, Equiv.swap 1 2), (2, 1), (2, 1)]]
   else
-    ![![(2, Equiv.swap 1 2), (1, 1), (1, 1)], ![(2, finRotate 3), (0, 1), (0, 1)],
+    ![![(2, Equiv.swap 1 2), (1, 1), (1, 1)],
+      ![(2, finRotate 3), (0, 1), (0, 1)],
       ![(0, Equiv.swap 1 2), (1, (finRotate 3)⁻¹), (3, 1)],
       ![(3, Equiv.swap 0 1), (3, Equiv.swap 0 1), (2, 1)]]
 
 @[inherit_doc block₁]
 def block₂ (b : Bool) : Fin 4 → Fin 3 → Fin 4 × Equiv.Perm (Fin 3) :=
   if b then
-    ![![(0, Equiv.swap 0 1), (0, Equiv.swap 0 1), (1, Equiv.swap 1 2)],
-      ![(2, Equiv.swap 0 1), (0, Equiv.swap 1 2), (3, 1)],
-      ![(3, finRotate 3), (1, Equiv.swap 0 1), (3, finRotate 3)],
-      ![(2, (finRotate 3)⁻¹), (2, (finRotate 3)⁻¹), (1, 1)]]
+    ![![(0, Equiv.swap 0 1), (0, Equiv.swap 0 1), (1, (finRotate 3)⁻¹)],
+      ![(3, Equiv.swap 0 1), (0, finRotate 3), (2, 1)],
+      ![(3, (finRotate 3)⁻¹), (3, (finRotate 3)⁻¹), (1, 1)],
+      ![(2, finRotate 3), (1, Equiv.swap 0 1), (2, finRotate 3)]]
   else
     ![![(1, (finRotate 3)⁻¹), (1, (finRotate 3)⁻¹), (2, 1)],
       ![(0, finRotate 3), (2, Equiv.swap 0 1), (0, finRotate 3)],
@@ -114,8 +119,8 @@ def block₂ (b : Bool) : Fin 4 → Fin 3 → Fin 4 × Equiv.Perm (Fin 3) :=
 @[inherit_doc block₁]
 def block₃ (b : Bool) : Fin 4 → Fin 3 → Fin 4 × Equiv.Perm (Fin 3) :=
   if b then
-    ![![(0, Equiv.swap 0 1), (0, Equiv.swap 0 1), (1, Equiv.swap 1 2)],
-      ![(2, finRotate 3), (0, Equiv.swap 1 2), (2, finRotate 3)],
+    ![![(0, Equiv.swap 0 1), (0, Equiv.swap 0 1), (1, (finRotate 3)⁻¹)],
+      ![(2, finRotate 3), (0, finRotate 3), (2, finRotate 3)],
       ![(1, (finRotate 3)⁻¹), (1, (finRotate 3)⁻¹), (3, 1)],
       ![(3, Equiv.swap 0 1), (3, Equiv.swap 0 1), (2, 1)]]
   else
@@ -124,33 +129,34 @@ def block₃ (b : Bool) : Fin 4 → Fin 3 → Fin 4 × Equiv.Perm (Fin 3) :=
       ![(1, finRotate 3), (3, Equiv.swap 1 2), (1, finRotate 3)],
       ![(3, Equiv.swap 0 1), (3, Equiv.swap 0 1), (2, Equiv.swap 1 2)]]
 
-/-- **Three flips give the same surface again.** `b` says from which end. -/
+/-- **Three flips give the same surface again**, from either end. -/
 theorem chain_block (b : Bool) :
-    (chain (slot b 0) 2 (slot b 1) 1 ∧ chain.flip (slot b 0) (slot b 1) = ofFun (block₁ b)) ∧
-    ((ofFun (block₁ b)).relab (blockρ b 1) (slot b 2) 2 (slot b 0) 1 ∧
-      ((ofFun (block₁ b)).relab (blockρ b 1)).flip (slot b 2) (slot b 0) = ofFun (block₂ b)) ∧
-    ((ofFun (block₂ b)).relab (blockρ b 2) (slot b 1) 2 (slot b 0) 1 ∧
-      ((ofFun (block₂ b)).relab (blockρ b 2)).flip (slot b 1) (slot b 0) = ofFun (block₃ b)) ∧
-    (ofFun (block₃ b)).relab (blockρ b 3) = chain := by
-  obtain ⟨n1, n2, n3⟩ := (by decide : ∀ b, slot b 0 ≠ slot b 1 ∧ slot b 2 ≠ slot b 0 ∧
-    slot b 1 ≠ slot b 0) b
-  have d1 : chain (slot b 0) 2 (slot b 1) 1 :=
-    (by decide : ∀ b, ofFun chainFun (slot b 0) 2 (slot b 1) 1) b
+    (blockF b 0 ≠ blockG b 0 ∧ chain (blockF b 0) 2 (blockG b 0) 1 ∧
+      chain.flip (blockF b 0) (blockG b 0) = ofFun (block₁ b)) ∧
+    (blockF b 1 ≠ blockG b 1 ∧ (ofFun (block₁ b)).relab (blockρ b 0) (blockF b 1) 2 (blockG b 1) 1 ∧
+      ((ofFun (block₁ b)).relab (blockρ b 0)).flip (blockF b 1) (blockG b 1) = ofFun (block₂ b)) ∧
+    (blockF b 2 ≠ blockG b 2 ∧ (ofFun (block₂ b)).relab (blockρ b 1) (blockF b 2) 2 (blockG b 2) 1 ∧
+      ((ofFun (block₂ b)).relab (blockρ b 1)).flip (blockF b 2) (blockG b 2) = ofFun (block₃ b)) ∧
+    (ofFun (block₃ b)).relab (blockρ b 2) = chain := by
+  obtain ⟨n1, n2, n3⟩ := (by decide : ∀ b, blockF b 0 ≠ blockG b 0 ∧ blockF b 1 ≠ blockG b 1 ∧
+    blockF b 2 ≠ blockG b 2) b
+  have d1 : chain (blockF b 0) 2 (blockG b 0) 1 :=
+    (by decide : ∀ b, ofFun chainFun (blockF b 0) 2 (blockG b 0) 1) b
   have e1 := (chain_isSurf.flip n1 d1).eq_ofFun ((by decide : ∀ b s k,
-    (ofFun chainFun).flip (slot b 0) (slot b 1) s k (block₁ b s k).1 (block₁ b s k).2) b)
+    (ofFun chainFun).flip (blockF b 0) (blockG b 0) s k (block₁ b s k).1 (block₁ b s k).2) b)
   have h1 : IsSurf (ofFun (block₁ b)) := e1 ▸ chain_isSurf.flip n1 d1
-  have d2 := (by decide : ∀ b, (ofFun (block₁ b)).relab (blockρ b 1) (slot b 2) 2 (slot b 0) 1) b
+  have d2 := (by decide : ∀ b, (ofFun (block₁ b)).relab (blockρ b 0) (blockF b 1) 2 (blockG b 1) 1) b
   have e2 := ((h1.relab _).flip n2 d2).eq_ofFun ((by decide : ∀ b s k,
-    ((ofFun (block₁ b)).relab (blockρ b 1)).flip (slot b 2) (slot b 0) s k (block₂ b s k).1
+    ((ofFun (block₁ b)).relab (blockρ b 0)).flip (blockF b 1) (blockG b 1) s k (block₂ b s k).1
       (block₂ b s k).2) b)
   have h2 : IsSurf (ofFun (block₂ b)) := e2 ▸ (h1.relab _).flip n2 d2
-  have d3 := (by decide : ∀ b, (ofFun (block₂ b)).relab (blockρ b 2) (slot b 1) 2 (slot b 0) 1) b
+  have d3 := (by decide : ∀ b, (ofFun (block₂ b)).relab (blockρ b 1) (blockF b 2) 2 (blockG b 2) 1) b
   have e3 := ((h2.relab _).flip n3 d3).eq_ofFun ((by decide : ∀ b s k,
-    ((ofFun (block₂ b)).relab (blockρ b 2)).flip (slot b 1) (slot b 0) s k (block₃ b s k).1
+    ((ofFun (block₂ b)).relab (blockρ b 1)).flip (blockF b 2) (blockG b 2) s k (block₃ b s k).1
       (block₃ b s k).2) b)
   have h3 : IsSurf (ofFun (block₃ b)) := e3 ▸ (h2.relab _).flip n3 d3
-  exact ⟨⟨d1, e1⟩, ⟨d2, e2⟩, ⟨d3, e3⟩, (h3.relab _).eq_ofFun ((by decide : ∀ b s k,
-    (ofFun (block₃ b)).relab (blockρ b 3) s k (chainFun s k).1 (chainFun s k).2) b)⟩
+  exact ⟨⟨n1, d1, e1⟩, ⟨n2, d2, e2⟩, ⟨n3, d3, e3⟩, (h3.relab _).eq_ofFun ((by decide : ∀ b s k,
+    (ofFun (block₃ b)).relab (blockρ b 2) s k (chainFun s k).1 (chainFun s k).2) b)⟩
 
 end Glue
 
