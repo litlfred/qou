@@ -6966,6 +6966,7 @@ import QOU.RealAlgebraic.Definable
 import QOU.Transcendental.RealAlgebraic.RealLine
 import QOU.Transcendental.Confinement.PhaseBoundariesFinite
 import QOU.OperatorAlgebra.DaggerConvolution
+import QOU.OperatorAlgebra.MatCat
 import QOU.OperatorAlgebra.SpecialFrobenius
 import QOU.OperatorAlgebra.QSystem
 import QOU.OperatorAlgebra.QSystemFrobeniusForm
