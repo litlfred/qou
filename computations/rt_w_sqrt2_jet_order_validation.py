@@ -54,6 +54,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from _precision import fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from mpmath import mpc, mpf
 
@@ -122,7 +123,7 @@ def extract_h_expansion(N: int, n: int, n_orders: int = 4) -> list:
     HT = H.T
     try:
         coeffs = mp.lu_solve(HT * H, HT * R)
-        return [float(coeffs[j, 0]) for j in range(n_orders)]
+        return [coeffs[j, 0] for j in range(n_orders)]
     except Exception:
         return [None] * n_orders
 
@@ -157,7 +158,7 @@ def _main():
     print(f"\n{'jet order':<12} {'W = T(2,4)':>16} {'Z = T(2,6)':>16} {'H = T(2,8)':>16}")
     print("-" * 65)
     for j in range(n_orders):
-        print(f"{'h^{' + str(2*j) + '}':<12} {coeffs_W[j]:>+16.6f} {coeffs_Z[j]:>+16.6f} {coeffs_H[j]:>+16.6f}")
+        print(f"{'h^{' + str(2*j) + '}':<12} {float(coeffs_W[j]):>+16.6f} {float(coeffs_Z[j]):>+16.6f} {float(coeffs_H[j]):>+16.6f}")
 
     # Now check ratios at EACH jet order, with and without √[2]_q correction
     print("\n" + "=" * 80)
@@ -168,48 +169,51 @@ def _main():
     print("-" * 115)
 
     per_jet_results = []
+    devs_per_jet_mp = []
     for j in range(n_orders):
-        c_W = mpf(str(coeffs_W[j]))
-        c_Z = mpf(str(coeffs_Z[j]))
-        c_H = mpf(str(coeffs_H[j]))
+        c_W = coeffs_W[j]
+        c_Z = coeffs_Z[j]
+        c_H = coeffs_H[j]
         if c_Z == 0 or c_H == 0:
             print(f"h^{2*j:<5}    DIV-BY-ZERO at this order; skipping")
             per_jet_results.append({
                 "jet_order": 2 * j,
-                "coeff_W": float(c_W),
-                "coeff_Z": float(c_Z),
-                "coeff_H": float(c_H),
+                "coeff_W": fmt(c_W),
+                "coeff_Z": fmt(c_Z),
+                "coeff_H": fmt(c_H),
                 "skipped_div_by_zero": True,
             })
             continue
 
         c_W_corr = c_W * sqrt_bracket_2
         # Ratios
-        wz = float(c_W_corr / c_Z)
-        zh = float(c_Z / c_H)
-        wh = float(c_W_corr / c_H)
+        wz = c_W_corr / c_Z
+        zh = c_Z / c_H
+        wh = c_W_corr / c_H
 
-        d_wz = (wz - float(RATIO_W_Z_EXP)) / float(RATIO_W_Z_EXP) * 100
-        d_zh = (zh - float(RATIO_Z_H_EXP)) / float(RATIO_Z_H_EXP) * 100
-        d_wh = (wh - float(RATIO_W_H_EXP)) / float(RATIO_W_H_EXP) * 100
+        d_wz = (wz - RATIO_W_Z_EXP) / RATIO_W_Z_EXP * 100
+        d_zh = (zh - RATIO_Z_H_EXP) / RATIO_Z_H_EXP * 100
+        d_wh = (wh - RATIO_W_H_EXP) / RATIO_W_H_EXP * 100
+        total_dev = abs(d_wz) + abs(d_zh) + abs(d_wh)
 
-        print(f"h^{2*j:<5} {float(c_W_corr):>+14.4f} {wz:>10.4f} {float(RATIO_W_Z_EXP):>10.4f} "
-              f"{d_wz:>+9.2f} {zh:>10.4f} {float(RATIO_Z_H_EXP):>10.4f} {d_zh:>+9.2f} "
-              f"{wh:>10.4f} {float(RATIO_W_H_EXP):>10.4f} {d_wh:>+9.2f}")
+        print(f"h^{2*j:<5} {float(c_W_corr):>+14.4f} {float(wz):>10.4f} {float(RATIO_W_Z_EXP):>10.4f} "
+              f"{float(d_wz):>+9.2f} {float(zh):>10.4f} {float(RATIO_Z_H_EXP):>10.4f} {float(d_zh):>+9.2f} "
+              f"{float(wh):>10.4f} {float(RATIO_W_H_EXP):>10.4f} {float(d_wh):>+9.2f}")
 
+        devs_per_jet_mp.append((2 * j, total_dev))
         per_jet_results.append({
             "jet_order": 2 * j,
-            "coeff_W": float(c_W),
-            "coeff_Z": float(c_Z),
-            "coeff_H": float(c_H),
-            "coeff_W_with_sqrt2q_correction": float(c_W_corr),
-            "ratio_W_over_Z": wz,
-            "ratio_Z_over_H": zh,
-            "ratio_W_over_H": wh,
-            "deviation_W_over_Z_pct": d_wz,
-            "deviation_Z_over_H_pct": d_zh,
-            "deviation_W_over_H_pct": d_wh,
-            "total_abs_deviation_pct": abs(d_wz) + abs(d_zh) + abs(d_wh),
+            "coeff_W": fmt(c_W),
+            "coeff_Z": fmt(c_Z),
+            "coeff_H": fmt(c_H),
+            "coeff_W_with_sqrt2q_correction": fmt(c_W_corr),
+            "ratio_W_over_Z": fmt(wz),
+            "ratio_Z_over_H": fmt(zh),
+            "ratio_W_over_H": fmt(wh),
+            "deviation_W_over_Z_pct": fmt(d_wz),
+            "deviation_Z_over_H_pct": fmt(d_zh),
+            "deviation_W_over_H_pct": fmt(d_wh),
+            "total_abs_deviation_pct": fmt(total_dev),
             "skipped_div_by_zero": False,
         })
 
@@ -222,9 +226,8 @@ def _main():
         print("No valid jet orders to compare. Probe inconclusive.")
         return
 
-    devs_per_jet = [(j["jet_order"], j["total_abs_deviation_pct"]) for j in valid_jets]
     print(f"\nTotal |deviation| per jet order (with √[2]_q on W):")
-    for jet, dev in devs_per_jet:
+    for jet, dev in devs_per_jet_mp:
         marker = ""
         if dev < 10:
             marker = " ← STRONG"
@@ -232,12 +235,12 @@ def _main():
             marker = " ← MODERATE"
         else:
             marker = " ← FAILS"
-        print(f"  h^{jet}:  {dev:>8.2f}%{marker}")
+        print(f"  h^{jet}:  {float(dev):>8.2f}%{marker}")
 
     # Honest assessment
-    all_strong = all(d < 10 for _, d in devs_per_jet)
-    h0_strong = devs_per_jet[0][1] < 10
-    higher_fails = any(d > 30 for j, d in devs_per_jet if j > 0)
+    all_strong = all(d < 10 for _, d in devs_per_jet_mp)
+    h0_strong = devs_per_jet_mp[0][1] < 10
+    higher_fails = any(d > 30 for j, d in devs_per_jet_mp if j > 0)
 
     print()
     if all_strong:
@@ -274,19 +277,19 @@ def _main():
             "Q_0": str(Q_0),
             "N_color": N,
             "n_orders": n_orders,
-            "sqrt_bracket_2_q0": float(sqrt_bracket_2),
+            "sqrt_bracket_2_q0": fmt(sqrt_bracket_2),
         },
         "h_expansion_coefficients": {
-            "W_T24": coeffs_W,
-            "Z_T26": coeffs_Z,
-            "H_T28": coeffs_H,
+            "W_T24": [fmt(x) if x is not None else None for x in coeffs_W],
+            "Z_T26": [fmt(x) if x is not None else None for x in coeffs_Z],
+            "H_T28": [fmt(x) if x is not None else None for x in coeffs_H],
         },
         "per_jet_results": per_jet_results,
         "verdict": {
             "all_jet_orders_strong": all_strong,
             "h0_strong_only": h0_strong and higher_fails,
             "h0_strong": h0_strong,
-            "total_deviations_per_jet": dict(devs_per_jet),
+            "total_deviations_per_jet": {jet: fmt(dev) for jet, dev in devs_per_jet_mp},
             "interpretation": (
                 "STRUCTURAL CONFIRMATION (all jets strong)"
                 if all_strong

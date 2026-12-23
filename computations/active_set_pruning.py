@@ -143,7 +143,7 @@ def verify_pruning_safe(
 def main() -> int:
     """Smoke test on the cached y_λ tables (n=2..21)."""
     from wedderburn_jones_markov import y_lambda_at
-    from q_parameter import Q as Q_FLOAT
+    from q_parameter import Q_MP
 
     print("=" * 90)
     print("  Active-set pruning — y_λ tail bound verification")
@@ -160,8 +160,8 @@ def main() -> int:
     print("  " + "-" * 80)
 
     for n in [3, 6, 9, 12, 15, 18, 21]:
-        y_table = y_lambda_at(n, Q_FLOAT)
-        y_mp = {k: mp.mpf(str(v)) for k, v in y_table.items()}
+        y_table = y_lambda_at(n, Q_MP)
+        y_mp = {k: mp.mpf(v) for k, v in y_table.items()}
 
         for target_dps in [10, 20, 40]:
             active, dropped, bound = select_active_set(

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T22:11:54.418034+00:00",
-  "commitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
+  "computedAt": "2026-12-23T07:04:39.511393+00:00",
+  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "assertions": [
     {
       "name": "frobenius_dual_refuted_scope_a",
@@ -11,15 +11,15 @@
       "passed": true,
       "tolerance": 0,
       "unit": "candidates",
-      "source": "REFUTATION = zero of the 5 Frobenius-dual / na-Stokes reweightings lands within ±0.2 of the target w_n ratios (2.1433073687740762, 1.706147829563126) at BOTH n=3/2 and n=4/3. The count is the script's own per-candidate match predicate (`matches_target` in data), so a single matching reweighting turns this red — which is what a scope-a refutation has to risk. Was computed=\"1\"/expected=\"1\", which passed at the value that refutes the claim (qou-26f2)."
+      "source": "REFUTATION = zero of the 5 Frobenius-dual / na-Stokes reweightings lands within ±0.2 of the target w_n ratios (2.143307368774076, 1.706147829563126) at BOTH n=3/2 and n=4/3. The count is the script's own per-candidate match predicate (`matches_target` in data), so a single matching reweighting turns this red — which is what a scope-a refutation has to risk. Was computed=\"1\"/expected=\"1\", which passed at the value that refutes the claim (qou-26f2)."
     }
   ],
   "allPassed": true,
-  "durationMs": 63,
+  "durationMs": 64,
   "computation": "binding-wn-frobenius-dual-refute",
   "scriptFile": "binding_wn_frobenius_dual_probe.py",
-  "scriptHash": "7051f004e8da",
-  "scriptCommitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
+  "scriptHash": "4f87f916277e",
+  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -43,43 +43,43 @@
   "description": "EXPLORATORY: refutes (scope-a) the Frobenius-dual + na-Stokes construction of the jet-filtration weight kernel w_n(K). Canonical Jones–Markov y_λ give Σ y_λ dim_q = tr_M(1) ≡ 1 (trivial) and constant-ratio self-pairings; no Frobenius-dual reweighting matches the decelerating w_n ratios (2.144,1.706). Structural reason: y_λ normalize tr_M. Weight must be geometric. No fit.",
   "data": {
     "a_D (na-Stokes mean)": {
-      "n2": 1.0,
-      "n3": 1.3369656222357074,
-      "n4": 2.5327796563993914,
-      "ratio_3_2": 1.3369656222357074,
-      "ratio_4_3": 1.8944239210608975,
+      "n2": "1.00000000000000000000000000000000000000000000000000000000000",
+      "n3": "1.33696562223570743325083065936395427196308024949471097225464",
+      "n4": "2.53277965639939149205151450175804123232616047053512958177696",
+      "ratio_3_2": "1.33696562223570743325083065936395427196308024949471097225464",
+      "ratio_4_3": "1.89442392106089747469159391750444768853247467132638537859290",
       "matches_target": false
     },
     "Σ dim_q² (self-dual)": {
-      "n2": 2.0,
-      "n3": 6.043706208532522,
-      "n4": 24.705030034513218,
-      "ratio_3_2": 3.021853104266261,
-      "ratio_4_3": 4.087728486807413,
+      "n2": "2.00000000000000000000000000000000000000000000000000000000000",
+      "n3": "6.04370620853252198940201933567738830976821396071350610903595",
+      "n4": "24.7050300345132167242833190946590926634655588673829581304156",
+      "ratio_3_2": "3.02185310426626099470100966783869415488410698035675305451798",
+      "ratio_4_3": "4.08772848680741355757730589480311938173327426479279634285256",
       "matches_target": false
     },
     "Σ y_λ dim_q = tr_M(𝟙)": {
-      "n2": 1.0,
-      "n3": 1.0026947721088464,
-      "n4": 1.0108084530078616,
-      "ratio_3_2": 1.0026947721088464,
-      "ratio_4_3": 1.0080918751395809,
+      "n2": "1.00000000000000000000000000000000000000000000000000000000000",
+      "n3": "1.00269477210884635918339793490534190750854192807833339001237",
+      "n4": "1.01080845300786160637511740648094455132070239549961666766987",
+      "ratio_3_2": "1.00269477210884635918339793490534190750854192807833339001237",
+      "ratio_4_3": "1.00809187513958083751114785650466379096793581766630700168127",
       "matches_target": false
     },
     "Σ y_λ dim_q² (Frob self-dual)": {
-      "n2": 1.0,
-      "n3": 1.505404226503931,
-      "n4": 2.2991396407005587,
-      "ratio_3_2": 1.505404226503931,
-      "ratio_4_3": 1.5272573307701918,
+      "n2": "1.00000000000000000000000000000000000000000000000000000000000",
+      "n3": "1.50540422650393080318755870324047227566035119774982892990712",
+      "n4": "2.29913964070055858074109846856027549937976889179409011674980",
+      "ratio_3_2": "1.50540422650393080318755870324047227566035119774982892990712",
+      "ratio_4_3": "1.52725733077019179788856837107916643054445817810653559667676",
       "matches_target": false
     },
     "Σ y_λ (total weight)": {
-      "n2": 1.0,
-      "n3": 0.7527021132519655,
-      "n4": 0.5665604712939746,
-      "ratio_3_2": 0.7527021132519655,
-      "ratio_4_3": 0.7527021132519655,
+      "n2": "1.00000000000000000000000000000000000000000000000000000000000",
+      "n3": "0.752702113251965401593779351620236137830175598874910000000000",
+      "n4": "0.566560471293974549428549134840957935233064331645054000000000",
+      "ratio_3_2": "0.752702113251965401593779351620236137830175598874910000000000",
+      "ratio_4_3": "0.752702113251965401593779351620236137830175598874900284508062",
       "matches_target": false
     },
     "candidates_matching_target": 0
