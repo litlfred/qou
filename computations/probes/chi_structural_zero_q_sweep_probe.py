@@ -65,8 +65,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "substrate"))
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 50
-
 from q_parameter import Q_50_DIGIT_STR as QS  # noqa: E402
 import mass_at_3A_proper as M  # noqa: E402
 from chi_general_word import chi_all_lambda_any  # noqa: E402
@@ -76,7 +74,8 @@ from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
 #: Threshold below which a character counts as a vanishing candidate. Set far
 #: under the observed floor (1.5e-2) so this cannot be accused of being tuned:
 #: anything real would have to fall twenty-eight orders to reach it.
-ZERO_TOL = mp.mpf("1e-30")
+with mp.workdps(max(50, mp.mp.dps)):
+    ZERO_TOL = mp.mpf("1e-30")
 
 NUCLEI = (((1, 0), "proton"), ((1, 1), "deuteron"),
           ((1, 2), "tritium"), ((2, 2), "helium-4"))
@@ -95,6 +94,11 @@ def sweep_points():
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     pts = sweep_points()
     print("χ^λ structural-zero search — "
           f"{len(pts)}-point irrational q-sweep at {mp.mp.dps} dps")

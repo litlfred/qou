@@ -135,7 +135,7 @@ theorem edge_col {q : K} (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) (a b : ℕ)
 /-- **`prop:wedderburn-bratteli-recursion`, all four parts.** At `z = q³/(q²+1)` and generic `q`,
 over a commutative ring: three-row weights vanish; the two-row weight is
 `[a−b+1]_q/[2]_q^{a+b}`; the restriction rule; and the two single-edge rules. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/wedderburn-bratteli-recursion.md
 theorem wedderburn_bratteli_recursion_full {q : K} (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
     (h1 : IsUnit (q ^ 2 - 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i)) :
     (∀ mu : YoungDiagram, 0 < mu.rowLen 2 →

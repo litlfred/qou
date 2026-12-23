@@ -24,7 +24,7 @@ reading"* and *"the one reading that would make them relate for free"*, as
 though it were a hypothetical the corpus had never committed to. **That was an
 under-claim, and correcting it upward matters more than the retractions
 elsewhere in this PR.** Step 2 of
-[`prf:curvature-rank-gb-stratification`](../../../mass-theory/curvature-rank-gb-stratification-proof.md)
+[`prf:curvature-rank-gb-stratification`](../../../mass-archimedean-realisation/curvature-rank-gb-stratification-proof.md)
 asserts it outright:
 
 > *"The filtration `J^ℓ(q)` collects elements requiring at least `ℓ`

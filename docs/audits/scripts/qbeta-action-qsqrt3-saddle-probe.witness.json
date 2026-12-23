@@ -3,12 +3,12 @@
   "description": "Numerical \u211a(\u221a\u22123) identification of the 4\u2081 resurgence-action saddle coefficients is entropy-blocked (divergent series + fit contamination); exact route = Ohtsuki saddle recursion.",
   "audit_only": true,
   "tier": "numerical (decisive negative)",
-  "computedAt": "2026-08-21T14:58:12.206182+00:00",
-  "commitSha": "8ba73cc915af09920d0345ede34ec1de63f65bbe",
+  "computedAt": "2026-12-22T18:53:11.204125+00:00",
+  "commitSha": "9298a2900c7c80494a044a45a40074de73687427",
   "engine": "mpmath",
   "engineVersion": "1.3.0",
   "scriptFile": "qbeta_action_qsqrt3_saddle_probe.py",
-  "scriptHash": "c761b54eb480",
+  "scriptHash": "c5b0850b1acb",
   "assertions": [
     {
       "name": "vol41_recovered",

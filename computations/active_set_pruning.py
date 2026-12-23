@@ -56,7 +56,7 @@ from _precision import (  # noqa: E402
     set_compute_dps, fmt, COMPUTE_DPS, OUTPUT_DPS,
 )
 
-set_compute_dps()  # mp.mp.dps = COMPUTE_DPS (default 50)
+set_compute_dps()  # sets working precision to COMPUTE_DPS (default 50)
 
 # Empirical bound on |χ^λ(β_atom; q_0)| across all observed atoms.
 # Verified: at H_12 ⁴He, max|χ^λ| ≈ 2.42 (partition (12,)).

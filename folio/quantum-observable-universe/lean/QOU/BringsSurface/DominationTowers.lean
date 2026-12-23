@@ -19,7 +19,7 @@ its leading term.**
 ## §2 The Ohtsuki tower (bean `qou-7jbz`, route to `qou-7jok`)
 
 The Ohtsuki tower `𝔙_b = 𝔙₀ + Σ_{n≥1} κₙ (2πb²)ⁿ`
-([`rem-ohtsuki-tower-bar-parity`](../../../quantum-observable-universe/mass-theory/rem-ohtsuki-tower-bar-parity.md))
+([`rem-ohtsuki-tower-bar-parity`](../../../quantum-observable-universe/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.md))
 is a coefficient sequence in `ℏ = 2πb²` with the complex volume at grade `0`.
 That is exactly `jetDomination`'s home, so no new structure is needed —
 `ohtsukiVal := jetVal` on the coefficient sequence, which is the depth of the

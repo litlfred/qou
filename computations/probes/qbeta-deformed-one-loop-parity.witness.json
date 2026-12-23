@@ -1,10 +1,10 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath",
-  "computedAt": "2026-07-12T15:26:24.683506+00:00",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T00:45:15.222599+00:00",
   "computation": "qbeta-deformed-one-loop-parity",
   "scriptFile": "qbeta_deformed_one_loop_parity_probe.py",
-  "commitSha": "dbf48c4e6ff1a31abbeefc3565dbebf8a7df5044",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208",
   "description": "Deformed Dimofte-Garoufalidis 1-loop invariant tau(u) of 4_1 along the Dehn-surgery branch, and its parity in u. VERDICT: tau(u) = e^u * tau_even(u) - the 1-loop channel carries a convention-irreducible odd factor e^u = M^2, so its odd part is exactly sinh(u) * tau_even(u): the first concrete geometric carrier with the bar-odd sinh structure. Even core: tau(u)/tau(0) = e^u(1 - u^2/3 - u^4/4 - 121u^6/1080 + O(u^8)). Validated: tau(0) = +-sqrt(-3)/2, A-polynomial residuals <= 3e-61 on the branch, Vol even, datum-independence. Geometric-exact data; no c_k proposed; nothing wired.",
   "precisionMetadata": {
     "compute_dps": 60
@@ -320,7 +320,7 @@
     "parity": {
       "max_abs_odd_part": "0.069355093",
       "verdict": "HAS ODD PART",
-      "leading_odd_coefficient": "(4.75046248991369626006725337050757150465868207e-57 + 0.866025403784438646763723170752936183471402627j)",
+      "leading_odd_coefficient": "(-1.7678589461449840627191444837867408262429365e-56 + 0.866025403784438646763723170752936183471402627j)",
       "leading_odd_coefficient_recognized": "1/1"
     },
     "taylor": {
@@ -328,62 +328,62 @@
       "coefficients": [
         {
           "k": 0,
-          "value": "(-3.54793357486508632703394753216503461755626926e-61 + 0.866025403784438646763723170752936183471402627j)",
+          "value": "(-2.78594194252257142520781988705589064203447297e-61 + 0.866025403784438646763723170752936183471402627j)",
           "ratio_to_c0": "1.0",
           "ratio_im_leak": "0.0",
           "recognized": "1/1"
         },
         {
           "k": 1,
-          "value": "(4.75046248991369626006725337050757150465868207e-57 + 0.866025403784438646763723170752936183471402627j)",
+          "value": "(-1.7678589461449840627191444837867408262429365e-56 + 0.866025403784438646763723170752936183471402627j)",
           "ratio_to_c0": "1.0",
-          "ratio_im_leak": "5.4858e-57",
+          "ratio_im_leak": "2.0413e-56",
           "recognized": "1/1"
         },
         {
           "k": 2,
-          "value": "(1.86835951524939932010556761817845395103312135e-51 + 0.144337567297406441127287195125489363911900437j)",
+          "value": "(1.29992560231713429960514543214951827911813419e-51 + 0.144337567297406441127287195125489363911900437j)",
           "ratio_to_c0": "0.166666666666666666666666666667",
-          "ratio_im_leak": "2.1574e-51",
+          "ratio_im_leak": "1.501e-51",
           "recognized": "1/6"
         },
         {
           "k": 3,
-          "value": "(-3.49542013161027742480172189826094625807078179e-47 - 0.144337567297406441127287195125489363911900438j)",
+          "value": "(7.61194117479393267640044260852062376296129787e-47 - 0.144337567297406441127287195125489363911900438j)",
           "ratio_to_c0": "-0.166666666666666666666666666667",
-          "ratio_im_leak": "4.0362e-47",
+          "ratio_im_leak": "8.7895e-47",
           "recognized": "-1/6"
         },
         {
           "k": 4,
-          "value": "(-3.37869543602972844758527711730756729619703924e-42 - 0.324759526419164492536396189032351067002565415j)",
+          "value": "(-2.54569402883301377465483597987465733635633498e-42 - 0.324759526419164492536396189032351067002562678j)",
           "ratio_to_c0": "-0.375",
-          "ratio_im_leak": "3.9014e-42",
+          "ratio_im_leak": "2.9395e-42",
           "recognized": "-3/8"
         },
         {
           "k": 5,
-          "value": "(6.49019757027515088657067785918540743270574157e-38 - 0.257401995013708153343662164640456030908826868j)",
+          "value": "(-1.07759640123830056466427203334669231294488572e-37 - 0.257401995013708153343662164640456030938727767j)",
           "ratio_to_c0": "-0.297222222222222222222222222222",
-          "ratio_im_leak": "7.4942e-38",
+          "ratio_im_leak": "1.2443e-37",
           "recognized": "-107/360"
         },
         {
           "k": 6,
-          "value": "(2.46100801437338202169470527016542599465130466e-33 - 0.216105413259172421576688330957882422399840347j)",
+          "value": "(1.84649546147166184698781387802396627752824746e-33 - 0.216105413259172421576688330957884763605572088j)",
           "ratio_to_c0": "-0.249537037037037037037037040155",
-          "ratio_im_leak": "2.8417e-33",
+          "ratio_im_leak": "2.1321e-33",
           "recognized": "-539/2160"
         },
         {
           "k": 7,
-          "value": "(-4.8372862627268868317019839613153106403167007e-29 - 0.135345107747528341422134780634557168436047753j)",
-          "ratio_to_c0": "-0.156283068783068783068783071128",
-          "ratio_im_leak": "5.5856e-29",
+          "value": "(6.95064188630750530095473379021152017984747736e-29 - 0.135345107747528341422134780605767978884925541j)",
+          "ratio_to_c0": "-0.156283068783068783068783071095",
+          "ratio_im_leak": "8.0259e-29",
           "recognized": "-2363/15120"
         }
       ],
-      "c1_dev_from_sqrt_m3_over_2": "2.5407e-56",
+      "c1_dev_from_sqrt_m3_over_2": "3.043e-56",
       "even_core_coefficients": [
         {
           "k": 0,
@@ -392,7 +392,7 @@
         },
         {
           "k": 1,
-          "value": "-7.52844830777446270876021009066e-57",
+          "value": "-7.74905419937464018227846716137e-57",
           "recognized": "0/1"
         },
         {
@@ -402,7 +402,7 @@
         },
         {
           "k": 3,
-          "value": "1.00977579462650343395198013677e-46",
+          "value": "1.12815471186542415030408661368e-46",
           "recognized": "0/1"
         },
         {
@@ -412,7 +412,7 @@
         },
         {
           "k": 5,
-          "value": "-4.60126984005227063943278541097e-37",
+          "value": "-4.94656729889192507396525202723e-37",
           "recognized": "0/1"
         },
         {
@@ -422,7 +422,7 @@
         },
         {
           "k": 7,
-          "value": "7.73392594666844952488010483861e-28",
+          "value": "8.06638190715283171953343237621e-28",
           "recognized": "0/1"
         }
       ]
@@ -531,5 +531,10 @@
       "source": "flattening kernel-shift multiplies tau by -e^{-2u} = -M^{-4}; parity class M^{+-2} x even is invariant"
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "scriptHash": "40d0ef2b4691",
+  "scriptCommitSha": "682fb420169f2cefd87a7d1216767731278df208",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

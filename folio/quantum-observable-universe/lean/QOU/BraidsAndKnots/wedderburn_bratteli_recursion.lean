@@ -19,7 +19,7 @@ class was inhabited by `Unit` and zero (bean `qou-z9ws`).
 
 1. The content block's `lean.ref` is `qou:QOU.BraidsAndKnots.wedderburn_bratteli_recursion`, and per AGENTS.md §0a
    resolution checks the **sibling first** — so the block already resolves to
-   [`mass-theory/wedderburn-bratteli-recursion.lean`](../../mass-theory/wedderburn-bratteli-recursion.lean),
+   [`mass-archimedean-realisation/wedderburn-bratteli-recursion.lean`](../../mass-archimedean-realisation/wedderburn-bratteli-recursion.lean),
    never to this file.
 2. That sibling carries the real formalisation: `markovZD`, `Partition`, `Partition.height`, `BratteliEdge`, `bratteliFactor`, `SatisfiesWedderburnBratteliRecursion`.
 3. **Nothing imports this module** and nothing else in `content/` names the
