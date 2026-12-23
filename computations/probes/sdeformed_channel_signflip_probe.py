@@ -179,13 +179,13 @@ def main() -> int:
     sign_flip = S_MUON > 0 > S_PROTON
     assertions.append({
         "name": "tau_purely_imaginary_modulus_sqrt3",
-        "computed": float(tau_re_err + tau_mod_err), "expected": 0.0, "tolerance": _tol(1e-6),
-        "passed": bool(tau_re_err < 1e-6 and tau_mod_err < 1e-6),
+        "computed": mp.nstr(tau_re_err + tau_mod_err, 30), "expected": "0", "tolerance": _tol(1e-6),
+        "passed": bool(tau_re_err < mp.mpf("1e-6") and tau_mod_err < mp.mpf("1e-6")),
         "source": "closed-form longitude v(u)/u: Re→0, |τ|=√3 (±i√3 ℚ(√−3) cusp "
                   "modulus; sign is a log-branch convention)"})
     assertions.append({
         "name": "measured_sign_flip_hard_fact",
-        "computed": 1.0 if sign_flip else 0.0, "expected": 1.0, "tolerance": 0.0,
+        "computed": 1 if sign_flip else 0, "expected": 1, "tolerance": 0,
         "passed": bool(sign_flip),
         "source": "S(muon) > 0 > S(proton) (audited anchors)"})
 
@@ -202,7 +202,7 @@ def main() -> int:
         heuristic = SQRT3 * mp.re(u) * mp.im(u)
         dev = abs(iv_int - iv_lead)
         max_dev_lead = max(max_dev_lead, dev)
-        if abs(float(phi) - float(mp.pi/4)) < 1e-9:
+        if abs(phi - mp.pi / 4) < mp.mpf("1e-9"):
             diag_vanish = abs(iv_int)
         print(f"    φ={float(phi):.4f}: Im𝔙_int={mp.nstr(iv_int,6):>12} "
               f" κ(Re²−Im²)={mp.nstr(iv_lead,6):>12}  √3ReIm={mp.nstr(heuristic,6):>12}")
@@ -212,13 +212,13 @@ def main() -> int:
           f"  → vanishes on the DIAGONAL, not the axis")
     assertions.append({
         "name": "leading_form_matches_integrated_to_O_u4",
-        "computed": float(max_dev_lead), "expected": 0.0, "tolerance": _tol(1e-3),
-        "passed": bool(max_dev_lead < 1e-3),
+        "computed": mp.nstr(max_dev_lead, 30), "expected": "0", "tolerance": _tol(1e-3),
+        "passed": bool(max_dev_lead < mp.mpf("1e-3")),
         "source": "Im 𝔙₄₁ = κ(Re²u−Im²u), κ=√3/4 (integrated closed form, r=0.1)"})
     assertions.append({
         "name": "imV_vanishes_on_diagonal_not_axis",
-        "computed": float(diag_vanish), "expected": 0.0, "tolerance": _tol(1e-4),
-        "passed": bool(diag_vanish < 1e-4),
+        "computed": mp.nstr(diag_vanish, 30), "expected": "0", "tolerance": _tol(1e-4),
+        "passed": bool(diag_vanish < mp.mpf("1e-4")),
         "source": "Im 𝔙₄₁(Re u = Im u) = 0 (harmonic quadratic form Re(u²))"})
 
     # ── [2] F3 family under the CORRECTED form: cannot sign-flip ─────────────
@@ -252,7 +252,7 @@ def main() -> int:
     print("      = a₂ purely imaginary ⇒ Im𝔙 = κ(Re²−Im²) even in each F3 component).")
     assertions.append({
         "name": "F3_family_cannot_signflip_against_corrected_form",
-        "computed": 1.0 if f3_refuted else 0.0, "expected": 1.0, "tolerance": 0.0,
+        "computed": 1 if f3_refuted else 0, "expected": 1, "tolerance": 0,
         "passed": bool(f3_refuted),
         "source": "Im𝔙=κ(Re²−Im²); F3 keeps |k·d|≪|c₀| near q* ⇒ same side of "
                   "diagonal ⇒ same sign at both anchors (heuristic-form survival "
@@ -272,7 +272,7 @@ def main() -> int:
     print("      sharper open constraint than F3. Map still OPEN; nothing wired.")
     assertions.append({
         "name": "channel_viable_requires_diagonal_crossing",
-        "computed": 1.0 if crosses else 0.0, "expected": 1.0, "tolerance": 0.0,
+        "computed": 1 if crosses else 0, "expected": 1, "tolerance": 0,
         "passed": bool(crosses),
         "source": "Re²u−Im²u = S/κ: +ve at muon, −ve at proton ⇒ u crosses "
                   "|Re u|=|Im u| between anchors (channel not scope-(b) excluded)"})

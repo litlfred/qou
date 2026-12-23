@@ -1,14 +1,13 @@
-*The eightfold-way multiplets --- decuplet ($\mathbf{10}$), octet
-($\mathbf{8}$), and singlet ($\mathbf{1}$) --- are the quantum
-Schur--Weyl partners of the Hecke algebra $H_3(q)$ acting on
-$V^{\otimes 3}$, conditional on $\dim V = 3$, on quantum Schur--Weyl
-duality \cite{jimbo1986} and on the hook-content dimension formula
-\cite{fulton1997}, both cited.  What is proved is the row-cap arithmetic:
-the alternating channel $\dim V_{(1^3)} = \binom{N}{3}$ vanishes if and
-only if $N < 3$, and the channel sums close at $N = 2$ and $N = 3$.*
+*Let $V$ be the $N$-dimensional vector representation of $\mathcal{U}_q(\mathfrak{gl}_N)$, with $q \in \mathbb{C}^{\times}$ not a root of unity. In the decomposition of $V^{\otimes 3}$ by
+[quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality) with $H_3(q)$, the modules labelled by
+$(3)$, $(2,1)$ and $(1^3)$ have dimensions $\binom{N+2}{3}$, $2\binom{N+1}{3}$ and $\binom{N}{3}$ and
+occur with multiplicities $1$, $2$ and $1$, so that
+$N^3 = \binom{N+2}{3} + 2 \cdot 2\binom{N+1}{3} + \binom{N}{3}$. The alternating module
+$V_{(1^3)}$ is zero if and only if $N < 3$. For $N = 3$ the three modules are the eightfold-way multiplets
+--- decuplet ($\mathbf{10}$), octet ($\mathbf{8}$) and singlet ($\mathbf{1}$); and $N = 3$ is the only
+$N$ for which $\dim V_{(3)} = 10$, and the only one for which $\dim V_{(1^3)} = 1$.*
 
-By [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)
-\cite{jimbo1986}, $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ are mutual
+By [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality), $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ are mutual
 centralizers on $V^{\otimes n}$, which splits over the partitions of $n$
 with at most $N$ rows.
 At $n = 3$ (three-strand braiding) and $N = 3$ (three-dimensional
@@ -35,8 +34,8 @@ The dimensions and multiplicities are:
 | $(1^3)$ | $1$ (singlet) | $1$ | antisymmetric |
 
 The total is $10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1 = 27 = 3^3$, as
-required.  The Hecke block dimensions $(1, 2, 1)$ are the
-*multiplicities* of the flavour irreps, not the irreps themselves.
+required.  The dimensions $(1, 2, 1)$ of the irreducible $H_3(q)$-modules are the
+*multiplicities* of the flavour irreps, not the dimensions of those irreps.
 
 **The $N = 3$ question.**
 The single-fibre tower of the
@@ -44,8 +43,7 @@ The single-fibre tower of the
 [Bring's-surface](#chap:brings-surface) chapters has
 $\dim V = 2$ (the standard single-fibre construction yields a quantum
 form of $\mathrm{SU}(2)$; the :refterm[Descartes condition]{#archimedean-condition} $\chi(\mathcal{A}) = -6$
-is compatible with but does not uniquely force $N = 2$ --- see the
-$\chi$-rank audit).  The
+is compatible with but does not uniquely force $N = 2$).  The
 decomposition at $N = 2$ is:
 $$
   V^{\otimes 3}
@@ -56,9 +54,9 @@ $$
   4 \cdot 1 + 2 \cdot 2 = 8 = 2^3.
 $$
 The antisymmetric partition $(1^3)$ is *absent* (three rows exceed
-$N = 2$).  No choice of $q$ restores it: the row cap is
+$N = 2$).  No $q$ that is not a root of unity restores it: the row cap is
 $\ell(\lambda) \leq \dim V$, which the single-fibre construction fixes at $2$,
-and the Drinfeld--Jimbo quantisation does not change dimensions.
+and the dimensions do not depend on $q$.
 
 **The obstruction, and what is proved about it.**
 The following are proved:
@@ -67,46 +65,28 @@ The following are proved:
   $\dim V_{(1^3)} = \binom{N}{3}$ vanishes *if and only if* $N < 3$.
   This is the obstruction in one line.
 - If the symmetric channel has
-  dimension $10$ then $N = 3$.  The implication runs from the decuplet
-  dimension to the flavour dimension, in that direction.
+  dimension $10$ then $N = 3$.
 - A one-dimensional alternating
   channel likewise pins $N = 3$.
-- The channel
-  arithmetic closes at both values ($8 = 4 + 4 + 0$ at $N = 2$;
-  $27 = 10 + 16 + 1$ at $N = 3$), so the $N = 2$ deficit sits precisely in the
+- The channel arithmetic closes for every $N$: by Worpitzky's identity
+  $N^3 = \binom{N+2}{3} + 4\binom{N+1}{3} + \binom{N}{3}$. The two cases of this
+  chapter are $8 = 4 + 4 + 0$ at $N = 2$ and $27 = 10 + 16 + 1$ at $N = 3$, so the $N = 2$ deficit sits precisely in the
   vanishing alternating channel and not in some unaccounted-for piece.
 
-**Pending** (see [the open problems of this chapter](#rem:eightfold-open-problems)).
-The same caveat applies here as to the
-[$q$-deformation of the weight lattice](#rem:q-deformation-weight-lattice) above, and here it matters
-because $N = 3$ is the chapter's central open problem.  What is
-proved is the *arithmetic* of the row cap on the channel
-dimensions: $\dim V_{(1^3)}^{\mathfrak{gl}_N}$ is *taken* to be
-$\binom{N}{3}$ and the reasoning is about $\binom{N}{3}$ alone, every step
-an elementary binomial identity, a finite check, or linear integer
-arithmetic.  That the hook-content
-formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited,
-as is Worpitzky's identity; the
-Schur--Weyl row cap $\ell(\lambda) \leq N$ is part of
-[quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality).  So the tier is *standard mathematics, with a
-proved arithmetic instance* --- not *proved* in the sense the other
-proved rows of this chapter use.
+These dimensions are those of the modules themselves: they are the
+[dimension formula](#prop:weyl-module-dimension) at $n = 3$, and the row cap $\ell(\lambda) \leq N$
+is part of [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality). So the eightfold-way
+classification is not "approximately available" at $N = 2$ --- it is structurally unavailable, and the
+invariant that excludes it is the Schur--Weyl row cap. Whether some construction supplies $N = 3$ is
+[open](#rem:eightfold-open-problems).
 
-The conclusion is nonetheless correct, because the two cited inputs are
-textbook.  The eightfold-way classification is not "approximately available"
-at $N = 2$ --- it is structurally unavailable.  This is a structural
-exclusion, and the invariant justifying it is the Schur--Weyl row cap.
-
-**The $N = 2$ half of the duality is proved.**
-The Jimbo action of $H_n(q)$ on
-$V^{\otimes n}$ with $\dim V = 2$ is constructed, and the following are proved over an ordered field
-at generic $q$: the induced trace is the Markov trace with
-$z = q^3/(q^2+1)$; the kernel of the action is
-exactly the trace radical, i.e. the blocks with three or more rows
-; and the image has dimension the Catalan
-number. Surjectivity onto the
-$\mathcal{U}_q(\mathfrak{sl}_2)$ commutant is not claimed, and no $N \geq 3$
-action is constructed, so the $N = 3$ statement above remains cited.
+**The duality itself is proved for every $N$.**
+Over $\mathbb{C}$, and in the formal proof over any field, for $q \neq 0$ not a root of unity, the images of
+$\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ on $V^{\otimes n}$ are each other's commutants
+([quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)). For $\dim V = 2$ and the same $q$ more is known:
+the quantum trace of the action, divided by $[2]_q^{\,n}$, is the Markov trace with $z = q^3/(q^2+1)$, the kernel of the action is
+exactly the trace radical, that is, the blocks with three or more rows, and the image has
+dimension the Catalan number ([Jones--Markov trace](#thm:jones-markov-trace)).
 
 The two pinning results above, from the decuplet and from the singlet, run from an
 *observed* channel dimension to $N = 3$; what the framework requires is
@@ -128,8 +108,7 @@ requirement that $\mathrm{Sym}^2(W)$ contain no singlet.  Its
 representation-theoretic content is proved: at dimension three, passing
 the gate forces a complex-type summand,
 so the icosahedral triple $T_1$ --- a rotation representation of
-$A_5 \subset \mathrm{SO}(3)$, hence real --- fails
-, while the octonionic $\mathbf{3}$ of the decomposition
+$A_5 \subset \mathrm{SO}(3)$, hence real --- fails, while the octonionic $\mathbf{3}$ of the decomposition
 $\mathrm{Im}(\mathbb{O}) \cong \mathbb{R} \oplus \mathbb{C}^3$
 \cite{gunaydin-gursey1973} **passes**.  That the Günaydin--Gürsey triple is
 complex type is proved ([Proposition](#prop:color-su3-from-g2)): on the colour triplet

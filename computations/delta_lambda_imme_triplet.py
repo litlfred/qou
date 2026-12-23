@@ -19,8 +19,11 @@ need an isobaric TRIPLET (T₃ = −1, 0, +1): the symmetric second difference
 
 ## Result (A=6 triplet ⁶He / ⁶Li / ⁶Be, all 18 strands)
 
-    a = 36.12 (isoscalar leading)   b = −1.73 (linear, matches mirror b's
-    −1.34@A3, −1.77@A7)   c = −1.24  ← nonzero bar-even QUADRATIC.
+    a = 70.58 (isoscalar leading)   b = −2.96 (linear)
+    c = −1.23  ← nonzero bar-even QUADRATIC.
+
+(Trace convention D and CODATA-2022 inputs, 2026-12-23. The values quoted
+before, a = 36.12 and b = −1.73, predate the move to convention D.)
 
 The quadratic is real and substantial. The Askey connection: the body-order
 b-ladder `a(n+2)=2cosh(10η)·a(n+1)−a(n)` is a three-term recurrence (continuous
@@ -127,13 +130,16 @@ def main() -> int:
         "log_q0 Δ_λ = a + b·T₃ + c·T₃². Mirror PAIRS (PR #3089) measure only "
         "the bar-odd b; the bar-even QUADRATIC c is invisible to them (it "
         "cancels in the mirror difference, Lean mirror_baseline_cancels) and "
-        "needs a TRIPLET. A=6 (⁶He/⁶Li/⁶Be): a=36.12, b=−1.73 (consistent with "
-        "the mirror b's −1.34@A3,−1.77@A7), c=−1.24 NONZERO. Askey: body-order "
+        f"needs a TRIPLET. A=6 (⁶He/⁶Li/⁶Be): a={out_rows[0]['imme_a']}, "
+        f"b={out_rows[0]['imme_b_linear']}, "
+        f"c={out_rows[0]['imme_c_quadratic']} NONZERO. Askey: body-order "
         "b-ladder is continuous q-Hermite (3-term recurrence); IMME is the "
         "degree-2 T₃ truncation (Wigner rank-≤2 isotensor = Askey–Racah cutoff). "
         "SAME-T RESOLUTION: correcting the T₃=0 member to its T=1 isobaric "
         "analog state (IAS: ⁶Li 3.563, ⁸Be 16.626 MeV) COLLAPSES the quadratic "
-        "c: A=6 −1.24→−0.11, A=8 −3.44→−0.10 — small and A-independent. The raw "
+        f"c: A=6 {out_rows[0]['imme_c_quadratic']}→{out_rows[0]['imme_c_quadratic_sameT']}, "
+        f"A=8 {out_rows[1]['imme_c_quadratic']}→{out_rows[1]['imme_c_quadratic_sameT']} "
+        "— small and A-independent. The raw "
         "growth was T=0/T=1 structure (Wigner energy), NOT the IMME quadratic; "
         "the genuine same-T c≈−0.1 is small vs the linear b, so the cleaned "
         "residual is linear(writhe)-dominated. Not wired; near-match; no fit.")
@@ -155,7 +161,7 @@ def main() -> int:
          "ias_ex_MeV": IAS_EX_MEV,
          "c_raw_T0_contaminated": {r["A"]: r["imme_c_quadratic"] for r in out_rows},
          "c_sameT_clean": {r["A"]: r["imme_c_quadratic_sameT"] for r in out_rows},
-         "finding": "raw c (−1.24,−3.44, growing) was mostly T=0/T=1 Wigner-energy "
+         "finding": f"raw c ({out_rows[0]['imme_c_quadratic']},{out_rows[1]['imme_c_quadratic']}, growing) was mostly T=0/T=1 Wigner-energy "
                     "structure; the clean same-T c≈−0.1 is SMALL and A-INDEPENDENT — "
                     "the residual is linear(writhe)-dominated once same-T"}))
     b.add_assertion("quadratic_c_nonzero",

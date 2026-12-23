@@ -4,6 +4,7 @@ import Mathlib.Algebra.MonoidAlgebra.Basic
 import HeckeTemperleyLieb.IwahoriHecke
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
 import HeckeTemperleyLieb.HeckeCarrierEquiv
+import HeckeTemperleyLieb.TauDualBasis
 
 /-!
 # The Markov trace as a linear functional on the Hecke tower, and the connected-sum rule
@@ -31,7 +32,8 @@ algebra: it is a linear functional on the presented infinite Iwahori–Hecke tow
 
 ## On `H_n(q)`
 
-The finite type `QOU.Hecke.IwahoriHecke K q n` uses `σ² = (q-1)σ + q`.  With `s² = q` and
+The proposition's `H_n(q)`, with `σ² = (q - q⁻¹)σ + 1`, is treated in the namespace `Canonical`
+below. The finite type `QOU.Hecke.IwahoriHecke K q n` uses `σ² = (q-1)σ + q`.  With `s² = q` and
 `s h = q - 1` (for a unit `s`, `h = s - s⁻¹`), `σ_i ↦ s σ_i` is an algebra map into the
 tower (`toTower`), so
 
@@ -621,6 +623,30 @@ theorem markov_trace_eq_tau_mul_knotFactor (s h z : K) (hs : s * s = q) (hh : s 
           (x * knotFactor E (heckeMarkovTrace s h z hs hh) (QOU.Hecke.TwBasis.tau K q n) a) :=
   QOU.Hecke.KnotFactor.hecke_trace_eq_tau_mul_knotFactor hq E a _
     (heckeMarkovTrace_mul_comm s h z hs hh) x
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- A cyclic linear functional `t` on `H_n(q)`, `q ≠ 0`, is `x ↦ τ(x κ)` for exactly one `κ`, and
+that `κ` is central. The element is `κ = Σ_w t(T_w) T^∨_w`, with `T^∨` the `τ`-dual basis. -/
+theorem existsUnique_central_tau (t : QOU.Hecke.IwahoriHecke K q n →ₗ[K] K)
+    (ht : ∀ x y, t (x * y) = t (y * x)) :
+    ∃ κ : QOU.Hecke.IwahoriHecke K q n, (∀ y, κ * y = y * κ) ∧
+      (∀ x, t x = QOU.Hecke.TwBasis.tau K q n (x * κ)) ∧
+      ∀ κ', (∀ x, t x = QOU.Hecke.TwBasis.tau K q n (x * κ')) → κ' = κ := by
+  have hτ := QOU.Hecke.TwBasis.tau_mul_comm K q n
+  have key : ∃ κ : QOU.Hecke.IwahoriHecke K q n,
+      ∀ x, t x = QOU.Hecke.TwBasis.tau K q n (x * κ) := by
+    refine ⟨∑ w, t (QOU.Hecke.TwBasis.Tw K q n w) • QOU.Hecke.TwBasis.TwDual K q n w, fun x => ?_⟩
+    conv_lhs => rw [← QOU.Hecke.TwBasis.sum_tau_mul_TwDual_smul_Tw K q n hq x]
+    simp only [map_sum, map_smul, Finset.mul_sum, mul_smul_comm, smul_eq_mul]
+    exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+  obtain ⟨κ, hκ⟩ := key
+  refine ⟨κ, fun y => ?_, hκ, fun κ' h' => ?_⟩
+  · rw [← sub_eq_zero]
+    refine QOU.Hecke.TwBasis.tau_eq_zero_of_forall_mul K q n hq fun x => ?_
+    rw [sub_mul, map_sub, sub_eq_zero, mul_assoc, hτ κ, ← hκ, ht, hκ, mul_assoc, hτ x]
+  · rw [← sub_eq_zero]
+    refine QOU.Hecke.TwBasis.tau_eq_zero_of_forall_mul K q n hq fun x => ?_
+    rw [hτ, mul_sub, map_sub, ← hκ, ← h', sub_self]
 
 end KnotFactor
 
@@ -2328,7 +2354,7 @@ the Markov functional above to C by transport and states the proposition on it. 
 proved: every statement is the image of one above under an algebra isomorphism already on main.
 
 At `q · qi = 1`, `QOU.SchurWeyl.carrierEquiv` with `Q = q · q`, `c = qi`, `d = q` is an
-isomorphism `C R q qi n ≃ₐ H_n(q · q)`, `σ_i ↦ qi · T_i`. So C is the proposition's `H_n` at
+isomorphism `C R q qi n ≃ₐ H_n(q · q)`, `σ_i ↦ qi · T_i`. So C is the T-form at
 `s = q`, and with `h = q − qi` the rescaling `toTower` sends `σ_i` to the tower generator itself
 (`toTowerC_σ`). The trace on C therefore takes the value `z` on every generator, and the
 inclusion, shift, disjoint, connected-sum and interface rules hold with no factor `s`. The
@@ -2520,6 +2546,13 @@ noncomputable def tauC (hqi : q * qi = 1) (n : ℕ) : QOU.SchurWeyl.Hecke K q qi
 theorem tauC_apply (hqi : q * qi = 1) (x : QOU.SchurWeyl.Hecke K q qi n) :
     tauC hqi n x = QOU.Hecke.TwBasis.tau K (q * q) n (toIwahoriQ hqi n x) := rfl
 
+/-- `τ` reads off the coefficient of `1`: with `T_i = q σ_i`, the product `T_w` along a reduced word
+is `q^ℓ(w)` times the product `σ_w`, and `τ(T_w)` is `1` for `w = 1` and `0` otherwise. -/
+theorem tauC_Tw (hqi : q * qi = 1) (w : Equiv.Perm (Fin (n + 1))) :
+    tauC hqi n ((toIwahoriQ hqi n).symm (QOU.Hecke.TwBasis.Tw K (q * q) n w))
+      = if w = 1 then 1 else 0 := by
+  rw [tauC_apply, AlgEquiv.apply_symm_apply, QOU.Hecke.TwBasis.tau_Tw]
+
 theorem tauC_mul_comm (hqi : q * qi = 1) (x y : QOU.SchurWeyl.Hecke K q qi n) :
     tauC hqi n (x * y) = tauC hqi n (y * x) := by
   simp only [tauC_apply, map_mul, QOU.Hecke.TwBasis.tau_mul_comm]
@@ -2558,7 +2591,7 @@ include E a in
 /-- **`prop:markov-trace-hecke-functional` on the canonical presentation C.**
 
 Let `K` be a field, `q, qi ∈ K` with `q · qi = 1`, and `z ∈ K`. C is the proposition's `H_n`
-at `s = q` (`toIwahoriQ`: C is the T-form at `q · q`, `σ_i ↦ qi · T_i`), and its generators go
+(`toIwahoriQ`: C is the T-form at `q · q`, `σ_i ↦ qi · T_i`), and its generators go
 to the tower generators at `h = q − qi` with no rescaling.
 
 * The tower: `towerTr` agrees with the word trace on every positive word; rules (1)–(5) on the
@@ -2607,6 +2640,66 @@ theorem markov_trace_hecke_functional_canonical (z h : K) (hqi : q * qi = 1) :
     ⟨knotFactor E (markovTraceC z hqi n) (tauC hqi n) a,
       fun y => knotFactor_comm E _ _ a y,
       fun x => markovTraceC_eq_tau_mul_knotFactor E a z hqi x⟩⟩
+
+/-- A cyclic linear functional `t` on C is `x ↦ τ(x κ)` for exactly one `κ`, and `κ` is central:
+`existsUnique_central_tau` at `q · q`, carried along `toIwahoriQ`. -/
+theorem existsUnique_central_tauC (hqi : q * qi = 1) (t : QOU.SchurWeyl.Hecke K q qi n →ₗ[K] K)
+    (ht : ∀ x y, t (x * y) = t (y * x)) :
+    ∃ κ : QOU.SchurWeyl.Hecke K q qi n, (∀ y, κ * y = y * κ) ∧
+      (∀ x, t x = tauC hqi n (x * κ)) ∧ ∀ κ', (∀ x, t x = tauC hqi n (x * κ')) → κ' = κ := by
+  let e := toIwahoriQ hqi n
+  have hq : q ≠ 0 := left_ne_zero_of_mul_eq_one hqi
+  obtain ⟨κ, h1, h2, h3⟩ := existsUnique_central_tau (mul_ne_zero hq hq)
+    (t.comp e.symm.toLinearEquiv.toLinearMap) (fun x y => by simp [ht (e.symm x)])
+  refine ⟨e.symm κ, fun y => e.injective ?_, fun x => ?_, fun κ' h' => e.injective ?_⟩
+  · simpa using h1 (e y)
+  · have h := h2 (e x)
+    simpa [tauC_apply, e] using h
+  · rw [e.apply_symm_apply]
+    refine h3 _ fun x => ?_
+    have h := h' (e.symm x)
+    simpa [tauC_apply, e] using h
+
+/-- **`prop:markov-trace-hecke-functional`, the whole statement.** First, over any commutative ring
+`R` and any `z h : R`, the trace on the tower with the rules (1)–(5). Second, for a unit `q` of `R`,
+the algebra map `σ_i ↦ σ_i` from `H_n(q)` into the tower at `h = q - q⁻¹` and the composite trace,
+normalised, cyclic, with the value `z` on a generator. Third, over the field `K`, the composite trace
+is `x ↦ τ(x κ)` for exactly one `κ`, and `κ` is central. No splitting of `H_n(q)` into blocks is
+needed. -/
+theorem markov_trace_hecke_functional_whole :
+    (∀ {R : Type*} [CommRing R] (z h : R),
+      (∀ l : List ℕ, towerTr z h (twWord h l) = trWord z h (l.sum + 1) (zw l)) ∧
+      towerTr z h (1 : HeckeTower R h) = 1 ∧
+      (∀ X Y : HeckeTower R h, towerTr z h (X * Y) = towerTr z h (Y * X)) ∧
+      (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m →
+        towerTr z h (X * twGen h m) = z * towerTr z h X) ∧
+      (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m → ∀ Y : HeckeTower R h,
+        towerTr z h (X * shift h m Y) = towerTr z h X * towerTr z h Y) ∧
+      (∀ (m : ℕ) (Y : HeckeTower R h), towerTr z h (shift h m Y) = towerTr z h Y) ∧
+      (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m → ∀ Y : HeckeTower R h,
+        towerTr z h (X * shift h (m + 1) Y) = towerTr z h X * towerTr z h Y) ∧
+      (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m → ∀ Y : HeckeTower R h,
+        towerTr z h (X * twGen h m * shift h (m + 1) Y) = z * towerTr z h X * towerTr z h Y) ∧
+      (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m → ∀ (Y : HeckeTower R h) (a b : R),
+        towerTr z h (X * (a • 1 + b • twGen h m) * shift h (m + 1) Y)
+          = (a + b * z) * towerTr z h X * towerTr z h Y)) ∧
+    (∀ {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1) (z : R) (n : ℕ),
+      (∀ i : Fin n, toTowerC hqi n (QOU.SchurWeyl.Hecke.σ R q qi n i) = twGen (q - qi) (i : ℕ)) ∧
+      (∀ x : QOU.SchurWeyl.Hecke R q qi n,
+        markovTraceC z hqi n x = towerTr z (q - qi) (toTowerC hqi n x)) ∧
+      markovTraceC z hqi n 1 = 1 ∧
+      (∀ x y : QOU.SchurWeyl.Hecke R q qi n,
+        markovTraceC z hqi n (x * y) = markovTraceC z hqi n (y * x)) ∧
+      ∀ i : Fin n, markovTraceC z hqi n (QOU.SchurWeyl.Hecke.σ R q qi n i) = z) ∧
+    ∀ {q qi : K} (hqi : q * qi = 1) (z : K) (n : ℕ),
+      ∃ κ : QOU.SchurWeyl.Hecke K q qi n, (∀ y, κ * y = y * κ) ∧
+        (∀ x, markovTraceC z hqi n x = tauC hqi n (x * κ)) ∧
+        ∀ κ', (∀ x, markovTraceC z hqi n x = tauC hqi n (x * κ')) → κ' = κ :=
+  ⟨fun z h => markov_trace_hecke_functional z h,
+    fun hqi z _ => ⟨toTowerC_σ hqi, markovTraceC_apply z hqi, markovTraceC_one z hqi,
+      markovTraceC_mul_comm z hqi, markovTraceC_σ z hqi⟩,
+    fun hqi z _ => existsUnique_central_tauC hqi (markovTraceC z hqi _)
+      (markovTraceC_mul_comm z hqi)⟩
 
 end KnotFactorC
 
