@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:11:06Z
-updated_at: 2026-12-22T23:48:47Z
+updated_at: 2026-12-23T00:18:30Z
 parent: qou-g7f9
 ---
 
@@ -28,11 +28,11 @@ levelGL R N acts on sequences of pairs (v_i, φ_i) with φ_i(v_j) = δ_ij. Stabi
 6. finite stable rank (van der Kallen 1980), and sharper ranges
 
 ## Status
-Slices 1 to 5 compile on branch `claude/project-thread-7txkb2` (commit 1ba40d77c9), no sorry, axioms propext / Classical.choice / Quot.sound only. Not on main, no PR yet; stacked on #17775.
-- `KTheory.homologyMap_levelGL_bijective`: any ring with `KillsUnimodular s R`, s ≥ 1, range n ≥ 2s(q+1).
-- `killsUnimodular_of_chain`, `killsUnimodular_bezout`: s = 1. `killsUnimodular_dedekind`: s = 2, range n ≥ 4(q+1).
-- `KTheory.homologyMap_levelGL_stableGL_bijective`, `..._stableGL_dedekind_bijective`: GL_n → GL.
-Slice 6 is open. The present proof cannot give it: over k[x_1, .., x_m] localised at the origin the stable rank is 1, but the form (x_1, .., x_m) kills no unimodular vector. The step that restricts to the kernel of an arbitrary form has to be replaced.
+Slices 1 to 6 compile on branch `claude/project-thread-7txkb2` (commit 97cbb72912), no sorry, axioms propext / Classical.choice / Quot.sound only. Not on main, no PR yet (owner card open); stacked on #17775.
+- `KTheory.homologyMap_levelGL_bijective_of_stableRange`: any ring of stable range s ≥ 1, range n ≥ 2q+s+1; `..._stableGL_...` for GL_n → GL.
+- `stableRange_one_of_isLocalRing`, `stableRange_two_of_isDedekindDomain` (range 2q+3).
+- `KTheory.homologyMap_levelGL_bijective`: rings with `KillsUnimodular s R`, range 2s(q+1); for s = 1 (principal ideal domains, Bézout domains) this is 2q+2, one better than stable range 2 gives.
+Not done: Bass's theorem that a noetherian ring of dimension d has stable range d+1; optimal ranges.
 
 ## Done when
 Slices 1 to 6 are on main with no sorry and no new axioms. A slice on its own does not finish this bean.
