@@ -2,7 +2,7 @@
 # qou-et5f
 $schema: bean/1.0.0
 title: 'GAP: colour-tube branch-point monodromy commutes with the Jimbo colour braiding (conj:colour-tube-monodromy-braided)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-22T21:50:06Z
@@ -21,3 +21,5 @@ Owner card 2026-11-22: prove the singlet is kept by any braid-commuting map (don
 
 
 2026-11-29 (PR #10057, merged): the explicit Lusztig quantum Weyl element T on K³ is done (QuantumWeylColourSwap.lean, sorry-free): T commutes with R12 and R23, fixes ε_q exactly, and is not a multiple of a permutation unless q² = 1. This is the 'next honest step' above. Still open: the geometric half (tube branch-point monodromy equals T) and the mixed P_c·P_f residue term. Bean stays open.
+
+2026-12-23: CLAIMED by thread "Prove cited quantum-group results in Lean" (lane R5-N1). The geometric half is settled by qou-t3cm (the monodromy is conjugate to the quantum Weyl action). What is left is a joint intertwiner: one operator that carries the KZ monodromy of the strands to R-check AND the Casimir monodromy to the quantum Weyl operators. Plan, for any number of strands n and colours k, q not a root of unity: the two monodromies commute; take matrix units e^l_{ij} of the Hecke algebra H_n(q); for each l the images of e^l_{11} in the two pictures are an sl_k-module and a U_q(sl_k)-module with the same weight ranks (exists_weight_isKZJimbo preserves content), so `casimir_monodromy` gives an isomorphism between them, and the matrix units extend these to one operator that commutes with everything.
