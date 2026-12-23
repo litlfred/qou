@@ -3517,6 +3517,7 @@ import QOU.BraidsAndKnots.ConnectedSum.Unknot
 import BraidKnotOctonion.Topology.PL.FanDrop
 import BraidKnotOctonion.Topology.PL.InsertAll
 import BraidKnotOctonion.Topology.PL.GenBraid.LevelClosure
+import BraidKnotOctonion.Topology.PL.GenBraid.BraidedLevel
 import BraidKnotOctonion.Topology.PL.GenBraid.LiftedBasic
 import BraidKnotOctonion.Topology.PL.GenBraid.LiftedClosure
 import BraidKnotOctonion.Topology.PL.GenBraid.LiftedWindow
@@ -3534,6 +3535,7 @@ import QOU.BraidsAndKnots.GenBraid.ConjMoves
 import QOU.BraidsAndKnots.GenBraid.StabIdent
 import QOU.BraidsAndKnots.GenBraid.Conjugation
 import QOU.BraidsAndKnots.GenBraid.MarkovLink
+import QOU.BraidsAndKnots.GenBraid.BraidedClosure
 import QOU.BraidsAndKnots.ConnectedSum.OneCrossing
 import QOU.BraidsAndKnots.ConnectedSum.ClosedBraid
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
