@@ -459,6 +459,7 @@ import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
 import MathlibExt.AveragingZigzag
 import MathlibExt.HomotopyDescent
+import MathlibExt.CobdDuality
 import MathlibExt.GroupCohomologyDuality
 import MathlibExt.GroupCohomologyResolution
 import MathlibExt.HermitianPart
@@ -7260,6 +7261,10 @@ import QOU.Transcendental.MathlibExt.InvariantPrimitive
 import QOU.Transcendental.MathlibExt.AveragedForms
 import QOU.Transcendental.MathlibExt.PrimitiveGrowth
 import QOU.Transcendental.MathlibExt.HermitianGrowth
+import QOU.Transcendental.MathlibExt.CompactParameterIntegral
+import QOU.Transcendental.MathlibExt.AveragedConeOp
+import QOU.Transcendental.MathlibExt.ConeIntegralBound
+import QOU.Transcendental.MathlibExt.AveragedDescent
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
