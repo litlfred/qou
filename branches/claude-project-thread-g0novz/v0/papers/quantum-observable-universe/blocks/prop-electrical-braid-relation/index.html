@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:electrical-braid-relation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electrical-braid-relation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electrical-braid-relation",
+  "kind": "proposition",
+  "title": "The electrical braid relation: a T-section equals a Π-section",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-ohm-local-yang-baxter"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electrical-braid-relation"
+  ],
+  "cites": [
+    "references/lam-pylyavskyy2015",
+    "references/kennelly1899"
+  ],
+  "tags": [
+    "electrical-network",
+    "braid-relation",
+    "kennelly",
+    "star-mesh",
+    "two-port"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.electrical_braid",
+  "text": "electrical-braid-relation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-electrical-braid-relation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:electrical-braid-relation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-electrical-braid-relation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:electrical-braid-relation">en/quantum-observable-universe/#prop:electrical-braid-relation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.7.24</span> <strong>The electrical braid relation: a T-section equals a Π-section.</strong> Let <code class="language-math math-inline">k</code> be a commutative ring and <code class="language-math math-inline">A</code> a <code class="language-math math-inline">k</code>-algebra. Let <code class="language-math math-inline">e, f \in A</code> satisfy</p>
+<pre><code class="language-math math-display">e^2 = f^2 = 0, \qquad efe = e, \qquad fef = f,</code></pre>
+<p>and put <code class="language-math math-inline">u_e(a) = 1 + a\,e</code> and <code class="language-math math-inline">u_f(b) = 1 + b\,f</code> for <code class="language-math math-inline">a, b \in k</code>. Let <code class="language-math math-inline">a, b, c \in k</code> be such that <code class="language-math math-inline">S = a + c + abc</code> is a unit of <code class="language-math math-inline">k</code>.</p>
+<ol>
+<li>
+<p><em>Electrical braid relation</em> <span class="cite" data-keys="lam-pylyavskyy2015">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lam-pylyavskyy2015/">Lam and Pylyavskyy 2015</a>]</span>:</p>
+<pre><code class="language-math math-display">u_e(a)\,u_f(b)\,u_e(c) = u_f\!\bigl(bc\,S^{-1}\bigr)\,u_e(S)\,u_f\!\bigl(ab\,S^{-1}\bigr).</code></pre>
+</li>
+<li>
+<p><em>Two-port form.</em> In <code class="language-math math-inline">2 \times 2</code> matrices over <code class="language-math math-inline">k</code>, the matrix units <code class="language-math math-inline">e = \left(\begin{smallmatrix} 0 &#x26; 1 \\ 0 &#x26; 0 \end{smallmatrix}\right)</code> and <code class="language-math math-inline">f = \left(\begin{smallmatrix} 0 &#x26; 0 \\ 1 &#x26; 0 \end{smallmatrix}\right)</code> satisfy these relations, so item 1 holds for the transfer matrices <code class="language-math math-inline">u_e(a)</code> of a series element and <code class="language-math math-inline">u_f(b)</code> of a shunt element.</p>
+</li>
+<li>
+<p><em>Deformed family</em> <span class="cite" data-keys="lam-pylyavskyy2015">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lam-pylyavskyy2015/">Lam and Pylyavskyy 2015</a>]</span>. Let <code class="language-math math-inline">t \in k</code>, and replace <code class="language-math math-inline">efe = e</code>, <code class="language-math math-inline">fef = f</code> by <code class="language-math math-inline">efe = t\,e</code>, <code class="language-math math-inline">fef = t\,f</code>. If <code class="language-math math-inline">S_t = a + c + t\,abc</code> is a unit, then</p>
+<pre><code class="language-math math-display">u_e(a)\,u_f(b)\,u_e(c) = u_f\!\bigl(bc\,S_t^{-1}\bigr)\,u_e(S_t)\,u_f\!\bigl(ab\,S_t^{-1}\bigr).</code></pre>
+<p>At <code class="language-math math-inline">t = 1</code> this is item 1. At <code class="language-math math-inline">t = 0</code> it is Lusztig's relation of total positivity, <code class="language-math math-inline">S_0 = a + c</code>.</p>
+</li>
+</ol>
+<p>Read as two-port transfer matrices, the left side of item 1 is a T-section: series <code class="language-math math-inline">a</code>, shunt <code class="language-math math-inline">b</code>, series <code class="language-math math-inline">c</code>. The right side is a Π-section: shunt <code class="language-math math-inline">bc/S</code>, series <code class="language-math math-inline">S</code>, shunt <code class="language-math math-inline">ab/S</code>. Item 1 is therefore Kennelly's star–triangle (Y–Δ) transformation <span class="cite" data-keys="kennelly1899">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kennelly1899/">Kennelly 1899</a>]</span>, written as a relation of braid shape: the generator <code class="language-math math-inline">u_e</code> appears twice on the left and <code class="language-math math-inline">u_f</code> twice on the right, as <code class="language-math math-inline">\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2</code>, but the parameters change. The new parameters <code class="language-math math-inline">bc/S_t</code>, <code class="language-math math-inline">S_t</code>, <code class="language-math math-inline">ab/S_t</code> use no subtraction when <code class="language-math math-inline">t = 0</code> or <code class="language-math math-inline">t = 1</code>, so for those two values the relation makes sense over a semifield of positive conductances as well as over a ring. At <code class="language-math math-inline">t = -1</code> the parameter map <code class="language-math math-inline">(a, b, c) \mapsto (bc/S_{-1}, S_{-1}, ab/S_{-1})</code> is the one of Ohm's law as a <a href="../../../../../en/quantum-observable-universe/#prop:ohm-local-yang-baxter">local Yang–Baxter operator</a>, and a subtraction appears.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-braid-relation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-braid-relation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:electrical-braid-relation</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The electrical braid relation: a T-section equals a Π-section</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-electrical-network</li><li>papers/quantum-observable-universe/blocks/prop-ohm-local-yang-baxter</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-electrical-braid-relation</dd>
+<dt>cites</dt><dd><ul><li>references/lam-pylyavskyy2015</li><li>references/kennelly1899</li></ul></dd>
+<dt>tags</dt><dd><ul><li>electrical-network</li><li>braid-relation</li><li>kennelly</li><li>star-mesh</li><li>two-port</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.Electrical.electrical_braid</dd>
+<dt>text</dt><dd>electrical-braid-relation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
