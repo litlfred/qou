@@ -7,7 +7,7 @@ import QOU.Transcendental.MathlibExt.LintegralToSphere
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Topology.Instances.Matrix
+import BraidKnotOctonion.AlternatingThree
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 
@@ -18,7 +18,9 @@ Let `u` be a map from a measurable set `U` of the plane into the unit sphere `S�
 `ℝ³`, differentiable on `U` with derivative `u'`. Then, for the surface measure `σ` on `S²`
 (Mathlib's `Measure.toSphere` of volume, of total mass `4π`),
 
-`∫⁻ v ∂σ, #(U ∩ u⁻¹ {v}) = ∫⁻ p in U, |det (u p, ∂₁u p, ∂₂u p)|`
+`∫⁻ v ∂σ, #(U ∩ u⁻¹ {v}) = ∫⁻ p in U, |det (u p, ∂₁u p, ∂₂u p)|`,
+
+the determinant being the volume form of the standard basis applied to the three vectors
 
 (`lintegral_toSphere_encard_eq_lintegral_abs_det`): integrating over the sphere the number of
 points of `U` that `u` sends to each direction gives the integral of the Jacobian of `u`, the
@@ -54,7 +56,7 @@ theorem lintegral_toSphere_encard_eq_lintegral_abs_det
     ∫⁻ v, ((U ∩ u ⁻¹' {(v : EuclideanSpace ℝ (Fin 3))}).encard : ℝ≥0∞)
         ∂(volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere =
       ∫⁻ p in U, ENNReal.ofReal
-        |(Matrix.of ![⇑(u p), ⇑(u' p (1, 0)), ⇑(u' p (0, 1))]).det| := by
+        |(EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det ![u p, u' p (1, 0), u' p (0, 1)]| := by
   -- coordinates `x ↦ (x₀, (x₁, x₂))`, a volume-preserving measurable equivalence
   let Φ : EuclideanSpace ℝ (Fin 3) ≃ᵐ ℝ × (ℝ × ℝ) :=
     (EuclideanSpace.measurableEquiv (Fin 3)).trans
@@ -82,11 +84,15 @@ theorem lintegral_toSphere_encard_eq_lintegral_abs_det
       (hu _ ((hmemW x).mp hx).2).comp x π.hasFDerivWithinAt fun y hy => ((hmemW y).mp hy).2
     exact (pr 0).hasFDerivWithinAt.smul h1
   have hdet : ∀ x, (G' x).det = x 0 ^ 2 *
-      (Matrix.of ![⇑(u (π x)), ⇑(u' (π x) (1, 0)), ⇑(u' (π x) (0, 1))]).det := fun x => by
-    rw [ContinuousLinearMap.det,
-      ← LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis,
-      Matrix.det_fin_three, Matrix.det_fin_three]
-    simp [LinearMap.toMatrix_apply, G', hπ, pr, EuclideanSpace.single_apply, Prod.mk_zero_zero]
+      (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det ![u (π x), u' (π x) (1, 0), u' (π x) (0, 1)] := fun x => by
+    have h := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det_comp (G' x : _ →ₗ[ℝ] _)
+      (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
+    rw [Module.Basis.det_self, mul_one] at h
+    have e : (⇑(G' x : _ →ₗ[ℝ] _) ∘ ⇑(EuclideanSpace.basisFun (Fin 3) ℝ).toBasis) =
+        ![(1 : ℝ) • u (π x), x 0 • u' (π x) (1, 0), x 0 • u' (π x) (0, 1)] := by
+      funext j
+      fin_cases j <;> simp [G', hπ, pr, EuclideanSpace.single_apply, Prod.mk_zero_zero]
+    rw [ContinuousLinearMap.det, ← h, e, QOU.MathlibExt.alternatingThree_smul]
     ring
   obtain ⟨hmeas, harea⟩ := lintegral_encard_preimage_eq_lintegral_abs_det_fderiv
     (volume : Measure (EuclideanSpace ℝ (Fin 3))) hW hG
@@ -146,7 +152,7 @@ theorem lintegral_toSphere_encard_eq_lintegral_abs_det
     (volume : Measure (EuclideanSpace ℝ (Fin 3))) ψ hψ hhom
   rw [lintegral_indicator measurableSet_ball] at harea
   -- the right-hand side by Fubini
-  let D : ℝ × ℝ → ℝ := fun p => (Matrix.of ![⇑(u p), ⇑(u' p (1, 0)), ⇑(u' p (0, 1))]).det
+  let D : ℝ × ℝ → ℝ := fun p => (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det ![u p, u' p (1, 0), u' p (0, 1)]
   have hr : ∫⁻ r in Ioo (0 : ℝ) 1, ENNReal.ofReal (r ^ 2) = ENNReal.ofReal (1 / 3) := by
     rw [← ofReal_integral_eq_lintegral_ofReal
       ((continuous_pow 2).integrableOn_Icc.mono_set Ioo_subset_Icc_self)

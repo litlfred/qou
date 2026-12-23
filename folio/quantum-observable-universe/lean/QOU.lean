@@ -255,6 +255,7 @@ import BraidKnotOctonion.Topology.PL.StrandPolygon
 import BraidKnotOctonion.Topology.PL.PolygonSample
 import BraidKnotOctonion.Topology.PL.IsSimpleOfLinear
 import BraidKnotOctonion.Topology.PL.CurveSample
+import BraidKnotOctonion.AlternatingThree
 import BraidKnotOctonion.Topology.PL.LinkMap
 import BraidKnotOctonion.Topology.PL.Shear
 import BraidKnotOctonion.Topology.PL.ClosingEdge

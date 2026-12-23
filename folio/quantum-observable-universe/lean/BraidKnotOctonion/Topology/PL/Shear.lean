@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.LinkMap
 import BraidKnotOctonion.Topology.PL.RegularProjection
-import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic.FinCases
 
 /-!
 # Shears that make a direction vertical
@@ -30,22 +30,26 @@ open Set
 variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 /-- The shear `x ↦ (c x₀ - θ x₂ v₀, c x₁ - θ x₂ v₁, x₂)` with `c = 1 - θ + θ v₂`. -/
-def shear (v : Fin 3 → 𝕜) (θ : 𝕜) : (Fin 3 → 𝕜) →ₗ[𝕜] (Fin 3 → 𝕜) :=
-  Matrix.mulVecLin !![1 - θ + θ * v 2, 0, -(θ * v 0); 0, 1 - θ + θ * v 2, -(θ * v 1); 0, 0, 1]
+def shear (v : Fin 3 → 𝕜) (θ : 𝕜) : (Fin 3 → 𝕜) →ₗ[𝕜] (Fin 3 → 𝕜) where
+  toFun x := ![(1 - θ + θ * v 2) * x 0 - θ * x 2 * v 0, (1 - θ + θ * v 2) * x 1 - θ * x 2 * v 1, x 2]
+  map_add' x y := by
+    funext i; fin_cases i <;> simp <;> ring
+  map_smul' r x := by
+    funext i; fin_cases i <;> simp <;> ring
 
 variable (v : Fin 3 → 𝕜) (θ : 𝕜) (x : Fin 3 → 𝕜)
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
 lemma shear_apply_zero : shear v θ x 0 = (1 - θ + θ * v 2) * x 0 - θ * x 2 * v 0 := by
-  simp [shear, Matrix.mulVec, dotProduct, Fin.sum_univ_three]; ring
+  rfl
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
 lemma shear_apply_one : shear v θ x 1 = (1 - θ + θ * v 2) * x 1 - θ * x 2 * v 1 := by
-  simp [shear, Matrix.mulVec, dotProduct, Fin.sum_univ_three]; ring
+  rfl
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
 lemma shear_apply_two : shear v θ x 2 = x 2 := by
-  simp [shear, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+  rfl
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
 /-- The shear at `θ = 0` is the identity. -/

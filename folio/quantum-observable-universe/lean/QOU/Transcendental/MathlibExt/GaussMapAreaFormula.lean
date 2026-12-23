@@ -46,7 +46,7 @@ theorem lintegral_toSphere_encard_gauss_eq {α α' β β' : ℝ → EuclideanSpa
         {(v : EuclideanSpace ℝ (Fin 3))}).encard : ℝ≥0∞)
         ∂(volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere =
       ∫⁻ p in U, ENNReal.ofReal
-        (|(Matrix.of ![⇑(α' p.1), ⇑(β' p.2), ⇑(β p.2 - α p.1)]).det| / ‖β p.2 - α p.1‖ ^ 3) := by
+        (|(EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det ![α' p.1, β' p.2, β p.2 - α p.1]| / ‖β p.2 - α p.1‖ ^ 3) := by
   let w : ℝ × ℝ → EuclideanSpace ℝ (Fin 3) := fun p => β p.2 - α p.1
   let w' : ℝ × ℝ → (ℝ × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3)) := fun p =>
     (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (β' p.2)).comp (ContinuousLinearMap.snd ℝ ℝ ℝ) -
@@ -68,10 +68,16 @@ theorem lintegral_toSphere_encard_gauss_eq {α α' β β' : ℝ → EuclideanSpa
   have key := lintegral_toSphere_encard_eq_lintegral_abs_det hU hu hn
   refine key.trans (setLIntegral_congr_fun hU fun p hp => ?_)
   have h0 : w p ≠ 0 := sub_ne_zero.mpr (hne p hp)
-  have hdet : (Matrix.of ![⇑(c p • w p), ⇑(u' p (1, 0)), ⇑(u' p (0, 1))]).det =
-      -(c p ^ 3 * (Matrix.of ![⇑(α' p.1), ⇑(β' p.2), ⇑(w p)]).det) := by
-    rw [Matrix.det_fin_three, Matrix.det_fin_three]
+  have hA : u' p (1, 0) = c p • ((-1 : ℝ) • α' p.1) + (fderiv ℝ c p (1, 0)) • w p := by
     simp [u', w']
+  have hB : u' p (0, 1) = c p • β' p.2 + (fderiv ℝ c p (0, 1)) • w p := by
+    simp [u', w']
+  have hdet : (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det ![c p • w p, u' p (1, 0), u' p (0, 1)] =
+      -(c p ^ 3 * (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det ![α' p.1, β' p.2, w p]) := by
+    rw [hA, hB, QOU.MathlibExt.alternatingThree_smul_add_smul]
+    have h1 := QOU.MathlibExt.alternatingThree_smul (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det 1 (-1) 1 (w p) (α' p.1) (β' p.2)
+    simp only [one_smul] at h1
+    rw [h1, QOU.MathlibExt.alternatingThree_rotate]
     ring
   congr 1
   rw [hdet, abs_neg, abs_mul, abs_pow, abs_of_pos (inv_pos.mpr (norm_pos_iff.mpr h0)), inv_pow,
