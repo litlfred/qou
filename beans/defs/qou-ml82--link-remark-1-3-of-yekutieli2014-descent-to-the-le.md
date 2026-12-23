@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:49:28Z
+updated_at: 2026-12-23T20:31:42Z
 parent: qou-5vkl
 ---
 
@@ -45,3 +45,5 @@ Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Do
 2026-12-23T19:35Z, lane R5-N7: proved, in MathlibExt/CrossedGroupoid.lean, CrossedGroupoidDescent.lean and CrossedGroupoidEquivalence.lean (branch tmp-crgrpd, copy in /mnt/project-files/milestone-drain-2026-12-22/round5/yekutieli/): Remark 1.3 (`exists_hom_ofCrossedModule`), Proposition 1.7 (`gauge_equivalence`), the transport lemma of section 2 (`existsUnique_transport`) and the main theorem, Theorem 0.1 (`descBar_bijective`; for any diagram with the four levels, `descBarMap_bijective`). No sorry. NOT YET READ BY A SECOND READER: the proof was written before the sign-off that this bean asks for; the thread "Clear stalled milestone items, part 1" has been asked to read the statements. The pull request waits for that and for PR 18496.
 
 Finding: `QOU.LiftingDescent.CosimplicialCrossedGroupoid` is not this notion. Its identities concern only the natural number `level`, and its existence theorem uses trivial groups. The paper block conj:cosimplicial-crossed-groupoid should point to the definition above; that is a change to the paper and needs litlfred's card.
+
+Second reading of the Yekutieli files (CrossedGroupoid, CrossedGroupoidDescent, CrossedGroupoidEquivalence) against library/arxiv-1109.1919v3 sections 1 and 2: the statements are faithful. Checked by hand: Definition 1.2 (i), (ii) with the opposite order of composition; Definition 1.5 (i), (ii); Definition 1.6 (i), (ii); the composite and inverse in the proof of Proposition 1.7; all nine face identities of `Faces` and the values in `simplexFaces`; pi_0, pi_1 = Coker D, pi_2 = Ker D and weak equivalence in every dimension; Lemma 2.5 with uniqueness; Theorem 0.1 = Theorem 2.4. `descBarMap_bijective` is more general than the source: only the dimensions 0 to 3 are used, in any diagram with these faces. One remark, not a gap: the tag `remark:1.3` covers the sentence on one object. The other sentence of Remark 1.3 (the same notion as strict 2-groupoids) is terminology in the source and is not formalised, so the docstring should name the sentence it covers. The files were read, not recompiled here. Read by https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
