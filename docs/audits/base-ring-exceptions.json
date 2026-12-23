@@ -219,16 +219,6 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (72 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "BraidKnotOctonion/TensorTowerDecomposition.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-7qhxct",
-   "reason": "Hand-reviewed 2026-12-22 under the ring-first rule: the statement asserts that H_n(q) is a semisimple ring and that the S_lambda are simple modules, both false over a commutative ring that is not a field (over a local ring R with maximal ideal m, m * S_lambda is a proper submodule). The multiplicity spaces V_lambda are images and kernels whose vanishing is decided shape by shape, which also needs a field. The ring-level parts it uses (QuantumGLRing, seminormalRepOf) are already over CommRing."
-  },
-  "BraidKnotOctonion/TensorTowerDetection.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-7qhxct",
-   "reason": "Hand-reviewed 2026-12-22 under the ring-first rule: the statement is a dichotomy (a component of the Markov trace is nonzero exactly when the shape has at most two rows) together with simplicity of the V_lambda; over a commutative ring the nonzero scalars need not be units and the V_lambda are not simple. The decomposition it rests on is field-bound (TensorTowerDecomposition.lean)."
-  },
   "BraidKnotOctonion/TemperleyLiebCommutantGL2.lean": {
    "field-class": 1,
    "pr": "#17395 (TL ≅ U_q(gl_2) commutant, qou-voa6); owner approved this entry on a decision card 2026-12-22 18:02Z",
@@ -732,6 +722,11 @@
    "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (44 errors; first: failed to synthesize Nontrivial K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QCalculus/QPartialFractions.lean": {
+   "field-class": 1,
+   "pr": "qou-gwc1",
+   "reason": "Hand-reviewed 2026-12-22: partial fractions. The proof is Lagrange interpolation, which Mathlib states over a field, and the statements divide by the differences 1 - a_i/a_j of the poles and by the finite q-Pochhammer symbols at the residues."
   },
   "QCalculus/VanDerPutReversatClassification.lean": {
    "field-class": 1,
@@ -1787,6 +1782,314 @@
    "field-class": 2,
    "pr": "bean cjqh",
    "reason": "Hand-reviewed 2026-12-22 (bean cjqh). The result is over Z[q,q^-1]. The field is the ambient Q(s), in which the state sum is defined and in which integrality is a statement about a subring."
+  },
+  "MathlibExt/LatticeSiegelReduction.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "MathlibExt/LatticeSiegelFiniteness.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "MathlibExt/LatticeSiegelGram.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "MathlibExt/LatticeSiegelSL.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "MathlibExt/SiegelSetGL.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "BraidKnotOctonion/TemperleyLiebCommutantSL2.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (owner card 2026-12-23; stack of beans qou-gl34, qou-gl343, bean qou-tlsl)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder, any field. With zero divisors the statement is false when the quantum integers are only nonzero: take R free over k[t]/(t^2) with q^2 - t q + 1 = 0, so [2]_q = t is nonzero and nilpotent. At t = 0 and n = 3 the commutant of E, F, K has dimension 8 and the faithful image of TL_3 has dimension 5, so t times a commuting map outside the image commutes over R and is not in the image. The types and Schur-Weyl duality come from QuantumSl2NotRootOfUnity.lean and QuantumGLNotRootOfUnity.lean, already excepted under qou-gl34 (heckeWedderburnF is proved only over fields)."
+  },
+  "MathlibExt/QuantumWeightCounting.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder, the field K of the modules. The statements split off simple summands and count them. Over k[t] this fails: the trivial module has the stable submodule t k[t], which has no complement."
+  },
+  "MathlibExt/QuantumWeightIntertwiner.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field section only, with the two fields K and k that are compared. It counts simple summands and uses that a tensor product of injective maps is injective; that fails over a ring: 2 : Z -> Z becomes 0 after tensoring with Z/2. Maps of weight modules, the tensor product and its associativity are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumWeightInvariant.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section and one lemma. A tensor whose contractions with all linear forms are 0 is 0: this fails over Z for the module Z/2, which has no nonzero linear form. invt_of_prim cancels quantum integers [m], m not 0. Invariant vectors and their contractions are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumWeightSplitting.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder, the field K of the modules. The conclusion, that extensions split and highest-weight modules are simple, fails over k[t], where t k[t] is a stable submodule of the trivial module without a complement. Images of highest-weight modules are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumWeightStability.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder, the field K of the modules. The statements compare dimensions of weight spaces and produce a map onto a simple module from a direct summand; simple modules in this sense do not exist over a domain that is not a field, where cL is stable for a non-unit c."
+  },
+  "MathlibExt/QuantumWeightDual.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field section only. V = V** and the bijection of submodules of V and V* by annihilators need a field: Z/2 has the dual 0 over Z. The dual module and its relations are over any commutative ring in the same file."
+  },
+  "BraidKnotOctonion/QuantumTensorReducible.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field of tensor space, and a second field that is compared with it. Complete reducibility of tensor space fails over Z[q,q^-1]: the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit. Same stack as QuantumGLIsotypic.lean, excepted under qou-gl34."
+  },
+  "BraidKnotOctonion/QuantumWeightNotRootOfUnity.lean": {
+   "field-class": 5,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field L that contains q, the field of fractions of a principal ideal domain that specialises to L, and the field k of characteristic 0 for q = 1. The theorem compares dimensions over these fields. The reduction from the principal ideal domain is over a commutative ring (QuantumWeightModule, exists_lattice)."
+  },
+  "BraidKnotOctonion/QuantumTensorRuleNotRoot.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field L that contains q and the field k for q = 1. The statement compares multiplicities of simple summands, which needs complete reducibility, false over k[t] (see QuantumWeightReducibility.lean)."
+  },
+  "BraidKnotOctonion/QuantumReducibleNotRoot.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field L that contains q and the field k for q = 1. The conclusion is complete reducibility over L, false over k[t] (see QuantumWeightReducibility.lean)."
+  },
+  "BraidKnotOctonion/TensorTowerDecomposition.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-7qhxct",
+   "reason": "Hand-reviewed 2026-12-22 under the ring-first rule: the statement asserts that H_n(q) is a semisimple ring and that the S_lambda are simple modules, both false over a commutative ring that is not a field (over a local ring R with maximal ideal m, m * S_lambda is a proper submodule). The multiplicity spaces V_lambda are images and kernels whose vanishing is decided shape by shape, which also needs a field. The ring-level parts it uses (QuantumGLRing, seminormalRepOf) are already over CommRing."
+  },
+  "BraidKnotOctonion/TensorTowerDetection.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-7qhxct",
+   "reason": "Hand-reviewed 2026-12-22 under the ring-first rule: the statement is a dichotomy (a component of the Markov trace is nonzero exactly when the shape has at most two rows) together with simplicity of the V_lambda; over a commutative ring the nonzero scalars need not be units and the V_lambda are not simple. The decomposition it rests on is field-bound (TensorTowerDecomposition.lean)."
+  },
+  "QOU/MathlibExt/Bombieri/Bound.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/DegreeSum.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/FrobSum.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/Frobenius.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/LSpaces.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/Order.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/PoleOrders.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/StepBound.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/Twisted.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/Vanishing.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/ConstantField/Constants.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/FunctionField.lean": {
+   "field-class": 6,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/Genus.lean": {
+   "field-class": 7,
+   "field-tactic": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/IntegralClosure.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/Main.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/Places.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/PrimeSplitting.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/CurveZeta/ClassCount.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Constants.lean": {
+   "field-class": 8,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/EffectiveClass.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Main.lean": {
+   "field-class": 6,
+   "field-tactic": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Numerator.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Places.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/RationalityArith.lean": {
+   "field-tactic": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/RiemannRochGeneral.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Schmidt.lean": {
+   "field-class": 9,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/RiemannRoch/Abstract.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/Bases.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/CanonicalDivisor.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/ChartIdeal.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/Charts.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/ConstantField.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/DegreeBound.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/DifferentialLine.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/DivisorOrder.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/EulerChar.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/FiniteQuotient.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/InftyRing.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/Main.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/PairDimension.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/PrincipalDivisor.lean": {
+   "field-class": 6,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/Riemann.lean": {
+   "field-class": 4,
+   "field-tactic": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/WeilDifferential.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
