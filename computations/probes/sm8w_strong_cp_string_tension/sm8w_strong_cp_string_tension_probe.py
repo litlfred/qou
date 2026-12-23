@@ -37,7 +37,6 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 WORK_DPS = 80
 OUT_DPS = 50
-mp.dps = WORK_DPS
 set_compute_dps(WORK_DPS)
 
 

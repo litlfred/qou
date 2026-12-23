@@ -214,27 +214,32 @@ def sum_neg(N):
 
 # ── B3-B5: numbers at q_0 ───────────────────────────────────────────────
 def numbers():
-    mp.mp.dps = 40
-    q = q_at(mp.mp.dps)
-    lq = mp.log(q)
-    out = {}
-    for N in (2, 3):
-        Ls_gl, La_gl = -lq, lq
-        Ls_sl = -(1 - mp.mpf(1) / N) * lq
-        La_sl = (1 + mp.mpf(1) / N) * lq
-        out[N] = {"gl": (Ls_gl, La_gl, abs(La_gl / Ls_gl)),
-                  "sl": (Ls_sl, La_sl, abs(La_sl / Ls_sl))}
-    # framing-probe parametrisation: ratio(u) = (lq+u)/(lq-u), u = lq/N
-    u3 = lq / 3
-    ratio_u3 = (lq + u3) / (lq - u3)
-    # colour factors times -2 log q
-    cs, ca = mp.mpf(1) / 3, -mp.mpf(2) / 3
-    resid_s = out[3]["sl"][0] - (-2 * lq * cs)
-    resid_a = out[3]["sl"][1] - (-2 * lq * ca)
-    return q, lq, out, ratio_u3, resid_s, resid_a
+    with mp.workdps(max(40, mp.mp.dps)):
+        q = q_at(mp.mp.dps)
+        lq = mp.log(q)
+        out = {}
+        for N in (2, 3):
+            Ls_gl, La_gl = -lq, lq
+            Ls_sl = -(1 - mp.mpf(1) / N) * lq
+            La_sl = (1 + mp.mpf(1) / N) * lq
+            out[N] = {"gl": (Ls_gl, La_gl, abs(La_gl / Ls_gl)),
+                      "sl": (Ls_sl, La_sl, abs(La_sl / Ls_sl))}
+        # framing-probe parametrisation: ratio(u) = (lq+u)/(lq-u), u = lq/N
+        u3 = lq / 3
+        ratio_u3 = (lq + u3) / (lq - u3)
+        # colour factors times -2 log q
+        cs, ca = mp.mpf(1) / 3, -mp.mpf(2) / 3
+        resid_s = out[3]["sl"][0] - (-2 * lq * cs)
+        resid_a = out[3]["sl"][1] - (-2 * lq * ca)
+        return q, lq, out, ratio_u3, resid_s, resid_a
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     A = []
     print("sl_N framing and the colour-factor ratio")
 

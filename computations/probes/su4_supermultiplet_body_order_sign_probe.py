@@ -49,7 +49,6 @@ import mpmath as mp  # noqa: E402
 
 import ame_2020_binding_energies as ame  # noqa: E402
 
-mp.mp.dps = 60
 
 
 def _B(Z: int, A: int) -> mp.mpf:
@@ -58,6 +57,11 @@ def _B(Z: int, A: int) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps if hasattr(mp, 'mp') else mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     B_D = _B(1, 2)
     B_T = _B(1, 3)
     B_He3 = _B(2, 3)

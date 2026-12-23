@@ -41,7 +41,6 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 90
 
 # SnapPy Manifold(...).tetrahedra_shapes('rect', dec_prec=90)[0] — documented source.
 SHAPES = {
@@ -83,6 +82,11 @@ def run() -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(90, mp.mp.dps if hasattr(mp, 'mp') else mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     res = run()
     print("# Six-crossing shape-field discriminants (SnapPy shapes, PARI algdep polys)\n")
     ok = True
