@@ -180,6 +180,16 @@ lemma segment_subset_carrier {a b : E} (h : (a, b) ∈ L.dedges) :
   rw [e.1, e.2]
   exact ((L.comp i).edge_subset_carrier j).trans (L.comp_carrier_subset i)
 
+/-- The points of a link are the points of its edges. -/
+lemma mem_carrier {x : E} : x ∈ L.carrier ↔ ∃ e ∈ L.dedges, x ∈ segment ℝ e.1 e.2 := by
+  constructor
+  · intro hx
+    simp only [carrier, Polygon.carrier, mem_iUnion] at hx
+    obtain ⟨i, j, hx⟩ := hx
+    exact ⟨_, ⟨i, j, rfl⟩, hx⟩
+  · rintro ⟨e, he, hx⟩
+    exact segment_subset_carrier (a := e.1) (b := e.2) he hx
+
 /-- Following the directed edges from a common vertex gives the same vertices. -/
 lemma exists_follow (h : L.dedges = L'.dedges) (i : Fin L.k) :
     ∃ (i' : Fin L'.k) (j' : Fin ((L'.comp i').n + 1)), ∀ s,
@@ -304,11 +314,13 @@ lemma openSegment_facts {a b c : E} (hab : a ≠ b) (hc : c ∈ openSegment ℝ 
     have h3 : s' = 1 := by nlinarith
     rw [mem_singleton_iff, ← hx, h3]; module
 
-/-- **Inserting a point of an edge.** -/
-theorem exists_insert (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.dedges)
-    (hc : c ∈ openSegment ℝ a b) : ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
+/-- **The Δ-move on the directed edges**: the edge `(a, b)` is replaced by `(a, c), (c, b)` when the
+triangle `a, b, c` meets the link only in `[a, b]`. -/
+theorem exists_delta (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.dedges)
+    (hca : c ≠ a) (hcb : c ≠ b) (hseg : segment ℝ a c ∩ segment ℝ c b ⊆ {c})
+    (hT : ∀ e ∈ L.dedges, convexHull ℝ {a, b, c} ∩ segment ℝ e.1 e.2 ⊆ segment ℝ a b) :
+    ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
       L'.dedges = (L.dedges \ {(a, b)}) ∪ {(a, c), (c, b)} := by
-  obtain ⟨hca, hcb, hseg⟩ := openSegment_facts (dedges_ne hab) hc
   obtain ⟨m, j, e⟩ := id hab
   simp only [Prod.mk.injEq] at e
   -- start component `m` right after the edge
@@ -334,19 +346,15 @@ theorem exists_insert (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.
     rw [show (L.comp m).n + (j.val + 1) = j.val + ((L.comp m).n + 1) by omega, Nat.add_mod_right,
       Nat.mod_eq_of_lt this]
   have habM : (a, b) ∈ M.dedges := hM ▸ hab
-  have hhull : convexHull ℝ {a, b, c} = segment ℝ a b := by
-    apply Subset.antisymm
-    · refine convexHull_min ?_ (convex_segment a b)
-      rintro x (rfl | rfl | rfl)
-      · exact left_mem_segment ℝ _ _
-      · exact right_mem_segment ℝ _ _
-      · exact openSegment_subset_segment ℝ _ _ hc
-    · rw [← convexHull_pair]
-      exact convexHull_mono (by rintro x (rfl | rfl) <;> simp)
   have htri : convexHull ℝ {(M.comp m).v (Fin.last _), (M.comp m).v 0, c} ∩ M.carrier =
       segment ℝ ((M.comp m).v (Fin.last _)) ((M.comp m).v 0) := by
-    rw [ha, hb, hhull]
-    exact inter_eq_left.2 (segment_subset_carrier habM)
+    rw [ha, hb]
+    refine Subset.antisymm ?_ fun x hx => ⟨?_, segment_subset_carrier habM hx⟩
+    · rintro x ⟨hx, hx'⟩
+      obtain ⟨e, he, hxe⟩ := mem_carrier.1 hx'
+      exact hT e (hM ▸ he) ⟨hx, hxe⟩
+    rw [← convexHull_pair] at hx
+    exact convexHull_mono (by rintro x (rfl | rfl) <;> simp) hx
   refine ⟨M.deltaMove m c (by rw [ha]; exact hca) (by rw [hb]; exact hcb)
     (by rw [ha, hb]; exact hseg) htri,
     Relation.EqvGen.trans _ _ _ hdM (Relation.EqvGen.rel _ _ (M.move_deltaMove m c _ _ _ _)), ?_⟩
@@ -395,6 +403,22 @@ theorem exists_insert (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.
       · replace him := him.symm; subst him; exact back (Or.inl ⟨hi, h'⟩)
       · exact mem_dedges.2 ⟨i, by rw [hupd, Function.update_of_ne him]; exact hi⟩
     · exact back (Or.inr h)
+
+/-- **Inserting a point of an edge.** -/
+theorem exists_insert (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.dedges)
+    (hc : c ∈ openSegment ℝ a b) : ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
+      L'.dedges = (L.dedges \ {(a, b)}) ∪ {(a, c), (c, b)} := by
+  obtain ⟨hca, hcb, hseg⟩ := openSegment_facts (dedges_ne hab) hc
+  have hhull : convexHull ℝ {a, b, c} = segment ℝ a b := by
+    apply Subset.antisymm
+    · refine convexHull_min ?_ (convex_segment a b)
+      rintro x (rfl | rfl | rfl)
+      · exact left_mem_segment ℝ _ _
+      · exact right_mem_segment ℝ _ _
+      · exact openSegment_subset_segment ℝ _ _ hc
+    · rw [← convexHull_pair]
+      exact convexHull_mono (by rintro x (rfl | rfl) <;> simp)
+  exact L.exists_delta hab hca hcb hseg (fun _ _ => by rw [hhull]; exact inter_subset_left)
 
 /-- The directed edges `(c 0, c 1), …, (c d, c (d + 1))` of a chain of points. -/
 def chainEdges (d : ℕ) (c : ℕ → E) : Set (E × E) := {e | ∃ i ≤ d, e = (c i, c (i + 1))}
