@@ -2,14 +2,14 @@
 # qou-pv2m
 $schema: bean/1.0.0
 title: Full-site previews are refused over 200 MB; most of a preview is data its branch did not change
-status: completed
+status: in-progress
 type: bug
 priority: high
 tags:
     - site
     - previews
 created_at: 2026-12-22T20:25:00Z
-updated_at: 2026-12-22T21:59:52Z
+updated_at: 2026-12-23T01:45:17Z
 parent: qou-ufju
 ---
 
@@ -31,3 +31,6 @@ The qou-side fix is on main. A branch gets it by merging main. Waiting for the r
 
 ## 2026-12-22 — confirmed on a real build (thread "Clear the stabilization platform chores")
 Run 51161128633 published branches/claude-project-thread-8unp5j at 147.6 MB (the refused previews stored 224 to 244 MB). The trim left 407 MB of the build to the live site. 373 links are unresolved inside the preview, against 73 in the refused run read before; they are reported, not gated, and the live copy serves the pages left out. The three platform improvements above are with the cross-repository items; they are extra headroom, not needed for this fix.
+
+## 2026-12-23 — over the limit again (issue #17890, PR #17891)
+Branches containing 1f70d40258 (#17675) store about 362 MB: the kg search index builds now, so en/cat-harness (124 MB) and assets/navbar (33 MB) differ from the live site until main publishes. Without it previews were already at 182 to 207 MB. PR #17891 trims the platform pages and v0/references, trims the bibliography per entry, and drops unused navigation files. Its own preview is the test.
