@@ -232,7 +232,7 @@ lemma PosTrace.hh_hh (i j : I) : τ (ρ.hh i * ρ.hh j) = ((a j i : ℤ) : A) * 
 
 include ha in
 /-- `2 τ(E_i F_i)` is a natural number `m`, and `m = 0` only if `F_i = 0`. -/
-lemma PosTrace.EF [IsDomain A] [CharZero A] (i : I) : ∃ m : ℕ, 2 * τ (ρ.E i * ρ.F i) = m ∧
+lemma PosTrace.EF (i : I) : ∃ m : ℕ, 2 * τ (ρ.E i * ρ.F i) = m ∧
     (m = 0 → ρ.F i = 0) := by
   obtain ⟨m, hm, hm0⟩ := hτ.hh_sq i
   refine ⟨m, ?_, fun h => ρ.ext_P fun μ => ?_⟩

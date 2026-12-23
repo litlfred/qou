@@ -1,4 +1,5 @@
 import MathlibExt.QuantumCasimir.RootSpaces
+import Mathlib.Algebra.Algebra.Rat
 
 /-!
 # The Casimir element of the trace form at `q = 1`
@@ -30,7 +31,7 @@ namespace QPre
 
 section Nondeg
 
-variable {k : Type*} [Field k] [CharZero k] {𝓔 : Type*} [Ring 𝓔] [Algebra k 𝓔]
+variable {k : Type*} [CommRing k] [Algebra ℚ k] {𝓔 : Type*} [Ring 𝓔] [Algebra k 𝓔]
   (ρ : QPre (1 : kˣ) a d 𝓔) {τ : 𝓔 →ₗ[k] k} (hτ : ρ.PosTrace τ)
   (ha : ∀ i, a i i = 2) (hinj : ∀ u w : List I, rt a u = rt a w → u.Perm w)
   (hfin : ∀ w : List I, w ≠ [] → ∃ i, 0 < rt a w i)
@@ -41,7 +42,8 @@ include hτ ha hinj hfin hE hF
 theorem nondeg {β : I → ℤ} {x : 𝓔} (hx : x ∈ ρ.nm β)
     (h0 : ∀ y ∈ ρ.flip.nm β, τ (x * y) = 0) : x = 0 := by
   have hU : ∀ i (m : ℤ), m ≠ 0 → IsUnit (qIntZ (A := k) ((1 : kˣ) ^ d i) m) := fun i m hm => by
-    rw [one_pow, qIntZ_one]; exact (Int.cast_ne_zero.mpr hm).isUnit
+    rw [one_pow, qIntZ_one]
+    simpa using (Int.cast_ne_zero (α := ℚ).mpr hm).isUnit.map (algebraMap ℚ k)
   suffices H : ∀ (n : ℕ) (w : List I), w.length = n → ∀ x ∈ ρ.nm (rt a w),
       (∀ y ∈ ρ.flip.nm (rt a w), τ (x * y) = 0) → x = 0 by
     by_cases hβ : ∃ w, rt a w = β
@@ -68,11 +70,13 @@ theorem nondeg {β : I → ℤ} {x : 𝓔} (hx : x ∈ ρ.nm β)
       obtain ⟨m, hm, hm0⟩ := hτ.EF ha i
       have h1 := h0 _ (ρ.flip.F_mem i)
       change τ (c • ρ.F i * ρ.E i) = 0 at h1
-      rw [smul_mul_assoc, map_smul, hτ.comm, smul_eq_mul, mul_eq_zero] at h1
-      rcases h1 with h1 | h1
-      · rw [h1, zero_smul]
-      · rw [h1, mul_zero, eq_comm, Nat.cast_eq_zero] at hm
-        rw [hm0 hm, smul_zero]
+      rw [smul_mul_assoc, map_smul, hτ.comm, smul_eq_mul] at h1
+      by_cases hm1 : m = 0
+      · rw [hm0 hm1, smul_zero]
+      · have h2 : c * (m : k) = 0 := by rw [← hm]; linear_combination 2 * h1
+        have h3 : IsUnit (m : k) := by
+          simpa using (Nat.cast_ne_zero (R := ℚ).mpr hm1).isUnit.map (algebraMap ℚ k)
+        rw [h3.mul_left_eq_zero.mp h2, zero_smul]
     · push_neg at hr
       obtain ⟨i₀, hi₀⟩ := hfin w (by rintro rfl; simp at hw)
       refine ρ.eq_zero_of_comm ha hU (hE i₀) (hF i₀) hi₀ (ρ.nm_P hx) ?_

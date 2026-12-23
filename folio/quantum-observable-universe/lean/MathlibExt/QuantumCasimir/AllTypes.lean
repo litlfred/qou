@@ -62,11 +62,11 @@ instance : IsPrincipalIdealRing R := ⟨fun J => by
 noncomputable def T : Rˣ := (IsLocalization.Away.algebraMap_isUnit (S := R) (X : ℚ[X])).unit
 
 /-- `t ↦ q`. -/
-noncomputable def evq {L : Type u} [Field L] [CharZero L] (q : Lˣ) : R →+* L :=
-  IsLocalization.Away.lift (X : ℚ[X]) (g := (aeval (q : L)).toRingHom)
-    (by change IsUnit (aeval (q : L) X); rw [aeval_X]; exact q.isUnit)
+noncomputable def evq {B : Type u} [CommRing B] [Algebra ℚ B] (q : Bˣ) : R →+* B :=
+  IsLocalization.Away.lift (X : ℚ[X]) (g := (aeval (q : B)).toRingHom)
+    (by change IsUnit (aeval (q : B) X); rw [aeval_X]; exact q.isUnit)
 
-lemma evq_T {L : Type u} [Field L] [CharZero L] (q : Lˣ) :
+lemma evq_T {B : Type u} [CommRing B] [Algebra ℚ B] (q : Bˣ) :
     Units.map (evq q).toMonoidHom T = q := by
   refine Units.ext ?_
   change evq q (algebraMap ℚ[X] R X) = _
@@ -104,31 +104,31 @@ include h
 
 section Specialise
 
-/-- A highest-weight module over `ℚ(t)` gives one over `L` for `t ↦ q`, with the same weight multiplicities. -/
-lemma exists_of_generic {L : Type u} [Field L] [CharZero L] (q : Lˣ) {lam : I → ℤ} {V : Type}
+/-- A highest-weight module over `ℚ(t)` gives one over `B` for `t ↦ q`, with the same weight multiplicities. -/
+lemma exists_of_generic {B : Type u} [CommRing B] [Nontrivial B] [Algebra ℚ B] (q : Bˣ) {lam : I → ℤ} {V : Type}
     [AddCommGroup V] [Module (FractionRing R) V] {ρ : QWt TK a d (Module.End (FractionRing R) V)}
     {v : V} (hv : ρ.IsHighest lam v) (hv0 : v ≠ 0) :
-    ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module L W) (σ : QWt q a d (Module.End L W)) (w : W),
-      w ≠ 0 ∧ σ.IsHighest lam w ∧ FiniteDimensional L W ∧
-      ∀ μ, Module.finrank L (LinearMap.range (σ.P μ)) =
+    ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module B W) (σ : QWt q a d (Module.End B W)) (w : W),
+      w ≠ 0 ∧ σ.IsHighest lam w ∧ Module.Finite B W ∧
+      ∀ μ, Module.finrank B (LinearMap.range (σ.P μ)) =
         Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ)) := by
   obtain ⟨ht, hht⟩ := h.exists_ht
   letI : Module R V := Module.compHom V (algebraMap R (FractionRing R))
   haveI : IsScalarTower R (FractionRing R) V := ⟨fun c x y => by
     rw [Algebra.smul_def, mul_smul]; rfl⟩
-  letI : Algebra R L := (evq q).toAlgebra
+  letI : Algebra R B := (evq q).toAlgebra
   obtain ⟨N, τ, x, hfree, hfin, -, hxv, -, hB⟩ :=
     exists_lattice (A := R) (K := FractionRing R) (q := T) (ρ := ρ) ht hht hv
-  obtain ⟨h1, h2⟩ := hB L
-  have hx0 : (1 : L) ⊗ₜ[R] x ≠ 0 := by
+  obtain ⟨h1, h2⟩ := hB B
+  have hx0 : (1 : B) ⊗ₜ[R] x ≠ 0 := by
     intro h0
-    have hw0 : ∀ l, (τ.baseChange L).word ((1 : L) ⊗ₜ[R] x) l = 0 := by
+    have hw0 : ∀ l, (τ.baseChange B).word ((1 : B) ⊗ₜ[R] x) l = 0 := by
       intro l
       induction l with
       | nil => exact h0
       | cons i l ih => rw [word, ih, map_zero]
-    have hsub : Subsingleton (L ⊗[R] N) := by
-      refine (Submodule.subsingleton_iff L).mp (subsingleton_of_bot_eq_top ?_)
+    have hsub : Subsingleton (B ⊗[R] N) := by
+      refine (Submodule.subsingleton_iff B).mp (subsingleton_of_bot_eq_top ?_)
       rw [← h1.span, eq_comm, Submodule.span_eq_bot]
       rintro _ ⟨l, rfl⟩
       exact hw0 l
@@ -137,14 +137,14 @@ lemma exists_of_generic {L : Type u} [Field L] [CharZero L] (q : Lˣ) {lam : I �
     · refine hv0 ?_
       rw [← hxv, b.repr.injective (Subsingleton.elim (b.repr x) (b.repr 0))]
       rfl
-    · exact (Algebra.TensorProduct.basis L b).ne_zero i (Subsingleton.elim _ _)
-  have aux : ∀ q₁ : Lˣ, q₁ = q → ∀ τ' : QWt q₁ a d (Module.End L (L ⊗[R] N)),
-      τ'.IsHighest lam ((1 : L) ⊗ₜ[R] x) →
-      (∀ μ, Module.finrank L (LinearMap.range (τ'.P μ))
+    · exact (Algebra.TensorProduct.basis B b).ne_zero i (Subsingleton.elim _ _)
+  have aux : ∀ q₁ : Bˣ, q₁ = q → ∀ τ' : QWt q₁ a d (Module.End B (B ⊗[R] N)),
+      τ'.IsHighest lam ((1 : B) ⊗ₜ[R] x) →
+      (∀ μ, Module.finrank B (LinearMap.range (τ'.P μ))
         = Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ))) →
-      ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module L W) (σ : QWt q a d (Module.End L W))
-        (w : W), w ≠ 0 ∧ σ.IsHighest lam w ∧ FiniteDimensional L W ∧
-        ∀ μ, Module.finrank L (LinearMap.range (σ.P μ))
+      ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module B W) (σ : QWt q a d (Module.End B W))
+        (w : W), w ≠ 0 ∧ σ.IsHighest lam w ∧ Module.Finite B W ∧
+        ∀ μ, Module.finrank B (LinearMap.range (σ.P μ))
           = Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ)) := by
     rintro _ rfl τ' h3 h4
     exact ⟨_, _, _, τ', _, hx0, h3, inferInstance, h4⟩
@@ -152,14 +152,14 @@ lemma exists_of_generic {L : Type u} [Field L] [CharZero L] (q : Lˣ) {lam : I �
 
 include hoff
 
-/-- **Specialisation at `q`.** For every dominant `λ` and every `q ≠ 0` in a field of characteristic `0`, roots
-of unity and `1` included, there is a highest-weight module of highest weight `λ` whose weight multiplicities do
+/-- **Specialisation at `q`.** For every dominant `λ` and every unit `q` of a commutative
+`ℚ`-algebra, roots of unity and `1` included, there is a highest-weight module of highest weight `λ` whose weight multiplicities do
 not depend on `q`. -/
-theorem exists_specialisation {L : Type u} [Field L] [CharZero L] (q : Lˣ) {lam : I → ℤ}
+theorem exists_specialisation {B : Type u} [CommRing B] [Nontrivial B] [Algebra ℚ B] (q : Bˣ) {lam : I → ℤ}
     (hlam : ∀ i, 0 ≤ lam i) :
-    ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module L V) (ρ : QWt q a d (Module.End L V)) (v : V),
-      v ≠ 0 ∧ ρ.IsHighest lam v ∧ FiniteDimensional L V ∧
-      ∀ μ, Module.finrank L (LinearMap.range (ρ.P μ)) = genMult a d lam μ := by
+    ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module B V) (ρ : QWt q a d (Module.End B V)) (v : V),
+      v ≠ 0 ∧ ρ.IsHighest lam v ∧ Module.Finite B V ∧
+      ∀ μ, Module.finrank B (LinearMap.range (ρ.P μ)) = genMult a d lam μ := by
   have hU := fun i => (qInt_ne_zero_of_not_root (d := d) TK_pow_ne_one h.pos_d i)
   obtain ⟨ρ, v, hv0, hv, hP⟩ := exists_verma_quotient (q := TK) (lam := lam) h hoff (fun i => (hU i).1.isUnit)
     (fun i m hm => ((hU i).2 m hm).isUnit) hlam

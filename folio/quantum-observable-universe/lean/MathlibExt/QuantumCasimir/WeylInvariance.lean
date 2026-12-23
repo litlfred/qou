@@ -105,19 +105,19 @@ end
 
 end QWt
 
-/-- Type `G₂` is of finite type. -/
-lemma finType_G2 : FinType (I := Fin 2) (fun i j => !![2, -1; -3, 2] i j) ![3, 1] where
-  diag i := by fin_cases i <;> rfl
+/-- Type `G₂`, with `a₁₂ = −1`, `a₂₁ = −3` and `d = (3, 1)`, is of finite type. -/
+lemma finType_G2 : FinType (I := Fin 2) (fun i j => if i = j then 2 else if i = 0 then -1 else -3)
+    (fun i => if i = 0 then 3 else 1) where
+  diag i := by simp
   pos_d i := by fin_cases i <;> simp
   symm i j := by fin_cases i <;> fin_cases j <;> simp
   pos n hn := by
-    simp only [Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val', Matrix.cons_val_fin_one]
     have h : n 0 ≠ 0 ∨ n 1 ≠ 0 := by
       by_contra hc
       push_neg at hc
       exact hn (funext fun i => by fin_cases i <;> simp [hc.1, hc.2])
-    push_cast
+    simp only [Fin.sum_univ_two]
+    norm_num
     rcases h with h | h
     · nlinarith [sq_nonneg (3 * n 0 - 2 * n 1), sq_nonneg (n 1), mul_self_pos.mpr h]
     · nlinarith [sq_nonneg (2 * n 0 - n 1), sq_nonneg (n 0), mul_self_pos.mpr h]
