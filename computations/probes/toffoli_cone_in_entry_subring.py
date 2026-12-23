@@ -72,8 +72,6 @@ from toffoli_nf_coordinates_and_lp_feasibility import (      # noqa: E402
     chain_element, decode, toffoli_element, NF, q,
 )
 
-mp.mp.dps = 60
-
 # ---------------------------------------------------------------- H_3(q)
 H = q - 1 / q
 Z = q ** 3 / (q ** 2 + 1)                      # convention D
@@ -182,6 +180,11 @@ def analyse(distinct, names, target, *, cross: bool):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 74)
     print("  THE CONE CONDITION LIVES IN THE DEGREE-2 SUBRING OF THE ENTRIES")
     print("=" * 74)
