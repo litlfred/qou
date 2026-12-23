@@ -17,10 +17,10 @@ namespace KZHolonomy
 
 open QOU.SchurWeyl.MatrixFock QOU.KZ.AssociatorLaws
 
-attribute [local instance] finNormedRing finNormedAlgebra finCompleteSpace
+attribute [local instance 50] finNormedRing finNormedAlgebra finCompleteSpace
 
 theorem exp_apply_of_expAt {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] {x : Module.End ℂ V} {f g : V}
-    (h : ExpAt x f g) : (NormedSpace.exp ℂ x : Module.End ℂ V) f = g := by
+    (h : ExpAt x f g) : expEnd x f = g := by
   obtain ⟨N, h⟩ := h
   rw [← sub_eq_zero, ← Module.forall_dual_apply_eq_zero_iff ℂ]
   intro φ

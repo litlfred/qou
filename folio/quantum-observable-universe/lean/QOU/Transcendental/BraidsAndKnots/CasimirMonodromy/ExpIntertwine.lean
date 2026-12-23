@@ -15,11 +15,11 @@ namespace KZHolonomy
 
 open QOU.KZ.AssociatorLaws
 
-attribute [local instance] finNormedRing finNormedAlgebra finCompleteSpace
+attribute [local instance 50] finNormedRing finNormedAlgebra finCompleteSpace
 
 theorem exp_intertwine {V W : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W]
     [FiniteDimensional ℂ W] {L : V →ₗ[ℂ] W} {x : Module.End ℂ V} {y : Module.End ℂ W} (h : L ∘ₗ x = y ∘ₗ L) :
-    L ∘ₗ (NormedSpace.exp ℂ x : Module.End ℂ V) = (NormedSpace.exp ℂ y : Module.End ℂ W) ∘ₗ L := by
+    L ∘ₗ expEnd x = expEnd y ∘ₗ L := by
   refine LinearMap.ext fun f => ?_
   rw [← sub_eq_zero, ← Module.forall_dual_apply_eq_zero_iff ℂ]
   intro φ

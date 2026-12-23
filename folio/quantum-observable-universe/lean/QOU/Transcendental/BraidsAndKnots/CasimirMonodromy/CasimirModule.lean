@@ -30,7 +30,7 @@ namespace KZHolonomy
 
 open QOU.MathlibExt.Braid QOU.BraidsAndKnots.CasimirFlatness QOU.KZ.AssociatorLaws
 
-attribute [local instance] finNormedRing finNormedAlgebra finCompleteSpace
+attribute [local instance 50] finNormedRing finNormedAlgebra finCompleteSpace
 
 variable {m : ℕ} {V W : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W]
   [FiniteDimensional ℂ W] {x : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V} {y : Fin (m + 1) → Fin (m + 1) → Module.End ℂ W}
@@ -38,6 +38,10 @@ variable {m : ℕ} {V W : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensio
 /-- **The monodromy of the Casimir connection** on a finite-dimensional `𝔤𝔩_{m+1}`-module. -/
 noncomputable def casimirRep (hx : GLRelations x) (κ : ℂ) : BraidGroup m →* (Module.End ℂ V)ˣ :=
   (casimirBraided hx).monodromyRep κ
+
+/-- The transport of the KZ equation with residues `Ω` along the half-turn of the points `j`, `j+1`. -/
+noncomputable def halfTurnEnd {Ω : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V} (hΩ : General.FourT Ω) (κ : ℂ) (j : Fin m) :
+    Module.End ℂ V := genFundOf hΩ κ j 1
 
 /-- In finite dimension every subalgebra is closed, so it contains the transports if it contains the residues. -/
 theorem genFundOf_mem_fin {A B : Type*} [Ring A] [Algebra ℂ A] [Module.Finite ℂ A] [Ring B] [Algebra ℂ B] [Module.Finite ℂ B]
@@ -49,7 +53,7 @@ theorem genFundOf_mem_fin {A B : Type*} [Ring A] [Algebra ℂ A] [Module.Finite 
 /-- The transports of two KZ equations with intertwined residues are intertwined. -/
 theorem genFundOf_intertwine {Ω : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V} {Ω' : Fin (m + 1) → Fin (m + 1) → Module.End ℂ W}
     (hΩ : General.FourT Ω) (hΩ' : General.FourT Ω') {L : V →ₗ[ℂ] W} (h : ∀ a b, a ≠ b → L ∘ₗ Ω a b = Ω' a b ∘ₗ L) (κ : ℂ) (j : Fin m) :
-    L ∘ₗ genFundOf hΩ κ j 1 = genFundOf hΩ' κ j 1 ∘ₗ L := by
+    L ∘ₗ halfTurnEnd hΩ κ j = halfTurnEnd hΩ' κ j ∘ₗ L := by
   let S : Subalgebra ℂ (Module.End ℂ V × Module.End ℂ W) :=
     { carrier := {z | L ∘ₗ z.1 = z.2 ∘ₗ L}
       mul_mem' := fun {z w} hz hw => by

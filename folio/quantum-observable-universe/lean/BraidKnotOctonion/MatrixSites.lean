@@ -11,6 +11,7 @@ a tensor of `m+1` polynomials in `n+1` variables.
 * `siteEnd_colL`: an operator of one column is an operator at one factor.
 * `colL_splitCasimir`: the split Casimir of the rows on two columns is the Casimir tensor `glR` at two factors.
 * `colL_casimirK`: `x_{ab} x_{ba} + x_{ba} x_{ab} − x_{aa} − x_{bb}` is twice this tensor.
+* `degS mon a g`: multiplication by `g(d)` at the factor `a`, `d` the degree there. It commutes with the Casimir tensors.
 * `colL_titsM`: the Tits lift is the exchange of two factors, times `(−1)^d`.
 
 Base ring: any commutative ring.
@@ -24,7 +25,7 @@ namespace QOU.SchurWeyl.MatrixFock
 
 open QOU.Mass.QuantumSl2 QOU.Mass.QuantumSl2.Alg QOU.SchurWeyl.SymWords QOU.SchurWeyl.GhostStrands QOU.SchurWeyl.SiteEmbedding
   QOU.SchurWeyl.QuantumGLRing QOU.SchurWeyl.PolyR QOU.SchurWeyl.SiteRMatrix QOU.SchurWeyl.PolyGl QOU.SchurWeyl.PolyBraid
-  QOU.SchurWeyl.GlCasimir QOU.BraidsAndKnots.CasimirFlatness
+  QOU.SchurWeyl.GlCasimir QOU.SchurWeyl.CasimirSites QOU.BraidsAndKnots.CasimirFlatness
 
 variable {R : Type*} [CommRing R] {m n N k D : ℕ}
 
@@ -107,14 +108,58 @@ theorem colL_splitCasimir (mon : Num n (k + 1) D) {a b : Fin (m + 1)} (hab : a �
   refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
   rw [Module.End.mul_apply, h, h, Module.End.mul_apply]
 
-/-- The degree of a column. -/
-theorem colL_mE_self (mon : Num n N D) (a : Fin (m + 1)) :
-    colL R m mon ∘ₗ mE R m n a a = siteEnd (one a) (degP R mon) ∘ₗ colL R m mon := ext_M fun M => by
-  let Y : Module.End R (Fock R n) := monOp id fun e => ((∑ l, e l : ℕ) : R)
-  have hY : degP R mon ∘ₗ trunc R mon = trunc R mon ∘ₗ Y := ext_mon fun e => by
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, degP_trunc, monOp_single, map_smul]; rfl
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, mE_self, map_smul, siteEnd_colL mon a hY (monOp_single _ _ _), id,
+/-- Multiplication by `g(d)` at the factor `a`, with `d` the degree there. -/
+noncomputable def degS (mon : Num n N D) (a : Fin (m + 1)) (g : ℕ → R) : Module.End R (Tensor R D (m + 1)) :=
+  siteEnd (one a) (dg 0 fun c => g (∑ l, (mon c).1 l))
+
+theorem colL_degS (mon : Num n N D) (a : Fin (m + 1)) (g : ℕ → R) :
+    colL R m mon ∘ₗ mop id (fun M => g (∑ p, M a p)) = degS mon a g ∘ₗ colL R m mon := ext_M fun M => by
+  let Y : Module.End R (Fock R n) := monOp id fun e => g (∑ l, e l)
+  have hY : (dg 0 fun c => g (∑ l, (mon c).1 l)) ∘ₗ trunc R mon = trunc R mon ∘ₗ Y := ext_mon fun e => funext fun w => by
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, dg_apply, monOp_single, map_smul, Pi.smul_apply, smul_eq_mul, id, trunc_apply]
+    by_cases h : e = (mon (w 0)).1
+    · rw [h]
+    · rw [Finsupp.single_eq_of_ne (Ne.symm h), mul_zero, mul_zero]
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, mop_mon, map_smul, degS, siteEnd_colL mon a hY (monOp_single _ _ _), id, id,
     Function.update_eq_self]
+
+theorem sum_up_dn {p q : Fin (n + 1)} {e : Fin (n + 1) → ℕ} (h : e q ≠ 0) : ∑ l, up p (dn q e) l = ∑ l, e l := by
+  have h1 : ∀ l, up (p : ℕ) (dn (q : ℕ) e) l + (if l = q then 1 else 0) = e l + if l = p then 1 else 0 := fun l => by
+    simp only [up, dn, ← Fin.ext_iff]
+    by_cases hq : l = q
+    · subst hq; split_ifs <;> omega
+    · split_ifs <;> omega
+  have h2 := Finset.sum_congr (rfl : Finset.univ = Finset.univ) fun l _ => h1 l
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ q, Finset.sum_ite_eq' Finset.univ p,
+    if_pos (Finset.mem_univ _), if_pos (Finset.mem_univ _)] at h2
+  omega
+
+theorem commute_polyX_deg (mon : Num n (k + 1) D) (p q : Fin (n + 1)) (g : ℕ → R) :
+    Commute (polyX mon p q) (dg 0 fun c => g (∑ l, (mon c).1 l) : Module.End R (Tensor R D 1)) := by
+  have hY : ∀ e : Fin (n + 1) → ℕ, (dg 0 fun c => g (∑ l, (mon c).1 l) : Module.End R (Tensor R D 1)) (trunc R mon (Finsupp.single e 1)) =
+      g (∑ l, e l) • trunc R mon (Finsupp.single e 1) := fun e => funext fun w => by
+    rw [dg_apply, Pi.smul_apply, smul_eq_mul, trunc_apply]
+    by_cases h : e = (mon (w 0)).1
+    · rw [h]
+    · rw [Finsupp.single_eq_of_ne (Ne.symm h), mul_zero, mul_zero]
+  refine ext_trunc mon fun e _ => ?_
+  have h := LinearMap.congr_fun (polyOp_trunc mon (homog_diffOp (R := R) p.2 q.2)) (Finsupp.single e 1)
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, diffOp_mon, map_smul, ev_eq e q.2] at h
+  rw [Module.End.mul_apply, Module.End.mul_apply, hY, map_smul, polyX, h, map_smul, hY]
+  by_cases h0 : e q = 0
+  · simp only [Fin.eta, h0, Nat.cast_zero, zero_smul, smul_zero]
+  · rw [sum_up_dn h0, smul_comm]
+
+theorem commute_glR_degS (mon : Num n (k + 1) D) (a b c : Fin (m + 1)) (g : ℕ → R) :
+    Commute (glR (polyX mon) (m + 1) a b) (degS mon c g) := by
+  have h : ∀ (a : Fin (m + 1)) p q, Commute (siteEnd (one a) (polyX mon p q)) (degS mon c g) := fun a p q => by
+    by_cases hac : a = c
+    · subst hac; exact (commute_polyX_deg mon p q g).map (siteEnd (one a))
+    · exact siteEnd_commute (disj_one hac) _ _
+  rw [glR]
+  split_ifs
+  · exact Commute.zero_left _
+  · exact Commute.sum_left _ _ _ fun p _ => Commute.sum_left _ _ _ fun q _ => (h a p q).mul_left (h b q p)
 
 /-- **The Casimir residues**, without their weight part, are twice the Casimir tensors. -/
 theorem colL_casimirK (mon : Num n (k + 1) D) {a b : Fin (m + 1)} (hab : a ≠ b) :
@@ -128,23 +173,20 @@ theorem colL_casimirK (mon : Num n (k + 1) D) {a b : Fin (m + 1)} (hab : a ≠ b
 
 /-- **The Tits lift** is the exchange of two factors, times `(−1)^d`. -/
 theorem colL_titsM (mon : Num n N D) (a b : Fin (m + 1)) :
-    colL R m mon ∘ₗ titsM R m n a b = (permE R D (Equiv.swap a b) * siteEnd (one a) (dg 0 fun c => (-1) ^ ∑ l, (mon c).1 l)) ∘ₗ
-      colL R m mon := ext_M fun M => by
-  let Y : Module.End R (Fock R n) := monOp id fun e => (-1 : R) ^ ∑ l, e l
-  have hY : (dg 0 fun c => (-1 : R) ^ ∑ l, (mon c).1 l) ∘ₗ trunc R mon = trunc R mon ∘ₗ Y := ext_mon fun e => funext fun w => by
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, dg_apply, monOp_single, map_smul, Pi.smul_apply, smul_eq_mul, id, trunc_apply]
-    by_cases h : e = (mon (w 0)).1
-    · rw [h]
-    · rw [Finsupp.single_eq_of_ne (Ne.symm h), mul_zero, mul_zero]
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, titsM_mon, map_smul, Module.End.mul_apply, siteEnd_colL mon a hY (monOp_single _ _ _),
-    id, Function.update_eq_self, map_smul]
-  refine congrArg (_ • ·) (funext fun w => ?_)
-  change (Finsupp.single (M ∘ Equiv.swap a b) 1 : MFock R m n) (fun x => (mon (w x)).1) =
-    (Finsupp.single M 1 : MFock R m n) fun x => (mon (w (Equiv.swap a b x))).1
-  rw [Finsupp.single_apply, Finsupp.single_apply]
-  refine if_congr ⟨fun h => funext fun x => ?_, fun h => funext fun x => ?_⟩ rfl rfl
-  · have := congrFun h (Equiv.swap a b x)
-    rwa [Function.comp_apply, Equiv.swap_apply_self] at this
-  · exact (congrFun h (Equiv.swap a b x)).trans (by rw [Equiv.swap_apply_self])
+    colL R m mon ∘ₗ titsM R m n a b = (permE R D (Equiv.swap a b) * degS mon a fun d => (-1) ^ d) ∘ₗ colL R m mon := by
+  have h : titsM R m n a b = mop (fun M => M ∘ Equiv.swap a b) (fun _ => 1) * mop id fun M => (-1) ^ ∑ p, M a p := ext_M fun M => by
+    rw [titsM_mon, Module.End.mul_apply, mop_mon, map_smul, mop_mon, one_smul, id]
+  have h2 : colL R m mon ∘ₗ mop (fun M => M ∘ Equiv.swap a b) (fun _ => (1 : R)) = permE R D (Equiv.swap a b) ∘ₗ colL R m mon :=
+    ext_M fun M => funext fun w => by
+      rw [LinearMap.comp_apply, LinearMap.comp_apply, mop_mon, one_smul]
+      change (Finsupp.single (M ∘ Equiv.swap a b) 1 : MFock R m n) (fun x => (mon (w x)).1) =
+        (Finsupp.single M 1 : MFock R m n) fun x => (mon (w (Equiv.swap a b x))).1
+      rw [Finsupp.single_apply, Finsupp.single_apply]
+      refine if_congr ⟨fun h => funext fun x => ?_, fun h => funext fun x => ?_⟩ rfl rfl
+      · have := congrFun h (Equiv.swap a b x)
+        rwa [Function.comp_apply, Equiv.swap_apply_self] at this
+      · exact (congrFun h (Equiv.swap a b x)).trans (by rw [Equiv.swap_apply_self])
+  rw [h, Module.End.mul_eq_comp, ← LinearMap.comp_assoc, h2, LinearMap.comp_assoc, colL_degS, Module.End.mul_eq_comp,
+    LinearMap.comp_assoc]
 
 end QOU.SchurWeyl.MatrixFock
