@@ -1,12 +1,11 @@
 ---
 # qou-bct5f02e
-$schema: bean/1.0.0
 title: Prove Bost-Connes Theorem 5 in Lean on the rational Hecke algebra (named hypothesis bost-connes1995#theorem:5)
 status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T01:10:28Z
-updated_at: 2026-12-23T02:57:52Z
+updated_at: 2026-12-23T03:32:44Z
 ---
 
 `bost-connes1995#theorem:5` was a named hypothesis (`BostConnes.BostConnesThm5`) with the set of extreme states and the Galois action as parameters. No block of the paper cites it.
@@ -43,3 +42,8 @@ The factors for beta > 1 are proved to be of type I_infinity: `bostConnesThm5_ty
 ## 2026-12-23, backlog lane 2 (evening)
 
 2026-12-23 lane 2: what type III_1 needs, so that nobody starts blind. (1) A definition: S(M) or the Connes spectrum, so Tomita-Takesaki theory, which Mathlib lacks. (2) The centralizer of the state is a factor (Boca-Zaharescu, Neshveyev: ergodicity of the multiplicative action on the finite adeles). (3) For each ratio r > 0 infinitely many disjoint pairs of primes with quotient near r and divergent sum of p^(-beta); at beta = 1 this is of the strength of the prime number theorem in intervals [x, (1+eps) x].
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+Proposition 8 (a) for the Toeplitz C*-algebra is proved as well (`bostConnesProp8_toeplitz`: unique evolution, one KMS state, factor of type I_infinity, eigenvalues (1 - p^-b) p^-jb). With Theorem 5 (all but type III_1) it waits for the owner's card, issue 17946. Open: type III_1 for beta <= 1.

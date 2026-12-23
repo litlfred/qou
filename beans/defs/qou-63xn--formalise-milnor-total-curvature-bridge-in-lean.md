@@ -1,15 +1,14 @@
 ---
 # qou-63xn
-$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:milnor-total-curvature-bridge (provedIn milnor1950)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-23T00:14:39Z
+updated_at: 2026-12-23T03:32:44Z
 parent: qou-pcit
 ---
 
@@ -35,3 +34,8 @@ Size: merged #16355 and #16450 give κ ≥ 2πμ for closed polygons. Closing th
 ## 2026-12-23, backlog lane 2 (evening)
 
 The statement of prop:milnor-total-curvature-bridge is proved in Lean on branch lane2-wave9 (beacb05ac4): QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three, both bounds, for tame links in R^3 with any number of components (milnor_bridge: any finite-dimensional real inner product space). Axioms propext, Classical.choice, Quot.sound. Not on main: waits for an independent reading and the owner's card.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17877 merged into main 2026-12-23T03:24Z (fc83e4a171). On main: `QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three`, both bounds, for tame links with any number of components; the block's lean.ref points at it. Independent reading done, owner cards of 2026-12-22 and 2026-12-23 (DR-1850).

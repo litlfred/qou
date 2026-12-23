@@ -1,12 +1,11 @@
 ---
 # qou-su2p
-$schema: bean/1.0.0
 title: 'SU(2) representations and sl_2 modules: prove the passage from the group to the Lie algebra'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-22T23:06:08Z
-updated_at: 2026-12-22T23:25:03Z
+updated_at: 2026-12-23T03:32:43Z
 ---
 
 **Goal.** Prove in Lean the step that three blocks still cite: finite-dimensional continuous complex representations of SU(2) and finite-dimensional modules over sl_2(C) correspond, with the same tensor products, invariant subspaces, isomorphisms and swap symmetry.
@@ -24,3 +23,8 @@ Owner direction 2026-12-22: results are to be fully proved in Lean and not cited
 ## 2026-12-22, backlog lane 2 (evening)
 
 Proved for Mathlib's SU(2): `QOU.SU2.exists_iso_spinRep` (every irreducible continuous finite-dimensional complex representation is exactly one V_{n/2}), `clebsch_gordan` (with irreducibility and the sign of the swap), `sym2_adjoint`, `spin_labels`. Route: sl_2-module maps are group maps because unipotents generate SL_2 (MathlibExt/SL2BinaryForms); classification by averaging and Stone-Weierstrass. Standard axioms. Written proofs updated, provedIn removed on the three blocks. Local commit f061ed8bd2; independent reading asked, then owner card.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17877 merged into main 2026-12-23T03:24Z (fc83e4a171). On main: `QOU.SU2.exists_iso_spinRep`, `clebsch_gordan`, `sym2_adjoint`, `spin_labels`; `provedIn` is removed from the three blocks. All three boxes are met.

@@ -1,14 +1,13 @@
 ---
 # qou-hah4
-$schema: bean/1.0.0
 title: 'GAP: WedderburnDecomp needs the IsHeckeOfFullRank companion and a block_scaling field before an instance is worth building'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:32:36Z
-updated_at: 2026-12-22T23:25:03Z
+updated_at: 2026-12-23T03:32:43Z
 parent: qou-59vq
 ---
 
@@ -121,3 +120,8 @@ Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDg
 ## 2026-12-22, backlog lane 2 (evening)
 
 Item 3 is proved: `QOU.Hecke.wedderburnDecomp` (BraidKnotOctonion/HeckeWedderburnDecompInstance.lean) is an instance of WedderburnDecomp for the presented H_n(q), every n >= 1, over any field in which q is not a root of unity: central idempotents and blocks indexed by the partitions of n, block representations of size the number of standard tableaux, y_lambda the Ocneanu weight for any z, rank n!. `markovTrace_eq_sum_characters`: tr(x) = sum_lambda y_lambda chi^lambda(x). Standard axioms. Local commit db5939d1ca, bundle lane2-bundle-2026-12-22/su2-representations.bundle; owner card next. Close when merged.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17877 merged into main 2026-12-23T03:24Z (fc83e4a171). Item 3 is on main: `QOU.Hecke.wedderburnDecomp`, the instance for H_n(q), every n >= 1, over any field in which q is not a root of unity. Items 1 and 2 were on main before.
