@@ -61,9 +61,17 @@ Both also give finite dimension. The algebra behind them is in `MathlibExt/LieCo
 
 Axioms: propext, Classical.choice, Quot.sound. Lint and KG check pass.
 
+## 2026-12-23 — PR 17904, and slices 14 and 15
+
+- https://github.com/litlfred/qou/pull/17904 holds slices 1 to 10 and Borel's ranks (thirty Lean files). The owner answered the card "Open it, merge when checks pass" (DR-1987).
+- The slice 13 files moved from `QOU/Transcendental/MathlibExt/UnitaryFormCount*` to `MathlibExt/LieCohomology/UnitaryFormCount*`: the per-theorem audit counts a theorem with no transcendental step as debt there. `HasCount.lean` binds one `RCLike` field, with an entry in `docs/audits/base-ring-exceptions.json`.
+- Slice 14, in `MathlibExt/LieCohomology/`: `IsCasimirFamily.formD_formDelta` and `formDelta_formD_zero` (Kuga's lemma, any commutative ring); `IsTraceFrame.lie_eq_zero_of_casimir` (Matsushima's vanishing theorem over an ordered commutative ring); `lie_eq_zero_of_casimir_places` (the same for prod End(V i) over real and complex places, with 4n < dim V i + 2 and 4n < 2 dim V i).
+- Slice 15, `MathlibExt/MilnorMooreFree.lean`: `GradedBialgebra.isFreeOn_primitive` and `isFreeSeries_primitive`. A graded commutative connected cocommutative bialgebra over a commutative ring containing the rationals is free on its primitive elements. Uses #17867, now on main.
+
+Axioms: propext, Classical.choice, Quot.sound. No sorry. Slices 11 to 15 are not in a pull request yet.
+
 What is left:
 
-- [ ] The pull request, which waits for the owner's card.
-- [ ] `IsFreeOn` for the homology algebra, from the Milnor-Moore theorem (branch `claude/project-thread-zdegiz`, #17867), once that is on main.
-- [ ] The step to `HermitianSquares.unitaryInvariants` (branch `claude/project-thread-4oksij`, #17858), once that is on main. It compiles against copies of those definitions with `sum_update_commutator_eq_zero` assumed.
-- [ ] Matsushima's constant: waits for the exact statement.
+- [ ] Merge of PR 17904.
+- [ ] A card, then a second pull request, for slices 11 to 15.
+- [ ] The step to `HermitianSquares.unitaryInvariants` (#17858), once that is on main.
