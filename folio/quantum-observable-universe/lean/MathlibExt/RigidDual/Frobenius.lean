@@ -39,6 +39,18 @@ theorem IsFrobenius.exists_eq (h : IsFrobenius lam) (f : A →ₗ[R] R) : ∃ a,
   obtain ⟨a, ha⟩ := h.2 (show Omega R A from f)
   exact ⟨a, fun b => DFunLike.congr_fun ha b⟩
 
+/-- Over a field a Frobenius form is one whose pairing `lam (a b)` is non-degenerate. -/
+theorem isFrobenius_iff_nondegenerate {k B : Type*} [Field k] [Ring B] [Algebra k B] [Module.Finite k B]
+    {mu : B →ₗ[k] k} : IsFrobenius mu ↔ ∀ a, (∀ b, mu (a * b) = 0) → a = 0 := by
+  let φ : B →ₗ[k] (B →ₗ[k] k) := (LinearMap.mul k B).compr₂ mu
+  have hφ : IsFrobenius mu ↔ Function.Bijective φ := Iff.rfl
+  have hi : Function.Injective φ ↔ ∀ a, (∀ b, mu (a * b) = 0) → a = 0 := by
+    rw [injective_iff_map_eq_zero]
+    exact forall_congr' fun a => imp_congr_left LinearMap.ext_iff
+  rw [hφ, ← hi]
+  exact ⟨fun h => h.1, fun h => ⟨h, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    Subspace.dual_finrank_eq.symm).1 h⟩⟩
+
 variable [Module.Finite R A] [Module.Projective R A]
 
 /-- **The other side.** For a Frobenius form, `a ↦ lam (- · a)` is also a bijection onto the dual. -/

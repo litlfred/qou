@@ -842,6 +842,12 @@ import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import MathlibExt.CupEigenspace
 import MathlibExt.SymplecticLefschetz
+import MathlibExt.RigidDual.Omega
+import MathlibExt.RigidDual.Unique
+import MathlibExt.RigidDual.Dualizing
+import MathlibExt.RigidDual.Frobenius
+import MathlibExt.RigidDual.Enveloping
+import MathlibExt.RigidDual.ExtVanishing
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
@@ -3070,6 +3076,8 @@ import QOU.QuantumGroup.PodlesStrongGrading
 import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneCoactionSpectrum
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
+import QOU.QuantumObservableUniverses.AetherSelfDuality
+import QOU.QuantumObservableUniverses.DualRigidBimodule
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
 import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
 import QOU.QuantumObservableUniverses.HqMarkovTowerPremises
