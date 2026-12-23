@@ -82,12 +82,13 @@ theorem star_band_unobstructed {V : Type} [Fintype V] [LinearOrder V] (F : Finse
     simp only [hT'] at h0 ⊢
     rw [Set.setOf_mem_eq]
     rw [hT] at hf
-    rcases (piece F S ∅).eq_empty_or_nonempty with he | hne
+    rcases (piece (K := ℝ) F S ∅).eq_empty_or_nonempty with he | hne
     · exact ⟨0, continuousOn_const, fun x hx => by simp [he] at hx⟩
     haveI : ContractibleSpace (pieceA F S ∅) := by
       obtain ⟨x, hx⟩ := hne
       have hp : x.1 ∈ pieceA F S ∅ := by rw [← piece_image]; exact ⟨x, hx, rfl⟩
-      have hq := proj_mem F ⟨i, by simp [S]⟩ (admissible_empty S) hp
+      have hs : 0 < ∑ u ∈ S, x.1 u := Finset.sum_pos (fun u hu => hp.2.1 u hu) ⟨i, by simp [S]⟩
+      have hq := proj_mem F (admissible_empty S) hp (inv_pos.2 hs) (mul_inv_cancel₀ hs.ne')
       exact (piece_starConvex F hq fun w h => proj_pos_mem h).contractibleSpace ⟨_, hq⟩
     have hmem : ∀ p : pieceA F S ∅, (⟨p.1, p.2.1⟩ : PSpace F) ∈ piece F S ∅ := fun p => p.2.2
     let g : C(pieceA F S ∅, ℂ) := ⟨fun p => f ⟨p.1, p.2.1⟩,

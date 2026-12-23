@@ -30,10 +30,11 @@ for _rel in ("computations", "computations/substrate", "tools/qou-substrate/pyth
         sys.path.insert(0, _p)
 
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 WORK_DPS = 80
 OUT_DIGITS = 50
-mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402

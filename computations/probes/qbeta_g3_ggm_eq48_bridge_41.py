@@ -71,7 +71,9 @@ _spec = importlib.util.spec_from_file_location(
 _ggm = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_ggm)
 
-mp.mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(80)
 
 ORD_G = 1400          # e^{-t·1400} ≈ 1e-63 tail for the convergent G side
 
