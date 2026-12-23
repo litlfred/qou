@@ -1,0 +1,43 @@
+# Preregistration: can any energy that sees only the total spin j give the magic ladder?
+
+Written 2026-12-23, before any run of `total_spin_probe.py`. Work items: the missing shell term
+in production binding, the regime-switch item and `conj:magic-numbers-from-q`. No measured value
+and no value of q enters. The integers 2, 8, 20, 28, 50, 82, 126 are the target being tested, not
+an input to any energy.
+
+## Setting
+
+Shell N of the oscillator with spin 1/2 contains each j = 1/2, ..., N + 1/2 exactly once
+(Sym^N(C^3) tensor C^2 restricted to SU(2)). So "depends only on the shell and the total spin"
+means e(N, j) = w(N) + f(j), or an unrestricted F(N, j). The single ribbon (twist on J) is
+f(j) = -t j(j+1). The question is whether ANY f works, not which one.
+
+Criterion (weaker than the audits' seven-largest-gaps test, so an exclusion is stronger): there is
+m > 0 such that the seven gaps at 2, 8, 20, 28, 50, 82, 126 are all >= m, and every other gap below
+126 is < m.
+
+## Hand argument found before the run
+
+In the Mayer-Jensen filling, let x = max(f(1/2), f(3/2), f(5/2)). The gap at 40 is not magic, so
+w(4) + f(9/2) < w(3) + x + m. The gap at 82 is magic, so w(5) + f(9/2) >= w(4) + x + m. Hence
+w(5) - w(4) > w(4) - w(3). Equal or shrinking shell spacing is impossible for every f.
+
+## Questions and predictions (fixed now)
+
+- T1. w(N) = N, any f, Mayer-Jensen filling: infeasible (the hand argument).
+- T2. w(N) = N, any f, ANY filling with the right counts, levels N <= 9: infeasible.
+- T3. w arbitrary and increasing, any f, Mayer-Jensen filling: feasible.
+- T4. The centroid family w(N) = N + t N(N+3)/2, any f, any t >= 0, Mayer-Jensen filling: no
+  prediction. Report the infimum of t if feasible.
+- T5. e = N + f(j) + a(l), any f and a: feasible, and only with a(5) > a(4).
+
+Tool: z3 over exact rationals. Every outcome is reported. Nothing is wired.
+
+## Second part: framing numbers
+
+In the proved chamber of `prop:framing-spin-orbit-belt-scale` write the energy as a twist on J
+with strength a*u and a twist on L with strength -b*u, so C = a*u and D = (a - b)*u.
+- T6. Which integer pairs (a, b) with a <= 8 meet the chamber for some unit u > 0? Prediction:
+  none with a <= 2, and only (3, 2) at a = 3.
+- T7. With the unit u = ln q (one log-twist), q >= 43/39: none for any integers. Prediction holds.
+These are exact statements about the chamber. No unit is proposed or searched for.
