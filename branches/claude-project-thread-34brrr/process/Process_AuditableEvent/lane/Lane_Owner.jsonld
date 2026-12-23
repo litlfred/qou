@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_AuditableEvent/lane/Lane_Owner.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-34brrr",
+    "sha": "f877769e25b36a35c24228bf9c92c4728a93de90",
+    "pr": "claude/project-thread-34brrr",
+    "run": "51321629015"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_AuditableEvent/lane/Lane_Owner",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Lane",
+      "name": "Owner (the paper's author)",
+      "partOf": "https://litlfred.github.io/qou/process/Process_AuditableEvent",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}
