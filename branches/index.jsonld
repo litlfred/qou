@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-6o5ijh/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
+      },
+      "slug": "claude-project-thread-6o5ijh",
+      "branch": "claude/project-thread-6o5ijh",
+      "commit": "b9315cd1a7f8828ae241d9ade9edf730bc9397c6",
+      "builtAt": "2026-12-23T03:21:58Z",
+      "pr": 17952,
+      "title": "Foth\u2013Leitner: corrected Theorem 5.7 for every n, proved in Lean"
+    },
+    {
       "@id": "./claude-project-thread-cvx9e5/",
       "@type": [
         "prov:Entity",
