@@ -1304,6 +1304,8 @@ import MathlibExt.ModifiedTrace.ClosedGraph
 import MathlibExt.ModifiedTrace.Renormalized
 import MathlibExt.ModifiedTrace.GeerPatureauTuraev
 import MathlibExt.CellularAlgebra
+import MathlibExt.QuantumDilogLemmas
+import BraidKnotOctonion.BarrettWestburyBorel
 import BraidKnotOctonion.MathasPermutationModule
 import BraidKnotOctonion.CompositionCorollary38
 import BraidKnotOctonion.MurphyLemma39
