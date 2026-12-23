@@ -426,6 +426,10 @@
    "claim_id": "s40879-023-00706-0#theorem:3.4",
    "lean_status": "stated",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveCurves.lean:transitive_curves",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean:transitive_cases",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean:exists_isKlein",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourOrder120.lean:IsTransitiveType.exists_isBringModel",
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveWeierstrass.lean:transitive_weierstrass",
     "folio/quantum-observable-universe/lean/MathlibExt/TransitiveWeierstrassSignatures.lean:signature_table",
     "folio/quantum-observable-universe/lean/MathlibExt/TriangleGroupsOrder60And72.lean:no_two_three_nine",
@@ -434,7 +438,7 @@
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean:IsBring.weierstrass_transitive"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Proved: for the function field of a curve of genus g > 2 over an algebraically closed field of characteristic 0, with exactly g^3 - g Weierstrass points permuted transitively by a finite group G, the group order and the ramification indices are one of 14 cases, of genus 3 to 6; three of them, with groups of order 60, 72 and 420, have no group with the required generators; and Bring's curve satisfies the hypotheses. Not proved: that G has those generators, which of the other 11 cases come from a curve, and that this curve is Bring's or Klein's or has automorphism group S_4. Earlier links withdrawn, not this result: `neg_six_admissible`, `weight_constant_of_transitive`.",
+   "lean_note": "Proved: for the function field of a curve of genus g > 2 over an algebraically closed field of characteristic 0, with exactly g^3 - g Weierstrass points permuted transitively by a finite group G, either g = 3 and G is isomorphic to S_4, or g = 3 and the curve is Klein's quartic, or g = 4 and the curve is Bring's curve, or g = 4 and G has order 60. Bring's curve satisfies the hypotheses. Not proved: that the last case gives Bring's curve too, and the link from Riemann surfaces to function fields. In the case S_4 the statement is about G, not the full automorphism group. Earlier links withdrawn, not this result: `neg_six_admissible`, `weight_constant_of_transitive`.",
    "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {

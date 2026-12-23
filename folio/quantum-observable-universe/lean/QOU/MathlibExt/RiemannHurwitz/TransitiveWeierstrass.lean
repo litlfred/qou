@@ -189,11 +189,7 @@ instance (F : IntermediateField k E) (x : F) [Fact (Transcendental k x)]
 field of a curve of genus `g ≥ 3` over an algebraically closed field of characteristic zero, with
 exactly `g³ - g` Weierstrass points. If a finite group `G` of automorphisms permutes them
 transitively, then `|G| = e (g³ - g)`, where `g = 3` and `e = 1`, or `(g, e)` and the ramification
-indices `a, b, c` of the quotient are one of the 13 cases of `triangleCases`.
-
-Cited result: s40879-023-00706-0#theorem:3.4 (part; missing: which of the 14 cases come from a
-curve, that this curve is Bring's or Klein's or has automorphism group `S₄`, and that the
-meromorphic functions on a compact Riemann surface are such a function field) -/
+indices `a, b, c` of the quotient are one of the 13 cases of `triangleCases`. -/
 theorem transitive_weierstrass [IsAlgClosed k] [CharZero k] [Algebra k[X] E]
     [Algebra (RatFunc k) E] [IsScalarTower k[X] (RatFunc k) E] [IsScalarTower k k[X] E]
     [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E]
