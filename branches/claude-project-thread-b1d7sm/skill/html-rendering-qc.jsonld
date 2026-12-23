@@ -1,0 +1,26 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/html-rendering-qc.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-b1d7sm",
+    "sha": "45b0b7c2175b560a4cae6dfa7d991696b53b0d8c",
+    "pr": "claude/project-thread-b1d7sm",
+    "run": "51282531571"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/html-rendering-qc",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "html-rendering-qc",
+      "title": "HTML Rendering QC",
+      "instructionsPath": "skills/local/html-rendering-qc.md",
+      "instructionLines": 103,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

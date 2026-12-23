@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:pre-archimedean-pretzel-237-bloch-class</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pre-archimedean-pretzel-237-bloch-class",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pre-archimedean-pretzel-237-bloch-class",
+  "kind": "proposition",
+  "title": "The $(-2,3,7)$ pretzel saddle is the $5_2$ unit, and its class is minus the $5_2$ class minus a reflection element",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pre-archimedean-five-two-bloch-class",
+    "papers/quantum-observable-universe/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+  ],
+  "cites": [
+    "references/suslin1991",
+    "references/zagier-dilogarithm",
+    "references/garoufalidis-zagier-2024",
+    "references/dupont-sah1982"
+  ],
+  "tags": [
+    "bloch-group",
+    "pretzel-knot",
+    "five-two-knot",
+    "pre-archimedean",
+    "dilogarithm",
+    "state-integral"
+  ],
+  "leanRef": "qou:QOU.Archimedean.PretzelBloch.pretzel_bloch_class_statement",
+  "text": "pre-archimedean-pretzel-237-bloch-class.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-pre-archimedean-pretzel-237-bloch-class/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:pre-archimedean-pretzel-237-bloch-class</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-pre-archimedean-pretzel-237-bloch-class</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:pre-archimedean-pretzel-237-bloch-class">en/quantum-observable-universe/#prop:pre-archimedean-pretzel-237-bloch-class</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.3.194</span> <strong>The <code class="language-math math-inline">(-2,3,7)</code> pretzel saddle is the <code class="language-math math-inline">5_2</code> unit, and its class is minus the <code class="language-math math-inline">5_2</code> class minus a reflection element.</strong> <em>Let <code class="language-math math-inline">F</code> be a nontrivial commutative ring, with <code class="language-math math-inline">\mathcal{P}(F)</code>, <code class="language-math math-inline">\mathcal{B}(F)</code> and <code class="language-math math-inline">\delta[z] = z \wedge (1-z)</code> as in the <a href="../../../../../en/quantum-observable-universe/#prop:pre-archimedean-figure-eight-bloch-class">pre-Archimedean figure-eight class</a>, and let <code class="language-math math-inline">\varepsilon \in F</code> satisfy <code class="language-math math-inline">\varepsilon^3 + \varepsilon^2 = 1</code>, the unit of the <a href="../../../../../en/quantum-observable-universe/#prop:pre-archimedean-five-two-bloch-class"><code class="language-math math-inline">5_2</code> class</a>. Define the pretzel class <code class="language-math math-inline">\mathcal{C}_{\mathrm{pr}}(w) = 2[-w] + [w^2]</code>, read off the dilogarithm terms <code class="language-math math-inline">2\,\mathrm{Li}_2(-e^z) + \mathrm{Li}_2(e^{2z})</code> of the level-2 potential <code class="language-math math-inline">V(z) = z^2 + 2\,\mathrm{Li}_2(-e^z) + \mathrm{Li}_2(e^{2z})</code> of the <code class="language-math math-inline">(-2,3,7)</code> pretzel at <code class="language-math math-inline">x = 1</code>. Then:</em></p>
+<ol>
+<li><em>If <code class="language-math math-inline">w \in F</code> satisfies <code class="language-math math-inline">w = (1+w)^2(1-w)</code>, then <code class="language-math math-inline">w^3 + w^2 - 1 = 0</code>. If instead <code class="language-math math-inline">w = -(1+w)^2(1-w)</code>, then <code class="language-math math-inline">w^3 + w^2 - 2w - 1 = 0</code>.</em></li>
+<li><em><code class="language-math math-inline">\mathcal{C}_{\mathrm{pr}}(\varepsilon) = 2[-\varepsilon] + [\varepsilon^2]</code> lies in <code class="language-math math-inline">\mathcal{B}(F)</code>, and <code class="language-math math-inline">\delta</code> of it vanishes already in <code class="language-math math-inline">\bigwedge^2_{\mathbb{Z}} F^\times</code>.</em></li>
+<li><em><code class="language-math math-inline">6\,\bigl(2[-\varepsilon] + [\varepsilon^2] + 6[\varepsilon]\bigr) = 0</code> in <code class="language-math math-inline">\mathcal{P}(F)</code>. Hence, for a root <code class="language-math math-inline">y</code> of <code class="language-math math-inline">y^3 - 2y^2 + 3y - 1</code> and <code class="language-math math-inline">\varepsilon = y^2 - y + 1</code>, <code class="language-math math-inline">6\,\bigl(\mathcal{C}_{\mathrm{pr}}(\varepsilon) + 3[y]\bigr) = 0</code>.</em></li>
+<li><em>Exactly, <code class="language-math math-inline">2[-\varepsilon] + [\varepsilon^2] + 6[\varepsilon] = -\bigl([\varepsilon] + [1-\varepsilon]\bigr)</code> in <code class="language-math math-inline">\mathcal{P}(F)</code>. Hence <code class="language-math math-inline">\mathcal{C}_{\mathrm{pr}}(\varepsilon) + 3[y] + [\varepsilon] + [1-\varepsilon] = 0</code>: the pretzel class is minus the <code class="language-math math-inline">5_2</code> class, minus the reflection element <code class="language-math math-inline">[\varepsilon] + [1-\varepsilon]</code>.</em></li>
+</ol>
+<p><em>Proof.</em> The point is that the pretzel's geometric saddle is the same unit <code class="language-math math-inline">\varepsilon</code> that carries the <code class="language-math math-inline">5_2</code> class, and every shape that appears is <code class="language-math math-inline">\pm</code> a power of it, so the whole computation stays inside the subgroup of <code class="language-math math-inline">\mathcal{P}(F)</code> spanned by those shapes.</p>
+<p>For item 1, the critical equation <code class="language-math math-inline">V'(z) = 0</code> is <code class="language-math math-inline">2z - 2\log(1+e^z) - 2\log(1-e^{2z}) = 0</code>; exponentiating and taking the square root gives <code class="language-math math-inline">w = \pm(1+w)(1-w^2) = \pm(1+w)^2(1-w)</code> in <code class="language-math math-inline">w = e^z</code>. Expanding, <code class="language-math math-inline">(1+w)^2(1-w) = 1 + w - w^2 - w^3</code>, so the sign <code class="language-math math-inline">+</code> gives <code class="language-math math-inline">w^3 + w^2 - 1 = 0</code> and the sign <code class="language-math math-inline">-</code> gives <code class="language-math math-inline">w^3 + w^2 - 2w - 1 = 0</code>. The first is the cubic of <code class="language-math math-inline">\varepsilon</code>; the second has the three real roots <code class="language-math math-inline">2\cos(2\pi k/7)</code>, the real saddles of the state integral. The exponentiation step is the only analytic input and lies outside the statement, which begins from the polynomial equation.</p>
+<p>For item 2, the cubic gives two identities: <code class="language-math math-inline">1 - \varepsilon^2 = \varepsilon^3</code> (it is the cubic itself) and <code class="language-math math-inline">1 + \varepsilon = \varepsilon^{-2}</code> (multiply <code class="language-math math-inline">\varepsilon^2(1 + \varepsilon) = 1</code> through). So <code class="language-math math-inline">\delta[\varepsilon^2] = 2\varepsilon \wedge 3\varepsilon = 0</code>, exactly as for <code class="language-math math-inline">[\varepsilon]</code> in the <code class="language-math math-inline">5_2</code> proposition. For <code class="language-math math-inline">[-\varepsilon]</code> the shape is <code class="language-math math-inline">(-1)\cdot\varepsilon</code> and its complement is <code class="language-math math-inline">\varepsilon^{-2}</code>, so <code class="language-math math-inline">\delta[-\varepsilon] = \bigl((-1) + \varepsilon\bigr) \wedge (-2\varepsilon) = -2\,\bigl((-1) \wedge \varepsilon\bigr)</code>, and since <code class="language-math math-inline">2\cdot(-1) = 0</code> in <code class="language-math math-inline">F^\times</code> written additively, <code class="language-math math-inline">2\,\delta[-\varepsilon] = 0</code>. This is why the pretzel class carries the coefficient <code class="language-math math-inline">2</code> on <code class="language-math math-inline">[-\varepsilon]</code>: the two terms <code class="language-math math-inline">\mathrm{Li}_2(-e^z)</code> together cancel the sign.</p>
+<p>For item 3, list the twelve shapes <code class="language-math math-inline">z = \pm\varepsilon^k</code> for which <code class="language-math math-inline">1 - z</code> is again <code class="language-math math-inline">\pm</code> a power of <code class="language-math math-inline">\varepsilon</code>: these are <code class="language-math math-inline">\varepsilon^{\pm1}, \varepsilon^{\pm 2}</code>, <code class="language-math math-inline">\varepsilon^{\pm 3}</code>, <code class="language-math math-inline">\varepsilon^{\pm 5}</code>, <code class="language-math math-inline">-\varepsilon^{\pm 1}</code> and <code class="language-math math-inline">-\varepsilon^{\pm 4}</code>. A five-term relation at an admissible pair <code class="language-math math-inline">(x, y)</code> of them, whose five arguments are again among them, is an integer relation among twelve symbols. Eleven such relations, with integer weights, add up to <code class="language-math math-inline">6</code> times <code class="language-math math-inline">2[-\varepsilon] + [\varepsilon^2] + 6[\varepsilon]</code>. For instance, at <code class="language-math math-inline">(x, y) = (-\varepsilon^{-1}, -\varepsilon)</code> the five arguments are <code class="language-math math-inline">-\varepsilon^{-1}, -\varepsilon, \varepsilon^2, \varepsilon, \varepsilon^{-1}</code>, which gives <code class="language-math math-inline">[-\varepsilon^{-1}] + [\varepsilon^2] + [\varepsilon^{-1}] = [-\varepsilon] + [\varepsilon]</code>. Each relation is checked by reducing its five arguments, and the inverses that the relation needs, modulo the cubic; every inverse is again a polynomial in <code class="language-math math-inline">\varepsilon</code> because <code class="language-math math-inline">\varepsilon^{-1} = \varepsilon + \varepsilon^2</code>. The second sentence follows from <code class="language-math math-inline">3[y] = 6[\varepsilon]</code> in the <code class="language-math math-inline">5_2</code> proposition.</p>
+<p>For item 4, the same twelve shapes carry the symbol <code class="language-math math-inline">[\varepsilon] + [1-\varepsilon] = [\varepsilon] + [\varepsilon^5]</code>, since <code class="language-math math-inline">1 - \varepsilon = \varepsilon^5</code>. The same eleven relations as in item 3, with a second set of integer weights, add up to <code class="language-math math-inline">2[-\varepsilon] + [\varepsilon^2] + 7[\varepsilon] + [\varepsilon^5]</code> itself, with no multiplier. One of them, at <code class="language-math math-inline">(x, y) = (\varepsilon^2, \varepsilon^5)</code>, reads <code class="language-math math-inline">[\varepsilon^2] + [\varepsilon^3] + [\varepsilon^2] = 2[\varepsilon^5]</code> and is where the reflection symbol <code class="language-math math-inline">[\varepsilon^5] = [1-\varepsilon]</code> enters. Item 3's weights are six times these, plus a further combination of the same relations that equals <code class="language-math math-inline">-6\,([\varepsilon] + [\varepsilon^5])</code>; so item 3 is item 4 multiplied by <code class="language-math math-inline">6</code>, with the reflection element cancelled. The second sentence again uses <code class="language-math math-inline">3[y] = 6[\varepsilon]</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Remark (not part of the proved statement).</strong> Item 4 identifies the discrepancy between the two classes as the reflection element <code class="language-math math-inline">[x] + [1-x]</code> at <code class="language-math math-inline">x = \varepsilon</code>, the element that Dupont and Sah show is independent of <code class="language-math math-inline">x</code> and of order dividing <code class="language-math math-inline">6</code> in <code class="language-math math-inline">\mathcal{P}</code> of a field <span class="cite" data-keys="dupont-sah1982">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dupont-sah1982/">Dupont and Sah 1982</a>]</span>. Within the twelve shapes, <code class="language-math math-inline">[\varepsilon] + [1-\varepsilon]</code> is a combination of five-term relations only after multiplying by <code class="language-math math-inline">6</code>; whether it vanishes in <code class="language-math math-inline">\mathcal{P}(F)</code> is not decided here. Any homomorphism from <code class="language-math math-inline">\mathcal{P}(F)</code> into a torsion-free group sends the pretzel class to minus the image of the <code class="language-math math-inline">5_2</code> class. With the Bloch–Wigner function at the complex root, this is the archimedean statement that the geometric saddle of the pretzel state integral has volume <code class="language-math math-inline">\mathrm{Vol}(5_2)</code>; the <code class="language-math math-inline">(-2,3,7)</code> pretzel complement and the <code class="language-math math-inline">5_2</code> complement share the cubic field of discriminant <code class="language-math math-inline">-23</code> and the volume <code class="language-math math-inline">2.8281\ldots</code> <span class="cite" data-keys="garoufalidis-zagier-2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-zagier-2024/">Garoufalidis and Zagier 2024</a>]</span>. That archimedean step is not taken here. The identification of the state integral's dilogarithm terms with the symbol <code class="language-math math-inline">\mathcal{C}_{\mathrm{pr}}</code> is the definition, not a theorem about the integral.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:pre-archimedean-pretzel-237-bloch-class</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The $(-2,3,7)$ pretzel saddle is the $5_2$ unit, and its class is minus the $5_2$ class minus a reflection element</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-pre-archimedean-five-two-bloch-class</li><li>papers/quantum-observable-universe/blocks/prop-pre-archimedean-figure-eight-bloch-class</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/suslin1991</li><li>references/zagier-dilogarithm</li><li>references/garoufalidis-zagier-2024</li><li>references/dupont-sah1982</li></ul></dd>
+<dt>tags</dt><dd><ul><li>bloch-group</li><li>pretzel-knot</li><li>five-two-knot</li><li>pre-archimedean</li><li>dilogarithm</li><li>state-integral</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.PretzelBloch.pretzel_bloch_class_statement</dd>
+<dt>text</dt><dd>pre-archimedean-pretzel-237-bloch-class.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,202 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1205.4003v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1205.4003v1#theorem:2",
+   "kind": "theorem",
+   "number": "2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Transcendental.Analysis.BlitvicTwoParameterClt.blitvic_theorem_2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis/BlitvicTwoParameterClt/Theorem2.lean",
+      "line": 36
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2/QOU.Transcendental.Analysis.BlitvicTwoParameterClt.blitvic_theorem_2",
+     "description": {
+      "layer": "L2",
+      "text": "**Blitvić (2014), Theorem 2: the two-parameter non-commutative central limit theorem.** Let\n`μ(i,j)`, `i < j`, be i.i.d. non-vanishing real variables with `E μ = q t⁻¹` and `E μ² = 1`, `t > 0`,\nand let `b` satisfy Condition 2 and the commutation relation (10) with the coefficients filled in from\n`μ` by (8)–(9). Then almost surely every mixed moment of `S_N` of odd length tends to `0`, and every\nmixed moment of length `2n` tends to `∑_V q^{cross V} t^{nest V} ∏ φ(b^{ε(w)} b^{ε(z)})`, summed over\nthe pair partitions `V` of `[2n]`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:hecke-satisfies-blitvic-commutation-and-odd-moments",
+       "title": "Blitvić",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-commutation-and-odd-moments.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:hecke-satisfies-blitvic-commutation-and-odd-moments"
+      },
+      {
+       "label": "prop:hecke-satisfies-blitvic-hypothesis",
+       "title": "The Hecke generators under the Markov trace do not satisfy the hypotheses of Blitvić",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-hypothesis.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:hecke-satisfies-blitvic-hypothesis"
+      }
+     ]
+    }
+   ],
+   "name": "Extended Non-commutative CLT",
+   "pages": "3-5",
+   "section": "Main Results",
+   "sectionFile": "sections/sec-001-11-main-results.md",
+   "excerpt": {
+    "text": "Consider a noncommutative probability space",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1205.4003v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#theorem:2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2",
+    "pages": "3-5",
+    "lean": [
+     {
+      "name": "QOU.Transcendental.Analysis.BlitvicTwoParameterClt.blitvic_theorem_2",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2/QOU.Transcendental.Analysis.BlitvicTwoParameterClt.blitvic_theorem_2"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1205.4003v1#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#corollary:1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "7-12"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "12-15"
+   },
+   {
+    "claim": "arxiv-1205.4003v1#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "15-16"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "none": 9
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 47,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/InjectionStrongLaw",
+     "files": 20,
+     "href": "https://github.com/litlfred/qou/tree/45b0b7c2175b560a4cae6dfa7d991696b53b0d8c/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/InjectionStrongLaw"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis/BlitvicTwoParameterClt",
+     "files": 11,
+     "href": "https://github.com/litlfred/qou/tree/45b0b7c2175b560a4cae6dfa7d991696b53b0d8c/folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis/BlitvicTwoParameterClt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/45b0b7c2175b560a4cae6dfa7d991696b53b0d8c/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/45b0b7c2175b560a4cae6dfa7d991696b53b0d8c/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/45b0b7c2175b560a4cae6dfa7d991696b53b0d8c/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/45b0b7c2175b560a4cae6dfa7d991696b53b0d8c/folio/quantum-observable-universe/lean/QOU/Transcendental"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/45b0b7c2175b560a4cae6dfa7d991696b53b0d8c/folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/45b0b7c2175b560a4cae6dfa7d991696b53b0d8c/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Two-parameter non-commutative Central Limit Theorem",
+  "reference": "blitvic2012-clt",
+  "authors": [
+   "Natasha Blitvić"
+  ],
+  "issued": "2014",
+  "container": "Annales de l'Institut Henri Poincaré, Probabilités et Statistiques",
+  "url": "https://arxiv.org/abs/1205.4003"
+ }
+}
