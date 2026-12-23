@@ -18,11 +18,13 @@ $C = \sum_n (mn)! / \lvert [n]_q! \rvert$. This $C$ is finite: the quotient of c
 $(m(n+1))^m / \lvert [n+1]_q \rvert$, a polynomial over an exponentially growing sequence.
 
 *Item 2, the asymptotics.* Let $P_n = (1-q) \cdots (1-q^n) = (1-q)^n [n]_q!$. The product $(q;q)_\infty$ converges absolutely
-and has no zero factor, so it is not $0$. The $P_n$ are bounded, say by $B$, and
+and has no zero factor, so it is not $0$. The $P_n$ are bounded, for example by
+$B = \prod_{k \geq 1} (1 + \lvert q \rvert^k)$, and
 $\lvert P_n - P_{n+1} \rvert = \lvert P_n \rvert\, \lvert q \rvert^{n+1} \leq B \lvert q \rvert^{n+1}$. Summing the geometric series,
 $\lvert P_n - (q;q)_\infty \rvert \leq B \lvert q \rvert^{n+1} / (1 - \lvert q \rvert)$.
 
-*Item 3.* As $1/[n]_q! = (1-q)^n / P_n$, it is enough to show that
+*Item 3.* As $1/[n]_q! = (1-q)^n / P_n$, the identity $\exp_q(x) = C((1-q)x)$ holds with the series $C$ below, and rescaling $x$ divides the
+radius by $\lvert 1 - q \rvert$. So it is enough to show that
 $$
   C(x) = \sum_{n \geq 0} \frac{x^n}{P_n} \qquad\text{and}\qquad L(x) = \sum_{n \geq 1} \frac{x^n}{1 - q^n}
 $$
