@@ -32,8 +32,18 @@ For a transported `V^j` and a neighbour `V^k` into the same nucleon, with `x = g
 So the starting point and the passage enter through the one number `δ`, which is zero for `c = 1`. `γ(3, 3)` is given in closed form and has
 the factor `h⁴` (`two_three_three`).
 
-Not proved: the sign of `δ` for the production words. Until it is, the sign of a set with two `V³` bonds into one nucleon,
-such as all three pairs of ³H, is known only from the exact computation of the 2026-11-22 audit.
+## 2b. Three nucleons with all three pairs bonded (`NucleonAllPairs.lean`, `NucleonAllPairsSign.lean`)
+
+With the bond from the first to the third nucleon carried over the second, `δ` is computed for every block, so the trace is exact over
+every commutative ring (`tr_all_pairs`). For the production words in convention D and `V³` on every pair, bound minus free is in closed
+form for the four choices of second and third nucleon (`excess_pp`, `excess_pn`, `excess_np`, `excess_nn`). The first nucleon enters by its
+trace only.
+
+For `1 < q` and `q² ≤ 2` the bound trace is above the free one in all four cases (`all_pairs_gt_free`). This range contains the
+paper's `q₀`. So the ruled logarithmic law does not bind ³H or ³He with all three pairs joined this way, now proved in Lean. The
+closed forms have the factors, degrees and crossing points of the 2026-11-22 audit (`q ≈ 1.49` to `1.54`, over), which was computed by another route.
+
+Not proved: the passage under the second nucleon, where the same audit finds crossings at `q ≈ 1.61` to `1.65`, and four nucleons.
 
 ## 3. The photon energy is not a function of the transferred twist (`QOU/Observations/BohrTwistTransfer.lean`)
 
