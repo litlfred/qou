@@ -10,7 +10,7 @@ tags:
     - lean-proof-progress-table
     - reorg-2026-10-04
 created_at: 2026-07-02T16:43:24Z
-updated_at: 2026-12-23T19:00:00Z
+updated_at: 2026-12-23T17:40:00Z
 parent: qou-5vkl
 ---
 
