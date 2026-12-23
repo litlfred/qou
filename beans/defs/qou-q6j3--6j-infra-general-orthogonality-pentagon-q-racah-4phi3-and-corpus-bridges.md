@@ -2,7 +2,7 @@
 # qou-q6j3
 $schema: bean/1.0.0
 title: '6j infra: general orthogonality, Biedenharn-Elliott pentagon, q-Racah 4phi3 identification, and bridges to the existing corpus'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -20,3 +20,6 @@ Not proved in MathlibExt/QuantumSixJ (state of 2026-12-17). Each item is a state
 3. racahSum as the terminating q-Racah 4phi3 in base q^2 (not the aether q). Ref: Kirillov-Reshetikhin 1989, section 5; Koekoek-Lesky-Swarttouw, Hypergeometric Orthogonal Polynomials and Their q-Analogues (2010), section 14.2. Needs a terminating 4phi3 carrier; Mathlib has none.
 4. Bridges on the QOU side (MathlibExt cannot import QOU): qInt delta n = chebU delta n (vacuum-stratum worker has offered it); racahSumB q ... = racahSum (q + q^-1) ... against QOU/MassTheory/RacahSchultenGordon.lean; recoupling (qInt delta 3) against hookF for QOU/StandardModel/N18MixedCableRecouplingDefect.lean (N-table worker, PR #15412, whose F is [[-1,[3]],[1,1]], a sign gauge of hookF).
 5. Audit asked by the coordinator for the owner (2026-12-17): is the q-Askey / 6j thread connected to the spectral-duality / Laplacian thread (QOU/Nuclear/SpectralDualityTransfer.lean, MathlibExt/Electrical/*, docs/audits/2026-12-05-spectral-*)? Test: Leonard pair, 6j as the transition matrix on the (2,1) hook, tridiagonal operator as a fusion-graph Laplacian, star-triangle vs pentagon. Each claim to be marked proved / exact / cited / analogy. Literature section required.
+
+## 2026-12-23 claim (R5-N1, thread "Prove cited quantum-group results in Lean", branch claude/project-thread-ulzdgk after PR 18374)
+Items 1 and 2. Plan: symmetric form of Biedenharn-Elliott in the Racah sums, sum_x (-1)^* [x+1] D(face)D(face)D(face) S S S = D(face) S S with D = [m]![n]![p]!/[m+n+p+1]!. Base: one edge of colour 1 (a three-term contiguous relation of racahSum). Induction on that colour by a sixth vertex: five 4-simplices of the 5-simplex give the sixth. Orthogonality: the case of an edge of colour 0. Then transfer from Z[X] to every commutative ring with the q-integers involved invertible.
