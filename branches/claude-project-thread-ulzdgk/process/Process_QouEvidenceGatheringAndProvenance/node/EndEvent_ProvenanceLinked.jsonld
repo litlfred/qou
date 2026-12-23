@@ -1,0 +1,30 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/node/EndEvent_ProvenanceLinked.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-ulzdgk",
+    "sha": "3c23895fb3ca2c92501b92999578997d8d48d7d8",
+    "pr": "claude/project-thread-ulzdgk",
+    "run": "51400209283"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/node/EndEvent_ProvenanceLinked",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "KG ingested & provenance linked",
+      "nodeKind": "end",
+      "bpmnType": "bpmn:EndEvent",
+      "partOf": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance",
+      "inLane": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance#flow/Flow_7"
+      ],
+      "outgoing": [],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}
