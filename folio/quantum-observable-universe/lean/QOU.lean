@@ -839,6 +839,18 @@ import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import MathlibExt.CupEigenspace
 import MathlibExt.SymplecticLefschetz
+import MathlibExt.AdaptedMetric
+import MathlibExt.BoxIsotopy
+import MathlibExt.LipschitzFlow
+import MathlibExt.ReebMachine
+import MathlibExt.ReebReturnMap
+import MathlibExt.ReebSphere
+import MathlibExt.ReebSpherePerturbed
+import MathlibExt.ReebTuring
+import MathlibExt.ReversibleTapeMachine
+import MathlibExt.SlicePerturbation
+import MathlibExt.TapeBlocks
+import MathlibExt.TimeSlots
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
@@ -4671,6 +4683,7 @@ import QOU.Transcendental.InformationTheory.QCollatz.Definitions
 import QOU.Transcendental.InformationTheory.QCollatz.GeometricMeanContraction
 import QOU.Transcendental.InformationTheory.QCollatz.ContactThresholdLtTwo
 import QOU.Transcendental.InformationTheory.SuspensionTopology
+import QOU.Transcendental.InformationTheory.ReebTuringUndecidable
 import QOU.Transcendental.InformationTheory.TuringSuspensionReal
 import QOU.Transcendental.SolovayKitaev.CommutatorEstimate
 import QOU.Transcendental.SolovayKitaev.NearIdentity
@@ -5646,6 +5659,7 @@ import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation.NormTsumS
 import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation.NormCpowHalfSq
 import QOU.Transcendental.MathlibExt.CompositeEulerMaclaurin
 import QOU.Transcendental.MathlibExt.ConstantOffOnePoint
+import QOU.Transcendental.MathlibExt.BeltramiReebManifold
 import QOU.Transcendental.MathlibExt.ContactManifold
 import QOU.Transcendental.MathlibExt.ContactManifoldR3
 import QOU.Transcendental.MathlibExt.CorrectedTrapezoid
