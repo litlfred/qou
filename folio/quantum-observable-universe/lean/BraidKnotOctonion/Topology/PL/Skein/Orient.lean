@@ -49,7 +49,7 @@ lemma det_ne_of_injective {l : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)} (hl 
     have := congrFun this 2
     simp [ax] at this
 
-lemma straight_det_pos {g : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ)} (h : Straight g) :
+lemma straight_det_pos {g : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ)} (h : StraightMap g) :
     0 < det₃ (g (ax 0)) (g (ax 1)) (g (ax 2)) := by
   let H : ℝ → (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) := fun t => (1 - t) • LinearMap.id + t • g.toLinearMap
   have hH : ∀ t v, H t v = (1 - t) • v + t • g v := fun t v => rfl
