@@ -716,6 +716,11 @@ import MathlibExt.SlotFockTrace
 import MathlibExt.SpinLabelsClassification
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.SymmetricGroupPoincare
+import MathlibExt.TannakaCriterion
+import MathlibExt.TannakaEquivalence
+import MathlibExt.TannakaKrein
+import MathlibExt.TannakaMonoidal
+import MathlibExt.TannakaUniversal
 import MathlibExt.TauRhoHodgeLiftInterface
 import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UqSl2Classification
