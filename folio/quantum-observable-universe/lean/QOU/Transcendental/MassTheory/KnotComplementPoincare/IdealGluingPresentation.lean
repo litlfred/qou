@@ -37,6 +37,6 @@ theorem ideal_gluing_presentation :
     Function.Injective (rileyHolonomy₄₁Of omega_sq_add) ∧
     Function.Injective (rileyHolonomy₅₂ hu₀) :=
   ⟨fun _ _ D hC _ _ φ p h1 h2 h3 h4 => placed_presentation_injective D hC φ p h1 h2 h3 h4,
-    rileyHolonomy₄₁_injective, rileyHolonomy₅₂_injective⟩
+    rileyHolonomy₄₁_injective_free.1, rileyHolonomy₅₂_injective_free.1⟩
 
 end QOU.Archimedean.KnotComplementPoincare

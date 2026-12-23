@@ -34,7 +34,7 @@ theorem borromean_octahedral_tiling :
         κ • stdVertexOf (T.place i) (T.base i) (Real.pi / 2) (Real.pi / 4) m) ∧
     quotientVolume borromeanGroup = ENNReal.ofReal (8 * BlochWigner_lob Complex.I) ∧
     BlochWigner_lob Complex.I = ∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1) ^ 2 := by
-  refine ⟨fun j => PresentedGroup.toGroup.of _, borromeanHolonomyOver_injective.1, ⟨borromeanTiling, fun _ => rfl, fun i m => ?_⟩,
+  refine ⟨fun j => PresentedGroup.toGroup.of _, borromeanHolonomyOver_injective_free.1, ⟨borromeanTiling, fun _ => rfl, fun i m => ?_⟩,
     ?_, ?_⟩
   · have h := exists_affine_placement (z := Complex.I) (by simp) (borCentre i)
       (borCorner i) (by bor_corner_ne i) m
