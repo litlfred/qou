@@ -15,12 +15,11 @@
   "title": "Proof that the Hecke trace radical is the Temperley--Lieb kernel up to $\\theta$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel",
-    "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
-  ],
-  "cites": [
-    "references/jimbo1986",
-    "references/jones1987",
-    "references/wenzl1988"
+    "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
   "text": "hecke-radical-is-tl-kernel-proof.md",
   "provenance": "authored"

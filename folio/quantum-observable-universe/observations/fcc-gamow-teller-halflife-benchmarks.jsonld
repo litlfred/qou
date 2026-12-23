@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Empirical comparison of superallowed $0^+ \\to 0^+$ $\\mathcal{F}t$ and conditional $\\Lambda_{\\mathrm{FCC}}$ nuclear $\\beta^-$ half-lives",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection"
+    "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection",
+    "papers/quantum-observable-universe/blocks/prop-tensor-operator-triangle-selection"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection",
   "cites": [

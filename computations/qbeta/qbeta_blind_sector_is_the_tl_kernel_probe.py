@@ -145,9 +145,9 @@ import qou_substrate.constants as CONST  # noqa: E402
 from hecke_characters import build_seminormal_matrices_mp, partitions_of  # noqa: E402
 from ocneanu_weights import omega_lambda_via_inversion  # noqa: E402
 
-mp.mp.dps = 30
-Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
-Z_D0 = Q0 ** 3 / (Q0 ** 2 + 1)
+with mp.workdps(max(30, mp.mp.dps)):
+    Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
+    Z_D0 = Q0 ** 3 / (Q0 ** 2 + 1)
 FVZM_DETAIL = (
     'qou-fvzm is COMPLETED and its line 18 CLOSES the paragraph that claim rests on: "my reopened form (\'N>=3 is necessary for the >=3-body term, making the N=3-route load-bearing for binding\') is closed -- the route is UNAVAILABLE, not merely hard", and "THE MISSING ADDITIVE TERM IS NOT A HECKE-TRACE OBJECT AT ALL". Moving to N=3 re-weights channels the mass pipeline already evaluates (y_(2,1)/y_(3) = q[2]_q[N-1]_q/[N+2]_q differs at every q), so it is a regression risk, not an opening.'
 )
@@ -168,6 +168,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" qou-i9gk hole 1: the blind sector is the TL kernel, and Step 27's")

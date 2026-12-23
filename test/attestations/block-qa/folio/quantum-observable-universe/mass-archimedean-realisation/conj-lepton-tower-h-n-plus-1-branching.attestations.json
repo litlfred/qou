@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/conj-lepton-tower-h-n-plus-1-branching",
-    "path": "folio/quantum-observable-universe/mass-theory/conj-lepton-tower-h-n-plus-1-branching"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-lepton-tower-h-n-plus-1-branching",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-lepton-tower-h-n-plus-1-branching"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -289,6 +289,42 @@
         "reviewed_at": "2026-12-11T15:11:37.092Z",
         "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
         "evidence": "Case (c), no lean.ref (binding-period-involution-statistic.ts:5-10 provedIn stanley1999 Ch.7, tracking qou-gdvu). Statement (.md) matches the cited inputs: Stanley EC2 Cor 7.21.5 q-hook formula sum_{SYT} q^maj = q^{b(lambda)}[n]!/prod[h] and RSK on involutions with Des(w)=Des(P(w)) (Sagan); the proof block's balanced rewriting (Step 1: [k]=q^{-(k-1)}[k]_{q^2}, sum h = b+b'+n, content=b'-b) is algebraically correct. Independently verified with sympy (own RSK, /tmp/revC/inv.py) for n=1..6: S^bal(n;q) q^{n(n-1)/2} equals the involution statistic sum exactly. Note: bean qou-gdvu is named but no qou-gdvu file exists on origin cat/cat-harness/beans (acc45b61) yet; create it."
+      },
+      {
+        "field_hash": {
+          "md": "8e03332870f4",
+          "ts": "e9d8ef67d5be",
+          "lean": "6b4d0d1f0e5c"
+        },
+        "result": "pass",
+        "evidence": "Narrative: The major-index sum over involutions equals the sum of generic degrees weighted by content, for every n. Lean: binding_period_involution_statistic_general: the same identity for every n over a commutative ring with q a unit. Independent reader 2026-12-23 checked the argument by hand and by exact/symbolic computation; corrections to wording applied.",
+        "notes": "Independent read by a reviewer agent that did not write the text; the wording defects it reported were repaired with its replacement wording.",
+        "reviewed_at": "2026-12-23T05:12:24.000Z",
+        "reviewed_sha": "bf3d4627b38efdea05359c04da268c8b7700bdae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-af49e6f5",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8e03332870f4",
+          "ts": "e9d8ef67d5be",
+          "lean": "6b4d0d1f0e5c"
+        },
+        "result": "pass",
+        "evidence": "Narrative: The major-index sum over involutions equals the sum of generic degrees weighted by content, for every n. Lean: binding_period_involution_statistic_general: the same identity for every n over a commutative ring with q a unit. Independent reader 2026-12-23 checked the argument by hand and by exact/symbolic computation; corrections to wording applied.",
+        "notes": "Independent read by a reviewer agent that did not write the text; the wording defects it reported were repaired with its replacement wording.",
+        "reviewed_at": "2026-12-23T05:12:24.000Z",
+        "reviewed_sha": "bf3d4627b38efdea05359c04da268c8b7700bdae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-af49e6f5",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
