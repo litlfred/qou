@@ -53,9 +53,7 @@ Catalan scale it uses is itself conjectural.
 
 **Comparison boundary.** The measured inputs enter here and only here.
 
-The assembly is implemented in
-the formal derivation
-as `assemble_per_derivation_weights(Z, N)` with hardcoded
+The comparison evaluates the assembly with the
 constants $E_{0,\beta} = 0.78233356$ MeV (CODATA \cite{codata2022} β-decay $Q$),
 $\alpha = m_e \cdot 8G = 3.74446989$ MeV, $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$.
 Across the :refterm[proton]{#categorical-proton}..${}^{9}$Be spectrum (12 atoms):
@@ -82,23 +80,15 @@ total mass, not on binding.
 
 **Open questions.**
 
-1. *$T_4$ binding contribution vanishes empirically.* The
-   evaluation of $T_4$ gives the same value for
-   bound and free configurations, so the differential
-   $T_4^{\rm atom} - T_4^{\rm free} = 0$ identically.  Either
-   $T_4$ is independent of inter-nucleon crossings by
-   construction (in which case it cancels out of the binding
-   formula and contributes only to the total mass via the
-   $Z\,m_{\mathfrak{p}}$ baseline), or the implementation is
-   missing a coupling.  Investigation pending.
-2. *$T_6$ Habiro residue witness coverage.* The
-   `_load_canonical_t6_MeV` helper currently returns 0 for
-   $A \geq 5$ atoms because the Habiro residue witness lacks
-   data for them.  Once populated, $T_6$ will start
-   contributing to the heavier-atom predictions; expect
-   ${\sim}\,$few-keV-level corrections per atom based on the
-   $A \leq 4$ pattern.
-3. *${}^{4}$He outlier (0.525 %).* Largest residual in the spectrum.
-   Worth a focused look — possibly a missing $T_4$ contribution
-   that would manifest only at the doubly-magic ${}^{4}$He
-   configuration.
+1. *Is the $T_4$ binding contribution zero by construction?* The
+   evaluation gives $T_4$ the same value for bound and free
+   configurations, so $T_4^{\rm atom} - T_4^{\rm free} = 0$ there. If
+   $T_4$ does not depend on the inter-nucleon crossings, it cancels out
+   of the binding formula and enters only the total mass, through the
+   $Z\,m_{\mathfrak{p}}$ baseline. That independence is not proved.
+2. *The $T_6$ term for $A \geq 5$.* The Habiro residue has been evaluated
+   only for $A \leq 4$. For the heavier atoms the comparison above sets
+   $T_6 = 0$.
+3. *Why is ${}^{4}$He the largest residual (0.525 %)?* One possibility is
+   a $T_4$ contribution specific to the doubly-magic configuration, which
+   item 1 leaves open.
