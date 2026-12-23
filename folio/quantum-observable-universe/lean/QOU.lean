@@ -511,7 +511,7 @@ import MathlibExt.ShiftRecurrence
 import MathlibExt.EulerCharExactSequence
 import MathlibExt.LinearSimplices
 import MathlibExt.MayerVietorisChains
-import MathlibExt.RelativeChains
+import MathlibExt.AffineRelativeChains
 import MathlibExt.ProjectiveFrame
 import MathlibExt.SimplicialHomotopyChain
 import MathlibExt.SingularHomotopyInvariance
