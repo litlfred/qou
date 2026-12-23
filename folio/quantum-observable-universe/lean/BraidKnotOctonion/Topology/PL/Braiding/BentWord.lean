@@ -27,6 +27,11 @@ the order of the arc levels throughout.
 * `Bridge.qq_one_lt_iff` — on the strip, `Y` is strictly increasing in `y`.
 * `AngRead.not_swaps_of_key` — no pair swaps in a sector where the order on both half-planes is
   the reverse order of one key.
+* `Bridge.BentWord.generic` — **the bent closure of a word is generic**: `Y` is injective on every
+  half-plane; in the first half of each slot exactly the crossing pair swaps, and nowhere else
+  does any pair swap.
+* `Bridge.BentWord.word_eq` — **the bent closure of a word reads the word**: the letter of the
+  first half of slot `s` is the `s`-th crossing, with its sign.
 
 Ring arithmetic and the order of `ℝ`. No `sorry`, no axiom, no empirical input.
 -/
@@ -298,6 +303,165 @@ lemma not_swaps_second (a b : Fin (m + 1)) :
     rw [soth _ h1 h2, soth _ h1' h2'] at e2; linarith
 
 end slot
+
+/-- **From the end of the strip on, the order is the reverse order of the arc levels.** -/
+lemma ray_key {k : ℕ} (hk1 : 2 * w.length ≤ k) (p q : Fin (m + 1))
+    (h : (datS (bB w hc) q k).1 < (datS (bB w hc) p k).1) :
+    lvl (endPerm w p) < lvl (endPerm w q) := by
+  have hm := len_bB_pos w hc
+  by_cases hkK : k ≤ 2 * w.length + 1
+  · rw [Y_strip w hc q hkK, Y_strip w hc p hkK, qq_one_lt_iff hm] at h
+    unfold yS at h
+    rw [min_eq_right hk1, y_even, y_even] at h
+    exact neg_lt_neg_iff.1 h
+  · rw [datS_arc p hkK, datS_arc q hkK] at h
+    exact (rho_inv_lt_iff hm (one_le_lvl _) (one_le_lvl _)).1 h
+
+/-- **No pair swaps in the sectors from the end of the strip on.** -/
+lemma not_swaps_end {k : ℕ} (hk1 : 2 * w.length ≤ k) (hk2 : k < 2 * w.length + 1 + 5)
+    (a b : Fin (m + 1)) :
+    ¬ AngRead.Swaps (2 * w.length + 1 + 5) (endPerm w) (datS (bB w hc)) k a b := by
+  refine AngRead.not_swaps_of_key (fun p => lvl (endPerm w p)) (fun p q h => ?_)
+    (fun p q h => ?_) a b
+  · exact ray_key w hc hk1 p q h
+  · unfold angDataNext at h
+    split_ifs at h with hlt
+    · exact ray_key w hc (by omega) p q h
+    · have hm := len_bB_pos w hc
+      rw [Y_strip w hc _ (by omega), Y_strip w hc _ (by omega), qq_one_lt_iff hm] at h
+      unfold yS at h
+      rw [min_eq_left (by omega), show (0 : ℕ) = 2 * 0 from rfl, y_even, y_even] at h
+      simpa [prefixPerm] using h
+
+/-- **The bent closure of a word is generic.** -/
+theorem generic : AngRead.Generic (2 * w.length + 1 + 5) (endPerm w) (datS (bB w hc)) where
+  inj k hk p q h := inj w hc k hk p q h
+  one k hk p q p' q' h h' := by
+    by_cases hk2 : k < 2 * w.length
+    · rcases Nat.even_or_odd' k with ⟨s, rfl | rfl⟩
+      · have hs : s < w.length := by omega
+        rw [swaps_first_iff w hc hs] at h h'
+        exact ⟨(prefixPerm w s).injective (h.1.trans h'.1.symm),
+          (prefixPerm w s).injective (h.2.trans h'.2.symm)⟩
+      · exact absurd h (not_swaps_second w hc (by omega) p q)
+    · exact absurd h (not_swaps_end w hc (by omega) hk p q)
+
+/-- The number of strands whose position is below `i` is `i`. -/
+lemma card_below (π : Equiv.Perm (Fin (m + 1))) (i : Fin (m + 1)) :
+    (Finset.univ.filter fun q => π q < i).card = i.val := by
+  have : (Finset.univ.filter fun q => π q < i) = (Finset.Iio i).map π.symm.toEmbedding := by
+    ext q; simp
+  rw [this, Finset.card_map, Fin.card_Iio]
+
+section slot2
+
+variable {s : ℕ} (hs : s < w.length)
+
+/-- **The rank of the strand at the lower position of a crossing is that position.** -/
+lemma rank_lo :
+    AngRead.rank (datS (bB w hc)) (2 * s) ((prefixPerm w s).symm (loIdx (w.get ⟨s, hs⟩).gen)) =
+      (w.get ⟨s, hs⟩).gen.val := by
+  have hm := len_bB_pos w hc
+  unfold AngRead.rank
+  have e : (Finset.univ.filter fun q => (datS (bB w hc) ((prefixPerm w s).symm
+      (loIdx (w.get ⟨s, hs⟩).gen)) (2 * s)).1 < (datS (bB w hc) q (2 * s)).1) =
+      Finset.univ.filter fun q => prefixPerm w s q < loIdx (w.get ⟨s, hs⟩).gen := by
+    ext q
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    rw [Y_strip w hc _ (by omega), Y_strip w hc _ (by omega), qq_one_lt_iff hm,
+      yS_even w _ hs.le, yS_even w _ hs.le, Equiv.apply_symm_apply, neg_lt_neg_iff, Fin.lt_def]
+    unfold lvl
+    constructor
+    · intro h; exact_mod_cast (by linarith : ((prefixPerm w s q).val : ℝ) <
+        (loIdx (w.get ⟨s, hs⟩).gen).val)
+    · intro h; have : ((prefixPerm w s q).val : ℝ) < (loIdx (w.get ⟨s, hs⟩).gen).val := by
+        exact_mod_cast h
+      linarith
+  rw [e, card_below]
+  rfl
+
+/-- **The sign of the crossing is read correctly**: the strand at the lower position passes over
+exactly for `σ_i`. -/
+lemma over_lo :
+    AngRead.innerOver (2 * w.length + 1 + 5) (endPerm w) (datS (bB w hc)) (2 * s)
+      ((prefixPerm w s).symm (loIdx (w.get ⟨s, hs⟩).gen))
+      ((prefixPerm w s).symm (hiIdx (w.get ⟨s, hs⟩).gen)) = (w.get ⟨s, hs⟩).positive := by
+  have hm := len_bB_pos w hc
+  have h1 : 2 * s ≤ 2 * w.length + 1 := by omega
+  have h2 : 2 * s + 1 ≤ 2 * w.length + 1 := by omega
+  have hlt : 2 * s + 1 < 2 * w.length + 1 + 5 := by omega
+  unfold AngRead.innerOver angDataNext
+  rw [if_pos hlt, if_pos hlt, datS_strip _ h1, datS_strip _ h1, datS_strip _ h2, datS_strip _ h2,
+    pos_bB, pos_bB, pos_bB, pos_bB]
+  simp only
+  rw [min_eq_left (by omega), min_eq_left (by omega), bentPos_two_mul, bentPos_two_mul,
+    wordPos_two_mul, wordPos_two_mul, y_odd, y_odd]
+  simp only [Equiv.apply_symm_apply]
+  rw [pertYZ_lo hs, pertYZ_hi hs, lvl_lo hs, lvl_hi hs]
+  simp only [one_ne_zero, if_false]
+  unfold det2 qq lam sgn
+  have hl : 0 < 2 * 1 / len (bB w hc) := by positivity
+  cases (w.get ⟨s, hs⟩).positive
+  · simp only [Bool.false_eq_true, if_false, decide_eq_false_iff_not, not_lt]; nlinarith
+  · simp only [if_true, decide_eq_true_eq]; nlinarith
+
+/-- **The letter of the first half of slot `s` is the crossing of the word.** -/
+lemma letter_first :
+    AngRead.letter (M := 2 * w.length + 1 + 5) (σ := endPerm w) (D := datS (bB w hc)) (2 * s) =
+      some ((⟨(w.get ⟨s, hs⟩).gen.val, by have := (w.get ⟨s, hs⟩).gen.isLt; omega⟩ : Fin m),
+        (w.get ⟨s, hs⟩).positive) := by
+  have hsw := (swaps_first_iff w hc hs ((prefixPerm w s).symm (loIdx (w.get ⟨s, hs⟩).gen))
+    ((prefixPerm w s).symm (hiIdx (w.get ⟨s, hs⟩).gen))).2 (by simp)
+  rw [AngRead.letter_of_swaps (generic w hc) (by omega) hsw, over_lo w hc hs]
+  congr 2
+  exact Fin.ext (rank_lo w hc hs)
+
+end slot2
+
+/-- A crossing of a word on `m + 1` strands as a letter. -/
+def toLetter (x : BraidCrossing (m + 1)) : Fin m × Bool :=
+  (⟨x.gen.val, by have := x.gen.isLt; omega⟩, x.positive)
+
+/-- Reading the even places of `range N`. -/
+lemma filterMap_range_even {α : Type*} (l : List α) (N : ℕ) :
+    (List.range N).filterMap (fun k => if k % 2 = 0 then l[k / 2]? else none) =
+      l.take ((N + 1) / 2) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [List.range_succ, List.filterMap_append, ih]
+    rcases Nat.mod_two_eq_zero_or_one N with h | h
+    · have e : (N + 1 + 1) / 2 = (N + 1) / 2 + 1 := by omega
+      have e' : (N + 1) / 2 = N / 2 := by omega
+      rw [e, List.take_succ, e']
+      simp only [List.filterMap_cons, List.filterMap_nil, h, if_true]
+      cases l[N / 2]? <;> rfl
+    · have e : (N + 1 + 1) / 2 = (N + 1) / 2 := by omega
+      rw [e]; simp only [List.filterMap_cons, List.filterMap_nil, h, if_neg one_ne_zero, List.append_nil]
+
+/-- **The bent closure of a word reads the word.** -/
+theorem word_eq :
+    AngRead.word (2 * w.length + 1 + 5) (endPerm w) (datS (bB w hc)) = w.map toLetter := by
+  unfold AngRead.word
+  have hf : ∀ k ∈ List.range (2 * w.length + 1 + 5),
+      AngRead.letter (M := 2 * w.length + 1 + 5) (σ := endPerm w) (D := datS (bB w hc)) k =
+        (fun k => if k % 2 = 0 then (w.map toLetter)[k / 2]? else none) k := by
+    intro k hk
+    rw [List.mem_range] at hk
+    by_cases hk2 : k < 2 * w.length
+    · rcases Nat.even_or_odd' k with ⟨s, rfl | rfl⟩
+      · have hs : s < w.length := by omega
+        rw [letter_first w hc hs]
+        simp [hs, toLetter]
+      · rw [AngRead.letter_of_not _ (not_swaps_second w hc (by omega))]
+        simp
+    · rw [AngRead.letter_of_not _ (not_swaps_end w hc (by omega) hk)]
+      simp only
+      split_ifs
+      · symm; rw [List.getElem?_eq_none]; simp; omega
+      · rfl
+  rw [List.filterMap_congr hf, filterMap_range_even, List.take_of_length_le]
+  simp; omega
 
 end Bridge.BentWord
 
