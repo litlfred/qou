@@ -11,7 +11,7 @@ and `R` a candidate for the action of `f̃` on the basis, with `ε (R x) = ε x 
 **Theorem** (`StringData.f_lead`, `StringData.e_lead`). Assume the bounds of `StringData` for the matrix entries of `E` and `F`. Then
 `f̃ b_x ≡ b_{R x}` modulo `q` times the `S`-span of `b`, `ẽ b_{R x} ≡ b_x`, and `ẽ b_y ≡ 0` if `ε y = 0`.
 
-*Proof.* Let `P_k` be the projection to `F^{(k)} ker E`. We show `P_k b_x ≡ δ_{k, ε x} b_x` by induction on the degree. Let `x` have degree `n`. The
+*Proof.* Let `P_k` be the projection to `F^{(k)} ker E`. We show `P_k b_x ≡ δ_{k, ε x} b_x` by induction on the degree. Let `x` have degree `n` (the height `ht` of its weight). The
 coordinates of `f̃ P_k b_x` at `b_y` are, up to a unit `≡ 1`, `q^k (P_k b_x, E b_y)`. The bounds on `E` give their values modulo `q` if
 `ε y ≤ k`, and also if `ε y = k + 1`, unless `y` is exceptional. If `ε y > k + 1`, then `y = R x'`, the row of `x'` is known by descending induction
 on `k`, and `f̃ P_k b_x` is orthogonal to `f̃ P_{ε x'} b_{x'} ≡ b_y`. So this coordinate is `q` times a combination of the others. An exceptional
@@ -73,6 +73,38 @@ end Sm
 section Strings
 
 variable {V : Type*} [AddCommGroup V] [Module K V]
+
+/-- `E F^{(k+1)} = q^{-k} F^{(k)} + q^{-2(k+1)} F^{(k+1)} E`. -/
+theorem E_dp_aux {q : Kˣ} {F E : Module.End K V} (hu : ∀ n, IsUnit (qInt q (n + 1)))
+    (comm : ∀ x, E (F x) = x + ((q⁻¹ : Kˣ) : K) ^ 2 • F (E x)) (k : ℕ) (x : V) :
+    E (dp q F (k + 1) x) = ((q⁻¹ : Kˣ) : K) ^ k • dp q F k x + ((q⁻¹ : Kˣ) : K) ^ (2 * (k + 1)) • dp q F (k + 1) (E x) := by
+  have hF : ∀ (n : ℕ) y, qInt q (n + 1) • dp q F (n + 1) y = F (dp q F n y) := fun n y => by
+    rw [← LinearMap.smul_apply, qInt_smul_dp hu]; rfl
+  have hc : ∀ n : ℕ, 1 + ((q⁻¹ : Kˣ) : K) ^ (n + 2) * qInt q (n + 1) = ((q⁻¹ : Kˣ) : K) ^ (n + 1) * qInt q (n + 2) := by
+    intro n
+    have h1 := qInt_add (q := q) (n + 1) 1
+    have h2 : (q : K) ^ (n + 1) * ((q⁻¹ : Kˣ) : K) ^ (n + 1) = 1 := by rw [← mul_pow, Units.mul_inv, one_pow]
+    have h3 := qInt_add (q := q) 1 (n + 1)
+    rw [show qInt q 1 = 1 by simp [qInt]] at h1 h3
+    simp only [pow_one, mul_one] at h1 h3
+    rw [show n + 1 + 1 = n + 2 by rfl] at h1
+    rw [show 1 + (n + 1) = n + 2 by omega] at h3
+    rw [h3]; linear_combination -h2
+  induction k with
+  | zero =>
+    have h1 : dp q F (0 + 1) = F := by
+      have := qInt_smul_dp hu F 0
+      simpa using this
+    rw [h1, comm]; simp
+  | succ k ih =>
+    apply (hu (k + 1)).smul_left_cancel.1
+    rw [← map_smul, hF, comm, ih]
+    simp only [map_add, map_smul, smul_add, smul_smul]
+    rw [← hF k x, ← hF (k + 1) (E x)]
+    simp only [smul_smul]
+    have h2 := hc k
+    rw [show k + 1 + 1 = k + 2 by rfl] at *
+    linear_combination (norm := (simp only [pow_succ, pow_mul]; module)) h2 • dp q F (k + 1) x
 
 /-- `E F = q⁻² F E + 1`, `V` is spanned by the `F^{(k)} u` with `E u = 0`, and `f̃`, `ẽ` are Kashiwara's operators. -/
 structure Strings (q : Kˣ) (F E f e : Module.End K V) : Prop where
@@ -175,34 +207,8 @@ theorem Pr_Pr (k j : ℕ) (x : V) : Pr f e k (Pr f e j x) = if j = k then Pr f e
 include hu
 
 theorem E_dp (k : ℕ) (x : V) :
-    E (dp q F (k + 1) x) = ((q⁻¹ : Kˣ) : K) ^ k • dp q F k x + ((q⁻¹ : Kˣ) : K) ^ (2 * (k + 1)) • dp q F (k + 1) (E x) := by
-  have hF : ∀ (n : ℕ) y, qInt q (n + 1) • dp q F (n + 1) y = F (dp q F n y) := fun n y => by
-    rw [← LinearMap.smul_apply, qInt_smul_dp hu]; rfl
-  have hc : ∀ n : ℕ, 1 + ((q⁻¹ : Kˣ) : K) ^ (n + 2) * qInt q (n + 1) = ((q⁻¹ : Kˣ) : K) ^ (n + 1) * qInt q (n + 2) := by
-    intro n
-    have h1 := qInt_add (q := q) (n + 1) 1
-    have h2 : (q : K) ^ (n + 1) * ((q⁻¹ : Kˣ) : K) ^ (n + 1) = 1 := by rw [← mul_pow, Units.mul_inv, one_pow]
-    have h3 := qInt_add (q := q) 1 (n + 1)
-    rw [show qInt q 1 = 1 by simp [qInt]] at h1 h3
-    simp only [pow_one, mul_one] at h1 h3
-    rw [show n + 1 + 1 = n + 2 by rfl] at h1
-    rw [show 1 + (n + 1) = n + 2 by omega] at h3
-    rw [h3]; linear_combination -h2
-  induction k with
-  | zero =>
-    have h1 : dp q F (0 + 1) = F := by
-      have := qInt_smul_dp hu F 0
-      simpa using this
-    rw [h1, H.comm]; simp
-  | succ k ih =>
-    apply (hu (k + 1)).smul_left_cancel.1
-    rw [← map_smul, hF, H.comm, ih]
-    simp only [map_add, map_smul, smul_add, smul_smul]
-    rw [← hF k x, ← hF (k + 1) (E x)]
-    simp only [smul_smul]
-    have h2 := hc k
-    rw [show k + 1 + 1 = k + 2 by rfl] at *
-    linear_combination (norm := (simp only [pow_succ, pow_mul]; module)) h2 • dp q F (k + 1) x
+    E (dp q F (k + 1) x) = ((q⁻¹ : Kˣ) : K) ^ k • dp q F k x + ((q⁻¹ : Kˣ) : K) ^ (2 * (k + 1)) • dp q F (k + 1) (E x) :=
+  E_dp_aux hu H.comm k x
 
 /-- `q^k E P_{k+1} = ẽ P_{k+1}`, in the form `P_k E = q^{-k} ẽ P_{k+1}`. -/
 theorem Pr_E (k : ℕ) (x : V) : Pr f e k (E x) = ((q⁻¹ : Kˣ) : K) ^ k • e (Pr f e (k + 1) x) :=
@@ -242,13 +248,65 @@ theorem Pr_eq_zero {n : ℕ} {x : V} (h : (E ^ n) x = 0) {k : ℕ} (hk : n ≤ k
     rw [H.Pr_succ, h2, map_zero, map_zero]
 
 end Strings
+
+/-- **The operators exist**, given `f̃` and a basis `b (n, m) = F^{(n)} b (0, m)` with `E b (0, m) = 0`. -/
+theorem exists_strings {q : Kˣ} {F E f : Module.End K V} (hu : ∀ n, IsUnit (qInt q (n + 1)))
+    (comm : ∀ x, E (F x) = x + ((q⁻¹ : Kˣ) : K) ^ 2 • F (E x)) {κ : Type*} (b : Module.Basis (ℕ × κ) K V)
+    (hD : ∀ n m, b (n, m) = dp q F n (b (0, m))) (h0 : ∀ m, E (b (0, m)) = 0)
+    (hf : ∀ (k : ℕ) u, E u = 0 → f (dp q F k u) = dp q F (k + 1) u) : ∃ e, Strings q F E f e := by
+  let e : Module.End K V := b.constr K fun c => match c with
+    | (0, _) => 0
+    | (n + 1, m) => b (n, m)
+  let g : Module.End K V := b.constr K fun c => b (c.1 + 1, c.2)
+  let p0 : Module.End K V := b.constr K fun c => match c with
+    | (0, m) => b (0, m)
+    | (_ + 1, _) => 0
+  let T : Kˣ → Module.End K V := fun r => b.constr K fun c => ((r : K) ^ c.1) • b c
+  have e0 : ∀ m, e (b (0, m)) = 0 := fun m => by simp [e]
+  have e1 : ∀ n m, e (b (n + 1, m)) = b (n, m) := fun n m => by simp [e]
+  have T1 : ∀ x, T q (T q⁻¹ x) = x := fun x => by
+    refine LinearMap.congr_fun (b.ext (f₁ := T q * T q⁻¹) (f₂ := 1) fun c => ?_) x
+    simp only [T, Module.End.mul_apply, b.constr_basis, map_smul, smul_smul, ← mul_pow, Units.inv_mul, one_pow, one_smul, Module.End.one_apply]
+  have hE : ∀ x, E x = T q⁻¹ (e x) := fun x => by
+    refine LinearMap.congr_fun (b.ext (f₁ := E) (f₂ := T q⁻¹ * e) fun c => ?_) x
+    obtain ⟨n, m⟩ := c
+    cases n with
+    | zero => rw [h0, Module.End.mul_apply, e0, map_zero]
+    | succ n => rw [hD, E_dp_aux hu comm, h0, map_zero, smul_zero, add_zero, ← hD, ← hD, Module.End.mul_apply, e1]; simp [T]
+  have ez : ∀ u, E u = 0 → e u = 0 := fun u h => by rw [← T1 (e u), ← hE, h, map_zero]
+  have hp : ∀ x, x = p0 x + g (e x) := fun x => by
+    refine LinearMap.congr_fun (b.ext (f₁ := 1) (f₂ := p0 + g * e) fun c => ?_) x
+    obtain ⟨n, m⟩ := c
+    cases n with
+    | zero => rw [LinearMap.add_apply, Module.End.mul_apply, e0, map_zero]; simp [p0]
+    | succ n => rw [LinearMap.add_apply, Module.End.mul_apply, e1]; simp [p0, g]
+  refine ⟨e, comm, fun x => ?_, hf, fun k u h => ?_, ez⟩
+  · have h1 := b.mem_span x
+    refine span_mono ?_ h1
+    rintro _ ⟨⟨n, m⟩, rfl⟩
+    exact ⟨n, b (0, m), h0 m, hD n m⟩
+  · have h1 : u = p0 u := by
+      have h1 := hp u
+      rwa [ez u h, map_zero, add_zero] at h1
+    have h2 : ∀ x, e (dp q F (k + 1) (p0 x)) = dp q F k (p0 x) := fun x => by
+      refine LinearMap.congr_fun (b.ext (f₁ := e * dp q F (k + 1) * p0) (f₂ := dp q F k * p0) fun c => ?_) x
+      obtain ⟨n, m⟩ := c
+      cases n with
+      | zero =>
+        have : p0 (b (0, m)) = b (0, m) := by simp [p0]
+        rw [Module.End.mul_apply, Module.End.mul_apply, Module.End.mul_apply, this, ← hD, ← hD, e1]
+      | succ n =>
+        have : p0 (b (n + 1, m)) = 0 := by simp [p0]
+        simp only [Module.End.mul_apply, this, map_zero]
+    rw [h1]; exact h2 u
+
 end Strings
 
 /-! ### The form -/
 
 section Data
 
-variable {V J : Type*} [DecidableEq J] [AddCommGroup V] [Module K V] (b : Module.Basis J K V) (N : J → K)
+variable {V J W : Type*} [DecidableEq J] [Add W] [AddCommGroup V] [Module K V] (b : Module.Basis J K V) (N : J → K)
 
 /-- The form for which the basis `b` is orthogonal with norms `N`. -/
 noncomputable def pr : V →ₗ[K] V →ₗ[K] K := b.constr K fun c => N c • b.coord c
@@ -301,11 +359,13 @@ theorem cong_of {S : Subring K} {q : Kˣ} {x y : V} (h : ∀ c, Sm S q (b.repr x
 
 /-- The hypotheses on the matrix entries of `E` and `F`. -/
 structure StringData (S : Subring K) (q : Kˣ) (b : Module.Basis J K V) (N : J → K) (F E : Module.End K V) (ε : J → ℕ) (R : J → J)
-    (deg : J → ℕ) : Prop where
+    (wt : J → W) (s : W) (ht : W → ℕ) : Prop where
   norm : ∀ c, Sm S q (N c - 1)
   adj : ∀ x y, b.repr (F (b x)) y * N y = b.repr (E (b y)) x * N x
-  deg_E : ∀ y d, b.repr (E (b y)) d ≠ 0 → deg y = deg d + 1
-  deg_R : ∀ x, deg (R x) = deg x + 1
+  ht_add : ∀ μ, ht (μ + s) = ht μ + 1
+  add_inj : ∀ μ ν : W, μ + s = ν + s → μ = ν
+  wt_E : ∀ y d, b.repr (E (b y)) d ≠ 0 → wt y = wt d + s
+  wt_R : ∀ x, wt (R x) = wt x + s
   eps_R : ∀ x, ε (R x) = ε x + 1
   inj : Function.Injective R
   surj : ∀ y, ε y ≠ 0 → ∃ x, y = R x
@@ -321,9 +381,13 @@ structure StringData (S : Subring K) (q : Kˣ) (b : Module.Basis J K V) (N : J �
 
 namespace StringData
 
-variable {S : Subring K} {q : Kˣ} {F E f e : Module.End K V} {ε : J → ℕ} {R : J → J} {deg : J → ℕ}
-  (D : StringData S q b N F E ε R deg) (H : Strings q F E f e) (hS : AtZero S q)
+variable {S : Subring K} {q : Kˣ} {F E f e : Module.End K V} {ε : J → ℕ} {R : J → J} {wt : J → W} {s : W} {ht : W → ℕ}
+  (D : StringData S q b N F E ε R wt s ht) (H : Strings q F E f e) (hS : AtZero S q)
 include D
+
+theorem deg_E (y d : J) (h : b.repr (E (b y)) d ≠ 0) : ht (wt y) = ht (wt d) + 1 := by rw [D.wt_E y d h, D.ht_add]
+omit [DecidableEq J] in
+theorem deg_R (x : J) : ht (wt (R x)) = ht (wt x) + 1 := by rw [D.wt_R, D.ht_add]
 
 theorem adjoint (x y : V) : pr b N (F x) y = pr b N x (E y) := by
   have := b.ext (f₁ := pr b N ∘ₗ F) (f₂ := (pr b N).compl₂ E) fun c => b.ext fun d => by
@@ -331,7 +395,7 @@ theorem adjoint (x y : V) : pr b N (F x) y = pr b N x (E y) := by
   simpa using LinearMap.congr_fun (LinearMap.congr_fun this x) y
 
 /-- `E` lowers the degree, so it is locally nilpotent. -/
-theorem E_nil (n : ℕ) : ∀ x : V, (∀ c, b.repr x c ≠ 0 → deg c < n) → (E ^ n) x = 0 := by
+theorem E_nil (n : ℕ) : ∀ x : V, (∀ c, b.repr x c ≠ 0 → ht (wt c) < n) → (E ^ n) x = 0 := by
   induction n with
   | zero =>
     intro x h
@@ -402,8 +466,8 @@ theorem dual (k : ℕ) (x y : V) : pr b N x (e (Pr f e (k + 1) y)) = qn q (k + 1
 /-! ### The induction -/
 
 /-- The claim for the projections `P_k b_x`. -/
-def Good (_ : StringData S q b N F E ε R deg) (f e : Module.End K V) (x : J) : Prop :=
-  ∀ k y, Sm S q (b.repr (Pr f e k (b x)) y - if k = ε x ∧ y = x then 1 else 0) ∧ (b.repr (Pr f e k (b x)) y ≠ 0 → deg y = deg x)
+def Good (_ : StringData S q b N F E ε R wt s ht) (f e : Module.End K V) (x : J) : Prop :=
+  ∀ k y, Sm S q (b.repr (Pr f e k (b x)) y - if k = ε x ∧ y = x then 1 else 0) ∧ (b.repr (Pr f e k (b x)) y ≠ 0 → wt y = wt x)
 
 theorem X_eq {x : J} (hx : D.Good f e x) (k : ℕ) (y : J) (hy : ∀ d, (q : K) ^ k * b.repr (E (b y)) d ∈ S) :
     Sm S q ((q : K) ^ k * pr b N (Pr f e k (b x)) (E (b y)) - if k = ε x then (q : K) ^ k * b.repr (E (b y)) x else 0) := by
@@ -433,13 +497,13 @@ theorem row {x : J} (hx : D.Good f e x) (k : ℕ) (y : J) (hy : ∀ d, (q : K) ^
   exact Sm.cancel hS (D.norm y) ht (Sm.cancel hS (D.qn_one H hS k) ht h1)
 
 /-- `f̃ P_k b_x` is homogeneous. -/
-theorem row_deg {x : J} (hx : D.Good f e x) (k : ℕ) (y : J) (h : b.repr (f (Pr f e k (b x))) y ≠ 0) : deg y = deg x + 1 := by
+theorem row_deg {x : J} (hx : D.Good f e x) (k : ℕ) (y : J) (h : b.repr (f (Pr f e k (b x))) y ≠ 0) : wt y = wt x + s := by
   by_contra hd
   apply h
   have h1 : pr b N (Pr f e k (b x)) (E (b y)) = 0 := by
     rw [pr_eq]
     refine Finset.sum_eq_zero fun d hd' => ?_
-    have h2 := D.deg_E y d (Finsupp.mem_support_iff.1 hd')
+    have h2 := D.wt_E y d (Finsupp.mem_support_iff.1 hd')
     have h3 : b.repr (Pr f e k (b x)) d = 0 := by
       by_contra h3; exact hd (by rw [h2, (hx k d).2 h3])
     change _ * (N d * b.repr (Pr f e k (b x)) d) = 0
@@ -454,7 +518,7 @@ theorem row_deg {x : J} (hx : D.Good f e x) (k : ℕ) (y : J) (h : b.repr (f (Pr
   exact u2.mul_right_eq_zero.1 (u1.mul_right_eq_zero.1 h2)
 
 /-- **The rows.** `f̃ P_k b_x ≡ δ_{k, ε x} b_{R x}`. -/
-theorem rows {n : ℕ} (hn : ∀ x, deg x = n → D.Good f e x) (k : ℕ) (x : J) (hx : deg x = n) (y : J) :
+theorem rows {n : ℕ} (hn : ∀ x, ht (wt x) = n → D.Good f e x) (k : ℕ) (x : J) (hx : ht (wt x) = n) (y : J) :
     Sm S q (b.repr (f (Pr f e k (b x))) y - if k = ε x ∧ y = R x then 1 else 0) := by
   -- descending induction on `k`
   induction hm : n + 1 - k using Nat.strong_induction_on generalizing k x y with
@@ -525,7 +589,8 @@ theorem rows {n : ℕ} (hn : ∀ x, deg x = n → D.Good f e x) (k : ℕ) (x : J
     · rw [h0]; exact ⟨0, L.zero_mem, by simp⟩
     obtain ⟨z, rfl⟩ := D.surj y (by omega)
     have h1 := D.row_deg H hS hx' k _ h0
-    rw [D.deg_R] at h1
+    replace h1 := congrArg ht h1
+    rw [D.deg_R, D.ht_add] at h1
     have h2 := D.eps_R z
     have h3 : ∀ c, Sm S q (b.repr (f (Pr f e (ε z) (b z))) c - if c = R z then 1 else 0) := fun c => by
       have := ih (n + 1 - ε z) (by omega) (ε z) z (by omega) c rfl
@@ -626,13 +691,14 @@ theorem rows {n : ℕ} (hn : ∀ x, deg x = n → D.Good f e x) (k : ℕ) (x : J
   rw [show s • (1 : K) = (s : K) * 1 from rfl, mul_one]; exact s.2
 
 /-- The coordinates of `ẽ P_{k+1} b_y`. -/
-theorem e_coord {n : ℕ} (hn : ∀ x, deg x = n → D.Good f e x) (k : ℕ) (y : J) (hy : deg y = n + 1) (d : J) :
+theorem e_coord {n : ℕ} (hn : ∀ x, ht (wt x) = n → D.Good f e x) (k : ℕ) (y : J) (hy : ht (wt y) = n + 1) (d : J) :
     Sm S q (b.repr (e (Pr f e (k + 1) (b y))) d - if k = ε d ∧ y = R d then 1 else 0) ∧
-      (b.repr (e (Pr f e (k + 1) (b y))) d ≠ 0 → deg d = n) := by
+      (b.repr (e (Pr f e (k + 1) (b y))) d ≠ 0 → wt y = wt d + s) := by
   have h1 := D.dual H hS k (b d) (b y)
   rw [pr_left, pr_right] at h1
-  by_cases hd : deg d = n
-  · refine ⟨?_, fun _ => hd⟩
+  by_cases hd : wt y = wt d + s
+  · have hd' : ht (wt d) = n := by rw [hd, D.ht_add] at hy; omega
+    refine ⟨?_, fun _ => hd⟩
     have h01 : (if k = ε d ∧ y = R d then (1 : K) else 0) ∈ S := by
       split_ifs
       · exact S.one_mem
@@ -640,7 +706,7 @@ theorem e_coord {n : ℕ} (hn : ∀ x, deg x = n → D.Good f e x) (k : ℕ) (y 
     refine Sm.cancel hS (D.norm d) h01 ?_
     rw [h1, show ∀ u v g t : K, u * (v * g) - t = u * v * (g - t) + ((u - 1) * v * t + (v - 1) * t) from fun u v g t => by ring]
     have hq : qn q (k + 1) ∈ S := qn_mem hS _
-    exact ((D.rows H hS hn k d hd y).mul_left (S.mul_mem hq (D.N_mem H hS y))).add
+    exact ((D.rows H hS hn k d hd' y).mul_left (S.mul_mem hq (D.N_mem H hS y))).add
       ((((D.qn_one H hS k).mul_right (D.N_mem H hS y)).mul_right h01).add ((D.norm y).mul_right h01))
   · have h2 : b.repr (e (Pr f e (k + 1) (b y))) d = 0 := by
       have h3 : e (Pr f e (k + 1) (b y)) = (q : K) ^ k • Pr f e k (E (b y)) := by
@@ -649,18 +715,20 @@ theorem e_coord {n : ℕ} (hn : ∀ x, deg x = n → D.Good f e x) (k : ℕ) (y 
         Finsupp.smul_apply, Finsupp.finset_sum_apply]
       rw [Finset.sum_eq_zero, smul_zero]
       intro c hc
-      have h4 := D.deg_E y c (Finsupp.mem_support_iff.1 hc)
+      have h4 := D.wt_E y c (Finsupp.mem_support_iff.1 hc)
+      have h7 := D.deg_E y c (Finsupp.mem_support_iff.1 hc)
       rw [map_smul, map_smul, Finsupp.smul_apply]
       by_contra h5
-      exact hd ((hn c (by omega) k d).2 (fun h6 => h5 (by rw [h6, smul_zero])) ▸ (by omega))
+      rw [(hn c (by omega) k d).2 fun h6 => h5 (by rw [h6, smul_zero])] at hd
+      exact hd h4
     rw [h2]
     refine ⟨?_, fun h => absurd rfl h⟩
-    rw [if_neg (by rintro ⟨-, rfl⟩; rw [D.deg_R] at hy; omega), sub_zero]
+    rw [if_neg (by rintro ⟨-, rfl⟩; exact hd (D.wt_R d)), sub_zero]
     exact Sm.zero
 
 /-- `P_k b_x ≡ δ_{k, ε x} b_x` for all `x`. -/
 theorem good (x : J) : D.Good f e x := by
-  induction hn : deg x generalizing x with
+  induction hn : ht (wt x) generalizing x with
   | zero =>
     have h1 : E (b x) = 0 := b.repr.injective (Finsupp.ext fun d => by
       by_contra h; have := D.deg_E x d (by simpa using h); omega)
@@ -686,7 +754,7 @@ theorem good (x : J) : D.Good f e x := by
       · exact S.one_mem
       · exact S.zero_mem
     have key : ∀ k y, Sm S q (b.repr (Pr f e (k + 1) (b x)) y - if k + 1 = ε x ∧ y = x then 1 else 0) ∧
-        (b.repr (Pr f e (k + 1) (b x)) y ≠ 0 → deg y = deg x) := by
+        (b.repr (Pr f e (k + 1) (b x)) y ≠ 0 → wt y = wt x) := by
       intro k y
       have h1 := D.e_coord H hS ih k x hn
       set w := e (Pr f e (k + 1) (b x)) with hw
@@ -700,7 +768,9 @@ theorem good (x : J) : D.Good f e x := by
         have h3 : ∀ d ∈ (b.repr w).support, Sm S q (b.repr w d * b.repr (f (Pr f e k (b d))) y -
             if k = ε d ∧ x = R d then (if k + 1 = ε x ∧ y = x then 1 else 0) else 0) := by
           intro d hd
-          have h4 := (h1 d).2 (Finsupp.mem_support_iff.1 hd)
+          have h4 : ht (wt d) = n := by
+            have h4 := (h1 d).2 (Finsupp.mem_support_iff.1 hd)
+            rw [h4, D.ht_add] at hn; omega
           have h5 := (h1 d).1
           have h6 := D.rows H hS ih k d h4 y
           have h7 : b.repr w d ∈ S := by
@@ -743,8 +813,8 @@ theorem good (x : J) : D.Good f e x := by
         rw [h2] at h3
         obtain ⟨d, hd, h4⟩ := Finset.exists_ne_zero_of_sum_ne_zero h3
         have h5 := (h1 d).2 (Finsupp.mem_support_iff.1 hd)
-        have h6 := D.row_deg H hS (ih d h5) k y (right_ne_zero_of_mul h4)
-        omega
+        have h6 := D.row_deg H hS (ih d (by rw [h5, D.ht_add] at hn; omega)) k y (right_ne_zero_of_mul h4)
+        rw [h5, h6]
     intro k y
     cases k with
     | succ k => exact key k y
@@ -777,6 +847,15 @@ theorem good (x : J) : D.Good f e x := by
         intro k _
         by_contra h5; exact h4 ((key k y).2 h5)
 
+/-- `f̃ b_x` is homogeneous. -/
+theorem f_wt (x y : J) (h : b.repr (f (b x)) y ≠ 0) : wt y = wt x + s := by
+  obtain ⟨m, hm⟩ := H.sum_Pr (b x)
+  have h1 := congrArg (fun v => b.repr (f v) y) (hm m le_rfl)
+  simp only [map_sum, Finsupp.finset_sum_apply] at h1
+  rw [← h1] at h
+  obtain ⟨k, -, h2⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  exact D.row_deg H hS (D.good H hS x) k y h2
+
 /-- **`f̃` acts on the basis by `R`**, modulo `q`. -/
 theorem f_lead (x : J) : Cong q (latt S b) (f (b x)) (b (R x)) := by
   refine cong_of fun y => ?_
@@ -792,6 +871,20 @@ theorem f_lead (x : J) : Cong q (latt S b) (f (b x)) (b (R x)) := by
     rw [Finset.sum_ite_eq', if_pos (Finset.mem_range.2 (by omega))]
   · simp [hy, Ne.symm hy]
 
+/-- The same with the lattice of the weight of `R x`. -/
+theorem f_lead' (x : J) : Lead S q b wt (f (b x)) (R x) := by
+  obtain ⟨z, hz, h1⟩ := D.f_lead H hS x
+  refine ⟨z, ?_, h1⟩
+  rw [← b.linearCombination_repr z, Finsupp.linearCombination_apply]
+  refine sum_mem fun c hc => smul_mem' _ (repr_mem hz c) (subset_span ⟨c, ?_, rfl⟩)
+  by_contra h2
+  have h3 : b.repr (f (b x)) c = 0 := by
+    by_contra h3; exact h2 (by rw [Set.mem_setOf_eq, D.f_wt H hS x c h3, D.wt_R])
+  have h4 := congrArg (fun v => b.repr v c) h1
+  simp only [map_add, map_smul, Finsupp.add_apply, Finsupp.smul_apply, b.repr_self, Finsupp.single_apply, h3, smul_eq_mul] at h4
+  rw [if_neg (by rintro rfl; exact h2 rfl), zero_add] at h4
+  exact Finsupp.mem_support_iff.1 hc (q.isUnit.mul_right_eq_zero.1 h4.symm)
+
 theorem e_coord' (y d : J) : Sm S q (b.repr (e (b y)) d - if y = R d then 1 else 0) := by
   obtain ⟨m, hm⟩ := H.sum_Pr (b y)
   have h0 : e (Pr f e 0 (b y)) = 0 :=
@@ -804,7 +897,7 @@ theorem e_coord' (y d : J) : Sm S q (b.repr (e (b y)) d - if y = R d then 1 else
   rw [Finset.sum_range_succ'] at h1
   simp only [map_add, h0, add_zero, map_sum, Finsupp.finset_sum_apply] at h1
   rw [← h1]
-  by_cases hy : deg y = 0
+  by_cases hy : ht (wt y) = 0
   · have h2 : E (b y) = 0 := b.repr.injective (Finsupp.ext fun d => by
       by_contra h; have := D.deg_E y d (by simpa using h); omega)
     have h3 : ∀ k, Pr f e (k + 1) (b y) = 0 := fun k => by
