@@ -22,6 +22,21 @@
         "reviewed_tree": "53557d5d82e7988bf5fb3263e5bb823ea81735da",
         "evidence": "Rows.Low.unique, unique_left; Rows.exists_strings, total_eq; Rows.Low.restricted_iff, reach_iff; simple_classification_crystal",
         "notes": "Parts 1 to 4 match the Lean statements; e = infinity is e = 0. The identification with B(Lambda_0) is said to be cited, outside the statement."
+      },
+      {
+        "field_hash": {
+          "md": "3942330bde7f",
+          "ts": "9f12ad696006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18549",
+          "version": "v1"
+        },
+        "reviewed_tree": "d16513c0c417af8bcb4b8f0f45c8fb444e7e32e5",
+        "evidence": "MathlibExt/MisraMiwa/{FockSpace,RibbonOperator,SingularVectors,HighestWeightCrystal,HighestWeightSerre,BasicCrystal,BasicSerre,Partition}.lean",
+        "notes": "Each part of the statement and each step of the proof was compared with the Lean theorems named in the author note; hypotheses (commutative ring, unit q in the Jacobson radical of A, e different from 1) agree."
       }
     ]
   }

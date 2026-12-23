@@ -8,6 +8,7 @@ export default conjecture({
     "def:hecke-normal-form",
     "prop:hecke-simple-modules-restricted",
     "prop:restricted-partitions-crystal",
+    "prop:basic-module-crystal-base",
   ],
   cites: [
     "ariki2007finite",
@@ -26,6 +27,7 @@ export default conjecture({
     "audit-flag-13a",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Issue #18549: the identification of the graph with B(Lambda_0) now points at prop:basic-module-crystal-base, proved in Lean. Only the modular branching stays cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Issue #18503: the good-node graph on the labels and its connectedness now point at prop:restricted-partitions-crystal, proved in Lean. The identification with B(Lambda_0) and the modular branching stay cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "The labels of the simple modules now point at prop:hecke-simple-modules-restricted, proved in Lean; the crystal operators on them stay cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-15", body: "Restated (owner card \"All six as proposed\", 2026-12-15; issue #14952; answers the audit verdict FALSE of 2026-11-28): the cited labelling of simple H_n(q)-modules by the depth-n vertices of B(Λ₀) (Ariki 2007 survey Thms 3.27, 3.29, 3.31 at level one; Grojnowski 1999 Thm 14.3) is stated as background; the conjecture is now only that the GS reduction order induces it. The lean.ref to the old carrier, which encoded the false claim that every T_w is highest weight, is dropped. Superseded wording in fsh-guts retired-content/2026-12-15-t2-restatements/." },

@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/prop-observable-mtc-verlinde",
     "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted",
     "papers/quantum-observable-universe/blocks/prop-restricted-partitions-crystal",
+    "papers/quantum-observable-universe/blocks/prop-basic-module-crystal-base",
     "papers/quantum-observable-universe/blocks/prop-truncated-category-every-root",
     "papers/quantum-observable-universe/blocks/prop-tilting-modules-tensor-powers"
   ],
@@ -27,8 +28,7 @@
     "references/kitaev2006",
     "references/nayak2008",
     "references/bakalovkirillov2001",
-    "references/andersen1992",
-    "references/ariki2007finite"
+    "references/andersen1992"
   ],
   "tags": [
     "tier:S",

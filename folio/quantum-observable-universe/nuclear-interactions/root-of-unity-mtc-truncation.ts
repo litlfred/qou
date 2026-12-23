@@ -11,6 +11,7 @@ export default conjecture({
     "prop:observable-mtc-verlinde",
     "prop:hecke-simple-modules-restricted",
     "prop:restricted-partitions-crystal",
+    "prop:basic-module-crystal-base",
     "prop:truncated-category-every-root",
     "prop:tilting-modules-tensor-powers",
   ],
@@ -19,7 +20,6 @@ export default conjecture({
     "nayak2008",
     "bakalovkirillov2001",
     "andersen1992",
-    "ariki2007finite",
   ],
   tags: [
     "tier:S",
@@ -31,6 +31,7 @@ export default conjecture({
     "tilting-modules",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Issue #18549: the identification of the crystal in item 1 with B(Lambda_0) now points at prop:basic-module-crystal-base, proved in Lean, and its citation is dropped. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Issue #18520: the description by tilting modules in item 2 now points at prop:tilting-modules-tensor-powers, proved in Lean. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Issue #18506: item 2 at the roots of unity other than e^{πi/ℓ} now points at prop:truncated-category-every-root, proved in Lean. Only the description by tilting modules stays cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Issue #18503: the good-node description of the labels in item 1 now points at prop:restricted-partitions-crystal, proved in Lean. Only the identification with Kashiwara's B(Lambda_0) stays cited. The conjecture itself is unchanged." },

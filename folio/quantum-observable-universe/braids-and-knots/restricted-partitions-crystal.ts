@@ -10,6 +10,6 @@ export default proposition({
   cites: ["ariki2007finite", "kashiwara1991"],
   tags: ["crystal-graph", "partitions", "root-of-unity", "simple-modules", "hecke-algebra"],
   authorNotes: [
-    { kind: "status", date: "2026-12-23", body: "Issue #18503, bean qou-mmcr. Lean, MathlibExt/MisraMiwa: part 1 is Maya.low_iff with Rows.Low.unique and Rows.Low.unique_left, part 2 is Rows.exists_strings and Rows.total_eq, part 3 is Rows.Low.restricted_iff and Rows.reach_iff. Part 4 is simple_classification_crystal (BraidKnotOctonion/MurphyCrystal.lean). e = infinity is e = 0 in Lean. Not proved: the identification with Kashiwara's B(Lambda_0)." },
+    { kind: "status", date: "2026-12-23", body: "Issue #18503, bean qou-mmcr. Lean, MathlibExt/MisraMiwa: part 1 is Maya.low_iff with Rows.Low.unique and Rows.Low.unique_left, part 2 is Rows.exists_strings and Rows.total_eq, part 3 is Rows.Low.restricted_iff and Rows.reach_iff. Part 4 is simple_classification_crystal (BraidKnotOctonion/MurphyCrystal.lean). e = infinity is e = 0 in Lean. The identification with Kashiwara's B(Lambda_0) is prop:basic-module-crystal-base." },
   ],
 });

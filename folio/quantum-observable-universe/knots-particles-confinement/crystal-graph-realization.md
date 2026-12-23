@@ -4,6 +4,6 @@
 
 **Computational use.** If the conjecture holds, the GS reduction engine on the label side can be replaced by a traversal of the crystal graph, which needs no S-polynomial overlap analysis; the plactic-monoid bridge \cite{lecouvey2007} is the corresponding statement for the Robinson–Schensted side.
 
-The map in the conjecture is not yet defined: its first step is a definition of the map from GS normal forms to simple modules. The labelling in the first paragraph is not part of the conjecture: the labels are [proved here](#prop:hecke-simple-modules-restricted), and so is [the graph that the good nodes define on them](#prop:restricted-partitions-crystal). Cited are the identification of this graph with $B(\Lambda_0)$ and the description of $\tilde e_i$, $\tilde f_i$ by modular branching.
+The map in the conjecture is not yet defined: its first step is a definition of the map from GS normal forms to simple modules. The labelling in the first paragraph is not part of the conjecture: the labels are [proved here](#prop:hecke-simple-modules-restricted), and so are [the graph that the good nodes define on them](#prop:restricted-partitions-crystal) and [the identification of this graph with $B(\Lambda_0)$](#prop:basic-module-crystal-base). Cited is the description of $\tilde e_i$, $\tilde f_i$ by modular branching.
 
 The conjecture replaces a class of brute-force S-polynomial bounds rather than an existing proof.

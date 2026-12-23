@@ -253,6 +253,8 @@ export default chapter({
         "hecke-simple-modules-restricted-proof",
         "restricted-partitions-crystal",
         "restricted-partitions-crystal-proof",
+        "basic-module-crystal-base",
+        "basic-module-crystal-base-proof",
         "hoefsmit-ew-cell-content",
         "hoefsmit-ew-cell-content-table2-data",
         "feynman-eigenbasis-decomposition",
