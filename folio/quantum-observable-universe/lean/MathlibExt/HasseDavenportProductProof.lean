@@ -20,7 +20,7 @@ namespace HasseDavenport
 
 open Finset
 
-variable {F : Type*} [Field F] [Fintype F] {D : Type*} [CommRing D] [IsDomain D]
+variable {F : Type*} [CommRing F] [IsDomain F] [Fintype F] {D : Type*} [CommRing D] [IsDomain D]
 
 /-- A primitive `(q-1)`-th root of unity `ζ` and a generator `g` of `Fˣ` give a character `χ₀`
 with `χ₀ g = ζ`; it has order `q - 1`, and every character is a power of it. -/
@@ -28,6 +28,7 @@ theorem exists_mulChar_generator {ζ : D} (hζ : IsPrimitiveRoot ζ (Fintype.car
     (hg : ∀ x, x ∈ Subgroup.zpowers g) :
     ∃ χ₀ : MulChar F D, χ₀ g = ζ ∧ orderOf χ₀ = Fintype.card F - 1 ∧
       ∀ χ : MulChar F D, ∃ c, χ = χ₀ ^ c := by
+  obtain ⟨_, rfl⟩ := Stickelberger.exists_field F
   have hN : Fintype.card F - 1 ≠ 0 := by have := Fintype.one_lt_card (α := F); omega
   set u : Dˣ := (hζ.isUnit hN).unit
   have hu : (u : D) = ζ := (hζ.isUnit hN).unit_spec
@@ -80,6 +81,7 @@ theorem exists_pow_eq_pow_hasseDavenport [CharZero D] (p : ℕ) [hp : Fact p.Pri
     (hρ : orderOf ρ = n) (h : ∀ j < n, χ * ρ ^ j ≠ 1) :
     ∃ m : ℕ, 0 < m ∧ (∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ) ^ m =
       (gaussSum (χ ^ n) ψ * ∏ j ∈ range (n - 1), gaussSum (ρ ^ (j + 1)) ψ) ^ m := by
+  obtain ⟨_, rfl⟩ := Stickelberger.exists_field F
   have hχn := pow_ne_one_of_mul_pow_ne_one χ hρ h
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := Fˣ)
   obtain ⟨χ₀, -, hχ₀, hall⟩ := exists_mulChar_generator hζ hg

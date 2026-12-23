@@ -163,14 +163,20 @@ theorem even_hasseDavenport {f n K c : ℕ} (hnK : n * K + 1 = 2 ^ f) (hc : c < 
   have hL : ∀ i, ∑ j ∈ range n, Φ ((2 : ℚ) ^ i * ((c + j * K : ℕ) : ℚ) / (2 ^ f - 1)) =
       ∑ j ∈ range n, Φ (z i + ((j * 2 ^ i : ℕ) : ℚ) / n) := fun i =>
     sum_congr rfl fun j _ => by
-      congr 1; simp only [z]; rw [hN]; push_cast; field_simp
+      congr 1; simp only [z]; rw [hN]; push_cast
+      rw [div_add_div _ _ (mul_ne_zero hnq hKq) hnq,
+        div_eq_div_iff (mul_ne_zero hnq hKq) (mul_ne_zero (mul_ne_zero hnq hKq) hnq)]
+      ring
   have hR : ∀ i, ∑ j ∈ range (n - 1), Φ ((2 : ℚ) ^ i * (((j + 1) * K : ℕ) : ℚ) / (2 ^ f - 1)) =
       ∑ j ∈ range n, Φ (0 + ((j * 2 ^ i : ℕ) : ℚ) / n) := fun i => by
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
     rw [sum_range_succ', Nat.add_sub_cancel]
     simp only [Nat.cast_zero, zero_mul, zero_div, add_zero, Φ_zero]
     refine sum_congr rfl fun j _ => ?_
-    congr 1; rw [hN]; push_cast; field_simp; ring
+    congr 1; rw [hN]; push_cast
+    have h1 : (m : ℚ) + 1 ≠ 0 := by positivity
+    rw [zero_add, div_eq_div_iff (mul_ne_zero h1 hKq) h1]
+    ring
   have hM : ∀ i, Φ ((2 : ℚ) ^ i * ((n * c : ℕ) : ℚ) / (2 ^ f - 1)) = Φ (n * z i) := fun i => by
     congr 1; simp only [z]; push_cast; ring
   have hD : ∀ i, ((∑ j ∈ range n, Φ ((2 : ℚ) ^ i * ((c + j * K : ℕ) : ℚ) / (2 ^ f - 1)) -
@@ -199,7 +205,10 @@ theorem even_hasseDavenport {f n K c : ℕ} (hnK : n * K + 1 = 2 ^ f) (hc : c < 
     simp only [hz, mul_div_assoc]
     refine even_sum_floor_sub (k := n * c) ?_
     have : (2 : ℚ) ^ f = (2 ^ f - 1) + 1 := by ring
-    rw [this, hN]; push_cast; field_simp; ring
+    rw [this, hN]; push_cast
+    rw [add_sub_cancel_right, add_mul, one_mul, mul_div_assoc',
+      mul_div_cancel_left₀ _ (mul_ne_zero hnq hKq)]
+    ring
 
 /-! ### The recursion in the last binary digit -/
 
@@ -218,7 +227,9 @@ theorem R_double (f k : ℕ) : R f (2 * k) = R f k := by
   have h1 := sum_range_succ (fun i => Φ ((2 : ℚ) ^ i * k / (2 ^ f - 1))) f
   have h2 := sum_range_succ' (fun i => Φ ((2 : ℚ) ^ i * k / (2 ^ f - 1))) f
   have e : (2 : ℚ) ^ f * k / (2 ^ f - 1) = k / (2 ^ f - 1) + ((k : ℤ) : ℚ) := by
-    field_simp; push_cast; ring
+    push_cast
+    rw [div_add' _ _ _ hN, div_left_inj' hN]
+    ring
   simp only at h1 h2
   rw [e, Φ_add_int] at h1
   simp only [pow_zero, one_mul] at h2
@@ -337,7 +348,7 @@ theorem R_eq_sum_ind {f a : ℕ} (hf : 2 ≤ f) (ha : a < 2 ^ f - 1) :
     rw [hq, ← hN]
     conv_lhs => rw [← hdm]
     rw [Int.cast_natCast, Nat.cast_add, Nat.cast_mul]
-    field_simp
+    rw [div_add' _ _ _ hNq, div_left_inj' hNq]
     ring
   rw [e, Φ_add_int, Φ_div hf (Nat.mod_lt _ hNpos), pow_mul_mod hi' ha]
 

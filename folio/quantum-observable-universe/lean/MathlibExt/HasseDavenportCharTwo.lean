@@ -20,22 +20,21 @@ open Finset
 namespace HasseDavenport
 
 section Witt
-variable (F : Type*) [Field F] [Fintype F] [CharP F 2]
+variable (F : Type*) [CommRing F] [IsDomain F] [Fintype F] [CharP F 2]
 
 local notation "W" => WittVector 2 F
 
 instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
-omit [Fintype F] in
 /-- An odd integer is a unit of `𝕎 F`. -/
 theorem witt_isUnit_odd {m : ℕ} (hm : ¬ 2 ∣ m) : IsUnit ((m : ℕ) : W) := by
+  obtain ⟨_, rfl⟩ := Stickelberger.exists_field F
   refine WittVector.isUnit_of_coeff_zero_ne_zero _ ?_
   have h : ((m : ℕ) : W).coeff 0 = WittVector.constantCoeff ((m : ℕ) : W) := rfl
   rw [h, map_natCast, ← Nat.mod_add_div m 2, show m % 2 = 1 by omega, Nat.cast_add,
     Nat.cast_mul, CharP.cast_eq_zero F 2, zero_mul, add_zero, Nat.cast_one]
   exact one_ne_zero
 
-omit [Fintype F] in
 theorem witt_charZero : CharZero W := by
   refine charZero_of_inj_zero fun n hn => ?_
   by_contra h0
@@ -43,18 +42,19 @@ theorem witt_charZero : CharZero W := by
   rw [Nat.cast_mul, Nat.cast_pow] at hn
   exact mul_ne_zero (pow_ne_zero a (WittVector.p_nonzero 2 F)) (witt_isUnit_odd F hm).ne_zero hn
 
-theorem witt_two_dvd {x : W} (hx : IsLocalRing.residue W x = 0) : ∃ y, x = 2 * y := by
+theorem witt_two_dvd {x : W} (hx : ¬ IsUnit x) : ∃ y, x = 2 * y := by
+  obtain ⟨_, rfl⟩ := Stickelberger.exists_field F
   by_cases h0 : x = 0
   · exact ⟨0, by rw [h0, mul_zero]⟩
   obtain ⟨m, b, rfl⟩ := WittVector.exists_eq_pow_p_mul' x h0
   rcases m with _ | m
   · exfalso
-    rw [pow_zero, one_mul, IsLocalRing.residue_eq_zero_iff] at hx
+    rw [pow_zero, one_mul] at hx
     exact hx b.isUnit
   · exact ⟨(2 : W) ^ m * b, by push_cast; ring⟩
 
-theorem witt_residue_two : IsLocalRing.residue W ((2 : ℕ) : W) = 0 := by
-  rw [IsLocalRing.residue_eq_zero_iff]
+omit [Fintype F] in
+theorem witt_two_not_isUnit : ¬ IsUnit ((2 : ℕ) : W) := by
   intro hu
   have := hu.map (WittVector.constantCoeff (p := 2) (R := F))
   rw [map_natCast, CharP.cast_eq_zero F 2] at this
@@ -62,6 +62,7 @@ theorem witt_residue_two : IsLocalRing.residue W ((2 : ℕ) : W) = 0 := by
 
 omit [CharP F 2] in
 theorem witt_primitiveRoot : ∃ ζ : W, IsPrimitiveRoot ζ (Fintype.card F - 1) := by
+  obtain ⟨_, rfl⟩ := Stickelberger.exists_field F
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := Fˣ)
   have hg' : IsPrimitiveRoot g (Fintype.card F - 1) := by
     have h := IsPrimitiveRoot.orderOf g
@@ -78,19 +79,19 @@ section Transfer
 open Polynomial
 
 /-- A ring homomorphism `ℤ[ζ] → 𝕎 F`, `ζ ↦ ζ'`, injective. -/
-theorem exists_adjoin_hom {K : Type*} [Field K] [CharZero K] {N : ℕ} (hN : 0 < N) {ζ : K}
+theorem exists_adjoin_hom {N : ℕ} (hN : 0 < N) {ζ : ℂ}
     (hζ : IsPrimitiveRoot ζ N) {B : Type*} [CommRing B] [IsDomain B] [CharZero B] {ζ' : B}
     (hζ' : IsPrimitiveRoot ζ' N) :
-    ∃ φ : Algebra.adjoin ℤ ({ζ} : Set K) →+* B, Function.Injective φ := by
+    ∃ φ : Algebra.adjoin ℤ ({ζ} : Set ℂ) →+* B, Function.Injective φ := by
   have hint : IsIntegral ℤ ζ := hζ.isIntegral hN
   let e := minpoly.equivAdjoin hint
   have hroot : eval₂ (Int.castRingHom B) ζ' (minpoly ℤ ζ) = 0 := by
     rw [← cyclotomic_eq_minpoly hζ hN, eval₂_eq_eval_map, map_cyclotomic]
     exact (hζ'.isRoot_cyclotomic hN).eq_zero
-  let φ : Algebra.adjoin ℤ ({ζ} : Set K) →+* B :=
+  let φ : Algebra.adjoin ℤ ({ζ} : Set ℂ) →+* B :=
     (AdjoinRoot.lift (Int.castRingHom B) ζ' hroot).comp (e.symm : _ →+* AdjoinRoot (minpoly ℤ ζ))
   refine ⟨φ, (injective_iff_map_eq_zero φ).2 fun x hx => ?_⟩
-  haveI : Algebra.IsIntegral ℤ (Algebra.adjoin ℤ ({ζ} : Set K)) :=
+  haveI : Algebra.IsIntegral ℤ (Algebra.adjoin ℤ ({ζ} : Set ℂ)) :=
     Algebra.IsIntegral.adjoin fun y hy => by rw [Set.mem_singleton_iff.1 hy]; exact hint
   have hker : RingHom.ker φ = ⊥ := by
     refine Ideal.eq_bot_of_comap_eq_bot (R := ℤ) (eq_bot_iff.2 fun n hn => ?_)
@@ -101,19 +102,20 @@ theorem exists_adjoin_hom {K : Type*} [Field K] [CharZero K] {N : ℕ} (hN : 0 <
 
 open IsLocalRing Stickelberger in
 /-- **Hasse–Davenport for an additive character fixed by Frobenius, characteristic two**, over any
-field of characteristic zero containing the `(q-1)`-th roots of unity. -/
-theorem hasseDavenport_of_frob_two {F : Type*} [Field F] [Fintype F] [CharP F 2] {f : ℕ}
-    (hf : Fintype.card F = 2 ^ f) {K : Type*} [Field K] [CharZero K] {ζ : K}
-    (hζ : IsPrimitiveRoot ζ (Fintype.card F - 1)) {ψ : AddChar F K} (hψ : ψ.IsPrimitive)
-    (hfrob : ∀ x, ψ (x ^ 2) = ψ x) {n : ℕ} (χ ρ : MulChar F K) (hρ : orderOf ρ = n)
+field `ℂ`. -/
+theorem hasseDavenport_of_frob_two {F : Type*} [CommRing F] [IsDomain F] [Fintype F] [CharP F 2]
+    {f : ℕ} (hf : Fintype.card F = 2 ^ f) {ζ : ℂ}
+    (hζ : IsPrimitiveRoot ζ (Fintype.card F - 1)) {ψ : AddChar F ℂ} (hψ : ψ.IsPrimitive)
+    (hfrob : ∀ x, ψ (x ^ 2) = ψ x) {n : ℕ} (χ ρ : MulChar F ℂ) (hρ : orderOf ρ = n)
     (h : ∀ j < n, χ * ρ ^ j ≠ 1) :
     ∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ =
       (χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ := by
+  obtain ⟨_, rfl⟩ := Stickelberger.exists_field F
   have h1q := Fintype.one_lt_card (α := F)
   have hpos : 0 < Fintype.card F - 1 := by omega
   haveI : NeZero (Fintype.card F - 1) := ⟨hpos.ne'⟩
-  set S := Algebra.adjoin ℤ ({ζ} : Set K)
-  let iS : S →+* K := S.val
+  set S := Algebra.adjoin ℤ ({ζ} : Set ℂ)
+  let iS : S →+* ℂ := S.val
   have hinj : Function.Injective iS := Subtype.val_injective
   have hζS : ζ ∈ S := Algebra.self_mem_adjoin_singleton ℤ ζ
   have hpowS : ∀ i : ℕ, ζ ^ i ∈ iS.range := fun i => ⟨⟨ζ ^ i, S.pow_mem hζS i⟩, rfl⟩
@@ -138,8 +140,7 @@ theorem hasseDavenport_of_frob_two {F : Type*} [Field F] [Fintype F] [CharP F 2]
   -- the Witt vectors
   haveI : CharZero (WittVector 2 F) := witt_charZero F
   obtain ⟨ζW, hζW⟩ := witt_primitiveRoot F
-  have hζS' : IsPrimitiveRoot (ζ : K) (Fintype.card F - 1) := hζ
-  obtain ⟨φ, hφ⟩ := exists_adjoin_hom hpos hζS' hζW
+  obtain ⟨φ, hφ⟩ := exists_adjoin_hom hpos hζ hζW
   rw [isPrimitive_iff_comp _ hinj] at hψ
   rw [Stickelberger.orderOf_ringHomComp _ hinj] at hρ
   replace hfrob : ∀ x, ψS (x ^ 2) = ψS x := fun x => hinj (hfrob x)
@@ -149,8 +150,9 @@ theorem hasseDavenport_of_frob_two {F : Type*} [Field F] [Fintype F] [CharP F 2]
       MulChar.ringHomComp_ne_one_iff hinj] at this
   have hR : ∏ j ∈ range n, gaussSum (χS * ρS ^ j) ψS =
       (χS⁻¹ (n : F)) ^ n * gaussSum (χS ^ n) ψS * ∏ j ∈ Ico 1 n, gaussSum (ρS ^ j) ψS := by
-    have key := hasseDavenport_local_two (O := WittVector 2 F) hf (fun x hx => witt_two_dvd F hx)
-      hζW (witt_residue_two F) ((isPrimitive_iff_comp φ hφ ψS).mpr hψ)
+    have key := hasseDavenport_local_two (O := WittVector 2 F) hf
+      (fun x hx => witt_two_dvd F ((IsLocalRing.residue_eq_zero_iff x).1 hx))
+      hζW ((IsLocalRing.residue_eq_zero_iff _).2 (witt_two_not_isUnit F)) ((isPrimitive_iff_comp φ hφ ψS).mpr hψ)
       (fun x => congrArg φ (hfrob x)) (χS.ringHomComp φ)
       (ρS.ringHomComp φ) ((Stickelberger.orderOf_ringHomComp φ hφ ρS).trans hρ) (fun j hj => by
         rw [MulChar.ringHomComp_pow, ← MulChar.ringHomComp_mul,

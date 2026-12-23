@@ -14,11 +14,16 @@ open Finset
 
 namespace FrobeniusAddChar
 
-variable (F : Type*) [Field F] [Fintype F]
+variable (F : Type*) [inst : CommRing F] [IsDomain F] [Fintype F]
+
+omit [Fintype F] in
+theorem exists_field' [Finite F] : ∃ f : Field F, f.toCommRing = inst :=
+  ⟨(Finite.isField_of_domain F).toField, rfl⟩
 
 /-- The trace to the prime field is invariant under Frobenius. -/
 theorem trace_pow_ringChar [Algebra (ZMod (ringChar F)) F] (x : F) :
     Algebra.trace (ZMod (ringChar F)) F (x ^ ringChar F) = Algebra.trace (ZMod (ringChar F)) F x := by
+  obtain ⟨_, rfl⟩ := exists_field' F
   haveI : Fact (ringChar F).Prime := ⟨CharP.char_is_prime F _⟩
   apply (algebraMap (ZMod (ringChar F)) F).injective
   rw [FiniteField.algebraMap_trace_eq_sum_pow, FiniteField.algebraMap_trace_eq_sum_pow,
@@ -39,6 +44,7 @@ theorem trace_pow_ringChar [Algebra (ZMod (ringChar F)) F] (x : F) :
 /-- **A primitive additive character fixed by Frobenius.** -/
 theorem exists_isPrimitive_frob :
     ∃ ψ : AddChar F ℂ, ψ.IsPrimitive ∧ ∀ x, ψ (x ^ ringChar F) = ψ x := by
+  obtain ⟨_, rfl⟩ := exists_field' F
   set p := ringChar F
   haveI : Fact p.Prime := ⟨CharP.char_is_prime F p⟩
   letI : Algebra (ZMod p) F := ZMod.algebra F p

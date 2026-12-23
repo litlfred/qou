@@ -403,6 +403,11 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (4 errors; first: typeclass instance problem is stuck, it is often due to metavariables FiniteDimensional ?m.240 ?m.241 /home/us). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "MathlibExt/CyclotomicDegree.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hasse-davenport-stickelberger (bean qou-hdp1)",
+   "reason": "Hand-reviewed 2026-12-23: the file computes the degree [Q(zeta_N):Q] = phi(N) of the intermediate field Q(zeta) and compares it with the degree of Q(zeta eta); IntermediateField, Module.finrank over Q and the Q-algebra structure all need a field of characteristic zero. Its only caller (HasseDavenportRootOfUnity) works over a domain and passes to FractionRing itself."
+  },
   "MathlibExt/Electrical/CartanMaxwellContinuumLimit.lean": {
    "field-class": 16,
    "field-tactic": 24,
