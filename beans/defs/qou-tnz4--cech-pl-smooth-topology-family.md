@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-23T16:54:23Z
+updated_at: 2026-12-23T22:21:53Z
 parent: qou-tnz0
 ---
 
@@ -56,3 +56,6 @@ PR 17629 is on main. The third batch, PR 17663, is with the merge steward.
 
 ## 2026-12-23 state
 18175, 18220 and 18269 merged. 18422 with the merge steward. 18446 (word layer over ordered commutative rings) has 14 base-ring crossings: helper files over an ordered field, used through the fraction field. Owner card open: admit them tied to this bean, or rewrite without division. Keep this bean open until those files drain.
+
+## 2026-12-23 PR 18446 admitted
+18422 merged. Owner card tap 21:53Z, "Allow the 14 files": the Angular*/Sector* helper files over an ordered field are in base-ring-exceptions.json, tied to this bean; they still have to drain (restate without division). PR 18446 is with the merge steward.
