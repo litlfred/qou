@@ -2,7 +2,8 @@ import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.TendstoInChart
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.ExistsLogOnBall
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.PuncturedConst
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.InChartChange
-import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.ChartAtSymmChartPoint
+import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.SectionDefs
+import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.Analysis.Complex.HasPrimitives
 import Mathlib.Analysis.Analytic.IsolatedZeros
@@ -46,7 +47,7 @@ theorem exists_localForm [T2Space M] [IsManifold 𝓘(ℂ) ∞ M] {S T : Set M} 
   have off : ∀ w ∈ ball (chartPoint p) r, (chartAt ℂ p).symm w ∉ S := by
     intro w hw
     by_cases h1 : w = chartPoint p
-    · rw [h1, chartAt_symm_chartPoint]; exact hp
+    · rw [h1, chartPoint, OpenPartialHomeomorph.left_inv _ (mem_chart_source ℂ _)]; exact hp
     · exact fun h2 => offT w hw h1 (hST h2)
   have dl : ∀ w ∈ ball (chartPoint p) r, DifferentiableAt ℂ (inChart p l) w := fun w hw => by
     obtain ⟨τ, h1⟩ := inChart_change p (hb w hw).1
@@ -109,7 +110,7 @@ theorem exists_localForm [T2Space M] [IsManifold 𝓘(ℂ) ∞ M] {S T : Set M} 
     by_cases h2 : w = chartPoint p
     · subst h2
       have hpT := h1.resolve_left (fun h => h rfl)
-      have hc := (hG _ hw (by rw [chartAt_symm_chartPoint]; exact hpT)).continuousAt
+      have hc := (hG _ hw (by rw [chartPoint, OpenPartialHomeomorph.left_inv _ (mem_chart_source ℂ _)]; exact hpT)).continuousAt
       refine tendsto_nhds_unique (hc.tendsto.mono_left nhdsWithin_le_nhds) (tendsto_const_nhds.congr' (f₁ :=
           fun _ => C) (l₁ := 𝓝[≠] (chartPoint p)) ?_)
       filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (ball_mem_nhds _ hr)] with v h3 h4

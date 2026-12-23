@@ -1,4 +1,5 @@
-import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.ChartAtSymmChartPoint
+import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.SectionDefs
+import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.TurnsLog
 
 /-!
@@ -28,7 +29,7 @@ theorem LocalForm.rep {S T : Set M} {N : ℕ} {l m : M → ℂ} {Φ : M → ℂ 
   have hq := D.eq w hw
   have nT : (chartAt ℂ p).symm w ∉ T := by
     by_cases h1 : w = chartPoint p
-    · rw [h1, chartAt_symm_chartPoint]; exact hT.resolve_left fun h => h h1
+    · rw [h1, chartPoint, OpenPartialHomeomorph.left_inv _ (mem_chart_source ℂ _)]; exact hT.resolve_left fun h => h h1
     · exact D.offT w hw h1
   have := h.shift _ nT (q w) hq (turns (u - q w))
   rw [← turns_log (m0 _ (D.off w hw)) hu hq, add_sub_cancel] at this

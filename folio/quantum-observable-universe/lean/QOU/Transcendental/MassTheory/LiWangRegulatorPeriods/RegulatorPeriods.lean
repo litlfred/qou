@@ -32,7 +32,8 @@ killed by `N` over the complement of a larger finite set `T`. -/
 theorem regulator_periods [T2Space M] [IsManifold 𝓘(ℂ) ∞ M] {U V : TopologicalSpace.Opens M} (hU : ((U :
     Set M)ᶜ).Finite)
     (hV : ((V : Set M)ᶜ).Finite) (hVU : V ≤ U) {l m : U → ℂ} (hl : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) l)
-    (hm : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) m) (l0 : ∀ y, l y ≠ 0) (m0 : ∀ y, m y ≠ 0) {N : ℕ} (hN : 0 < N) {f g :
+    (hm : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) m) (l0 : ∀ y, l y ≠ 0) (m0 : ∀ y, m y ≠ 0)
+    {l' m' : M → ℂ} (el : ∀ y : U, l' y = l y) (em : ∀ y : U, m' y = m y) {N : ℕ} (hN : 0 < N) {f g :
         HoloUnits V}
     (hf : ∀ y : V, (f.1 y : ℂ) = l ⟨y, hVU y.2⟩) (hg : ∀ y : V, (g.1 y : ℂ) = m ⟨y, hVU y.2⟩)
     (hs : N • (Additive.ofMul f ⊗ₜ[ℤ] Additive.ofMul g) ∈ steinberg V) {γ : ℝ → U} (hγ : Continuous γ)
@@ -41,11 +42,6 @@ theorem regulator_periods [T2Space M] [IsManifold 𝓘(ℂ) ∞ M] {U V : Topolo
         (γ t)) (Icc 0 1)) :
     etaPeriod (fun t => l (γ t)) (fun t => m (γ t)) = 0 ∧
     ∃ k : ℤ, xiPeriod (fun t => l (γ t)) (fun t => m (γ t)) / (4 * Real.pi ^ 2) = (k : ℝ) / N := by
-  classical
-  let l' : M → ℂ := fun y => if h : y ∈ U then l ⟨y, h⟩ else 1
-  let m' : M → ℂ := fun y => if h : y ∈ U then m ⟨y, h⟩ else 1
-  have el : ∀ y : U, l' y = l y := fun y => dif_pos y.2
-  have em : ∀ y : U, m' y = m y := fun y => dif_pos y.2
   obtain ⟨Φ, hΦ⟩ := exists_flat_section hs
   obtain ⟨Ψ, hΨ⟩ := flatOff_of_section hΦ (l := l') (m := m') (fun y => by rw [hf]; exact el ⟨y, hVU y.2⟩)
     fun y => by rw [hg]; exact em ⟨y, hVU y.2⟩

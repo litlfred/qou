@@ -26,7 +26,8 @@ theorem flatOff_of_section {U : TopologicalSpace.Opens M} {N : ℕ} {f g : HoloU
     (HoloUnits U → ℂ) → ℂˣ}
     (h : IsSection (N • symb f g) Φ) {l m : M → ℂ} (hl : ∀ y : U, l y = f.1 y) (hm : ∀ y : U, m y = g.1 y) :
     ∃ Ψ, FlatOff (U : Set M)ᶜ N l m Ψ := by
-  classical
+  obtain ⟨_⟩ : Nonempty (DecidableEq (HoloUnits U)) := inferInstance
+  obtain ⟨_⟩ : Nonempty (DecidablePred (· ∈ U)) := inferInstance
   let Λ : U → ℂ → HoloUnits U → ℂ := fun y u => Function.update (fun a => log (a.1 y)) g u
   have hΛ : ∀ (y : U) u, exp u = m y → IsLog y (Λ y u) := fun y u hu a => by
     by_cases ha : a = g

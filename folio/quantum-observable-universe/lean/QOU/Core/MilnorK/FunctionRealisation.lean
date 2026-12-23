@@ -19,7 +19,7 @@ namespace QOU.Core.MilnorK
 open MvPolynomial
 open scoped TensorProduct
 
-variable {F : Type*} [Field F] (P : Ideal (MvPolynomial (Fin 2) F)) [P.IsPrime]
+variable {F : Type*} [CommRing F] [IsDomain F] (P : Ideal (MvPolynomial (Fin 2) F)) [P.IsPrime]
 
 /-- the class of a polynomial in the function field of the component -/
 noncomputable abbrev mkK (p : MvPolynomial (Fin 2) F) : FractionRing (MvPolynomial (Fin 2) F ⧸ P) :=

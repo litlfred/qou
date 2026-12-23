@@ -47,7 +47,7 @@ theorem steinbergSection_hasDerivAt {B : ℂ → ℂ} {y : ℂ} (h0 : y ≠ 0) (
     have hE : (fun z => steinbergSection z (B z)) =ᶠ[𝓝 y] fun z => exp (cLiTwoExt z / (2 * Real.pi * I))
         * z ^ (-n) := by
       filter_upwards [hw, isOpen_notCut_set.mem_nhds hc] with z h3 h4
-      rw [steinbergSection, if_pos h4, steinbergMain, h3]
+      rw [steinbergSection, if_pos (mem_notCut_iff.1 h4), steinbergMain, h3]
     have d1 := ((hasDerivAt_cLiTwoExt' hc h0).div_const (2 * Real.pi * I)).cexp.mul (hasDerivAt_zpow (-n) y
         (Or.inl h0))
     refine (d1.congr_of_eventuallyEq hE).congr_deriv ?_

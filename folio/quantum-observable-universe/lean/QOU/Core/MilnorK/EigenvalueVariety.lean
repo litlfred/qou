@@ -19,7 +19,7 @@ universe u
 namespace QOU.Core.MilnorK
 open SL2 MvPolynomial
 
-variable (𝕜 : Type u) [Field 𝕜] {n : ℕ} (β : BraidClosure n) (lw mw : FreeGroup (Fin n))
+variable (𝕜 : Type u) [CommRing 𝕜] {n : ℕ} (β : BraidClosure n) (lw mw : FreeGroup (Fin n))
 
 /-- the ring of the entries of `n` matrices -/
 abbrev Coords := MvPolynomial (Fin n × Fin 4) 𝕜

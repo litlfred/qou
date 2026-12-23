@@ -30,10 +30,10 @@ noncomputable def steinbergInverted (z b : ℂ) : ℂ :=
   exp (-((b - log (1 - z⁻¹)) * log z - log z ^ 2 / 2 - Real.pi ^ 2 / 2 + Real.pi ^ 2 / 6 + cLiTwoExt z⁻¹) /
     (2 * Real.pi * I))
 
-open Classical in
-/-- The flat section of the Steinberg symbol `(z, 1 - z)`. -/
+/-- The flat section of the Steinberg symbol `(z, 1 - z)`: `steinbergMain` off the cut `[1, ∞)`
+(where `z ∈ notCut`, that is `Im z ≠ 0 ∨ Re z < 1`), `steinbergInverted` on it. -/
 noncomputable def steinbergSection (z b : ℂ) : ℂ :=
-    if z ∈ notCut then steinbergMain z b else steinbergInverted z b
+    if z.im ≠ 0 ∨ z.re < 1 then steinbergMain z b else steinbergInverted z b
 
 /-- The integer `a / 2πi`. -/
 noncomputable def turns (a : ℂ) : ℤ := round (a / (2 * Real.pi * I)).re

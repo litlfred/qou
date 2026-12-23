@@ -28,7 +28,8 @@ theorem exists_flatOff_extension [T2Space M] [IsManifold 𝓘(ℂ) ∞ M] {S T :
     (hm : ∀ y ∉ S, DifferentiableAt ℂ (inChart y m) (chartPoint y)) (l0 : ∀ y ∉ S, l y ≠ 0) (m0 : ∀ y ∉ S,
         m y ≠ 0)
     (h : FlatOff T N l m Φ) : ∃ Φ', FlatOff S N l m Φ' := by
-  classical
+  obtain ⟨_⟩ : Nonempty (DecidablePred (· ∈ T)) := inferInstance
+  obtain ⟨_⟩ : Nonempty (DecidablePred (· ∈ S)) := inferInstance
   have D := fun (p : M) (hp : p ∉ S) => exists_localForm hT hST hl hm l0 m0 h hp
   choose r q P C D using D
   let Φ' : M → ℂ → ℂ := fun y u => if h : y ∈ T ∧ y ∉ S then

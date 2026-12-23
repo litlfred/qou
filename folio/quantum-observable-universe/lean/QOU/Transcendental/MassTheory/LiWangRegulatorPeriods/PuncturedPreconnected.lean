@@ -18,7 +18,7 @@ namespace QOU.MassTheory.LiWangRegulatorPeriods
 open Filter Topology Complex Metric
 
 /-- A punctured disc is connected. -/
-theorem punctured_preconnected (c : ℂ) (r : ℝ) : IsPreconnected (ball c r \ {c}) := by
+theorem punctured_preconnected (c : ℂ) (r : ℝ) : IsPreconnected (Metric.ball c r \ {c}) := by
   rcases le_or_gt r 0 with h | hr
   · rw [ball_eq_empty.2 h, Set.empty_diff]; exact isPreconnected_empty
   have h : ball c r \ {c} = (fun z => c + exp z) '' {z | z.re < Real.log r} := by

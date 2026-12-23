@@ -39,7 +39,7 @@ theorem liWangThm33 (Y : APolynomialCurveComponent) : LiWangThm33 Y := by
     regulator_periods (U := Y.Yh) (V := ⟨(↑T : Set Y.Ytilde)ᶜ, T.finite_toSet.isClosed.isOpen_compl⟩)
       (by change ((↑Y.S : Set Y.Ytilde)ᶜᶜ).Finite; rw [compl_compl]; exact Y.S.finite_toSet)
       (by change ((↑T : Set Y.Ytilde)ᶜᶜ).Finite; rw [compl_compl]; exact T.finite_toSet)
-      (fun _ hy h => hy (hT h)) Y.l_holo Y.m_holo Y.l_ne_zero Y.m_ne_zero hpos
+      (fun _ hy h => hy (hT h)) Y.l_holo Y.m_holo Y.l_ne_zero Y.m_ne_zero Y.lTot_eq Y.mTot_eq hpos
       (fun y => (hf y).trans (Y.lTot_eq ⟨y.1, fun h => y.2 (hT h)⟩))
       (fun y => (hg y).trans (Y.mTot_eq ⟨y.1, fun h => y.2 (hT h)⟩)) hs h.1
       (h.2.2.1.trans h.2.1.symm) (by rw [h.2.1]; exact Y.m_t0) h.2.2.2.1 h.2.2.2.2
