@@ -2,7 +2,7 @@
 # qou-86jb
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:drinfeld-kohno-theorem (provedIn kassel1995)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-23T04:11:42Z
+updated_at: 2026-12-23T13:55:00Z
 ---
 
 Block `prop:drinfeld-kohno-theorem` (folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem.ts) is provedIn `kassel1995` (Thm. XIX.4.2 (after Kohno 1987 and Drinfeld 1990)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-86jb"]`.
@@ -54,3 +54,6 @@ Strangler debt: kzBlock_conj_cabledJimbo and kzBlock_conj_alg are close to speci
 ## 2026-12-23 — PR #18094
 
 `KZHolonomy.Cabling.drinfeld_kohno` (every finite-dimensional sl_2-module) is in PR #18094. Owner card tap 2026-12-23 07:22Z: "Open it, merge when checks pass" (DR-2417). Close after the merge.
+
+## 2026-12-23 - closed
+PR #18094 merged at 13:50:48Z (69fd273de97). Evidence: `KZHolonomy.Cabling.drinfeld_kohno`, the ref of `prop:drinfeld-kohno-theorem`, validation leanok; axioms propext, Classical.choice, Quot.sound; no sorry.
