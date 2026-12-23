@@ -206,10 +206,11 @@ lemma bu_support {p : H3} (h : bu p ≠ 0) : ch p < 1 + 1 / 4096 := by
   by_contra h1
   exact h (smoothTransition.zero_of_nonpos (by linarith [not_lt.1 h1]))
 
-lemma hasCompactSupport_bu : HasCompactSupport bu :=
+lemma isCompact_tsupport_bu : IsCompact (tsupport bu) :=
   HasCompactSupport.intro (isCompact_ch_le (1 + 1 / 4096)) fun x hx => by by_contra h; exact hx (bu_support h).le
 
-lemma hasCompactSupport_bf (i : Fin 3) : HasCompactSupport (bf i) := hasCompactSupport_bu.smul_right
+lemma hasCompactSupport_bf (i : Fin 3) : HasCompactSupport (bf i) :=
+  HasCompactSupport.smul_right (f := bu) isCompact_tsupport_bu
 
 lemma norm_bas (i : Fin 3) : ‖bas i‖ = 1 := by simp [bas]
 
@@ -238,7 +239,7 @@ lemma BS_bf_lower : ∃ κ : ℝ, 0 < κ ∧ ∀ (i : Fin 3) (y : H3), 8 ≤ ch 
   have cb := (cdiff_bu 1).continuous
   have hI : 0 < ∫ p, bu p ∂vol := by
     haveI := vol_isOpenPos
-    refine (integral_pos_iff_support_of_nonneg (fun p => smoothTransition.nonneg _) (cb.integrable_of_hasCompactSupport hasCompactSupport_bu)).2 ?_
+    refine (integral_pos_iff_support_of_nonneg (fun p => smoothTransition.nonneg _) (cb.integrable_of_hasCompactSupport isCompact_tsupport_bu)).2 ?_
     refine (cb.isOpen_support).measure_pos vol ⟨1, ?_⟩
     rw [Function.mem_support, bu, ch_one]
     exact (smoothTransition.pos_of_pos (by norm_num)).ne'
@@ -296,7 +297,7 @@ lemma BS_bf_lower : ∃ κ : ℝ, 0 < κ ∧ ∀ (i : Fin 3) (y : H3), 8 ≤ ch 
     rw [div_eq_mul_one_div, mul_comm]
     exact mul_le_mul_of_nonneg_right (h7.trans h5) (bu0 _)
   have cby : Continuous fun x => bu (y * x) := cb.comp (continuous_const.mul continuous_id)
-  have ib : Integrable (fun x => bu (y * x)) vol := cby.integrable_of_hasCompactSupport (isCompact_tsupport_mul hasCompactSupport_bu y)
+  have ib : Integrable (fun x => bu (y * x)) vol := cby.integrable_of_hasCompactSupport (isCompact_tsupport_mul isCompact_tsupport_bu y)
   have iw : Integrable w vol := (ib.const_mul 2).mono' ((aesm_of_continuousOn continuousOn_kp).mul cby.aestronglyMeasurable)
     (Eventually.of_forall fun x => by rw [Real.norm_of_nonneg (w1 x).1]; exact (w1 x).2.1)
   have hs := hasCompactSupport_bf i
