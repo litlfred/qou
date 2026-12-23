@@ -78,7 +78,8 @@ def y_series(n=NMAX):
     return sum(q ** C2(k) * x ** k for k in range(n + 1))
 
 
-def trunc(e, n=NMAX, var=x):
+def mod_var_ord(e, n=NMAX, var=x):
+    """Exact projection into the quotient ring Q(q)[var]/(var^{n+1})."""
     e = sp.expand(e)
     return sum(e.coeff(var, k) * var ** k for k in range(n + 1))
 
@@ -107,8 +108,8 @@ def main() -> int:
     inner = x ** 2 * f(q * x) - f(x)                       # (x^2 s - 1) f
     outer = x * inner.subs(x, q * x) - inner               # (x s - 1) inner
     fact_ok = sp.simplify(sp.expand(outer - Delta(f(x)))) == 0
-    Y = trunc(y_series() ** 2)
-    res = trunc(Delta(Y), NMAX - 3)
+    Y = mod_var_ord(y_series() ** 2)
+    res = mod_var_ord(Delta(Y), NMAX - 3)
     a_ok = fact_ok and sp.simplify(res - (1 + x)) == 0
     print(f"A  factorization {fact_ok}; Delta Y = 1 + x through x^{NMAX-3}: {a_ok}")
 
@@ -118,21 +119,30 @@ def main() -> int:
     b_ok = all(sp.simplify(a - b) == 0 for a, b in zip(bY, rhs))
     print(f"B  B(Y)_n = sum_k q^(-k(n-k)) (product rule with B(y)=1/(1-xi)): {b_ok}")
 
-    # C
+    # C: Exact q-binomial coefficient remainder bound for prod_{n=0}^{N_prod-1} (1 - Q^{-n} xi).
+    # By the q-binomial theorem, coeff(xi^k) = (-1)^k Q^{-C(k,2)} (Q^{-N_prod}; Q^{-1})_k / (Q^{-1}; Q^{-1})_k,
+    # so |actual_k - (-1)^k printed_k| <= printed_k * k * Q^{-(N_prod - k + 1)} (proved bound; qou-sdx9).
     Q = sp.Integer(2)
     M = 12
-    prod = sp.Integer(1)
-    for n in range(0, 60):
-        prod = sp.expand(trunc(prod * (1 - Q ** (-n) * xi), M, xi))
+    tol = sp.Rational(1, 2 ** 50)
     def poch_inv(n):
         out = sp.Integer(1)
         for k in range(1, n + 1):
             out *= 1 - Q ** (-k)
         return out
     printed = [Q ** (-C2(n)) / poch_inv(n) for n in range(M + 1)]
+    # Select least N_prod certifying printed[k] * k * Q^{-(N_prod - k + 1)} < tol for all 1 <= k <= M:
+    n_prod = M + 1
+    while any(printed[k] * k * (Q ** (-(n_prod - k + 1))) >= tol for k in range(1, M + 1)):
+        n_prod += 1
+    prod = sp.Integer(1)
+    for n in range(0, n_prod):
+        prod = sp.expand(mod_var_ord(prod * (1 - Q ** (-n) * xi), M, xi))
     actual = [prod.coeff(xi, n) for n in range(M + 1)]
-    # truncating the infinite product at 60 factors perturbs coefficients by < 2^-55
-    tol = sp.Rational(1, 2 ** 50)
+    assert all(
+        abs(actual[k] - ((-1) ** k) * printed[k]) <= printed[k] * k * (Q ** (-(n_prod - k + 1)))
+        for k in range(M + 1)
+    )
     same = all(abs(a - p) < tol for a, p in zip(actual, printed))
     signed = all(abs(a - (-1) ** n * p) < tol for n, (a, p) in enumerate(zip(actual, printed)))
     print(f"C  Ex 4.11(2) printed coefficients match: {same}; with (-1)^n: {signed}")
