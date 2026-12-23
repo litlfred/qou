@@ -10,7 +10,7 @@ tags:
     - content
     - upstream-fa
 created_at: 2026-10-04T16:35:55Z
-updated_at: 2026-12-23T11:57:50Z
+updated_at: 2026-12-23T12:55:18Z
 parent: qou-5lsb
 ---
 
@@ -41,3 +41,5 @@ cat-harness-tools PR 2705 is green and on a merge card to the owner. Then the qo
 2026-12-23: the three pyhecke workflows come to qou in PR #18216; then folio-assistant #3244 removes the old copies (owner merge).
 
 2026-12-23: re-pin merged (PR #18216), so nested unknown fields are reported. Not closed: `tsc -p folio` on main 722ebdae79f still gives 115 TS2353: renamedFrom on Section 46, proofs on ConjectureBlock 34, tracking on six block types 32, others 3. Next: declare these fields in the platform types.
+
+cat-harness-tools #2730 and folio-assistant-sci #350 merged (owner card 2026-12-23 12:51Z "Merge both"). Compiler TS2353 on qou content goes 115 -> 3 once qou is re-pinned; left: `lean` on intro-worked-miniature.ts, `interprets` on the optimal-normal-form-valley-coefficients conjecture, `authorNotes` in collision-network-class-figure.ts. The re-pin branch is prepared and follows #18277 and the #18209 package fix; the core pin waits on an owner card.
