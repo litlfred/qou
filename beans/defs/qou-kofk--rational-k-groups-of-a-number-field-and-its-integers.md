@@ -55,3 +55,10 @@ Remaining: the application layer (G = Γ₀ ⊂ GL_N(R[1/u]) inside Aut(F^N); de
   propext, Classical.choice, Quot.sound. Told the Milnor-Moore thread (qou-mmpc).
 - Next: application layer (Γ₀ ⊂ GL_N(R') over O = R_p, hdet, hG, Borel hypothesis),
   determinant direction via Wang, directed union, then Künneth for qou-mmpc.
+
+## 2026-12-23, 06:10Z. The target is proved, with Borel's stability as its only hypothesis
+On `claude/project-thread-7txkb2` (head after merge of main bd42d0a383; no PR yet, owner card open; no sorry; axioms propext, Classical.choice, Quot.sound; no Matrix, no classical, no field binder in MathlibExt):
+- `NumberFieldK.rationalK_bijective` (QOU/Transcendental/MathlibExt/RationalKNumberField.lean): for a number field F with `[DecidableEq F]` and m ≥ 2, `rationalKMap (algebraMap (𝓞 F) F) m : RationalK (𝓞 F) m → RationalK F m` is bijective, given `NumberFieldK.ArithmeticStability F`: for 1 ≤ q and 16q + 2 ≤ N, an inclusion Γ' ≤ Γ of subgroups of GL_N(F) commensurable with GL_N(𝓞 F) is an isomorphism on H_q(-; ℚ). That is the statement of `MathlibExt.GeneralLinear.stable_homologyMap_inclusion_bijective` (de Rham thread, not on main yet). `NumberFieldK.nonempty_rationalK_equiv` gives `Nonempty (RationalK F m ≃ₗ[ℚ] RationalK (𝓞 F) m)` for the Borel thread.
+- General form, `LatticeFamily.rationalK_bijective_of_commensurable` (MathlibExt/LatticeCongruence.lean): any Dedekind domain with finite residue fields and its fraction ring.
+- Route as proved: induction over primes inside the groups Γ₀(S, D) of lattice data (LatticeFamily*, the orbit argument at one prime), the directed union over finite S (`LatticeFamily.bijective_univ`), the determinant step h ↦ diag(h, det h⁻¹) on primitive classes (GLTower, AbelianPrimitives), GL_N(R) as the lattice-preserving group (DedekindGL), commensurability of the groups of standard data with GL_N(R) through congruence subgroups (LatticeCongruence), transport FractionRing (𝓞 F) ≅ F (RationalKNumberField).
+- Remaining for "Done when": the de Rham theorem on main, then discharge the hypothesis.
