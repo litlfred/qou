@@ -1,1 +1,1 @@
-In $R[x]$ with $\mathcal{G} = \{x\}$, $x^2$ is not a leading monomial of a member of $\mathcal{G}$ and lies in $I = (x)$, so the literal reading of $\tilde{O}(\mathcal{G})$ in [Theorem 2](#thm:ugb-main) does not give a direct sum.
+In $R[x]$ with $\mathcal{G} = \{x\}$, $x^2$ is not a leading monomial of a member of $\mathcal{G}$ and lies in $I = (x)$, so the definition of $\tilde{O}(\mathcal{G})$ printed in the source of [Theorem 2](#thm:ugb-main) does not give a direct sum.

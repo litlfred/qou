@@ -18,6 +18,11 @@ from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 from fractions import Fraction as F
 from pathlib import Path
 
+import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+
+set_compute_dps()
+
 HERE = Path(__file__).resolve().parent
 PTS = HERE / "c2-points.jsonl"
 OUT = HERE / "h2plus-certified-c2.envelope.json"
@@ -35,7 +40,6 @@ def up(x):
 
 def sci(x):
     """Display only: a Fraction to 4 significant digits (mpmath, no float64)."""
-    import mpmath as mp
     return mp.nstr(mp.mpf(x.numerator) / x.denominator, 4)
 
 

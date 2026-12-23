@@ -7,9 +7,9 @@
     "qou-hrq0",
     "qou-i3uy"
   ],
-  "scriptCommitSha": "e5a2ec54987b73a447ff2c0d8c05fdcfaa02584f",
-  "scriptSha256": "9cd0004651c4ffe49829d9860eec8c1b30bdcddd83c97c3f51198a9b7e8ef5c8",
-  "scriptHash": "9cd0004651c4ffe49829d9860eec8c1b30bdcddd83c97c3f51198a9b7e8ef5c8",
+  "scriptCommitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
+  "scriptSha256": "0fce666b4cdadde50483507ee244cd08fb33f6705496f46df60c0b712083b363",
+  "scriptHash": "0fce666b4cdadde50483507ee244cd08fb33f6705496f46df60c0b712083b363",
   "dps": 80,
   "mpmathDps": 80,
   "q0Anchor": "independent",

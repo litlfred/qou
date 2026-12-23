@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/ns-singularity-descartes",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/ns-singularity-descartes"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-singularity-descartes",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-singularity-descartes"
   },
   "criteria": {
     "milnor-amalgamated-flow": [

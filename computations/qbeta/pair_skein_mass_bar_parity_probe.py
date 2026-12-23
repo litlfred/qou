@@ -84,7 +84,6 @@ from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402 -- provena
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 
-mp.mp.dps = 60
 
 from substrate.q_parameter import Q_50_DIGIT_STR as Q0  # noqa: E402 -- proton pin
 
@@ -100,6 +99,11 @@ def S_odd(q, ma, mb):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(str(Q0))
     # generic distinct positives -- every claim below is mu-independent
     ma, mb = mp.mpf("0.31"), mp.mpf("0.33")

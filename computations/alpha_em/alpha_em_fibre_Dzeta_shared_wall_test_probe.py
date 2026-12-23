@@ -135,12 +135,12 @@ def main() -> int:
     # (0) admissibility / truncation: [5]_ζ = 0 (the Verlinde truncation), 9-node set folds to
     #     the alcove {1,2,3,4} = SU(2)_3.  Handle admissibility explicitly.
     print("\n [0] Admissibility / truncation at ζ (some quantum integers vanish → truncation):")
-    trunc = {}
+    alcove_zeros = {}
     for m in (1, 2):
         vals = {k: qint_at_root(k, m) for k in range(1, 7)}
         zero_marks = [k for k in range(1, 7) if abs(vals[k]) < mp.mpf("1e-30")]
-        trunc[str(m)] = {"vanishing_marks": zero_marks,
-                         "qint": {str(k): mp.nstr(vals[k], 10) for k in range(1, 7)}}
+        alcove_zeros[str(m)] = {"vanishing_marks": zero_marks,
+                                "qint": {str(k): mp.nstr(vals[k], 10) for k in range(1, 7)}}
         print(f"   m={m}: [5]_ζ^{m} = {mp.nstr(vals[5], 6)}  vanishing marks {zero_marks}"
               f"  → admissible support folds onto alcove {MTC_ALCOVE}")
 
@@ -230,7 +230,7 @@ def main() -> int:
         "mckay_marks_E8": MCKAY_MARKS, "sum_mark_sq": sum(k * k for k in MCKAY_MARKS),
         "mtc_alcove_SU2_level3": MTC_ALCOVE, "value_map": "d_zeta(lambda) = [mark(lambda)]_zeta",
         "truncation": "mark-5 node has [5]_zeta=0; 9-node set folds 2:1 onto the r=5 alcove"})
-    wb.add_data("truncation_by_flat", trunc)
+    wb.add_data("truncation_by_flat", alcove_zeros)
     wb.add_data("D_by_flat", rows)
     wb.add_data("su2_3_closed_form", {"value": mp.nstr(su2_3, 20), "matches_D_MTC_zeta": bool(su2_ok)})
     wb.add_data("gate_results", gate_rows)

@@ -46,7 +46,7 @@ from magnus_two_row_rmatrix_probe import r_matrix, embed  # noqa: E402
 # Pin precision EXPLICITLY here (do not rely on the base module setting mp.mp.dps as an import
 # side effect): the ~1e-140 gauge-invariance agreement below is a genuine dps-floor match, so the
 # claim degrades silently to the 15-dps default if that side effect ever changes.
-mp.mp.dps = 140
+_WORK_DPS = 140
 
 
 def sigma_dense_list(shape, q):
@@ -102,6 +102,11 @@ def b_of(shape):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     A = 2
     q = base.Q0
     n = 3 * A

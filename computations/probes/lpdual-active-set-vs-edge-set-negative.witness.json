@@ -13,7 +13,7 @@
       "cols": 6,
       "n_lambda": 0,
       "chirality": 1,
-      "y_star": 2.026974336302468,
+      "y_star": "2.0269743363024678514813072742982589347769644054951",
       "y_star_str": "2.0269743363024678514813072742982589347769644054951",
       "active": true,
       "self_conjugate": false
@@ -27,7 +27,7 @@
       "cols": 5,
       "n_lambda": 1,
       "chirality": -1,
-      "y_star": 4.6890791303242206e-92,
+      "y_star": "4.6890791303242204491068432803721085094173545575917e-92",
       "y_star_str": "4.6890791303242204491068432803721085094173545575917e-92",
       "active": false,
       "self_conjugate": false
@@ -41,7 +41,7 @@
       "cols": 4,
       "n_lambda": 2,
       "chirality": 1,
-      "y_star": 0.16658976658094235,
+      "y_star": "0.16658976658094234249967440615966383047491998324852",
       "y_star_str": "0.16658976658094234249967440615966383047491998324852",
       "active": true,
       "self_conjugate": false
@@ -56,7 +56,7 @@
       "cols": 4,
       "n_lambda": 3,
       "chirality": -1,
-      "y_star": 0.6661317003232418,
+      "y_star": "0.66613170032324170578033868841945146622042108480167",
       "y_star_str": "0.66613170032324170578033868841945146622042108480167",
       "active": true,
       "self_conjugate": false
@@ -70,7 +70,7 @@
       "cols": 3,
       "n_lambda": 3,
       "chirality": -1,
-      "y_star": 0.8551548055148513,
+      "y_star": "0.85515480551485130600671432666163059236935822224748",
       "y_star_str": "0.85515480551485130600671432666163059236935822224748",
       "active": true,
       "self_conjugate": false
@@ -85,7 +85,7 @@
       "cols": 3,
       "n_lambda": 4,
       "chirality": 1,
-      "y_star": 0.6661317003232418,
+      "y_star": "0.66613170032324170578033868841945146622042108480167",
       "y_star_str": "0.66613170032324170578033868841945146622042108480167",
       "active": true,
       "self_conjugate": true
@@ -101,7 +101,7 @@
       "cols": 3,
       "n_lambda": 6,
       "chirality": 1,
-      "y_star": 0.6661317003232418,
+      "y_star": "0.66613170032324170578033868841945146622042108480167",
       "y_star_str": "0.66613170032324170578033868841945146622042108480167",
       "active": true,
       "self_conjugate": false
@@ -116,7 +116,7 @@
       "cols": 2,
       "n_lambda": 6,
       "chirality": 1,
-      "y_star": 0.6661317003232418,
+      "y_star": "0.66613170032324170578033868841945146622042108480167",
       "y_star_str": "0.66613170032324170578033868841945146622042108480167",
       "active": true,
       "self_conjugate": false
@@ -132,7 +132,7 @@
       "cols": 2,
       "n_lambda": 7,
       "chirality": -1,
-      "y_star": 0.6661317003232418,
+      "y_star": "0.66613170032324170578033868841945146622042108480167",
       "y_star_str": "0.66613170032324170578033868841945146622042108480167",
       "active": true,
       "self_conjugate": false
@@ -149,7 +149,7 @@
       "cols": 2,
       "n_lambda": 10,
       "chirality": 1,
-      "y_star": 0.6661317003232418,
+      "y_star": "0.66613170032324170578033868841945146622042108480167",
       "y_star_str": "0.66613170032324170578033868841945146622042108480167",
       "active": true,
       "self_conjugate": false
@@ -167,7 +167,7 @@
       "cols": 1,
       "n_lambda": 15,
       "chirality": -1,
-      "y_star": 0.6661317003232418,
+      "y_star": "0.66613170032324170578033868841945146622042108480167",
       "y_star_str": "0.66613170032324170578033868841945146622042108480167",
       "active": true,
       "self_conjugate": false
@@ -233,15 +233,15 @@
   "most_active_block": [
     6
   ],
-  "deuteron_lp_duality_gap": 377078.9619235016,
+  "deuteron_lp_duality_gap": "377078.96192350159999999999999831837598317222160712",
   "connection_holds": false,
-  "verdict": "NEGATIVE — NO connection. (1) The LP-dual active set is Wedderburn BLOCKS (partitions λ⊢6); lever-2's edge-set is nucleon BONDS (p-n vs p-p/n-n) + Z·N occupancy — different objects. (2) 10 of 11 blocks are active; inactive: [[5, 1]]. No simple block statistic (rows/cols/n(λ)/chirality) separates active from inactive. (3) Pauli endpoints: [6] active, [1⁶] active — the Pauli-endpoint agreement does NOT hold on this LP. The most active block is [6] (y_star 2.027). (4) The recorded LP duality_gap is 377078.9619235016, so shadow-price magnitudes are not relied on. The block active set is NOT lever-2's bond-occupancy answer.",
+  "verdict": "NEGATIVE — NO connection. (1) The LP-dual active set is Wedderburn BLOCKS (partitions λ⊢6); lever-2's edge-set is nucleon BONDS (p-n vs p-p/n-n) + Z·N occupancy — different objects. (2) 10 of 11 blocks are active; inactive: [[5, 1]]. No simple block statistic (rows/cols/n(λ)/chirality) separates active from inactive. (3) Pauli endpoints: [6] active, [1⁶] active — the Pauli-endpoint agreement does NOT hold on this LP. The most active block is [6] (y_star 2.027). (4) The recorded LP duality_gap is 377078.96192350159999999999999831837598317222160712, so shadow-price magnitudes are not relied on. The block active set is NOT lever-2's bond-occupancy answer.",
   "scriptFile": "lpdual_active_set_vs_edge_set_negative.py",
-  "scriptHash": "560d38b11696",
-  "scriptCommitSha": "d5eb28b299ae9538b9e7d9ffcce205a902b7a4b9",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "scriptHash": "99cf6495e8dc",
+  "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
+  "commitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "engine": "python",
-  "computedAt": "2026-12-22T17:36:35.290600+00:00",
+  "computedAt": "2026-12-23T03:08:29.821918+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

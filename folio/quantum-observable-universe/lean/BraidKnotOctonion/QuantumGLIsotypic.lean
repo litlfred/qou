@@ -64,8 +64,9 @@ root of unity, and nothing else: no characteristic, no order. (C) needs the hypo
 transcendental over `ℚ`). (E) needs an order, through `ker_jimbo_eq_traceRadicalIdeal`
 (positivity of `dWeight`).
 
-The plain dimension `finrank M_λ` is not computed here: only the weighted count (D) and the sum
-rule `finrank_tensorSpace_eq_sum`.
+The plain dimension `finrank M_λ` is `finrank_mult` in `QuantumGLNotRootOfUnity`; here only the
+weighted count (D) and the sum rule
+`finrank_tensorSpace_eq_sum`.
 
 -- Ref: [jimbo1986] M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang–Baxter
 --   equation*, Lett. Math. Phys. 11 (1986) 247–252.

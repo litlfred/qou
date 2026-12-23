@@ -56,8 +56,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / p) for p in
                 ("computations", "computations/substrate", "tools/qou-substrate/python")]
 from mpmath import mp, mpf, nstr
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(max(50, mp.dps))
 ASSERTS: list[tuple[str, bool, str]] = []
 failures = []
 

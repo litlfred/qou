@@ -8,7 +8,7 @@ set_option autoImplicit false
 # QOU.BraidKnot.terms_2_6_higher_operations — algebraic conjecture carrier
 
 Content block
-[`conj:terms-2-6-higher-operations`](../../../quantum-observable-universe/mass-theory/terms-2-6-higher-operations.md).
+[`conj:terms-2-6-higher-operations`](../../../quantum-observable-universe/mass-archimedean-realisation/terms-2-6-higher-operations.md).
 
 Algebraic formulation of the Terms 2 and 6 conjecture carrier outside
 `QOU/Transcendental/`:

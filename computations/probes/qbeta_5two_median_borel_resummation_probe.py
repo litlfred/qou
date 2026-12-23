@@ -136,15 +136,21 @@ def main() -> int:
           f"(ζ₁₃ diagnostic: {mp.nstr(d13, 3)})")
 
     # ---- 2. directional Laplace along a given x ----
-    def B_pade(zeta):
-        num = sum(p_num[i] * zeta ** i for i in range(len(p_num)))
-        den = sum(p_den[i] * zeta ** i for i in range(len(p_den)))
-        return num / den
+    # Exact partial-fraction decomposition of strictly proper [11/12] Padé B_pade(zeta):
+    #   B_pade(zeta) = sum_j r_j / (zeta - pole_j),  r_j = P(pole_j) / Q'(pole_j),
+    # giving the exact infinite directional Laplace integral along any Stokes-free ray x:
+    #   int_0^inf B_pade(x s) e^{-s} ds = sum_j (r_j / x) * exp(-pole_j / x) * E_1(-pole_j / x).
+    _residues = [
+        sum(p_num[i] * (pole ** i) for i in range(len(p_num)))
+        / sum(i * p_den[i] * (pole ** (i - 1)) for i in range(1, len(p_den)))
+        for pole in poles
+    ]
 
     def phi_res(x):
-        ray = x / abs(x)
-        f = lambda t: B_pade(t * ray) * mp.e ** (-(t * ray) / x) * ray
-        return mp.quad(f, [0, 5, 20, 80]) / x
+        return mp.fsum(
+            (res / x) * mp.exp(-pole / x) * mp.e1(-pole / x)
+            for pole, res in zip(poles, _residues)
+        )
 
     def phi_trunc(x, n=OMAX):
         return sum(P[k] * x ** k for k in range(n + 1))

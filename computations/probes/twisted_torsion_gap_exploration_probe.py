@@ -50,6 +50,7 @@ for _p in (
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+from exact_algebraic import real_root_in, schwinger_branch, upper_half_root  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -106,10 +107,10 @@ def verify_symbolic_and_saddle_theorems() -> dict[str, object]:
     disc_hyp = int(sp.discriminant(z_s**3 - z_s**2 + 1, z_s))
     disc_ab = int(sp.discriminant(z_s**3 - z_s**2 - 2 * z_s + 1, z_s))
 
-    # Numerical 95-dps evaluation at all 3 roots of P(xi) = 0
-    xi_0 = mp.findroot(lambda t: t**3 - 2 * t**2 + 3 * t - 1, mp.mpc("0.78492", "1.30714"))
+    # Exact 95-dps evaluation at all 3 roots of P(xi) = 0 (exact_algebraic, sdx8)
+    xi_0 = upper_half_root([1, -2, 3, -1]).approx()
     xi_1 = mp.conj(xi_0)
-    xi_2 = mp.findroot(lambda t: t**3 - 2 * t**2 + 3 * t - 1, mp.mpf("0.43016"))
+    xi_2 = real_root_in([1, -2, 3, -1], 0, 1).approx()
     roots = [xi_0, xi_1, xi_2]
 
     tau52_saddles = [(3 * r**2 - 3 * r + 5) / 2 for r in roots]
@@ -117,8 +118,8 @@ def verify_symbolic_and_saddle_theorems() -> dict[str, object]:
     sum_inv_tau52 = sum((mp.mpf(1) / t for t in tau52_saddles), mp.mpc(0))
     sum_xi_inv_tau52 = sum((r / t for r, t in zip(roots, tau52_saddles)), mp.mpc(0))
 
-    # Plastic constant rho: rho^3 - rho - 1 = 0
-    rho_plastic = mp.findroot(lambda r: r**3 - r - 1, mp.mpf("1.32472"))
+    # Plastic constant rho: rho^3 - rho - 1 = 0 (exact_algebraic, sdx8)
+    rho_plastic = real_root_in([1, 0, -1, -1], 1, 2).approx()
     pret_cusp_abs = abs(mp.mpf(1) - xi_0)
     tau_mu_pret_alg = abs(10 * xi_0**2 - 16 * xi_0 + 20) / 2
     tau_lam_pret_alg = abs(6 * xi_0**2 - 6 * xi_0 + 10) / 2
@@ -159,7 +160,8 @@ def verify_symbolic_and_saddle_theorems() -> dict[str, object]:
     hess_1d_41 = abs((1 - 2 * w6) / (1 - w6))
     y0_oht = mp.mpf(1) / xi_1  # Im > 0 root of (y - 1)^3 = y
     hess_1d_52 = abs((2 * y0_oht + 1) / (y0_oht - 1))
-    z_pret = mp.findroot(lambda z: z**3 - z**2 + 1, mp.mpc("0.8774", "0.7449"))
+    # Exact Im > 0 root of z^3 - z^2 + 1 = 0 over Q (exact_algebraic, sdx8)
+    z_pret = upper_half_root([1, -1, 0, 1]).approx()
     hess_1d_pret = abs(-2 * z_pret / (1 - z_pret) - 4 * z_pret**2 / (1 - z_pret**2) - 2)
     # Framing monomial |z_pret|^-3 = |xi_0|^-1 converts |hess_1d_pret| -> 2 |tau_{DG,mu}(m016)|!
     hess_pret_framed = hess_1d_pret / (abs(z_pret) ** 3)
@@ -236,10 +238,8 @@ def evaluate_proton_gap_tests(q0: mp.mpf) -> dict[str, object]:
 
     def solve_form_b_with_mu1(mu_cand: mp.mpf) -> dict[str, str]:
         h_c = q2 * mu_cand
-        inv_a = mp.findroot(
-            lambda a: a**3 - t0_em * (a**2) - h_c * a + (h0**2) * h_c,
-            mp.mpf("137.036"),
-        )
+        # Perturbative root of a^3 - t0_em*a^2 - h_c*a + h0^2*h_c = 0 via u = 1/a (exact_algebraic, sdx8)
+        inv_a = mp.mpf(1) / schwinger_branch(t0_em, h_c, h0**2, s=1)
         ppb = ((inv_a - alpha_inv_exp) / alpha_inv_exp) * mp.mpf("1e9")
         sig = (inv_a - alpha_inv_exp) / alpha_inv_sig
         return {"mu1": fmt80(mu_cand), "alpha_inv": fmt80(inv_a), "err_ppb": fmt80(ppb), "pull_sigma": fmt80(sig)}

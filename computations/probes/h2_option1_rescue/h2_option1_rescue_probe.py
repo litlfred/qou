@@ -15,10 +15,12 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
-mp.mp.dps = max(mp.mp.dps, 40)  # the h2_one_rule base works at 40 dps; stated here so this
-                                # probe does not rely on an import side effect two modules away
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(40, mp.mp.dps))  # the h2_one_rule base works at 40 dps; stated here so this
+                                     # probe does not rely on an import side effect two modules away
 sys.path.insert(0, str(HERE.parent / "h2_gg_atom"))
 sys.path.insert(0, str(HERE.parent / "h2_one_rule"))
 import h2_gg_atom_probe as gg  # noqa: E402
