@@ -2141,6 +2141,7 @@ import QOU.Core.RowEdges
 import QOU.Core.Band
 import QOU.Core.EndStrip
 import QOU.Core.EndTable
+import QOU.Core.Pillowcase
 import QOU.Core.EndTiles
 import QOU.Core.FoldedProduct
 import QOU.Transcendental.SimplexGluing.Space
@@ -2189,6 +2190,12 @@ import QOU.Transcendental.SimplexGluing.TriangleCharts
 import QOU.Transcendental.SimplexGluing.EndTiling
 import QOU.Transcendental.SimplexGluing.ConeChart
 import QOU.Transcendental.SimplexGluing.ConeExtension
+import QOU.Transcendental.SimplexGluing.TrapezoidFlip
+import QOU.Transcendental.SimplexGluing.MarkedHomeo
+import QOU.Transcendental.SimplexGluing.PillowFlip
+import QOU.Transcendental.SimplexGluing.PillowTopology
+import QOU.Transcendental.SimplexGluing.DrawnTriangle
+import QOU.Transcendental.SimplexGluing.ChainDrawing
 import QOU.Transcendental.SimplexGluing.AlexanderIsotopy
 import QOU.Transcendental.SimplexGluing.ChartIsotopy
 import QOU.Transcendental.SimplexGluing.IsotopicMaps
