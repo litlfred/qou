@@ -49,6 +49,8 @@ $$
   a^{\mathrm{fr}}_K(\beta) - 1 \;=\; \frac{1}{U}\sum_\lambda y_\lambda\,\chi^\lambda(\beta)\,\bigl(q^{2w\kappa_\lambda} - 1\bigr).
 $$
 
+Each factor is a multiple of $h$, since $q^{2m} - 1 = q^m(q^m - q^{-m}) = h\,q^m[m]_q$ for every integer $m$. Taking $m = w\kappa_\lambda$ gives the closed form stated after the proposition, with no remainder. Steps 2 and 3 separate its first-order part from the rest.
+
 **Step 2: each twist factor to second order, exactly.** Fix an integer $m$ and look at $f_m(q) = q^{2m} - 1 - m\,h$. It vanishes at $q = 1$, and so does its derivative there, $2m - m(1 + 1) = 0$; so $f_m$ is divisible by $(q - 1)^2$. Since $h^2 = (q - 1)^2 (q + 1)^2 / q^2$, the quotient $f_m / h^2$ has no pole at $q = 1$. Concretely, for $m = n \ge 0$,
 
 $$

@@ -138,6 +138,8 @@ export default chapter({
             "closure-unseen-subword",
             "substrate-massive-regime",
             "substrate-massive-regime-proof",
+            "temperley-lieb-sum-open-xxz-chain",
+            "temperley-lieb-sum-open-xxz-chain-proof",
             "tl-is-the-xxz-chain",
             "chi-sym-alt-closed-form",
             "chi-sym-alt-closed-form-proof",

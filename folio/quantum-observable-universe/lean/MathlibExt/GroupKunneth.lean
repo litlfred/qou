@@ -1,3 +1,4 @@
+import MathlibExt.SplitChains
 import MathlibExt.EilenbergZilber
 import MathlibExt.NerveChains
 
@@ -9,7 +10,8 @@ For groups `G` and `H` and a commutative ring `k`, with trivial coefficients:
 * `groupHomology.prodNerveIso`: the nerve of `G × H` is the product of the nerves.
 * `groupHomology.kunneth`: the Künneth map `⊕_{p + q = n} H_p(G; k) ⊗ H_q(H; k) → H_n(G × H; k)`,
   built from the cross product of chains, the Alexander-Whitney map and the nerve isomorphisms.
-* `groupHomology.kunneth_bijective`: over a semisimple ring the Künneth map is bijective.
+* `groupHomology.kunneth_bijective`: the Künneth map is bijective if the chains over `k`
+split, for example if `k` is a commutative `ℚ`-algebra.
 -/
 
 open CategoryTheory Opposite Simplicial MonoidalCategory TensorProduct
@@ -131,8 +133,9 @@ noncomputable def kunneth (n : ℕ) :
   (HomologicalComplex.homologyMap (Φ k G H) n).hom ∘ₗ ChainTensor.kunneth _ _ n ∘ₗ
     ChainTensor.kunnethSrcMap (nerveIso k G).inv (nerveIso k H).inv n
 
-/-- **The Künneth theorem for groups**: over a semisimple ring the Künneth map is bijective. -/
-theorem kunneth_bijective [IsSemisimpleRing k] (n : ℕ) : Function.Bijective (kunneth k G H n) :=
+/-- **The Künneth theorem for groups**: the Künneth map is bijective if the chains over `k`
+split, for example if `k` is a commutative `ℚ`-algebra. -/
+theorem kunneth_bijective [SSet.SplitChains k] (n : ℕ) : Function.Bijective (kunneth k G H n) :=
   (homologyMap_Φ_bijective n).comp ((ChainTensor.kunneth_bijective _ _ n).comp
     (ChainTensor.kunnethSrcMap_bijective _ _ (fun _ => (ConcreteCategory.isIso_iff_bijective _).1
       inferInstance) (fun _ => (ConcreteCategory.isIso_iff_bijective _).1 inferInstance) n))
