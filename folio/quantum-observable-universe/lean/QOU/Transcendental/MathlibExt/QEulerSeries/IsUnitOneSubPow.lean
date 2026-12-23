@@ -7,14 +7,14 @@ Let `A` be a complete normed commutative ring and let `s^n → 0` in `A`. Then e
 unit, because it divides `1 - s^((j+1) k)`, which is a unit for large `k` by the geometric series. The
 inverses are bounded, because they converge to `1`.
 
-Archimedean step: T3 isUnit_one_sub_pow
+Archimedean step: T2 isUnit_one_sub_pow
 -/
 
 set_option autoImplicit false
 
 open Filter Topology
 
-namespace QOU.QCalculus.GGMFigureEightNumeric
+namespace MathlibExt.QEulerSeries
 
 /-- **The factors `1 - s^(j+1)` are units with bounded inverses** when `s^n → 0`. -/
 theorem isUnit_one_sub_pow {A : Type*} [NormedCommRing A] [CompleteSpace A] {s : A}
@@ -40,4 +40,4 @@ theorem isUnit_one_sub_pow {A : Type*} [NormedCommRing A] [CompleteSpace A] {s :
     exact ⟨|K| + 1, by positivity, fun j =>
       (hK ⟨j, rfl⟩).trans ((le_abs_self K).trans (by linarith))⟩
 
-end QOU.QCalculus.GGMFigureEightNumeric
+end MathlibExt.QEulerSeries

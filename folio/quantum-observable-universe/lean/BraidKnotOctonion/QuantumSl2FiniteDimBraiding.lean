@@ -21,11 +21,11 @@ assumed. By `QuantumSl2TypeOne` it is a weight module, so the results of `Quantu
 
 Over a field with `2 ≠ 0` complete reducibility gives the hypothesis for every finite-dimensional
 module on which the eigenvalues of `K` are integer powers of `q` (`isTypeOneRing_of_eigenvalues`). For
-`2 = 0` this fails: `K = (1 1; 0 1)`, `E = F = 0` is a module, and `K` is not diagonalisable. Over a
-ring the product condition cannot be dropped either: over `ℤ[q, q⁻¹]`, in `V_0 ⊕ V_2` with weight
-vectors `v` and `w₂, w₀, w₋₂`, the submodule spanned by `v + w₂`, `(q² − 1) w₂`, `[2] w₂`, `w₀`, `w₋₂` is
-stable but does not contain `w₂`, so it is not the sum of its weight spaces. There `q² − 1` is not a
-unit.
+`2 = 0` this fails: `K = (1 1; 0 1)`, `E = F = 0` is a module, and `K` is not diagonalisable.
+
+The units `qⁿ − 1` cannot be dropped either: over `ℤ[q, q⁻¹]`, in `V_0 ⊕ V_2` with weight vectors `v` and
+`w₂, w₀, w₋₂`, the submodule spanned by `v + w₂`, `(q² − 1) w₂`, `[2] w₂`, `w₀`, `w₋₂` is stable and satisfies
+the product condition, but it does not contain `w₂`, so it is not the sum of its weight spaces.
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VII–VIII, X.6, XVII
 -/

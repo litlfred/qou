@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecificLimits.Normed
 import QCalculus.GGMFigureEightAllIndices
-import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.UnitOneSubPow
+import QOU.Transcendental.MathlibExt.QEulerSeries.IsUnitOneSubPow
 
 /-!
 # The figure-eight series converge with a rate when `sⁿ → 0`
@@ -30,7 +30,7 @@ theorem summable_weighted_term {A : Type*} [NormedCommRing A] [CompleteSpace A] 
     (m : ℤ) :
     Summable (fun n : ℕ => ((n : ℝ) + 1) * ‖term s m n‖) ∧
       Summable fun n : ℕ => ((n : ℝ) + 1) * ‖term s m n * harm s n‖ := by
-  obtain ⟨-, K, hK, hinv⟩ := isUnit_one_sub_pow hs
+  obtain ⟨-, K, hK, hinv⟩ := MathlibExt.QEulerSeries.isUnit_one_sub_pow hs
   obtain ⟨B, hB⟩ := hs.norm.bddAbove_range
   have hB' : ∀ n : ℕ, ‖(s : A) ^ n‖ ≤ B := fun n => hB ⟨n, rfl⟩
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB' 0)

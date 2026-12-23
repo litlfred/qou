@@ -54,8 +54,8 @@ theorem fundamental_matrix {A : Type*} [NormedCommRing A] [CompleteSpace A] (s :
   -- the symmetry, term by term
   have hunit : ∀ j : ℕ, IsUnit (1 - (s : A) ^ (j + 1)) := fun j => by
     rcases hs with h | h
-    · exact (isUnit_one_sub_pow h).1 j
-    · have h1 := (s ^ (j + 1)).isUnit.mul ((isUnit_one_sub_pow h).1 j)
+    · exact (MathlibExt.QEulerSeries.isUnit_one_sub_pow h).1 j
+    · have h1 := (s ^ (j + 1)).isUnit.mul ((MathlibExt.QEulerSeries.isUnit_one_sub_pow h).1 j)
       rw [mul_sub, mul_one, Units.val_pow_eq_pow_val, ← mul_pow, Units.mul_inv, one_pow] at h1
       simpa using h1.neg
   have sym : ∀ (c : A) (m : ℤ),

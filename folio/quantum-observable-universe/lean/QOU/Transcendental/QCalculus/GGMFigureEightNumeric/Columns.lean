@@ -25,7 +25,7 @@ theorem isSol_columns {A : Type*} [NormedCommRing A] [CompleteSpace A] (s : Aˣ)
     IsSol (fun m => 2 - ((s ^ m : Aˣ) : A)) (G0 s) ∧
     IsSol (fun m => 2 - ((s ^ m : Aˣ) : A)) (G1 s e) ∧
     ∀ m, G1 s e m = (2 * (m : A) + e) * G0 s m + 2 * ∑' n, term s m n * harm s n := by
-  have hu := (isUnit_one_sub_pow hs).1
+  have hu := (MathlibExt.QEulerSeries.isUnit_one_sub_pow hs).1
   have S0 : ∀ m, Summable (term s m) := fun m => (summable_term s hs m).1.of_norm
   have S1 : ∀ m, Summable fun n => term s m n * harm s n := fun m => (summable_term s hs m).2.of_norm
   -- telescoping

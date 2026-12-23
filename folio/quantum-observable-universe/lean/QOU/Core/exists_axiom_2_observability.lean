@@ -6,8 +6,8 @@ import Mathlib.Algebra.Lie.Abelian
 
 **Canonical declaration** for content block
 [`lem:qou-exists-axiom-2`](../../../quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md):
-the adjoint representation of `𝔰𝔩₂` has no invariant vectors, i.e.
-`Hom(𝟙, V₁) = 0` for the spin-1 adjoint module `V₁`.
+over a commutative ring, the adjoint representation of `𝔰𝔩₂` has no invariant vectors, i.e.
+`Hom(𝟙, V₁) = 0` for the spin-1 adjoint module `V₁`, exactly when `2` is not a zero divisor.
 -/
 
 namespace QOU.QuantumObservableUniverse
