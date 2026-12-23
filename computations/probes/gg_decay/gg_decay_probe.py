@@ -11,8 +11,6 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
-mp.mp.dps = max(mp.mp.dps, 40)  # the h2_one_rule base works at 40 dps; stated here so this
-                                # probe does not rely on an import side effect two modules away
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "h2_gg_atom"))
@@ -24,9 +22,10 @@ ONE, ZERO, H = base.ONE, base.ZERO, base.H
 Q = base.Q
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-LET = {"V": [(ONE, ZERO, 0), (ONE, -H, 1)], "B": [(ONE, -H, 0), (ONE, ZERO, 1)]}
-Q2 = Q + 1 / Q
-TOLC = mp.mpf(10) ** -35  # base module works at 40 dps (h2_one_rule), not 70; checks sized to that
+with mp.workdps(max(40, mp.mp.dps)):
+    LET = {"V": [(ONE, ZERO, 0), (ONE, -H, 1)], "B": [(ONE, -H, 0), (ONE, ZERO, 1)]}
+    Q2 = Q + 1 / Q
+    TOLC = mp.mpf(10) ** -35  # base module works at 40 dps (h2_one_rule), not 70; checks sized to that
 
 
 def word(p):
@@ -60,6 +59,11 @@ def maxdiff(A, B):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = {}
     # D0
     d0 = []

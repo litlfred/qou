@@ -14,8 +14,6 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = max(mp.mp.dps, 40)  # stated here: the probe does not rely on an import side effect two modules away
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import gg_four_strand_probe as g4  # noqa: E402
@@ -23,21 +21,22 @@ import gg_four_strand_probe as g4  # noqa: E402
 ga, base, log = g4.ga, g4.base, g4.log
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-TOL = mp.mpf(10) ** -30
-q = mp.mpf(base.Q)
-n = q**2 + 1
-I3 = mp.eye(3)
-s1 = mp.diag([q, q, -1 / q])
-s3 = mp.diag([q, -1 / q, q])
-s2 = mp.matrix([[q**2 - 1, -(q**4 + 1), q**2 * (q**4 + 1)],
-                [-q**2, q**4, q**4],
-                [1, 1, q**4]]) / (q * n)
-S = [s1, s2, s3]
-Si = [s - (q - 1 / q) * I3 for s in S]
-PL, PR = mp.diag([1, 1, 0]), mp.diag([0, 0, 1])
-J4 = s3 * s2 * s1 * s1 * s2 * s3
-Ja = PL * (J4 - q**4 * I3) / (q**-2 - q**4)
-Jb = PL * (J4 - q**-2 * I3) / (q**4 - q**-2)
+with mp.workdps(max(40, mp.mp.dps)):
+    TOL = mp.mpf(10) ** -30
+    q = mp.mpf(base.Q)
+    n = q**2 + 1
+    I3 = mp.eye(3)
+    s1 = mp.diag([q, q, -1 / q])
+    s3 = mp.diag([q, -1 / q, q])
+    s2 = mp.matrix([[q**2 - 1, -(q**4 + 1), q**2 * (q**4 + 1)],
+                    [-q**2, q**4, q**4],
+                    [1, 1, q**4]]) / (q * n)
+    S = [s1, s2, s3]
+    Si = [s - (q - 1 / q) * I3 for s in S]
+    PL, PR = mp.diag([1, 1, 0]), mp.diag([0, 0, 1])
+    J4 = s3 * s2 * s1 * s1 * s2 * s3
+    Ja = PL * (J4 - q**4 * I3) / (q**-2 - q**4)
+    Jb = PL * (J4 - q**-2 * I3) / (q**4 - q**-2)
 
 
 def tr(M):
@@ -53,6 +52,11 @@ def rep(ts):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     wit = json.loads((HERE / "gg-four-strand.witness.json").read_text())
     cands = [p for p in wit["passing"] if p.count(".") == 5 and any(t[1] == "1" for t in p.split("."))]
     log(f"candidates (m=6, passing, contains site 1): {len(cands)}")

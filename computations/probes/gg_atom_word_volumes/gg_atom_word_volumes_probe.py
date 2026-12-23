@@ -52,7 +52,6 @@ except ImportError:
 GOOD = "all tetrahedra positively oriented"
 TRIES = 12
 RECOGNISE_TRIES = 40
-mp.mp.dps = 50
 
 # Production VOL_K of binding_a3plus_full_theta_assembly.py, by A.
 PRODUCTION = {
@@ -244,6 +243,11 @@ def analyse(w: list[int]) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.time()
     try:
         snappy.Manifold("m004").volume(verified=True)

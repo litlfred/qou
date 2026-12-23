@@ -16,9 +16,14 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
-mp.mp.dps = max(mp.mp.dps, 40)
 
 HERE = Path(__file__).resolve().parent
+_SUB = HERE.parents[1] / "substrate"
+if str(_SUB) not in sys.path:
+    sys.path.insert(0, str(_SUB))
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(40, mp.mp.dps))
 sys.path.insert(0, str(HERE.parent / "h2_one_rule"))
 sys.path.insert(0, str(HERE.parent / "h2_gg_atom"))
 import h2_one_rule_probe as base  # noqa: E402
