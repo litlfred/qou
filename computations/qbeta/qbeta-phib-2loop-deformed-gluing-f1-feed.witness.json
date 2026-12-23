@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-17T22:41:49.356989+00:00",
-  "commitSha": "65d8ea7ab71a5202c0b8a5bb1a57e410b47f94b1",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T10:45:22.286451+00:00",
+  "commitSha": "e9cbb00acdf19321e854a6b081e1904f29aa11bc",
   "assertions": [
     {
       "name": "f1_feed_scoped_and_deformed_coupling_refuted",
@@ -14,47 +14,58 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 114,
   "computation": "qbeta-phib-2loop-deformed-gluing-f1-feed",
   "scriptFile": "qbeta_phib_2loop_deformed_gluing_and_f1_feed.py",
-  "scriptHash": "c0f7db595516",
-  "scriptCommitSha": "65d8ea7ab71a5202c0b8a5bb1a57e410b47f94b1",
+  "scriptHash": "eb12c4cd5c7f",
+  "scriptCommitSha": "e9cbb00acdf19321e854a6b081e1904f29aa11bc",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_phib_2loop_deformed_gluing_and_f1_feed.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_phib_2loop_deformed_gluing_and_f1_feed.py"
   },
   "description": "Follow-up to merged Φ_b 2-loop b-dictionary (#3854). (2) EXACT two-variable deformed gluing: z*(q0) from the corpus Thurston solve solve_shape (not the #3854 single-constraint approx), meridian-deformed potential V_u=Li2(z)-Li2(1/z)-u log z (u=2 ln q0), GATE D1 V_u'(z*)=0 (deformed shape IS the critical point). Corrected A1(q0) vs the #3854 approximation reported. (1) F1-feed: the A1 2-loop b-dictionary is a SCALE-INVARIANT prefactor normalization ⇒ it does NOT move the root-test / dlog-Pade estimator radii, so it does not rescue the merged F1 acceleration's k=21 gate — honest verdict: the gate needs more rungs (k=31 drift persists), the b-dictionary fixes the resummed VALUE's normalization not the singularity location. Scope-(a); no c_k wired; no fit; coordinated with #3805.",
   "data": {
-    "q0": 1.1099785827513808,
-    "u_meridian": 0.208681440639039,
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "u_meridian": "0.208681440639039024631812559946144794107488561657968606501725",
     "z_def": [
-      0.4504458793795747,
-      0.7773944942081363
+      "0.450445879379574721675983813347419599425027573217874908662767",
+      "0.777394494208136345083260913880076776440782001963808609078576"
     ],
     "minus_u_log_coupling_correct": false,
     "A1_3854_approx": [
-      0.2743277704208,
-      0.40021146846546
+      "0.274327770420800000000000000000000000000000000000000000000000",
+      "0.400211468465460000000000000000000000000000000000000000000000"
     ],
     "A1_complete": [
-      0.3333333333333333,
-      0.2726376271173233
+      "0.333333333333333333333333333333333333333333333333333333333333",
+      "0.272637627117323300000000000000000000000000000000000000000000"
     ],
     "f1_feed": {
-      "base_gap": 0.01943323202438943,
-      "rt_radius": 0.16919390639595228,
-      "ratio_radius": 0.14976067437156285,
-      "reA1": 0.3333333333333333,
+      "base_gap": "0.0194332320243894043829898623364432946530144520788331923949384",
+      "rt_radius": "0.169193906395952259424316595927015106875015303314532286032825",
+      "ratio_radius": "0.149760674371562855041326733590571812222000851235699093637887",
+      "reA1": "0.333333333333333333333333333333333333333333333333333333333333",
       "correspondence_pinned": false,
       "scenario_i_prefactor_touches_only_k0": true,
       "scenario_ii_ladder_coeff_possible": true
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

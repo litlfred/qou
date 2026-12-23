@@ -5,12 +5,11 @@ export default proposition({
   title:
     "Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction",
   lean: {
-    ref: "qou:QOU.Transcendental.MassTheory.QRogersPentagonEstimate.qRogers_pentagon_estimate",
+    ref: "qou:QOU.Transcendental.MassTheory.QRogersPentagonExplicit.qRogers_pentagon_explicit",
   },
   proofs: ["prf:q-rogers-pentagon-archimedean"],
   uses: [
     "def:q-dilogarithm",
-    "rem:pre-tau-vs-post-tau",
   ],
   cites: ["rogers1907", "abel1826", "lewin1981"],
   computation: {
@@ -29,6 +28,7 @@ export default proposition({
     "log-squared-correction",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The remainder is now bounded on each side by a closed formula in $u$, $v$, $q$, for every $q > 0$ and on all of $(0,1)^2$; the earlier statement had an unspecified constant $C_K$ on each compact set and $q \\ge 1/2$. `lean.ref` moves to `qRogers_pentagon_explicit`. The two one-variable bounds are `liTwo_sub_bounds` and `log_sub_bounds` (`LiTwoTwoSided.lean`, `QLogTwoSided.lean`), and the coefficient bound is algebraic (`QOU/Core/BalancedReciprocalBound.lean`). The compact-uniform form is still `QRogersPentagonEstimate.qRogers_pentagon_estimate`." },
     {
       kind: "status",
       date: "2026-12-11",

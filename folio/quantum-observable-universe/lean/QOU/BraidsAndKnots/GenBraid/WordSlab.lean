@@ -78,14 +78,31 @@ theorem deltaEquiv_of_pos_eq' (B₀ : GenBraid n K) (B₁ : GenBraid n K') (h : 
   subst h
   exact deltaEquiv_of_pos_eq B₀ B₁ (funext fun p => funext fun i => (hpos p i).symm) hperm h₀ h₁
 
+/-- **The breakpoints do not matter**, for braids with an equal number of pieces: the closing arcs
+stay as they are. -/
+theorem strandEquiv_of_pos_eq' (hK : 0 < K) (B₀ : GenBraid n K) (B₁ : GenBraid n K') (h : K = K')
+    (hpos : ∀ p i, B₁.pos p i = B₀.pos p (Fin.cast (by omega) i)) (hperm : B₁.perm = B₀.perm)
+    (h₀ : B₀.Distinct) (h₁ : B₁.Distinct) : StrandEquiv h₀ h₁ := by
+  subst h
+  exact strandEquiv_of_pos_eq hK B₀ B₁ (funext fun p => funext fun i => (hpos p i).symm) hperm
+    h₀ h₁
+
+/-- `strandEquiv_stutter` for a braid with `K' = K + r` pieces. -/
+theorem strandEquiv_stutter' (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : ℕ)
+    (hb : b ≤ K) (r : ℕ) (h : K + r = K') (B' : GenBraid n K') (hB' : B'.Distinct)
+    (hpos : ∀ p i, B'.pos p i = B.pos p (stutIdx b hb r (Fin.cast (by omega) i)))
+    (hperm : B'.perm = B.perm) :
+    StrandEquiv hB hB' := by
+  subst h
+  exact strandEquiv_stutter B hB hK b hb r B' hB' hpos hperm
+
 /-- `deltaEquiv_stutter` for a braid with `K' = K + r` pieces. -/
 theorem deltaEquiv_stutter' (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : ℕ)
     (hb : b ≤ K) (r : ℕ) (h : K + r = K') (B' : GenBraid n K') (hB' : B'.Distinct)
     (hpos : ∀ p i, B'.pos p i = B.pos p (stutIdx b hb r (Fin.cast (by omega) i)))
     (hperm : B'.perm = B.perm) :
-    DeltaEquiv (B.genClosure hB) (B'.genClosure hB') := by
-  subst h
-  exact deltaEquiv_stutter B hB hK b hb r B' hB' hpos hperm
+    DeltaEquiv (B.genClosure hB) (B'.genClosure hB') :=
+  (strandEquiv_stutter' B hB hK b hb r h B' hB' hpos hperm).1
 
 end GenBraid
 

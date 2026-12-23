@@ -23,30 +23,10 @@ variable {F V : Type} [Field F] [AddCommGroup V] [Module F V] [FiniteDimensional
 theorem dom_of_strictFlag {N : End F V} (c : ℕ → ℕ) : ∀ (r j₀ : ℕ) (W : Submodule F V)
     (l : List (Submodule F V)), IsStrictFlag N W ((List.range' j₀ r).map c) l →
     ∀ j ≤ r, finrank F (W.map (N ^ j)) + ∑ i ∈ Finset.range j, c (j₀ + i) ≤ finrank F W := by
-  intro r
-  induction r with
-  | zero =>
-    intro j₀ W l _ j hj
-    obtain rfl : j = 0 := by omega
-    rw [map_pow_zero, Finset.sum_range_zero, add_zero]
-  | succ r ih =>
-    intro j₀ W l hl j hj
-    rw [List.range'_succ, List.map_cons] at hl
-    cases l with
-    | nil => exact hl.elim
-    | cons U l =>
-      obtain ⟨⟨h1, h2, h3⟩, h4⟩ := hl
-      cases j with
-      | zero => rw [map_pow_zero, Finset.sum_range_zero, add_zero]
-      | succ j =>
-        have := ih (j₀ + 1) U l h4 j (by omega)
-        have hle : finrank F (W.map (N ^ (j + 1))) ≤ finrank F (U.map (N ^ j)) := by
-          rw [map_pow_succ']
-          exact Submodule.finrank_mono (Submodule.map_mono h1)
-        rw [Finset.sum_range_succ']
-        rw [Finset.sum_congr rfl fun i _ =>
-          congrArg c (show j₀ + (i + 1) = j₀ + 1 + i by ring), add_zero]
-        omega
+  intro r j₀ W l hl j hj
+  obtain ⟨U, h1, h2⟩ := exists_term_of_freeFlag c r j₀ W l ((isStrictFlag_iff N _ _ _).1 hl) j hj
+  rw [← (freeQuot_iff_finrank h2.1 _).1 h2]
+  exact Nat.add_le_add_right (Submodule.finrank_mono h1) _
 
 end
 

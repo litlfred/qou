@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-simple-modules-restricted",
+  "kind": "proposition",
+  "title": "The simple modules of the Hecke algebra are labelled by restricted partitions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-murphy-basis"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-simple-modules-restricted"
+  ],
+  "cites": [
+    "references/dipper-james1986",
+    "references/mathas1999"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "root-of-unity",
+    "simple-modules",
+    "cellular",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.MurphyRestricted.simple_classification_anyRing",
+  "text": "hecke-simple-modules-restricted.md",
+  "provenance": "authored"
+}

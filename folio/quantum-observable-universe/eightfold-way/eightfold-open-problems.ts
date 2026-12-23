@@ -29,6 +29,7 @@ export default remark({
     "prop:schur-weyl-eightfold",
     "rem:flavor-charge-assignments",
     "prop:quantum-weight-multiplicities",
+    "prop:quantum-modules-no-symmetry",
     "prop:quantum-schur-weyl-duality",
     "prop:weyl-module-dimension",
     "conj:fibre-polynomial-growth",

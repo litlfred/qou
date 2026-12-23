@@ -75,6 +75,8 @@ export default chapter({
         "quantum-characteristic-classes-gerbe",
         "yekutieli-lifting",
         "yekutieli-lifting-proof",
+        "tangent-torsor-lifting",
+        "tangent-torsor-lifting-proof",
         "unit-tangent-euler-number",
         "unit-tangent-euler-number-proof",
         "riemann-hurwitz",
