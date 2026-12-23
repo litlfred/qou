@@ -21,7 +21,8 @@ entries): `seminormalRep D μ m` is an `R`-algebra map
 scalars (`hoefsmitData`: `q` a unit, every `q^{2x} − 1`, `x ≠ 0`, invertible) this is the
 seminormal representation of the block (`hoefsmitRep`, `hoefsmitRep_σ_vec`).
 
-Irreducibility and completeness of the `ρ_λ` stay cited (bean qou-jyax).
+The `ρ_λ` are together an isomorphism onto `∏_λ End(V_λ)` as soon as `q^{2x} − 1` is invertible for
+`1 ≤ x ≤ m + 1`: `BraidKnotOctonion/HeckeSemisimpleCriterion.lean` (`heckeSplitting`).
 
 Base ring: generic `[CommRing R]` (§7c). No `ℝ`, no division, no `Matrix`.
 -/
