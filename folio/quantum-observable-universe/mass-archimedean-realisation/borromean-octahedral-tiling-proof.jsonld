@@ -15,6 +15,7 @@
   "title": "Proof of the octahedral tiling of the Borromean rings",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-borromean-octahedral-tiling",
+    "papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation",
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
   ],

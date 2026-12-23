@@ -114,10 +114,16 @@ theorem exists_cusp {n : ℕ} (τ : C(Δ n, Y)) (h : ∀ t, p (τ t) ∉ K) : �
     exact isOpen_iUnion fun a => (Q.isOpen a).preimage τ.continuous
   exact ⟨c, fun t => Q.κ_U c _ (hcl.eq_univ ⟨vert n 0, hc⟩ ▸ mem_univ t : t ∈ τ ⁻¹' U c)⟩
 
-/-- **Back to the cusps.** -/
-theorem push_mem_bd {n : ℕ} {y : C R Y (n + 2)} (t : SC (singular M) R (n + 2))
-    (ht : str R st p (n + 1) y - sbd (n + 1) t ∈ (onSetCpx R (inS Kᶜ)).N (n + 1)) :
-    push R H.κ (n + 2) y ∈ bd R Γ S (n + 2) := by
+variable (R) in
+include Q in
+/-- **Back to the cusps.** Every singular simplex of `M` gives a tuple of cusps, the cusps of the vertices of a
+lift. On straight chains this is `κ` up to translates, it sends boundaries to boundaries, and it
+sends simplices off `K` to tuples with a repeated cusp. -/
+theorem exists_back (n : ℕ) : ∃ v : C(Δ (n + 1), M) → Fin (n + 2) → S,
+    let bk : SC (singular M) R (n + 1) →ₗ[R] C R S (n + 2) := lmapDomain R R v
+    (∀ y, bk (str R st p (n + 1) y) - push R H.κ (n + 2) y ∈ rel R Γ S (n + 2)) ∧
+      (∀ t, bk (sbd (n + 1) t) ∈ bd R Γ S (n + 2)) ∧
+      ∀ u ∈ (onSetCpx R (inS Kᶜ)).N (n + 1), bk u ∈ rel R Γ S (n + 2) := by
   choose l hl using fun (n : ℕ) (σ : C(Δ n, M)) => LinearSimplices.exists_lift Q.cov Q.surj σ
   let v : ∀ n, C(Δ n, M) → Fin (n + 1) → S := fun n σ => H.κ ∘ vts (l n σ)
   let bk : ∀ n, SC (singular M) R n →ₗ[R] C R S (n + 1) := fun n => lmapDomain R R (v n)
@@ -126,7 +132,8 @@ theorem push_mem_bd {n : ℕ} {y : C R Y (n + 2)} (t : SC (singular M) R (n + 2)
   have hv : ∀ n (τ : C(Δ n, Y)), ∃ g : Γ, v n (p.comp τ) = g • (H.κ ∘ vts τ) := fun n τ => by
     obtain ⟨g, hg⟩ := Q.exists_smul (hl n (p.comp τ)).symm
     exact ⟨g, funext fun i => (congrArg H.κ (hg _)).trans (H.κ_smul g _)⟩
-  have h1 : bk (n + 1) (str R st p (n + 1) y) - push R H.κ (n + 2) y ∈ rel R Γ S (n + 2) := by
+  refine ⟨v (n + 1), fun y => ?_, fun t => ?_, fun u hu => ?_⟩
+  · show bk (n + 1) (str R st p (n + 1) y) - push R H.κ (n + 2) y ∈ rel R Γ S (n + 2)
     let f := bk (n + 1) ∘ₗ str R st p (n + 1) - push R H.κ (n + 2)
     have : f y ∈ rel R Γ S (n + 2) := mem_of_single (P := Set.univ) f _ (fun s _ => by
       obtain ⟨g, hg⟩ := hv (n + 1) (st.S (n + 1) s)
@@ -136,7 +143,7 @@ theorem push_mem_bd {n : ℕ} {y : C R Y (n + 2)} (t : SC (singular M) R (n + 2)
       rw [LinearMap.sub_apply, LinearMap.comp_apply, str_single, hbk, push_single, hg]
       exact this) (by simp)
     exact this
-  have h2 : bk (n + 1) (sbd (n + 1) t) ∈ bd R Γ S (n + 2) := by
+  · show bk (n + 1) (sbd (n + 1) t) ∈ bd R Γ S (n + 2)
     let f : SC (singular M) R (n + 2) →ₗ[R] C R S (n + 2) := bk (n + 1) ∘ₗ sbd (n + 1)
     suffices h : ∀ σ : C(Δ (n + 2), M), f (single (α := (singular M).S (n + 2)) σ 1) ∈
         bd R Γ S (n + 2) by
@@ -166,7 +173,7 @@ theorem push_mem_bd {n : ℕ} {y : C R Y (n + 2)} (t : SC (singular M) R (n + 2)
       exact smul_mem_rel _ g
     have := Submodule.add_mem _ (rel_le_bd _ e) (d_mem_bd (R := R) (G := Γ) (single (v (n + 2) σ) 1))
     rwa [d_single, sub_add_cancel] at this
-  have h3 : ∀ u ∈ (onSetCpx R (inS Kᶜ)).N (n + 1), bk (n + 1) u ∈ rel R Γ S (n + 2) := fun u hu => by
+  · show bk (n + 1) u ∈ rel R Γ S (n + 2)
     rw [← Finsupp.sum_single u, Finsupp.sum, map_sum]
     refine Submodule.sum_mem _ fun σ hσ => ?_
     rw [← smul_single_one, map_smul, hbk]
@@ -177,7 +184,15 @@ theorem push_mem_bd {n : ℕ} {y : C R Y (n + 2)} (t : SC (singular M) R (n + 2)
         DFunLike.congr_fun (hl (n + 1) σ) t]
       exact h ⟨t, rfl⟩
     exact zero_ne_one (hi ((hc (vert _ 0)).trans (hc (vert _ 1)).symm))
-  have := Submodule.sub_mem _ (Submodule.add_mem _ (rel_le_bd _ (h3 _ ht)) h2) (rel_le_bd _ h1)
+
+include Q in
+/-- If a chain of tuples of points gives a boundary modulo simplices off `K`, its cusps give a boundary. -/
+theorem push_mem_bd {n : ℕ} {y : C R Y (n + 2)} (t : SC (singular M) R (n + 2))
+    (ht : str R st p (n + 1) y - sbd (n + 1) t ∈ (onSetCpx R (inS Kᶜ)).N (n + 1)) :
+    push R H.κ (n + 2) y ∈ bd R Γ S (n + 2) := by
+  obtain ⟨v, h1, h2, h3⟩ := Q.exists_back R n
+  have := Submodule.sub_mem _ (Submodule.add_mem _ (rel_le_bd _ (h3 _ ht)) (h2 t))
+    (rel_le_bd _ (h1 y))
   rwa [map_sub, sub_add_cancel, sub_sub_cancel] at this
 
 end Cusps.Quot

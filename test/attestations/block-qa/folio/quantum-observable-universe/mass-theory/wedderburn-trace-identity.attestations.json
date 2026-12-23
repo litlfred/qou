@@ -142,6 +142,21 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3687cc61198e",
+          "ts": "777d73cd96a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:backlog-lane-2-evening",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        },
+        "reviewed_at": "2026-12-23T12:05:00.000Z",
+        "reviewed_sha": "e351a59f0701c96f51976ad3d304bfba445b74c8",
+        "evidence": "Part (2) over commutative rings against WedderburnTraceIdentityRing.lean and MarkovBlockWeights.lean; the field case is read off in the fraction field of a domain. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied."
       }
     ],
     "proof-statement-integrity": [
