@@ -2,7 +2,7 @@
 # qou-2k68
 $schema: bean/1.0.0
 title: 'GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
@@ -111,3 +111,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
 Stays open. Missing: a definition of inertial mass from dynamics that is independent of the holonomy mass. The f-sum route gives zero for tracial states.
+
+
+## Claim 2026-12-23 12:50Z (thread "Complete the mass theory results, I–P")
+Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). Worked in the order b3sp, rqg9, 2k68, 9x7m.

@@ -2,7 +2,7 @@
 # qou-9x7m
 $schema: bean/1.0.0
 title: 'Issue #11071: Define the 17 undefined particle names in Lean and index them'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -44,3 +44,7 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 ## Round-3 note 2026-12-15
 
 Lean: define 17 particle names (issue #11071). Belongs to the Lean foundations work. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+
+## Claim 2026-12-23 12:50Z (thread "Complete the mass theory results, I–P")
+Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). Worked in the order b3sp, rqg9, 2k68, 9x7m.

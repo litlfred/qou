@@ -2,7 +2,7 @@
 # qou-b3sp
 $schema: bean/1.0.0
 title: 'Issue #8809: Derive the −12 m_e constant in the proton identity'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -43,3 +43,7 @@ Also tracks GitHub issue https://github.com/litlfred/qou/issues/12518 (#12518: P
 
 
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/12471 (#12471: RGB colour-sector test of the 12 in m_p = 2(m_mu F_Bor - 6 m_e) (scope a, preregistered)), linked 2026-12-22 when the owner chose "File all of them".
+
+
+## Claim 2026-12-23 12:50Z (thread "Complete the mass theory results, I–P")
+Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). Worked in the order b3sp, rqg9, 2k68, 9x7m.
