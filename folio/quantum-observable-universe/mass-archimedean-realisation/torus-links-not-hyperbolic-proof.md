@@ -7,7 +7,7 @@ $G_t \circ \gamma$ lift the same map and agree at $t = 0$. So they are equal, an
 
 **Step 2: $T$ is not the identity, and $T^2$ has no fixed point.** In item 2 let $X$ be the complement and
 $\Phi_t(z, w) = (e^{iat} z, e^{ibt} w)$. The function $u = f / \lvert f \rvert \colon X \to S^1$ satisfies $u \circ \Phi_t = e^{idt} u$. As $H^3$ is simply connected, $u \circ q = e^{i\theta}$ for a continuous $\theta \colon H^3 \to \mathbb{R}$. Then $\theta(G_t(y)) = \theta(y) + d\,t$, since both sides
-have the same exponential and agree at $t = 0$. So $\theta(T y) = \theta(y) + 2\pi d \neq \theta(y)$, and $T \neq 1$. In item 3 the spaces $E$ and $H^3$ are simply connected coverings of $X$, so $G$ also acts on $H^3$, freely, with the fibres of $q$ as orbits. Let $T$ be the action of a central
+have the same exponential and agree at $t = 0$. So $\theta(T y) = \theta(y) + 2\pi d \neq \theta(y)$, and $T \neq 1$. In item 3 the spaces $E$ and $H^3$ are simply connected coverings of $X$. Such a covering is unique: the map $E \to X$ lifts through $q$ to a homeomorphism $E \to H^3$ over $X$. So $G$ also acts on $H^3$, freely, with the fibres of $q$ as orbits. Let $T$ be the action of a central
 element $c \neq 1$. It commutes with the deck group.
 
 An isometry over $X$ with a fixed point is the identity. Suppose that $T^2$ has a fixed point. Then $T^2 = 1$, so $T$ exchanges $p$ and $T p$ for every $p$ and fixes the midpoint between them. Then $T = 1$, a contradiction.
