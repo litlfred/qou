@@ -240,7 +240,7 @@ theorem eq_zero_of_sorted {R : Type*} [CommRing R] {d m : ℕ} (q qi : R) {ι : 
   exact funext fun w => key _ w rfl t
 
 /-- `a(δ) = q` only at axial distance `1`. -/
-theorem seminormalParam_ne {K : Type*} [Field K] {q : K} (hq : q ≠ 0)
+theorem seminormalParam_ne {q : K} (hq : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) {δ : ℤ} (h : δ ≠ 1) : seminormalParam q δ ≠ q := by
   intro h1
   rw [seminormalParam, GenericParameter.rzpow_eq_zpow, Ring.inverse_eq_inv'] at h1
@@ -293,9 +293,6 @@ theorem colWeight_lt_swap {μ : YoungDiagram} (T : StandardYoungTableau μ) {k :
   · have e1 : T.entry c.1 c.2 ≠ k := fun e => hne.1 (cellOf_unique T hc e).symm
     have e2 : T.entry c.1 c.2 ≠ k + 1 := fun e => hne.2 (cellOf_unique T hc e).symm
     rw [swapTableau_entry, swapVal, if_neg e1, if_neg e2, sub_self]
-
-variable {K : Type*} [Field K] {d : ℕ} (q : K) (hq : q ≠ 0)
-  (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ)
 
 /-- `σ_a` on the copy of `S_λ` through `x ∈ V`. -/
 theorem braidEnd_unitOp (lam : Nat.Partition (m + 1)) (b T : StandardYoungTableau (partitionShape lam))

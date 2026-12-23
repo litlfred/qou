@@ -124,7 +124,8 @@ theorem sum_card_mul_tabCount (n d : ℕ) :
     (notRootOfUnity_iff_genericUnits.mp hq) (fun _ => false) (fun _ => false) n
     (fun _ : Fin d => (1 : ℚ))
   rw [runProd_false, ramPoly_one_one, word_false] at h
-  simp only [bsum_one, character_eq, map_one, Matrix.trace_one] at h
+  simp only [bsum_one, character_eq, map_one] at h
+  simp at h
   exact_mod_cast h
 
 end Total
