@@ -725,9 +725,8 @@ A point of a curve of genus `g` is a Weierstrass point when a holomorphic differ
 there to order at least `g`. On a canonical curve the differentials are the linear forms, so for
 Bring's curve, of genus 4 in `ℙ³ = {Σ xₖ = 0}`, these are the points of contact of order 4.
 
-Cited result: s40879-023-00706-0#proposition:3.3 (part; missing: that the holomorphic
-differentials of Bring's curve are the linear forms in the coordinates, and that every
-automorphism of the curve is a permutation of the coordinates) -/
+That these are the Weierstrass points of the function field of the curve, defined by orders of
+poles, is `RiemannRoch.IsBring.weierstrass_points` in `QOU.MathlibExt.BringGenus`. -/
 theorem hyperflexes [IsDomain K] (h30 : (30 : K) ≠ 0) {α β γ : K} (h : IsRoots 1 α β γ) :
     (∀ p : Fin 5 → K, p ≠ 0 → OnBring p → (IsHyperflex p ↔ ∃ (c : K) (τ : Perm (Fin 5)),
       c ≠ 0 ∧ ∀ k, p (τ k) = c * doublePoint 1 α β γ k)) ∧
