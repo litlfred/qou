@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-8unp5j/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-8unp5j/_build-record.json"
+      },
+      "slug": "claude-project-thread-8unp5j",
+      "branch": "claude/project-thread-8unp5j",
+      "commit": "f473353f671039e175b706783cb5d5fffbfc098f",
+      "builtAt": "2026-12-23T16:55:12Z",
+      "pr": 18403,
+      "title": "Update the JavaScript packages with known security holes"
+    },
+    {
+      "@id": "./claude-project-thread-6o5ijh/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
+      },
+      "slug": "claude-project-thread-6o5ijh",
+      "branch": "claude/project-thread-6o5ijh",
+      "commit": "74814ae2ba8debf6b279d1943707ee82ac10c7c4",
+      "builtAt": "2026-12-23T16:49:26Z",
+      "pr": 18454,
+      "title": "The algebra under the helicity and linking theorems, over any commutative ring"
+    },
+    {
       "@id": "./claude-project-thread-eqj6vt/",
       "@type": [
         "prov:Entity",
