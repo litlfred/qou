@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-unitarity-counterexample",
+  "branch": "claude/unitarity-counterexample",
+  "pr": 17710,
+  "prClosedAt": "2026-12-22T23:29:04Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T00:13:14Z",
+    "commit": "84c0d7baf3fdd69cc692ad2bdc8ad54e397600b8",
+    "base": "a9cb977f0eb306e806061249665255bf11e1ebb8",
+    "builder": "agent"
+  }
+}
