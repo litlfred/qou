@@ -772,6 +772,7 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.StrandReverse
 import QOU.BraidsAndKnots.HAdicDrinfeld.TowerBase
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorConjugacy
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorKernel
+import QOU.BraidsAndKnots.HAdicDrinfeld.VectorLevelTen
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorLoop
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorSpan
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorWords
