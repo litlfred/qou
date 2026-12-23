@@ -2,7 +2,7 @@
 # qou-6amf
 $schema: bean/1.0.0
 title: 'Algebraic Podleś: V simple implies End(V⊗V) = R×R for Hopf quotients of O_q(SL2)'
-status: todo
+status: in-progress
 type: task
 priority: medium
 parent: qou-xp08
@@ -23,3 +23,9 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
 Stays open. Missing: the general semi-invariant P in the reduction to End_H(W) = k (docs/audits/2026-12-14-algebraic-podles.md); the Borel case and q² ≠ 1 collapse are done, and no published classification exists.
+
+## 2026-12-23 claimed: thread "Complete the universe chapter, blocks A–M"
+Branch claude/algebraic-podles. Proved in Lean, no sorry, over any commutative ring: (a) the algebraic lemma for q, q⁴−1, q⁶−1
+units (MathlibExt/QuantumSL2/SquareEnd.lean); (b) the conjecture itself for a braided model, from naturality of the braiding, when
+q⁴−1 is not a zero divisor, without assuming V₀ simple (NaturalEnd.lean, BraidedFibre.lean); (c) End(V₀⊗V₀) ≅ R×R
+(FusionRule.lean). Remaining: block text, narrative proofs, independent reading, owner card.
