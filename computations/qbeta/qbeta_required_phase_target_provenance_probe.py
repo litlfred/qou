@@ -83,8 +83,8 @@ from codata_constants import M_E_MEV, Q_BETA_MEV               # noqa: E402
 from q_parameter import q_at                                   # noqa: E402
 
 DPS = 50
-mp.dps = DPS   # before the module-scope mpf literals below (import-time dps ratchet)
-QUOTED_TARGET = mp.mpf("0.0565947")     # as quoted by HolonomySpectrumSignObstruction
+with mp.workdps(max(DPS, mp.dps)):
+    QUOTED_TARGET = mp.mpf("0.0565947")     # as quoted by HolonomySpectrumSignObstruction
 
 results: list[tuple[str, bool, str]] = []
 
@@ -94,7 +94,11 @@ def check(name: str, ok: bool, detail: str) -> None:
 
 
 def main() -> int:
-    mp.dps = DPS
+    with mp.workdps(max(DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = q_at(DPS)
     h = q - 1 / q
     hbar = (q - 1) / q

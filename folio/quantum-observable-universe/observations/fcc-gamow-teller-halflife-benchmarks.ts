@@ -7,6 +7,7 @@ export default remark({
   interprets: "prop:fcc-gamow-teller-selection",
   uses: [
     "prop:fcc-gamow-teller-selection",
+    "prop:tensor-operator-triangle-selection",
   ],
   computation: {
     engine: "mpmath",
