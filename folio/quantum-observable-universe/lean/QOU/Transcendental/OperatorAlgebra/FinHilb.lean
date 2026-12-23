@@ -1,5 +1,6 @@
 import QOU.OperatorAlgebra.MatCat
 import QOU.Transcendental.OperatorAlgebra.CStarCategory
+import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Positive
@@ -154,6 +155,16 @@ noncomputable instance : CStarCategory FinHilb where
     congr 1
     rw [← ContinuousLinearMap.star_eq_adjoint, hs.star_eq]
     exact (CFC.sqrt_mul_sqrt_self a ha).symm
+
+/-- **Haploid algebras in finite-dimensional Hilbert spaces.** On a haploid algebra in `FinHilb`, a
+Frobenius form exists if and only if the algebra is isomorphic, by a positive automorphism, to a
+Q-system: `haploid_isFrobenius_iff_isQSystem` in the C*-tensor category `FinHilb`, whose unit is
+simple (`MatCat.end_unit_eq_smul`). -/
+theorem haploid_isFrobenius_iff_isQSystem_finHilb {X : FinHilb} [MonObj X] (hX : IsHaploid ℂ X) :
+    (∃ ε : X ⟶ 𝟙_ FinHilb, IsFrobeniusForm ε) ↔
+      ∃ (e : X ≅ X) (γ : ℝ), 0 < γ ∧ 0 ≤ (CStarCategory.endModel X).equiv e.inv ∧
+        @IsQSystem ℂ FinHilb _ _ _ _ _ _ _ X (MonObj.ofIso e) (γ : ℂ) :=
+  haploid_isFrobenius_iff_isQSystem (fun f => ⟨_, MatCat.end_unit_eq_smul f⟩) hX
 
 end
 
