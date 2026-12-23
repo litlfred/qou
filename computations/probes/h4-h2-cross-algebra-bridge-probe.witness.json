@@ -1,15 +1,15 @@
 {
   "baseline_residuals": {
-    "WZ_asymmetry_percent": 1.062673912155157,
-    "W_anchor_deviation_percent": -0.5678027286899519,
-    "Z_anchor_deviation_percent": 0.4888372919949118,
-    "required_factor_W": 1.005710451385688,
-    "required_factor_Z": 0.9951354070246183
+    "WZ_asymmetry_percent": "1.06267391215515694103662458043",
+    "W_anchor_deviation_percent": "-0.567802728689951894134075186628",
+    "Z_anchor_deviation_percent": "0.488837291994911803413278904396",
+    "required_factor_W": "1.00571045138568796839495423953",
+    "required_factor_Z": "0.995135407024618312513585968928"
   },
   "candidates_within_0_5_percent": [],
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "commitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "compute": "h4_h2_cross_algebra_bridge_probe",
-  "computedAt": "2026-12-22T16:25:48.987834+00:00",
+  "computedAt": "2026-12-23T03:08:21.074086+00:00",
   "description": "Investigates the H_4(q) \u2194 H_2(q) cross-algebra bridge (Path D from the Higgs residual audit). Tabulates Wedderburn dimensions, branching multiplicities for S_2 \u21aa S_3 \u21aa S_4, and searches for a structural multiplicative factor that closes the ~0.5% residual without fitting.",
   "durationMs": 0,
   "engine": "sympy",
@@ -23,9 +23,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "scriptFile": "h4_h2_cross_algebra_bridge_probe.py",
-  "scriptHash": "cb66157b4986",
+  "scriptHash": "256988e850fc",
   "six_fifths_identification": {
     "denominator": "|partitions(4)| = 5",
     "numerator": "|S_3| = 6",

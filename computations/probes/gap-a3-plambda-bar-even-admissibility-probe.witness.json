@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T15:41:18.004233+00:00",
-  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:08:22.664777+00:00",
+  "commitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "assertions": [
     {
       "name": "row_count_channels_bar_inadmissible",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 67,
+  "durationMs": 110,
   "computation": "gap-a3-plambda-bar-even-admissibility-probe",
   "scriptFile": "gap_a3_plambda_bar_even_admissibility_probe.py",
-  "scriptHash": "a25666130cbe",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "08f222ac39c4",
+  "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -92,8 +89,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -109,8 +106,8 @@
                 1
               ]
             ],
-            "P_lambda": 5.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "5.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -125,8 +122,8 @@
                 1
               ]
             ],
-            "P_lambda": 9.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "9.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -140,8 +137,8 @@
                 2
               ]
             ],
-            "P_lambda": 5.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "5.0",
+            "P_lambdaT": "0.0"
           }
         ]
       },
@@ -164,8 +161,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -181,8 +178,8 @@
                 1
               ]
             ],
-            "P_lambda": 5.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "5.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -197,8 +194,8 @@
                 1
               ]
             ],
-            "P_lambda": 9.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "9.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -214,8 +211,8 @@
                 1
               ]
             ],
-            "P_lambda": 10.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "10.0",
+            "P_lambdaT": "0.0"
           }
         ]
       },
@@ -238,8 +235,8 @@
                 1
               ]
             ],
-            "P_lambda": 7.625342037132497,
-            "P_lambdaT": 0.0
+            "P_lambda": "7.62534203713249695670141762989",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -255,8 +252,8 @@
                 1
               ]
             ],
-            "P_lambda": 5.220441275326898,
-            "P_lambdaT": 0.0
+            "P_lambda": "5.22044127532689824496043325299",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -271,8 +268,8 @@
                 1
               ]
             ],
-            "P_lambda": 3.043706208532522,
-            "P_lambdaT": 0.0
+            "P_lambda": "3.04370620853252198940201933568",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -286,8 +283,8 @@
                 2
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           }
         ]
       },
@@ -310,8 +307,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -327,8 +324,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -343,8 +340,8 @@
                 1
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           },
           {
             "pair": [
@@ -358,8 +355,8 @@
                 2
               ]
             ],
-            "P_lambda": 1.0,
-            "P_lambdaT": 0.0
+            "P_lambda": "1.0",
+            "P_lambdaT": "0.0"
           }
         ]
       }
