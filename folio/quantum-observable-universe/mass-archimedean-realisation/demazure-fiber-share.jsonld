@@ -19,7 +19,8 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-demazure-fiber-markov-trace",
   "cites": [
-    "references/kashiwara1990-duke"
+    "references/kashiwara1990-duke",
+    "references/fulton-harris1991"
   ],
   "tags": [
     "demazure",

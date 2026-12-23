@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-infinite-ladder-screen",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:infinite-ladder-screen",
+  "kind": "proposition",
+  "title": "An infinite ladder stays within a finite factor of $1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-order-of-magnitude-screen"
+  ],
+  "tags": [
+    "screen",
+    "infinite-product",
+    "archimedean"
+  ],
+  "leanRef": "qou:QOU.InfiniteLadderScreen.infinite_ladder_screen",
+  "text": "infinite-ladder-screen.md",
+  "provenance": "authored"
+}

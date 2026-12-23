@@ -14,14 +14,11 @@
      `C (a + b) ≤ C a * C b`, then `C k ≤ F₁ ^ k`.
   3. **Staircase count** (`sum_ceil_half`): `Σ_{r<n} ⌈r/2⌉ = ⌊n²/4⌋`.
 
-  The abstract statements take the Hecke-specific inputs as hypotheses. For `H_n(q)` itself they
-  are proved, over every nontrivial commutative ring, in
-  `QOU/StandardModel/PhotonStoppingDepthExact.lean` and in the sibling
-  `particles-defined/photon-filtration-depth-bounds.lean`:
-  * `C m = span{T_w : ℓ(w) ≤ m}` is multiplicative, and `C (a+b) = C a * C b` for
-    `a + b ≤ N`;
-  * `T_{w₀} ∉ C (N − 1)`;
-  * `σᵢ ∈ C 1` and the vertex `σᵢσᵢ₊₁⁻¹ = T_{sᵢsᵢ₊₁} − h·T_{sᵢ} ∈ C 2`.
+  The abstract statements take facts about the length filtration `C m = span{T_w : ℓ(w) ≤ m}` as
+  hypotheses. For `H_n(q)` itself the lower bound is proved with no hypothesis, over every
+  nontrivial commutative ring, in the sibling
+  `particles-defined/photon-filtration-depth-bounds.lean`, and the exact value `⌊n²/4⌋` in
+  `QOU/StandardModel/PhotonStoppingDepthExact.lean`.
   4. **Staircase upper bound, for every `n`** (`adjoin_le_pow_of_descending_pairs`,
      `photonSpace_pow_eq_top`). A submodule `F ∋ 1` that contains each generator and each
      descending pair `s_{i+1} s_i` of a Hecke family contains everything the family generates
