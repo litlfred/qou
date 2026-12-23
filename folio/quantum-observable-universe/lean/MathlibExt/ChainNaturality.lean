@@ -2,6 +2,18 @@ import MathlibExt.AffineSimplicialEmbedding
 import MathlibExt.AffineSimplicialSSet
 import MathlibExt.RelativeChains
 
+/-!
+# Chain maps between affine simplicial sets
+
+A degreewise family of linear maps of chains commuting with the boundary (`CMap`) is a map of
+chain complexes (`CMap.toHom`); a map of affine simplicial sets gives one by pushing simplices
+forward (`cmapOf`). A `CMap` carrying subcomplexes `P → P'`, `Q → Q'` induces maps of
+subcomplexes (`subHom`), of relative complexes (`relHom`) and of pair sequences (`relSCHom`), and
+the five lemma gives the relative quasi-isomorphism (`relHom_quasiIso`). The bridge to Mathlib's
+singular chains, `fullCpxIsoSigma`, is natural in maps of affine simplicial sets
+(`fullCpxIsoSigma_natural`).
+-/
+
 set_option autoImplicit false
 
 noncomputable section

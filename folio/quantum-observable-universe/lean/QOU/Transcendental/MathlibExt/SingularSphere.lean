@@ -2,6 +2,20 @@ import QOU.Transcendental.MathlibExt.SingularSphereBase
 import QOU.Transcendental.MathlibExt.PuncturedSphere
 import QOU.Transcendental.MathlibExt.SphereCharts
 
+/-!
+# Homology of spheres
+
+For a real inner product space `E` of dimension `n + 1`, any point `x₀` of its unit sphere `S`, and
+any commutative ring `k`: `H_n(S, x₀; k) ≅ k` (`sphere_top`) and `H_i(S, x₀; k) = 0` for `i ≠ n`
+(`sphere_ne`) (Hatcher, *Algebraic Topology*, Cor. 2.14).
+
+**Why.** Choose a pole `v ⊥ x₀`. The caps `S ∖ {v}` and `S ∖ {-v}` are open, contractible and
+cover `S`, and their intersection is homotopy equivalent to the unit sphere of `(ℝ ∙ v)ᗮ`, of one
+dimension less (`capEquiv`). Suspension (`MathlibExt.TripleChains.suspensionIso`) gives
+`H_{i+1}(S, x₀) ≅ H_i(S', y₀)` (`suspStep`) and `H_0(S, x₀) = 0`; induction ends at the
+two-point sphere of a line (`relH_twoPoint`).
+-/
+
 set_option autoImplicit false
 
 noncomputable section

@@ -2,6 +2,14 @@ import Mathlib.Topology.Homotopy.Equiv
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.UnitInterval
 
+/-!
+# The punctured space retracts onto the sphere
+
+In a real normed space, `x ↦ x/‖x‖` and the inclusion are inverse homotopy equivalences between
+`{0}ᶜ` and the unit sphere (`homotopyEquiv`), by the straight-line homotopy
+`((1 - t)/‖x‖ + t) • x`, whose coefficient stays positive.
+-/
+
 set_option autoImplicit false
 
 noncomputable section

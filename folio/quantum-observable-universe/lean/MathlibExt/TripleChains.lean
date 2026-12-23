@@ -1,5 +1,19 @@
 import MathlibExt.RelativeChains
 
+/-!
+# The sequence of a triple, and suspension
+
+For subcomplexes `P ≤ Q ≤ R` of chains, `0 → Q/P → R/P → R/Q → 0` is short exact
+(`tripleSC_shortExact`). If `Q/P` is acyclic, `R/P → R/Q` is a quasi-isomorphism
+(`quasiIso_of_acyclic`); if `R/P` is acyclic, the connecting map is an isomorphism
+`H_{i+1}(R/Q) ≅ H_i(Q/P)` (`deltaIso`).
+
+**Suspension** (`suspensionIso`). If every simplex is Lebesgue for `U ∪ V`, and `pt ≤ U ∩ V` with
+`C^U/C^pt` and `C^V/C^pt` acyclic, then `H_{i+1}(C/C^pt) ≅ H_i(C^{U∩V}/C^pt)`, and
+`H_0(C/C^pt) = 0` (`suspension_zero`). The chain is: the triple `pt ≤ U ≤ C`, excision
+`C^V/C^{U∩V} → C/C^U`, and the triple `pt ≤ U ∩ V ≤ V`.
+-/
+
 set_option autoImplicit false
 
 noncomputable section

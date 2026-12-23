@@ -2,6 +2,14 @@ import MathlibExt.TripleChains
 import QOU.Transcendental.MathlibExt.SingularNaturality
 import Mathlib.Topology.Homotopy.Contractible
 
+/-!
+# Pairs of subspaces
+
+For `P ⊆ W ⊆ X`, the relative chains of the pair `(W, P)` are quasi-isomorphic to `C^W/C^P`
+inside `X` (`quasiIso_sub_pair`). A contractible subspace `U ∋ x₀` has `C^U/C^{x₀}` acyclic
+(`isZero_rel_contractible`): the pair `(U, x₀)` is homotopy equivalent to `(pt, pt)`.
+-/
+
 set_option autoImplicit false
 
 noncomputable section

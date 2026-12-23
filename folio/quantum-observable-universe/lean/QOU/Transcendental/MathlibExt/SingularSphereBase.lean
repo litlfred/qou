@@ -2,6 +2,14 @@ import QOU.Transcendental.MathlibExt.SingularPairs
 import QOU.Transcendental.MathlibExt.SingularPoint
 import QOU.Transcendental.MathlibExt.SingularLebesgue
 
+/-!
+# Homology relative to a point; the two-point space
+
+`relH k X x₀ i` is `H_i(X, x₀; k)`. A space `{x₀, x₁}` with both points open has
+`H_i(X, x₀) ≅ H_i(pt)` (`relH_twoPoint`), by excision onto the chains of `{x₁}`; this is the base of
+the computation of the homology of spheres.
+-/
+
 set_option autoImplicit false
 
 noncomputable section

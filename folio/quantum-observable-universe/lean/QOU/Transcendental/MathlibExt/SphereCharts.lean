@@ -2,6 +2,15 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Homeomorph.Lemmas
 
+/-!
+# Stereographic pieces of the sphere
+
+For a unit vector `v` of a real inner product space, stereographic projection from `v`
+(Mathlib's `stereographic`) identifies the sphere minus `v` with the hyperplane `(ℝ ∙ v)ᗮ`
+(`complHomeo`), so it is contractible, and the sphere minus `±v` with the punctured hyperplane
+(`puncturedHomeo`), since `-v` goes to `0`.
+-/
+
 set_option autoImplicit false
 
 noncomputable section

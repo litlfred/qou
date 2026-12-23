@@ -2,6 +2,16 @@ import MathlibExt.ChainNaturality
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import QOU.Transcendental.MathlibExt.SingularSubspace
 
+/-!
+# Naturality of singular chains in the space
+
+A continuous map `f` gives a chain map of singular chains (`sing`), and the identification with
+Mathlib's singular chain complex is natural in `f` (`chainsIso_natural`). Hence a homotopy
+equivalence induces a quasi-isomorphism (`quasiIso_sing`), and a map of pairs that is a homotopy
+equivalence on both the spaces and the subspaces induces a quasi-isomorphism of relative chains
+(`quasiIso_relHom`).
+-/
+
 set_option autoImplicit false
 
 noncomputable section
