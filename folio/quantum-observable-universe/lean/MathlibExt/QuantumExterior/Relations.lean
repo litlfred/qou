@@ -7,6 +7,31 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fin.SuccPred
 
+/-!
+# The quantum exterior algebra of `R^n ⊗ R^m`
+
+`QExt q n m` is the algebra on `z_{ij}`, `i ≤ n`, `j ≤ m`, with the relations printed before
+Theorem 4.2.2 of Cautis–Kamnitzer–Morrison (`IsQExt`, `Rel`). `mulEquiv` is the isomorphism
+
+  `QExt q n m ⊗ QExt q n 1 ≅ QExt q n (m+1)`, `a ⊗ y ↦ a y`,
+
+for the last column. It is the inductive step for part (4) of that theorem and for flatness.
+
+**Proof.** A generator of the last column moves past the other columns by
+`z_{l,m+1} a = Σ_b L_{lb}(a) z_{b,m+1}`. The operators `L_{lb}` are the entries of an algebra
+homomorphism `φ` to the operators on `n`-tuples (`phi`, `IsQExt.phi`). So
+`ζ_l (a ⊗ y) = Σ_b L_{lb}(a) ⊗ x_b y` (`new`) and left multiplication on `a` (`old`) are operators on
+the tensor product. They satisfy the relations again (`isQExt_arr`): the relations between two `ζ`
+hold on `1 ⊗ y`, and they pass from `w` to `z_{ij} w` (`new_new`). The action on `1 ⊗ 1` inverts the
+multiplication.
+
+## Base ring (§7c)
+
+Every commutative ring with a unit `q`, roots of unity and `q = 1` included.
+
+-- Ref: [cautis-kamnitzer-morrison2014] §4.2.
+-/
+
 set_option autoImplicit false
 
 namespace MathlibExt.QuantumExterior
