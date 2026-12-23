@@ -1,4 +1,8 @@
+import QOU.Core.AngledGluingPenner
+import QOU.Transcendental.HyperbolicVolume.Angled.Critical
+import QOU.Transcendental.HyperbolicVolume.Angled.Holonomy
 import QOU.Transcendental.HyperbolicVolume.Angled.LinkOfGluing
+import QOU.Transcendental.HyperbolicVolume.Angled.Rotation
 
 /-!
 # Proof of Futer–Guéritaud, Theorem 1.2
@@ -28,54 +32,6 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Angled
 
 open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing
-
-variable {n : ℕ} {G : Gluing n} {p : Fin n × Fin 3 → ℝ}
-
-theorem log_shape (hp : IsAngled G Real.pi p) (x : Fin n × Fin 3) : Complex.log (shape p x) =
-    ((logSin p (x.1, x.2 + 1) - logSin p (x.1, x.2 + 2) : ℝ) : ℂ) + (p x : ℂ) * Complex.I := by
-  have h1 := sin_angle_pos hp (x.1, x.2 + 1)
-  have h2 := sin_angle_pos hp (x.1, x.2 + 2)
-  have h3 : 0 < p x := hp.pos x.1 x.2
-  have h4 := angle_lt hp x
-  rw [shape, Complex.log_ofReal_mul (div_pos h1 h2) (Complex.exp_ne_zero _),
-    Real.log_div h1.ne' h2.ne',
-    Complex.log_exp (by simp; linarith [Real.pi_pos]) (by simp; linarith)]
-  rfl
-
-/-- The real part of the holonomy of one segment. -/
-theorem sgn_mul_logSin (b : Bool) {d : Side n} (hd : d.2.1 ≠ d.2.2) :
-    (sgn b : ℝ) * (logSin p ((sideKey (exitSide (!b) d)).1, (sideKey (exitSide (!b) d)).2 + 1) -
-      logSin p ((sideKey (exitSide (!b) d)).1, (sideKey (exitSide (!b) d)).2 + 2)) =
-      logSin p (sideKey (exitSide b d)) - logSin p (sideKey d) := by
-  have a1 : ∀ c : Fin 3, c + 1 + 1 = c + 2 := by decide
-  have a2 : ∀ c : Fin 3, c + 1 + 2 = c := by decide
-  have a3 : ∀ c : Fin 3, c + 2 + 1 = c := by decide
-  have a4 : ∀ c : Fin 3, c + 2 + 2 = c + 1 := by decide
-  cases b
-  · simp only [exitSide, Bool.not_false, if_true, Bool.false_eq_true, if_false, sideKey_rot hd,
-      sideKey_rot_rot hd, a3, a4, sgn]
-    push_cast
-    ring
-  · simp only [exitSide, Bool.not_true, if_true, Bool.false_eq_true, if_false, sideKey_rot hd,
-      sideKey_rot_rot hd, a1, a2, sgn]
-    push_cast
-    ring
-
-/-- The holonomy of a curve that is given as a walk. -/
-theorem holonomy_eq (h : G.WellFormed) (hp : IsAngled G Real.pi p) {d : Side n}
-    (hd : d.2.1 ≠ d.2.2) {b : ℕ → Bool} {N : ℕ} {s : ℕ → Seg n}
-    (hs : ∀ j < N, s j = segOf (b j) (walk (step G) d b j) (walk_ne h hd b j)) :
-    holonomy (fun x => Complex.log (shape p x)) s N =
-      ((∑ j ∈ Finset.range N, (logSin p (sideKey (exitSide (b j) (walk (step G) d b j))) -
-        logSin p (sideKey (walk (step G) d b j))) : ℝ) : ℂ) +
-      ((∑ j ∈ Finset.range N, sgn (b j) *
-        p (sideKey (exitSide (!b j) (walk (step G) d b j))) : ℝ) : ℂ) * Complex.I := by
-  rw [holonomy, Complex.ofReal_sum, Complex.ofReal_sum, Finset.sum_mul, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j hj => ?_
-  rw [hs j (Finset.mem_range.1 hj), segOf_turn, segOf_corner, log_shape hp,
-    ← sgn_mul_logSin (b j) (walk_ne h hd b j), zsmul_eq_mul]
-  push_cast
-  ring
 
 /-- **Futer–Guéritaud, Theorem 1.2**, with the metric replaced by the gluing equations.
 Cited result: angled-survey#theorem:1.2 (part; missing: that the solutions of the gluing equations

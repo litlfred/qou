@@ -1,4 +1,4 @@
-import QOU.Transcendental.HyperbolicVolume.Angled.Potential
+import QOU.Core.AngledGluingPotential
 
 /-!
 # Side lengths of the vertex links
@@ -6,17 +6,15 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Potential
 Let `L` be a function on the edge pairs. If the differences of `L` between the sides of exit and
 entry add up to `0` along every closed walk, then the triangles of the vertex links can be scaled so
 that `m d + L (sideKey d)` agrees on the two copies of every side.
-
-Archimedean step: T3 exists_scaling
 -/
 
 set_option autoImplicit false
 
-namespace QOU.HyperbolicVolume.Angled
+namespace QOU.Core.AngledGluing
 
-open QOU.Core.AngledGluing QOU.Core.IdealGluingCombinatorics
+open QOU.Core.IdealGluingCombinatorics
 
-variable {n : ℕ} {G : Gluing n}
+variable {n : ℕ} {G : Gluing n} {R : Type*} [CommRing R]
 
 /-- The sides of the vertex links. -/
 abbrev ProperSide (n : ℕ) := {d : Side n // d.2.1 ≠ d.2.2}
@@ -44,11 +42,11 @@ theorem walk_properStep (h : G.WellFormed) (d : ProperSide n) (b : ℕ → Bool)
   | succ j ih => rw [walk, walk, ← ih, properStep]
 
 /-- **The triangles can be scaled to fit together.** -/
-theorem exists_scaling (h : G.WellFormed) (L : Fin n × Fin 3 → ℝ)
+theorem exists_scaling [LinearOrder R] [IsStrictOrderedRing R] (h : G.WellFormed) (L : Fin n × Fin 3 → R)
     (h0 : ∀ d : Side n, d.2.1 ≠ d.2.2 → ∀ (b : ℕ → Bool) (N : ℕ), walk (step G) d b N = d →
       ∑ j ∈ Finset.range N, (L (sideKey (exitSide (b j) (walk (step G) d b j))) -
         L (sideKey (walk (step G) d b j))) = 0) :
-    ∃ m : Side n → ℝ, (∀ d, m (rot d) = m d) ∧ ∀ d : Side n, d.2.1 ≠ d.2.2 →
+    ∃ m : Side n → R, (∀ d, m (rot d) = m d) ∧ ∀ d : Side n, d.2.1 ≠ d.2.2 →
       m (cross G d) + L (sideKey (cross G d)) = m d + L (sideKey d) := by
   obtain ⟨u, hu⟩ := exists_potential (a := properStep h)
     (f := fun b d => L (sideKey (exitSide b d.1)) - L (sideKey d.1)) (properStep_injective h)
@@ -86,4 +84,4 @@ theorem exists_scaling (h : G.WellFormed) (L : Fin n × Fin 3 → ℝ)
     simp only [exitSide, if_true, rot_rot_rot] at a
     linarith [s2 d hd]
 
-end QOU.HyperbolicVolume.Angled
+end QOU.Core.AngledGluing

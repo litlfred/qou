@@ -1,40 +1,37 @@
 import QOU.Core.AngledGluingWalk
 import Mathlib.Algebra.Order.Group.OrderIso
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Dynamics.PeriodicPts.Defs
+import Mathlib.Tactic.Linarith
 
 /-!
 # Potentials of a finite system of moves
 
-Two injective moves on a finite set carry real weights. If every closed walk has weight `0`, then
-the weights are the differences of a function: at `d` take the greatest weight of a walk that ends
-at `d`.
-
-Archimedean step: T3 exists_potential
+Two injective moves on a finite set carry weights in an ordered ring. If every closed walk has
+weight `0`, then the weights are the differences of a function: at `d` take the greatest weight of a
+walk that ends at `d`.
 -/
 
 set_option autoImplicit false
 
-namespace QOU.HyperbolicVolume.Angled
+namespace QOU.Core.AngledGluing
 
-open QOU.Core.AngledGluing
-
-variable {D : Type*} (a : Bool → D → D) (f : Bool → D → ℝ)
+variable {D : Type*} {R : Type*} [CommRing R] (a : Bool → D → D) (f : Bool → D → R)
 
 /-- There is a walk from `d` to `e` of weight `W`. -/
-inductive Reach (d : D) : D → ℝ → Prop
+inductive Reach (d : D) : D → R → Prop
   | refl : Reach d d 0
-  | step {e : D} {W : ℝ} (b : Bool) : Reach d e W → Reach d (a b e) (W + f b e)
+  | step {e : D} {W : R} (b : Bool) : Reach d e W → Reach d (a b e) (W + f b e)
 
 variable {a f}
 
-theorem Reach.trans {d e g : D} {V W : ℝ} (h : Reach a f d e V) (k : Reach a f e g W) :
+theorem Reach.trans {d e g : D} {V W : R} (h : Reach a f d e V) (k : Reach a f e g W) :
     Reach a f d g (V + W) := by
   induction k with
   | refl => simpa using h
   | step b _ ih => simpa [add_assoc] using ih.step b
 
-theorem Reach.exists_walk {d e : D} {W : ℝ} (h : Reach a f d e W) :
+theorem Reach.exists_walk {d e : D} {W : R} (h : Reach a f d e W) :
     ∃ (b : ℕ → Bool) (N : ℕ), walk a d b N = e ∧
       W = ∑ j ∈ Finset.range N, f (b j) (walk a d b j) := by
   induction h with
@@ -63,7 +60,7 @@ theorem Reach.iterate (b : Bool) (d : D) (m : ℕ) : ∃ W, Reach a f d ((a b)^[
     exact ⟨_, h.step b⟩
 
 /-- A walk can be closed up. -/
-theorem Reach.back [Finite D] (ha : ∀ b, Function.Injective (a b)) {d e : D} {W : ℝ}
+theorem Reach.back [Finite D] (ha : ∀ b, Function.Injective (a b)) {d e : D} {W : R}
     (h : Reach a f d e W) : ∃ V, Reach a f e d V := by
   induction h with
   | refl => exact ⟨0, .refl⟩
@@ -77,10 +74,11 @@ theorem Reach.back [Finite D] (ha : ∀ b, Function.Injective (a b)) {d e : D} {
     exact ⟨_, hU.trans hV⟩
 
 /-- **Weights whose closed walks have weight `0` are differences of a potential.** -/
-theorem exists_potential [Finite D] (ha : ∀ b, Function.Injective (a b))
+theorem exists_potential [LinearOrder R] [IsStrictOrderedRing R] [Finite D]
+    (ha : ∀ b, Function.Injective (a b))
     (h0 : ∀ (d : D) (b : ℕ → Bool) (N : ℕ), walk a d b N = d →
       ∑ j ∈ Finset.range N, f (b j) (walk a d b j) = 0) :
-    ∃ u : D → ℝ, ∀ b d, u (a b d) = u d + f b d := by
+    ∃ u : D → R, ∀ b d, u (a b d) = u d + f b d := by
   have z : ∀ d W, Reach a f d d W → W = 0 := fun d W h => by
     obtain ⟨b, N, h1, h2⟩ := h.exists_walk
     rw [h2, h0 d b N h1]
@@ -92,21 +90,26 @@ theorem exists_potential [Finite D] (ha : ∀ b, Function.Injective (a b))
     refine Set.finite_iUnion fun e => Set.Subsingleton.finite fun V hV W hW => ?_
     obtain ⟨U, hU⟩ := Reach.back ha hV
     linarith [z _ _ (Reach.trans hV hU), z _ _ (Reach.trans hW hU)]
-  have hl : ∀ d, IsLUB {W | ∃ e, Reach a f e d W} (sSup {W | ∃ e, Reach a f e d W}) := fun d =>
-    isLUB_csSup ⟨0, d, .refl⟩ (hfin d).bddAbove
-  refine ⟨fun d => sSup {W | ∃ e, Reach a f e d W}, fun b d => ?_⟩
-  have hi : {W | ∃ e, Reach a f e (a b d) W} =
-      (OrderIso.addRight (f b d)) '' {W | ∃ e, Reach a f e d W} := by
-    ext W
-    constructor
-    · rintro ⟨e, he⟩
-      obtain ⟨V, hV⟩ := Reach.back ha (Reach.refl.step (a := a) (f := f) (d := d) b)
-      have := z _ _ ((Reach.refl.step b).trans hV)
-      exact ⟨W + V, ⟨e, he.trans hV⟩, by simp; linarith⟩
-    · rintro ⟨V, ⟨e, he⟩, rfl⟩
-      exact ⟨e, he.step b⟩
-  have := (OrderIso.addRight (f b d)).isLUB_image'.2 (hl d)
-  rw [← hi] at this
-  exact (hl _).unique this
+  have hl : ∀ d, ∃ u, IsGreatest {W | ∃ e, Reach a f e d W} u := fun d => by
+    obtain ⟨u, h1, h2⟩ := Set.exists_max_image _ id (hfin d) ⟨0, d, .refl⟩
+    exact ⟨u, h1, h2⟩
+  choose u hu using hl
+  refine ⟨u, fun b d => le_antisymm ?_ ((hu _).2 ?_)⟩
+  · obtain ⟨e, he⟩ := (hu (a b d)).1
+    obtain ⟨V, hV⟩ := Reach.back ha (Reach.refl.step (a := a) (f := f) (d := d) b)
+    have h1 := z _ _ ((Reach.refl.step b).trans hV)
+    have h2 := (hu d).2 ⟨e, he.trans hV⟩
+    linarith
+  · obtain ⟨e, he⟩ := (hu d).1
+    exact ⟨e, he.step b⟩
 
-end QOU.HyperbolicVolume.Angled
+/-- Minimal periods do not change under an injective change of names. -/
+theorem minimalPeriod_eq_of_injective {A B : Type*} {f : A → A} {g : B → B} {φ : A → B}
+    (hφ : Function.Injective φ) (h : ∀ a, φ (f a) = g (φ a)) (a : A) :
+    Function.minimalPeriod f a = Function.minimalPeriod g (φ a) :=
+  Function.minimalPeriod_eq_minimalPeriod_iff.2 fun n => by
+    have : φ (f^[n] a) = g^[n] (φ a) := (Function.Semiconj.iterate_right h n) a
+    rw [Function.IsPeriodicPt, Function.IsFixedPt, Function.IsPeriodicPt, Function.IsFixedPt,
+      ← this, hφ.eq_iff]
+
+end QOU.Core.AngledGluing

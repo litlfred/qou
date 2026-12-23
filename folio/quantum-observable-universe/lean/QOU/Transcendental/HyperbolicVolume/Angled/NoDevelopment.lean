@@ -15,28 +15,33 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Angled.FlatLink
 
+open QOU.Core.AngledGluing
+
 variable {D : Type*} (F : FlatLink D)
 
 theorem no_development [Finite D] [Nonempty D] (f : D → ℂ)
     (h1 : ∀ e, f (F.around e) = F.c (F.rot e) * f e)
     (h2 : ∀ d, f (F.rot (F.rot d)) - f (F.rot d) = F.r d * F.ν d) : False := by
+  have cn : ∀ d, ‖(F.c d : ℂ)‖ = 1 := fun d => by simp [LinkFrame.c, F.ν_norm]
   obtain ⟨e, he⟩ := Finite.exists_max fun d => ‖f d‖
   have a : ∀ j, ∃ k : ℂ, ‖k‖ = 1 ∧ f (F.around^[j] e) = k * f e ∧
-      F.ν (F.rot (F.rot (F.around^[j] e))) = k * F.ν (F.rot (F.rot e)) *
+      (F.ν (F.rot (F.rot (F.around^[j] e))) : ℂ) = k * F.ν (F.rot (F.rot e)) *
         Complex.exp ((∑ i ∈ Finset.range j, F.p (F.around^[i] e) : ℝ) * Complex.I) := by
     intro j
     induction j with
     | zero => exact ⟨1, by simp, by simp, by simp⟩
     | succ j ih =>
       obtain ⟨k, k1, k2, k3⟩ := ih
-      refine ⟨F.c (F.rot (F.around^[j] e)) * k, by rw [norm_mul, F.c_norm, k1, one_mul], ?_, ?_⟩
+      refine ⟨F.c (F.rot (F.around^[j] e)) * k, by rw [norm_mul, cn, k1, one_mul], ?_, ?_⟩
       · rw [Function.iterate_succ_apply', h1, k2, mul_assoc]
-      · rw [Function.iterate_succ_apply', F.ν_around, k3, Finset.sum_range_succ, Complex.ofReal_add,
-          add_mul, Complex.exp_add]
+      · rw [Function.iterate_succ_apply', F.ν_around, Units.val_mul, Units.val_mul, k3, F.E_eq,
+          Finset.sum_range_succ, Complex.ofReal_add, add_mul, Complex.exp_add]
         ring
-  set z := (starRingEnd ℂ) (f e) * F.ν (F.rot (F.rot e)) with hz
+  set z := (starRingEnd ℂ) (f e) * (F.ν (F.rot (F.rot e)) : ℂ) with hz
+  have pl : ∀ d, F.p d < Real.pi := fun d => by
+    linarith [F.p_sum d, F.p_pos (F.rot d), F.p_pos (F.rot (F.rot d))]
   obtain ⟨j, -, hj⟩ := exists_nonneg_direction z.re z.im (fun i => F.p (F.around^[i] e)) _
-    (fun _ => F.p_pos _) (fun _ => F.p_lt _) (F.sum_angle e)
+    (fun _ => F.p_pos _) (fun _ => pl _) (F.angle e)
   obtain ⟨k, k1, k2, k3⟩ := a j
   have h := h2 (F.rot (F.rot (F.around^[j] e)))
   rw [F.rot_rot_rot, sub_eq_iff_eq_add, F.rot_rot_rot, k3, k2] at h
