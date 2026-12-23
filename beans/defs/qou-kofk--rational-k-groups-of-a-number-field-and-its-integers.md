@@ -23,3 +23,6 @@ GL(F) is the directed union of GL(O_S) over finite sets S of primes. Add one pri
 
 ## Done when
 The target is a theorem on main with no sorry, no new axioms and no hypothesis that is not itself proved.
+
+## 2026-12-23, 01:50Z
+Proved in Lean (branch `claude/project-thread-7txkb2`, commit 9f5afffe6b, no PR yet): `LatticeComplex.acyclic`, the complex of lattices at an ideal is acyclic, for any commutative ring, ideal, module and base submodule; prism homotopies in `MathlibExt/ListPrism.lean`. Literature anchor: Borel and Serre, Topology 15 (1976). The hypothesis from the main line must include compatibility with conjugation by GL_N(K). Plan and sizes: /mnt/project-files/gln-stability/number-field-step.md.
