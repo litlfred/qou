@@ -137,9 +137,8 @@ import mpmath as mp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
-mp.mp.dps = 60
-
-NAT_1S0 = mp.mpf("0.10")      # pp / nn virtual state, MeV (magnitude)
+with mp.workdps(max(60, mp.mp.dps)):
+    NAT_1S0 = mp.mpf("0.10")      # pp / nn virtual state, MeV (magnitude)
 AME_D = AME_B_DEUTERON_MEV_VALIDATION    # deuteron, MeV
 
 
@@ -148,6 +147,11 @@ def fmt(x, n=10):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps if hasattr(mp, 'mp') else mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     from codata_constants import M_E_MEV as _me
     q0 = Q_MP
     h = q0 - 1 / q0
