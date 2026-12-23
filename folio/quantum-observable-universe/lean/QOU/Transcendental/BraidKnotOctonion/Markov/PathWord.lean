@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.Topology.PL.Markov.PathSame
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathSame
 
 set_option autoImplicit false
 
@@ -41,16 +41,21 @@ lemma det2_ne_zero_of_swaps (hs : SlabDistinct M σ D) {k : ℕ} (hk : k < M) {p
     (angDataNext M σ D p k).2 - (angDataNext M σ D q k).2)
   have ha : 0 < a.1 := sub_pos.2 h.1
   have hb : b.1 < 0 := sub_neg.2 h.2
-  set τ := a.1 / (a.1 - b.1) with hτ
-  have hden : 0 < a.1 - b.1 := by linarith
+  set δ := a.1 - b.1 with hδd
+  have hden : 0 < δ := by linarith
+  set τ := a.1 / δ with hτ
   have hτ0 : 0 ≤ τ := div_nonneg ha.le hden.le
   have hτ1 : τ ≤ 1 := (div_le_one hden).2 (by linarith)
-  have h1τ : 1 - τ = -b.1 / (a.1 - b.1) := by rw [hτ]; field_simp; ring
+  have e1 : δ * τ = a.1 := mul_div_cancel₀ _ hden.ne'
   refine h.ne (hs k hk τ ⟨hτ0, hτ1⟩ p q ?_)
   have e' : a.1 * b.2 - a.2 * b.1 = 0 := e
-  have z1 : (1 - τ) * a.1 + τ * b.1 = 0 := by rw [h1τ, hτ]; field_simp; ring
+  have z1 : (1 - τ) * a.1 + τ * b.1 = 0 := by
+    have : δ * ((1 - τ) * a.1 + τ * b.1) = 0 := by linear_combination (b.1 - a.1) * e1 + a.1 * hδd
+    exact (mul_eq_zero.1 this).resolve_left hden.ne'
   have z2 : (1 - τ) * a.2 + τ * b.2 = 0 := by
-    rw [h1τ, hτ]; field_simp; linear_combination e'
+    have : δ * ((1 - τ) * a.2 + τ * b.2) = 0 := by
+      linear_combination (b.2 - a.2) * e1 + a.2 * hδd + e'
+    exact (mul_eq_zero.1 this).resolve_left hden.ne'
   ext
   · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
     simp only [a, b] at z1; linarith
