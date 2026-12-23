@@ -9,3 +9,5 @@ $$
 2. $H_j(A, N) = 0$ for every bimodule $N$ and every $j > 3$.
 
 Together with $\mathrm{Ext}^i_{A^e}(A, N) = 0$ for $i > 3$, from [the theorem on the rigid dualizing complex](#thm:rigid-dualizing-oq-su2), this compares Hochschild cohomology and Hochschild homology in all degrees. For $q^2 = 1$ the twist disappears.
+
+Twisted dualities of this kind for Noetherian Hopf algebras are studied in \cite{brown-zhang-2008}. The proof below does not use them.
