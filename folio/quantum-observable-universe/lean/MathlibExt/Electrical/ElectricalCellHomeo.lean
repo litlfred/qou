@@ -260,8 +260,6 @@ theorem isEmbedding_evalWord (hinv : ∀ u : Kˣ, ContinuousAt Ring.inverse (u :
     simp only [map_smul, hg]
     funext k
     simp [Finset.sum_apply, Pi.single_apply]
-  have hli : LinearIndependent K x := Fintype.linearIndependent_iff.mpr fun c h i => by
-    rw [← hgx c, h, map_zero]; rfl
   have hcont : Continuous fun (a : {a : Fin l.length → K // ∀ k, IsUnit (a k)}) (v : V) =>
       evalWord (expGen hω x) l a v :=
     continuous_pi fun v => (continuous_evalWord hω hc l).comp
@@ -279,7 +277,7 @@ theorem isEmbedding_evalWord (hinv : ∀ u : Kˣ, ContinuousAt Ring.inverse (u :
       exact ((continuous_apply k).comp g.continuous).continuousAt.tendsto.comp
         ((tendsto_pi_nhds.mp tendsto_comap (fromStd x y v)).sub_const _)
   · intro a a' h
-    exact Subtype.ext (evalWord_injective hω hx hli hy hl (fun k => (a.2 k).mem_nonZeroDivisors)
+    exact Subtype.ext (evalWord_injective hω hx hy hl (fun k => (a.2 k).mem_nonZeroDivisors)
       (fun k => (a'.2 k).mem_nonZeroDivisors) (LinearMap.ext fun v => congrFun h v))
 
 end Path
@@ -305,7 +303,7 @@ theorem proposition_4_2_symplectic [LinearOrder K] [IsStrictOrderedRing K]
   intro hω x
   obtain ⟨y, hy⟩ := exists_isLeftEnd (K := K) n
   have hx : IsPath (pathForm K (2 * n)) x := isPath_single _
-  obtain ⟨h1, -, h3⟩ := proposition_4_2 hω hx (Pi.linearIndependent_single_one _ _) hy
+  obtain ⟨h1, -, h3⟩ := proposition_4_2 hω hx hy
   refine ⟨h1, (h3 hK).2, fun l w hl => ⟨?_, ?_⟩⟩
   · have hc : ∀ i, Continuous (pathForm K (2 * n) (x i)) := fun i => by
       have hpad : ∀ j, Continuous fun v : Fin (2 * n) → K => pad v j := fun j => by

@@ -1,4 +1,5 @@
 import BraidKnotOctonion.TwoRowSYTBallot
+import MathlibExt.Electrical.EfficientPerm
 
 /-!
 # Efficient permutations are counted by the Catalan numbers
@@ -10,7 +11,8 @@ conditions on a standard Young tableau of shape `(n+1, n)` (`efficientToSYT`, bi
 number of these tableaux is the ballot number, which is the Catalan number `C_{n+1}`
 (`card_efficient`).
 
-The places and values in this file start at `0`.
+The places and values in this file start at `0`. The definition of an efficient permutation is
+`MathlibExt.Electrical.Cells.IsEfficient`.
 
 ## References
 
@@ -20,14 +22,8 @@ The places and values in this file start at `0`.
 
 namespace QOU.BraidsAndKnots.EfficientPerm
 
+open MathlibExt.Electrical.Cells (IsEfficient)
 open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.TwoRowSYTBallot
-
-/-- Efficient permutations. Places start at `0`, so the odd places of the paper are even here. -/
-structure IsEfficient {n : ℕ} (w : Equiv.Perm (Fin (2 * n + 1))) : Prop where
-  /-- `w(1) < w(3) < ⋯` and `w(2) < w(4) < ⋯`. -/
-  row : ∀ a b : Fin (2 * n + 1), (a : ℕ) % 2 = (b : ℕ) % 2 → a < b → w a < w b
-  /-- `w(1) < w(2)`, `w(3) < w(4)`, …. -/
-  col : ∀ a b : Fin (2 * n + 1), (a : ℕ) % 2 = 0 → (a : ℕ) + 1 = b → w a < w b
 
 variable {n : ℕ}
 

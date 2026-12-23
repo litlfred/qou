@@ -282,16 +282,16 @@ theorem planarResponse_vOp (hpos : ∀ a : K, 0 < a → IsUnit a) {L : Module.En
 /-- **Theorem 4.3 of Lam–Pylyavskyy.** Let `m ≤ 2n + 1`. The nonnegative part of the electrical group
 on `m` generators acts on the set `P(n + 1)` of the response matrices of circular planar networks,
 and `uᵢ(t)` acts as the operation `vᵢ(t)`. The source has `m = 2n`, with the group in `Sp(2n)`; here
-the group is given by any path of `m` linearly independent vectors with a left end.
+the group is given by any path of `m` vectors with a left end.
 
 Cited result: arxiv-1103.3475v3#theorem:4.3. -/
 theorem theorem_4_3 (hpos : ∀ a : K, 0 < a → IsUnit a) {m : ℕ} (hm : m ≤ 2 * n + 1) {W : Type*}
     [AddCommGroup W] [Module K W] {ω : LinearMap.BilinForm K W} {x : Fin m → W} (hω : ω.IsAlt)
-    (hx : IsPath ω x) (hli : LinearIndependent K x) {y : W} (hy : IsLeftEnd ω x y) :
+    (hx : IsPath ω x) {y : W} (hy : IsLeftEnd ω x y) :
     ∃ act : MulAction (nonnegPart (expGen hω x)) (planarResponse K n),
       ∀ (i : Fin m) (t : K) (ht : 0 ≤ t) (L : planarResponse K n),
         graph (act.smul ⟨expGen hω x i t, Submonoid.subset_closure ⟨i, t, ht, rfl⟩⟩ L).1
           = (graph L.1).map (vOp (Fin.castLE hm i) t) :=
-  exists_mulAction hω hx hli hy hm _ fun _ hL i _ ht => planarResponse_vOp hpos hL (Fin.castLE hm i) ht
+  exists_mulAction hω hx hy hm _ fun _ hL i _ ht => planarResponse_vOp hpos hL (Fin.castLE hm i) ht
 
 end MathlibExt.Electrical.Response

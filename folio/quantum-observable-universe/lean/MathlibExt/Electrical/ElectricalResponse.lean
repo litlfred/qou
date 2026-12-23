@@ -668,10 +668,10 @@ omit [IsStrictOrderedRing K] in
 /-- **Theorem 4.3 of Lam–Pylyavskyy, algebraic part.** Let `P` be a set of matrices such that for
 every `L` in `P`, every `i < m` and every `t ≥ 0`, the operation `vᵢ(t)` takes the graph of `L` to the
 graph of an element of `P`. Then the nonnegative part of the electrical group on `m ≤ 2n + 1`
-generators acts on `P`, and `uᵢ(t)` acts as `vᵢ(t)`. The group is given by any path of `m` linearly
-independent vectors with a left end, for example the standard one in `Sp(2n)` for `m = 2n`. -/
+generators acts on `P`, and `uᵢ(t)` acts as `vᵢ(t)`. The group is given by any path of `m` vectors
+with a left end, for example the standard one in `Sp(2n)` for `m = 2n`. -/
 theorem exists_mulAction {V : Type*} [AddCommGroup V] [Module K V] {ω : LinearMap.BilinForm K V}
-    {x : Fin m → V} (hω : ω.IsAlt) (hx : IsPath ω x) (hli : LinearIndependent K x) {y : V}
+    {x : Fin m → V} (hω : ω.IsAlt) (hx : IsPath ω x) {y : V}
     (hy : IsLeftEnd ω x y) (hm : m ≤ 2 * n + 1) (P : Set (Module.End K (Fin (n + 1) → K)))
     (hP : ∀ L ∈ P, ∀ (i : Fin m) (t : K), 0 ≤ t →
       ∃ L' ∈ P, (graph L).map (vOp (Fin.castLE hm i) t) = graph L') :
@@ -681,7 +681,7 @@ theorem exists_mulAction {V : Type*} [AddCommGroup V] [Module K V] {ω : LinearM
   -- the homomorphism to the operators on boundary voltages and currents
   have hx' : IsPath (stateForm K (Fin (n + 1))) fun i => statePath K n (Fin.castLE hm i) :=
     ⟨fun i j hij => isPath_statePath.next _ _ hij, fun i j hij => isPath_statePath.far _ _ hij⟩
-  obtain ⟨f, hf, -⟩ := exists_unique_hom hω hx stateForm_isAlt hx' hli hy
+  obtain ⟨f, hf, -⟩ := exists_unique_hom hω hx stateForm_isAlt hx' hy
   have hf' : ∀ i t, f ⟨_, mem_generated _ i t⟩ = vOp (Fin.castLE hm i) t := fun i t => by
     rw [hf, ← expGen_statePath, expGen_eq, expGen_eq]; rfl
   have hle : nonnegPart (expGen hω x) ≤ generated (expGen hω x) :=

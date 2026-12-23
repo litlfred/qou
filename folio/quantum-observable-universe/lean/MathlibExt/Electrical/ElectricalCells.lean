@@ -219,18 +219,20 @@ theorem isPath_stdPath : IsPath (pathForm K (m + 1)) (stdPath K m) where
 def stdExp (K : Type*) [CommRing K] (m : ℕ) (i : Fin m) (a : K) : Module.End K (Fin (m + 1) → K) :=
   expGen (pathForm_isAlt (m + 1)) (stdPath K m) i a
 
+theorem pathForm_stdPath (i : Fin m) (v : Fin (m + 1) → K) :
+    pathForm K (m + 1) (stdPath K m i) v = pad v (i + 2) - v i.castSucc := by
+  rw [← (pathForm_isAlt (m + 1)).neg_eq, stdPath, pathForm_single, if_neg (by simp)]
+  have : pad v (i : ℕ) = v i.castSucc := by
+    simp only [pad, LinearMap.coe_mk, AddHom.coe_mk, dif_pos (Nat.lt_succ_of_lt i.2)]; rfl
+  simp only [Fin.val_succ, Nat.add_sub_cancel, this]
+  ring
+
 theorem stdExp_apply (i : Fin m) (a : K) (v : Fin (m + 1) → K) :
     stdExp K m i a v = v + (a * (-1) ^ (i : ℕ) * (pad v (i + 2) - v i.castSucc)) •
       (Pi.single i.succ 1 : Fin (m + 1) → K) := by
-  have h : pathForm K (m + 1) (stdPath K m i) v = pad v (i + 2) - v i.castSucc := by
-    rw [← (pathForm_isAlt (m + 1)).neg_eq, stdPath, pathForm_single, if_neg (by simp)]
-    have : pad v (i : ℕ) = v i.castSucc := by
-      simp only [pad, LinearMap.coe_mk, AddHom.coe_mk, dif_pos (Nat.lt_succ_of_lt i.2)]; rfl
-    simp only [Fin.val_succ, Nat.add_sub_cancel, this]
-    ring
   rw [stdExp, expGen_eq]
-  simp only [gen, LinearMap.add_apply, Module.End.one_apply, LinearMap.smul_apply, ExpBraid.trans_apply, h,
-    smul_smul]
+  simp only [gen, LinearMap.add_apply, Module.End.one_apply, LinearMap.smul_apply, ExpBraid.trans_apply,
+    pathForm_stdPath, smul_smul]
   rfl
 
 theorem stdExp_apply_of_ne (i : Fin m) (a : K) (v : Fin (m + 1) → K) {k : Fin (m + 1)}
@@ -417,6 +419,46 @@ theorem form_fromStd (hω : ω.IsAlt) (hx : IsPath ω x) {y : V} (hy : IsLeftEnd
         · rw [hx.far j i h', hs.far j i h']
   exact LinearMap.congr_fun h v
 
+/-- A path with a left end consists of independent vectors. -/
+theorem IsLeftEnd.linearIndependent (hω : ω.IsAlt) (hx : IsPath ω x) {y : V} (hy : IsLeftEnd ω x y) :
+    LinearIndependent K x := by
+  refine Fintype.linearIndependent_iff.mpr fun c hc => ?_
+  let v : Fin (m + 1) → K := Fin.cons 0 c
+  have hv : fromStd x y v = 0 := by
+    rw [fromStd_apply]; simpa [v] using hc
+  have h2 : ∀ i : Fin m, pad v (i + 2) = v i.castSucc := fun i => by
+    have h := form_fromStd hω hx hy i v
+    rw [hv, map_zero, pathForm_stdPath] at h
+    exact (sub_eq_zero.mp h.symm)
+  have key : ∀ k, pad v k = 0 ∧ pad v (k + 1) = 0 := by
+    intro k
+    induction k with
+    | zero =>
+      refine ⟨by simp [pad, v], ?_⟩
+      by_cases hm : 0 < m
+      · have h := congrArg (ω y) hc
+        rw [map_sum, map_zero, Finset.sum_eq_single ⟨0, hm⟩] at h
+        · rw [map_smul, hy, if_pos rfl, smul_eq_mul, mul_one] at h
+          simp only [pad, LinearMap.coe_mk, AddHom.coe_mk]
+          rw [dif_pos (by omega)]
+          exact h
+        · intro i _ hi
+          rw [map_smul, hy, if_neg fun h => hi (Fin.ext h), smul_zero]
+        · exact fun h => absurd (Finset.mem_univ _) h
+      · exact pad_of_le _ (by omega)
+    | succ k ih =>
+      refine ⟨ih.2, ?_⟩
+      by_cases hk : k < m
+      · rw [h2 ⟨k, hk⟩, ← ih.1]
+        simp only [pad, LinearMap.coe_mk, AddHom.coe_mk]
+        rw [dif_pos (by omega)]; rfl
+      · exact pad_of_le _ (by omega)
+  intro i
+  have h := (key (i + 1)).1
+  simp only [pad, LinearMap.coe_mk, AddHom.coe_mk] at h
+  rw [dif_pos (Nat.succ_lt_succ i.2)] at h
+  exact h
+
 theorem fromStd_stdPath (y : V) (i : Fin m) : fromStd x y (stdPath K m i) = x i := by
   rw [fromStd, stdPath, Fintype.linearCombination_apply_single, one_smul, Fin.cons_succ]
 
@@ -442,7 +484,7 @@ theorem evalWord_stdExp_zero (l : List (Fin m)) : ∀ (a : Fin l.length → K) (
     rw [evalWord, Module.End.mul_apply, stdExp_apply_of_ne _ _ _ (Fin.succ_ne_zero i).symm, ih]
 
 /-- Products in the group of `ω` agree only if the products on the extended path agree. -/
-theorem evalWord_stdExp_eq (hω : ω.IsAlt) (hx : IsPath ω x) (hli : LinearIndependent K x) {y : V}
+theorem evalWord_stdExp_eq (hω : ω.IsAlt) (hx : IsPath ω x) {y : V}
     (hy : IsLeftEnd ω x y) {l l' : List (Fin m)} {a : Fin l.length → K} {a' : Fin l'.length → K}
     (h : evalWord (expGen hω x) l a = evalWord (expGen hω x) l' a') :
     evalWord (stdExp K m) l a = evalWord (stdExp K m) l' a' := by
@@ -451,7 +493,7 @@ theorem evalWord_stdExp_eq (hω : ω.IsAlt) (hx : IsPath ω x) (hli : LinearInde
     rw [map_sub, fromStd_evalWord hω hx hy, fromStd_evalWord hω hx hy, h, sub_self]
   rw [fromStd_apply, Pi.sub_apply, evalWord_stdExp_zero, evalWord_stdExp_zero, sub_self, zero_smul,
     zero_add] at h1
-  have h2 := Fintype.linearIndependent_iff.mp hli _ h1
+  have h2 := Fintype.linearIndependent_iff.mp (hy.linearIndependent hω hx) _ h1
   funext k
   refine Fin.cases ?_ (fun k => ?_) k
   · rw [evalWord_stdExp_zero, evalWord_stdExp_zero]
@@ -533,11 +575,11 @@ theorem map_evalWord_eq {L : Type*} [CommRing L] (ρ : K →+* L) {l l' : List (
 /-- **The cells are disjoint**, over every commutative ring: products over reduced words of `w` and
 `w'`, with parameters that are not zero divisors, agree only if `w = w'`. -/
 theorem eq_of_evalWord_eq [Nontrivial K] (hω : ω.IsAlt) (hx : IsPath ω x)
-    (hli : LinearIndependent K x) {y : V} (hy : IsLeftEnd ω x y) {l l' : List (Fin m)} {w w'}
+    {y : V} (hy : IsLeftEnd ω x y) {l l' : List (Fin m)} {w w'}
     (hl : IsReduced l w) (hl' : IsReduced l' w') {a : Fin l.length → K} {a' : Fin l'.length → K}
     (ha : ∀ k, a k ∈ K⁰) (ha' : ∀ k, a' k ∈ K⁰)
     (h : evalWord (expGen hω x) l a = evalWord (expGen hω x) l' a') : w = w' := by
-  have h1 := map_evalWord_eq (algebraMap K (FractionRing K)) (evalWord_stdExp_eq hω hx hli hy h)
+  have h1 := map_evalWord_eq (algebraMap K (FractionRing K)) (evalWord_stdExp_eq hω hx hy h)
   haveI : Nontrivial (FractionRing K) :=
     (IsLocalization.injective (FractionRing K) (M := K⁰) le_rfl).nontrivial
   have h2 := hl.hasPosition (algebraMap K (FractionRing K) ∘ a)
@@ -548,11 +590,11 @@ theorem eq_of_evalWord_eq [Nontrivial K] (hω : ω.IsAlt) (hx : IsPath ω x)
 
 /-- **The parameters are determined by the product**, over every commutative ring, for parameters
 that are not zero divisors. -/
-theorem evalWord_injective (hω : ω.IsAlt) (hx : IsPath ω x) (hli : LinearIndependent K x) {y : V}
+theorem evalWord_injective (hω : ω.IsAlt) (hx : IsPath ω x) {y : V}
     (hy : IsLeftEnd ω x y) {l : List (Fin m)} {w} (hl : IsReduced l w) {a a' : Fin l.length → K}
     (ha : ∀ k, a k ∈ K⁰) (ha' : ∀ k, a' k ∈ K⁰)
     (h : evalWord (expGen hω x) l a = evalWord (expGen hω x) l a') : a = a' := by
-  have h1 := map_evalWord_eq (algebraMap K (FractionRing K)) (evalWord_stdExp_eq hω hx hli hy h)
+  have h1 := map_evalWord_eq (algebraMap K (FractionRing K)) (evalWord_stdExp_eq hω hx hy h)
   have h2 := evalWord_stdExp_injective hl (fun k => IsLocalization.map_units _ ⟨a k, ha k⟩)
     (fun k => IsLocalization.map_units _ ⟨a' k, ha' k⟩) h1
   exact funext fun k => IsLocalization.injective (FractionRing K) le_rfl (congrFun h2 k)
@@ -578,8 +620,7 @@ def cell (hω : ω.IsAlt) (x : Fin m → V) (w : Perm (Fin (m + 1))) : Set (Modu
   {g | ∃ l, IsReduced l w ∧ ∃ a : Fin l.length → K, (∀ k, 0 < a k) ∧ evalWord (expGen hω x) l a = g}
 
 /-- **Lam–Pylyavskyy, Proposition 4.2**, without the topology (which is in
-`MathlibExt.Electrical.ElectricalCellHomeo`), for a path of `m` independent vectors with a
-left end over an ordered commutative ring:
+`MathlibExt.Electrical.ElectricalCellHomeo`), for a path of `m` vectors with a left end over an ordered commutative ring:
 1. the sets `E(w)` are disjoint;
 2. every `ψ_l` is injective on positive parameters;
 3. if positive elements are invertible, `E(w)` is the image of `ψ_l` for every reduced word `l` of
@@ -588,7 +629,7 @@ left end over an ordered commutative ring:
 The hypothesis in 3 is needed: the relation `uᵢ(a) uⱼ(b) uᵢ(c) = uⱼ(b c / S) uᵢ(S) uⱼ(a b / S)`,
 `S = a + c + a b c`, divides by `S`.
 Ref: [lam-pylyavskyy2015] Proposition 4.2. -/
-theorem proposition_4_2 (hω : ω.IsAlt) (hx : IsPath ω x) (hli : LinearIndependent K x) {y : V}
+theorem proposition_4_2 (hω : ω.IsAlt) (hx : IsPath ω x) {y : V}
     (hy : IsLeftEnd ω x y) :
     (∀ w w', w ≠ w' → Disjoint (cell hω x w) (cell hω x w')) ∧
     (∀ l w, IsReduced l w → Set.InjOn (evalWord (expGen hω x) l) {a | ∀ k, 0 < a k}) ∧
@@ -601,9 +642,9 @@ theorem proposition_4_2 (hω : ω.IsAlt) (hx : IsPath ω x) (hli : LinearIndepen
   refine ⟨fun w w' hne => ?_, fun l w hl a ha a' ha' h => ?_, fun hK => ⟨fun l w hl => ?_, ?_⟩⟩
   · refine Set.disjoint_left.mpr ?_
     rintro _ ⟨l, hl, a, ha, rfl⟩ ⟨l', hl', a', ha', h⟩
-    exact hne (eq_of_evalWord_eq hω hx hli hy hl hl' (fun k => h0 (ha k)) (fun k => h0 (ha' k))
+    exact hne (eq_of_evalWord_eq hω hx hy hl hl' (fun k => h0 (ha k)) (fun k => h0 (ha' k))
       h.symm)
-  · exact evalWord_injective hω hx hli hy hl (fun k => h0 (ha k)) (fun k => h0 (ha' k)) h
+  · exact evalWord_injective hω hx hy hl (fun k => h0 (ha k)) (fun k => h0 (ha' k)) h
   · ext g
     constructor
     · rintro ⟨l', hl', h⟩
