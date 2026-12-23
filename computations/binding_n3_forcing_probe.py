@@ -130,7 +130,11 @@ def line(c="-", n=78):
 
 
 def main() -> int:
-    mp.mp.dps = max(mp.mp.dps, 60)
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print("Is the n=3 body-order term FORCED by the n=2 and n=4 anchors?")
     print("bean qou-hh9q · proton q₀ pin · mpmath end-to-end")

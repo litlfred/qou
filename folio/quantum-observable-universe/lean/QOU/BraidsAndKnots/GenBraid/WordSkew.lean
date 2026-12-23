@@ -4,7 +4,6 @@ Released under Apache 2.0 license.
 -/
 import QOU.BraidsAndKnots.GenBraid.WordList
 import QOU.BraidsAndKnots.GenBraid.TripStates
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.WordArch
 import BraidKnotOctonion.Topology.PL.GenBraid.Refine
 
 set_option autoImplicit false
@@ -22,8 +21,8 @@ distinct strands never meet at equal times. They do not meet at nearly equal tim
 some `N`, `P_p(t) ≠ P_q(t')` whenever `N |t - t'| ≤ 1` (`exists_skew`). The difference
 `P_p(t) - P_q(t)` runs along a segment that misses the origin, so one linear functional `ℓ` is
 positive at both ends (`sep_pos`), with margin `m > 0`; moving `q` by `t' - t` changes `ℓ` by at
-most `|t - t'| · c`, and `N m > c` for one `N` and all strands and pieces at once (the
-Archimedean step `exists_nat_mul_gt`).
+most `|t - t'| · c`, and `N m > c` for one `N` and all strands and pieces at once: take `N`
+above the sum of the ratios `|c| / m` (`exists_nat_mul_gt`).
 
 So a configuration in which every strand `p` is at some time `τ p` of piece `j`, with the times
 within `1 / N` of each other, has its strands apart, and so does every piece between two such
@@ -37,12 +36,13 @@ isotopy (`leq_iso`) from `s = 0`, where every configuration of piece `j` is `P(0
 
 * `GenBraid.sepA`, `GenBraid.sepB` — a functional positive at both ends of a segment.
 * `GenBraid.Pn`, `GenBraid.cfgT` — strand positions at a breakpoint, and at times `τ` of a piece.
-* `GenBraid.tau`, `GenBraid.zc`, `GenBraid.Zl` — the times, configurations and list of the
+* `GenBraid.tau`, `GenBraid.skewCfg`, `GenBraid.Zl` — the times, configurations and list of the
   one-at-a-time motion.
 * `GenBraid.Move C C'` — at most one strand differs between `C` and `C'`.
 
 ## What is a THEOREM here
 
+* `GenBraid.exists_nat_mul_gt` — one natural number `N` has `c i < N * m i` for all `i`.
 * `GenBraid.sep_pos` — **a segment that misses the origin has a functional positive at both
   ends.**
 * `GenBraid.exists_skew` — **strands at nearly equal times never meet.**
@@ -61,6 +61,20 @@ open GeomBraid (lvl)
 namespace GenBraid
 
 variable {n : ℕ}
+
+/-- **One natural number beats finitely many ratios.** -/
+theorem exists_nat_mul_gt {ι : Type*} [Fintype ι] (m c : ι → ℝ) (hm : ∀ i, 0 < m i) :
+    ∃ N : ℕ, 0 < N ∧ ∀ i, c i < N * m i := by
+  obtain ⟨N, hN⟩ := exists_nat_gt (∑ i, |c i| / m i)
+  have h0 : 0 ≤ ∑ i, |c i| / m i :=
+    Finset.sum_nonneg fun i _ => div_nonneg (abs_nonneg _) (hm i).le
+  refine ⟨N, by exact_mod_cast (h0.trans_lt hN), fun i => ?_⟩
+  have h1 : |c i| / m i ≤ ∑ i, |c i| / m i :=
+    Finset.single_le_sum (f := fun i => |c i| / m i)
+      (fun i _ => div_nonneg (abs_nonneg _) (hm i).le) (Finset.mem_univ i)
+  have h2 : |c i| / m i < N := h1.trans_lt hN
+  rw [div_lt_iff₀ (hm i)] at h2
+  exact (le_abs_self _).trans_lt h2
 
 /-! ## 1. A functional positive along a segment that misses the origin -/
 
@@ -362,38 +376,38 @@ section motion
 variable {K : ℕ} (B : GenBraid n K) (N : ℕ)
 
 /-- Configuration `i` of the one-at-a-time motion, times scaled by `s`. -/
-noncomputable def zc (s : ℝ) (i : ℕ) : Cfg n :=
+noncomputable def skewCfg (s : ℝ) (i : ℕ) : Cfg n :=
   if i < K * (N * (n + 1)) then cfgT B (i / (N * (n + 1))) (tau N s (i % (N * (n + 1))))
   else Pn B K
 
 /-- The list of the one-at-a-time motion, times scaled by `s`. -/
-noncomputable def Zl (s : ℝ) : List (Cfg n) := (List.range (K * (N * (n + 1)) + 1)).map (zc B N s)
+noncomputable def Zl (s : ℝ) : List (Cfg n) := (List.range (K * (N * (n + 1)) + 1)).map (skewCfg B N s)
 
-lemma zc_block (s : ℝ) {j r : ℕ} (hj : j < K) (hr : r < N * (n + 1)) :
-    zc B N s (j * (N * (n + 1)) + r) = cfgT B j (tau N s r) := by
+lemma skewCfg_block (s : ℝ) {j r : ℕ} (hj : j < K) (hr : r < N * (n + 1)) :
+    skewCfg B N s (j * (N * (n + 1)) + r) = cfgT B j (tau N s r) := by
   have hlt : j * (N * (n + 1)) + r < K * (N * (n + 1)) := by nlinarith
-  rw [zc, if_pos hlt, (divmod_mk hr).1, (divmod_mk hr).2]
+  rw [skewCfg, if_pos hlt, (divmod_mk hr).1, (divmod_mk hr).2]
 
-lemma zc_end (s : ℝ) {j : ℕ} (hj : j < K) (hN : 0 < N) :
-    zc B N s ((j + 1) * (N * (n + 1))) = cfgT B j (fun _ => 1) := by
+lemma skewCfg_end (s : ℝ) {j : ℕ} (hj : j < K) (hN : 0 < N) :
+    skewCfg B N s ((j + 1) * (N * (n + 1))) = cfgT B j (fun _ => 1) := by
   rw [cfgT_one]
   by_cases h : j + 1 < K
   · rw [show (j + 1) * (N * (n + 1)) = (j + 1) * (N * (n + 1)) + 0 by ring,
-      zc_block B N s h (by positivity), tau_zero, cfgT_zero]
+      skewCfg_block B N s h (by positivity), tau_zero, cfgT_zero]
   · have e : j + 1 = K := by omega
-    rw [zc, if_neg (by rw [e]; omega), e]
+    rw [skewCfg, if_neg (by rw [e]; omega), e]
 
-lemma zc_zero (s : ℝ) (hN : 0 < N) : zc B N s 0 = Pn B 0 := by
+lemma zc_zero (s : ℝ) (hN : 0 < N) : skewCfg B N s 0 = Pn B 0 := by
   by_cases hK : 0 < K
-  · have := zc_block B N s hK (r := 0) (by positivity)
+  · have := skewCfg_block B N s hK (r := 0) (by positivity)
     simp only [zero_mul, zero_add] at this
     rw [this, tau_zero, cfgT_zero]
   · have hK0 : K = 0 := by omega
-    rw [zc, if_neg (by simp [hK0])]
+    rw [skewCfg, if_neg (by simp [hK0])]
     funext p; show B.pos p _ = B.pos p _; congr 1; ext; simp [hK0]
 
-lemma zc_last (s : ℝ) : zc B N s (K * (N * (n + 1))) = Pn B K := by
-  rw [zc, if_neg (lt_irrefl _)]
+lemma zc_last (s : ℝ) : skewCfg B N s (K * (N * (n + 1))) = Pn B K := by
+  rw [skewCfg, if_neg (lt_irrefl _)]
 
 /-- Decompose an index of the motion into its piece and its place in the piece. -/
 lemma zc_split {i : ℕ} (hi : i < K * (N * (n + 1))) (hN : 0 < N) :
@@ -414,9 +428,9 @@ theorem zc_pieceOK (hN : 0 < N)
     (hS : ∀ (j : Fin K) (p q : Fin n) (t t' : ℝ), t ∈ Icc (0 : ℝ) 1 → t' ∈ Icc (0 : ℝ) 1 →
       (N : ℝ) * |t - t'| ≤ 1 → B.lerpYZ p j t = B.lerpYZ q j t' → p = q)
     {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) {i : ℕ} (hi : i < K * (N * (n + 1))) :
-    PieceOK (zc B N s i) (zc B N s (i + 1)) := by
+    PieceOK (skewCfg B N s i) (skewCfg B N s (i + 1)) := by
   obtain ⟨j, r, hj, hr, rfl⟩ := zc_split N hi hN
-  rw [zc_block B N s hj hr]
+  rw [skewCfg_block B N s hj hr]
   have h1 : ∀ p, (fun _ : Fin n => (1 : ℝ)) p ∈ Icc (0 : ℝ) 1 := fun _ => ⟨zero_le_one, le_rfl⟩
   have h2 : ∀ p q : Fin n, (N : ℝ) * |(fun _ : Fin n => (1 : ℝ)) p - (fun _ => 1) q| ≤ 1 :=
     fun _ _ => by simp
@@ -424,11 +438,11 @@ theorem zc_pieceOK (hN : 0 < N)
     fun r p q => tauKM_spread hN hs _ _ p q
   by_cases hr1 : r + 1 < N * (n + 1)
   · rw [show j * (N * (n + 1)) + r + 1 = j * (N * (n + 1)) + (r + 1) by ring,
-      zc_block B N s hj hr1]
+      skewCfg_block B N s hj hr1]
     exact pieceOK_cfgT B hS hj (tau_mem N hN hs hr) (tau_mem N hN hs hr1) (hsp r) (hsp (r + 1))
   · rw [show j * (N * (n + 1)) + r + 1 = (j + 1) * (N * (n + 1)) by
       have : r + 1 = N * (n + 1) := by omega
-      rw [Nat.add_assoc, this]; ring, zc_end B N s hj hN]
+      rw [Nat.add_assoc, this]; ring, skewCfg_end B N s hj hN]
     exact pieceOK_cfgT B hS hj (tau_mem N hN hs hr) h1 (hsp r) h2
 
 lemma cfgT_congr {j : ℕ} {τ τ' : Fin n → ℝ} {p : Fin n} (h : τ p = τ' p) :
@@ -437,9 +451,9 @@ lemma cfgT_congr {j : ℕ} {τ τ' : Fin n → ℝ} {p : Fin n} (h : τ p = τ' 
 
 /-- **In the motion at full scale the strands move one at a time.** -/
 theorem zc_move (hN : 0 < N) {i : ℕ} (hi : i < K * (N * (n + 1))) :
-    Move (zc B N 1 i) (zc B N 1 (i + 1)) := by
+    Move (skewCfg B N 1 i) (skewCfg B N 1 (i + 1)) := by
   obtain ⟨j, r, hj, hr, rfl⟩ := zc_split N hi hN
-  rw [zc_block B N 1 hj hr]
+  rw [skewCfg_block B N 1 hj hr]
   have hn1 : 0 < n + 1 := by omega
   obtain ⟨k, m, hm, rfl⟩ : ∃ k m, m < n + 1 ∧ r = k * (n + 1) + m :=
     ⟨r / (n + 1), r % (n + 1), Nat.mod_lt _ hn1, (Nat.div_add_mod' r _).symm⟩
@@ -447,7 +461,7 @@ theorem zc_move (hN : 0 < N) {i : ℕ} (hi : i < K * (N * (n + 1))) :
     simp only [tau, (divmod_mk hm).1, (divmod_mk hm).2]
   by_cases hr1 : k * (n + 1) + m + 1 < N * (n + 1)
   · rw [show j * (N * (n + 1)) + (k * (n + 1) + m) + 1 = j * (N * (n + 1)) +
-      (k * (n + 1) + m + 1) by ring, zc_block B N 1 hj hr1, ht]
+      (k * (n + 1) + m + 1) by ring, skewCfg_block B N 1 hj hr1, ht]
     by_cases hmn : m < n
     · have ht' : tau (n := n) N 1 (k * (n + 1) + m + 1) = tauKM N 1 k (m + 1) := by
         rw [show k * (n + 1) + m + 1 = k * (n + 1) + (m + 1) by ring]
@@ -479,7 +493,7 @@ theorem zc_move (hN : 0 < N) {i : ℕ} (hi : i < K * (N * (n + 1))) :
       push_cast; simp
   · rw [show j * (N * (n + 1)) + (k * (n + 1) + m) + 1 = (j + 1) * (N * (n + 1)) by
       have : k * (n + 1) + m + 1 = N * (n + 1) := by omega
-      rw [Nat.add_assoc, this]; ring, zc_end B N 1 hj hN, ht]
+      rw [Nat.add_assoc, this]; ring, skewCfg_end B N 1 hj hN, ht]
     have heq : k * (n + 1) + (m + 1) = N * (n + 1) := by omega
     have hmn : m = n := by
       by_contra hc
@@ -519,7 +533,7 @@ theorem exists_moveList {K : ℕ} (B : GenBraid n K) (hB : B.Distinct) :
     rw [List.mem_range] at hi
     by_cases h : i < K * (N * (n + 1))
     · obtain ⟨j, r, hj, hr, rfl⟩ := zc_split N h hN
-      rw [zc_block B N 0 hj hr, (divmod_mk hr).1]
+      rw [skewCfg_block B N 0 hj hr, (divmod_mk hr).1]
       have : tau (n := n) N 0 r = fun _ => 0 := by funext p; simp [tau, tauKM]
       rw [this, cfgT_zero]
     · have e : i = K * (N * (n + 1)) := by omega
@@ -533,7 +547,7 @@ theorem exists_moveList {K : ℕ} (B : GenBraid n K) (hB : B.Distinct) :
     rw [List.mem_range] at hi
     by_cases h : i < K * (N * (n + 1))
     · obtain ⟨j, r, hj, hr, rfl⟩ := zc_split N h hN
-      rw [zc_block B N 0 hj hr, zc_block B N 1 hj hr, zc_block B N s hj hr, cfgT_lerp]
+      rw [skewCfg_block B N 0 hj hr, skewCfg_block B N 1 hj hr, skewCfg_block B N s hj hr, cfgT_lerp]
       congr 1; funext p
       rw [tau_scale N 0 r p, tau_scale N s r p]; ring
     · have e : i = K * (N * (n + 1)) := by omega
@@ -563,7 +577,7 @@ theorem exists_moveList {K : ℕ} (B : GenBraid n K) (hB : B.Distinct) :
       have hP : ∀ j, (Pn B j p).1 ≤ -1 := fun j => B.pos_fst_le p _
       by_cases h : i < K * (N * (n + 1))
       · obtain ⟨j, r, hj, hr, rfl⟩ := zc_split N h hN
-        rw [zc_block B N s hj hr]
+        rw [skewCfg_block B N s hj hr]
         obtain ⟨t0, t1⟩ := tau_mem N hN hs hr p
         have a := hP j
         have b := hP (j + 1)
