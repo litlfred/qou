@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/lane/Lane_Agent.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-e5cdx0-commring",
+    "sha": "76395ac917cf09bdf0cb1ce7365c96464ee9d122",
+    "pr": "claude/project-thread-e5cdx0-commring",
+    "run": "51280766511"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/lane/Lane_Agent",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Lane",
+      "name": "Research & authoring agent",
+      "partOf": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}
