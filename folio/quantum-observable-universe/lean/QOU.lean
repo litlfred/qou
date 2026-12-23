@@ -458,6 +458,7 @@ import HeckeTemperleyLieb.YoungTableaux
 import HeckeTemperleyLieb.q_oper_hecke
 import HeckeTemperleyLieb.SkeinModuleFree
 import HeckeTemperleyLieb.SkeinModuleSpanning
+import MathlibExt.AffineSimplicialSSet
 import MathlibExt.AdicDeformation
 import MathlibExt.AdicDeformationGauge
 import MathlibExt.AdicDeformationOneParameter
@@ -5802,6 +5803,7 @@ import QOU.Transcendental.MathlibExt.BesselAiryReal.OneLeGammaOfTwoLe
 import QOU.Transcendental.MathlibExt.LinearSimplexContinuity
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.SingularAffine
+import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import QOU.Transcendental.MathlibExt.SingularLebesgue
 import QOU.Transcendental.MathlibExt.SingularMayerVietorisEuler
 import QOU.Transcendental.MathlibExt.StdSimplexCompact
