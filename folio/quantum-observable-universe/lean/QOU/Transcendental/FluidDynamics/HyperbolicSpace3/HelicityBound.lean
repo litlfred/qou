@@ -26,8 +26,6 @@ theorem abs_helicity_le_H3 {Ω : Set H3} (hΩ : IsCompact Ω) {R : ℝ} (hR : 0 
     (hV : ContinuousOn V Ω) :
     MemLp (biotSavartM hyperbolicSpace Ω V) 2 (H3.vol.restrict Ω) ∧
       |helicity H3.vol Ω (biotSavartM hyperbolicSpace Ω V) V| ≤ sinh R * l2sq H3.vol Ω V :=
-  haveI : SecondCountableTopology hyperbolicSpace.M := inferInstanceAs (SecondCountableTopology H3)
-  abs_helicityM_le (X := hyperbolicSpace) hyperbolicSpace_isMeasurable hΩ hR (fun h => by cases h)
-    hvol hV
+  abs_helicityM_le (X := hyperbolicSpace) hΩ hR (fun h => by cases h) hvol hV
 
 end QOU.FluidDynamics.DeTurckGluck

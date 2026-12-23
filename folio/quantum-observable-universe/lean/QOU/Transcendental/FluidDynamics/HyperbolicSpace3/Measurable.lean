@@ -6,64 +6,49 @@ import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 # The transport and the gradient of the distance on hyperbolic 3-space are measurable
 
 Both are continuous functions of the coordinates outside the diagonal.
-
-Archimedean step: T2 `hyperbolicSpace_isMeasurable`
 -/
 
 set_option autoImplicit false
 
-open MeasureTheory Real
-
-namespace QOU.FluidDynamics.H3
-
-local notation "⟪" x ", " y "⟫" => inner ℝ x y
-
-lemma continuous_coords : Continuous coords := isOpenEmbedding_coords.continuous
-
-instance : SecondCountableTopology H3 := isOpenEmbedding_coords.isEmbedding.secondCountableTopology
-
-lemma continuous_t : Continuous t := continuous_snd.comp continuous_coords
-
-lemma continuous_pos' : Continuous pos' := by
-  have hz : Continuous z := continuous_fst.comp continuous_coords
-  refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
-  fin_cases i
-  · exact Complex.continuous_re.comp hz
-  · exact Complex.continuous_im.comp hz
-  · exact continuous_t
-
-lemma continuous_axis : Continuous fun p : H3 × H3 => axis p.1 p.2 := by
-  unfold axis
-  exact ((continuous_pos'.comp continuous_snd).sub (continuous_pos'.comp continuous_fst)).add
-    ((continuous_const.mul (continuous_t.comp continuous_fst)).smul continuous_const)
-
-lemma measurable_gradDist : Measurable fun p : H3 × H3 => gradDist p.1 p.2 := by
-  have h1 : Measurable fun p : H3 × H3 => p.1.t := (continuous_t.comp continuous_fst).measurable
-  have h2 : Measurable fun p : H3 × H3 => p.2.t := (continuous_t.comp continuous_snd).measurable
-  have ha := continuous_axis.measurable
-  have hg : Measurable fun p : H3 × H3 => gradCosh p.1 p.2 := by
-    unfold gradCosh
-    exact h1.inv.smul (ha.sub (((ha.norm.pow_const 2).div (measurable_const.mul h2)).smul
-      measurable_const))
-  exact hg.norm.inv.smul hg
-
-lemma measurable_transport :
-    Measurable fun p : (H3 × H3) × T3 => transport p.1.2 p.1.1 p.2 := by
-  simp only [transport_apply]
-  have ha : Measurable fun p : (H3 × H3) × T3 => axis p.1.1 p.1.2 :=
-    continuous_axis.measurable.comp measurable_fst
-  have hf : Measurable fun p : (H3 × H3) × T3 => flip p.2 := by
-    unfold H3.flip
-    exact ((measurable_const.mul (measurable_const.inner measurable_snd)).smul
-      measurable_const).sub measurable_snd
-  exact (((measurable_const.mul (ha.inner hf)).div (ha.norm.pow_const 2)).smul ha).sub hf
-
-end QOU.FluidDynamics.H3
+open MeasureTheory
 
 namespace QOU.FluidDynamics.DeTurckGluck
 
+open H3
+
+instance : SecondCountableTopology hyperbolicSpace.M :=
+  isOpenEmbedding_coords.isEmbedding.secondCountableTopology
+
 /-- The parallel transport and the gradient of the distance of hyperbolic 3-space are measurable. -/
-theorem hyperbolicSpace_isMeasurable : hyperbolicSpace.IsMeasurable :=
-  ⟨H3.measurable_transport, H3.measurable_gradDist⟩
+instance : hyperbolicSpace.IsMeasurable := by
+  have hc : Continuous coords := isOpenEmbedding_coords.continuous
+  have ht : Continuous H3.t := continuous_snd.comp hc
+  have hz : Continuous H3.z := continuous_fst.comp hc
+  have hp : Continuous pos' := by
+    refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
+    fin_cases i
+    · exact Complex.continuous_re.comp hz
+    · exact Complex.continuous_im.comp hz
+    · exact ht
+  haveI : SecondCountableTopology H3 := isOpenEmbedding_coords.isEmbedding.secondCountableTopology
+  have ha : Measurable fun p : H3 × H3 => axis p.1 p.2 := by
+    unfold axis
+    exact (((hp.comp continuous_snd).sub (hp.comp continuous_fst)).add
+      ((continuous_const.mul (ht.comp continuous_fst)).smul continuous_const)).measurable
+  refine ⟨?_, ?_⟩
+  · change Measurable fun p : (H3 × H3) × T3 => H3.transport p.1.2 p.1.1 p.2
+    simp only [transport_apply]
+    have ha' : Measurable fun p : (H3 × H3) × T3 => axis p.1.1 p.1.2 := ha.comp measurable_fst
+    have hf : Measurable fun p : (H3 × H3) × T3 => H3.flip p.2 := by
+      unfold H3.flip
+      exact ((measurable_const.mul (measurable_const.inner measurable_snd)).smul
+        measurable_const).sub measurable_snd
+    exact (((measurable_const.mul (ha'.inner hf)).div (ha'.norm.pow_const 2)).smul ha').sub hf
+  · change Measurable fun p : H3 × H3 => H3.gradDist p.1 p.2
+    have hg : Measurable fun p : H3 × H3 => gradCosh p.1 p.2 := by
+      unfold gradCosh
+      exact (ht.comp continuous_fst).measurable.inv.smul (ha.sub (((ha.norm.pow_const 2).div
+        (measurable_const.mul (ht.comp continuous_snd).measurable)).smul measurable_const))
+    exact hg.norm.inv.smul hg
 
 end QOU.FluidDynamics.DeTurckGluck

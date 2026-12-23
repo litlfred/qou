@@ -28,7 +28,6 @@ theorem abs_helicity_le_S3 {Ω : Set S3} (hΩ : IsCompact Ω) {R : ℝ} (hR : 0 
     MemLp (biotSavartM sphereSpace Ω V) 2 (S3.vol.restrict Ω) ∧
       |helicity S3.vol Ω (biotSavartM sphereSpace Ω V) V|
         ≤ 1 / π * (2 * (1 - cos R) + (π - R) * sin R) * l2sq S3.vol Ω V :=
-  haveI : SecondCountableTopology sphereSpace.M := inferInstanceAs (SecondCountableTopology S3)
-  abs_helicityM_le (X := sphereSpace) sphereSpace_isMeasurable hΩ hR (fun _ => hRπ) hvol hV
+  abs_helicityM_le (X := sphereSpace) hΩ hR (fun _ => hRπ) hvol hV
 
 end QOU.FluidDynamics.DeTurckGluck

@@ -29,7 +29,7 @@ variable {g : Geometry} {X : ConstCurvature3Space g}
 
 /-- **The helicity bound of DeTurck–Gluck, Theorem 7**: `BS(V)` is square integrable on `Ω`, and
 `|H(V)| ≤ N(R) |V|²_{L²(Ω)}`. -/
-theorem abs_helicityM_le [SecondCountableTopology X.M] (hX : X.IsMeasurable) {Ω : Set X.M}
+theorem abs_helicityM_le [SecondCountableTopology X.M] [X.IsMeasurable] {Ω : Set X.M}
     (hΩ : IsCompact Ω) {R : ℝ} (hR : 0 < R) (hRπ : g = .sphere → R ≤ π)
     (hvol : X.vol Ω = ENNReal.ofReal (ballVolume g R)) {V : X.M → E3} (hV : ContinuousOn V Ω) :
     MemLp (biotSavartM X Ω V) 2 (X.vol.restrict Ω) ∧
@@ -43,7 +43,7 @@ theorem abs_helicityM_le [SecondCountableTopology X.M] (hX : X.IsMeasurable) {Ω
     exact MemLp.of_bound hVm C ((ae_restrict_iff' hm).mpr (Filter.Eventually.of_forall hC))
   have hsq := lintegral_sq_biotSavartM_le X hΩ hR hRπ hvol hV
   have hBL : MemLp (biotSavartM X Ω V) 2 (X.vol.restrict Ω) := by
-    refine ⟨aestronglyMeasurable_biotSavartM hX hVm, ?_⟩
+    refine ⟨aestronglyMeasurable_biotSavartM hVm, ?_⟩
     rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num)]
     refine lt_of_le_of_lt ?_ (lt_of_le_of_lt hsq ENNReal.ofReal_lt_top)
     refine le_of_eq (lintegral_congr fun x => ?_)

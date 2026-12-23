@@ -24,13 +24,13 @@ open MeasureTheory Real
 variable {g : Geometry}
 
 /-- The parallel transport and the gradient of the distance are measurable. -/
-structure ConstCurvature3Space.IsMeasurable (X : ConstCurvature3Space g) : Prop where
+class ConstCurvature3Space.IsMeasurable (X : ConstCurvature3Space g) : Prop where
   transport : Measurable fun p : (X.M × X.M) × E3 => X.transport p.1.2 p.1.1 p.2
   gradDist : Measurable fun p : X.M × X.M => X.gradDist p.1 p.2
 
 /-- The Biot–Savart field is measurable. -/
 theorem aestronglyMeasurable_biotSavartM {X : ConstCurvature3Space g}
-    [SecondCountableTopology X.M] (hX : X.IsMeasurable) {Ω : Set X.M}
+    [SecondCountableTopology X.M] [hX : X.IsMeasurable] {Ω : Set X.M}
     [SFinite (X.vol.restrict Ω)] {V : X.M → E3}
     (hV : AEStronglyMeasurable V (X.vol.restrict Ω)) :
     AEStronglyMeasurable (biotSavartM X Ω V) (X.vol.restrict Ω) := by
