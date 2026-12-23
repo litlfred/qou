@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollPassClosure
+import QOU.Core.PL.PlaneCollinear
 
 set_option autoImplicit false
 
@@ -33,7 +34,8 @@ the axis.
 
 ## What is a DEFINITION here
 
-* `det2 a b` — the planar determinant.
+* `det2 a b` — the planar determinant, from `QOU.Core.PL.PlaneCollinear` (one shared
+  definition, so this chain and the regular-projection chain import together).
 * `angDirNext M d k`, `angDataNext M σ D p k` — the direction and the data after `k`.
 * `angVert d D p k` — the vertex `Y⁻¹ • (d k, Z)`.
 * `SectorsDisjoint M d` — the half-open sectors `{α d k + β d (k + 1) : α > 0, β ≥ 0}` are
@@ -55,9 +57,6 @@ namespace QOU.MathlibExt.PL
 open Set
 
 variable {n : ℕ}
-
-/-- The planar determinant. -/
-def det2 (a b : ℝ × ℝ) : ℝ := a.1 * b.2 - a.2 * b.1
 
 lemma eq_zero_of_det2 {a b : ℝ × ℝ} (h : det2 a b ≠ 0) {s t : ℝ}
     (h1 : s * a.1 + t * b.1 = 0) (h2 : s * a.2 + t * b.2 = 0) : s = 0 ∧ t = 0 := by
