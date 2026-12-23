@@ -16,9 +16,8 @@ The coefficients are a commutative ring `K` with a subring `S` that contains `q`
 units (`AtZero S q`). No field is needed: `atZero_laurent` gives `K = R((q))`, `S = R[[q]]` for every commutative
 ring `R`. There Kashiwara's operators exist, so the hypotheses of the three lemmas hold (`laurent_nonempty`).
 
-Not proved here: the last sentence of both lemmas, about a braid move inside a longer reduced word of a general `𝔤`.
-`IsCrystalPair.transport` reduces it to rank two once Lusztig's automorphisms `T_w` of `U_q(𝔤)` are available. The
-root vectors are given by Lusztig's explicit formulas (37.1.3), not computed from the `T_i`.
+The last sentence of both lemmas, about a braid move inside a longer reduced word, is in `BraidMove` (for any algebra
+with Lusztig's automorphisms) and `LusztigAction` (these automorphisms exist in simply laced types).
 -/
 
 namespace QuantumWeight.PBWCrystal
@@ -28,8 +27,8 @@ open UqMinus UqSl2Mod
 variable {K : Type*} [CommRing K] [Nontrivial K] {S : Subring K} {q : Kˣ}
 
 /-- **Lemma 2.16(1)**, `𝔤 = sl₂ × sl₂`: the two Lusztig data of `b` agree at each root.
-Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
-the last sentence, on a braid move inside a longer reduced word) -/
+Cited result: arxiv-1606.01978v2#lemma:2.16 (part; the last
+sentence, on a braid move inside a longer reduced word, is in `BraidMove`) -/
 theorem lemma_2_16_1 (hS : AtZero S q) (k : ∀ i, KashiwaraOps A1A1.cartan q i)
     {b : _} (hb : b ∈ Binf S q (fun i => (k i).f) 1) {c₁ c₂ c₁' c₂' : ℕ}
     (hc : cls S q (fun i => (k i).f) 1 (A1A1.B q (c₁, c₂)) = b)
@@ -38,8 +37,8 @@ theorem lemma_2_16_1 (hS : AtZero S q) (k : ∀ i, KashiwaraOps A1A1.cartan q i)
   Prod.mk.injEq .. ▸ (A1A1.isCrystalPair hS k).transition b hb _ _ hc hc'
 
 /-- **Lemma 2.16(2)**, `𝔤 = sl₃`, with the formulas of the paper.
-Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
-the last sentence, on a braid move inside a longer reduced word) -/
+Cited result: arxiv-1606.01978v2#lemma:2.16 (part; the last
+sentence, on a braid move inside a longer reduced word, is in `BraidMove`) -/
 theorem lemma_2_16_2 (hS : AtZero S q) (k : ∀ i, KashiwaraOps QuantumWeight.A2.cartan q i)
     {b : _} (hb : b ∈ Binf S q (fun i => (k i).f) 1) {c₁ c₁₂ c₂ c₁' c₁₂' c₂' : ℕ}
     (hc : cls S q (fun i => (k i).f) 1 (A2.B q (c₁, c₁₂, c₂)) = b)
@@ -51,8 +50,8 @@ theorem lemma_2_16_2 (hS : AtZero S q) (k : ∀ i, KashiwaraOps QuantumWeight.A2
   rwa [← h] at this
 
 /-- **Lemma 2.17**, `𝔤 = B₂` with `α₁` the long root, with the formulas of the paper.
-Cited result: arxiv-1606.01978v2#lemma:2.17 (part; missing:
-the last sentence, on a braid move inside a longer reduced word) -/
+Cited result: arxiv-1606.01978v2#lemma:2.17 (part; the last
+sentence, on a braid move inside a longer reduced word, is in `BraidMove`) -/
 theorem lemma_2_17 (hS : AtZero S q) (k : ∀ i, KashiwaraOps B2.cartan q i)
     {b : _} (hb : b ∈ Binf S q (fun i => (k i).f) 1) {c₁ c₁₂ c₁₂₂ c₂ c₁' c₁₂' c₁₂₂' c₂' : ℕ}
     (hc : cls S q (fun i => (k i).f) 1 (B2.B q (c₁, c₁₂, c₁₂₂, c₂)) = b)
