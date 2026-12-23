@@ -583,17 +583,19 @@
    "block_id": "thm-sec-053-01",
    "block_iri": "library/arxiv-1107.5588v2/blocks/thm-sec-053-01",
    "claim_id": "arxiv-1107.5588v2#theorem:4.7",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/SpiderMovePartition.lean:modified_partition_eq",
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/SpiderMovePartition.lean:faceMutation_of_modified_partition_eq",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:spider",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:spider_prod"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "extracted_statement": "Given a spider move, there is a unique rational transformati on of the face",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F10, F8",
-   "lean_note": "Proved: the transformation (39) preserves the product of the face weights. Not stated in Lean: it preserves the partition function and is the unique such transformation. Earlier note: Product preservation proved; uniqueness via the partition function not stated.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_note": "The transformation (39) preserves the modified partition function for any outside graph, and it is the only one that does. The product of the face weights is preserved.",
+   "lean_updated": "2026-12-23 qou-klsh (session_01Qmmkt7CddvgCYLFbNcztr4)"
   },
   {
    "kind": "lemma",
@@ -637,14 +639,18 @@
    "block_id": "prop-sec-054-01",
    "block_iri": "library/arxiv-1107.5588v2/blocks/prop-sec-054-01",
    "claim_id": "arxiv-1107.5588v2#proposition:4.9",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderMove.lean:quantum_hamiltonian_eq",
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderMove.lean:quantum_hamiltonian_conj",
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumMutation.lean:mutate_casimir"
+   ],
+   "needs_lean_proof": false,
    "extracted_statement": "Let Γ→ Γ ′ be a spider move. Then the corresponding quantum cluster",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F10",
-   "lean_note": "Not stated: needs quantum tori with Ad Psi_q and dimer Hamiltonians (no Mathlib infrastructure).",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+   "lean_note": "Proved for any outside graph and any realisation of the quantum torus in which the factors 1 + q^(2i+1) X_W are units. The graph enters through the classes of its edges and their pairing with the central face (`IsLocal`, `VectorMutation`).",
+   "lean_updated": "2026-12-23 qou-klsh (session_01Qmmkt7CddvgCYLFbNcztr4)"
   },
   {
    "kind": "theorem",
@@ -917,18 +923,21 @@
    "block_id": "lem-sec-070-01",
    "block_iri": "library/arxiv-1107.5588v2/blocks/lem-sec-070-01",
    "claim_id": "arxiv-1107.5588v2#lemma:5.11",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/StarTriangleMutations.lean:seqE_eq",
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/StarTriangleMutations.lean:seqA_star",
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/StarTriangleMutations.lean:seqX_star",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gkFour",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk_mutation_fixes_locus",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk_locus_is_kennelly_ratio"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "extracted_statement": "The Y − ∆ move G→ G′ is a composition of four cluster mutations.",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F10, F8",
-   "lean_note": "Proved: the face coordinates on the resistor locus. Not proved: the commutative diagram for the cluster A-coordinates. Earlier note: Face-coordinate part on the resistor locus X1X2X3 = 1 only; the commutative diagram of cluster varieties is not stated.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)",
+   "lean_note": "Both diagrams are proved: the four mutations give the exchange matrix, the A-coordinates and the X-coordinates of the network after the Y-Delta move, for any network outside.",
+   "lean_updated": "2026-12-23 qou-klsh (session_01Qmmkt7CddvgCYLFbNcztr4)",
    "linked_claims": [
     {
      "claim": "arxiv-1103.3475v3#proposition:2.2",

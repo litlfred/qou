@@ -1218,16 +1218,17 @@
    "block_id": "lem-sec-019-02",
    "block_iri": "library/arxiv-math-0311245v7/blocks/lem-sec-019-02",
    "claim_id": "arxiv-math-0311245v7#lemma:3.9",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumRankTwoPeriodicity.lean:periodic",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:a2_period_five"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "extracted_statement": "For any integer m one has Xm+h+2 =Xm.",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F10",
-   "lean_note": "Proved for type A_2 at q = 1 only (`a2_period_five`). The quantum recursion and the types with c = 0, 2, 3 have no Lean proof. Earlier note: Classical A2 case proved; quantum case and B2/G2 not stated.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_note": "Periodicity X_{m+h+2} = X_m of the quantum recursion is proved for c = 0, 1, 2, 3, over any commutative ring. The printed form of the case c = 0 is not periodic (`printed_c_zero_not_periodic`); the proved recursion is the corrected one.",
+   "lean_updated": "2026-12-23 qou-klsh (session_01Qmmkt7CddvgCYLFbNcztr4)"
   },
   {
    "kind": "remark",
