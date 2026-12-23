@@ -2,16 +2,17 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.Topology.PL.ConnectedSum.Carry
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Topology.Instances.Matrix
+import Mathlib.Topology.UnitInterval
 
 set_option autoImplicit false
 
 /-!
 # An affine motion keeps the orientation
 
-Archimedean step: the determinant along a straight motion of injective affine maps is a continuous
+Archimedean step: the determinant along a continuous motion of injective affine maps is a continuous
 function without zeros, so it keeps its sign (`det_pos_of_path`).
 
 No `sorry`, no axiom, no empirical input.
@@ -23,14 +24,12 @@ open Set AffineMap Module
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **An affine motion keeps the orientation.** -/
+/-- **A continuous affine motion keeps the orientation.** -/
 lemma det_pos_of_path {g : unitInterval → E →ᵃ[ℝ] E} (g0 : ∀ x, g 0 x = x)
-    (cg : ∀ x, Straight fun θ => g θ x) (hg : ∀ θ, Function.Injective (g θ)) (θ : unitInterval) :
+    (cg : ∀ x, Continuous fun θ => g θ x) (hg : ∀ θ, Function.Injective (g θ)) (θ : unitInterval) :
     0 < LinearMap.det (g θ).linear := by
   have lin : ∀ θ v, (g θ).linear v = g θ v - g θ 0 := fun θ v => by
     simpa using (g θ).linearMap_vsub v 0
-  have cx : ∀ x, Continuous fun θ => g θ x := fun x => by
-    obtain ⟨a, v, e⟩ := cg x; rw [funext e]; fun_prop
   let b := finBasis ℝ E
   have hc : Continuous fun θ => LinearMap.det (g θ).linear := by
     have : (fun θ => LinearMap.det (g θ).linear) =
@@ -39,7 +38,7 @@ lemma det_pos_of_path {g : unitInterval → E →ᵃ[ℝ] E} (g0 : ∀ x, g 0 x 
     rw [this]
     refine Continuous.matrix_det (continuous_matrix fun i j => ?_)
     simp only [LinearMap.toMatrix_apply, lin]
-    exact (b.coord i).continuous_of_finiteDimensional.comp ((cx _).sub (cx _))
+    exact (b.coord i).continuous_of_finiteDimensional.comp ((cg _).sub (cg _))
   have h0 : LinearMap.det (g 0).linear = 1 := by
     have : (g 0).linear = LinearMap.id := LinearMap.ext fun v => by rw [lin, g0, g0]; simp
     rw [this, LinearMap.det_id]

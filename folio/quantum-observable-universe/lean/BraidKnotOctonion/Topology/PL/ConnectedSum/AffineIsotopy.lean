@@ -59,7 +59,7 @@ lemma det_shear_pos {f : E →ₗ[ℝ] ℝ} {d : E} (h : f d = 0) :
     0 < LinearMap.det (LinearMap.id + f.smulRight d) := by
   have := det_pos_of_path (E := E)
     (g := fun θ => (LinearMap.id + θ.1 • f.smulRight d).toAffineMap) (fun x => by simp)
-    (fun x => ⟨x, f x • d, fun θ => by simp⟩) (fun θ => by
+    (fun x => by simp; fun_prop) (fun θ => by
       show Function.Injective (LinearMap.id + θ.1 • f.smulRight d : E →ₗ[ℝ] E)
       rw [injective_iff_map_eq_zero]
       intro x hx

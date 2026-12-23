@@ -199,7 +199,8 @@ def ArcClass.affine (s₀ t₀ : Fin n → E) (p₀ q₀ : E) : ArcClass E where
     rintro m s t p q g g0 cg hg - ⟨k, hk, rfl, rfl, e⟩
     refine ⟨(g 1).comp k, ?_, rfl, rfl, ?_⟩
     · rw [AffineMap.comp_linear, LinearMap.det_comp]
-      exact mul_pos (det_pos_of_path g0 cg hg 1) hk
+      exact mul_pos (det_pos_of_path g0 (fun x => by
+        obtain ⟨a, v, e⟩ := cg x; rw [funext e]; fun_prop) hg 1) hk
     · have im : ∀ {m : ℕ} (s t : Fin m → E), edgeSet (fun i => g 1 (s i)) (fun i => g 1 (t i)) =
           Prod.map (g 1) (g 1) '' edgeSet s t := fun s t => by
         unfold edgeSet; rw [← range_comp]; rfl
