@@ -141,7 +141,8 @@ theorem convex_free (hK : Convex ℝ K) (hc : IsCompact K) (hp : p ∉ K) :
       set δ := (r - f p) / (2 * (|C| + |p 2| + 1)) with hδ
       have hq : 0 < 2 * (|C| + |p 2| + 1) := by positivity
       have hδ0 : 0 < δ := div_pos (by linarith) hq
-      have hδe : δ * (|C| + |p 2| + 1) = (r - f p) / 2 := by rw [hδ]; field_simp
+      have hδe : δ * (|C| + |p 2| + 1) = (r - f p) / 2 := by
+        rw [hδ, div_mul_eq_mul_div, div_eq_div_iff hq.ne' two_ne_zero]; ring
       refine ⟨f + δ • e, r - δ * |C|, ?_, fun z hz => ?_, ?_⟩
       · show f p + δ * p 2 < _
         nlinarith [le_abs_self (p 2), abs_nonneg C, abs_nonneg (p 2)]

@@ -34,7 +34,6 @@ variable {m : ℕ}
 theorem exists_parts (C : Finset ℝ) : ∃ N : ℕ, 1 ≤ N ∧
     (∀ c ∈ C, (∀ z : ℤ, c ≠ z) → ∀ j : ℕ, (N : ℝ) * c ≠ j) ∧
     ∀ c ∈ C, ∀ c' ∈ C, c ≠ c' → 1 < (N : ℝ) * |c - c'| := by
-  classical
   -- a common denominator of the rational places
   have h1 : ∃ K : ℕ, 1 ≤ K ∧ ∀ c ∈ C, (∃ n : ℕ, 1 ≤ n ∧ ∃ z : ℤ, (n : ℝ) * c = z) →
       ∃ z : ℤ, (K : ℝ) * c = z := by
@@ -349,7 +348,6 @@ lemma datAt_sub (i : ℕ) (p q : Fin (m + 1)) (t : ℝ) :
 /-- **The new data are generic** for a suitable number of parts. -/
 theorem exists_part_generic (hG : InGeneral M σ D) :
     ∃ N : ℕ, 1 ≤ N ∧ AngRead.Generic (M * N) σ (partDat M N σ D) := by
-  classical
   obtain ⟨N, hN, h1, h2⟩ := exists_parts (Finset.univ.image
     fun i : Fin M × Fin (m + 1) × Fin (m + 1) => meetAt M σ D i.1 i.2.1 i.2.2)
   have hC : ∀ i, i < M → ∀ p q, meetAt M σ D i p q ∈ (Finset.univ.image

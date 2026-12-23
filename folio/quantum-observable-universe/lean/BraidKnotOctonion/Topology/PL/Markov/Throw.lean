@@ -157,7 +157,7 @@ theorem fan_wing (hab : turn a b < 0) : ∀ {l κ}, κ ≤ 1 → FanOK b (pt a b
       · obtain ⟨γ, g1, -, g3⟩ := val z hz
         rw [g3]; exact mul_nonneg g1 hB.le
       · obtain ⟨γ, g1, g2, g3⟩ := val z hz
-        rw [g2, g3]; field_simp; ring
+        rw [g2, g3]; linear_combination γ * div_mul_cancel₀ (-penA a b c) hB.ne'
     exact ⟨_, hT.union hH⟩
 
 /-! ## Obstacles in a link -/

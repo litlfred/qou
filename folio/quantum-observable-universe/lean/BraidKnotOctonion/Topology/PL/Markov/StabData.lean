@@ -245,7 +245,6 @@ theorem word (hM : 3 ≤ M) {N : ℕ} (hN : 1 ≤ N)
     nlinarith [mul_le_mul_of_nonneg_right htt hP.le, mul_le_mul_of_nonneg_right htt hQ.le]
   -- the last part that begins with the new strand inside
   obtain ⟨j, hj, hj1, hj2⟩ : ∃ j, j < N ∧ 0 < δ (j / N) ∧ δ ((j + 1) / N) < 0 := by
-    classical
     let P : ℕ → Prop := fun j => 0 < δ (j / N)
     have h0 : P 0 := by simp only [P, hδ]; simpa using hP
     set j := Nat.findGreatest P (N - 1) with hj

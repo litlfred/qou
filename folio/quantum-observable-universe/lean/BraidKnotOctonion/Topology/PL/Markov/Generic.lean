@@ -79,7 +79,6 @@ lemma dataOf_next (hM : 0 < M) (x : Coord m M → ℝ) (p : Fin (m + 1)) (k : Fi
 theorem exists_general (hM : 3 ≤ M) (x₀ : Coord m M → ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ x : Coord m M → ℝ, (∀ i, |x i - x₀ i| < ε) ∧
       InGeneral M σ (dataOf x) := by
-  classical
   have hM0 : 0 < M := by omega
   let s (p : Fin (m + 1)) (k : Fin M) (b : Bool) : Coord m M := ((p, k), b)
   let n (p : Fin (m + 1)) (k : Fin M) (b : Bool) : Coord m M := (nx M σ hM0 p k, b)

@@ -56,30 +56,32 @@ lemma exists_small {x₁ x₂ x₃ x₄ : ℝ} (h1 : 0 < x₁) (h2 : 0 < x₂) (
     ((ev x₃ x₄ h4).and (ev x₄ x₃ h3))).and (Ioo_mem_nhdsGT (show (0 : ℝ) < 1 / 2 by norm_num)) |>.exists
   exact ⟨κ, h, h', a1, a2, a3, a4⟩
 
-/-- **The new edge can be shrunk towards the axis.** There are two points `p`, `q` of `[u, v]`, and a
-point `h₀` of the axis, such that the closed braid with the new edges `(a, u), (u, v), (v, b)` is
+/-- Two points of the new edge that turn in the right way against `a` and `b`. -/
+lemma Tet.exists_cut (h : Tet S a b u v) : ∃ κ : ℝ, 0 < κ ∧ κ < 1 / 2 ∧ 0 < turn a (pt u v κ) ∧
+    0 < turn b (pt u v κ) ∧ 0 < turn (pt u v (1 - κ)) a ∧ 0 < turn (pt u v (1 - κ)) b := by
+  obtain ⟨κ, k0, k1, k2, k3, k4, k5⟩ := exists_small h.va h.au h.bu h.vb
+  refine ⟨κ, k0, k1, ?_, ?_, ?_, ?_⟩
+  · rw [frame_right, turn_neg a v]; linarith
+  · rw [frame_right, turn_neg b v]; linarith
+  · rw [frame_left, turn_neg u a]; linarith
+  · rw [frame_left, turn_neg u b]; linarith
+
+/-- **The new edge can be shrunk towards the axis.** Let `p`, `q` be two points of `[u, v]` with
+`(a, p)` and `(q, b)` turning positively. There is a point `h₀` of the axis such that the closed braid with the new edges `(a, u), (u, v), (v, b)` is
 isotopic to the one with the new edges `(a, p'), (p', q'), (q', b)`, where `p'` and `q'` are `p` and `q`
 shrunk by any `ρ < 1` towards `h₀`. -/
 theorem Tet.shrink (h : Tet S a b u v) (hL' : L'.IsBraided)
-    (e : L'.dedges = insert (a, u) (insert (u, v) (insert (v, b) S))) :
-    ∃ (p q h₀ : Fin 3 → ℝ), h₀ 0 = 0 ∧ h₀ 1 = 0 ∧ 0 < turn b p ∧ 0 < turn a p ∧ 0 < turn p q ∧
-      0 < turn q b ∧ 0 < turn q a ∧ ∀ ρ : ℝ, 0 < ρ → ρ < 1 →
-      ∃ L₁, GoodEquiv L' L₁ ∧ L₁.dedges = insert (a, (1 - ρ) • h₀ + ρ • p)
-        (insert ((1 - ρ) • h₀ + ρ • p, (1 - ρ) • h₀ + ρ • q) (insert ((1 - ρ) • h₀ + ρ • q, b) S)) ∧
-        ∀ τ : ℝ, 0 < τ → τ < 1 → Clean a ((1 - ρ) • h₀ + ρ • p) (pt a b τ)
-          (insert ((1 - ρ) • h₀ + ρ • p, (1 - ρ) • h₀ + ρ • q)
-            (insert ((1 - ρ) • h₀ + ρ • q, b) S)) := by
+    (e : L'.dedges = insert (a, u) (insert (u, v) (insert (v, b) S))) {κ : ℝ} (k0 : 0 < κ)
+    (k1 : κ < 1 / 2) (r1 : 0 < turn a (pt u v κ)) (r2 : 0 < turn (pt u v (1 - κ)) b) :
+    ∃ h₀ : Fin 3 → ℝ, h₀ 0 = 0 ∧ h₀ 1 = 0 ∧ ∀ ρ : ℝ, 0 < ρ → ρ < 1 → ∃ L₁, GoodEquiv L' L₁ ∧
+      L₁.dedges = insert (a, (1 - ρ) • h₀ + ρ • pt u v κ)
+        (insert ((1 - ρ) • h₀ + ρ • pt u v κ, (1 - ρ) • h₀ + ρ • pt u v (1 - κ))
+          (insert ((1 - ρ) • h₀ + ρ • pt u v (1 - κ), b) S)) := by
   obtain ⟨H, hH, hpos, H0, H1⟩ := h.exists_axis
-  have h1 := h.au; have h2 := h.uv; have h3 := h.vb; have h4 := h.va; have h5 := h.bu
-  -- the two points are close to the ends
-  obtain ⟨κ, k0, k1, k2, k3, k4, k5⟩ := exists_small h4 h1 h5 h3
-  have r1 : 0 < turn a (pt u v κ) := by rw [frame_right, turn_neg a v]; linarith
-  have r2 : 0 < turn (pt u v (1 - κ)) b := by rw [frame_left, turn_neg u b]; linarith
+  have h2 := h.uv
   have r3 : 0 < turn (pt u v κ) (pt u v (1 - κ)) := by
     rw [turn_pt]; exact mul_pos (by linarith) h2
-  have r4 : 0 < turn b (pt u v κ) := by rw [frame_right, turn_neg b v]; linarith
-  have r5 : 0 < turn (pt u v (1 - κ)) a := by rw [frame_left, turn_neg u a]; linarith
-  refine ⟨pt u v κ, pt u v (1 - κ), bc a b u v H, H0, H1, r4, r1, r3, r2, r5, fun ρ hρ hρ' => ?_⟩
+  refine ⟨bc a b u v H, H0, H1, fun ρ hρ hρ' => ?_⟩
   set P : Fin 4 → ℝ := sc H ρ (nu κ) with hP
   set Q : Fin 4 → ℝ := sc H ρ (nu (1 - κ)) with hQ
   have eP : (1 - ρ) • bc a b u v H + ρ • pt u v κ = bc a b u v P := by rw [hP, bc_sc, bc_nu]
@@ -190,17 +192,7 @@ theorem Tet.shrink (h : Tet S a b u v) (hL' : L'.IsBraided)
     · have := h.cleanS bQ bary1 bary3 (ts4a hA hB hU hV) (ts4b hA hB hU hV)
       rwa [bc1, bc3] at this
     · rw [t3]; exact mul_pos hρ r2
-  refine ⟨L₄, ((g1.trans g2).trans g3).trans g4, by
-    rw [c4]; ext z; simp only [mem_insert_iff]; tauto, fun τ h0 h0' => ?_⟩
-  have bT : Bary ![1 - τ, τ, 0, 0] :=
-    ⟨fun i => by fin_cases i <;> simp [h0.le, h0'.le], by simp⟩
-  have eT : bc a b u v ![1 - τ, τ, 0, 0] = pt a b τ := by simp [bc, pt]; module
-  refine .insert ?_ (.insert ?_ ?_)
-  · have := (ts5 hA hB hU hV h0 h0' hU' hV').meet hI bary0 bP bT bP bQ
-    rwa [bc0, eT] at this
-  · have := (ts5' hA hB hU hV h0 h0' hU' hV').meet hI bary0 bP bT bQ bary1
-    rwa [bc0, bc1, eT] at this
-  · have := h.cleanS bary0 bP bT (ts5a hA hB hU hV h0 h0' hU' hV') (ts5b hA hB hU hV h0 h0' hU' hV')
-    rwa [bc0, eT] at this
+  refine ⟨L₄, ((g1.trans g2).trans g3).trans g4, ?_⟩
+  rw [c4]; ext z; simp only [mem_insert_iff]; tauto
 
 end QOU.MathlibExt.PL

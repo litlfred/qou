@@ -60,19 +60,29 @@ def TS (p q x s t : Fin 4 → ℝ) : Prop :=
   ∀ α β γ δ ε : ℝ, 0 ≤ α → 0 ≤ β → 0 ≤ γ → 0 ≤ δ → 0 ≤ ε → α + β + γ = 1 → δ + ε = 1 →
     (∀ i, α * p i + β * q i + γ * x i = δ * s i + ε * t i) → (β = 0 ∧ γ = 0) ∨ (α = 0 ∧ γ = 0)
 
-lemma TS.meet (h : Ind a b u v) {p q x s t : Fin 4 → ℝ} (hp : Bary p) (hq : Bary q) (hx : Bary x)
-    (hs : Bary s) (ht : Bary t) (H : TS p q x s t) :
+/-- The coordinates add up to one. -/
+def Sum1 (w : Fin 4 → ℝ) : Prop := w 0 + w 1 + w 2 + w 3 = 1
+
+lemma TS.meet' (h : Ind a b u v) {p q x s t : Fin 4 → ℝ} (hp : Sum1 p) (hq : Sum1 q) (hx : Sum1 x)
+    (hs : Sum1 s) (ht : Sum1 t) (H : TS p q x s t) :
     ∀ z ∈ convexHull ℝ {bc a b u v p, bc a b u v q, bc a b u v x},
       z ∈ segment ℝ (bc a b u v s) (bc a b u v t) → z = bc a b u v p ∨ z = bc a b u v q := by
+  unfold Sum1 at hp hq hx hs ht
   intro z hz hz'
   obtain ⟨α, β, γ, h1, h2, h3, h4, rfl⟩ := mem_tri.1 hz
   obtain ⟨δ, ε, g1, g2, g3, g4⟩ := hz'
   have key := h.eq (w := fun i => α * p i + β * q i + γ * x i) (w' := fun i => δ * s i + ε * t i)
-    (by linear_combination α * hp.sum + β * hq.sum + γ * hx.sum - δ * hs.sum - ε * ht.sum + h4 - g3)
+    (by linear_combination α * hp + β * hq + γ * hx - δ * hs - ε * ht + h4 - g3)
     (by rw [← sub_eq_zero] at g4 ⊢; rw [← neg_eq_zero, ← g4]; unfold bc; module)
   rcases H α β γ δ ε h1 h2 h3 g1 g2 h4 g3 key with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · left; rw [show α = 1 by linarith]; module
   · right; rw [show β = 1 by linarith]; module
+
+lemma TS.meet (h : Ind a b u v) {p q x s t : Fin 4 → ℝ} (hp : Bary p) (hq : Bary q) (hx : Bary x)
+    (hs : Bary s) (ht : Bary t) (H : TS p q x s t) :
+    ∀ z ∈ convexHull ℝ {bc a b u v p, bc a b u v q, bc a b u v x},
+      z ∈ segment ℝ (bc a b u v s) (bc a b u v t) → z = bc a b u v p ∨ z = bc a b u v q :=
+  H.meet' h hp.sum hq.sum hx.sum hs.sum ht.sum
 
 lemma sharp_of (h : Ind a b u v) {p q x : Fin 4 → ℝ} (hp : Bary p) (hq : Bary q) (hx : Bary x)
     (H : ∀ y z : ℝ, (∀ i, y * (q i - p i) + z * (x i - p i) = 0) → y = 0 ∧ z = 0) :
@@ -376,54 +386,6 @@ lemma ts4b : TS ![A, B, U₂, V₂] e1 e3 e1 e1 := by
     mul_one, add_zero, zero_add] at h0 h1 h2 h3
   obtain rfl := zero_of_mul hA h0
   right; exact ⟨rfl, by linarith⟩
-
-variable {τ : ℝ} (hτ : 0 < τ) (hτ' : τ < 1) (hU' : 0 < U₂) (hV' : 0 < V₁)
-include hτ hτ' hU' hV'
-
-lemma ts5 : TS e0 ![A, B, U₁, V₁] ![1 - τ, τ, 0, 0] ![A, B, U₁, V₁] ![A, B, U₂, V₂] := by
-  intro α β γ δ ε ha hb hg hd he hs hs' H
-  obtain ⟨h0, h1, h2, h3⟩ : _ ∧ _ ∧ _ ∧ _ := ⟨H 0, H 1, H 2, H 3⟩
-  clear H
-  simp only [e0, e1, e2, e3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
-    mul_one, add_zero, zero_add] at h0 h1 h2 h3
-  have h5 : 0 ≤ β - δ := by
-    by_contra h; push_neg at h; nlinarith
-  have h6 : ε ≤ β - δ := le_of_mul_le_mul_right (by nlinarith) hV'
-  right; constructor <;> linarith
-
-lemma ts5' : TS e0 ![A, B, U₁, V₁] ![1 - τ, τ, 0, 0] ![A, B, U₂, V₂] e1 := by
-  intro α β γ δ ε ha hb hg hd he hs hs' H
-  obtain ⟨h0, h1, h2, h3⟩ : _ ∧ _ ∧ _ ∧ _ := ⟨H 0, H 1, H 2, H 3⟩
-  clear H
-  simp only [e0, e1, e2, e3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
-    mul_one, add_zero, zero_add] at h0 h1 h2 h3
-  have h5 : β ≤ δ := by
-    refine le_of_mul_le_mul_right ?_ (hU'.trans hU)
-    nlinarith
-  have h6 : δ * (V₂ - V₁) ≤ 0 := by nlinarith
-  have h7 : δ = 0 := le_antisymm (by
-    by_contra h; push_neg at h; nlinarith [sub_pos.2 hV]) hd
-  have h8 : β = 0 := le_antisymm (h7 ▸ h5) hb
-  subst h7 h8
-  exfalso; nlinarith
-
-lemma ts5a : TS e0 ![A, B, U₁, V₁] ![1 - τ, τ, 0, 0] e0 e0 := by
-  intro α β γ δ ε ha hb hg hd he hs hs' H
-  obtain ⟨h0, h1, h2, h3⟩ : _ ∧ _ ∧ _ ∧ _ := ⟨H 0, H 1, H 2, H 3⟩
-  clear H
-  simp only [e0, e1, e2, e3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
-    mul_one, add_zero, zero_add] at h0 h1 h2 h3
-  obtain rfl := zero_of_mul (hU'.trans hU) h2
-  left; exact ⟨rfl, zero_of_mul hτ (by linarith)⟩
-
-lemma ts5b : TS e0 ![A, B, U₁, V₁] ![1 - τ, τ, 0, 0] e1 e1 := by
-  intro α β γ δ ε ha hb hg hd he hs hs' H
-  obtain ⟨h0, h1, h2, h3⟩ : _ ∧ _ ∧ _ ∧ _ := ⟨H 0, H 1, H 2, H 3⟩
-  clear H
-  simp only [e0, e1, e2, e3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
-    mul_one, add_zero, zero_add] at h0 h1 h2 h3
-  obtain rfl := zero_of_mul (hU'.trans hU) h2
-  exfalso; nlinarith
 
 end coords
 

@@ -51,7 +51,7 @@ theorem PolygonalLink.IsDelta.flat_or_frame (h : IsDelta L L' a b x) : x ∈ ope
     have : a ∈ segment ℝ x b := by
       have hp : 0 < 1 - l := by linarith
       refine ⟨1 / (1 - l), -l / (1 - l), by positivity, div_nonneg (by linarith) hp.le,
-        by field_simp; ring, ?_⟩
+        by rw [← add_div, ← sub_eq_add_neg, div_self hp.ne'], ?_⟩
       rw [hx, smul_add, smul_smul, smul_smul, one_div, inv_mul_cancel₀ hp.ne', one_smul, add_assoc,
         ← add_smul, show (1 - l)⁻¹ * l + -l / (1 - l) = 0 by rw [div_eq_inv_mul]; ring, zero_smul,
         add_zero]
@@ -60,7 +60,7 @@ theorem PolygonalLink.IsDelta.flat_or_frame (h : IsDelta L L' a b x) : x ∈ ope
   · -- `b` lies on `[a, x]`
     have : b ∈ segment ℝ a x := by
       refine ⟨(l - 1) / l, 1 / l, div_nonneg (by linarith) h0.le, by positivity,
-        by field_simp; ring, ?_⟩
+        by rw [← add_div, sub_add_cancel, div_self h0.ne'], ?_⟩
       rw [hx, smul_add, smul_smul, smul_smul, one_div, inv_mul_cancel₀ h0.ne', one_smul, ← add_assoc,
         ← add_smul, show (l - 1) / l + l⁻¹ * (1 - l) = 0 by rw [div_eq_inv_mul]; ring, zero_smul,
         zero_add]

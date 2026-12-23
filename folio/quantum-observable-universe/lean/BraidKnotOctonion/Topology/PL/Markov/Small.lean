@@ -29,7 +29,7 @@ Cut the longest side `[p, q]` of the triangle, from the opposite corner `r`, at
 `y = (1 - s) p + s q`, `1/4 ≤ s ≤ 3/4`. With `S` the sum of the squares of the sides, each half has
 `S' ≤ (7/8) S` (`sides_cut`), by the identity
 `|r - y|² = (1 - s) |r - p|² + s |r - q|² - s (1 - s) |p - q|²`. The turn of `[r, y]` is affine in
-`s` and not zero at the ends, so some `s ≤ 3/4` keeps it nonzero (`exists_ratio`). After finitely
+`s` and not zero at the ends, so some `s ≤ 3/4` keeps it nonzero (`exists_turn_ratio`). After finitely
 many cuts every triangle lies in one of the neighbourhoods, by Lebesgue's covering lemma.
 
 No `sorry`, no axiom, no empirical input.
@@ -96,7 +96,7 @@ lemma turn_lin (r p q : Fin 3 → ℝ) (s : ℝ) :
 lemma turn_self (p : Fin 3 → ℝ) : turn p p = 0 := by unfold turn; ring
 
 /-- **A cut whose new side has nonzero turn.** -/
-lemma exists_ratio (h : turn r p ≠ 0) :
+lemma exists_turn_ratio (h : turn r p ≠ 0) :
     ∃ s : ℝ, 1 / 4 ≤ s ∧ s ≤ 3 / 4 ∧ turn r ((1 - s) • p + s • q) ≠ 0 := by
   by_contra hc
   push_neg at hc
@@ -197,7 +197,7 @@ theorem PolygonalLink.IsDelta.induction_small {R : PolygonalLink ℝ (Fin 3 → 
       have main₁ : sqd a b ≤ sqd b x → sqd a x ≤ sqd b x → R L L' := by
         -- the side `[b, x]` is the longest
         intro m1 m2
-        obtain ⟨s, h0, h1, hs1⟩ := exists_ratio (r := a) (p := b) (q := x) t1
+        obtain ⟨s, h0, h1, hs1⟩ := exists_turn_ratio (r := a) (p := b) (q := x) t1
         obtain ⟨c1, c2⟩ := sides_cut h0 h1 m1 m2
         obtain ⟨M, M', hM, hM', hM''⟩ := h.cut_a hF (s := s) (by linarith) (by linarith)
         have hy := hmem h0 h1 hb hx
@@ -214,7 +214,7 @@ theorem PolygonalLink.IsDelta.induction_small {R : PolygonalLink ℝ (Fin 3 → 
       have main₂ : sqd b a ≤ sqd a x → sqd b x ≤ sqd a x → R L L' := by
         -- the side `[a, x]` is the longest
         intro m1 m2
-        obtain ⟨s, h0, h1, hs1⟩ := exists_ratio (r := b) (p := a) (q := x) (turn_ne_symm t1)
+        obtain ⟨s, h0, h1, hs1⟩ := exists_turn_ratio (r := b) (p := a) (q := x) (turn_ne_symm t1)
         obtain ⟨c1, c2⟩ := sides_cut h0 h1 m1 m2
         obtain ⟨M, M', hM, hM', hM''⟩ := h.cut_b hF (s := s) (by linarith) (by linarith)
         have hy := hmem h0 h1 ha hx
@@ -233,7 +233,7 @@ theorem PolygonalLink.IsDelta.induction_small {R : PolygonalLink ℝ (Fin 3 → 
       have main₃ : sqd x a ≤ sqd a b → sqd x b ≤ sqd a b → R L L' := by
         -- the side `[a, b]` is the longest
         intro m1 m2
-        obtain ⟨s, h0, h1, hs1⟩ := exists_ratio (r := x) (p := a) (q := b) (turn_ne_symm t2)
+        obtain ⟨s, h0, h1, hs1⟩ := exists_turn_ratio (r := x) (p := a) (q := b) (turn_ne_symm t2)
         obtain ⟨c1, c2⟩ := sides_cut h0 h1 m1 m2
         obtain ⟨M, M', hM, hM', hM''⟩ := h.cut_x hF (s := s) (by linarith) (by linarith)
         have hy := hmem h0 h1 ha hb
@@ -368,7 +368,7 @@ theorem PolygonalLink.IsDelta.induction_small_good {R : PolygonalLink ℝ (Fin 3
       have main₃ : sqd x a ≤ sqd a b → sqd x b ≤ sqd a b → R L L' := by
         -- the side `[a, b]` is the longest
         intro m1 m2
-        obtain ⟨s, h0, h1, hs1⟩ := exists_ratio (r := x) (p := a) (q := b) (turn_ne_symm t2.ne')
+        obtain ⟨s, h0, h1, hs1⟩ := exists_turn_ratio (r := x) (p := a) (q := b) (turn_ne_symm t2.ne')
         obtain ⟨c1, c2⟩ := sides_cut h0 h1 m1 m2
         have hy := hmem h0 h1 ha hb
         have t4 : 0 < turn a ((1 - s) • a + s • b) := by
