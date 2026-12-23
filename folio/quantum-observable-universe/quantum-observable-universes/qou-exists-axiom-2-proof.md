@@ -8,14 +8,14 @@ using that $x$ is traceless.
 $$
 [E, x] = \begin{pmatrix} c & -2a \\ 0 & -c \end{pmatrix}.
 $$
-If this vanishes, then $c = 0$ and $2a = 0$. Since $K$ is an integral domain and $2 \neq 0$, the second equation gives $a = 0$.
+If this vanishes, then $c = 0$ and $2a = 0$. If $2$ is not a zero divisor, the second equation gives $a = 0$.
 
 *Testing against $F$.* Likewise
 $$
 [F, x] = \begin{pmatrix} -b & 0 \\ 2a & b \end{pmatrix},
 $$
-and its vanishing gives $b = 0$. So all entries of $x$ are zero.
+and its vanishing gives $b = 0$. So all entries of $x$ are zero if $2$ is not a zero divisor.
 
-Conversely $0$ is invariant, so the invariant vectors form the zero submodule. A module map $\mathbf{1} \to \mathfrak{sl}_2(K)$ is determined by the image of $1$, which must be an invariant vector; hence $\mathrm{Hom}(\mathbf{1}, \mathfrak{sl}_2(K)) = 0$.
+*The converse.* Let $2a = 0$ with $a \neq 0$. The scalar matrix $a \cdot 1$ is not zero, it is traceless because its trace is $2a$, and it commutes with every matrix. So it is a non-zero invariant vector. For example, over a field of characteristic $2$ the identity matrix is one.
 
-The hypothesis $2 \neq 0$ is where the argument uses the characteristic: in characteristic $2$ the identity matrix is traceless and central, hence a non-zero invariant vector, and the step $2a = 0 \Rightarrow a = 0$ fails exactly there. $\square$
+A module map $\mathbf{1} \to \mathfrak{sl}_2(K)$ is determined by the image of $1$, which must be an invariant vector; hence $\mathrm{Hom}(\mathbf{1}, \mathfrak{sl}_2(K)) = 0$ exactly when the only invariant vector is zero. $\square$

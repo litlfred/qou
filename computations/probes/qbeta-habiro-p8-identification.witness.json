@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T06:30:12.164315+00:00",
-  "commitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
+  "computedAt": "2026-12-23T11:52:30.294631+00:00",
+  "commitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "assertions": [
     {
       "name": "p8_irreducible_over_Q",
@@ -17,8 +17,8 @@
   "durationMs": 0,
   "computation": "qbeta-habiro-p8-identification",
   "scriptFile": "qbeta_habiro_p8_identification_probe.py",
-  "scriptHash": "8be8187e74b8",
-  "scriptCommitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
+  "scriptHash": "0a4b6519d978",
+  "scriptCommitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,

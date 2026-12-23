@@ -73,7 +73,6 @@ _p25_sys.path.insert(0, str(_P25Path(__file__).parent))
 from witness_polynomial import expose_polynomial  # noqa: F401
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as Q0_FLOAT
 from q_parameter import Q_50_DIGIT_STR as Q0_50DPS
 from partition_utils import hook_lengths_with_cells as hook_lengths  # noqa: E402
 

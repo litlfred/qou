@@ -7,7 +7,7 @@ export default conjecture({
     "Doubly-magic light-nucleus binding formula: $\\mathfrak{B}(^A_Z\\mathfrak{X}) = \\rho_F \\cdot \\mathfrak{m}_e \\cdot A \\cdot 8G$",
   cites: ["jones1987", "wenzl1988"],
   uses: [
-    // The two the `.md` banner declares this theorem conditional on. Both were
+    // The first two are the conditions in the `.md` banner. Both were
     // missing until 2026-08-30 (bean `qou-s3zd`), so the conditionality existed
     // in one prose sentence and nowhere else — not in the Lean, not here, and
     // not reachable from either at any depth of the `uses[]` graph. Neither is
@@ -16,7 +16,6 @@ export default conjecture({
     "conj:magic-numbers-bring",
     "conj:gravity-spectral-prefactor",
     "rem:binding-alpha-shift-extension",
-    "conj:diagrammatic-double-magic-lr-fusion",
     "rem:strutinsky-from-graded-trace",
   ],
   defines: [],
