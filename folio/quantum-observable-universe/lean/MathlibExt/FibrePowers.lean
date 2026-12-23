@@ -203,12 +203,13 @@ theorem homologyMap_powerBoundary_bijective (q m : ℕ) :
   rw [this]
   exact (homologyMap_omitFactor k h (2 * q + 1) m 0).2
 
-include hp h in
-/-- **Descent of homology.** A map of simplicial sets that is surjective in each degree induces
-isomorphisms on homology if the diagonals of `X` in its fibre powers over `Y` do. -/
-theorem bijective_of_diagonal (m : ℕ) : Function.Bijective (homologyMap ((chains k).map p) m) := by
-  have h₁ := (ChainComplex.Resolution.ofExact (fun q => (chains k).obj (fibrePower p q))
-    ((chains k).obj Y) (powerBoundary p k) ((chains k).map (fromFibrePower p))
+variable (p) in
+include hp in
+/-- The chains of the fibre powers are a resolution of the chains of `Y`. -/
+noncomputable def powerResolution : ChainComplex.Resolution (fun q => (chains k).obj (fibrePower p q))
+    (ChainComplex.Resolution.cyc (fun q => (chains k).obj (fibrePower p q)) ((chains k).obj Y)
+      (powerBoundary p k) ((chains k).map (fromFibrePower p))) :=
+  ChainComplex.Resolution.ofExact _ _ _ _
     (powerBoundary_zero_comp p k) (powerBoundary_comp p k)
     (fun n => fun y => by
       refine mem_of_single (LinearMap.range (((chains k).map (fromFibrePower p)).f n).hom)
@@ -222,7 +223,14 @@ theorem bijective_of_diagonal (m : ℕ) : Function.Bijective (homologyMap ((chai
     (fun q n x hx => ⟨consChain k hp (q + 1) n x, by
       have := boundary_consChain k hp q n x
       rwa [hx, map_zero, add_zero] at this⟩)
-    (homologyMap_powerBoundary_bijective k h)).bijective_augmentation m
+
+include hp h in
+/-- **Descent of homology.** A map of simplicial sets that is surjective in each degree induces
+isomorphisms on homology if the diagonals of `X` in its fibre powers over `Y` do. -/
+theorem bijective_of_diagonal (m : ℕ) : Function.Bijective (homologyMap ((chains k).map p) m) := by
+  have h₁ : Function.Bijective (homologyMap ((chains k).map (fromFibrePower p)) m) :=
+    (powerResolution p k hp).bijective_augmentation (ChainComplex.Resolution.ofExact_isAlternating
+      _ _ _ _ _ _ _ _ _ (homologyMap_powerBoundary_bijective k h)) m
   have h₂ : homologyMap ((chains k).map p) m = homologyMap ((chains k).map (diagonal p 0)) m ≫
       homologyMap ((chains k).map (fromFibrePower p)) m := by
     rw [← homologyMap_comp, ← Functor.map_comp]

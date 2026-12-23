@@ -61,8 +61,7 @@ theorem homologyMap_zero_surjective : Function.Surjective (homologyMap g 0) := b
 
 end LongExact
 
-/-- A resolution of `Z 0` by the complexes `C q`, in short exact sequences, such that the maps
-`C 2 → C 1`, `C 4 → C 3`, … induce isomorphisms on homology. -/
+/-- A resolution of `Z 0` by the complexes `C q`, in short exact sequences. -/
 structure Resolution (C Z : ℕ → ChainComplex (ModuleCat.{u} k) ℕ) where
   /-- The inclusions. -/
   i (q : ℕ) : Z (q + 1) ⟶ C q
@@ -70,9 +69,12 @@ structure Resolution (C Z : ℕ → ChainComplex (ModuleCat.{u} k) ℕ) where
   p (q : ℕ) : C q ⟶ Z q
   w (q : ℕ) : i q ≫ p q = 0
   exact (q : ℕ) : (ShortComplex.mk (i q) (p q) (w q)).ShortExact
-  bijective (q m : ℕ) : Function.Bijective (homologyMap (p (2 * q + 2) ≫ i (2 * q + 1)) m)
 
 namespace Resolution
+
+/-- The maps `C 2 → C 1`, `C 4 → C 3`, … induce isomorphisms on homology. -/
+def IsAlternating {C Z : ℕ → ChainComplex (ModuleCat.{u} k) ℕ} (R : Resolution C Z) : Prop :=
+  ∀ q m : ℕ, Function.Bijective (homologyMap (R.p (2 * q + 2) ≫ R.i (2 * q + 1)) m)
 
 /-- The resolution of `Z 2`. -/
 def shift {C Z : ℕ → ChainComplex (ModuleCat.{u} k) ℕ} (R : Resolution C Z) :
@@ -81,43 +83,42 @@ def shift {C Z : ℕ → ChainComplex (ModuleCat.{u} k) ℕ} (R : Resolution C Z
   p q := R.p (q + 2)
   w q := R.w (q + 2)
   exact q := R.exact (q + 2)
-  bijective q m := R.bijective (q + 1) m
 
-theorem eq_zero_of_surjective {C Z : ℕ → ChainComplex (ModuleCat.{u} k) ℕ} (R : Resolution C Z) (m : ℕ)
-    (hs : Function.Surjective (homologyMap (R.p 1) m)) (x : (Z 1).homology m) : x = 0 := by
+theorem eq_zero_of_surjective {C Z : ℕ → ChainComplex (ModuleCat.{u} k) ℕ} (R : Resolution C Z)
+    (hR : R.IsAlternating) (m : ℕ) (hs : Function.Surjective (homologyMap (R.p 1) m)) (x : (Z 1).homology m) : x = 0 := by
   obtain ⟨y, rfl⟩ := hs x
-  obtain ⟨z, rfl⟩ := (R.bijective 0 m).2 y
+  obtain ⟨z, rfl⟩ := (hR 0 m).2 y
   rw [← homologyMap_comp_apply, Category.assoc, R.w 1, Limits.comp_zero, homologyMap_zero]
   rfl
 
 theorem main (n : ℕ) : ∀ {C Z : ℕ → ChainComplex (ModuleCat.{u} k) ℕ} (R : Resolution C Z),
-    (∀ x : (Z 1).homology n, x = 0) ∧ Function.Bijective (homologyMap (R.p 0) n) := by
+    R.IsAlternating → (∀ x : (Z 1).homology n, x = 0) ∧ Function.Bijective (homologyMap (R.p 0) n) := by
   induction n with
   | zero =>
-    intro C Z R
-    have h₀ := R.eq_zero_of_surjective 0 (homologyMap_zero_surjective (R.exact 1))
+    intro C Z R hR
+    have h₀ := R.eq_zero_of_surjective hR 0 (homologyMap_zero_surjective (R.exact 1))
     refine ⟨h₀, (injective_iff_map_eq_zero _).mpr fun x hx => ?_,
       homologyMap_zero_surjective (R.exact 0)⟩
     obtain ⟨y, rfl⟩ := exists_of_homologyMap_eq_zero (R.exact 0) 0 hx
     rw [h₀ y, map_zero]
   | succ n ih =>
-    intro C Z R
-    have h₂ : Function.Bijective (homologyMap (R.p 2) n) := (ih R.shift).2
+    intro C Z R hR
+    have h₂ : Function.Bijective (homologyMap (R.p 2) n) := (ih R.shift fun q m => hR (q + 1) m).2
     have h₁ : Function.Injective (homologyMap (R.i 1) n) := fun a b hab => by
       obtain ⟨a, rfl⟩ := h₂.2 a
       obtain ⟨b, rfl⟩ := h₂.2 b
       rw [← homologyMap_comp_apply, ← homologyMap_comp_apply] at hab
-      rw [(R.bijective 0 n).1 hab]
-    have h₀ := R.eq_zero_of_surjective (n + 1) (homologyMap_surjective (R.exact 1) n h₁)
+      rw [(hR 0 n).1 hab]
+    have h₀ := R.eq_zero_of_surjective hR (n + 1) (homologyMap_surjective (R.exact 1) n h₁)
     refine ⟨h₀, (injective_iff_map_eq_zero _).mpr fun x hx => ?_,
-      homologyMap_surjective (R.exact 0) n fun a b _ => ((ih R).1 a).trans ((ih R).1 b).symm⟩
+      homologyMap_surjective (R.exact 0) n fun a b _ => ((ih R hR).1 a).trans ((ih R hR).1 b).symm⟩
     obtain ⟨y, rfl⟩ := exists_of_homologyMap_eq_zero (R.exact 0) (n + 1) hx
     rw [h₀ y, map_zero]
 
 /-- **The augmentation of a resolution in which every second map is a homology isomorphism is a homology
 isomorphism.** -/
 theorem bijective_augmentation {C Z : ℕ → ChainComplex (ModuleCat.{u} k) ℕ} (R : Resolution C Z)
-    (n : ℕ) : Function.Bijective (homologyMap (R.p 0) n) := (main n R).2
+    (hR : R.IsAlternating) (n : ℕ) : Function.Bijective (homologyMap (R.p 0) n) := (main n R hR).2
 
 section OfExact
 
@@ -154,8 +155,8 @@ theorem shortExact_lift {A B B' : ChainComplex (ModuleCat.{u} k) ℕ} (f : A ⟶
 noncomputable def ofExact (w₀ : d 0 ≫ ε = 0) (w : ∀ q, d (q + 1) ≫ d q = 0)
     (hε : ∀ n, Function.Surjective (ε.f n))
     (h₀ : ∀ n (x : (C 0).X n), ε.f n x = 0 → ∃ y, (d 0).f n y = x)
-    (h : ∀ q n (x : (C (q + 1)).X n), (d q).f n x = 0 → ∃ y, (d (q + 1)).f n y = x)
-    (hb : ∀ q m, Function.Bijective (homologyMap (d (2 * q + 1)) m)) : Resolution C (cyc C D d ε) where
+    (h : ∀ q n (x : (C (q + 1)).X n), (d q).f n x = 0 → ∃ y, (d (q + 1)).f n y = x) :
+    Resolution C (cyc C D d ε) where
   i
     | 0 => Limits.kernel.ι ε
     | q + 1 => Limits.kernel.ι (d q)
@@ -178,10 +179,16 @@ noncomputable def ofExact (w₀ : d 0 ≫ ε = 0) (w : ∀ q, d (q + 1) ≫ d q 
       exact shortExact_kernel ε
     | 1 => shortExact_lift (d 0) ε w₀ h₀ _
     | q + 2 => shortExact_lift (d (q + 1)) (d q) (w q) (h q) _
-  bijective q m := by
-    have : Limits.kernel.lift (d (2 * q)) (d (2 * q + 1)) (w (2 * q)) ≫ Limits.kernel.ι (d (2 * q)) =
-        d (2 * q + 1) := Limits.kernel.lift_ι _ _ _
-    exact this ▸ hb q m
+
+theorem ofExact_isAlternating (w₀ : d 0 ≫ ε = 0) (w : ∀ q, d (q + 1) ≫ d q = 0)
+    (hε : ∀ n, Function.Surjective (ε.f n))
+    (h₀ : ∀ n (x : (C 0).X n), ε.f n x = 0 → ∃ y, (d 0).f n y = x)
+    (h : ∀ q n (x : (C (q + 1)).X n), (d q).f n x = 0 → ∃ y, (d (q + 1)).f n y = x)
+    (hb : ∀ q m, Function.Bijective (homologyMap (d (2 * q + 1)) m)) :
+    (ofExact C D d ε w₀ w hε h₀ h).IsAlternating := fun q m => by
+  have : Limits.kernel.lift (d (2 * q)) (d (2 * q + 1)) (w (2 * q)) ≫ Limits.kernel.ι (d (2 * q)) =
+      d (2 * q + 1) := Limits.kernel.lift_ι _ _ _
+  exact this ▸ hb q m
 
 end OfExact
 
