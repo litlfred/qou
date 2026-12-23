@@ -2494,6 +2494,11 @@ import QOU.MathlibExt.FunctionFieldGenus.Rational
 import QOU.MathlibExt.FunctionFieldGenus.CanonicalClass
 import QOU.MathlibExt.FunctionFieldGenus.Automorphisms
 import QOU.MathlibExt.FunctionFieldGenus.Weierstrass
+import QOU.MathlibExt.RiemannHurwitz.Conorm
+import QOU.MathlibExt.RiemannHurwitz.ExtendedIdeal
+import QOU.MathlibExt.RiemannHurwitz.TraceDual
+import QOU.MathlibExt.RiemannHurwitz.Cotrace
+import QOU.MathlibExt.RiemannHurwitz.Formula
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Equation
 import QOU.MathlibExt.Hyperelliptic.Genus
