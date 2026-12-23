@@ -1,45 +1,31 @@
-This is a published theorem. There are three steps: a dictionary between
-Beltrami fields and Reeb fields, a flow whose first-return map runs a Turing
-machine, and the realisation of such a return map by a Reeb flow on a closed
-$3$-manifold. Undecidability then follows from
-the halting problem.
+Items 1 and 2 are linear algebra at each point, together with a partition of unity. Item 3 turns a machine into a map between rectangles of equal area in the plane, the map into a list of Hamiltonian flows, and the list into one contact form on the sphere. Item 4 applies item 3 to a universal machine.
 
-*Beltrami fields are Reeb fields.* Let $X$ be non-vanishing with
-$\operatorname{curl} X = f X$ and $f$ nowhere zero, and put $\alpha = g(X, \cdot)$.
-The definition of the curl reads $d\alpha = f\,\iota_X \mu$ for the volume form
-$\mu$. Contracting with $X$ gives zero, because $\mu$ is alternating, and
-$\alpha(X) = g(X, X)$ is positive. So $X / g(X, X)$ satisfies the two equations
-of the Reeb field. On a frame that starts with $X$, the form $\alpha \wedge d\alpha$
-equals $f\, g(X, X)\, \mu$, which does not vanish, so $\alpha$ is a contact form.
-The converse, which builds a metric for a given Reeb field, is the other half of
-the correspondence of Etnyre and Ghrist, stated as Theorem 3.2 of
-\cite{cardona2021}.
+**1. A Beltrami field gives a contact form.** By definition of the curl, $d\alpha = f\, \iota_X \mu$. Since $\mu$ is alternating, $\iota_X d\alpha = 0$, and $\alpha(X) = g(X, X) > 0$. In a basis that starts with $X$, only the terms with $X$ in the slot of $\alpha$ survive in $\alpha \wedge d\alpha$, so $\alpha \wedge d\alpha = f\, g(X, X)\, \mu$. This has no zeros, so $\alpha$ is a contact form. The field $X / g(X, X)$ satisfies the two equations $\alpha(R) = 1$ and $\iota_R d\alpha = 0$, which determine the Reeb field.
 
-*A machine as a return map.* One step of a Turing machine reads one cell of its
-tape, so it is a continuous map $f$ on the compact space of configurations. It
-forgets data and is not invertible, while a first-return map must be. The
-remedy is to keep the past: on two-way infinite sequences of configurations,
-shift by one place and add $f(s_0)$ to the cell that arrives at $0$. The old
-value of cell $0$ is still present, in cell $-1$, so the step can be undone, and
-this map is a homeomorphism $F$. Started with zeros elsewhere, cell $0$ follows
-the machine exactly. Gluing $(x, s + 1)$ to $(F(x), s)$ turns $F$ into the
-first-return map of a flow on a compact space, and the orbit of an input enters
-the region of halted configurations exactly when the machine halts.
+**2. A Reeb field is a Beltrami field.** First look for the metric near one point. In a chart with coordinates $c_1, c_2, c_3$, put $\beta_i = dc_i - dc_i(R)\, \alpha$. These forms vanish on $R$, so
+$$g_0 = \alpha \otimes \alpha + \sum_i \beta_i \otimes \beta_i$$
+satisfies $g_0(R, \cdot) = \alpha$. It is positive definite: if $g_0(v, v) = 0$, then $\alpha(v) = 0$, hence $dc_i(v) = \beta_i(v) = 0$ for all $i$, and $v = 0$. It is smooth because $R$ is, and $R$ is smooth because it is computed from the coefficients of $\alpha$ and $d\alpha$ by algebra. The conditions "$g$ is positive definite" and "$g(R, \cdot) = \alpha$" are both kept by convex combinations, so a smooth partition of unity glues the local metrics to a metric $g$ on $M$.
 
-*Realisation by a Reeb flow.* The flow above lives on a compact space, not on a
-manifold. Cardona, Miranda, Peralta-Salas and Presas construct a
-contact form whose Reeb field has a cross-section on which the first-return map
-simulates a generalised shift, and generalised shifts can simulate any Turing
-machine \cite{cardona2021}. The Riemannian version, for steady Euler flows on a
-Riemannian $3$-sphere, is \cite{cardona2023}.
+For the curl, contract $\mu = \alpha \wedge d\alpha$ with $R$. Since $\alpha(R) = 1$ and $\iota_R d\alpha = 0$, the result is $d\alpha$. So $d(g(R, \cdot)) = d\alpha = \iota_R\, \mu$, which says $\operatorname{curl} R = R$.
 
-*Undecidability.* If reachability for this flow were decidable, deciding
-whether the orbit through the point that encodes a given input enters the
-region that encodes the halting state would decide the halting problem, which
-is impossible.
+**3. A reversible machine.** The return map of a flow is injective, and a step of a Turing machine is not: it forgets the symbol it overwrites and the state it leaves. The remedy is Bennett's: keep a history \cite{bennett1973}. Here the history has to be on the same tape, and each step may look only at cells next to the head. So give every cell three entries: a symbol of $T$, a place for a history record, and a mark. One step of $T$ becomes a short walk. The machine rewrites the symbol under the head and marks the cell, walks left to the end of the history, writes there the old state, the old symbol and the last move, walks back to the mark, removes it, and moves the head. The history grows by one cell to the left with each step of $T$, and the head moves by at most one cell, so the end of the history is never to the right of the head and the walk always finds it. The new machine halts exactly when $T$ does. It is reversible in a local sense: two different rules lead to configurations that differ in the control symbol or in one of the four cells around the head.
 
-The converse half of the dictionary and the realisation by a Reeb flow are cited
-\cite{cardona2021,cardona2023}; the other steps are proved above.
-The identification of the categorical Reeb derivation at
-$q = 1$ with this contact Reeb field, which carries the result to the aether,
-is the framework's reading. $\square$
+**4. The machine as a map of rectangles.** Number the control symbols and the tape symbols, let $m$ be larger than the number $d(s)$ of every tape symbol $s$, and place a configuration with control symbol $c$ and tape $(T_i)_{i \in \mathbb{Z}}$, seen from the head, at the point
+$$\Big( 3c + \sum_{i \ge 0} \frac{2\, d(T_i)}{(2m)^{i+1}},\ \sum_{i \ge 0} \frac{2\, d(T_{-1-i})}{(2m)^{i+1}} \Big).$$
+The digits $2 d(s)$ are even, so there are gaps between the numbers with different first digits, and the digits can be read off from the number. The configurations to which a given rule applies have given $c$, $T_{-1}$ and $T_0$, so they lie in one rectangle. On this rectangle the rule is an affine map: a move of the head by one cell divides one coordinate by $2m$ and multiplies the other by $2m$, up to translations, and rewriting a cell is a translation. So each rule carries one rectangle to another of the same area. The rectangles of the different rules are disjoint, because the rules read different symbols. Their images are disjoint too, and this is the local reversibility of step 3.
+
+**5. The map as a composition of Hamiltonian flows.** Two finite families of disjoint rectangles with equal areas are carried to each other, affinely on each rectangle, by a composition of time-one flows of smooth functions with compact support. Near a rectangle a linear Hamiltonian gives a translation, and the Hamiltonian $a (x - x_0)(y - y_0)$ gives a squeezing that keeps the area. Multiplied by a cutoff function that is $1$ along the motion of the rectangle and $0$ near the others, it moves this rectangle and leaves the others at rest. The rectangle with the largest left end can leave the family to the right without meeting another one. So all rectangles are parked far away one by one, squeezed there to the wanted shape, and brought to their new places in the opposite order. Let $h_1, \dots, h_n$ be the resulting functions.
+
+**6. The flows as one Reeb flow.** Off the circle where the second coordinate is zero, write the points of $S^3$ as $(Z e, s e)$ with $e = e^{i\theta}$, $s = \sqrt{1 - |Z|^2}$ and $|Z| < 1$. For a small smooth function $\kappa(e, Z)$ that vanishes for $|Z| \ge \frac12$, consider the form
+$$\alpha = \operatorname{Im}(\bar Z\, dZ) + (1 + \kappa)\, d\theta.$$
+For $\kappa = 0$ it is the standard contact form, so $\alpha$ extends to a smooth form on the whole sphere. Write $Z = x + i y$. From
+$$d\alpha = 2\, dx \wedge dy + d\kappa \wedge d\theta$$
+one reads off that $V = \partial_\theta + \tfrac12 \kappa_y\, \partial_x - \tfrac12 \kappa_x\, \partial_y$ satisfies $\iota_V d\alpha = 0$. If $\kappa$ and its first derivatives are small, then $\alpha(V) > 0$, so $\alpha$ is a contact form with Reeb field $V / \alpha(V)$. Along an orbit $\theta$ increases, and in terms of $\theta$ the point $Z$ moves by the Hamiltonian flow of $\kappa(e^{i\theta}, \cdot)/2$. The disc $D$ is $\theta = 0$, and the first return to it is one turn of $\theta$.
+
+Now choose smooth functions $b_1, \dots, b_n$ of $\theta$ with integral $1$ over one turn whose supports are disjoint and follow each other, and put
+$$\kappa(e^{i\theta}, Z) = \frac{2}{N^2} \sum_j b_j(\theta)\, h_j(N Z).$$
+In the coordinate $w = N Z$ the motion is $dw/d\theta = \sum_j b_j(\theta)\, X_{h_j}(w)$, where $X_h$ is the Hamiltonian field of $h$. During the support of $b_j$ the point $w$ runs once through the time-one flow of $h_j$. So the first return map to $D$ is, in the coordinate $w$, the composition of step 5, which is one step of the machine on the points of its configurations. The scale $N$ enters $\kappa$ and its first derivatives through $N^{-2}$ and $N^{-1}$, so for large $N$ the function $\kappa$ is as small as needed.
+
+Let $O$ be the complement in the plane of the closed rectangles of the rules. It is open, because there are finitely many rules, and the point of a configuration is in $O$ exactly when no rule applies, that is, when the machine has halted. Let $U$ be the open set of the points of $\mathbb{C}^2$ with $|\theta| < \pi/3$ and $N Z \in O$, where $e^{i\theta}$ is the direction of the second coordinate and $Z$ is the first coordinate times $e^{-i\theta}$. All functions $b_j$ vanish for $|\theta| \le \pi/3$, so an orbit does not change $Z$ there, and it is in $U$ only if it passes $D$ at a point of $O$. So the orbit of a configuration enters $U$ exactly when the machine reaches a halted configuration.
+
+**7. Undecidability.** Take for $T$ a universal machine: a finite machine with words $w_0, w_1, \dots$, computable from $n$, such that $T$ halts on $w_n$ exactly when the $n$-th program halts on input $0$. The tape of an input word is constant from some cell on to both sides, so the two series of step 4 are eventually geometric, and the coordinates of the starting point $p_n$ in $D$ are fractions whose numerators and denominators are computed from $w_n$. If an algorithm decided from $n$ whether the orbit of $p_n$ enters $U$, it would solve the halting problem. $\square$

@@ -7,7 +7,12 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
-# Perturbing the standard contact form near a Reeb circle
+# Perturbing the standard contact form near a Reeb circle: the formulas
+
+A `Perturbation` is a small smooth function `κ` with support near a Reeb circle of the standard contact form
+on the 3-sphere. The file defines the perturbed form `α`, the direction `V` and the field `R = V / α(V)`,
+and computes them in the chart `(e, Z) ↦ (Z e, s e)`. That `α` is a contact form with Reeb field `R` is
+proved in `QOU/Transcendental/MathlibExt/ReebFlow/Perturbed/`.
 -/
 
 set_option autoImplicit false
@@ -213,87 +218,6 @@ theorem m_apply (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) :
   rw [(K.m_eventually he hs h).eq_of_nhds]
   simp only [chart_apply he hs, normSq_mul_unit he]
 
-/-- The derivative of the coefficient, in the coordinates of the chart. -/
-theorem fderiv_m (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) (a : ℂ) (τ σ : ℝ) :
-    fderiv ℝ K.m (Z * e, s * e) ((a + I * Z * τ) * e, (σ + I * s * τ) * e) =
-      (τ * fderiv ℝ K.κ (e, Z) (I * e, 0) + fderiv ℝ K.κ (e, Z) (0, a)) / s ^ 2 -
-        2 * K.κ (e, Z) * σ / s ^ 3 := by
-  set E' : ℝ → ℂ := fun t => cexp ((t * τ : ℝ) * I) * e with hE'
-  have hE0 : E' 0 = e := by simp [hE']
-  have hEn : ∀ t, normSq (E' t) = 1 := fun t => by
-    rw [hE', normSq_mul, he, normSq_eq_norm_sq, norm_exp_ofReal_mul_I]; norm_num
-  have dE : HasDerivAt E' (I * e * τ) 0 := by
-    have h1 : HasDerivAt (fun t : ℝ => ((t * τ : ℝ) : ℂ) * I) (τ * I) 0 := by
-      have : HasDerivAt (fun t : ℝ => t * τ) τ 0 := by simpa using (hasDerivAt_id (0 : ℝ)).mul_const τ
-      exact (this.ofReal_comp).mul_const I
-    have := (h1.cexp).mul_const e
-    simp only [zero_mul, ofReal_zero, exp_zero, one_mul] at this
-    convert this using 1; ring
-  have dZ : HasDerivAt (fun t : ℝ => Z + t * a) a 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).ofReal_comp.mul_const a).const_add Z
-  have dsR : HasDerivAt (fun t : ℝ => s + t * σ) σ 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).mul_const σ).const_add s
-  have ds : HasDerivAt (fun t : ℝ => ((s + t * σ : ℝ) : ℂ)) σ 0 := dsR.ofReal_comp
-  set γ : ℝ → E := fun t => ((Z + t * a) * E' t, ((s + t * σ : ℝ) : ℂ) * E' t) with hγ
-  have hγ0 : γ 0 = (Z * e, s * e) := by simp [hγ, hE0]
-  have dγ : HasDerivAt γ ((a + I * Z * τ) * e, (σ + I * s * τ) * e) 0 := by
-    have := HasDerivAt.prodMk (dZ.mul dE) (ds.mul dE)
-    simp only [hE0, ofReal_zero, zero_mul, add_zero] at this
-    convert this using 1
-    refine Prod.ext ?_ ?_ <;> simp only <;> ring
-  have hm : HasFDerivAt K.m (fderiv ℝ K.m (γ 0)) (γ 0) :=
-    (K.contDiff_m.differentiable (by simp)).differentiableAt.hasFDerivAt
-  have d1 := hm.comp_hasDerivAt (0 : ℝ) dγ
-  have hev : (K.m ∘ γ) =ᶠ[𝓝 0] fun t => K.κ (E' t, Z + t * a) / (s + t * σ) ^ 2 := by
-    have c1 : ∀ᶠ t in 𝓝 (0 : ℝ), 0 < s + t * σ :=
-      dsR.continuousAt.eventually (lt_mem_nhds (by simpa using hs))
-    have c2 := dγ.continuousAt.eventually (by rw [hγ0]; exact K.m_eventually he hs h)
-    filter_upwards [c1, c2] with t h1 h2
-    change K.m (γ t) = _
-    rw [h2]
-    simp only [hγ, chart_apply (hEn t) h1, normSq_mul_unit (hEn t)]
-  have dEZ : HasDerivAt (fun t : ℝ => (E' t, Z + t * a)) (I * e * τ, a) 0 := HasDerivAt.prodMk dE dZ
-  have hκ : HasFDerivAt K.κ (fderiv ℝ K.κ (E' 0, Z + ((0 : ℝ) : ℂ) * a)) (E' 0, Z + ((0 : ℝ) : ℂ) * a) :=
-    (K.smooth.differentiable (by simp)).differentiableAt.hasFDerivAt
-  have d2 := (HasFDerivAt.comp_hasDerivAt (f := fun t : ℝ => (E' t, Z + t * a)) (0 : ℝ) hκ dEZ).div
-    (dsR.pow 2) (by simpa using hs.ne')
-  have := (d1.congr_of_eventuallyEq hev.symm).unique d2
-  rw [hγ0] at this
-  rw [this]
-  simp only [Function.comp_apply, Pi.pow_apply, hE0, ofReal_zero, zero_mul, add_zero]
-  have hv : ((I * e * τ, a) : ℂ × ℂ) = τ • (I * e, (0 : ℂ)) + ((0 : ℂ), a) := by
-    ext <;> simp <;> ring
-  rw [hv, map_add, map_smul, smul_eq_mul]
-  field_simp
-  push_cast
-  ring
-
-/-- **The exterior derivative of the perturbed form**, in the coordinates of the chart. -/
-theorem dForm_α (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) {a b : ℂ} {τ σ τ' σ' : ℝ}
-    (hu : (conj Z * a).re + s * σ = 0) (hv : (conj Z * b).re + s * σ' = 0) :
-    dForm K.α (Z * e, s * e) ((a + I * Z * τ) * e, (σ + I * s * τ) * e)
-      ((b + I * Z * τ') * e, (σ' + I * s * τ') * e) =
-      2 * (conj (a - τ * K.Y (e, Z)) * (b - τ' * K.Y (e, Z))).im := by
-  have hm : HasFDerivAt K.m (fderiv ℝ K.m (Z * e, s * e)) (Z * e, s * e) :=
-    (K.contDiff_m.differentiable (by simp)).differentiableAt.hasFDerivAt
-  have key := std_coords (τ := τ) (τ' := τ') he hu hv
-  rw [α, dForm_form hm, K.fderiv_m he hs h, K.fderiv_m he hs h, K.m_apply he hs h, K.fderiv_eq,
-    K.fderiv_eq]
-  have e1 : ∀ σ τ : ℝ, (conj ((s : ℂ) * e) * ((σ + I * s * τ) * e)).im = s ^ 2 * τ := fun σ τ => by
-    rw [conj_mul_unit he]
-    simp only [mul_re, mul_im, add_re, add_im, conj_re, conj_im, ofReal_re, ofReal_im, I_re, I_im]
-    ring
-  have e2 : (conj ((σ + I * s * τ) * e) * ((σ' + I * s * τ') * e)).im = s * (σ * τ' - σ' * τ) := by
-    rw [conj_mul_unit he]
-    simp only [mul_re, mul_im, add_re, add_im, conj_re, conj_im, ofReal_re, ofReal_im, I_re, I_im]
-    ring
-  simp only [e1]
-  rw [← mul_add, key, e2]
-  have hs0 := hs.ne'
-  field_simp
-  simp only [mul_im, mul_re, sub_re, sub_im, conj_re, conj_im, ofReal_re, ofReal_im]
-  ring
-
 theorem α_apply (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) (a : ℂ) (τ σ : ℝ) :
     K.α (Z * e, s * e) ((a + I * Z * τ) * e, (σ + I * s * τ) * e) =
       (conj Z * a).im + (1 + K.κ (e, Z)) * τ := by
@@ -320,54 +244,6 @@ theorem tangent_V (hs : 0 < s) :
     (conj Z * K.Y (e, Z)).re + s * (-(conj Z * K.Y (e, Z)).re / s) = 0 := by
   grind
 
-/-- Away from the circle `w = 0`, the Reeb direction is `V`. -/
-theorem dForm_V (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) {v : E}
-    (hv : Tangent (Z * e, s * e) v) : dForm K.α (Z * e, s * e) (K.V (Z * e, s * e)) v = 0 := by
-  obtain ⟨b, τ', σ', rfl⟩ := exists_coords he Z hs.ne' v
-  rw [tangent_coords he] at hv
-  rw [K.V_apply he hs h, K.dForm_α he hs h (K.tangent_V hs) hv]
-  simp
-
-theorem contact_chart (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) {u : E}
-    (hu : Tangent (Z * e, s * e) u) (h0 : K.α (Z * e, s * e) u = 0)
-    (H : ∀ v, Tangent (Z * e, s * e) v → K.α (Z * e, s * e) v = 0 →
-      dForm K.α (Z * e, s * e) u v = 0) : u = 0 := by
-  obtain ⟨a, τ, σ, rfl⟩ := exists_coords he Z hs.ne' u
-  rw [tangent_coords he] at hu
-  rw [K.α_apply he hs h] at h0
-  have hρ : 0 < K.ρ (e, Z) := by linarith [(K.ρ_mem (Z := Z) he).1]
-  have hs0 := hs.ne'
-  set d := a - τ * K.Y (e, Z) with hd
-  set c : ℝ := -(conj Z * (I * d)).im / K.ρ (e, Z) with hc
-  set b := I * d + c * K.Y (e, Z) with hb
-  have ht : (conj Z * b).re + s * (-(conj Z * b).re / s) = 0 := by field_simp; ring
-  have h1 := H _ ((tangent_coords (τ := c) he).2 ht) (by
-    rw [K.α_apply he hs h, hb]
-    have : c * K.ρ (e, Z) = -(conj Z * (I * d)).im := by rw [hc]; field_simp
-    rw [ρ] at this
-    simp only [mul_im, mul_re, add_re, add_im, conj_re, conj_im, ofReal_re, ofReal_im, I_re, I_im]
-      at this ⊢
-    linear_combination this)
-  rw [K.dForm_α he hs h hu ht, ← hd, show b - c * K.Y (e, Z) = I * d by rw [hb]; ring] at h1
-  have h2 : normSq d = 0 := by
-    rw [normSq_apply]
-    simp only [mul_im, mul_re, conj_re, conj_im, I_re, I_im] at h1
-    linarith
-  have h3 : a = τ * K.Y (e, Z) := sub_eq_zero.1 (normSq_eq_zero.1 h2)
-  have h4 : τ * K.ρ (e, Z) = 0 := by
-    rw [ρ]
-    rw [h3] at h0
-    simp only [mul_im, mul_re, conj_re, conj_im, ofReal_re, ofReal_im] at h0 ⊢
-    linear_combination h0
-  have h5 : τ = 0 := (mul_eq_zero.1 h4).resolve_right hρ.ne'
-  rw [h5] at h3
-  have h6 : a = 0 := by rw [h3]; simp
-  rw [h6] at hu
-  have h7 : σ = 0 := by
-    have : s * σ = 0 := by simpa using hu
-    exact (mul_eq_zero.1 this).resolve_left hs0
-  rw [h5, h6, h7]; simp
-
 end Sphere
 
 theorem exists_chart_sphere {p : E} (hp : p ∈ sphere) (h : p.2 ≠ 0) :
@@ -386,42 +262,6 @@ theorem dForm_zero {p : E} (h : p.2 = 0) (u v : E) :
 
 theorem α_zero {p : E} (h : p.2 = 0) (v : E) : K.α p v = (conj p.1 * v.1).im := by
   rw [α, form_apply, h]; simp
-
-/-- **The perturbed form is a contact form on the sphere.** -/
-theorem isContact : IsContact K.α := by
-  intro p hp
-  by_cases h : p.2 = 0
-  · have h1 : normSq p.1 = 1 := by have := hp; simp only [sphere, mem_setOf_eq, h] at this; simpa using this
-    refine ⟨⟨(I * p.1, 0), ?_, ?_⟩, fun u hu hu0 H => ?_⟩
-    · simp only [Tangent, h]
-      simp only [mul_im, mul_re, conj_re, conj_im, I_re, I_im, zero_re, zero_im, map_zero]
-      ring
-    · rw [K.α_zero h]
-      rw [normSq_apply] at h1
-      simp only [mul_im, mul_re, conj_re, conj_im, I_re, I_im]
-      intro h2; linarith
-    · rw [K.α_zero h] at hu0
-      have ht := hu
-      simp only [Tangent, h] at ht
-      have := H (I * u.1, I * u.2) (by
-        simp only [Tangent, h]
-        simp only [mul_im, mul_re, conj_re, conj_im, I_re, I_im, zero_re, zero_im, map_zero] at hu0 ⊢
-        linarith) (by
-        rw [K.α_zero h]
-        simp only [mul_im, mul_re, conj_re, conj_im, I_re, I_im, zero_re, zero_im, map_zero] at ht ⊢
-        linarith)
-      rw [K.dForm_zero h] at this
-      have h2 : normSq u.1 + normSq u.2 = 0 := by
-        rw [normSq_apply, normSq_apply]
-        simp only [mul_im, mul_re, conj_re, conj_im, I_re, I_im] at this
-        linarith
-      have h3 := normSq_nonneg u.1
-      have h4 := normSq_nonneg u.2
-      exact Prod.ext (normSq_eq_zero.1 (by linarith)) (normSq_eq_zero.1 (by linarith))
-  · obtain ⟨e, Z, s, he, hs, h1, rfl⟩ := exists_chart_sphere hp h
-    refine ⟨⟨K.V (Z * e, s * e), ?_, ?_⟩, fun u hu hu0 H => K.contact_chart he hs h1 hu hu0 H⟩
-    · rw [K.V_apply he hs h1, tangent_coords he]; exact K.tangent_V hs
-    · rw [K.α_V he hs h1]; linarith [(K.ρ_mem (Z := Z) he).1]
 
 /-! ### The Reeb field -/
 
@@ -515,73 +355,13 @@ theorem dForm_smul (α : E → E →L[ℝ] ℝ) (p : E) (c : ℝ) (u v : E) :
     dForm α p (c • u) v = c * dForm α p u v := by
   simp only [dForm, map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]; ring
 
-/-- **`R` is the Reeb field of the perturbed form.** -/
-theorem isReeb : IsReeb K.α K.R := by
-  intro p hp
-  have h0 := K.half_le_α_V hp
-  refine ⟨K.tangent_R p, ?_, fun v hv => ?_⟩
-  · rw [K.R_eq hp, map_smul, smul_eq_mul, inv_mul_cancel₀ (by linarith)]
-  · rw [K.R_eq hp, dForm_smul]
-    by_cases h : p.2 = 0
-    · have := (cut_eventually_zero h).self_of_nhds
-      have hV : K.V p = (I * p.1, 0) := by rw [V, this, zero_smul, add_zero, h, mul_zero]
-      rw [K.dForm_zero h]
-      simp only [hV, map_zero, zero_mul, zero_im]
-      simp only [Tangent, h, map_zero, zero_mul, zero_re, add_zero] at hv
-      simp only [mul_im, mul_re, conj_re, conj_im, I_re, I_im] at hv ⊢
-      linear_combination (-2 * (K.α p (I * p.1, 0))⁻¹) * hv
-    · obtain ⟨e, Z, s, he, hs, h1, rfl⟩ := exists_chart_sphere hp h
-      rw [K.dForm_V he hs h1 hv, mul_zero]
-
 /-! ### Orbits in the chart -/
-
-/-- The point of the sphere with coordinates `Z` and `e = exp(iθ)`. -/
-def lift (θ : ℝ) (Z : ℂ) : E := (Z * cexp (θ * I), (√(1 - normSq Z) : ℝ) * cexp (θ * I))
 
 theorem normSq_exp (θ : ℝ) : normSq (cexp (θ * I)) = 1 := by
   rw [normSq_eq_norm_sq, norm_exp_ofReal_mul_I]; norm_num
 
 theorem pos_of_le {Z : ℂ} (h : ‖Z‖ ≤ 1 / 2) : 0 < 1 - normSq Z := by
   rw [normSq_eq_norm_sq]; nlinarith [norm_nonneg Z]
-
-theorem sq_add {Z : ℂ} (h : ‖Z‖ ≤ 1 / 2) : normSq Z + √(1 - normSq Z) ^ 2 = 1 := by
-  rw [Real.sq_sqrt (pos_of_le h).le]; ring
-
-theorem lift_mem {θ : ℝ} {Z : ℂ} (h : ‖Z‖ ≤ 1 / 2) : lift θ Z ∈ sphere :=
-  (mem_sphere_iff (normSq_exp θ)).2 (sq_add h)
-
-/-- **A solution of the Hamiltonian system in the plane gives an orbit of `V` on the sphere.** -/
-theorem hasDerivAt_lift {z : ℝ → ℂ} {θ : ℝ} (h : ‖z θ‖ ≤ 1 / 2)
-    (hz : HasDerivAt z (K.Y (cexp (θ * I), z θ)) θ) :
-    HasDerivAt (fun θ => lift θ (z θ)) (K.V (lift θ (z θ))) θ := by
-  have hp := pos_of_le h
-  have hs : 0 < √(1 - normSq (z θ)) := Real.sqrt_pos.2 hp
-  have dE : HasDerivAt (fun θ : ℝ => cexp (θ * I)) (I * cexp (θ * I)) θ := by
-    have h1 : HasDerivAt (fun t : ℝ => (t : ℂ) * I) I θ := by
-      simpa using (hasDerivAt_id θ).ofReal_comp.mul_const I
-    simpa [mul_comm] using h1.cexp
-  have dr : HasDerivAt (fun θ => (z θ).re) (K.Y (cexp (θ * I), z θ)).re θ :=
-    reCLM.hasFDerivAt.comp_hasDerivAt θ hz
-  have di : HasDerivAt (fun θ => (z θ).im) (K.Y (cexp (θ * I), z θ)).im θ :=
-    imCLM.hasFDerivAt.comp_hasDerivAt θ hz
-  have dn : HasDerivAt (fun θ => 1 - normSq (z θ))
-      (-(2 * (conj (z θ) * K.Y (cexp (θ * I), z θ)).re)) θ := by
-    simp only [normSq_apply]
-    have e : ∀ {f : ℝ → ℝ} {u v : ℝ}, HasDerivAt f u θ → u = v → HasDerivAt f v θ := fun h e => e ▸ h
-    refine e (((dr.mul dr).add (di.mul di)).const_sub 1) ?_
-    simp only [mul_re, conj_re, conj_im]; ring
-  have ds := (dn.sqrt hp.ne').ofReal_comp
-  have := HasDerivAt.prodMk (hz.mul dE) (ds.mul dE)
-  have hV := K.V_apply (normSq_exp θ) hs (sq_add h)
-  unfold lift
-  rw [hV]
-  convert this using 1
-  refine Prod.ext ?_ ?_
-  · simp only; push_cast; ring
-  · have hs' : ((√(1 - normSq (z θ)) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hs.ne'
-    simp only
-    push_cast
-    field_simp
 
 end Perturbation
 

@@ -1,5 +1,5 @@
-import MathlibExt.LipschitzFlow
-import MathlibExt.ReebTuring
+import QOU.Transcendental.MathlibExt.ReebFlow.Flow.EqOfReparam
+import QOU.Transcendental.MathlibExt.ReebFlow.Simulation.ExistsReebSimulation
 import QOU.InformationTheory.UniversalTuringMachine
 
 /-!
@@ -26,7 +26,8 @@ open MathlibExt.ReebSphere MathlibExt.SliceFlow MathlibExt.LipschitzFlow Mathlib
 
 /-- **There is a Reeb flow on the 3-sphere whose reachability problem is undecidable.** There are a smooth
 contact form `α` on the unit sphere of `ℂ²` with Reeb field `R`, an open set `U`, and explicit starting
-points `p n` on the sphere, over the point `(a n / b n, c)` of the unit disc with computable `a` and `b` and
+points `p n` in the disc of the points of the sphere whose second coordinate is real and positive,
+over the point `(a n / b n, c)` of the unit disc with computable `a` and `b` and
 a rational constant `c`, such that every point has exactly one orbit, defined for all times, orbits that start
 on the sphere stay on it, and the orbit of `p n` enters `U` in finite time exactly when the `n`-th partial
 recursive program halts on input `0`. So no algorithm decides from `n` whether it does.
@@ -35,7 +36,7 @@ Archimedean step: T3 flows of smooth vector fields on the 3-sphere. -/
 theorem exists_reeb_reachability_not_computable :
     ∃ (α : E → E →L[ℝ] ℝ) (R : E → E) (U : Set E) (a b : ℕ → ℕ) (c : ℚ),
       ContDiff ℝ ∞ α ∧ IsContact α ∧ ContDiff ℝ ∞ R ∧ IsReeb α R ∧ IsOpen U ∧
-      Computable a ∧ Computable b ∧ (∀ n, 0 < b n) ∧ (∀ n, over (a n / b n) c ∈ sphere) ∧
+      Computable a ∧ Computable b ∧ (∀ n, 0 < b n) ∧ (∀ n, over (a n / b n) c ∈ disc) ∧
       (∀ p, ∃! φ : ℝ → E, φ 0 = p ∧ ∀ t, HasDerivAt φ (R (φ t)) t) ∧
       (∀ φ : ℝ → E, φ 0 ∈ sphere → (∀ t, HasDerivAt φ (R (φ t)) t) → ∀ t, φ t ∈ sphere) ∧
       (∀ (n : ℕ) (φ : ℝ → E), φ 0 = over (a n / b n) c → (∀ t, HasDerivAt φ (R (φ t)) t) →
@@ -45,8 +46,8 @@ theorem exists_reeb_reachability_not_computable :
   obtain ⟨k, k', M, w, hw, hM⟩ := exists_universal_machine
   obtain ⟨α, R, U, place, hα, hc, hR, hRs, hRt, hreeb, hU, -, hdisc, -, H, N, κ₀, m, d, c, hN, hm, hs⟩ :=
     exists_reeb_simulation M
-  have hsph : ∀ n, over (num κ₀ d m (w n) / den N d m (w n)) c ∈ sphere := fun n => by
-    rw [← hs]; exact (hdisc _).1
+  have hsph : ∀ n, over (num κ₀ d m (w n) / den N d m (w n)) c ∈ disc := fun n => by
+    rw [← hs]; exact hdisc _
   obtain ⟨C, hC⟩ := exists_lipschitz hR hRs
   have hH : ∀ (n : ℕ) (φ : ℝ → E), φ 0 = over (num κ₀ d m (w n) / den N d m (w n)) c →
       (∀ t, HasDerivAt φ (R (φ t)) t) →

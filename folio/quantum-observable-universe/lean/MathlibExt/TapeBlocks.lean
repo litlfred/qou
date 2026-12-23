@@ -4,14 +4,11 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
-# A reversible local machine as a map between rectangles
+# The rectangles of a reversible local machine
 
-A configuration `(c, T)` of a machine with finitely many control symbols and tape symbols is placed at the
-point `pt (c, T)` of the plane: the first coordinate is `3 c` plus the number whose digits are the right half
-of the tape, the second is the number whose digits are the left half. Each rule becomes an affine map from
-one rectangle to another of the same area; the rectangles of the rules are disjoint, and so are their images
-when the machine is `Separated`. `connected_of_area_eq` then gives finitely many Hamiltonian flows whose
-composition is one step of the machine (`exists_flows`).
+Intervals of numbers with given first digits, the rectangles `src`, `tgt` of the rules of a machine, their
+areas, and their disjointness. The map between them is realised by Hamiltonian flows in
+`QOU/Transcendental/MathlibExt/ReebFlow/TapeBlocks/`.
 -/
 
 set_option autoImplicit false
@@ -30,9 +27,6 @@ section digits
 
 variable {A : Type*} (d : A → ℕ) (m : ℕ)
 
-/-- The number `0.(2 d(u 0))(2 d(u 1))…` in base `2 m`. -/
-def code (u : ℕ → A) : ℝ := ∑' i, 2 * (d (u i) : ℝ) / (2 * m : ℝ) ^ (i + 1)
-
 variable {d m} (hd : ∀ a, d a < m)
 include hd
 
@@ -40,42 +34,11 @@ theorem one_le (a : A) : (1 : ℝ) ≤ m := by exact_mod_cast (Nat.zero_le _).tr
 
 theorem digit_le (a : A) : (d a : ℝ) + 1 ≤ m := by exact_mod_cast hd a
 
-omit hd in
-theorem hasSum_geom (hm : (1 : ℝ) ≤ m) :
-    HasSum (fun i : ℕ => (2 * m - 1 : ℝ) / (2 * m : ℝ) ^ (i + 1)) 1 := by
-  have h0 : (0 : ℝ) < 2 * m := by linarith
-  have h := (hasSum_geometric_of_lt_one (r := (2 * m : ℝ)⁻¹) (by positivity)
-    (inv_lt_one_of_one_lt₀ (by linarith))).mul_left ((2 * m - 1 : ℝ) / (2 * m))
-  convert h using 1
-  · funext i; rw [inv_pow, pow_succ]; field_simp
-  · have : (2 * m - 1 : ℝ) ≠ 0 := by linarith
-    field_simp
-
 theorem term_le (a : A) (i : ℕ) :
     2 * (d a : ℝ) / (2 * m : ℝ) ^ (i + 1) ≤ (2 * m - 1 : ℝ) / (2 * m : ℝ) ^ (i + 1) := by
   have h0 := one_le hd a
   have h1 := digit_le hd a
   apply div_le_div_of_nonneg_right _ (by positivity); linarith
-
-theorem summable_code (u : ℕ → A) : Summable fun i => 2 * (d (u i) : ℝ) / (2 * m : ℝ) ^ (i + 1) :=
-  Summable.of_nonneg_of_le (fun _ => by positivity) (fun i => term_le hd (u i) i)
-    (hasSum_geom (one_le hd (u 0))).summable
-
-theorem code_mem (u : ℕ → A) : code d m u ∈ Icc (0 : ℝ) 1 := by
-  refine ⟨tsum_nonneg fun _ => by positivity, ?_⟩
-  have h := hasSum_geom (one_le hd (u 0))
-  rw [← h.tsum_eq]
-  exact (summable_code hd u).tsum_le_tsum (fun i => term_le hd (u i) i) h.summable
-
-theorem code_succ (u : ℕ → A) :
-    code d m u = (2 * d (u 0) + code d m fun i => u (i + 1)) / (2 * m) := by
-  have h0 := one_le hd (u 0)
-  have h1 : (2 * m : ℝ) ≠ 0 := by positivity
-  unfold code
-  rw [(summable_code hd u).tsum_eq_zero_add, add_div, zero_add, pow_one, ← tsum_div_const]
-  congr 2
-  funext i
-  rw [pow_succ _ (i + 1), div_div]
 
 omit hd in
 /-- The first digit and the rest are determined by the number. -/
@@ -187,10 +150,6 @@ variable {C A : Type*} (κ : C → ℕ) (d : A → ℕ) (m : ℕ)
 def box (c : C) (v : (Option A × Option A) × (Option A × Option A)) : Box :=
   ⟨3 * κ c + lo d m v.2, lo d m v.1, len m v.2, len m v.1⟩
 
-/-- The point of a configuration. -/
-def pt (x : C × (ℤ → A)) : ℝ × ℝ :=
-  (3 * κ x.1 + code d m fun i => x.2 i, code d m fun i => x.2 (-1 - i))
-
 /-- The rectangle where a rule applies. -/
 def src (c : C) (l s : A) : Box := box κ d m c ((some l, none), (some s, none))
 
@@ -237,138 +196,6 @@ theorem after_none (l : A) (y : C × A × Move) :
 theorem area_eq (c : C) (l s : A) (y : C × A × Move) :
     (src κ d m c l s).w * (src κ d m c l s).h = (tgt κ d m l y).w * (tgt κ d m l y).h := by
   rcases y with ⟨c, a, _ | _ | _⟩ <;> simp only [src, tgt, box, after, len] <;> ring
-
-include hd in
-theorem pt_src (c : C) (T : ℤ → A) : pt κ d m (c, T) = (src κ d m c (T (-1)) (T 0)).pt
-    (code d m fun i => T (i + 1)) (code d m fun i => T (-2 - i)) := by
-  have e1 := code_succ hd fun i : ℕ => T i
-  have e2 := code_succ hd fun i : ℕ => T (-1 - i)
-  simp only [Nat.cast_add, Nat.cast_one, Nat.cast_zero, sub_zero] at e1 e2
-  rw [show (fun i : ℕ => T (-1 - ((i : ℤ) + 1))) = fun i : ℕ => T (-2 - i) by funext i; congr 1; ring] at e2
-  simp only [pt, src, box, Box.pt, lo, len, e1, e2]
-  ext <;> simp only <;> ring
-
-include hd in
-/-- One step of the machine is the affine map between the two rectangles of the rule. -/
-theorem pt_tgt {r : C → A → A → Option (C × A × Move)} {c : C} {T : ℤ → A} {y : C × A × Move}
-    (h : r c (T (-1)) (T 0) = some y) : ∃ x', stepOf r (c, T) = some x' ∧
-      pt κ d m x' = (tgt κ d m (T (-1)) y).pt (code d m fun i => T (i + 1))
-        (code d m fun i => T (-2 - i)) := by
-  have hm := (one_le hd (T 0))
-  have hm0 : (2 * m : ℝ) ≠ 0 := by positivity
-  refine ⟨_, by simp only [stepOf, h, Option.map_some]; rfl, ?_⟩
-  have n1 : ∀ i : ℕ, ((i : ℤ) + 1 = 0) ↔ False := fun i => iff_false_intro (by omega)
-  have n2 : ∀ i : ℕ, ((-2 : ℤ) - i = 0) ↔ False := fun i => iff_false_intro (by omega)
-  rcases y with ⟨c', a, _ | _ | _⟩
-  · have e1 := code_succ hd fun i : ℕ => Function.update T 0 a i
-    have e2 := code_succ hd fun i : ℕ => Function.update T 0 a (-1 - i)
-    have e3 : ∀ i : ℕ, (-1 : ℤ) - (i + 1) = -2 - i := fun i => by ring
-    simp only [Nat.cast_add, Nat.cast_one, Nat.cast_zero, sub_zero, e3, Function.update_apply, n1, n2,
-      if_true, if_false, show ((-1 : ℤ) = 0) = False by simp] at e1 e2
-    simp only [pt, tgt, box, Box.pt, lo, len, after, Move.shift, Function.update_apply, e1, e2]
-    ext <;> simp only <;> ring
-  · have e1 := code_succ hd fun i : ℕ => Function.update T 0 a ((i : ℤ) - 1)
-    have e2 := code_succ hd fun i : ℕ => Function.update T 0 a ((i : ℤ) + 1 - 1)
-    have e3 : ∀ i : ℕ, (-1 : ℤ) - i - 1 = -2 - i := fun i => by ring
-    simp only [Nat.cast_add, Nat.cast_one, Nat.cast_zero, zero_sub, zero_add, sub_self,
-      add_sub_cancel_right, Function.update_apply, n1, if_true, if_false,
-      show ((-1 : ℤ) = 0) = False by simp] at e1 e2
-    simp only [pt, tgt, box, Box.pt, lo, len, after, Move.shift, Function.update_apply, e3, n2,
-      if_false, e1, e2]
-    ext <;> simp only <;> ring
-  · have e1 := code_succ hd fun i : ℕ => Function.update T 0 a (-1 - (i : ℤ) + 1)
-    have e2 := code_succ hd fun i : ℕ => Function.update T 0 a (-1 - ((i : ℤ) + 1) + 1)
-    have e3 : ∀ i : ℕ, (-1 : ℤ) - (i + 1 + 1) + 1 = -2 - i := fun i => by ring
-    have e4 : (-1 : ℤ) - (0 + 1) + 1 = -1 := by norm_num
-    have e5 : (-1 : ℤ) - 0 + 1 = 0 := by norm_num
-    simp only [Nat.cast_add, Nat.cast_one, Nat.cast_zero, e3, e4, e5, Function.update_apply, n2,
-      if_true, if_false, show ((-1 : ℤ) = 0) = False by simp] at e1 e2
-    simp only [pt, tgt, box, Box.pt, lo, len, after, Move.shift, Function.update_apply, n1,
-      if_false, e1, e2]
-    ext <;> simp only <;> ring
-
-include hκ hdi hd in
-/-- **One step of a separated machine is a composition of finitely many Hamiltonian flows.** There is a
-radius that bounds all configurations and all paths, and an open set that contains the point of a
-configuration exactly when no rule applies to it. -/
-theorem exists_flows [Finite C] [Finite A] {r : C → A → A → Option (C × A × Move)} (hr : Separated r) :
-    ∃ (M : ℝ) (L : List (ℝ × ℝ → ℝ)) (O : Set (ℝ × ℝ)), (∀ h ∈ L, Good h) ∧ IsOpen O ∧
-      (∀ x, ‖pt κ d m x‖ ≤ M) ∧ (∀ x, pt κ d m x ∈ O ↔ stepOf r x = none) ∧
-      ∀ x x', stepOf r x = some x' → Path M L (pt κ d m x) (pt κ d m x') := by
-  rcases isEmpty_or_nonempty A with hA | ⟨⟨a₀⟩⟩
-  · exact ⟨0, [], ∅, by simp, isOpen_empty, fun x => hA.elim (x.2 0), fun x => hA.elim (x.2 0),
-      fun x => hA.elim (x.2 0)⟩
-  have hm := one_le hd a₀
-  let ι := {k : (C × A × A) × (C × A × Move) // r k.1.1 k.1.2.1 k.1.2.2 = some k.2}
-  haveI : Finite Move := inferInstance
-  haveI : Finite ι := inferInstance
-  have hs : ∀ (c : C) (l s : A) (c' : C) (l' s' : A) (p : ℝ × ℝ), p ∈ (src κ d m c l s).set →
-      p ∈ (src κ d m c' l' s').set → (c, l, s) = (c', l', s') := by
-    intro c l s c' l' s' p hp hp'
-    obtain ⟨rfl, h1, -, h2, -⟩ := box_meet hκ hdi hd (by simp) (by simp) (by simp) (by simp) hp hp'
-    simp only [clash_some, not_not] at h1 h2
-    rw [h1, h2]
-  obtain ⟨M, L, hL, H⟩ := connected_of_area_eq (ι := ι) (b := fun k => src κ d m k.1.1.1 k.1.1.2.1 k.1.1.2.2)
-    (b' := fun k => tgt κ d m k.1.1.2.1 k.1.2) (fun k => box_pos hm _ _)
-    (fun k => box_pos hm _ _)
-    (fun k k' hk => Set.disjoint_left.2 fun p hp hp' => hk (by
-      have h := hs _ _ _ _ _ _ p hp hp'
-      have h1 : k.1.1 = k'.1.1 := h
-      refine Subtype.ext (Prod.ext h1 ?_)
-      have := k.2
-      rw [h1, k'.2] at this
-      exact (Option.some.inj this).symm))
-    (fun k k' hk => Set.disjoint_left.2 fun p hp hp' => by
-      have hne : k.1.1 ≠ k'.1.1 := fun h1 => hk (Subtype.ext (Prod.ext h1 (by
-        have := k.2
-        rw [h1, k'.2] at this
-        exact (Option.some.inj this).symm)))
-      obtain ⟨h0, h1, h2, h3, h4⟩ := box_meet hκ hdi hd (after_none _ _).1 (after_none _ _).2
-        (after_none _ _).1 (after_none _ _).2 hp hp'
-      rcases hr k.2 k'.2 hne with h | h | h | h | h
-      · exact h h0
-      · exact h1 h
-      · exact h2 h
-      · exact h3 h
-      · exact h4 h)
-    (fun k => area_eq _ _ _ _)
-  obtain ⟨R, hR⟩ := (Set.finite_range fun c => (κ c : ℝ)).bddAbove
-  have mem : ∀ c T, pt κ d m (c, T) ∈ (src κ d m c (T (-1)) (T 0)).set := fun c T => by
-    rw [pt_src hd]
-    exact Box.pt_mem (box_pos hm _ _).1.le (box_pos hm _ _).2.le (code_mem hd _) (code_mem hd _)
-  refine ⟨max M (3 * R + 1), L, (⋃ k : ι, (src κ d m k.1.1.1 k.1.1.2.1 k.1.1.2.2).set)ᶜ, hL,
-    (isClosed_iUnion_of_finite fun k => isClosed_Icc.prod isClosed_Icc).isOpen_compl, fun x => ?_,
-    fun x => ?_, fun x x' h => ?_⟩
-  · refine le_trans ?_ (le_max_right _ _)
-    have h1 := code_mem hd fun i : ℕ => x.2 i
-    have h2 := code_mem hd fun i : ℕ => x.2 (-1 - i)
-    have h3 : (κ x.1 : ℝ) ≤ R := hR ⟨x.1, rfl⟩
-    have h4 : (0 : ℝ) ≤ κ x.1 := Nat.cast_nonneg _
-    rw [Prod.norm_def, max_le_iff, Real.norm_eq_abs, Real.norm_eq_abs, abs_le, abs_le]
-    simp only [pt]
-    exact ⟨⟨by linarith [h1.1], by linarith [h1.2]⟩, by linarith [h2.1], by linarith [h2.2]⟩
-  · obtain ⟨c, T⟩ := x
-    rw [mem_compl_iff, mem_iUnion]
-    constructor
-    · intro h
-      by_contra hn
-      obtain ⟨y, hy⟩ := Option.ne_none_iff_exists'.1 (show r c (T (-1)) (T 0) ≠ none from fun h0 =>
-        hn (by simp [stepOf, h0]))
-      exact h ⟨⟨((c, T (-1), T 0), y), hy⟩, mem c T⟩
-    · rintro h ⟨⟨⟨⟨c', l', s'⟩, y⟩, hk⟩, hp⟩
-      have := hs _ _ _ _ _ _ _ (mem c T) hp
-      simp only [Prod.mk.injEq] at this
-      obtain ⟨rfl, rfl, rfl⟩ := this
-      simp only at hk
-      simp [stepOf, hk] at h
-  · obtain ⟨c, T⟩ := x
-    obtain ⟨y, hy⟩ := Option.ne_none_iff_exists'.1 (show r c (T (-1)) (T 0) ≠ none from fun h0 => by
-      simp [stepOf, h0] at h)
-    obtain ⟨x'', h1, h2⟩ := pt_tgt (κ := κ) hd hy
-    rw [h] at h1
-    obtain rfl := Option.some.inj h1
-    rw [h2, pt_src hd]
-    exact (H ⟨((c, T (-1), T 0), y), hy⟩ _ (code_mem hd _) _ (code_mem hd _)).mono (le_max_left _ _)
 
 end rules
 
