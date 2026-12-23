@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/BraidKnotOctonion/PLRegularProjection.lean",
+  "verdicts": {
+    "GenPos.exists_step": {
+      "hash": "9419b3a3eb9f",
+      "pullback": {
+        "result": "yes",
+        "route": "exists_small_avoiding for the finitely many bad planes",
+        "evidence": "The proof uses measure only to find a point near W b outside finitely many proper affine subspaces; exists_small_avoiding in docs/audits/proof-pullback/2026-12-23-checks-2.lean gives that point over any ordered field. Simple.exists_slide, which supplies the radius, is still real (compactness), so the step is not yet free of analysis.",
+        "checked": "read",
+        "to": "T4"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "list the bad planes as one finite family and avoid them at once",
+        "evidence": "Read the 195 lines: volume_affine_null, volume_kernel_null, volume_coll_null, volume_span_null and exists_near_not_mem become one use of the general lemma; the combinatorial second half stays. The general lemma compiles, the rewritten step is not written.",
+        "checked": "read"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

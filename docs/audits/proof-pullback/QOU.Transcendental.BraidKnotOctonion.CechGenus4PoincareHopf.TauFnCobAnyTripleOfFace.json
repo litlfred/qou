@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/TauFnCobAnyTripleOfFace.lean",
+  "verdicts": {
+    "tauFn_cob_any_triple_of_face": {
+      "hash": "09d5bc45e2ae",
+      "pullback": {
+        "result": "yes",
+        "route": "alternating_eq_of_eq: two alternating functions of three indices that agree on one triple agree on its permutations",
+        "evidence": "alternating_eq_of_eq and cob_alternating in docs/audits/proof-pullback/2026-12-23-checks-2.lean hold in any abelian group and use propext only. The real values enter only through tauFn_cob_on_face.",
+        "checked": "lean",
+        "to": "T0"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "alternating_eq_of_eq with cob_alternating in place of six hand-made cases",
+        "evidence": "The six cases differ only by a permutation. The general lemma compiles; the theorem was not rewritten with it, and the sign rule of tripleChernOnFace is still to be proved.",
+        "checked": "read"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

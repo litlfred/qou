@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/ImpliesSingleIrrational.lean",
+  "verdicts": {
+    "implies_single_irrational": {
+      "hash": "7590e61391f0",
+      "pullback": {
+        "result": "yes",
+        "route": "monomial_ne_rat over any field of characteristic zero",
+        "evidence": "monomial_ne_rat in docs/audits/proof-pullback/2026-12-23-checks-2.lean uses only the relation hypothesis; no property of the three volumes is used.",
+        "checked": "lean",
+        "to": "T4"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "monomial_ne_rat at the exponents (1,0,0), (0,1,0), (0,0,1)",
+        "evidence": "The three fields repeat one 25-line proof with a different index. The lemma in docs/audits/proof-pullback/2026-12-23-checks-2.lean has a proof of 9 lines and covers every monomial. The three uses themselves were not compiled.",
+        "checked": "read"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

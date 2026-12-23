@@ -1,0 +1,21 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/MassTheory/HbarCarrier/GibbsHelmholtz.lean",
+  "verdicts": {
+    "hbarReading_normLog_eq_neg_thermo": {
+      "hash": "e82c01acf002",
+      "pullback": {
+        "result": "no",
+        "evidence": "The statement is a derivative of V/h + c at a real point, so analysis is its content; the ring half was already moved out."
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "use hbarReading_normLog (HbarCarrier/ReadingNormLog.lean)",
+        "evidence": "The two statements are the same text over the same definitions. The name and docstring promise a comparison with the thermodynamic energy, which hbarReading_eq_neg_thermoEnergy_div already states. Not compiled.",
+        "checked": "read"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

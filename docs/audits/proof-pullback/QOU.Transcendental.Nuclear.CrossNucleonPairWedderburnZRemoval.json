@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/Nuclear/CrossNucleonPairWedderburnZRemoval.lean",
+  "verdicts": {
+    "nuclear_z_channel_coulomb_isolation_280_digits": {
+      "hash": "db5b93d75d59",
+      "pullback": {
+        "result": "yes",
+        "route": "z_channel_bounds over any ordered field; only the size of the exponential stays",
+        "evidence": "z_channel_bounds in docs/audits/proof-pullback/2026-12-23-checks-2.lean proves the four bounds with 8 lam for every lam >= 0. With lam < 10^(-282) from yukawaZ_lt_ten_neg_282 this gives the stated 10^(-280).",
+        "checked": "lean",
+        "to": "T4"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "one lemma: a numerator at most lam (g2+gp2)/2 has quotient at most 8 lam",
+        "evidence": "The four parts repeat one estimate. z_channel_bounds in docs/audits/proof-pullback/2026-12-23-checks-2.lean states it once and applies it four times.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}
