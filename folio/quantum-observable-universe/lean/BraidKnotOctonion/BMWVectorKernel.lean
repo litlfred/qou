@@ -54,43 +54,45 @@ lemma weight_swap (hd : ∀ i, d i * d i.rev = ε) (a c : Fin N) :
   rw [eq_mul_inv_iff_mul_eq, mul_right_comm, mul_inv_eq_iff_eq_mul, mul_comm (d c.rev), hd,
     mul_comm, hd]
 
+/-- The matrix coefficients of `Ř`. -/
+lemma rVal_form (q q' : K) (a b a' b' : Fin N) :
+    tf (stdForm K N) (stdForm K N) (rVal q q' d a b) (e a' ⊗ₜ e b') =
+    if b = a.rev then
+      (if a = b then 1 else q') * ((if b = a' then 1 else 0) * (if a = b' then 1 else 0))
+        + (if a < b then q - q' else 0) *
+          ((if a = a' then 1 else 0) * (if b = b' then 1 else 0))
+        - (q - q') * (if a < b' then (if b'.rev = a' then ((d b' * (d a)⁻¹ : Kˣ) : K) else 0)
+            else 0)
+    else (if a = b then q else 1) * ((if b = a' then 1 else 0) * (if a = b' then 1 else 0))
+        + (if a < b then q - q' else 0) *
+          ((if a = a' then 1 else 0) * (if b = b' then 1 else 0)) := by
+  have hsum : tf (stdForm K N) (stdForm K N)
+      (∑ i, if a < i then ((d i * (d a)⁻¹ : Kˣ) : K) • e i.rev ⊗ₜ e i else 0) (e a' ⊗ₜ e b') =
+      if a < b' then (if b'.rev = a' then ((d b' * (d a)⁻¹ : Kˣ) : K) else 0) else 0 := by
+    rw [map_sum, LinearMap.sum_apply, Finset.sum_eq_single b']
+    · by_cases h : a < b'
+      · rw [if_pos h, if_pos h, map_smul, LinearMap.smul_apply, tmul_apply, stdForm_e, stdForm_e,
+          if_pos rfl, mul_one, smul_eq_mul, mul_ite, mul_one, mul_zero]
+      · rw [if_neg h, if_neg h, map_zero, LinearMap.zero_apply]
+    · intro i _ hi
+      by_cases h : a < i
+      · rw [if_pos h, map_smul, LinearMap.smul_apply, tmul_apply, stdForm_e, stdForm_e,
+          if_neg hi, mul_zero, smul_zero]
+      · rw [if_neg h, map_zero, LinearMap.zero_apply]
+    · exact fun h => absurd (Finset.mem_univ _) h
+  by_cases h : b = a.rev
+  · rw [rVal, if_pos h, if_pos h]
+    simp only [map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.sub_apply,
+      LinearMap.smul_apply, hsum, tmul_apply, stdForm_e, smul_eq_mul]
+  · rw [rVal, if_neg h, if_neg h]
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, tmul_apply,
+      stdForm_e, smul_eq_mul]
+
 /-- **`Ř` is self-adjoint** for the standard form when `d_i d_{i'}` does not depend on `i`. -/
 theorem adj_rMat (q q' : K) (hd : ∀ i, d i * d i.rev = ε) :
     Adj (tf (stdForm K N) (stdForm K N)) (rMat q q' d) (rMat q q' d) := by
   refine adj_of_basis fun a b a' b' => ?_
-  have val (a b a' b' : Fin N) :
-      tf (stdForm K N) (stdForm K N) (rVal q q' d a b) (e a' ⊗ₜ e b') =
-      if b = a.rev then
-        (if a = b then 1 else q') * ((if b = a' then 1 else 0) * (if a = b' then 1 else 0))
-          + (if a < b then q - q' else 0) *
-            ((if a = a' then 1 else 0) * (if b = b' then 1 else 0))
-          - (q - q') * (if a < b' then (if b'.rev = a' then ((d b' * (d a)⁻¹ : Kˣ) : K) else 0)
-              else 0)
-      else (if a = b then q else 1) * ((if b = a' then 1 else 0) * (if a = b' then 1 else 0))
-          + (if a < b then q - q' else 0) *
-            ((if a = a' then 1 else 0) * (if b = b' then 1 else 0)) := by
-    have hsum : tf (stdForm K N) (stdForm K N)
-        (∑ i, if a < i then ((d i * (d a)⁻¹ : Kˣ) : K) • e i.rev ⊗ₜ e i else 0) (e a' ⊗ₜ e b') =
-        if a < b' then (if b'.rev = a' then ((d b' * (d a)⁻¹ : Kˣ) : K) else 0) else 0 := by
-      rw [map_sum, LinearMap.sum_apply, Finset.sum_eq_single b']
-      · by_cases h : a < b'
-        · rw [if_pos h, if_pos h, map_smul, LinearMap.smul_apply, tmul_apply, stdForm_e, stdForm_e,
-            if_pos rfl, mul_one, smul_eq_mul, mul_ite, mul_one, mul_zero]
-        · rw [if_neg h, if_neg h, map_zero, LinearMap.zero_apply]
-      · intro i _ hi
-        by_cases h : a < i
-        · rw [if_pos h, map_smul, LinearMap.smul_apply, tmul_apply, stdForm_e, stdForm_e,
-            if_neg hi, mul_zero, smul_zero]
-        · rw [if_neg h, map_zero, LinearMap.zero_apply]
-      · exact fun h => absurd (Finset.mem_univ _) h
-    by_cases h : b = a.rev
-    · rw [rVal, if_pos h, if_pos h]
-      simp only [map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.sub_apply,
-        LinearMap.smul_apply, hsum, tmul_apply, stdForm_e, smul_eq_mul]
-    · rw [rVal, if_neg h, if_neg h]
-      simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, tmul_apply,
-        stdForm_e, smul_eq_mul]
-  rw [rMat_apply, rMat_apply, val, val]
+  rw [rMat_apply, rMat_apply, rVal_form, rVal_form]
   have hw := weight_swap hd a a'
   have r1 := Fin.val_rev a
   have r2 := Fin.val_rev a'
