@@ -57,3 +57,19 @@ term (D = 0). In ribbon language, twist on J with strength c and on L with stren
 - T9. With an added -D l(l+1), D/c = r: which r in [0, 1) are feasible for some w? r = 1 is the
   total-spin case, already infeasible. Report the end points.
 Nothing is evaluated at q0.
+
+## Addendum 3 (2026-12-23, second round; written before its run)
+
+One-object family. The first-order u_q(3) oscillator (Raychev et al. 1998) gives the shell energy
+and the orbital term from one deformation t: N + t(N(N+1) - l(l+1)). Add k whole double braidings
+of L with S in the same unit: - k t (2 l.s), k a positive integer. So D = t, C = k t, D/C = 1/k,
+and the spacing grows by 2t per shell. No free number except t.
+- U1. For which k = 1..6 is some t > 0 feasible (Mayer-Jensen filling)? By `nilsson_window`,
+  1/4 < 1/k < 4/5, so only k = 2 and 3 can be. Prediction: at least one of them is.
+- U2. The exact t-interval for each feasible k. Prediction: ln q0 lies above it (the 2026-12-20
+  round 2 found no strength C at t = ln q0). q0 is compared only after the interval is known.
+
+Filling order. Only the counts 2, 8, 20, 28, 50, 82, 126 are imposed; levels N <= 8.
+- V1. Total spin, any increasing w, f nonincreasing in j: feasible? No prediction.
+- V2. The same with f nondecreasing in j. No prediction.
+- V3. l.s and l(l+1) family, any increasing w: is D = C feasible? is D = 0? No prediction.
