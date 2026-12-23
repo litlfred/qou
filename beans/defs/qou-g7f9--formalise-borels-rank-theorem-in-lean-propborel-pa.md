@@ -139,3 +139,9 @@ Side task: PR #17812 (quasi-zeros) is held. An independent review found that UGB
 - Commit: `/mnt/project-files/borel-rank-lean/assembly/borel-assembled.bundle`, branch `borel-assembled`, on main 9d6d81c4fc (431 new files, 6 changed). `README.md` in that folder lists the inputs and the order of pull requests.
 - Not done: ratchets, knowledge graph check and lint on the combined tree; pull requests (the owner's yes is needed); the narrative blocks still cite the theorem.
 - Open in mathematics: K_i(O_F) (x) Q = K_i(F) (x) Q for i >= 2 (qou-kofk). The general lemma is pushed on `claude/project-thread-7txkb2` (reported); the number-field case is being written.
+
+**2026-12-23, 07:00Z. The field F is done too; still not on main.** This replaces the "Open in mathematics" line of 06:10Z.
+
+- `KTheory.borelRankTheorem_field F : HasBorelRanks F r1 r2`, `KTheory.subsingleton_kGroup_field_even`, `KTheory.finrank_kGroup_field_odd`, for every number field F. Compiled with all threads' files in one tree (641 repository files); axioms propext, Classical.choice, Quot.sound.
+- `borel-assembled.bundle` (same folder) now has head 324dfd4214: 456 new files, 6 changed. Two clashes between branches were fixed there: `DedekindGL.lean` uses `mapStableGL`, and `homologyMap_prodMap_bijective` is stated once.
+- Not done: the K-groups and de Rham threads are splitting files to pass the strangler ratchet; then a last joint compile, ratchet, KG check and preflight; pull requests need the owner's yes (card open in the thread); the narrative blocks still cite the theorem.
