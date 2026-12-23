@@ -7255,6 +7255,9 @@ import QOU.Transcendental.MathlibExt.ConeCohomology
 import QOU.Transcendental.MathlibExt.UnitaryInvariantForms
 import QOU.Transcendental.MathlibExt.DiscreteLinearGroup
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology
+import QOU.Transcendental.MathlibExt.HilbertSchmidt.AdjointSum
+import QOU.Transcendental.MathlibExt.HilbertSchmidt.InnerSum
+import QOU.Transcendental.MathlibExt.HilbertSchmidt.TraceComp
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
