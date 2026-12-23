@@ -189,31 +189,31 @@ def main() -> int:
 
     he4 = next(d for d in rows if d["atom"] == "4He")
     li6 = next(d for d in rows if d["atom"] == "6Li")
-    need = float(he4["super_pairwise_needed"])           # 2.093
+    need = he4["super_pairwise_needed"]                   # 2.093
     # The connected [1^4] operator must MULTIPLY the pairwise ceiling by `need`
     # to reach AME; the enhancement it actually delivers is 1 + |b4c|/Σg (the
     # irreducible 4-body lift over the 2-body scale).
-    delivered = 1.0 + float(he4["conn_over_pair"])
-    print(f"\n  ⁴He: need super-pairwise ×{need:.3f};  connected [1^4] delivers "
-          f"×{delivered:.3f} (1 + |b4c|/Σg)")
+    delivered = mpf(1) + he4["conn_over_pair"]
+    print(f"\n  ⁴He: need super-pairwise ×{float(need):.3f};  connected [1^4] delivers "
+          f"×{float(delivered):.3f} (1 + |b4c|/Σg)")
     print(f"  ⁴He: gated connected magnitude |b4c|·C(4,4) = "
-          f"{mp.nstr(he4['gated_conn_abs'],6)}  vs target excess {need:.3f}")
+          f"{mp.nstr(he4['gated_conn_abs'],6)}  vs target excess {float(need):.3f}")
     print(f"  ⁶Li: SU(4) gate C(4,6)=0 ⟹ gated connected [1^4] = "
           f"{mp.nstr(li6['gated_conn_abs'],4)} (VANISHES — locality ✓)")
 
-    supplies = abs(delivered - need) / need < 0.05        # within 5% = supplies
-    partial = 0.5 < delivered / need < 2.0                # right order of magnitude
+    supplies = fabs(delivered - need) / need < mpf("0.05")        # within 5% = supplies
+    partial = mpf("0.5") < delivered / need < mpf("2.0")          # right order of magnitude
     verdict = ("SUPPLIES" if supplies else
                "PARTIAL" if partial else "DOES-NOT")
     print(f"\n  VERDICT (magnitude leg): {verdict}")
-    print(f"    delivered/need = {delivered/need:.3f}  "
+    print(f"    delivered/need = {float(delivered/need):.3f}  "
           f"(SUPPLIES if |Δ|<5%, PARTIAL if 0.5–2×, else DOES-NOT)")
-    print(f"    A=6 vanishing: {'✓' if float(li6['gated_conn_abs'])==0 else '✗'} "
+    print(f"    A=6 vanishing: {'✓' if li6['gated_conn_abs']==0 else '✗'} "
           f"(SU(4) gate C(4,6)=0)")
     _b4c = float(he4["b_conn_abs"])
-    _direct_gap = abs(_b4c - need) / need
+    _direct_gap = abs(_b4c - float(need)) / float(need)
     print(f"    CAVEAT: `delivered` uses a Σg-normalization convention (hidden DOF, "
-          f"Rule 14); the direct |b4c|={_b4c:.4g} vs {need:.4g} "
+          f"Rule 14); the direct |b4c|={_b4c:.4g} vs {float(need):.4g} "
           f"({_direct_gap * 100:.0f}%) is UNITS-MISMATCHED — a dimensionless Mayer "
           f"sum vs a binding-ratio ratio — NOT a derivation.")
 
@@ -230,7 +230,7 @@ def main() -> int:
             "irreducible connected (Ursell/Mayer) A-body cluster b_A^c of the "
             "canonical zero-fit interface graph (g_ij=1−f_ij; f_pp=z, f_nn=z−h, "
             "f_pn=z−h(½−δ/4)), gated by SU(4) dim C(4,A). Tests whether it "
-            f"supplies the measured {need:.4g}× super-pairwise excess at ⁴He and "
+            f"supplies the measured {float(need):.4g}× super-pairwise excess at ⁴He and "
             "vanishes at ⁶Li (C(4,6)=0). Audit-only, no fit, single operator."),
         "tier": "structural (zero-fit canonical bond factors + proved SU(4) gate)",
         "data": {
@@ -244,21 +244,21 @@ def main() -> int:
                     "gated_conn_abs": str(d["gated_conn_abs"]),
                     "super_pairwise_needed": str(d["super_pairwise_needed"]),
                 } for d in rows},
-            "he4_delivered_enhancement": float(delivered),
-            "he4_needed_enhancement": float(need),
-            "he4_delivered_over_needed": float(delivered / need),
+            "he4_delivered_enhancement": mp.nstr(delivered, 30),
+            "he4_needed_enhancement": mp.nstr(need, 30),
+            "he4_delivered_over_needed": mp.nstr(delivered / need, 30),
             "verdict": verdict,
             "verdict_note": (
                 f"{verdict} / scope-(a): the connected [1^4] cluster is right-KIND "
                 "(irreducible 4-body), right-LOCALITY (A=6 vanishing supplied by "
                 "the PROVED gate C(4,6)=0 — the ungated cluster overshoots to "
                 f"{float(li6['b_conn_abs']):.4g}, so the gate is load-bearing), "
-                f"and right-ORDER at A=4 (×{delivered:.4g} delivered vs "
-                f"×{need:.4g} needed, {delivered / need * 100:.0f}%). It does NOT "
+                f"and right-ORDER at A=4 (×{float(delivered):.4g} delivered vs "
+                f"×{float(need):.4g} needed, {float(delivered / need) * 100:.0f}%). It does NOT "
                 "close the magnitude parameter-free: the exact value is convention-"
                 "dependent (Σg-normalization hidden DOF). Does NOT exclude the "
                 f"ingredient; constrains the magnitude. The DIRECT (un-normalized) "
-                f"reading is |b4c|={_b4c:.4g} vs {need:.4g}, i.e. {_direct_gap * 100:.0f}% "
+                f"reading is |b4c|={_b4c:.4g} vs {float(need):.4g}, i.e. {_direct_gap * 100:.0f}% "
                 "off, reported because the normalized figure flatters it."),
         },
         "assertions": [

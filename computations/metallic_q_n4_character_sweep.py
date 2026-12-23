@@ -272,21 +272,45 @@ _self_check()
 BRAID_WORDS = ["e", "sigma_1", "sigma_3"]
 
 
-def linspace(a: mp.mpf, b: mp.mpf, k: int) -> list[mp.mpf]:
-    if k == 1:
-        return [a]
-    step = (b - a) / (k - 1)
-    return [a + step * i for i in range(k)]
+from exact_algebraic import roots as algebraic_roots  # noqa: E402
+
+
+def _exact_char_roots() -> list[mp.mpf]:
+    """All exact positive real algebraic roots of H_4(q) single-generator characters A*q - B/q."""
+    # chi^lambda(sigma_i; q) = (A*q^2 - B)/q; roots on R+ come from A*q^2 - B = 0.
+    # For (2,1,1), A=1, B=2 gives the unique root q = sqrt(2) inside (q_0, phi).
+    ab_pairs = [(1, 0), (2, 1), (1, 1), (1, 2), (0, 1)]
+    rts: list[mp.mpf] = []
+    for A, B in ab_pairs:
+        if A > 0 and B > 0:
+            for r in algebraic_roots([A, 0, -B]):
+                if r.is_real and r.approx() > 0:
+                    rts.append(r.approx())
+    return sorted(rts)
+
+
+def _sign_constant_witnesses(a: mp.mpf, b: mp.mpf, all_roots: list[mp.mpf], eps: mp.mpf) -> list[mp.mpf]:
+    """Exact sign-constant sub-interval witnesses partitioning (a, b) at all algebraic roots."""
+    inner = sorted(r for r in all_roots if a < r < b)
+    cuts = [a] + inner + [b]
+    pts = [a + eps]
+    for i in range(len(cuts) - 1):
+        mid = (cuts[i] + cuts[i + 1]) / 2
+        if a + eps < mid < b - eps:
+            pts.append(mid)
+    pts.append(b - eps)
+    return sorted(set(pts))
 
 
 def build_sweep() -> list[mp.mpf]:
     eps = mp.mpf("0.005")
+    all_roots = _exact_char_roots()
     return (
-        linspace(Q0 + eps, PHI - eps, 18)
+        _sign_constant_witnesses(Q0, PHI, all_roots, eps)
         + [PHI]
-        + linspace(PHI + eps, DELTA_SILVER - eps, 18)
+        + _sign_constant_witnesses(PHI, DELTA_SILVER, all_roots, eps)
         + [DELTA_SILVER]
-        + linspace(DELTA_SILVER + eps, DELTA_BRONZE - eps, 12)
+        + _sign_constant_witnesses(DELTA_SILVER, DELTA_BRONZE, all_roots, eps)
         + [DELTA_BRONZE]
     )
 

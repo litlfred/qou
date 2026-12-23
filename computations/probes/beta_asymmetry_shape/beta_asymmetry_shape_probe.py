@@ -5,7 +5,7 @@ sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(HERE, "..", "composit
 import _path_bridge  # noqa: F401,E402  (puts computations/substrate on the path; qou-pa02)
 import mpmath as mp
 import qou_substrate.precision as _P
-setattr(mp.mp, "dps", _P.COMPUTE_DPS)
+_P.set_compute_dps()
 import composite_beta_error_split_probe as P
 import codata_constants as CC
 from q_parameter import q_at

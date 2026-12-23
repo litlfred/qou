@@ -251,14 +251,14 @@ print()
 
 # Lepton mass ratio check
 print("### Lepton mass ratios vs torus knot ratios ###\n")
-net_e = float(sigma_power_nf_h2(3, q0)[0] + sigma_power_nf_h2(3, q0)[1])
-net_mu = float(sigma_power_nf_h2(5, q0)[0] + sigma_power_nf_h2(5, q0)[1])
-net_tau = float(sigma_power_nf_h2(7, q0)[0] + sigma_power_nf_h2(7, q0)[1])
+net_e = sigma_power_nf_h2(3, q0)[0] + sigma_power_nf_h2(3, q0)[1]
+net_mu = sigma_power_nf_h2(5, q0)[0] + sigma_power_nf_h2(5, q0)[1]
+net_tau = sigma_power_nf_h2(7, q0)[0] + sigma_power_nf_h2(7, q0)[1]
 
 print(f"{'':>8} | {'net(T_{2,n})':>12} | {'PDG mass':>12} | {'mass/m_e':>10} | {'net/net_e':>10}")
 print("-" * 60)
 for name, net_val, mass in [('e', net_e, PDG['e']), ('mu', net_mu, PDG['mu']), ('tau', net_tau, PDG['tau'])]:
-    print(f"{name:>8} | {net_val:>12.6f} | {float(mass):>12.4f} | {float(mass/PDG['e']):>10.2f} | {net_val/net_e:>10.4f}")
+    print(f"{name:>8} | {mp.nstr(net_val, 8):>12} | {mp.nstr(mass, 8):>12} | {mp.nstr(mass/PDG['e'], 7):>10} | {mp.nstr(net_val/net_e, 6):>10}")
 
 print()
 print("NOTE: net ratios (1.00:1.24:1.55) are NOT mass ratios (1:207:3477).")
@@ -337,7 +337,7 @@ witness = {
     },
     'assertions': [
         {'label': 'pion net = 1 + h (Hopf word, ±1e-9)', 'passed': bool(abs(net_pi - (mpf(1) + (q0 - 1/q0))) < mpf("1e-9"))},
-        {'label': 'lepton net order e < mu < tau', 'passed': net_e < net_mu < net_tau},
+        {'label': 'lepton net order e < mu < tau', 'passed': bool(net_e < net_mu < net_tau)},
         {'label': 'tr_M ratio misses m_K/m_pi by >50%', 'passed': bool(abs(tr5/tr3 - mk_mpi_mp) / mk_mpi_mp > mpf("0.5"))},
     ],
     'allPassed': True,

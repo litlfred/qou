@@ -15,83 +15,52 @@
 //!
 //! Output: pretty-printed JSON to stdout, one block per partition λ.
 
-use hecke_engine::seminormal::{partitions_of, seminormal_matrices};
+use hecke_engine::dense_la_mpfr::{
+    dense_dense_mul_mpfr, invert_matrix_h_mpfr, sparse_to_dense_mpfr,
+};
+use hecke_engine::seminormal::partitions_of;
+use hecke_engine::seminormal_mpfr::seminormal_matrices_mpfr;
 use hecke_engine::wedderburn_psd::evaluate_all_blocks;
+use rug::Float;
 
-// Substrate q_0 — the single source of truth is `gram::Q_0` (PROTON pin
-// since 2026-08-15). This file previously carried its own literal
-// `1.1099785955541806`, which had ALREADY DRIFTED from the two other
-// copies in this directory (both `...5805`) in the last digit — the
-// characteristic failure of a duplicated constant.
+// Substrate q_0 — solved at MPFR precision via `qou_constants::q0::proton`
+// (PROTON pin since 2026-08-15). `gram::Q_0` is kept solely for the
+// `evaluate_all_blocks` PSD report boundary.
 use hecke_engine::gram::Q_0;
 
-/// Sparse-times-dense matmul. `sparse[i]` is `Vec<(j, val)>` for row i.
-fn sparse_to_dense(sparse: &[Vec<(usize, f64)>], dim: usize) -> Vec<Vec<f64>> {
-    let mut out = vec![vec![0.0f64; dim]; dim];
-    for (i, row) in sparse.iter().enumerate() {
-        for &(j, v) in row {
-            out[i][j] = v;
-        }
-    }
-    out
-}
-
-fn invert_matrix(m: &[Vec<f64>], h: f64) -> Vec<Vec<f64>> {
-    // Hecke quadratic: σ^{-1} = σ - h
-    m.iter()
-        .enumerate()
-        .map(|(i, row)| {
-            row.iter()
-                .enumerate()
-                .map(|(j, &v)| if i == j { v - h } else { v })
-                .collect()
-        })
-        .collect()
-}
-
-fn dense_dense_mul(a: &[Vec<f64>], b: &[Vec<f64>]) -> Vec<Vec<f64>> {
-    let n = a.len();
-    let mut out = vec![vec![0.0f64; n]; n];
-    for i in 0..n {
-        for k in 0..n {
-            let aik = a[i][k];
-            if aik == 0.0 {
-                continue;
-            }
-            for j in 0..n {
-                out[i][j] += aik * b[k][j];
-            }
-        }
-    }
-    out
-}
+const MPFR_DPS: u32 = 77;
+const MPFR_PREC: u32 = 256;
 
 fn build_block_matrix(
     n_strands: usize,
     braid_word: &[i32],
     shape: &[usize],
-    q: f64,
-) -> Vec<Vec<f64>> {
-    let h = q - 1.0 / q;
-    let sparse_gens = seminormal_matrices(shape, q);
+    q_str: &str,
+    q: &Float,
+) -> Vec<Vec<Float>> {
+    let h = Float::with_val(MPFR_PREC, q) - Float::with_val(MPFR_PREC, q.clone().recip());
+    let sparse_gens = seminormal_matrices_mpfr(shape, q_str, MPFR_DPS);
     let dim = if sparse_gens.is_empty() {
         1
     } else {
         sparse_gens[0].len()
     };
-    let dense_gens: Vec<Vec<Vec<f64>>> = sparse_gens
+    let dense_gens: Vec<Vec<Vec<Float>>> = sparse_gens
         .iter()
-        .map(|sg| sparse_to_dense(sg, dim))
+        .map(|sg| sparse_to_dense_mpfr(sg, dim, MPFR_PREC))
         .collect();
-    let dense_inv_gens: Vec<Vec<Vec<f64>>> = dense_gens
+    let dense_inv_gens: Vec<Vec<Vec<Float>>> = dense_gens
         .iter()
-        .map(|d| invert_matrix(d, h))
+        .map(|d| invert_matrix_h_mpfr(d, &h, MPFR_PREC))
         .collect();
 
-    let mut prod = vec![vec![0.0f64; dim]; dim];
-    for i in 0..dim {
-        prod[i][i] = 1.0;
-    }
+    let mut prod: Vec<Vec<Float>> = (0..dim)
+        .map(|i| {
+            (0..dim)
+                .map(|j| Float::with_val(MPFR_PREC, if i == j { 1 } else { 0 }))
+                .collect()
+        })
+        .collect();
     let _ = n_strands;
     for &gen in braid_word {
         let idx = gen.unsigned_abs() as usize - 1;
@@ -103,7 +72,7 @@ fn build_block_matrix(
         } else {
             &dense_inv_gens[idx]
         };
-        prod = dense_dense_mul(&prod, g);
+        prod = dense_dense_mul_mpfr(&prod, g, MPFR_PREC);
     }
     prod
 }
@@ -160,14 +129,14 @@ fn registry(name: &str) -> Option<(usize, Vec<i32>)> {
     }
 }
 
-fn print_matrix(prefix: &str, m: &[Vec<f64>]) {
+fn print_matrix(prefix: &str, m: &[Vec<Float>]) {
     for (i, row) in m.iter().enumerate() {
         print!("{prefix}row {i}: [");
-        for (j, &v) in row.iter().enumerate() {
+        for (j, v) in row.iter().enumerate() {
             if j > 0 {
                 print!(", ");
             }
-            print!("{:>10.6}", v);
+            print!("{:>10.6}", v.to_f64());
         }
         println!("]");
     }
@@ -191,6 +160,9 @@ fn main() {
             std::process::exit(2);
         }
     };
+
+    let q0_mpfr = qou_constants::q0::proton(MPFR_PREC);
+    let q0_str = q0_mpfr.to_string_radix(10, Some(MPFR_DPS as usize));
 
     println!("# atom: {atom_name}");
     println!("# n_strands: {n_strands}");
@@ -250,7 +222,7 @@ fn main() {
     println!();
 
     for shape in partitions_of(n_strands) {
-        let m = build_block_matrix(n_strands, &braid_word, &shape, Q_0);
+        let m = build_block_matrix(n_strands, &braid_word, &shape, &q0_str, &q0_mpfr);
         let dim = m.len();
         println!("## λ = {shape:?},  d_λ = {dim}");
         if dim > 8 {
@@ -258,21 +230,39 @@ fn main() {
         } else {
             print_matrix("  ", &m);
         }
-        // Compute trace and Frobenius norm for quick audit.
-        let trace: f64 = (0..dim).map(|i| m[i][i]).sum();
-        let frob: f64 = m
-            .iter()
-            .flat_map(|r| r.iter())
-            .map(|v| v * v)
-            .sum::<f64>()
-            .sqrt();
-        println!("  trace = {trace:.6}, Frobenius norm = {frob:.6}");
+        // Compute trace and Frobenius norm for quick audit at 256-bit MPFR precision.
+        let mut trace = Float::with_val(MPFR_PREC, 0);
+        for i in 0..dim {
+            trace += &m[i][i];
+        }
+        let mut frob_sq = Float::with_val(MPFR_PREC, 0);
+        for row in &m {
+            for v in row {
+                frob_sq += Float::with_val(MPFR_PREC, v * v);
+            }
+        }
+        let frob = frob_sq.sqrt();
+        println!(
+            "  trace = {:.6}, Frobenius norm = {:.6}",
+            trace.to_f64(),
+            frob.to_f64()
+        );
         // Min/max diagonal.
-        let diag_min = (0..dim).map(|i| m[i][i]).fold(f64::INFINITY, f64::min);
-        let diag_max = (0..dim)
-            .map(|i| m[i][i])
-            .fold(f64::NEG_INFINITY, f64::max);
-        println!("  diag min = {diag_min:.6}, diag max = {diag_max:.6}");
+        let mut diag_min = Float::with_val(MPFR_PREC, rug::float::Special::Infinity);
+        let mut diag_max = Float::with_val(MPFR_PREC, rug::float::Special::NegInfinity);
+        for i in 0..dim {
+            if m[i][i] < diag_min {
+                diag_min = m[i][i].clone();
+            }
+            if m[i][i] > diag_max {
+                diag_max = m[i][i].clone();
+            }
+        }
+        println!(
+            "  diag min = {:.6}, diag max = {:.6}",
+            diag_min.to_f64(),
+            diag_max.to_f64()
+        );
         println!();
     }
 }

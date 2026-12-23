@@ -286,6 +286,13 @@ def main(argv: List[str]) -> int:
     sc_count = sum(
         1 for r in computed if r.get("dominant_is_self_conj")
     )
+    from decimal import Decimal, localcontext
+    with localcontext() as _ctx:
+        _ctx.prec = 30
+        _speedup_str = (
+            str(Decimal(len(naive)) / Decimal(len(computed)))
+            if computed and actual_optimised > 0 else None
+        )
     w.add_data(
         "summary",
         {
@@ -293,11 +300,9 @@ def main(argv: List[str]) -> int:
             "optimised_pair_count": len(opt),
             "computed_pair_count": len(computed),
             "dominant_self_conj_count": sc_count,
-            "actual_optimised_sec": actual_optimised,
-            "estimated_naive_sec": naive_estimate,
-            "empirical_speedup":
-                (naive_estimate / actual_optimised)
-                if actual_optimised > 0 else None,
+            "actual_optimised_sec": f"{actual_optimised:.6f}",
+            "estimated_naive_sec": f"{naive_estimate:.6f}",
+            "empirical_speedup": _speedup_str,
         },
     )
     # Sanity-only assertions: structural invariants of the sweep.

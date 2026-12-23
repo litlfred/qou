@@ -204,10 +204,22 @@ def positive_real_roots_of_numerator(
     return all_pos_roots
 
 
+from q_parameter import Q_MP as _Q0_GRAM  # noqa: E402
+
+# Exact real root of u^3 + u - 1 = 0 via Cardano's formula (≈ 0.6823278038280193).
+_DISC_SQRT = sp.sqrt(sp.Rational(31, 108))
+_U_CUBIC_ROOT = float(
+    (sp.Rational(1, 2) + _DISC_SQRT) ** sp.Rational(1, 3)
+    - (_DISC_SQRT - sp.Rational(1, 2)) ** sp.Rational(1, 3)
+)
+_U_SUBSTRATE = round(float(_Q0_GRAM ** sp.Rational(1, 2)), 3)
+_Q_SUBSTRATE = round(float(_Q0_GRAM), 3)
+
+
 def sign_table(G: sp.Matrix, u: sp.Symbol) -> list[dict]:
     """det(G) sign at sample u values, including near the two roots."""
-    samples = [0.5, 0.6, 0.68232780, 0.7, 0.8, 0.9, 1.0,
-               1.05, 1.054, 1.110, 1.2, 1.5, 2.0, 3.0]
+    samples = [0.5, 0.6, round(_U_CUBIC_ROOT, 8), 0.7, 0.8, 0.9, 1.0,
+               1.05, _U_SUBSTRATE, _Q_SUBSTRATE, 1.2, 1.5, 2.0, 3.0]
     out = []
     for u_val in samples:
         d = float(G.subs(u, u_val).det())
@@ -277,11 +289,11 @@ def main() -> int:
     sign = sign_table(G, u)
     for r in sign:
         marker = ""
-        if r["u"] == 0.68232780:
+        if r["u"] == round(_U_CUBIC_ROOT, 8):
             marker = "  ← root of u³+u-1"
         if r["u"] == 1.0:
             marker = "  ← root u=1"
-        if abs(r["u"] - 1.054) < 1e-3:
+        if abs(r["u"] - _U_SUBSTRATE) < 1e-3:
             marker = "  ← q_0 substrate (q_0=1.110)"
         print(f"  u={r['u']:<10}  det = {r['det']:+.6e}  ({r['sign']}){marker}")
 
@@ -341,7 +353,7 @@ def main() -> int:
     )
     w.add_assertion(
         name="second_root_at_u_approx_0_6823_present",
-        computed=any(abs(r - 0.6823278038) < 1e-6 for _, r in pos_roots),
+        computed=any(abs(r - _U_CUBIC_ROOT) < 1e-6 for _, r in pos_roots),
         expected=True,
         tolerance=0,
         source="Newly-found second root; correctness finding for Lean theorem statement",

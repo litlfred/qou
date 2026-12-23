@@ -2,9 +2,9 @@
   "computation": "free-neutron-decay",
   "auditOnly": "docs/audits/categorical-vs-fitted-q-decay-ba.md",
   "description": "Free neutron decay n → p + e⁻ + ν̄ₑ with B₃ Borromean binding. All Gröbner--Shirshov relations traced verbosely.",
-  "timestamp": "2026-12-06T14:36:31.702079+00:00",
+  "timestamp": "2026-12-23T03:12:06.718623+00:00",
   "commit_sha": "unknown",
-  "q0": 1.1099785827513808,
+  "q0": "1.1099785827513808075916690956107688798744991218736",
   "relations": {
     "R1_Hecke": "σ_i² = (q − q⁻¹)·σ_i + 1",
     "R2_far_comm": "σ_i·σ_j = σ_j·σ_i for |i−j| ≥ 2",
@@ -33,7 +33,7 @@
         "particle": "ν",
         "knot": "unknot (0₁)",
         "coefficient_symbolic": "q**7/4 - q**5/2 - q**3/4 + q/2 - 1/(2*q) + 1/(4*q**3) + 1/(2*q**5) - 1/(4*q**7)",
-        "coefficient_numeric": -0.20170381820966587
+        "coefficient_numeric": "-0.20170381820966587989"
       },
       {
         "word": [
@@ -43,7 +43,7 @@
         "particle": "σ₀",
         "knot": "virtual (ℓ=1)",
         "coefficient_symbolic": "q**8/4 - q**6/2 + q**4/4 + q**2/2 - 1 + 1/(2*q**2) + 1/(4*q**4) - 1/(2*q**6) + 1/(4*q**8)",
-        "coefficient_numeric": 0.04813037781513507
+        "coefficient_numeric": "0.048130377815135117414"
       },
       {
         "word": [
@@ -53,7 +53,7 @@
         "particle": "σ₁",
         "knot": "virtual (ℓ=1)",
         "coefficient_symbolic": "-q**6/4 + q**4/2 + q**2/2 - 1/2 + 1/(2*q**2) + 1/(2*q**4) - 1/(4*q**6)",
-        "coefficient_numeric": 1.0089954472120495
+        "coefficient_numeric": "1.0089954472120494445"
       },
       {
         "word": [
@@ -64,7 +64,7 @@
         "particle": "L₊",
         "knot": "Hopf link",
         "coefficient_symbolic": "-q**7/4 + q**5/2 - 3*q/4 + 3/(4*q) - 1/(2*q**5) + 1/(4*q**7)",
-        "coefficient_numeric": -0.009640788839731962
+        "coefficient_numeric": "-0.0096407888397318274461"
       },
       {
         "word": [
@@ -75,7 +75,7 @@
         "particle": "L₋",
         "knot": "Hopf link",
         "coefficient_symbolic": "q**5/4 - q**3/4 - q/2 + 1/(2*q) + 1/(4*q**3) - 1/(4*q**5)",
-        "coefficient_numeric": 0.009237071467924962
+        "coefficient_numeric": "0.009237071467924893067"
       },
       {
         "word": [
@@ -87,11 +87,11 @@
         "particle": "e⁻",
         "knot": "Hopf link (closure in B₃)",
         "coefficient_symbolic": "-q**4/4 + 1/2 - 1/(4*q**4)",
-        "coefficient_numeric": -0.044183766698594085
+        "coefficient_numeric": "-0.04418376669859406389"
       }
     ],
     "n_terms": 6,
-    "net_coefficient": 0.8108345227471176,
+    "net_coefficient": "0.8108345227471176838",
     "net_coefficient_exact": "0.8108345227471176837970976911175292169049446557413942",
     "reduction_steps": {
       "hecke": 13,
@@ -109,7 +109,7 @@
         "particle": "ν",
         "knot": "unknot (0₁)",
         "coefficient_symbolic": "q**7/4 - q**5 + 2*q**3 - 13*q/4 + 13/(4*q) - 2/q**3 + q**(-5) - 1/(4*q**7)",
-        "coefficient_numeric": -0.09965765397138737
+        "coefficient_numeric": "-0.099657653971387264954"
       },
       {
         "word": [
@@ -119,7 +119,7 @@
         "particle": "σ₀",
         "knot": "virtual (ℓ=1)",
         "coefficient_symbolic": "q**8/4 - q**6 + 5*q**4/2 - 17*q**2/4 + 5 - 17/(4*q**2) + 5/(2*q**4) - 1/q**6 + 1/(4*q**8)",
-        "coefficient_numeric": 0.03572940667020408
+        "coefficient_numeric": "0.03572940667020288689"
       },
       {
         "word": [
@@ -129,7 +129,7 @@
         "particle": "σ₁",
         "knot": "virtual (ℓ=1)",
         "coefficient_symbolic": "-q**6/2 + 7*q**4/4 - 5*q**2/2 + 7/2 - 5/(2*q**2) + 7/(4*q**4) - 1/(2*q**6)",
-        "coefficient_numeric": 0.9975704646560544
+        "coefficient_numeric": "0.99757046465605411785"
       },
       {
         "word": [
@@ -140,7 +140,7 @@
         "particle": "L₊",
         "knot": "Hopf link",
         "coefficient_symbolic": "-q**7/2 + 2*q**5 - 7*q**3/2 + 9*q/2 - 9/(2*q) + 7/(2*q**3) - 2/q**5 + 1/(2*q**7)",
-        "coefficient_numeric": 0.0993537750524709
+        "coefficient_numeric": "0.099353775052471656009"
       },
       {
         "word": [
@@ -151,7 +151,7 @@
         "particle": "L₋",
         "knot": "Hopf link",
         "coefficient_symbolic": "q**5/2 - 3*q**3/2 + 2*q - 2/q + 3/(2*q**3) - 1/(2*q**5)",
-        "coefficient_numeric": 0.009336909920816261
+        "coefficient_numeric": "0.0093369099208162185012"
       },
       {
         "word": [
@@ -163,11 +163,11 @@
         "particle": "e⁻",
         "knot": "Hopf link (closure in B₃)",
         "coefficient_symbolic": "q**6/4 - 5*q**4/4 + 7*q**2/4 - 3/2 + 7/(4*q**2) - 5/(4*q**4) + 1/(4*q**6)",
-        "coefficient_numeric": -0.04320777810965737
+        "coefficient_numeric": "-0.043207778109657160059"
       }
     ],
     "n_terms": 6,
-    "net_coefficient": 0.9991251242185004,
+    "net_coefficient": "0.99912512421850045424",
     "net_coefficient_exact": "0.999125124218500454238834911243979875321710039012636",
     "reduction_steps": {
       "hecke": 13,
@@ -178,38 +178,38 @@
   },
   "transition": {
     "delta_net": "-0.1882906014713827704417372201264506584167653832712418",
-    "delta_net_float": -0.18829060147138277,
-    "delta_nu": -0.1020461642382785,
-    "delta_e": -0.0009759885889367159,
-    "Q_observed_MeV": 0.78233341
+    "delta_net_float": "-0.18829060147138277044",
+    "delta_nu": "-0.10204616423827861494",
+    "delta_e": "-0.00097598858893690383037",
+    "Q_observed_MeV": "0.78233341"
   },
   "two_term_borromean_qed_dressing": {
     "lean_ref": "QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.trace_QAdj_connected_diff_borromeanV3",
-    "tr_conn_p_V3": "-0.0004306805200026602423556023689839481415452161102359381716423",
-    "tr_conn_n_V3": "0.000218432446192849358984871857099514542503160704055923881255873",
-    "Delta_tr_conn_V3": "0.000649112966195509601340474226083462684048376814291862052898173",
+    "tr_conn_p_V3": "-0.0004306805200026602423556023689839481415452161102359381716422997858722107",
+    "tr_conn_n_V3": "0.0002184324461928493589848718570995145425031607040559238812558734722383536",
+    "Delta_tr_conn_V3": "0.0006491129661955096013404742260834626840483768142918620528981732201282932",
     "weighting_canonical": "derived Tr(K^{⊗3}·)/[2]_q³ (qou-99qc); Delta_m_QED_conn_MeV (plain), _KnKp, _Kp3, _q are historical",
     "scored_insertion": "covariant all-pairs (owner 2026-11-20 16:44): connected part 0 on V³, so Q_N2_two_term = Q_N2",
     "Delta_m_QED_scored_MeV": "0.0",
-    "Delta_m_QED_conn_derived_adjacent_MeV": "-0.000127224300963902134703541684537673261384858289594112159614578",
-    "Q_N2_two_term_derived_adjacent_MeV": "0.782677489281637705912663157909693783253663342066844272170351",
-    "Q_N2_two_term_plain_MeV": "0.782473017537996429199691897047275817255137708803137517825528",
-    "Delta_m_QED_conn_MeV": "-0.000331696044605178847674802546955639259910491553300866504437196",
-    "Delta_m_QED_conn_KnKp_MeV": "-0.000344840456101401187346408988575003885778236271893273208877777",
-    "Delta_m_QED_conn_Kp3_MeV": "-0.000355899833473500132102974854558016393685255447113619233927107",
-    "Delta_m_QED_conn_q_MeV": "-0.000368175505495095209068872905874247516655360740954258413006487",
-    "Q_N2_MeV": "0.782804713582601608047366699594231456515048200356438384329965",
-    "Q_N2_two_term_MeV": "0.782804713582601608047366699594231456515048200356438384329965",
-    "Q_N2_vs_CODATA_ppm": "602.24218556743897757400627011005489963147974526870967872292",
-    "Q_N2_two_term_vs_CODATA_ppm": "602.24218556743897757400627011005489963147974526870967872292",
+    "Delta_m_QED_conn_derived_adjacent_MeV": "-0.0001272243009639021347035416845376732613848582895941121596145781665111231",
+    "Q_N2_two_term_derived_adjacent_MeV": "0.7826774892816377059126631579096937832536633420668442721703505108202213",
+    "Q_N2_two_term_plain_MeV": "0.7824730175379964291996918970472758172551377088031375178255278932068537",
+    "Delta_m_QED_conn_MeV": "-0.0003316960446051788476748025469556392599104915533008665044371957798787697",
+    "Delta_m_QED_conn_KnKp_MeV": "-0.0003448404561014011873464089885750038857782362718932732088777771293634955",
+    "Delta_m_QED_conn_Kp3_MeV": "-0.0003558998334735001321029748545580163936852554471136192339271069372247596",
+    "Delta_m_QED_conn_q_MeV": "-0.000368175505495095209068872905874247516655360740954258413006486503792295",
+    "Q_N2_MeV": "0.7828047135826016080473666995942314565150482003564383843299650889867324",
+    "Q_N2_two_term_MeV": "0.7828047135826016080473666995942314565150482003564383843299650889867324",
+    "Q_N2_vs_CODATA_ppm": "602.242185567438977574006270110054899631479745268891895933251872527218",
+    "Q_N2_two_term_vs_CODATA_ppm": "602.242185567438977574006270110054899631479745268891895933251872527218",
     "error_reduction_pct": "0.0"
   },
   "scriptFile": "free-neutron-decay.py",
-  "scriptHash": "265a8f47f66d",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "scriptHash": "9dfe7cc716f1",
+  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "engine": "python",
-  "computedAt": "2026-12-06T14:36:32.078698+00:00",
+  "computedAt": "2026-12-23T03:12:07.820915+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

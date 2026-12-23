@@ -87,10 +87,13 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import sys
 from pathlib import Path
 
-import numpy as np
+import mpmath as mp
 
 COMP_DIR = Path(__file__).parent
 sys.path.insert(0, str(COMP_DIR))
+
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 
 from witness_base import WitnessBuilder
 from q_parameter import Q_50_DIGIT_STR
@@ -101,8 +104,8 @@ from hecke_character_symbolic import (
 )
 
 
-Q0 = float(Q_50_DIGIT_STR[:20])
-COT_W_CODATA = 1.8230678710486174
+Q0 = mp.mpf(Q_50_DIGIT_STR)
+COT_W_CODATA = mp.mpf("1.8230678710486174")
 
 SHAPE = (3, 2, 1)
 N = sum(SHAPE)
@@ -276,7 +279,7 @@ def main() -> int:
     import sympy as sp
 
     wb = (
-        WitnessBuilder("path-b-evacuation", engine="numpy")
+        WitnessBuilder("path-b-evacuation", engine="mpmath")
         .set_description(
             "Path B: Schützenberger evacuation bar-pairing of 16 SYT of "
             "(3,2,1).  Implements forward JDT slide and evacuation involution "
@@ -286,14 +289,14 @@ def main() -> int:
             "bar-pair carries the max+/2nd-max+ EW channel."
         )
         .set_content_block("conj:weinberg-angle-categorical")
-        .add_parameter("q_0_numeric", Q0)
-        .add_parameter("cot_w_codata", COT_W_CODATA)
+        .add_parameter("q_0_numeric", mp.nstr(Q0, 50))
+        .add_parameter("cot_w_codata", mp.nstr(COT_W_CODATA, 20))
         .add_parameter("shape", list(SHAPE))
     )
 
     print(f"Path B: Schützenberger evacuation on SYT of {SHAPE}  (n={N})")
-    print(f"q_0 ≈ {Q0:.10f}")
-    print(f"CODATA cot θ_W ≈ {COT_W_CODATA:.10f}\n")
+    print(f"q_0 ≈ {mp.nstr(Q0, 12)}")
+    print(f"CODATA cot θ_W ≈ {mp.nstr(COT_W_CODATA, 12)}\n")
 
     syts, cells, contents = standard_young_tableaux(SHAPE)
     print(f"Enumerated {len(syts)} SYT of {SHAPE}  (expected 16)")
@@ -398,7 +401,7 @@ def main() -> int:
     print(f"    content sums: {principal['cs_i']:+d} / {principal['cs_j']:+d}  "
           f"spread={principal['spread']}")
     print(f"    Hoefsmit diag: '{principal['diag_i']}' / '{principal['diag_j']}'")
-    print(f"    Score diff: {principal['score_diff']:+.6f}")
+    print(f"    Score diff: {mp.nstr(principal['score_diff'], 8)}")
 
     wb.add_assertion(
         "principal_pair_spread_eq_max",
@@ -452,32 +455,32 @@ def main() -> int:
         if g < len(generators):
             M = M * generators[g]
 
-    M_np = np.array(M.tolist(), dtype=np.complex128)
-    eigs_complex = np.linalg.eigvals(M_np)
-    eigs_real = sorted(np.real(eigs_complex).tolist(), reverse=True)
+    M_mp = mp.matrix([[mp.mpf(str(M[i, j])) for j in range(dim)] for i in range(dim)])
+    eigs_complex = mp.eig(M_mp, left=False, right=False)
+    eigs_real = sorted([mp.re(e) for e in eigs_complex], reverse=True)
 
-    pos_eigs = sorted([e for e in eigs_real if e > 1e-9], reverse=True)
-    neg_eigs = sorted([e for e in eigs_real if e < -1e-9])
+    pos_eigs = sorted([e for e in eigs_real if e > mp.mpf("1e-9")], reverse=True)
+    neg_eigs = sorted([e for e in eigs_real if e < mp.mpf("-1e-9")])
 
     print(f"  Eigenvalues: {len(pos_eigs)} positive, {len(neg_eigs)} negative")
     print(f"\n  Positive eigenvalues (sorted desc):")
     for k, e in enumerate(pos_eigs):
-        print(f"    {k+1:>2}: {e:+.8f}  (1/ev = {1/e:.8f})")
+        print(f"    {k+1:>2}: {mp.nstr(e, 10)}  (1/ev = {mp.nstr(1/e, 10)})")
 
     if len(pos_eigs) >= 2:
         ratio = pos_eigs[0] / pos_eigs[1]
-        corr = ratio * (Q0 ** (1.0 / 5))
-        err_raw = abs(ratio - COT_W_CODATA) / COT_W_CODATA
-        err_corr = abs(corr - COT_W_CODATA) / COT_W_CODATA
-        print(f"\n  max+/2nd-max+ = {ratio:.8f}")
-        print(f"  × q^(1/5)     = {corr:.8f}")
-        print(f"  CODATA cot θ_W = {COT_W_CODATA:.8f}")
-        print(f"  raw err = {err_raw:.4%},  corrected err = {err_corr:.4%}")
+        corr = ratio * (Q0 ** (mp.mpf(1) / 5))
+        err_raw = mp.fabs(ratio - COT_W_CODATA) / COT_W_CODATA
+        err_corr = mp.fabs(corr - COT_W_CODATA) / COT_W_CODATA
+        print(f"\n  max+/2nd-max+ = {mp.nstr(ratio, 10)}")
+        print(f"  × q^(1/5)     = {mp.nstr(corr, 10)}")
+        print(f"  CODATA cot θ_W = {mp.nstr(COT_W_CODATA, 10)}")
+        print(f"  raw err = {mp.nstr(err_raw*100, 6)}%,  corrected err = {mp.nstr(err_corr*100, 6)}%")
 
         wb.add_assertion(
             "path_b_corrected_err_lt_0p5pct",
-            computed=round(err_corr, 6),
-            expected=0.0,
+            computed=err_corr,
+            expected=0,
             tolerance=0.005,
         )
 
@@ -495,7 +498,7 @@ def main() -> int:
     # Strategy: compute M_diag = diag(M) in the Hoefsmit basis and
     # sort by this to predict which SYT aligns with which eigenvalue.
 
-    M_diag = np.real(np.diag(M_np))
+    M_diag = [M_mp[k, k] for k in range(dim)]
     syt_ordering = sorted(range(dim), key=lambda k: -M_diag[k])
 
     print(f"\n  Diagonal of M_(3,2,1) in Hoefsmit basis (sorted desc):")
@@ -504,9 +507,8 @@ def main() -> int:
         diag = M_diag[syt_idx]
         t = syts[syt_idx]
         dstr = hoefsmit_diagonal_string(t, cells, N)
-        ev_approx = pos_eigs[rank] if rank < len(pos_eigs) else "?"
-        ev_str = f"{ev_approx:.6f}" if isinstance(ev_approx, float) else ev_approx
-        print(f"  {rank+1:>2}  {syt_idx:>3}  {diag:>+12.6f}  '{dstr}'  "
+        ev_str = mp.nstr(pos_eigs[rank], 8) if rank < len(pos_eigs) else "?"
+        print(f"  {rank+1:>2}  {syt_idx:>3}  {mp.nstr(diag, 8):>12s}  '{dstr}'  "
               f"(ev≈{ev_str})")
 
     # Identify top-diagonal SYT and its evacuation partner
@@ -548,14 +550,19 @@ def main() -> int:
     # that the principal bar-pair (largest |cs| spread) picks out
     # the max-eigenvalue direction.
 
-    cs_vals = np.array([syt_content_sum(syts[i], cells) for i in range(dim)])
+    cs_vals = [mp.mpf(syt_content_sum(syts[i], cells)) for i in range(dim)]
     diag_vals = M_diag
-    corr = float(np.corrcoef(cs_vals, diag_vals)[0, 1])
-    print(f"  Pearson correlation(content_sum, diag(M)): {corr:.6f}")
+    cs_mean = mp.fsum(cs_vals) / dim
+    d_mean = mp.fsum(diag_vals) / dim
+    cov_num = mp.fsum((x - cs_mean) * (y - d_mean) for x, y in zip(cs_vals, diag_vals))
+    var_x = mp.fsum((x - cs_mean) ** 2 for x in cs_vals)
+    var_y = mp.fsum((y - d_mean) ** 2 for y in diag_vals)
+    corr = cov_num / mp.sqrt(var_x * var_y)
+    print(f"  Pearson correlation(content_sum, diag(M)): {mp.nstr(corr, 8)}")
 
     wb.add_assertion(
         "content_sum_diag_M_correlation_gt_0",
-        computed=bool(corr > 0.0),
+        computed=bool(corr > 0),
         expected=True,
     )
 
@@ -579,7 +586,7 @@ def main() -> int:
     for i, j in [(p['i'], p['j']) for p in pair_info]:
         d_i = M_diag[i]
         d_j = M_diag[j] if i != j else M_diag[i]
-        avg_d = (d_i + d_j) / 2.0
+        avg_d = (d_i + d_j) / 2
         cs_i = syt_content_sum(syts[i], cells)
         pair_with_diag.append({
             "i": i, "j": j,
@@ -589,14 +596,14 @@ def main() -> int:
             "cs_spread": abs(cs_i - syt_content_sum(syts[j], cells)),
             "ev_assignment": None,
         })
-    pair_with_diag.sort(key=lambda p: -abs(p["avg_diag"]))
+    pair_with_diag.sort(key=lambda p: -mp.fabs(p["avg_diag"]))
 
     print(f"  {'#':>2}  {'(i,j)':>8}  {'avg_diag':>10}  "
           f"{'cs_spread':>9}  {'assigned ev':>12}")
     for rank, pw in enumerate(pair_with_diag):
-        ev_str = (f"{pos_eigs[rank]:.6f}" if rank < len(pos_eigs) else "?")
+        ev_str = (mp.nstr(pos_eigs[rank], 8) if rank < len(pos_eigs) else "?")
         print(f"  {rank+1:>2}  ({pw['i']:>2},{pw['j']:>2})  "
-              f"{pw['avg_diag']:>+10.6f}  "
+              f"{mp.nstr(pw['avg_diag'], 8):>10s}  "
               f"{pw['cs_spread']:>9}  "
               f"{ev_str:>12}")
         pw["ev_assignment"] = pos_eigs[rank] if rank < len(pos_eigs) else None
@@ -630,11 +637,11 @@ def main() -> int:
     print(f"  Principal pair has opposite-sign content: "
           f"{'✓' if opposite_signs else '✗'}")
     if len(pos_eigs) >= 2:
-        print(f"  max+/2nd-max+ = {pos_eigs[0]/pos_eigs[1]:.8f}  "
-              f"(raw err {err_raw:.4%},  corrected {err_corr:.4%})")
+        print(f"  max+/2nd-max+ = {mp.nstr(pos_eigs[0]/pos_eigs[1], 10)}  "
+              f"(raw err {mp.nstr(err_raw*100, 6)}%,  corrected {mp.nstr(err_corr*100, 6)}%)")
     print(f"  Top-diagonal SYT in principal bar-pair: "
           f"{'✓' if top_is_principal else '✗'}")
-    print(f"  Content-sum/diag(M) Pearson corr: {corr:.4f}")
+    print(f"  Content-sum/diag(M) Pearson corr: {mp.nstr(corr, 6)}")
     print(f"  Principal-pair match (spread=diag): {'✓' if principal_match else '✗'}")
 
     wb.add_data("pairs", [
@@ -644,8 +651,8 @@ def main() -> int:
             "cs_i": p["cs_i"],
             "cs_j": p["cs_j"],
             "spread": p["spread"],
-            "diag_i": float(M_diag[p["i"]]),
-            "diag_j": float(M_diag[p["j"]]),
+            "diag_i": mp.nstr(M_diag[p["i"]], 25),
+            "diag_j": mp.nstr(M_diag[p["j"]], 25),
             "diag_str_i": p["diag_i"],
             "diag_str_j": p["diag_j"],
             "syt_display_i": syt_display(syts[p["i"]], SHAPE),
