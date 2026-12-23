@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: high
 created_at: 2026-12-23T10:15:00Z
-updated_at: 2026-12-23T13:30:00Z
+updated_at: 2026-12-23T12:47:04Z
 parent: qou-pcit
 ---
 Owner direction, 2026-12-22 21:59Z, verbatim: "No exceptions. Do everything as general as possible".
