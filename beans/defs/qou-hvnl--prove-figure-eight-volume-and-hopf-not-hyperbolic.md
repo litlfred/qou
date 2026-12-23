@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove that the figure-eight knot is hyperbolic and the Hopf link is not (lem:hyperbolic-volume-not-linear)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T11:47:36Z
-updated_at: 2026-12-23T11:47:36Z
+updated_at: 2026-12-23T11:53:57Z
 parent: qou-pcit
 ---
 The lemma that the hyperbolic volume of closures is not linear on H_n(q) was split from lem:degree-one-braid-trivial-volume, whose other clauses are proved in Lean (qou-unlk). It still cites two facts.
@@ -18,3 +18,5 @@ The lemma that the hyperbolic volume of closures is not linear on H_n(q) was spl
 The block's statement is a Lean theorem with no cited step and standard axioms only.
 
 Filed by thread "Clear stalled milestone items, part 1", https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-23: taken by thread "Clear stalled milestone items, part 1". The Hopf link comes first.
