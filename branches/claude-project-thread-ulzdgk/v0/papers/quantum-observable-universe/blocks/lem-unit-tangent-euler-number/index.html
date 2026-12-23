@@ -22,7 +22,10 @@
   ],
   "label": "lem:unit-tangent-euler-number",
   "kind": "lemma",
-  "title": "The Euler number of the tangent bundle of a closed oriented surface is its Euler characteristic",
+  "title": "The Euler number of the tangent circle bundle of a triangulated surface is its Euler characteristic",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-unit-tangent-euler-number"
+  ],
   "cites": [
     "references/milnor-stasheff1974"
   ],
@@ -32,7 +35,7 @@
     "unit-tangent-bundle",
     "classical"
   ],
-  "leanRef": "qou:CentralExtension.Cech.OrientedTriangulation.euler_number_tangent",
+  "leanRef": "qou:MathlibExt.SurfaceEulerNumber.euler_number_singular",
   "text": "unit-tangent-euler-number.md",
   "provenance": "authored"
 }
@@ -76,11 +79,11 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/lem-unit-tangent-euler-number</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:unit-tangent-euler-number">en/quantum-observable-universe/#lem:unit-tangent-euler-number</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Lemma I.5.16</span> <strong>The Euler number of the tangent bundle of a closed oriented surface is its Euler characteristic.</strong> Let <code class="language-math math-inline">\mathcal{S}</code> be a smooth closed oriented surface with fundamental class <code class="language-math math-inline">[\mathcal{S}]</code>, tangent bundle <code class="language-math math-inline">T\mathcal{S}</code> and unit tangent circle bundle <code class="language-math math-inline">\xi</code>. Then the Euler number of <code class="language-math math-inline">T\mathcal{S}</code> is the Euler characteristic of <code class="language-math math-inline">\mathcal{S}</code>:</p>
-<pre><code class="language-math math-display">  \langle e(T\mathcal{S}), [\mathcal{S}] \rangle = \chi(\mathcal{S}),</code></pre>
-<p>and, since the oriented circle bundle <code class="language-math math-inline">\xi</code> and the oriented plane bundle <code class="language-math math-inline">T\mathcal{S}</code> have the same Euler class, <code class="language-math math-inline">\langle e(\xi), [\mathcal{S}] \rangle = \chi(\mathcal{S})</code>. This is the surface case of <span class="cite" data-keys="milnor-stasheff1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/milnor-stasheff1974/">Milnor and Stasheff 1974</a>, Cor. 11.12]</span>.</p>
+<p><span class="fa-block-kind">Lemma I.5.16</span> <strong>The Euler number of the tangent circle bundle of a triangulated surface is its Euler characteristic.</strong> Let <code class="language-math math-inline">\mathcal{S}</code> be a closed connected oriented triangulated surface with <code class="language-math math-inline">V</code> vertices, <code class="language-math math-inline">E</code> edges and <code class="language-math math-inline">F</code> faces, and let <code class="language-math math-inline">|\mathcal{S}|</code> be its geometric realisation, covered by the open stars of the vertices. Let <code class="language-math math-inline">\xi</code> be the <em>tangent circle bundle</em> of <code class="language-math math-inline">\mathcal{S}</code>: the <code class="language-math math-inline">\mathrm{U}(1)</code>-valued Čech <code class="language-math math-inline">1</code>-cocycle on the open-star cover given by the cone charts, in which each corner at a vertex of degree <code class="language-math math-inline">d</code> turns by <code class="language-math math-inline">1/d</code> of a circle. Then the Euler number of <code class="language-math math-inline">\xi</code>, the degree of its first Chern class in <code class="language-math math-inline">\check{H}^2(|\mathcal{S}|; \mathbb{Z}) \cong \mathbb{Z}</code>, is the Euler characteristic of <code class="language-math math-inline">|\mathcal{S}|</code>:</p>
+<pre><code class="language-math math-display">  \langle e(\xi), [\mathcal{S}] \rangle = V - E + F = \chi(|\mathcal{S}|),</code></pre>
+<p>where <code class="language-math math-inline">\chi</code> is computed from singular homology with coefficients in any field.</p>
 </div>
-<div class="fa-block fa-block-lemma" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/unit-tangent-euler-number.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/unit-tangent-euler-number.md</a>.</p>
@@ -88,10 +91,11 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dl>
 <dt>label</dt><dd>lem:unit-tangent-euler-number</dd>
 <dt>kind</dt><dd>lemma</dd>
-<dt>title</dt><dd>The Euler number of the tangent bundle of a closed oriented surface is its Euler characteristic</dd>
+<dt>title</dt><dd>The Euler number of the tangent circle bundle of a triangulated surface is its Euler characteristic</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-unit-tangent-euler-number</dd>
 <dt>cites</dt><dd>references/milnor-stasheff1974</dd>
 <dt>tags</dt><dd><ul><li>euler-class</li><li>euler-characteristic</li><li>unit-tangent-bundle</li><li>classical</li></ul></dd>
-<dt>leanRef</dt><dd>qou:CentralExtension.Cech.OrientedTriangulation.euler_number_tangent</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.SurfaceEulerNumber.euler_number_singular</dd>
 <dt>text</dt><dd>unit-tangent-euler-number.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

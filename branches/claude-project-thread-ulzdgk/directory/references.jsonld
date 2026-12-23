@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-ulzdgk",
-    "sha": "cc6509b73241486e2a3b04e78a905d4a260bc8db",
+    "sha": "6949ea301b4f0170ef49adb0cdb8b9327c3006fc",
     "pr": "claude/project-thread-ulzdgk",
-    "run": "51300083468"
+    "run": "51324136491"
   },
   "@graph": [
     {
@@ -22,7 +22,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2716,
+      "fileCount": 2717,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     }
   ]

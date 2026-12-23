@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-ulzdgk",
-    "sha": "cc6509b73241486e2a3b04e78a905d4a260bc8db",
+    "sha": "6949ea301b4f0170ef49adb0cdb8b9327c3006fc",
     "pr": "claude/project-thread-ulzdgk",
-    "run": "51300083468"
+    "run": "51324136491"
   },
   "@graph": [
     {
@@ -16,7 +16,7 @@
       "title": "QOU Lean rules",
       "description": "\"QOU's Lean specifics: the root Lake workspace, package-qualified lean.ref URIs, sorry citations with qou's keys, audit-dodging cases, conjecture propagation with qou's audits and exemplars, remarks, tactics, base ring, universes and file hygiene.\"",
       "instructionsPath": "skills/local/qou-lean-rules.md",
-      "instructionLines": 728,
+      "instructionLines": 737,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

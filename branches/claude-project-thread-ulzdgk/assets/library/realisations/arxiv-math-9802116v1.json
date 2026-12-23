@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.isGradedQuasialgebra",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean",
-      "line": 106
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.QuasiMatrix",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/TwistedGroupAlgebra.isGradedQuasialgebra",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Corollary 2.4**, as an instance of Definition 2.3: `R_F[G]` is a `G`-graded\nquasialgebra for the coboundary of `F`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "TwistedGroupAlgebra.mul_assoc_of_homogeneous",
      "keyword": "theorem",
      "status": "proved",
@@ -44,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Corollary 2.4.** `R_F[G]` is a `G`-graded quasialgebra with the coboundary\nassociator: `(a b) c = φ(|a|, |b|, |c|) a (b c)` for homogeneous `a`, `b`, `c`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedGroupAlgebra.isGradedQuasialgebra",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean",
+      "line": 106
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.QuasiMatrix",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/TwistedGroupAlgebra.isGradedQuasialgebra",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Corollary 2.4**, as an instance of Definition 2.3: `R_F[G]` is a `G`-graded\nquasialgebra for the coboundary of `F`."
      },
      "usedBy": []
     }
@@ -594,19 +594,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.isSimpleRing_of_isStrongInvolution",
+     "name": "TwistedGroupAlgebra.isSimpleRing_iff_of_isStrongInvolution",
      "keyword": "theorem",
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Simple.lean",
-      "line": 189
+      "line": 194
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.Simple",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Simple/TwistedGroupAlgebra.isSimpleRing_of_isStrongInvolution",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Simple/TwistedGroupAlgebra.isSimpleRing_iff_of_isStrongInvolution",
      "description": {
       "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 3.6**, for any diagonal strong involution and for finite or\ninfinite `G`: over a field in which `2 ≠ 0` and `|G| ≠ 2`, the algebra `R_F[G]` is simple."
+      "text": "**Albuquerque–Majid, Proposition 3.6**, for any diagonal strong involution, for finite or\ninfinite `G`, and over a commutative ring in which `2` and `|G| - 2` are invertible: the two-sided\nideals of `R_F[G]` are the ideals of `R`, and `R_F[G]` is simple if and only if `R` is a field."
      },
      "usedBy": []
     }
@@ -668,19 +668,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.isSimpleRing_of_euclidean",
+     "name": "TwistedGroupAlgebra.isSimpleRing_iff_of_euclidean",
      "keyword": "theorem",
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean",
-      "line": 445
+      "line": 446
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.NormForm",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.NormForm/TwistedGroupAlgebra.isSimpleRing_of_euclidean",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.NormForm/TwistedGroupAlgebra.isSimpleRing_iff_of_euclidean",
      "description": {
       "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 3.7, simplicity.** Over a field in which `2 ≠ 0` and `|G| ≠ 2`,\na composition algebra `R_F[G]` for the Euclidean norm is simple."
+      "text": "**Albuquerque–Majid, Proposition 3.7, simplicity**, over a commutative ring in which `2` and\n`|G| - 2` are invertible: if `R_F[G]` is a composition algebra for the Euclidean norm, its two-sided\nideals are the ideals of `R`, and it is simple if and only if `R` is a field."
      },
      "usedBy": []
     }
@@ -864,6 +864,25 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
+      "line": 193
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "UnitCochain.onionExp_one",
      "keyword": "theorem",
      "status": "proved",
@@ -953,25 +972,6 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 4.4.** The `2ⁿ⁺¹`-onions are the Cayley–Dickson algebra, with\n`α = -1`, of the `2ⁿ`-onions with their conjugation `x ↦ F(x, x) x`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
-      "line": 193
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
      },
      "usedBy": []
     }
@@ -1098,33 +1098,33 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean",
-      "line": 199
+      "line": 213
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.Examples",
      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Examples/TwistedGroupAlgebra.paley_isAltercommutative",
      "description": {
       "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 5.2.** Let `K` be a finite field with `q ≡ 3 (mod 4)` elements\nand let every element of `G` have square `1`, with the elements other than `1` labelled by `K`\n(injectively; in the paper `|G| = 2ᵐ = q + 1`). The Paley cochain is altercommutative with\n`F(x, x) = -1` for `x ≠ 1`."
+      "text": "**Albuquerque–Majid, Proposition 5.2.** Let `K` be a commutative ring in which exactly one of\n`a`, `-a` is a square for `a ≠ 0`: a finite field with `q ≡ 3 (mod 4)` elements\n(`isSquare_neg_iff_of_card`), as in the source, or the real numbers (`isSquare_neg_iff_of_order`).\nLet the elements of `G` other than `1` be labelled by `K`, injectively. The Paley cochain is\naltercommutative with `F(x, x) = -1` for `x ≠ 1`."
      },
      "usedBy": []
     },
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.paley_isSimpleRing",
+     "name": "TwistedGroupAlgebra.paley_isSimpleRing_iff",
      "keyword": "theorem",
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean",
-      "line": 214
+      "line": 230
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.Examples",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Examples/TwistedGroupAlgebra.paley_isSimpleRing",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Examples/TwistedGroupAlgebra.paley_isSimpleRing_iff",
      "description": {
       "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 5.2.** Over a field with `2 ≠ 0` and `|G| ≠ 2`, the Paley\nalgebra is simple; it is not commutative as soon as `G` has two distinct elements other than `1`.\nThe paper does not mention the hypothesis `|G| ≠ 2` in the field, which its proof uses."
+      "text": "**Albuquerque–Majid, Proposition 5.2**, over a commutative ring in which `2` and `|G| - 2` are\ninvertible: the two-sided ideals of the Paley algebra are the ideals of the ring, and it is simple if\nand only if the ring is a field. It is not commutative as soon as `G` has two distinct elements other\nthan `1`. The paper does not mention the hypothesis `|G| ≠ 2` in the field, which its proof uses."
      },
      "usedBy": []
     }
@@ -1139,19 +1139,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.orderThree_isSimpleRing",
+     "name": "TwistedGroupAlgebra.orderThree_isSimpleRing_iff",
      "keyword": "theorem",
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean",
-      "line": 133
+      "line": 134
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.OrderThree",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OrderThree/TwistedGroupAlgebra.orderThree_isSimpleRing",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OrderThree/TwistedGroupAlgebra.orderThree_isSimpleRing_iff",
      "description": {
       "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 5.3, simplicity**, with the hypothesis that the statement needs:\nfor a Hadamard matrix of order two other than the two with `b = c = 1`, the algebra on `ℤ/3` is\nsimple, over a field with `2 ≠ 0`."
+      "text": "**Albuquerque–Majid, Proposition 5.3, simplicity**, with the hypothesis that the statement needs,\nfor a Hadamard matrix of order two other than the two with `b = c = 1`, over a commutative ring in\nwhich `2` is invertible: the two-sided ideals of the algebra on `ℤ/3` are the ideals of the ring, and\nthe algebra is simple if and only if the ring is a field."
      },
      "usedBy": []
     },
@@ -1237,14 +1237,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean",
-      "line": 348
+      "line": 367
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.Examples",
      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Examples/TwistedGroupAlgebra.diagSign_zmod",
      "description": {
       "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 5.5.** For `n ≥ 4` and a field with `2 ≠ 0`, the cochain\n`F(x, y) = (-1)^δ(x, y)` for `x, y ≠ 1` on the cyclic group `ℤ/n` gives a simple, commutative,\nnon-associative algebra. The case `n = 5` is Proposition 5.4."
+      "text": "**Albuquerque–Majid, Proposition 5.5.** For `n ≥ 4` and a commutative ring `R ≠ 0` in which `2`\nis invertible, the cochain `F(x, y) = (-1)^δ(x, y)` for `x, y ≠ 1` on the cyclic group `ℤ/n` gives a\ncommutative, non-associative algebra whose two-sided ideals are the ideals of `R`; it is simple if\nand only if `R` is a field. The case `n = 5` is Proposition 5.4."
      },
      "usedBy": []
     }
@@ -1259,19 +1259,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.diagSign_isSimpleRing",
+     "name": "TwistedGroupAlgebra.diagSign_isSimpleRing_iff",
      "keyword": "theorem",
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean",
-      "line": 304
+      "line": 323
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.Examples",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Examples/TwistedGroupAlgebra.diagSign_isSimpleRing",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Examples/TwistedGroupAlgebra.diagSign_isSimpleRing_iff",
      "description": {
       "layer": "L2",
-      "text": "**Albuquerque–Majid, Propositions 5.4 and 5.5, simplicity.** Let `G` have an element with\n`y² ≠ 1` and `y³ ≠ 1`, for example `G = ℤ/n` with `n ≥ 4`. Over a field with `2 ≠ 0` the algebra of\nthe cochain `F(x, x) = -1` for `x ≠ 1`, `F = 1` otherwise, is simple."
+      "text": "**Albuquerque–Majid, Propositions 5.4 and 5.5, simplicity.** Let `G` have an element with\n`y² ≠ 1` and `y³ ≠ 1`, for example `G = ℤ/n` with `n ≥ 4`, and let `2` be invertible in the\ncommutative ring `R`. The two-sided ideals of the algebra of the cochain `F(x, x) = -1` for `x ≠ 1`,\n`F = 1` otherwise, are the ideals of `R`, and the algebra is simple if and only if `R` is a field."
      },
      "usedBy": []
     },
@@ -1283,7 +1283,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean",
-      "line": 313
+      "line": 331
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.Examples",
@@ -1302,7 +1302,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean",
-      "line": 335
+      "line": 353
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.Examples",
@@ -1321,14 +1321,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean",
-      "line": 348
+      "line": 367
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.Examples",
      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Examples/TwistedGroupAlgebra.diagSign_zmod",
      "description": {
       "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 5.5.** For `n ≥ 4` and a field with `2 ≠ 0`, the cochain\n`F(x, y) = (-1)^δ(x, y)` for `x, y ≠ 1` on the cyclic group `ℤ/n` gives a simple, commutative,\nnon-associative algebra. The case `n = 5` is Proposition 5.4."
+      "text": "**Albuquerque–Majid, Proposition 5.5.** For `n ≥ 4` and a commutative ring `R ≠ 0` in which `2`\nis invertible, the cochain `F(x, y) = (-1)^δ(x, y)` for `x, y ≠ 1` on the cyclic group `ℤ/n` gives a\ncommutative, non-associative algebra whose two-sided ideals are the ideals of `R`; it is simple if\nand only if `R` is a field. The case `n = 5` is Proposition 5.4."
      },
      "usedBy": []
     }
@@ -1725,14 +1725,14 @@
     "block": "cor-sec-001-02",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.isGradedQuasialgebra",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/TwistedGroupAlgebra.isGradedQuasialgebra"
-     },
-     {
       "name": "TwistedGroupAlgebra.mul_assoc_of_homogeneous",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Basic/TwistedGroupAlgebra.mul_assoc_of_homogeneous"
+     },
+     {
+      "name": "TwistedGroupAlgebra.isGradedQuasialgebra",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/TwistedGroupAlgebra.isGradedQuasialgebra"
      }
     ]
    },
@@ -1840,9 +1840,9 @@
     "block": "prop-sec-002-05",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.isSimpleRing_of_isStrongInvolution",
+      "name": "TwistedGroupAlgebra.isSimpleRing_iff_of_isStrongInvolution",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Simple/TwistedGroupAlgebra.isSimpleRing_of_isStrongInvolution"
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Simple/TwistedGroupAlgebra.isSimpleRing_iff_of_isStrongInvolution"
      }
     ]
    },
@@ -1865,9 +1865,9 @@
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.NormForm/TwistedGroupAlgebra.alternative_of_euclidean"
      },
      {
-      "name": "TwistedGroupAlgebra.isSimpleRing_of_euclidean",
+      "name": "TwistedGroupAlgebra.isSimpleRing_iff_of_euclidean",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.NormForm/TwistedGroupAlgebra.isSimpleRing_of_euclidean"
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.NormForm/TwistedGroupAlgebra.isSimpleRing_iff_of_euclidean"
      }
     ]
    },
@@ -1955,6 +1955,11 @@
     "block": "prop-sec-003-05",
     "lean": [
      {
+      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
+     },
+     {
       "name": "UnitCochain.onionExp_one",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/UnitCochain.onionExp_one"
@@ -1978,11 +1983,6 @@
       "name": "TwistedGroupAlgebra.onionEquiv",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/TwistedGroupAlgebra.onionEquiv"
-     },
-     {
-      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
      }
     ]
    },
@@ -2040,9 +2040,9 @@
     "block": "prop-sec-006-02",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.orderThree_isSimpleRing",
+      "name": "TwistedGroupAlgebra.orderThree_isSimpleRing_iff",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OrderThree/TwistedGroupAlgebra.orderThree_isSimpleRing"
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OrderThree/TwistedGroupAlgebra.orderThree_isSimpleRing_iff"
      },
      {
       "name": "TwistedGroupAlgebra.orderThree_not_assoc",
@@ -2070,9 +2070,9 @@
     "block": "prop-sec-006-03",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.diagSign_isSimpleRing",
+      "name": "TwistedGroupAlgebra.diagSign_isSimpleRing_iff",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Examples/TwistedGroupAlgebra.diagSign_isSimpleRing"
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Examples/TwistedGroupAlgebra.diagSign_isSimpleRing_iff"
      },
      {
       "name": "TwistedGroupAlgebra.diagSign_not_assoc",
@@ -2261,12 +2261,12 @@
     {
      "path": "folio/quantum-observable-universe/eightfold-way",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc6509b73241486e2a3b04e78a905d4a260bc8db/folio/quantum-observable-universe/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/6949ea301b4f0170ef49adb0cdb8b9327c3006fc/folio/quantum-observable-universe/eightfold-way"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc6509b73241486e2a3b04e78a905d4a260bc8db/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/6949ea301b4f0170ef49adb0cdb8b9327c3006fc/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     }
    ]
   }

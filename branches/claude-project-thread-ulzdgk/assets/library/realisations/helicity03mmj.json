@@ -67,19 +67,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
-     "keyword": "theorem",
-     "status": "partial",
+     "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
+     "keyword": "def",
+     "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean",
-      "line": 26
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/OfGauge.lean",
+      "line": 29
      },
      "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
      "description": {
       "layer": "L2",
-      "text": "**Helicity is invariant under volume-preserving diffeomorphisms**, with the potential\ntransported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both\nsides are Bochner integrals, related by the change-of-variables formula).\n\nProved in part. Missing: manifolds other than R^3."
+      "text": "**Khesin Thm. 2.2 on `ℝ³`**: for a volume-preserving `C²` diffeomorphism `φ` and a compactly\nsupported field `ξ = curl A`, the helicity of `φ_* ξ`, computed with *any* `C¹` potential, equals\nthe helicity of `ξ`."
      },
      "usedBy": [
       {
@@ -95,19 +95,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
-     "keyword": "def",
-     "status": "stated",
+     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+     "keyword": "theorem",
+     "status": "partial",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/OfGauge.lean",
-      "line": 29
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean",
+      "line": 26
      },
      "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
+     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
      "description": {
       "layer": "L2",
-      "text": "**Khesin Thm. 2.2 on `ℝ³`**: for a volume-preserving `C²` diffeomorphism `φ` and a compactly\nsupported field `ξ = curl A`, the helicity of `φ_* ξ`, computed with *any* `C¹` potential, equals\nthe helicity of `ξ`."
+      "text": "**Helicity is invariant under volume-preserving diffeomorphisms**, with the potential\ntransported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both\nsides are Bochner integrals, related by the change-of-variables formula).\n\nProved in part. Missing: manifolds other than R^3."
      },
      "usedBy": [
       {
@@ -209,6 +209,14 @@
      },
      "usedBy": [
       {
+       "label": "rem:helicity-asymptotic-linking-scope",
+       "title": "What the asymptotic linking theorem does not say",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-asymptotic-linking-scope.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-asymptotic-linking-scope"
+      },
+      {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
        "document": "quantum-observable-universe",
@@ -247,14 +255,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3/QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22"
      },
      {
-      "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot"
-     },
-     {
       "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22"
+     },
+     {
+      "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot"
      },
      {
       "name": "MathlibExt.KhesinHelicityInvariance.VF",
@@ -388,17 +396,17 @@
    "remark": 15
   },
   "citedBy": {
-   "files": 2,
+   "files": 3,
    "places": [
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc6509b73241486e2a3b04e78a905d4a260bc8db/folio/quantum-observable-universe/fluid-dynamics"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/6949ea301b4f0170ef49adb0cdb8b9327c3006fc/folio/quantum-observable-universe/fluid-dynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc6509b73241486e2a3b04e78a905d4a260bc8db/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/6949ea301b4f0170ef49adb0cdb8b9327c3006fc/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }
