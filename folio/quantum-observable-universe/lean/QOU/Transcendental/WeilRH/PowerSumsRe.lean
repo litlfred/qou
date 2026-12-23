@@ -111,18 +111,14 @@ theorem eventually_const_le_pow (C : ℝ) {ρ : ℝ} (hρ : 1 < ρ) : ∀ᶠ r :
   (tendsto_pow_atTop_atTop_of_one_lt hρ).eventually_ge_atTop C
 
 omit [Fintype ι] in
-/-- If `|αᵢ| ≤ √q` for all `i` and `αᵢ α_{σ i} = q` for a map `σ`, then `|αᵢ| = √q`. -/
-theorem norm_eq_sqrt_of_pairing {q : ℝ} (hq : 0 < q) (α : ι → ℂ) (σ : ι → ι)
-    (hσ : ∀ i, α i * α (σ i) = q) (h : ∀ i, ‖α i‖ ≤ √q) (i : ι) : ‖α i‖ = √q := by
-  have hs : 0 < √q := Real.sqrt_pos.2 hq
+/-- If `|αᵢ|² ≤ q` for all `i` and `αᵢ α_{σ i} = q` for a map `σ`, then `|αᵢ|² = q`. -/
+theorem normSq_eq_of_pairing {q : ℝ} (hq : 0 < q) (α : ι → ℂ) (σ : ι → ι)
+    (hσ : ∀ i, α i * α (σ i) = q) (h : ∀ i, Complex.normSq (α i) ≤ q) (i : ι) :
+    Complex.normSq (α i) = q := by
   refine le_antisymm (h i) ?_
-  have h1 : ‖α i‖ * ‖α (σ i)‖ = √q * √q := by
-    rw [← norm_mul, hσ, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hq,
-      Real.mul_self_sqrt hq.le]
-  by_contra hlt
-  push_neg at hlt
-  have := mul_le_mul_of_nonneg_left (h (σ i)) (norm_nonneg (α i))
-  have := mul_lt_mul_of_pos_right hlt hs
-  linarith
+  have h1 : Complex.normSq (α i) * Complex.normSq (α (σ i)) = q * q := by
+    rw [← map_mul, hσ, Complex.normSq_ofReal]
+  have := mul_le_mul_of_nonneg_left (h (σ i)) (Complex.normSq_nonneg (α i))
+  nlinarith
 
 end RiemannRoch
