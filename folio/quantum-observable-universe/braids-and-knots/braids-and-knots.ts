@@ -224,6 +224,8 @@ export default chapter({
         "q-casimir-unique",
         "q-casimir-unique-proof",
         "q-casimir-normalisation",
+        "hecke-standard-basis",
+        "hecke-standard-basis-proof",
         "hoefsmit-seminormal-form",
         "hoefsmit-seminormal-form-proof",
         "hecke-semisimple-criterion",
