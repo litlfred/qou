@@ -775,6 +775,112 @@ theorem tri2_subset {S : Set (Fin 3 → ℝ)} (hS : S ⊆ WS w b) :
 
 end LastCuts
 
+/-! ## The cut chain -/
+
+section Chain
+
+open GenBraid (period)
+open PolygonalLink
+
+lemma take_split_two {α : Type*} (l : List α) {n : ℕ} (h2 : 2 ≤ n) (hn : n ≤ l.length) :
+    l.take n = l.take (n - 2) ++ [l[n - 2]'(by omega), l[n - 1]'(by omega)] := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+  have e1 : m + 2 - 2 = m := by omega
+  have e2 : m + 2 - 1 = m + 1 := by omega
+  simp only [e1, e2]
+  rw [List.take_succ_eq_append_getElem (by omega), List.take_succ_eq_append_getElem (by omega),
+    List.append_assoc]
+  rfl
+
+/-- The midpoint of the last edge. -/
+noncomputable def midS (y x : Fin 3 → ℝ) : Fin 3 → ℝ := (2⁻¹ : ℝ) • y + (2⁻¹ : ℝ) • x
+
+lemma midS_mem (y x : Fin 3 → ℝ) : midS y x ∈ openSegment ℝ y x :=
+  ⟨2⁻¹, 2⁻¹, by norm_num, by norm_num, by norm_num, rfl⟩
+
+/-- **The cut chain.** After the fan, the two corners of `Q` before its arc are cut and the
+midpoint of the closing edge is put back: the component through the crossing becomes the
+list from the start of the arc of `N` round to vertex `2L` of `Q`, closed by the midpoint of the
+edge from there to the start of the arc of `N`. -/
+theorem reaches_cut {T R : ℕ}
+    (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5))
+    (hRl5 : R + 5 = (lN w b).length) :
+    (LS w b).Reaches (mS w b) (Polygon.ofList ((lN w b)[R] :: (((lN w b).drop (R + 1) ++
+      (lN w b).take (T - 2)) ++ [(lN w b)[T - 2]'(by omega),
+        midS ((lN w b)[T - 2]'(by omega)) ((lN w b)[R]'(by omega))]))
+      (by simp only [List.length_cons, List.length_append, List.length_drop, List.length_take,
+        List.length_singleton, List.length_nil]; omega)) := by
+  have hP := two_le_period w b
+  have hRl : R < (lN w b).length := by omega
+  have hTR : T < R := by omega
+  have hKS := KS_eq w b
+  have hT2 : 2 ≤ T := by rw [hT]; omega
+  obtain ⟨X, hX⟩ : ∃ X, X = (period (B1 w b).perm nLo - 2) * (KS w b + 5) := ⟨_, rfl⟩
+  -- the vertices
+  have hx : (lN w b)[R] = (B1 w b).pt nN (KS w b) 0 := by
+    rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 1) (r := KS w b)
+      (by
+        have e : period (B1 w b).perm nLo - 1 = (period (B1 w b).perm nLo - 2) + 1 := by omega
+        rw [hR, hT, e]; ring) (by omega), pow_period_sub_one]
+  have hc : (lN w b)[T]'(by omega) = (B1 w b).pt (qS w) (KS w b) 0 := by
+    rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 2) (r := KS w b) hT (by omega),
+      pow_period_sub_two]
+  have hy1 : (lN w b)[T - 1]'(by omega) = (B1 w b).pt (qS w) (2 * w.length + 1) 0 := by
+    rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 2) (r := 2 * w.length + 1)
+      (by rw [← hX] at hT ⊢; omega) (by omega), pow_period_sub_two]
+  have hy2 : (lN w b)[T - 2]'(by omega) = (B1 w b).pt (qS w) (2 * w.length) 0 := by
+    rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 2) (r := 2 * w.length)
+      (by rw [← hX] at hT ⊢; omega) (by omega), pow_period_sub_two]
+  have e0 : (lN w b)[R] :: (((lN w b).drop (R + 1) ++ (lN w b).take T) ++ [(lN w b)[T]'(by omega)]) =
+      (lN w b)[R] :: ((((lN w b).drop (R + 1) ++ (lN w b).take (T - 2)) ++
+        [(lN w b)[T - 2]'(by omega)]) ++ [(lN w b)[T - 1]'(by omega), (lN w b)[T]'(by omega)]) := by
+    rw [take_split_two (lN w b) hT2 (by omega)]
+    simp only [List.append_assoc, List.cons_append, List.singleton_append, List.nil_append]
+  set x := (lN w b)[R]
+  set c := (lN w b)[T]'(by omega)
+  set y1 := (lN w b)[T - 1]'(by omega)
+  set y2 := (lN w b)[T - 2]'(by omega)
+  set t' := (lN w b).drop (R + 1) ++ (lN w b).take (T - 2)
+  have ht' : t' ≠ [] := by
+    intro h
+    have := congrArg List.length h
+    simp only [t', List.length_append, List.length_drop, List.length_nil] at this; omega
+  -- the path after the fan lies in the pieces
+  have hfan : pathCarrier (x :: (((lN w b).drop (R + 1) ++ (lN w b).take T) ++ [c])) ⊆ WS w b := by
+    have hl : ((lN w b).drop (R + 1) ++ (lN w b).take T).length = T + 4 := by
+      simp only [List.length_append, List.length_drop, List.length_take]
+      omega
+    rw [← take_cons_append_cons, ← rotate_split (lN w b) hTR hRl, hl]
+    exact path_subsetW w b hT hR
+  rw [e0] at hfan
+  have r0 := (reaches_fan w b hT hR hRl5).congr e0
+  refine r0.trans' fun L1 m1 h1 e1 => ?_
+  -- drop the start of the arc of `Q`
+  have hT1 : convexHull ℝ {y1, x, c} ∩ (pathCarrier (x :: ((t' ++ [y2]) ++ [y1, c])) ∪
+      L1.rest m1) ⊆ segment ℝ y1 c ∪ segment ℝ c x := by
+    have := tri1_subset w b (union_subset hfan (e1 ▸ rest_subsetW w b))
+    rwa [← hy1, ← hx, ← hc] at this
+  have r1 := (reaches_drop L1 m1 x y1 c (t' ++ [y2]) (by simp) _ h1 hT1).congr
+    (show x :: ((t' ++ [y2]) ++ [y1]) = x :: (t' ++ [y2, y1]) by simp)
+  refine r1.trans' fun L2 m2 h2 e2 => ?_
+  -- drop vertex `2L + 1` of `Q`
+  have hsub : pathCarrier (x :: (t' ++ [y2, y1])) ⊆ pathCarrier (x :: ((t' ++ [y2]) ++ [y1, c])) := by
+    have e := pathCarrier_append_cons (x :: (t' ++ [y2])) [c] y1
+    have l1 : x :: ((t' ++ [y2]) ++ [y1, c]) = (x :: (t' ++ [y2])) ++ y1 :: [c] := by simp
+    have l2 : x :: (t' ++ [y2, y1]) = (x :: (t' ++ [y2])) ++ [y1] := by simp
+    rw [l1, l2, e]
+    exact subset_union_left
+  have hT2' : convexHull ℝ {y2, x, y1} ∩ (pathCarrier (x :: (t' ++ [y2, y1])) ∪ L2.rest m2) ⊆
+      segment ℝ y2 y1 ∪ segment ℝ y1 x := by
+    have := tri2_subset w b (union_subset (hsub.trans hfan) ((e2.trans e1) ▸ rest_subsetW w b))
+    rwa [← hy1, ← hx, ← hy2] at this
+  have r2 := reaches_drop L2 m2 x y2 y1 t' ht' _ h2 hT2'
+  refine r2.trans' fun L3 m3 h3 _ => ?_
+  -- put back the midpoint of the closing edge
+  exact reaches_insert L3 m3 x y2 (midS y2 x) t' _ h3 (midS_mem y2 x)
+
+end Chain
+
 end GenBraid
 
 end QOU.MathlibExt.PL
