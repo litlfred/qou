@@ -175,26 +175,34 @@ theorem uniform_reading_eq_labels (h2 : ∀ a : A, (2 : ℤ) • a = 0 → a = 0
     F (fun _ => l) x = F (fun _ => l) 1 := by
   rw [uniform_reading hF, writhe_coefficient_eq_zero h2 hF l htau, smul_zero, add_zero]
 
+/-- The labels of the proton, `true` for an up strand: two up strands and one down strand. -/
+def uud : Fin 3 → Bool := fun i => decide (i ≠ 2)
+
+/-- The labels of the neutron: one up strand and two down strands. -/
+def udd : Fin 3 → Bool := fun i => decide (i = 0)
+
+theorem sum_uud (q : Bool → A) : ∑ i, q (uud i) = q true + q true + q false := by
+  rw [Fin.sum_univ_three]; rfl
+
+theorem sum_udd (q : Bool → A) : ∑ i, q (udd i) = q true + q false + q false := by
+  rw [Fin.sum_univ_three]; rfl
+
 /-- **The nucleon charges.** Let uncrossed strands have the sum of the charges of their labels,
 and let `udd` be neutral. With `e` the charge of `uud`, three up charges are `2e`, three down
 charges are `-e`, and a nucleon word with `a` up strands has charge `(a - 1) e`. -/
 theorem nucleon_charges {F : (Fin 3 → Bool) → BraidGroup 2 → A} (hF : Stacks F) (q : Bool → A)
-    (hq : ∀ s, F s 1 = ∑ i, q (s i)) (hn : F ![true, false, false] nucleonWord = 0) :
-    (3 : ℤ) • q true = (2 : ℤ) • F ![true, true, false] nucleonWord ∧
-    (3 : ℤ) • q false = -F ![true, true, false] nucleonWord ∧
+    (hq : ∀ s, F s 1 = ∑ i, q (s i)) (hn : F udd nucleonWord = 0) :
+    (3 : ℤ) • q true = (2 : ℤ) • F uud nucleonWord ∧
+    (3 : ℤ) • q false = -F uud nucleonWord ∧
     ∀ s, F s nucleonWord
       = (((Finset.univ.filter fun i => s i = true).card : ℤ) - 1)
-        • F ![true, true, false] nucleonWord := by
+        • F uud nucleonWord := by
   have hu : q true = -((2 : ℤ) • q false) := by
-    rw [nucleon_reading hF, hq] at hn
-    simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at hn
+    rw [nucleon_reading hF, hq, sum_udd] at hn
     rw [add_assoc, ← two_zsmul] at hn
     exact eq_neg_of_add_eq_zero_left hn
-  have hp : F ![true, true, false] nucleonWord = -((3 : ℤ) • q false) := by
-    rw [nucleon_reading hF, hq]
-    simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, hu]
+  have hp : F uud nucleonWord = -((3 : ℤ) • q false) := by
+    rw [nucleon_reading hF, hq, sum_uud, hu]
     abel
   refine ⟨?_, ?_, fun s => ?_⟩
   · rw [hp, hu]; module
