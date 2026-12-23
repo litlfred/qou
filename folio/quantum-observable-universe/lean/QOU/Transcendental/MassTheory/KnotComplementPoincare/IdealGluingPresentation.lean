@@ -21,8 +21,11 @@ open QOU.Core.GeodesicHermitianMobius QOU.Core.QuaternionPoincare
 open QOU.Archimedean.KnotComplementVolume
 open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincareGlobalStep
 
-/-- **`prop:ideal-gluing-presentation`.** -/
-theorem ideal_gluing_presentation.{u} :
+universe u
+
+/-- **`prop:ideal-gluing-presentation`.** Closed walks, side and cycle relations give an isomorphism onto
+the group of the gluing; Riley's representations of `4₁` and `5₂` are injective. -/
+theorem ideal_gluing_presentation :
     (∀ (n : ℕ) [NeZero n] (D : PlacedIdealGluing n), D.Conditions →
       ∀ (H : Type u) [Group H] (φ : H →* SL2C) (p : Fin n → Fin 4 → H),
       (∀ i k, φ (p i k) = D.pair i k) →

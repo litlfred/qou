@@ -15,6 +15,7 @@
   "title": "The Borromean rings: two ideal octahedra over $\\mathbb{Z}[i]$ and volume $8G$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-artin-faithful-action",
+    "papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation",
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
   ],
