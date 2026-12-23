@@ -3502,8 +3502,10 @@ import QOU.BraidsAndKnots.GenBraid.BraidRelation
 import QOU.BraidsAndKnots.GenBraid.BraidLink
 import BraidKnotOctonion.Topology.PL.ConnectedSum.DirectedEdges
 import BraidKnotOctonion.Topology.PL.ConnectedSum.EdgeSystem
+import BraidKnotOctonion.Topology.PL.ConnectedSum.AffineIsotopy
 import BraidKnotOctonion.Topology.PL.ConnectedSum.ArcUnique
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Slide
+import BraidKnotOctonion.Topology.PL.ConnectedSum.SumUnique
 import BraidKnotOctonion.Topology.PL.ConnectedSum.StripArcs
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Basic
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.EdgeSystemFamily

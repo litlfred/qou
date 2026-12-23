@@ -456,29 +456,31 @@ theorem carries {p' q' : E} {R₀ : Set (E × E)} (hX : ArcSplit X R₀ s t p' q
 
 end ArcSplit
 
-/-- **A split link is its second summand with a small arc on it, whose closure is the first
-summand.** -/
-theorem PlaneSplit.hosts {M M₁ M₂ : PolygonalLink ℝ E} (h : PlaneSplit M M₁ M₂) :
-    Hosts M M₁ M₂ := by
-  obtain ⟨φ, c, p, q, A, B, hpq, hp, hq, hA, hB, e, e₁, e₂⟩ := h
-  -- an edge between `p` and `q` would lie in the plane
-  have flat : ∀ x y : E, x ≠ y → φ x = c → φ y = c → (x = p ∨ x = q) → (y = p ∨ y = q) →
-      (∀ z ∈ segment ℝ x y, φ z = c → z = p ∨ z = q) → False := by
-    intro x y hxy hx hy hx' hy' H
-    have hm := ArcSplit.mid x y
-    obtain ⟨m1, m2, -⟩ := openSegment_facts hxy hm
-    have hm' := openSegment_subset_segment ℝ _ _ hm
-    rcases H _ hm' (apply_segment hx hy hm') with g | g <;> rcases hx' with rfl | rfl <;>
-      rcases hy' with rfl | rfl
-    all_goals first
-      | exact hxy rfl
-      | exact m1 g
-      | exact m2 g
-  have hqA : (q, p) ∉ A := fun h => flat q p hpq.symm hq hp (Or.inr rfl) (Or.inl rfl)
+/-- A segment between `p` and `q` cannot meet the plane only in `p` and `q`. -/
+lemma not_flat (hp : φ p = c) (hq : φ q = c) {x y : E} (hxy : x ≠ y) (hx' : x = p ∨ x = q)
+    (hy' : y = p ∨ y = q) (H : ∀ z ∈ segment ℝ x y, φ z = c → z = p ∨ z = q) : False := by
+  have hx : φ x = c := by rcases hx' with rfl | rfl <;> assumption
+  have hy : φ y = c := by rcases hy' with rfl | rfl <;> assumption
+  have hm := ArcSplit.mid x y
+  obtain ⟨m1, m2, -⟩ := openSegment_facts hxy hm
+  have hm' := openSegment_subset_segment ℝ _ _ hm
+  rcases H _ hm' (apply_segment hx hy hm') with g | g <;> rcases hx' with rfl | rfl <;>
+    rcases hy' with rfl | rfl
+  all_goals first
+    | exact hxy rfl
+    | exact m1 g
+    | exact m2 g
+
+/-- **The lower part of a split link as an arc.** The arc is chosen before the upper part. -/
+theorem exists_arcSplit {M₁ : PolygonalLink ℝ E} {A : Set (E × E)} (hpq : p ≠ q) (hp : φ p = c)
+    (hq : φ q = c) (hA : ∀ e ∈ A, ∀ x ∈ segment ℝ e.1 e.2, φ x ≤ c ∧ (φ x = c → x = p ∨ x = q))
+    (e₁ : M₁.dedges = insert (q, p) A) :
+    ∃ (n : ℕ) (s t : Fin n → E), IsClosedArc M₁ s t p q ∧ ∀ (M : PolygonalLink ℝ E)
+      (B : Set (E × E)), (∀ e ∈ B, ∀ x ∈ segment ℝ e.1 e.2, c ≤ φ x ∧ (φ x = c → x = p ∨ x = q)) →
+      M.dedges = A ∪ B → ArcSplit M B s t p q φ c := by
+  have hqA : (q, p) ∉ A := fun h => not_flat hp hq hpq.symm (Or.inr rfl) (Or.inl rfl)
     fun z hz => (hA _ h z hz).2
-  have hpB : (p, q) ∉ B := fun h => flat p q hpq hp hq (Or.inl rfl) (Or.inr rfl)
-    fun z hz => (hB _ h z hz).2
-  have hAf : A.Finite := M.dedges_finite.subset (by rw [e]; exact subset_union_left)
+  have hAf : A.Finite := M₁.dedges_finite.subset (by rw [e₁]; exact subset_insert _ _)
   haveI := hAf.to_subtype
   obtain ⟨n, ⟨f⟩⟩ := Finite.exists_equiv_fin A
   let s : Fin n → E := fun i => (f.symm i).1.1
@@ -494,15 +496,25 @@ theorem PlaneSplit.hosts {M M₁ M₂ : PolygonalLink ℝ E} (h : PlaneSplit M M
     rw [e₁, hst]
   have hinj : Function.Injective fun i => (s i, t i) := fun i j h =>
     f.symm.injective (Subtype.ext h)
-  have H : ArcSplit M B s t p q φ c := by
-    refine ⟨?_, hp, hq, fun i => hA _ (f.symm i).2, fun e he x hx => ?_, by rw [e, hst, union_comm]⟩
-    · refine edgeSystem_of_dedges M₁ ?_ ((IsTangle.edgeSet_closed s t p q).trans hK.symm)
-      rintro (_ | i) (_ | j) h
-      · rfl
-      · exact absurd ((show (q, p) = (s j, t j) from h) ▸ (f.symm j).2) hqA
-      · exact absurd ((show (s i, t i) = (q, p) from h) ▸ (f.symm i).2) hqA
-      · exact congrArg some (hinj h)
-    · exact ⟨(hB e he x hx).1, fun h => (hB e he x hx).2 (apply_segment hp hq h)⟩
+  refine ⟨n, s, t, hK, fun M B hB e => ?_⟩
+  refine ⟨?_, hp, hq, fun i => hA _ (f.symm i).2, fun e he x hx => ?_, by rw [e, hst, union_comm]⟩
+  · refine edgeSystem_of_dedges M₁ ?_ ((IsTangle.edgeSet_closed s t p q).trans hK.symm)
+    rintro (_ | i) (_ | j) h
+    · rfl
+    · exact absurd ((show (q, p) = (s j, t j) from h) ▸ (f.symm j).2) hqA
+    · exact absurd ((show (s i, t i) = (q, p) from h) ▸ (f.symm i).2) hqA
+    · exact congrArg some (hinj h)
+  · exact ⟨(hB e he x hx).1, fun h => (hB e he x hx).2 (apply_segment hp hq h)⟩
+
+/-- **A split link is its second summand with a small arc on it, whose closure is the first
+summand.** -/
+theorem PlaneSplit.hosts {M M₁ M₂ : PolygonalLink ℝ E} (h : PlaneSplit M M₁ M₂) :
+    Hosts M M₁ M₂ := by
+  obtain ⟨φ, c, p, q, A, B, hpq, hp, hq, hA, hB, e, e₁, e₂⟩ := h
+  have hpB : (p, q) ∉ B := fun h => not_flat hp hq hpq (Or.inl rfl) (Or.inr rfl)
+    fun z hz => (hB _ h z hz).2
+  obtain ⟨n, s, t, hK, H⟩ := exists_arcSplit hpq hp hq hA e₁
+  replace H := H M B hB e
   obtain ⟨m, s', t', p', q', Y, K', hP, hY, hK', hcl, hS⟩ := ArcSplit.exists_placed (ι := Unit) (fun _ => H) hK
   have hC := (hS ()).carries hP H.rest rfl hpB e₂ (P := .closure M₁) ⟨K', hK', hcl⟩
   refine ⟨p, q, p', by rw [e₂]; exact Or.inl rfl, ?_, fun ε hε => ?_⟩
