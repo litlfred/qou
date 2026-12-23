@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-corrected",
+    "path": "folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-corrected"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ee93caed770d",
+          "ts": "b2ad7eaa79be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:20:39.820Z",
+        "reviewed_sha": "1a1226a067f683b5bac06d316031d62ffa314dd0",
+        "notes": "Read against BruhatField.leaves_are_cells 2026-12-23: image = tangent space of the cell, rank 4 len(w), cells connected, connected sets of constant rank lie in one cell; every n, all positive weights. A first reading found the clause on leaves only in prose; it is now proved. The Lean speaks of subsets of F_n, not of immersed manifolds, and the text gives that step."
+      }
+    ]
+  }
+}
