@@ -1,11 +1,12 @@
 ---
-# qou-rdbx
+$schema: bean/1.0.0
 title: 'Correct, then prove, the rigid dualizing complex of O_q(SU(2)) (ex:rigid-dualizing-brings)'
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-23T03:30:00Z
 updated_at: 2026-12-23T03:30:00Z
+parent: qou-pcit
 ---
 
 Found 2026-12-23 while proving `thm:dual-rigid-bimodule` (qou-rdcx). The example contradicts the definition it interprets:
