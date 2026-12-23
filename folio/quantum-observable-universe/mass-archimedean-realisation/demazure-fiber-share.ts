@@ -4,10 +4,10 @@ export default remark({
   label: "rem:demazure-fiber-share",
   title: "The Demazure-fiber functional below the longest element: a $q$-weighted share",
   interprets: "prop:demazure-fiber-markov-trace",
-  uses: ["prop:demazure-fiber-markov-trace", "prop:demazure-standard-columns"],
-  cites: ["kashiwara1990-duke", "fulton-harris1991"],
+  uses: ["prop:demazure-fiber-markov-trace", "prop:demazure-standard-columns", "prop:demazure-character-formula"],
   tags: ["demazure", "crystal", "markov-trace"],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Demazure's character formula is proved (prop:demazure-character-formula), so nothing in this remark is cited any more. The dimension of the irreducible module V(lambda) is replaced by the rank of V_{w_0}(lambda)." },
     { kind: "status", date: "2026-12-23", body: "The share in (0,1], its monotonicity and the count at q = 1 are now proved (prop:demazure-standard-columns). Still cited: Demazure's character formula, which reads the count as the dimension of the Demazure module." },
     {
       kind: "status",

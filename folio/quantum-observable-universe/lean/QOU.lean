@@ -322,6 +322,15 @@ import HeckeTemperleyLieb.AlternantWalk
 import HeckeTemperleyLieb.DemazureFiberTrace
 import HeckeTemperleyLieb.DemazureStandardColumns
 import HeckeTemperleyLieb.DemazureTableaux
+import HeckeTemperleyLieb.StandardMonomial.Cell
+import HeckeTemperleyLieb.StandardMonomial.Character
+import HeckeTemperleyLieb.StandardMonomial.Count
+import HeckeTemperleyLieb.StandardMonomial.Exchange
+import HeckeTemperleyLieb.StandardMonomial.Independent
+import HeckeTemperleyLieb.StandardMonomial.Integral
+import HeckeTemperleyLieb.StandardMonomial.Minor
+import HeckeTemperleyLieb.StandardMonomial.Spanning
+import HeckeTemperleyLieb.StandardMonomial.Straighten
 import HeckeTemperleyLieb.A3BranchingModulusReflection
 import HeckeTemperleyLieb.AxialDistanceBound
 import HeckeTemperleyLieb.BallotNumbers

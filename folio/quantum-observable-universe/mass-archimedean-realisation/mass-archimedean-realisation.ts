@@ -560,6 +560,8 @@ export default chapter({
         "demazure-fiber-markov-trace-proof",
         "demazure-standard-columns",
         "demazure-standard-columns-proof",
+        "demazure-character-formula",
+        "demazure-character-formula-proof",
         "demazure-fiber-share",
         "wenzl-bridge-jimbo-model",
         "wenzl-bridge-jimbo-model-proof",
