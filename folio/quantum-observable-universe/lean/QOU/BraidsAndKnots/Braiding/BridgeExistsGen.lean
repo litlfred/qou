@@ -5,7 +5,7 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.Topology.PL.Braiding.BridgeAssemble
 import BraidKnotOctonion.Topology.PL.Braiding.BridgeEmpty
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollRefine
-import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgePathIsotopy
+import QOU.BraidsAndKnots.Braiding.BridgePathClosure
 import QOU.BraidsAndKnots.Braiding.BridgePhaseClosure
 import QOU.BraidsAndKnots.Braiding.ExistsBraided
 

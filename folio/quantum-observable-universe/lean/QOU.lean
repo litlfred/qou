@@ -3576,7 +3576,9 @@ import BraidKnotOctonion.Topology.PL.Braiding.BridgeLift
 import BraidKnotOctonion.Topology.PL.Braiding.BridgeInsert
 import BraidKnotOctonion.Topology.PL.Braiding.BridgePath
 import BraidKnotOctonion.Topology.PL.Braiding.BridgeTarget
-import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgePathIsotopy
+import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgeDirPathCont
+import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgeDatPathCont
+import QOU.BraidsAndKnots.Braiding.BridgePathClosure
 import BraidKnotOctonion.Topology.PL.Braiding.BridgeAssemble
 import QOU.BraidsAndKnots.Braiding.BridgeExistsGen
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
