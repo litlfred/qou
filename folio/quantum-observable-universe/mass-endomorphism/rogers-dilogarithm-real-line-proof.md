@@ -8,7 +8,7 @@ $$
 $$
 so the right side at $x$ equals $-L(u)$, which is the definition of $L(x)$.
 
-*The range $x > 1$.* Now $1 - x$ is negative and $\mathrm{Li}_2(x)$ is a value on the cut. The integral that defines it still converges, because its integrand has only a logarithmic singularity, at $s = 1/x$. Only real parts are needed. Put $a = \log x$ and $b = \log(x-1)$, the real part of $\log(1-x)$. For $u = 1/x$ we have $\log u = -a$ and $\log(1-u) = b - a$. The inversion identity on the cut is $\mathrm{Re}\,\mathrm{Li}_2(x) + \mathrm{Li}_2(u) = \tfrac{\pi^2}{3} - \tfrac12 a^2$ \cite{lewin1981}. The right side at $x$ plus $L(u)$ is
+*The range $x > 1$.* Now $1 - x$ is negative and $\mathrm{Li}_2(x)$ is a value on the cut. The integral that defines it still converges, because its integrand has only a logarithmic singularity, at $s = 1/x$. Only real parts are needed. Put $a = \log x$ and $b = \log(x-1)$, the real part of $\log(1-x)$. Put $u = 1/x$; then $\log u = -a$ and $\log(1-u) = b - a$. The inversion identity on the cut is $\mathrm{Re}\,\mathrm{Li}_2(x) + \mathrm{Li}_2(u) = \tfrac{\pi^2}{3} - \tfrac12 a^2$ \cite{lewin1981}. The right side at $x$ plus $L(u)$ is
 $$
 \tfrac{\pi^2}{3} - \tfrac12 a^2 + \tfrac12 ab - \tfrac12 a\,(b-a) = \tfrac{\pi^2}{3} ,
 $$

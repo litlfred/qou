@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/rem-pbw-freeness",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:pbw-freeness",
+  "kind": "remark",
+  "title": "Remark (Freeness is necessary)",
+  "uses": [
+    "papers/leitner2005-formal-groups/blocks/cor-pbw"
+  ],
+  "cites": [
+    "references/cohn1963"
+  ],
+  "tags": [
+    "pbw",
+    "counterexample"
+  ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.PBWFreeness.iota_not_injective",
+  "text": "pbw-freeness.md",
+  "provenance": "authored"
+}

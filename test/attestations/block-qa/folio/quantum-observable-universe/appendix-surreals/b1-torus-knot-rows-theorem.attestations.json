@@ -39,6 +39,24 @@
         "severity": "major",
         "evidence": "appendix-surreals/b1-torus-knot-rows-theorem.md:1 'Every torus-knot row of [GS-depth ...] is theorem-level' vs lean/QOU/Observations/B1TorusKnotRowsTheorem.lean:20 'b1_holds : ℕ → ℕ → Prop' and :35-37 'theorem b1_torus_knot_rows [ctx : B1TorusKnotRowsContext] : ∀ r s : ℕ, Nat.Coprime r s → 2 ≤ r → 2 ≤ s → ctx.b1_holds r s := ctx.b1_from_tate_rationality ctx.h_bloch_suslin ctx.h_garoufalidis_le'",
         "notes": "Lean b1_torus_knot_rows (QOU/Observations/B1TorusKnotRowsTheorem.lean:35, sorry-free) applies the class field b1_from_tate_rationality to the class's own witness fields; b1_holds is an opaque ℕ → ℕ → Prop, so the theorem has no content about torus knots (Vol = 0 in P_2/P_1, CS ∈ pi^2·Q ⊂ P_2, Kashaev–Tirkkonen). It also cites Garoufalidis–Lê where the narrative uses Kashaev–Tirkkonen. Fix: formalise the checkable part concretely (e.g. the CS rational factor -(p^2-1)(q^2-1)/(24pq) for the six knots, and pi^2 = -(i·pi)^2 as a product of two depth-1 periods in whatever period-filtration type exists), and cite the Seifert-fibred/volume and Kashaev–Tirkkonen inputs via provedIn, or demote to a conjecture with a bean."
+      },
+      {
+        "field_hash": {
+          "md": "f18ade1e46f0",
+          "ts": "03cb1a7dc7fb",
+          "lean": "1ba5a8294ffe",
+          "lean_statement": "0544a8c3600a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:torus-knot-rows-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:02:41.426Z",
+        "reviewed_sha": "9783f77a64137fd406d3ae2a65ff3af6e161476c",
+        "evidence": "Two independent readers. Table, component pairing, Kashaev-Tirkkonen phases and the sign at meridian trace -2 were recomputed from the cited papers; the volume, Chern-Simons and growth items match the hypotheses and conclusions of b1_torus_knot_rows. Hypotheses are satisfiable; placement in step 2 is proved. Standard axioms only.",
+        "notes": "The second reader's wording corrections were applied afterwards by the author agent; the claims and the Lean did not change after that reading."
       }
     ],
     "proof-statement-integrity": [

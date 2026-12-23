@@ -1,3 +1,5 @@
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 3))
 import itertools, sys, time
 from fractions import Fraction as F
 from sympy import Rational
@@ -87,7 +89,7 @@ def ideal_rows():
     return rws
 def is_piv(m): return all((i, i) in m for i in range(NG))
 import pickle, os as _o, shutil
-RK='/home/user/qou/computations/probes/qpw_haar/S%s_N%s.red.ckpt' % (_o.environ['NG'], sys.argv[2])
+RK=_os_rr.path.join(_REPO, 'computations/probes/qpw_haar/S%s_N%s.red.ckpt') % (_o.environ['NG'], sys.argv[2])
 MIR='/mnt/project-files/qpw_ckpt'
 def mirror(path):
     try:
@@ -141,7 +143,7 @@ def add(r, rhs=0):
             return
     if rhs: print("INCONSISTENT mod p")
 import pickle, os as _os
-CK='/home/user/qou/computations/probes/qpw_haar/S%s_N%s.ckpt' % (_os.environ['NG'], sys.argv[2])
+CK=_os_rr.path.join(_REPO, 'computations/probes/qpw_haar/S%s_N%s.ckpt') % (_os.environ['NG'], sys.argv[2])
 if not _os.path.exists(CK) and _os.path.exists(MIR + '/S%s_N%s.ckpt' % (_os.environ['NG'], sys.argv[2])): shutil.copy(MIR + '/S%s_N%s.ckpt' % (_os.environ['NG'], sys.argv[2]), CK)
 skip=0
 if _os.path.exists(CK):
