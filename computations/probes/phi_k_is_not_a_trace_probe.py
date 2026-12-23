@@ -75,12 +75,12 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 50
 
 from qou_substrate.constants import q_at  # noqa: E402
 
 Q = q_at(45)
-EXACT = mp.mpf("1e-40")
+with mp.workdps(max(50, mp.mp.dps)):
+    EXACT = mp.mpf("1e-40")
 
 
 def qint(k: int) -> mp.mpf:
@@ -146,6 +146,11 @@ def depth(lam) -> int:
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     checks: list[tuple[str, bool, str]] = []
 
     # ---- A. the constraint annihilates every stratum of depth >= 2 --------

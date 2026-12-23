@@ -146,7 +146,6 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 50
 ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li")]
 
 
@@ -159,6 +158,11 @@ def ame():
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     assertions = []
     print("t7qv — the pn writhe is not an exponent")
     q0 = Q_MP

@@ -134,11 +134,15 @@ def _agree_digits(a, b):
 
 
 def main() -> int:
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     if os.environ.get("QOU_Q0_SHADOW"):
         print("QOU_Q0_SHADOW is set: this probe certifies the canonical pin only.")
         return 2
 
-    mp.mp.dps = WORK_DPS
     vol = C.vol_4_1_at(WORK_DPS + 10)
     ratio_str = C.MASS_RATIO_P_E_STR
     ratio = mp.mpf(ratio_str)

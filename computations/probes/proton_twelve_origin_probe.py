@@ -49,40 +49,40 @@ def tr(x): return sp.simplify(sum(c*trw(w) for w,c in x.items()))
 
 import mpmath as mpm
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
-mpm.mp.dps = 70
-zD = q**3/(q**2+1)
-qf3 = (q**2+1+q**-2)*(q+1/q)
-def F_of(letters):
-    return sp.simplify(tr(word(letters)).subs(z,zD)*qf3/q**3)
-Fbor = F_of([(0,1),(1,-1)]*3)
-Fe   = F_of([(0,1),(1,1),(0,1)])
-FX   = F_of([(0,1),(1,-1)])
-print("F_Bor(1) =", sp.limit(Fbor,q,1), " F_e(1) =", sp.limit(Fe,q,1), " F_X(1) =", sp.limit(FX,q,1))
-print("tr_M(e) =", sp.factor(tr(word([(0,1),(1,1),(0,1)])).subs(z,zD)))
-# C1: Laurent expansion of 2 F_Bor / hbar^2 in hbar  (q = 1/(1-u), u = hbar)
-u=sp.symbols('u')
-ser = sp.series((2*Fbor/((1-1/q)**2)).subs(q,1/(1-u)), u, 0, 2)
-print("C1: 2F/hbar^2 =", ser, "  (times Vol for T/m_e)")
-# C1b: h^2-expansion coefficients of F_Bor, F_e
-hh=sp.symbols('hh')
-def h2coef(F):
-    # F at q=1+e, series in e then convert: report d/d(h^2) at q=1
-    e=sp.symbols('e'); s=sp.series(F.subs(q,1+e),e,0,3).removeO()
-    return sp.nsimplify(s.coeff(e,0)), sp.nsimplify(s.coeff(e,1)), sp.nsimplify(s.coeff(e,2))
-print("F_Bor series in (q-1):", h2coef(Fbor)); print("F_e series in (q-1):", h2coef(Fe))
-# C3: q*tr(V3_A) closed form on proton weight space from the Lean theorem
-trV3A = (q**12-3*q**10+3*q**8-5*q**6+3*q**4-3*q**2+1)/q**6
-print("C3: q*tr(V3_A) at q=1:", sp.limit(q*trV3A,q,1), " series:", h2coef(q*trV3A))
-# numbers at q0 (muon pin, CODATA 2022)
-me = mpm.mpf('0.51099895069'); r_mu = mpm.mpf('206.7682827'); r_p = mpm.mpf(_codata_value("proton-electron mass ratio"))
-Vol = 2*mpm.clsin(2, mpm.pi/3)
-# Vol/(1-1/x)^2 = r_mu (the measured CODATA ratio) in closed form: x = 1/(1 - sqrt(Vol/r_mu))
-q0 = 1/(1 - mpm.sqrt(Vol/r_mu))
-Fb0 = sp.lambdify(q, Fbor, 'mpmath')(q0); Fe0 = sp.lambdify(q, Fe, 'mpmath')(q0)
-R30 = sp.lambdify(q, q*trV3A, 'mpmath')(q0)
-T = 2*r_mu*Fb0   # tower / m_e
-print("q0(muon) =", mpm.nstr(q0,25), " h^2 =", mpm.nstr((q0-1/q0)**2,8))
-print("T/m_e =", mpm.nstr(T,20), " c_req = T - mp/me =", mpm.nstr(T-r_p,15))
-for name,c in [("12",mpm.mpf(12)),("2F_Bor(q0)",2*Fb0),("4F_e(q0)",4*Fe0),("-4 q tr V3A(q0)",-4*R30)]:
-    mpp = T - c
-    print(f"{name:18s} c={mpm.nstr(c,12):>16s}  m_p resid ppb = {mpm.nstr((mpp-r_p)/r_p*10**9,8):>14s}  dm_n (MeV) vs c=12: {mpm.nstr(-(c-12)*me,8)}")
+with mpm.workdps(max(70, mpm.mp.dps)):
+    zD = q**3/(q**2+1)
+    qf3 = (q**2+1+q**-2)*(q+1/q)
+    def F_of(letters):
+        return sp.simplify(tr(word(letters)).subs(z,zD)*qf3/q**3)
+    Fbor = F_of([(0,1),(1,-1)]*3)
+    Fe   = F_of([(0,1),(1,1),(0,1)])
+    FX   = F_of([(0,1),(1,-1)])
+    print("F_Bor(1) =", sp.limit(Fbor,q,1), " F_e(1) =", sp.limit(Fe,q,1), " F_X(1) =", sp.limit(FX,q,1))
+    print("tr_M(e) =", sp.factor(tr(word([(0,1),(1,1),(0,1)])).subs(z,zD)))
+    # C1: Laurent expansion of 2 F_Bor / hbar^2 in hbar  (q = 1/(1-u), u = hbar)
+    u=sp.symbols('u')
+    ser = sp.series((2*Fbor/((1-1/q)**2)).subs(q,1/(1-u)), u, 0, 2)
+    print("C1: 2F/hbar^2 =", ser, "  (times Vol for T/m_e)")
+    # C1b: h^2-expansion coefficients of F_Bor, F_e
+    hh=sp.symbols('hh')
+    def h2coef(F):
+        # F at q=1+e, series in e then convert: report d/d(h^2) at q=1
+        e=sp.symbols('e'); s=sp.series(F.subs(q,1+e),e,0,3).removeO()
+        return sp.nsimplify(s.coeff(e,0)), sp.nsimplify(s.coeff(e,1)), sp.nsimplify(s.coeff(e,2))
+    print("F_Bor series in (q-1):", h2coef(Fbor)); print("F_e series in (q-1):", h2coef(Fe))
+    # C3: q*tr(V3_A) closed form on proton weight space from the Lean theorem
+    trV3A = (q**12-3*q**10+3*q**8-5*q**6+3*q**4-3*q**2+1)/q**6
+    print("C3: q*tr(V3_A) at q=1:", sp.limit(q*trV3A,q,1), " series:", h2coef(q*trV3A))
+    # numbers at q0 (muon pin, CODATA 2022)
+    me = mpm.mpf('0.51099895069'); r_mu = mpm.mpf('206.7682827'); r_p = mpm.mpf(_codata_value("proton-electron mass ratio"))
+    Vol = 2*mpm.clsin(2, mpm.pi/3)
+    # Vol/(1-1/x)^2 = r_mu (the measured CODATA ratio) in closed form: x = 1/(1 - sqrt(Vol/r_mu))
+    q0 = 1/(1 - mpm.sqrt(Vol/r_mu))
+    Fb0 = sp.lambdify(q, Fbor, 'mpmath')(q0); Fe0 = sp.lambdify(q, Fe, 'mpmath')(q0)
+    R30 = sp.lambdify(q, q*trV3A, 'mpmath')(q0)
+    T = 2*r_mu*Fb0   # tower / m_e
+    print("q0(muon) =", mpm.nstr(q0,25), " h^2 =", mpm.nstr((q0-1/q0)**2,8))
+    print("T/m_e =", mpm.nstr(T,20), " c_req = T - mp/me =", mpm.nstr(T-r_p,15))
+    for name,c in [("12",mpm.mpf(12)),("2F_Bor(q0)",2*Fb0),("4F_e(q0)",4*Fe0),("-4 q tr V3A(q0)",-4*R30)]:
+        mpp = T - c
+        print(f"{name:18s} c={mpm.nstr(c,12):>16s}  m_p resid ppb = {mpm.nstr((mpp-r_p)/r_p*10**9,8):>14s}  dm_n (MeV) vs c=12: {mpm.nstr(-(c-12)*me,8)}")
