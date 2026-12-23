@@ -9,6 +9,8 @@ the Bloch–Wigner function and its vanishing on `ℝ`, and the limit of the con
 
 set_option autoImplicit false
 
+universe u v
+
 open Finset Filter Topology QOU.MassTheory.ConeJacksonVolume QOU.Archimedean.FiveTermProof
 open QOU.Archimedean.HyperbolicManifoldVolume QOU.Archimedean.KnotComplementVolume
 
@@ -16,7 +18,7 @@ namespace QOU.MassTheory.ConeSumFigureEight
 
 /-- **The figure-eight volume as a double Jackson sum over a cone.** -/
 theorem cone_sum_figure_eight_volume :
-    (∀ (R M : Type) [CommRing R] [AddCommGroup M] (p : R) (F : R → M) (N : ℕ),
+    (∀ (R : Type u) (M : Type v) [CommRing R] [AddCommGroup M] (p : R) (F : R → M) (N : ℕ),
       ∑ a ∈ range N, ∑ b ∈ range N, jacksonDiff p (jacksonDiff p F) (p ^ (a + b))
         = F 1 - 2 • F (p ^ N) + F (p ^ (2 * N))) ∧
     (Continuous blochD ∧ ∀ r : ℝ, blochD (r : ℂ) = 0) ∧

@@ -7,7 +7,8 @@ $\Delta_p(\Delta_p F)(p^{a+b}) = (\Delta_p F)(p^{a+b}) - (\Delta_p F)(p^{a+b+1})
 $(\Delta_p F)(p^a) - (\Delta_p F)(p^{a+N})$. The two parts telescope again over $a < N$, to $F(1) - F(p^N)$ and
 $F(p^N) - F(p^{2N})$. Their difference is the right side.
 
-*Item 2.* Away from $0$ and $1$, the function $D$ is differentiable, so it is continuous there. For $\lvert z \rvert < 1$ and $z \neq 0$,
+*Item 2.* Away from $0$ and $1$, the function $D$ is differentiable, so it is continuous there: the two terms of the formula below jump
+across the cut $(1, \infty)$, and the jumps cancel \cite{zagier-dilogarithm}. For $\lvert z \rvert < 1$ and $z \neq 0$,
 $$
   D(z) = \mathrm{Im}\, \mathrm{Li}_2(z) + \arg(1 - z) \log \lvert z \rvert .
 $$
