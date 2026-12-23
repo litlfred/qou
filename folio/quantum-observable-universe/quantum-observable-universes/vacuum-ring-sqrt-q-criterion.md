@@ -6,4 +6,4 @@ Let $k$ be the [vacuum ring](#cor:vacuum-ring), a commutative ring with loop val
 4. At the Kauffman loop value $\delta = -A^2 - A^{-2}$, the element $-A^2$ satisfies the aether relation, and $\delta + 2 = -(A - A^{-1})^2$, $\delta - 2 = -(A + A^{-1})^2$.
 5. At $A = 2$ over $k = \mathbb{Q}$, so $\delta = -17/4$, the aether ring has no square root of $q$.
 
-Item 2 is a condition on the vacuum ring alone, over any commutative ring. The braiding of a model [supplies such a square root](#thm:vacuum-ring-sqrt-q) for its parameter $q$. The loop value is then $-(q + q^{-1})$.
+Item 2 is a condition on the vacuum ring alone, over any commutative ring. The braiding of a model [supplies a square root](#thm:vacuum-ring-sqrt-q) of its parameter $q$. There $q + q^{-1}$ is minus the loop value of the cup and the cap, so the criterion applies with $\delta = q + q^{-1}$ and not with that loop value.

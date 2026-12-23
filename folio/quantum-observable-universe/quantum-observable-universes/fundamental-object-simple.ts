@@ -1,12 +1,21 @@
-import { conjecture } from "../../schema/builders";
+import { theorem } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:fundamental-object-simple",
+export default theorem({
+  label: "thm:fundamental-object-simple",
   title: "The fundamental object is simple (former named choice N68)",
-  uses: ["def:quantum-observable-universe", "def:fundamental-object", "def:quantum-universe", "def:quantum-universe-model", "thm:braiding-naturality-simplicity-and-euler-divided-powers"],
+  proofs: ["prf:fundamental-object-simple"],
+  lean: { ref: "qou:QOU.QuantumObservableUniverses.fundamental_object_simple",
+    validation: "not_checked",
+  },
+  uses: ["def:quantum-observable-universe", "def:fundamental-object", "thm:fusion-from-simple-fundamental-object"],
   cites: ["wigner1939"],
-  tags: ["fundamental-object", "fusion", "named-choice", "conditional"],
+  tags: ["fundamental-object", "fusion", "named-choice", "braiding"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Proved over any commutative ring in which q^2 - 1 is not a zero divisor; the counting ring may have zero divisors. Lean: MathlibExt/QuantumSL2/SimpleEnd.lean. The remarks on what it needs are in QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean (faithful_on_end_of_faithful_on_end_tensor, n68_jet_counterexample).",
+    },
     {
       kind: "status",
       date: "2026-12-17",

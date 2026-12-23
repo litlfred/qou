@@ -184,6 +184,7 @@ export default chapter({
         "tannaka-krein-equivalence-proof",
         "hilbert-series-vertex-weight",
         "fundamental-object-simple",
+        "fundamental-object-simple-proof",
         "q-chiral-root-of-vacuum-loop",
         "vacuum-loop-extension",
         "vacuum-loop-extension-proof",
