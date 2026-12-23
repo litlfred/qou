@@ -32,11 +32,27 @@ the word picture of `W`. No two strands meet at any `t` (`stabBraid_distinct`).
 
 * `GenBraid.wordPos_stabW_le`, `GenBraid.wordPos_stabW_tail` — the word picture of `W`.
 * `GenBraid.stabBraid_distinct` — **no two strands meet at any `t ∈ [0, 1]`.**
+* `GenBraid.stabBraid_zero` — at `t = 0` the family is the word picture of `W`.
+* `GenBraidZ.ext`, `GenBraidZ.genClosure_congr` — a lifted braid is determined by its data.
 
 No `sorry`, no axiom, no empirical input.
 -/
 
 namespace QOU.MathlibExt.PL
+
+namespace GenBraidZ
+
+variable {n K : ℕ}
+
+theorem ext {B B' : GenBraidZ n K} (hx : B.x = B'.x) (hpos : B.pos = B'.pos)
+    (hperm : B.perm = B'.perm) (hζ : B.ζ = B'.ζ) : B = B' := by
+  cases B; cases B'; simp only at hx hpos hperm hζ; subst hx hpos hperm hζ; rfl
+
+lemma genClosure_congr {B B' : GenBraidZ n K} (h : B = B') (hB : B.Distinct) (hB' : B'.Distinct) :
+    B.genClosure hB = B'.genClosure hB' := by
+  subst h; rfl
+
+end GenBraidZ
 
 namespace GenBraid
 
@@ -440,6 +456,19 @@ theorem stabBraid_distinct {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     · rw [other_lerp w b hp1 hp2 hi, other_lerp w b hp1' hp2' hi] at hy
       have : lvl (endOld w p) = lvl (endOld w p') := by linarith
       exact (endPerm (inclW w)).injective (lvl_injective this)
+
+/-- **At `t = 0` the family is the word picture of the stabilised word.** -/
+lemma stabBraid_zero :
+    stabBraid w b 0 ⟨le_rfl, zero_le_one⟩ = (geomBraid (stabW w b)).toZ := by
+  have hpos : (stabBraid w b 0 ⟨le_rfl, zero_le_one⟩).pos = (geomBraid (stabW w b)).toZ.pos := by
+    funext p j
+    show stabPos w b 0 p j.val = wordPos (stabW w b) p j.val
+    simp [stabPos]
+  have hζ : (stabBraid w b 0 ⟨le_rfl, zero_le_one⟩).ζ = (geomBraid (stabW w b)).toZ.ζ := by
+    funext r
+    show (if r = nN then 0 * hgt (k := k) b else 0) = 0
+    simp
+  exact GenBraidZ.ext rfl hpos rfl hζ
 
 end GenBraid
 

@@ -19,7 +19,6 @@ of `stabBraid w b 1`, in which the new strand and its closing arc lie at height 
 
 ## What is a THEOREM here
 
-* `GenBraid.stabBraid_zero` — at `t = 0` the family is the word picture of `W`.
 * `GenBraid.closureLink_stab_lift` — **the closure of `W` is Δ-equivalent to the closure of
   the lifted braid.**
 
@@ -29,38 +28,12 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.MathlibExt.PL
 
-namespace GenBraidZ
-
-variable {n K : ℕ}
-
-theorem ext {B B' : GenBraidZ n K} (hx : B.x = B'.x) (hpos : B.pos = B'.pos)
-    (hperm : B.perm = B'.perm) (hζ : B.ζ = B'.ζ) : B = B' := by
-  cases B; cases B'; simp only at hx hpos hperm hζ; subst hx hpos hperm hζ; rfl
-
-lemma genClosure_congr {B B' : GenBraidZ n K} (h : B = B') (hB : B.Distinct) (hB' : B'.Distinct) :
-    B.genClosure hB = B'.genClosure hB' := by
-  subst h; rfl
-
-end GenBraidZ
 
 namespace GenBraid
 
 open QOU.BraidKnot QOU.Knot.BraidClosure GeomBraid
 
 variable {k : ℕ} (w : BraidWord (k + 1)) (b : Bool)
-
-/-- **At `t = 0` the family is the word picture of the stabilised word.** -/
-lemma stabBraid_zero :
-    stabBraid w b 0 ⟨le_rfl, zero_le_one⟩ = (geomBraid (stabW w b)).toZ := by
-  have hpos : (stabBraid w b 0 ⟨le_rfl, zero_le_one⟩).pos = (geomBraid (stabW w b)).toZ.pos := by
-    funext p j
-    show stabPos w b 0 p j.val = wordPos (stabW w b) p j.val
-    simp [stabPos]
-  have hζ : (stabBraid w b 0 ⟨le_rfl, zero_le_one⟩).ζ = (geomBraid (stabW w b)).toZ.ζ := by
-    funext r
-    show (if r = nN then 0 * hgt (k := k) b else 0) = 0
-    simp
-  exact GenBraidZ.ext rfl hpos rfl hζ
 
 /-- **The closure of the stabilised word is Δ-equivalent to the closure of the lifted braid.** -/
 theorem closureLink_stab_lift :
