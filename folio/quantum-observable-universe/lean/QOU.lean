@@ -5966,6 +5966,7 @@ import QOU.Transcendental.MathlibExt.QGevreyOrder.TermCoeffLe
 import QOU.Transcendental.MathlibExt.QGevreyOrder.ThetaEqHalfGsBridge
 import QOU.Transcendental.MathlibExt.FaddeevIntegral
 import QOU.Transcendental.MathlibExt.InjectionStrongLaw
+import QOU.Transcendental.MathlibExt.MobiusEnergy
 import QOU.Transcendental.MathlibExt.RamanujanMaster.GrowthConditionSharp
 import QOU.Transcendental.MathlibExt.RatioEntireOfSameDivisor
 import QOU.Transcendental.MathlibExt.RigidityReductionScope
