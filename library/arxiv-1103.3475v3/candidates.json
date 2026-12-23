@@ -127,9 +127,16 @@
    "block_id": "thm-sec-005-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/thm-sec-005-01",
    "claim_id": "arxiv-1103.3475v3#theorem:3.1",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean:equivSymplectic",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean:equivSkewAdjoint",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean:equivSkewAdjoint_gen",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTwo.lean:nonempty_equiv_symplectic_iff"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every commutative ring in which 2 is invertible (the paper has the real numbers), and for any alternating form on a free module of rank 2n with a path of vectors. For n at least 2 the condition on 2 is necessary (nonempty_equiv_symplectic_iff).",
+   "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "lemma",
@@ -150,9 +157,17 @@
    "block_id": "lem-sec-005-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/lem-sec-005-01",
    "claim_id": "arxiv-1103.3475v3#lemma:3.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean:lemma_3_2",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean:two_mul_finrank",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean:basis",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean:basis_apply",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieAlgebra.lean:span_chainOf"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every number m of generators, with rank m(m+1)/2, over every nonzero commutative ring in which 2 is invertible; the iterated brackets of consecutive generators form a basis.",
+   "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "theorem",
