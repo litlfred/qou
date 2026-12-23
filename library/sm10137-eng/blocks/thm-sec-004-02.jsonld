@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/sec-004-5-a-link-between-the-bessel-operator-and-the-det.md (p. 7-10)",
     "claim_id": "sm10137-eng#theorem:3",
-    "lean_status": "proved-here"
+    "lean_status": "doc-cited-in-lean-unlinked-claim"
   }
 }
