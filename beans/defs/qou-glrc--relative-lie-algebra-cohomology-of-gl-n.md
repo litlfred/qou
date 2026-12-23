@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:25:00Z
-updated_at: 2026-12-23T03:00:00Z
+updated_at: 2026-12-23T06:10:00Z
 parent: qou-g7f9
 ---
 
@@ -83,9 +83,27 @@ Axioms: propext, Classical.choice, Quot.sound. No sorry. Slices 11 to 17 are not
 - For the rational Hurewicz step (list A of the Milnor-Moore plan, items A1 and A2), local branch `kan-homotopy`, bundle in the project files, `borel-rank-lean/kan/`: `MathlibExt/KanComplex/HomotopyGroup.lean` (`SSet.KanPi`, a group, commutative from degree 2), `FaceRelation.lean` (`SSet.KanPi.prod_faces`, the homotopy addition theorem), `HurewiczReduced.lean` (`SSet.Hurewicz.homologyEquiv`: for a Kan complex with one simplex of dimension m - 1, m >= 2, cycles modulo boundaries of degree m with coefficients in any ring k are k tensor pi_m).
 - Not done there: the reduction of an (m-1)-connected Kan complex to that case, m = 1 with abelian pi_1, `HornFilling` from Mathlib's `KanComplex`, and the long exact sequence for a free action of a simplicial group.
 
+## 2026-12-23 — Hurewicz and rational Whitehead for Kan complexes; slice 18
+
+Local branches, only in git bundles in the project files, `borel-rank-lean/`. None is in a pull request.
+
+- `kan/kan-homology.bundle` (branch `kan-homology`, on `claude/project-thread-zdegiz` and `claude/project-thread-7txkb2`), all in `MathlibExt/KanComplex/` unless named:
+  - `Hurewicz` (`SSet.hurewicz_bijective`, any ring, every connected Kan complex with pi_1 .. pi_(m-1) = 0, m >= 2), `Fibration` (long exact sequence), `SimplicialGroup` (Moore's theorem, principal fibrations).
+  - `PrincipalHomology`, `PrincipalComparison`: `IsPrincipal.bijective_of_quotient` (comparison over a homomorphism of simplicial groups), `IsPrincipal.bijective_quotient` (descent). Commutative semisimple coefficients.
+  - `EilenbergMacLane`, `EilenbergMacLaneHomotopy`, `EilenbergMacLaneHomology`: K(A, m) by cocycles; `EM.bijective_map`: torsion kernel and cokernel give an isomorphism on rational homology, m > 0.
+  - `KillHomotopy`, `RationalWhitehead`: `SSet.bijective_pi_of_homology`. A map of simply connected Kan complexes that is an isomorphism on homology with coefficients in a commutative semisimple Q-algebra k is one on k tensor pi_j, j >= 2. It replaces items A6 and A7 of the Milnor-Moore plan.
+  - `MathlibExt/`: `HomologyOfCycles`, `ResolutionHomology`, `FibrePowers`, `ResolutionComparison`, `ProductHomology`, `TorsionQuotient`, `TorsionIso`.
+- `bridge/slice18.bundle`: the step from the counts at the places to `HermitianSquares.unitaryInvariants`, on main.
+
+  - A9 of the Milnor-Moore plan: `MathlibExt/SimplicialModuleHomology` (`SimplicialModule.exists_homologyMap_eq`, `exists_homology`).
+  - A11: `MathlibExt/PrimitiveElementary` (`KTheory.primitiveHomologyEquiv`): for n >= 2 the primitive parts of H_n(E(R); k) and H_n(GL(R); k) agree, every ring R, k a commutative semisimple Q-algebra. It rests on `KanComplex/GroupExtension` and `GroupExtensionHomology` (extensions with the same quotient), `HomologyConjugate` (`homologyMap_eq_of_conj`), `BlockEmbedding` (`exists_blockSum_conj`: block sums along two injections are conjugate on finite sets by an element of E(R)), `PrimitiveProduct`, `PrimitiveExtension`, `FreeSubgroupFiniteIndex`.
+
+Axioms: propext, Classical.choice, Quot.sound. No sorry. `kan-homology` at 7ed8168df8 passes lint, the KG check and the local-classical ratchet; the full strangler run is not finished. `KanComplex/FiniteCovering` proves conjugation invariance and the finite index step by homotopies and a transfer on simplices, so no equality of group elements is decided. Slice 18 (64e6a1d2cf, now on `claude/project-thread-uq78o9`) passes the KG check; its strangler run is not finished.
+
 What is left:
 
 - [x] Merge of PR 17904.
-- [ ] A card, then a second pull request, for slices 11 to 16. It also adds the modules of both pull requests to `QOU.lean`.
+- [ ] The answer to the card of 05:25Z (28, 20 and 34 files), then a second pull request, for slices 11 to 16 and 18. It also adds the modules of both pull requests to `QOU.lean`.
 - [ ] Slice 17, once the `SmoothVectors*` files are on main.
-- [ ] The step to `HermitianSquares.unitaryInvariants` (#17858), once that is on main.
+- [x] The step to `HermitianSquares.unitaryInvariants` (slice 18). A pull request for it needs a card.
+- [ ] A card and a pull request for the Kan complex files, once the files of the two branches below them are on main.

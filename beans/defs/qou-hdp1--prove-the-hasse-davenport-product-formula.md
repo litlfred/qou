@@ -64,3 +64,27 @@ Over prime fields, A + C + D + E prove the formula; B is needed for general F.
 - Draft PR 17878 (head pushed 03:2xZ) also has `MathlibExt/CyclotomicUniformizer.lean`: p = λ^(p-1)·unit when Φ_p(1+λ)=0 and p nilpotent; `gaussSum_congr_pow` (Stickelberger mod λ^(a+1) in e.g. (ℤ/p^N)[ζ_p]).
 - Coordination: the open-conjectures thread (issues 17932, 17914) has, pending an owner card, `MathlibExt/Stickelberger/{DigitSum,Teichmuller,Exponents,GaussMonomial}.lean` (patch /mnt/project-files/open-conjectures-lane/koblitz-ogus-stickelberger.patch). `gauss_monomial_iff` should give HD up to a root of unity over every F_q (exponents match by Σ_{j<n}<x+j/n> = <nx>+(n-1)/2). `exists_mulChar_lift`/`gaussSum_map` do the transfer. That thread is also doing Gross–Koblitz over F_p: leave it to them. I import their files rather than copy; whoever lands second drops the duplicates (gaussSum_map, norm_gaussSum_sq).
 - Plan for R = 1: (i) R is independent of ψ (gaussSum_mulShift: both sides pick up the same factor (χ^n ρ^{n(n-1)/2})⁻¹(c)), hence fixed by ζ_p ↦ ζ_p^c, so R is a root of unity of order prime to p (up to ±); (ii) the leading Stickelberger terms (slice A plus GaussFactorial over F_p; Gross–Koblitz or digit-sum leading coefficients over F_q) give R ≡ 1 mod 𝔓; (iii) roots of unity of order prime to p are distinct mod 𝔓, so R = 1.
+
+## Progress 2026-12-23 (stacked branch, local, on the open-conjectures Koblitz–Ogus patch)
+- HasseDavenport.exists_pow_eq_pow_hasseDavenport: HD up to a common power over any F_q (via Stickelberger.gauss_monomial_iff + Hermite with unit step).
+- StickelbergerLeadingTerm: g(τ^n) = g(τ)^{s(n)} w, red w · ∏ n_i! = (-1)^{s(n)+1}, w in the field of Teichmüller values (Frobenius-invariant ψ).
+- HasseDavenportFactorial: Anton's congruence; mod-p multiplication identity for digit factorials.
+- HasseDavenportResidue.exists_red_eq_one: HD ratio ≡ 1 mod p.
+- CyclotomicDegree + HasseDavenportRootOfUnity: ratio = 1 for p odd.
+- Open: the sign for p = 2 (needs second-order information); assembly over ℂ; Frobenius-invariant primitive ψ; reindexing c mod K, ρ = τ^{Ke}.
+- Gross–Koblitz thread confirmed (04:24Z) HD is this thread's; GK there is prime-field and analytic.
+
+- 2026-12-23 05:05Z: odd characteristic PROVED in Lean, standard axioms only. `HasseDavenport.hasse_Davenport_local` (local ring), `hasseDavenport_of_frob` (any char-0 domain), `hasseDavenport_complex` (ℂ, ringChar F ≠ 2), and `QOU…GammaGaussSpectralDual.hasseDavenportProduct_of_ringChar_ne_two`. Local branch `claude/hasse-davenport-stickelberger` (head b7676c4b7a), bundle at /mnt/project-files/hasse-davenport-lane/hasse-davenport-stickelberger.bundle (range b7b8dc177b..HEAD). Remaining: characteristic 2 sign (needs a mod-4 congruence), base-ring exceptions, gates, review, owner card. Waiting on the open-conjectures patch to land before any PR.
+
+## 2026-12-23: characteristic two proved; the formula now holds for every finite field
+
+`QOU.Transcendental.Zeta.GammaGaussSpectralDual.hasseDavenportProduct : HasseDavenportProduct F`
+holds with no hypothesis on F (standard axioms only). Characteristic two: Gauss sums mod 4
+(`MathlibExt/GaussSumModFour.lean`), the parity identity for the cyclic-run count
+(`MathlibExt/HasseDavenportSign.lean`), the exact formula in a local ring with maximal ideal 2O
+(`MathlibExt/HasseDavenportExactTwo.lean`), Witt vectors of F_q and the transfer to ℂ
+(`MathlibExt/HasseDavenportCharTwo.lean`). Strangler ratchets clean; one base-ring exception for
+`MathlibExt/CyclotomicDegree.lean` (field degree) needs review. Local branch
+`claude/hasse-davenport-stickelberger`, bundle in project files `hasse-davenport-lane/`. Waiting on:
+independent review, the open-conjectures Stickelberger PR landing, the owner card for a PR, and
+the owner's word on the content block that still calls this a cited theorem.

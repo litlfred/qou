@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T20:49:11Z
+updated_at: 2026-12-23T04:50:00Z
 parent: qou-sdx0
 ---
 
@@ -42,3 +42,5 @@ _2026-12-22T20:38:42Z_ — Batch 2 READY PR #17634 (Refs #17620, head `655632c18
 
 _2026-12-22T20:49:11Z_ — Batch 3 READY PR #17635 (Refs #17620, head `b349b18397ca`, 11 Rust files / 61 call sites drained; cumulative **35 files, 144 call sites** drained across #17621, #17634, #17635; 239 Rust tests + WASM check + all 10 binaries PASS, KG-UPDATE PASS).
 - Non-`float` hits in non-archive `crates/hecke-engine/src/` are now nearly zeroed (`quadrature: 0`, `rootfind: 0`, `literal: 8`, `truncation: 12`); remaining `float` hits (825 across 54 files) are public `f64` boundary APIs and legacy `f64` bins requiring API changes/MPFR rewrites.
+- **2026-12-23 Batch 4 (`#17988`, head `9513966ec26c`, Ready, Refs `#17620`):** Drained **13 Rust files / 96 non-exact call sites -> 0** (`crates/gs-basis` 3->0, `crates/qou-values` 5->0, `crates/hecke-engine/src/bin/{v10..v18}.rs` 88->0 via 256-bit `rug::Float` anchored on `qou_constants::q0::{proton,muon}(256)`, replacing retired `1.10998_f64`; `gs-basis` 16/16 + `qou-values` 4/4 + `hecke-engine` 239/239 + WASM `--no-default-features` + 8/8 `--release` PASS; all QA gates + `KG-UPDATE: PASS`, 0 overlaps across 237 open PRs). Cumulative `qou-sdx6` (Batches 1–4 `#17621`, `#17634`, `#17635`, `#17988`): **48 files, 240 non-exact sites drained**.
+- **2026-12-23 Batch 5 (`#18002`, head `f359fae8139b`, Ready, Refs `#17620`):** Drained **8 Rust files / 128 non-exact call sites -> 0** (`crates/hecke-engine/src/main.rs` `hecke-qvalues` `92 -> 0`, `dump_block_matrices.rs` `20 -> 0`, `hecke.rs` `1 -> 0`, `tl_cable_mpfr.rs` `1 -> 0`, 3 `clarabel_*` bins `10 -> 0`, `crates/qou-clarabel/src/lib.rs` `4 -> 0`; all unit/WASM/Clarabel/release tests + CLI smoke runs PASS; all QA gates + `KG-UPDATE: PASS`, 0 overlaps across 241 open PRs). **100% of non-`clarabel-sdp` `crates/hecke-engine/src/bin/` binaries now drained!** Cumulative `qou-sdx6` (Batches 1–5 `#17621`, `#17634`, `#17635`, `#17988`, `#18002`): **56 files, 368 non-exact sites drained**.

@@ -98,3 +98,23 @@ Plan for B5 (pi_1(BP+) = 1 for P perfect), nothing proved yet:
 - Do not push these while the card or the PR for 307c494bc0 is open.
 - Next: B7 (BE(R)+ to BGL(R)+ is an isomorphism on pi_n, n >= 2), B6 (cubes against simplices), the
   product on H(GL(R)), A8.
+
+## State 2026-12-23, 05:50 UTC
+
+All slices are proved, for every ring R, without sorry, with only propext, Classical.choice and Quot.sound:
+- `KTheory.kOneEquiv`: K_1(R) = pi_1(BGL(R)+) is GL(R)/E(R); natural (`kOneEquiv_naturality`).
+- `KTheory.rationalKEquiv`: K_(n+2)(R) tensor Q is the primitive part of H_(n+2)(GL(R); Q); natural
+  (`kHurewicz_naturality`).
+- `KTheory.BlockGroup.product`, `isGradedCocommBialgebra`: H(GL(R)) and H(E(R)) as graded commutative bialgebras.
+
+Where the code is:
+- First request: 37 topology files, branch claude/project-thread-zdegiz at 3632b0ddb2. No PR yet; owner's card open.
+- Second request: 27 files, local branch local/kan at 7a6b31cf0c, only in
+  /mnt/project-files/milnor-moore/bundle/k-theory-hurewicz.bundle. It must wait until the 34 files of the
+  thread on relative Lie algebra cohomology and the Kuenneth files of the K(O_F) thread are on main.
+  Leave the 14 lattice files of the K(O_F) thread out of it.
+- strangler-ratchet-diff: 33 crossings per theorem in QOU/Transcendental (about 310 units in the first
+  request, 115 in the second) need the owner's admission. Two more (local-classical, BlockEmbedding and
+  HomologyConjugate) belong to the other thread's files.
+
+Left: the PRs, and the imports in QOU.lean. Borel's theorem itself is the parent bean qou-g7f9.

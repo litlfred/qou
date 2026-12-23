@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-09T16:44:56Z
-updated_at: 2026-12-23T03:17:27Z
+updated_at: 2026-12-23T05:22:12Z
 parent: qou-aajn
 ---
 
@@ -31,3 +31,7 @@ litlfred chose "New chapter 12C in Volume II" on the card "Put the post-wall tie
 ## 2026-12-23 — move done, PR #17910 with the steward
 
 PR #17910 (issue #17909), head a3c00bb0ba. The plan's count was low: its parser missed 15 of the 77 sections, which use String.raw titles and nested block lists. The manifest really lists about 1,079 blocks: 12A mass-theory about 207, 12B mass-habiro-plancherel about 315, 12C mass-archimedean-realisation about 557. Only 18 blocks are in no manifest, not 161. The move covers 2,892 block files and 647 QA attestations as renames, plus three manifests, registration in the paper manifest and in Volume II, path rewrites in about 300 files, and renamed baseline keys. Gates: preflight --base pass, KG PASS, deletion guard OK, and the 14 strict ratchets show nothing new in changed files. 34 forward uses[] edges remain (12A/12B into 12C), left for content decisions. Close once #17910 merges.
+
+## 2026-12-23 — split merged
+
+PR #17910 merged (a5710717f1): Chapter 12 is now 12A mass-theory, 12B mass-habiro-plancherel, 12C mass-archimedean-realisation (Volume II). Left open for the follow-up: the 34 forward uses[] edges (r8nu-forward-citations.md), on the owner card "Apply all three groups"; one PR after the answer, then close.

@@ -9,7 +9,7 @@ tags:
     - site
     - previews
 created_at: 2026-12-22T20:25:00Z
-updated_at: 2026-12-23T03:33:09Z
+updated_at: 2026-12-23T05:37:06Z
 parent: qou-ufju
 ---
 
@@ -37,3 +37,6 @@ Branches containing 1f70d40258 (#17675) store about 362 MB: the kg search index 
 
 ## 2026-12-23 — first preview with the new rules
 Run 51221332215 published at 175.9 MB (old rules just before: 191.8 MB). It lost the qou index page under en/cat-harness library, tools and translation-status; fixed in 252ec6f51f. PR #17891 is with the merge steward. Complete this once a preview at that head publishes with coverage clean.
+
+## 2026-12-23 — second preview did not publish
+Run 51238660893 (head 252ec6f51f) failed in site:realisations before publishing, so size and the three restored index pages are still unconfirmed there. Cause: three library entries with provenance.arxiv as text; repaired on main by #17996 (d3496620f9). Any preview whose branch contains both 7476ed35c8 and d3496620f9 can confirm this bean.

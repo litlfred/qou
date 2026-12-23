@@ -39,3 +39,7 @@ Still open: the universal R as an element of the completed tensor square (only i
 `universalR_quasitriangular` (BraidKnotOctonion/QuantumSl2UniversalR.lean, 480 lines): one element of the completed tensor square `Hat2` = compatible families over pairs of weight algebras; unit, R Δ(x) = Δ^op(x) R for every x of the completion, both hexagons, Yang-Baxter. Block theorem: `rMatrix_braiding_structure`. Standard axioms only.
 Not proved: that U_q(sl2) embeds in `Hat1`; the h-adic completion is not used.
 The PR waits on the owner's card.
+
+## 2026-12-23 — proved in full, waiting for the review and the owner's card (branch claude/uqsl2-embeds-in-completion)
+Thread "Complete the universe chapter, blocks A–M". `uq_rMatrix_braiding_structure` (BraidKnotOctonion/QuantumSl2CompletionEmbedding.lean): U, U⊗U, U⊗U⊗U embed in Hat1, Hat2, Hat3 and the coproduct extends; quasitriangularity and Yang–Baxter; the braid group on tensor powers of every finite-dimensional type-1 module; T² = (q − q⁻¹)T + 1 with eigenvalues q, −q⁻¹ on the fundamental module. PBW basis and separation in BraidKnotOctonion/QuantumSl2PBW.lean, over any commutative ring where no q^k − 1 is a zero divisor. Standard axioms only. The block drops provedIn.
+Not done, and not needed for the block: Drinfeld's h-adic completion.

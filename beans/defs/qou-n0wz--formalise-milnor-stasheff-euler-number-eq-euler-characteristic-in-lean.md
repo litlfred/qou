@@ -30,3 +30,5 @@ Done on a local branch for triangulated surfaces: OrientedTriangulation.euler_nu
 - 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.
 
 - 2026-12-22T22:19:36Z: merged in PR #17443 (38b616907a). Closed by thread "Work the backlog, lane 3 of 3 (evening)".
+
+- 2026-12-23 (lane 1, thread "Euler characteristic lane"): branch `claude/surface-euler-number` (1a7a80fb44, stacked on `claude/good-cover-triangulation`) closes the step "V − E + F is the Euler characteristic": `OrientedTriangulation.face_count` and `MathlibExt.SurfaceEulerNumber.euler_number_singular` (Čech Euler number of the tangent circle cocycle = singular χ, every triangulated surface). Still not in Lean: smooth surfaces are triangulable (Radó / Cairns–Whitehead), the triangulation's tangent cocycle is the smooth unit tangent bundle, and evaluation on [S]. Ratchet clean, KG PASS. Waiting on an owner card.
