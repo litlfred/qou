@@ -5,7 +5,7 @@ $$
 where $v_{-1} = v_{n+1} = 0$ and $[m] = q^{m-1} + q^{m-3} + \dots + q^{1-m}$. Write $\mathbf{1} = V_0$ for the trivial module.
 
 1. The invariant vectors of $\mathfrak{sl}_2(R)$ are the matrices $\mathrm{diag}(a, -a)$ with $2a = 0$. So $\mathrm{Hom}(\mathbf{1}, \mathfrak{sl}_2(R)) = 0$ exactly when $2$ is not a zero divisor in $R$; in particular this holds over an integral domain in which $2 \ne 0$.
-2. The adjoint module is $V_1$ at $q = 1$: the basis $v_0 = E$, $v_1 = -H$, $v_2 = -F$ of $\mathfrak{sl}_2(R)$ identifies the two.
+2. As an $\mathfrak{sl}_2$-module, the adjoint module is $V_1$ at $q = 1$, with $H$ acting on $v_i$ by the weight $2 - 2i$: the basis $v_0 = E$, $v_1 = -H$, $v_2 = -F$ of $\mathfrak{sl}_2(R)$ identifies the two.
 3. For every unit $q$, the maps $\mathbf{1} \to V_1$ are $1 \mapsto a v_1$ with $(q + q^{-1})\, a = 0$. So $\mathrm{Hom}(\mathbf{1}, V_1) = 0$ exactly when $q + q^{-1}$ is not a zero divisor in $R$.
 4. Let $R$ be a field and $q$ not a root of unity. The modules $V_{n/2}$ are simple, and every simple finite-dimensional module on which the eigenvalues of $K$ are powers of $q$ is isomorphic to exactly one of them, the one of the same dimension. Moreover $\mathrm{Hom}(\mathbf{1}, V_{n/2}) = 0$ for every $n \ge 1$.
 

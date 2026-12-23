@@ -6168,6 +6168,9 @@ import QOU.Transcendental.MathlibExt.PolylogarithmReal
 import QOU.Transcendental.MathlibExt.PrincipalBundle
 import QOU.Transcendental.MathlibExt.PrincipalBundle.Hemispheres
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SphereGroup
+import QOU.Transcendental.MathlibExt.PrincipalBundle.Smoothing
+import QOU.Transcendental.MathlibExt.PrincipalBundle.SmoothSection
+import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SquareLift
 import QOU.Transcendental.MathlibExt.QEulerSeries
 import QOU.Transcendental.MathlibExt.QEulerSeries.Defs
