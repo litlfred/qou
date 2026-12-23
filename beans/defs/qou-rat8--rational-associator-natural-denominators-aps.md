@@ -41,3 +41,5 @@ PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is 
 **2026-12-23, PR #18138 (issue #18137).** The lifting statements for `exp(x/2)` at every level, with no hypothesis, are in it (`RationalAssociator/AllLevels.lean`). Not yet on main: it merges after the Kohno B, C, D branch `claude/kohno-bcd-7rv0kw`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
 
 **2026-12-23, PR #18138 merged** (12:19Z, merge commit `5844ef16e2`). On main now. The lifting step at degrees d >= 10 for `exp(x/2)`, listed as missing on 2026-12-22, is covered by the theorem in `AllLevels.lean`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
+
+**2026-12-23, PR #18343 merged** (15:28Z, merge commit `de4b3c844b`, issue #18340). The rational-associator files no longer assume an integral domain: their results hold over any commutative ℚ-algebra (nontrivial where a theorem descends to ℚ), and descent has a version over any commutative ring with a retraction (`Descent.lean`, `exists_of_baseChange_of_retraction`). Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
