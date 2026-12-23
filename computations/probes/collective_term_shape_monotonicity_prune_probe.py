@@ -107,7 +107,11 @@ def _pearson(x, y):
 
 
 def main() -> int:
-    mp.mp.dps = 40
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     E0 = mp.mpf(E0_STR)
 
     print("Two structural questions about R, asked BEFORE any wide search.\n")
