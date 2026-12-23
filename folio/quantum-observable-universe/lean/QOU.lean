@@ -3575,6 +3575,8 @@ import BraidKnotOctonion.Topology.PL.Braiding.BridgePeri
 import BraidKnotOctonion.Topology.PL.Braiding.BridgeLift
 import BraidKnotOctonion.Topology.PL.Braiding.BridgeInsert
 import BraidKnotOctonion.Topology.PL.Braiding.BridgePath
+import BraidKnotOctonion.Topology.PL.Braiding.BridgeTarget
+import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgePathIsotopy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.CanonicalMuLtMirror
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.ChiralSignCanonical
