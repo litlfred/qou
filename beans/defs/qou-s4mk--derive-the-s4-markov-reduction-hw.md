@@ -2,7 +2,7 @@
 # qou-s4mk
 $schema: bean/1.0.0
 title: 'Derive hw (tau mod h is the S_4 Markov trace) in HeckeTraceCommutator from Markov axioms'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -16,3 +16,5 @@ no cited/temporary results. Plan: tau descends to A/(hA); s_i become involutions
 braid relations, so words factor through S_4 = W(A_3) (SymmetricCoxeter.toPerm_bijective);
 tau-bar is a class function (cyclic); evaluate on the cycle-type representatives with the
 Markov property. Only 8 words of length 6 are used in the proof.
+
+2026-12-23: claimed by the thread "Prove the Wulff stiffness limit" (session_01Qmmkt8B5tfg6onU4LmB8aA).
