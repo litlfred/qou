@@ -48,3 +48,6 @@ Question taken: can the packed one-nucleon-per-site network give the missing sym
 ## 2026-12-23 result (thread "Derive the asymmetry and pairing energy")
 Pair scattering between two sites also has zero compression to the packed states, up to a factor 2 (`CAR.pairTransfer_compression`), so G is 0 in the network as it stands. Exchange averaged over the contacts gives kappa/8 (D^2 + 8D + 6(eps+eta)) for N >= Z (`ExchangeAsymmetryPairingRatio`): the odd-nucleon step is 6 times the D^2 coefficient and falls as 1/A. The measured fall is about A^(-0.22) (comparison only), so exchange is not the whole pairing term. Still open: G once nucleons can spread.
 On branch claude/project-thread-tlhozq, 802a3f71d1; audit docs/audits/2026-12-23-packed-network-asymmetry-pairing.md. Owner card pending on the PR.
+
+## 2026-12-23 PR 18356 with the merge steward
+Head b3988ff79f, issue #18350, owner tap 13:55:25Z covers the merge. Follow-up (owner tap 13:57:41Z, "Yes, derive both quantities"), not yet in a PR: hop t = hbar^2/(4 m d^2) and on-site cost U = 7/6 or 3/2 of the Delta-N splitting, on premises H1-H3 of the note 2026-12-23-hop-size-and-on-site-cost.md. U/t is about 138, so nucleons stay one per site; hopping gives at most 288 t^2/U, about 4.8 MeV per nucleon, against 8.3 missing. Bean stays open: needs more sites than nucleons, or another premise.

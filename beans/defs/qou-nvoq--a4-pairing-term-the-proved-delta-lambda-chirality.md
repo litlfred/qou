@@ -34,3 +34,6 @@ Question taken: can the packed one-nucleon-per-site network give the missing sym
 ## 2026-12-23 result (thread "Derive the asymmetry and pairing energy")
 Settled in Lean, negative: for N > Z the sign (-1)^n(lambda) of the spin-isospin diagram does not depend on the parities of N and Z (`sign_ignores_parity`), and for the conjugate diagram it flips between N = 2a+1 and 2a+3 (`conjugate_sign_alternates`). It is not a pairing term, with or without an A-parity factor. Close when the PR merges.
 On branch claude/project-thread-tlhozq, 802a3f71d1; audit docs/audits/2026-12-23-packed-network-asymmetry-pairing.md. Owner card pending on the PR.
+
+## 2026-12-23 PR 18356 with the merge steward
+Head b3988ff79f, issue #18350, owner tap 13:55:25Z covers the merge. Close this bean when the PR merges.
