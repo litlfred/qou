@@ -239,4 +239,67 @@ theorem isUnit_dot_gs (hpos : ∀ y : n → A, dot y y = 0 → y = 0)
   rw [this]
   exact Submodule.neg_mem _ (Submodule.smul_mem _ _ (gs_sub_mem v j))
 
+/-- The Gram–Schmidt vectors below `k` depend only on the vectors below `k`. -/
+theorem gs_congr {v v' : ℕ → n → A} {k : ℕ} (h : ∀ i < k, v i = v' i) :
+    ∀ i < k, gs v i = gs v' i := by
+  intro i
+  induction i using Nat.strong_induction_on with
+  | _ i ih =>
+    intro hi
+    rw [gs_eq_proj, gs_eq_proj, proj, proj, h i hi]
+    congr 1
+    refine Finset.sum_congr rfl fun l hl => ?_
+    rw [ih l (Finset.mem_range.mp hl) ((Finset.mem_range.mp hl).trans hi)]
+
+/-- The projection below `k` depends only on the vectors below `k`. -/
+theorem proj_congr {v v' : ℕ → n → A} {k : ℕ} (h : ∀ i < k, v i = v' i) :
+    proj v k = proj v' k := by
+  funext y
+  rw [proj, proj]
+  congr 1
+  refine Finset.sum_congr rfl fun l hl => ?_
+  rw [gs_congr h l (Finset.mem_range.mp hl)]
+
+/-- What the projection below `k` removes is a combination of the vectors below `k`. -/
+theorem exists_sub_proj (k : ℕ) (y : n → A) :
+    ∃ b : ℕ → A, y - proj v k y = ∑ l ∈ Finset.range k, b l • v l := by
+  induction k generalizing y with
+  | zero => exact ⟨0, by simp [proj]⟩
+  | succ k ih =>
+    obtain ⟨b, hb⟩ := ih y
+    obtain ⟨b', hb'⟩ := ih (v k)
+    set μ := coef (gs v k) y
+    have hgs : gs v k = v k - ∑ l ∈ Finset.range k, b' l • v l := by
+      rw [gs_eq_proj, ← hb', sub_sub_cancel]
+    refine ⟨fun l => if l = k then μ else b l - μ * b' l, ?_⟩
+    have hsum : ∑ l ∈ Finset.range k, (if l = k then μ else b l - μ * b' l) • v l =
+        ∑ l ∈ Finset.range k, b l • v l - μ • ∑ l ∈ Finset.range k, b' l • v l := by
+      rw [Finset.smul_sum, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun l hl => by
+        rw [if_neg (Finset.mem_range.mp hl).ne, sub_smul, smul_smul]
+    calc y - proj v (k + 1) y = (y - proj v k y) + μ • gs v k := by rw [proj_succ]; abel
+      _ = ∑ l ∈ Finset.range (k + 1), (if l = k then μ else b l - μ * b' l) • v l := by
+        rw [Finset.sum_range_succ, if_pos rfl, hsum, hb, hgs, smul_sub]
+        abel
+
+/-- The coefficient of an earlier vector along `gs v i` vanishes. -/
+theorem coef_gs_v_of_lt {i : ℕ} (hu : ∀ m < i, IsUnit (dot (gs v m) (gs v m))) {l : ℕ}
+    (hl : l < i) : coef (gs v i) (v l) = 0 := by
+  have h0 (m : ℕ) (hm : m < i) : dot (gs v i) (gs v m) = 0 := by
+    rw [dot_swap, gs_eq_proj v i, dot_gs_proj v hu hm, star_zero]
+  rw [coef, v_eq v l, dot_add_right, dot_sum_right, h0 l hl, zero_add,
+    Finset.sum_eq_zero fun m hm => by
+      rw [dot_smul_right, h0 m ((Finset.mem_range.mp hm).trans hl), mul_zero], mul_zero]
+
+/-- The coefficient of `v i` along `gs v i` is `1`. -/
+theorem coef_gs_v_self {i : ℕ} (hu : ∀ m < i + 1, IsUnit (dot (gs v m) (gs v m))) :
+    coef (gs v i) (v i) = 1 := by
+  have h0 (m : ℕ) (hm : m < i) : dot (gs v i) (gs v m) = 0 := by
+    rw [dot_swap, gs_eq_proj v i, dot_gs_proj v (fun l hl => hu l (hl.trans (Nat.lt_succ_self i)))
+      hm, star_zero]
+  rw [coef, v_eq v i, dot_add_right, dot_sum_right,
+    Finset.sum_eq_zero fun m hm => by
+      rw [dot_smul_right, h0 m (Finset.mem_range.mp hm), mul_zero], add_zero,
+    Ring.inverse_mul_cancel _ (hu i (Nat.lt_succ_self i))]
+
 end StarDot
