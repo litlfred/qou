@@ -351,6 +351,8 @@ export default chapter({
         "neutron-proton-isospin-two-row-em-bridge-proof",
         "fcc-gamow-teller-selection",
         "fcc-gamow-teller-selection-proof",
+        "tensor-operator-triangle-selection",
+        "tensor-operator-triangle-selection-proof",
         "type-b-higgs-pole-split",
         "type-b-higgs-pole-split-proof",
         "borromean-diquark-quadrupole-split",
