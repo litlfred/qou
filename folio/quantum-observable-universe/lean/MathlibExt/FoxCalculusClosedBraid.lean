@@ -332,15 +332,38 @@ theorem minor_rows {V : Fin (n + 1) → Fin (n + 1) → R} {p : Fin (n + 1) → 
 
 /-- The minor of two rows of length three. -/
 theorem minor_two (v : Fin 2 → Fin 3 → R) : minor 0 v = v 0 1 * v 1 2 - v 0 2 * v 1 1 := by
-  have h : (Fin.cons (coord R 0) v : Fin 3 → Fin 3 → R) = ![![1, 0, 0], v 0, v 1] := by
-    refine funext fun i => ?_
-    fin_cases i
-    · refine funext fun j => ?_
-      fin_cases j <;> simp [coord]
-    · rfl
-    · rfl
-  rw [minor, h, Pi.basisFun_det_apply, Matrix.det_fin_three]
-  simp only [Matrix.of_apply, Matrix.cons_val]
+  set ω := (Pi.basisFun R (Fin 3)).det with hω
+  let B : (Fin 3 → R) → (Fin 3 → R) → R := fun x y =>
+    (((ω.curryLeft (coord R 0)).curryLeft x).curryLeft y) ![]
+  have hB : ∀ x y, B x y = ω ![coord R 0, x, y] := fun _ _ => rfl
+  have add₁ : ∀ x x' y, B (x + x') y = B x y + B x' y := fun x x' y => by
+    simp only [B, map_add, AlternatingMap.curryLeft_add]; rfl
+  have add₂ : ∀ x y y', B x (y + y') = B x y + B x y' := fun x y y' => by
+    simp only [B, map_add, AlternatingMap.add_apply]
+  have smul₁ : ∀ (r : R) x y, B (r • x) y = r * B x y := fun r x y => by
+    simp only [B, map_smul, AlternatingMap.curryLeft_smul]; rfl
+  have smul₂ : ∀ (r : R) x y, B x (r • y) = r * B x y := fun r x y => by
+    simp only [B, map_smul, AlternatingMap.smul_apply, smul_eq_mul]
+  have z₁ : ∀ y, B (coord R 0) y = 0 := fun y =>
+    ω.map_eq_zero_of_eq ![coord R 0, coord R 0, y] (i := 0) (j := 1) rfl (by decide)
+  have z₂ : ∀ x, B x (coord R 0) = 0 := fun x =>
+    ω.map_eq_zero_of_eq ![coord R 0, x, coord R 0] (i := 0) (j := 2) rfl (by decide)
+  have z₃ : ∀ x, B x x = 0 := fun x =>
+    ω.map_eq_zero_of_eq ![coord R 0, x, x] (i := 1) (j := 2) rfl (by decide)
+  have one : B (coord R 1) (coord R 2) = 1 := by
+    rw [hB, show (![coord R 0, coord R 1, coord R 2] : Fin 3 → Fin 3 → R) = Pi.basisFun R (Fin 3) from
+      funext fun i => by fin_cases i <;> simp [coord]]
+    exact (Pi.basisFun R (Fin 3)).det_self
+  have neg : B (coord R 2) (coord R 1) = -1 := by
+    have h := z₃ (coord R 1 + coord R 2)
+    rw [add₁, add₂, add₂, z₃, z₃, one] at h
+    linear_combination h
+  have split : ∀ x : Fin 3 → R, x = x 0 • coord R 0 + x 1 • coord R 1 + x 2 • coord R 2 :=
+    fun x => funext fun i => by fin_cases i <;> simp [coord]
+  rw [minor, show (Fin.cons (coord R 0) v : Fin 3 → Fin 3 → R) = ![coord R 0, v 0, v 1] from
+    funext fun i => by fin_cases i <;> rfl, ← hω, ← hB, split (v 0), split (v 1)]
+  simp only [add₁, add₂, smul₁, smul₂, z₁, z₂, z₃, one, neg]
+  simp [coord]
   ring
 
 end Minors
