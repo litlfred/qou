@@ -51,7 +51,7 @@ theorem quartet_selfAdjoint {W : ι → ι → R} (h : ∀ i j, IsSelfAdjoint (W
   rw [IsSelfAdjoint, quartet]
   simp only [star_mul', hs]
 
-variable [Fintype ι]
+variable [Fintype ι] [DecidableEq ι]
 
 /-- Two rows are orthogonal. -/
 def OrthogonalRows (V : ι → ι → R) : Prop :=
@@ -59,7 +59,6 @@ def OrthogonalRows (V : ι → ι → R) : Prop :=
 
 theorem orth_two (hι : Fintype.card ι ≤ 2) {V : ι → ι → R} (hV : OrthogonalRows V) {i j k l : ι}
     (hik : i ≠ k) (hjl : j ≠ l) : V i j * star (V k j) + V i l * star (V k l) = 0 := by
-  classical
   have hu : ({j, l} : Finset ι) = univ :=
     eq_univ_of_card _ (le_antisymm (card_le_univ _) (by rw [card_pair hjl]; exact hι))
   rw [← hV i k hik, ← hu, sum_pair hjl]
@@ -67,7 +66,6 @@ theorem orth_two (hι : Fintype.card ι ≤ 2) {V : ι → ι → R} (hV : Ortho
 /-- **At most two generations: every quartet is self-adjoint.** -/
 theorem quartet_selfAdjoint_of_card_le_two (hι : Fintype.card ι ≤ 2) {V : ι → ι → R}
     (hV : OrthogonalRows V) (i j k l : ι) : IsSelfAdjoint (quartet V i j k l) := by
-  classical
   rw [IsSelfAdjoint, quartet]
   simp only [star_mul', star_star]
   by_cases hik : i = k
