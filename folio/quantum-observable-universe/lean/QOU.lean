@@ -2507,6 +2507,7 @@ import QOU.MassTheory.FiveTwoOffset.Bounds
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Perturb
 import QOU.MassTheory.FiveTwoOffset.Signs
+import QOU.MassTheory.FiveTwoTriangulationDifference
 import QOU.MassTheory.FlipSymmetryFirstOrder
 import QOU.MassTheory.FlipSymmetryGenInverse
 import QOU.MassTheory.FormCTwoLoopChannelShare
@@ -2690,6 +2691,10 @@ import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.MappingTorusLetterPowers
 import QOU.MassTheory.MarkovTraceClosedForm
 import QOU.MassTheory.HadronTetrahedronVacuum
+import QOU.MassTheory.PreBlochPlace
+import QOU.MassTheory.PreBlochPrincipalPlace
+import QOU.MassTheory.PreBlochSymmetry
+import QOU.MassTheory.PretzelFiveTwoComparison
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveOrigin
 import QOU.MassTheory.ProtonTwelveYukawaTraceless
