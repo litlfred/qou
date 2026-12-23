@@ -1203,6 +1203,7 @@ import QOU.Core.Cech.Genus4DegreeLinear
 import QOU.Core.Cech.Genus4GaussBonnet
 import QOU.Core.Cech.TriSurface
 import QOU.Core.Cech.OrientedTriangulation
+import QOU.Core.Cech.OrientedTriangulationFaceCount
 import QOU.Core.Cech.Contraction
 import QOU.Core.Cech.TwistedGluing
 import QOU.LiftingDescent.TwistedDeformation
@@ -5669,6 +5670,7 @@ import QOU.Transcendental.MathlibExt.SimplicialPieceEuler
 import QOU.Transcendental.MathlibExt.SimplicialPieceContractible
 import QOU.Transcendental.MathlibExt.FibreRestrictTrivial
 import QOU.Transcendental.MathlibExt.FibreEulerTriangulated
+import QOU.Transcendental.MathlibExt.SurfaceEulerNumber
 import QOU.Transcendental.MathlibExt.SingularAffine
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import QOU.Transcendental.MathlibExt.SingularLebesgue
