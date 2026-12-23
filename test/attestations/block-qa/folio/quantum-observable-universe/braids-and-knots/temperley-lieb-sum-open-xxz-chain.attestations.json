@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/temperley-lieb-sum-open-xxz-chain",
+    "path": "folio/quantum-observable-universe/braids-and-knots/temperley-lieb-sum-open-xxz-chain"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "42c8257dcb58",
+          "ts": "44f43ad638d4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T11:13:08.000Z",
+        "reviewed_sha": "4c6aa903186e89c97d8852709aebe35451cab87b",
+        "evidence": "Read statement, narrative proof and BraidKnotOctonion/TemperleyLiebXXZChain.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. Item 1 is tlRep (tlGen_sq, tlGen_adj_up, tlGen_adj_down, tlGen_comm); item 2 is neg_two_sum_tlGen, one bond neg_two_tlGen, sites N = n+1; item 3 is xxzOpen_commute_coproducts. The proof paragraphs follow tlGen_apply (rank one), neg_two_tlGen, the telescoping step and tlGen_commute. Satisfiable: R = C, any q nonzero."
+      }
+    ]
+  }
+}

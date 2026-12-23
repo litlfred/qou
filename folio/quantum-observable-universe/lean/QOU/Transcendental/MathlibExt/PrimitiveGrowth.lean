@@ -51,16 +51,17 @@ theorem exists_invariant_primitive_growth [CompleteSpace F] (hU : Convex ℝ (U 
     (η : smoothForms F U (q + 1)) (hη : SmoothForms.d η = 0)
     (hηΓ : η ∈ (A.formsρ σ (q + 1)).invariants)
     (hηa : ∀ x, pull (a x) (a x).contDiff.contDiffOn (ha x) η = η)
-    (hK : ∀ s : Finset Γ, ∃ K ⊆ (U : Set E), Convex ℝ K ∧ o ∈ K ∧
-      (∀ x, ∀ γ ∈ s, (y' x γ : E) ∈ K) ∧
-      ∀ j, ∃ M, ∀ z ∈ K, ‖iteratedFDeriv ℝ j η.1 z‖ ≤ M) (b : (Fin (q + 1) → Γ) → F)
+    {p : ℕ} (hK : ∀ s : Finset Γ, ∃ K : X → Set E, (∀ x, K x ⊆ U) ∧ (∀ x, Convex ℝ (K x)) ∧
+      (∀ x, o ∈ K x) ∧ (∀ x, ∀ γ ∈ s, (y' x γ : E) ∈ K x) ∧
+      ∀ j, ∃ M, ∀ x, ∀ z ∈ K x, ‖iteratedFDeriv ℝ j η.1 z‖ ≤ M * H x ^ (p + j))
+          (b : (Fin (q + 1) → Γ) → F)
     (hbΓ : ∀ g γ, b (fun i => g * γ i) = σ g (b γ))
     (hb : ∀ γ : Fin (q + 2) → Γ, simplexIntegral hU (q + 1) (y ∘ γ) η =
       ∑ i : Fin (q + 2), (-1 : ℤ) ^ (i : ℕ) • b (i.removeNth γ)) :
     ∃ ξ ∈ (A.formsρ σ q).invariants, η = SmoothForms.d ξ ∧
-      Growth a ha o H (3 * q + 2) ξ := by
+      Growth a ha o H (p + (3 * q + 2)) ξ := by
   have hP (k : ℕ) (γ : Fin k → Γ) :
-      ∀ n, Growth a ha o H (2 * k) (coneProd F hU y k γ (homog U (q + 1) η) n) := by
+      ∀ n, Growth a ha o H (p + 2 * k) (coneProd F hU y k γ (homog U (q + 1) η) n) := by
     obtain ⟨K, hKU, hK, hoK, hyK, hηK⟩ := hK (Set.finite_range γ).toFinset
     exact growth_coneProd hU hH hKU hK hoK y y' hy hyH η hηa hηK k γ
       fun x i => hyK x _ ((Set.finite_range γ).mem_toFinset.2 (mem_range_self i))
@@ -74,7 +75,7 @@ theorem exists_invariant_primitive_growth [CompleteSpace F] (hU : Convex ℝ (U 
       Growth a ha o H e (fill (c.totalAvg σ) k w γ n) :=
     c.growth_average σ ho hH T hT hχ _ n fun g => hw (Fin.cons g γ) n
   obtain ⟨w, hw, hw₁, hw₂⟩ := c.exists_invariant_primitive_mem σ hU L hL y hyΓ q η hη hηΓ b hbΓ hb
-    (fun k => {w | k ≤ q + 1 ∧ ∀ γ n, Growth a ha o H (3 * (q + 1) - k) (w γ n)})
+    (fun k => {w | k ≤ q + 1 ∧ ∀ γ n, Growth a ha o H (p + (3 * (q + 1) - k)) (w γ n)})
     (fun k w ⟨hk, hw⟩ => ⟨Nat.le_of_succ_le hk, fun γ n =>
       (((hP k γ n).zsmul ho _).mono hH (by omega)).sub ho
         ((hD _ (hA w hw γ) n).mono hH (by omega))⟩)

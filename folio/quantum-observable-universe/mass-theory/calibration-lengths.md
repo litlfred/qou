@@ -11,4 +11,12 @@ $$
 $$
 *So $L_\beta$ is the length $\hbar c/E_0$ divided by one Markov trace.*
 
-3. *(Classical point.) $5f_\beta(q) - 4 = (q-1)\,C(q)/\bigl((q+1)S_{16}(q)\bigr)$ for a polynomial $C$ with $C(1) = -264$, so $f_\beta(1) = 4/5$: at $q = 1$ the $\mathrm{Cal}_q$ length is $\tfrac45\lambda_C$. To first order, $f_\beta = \tfrac45 - \tfrac{66}{25}(q - 1) + O\bigl((q-1)^2\bigr)$, and the same coefficient holds in the coordinate $\hbar_q = 1 - q^{-1}$ of $\widehat{\mathbb G}_m$.*
+3. *(Classical point.) $5f_\beta(q) - 4 = (q-1)\,C(q)/\bigl((q+1)S_{16}(q)\bigr)$ for a polynomial $C$ with $C(1) = -264$, so $f_\beta(1) = 4/5$: at $q = 1$ the $\mathrm{Cal}_q$ length is $\tfrac45\lambda_C$. With $t = q - 1$ the first-order expansion has an exact remainder,*
+$$
+  f_\beta(q) \;=\; \frac45 - \frac{66}{25}\,t + \frac{2\,t^2\,N(t)}{25\,(q+1)\,S_{16}(q)},
+$$
+*where $N(t)$ is the degree-$16$ polynomial with positive integer coefficients*
+$$
+  \begin{aligned} N(t) ={}& 33t^{16} + 584t^{15} + 4902t^{14} + 25916t^{13} + 96554t^{12} + 268520t^{11} \\ &+ 575864t^{10} + 970608t^9 + 1299673t^8 + 1389428t^7 + 1184958t^6 \\ &+ 799592t^5 + 419156t^4 + 165260t^3 + 46368t^2 + 8532t + 1018. \end{aligned}
+$$
+*So $f_\beta(q) > \tfrac45 - \tfrac{66}{25}(q-1)$ for every $q > 1$. The first-order coefficient is the same in the coordinate $\hbar_q = 1 - q^{-1}$ of $\widehat{\mathbb G}_m$.*

@@ -104,6 +104,22 @@
         "reviewed_tree": "a27cf7d10dac38cb1e6379af12e961896ba85b87",
         "evidence": "Only items 2 and 3 changed: they apply lem:unit-tangent-euler-number (now proved for triangulated surfaces) instead of citing the smooth lemma. lean.ref QOU.LiftingDescent.QuToQou.qu_to_qou_items (items 1, 3, 5 as hypotheses-to-conclusions: descent termination from strict drop, Kummer arithmetic n ∣ χ, lifting criterion) is unchanged and the statement's formal content still matches it; items 2 and 4 remain the cited/lemma inputs recorded in the caveat note.",
         "notes": "Re-review after lane 1 edit (owner card 2026-12-23, Restate for triangulated surfaces)."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_sha": "dd505c15d92040dff15bdf2ce79536398155c610",
+        "field_hash": {
+          "md": "24391ab0021e",
+          "ts": "c686c03bbaac",
+          "proof_md": "1027489b11ce"
+        },
+        "result": "pass",
+        "evidence": "Each item now carries the hypotheses its proof uses: item 1 a further, strictly lowering step while the dimension is positive (hstrict in descent_terminates); items 2 and 3 a principal U(1)-bundle over a smooth surface, with the Reeb bundle as an example; item 5 an arbitrary central extension of presheaves of groups. The statement says that no item uses the axioms beyond the data named, which is correct. Items 1, 2, 3 and 5 agree with QOU.LiftingDescent.QuToQou.qu_to_qou (which uses continuous functions, as the author note says); item 4 and the Euler number in item 2 are cited to their lemmas. Lean read, not recompiled here; no Lean file changed."
       }
     ],
     "voice-branch-jargon": [

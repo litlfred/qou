@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:51:17.762142+00:00",
-  "commitSha": "5eb076f565ca86dcbd81d59dad6b8a39fefabb6e",
+  "computedAt": "2026-12-23T10:56:09.121195+00:00",
+  "commitSha": "a16aa72974f5ffdcc95f1aeed5206227caae574e",
   "assertions": [
     {
       "name": "action_A_equals_Vol_over_pi",
@@ -14,10 +14,10 @@
     },
     {
       "name": "borel_sum_singlevalued_smooth",
-      "computed": "0.0554500521688816484161921206742453367591456487583765924245191",
+      "computed": "0.0554500521688816484161921206742453758616466420081954204010525",
       "expected": "0.0548119201318129706101836204493281648449846176668810521226343",
       "passed": true,
-      "tolerance": "0.00554500521688816484161921206742453367591456487583765924245191",
+      "tolerance": "0.00554500521688816484161921206742453758616466420081954204010525",
       "source": "80-dps Borel–Padé[3/3] resummed Im V = 0.0554524... stable vs kappa_1..4 truncation"
     },
     {
@@ -45,11 +45,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 62,
   "computation": "qbeta-c3-borel-pade-resummation",
   "scriptFile": "qbeta_c3_borel_pade_resummation_probe.py",
-  "scriptHash": "06996d411029",
-  "scriptCommitSha": "5eb076f565ca86dcbd81d59dad6b8a39fefabb6e",
+  "scriptHash": "4925fb800886",
+  "scriptCommitSha": "a16aa72974f5ffdcc95f1aeed5206227caae574e",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -82,9 +82,9 @@
       "source": "4_1 complex-CS geometric<->conjugate saddle gap Vol(4_1)/pi; #3628 kappa, [andersen-mistegard2020] Thm 2 dictionary"
     },
     "resummation": {
-      "Im_V_resummed": "0.0554500521688816484161921206742453367591456487583765924245191",
+      "Im_V_resummed": "0.0554500521688816484161921206742453758616466420081954204010525",
       "Im_V_kappa1_4_truncation": "0.0548119201318129706101836204493281648449846176668810521226343",
-      "relative_diff_vs_truncation": "0.0115082315003987498490715828346762193577213315117457744541954",
+      "relative_diff_vs_truncation": "0.0115082315003987498490715828346769164265039153910683216714266",
       "stable": true
     },
     "stokes": {

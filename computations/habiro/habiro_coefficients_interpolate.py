@@ -54,7 +54,7 @@ import sympy as sp
 import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as _Q_CANONICAL, Q_MP as _Q_CANONICAL_MP, Q_50_DIGIT_STR as _Q_STR
+from q_parameter import Q_MP as _Q_CANONICAL_MP, Q_50_DIGIT_STR as _Q_STR
 from hecke_character_symbolic import standard_young_tableaux
 from canonical_braid_crossings import atom_canonical_crossings as atomic_braid_to_crossings
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric
@@ -325,14 +325,14 @@ def run_validation(Z, N, include_inter, label):
     return {
         "Z": Z, "N": N, "include_inter": include_inter,
         "tr_M_q0_numerical_60dps": str(tr_num.real),
-        "walltime_sec": dt,
+        "walltime_sec": f"{dt:.3f}",
     }
 
 
 def _main():
     print("HABIRO COEFFICIENTS via NUMERICAL INTERPOLATION (pointwise validation)")
     print("=" * 80)
-    print(f"q_0 = {float(_Q_CANONICAL):.6f}")
+    print(f"q_0 = {_Q_STR[:8]}")
     print(f"mpmath precision: {mp.mp.dps} digits")
 
     # Pointwise agreement with symbolic path at q_0 for A = 1, 2.
@@ -369,7 +369,7 @@ def _main():
                 results[label] = {
                     "Z": Z, "N": N, "include_inter": inter,
                     "tr_M_q0_numerical_60dps": str(tr_val.real),
-                    "walltime_sec": dt,
+                    "walltime_sec": f"{dt:.3f}",
                 }
             except Exception as exc:
                 print(f"  ERROR: {type(exc).__name__}: {exc}")

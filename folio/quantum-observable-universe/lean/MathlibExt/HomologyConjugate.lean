@@ -58,7 +58,7 @@ theorem homologyMap_eq_of_conj (F F' : G →* H)
   rw [← homologyMap_comp, e, homologyMap_comp, homologyMap_comp, homologyMap_conj]
 
 /-- **A normal subgroup of finite index on which `G` acts by locally inner automorphisms.** -/
-theorem homologyMap_subtype_bijective [IsSemisimpleRing k] (S : Subgroup G) [S.Normal] [S.FiniteIndex]
+theorem homologyMap_subtype_bijective [SSet.SplitChains k] (S : Subgroup G) [S.Normal] [S.FiniteIndex]
     (h : IsUnit (S.index : k))
     (hS : ∀ (g : G) (T : Set S), T.Finite → ∃ s : S, ∀ t ∈ T, g * t * g⁻¹ = (s * t * s⁻¹ : S)) (n : ℕ) :
     Function.Bijective (homologyMap k S.subtype n) := by

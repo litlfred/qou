@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.QPochhammerTheta.Reflection
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection.ThetaProduct
 
 /-!
@@ -22,11 +23,9 @@ open QOU.Core.QPochhammerConvolution
 
 variable {q : ℂ}
 
-/-- `θ(t⁻¹; q) = -t θ(t; q)` -/
-theorem theta_inv (hq0 : q ≠ 0) (hq : ‖q‖ < 1) {t : ℂ} (ht : t ≠ 0) :
-    jacobiTheta t⁻¹ q = -t * jacobiTheta t q := by
-  rw [theta_product hq0 hq ht, theta_product hq0 hq (inv_ne_zero ht), inv_inv, pochInf_shift hq t, pochInf_shift hq t⁻¹,
-    mul_comm q t, mul_comm q t⁻¹]
-  linear_combination (-pochInf q (t * q) * pochInf q (t⁻¹ * q) * pochInf q q) * mul_inv_cancel₀ ht
+/-- `θ(t⁻¹; q) = -t θ(t; q)`; the series identity needs neither hypothesis on `q`. -/
+theorem theta_inv (_hq0 : q ≠ 0) (_hq : ‖q‖ < 1) {t : ℂ} (ht : t ≠ 0) :
+    jacobiTheta t⁻¹ q = -t * jacobiTheta t q :=
+  MathlibExt.QPochhammerTheta.jacobiTheta_inv ht q
 
 end QOU.QCalculus.GaroufalidisWheelerConnection

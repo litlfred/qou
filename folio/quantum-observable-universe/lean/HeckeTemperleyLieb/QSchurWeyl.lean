@@ -19,29 +19,25 @@ trace becomes the weighted character sum `tr_M = ∑_λ w_λ χ_λ` — which is
 exactly the QOU Frobenius pairing and the partition-function reading of
 the trace (R1, `QOU.Thermo`).
 
-## Scope of this file (honest, per formalize-first + strict Lean discipline)
+## Scope of this file
 
-Full quantum Schur–Weyl for `H_n(q)` is not in Mathlib (Mathlib has **no**
-Schur–Weyl duality at all), and constructing the `U_q(gl_N)`-module
-`V^{⊗n}` with its Hoefsmit decomposition is a multi-week formalization.
-This file therefore:
+Mathlib has no Schur–Weyl duality, and the `U_q(gl_N)`-module `V^{⊗n}` with its Hoefsmit
+decomposition is not constructed here. This file
 
-* **axiomatizes the Jimbo/Hoefsmit content as a content-bearing structure**
-  `HeckeWedderburnData` — the Wedderburn algebra-isomorphism `iso` and the
-  Markov-trace-as-weighted-character-sum identity `markov_eq` are its
-  **hypotheses** (fields), not assumed conclusions of a fake theorem; and
-* **proves the R2 consequences sorry-free and conditionally** on that data
-  (`markov_one_eq`, `markov_add`, `markov_smul`), so they are rigorous
-  results modulo the single, named, cited construction.
+* names the content that the rest of the argument uses as a structure, `HeckeWedderburnData`: the
+  Wedderburn isomorphism `iso` and the identity `markov_eq` between the Markov trace and a weighted
+  character sum are its **fields**; and
+* **proves the consequences for any such data** (`markov_one_eq`, `markov_add`, `markov_smul`).
 
-The **open** piece is honestly the *absence of an instance*: constructing a
-`HeckeWedderburnData` for the actual `H_n(q)` (the Jimbo-1986 double
-centralizer + Hoefsmit matrix units) is tracked as bean `R2-inst` under
-`qou-mpq5`.  There is **no `sorry` and no trivial-`True`** here; the open
-state is represented, per §3b-tax, by a content-bearing structure with no
-instance yet built.
+The structure is inhabited for the actual `H_{n+1}(q)`, at every `n`, in
+`BraidKnotOctonion/HeckeWedderburnDataGeneral.lean`: `markovWedderburnData` builds it from any
+Markov trace and `ocneanuWedderburnData` from Ocneanu's trace at every parameter `z`, over any
+commutative ring in which `q`, the `1 − q^m` with `m ≠ 0`, and the differences that separate the
+blocks are units. The Wedderburn isomorphism there is the seminormal form, not the double
+centralizer.
 
-Base ring: a generic field `K` (§7c — algebraic, no archimedean input).
+Base ring: the structure is over a commutative ring, the consequences over a field `K` (§7c:
+algebraic, no archimedean input).
 
 LaTeX label: `prop:hecke-wedderburn-markov`
 References: Jimbo (1986) `[jimbo1986]`, Hoefsmit (1974) `[hoefsmit1974]`,
@@ -60,7 +56,7 @@ is the weighted character sum `∑_λ w_λ χ_λ`.  A term of this structure is
 the *hypothesis* "quantum Schur–Weyl holds for `H`"; the R2 results below
 are proved from it. -/
 structure HeckeWedderburnData
-    (K : Type*) [Field K]
+    (K : Type*) [CommRing K]
     (Part : Type*) [Fintype Part]
     (H : Type*) [Ring H] [Algebra K H] where
   /-- `d_λ = #SYT(λ)`, the dimension of the Specht module `S^λ`. -/

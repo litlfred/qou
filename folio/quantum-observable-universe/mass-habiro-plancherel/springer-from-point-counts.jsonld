@@ -14,7 +14,8 @@
   "kind": "theorem",
   "title": "Springer's theorem for $GL_n$ from point counts",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-nilpotent-fixed-flag-count"
+    "papers/quantum-observable-universe/blocks/prop-nilpotent-fixed-flag-count",
+    "papers/quantum-observable-universe/blocks/thm-specht-module-recognition"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-springer-from-point-counts"
@@ -27,7 +28,7 @@
     "springer-fibre",
     "specht-module"
   ],
-  "leanRef": "qou:QOU.Springer.springer_of_topCounts",
+  "leanRef": "qou:QOU.Springer.springer_of_topCounts_ring",
   "text": "springer-from-point-counts.md",
   "provenance": "authored"
 }
