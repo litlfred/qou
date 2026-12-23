@@ -33,7 +33,7 @@ What is genuinely added here is not the deviation but **when it vanishes**:
    exactly `σ² = 1`. So "the trace is sign-flip blind" and "the braiding is
    symmetric" are the *same condition*, which is what makes this a statement
    about the framework rather than an arithmetic identity.
-4. Generic over a field, with the `ℝ` specialisation kept on the archimedean
+4. Generic over a commutative ring, with the `ℝ` specialisation kept on the archimedean
    side of the §7c wall.
 
 ## The result
@@ -87,15 +87,15 @@ constrains it less than the corpus claimed.
 
 namespace QOU.MassTheory.TraceSignFlipRegime
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A]
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
 /-- **The Hecke relation forces the inverse.** If `σ` satisfies the Hecke
 relation and `τ` is a right inverse, then `τ = σ − (q − q⁻¹)`. This is the skein
 relation `σ − σ⁻¹ = q − q⁻¹` (AGENTS.md §7a) read as a definition of `σ⁻¹`. -/
-theorem inv_eq_sub (q : R) (σ τ : A)
-    (hHecke : σ ^ 2 = algebraMap R A (q - q⁻¹) * σ + 1) (hinv : σ * τ = 1) :
-    τ = σ - algebraMap R A (q - q⁻¹) := by
-  have h : σ ^ 2 * τ = (algebraMap R A (q - q⁻¹) * σ + 1) * τ := by rw [hHecke]
+theorem inv_eq_sub (q : Rˣ) (σ τ : A)
+    (hHecke : σ ^ 2 = algebraMap R A (q - ↑q⁻¹) * σ + 1) (hinv : σ * τ = 1) :
+    τ = σ - algebraMap R A (q - ↑q⁻¹) := by
+  have h : σ ^ 2 * τ = (algebraMap R A (q - ↑q⁻¹) * σ + 1) * τ := by rw [hHecke]
   rw [pow_two, mul_assoc, hinv, mul_one, add_mul, mul_assoc, hinv, mul_one, one_mul] at h
   exact (eq_sub_of_add_eq' h.symm)
 
@@ -103,36 +103,33 @@ theorem inv_eq_sub (q : R) (σ τ : A)
 any `R`-linear functional, so it applies to the Markov trace `tr_M` without
 needing any of its Markov properties — the whole effect comes from the Hecke
 relation. -/
-theorem trace_inv_sub_trace (q : R) (σ τ : A) (tr : A →ₗ[R] R)
-    (hHecke : σ ^ 2 = algebraMap R A (q - q⁻¹) * σ + 1) (hinv : σ * τ = 1) :
-    tr σ - tr τ = (q - q⁻¹) * tr 1 := by
+theorem trace_inv_sub_trace (q : Rˣ) (σ τ : A) (tr : A →ₗ[R] R)
+    (hHecke : σ ^ 2 = algebraMap R A (q - ↑q⁻¹) * σ + 1) (hinv : σ * τ = 1) :
+    tr σ - tr τ = (q - ↑q⁻¹) * tr 1 := by
   rw [inv_eq_sub q σ τ hHecke hinv, map_sub, Algebra.algebraMap_eq_smul_one,
     map_smul, smul_eq_mul]
   ring
 
 /-- **The trace tower is sign-flip blind exactly on the symmetric-braiding
-locus.** With `tr 1 ≠ 0` — a Markov trace is normalised so this holds — flipping
+locus.** With `tr 1` not a zero divisor — a Markov trace is normalised so this holds — flipping
 a generator leaves the trace unchanged **iff** `q² = 1`, which by
 `double_braiding_eq_one_iff` is exactly `σ² = 1`, the symmetric braiding.
 
 So at any `q` where the braiding is genuinely non-symmetric, and in particular at
 the substrate, the trace tower is **not** sign-flip invariant. -/
-theorem trace_sign_flip_iff_symmetric (q : R) (σ τ : A) (tr : A →ₗ[R] R)
-    (hq : q ≠ 0) (htr : tr 1 ≠ 0)
-    (hHecke : σ ^ 2 = algebraMap R A (q - q⁻¹) * σ + 1) (hinv : σ * τ = 1) :
-    tr τ = tr σ ↔ q ^ 2 = 1 := by
+theorem trace_sign_flip_iff_symmetric (q : Rˣ) (σ τ : A) (tr : A →ₗ[R] R)
+    (htr : tr 1 ∈ nonZeroDivisors R)
+    (hHecke : σ ^ 2 = algebraMap R A (q - ↑q⁻¹) * σ + 1) (hinv : σ * τ = 1) :
+    tr τ = tr σ ↔ (q : R) ^ 2 = 1 := by
   have hdiff := trace_inv_sub_trace q σ τ tr hHecke hinv
   constructor
   · intro h
     rw [h, sub_self] at hdiff
-    have hq' : q - q⁻¹ = 0 := by
-      rcases mul_eq_zero.mp hdiff.symm with h' | h'
-      · exact h'
-      · exact absurd h' htr
-    field_simp at hq'
-    linear_combination hq'
+    have hq' : (q : R) - ↑q⁻¹ = 0 := (mul_right_mem_nonZeroDivisors_eq_zero_iff htr).mp hdiff.symm
+    linear_combination (q : R) * hq' + q.mul_inv
   · intro h2
-    have hq' : q - q⁻¹ = 0 := by field_simp; linear_combination h2
+    have hq' : (q : R) - ↑q⁻¹ = 0 := by
+      linear_combination (↑q⁻¹ : R) * h2 - (q : R) * q.mul_inv
     rw [hq', zero_mul] at hdiff
     exact (sub_eq_zero.mp hdiff).symm
 

@@ -706,9 +706,9 @@ import QOU.Transcendental.Electrical.FosterReactance
 import MathlibExt.Electrical.MatrixTree
 import MathlibExt.Electrical.SpanningTreeCount
 import MathlibExt.Electrical.TopologicalFoldingRebound
-import MathlibExt.EndSemisimple
 import MathlibExt.EquivariantFormAdjoint
 import MathlibExt.EquivariantFormD
+import MathlibExt.EndSemisimpleGeneral
 import MathlibExt.FiveTwoFiveTermArguments
 import MathlibExt.FiveTwoLevelSevenLadder
 import MathlibExt.FiveTwoRogersExtend
@@ -1369,6 +1369,8 @@ import MathlibExt.StraightDegree.Orientation
 import MathlibExt.SubdivisionDetection
 import MathlibExt.TorsionIso
 import MathlibExt.TorsionQuotient
+import MathlibExt.TorsionFreeDependence
+import MathlibExt.InjectiveSquareRegular
 import MathlibExt.QuantumSixJ.QRacah
 import MathlibExt.QuantumSixJ.RacahPentagon
 import MathlibExt.QuantumSixJ.RacahRecurrence

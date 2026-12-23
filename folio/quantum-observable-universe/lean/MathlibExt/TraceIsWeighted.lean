@@ -40,7 +40,7 @@ there is no such object.
 * `eq_weightedTrace` — **the theorem**.
 * `blockWeight_eq` — the weight read off any diagonal unit.
 
-Generic over `[Field K]` with no ordering and no archimedean structure, per the
+Generic over `[CommRing K]` with no ordering and no archimedean structure, per the
 §7c base-ring convention.
 -/
 
@@ -50,7 +50,7 @@ open Matrix
 
 section Weighted
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 
