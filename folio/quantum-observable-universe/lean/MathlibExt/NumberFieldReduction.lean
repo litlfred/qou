@@ -147,6 +147,71 @@ theorem proj_frame_comb (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
     Finset.sum_congr rfl fun i _ => map_smul g _ _
   rw [this, proj_sum_smul_v _ hu, sub_zero]
 
+/-- The squared length, in `E`, of the projection below `k` of the frame vector of `y`. -/
+noncomputable def hdot (xs : ℕ → Fin N → 𝓞 K) (k : ℕ) (y : Fin N → 𝓞 K) : mixedSpace K :=
+  dot (proj (frame g xs) k (g (ivec y))) (proj (frame g xs) k (g (ivec y)))
+
+/-- The height of `y` at level `k`: the norm of `hdot`. -/
+noncomputable def hgt (xs : ℕ → Fin N → 𝓞 K) (k : ℕ) (y : Fin N → 𝓞 K) : ℝ :=
+  mixedEmbedding.norm (hdot g xs k y)
+
+/-- The sequence `xs` with its `k`-th vector replaced by `y`. -/
+def ins (xs : ℕ → Fin N → 𝓞 K) (k : ℕ) (y : Fin N → 𝓞 K) : ℕ → Fin N → 𝓞 K :=
+  fun j => if j = k then y else xs j
+
+theorem frame_ins_of_lt (xs : ℕ → Fin N → 𝓞 K) {k : ℕ} (y : Fin N → 𝓞 K) {i : ℕ} (hi : i < k) :
+    frame g (ins xs k y) i = frame g xs i := by
+  simp [frame, ins, hi.ne]
+
+theorem linearIndependent_ins (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
+    (hli : LinearIndependent K fun i : Fin k => kvec (xs i)) {y : Fin N → 𝓞 K}
+    (hy : kvec y ∉ wspan xs k) :
+    LinearIndependent K fun i : Fin (k + 1) => kvec (ins xs k y i) := by
+  have : (fun i : Fin (k + 1) => kvec (ins xs k y i)) =
+      Fin.snoc (fun i : Fin k => kvec (xs i)) (kvec y) := by
+    funext i
+    refine Fin.lastCases ?_ (fun i => ?_) i
+    · simp [ins]
+    · simp [ins, Fin.snoc_castSucc, (Fin.is_lt i).ne]
+  rw [this, linearIndependent_fin_snoc]
+  exact ⟨hli, hy⟩
+
+/-- The `k`-th Gram–Schmidt vector after inserting `y` is the projection of `g y`. -/
+theorem gs_ins (xs : ℕ → Fin N → 𝓞 K) (k : ℕ) (y : Fin N → 𝓞 K) :
+    gs (frame g (ins xs k y)) k = proj (frame g xs) k (g (ivec y)) := by
+  rw [gs_eq_proj, proj_congr (fun i hi => frame_ins_of_lt g xs y hi)]
+  simp only [frame, ins, if_true]
+  rfl
+
+/-- Off `W_k` the squared length is a unit. -/
+theorem isUnit_hdot (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
+    (hli : LinearIndependent K fun i : Fin k => kvec (xs i)) {y : Fin N → 𝓞 K}
+    (hy : kvec y ∉ wspan xs k) : IsUnit (hdot g xs k y) := by
+  have := isUnit_dot_gs_frame g (linearIndependent_ins xs hli hy) (Nat.lt_succ_self k)
+  rwa [gs_ins] at this
+
+theorem isUnit_dot_gs_lt (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
+    (hli : LinearIndependent K fun i : Fin k => kvec (xs i)) :
+    ∀ i < k, IsUnit (dot (gs (frame g xs) i) (gs (frame g xs) i)) :=
+  fun _ hi => isUnit_dot_gs_frame g hli hi
+
+/-- `hdot` of an integral combination. -/
+theorem hdot_comb (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
+    (hli : LinearIndependent K fun i : Fin k => kvec (xs i)) (a : 𝓞 K) (y : Fin N → 𝓞 K)
+    (cs : ℕ → 𝓞 K) :
+    hdot g xs k (a • y - ∑ i ∈ Finset.range k, cs i • xs i) =
+      star (mixedEmbedding K (a : K)) * mixedEmbedding K (a : K) * hdot g xs k y := by
+  rw [hdot, proj_frame_comb g xs (isUnit_dot_gs_lt g xs hli), dot_smul_left, dot_smul_right,
+    ← mul_assoc, hdot]
+
+/-- The height of `ε y` minus integral multiples of the first `k` vectors, for a unit `ε`, is the
+height of `y`. -/
+theorem hgt_comb_unit (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
+    (hli : LinearIndependent K fun i : Fin k => kvec (xs i)) (ε : (𝓞 K)ˣ) (y : Fin N → 𝓞 K)
+    (cs : ℕ → 𝓞 K) :
+    hgt g xs k ((ε : 𝓞 K) • y - ∑ i ∈ Finset.range k, cs i • xs i) = hgt g xs k y := by
+  rw [hgt, hdot_comb g xs hli, map_mul, norm_star_mul, norm_unit, one_pow, one_mul, hgt]
+
 end Frame
 
 end NumberField.mixedEmbedding
