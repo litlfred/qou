@@ -145,7 +145,9 @@ end Subst
 variable (R ι) in
 /-- An `ι`-dimensional (possibly non-commutative) formal group law over `R`: a tuple
 `F = (F_j(X, Y))_{j ∈ ι}` with zero constant terms, `F(X, 0) = X`, `F(0, Y) = Y`, and
-`F(F(X, Y), Z) = F(X, F(Y, Z))`. -/
+`F(F(X, Y), Z) = F(X, F(Y, Z))`.
+
+Cited result: leitner2005-thesis#definition:4.1.1 (part; missing: 4.1.1.3–4.1.1.5, morphisms, evaluation at the identity, inverse) -/
 structure FormalGroupLaw where
   F : ι → MvPowerSeries (Fin 2 × ι) R
   noConst : NoConst F
