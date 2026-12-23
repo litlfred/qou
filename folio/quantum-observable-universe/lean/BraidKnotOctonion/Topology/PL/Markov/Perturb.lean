@@ -44,7 +44,7 @@ variable {L L' : PolygonalLink ℝ (Fin 3 → ℝ)} {a b u v w x z : Fin 3 → �
 /-- `L` and `L'` are closed braids joined by isotopy steps through closed braids. -/
 def GoodEquiv (L L' : PolygonalLink ℝ (Fin 3 → ℝ)) : Prop :=
   ∃ (h : L.IsBraided) (h' : L'.IsBraided),
-    Relation.EqvGen (fun B B' : ClosedBraidLink => GoodStep B.1 B'.1) ⟨L, h⟩ ⟨L', h'⟩
+    Relation.EqvGen (fun B B' : ClosedBraidLink ℝ => GoodStep B.1 B'.1) ⟨L, h⟩ ⟨L', h'⟩
 
 lemma GoodEquiv.symm : GoodEquiv L L' → GoodEquiv L' L := fun ⟨h, h', e⟩ =>
   ⟨h', h, Relation.EqvGen.symm _ _ e⟩
@@ -306,8 +306,8 @@ theorem Sys.eventually (h : Sys σ V) (hV : Pos σ V) :
 
 /-- `w` is in general position with respect to the corner `u, v, x`. -/
 structure Generic (u v x w : Fin 3 → ℝ) : Prop where
-  frame₁ : Frame v x w
-  frame₂ : Frame u w v
+  frame₁ : Frame ℝ v x w
+  frame₂ : Frame ℝ u w v
   plane : ∃ c₀ c₁ c₂ d : ℝ, c₀ * u 0 + c₁ * u 1 + c₂ * u 2 + d = 0 ∧
     c₀ * v 0 + c₁ * v 1 + c₂ * v 2 + d = 0 ∧ c₀ * x 0 + c₁ * x 1 + c₂ * x 2 + d = 0 ∧
     c₀ * w 0 + c₁ * w 1 + c₂ * w 2 + d ≠ 0
@@ -315,7 +315,7 @@ structure Generic (u v x w : Fin 3 → ℝ) : Prop where
 /-- A point outside a plane through two different points is not on their line. -/
 lemma frame_of_plane {c₀ c₁ c₂ d : ℝ} (hab : a ≠ b) (ha : c₀ * a 0 + c₁ * a 1 + c₂ * a 2 + d = 0)
     (hb : c₀ * b 0 + c₁ * b 1 + c₂ * b 2 + d = 0) (hw : c₀ * w 0 + c₁ * w 1 + c₂ * w 2 + d ≠ 0) :
-    Frame a b w := by
+    Frame ℝ a b w := by
   intro p q e
   have e0 := congrFun e 0
   have e1 := congrFun e 1
