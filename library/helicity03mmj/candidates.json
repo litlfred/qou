@@ -66,9 +66,14 @@
    "block_id": "thm-sec-001-01",
    "block_iri": "library/helicity03mmj/blocks/thm-sec-001-01",
    "claim_id": "helicity03mmj#theorem:2.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean:khesinTheorem22",
+    "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean:khesinTheorem22_holds"
+   ],
+   "needs_lean_proof": true,
+   "lean_note": "Proved on R^3 for compactly supported fields, and on a manifold relative to a calculus of differential forms (FormsCalculus). Not proved: that a manifold has such a calculus.",
+   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "example",

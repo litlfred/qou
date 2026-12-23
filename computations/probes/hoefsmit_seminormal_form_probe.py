@@ -92,11 +92,9 @@ def main() -> int:
             for k in range(n - 1):
                 sig = sigmas[k]
                 resid_mat = sig * sig - h * sig - I
-                hecke_residues.append(
-                    float(_matrix_max_abs(resid_mat, dim)))
-            shape_hecke_max = max(hecke_residues) if hecke_residues else 0.0
-            max_hecke_residue = max(max_hecke_residue,
-                                     mp.mpf(shape_hecke_max))
+                hecke_residues.append(_matrix_max_abs(resid_mat, dim))
+            shape_hecke_max = max(hecke_residues) if hecke_residues else mp.mpf(0)
+            max_hecke_residue = max(max_hecke_residue, shape_hecke_max)
 
             # (ii) Braid relation: σ_i σ_{i+1} σ_i − σ_{i+1} σ_i σ_{i+1} = 0
             # for every i ∈ {1, …, n−2}.
@@ -104,12 +102,10 @@ def main() -> int:
             for k in range(n - 2):
                 s1, s2 = sigmas[k], sigmas[k + 1]
                 resid_mat = s1 * s2 * s1 - s2 * s1 * s2
-                braid_residues.append(
-                    float(_matrix_max_abs(resid_mat, dim)))
+                braid_residues.append(_matrix_max_abs(resid_mat, dim))
             shape_braid_max = (max(braid_residues)
-                                if braid_residues else 0.0)
-            max_braid_residue = max(max_braid_residue,
-                                     mp.mpf(shape_braid_max))
+                                if braid_residues else mp.mpf(0))
+            max_braid_residue = max(max_braid_residue, shape_braid_max)
 
             # Sanity: dim = |SYT(λ)|.
             syts, _, _ = standard_young_tableaux(shape)
@@ -121,8 +117,8 @@ def main() -> int:
                 "dim_hoefsmit": dim,
                 "dim_syt_count": d_syt,
                 "dim_matches_syt": dim == d_syt,
-                "hecke_quadratic_max_residue": shape_hecke_max,
-                "braid_relation_max_residue": shape_braid_max,
+                "hecke_quadratic_max_residue": mp.nstr(shape_hecke_max, 30),
+                "braid_relation_max_residue": mp.nstr(shape_braid_max, 30),
             })
 
     (
@@ -143,14 +139,14 @@ def main() -> int:
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
         .add_parameter("total_irreps_tested", total_irreps_tested)
         .add_parameter("max_hecke_quadratic_residue",
-                       float(max_hecke_residue))
+                       mp.nstr(max_hecke_residue, 30))
         .add_parameter("max_braid_relation_residue",
-                       float(max_braid_residue))
+                       mp.nstr(max_braid_residue, 30))
         .add_data("per_irrep_results", results)
         .add_assertion(
             name="hecke_quadratic_all_irreps_n_2_to_6",
             computed=max_hecke_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=1e-40,
             unit=(
                 "max over partitions λ ⊢ n (2 ≤ n ≤ 6) and generators "
                 "σ_i of |σ_i² − (q−q⁻¹) σ_i − 𝟙|_∞"
@@ -164,7 +160,7 @@ def main() -> int:
         .add_assertion(
             name="braid_relation_all_irreps_n_3_to_6",
             computed=max_braid_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=1e-40,
             unit=(
                 "max over partitions λ ⊢ n (3 ≤ n ≤ 6) and adjacent "
                 "pairs (i, i+1) of "
@@ -191,8 +187,8 @@ def main() -> int:
     print(f"{'n':<3} {'shape':<22} {'dim':<5} {'hecke_res':<12} {'braid_res':<12}")
     for r in results:
         print(f"  {r['n']:<3} {r['shape']:<20} {r['dim_hoefsmit']:<5} "
-              f"{r['hecke_quadratic_max_residue']:<12.2e} "
-              f"{r['braid_relation_max_residue']:<12.2e}")
+              f"{float(mp.mpf(r['hecke_quadratic_max_residue'])):<12.2e} "
+              f"{float(mp.mpf(r['braid_relation_max_residue'])):<12.2e}")
     return 0
 
 
