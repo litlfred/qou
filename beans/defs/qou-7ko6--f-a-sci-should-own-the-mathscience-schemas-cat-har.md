@@ -2,13 +2,13 @@
 # qou-7ko6
 $schema: bean/1.0.0
 title: 'f-a-sci should own the math/science schemas: cat-harness holds MATH_BLOCK_KINDS and DAK_BLOCK_KINDS as closed enums while its newer registries are open'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T05:52:03Z
-updated_at: 2026-12-23T07:16:07Z
+updated_at: 2026-12-23T11:13:11Z
 parent: qou-n4r9
 ---
 
@@ -505,3 +505,5 @@ Platform work (schema ownership, f-a-sci vs cat-harness), not qou content. Not d
 ## 2026-12-23 re-measured (thread "Clear the stabilization platform chores"; owner approved the platform items by card, 07:07Z)
 Done: the block kinds are nodes (folio-assistant-sci/block-kinds/ holds the seven formal-claim kinds and proof, core the document kinds); MATH_BLOCK_KINDS is derived from them (cat-harness-tools/schemas/content/block-kinds.ts); the math kind types, schemas and rules are in folio-assistant-sci/schemas/mathpaper-vocabulary.ts; DAK_BLOCK_KINDS is gone; the resolver is folio-assistant-sci/pipeline/lean-formal-ref.ts.
 Left: the lean.ref grammar itself, schemas/lean-packages.ts, is still in cat-harness-tools, against the 2026-09-27 ruling. Importers to rewire: cat-harness-tools (render-latex, migrate-lean-refs, check-mirror-drift, mcp-server/paths, tests), core (folio-site-blocks, adapters/document/paths), sci (7 files, direct), qou (4 scripts). Order: sci, core, tools, then the qou re-pin in one commit.
+
+2026-12-23 (thread "Clear the stabilization platform chores"): started, folio-assistant-sci issue #343, part 1 is PR folio-assistant-sci#344 (registry entry point, five readers switched, mirror-drift audit copied in; reports identical on qou). Next: core reads packages through an injected resolver; cat-harness-tools drops its four users; then the code moves.
