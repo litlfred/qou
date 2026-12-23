@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-two-conjecture-edge-cases/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-two-conjecture-edge-cases/_build-record.json"
+      },
+      "slug": "claude-two-conjecture-edge-cases",
+      "branch": "claude/two-conjecture-edge-cases",
+      "commit": "001f909ce514e8954bfadda41047d67c6c5bfab0",
+      "builtAt": "2026-12-23T13:19:36Z",
+      "pr": 18233,
+      "title": "Correct two conjectures that fail at a known case (48Ni, n = 2)"
+    },
+    {
       "@id": "./claude-project-thread-pkixp2/",
       "@type": [
         "prov:Entity",
