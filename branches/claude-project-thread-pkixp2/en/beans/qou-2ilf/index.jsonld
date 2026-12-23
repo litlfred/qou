@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2ilf",
+  "dcterms:title": "Prove the lift of the icosahedral rotations to unit quaternions",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-23T13:28:00Z",
+  "dcterms:modified": "2026-12-23T13:28:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2ilf.md"
+  },
+  "dcterms:description": "Owner direction, 2026-12-22 21:59Z, verbatim: \"No exceptions. Do everything as general as possible\".\n\nIssue #18329. prop:bring-cone-2i-action cited the lift of A5 to 2I and its real parts; rem:bring-kepler-small-stellated used 2I = SL(2, F_5). Proved: MathlibExt/BinaryIcosahedral{,Table}, QOU/BringsSurface/{BringConeTwoIAction, BringBraidIcosahedral}. Same pull request as qou-tcs1. Claimed by thread \"Prove all temporarily approved results\"."
+}

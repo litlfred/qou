@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/cor-five-two-triangulation-classes-agree",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:five-two-triangulation-classes-agree",
+  "kind": "corollary",
+  "title": "The two $5_2$ triangulation classes agree up to $3$-torsion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pre-archimedean-five-two-bloch-class"
+  ],
+  "cites": [
+    "references/suslin1991",
+    "references/dupont-sah1982"
+  ],
+  "tags": [
+    "bloch-group",
+    "five-two-knot",
+    "pre-archimedean",
+    "five-term-relation"
+  ],
+  "leanRef": "qou:QOU.Archimedean.FiveTwoShapeBloch.three_smul_fiveTwoClass_eq",
+  "text": "five-two-triangulation-classes-agree.md",
+  "provenance": "authored"
+}

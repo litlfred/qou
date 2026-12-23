@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:flw-jones-wenzl-density</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:flw-jones-wenzl-density",
+  "kind": "proposition",
+  "title": "Irreducible Jones--Wenzl summand density of the root-of-unity braid representation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-toffoli-hadamard-universality"
+  ],
+  "cites": [
+    "references/freedman-larsen-wang2002",
+    "references/freedman2003"
+  ],
+  "tags": [
+    "quantum-universality",
+    "root-of-unity",
+    "jones-wenzl",
+    "temperley-lieb",
+    "braid-group",
+    "FKLW",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.PathTower.flw_jones_wenzl_density",
+  "text": "flw-jones-wenzl-density.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:flw-jones-wenzl-density</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:flw-jones-wenzl-density">en/quantum-observable-universe/#prop:flw-jones-wenzl-density</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.11.105</span> <strong>Irreducible Jones--Wenzl summand density of the root-of-unity braid representation.</strong> <em>Let <code class="language-math math-inline">r \ge 5</code> be an integer and let <code class="language-math math-inline">q \in \mathbb{C}</code> satisfy <code class="language-math math-inline">q^2 = e^{\pm 2\pi i/r}</code>. For <code class="language-math math-inline">0 \le \lambda \le r - 2</code> let <code class="language-math math-inline">W_\lambda</code> be the Hilbert space whose orthonormal basis is the set of paths <code class="language-math math-inline">0 = a_0, a_1, \dots, a_n = \lambda</code> in <code class="language-math math-inline">\{0, 1, \dots, r - 2\}</code> with steps <code class="language-math math-inline">a_i - a_{i-1} = \pm 1</code>. The generator <code class="language-math math-inline">\sigma_i</code> of <code class="language-math math-inline">B_n</code> acts on <code class="language-math math-inline">W_\lambda</code> as the unitary operator <code class="language-math math-inline">q - (q + q^{-1})\,p_i</code>. Here <code class="language-math math-inline">p_i</code> is the orthogonal projection that vanishes on the paths with <code class="language-math math-inline">a_{i-1} \ne a_{i+1}</code> and, on the paths through a fixed <code class="language-math math-inline">a_{i-1} = a_{i+1} = c</code> that differ only in <code class="language-math math-inline">a_i</code>, projects to the vector with the coordinates <code class="language-math math-inline">\sqrt{\sin((a_i + 1)\pi/r)}</code>. This is the unitary Jones representation of level <code class="language-math math-inline">r</code>, with eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code> for each generator. Then:</em></p>
+<ol>
+<li><em><strong>(No density on the tensor power.)</strong></em> <em>Let <code class="language-math math-inline">B_n</code> act on <code class="language-math math-inline">V^{\otimes n}</code>, <code class="language-math math-inline">V = \mathbb{C}^2</code>, through the Temperley--Lieb algebra, with the same two eigenvalues. For every <code class="language-math math-inline">n \ge 1</code> the image of <code class="language-math math-inline">B_n</code> is not dense in <code class="language-math math-inline">\mathrm{SU}(V^{\otimes n})</code>. This holds for every <code class="language-math math-inline">q \ne 0</code> with <code class="language-math math-inline">q^2 \ne 1</code>.</em></li>
+<li><em><strong>(Density on the summands.)</strong></em> <em>Let <code class="language-math math-inline">r \ne 6</code>, and let <code class="language-math math-inline">n \ge 3</code>, or <code class="language-math math-inline">n \ge 5</code> when <code class="language-math math-inline">r = 10</code>. Then every nonzero <code class="language-math math-inline">W_\lambda</code> is irreducible, and the closure of the image of <code class="language-math math-inline">B_n</code> contains the full product of the special unitary groups,</em></li>
+</ol>
+<pre><code class="language-math math-display">  \overline{\rho_q(B_n)} \;\supseteq\; \prod_{\lambda} \mathrm{SU}(W_\lambda).</code></pre>
+<ol start="3">
+<li><em><strong>(Compilation in one summand.)</strong></em> <em>Under the conditions of item 2, let a finite-dimensional Hilbert space <code class="language-math math-inline">E</code> be embedded isometrically in some <code class="language-math math-inline">W_\lambda</code>. Every product of unitary operators on <code class="language-math math-inline">E</code> is approximated within <code class="language-math math-inline">2^{-k}</code>, up to a global phase, by a braid word of length at most <code class="language-math math-inline">C\,(k + 1)^d</code>. The constants <code class="language-math math-inline">C</code> and <code class="language-math math-inline">d</code> depend on <code class="language-math math-inline">q</code> and <code class="language-math math-inline">n</code> only, and not on the number of factors.</em></li>
+<li><em><strong>(Simulation of quantum circuits.)</strong></em> <em>Let <code class="language-math math-inline">r \ne 6</code>. There are constants <code class="language-math math-inline">C</code> and <code class="language-math math-inline">d</code>, depending on <code class="language-math math-inline">q</code> only, such that for every <code class="language-math math-inline">m \ge 2</code> the basis states of <code class="language-math math-inline">m</code> qubits can be encoded by distinct paths in the summand <code class="language-math math-inline">W_0</code> of <code class="language-math math-inline">B_{4m}</code> with the following property. Every circuit of <code class="language-math math-inline">T</code> gates, each an arbitrary unitary on two of the qubits, such as a <a href="../../../../../en/quantum-observable-universe/#prop:toffoli-hadamard-universality">Toffoli--Hadamard circuit</a> written in two-qubit gates, is approximated within <code class="language-math math-inline">0 &#x3C; \varepsilon \le 1</code>, up to a global phase, by a braid word on <code class="language-math math-inline">4m</code> strands of length at most</em></li>
+</ol>
+<pre><code class="language-math math-display">  C\,N\,\bigl(1 + \log(N/\varepsilon)\bigr)^d, \qquad N = mT .</code></pre>
+<p><strong>Proof.</strong> <em>Item 1.</em> The braid operators on <code class="language-math math-inline">V^{\otimes n}</code> commute with the element <code class="language-math math-inline">K</code> of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code>, which multiplies each basis tensor by a power of <code class="language-math math-inline">q</code> that depends on the number of its factors of each kind. An operator that commutes with a set of operators commutes with its closure, and only scalars commute with all of <code class="language-math math-inline">\mathrm{SU}(V^{\otimes n})</code>. For <code class="language-math math-inline">q^2 \ne 1</code> the operator <code class="language-math math-inline">K</code> is not a scalar, so the image is not dense.</p>
+<p><em>Item 2.</em> This is Theorem 0.1 of Freedman, Larsen and Wang <span class="cite" data-keys="freedman-larsen-wang2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/freedman-larsen-wang2002/">Freedman et al. 2002</a>]</span>. The proof here replaces their classification of the possible Lie groups by an induction on the number of strands. Let <code class="language-math math-inline">G</code> be the closure of the commutator subgroup of the image. Its elements have determinant one on every <code class="language-math math-inline">W_\lambda</code>, so <code class="language-math math-inline">G \subseteq \prod_\lambda \mathrm{SU}(W_\lambda)</code>, and it is enough to find enough directions in which <code class="language-math math-inline">G</code> leaves the identity. Let <code class="language-math math-inline">L_n</code> be the complex span of these tangent directions. It is closed under commutators, and it is preserved by conjugation with each <code class="language-math math-inline">\sigma_i</code>. Because <code class="language-math math-inline">\sigma_i</code> has only two eigenvalues <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>, conjugation by it has the eigenvalue <code class="language-math math-inline">1</code> on the operators that preserve the two eigenspaces, and the eigenvalues <code class="language-math math-inline">a/b</code> and <code class="language-math math-inline">b/a</code> on the operators that map one to the other. These three numbers are different unless <code class="language-math math-inline">b = \pm a</code>, so <code class="language-math math-inline">L_n</code> contains the off-diagonal corners <code class="language-math math-inline">p_i X (1 - p_i)</code> and <code class="language-math math-inline">(1 - p_i) X p_i</code> of each of its elements <code class="language-math math-inline">X</code>.</p>
+<p>The induction needs a start. On three strands the space <code class="language-math math-inline">W_1</code> has dimension two and <code class="language-math math-inline">\sigma_1</code>, <code class="language-math math-inline">\sigma_2</code> do not commute on it. For <code class="language-math math-inline">r \ne 6, 10</code> some power of <code class="language-math math-inline">\sigma_1</code> has two different eigenvalues at distance less than one. For elements that close to a scalar, repeated commutators with a second noncommuting element tend to the identity without reaching it, so <code class="language-math math-inline">G</code> contains elements arbitrarily close to <code class="language-math math-inline">1</code>, and their directions have a limit in <code class="language-math math-inline">L_3</code>. This limit has no part that preserves the eigenspaces of <code class="language-math math-inline">\sigma_2</code>, and its corners give both matrix units of <code class="language-math math-inline">W_1</code> that move one path to the other. For <code class="language-math math-inline">r = 10</code> the image on three strands is finite up to scalars and no power of <code class="language-math math-inline">\sigma_1</code> is close enough. There the full twist on the first three strands takes the place of <code class="language-math math-inline">\sigma_1</code> in the space <code class="language-math math-inline">W_2</code> of <code class="language-math math-inline">B_4</code>: its third power has two eigenvalues at angle <code class="language-math math-inline">\pi/5</code>. That is why five strands are needed: on four strands the space <code class="language-math math-inline">W_0</code> sees only the finite image of <code class="language-math math-inline">B_3</code>.</p>
+<p>For the step from <code class="language-math math-inline">n</code> to <code class="language-math math-inline">n + 1</code> strands, order the paths to <code class="language-math math-inline">\lambda</code> by their last vertex but one, <code class="language-math math-inline">\lambda - 1</code> or <code class="language-math math-inline">\lambda + 1</code>. The induction hypothesis gives every operator that moves one path to another inside each of the two groups. The projection <code class="language-math math-inline">p_n</code> mixes the two groups, and its corners, applied to a known operator, produce an operator between them. Commutators then give all matrix units between different paths, for every <code class="language-math math-inline">\lambda</code> separately. So <code class="language-math math-inline">L_{n+1}</code> is the complexified Lie algebra of <code class="language-math math-inline">\prod_\lambda \mathrm{SU}(W_\lambda)</code>. Every element of this product is an exponential, and a closed group contains the exponentials of its tangent directions, so <code class="language-math math-inline">G</code> is the whole product. An operator that commutes with <code class="language-math math-inline">\mathrm{SU}(W_\lambda)</code> is a scalar, which gives irreducibility.</p>
+<p><em>Item 3.</em> Extend a unitary operator on <code class="language-math math-inline">E</code> by the identity on the complement and multiply it by a phase to obtain an element of <code class="language-math math-inline">\mathrm{SU}(W_\lambda)</code>. By item 2 it is a limit of braids. The length is bounded by the Solovay--Kitaev recursion: near the identity, an element of <code class="language-math math-inline">\prod_\lambda \mathrm{SU}(W_\lambda)</code> is, up to a much smaller error, a product of a fixed number of commutators of elements whose distance to the identity is about the square root of its own. If these are known with some accuracy, the commutator is known with a better one, because the errors of its factors are multiplied by the small distances. So a fixed factor in length multiplies the number of correct digits by a fixed factor. A product of many operators on <code class="language-math math-inline">E</code> is again one operator on <code class="language-math math-inline">E</code>, which is why the number of factors does not enter.</p>
+<p><em>Item 4.</em> This is the simulation theorem of Freedman, Kitaev, Larsen and Wang <span class="cite" data-keys="freedman2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/freedman2003/">Freedman et al. 2003</a>]</span>. In item 3 the constants grow with the number of strands, so a circuit must be compiled gate by gate. Give each qubit four strands and encode its two basis states by the paths <code class="language-math math-inline">0, 1, 0, 1, 0</code> and <code class="language-math math-inline">0, 1, 2, 1, 0</code>. A register is a sequence of such paths, one after the other. Two neighbouring qubits occupy eight strands, and the path is at <code class="language-math math-inline">0</code> before and after them, so a braid word on these strands acts as it does in <code class="language-math math-inline">W_0</code> of <code class="language-math math-inline">B_8</code>, whatever the position and the state of the other qubits. Different states of the other qubits give orthogonal vectors, so the error of a compiled gate is the same for a register of any size. The error is at most <code class="language-math math-inline">\delta</code> for a word of length <code class="language-math math-inline">C\,(1 + \log(1/\delta))^d</code>, by item 3 with <code class="language-math math-inline">n = 8</code>. A gate on two distant qubits is a product of at most <code class="language-math math-inline">2m</code> gates on neighbours, because exchanges of neighbours bring the two qubits together. The operators are unitary, so the errors of the at most <code class="language-math math-inline">2N</code> gates add, and <code class="language-math math-inline">\delta = \varepsilon/(2N)</code> gives the stated length. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/flw-jones-wenzl-density.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/flw-jones-wenzl-density.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:flw-jones-wenzl-density</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Irreducible Jones--Wenzl summand density of the root-of-unity braid representation</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-toffoli-hadamard-universality</dd>
+<dt>cites</dt><dd><ul><li>references/freedman-larsen-wang2002</li><li>references/freedman2003</li></ul></dd>
+<dt>tags</dt><dd><ul><li>quantum-universality</li><li>root-of-unity</li><li>jones-wenzl</li><li>temperley-lieb</li><li>braid-group</li><li>FKLW</li><li>classical</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PathTower.flw_jones_wenzl_density</dd>
+<dt>text</dt><dd>flw-jones-wenzl-density.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:garside-amphichirality-and-strong-cp-vanishing</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:garside-amphichirality-and-strong-cp-vanishing",
+  "kind": "theorem",
+  "title": "Three-strand Garside-conjugation amphichirality of $(\\sigma_0\\sigma_1^{-1})^k$, universal level-$N$ Ocneanu Markov bar-equivariance, $(q, q^{-1})$-symmetric Chebyshev trace closed forms, and chiral $T(2, 9)$ versus balanced-singlet dichotomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
+    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-garside-amphichirality-and-strong-cp-vanishing"
+  ],
+  "cites": [
+    "references/garside1969",
+    "references/kazhdan-lusztig1979",
+    "references/jones1987"
+  ],
+  "tags": [
+    "eightfold-way",
+    "color-algebra",
+    "strong-cp",
+    "garside",
+    "amphichirality",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.level2_and_level3_gluonZPow_bar_odd_zero",
+  "text": "garside-amphichirality-and-strong-cp-vanishing.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:garside-amphichirality-and-strong-cp-vanishing</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:garside-amphichirality-and-strong-cp-vanishing">en/quantum-observable-universe/#thm:garside-amphichirality-and-strong-cp-vanishing</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.8.13</span> <strong>Three-strand Garside-conjugation amphichirality of <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^k</code>, universal level-<code class="language-math math-inline">N</code> Ocneanu Markov bar-equivariance, <code class="language-math math-inline">(q, q^{-1})</code>-symmetric Chebyshev trace closed forms, and chiral <code class="language-math math-inline">T(2, 9)</code> versus balanced-singlet dichotomy.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">q \in R^\times</code> be an invertible <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>) with Hecke skein step <code class="language-math math-inline">h := q - q^{-1} \in R</code>, and in the three-strand Artin <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> <code class="language-math math-inline">B_3</code> generated by <code class="language-math math-inline">\sigma_0, \sigma_1</code> let <code class="language-math math-inline">g := \sigma_0\sigma_1^{-1}</code> be the zero-writhe gluon unit (whose cube <code class="language-math math-inline">g^3 = (\sigma_0\sigma_1^{-1})^3</code> is the six-crossing Borromean core), <code class="language-math math-inline">\Delta_3 := \sigma_0\sigma_1\sigma_0</code> be the Garside half-twist <span class="cite" data-keys="garside1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garside1969/">Garside 1969</a>]</span>, and <code class="language-math math-inline">W := \Delta_3\sigma_0 = \sigma_0\sigma_1\sigma_0^2</code>:</p>
+<ol>
+<li><em>Exact three-strand Garside amphichirality for all integer powers.</em> Under the homomorphic mirror map <code class="language-math math-inline">\mathrm{mirror}(\sigma_i^{\pm 1}) := \sigma_i^{\mp 1}</code> and the order-reversing adjoint mirror <code class="language-math math-inline">\mathrm{mirror}_{\mathrm{anti}}(g) := \sigma_1\sigma_0^{-1}</code>, every integer power <code class="language-math math-inline">g^k</code> (<code class="language-math math-inline">k \in \mathbb{Z}</code>) is inner-conjugate to its mirror in <code class="language-math math-inline">B_3</code> and in every monoid carrying a three-strand Artin braid representation:</li>
+</ol>
+<pre><code class="language-math math-display">  W\,\mathrm{mirror}(g^k)\,W^{-1} \;=\; g^k,
+  \qquad
+  \Delta_3\,\mathrm{mirror}_{\mathrm{anti}}(g^k)\,\Delta_3^{-1} \;=\; g^k
+  \qquad (\forall\,k \in \mathbb{Z}).</code></pre>
+<ol start="2">
+<li><em>Universal level-<code class="language-math math-inline">N</code> Ocneanu Markov bar-equivariance and vanishing bar-odd trace.</em> For every Schur--Weyl level <code class="language-math math-inline">N \ge 1</code> (<a href="../../../../../en/quantum-observable-universe/#prop:sl-n-color-framing">color framing</a>), the level-<code class="language-math math-inline">N</code> Ocneanu Markov parameter <code class="language-math math-inline">z_N(q) = q^N / [N]_q</code> <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span> satisfies <code class="language-math math-inline">[N]_q = [N]_{q^{-1}}</code> and the cleared bar-step identity <code class="language-math math-inline">q^N - q^{-N} = (q - q^{-1})\,[N]_q</code>. Under the Kazhdan--Lusztig mirror algebra isomorphism <code class="language-math math-inline">\Phi_h \colon H_3(R, q^{-1}) \xrightarrow{\sim} H_3(R, q)</code> sending <code class="language-math math-inline">T_i(q^{-1}) \mapsto T_i(q)^{-1}</code> (its inverse is the same construction <code class="language-math math-inline">\Phi_{-h}</code> with <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> exchanged) <span class="cite" data-keys="kazhdan-lusztig1979">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kazhdan-lusztig1979/">Kazhdan and Lusztig 1979</a>]</span>, the <code class="language-math math-inline">[N]_q^2</code>-cleared level-<code class="language-math math-inline">N</code> Ocneanu trace <code class="language-math math-inline">\mathrm{tr}_M^{(N),\mathrm{cl}}(q, q^{-1}; -)</code> on the six-dimensional free <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">H_3(R, q)</code> is conjugation-invariant and bar-equivariant, forcing exact bar-evenness on every integer power <code class="language-math math-inline">g(q)^k := \bigl(T_0(q)T_1(q)^{-1}\bigr)^k</code>:</li>
+</ol>
+<pre><code class="language-math math-display">  \mathrm{tr}_M^{(N),\mathrm{cl}}\!\bigl(q, q^{-1};\,g(q)^k\bigr)
+  \;-\;
+  \mathrm{tr}_M^{(N),\mathrm{cl}}\!\bigl(q^{-1}, q;\,g(q^{-1})^k\bigr)
+  \;=\; 0
+  \qquad (\forall\,N \in \mathbb{N},\;\forall\,k \in \mathbb{Z}).</code></pre>
+<ol start="3">
+<li><em>Cubic annihilator and <code class="language-math math-inline">(q, q^{-1})</code>-symmetric Chebyshev closed forms at levels <code class="language-math math-inline">2</code> and <code class="language-math math-inline">3</code>.</em> In <code class="language-math math-inline">H_3(R, q)</code>, both <code class="language-math math-inline">g</code> and <code class="language-math math-inline">g^{-1}</code> are annihilated by <code class="language-math math-inline">(X - 1)\bigl(X^2 - (1 - q^2 - q^{-2})X + 1\bigr) = 0</code>. Defining the two-variable Chebyshev sequence <code class="language-math math-inline">c_0(u) := 2</code>, <code class="language-math math-inline">c_1(u) := u</code>, <code class="language-math math-inline">c_{n+2}(u) := u\,c_{n+1}(u) - c_n(u)</code> in <code class="language-math math-inline">R</code> at <code class="language-math math-inline">u := 1 - q^2 - q^{-2}</code>, the cleared level-<code class="language-math math-inline">2</code> and level-<code class="language-math math-inline">3</code> traces take manifestly <code class="language-math math-inline">(q \leftrightarrow q^{-1})</code>-invariant forms for all <code class="language-math math-inline">k \in \mathbb{Z}</code>:</li>
+</ol>
+<pre><code class="language-math math-display">  \mathrm{tr}_M^{(2),\mathrm{cl}}\!\bigl(q, q^{-1};\,g^k\bigr)
+    \;=\; (q^2 + q^{-2}) + c_{|k|}(1 - q^2 - q^{-2}),</code></pre>
+<pre><code class="language-math math-display">  [3]_q\,\mathrm{tr}_M^{(3),\mathrm{cl}}\!\bigl(q, q^{-1};\,g^k\bigr)
+    \;=\; (q^2 + q^{-2})[5]_q \;+\; [2]_q[4]_q\,c_{|k|}(1 - q^2 - q^{-2}) \;+\; 1.</code></pre>
+<ol start="4">
+<li><em>Chiral <code class="language-math math-inline">T(2, 9)</code> bar-odd positivity versus balanced singlet cancellation.</em> When <code class="language-math math-inline">R</code> carries a strict linear order with <code class="language-math math-inline">q > 1</code>, a single uncompensated chiral two-strand torus word <code class="language-math math-inline">T_0^9 \in H_3(R, q)</code> has strictly positive cleared bar-odd asymmetry at levels <code class="language-math math-inline">2</code> and <code class="language-math math-inline">3</code>:</li>
+</ol>
+<pre><code class="language-math math-display">  \Delta_{\mathrm{bar}}\,\mathrm{tr}_M^{(2),\mathrm{cl}}(T_0^9)
+    \;=\; (q^{11} - q^{-11}) + 2(q^9 - q^{-9}) + (q^7 - q^{-7}) \;>\; 0,</code></pre>
+<pre><code class="language-math math-display">  \Delta_{\mathrm{bar}}\,\mathrm{tr}_M^{(3),\mathrm{cl}}(T_0^9)
+    \;=\; (q^{13} - q^{-13}) + 2(q^{11} - q^{-11}) + 3(q^9 - q^{-9}) + 2(q^7 - q^{-7}) + (q^5 - q^{-5}) \;>\; 0,</code></pre>
+<p>where <code class="language-math math-inline">\Delta_{\mathrm{bar}}\,\mathrm{tr}_M^{(N),\mathrm{cl}}(x) := \mathrm{tr}_M^{(N),\mathrm{cl}}\bigl(q, q^{-1};\,x(q)\bigr) - \mathrm{tr}_M^{(N),\mathrm{cl}}\bigl(q^{-1}, q;\,x(q^{-1})\bigr)</code>; both formulas hold over every commutative ring, and the positivity uses <code class="language-math math-inline">q > 1</code>. By contrast, balanced mirror pairs have no bar-odd part: over every commutative ring, for arbitrary <code class="language-math math-inline">x \in H_3(R, q)</code> and <code class="language-math math-inline">y \in H_3(R, q^{-1})</code>, the pair <code class="language-math math-inline">x + \Phi_h(y) \in H_3(R, q)</code> and its <code class="language-math math-inline">(q \leftrightarrow q^{-1})</code> swap image <code class="language-math math-inline">y + \Phi_{-h}(x) \in H_3(R, q^{-1})</code> have equal cleared level-<code class="language-math math-inline">N</code> traces for every <code class="language-math math-inline">N \in \mathbb{N}</code>, with <code class="language-math math-inline">\Phi_{\pm h}</code> the mirror isomorphisms of item 2. In particular the mirror-paired singlet sum <code class="language-math math-inline">T_0^9 + \mathrm{mirror}(T_0^9)</code> (writhes <code class="language-math math-inline">+9</code> and <code class="language-math math-inline">-9</code>) has zero bar-odd Ocneanu trace at every level <code class="language-math math-inline">N \in \mathbb{N}</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/garside-amphichirality-and-strong-cp-vanishing.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/garside-amphichirality-and-strong-cp-vanishing.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:garside-amphichirality-and-strong-cp-vanishing</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Three-strand Garside-conjugation amphichirality of $(\sigma_0\sigma_1^{-1})^k$, universal level-$N$ Ocneanu Markov bar-equivariance, $(q, q^{-1})$-symmetric Chebyshev trace closed forms, and chiral $T(2, 9)$ versus balanced-singlet dichotomy</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-color-su3-from-g2</li><li>papers/quantum-observable-universe/blocks/prop-sl-n-color-framing</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-garside-amphichirality-and-strong-cp-vanishing</dd>
+<dt>cites</dt><dd><ul><li>references/garside1969</li><li>references/kazhdan-lusztig1979</li><li>references/jones1987</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>color-algebra</li><li>strong-cp</li><li>garside</li><li>amphichirality</li><li>markov-trace</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.level2_and_level3_gluonZPow_bar_odd_zero</dd>
+<dt>text</dt><dd>garside-amphichirality-and-strong-cp-vanishing.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
