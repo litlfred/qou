@@ -29,3 +29,7 @@ Renamed from qou-bnhe, which was already taken. N3: `IsBring.finrank_L_eq_one`, 
 ## 2026-12-23T02:15Z — Aut(F/k) ≅ S₅ compiled (session_01Qmmkt9Hvw5479z7icGKYB6)
 
 N5 `IsBring.autEquivPerm` compiles with Y3 (ζ₅ ∈ k, 30 ≠ 0), standard axioms. Left open: the statements without a fifth root of unity in k.
+
+## 2026-12-23T03:00Z — fifth root of unity removed (session_01Qmmkt9Hvw5479z7icGKYB6)
+
+/mnt/project-files/weil-riemann-roch/N6–N10, standard axioms, no classical. N6 `deg_poleDiv` (deg of the pole divisor of x is [F : k(x)]); N7 `no_succ`, `rank_coord_le` (h ∈ L(W), W ≥ 0, deg W ≤ d ⇒ [F : k(h)] ≤ d); N8 `rank_baseChange_le` ([L : K(f)] ≤ [F : k(f)] for algebraic K/k, L = K·F). N9 `IsBring.finrank_L_eq_one'`: l(D) = 1 for every effective D of degree ≤ 2, any coordinate, only 2, 5 ≠ 0. N10 `IsBring.autEquivPerm'`: Aut(F/k) ≅ S₅ with only 30 ≠ 0. Entry into qou waits for the owner's card; the Bring thread ports N1–N10 as QOU.MathlibExt.BringGenus.*.
