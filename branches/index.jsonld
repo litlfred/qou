@@ -22,22 +22,6 @@
       "title": "Full proof: braid words that use each generator at most once have non-hyperbolic closures"
     },
     {
-      "@id": "./claude-project-thread-pkixp2/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-pkixp2/_build-record.json"
-      },
-      "slug": "claude-project-thread-pkixp2",
-      "branch": "claude/project-thread-pkixp2",
-      "commit": "e04fec14d7c45bf9dc2b8692a6f1ce8e8c0f7040",
-      "builtAt": "2026-12-23T13:10:32Z",
-      "pr": 18232,
-      "title": "N28, N44, N69: proofs for the Levi-Civita statements, the layer counts and the electron vertex"
-    },
-    {
       "@id": "./claude-power-sum-hooks-2026-12-23/",
       "@type": [
         "prov:Entity",
@@ -84,22 +68,6 @@
       "builtAt": "2026-12-23T12:30:34Z",
       "pr": 18229,
       "title": "Full proof: the skein module of links in space is free on the unknot"
-    },
-    {
-      "@id": "./claude-project-thread-6o5ijh/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
-      },
-      "slug": "claude-project-thread-6o5ijh",
-      "branch": "claude/project-thread-6o5ijh",
-      "commit": "f15f7881839000ba9d8e13be6da793fe99a6f9f6",
-      "builtAt": "2026-12-23T12:28:22Z",
-      "pr": 18268,
-      "title": "Foth\u2013Leitner, Specht and Springer results over commutative rings"
     },
     {
       "@id": "./claude-project-thread-7qhxct/",
