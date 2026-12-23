@@ -1181,6 +1181,18 @@ import MathlibExt.RigidDual.Dualizing
 import MathlibExt.RigidDual.Frobenius
 import MathlibExt.RigidDual.Enveloping
 import MathlibExt.RigidDual.ExtVanishing
+import MathlibExt.RigidDual.BaseChange
+import MathlibExt.RigidDual.Rees
+import MathlibExt.RigidDual.ReesFibres
+import MathlibExt.RigidDual.ReesDual
+import MathlibExt.RigidDual.ExtQuotient
+import MathlibExt.RigidDual.GroundRing
+import MathlibExt.RigidDual.LineCover
+import MathlibExt.RigidDual.FiniteDimension
+import MathlibExt.RigidDual.LineRigid
+import MathlibExt.RigidDual.InducedExt
+import MathlibExt.RigidDual.DualDimension
+import MathlibExt.RigidDual.LineDimension
 import MathlibExt.QuantumKoszul.Complex
 import MathlibExt.QuantumKoszul.Transfer
 import MathlibExt.QuantumKoszul.Enveloping
@@ -1188,6 +1200,7 @@ import MathlibExt.QuantumKoszul.ExtGroups
 import MathlibExt.QuantumKoszul.Bimodule
 import MathlibExt.QuantumKoszul.Operators
 import MathlibExt.QuantumKoszul.ProjectiveDimension
+import MathlibExt.QuantumKoszul.InjectiveDimension
 import MathlibExt.QuantumKoszul.TwistedRegular
 import MathlibExt.QuantumKoszul.Duality
 import MathlibExt.QuantumKoszul.ExtClassNaturality
