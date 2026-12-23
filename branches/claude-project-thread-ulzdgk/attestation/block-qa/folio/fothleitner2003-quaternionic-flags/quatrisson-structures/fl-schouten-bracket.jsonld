@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-ulzdgk",
+    "sha": "3571172a14575aa6e1de79195ea33641f7e54f49",
+    "pr": "claude/project-thread-ulzdgk",
+    "run": "51348416482"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket",
+      "description": "The block-qa judgements recorded for block folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket (folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

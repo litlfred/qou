@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:hecke-level-one-klr</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:hecke-level-one-klr",
+  "kind": "theorem",
+  "title": "At generic $q$ the Hecke algebra is the level-one KLR algebra of type $A_\\infty$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-glossary-hecke-algebra"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-level-one-klr"
+  ],
+  "cites": [
+    "references/brundankleshchev2009",
+    "references/khovanovlauda2009"
+  ],
+  "tags": [
+    "klr",
+    "hecke-algebra",
+    "categorification",
+    "generic-q"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.ContentWords.heckeEquivKLR_qJM",
+  "text": "hecke-level-one-klr.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:hecke-level-one-klr</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:hecke-level-one-klr">en/quantum-observable-universe/#thm:hecke-level-one-klr</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.11.221</span> <strong>At generic <code class="language-math math-inline">q</code> the Hecke algebra is the level-one KLR algebra of type <code class="language-math math-inline">A_\infty</code>.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code> such that <code class="language-math math-inline">q</code> and all <code class="language-math math-inline">1 - q^m</code>, <code class="language-math math-inline">m \geq 1</code>, are invertible. (If <code class="language-math math-inline">R</code> is a field, this says that <code class="language-math math-inline">q</code> is neither <code class="language-math math-inline">0</code> nor a root of unity.) For a finite multiset <code class="language-math math-inline">\alpha</code> of integers let <code class="language-math math-inline">\mathcal{R}_\alpha</code> be the level-one cyclotomic Khovanov–Lauda–Rouquier algebra of the quiver <code class="language-math math-inline">x \to x + 1</code> on <code class="language-math math-inline">\mathbb{Z}</code>: it has generators <code class="language-math math-inline">e(\boldsymbol{i})</code>, for the words <code class="language-math math-inline">\boldsymbol{i}</code> with letters <code class="language-math math-inline">\alpha</code>, dots <code class="language-math math-inline">y_r</code> of degree <code class="language-math math-inline">2</code>, and crossings <code class="language-math math-inline">\psi_r</code> with <code class="language-math math-inline">\deg \psi_r e(\boldsymbol{i}) = -a_{i_r i_{r+1}}</code>, subject to the relations of <span class="cite" data-keys="khovanovlauda2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/khovanovlauda2009/">Khovanov and Lauda 2009</a>]</span>, <span class="cite" data-keys="brundankleshchev2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/brundankleshchev2009/">Brundan and Kleshchev 2009</a>]</span> and to <code class="language-math math-inline">y_1 e(\boldsymbol{i}) = 0</code> if <code class="language-math math-inline">i_1 = 0</code>, <code class="language-math math-inline">e(\boldsymbol{i}) = 0</code> if <code class="language-math math-inline">i_1 \neq 0</code>. For a partition <code class="language-math math-inline">\lambda</code> let <code class="language-math math-inline">c(\lambda)</code> be the multiset of contents of its cells. Then there is an isomorphism of algebras</em></p>
+<pre><code class="language-math math-display">  H_n(R, q) \;\cong\; \prod_{\lambda \vdash n} \mathcal{R}_{c(\lambda)}</code></pre>
+<p><em>that sends the Jucys–Murphy element <code class="language-math math-inline">L_k</code> to <code class="language-math math-inline">\sum_{\boldsymbol{i}} q^{2 i_k} e(\boldsymbol{i})</code>, the sum over the words with <code class="language-math math-inline">e(\boldsymbol{i}) \neq 0</code>. These words are the content words of the standard tableaux <code class="language-math math-inline">T</code>, which list the contents of the cells of <code class="language-math math-inline">T</code> in the order of their labels, so <code class="language-math math-inline">e(\boldsymbol{i})</code> is the projector onto the joint eigenspace of the <code class="language-math math-inline">L_k</code> that belongs to <code class="language-math math-inline">T</code>. Every other <code class="language-math math-inline">\mathcal{R}_\alpha</code> with <code class="language-math math-inline">n</code> letters is <code class="language-math math-inline">0</code>. In each <code class="language-math math-inline">\mathcal{R}_\alpha</code> the generators of nonzero degree vanish: <code class="language-math math-inline">y_r = 0</code>, and <code class="language-math math-inline">\psi_r e(\boldsymbol{i}) = 0</code> unless <code class="language-math math-inline">\lvert i_r - i_{r+1} \rvert \geq 2</code>.</em></p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/hecke-level-one-klr.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/hecke-level-one-klr.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:hecke-level-one-klr</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>At generic $q$ the Hecke algebra is the level-one KLR algebra of type $A_\infty$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-glossary-hecke-algebra</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-hecke-level-one-klr</dd>
+<dt>cites</dt><dd><ul><li>references/brundankleshchev2009</li><li>references/khovanovlauda2009</li></ul></dd>
+<dt>tags</dt><dd><ul><li>klr</li><li>hecke-algebra</li><li>categorification</li><li>generic-q</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.ContentWords.heckeEquivKLR_qJM</dd>
+<dt>text</dt><dd>hecke-level-one-klr.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
