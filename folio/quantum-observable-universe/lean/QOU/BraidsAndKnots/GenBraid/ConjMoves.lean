@@ -198,6 +198,228 @@ theorem distinct_lift {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     exact (endPerm (c :: w)).injective (mixed_injective c zero_le_one le_rfl le_rfl (by ring)
       (fun _ => one_ne_zero) h)
 
+/-- On `posD`, inside `w`. -/
+lemma D_vm (p : Fin n) (i : Fin (2 * w.length + 4 + 1)) (h1 : 2 ≤ i.val)
+    (h2 : i.val ≤ 2 * w.length + 2) : posD c w p i = wordPos (c :: w) p i.val := by
+  rw [D_v c w p i (by omega) (by omega), C_vm c w p i h1 h2]
+
+/-- **Moving the arcs to each other's levels: the strands never meet.** -/
+theorem distinct_swap {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    LevelClosure.Distinct (mixP t (posC c w) (posD c w)) := by
+  obtain ⟨t0, t1⟩ := ht
+  rintro ⟨k, hk⟩ u ⟨u0, u1⟩ p p' h
+  rcases (by omega : k = 0 ∨ k = 1 ∨ (2 ≤ k ∧ k ≤ 2 * w.length + 1) ∨
+    k = 2 * w.length + 2 ∨ k = 2 * w.length + 3) with rfl | rfl | ⟨k2, k3⟩ | rfl | rfl
+  · have e : ∀ q, LevelClosure.lerpYZ (mixP t (posC c w) (posD c w)) q ⟨0, hk⟩ u =
+        (((1 - u) * (1 - t)) * -lvl q + ((1 - u) * t + u) * -lvl (τ q) + 0 * (mid c q).1,
+          (mid c q).2 * 1) := fun q => by
+      rw [lerp_mix q _ u t (C_v0 c w q _ rfl) (C_v1 c w q _ rfl) (D_v0 c w q _ rfl)
+        ((D_v c w q _ (by vv) (by vv)).trans (C_v1 c w q _ rfl))]
+      simp only [zc]; ext <;> simp <;> ring
+    rw [e, e] at h
+    exact mixed_injective c (by nlinarith) (by nlinarith) le_rfl (by ring)
+      (fun hφ => absurd hφ one_ne_zero) h
+  · have e : ∀ q, LevelClosure.lerpYZ (mixP t (posC c w) (posD c w)) q ⟨1, hk⟩ u =
+        (0 * -lvl q + 1 * -lvl (τ q) + 0 * (mid c q).1, (mid c q).2 * (1 - u)) := fun q => by
+      rw [lerp_mix q _ u t (C_v1 c w q _ rfl) (C_vm c w q _ (by vv) (by vv))
+        ((D_v c w q _ (by vv) (by vv)).trans (C_v1 c w q _ rfl)) (D_vm c w q _ (by vv) (by vv))]
+      rw [show ((⟨1, hk⟩ : Fin _).succ : Fin (2 * w.length + 4 + 1)).val = 2 from rfl,
+        wordPos_cons_small c w q le_rfl, wordPos_single_two]
+      simp only [zc]; ext <;> simp <;> ring
+    rw [e, e] at h
+    exact mixed_injective c le_rfl zero_le_one le_rfl (by ring)
+      (fun _ => zero_ne_one) h
+  · rw [lerp_middle c w k hk k2 k3 (fun q i h1 h2 => C_vm c w q i h1 h2)
+      (fun q i h1 h2 => D_vm c w q i h1 h2), lerp_middle c w k hk k2 k3
+      (fun q i h1 h2 => C_vm c w q i h1 h2) (fun q i h1 h2 => D_vm c w q i h1 h2)] at h
+    exact geomBraid_distinct (c :: w) _ u ⟨u0, u1⟩ p p' h
+  · have e : ∀ q, LevelClosure.lerpYZ (mixP t (posC c w) (posD c w)) q
+        ⟨2 * w.length + 2, hk⟩ u =
+        (1 * -lvl (e₁ q) + 0 * -lvl (τ (e₁ q)) + 0 * (mid c (e₁ q)).1,
+          (mid c (e₁ q)).2 * u) := fun q => by
+      rw [lerp_mix q _ u t (C_vm c w q _ (by vv) (by vv)) (C_ve c w q _ (by vv))
+        (D_vm c w q _ (by vv) (by vv)) ((D_v c w q _ (by vv) (by vv)).trans
+          (C_ve c w q _ (by vv)))]
+      rw [cons_e c w q _ (by vv)]
+      simp only [zc]; ext <;> simp <;> ring
+    rw [e, e] at h
+    exact (endPerm (c :: w)).injective (mixed_injective c zero_le_one le_rfl le_rfl (by ring)
+      (fun _ => one_ne_zero) h)
+  · have e : ∀ q, LevelClosure.lerpYZ (mixP t (posC c w) (posD c w)) q
+        ⟨2 * w.length + 3, hk⟩ u =
+        ((1 - u * t) * -lvl (e₁ q) + (u * t) * -lvl (τ (e₁ q)) + 0 * (mid c (e₁ q)).1,
+          (mid c (e₁ q)).2 * 1) := fun q => by
+      rw [lerp_mix q _ u t (C_ve c w q _ (by vv)) (C_ve c w q _ (by vv))
+        ((D_v c w q _ (by vv) (by vv)).trans (C_ve c w q _ (by vv))) (D_ve c w q _ (by vv))]
+      simp only [zc]; ext <;> simp <;> ring
+    rw [e, e] at h
+    exact (endPerm (c :: w)).injective (mixed_injective c (by nlinarith) (by nlinarith) le_rfl
+      (by ring) (fun hφ => absurd hφ one_ne_zero) h)
+
+/-- **Lowering the arcs and putting the crossing back in shape: the strands never meet.** -/
+theorem distinct_lower {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    LevelClosure.Distinct (mixP t (posD c w) fun p => (braidB c w).pos (τ p)) := by
+  obtain ⟨t0, t1⟩ := ht
+  rintro ⟨k, hk⟩ u ⟨u0, u1⟩ p p' h
+  rcases (by omega : k = 0 ∨ k = 1 ∨ (2 ≤ k ∧ k ≤ 2 * w.length + 1) ∨
+    k = 2 * w.length + 2 ∨ k = 2 * w.length + 3) with rfl | rfl | ⟨k2, k3⟩ | rfl | rfl
+  · have e : ∀ q, LevelClosure.lerpYZ (mixP t (posD c w) fun p => (braidB c w).pos (τ p)) q
+        ⟨0, hk⟩ u = (0 * -lvl q + 1 * -lvl (τ q) + 0 * (mid c q).1, (mid c q).2 * (1 - t)) :=
+      fun q => by
+      rw [lerp_mix q _ u t (D_v0 c w q _ rfl) ((D_v c w q _ (by vv) (by vv)).trans
+        (C_v1 c w q _ rfl)) (B_vs c w q _ (by vv)) (B_vs c w q _ (by vv))]
+      simp only [zc]; ext <;> simp <;> ring
+    rw [e, e] at h
+    exact mixed_injective c le_rfl zero_le_one le_rfl (by ring) (fun _ => zero_ne_one) h
+  · have e : ∀ q, LevelClosure.lerpYZ (mixP t (posD c w) fun p => (braidB c w).pos (τ p)) q
+        ⟨1, hk⟩ u = (0 * -lvl q + 1 * -lvl (τ q) + 0 * (mid c q).1,
+          (mid c q).2 * ((1 - u) * (1 - t))) := fun q => by
+      rw [lerp_mix q _ u t ((D_v c w q _ (by vv) (by vv)).trans (C_v1 c w q _ rfl))
+        (D_vm c w q _ (by vv) (by vv)) (B_vs c w q _ (by vv)) (B_vs c w q _ (by vv))]
+      rw [show ((⟨1, hk⟩ : Fin _).succ : Fin (2 * w.length + 4 + 1)).val = 2 from rfl,
+        wordPos_cons_small c w q le_rfl, wordPos_single_two]
+      simp only [zc]; ext <;> simp <;> ring
+    rw [e, e] at h
+    exact mixed_injective c le_rfl zero_le_one le_rfl (by ring) (fun _ => zero_ne_one) h
+  · rw [lerp_middle c w k hk k2 k3 (fun q i h1 h2 => D_vm c w q i h1 h2)
+      (fun q i h1 h2 => B_vm c w q i h1 h2), lerp_middle c w k hk k2 k3
+      (fun q i h1 h2 => D_vm c w q i h1 h2) (fun q i h1 h2 => B_vm c w q i h1 h2)] at h
+    exact geomBraid_distinct (c :: w) _ u ⟨u0, u1⟩ p p' h
+  · have e : ∀ q, LevelClosure.lerpYZ (mixP t (posD c w) fun p => (braidB c w).pos (τ p)) q
+        ⟨2 * w.length + 2, hk⟩ u =
+        ((1 - u * t) * -lvl (e₁ q) + 0 * -lvl (τ (e₁ q)) + (u * t) * (mid c (e₁ q)).1,
+          (mid c (e₁ q)).2 * u) := fun q => by
+      rw [lerp_mix q _ u t (D_vm c w q _ (by vv) (by vv)) ((D_v c w q _ (by vv) (by vv)).trans
+        (C_ve c w q _ (by vv))) (B_vm c w q _ (by vv) (by vv)) (B_v3 c w q _ (by vv))]
+      rw [cons_e c w q _ (by vv)]
+      simp only [zc]; ext <;> simp <;> ring
+    rw [e, e] at h
+    exact (endPerm (c :: w)).injective (mixed_injective c (by nlinarith) le_rfl (by nlinarith)
+      (by ring) (fun hφ hab => by nlinarith) h)
+  · have e : ∀ q, LevelClosure.lerpYZ (mixP t (posD c w) fun p => (braidB c w).pos (τ p)) q
+        ⟨2 * w.length + 3, hk⟩ u =
+        (((1 - u) * (1 - t)) * -lvl (e₁ q) + u * -lvl (τ (e₁ q)) + ((1 - u) * t) * (mid c (e₁ q)).1,
+          (mid c (e₁ q)).2 * (1 - u * t)) := fun q => by
+      rw [lerp_mix q _ u t ((D_v c w q _ (by vv) (by vv)).trans (C_ve c w q _ (by vv)))
+        (D_ve c w q _ (by vv)) (B_v3 c w q _ (by vv)) (B_v4 c w q _ (by vv))]
+      simp only [zc]; ext <;> simp <;> ring
+    rw [e, e] at h
+    refine (endPerm (c :: w)).injective (mixed_injective c (by nlinarith) u0 (by nlinarith)
+      (by ring) (fun hφ hab => ?_) h)
+    have hu : u = 1 := by nlinarith
+    subst hu
+    linarith
+
+/-! ## The chain -/
+
+lemma arcSep_swap (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+    ArcSep (mixF t lvl fun r => lvl (τ r)) (mixF t (zc c) (zc c)) := by
+  obtain ⟨t0, t1⟩ := ht
+  intro r r' hl hz
+  refine mixed_injective c (α := 1 - t) (β := t) (γ := 0) (φ := 1) (by linarith) t0 le_rfl
+    (by ring) (fun hφ => absurd hφ one_ne_zero) ?_
+  simp only [mixF, zc] at hl hz
+  simp only [Prod.mk.injEq]
+  constructor
+  · linarith
+  · linarith
+
+lemma arcSep_const {lam : Fin n → ℝ} (hlam : Function.Injective lam) (ζ₀ ζ₁ : Fin n → ℝ) (t : ℝ) :
+    ArcSep (mixF t lam lam) (mixF t ζ₀ ζ₁) := fun r r' h _ =>
+  hlam (by simp only [mixF] at h; linarith)
+
+lemma posC_fst (p : Fin n) (i : Fin (2 * w.length + 4 + 1)) : (posC c w p i).1 ≤ -1 := by
+  unfold posC
+  split_ifs
+  · simp only; linarith [one_le_lvl p]
+  · simp only; linarith [one_le_lvl (τ p)]
+  · exact wordPos_fst_le _ _ _
+  · simp only; linarith [one_le_lvl (e₁ p)]
+
+lemma posD_fst (p : Fin n) (i : Fin (2 * w.length + 4 + 1)) : (posD c w p i).1 ≤ -1 := by
+  unfold posD
+  split_ifs
+  · simp only; linarith [one_le_lvl (τ p)]
+  · exact posC_fst c w p i
+  · simp only; linarith [one_le_lvl (τ (e₁ p))]
+
+lemma distinct_of_relabel {K : ℕ} {P : Fin n → Fin (K + 1) → ℝ × ℝ} (σ : Equiv.Perm (Fin n))
+    (h : LevelClosure.Distinct fun p => P (σ p)) : LevelClosure.Distinct P := by
+  intro j u hu p p' e
+  have := h j u hu (σ.symm p) (σ.symm p') (by simpa [LevelClosure.lerpYZ] using e)
+  simpa using congrArg σ this
+
+/-- **Conjugation: the closure of `c :: w` is Δ-equivalent to the closure of `w ++ [c]`.** -/
+theorem deltaEquiv_closureLink_conj :
+    DeltaEquiv (closureLink (c :: w)) (closureLink (w ++ [c])) := by
+  have hK : 0 < 2 * w.length + 4 := by omega
+  have hA : (braidA c w).Distinct := by
+    have := distinct_lift c w (t := 0) ⟨le_rfl, zero_le_one⟩
+    rw [mixP_zero] at this; exact this
+  have hB : (braidB c w).Distinct := by
+    have := distinct_lower c w (t := 1) ⟨zero_le_one, le_rfl⟩
+    rw [mixP_one] at this; exact distinct_of_relabel τ this
+  -- the padded braids
+  have d1 : DeltaEquiv (closureLink (c :: w)) ((braidA c w).genClosure hA) := by
+    rw [closureLink_eq_genClosure]
+    refine deltaEquiv_stutter_all' (geomBraid (c :: w)) (geomBraid_distinct _)
+      (2 * (c :: w).length) le_rfl 2 (by simp; ring) _ hA (fun p i => ?_) rfl
+    show wordPos _ _ _ = wordPos _ _ _
+    congr 1
+    rw [stutIdx_val]
+    simp only [Fin.coe_cast, List.length_cons]
+    have := i.isLt
+    split_ifs <;> omega
+  have d5 : DeltaEquiv ((braidB c w).genClosure hB) (closureLink (w ++ [c])) := by
+    rw [closureLink_eq_genClosure]
+    refine Relation.EqvGen.symm _ _ (deltaEquiv_stutter_all' (geomBraid (w ++ [c]))
+      (geomBraid_distinct _) 0 (Nat.zero_le _) 2 (by simp; ring) _ hB (fun p i => ?_) rfl)
+    show wordPos _ _ _ = wordPos _ _ _
+    congr 1
+    rw [stutIdx_val]
+    simp only [Fin.coe_cast]
+    split_ifs <;> omega
+  -- the three families
+  have hy0 : ∀ p (j : Fin (2 * w.length + 4 + 1)), ((braidA c w).pos p j).1 ≤ -1 :=
+    (braidA c w).pos_fst_le
+  have hyB : ∀ p (j : Fin (2 * w.length + 4 + 1)), ((braidB c w).pos (τ p) j).1 ≤ -1 :=
+    fun p => (braidB c w).pos_fst_le (τ p)
+  have hlv : ∀ r : Fin n, 0 < lvl r := fun r => by linarith [one_le_lvl r]
+  have hlvτ : ∀ r : Fin n, 0 < lvl (τ r) := fun r => hlv _
+  have h0C : ∀ p, posC c w p 0 = (-lvl p, zc c p) := fun p => C_v0 c w p 0 rfl
+  have hlC : ∀ p, posC c w p (Fin.last _) = (-lvl (e₁ p), zc c (e₁ p)) :=
+    fun p => C_ve c w p _ (by simp)
+  have h0D : ∀ p, posD c w p 0 = (-lvl (τ p), zc c p) := fun p => D_v0 c w p 0 rfl
+  have hlD : ∀ p, posD c w p (Fin.last _) = (-lvl (τ (e₁ p)), zc c (e₁ p)) :=
+    fun p => D_ve c w p _ (by simp)
+  obtain ⟨LC, hLC⟩ := (LevelClosure.edgeSystem hK (xs_strictMono w) (xs_zero w) e₁ h0C hlC
+    (posC_fst c w) hlv (by simpa using arcSep_const lvl_injective (zc c) (zc c) 0)
+    (by simpa using distinct_lift c w (t := 1) ⟨zero_le_one, le_rfl⟩)).exists_link
+  obtain ⟨LD, hLD⟩ := (LevelClosure.edgeSystem hK (xs_strictMono w) (xs_zero w) e₁ h0D hlD
+    (posD_fst c w) hlvτ (by simpa using arcSep_swap c 1 ⟨zero_le_one, le_rfl⟩)
+    (by simpa using distinct_swap c w (t := 1) ⟨zero_le_one, le_rfl⟩)).exists_link
+  have d2 : DeltaEquiv ((braidA c w).genClosure hA) LC :=
+    LevelClosure.deltaEquiv_mix hK (xs_strictMono w) (xs_zero w) e₁ (braidA c w).pos_zero h0C
+      (braidA c w).pos_last hlC hy0 (posC_fst c w) hlv hlv
+      (fun t _ => arcSep_const lvl_injective _ _ t) (fun t ht => distinct_lift c w ht)
+      (genClosure_dedges_level _ hA) hLC
+  have d3 : DeltaEquiv LC LD :=
+    LevelClosure.deltaEquiv_mix hK (xs_strictMono w) (xs_zero w) e₁ h0C h0D hlC hlD
+      (posC_fst c w) (posD_fst c w) hlv hlvτ (fun t ht => arcSep_swap c t ht)
+      (fun t ht => distinct_swap c w ht) hLC hLD
+  have hlB : ∀ p, (braidB c w).pos (τ p) (Fin.last _) = (-lvl (τ (e₁ p)), 0) :=
+    fun p => B_v4 c w p _ (by simp)
+  have d4 : DeltaEquiv LD ((braidB c w).genClosure hB) := by
+    refine LevelClosure.deltaEquiv_mix (lam₁ := fun r => lvl (τ r)) (ζ₁ := fun _ => 0) hK
+      (xs_strictMono w) (xs_zero w) e₁ h0D (fun p => B_vs c w p 0 (by simp)) hlD hlB
+      (posD_fst c w) hyB hlvτ hlvτ
+      (fun t _ => arcSep_const (fun r r' h => (crossingSwap c).injective (lvl_injective h)) _ _ t)
+      (fun t ht => distinct_lower c w ht) hLD ?_
+    rw [genClosure_dedges_level _ hB]
+    exact (edgeSet_relabel (x := xs w) (P := (braidB c w).pos) (lam := lvl)
+      (ζ := fun _ => 0) τ).symm
+  exact (((d1.trans _ _ _ d2).trans _ _ _ d3).trans _ _ _ d4).trans _ _ _ d5
+
 end GenBraid
 
 end QOU.MathlibExt.PL
