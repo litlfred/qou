@@ -135,6 +135,7 @@ export default chapter({
             "chi-sym-alt-closed-form",
             "chi-sym-alt-closed-form-proof",
             "chi-sym-alt-atomic-word-remark",
+            "connected-sum-links",
             "closed-braid-connected-sum",
             "connected-sum-multiplicativity",
           ],

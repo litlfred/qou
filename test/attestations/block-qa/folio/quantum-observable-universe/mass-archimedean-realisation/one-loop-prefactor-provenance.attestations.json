@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/one-loop-prefactor-provenance",
-    "path": "folio/quantum-observable-universe/mass-theory/one-loop-prefactor-provenance"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/one-loop-prefactor-provenance",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/one-loop-prefactor-provenance"
   },
   "criteria": {
     "trap-negation-contrast": [
