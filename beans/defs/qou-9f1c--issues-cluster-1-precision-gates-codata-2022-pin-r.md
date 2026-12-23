@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-23T06:22:00Z
+updated_at: 2026-12-23T07:26:00Z
 parent: qou-xip2
 ---
 
@@ -58,3 +58,5 @@ Four GitHub issues on precision gates and the CODATA-2022 pin; overlaps the prot
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) to turn the 3 red CI precision gates on `main` (`mpf_import_time_dps_audit.py --strict`, `never_raises_dps_audit.py --strict`, and the 2 remaining `h2plus` NEW dirty witnesses in `witness_raw_float64_audit.py --strict`) 100% green at the source (`Refs #8010`).
 - **2026-12-23 Red CI Precision Gates Greened (`#18023`, head `4f033dea83d6`, Ready, Refs `#8010`):** Turned **2 entire red CI precision gates 100% GREEN** at the source (`mpf_import_time_dps_audit.py --strict`: `EXIT 1 (6 files/46 sites) -> EXIT 0 (0 files/0 sites)`; `never_raises_dps_audit.py --strict`: `EXIT 1 (4 NEW/14 sites) -> EXIT 0 (0 NEW)`) + drained `h2plus-hpos-large.witness.json` `145 -> 0` raw f64s (leaving only `certify_hpos_small.py` [21m on 1-vCPU] as NEW once `#17573` merged!) + drained `q0_anchor_ratchet.py --strict` NEW unstamped `31 -> 29` (9/9 witnesses regenerated cleanly on Step-1 HEAD: 8/9 bit-for-bit identical + 1/9 `max_rel = 0.00e+00`; all QA gates + `KG-UPDATE: PASS`, 0 overlaps across 194 open PRs).
+
+- **2026-12-23T07:26:00Z (antigravity swarm):** Ready PR **`#18091`** (`Refs #8010`, branch `antigravity/9f1c-hpos-small-exact-2026-12-23`, head `1e965557ad99`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 185 open PRs): cleared `computations/probes/h2plus/h2plus-hpos-small.witness.json` **`367 -> 0` raw float64s** (368 fields across 73 cells verified `max_rel = 0.00e+00`, `q0Anchor = "independent"`, `ProcessPoolExecutor` + `--chunk`/`--assemble` resumable CLI). Together, PRs **`#18023` + `#18091`** turn ALL THREE red precision CI gates (`mpf_import_time_dps_audit`, `never_raises_dps_audit`, `witness_raw_float64_audit`) **100% EXIT 0 GREEN**.
