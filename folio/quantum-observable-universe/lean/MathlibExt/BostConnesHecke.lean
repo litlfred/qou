@@ -21,7 +21,7 @@ spontaneous symmetry breaking in number theory*, Selecta Math. (N.S.) 1 (1995) 4
    `e_n e_n = c |K_n| e_n` (`avgProj_mul_self'`), `ρ_n(γ)` does not depend on the section
    (`single_mul_avgProj_of_mem`), and `ρ_n(γ) ρ_n(γ') = c |K_n| ρ_n(γ + γ')` (`rho_mul`). If
    `c |K_n| = 1`, for instance `c = 1/n` over `ℚ`, then `e_n` is an idempotent
-   (`avgProj_mul_self`, it is `μ_n μ_n*`) and `x ↦ μ_n x μ_n*` is multiplicative on `R[ℚ/ℤ]`, with
+   (`avgProj_mul_self`; in the Hecke algebra it is `μ_n μ_n*`, relation (f) at `γ = 0`) and `x ↦ μ_n x μ_n*` is multiplicative on `R[ℚ/ℤ]`, with
    unit `e_n`.
 2. *Galois symmetry (Thm 5, §5).* An automorphism `u` of `G` commuting with `x ↦ n x` (for `ℚ/ℤ`,
    multiplication by a unit of `Ẑ`, i.e. an element of `Gal(ℚ^cycl/ℚ)`) fixes `e_n` and carries

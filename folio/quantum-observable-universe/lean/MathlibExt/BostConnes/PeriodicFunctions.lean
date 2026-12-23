@@ -8,8 +8,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Periodic functions on the integers, over a commutative ring
 
-`PerR R` is the algebra of periodic functions `ℤ → R`, for a commutative ring `R`; these are the
-locally constant functions on the profinite integers. `shift n` moves the argument to the multiples
+`PerR R` is the algebra of periodic functions `ℤ → R`, for a commutative ring `R`. `shift n` moves the argument to the multiples
 of `n` and extends by zero, `dil n h` is `x ↦ h (n x)`, and `ind n` is the indicator of the
 multiples of `n`.
 

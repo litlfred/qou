@@ -126,23 +126,24 @@ theorem mon_reduce (h : RingRelations R H G c μ e) {k a b : ℕ} (hk : 0 < k)
     smul_mul_assoc, Finset.mul_sum, Finset.sum_mul]
   rfl
 
-/-- The relations give `μ 1 = 1` if `c 1 = 1`. -/
-theorem one (h : RingRelations R H G c μ e) (hc : c 1 = 1) : μ 1 = 1 := by
-  have h1 : star (μ 1) * μ 1 = 1 := by
-    rw [h.isometry 1 one_pos, hc, Nat.cast_one, one_mul, one_smul]
+/-- The relations give `μ 1 = 1` if `c 1` is a unit.. -/
+theorem one (h : RingRelations R H G c μ e) (hc : IsUnit (c 1)) : μ 1 = 1 := by
+  have h1 : star (μ 1) * μ 1 = c 1 • (1 : H) := by
+    rw [h.isometry 1 one_pos, Nat.cast_one, one_mul]
   have h2 := h.mul 1 1 one_pos one_pos
   rw [one_mul] at h2
-  calc μ 1 = star (μ 1) * μ 1 * μ 1 := by rw [h1, one_mul]
+  refine hc.smul_left_cancel.1 ?_
+  calc c 1 • μ 1 = star (μ 1) * μ 1 * μ 1 := by rw [h1, smul_mul_assoc, one_mul]
     _ = star (μ 1) * μ 1 := by rw [mul_assoc, ← h2]
-    _ = 1 := h1
+    _ = c 1 • 1 := h1
 
-theorem mon_one_one_zero (h : RingRelations R H G c μ e) (hc : c 1 = 1) : mon μ e 1 1 0 = 1 := by
+theorem mon_one_one_zero (h : RingRelations R H G c μ e) (hc : IsUnit (c 1)) : mon μ e 1 1 0 = 1 := by
   rw [mon, h.one hc, h.e_zero, star_one, one_mul, one_mul]
 
-theorem mon_left (h : RingRelations R H G c μ e) (hc : c 1 = 1) (n : ℕ) : mon μ e n 1 0 = μ n := by
+theorem mon_left (h : RingRelations R H G c μ e) (hc : IsUnit (c 1)) (n : ℕ) : mon μ e n 1 0 = μ n := by
   rw [mon, h.one hc, h.e_zero, star_one, mul_one, mul_one]
 
-theorem mon_mid (h : RingRelations R H G c μ e) (hc : c 1 = 1) (γ : G) : mon μ e 1 1 γ = e γ := by
+theorem mon_mid (h : RingRelations R H G c μ e) (hc : IsUnit (c 1)) (γ : G) : mon μ e 1 1 γ = e γ := by
   rw [mon, h.one hc, star_one, mul_one, one_mul]
 
 end RingRelations
@@ -155,9 +156,9 @@ def redMon {H : Type*} [Ring H] [StarRing H] (μ : ℕ → H) (e : QmodZ → H) 
   mon μ e i.1.1.1 i.1.1.2 i.2
 
 /-- **A basis of reduced monomials gives the presentation**, over every commutative ring `R` and for
-every choice of the scalars with `c 1 = 1`. The involutions are `R`-linear. -/
+every choice of the scalars with `c 1` a unit. The involutions are `R`-linear. -/
 theorem RingRelations.universal_of_basis {R : Type*} [CommRing R] {H : Type*} [Ring H] [StarRing H]
-    [Algebra R H] (hsm : ∀ (r : R) (x : H), star (r • x) = r • star x) {c : ℕ → R} (hc : c 1 = 1) {μ : ℕ → H}
+    [Algebra R H] (hsm : ∀ (r : R) (x : H), star (r • x) = r • star x) {c : ℕ → R} (hc : IsUnit (c 1)) {μ : ℕ → H}
     {e : QmodZ → H} (h : RingRelations R H QmodZ c μ e) (hli : LinearIndependent R (redMon μ e))
     (hspan : ⊤ ≤ Submodule.span R (Set.range (redMon μ e)))
     {B : Type*} [Ring B] [StarRing B] [Algebra R B] (hsm' : ∀ (r : R) (x : B), star (r • x) = r • star x)

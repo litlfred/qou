@@ -68,10 +68,6 @@ def cc (n : ℕ) : R := if hn : 0 < n then (((χ (posNat n hn))⁻¹ : Rˣ) : R)
 
 theorem cc_of_pos {n : ℕ} (hn : 0 < n) : cc χ n = (((χ (posNat n hn))⁻¹ : Rˣ) : R) := dif_pos hn
 
-theorem cc_natOne : cc χ 1 = 1 := by
-  have h : posNat 1 one_pos = 1 := Subtype.ext Nat.cast_one
-  rw [cc_of_pos χ one_pos, h, map_one, inv_one, Units.val_one]
-
 theorem isUnit_cc {n : ℕ} (hn : 0 < n) : IsUnit (cc χ n) := by
   rw [cc_of_pos χ hn]; exact Units.isUnit _
 
@@ -486,7 +482,7 @@ theorem presentation {B : Type*} [Ring B] [StarRing B] [Algebra R B]
     (h : RingRelations R B QmodZ (cc χ) μ e) :
     ∃! f : HeckeR χ →⋆ₐ[R] B, (∀ n, 0 < n → f (mu χ n) = μ n) ∧ ∀ γ, f (ee χ γ) = e γ :=
   RingRelations.universal_of_basis (H := HeckeR χ) (c := cc χ) (μ := mu χ) (e := ee χ) (star_smul' χ)
-    (cc_natOne χ) relations linearIndependent_redMon span_redMon hsm h
+    (isUnit_cc χ one_pos) relations linearIndependent_redMon span_redMon hsm h
 
 theorem cc_one (n : ℕ) : cc (1 : PosQ →* Rˣ) n = 1 := by
   rw [cc]; split_ifs
