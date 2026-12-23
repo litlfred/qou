@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T21:30:00Z
-updated_at: 2026-12-23T01:17:28Z
+updated_at: 2026-12-23T02:25:04Z
 parent: qou-pcit
 ---
 
@@ -31,3 +31,8 @@ Done on a local branch for combinatorial branched covers: BranchedCover.Cover.ri
 
 ## 2026-12-23T01:15Z claimed by thread "Prove the curve zeta function's rationality" (https://claude.ai/code/session_01Qmmkt6Zw27qmx77N15X63w)
 Lane 3 holds no version. Building the algebraic form for a finite separable extension E/F of function fields (same coordinate x), on the qou Riemann–Roch framework (branch claude/project-thread-dvvvf6): conorm of divisors and its degree [E:F]·deg, cotrace of Weil differentials with W_E = conorm W_F + Diff (Mathlib's traceDual/differentIdeal), then 2g_E − 2 = [E:F](2g_F − 2) + deg Diff, and deg Diff = Σ(e − 1)·deg in the tame case. For ReyesCaroccaThm2 (Hurwitz's bound).
+
+
+## Progress 2026-12-23 (PR #17900)
+- Done: conorm (deg = [E:F] deg), cotrace of Weil differentials (divisor conorm W + Diff), riemannHurwitz (abstract), tame different exponent e-1 (not_pow_dvd_differentIdeal_of_tame), Galois different and riemannHurwitz_galois, function-field forms riemannHurwitz_functionField(_galois). Modules QOU/MathlibExt/RiemannHurwitz/*.
+- Next: Hurwitz bound |Aut| <= 84(g-1); total Weierstrass weight g^3 - g; ReyesCaroccaThm2.
