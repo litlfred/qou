@@ -27,7 +27,7 @@ theorem log_kashaev_three_halves_band {N : ℕ} (hN : 36 ≤ N) :
   have hNR : (36 : ℝ) ≤ N := by exact_mod_cast hN
   have hN0 : (0 : ℝ) < N := by linarith
   have hh : 0 < π / N := by positivity
-  have hh1 : π / N ≤ 0.0875 := by rw [div_le_iff₀ hN0]; linarith
+  have hh1 : π / N ≤ 7 / 80 := by rw [div_le_iff₀ hN0]; linarith
   have hhN : π / N * N = π := by field_simp
   obtain ⟨m1, m2⟩ := argmax_angle_mem (N := N) (by omega)
   have hs1 : 1 / 2 ≤ sin (saddleAngle N) := half_le_sin m1 m2
@@ -42,15 +42,15 @@ theorem log_kashaev_three_halves_band {N : ℕ} (hN : 36 ≤ N) :
   have hcot : |cos (saddleAngle N) / sin (saddleAngle N)| ≤ 2 := by
     rw [abs_div, abs_of_pos hs0, div_le_iff₀ hs0]
     linarith [abs_cos_le_one (saddleAngle N)]
-  have hc : Real.log N - 0.03 ≤ bandCentre N ∧ bandCentre N ≤ Real.log N + 0.7 + 0.03 := by
+  have hc : Real.log N - (3 / 100) ≤ bandCentre N ∧ bandCentre N ≤ Real.log N + 7 / 10 + 3 / 100 := by
     have e : Real.log (2 * N * sin (saddleAngle N))
         = Real.log N + Real.log (2 * sin (saddleAngle N)) := by
       rw [← Real.log_mul hN0.ne' (by positivity)]; ring_nf
     have l0 : 0 ≤ Real.log (2 * sin (saddleAngle N)) := Real.log_nonneg (by linarith)
     have l1' : Real.log (2 * sin (saddleAngle N)) ≤ Real.log 2 :=
       Real.log_le_log (by linarith) (by linarith)
-    have l1 : Real.log (2 * sin (saddleAngle N)) ≤ 0.7 := by linarith [Real.log_two_lt_d9]
-    have hk : |π / (6 * N) * (cos (saddleAngle N) / sin (saddleAngle N))| ≤ 0.03 := by
+    have l1 : Real.log (2 * sin (saddleAngle N)) ≤ 7 / 10 := by linarith [Real.log_two_lt_d9]
+    have hk : |π / (6 * N) * (cos (saddleAngle N) / sin (saddleAngle N))| ≤ 3 / 100 := by
       rw [abs_mul, abs_of_pos (by positivity)]
       have e2 : π / (6 * (N : ℝ)) = π / N / 6 := by field_simp
       rw [e2]
@@ -60,18 +60,18 @@ theorem log_kashaev_three_halves_band {N : ℕ} (hN : 36 ≤ N) :
     rw [e]
     constructor <;> linarith [hk.1, hk.2]
   -- the error
-  have he : bandPeakErr N ≤ 0.2 := by
+  have he : bandPeakErr N ≤ 1 / 5 := by
     have hk : (30 : ℝ) ≤ ((5 * N / 6 : ℕ) : ℝ) := by exact_mod_cast (by omega : 30 ≤ 5 * N / 6)
-    have a1 : 1 / (144 * ((5 * N / 6 : ℕ) : ℝ) ^ 2) ≤ 0.00001 := by
+    have a1 : 1 / (144 * ((5 * N / 6 : ℕ) : ℝ) ^ 2) ≤ 1 / 100000 := by
       rw [div_le_iff₀ (by positivity)]; nlinarith
-    have hsq : (π / N) ^ 2 ≤ 0.0077 := by nlinarith
+    have hsq : (π / N) ^ 2 ≤ 77 / 10000 := by nlinarith
     have a2 : (π / N) ^ 2 / (12 * sin (saddleAngle N) ^ 2) ≤ (π / N) ^ 2 / 3 := by
       apply div_le_div_of_nonneg_left (by positivity) (by norm_num); nlinarith
     have a3 : 2 * (N : ℝ) / π * (√3 * (π / N) ^ 2 / 2 + 4 * (π / N) ^ 3 / 6)
         = √3 * (π / N) + 4 / 3 * (π / N) ^ 2 := by field_simp; ring
-    have h3 : √3 ≤ 1.7321 := by
+    have h3 : √3 ≤ 17321 / 10000 := by
       rw [sqrt_le_left (by norm_num)]; norm_num
-    have a4 : √3 * (π / N) ≤ 1.7321 * 0.0875 :=
+    have a4 : √3 * (π / N) ≤ (17321 / 10000) * (7 / 80) :=
       mul_le_mul h3 hh1 hh.le (by norm_num)
     unfold bandPeakErr
     rw [a3]
@@ -93,7 +93,7 @@ theorem log_kashaev_three_halves_band {N : ℕ} (hN : 36 ≤ N) :
     push_cast at hlm
     linarith [hc.1, Real.log_two_lt_d9]
   · -- the upper factor: `C_N ≤ 16 √N`
-    have hw : ((bandUpperSplit N : ℕ) : ℝ) ≤ 0.72 * N := by
+    have hw : ((bandUpperSplit N : ℕ) : ℝ) ≤ (18 / 25) * N := by
       have h : 3 * bandUpperSplit N ≤ 2 * N + 5 := by unfold bandUpperSplit; omega
       have : 3 * ((bandUpperSplit N : ℕ) : ℝ) ≤ 2 * N + 5 := by exact_mod_cast h
       linarith
@@ -106,15 +106,15 @@ theorem log_kashaev_three_halves_band {N : ℕ} (hN : 36 ≤ N) :
     have hC : kashaevUpperConst N (bandUpperSplit N) ≤ 16 * r := by
       unfold kashaevUpperConst
       set d := ((5 * N / 6 - bandUpperSplit N : ℕ) : ℝ)
-      have h3 : √3 ≤ 1.7321 := by rw [sqrt_le_left (by norm_num)]; norm_num
+      have h3 : √3 ≤ 17321 / 10000 := by rw [sqrt_le_left (by norm_num)]; norm_num
       have h30 : 1 ≤ √3 := le_sqrt_of_sq_le (by norm_num)
       have b1 : w / (N : ℝ) ^ 2 ≤ 1 := by
         rw [div_le_one (by positivity)]; nlinarith
-      have hdd : 0.0067 * (N : ℝ) ^ 2 ≤ d * (d - 1) := by nlinarith
+      have hdd : (67 / 10000) * (N : ℝ) ^ 2 ≤ d * (d - 1) := by nlinarith
       have hdd0 : 0 < d * (d - 1) := lt_of_lt_of_le (by positivity) hdd
       have b2 : w * (√3 * N) / (π * d * (d - 1)) ≤ 63 := by
         rw [mul_assoc, div_le_iff₀ (by positivity)]
-        have : w * (√3 * N) ≤ 0.72 * N * (1.7321 * N) :=
+        have : w * (√3 * N) ≤ (18 / 25) * N * ((17321 / 10000) * N) :=
           mul_le_mul hw (by nlinarith) (by positivity) (by positivity)
         nlinarith
       have b3 : √(√3 * N) ≤ 2 * r := by
