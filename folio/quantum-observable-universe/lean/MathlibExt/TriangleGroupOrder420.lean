@@ -10,13 +10,13 @@ there is no Hurwitz curve of genus 6, and the case `(g, e; aᵢ) = (6, 2; 2, 3, 
 
 Proof. The group is perfect (`hom_eq_one`), as are its quotients. By Burnside's transfer no Sylow
 subgroup is centralised by its normaliser; for a Sylow 7-subgroup `P` this gives 15 Sylow
-7-subgroups, so `|N(P)| = 28`, and `P` commutes with an element `t` of order 2 (`exists_involution`).
-Let the group act on the 15 Sylow 7-subgroups. The set of points fixed by `t` is stable under `P`,
-which fixes only one point, so `t` fixes 1, 8 or 15 points. A perfect group acts by even
-permutations, so `t` moves a multiple of 4 points (`four_dvd_support`); hence `t` fixes all points.
-The kernel of the action has order prime to 7 and dividing 28, so it is 2 or 4, and the quotient by
-it is a nontrivial perfect group of order 210 or 105. This is impossible, because the order is not
-divisible by 4 (`four_dvd_of_perfect`).
+7-subgroups, so `|N(P)| = 28`, and `P` commutes with an element `t` of order 2
+(`exists_involution`). Let the group act on the 15 Sylow 7-subgroups. The set of points fixed by
+`t` is stable under `P`, which fixes only one point, so `t` fixes 1, 8 or 15 points. A perfect
+group acts by even permutations, so `t` moves a multiple of 4 points (`four_dvd_support`); hence
+`t` fixes all points. The kernel of the action has order prime to 7 and dividing 28, so it is 2 or
+4, and the quotient by it is a nontrivial perfect group of order 210 or 105. This is impossible,
+because the order is not divisible by 4 (`four_dvd_of_perfect`).
 
 -- Ref: [braden-disney-hogg-2022] Braden, Disney-Hogg, Bring's curve: old and new, Theorem 3.4.
 -/
