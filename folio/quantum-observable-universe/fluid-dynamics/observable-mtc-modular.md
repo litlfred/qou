@@ -13,4 +13,4 @@ $$
 
 5. *The braiding of $\mathbf{V}_1$ with itself satisfies $c_{\mathbf{V}_1,\mathbf{V}_1}^{\,2} \neq \mathrm{id}$.*
 
-*The signs belong to the twist that is $-t^3$ on $\mathbf{V}_1$, where $t = e^{i\pi/(2N)}$. The twist $t^3$ gives the same formulas without the signs. The same statements hold over every commutative ring that contains a unit $A$ and a square root of $-1$, with $q = -A^2$, if $[1]_q, \ldots, [N-1]_q$ and $2N$ are units, $[N]_q = 0$ and $q^N = -1$.*
+*The signs belong to the twist that is $-t^3$ on $\mathbf{V}_1$, where $t = e^{i\pi/(2N)}$. The twist $t^3$ gives the same formulas without the signs. The same statements hold over every commutative ring that contains a unit $A$ and a square root of $-1$, with $q = -A^2$, if $[1]_q, \ldots, [N-1]_q$ and $2N$ are units, $[N]_q = 0$ and $q^N = -1$. These conditions hold as soon as $2N$ is a unit and $q$ is a root of the cyclotomic polynomial $\Phi_{2N}$.*
