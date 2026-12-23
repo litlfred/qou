@@ -9,8 +9,8 @@ import QOU.Transcendental.MathlibExt.AsymptoticLinking.VolumePreservation
 preserves volume (`volume_preserving_flow`) is proved and not assumed.
 
 What it does not say. The ambient manifold is `ℝ³`, not a general closed simply connected
-3-manifold. The linking number of two loops is defined as Gauss's integral. That Gauss's integral of
-disjoint loops is an integer, unchanged under isotopy, is not proved here.
+3-manifold. The linking number of two loops is defined as Gauss's integral; that it is an
+integer for disjoint loops is `MathlibExt.GaussLinking.exists_int_closedOrbit`.
 
 Archimedean step: T2 the flow of a compactly supported field
 -/

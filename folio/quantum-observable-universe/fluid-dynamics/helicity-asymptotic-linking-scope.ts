@@ -4,7 +4,7 @@ export default remark({
   label: "rem:helicity-asymptotic-linking-scope",
   title: "What the asymptotic linking theorem does not say",
   interprets: "thm:helicity-asymptotic-linking",
-  uses: ["thm:helicity-asymptotic-linking", "conj:helicity-conservation"],
+  uses: ["thm:helicity-asymptotic-linking", "thm:gauss-linking-integral", "conj:helicity-conservation"],
   cites: ["khesin2003"],
   tags: ["helicity", "linking-number", "scope"],
 });

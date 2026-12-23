@@ -73,6 +73,8 @@ export default chapter({
         "helicity-asymptotic-linking",
         "helicity-asymptotic-linking-proof",
         "helicity-asymptotic-linking-scope",
+        "gauss-linking-integral",
+        "gauss-linking-integral-proof",
         "trefoil-vortex-chirality-flip",
         "vortex-reconnection",
       ],
