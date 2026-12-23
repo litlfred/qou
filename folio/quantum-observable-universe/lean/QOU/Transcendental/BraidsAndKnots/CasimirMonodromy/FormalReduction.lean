@@ -1,6 +1,9 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ParameterSeries
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.FourthPower
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CommuteCoeff
+import MathlibExt.LiftedIntertwiner
+import BraidKnotOctonion.LusztigPowerSeries
+import BraidKnotOctonion.GlBaseChange
 import BraidKnotOctonion.LusztigBaseChange
 
 /-!

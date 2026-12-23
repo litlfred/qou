@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CasimirCoeff
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CoeffZero
 import QOU.Transcendental.MathlibExt.ConvergentSeries.Eval
 import MathlibExt.FormalIntertwine
 import MathlibExt.GenericIntertwiner
@@ -30,6 +31,10 @@ variable {m : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (D : BraidedResidue
 
 /-- The coefficient of `h^i` in the monodromy of `σ_j` for the coupling `s h`. -/
 noncomputable def scaledCoeff (i : ℕ) : Module.End ℂ (ι → ℂ) := s ^ i • coeff i ((D.formalRep (σ j) : (PowerSeries (Module.End ℂ (ι → ℂ)))ˣ) : PowerSeries (Module.End ℂ (ι → ℂ)))
+
+omit [DecidableEq ι] in
+theorem scaledCoeff_zero : scaledCoeff D s j 0 = D.S j := by
+  rw [scaledCoeff, pow_zero, one_smul]; exact coeff_zero_formalRep D j
 
 /-- The monodromy of `σ_j` for the coupling `κ`. -/
 noncomputable def resMono (κ : ℂ) : Module.End ℂ (ι → ℂ) := D.monodromyRep κ (σ j)

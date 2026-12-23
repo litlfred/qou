@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.JointMonodromy
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.KzCommute
-import BraidKnotOctonion.HeckeMatrixUnits
+import BraidKnotOctonion.HeckeWedderburnAnyChar
+import MathlibExt.MatrixUnitsOfCoordinates
 import BraidKnotOctonion.TensorWeightPair
 
 /-!
@@ -12,7 +13,7 @@ import BraidKnotOctonion.TensorWeightPair
 **`tensor_joint`**: then one operator carries the KZ monodromy to `b` and the monodromy of the Casimir connection to Lusztig's operators of `ρ`.
 
 *Proof.* The Hecke algebra also acts by `Θ⁻¹ b Θ`. There `σ_j` acts by the KZ monodromy, which commutes with `𝔤𝔩_{k+1}` because the residues are exchanges of
-two factors (`kz_commute`). The Hecke algebra has matrix units (`heckeUnits`), so `joint_monodromy` applies. ∎
+two factors (`kz_commute`). The Hecke algebra is a product of matrix algebras (`heckeWedderburnF`), so it has matrix units (`units_of_coordinates`), so `joint_monodromy` applies. ∎
 
 -- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
@@ -58,7 +59,10 @@ theorem tensor_joint {h : ℂ} (hh : ∀ r : ℕ, 0 < r → Complex.exp (2 * Rea
       exact (congrArg (_ * ·) e).trans ((hKZ j i i').symm.eq.trans (congrArg (· * _) e.symm))
     have ht := hle (by rw [HeckeInclusion.adjoin_range_σ_eq_top]; exact Algebra.mem_top : t ∈ _)
     exact ((Subalgebra.mem_centralizer_iff ℂ).1 ht _ rfl).symm
-  obtain ⟨U, hU1, hU2⟩ := joint_monodromy (vecX_relations (A := ℂ) (r := k) (n := n + 1)) hh ρ hN (AnyChar.heckeUnits (qC h) (qC_ne_zero h) hq n)
+  have hu := MatrixUnitsGlue.units_of_coordinates (AnyChar.heckeWedderburnF (qC h) (qC_ne_zero h) hq n).toLinearEquiv
+    (fun x y l i j => congrFun (congrFun (congrFun (map_mul (AnyChar.heckeWedderburnF (qC h) (qC_ne_zero h) hq n) x y) l) i) j)
+    (fun l i j => congrFun (congrFun (congrFun (map_one (AnyChar.heckeWedderburnF (qC h) (qC_ne_zero h) hq n)) l) i) j)
+  obtain ⟨U, hU1, hU2⟩ := joint_monodromy (vecX_relations (A := ℂ) (r := k) (n := n + 1)) hh ρ hN hu
     (fun l => (inferInstance : Nonempty (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape l))).some) a b ha hbE hbF hbP Θ hab hw
   exact ⟨U, fun j v => by rw [← hσ, hU1], hU2⟩
 

@@ -11,7 +11,7 @@ import Mathlib.Algebra.Module.BigOperators
 # Averaging a projection over a finite group
 
 Let a finite group `G` act on a module `V` over a commutative ring in which `|G|` is invertible, and let `K ⊆ V` be a stable submodule. If `e` maps `V` to `K` and is
-the identity on `K`, then so does the average of the operators `g e g⁻¹`, and the average commutes with `G` (`average_commute`).
+the identity on `K`, then so does the average of the operators `g e g⁻¹`, and the average commutes with `G`.
 
 * **`exists_commuting`**: if moreover `e` commutes with operators `a_i` that commute with `G`, then some map onto `K`, the identity on `K`, commutes with `G` and with the `a_i`.
 
