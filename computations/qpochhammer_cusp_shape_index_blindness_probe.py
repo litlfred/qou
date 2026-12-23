@@ -22,7 +22,7 @@ three are the corpus-grep discipline catching this probe.
     `tau_arch` is an ESTABLISHED corpus object and it is NOT a seed-to-shape
     map. It is the archimedean evaluation of the fibre functor, typed
     **`tau_arch = pi_inf . tau : C -> R`** -- verified at
-    `QOU/MotivesArchimedean.lean:98` and `mass-theory/vol-through-tau.lean:49`,
+    `QOU/MotivesArchimedean.lean:98` and `mass-archimedean-realisation/vol-through-tau.lean:49`,
     and catalogued in `docs/audits/2026-07-11-archimedean-functor-taxonomy.md`,
     whose TL;DR is that these objects are not functors at all. It is
     REAL-VALUED, so it cannot produce a shape with `Im z > 0`. The
@@ -36,7 +36,7 @@ three are the corpus-grep discipline catching this probe.
 
 (2) **THE CONCLUSION "THE SEED IS NOT THE SHAPE" IS ALREADY A SORRY-FREE
     THEOREM, AND ITS DOCSTRING ALREADY NAMES THESE THREE MANIFOLDS.**
-    `mass-theory/shared-denominator-cusp-holonomy.lean:178`,
+    `mass-archimedean-realisation/shared-denominator-cusp-holonomy.lean:178`,
     `seed_is_not_the_cusp_shape`, proves `shape k != (r : C)` for every real
     `r`. Its docstring: *"`m004`, `m003` and `L6a4`, and concludes the identity
     `q_0^{-k} = z_k` cannot hold. Here it follows from the conjecture itself,
@@ -203,7 +203,7 @@ TWO SMALLER CORRECTIONS TO THE RECORDED NEGATIVE
    holds for every lift.
 
 Bean qou-3kni; conjecture carrier
-folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.md.
+folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.md.
 No fit, no calibration, no q_0 derivation: q_0 enters only as the already-pinned
 substrate value, and every conclusion here is a count or an exact identity.
 """

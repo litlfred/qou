@@ -68,7 +68,7 @@ Q0_STALE_MUON_PIN = "1.10997859555418057528159407960950937799328227995870"
 
 
 # ── Per-basis Markov trace + Gram-diagonal entries (closed-form) ───
-# From content/.../mass-theory/gram-matrix-spectral-connection.md:
+# From content/.../mass-habiro-plancherel/gram-matrix-spectral-connection.md:
 #   τ(1)        = 1
 #   τ(σ_i)      = z
 #   τ(σ_i σ_j)  = z²            (i ≠ j; i.e. L₊ = σ₀σ₁, L₋ = σ₁σ₀)

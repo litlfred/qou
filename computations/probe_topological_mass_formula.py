@@ -14,7 +14,7 @@ Claims:
       exceptional = Vol(K) · (1/ℏ_q² - 1)
       𝔪(K) = baseline + exceptional = Vol(K)·(1 + 1/ℏ_q² - 1) = Vol(K)/ℏ_q².
 
-  Algebraic (`mass-theory/topological-mass-formula-algebraic.md`,
+  Algebraic (`mass-archimedean-realisation/topological-mass-formula-algebraic.md`,
   Lean `qou:QOU.Torsion.AlgebraicMassFormula`):
 
       𝔪_alg(β) = Φ₁(β) / ℏ_q²,     i.e.   mass_alg = phi1 / hbar_sq,
