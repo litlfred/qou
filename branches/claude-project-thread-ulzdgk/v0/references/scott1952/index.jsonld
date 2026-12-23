@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/scott1952",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "LXXXII. The binding energy of the Thomas-Fermi atom",
+  "dcterms:creator": [
+    "Scott, J. M. C."
+  ],
+  "dcterms:issued": "1952",
+  "dcterms:isPartOf": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+  "bibo:volume": "43",
+  "bibo:issue": "343",
+  "bibo:pages": "859-867",
+  "bibo:doi": "10.1080/14786440808520234"
+}

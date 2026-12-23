@@ -1,0 +1,804 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "2018sorus020",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "2018sorus020#thm-sec-000-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "6-16",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "2018sorus020#thm-sec-000-02",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "6-16",
+    "block": "thm-sec-000-02"
+   },
+   {
+    "claim": "2018sorus020#example:0.0.1",
+    "kind": "example",
+    "status": "none",
+    "number": "0.0.1",
+    "pages": "6-16",
+    "block": "ex-sec-000-03"
+   },
+   {
+    "claim": "2018sorus020#theorem:2.0.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.0.2",
+    "pages": "6-16",
+    "block": "thm-sec-000-04"
+   },
+   {
+    "claim": "2018sorus020#thm-sec-000-05",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "6-16",
+    "block": "thm-sec-000-05"
+   },
+   {
+    "claim": "2018sorus020#thm-sec-000-06",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "6-16",
+    "block": "thm-sec-000-06"
+   },
+   {
+    "claim": "2018sorus020#corollary:0.0.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "0.0.4",
+    "pages": "6-16",
+    "block": "cor-sec-000-07"
+   },
+   {
+    "claim": "2018sorus020#example:1.1.2",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.2",
+    "pages": "16-17",
+    "block": "ex-sec-002-01"
+   },
+   {
+    "claim": "2018sorus020#example:1.1.5",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.5",
+    "pages": "17-19",
+    "block": "ex-sec-003-02"
+   },
+   {
+    "claim": "2018sorus020#lemma:1.1.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.1.7",
+    "pages": "19-21",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "2018sorus020#theorem:1.1.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1.8",
+    "pages": "19-21",
+    "block": "thm-sec-004-02"
+   },
+   {
+    "claim": "2018sorus020#proposition:1.1.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.9",
+    "pages": "19-21",
+    "block": "prop-sec-004-03"
+   },
+   {
+    "claim": "2018sorus020#proposition:1.1.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.11",
+    "pages": "19-21",
+    "block": "prop-sec-004-04"
+   },
+   {
+    "claim": "2018sorus020#lemma:1.1.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.1.15",
+    "pages": "21-23",
+    "block": "lem-sec-005-02"
+   },
+   {
+    "claim": "2018sorus020#theorem:1.1.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1.17",
+    "pages": "23-24",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "2018sorus020#proposition:1.1.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.18",
+    "pages": "23-24",
+    "block": "prop-sec-006-02"
+   },
+   {
+    "claim": "2018sorus020#example:1.1.20",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.20",
+    "pages": "24-25",
+    "block": "ex-sec-007-01"
+   },
+   {
+    "claim": "2018sorus020#proposition:1.1.23",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.23",
+    "pages": "25-25",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "2018sorus020#theorem:1.2.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2.6",
+    "pages": "27-30",
+    "block": "thm-sec-010-03"
+   },
+   {
+    "claim": "2018sorus020#lemma:1.3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3.2",
+    "pages": "31-33",
+    "block": "lem-sec-014-01"
+   },
+   {
+    "claim": "2018sorus020#lemma:1.3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3.3",
+    "pages": "31-33",
+    "block": "lem-sec-014-02"
+   },
+   {
+    "claim": "2018sorus020#proposition:1.3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.4",
+    "pages": "31-33",
+    "block": "prop-sec-014-03"
+   },
+   {
+    "claim": "2018sorus020#lemma:1.3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3.7",
+    "pages": "31-33",
+    "block": "lem-sec-014-05"
+   },
+   {
+    "claim": "2018sorus020#example:1.3.10",
+    "kind": "example",
+    "status": "none",
+    "number": "1.3.10",
+    "pages": "33-34",
+    "block": "ex-sec-015-02"
+   },
+   {
+    "claim": "2018sorus020#proposition:1.3.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.11",
+    "pages": "34-36",
+    "block": "prop-sec-016-01"
+   },
+   {
+    "claim": "2018sorus020#lemma:1.3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3.7",
+    "pages": "34-36",
+    "block": "lem-sec-016-02"
+   },
+   {
+    "claim": "2018sorus020#lemma:1.3.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3.15",
+    "pages": "36-37",
+    "block": "lem-sec-017-01"
+   },
+   {
+    "claim": "2018sorus020#lemma:1.3.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3.16",
+    "pages": "37-39",
+    "block": "lem-sec-018-01"
+   },
+   {
+    "claim": "2018sorus020#proposition:1.4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.4.2",
+    "pages": "39-40",
+    "block": "prop-sec-020-01"
+   },
+   {
+    "claim": "2018sorus020#proposition:1.4.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.4.3",
+    "pages": "40-43",
+    "block": "prop-sec-021-01"
+   },
+   {
+    "claim": "2018sorus020#proposition:1.4.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.4.6",
+    "pages": "40-43",
+    "block": "prop-sec-021-03"
+   },
+   {
+    "claim": "2018sorus020#theorem:1.4.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.4.7",
+    "pages": "40-43",
+    "block": "thm-sec-021-04"
+   },
+   {
+    "claim": "2018sorus020#example:1.4.8",
+    "kind": "example",
+    "status": "none",
+    "number": "1.4.8",
+    "pages": "40-43",
+    "block": "ex-sec-021-05"
+   },
+   {
+    "claim": "2018sorus020#theorem:1.5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.5.1",
+    "pages": "44-45",
+    "block": "thm-sec-024-01"
+   },
+   {
+    "claim": "2018sorus020#lemma:1.5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.5.2",
+    "pages": "44-45",
+    "block": "lem-sec-024-02"
+   },
+   {
+    "claim": "2018sorus020#theorem:2.0.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.0.1",
+    "pages": "46-48",
+    "block": "thm-sec-026-01"
+   },
+   {
+    "claim": "2018sorus020#theorem:2.0.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.0.2",
+    "pages": "46-48",
+    "block": "thm-sec-026-02"
+   },
+   {
+    "claim": "2018sorus020#corollary:2.0.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.0.5",
+    "pages": "46-48",
+    "block": "cor-sec-026-03"
+   },
+   {
+    "claim": "2018sorus020#theorem:2.1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1.2",
+    "pages": "48-50",
+    "block": "thm-sec-028-01"
+   },
+   {
+    "claim": "2018sorus020#proposition:2.1.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1.4",
+    "pages": "48-50",
+    "block": "prop-sec-028-02"
+   },
+   {
+    "claim": "2018sorus020#proposition:2.1.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1.5",
+    "pages": "50-50",
+    "block": "prop-sec-029-01"
+   },
+   {
+    "claim": "2018sorus020#proposition:2.2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.2.4",
+    "pages": "51-54",
+    "block": "prop-sec-033-01"
+   },
+   {
+    "claim": "2018sorus020#example:2.2.7",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.7",
+    "pages": "51-54",
+    "block": "ex-sec-033-04"
+   },
+   {
+    "claim": "2018sorus020#example:2.2.8",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.8",
+    "pages": "51-54",
+    "block": "ex-sec-033-05"
+   },
+   {
+    "claim": "2018sorus020#example:2.2.9",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.9",
+    "pages": "51-54",
+    "block": "ex-sec-033-06"
+   },
+   {
+    "claim": "2018sorus020#example:2.2.10",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.10",
+    "pages": "51-54",
+    "block": "ex-sec-033-07"
+   },
+   {
+    "claim": "2018sorus020#thm-sec-034-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "54-55",
+    "block": "thm-sec-034-01"
+   },
+   {
+    "claim": "2018sorus020#theorem:2.3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3.3",
+    "pages": "55-58",
+    "block": "thm-sec-035-01"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.4",
+    "pages": "55-58",
+    "block": "lem-sec-035-02"
+   },
+   {
+    "claim": "2018sorus020#proposition:2.3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3.5",
+    "pages": "55-58",
+    "block": "prop-sec-035-03"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.7",
+    "pages": "55-58",
+    "block": "lem-sec-035-04"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.8",
+    "pages": "55-58",
+    "block": "lem-sec-035-05"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.9",
+    "pages": "55-58",
+    "block": "lem-sec-035-06"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.10",
+    "pages": "55-58",
+    "block": "lem-sec-035-07"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.11",
+    "pages": "55-58",
+    "block": "lem-sec-035-08"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.12",
+    "pages": "58-65",
+    "block": "lem-sec-036-01"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.15",
+    "pages": "58-65",
+    "block": "lem-sec-036-02"
+   },
+   {
+    "claim": "2018sorus020#theorem:2.3.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3.16",
+    "pages": "58-65",
+    "block": "thm-sec-036-03"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.18",
+    "pages": "58-65",
+    "block": "lem-sec-036-05"
+   },
+   {
+    "claim": "2018sorus020#proposition:2.3.19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3.19",
+    "pages": "58-65",
+    "block": "prop-sec-036-06"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.20",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.20",
+    "pages": "58-65",
+    "block": "lem-sec-036-07"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.21",
+    "pages": "58-65",
+    "block": "lem-sec-036-08"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.22",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.22",
+    "pages": "58-65",
+    "block": "lem-sec-036-09"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.3.23",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.23",
+    "pages": "58-65",
+    "block": "lem-sec-036-10"
+   },
+   {
+    "claim": "2018sorus020#thm-sec-037-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "65-66",
+    "block": "thm-sec-037-01"
+   },
+   {
+    "claim": "2018sorus020#theorem:2.4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4.3",
+    "pages": "73-79",
+    "block": "thm-sec-039-01"
+   },
+   {
+    "claim": "2018sorus020#proposition:2.4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4.4",
+    "pages": "73-79",
+    "block": "prop-sec-039-02"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.6",
+    "pages": "73-79",
+    "block": "lem-sec-039-04"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.7",
+    "pages": "73-79",
+    "block": "lem-sec-039-05"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.8",
+    "pages": "73-79",
+    "block": "lem-sec-039-06"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.9",
+    "pages": "73-79",
+    "block": "lem-sec-039-07"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.10",
+    "pages": "73-79",
+    "block": "lem-sec-039-08"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.11",
+    "pages": "73-79",
+    "block": "lem-sec-039-09"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.12",
+    "pages": "79-82",
+    "block": "lem-sec-040-01"
+   },
+   {
+    "claim": "2018sorus020#proposition:2.4.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4.13",
+    "pages": "79-82",
+    "block": "prop-sec-040-02"
+   },
+   {
+    "claim": "2018sorus020#proposition:2.4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4.4",
+    "pages": "79-82",
+    "block": "prop-sec-040-03"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.14",
+    "pages": "79-82",
+    "block": "lem-sec-040-04"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.15",
+    "pages": "79-82",
+    "block": "lem-sec-040-05"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.16",
+    "pages": "79-82",
+    "block": "lem-sec-040-06"
+   },
+   {
+    "claim": "2018sorus020#lemma:2.4.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4.17",
+    "pages": "79-82",
+    "block": "lem-sec-040-07"
+   },
+   {
+    "claim": "2018sorus020#theorem:3.0.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.0.1",
+    "pages": "84-86",
+    "block": "thm-sec-042-01"
+   },
+   {
+    "claim": "2018sorus020#theorem:3.0.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.0.2",
+    "pages": "84-86",
+    "block": "thm-sec-042-02"
+   },
+   {
+    "claim": "2018sorus020#corollary:3.0.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.0.3",
+    "pages": "84-86",
+    "block": "cor-sec-042-03"
+   },
+   {
+    "claim": "2018sorus020#proposition:3.1.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1.1",
+    "pages": "86-87",
+    "block": "prop-sec-043-01"
+   },
+   {
+    "claim": "2018sorus020#thm-sec-045-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "87-88",
+    "block": "thm-sec-045-01"
+   },
+   {
+    "claim": "2018sorus020#theorem:3.2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2.1",
+    "pages": "87-88",
+    "block": "thm-sec-045-02"
+   },
+   {
+    "claim": "2018sorus020#lemma:3.3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3.2",
+    "pages": "91-96",
+    "block": "lem-sec-048-02"
+   },
+   {
+    "claim": "2018sorus020#lemma:3.3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3.3",
+    "pages": "91-96",
+    "block": "lem-sec-048-03"
+   },
+   {
+    "claim": "2018sorus020#proposition:3.3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3.4",
+    "pages": "91-96",
+    "block": "prop-sec-048-04"
+   },
+   {
+    "claim": "2018sorus020#proposition:3.3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3.5",
+    "pages": "91-96",
+    "block": "prop-sec-048-05"
+   },
+   {
+    "claim": "2018sorus020#lemma:3.3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3.7",
+    "pages": "91-96",
+    "block": "lem-sec-048-07"
+   },
+   {
+    "claim": "2018sorus020#lemma:3.3.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3.8",
+    "pages": "91-96",
+    "block": "lem-sec-048-08"
+   },
+   {
+    "claim": "2018sorus020#proposition:3.3.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3.9",
+    "pages": "96-100",
+    "block": "prop-sec-049-01"
+   },
+   {
+    "claim": "2018sorus020#lemma:3.3.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3.10",
+    "pages": "96-100",
+    "block": "lem-sec-049-02"
+   },
+   {
+    "claim": "2018sorus020#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "100-110",
+    "block": "thm-sec-050-01"
+   },
+   {
+    "claim": "2018sorus020#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "100-110",
+    "block": "lem-sec-050-03"
+   },
+   {
+    "claim": "2018sorus020#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "100-110",
+    "block": "lem-sec-050-04"
+   }
+  ],
+  "tally": {
+   "none": 97
+  },
+  "notListed": {
+   "remark": 23
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bffacf95b1a5d7c3c017310c732946c39c4bc4e8/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Reidemeister torsion on character varieties",
+  "reference": "benard2018",
+  "authors": [
+   "Léo Bénard"
+  ],
+  "issued": "2018",
+  "url": "https://theses.hal.science/tel-02108892"
+ }
+}

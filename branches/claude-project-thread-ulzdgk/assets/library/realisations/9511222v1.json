@@ -1,0 +1,316 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "9511222v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "9511222v1#theorem:2.4",
+   "kind": "theorem",
+   "number": "2.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeSimpleModules.lean",
+      "line": 260
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.HeckeSimpleModules",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal",
+     "description": {
+      "layer": "L2",
+      "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 1.** Each seminormal module `S^λ` is simple."
+     },
+     "usedBy": [
+      {
+       "label": "prop:hecke-branching-trace-decomposition",
+       "title": "Hecke branching trace decomposition: $\\\\mathrm{tr}_{V_\\\\lambda}(\\\\rho_\\\\lambda(\\\\beta_1 I \\\\beta_2)) = \\\\sum_{\\\\mu,\\\\nu} \\\\mathrm{tr}\\\\,A^\\\\lambda_{\\\\mu,\\\\nu}(I) \\\\cdot (\\\\rho_\\\\mu(\\\\beta_1) \\\\otimes \\\\rho_\\\\nu(\\\\beta_2))$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeSimpleModules.lean",
+      "line": 268
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.HeckeSimpleModules",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso",
+     "description": {
+      "layer": "L2",
+      "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 2.** `S^λ ≇ S^μ` for `λ ≠ μ`."
+     },
+     "usedBy": [
+      {
+       "label": "prop:hecke-branching-trace-decomposition",
+       "title": "Hecke branching trace decomposition: $\\\\mathrm{tr}_{V_\\\\lambda}(\\\\rho_\\\\lambda(\\\\beta_1 I \\\\beta_2)) = \\\\sum_{\\\\mu,\\\\nu} \\\\mathrm{tr}\\\\,A^\\\\lambda_{\\\\mu,\\\\nu}(I) \\\\cdot (\\\\rho_\\\\mu(\\\\beta_1) \\\\otimes \\\\rho_\\\\nu(\\\\beta_2))$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeSimpleModules.lean",
+      "line": 278
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.HeckeSimpleModules",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1",
+     "description": {
+      "layer": "L2",
+      "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 3.** For `q` not a root of unity, every simple\n`H_{n+1}(q)`-module is isomorphic to a seminormal module `S^λ`, `λ ⊢ n+1`."
+     },
+     "usedBy": [
+      {
+       "label": "prop:hecke-branching-trace-decomposition",
+       "title": "Hecke branching trace decomposition: $\\\\mathrm{tr}_{V_\\\\lambda}(\\\\rho_\\\\lambda(\\\\beta_1 I \\\\beta_2)) = \\\\sum_{\\\\mu,\\\\nu} \\\\mathrm{tr}\\\\,A^\\\\lambda_{\\\\mu,\\\\nu}(I) \\\\cdot (\\\\rho_\\\\mu(\\\\beta_1) \\\\otimes \\\\rho_\\\\nu(\\\\beta_2))$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition"
+      }
+     ]
+    }
+   ],
+   "pages": "4-4",
+   "section": "Page 4",
+   "sectionFile": "sections/page-004.md",
+   "block": "thm-page-004-01",
+   "excerpt": {
+    "text": "([You],[Hfs],,[AK]) The modules V*, where \\ runs over all r- partitions of size n, form a complete set of nonisomorphic irreducible modules for yn.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "9511222v1#theorem:2.4",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2.4",
+    "pages": "4-4",
+    "block": "thm-page-004-01",
+    "lean": [
+     {
+      "name": "QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal"
+     },
+     {
+      "name": "QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso"
+     },
+     {
+      "name": "QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1"
+     }
+    ]
+   },
+   {
+    "claim": "9511222v1#proposition:2.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.7",
+    "pages": "4-4",
+    "block": "prop-page-004-02"
+   },
+   {
+    "claim": "9511222v1#proposition:2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.8",
+    "pages": "4-4",
+    "block": "prop-page-004-03"
+   },
+   {
+    "claim": "9511222v1#proposition:2.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.12",
+    "pages": "5-5",
+    "block": "prop-page-005-01"
+   },
+   {
+    "claim": "9511222v1#theorem:2.15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.15",
+    "pages": "5-5",
+    "block": "thm-page-005-02"
+   },
+   {
+    "claim": "9511222v1#theorem:2.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.17",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "9511222v1#example:3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1",
+    "pages": "8-8",
+    "block": "ex-page-008-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.6",
+    "pages": "9-9",
+    "block": "lem-page-009-01"
+   },
+   {
+    "claim": "9511222v1#theorem:3.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.11",
+    "pages": "11-11",
+    "block": "thm-page-011-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.16",
+    "pages": "11-11",
+    "block": "lem-page-011-03"
+   },
+   {
+    "claim": "9511222v1#lemma:3.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.17",
+    "pages": "12-12",
+    "block": "lem-page-012-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.18",
+    "pages": "12-12",
+    "block": "lem-page-012-02"
+   },
+   {
+    "claim": "9511222v1#theorem:3.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.19",
+    "pages": "13-13",
+    "block": "thm-page-013-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.24",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.24",
+    "pages": "14-14",
+    "block": "lem-page-014-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.30",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.30",
+    "pages": "15-15",
+    "block": "lem-page-015-01"
+   },
+   {
+    "claim": "9511222v1#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "20-20",
+    "block": "thm-page-020-01"
+   },
+   {
+    "claim": "9511222v1#theorem:4.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.12",
+    "pages": "24-24",
+    "block": "thm-page-024-01"
+   },
+   {
+    "claim": "9511222v1#corollary:4.14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.14",
+    "pages": "25-25",
+    "block": "cor-page-025-01"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "none": 17
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 6,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/bffacf95b1a5d7c3c017310c732946c39c4bc4e8/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/bffacf95b1a5d7c3c017310c732946c39c4bc4e8/folio/quantum-observable-universe/lean/QOU/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bffacf95b1a5d7c3c017310c732946c39c4bc4e8/folio/quantum-observable-universe/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bffacf95b1a5d7c3c017310c732946c39c4bc4e8/folio/quantum-observable-universe/nuclear-interactions"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Murnaghan–Nakayama rules for characters of Iwahori–Hecke algebras of classical type",
+  "reference": "halverson_ram_1998",
+  "authors": [
+   "Tom Halverson",
+   "Arun Ram"
+  ],
+  "issued": "1996",
+  "container": "Transactions of the American Mathematical Society",
+  "url": "https://doi.org/10.1090/S0002-9947-96-01622-1"
+ }
+}

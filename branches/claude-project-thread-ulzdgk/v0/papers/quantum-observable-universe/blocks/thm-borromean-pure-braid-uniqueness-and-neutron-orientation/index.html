@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:borromean-pure-braid-uniqueness-and-neutron-orientation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-borromean-pure-braid-uniqueness-and-neutron-orientation",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:borromean-pure-braid-uniqueness-and-neutron-orientation",
+  "kind": "theorem",
+  "title": "Exhaustive length-$\\le 6$ zero-linking pure-braid uniqueness of the four chiral Borromean cubes, reduced Burau trace defect, and Galois weight-sector neutron--proton sign lock",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/def-lepton"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-borromean-pure-braid-uniqueness-and-neutron-orientation"
+  ],
+  "cites": [
+    "references/rolfsen",
+    "references/kassel2008",
+    "references/jones1987"
+  ],
+  "tags": [
+    "borromean",
+    "baryon",
+    "braid-group",
+    "burau-representation",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26.coupled_n5_n26_orientation_and_beta_threshold",
+  "text": "borromean-pure-braid-uniqueness-and-neutron-orientation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-borromean-pure-braid-uniqueness-and-neutron-orientation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:borromean-pure-braid-uniqueness-and-neutron-orientation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-borromean-pure-braid-uniqueness-and-neutron-orientation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:borromean-pure-braid-uniqueness-and-neutron-orientation">en/quantum-observable-universe/#thm:borromean-pure-braid-uniqueness-and-neutron-orientation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.7.193</span> <strong>Exhaustive length-<code class="language-math math-inline">\le 6</code> zero-linking pure-braid uniqueness of the four chiral Borromean cubes, reduced Burau trace defect, and Galois weight-sector neutron--proton sign lock.</strong></p>
+<ol>
+<li><em>Exhaustive length-<code class="language-math math-inline">\le 6</code> zero-linking pure-braid uniqueness and reduced Burau trace defect.</em> Across all <code class="language-math math-inline">1 + 4 + 12 + 36 + 108 + 324 + 972 = 1{,}457</code> freely-reduced words in the signed three-strand Artin alphabet <code class="language-math math-inline">\{\sigma_0, \sigma_0^{-1}, \sigma_1, \sigma_1^{-1}\}</code> of length <code class="language-math math-inline">L \le 6</code>, no word of length <code class="language-math math-inline">1 \le L \le 5</code> belongs to the pure braid subgroup <code class="language-math math-inline">P_3 = \ker(B_3 \to S_3)</code> with vanishing pairwise strand-linking sums <code class="language-math math-inline">(\mathrm{lk}_{01}, \mathrm{lk}_{02}, \mathrm{lk}_{12}) = (0, 0, 0)</code>, whereas at length <code class="language-math math-inline">L = 6</code> the <code class="language-math math-inline">16</code> freely-reduced zero-linking pure words partition disjointly into the <code class="language-math math-inline">12</code> cyclic and mirror rotations of the Artin braid relator <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0\sigma_1^{-1}\sigma_0^{-1}\sigma_1^{-1}</code> (each evaluating identically to <code class="language-math math-inline">1</code> in every group satisfying <code class="language-math math-inline">g_0 g_1 g_0 = g_1 g_0 g_1</code>) and the four chiral <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-borromean-baryon">Borromean baryon</a> cubes <code class="language-math math-inline">\{(\sigma_0\sigma_1^{-1})^3, (\sigma_0^{-1}\sigma_1)^3, (\sigma_1\sigma_0^{-1})^3, (\sigma_1^{-1}\sigma_0)^3\}</code> (<a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">Borromean baryon</a>) <span class="cite" data-keys="rolfsen kassel2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel2008/">Kassel and Turaev 2008</a>]</span>. All four cubes lie in a single <code class="language-math math-inline">B_3</code>-conjugacy class with Garside inverse conjugacy <code class="language-math math-inline">\Delta_3(\sigma_0\sigma_1^{-1})^3\Delta_3^{-1} = (\sigma_1\sigma_0^{-1})^3 = \bigl((\sigma_0\sigma_1^{-1})^3\bigr)^{-1}</code> (<code class="language-math math-inline">\Delta_3 := \sigma_0\sigma_1\sigma_0</code>), and under the division-free reduced Burau representation <code class="language-math math-inline">B_t</code> over any commutative ring <code class="language-math math-inline">R</code> with invertible <code class="language-math math-inline">t \in R^\times</code> every cube <code class="language-math math-inline">w</code> satisfies <code class="language-math math-inline">\det B_t(w) = 1</code> and</li>
+</ol>
+<pre><code class="language-math math-display">  \operatorname{Tr}\bigl(B_t(w)\bigr) - 2
+  \;=\;
+  -(t - 1)^4(t^2 + t + 1)t^{-3},</code></pre>
+<p>which is strictly negative (so <code class="language-math math-inline">B_t(w) \neq I_2</code>) for all <code class="language-math math-inline">t > 1</code> over any strict linearly ordered commutative ring <code class="language-math math-inline">R</code>.</p>
+<ol start="2">
+<li><em>Quadratic vacuum bar-orientation and neutron--proton Galois weight-sector sign lock.</em> Let <code class="language-math math-inline">R</code> be a commutative ring with invertible <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q \in R^\times</code> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>), skein step <code class="language-math math-inline">h := q - q^{-1}</code>, and bar-even Borromean core <code class="language-math math-inline">t(q, q^{-1}) := 3 - (q - q^{-1})^4(q^2 + 1 + q^{-2})</code> <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>. The degree-<code class="language-math math-inline">12</code> palindromic trace polynomial <code class="language-math math-inline">P(q) := q^{12} - 3q^{10} + 3q^8 - 5q^6 + 3q^4 - 3q^2 + 1</code> factors as <code class="language-math math-inline">P(q) = -q^6\,t(q, q^{-1})</code> with <code class="language-math math-inline">-(q^2 - 1)P(q) = q^7(q - q^{-1})\,t(q, q^{-1})</code>. Over any strict linearly ordered commutative ring <code class="language-math math-inline">R</code> on the deformation cone <code class="language-math math-inline">1 &#x3C; q</code> and <code class="language-math math-inline">5q \le 6</code>, one has <code class="language-math math-inline">h > 0</code>, positive charged-<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-lepton">lepton</a> writhe-skein pairing <code class="language-math math-inline">(2g + 1)h > 0</code> for <code class="language-math math-inline">g \in \{1, 2, 3\}</code> (<a href="../../../../../en/quantum-observable-universe/#def:lepton">lepton</a>), <code class="language-math math-inline">t(q, q^{-1}) > 0</code>, and <code class="language-math math-inline">P(q) &#x3C; 0</code>. Moreover, the nucleon Galois sector split <code class="language-math math-inline">\Delta_{\mathrm{np}}(b, q) := \pm(q - q^{-1})\,t(q, q^{-1})</code> negates under either Cartan-line reversal <code class="language-math math-inline">b \mapsto \neg b</code> or Galois root swap <code class="language-math math-inline">(q, q^{-1}) \mapsto (q^{-1}, q)</code> while remaining invariant under their simultaneous reversal; on the positive-crossing <code class="language-math math-inline">\beta^-</code> branch (<code class="language-math math-inline">\Delta_{\mathrm{np}} = (q - q^{-1})\,t(q, q^{-1}) > 0</code>), any scale <code class="language-math math-inline">\Lambda > 0</code> and <code class="language-math math-inline">m_e > 0</code> satisfying <code class="language-math math-inline">3(m_n - m_p) = \Delta_{\mathrm{np}}\Lambda > 3 m_e</code> yields <code class="language-math math-inline">m_n - m_p - m_e > 0</code> while <code class="language-math math-inline">m_p - m_n - m_e &#x3C; 0</code>.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:borromean-pure-braid-uniqueness-and-neutron-orientation</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Exhaustive length-$\le 6$ zero-linking pure-braid uniqueness of the four chiral Borromean cubes, reduced Burau trace defect, and Galois weight-sector neutron--proton sign lock</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-borromean-baryon</li><li>papers/quantum-observable-universe/blocks/def-lepton</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-borromean-pure-braid-uniqueness-and-neutron-orientation</dd>
+<dt>cites</dt><dd><ul><li>references/rolfsen</li><li>references/kassel2008</li><li>references/jones1987</li></ul></dd>
+<dt>tags</dt><dd><ul><li>borromean</li><li>baryon</li><li>braid-group</li><li>burau-representation</li><li>beta-decay</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26.coupled_n5_n26_orientation_and_beta_threshold</dd>
+<dt>text</dt><dd>borromean-pure-braid-uniqueness-and-neutron-orientation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
