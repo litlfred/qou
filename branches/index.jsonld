@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-b1d7sm/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-b1d7sm/_build-record.json"
-      },
-      "slug": "claude-project-thread-b1d7sm",
-      "branch": "claude/project-thread-b1d7sm",
-      "commit": "5e6fd9c1576975e40dff67f584e5be81759e62b5",
-      "builtAt": "2026-12-23T00:47:02Z",
-      "pr": 17840,
-      "title": "Lean: Littlewood's theorem for every Dirichlet L-function; the Mertens form of RH is proved"
-    },
-    {
       "@id": "./claude-project-thread-ulzdgk/",
       "@type": [
         "prov:Entity",
@@ -36,22 +20,6 @@
       "builtAt": "2026-12-23T00:44:18Z",
       "pr": 17838,
       "title": "Lean: quantum sl(n) for every q that is not a root of unity, and Kohno\u2013Drinfeld for cabled points"
-    },
-    {
-      "@id": "./claude-project-thread-g0novz/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-g0novz/_build-record.json"
-      },
-      "slug": "claude-project-thread-g0novz",
-      "branch": "claude/project-thread-g0novz",
-      "commit": "4b24f0d6524f4a0a6ee07a2962a222aa0c2e42a2",
-      "builtAt": "2026-12-23T00:15:37Z",
-      "pr": 17803,
-      "title": "Prove cited results from six more papers in Lean"
     },
     {
       "@id": "./claude-project-thread-e5cdx0-assumed-lean/",
