@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-23T14:44:45Z
+updated_at: 2026-12-23T15:05:36Z
 parent: qou-n4r9
 ---
 
@@ -74,3 +74,5 @@ P2, first piece (R5-N4): registerLatexRenderTools moves from folio-assistant-cor
 P2 first piece done: folio-assistant-sci #352 and folio-assistant-core #1007 merged (owner card 2026-12-23 13:52Z "Merge both in order").
 
 P2, audit and QA tools: folio-assistant-core #1009, folio-assistant-sci #354, folio-assistant-core #1011 merged (owner card 2026-12-23 14:22Z "Merge all three in order"): the 12 paper-only tools live in folio-assistant-sci, and addPipelineDir lets them find the 10 scripts that had moved there. Follow-up open: cat-harness-tools #2732, folio-assistant-core #1013, folio-assistant-sci #356 (merge in that order; owner card open). Left in P2: RENDER_TARGETS.paper, content_build in core validate.ts, build.ts reached by path, a tools/ declaration in sci; then P5, Q2, Q4 (owner D4).
+
+Next P2 piece ready locally (patches lane-R5-N4-pending/{sci,core}-build-tool.patch; push after core #1013 and sci #356 merge; needs an owner card to merge). content_build moves from core to the sci paper adapter; it pointed at folio/pipeline/build.ts, which no longer exists, so it failed on every paper. Also: resolveLeanFile re-read the whole Lean tree for each block; now it indexes the tree once. Main paper LaTeX generation 3 min 4 s to 58 s; same file found for all 2,059 distinct Lean names qou refers to.
