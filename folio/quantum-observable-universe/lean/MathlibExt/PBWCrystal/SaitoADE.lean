@@ -3,8 +3,8 @@ import MathlibExt.PBWCrystal.Saito
 /-!
 # Saito's theorem in types `A`, `D`, `E`
 
-The forms of the Cartan matrices `A_n`, `D_n` (`n ≥ 4`), `E_6`, `E_7`, `E_8` are positive definite (`finADE_typeA`, `finADE_typeD`,
-`finADE_typeE`), so `saito` applies to them: `saito_typeA`, `saito_typeD`, `saito_typeE`, and so do the transition
+The forms of the Cartan matrices `A_n`, `D_n` (`n ≥ 4`), `E_6`, `E_7`, `E_8` are positive definite (`posDef_typeA`, `posDef_typeD`,
+`posDef_typeE`), so `saito` applies to them: `saito_typeA`, `saito_typeD`, `saito_typeE`, and so do the transition
 maps of Lemma 2.16 (`lemma_2_16_two`, `lemma_2_16_three` in `Saito`). `saito_nonvacuous` says that the objects in the
 statement exist.
 
@@ -139,14 +139,14 @@ theorem chain_form (a : ℕ → ℕ → ℤ) (n : ℕ) (h2 : ∀ i < n, a i i = 
   | zero => simp [arm]
   | succ n => rw [key n le_rfl, hx]; ring
 
-/-- The form on `Fin n`, as a sum over natural numbers. -/
-theorem form_eq {n : ℕ} (a : ℕ → ℕ → ℤ) (v : Fin n → ℤ) (hv : ∀ i : Fin n, x i = v i) :
-    form (fun i j : Fin n => a i j) v v = ∑ i ∈ range n, x i * ∑ j ∈ range n, a i j * x j := by
+/-- The form of a matrix on `Fin n`, as a sum over natural numbers. -/
+theorem form_eq {n : ℕ} {C : SymmCartan (Fin n)} (a : ℕ → ℕ → ℤ) (ha : ∀ i j : Fin n, C.d i * C.A i j = a i j) (v : Fin n → ℤ)
+    (hv : ∀ i : Fin n, x i = v i) : v ⬝[C] v = ∑ i ∈ range n, x i * ∑ j ∈ range n, a i j * x j := by
   rw [form_apply, ← Fin.sum_univ_eq_sum_range (fun i => x i * ∑ j ∈ range n, a i j * x j)]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← Fin.sum_univ_eq_sum_range (fun j => a i j * x j), hv]
+  rw [← Fin.sum_univ_eq_sum_range (fun j => a i j * x j), hv, op_apply, Finset.mul_sum]
   congr 1
-  exact Finset.sum_congr rfl fun j _ => by rw [hv]
+  exact Finset.sum_congr rfl fun j _ => by rw [hv, ← ha, mul_assoc]
 
 /-- A chain is positive definite. -/
 theorem chain_pos (n : ℕ) (hx : x n = 0) (h : arm x n ≤ 0) : ∀ i < n, x i = 0 := arm_zero x n hx h
@@ -187,38 +187,27 @@ end Forms
 
 section Types
 
-/-- A simply laced graph gives a simply laced matrix, and only the form has to be checked. -/
-theorem finADE_of {n : ℕ} {adj : Fin n → Fin n → Prop} [DecidableRel adj] {hadj : ∀ i j, adj i j → adj j i}
-    (h : ∀ v : Fin n → ℤ, form (mat (ofGraph adj (fun _ => False) hadj)) v v ≤ 0 → v = 0) :
-    FinADE (mat (ofGraph adj (fun _ => False) hadj)) where
-  diag i := (ofGraph adj (fun _ => False) hadj).diag i
-  symm i j := by
-    have := (ofGraph adj (fun _ => False) hadj).symm i j
-    simpa [ofGraph] using this
-  off i j hij := by
-    have h1 : mat (ofGraph adj (fun _ => False) hadj) i j = if adj i j then -1 else 0 := by
-      simp only [mat, ofGraph, if_neg hij, if_false, false_and]
-    rw [h1]
-    by_cases h2 : adj i j
-    · exact .inr (if_pos h2)
-    · exact .inl (if_neg h2)
-  pos v hv := by
-    by_contra h1
-    exact hv (h v (not_lt.1 h1))
-
 /-- An extension by zero to the natural numbers. -/
 def extend {n : ℕ} (v : Fin n → ℤ) (i : ℕ) : ℤ := if h : i < n then v ⟨i, h⟩ else 0
 
-/-- Type `A_n` is positive definite. -/
-theorem finADE_typeA (n : ℕ) : FinADE (mat (typeA n)) := by
-  refine finADE_of fun v hv => ?_
-  let a : ℕ → ℕ → ℤ := fun i j => if i = j then 2 else if i + 1 = j ∨ j + 1 = i then -1 else 0
-  have h1 : mat (ofGraph (chain n) (fun _ => False) (by unfold chain; omega)) = fun i j : Fin n => a i j := by
-    ext i j
-    simp [ofGraph, a, chain, Fin.ext_iff]
+/-- To check that a form is positive definite one may work with sequences that are zero from `n` on. -/
+theorem posDef_of {n : ℕ} {C : SymmCartan (Fin n)} (a : ℕ → ℕ → ℤ) (ha : ∀ i j : Fin n, C.d i * C.A i j = a i j)
+    (h : ∀ x : ℕ → ℤ, (∀ i, n ≤ i → x i = 0) → ∑ i ∈ Finset.range n, x i * ∑ j ∈ Finset.range n, a i j * x j ≤ 0 → ∀ i < n, x i = 0) :
+    PosDef C := by
+  intro v hv
+  by_contra h1
   have hx : ∀ i : Fin n, extend v i = v i := fun i => by simp [extend]
-  have h2 : arm (extend v) n ≤ 0 := by
-    rw [h1, form_eq (extend v) a v hx, chain_form (extend v) a n] at hv
+  refine hv (funext fun i => ?_)
+  rw [← hx]
+  refine h (extend v) (fun i hi => dif_neg (not_lt.2 hi)) ?_ i i.2
+  rw [← form_eq (extend v) a ha v hx]; exact not_lt.1 h1
+
+/-- Type `A_n` is positive definite. -/
+theorem posDef_typeA (n : ℕ) : PosDef (typeA n) := by
+  let a : ℕ → ℕ → ℤ := fun i j => if i = j then 2 else if i + 1 = j ∨ j + 1 = i then -1 else 0
+  refine posDef_of a (fun i j => by simp [typeA, ofGraph, a, chain, Fin.ext_iff]) fun x hx hv => ?_
+  have h2 : arm x n ≤ 0 := by
+    rw [chain_form x a n] at hv
     · exact hv
     · intro i _; simp [a]
     · intro i _; simp [a]
@@ -226,38 +215,33 @@ theorem finADE_typeA (n : ℕ) : FinADE (mat (typeA n)) := by
       constructor
       · simp only [a]; rw [if_neg (by omega), if_neg (by omega)]
       · simp only [a]; rw [if_neg (by omega), if_neg (by omega)]
-    · simp [extend]
-  funext i
-  rw [← hx]; exact chain_pos (extend v) n (by simp [extend]) h2 i i.2
+    · exact hx n le_rfl
+  exact chain_pos x n (hx n le_rfl) h2
 
 /-- A chain of `b + c + 1` vertices with one more vertex at the vertex `b` is positive definite if `1/(b+1) + 1/(c+1) > 1/2`. -/
-theorem finADE_branch (b c : ℕ) (hbc : (b + 1) * (c + 1) < 2 * (b + c + 2)) :
-    FinADE (mat (ofGraph (branch (b + c + 1 + 1) b) (fun _ => False) (by unfold branch; omega))) := by
-  refine finADE_of fun v hv => ?_
+theorem posDef_branch (b c : ℕ) (hbc : (b + 1) * (c + 1) < 2 * (b + c + 2)) :
+    PosDef (ofGraph (branch (b + c + 1 + 1) b) (fun _ => False) (by unfold branch; omega)) := by
   let N := b + c + 1
   let a : ℕ → ℕ → ℤ := fun i j => if i = j then 2 else if (i + 1 = j ∧ j + 1 < N + 1) ∨ (j + 1 = i ∧ i + 1 < N + 1) ∨
     (i = b ∧ j + 1 = N + 1 ∧ i ≠ j) ∨ (j = b ∧ i + 1 = N + 1 ∧ i ≠ j) then -1 else 0
-  have h1 : mat (ofGraph (branch (b + c + 1 + 1) b) (fun _ => False) (by unfold branch; omega))
-      = fun i j : Fin (N + 1) => a i j := by
-    ext i j
-    simp only [ofGraph, a, branch, Fin.ext_iff, N, if_false, false_and]
-  have hx : ∀ i : Fin (N + 1), extend v i = v i := fun i => dif_pos i.2
+  refine posDef_of (n := N + 1) a (fun i j => ?_) fun x _ hv => ?_
+  · simp only [ofGraph, a, branch, Fin.ext_iff, N, if_false, false_and, Nat.cast_one, one_mul]
   have hN : N = b + c + 1 := rfl
   -- the chain without the last vertex
-  let y : ℕ → ℤ := fun i => if i < N then extend v i else 0
-  have hy : ∀ i < N, y i = extend v i := fun i hi => if_pos hi
+  let y : ℕ → ℤ := fun i => if i < N then x i else 0
+  have hy : ∀ i < N, y i = x i := fun i hi => if_pos hi
   have hyN : y N = 0 := if_neg (lt_irrefl N)
-  have h2 : arm y N + 2 * extend v N ^ 2 - 2 * y b * extend v N ≤ 0 := by
-    have h3 := form_eq (extend v) a v hx
-    rw [add_leaf (extend v) a N b (by omega)] at h3
-    · have h4 : ∑ i ∈ Finset.range N, extend v i * ∑ j ∈ Finset.range N, a i j * extend v j
+  have h2 : arm y N + 2 * x N ^ 2 - 2 * y b * x N ≤ 0 := by
+    have h3 := hv
+    rw [add_leaf x a N b (by omega)] at h3
+    · have h4 : ∑ i ∈ Finset.range N, x i * ∑ j ∈ Finset.range N, a i j * x j
           = ∑ i ∈ Finset.range N, y i * ∑ j ∈ Finset.range N, a i j * y j :=
         Finset.sum_congr rfl fun i hi => by
           rw [hy i (Finset.mem_range.1 hi)]
           congr 1
           exact Finset.sum_congr rfl fun j hj => by rw [hy j (Finset.mem_range.1 hj)]
       rw [h4, chain_form y a N, ← hy b (by omega)] at h3
-      · rw [← h3, ← h1]; exact hv
+      · exact h3
       · intro i _; simp [a]
       · intro i hi
         constructor
@@ -275,48 +259,48 @@ theorem finADE_branch (b c : ℕ) (hbc : (b + 1) * (c + 1) < 2 * (b + c + 2)) :
       constructor
       · simp only [a]; rw [if_neg (by omega), if_neg (by omega)]
       · simp only [a]; rw [if_neg (by omega), if_neg (by omega)]
-  obtain ⟨h5, h6⟩ := branch_pos y b c (extend v N) hbc hyN h2
-  funext i
-  rw [← hx]
-  rcases Nat.lt_succ_iff_lt_or_eq.1 i.2 with h7 | h7
+  obtain ⟨h5, h6⟩ := branch_pos y b c (x N) hbc hyN h2
+  intro i hi
+  rcases Nat.lt_succ_iff_lt_or_eq.1 hi with h7 | h7
   · rw [← hy i h7]; exact h6 i h7
   · rw [h7]; exact h5
 
 /-- Type `D_n` is positive definite. -/
-theorem finADE_typeD (n : ℕ) (hn : 4 ≤ n) : FinADE (mat (typeD n)) := by
+theorem posDef_typeD (n : ℕ) (hn : 4 ≤ n) : PosDef (typeD n) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
   have h : 4 + m = (m + 1) + 1 + 1 + 1 := by omega
   rw [h]
-  exact finADE_branch (m + 1) 1 (by omega)
+  exact posDef_branch (m + 1) 1 (by omega)
 
 /-- Types `E_6`, `E_7`, `E_8` are positive definite. -/
-theorem finADE_typeE (n : ℕ) (hn : 6 ≤ n) (hn' : n ≤ 8) : FinADE (mat (typeE n)) := by
+theorem posDef_typeE (n : ℕ) (hn : 6 ≤ n) (hn' : n ≤ 8) : PosDef (typeE n) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
   have h : 6 + m = 2 + (m + 2) + 1 + 1 := by omega
   rw [h]
-  exact finADE_branch 2 (m + 2) (by omega)
+  exact posDef_branch 2 (m + 2) (by omega)
 
 variable {K : Type*} [CommRing K] [Nontrivial K] {q : Kˣ} {S : Subring K} (hS : AtZero S q)
 include hS
 
 omit [Nontrivial K] in
 /-- The objects in Saito's theorem exist: the scalars `r_i`, Kashiwara's operators, and a reduced word of the longest element. -/
-theorem saito_nonvacuous {I : Type*} [Fintype I] [DecidableEq I] {C : SymmCartan I} (H : FinADE (mat C)) :
-    (∃ r : I → K, Good C q r) ∧ (∀ i, Nonempty (KashiwaraOps C q i)) ∧ ∃ w, Long (mat C) w :=
-  ⟨exists_good hS, fun i => ⟨kashiwaraOps H.simply i (isUnit_qInt (hS.pow (C.d_pos i)))⟩, by simpa using H.exists_long red_nil⟩
+theorem saito_nonvacuous {I : Type*} [Fintype I] [DecidableEq I] {C : SymmCartan I} (H : PosDef C)
+    (hL : Laced C) :
+    (∃ r : I → K, Good C q r) ∧ (∀ i, Nonempty (KashiwaraOps C q i)) ∧ ∃ w, Long C w :=
+  ⟨exists_good hS, fun i => ⟨kashiwaraOps hL i (isUnit_qInt (hS.pow (C.d_pos i)))⟩, by simpa using H.exists_long red_nil⟩
 
 /-- **Saito's theorem in type `A_n`.** -/
 theorem saito_typeA (n : ℕ) {r : Fin n → K} (G : Good (typeA n) q r) (k : ∀ i, KashiwaraOps (typeA n) q i) {w : List (Fin n)}
-    (hw : Long (mat (typeA n)) w) : IsPBWCrystal (laced_typeA n) G S k w := saito (finADE_typeA n) hS k hw
+    (hw : Long (typeA n) w) : IsPBWCrystal (laced_typeA n) G S k w := saito (posDef_typeA n) hS k hw
 
 /-- **Saito's theorem in type `D_n`.** -/
 theorem saito_typeD (n : ℕ) (hn : 4 ≤ n) {r : Fin n → K} (G : Good (typeD n) q r) (k : ∀ i, KashiwaraOps (typeD n) q i)
-    {w : List (Fin n)} (hw : Long (mat (typeD n)) w) : IsPBWCrystal (laced_typeD n hn) G S k w := saito (finADE_typeD n hn) hS k hw
+    {w : List (Fin n)} (hw : Long (typeD n) w) : IsPBWCrystal (laced_typeD n hn) G S k w := saito (posDef_typeD n hn) hS k hw
 
 /-- **Saito's theorem in types `E_6`, `E_7`, `E_8`.** -/
 theorem saito_typeE (n : ℕ) (hn : 6 ≤ n) (hn' : n ≤ 8) {r : Fin n → K} (G : Good (typeE n) q r) (k : ∀ i, KashiwaraOps (typeE n) q i)
-    {w : List (Fin n)} (hw : Long (mat (typeE n)) w) : IsPBWCrystal (laced_typeE n hn) G S k w :=
-  saito (finADE_typeE n hn hn') hS k hw
+    {w : List (Fin n)} (hw : Long (typeE n) w) : IsPBWCrystal (laced_typeE n hn) G S k w :=
+  saito (posDef_typeE n hn hn') hS k hw
 
 end Types
 
