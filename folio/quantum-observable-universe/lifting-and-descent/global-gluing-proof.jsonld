@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-global-gluing",
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
-    "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
+    "papers/quantum-observable-universe/blocks/def-direct-limit-algebra",
+    "papers/quantum-observable-universe/blocks/def-twisted-associative-deformation"
   ],
   "cites": [
     "references/yekutieli2015-twisted-dq"
