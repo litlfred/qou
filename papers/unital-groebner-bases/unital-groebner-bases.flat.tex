@@ -305,7 +305,7 @@
 
 \title{Unital Gröbner Bases over Arbitrary Commutative Ground Rings}
 \author{Frederick Leitner, Robert Pawloski}
-\date{2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/6a3edc637b3328eb9d826f381b49547ccd41372a}{\texttt{6a3edc637}})}
+\date{2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/eae31ed1fec9673acd66b7351fc9ec7b6d10eaf0}{\texttt{eae31ed1f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -328,7 +328,7 @@
 \else
   {\large Frederick Leitner, Robert Pawloski}\\[0.4em]
 \fi
-{\large 2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/6a3edc637b3328eb9d826f381b49547ccd41372a}{\texttt{6a3edc637}})}
+{\large 2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/eae31ed1fec9673acd66b7351fc9ec7b6d10eaf0}{\texttt{eae31ed1f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -385,15 +385,14 @@ will prove the following:
 
 \begin{theorem}[{Theorem 2}]
   \label{thm:ugb-main}
-  \blockannot[compiled]{thm:ugb-main}{UGB.UnitalGroebner.MainTheorem.theorem2_free}{unital-groebner-bases/introduction/ugb-main-theorem-statement.md}
-  \uses{def:admissible-system, def:groebner-basis, def:unital}
+  \blockannot[compiled]{thm:ugb-main}{UGB.UnitalGroebner.NormalFormsRing.theorem2_unital}{unital-groebner-bases/introduction/ugb-main-theorem-statement.md}
+  \uses{def:admissible-system, def:groebner-basis, def:unital, def:remainder-module}
 Let $R$ be a commutative algebra with unity. Let $A$ be the free associative
 $R$-algebra on a set of generators. Let $(\mathcal{B},<)$ be an
 \hyperref[def:admissible-system]{admissible system} on $A$ and let $I$ be a two-sided
 ideal of $A$ with a \hyperref[def:unital]{unital} \hyperref[def:groebner-basis]{Gröbner basis}
 $\mathcal{G}$. Define $\tilde{O}(\mathcal{G})$ to be the free $R$-module spanned
-by the monomials which do not occur as leading monomials of members of
-$\mathcal{G}$. Then:
+by the monomials which are not the leading monomial of any element of $I$. Then:
 
 \begin{enumerate}
   \item There is an $R$-module isomorphism $A/I \simeq \tilde{O}(\mathcal{G})$ of
@@ -401,14 +400,14 @@ free $R$-modules.
   \item $A = I \oplus \tilde{O}(\mathcal{G})$.
 \end{enumerate}
 
-The source states the theorem for an arbitrary $R$-algebra that is free as an $R$-module and without quasi-zeros; that generality is not proved here.
+The source states the theorem for an arbitrary $R$-algebra that is free as an $R$-module and without quasi-zeros; that generality is proved in Lean, and the hypothesis on quasi-zeros is not needed.
 
 \emph{Editorial notes.} (a) The source has "a $k$-module isomorphism" in (1); no $k$
 is in scope and the isomorphism is one of free $R$-modules, so $R$ is written.
 (b) "Let $R$ be a commutative algebra with unity" is kept as printed; the
 standing hypothesis of §2 reads "$R$ is a commutative ring with unity". \textbf{Settled 2026-11-29 (delegated by the author):} Read as "commutative ring with unity", the standing hypothesis of §2.
 
-(c) \emph{Proposed erratum (2026-12-04, not yet settled by the author).} Read literally, "the monomials which do not occur as leading monomials of members of $\mathcal{G}$" makes (2) false: in $A = R[x]$ with $\mathcal{G} = \{x\}$ (a unital Gröbner basis of $I = (x)$), the monomial $x^2$ is not the leading monomial of any member of $\mathcal{G}$, yet $x^2 \in I$, so $I \cap \tilde{O}(\mathcal{G}) \ne 0$. The proof (\hyperref[prf:ugb-main]{Theorem 2, proof}) works with the module $\tilde{O}(I)$ of the \hyperref[def:remainder-module]{remainder module}, spanned by $\mathcal{B} \setminus \{\LM(h) \mid h \in I\}$; for a Gröbner basis with unit leading coefficients these are exactly the monomials $\beta$ with $\beta \ne \LM(u\,g\,v)$ for all $g \in \mathcal{G}$ and $u, v \in \mathcal{B}$ with $u g v \ne 0$. Read $\tilde{O}(\mathcal{G})$ as that module. Lean: \texttt{UGB.\allowbreak{}Unital\allowbreak{}Groebner.\allowbreak{}Errata.\allowbreak{}theorem2\_\allowbreak{}literal\_\allowbreak{}reading\_\allowbreak{}not\_\allowbreak{}direct} records the counterexample.
+(c) \emph{Erratum (settled by the author, 2026-12-23).} The source defines $\tilde{O}(\mathcal{G})$ by "the monomials which do not occur as leading monomials of members of $\mathcal{G}$". With that definition (2) is false: in $A = R[x]$ with $\mathcal{G} = \{x\}$ (a unital Gröbner basis of $I = (x)$), the monomial $x^2$ is not the leading monomial of any member of $\mathcal{G}$, yet $x^2 \in I$, so $I \cap \tilde{O}(\mathcal{G}) \ne 0$. The \hyperref[prf:ugb-main]{proof} works with the module $\tilde{O}(I)$ of the \hyperref[def:remainder-module]{remainder module}, spanned by $\mathcal{B} \setminus \{\LM(h) \mid h \in I\}$, and the statement now defines $\tilde{O}(\mathcal{G})$ as that module. For a Gröbner basis with unit leading coefficients its monomials are exactly the $\beta$ with $\beta \ne \LM(u\,g\,v)$ for all $g \in \mathcal{G}$ and $u, v \in \mathcal{B}$ with $u g v \ne 0$. Lean: \texttt{UGB.\allowbreak{}Unital\allowbreak{}Groebner.\allowbreak{}Errata.\allowbreak{}theorem2\_\allowbreak{}literal\_\allowbreak{}reading\_\allowbreak{}not\_\allowbreak{}direct} records the counterexample.
 \end{theorem}
 
 \phantomsection\label{rem:erratum-ugb-theorem2-lean}\phantomsection\label{rem:ugb-left-ideals-and-pbw}%
@@ -806,8 +805,21 @@ $g_{\gamma} \in \mathcal{G}$ such that $\LT(g_{\gamma}) \mid r - r'$. But then,
 by construction of $r$ and $r'$, we know that there is no such $g_{\gamma}$ and
 we will have a contradiction by taking $h = r - r'$.
 
-\emph{Editorial note.} The source writes "$\tilde(f) \in I$"; it is
-$\tilde{f} \in I$.
+\emph{Editorial notes.} (a) The source writes "$\tilde(f) \in I$"; it is
+$\tilde{f} \in I$. (b) Here $\tilde{O}(\mathcal{G})$ is the module of the
+statement, spanned by the monomials that are not the leading monomial of any
+element of $I$. The division algorithm reaches it for two reasons: the leading
+coefficients of the nonzero products $u g v$ are units, so that every monomial
+$\LM(u g v)$ can be cancelled, and $\mathcal{G}$ is a Gröbner basis, so that every
+$\LM(h)$ with $h \in I$, $h \ne 0$, is such a monomial
+(\hyperref[lem:generator-choice]{Lemma 6}). (c) The sum is direct because
+$I \cap \tilde{O}(\mathcal{G}) = 0$: an element $h \ne 0$ of both would have a
+leading monomial $\LM(h)$ with $h \in I$, and this monomial does not occur in any
+element of $\tilde{O}(\mathcal{G})$. This is the argument above with
+$h = r - r'$. (d) Part (1) follows from part (2): the projection of
+$A = I \oplus \tilde{O}(\mathcal{G})$ onto the second summand is $R$-linear and
+surjective with kernel $I$, so it induces $A/I \simeq \tilde{O}(\mathcal{G})$, and
+$\tilde{O}(\mathcal{G})$ is free on the monomials that span it.
 \end{proof}
 
 \begin{proposition}[{Proposition 7}]

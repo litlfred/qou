@@ -3,9 +3,9 @@
   "paper": "quantum-observable-universe",
   "state": "failed",
   "reason": "refusing to publish: errors=2 undefined-refs=0 (bibliography: main.bbl errors=0 undefined-citations=0, warn only)",
-  "attemptedCommit": "6a3edc637b3328eb9d826f381b49547ccd41372a",
-  "attemptedCommitDate": "2026-12-23T02:24:23-05:00",
-  "runUrl": "https://github.com/litlfred/qou/actions/runs/51279489418",
+  "attemptedCommit": "eae31ed1fec9673acd66b7351fc9ec7b6d10eaf0",
+  "attemptedCommitDate": "2026-12-23T03:25:34-05:00",
+  "runUrl": "https://github.com/litlfred/qou/actions/runs/51290309423",
   "lastGood": {
     "$schema": "folio-paper-pdf/v1",
     "paper": "quantum-observable-universe",

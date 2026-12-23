@@ -303,7 +303,7 @@
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
 \author{Philip Foth, Frederick Leitner}
-\date{2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/6a3edc637b3328eb9d826f381b49547ccd41372a}{\texttt{6a3edc637}})}
+\date{2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/eae31ed1fec9673acd66b7351fc9ec7b6d10eaf0}{\texttt{eae31ed1f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -322,7 +322,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
 {\large Philip Foth, Frederick Leitner}\\[0.4em]
-{\large 2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/6a3edc637b3328eb9d826f381b49547ccd41372a}{\texttt{6a3edc637}})}
+{\large 2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/eae31ed1fec9673acd66b7351fc9ec7b6d10eaf0}{\texttt{eae31ed1f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -468,7 +468,7 @@ We call the pair $(X,\psi)$ a \emph{tetraplectic manifold}. A map $\phi\colon(X,
 
 \phantomsection\label{ex:fl-s4-tetraplectic}\begin{proposition}[{Proposition 3.2 (The Schouten bracket)}]
   \label{prop:fl-schouten-bracket}
-  \blockannot[drafted]{prop:fl-schouten-bracket}{}{fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket.md}
+  \blockannot[compiled]{prop:fl-schouten-bracket}{FothLeitner2003.Multivector.schouten_bracket}{fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket.md}
 One can define a standard Poisson structure on a manifold by giving a bi-vector field whose Schouten bracket with itself is zero. However, in order to reflect the geometry of our situation we will make use of 4-vector fields, for which we recall the following \cite{vaisman1994}:
 
 \textbf{Proposition 3.2.} \emph{Denoting $\bigwedge^i\chi(M)$ the space of $i$-vector fields on $M$, there exists a unique bracket, called the} Schouten bracket:
@@ -485,10 +485,111 @@ One can define a standard Poisson structure on a manifold by giving a bi-vector 
   \item \emph{(Jacobi)} $(-1)^{p(r-1)}[P,[Q,R]]+\allowbreak{}(-1)^{q(p-1)}[Q,[R,P]]+\allowbreak{}(-1)^{r(q-1)}[R,[P,Q]]=\allowbreak{}0$.
 \end{enumerate}
 
-The paper recalls this result from \cite{vaisman1994} and gives no proof.
+The paper recalls this result from \cite{vaisman1994} and gives no proof. Here $\bigwedge^{-1}\chi(M)=0$, so $[f,g]=0$ for two functions.
 
-For left-invariant multivector fields on a Lie group, that is, on the exterior algebra of a finite-dimensional Lie algebra, existence, uniqueness and the three identities are proved in Lean (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Schouten\allowbreak{}Lie.\allowbreak{}prop\_\allowbreak{}3\_\allowbreak{}2}). Uniqueness uses only the bracket on vectors, anti-symmetry and the Leibniz rule. The Jacobi identity follows: by the Leibniz rule both of its sides are determined by their values on vectors, and there it is the Jacobi identity of the Lie algebra.
+The proposition is a statement about vector fields and functions only, and it holds in the following generality. A \emph{Lie–Rinehart algebra} over a commutative ring $K$ is a commutative $K$-algebra $A$ and a Lie ring $L$ that is an $A$-module, together with an $A$-linear map $\rho$ from $L$ to the $K$-linear derivations of $A$, such that
+
+\[
+\rho([x,y])=\rho(x)\rho(y)-\rho(y)\rho(x),\qquad [x,f\,y]=f\,[x,y]+\rho(x)(f)\,y\qquad(x,y\in L,\ f\in A).
+\]
+
+For a manifold, $K=\mathbb{R}$, $A=C^\infty(M)$, $L=\chi(M)$ and $\rho(x)(f)=x(f)$.
+
+\textbf{General form.} \emph{Let $(A,L)$ be a Lie–Rinehart algebra over $K$. On the exterior algebra $\bigwedge_A L$ there is exactly one $K$-bilinear bracket of degree $-1$ with $[x,y]$ the Lie bracket and $[x,f]=\rho(x)(f)$ for $x,y\in L$ and $f\in A$, that satisfies} (1) \emph{and} (2)\emph{. It also satisfies} (3)\emph{. If only $0\in A$ acts as zero on $L$, the condition on $[x,f]$ follows from the others.}
+
+For a manifold, $\bigwedge_A L$ is the algebra of multivector fields: the natural map from the exterior power $\bigwedge^i_{C^\infty(M)}\Gamma(E)$ to the sections $\Gamma(\bigwedge^i E)$ is an isomorphism for every vector bundle $E$ that is a direct summand of a trivial bundle $T$ of finite rank. For $T$ itself both sides are free on the products of a global frame. The map for $E$ is a retract of the map for $T$, because it commutes with the maps induced by the inclusion $E\to T$ and the projection $T\to E$, and a retract of an isomorphism is an isomorphism. The tangent bundle is such a summand, because $M$ embeds in some $\mathbb{R}^N$.
+
+On a manifold of positive dimension, a function $a$ with $a\,x=0$ for every vector field $x$ is zero: a tangent vector $v\ne0$ at a point extends to a vector field, by a chart and a cut-off function, so $a$ vanishes at that point. So the last sentence applies, and the bracket is unique as stated in the proposition. In dimension $0$ there are no nonzero vector fields and the bracket is zero.
 \end{proposition}
+
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 3.2}]
+  \label{prf:fl-schouten-bracket}
+  \blockannot[drafted]{prf:fl-schouten-bracket}{}{fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket-proof.md}
+  \uses{prop:fl-schouten-bracket}
+A bracket that satisfies (2) is determined by its values on functions and vectors, because these generate $\bigwedge_A L$. The proof defines $[P,\cdot\,]$ by its values on generators, checks that they fit together, and then proves each identity by comparing two operators on generators. Write $B=\bigwedge_A L$, let $\sigma$ be the grade involution, $\sigma(w)=(-1)^p w$ for $w\in\bigwedge^p L$, and let $d\lrcorner$ be contraction by an $A$-linear map $d\colon L\to A$. For $f\in A$ let $df$ be the map $x\mapsto\rho(x)(f)$. For a homogeneous $v$ of degree $p$ and any $w$, graded commutativity says $v\wedge w=\sigma^p(w)\wedge v$.
+
+\emph{Twisted derivations.} Call an additive map $D\colon B\to B$ a $\sigma^m$-derivation if $D(v\wedge w)=\allowbreak{}\sigma^m(v)\wedge D(w)+\allowbreak{}D(v)\wedge w$. Two such maps that agree on $A$ and on $L$ are equal, by induction on the number of factors. Conversely, let $\delta\colon A\to B$ and $D_0\colon L\to B$ be additive with
+
+\[
+\delta(fg)=f\,\delta(g)+g\,\delta(f),\qquad D_0(f\,x)=f\,D_0(x)+\delta(f)\wedge x,
+\]
+
+\[
+\sigma^m(x)\wedge\delta(f)=\delta(f)\wedge x,\qquad \sigma^m(x)\wedge D_0(x)+D_0(x)\wedge x=0 .
+\]
+
+Then there is a $\sigma^m$-derivation $D$ with $D=\delta$ on $A$ and $D=D_0$ on $L$. To see this, let $f\in A$ act on $B\times B$ by $f\cdot(u,v)=\allowbreak{}(f\,u+\allowbreak{}\delta(f)\wedge v,\ f\,v)$. The first condition makes $B\times B$ an $A$-module. Let $x\in L$ act by
+
+\[
+(u,v)\mapsto(\sigma^m(x)\wedge u+D_0(x)\wedge v,\ x\wedge v).
+\]
+
+By the third condition this operator is $A$-linear, by the second it depends $A$-linearly on $x$, and by the fourth its square is zero. The universal property of the exterior algebra then gives an action of $B$ on $B\times B$, and $D(w)$ is defined as the first component of $w\cdot(0,1)$. By induction on the number of factors, $w\cdot(u,v)=\allowbreak{}(\sigma^m(w)\wedge u+\allowbreak{}D(w)\wedge v,\ w\wedge v)$. Applied to $v\cdot(w\cdot(0,1))=\allowbreak{}(v\wedge w)\cdot(0,1)$, this says that $D$ is a $\sigma^m$-derivation.
+
+\emph{The Lie derivative.} For $x\in L$ the values $f\mapsto\rho(x)(f)$ and $y\mapsto[x,y]$ satisfy the four conditions with $m=0$. The second one is the rule for $[x,f\,y]$, and the fourth is $y\wedge[x,y]+[x,y]\wedge y=0$. This gives a derivation $L_x$ of $B$, which preserves degrees. It is additive in $x$, and
+
+\[
+L_{f\,y}P=f\,L_yP-y\wedge(df\lrcorner P).
+\]
+
+On a function $P$ this says $\rho(f\,y)=f\rho(y)$, on a vector it says $[f\,y,z]=f\,[y,z]-\rho(z)(f)\,y$, and the step from $S$ to $z\wedge S$ uses $z\wedge y=-y\wedge z$.
+
+\emph{Construction of the bracket.} Let $P$ have degree $p$. Define $[P,\cdot\,]$ as the $\sigma^{p+1}$-derivation with
+
+\[
+[P,f]=df\lrcorner P,\qquad [P,y]=(-1)^pL_yP .
+\]
+
+The first condition is the product rule $d(fg)=f\,dg+g\,df$. The second is the formula for $L_{f\,y}P$, because $(-1)^{p+1}y\wedge(df\lrcorner P)=\allowbreak{}(df\lrcorner P)\wedge y$. The last two are graded commutativity, as $df\lrcorner P$ has degree $p-1$ and $L_yP$ has degree $p$. The bracket is additive in $P$, and it is extended to all $P$ by taking homogeneous components.
+
+\emph{Degree and Leibniz rule.} The rule (2) is the definition of a $\sigma^{p+1}$-derivation. The degree is $-1$ for $Q\in A$, and (2) passes this from $S$ to $u\wedge S$ for $u\in L$.
+
+\emph{Values on generators.} For a function, $[f,\cdot\,]=df\lrcorner$, and for a vector, $[x,\cdot\,]=L_x$. In both cases the two sides are twisted derivations with the same twist and the same values on generators. In particular $[x,y]$ is the Lie bracket and $[x,f]=[f,x]=\rho(x)(f)$.
+
+\emph{Anti-symmetry.} First, for $y\in L$ and $S$ of degree $s$,
+
+\[
+[y\wedge S,P]=S\wedge[y,P]-y\wedge[S,P].
+\]
+
+Both sides are $\sigma^{s}$-derivations in $P$. They agree on functions, where the formula says that $df\lrcorner$ is an antiderivation, and on vectors, where it says that $L_z$ is a derivation. Now fix $P$ of degree $p$ and prove $[P,Q]=(-1)^{pq}[Q,P]$ by induction on the degree $q$ of $Q$. For $Q=f$ both sides are $df\lrcorner P$. If the claim holds for $S$ of degree $q$, then
+
+\[
+[P,y\wedge S]=(-1)^pL_yP\wedge S+(-1)^{p+1}y\wedge[P,S]
+=(-1)^{p(q+1)}\bigl(S\wedge L_yP-y\wedge[S,P]\bigr)=(-1)^{p(q+1)}[y\wedge S,P].
+\]
+
+\emph{Bilinearity over $K$.} An element $k\in K$ has $dk=0$, so (2) gives $[P,k\,Q]=k\,[P,Q]$. Anti-symmetry gives the same in the first argument.
+
+\emph{Jacobi identity.} By anti-symmetry, (3) is equivalent to
+
+\[
+[P,[Q,R]]=(-1)^{p+1}[[P,Q],R]+(-1)^{(p+1)(q+1)}[Q,[P,R]] .\tag{J}
+\]
+
+Fix $P$ and $Q$. The map $[P,\cdot\,]$ changes the parity by $p+1$ and is a $\sigma^{p+1}$-derivation, and likewise for $Q$. So the mixed terms cancel in the graded commutator
+
+\[
+R\mapsto[P,[Q,R]]-(-1)^{(p+1)(q+1)}[Q,[P,R]],
+\]
+and it is a $\sigma^{p+q}$-derivation. The map $[[P,Q],\cdot\,]$ is one too, because $[P,Q]$ has degree $p+q-1$. Hence (J) holds for all $R$ if it holds when $R$ is a generator, that is, a function or a vector. Anti-symmetry permutes the three arguments of (J), and this reduces it to generators in three rounds:
+
+\begin{enumerate}
+  \item If $P$, $Q$ and $R$ are generators, (J) is the Jacobi identity of $L$ for three vectors. For two vectors and a function it is $\rho([x,y])=\allowbreak{}\rho(x)\rho(y)-\allowbreak{}\rho(y)\rho(x)$. With at least two functions every term is zero. So (J) holds for generators $P$, $Q$ and all $R$.
+  \item Let $P$ be a generator and $Q$ arbitrary. For a generator $R$, exchange $Q$ and $R$ and use the first round. So (J) holds for all $R$.
+  \item Let $P$ and $Q$ be arbitrary. For a generator $R$, move $R$ to the front and use the second round. So (J) holds for all $R$.
+\end{enumerate}
+
+\emph{Uniqueness.} Let $[\cdot,\cdot]'$ be another bracket with the same properties. For $P$ of degree $p$ both $[P,\cdot\,]$ and $[P,\cdot\,]'$ satisfy (2), so they agree if they agree on generators. For $P=x\in L$ the values on $f$ and $y$ are prescribed. For $P=f$ the value on $g$ is zero by the degree, and the value on $x$ is $\rho(x)(f)$ by (1). For any $P$ the values on $f$ and $y$ are determined by $[f,P]$ and $[y,P]$, again by (1), and these are already known to agree.
+
+\emph{The value $[x,f]$.} Suppose that a bracket extends the Lie bracket, has degree $-1$ and satisfies (2). Then $c=[x,f]$ is a function, and for every $y\in L$
+
+\[
+f\,[x,y]+\rho(x)(f)\,y=[x,f\,y]=c\,y+f\,[x,y].
+\]
+
+So $c-\rho(x)(f)$ acts as zero on $L$. If only $0$ does, $[x,f]=\rho(x)(f)$. $\square$
+\end{proof}
 
 \begin{definition}[{Definition 3.3 (Quatrisson structure)}]
   \label{def:fl-quatrisson}
@@ -1082,7 +1183,7 @@ We also define the $4$-bracket $[\cdot,\cdot,\cdot,\cdot]$ on $\mathfrak{h}^*$ t
 
 \begin{theorem}[{Theorem 6.1 (Lie derivative along an infinitesimal action)}]
   \label{thm:fl-lie-derivative-formula}
-  \blockannot[compiled]{thm:fl-lie-derivative-formula}{FothLeitner2003.QuatrissonAction.theorem_6_1_bracket}{fothleitner2003-quaternionic-flags/quatrisson-action/fl-lie-derivative-formula.md}
+  \blockannot[compiled]{thm:fl-lie-derivative-formula}{FothLeitner2003.QuatrissonAction.theorem_6_1_smooth}{fothleitner2003-quaternionic-flags/quatrisson-action/fl-lie-derivative-formula.md}
   \uses{fl-intrinsic-derivative-setup, def:fl-mult-act}
 \textbf{Theorem 6.1.} \emph{In the above situation, for each $X\in\mathfrak{h}$ we have}
 
@@ -1104,30 +1205,41 @@ We also define the $4$-bracket $[\cdot,\cdot,\cdot,\cdot]$ on $\mathfrak{h}^*$ t
 
 \emph{and $[\zeta_1,\zeta_2,\zeta_3,\zeta_4]$ denotes the point-wise $4$-bracket in $\mathfrak{h}^*$.}
 
-The paper gives no separate proof; it states that the proof is analogous to that of Theorem 2.6 of \cite{luweinstein1990}. This edition adds \hyperref[prf:fl-lie-derivative-formula]{one}.
+The paper gives no separate proof; it states that the proof is analogous to that of Theorem 2.6 of \cite{luweinstein1990}. This edition adds \hyperref[prf:fl-lie-derivative-formula]{one}. It holds for multivector fields $\xi$ and $\mu$ of any degree, and for left and right actions. The intrinsic derivative is
+
+\[
+(d_e\mu)(X)=\frac{d}{dt}\Big|_{t=0}\,(\tau_{h(t)})_*\,\mu(h(t)),\qquad h(t)=\exp(tX),
+\]
+where $\tau_h\colon H\to H$ is translation by $h^{-1}$, on the left for a left action and on the right for a right action. It moves $\mu(h)$ to the fixed vector space $\bigwedge\mathfrak{h}$. Since $\mu$ is multiplicative, $\mu(e)=0$, and the derivative at $e$ of a section that vanishes there does not depend on how the fibres are identified. So this is the intrinsic derivative above, for either side.
 \end{theorem}
 
 \begin{proof}[{Proof (Lean verified): Proof of Theorem 6.1}]
   \label{prf:fl-lie-derivative-formula}
   \blockannot[drafted]{prf:fl-lie-derivative-formula}{}{fothleitner2003-quaternionic-flags/quatrisson-action/fl-lie-derivative-formula-proof.md}
   \uses{thm:fl-lie-derivative-formula, fl-intrinsic-derivative-setup, def:fl-mult-act}
-\textbf{Proof (this edition).} Let $H$ act on $P$ from the right, and write $\sigma_h(p)=\sigma_p(h)=ph$. The action is multiplicative (\hyperref[def:fl-mult-act]{Definition 5.2}):
+\textbf{Proof (this edition).} We take a left action first and write $\beta_h(p)=\beta_p(h)=h\cdot p$. The action is multiplicative (\hyperref[def:fl-mult-act]{Definition 5.2}):
 
 \[
-\xi(ph)=\sigma_{h*}\xi(p)+\sigma_{p*}\mu(h).
+\xi(h\cdot p)=\beta_{h*}\xi(p)+\beta_{p*}\mu(h).
 \]
 
-The Lie derivative compares $\xi(ph)$ with $\xi(p)$ after moving it back to $p$, so push the identity forward by $\sigma_{h^{-1}}$. The first term becomes $\xi(p)$. For the second, $(ph')h^{-1}=p(h'h^{-1})$, so $\sigma_{h^{-1}}\circ\sigma_p=\allowbreak{}\sigma_p\circ R_{h^{-1}}$, where $R_{h^{-1}}$ is right translation on $H$. It sends $h$ to $e$, and the derivative of $\sigma_p$ at $e$ is $X\mapsto\gamma(X)(p)$. Hence
+\emph{The flow.} Let $v$ be the left-invariant vector field on $H$ with value $X$ at $e$. An integral curve of $v$ through $e$ exists on some interval $(-\varepsilon,\varepsilon)$. Left translation by $g$ carries $v$ to itself, so it carries this curve to an integral curve through $g$ on the same interval. A vector field whose integral curves through all points exist on a common interval is complete, so there is an integral curve $c\colon\mathbb{R}\to H$ with $c(0)=e$. For fixed $s$ the curves $t\mapsto c(s+t)$ and $t\mapsto c(s)\,c(t)$ are integral curves with the same value at $t=0$. They are equal, so $c(s+t)=c(s)\,c(t)$, and $c(t)=\exp(tX)$. Let $\varphi_t(p)=c(t)\cdot p$. At $t=0$ the velocity of $t\mapsto\varphi_t(p)$ is the derivative of $\beta_p$ at $e$ applied to $X$, which is $\gamma(X)(p)$. Since $\varphi_{t+s}(p)=\allowbreak{}\varphi_s(\varphi_t(p))$, the velocity at time $t$ is $\gamma(X)(\varphi_t(p))$. So $\varphi$ is the flow of $\gamma(X)$, and
 
 \[
-\sigma_{h^{-1}*}\,\xi(ph)=\xi(p)+\textstyle\bigwedge^4\gamma\bigl(R_{h^{-1}*}\mu(h)\bigr)(p).
+\mathcal{L}_{\gamma(X)}\xi(p)=\frac{d}{dt}\Big|_{t=0}\,(\varphi_{-t})_*\,\xi(\varphi_t(p)).
 \]
 
-The value $\xi(p)$ does not depend on $h$, and $\bigwedge^4\gamma$ is linear. Put $h=\exp(tX)$ and differentiate at $t=0$. The left side gives $\mathcal{L}_{\gamma(X)}\xi$ at $p$. On the right, the derivative of $R_{h^{-1}*}\mu(h)$ in the direction $X$ is the intrinsic derivative $(d_e\mu)(X)$. This is the first formula.
+\emph{Moving back to $p$.} Put $h=c(t)$, so that $\varphi_{-t}=\beta_{h^{-1}}$. This map sends $h\cdot p$ to $p$, and the first term of $\xi(h\cdot p)$ becomes $\xi(p)$, because $\beta_{h^{-1}}\circ\beta_h=\allowbreak{}\mathrm{id}$. For the second term, $h^{-1}\cdot(h'\cdot p)=\allowbreak{}(h^{-1}h')\cdot p$, so $\beta_{h^{-1}}\circ\beta_p=\allowbreak{}\beta_p\circ\tau_h$, where $\tau_h(h')=h^{-1}h'$. The map $\tau_h$ sends $h$ to $e$, and the derivative of $\beta_p$ at $e$ is $Y\mapsto\gamma(Y)(p)$. Hence
 
-For the second, evaluate both sides on $\omega_1\wedge\omega_2\wedge\omega_3\wedge\omega_4$. Pulling the forms back along $\gamma$ turns $\omega_i$ into $\zeta_i$, so the value is that of $\zeta_1\wedge\zeta_2\wedge\zeta_3\wedge\zeta_4$ on $(d_e\mu)(X)$. The bracket on $\mathfrak{h}^*$ is the dual of $d_e\mu$, so this is $\langle[\zeta_1,\zeta_2,\zeta_3,\zeta_4],X\rangle$. $\square$
+\[
+\beta_{h^{-1}*}\,\xi(h\cdot p)=\xi(p)+\textstyle\bigwedge^4\gamma\bigl(\tau_{h*}\,\mu(h)\bigr)(p).
+\]
 
-Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Quatrisson\allowbreak{}Action.\allowbreak{}theorem\_\allowbreak{}6\_\allowbreak{}1} and \texttt{theorem\_\allowbreak{}6\_\allowbreak{}1\_\allowbreak{}bracket} prove both formulas for a multivector field $\mu$ over a commutative ring. They start from the chain rules used above and from a derivative at $e$, given as a linear functional that vanishes on constants. That these hold for a smooth action of a Lie group is standard and is not in Lean.
+\emph{Differentiating.} The value $\xi(p)$ does not depend on $h$, and $\bigwedge^4\gamma$ at $p$ is a fixed linear map. By the chain rule along $h=c(t)$, the derivative at $t=0$ of the right side is $\bigwedge^4\gamma\bigl((d_e\mu)(X)\bigr)(p)$. The derivative of the left side is $\mathcal{L}_{\gamma(X)}\xi(p)$. This is the first formula.
+
+\emph{The second formula.} Evaluate both sides on $\omega_1\wedge\omega_2\wedge\omega_3\wedge\omega_4$. Pulling the forms back along $\gamma$ turns $\omega_i$ into $\zeta_i$, so the value is that of $\zeta_1\wedge\zeta_2\wedge\zeta_3\wedge\zeta_4$ on $(d_e\mu)(X)$. The bracket on $\mathfrak{h}^*$ is the dual of $d_e\mu$, so this is $\langle[\zeta_1,\zeta_2,\zeta_3,\zeta_4],X\rangle$.
+
+\emph{Right actions.} For a right action write $\beta_h(p)=\beta_p(h)=p\cdot h$. The proof is the same with $\tau_h(h')=h'h^{-1}$, because $(p\cdot h')\cdot h^{-1}=\allowbreak{}p\cdot(h'h^{-1})$. $\square$
 \end{proof}
  \clearpage
 \chapter{Dressing action}
