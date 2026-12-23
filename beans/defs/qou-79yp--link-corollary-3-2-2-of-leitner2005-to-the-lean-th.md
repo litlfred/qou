@@ -2,13 +2,13 @@
 # qou-79yp
 $schema: bean/1.0.0
 title: Link Corollary 3.2.2 of leitner2005 to the Lean that carries it, after a second reader compares them
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:49:11Z
+updated_at: 2026-12-23T21:56:33Z
 parent: qou-5vkl
 ---
 
@@ -38,3 +38,6 @@ Places that cite it:
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
 
 Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Matches: pbwBasisUEA / pbwBasisUEA_apply give the basis of non-decreasing words of UniversalEnvelopingAlgebra k L over any commutative ring, any ordered basis; nonempty_equiv_symmetric gives U ≅ S. Both tagged on branch claude/lane3-cited-links-1798047062 @9ce955d557 (PR pending owner tap).
+
+
+2026-12-23 lane 3: PR 18488 (branch claude/lane3-cited-links-1798047062) merged.

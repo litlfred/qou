@@ -2,13 +2,13 @@
 # qou-12wd
 $schema: bean/1.0.0
 title: Link Theorem 2 of leitnerpawloski2004 to the Lean that carries it, after a second reader compares them
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:49:11Z
+updated_at: 2026-12-23T21:56:32Z
 parent: qou-5vkl
 ---
 
@@ -38,3 +38,6 @@ Places that cite it:
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
 
 Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. The named theorem2_free covers only A = free algebra. The general case is theorem2_unital in UGB/UnitalGroebner/NormalFormsRing.lean (any A free on a well-ordered monomial basis, unital G, no quasi-zero hypothesis needed); parts (1) and (2) match. Tagged theorem2_unital on branch claude/lane3-cited-links-1798047062 @9ce955d557 (PR pending owner tap).
+
+
+2026-12-23 lane 3: PR 18488 (branch claude/lane3-cited-links-1798047062) merged.

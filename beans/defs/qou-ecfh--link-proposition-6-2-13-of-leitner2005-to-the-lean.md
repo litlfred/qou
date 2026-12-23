@@ -2,13 +2,13 @@
 # qou-ecfh
 $schema: bean/1.0.0
 title: Link Proposition 6.2.13 of leitner2005 to the Lean that carries it, after a second reader compares them
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:49:11Z
+updated_at: 2026-12-23T21:56:34Z
 parent: qou-5vkl
 ---
 
@@ -40,3 +40,6 @@ Places that cite it:
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
 
 Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Partial. integration (LazardTheorem.lean) holds for one-dimensional H_i over a ring with no nilpotent torsion (fields included), so it is more general in the base. But it gives D ≅ Dist(G) for a formal group law G one-geometric over H, and the weak-integration commutator formula; it does not state D ≅ Dist(H) as k-modules directly. Tagged as (part) on branch claude/lane3-cited-links-1798047062 @9ce955d557 (PR pending owner tap).
+
+
+2026-12-23 lane 3: PR 18488 (branch claude/lane3-cited-links-1798047062) merged.

@@ -2,14 +2,14 @@
 # qou-byrs
 $schema: bean/1.0.0
 title: Prove cited result arxiv-1811.05376v4#theorem:2 (andersen-mistegard2020) in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:20Z
-updated_at: 2026-12-23T17:34:14Z
+updated_at: 2026-12-23T21:56:30Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +29,6 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 
 ## 2026-12-23 lane 3
 Already proved on main; only the doc-comment link was on the statement def. Branch claude/lane3-cited-links-1798047062 moves the link onto the proving theorem (cited-result-audit: proved). Complete when that merges.
+
+
+2026-12-23 lane 3: PR 18488 (branch claude/lane3-cited-links-1798047062) merged.

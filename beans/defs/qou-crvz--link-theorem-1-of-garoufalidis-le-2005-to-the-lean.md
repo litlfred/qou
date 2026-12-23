@@ -2,13 +2,13 @@
 # qou-crvz
 $schema: bean/1.0.0
 title: Link Theorem 1 of garoufalidis-le-2005 to the Lean that carries it, after a second reader compares them
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:49:12Z
+updated_at: 2026-12-23T21:56:34Z
 parent: qou-5vkl
 ---
 
@@ -38,3 +38,6 @@ Places that cite it:
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
 
 Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Matches: isQHolonomic_reduced (ColouredJonesStateSumHolonomic.lean) proves q-holonomicity of the normalised coloured Jones function of every link diagram code, over any field K with s not a root of unity (this includes Q(s)). Note it is over a Field, a candidate for the CommRing ruling. Tagged on branch claude/lane3-cited-links-1798047062 @9ce955d557 (PR pending owner tap).
+
+
+2026-12-23 lane 3: PR 18488 (branch claude/lane3-cited-links-1798047062) merged.
