@@ -4567,6 +4567,7 @@ import QOU.Transcendental.Bridges.Periods.QuantumDilog.HasSumNegLogQPochhammer
 import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.BringsSurface.IsolatedFixedPoints
+import QOU.Transcendental.BringsSurface.LinearizingChart
 import QOU.Transcendental.BringsSurface.RegularLocusCovering
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
