@@ -53,9 +53,9 @@ from qbeta_nz_even_series_fourone_probe import (  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_muon_at  # noqa: E402
 
-mp.mp.dps = 60
-SQRT3 = mp.sqrt(3)
-OMEGA = mp.exp(mp.mpc(0, 1) * mp.pi / 3)
+with mp.workdps(max(60, mp.mp.dps)):
+    SQRT3 = mp.sqrt(3)
+    OMEGA = mp.exp(mp.mpc(0, 1) * mp.pi / 3)
 
 
 def v_coeffs(r, N=64, kmax=9):
@@ -110,6 +110,11 @@ def G(m, l):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     print("=" * 78)
     print(" beyond the 2-jet: higher NZ jets + all-orders Φ on the winding lattice")
     print("=" * 78)

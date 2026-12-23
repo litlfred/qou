@@ -165,14 +165,14 @@ for N in (2, 3, 4):
     # read-out signs at q0 and 1/q0 for k = 2..12 (exact rationals in k, q evaluated with mpmath)
     import mpmath as mp
     from qou_substrate.constants import Q_MP
-    mp.mp.dps = max(mp.mp.dps, 50)
-    q0 = mp.mpf(Q_MP)
-    signs = {"q0": [], "1/q0": []}
-    for kv in range(2, 13):
-        e = sp.simplify(rN2.subs(k, kv))
-        for lab, qv in (("q0", q0), ("1/q0", 1 / q0)):
-            val = sp.lambdify(q, e, "mpmath")(qv)
-            signs[lab].append(int(mp.sign(val)))
+    with mp.workdps(max(50, mp.mp.dps)):
+        q0 = mp.mpf(Q_MP)
+        signs = {"q0": [], "1/q0": []}
+        for kv in range(2, 13):
+            e = sp.simplify(rN2.subs(k, kv))
+            for lab, qv in (("q0", q0), ("1/q0", 1 / q0)):
+                val = sp.lambdify(q, e, "mpmath")(qv)
+                signs[lab].append(int(mp.sign(val)))
     flips = all(a == -b and a != 0 for a, b in zip(signs["q0"], signs["1/q0"]))
     # exact bar-parity statement: g2(q) vs g2(1/q)
     bar = sp.factor(sp.simplify(g2n2 * g2n2.subs(q, 1 / q)))
@@ -320,15 +320,15 @@ check("K3 d log(z1-z3) regular at z1=z2", sp.limit(1 / (z1 - z3), z1, z2) == 1 /
 # read-out: real-kappa (Wick-rotated) convention q = e^{pi kappa}: kappa = log q0/pi > 0 at q0 > 1
 import mpmath as mp
 from qou_substrate.constants import Q_MP
-mp.mp.dps = 40
-q0 = mp.mpf(Q_MP)
-OUT["readout_q0"] = {
-    "q0": mp.nstr(q0, 25),
-    "K1_b_if_q_eq_exp(pi*kappa)_real": mp.nstr(3 * mp.log(q0) / mp.pi, 20),
-    "K1_b_if_q_eq_exp(-pi*kappa)_real": mp.nstr(-3 * mp.log(q0) / mp.pi, 20),
-    "K1_b_if_q_eq_exp(i*pi*kappa)": "0 (exact)",
-    "N1_b_k=1..4_N=3": [str(sp.Rational(3, kv + 3)) for kv in range(1, 5)],
-}
+with mp.workdps(max(40, mp.mp.dps)):
+    q0 = mp.mpf(Q_MP)
+    OUT["readout_q0"] = {
+        "q0": mp.nstr(q0, 25),
+        "K1_b_if_q_eq_exp(pi*kappa)_real": mp.nstr(3 * mp.log(q0) / mp.pi, 20),
+        "K1_b_if_q_eq_exp(-pi*kappa)_real": mp.nstr(-3 * mp.log(q0) / mp.pi, 20),
+        "K1_b_if_q_eq_exp(i*pi*kappa)": "0 (exact)",
+        "N1_b_k=1..4_N=3": [str(sp.Rational(3, kv + 3)) for kv in range(1, 5)],
+    }
 OUT["checks"] = CHECKS
 OUT["n_checks"] = len(CHECKS)
 OUT["n_pass"] = sum(c["pass"] for c in CHECKS)

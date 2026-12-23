@@ -82,14 +82,14 @@ from datetime import datetime, timezone
 import mpmath
 from mpmath import mp, mpf, log, fabs
 
-mp.dps = 70
 
 M_MAX = 60                            # solution index m = 0..60 (task spec)
 N_FIT = 20                            # low-m fit window m = 0..N_FIT
 TAIL = list(range(40, M_MAX + 1))     # disjoint extrapolation window
 M_MILLER = 200                        # backward-recursion start (minimal soln)
-Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
-TOL_LANDS = mpf("1e-45")
+with mp.workdps(max(70, mp.dps)):
+    Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
+    TOL_LANDS = mpf("1e-45")
 DEG_GRID = [0, 1, 2, 3, 4]            # polynomial degree of a(x),b(x),c(x)
 
 
@@ -349,6 +349,11 @@ def solver_selftest(q):
 
 
 def main():
+    with mp.workdps(max(70, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     print("SOLVER SELF-TEST (in-span rational-coeff target -> ~0 residual):")
     selftest = [solver_selftest(q) for q in Q_LIST]
     for st in selftest:

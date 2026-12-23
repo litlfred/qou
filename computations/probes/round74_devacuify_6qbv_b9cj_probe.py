@@ -36,10 +36,14 @@ import subprocess
 from mpmath import mp
 from codata_constants import M_E_MEV  # noqa: E402
 
-mp.dps = 80
 
 
 def main() -> None:
+    with mp.workdps(max(80, mp.dps)):
+        _run_main()
+
+
+def _run_main() -> None:
     script_path = pathlib.Path(__file__).resolve()
     repo_root = script_path.parents[2]
     script_rel = str(script_path.relative_to(repo_root))

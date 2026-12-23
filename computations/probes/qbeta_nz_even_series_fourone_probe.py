@@ -61,12 +61,12 @@ import mpmath as mp
 # stay counted by the raw-float64 ratchet. Bean qou-9tqx.
 from qou_substrate.witness import declared_tolerance as _tol  # noqa: E402
 
-mp.mp.dps = 60
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "qbeta-nz-even-series-fourone.witness.json")
 
-SQRT3 = mp.sqrt(3)
+with mp.workdps(max(60, mp.mp.dps)):
+    SQRT3 = mp.sqrt(3)
 
 
 # ---------------------------------------------------------------------------
@@ -137,6 +137,11 @@ def recognize_q_sqrt_m3(x, max_num=12, max_den=12, tol=mp.mpf("1e-38")):
 
 
 def main():
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     assertions = []
     t0 = datetime.now(timezone.utc)
 

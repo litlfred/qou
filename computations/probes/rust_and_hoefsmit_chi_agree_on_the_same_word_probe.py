@@ -81,10 +81,9 @@ from __future__ import annotations
 
 import json
 import sys
-from decimal import Decimal, getcontext
+from decimal import Decimal, localcontext
 from pathlib import Path
 
-getcontext().prec = 80
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent
@@ -110,6 +109,12 @@ def _canon_blocks(w: dict) -> dict:
 
 
 def main() -> int:
+    with localcontext() as _ctx:
+        _ctx.prec = max(80, _ctx.prec)
+        return _run_main()
+
+
+def _run_main() -> int:
     rows, failures, missing = [], [], []
     for atom, rust, canon in PAIRS:
         rp, cp = COMP / f"{rust}.witness.json", COMP / f"{canon}.witness.json"

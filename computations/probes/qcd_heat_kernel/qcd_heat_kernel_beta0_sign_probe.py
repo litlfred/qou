@@ -216,28 +216,28 @@ check("C3: Casimir entries both > 0", Fraction(C3["Casimir"]["gluon field (adjoi
 # ---------------------------------------------------------------- proton pin read-out
 import mpmath as mp
 from qou_substrate.constants import Q_MP
-mp.mp.dps = max(mp.mp.dps, 50)
-pin = {}
-for row in C1:
-    expr = sp.sympify(row["b_C1 = -(mu_adj - mu_sing)"], locals={"q": q})
-    f = sp.lambdify(q, expr, "mpmath")
-    pin[f"b_C1 k={row['k']}"] = mp.nstr(f(mp.mpf(Q_MP)), 30)
-check("C1 k=2 negative at q0", mp.mpf(pin["b_C1 k=2"]) < 0)
-fg = sp.lambdify(q, sp.Rational(1, 2) * 8 * mu((2, 1))**2, "mpmath")
-pin["C3 Delta_xi gluon"] = mp.nstr(fg(mp.mpf(Q_MP)), 30)
+with mp.workdps(max(50, mp.mp.dps)):
+    pin = {}
+    for row in C1:
+        expr = sp.sympify(row["b_C1 = -(mu_adj - mu_sing)"], locals={"q": q})
+        f = sp.lambdify(q, expr, "mpmath")
+        pin[f"b_C1 k={row['k']}"] = mp.nstr(f(mp.mpf(Q_MP)), 30)
+    check("C1 k=2 negative at q0", mp.mpf(pin["b_C1 k=2"]) < 0)
+    fg = sp.lambdify(q, sp.Rational(1, 2) * 8 * mu((2, 1))**2, "mpmath")
+    pin["C3 Delta_xi gluon"] = mp.nstr(fg(mp.mpf(Q_MP)), 30)
 
-out = {
-    "preregistration": "PREREGISTRATION-heat-kernel-beta0-sign.md @ 58c6511cf52",
-    "convention": "t -> infinity is IR; b = d log g^2_eff / dt; b > 0 antiscreening, b < 0 screening",
-    "C1_channel_ratio_Delta_xi": C1,
-    "C1_general_k": "b_C1(k) = -(q^(2k-2) - q^(2-2k))(q^3 - q^(-3)) / (q - q^-1)^2 = -[3]_q [2k-2]_q  (= -6(k-1) at q=1); the [3] is the row-length shift k -> k-3, i.e. N",
-    "C2_channel_ratio_casimir": "b_C2 = -C_A = -3 for every k",
-    "C1prime_F_projection": {"<F, P_lam> up to the constant": fpair, "verdict": "F-projection of e^{-t Delta_xi} is 0 for all t, q"},
-    "C3_log_coefficient_half_Tr_R_H2": C3,
-    "proton_pin": {"q0": mp.nstr(mp.mpf(Q_MP), 30), **pin},
-    "n_f": "cannot enter C1, C2 (fixed channel of fixed n); enters C3 only as an input multiplicity",
-    "checks": CHECKS,
-    "checks_passed": f"{sum(c['pass'] for c in CHECKS)}/{len(CHECKS)}",
-}
-atomic_write_json(os.path.join(HERE, "qcd_heat_kernel_beta0_sign_probe.out.json"), out, indent=2, ensure_ascii=False)
-print(json.dumps(out, indent=2, ensure_ascii=False, default=_mpf_strict_json_default))
+    out = {
+        "preregistration": "PREREGISTRATION-heat-kernel-beta0-sign.md @ 58c6511cf52",
+        "convention": "t -> infinity is IR; b = d log g^2_eff / dt; b > 0 antiscreening, b < 0 screening",
+        "C1_channel_ratio_Delta_xi": C1,
+        "C1_general_k": "b_C1(k) = -(q^(2k-2) - q^(2-2k))(q^3 - q^(-3)) / (q - q^-1)^2 = -[3]_q [2k-2]_q  (= -6(k-1) at q=1); the [3] is the row-length shift k -> k-3, i.e. N",
+        "C2_channel_ratio_casimir": "b_C2 = -C_A = -3 for every k",
+        "C1prime_F_projection": {"<F, P_lam> up to the constant": fpair, "verdict": "F-projection of e^{-t Delta_xi} is 0 for all t, q"},
+        "C3_log_coefficient_half_Tr_R_H2": C3,
+        "proton_pin": {"q0": mp.nstr(mp.mpf(Q_MP), 30), **pin},
+        "n_f": "cannot enter C1, C2 (fixed channel of fixed n); enters C3 only as an input multiplicity",
+        "checks": CHECKS,
+        "checks_passed": f"{sum(c['pass'] for c in CHECKS)}/{len(CHECKS)}",
+    }
+    atomic_write_json(os.path.join(HERE, "qcd_heat_kernel_beta0_sign_probe.out.json"), out, indent=2, ensure_ascii=False)
+    print(json.dumps(out, indent=2, ensure_ascii=False, default=_mpf_strict_json_default))

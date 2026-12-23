@@ -61,6 +61,12 @@ I2 = sp.eye(2)
 
 
 def main() -> int:
+    import mpmath as mp
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     log("1. The right line of the crossing")
     ev = {sp.simplify(k): m for k, m, _ in [(k, m, v) for k, m, v in RC.eigenvects()]}
     check("right_line_dim_1", ev.get(sp.simplify(-1 / q)) == 1, "the −q⁻¹ eigenspace of Ř is one line")
@@ -179,7 +185,6 @@ def main() -> int:
 
     log("7. Numbers at the proton q0 (70 dps) — comparison only")
     from qou_substrate.constants import q_at, M_E_MEV_STR, Q_NEUTRON_MEV_STR  # noqa: PLC0415
-    mp.mp.dps = 70
     q0 = mp.mpf(q_at(70))
     me = mp.mpf(M_E_MEV_STR)
     qbeta = mp.mpf(Q_NEUTRON_MEV_STR)

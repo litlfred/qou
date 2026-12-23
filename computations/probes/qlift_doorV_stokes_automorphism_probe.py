@@ -90,11 +90,11 @@ from datetime import datetime, timezone
 import mpmath
 from mpmath import mp, mpf, log, fabs, sign
 
-mp.dps = 70
 
 M_MAX = 60
 M_MILLER = 240                      # backward-recursion start (recessive soln)
-Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
+with mp.workdps(max(70, mp.dps)):
+    Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
 # analysis window: column-normalized 2x2 -> [[1,~0],[~0,1]] as m grows (growing
 # col -> (1,0), decaying col -> (0,1)), so the inverse is WELL-conditioned even
 # at large m -- push the window out so the 1/x = q^{-m} formal convergence shows.
@@ -104,7 +104,8 @@ TAIL = list(range(44, 59))          # convergence measured on the tail of WIN
 # constant, INVARIANT to whatever sits in the diagonal D_m: slope AND any (-1)^m
 # character).  Landing bar is (a) R off/diag decays geometrically to < 1e-6 AND
 # (b) it tracks the same-operator positive control (genuine constant Stokes).
-TOL_ROFF = mpf("1e-6")
+with mp.workdps(max(70, mp.dps)):
+    TOL_ROFF = mpf("1e-6")
 
 
 def q_int(n, q):
@@ -304,6 +305,11 @@ def _s(x):
 
 
 def main():
+    with mp.workdps(max(70, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     results = []
     # Decision uses the SUBSTRATE q=1.10998 (q>1, clean theta separation); q=0.9
     # is a degenerate regime (slopes ~ 0) reported for completeness only.

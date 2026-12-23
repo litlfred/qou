@@ -64,7 +64,6 @@ try:
 except Exception:  # pragma: no cover
     Q_50_DIGIT_STR = None
 
-mp.mp.dps = 50
 T0 = time.monotonic()
 N = 4
 
@@ -137,6 +136,11 @@ def reduced_words_S4():
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     print("=" * 76)
     print(" route C step 2: pivotal (convention D) vs ordinary (count) trace on V^{⊗4}")
     print("=" * 76)
