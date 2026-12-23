@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lzis",
+  "dcterms:title": "State Proposition 7.1 of habiro2000 in Lean as a cited result",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T17:43:31Z",
+  "dcterms:modified": "2026-12-23T17:47:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lzis--state-proposition-7-1-of-habiro2000-in-lean-as-a-c.md"
+  },
+  "dcterms:description": "**1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `rem:borromean-colored-jones-habiro-prior-art`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `1172-3#proposition:7.1` in `library/1172-3/candidates.json`.\n\nPlaces that cite it:\n- `folio/quantum-observable-universe/mass-theory/borromean-colored-jones-habiro-prior-art.md:1`\n\n## Done when\n\n- A Lean statement as a named hypothesis (no `sorry`, no `axiom`) carries the line `Cited result: <claim id>` for `1172-3#proposition:7.1`, marked `(part; missing: ...)` if it covers less than the source.\n- **Before any proof starts, an agent other than the one who wrote the Lean statement reads it against the source and signs off here, by name and date.**\n- `python3 scripts/library-claim-citation-audit.py` shows the result as stated, partial or proved.\n- A Lean pull request has litlfred's yes on a card first.\n\n2026-12-23T17:47:41Z, claimed by \"Prove cited information and knot results in Lean\" (lane R5-N7).\n\nReading of the source. The extracted text sets R'_n = R_n/[n]!. With that normalisation Prop 7.1 is off by a power of a - 1/a. At l = m = n = 1 the bracket of the Borromean rings gives <R_1,R_1,R_1> = (a - 1/a)^4 [3]!, and the printed value is (a - 1/a)^n [2n+1]!/[n]!. The two agree when R'_n = R_n/((a - 1/a)^n [n]!). The same normalisation is the one that makes Prop 6.2 (the twist by omega) true at x = z^2, and it matches the trefoil computation in section 9 and the Borromean sum in section 3. So the Lean statement uses R'_n = R_n/{n}! with {n}! = (a - 1/a)^n [n]!, written without fractions: <R_l,R_m,R_n> = 0 unless l = m = n, and <R_n,R_n,R_n> = (a - 1/a)^(4n) [n]!^2 [2n+1]!. Checked by hand at n = 1 only so far."
+}

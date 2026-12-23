@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kfcx",
+  "dcterms:title": "Kauffman crossing: scalar endomorphisms and the square root of q without a chosen basis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-23T17:31:33Z",
+  "dcterms:modified": "2026-12-23T17:31:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-xp08/",
+    "dcterms:identifier": "qou-xp08",
+    "dcterms:title": "Bridge A: derive the braiding from the action (P1 to P3)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kfcx--kauffman-crossing-without-a-basis.md"
+  },
+  "dcterms:description": "Issue #18473, branch claude/kauffman-crossing-simple (stacked on claude/half-twist-root). thm:kauffman-crossing: if the braiding of V0 transcribes to a + b (cup-cap), then ab = 1 and delta = -(a^2 + a^-2), and endomorphisms are scalars when delta^2 - 4 is not a zero divisor. Lean: MathlibExt/QuantumSL2/KauffmanCrossing.lean. Independent reading passed at 762a74d693.\n\n## Follow-on\n- [ ] corollary for a two-strand chiral universe over a domain with delta^2 != 4, from crossingInSpan_of_loopScalar, after PR #18437 merges\n- [x] End(V x V) = R + R(cup-cap) in the same form, without a basis: thm:kauffman-fusion, issue #18480, branch claude/kauffman-fusion (stacked), Lean MathlibExt/QuantumSL2/KauffmanSquare.lean; condition: delta(delta^2 - 4) not a zero divisor\n\nhttps://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW"
+}

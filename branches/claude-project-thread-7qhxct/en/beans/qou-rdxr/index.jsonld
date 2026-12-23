@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rdxr",
+  "dcterms:title": "State thm:rigid-dualizing-examples over any commutative ring, with the exact condition",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T15:55:00Z",
+  "dcterms:modified": "2026-12-23T17:31:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rdxr--rigid-dualizing-examples-over-any-commutative-ring.md"
+  },
+  "dcterms:description": "Issue #18399. Claimed by thread \"Complete the universe chapter, blocks A–M\", session_01Qmmkt4rWNKiWgFepCMM6CW, branch `claude/rigid-dualizing-exact-condition`, based on `claude/rees-rigid-dual` (qou-rzrd).\n\n2026-12-23: Lean complete. `omega[3]` for `O_q(SU(2))` is a rigid dualizing complex if and only if the algebra has finite injective dimension over the base ring, and the same for the dual of a finite projective algebra. Reusable: `ext_induced_eq_zero_iff` (Ext of an induced module), `koszul_exact₁`, `koszul_exact₂`, `koszul_injective` (the Koszul complex is exact for every module), `injectiveDimension_hopf_iff`, `omega_isRigidDualizing_iff`.\n\n## Done when\n\n1. An independent reading passes and the owner has approved the pull request on a card.\n2. Merged.\n\n## 2026-12-23 — completed\nPR #18421 merged. https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW"
+}
