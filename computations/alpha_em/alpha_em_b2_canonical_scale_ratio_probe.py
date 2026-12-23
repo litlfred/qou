@@ -171,7 +171,7 @@ try:
 except Exception:
     q_at = None
 
-mp.mp.dps = 60  # 50 target + 10 guard
+_WORK_DPS = 60  # 50 target + 10 guard
 SHAPE = (4, 1)
 N = 5
 
@@ -271,6 +271,11 @@ def frac_log5(x):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" B2 tau-scale: normalization-independent restatement of "
           "25 = deg(5-isogeny)^2?")

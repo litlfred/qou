@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T09:59:17.846083+00:00",
-  "commitSha": "3e7979d60e365b22d6b6192b31106291894ff96f",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T20:55:41.818004+00:00",
+  "commitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
   "assertions": [
     {
       "name": "c_implied_agrees_across_two_algebraic_routes",
@@ -13,12 +13,12 @@
       "source": "(target_lw−5/2)/h² with target_lw = m_p/(m_e·8G/ℏ_q²) vs m_p·h²/(8·G·m_e·(q+1)²), using ℏ_q = h/(q+1); two arithmetic paths to the number the whole catalog is scanned against"
     },
     {
-      "name": "dirichlet_L_chi4_equals_catalan_at_truncation_tail",
-      "computed": "1.99999976e-8",
-      "expected": "2.0e-8",
+      "name": "dirichlet_L_chi4_equals_catalan_exact",
+      "computed": "0.0",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-9",
-      "source": "|L(2,χ_4) − G| = 2.0e-8 against the tail 1/(2N²) = 2.0e-8 for N = 5000; validates dirichlet_L_at_2 against the classical identity G = L(2,χ_4) and pins how accurate every series-built catalog entry actually is"
+      "tolerance": "1e-45",
+      "source": "|L(2,χ_4) − G| = 0.0 via the exact Hurwitz-zeta decomposition L(2,χ) = d^{-2} Σ χ(r) ζ(2, r/d); validates dirichlet_L_at_2 against the classical identity G = L(2,χ_4) to full 50-dps working precision (replacing the N=5000 cut)"
     },
     {
       "name": "candidates_within_1ppm_of_c_implied",
@@ -30,26 +30,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 541,
+  "durationMs": 1070,
   "computation": "implied-c2-closed-form-search-50dps",
   "scriptFile": "implied_c2_closed_form_search_50dps.py",
-  "scriptHash": "9bb8aa343cad",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "98191864389e",
+  "scriptCommitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -131,16 +131,16 @@
       {
         "rank": 10,
         "name": "-Λ(π·1/4)·2",
-        "value": "-0.9159655741772214150538035",
-        "deviation": "0.0003282348913447093107326849",
-        "relative": "0.000358220134302"
+        "value": "-0.9159655941772190150546035",
+        "deviation": "0.0003282148913471093099326854",
+        "relative": "0.000358198307245"
       },
       {
         "rank": 11,
         "name": "-L(2,χ_4) = -G",
-        "value": "-0.9159655741772214150538035",
-        "deviation": "0.0003282348913447093107326849",
-        "relative": "0.000358220134302"
+        "value": "-0.9159655941772190150546035",
+        "deviation": "0.0003282148913471093099326854",
+        "relative": "0.000358198307245"
       },
       {
         "rank": 12,

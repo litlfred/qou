@@ -53,12 +53,16 @@ TOL = mp.mpf("1e-40")
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.time()
     kmax = 10
     for a in sys.argv[1:]:
         if a.startswith("--kmax="):
             kmax = int(a.split("=", 1)[1])
-    mp.mp.dps = DPS
     q = Q_MP
     h = q - 1 / q
     cache = BlockCacheMP(q, h)

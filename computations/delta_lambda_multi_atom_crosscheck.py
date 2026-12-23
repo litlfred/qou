@@ -150,45 +150,45 @@ for name, parts, chis, n_strands, Z, N in atoms:
     # B ≈ m_e × |Σ y·χ·Δ| / |tr_M| × (geometric_factor)
     # For cross-check: what B would signed-dim_q give at C=1?
     # B_naive = m_e × |sum_signed_dimq|  (very rough)
-    B_naive = float(m_e * fabs(sum_signed_dimq))
+    B_naive = m_e * fabs(sum_signed_dimq)
 
-    print(f"  B_naive (C=1, no |tr_M| correction) = {B_naive:.4f} MeV")
+    print(f"  B_naive (C=1, no |tr_M| correction) = {float(B_naive):.4f} MeV")
     print(f"  B_AME                                = {float(B_AME[name]):.4f} MeV")
 
     if B_naive > 0:
-        ratio = float(B_AME[name]) / B_naive
-        print(f"  C_knot needed = B_AME/B_naive = {ratio:.4f}")
+        ratio = B_AME[name] / B_naive
+        print(f"  C_knot needed = B_AME/B_naive = {float(ratio):.4f}")
     else:
-        ratio = 0
+        ratio = mpf(0)
         print(f"  C_knot: sum is zero — signed dim_q cancels exactly")
 
     results[name] = {
         'n_strands': n,
         'n_partitions': len(parts),
-        'sum_signed_dimq': float(sum_signed_dimq),
-        'sum_dimq': float(sum_dimq),
-        'sum_yc': float(sum_yc),
-        'B_naive_MeV': B_naive,
-        'B_AME_MeV': float(B_AME[name]),
-        'C_knot_needed': ratio,
+        'sum_signed_dimq': mp.nstr(sum_signed_dimq, 30),
+        'sum_dimq': mp.nstr(sum_dimq, 30),
+        'sum_yc': mp.nstr(sum_yc, 30),
+        'B_naive_MeV': mp.nstr(B_naive, 30),
+        'B_AME_MeV': mp.nstr(B_AME[name], 30),
+        'C_knot_needed': mp.nstr(ratio, 30) if ratio != 0 else "0",
     }
 
 # Cross-check: are C_knot values consistent across atoms?
 print("\n── CROSS-ATOM CONSISTENCY ──")
-c_values = [r['C_knot_needed'] for r in results.values() if r['C_knot_needed'] != 0]
+c_values = [mpf(r['C_knot_needed']) for r in results.values() if mpf(r['C_knot_needed']) != 0]
 if len(c_values) >= 2:
-    avg_c = sum(c_values) / len(c_values)
+    avg_c = mp.fsum(c_values) / len(c_values)
     spread = max(c_values) - min(c_values)
-    rel_spread = spread / avg_c if avg_c != 0 else 0
-    print(f"  C_knot values: {[f'{c:.4f}' for c in c_values]}")
-    print(f"  Average: {avg_c:.4f}")
-    print(f"  Spread:  {spread:.4f} ({rel_spread*100:.1f}% relative)")
-    if rel_spread < 0.1:
+    rel_spread = spread / avg_c if avg_c != 0 else mpf(0)
+    print(f"  C_knot values: {[f'{float(c):.4f}' for c in c_values]}")
+    print(f"  Average: {float(avg_c):.4f}")
+    print(f"  Spread:  {float(spread):.4f} ({float(rel_spread)*100:.1f}% relative)")
+    if rel_spread < mpf("0.1"):
         print(f"  → CONSISTENT (< 10% spread): C_knot is universal!")
-    elif rel_spread < 0.5:
-        print(f"  → PARTIALLY consistent ({rel_spread*100:.0f}% spread)")
+    elif rel_spread < mpf("0.5"):
+        print(f"  → PARTIALLY consistent ({float(rel_spread)*100:.0f}% spread)")
     else:
-        print(f"  → NOT consistent ({rel_spread*100:.0f}% spread): C_knot is knot-dependent")
+        print(f"  → NOT consistent ({float(rel_spread)*100:.0f}% spread): C_knot is knot-dependent")
 
 # Witness
 witness = {

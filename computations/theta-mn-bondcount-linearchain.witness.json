@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T12:43:20.029476+00:00",
-  "commitSha": "73e7b2f19dfa32d37a5479bacc3721d0e4f29b18",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:45:20.413903+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "Mn_derived_as_bondcount_3H_within_1pct",
@@ -10,15 +10,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "³H binding = m_e·2·Vol(8_11) = 8.4686 vs AME 8.4818 (-0.16%), zero fitted parameters — M_n=(n−1) bond count derived from the linear chain."
+      "source": "³H binding = m_e·2·Vol(8_11) = 8.4686 vs AME 8.4818 (-0.1556%), zero fitted parameters — M_n=(n−1) bond count derived from the linear chain."
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 16,
   "computation": "theta-mn-bondcount-linearchain",
   "scriptFile": "theta_mn_bondcount_linearchain.py",
-  "scriptHash": "ad83b7de4e0f",
-  "scriptCommitSha": "65684255c5af33c422e0e86b091603c453b5b875",
+  "scriptHash": "1d40bee5cac3",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -45,9 +42,9 @@
   "description": "M_n(A) DERIVED as the linear-chain inter-nucleon bond count (n−1): B=m_e·Σ (n−1)·Vol(consecutive n-sub-chain). ³H reproduced to 0.2%, ³He to −3%, ZERO fitted parameters (m_e × derived bond count × topological volume). Deuteron Hopf Vol=0 is a structural exception; ⁴He 4-body Vol predicted (falsifiable). Linear-chain structure derived from the braid recipe. No fit.",
   "data": {
     "predictions": {
-      "T": 8.468598397968137,
-      "3He": 7.4889193198832205
+      "T": "8.468598397968137439794278",
+      "3He": "7.488919319883220649523483"
     },
-    "vol4_He4_predicted": 8.048382268684042
+    "vol4_He4_predicted": "8.048382268684042380456471"
   }
 }

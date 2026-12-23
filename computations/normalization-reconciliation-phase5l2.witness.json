@@ -1,25 +1,25 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T20:17:19.643093+00:00",
-  "commitSha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:45:08.343931+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "phase_5l_2_simple_reconciliation_refuted",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": 0,
       "unit": "dimensionless (refutation-confirmed boolean)",
-      "source": "Phase 5l.2 reconciliation probe: tested two simple hypotheses for relating Phase 5l.1's symbolic T(B_p, q) (Wenzl-bridge SYMBOLIC) to canonical tr_M^3(𝓑_p, q) (Phase 5l, mpfr-50-dps NUMERIC):\n  Hyp A: T evaluated at q — rel.spread = 4.9692e-01\n  Hyp B: T evaluated at q^2 — rel.spread = 2.5684e-01\nBoth spreads exceed 0.1% across the 5-point substrate window, refuting the simple-multiplicative-constant hypothesis for both q and q^2 interpretations.  The Wenzl-bridge symbolic implementation uses a deeper convention mismatch — likely a different normalization of y_λ that depends on partition structure as well as q.  Verdict: both-hypotheses-falsified.  Reconciliation now queued as a research task (no longer a simple normalization-constant fix)."
+      "source": "Phase 5l.2 reconciliation probe: tested two simple hypotheses for relating Phase 5l.1's symbolic T(B_p, q) (Wenzl-bridge SYMBOLIC) to canonical tr_M^3(𝓑_p, q) (Phase 5l, mpfr-50-dps NUMERIC):\n  Hyp A: T evaluated at q — rel.spread = 0.49692\n  Hyp B: T evaluated at q^2 — rel.spread = 0.25684\nBoth spreads exceed 0.1% across the 5-point substrate window, refuting the simple-multiplicative-constant hypothesis for both q and q^2 interpretations.  The Wenzl-bridge symbolic implementation uses a deeper convention mismatch — likely a different normalization of y_λ that depends on partition structure as well as q.  Verdict: both-hypotheses-falsified.  Reconciliation now queued as a research task (no longer a simple normalization-constant fix)."
     }
   ],
   "allPassed": true,
-  "durationMs": 68,
+  "durationMs": 193,
   "computation": "normalization-reconciliation-phase5l2",
   "scriptFile": "normalization_reconciliation_phase5l2.py",
-  "scriptHash": "5a01e0153069",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "e195f8461a65",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -29,15 +29,12 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -50,62 +47,62 @@
   "data": {
     "hypothesis_A_ratios": [
       {
-        "q": 1.05,
-        "ratio": 1.539052035353688,
+        "q": "1.05",
+        "ratio": "1.53905203535368807448119745695",
         "ratio_str": "1.53905203535368807448119745695"
       },
       {
-        "q": 1.08,
-        "ratio": 1.8311787409895606,
+        "q": "1.08",
+        "ratio": "1.83117874098956053518800294515",
         "ratio_str": "1.83117874098956053518800294515"
       },
       {
-        "q": 1.1099785827513808,
-        "ratio": 2.1000053066271867,
+        "q": "1.1099785827513808075916690956107688798744991218736",
+        "ratio": "2.10000530662718672357950651007",
         "ratio_str": "2.10000530662718672357950651007"
       },
       {
-        "q": 1.13,
-        "ratio": 2.2660004334980974,
+        "q": "1.13",
+        "ratio": "2.26600043349809724512234392074",
         "ratio_str": "2.26600043349809724512234392074"
       },
       {
-        "q": 1.17,
-        "ratio": 2.5625832624053966,
+        "q": "1.17",
+        "ratio": "2.56258326240539658486864923983",
         "ratio_str": "2.56258326240539658486864923983"
       }
     ],
-    "hypothesis_A_relative_spread": 0.49691675795283274,
-    "hypothesis_A_mean_ratio": 2.0597639557747858,
+    "hypothesis_A_relative_spread": "0.496916757952832729476641127278",
+    "hypothesis_A_mean_ratio": "2.05976395577478583264794001455",
     "hypothesis_B_ratios": [
       {
-        "q": 1.05,
-        "ratio": 1.3618727774206596,
+        "q": "1.05",
+        "ratio": "1.36187277742065950988476901067",
         "ratio_str": "1.36187277742065950988476901067"
       },
       {
-        "q": 1.08,
-        "ratio": 1.4282997328557892,
+        "q": "1.08",
+        "ratio": "1.42829973285578920171266417324",
         "ratio_str": "1.42829973285578920171266417324"
       },
       {
-        "q": 1.1099785827513808,
-        "ratio": 1.3864043198009484,
+        "q": "1.1099785827513808075916690956107688798744991218736",
+        "ratio": "1.38640431980094825273291149841",
         "ratio_str": "1.38640431980094825273291149841"
       },
       {
-        "q": 1.13,
-        "ratio": 1.310589076326824,
+        "q": "1.13",
+        "ratio": "1.31058907632682404004784301927",
         "ratio_str": "1.31058907632682404004784301927"
       },
       {
-        "q": 1.17,
-        "ratio": 1.090417598306188,
+        "q": "1.17",
+        "ratio": "1.09041759830618800540638728065",
         "ratio_str": "1.09041759830618800540638728065"
       }
     ],
-    "hypothesis_B_relative_spread": 0.25684366782089,
-    "hypothesis_B_mean_ratio": 1.3155167009420818,
+    "hypothesis_B_relative_spread": "0.256843667820890035758838716984",
+    "hypothesis_B_mean_ratio": "1.31551670094208180195691499645",
     "verdict": "both-hypotheses-falsified"
   },
   "q0Anchor": "proton",

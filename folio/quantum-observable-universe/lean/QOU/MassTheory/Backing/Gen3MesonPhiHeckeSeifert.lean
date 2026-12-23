@@ -27,7 +27,7 @@ integral domain where a zero-product step is used, and no rational constant inve
   `σ₁ = [[q, qi], [0, -qi]]`, `σ₂ = [[-qi, 0], [q, q]]` satisfy the
   hypotheses over every commutative ring with `q * qi = 1`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/gen3-meson-phi-hecke-seifert.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/gen3-meson-phi-hecke-seifert.md
 -/
 
 namespace QOU.MassTheory.Backing.Gen3MesonPhiHeckeSeifert
@@ -118,7 +118,7 @@ theorem nonscalar_of_braid {k : Type*} [CommRing k] (h : k)
 /-- **Hecke factor** (`prop:gen3-meson-phi-hecke-seifert`): on any
 two-dimensional representation of the Hecke relations of `H₃(q)` with the
 generators not both scalar, `χ(σ₁⁷) = q⁷ - qi⁷`. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/gen3-meson-phi-hecke-seifert.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/gen3-meson-phi-hecke-seifert.md
 theorem chi21_sigma1_pow_seven {k : Type*} [CommRing k] [IsDomain k] (q qi : k) (hq : q * qi = 1)
     (M₁ M₂ : Matrix (Fin 2) (Fin 2) k)
     (hq₁ : M₁ * M₁ = (q - qi) • M₁ + 1) (hq₂ : M₂ * M₂ = (q - qi) • M₂ + 1)
@@ -150,7 +150,7 @@ theorem seifert_ratio {k : Type*} [CommRing k] [IsDomain k] (h2 : (2 : k) ≠ 0)
 `49 · χ^{(2,1)}(σ₁⁷) · e(7)² = 225 · (q⁷ - q⁻⁷) · e(3)²`, for every
 two-dimensional representation of the Hecke relations of `H₃(q)` with
 generators not both scalar, over an integral domain with `2 ≠ 0`. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/gen3-meson-phi-hecke-seifert.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/gen3-meson-phi-hecke-seifert.md
 theorem gen3_meson_phi_ratio {k : Type*} [CommRing k] [IsDomain k] (q qi : k) (hq : q * qi = 1)
     (h2 : (2 : k) ≠ 0) {e₇ e₃ : k} (he₇ : IsSeifertEuler 7 e₇) (he₃ : IsSeifertEuler 3 e₃)
     (M₁ M₂ : Matrix (Fin 2) (Fin 2) k)
@@ -203,7 +203,7 @@ the model ratio is `(225/49)(q⁷ - q⁻⁷)` — the two ratios in their cleare
 `7 · e(7) = 15 · e(3)` and `49 · χ · e(7)² = 225 · (q⁷ - q⁻⁷) · e(3)²`, over an
 integral domain with `2 ≠ 0` (in particular over any field of characteristic `≠ 2, 3, 7`,
 where `e(7) = 5/14`, `e(3) = 1/6`). -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/gen3-meson-phi-hecke-seifert.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/gen3-meson-phi-hecke-seifert.md
 theorem gen3_meson_phi_hecke_seifert {k : Type*} [CommRing k] [IsDomain k] (q qi : k)
     (hq : q * qi = 1) (h2 : (2 : k) ≠ 0) {e₇ e₃ : k}
     (he₇ : IsSeifertEuler 7 e₇) (he₃ : IsSeifertEuler 3 e₃)

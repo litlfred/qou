@@ -1,32 +1,32 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:08:03.293805+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T04:02:24.003019+00:00",
+  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
   "assertions": [
     {
       "name": "derived_W_is_admissible",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
-      "tolerance": 0.0,
+      "tolerance": 0,
       "source": "Both channels' derived weight systems are nonnegative and sum to 1 over the 9 color pairs — the two conditions the Lean class InterNucleonChannelColorTube imposes on any admissible W. So the derived tensor is a genuine instance-candidate, not merely a set of numbers. Would fail if the quantum-dimension mix produced a negative or unnormalised weight."
     },
     {
       "name": "csb_from_weight_tensor_is_zero",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0",
+      "expected": "0",
       "passed": true,
-      "tolerance": 0.0,
+      "tolerance": "0",
       "source": "pp and nn both sit in the I=1 triplet and therefore receive identical weights, so the derived weight tensor contributes exactly zero charge-symmetry breaking. Falsifiable consequence: the real ~1% CSB must then come from outside the weight tensor (the corpus names the unwired Coulomb term). Contrast the production sigma/sigma^-1 assignment's ~78%."
     }
   ],
   "allPassed": true,
-  "durationMs": 421,
+  "durationMs": 446,
   "computation": "color-tube-derived-W-explicit",
   "scriptFile": "color_tube_derived_W_explicit.py",
-  "scriptHash": "3ae0b9b2c5de",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "5fbec86c4ac1",
+  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -36,15 +36,12 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -85,11 +82,11 @@
         "diff_minus_uniform": "-0.027187141"
       }
     },
-    "csb_from_weight_tensor": 0.0,
+    "csb_from_weight_tensor": "0",
     "comparison_anchors": {
-      "production_csb": 0.78,
-      "experimental_csb_bound": 0.01,
-      "substrate_pn_split": 0.0014
+      "production_csb": "0.78",
+      "experimental_csb_bound": "0.01",
+      "substrate_pn_split": "0.0014"
     }
   },
   "q0Anchor": "proton",

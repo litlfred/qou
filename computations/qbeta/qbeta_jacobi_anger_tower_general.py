@@ -88,8 +88,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: E402, F401
 
 import sympy as sp  # noqa: E402
-from mpmath import mp, mpf, besselj, findroot  # noqa: E402
+from flint import arb, fmpq  # noqa: E402
+from mpmath import mp, mpf, besselj  # noqa: E402
 
+from certified_roots import bracket_real_root, _frac  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
@@ -171,21 +173,26 @@ def physical_W(q0, coeffs):
 def single_x_residual(W):
     """Solve x from the scale-free W_3/W_1 = J_3(x)/J_1(x); over-determine on W_5/W_1.
 
+    Transcendental Bessel root enclosed in a proved sign-change rational bracket
+    via Arb ball arithmetic (`certified_roots.bracket_real_root`).
     Returns (x, over-determination relative residual).
     """
-    r31 = W[3] / W[1]
+    r31_q = _frac(W[3] / W[1])
 
-    def f(x):
-        return besselj(3, x) / besselj(1, x) - r31
+    def f_arb(t: arb) -> arb:
+        return t.bessel_j(3) - arb(fmpq(r31_q.numerator, r31_q.denominator)) * t.bessel_j(1)
 
     x = None
-    for x0 in [mpf("1"), mpf("2.5"), mpf("4.44"), mpf("6"), mpf("8")]:
+    # Scan consecutive rational intervals [k/2, (k+1)/2] for a proved sign change
+    # where J_1(x) != 0 (i.e. genuine root of J_3(x)/J_1(x) = r31, not a pole).
+    for k in range(1, 20):
+        lo, hi = Fr(k, 2), Fr(k + 1, 2)
         try:
-            cand = findroot(f, x0)
-            if abs(cand.imag) < mpf("1e-30") and cand.real > 0:
-                x = cand.real
+            cand = bracket_real_root(f_arb, lo, hi)
+            if abs(besselj(1, cand)) > mpf("1e-20"):
+                x = cand
                 break
-        except Exception:
+        except ValueError:
             continue
     if x is None or 5 not in W:
         return x, None
