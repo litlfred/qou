@@ -3522,6 +3522,7 @@ import QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment
 import QOU.StandardModel.CarrierFibreSurfaceMassRatio
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales
+import QOU.StandardModel.CrossingDressing
 import QOU.StandardModel.ChiralFermionBraidWords
 import QOU.StandardModel.CliffordTraces
 import QOU.StandardModel.ColourBridge
