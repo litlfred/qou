@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log",
-    "path": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/mtower-radial-trace-log",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/mtower-radial-trace-log"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

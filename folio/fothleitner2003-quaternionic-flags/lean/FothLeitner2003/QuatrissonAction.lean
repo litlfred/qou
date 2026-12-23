@@ -24,8 +24,9 @@ commutative ring.
   functionals. For smooth `f` with values in a finite-dimensional real space this is the usual
   derivative.
 
-`theorem_6_1` is the first formula and `theorem_6_1_bracket` the second. The passage from flows
-to this form of the Lie derivative is the standard definition and is not itself in Lean.
+`theorem_6_1` is the first formula and `theorem_6_1_bracket` the second. For a
+differentiable action of a Lie group `QuatrissonActionSmooth` proves the chain rules and both
+formulas for the derivative along the flow.
 
 -- Ref: [fothleitner2003] P. Foth, F. C. Leitner, quaternionic flag manifolds, §6, Theorem 6.1;
 -- its proof is said there to be analogous to that of [luweinstein1990, Theorem 2.6].
