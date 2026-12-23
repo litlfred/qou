@@ -50,7 +50,6 @@ theorem exists_isFundamentalDomain_SLZ [MeasurableSpace (SLR n)] [BorelSpace (SL
     (μ : Measure (SLR n)) [μ.IsHaarMeasure] {t u : ℝ} (ht : 4 ≤ 3 * t) (hu : 1 ≤ 2 * u) :
     ∃ F ⊆ siegelSLR t u n, MeasurableSet F ∧ IsFundamentalDomain (SLZ n).op F μ ∧
       μ F < ∞ := by
-  classical
   set E := EuclideanSpace ℝ (Fin n)
   have hip : PosDef (ip E) :=
     ⟨fun x y => real_inner_comm y x, fun _ hx => real_inner_self_pos.mpr hx⟩
