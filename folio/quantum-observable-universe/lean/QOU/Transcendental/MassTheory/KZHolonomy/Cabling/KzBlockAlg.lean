@@ -66,7 +66,7 @@ theorem kzBlock_conj_alg [NeZero d] (c κ : ℂ) (hκ : GenericParameter.NotRoot
     rintro _ ⟨i, rfl⟩
     exact hgen i
   rw [← kzAlg_eq κ c hκ] at hx
-  rw [← conj_mul]
+  rw [← conj_mul (R := ℂ)]
   exact congrArg (· * (U : MatN d (len m k))) (hEq hx)
 
 end KZHolonomy.Cabling
