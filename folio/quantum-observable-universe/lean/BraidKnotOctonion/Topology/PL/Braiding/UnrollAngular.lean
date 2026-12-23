@@ -155,14 +155,16 @@ theorem angVert_passInjective (hY : ∀ p k, k < M → 0 < (D p k).1)
   have hβe : β = β' := by linarith
   -- the same strand, by slab-distinctness at `t = β / (α + β)`
   have hs : 0 < α + β := by linarith
-  have hαY : α * Y1 = 1 - u := by rw [hα]; field_simp
-  have hβY : β * Yn = u := by rw [hβ]; field_simp
-  have hαY' : α * Y1' = 1 - u' := by rw [hαe, hα']; field_simp
-  have hβY' : β * Yn' = u' := by rw [hβe, hβ']; field_simp
+  have hαY : α * Y1 = 1 - u := by rw [hα, mul_assoc, inv_mul_cancel₀ hY1.ne', mul_one]
+  have hβY : β * Yn = u := by rw [hβ, mul_assoc, inv_mul_cancel₀ hYn1.ne', mul_one]
+  have hαY' : α * Y1' = 1 - u' := by
+    rw [hαe, hα', mul_assoc, inv_mul_cancel₀ hY1'.ne', mul_one]
+  have hβY' : β * Yn' = u' := by rw [hβe, hβ', mul_assoc, inv_mul_cancel₀ hYn1'.ne', mul_one]
   have hpp : p = p' := by
     refine hslab k hk (β / (α + β)) ⟨div_nonneg hβp hs.le, (div_le_one hs).2 (by linarith)⟩
       p p' ?_
-    have e1 : 1 - β / (α + β) = α / (α + β) := by field_simp; ring
+    have e1 : 1 - β / (α + β) = α / (α + β) := by
+      rw [eq_div_iff hs.ne', sub_mul, div_mul_cancel₀ _ hs.ne']; ring
     rw [e1]
     ext
     · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]

@@ -3348,6 +3348,7 @@ import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowLink
 import QOU.BraidsAndKnots.Braiding.Chain
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollPassClosure
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollAngular
+import BraidKnotOctonion.Topology.PL.Braiding.UnrollCones
 import QOU.Transcendental.BraidKnotOctonion.Braiding.UnrollPassIsotopy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.CanonicalMuLtMirror
