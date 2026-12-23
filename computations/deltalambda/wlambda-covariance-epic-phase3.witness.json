@@ -1,8 +1,8 @@
 {
   "engine": "python-exact+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:02:28.472883+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T09:40:02.445254+00:00",
+  "commitSha": "e85fc55916d19fd2e3de52ed86794a2265898660",
   "assertions": [
     {
       "name": "covariance_epic_phase3_beta_reframing_and_route1",
@@ -14,27 +14,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 45,
+  "durationMs": 82,
   "computation": "wlambda-covariance-epic-phase3",
   "scriptFile": "wlambda_covariance_epic_phase3.py",
-  "scriptHash": "21476cb37875",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "975ede4a5bd0",
+  "scriptCommitSha": "e85fc55916d19fd2e3de52ed86794a2265898660",
   "precisionMetadata": {
-    "compute_dps": 60,
-    "output_dps": 60,
+    "compute_dps": 15,
+    "output_dps": 15,
     "guard_digits": 0,
-    "truncation_bound": "1e-60"
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -46,7 +45,7 @@
   "data": {
     "beta_ensemble_conjecture": "E_beta[C2] <= C(k,2) for all beta>=2, equality at beta=2",
     "no_positive_excursion_kmax": 16,
-    "no_positive_excursion_global_sup": -5.439443277798895e-11,
+    "no_positive_excursion_global_sup": "-5.43944327779889477633064031731e-11",
     "log_covariance_negative_all_k": true,
     "log_covariance_kmax": 19,
     "stein_transfer_factor_positive_bounded_not_one": true,
@@ -75,51 +74,51 @@
     "log_covariance_head": [
       [
         3,
-        -0.6667,
-        -0.462098,
-        0.8656
+        "-0.666666666666666666666666666667",
+        "-0.462098120373296872944821414305",
+        "0.865617024533378044415954808601"
       ],
       [
         4,
-        -0.6667,
-        -0.462098,
-        0.541
+        "-0.666666666666666666666666666667",
+        "-0.462098120373296872944821414305",
+        "0.541010640333361277759971755376"
       ],
       [
         5,
-        -2.6667,
-        -0.834004,
-        0.6438
+        "-2.66666666666666666666666666667",
+        "-0.834004039230313132555313231489",
+        "0.643777159848481278927022374789"
       ],
       [
         6,
-        -14.4444,
-        -1.476487,
-        0.8743
+        "-14.4444444444444444444444444444",
+        "-1.47648656263617123216879384004",
+        "0.874348124709426008778924811203"
       ],
       [
         7,
-        -32.4444,
-        -1.812964,
-        0.6915
+        "-32.4444444444444444444444444444",
+        "-1.81296439298075678091072604743",
+        "0.691508384479147549717031985966"
       ],
       [
         8,
-        -79.9778,
-        -2.103972,
-        0.6046
+        "-79.9777777777777777777777777778",
+        "-2.10397246051410462824895357157",
+        "0.604614689673050277579809668152"
       ],
       [
         9,
-        -293.0426,
-        -2.704843,
-        0.6572
+        "-293.042592592592592592592592593",
+        "-2.70484270067917598588698452433",
+        "0.657180125239042982867926526579"
       ],
       [
         10,
-        -1301.3418,
-        -3.479451,
-        0.7898
+        "-1301.34179894179894179894179894",
+        "-3.47945127053370752427503966821",
+        "0.789767173939004788092314151694"
       ]
     ]
   }

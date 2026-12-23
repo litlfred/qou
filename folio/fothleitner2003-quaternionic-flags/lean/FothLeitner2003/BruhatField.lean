@@ -14,9 +14,13 @@ with positive weights `t_{pq}` (`LamU`). The group `𝒰` acts on `F_n = 𝓑\GL
 and its orbits are the Bruhat cells. Let `ℵ⁺` be the image of `Λ⁺` under the infinitesimal
 action (`alephU`): at `𝓑g` it is the class of `g Λ⁺ g⁻¹` in `⋀⁴(𝔤𝔩_n(ℍ) / 𝔟)`.
 
-* `contrSpan_alephU`: at every point `𝓑g` the image of `ℵ⁺` (the span of the contractions with
-  three covectors) is the tangent space of the orbit `𝓑g𝒰`, that is, of the Bruhat cell.
+* `exists_smul_mem_contrSpan_alephU`, `contrSpan_alephU`: at every point `𝓑g` the image of `ℵ⁺` (the span of the contractions with
+  three covectors) is, up to denominators, the tangent space of the orbit `𝓑g𝒰`, that is, of the Bruhat cell.
 * `rank_alephU`: on the cell of `w` the rank is four times the number of inversions of `w`.
+
+The ground ring is any ordered commutative ring; over an ordered field no denominators occur. Over
+a ring a point is given with its Bruhat form `g = M P_w V`, which not every `g` has
+(`FothLeitner2003.isUnit_of_bruhat_exists`).
 
 So the distribution spanned by `ℵ⁺` is tangent to the cells, and its leaves are the cells.
 
@@ -152,13 +156,14 @@ end Units
 
 section Core
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n B : Type*} [Fintype n] [DecidableEq n]
 
 /-- `T_b = Σ y_{q}(b) c_{pq} x_p(b)`: the restriction of the covector `c` to the `b`-th plane. -/
 def Tb (x y : n → B → ℍ[K]) (c : n → n → ℍ[K]) (b : B) : ℍ[K] :=
   ∑ p, ∑ q, y q b * c p q * x p b
 
+omit [DecidableEq n] in
 /-- **Core.** Let `c` be supported on the pairs with `w q < w p`. If the contractions of
 `Σ_b t_b vol_b` with `c` and all triples of covectors with that support vanish, then `c` vanishes
 on every plane `b` with `T_b ≠ 0`, that is, `T = 0`. -/
@@ -284,7 +289,7 @@ end Core
 
 section Upper
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {n : ℕ}
+variable {K : Type*} [CommRing K] {n : ℕ}
 
 /-- `𝔟`: upper triangular matrices. -/
 def bb (K : Type*) [CommRing K] (n : ℕ) : Submodule K (Mat K n) where
@@ -330,35 +335,6 @@ lemma mul_mem_uu' {A B : Mat K n} (hA : A ∈ uu K n) (hB : B ∈ bb K n) : A * 
   · rw [hA _ _ h, zero_mul]
   · rw [hB _ _ (hij.trans_lt h), mul_zero]
 
-/-- A left or right invertible upper triangular matrix has an upper triangular inverse. -/
-lemma exists_inv {M : Mat K n} (hM : M ∈ bb K n) (h : (∃ N, N * M = 1) ∨ ∃ N, M * N = 1) :
-    ∃ N ∈ bb K n, M * N = 1 ∧ N * M = 1 := by
-  rcases h with ⟨N, hN⟩ | ⟨N, hN⟩
-  · let L : bb K n →ₗ[K] bb K n := (LinearMap.mulLeft K M).restrict fun Z hZ => mul_mem_bb hM hZ
-    have hinj : Function.Injective L := by
-      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-      rintro ⟨Z, hZ⟩ h0
-      have h1 : M * Z = 0 := congrArg Subtype.val h0
-      refine Subtype.ext ?_
-      calc Z = N * M * Z := by rw [hN, one_mul]
-        _ = 0 := by rw [mul_assoc, h1, mul_zero]
-    obtain ⟨Z, hZ⟩ := LinearMap.injective_iff_surjective.1 hinj ⟨1, one_mem_bb⟩
-    have h1 : M * Z.1 = 1 := congrArg Subtype.val hZ
-    have : N = Z.1 := left_inv_eq_right_inv hN h1
-    exact ⟨Z.1, Z.2, h1, this ▸ hN⟩
-  · let L : bb K n →ₗ[K] bb K n := (LinearMap.mulRight K M).restrict fun Z hZ => mul_mem_bb hZ hM
-    have hinj : Function.Injective L := by
-      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-      rintro ⟨Z, hZ⟩ h0
-      have h1 : Z * M = 0 := congrArg Subtype.val h0
-      refine Subtype.ext ?_
-      calc Z = Z * (M * N) := by rw [hN, mul_one]
-        _ = 0 := by rw [← mul_assoc, h1, zero_mul]
-    obtain ⟨Z, hZ⟩ := LinearMap.injective_iff_surjective.1 hinj ⟨1, one_mem_bb⟩
-    have h1 : Z.1 * M = 1 := congrArg Subtype.val hZ
-    have : Z.1 = N := left_inv_eq_right_inv h1 hN
-    exact ⟨Z.1, Z.2, this ▸ hN, h1⟩
-
 /-- Conjugation by `P_w` moves the `(w p, w q)` entry to `(p, q)`. -/
 lemma perm_conj_apply (w : Equiv.Perm (Fin n)) (Z : Mat K n) (p q : Fin n) :
     ((paperPerm w⁻¹ * Z * paperPerm w : Mat K n)) p q = Z (w p) (w q) := by
@@ -402,7 +378,42 @@ lemma inv_eq (h : BruhatData g w M M' V V') :
 
 end BruhatData
 
-/-- Every `g ∈ GL_n(ℍ)` lies in some `𝓑 P_w 𝒰`. -/
+section Existence
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {n : ℕ}
+
+/-- A left or right invertible upper triangular matrix has an upper triangular inverse. -/
+lemma exists_inv {M : Mat K n} (hM : M ∈ bb K n) (h : (∃ N, N * M = 1) ∨ ∃ N, M * N = 1) :
+    ∃ N ∈ bb K n, M * N = 1 ∧ N * M = 1 := by
+  rcases h with ⟨N, hN⟩ | ⟨N, hN⟩
+  · let L : bb K n →ₗ[K] bb K n := (LinearMap.mulLeft K M).restrict fun Z hZ => mul_mem_bb hM hZ
+    have hinj : Function.Injective L := by
+      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+      rintro ⟨Z, hZ⟩ h0
+      have h1 : M * Z = 0 := congrArg Subtype.val h0
+      refine Subtype.ext ?_
+      calc Z = N * M * Z := by rw [hN, one_mul]
+        _ = 0 := by rw [mul_assoc, h1, mul_zero]
+    obtain ⟨Z, hZ⟩ := LinearMap.injective_iff_surjective.1 hinj ⟨1, one_mem_bb⟩
+    have h1 : M * Z.1 = 1 := congrArg Subtype.val hZ
+    have : N = Z.1 := left_inv_eq_right_inv hN h1
+    exact ⟨Z.1, Z.2, h1, this ▸ hN⟩
+  · let L : bb K n →ₗ[K] bb K n := (LinearMap.mulRight K M).restrict fun Z hZ => mul_mem_bb hZ hM
+    have hinj : Function.Injective L := by
+      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+      rintro ⟨Z, hZ⟩ h0
+      have h1 : Z * M = 0 := congrArg Subtype.val h0
+      refine Subtype.ext ?_
+      calc Z = Z * (M * N) := by rw [hN, mul_one]
+        _ = 0 := by rw [← mul_assoc, h1, zero_mul]
+    obtain ⟨Z, hZ⟩ := LinearMap.injective_iff_surjective.1 hinj ⟨1, one_mem_bb⟩
+    have h1 : Z.1 * M = 1 := congrArg Subtype.val hZ
+    have : Z.1 = N := left_inv_eq_right_inv h1 hN
+    exact ⟨Z.1, Z.2, this ▸ hN, h1⟩
+
+/-- Every `g ∈ GL_n(ℍ)` lies in some `𝓑 P_w 𝒰`, over an ordered field. Over a ring this fails:
+the matrix with rows `(1, 0)`, `(2, 1)` over `ℤ` is in no `𝓑 P_w 𝒰`, because its entry `2` is
+neither zero nor a unit. -/
 theorem exists_bruhatData (g : (Mat K n)ˣ) : ∃ w M M' V V', BruhatData g w M M' V V' := by
   obtain ⟨U, D, w, V, hU, hD, hV, hg⟩ := bruhat_exists (g : Mat K n) g.isUnit
   have hUb : U ∈ bb K n := hU.2
@@ -418,13 +429,15 @@ theorem exists_bruhatData (g : (Mat K n)ˣ) : ∃ w M M' V V', BruhatData g w M 
       rw [mul_assoc ((g⁻¹ : (Mat K n)ˣ) : Mat K n), ← hg, Units.inv_mul]⟩)
   exact ⟨w, U * D, M', V, V', mul_mem_bb hUb hDb, hM', hVb, hV', h1, h2, h3, h4, hg⟩
 
+end Existence
+
 end Upper
 
 /-! ### The field `ℵ⁺` -/
 
 section Field
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {n : ℕ}
+variable {K : Type*} [CommRing K] {n : ℕ}
 
 /-- The root space `ℍ e_{pq}`. -/
 def rt (p q : Fin n) : ℍ[K] →ₗ[K] Mat K n := Matrix.singleLinearMap K p q
@@ -494,7 +507,7 @@ lemma contr_alephU (t : Fin n × Fin n → K) (g : (Mat K n)ˣ)
     (hC : ∀ b ∈ prs n, ∀ h, γ (tg g (rt b.1 b.2 h)) = (C b * h).re) :
     2 * ξ (contrVec (alephU t g) α β γ) =
       ∑ b ∈ prs n, t b * (T b * star (cr (A b) (B b) (C b))).re := by
-  rw [alephU, LeafRank.contrVec_map, LamU, LeafRank.contrVec_sum, map_sum, map_sum,
+  rw [alephU, RankClassification.contrVec_map, LamU, LeafRank.contrVec_sum, map_sum, map_sum,
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun b hb => ?_
   rw [LeafRank.contrVec_smul, map_smul, map_smul, smul_eq_mul, ← det4, ups, LeafRank.contr_w4]
@@ -526,7 +539,7 @@ lemma contrSpan_le (t : Fin n × Fin n → K) (g : (Mat K n)ˣ) :
     contrSpan (alephU t g) ≤ cellTangent g := by
   refine Submodule.span_le.2 ?_
   rintro _ ⟨⟨α, β, γ⟩, rfl⟩
-  simp only [alephU, LeafRank.contrVec_map]
+  simp only [alephU, RankClassification.contrVec_map]
   refine Submodule.mem_map_of_mem ?_
   rw [LamU, LeafRank.contrVec_sum]
   refine sum_mem fun b hb => ?_
@@ -548,18 +561,72 @@ lemma tg_eq_zero (g : (Mat K n)ˣ) {Z : Mat K n} :
     tg g Z = 0 ↔ (g : Mat K n) * Z * ((g⁻¹ : (Mat K n)ˣ) : Mat K n) ∈ bb K n := by
   rw [tg_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
 
-/-- **The image of `ℵ⁺` at `𝓑g` is the tangent space of the Bruhat cell of `𝓑g`**, for every
-`n`, every point and all positive weights. -/
-theorem contrSpan_alephU {t : Fin n × Fin n → K} (ht : ∀ b ∈ prs n, 0 < t b)
-    (g : (Mat K n)ˣ) : contrSpan (alephU t g) = cellTangent g := by
-  refine le_antisymm (contrSpan_le t g) ?_
-  obtain ⟨w, M, M', V, V', hd⟩ := exists_bruhatData g
+/-- Let `N` be a submodule of a finitely generated module over a domain, and `v` a vector with no
+nonzero multiple in `N`. Then some linear form vanishes on `N` and not at `v`. -/
+lemma exists_dual_of_notMem {R Q : Type*} [CommRing R] [IsDomain R] [AddCommGroup Q] [Module R Q]
+    [Module.Finite R Q] (N : Submodule R Q) {v : Q} (hv : ∀ r : R, r ≠ 0 → r • v ∉ N) :
+    ∃ ξ : Module.Dual R Q, ξ v ≠ 0 ∧ N ≤ LinearMap.ker ξ := by
+  let F := FractionRing R
+  let ι := LocalizedModule.mkLinearMap (nonZeroDivisors R) (Q ⧸ N)
+  have h1 : ι (N.mkQ v) ≠ 0 := by
+    intro h
+    obtain ⟨c, hc⟩ := (IsLocalizedModule.eq_zero_iff (nonZeroDivisors R) ι).1 h
+    refine hv c (nonZeroDivisors.ne_zero c.2) ?_
+    rw [← Submodule.Quotient.mk_eq_zero, Submodule.Quotient.mk_smul]
+    exact hc
+  obtain ⟨φ, hφ⟩ : ∃ φ : Module.Dual F (LocalizedModule (nonZeroDivisors R) (Q ⧸ N)),
+      φ (ι (N.mkQ v)) ≠ 0 := by
+    by_contra! h
+    exact h1 ((Module.forall_dual_apply_eq_zero_iff F _).1 h)
+  let ψ : Q →ₗ[R] F := φ.restrictScalars R ∘ₗ ι ∘ₗ N.mkQ
+  obtain ⟨T, hT⟩ := (Module.Finite.fg_top : (⊤ : Submodule R Q).FG)
+  classical
+  obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finset (nonZeroDivisors R)
+    (T.image ψ)
+  let A := LinearMap.range (Algebra.linearMap R F)
+  have h2 : ∀ q, ((b : R) • ψ) q ∈ A := by
+    have : (⊤ : Submodule R Q) ≤ A.comap ((b : R) • ψ) := by
+      rw [← hT, Submodule.span_le]
+      intro q hq
+      obtain ⟨z, hz⟩ := hb (ψ q) (Finset.mem_image_of_mem ψ hq)
+      exact ⟨z, hz⟩
+    exact fun q => this (Submodule.mem_top (x := q))
+  have hinj : Function.Injective (Algebra.linearMap R F) := IsFractionRing.injective R F
+  let ξ : Module.Dual R Q :=
+    (LinearEquiv.ofInjective _ hinj).symm.toLinearMap ∘ₗ ((b : R) • ψ).codRestrict A h2
+  have h3 : ∀ q, algebraMap R F (ξ q) = (b : R) • ψ q := fun q =>
+    congrArg Subtype.val ((LinearEquiv.ofInjective _ hinj).apply_symm_apply
+      (((b : R) • ψ).codRestrict A h2 q))
+  refine ⟨ξ, fun h => ?_, fun q hq => ?_⟩
+  · have := h3 v
+    rw [h, map_zero, eq_comm, ← algebraMap_smul F (b : R), smul_eq_zero] at this
+    rcases this with h | h
+    · exact nonZeroDivisors.ne_zero b.2 (hinj (h.trans (map_zero _).symm))
+    · exact hφ h
+  · refine hinj ?_
+    change algebraMap R F (ξ q) = algebraMap R F 0
+    have : N.mkQ q = 0 := (Submodule.Quotient.mk_eq_zero _).2 hq
+    rw [h3, map_zero]
+    simp [ψ, this]
+
+section Ordered
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **The image of `ℵ⁺` at `𝓑g` has full rank in the tangent space of the Bruhat cell of `𝓑g`**,
+for every `n`, every point `g = M P_w V` and all positive weights, over every ordered commutative
+ring: it lies in the tangent space and contains a nonzero multiple of each tangent vector. Over a
+field the two are equal (`contrSpan_alephU`); over `ℤ` they are not, since with the weight `t = 2`
+for `n = 2` the image is `2` times the tangent space. -/
+theorem exists_smul_mem_contrSpan_alephU {t : Fin n × Fin n → K} (ht : ∀ b ∈ prs n, 0 < t b)
+    {g : (Mat K n)ˣ} {w : Equiv.Perm (Fin n)} {M M' V V' : Mat K n}
+    (hd : BruhatData g w M M' V V') {v : Mat K n ⧸ bb K n} (hv : v ∈ cellTangent g) :
+    ∃ r : K, r ≠ 0 ∧ r • v ∈ contrSpan (alephU t g) := by
   have hg := hd.eq
   have hg' := hd.inv_eq
   -- a covector which kills the image and not the tangent space of the cell
-  by_contra hne
-  obtain ⟨v, hv, hvn⟩ := Set.not_subset.1 hne
-  obtain ⟨ξ, hξv, hξ⟩ := Submodule.exists_le_ker_of_notMem hvn
+  by_contra! hne
+  obtain ⟨ξ, hξv, hξ⟩ := exists_dual_of_notMem _ hne
   obtain ⟨Z, hZ, rfl⟩ := hv
   -- its coefficients in the coordinates `P⁻¹ M⁻¹ (·) M P`
   let f : Mat K n →ₗ[K] K := ξ ∘ₗ (bb K n).mkQ ∘ₗ
@@ -643,8 +710,20 @@ theorem contrSpan_alephU {t : Fin n × Fin n → K} (ht : ∀ b ∈ prs n, 0 < t
     obtain ⟨β, hβ⟩ := test p₂ q₂ a₂ h2
     obtain ⟨γ, hγ⟩ := test p₃ q₃ a₃ h3
     rw [← contr_alephU t g hT hα hβ hγ]
-    have : ξ (contrVec (alephU t g) α β γ) = 0 := hξ (LeafRank.contrVec_mem _ α β γ)
+    have : ξ (contrVec (alephU t g) α β γ) = 0 := hξ (RankClassification.contrVec_mem _ α β γ)
     rw [this, mul_zero]
+
+end Ordered
+
+/-- **The image of `ℵ⁺` at `𝓑g` is the tangent space of the Bruhat cell of `𝓑g`**, for every
+`n`, every point and all positive weights, over an ordered field. -/
+theorem contrSpan_alephU {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {n : ℕ}
+    {t : Fin n × Fin n → K} (ht : ∀ b ∈ prs n, 0 < t b) (g : (Mat K n)ˣ) :
+    contrSpan (alephU t g) = cellTangent g := by
+  refine le_antisymm (contrSpan_le t g) fun v hv => ?_
+  obtain ⟨w, M, M', V, V', hd⟩ := exists_bruhatData g
+  obtain ⟨r, hr, h⟩ := exists_smul_mem_contrSpan_alephU ht hd hv
+  exact (Submodule.smul_mem_iff _ hr).1 h
 
 /-- The inversions of `w`: pairs `p < q` with `w q < w p`. Their number is the length of `w`. -/
 def invs (w : Equiv.Perm (Fin n)) : Finset (Fin n × Fin n) :=
@@ -661,7 +740,7 @@ lemma perm_conj_rt (w : Equiv.Perm (Fin n)) (p q : Fin n) (h : ℍ[K]) :
 
 /-- **The Bruhat cell of `w` has dimension `4 ℓ(w)`**: the tangent space `cellTangent` at any of
 its points has four dimensions for each inversion of `w`. -/
-theorem finrank_cellTangent {g : (Mat K n)ˣ} {w : Equiv.Perm (Fin n)} {M M' V V' : Mat K n}
+theorem finrank_cellTangent [Nontrivial K] {g : (Mat K n)ˣ} {w : Equiv.Perm (Fin n)} {M M' V V' : Mat K n}
     (hd : BruhatData g w M M' V V') :
     Module.finrank K (cellTangent g) = 4 * (invs w).card := by
   have hg := hd.eq
@@ -730,11 +809,29 @@ theorem finrank_cellTangent {g : (Mat K n)ˣ} {w : Equiv.Perm (Fin n)} {M M' V V
   rw [← hrange, LinearMap.finrank_range_of_inj hinj, Module.finrank_pi_fintype K]
   simp [Quaternion.finrank_eq_four, mul_comm]
 
-/-- **The rank of `ℵ⁺` on the Bruhat cell of `w` is `4 ℓ(w)`.** -/
-theorem rank_alephU {t : Fin n × Fin n → K} (ht : ∀ b ∈ prs n, 0 < t b) {g : (Mat K n)ˣ}
+/-- A submodule that contains a nonzero multiple of every vector has full rank. -/
+lemma finrank_eq_of_smul_mem {R Q : Type*} [CommRing R] [IsDomain R] [AddCommGroup Q] [Module R Q]
+    {N T : Submodule R Q} (hN : N ≤ T) (h : ∀ v ∈ T, ∃ r : R, r ≠ 0 ∧ r • v ∈ N) :
+    Module.finrank R N = Module.finrank R T := by
+  have h1 := rank_quotient_add_rank_of_isDomain (N.submoduleOf T)
+  have h2 : Module.rank R (T ⧸ N.submoduleOf T) = 0 := by
+    rw [rank_eq_zero_iff]
+    intro x
+    obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ x
+    obtain ⟨r, hr, h⟩ := h v v.2
+    exact ⟨r, hr, by rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]; exact h⟩
+  rw [h2, zero_add] at h1
+  rw [← (Submodule.submoduleOfEquivOfLe hN).finrank_eq]
+  exact congrArg Cardinal.toNat h1
+
+/-- **The rank of `ℵ⁺` on the Bruhat cell of `w` is `4 ℓ(w)`**, over every ordered commutative
+ring. -/
+theorem rank_alephU [LinearOrder K] [IsStrictOrderedRing K] {t : Fin n × Fin n → K}
+    (ht : ∀ b ∈ prs n, 0 < t b) {g : (Mat K n)ˣ}
     {w : Equiv.Perm (Fin n)} {M M' V V' : Mat K n} (hd : BruhatData g w M M' V V') :
     rank (alephU t g) = 4 * (invs w).card := by
-  rw [rank, contrSpan_alephU ht, finrank_cellTangent hd]
+  rw [rank, finrank_eq_of_smul_mem (contrSpan_le t g) fun _ hv =>
+    exists_smul_mem_contrSpan_alephU ht hd hv, finrank_cellTangent hd]
 
 /-- `ℵ⁺` is well defined on `𝓑\GL_n(ℍ)`: for `m ∈ 𝓑` the values at `g` and `m g` correspond
 under the change of the identification of the tangent space, `Ad_m` on `𝔤𝔩_n(ℍ) / 𝔟`. -/

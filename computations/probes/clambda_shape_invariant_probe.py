@@ -24,7 +24,7 @@ that no shape invariant of λ can carry. Reported, not fitted.
 """
 from __future__ import annotations
 
-import math
+from fractions import Fraction
 import sys
 from pathlib import Path
 
@@ -34,8 +34,14 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 import mass_binding_dashboard as mbd  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+
+def _frac_to_mpf(x: Fraction) -> mp.mpf:
+    return mp.mpf(x.numerator) / mp.mpf(x.denominator)
 
 
 def shape_invariants(lam):
@@ -44,30 +50,36 @@ def shape_invariants(lam):
     n = sum(rows)
     m = len(rows)
     lam_max = max(rows)
-    I_rect = 1.0 - n / (m * lam_max)
+    I_rect = Fraction(1) - Fraction(n, m * lam_max)
     # content c(i,j) = j − i over cells (0-indexed)
     content_sq = sum((j - i) ** 2 for i, r in enumerate(rows) for j in range(r))
-    contentVar = content_sq / (n * n)
-    aspect = lam_max / m
-    nDistinct = len(set(rows)) / m
+    contentVar = Fraction(content_sq, n * n)
+    aspect = Fraction(lam_max, m)
+    nDistinct = Fraction(len(set(rows)), m)
     return {
-        "n": n, "m": m, "I_rect": I_rect, "contentVar": contentVar,
-        "aspect": aspect, "nDistinct": nDistinct, "content_sq": content_sq,
+        "n": n, "m": m,
+        "I_rect": _frac_to_mpf(I_rect),
+        "contentVar": _frac_to_mpf(contentVar),
+        "aspect": _frac_to_mpf(aspect),
+        "nDistinct": _frac_to_mpf(nDistinct),
+        "content_sq": content_sq,
     }
 
 
 def _pearson(xs, ys):
     nn = len(xs)
-    mx = sum(xs) / nn; my = sum(ys) / nn
-    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
-    sxx = sum((x - mx) ** 2 for x in xs)
-    syy = sum((y - my) ** 2 for y in ys)
+    mx = mp.fsum(xs) / nn
+    my = mp.fsum(ys) / nn
+    sxy = mp.fsum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sxx = mp.fsum((x - mx) ** 2 for x in xs)
+    syy = mp.fsum((y - my) ** 2 for y in ys)
     if sxx <= 0 or syy <= 0:
         return None
-    return sxy / math.sqrt(sxx * syy)
+    return sxy / mp.sqrt(sxx * syy)
 
 
 def run():
+    set_compute_dps()
     me, q0, E0 = mbd._constants()
     ame = mbd._ame_table()
     Lbond = mbd._bond_type_L()
@@ -96,14 +108,14 @@ INVARIANTS = ["I_rect", "contentVar", "aspect", "nDistinct"]
 def report(res):
     rows = res["rows"]
     print("# Is c_λ a parameter-free function of partition shape?")
-    print(f"E₀ = {res['E0']:.4f} MeV   q₀ = {res['q0']:.6f}\n")
+    print(f"E₀ = {mp.nstr(res['E0'], 6)} MeV   q₀ = {mp.nstr(res['q0'], 8)}\n")
     print("| iso | A | λ (SU(4)) | B_AME | E_gate | c_λ | I_rect | contentVar | aspect | nDistinct |")
     print("|---|--:|---|--:|--:|--:|--:|--:|--:|--:|")
     for r in rows:
         lam = ",".join(map(str, r["lambda"]))
-        print(f"| {r['iso']} | {r['A']} | ({lam}) | {r['B_AME']:.2f} | {r['E_gate']:.2f} "
-              f"| {r['c_lam']:.3f} | {r['I_rect']:.3f} | {r['contentVar']:.3f} "
-              f"| {r['aspect']:.2f} | {r['nDistinct']:.2f} |")
+        print(f"| {r['iso']} | {r['A']} | ({lam}) | {mp.nstr(r['B_AME'], 5)} | {mp.nstr(r['E_gate'], 5)} "
+              f"| {mp.nstr(r['c_lam'], 4)} | {mp.nstr(r['I_rect'], 4)} | {mp.nstr(r['contentVar'], 4)} "
+              f"| {mp.nstr(r['aspect'], 4)} | {mp.nstr(r['nDistinct'], 4)} |")
 
     print("\n## c_λ vs each shape invariant (Pearson r over the 6 isotopes)\n")
     print("| invariant | Pearson r |")
@@ -114,22 +126,22 @@ def report(res):
         xs = [r[inv] for r in rows]
         rr = _pearson(xs, cs)
         corr[inv] = rr
-        print(f"| {inv} | {(f'{rr:+.3f}' if rr is not None else '—')} |")
+        print(f"| {inv} | {(mp.nstr(rr, 4) if rr is not None else '—')} |")
 
     # The 3H/3He control: same λ, different c_λ
     th = next((r for r in rows if r["iso"] == "3H"), None)
     he = next((r for r in rows if r["iso"] == "3He"), None)
     print("\n## Control — ³H vs ³He (mirror nuclei, SAME SU(4) partition)\n")
     if th and he:
-        print(f"- ³H  λ=({','.join(map(str,th['lambda']))}) Z=1  c_λ={th['c_lam']:.3f}")
-        print(f"- ³He λ=({','.join(map(str,he['lambda']))}) Z=2  c_λ={he['c_lam']:.3f}")
-        print(f"- Δc_λ = {abs(th['c_lam']-he['c_lam']):.3f} with IDENTICAL λ ⇒ c_λ is NOT a")
+        print(f"- ³H  λ=({','.join(map(str,th['lambda']))}) Z=1  c_λ={mp.nstr(th['c_lam'], 4)}")
+        print(f"- ³He λ=({','.join(map(str,he['lambda']))}) Z=2  c_λ={mp.nstr(he['c_lam'], 4)}")
+        print(f"- Δc_λ = {mp.nstr(abs(th['c_lam']-he['c_lam']), 4)} with IDENTICAL λ ⇒ c_λ is NOT a")
         print(f"  function of the SU(4) partition alone: a charge/Coulomb (Z-dependent) component")
         print(f"  is present that no shape invariant of λ can carry.")
 
     print("\n## Verdict\n")
-    best = max(corr.items(), key=lambda kv: abs(kv[1]) if kv[1] is not None else 0)
-    print(f"- Strongest single-invariant correlation: {best[0]} (r={best[1]:+.3f}) — but the SU(4)")
+    best = max(corr.items(), key=lambda kv: abs(kv[1]) if kv[1] is not None else mp.mpf(0))
+    print(f"- Strongest single-invariant correlation: {best[0]} (r={mp.nstr(best[1], 4)}) — but the SU(4)")
     print(f"  partition always has m=4 rows, so aspect = λ_max/4 ≈ SIZE: this largely re-encodes")
     print(f"  the known A-trend, not a new shape law. The size-normalised contentVar (r≈−0.75, the")
     print(f"  keystone Identity-I object) is the more shape-specific (weaker) signal.")
@@ -143,6 +155,7 @@ def report(res):
 
 
 def main(argv=None):
+    set_compute_dps()
     res = run()
     corr = report(res)
     w = WitnessBuilder("clambda-shape-invariant-probe", engine="python")
@@ -155,19 +168,32 @@ def main(argv=None):
         "is present. 4He (rectangular, I_rect=0) anchors c_lambda~1. Conclusion: a clean shape-only "
         "c_lambda does not close binding; the full keystone W_lambda match + a charge term is needed."
     )
-    w.add_data("q0", res["q0"])
-    w.add_data("E0_MeV", res["E0"])
-    w.add_data("rows", res["rows"])
-    w.add_data("pearson_c_lambda_vs_invariant", corr)
+    w.add_data("q0", fmt(res["q0"]))
+    w.add_data("E0_MeV", fmt(res["E0"]))
+    rows_out = [
+        {
+            "iso": r["iso"], "Z": r["Z"], "N": r["N"], "A": r["A"], "lambda": r["lambda"],
+            "B_AME": fmt(r["B_AME"]), "W_lam": fmt(r["W_lam"]), "E_gate": fmt(r["E_gate"]),
+            "c_lam": fmt(r["c_lam"]), "n": r["n"], "m": r["m"],
+            "I_rect": fmt(r["I_rect"]), "contentVar": fmt(r["contentVar"]),
+            "aspect": fmt(r["aspect"]), "nDistinct": fmt(r["nDistinct"]),
+            "content_sq": r["content_sq"],
+        }
+        for r in res["rows"]
+    ]
+    w.add_data("rows", rows_out)
+    w.add_data("pearson_c_lambda_vs_invariant", {
+        k: (fmt(v) if v is not None else None) for k, v in corr.items()
+    })
     th = next((r for r in res["rows"] if r["iso"] == "3H"), None)
     he = next((r for r in res["rows"] if r["iso"] == "3He"), None)
     if th and he:
-        w.add_data("mirror_split_3H_3He_c_lambda", round(abs(th["c_lam"] - he["c_lam"]), 4))
+        w.add_data("mirror_split_3H_3He_c_lambda", fmt(abs(th["c_lam"] - he["c_lam"])))
     he4 = next((r for r in res["rows"] if r["iso"] == "4He"), None)
     w.add_assertion(
         "he4_rectangular_anchor_c_lambda_near_one",
-        computed=round(he4["c_lam"], 3) if he4 else 0.0,
-        expected=1.0, tolerance=0.10,
+        computed=he4["c_lam"] if he4 else mp.mpf(0),
+        expected=mp.mpf(1), tolerance=mp.mpf("0.10"),
         source="At the doubly-magic, RECTANGULAR SU(4) partition (3,3,3,3) (I_rect=0), "
                "c_lambda = B_AME/E_gate ~ 0.94 ~ 1 — the magic/rectangular = saturated anchor "
                "the shape hypothesis predicts.",
