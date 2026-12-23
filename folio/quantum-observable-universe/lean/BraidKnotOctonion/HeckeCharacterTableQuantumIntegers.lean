@@ -20,8 +20,9 @@ by `exists_split_quantum_integers` this holds when `[1]_q, …, [m+1]_q` are uni
 
 Proof. The map `x ↦ (χ_λ(x))_λ` from `H_{m+1}` to `R^p` is onto. The quotient of `R^p` by the span of
 the vectors `(χ_λ(w_μ))_λ` therefore receives a trace of `H_{m+1}` that vanishes on every `w_μ`, so
-that trace is zero (`trace_eq_zero_of_cycleWord`) and the `p` vectors span `R^p`. A square matrix
-whose rows span is invertible.
+that trace is zero (`trace_eq_zero_of_cycleWord`) and the `p` vectors span `R^p`. A surjective
+endomorphism of a finite module is bijective, so these vectors form a basis, and the table, whose
+transpose sends the standard basis to them, is invertible.
 
 LaTeX label: `prop:jones-markov-weights-unique`
 
@@ -91,6 +92,7 @@ theorem rowSum_apply (c : Nat.Partition (m + 1) → R) (l : Nat.Partition (m + 1
     rowSum e c l = ∑ mu, blockChar e l (cycleWord q qi m mu) * c mu := by
   simp [rowSum, LinearMap.sum_apply]
 
+omit [∀ l, Fintype (T l)] [∀ l, DecidableEq (T l)] in
 theorem sum_rowSum_mul (c y : Nat.Partition (m + 1) → R) :
     ∑ l, rowSum e c l * y l = ∑ mu, c mu * charTable e y mu := by
   simp only [rowSum_apply, charTable_apply, sum_mul, mul_sum]
