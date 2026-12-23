@@ -17,3 +17,6 @@ Patch: /mnt/project-files/milestone-drain-2026-12-22/round5/toric-sections. It w
 - `MathlibExt/Toric/`: `LaurentFactorial`, `OrderAlongPrime`, `ChartPrimeDivisors`, `DivisorSections` (`isGlobalSection_iff`, `globalSectionsBasis`, `finrank_globalSections_dilate`, example `finrank_projectiveLine`). Any factorial base ring, lattice of any rank. A toric variety is given by the coordinate rings of its charts; no scheme is glued.
 - `MathlibExt/Electrical/LocalMoves`: series, parallel, loop, pendant and star-mesh moves over any commutative ring.
 This bean closes when the PR merges.
+
+## In the merge queue (2026-12-23)
+Owner card answered 09:16:40Z, "Open it, merge when checks pass". Issue #18187, PR #18188, head 4217ee3e47, with the merge steward. Now also over any commutative ring (`RelativeSections`).
