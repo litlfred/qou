@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells-corrected",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:fl-leaves-are-cells-corrected",
+  "kind": "theorem",
+  "title": "Theorem 5.7, corrected (a $4$-vector field whose leaves are the Bruhat cells)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-spheroid-and-flag",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-matrix-subgroups",
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells"
+  ],
+  "proofs": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-leaves-are-cells-corrected"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "leanRef": "fothleitner2003:FothLeitner2003.BruhatField.contrSpan_alephU",
+  "text": "fl-leaves-are-cells-corrected.md",
+  "provenance": "authored"
+}
