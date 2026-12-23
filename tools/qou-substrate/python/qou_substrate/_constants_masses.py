@@ -60,33 +60,16 @@ M_E_MEV_ERR = float(_E_MEV.uncertainty)
 M_P_MEV     = float(_P_MEV.value)
 M_P_MEV_ERR = float(_P_MEV.uncertainty)
 
-# M_N is NOT read from the table, deliberately. The table's neutron entry is
-# the CODATA-DIRECT value 939.56542194; the corpus canonically uses the
-# AME-DERIVED 939.56542179 (codata_2022_source.M_N_MEV = M_N_MEV_AME_DERIVED),
-# and this block documents itself as a mirror of
-# computations/substrate/experimental_constants.py. Layer 2a cannot import
-# from computations/, so the AME value is carried as a literal here.
-#
-# The distinction is load-bearing, not cosmetic: Q_NEUTRON_MEV below is
-# m_n - m_p - m_e, and AME pins that DIFFERENCE rather than the absolute
-# masses. Reading the CODATA-direct neutron from the table while taking the
-# 2022 proton shifts Q_beta by +0.15 eV -- an artifact of mixing the two
-# determinations, not a real change. A first pass of this drain did exactly
-# that before the cancellation was noticed.
-#
-# Excluded from codata_table_vintage_audit by design: AME-derived quantities
-# are not CODATA-adjustment outputs and checking them against the table is a
-# category error (AGENTS.md).
-#
-# LABEL (owner card, 2026-12-04, "Keep AME value, add a label"): this is the
-# AME-2020 neutron, i.e. m_p(CODATA 2022) + m_e(CODATA 2022) + Q_beta(AME 2020),
-# so it mixes two evaluations on purpose: Q_beta(n) = m_n - m_p - m_e then
-# equals AME's measured decay energy, the CAL-2 proxy and binding unit. The
-# CODATA-2022 direct value is 939.56542194(48) MeV (codata_2022_source.
-# M_N_MEV_CODATA_DIRECT, and library/codata-2022); the two agree to 0.16 ppb.
+# M_N is the table's neutron, like the proton above (owner ruling 2026-12-22,
+# "Switch the mass too", replacing the 2026-12-04 ruling that kept the
+# AME-derived 939.56542179(60) MeV). Q_NEUTRON_MEV below is then the CODATA
+# decay energy 0.78233355931 MeV, the value the calibration witness
+# cal-3-q-beta carries. The AME-derived mass stays available as
+# codata_2022_source.M_N_MEV_AME_DERIVED.
 # A comparison value only: it never enters a derivation or a proof.
-M_N_MEV_STR     = "939.56542179"   # noqa: P31 - AME-derived, NOT CODATA; mirrors codata_2022_source.M_N_MEV
-M_N_MEV_ERR_STR = "0.00000060"
+_N_MEV = _codata("neutron mass energy equivalent in MeV")
+M_N_MEV_STR     = _N_MEV.value_str
+M_N_MEV_ERR_STR = _N_MEV.uncertainty_str
 M_N_MEV     = float(M_N_MEV_STR)
 M_N_MEV_ERR = float(M_N_MEV_ERR_STR)
 
@@ -118,7 +101,7 @@ with _mp.workdps(_DPS_DEFAULT):
     )
     Q_NEUTRON_MEV_STR     = _mp.nstr(_q_n_mp, _DPS_DEFAULT, strip_zeros=False)
     Q_NEUTRON_MEV_ERR_STR = _mp.nstr(_q_n_err_mp, _DPS_DEFAULT, strip_zeros=False)
-Q_NEUTRON_MEV     = float(_q_n_mp)                      # ≈ 0.78233341 MeV
+Q_NEUTRON_MEV     = float(_q_n_mp)                      # ≈ 0.78233356 MeV
 Q_NEUTRON_MEV_ERR = float(_q_n_err_mp)
 
 # ── Knot-volume constants (math; SnapPy-verified) ─────────────
