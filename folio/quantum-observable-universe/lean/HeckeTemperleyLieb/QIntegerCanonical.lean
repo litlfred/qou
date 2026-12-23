@@ -404,6 +404,20 @@ theorem qIntBal_three (q : F) (hq : q ≠ 0)
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ hq)
 
+/-- `[2]_q = q + q⁻¹` over any commutative ring in which `q - q⁻¹` is a unit. -/
+theorem qIntBal_two_of_isUnit {A : Type*} [CommRing A] (q : A)
+    (h : IsUnit (q - Ring.inverse q)) : qIntBal q 2 = q + Ring.inverse q := by
+  show (q ^ 2 - Ring.inverse q ^ 2) * Ring.inverse (q - Ring.inverse q) = _
+  linear_combination (q + Ring.inverse q) * Ring.mul_inverse_cancel _ h
+
+/-- `[3]_q = q² + 1 + q⁻²` over any commutative ring in which `q` and `q - q⁻¹` are units. -/
+theorem qIntBal_three_of_isUnit {A : Type*} [CommRing A] (q : A) (hq : IsUnit q)
+    (h : IsUnit (q - Ring.inverse q)) :
+    qIntBal q 3 = q ^ 2 + 1 + Ring.inverse q ^ 2 := by
+  show (q ^ 3 - Ring.inverse q ^ 3) * Ring.inverse (q - Ring.inverse q) = _
+  linear_combination (q ^ 2 + 1 + Ring.inverse q ^ 2) * Ring.mul_inverse_cancel _ h
+    + (q - Ring.inverse q) * Ring.inverse (q - Ring.inverse q) * Ring.mul_inverse_cancel _ hq
+
 /-- **Closed form of the guarded geometric bracket.**
 
 `qIntGeo` is the `Finset.sum`, but every guarded-geometric site in the corpus
