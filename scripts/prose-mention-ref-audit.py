@@ -12,8 +12,8 @@ block's ``uses[]`` nor linked inline.
 What this script does
 ---------------------
 1. Builds a term index from the corpus itself: the titles of ``definition``
-   blocks, each block's ``defines[]`` slugs, and ``glossary.json`` narrative
-   terms. Each term points at the block that introduces it.
+   blocks and each block's ``defines[]`` slugs. Each term points at the block
+   that introduces it.
 2. Orders every block by its position in the paper (paper manifest ->
    chapter manifest -> section ``blocks``).
 3. For every block's ``.md``, strips math, code, inline links and
@@ -63,7 +63,11 @@ PAPER = ROOT / "folio" / "quantum-observable-universe"
 
 BUILDER_RE = re.compile(r"export\s+default\s+(\w+)\s*\(")
 LABEL_RE = re.compile(r"\blabel:\s*[\"']([^\"']+)[\"']")
-TITLE_RE = re.compile(r"\btitle:\s*((?:[\"'][^\"']*[\"']\s*\+?\s*)+)", re.S)
+# One quoted string, closed by the quote that opened it, so a title with an
+# apostrophe ("Bring's surface") is not cut short.
+QUOTED = r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'"
+TITLE_RE = re.compile(r"\btitle:\s*((?:(?:" + QUOTED + r")\s*\+?\s*)+)", re.S)
+TITLE_PART_RE = re.compile(QUOTED)
 INTERPRETS_RE = re.compile(r"\binterprets:\s*[\"']([^\"']+)[\"']")
 ARRAY_RE = r"\b{key}:\s*\[(.*?)\]"
 STR_RE = re.compile(r"[\"']([^\"']+)[\"']")
@@ -78,7 +82,7 @@ def _title(src: str) -> str:
     m = TITLE_RE.search(src)
     if not m:
         return ""
-    return "".join(STR_RE.findall(m.group(1)))
+    return "".join(s[1:-1] for s in TITLE_PART_RE.findall(m.group(1)))
 
 
 def parse_block(ts: Path) -> dict | None:
@@ -195,11 +199,6 @@ def build_index(blocks: dict[str, dict]) -> dict[str, str]:
             add(b["title"], lab)
         for slug in b["defines"]:
             add(slug.replace("-", " "), lab)
-    gl = ROOT / "glossary.json"
-    if gl.exists():
-        for e in json.loads(gl.read_text()).get("entries", []):
-            if e.get("latex_label") in blocks:
-                add(e.get("narrative_term", ""), e["latex_label"])
     for t in ambiguous:
         index.pop(t, None)
     return index
