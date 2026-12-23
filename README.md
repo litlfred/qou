@@ -211,8 +211,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1105 | 1091 | **1091 sorry-free (98.7%)** |
-| | Conjectures (open) | 359 | 308 | **232 class-axiomatised (64.6%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1109 | 1096 | **1096 sorry-free (98.8%)** |
+| | Conjectures (open) | 356 | 305 | **229 class-axiomatised (64.3%)** |
 | | Definitions | 356 | 349 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 4 | **4 sorry-free (80%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -220,7 +220,7 @@ had drifted badly while this table was maintained by hand.
 | Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic | Provable claims | 23 | 20 | **20 sorry-free (87%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 21 | 21 | — |
-| Geometry of Four-Vector Fields on Quaternionic Flag Manifolds | Provable claims | 12 | 6 | **6 sorry-free (50%)** |
+| Geometry of Four-Vector Fields on Quaternionic Flag Manifolds | Provable claims | 13 | 7 | **7 sorry-free (53.8%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 6 | 0 | — |
 
@@ -528,6 +528,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MetastableSaddle` | `MetastableSaddle.lean` |
 | `MathlibExt.MetricConnectionFrames` | `MetricConnectionFrames.lean` |
 | `MathlibExt.MilnorMoore` | `MilnorMoore.lean` |
+| `MathlibExt.MirrorComplex` | `MirrorComplex.lean` |
 | `MathlibExt.MirrorLiftSqrtNegOne` | `MirrorLiftSqrtNegOne.lean` |
 | `MathlibExt.MonoidalCalcVar` | `MonoidalCalcVar.lean` |
 | `MathlibExt.MonomialBraidWitness` | `MonomialBraidWitness.lean` |
@@ -717,9 +718,11 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SingularHomotopyInvariance` | `SingularHomotopyInvariance.lean` |
 | `MathlibExt.SingularSubdivision` | `SingularSubdivision.lean` |
 | `MathlibExt.SkewMonomialNoetherian` | `SkewMonomialNoetherian.lean` |
+| `MathlibExt.SL2BinaryForms` | `SL2BinaryForms.lean` |
 | `MathlibExt.SL2ChebyshevTrace` | `SL2ChebyshevTrace.lean` |
 | `MathlibExt.Sl2Classification` | `Sl2Classification.lean` |
 | `MathlibExt.Sl2ClebschGordan` | `Sl2ClebschGordan.lean` |
+| `MathlibExt.SL2ClebschGordan` | `SL2ClebschGordan.lean` |
 | `MathlibExt.Sl2HighestWeight` | `Sl2HighestWeight.lean` |
 | `MathlibExt.Sl2Modules` | `Sl2Modules.lean` |
 | `MathlibExt.Sl2SymSquareSpinOne` | `Sl2SymSquareSpinOne.lean` |
@@ -842,6 +845,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FunctionField.*` | `3 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
 | `MathlibExt.KleinIcosahedral.*` | `10 files` |
+| `MathlibExt.KLR.*` | `5 files` |
 | `MathlibExt.KZHolonomy.*` | `12 files` |
 | `MathlibExt.LieCohomology.*` | `21 files` |
 | `MathlibExt.LinearAlgebra.*` | `1 files` |
@@ -849,10 +853,11 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.Order.*` | `1 files` |
 | `MathlibExt.PimsnerPopa.*` | `4 files` |
 | `MathlibExt.Polylog.*` | `1 files` |
+| `MathlibExt.QHolonomic.*` | `3 files` |
 | `MathlibExt.QuantumSixJ.*` | `3 files` |
 | `MathlibExt.RepresentationTheory.*` | `1 files` |
 | `MathlibExt.RingTheory.*` | `0 files` |
-| `MathlibExt.Tetrahedron.*` | `1 files` |
+| `MathlibExt.Tetrahedron.*` | `6 files` |
 
 **Unital Gröbner Bases over Arbitrary Commutative Ground Rings**
 
