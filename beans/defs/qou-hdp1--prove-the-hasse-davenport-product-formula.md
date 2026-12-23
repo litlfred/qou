@@ -46,3 +46,11 @@ Over prime fields, A + C + D + E prove the formula; B is needed for general F.
 - Slice A merged: PR 17763. Slice C: draft PR 17878 (owner card "Open the draft" 00:23Z).
 - Literature (literature-first): Jakubec, "An elementary proof of the Davenport–Hasse relation", Math. Slovaca 51 (2001) 175–178 (https://dml.cz/handle/10338.dmlcz/136803) proves the PRODUCT relation over Z/pZ with no Stickelberger valuation theory and no integrality of the ratio: (i) the congruence τ(χ^i) ≡ π^i/i! mod 𝔭^S (= slice A), (ii) a factorial identity mod p, (iii) every Galois conjugate of α−β lies in 𝔭^{M_j}, (iv) archimedean bound |σ(α−β)| ≤ 2p^{l/2} (= slice C bound), (v) the norm of α−β is an integer divisible by more powers of p than its size allows, so α = β. Valid for p ≥ 5.
 - Revised plan: route D' = Jakubec for F = F_p: D'1 abstract norm lemma (integral x, all |σx| ≤ B, p^m | N(x), B^d < p^m ⇒ x = 0); D'2 cyclotomic setup (prime 𝔓 of ℤ[ζ_{p(p-1)}] over p, Teichmüller ω with ω(x) ≡ x mod 𝔓) to instantiate slice A; D'3 factorial identity mod p; D'4 assemble. General F_q still needs Stickelberger with digit sums (slice B) or a reduction; p = 2, 3 need separate handling.
+
+## Progress 2026-12-23 01:55Z
+- On draft PR 17878 (branch claude/project-thread-dj3ne9, head below): `MathlibExt/NormBound.lean` (Jakubec step: small conjugates + norm divisible by a larger integer ⇒ 0) and `MathlibExt/FactorialMultiplication.lean` (in any CommRing with kl+1=0: l^{rl}∏(r+mk)! = (rl)!∏(mk)!). Strangler clean, KG PASS.
+- Remaining for F_p (Jakubec D'2+D'4), the hard part: cyclotomic setting in A = 𝓞 of ℚ(ζ_{p-1}, ζ_p).
+  * Slice A's hypotheses can be met without prime-ideal theory: φ : ℤ[ζ_{p-1}] → ZMod p, ζ_{p-1} ↦ a generator g; 𝔭 = ker φ; Teichmüller ω(x) = ζ_{p-1}^{log_g x}, so ω(x) − x ∈ 𝔭; I = λ^{a+1}A + 𝔭A with λ = ζ_p − 1 (p ∈ λ^{p-1}A).
+  * The obstacle is the norm step: needs 𝔐 = ker(A → ZMod p), with absNorm 𝔐 = p (easy, by surjectivity), and 𝔭A ⊆ 𝔐^{p-1} (ramification e = p−1, f = 1). That is the piece that needs real cyclotomic ramification theory in Mathlib.
+  * Plus Galois conjugates σ_j ∈ Gal(K/ℚ(ζ_p)) acting on the Gauss sums (map_gaussSum from slice C), and p ≥ 5 (p = 2, 3 separately).
+- Size estimate: D'2 large (cyclotomic ramification, several hundred lines); D'4 medium.
