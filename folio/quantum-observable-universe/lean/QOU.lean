@@ -255,6 +255,8 @@ import BraidKnotOctonion.Topology.PL.StrandPolygon
 import BraidKnotOctonion.Topology.PL.PolygonSample
 import BraidKnotOctonion.Topology.PL.IsSimpleOfLinear
 import BraidKnotOctonion.Topology.PL.CurveSample
+import BraidKnotOctonion.Topology.PL.LinkMap
+import BraidKnotOctonion.Topology.PL.Shear
 import BraidKnotOctonion.Topology.PL.ClosingEdge
 import BraidKnotOctonion.Topology.PL.AlexanderTrack
 import BraidKnotOctonion.Topology.PL.TriangleParam
@@ -5640,6 +5642,7 @@ import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopDerivClose
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopWindow
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopFar
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopKnotType
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.DeltaEquivMapOfPath
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.BorelCaratheodory.NormLeOfReLe
 import QOU.Transcendental.MathlibExt.BorelLaplace
