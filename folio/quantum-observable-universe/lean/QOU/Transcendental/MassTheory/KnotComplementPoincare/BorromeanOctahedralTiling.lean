@@ -1,3 +1,4 @@
+import QOU.Transcendental.MassTheory.KnotComplementPoincare.BorromeanFaithful
 import QOU.Transcendental.MassTheory.KnotComplementPoincare.BorromeanVolume
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSaddleClausen.CatalanGEqClausenPiDivTwo
 
@@ -5,7 +6,7 @@ import QOU.Transcendental.BraidKnotOctonion.WhiteheadSaddleClausen.CatalanGEqCla
 # The Borromean rings: two ideal octahedra over `ℤ[i]` and volume `8 G`
 
 Content sibling of `prop:borromean-octahedral-tiling`: the representation of the Borromean
-group, the tiling by the two octahedra with their ideal vertices, and the volume as eight times
+group and its injectivity, the tiling by the two octahedra with their ideal vertices, and the volume as eight times
 Catalan's series.
 
 Archimedean step: T3 borromean_octahedral_tiling
@@ -21,10 +22,11 @@ open _root_.BlochWignerLobachevsky
 
 attribute [local instance] mobiusAction
 
-/-- **`prop:borromean-octahedral-tiling`.** The representation, the tiling by eight tetrahedra
+/-- **`prop:borromean-octahedral-tiling`.** The representation is injective, the tiling by eight tetrahedra
 `(∞, c, p, c + i (p − c))` over the sides of the two squares, and the volume `8 D(i) = 8 G`. -/
 theorem borromean_octahedral_tiling :
     (∀ j, borromeanHolonomy (PresentedGroup.of j) = ![bA, bB, bC] j) ∧
+    Function.Injective (borromeanHolonomyOver GaussianInt.toComplex) ∧
     (∃ T : IdealTiling borromeanGroup (Fin 8), (∀ i, T.shape i = Complex.I) ∧
       ∀ i m, ∃ κ : ℂ, κ ≠ 0 ∧
         ![![1, 0], ![borCentre i, 1], ![borCorner i, 1],
@@ -32,7 +34,7 @@ theorem borromean_octahedral_tiling :
         κ • stdVertexOf (T.place i) (T.base i) (Real.pi / 2) (Real.pi / 4) m) ∧
     quotientVolume borromeanGroup = ENNReal.ofReal (8 * BlochWigner_lob Complex.I) ∧
     BlochWigner_lob Complex.I = ∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1) ^ 2 := by
-  refine ⟨fun j => PresentedGroup.toGroup.of _, ⟨borromeanTiling, fun _ => rfl, fun i m => ?_⟩,
+  refine ⟨fun j => PresentedGroup.toGroup.of _, borromeanHolonomyOver_injective.1, ⟨borromeanTiling, fun _ => rfl, fun i m => ?_⟩,
     ?_, ?_⟩
   · have h := exists_affine_placement (z := Complex.I) (by simp) (borCentre i)
       (borCorner i) (by bor_corner_ne i) m

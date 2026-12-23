@@ -116,6 +116,8 @@ export default chapter({
         "kummer-bloch-wigner-identity",
         "kummer-bloch-wigner-identity-proof",
         "thurston-volume-additivity-proof",
+        "ideal-gluing-presentation",
+        "ideal-gluing-presentation-proof",
         "borromean-octahedral-tiling",
         "borromean-octahedral-tiling-proof",
         "rivin-concavity-one-tetrahedron",

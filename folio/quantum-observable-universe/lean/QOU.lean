@@ -1048,6 +1048,7 @@ import MathlibExt.DualQuasiBialgebra.ComoduleCategory
 import MathlibExt.DualQuasiBialgebra.NoAntipode
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.Sl2WeightBound
+import MathlibExt.SimplyConnectedCocycle
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
@@ -1311,6 +1312,8 @@ import QOU.Core.BoostCovarianceRigidity
 import QOU.Core.BoostShareIdentity
 import QOU.Core.BorromeanFidelityAlgebra
 import QOU.Core.BorromeanGluing
+import QOU.Core.BorromeanGluingPresentation
+import QOU.Core.EdgeLoopFree
 import QOU.Core.BoxBallTwoSoliton
 import QOU.Core.Braid.Eigenpair
 import QOU.Core.Braid.StokesBoundary
@@ -1764,6 +1767,7 @@ import QOU.Core.RelativeReebDatum
 import QOU.Core.RiemannXiAlgebra
 import QOU.Core.RileyIdealTriangulations
 import QOU.Core.RileyKnotGroups
+import QOU.Core.RileyGluingPresentation
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
 import QOU.Core.RileyPoincareWords
@@ -5555,6 +5559,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurnAny
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurns
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkVertexStar
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetConnected
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedPresentationInjective
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetStar
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetTiling
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedThickPart
@@ -5690,6 +5695,7 @@ import QOU.Transcendental.MassTheory.KnotComplementPoincare
 import QOU.Transcendental.MassTheory.KnotComplementPoincare.BorromeanOctahedralTiling
 import QOU.Transcendental.MassTheory.KnotComplementPoincare.FigureEightVolumeProved
 import QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoVolumeProved
+import QOU.Transcendental.MassTheory.KnotComplementPoincare.IdealGluingPresentation
 import QOU.Transcendental.MassTheory.KnotComplementVolume
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
 import QOU.Transcendental.MassTheory.KnotRateRelations
