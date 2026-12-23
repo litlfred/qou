@@ -343,42 +343,47 @@
   "HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
    "field-class": 4,
    "pr": "#11438",
-   "reason": "Springer correspondence for GL_n: nilpotent orbits over an algebraically closed field k and representations over an algebraically closed char-0 field C (IsAlgClosed)."
+   "reason": "The source's setting: SpringerData and SpringerThm21 state Shoji's Theorem 2.1 for l-adic cohomology, with both fields algebraically closed. The group, the unipotents, conjugation and IsoToSpecht are over any commutative ring."
   },
   "HeckeTemperleyLieb/HyperplaneCount.lean": {
    "field-class": 1,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "The statement counts hyperplanes over a field with q elements: theta*(q-1)+1 = q^(dim W - dim A). Over the ring Z/4 it fails: (Z/4)^2 has 3 maximal submodules, not (16-1)/(4-1) = 5."
+   "reason": "The count theta*(q-1)+1 = q^(dim W - dim A) holds over a field with q elements only. Over Z/4 there are 16-4 linear maps of R^2 onto R and two units, so theta = 6 and 6*3+1 is not 16. The count over any commutative ring is card_rankOneQuot (FreeFlag.lean), from which this file derives the field case."
   },
   "HeckeTemperleyLieb/NilpotentJordanType.lean": {
-   "field-class": 2,
+   "field-class": 1,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Existence and uniqueness of the Jordan form. False over a ring: on Z^2 the nilpotents e2 -> e1 and e2 -> 2 e1 have the same ranks and are not conjugate."
+   "reason": "The type read from ranks, which determines the class only over a field: on Z^2 the nilpotents e2 -> e1 and e2 -> 2 e1 have the same ranks and are not conjugate. The Jordan form over any ring, read from the modules Q_j, is NilpotentOverRing.lean."
   },
   "HeckeTemperleyLieb/SpechtSignCharacterisation.lean": {
    "field-class": 1,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Characteristic 0 field: the proof and the statement need complete reducibility. Over Z, or in characteristic p <= n, a representation with the dimension and sign vectors of a Specht module need not be isomorphic to it (for example the dual lattice)."
+   "reason": "Two statements that are false over a ring: every invariant submodule has an invariant complement (2Z in Z has none), and a non-zero vector survives in a map to some Specht module (Z/2 over Z has no non-zero map to a free module). Everything else in the file is over any commutative ring, and the recognition theorem is over any commutative ring with n! a unit (SpechtRecognition.lean)."
+  },
+  "HeckeTemperleyLieb/SpechtRecognition.lean": {
+   "field-class": 1,
+   "pr": "ring versions of the Specht and Springer files (refs #18078)",
+   "reason": "One corollary, iso_specht_of_signVec: over a field the condition that a linear form takes the value 1 at v becomes v != 0, which is false over a ring (v = 2 in Z). The theorem itself, iso_specht_of_signVec_ring, is over any commutative ring with n! a unit."
   },
   "HeckeTemperleyLieb/SpringerCorrespondenceProof.lean": {
    "field-class": 6,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Springer's theorem for GL_n: unipotents over an algebraically closed field k, representations over an algebraically closed field of characteristic 0, point counts over finite fields; the source's setting (as SpringerCorrespondenceGLn.lean)."
+   "reason": "The base k is a field: the hypotheses count points over the finite fields of the characteristic of k and compare unipotents by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring with n! a unit (springer_of_topCounts_ring); the clauses about irreducible representations are for a coefficient field of characteristic 0."
   },
   "HeckeTemperleyLieb/SpringerDataExists.lean": {
    "field-class": 3,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "An instance of SpringerData, whose fields are an algebraically closed k and an algebraically closed C of characteristic 0 (as SpringerCorrespondenceGLn.lean)."
+   "reason": "The base k is a field as in SpringerCorrespondenceProof.lean. The representations exist over every non-zero commutative ring with n! a unit (exists_topCounts); the instance of SpringerData needs that structure's algebraically closed fields."
   },
   "HeckeTemperleyLieb/StrictFlagCount.lean": {
    "field-class": 2,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Jordan types by the dimensions of N^j W, and flag counts over F_q. Over a ring the images N^j W need not be free: on Z/4 the nilpotent 2 is non-zero and its image is not free, so no Young diagram records it."
+   "reason": "Counts over F_q, uniform in q: f^lambda q^n(lambda) + O(q^(n(lambda)-1)). It rests on card_hyper, which fails over Z/4 (see HyperplaneCount). The uniqueness of the flag of columns is over any commutative ring (freeFlag_cols in FreeFlag.lean)."
   },
   "HeckeTemperleyLieb/StrictFlagDominance.lean": {
    "field-class": 2,
    "pr": "qou-spg1 (Springer 2.1)",
-   "reason": "Which flags a nilpotent of given Jordan type admits; the type is given by dimensions, and over Z/4 the nilpotent 2 on a free module of rank 1 has none (see NilpotentJordanType)."
+   "reason": "The field case, in terms of dimensions, of dom_of_freeFlag (FreeFlag.lean), which is over any non-zero commutative ring; and the equality case, which compares dimensions n(nu) and n(mu) through it."
   },
   "HeckeTemperleyLieb/TLBraidedModular.lean": {
    "field-class": 1,
@@ -2304,6 +2309,61 @@
    "field-class": 2,
    "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
    "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+  },
+  "MathlibExt/QuantumCasimir/ClassicalSimplicity.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: dual bases of two subspaces that a form pairs without radical (false over Z for the form 2xy), and the simplicity of highest-weight modules of g, false over k[t]. The Casimir computation itself is over a commutative ring."
+  },
+  "MathlibExt/QuantumCasimir/CanonicalElement.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: one section, for the existence of a dual system of a form with a radical. It needs a complement of the image, and Z with the form 2xy has none. The rest of the file is over a commutative ring, with the dual system as data."
+  },
+  "MathlibExt/QuantumCasimir/Simplicity.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: one section, whose conclusion is that a highest-weight module is simple. This is false over a ring that is not a field, since an ideal of scalars gives a submodule."
+  },
+  "BraidKnotOctonion/JimboRangeAtOne.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: the dimension of the algebra generated by Jimbo's braidings does not depend on q and is the sum of the squares of the numbers of tableaux. A dimension, and semisimplicity of the Hecke algebra, which fails over a ring with a non-invertible quantum integer."
+  },
+  "MathlibExt/Sl2WeightDecomposition.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: h is diagonalisable with integer eigenvalues on every finite-dimensional sl2-module over a field of characteristic 0. The proof lifts a highest-weight vector of a nonzero quotient, and the statement fails over Z (eigenspaces need not span)."
+  },
+  "MathlibExt/QuantumCasimir/AllTypes.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: the field L that contains q and the field k for q = 1. The conclusions (highest-weight modules are simple and determined by the weight, complete reducibility) fail over k[t] (see QuantumWeightReducibility.lean). The specialisation at q is stated for every commutative Q-algebra."
+  },
+  "MathlibExt/QuantumCasimir/WeylInvariance.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: dimensions of weight spaces under a reflection, and the final theorem over the field L that contains q and the field k for q = 1. The final theorem includes complete reducibility and simplicity, false over k[t]."
+  },
+  "BraidKnotOctonion/ModulePieces.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: every finite-dimensional sl2-module is a sum of images of idempotents of tensor powers. This is complete reducibility, false over Z and over k[t] (see QuantumWeightReducibility.lean)."
+  },
+  "BraidKnotOctonion/SymPowerModel.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: one section, the symmetriser (it divides by n!) and the existence of a simple summand of every highest weight. The operators on words are over a commutative ring."
+  },
+  "BraidKnotOctonion/Sl2ToWeightModule.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: the weight projections of a finite-dimensional sl2-module, from the diagonalisability of h. Over Z the operator h need not have a decomposition into eigenspaces."
+  },
+  "MathlibExt/QuantumCasimir/Tensor.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: one corollary, the dimension of a weight space of the tensor product. Module.finrank of a range is additive only over a field. The tensor product and its relations are over a commutative ring."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",

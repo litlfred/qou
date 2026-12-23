@@ -170,7 +170,10 @@ from hecke_characters import (  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP, Q as Q_F64, Q_ERR  # noqa: E402
 from pyhecke.constants import pn_interface_offset  # noqa: E402
 
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
 BITS = 200  # ~60 decimal digits
+set_compute_dps(max(60, mp.mp.dps))
 
 # ── backend: MPFR when available (fast), mpmath otherwise (correct, slower) ──
 try:
@@ -179,10 +182,8 @@ try:
     gmpy2.get_context().precision = BITS
     MPF, SQRT, LOG, BACKEND = gmpy2.mpfr, gmpy2.sqrt, gmpy2.log, "gmpy2/MPFR"
 except ImportError:  # pragma: no cover - CI without gmpy2
-    mp.mp.prec = BITS
     MPF, SQRT, LOG, BACKEND = mp.mpf, mp.sqrt, mp.log, "mpmath"
 
-mp.mp.dps = 60
 Q = MPF(Q_50_DIGIT_STR)
 H = Q - 1 / Q
 ONE, ZERO = MPF(1), MPF(0)

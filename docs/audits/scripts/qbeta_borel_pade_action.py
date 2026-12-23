@@ -33,7 +33,7 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 220
+WORK_DPS = 220
 
 
 def _find_repo_root():
@@ -95,6 +95,11 @@ def pade_denominator_roots(c, M):
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
     assertions = []
 
     def check(name, passed):

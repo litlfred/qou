@@ -1,4 +1,4 @@
-import FothLeitner2003.RankClassification
+import FothLeitner2003.LeafRank
 import Mathlib.Algebra.Quaternion
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -29,8 +29,8 @@ Bruhat cell of the transposition `(1 2)`.
   product of quaternion matrices. It fixes the `(1,2)` real direction, scales its three imaginary
   directions by `c² − s²`, and rotates the `(1,3)` and `(2,3)` blocks into each other.
 * `aleph c s` is `Ad_h Λ − Λ` projected, built from `phi`.
-* `rank_aleph_eq_twelve`: over any field, the rank is `12`, the whole tangent space,
-  as soon as two explicit polynomials in `c, s` do not vanish; in an ordered field this is
+* `rank_aleph_eq_twelve`: over any commutative ring, the rank is `12`, that of the whole tangent
+  space, as soon as two explicit polynomials in `c, s` are nonzerodivisors; in an ordered ring this is
   `c s ≠ 0` (`rank_aleph_eq_twelve_of_ordered`).
 
 So at `θ ∉ (π/2)ℤ` the leaf through `Σ f_{1,2}(A)` is open, not the 4-dimensional cell.
@@ -46,8 +46,9 @@ Lean pair"). Bean `qou-skf0`.
 namespace FothLeitner2003.LeavesErratum
 
 open CliffordAlgebra Quaternion
+open scoped nonZeroDivisors
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /- Aliases for the contraction identities, stated before the local notation `ιE` below
 (that notation makes `ι` a token prefix, which breaks parsing of `cl_ι` names). -/
@@ -230,62 +231,55 @@ lemma cW3 (c s : K) : RankClassification.contrVec (aleph c s) (ec 0) (ec 1) (ec 
 
 /-! ### The rank is 12 -/
 
-/-- If `u₁ = p a + q b` and `u₂ = -q a + p b` lie in `S` and `p² + q² ≠ 0`, so do `a, b`. -/
-lemma pair_mem (S : Submodule K (V K)) (p q : K) (hpq : p ^ 2 + q ^ 2 ≠ 0) (a b : V K)
-    (h1 : p • a + q • b ∈ S) (h2 : (-q) • a + p • b ∈ S) : a ∈ S ∧ b ∈ S := by
-  have ha : a = (p ^ 2 + q ^ 2)⁻¹ • (p • (p • a + q • b) - q • ((-q) • a + p • b)) := by
-    have : p • (p • a + q • b) - q • ((-q) • a + p • b) = (p ^ 2 + q ^ 2) • a := by module
-    rw [this, smul_smul, inv_mul_cancel₀ hpq, one_smul]
-  have hb : b = (p ^ 2 + q ^ 2)⁻¹ • (q • (p • a + q • b) + p • ((-q) • a + p • b)) := by
-    have : q • (p • a + q • b) + p • ((-q) • a + p • b) = (p ^ 2 + q ^ 2) • b := by module
-    rw [this, smul_smul, inv_mul_cancel₀ hpq, one_smul]
-  constructor
-  · rw [ha]; exact S.smul_mem _ (S.sub_mem (S.smul_mem _ h1) (S.smul_mem _ h2))
-  · rw [hb]; exact S.smul_mem _ (S.add_mem (S.smul_mem _ h1) (S.smul_mem _ h2))
-
-/-- **The rank of `ℵ` at `Σ f_{1,2}(A)` is `12`** whenever `P² + Q² ≠ 0` and `L ≠ 0`. -/
-theorem rank_aleph_eq_twelve (c s : K) (hPQ : P c s ^ 2 + Q c s ^ 2 ≠ 0) (hL : L c s ≠ 0) :
-    RankClassification.rank (aleph c s) = 12 := by
+/-- **The rank of `ℵ` at `Σ f_{1,2}(A)` is `12`** whenever `P² + Q²` and `L` are
+nonzerodivisors. -/
+theorem rank_aleph_eq_twelve [Nontrivial K] (c s : K) (hPQ : P c s ^ 2 + Q c s ^ 2 ∈ K⁰)
+    (hL : L c s ∈ K⁰) : RankClassification.rank (aleph c s) = 12 := by
   set S := RankClassification.contrSpan (aleph c s) with hS
   have mem : ∀ α β γ, RankClassification.contrVec (aleph c s) α β γ ∈ S :=
     fun α β γ => Submodule.subset_span ⟨(α, β, γ), rfl⟩
+  set D := P c s ^ 2 + Q c s ^ 2 with hD
   have hneg : ∀ (r : K) (v : V K), (-r) • v ∈ S → r • v ∈ S := fun r v h => by
     simpa using S.neg_mem h
-  have hunit : ∀ (r : K) (v : V K), r ≠ 0 → r • v ∈ S → v ∈ S := fun r v hr h => by
-    simpa [smul_smul, inv_mul_cancel₀ hr] using S.smul_mem r⁻¹ h
-  have hPQ' : (-P c s) ^ 2 + (-Q c s) ^ 2 ≠ 0 := by simpa using hPQ
-  have hPQ'' : P c s ^ 2 + (-Q c s) ^ 2 ≠ 0 := by simpa using hPQ
-  have h0 := hunit _ _ (neg_ne_zero.mpr hL) (cW0 c s ▸ mem _ _ _)
-  have h1 := hunit _ _ hL (cW1 c s ▸ mem _ _ _)
-  have h2 := hunit _ _ (neg_ne_zero.mpr hL) (cW2 c s ▸ mem _ _ _)
-  have h3 := hunit _ _ hL (cW3 c s ▸ mem _ _ _)
-  obtain ⟨h4, h8⟩ := pair_mem S (P c s) (Q c s) hPQ _ _ (cA0 c s ▸ mem _ _ _)
+  have hneg2 : ∀ (r t : K) (u v : V K), (-r) • u + (-t) • v ∈ S → r • u + t • v ∈ S :=
+    fun r t u v h => by
+      have := S.neg_mem h
+      rwa [neg_add, neg_smul, neg_smul, neg_neg, neg_neg] at this
+  have hl : ∀ v : V K, L c s • v ∈ S → (D * L c s) • v ∈ S := fun v h => by
+    rw [← smul_smul]; exact S.smul_mem _ h
+  have hd : ∀ v : V K, D • v ∈ S → (D * L c s) • v ∈ S := fun v h => by
+    rw [mul_comm, ← smul_smul]; exact S.smul_mem _ h
+  have h0 := hl _ (hneg _ _ (cW0 c s ▸ mem _ _ _))
+  have h1 := hl _ (cW1 c s ▸ mem _ _ _)
+  have h2 := hl _ (hneg _ _ (cW2 c s ▸ mem _ _ _))
+  have h3 := hl _ (cW3 c s ▸ mem _ _ _)
+  obtain ⟨h4, h8⟩ := LeafRank.pair_mem S (P c s) (Q c s) _ _ (cA0 c s ▸ mem _ _ _)
     (cB0 c s ▸ mem _ _ _)
-  obtain ⟨h5, h9⟩ := pair_mem S (-P c s) (-Q c s) hPQ' _ _ (cA1 c s ▸ mem _ _ _)
-    (by have := mem (ec 8) (ec 10) (ec 11); rw [cB1] at this; simpa using this)
-  obtain ⟨h6, h10⟩ := pair_mem S (P c s) (Q c s) hPQ _ _ (cA2 c s ▸ mem _ _ _)
+  obtain ⟨h5, h9⟩ := LeafRank.pair_mem S (P c s) (Q c s) _ _
+    (hneg2 _ _ _ _ (cA1 c s ▸ mem _ _ _))
+    (hneg2 _ _ _ _ (by rw [neg_neg]; exact cB1 c s ▸ mem _ _ _))
+  obtain ⟨h6, h10⟩ := LeafRank.pair_mem S (P c s) (Q c s) _ _ (cA2 c s ▸ mem _ _ _)
     (cB2 c s ▸ mem _ _ _)
-  obtain ⟨h7, h11⟩ := pair_mem S (-P c s) (-Q c s) hPQ' _ _ (cA3 c s ▸ mem _ _ _)
-    (by have := mem (ec 8) (ec 9) (ec 10); rw [cB3] at this; simpa using this)
-  have htop : S = ⊤ := by
-    rw [eq_top_iff, ← (Pi.basisFun K (Fin 12)).span_eq, Submodule.span_le]
-    rintro _ ⟨i, rfl⟩
-    have hb : ∀ i, (Pi.basisFun K (Fin 12)) i = e i := fun i => by simp [e]
-    rw [hb]
+  obtain ⟨h7, h11⟩ := LeafRank.pair_mem S (P c s) (Q c s) _ _
+    (hneg2 _ _ _ _ (cA3 c s ▸ mem _ _ _))
+    (hneg2 _ _ _ _ (by rw [neg_neg]; exact cB3 c s ▸ mem _ _ _))
+  have hfull : LeafRank.Full S := by
+    refine LeafRank.full_of_e (d := D * L c s) (Submonoid.mul_mem _ hPQ hL) fun i => ?_
     fin_cases i
-    exacts [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11]
-  show Module.finrank K S = 12
-  rw [htop, finrank_top, Module.finrank_fin_fun]
+    exacts [h0, h1, h2, h3, hd _ h4, hd _ h5, hd _ h6, hd _ h7, hd _ h8, hd _ h9, hd _ h10,
+      hd _ h11]
+  exact hfull.finrank_eq.trans (Module.finrank_fin_fun K)
 
-/-- In an ordered field with `c² + s² = 1`, the rank is `12` exactly off the Weyl points
+/-- In an ordered commutative ring with `c² + s² = 1`, the rank is `12` exactly off the Weyl points
 `c s = 0`. -/
-theorem rank_aleph_eq_twelve_of_ordered {F : Type*} [Field F] [LinearOrder F]
+theorem rank_aleph_eq_twelve_of_ordered {F : Type*} [CommRing F] [LinearOrder F]
     [IsStrictOrderedRing F] (c s : F) (hcs : c ^ 2 + s ^ 2 = 1) (hc : c ≠ 0) (hs : s ≠ 0) :
     RankClassification.rank (aleph c s) = 12 := by
   have hP : P c s = 2 * c ^ 2 * s ^ 2 := by
     simp only [P]; linear_combination (-(c ^ 2 + s ^ 2) - 1) * hcs
   have hPpos : 0 < P c s := by rw [hP]; positivity
-  apply rank_aleph_eq_twelve
+  refine rank_aleph_eq_twelve c s (mem_nonZeroDivisors_of_ne_zero ?_)
+    (mem_nonZeroDivisors_of_ne_zero ?_)
   · nlinarith [sq_nonneg (Q c s), pow_pos hPpos 2]
   · have hd : c ^ 2 - s ^ 2 = 1 - 2 * s ^ 2 := by linear_combination hcs
     have hs2 : 0 < s ^ 2 := by positivity

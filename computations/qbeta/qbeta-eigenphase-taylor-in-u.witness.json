@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T05:48:33.176017+00:00",
-  "commitSha": "4b8e9da0cb19fd168ef78cf021eea2eb0232f658",
+  "computedAt": "2026-12-23T09:42:55.506613+00:00",
+  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "assertions": [
     {
       "name": "eigenphase_u_series_extracted",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24826,
+  "durationMs": 105714,
   "computation": "qbeta-eigenphase-taylor-in-u",
   "scriptFile": "qbeta_eigenphase_taylor_in_u.py",
-  "scriptHash": "652afea56f40",
-  "scriptCommitSha": "4b8e9da0cb19fd168ef78cf021eea2eb0232f658",
+  "scriptHash": "88f39876ceab",
+  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -103,12 +103,12 @@
         {
           "anchor": "m_p-pin",
           "eigenphase_N1_minus_1_over_u2": "-13.79677573",
-          "empirical_c3": -1.760454858332441
+          "empirical_c3": "-1.76045485833244113729941248537926622785094931697142931455447"
         },
         {
           "anchor": "muon-pin",
           "eigenphase_N1_minus_1_over_u2": "-13.79677239",
-          "empirical_c3": -2.02020023502
+          "empirical_c3": "-2.02020023502000000000000000000000000000000000000000000000000"
         }
       ],
       "empirical_c2": "-1.0"
