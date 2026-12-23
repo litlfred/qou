@@ -13,6 +13,8 @@ from `U` for every `g ≠ 1`. The orbit map is injective on `U`, continuous and 
 homeomorphically onto the open set `π(U)`, and `π⁻¹(π(U))` is the disjoint union of the
 translates `g • U`. Sending `z` to `(π z, g)`, where `g` is the one element with `g⁻¹ • z ∈ U`,
 is then a homeomorphism `π⁻¹(π(U)) ≃ π(U) × G` over `π(U)`.
+
+Archimedean step: T3 isCoveringMap_quotient_of_free
 -/
 
 set_option autoImplicit false

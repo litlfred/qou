@@ -16,6 +16,8 @@ first case `f` is the identity near `p`, hence everywhere by the identity theore
 every fixed point is isolated, and a point that is not fixed has a neighbourhood of points that
 are not fixed, by continuity. On a compact `M` the fixed points form a closed discrete set, hence
 a finite one.
+
+Archimedean step: T3 fixedPoints_isolated_finite
 -/
 
 set_option autoImplicit false
@@ -35,7 +37,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘
 surface has isolated fixed points, and finitely many when the surface is compact. -/
 theorem fixedPoints_isolated_finite [T2Space M] [ConnectedSpace M] {f : M → M}
     (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) (hne : f ≠ id) :
-    (∀ p : M, ∀ᶠ x in 𝓝[≠] p, f x ≠ x) ∧ (CompactSpace M → (fixedPoints f).Finite) := by
+    (∀ p : M, Filter.Eventually (fun x => f x ≠ x) (𝓝[≠] p)) ∧
+      (CompactSpace M → (fixedPoints f).Finite) := by
   have hfc : Continuous f := hf.continuous
   -- the local dichotomy at a fixed point, read in a chart
   have local_ : ∀ p : M, f p = p → (∀ᶠ x in 𝓝 p, f x = x) ∨ (∀ᶠ x in 𝓝 p, x ≠ p → f x ≠ x) := by

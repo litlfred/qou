@@ -1,6 +1,6 @@
 import QOU.Transcendental.BringsSurface.IsolatedFixedPoints
 import QOU.Transcendental.MathlibExt.FreeQuotientCovering
-import Mathlib.Tactic.Group
+import MathlibExt.SingularSet
 
 /-!
 # The regular locus of a finite holomorphic action is a covering of its quotient
@@ -16,6 +16,11 @@ holomorphic maps. Its *singular set* `S` is the set of points fixed by some `g �
   fixed by the conjugate `h⁻¹ g h ≠ 1`;
 * `G` acts freely on the regular locus by definition, so its orbit map onto `(M \ S)/G` is a
   covering map (`MathlibExt.FreeQuotientCovering.isCoveringMap_quotient_of_free`).
+
+The singular set and the action on the regular locus are algebraic and live in
+`MathlibExt.SingularSet`.
+
+Archimedean step: T3 regularLocus_covering
 -/
 
 set_option autoImplicit false
@@ -24,36 +29,12 @@ noncomputable section
 
 namespace QOU.BringsSurface.RegularLocusCovering
 
-open Set Function
+open Set Function MathlibExt.SingularSet
 open scoped Manifold
 
 universe u v
 
 variable (G : Type v) (M : Type u) [Group G] [MulAction G M]
-
-/-- The singular set: the points fixed by some non-identity element. -/
-def singularSet : Set M := {x | ∃ g : G, g ≠ 1 ∧ g • x = x}
-
-/-- The regular locus is invariant. -/
-theorem smul_mem_singularSet_iff (h : G) (x : M) :
-    h • x ∈ singularSet G M ↔ x ∈ singularSet G M := by
-  constructor
-  · rintro ⟨g, hg, hgx⟩
-    refine ⟨h⁻¹ * g * h, fun h1 => hg ?_, ?_⟩
-    · have e : g = h * (h⁻¹ * g * h) * h⁻¹ := by group
-      rw [e, h1]; group
-    · rw [mul_smul, mul_smul, hgx, inv_smul_smul]
-  · rintro ⟨g, hg, hgx⟩
-    refine ⟨h * g * h⁻¹, fun h1 => hg ?_, ?_⟩
-    · have e : g = h⁻¹ * (h * g * h⁻¹) * h := by group
-      rw [e, h1]; group
-    · rw [mul_smul, mul_smul, inv_smul_smul, hgx]
-
-/-- The action of `G` on the regular locus `M \ S`. -/
-def regularAction : MulAction G ↥(singularSet G M)ᶜ where
-  smul g x := ⟨g • x.1, fun h => x.2 ((smul_mem_singularSet_iff G M g x.1).1 h)⟩
-  one_smul x := Subtype.ext (one_smul G x.1)
-  mul_smul g h x := Subtype.ext (mul_smul g h x.1)
 
 variable [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(ℂ) 1 M]
 

@@ -5821,7 +5821,6 @@ import QOU.Transcendental.MathlibExt.BorelWatsonSector.SectorCpowMapsTo
 import QOU.Transcendental.MathlibExt.BorelWatsonSector.AnalyticAtCpowConst
 import QOU.Transcendental.MathlibExt.BorelWatsonShift
 import QOU.Transcendental.MathlibExt.BorelWatsonUniqueness
-import QOU.Transcendental.MathlibExt.CoveringMonodromy
 import QOU.Transcendental.MathlibExt.FreeQuotientCovering
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff.TendstoQIntAtTop
