@@ -4,10 +4,6 @@ export default proposition({
   label: "prop:flw-jones-wenzl-density",
   title:
     "Irreducible Jones--Wenzl summand density of the root-of-unity braid representation",
-  provedIn: {
-    cite: "freedman-larsen-wang2002",
-    locator: "Thm. 0.1 (simulation of circuits in freedman2003, §2)",
-  },
   lean: {
     ref: "qou:QOU.PathTower.flw_jones_wenzl_density",
     validation: "leanok",
@@ -28,7 +24,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "Lean (bean qou-flwd): QOU.PathTower.flw_jones_wenzl_density (QOU/Transcendental/InformationTheory/BraidDensity/Density.lean) proves all four items with no premise. The summands W_λ are defined by their path bases, since V^{⊗n} is not semisimple at a root of unity. Density holds for the image itself, not only up to scalars. The old item 3 gave the length O(N polylog(1/ε)) without saying what the constant depends on. It is now item 3 (one fixed summand, no dependence on the number of gates) and item 4 (constants that hold for every number of qubits, length C N (1 + log(N/ε))^d with N = mT).",
+      body: "Lean (bean qou-flwd): QOU.PathTower.flw_jones_wenzl_density (QOU/Transcendental/InformationTheory/BraidDensity/Density.lean) proves all four items with no premise, so `provedIn` is removed; the result is due to Freedman, Larsen and Wang 2002, Thm. 0.1, and the simulation of circuits to Freedman, Kitaev, Larsen and Wang 2003, §2. The summands W_λ are defined by their path bases, since V^{⊗n} is not semisimple at a root of unity. Density holds for the image itself, not only up to scalars. The old item 3 gave the length O(N polylog(1/ε)) without saying what the constant depends on. It is now item 3 (one fixed summand, no dependence on the number of gates) and item 4 (constants that hold for every number of qubits, length C N (1 + log(N/ε))^d with N = mT).",
     },
     {
       kind: "status",

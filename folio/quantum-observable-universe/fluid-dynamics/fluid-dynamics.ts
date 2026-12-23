@@ -106,6 +106,8 @@ export default chapter({
         "intro-ns-obstruction-tower-mtc",
         "observable-mtc-braiding-intro",
         "observable-mtc",
+        "observable-mtc-modular",
+        "observable-mtc-modular-proof",
         "observable-mtc-remark",
         "observable-mtc-braiding",
         "bn-mtc-action",
