@@ -71,6 +71,7 @@ Directory `QOU/Transcendental/MassTheory/FormCTwoLoopIndependence/`, and
 | second positive solution | `formC_second_root` |
 | no smooth invariant extension | `deltaB3_no_even_extension`, `formCCoeff_no_even_extension` |
 | odd and even parts | `deltaB3_eq_odd_add_even`, `evenPart_neg`, `evenPart_hasDerivAt` |
+| both series as located cuts, with explicit rates | `evenPart_convergesTo`, `modeSlot_convergesTo` |
 | mode count | `modeSlot_bose`, `modeSlot_qplane`, `modeSlot_fermi_lt`, `formC_excludes_two_modes_and_fermi` |
 
 ## Literature and earlier audits

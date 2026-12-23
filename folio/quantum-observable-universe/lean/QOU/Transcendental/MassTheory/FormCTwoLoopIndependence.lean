@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.EvenPartConvergesTo
+import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.ModeSlotConvergesTo
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.FormCSecondRoot
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.FormCCoeffNoEvenExtension
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.FormCExcludesTwoModesAndFermi
