@@ -499,6 +499,7 @@ import MathlibExt.ShiftRecurrence
 import MathlibExt.EulerCharExactSequence
 import MathlibExt.LinearSimplices
 import MathlibExt.MayerVietorisChains
+import MathlibExt.RelativeChains
 import MathlibExt.ProjectiveFrame
 import MathlibExt.SimplicialHomotopyChain
 import MathlibExt.SingularHomotopyInvariance
@@ -5653,6 +5654,7 @@ import QOU.Transcendental.MathlibExt.BesselAiryReal.OneLeGammaOfTwoLe
 import QOU.Transcendental.MathlibExt.LinearSimplexContinuity
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.SingularAffine
+import QOU.Transcendental.MathlibExt.SingularExcision
 import QOU.Transcendental.MathlibExt.SingularLebesgue
 import QOU.Transcendental.MathlibExt.StdSimplexCompact
 import QOU.Transcendental.MathlibExt.WatsonFCC
