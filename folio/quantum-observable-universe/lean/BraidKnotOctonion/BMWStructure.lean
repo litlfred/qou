@@ -94,7 +94,8 @@ lemma sandwich : pair K t e j * pair K t e i * pair K t e j ≤
   have ti : t i ∈ P := pair_le_tower hi (t_mem_pair i)
   have ei : e i ∈ P := pair_le_tower hi (e_mem_pair i)
   have o : (1 : A) ∈ P := (tower K t e j).one_mem
-  have inv : t i - z • 1 + z • e i ∈ P := P.add_mem (P.sub_mem ti (P.smul_mem z o)) (P.smul_mem z ei)
+  have inv : t i - z • 1 + z • e i ∈ P :=
+    P.add_mem (P.sub_mem ti (P.smul_mem z o)) (P.smul_mem z ei)
   have tj := t_mem_pair (K := K) (t := t) (e := e) j
   have ej := e_mem_pair (K := K) (t := t) (e := e) j
   have mk {a g b : A} (ha : a ∈ P) (hg : g ∈ pair K t e j) (hb : b ∈ P) :
@@ -129,7 +130,8 @@ lemma commute_tower {j : Fin m} {k : ℕ} (hk : k < j) {g x : A} (hg : g ∈ pai
   have hgen : ∀ i : Fin m, (i : ℕ) < k → Commute g (t i) ∧ Commute g (e i) := by
     intro i hi
     have h2 : (i : ℕ) + 2 ≤ j := by omega
-    refine Submodule.span_induction (p := fun g _ => Commute g (t i) ∧ Commute g (e i)) ?_ ?_ ?_ ?_ hg
+    refine Submodule.span_induction (p := fun g _ => Commute g (t i) ∧ Commute g (e i))
+      ?_ ?_ ?_ ?_ hg
     · rintro _ (rfl | rfl)
       · exact ⟨(H.tt_far i j h2).symm, (H.et_far i j h2).symm⟩
       · exact ⟨(H.te_far i j h2).symm, (H.ee_far i j h2).symm⟩
