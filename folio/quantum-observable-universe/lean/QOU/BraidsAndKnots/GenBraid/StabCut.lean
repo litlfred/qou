@@ -315,6 +315,15 @@ lemma lN_get_of_eq {i q r : ℕ} (hi : i = q * (KS w b + 5) + r) (hr : r < KS w 
     (lN w b)[i] = (B1 w b).pt (((B1 w b).perm ^ q) nLo) r 0 := by
   subst hi; exact lN_get w b hr h
 
+/-- **The pieces other than the arc of `Q` and the strip of `N`.** -/
+def WS : Set (Fin 3 → ℝ) :=
+  {z | ∃ (p : Fin (k + 2)) (kk : ℕ) (u : ℝ), kk < KS w b + 5 ∧ u ∈ Icc (0 : ℝ) 1 ∧
+    (p ≠ nN ∨ KS w b ≤ kk) ∧ (p ≠ qS w ∨ kk < KS w b) ∧ (B1 w b).pt p kk u = z}
+
+lemma WS_subset_fS : WS w b ⊆ fS w b := by
+  rintro z ⟨p, kk, u, h1, h2, h3, h4, rfl⟩
+  exact piece_mem_fanSets w b p h1 h2 h3 h4
+
 /-- **The other strands of the link are not those of the kink.** -/
 lemma rest_strand_ne {a : Fin (reps (B1 w b).perm).card} (ha : a ≠ mS w b) (q : ℕ) :
     ((B1 w b).perm ^ q) (repOf (B1 w b).perm a) ≠ nN ∧
@@ -336,7 +345,7 @@ lemma rest_strand_ne {a : Fin (reps (B1 w b).perm).card} (ha : a ≠ mS w b) (q 
   · intro e; rw [e] at h0; exact key ((h0.trans hQ).trans hN)
 
 /-- **The rest of the link lies in the four sets.** -/
-lemma rest_subset : (LS w b).rest (mS w b) ⊆ fS w b := by
+lemma rest_subsetW : (LS w b).rest (mS w b) ⊆ WS w b := by
   intro z hz
   simp only [rest, mem_iUnion, exists_prop] at hz
   obtain ⟨a, ha, hz⟩ := hz
@@ -344,7 +353,9 @@ lemma rest_subset : (LS w b).rest (mS w b) ⊆ fS w b := by
   obtain ⟨e, he⟩ := mem_iUnion.1 hz
   obtain ⟨u, hu, rfl⟩ := GenBraidZ.edge_comp_subset _ _ e he
   obtain ⟨h1, h2⟩ := rest_strand_ne w b ha (e.val / (KS w b + 5))
-  exact piece_mem_fanSets w b _ (Nat.mod_lt _ (by omega)) hu (Or.inl h1) (Or.inl h2)
+  exact ⟨_, _, _, Nat.mod_lt _ (by omega), hu, Or.inl h1, Or.inl h2, rfl⟩
+
+lemma rest_subset : (LS w b).rest (mS w b) ⊆ fS w b := (rest_subsetW w b).trans (WS_subset_fS w b)
 
 /-- **The run of the kink**: the arc of `Q` and the strip of `N`. -/
 lemma run_vert {T R : ℕ}
@@ -373,9 +384,9 @@ lemma divmod_of_eq {i q r M : ℕ} (h : i = q * M + r) (hr : r < M) : i / M = q 
   exact ⟨rfl, rfl⟩
 
 /-- **The path left after the run lies in the four sets.** -/
-lemma path_subset {T R : ℕ}
+lemma path_subsetW {T R : ℕ}
     (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5)) :
-    pathCarrier (((lN w b).rotate R).take (T + 6)) ⊆ fS w b := by
+    pathCarrier (((lN w b).rotate R).take (T + 6)) ⊆ WS w b := by
   have hP := two_le_period w b
   intro z hz
   have hz' := Polygon.pathCarrier_rotate_take ((B1 w b).comp (B1 w b).perm nLo) R (T + 6) hz
@@ -389,7 +400,7 @@ lemma path_subset {T R : ℕ}
     ring
   show (B1 w b).pt (((B1 w b).perm ^ (((j + R) % (((B1 w b).comp (B1 w b).perm nLo).n + 1)) /
     (KS w b + 5))) nLo) (((j + R) % (((B1 w b).comp (B1 w b).perm nLo).n + 1)) % (KS w b + 5)) u ∈
-    fS w b
+    WS w b
   rw [hN]
   set X := (period (B1 w b).perm nLo - 2) * (KS w b + 5) with hX
   rcases lt_or_ge j 5 with hj | hj
@@ -401,8 +412,8 @@ lemma path_subset {T R : ℕ}
         have e : period (B1 w b).perm nLo - 1 = (period (B1 w b).perm nLo - 2) + 1 := by omega
         rw [e, add_mul, one_mul, ← hX, hR, hT]; ring) (by omega)
     rw [hi, hq, hr, pow_period_sub_one]
-    exact piece_mem_fanSets w b nN (by simp only [KS]; omega) hu (Or.inr (by simp only [KS]; omega))
-      (Or.inl (qS_ne_nN w).symm)
+    exact ⟨nN, _, _, by simp only [KS]; omega, hu, Or.inr (by simp only [KS]; omega),
+      Or.inl (qS_ne_nN w).symm, rfl⟩
   · -- the passes before `N`
     have hi : (j + R) % (X + 2 * (KS w b + 5)) = j - 5 := by
       rw [show j + R = (j - 5) + (X + 2 * (KS w b + 5)) by omega, Nat.add_mod_right,
@@ -420,10 +431,15 @@ lemma path_subset {T R : ℕ}
     have hr := Nat.mod_lt i (show 0 < KS w b + 5 by omega)
     rcases lt_or_eq_of_le hql with hlt | heq
     · obtain ⟨h1, h2⟩ := pow_ne_of_lt w b hlt
-      exact piece_mem_fanSets w b _ hr hu (Or.inl h1) (Or.inl h2)
+      exact ⟨_, _, _, hr, hu, Or.inl h1, Or.inl h2, rfl⟩
     · rw [heq, pow_period_sub_two]
       rw [heq, ← hX] at hdm
-      exact piece_mem_fanSets w b _ hr hu (Or.inl (qS_ne_nN w)) (Or.inr (by simp only [KS] at *; omega))
+      exact ⟨_, _, _, hr, hu, Or.inl (qS_ne_nN w), Or.inr (by simp only [KS] at *; omega), rfl⟩
+
+lemma path_subset {T R : ℕ}
+    (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5)) :
+    pathCarrier (((lN w b).rotate R).take (T + 6)) ⊆ fS w b :=
+  (path_subsetW w b hT hR).trans (WS_subset_fS w b)
 
 /-- **The fan.** The lifted closure reaches the component through the crossing with the arc of
 `Q` and the strip of `N` cut away: the list from the start of the arc of `N` round to the start
@@ -481,6 +497,143 @@ theorem reaches_fan {T R : ℕ}
     exact path_subset w b hT hR
 
 end FanStep
+
+/-! ## Near the last slab -/
+
+section Near
+
+open GenBraid (period)
+
+lemma strip_coords (p : Fin (k + 2)) {kk : ℕ} (hA : kk < KS w b) (u : ℝ) :
+    (B1 w b).pt p kk u 0 = ((kk : ℝ) + u) / 2 ∧
+    (B1 w b).pt p kk u 1 = (1 - u) * (stabPos w b 1 p kk).1 + u * (stabPos w b 1 p (kk + 1)).1 ∧
+    (B1 w b).pt p kk u 2 = (1 - u) * (stabPos w b 1 p kk).2 + u * (stabPos w b 1 p (kk + 1)).2 := by
+  have hyz := stabBraid_lerpYZ w b one_mem_Icc p ⟨kk, hA⟩ u
+  refine ⟨?_, by rw [GenBraidZ.pt_strip_one _ p hA, hyz], by rw [GenBraidZ.pt_strip_two _ p hA, hyz]⟩
+  rw [GenBraidZ.pt_strip_zero _ p hA]
+  show (1 - u) * (((Fin.castSucc (⟨kk, hA⟩ : Fin _)).val : ℝ) / 2) +
+    u * (((Fin.succ (⟨kk, hA⟩ : Fin _)).val : ℝ) / 2) = _
+  simp; ring
+
+lemma arc_coords (p : Fin (k + 2)) {kk : ℕ} (hA : ¬ kk < KS w b) (u : ℝ) :
+    (B1 w b).pt p kk u 0 =
+      (closureRect ((w.length : ℝ) + 1) (lvl ((B1 w b).perm p)) (kk - KS w b) u).1 ∧
+    (B1 w b).pt p kk u 1 =
+      (closureRect ((w.length : ℝ) + 1) (lvl ((B1 w b).perm p)) (kk - KS w b) u).2 ∧
+    (B1 w b).pt p kk u 2 = (B1 w b).ζ ((B1 w b).perm p) := by
+  refine ⟨?_, ?_, GenBraidZ.pt_arc_two _ p hA u⟩
+  · rw [GenBraidZ.pt_arc_zero _ p hA, B1_x_last]
+  · rw [GenBraidZ.pt_arc_one _ p hA, B1_x_last]
+
+lemma B1_perm_eq_nLo_iff (p : Fin (k + 2)) : (B1 w b).perm p = nLo ↔ p = nN := by
+  constructor
+  · intro h; exact (B1 w b).perm.injective (h.trans (B1_perm_nN w b).symm)
+  · rintro rfl; exact B1_perm_nN w b
+
+/-- An old strand off the crossing stays at `y ≥ -k` on the last slab. -/
+lemma other_y {p : Fin (k + 2)} (hp : p ≠ nN) (hq : p ≠ qS w) {i : ℕ} (hi : i ≤ 2) :
+    (stabPos w b 1 p (2 * w.length + i)).1 = -lvl (endOld w p) ∧
+      -(k : ℝ) ≤ -lvl (endOld w p) := by
+  have hq' : endOld w p ≠ nLo := fun h => hq ((eq_qS_iff w p).2 h)
+  refine ⟨by rw [stabPos_other w b 1 hp hq' i hi], ?_⟩
+  have := lvl_le_of_ne hq' (endOld_ne_nN w hp)
+  linarith
+
+lemma qS_eq_of_nil (h : w = []) : qS w = nLo := by
+  subst h
+  apply (endPerm (inclW ([] : BraidWord (k + 1)))).injective
+  rw [show endPerm (inclW ([] : BraidWord (k + 1))) (qS []) = nLo from endOld_qS []]
+  simp [endPerm, prefixPerm, inclW]
+
+/-- **Near the last slab, below `y = -k`, the pieces are the end of `N`'s arc start or the last
+two pieces of `Q`.** -/
+theorem near_points {z : Fin 3 → ℝ} (hz : z ∈ WS w b) (h0 : (w.length : ℝ) ≤ z 0)
+    (h0' : z 0 ≤ (w.length : ℝ) + 1) (h1 : z 1 < -(k : ℝ)) :
+    z = (B1 w b).pt nN (KS w b) 0 ∨
+      (∃ u ∈ Icc (0 : ℝ) 1, z = (B1 w b).pt (qS w) (2 * w.length) u) ∨
+      (∃ u ∈ Icc (0 : ℝ) 1, z = (B1 w b).pt (qS w) (2 * w.length + 1) u) := by
+  obtain ⟨p, kk, u, hkk, hu, hN, hQ, rfl⟩ := hz
+  have hK := KS_eq w b
+  obtain ⟨hu0, hu1⟩ := hu
+  have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have hL0 : (0 : ℝ) ≤ w.length := Nat.cast_nonneg _
+  by_cases hA : kk < KS w b
+  · have hp : p ≠ nN := hN.resolve_right (by omega)
+    obtain ⟨c0, c1, -⟩ := strip_coords w b p hA u
+    rw [c0] at h0 h0'
+    rw [c1] at h1
+    rcases lt_or_ge kk (2 * w.length) with hlt | hge
+    · -- the right end of the slab before: `kk = 2L - 1`, `u = 1`
+      have hkk1 : (kk : ℝ) + 1 ≤ 2 * w.length := by exact_mod_cast hlt
+      have hu' : u = 1 := by linarith
+      have hk' : kk + 1 = 2 * w.length := by
+        have : (2 * w.length : ℝ) ≤ kk + 1 := by linarith
+        have : 2 * w.length ≤ kk + 1 := by exact_mod_cast this
+        omega
+      subst hu'
+      have e1 := (B1 w b).pt_one_succ p (k := kk) (by simp only [KS] at hA; omega)
+      rw [hk'] at e1
+      rw [e1]
+      by_cases hq : p = qS w
+      · subst hq; exact Or.inr (Or.inl ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩)
+      · exfalso
+        obtain ⟨e, hle⟩ := other_y w b hp hq (i := 0) (by norm_num)
+        rw [Nat.add_zero] at e
+        rw [hk', e] at h1
+        linarith
+    · obtain ⟨i, rfl⟩ : ∃ i, kk = 2 * w.length + i := ⟨kk - 2 * w.length, by omega⟩
+      have hi : i ≤ 1 := by omega
+      by_cases hq : p = qS w
+      · subst hq
+        interval_cases i
+        · exact Or.inr (Or.inl ⟨u, ⟨hu0, hu1⟩, by simp only [Nat.add_zero]⟩)
+        · exact Or.inr (Or.inr ⟨u, ⟨hu0, hu1⟩, rfl⟩)
+      · exfalso
+        obtain ⟨e, hle⟩ := other_y w b hp hq (i := i) (by omega)
+        obtain ⟨e', -⟩ := other_y w b hp hq (i := i + 1) (by omega)
+        rw [Nat.add_assoc, e, e'] at h1
+        nlinarith
+  · have hp : p ≠ qS w := hQ.resolve_right hA
+    obtain ⟨c0, c1, -⟩ := arc_coords w b p hA u
+    rw [c0] at h0 h0'
+    rw [c1] at h1
+    have hj : kk - KS w b < 5 := by simp only [KS] at *; omega
+    have hl1 := one_le_lvl ((B1 w b).perm p)
+    have hpN : (B1 w b).perm p ≠ nN := fun h => hp ((B1_perm_eq_nN_iff w b p).1 h)
+    -- the level of the arc
+    have hlev : p ≠ nN → lvl ((B1 w b).perm p) ≤ k := fun h =>
+      lvl_le_of_ne (fun e => h ((B1_perm_eq_nLo_iff w b p).1 e)) hpN
+    obtain ⟨j, hjdef⟩ : ∃ j, j = kk - KS w b := ⟨_, rfl⟩
+    rw [← hjdef] at h0 h0' h1 hj
+    interval_cases j
+    · simp only [closureRect] at h0 h0' h1
+      by_cases hpn : p = nN
+      · subst hpn
+        have hu' : u = 0 := by nlinarith
+        subst hu'
+        left
+        rw [show kk = KS w b by omega]
+      · have := hlev hpn; linarith
+    · simp only [closureRect] at h0'; linarith
+    · simp only [closureRect] at h1; linarith
+    · simp only [closureRect] at h0; linarith
+    · simp only [closureRect] at h0 h1
+      by_cases hpn : p = nN
+      · subst hpn
+        rw [B1_perm_nN, lvl_nLo] at h0
+        have hL : (w.length : ℝ) = 0 := by nlinarith
+        have hu' : u = 1 := by nlinarith
+        have hw : w = [] := List.eq_nil_of_length_eq_zero (by exact_mod_cast hL)
+        subst hu'
+        have e1 := (B1 w b).pt_one_last nN
+        rw [show kk = 2 * (stabW w b).length + 4 by simp only [KS] at *; omega, e1, B1_perm_nN,
+          ← qS_eq_of_nil w hw]
+        refine Or.inr (Or.inl ⟨0, ⟨le_rfl, zero_le_one⟩, ?_⟩)
+        have : 2 * w.length = 0 := by simp [hw]
+        rw [this]
+      · have := hlev hpn; linarith
+
+end Near
 
 end GenBraid
 
