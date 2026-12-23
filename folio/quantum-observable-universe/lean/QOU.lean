@@ -1288,6 +1288,7 @@ import MathlibExt.DualQuasiBialgebra.ComeasuringExamples
 import MathlibExt.DualQuasiBialgebra.ComoduleTensor
 import MathlibExt.DualQuasiBialgebra.ComoduleCategory
 import MathlibExt.DualQuasiBialgebra.NoAntipode
+import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
 import MathlibExt.FibrePowers
 import MathlibExt.FreeSubgroupFiniteIndex
 import MathlibExt.GroupExtensionHomology
