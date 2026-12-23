@@ -1,5 +1,6 @@
 /-
-  Charge conjugation equals the bar involution on the irreducible characters of H₃(q).
+  Charge conjugation equals the bar involution on the characters of `H_n(q)` in the seminormal form,
+  for every `n` and every partition (`c_equals_bar`), with a direct proof for `H₃(q)`.
 
   Ring-first: `K` is any commutative ring, `qi` is the inverse of `q` (`q * qi = 1`), and the
   bar involution `q ↦ q⁻¹` is the swap `(q, qi) ↦ (qi, q)`. The Hecke relation is
@@ -14,8 +15,8 @@
     `ε ∈ {q, -qi}`, whose bar images are `qi`, `-q`;
   * `c_equals_bar_H3`: the three statements together.
 
-  That these three are all the irreducible representations of `H₃(q)` in the split semisimple
-  case, and the extension to every `n` by Tits deformation, are not formalised.
+  `c_equals_bar` joins the `H₃(q)` statements to the identity for every `n` and every partition.
+  That these are all the irreducible representations is not formalised here.
 
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
   -- Ref: [wenzl1988c] https://doi.org/10.1007/BF01388470
