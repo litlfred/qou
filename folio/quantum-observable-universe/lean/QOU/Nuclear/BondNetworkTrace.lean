@@ -94,7 +94,6 @@ def endB (φ : (E × Bool) ⊕ F ≃ V × Fin 3) (e : E) : V := (φ (.inl (e, tr
 lemma trace_gauss (φ : (E × Bool) ⊕ F ≃ V × Fin 3) :
     2 ^ Fintype.card V * Z GaussianInt φ
       = 2 ^ (Fintype.card E + Fintype.card F) * ((N (endA φ) (endB φ) univ : ℤ) : GaussianInt) := by
-  classical
   -- split a labelling of the strands along the wiring
   let W : ((V × Fin 3 → Fin 2 × Fin 2)) ≃
       (E → Bool → Fin 2 × Fin 2) × (F → Fin 2 × Fin 2) :=
@@ -172,7 +171,6 @@ omit [Fintype V] [DecidableEq E] [Fintype F] [DecidableEq F] in
 /-- Each nucleon has three strands, so it carries at most three bonds. -/
 lemma inc_card_le (φ : (E × Bool) ⊕ F ≃ V × Fin 3) (v : V) :
     (inc (endA φ) (endB φ) univ v).card ≤ 3 := by
-  classical
   let port : E → V × Fin 3 := fun e =>
     if endA φ e = v then φ (.inl (e, false)) else φ (.inl (e, true))
   have hinj : Function.Injective port := by
