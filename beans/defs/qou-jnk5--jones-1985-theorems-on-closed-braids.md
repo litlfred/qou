@@ -1,0 +1,19 @@
+---
+# qou-jnk5
+$schema: bean/1.0.0
+title: 'Prove Jones 1985 (s0273-0979-1985-15304-2) Theorems 2, 3, 12, 14, 16 and Definition 17 on closed braids'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean-formalisation
+created_at: 2026-12-23T01:58:30Z
+updated_at: 2026-12-23T01:58:30Z
+parent: qou-a30t
+---
+
+Claimed by thread "Prove cited information and knot results in Lean".
+
+Proved on closed braids up to the Markov moves, standard axioms only, on top of PRs 17758 and 17782 (Theorem 15, Conway polynomial). Files: HeckeTemperleyLieb/SkeinInduction, JonesClosedBraid, JonesClosedBraidValues, JonesClosedBraidDerivative, QOU/BraidsAndKnots/LinkCarrierLinking. Backup: project files, round5/jones1985/jones.bundle. Waits for the owner card.
+
+The step from closed braids to links up to isotopy (Alexander, Markov) is qou-bxeb, not this bean.
