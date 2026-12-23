@@ -11,7 +11,7 @@ Archimedean step: T3 `EquivariantDecomposition.exists_weight`
 
 namespace MathlibExt.EquivariantDecomposition
 
-open Set Function MeasureTheory Filter UnitsMeasurable SmoothVectors
+open Set Function MeasureTheory Filter SmoothVectors
 open scoped ContDiff Topology
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
@@ -24,7 +24,6 @@ theorem exists_weight [l.IsOpenPosMeasure] {Q : A → ℝ} (hQ : ContDiff ℝ �
     (hQU : ∀ k ∈ U, ∀ x : A, Q (k * x * ↑k⁻¹) = Q x) {c : ℝ} (hc : 0 < c)
     (hQc : ∀ x, c * ‖x‖ ^ 2 ≤ Q x) {ε : ℝ} (hε : 0 < ε) :
     ∃ w : Weight U, (∀ x, 0 ≤ w.f x) ∧ ∫ g : Aˣ, w.f g ∂l = 1 ∧ w.K ⊆ Metric.ball 1 ε := by
-  have := borelSpace_units (A := A)
   have : ProperSpace A := FiniteDimensional.proper_real A
   obtain ⟨δ, hδ, hδ'⟩ := Metric.isOpen_iff.1
     ((isOpen_isUnit A).inter Metric.isOpen_ball) 1 ⟨isUnit_one, Metric.mem_ball_self hε⟩

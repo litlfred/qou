@@ -10,7 +10,7 @@ Archimedean step: T3 `SmoothVectors.smoothing_apply_comm`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable RingInverseSupport
+open Set Function MeasureTheory RingInverseSupport
 open scoped ContDiff Topology InnerProductSpace
 
 section
@@ -28,8 +28,6 @@ theorem smoothing_apply_comm [IsFiniteMeasureOnCompacts l] [CompleteSpace H]
     (hf : Continuous f) (hK : IsCompact K) (hKu : K ⊆ {x | IsUnit x})
     (hfK : ∀ x, x ∉ K → f x = 0) {k : Aˣ} (hfk : ∀ x : A, f (k * x * ↑k⁻¹) = f x) (v : H) :
     π k (smoothing π l f v) = smoothing π l f (π k v) := by
-  have := borelSpace_units (A := A)
-  have := measurableEmbedding_val (A := A)
   rw [smoothing, ← (π k).integral_comp_comm (integrable_smul_apply hπ v hf hK hKu hfK), smoothing,
     ← integral_mul_left_eq_self (fun w : Aˣ => f w • π w (π k v)) k,
     ← integral_mul_right_eq_self (fun w : Aˣ => f ↑(k * w) • π (k * w) (π k v)) k⁻¹]

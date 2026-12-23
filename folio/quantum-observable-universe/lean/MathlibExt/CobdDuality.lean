@@ -1,6 +1,5 @@
 import MathlibExt.AveragingZigzag
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Algebra.Module.Projective
+import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.GroupTheory.GroupAction.Defs
 import Mathlib.Algebra.Group.Pi.Lemmas
@@ -8,8 +7,8 @@ import Mathlib.Algebra.Group.Pi.Lemmas
 /-!
 # Coboundaries of invariant cochains are detected by finite sums
 
-Let a group `Γ` act on the functions of `k` elements of `Γ` by translation, and let `F` be a vector
-space over a field `K`, with trivial action.  An `F`-valued cochain `j` of degree `k + 1`
+Let a group `Γ` act on the functions of `k` elements of `Γ` by translation, and let `F` be a module
+over a semisimple commutative ring `K`, such as a field, with trivial action.  An `F`-valued cochain `j` of degree `k + 1`
 is the coboundary of an invariant cochain exactly when each finite linear combination of its values
 is zero, if the same combination of the values of every coboundary of an invariant cochain is zero.
 
@@ -21,7 +20,7 @@ homology is needed.
 
 namespace MathlibExt.AveragingZigzag
 
-variable {K F Γ : Type*} [Field K] [AddCommGroup F] [Module K F]
+variable {K F Γ : Type*} [CommRing K] [AddCommGroup F] [Module K F]
 
 /-- A linear map applied to the values commutes with `cobd`. -/
 theorem cobd_linearMap_comp {T : Type*} [AddCommGroup T] [Module K T] (k : ℕ) (C : T →ₗ[K] F)
@@ -30,7 +29,7 @@ theorem cobd_linearMap_comp {T : Type*} [AddCommGroup T] [Module K T] (k : ℕ) 
   rw [cobd_apply, cobd_apply, map_sum]
   exact Finset.sum_congr rfl fun i _ => (map_zsmul C _ _).symm
 
-variable [Group Γ]
+variable [Group Γ] [IsSemisimpleRing K]
 
 /-- An invariant cochain on which every relation between the values of coboundaries holds is the
 coboundary of an invariant cochain. -/
@@ -63,9 +62,10 @@ theorem exists_invariant_cobd_eq (k : ℕ) (j : (Fin (k + 1) → Γ) → F)
       Finsupp.lhom_ext fun γ a => by
         simp only [D, LinearMap.comp_apply, Finsupp.linearCombination_single, map_smul, hC']
     rw [h₁, LinearMap.comp_apply, show D z = 0 from hz, map_zero]
+  have : Module.Projective K (LinearMap.range D) := Module.projective_of_isSemisimpleRing K _
   obtain ⟨s, hs⟩ := D.rangeRestrict.exists_rightInverse_of_surjective D.range_rangeRestrict
-  obtain ⟨p, hp⟩ := (LinearMap.range D).subtype.exists_leftInverse_of_injective
-    (LinearMap.range D).ker_subtype
+  obtain ⟨p, hp⟩ := IsSemisimpleModule.extension_property (LinearMap.range D).subtype
+    (LinearMap.range D).subtype_injective LinearMap.id
   refine ⟨fun γ => J (s (p (u γ))), fun g γ => congrArg (fun y => J (s (p y))) (hu g γ), funext fun γ => ?_⟩
   refine Eq.trans ?_ (cobd_linearMap_comp k (J ∘ₗ s ∘ₗ p) u γ).symm
   have h₂ : cobd (R := K) k u γ = D (Finsupp.single γ 1) := by

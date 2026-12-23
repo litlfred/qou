@@ -10,7 +10,7 @@ Archimedean step: T3 `SmoothVectors.contDiff_comp_inverse`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable RingInverseSupport
+open Set Function MeasureTheory RingInverseSupport
 open scoped ContDiff Topology InnerProductSpace
 
 section

@@ -18,7 +18,7 @@ Archimedean step: T3 `SmoothVectors.dense_smoothVectors`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable
+open Set Function MeasureTheory
 open scoped ContDiff Topology Convolution
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]
@@ -29,7 +29,6 @@ variable {l : Measure Aˣ} {f : A → ℝ} {K : Set A}
 /-- **The smooth vectors are dense.** -/
 theorem dense_smoothVectors [FiniteDimensional ℝ A] [CompleteSpace H]
     (hπ : ∀ v, Continuous fun g => π g v) : Dense (smoothVectors π : Set H) := by
-  have := borelSpace_units (A := A)
   have : ProperSpace A := FiniteDimensional.proper_real A
   have : LocallyCompactSpace Aˣ := (Units.isOpenEmbedding_val (R := A)).locallyCompactSpace
   refine Metric.dense_iff.2 fun v ε hε => ?_

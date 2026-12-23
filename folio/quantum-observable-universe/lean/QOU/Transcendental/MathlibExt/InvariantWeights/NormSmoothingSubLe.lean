@@ -10,7 +10,7 @@ Archimedean step: T3 `EquivariantDecomposition.norm_smoothing_sub_le`
 
 namespace MathlibExt.EquivariantDecomposition
 
-open Set Function MeasureTheory Filter UnitsMeasurable SmoothVectors
+open Set Function MeasureTheory Filter SmoothVectors
 open scoped ContDiff Topology
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
@@ -23,7 +23,6 @@ omit [FiniteDimensional ℝ A] in
 theorem norm_smoothing_sub_le [CompleteSpace H] (hπc : ∀ v, Continuous fun g => π g v)
     (w : Weight U) (hw : ∀ x, 0 ≤ w.f x) (hw₁ : ∫ g : Aˣ, w.f g ∂l = 1) {v : H} {ε : ℝ}
     (hv : ∀ g : Aˣ, (g : A) ∈ w.K → ‖π g v - v‖ ≤ ε) : ‖smoothing π l w.f v - v‖ ≤ ε := by
-  have := borelSpace_units (A := A)
   have hi : Integrable (fun g : Aˣ => w.f (g : A)) l :=
     (w.contDiff.continuous.comp Units.continuous_val).integrable_of_hasCompactSupport
       (HasCompactSupport.intro ((Units.isOpenEmbedding_val (R := A)).isInducing.isCompact_preimage'

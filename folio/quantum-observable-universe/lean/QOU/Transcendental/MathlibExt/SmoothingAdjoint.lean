@@ -20,7 +20,7 @@ Archimedean step: T3 `SmoothVectors.apply_eq_of_lieHom_eq_zero`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable RingInverseSupport
+open Set Function MeasureTheory RingInverseSupport
 open scoped ContDiff Topology InnerProductSpace
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]
@@ -33,7 +33,6 @@ theorem inner_smoothing_left [IsFiniteMeasureOnCompacts l] [CompleteSpace H] [l.
     (hπc : ∀ v, Continuous fun g => π g v) (hf : ContDiff ℝ ∞ f) (hK : IsCompact K)
     (hKu : K ⊆ {x | IsUnit x}) (hfK : ∀ x, x ∉ K → f x = 0) (v w : H) :
     ⟪smoothing π l f v, w⟫_ℝ = ⟪v, smoothing π l (fun x => f (Ring.inverse x)) w⟫_ℝ := by
-  have := borelSpace_units (A := A)
   rw [real_inner_comm, inner_smoothing hπc hf.continuous hK hKu hfK,
     inner_smoothing hπc (contDiff_comp_inverse hf hK hKu hfK).continuous
       (isCompact_inverse hK hKu) (inverse_subset hKu) (fun x => comp_inverse_eq_zero hfK hKu),

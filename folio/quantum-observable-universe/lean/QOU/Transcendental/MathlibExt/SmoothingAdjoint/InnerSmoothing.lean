@@ -10,7 +10,7 @@ Archimedean step: T3 `SmoothVectors.inner_smoothing`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable RingInverseSupport
+open Set Function MeasureTheory RingInverseSupport
 open scoped ContDiff Topology InnerProductSpace
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]

@@ -10,7 +10,7 @@ Archimedean step: T3 `SmoothVectors.contDiffOn_integral_translate`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable
+open Set Function MeasureTheory
 open scoped ContDiff Topology Convolution
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]
@@ -58,7 +58,7 @@ theorem contDiffOn_integral_translate [FiniteDimensional ℝ A] [CompleteSpace H
       fun y hy => ⟨hy, mem_univ _⟩
   refine (h₂.contDiffAt (Metric.ball_mem_nhds y₀ hr)).congr_of_eventuallyEq ?_
   filter_upwards [Metric.ball_mem_nhds y₀ hr] with y hy
-  rw [convolution_def, (measurableEmbedding_val (A := A)).integral_map]
+  rw [convolution_def, ((Units.isOpenEmbedding_val (R := A)).measurableEmbedding).integral_map]
   refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
   change f (Ring.inverse y * w) • π w v = f (Ring.inverse y * -(0 - w)) • C.indicator (orbit π v) w
   rw [zero_sub, neg_neg]

@@ -10,7 +10,7 @@ Archimedean step: T3 `SmoothVectors.integrableOn_orbit`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable
+open Set Function MeasureTheory
 open scoped ContDiff Topology Convolution
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]
@@ -23,7 +23,7 @@ theorem integrableOn_orbit [IsFiniteMeasureOnCompacts l] (hπ : ∀ v, Continuou
     (v : H) (hK : IsCompact K) (hKu : K ⊆ {x | IsUnit x}) :
     IntegrableOn (orbit π v) K (l.map ((↑) : Aˣ → A)) := by
   have h : l.map ((↑) : Aˣ → A) K < ⊤ := by
-    rw [(measurableEmbedding_val (A := A)).map_apply]
+    rw [((Units.isOpenEmbedding_val (R := A)).measurableEmbedding).map_apply]
     exact ((Units.isOpenEmbedding_val (R := A)).isInducing.isCompact_preimage' hK
       fun x hx => hKu hx).measure_lt_top
   have : IsFiniteMeasure ((l.map ((↑) : Aˣ → A)).restrict K) :=

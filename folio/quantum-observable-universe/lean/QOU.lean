@@ -460,7 +460,7 @@ import MathlibExt.StarConvexRay
 import MathlibExt.AveragingZigzag
 import MathlibExt.HomotopyDescent
 import MathlibExt.CobdDuality
-import MathlibExt.UnitsMeasurable
+import MathlibExt.InvariantTensor
 import MathlibExt.AlternatingInsertion
 import MathlibExt.MultilinearValues
 import MathlibExt.RingInverseSupport
@@ -7280,6 +7280,7 @@ import QOU.Transcendental.MathlibExt.SmoothingAdjoint
 import QOU.Transcendental.MathlibExt.EquivariantForms
 import QOU.Transcendental.MathlibExt.EquivariantDecomposition
 import QOU.Transcendental.MathlibExt.InvariantWeights
+import QOU.Transcendental.MathlibExt.InfinitesimalEquivariance
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite

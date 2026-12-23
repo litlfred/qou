@@ -17,7 +17,7 @@ Archimedean step: T3 `EquivariantDecomposition.exists_approximate_identity`
 
 namespace MathlibExt.EquivariantDecomposition
 
-open Set Function MeasureTheory Filter UnitsMeasurable SmoothVectors
+open Set Function MeasureTheory Filter SmoothVectors
 open scoped ContDiff Topology
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]

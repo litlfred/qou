@@ -21,7 +21,7 @@ Archimedean step: T3 `EquivariantDecomposition.exists_add_eq`
 
 namespace MathlibExt.EquivariantDecomposition
 
-open Set Function MeasureTheory Filter UnitsMeasurable RingInverseSupport SmoothVectors EquivariantForms
+open Set Function MeasureTheory Filter RingInverseSupport SmoothVectors EquivariantForms
 open scoped ContDiff Topology InnerProductSpace TensorProduct
 
 variable {A H E β : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]

@@ -10,7 +10,7 @@ Archimedean step: T3 `SmoothVectors.smoothing_mem`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable
+open Set Function MeasureTheory
 open scoped ContDiff Topology Convolution
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]
@@ -23,7 +23,6 @@ theorem smoothing_mem [FiniteDimensional ℝ A] [CompleteSpace H] [IsFiniteMeasu
     [l.IsMulLeftInvariant] (hπ : ∀ v, Continuous fun g => π g v) (v : H) (hf : ContDiff ℝ ∞ f)
     (hK : IsCompact K) (hKu : K ⊆ {x | IsUnit x}) (hfK : ∀ x, x ∉ K → f x = 0) :
     smoothing π l f v ∈ smoothVectors π := by
-  have := borelSpace_units (A := A)
   refine (contDiffOn_integral_translate (l := l) hπ v hf hK hKu hfK).congr fun y ⟨g, hg⟩ => ?_
   rw [← hg, orbit_coe, smoothing,
     ← (π g).integral_comp_comm (integrable_smul_apply hπ v hf.continuous hK hKu hfK),
