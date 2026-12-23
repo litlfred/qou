@@ -5471,6 +5471,7 @@ import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryGZero
 import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselJHasSum
 import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselSeriesSummable
 import QOU.Transcendental.MathlibExt.BesselAiryReal.OneLeGammaOfTwoLe
+import QOU.Transcendental.MathlibExt.BringPoincareHopf
 import QOU.Transcendental.MathlibExt.BringSurfaceEuler
 import QOU.Transcendental.MathlibExt.EulerInclusionExclusion
 import QOU.Transcendental.MathlibExt.FibreEuler
