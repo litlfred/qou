@@ -6,20 +6,36 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-unknot-not-hyperbolic-2026-12-23/",
+      "@id": "./claude-project-thread-ulzdgk/",
       "@type": [
         "prov:Entity",
         "PreviewGraph"
       ],
       "prov:wasDerivedFrom": {
-        "@id": "./claude-unknot-not-hyperbolic-2026-12-23/_build-record.json"
+        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
       },
-      "slug": "claude-unknot-not-hyperbolic-2026-12-23",
-      "branch": "claude/unknot-not-hyperbolic-2026-12-23",
-      "commit": "2a2282ccb03946d95f4f8673bc77a74ebb168d65",
-      "builtAt": "2026-12-23T13:32:47Z",
-      "pr": 18286,
-      "title": "Full proof: braid words that use each generator at most once have non-hyperbolic closures"
+      "slug": "claude-project-thread-ulzdgk",
+      "branch": "claude/project-thread-ulzdgk",
+      "commit": "3571172a14575aa6e1de79195ea33641f7e54f49",
+      "builtAt": "2026-12-23T15:02:20Z",
+      "pr": 18374,
+      "title": "Prove seven cited quantum-group results in Lean, and correct two false statements"
+    },
+    {
+      "@id": "./claude-project-thread-pkixp2/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-pkixp2/_build-record.json"
+      },
+      "slug": "claude-project-thread-pkixp2",
+      "branch": "claude/project-thread-pkixp2",
+      "commit": "915b6453f673c7aade4e537a2c0e63523837840f",
+      "builtAt": "2026-12-23T14:49:17Z",
+      "pr": 18345,
+      "title": "N20: narrow mass-tower totality to two requirements; correct the N64, N69 and N47 rows"
     },
     {
       "@id": "./claude-project-thread-e5cdx0-crossing/",

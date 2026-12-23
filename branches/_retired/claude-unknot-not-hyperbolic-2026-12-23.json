@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-unknot-not-hyperbolic-2026-12-23",
+  "branch": "claude/unknot-not-hyperbolic-2026-12-23",
+  "pr": 18286,
+  "prClosedAt": "2026-12-23T15:06:17Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T14:40:36Z",
+    "commit": "44fb2e5277476f73f0d5dd606383813b65d5c8fa",
+    "base": "71f89a5e09f69712dd6592e226103515d46399d8",
+    "builder": "agent"
+  }
+}
