@@ -81,24 +81,24 @@ def main() -> None:
 def _main() -> None:
     w = WitnessBuilder("vdw-pskew-sinh-probe", engine="python")
     q = Q0
-    lam = __import__("math").log(q)         # λ = ln q (the rapidity)
+    lam = mp.log(q)                         # λ = ln q (the rapidity)
 
-    cosh2 = (q ** 2 + q ** -2) / 2.0        # = cosh(2λ)
-    sinh2 = (q ** 2 - q ** -2) / 2.0        # = sinh(2λ)
+    cosh2 = (q ** 2 + q ** -2) / 2          # = cosh(2λ)
+    sinh2 = (q ** 2 - q ** -2) / 2          # = sinh(2λ)
     # idempotent q-dims (van-der-waals-hopf-channel):
     z = q**3 / (q**2 + 1)
-    e_plus = (z + 1.0 / q) / (q + 1.0 / q)
-    e_minus = (q - z) / (q + 1.0 / q)
+    e_plus = (z + 1 / q) / (q + 1 / q)
+    e_minus = (q - z) / (q + 1 / q)
     e_diff = e_plus - e_minus
     vdw_bar_odd = sinh2 * e_diff            # the van der Waals residual (fibre)
-    h = q - 1.0 / q
+    h = q - 1 / q
 
     print("=" * 74)
     print("Narrowed vdW probe — the bar-odd sinh / P_skew residual")
     print("=" * 74)
     print(f"  q₀ = {float(q):.6f}   λ = ln q₀ = {float(lam):.6f}  (rapidity)")
-    print(f"  cosh(2λ) = (q²+q⁻²)/2 = {float(cosh2):.6f}  =? math.cosh = {float(cosh(2*lam)):.6f}")
-    print(f"  sinh(2λ) = (q²−q⁻²)/2 = {float(sinh2):.6f}  =? math.sinh = {float(sinh(2*lam)):.6f}")
+    print(f"  cosh(2λ) = (q²+q⁻²)/2 = {float(cosh2):.6f}  =? mp.cosh = {float(mp.cosh(2*lam)):.6f}")
+    print(f"  sinh(2λ) = (q²−q⁻²)/2 = {float(sinh2):.6f}  =? mp.sinh = {float(mp.sinh(2*lam)):.6f}")
     print(f"  e₊ = {float(e_plus):.5f}  e₋ = {float(e_minus):.5f}  e₊−e₋ = {float(e_diff):.5f}")
     print()
     print(f"  bar-EVEN (retained P_avg carrier) : cosh(2λ)·𝟙 = {float(cosh2):.5f}·𝟙")
@@ -106,10 +106,10 @@ def _main() -> None:
     print(f"  ⇒ van der Waals (fibre) = {float(vdw_bar_odd):.5f}  — exact, no fit")
     print()
     # Im(q) caveat: at real q₀ the residual is real.
-    im_part = abs((complex(sinh2) * complex(e_diff)).imag)
+    im_part = mp.fabs(mp.im(vdw_bar_odd))
     print(f"  Im(vdW residual) at real q₀ = {float(im_part):.2e}  (real P_skew, not Im(q))")
     # α_EM cross-check: bar-even cosh carrier × sinh² correction
-    alpha_carrier = q + 1.0 / q             # [2]_q = 2cosh λ
+    alpha_carrier = q + 1 / q               # [2]_q = 2cosh λ
     print(f"  α_EM Habiro carrier [2]_q = 2cosh λ = {float(alpha_carrier):.5f} (bar-EVEN); "
           f"vdW is bar-ODD (sinh·cosh) — opposite sector, same machinery")
 
@@ -138,19 +138,20 @@ def _main() -> None:
     w.add_data("vdw_bar_odd_residual", vdw_bar_odd)
     w.add_data("vdw_residual_imag_at_real_q", im_part)
     w.add_data("alpha_em_carrier_2coshlambda", alpha_carrier)
+    _tol = mp.mpf("1e-12")
     w.add_assertion(
         "cosh(2λ) = (q²+q⁻²)/2 (algebraic = transcendental)",
-        computed=bool(abs(cosh2 - cosh(2 * lam)) < 1e-12), expected=True,
+        computed=bool(abs(cosh2 - mp.cosh(2 * lam)) < _tol), expected=True,
         source="q^n = cosh(nλ)+sinh(nλ), λ=ln q (crossing-energy-decomposition)",
     )
     w.add_assertion(
         "sinh(2λ) = (q²−q⁻²)/2 (the bar-odd / P_skew weight)",
-        computed=bool(abs(sinh2 - sinh(2 * lam)) < 1e-12), expected=True,
+        computed=bool(abs(sinh2 - mp.sinh(2 * lam)) < _tol), expected=True,
         source="q^n − q^{−n} = 2 sinh(nλ)",
     )
     w.add_assertion(
         "vdW bar-odd residual is REAL at real q₀ (P_skew, not Im(q))",
-        computed=bool(im_part < 1e-12), expected=True,
+        computed=bool(im_part < _tol), expected=True,
         source="rem-im-q-vs-p-skew: P_skew is real at real q",
     )
     w.add_data(
