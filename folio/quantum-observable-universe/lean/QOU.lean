@@ -536,6 +536,7 @@ import MathlibExt.Electrical.ElectricalPlanar
 import MathlibExt.Electrical.EfficientPerm
 import MathlibExt.Electrical.ElectricalEfficient
 import MathlibExt.Electrical.ElectricalOrbit
+import MathlibExt.Electrical.ElectricalLieSimplyLaced
 import QOU.Transcendental.Electrical.ElectricalExpTypeB
 import MathlibExt.Electrical.KenyonWilson
 import MathlibExt.Electrical.SeriesParallel
