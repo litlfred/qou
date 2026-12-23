@@ -2508,6 +2508,7 @@ import QOU.MassTheory.ColouredJonesQHolonomic
 import QOU.MassTheory.ColouredJonesStateSumHolonomic
 import QOU.MassTheory.ColouredJonesIntegralHolonomic
 import BraidKnotOctonion.TwistKnotDiagram
+import BraidKnotOctonion.TwistKnotStrings
 import QOU.MassTheory.TwistKnotColouredJones
 import QOU.MassTheory.TwistKnotColouredJonesExamples
 import QOU.MassTheory.CompositionFeasibilityProgram

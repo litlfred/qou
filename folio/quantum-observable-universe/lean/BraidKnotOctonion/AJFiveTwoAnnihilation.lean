@@ -63,7 +63,7 @@ does not depend on the colour, so it cannot pin the Ohtsuki coefficients `κ_i`
 of `⟨5₂⟩_N`; those are the normalisation of the formal solution at `u = 0`. The
 recursion is the input for the `u`-dependence; `κ_i` need the saddle-point
 (formal Gaussian) expansion. That the tower is the coloured Jones polynomial of the
-diagram of `5₂` is `eval_cj_fiveTwo` in `QOU/MassTheory/TwistKnotColouredJonesExamples`.
+diagram of `5₂` is `eval_cj_fiveTwo`, with `coloredJones52_eq_sum`, in `QOU/MassTheory/TwistKnotColouredJonesExamples`.
 
 ## Base ring (§7c)
 
@@ -195,6 +195,12 @@ theorem colourQ_pow_eq_zero {q : K} (hq : q ≠ 0) {M n : ℕ} (hM : 1 ≤ M) (h
 `J_N = ∑_{n<N} h_n (q^{N+1};q)_n (q^{1−N};q)_n`. -/
 def coloredJones52 (q : K) (N : ℕ) : K :=
   ∑ n ∈ range N, masbaumH q n * colourQ q (q ^ N) n
+
+/-- The tower with `q⁻¹ ^ N` in place of `(q ^ N)⁻¹`, the form that makes sense over a ring. -/
+theorem coloredJones52_eq_sum (q : K) (N : ℕ) :
+    coloredJones52 q N = ∑ n ∈ range N, q ^ n * masbaumU q n
+      * ∏ j ∈ range n, ((1 - q ^ N * q ^ (j + 1)) * (1 - q⁻¹ ^ N * q ^ (j + 1))) := by
+  simp only [coloredJones52, masbaumH, colourQ, inv_pow]
 
 /-! ## The operator -/
 

@@ -1,5 +1,5 @@
 import QOU.MassTheory.TwistKnotColouredJones
-import QCalculus.HabiroTrefoilUniversal
+import QCalculus.HabiroColoredJones
 import BraidKnotOctonion.AJFiveTwoAnnihilation
 import BraidKnotOctonion.AJSixOneAnnihilation
 
@@ -8,14 +8,16 @@ import BraidKnotOctonion.AJSixOneAnnihilation
 
 The files on the recursions of the trefoil, `4₁`, `5₂` and `6₁` work with explicit sums. Here each sum is
 the coloured Jones polynomial of the diagram `twistKnot p`, by Masbaum's Theorem 5.1
-(`eval_cj_twistKnot`). Below `q = a²` and `N = m + 1`, and `[N]` is the value at the unknot.
+(`eval_cj_twistKnot`), at every unit `a` of every commutative ring. Below `q = a²` and `N = m + 1`, and
+`[N]` is the value at the unknot.
 
 * `eval_cj_unknot`: `p = 0`, the value `[N]`;
-* `eval_cj_figureEight`: `p = -1`, the sum `Σ_i (-1)ⁱ q^{-i(i+1)/2} (q^{1+N}; q)_i ∏ (1 - q^{j-N})`;
-* `eval_cj_sixOne`: `p = -2`, the tower `coloredJones61`, over any commutative ring;
-* `eval_cj_trefoil`: `p = 1` at `q⁻¹`, the sum with coefficients `q^{-i(i+2)}`; over a field it is the
-  tower `coloredJonesTrefoil` of the closure of `σ₁³` (`eval_cj_trefoil_field`);
-* `eval_cj_fiveTwo`: `p = 2`, the tower `coloredJones52`, over a field, where that tower is defined.
+* `eval_cj_figureEight`: `p = -1`, coefficients `(-1)ⁱ q^{-i(i+1)/2}`. This sum is the tower
+  `coloredJones41` by `coloredJones41_eq_coloredJonesAt`;
+* `eval_cj_sixOne`: `p = -2`, the tower `coloredJones61`;
+* `eval_cj_trefoil`: `p = 1` at `a⁻¹`, coefficients `q^{-i(i+2)}`. This sum is the tower
+  `coloredJonesTrefoil` of the closure of `σ₁³` by `coloredJonesTrefoil_eq_coloredJonesAt'`;
+* `eval_cj_fiveTwo`: `p = 2`, the sum of `coloredJones52` by `coloredJones52_eq_sum`.
 
 -- Ref: [masbaum2003] Masbaum, Algebr. Geom. Topol. 3 (2003) 537–556, Theorem 5.1
 -/
@@ -100,13 +102,6 @@ theorem eval_cj_figureEight (a : Rˣ) (m : ℕ) :
   change QCalculus.MasbaumTwist.chain (((a⁻¹ : Rˣ) : R) ^ 2) 0 i * _ = _
   rw [QCalculus.MasbaumTwist.chain, one_mul]
 
-/-- Over a field this is the tower `coloredJones41`. -/
-theorem eval_cj_figureEight_field {K : Type*} [Field K] (a : Kˣ) (m : ℕ) :
-    eval₂ (Int.castRingHom K) a (cj (twistKnot (-1)) m)
-      = qintOf (a : K) ((a⁻¹ : Kˣ) : K) (m + 1) * QOU.BraidKnot.HabiroNewtonLadder.coloredJones41 ((a : K) ^ 2) (m + 1) := by
-  rw [eval_cj_figureEight, QCalculus.HabiroSeries.coloredJones41_eq_coloredJonesAt (pow_ne_zero 2 a.ne_zero),
-    Units.val_inv_eq_inv_val, inv_pow]
-
 theorem prod_shift {q qi : R} (hq : q * qi = 1) {N i : ℕ} (hi : i ≤ N) :
     ∏ k ∈ range i, (1 - qi ^ N * q ^ (k + 1)) = ∏ k ∈ range i, (1 - qi ^ (N - 1 - k)) := by
   refine prod_congr rfl fun k hk => ?_
@@ -161,42 +156,33 @@ theorem eval_cj_trefoil (a : Rˣ) (m : ℕ) :
     * ((∏ k ∈ range i, (1 - ((a : R) ^ 2) ^ (m + 1 + 1 + k)))
         * ∏ k ∈ range i, (1 - (((a⁻¹ : Rˣ) : R) ^ 2) ^ (m + 1 - 1 - k)))) * hs
 
-/-- Over a field, off the roots of unity, this is the tower of the closure of `σ₁³`. -/
-theorem eval_cj_trefoil_field {K : Type*} [Field K] (w : Kˣ) (m : ℕ) (h4 : (w : K) ^ 4 ≠ 1)
-    (hN : ((w : K) ^ 4) ^ (m + 1) ≠ 1) :
-    eval₂ (Int.castRingHom K) (w ^ 2)⁻¹ (cj (twistKnot 1) m)
-      = qintOf ((w ^ 2 : Kˣ) : K) (((w ^ 2)⁻¹ : Kˣ) : K) (m + 1) * QOU.BraidKnot.AJTrefoil.coloredJonesTrefoil (w : K) (m + 1) := by
-  have hw : (((w ^ 2 : Kˣ) : K)) ^ 2 = (w : K) ^ 4 := by rw [Units.val_pow_eq_pow_val, ← pow_mul]
-  rw [eval_cj_trefoil, QCalculus.HabiroTrefoilUniversal.coloredJonesTrefoil_eq_coloredJonesAt' w.ne_zero h4
-    (Nat.succ_pos m) hN, Units.val_inv_eq_inv_val, inv_pow, hw]
-  rfl
-
 /-- **The knot `5₂`**, `p = 2`. -/
-theorem eval_cj_fiveTwo {K : Type*} [Field K] (a : Kˣ) (m : ℕ) :
-    eval₂ (Int.castRingHom K) a (cj (twistKnot 2) m)
-      = qintOf (a : K) ((a⁻¹ : Kˣ) : K) (m + 1) * QOU.BraidKnot.AJFiveTwo.coloredJones52 ((a : K) ^ 2) (m + 1) := by
-  rw [eval_cj_eq_coloredJonesAt, coloredJonesAt, QOU.BraidKnot.AJFiveTwo.coloredJones52]
+theorem eval_cj_fiveTwo (a : Rˣ) (m : ℕ) :
+    eval₂ (Int.castRingHom R) a (cj (twistKnot 2) m)
+      = qintOf (a : R) ((a⁻¹ : Rˣ) : R) (m + 1)
+        * ∑ i ∈ range (m + 1), ((a : R) ^ 2) ^ i * QOU.BraidKnot.AJFiveTwo.masbaumU ((a : R) ^ 2) i
+          * QOU.BraidKnot.AJSixOne.colourR ((a : R) ^ 2) (((a : R) ^ 2) ^ (m + 1))
+            ((((a⁻¹ : Rˣ) : R) ^ 2) ^ (m + 1)) i := by
+  rw [eval_cj_eq_coloredJonesAt, coloredJonesAt]
   congr 1
-  have hq : (a : K) ^ 2 * ((a⁻¹ : Kˣ) : K) ^ 2 = 1 := by rw [← mul_pow, Units.mul_inv, one_pow]
+  have hq : (a : R) ^ 2 * ((a⁻¹ : Rˣ) : R) ^ 2 = 1 := by rw [← mul_pow, Units.mul_inv, one_pow]
   refine sum_congr rfl fun i hi => ?_
   have hi' := mem_range.1 hi
-  have h1 : twistCoeff a 2 i = (-1) ^ i * (a : K) ^ (i * (i + 3)) * QOU.BraidKnot.AJFiveTwo.masbaumU ((a : K) ^ 2) i := by
+  have h1 : twistCoeff a 2 i = (-1) ^ i * (a : R) ^ (i * (i + 3)) * QOU.BraidKnot.AJFiveTwo.masbaumU ((a : R) ^ 2) i := by
     change _ * QCalculus.MasbaumTwist.chain _ 1 i = _
     simp only [QCalculus.MasbaumTwist.chain, QOU.BraidKnot.AJFiveTwo.masbaumU, QOU.BraidKnot.AJFiveTwo.twistS,
       mul_one, one_mul, pow_two]
-  have hy : (((a : K) ^ 2) ^ (m + 1))⁻¹ = (((a⁻¹ : Kˣ) : K) ^ 2) ^ (m + 1) := by
-    rw [Units.val_inv_eq_inv_val, inv_pow, inv_pow]
-  rw [h1, QOU.BraidKnot.AJFiveTwo.masbaumH, QOU.BraidKnot.AJFiveTwo.colourQ, hy, prod_mul_distrib,
-    prod_shift hq hi'.le, prod_shift' ((a : K) ^ 2) (m + 1) i]
-  have hs : ((-1 : K)) ^ i * (-1) ^ i = 1 := by rw [← mul_pow]; simp
-  have he : (a : K) ^ (i * (i + 3)) * (((a⁻¹ : Kˣ) : K) ^ 2) ^ (i + 1).choose 2 = ((a : K) ^ 2) ^ i := by
-    have h2 : (a : K) ^ (i * (i + 1)) * ((a⁻¹ : Kˣ) : K) ^ (i * (i + 1)) = 1 := by
+  rw [h1, QOU.BraidKnot.AJSixOne.colourR, prod_mul_distrib, prod_shift hq hi'.le,
+    prod_shift' ((a : R) ^ 2) (m + 1) i]
+  have hs : ((-1 : R)) ^ i * (-1) ^ i = 1 := by rw [← mul_pow]; simp
+  have he : (a : R) ^ (i * (i + 3)) * (((a⁻¹ : Rˣ) : R) ^ 2) ^ (i + 1).choose 2 = ((a : R) ^ 2) ^ i := by
+    have h2 : (a : R) ^ (i * (i + 1)) * ((a⁻¹ : Rˣ) : R) ^ (i * (i + 1)) = 1 := by
       rw [← mul_pow, Units.mul_inv, one_pow]
     rw [← pow_mul, choose_succ_two, ← pow_mul, show i * (i + 3) = 2 * i + i * (i + 1) by ring, pow_add]
-    linear_combination (a : K) ^ (2 * i) * h2
+    linear_combination (a : R) ^ (2 * i) * h2
   rw [← he]
-  linear_combination ((a : K) ^ (i * (i + 3)) * (((a⁻¹ : Kˣ) : K) ^ 2) ^ (i + 1).choose 2
-    * QOU.BraidKnot.AJFiveTwo.masbaumU ((a : K) ^ 2) i * ((∏ k ∈ range i, (1 - ((a : K) ^ 2) ^ (m + 1 + 1 + k)))
-        * ∏ k ∈ range i, (1 - (((a⁻¹ : Kˣ) : K) ^ 2) ^ (m + 1 - 1 - k)))) * hs
+  linear_combination ((a : R) ^ (i * (i + 3)) * (((a⁻¹ : Rˣ) : R) ^ 2) ^ (i + 1).choose 2
+    * QOU.BraidKnot.AJFiveTwo.masbaumU ((a : R) ^ 2) i * ((∏ k ∈ range i, (1 - ((a : R) ^ 2) ^ (m + 1 + 1 + k)))
+        * ∏ k ∈ range i, (1 - (((a⁻¹ : Rˣ) : R) ^ 2) ^ (m + 1 - 1 - k)))) * hs
 
 end QOU.Mass.QuantumSl2.TwistKnot
