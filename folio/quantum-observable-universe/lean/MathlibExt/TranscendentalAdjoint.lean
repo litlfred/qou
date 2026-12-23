@@ -189,6 +189,18 @@ theorem bijective_natCast_sub_ad_smul [CharZero K] {c : F}
   change (k : A) * x - (c • a * x - x * c • a) = (k : F) • x - c • (a * x - x * a)
   rw [smul_sub, smul_mul_assoc, mul_smul_comm, Nat.cast_smul_eq_nsmul, nsmul_eq_mul]
 
+/-- The same for `a` killed by a product of two nonzero polynomials. The product may be zero only if
+`K` is not a domain, and then `F = 0`. -/
+theorem bijective_natCast_sub_ad_smul_of_mul [CharZero K] {c : F}
+    (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)) {a : A} {p q : K[X]} (hp : p ≠ 0) (hq : q ≠ 0)
+    (h : aeval a ((p * q).map (algebraMap K F)) = 0) {k : ℕ} (hk : 0 < k) :
+    Function.Bijective fun x : A => (k : A) * x - (c • a * x - x * c • a) := by
+  rcases subsingleton_or_nontrivial F with hF | hF
+  · haveI := Module.subsingleton F A
+    exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨y, Subsingleton.elim _ _⟩⟩
+  haveI := isDomain_of_isUnit_aeval hc
+  exact bijective_natCast_sub_ad_smul hc (mul_ne_zero hp hq) h hk
+
 variable {B D : Type*} [Ring B] [Algebra F B] [Ring D] [Algebra F D]
 
 /-- A pair of algebraic elements is algebraic. -/

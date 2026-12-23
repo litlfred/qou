@@ -38,15 +38,10 @@ theorem nonResonant_smul_pair (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)
     {a : A} {b : B} {p q : K[X]} (hp : p ≠ 0) (hq : q ≠ 0)
     (h : aeval a (p.map (algebraMap K F)) = 0) (h' : aeval b (q.map (algebraMap K F)) = 0) :
     NonResonant (c • a, c • b) ∧ NonResonant (φ (c • a, c • b)) := by
-  rcases subsingleton_or_nontrivial F with hF | hF
-  · haveI := Module.subsingleton F (A × B)
-    haveI := Module.subsingleton F D
-    exact ⟨fun _ _ => ⟨fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨y, Subsingleton.elim _ _⟩⟩,
-      fun _ _ => ⟨fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨y, Subsingleton.elim _ _⟩⟩⟩
-  haveI := isDomain_of_isUnit_aeval hc
   have h0 := aeval_prodMk h h'
-  have h1 := nonResonant_smul hc (mul_ne_zero hp hq) h0
-  have h2 := nonResonant_smul hc (mul_ne_zero hp hq) (aeval_pair φ h h')
+  have h1 : NonResonant (c • (a, b)) := fun _ hk => bijective_natCast_sub_ad_smul_of_mul hc hp hq h0 hk
+  have h2 : NonResonant (c • φ (a, b)) := fun _ hk =>
+    bijective_natCast_sub_ad_smul_of_mul hc hp hq (aeval_pair φ h h') hk
   rw [← map_smul] at h2
   rw [Prod.smul_mk] at h1 h2
   exact ⟨h1, h2⟩
