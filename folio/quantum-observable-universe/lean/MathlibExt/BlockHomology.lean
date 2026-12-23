@@ -19,7 +19,7 @@ namespace SSet.HomologyProduct
 variable {k : Type u} [CommRing k] {K : SSet.{u}} (m : HomologyProduct k K)
 
 /-- **The homology of a simplicial set with a product** is a graded cocommutative bialgebra. -/
-theorem isGradedCocommBialgebra [IsSemisimpleRing k] :
+theorem isGradedCocommBialgebra [SSet.SplitChains k] :
     GradedBialgebra.IsGradedCocommBialgebra m.grading where
   comul_one := m.comul_one
   comul_mul := m.comul_mul
@@ -53,7 +53,7 @@ theorem mul_comm_sign (h : ∀ x : HT k (K ⊗ K), HTmap k (exch K K ≫ m.μ) x
   rw [HTmap_comp, e]
   exact map_smul (HTmap k m.μ) _ _
 
-theorem mem_primitive_iff [IsSemisimpleRing k] (n : ℕ) (z : H k K n) :
+theorem mem_primitive_iff [SSet.SplitChains k] (n : ℕ) (z : H k K n) :
     m.inc n z ∈ Coalgebra.primitive k m.Hopf ↔ z ∈ primH k m.e n :=
   Coalgebra.mem_primitive.trans isPrimitive_ι_iff
 
@@ -134,7 +134,7 @@ noncomputable def gradingEquiv (n : ℕ) :
   (LinearEquiv.ofInjective ((B.product k).inc n) (ι_injective n)).symm.trans (nerveEquiv Γ k n)
 
 /-- The primitive elements are the primitive classes. -/
-theorem mem_primitive_iff [IsSemisimpleRing k] (n : ℕ) (x : (B.product k).grading n) :
+theorem mem_primitive_iff [SSet.SplitChains k] (n : ℕ) (x : (B.product k).grading n) :
     (x : (B.product k).Hopf) ∈ Coalgebra.primitive k (B.product k).Hopf ↔
       B.gradingEquiv k n x ∈ primitiveHomology k Γ n := by
   obtain ⟨z, rfl⟩ := (LinearEquiv.ofInjective ((B.product k).inc n) (ι_injective n)).surjective x

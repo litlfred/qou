@@ -1,12 +1,14 @@
 import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 import Mathlib.RingTheory.Coalgebra.Hom
+import MathlibExt.SplitChains
 import MathlibExt.ConvolutionAlgebra
 import MathlibExt.HomologyCross
 
 /-!
 # The homology of a simplicial set as a coalgebra
 
-Let `k` be a semisimple commutative ring, for example a field.
+Let `k` be a commutative ring over which the chains of simplicial sets split (`SSet.SplitChains`), for
+example a commutative `ℚ`-algebra.
 
 * `SSet.HT k K`: the total homology `⨁ n, H_n(K; k)`.
 * `SSet.crossT`: the cross product `HT k K ⊗ HT k L ≃ HT k (K × L)`.
@@ -178,7 +180,7 @@ theorem sum_cross (n : ℕ) (t : ∀ pq : ChainTensor.Pair n, H k K pq.1.1 ⊗[k
   rw [ChainTensor.kunneth, LinearMap.sum_apply, map_sum]
   rfl
 
-variable [IsSemisimpleRing k]
+variable [SplitChains k]
 
 variable (k K L) in
 /-- **The Künneth theorem**: the cross product on total homology is bijective. -/
@@ -347,7 +349,7 @@ end Aug
 
 section Coalgebra
 
-variable {k : Type u} [CommRing k] [IsSemisimpleRing k] {K L : SSet.{u}}
+variable {k : Type u} [CommRing k] [SplitChains k] {K L : SSet.{u}}
 
 /-- The diagonal. -/
 def diag (K : SSet.{u}) : K ⟶ K ⊗ K where
@@ -438,7 +440,7 @@ variable (k K) in
 /-- The grading of the total homology. -/
 noncomputable def gr (n : ℕ) : Submodule k (HT k K) := LinearMap.range (ι k K n)
 
-omit [IsSemisimpleRing k] in
+omit [SplitChains k] in
 theorem iSup_gr : ⨆ n, gr k K n = ⊤ := by
   refine eq_top_iff.2 fun x _ => ?_
   induction x using HT_induction with

@@ -175,7 +175,7 @@ noncomputable instance : GradedAlgebra m.grading where
 
 section Bialgebra
 
-variable [IsSemisimpleRing k]
+variable [SplitChains k]
 
 noncomputable instance : Coalgebra k m.Hopf := inferInstanceAs (Coalgebra k (HT k K))
 
@@ -195,7 +195,7 @@ theorem crossT_comul_mul (x y : m.Hopf) :
 noncomputable def mulMid : HT k (K ⊗ K) ⊗[k] HT k (K ⊗ K) →ₗ[k] HT k (K ⊗ K) :=
   HTmap k (m.μ ⊗ₘ m.μ) ∘ₗ HTmap k (middle K K K K) ∘ₗ crossT k _ _
 
-omit [IsSemisimpleRing k] in
+omit [SplitChains k] in
 theorem mulMid_inc {q r : ℕ} (a d : m.Hopf) (b : H k K q) (c : H k K r) :
     m.mulMid (crossT k K K (a ⊗ₜ ι k K q b) ⊗ₜ crossT k K K (ι k K r c ⊗ₜ d)) =
       ((-1 : k) ^ (q * r)) • crossT k K K ((a * m.inc r c) ⊗ₜ (m.inc q b * d)) := by
@@ -203,7 +203,7 @@ theorem mulMid_inc {q r : ℕ} (a d : m.Hopf) (b : H k K q) (c : H k K r) :
   rw [map_smul, HTmap_crossT]
   rfl
 
-omit [IsSemisimpleRing k] in
+omit [SplitChains k] in
 theorem sign_eq (i j : ℕ) : GradedBialgebra.sign k i j = (-1 : k) ^ (i * j) := by
   have h : ∀ n : ℕ, (((Monoid.npow n (-1 : ℤˣ) : ℤˣ) : ℤ) : k) = (-1 : k) ^ n := fun n => by
     induction n with
@@ -211,7 +211,7 @@ theorem sign_eq (i j : ℕ) : GradedBialgebra.sign k i j = (-1 : k) ^ (i * j) :=
     | succ n ih => rw [Monoid.npow_succ, pow_succ, ← ih]; simp
   exact h (i * j)
 
-omit [IsSemisimpleRing k] in
+omit [SplitChains k] in
 /-- The product in the graded tensor product, for homogeneous inner factors. -/
 theorem of_mul_of (a d : m.Hopf) {q r : ℕ} {b c : m.Hopf} (hb : b ∈ m.grading q)
     (hc : c ∈ m.grading r) :
@@ -223,7 +223,7 @@ theorem of_mul_of (a d : m.Hopf) {q r : ℕ} {b c : m.Hopf} (hb : b ∈ m.gradin
   rw [← sign_eq, GradedBialgebra.sign, Int.cast_smul_eq_zsmul]
   rfl
 
-omit [IsSemisimpleRing k] in
+omit [SplitChains k] in
 /-- The cross product of a product in the graded tensor product. -/
 theorem crossT_of_mul_of (s t : m.Hopf ⊗[k] m.Hopf) :
     crossT k K K ((GradedTensorProduct.of k m.grading m.grading).symm

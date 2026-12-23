@@ -32,7 +32,7 @@ theorem HTmap_bijective (g : X ⟶ Y) (h : ∀ n, Function.Bijective (Hmap k g n
       obtain ⟨x, rfl⟩ := (h n).2 y
       exact ⟨ι k X n x, HTmap_ι g n x⟩
 
-variable [IsSemisimpleRing k] (g : X ⟶ Y) (h : ∀ n, Function.Bijective (Hmap k g n))
+variable [SplitChains k] (g : X ⟶ Y) (h : ∀ n, Function.Bijective (Hmap k g n))
 
 /-- A map that is an isomorphism on homology gives an isomorphism of coalgebras. -/
 noncomputable def HTcoalgEquiv : HT k X ≃ₗc[k] HT k Y :=

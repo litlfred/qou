@@ -50,14 +50,14 @@ theorem π_HTmap (g : X ⟶ Y) (n : ℕ) (z : HT k X) :
   DirectSum.lmap_apply (fun n => Hmap k g n) z n
 
 /-- The class of a vertex is group-like. -/
-theorem comul_point [IsSemisimpleRing k] (y : Y _⦋0⦌) :
+theorem comul_point [SplitChains k] (y : Y _⦋0⦌) :
     Coalgebra.comul (R := k) (ι k Y 0 (point k y)) = ι k Y 0 (point k y) ⊗ₜ ι k Y 0 (point k y) := by
   refine (crossT_bijective k Y Y).1 ((crossT_comulT _).trans ?_)
   rw [crossT_ι (add_zero 0), cross_point_right, HTmap_ι, Hmap_point, Hmap_point]
   congr 2
   exact Prod.ext rfl (pt_zero y).symm
 
-theorem isPrimitive_ι_iff [IsSemisimpleRing k] {n : ℕ} {z : H k X n} :
+theorem isPrimitive_ι_iff [SplitChains k] {n : ℕ} {z : H k X n} :
     Coalgebra.IsPrimitive k (ι k X 0 (point k x)) (ι k X n z) ↔ z ∈ primH k x n := by
   rw [Coalgebra.IsPrimitive, ← (crossT_bijective k X X).1.eq_iff]
   have e : crossT k X X (Coalgebra.comul (ι k X n z)) = ι k (X ⊗ X) n (Hmap k (diag X) n z) :=

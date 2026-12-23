@@ -113,7 +113,7 @@ theorem PowerLaw.of_subsingleton
     exact homologyMap_pow_of_primitive k t (by rw [primitiveHomology_one]; trivial)
   | t, n + 2, x => (h n).elim _ _
 
-theorem PowerLaw.prod [IsSemisimpleRing k] (hG : PowerLaw k G) (hH : PowerLaw k H) :
+theorem PowerLaw.prod [SSet.SplitChains k] (hG : PowerLaw k G) (hH : PowerLaw k H) :
     PowerLaw k (G × H) := by
   intro t n x
   obtain ⟨y, rfl⟩ := (kunneth_bijective (k := k) (G := G) (H := H) n).2 x
@@ -162,7 +162,7 @@ theorem powerLaw_finite [Algebra ℚ k] [Finite G] : PowerLaw k G := by
     have := (IsUnit.mk0 (Nat.card G : ℚ) (Nat.cast_ne_zero.2 Nat.card_pos.ne')).map (algebraMap ℚ k)
     rwa [map_natCast] at this) (n + 1)
 
-theorem powerLaw_pi [Algebra ℚ k] [IsSemisimpleRing k] (hG : PowerLaw k G) :
+theorem powerLaw_pi [Algebra ℚ k] [SSet.SplitChains k] (hG : PowerLaw k G) :
     ∀ n : ℕ, PowerLaw k (Fin n → G)
   | 0 => powerLaw_finite
   | n + 1 => (hG.prod (powerLaw_pi hG n)).of_section
@@ -172,7 +172,7 @@ theorem powerLaw_pi [Algebra ℚ k] [IsSemisimpleRing k] (hG : PowerLaw k G) :
       ((Pi.evalMonoidHom _ 0).prod (Pi.monoidHom fun i => Pi.evalMonoidHom _ i.succ))
       (MonoidHom.ext fun g => funext fun i => by induction i using Fin.cases <;> rfl)
 
-theorem powerLaw_fg [Algebra ℚ k] [IsSemisimpleRing k] [Group.FG G] : PowerLaw k G := by
+theorem powerLaw_fg [Algebra ℚ k] [SSet.SplitChains k] [Group.FG G] : PowerLaw k G := by
   obtain ⟨n, ι, _, p, hp, a, ⟨e⟩⟩ := AddCommGroup.equiv_free_prod_directSum_zmod (Additive G)
   have fin : Finite (DirectSum ι fun i => ZMod (p i ^ a i)) := by
     have : ∀ i, NeZero (p i ^ a i) := fun i => ⟨pow_ne_zero _ (hp i).ne_zero⟩
@@ -194,7 +194,7 @@ theorem powerLaw_fg [Algebra ℚ k] [IsSemisimpleRing k] [Group.FG G] : PowerLaw
 variable (k) in
 /-- **Power maps in the homology of an abelian group.** If `k` is a commutative semisimple ring that
 contains `ℚ`, the map `g ↦ g ^ t` of an abelian group acts on `H_q(G; k)` as `t ^ q`. -/
-theorem homologyMap_pow [Algebra ℚ k] [IsSemisimpleRing k] (t q : ℕ)
+theorem homologyMap_pow [Algebra ℚ k] [SSet.SplitChains k] (t q : ℕ)
     (x : groupHomology (Rep.trivial k G k) q) :
     homologyMap k (powMonoidHom t : G →* G) q x = (t : k) ^ q • x := by
   let S : {S : Subgroup G // S.FG} → Subgroup G := Subtype.val
