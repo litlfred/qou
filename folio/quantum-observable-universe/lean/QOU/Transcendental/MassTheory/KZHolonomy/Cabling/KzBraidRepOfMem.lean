@@ -26,7 +26,7 @@ theorem kzBraidRepOf_map (f : B →ₐ[ℂ] A) (hf : Continuous f) {Ω : Fin (m 
   have key : kzBraidRepOf hΩ' κ hE' = (Units.map (f : B →* A)).comp (kzBraidRepOf hΩ κ hE) :=
     PresentedGroup.ext fun j => Units.ext (by
       change (kzBraidRepOf hΩ' κ hE' (σ j) : A) = f (kzBraidRepOf hΩ κ hE (σ j))
-      rw [kzBraidRepOf_σ, kzBraidRepOf_σ, map_mul, hP, genFundOf_map f hf h hΩ hΩ'])
+      rw [kzBraidRepOf_σ, kzBraidRepOf_σ, map_mul, hP, genFundOf_map f hf (fun a b _ => h a b) hΩ hΩ'])
   rw [key]; rfl
 
 /-- **The KZ monodromy lies in every closed subalgebra that contains the residues and the permutations.** -/
