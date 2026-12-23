@@ -2,13 +2,13 @@
 # qou-rzrd
 $schema: bean/1.0.0
 title: 'Prove Yekutieli–Zhang Thm 6.2(1) for finite algebras over a commutative ring (thm:rees-rigid-dual)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-23T14:15:00Z
-updated_at: 2026-12-23T14:45:00Z
+updated_at: 2026-12-23T17:31:33Z
 parent: qou-pcit
 ---
 
@@ -22,3 +22,6 @@ Issue #18381. Claimed by thread "Complete the universe chapter, blocks A–M", s
 2. Merged.
 
 Not covered: algebras that are not finitely generated as modules, and parts 2 and 3 (Auslander and Cohen–Macaulay conditions).
+
+## 2026-12-23 — completed
+PR #18421 merged. https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW

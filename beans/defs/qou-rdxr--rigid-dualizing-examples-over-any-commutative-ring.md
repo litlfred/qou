@@ -2,13 +2,13 @@
 # qou-rdxr
 $schema: bean/1.0.0
 title: 'State thm:rigid-dualizing-examples over any commutative ring, with the exact condition'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-23T15:55:00Z
-updated_at: 2026-12-23T15:55:00Z
+updated_at: 2026-12-23T17:31:33Z
 parent: qou-pcit
 ---
 
@@ -20,3 +20,6 @@ Issue #18399. Claimed by thread "Complete the universe chapter, blocks A–M", s
 
 1. An independent reading passes and the owner has approved the pull request on a card.
 2. Merged.
+
+## 2026-12-23 — completed
+PR #18421 merged. https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW
