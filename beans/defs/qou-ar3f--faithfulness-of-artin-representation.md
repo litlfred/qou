@@ -1,14 +1,13 @@
 ---
 # qou-ar3f
-$schema: bean/1.0.0
 title: Faithfulness of the Artin representation B_n -> Aut(F_n)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - stabilization
 created_at: 2026-12-23T00:30:00Z
-updated_at: 2026-12-23T13:51:32Z
+updated_at: 2026-12-23T20:55:52Z
 ---
 
 Needed by the drum thread (Borromean 8G result, identifying the closure of (s1 s2^-1)^3).
@@ -25,3 +24,8 @@ ker_braidPerm_eq_closure, crossings (branch claude/project-thread-u2h2qw).
 ## 2026-12-23, backlog lane 2 (evening)
 
 Taken over from the Wulff stiffness thread, which released it. Proved for every number of strands, axioms propext/Classical.choice/Quot.sound only: `artinRep_injective` (QOU/BraidsAndKnots/ArtinFaithful.lean), `artin_theorem`, `act_eq_iff`, `vertexCubes_isConj`, `belted_isConj_mirror` (QOU/StandardModel/BraidWordEquality.lean). New block prop:artin-faithful-action. Issue #18335. On local branch lane2-uqcentre; needs an owner card, then a PR. Close after merge.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR #18497 merged 2026-12-23T20:54Z (merge be7a183cd4). `artinRep_injective` for every number of strands is on main, with block prop:artin-faithful-action. Issue #18335 closed.

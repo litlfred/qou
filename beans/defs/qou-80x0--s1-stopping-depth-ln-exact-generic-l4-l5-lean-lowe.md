@@ -1,12 +1,11 @@
 ---
 # qou-80x0
-$schema: bean/1.0.0
 title: 'S1: stopping depth L(n) — exact generic L(4), L(5); Lean lower bound abstract + model checks'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T15:36:29Z
-updated_at: 2026-12-15T13:47:15Z
+updated_at: 2026-12-23T20:55:52Z
 parent: qou-y2o9
 ---
 
@@ -37,3 +36,8 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: S1: stopping depth L(n) — exact generic L(4), L(5); Lean lower bound abstract + model checks. Status todo; last recorded section before today: "2026-11-29 — claim released (owner card: reset claims quiet > 3 h)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR #18497 merged 2026-12-23T20:54Z (merge be7a183cd4). `photon_stopping_depth` (QOU/StandardModel/PhotonStoppingDepth.lean): the least k with F_1^k = H_n(q) is floor(n^2/4), for every n, over every nontrivial commutative ring and all q. This was the open lower bound; L(4) = 4 and L(5) = 6 are instances. Issue #18301 closed.
