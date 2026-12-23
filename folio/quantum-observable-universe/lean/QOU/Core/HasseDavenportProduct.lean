@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.JacobiSum.Basic
 import MathlibExt.HasseDavenportTwo
 import MathlibExt.HasseDavenportComplex
+import MathlibExt.HasseDavenportCharTwo
 
 /-!
 # The Hasse–Davenport product formula: the named statement and its reduction to orders `≥ 3`
@@ -79,6 +80,13 @@ small to contain a nontrivial `p`-power root of unity. -/
 theorem hasseDavenportProduct_of_ringChar_ne_two (hp : ringChar F ≠ 2) :
     HasseDavenportProduct F :=
   fun _ ρ χ ψ _ hρ hψ hχ => HasseDavenport.hasseDavenport_complex hp χ ρ ψ hρ hψ hχ
+
+/-- **Hasse–Davenport product formula (proved), every finite field.** Odd characteristic is
+`hasseDavenportProduct_of_ringChar_ne_two`; characteristic two is proved in
+`MathlibExt.HasseDavenportCharTwo` in the Witt vectors `𝕎 F`, where the ratio of the two sides is a
+root of unity congruent to `1` modulo `4`. -/
+theorem hasseDavenportProduct : HasseDavenportProduct F :=
+  fun _ ρ χ ψ _ hρ hψ hχ => HasseDavenport.hasseDavenport_complex_all χ ρ ψ hρ hψ hχ
 
 end Spectral
 
