@@ -46,7 +46,7 @@ theorem closureLink_stab_lift :
       show Continuous fun t : unitInterval => stabPos w b t.1 p j.val
       unfold stabPos; fun_prop)
     (fun r => by
-      show Continuous fun t : unitInterval => if r = nN then t.1 * hgt (k := k) b else 0
+      show Continuous fun t : unitInterval => if r = nN then t.1 * hgt w b else 0
       split_ifs <;> fun_prop)
     (fun _ => rfl) (fun t => stabBraid_distinct w b t.2)
   rw [closureLink_eq_genClosure, ← genClosure_toZ _ (geomBraid_distinct _)]

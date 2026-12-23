@@ -142,16 +142,20 @@ lemma wordPos_inclW_fst_ge (p : Fin (k + 1)) (j : ℕ) :
 
 /-! ## The family -/
 
-/-- The height to which the new strand is lifted: the side on which it passes the crossing. -/
-noncomputable def hgt : ℝ := -3 * sg (lastC (k := k) b)
+/-- The height to which the new strand is lifted: the side on which it passes the crossing. The
+height exceeds the width of the closing arcs, so that the cone from the arc of level `k + 1`
+to the lifted strand stays clear of the crossings of `w`. -/
+noncomputable def hgt : ℝ := -((w.length : ℝ) + k + 4) * sg (lastC (k := k) b)
+
+lemma hgt_D_pos : (0 : ℝ) < (w.length : ℝ) + k + 4 := by positivity
 
 /-- **The positions at `t = 1`.** -/
 noncomputable def stabFin (p : Fin (k + 2)) (j : ℕ) : ℝ × ℝ :=
   if p = nN then
-    (if j ≤ 2 * w.length then (-((k : ℝ) + 2), hgt (k := k) b)
-      else if j = 2 * w.length + 1 then (-((k : ℝ) + 1), hgt (k := k) b) else (-((k : ℝ) + 1), 0))
+    (if j ≤ 2 * w.length then (-((k : ℝ) + 2), hgt w b)
+      else if j = 2 * w.length + 1 then (-((k : ℝ) + 1), hgt w b) else (-((k : ℝ) + 1), 0))
   else if endOld w p = nLo ∧ 2 * w.length < j then
-    (if j = 2 * w.length + 1 then (-((k : ℝ) + 2), 0) else (-((k : ℝ) + 2), hgt (k := k) b))
+    (if j = 2 * w.length + 1 then (-((k : ℝ) + 2), 0) else (-((k : ℝ) + 2), hgt w b))
   else wordPos (stabW w b) p j
 
 /-- The positions at time `t`. -/
@@ -180,7 +184,7 @@ lemma wordPos_stabW_last (p : Fin (k + 2)) :
 variable (t : ℝ)
 
 lemma stabPos_nN_le {i : ℕ} (hi : i ≤ 2 * w.length) :
-    stabPos w b t nN i = (-((k : ℝ) + 2), t * hgt (k := k) b) := by
+    stabPos w b t nN i = (-((k : ℝ) + 2), t * hgt w b) := by
   simp only [stabPos, stabFin, if_pos rfl, if_pos hi]
   rw [wordPos_stabW_le w b _ hi, wordPos_inclW_last, lvl_nN]
   ext <;> simp <;> ring
@@ -207,12 +211,12 @@ lemma stabPos_other {p : Fin (k + 2)} (hp : p ≠ nN) (hq : endOld w p ≠ nLo) 
     ext <;> simp <;> ring
   · rw [wordPos_one_two, hs]; ext <;> simp <;> ring
 
-lemma stabPos_nN_tail0 : stabPos w b t nN (2 * w.length) = (-((k : ℝ) + 2), t * hgt (k := k) b) :=
+lemma stabPos_nN_tail0 : stabPos w b t nN (2 * w.length) = (-((k : ℝ) + 2), t * hgt w b) :=
   stabPos_nN_le w b t le_rfl
 
 lemma stabPos_nN_tail1 : stabPos w b t nN (2 * w.length + 1) =
     ((1 - t) * (-(2 * (k : ℝ) + 3) / 2) + t * (-((k : ℝ) + 1)),
-      (1 - t) * -sg (lastC (k := k) b) + t * hgt (k := k) b) := by
+      (1 - t) * -sg (lastC (k := k) b) + t * hgt w b) := by
   have h1 : ¬ (2 * w.length + 1 ≤ 2 * w.length) := by omega
   simp only [stabPos, stabFin, if_pos rfl, if_neg h1]
   rw [wordPos_stabW_tail w b nN 1 (by norm_num), endOld_nN, wordPos_one_one]
@@ -250,7 +254,7 @@ lemma stabPos_Q_tail1 : stabPos w b t p (2 * w.length + 1) =
   rw [loIdx_lastC, if_pos rfl, swap_lastC, Equiv.swap_apply_left, lvl_nN, lvl_nLo]
   refine Prod.ext ?_ ?_ <;> simp only [if_true, ↓reduceIte] <;> ring
 
-lemma stabPos_Q_tail2 : stabPos w b t p (2 * w.length + 2) = (-((k : ℝ) + 2), t * hgt (k := k) b) := by
+lemma stabPos_Q_tail2 : stabPos w b t p (2 * w.length + 2) = (-((k : ℝ) + 2), t * hgt w b) := by
   have h1 : endOld w p = nLo ∧ 2 * w.length < 2 * w.length + 2 := ⟨hq, by omega⟩
   have h2 : ¬ (2 * w.length + 2 = 2 * w.length + 1) := by omega
   simp only [stabPos, stabFin, if_neg hp, if_pos h1, if_neg h2]
@@ -284,7 +288,7 @@ noncomputable def stabBraid (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
   x_zero := by simp
   pos p j := stabPos w b t p j.val
   perm := endPerm (stabW w b)
-  ζ r := if r = nN then t * hgt (k := k) b else 0
+  ζ r := if r = nN then t * hgt w b else 0
   pos_zero p := by
     by_cases hp : p = nN
     · subst hp
@@ -363,6 +367,7 @@ lemma nQ_lerp_ne {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) {r : Fin (k + 2)} (h
       u * (stabPos w b t r (2 * w.length + (i + 1))).2) : False := by
   obtain ⟨hu0, hu1⟩ := hu
   obtain ⟨ht0, ht1⟩ := ht
+  have hD := hgt_D_pos (k := k) w
   have a1 := mul_nonneg hu0 ht0
   have a2 := mul_nonneg (sub_nonneg.2 hu1) ht0
   have a3 := mul_nonneg hu0 (sub_nonneg.2 ht1)
@@ -466,7 +471,7 @@ lemma stabBraid_zero :
     simp [stabPos]
   have hζ : (stabBraid w b 0 ⟨le_rfl, zero_le_one⟩).ζ = (geomBraid (stabW w b)).toZ.ζ := by
     funext r
-    show (if r = nN then 0 * hgt (k := k) b else 0) = 0
+    show (if r = nN then 0 * hgt w b else 0) = 0
     simp
   exact GenBraidZ.ext rfl hpos rfl hζ
 
