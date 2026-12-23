@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/page-009.md (p. 9-9)",
     "claim_id": "pjm-v154-n1-p09-s#theorem:2",
-    "lean_status": "proved-here"
+    "lean_status": "doc-cited-in-lean-unlinked-claim"
   }
 }

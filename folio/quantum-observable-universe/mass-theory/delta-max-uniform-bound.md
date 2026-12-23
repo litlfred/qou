@@ -67,7 +67,7 @@ $\beta_{\mathrm{D}} = \sigma_0 \in B_2$:
 $L = 1$, $\|\rho\|_{\mathrm{op}} = |q^{1/2}| \approx 1.0536$
 at $q_0 \approx 1.1100$, and
 $\mathfrak{m}^{(0)}(\varrho_{\mathrm{free}}) = z \approx 0.61269$
-(the level-0 Markov trace of the Hopf link, at the canonical weight
+(the level-0 Markov trace of the closure of $\sigma_0$, the unknot, at the canonical weight
 $z = q^3/(q^2+1)$).  Substituting,
 
 $$
