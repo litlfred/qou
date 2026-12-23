@@ -13,7 +13,7 @@ This is the $q$-weighted share of the tableaux cut out by $w$, and $T^{\mathrm{D
 does not decrease when $w$ grows in the Bruhat order.
 
 *The classical limit.* At $q = 1$ the share is $\lvert B_w \rvert / \lvert B_{w_0} \rvert$, and $\lvert B_{w_0} \rvert$ is the number of
-semistandard tableaux of shape $\lambda$, which is $\dim V(\lambda)$. By Demazure's character formula
+semistandard tableaux of shape $\lambda$, which is $\dim V(\lambda)$ \cite{fulton-harris1991}. By Demazure's character formula
 \cite{kashiwara1990-duke}, $\lvert B_w \rvert$ is the dimension of the Demazure module $V_w(\lambda)$. That
 identification is cited.
 

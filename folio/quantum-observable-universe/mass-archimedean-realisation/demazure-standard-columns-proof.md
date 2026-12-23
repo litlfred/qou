@@ -10,7 +10,7 @@ $$
 *summed over the $C$ for which the set is not empty.*
 
 *Two facts on the Bruhat order.* Let $r_u(p, m)$ be the number of $x \leq p$ with $u(x) \leq m$. Then $u \leq v$ exactly when
-$r_v \leq r_u$ everywhere. For $s = s_i$ let $u^{\ast}$ be the longer and $u_{\ast}$ the shorter of $u$ and $su$. The ranks of $u^\ast$ and $u_\ast$
+$r_v \leq r_u$ everywhere \cite{bjorner-brenti2005}. For $s = s_i$ let $u^{\ast}$ be the longer and $u_{\ast}$ the shorter of $u$ and $su$. The ranks of $u^\ast$ and $u_\ast$
 agree with those of $u$ except at $m = i$, where
 $$
   r_{u^\ast}(p, i) = \max\bigl(r_u(p, i-1),\ r_u(p, i+1) - 1\bigr), \qquad
@@ -24,7 +24,7 @@ $C$ with $i$ and $i+1$ exchanged. If $\tau(\{1,\dots,k\}) = C$, then:
 
 - if $C$ contains both or neither of $i$, $i+1$, then $\tau_\ast$ has the same $C$, so $\tau_\ast \leq m_C$ and $\tau \leq \tau^\ast \leq m_C^\ast$. The new
   greatest element is $m_C^\ast$;
-- if $i \in C$ and $i + 1 \notin C$, then $i$ comes before $i+1$ in $\tau$, so $\tau = \tau_\ast \leq w$. The greatest element is still $m_C$;
+- if $i \in C$ and $i + 1 \notin C$, then the value $i$ stands before the value $i+1$ in the sequence $\tau(1), \dots, \tau(n)$, so $\tau = \tau_\ast \leq w$. The greatest element is still $m_C$;
 - if $i \notin C$ and $i+1 \in C$, then $\tau_\ast = s\tau$ belongs to $sC$, a set of the second kind. The new greatest element is $m_{sC}^\ast$.
 
 Now apply $\pi_i$ to $(*)$. Note that $\pi_i \pi_u = \pi_{u^\ast}$ for every $u$. For the three kinds of $C$, with $G = \pi_{m_C}(g)$, the
