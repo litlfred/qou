@@ -121,8 +121,8 @@ theorem isDx_derivation : IsDx (k := k) (F := RatFunc k) (RatFunc.derivation k) 
 
 /-- At a finite place of `k(x)` there is a uniformizer `τ` with `ord (dτ/dx) = 0`. -/
 theorem exists_unif_finite (v : HeightOneSpectrum (chart₁ k (RatFunc k))) :
-    ∃ τ : RatFunc k, ord (RatFunc k) v τ = 1 ∧ RatFunc.deriv τ ≠ 0 ∧
-      ord (RatFunc k) v (RatFunc.deriv τ) = 0 := by
+    ∃ τ : RatFunc k, ord (RatFunc k) v τ = 1 ∧ RatFunc.formalDeriv τ ≠ 0 ∧
+      ord (RatFunc k) v (RatFunc.formalDeriv τ) = 0 := by
   have h := isNormVal_ord (K := RatFunc k) v
   obtain ⟨y, hy0, hy1⟩ := h.surj
   obtain ⟨r, a, hr, hra⟩ := exists_frac v hy0 (by omega)
@@ -133,14 +133,14 @@ theorem exists_unif_finite (v : HeightOneSpectrum (chart₁ k (RatFunc k))) :
   have hτ : ord (RatFunc k) v τ = 1 := by
     rw [← hra, h.mul _ _ hr0 hy0, ord_eq_zero_of_not_mem v hr, hy1, zero_add]
   obtain ⟨p, hp⟩ := IsIntegrallyClosed.isIntegral_iff.1 a.2
-  have hd : RatFunc.deriv τ = algebraMap (chart₁ k (RatFunc k)) (RatFunc k)
+  have hd : RatFunc.formalDeriv τ = algebraMap (chart₁ k (RatFunc k)) (RatFunc k)
       (algebraMap k[X] (chart₁ k (RatFunc k)) (derivative p)) := by
-    change RatFunc.deriv (a : RatFunc k) = _
+    change RatFunc.formalDeriv (a : RatFunc k) = _
     rw [← hp, RatFunc.deriv_poly]; rfl
   set pl : Place (chart₁ k (RatFunc k)) (chart₂ k (RatFunc k)) := Sum.inl v
   have hD := isDx_derivation (k := k)
   have hτ' : pord pl τ = 1 := hτ
-  have hne : RatFunc.deriv τ ≠ 0 := hD.deriv_unif_ne_zero pl hτ'
+  have hne : RatFunc.formalDeriv τ ≠ 0 := hD.deriv_unif_ne_zero pl hτ'
   refine ⟨τ, hτ, hne, le_antisymm ?_ ?_⟩
   · have hX : algebraMap k[X] (RatFunc k) X ∈ (isNormVal_pord pl).valRing :=
       (isNormVal_pord pl).mem_of_nonneg (Or.inr (pord_x_nonneg (k := k) (F := RatFunc k) v))
@@ -149,9 +149,9 @@ theorem exists_unif_finite (v : HeightOneSpectrum (chart₁ k (RatFunc k))) :
     rw [hD.x] at hm
     rcases (isNormVal_pord pl).nonneg_of_mem hm with h0 | h0
     · exact absurd h0 (one_div_ne_zero (show RatFunc.derivation k τ ≠ 0 from hne))
-    · change 0 ≤ pord pl (1 / RatFunc.deriv τ) at h0
+    · change 0 ≤ pord pl (1 / RatFunc.formalDeriv τ) at h0
       rw [one_div, (isNormVal_pord pl).inv hne] at h0
-      change 0 ≤ -ord (RatFunc k) v (RatFunc.deriv τ) at h0
+      change 0 ≤ -ord (RatFunc k) v (RatFunc.formalDeriv τ) at h0
       omega
   · rw [hd]; exact ord_algebraMap_nonneg v _
 
@@ -192,7 +192,7 @@ theorem ord_deriv_unif₁ (P : HeightOneSpectrum (chart₁ k F)) {π : F}
   have h1' : pord (Sum.inl P : Place (chart₁ k F) (chart₂ k F)) (algebraMap (RatFunc k) F τ) =
       _ := h1
   have h2' : pord (Sum.inl P : Place (chart₁ k F) (chart₂ k F))
-      (algebraMap (RatFunc k) F (RatFunc.deriv τ)) = _ := h2
+      (algebraMap (RatFunc k) F (RatFunc.formalDeriv τ)) = _ := h2
   rw [hD, h2', h1'] at h3
   omega
 

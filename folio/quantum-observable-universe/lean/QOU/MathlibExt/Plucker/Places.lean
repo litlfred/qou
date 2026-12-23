@@ -29,14 +29,14 @@ namespace RatFunc
 variable {k : Type*} [Field k]
 
 theorem deriv_poly (p : k[X]) :
-    deriv (algebraMap k[X] (RatFunc k) p) = algebraMap k[X] (RatFunc k) (derivative p) := by
+    formalDeriv (algebraMap k[X] (RatFunc k) p) = algebraMap k[X] (RatFunc k) (derivative p) := by
   have e : algebraMap k[X] (RatFunc k) p =
       algebraMap k[X] (RatFunc k) p / algebraMap k[X] (RatFunc k) 1 := by
     rw [map_one, div_one]
   rw [e, deriv_eq _ one_ne_zero, quotDeriv]
   simp
 
-theorem deriv_mem_inftyRing {f : RatFunc k} (hf : f ∈ inftyRing k) : deriv f ∈ inftyRing k := by
+theorem deriv_mem_inftyRing {f : RatFunc k} (hf : f ∈ inftyRing k) : formalDeriv f ∈ inftyRing k := by
   rw [mem_inftyRing] at hf ⊢
   set p := f.num
   set q := f.denom
@@ -47,7 +47,7 @@ theorem deriv_mem_inftyRing {f : RatFunc k} (hf : f ∈ inftyRing k) : deriv f �
     have := hf
     rw [eq_div f, intDegree_div_poly hp hq] at this
     omega
-  rw [deriv, quotDeriv]
+  rw [formalDeriv, quotDeriv]
   by_cases hn : derivative p * q - p * derivative q = 0
   · rw [hn, map_zero, zero_div, intDegree_zero]
   have hq2 : q ^ 2 ≠ 0 := pow_ne_zero _ hq
@@ -236,7 +236,7 @@ variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X]
 
 /-- `D` extends `d/dx`. -/
 def IsDx (D : Derivation k F F) : Prop :=
-  ∀ f : RatFunc k, D (algebraMap (RatFunc k) F f) = algebraMap (RatFunc k) F (RatFunc.deriv f)
+  ∀ f : RatFunc k, D (algebraMap (RatFunc k) F f) = algebraMap (RatFunc k) F (RatFunc.formalDeriv f)
 
 variable (k F) in
 /-- **`d/dx` extends to `F`.** -/
@@ -263,7 +263,7 @@ theorem IsDx.boundedBelow (p : Place (chart₁ k F) (chart₂ k F)) :
     rw [hD.poly, ← IsScalarTower.algebraMap_apply]
   · refine boundedBelow_ord (A := RatFunc.inftyRing k) D (fun a =>
       ⟨algebraMap (RatFunc.inftyRing k) (chart₂ k F)
-        ⟨RatFunc.deriv (a : RatFunc k), RatFunc.deriv_mem_inftyRing a.2⟩, ?_⟩) v
+        ⟨RatFunc.formalDeriv (a : RatFunc k), RatFunc.deriv_mem_inftyRing a.2⟩, ?_⟩) v
     rw [← IsScalarTower.algebraMap_apply,
       IsScalarTower.algebraMap_apply (RatFunc.inftyRing k) (RatFunc k) F, hD,
       IsScalarTower.algebraMap_apply (RatFunc.inftyRing k) (RatFunc k) F]

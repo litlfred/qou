@@ -46,9 +46,9 @@ theorem quotDeriv_of_eq (f : RatFunc K) {p q : K[X]} (hq : q ≠ 0) (hf : f = ι
   exact (IsFractionRing.injective K[X] (RatFunc K)) (by rw [map_mul, map_mul]; linear_combination h1)
 
 /-- The derivative of a rational function. -/
-noncomputable def deriv (f : RatFunc K) : RatFunc K := quotDeriv f.num f.denom
+noncomputable def formalDeriv (f : RatFunc K) : RatFunc K := quotDeriv f.num f.denom
 
-theorem deriv_eq (p : K[X]) {q : K[X]} (hq : q ≠ 0) : deriv (ι p / ι q) = quotDeriv p q :=
+theorem deriv_eq (p : K[X]) {q : K[X]} (hq : q ≠ 0) : formalDeriv (ι p / ι q) = quotDeriv p q :=
   quotDeriv_of_eq _ hq rfl
 
 theorem eq_div (f : RatFunc K) : f = ι f.num / ι f.denom := f.num_div_denom.symm
@@ -69,7 +69,7 @@ theorem quotDeriv_mul {p q r s : K[X]} (hq : q ≠ 0) (hs : s ≠ 0) :
   field_simp
   ring
 
-theorem deriv_add (f g : RatFunc K) : deriv (f + g) = deriv f + deriv g := by
+theorem deriv_add (f g : RatFunc K) : formalDeriv (f + g) = formalDeriv f + formalDeriv g := by
   have hq := f.denom_ne_zero
   have hs := g.denom_ne_zero
   have hq' : ι f.denom ≠ 0 := by simpa using hq
@@ -82,7 +82,7 @@ theorem deriv_add (f g : RatFunc K) : deriv (f + g) = deriv f + deriv g := by
   rw [e, deriv_eq _ (mul_ne_zero hq hs), quotDeriv_add hq hs]
   rfl
 
-theorem deriv_mul (f g : RatFunc K) : deriv (f * g) = f * deriv g + g * deriv f := by
+theorem deriv_mul (f g : RatFunc K) : formalDeriv (f * g) = f * formalDeriv g + g * formalDeriv f := by
   have hq := f.denom_ne_zero
   have hs := g.denom_ne_zero
   have e : f * g = ι (f.num * g.num) / ι (f.denom * g.denom) := by
@@ -91,27 +91,27 @@ theorem deriv_mul (f g : RatFunc K) : deriv (f * g) = f * deriv g + g * deriv f 
   rw [e, deriv_eq _ (mul_ne_zero hq hs), quotDeriv_mul hq hs, ← eq_div f, ← eq_div g]
   rfl
 
-theorem deriv_algebraMap (c : K) : deriv (algebraMap K (RatFunc K) c) = 0 := by
+theorem deriv_algebraMap (c : K) : formalDeriv (algebraMap K (RatFunc K) c) = 0 := by
   have e : algebraMap K (RatFunc K) c = ι (C c) / ι 1 := by
     rw [map_one, div_one, IsScalarTower.algebraMap_apply K K[X] (RatFunc K), Polynomial.algebraMap_eq]
   rw [e, deriv_eq _ one_ne_zero, quotDeriv]
   simp
 
-theorem deriv_X : deriv (ι X) = 1 := by
+theorem deriv_X : formalDeriv (ι X) = 1 := by
   have e : ι X = ι X / ι 1 := by rw [map_one, div_one]
   rw [e, deriv_eq _ one_ne_zero, quotDeriv]
   simp
 
-theorem deriv_smul (c : K) (f : RatFunc K) : deriv (c • f) = c • deriv f := by
+theorem deriv_smul (c : K) (f : RatFunc K) : formalDeriv (c • f) = c • formalDeriv f := by
   rw [Algebra.smul_def, Algebra.smul_def, deriv_mul, deriv_algebraMap, mul_zero, add_zero]
 
 variable (K) in
 /-- **`d/dx` as a `K`-derivation of `K(x)`.** -/
 noncomputable def derivation : Derivation K (RatFunc K) (RatFunc K) :=
-  Derivation.mk' { toFun := deriv, map_add' := deriv_add, map_smul' := deriv_smul }
+  Derivation.mk' { toFun := formalDeriv, map_add' := deriv_add, map_smul' := deriv_smul }
     fun f g => by simp only [LinearMap.coe_mk, AddHom.coe_mk, smul_eq_mul]; exact deriv_mul f g
 
-theorem derivation_apply (f : RatFunc K) : derivation K f = deriv f := rfl
+theorem derivation_apply (f : RatFunc K) : derivation K f = formalDeriv f := rfl
 
 theorem derivation_X : derivation K (ι X) = 1 := deriv_X
 
