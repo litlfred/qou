@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T00:05:47.000851+00:00",
-  "commitSha": "351c5b8edd0cda2d8ef5d4d9fc42f628f7113ce1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:11:15.014829+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "a<0 and b<0 (fermionic channel sums)",
@@ -16,7 +16,7 @@
   "computation": "branching-qvalue-chain",
   "scriptFile": "branching-qvalue-chain.py",
   "scriptHash": "007c7ff26472",
-  "scriptCommitSha": "351c5b8edd0cda2d8ef5d4d9fc42f628f7113ce1",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -24,7 +24,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -32,7 +32,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -41,8 +41,8 @@
     "reproduce": "python3 -u computations/branching-qvalue-chain.py"
   },
   "description": "Full chain: γγ → e⁻ → quarks → nucleon → Q-values via S₃ᴬ branching",
-  "timestamp": "2026-12-16T00:05:46.939012+00:00",
-  "git_sha": "351c5b8edd0cda2d8ef5d4d9fc42f628f7113ce1",
+  "timestamp": "2026-12-22T22:11:14.814676+00:00",
+  "git_sha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "q0": "1.10997858275138080759166909561076887987449912187357873607281",
   "q0_err": "0.000000000000921163016616285622850173108814894478173252849168470186503902",
   "symbolic": {
@@ -70,10 +70,10 @@
       "Q_me": "1.63174951289443473010895494410163970276319009861617965934297",
       "Q_MeV": "0.833822288877974771826369325808425492820433633949865426980778",
       "Q_MeV_err": "0.000000000263694137792010452774163842152116787834036128317305144722667",
-      "Q_obs_MeV": "0.78233340931",
-      "Q_obs_MeV_err": "0.000000666408302469289468560497761249533160304081412493672051410504",
-      "error_pct": "6.58144966778125639988454474513990800442729387978122457422196",
-      "sigma": "77263.2563944286040467543526514253818047882658577079260075157"
+      "Q_obs_MeV": "0.78233355931",
+      "Q_obs_MeV_err": "0.000000560803018536812085872042136960920615748048446528013806076269",
+      "error_pct": "6.58142923248577416652318578247307640995202368393021391027846",
+      "sigma": "91812.4941808385842697846583354827440274260019841572814898497"
     },
     "³H→³He": {
       "Z": 1,

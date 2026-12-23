@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.5.3",
-  "computedAt": "2026-12-22T11:27:24.398528+00:00",
-  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
+  "engineVersion": "numpy 2.5.0",
+  "computedAt": "2026-12-22T22:17:00.995671+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "reeb_rotation_pn_difference",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 15,
+  "durationMs": 44,
   "computation": "reeb-rotation-pn-test-reeb",
   "scriptFile": "reeb_rotation_pn_test.py",
   "scriptHash": "e7fc8ee5d1a1",
-  "scriptCommitSha": "380f1ed938eaf680febda6988b10e72d831d36ba",
+  "scriptCommitSha": "e41c8836508148455b769b8e05a34f09f465f656",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,14 +28,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -318,7 +318,7 @@
       "reeb_rotation_distinguishes_pn": false,
       "modulus_writhe_distinguishes_pn": true
     },
-    "experimental_mn_minus_mp_MeV": "1.29333236",
+    "experimental_mn_minus_mp_MeV": "1.29333251",
     "mev_scale_status": "writhe channel differs but has NO derived MeV scale on the substrate; the only tr_M→MeV map is the m_p calibration (E0_MEV = m_p/tr_M(proton)), so mapping Δlog|det| → MeV would be a FITTED constant (RED, latent fit). Reeb-rotation channel is degenerate (no signal at all)."
   },
   "caveats": [

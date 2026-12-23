@@ -55,12 +55,12 @@
     {
       "name": "Delta_S_does_NOT_realise_the_forced_class",
       "passed": true,
-      "detail": "|chi_(3)(Delta_S)| = 0.210199349901 vs forced 0.186893667557 -- the current element does not satisfy functional-independence"
+      "detail": "|chi_(3)(Delta_S)| = 0.210199349901 vs forced 0.186893703391 -- the current element does not satisfy functional-independence"
     },
     {
       "name": "the_chi3_gap_reproduces_the_known_augmentation_error",
       "passed": true,
-      "detail": "chi_(3) gap = 12.4700225 % == the corpus's +12.470 % augmentation cell (calibration: the forced first coordinate IS the augmentation target, so this MUST match)"
+      "detail": "chi_(3) gap = 12.4700009 % == the corpus's +12.470 % augmentation cell (calibration: the forced first coordinate IS the augmentation target, so this MUST match)"
     }
   ],
   "trD_in_character_basis": {
@@ -68,14 +68,14 @@
     "beta": "q**2/(q**2 + 1)**2"
   },
   "forced_class": {
-    "T_target": "0.1868936675566543413712045",
-    "chi_3": "0.1868936675566543413712045",
-    "chi_21": "0.373787335113308682742409"
+    "T_target": "0.1868937033905672238561943",
+    "chi_3": "0.1868937033905672238561943",
+    "chi_21": "0.3737874067811344477123886"
   },
   "delta_S": {
     "chi_3": "-0.2101993499005029365687948",
     "chi_21": "0.0",
-    "chi_3_gap_pct": "12.4700224724",
+    "chi_3_gap_pct": "12.4700009081",
     "chi_21_gap_pct": "-100.0"
   },
   "caveats": [
@@ -90,11 +90,11 @@
   ],
   "source": "bean qou-99qc (Option E)",
   "scriptFile": "qbeta_option_e_forced_class_probe.py",
-  "scriptHash": "f0f21a078780",
-  "scriptCommitSha": "0fdff353e1ad5f9260bfb0a71867c69fed50a741",
-  "commitSha": "0fdff353e1ad5f9260bfb0a71867c69fed50a741",
+  "scriptHash": "4952596c21bf",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "engine": "python+sympy",
-  "computedAt": "2026-09-05T07:40:00.279257+00:00",
+  "computedAt": "2026-12-22T22:16:54.192904+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
