@@ -256,19 +256,20 @@ theorem weight_eq [IsAlgClosed k] [CharZero k] {D : Derivation k F F} (hD : IsDx
   have h1 : wronskian D f = (D π) ^ (genus k F).choose 2 * wronskian E f := by
     conv_lhs => rw [hDE]
     exact wronskian_smul E (D π) f
-  set M : Matrix (Fin (genus k F)) (Fin (genus k F)) k := fun l j => B.repr ⟨f j, hfW j⟩ l
-  have hfM : f = fun j => ∑ l, M l j • (B l : F) := by
+  set M : Fin (genus k F) → Fin (genus k F) → k := fun j l => B.repr ⟨f j, hfW j⟩ l
+  set d := (Pi.basisFun k (Fin (genus k F))).det M
+  have hfM : f = fun j => ∑ l, M j l • (B l : F) := by
     funext j
     have := B.sum_repr ⟨f j, hfW j⟩
     have := congrArg (fun v : L k F W => (v : F)) this
     simp only [Submodule.coe_sum, Submodule.coe_smul] at this
     exact this.symm
-  have h2 : wronskian D f = wronskian D (fun j => (B j : F)) * algebraMap k F M.det := by
-    rw [hfM, wronskian_linearCombination, RingHom.map_det]; rfl
+  have h2 : wronskian D f = wronskian D (fun j => (B j : F)) * algebraMap k F d := by
+    rw [hfM, wronskian_linearCombination]
   have hWD : wronskian D f ≠ 0 := by rw [h1]; exact mul_ne_zero (pow_ne_zero _ hDπ) hWf0
   have hb0 : wronskian D (fun j => (B j : F)) ≠ 0 := fun h0 => hWD (by rw [h2, h0, zero_mul])
-  have hdet : algebraMap k F M.det ≠ 0 := fun h0 => hWD (by rw [h2, h0, mul_zero])
-  have hdet' : M.det ≠ 0 := fun h0 => hdet (by rw [h0, map_zero])
+  have hdet : algebraMap k F d ≠ 0 := fun h0 => hWD (by rw [h2, h0, mul_zero])
+  have hdet' : d ≠ 0 := fun h0 => hdet (by rw [h0, map_zero])
   refine ⟨hb0, ?_⟩
   have h3 := congrArg (pord p) h2
   rw [h.mul _ _ hb0 hdet, trivialOn_pord p _ hdet', add_zero, h1,

@@ -33,6 +33,12 @@ Two planes are equal when their forms differ by a scalar and by a multiple of `Î
 (`exists_of_plane_eq`). The number of equal coefficients shows that the multiple is zero, and the
 sum of the coefficients shows that the scalar is 1.
 
+## Why a field
+
+The points of contact are projective points: a point of the curve on a plane is a scalar multiple
+of one of the listed points, and the scalar is a quotient of two coordinates. Over a domain that is
+not a field the scalar need not exist, so the statement needs `K` to be a field.
+
 -- Ref: [braden-disney-hogg-2022] Braden, Disney-Hogg, Bring's curve: old and new, Â§5.2.
 -- Ref: [edge-1981] Edge, Tritangent planes of Bring's curve, J. London Math. Soc. 23 (1981).
 -/

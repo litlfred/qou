@@ -7,6 +7,12 @@ import MathlibExt.BringTritangentPlanes
 coordinates. The four orbits have 20, 20, 20 and 60 elements and are disjoint
 (`tritangent_planes`).
 
+## Why a field
+
+Two planes are the same when their linear forms are proportional up to a multiple of `Σ xₖ`, and
+the factor is a quotient of coefficients. Over a domain that is not a field it need not exist, so
+the statement needs `K` to be a field.
+
 -- Ref: [braden-disney-hogg-2022] Braden, Disney-Hogg, Bring's curve: old and new, §5.2.
 -/
 
