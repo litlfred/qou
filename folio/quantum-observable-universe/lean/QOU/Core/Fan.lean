@@ -11,6 +11,7 @@ its middle point. Some points of `A`, those in `C`, are corners.
 * `IsFan`: the axioms. A point of `A` that is no corner determines `u` and `X`.
 * `IsFan.fold`: every strip is identified with its partner, and all ends `X = 1` of one curve with each other.
 * `IsFan.collapse`: every curve is identified to one point.
+* `IsFan.transport`: a bijection that keeps the corners moves the strips.
 -/
 
 set_option autoImplicit false
@@ -33,6 +34,23 @@ structure IsFan (C : A → Prop) (E : I → R → R → A) (b : I → I) (dead :
   eq : ∀ {i u X i' u' X'}, 0 ≤ u → u ≤ 1 → 0 ≤ X → X ≤ 1 → 0 ≤ u' → u' ≤ 1 → 0 ≤ X' → X' ≤ 1 →
     E i u X = E i' u' X' → ¬C (E i u X) →
       u = u' ∧ X = X' ∧ (X = 1 ∨ SameStrip E i i' u ∨ (X = 0 ∧ SameStrip E i (b i') u))
+
+/-- **A bijection that keeps the corners moves the strips.** -/
+theorem IsFan.transport {C : A → Prop} {E : I → R → R → A} {b : I → I} {dead : I → R → Prop} (h : IsFan C E b dead)
+    {A' : Type*} {C' : A' → Prop} (T : A ≃ A') (hT : ∀ z, C' (T z) ↔ C z) :
+    IsFan C' (fun i u X => T (E i u X)) b dead where
+  bb := h.bb
+  surj z := by
+    obtain ⟨i, u, X, a, b, c, d, e⟩ := h.surj (T.symm z)
+    exact ⟨i, u, X, a, b, c, d, by rw [e, T.apply_symm_apply]⟩
+  zero i u a b := congrArg T (h.zero i u a b)
+  corner i u X a b c d := (hT _).trans (h.corner i u X a b c d)
+  dead_end := h.dead_end
+  same i i' u a b s X c d := congrArg T (h.same i i' u a b (fun X c d => T.injective (s X c d)) X c d)
+  eq a b c d a' b' c' d' e nc := by
+    obtain ⟨h1, h2, h3⟩ := h.eq a b c d a' b' c' d' (T.injective e) fun hc => nc ((hT _).2 hc)
+    exact ⟨h1, h2, h3.imp id (Or.imp (fun s X c d => congrArg T (s X c d)) (And.imp id
+      fun s X c d => congrArg T (s X c d)))⟩
 
 namespace IsFan
 
@@ -150,6 +168,22 @@ def collapse (h : IsFan C E b dead) : Setoid A where
       · exact .inr ⟨p1, r2⟩
       · exact .inr ⟨p1, q2⟩
       · exact .inr ⟨p1, r2⟩
+
+/-- The folding and the collapse move with the strips. -/
+theorem transport_iff (h : IsFan C E b dead) {A' : Type*} {C' : A' → Prop} (T : A ≃ A') (hT : ∀ z, C' (T z) ↔ C z)
+    (z z' : A) : ((h.transport T hT).fold (T z) (T z') ↔ h.fold z z') ∧
+      ((h.transport T hT).collapse (T z) (T z') ↔ h.collapse z z') := by
+  refine ⟨or_congr (and_congr (hT z) (hT z')) ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · rintro ⟨i, i', u, X, h0, h1, x0, x1, e, e', p⟩
+    exact ⟨i, i', u, X, h0, h1, x0, x1, T.injective e, T.injective e', p.imp id (Or.imp
+      (fun s X c d => T.injective (s X c d)) fun s X c d => T.injective (s X c d))⟩
+  · rintro ⟨i, i', u, X, h0, h1, x0, x1, e, e', p⟩
+    exact ⟨i, i', u, X, h0, h1, x0, x1, congrArg T e, congrArg T e', p.imp id (Or.imp
+      (fun s X c d => congrArg T (s X c d)) fun s X c d => congrArg T (s X c d))⟩
+  · rintro ⟨i, i', u, u', X, X', a, b, c, d, a', b', c', d', e, e', p⟩
+    exact ⟨i, i', u, u', X, X', a, b, c, d, a', b', c', d', T.injective e, T.injective e', p⟩
+  · rintro ⟨i, i', u, u', X, X', a, b, c, d, a', b', c', d', e, e', p⟩
+    exact ⟨i, i', u, u', X, X', a, b, c, d, a', b', c', d', congrArg T e, congrArg T e', p⟩
 
 end IsFan
 

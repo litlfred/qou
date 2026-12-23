@@ -7,7 +7,8 @@ import Mathlib.Topology.Order.IntermediateValue
 
 * `stripC`, `stripW`, `stripX`: over `u` there are three pairs of strips, on the lines `2 x + y = u`, `2 - u`, `2 + u`.
   Their places on these lines are given by `stripX`. The pairs fill the intervals `[0, u]`, `[0, 1]`, `[u, 1]`.
-* `isFan_pillow`: this is a surface cut into strips, in the sense of `IsFan`.
+* `isFan_pillow`: this is a surface cut into strips, in the sense of `IsFan`. The three pairs of one curve follow each
+  other in a circle.
 
 Archimedean step: T3 `isFan_pillow`
 -/
@@ -41,7 +42,9 @@ def stripDead (i : Fin 3 × Bool) (u : ℝ) : Prop := (i.1 = 0 ∧ u = 0) ∨ (i
 set_option maxHeartbeats 1600000 in
 /-- **The pillowcase is cut into strips.** -/
 theorem isFan_pillow : IsFan (fun z : Pillowcase ℝ => z.IsCorner) stripE (fun i => (i.1, !i.2)) stripDead ∧
-    ∀ i, Continuous fun p : ℝ × ℝ => stripE i p.1 p.2 := by
+    (∀ i, Continuous fun p : ℝ × ℝ => stripE i p.1 p.2) ∧
+      ∀ u, 0 ≤ u → u ≤ 1 → stripE (0, false) u 1 = stripE (1, false) u 1 ∧ stripE (1, true) u 1 = stripE (2, true) u 1 ∧
+        stripE (2, false) u 1 = stripE (0, true) u 1 := by
   have three : ∀ j : Fin 3, j = 0 ∨ j = 1 ∨ j = 2 := by decide
   -- The partner moves along the line.
   have pm : ∀ c w w' : ℝ, w < w' → partner c w < partner c w' := by
@@ -529,7 +532,7 @@ theorem isFan_pillow : IsFan (fun z : Pillowcase ℝ => z.IsCorner) stripE (fun 
       exact ((((continuous_const.sub (((c1.sub (continuous_const.mul cm)).sub continuous_const).abs)).add
         (continuous_const.mul cm)).add (cW.min continuous_const)).div_const 6)
     · exact (c1.sub cW).div_const 2
-  refine ⟨⟨fun i => by simp only [Bool.not_not], ?_, zero, corner, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨fun i => by simp only [Bool.not_not], ?_, zero, corner, ?_, ?_, ?_⟩, ?_, ?_⟩
   · -- Every point is on a strip.
     intro z
     obtain ⟨⟨x, y⟩, rfl⟩ := Quot.exists_rep z
@@ -621,5 +624,16 @@ theorem isFan_pillow : IsFan (fun z : Pillowcase ℝ => z.IsCorner) stripE (fun 
     exact ⟨h2, h3, h4.imp id (Or.imp (SS _ _ _) (And.imp id (SS _ _ _)))⟩
   · intro i
     exact pillow_topology.1.comp ((cX i).prodMk (((cC i.1).comp continuous_fst).sub (continuous_const.mul (cX i))))
+  · intro u h0 h1
+    unfold stripE
+    rw [xf 0 u h0 h1, xf 1 u h0 h1, xf 2 u h0 h1, xt 0 u, xt 1 u, xt 2 u]
+    refine ⟨Pillowcase.mk_eq_iff.2 ⟨0, 1, .inr ⟨?_, ?_⟩⟩, Pillowcase.mk_eq_iff.2 ⟨1, 0, .inr ⟨?_, ?_⟩⟩,
+      Pillowcase.mk_eq_iff.2 ⟨0, -1, .inl ⟨?_, ?_⟩⟩⟩
+    · change (0 : ℝ) = -0 + 2 * ((0 : ℤ) : ℝ); push_cast; ring
+    · change 2 - u - 2 * 0 = -(u - 2 * 0) + 2 * ((1 : ℤ) : ℝ); push_cast; ring
+    · change (1 : ℝ) = -1 + 2 * ((1 : ℤ) : ℝ); push_cast; ring
+    · change 2 + u - 2 * 1 = -(2 - u - 2 * 1) + 2 * ((0 : ℤ) : ℝ); push_cast; ring
+    · change u = u + 2 * ((0 : ℤ) : ℝ); push_cast; ring
+    · change u - 2 * u = 2 + u - 2 * u + 2 * ((-1 : ℤ) : ℝ); push_cast; ring
 
 end QOU.Core.SimplexGluing
