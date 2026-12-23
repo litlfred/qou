@@ -1342,6 +1342,36 @@
   "QOU/Core/MatrixPolynomialConj.lean": {
    "stage": 4
   },
+  "QOU/Core/MilnorK/Basic.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/BraidSymbol.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/CentralExtension.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/DegreeFiltration.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/FiniteExtension.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/FunctionRealisation.lean": {
+   "stage": 3
+  },
+  "QOU/Core/MilnorK/PluckerTameSymbol.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/RationalResidue.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/SL2Cocycle.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/SymbolTorsion.lean": {
+   "stage": 4
+  },
   "QOU/Core/MobiusDivisionRing.lean": {
    "stage": 4
   },
