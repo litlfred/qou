@@ -25,3 +25,4 @@ equations where it holds, then flattening and variable reduction (GY section 4),
 Claimed by thread "Complete the surreals appendix results" (2026-12-23 06:4xZ, ALLOCATION.md).
 
 - 2026-12-23 08:03Z owner card: "Also build 3-manifold topology" (no cited triangulation fact). Proved so far on claude/one-loop-torsion-two-bridge (local, bundle in project files): Pivot, Reduction (GY L4.6), LogDeriv (L4.8 change of variables), Hessian. Next: combinatorial ideal triangulations (T1).
+- 2026-12-23: octahedral decomposition as a well-formed face pairing for every diagram, C/R/O/U edge walks (head a064247650, bundle). Open: collapse, glued space, homeomorphism with the knot complement.
