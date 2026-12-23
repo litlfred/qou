@@ -55,7 +55,7 @@
       "note": "from owner-rulings.md line 1875"
     }
   ],
-  "summary": "Open one pull request with the commutative ring versions of the Foth–Leitner rank and Bruhat results, nilpotent Jordan form, Specht recognition and Springer from point counts, with their texts, and merge it when the checks pass",
+  "summary": "Merge the commutative ring versions of the Foth–Leitner, Specht and Springer results",
   "createdAt": "2026-12-23",
   "priority": "medium",
   "origin": "human",
