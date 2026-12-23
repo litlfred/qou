@@ -2,16 +2,16 @@ import QOU.BraidsAndKnots.AssociatorLaws
 import QOU.BraidsAndKnots.RationalAssociator.NilAssociator
 
 /-!
-# Associators on the finite-dimensional algebras of a field, restricted to nilpotent elements
+# Associators on the finite algebras over a ring, restricted to nilpotent elements
 
 Beans `qou-3fdg`, `qou-tnz5`. Let `Ψ` be an associator over the class `finClass K` of all
-finite-dimensional algebras over a field `K` of characteristic zero, and let `s ∈ K` be a scale at which
+algebras of finite rank over a commutative `ℚ`-algebra `K`, and let `s ∈ K` be a scale at which
 the half-twist is `exp(x/2)` on nilpotent elements. If `Ψ` is multiplicative on commuting pairs, then
 `(a, b) ↦ Ψ(s a, s b)` is a `NilAssociator K` (`NilAssociator.ofAssociator`).
 
 * `nonResonant_of_isNilpotent`: nilpotent elements are non-resonant, because `ad a` is nilpotent.
 
-Base ring (§7c): a field of characteristic zero. Sorry-free.
+Base ring (§7c): an arbitrary commutative `ℚ`-algebra `K`. Sorry-free.
 -/
 
 namespace QOU.BraidsAndKnots.RationalAssociator
@@ -20,7 +20,7 @@ open QOU.KZ.FuchsianFormal QOU.KZ.AssociatorLaws
 
 universe u
 
-/-- A finite-dimensional algebra. -/
+/-- An algebra that is finitely generated as a module. -/
 structure FinAlg (K : Type u) [CommRing K] where
   /-- The underlying type. -/
   carrier : Type u
@@ -30,7 +30,7 @@ structure FinAlg (K : Type u) [CommRing K] where
 
 attribute [instance] FinAlg.ring FinAlg.algebra FinAlg.finite
 
-/-- Finite-dimensional algebras, with all algebra maps. -/
+/-- Finite algebras over `K`, with all algebra maps. -/
 @[reducible] def finClass (K : Type u) [CommRing K] : RingClass.{u, u + 1} where
   Obj := FinAlg K
   carrier X := X.carrier
@@ -38,26 +38,28 @@ attribute [instance] FinAlg.ring FinAlg.algebra FinAlg.finite
 
 variable {K : Type u}
 
-/-- A nilpotent element is non-resonant. -/
-theorem nonResonant_of_isNilpotent (K : Type*) [Field K] [CharZero K] {B : Type*} [Ring B] [Algebra K B]
-    {a : B} (ha : IsNilpotent a) : NonResonant a := by
-  have h : IsNilpotent (adL (K := K) a) :=
+/-- A nilpotent element of a `ℚ`-algebra is non-resonant. -/
+theorem nonResonant_of_isNilpotent {B : Type*} [Ring B] [Algebra ℚ B] {a : B} (ha : IsNilpotent a) :
+    NonResonant a := by
+  have h : IsNilpotent (adL (K := ℚ) a) :=
     (LinearMap.commute_mulLeft_right a a).isNilpotent_sub
-      ((LinearMap.isNilpotent_mulLeft_iff K a).mpr ha) ((LinearMap.isNilpotent_mulRight_iff K a).mpr ha)
+      ((LinearMap.isNilpotent_mulLeft_iff ℚ a).mpr ha) ((LinearMap.isNilpotent_mulRight_iff ℚ a).mpr ha)
   obtain ⟨n, hn⟩ := h
-  refine nonResonant_of_aeval (K := K) a (Polynomial.X ^ n) (by rw [map_pow, Polynomial.aeval_X, hn])
+  refine nonResonant_of_aeval (K := ℚ) a (Polynomial.X ^ n) (by rw [map_pow, Polynomial.aeval_X, hn])
     fun k hk => ?_
   rw [Polynomial.eval_pow, Polynomial.eval_X]
   exact pow_ne_zero _ (Nat.cast_ne_zero.mpr hk.ne')
 
-variable [Field K] [CharZero K]
+variable [CommRing K] [Algebra ℚ K]
 
 section Laws
 
 variable (Ψ : Associator (finClass K)) (s : K) {R : Type u} [Ring R] [Algebra K R] [Module.Finite K R]
 
 omit [Module.Finite K R] in
-lemma nr {a : R} (ha : IsNilpotent a) : NonResonant (s • a) := nonResonant_of_isNilpotent K (ha.smul s)
+lemma nr {a : R} (ha : IsNilpotent a) : NonResonant (s • a) :=
+  letI : Algebra ℚ R := Algebra.compHom R (algebraMap ℚ K)
+  nonResonant_of_isNilpotent (ha.smul s)
 
 /-- `Ψ` at the scaled arguments. -/
 def scaled (a b : R) (ha : IsNilpotent a) (hb : IsNilpotent b) : R :=
@@ -92,7 +94,7 @@ lemma scaled_pentagon {t12 t13 t14 t23 t24 t34 : R} (dk : DK4 t12 t13 t14 t23 t2
     Ψ.ΦN_congr (X := ⟨R⟩) (smul_add _ _ _) (smul_add _ _ _) (nr s h1213) (nr s h2434) (h2 h1213) (h2 h2434)]
   exact h.symm
 
-lemma scaled_hexagon [Algebra ℚ K] {N : ℕ}
+lemma scaled_hexagon {N : ℕ}
     (he : ∀ x : R, x ^ N = 0 → Ψ.e (X := ⟨R⟩) (s • x) = expHalfK K N x) {t12 t13 t23 : R} (dk : DK3 t12 t13 t23) (h12 : IsNilpotent t12)
     (h13 : IsNilpotent t13) (h23 : IsNilpotent t23) (h : IsNilpotent (t12 + t23))
     (e13 : t13 ^ N = 0) (e23 : t23 ^ N = 0) (es : (t13 + t23) ^ N = 0) :
@@ -121,8 +123,8 @@ lemma scaled_hexagon [Algebra ℚ K] {N : ℕ}
 
 end Laws
 
-/-- **An associator over the finite-dimensional algebras gives one on nilpotent elements.** -/
-def NilAssociator.ofAssociator [Algebra ℚ K] (Ψ : Associator (finClass K)) (s : K)
+/-- **An associator over the finite algebras gives one on nilpotent elements.** -/
+def NilAssociator.ofAssociator (Ψ : Associator (finClass K)) (s : K)
     (he : ∀ (X : FinAlg K) (N : ℕ) (x : X.carrier), x ^ N = 0 → Ψ.e (X := X) (s • x) = expHalfK K N x)
     (hm : ∀ (X : FinAlg K) (A B A' B' : X.carrier) (hA : NonResonant A) (hB : NonResonant B)
       (hA' : NonResonant A') (hB' : NonResonant B') (hAA : NonResonant (A + A'))
