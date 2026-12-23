@@ -2513,6 +2513,7 @@ import QOU.MathlibExt.Plucker.Weight
 import QOU.MathlibExt.Plucker.Different
 import QOU.MathlibExt.Plucker.DivDx
 import QOU.MathlibExt.Plucker.Main
+import QOU.MathlibExt.RiemannHurwitz.Signature
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Equation
 import QOU.MathlibExt.Hyperelliptic.Genus
