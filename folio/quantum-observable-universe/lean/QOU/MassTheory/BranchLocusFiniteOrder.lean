@@ -20,7 +20,8 @@ The step splits into two halves that are not equally hard, and the corpus has be
 carrying them as one:
 
 1. **"an automorphism covering `z ↦ l·z` permutes `B`"** — genuinely geometric, about
-   coverings and ramification. Still prose. Not touched here.
+   coverings and ramification. Proved in
+   `MathlibExt.BranchLocusSymmetry`, not here.
 2. **"a map permuting a finite set of nonzero points has finite order"** — not geometric
    at all. It is pigeonhole, and for the case the corpus actually uses — `l` acting by
    *scaling* — it needs no Möbius machinery whatever.
@@ -47,15 +48,14 @@ so `0 ∉ B`.
 
 ## What this does NOT close
 
-Half 1 above. The geometric step — that an automorphism of `Σ` covering a base map
-permutes the branch locus — is still prose in all three tranches, and this file does not
-address it. What changes is that the prose chain is now **one link long instead of two**:
-everything downstream of "permutes `B`" is machine-checked.
+Half 1 above, which is proved in `MathlibExt.BranchLocusSymmetry`
+(`BranchLocus.mem_branchLocus_iff`): homeomorphisms upstairs and downstairs that commute with
+any map match the points it does not evenly cover.
 
 Nor does this give `Stab(B) ↪ S₆` for a general Möbius map; it gives the scaling case,
-which is the case every W1 tranche to date has needed. The general statement still rests
-on the three-point rigidity of a Möbius map, argued in prose and measured exactly in
-`w1_palindromic_involution_lifts_probe.py` T9a.
+which is the case every W1 tranche to date has needed. The general statement is
+`ProjectiveFrame.exists_smul_of_mem_ker` with `ProjectiveFrame.index_ker_dvd` in
+`MathlibExt.ProjectiveFrame`.
 
 §7c: generic `[Field K]` for the core; `ℝ` and `ℂ` only in the two archimedean
 corollaries, where an order comparison is genuinely required. Sorry-free.

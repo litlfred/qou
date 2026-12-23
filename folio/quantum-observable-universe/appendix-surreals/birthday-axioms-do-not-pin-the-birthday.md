@@ -40,8 +40,6 @@ The flat model fails the mixin at $n = 2$: two is nonzero, so $\mathrm{birthday}
 
 > the mixin is **not derivable** from them — the six axioms are satisfiable together with the *negation* of the added equation.
 
-An earlier form of this claim asserted that adding the matching $\ge$ "would kill the flat model outright". That assertion is now checked rather than asserted.
-
 **⚠ What is not claimed**
 
 That the mixin is **sufficient** to characterise Conway's birthday. It rules out *the flat model*; it does not rule out every degenerate model, and whether the strengthened axiom set is categorical is open and untouched here.
