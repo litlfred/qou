@@ -8,7 +8,7 @@ priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T21:40:32Z
+updated_at: 2026-12-23T22:47:38Z
 parent: qou-5vkl
 ---
 
@@ -31,3 +31,5 @@ Places that cite it:
 - A Lean pull request has litlfred's yes on a card first.
 
 2026-12-23T22:45Z, claimed by "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). Plan: (1) the first half, that the degrees of the characteristic map on the coordinate 2-tori are the pairwise linking numbers, from the linking integrals of #18504; (2) a definition of Pontryagin's nu and of Milnor's mu for three-component links, then the statement of the whole theorem for a second reader before any proof of the second half.
+
+2026-12-23: (1) first half of Theorem A proved: `QOU.TripleLinking.degrees_charMap`, PR 18539, handed to the merge steward, issue #18538. (2) second half STATED, not proved: `QOU.TripleLinking.PontryaginEqTwoMilnor` in QOU/Transcendental/FluidDynamics/TripleLinking/TheoremA.lean, branch claude/triple-linking-statement-2026-12-23 at 295c1cf2ab. It covers all links and all linking numbers. The signs were checked numerically on five Borromean links (nu = 2 mu; scripts in /mnt/project-files/milestone-drain-2026-12-22/round5/triple-linking/). Waits for a second reader before the proof starts.
