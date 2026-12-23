@@ -2745,6 +2745,7 @@ import QOU.MassTheory.TauS5EquivarianceReduction
 import QOU.MassTheory.TensorPictureGenerator
 import QOU.MassTheory.TetrahedronDimerPacking
 import QOU.MassTheory.ThetaSlopeArithmetic
+import QOU.MassTheory.TotalSpinShellNoGo
 import QOU.MassTheory.ThreeRowExtensiveCumulant
 import QOU.MassTheory.ThreeRowSpringerFintypeAndBraidTwist
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation

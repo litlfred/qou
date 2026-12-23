@@ -91,6 +91,21 @@ def run(which):
                     And(*[Implies(in_g(v), e(v) <= e(u)) for v in lev if v != u]),
                     Or(*[And(in_g(v), e(u) < e(v), e(v) < e(u) + m) for v in lev if v != u]))))
         report("T2", s, list(f.values()) + [m])
+    if "T8" in which:
+        # e = w(N) - (2 l.s) - r l(l+1), strength of l.s set to 1; T8 is r = 0, T9 the range of r
+        w, r, gl = [Real(f"w{n}") for n in range(8)], Real("r"), with_l(g)
+        ls = lambda u: u[2] if u[1] == 2 * u[2] + 1 else -(u[2] + 1)
+        e = lambda u: w[u[0]] - ls(u) - r * u[2] * (u[2] + 1)
+        s = Solver(); constrain(s, gl, e, m); s.add(r == 0); report("T8 double braiding only", s, w)
+        for side in ("minimize", "maximize"):
+            s = Optimize(); constrain(s, gl, e, m); h = getattr(s, side)(r)
+            print("T9", side, "D/C:", s.check(), s.lower(h) if side == "minimize" else s.upper(h))
+        # controls: a point of the proved chamber, with and without the shell average of l(l+1)
+        for cent in (1, 0):
+            e = lambda u: RealVal(Fraction(u[0]) - Fraction(7, 100) * ls(u) - Fraction(11, 500)
+                                  * (u[2] * (u[2] + 1) - cent * Fraction(u[0] * (u[0] + 3), 2)))
+            s = Solver(); constrain(s, gl, e, m)
+            print("control C = 7/100, D = 11/500,", "centroid" if cent else "plain", s.check())
     if "T6" in which:
         # chamber facets at omega = 1 (prop:framing-spin-orbit-belt-scale, item 3): L < 1
         lt = [(12, 5), (8, 18), (-3, 47)]
@@ -116,4 +131,4 @@ def run(which):
 
 
 if __name__ == "__main__":
-    run(sys.argv[1:] or ["T1", "T3", "T4", "T5", "T6", "T2"])
+    run(sys.argv[1:] or ["T1", "T3", "T4", "T5", "T6", "T8", "T2"])
