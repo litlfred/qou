@@ -7441,10 +7441,12 @@ import QOU.RealAlgebraic.Definable
 import QOU.Transcendental.RealAlgebraic.RealLine
 import QOU.Transcendental.Confinement.PhaseBoundariesFinite
 import QOU.OperatorAlgebra.DaggerConvolution
+import QOU.OperatorAlgebra.MatCat
 import QOU.OperatorAlgebra.SpecialFrobenius
 import QOU.OperatorAlgebra.QSystem
 import QOU.OperatorAlgebra.QSystemFrobeniusForm
 import QOU.Transcendental.OperatorAlgebra.CStarCategory
+import QOU.Transcendental.OperatorAlgebra.FinHilb
 import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
