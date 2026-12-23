@@ -16,14 +16,14 @@ where `[n choose r]_{v_i}` is the symmetric quantum binomial. The Serre expressi
 weight module satisfy the relations of `U_v^-` (`QWt.toUqMinus`). This is the presentation of
 Lusztig's *Introduction to quantum groups*, 33.1.
 
-* `UqMinus`, `F`, `serre`: the algebra, its generators, and the relations holding in it.
-* `lift`: an algebra map out of `U_v^-` is given by elements satisfying the Serre relations.
-* `hom_ext`: maps out of `U_v^-` are determined on the generators.
+* `UqMinus`, `UqMinus.F`, `UqMinus.serre`: the algebra, its generators, and the relations holding in it.
+* `UqMinus.lift`: an algebra map out of `U_v^-` is given by elements satisfying the Serre relations.
+* `UqMinus.hom_ext`: maps out of `U_v^-` are determined on the generators.
 
 Base ring: generic `[CommRing R]`, `v : Rˣ`.
 -/
 
-namespace QOU.QuantumGroups
+namespace QuantumWeight
 
 open Finset
 
@@ -53,6 +53,8 @@ inductive Rel : FreeAlgebra R ι → FreeAlgebra R ι → Prop
 
 /-- **`U_v^-(A)`**, the negative half of the quantum group. -/
 abbrev UqMinus : Type _ := RingQuot (Rel C v)
+
+namespace UqMinus
 
 /-- The quotient map. -/
 noncomputable def mk : FreeAlgebra R ι →ₐ[R] UqMinus C v := RingQuot.mkAlgHom R (Rel C v)
@@ -88,9 +90,11 @@ theorem hom_ext {B : Type*} [Semiring B] [Algebra R B] {φ ψ : UqMinus C v →�
   funext i
   exact h i
 
-/-- The `F_i` of a weight module satisfy the relations of `U_v^-`. -/
-noncomputable def _root_.QuantumWeight.QWt.toUqMinus [DecidableEq ι] [Fintype ι] {𝓔 : Type*} [Ring 𝓔]
-    [Algebra R 𝓔] (ρ : QuantumWeight.QWt v C.A C.d 𝓔) : UqMinus C v →ₐ[R] 𝓔 :=
-  lift C v ρ.F fun i j h => ρ.serre_F i j h
+end UqMinus
 
-end QOU.QuantumGroups
+/-- The `F_i` of a weight module satisfy the relations of `U_v^-`. -/
+noncomputable def QWt.toUqMinus [DecidableEq ι] [Fintype ι] {𝓔 : Type*} [Ring 𝓔]
+    [Algebra R 𝓔] (ρ : QWt v C.A C.d 𝓔) : UqMinus C v →ₐ[R] 𝓔 :=
+  UqMinus.lift C v ρ.F fun i j h => ρ.serre_F i j h
+
+end QuantumWeight
