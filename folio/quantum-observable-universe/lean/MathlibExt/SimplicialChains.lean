@@ -40,6 +40,14 @@ noncomputable def chainsBasis (K : SSet.{u}) (n : ℕ) :
 theorem chainsBasis_apply {K : SSet.{u}} {n : ℕ} (x : K _⦋n⦌) :
     chainsBasis (k := k) K n x = single x := rfl
 
+/-- A submodule that contains the simplices contains all chains. -/
+theorem mem_of_single {K : SSet.{u}} {n : ℕ} (S : Submodule k (((chains k).obj K).X n))
+    (h : ∀ x : K _⦋n⦌, single x ∈ S) (z : ((chains k).obj K).X n) : z ∈ S := by
+  have : S.mkQ = 0 := (chainsBasis K n).ext fun x => by
+    rw [chainsBasis_apply]
+    exact (Submodule.Quotient.mk_eq_zero S).mpr (h x)
+  exact (Submodule.Quotient.mk_eq_zero S).mp (LinearMap.congr_fun this z)
+
 theorem chains_map_single {K L : SSet.{u}} (f : K ⟶ L) {n : ℕ} (x : K _⦋n⦌) :
     ((chains k).map f).f n (single x) = single (f.app _ x) :=
   Finsupp.mapDomain_single
@@ -111,13 +119,16 @@ theorem exact (n : ℕ) (z : ((chains k).obj K).X (n + 1))
     ∃ w, ((chains k).obj K).d (n + 2) (n + 1) w = z :=
   ⟨c.h k (n + 1) z, by simpa [hz] using c.d_h n z⟩
 
+theorem d_h_single (x : K _⦋0⦌) :
+    ((chains k).obj K).d 1 0 (c.h k 0 (single x)) = single x - single c.pt := by
+  rw [h_single, chains_d_single, Fin.sum_univ_two, c.δ_zero, c.δ_one]
+  simp [sub_eq_add_neg]
+
 include c in
 /-- Two vertices of a contractible simplicial set are homologous. -/
 theorem exists_d_eq (x y : K _⦋0⦌) : ∃ w, ((chains k).obj K).d 1 0 w = single x - single y := by
-  have e (x : K _⦋0⦌) : ((chains k).obj K).d 1 0 (c.h k 0 (single x)) = single x - single c.pt := by
-    rw [h_single, chains_d_single, Fin.sum_univ_two, c.δ_zero, c.δ_one]
-    simp [sub_eq_add_neg]
-  exact ⟨c.h k 0 (single x) - c.h k 0 (single y), by rw [map_sub, e, e]; abel⟩
+  exact ⟨c.h k 0 (single x) - c.h k 0 (single y), by
+    rw [map_sub, d_h_single, d_h_single]; abel⟩
 
 /-- The product of two contractions. -/
 def prod {L : SSet.{u}} (c : Cone K) (c' : Cone L) : Cone (K ⊗ L) where

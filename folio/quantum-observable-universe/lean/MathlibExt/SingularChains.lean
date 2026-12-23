@@ -1,6 +1,7 @@
 import MathlibExt.SimplicialChains
 import Mathlib.AlgebraicTopology.SingularSet
-import Mathlib.Topology.Homotopy.Equiv
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
 /-!
 # Singular chains and homotopy invariance
@@ -110,5 +111,35 @@ theorem isIso_homologyMap_of_homotopic (f : X ⟶ Y) (g : Y ⟶ X)
       CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id]
   · rw [← HomologicalComplex.homologyMap_comp, ← Functor.map_comp, homologyMap_eq_of_homotopic hgf,
       CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id]
+
+/-- A complex of modules is exact at a degree if and only if it is so on elements. -/
+theorem _root_.ChainComplex.isZero_homology_succ_iff (C : ChainComplex (ModuleCat.{u} k) ℕ)
+    (n : ℕ) : Limits.IsZero (C.homology (n + 1)) ↔
+      ∀ z, C.d (n + 1) n z = 0 → ∃ w, C.d (n + 2) (n + 1) w = z := by
+  rw [← HomologicalComplex.exactAt_iff_isZero_homology,
+    HomologicalComplex.exactAt_iff' _ (n + 2) (n + 1) n (by simp) (by simp),
+    ShortComplex.moduleCat_exact_iff]
+  rfl
+
+/-- The singular simplicial set of a point is contractible. -/
+def pointCone : SSet.Cone (toSSet.obj (of PUnit.{u + 1})) where
+  pt := (⟨ofHom (ContinuousMap.const _ PUnit.unit)⟩ : ULift (_ ⟶ of PUnit.{u + 1}))
+  s _ _ := (⟨ofHom (ContinuousMap.const _ PUnit.unit)⟩ : ULift (_ ⟶ of PUnit.{u + 1}))
+  δ_zero _ _ := rfl
+  δ_one _ := rfl
+  δ_succ _ _ _ := rfl
+
+/-- The singular homology of a contractible space is zero in positive degrees. -/
+theorem isZero_homology_of_contractible [ContractibleSpace X] (n : ℕ) :
+    Limits.IsZero (((chains k).obj X).homology (n + 1)) := by
+  obtain ⟨x, hx⟩ := id_nullhomotopic X
+  have hp : Limits.IsZero (((chains k).obj (of PUnit.{u + 1})).homology (n + 1)) :=
+    (ChainComplex.isZero_homology_succ_iff _ n).mpr (pointCone.exact n)
+  let f : X ⟶ of PUnit.{u + 1} := ofHom (ContinuousMap.const _ PUnit.unit)
+  let g : of PUnit.{u + 1} ⟶ X := ofHom (ContinuousMap.const _ x)
+  have h := homologyMap_eq_of_homotopic (k := k) (f := 𝟙 X) (g := f ≫ g) hx (n + 1)
+  rw [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id, Functor.map_comp,
+    HomologicalComplex.homologyMap_comp, hp.eq_zero_of_tgt (HomologicalComplex.homologyMap _ _), Limits.zero_comp] at h
+  exact (Limits.IsZero.iff_id_eq_zero _).mpr h
 
 end TopCat
