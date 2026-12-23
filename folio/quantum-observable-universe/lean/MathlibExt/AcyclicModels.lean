@@ -86,13 +86,20 @@ theorem comp_bd (φ : S ⟶ T) (i j : ℕ) : comp φ i ≫ bd T i j = bd S i j �
 
 variable (M : ℕ → 𝒞) (F : ∀ n, FreeOn (deg S n) (M n)) (φ : S ⟶ T)
 
-open Classical in
+/-- An element that solves `P` whenever `P` has a solution. -/
+theorem exists_imp_solution {α : Type*} (P : α → Prop) (a₀ : α) : ∃ w, (∃ w', P w') → P w := by
+  by_cases h : ∃ w', P w'
+  · obtain ⟨w, hw⟩ := h
+    exact ⟨w, fun _ => hw⟩
+  · exact ⟨a₀, fun h' => absurd h' h⟩
+
 /-- The values on the generators of the homotopy, chosen by induction on the degree. -/
 noncomputable def htpyGen : ∀ n, (deg T (n + 1)).obj (M n)
-  | 0 => if h : ∃ w, (bd T 1 0).app (M 0) w = (comp φ 0).app (M 0) (F 0).gen then h.choose else 0
-  | n + 1 => if h : ∃ w, (bd T (n + 2) (n + 1)).app (M (n + 1)) w =
-      (comp φ (n + 1) - bd S (n + 1) n ≫ (F n).desc (htpyGen n)).app (M (n + 1)) (F (n + 1)).gen
-      then h.choose else 0
+  | 0 => (exists_imp_solution
+      (fun w => (bd T 1 0).app (M 0) w = (comp φ 0).app (M 0) (F 0).gen) 0).choose
+  | n + 1 => (exists_imp_solution (fun w => (bd T (n + 2) (n + 1)).app (M (n + 1)) w =
+      (comp φ (n + 1) - bd S (n + 1) n ≫ (F n).desc (htpyGen n)).app (M (n + 1)) (F (n + 1)).gen)
+      0).choose
 
 /-- The homotopy. -/
 noncomputable def htpy (n : ℕ) : deg S n ⟶ deg T (n + 1) := (F n).desc (htpyGen M F φ n)
@@ -109,8 +116,8 @@ theorem htpy_spec
   have z : htpy M F φ 0 ≫ bd T 1 0 = comp φ 0 := by
     refine (F 0).hom_ext ?_
     change (bd T 1 0).app (M 0) (((F 0).desc _).app (M 0) (F 0).gen) = _
-    rw [FreeOn.desc_gen, htpyGen, dif_pos h0]
-    exact h0.choose_spec
+    rw [FreeOn.desc_gen, htpyGen]
+    exact (exists_imp_solution _ 0).choose_spec h0
   have step (n : ℕ) (hn : (bd S (n + 1) n ≫ htpy M F φ n) ≫ bd T (n + 1) n =
       bd S (n + 1) n ≫ comp φ n) : htpy M F φ (n + 1) ≫ bd T (n + 2) (n + 1) +
       bd S (n + 1) n ≫ htpy M F φ n = comp φ (n + 1) := by
@@ -122,7 +129,7 @@ theorem htpy_spec
         rw [Preadditive.sub_comp, hn, comp_bd, sub_self]
       exact ConcreteCategory.congr_hom (congrArg (fun a => a.app (M (n + 1))) this) (F (n + 1)).gen)
     rw [FreeOn.desc_gen, htpyGen]
-    exact (congrArg _ (dif_pos e)).trans e.choose_spec
+    exact (exists_imp_solution _ 0).choose_spec e
   refine ⟨z, fun n => step n ?_⟩
   induction n with
   | zero => rw [Category.assoc, z]
