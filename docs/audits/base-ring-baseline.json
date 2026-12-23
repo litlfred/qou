@@ -1567,7 +1567,7 @@
    "field-class": 1
   },
   "MathlibExt/ZBarParity.lean": {
-   "field-class": 3,
+   "field-class": 2,
    "field-tactic": 2
   },
   "QCalculus/FaddeevPhiEllipticFreedom.lean": {
@@ -2904,9 +2904,6 @@
    "field-class": 1,
    "field-tactic": 6
   },
-  "QOU/Nuclear/OddDecayWeightParity.lean": {
-   "field-class": 1
-  },
   "QOU/Nuclear/OhtsukiKappaSign.lean": {
    "field-class": 1
   },
@@ -2965,10 +2962,6 @@
   "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
    "field-class": 2,
    "field-tactic": 3
-  },
-  "QOU/Nuclear/SeparableInterfaceHypothesesHaveContent.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/Nuclear/SilverRatioCounitExclusion.lean": {
    "field-class": 1,
