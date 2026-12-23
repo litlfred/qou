@@ -49,13 +49,17 @@ theorem exists_isCut_Iio (α : Ordinal.{u}) (v : Ordinal.{u} → Surreal.{u})
       (fun i : {i : α.toType // Q (ix i)} => v (ix i.1)) :=
   exists_isCut _ _ fun i j => h _ (ix_lt i.1) _ (ix_lt j.1) i.2 j.2
 
-open Classical in
+/-- A number which is the cut of `L` and `R`, if there is one. -/
+theorem exists_cut_or {ι κ : Type u} (L : ι → Surreal.{u}) (R : κ → Surreal.{u}) :
+    ∃ x : Surreal.{u}, ∀ y : Surreal.{u}, IsCut y L R → IsCut x L R := by
+  by_cases h : ∃ y : Surreal.{u}, IsCut y L R
+  · exact ⟨h.choose, fun _ _ => h.choose_spec⟩
+  · exact ⟨0, fun y hy => absurd ⟨y, hy⟩ h⟩
+
 /-- `value s α` is the value of the first `α` signs of `s`. -/
 noncomputable def value (s : Ordinal.{u} → Bool) (α : Ordinal.{u}) : Surreal.{u} :=
-  if h : ∃ x : Surreal.{u}, IsCut x
-      (fun i : {i : α.toType // s (ix i) = true} => value s (ix i.1))
-      (fun i : {i : α.toType // s (ix i) = false} => value s (ix i.1))
-  then h.choose else 0
+  (exists_cut_or (fun i : {i : α.toType // s (ix i) = true} => value s (ix i.1))
+    (fun i : {i : α.toType // s (ix i) = false} => value s (ix i.1))).choose
 termination_by α
 decreasing_by all_goals exact ix_lt _
 
@@ -78,8 +82,8 @@ theorem isCut_value (s : Ordinal.{u} → Bool) (α : Ordinal.{u}) : IsCut (value
       · simp [hs] at hs'
       · exact right β hβ γ hlt hs'
     conv => arg 1; rw [value]
-    rw [dif_pos h]
-    exact h.choose_spec
+    obtain ⟨y, hy⟩ := h
+    exact (exists_cut_or _ _).choose_spec y hy
 
 /-- A `+` at place `β` puts the later values above `value s β`. -/
 theorem value_lt_of_true (h : β < α) (hs : s β = true) : value s β < value s α := by
@@ -143,14 +147,11 @@ theorem value_inj (h : value s o = value t o) : ∀ β < o, s β = t β := by
         (value_lt_of_true hβ hs)).ne'
     · rfl
 
-open Classical in
 /-- The numbers which approach `x`: each is the cut of the earlier ones, on the sides on which they
 lie of `x`. -/
 noncomputable def approx (x : Surreal.{u}) (α : Ordinal.{u}) : Surreal.{u} :=
-  if h : ∃ y : Surreal.{u}, IsCut y
-      (fun i : {i : α.toType // approx x (ix i) < x} => approx x (ix i.1))
-      (fun i : {i : α.toType // x < approx x (ix i)} => approx x (ix i.1))
-  then h.choose else 0
+  (exists_cut_or (fun i : {i : α.toType // approx x (ix i) < x} => approx x (ix i.1))
+    (fun i : {i : α.toType // x < approx x (ix i)} => approx x (ix i.1))).choose
 termination_by α
 decreasing_by all_goals exact ix_lt _
 
@@ -161,12 +162,11 @@ theorem isCut_approx (x : Surreal.{u}) (α : Ordinal.{u}) : IsCut (approx x α)
   have h := exists_isCut_Iio α (approx x) (approx x · < x) (x < approx x ·)
     fun β _ γ _ h h' => h.trans h'
   conv => arg 1; rw [approx]
-  rw [dif_pos h]
-  exact h.choose_spec
+  obtain ⟨y, hy⟩ := h
+  exact (exists_cut_or _ _).choose_spec y hy
 
 /-- **Every surreal number has a sign expansion, whose length is its birthday.** -/
 theorem exists_value_eq (x : Surreal.{u}) : ∃ s : Ordinal.{u} → Bool, value s (birthday x) = x := by
-  classical
   let s : Ordinal.{u} → Bool := fun β => decide (approx x β < x)
   have hb : ∀ α, birthday (approx x α) ≤ α := fun α => by
     induction α using WellFoundedLT.induction with
@@ -209,7 +209,7 @@ theorem exists_value_eq (x : Surreal.{u}) : ∃ s : Ordinal.{u} → Bool, value 
 
 /-- Extend a sequence of signs of length `o` by `+`. -/
 noncomputable def extend (o : Ordinal.{u}) (s : Set.Iio o → Bool) (β : Ordinal.{u}) : Bool :=
-  open Classical in if h : β < o then s ⟨β, h⟩ else true
+  if h : β < o then s ⟨β, h⟩ else true
 
 /-- **Gonshor's theorem: a surreal number is the same thing as an ordinal `o` together with a
 sequence of signs of length `o`.** The ordinal is the birthday. -/

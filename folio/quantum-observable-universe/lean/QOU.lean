@@ -460,6 +460,7 @@ import MathlibExt.AdicDeformationOneParameter
 import MathlibExt.AcyclicResolution
 import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
+import MathlibExt.CausalSite
 import MathlibExt.SurrealNumbers.Cut
 import MathlibExt.SurrealNumbers.Dyadic
 import MathlibExt.SurrealNumbers.Field
@@ -3128,6 +3129,9 @@ import QOU.StandardModel.OnShellHiggsMechanism
 import QOU.PreTranscription.T2ChebyshevKineticErrorOrder
 import QOU.PreTranscription.T2SlotLevelShiftDual
 import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
+import QOU.PreTranscription.TraceMonoid.Dependence
+import QOU.PreTranscription.TraceMonoid.Prefix
+import QOU.PreTranscription.TraceMonoid.Site
 import QOU.QBeta.ClaspTrace
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.CayleyArgWrap

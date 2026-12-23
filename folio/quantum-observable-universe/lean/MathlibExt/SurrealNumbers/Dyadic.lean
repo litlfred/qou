@@ -107,9 +107,9 @@ theorem isCut_midpoint (k : ℕ) (a : ℤ) : IsCut ((2 * a + 1) / 2 ^ (k + 1) : 
   | succ k ih =>
     have hp : (0 : Surreal.{u}) < 2 ^ k := by positivity
     have e₁ : ∀ x : Surreal.{u}, x / 2 ^ k = 2 * (x / 2 ^ (k + 1)) := fun x => by
-      rw [pow_succ]; field_simp
+      ring
     have e₂ : ∀ x : Surreal.{u}, x / 2 ^ (k + 1) = 2 * (x / 2 ^ (k + 1 + 1)) := fun x => by
-      rw [pow_succ _ (k + 1)]; field_simp
+      ring
     have hlt : (a / 2 ^ (k + 1) : Surreal.{u}) < (a + 1) / 2 ^ (k + 1) := by
       gcongr; exact lt_add_one _
     obtain ⟨z, hz⟩ := exists_isCut (fun _ : PUnit.{u + 1} => (a / 2 ^ (k + 1) : Surreal.{u}))

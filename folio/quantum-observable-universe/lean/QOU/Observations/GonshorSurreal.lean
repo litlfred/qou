@@ -31,14 +31,13 @@ universe u
 
 namespace QOU.AppendixSurreals
 
-/-- The signs of a finite word as a function on the ordinals (`-` after its end). -/
+/-- The signs of a finite word as a function on the ordinals (only the values below its length matter). -/
 noncomputable def wordSign (w : List Sign) (β : Ordinal.{u}) : Bool :=
-  open Classical in decide (∃ n : ℕ, β = n ∧ w[n]? = some Sign.plus)
+  decide (w[Cardinal.toNat β.card]? = some Sign.plus)
 
 @[simp] theorem wordSign_natCast (w : List Sign) (n : ℕ) :
     wordSign w (n : Ordinal.{u}) = true ↔ w[n]? = some Sign.plus := by
-  simp only [wordSign, decide_eq_true_eq]
-  exact ⟨fun ⟨m, hm, h⟩ => by rwa [Nat.cast_inj.1 hm], fun h => ⟨n, rfl, h⟩⟩
+  simp [wordSign]
 
 theorem wordSign_append (w : List Sign) (s : Sign) {n : ℕ} (h : n < w.length) :
     wordSign (w ++ [s]) (n : Ordinal.{u}) = wordSign w n := by
@@ -158,11 +157,11 @@ theorem Follows.plus {w : List Sign} {st : GonshorState} (h : Follows.{u} w st) 
       by_cases hlo : st.hasLo = true
       · obtain ⟨a, k, -, h₂, h₃⟩ := h.both hlo hhi
         refine ⟨2 * a + 1, k + 1, by push_cast; exact h₃, ?_⟩
-        rw [h₂, pow_succ]; push_cast; field_simp; ring
+        rw [h₂, pow_succ]; push_cast; ring
       · obtain ⟨N, h₁, -, h₃⟩ := h.noLo (by simpa using hlo)
         exact ⟨-N, 0, by simp [h₁], by simp [h₃ hhi]⟩
     have hmid : (st.value + st.hi) / 2 = (2 * a + 1) / 2 ^ (k + 1) := by
-      rw [hv, hh, pow_succ]; field_simp; ring
+      rw [hv, hh]; ring
     have hc : IsCut (((st.value + st.hi) / 2 : ℚ) : Surreal.{u})
         (fun _ : PUnit.{u + 1} => (st.value : Surreal.{u}))
         (fun _ : PUnit.{u + 1} => (st.hi : Surreal.{u})) := by
@@ -250,11 +249,11 @@ theorem Follows.minus {w : List Sign} {st : GonshorState} (h : Follows.{u} w st)
       by_cases hhi : st.hasHi = true
       · obtain ⟨a, k, h₁, -, h₃⟩ := h.both hlo hhi
         refine ⟨2 * a, k + 1, ?_, by push_cast; exact h₃⟩
-        rw [h₁, pow_succ]; push_cast; field_simp
+        rw [h₁, pow_succ]; push_cast; ring
       · obtain ⟨N, h₁, -, h₃⟩ := h.noHi (by simpa using hhi)
         exact ⟨N - 1, 0, by simp [h₃ hlo], by simp [h₁]⟩
     have hmid : (st.lo + st.value) / 2 = (2 * a + 1) / 2 ^ (k + 1) := by
-      rw [hv, hh, pow_succ]; field_simp; ring
+      rw [hv, hh]; ring
     have hc : IsCut (((st.lo + st.value) / 2 : ℚ) : Surreal.{u})
         (fun _ : PUnit.{u + 1} => (st.lo : Surreal.{u}))
         (fun _ : PUnit.{u + 1} => (st.value : Surreal.{u})) := by
@@ -414,17 +413,17 @@ theorem birthday_half_le {x : Surreal.{u}} (hx : birthday x < ω) :
       have bj : birthday (st.hi : Surreal.{u}) = j := by rw [← hj', wv, birthday_value]
       have hc := isCut_midpoint.{u} (k + 1) a
       have e : (st.value : Surreal.{u}) / 2 = (2 * a + 1) / 2 ^ (k + 1 + 1) := by
-        rw [hv, pow_succ _ (k + 1)]; push_cast; field_simp
+        rw [hv, pow_succ _ (k + 1)]; push_cast; ring
       rw [e]
       refine hc.birthday_le_of_lt (fun _ => ?_) fun _ => ?_
       · have e' : (a : Surreal.{u}) / 2 ^ (k + 1) = st.lo / 2 := by
-          rw [hl, pow_succ]; push_cast; field_simp
+          rw [hl, pow_succ]; push_cast; ring
         rw [e']
         refine (ih _ (by rw [bi, hb]; exact_mod_cast hi) (by rw [bi]; exact nat_lt_omega0 i)).trans_lt
           ?_
         rw [bi]; exact_mod_cast Nat.succ_lt_succ hi
       · have e' : ((a : Surreal.{u}) + 1) / 2 ^ (k + 1) = st.hi / 2 := by
-          rw [hh, pow_succ]; push_cast; field_simp
+          rw [hh, pow_succ]; push_cast; ring
         rw [e']
         refine (ih _ (by rw [bj, hb]; exact_mod_cast hj) (by rw [bj]; exact nat_lt_omega0 j)).trans_lt
           ?_
