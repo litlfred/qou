@@ -185,7 +185,7 @@ theorem dpD_mem {n : ℤ} {w : U} (hw : Wt (p := p) E Kw n w) (h0 : Es w = 0) {m
 
 theorem fd_mem {n : ℤ} {w : U} (hw : Wt (p := p) E Kw n w) (h0 : Es w = 0) {m : ℕ} (hx : w ∈ Lh S B ht m) (a j : ℕ)
     (h : ∀ i < j, ∀ x ∈ Lh S B ht (m + i), fs x ∈ Lh S B ht (m + i + 1)) : dp p F a (dp p (DD F G Kw) j w) ∈ Lh S B ht (m + (a + j)) := by
-  have := A.dpF_mem (A.dpD_mem hw h0 hx j h) (Wt.dpD A.ops A.hu hw j).1 a
+  have := A.dpF_mem (A.dpD_mem hw h0 hx j h) (Wt.dpD A.ops hw j).1 a
   rwa [show m + (a + j) = m + j + a by omega]
 
 /-- `(E*)^M D^{(M)} w` is a unit times `w`. -/
@@ -266,7 +266,7 @@ theorem dec_aux {n : ℕ} (hE : ∀ m ≤ n, A.IE m) (hF : ∀ m < n, A.IF m) {z
         rw [mul_assoc, Ring.mul_inverse_cancel _ u1, mul_one]
       have w5 := A.dpD_mem w1 w2 w3 M fun i hi => hF (n - M + i) (by omega)
       rw [show n - M + M = n by omega] at w5
-      have w6 := Wt.dpD A.ops A.hu w1 M
+      have w6 := Wt.dpD A.ops w1 M
       rw [← hH, show z + 2 * (M : ℤ) - 2 * M = z by ring] at w6
       exact ext (y - dp p (DD F G Kw) M w) w (by abel) (.inr ⟨H, by omega, w1, w2, w3⟩) (sub_mem hy w5) (hz.sub w6) (by rw [map_sub, w4, sub_self])
 
@@ -534,7 +534,7 @@ theorem fs_comp' {n₀ k : ℕ} (hk : k ≤ n₀) {w : U} (hw : A.Cp n₀ k w) (
     · left
       have h1 := A.dpD_mem w1 w2 w3 (k + 1) fun i _ => A.if_ _
       rw [show n₀ - k + (k + 1) = n₀ + 1 by omega] at h1
-      refine ⟨(Wt.dpD A.ops A.hu w1 (k + 1)).1, h1, fun a' ha' => ?_⟩
+      refine ⟨(Wt.dpD A.ops w1 (k + 1)).1, h1, fun a' ha' => ?_⟩
       have h2 := key a'
       rcases Two.R_cases (h := h) ⟨(a', k), hh⟩ with ⟨h3, h4⟩ | ⟨h3, h4⟩
       · rwa [Phi_b, h4] at h2
@@ -606,7 +606,7 @@ theorem pure (c : J) : ∃ k, ∀ j, Cong q (Lh S B ht (ht c)) (Pr fs es j (B c)
     have h9 : E (dp p (DD F G Kw) i w) = 0 := by
       rcases h6 with rfl | ⟨h, hh, w1, w2, w3⟩
       · simp
-      · exact (Wt.dpD A.ops A.hu w1 i).1
+      · exact (Wt.dpD A.ops w1 i).1
     rw [← A.dpF_eq h1, ← A.dpF_eq h9, ← h3] at h8
     obtain ⟨ε, -, h10⟩ := A.Pr_comp h5 h6 a
     refine ⟨ε, fun j => ?_⟩
@@ -648,7 +648,7 @@ theorem fs_lead (c : J) : ∃ c', ht c' = ht c + 1 ∧ Cong q (Lh S B ht (ht c +
     have h9 : E (dp p (DD F G Kw) i w) = 0 := by
       rcases h6 with rfl | ⟨h, hh, w1, w2, w3⟩
       · simp
-      · exact (Wt.dpD A.ops A.hu w1 i).1
+      · exact (Wt.dpD A.ops w1 i).1
     have h8 := h7.map (f ^ a) (L' := Lh S B ht (ht c)) fun u hu => h2 ▸ A.f_pow_mem hu a
     rw [← A.dpF_eq h1, ← A.dpF_eq h9, ← h3] at h8
     have h10 := h8.map fs fun u hu => A.if_ _ u hu

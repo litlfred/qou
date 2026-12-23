@@ -74,6 +74,7 @@ theorem Es_dp {n : ℤ} {x : U} (hx : Kw x = v p n • x) (a : ℕ) :
     rw [h2] at h1
     linear_combination (norm := module) (-h1) • dp p F (a + 1) x
 
+omit hu in
 theorem Wt.dpD {n : ℤ} {x : U} (hx : Wt (p := p) E Kw n x) (k : ℕ) : Wt (p := p) E Kw (n - 2 * k) (dp p (DD F G Kw) k x) :=
   (Wt.D_pow O hx k).smul _
 
@@ -85,7 +86,7 @@ theorem Es_dpD {h : ℤ} {w : U} (hw : Wt (p := p) E Kw h w) (h0 : Es w = 0) (k 
     rw [h1, Es_D O hw, h0]; simp [v]
   | succ k ih =>
     apply (hu (k + 1)).smul_left_cancel.1
-    rw [← map_smul, step hu, Es_D O (Wt.dpD O hu hw (k + 1)), ih, map_smul, ← step hu]
+    rw [← map_smul, step hu, Es_D O (Wt.dpD O hw (k + 1)), ih, map_smul, ← step hu]
     have h1 := coef_k (p := p) (k + 1) h
     have h2 : v p (1 - ((k + 1 : ℕ) : ℤ)) = v p (-k) := by congr 1; push_cast; ring
     have h3 : v p (2 * (h - ((k + 1 : ℕ) : ℤ) + 1)) = v p (2 * (h - k)) := by congr 1; push_cast; ring
@@ -98,7 +99,7 @@ include hS nilD
 
 theorem dpD_zero {h : ℕ} {w : U} (hw : Wt (p := p) E Kw h w) (h0 : Es w = 0) : dp p (DD F G Kw) (h + 1) w = 0 := by
   have hu := isUnit_qInt hS
-  have h1 := Wt.dpD O hu hw (h + 1)
+  have h1 := Wt.dpD O hw (h + 1)
   obtain ⟨N, hN⟩ := nilD _ h1.1
   have h2 := no_long O hS N (h := h - 2 * ((h + 1 : ℕ) : ℤ)) (j := 0) (t := dp p (DD F G Kw) (h + 1) w) (by simpa using h1) hN
     (by rw [zero_add, pow_one, Es_dpD O hu hw h0]; simp [v]) (by push_cast; omega)
@@ -130,7 +131,7 @@ theorem Phi_G (x : Two.V K h) : Phi p F G Kw h w (Two.G p h x) = G (Phi p F G Kw
   simp only at hk
   rw [LinearMap.comp_apply, LinearMap.comp_apply, Phi_b, Two.b_eq, Two.G_E' _ _ hk, map_add, map_smul, map_smul,
     Phi_E' O hS nilD hw h0 _ _ (by omega), Phi_E' O hS nilD hw h0 _ _ (by omega), map_dp (T := G) O.F_G]
-  have h1 := Wt.dpD O hu hw k
+  have h1 := Wt.dpD O hw k
   have h2 : G (dp p (DD F G Kw) k w) = DD F G Kw (dp p (DD F G Kw) k w) + F (Kw (dp p (DD F G Kw) k w)) := by rw [DD_apply]; abel
   rw [h2, h1.2, map_smul, map_add, map_smul, ← step hu, map_smul, mul_smul, step hu]
   congr 2
@@ -152,7 +153,7 @@ theorem Phi_Es (x : Two.V K h) : Phi p F G Kw h w (Two.Es p h x) = Es (Phi p F G
   cases a with
   | zero => simp only [add_zero, dp_zero, Module.End.one_apply]; exact h1.symm
   | succ a =>
-    simp only [Es_dp O hu (Wt.dpD O hu hw k).2, h1]
+    simp only [Es_dp O hu (Wt.dpD O hw k).2, h1]
     cases k with
     | zero => simp only [map_add, map_zero, map_smul, hP _ 0 (by omega)]
     | succ k => simp only [map_add, map_smul, hP _ k (by omega), hP _ (k + 1) (by omega)]; simp

@@ -311,6 +311,7 @@ variable {V J W : Type*} [DecidableEq J] [Add W] [AddCommGroup V] [Module K V] (
 /-- The form for which the basis `b` is orthogonal with norms `N`. -/
 noncomputable def pr : V →ₗ[K] V →ₗ[K] K := b.constr K fun c => N c • b.coord c
 
+omit [DecidableEq J] in
 theorem pr_left (c : J) (y : V) : pr b N (b c) y = N c * b.repr y c := by simp [pr]
 
 theorem pr_eq (x y : V) : pr b N x y = (b.repr y).sum fun c a => a * (N c * b.repr x c) := by
@@ -334,6 +335,7 @@ theorem pr_symm (x y : V) : pr b N x y = pr b N y x :=
 
 variable {b N}
 
+omit [DecidableEq J] in
 theorem mem_latt_of {S : Subring K} {x : V} (h : ∀ c, b.repr x c ∈ S) : x ∈ latt S b := by
   rw [← b.linearCombination_repr x, Finsupp.linearCombination_apply]
   exact sum_mem fun c _ => smul_mem' _ (h c) (B_mem_latt S b c)
@@ -348,6 +350,7 @@ theorem repr_mem {S : Subring K} {x : V} (h : x ∈ latt S b) (c : J) : b.repr x
       rw [show a • x = (a : K) • x from rfl, map_smul]; rfl
     rw [this]; exact S.mul_mem a.2 hx
 
+omit [DecidableEq J] in
 /-- Congruence modulo `q` can be tested on coordinates. -/
 theorem cong_of {S : Subring K} {q : Kˣ} {x y : V} (h : ∀ c, Sm S q (b.repr x c - b.repr y c)) : Cong q (latt S b) x y := by
   refine ⟨((q⁻¹ : Kˣ) : K) • (x - y), mem_latt_of fun c => ?_, by rw [smul_smul, Units.mul_inv]; module⟩
@@ -385,6 +388,7 @@ variable {S : Subring K} {q : Kˣ} {F E f e : Module.End K V} {ε : J → ℕ} {
   (D : StringData S q b N F E ε R wt s ht) (H : Strings q F E f e) (hS : AtZero S q)
 include D
 
+omit [DecidableEq J] in
 theorem deg_E (y d : J) (h : b.repr (E (b y)) d ≠ 0) : ht (wt y) = ht (wt d) + 1 := by rw [D.wt_E y d h, D.ht_add]
 omit [DecidableEq J] in
 theorem deg_R (x : J) : ht (wt (R x)) = ht (wt x) + 1 := by rw [D.wt_R, D.ht_add]
@@ -394,6 +398,7 @@ theorem adjoint (x y : V) : pr b N (F x) y = pr b N x (E y) := by
     rw [LinearMap.comp_apply, pr_right, LinearMap.compl₂_apply, pr_left, mul_comm, D.adj, mul_comm]
   simpa using LinearMap.congr_fun (LinearMap.congr_fun this x) y
 
+omit [DecidableEq J] in
 /-- `E` lowers the degree, so it is locally nilpotent. -/
 theorem E_nil (n : ℕ) : ∀ x : V, (∀ c, b.repr x c ≠ 0 → ht (wt c) < n) → (E ^ n) x = 0 := by
   induction n with
@@ -414,8 +419,10 @@ theorem E_nil (n : ℕ) : ∀ x : V, (∀ c, b.repr x c ≠ 0 → ht (wt c) < n)
 
 include H hS
 
+set_option linter.unusedSectionVars false in
 theorem hu (n : ℕ) : IsUnit (qInt q (n + 1)) := isUnit_qInt hS n
 
+set_option linter.unusedSectionVars false in
 theorem N_mem (c : J) : N c ∈ S := by
   have := S.add_mem ((D.norm c).mem hS) S.one_mem
   simpa using this
@@ -424,6 +431,7 @@ theorem N_mem (c : J) : N c ∈ S := by
 theorem rel (k : ℕ) (x y : V) : qn q (k + 1) * pr b N (f (Pr f e k x)) y = (q : K) ^ k * pr b N (Pr f e k x) (E y) := by
   rw [← D.adjoint, ← H.qInt_f_Pr (D.hu H hS), map_smul, LinearMap.smul_apply, smul_eq_mul, ← mul_assoc, pow_mul_qInt]
 
+set_option linter.unusedSectionVars false in
 theorem qn_one (k : ℕ) : Sm S q (qn q (k + 1) - 1) := by
   refine ⟨q * qn q k, S.mul_mem hS.mem (qn_mem hS k), ?_⟩
   rw [qn_succ]; ring

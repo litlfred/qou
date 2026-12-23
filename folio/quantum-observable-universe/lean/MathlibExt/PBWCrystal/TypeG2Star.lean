@@ -393,7 +393,9 @@ theorem sig_lead (c : Dat) : ∃ c', hgt c' = hgt c ∧ Cong q (Lh S (B q) hgt (
       exact ⟨d', h4, h3.trans h5⟩
 
 /-- **Saito's theorem in type `G₂`, for both words.** Both PBW bases span `L(∞)`, their classes modulo `q` are the elements of `B(∞)`, each once,
-and an involution `M` relates the two labels of an element of `B(∞)`. -/
+and an involution `M` relates the two labels of an element of `B(∞)`.
+Cited result: arxiv-1606.01978v2#theorem:2.12 (part; missing:
+the types other than `G₂`) -/
 theorem saito : ∃ M : Dat → Dat, Function.Involutive M ∧ IsCrystalPair S q (fun i => (k i).f) 1 (B q) (B' q) M := by
   have hu := isUnit_qInt hS
   have hB := (coords hu hn).linearIndependent
