@@ -105,5 +105,14 @@
     "why_it_matters": "that is the shape a Chern-Simons / flattening statement takes, which is formal support for the extended-Bloch framing of Routes 42-46 rather than another reformulation for its own sake.",
     "what_it_does_not_give": "the pentagon it came from does not decompose -- Q and R are individually non-elementary, so 2Q + R = elementary is one equation in two unknowns. And the diagonal leaves the unit tower: N(1+y) = 7.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route47_rogers_closed_form_probe.py",
+  "scriptHash": "f748ed5fdd3d",
+  "scriptCommitSha": "69014090c7d5c1c84a82627717e22b3bb4ab7081",
+  "commitSha": "69014090c7d5c1c84a82627717e22b3bb4ab7081",
+  "engine": "python",
+  "computedAt": "2026-12-23T06:36:17.687115+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

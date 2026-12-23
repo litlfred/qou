@@ -1,4 +1,5 @@
 import MathlibExt.BorelRank
+import MathlibExt.FreeGradedCommutative
 import MathlibExt.GradedCommutativeSeries
 import MathlibExt.LieCohomology.PartitionSeries
 
@@ -13,7 +14,7 @@ algebra on `p i` generators in each degree `i ≥ 1` has this Hilbert series up 
 * `p i = 0` for `i` even,
 * `p (2n - 1) = r₂` for `n ≥ 2` even and `r₁ + r₂` for `n ≥ 2` odd.
 
-These are Borel's ranks. That the rational homology of `GL` is such an algebra, and that it has
+These are Borel's ranks. `finrank_eq_stableDim` states this for the algebra itself. That the rational homology of `GL` is such an algebra, and that it has
 this series, are not proved here.
 -/
 
@@ -95,6 +96,27 @@ theorem eq_stableDim_of_isFreeSeries {p : ℕ → ℕ} {r₁ r₂ N m : ℕ} (hN
     (hp : IsFreeSeries p ((normOneSeries r₁ r₂ m).map (Nat.castRingHom ℤ)) N) {i : ℕ}
     (h1 : 1 ≤ i) (hi : i ≤ N) : p i = stableDim r₁ r₂ i :=
   hp.unique (isFreeSeries_normOneSeries r₁ r₂ hN) h1 hi
+
+/-- **Borel's ranks, from a free graded-commutative algebra.** If `H` is free graded-commutative on
+the `P n`, and its graded parts have the dimensions given by `normOneSeries` up to degree `N`, then
+`P i` has rank `stableDim r₁ r₂ i` for `1 ≤ i ≤ N`. -/
+theorem finrank_eq_stableDim {k H : Type*} [CommRing k] [Nontrivial k] [Ring H] [Algebra k H]
+    {𝒜 P : ℕ → Submodule k H} [GradedAlgebra 𝒜] (h2 : IsUnit (2 : k)) (hP : ∀ n, P n ≤ 𝒜 n)
+    (h0 : P 0 = ⊥) [∀ n, Module.Free k (P n)] (h : FreeGradedCommutative.IsFreeOn P)
+    {r₁ r₂ N m : ℕ} (hf : ∀ n ≤ N, Module.Finite k (P n)) (hN : N ≤ m)
+    (hs : ∀ n ≤ N, Module.finrank k (𝒜 n) = coeff n (normOneSeries r₁ r₂ m)) {i : ℕ}
+    (h1 : 1 ≤ i) (hi : i ≤ N) : Module.finrank k (P i) = stableDim r₁ r₂ i := by
+  have h3 := (FreeGradedCommutative.isFreeSeries h2 hP h0 h hf).2
+  refine eq_stableDim_of_isFreeSeries (p := fun n => Module.finrank k (P n)) hN ?_ h1 hi
+  refine forall_coeff_eq_iff.mpr ?_
+  have h4 := forall_coeff_eq_iff.mp h3
+  have h5 := forall_coeff_eq_iff.mp fun n (hn : n ≤ N) =>
+    show coeff n ((normOneSeries r₁ r₂ m).map (Nat.castRingHom ℤ)) =
+      coeff n (mk fun n => (Module.finrank k (𝒜 n) : ℤ)) by
+    rw [coeff_map, coeff_mk, hs n hn]; rfl
+  convert dvd_add (h5.mul_right (∏ i ∈ Icc 1 N with Even i,
+    (1 - X ^ i) ^ Module.finrank k (P i))) h4 using 1
+  ring
 
 theorem stableDim_one (r₁ r₂ : ℕ) : stableDim r₁ r₂ 1 = r₁ + r₂ - 1 := rfl
 
