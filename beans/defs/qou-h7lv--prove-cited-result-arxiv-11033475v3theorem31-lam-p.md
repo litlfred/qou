@@ -29,3 +29,5 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 Thread "Complete the mass theory results, I–P", https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p . First reading: the linked declaration is a definition by data (an isomorphism or a homomorphism) with a complete construction, so the audit reads it as unproved. The work is a theorem that states the result, and the weakest condition on 2.
 
 Proved on branch claude/project-thread-e5cdx0-lp, 9b9e856428 (axioms propext, Classical.choice, Quot.sound). Owner card posted 2026-12-23 for the pull request; the audit has not been rerun here.
+
+PR #18544 (issue #18543), handed to the merge steward 2026-12-23. The owner card was withdrawn: the "Only if paper is unchanged" ruling covers it.
