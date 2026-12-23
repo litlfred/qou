@@ -13,7 +13,7 @@ In hyperbolic space these are the geodesics.
 
 Then each singular chain `u` of `M` with boundary off `K` differs by a boundary and a chain off `K` from a chain
 of straight simplices `str y`, where the boundary of `y` consists of translates and of tuples in one
-horoball (`Quot.exists_straight`).
+horoball (`Quot.straighten`).
 
 **Why.** Move each point of a lift `τ` along the path to the corresponding point of the straight simplex
 with the same vertices. This homotopy respects faces, so its prism gives a chain homotopy `D` with
@@ -194,13 +194,20 @@ end Paths
 
 variable [MulAction Γ S] {H : Cusps Γ S Y} {st : Straight Γ Y} {p : C(Y, M)} {K : Set M}
 
-/-- **Every relative cycle is straight up to a boundary and a chain off `K`.** -/
-theorem Cusps.Quot.exists_straight (Q : H.Quot st p K H.B) (P : Paths Γ H.B) {n : ℕ}
+variable (R) in
+/-- The tuples of vertices of the lifts `l` of the simplices of a chain. -/
+def lvts {n : ℕ} (l : C(Δ n, M) → C(Δ n, Y)) : SC (singular M) R n →ₗ[R] C R Y (n + 1) :=
+  lmapDomain R R fun σ => vts (l σ)
+
+/-- **Every relative cycle is straight up to a boundary and a chain off `K`.** The straight chain is
+spanned by the vertices of any lifts `l` of the simplices. -/
+theorem Cusps.Quot.straighten (Q : H.Quot st p K H.B) (P : Paths Γ H.B)
+    {l : ∀ n, C(Δ n, M) → C(Δ n, Y)} (hl : ∀ n σ, p.comp (l n σ) = σ) {n : ℕ}
     {u : SC (singular M) R (n + 1)} (hu : sbd n u ∈ (onSetCpx R (inS Kᶜ)).N n) :
-    ∃ y : C R Y (n + 2), d R Y (n + 1) y ∈ trans R Y Γ (n + 1) ⊔ H.on R (n + 1) ∧
-      u - str R st p (n + 1) y ∈ LinearMap.range (sbd (A := singular M) (k := R) (n + 1)) ⊔
-        (onSetCpx R (inS Kᶜ)).N (n + 1) := by
-  choose l hl using fun (n : ℕ) (σ : C(Δ n, M)) => LinearSimplices.exists_lift Q.cov Q.surj σ
+    d R Y (n + 1) (lvts R (l (n + 1)) u) ∈ trans R Y Γ (n + 1) ⊔ H.on R (n + 1) ∧
+      u - str R st p (n + 1) (lvts R (l (n + 1)) u) ∈
+        LinearMap.range (sbd (A := singular M) (k := R) (n + 1)) ⊔
+          (onSetCpx R (inS Kᶜ)).N (n + 1) := by
   -- the lift of a face is a translate of the face of the lift
   have hf : ∀ (σ : C(Δ (n + 1), M)) (i : Fin (n + 2)), ∃ g : Γ, ∀ t,
       l n (σ.comp (linC (fv n i))) t = g • (l (n + 1) σ).comp (linC (fv n i)) t := fun σ i =>
@@ -209,11 +216,11 @@ theorem Cusps.Quot.exists_straight (Q : H.Quot st p K H.B) (P : Paths Γ H.B) {n
       vts ((l (n + 1) σ).comp (linC (fv n i))) = vts (l (n + 1) σ) ∘ i.succAbove := fun σ i =>
     funext fun k => vts_act (l (n + 1) σ) (fv n i) k
   -- the vertices and the straight simplex of a lift, and the prism over a simplex
-  let w : ∀ m, SC (singular M) R m →ₗ[R] C R Y (m + 1) := fun m => lmapDomain R R fun σ => vts (l m σ)
+  let w : ∀ m, SC (singular M) R m →ₗ[R] C R Y (m + 1) := fun m => lvts R (l m)
   let D : ∀ m, SC (singular M) R m →ₗ[R] SC (singular M) R (m + 1) := fun m =>
     linearCombination R fun σ => P.prS R p (l m σ) (st.S m (vts (l m σ)))
   have hw : ∀ m (σ : C(Δ m, M)), w m (single (α := (singular M).S m) σ 1) = single (vts (l m σ)) 1 :=
-    fun m σ => by simp [w]
+    fun m σ => by simp [w, lvts]
   have hD : ∀ m (σ : C(Δ m, M)), D m (single (α := (singular M).S m) σ 1) =
       P.prS R p (l m σ) (st.S m (vts (l m σ))) := fun m σ => by simp [D]
   have ext : ∀ {m : ℕ} {V : Type} [AddCommGroup V] [Module R V] (f : SC (singular M) R m →ₗ[R] V)
@@ -258,8 +265,9 @@ theorem Cusps.Quot.exists_straight (Q : H.Quot st p K H.B) (P : Paths Γ H.B) {n
       rw [h3, st.smul]
       exact congrArg _ (st.face n i _ t).symm
     rw [h2, sub_self, smul_zero]
-  refine ⟨w (n + 1) u, ?_, ?_⟩
-  · have h1 : d R Y (n + 1) (w (n + 1) u) - w n (sbd n u) ∈ trans R Y Γ (n + 1) := by
+  refine ⟨?_, ?_⟩
+  · show d R Y (n + 1) (w (n + 1) u) ∈ _
+    have h1 : d R Y (n + 1) (w (n + 1) u) - w n (sbd n u) ∈ trans R Y Γ (n + 1) := by
       refine ext (d R Y (n + 1) ∘ₗ w (n + 1) - w n ∘ₗ sbd n) _ (fun σ => ?_) u
       show d R Y (n + 1) (w (n + 1) (single σ 1)) - w n (sbd n (single σ 1)) ∈ _
       rw [hw, d_single, sbd_single, map_sum, dS, ← Finset.sum_sub_distrib]
@@ -291,6 +299,7 @@ theorem Cusps.Quot.exists_straight (Q : H.Quot st p K H.B) (P : Paths Γ H.B) {n
           (SmallSingularChains.single_mem_Csm (V := inS (Kᶜ : Set M)) ⟨(), ?_⟩)
         rintro _ ⟨t, rfl⟩
         exact Q.off c _ (P.mem c _ _ _ (hc _) (Q.conv c n _ (fun i => hc _) _))) hu
+    show u - str R st p (n + 1) (w (n + 1) u) ∈ _
     rw [← neg_sub, key, neg_add]
     exact Submodule.add_mem _ (Submodule.mem_sup_left (Submodule.neg_mem _ ⟨_, rfl⟩))
       (Submodule.mem_sup_right (Submodule.neg_mem _ h2))
