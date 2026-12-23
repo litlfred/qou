@@ -2,13 +2,13 @@
 # qou-rf43
 $schema: bean/1.0.0
 title: 'Binding error budget: where the nuclear binding errors come from (2H-4He, 6Li/7Li vs AME2020)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-25T16:29:06Z
-updated_at: 2026-12-23T09:13:00Z
+updated_at: 2026-12-23T11:37:00Z
 parent: qou-s028
 ---
 
@@ -31,3 +31,5 @@ Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ
 ## 2026-12-23 — result, thread "Restate five open investigations in Lean"
 Lean `QOU/MassTheory/VertexPowerChainSign.lean`, sorry-free. For the bare vertex V = σ₀σ₁⁻¹ and every pair of powers, the chain b₃ ≤ 0 when h² ≤ 1; when h² > 1 it is positive for one odd and one even positive power. For vertices between nucleons, the change of any functional of V^k is reduced to two ring elements (`dressed_difference`, `dressed_mixed_one_two`); their signs are NOT proved, so all-pairs for nucleons is still open. Transported (non-neighbour) bonds are not covered.
 Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
+
+2026-12-23 11:36Z: merged as PR #18223 (issue #18222). Claim released (in-progress → todo); the open parts are in the result note above.

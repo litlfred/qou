@@ -2,11 +2,11 @@
 # qou-hpwf
 $schema: bean/1.0.0
 title: Why does the short-model Δ_S match Q_β(n) when the 11-crossing production Δ misses by 21.5%?
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-23T09:13:00Z
+updated_at: 2026-12-23T11:37:00Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -132,3 +132,5 @@ Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ
 ## 2026-12-23 — result, thread "Restate five open investigations in Lean"
 Lean `QOU/Nuclear/ShortModelDeltaReadings.lean`, sorry-free, h = 2k, for the full-twist (15-crossing) word and Δ_S. Reading 1 fails: Δ = −k(1 + σ₀σ₁) + O(k²), Δ_S = −k(σ₀ + σ₁) + O(k²). ε sends every basis word to 1, so it cannot tell these apart; that is why the leading values agree. ε(Δ) − ε(Δ_S) = 2k²(16k⁵ + 8k⁴ − 10k² − 9k − 6). Reading 2 fails for Markov traces: no parameter z gives tr_z(Δ) = ε(Δ_S) or tr_z(Δ) = tr_z(Δ_S) in any ring with a homomorphism to ℚ sending q to 2. Not covered: the 11-crossing words, and traces without the Markov condition. Reading 3 (coincidence) is not a statement. Left: the restatement card this bean's "Done when" asks for.
 Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
+
+2026-12-23 11:36Z: merged as PR #18223 (issue #18222). Claim released (in-progress → todo); the open parts are in the result note above.

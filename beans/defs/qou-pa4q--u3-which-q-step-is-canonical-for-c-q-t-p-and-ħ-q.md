@@ -2,10 +2,10 @@
 # qou-pa4q
 $schema: bean/1.0.0
 title: 'U3: which q-step is canonical for c_q, t_P and ħ_q (investigate; downstream impact recorded)'
-status: in-progress
+status: todo
 type: task
 created_at: 2026-11-30T18:57:54Z
-updated_at: 2026-12-23T09:13:00Z
+updated_at: 2026-12-23T11:37:00Z
 parent: qou-s028
 ---
 
@@ -29,3 +29,5 @@ Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ
 ## 2026-12-23 — result, thread "Restate five open investigations in Lean"
 Lean `QOU/Core/QStepFreedom.lean`, sorry-free, over a commutative ring. A normalised step a·q + b + c·q⁻¹ (zero and slope 1 at q = 1) is Δ₊ + c·Δ₊Δ₋, so the choice is one coefficient: c = 0 is Δ₊, c = −1 is Δ₋. No bar-odd step over ℤ[q,q⁻¹] is normalised (its slope is even), so h needs the 1/2. ln q is not a Laurent polynomial in q (f(q²) = 2f(q) forces f = 0). Which step the physics uses remains a convention for the owner; no Lean statement decides it.
 Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
+
+2026-12-23 11:36Z: merged as PR #18223 (issue #18222). Claim released (in-progress → todo); the open parts are in the result note above.

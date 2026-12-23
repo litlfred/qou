@@ -2,13 +2,13 @@
 # qou-zf1b
 $schema: bean/1.0.0
 title: Hydrogen fine structure and Balmer line strengths
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T05:54:48Z
+updated_at: 2026-12-23T11:41:43Z
 parent: qou-zfe1
 ---
 
@@ -39,3 +39,6 @@ It is a draft, not yet in a PR: /mnt/project-files/zf1b/SpinOrbitKappa.lean.
 On the self-square, `L_a = A_a + B_a` satisfies the commutation relation, and End(V_j) = ⊕_{ℓ<n} V_ℓ. So on shell n, κ ∈ {±1, …, ±n}, with κ shared by ℓ = j ± ½. This is Dirac's degeneracy pattern.
 Still an input (not derived): N = n_r + sqrt(κ² − α²), i.e. a relativistic Coulomb operator. That is the remaining blocker.
 Math PR: waiting for the owner's approval.
+
+## 2026-12-23 — claimed (thread "Close mass, binding and spectra gaps", https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3)
+Branch claude/project-thread-g6o3hm. Target: replace the assumed Coulomb ladder by a proof from the radial equation (polynomial times exponential states, over a commutative ring), the same for the first-order Dirac-Coulomb pair, and prove the three inputs of the Lamb prefactor (1/r^2 average, contact density, dipole sum rule).

@@ -2,14 +2,14 @@
 # qou-jq13
 $schema: bean/1.0.0
 title: 'Issue #7550: Mass endomorphism: consolidate beans, rerun bad-data results, attack "mass = fibre trace"'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-23T09:13:00Z
+updated_at: 2026-12-23T11:37:00Z
 parent: qou-5vkl
 ---
 
@@ -53,3 +53,5 @@ Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ
 ## 2026-12-23 — result, thread "Restate five open investigations in Lean"
 Lean `BraidKnotOctonion/MarkovTraceIsJimboTrace.lean`, sorry-free, over a commutative ring with q and q²+1 units: every Markov trace with z = q³/(q²+1) is the K-weighted trace of the Jimbo action, for every strand number. It follows from the existing uniqueness theorem. Still open here: regenerate the two stale zf9n witnesses and the side-by-side run of the two full-tower weights (compute work).
 Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
+
+2026-12-23 11:36Z: merged as PR #18223 (issue #18222). Claim released (in-progress → todo); the open parts are in the result note above.
