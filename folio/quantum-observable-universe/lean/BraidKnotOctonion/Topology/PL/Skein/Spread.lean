@@ -184,7 +184,7 @@ lemma disjoint_near {p : Fin (n + 1)} {k : ℕ} (hk : k = 0 ∨ k = M - 1) (hn :
     · rcases hk with rfl | rfl
       · rw [passNext_zero hM] at h3
         obtain rfl := vert_page h.ang.pos h.ang.sec hj (by omega) (congrArg hor h3)
-        obtain rfl := h.ang.vert_inj hj h3
+        obtain rfl := h.ang.vert_inj₀ hj h3
         exact hn (Or.inl ⟨rfl, h1 rfl⟩)
       · rw [passNext_last hM] at h3
         obtain rfl := vert_page h.ang.pos h.ang.sec hj (by omega) (congrArg hor h3)

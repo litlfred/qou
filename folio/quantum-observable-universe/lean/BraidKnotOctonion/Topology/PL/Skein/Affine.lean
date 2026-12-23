@@ -27,7 +27,7 @@ namespace QOU.MathlibExt.PL
 open Set
 
 /-- `g` commutes with affine combinations. -/
-def Aff (g : (Fin 3 → ℝ) → Fin 3 → ℝ) : Prop :=
+def AffMap (g : (Fin 3 → ℝ) → Fin 3 → ℝ) : Prop :=
   ∀ (a b : Fin 3 → ℝ) (u : ℝ), g ((1 - u) • a + u • b) = (1 - u) • g a + u • g b
 
 /-- All maps on the straight line from the identity to `g` are injective. -/
@@ -40,7 +40,7 @@ def Moved (g : (Fin 3 → ℝ) → Fin 3 → ℝ) (L K : PolygonalLink ℝ (Fin 
 
 variable {L K : PolygonalLink ℝ (Fin 3 → ℝ)} {g : (Fin 3 → ℝ) → Fin 3 → ℝ}
 
-lemma edgeSystem_moved (hg : Aff g) (hi : Function.Injective g)
+lemma edgeSystem_moved (hg : AffMap g) (hi : Function.Injective g)
     (L : PolygonalLink ℝ (Fin 3 → ℝ)) :
     EdgeSystem (fun e : L.dedges => g e.1.1) (fun e : L.dedges => g e.1.2) := by
   have h := L.edgeSystem
@@ -58,16 +58,16 @@ lemma edgeSet_moved (g : (Fin 3 → ℝ) → Fin 3 → ℝ) (L : PolygonalLink �
   · rintro ⟨i, hi, rfl⟩; exact ⟨⟨i, hi⟩, rfl⟩
 
 /-- An injective affine map moves a link to a link. -/
-theorem exists_moved (hg : Aff g) (hi : Function.Injective g) (L : PolygonalLink ℝ (Fin 3 → ℝ)) :
+theorem exists_moved (hg : AffMap g) (hi : Function.Injective g) (L : PolygonalLink ℝ (Fin 3 → ℝ)) :
     ∃ K, Moved g L K := by
   haveI := L.dedges_finite.to_subtype
   obtain ⟨K, hK⟩ := (edgeSystem_moved hg hi L).exists_link
   exact ⟨K, hK.trans (edgeSet_moved g L)⟩
 
 /-- **A straight affine step moves a link to a Δ-equivalent link.** -/
-theorem Straight.deltaEquiv (hs : Straight g) (hg : Aff g) (h : Moved g L K) : DeltaEquiv L K := by
+theorem Straight.deltaEquiv (hs : Straight g) (hg : AffMap g) (h : Moved g L K) : DeltaEquiv L K := by
   haveI := L.dedges_finite.to_subtype
-  have hm : ∀ t : ℝ, Aff fun v => (1 - t) • v + t • g v := fun t a b u => by
+  have hm : ∀ t : ℝ, AffMap fun v => (1 - t) • v + t • g v := fun t a b u => by
     simp only [hg a b u]; module
   refine EdgeSystem.deltaEquiv_of_family (I := L.dedges)
     (fun x e => (1 - x.1) • e.1.1 + x.1 • g e.1.1) (fun x e => (1 - x.1) • e.1.2 + x.1 • g e.1.2)
@@ -82,7 +82,7 @@ theorem Straight.deltaEquiv (hs : Straight g) (hg : Aff g) (h : Moved g L K) : D
 
 /-! ## Translations -/
 
-lemma aff_add (w : Fin 3 → ℝ) : Aff fun v => v + w := fun a b u => by module
+lemma aff_add (w : Fin 3 → ℝ) : AffMap fun v => v + w := fun a b u => by module
 
 /-- **A translated link is Δ-equivalent.** -/
 theorem Moved.deltaEquiv_add {w : Fin 3 → ℝ} (h : Moved (fun v => v + w) L K) : DeltaEquiv L K :=
@@ -100,7 +100,7 @@ inductive Movable : ((Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ)) → Prop
   | step {f g : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ)} (hf : Movable f) (hg : Straight g) :
       Movable (f.trans g)
 
-lemma aff_linear (g : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ)) : Aff g := fun a b u => by simp
+lemma aff_linear (g : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ)) : AffMap g := fun a b u => by simp
 
 lemma Movable.trans {f g : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ)} (hf : Movable f) (hg : Movable g) :
     Movable (f.trans g) := by

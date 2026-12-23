@@ -121,7 +121,7 @@ theorem SkeinAt.exists_position (h : SkeinAt S a b c d m μ κ ν P N O) :
       (|T| + |turn (l a) (l b)| + |turn (l c) (l d)|)
   set w : Fin 3 → ℝ := ![R, T, 0] with hw
   set g : (Fin 3 → ℝ) → Fin 3 → ℝ := fun v => l v + w with hg
-  have ha : Aff g := by intro a b u; simp only [hg, map_add, map_smul]; module
+  have ha : AffMap g := by intro a b u; simp only [hg, map_add, map_smul]; module
   have hi : Function.Injective g := fun x y e => l.injective (add_right_cancel e)
   have g0 : ∀ v, g v 0 = l v 0 + R := fun v => rfl
   have g1 : ∀ v, g v 1 = l v 1 + T := fun v => rfl

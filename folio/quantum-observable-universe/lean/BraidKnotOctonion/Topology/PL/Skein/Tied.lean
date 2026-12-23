@@ -63,7 +63,7 @@ theorem AngData.of_link (hM : 3 ≤ M) (hpos : ∀ p k, k < M → 0 < (D p k).1)
   obtain rfl := vert_page hpos hsec hk hk' (congrArg hor h5)
   exact ⟨hinj k hk _ _ h5, rfl, h4⟩
 
-lemma AngData.vert_inj (h : AngData M σ d D) {k : ℕ} (hk : k < M) {p p' : Fin (n + 1)}
+lemma AngData.vert_inj₀ (h : AngData M σ d D) {k : ℕ} (hk : k < M) {p p' : Fin (n + 1)}
     (e : angVert d D p k = angVert d D p' k) : p = p' :=
   (h.inj p p' k k 0 0 hk hk ⟨le_rfl, one_pos⟩ ⟨le_rfl, one_pos⟩ (by simp [passPiece, e])).1
 
@@ -278,7 +278,7 @@ lemma rest_eq : S = farEdges M σ d D s t := by
   have n2 : ∀ p k, k < M → Near M σ s t p k → ∀ y, (angVert d D p k, y) ∉ farEdges M σ d D s t := by
     rintro p k hk hn y ⟨p', k', hk', hn', e'⟩
     obtain rfl := vert_page h.ang.pos h.ang.sec hk hk' (congrArg hor (congrArg Prod.fst e'))
-    obtain rfl := h.ang.vert_inj hk (congrArg Prod.fst e')
+    obtain rfl := h.ang.vert_inj₀ hk (congrArg Prod.fst e')
     exact hn' hn
   have m1 : ∀ y, (a, y) ∉ farEdges M σ d D s t := by
     rw [ha]; exact n2 _ _ (by omega) (Or.inr ⟨rfl, Or.inl (Equiv.apply_symm_apply _ _)⟩)
@@ -396,7 +396,7 @@ theorem other : ∃ h' : AngData M σ d (lift D s m), DeltaEquiv N h'.link := by
       rw [e] at m1
       have := dedges_fst_unique m1 m2
       rw [passNext_zero hM, passNext_zero hM, vert_lift_of (by omega), vert_lift_of (by omega)] at this
-      exact h.ang.vert_inj (by omega) this
+      exact h.ang.vert_inj₀ (by omega) this
     intro k hk p p' e
     rcases Nat.eq_zero_or_pos k with rfl | hk0
     · by_cases hp : p = s
@@ -404,9 +404,9 @@ theorem other : ∃ h' : AngData M σ d (lift D s m), DeltaEquiv N h'.link := by
       · by_cases hp' : p' = s
         · subst hp'; exact key _ e
         · rw [vert_lift_of fun h => hp h.1, vert_lift_of fun h => hp' h.1] at e
-          exact h.ang.vert_inj hk e
+          exact h.ang.vert_inj₀ hk e
     · rw [vert_lift_of (by omega), vert_lift_of (by omega)] at e
-      exact h.ang.vert_inj hk e
+      exact h.ang.vert_inj₀ hk e
   exact ⟨A, .trans _ _ _ eN (deltaEquiv_of_dedges_eq (hE.trans A.link_dedges.symm))⟩
 
 /-- **The third link** has the data of the first; the strands that arrive at the crossing points go on
@@ -423,7 +423,7 @@ theorem smooth : ∃ h' : AngData M (Equiv.swap s t * σ) d D, DeltaEquiv O h'.l
     · ext f; simp only [mem_insert_iff]; tauto
     exact smooth_far hM
   have A : AngData M (Equiv.swap s t * σ) d D :=
-    .of_link hM h.ang.pos h.ang.det h.ang.sec hE fun k hk p p' e => h.ang.vert_inj hk e
+    .of_link hM h.ang.pos h.ang.det h.ang.sec hE fun k hk p p' e => h.ang.vert_inj₀ hk e
   exact ⟨A, .trans _ _ _ eO (deltaEquiv_of_dedges_eq (hE.trans A.link_dedges.symm))⟩
 
 end Tied

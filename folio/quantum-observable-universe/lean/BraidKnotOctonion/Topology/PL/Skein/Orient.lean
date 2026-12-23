@@ -76,7 +76,7 @@ theorem Movable.det_pos {g : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ)} (h : M
 variable {S : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ))} {a b c d m : Fin 3 → ℝ} {μ κ ν : ℝ}
   {P N O : PolygonalLink ℝ (Fin 3 → ℝ)} {g : (Fin 3 → ℝ) → Fin 3 → ℝ}
 
-lemma Aff.map_pt (hg : Aff g) (a b : Fin 3 → ℝ) (u : ℝ) : g (pt a b u) = pt (g a) (g b) u := by
+lemma AffMap.map_pt (hg : AffMap g) (a b : Fin 3 → ℝ) (u : ℝ) : g (pt a b u) = pt (g a) (g b) u := by
   have e : ∀ a b : Fin 3 → ℝ, pt a b u = (1 - u) • a + u • b := fun a b => by unfold pt; module
   rw [e, e, hg]
 
@@ -86,7 +86,7 @@ theorem SkeinAt.moved (h : SkeinAt S a b c d m μ κ ν P N O) (l : (Fin 3 → �
     (w : Fin 3 → ℝ) (hg : g = fun v => l v + w) {P' N' O' : PolygonalLink ℝ (Fin 3 → ℝ)}
     (hP : Moved g P P') (hN : Moved g N N') (hO : Moved g O O') :
     SkeinAt (Prod.map g g '' S) (g a) (g b) (g c) (g d) (g m) μ κ ν P' N' O' := by
-  have ha : Aff g := by subst hg; intro a b u; simp only [map_add, map_smul]; module
+  have ha : AffMap g := by subst hg; intro a b u; simp only [map_add, map_smul]; module
   have hi : Function.Injective g := by
     subst hg; intro x y e; exact l.injective (add_right_cancel e)
   have him : g '' convexHull ℝ {a, b, c, d, m} = convexHull ℝ {g a, g b, g c, g d, g m} := by
