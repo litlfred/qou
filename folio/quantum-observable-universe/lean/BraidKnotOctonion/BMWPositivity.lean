@@ -15,8 +15,8 @@ power.
 is torsion-free, then `θ x = 0` implies `ρ x = 0` for every `x` on the first `k + 1` strands.
 
 `PosRep.linearIndependent` is the same for a representation `θ` over a larger ring `L`, free over
-`K`: elements whose images under `ρ` are linearly independent over `K` have images under `θ` that are
-linearly independent over `L`.
+`K`: elements whose images under `ρ` are linearly independent over `K` have images under `θ` that
+are linearly independent over `L`.
 
 The closure `s` of `x x*` (`IsBMWRep.exists_close`) is read off in both representations. If
 `θ x = 0` then `s = 0`. In `ρ` the operator `x x*` is positive, and the closure of a positive

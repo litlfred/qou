@@ -1,6 +1,6 @@
 import BraidKnotOctonion.BMWPositivity
 import BraidKnotOctonion.BMWTensorRepresentation
-import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Positive representations of the BMW algebra on tensor powers
@@ -56,11 +56,11 @@ lemma HasON.pos [LinearOrder K] [IsStrictOrderedRing K] {B : BilinForm K W} (h :
 
 /-- The form on `W ⊗ W'`. -/
 noncomputable def tf (B : BilinForm K W) (B' : BilinForm K W') : BilinForm K (W ⊗[K] W') :=
-  BilinForm.tmul B B'
+  TensorProduct.dualDistrib K W W' ∘ₗ TensorProduct.map B B'
 
 lemma tmul_apply (B : BilinForm K W) (B' : BilinForm K W') (w v : W) (w' v' : W') :
     tf B B' (w ⊗ₜ w') (v ⊗ₜ v') = B w v * B' w' v' :=
-  (BilinForm.tensorDistrib_tmul _ _ _ _ _ _ _ _).trans (mul_comm _ _)
+  TensorProduct.dualDistrib_apply _ _ _ _
 
 lemma HasON.tmul {B : BilinForm K W} {B' : BilinForm K W'} (h : HasON B) (h' : HasON B') :
     HasON (tf B B') := by
