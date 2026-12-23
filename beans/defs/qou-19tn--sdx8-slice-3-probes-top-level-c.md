@@ -2,7 +2,7 @@
 # qou-19tn
 $schema: bean/1.0.0
 title: 'sdx8 slice 3/8: exact roots, fits and identifications in probes top-level C (53 files)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T20:31:58Z
+updated_at: 2026-12-23T09:01:00Z
 parent: qou-sdx8
 ---
 
@@ -96,3 +96,5 @@ _2026-12-22T20:02:15Z_ — Batch 3 READY PR #17579 (Refs #17539, head `0c55fa0ae
 
 _2026-12-22T20:31:58Z_ — Batch 4 READY PR #17627 (Refs #17539, head `f4ab758ba204`, 6 probes / 16 rootfind sites -> 0; cumulative **32/53 files, 72 call sites** drained across #17541, #17568, #17579, #17627, KG-UPDATE PASS).
 - Remaining 21 files triaged: 1 slow (~17m) computable (`the_torsion_half_is_not_an_invariant_probe`), 8 open-PR-conflicted (6 in #17409, 1 in #17458, 1 in #17574), 2 missing VM libs (`snappy`/`cypari`: route74/75), 10 genuine multi-term PSLQ/Borel-Pade/LP-SDP study probes (exclusion candidates).
+
+- **2026-12-23T09:01:00Z (antigravity swarm):** All 4 `qou-19tn` (`sdx8` slice 3) PRs (`#17541`, `#17568`, `#17579`, `#17627`) are now **MERGED** onto `origin/main`! Releasing claim (`in-progress -> todo`) for any remaining slow/blocked slice-3 tail.

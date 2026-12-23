@@ -2,7 +2,7 @@
 # qou-o3rw
 $schema: bean/1.0.0
 title: 'sdx8 slice 8/8: exact roots, fits and identifications in other folders (deltalambda, alpha, docs/audits/scripts, …) (43 files)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T19:17:47Z
+updated_at: 2026-12-23T09:01:00Z
 parent: qou-sdx8
 ---
 
@@ -86,3 +86,5 @@ _2026-12-22T19:00:35Z_ — Batch 3 READY PR #17557 (Refs #17527, head `a5e9eedc7
 
 _2026-12-22T19:17:47Z_ — Batch 4 READY PR #17566 (Refs #17527, head `cdd412473410`, 2 probes / 8 rootfind call sites -> 0; cumulative **28/43 files drained, 54 call sites eliminated** across PRs #17528, #17543, #17557, #17566, KG-UPDATE PASS).
 - Remaining 15 files triaged: 5 slow 10–21m ladders (`qbeta_ohtsuki_{kappa1_extract,higher_rungs,kappa5_exact,deformed_meridian_rungs}`, `wlambda_covariance_qinv_series_coefficients`), 8 genuine multi-term PSLQ/study files needing `exclusions.json`, 2 superseded/pre-existing conv-D (`A_operator_extract_at_level`, `alpha_em_period_qdeformation_probe`).
+
+- **2026-12-23T09:01:00Z (antigravity swarm):** All 4 `qou-o3rw` (`sdx8` slice 8) PRs (`#17528`, `#17543`, `#17557`, `#17566`) are now **MERGED** onto `origin/main`! Releasing claim (`in-progress -> todo`) for any remaining slow/blocked slice-8 tail.
