@@ -675,10 +675,6 @@
   "HeckeTemperleyLieb/HeckeGramFactorial.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean": {
-   "field-class": 2,
-   "field-tactic": 2
-  },
   "HeckeTemperleyLieb/HeckeLinearReduction.lean": {
    "field-class": 1
   },
@@ -1354,10 +1350,6 @@
   },
   "QOU/Core/CutLimit.lean": {
    "field-class": 1
-  },
-  "QOU/Core/HeckeGoldmanIwahori.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/Core/HiggsVacuumResidual.lean": {
    "field-class": 3
