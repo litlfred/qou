@@ -14,7 +14,7 @@ Claims:
       exceptional = Vol(K) · (1/ℏ_q² - 1)
       𝔪(K) = baseline + exceptional = Vol(K)·(1 + 1/ℏ_q² - 1) = Vol(K)/ℏ_q².
 
-  Algebraic (`mass-theory/topological-mass-formula-algebraic.md`,
+  Algebraic (`mass-archimedean-realisation/topological-mass-formula-algebraic.md`,
   Lean `qou:QOU.Torsion.AlgebraicMassFormula`):
 
       𝔪_alg(β) = Φ₁(β) / ℏ_q²,     i.e.   mass_alg = phi1 / hbar_sq,
@@ -68,11 +68,16 @@ from qou_substrate.constants import VOL_FIGURE_EIGHT
 from qou_substrate.precision import COMPUTE_DPS, OUTPUT_DPS
 from knot_volumes import vol_at  # noqa: E402 — canonical volume registry
 
-mp.mp.dps = COMPUTE_DPS + 15
-TOL = mp.mpf("1e-25")
+with mp.workdps(max(COMPUTE_DPS + 15, mp.mp.dps)):
+    TOL = mp.mpf("1e-25")
 
 
 def main() -> int:
+    with mp.workdps(max(COMPUTE_DPS + 15, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(Q_50_DIGIT_STR)
     hbar = 1 - 1 / q0                      # ℏ_q = 1 - 1/q (block convention)
     hbar_sq = hbar ** 2

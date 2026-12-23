@@ -129,8 +129,9 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "computations"))
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 
+from _precision import set_compute_dps  # noqa: E402
 DPS = 40
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 Q0S = "1.1099785827513808075916690956107688798744991218736"
 Q0 = mp.mpf(Q0S)
 
@@ -154,7 +155,8 @@ MEAS_ATOM = {1: "1.14575969245730086", 2: "0.804315578262543954",
              3: "0.56462411245097933", 4: "0.396362319687651834"}
 MEAS_FREE_HOMOG = {1: "1.14575969245730086", 2: "1.31276527285984832",
                    3: "1.50411353530052405", 4: "1.72335266162679656"}
-MATRIX_ROUTE_SECONDS_AT_A4 = 1958.9
+from fractions import Fraction as _F
+MATRIX_ROUTE_SECONDS_AT_A4 = float(_F(19589, 10))
 MEAS_FREE = {"2H": ("1.13171690432221", 1, 1),
              "3H": ("1.117846228978227", 1, 2),
              "3He": ("1.296675612244944", 2, 1)}

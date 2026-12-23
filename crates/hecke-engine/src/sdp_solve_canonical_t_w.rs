@@ -491,7 +491,7 @@ mod tests {
         // Expected: c = δ_e (single non-zero coefficient at identity);
         // identity is the sparsest feasible solution that satisfies
         // c_e = 1 + PSD (identity is in every PSD cone trivially).
-        let q = 1.1097;
+        let q = crate::gram::Q_0;
         let report = solve_canonical_t_w(
             3, q,
             &[LinearAnchor::SingleCoefficient {
@@ -530,7 +530,7 @@ mod tests {
     fn h3_with_filtration_cutoff() {
         // Cutoff L = 1: only perms with ≤ 1 inversion.
         // S_3 has |{ℓ ≤ 1}| = 1 (id) + 2 (s_1, s_2) = 3 perms.
-        let q = 1.1097;
+        let q = crate::gram::Q_0;
         let report = solve_canonical_t_w(
             3, q,
             &[LinearAnchor::SingleCoefficient {

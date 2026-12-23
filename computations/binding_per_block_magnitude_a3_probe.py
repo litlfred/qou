@@ -80,6 +80,7 @@ def main() -> int:
     print(f"{'iso':<5}{'B_perblk':<11}{'B_scalar':<11}{'AME':<9}"
           f"{'perblk%':<10}{'scalar%':<9}")
     results = {}
+    err_pb_mp = {}
     for iso, (n, ame_s) in ISO.items():
         ydict = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
                  for k, v in y_lambda_at(n, q0).items()}
@@ -103,23 +104,24 @@ def main() -> int:
         A = mp.mpf(ame_s)
         epb = (Bpb - A) / A
         esc = (Bsc - A) / A
+        err_pb_mp[iso] = epb
         results[iso] = {
-            "B_perblock_MeV": float(Bpb), "B_scalar_MeV": float(Bsc),
-            "AME_MeV": float(A), "err_perblock": float(epb),
-            "err_scalar": float(esc), "n_strands": n,
+            "B_perblock_MeV": mp.nstr(Bpb, 25), "B_scalar_MeV": mp.nstr(Bsc, 25),
+            "AME_MeV": ame_s, "err_perblock": mp.nstr(epb, 25),
+            "err_scalar": mp.nstr(esc, 25), "n_strands": n,
         }
         print(f"{iso:<5}{float(Bpb):<11.4f}{float(Bsc):<11.4f}{float(A):<9.4f}"
               f"{float(epb)*100:<+10.1f}{float(esc)*100:<+9.1f}")
 
     wb = WitnessBuilder("binding-per-block-magnitude-a3", engine="mpmath")
     wb.data["q_0"] = str(Q0)
-    wb.data["E0_MeV"] = float(E0)
+    wb.data["E0_MeV"] = mp.nstr(E0, 25)
     wb.data["results"] = results
     wb.data["chi_source"] = "atom-chi-rust-{d,t,3he}.witness.json (Rust kernel)"
     # The percentages are read from this run. The figures first recorded
     # (A=2 +3.6 %, T -61.7 %, 3He -55.1 %) came from convention-C Markov
     # weights; y_lambda_at is convention D since 2026-08-09 (owner ruling).
-    pct = {k: f"{results[k]['err_perblock'] * 100:+.1f}%" for k in results}
+    pct = {k: f"{float(err_pb_mp[k]) * 100:+.1f}%" for k in results}
     wb.data["verdict"] = (
         f"per-block magnitude: d {pct['d']}, T {pct['t']}, 3He {pct['3he']} "
         "against AME. It FAILS A=3. Operator-valued blockwise |.| is NOT the "
@@ -127,7 +129,7 @@ def main() -> int:
     # Assertion encodes the verdict: A=3 per-block stays badly off (>20%),
     # so the per-block-closes-A3 hypothesis is recorded as FALSE.
     wb.add_assertion("a3_perblock_does_not_close",
-                     computed=1 if abs(results["t"]["err_perblock"]) > 0.20 else 0,
+                     computed=1 if abs(err_pb_mp["t"]) > mp.mpf("0.20") else 0,
                      expected=1, tolerance=0)
     wb.save()
     print("\n✓ Witness: binding-per-block-magnitude-a3.witness.json")

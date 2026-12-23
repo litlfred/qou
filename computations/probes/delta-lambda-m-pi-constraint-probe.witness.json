@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "50dps",
-  "computedAt": "2026-12-01T19:05:57.276789+00:00",
+  "computedAt": "2026-12-23T02:51:41.611633+00:00",
   "computation": "delta-lambda-m-pi-constraint-probe",
   "scriptFile": "delta_lambda_m_pi_constraint_probe.py",
   "description": "Probes whether m_\u03c0 as CAL-3 tightens the \u0394_\u03bb closure problem. Sets up joint 2-equation system (pion + proton) at H_3 level: 2 equations, 3 unknowns \u2192 rank 2 system with 1 free parameter. Tests whether uniform \u0394_\u03bb reproduces m_p/m_\u03c0 ratio.",
@@ -14,21 +14,21 @@
   },
   "data": {
     "h3_meson_coefficients": {
-      "(3,)": 0.5117893980040354,
-      "(2, 1)": 0.2870688185627086,
-      "(1, 1, 1)": 0.01846102057488102
+      "(3,)": "0.511789398004035409788037262157",
+      "(2, 1)": "0.287068818562708594992286466898",
+      "(1, 1, 1)": "0.0184610205748810179600357298685"
     },
     "h3_proton_coefficients": {
-      "(3,)": 0.5742823959732429,
-      "(2, 1)": 0.5078374320593602,
-      "(1, 1, 1)": -0.016813599440214322
+      "(3,)": "0.574282395973242896016111889203",
+      "(2, 1)": "0.507837432059360130518884832213",
+      "(1, 1, 1)": "-0.0168135994402143229140686859995"
     },
-    "meson_coeff_sum": 0.817319237141625,
-    "proton_coeff_sum": 1.0653062285923887,
-    "det_sym_std": 0.09504724470417475,
-    "ratio_mp_mpi_pdg": 6.722572670535635,
-    "ratio_coeff_sums": 1.3034150919022018,
-    "uniform_delta_miss_pct": 80.6113647887372
+    "meson_coeff_sum": "0.817319237141625022740359458924",
+    "proton_coeff_sum": "1.06530622859238870362092803542",
+    "det_sym_std": "0.0950472447041747156543759755664",
+    "ratio_mp_mpi_pdg": "6.7225726705356343849150238815",
+    "ratio_coeff_sums": "1.30341509190220187071181218439",
+    "uniform_delta_miss_pct": "80.6113647887372012037387622474"
   },
   "assertions": [
     {
@@ -41,9 +41,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "6f3796ff1231",
-  "scriptCommitSha": "a6524972ad2a02359b902c2a538e277e6abf3c7d",
-  "commitSha": "158afd8e1e13281df5bd8428269ef8d4c0d4cf12",
+  "scriptHash": "0e20aae7131b",
+  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

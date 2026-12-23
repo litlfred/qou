@@ -533,8 +533,8 @@
     }
   },
   "engine": "python",
-  "computedAt": "2026-12-22T09:47:29.396482+00:00",
+  "computedAt": "2026-12-23T01:21:39.998889+00:00",
   "scriptFile": "tetra_fold_magic_probe.py",
-  "scriptHash": "9bdc91aca05e",
-  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2"
+  "scriptHash": "637cefd3e6f3",
+  "commitSha": "297684e8bd0d0dccf4aa065309930163712a1a6c"
 }

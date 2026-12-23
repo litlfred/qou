@@ -11,7 +11,7 @@
  "provenance": {
   "title": "Boundary partitions in trees and dimers",
   "authors": "Richard W. Kenyon, David B. Wilson",
-  "arxiv": "math/0608422v4",
+  "arxiv": {"id": "math/0608422", "version": "4"},
   "doi": "10.1090/S0002-9947-2010-04964-5"
  },
  "disposition": "fair-use directly cited results — full PDF stored in litlfred/qou-private",

@@ -58,7 +58,6 @@ from hecke_core import (
     _PROTON_G0, _PROTON_G1,
     z as Z_MARKOV,
 )
-from q_parameter import Q as Q0_F64  # noqa: E402
 
 # MPFR Phi_q implementation — Branch B
 from _phi_q_util import phi_q as PhiQ_legacy_mpfr
@@ -116,10 +115,9 @@ from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 
 
 DPS = 50
-mp.dps = DPS
-
-Q0_MP = mpf(str(Q0_STR))
-Q0_INV_MP = mpf(1) / Q0_MP
+with mp.workdps(max(70, DPS, mp.dps)):
+    Q0_MP = mpf(str(Q0_STR))
+    Q0_INV_MP = mpf(1) / Q0_MP
 
 
 def _phi_q_product_mpfr(v, max_iter: int = 2000):
@@ -166,7 +164,7 @@ def PhiQ_euler_mpfr(v, n_max: int = 50):
 def _phi_safe_per_block(v, cap_frac: float = 199 / 200) -> float:
     """Phi_q(|v|) with soft cap to avoid saturation (inlined from retired per_block_phi_q.py)."""
     a = abs(v)
-    q0_f = float(Q0_F64)
+    q0_f = float(Q0_MP)
     if a >= q0_f * cap_frac:
         return _ME_Phi_q(q0_f * cap_frac)
     return _ME_Phi_q(a)
@@ -404,6 +402,11 @@ def _trace_phi_q_legacy(z_val: float) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(70, DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 100)
     print("PROTON RESIDUAL ROOT-CAUSE DIAGNOSTIC (Phase 1, 1ppb plan)")
     print("=" * 100)
