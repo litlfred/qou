@@ -16,6 +16,8 @@ the same factor.
 **Why.** The cycles lift to chains of tuples of points with boundary in the horoballs
 (`Cusps.exists_alt_lift_rel`), and these give classes of `M` relative to the complement of `K`. Such a
 class is determined by its image in the local homology at a point (`restrict_injective`), which is `R`.
+
+Archimedean step: T3 Cusps.Quot.exists_proportional
 -/
 
 set_option autoImplicit false

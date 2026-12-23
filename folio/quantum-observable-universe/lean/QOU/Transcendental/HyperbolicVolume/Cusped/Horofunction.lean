@@ -7,6 +7,8 @@ import QOU.Transcendental.HyperbolicVolume.Straightening
 A future null vector `u` gives the function `horo u y = log (2 ⟨u, y⟩)` on `H³`, the signed distance of
 `y` to a horoball centred at the ideal point of `u`. This module has the unit vector of a point given
 by a ray.
+
+Archimedean step: T3 hypVec_rayPt
 -/
 
 set_option autoImplicit false

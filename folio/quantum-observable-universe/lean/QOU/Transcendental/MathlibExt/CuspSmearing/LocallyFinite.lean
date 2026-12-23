@@ -7,6 +7,8 @@ import QOU.Transcendental.MathlibExt.CuspSmearing.Horo
 A compact set meets only finitely many of the horoballs of a disjoint system. Each horoball that meets
 the set has a point of depth `1` within distance `1` of it, and two such points of different horoballs
 are at distance at least `1`.
+
+Archimedean step: T3 Horo.finite_of_isCompact
 -/
 
 set_option autoImplicit false

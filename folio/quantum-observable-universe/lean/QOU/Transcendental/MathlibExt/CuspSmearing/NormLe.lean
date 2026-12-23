@@ -18,6 +18,8 @@ hyperbolic 3-manifolds with cusps, in terms of ideal tetrahedra.
 
 **Why.** Smearing gives a cycle `w` with `V₀ ‖w‖ ≤ F w` and `F w > 0` (`exists_smeared_cycle`), and the
 two cycles are proportional (`Cusps.Quot.exists_proportional`).
+
+Archimedean step: T3 Horo.exists_rep_le
 -/
 
 set_option autoImplicit false

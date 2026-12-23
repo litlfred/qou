@@ -7,6 +7,8 @@ import Mathlib.MeasureTheory.Group.Measure
 Let `φ γ` be countably many elements of a group with a left-invariant measure. If the sets `φ γ E` are
 disjoint, and every element of `E` is moved into `F` by some `φ γ`, then `E` is not larger than `F`:
 cut `E` into the pieces that `φ γ` moves into `F`; their images are disjoint subsets of `F`.
+
+Archimedean step: T3 measure_le_of_translates
 -/
 
 set_option autoImplicit false

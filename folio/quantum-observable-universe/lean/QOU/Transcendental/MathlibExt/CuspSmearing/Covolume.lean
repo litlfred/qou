@@ -11,6 +11,8 @@ as this holds for the inverses and one set `B` of positive measure.
 
 **Why.** By Tonelli's theorem `∫_B μ {g | g y ∈ F} dν = ∫_F μ {g | g⁻¹ z ∈ B} dν`, and by invariance of `μ`
 the two integrands do not depend on the point.
+
+Archimedean step: T3 measure_smul_mem_ne_top
 -/
 
 set_option autoImplicit false

@@ -12,6 +12,8 @@ embeds in the local homology at a point, which is `k`.
 **Why.** The class extends to a neighbourhood `W` of `K`. The set of points of `W` at which it
 vanishes is open, and so is the set of points at which it does not, as around each point there is a
 cell on which it vanishes everywhere or nowhere. As `K` is connected, it lies in one of the two sets.
+
+Archimedean step: T3 restrict_injective
 -/
 
 set_option autoImplicit false

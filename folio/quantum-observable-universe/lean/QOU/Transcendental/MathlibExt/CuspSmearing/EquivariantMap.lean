@@ -14,6 +14,8 @@ the compact case is `MathlibExt.Smearing.exists_equivariant_map`.
 **Why.** Countably many balls `B₀, B₁, …`, on each of which `p` is injective, cover `Y`. For a point `y`
 take the first ball that meets its orbit. It contains exactly one point `h⁻¹ y` of the orbit, and
 `κ y = h`. On a compact set only finitely many balls are needed.
+
+Archimedean step: T3 exists_equivariant_map
 -/
 
 set_option autoImplicit false

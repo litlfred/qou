@@ -4,7 +4,8 @@ import QOU.Transcendental.HyperbolicVolume.Cusped.HoroConvex
 import QOU.Transcendental.HyperbolicVolume.Ideal.SumIVolFaces
 import QOU.Transcendental.HyperbolicVolume.Smearing.StraightSystem
 import QOU.Transcendental.MathlibExt.CuspSmearing.NormLe
-import QOU.Transcendental.MathlibExt.Smearing.FiniteDisplacement
+import QOU.Transcendental.MathlibExt.CuspSmearing.DiscreteQuotient
+import QOU.Transcendental.HyperbolicVolume.Cusped.FiniteVolume
 import QOU.Transcendental.MathlibExt.StraightDegree.QuotientChart
 import QOU.Transcendental.MathlibExt.StraightDegree.Hyperbolic.Geometry
 import MathlibExt.OrbitChains
@@ -35,13 +36,12 @@ open Set Filter Topology MeasureTheory QOU.FluidDynamics MathlibExt.OrbitChains 
 open MathlibExt.CuspChains (Horo)
 
 /-- **The norm of a cycle of ideal tetrahedra is its volume divided by `v₃`**, for a hyperbolic
-3-manifold `M = Γ\H³` of finite volume with cusps. -/
+3-manifold `M = Γ\H³` with cusps: `Γ` acts freely and discretely on `H³`, with disjoint horoballs at the
+cusps, and `H³` is compact modulo `Γ` outside them. -/
 theorem CuspSystem.isGLB_l1 {Γ S : Type} [Group Γ] [MulAction Γ S] [MulAction Γ H3] {φ : Γ → SL2}
     {pt : S → Option ℂ} {κ : S → ℝ} (h : CuspSystem φ pt κ)
     (hfree : ∀ (γ : Γ) (y : H3), γ • y = y → γ = 1)
-    {M : Type} [TopologicalSpace M] [T2Space M] {p : C(H3, M)} (hc : IsCoveringMap p)
-    (hs : Function.Surjective p) (hp : ∀ y y', p y = p y' ↔ ∃ γ : Γ, γ • y = y')
-    {F : Set H3} (hF : MeasurableSet F) (hfF : H3.vol F ≠ ⊤) (hFc : ∀ y, ∃ γ : Γ, γ • y ∈ F)
+    (hd : ∀ r : ℝ, {γ : Γ | dist basePt (γ • basePt) ≤ r}.Finite)
     {z : C ℝ S 4} (hz : d ℝ S 3 z ∈ rel ℝ Γ S 3) :
     IsGLB (l1 '' {c : C ℝ S 4 | c - z ∈ bd ℝ Γ S 4})
       (|Finsupp.linearCombination ℝ (fun s : Fin 4 → S => iVol (pt ∘ s)) z| /
@@ -74,17 +74,20 @@ theorem CuspSystem.isGLB_l1 {Γ S : Type} [Group Γ] [MulAction Γ S] [MulAction
   -- the hypotheses of the general theorem
   haveI : IsIsometricSMul Γ H3 := ⟨fun γ => Isometry.of_dist_eq fun y y' => by
     rw [← h.act, ← h.act, dist_smulH]⟩
-  have hinj : ∀ y, ∃ r > 0, InjOn p (Metric.ball y r) := fun y => by
-    obtain ⟨e, hy, he⟩ := hc.isLocalHomeomorph y
-    obtain ⟨r, hr, hb⟩ := Metric.isOpen_iff.1 e.open_source y hy
-    exact ⟨r, hr, (he ▸ e.injOn).mono hb⟩
+  -- the quotient, and a set of finite volume that meets every orbit
+  obtain ⟨hT2, hcov⟩ := MathlibExt.CuspChains.isCoveringMap_of_finite_dist_le hfree hd
+  let p : C(H3, Quotient (MulAction.orbitRel Γ H3)) := ⟨Quotient.mk _, continuous_quot_mk⟩
+  have hc : IsCoveringMap p := hcov
+  have hs : Function.Surjective p := Quotient.mk_surjective
+  have hp : ∀ y y', p y = p y' ↔ ∃ γ : Γ, γ • y = y' := fun y y' =>
+    eq_comm.trans (Quotient.eq.trans (MulAction.orbitRel_apply.trans MulAction.mem_orbit_iff))
+  obtain ⟨F, hF, hfF, hFc⟩ := h.exists_finite_volume
   haveI : Countable Γ := by
     have hu : (univ : Set Γ) = ⋃ n : ℕ, {γ : Γ | dist basePt (γ • basePt) ≤ n} := by
       ext γ
       simpa using exists_nat_ge (dist basePt (γ • basePt))
     refine countable_univ_iff.1 (hu ▸ countable_iUnion fun n => ?_)
-    exact (MathlibExt.Smearing.finite_dist_le hinj (fun γ y => ((hp y _).2 ⟨γ, rfl⟩).symm) hfree
-      basePt n).countable
+    exact (hd n).countable
   haveI : Countable S := by
     have hu : (univ : Set S) = ⋃ n : ℕ, {c | ∃ y ∈ Metric.closedBall basePt (n : ℝ),
         horo (cuspVec pt κ c) y < 0} := by

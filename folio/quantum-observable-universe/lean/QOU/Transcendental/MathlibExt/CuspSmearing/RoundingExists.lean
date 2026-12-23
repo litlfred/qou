@@ -17,6 +17,8 @@ Then the equivariant map `κ` from points to cusps of `Horo.exists_cuspMap` is a
 an element of `Γ` moves them into a fixed compact set, on which `κ` takes finitely many values. The set
 of `g` that round `v` to a tuple `s` that is not constant has disjoint translates under `Γ`, so its
 measure is at most the covolume.
+
+Archimedean step: T3 Horo.exists_rounding
 -/
 
 set_option autoImplicit false

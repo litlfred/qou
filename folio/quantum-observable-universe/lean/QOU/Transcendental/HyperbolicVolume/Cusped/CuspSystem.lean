@@ -14,6 +14,8 @@ compact modulo `Γ`. This is the thick-thin decomposition of a hyperbolic 3-mani
 
 Then distinct cusps have distinct ideal points, and the signed distances to the horoballs form a system
 of disjoint horoballs in the sense of `MathlibExt.CuspChains.Horo`.
+
+Archimedean step: T3 CuspSystem.toHoro
 -/
 
 set_option autoImplicit false

@@ -12,6 +12,8 @@ them (`Horo`). There is a `Γ`-equivariant Borel map `κ` from `Y` to the cusps 
 of `c` to `c`, such that every `y` is at bounded distance from the horoball of `κ y`, and `κ` takes
 finitely many values on compact sets. Inside the horoballs there is no choice; outside use an
 equivariant map to `Γ`, applied to one cusp.
+
+Archimedean step: T3 Horo.exists_cuspMap
 -/
 
 set_option autoImplicit false

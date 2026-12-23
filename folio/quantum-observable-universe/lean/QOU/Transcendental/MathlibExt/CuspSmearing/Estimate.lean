@@ -20,6 +20,8 @@ cusp tuples with `F w ≥ V₀ ‖w‖` and `F w > 0` (`exists_smeared_cycle`).
 **Why.** Smear `v`. Where `g p` is not deep in a horoball, `F ≥ V₀`. The set of `g` for which `g p`
 is deeper than `r` is small modulo `Γ` for large `r`, as the covolume is finite, while the rest does
 not become small.
+
+Archimedean step: T3 exists_smeared_cycle
 -/
 
 set_option autoImplicit false
