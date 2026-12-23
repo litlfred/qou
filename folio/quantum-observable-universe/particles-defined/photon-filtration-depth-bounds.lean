@@ -1,5 +1,4 @@
 import QOU.StandardModel.PhotonStoppingDepth
-import QOU.StandardModel.PhotonStoppingDepthExact
 
 /-!
 # `prop:photon-filtration-depth-bounds` — the lower bound from Coxeter length

@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 open Filter Topology
 
-namespace QOU.InfiniteLadderScreen
+namespace MathlibExt.InfiniteLadderScreen
 
 /-- **The infinite ladder.** -/
 theorem infinite_ladder_screen :
@@ -66,4 +66,4 @@ theorem infinite_ladder_screen :
     rw [abs_mul, abs_pow, mul_pow, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right (hc k) (by positivity)
 
-end QOU.InfiniteLadderScreen
+end MathlibExt.InfiniteLadderScreen

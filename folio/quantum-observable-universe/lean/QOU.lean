@@ -3468,7 +3468,6 @@ import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonModeNorm
 import QOU.StandardModel.PhotonStoppingDepth
-import QOU.StandardModel.PhotonStoppingDepthExact
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading
 import QOU.StandardModel.PhotonU1NeutralCut

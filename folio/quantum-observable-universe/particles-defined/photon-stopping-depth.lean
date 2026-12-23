@@ -1,4 +1,4 @@
-import QOU.StandardModel.PhotonStoppingDepthExact
+import QOU.StandardModel.PhotonStoppingDepth
 
 /-!
 # `prop:photon-stopping-depth` — the photon stopping depth is `⌊n²/4⌋`
