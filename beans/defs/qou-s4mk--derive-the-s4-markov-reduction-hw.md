@@ -2,7 +2,7 @@
 # qou-s4mk
 $schema: bean/1.0.0
 title: 'Derive hw (tau mod h is the S_4 Markov trace) in HeckeTraceCommutator from Markov axioms'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -18,3 +18,7 @@ tau-bar is a class function (cyclic); evaluate on the cycle-type representatives
 Markov property. Only 8 words of length 6 are used in the proof.
 
 2026-12-23: claimed by the thread "Prove the Wulff stiffness limit" (session_01Qmmkt8B5tfg6onU4LmB8aA).
+
+## Done
+
+PR 18079 merged 2026-12-23: `markov_trace_cycles` (every n, any commutative ring) and the S4 corollary `trace_brunnian4_exact_markov`.
