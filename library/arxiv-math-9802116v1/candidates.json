@@ -288,11 +288,11 @@
    "claim_id": "arxiv-math-9802116v1#proposition:3.6",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Simple.lean:isSimpleRing_of_isStrongInvolution",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Simple.lean:isSimpleRing_iff_of_isStrongInvolution",
     "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Simple.lean:idealEquivOfAltercommutative"
    ],
    "needs_lean_proof": false,
-   "lean_note": "Proved for any diagonal strong involution and finite or infinite G. Over a commutative ring in which 2 and |G| - 2 are units, the two-sided ideals are the ideals of the base ring.",
+   "lean_note": "Proved for any diagonal strong involution and finite or infinite G. Over a commutative ring in which 2 and |G| - 2 are units, the two-sided ideals are the ideals of the base ring, and the algebra is simple if and only if the ring is a field.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
@@ -320,7 +320,7 @@
    "lean_decls": [
     "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:euclidean_mul_iff",
     "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:alternative_of_euclidean",
-    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:isSimpleRing_of_euclidean",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:isSimpleRing_iff_of_euclidean",
     "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:normForm_mul_iff"
    ],
    "needs_lean_proof": false,
@@ -622,7 +622,7 @@
    "claim_id": "arxiv-math-9802116v1#proposition:5.3",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_isSimpleRing",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_isSimpleRing_iff",
     "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_not_assoc",
     "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_comm",
     "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_altercommutative",
@@ -656,11 +656,11 @@
    "lean_status": "proved-here",
    "lean_decls": [
     "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean:diagSign_zmod",
-    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean:diagSign_isSimpleRing",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean:diagSign_isSimpleRing_iff",
     "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean:diagSign_not_assoc"
    ],
    "needs_lean_proof": false,
-   "lean_note": "Proved for every group with an element y such that y^2 and y^3 are not 1, over a field with 2 not 0.",
+   "lean_note": "Proved for every group with an element y such that y^2 and y^3 are not 1, over a commutative ring in which 2 is a unit: the two-sided ideals are the ideals of the ring, and the algebra is simple if and only if the ring is a field.",
    "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
