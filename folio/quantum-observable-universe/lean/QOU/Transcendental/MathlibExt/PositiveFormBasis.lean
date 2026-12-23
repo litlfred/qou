@@ -17,14 +17,16 @@ namespace MathlibExt.PositiveFormBasis
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {B : LinearMap.BilinForm ℝ V}
 
-/-- **A positive definite form has an orthonormal basis.** -/
+/-- **A positive definite form has an orthonormal basis**, obtained from an orthogonal basis by
+division by the lengths. -/
 theorem exists_basis [FiniteDimensional ℝ V] (hB : ∀ x y, B x y = B y x)
     (hpos : ∀ x, x ≠ 0 → 0 < B x x) :
-    ∃ b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V, ∀ i j, B (b i) (b j) = if i = j then 1 else 0 := by
+    ∃ v b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V, (∀ i, b i = (√(B (v i) (v i)))⁻¹ • v i) ∧
+      ∀ i j, B (b i) (b j) = if i = j then 1 else 0 := by
   have : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero
   obtain ⟨v, hv⟩ := LinearMap.BilinForm.exists_orthogonal_basis (B := B) ⟨hB⟩
   have hr (i) : 0 < (√(B (v i) (v i)))⁻¹ := inv_pos.2 (Real.sqrt_pos.2 (hpos _ (v.ne_zero i)))
-  refine ⟨v.isUnitSMul fun i => (hr i).ne'.isUnit, fun i j => ?_⟩
+  refine ⟨v, v.isUnitSMul fun i => (hr i).ne'.isUnit, fun i => v.isUnitSMul_apply _ i, fun i j => ?_⟩
   rw [Module.Basis.isUnitSMul_apply, Module.Basis.isUnitSMul_apply, map_smul, map_smul,
     LinearMap.smul_apply, smul_eq_mul, smul_eq_mul]
   split_ifs with h
