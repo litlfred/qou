@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/separable-algebras-level-k-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/separable-algebras-level-k-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1d5387234679",
+          "ts": "7f3c4e81f664"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "3502d72862390793edd16b6bb7f732de1bf3cd9c",
+        "evidence": "Read against typeD, typeD_obj, OrderTwo.*, braiding_eq_id, ptrR_braiding, kirillovOstrik_list_of_twist",
+        "notes": "Statement and proof steps match the Lean; E6, E8 existence stays cited"
+      }
+    ]
+  }
+}

@@ -205,7 +205,9 @@ waiting for the user to prompt. Walk the priority order:
    - **Sidecar staleness** — any block where either:
      (a) the SHA-256 prefix of the current `.md` / `.ts` / `.lean`
      file content differs from the value stored under
-     `source_hashes.{md,ts,lean}` in the `.qa.json`, OR
+     `criteria.<crit>[-1].field_hash.{md,ts,lean}` in the `.qa.json`
+     (not the top-level `source_hashes`, which can lag behind entries
+     that are current), OR
      (b) the SHA-256 prefix of the current checker script
      (e.g. `content/pipeline/qa-checkers-extended.ts`) differs
      from the `criteria.<crit>[-1].reviewer.script_hash` value

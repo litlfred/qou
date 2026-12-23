@@ -29,7 +29,7 @@ Kazhdan–Lusztig data has the shape of a bar-even Laurent polynomial with
 **non-negative** coefficients in the basis `{1} ∪ {q^k + q^{−k}}`. This file
 proves the structural fact that settles that whole family.
 
-## What this file proves (sorry-free, any ordered field)
+## What this file proves (sorry-free, any ordered commutative ring, `q` a unit)
 
 1. `two_le_pair` — `2 ≤ x + x⁻¹` for `0 < x` (AM–GM).
 2. `positiveDressing_ge_classical` — a non-negative bar-even Laurent
@@ -43,7 +43,7 @@ proves the structural fact that settles that whole family.
    `w := q + q⁻¹ − 2`.
 5. `offConstant_weight_le` (capstone for the `F_Bor` slot) — if a normalised
    positive dressing `g` (classical value `N > 0`) moves its slot by at most
-   `t`, i.e. `g − 1 ≤ t`, then its off-constant weight fraction
+   `t`, i.e. `g − 1 ≤ t` (stated as `g·N ≤ (1 + t)·N`, with no division), then its off-constant weight fraction
    `ρ := 2 Σ cᵢ / N` satisfies `ρ · w ≤ 2 t`. At the pin
    (`w ≈ 0.0109`, `t ≈ 2.42e-7`) that is `ρ ≤ 4.4e-5`: the dressing would
    have to be the constant `1` up to a weight of 1 part in 22 500.
@@ -67,61 +67,58 @@ import Mathlib.Tactic
 
 namespace QOU.BraidKnot.MuPPositiveDressingNoGo
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- AM–GM on a bar pair: `2 ≤ x + x⁻¹` for `0 < x`. -/
-theorem two_le_pair {x : K} (hx : 0 < x) : 2 ≤ x + x⁻¹ := by
-  have hxne : x ≠ 0 := ne_of_gt hx
-  have key : x + x⁻¹ - 2 = (x - 1) ^ 2 / x := by
-    field_simp
-    ring
-  have : 0 ≤ (x - 1) ^ 2 / x := div_nonneg (sq_nonneg _) hx.le
-  linarith
+theorem two_le_pair {x : K} (hu : IsUnit x) (hx : 0 < x) : 2 ≤ x + Ring.inverse x := by
+  have e := Ring.mul_inverse_cancel x hu
+  have h : 0 ≤ x * (x + Ring.inverse x - 2) := by nlinarith [sq_nonneg (x - 1)]
+  linarith [nonneg_of_mul_nonneg_right h hx]
 
 /-- **Positive bar-even dressings are bounded below by their classical value.**
 For non-negative coefficients `c i` and arbitrary exponents `e i`,
 `c₀ + 2 Σ cᵢ ≤ c₀ + Σ cᵢ (q^{eᵢ} + q^{−eᵢ})` at every `q > 0`. -/
 theorem positiveDressing_ge_classical {ι : Type*} (s : Finset ι) (c : ι → K)
-    (e : ι → ℕ) (c₀ : K) {q : K} (hq : 0 < q) (hc : ∀ i ∈ s, 0 ≤ c i) :
-    c₀ + 2 * ∑ i ∈ s, c i ≤ c₀ + ∑ i ∈ s, c i * (q ^ e i + (q ^ e i)⁻¹) := by
-  have hterm : ∀ i ∈ s, 2 * c i ≤ c i * (q ^ e i + (q ^ e i)⁻¹) := by
+    (e : ι → ℕ) (c₀ : K) {q : K} (hu : IsUnit q) (hq : 0 < q) (hc : ∀ i ∈ s, 0 ≤ c i) :
+    c₀ + 2 * ∑ i ∈ s, c i ≤ c₀ + ∑ i ∈ s, c i * (q ^ e i + Ring.inverse (q ^ e i)) := by
+  have hterm : ∀ i ∈ s, 2 * c i ≤ c i * (q ^ e i + Ring.inverse (q ^ e i)) := by
     intro i hi
-    have h2 := two_le_pair (pow_pos hq (e i))
+    have h2 := two_le_pair (hu.pow (e i)) (pow_pos hq (e i))
     nlinarith [hc i hi]
   have hsum := Finset.sum_le_sum hterm
   rw [← Finset.mul_sum] at hsum
   linarith
 
 /-- For `1 ≤ q` and `1 ≤ k`, the bar pair grows with the exponent:
-`q + q⁻¹ ≤ q^k + q^{−k}`. -/
-theorem pair_mono {q : K} (hq : 1 ≤ q) {k : ℕ} (hk : 1 ≤ k) :
-    q + q⁻¹ ≤ q ^ k + (q ^ k)⁻¹ := by
+`q + Ring.inverse q ≤ q^k + q^{−k}`. -/
+theorem pair_mono {q : K} (hu : IsUnit q) (hq : 1 ≤ q) {k : ℕ} (hk : 1 ≤ k) :
+    q + Ring.inverse q ≤ q ^ k + Ring.inverse (q ^ k) := by
   have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq
-  set x := q ^ k with hxdef
-  have hqx : q ≤ x := by
-    have := pow_le_pow_right₀ hq hk
-    simpa [hxdef] using this
-  have hx0 : 0 < x := lt_of_lt_of_le hq0 hqx
-  have hxq1 : 1 ≤ x * q := by nlinarith
-  have key : x + x⁻¹ - (q + q⁻¹) = (x - q) * (x * q - 1) / (x * q) := by
-    field_simp
-    ring
-  have : 0 ≤ (x - q) * (x * q - 1) / (x * q) :=
-    div_nonneg (mul_nonneg (by linarith) (by linarith)) (by positivity)
-  linarith
+  have hqx : q ≤ q ^ k := by simpa using pow_le_pow_right₀ hq hk
+  have hx0 : 0 < q ^ k := lt_of_lt_of_le hq0 hqx
+  have hxq1 : 1 ≤ q ^ k * q := by nlinarith
+  have e := Ring.mul_inverse_cancel q hu
+  have e' := Ring.mul_inverse_cancel _ (hu.pow k)
+  -- `x q ((x + x⁻¹) - (q + q⁻¹)) = (x - q)(x q - 1)` with `x = q ^ k`
+  have h : 0 ≤ (q ^ k * q) * (q ^ k + Ring.inverse (q ^ k) - (q + Ring.inverse q)) := by
+    have : (q ^ k * q) * (q ^ k + Ring.inverse (q ^ k) - (q + Ring.inverse q))
+        = (q ^ k - q) * (q ^ k * q - 1) := by linear_combination q * e' - q ^ k * e
+    rw [this]
+    exact mul_nonneg (by linarith) (by linarith)
+  linarith [nonneg_of_mul_nonneg_right h (mul_pos hx0 hq0)]
 
 /-- **Excess bound.** For `1 ≤ q` and every exponent `≥ 1`, a non-negative
 dressing exceeds its classical value by at least `(Σ cᵢ) · w`,
-`w = q + q⁻¹ − 2`. -/
+`w = q + Ring.inverse q − 2`. -/
 theorem positiveDressing_excess_ge {ι : Type*} (s : Finset ι) (c : ι → K)
-    (e : ι → ℕ) {q : K} (hq : 1 ≤ q) (hc : ∀ i ∈ s, 0 ≤ c i)
+    (e : ι → ℕ) {q : K} (hu : IsUnit q) (hq : 1 ≤ q) (hc : ∀ i ∈ s, 0 ≤ c i)
     (he : ∀ i ∈ s, 1 ≤ e i) :
-    (∑ i ∈ s, c i) * (q + q⁻¹ - 2)
-      ≤ ∑ i ∈ s, c i * (q ^ e i + (q ^ e i)⁻¹) - 2 * ∑ i ∈ s, c i := by
-  have hterm : ∀ i ∈ s, c i * (q + q⁻¹ - 2) ≤
-      c i * (q ^ e i + (q ^ e i)⁻¹) - 2 * c i := by
+    (∑ i ∈ s, c i) * (q + Ring.inverse q - 2)
+      ≤ ∑ i ∈ s, c i * (q ^ e i + Ring.inverse (q ^ e i)) - 2 * ∑ i ∈ s, c i := by
+  have hterm : ∀ i ∈ s, c i * (q + Ring.inverse q - 2) ≤
+      c i * (q ^ e i + Ring.inverse (q ^ e i)) - 2 * c i := by
     intro i hi
-    have h := pair_mono hq (he i hi)
+    have h := pair_mono hu hq (he i hi)
     nlinarith [hc i hi]
   have hsum := Finset.sum_le_sum hterm
   rw [← Finset.sum_mul, Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum
@@ -131,30 +128,13 @@ theorem positiveDressing_excess_ge {ι : Type*} (s : Finset ι) (c : ι → K)
 constant term `c₀` have classical value `N = c₀ + 2 Σ cᵢ > 0`, so that the
 normalised dressing is `g = D / N` with `g = 1` at `q = 1`. If `g − 1 ≤ t`
 at some `q ≥ 1`, then the off-constant weight fraction `ρ = 2 Σ cᵢ / N`
-obeys `ρ · w ≤ 2 t`, `w = q + q⁻¹ − 2`. -/
+obeys `ρ · w ≤ 2 t`, `w = q + Ring.inverse q − 2`. -/
 theorem offConstant_weight_le {ι : Type*} (s : Finset ι) (c : ι → K)
-    (e : ι → ℕ) (c₀ : K) {q t : K} (hq : 1 ≤ q) (hc : ∀ i ∈ s, 0 ≤ c i)
-    (he : ∀ i ∈ s, 1 ≤ e i) (hN : 0 < c₀ + 2 * ∑ i ∈ s, c i)
-    (hmove : (c₀ + ∑ i ∈ s, c i * (q ^ e i + (q ^ e i)⁻¹)) /
-        (c₀ + 2 * ∑ i ∈ s, c i) - 1 ≤ t) :
-    (2 * ∑ i ∈ s, c i) / (c₀ + 2 * ∑ i ∈ s, c i) * (q + q⁻¹ - 2) ≤ 2 * t := by
-  set N := c₀ + 2 * ∑ i ∈ s, c i with hNdef
-  set S := ∑ i ∈ s, c i with hSdef
-  set D := ∑ i ∈ s, c i * (q ^ e i + (q ^ e i)⁻¹) with hDdef
-  have hex := positiveDressing_excess_ge s c e hq hc he
-  rw [← hSdef, ← hDdef] at hex
-  -- `(c₀ + D)/N − 1 = (D − 2S)/N`
-  have hrw : (c₀ + D) / N - 1 = (D - 2 * S) / N := by
-    rw [div_sub_one hN.ne']
-    congr 1
-    rw [hNdef]
-    ring
-  rw [hrw] at hmove
-  have h1 : S * (q + q⁻¹ - 2) / N ≤ (D - 2 * S) / N :=
-    div_le_div_of_nonneg_right hex hN.le
-  have h2 : (2 * S) / N * (q + q⁻¹ - 2) = 2 * (S * (q + q⁻¹ - 2) / N) := by
-    field_simp
-  rw [h2]
-  linarith
+    (e : ι → ℕ) (c₀ : K) {q t : K} (hu : IsUnit q) (hq : 1 ≤ q) (hc : ∀ i ∈ s, 0 ≤ c i)
+    (he : ∀ i ∈ s, 1 ≤ e i)
+    (hmove : c₀ + ∑ i ∈ s, c i * (q ^ e i + Ring.inverse (q ^ e i)) ≤
+        (1 + t) * (c₀ + 2 * ∑ i ∈ s, c i)) :
+    (2 * ∑ i ∈ s, c i) * (q + Ring.inverse q - 2) ≤ 2 * t * (c₀ + 2 * ∑ i ∈ s, c i) := by
+  linarith [positiveDressing_excess_ge s c e hu hq hc he]
 
 end QOU.BraidKnot.MuPPositiveDressingNoGo
