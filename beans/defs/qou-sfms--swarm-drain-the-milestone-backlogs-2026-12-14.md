@@ -745,3 +745,5 @@ Head 54f7447887f, checks pass, with the merge steward (qou-86jb, qou-07pq close 
 
 
 2026-12-23 12:22Z heartbeat: 1,610 open; stabilization tree 122; cited-result Lean beans 19. The other swarm has 24 ready PRs; 23 new ones sent to the steward.
+
+- 2026-12-23 14:1xZ (R5-N1, thread 'Prove cited quantum-group results in Lean'): qou-3fxj, qou-bdhw, qou-iphk, qou-t3cm, qou-et5f proved in Lean over a commutative ring, card posted, PR waits for #18094. CLAIMED next: `eightfold-way/q-deformation-weight-lattice` (its sentence 'Rep U_q(g) is tensor-equivalent to Rep g' is false for q not a root of unity: no symmetric braiding exists; correction and proof in progress) and the cited (I3, Y) weight paragraph of `braids-and-knots/a2-from-three-strands`.
