@@ -525,6 +525,9 @@ import MathlibExt.AffineRelativeChains
 import MathlibExt.TripleChains
 import MathlibExt.StereographicCaps
 import MathlibExt.SingularSphere
+import MathlibExt.SphereCoveringLift
+import MathlibExt.SplitSphereEssential
+import MathlibExt.SplitSphereCover
 import MathlibExt.LocalHomology
 import MathlibExt.ManifoldLocalHomology
 import MathlibExt.SingularSphereBase
