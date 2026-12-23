@@ -1357,9 +1357,6 @@
   "QOU/Core/MilnorK/FiniteExtension.lean": {
    "stage": 4
   },
-  "QOU/Core/MilnorK/FunctionRealisation.lean": {
-   "stage": 3
-  },
   "QOU/Core/MilnorK/PluckerTameSymbol.lean": {
    "stage": 4
   },
