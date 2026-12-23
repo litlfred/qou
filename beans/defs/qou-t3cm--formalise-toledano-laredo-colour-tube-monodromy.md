@@ -130,3 +130,11 @@ Layer sizes (lines of Lean): polynomials and minors in a matrix 2,900 (`BraidKno
 Done-when (1) and (2) are met once the PR merges. For (3), only the strand compatibility of the intertwiner is left in conj:colour-tube-monodromy-braided.
 
 Strangler debt (owner's rule of 2026-12-23, "If a proof is over a field, reprove COMMRING r"): reproved over a commutative ring, with weakest hypotheses: weight decomposition of sl_2- and gl_n-modules (any finitely generated module over a ring that contains Q), weight projections, generic rows modules (q^r - 1 units), minors, divided powers, formal extension and intertwining. Still over a field: `MatrixPrimitive`, `RowsSeparate`, `RowsComparison`, `SymmetricRange`, `InjectiveIntertwiner`, `QuantumCasimir/Comparison`. For these the statement over a general ring is false for torsion modules (R/I with trivial action has no nonzero map to a free module over a domain R); the candidate true form is for submodules of free modules over a ring that contains Q.
+
+## 2026-12-23 (later) — split into single-theorem analytic files; debt 0
+
+On the local branch (backup: `/mnt/project-files/quantum-group-lane/t3cm-wip/rmatrix-local.bundle`), merged with main 4e4e70b88f: every affected module compiles, the 14 strangler ratchets and the KG check pass. The per-theorem transcendental debt of the new analytic files went from 66 to 0: 23 files were split into one theorem each, and their algebra moved out to files over a commutative ring (`MathlibExt/Intertwiner`, `QOU/BraidsAndKnots/CasimirRest`, `BraidedResiduesCommute`, `BraidKnotOctonion/LusztigOneRows`, `GlBaseChange`, `LusztigPowerSeries`, `GlWeightRanks`).
+
+Commutative-ring rule, second pass: the reflection invariance of weight ranks (`finrank_reflection`) now holds for finitely generated modules over any nontrivial commutative ring in which the quantum integers [m], m nonzero, are units; the weight ranks of a tensor product (`finrank_tensorOf`) for free modules of finite rank over a principal ideal domain of characteristic 0. What stays over a field, with the reason, is listed in `docs/audits/base-ring-exceptions.json`.
+
+Next: owner card (open and merge), once PR #18094 is on main and the branch is free.
