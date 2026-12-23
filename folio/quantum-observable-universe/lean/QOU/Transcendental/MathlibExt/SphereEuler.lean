@@ -4,9 +4,9 @@ import QOU.Transcendental.MathlibExt.SimplicialComplexEuler
 /-!
 # The Euler characteristic of a sphere
 
-Over a field `k` (any ring simple as a module over itself), the unit sphere `Sⁿ` of `ℝⁿ⁺¹` has
-finite singular homology and Euler characteristic `1 + (-1)ⁿ` (`euler_sphere`): `2` for even
-`n` and `0` for odd `n`.
+Over a commutative Artinian ring `k`, the unit sphere `Sⁿ` of `ℝⁿ⁺¹` has finite singular
+homology and Euler characteristic `ℓ(k) · (1 + (-1)ⁿ)` (`euler_sphere`), with `ℓ(k)` the length
+of `k`; over a field this is `2` for even `n` and `0` for odd `n`.
 
 **Why.** `Sⁿ` is homeomorphic to the boundary of the `(n + 1)`-simplex
 (`MathlibExt.SimplexBoundarySphere.nonempty_homeomorph_sphere`), whose Euler characteristic is
@@ -28,13 +28,13 @@ variable (k : Type) [CommRing k]
 
 local notation "χ" => EulerCharExactSequence.eulerChar
 
-/-- **`χ(Sⁿ) = 1 + (-1)ⁿ` in singular homology over a field.** -/
-theorem euler_sphere [IsSimpleModule k k] (n : ℕ) :
+/-- **`χ(Sⁿ) = ℓ(k) · (1 + (-1)ⁿ)` in singular homology over a commutative Artinian ring.** -/
+theorem euler_sphere [IsArtinianRing k] (n : ℕ) :
     FinLen (fullCpx k (singular (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))) ∧ ∃ M,
       Bdd (fullCpx k (singular (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))) M ∧
         ∀ M', M ≤ M' →
           χ (fullCpx k (singular (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))) M' =
-            1 + (-1) ^ n := by
+            EulerCharExactSequence.len (k := k) k * (1 + (-1) ^ n) := by
   obtain ⟨e⟩ := MathlibExt.SimplexBoundarySphere.nonempty_homeomorph_sphere n
   obtain ⟨f, M, b, h⟩ :=
     MathlibExt.SimplicialComplexEuler.euler_simplicial k (MathlibExt.SphereFaceCount.properFaces n)

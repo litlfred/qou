@@ -15,10 +15,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
 from experimental_constants import M_E_MEV  # noqa: E402
-from q_parameter import Q
-
-q = Q
-hbar_q = 1.0 - 1.0 / q
 
 # Dressed quark masses (MeV) are INPUTS. The constants 311.10 / 312.39 that
 # stood here were chosen under the retired convention-C pair formula to
@@ -149,7 +145,7 @@ elements = [
 ]
 
 print()
-print(f"  Substrate: q = {q}")
+print(f"  Substrate: q = {_Q_MP}")
 print(f"  Nucleon masses: m_p = {m_p:.3f} MeV,  m_n = {m_n:.3f} MeV")
 print(f"  Electron: m_e = {m_e:.5f} MeV")
 print(f"  Formula: m(Z,A) = Z·m_p + (A-Z)·m_n - A·(B/A) + Z·m_e")

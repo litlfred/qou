@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T20:56:27.888250+00:00",
-  "commitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
+  "computedAt": "2026-12-23T10:12:21.722552+00:00",
+  "commitSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
   "assertions": [
     {
       "name": "K0_sw_trace_matches_corpus_on_free_word",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 27,
   "computation": "bond-rules-length-bound-A2",
   "scriptFile": "bond_rules_length_bound_probe.py",
-  "scriptHash": "3020a35c398d",
-  "scriptCommitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
+  "scriptHash": "0a35be01c2d5",
+  "scriptCommitSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,

@@ -10,7 +10,6 @@ export default proposition({
   proofs: ["prf:q-rogers-pentagon-archimedean"],
   uses: [
     "def:q-dilogarithm",
-    "rem:pre-tau-vs-post-tau",
   ],
   cites: ["rogers1907", "abel1826", "lewin1981"],
   computation: {
