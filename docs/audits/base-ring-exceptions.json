@@ -1454,23 +1454,6 @@
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/MassTheory/RacahSchultenGordonBoundary.lean": {
-   "field-class": 2,
-   "pr": "#11537",
-   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file closes the field engine at the boundary rows; the field statement qSchultenGordon_holds is the input the transfer evaluates at the generic point"
-  },
-  "QOU/MassTheory/RacahSchultenGordonHalf.lean": {
-   "field-class": 2,
-   "field-tactic": 30,
-   "pr": "#11537",
-   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the half-step part of the field engine that only checks the q-Zeilberger certificate by field_simp, used once at the generic point"
-  },
-  "QOU/MassTheory/RacahSchultenGordonProof.lean": {
-   "field-class": 5,
-   "field-tactic": 2,
-   "pr": "#11537",
-   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the field engine that only checks the q-Zeilberger certificate (division by [n] and q-q^-1), used once at the generic point"
-  },
   "QOU/MassTheory/TetraplecticNahmQuadraticClassification.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep final batch)",
@@ -2763,6 +2746,26 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
    "reason": "Hand-reviewed 2026-12-23: finitely many maps to the modules of polynomials separate the vectors of a finite-dimensional module. It uses complete reducibility and a descending chain of subspaces."
+  },
+  "MathlibExt/CategoryTheory/Linear/Regular.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: one section, decomposition into indecomposables with multiplicities. Induction on the dimension of End, and Schur's lemma, which needs an algebraically closed field. Direct sums and generalised inverses are over a commutative ring."
+  },
+  "HeckeTemperleyLieb/FusionGraphOfFunctor.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the graph of multiplicities of a self-adjoint functor. Multiplicities are dimensions of Hom spaces, and their symmetry is Schur's lemma over an algebraically closed field."
+  },
+  "HeckeTemperleyLieb/KirillovOstrikEveryLevel.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the classification is stated by dimensions of Hom spaces and uses the graph of multiplicities, so it needs an algebraically closed field. The combinatorics of the graphs is over the integers."
+  },
+  "HeckeTemperleyLieb/KirillovOstrikTypeD.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the statement in terms of dimensions of Hom spaces. The construction is over any commutative ring in OrderTwoAlgebra.lean and TLGluedTypeD.lean."
   },
   "BraidKnotOctonion/Topology/PL/Seifert/ColourSystem.lean": {
    "field-class": 1,
