@@ -82,8 +82,8 @@ theorem Tet.shrink (h : Tet S a b u v) (hL' : L'.IsBraided)
   have r3 : 0 < turn (pt u v κ) (pt u v (1 - κ)) := by
     rw [turn_pt]; exact mul_pos (by linarith) h2
   refine ⟨bc a b u v H, H0, H1, fun ρ hρ hρ' => ?_⟩
-  set P : Fin 4 → ℝ := sc H ρ (nu κ) with hP
-  set Q : Fin 4 → ℝ := sc H ρ (nu (1 - κ)) with hQ
+  set P : Fin 4 → ℝ := mixBary H ρ (nu κ) with hP
+  set Q : Fin 4 → ℝ := mixBary H ρ (nu (1 - κ)) with hQ
   have eP : (1 - ρ) • bc a b u v H + ρ • pt u v κ = bc a b u v P := by rw [hP, bc_sc, bc_nu]
   have eQ : (1 - ρ) • bc a b u v H + ρ • pt u v (1 - κ) = bc a b u v Q := by rw [hQ, bc_sc, bc_nu]
   rw [eP, eQ]
@@ -108,7 +108,7 @@ theorem Tet.shrink (h : Tet S a b u v) (hL' : L'.IsBraided)
     refine ⟨(1 - ρ) * H 0, (1 - ρ) * H 1, (1 - ρ) * H 2 + ρ * (1 - κ), (1 - ρ) * H 3 + ρ * κ,
       (1 - ρ) * H 2 + ρ * κ, (1 - ρ) * H 3 + ρ * (1 - κ), m 0, m 1, by nlinarith, by nlinarith,
       by linarith [m 2], by linarith [m 3], ?_, ?_⟩ <;> funext i <;> fin_cases i <;>
-        simp [hP, hQ, sc, nu]
+        simp [hP, hQ, mixBary, nu]
   rw [cP] at t1 t2 bP ⊢
   rw [cQ] at t3 t4 bQ ⊢
   clear_value P Q

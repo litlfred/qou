@@ -162,7 +162,7 @@ variable (h : Tied M σ d D s t m S a b c e μ κ ν P N O)
 include h
 
 /-- The strands that pass half-plane `0` away from the crossing do not meet it. -/
-lemma disjoint_near {p : Fin (n + 1)} {k : ℕ} (hk : k = 0 ∨ k = M - 1) (hn : ¬ Near M σ s t p k) :
+lemma disjoint_near {p : Fin (n + 1)} {k : ℕ} (hk : k = 0 ∨ k = M - 1) (hn : ¬ NearPass M σ s t p k) :
     Disjoint (convexHull ℝ {angVert d D p k, passNext M σ (angVert d D) p k,
       passNext M σ (angVert d D) p k}) (convexHull ℝ {a, b, c, e, m}) := by
   have hM := h.ang.three
@@ -230,7 +230,7 @@ theorem exists_spread : ∃ (D' : Fin (n + 1) → ℕ → ℝ × ℝ) (S' : Set 
   have hK : IsClosed (convexHull ℝ ({a, b, c, e, m} : Set (Fin 3 → ℝ))) :=
     (Set.toFinite _).isCompact_convexHull.isClosed
   have ev1 : ∀ᶠ θ in 𝓝 (0 : ℝ), ∀ (p : Fin (n + 1)) (i : Bool),
-      ¬ Near M σ s t p (if i then 0 else M - 1) →
+      ¬ NearPass M σ s t p (if i then 0 else M - 1) →
       Disjoint (convexHull ℝ {angVert d (spread D s t θ) p (if i then 0 else M - 1),
         passNext M σ (angVert d (spread D s t θ)) p (if i then 0 else M - 1),
         passNext M σ (angVert d (spread D s t θ)) p (if i then 0 else M - 1)})
@@ -238,7 +238,7 @@ theorem exists_spread : ∃ (D' : Fin (n + 1) → ℕ → ℝ × ℝ) (S' : Set 
     refine Filter.eventually_all.2 fun p => Filter.eventually_all.2 fun i => ?_
     generalize hk : (if i then 0 else M - 1) = k
     have hk' : k = 0 ∨ k = M - 1 := by split_ifs at hk <;> omega
-    by_cases hn : Near M σ s t p k
+    by_cases hn : NearPass M σ s t p k
     · exact Filter.Eventually.of_forall fun _ h => (h hn).elim
     have := ((cV p k (by omega)).prodMk ((cN p k (by omega)).prodMk (cN p k (by omega)))).eventually
       (eventually_disjoint_tri hK (by rw [spread_zero]; exact h.disjoint_near hk' hn))

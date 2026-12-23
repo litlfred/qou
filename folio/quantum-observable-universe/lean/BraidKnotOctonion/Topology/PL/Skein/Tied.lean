@@ -71,13 +71,13 @@ lemma AngData.vert_inj₀ (h : AngData M σ d D) {k : ℕ} (hk : k < M) {p p' : 
 
 variable (M σ s t) in
 /-- The four pieces that start or end at one of the crossing points. -/
-def Near (p : Fin (n + 1)) (k : ℕ) : Prop :=
+def NearPass (p : Fin (n + 1)) (k : ℕ) : Prop :=
   (k = 0 ∧ (p = s ∨ p = t)) ∨ (k = M - 1 ∧ (σ p = s ∨ σ p = t))
 
 variable (M σ d D s t) in
 /-- The other pieces. -/
 def farEdges : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ)) :=
-  {e | ∃ p, ∃ k < M, ¬ Near M σ s t p k ∧ e = (angVert d D p k, passNext M σ (angVert d D) p k)}
+  {e | ∃ p, ∃ k < M, ¬ NearPass M σ s t p k ∧ e = (angVert d D p k, passNext M σ (angVert d D) p k)}
 
 lemma passNext_last {V : Fin (n + 1) → ℕ → Fin 3 → ℝ} (hM : 3 ≤ M) (p : Fin (n + 1)) :
     passNext M σ V p (M - 1) = V (σ p) 0 := by unfold passNext; rw [if_neg (by omega)]
@@ -87,7 +87,7 @@ lemma passNext_zero {V : Fin (n + 1) → ℕ → Fin 3 → ℝ} (hM : 3 ≤ M) (
 
 /-- **Data that agree away from the crossing have the same far edges.** -/
 lemma edges_split (hM : 3 ≤ M)
-    (h : ∀ p k, k < M → ¬ Near M σ s t p k → angVert d D' p k = angVert d D p k ∧
+    (h : ∀ p k, k < M → ¬ NearPass M σ s t p k → angVert d D' p k = angVert d D p k ∧
       passNext M σ' (angVert d D') p k = passNext M σ (angVert d D) p k) :
     angEdges M σ' d D' = insert (angVert d D' (σ.symm s) (M - 1), angVert d D' (σ' (σ.symm s)) 0)
       (insert (angVert d D' s 0, angVert d D' s 1)
@@ -97,7 +97,7 @@ lemma edges_split (hM : 3 ≤ M)
   simp only [mem_insert_iff]
   constructor
   · rintro ⟨p, k, hk, rfl⟩
-    by_cases hn : Near M σ s t p k
+    by_cases hn : NearPass M σ s t p k
     · rcases hn with ⟨rfl, rfl | rfl⟩ | ⟨rfl, h1 | h1⟩
       · exact Or.inr (Or.inl (by rw [passNext_zero hM]))
       · exact Or.inr (Or.inr (Or.inr (Or.inl (by rw [passNext_zero hM]))))
@@ -275,7 +275,7 @@ lemma rest_eq : S = farEdges M σ d D s t := by
   -- none of the four edges is in the rest, nor among the far edges
   have n1 : ∀ x y, x ∈ convexHull ℝ {a, b, c, e, m} → y ∈ convexHull ℝ {a, b, c, e, m} → (x, y) ∉ S :=
     fun x y hx hy hS => T.not_both hS hx hy
-  have n2 : ∀ p k, k < M → Near M σ s t p k → ∀ y, (angVert d D p k, y) ∉ farEdges M σ d D s t := by
+  have n2 : ∀ p k, k < M → NearPass M σ s t p k → ∀ y, (angVert d D p k, y) ∉ farEdges M σ d D s t := by
     rintro p k hk hn y ⟨p', k', hk', hn', e'⟩
     obtain rfl := vert_page h.ang.pos h.ang.sec hk hk' (congrArg hor (congrArg Prod.fst e'))
     obtain rfl := h.ang.vert_inj₀ hk (congrArg Prod.fst e')
@@ -331,7 +331,7 @@ lemma lift_fst : (lift D s m p' k).1 = (D p' k).1 := by
 lemma vert_lift_of (h : ¬ (p' = s ∧ k = 0)) : angVert d (lift D s m) p' k = angVert d D p' k := by
   unfold angVert; rw [lift_of h]
 
-lemma lift_far (hM : 3 ≤ M) (p : Fin (n + 1)) (k : ℕ) (hk : k < M) (hn : ¬ Near M σ s t p k) :
+lemma lift_far (hM : 3 ≤ M) (p : Fin (n + 1)) (k : ℕ) (hk : k < M) (hn : ¬ NearPass M σ s t p k) :
     angVert d (lift D s m) p k = angVert d D p k ∧
       passNext M σ (angVert d (lift D s m)) p k = passNext M σ (angVert d D) p k := by
   have h1 : ¬ (p = s ∧ k = 0) := fun e => hn (Or.inl ⟨e.2, Or.inl e.1⟩)
@@ -341,7 +341,7 @@ lemma lift_far (hM : 3 ≤ M) (p : Fin (n + 1)) (k : ℕ) (hk : k < M) (hn : ¬ 
   · exact vert_lift_of (by omega)
   · exact vert_lift_of fun e => hn (Or.inr ⟨by omega, Or.inl e.1⟩)
 
-lemma smooth_far (hM : 3 ≤ M) (p : Fin (n + 1)) (k : ℕ) (hk : k < M) (hn : ¬ Near M σ s t p k) :
+lemma smooth_far (hM : 3 ≤ M) (p : Fin (n + 1)) (k : ℕ) (hk : k < M) (hn : ¬ NearPass M σ s t p k) :
     angVert d D p k = angVert d D p k ∧
       passNext M (Equiv.swap s t * σ) (angVert d D) p k = passNext M σ (angVert d D) p k := by
   refine ⟨rfl, ?_⟩

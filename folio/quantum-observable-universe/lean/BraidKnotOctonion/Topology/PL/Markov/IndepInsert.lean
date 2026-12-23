@@ -272,7 +272,7 @@ lemma exists_general_mid (hM : 3 ≤ M) (hk₀ : k₀ < M) (ht1 : t < 1) (x₀ :
   have hM0 : 0 < M := by omega
   let P : Fin (m + 1) × Fin (m + 1) → MvPolynomial (Coord m M) ℝ := fun i =>
     C (1 - t) * (X ((i.1, ⟨k₀, hk₀⟩), true) - X ((i.2, ⟨k₀, hk₀⟩), true)) +
-      C t * (X (nx M σ hM0 i.1 ⟨k₀, hk₀⟩, true) - X (nx M σ hM0 i.2 ⟨k₀, hk₀⟩, true))
+      C t * (X (nextPos M σ hM0 i.1 ⟨k₀, hk₀⟩, true) - X (nextPos M σ hM0 i.2 ⟨k₀, hk₀⟩, true))
   have hP : ∀ (x : Coord m M → ℝ) i, eval x (P i) =
       (midD M k₀ t σ (dataOf x) i.1).1 - (midD M k₀ t σ (dataOf x) i.2).1 := fun x i => by
     have hn := fun p => dataOf_next (σ := σ) hM0 x p ⟨k₀, hk₀⟩
@@ -283,8 +283,8 @@ lemma exists_general_mid (hM : 3 ≤ M) (hk₀ : k₀ < M) (ht1 : t < 1) (x₀ :
   have hP0 : ∀ i, i.1 ≠ i.2 → P i ≠ 0 := by
     rintro ⟨p, q⟩ hpq e
     simp only at hpq
-    have a1 : ∀ r, nx M σ hM0 r ⟨k₀, hk₀⟩ ≠ (p, ⟨k₀, hk₀⟩) := fun r h =>
-      nx_ne (σ := σ) hM r ⟨k₀, hk₀⟩ (congrArg Prod.snd h)
+    have a1 : ∀ r, nextPos M σ hM0 r ⟨k₀, hk₀⟩ ≠ (p, ⟨k₀, hk₀⟩) := fun r h =>
+      nextPos_ne (σ := σ) hM r ⟨k₀, hk₀⟩ (congrArg Prod.snd h)
     have := congrArg (eval fun v : Coord m M => if v = ((p, ⟨k₀, hk₀⟩), true) then (1 : ℝ) else 0) e
     simp [P, hpq.symm, a1] at this
     linarith

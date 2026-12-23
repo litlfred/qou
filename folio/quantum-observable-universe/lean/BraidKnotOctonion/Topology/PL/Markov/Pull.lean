@@ -201,7 +201,7 @@ theorem Tet.pull (h : Tet S a b u v) (hL : L.IsBraided) (hL' : L'.IsBraided)
   set w : Fin 4 → ℝ := ![1 / 2, 1 / 2, 0, 0] with hw
   have ew : bc a b u v w = pt a b (1 / 2) := by simp [bc, hw, pt]; module
   have bw : Bary w := ⟨fun i => by fin_cases i <;> simp [hw], by simp [hw]; norm_num⟩
-  set X : Fin 4 → ℝ := sc H ρ w with hX
+  set X : Fin 4 → ℝ := mixBary H ρ w with hX
   have bX : Bary X := sc_bary hH bw hρ.le hρ'.le
   have t1 : ∀ z, turn (bc a b u v X) z = ρ * turn (pt a b (1 / 2)) z := fun z => by
     rw [hX, turn_sc_left H0 H1, ew]
@@ -216,10 +216,10 @@ theorem Tet.pull (h : Tet S a b u v) (hL : L.IsBraided) (hL' : L'.IsBraided)
     have hr : 0 < 1 - ρ := by linarith
     have m := fun i => mul_pos hr (hpos i)
     refine ⟨X 0, X 1, X 2, X 3, ?_, ?_, ?_, ?_, ?_⟩
-    · simp [hX, sc, hw]; linarith [m 0]
-    · simp [hX, sc, hw]; linarith [m 1]
-    · simp [hX, sc, hw]; linarith [m 2]
-    · simp [hX, sc, hw]; linarith [m 3]
+    · simp [hX, mixBary, hw]; linarith [m 0]
+    · simp [hX, mixBary, hw]; linarith [m 1]
+    · simp [hX, mixBary, hw]; linarith [m 2]
+    · simp [hX, mixBary, hw]; linarith [m 3]
     · funext i; fin_cases i <;> rfl
   rw [cX] at t1 t2 bX rX
   clear_value X

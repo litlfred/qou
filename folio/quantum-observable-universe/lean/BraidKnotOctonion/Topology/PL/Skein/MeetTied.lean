@@ -67,7 +67,7 @@ variable (A : AngData M σ d D) (hX : Meets M σ D s t)
 include A hX hi
 
 /-- The hull of the crossing between two close half-planes meets no other piece. -/
-lemma Meets.eventually_clear : ∀ᶠ τ in 𝓝 (0 : ℝ), ∀ (p : Fin (n + 1)) (k : Fin M), ¬ Near M σ s t p k →
+lemma Meets.eventually_clear : ∀ᶠ τ in 𝓝 (0 : ℝ), ∀ (p : Fin (n + 1)) (k : Fin M), ¬ NearPass M σ s t p k →
     Disjoint (convexHull ℝ {pt (angVert d D s 0) (angVert d D (σ.symm s) (M - 1))
           (cutAt τ (D s 0) (D (σ.symm s) (M - 1))),
         pt (angVert d D s 0) (angVert d D s 1) (cutAt τ (D s 0) (D s 1)),
@@ -77,7 +77,7 @@ lemma Meets.eventually_clear : ∀ᶠ τ in 𝓝 (0 : ℝ), ∀ (p : Fin (n + 1)
       (segment ℝ (angVert d D p k) (passNext M σ (angVert d D) p k)) := by
   have hM := A.three
   refine Filter.eventually_all.2 fun p => Filter.eventually_all.2 fun k => ?_
-  by_cases hn : Near M σ s t p k
+  by_cases hn : NearPass M σ s t p k
   · exact Filter.Eventually.of_forall fun _ h => absurd hn h
   have ys := A.pos s 0 (by omega)
   have yt := A.pos t 0 (by omega)
@@ -137,7 +137,7 @@ theorem Meets.exists_tied {μ₀ κ₀ : ℝ} (μ0 : 0 < μ₀) (μ1 : μ₀ < 1
   obtain ⟨P, N, O, T⟩ := Tied.of_data A' (A'.lift_data hT X' (X'.apex_lt A')) (A'.swap_data hT X') X'.ne
     hX' rfl rfl rfl rfl (by rw [ea, eb, v0]; exact k₁) (by rw [ec, ee, v0]; exact k₂) hS (by
       rintro f ⟨p, k, hk, hn, rfl⟩ z hz hz'
-      have far : ∀ (q : Fin (n + 1)) (j : ℕ) (hj : j < M), ¬ Near M σ s t q j →
+      have far : ∀ (q : Fin (n + 1)) (j : ℕ) (hj : j < M), ¬ NearPass M σ s t q j →
           z ∉ segment ℝ (angVert d D q j) (passNext M σ (angVert d D) q j) := fun q j hj h3 h4 => by
         refine Set.disjoint_left.1 (hF q ⟨j, hj⟩ h3) ?_ h4
         rw [ea, eb, ec, ee, v0, v0] at hz; exact hz
@@ -151,7 +151,7 @@ theorem Meets.exists_tied {μ₀ κ₀ : ℝ} (μ0 : 0 < μ₀) (μ1 : μ₀ < 1
         have hp : ¬ (p = s ∨ p = t) := fun h => hn (Or.inl ⟨rfl, h⟩)
         rw [passNext_zero (by omega), v0, v1] at hz'
         refine absurd (sub (left_mem_segment ℝ _ _) (on (cut p 0 p 1 (by omega) (by omega))) hz') ?_
-        have := far p 0 (by omega) (by unfold Near; omega)
+        have := far p 0 (by omega) (by unfold NearPass; omega)
         rwa [passNext_zero hM] at this
       by_cases k1 : k = 1
       · subst k1
@@ -166,7 +166,7 @@ theorem Meets.exists_tied {μ₀ κ₀ : ℝ} (μ0 : 0 < μ₀) (μ1 : μ₀ < 1
           · exact Or.inr (Or.inr (Or.inr this))
         · rw [v1, vm p 1 le_rfl (by omega)] at hz'
           refine absurd (sub (on (cut p 0 p 1 (by omega) (by omega))) (right_mem_segment ℝ _ _) hz') ?_
-          have := far p 0 (by omega) (by unfold Near; omega)
+          have := far p 0 (by omega) (by unfold NearPass; omega)
           rwa [passNext_zero hM] at this
       by_cases k2 : k < M
       · obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
@@ -174,7 +174,7 @@ theorem Meets.exists_tied {μ₀ κ₀ : ℝ} (μ0 : 0 < μ₀) (μ1 : μ₀ < 1
             angVert d D p (j + 1) := by
           unfold passNext; rw [if_pos (by omega), vm p (j + 1) (by omega) (by omega)]
         rw [e2, vm p j (by omega) (by omega)] at hz'
-        have := far p j (by omega) (by unfold Near; omega)
+        have := far p j (by omega) (by unfold NearPass; omega)
         unfold passNext at this
         rw [if_pos (by omega)] at this
         exact absurd hz' this
@@ -198,7 +198,7 @@ theorem Meets.exists_tied {μ₀ κ₀ : ℝ} (μ0 : 0 < μ₀) (μ1 : μ₀ < 1
           have h5 := on (x := angVert d D (σ p) 0) (y := angVert d D p j) (cut (σ p) 0 p j (by omega) (by omega))
           rw [segment_symm] at h5
           refine absurd (sub (left_mem_segment ℝ _ _) h5 hz') ?_
-          have := far p j (by omega) (by unfold Near; rw [Nat.add_sub_cancel]; omega)
+          have := far p j (by omega) (by unfold NearPass; rw [Nat.add_sub_cancel]; omega)
           have e3 := passNext_last (M := j + 1) (σ := σ) (V := angVert d D) hM p
           rw [Nat.add_sub_cancel] at e3
           rwa [e3] at this
@@ -213,7 +213,7 @@ theorem Meets.exists_tied {μ₀ κ₀ : ℝ} (μ0 : 0 < μ₀) (μ1 : μ₀ < 1
         have h6 := sub h5 (left_mem_segment ℝ _ _) hz'
         rw [segment_symm] at h6
         refine absurd h6 ?_
-        have := far p (M - 1) (by omega) (by unfold Near; omega)
+        have := far p (M - 1) (by omega) (by unfold NearPass; omega)
         rwa [passNext_last hM] at this)
   exact ⟨τ, _, _, _, _, _, _, μ, κ, _, P, N, O, τ0, τ1, hT, T⟩
 
