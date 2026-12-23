@@ -14,14 +14,14 @@ namespace MathlibExt.QEulerSeries
 
 open Filter Topology Finset QOU.Core.QGammaTower QOU.Core.QRothe
 
-variable {𝕜 : Type*} [NormedField 𝕜]
+variable {A : Type*} [NormedCommRing A]
 
-theorem recTerm_step {q : 𝕜} (hq : ‖q‖ < 1) (z : 𝕜) (n : ℕ) :
+theorem recTerm_step [CompleteSpace A] {q : A} (hq : ‖q‖ < 1) (z : A) (n : ℕ) :
     recTerm q z (n + 1) * (1 - q ^ (n + 1)) = z * recTerm q z n := by
-  have h1 := qPoch_ne_zero hq n
-  have h2 := one_sub_pow_ne_zero hq n
-  rw [recTerm, recTerm, qPoch_succ]
-  field_simp
-  ring
+  have hu : ∀ j : ℕ, IsUnit (1 - q ^ (j + 1)) :=
+    (isUnit_one_sub_pow (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hq)).1
+  have h := Ring.inverse_mul_cancel _ (hu n)
+  rw [recTerm, recTerm, qPoch_succ, Ring.mul_inverse_rev]
+  linear_combination z ^ (n + 1) * Ring.inverse (qPoch q n) * h
 
 end MathlibExt.QEulerSeries

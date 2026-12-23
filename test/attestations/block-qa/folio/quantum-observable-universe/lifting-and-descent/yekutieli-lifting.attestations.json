@@ -246,6 +246,22 @@
         "reviewed_sha": "a8a9a9fdce783f67a1710472311f263e369dda7d",
         "evidence": "The statement now puts kappa_n in the Čech group of the fixed covering, which is the obstructionClass of the Lean criterion yekutieli_gerbe_tower_lift_iff; the comparison with H^2(M,B) is stated separately, for acyclic coverings.",
         "notes": "Text changed after an independent review of PR #17497. Written by the author of that text change."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_sha": "af8fda85060c0bd3b5ce07ac38afef8041b25c42",
+        "field_hash": {
+          "md": "4a7d8061b087",
+          "ts": "2be0b3f7fd5a",
+          "proof_md": "c7441876edcd"
+        },
+        "result": "pass",
+        "evidence": "The four covering assumptions now correspond one to one to the hypotheses of QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff: LocalLiftDatum.locObj/locIso, overlapLift with overlapLift_precomp and map_overlapLift, hLocal, and StackEffectiveDescentOn (hU says the family covers). Items 1 and 2 are its two conjuncts, and the proof establishes both. The remark that the first three hold locally is right: a gerbe extension is locally surjective on objects and isomorphisms. The Lean header is corrected. Recompiled at reviewed_sha; axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -3,21 +3,21 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import MathlibExt.AdicDeformation
-import Mathlib.Algebra.EuclideanDomain.Field
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.PowerSeries.Inverse
+import MathlibExt.FlatOfRegularComplete
+import Mathlib.Algebra.Category.CommAlgCat.Basic
 
 /-!
 # One-parameter formal deformations
 
 * `IsFormalDeformation h π`: the elementwise form of a deformation with one central parameter `h`.
-* `IsFormalDeformation.isAdicDeformation`: for algebras over `k[[X]]`, with `k` a field and `h` the
-  image of `X`, it implies the general form `IsAdicDeformation` for the ideal `(X)`. So star
-  products over `k[[h]]` are deformations in the general sense.
-* `isAdicDeformation_series`: the undeformed example, `O[[X]]` over a `k`-algebra `O`.
+* `IsFormalDeformation.isAdicDeformation`: for algebras over `k[[X]]`, with `k` a Noetherian ring,
+  `O` flat over `k` and `h` the image of `X`, it implies the general form `IsAdicDeformation` for
+  the ideal `(X)`. So star products over `k[[h]]` are deformations in the general sense.
+* `isAdicDeformation_series`: the undeformed example, `O[[X]]` over a flat `k`-algebra `O`.
 
-The hypotheses `IsDomain k`, `IsArtinianRing k` say that `k` is a field.
+Flatness of `O` over `k` is necessary, because `O = A/hA` and flatness is stable under base change.
+Over a field it always holds. Every `k`, Noetherian or not, has the elementwise form
+(`isFormalDeformation_powerSeries`).
 
 -- Ref: [yekutieli2015-twisted-dq] §1
 -/
@@ -79,36 +79,22 @@ theorem mem_fil_iff (n : ℕ) (x : A) :
   · rintro ⟨y, rfl⟩
     exact ⟨y, trivial, by rw [← map_pow, ← Algebra.smul_def]; rfl⟩
 
-/-- **A one-parameter formal deformation is an adic deformation.** -/
-theorem isAdicDeformation [IsDomain k] [IsArtinianRing k] {π : A →ₐ[PowerSeries k] O}
-    (H : IsFormalDeformation (algebraMap (PowerSeries k) A PowerSeries.X) (π : A →+* O)) :
-    IsAdicDeformation (Ideal.span {(PowerSeries.X : PowerSeries k)}) π where
-  flat := by
-    letI := (IsArtinianRing.isField_of_isDomain k).toField
-    refine Module.Flat.flat_iff_torsion_eq_bot_of_isBezout.2 (eq_bot_iff.2 fun x hx => ?_)
-    obtain ⟨⟨a, ha⟩, hax⟩ := hx
-    obtain ⟨n, u, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (nonZeroDivisors.ne_zero ha) (PowerSeries.X_irreducible (R := k))
-    replace hax : ((u : PowerSeries k) * PowerSeries.X ^ n) • x = 0 := hax
-    rw [mul_smul, u.isUnit.smul_eq_zero, Algebra.smul_def, map_pow] at hax
-    exact H.pow_regular n (hax.trans (mul_zero _).symm)
-  complete :=
-    { haus' := fun x hx => H.separated x fun n =>
-        (mem_fil_iff _ _).1 (SModEq.zero.1 (hx (n + 1)))
-      prec' := fun f hf => by
-        obtain ⟨x, hx⟩ := H.complete (fun n => f (n + 1)) fun n => by
-          obtain ⟨y, hy⟩ := (mem_fil_iff (n + 1) _).1 (SModEq.sub_mem.1 (hf (n + 1).le_succ))
-          exact ⟨-y, by rw [mul_neg, ← hy, neg_sub]⟩
-        refine ⟨x, fun n => ?_⟩
-        refine (hf n.le_succ).trans (SModEq.sub_mem.2 ?_)
-        have h1 := neg_mem ((mem_fil_iff (n + 1) _).2 (hx n))
-        rw [neg_sub] at h1
-        exact Submodule.smul_mono_left (Ideal.pow_le_pow_right n.le_succ) h1 }
-  surj := H.surj
-  ker x := by
-    have h := mem_fil_iff (k := k) 1 x
-    rw [pow_one, pow_one] at h
-    exact (H.ker x).trans h.symm
+omit [Algebra (PowerSeries k) O] in
+/-- The adic form of completeness and separation, from the elementwise one. -/
+theorem isAdicComplete {π : A →+* O}
+    (H : IsFormalDeformation (algebraMap (PowerSeries k) A PowerSeries.X) π) :
+    IsAdicComplete (Ideal.span {(PowerSeries.X : PowerSeries k)}) A where
+  haus' := fun x hx => H.separated x fun n =>
+    (mem_fil_iff _ _).1 (SModEq.zero.1 (hx (n + 1)))
+  prec' := fun f hf => by
+    obtain ⟨x, hx⟩ := H.complete (fun n => f (n + 1)) fun n => by
+      obtain ⟨y, hy⟩ := (mem_fil_iff (n + 1) _).1 (SModEq.sub_mem.1 (hf (n + 1).le_succ))
+      exact ⟨-y, by rw [mul_neg, ← hy, neg_sub]⟩
+    refine ⟨x, fun n => ?_⟩
+    refine (hf n.le_succ).trans (SModEq.sub_mem.2 ?_)
+    have h1 := neg_mem ((mem_fil_iff (n + 1) _).2 (hx n))
+    rw [neg_sub] at h1
+    exact Submodule.smul_mono_left (Ideal.pow_le_pow_right n.le_succ) h1
 
 end IsFormalDeformation
 
@@ -143,6 +129,52 @@ theorem isFormalDeformation_powerSeries (O : Type w) [CommRing O] :
     rw [map_zero]
     exact PowerSeries.X_pow_dvd_iff.1 (hx n) n (Nat.lt_succ_self n)
 
+/-! ### The general form -/
+
+/-- Power series over a Noetherian ring form a Noetherian ring. -/
+theorem isNoetherianRing_powerSeries (k : Type w) [CommRing k] [IsNoetherianRing k] :
+    IsNoetherianRing (PowerSeries k) :=
+  haveI : IsAdicComplete (Ideal.span {(PowerSeries.X : PowerSeries k)}) (PowerSeries k) :=
+    IsFormalDeformation.isAdicComplete (isFormalDeformation_powerSeries k)
+  RegularComplete.isNoetherianRing_of_complete (isFormalDeformation_powerSeries k).surj
+    (isFormalDeformation_powerSeries k).ker
+
+/-- **A one-parameter formal deformation is an adic deformation**, over a Noetherian ring `k`, if
+`O` is flat over `k`. -/
+theorem IsFormalDeformation.isAdicDeformation {k A O : Type w} [CommRing k] [IsNoetherianRing k]
+    [Ring A] [Algebra (PowerSeries k) A] [CommRing O] [Algebra (PowerSeries k) O] [Algebra k O]
+    [IsScalarTower k (PowerSeries k) O] [Module.Flat k O] {π : A →ₐ[PowerSeries k] O}
+    (H : IsFormalDeformation (algebraMap (PowerSeries k) A PowerSeries.X) (π : A →+* O)) :
+    IsAdicDeformation (Ideal.span {(PowerSeries.X : PowerSeries k)}) π where
+  flat := by
+    haveI := isNoetherianRing_powerSeries k
+    haveI := H.isAdicComplete
+    have hX : algebraMap (PowerSeries k) O PowerSeries.X = 0 := by
+      rw [← π.commutes]; exact H.map_h
+    -- `k[[X]]` acts on `O` through the constant coefficient
+    have hsmul : ∀ (s : PowerSeries k) (o : O), s • o = PowerSeries.constantCoeff s • o := by
+      intro s o
+      obtain ⟨t, ht⟩ := PowerSeries.X_dvd_iff.2 (show PowerSeries.constantCoeff
+        (s - algebraMap k (PowerSeries k) (PowerSeries.constantCoeff s)) = 0 by
+          rw [map_sub, sub_eq_zero]; exact (PowerSeries.constantCoeff_C _).symm)
+      rw [← algebraMap_smul (PowerSeries k) (PowerSeries.constantCoeff s) o, ← sub_eq_zero,
+        ← sub_smul, ht, mul_smul, Algebra.smul_def, hX, zero_mul]
+    let π' : A →ₛₗ[(PowerSeries.constantCoeff : PowerSeries k →+* k)] O :=
+      { toFun := π, map_add' := map_add π,
+        map_smul' := fun s a => (map_smul π s a).trans (hsmul s _) }
+    refine RegularComplete.flat_of_regular_complete (x := PowerSeries.X) (fun a ha => ?_)
+      (isFormalDeformation_powerSeries k).surj
+      (fun s hs => ((isFormalDeformation_powerSeries k).ker s).1 hs) (π := π') H.surj fun a ha => ?_
+    · exact H.regular a (by rwa [Algebra.smul_def] at ha)
+    · obtain ⟨y, hy⟩ := (H.ker a).1 ha
+      exact ⟨y, by rw [Algebra.smul_def]; exact hy⟩
+  complete := H.isAdicComplete
+  surj := H.surj
+  ker x := by
+    have h := IsFormalDeformation.mem_fil_iff (k := k) 1 x
+    rw [pow_one, pow_one] at h
+    exact (H.ker x).trans h.symm
+
 /-! ### `O[[X]]` as an algebra over `k[[X]]` -/
 
 section Series
@@ -160,6 +192,13 @@ instance : CommRing (AtZero k O) := inferInstanceAs (CommRing O)
 
 instance : Algebra (PowerSeries k) (AtZero k O) :=
   ((algebraMap k O).comp PowerSeries.constantCoeff).toAlgebra
+
+instance : Algebra k (AtZero k O) := inferInstanceAs (Algebra k O)
+
+instance : IsScalarTower k (PowerSeries k) (AtZero k O) :=
+  .of_algebraMap_eq fun r => (congrArg (algebraMap k O) (PowerSeries.constantCoeff_C r)).symm
+
+instance [h : Module.Flat k O] : Module.Flat k (AtZero k O) := h
 
 noncomputable instance : CommRing (Series k O) := inferInstanceAs (CommRing (PowerSeries O))
 
@@ -203,14 +242,29 @@ theorem Series.eval_map (f : O →ₐ[k] P) (x : Series k O) :
     PowerSeries.coeff_zero_eq_constantCoeff_apply]
   rfl
 
-/-- **The undeformed product**: `O[[X]]` is a deformation of `O` over `k[[X]]`. -/
-theorem isAdicDeformation_series [IsDomain k] [IsArtinianRing k] :
+/-- **The undeformed product**: `O[[X]]` is a deformation of `O` over `k[[X]]`, for
+`O` flat over the Noetherian ring `k`. -/
+theorem isAdicDeformation_series [IsNoetherianRing k] [Module.Flat k O] :
     IsAdicDeformation (Ideal.span {(PowerSeries.X : PowerSeries k)}) (Series.eval k O) := by
   refine IsFormalDeformation.isAdicDeformation ?_
   have e : algebraMap (PowerSeries k) (Series k O) PowerSeries.X = (PowerSeries.X : PowerSeries O) :=
     PowerSeries.map_X _
   rw [e]
   exact isFormalDeformation_powerSeries O
+
+/-- A presheaf of commutative algebras over `k` is flat if its sections are flat over `k`. -/
+def IsFlatPresheaf {C : Type*} [CategoryTheory.Category C]
+    (𝒪 : CategoryTheory.Functor C (CommAlgCat.{w} k)) : Prop :=
+  ∀ T, Module.Flat k (𝒪.obj T)
+
+variable {k} in
+/-- The undeformed product, on the sections of a flat presheaf. -/
+theorem IsFlatPresheaf.isAdicDeformation_series [IsNoetherianRing k] {C : Type*}
+    [CategoryTheory.Category C] {𝒪 : CategoryTheory.Functor C (CommAlgCat.{w} k)}
+    (h : IsFlatPresheaf k 𝒪) (T : C) :
+    IsAdicDeformation (Ideal.span {(PowerSeries.X : PowerSeries k)}) (Series.eval k (𝒪.obj T)) :=
+  haveI := h T
+  AdicDeformation.isAdicDeformation_series k (𝒪.obj T)
 
 end Series
 

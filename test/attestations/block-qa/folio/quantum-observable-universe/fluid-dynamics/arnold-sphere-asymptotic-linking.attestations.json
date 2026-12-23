@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/arnold-sphere-asymptotic-linking",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/arnold-sphere-asymptotic-linking"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5f5a091f8779",
+          "ts": "bb5e4b1ac87f",
+          "lean": "ef42b39bde71",
+          "lean_statement": "e559a51926e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T04:17:55.603Z",
+        "reviewed_sha": "e3ae05696a6b5de1a7ba2b1f34eb98a07cbd3fd7",
+        "notes": "Read against arnold_sphere_paths and arnold_sphere (ArnoldTheorem.lean), ShortPaths and chords (TrackLinking.lean), exists_int_chartOrbit (ArnoldInteger.lean). Volume form rho*det(x,.,.,.) with rho>0 C^1, potential a C^2, existence of the flow, null orbit of the pole, orbits closed by any measurable system of short paths with a uniform bound for the round length and for the absolute Gauss integral of two paths, L^1 convergence as S,T go to infinity independently, one limit for all systems, integral = helicity for every C^2 potential. Lean asks for less than absolute continuity (a derivative at almost every time and the bounds). Lean fixes the pole (0,0,0,1) and data extended to R^4; the text reduces to this by a rotation and by extension. The integer statement is claimed and proved for segments."
+      }
+    ]
+  }
+}

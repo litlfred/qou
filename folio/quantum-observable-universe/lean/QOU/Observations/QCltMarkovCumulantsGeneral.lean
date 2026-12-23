@@ -5,7 +5,7 @@ import Mathlib.Tactic.NoncommRing
 # Fifth and sixth cumulants of the centred generator sum under a Markov trace
 
 This file continues `QCltMarkovCumulants` (which treats `κ₄`). Let `T : MarkovTower δ ε` be
-a Markov trace on the Temperley–Lieb tower over a field `K`. Write `X_i = e_i − ε` and
+a Markov trace on the Temperley–Lieb tower over a commutative ring `K`. Write `X_i = e_i − ε` and
 `S_n = Σ_{i<n} X_i`, and let `mom T n k = τ_n(S_n^k)`.
 
 ## Main results
@@ -43,7 +43,7 @@ namespace QOU.Observations.QCltMarkovCumulantsGeneral
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.Observations.QCltMarkovSecondMoment QOU.Observations.QCltMarkovCumulants
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 include T in
 theorem eps_mul_delta_eps_sub_one : ε * (δ * ε - 1) = 0 := by
