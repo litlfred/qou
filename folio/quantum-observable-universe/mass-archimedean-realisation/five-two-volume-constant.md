@@ -47,7 +47,8 @@ Riley's parabolic representation of the $5_2$ knot group at the root $u = 1 - y_
 $u^3 - u^2 + 2u - 1$ \cite{riley1972}. In Riley's coordinates three placed ideal tetrahedra of shape
 $y_1$ form an explicit ideal triangulation, and its face pairings, which generate $\Gamma$, its edge
 cycles and its cusp condition are proved. By Poincaré's polyhedron theorem \cite{ratcliffe}, the volume of
-$\mathbb{H}^3/\Gamma$ is then $\mathrm{V}_{5_2}$. That $\Gamma$ is the holonomy of the
+$\mathbb{H}^3/\Gamma$ is then $\mathrm{V}_{5_2}$, and $\Gamma$ is isomorphic to the knot group, since
+[the representation is injective](#prop:ideal-gluing-presentation). That $\Gamma$ is the holonomy of the
 complete hyperbolic structure on $S^3 \setminus 5_2$, so that $\mathrm{V}_{5_2}$ is its hyperbolic
 volume, is Thurston's hyperbolisation together with Mostow rigidity \cite{thurston1978}, with the
 volume formula of Neumann and Zagier \cite{neumann-zagier1985}; it is cited. The volume conjecture for $5_2$ \cite{ohtsuki2016} is cited.

@@ -32,10 +32,9 @@ provides the split-product layer it stands on.
 
 ## Base ring (§7c)
 
-The split products and their shift relations are polynomial identities —
-generic `{R : Type*} [CommRing R]`.  Only the split of the ladder *at*
-`x + x⁻¹` (which touches the nodes `λ_j = q^j + q^{−j}`) needs
-`{K : Type*} [Field K]`.  Everything is algebraic — no `ℝ`, no ordering,
+The split products and their shift relations are polynomial identities over any
+commutative ring.  The split of the ladder *at* `x + x⁻¹` (which touches the nodes
+`λ_j = q^j + q^{−j}`) holds at units `q` and `x` of any commutative ring.  Everything is algebraic — no `ℝ`, no ordering,
 no archimedean constructs.
 -/
 
@@ -103,37 +102,37 @@ theorem risingB_shift (q x : R) (k : ℕ) :
 
 end SplitProducts
 
-/-! ## Splitting the ladder at `x + x⁻¹` — the tower face (needs a field) -/
+/-! ## Splitting the ladder at `x + x⁻¹` — the tower face, at units -/
 
 section LadderSplit
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Per-factor split**: clearing the single denominator `x·q^{j+1}` of a
-    ladder factor at `x + x⁻¹` splits it into the two linear halves. -/
-theorem ladder_factor_split {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (j : ℕ) :
-    (x + x⁻¹ - lam q (j + 1)) * (x * q ^ (j + 1))
+    ladder factor at `x + Ring.inverse x` splits it into the two linear halves. -/
+theorem ladder_factor_split {q x : K} (hq : IsUnit q) (hx : IsUnit x) (j : ℕ) :
+    (x + Ring.inverse x - lam q (j + 1)) * (x * q ^ (j + 1))
       = (x - q ^ (j + 1)) * (x * q ^ (j + 1) - 1) := by
-  have hqj : q ^ (j + 1) ≠ 0 := pow_ne_zero _ hq
+  have eq := Ring.mul_inverse_cancel _ (hq.pow (j + 1))
+  have ex := Ring.mul_inverse_cancel x hx
   unfold lam
-  field_simp
-  ring
+  linear_combination q ^ (j + 1) * ex - x * eq
 
 /-- **The cleared Newton ladder (division-free)**: multiplying the ladder
-    element at `x + x⁻¹` by the product of the per-factor denominators
+    element at `x + Ring.inverse x` by the product of the per-factor denominators
     yields the split product `A(k)·B(k)`.  Generic in `x ≠ 0` — the tower
     case is `x = q^N` (`newtonLadder_lam_split`). -/
-theorem newtonLadder_split {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (k : ℕ) :
-    newtonLadder (lam q) (x + x⁻¹) k * ∏ j ∈ Finset.range k, (x * q ^ (j + 1))
+theorem newtonLadder_split {q x : K} (hq : IsUnit q) (hx : IsUnit x) (k : ℕ) :
+    newtonLadder (lam q) (x + Ring.inverse x) k * ∏ j ∈ Finset.range k, (x * q ^ (j + 1))
       = risingA q x k * risingB q x k := by
   induction k with
   | zero => simp
   | succ k ih =>
       rw [newtonLadder_succ, Finset.prod_range_succ, risingA_succ, risingB_succ]
-      calc (x + x⁻¹ - lam q (k + 1)) * newtonLadder (lam q) (x + x⁻¹) k
+      calc (x + Ring.inverse x - lam q (k + 1)) * newtonLadder (lam q) (x + Ring.inverse x) k
             * ((∏ j ∈ Finset.range k, (x * q ^ (j + 1))) * (x * q ^ (k + 1)))
-          = (newtonLadder (lam q) (x + x⁻¹) k
+          = (newtonLadder (lam q) (x + Ring.inverse x) k
               * ∏ j ∈ Finset.range k, (x * q ^ (j + 1)))
-            * ((x + x⁻¹ - lam q (k + 1)) * (x * q ^ (k + 1))) := by ring
+            * ((x + Ring.inverse x - lam q (k + 1)) * (x * q ^ (k + 1))) := by ring
         _ = risingA q x k * risingB q x k
             * ((x - q ^ (k + 1)) * (x * q ^ (k + 1) - 1)) := by
               rw [ih, ladder_factor_split hq hx]
@@ -142,14 +141,11 @@ theorem newtonLadder_split {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (k : ℕ) :
 
 /-- The tower specialization `x = q^N`: the colored-Jones ladder element,
     cleared, is the split product. -/
-theorem newtonLadder_lam_split {q : K} (hq : q ≠ 0) (N k : ℕ) :
+theorem newtonLadder_lam_split {q : K} (hq : IsUnit q) (N k : ℕ) :
     newtonLadder (lam q) (lam q N) k
         * ∏ j ∈ Finset.range k, (q ^ N * q ^ (j + 1))
       = risingA q (q ^ N) k * risingB q (q ^ N) k := by
-  have hx : (q : K) ^ N ≠ 0 := pow_ne_zero _ hq
-  have hlam : lam q N = q ^ N + (q ^ N)⁻¹ := rfl
-  rw [hlam]
-  exact newtonLadder_split hq hx k
+  exact newtonLadder_split hq (hq.pow N) k
 
 end LadderSplit
 

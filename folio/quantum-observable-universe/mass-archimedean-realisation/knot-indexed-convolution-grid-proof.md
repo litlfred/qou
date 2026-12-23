@@ -1,4 +1,4 @@
-**Scope.** The existence and uniqueness of the Markov trace \cite{jones1987} is a cited result; the argument below works for any Markov trace with loop value $z$, over any coefficient ring.
+**Scope.** The Markov trace exists and is unique by [the ring-level Markov trace](#thm:markov-trace-ring-level); it is due to Jones \cite{jones1987}. The argument below works for any Markov trace with loop value $z$, over any coefficient ring.
 
 **Idea.** Depth in the grid is created only by adjoining the grouplikes $\log_q, \mathrm{Li}_2^q, \ldots$; the rational functions of $q$ already sit at depth $0$ and form a field. So an operation has depth $0$ as soon as it is computed from its input by ring operations with constants in $\mathbb{Q}(q)$. Both operations are of this kind: the Hecke algebra is defined by relations with coefficients $h = q - q^{-1}$ and $1$, and the trace adds only the constant $z$.
 

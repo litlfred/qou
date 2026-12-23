@@ -7,6 +7,7 @@ export default remark({
   uses: [
     "def:covariant-q-laplacian",
     "prop:wz-eps-laplacian-vanishes",
+    "prop:quantum-plane-invariant-form",
     "prop:q-casimir-from-dilatation",
   ],
   cites: ["wess-zumino1991"],
