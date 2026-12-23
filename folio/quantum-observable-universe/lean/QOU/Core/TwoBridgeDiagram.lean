@@ -52,13 +52,13 @@ def half (b t : Bool) (p : Fin 3) : Fin 4 :=
 def col (b : Bool) (k : Fin 4) : Fin 3 := if b then ![2, 2, 1, 1] k else ![1, 0, 0, 1] k
 
 /-- Whether a half-edge is at the top of its crossing. -/
-def atTop (b : Bool) (k : Fin 4) : Bool :=
+def isTop (b : Bool) (k : Fin 4) : Bool :=
   if b then ![false, true, true, false] k else ![true, true, false, false] k
 
-theorem half_col : ∀ b k, half b (atTop b k) (col b k) = k := by decide
+theorem half_col : ∀ b k, half b (isTop b k) (col b k) = k := by decide
 theorem meets_col : ∀ b k, meets b (col b k) = true := by decide
 theorem col_half : ∀ b t p, meets b p = true → col b (half b t p) = p := by decide
-theorem atTop_half : ∀ b t p, meets b p = true → atTop b (half b t p) = t := by decide
+theorem isTop_half : ∀ b t p, meets b p = true → isTop b (half b t p) = t := by decide
 
 variable {n : ℕ} (w : Word n)
 
@@ -210,7 +210,7 @@ def toHalf (x : Fin (n + 1) × Bool × Fin 3) : Fin (n + 1) × Fin 4 :=
 
 /-- The place of a half-edge in the picture. -/
 def place (d : Fin (n + 1) × Fin 4) : Fin (n + 1) × Bool × Fin 3 :=
-  (d.1, atTop (w.letter d.1) d.2, col (w.letter d.1) d.2)
+  (d.1, isTop (w.letter d.1) d.2, col (w.letter d.1) d.2)
 
 theorem toHalf_place (d : Fin (n + 1) × Fin 4) : w.toHalf (w.place d) = d :=
   Prod.ext rfl (half_col _ _)
@@ -218,7 +218,7 @@ theorem toHalf_place (d : Fin (n + 1) × Fin 4) : w.toHalf (w.place d) = d :=
 theorem place_toHalf (x : Fin (n + 1) × Bool × Fin 3) (hx : x.1 ∈ w.column x.2.2) :
     w.place (w.toHalf x) = x := by
   have h := w.mem_column.1 hx
-  exact Prod.ext rfl (Prod.ext (atTop_half _ _ _ h) (col_half _ _ _ h))
+  exact Prod.ext rfl (Prod.ext (isTop_half _ _ _ h) (col_half _ _ _ h))
 
 /-- **The 2-bridge diagram of a word**, closed up along the segment to be cut. -/
 def diagram : Diagram (n + 1) where
@@ -304,9 +304,9 @@ def Outer (x : Fin (n + 1) × Fin 4) : Prop :=
   outer (w.letter x.1) (decide (x.1 = 0)) (decide (x.1 = Fin.last n)) x.2 = true
 
 theorem outer_source : ∀ b z l k, outer b z l k = true →
-    (atTop b k = true ∧ col b k = 0) ∨ (atTop b k = false ∧ col b k = 2) ∨
-    (z = true ∧ atTop b k = true ∧ col b k = 1) ∨
-    (l = true ∧ atTop b k = false ∧ col b k = if b then 1 else 0) := by decide
+    (isTop b k = true ∧ col b k = 0) ∨ (isTop b k = false ∧ col b k = 2) ∨
+    (z = true ∧ isTop b k = true ∧ col b k = 1) ∨
+    (l = true ∧ isTop b k = false ∧ col b k = if b then 1 else 0) := by decide
 
 theorem outer_target : ∀ b z l t p, meets b p = true →
     (t = true ∧ p = 2 ∨ z = true ∧ t = true ∧ p = 0 ∨ t = false ∧ p = 0 ∨
@@ -333,7 +333,7 @@ theorem outer_regionNext (x : Fin (n + 1) × Fin 4) (hx : w.Outer x) :
   have hsrc := outer_source _ _ _ _ hx
   rcases hpl : w.place x with ⟨i, t, p⟩
   have e1 : x.1 = i := congrArg Prod.fst hpl
-  have e2 : atTop (w.letter x.1) x.2 = t := congrArg (fun y => y.2.1) hpl
+  have e2 : isTop (w.letter x.1) x.2 = t := congrArg (fun y => y.2.1) hpl
   have e3 : col (w.letter x.1) x.2 = p := congrArg (fun y => y.2.2) hpl
   rw [e2, e3, e1] at hsrc
   rw [hpl] at hmem
@@ -476,7 +476,7 @@ theorem reducedAt (hn : 2 ≤ n) : w.diagram.ReducedAt cut := by
   · rw [opp_cut]
     have hpl : w.place ((cut : Fin (n + 1) × Fin 4).1, (cut : Fin (n + 1) × Fin 4).2 + 2) =
         (0, false, 1) := by
-      change (_, atTop (w.letter 0) 3, col (w.letter 0) 3) = _
+      change (_, isTop (w.letter 0) 3, col (w.letter 0) 3) = _
       rw [w.first]; rfl
     have hmem : (⟨1, by omega⟩ : Fin (n + 1)) ∈ w.below 1 0 := by
       refine Finset.mem_filter.2 ⟨w.mem_column.2 ?_, ?_⟩
