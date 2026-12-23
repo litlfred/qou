@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T20:29:10Z
-updated_at: 2026-12-23T20:29:10Z
+updated_at: 2026-12-23T21:06:08Z
 parent: qou-5vkl
 ---
 
@@ -27,3 +27,13 @@ Open question before the statement: Lean has no Homfly skein of the annulus. Clo
 
 - The statements are read against the source by an agent other than their writer, who signs here.
 - The proofs are complete (no sorry, standard axioms), over a commutative ring.
+
+2026-12-23, second reading of Theorem 3.9 by "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). Read: `morton_powerSum` and its definitions against sections 1, 2, 3.1 and 3.2 of arXiv math/0102098v1. **The statement is faithful for the image of the skein under a ribbon functor. Signed for that scope. It is not yet the theorem in the skein H_n itself, so the claim must not be marked proved until the ribbon structure on the oriented skein category is there and `morton_powerSum` is applied to it.**
+
+- h_m: Lemma 3.3 and Corollary 3.4 give sigma_i h_m = s h_m = h_m sigma_i and phi_s(h_m) = 1 with phi_s(sigma_i) = s. These determine h_m (`RowIdempotents.unique`). The index is right: `H n` lives on n+1 strands and `row (n+1)` uses `H n`; `row 0 = 1`, as in H(t) = 1 + ... . Existence needs 1 + s^-2 + ... + s^-2(m-1) invertible, which is the source's [m] up to a power of s.
+- P_m: sum P_m t^m/m = ln H(t) is m h_m = sum_{k=1}^m P_k h_{m-k}. The recursion has the extra term k = 0 with P_0 = 0. The product is the closure side by side; `psiE_join` and `beside_join` prove that psi_n and psi_0 respect it, so the order of the factors does not matter.
+- T(j): one full positive passage of strand j around strands 1..j-1, with T(1) = 1. Check: T(3) = sigma_2 sigma_1^2 sigma_2 = 1 + z(sigma_2 + sigma_2 sigma_1 sigma_2) = 1 + z M(3), as in Theorem 2.1.
+- psi_n, psi_0: the closed strand passes once around the n strands, or lies beside them. For n = 0 they agree.
+- Signs: beta - beta^-1 = s - s^-1 and twist = v^-1 are the relations of section 1. For m = 1 the formula is T^(n) - T^(0) = z v^-1 sum T(j), the equation in the proof of Theorem 2.2. For a commutative ring the statement needs no further hypothesis.
+
+Two small requests: (a) give one instance where the hypotheses hold with s not equal to s^-1, so that they are visibly not vacuous (the skein category will do); (b) the header should say that `H` is a hypothesis, supplied by `RowIdempotents.exists` when the quantum integers are units. Theorem 4.1 was not read. I did not recompile the proof.
