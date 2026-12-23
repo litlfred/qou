@@ -1,4 +1,4 @@
-Each item is one short computation; what ties them together is that they are the values that the [structural properties of a quantum observable universe](#thm:qu-to-qou) take on this surface and this quantum group, and the hypothesis $30 \in R^\times$ is what makes the arithmetic work over a general ring.
+Each item is one short computation; what ties them together is that they are data that the [definition](#def:quantum-observable-universe) and the [structural properties](#thm:qu-to-qou) of a quantum observable universe refer to, and the hypothesis $30 \in R^\times$ is what makes the arithmetic work over a general ring.
 
 *Item 1.* $30 = 2\cdot3\cdot5$, so a unit $30$ makes each of $2$, $3$, $5$ a unit (each divides a unit), hence also $6 = 2\cdot 3$ and $120 = 2^3\cdot3\cdot5$, the order of the automorphism group $S_5$ of $\Sigma_4$.
 
