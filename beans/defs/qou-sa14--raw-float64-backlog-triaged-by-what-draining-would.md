@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-12-23T10:59:00Z
+updated_at: 2026-12-23T12:28:00Z
 parent: qou-9nnz
 ---
 
@@ -182,3 +182,9 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 - **2026-12-23T10:00:00Z (antigravity swarm):** Batch 14 Ready PR **`#18213`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch14-moderate-al-qbeta-2026-12-23`, head `d0fa157bce7b`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 182 open PRs): **11/11 moderate `[a-l]` & `qbeta/` scalar witnesses cleared to `0` raw float64 fields (`-163` fields)** (`clambda-shape-invariant-probe` `55->0`, `charge-symmetry-bond-probe` `23->0`, `qbeta-ck-truncation-order-analysis` `16->0`, `binding-log-scale-investigation` `14->0`, `qbeta-ohtsuki-kappa-tower-kashaev-cumulant-validation` `13->0`, `h2s-bring-residual-mixing` `12->0`, `binding-log-free-energy` `8->0`, `h2s-bring-zeta5-chiral-residue` `8->0`, `lever1-saddle-action-jet-residue` `6->0`, `bring-trefoil-cinquefoil-channel` `6->0`, `qbeta-eigenphase-taylor-in-u` `2->0`).
 
 - **2026-12-23T10:59:00Z (antigravity swarm):** Batch 16 Ready PR **`#18254`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch16-postmerge-al-qbeta-2026-12-23`, head `4bad7da63e67`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 177 open PRs): **exact 60x speedup on `build_d_ladder()`** (`>200s -> 3.25s` at `ORD=43` via exact `Q(sqrt(3))[[s]]` `(Fraction, Fraction)` series arithmetic, `0` diffs) unlocking **6/6 `qbeta` witnesses cleared to `0` raw float64 fields (`-216` fields; repo total `7,902` remaining, `+6,345` drained since baseline)**.
+
+- **2026-12-23T11:52:00Z (antigravity swarm):** Double-duty Ready PR **`#18281`** (`Refs #17640`, `Refs #17930`, branch `antigravity/sdx7-sa14-moderate-and-mz-literals-2026-12-23`, head `09fa5777ae9d`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates PASS, 0 overlaps across 176 open PRs): **3 scripts -> `{}` (`3 literal + 2 precision -> 0`), `31 -> 0` raw float64s, + 1 `q0_anchor_ratchet` witness drained** (`qbeta_5two_colored_tower_barodd_qstar_probe` `>15x` speedup `>240s -> 14-20s`, `c5_sign_is_robust_convergence_claim_is_not_probe` `csr @ dense` 0 diffs, `probe_isospin_mirror_v9_generalization` `31 -> 0` raw f64s).
+
+- **2026-12-23T11:54:00Z (antigravity swarm):** Batch 17 Ready PR **`#18282`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch17-postmerge-al-qbeta-2026-12-23`, head `6f2b6041018c`, `KG-UPDATE: PASS`, all 8 QA gates PASS, 0 overlaps across 187 open PRs): **9/9 witnesses cleared to `0` raw float64 fields (`-92` fields)** + exact algebraic speedups (`gram_h3_det_factorization` `DomainMatrix` `81.6s -> 6.6s`, `qbeta_exotic_lusztig_magnitude_preflight` Coxeter length-2 `47.9s -> 3.3s`). Exhausts 100% of clean unblocked `<=180s` `np=0` scalar witnesses across `qbeta/`, `probes/[a-l]*`, and root `[a-l]*.py`.
+
+- **2026-12-23T12:28:00Z (antigravity swarm):** Batch 18 Ready PR **`#18299`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch18-slow-speedup-2026-12-23`, head `80dd967c0bcb`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 187 open PRs): **11/11 ordinary-scalar witnesses cleared to `0` raw float64 fields (`-105` fields)** + exact `ZZ[u]` `Poly` speedup on `qbeta_habiro_phi8_squared_from_z_squared_probe` (`>120s -> 38.8s`) and `three-parameters-wedderburn-probe` residuals sharpened `~1e-16 -> ~1e-70`.

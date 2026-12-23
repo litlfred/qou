@@ -2,11 +2,11 @@
 # qou-r8nu
 $schema: bean/1.0.0
 title: 'Q1-Rec: 5-Step Arc + Archimedean-Wall Chapter Split (decompose 1074-block mass-theory into 12A/12B + Part III post-wall moves + split 79 dense sections)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-09T16:44:56Z
-updated_at: 2026-12-23T05:22:12Z
+updated_at: 2026-12-23T12:20:26Z
 parent: qou-aajn
 ---
 
@@ -35,3 +35,5 @@ PR #17910 (issue #17909), head a3c00bb0ba. The plan's count was low: its parser 
 ## 2026-12-23 — split merged
 
 PR #17910 merged (a5710717f1): Chapter 12 is now 12A mass-theory, 12B mass-habiro-plancherel, 12C mass-archimedean-realisation (Volume II). Left open for the follow-up: the 34 forward uses[] edges (r8nu-forward-citations.md), on the owner card "Apply all three groups"; one PR after the answer, then close.
+
+Done 2026-12-23. PR #18140 merged (merge commit f22d1a893f). Evidence: /tmp/fwd/measure.py counts 0 forward edges from 12A or 12B into 12C at head a33ce2a318; there were 32 before. The owner chose "Apply all three groups" on the card at 07:14:39Z. The gates passed at that head: KG check, volume index, result-completeness, deletion guard, strangler diff (clean, 14 ratchets) and preflight.

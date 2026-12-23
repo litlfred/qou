@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:54:30Z
-updated_at: 2026-12-23T11:02:00Z
+updated_at: 2026-12-23T11:54:00Z
 parent: qou-9nnz
 ---
 
@@ -1620,3 +1620,5 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 - **2026-12-23T07:52:00Z (antigravity swarm):** Batch 10 Ready PR **`#18132`** (`Refs #11337`, branch `antigravity/840k-postmerge-excise-batch10-2026-12-23`, head `a3150bd25336`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 207 open PRs): **12/12 cleared to `{}`** in `f64_into_mpmath_audit.scan_source`, fixing **2 `NEW F64_CAST` red-gate regressions on `origin/main`** (`proton_residual_rootcause.py`, `qlommel_b_ladder_slope_derivation.py`), upgrading 3 live `F64_IMPORT` producers (`e_hartree_mechanism_b_probe`, `rho_k_full_via_wenzl_lr`, `active_set_pruning`), and excising 7 stale `NUMPY_ON_Q`/`F64_IMPORT` sites (`mass_tower_operator_valued` residual sharpened 45 orders of magnitude: `1.117e-15 -> 2.061e-60`).
 
 - **2026-12-23T11:02:00Z (antigravity swarm):** Batch 11 Ready PR **`#18258`** (`Refs #11337`, branch `antigravity/840k-postmerge-excise-batch11-2026-12-23`, head `bf2596268`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates PASS, 0 overlaps across 181 open PRs): **15 `.py` files excised to 100% clean** in `f64_into_mpmath_audit.scan_source()` (12 `F64_IMPORT` + 3 `F64_DISPLAY`), including fixing the real 17-digit `_default_q0()` float64 truncation bug in `computations/witness_polynomial.py` (`sp.Rational(Q_50_DIGIT_STR)`) and clearing `habiro-coefficients-interpolate.witness.json` `3 -> 0` raw float64s.
+
+- **2026-12-23T11:54:00Z (antigravity swarm):** Batch 12 Ready PR **`#18283`** (`Refs #11337`, branch `antigravity/840k-moderate-f64-cast-batch12-2026-12-23`, head `20fcb0853`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates PASS, 0 overlaps across 177 open PRs): **5 `.py` files excised to 100% clean** (`qbeta_crossing_weight_hecke_probe` upgraded to 60-dps `gram_matrix_mp` `1e-50` gate, `atom_mass_partition` full 60-dps mpmath rewrite, `vhat_per_crossing_chain` 70-dps, `hecke_character_symbolic` fixed mpmath 1.3 format crash, `gb_residue_tower`). Exhausts 100% of clean runnable VM targets in `f64_into_mpmath_audit`.

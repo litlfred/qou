@@ -2,14 +2,14 @@
 # qou-tgal
 $schema: bean/1.0.0
 title: 'Albuquerque-Majid, Quasialgebra structure of the octonions: prove every numbered result'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-23T05:15:54Z
-updated_at: 2026-12-23T09:49:43Z
+updated_at: 2026-12-23T11:47:25Z
 parent: qou-fpjy
 ---
 
@@ -30,3 +30,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).
 2026-12-23: PR #18053 merged (e6f83dc8b8d4), issue #18045 closed. Follow-up under the owner's words of 07:17Z ("If a proof is over a field, reprove COMMRING r"): branch `claude/octonion-commutative-ring-2026-12-23` restates the simplicity results 3.6, 3.7, 4.4, 5.1, 5.3, 5.5 over a commutative ring (the coefficient ideals are all the ideals; simple if and only if the ring is a field). Checks pass; waits for the owner's card.
 
 PR #18192 opened, approved by the owner (2026-12-23 09:09Z) and handed to the merge steward.
+
+2026-12-23: PR #18192 merged to main. The result is proved in Lean over every commutative ring, standard axioms. Closed by thread "Clear stalled milestone items, part 1", https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE

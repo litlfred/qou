@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T05:52:03Z
-updated_at: 2026-12-23T11:13:11Z
+updated_at: 2026-12-23T12:47:20Z
 parent: qou-n4r9
 ---
 
@@ -507,3 +507,11 @@ Done: the block kinds are nodes (folio-assistant-sci/block-kinds/ holds the seve
 Left: the lean.ref grammar itself, schemas/lean-packages.ts, is still in cat-harness-tools, against the 2026-09-27 ruling. Importers to rewire: cat-harness-tools (render-latex, migrate-lean-refs, check-mirror-drift, mcp-server/paths, tests), core (folio-site-blocks, adapters/document/paths), sci (7 files, direct), qou (4 scripts). Order: sci, core, tools, then the qou re-pin in one commit.
 
 2026-12-23 (thread "Clear the stabilization platform chores"): started, folio-assistant-sci issue #343, part 1 is PR folio-assistant-sci#344 (registry entry point, five readers switched, mirror-drift audit copied in; reports identical on qou). Next: core reads packages through an injected resolver; cat-harness-tools drops its four users; then the code moves.
+
+2026-12-23: part 1 of 4 merged (litlfred/folio-assistant-sci#344, owner tap 12:15Z). Part 2 is written for three repositories: litlfred/cat-harness-tools#2726 open (issue #2725), then folio-assistant-sci and folio-assistant-core (patches in lane-R5-N4-pending/leanpk-part2-*.patch). With all three, 2,059 lean.ref values of qou resolve identically by both routes. On an owner card.
+
+2026-12-23 12:38Z: part 2 of 4 merged (cat-harness-tools#2726, folio-assistant-sci#346, folio-assistant-core#1003; owner tap 12:28Z). Left: part 3 (cat-harness-tools stops importing schemas/lean-packages: render-latex.ts, migrate-lean-refs.ts, check-mirror-drift.ts, three test files), part 4 (the code moves into folio-assistant-sci).
+
+2026-12-23 12:50Z: parts 3 and 4 written as three pull requests, merging in this order: litlfred/folio-assistant-sci#348, litlfred/folio-assistant-core#1005, litlfred/cat-harness-tools#2728. 2,061 lean.ref values of qou resolve identically before and after. On an owner card, which also asks to retire the dead migrate-lean-refs converter (copy to the qou Recycle Bin). After the merge: qou re-pin, and fix the qou skills that name the old path.
+
+2026-12-23 12:48Z: parts 3 and 4 merged (folio-assistant-sci#348, folio-assistant-core#1005, cat-harness-tools#2728; owner tap 12:46Z). Left before closing: qou re-pin, the converter script into the Recycle Bin, and the qou skills that name the old path.

@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T11:00:00Z
+updated_at: 2026-12-23T11:52:00Z
 parent: qou-sdx0
 ---
 
@@ -31,3 +31,5 @@ _2026-12-22T21:41:00Z_ — Batch 4 READY PR #17673 (Refs #17640, head `d99767719
 - **2026-12-23T09:31:00Z (antigravity swarm):** Batch 8 Ready PR **`#18201`** (`Refs #17640`, branch `antigravity/sdx7-literals-batch8-postmerge-2026-12-23`, head `43b895e77bb5`, `KG-UPDATE: PASS`, 0 open-PR overlaps): drained **11 Python modules / 29 hits -> 0** (`26 literal + 3 precision`, 2 witnesses regenerated; Batches 1-7 `#17641`, `#17645`, `#17661`, `#17673`, `#17701`, `#17732`, `#17757` all MERGED onto `origin/main`).
 
 - **2026-12-23T11:00:00Z (antigravity swarm):** Batch 9 Ready PR **`#18255`** (`Refs #17640`, branch `antigravity/sdx7-literals-batch9-postmerge-2026-12-23`, head `adfa4607550f`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 177 open PRs): drained **3 scripts / 52 `literal` sites -> 0** (`witness_regen_classify.py` `41->0` 46/46 self-test PASS, `rho_k_graded_atomic_mass.py` `7->0` exact AME2020 JSON loads, `unified_low_isotope_predictor.py` `4->0` live proton-anchored `shell_shadow_price`), exhausting 100% of clean fast zero-overlap zero-raw-f64 `literal` scripts.
+
+- **2026-12-23T11:52:00Z (antigravity swarm):** Double-duty Ready PR **`#18281`** (`Refs #17640`, `Refs #17930`, branch `antigravity/sdx7-sa14-moderate-and-mz-literals-2026-12-23`, head `09fa5777ae9d`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates PASS, 0 overlaps across 176 open PRs): **3 scripts -> `{}` (`3 literal + 2 precision -> 0`), `31 -> 0` raw float64s, + 1 `q0_anchor_ratchet` witness drained** (`qbeta_5two_colored_tower_barodd_qstar_probe` `>15x` speedup `>240s -> 14-20s`, `c5_sign_is_robust_convergence_claim_is_not_probe` `csr @ dense` 0 diffs, `probe_isospin_mirror_v9_generalization` `31 -> 0` raw f64s).

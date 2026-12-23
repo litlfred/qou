@@ -2,7 +2,7 @@
 # qou-tkeq
 $schema: bean/1.0.0
 title: 'Tannaka–Krein reconstruction over any commutative ring (cited to Deligne 1990), statement, proof and Lean'
-status: in-progress
+status: completed
 type: task
 parent: qou-pddf
 priority: normal
@@ -17,3 +17,5 @@ Follow-on: Deligne's theorem that two fibre functors of a neutral Tannakian cate
 Owner tapped "Open it, merge when checks pass" 2026-12-23 09:16Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg6KzDsVWgkSojvoW8i5Mqhe). Waits for PR 18155. The follow-on is qou-dl2f.
 
 PR 18204 (issue 18203) opened 2026-12-23.
+
+Merged: PR 18204, 2026-12-23.

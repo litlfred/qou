@@ -2,14 +2,14 @@
 # qou-tzej
 $schema: bean/1.0.0
 title: '[TARGET T7] Move qou-specific CI and BPMN (item 14) out of the platform'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - target
 created_at: 2026-10-04T16:35:40Z
-updated_at: 2026-12-23T10:15:34Z
+updated_at: 2026-12-23T11:57:50Z
 parent: qou-k3er
 ---
 
@@ -39,3 +39,5 @@ litlfred/folio-assistant-sci#340 (diagram out) and litlfred/folio-assistant#3244
 2026-12-23 08:15Z: the owner tapped 'Merge all three' at 08:01Z; cat-harness-tools PRs 2722 and 2705 and folio-assistant-sci PR 340 are merged. The re-pin of qou is ready (issue #18147) and goes up after PR #18096 and the neutron-mass PR (#18133). Close this bean when it merges and folio-assistant PR 3244 has merged too.
 
 2026-12-23: re-pin with the drift-check diagram is PR #18216, in the merge queue.
+
+2026-12-23: closed. All moves are done: folio-assistant-sci#340, PR #18216 and litlfred/folio-assistant#3244 (owner tap 11:56Z) are merged. `check-workflow-coverage.ts` exits 0 on main 722ebdae79f. No content file changed.

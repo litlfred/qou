@@ -2,16 +2,16 @@
 # qou-glrc
 $schema: bean/1.0.0
 title: Relative Lie algebra cohomology of gl_N and its stable generators (part 2 of Borel's theorem)
-status: in-progress
+status: completed
 type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:25:00Z
-updated_at: 2026-12-23T06:58:00Z
+updated_at: 2026-12-23T12:25:00Z
 parent: qou-g7f9
 ---
 
-Item 3 of the list on qou-g7f9 (issue #17599). Claimed by the project thread "Prove relative Lie algebra cohomology of gl_N", session https://claude.ai/code/session_01Qmmkt58fxQokeNbxHXTQA6, branch `claude/project-thread-uq78o9`. No PR until the owner answers a card.
+Item 3 of the list on qou-g7f9 (issue #17599). Claimed by the project thread "Prove relative Lie algebra cohomology of gl_N", session https://claude.ai/code/session_01Qmmkt58fxQokeNbxHXTQA6, branch `claude/project-thread-uq78o9`.
 
 ## Done when
 
@@ -100,11 +100,12 @@ Local branches, only in git bundles in the project files, `borel-rank-lean/`. No
 
 Axioms: propext, Classical.choice, Quot.sound. No sorry. `kan-homology` at 7ed8168df8 passes lint, the KG check and the strangler ratchets (against its base branches). `KanComplex/FiniteCovering` proves conjugation invariance and the finite index step by homotopies and a transfer on simplices, so no equality of group elements is decided. Slice 18 is on `claude/project-thread-uq78o9` (30d9438311), which passes lint, KG and strangler; `counts_placeField` became `LieCohomology.counts_sum`. Slice 17 (362c78b6e5): KG passes; the strangler finds three crossings, none in its own 20 files, all in files of the de Rham branch.
 
-What is left:
+## 2026-12-23 — everything on main
 
-- [x] Merge of PR 17904.
-- [ ] The answer to the one card of the thread that leads Borel's theorem (06:54Z; it covers the 28, 20 and 35 files, and my own card is withdrawn), then a second pull request, for slices 11 to 16 and 18. It also adds the modules of both pull requests to `QOU.lean`.
-- [ ] Slice 17, once the `SmoothVectors*` files are on main.
-- [x] The step to `HermitianSquares.unitaryInvariants` (slice 18). A pull request for it needs a card.
-- [ ] A card and a pull request for the Kan complex files, once the files of the two branches below them are on main.
-- [ ] When merging main into `kan-homology` after `claude/project-thread-7txkb2` lands: take `PrimitiveProduct.lean` from the project files, `borel-rank-lean/assembly/`. `homologyMap_prodMap_bijective` is also stated in that branch's `PrimitiveTransfer.lean`.
+The owner answered the lead's card with "Open all, merge when green" (DR-2235).
+
+- https://github.com/litlfred/qou/pull/18099: slices 11 to 16 and 18. Following the owner's rule "If a proof is over a field, reprove COMMRING r", the results at the places are over commutative rings: `LieCohomology.IsPlace`, `hasCount_places`, `mem_invAlt_places`, `lie_eq_zero_of_casimir_places` (ordered commutative ring), `finrank_invAlt_places` and `finrank_basicAlt_places` (principal ideal domain), and `StarAlgebraPair.lean` for the relative cohomology. The real and complex numbers are examples in `QOU/Transcendental/MathlibExt/LieCohomologyPlaces/Archimedean.lean`. The base-ring exception for `HasCount.lean` is gone. These names replace the ones in the older notes above.
+- https://github.com/litlfred/qou/pull/18173: slice 17.
+- https://github.com/litlfred/qou/pull/18237: the 35 files on Kan complexes and the primitive homology of E(R) and GL(R).
+
+The change from commutative semisimple rings to all commutative Q-algebras in the Kan files is in https://github.com/litlfred/qou/pull/18246, of the thread on the plus construction. Nothing is left for this bean.

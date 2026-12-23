@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-12-23T10:00:00Z
+updated_at: 2026-12-23T11:57:00Z
 parent: qou-cdx1
 ---
 
@@ -400,3 +400,5 @@ _2026-12-22T19:28:14Z_ — Batch 2 READY PR #17573 (Refs #17155, head `f9cbeffda
 - **2026-12-23T09:06:00Z (antigravity swarm):** Gate-Greening Batch 4 Ready PR **`#18167`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-q0-anchor-certifiers-batch4-2026-12-23`, head `7b96af3edce9`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 166 open PRs): stamped `q0Anchor = "independent"` across 3 exact-rational certifiers (`r1_dirac_coulomb.py` sped up `>180s -> 96s` via exact geometric-sum closed form + rational `poly_x`, `hecke_mirror_probe.py`, `certify_c1.py`), 3/3 100% bit-for-bit identical, driving `q0_anchor_ratchet` NEW to `16` combined with `#18091` + `#18153`.
 
 - **2026-12-23T10:00:00Z (antigravity swarm):** Gate-Greening Batch 5 Ready PR **`#18215`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-q0-anchor-certifiers-batch5-2026-12-23`, head `c0b28a5d0af1`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 182 open PRs): **15-20x exact speedup on `certified_logint.py`** (100% bit-for-bit identical `2^-400` outward rounding) unlocking `certify_c5_darwin.py` (`>20m -> 262s`) & `certify_c5_expect.py` (`>40m -> 167s`) both stamped `q0Anchor = "independent"` (bit-for-bit identical), driving `q0_anchor_ratchet` NEW to `14` combined with `#18091`, `#18153`, `#18167`.
+
+- **2026-12-23T11:57:00Z (antigravity swarm):** Gate-Greening Batch 6 Ready PR **`#18285`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-sodium-like-q0-anchor-2026-12-23`, head `d922c06ff239`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 181 open PRs): exact Delta-E2 cancellation + `(l_a, l_b)` symmetry + bilinear Gram decomposition + hoisted Slater potentials in `sodium_like_second_order.py`, regenerating `sodium-like-second-order.witness.json` 100% bit-for-bit payload-identical with `q0Anchor = "independent"` (`q0_anchor_ratchet` NEW down to `13` combined with `#18091`, `#18153`, `#18167`, `#18215`).

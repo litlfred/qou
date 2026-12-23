@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T09:26:05Z
+updated_at: 2026-12-23T12:21:10Z
 parent: qou-swrm
 ---
 
@@ -740,3 +739,9 @@ qou-a3l1 closed (PR #17990). 13 conflicting Antigravity PRs merged with main loc
 Head 54f7447887f, checks pass, with the merge steward (qou-86jb, qou-07pq close after it lands). qou-t3cm: proof complete and checked on a local branch, waits for that merge and then the owner's card.
 
 2026-12-23 (10:55Z), lane R5-N1: qou-et5f is proved on the branch (`KZHolonomy.colour_tube_monodromy`, `colour_tube_monodromy_formal`); PR 18094 (qou-07pq, qou-86jb) is with the merge steward. Next: one owner card for qou-t3cm and qou-et5f once the branch is free.
+
+2026-12-23 12:02Z (thread "Clear the stabilization platform chores"): #18216 and folio-assistant#3244 merged, beans tzej and 4rhu closed. #18277 (knot tables, skill overlays, check tools, smaller previews; issue #18276) is in the merge queue. cat-harness-tools#2724 (packed preview record) merged by owner tap 11:57Z. Next in qou: package updates (#18209), then the re-pin to 23e44dfc3 with the second set of preview rules. ghum stays open: 115 TS2353 left.
+
+
+
+2026-12-23 12:22Z heartbeat: 1,610 open; stabilization tree 122; cited-result Lean beans 19. The other swarm has 24 ready PRs; 23 new ones sent to the steward.

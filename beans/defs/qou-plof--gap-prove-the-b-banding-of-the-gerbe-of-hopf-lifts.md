@@ -2,12 +2,12 @@
 # qou-plof
 $schema: bean/1.0.0
 title: 'GAP: prove the B-banding of the gerbe of Hopf lifts over T(A) (prop:yekutieli-lifting)'
-status: in-progress
+status: completed
 type: task
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:46Z
-updated_at: 2026-12-23T10:09:47Z
+updated_at: 2026-12-23T12:24:18Z
 parent: qou-uisz
 ---
 
@@ -29,3 +29,5 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 2026-12-23T10:45Z: branch `claude/tangent-torsor-lifts` at 232fa49d48, all checks clean, four independent readings pass (attestations committed). Card cmsg_01H9cBvdoT3vcjHkS7QAyTqgVX2xxQMiEUuQAsEjVzEfN3 asks litlfred to open and merge. Left open: `thm:qu-to-qou` assumes the lifting condition for the brane tower, which none of its items uses.
 
 2026-12-23T11:35Z: approved (DR-2312); PR https://github.com/litlfred/qou/pull/18267 is open. Close when it merges.
+
+2026-12-23: completed. PR https://github.com/litlfred/qou/pull/18267 merged; the false banding assumption is gone from the paper.

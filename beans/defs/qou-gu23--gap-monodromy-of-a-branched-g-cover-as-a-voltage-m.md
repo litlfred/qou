@@ -98,3 +98,10 @@ The 2026-12-19 files were never pushed and the handoff copies are gone, so the n
 - MathlibExt/CyclicRotationCharacter.lean: exists_generator.
 - QOU/Transcendental/BringsSurface/LocalMonodromy.lean: exists_local_monodromy (the small loop lifts from psi^-1(eps) to g . psi^-1(eps), zpowers g = Stab p).
 Still open: the global voltage map, and the Radó bridge for Riemann-Hurwitz. Keep open.
+
+## 2026-12-23 afternoon: voltages (branch claude/voltage-monodromy, head b003b9053)
+PRs 18264 (rebuild above) merged. New, sorry-free, standard axioms:
+- MathlibExt/CoveringVoltage.lean: IsRegular, voltage, voltage_refl, voltage_trans, voltage_eq_of_homotopic, voltageHom : FundamentalGroup X (p e) →* Gᵐᵒᵖ, voltage_surjective, voltage_eq_one_iff, isRegular_quotient, isRegular_regularLocus.
+- QOU/Transcendental/BringsSurface/BranchVoltage.lean: exists_branch_voltage (the small loop round a branch value lies in the regular locus and has voltage a generator g of Stab p).
+- QuotientChart.exists_quotient_chart also returns the slice property.
+Still open: gluing into the voltage lift of a triangulation of M/G, and Riemann-Hurwitz; both wait on the Radó interface (not on main). Keep open.

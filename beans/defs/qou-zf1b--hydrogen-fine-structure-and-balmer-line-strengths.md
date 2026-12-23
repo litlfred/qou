@@ -42,3 +42,8 @@ Math PR: waiting for the owner's approval.
 
 ## 2026-12-23 — claimed (thread "Close mass, binding and spectra gaps", https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3)
 Branch claude/project-thread-g6o3hm. Target: replace the assumed Coulomb ladder by a proof from the radial equation (polynomial times exponential states, over a commutative ring), the same for the first-order Dirac-Coulomb pair, and prove the three inputs of the Lamb prefactor (1/r^2 average, contact density, dipole sum rule).
+
+
+## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
+Hypothesis H2 (the ladder E alpha = p N) is now proved from the radial Dirac pair, with explicit states (`DiracCoulombStates`), and the three fine-structure terms are evaluated and agree with the exact levels at order alpha^4 (`CoulombFineStructure`, `DiracCoulombExpansion`). Input left: the Coulomb potential in the Dirac operator.
+Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.
