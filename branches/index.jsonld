@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-ulzdgk/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
+      },
+      "slug": "claude-project-thread-ulzdgk",
+      "branch": "claude/project-thread-ulzdgk",
+      "commit": "6312926b675cedb87ee652c752e586856c3b21b8",
+      "builtAt": "2026-12-23T16:18:13Z",
+      "pr": 18374,
+      "title": "Prove seven cited quantum-group results in Lean, and correct two false statements"
+    },
+    {
+      "@id": "./claude-project-thread-7qhxct/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-7qhxct/_build-record.json"
+      },
+      "slug": "claude-project-thread-7qhxct",
+      "branch": "claude/project-thread-7qhxct",
+      "commit": "b9c01fa56252c721585ad43436ffe1e978a7291e",
+      "builtAt": "2026-12-23T16:17:08Z",
+      "pr": 18366,
+      "title": "Ten sets of cited results proved in Lean: Kesten\u2013Banica amenability, Axiom 2, the centre of U_q(sl2), Morton's formula and others"
+    },
+    {
       "@id": "./claude-homological-shell-evidence/",
       "@type": [
         "prov:Entity",
@@ -20,38 +52,6 @@
       "builtAt": "2026-12-23T15:19:14Z",
       "pr": 18361,
       "title": "Remove false evidence claims about shell condensation; retire the empty Lean class"
-    },
-    {
-      "@id": "./claude-project-thread-7qhxct/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-7qhxct/_build-record.json"
-      },
-      "slug": "claude-project-thread-7qhxct",
-      "branch": "claude/project-thread-7qhxct",
-      "commit": "f9d6209dc8f390844965b1a1f9a3ad392756c418",
-      "builtAt": "2026-12-23T15:07:30Z",
-      "pr": 18366,
-      "title": "Ten sets of cited results proved in Lean: Kesten\u2013Banica amenability, Axiom 2, the centre of U_q(sl2), Morton's formula and others"
-    },
-    {
-      "@id": "./claude-project-thread-ulzdgk/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
-      },
-      "slug": "claude-project-thread-ulzdgk",
-      "branch": "claude/project-thread-ulzdgk",
-      "commit": "3571172a14575aa6e1de79195ea33641f7e54f49",
-      "builtAt": "2026-12-23T15:02:20Z",
-      "pr": 18374,
-      "title": "Prove seven cited quantum-group results in Lean, and correct two false statements"
     },
     {
       "@id": "./claude-project-thread-pkixp2/",
