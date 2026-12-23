@@ -1878,7 +1878,7 @@
 | [conj:wigner-coefficient-derivation](#conj:wigner-coefficient-derivation) | Wigner coefficient $[5]_q! \cdot m_e$ from Frobenius reciprocity | Ch 23 | `QOU.BraidKnot.wigner_coefficient` |
 | [conj:z-eq-n-rho-correction](#conj:z-eq-n-rho-correction) | Z=N aether-q correction to the Kashaev law | Ch 23 | [`BraidKnotOctonion.ZeqNRhoCorrection`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ZeqNRhoCorrection) |
 
-**Examples**
+## Examples
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -1993,7 +1993,7 @@
 | [ex:tritium-decay-knot-equation](#ex:tritium-decay-knot-equation) | Tritium decay as a Skein crossing change: ${}^3_1\mathrm{H} \to {}^3_2\mathrm{He} + e^- + \nu_e^{\sigma}$ | Ch 33 | — |
 | [ex:truncated-jet-observer-coend](#ex:truncated-jet-observer-coend) | Truncated polynomial jets $R_N[z]/(z^{J+1})$, Laurent scaling $R[z, z^{-1}]$, and finite machine rings | Ch 4 | [`QOU.Core.ObserverCoendColimit.jetGlideFlatSpan_transport_matrixCoeff`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.ObserverCoendColimit/QOU.Core.ObserverCoendColimit.jetGlideFlatSpan_transport_matrixCoeff) |
 
-**Identifications**
+## Identifications
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
