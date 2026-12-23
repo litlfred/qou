@@ -52,8 +52,25 @@
         "reviewed_at": "2026-12-22T15:09:54.091Z",
         "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
         "notes": "Scope sentence and narrower title added (owner card 2026-12-22): items 2-4 are stated as holding in the propositional model W, which is what the Lean proves."
+      },
+      {
+        "field_hash": {
+          "md": "01c17a58fa4e",
+          "ts": "c26b6ad98840",
+          "lean": "4a6f8f17193f",
+          "lean_statement": "7d90c7aa6cdf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:47:05.928Z",
+        "reviewed_sha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+        "notes": "Lean: the bundle drops the conjunct that restated its hypotheses (V_C and not V_R); items 2, 3 and 4 are also stated as separate theorems (counting_decision_transfer_independent, nonvanishing_locus_infinite, verdicts_not_coupled). The statement text already matches. Owner card 2026-12-22 23:06Z."
       }
     ]
   },
-  "updated_at": "2026-12-22T15:09:54.091Z"
+  "updated_at": "2026-12-22T23:47:05.928Z"
 }

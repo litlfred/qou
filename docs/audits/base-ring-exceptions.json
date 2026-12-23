@@ -219,6 +219,16 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (72 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/TensorTowerDecomposition.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-7qhxct",
+   "reason": "Hand-reviewed 2026-12-22 under the ring-first rule: the statement asserts that H_n(q) is a semisimple ring and that the S_lambda are simple modules, both false over a commutative ring that is not a field (over a local ring R with maximal ideal m, m * S_lambda is a proper submodule). The multiplicity spaces V_lambda are images and kernels whose vanishing is decided shape by shape, which also needs a field. The ring-level parts it uses (QuantumGLRing, seminormalRepOf) are already over CommRing."
+  },
+  "BraidKnotOctonion/TensorTowerDetection.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-7qhxct",
+   "reason": "Hand-reviewed 2026-12-22 under the ring-first rule: the statement is a dichotomy (a component of the Markov trace is nonzero exactly when the shape has at most two rows) together with simplicity of the V_lambda; over a commutative ring the nonzero scalars need not be units and the V_lambda are not simple. The decomposition it rests on is field-bound (TensorTowerDecomposition.lean)."
+  },
   "BraidKnotOctonion/TemperleyLiebCommutantGL2.lean": {
    "field-class": 1,
    "pr": "#17395 (TL ≅ U_q(gl_2) commutant, qou-voa6); owner approved this entry on a decision card 2026-12-22 18:02Z",
