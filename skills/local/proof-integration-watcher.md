@@ -73,6 +73,7 @@ content block label.
 | Specialist | When to run |
 |------------|-------------|
 | `proof-gap-audit` | Always (intra + inter gaps) |
+| `proof-pullback-audit` | `.lean` proofs changed (`--changed`: can they be pulled back or made simpler) |
 | `proof-narrative-lean-equivalence` | **Whenever `.lean` is touched OR exists for the block** — covers the four drift classes A/B/C/D + the **missing-narrative** check (`.lean` exists, `.md` absent or stub-only) |
 | `lean-proof-review` | If `.lean` changed |
 | `lean-build-hygiene` | If `.lean` changed — enforces `scripts/lean-best-practices-lint.py --diff` (`BP001`–`BP009`, zero `QOU.*` leaks in community `lean_lib` cones) |
