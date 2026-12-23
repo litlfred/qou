@@ -1903,6 +1903,7 @@ import QOU.Core.TetrahedronLayer
 import QOU.Core.TriangleFlip
 import QOU.Core.SurfaceGluing
 import QOU.Core.SurfaceBlock
+import QOU.Core.RowNames
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Hausdorff
 import QOU.Transcendental.SimplexGluing.Covering

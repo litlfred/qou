@@ -158,6 +158,56 @@ theorem chain_block (b : Bool) :
   exact ⟨⟨n1, d1, e1⟩, ⟨n2, d2, e2⟩, ⟨n3, d3, e3⟩, (h3.relab _).eq_ofFun ((by decide : ∀ b s k,
     (ofFun (block₃ b)).relab (blockρ b 2) s k (chainFun s k).1 (chainFun s k).2) b)⟩
 
+/-! ### A row of crossings
+
+The crossing `i ≥ 1` with the letter `ℓ i` consists of the flips `3 (i - 1)`, `3 (i - 1) + 1`,
+`3 (i - 1) + 2`. -/
+
+variable (ℓ : ℕ → Bool)
+
+/-- The two triangles of the flip `k`. -/
+def rowF (k : ℕ) : Fin 4 := blockF (ℓ (k / 3 + 1)) (Fin.ofNat 3 k)
+
+@[inherit_doc rowF]
+def rowG (k : ℕ) : Fin 4 := blockG (ℓ (k / 3 + 1)) (Fin.ofNat 3 k)
+
+/-- The surface before the flip `k`. -/
+def rowE (k : ℕ) : Glue (Fin 4) (Fin 3) :=
+  if k % 3 = 0 then ofFun (block₃ (ℓ (k / 3)))
+  else if k % 3 = 1 then ofFun (block₁ (ℓ (k / 3 + 1)))
+  else ofFun (block₂ (ℓ (k / 3 + 1)))
+
+/-- The names of the vertices before the flip `k`. -/
+def rowρ (k : ℕ) : Fin 4 → Equiv.Perm (Fin 3) :=
+  if k % 3 = 0 then blockρ (ℓ (k / 3)) 2
+  else if k % 3 = 1 then blockρ (ℓ (k / 3 + 1)) 0
+  else blockρ (ℓ (k / 3 + 1)) 1
+
+/-- **A row of crossings is a sequence of flips.** -/
+theorem row_flip (k : ℕ) : rowF ℓ k ≠ rowG ℓ k ∧
+    (rowE ℓ k).relab (rowρ ℓ k) (rowF ℓ k) 2 (rowG ℓ k) 1 ∧
+      rowE ℓ (k + 1) = ((rowE ℓ k).relab (rowρ ℓ k)).flip (rowF ℓ k) (rowG ℓ k) := by
+  obtain ⟨m, r, hr, rfl⟩ : ∃ m r, r < 3 ∧ k = 3 * m + r :=
+    ⟨k / 3, k % 3, Nat.mod_lt _ (by decide), (Nat.div_add_mod k 3).symm⟩
+  have hd : (3 * m + r) / 3 = m := by omega
+  have hm : (3 * m + r) % 3 = r := by omega
+  have hf : Fin.ofNat 3 (3 * m + r) = ⟨r, hr⟩ := Fin.ext hm
+  obtain ⟨h1, h2, h3, -⟩ := chain_block (ℓ (m + 1))
+  have h4 := (chain_block (ℓ m)).2.2.2
+  unfold rowF rowG rowE rowρ
+  rw [hd, hm, hf]
+  rcases (by omega : r = 0 ∨ r = 1 ∨ r = 2) with rfl | rfl | rfl
+  · rw [show (3 * m + 0 + 1) % 3 = 1 by omega, show (3 * m + 0 + 1) / 3 = m by omega, if_pos rfl,
+      if_pos rfl, if_neg (by decide), if_pos rfl, h4]
+    exact ⟨h1.1, h1.2.1, h1.2.2.symm⟩
+  · rw [show (3 * m + 1 + 1) % 3 = 2 by omega, show (3 * m + 1 + 1) / 3 = m by omega,
+      if_neg (by decide), if_pos rfl, if_neg (by decide), if_pos rfl, if_neg (by decide),
+      if_neg (by decide)]
+    exact ⟨h2.1, h2.2.1, h2.2.2.symm⟩
+  · rw [show (3 * m + 2 + 1) % 3 = 0 by omega, show (3 * m + 2 + 1) / 3 = m + 1 by omega,
+      if_neg (by decide), if_neg (by decide), if_neg (by decide), if_neg (by decide), if_pos rfl]
+    exact ⟨h3.1, h3.2.1, h3.2.2.symm⟩
+
 end Glue
 
 end QOU.Core.SimplexGluing
