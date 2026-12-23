@@ -80,7 +80,7 @@ Nothing here derives it, and using it because it works would be a selection.
 
 ## Literature
 
-- Bonatsos and coauthors, [nucl-th/9709034](https://arxiv.org/abs/nucl-th/9709034): the
+- Raychev, Roussev, Lo Iudice and Terziev, [nucl-th/9709034](https://arxiv.org/abs/nucl-th/9709034): the
   q-deformed oscillator with a spin-orbit term built from the J, L and S Casimirs. Its l(l+1) and
   l.s terms are separate, and the deformation is fitted to the modified oscillator. Read through an
   extracted summary, not in full.
