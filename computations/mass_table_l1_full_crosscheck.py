@@ -85,7 +85,7 @@ def main():
     )
     w.set_content_block("prop:pion-half-figure-eight")
     w.add_data("exact_identities_passed", 5)
-    w.add_data("cross_path_ppb", 0.06)
+    w.add_data("cross_path_ppb", "0.06")
     w.add_assertion("all_exact_pass", computed=1 if all_exact_pass else 0,
                      expected=1, tolerance=0,
                      source="All 5 exact identities below 10⁻⁴⁰")

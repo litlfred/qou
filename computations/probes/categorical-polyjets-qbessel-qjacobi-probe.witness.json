@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-10T19:47:11.588789+00:00",
-  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+  "computedAt": "2026-12-22T20:55:58.403416+00:00",
+  "commitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
   "assertions": [
     {
       "name": "eisenstein_prime_obstruction_and_pentagon_pole_signatures",
@@ -46,27 +46,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 53,
   "computation": "categorical-polyjets-qbessel-qjacobi-probe",
   "scriptFile": "categorical_polyjets_qbessel_qjacobi_probe.py",
-  "scriptHash": "e5edd20148e0",
-  "scriptCommitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
+  "scriptHash": "be33a8e60272",
+  "scriptCommitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 110,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 50,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -140,7 +137,7 @@
       "jackson_qbessel_J0_err_m12_85dps": "0.00000000000000000001456299086005822971561440387745098554035397063906480773831704916587107164389946714905",
       "jackson_qbessel_J0_err_m35_85dps": "2.136483876390290072125515700769276705451653456333079571713835044745486315572511914641e-48",
       "jackson_qbessel_J0_err_m80_85dps": "3.537760726811436350339070298653797015305487921895412174674342050187290686958270799199e-88",
-      "horner_m35_vs_direct_speedup_factor": "8.70051",
+      "horner_m35_vs_direct_speedup_factor": "4.99414",
       "perturbation_convergence_verified": true
     }
   },

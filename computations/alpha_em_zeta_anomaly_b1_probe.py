@@ -148,7 +148,7 @@ def main() -> int:
     # ---- 1. Z_Λ(0) = −1 across dims and covolumes (metric-independence) ----
     cases = [("ℤ¹", [1]), ("ℤ²", [1, 1]), ("ℤ³", [1, 1, 1]), ("ℤ⁸", [1] * 8),
              ("rect cov=2, n=8", [2, 1, 1, 1, 1, 1, 1, 1]),
-             ("rect cov=6, n=3", [1.5, 2.0, 2.0]),
+             ("rect cov=6, n=3", [mp.mpf("1.5"), mp.mpf(2), mp.mpf(2)]),
              ("rect irrational, n=3", [mp.sqrt(2), mp.pi / 2, 1])]
     print(f"\n[1] scalar Epstein Z_Λ(0) (target −1, lattice/covolume-INDEPENDENT):")
     worst = mp.mpf(0)
@@ -156,11 +156,11 @@ def main() -> int:
     for label, av in cases:
         z = Z0(av)
         worst = max(worst, abs(z + 1))
-        z0_table[label] = float(mp.re(z))
+        z0_table[label] = mp.nstr(mp.re(z), 30)
         print(f"    {label:>22}: Z_Λ(0) = {mp.nstr(z, 12)}   |Z(0)+1| = {float(abs(z+1)):.1e}")
     print(f"    ⇒ max |Z_Λ(0) + 1| = {float(worst):.1e}  (metric-independent −1)")
     wb.add_assertion("scalar_epstein_Z0_is_minus_one", computed=worst,
-                     expected=0.0, tolerance=1e-4,
+                     expected="0", tolerance="1e-4",
                      source="Z_Λ(0) = −1 for every flat n-torus (Seeley: a_{n/2}=0, "
                             "dim ker=1); verified n∈{1,2,3,8}, several covolumes")
 
@@ -171,7 +171,7 @@ def main() -> int:
     print(f"    ζ_{{1-form}}(0) = b₁·Z_Λ(0) = 8·({mp.nstr(z0_T8,8)}) = {mp.nstr(zeta_1form_0,10)}")
     print(f"    ⇒ ζ_Λ(0) = −b₁ = −{B1_JACOBIAN}  (the bare topological count)")
     wb.add_assertion("zeta_1form_0_is_minus_b1", computed=fmt(mp.re(zeta_1form_0)),
-                     expected=-float(B1_JACOBIAN), tolerance=1e-3,
+                     expected=str(-B1_JACOBIAN), tolerance="1e-3",
                      source="ζ_{1-form on T^{b₁}}(0)=b₁·Z_Λ(0)=−b₁ (1-form Laplacian "
                             "= b₁ copies of scalar; b₁=8 for the g=4 Bring Jacobian)")
 
@@ -186,7 +186,7 @@ def main() -> int:
           f"integer in ζ(0).")
     covolume_in_heat = abs(hc_num - hc_exp) < mp.mpf("1e-3")
     wb.add_assertion("covolume_in_heat_leading_not_in_zeta0",
-                     computed=abs(hc_num - hc_exp), expected=0.0, tolerance=1e-3,
+                     computed=abs(hc_num - hc_exp), expected="0", tolerance="1e-3",
                      source="covolume V appears in the leading heat coeff V/(4π)^{n/2} "
                             "(μ-absorbable) — NOT in ζ(0), which is the bare count −b₁")
 
@@ -223,8 +223,8 @@ def main() -> int:
         "reverse-engineered to 8π.")
     wb.add_data("b1_jacobian", B1_JACOBIAN)
     wb.add_data("scalar_Z0_by_lattice", z0_table)
-    wb.add_data("max_abs_Z0_plus_1", float(worst))
-    wb.add_data("zeta_1form_0", float(mp.re(zeta_1form_0)))
+    wb.add_data("max_abs_Z0_plus_1", mp.nstr(worst, 30))
+    wb.add_data("zeta_1form_0", mp.nstr(mp.re(zeta_1form_0), 30))
     wb.add_data("heat_leading_matches_covolume", bool(covolume_in_heat))
     wb.add_data("area_form_reference", "2/(3π) = b₁/Area, Area = 12π (metric-dependent)")
     wb.add_data("open_next_piece", "the 1/π per-mode weight (analog of the proved "

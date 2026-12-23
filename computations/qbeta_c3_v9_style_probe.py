@@ -154,27 +154,27 @@ def main() -> int:
 
     results = {}
     any_pass = False
-    best_err_ppm = float("inf")
+    best_err_ppm = mp.inf
     best_name = None
 
     for name, formula in candidates.items():
         try:
             value = formula(q_mp)
-            err_ppm = float(abs(value - target_c3) / abs(target_c3) * 1e6)
-            ok = err_ppm <= 10.0
+            err_ppm = abs(value - target_c3) / abs(target_c3) * mpf("1e6")
+            ok = bool(err_ppm <= 10)
             status = "PASS" if ok else "FAIL"
         except Exception as e:
             value = mpf("nan")
-            err_ppm = float("inf")
+            err_ppm = mp.inf
             ok = False
             status = f"ERROR: {e}"
 
         print(f"  {name}")
-        print(f"     pred = {mp.nstr(value, 12):>22}  miss: {err_ppm:>14.2f} ppm  {status}")
+        print(f"     pred = {mp.nstr(value, 12):>22}  miss: {mp.nstr(err_ppm, 8):>14} ppm  {status}")
 
         results[name] = {
             "computed": mp.nstr(value, 30) if not mp.isnan(value) else "nan",
-            "err_ppm": err_ppm,
+            "err_ppm": mp.nstr(err_ppm, 30),
             "passed": ok,
         }
         if ok:
@@ -187,14 +187,14 @@ def main() -> int:
     print("=" * 76)
     print(" VERDICT")
     print("=" * 76)
-    print(f"  Best: {best_name}  ({best_err_ppm:.2f} ppm)")
+    print(f"  Best: {best_name}  ({mp.nstr(best_err_ppm, 8)} ppm)")
     print()
     if any_pass:
         print("  ★ POSITIVE — V9-style Habiro pattern closes Q_β c_3!")
         print("  This would link m_μ closure (PR #1781) with Q_β residue A closure.")
     else:
         print("  NEGATIVE — V9-style structure does NOT close Q_β c_3.")
-        print(f"  Best is {best_err_ppm:.0f} ppm vs 9,109 ppm prior best.")
+        print(f"  Best is {mp.nstr(best_err_ppm, 6)} ppm vs 9,109 ppm prior best.")
         print()
         print("  Implication: the m_μ V9 closure pattern is observable-specific,")
         print("  NOT a universal Habiro template. Q_β residue A genuinely requires")
@@ -213,7 +213,7 @@ def main() -> int:
     wb.add_data("candidates_tested", list(candidates.keys()))
     wb.add_data("per_candidate_results", results)
     wb.add_data("best_candidate_name", best_name)
-    wb.add_data("best_candidate_err_ppm", best_err_ppm)
+    wb.add_data("best_candidate_err_ppm", mp.nstr(best_err_ppm, 30))
     wb.add_data("any_candidate_passes_10_ppm", any_pass)
 
     out = wb.save()

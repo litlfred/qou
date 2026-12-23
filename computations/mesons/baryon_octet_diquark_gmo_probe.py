@@ -8,7 +8,7 @@ Companion to:
   - `docs/audits/2026-11-24-baryon-octet-diquark-lambda-sigma-gmo.md`.
 
 Evaluates symbolically over Q(q) (SymPy exact rational arithmetic) and numerically at 80 decimal
-places (`mp.mp.dps = 80`, `mpmath 1.4.1`, zero `float64`, zero fitted parameters) across BOTH
+places (80-digit working precision via `set_compute_dps(80)`, `mpmath 1.4.1`, zero `float64`, zero fitted parameters) across BOTH
 registered substrate anchors (`q_proton` and `q_muon` via `q0_comparison`).
 """
 from __future__ import annotations
@@ -31,7 +31,6 @@ set_compute_dps(80)
 
 import mpmath as mp  # noqa: E402
 from mpmath import mpf, fabs, sqrt, log  # noqa: E402
-mp.mp.dps = max(mp.mp.dps, 80)
 
 import sympy as sp  # noqa: E402
 from codata_constants import (  # noqa: E402
