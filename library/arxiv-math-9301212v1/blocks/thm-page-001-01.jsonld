@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/page-001.md (p. 1-1)",
     "claim_id": "arxiv-math-9301212v1#theorem:A",
-    "lean_status": "doc-cited-in-lean-unlinked-claim"
+    "lean_status": "proved-here"
   }
 }

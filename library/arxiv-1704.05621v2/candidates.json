@@ -120,7 +120,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQEhrhart.lean:kimSong",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQEhrhart.lean:existsUnique_ratFunc"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every naturally labelled poset (`kimSong`); over Q(q) the polynomial is unique (`existsUnique_ratFunc`).",
+      "lean_updated": "2026-12-23 qou-lpq1 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",

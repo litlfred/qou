@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Spin labels and the fundamental object",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-spin-labels"
+    "papers/quantum-observable-universe/blocks/prop-spin-labels",
+    "papers/quantum-observable-universe/blocks/prop-su2-clebsch-gordan"
   ],
   "text": "spin-labels-proof.md",
   "provenance": "authored"
