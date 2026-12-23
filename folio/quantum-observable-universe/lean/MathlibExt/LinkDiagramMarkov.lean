@@ -38,25 +38,26 @@ def others (i : Fin m) : Multiset (Fin (m + 1)) :=
 def lj (i : Fin m) (top bot : Fin (m + 1) → E) : Multiset (E × E × ℤ) :=
   (others i).map fun p => (top p, bot p, 0)
 
-/-- The code of one letter between two rows. -/
-def lc (x : Fin m × Bool) (top bot : Fin (m + 1) → E) : Code E :=
-  cd {lx x.1 x.2 top bot} (lj x.1 top bot)
-
 /-- The joins of all strands from one row to the next, with `t` turns each. -/
 def ic (t : ℤ) (top bot : Fin (m + 1) → E) : Code E :=
   cd 0 ((Finset.univ.val : Multiset (Fin (m + 1))).map fun p => (top p, bot p, t))
+
+/-- The code of one level between two rows: a letter, or `none` for a level with no crossing. -/
+def lc : Option (Fin m × Bool) → (Fin (m + 1) → E) → (Fin (m + 1) → E) → Code E
+  | some x, top, bot => cd {lx x.1 x.2 top bot} (lj x.1 top bot)
+  | none, top, bot => ic 0 top bot
 
 /-- Shift a sequence of rows. -/
 def sh (ρ : ℕ → Fin (m + 1) → E) (n : ℕ) : ℕ → Fin (m + 1) → E := fun k => ρ (n + k)
 
 /-- The code of a word with its rows labelled by `ρ`. -/
-def wc : List (Fin m × Bool) → (ℕ → Fin (m + 1) → E) → Code E
+def wc : List (Option (Fin m × Bool)) → (ℕ → Fin (m + 1) → E) → Code E
   | [], _ => cd 0 0
   | x :: w, ρ => lc x (ρ 0) (ρ 1) + wc w (sh ρ 1)
 
 /-- The closure of a word: its code, and the arcs from the bottom row back to the top, with one turn
 each. -/
-def clo (w : List (Fin m × Bool)) (ρ : ℕ → Fin (m + 1) → E) : Code E :=
+def clo (w : List (Option (Fin m × Bool))) (ρ : ℕ → Fin (m + 1) → E) : Code E :=
   wc w ρ + ic 1 (ρ w.length) (ρ 0)
 
 theorem sh_sh (ρ : ℕ → Fin (m + 1) → E) (a b : ℕ) : sh (sh ρ a) b = sh ρ (a + b) := by
@@ -64,7 +65,7 @@ theorem sh_sh (ρ : ℕ → Fin (m + 1) → E) (a b : ℕ) : sh (sh ρ a) b = sh
 
 theorem sh_zero (ρ : ℕ → Fin (m + 1) → E) : sh ρ 0 = ρ := by funext k; simp [sh]
 
-theorem wc_append (u v : List (Fin m × Bool)) (ρ : ℕ → Fin (m + 1) → E) :
+theorem wc_append (u v : List (Option (Fin m × Bool))) (ρ : ℕ → Fin (m + 1) → E) :
     wc (u ++ v) ρ = wc u ρ + wc v (sh ρ u.length) := by
   induction u generalizing ρ with
   | nil => simp only [List.nil_append, wc, List.length_nil, sh_zero]; exact code_ext (by simp [cd, ← Multiset.singleton_add] <;> abel) (by simp [cd, ← Multiset.singleton_add] <;> abel)
@@ -75,21 +76,22 @@ theorem wc_append (u v : List (Fin m × Bool)) (ρ : ℕ → Fin (m + 1) → E) 
 
 /-! ### Relabelling the inner rows -/
 
-theorem lc_map {F : Type u} (f : E → F) (x : Fin m × Bool) (top bot : Fin (m + 1) → E) :
+theorem ic_map {F : Type u} (f : E → F) (t : ℤ) (top bot : Fin (m + 1) → E) :
+    (ic t top bot).map f = ic t (f ∘ top) (f ∘ bot) := by
+  refine code_ext ?_ ?_ <;> simp [ic, cd, Code.map, Function.comp_def, Prod.map]
+
+theorem lc_map {F : Type u} (f : E → F) (x : Option (Fin m × Bool)) (top bot : Fin (m + 1) → E) :
     (lc x top bot).map f = lc x (f ∘ top) (f ∘ bot) := by
-  obtain ⟨i, b⟩ := x
+  rcases x with _ | ⟨i, b⟩
+  · exact ic_map f 0 top bot
   refine code_ext ?_ ?_
   · cases b <;> simp [lc, lx, cd, Code.map, Crossing.map]
   · simp [lc, lj, cd, Code.map, Multiset.map_map, Function.comp_def, Prod.map]
 
-theorem ic_map {F : Type u} (f : E → F) (t : ℤ) (top bot : Fin (m + 1) → E) :
-    (ic t top bot).map f = ic t (f ∘ top) (f ∘ bot) := by
-  refine code_ext ?_ ?_ <;> simp [ic, cd, Code.map, Multiset.map_map, Function.comp_def, Prod.map]
-
 theorem map_add {F : Type u} (f : E → F) (D D' : Code E) : (D + D').map f = D.map f + D'.map f := by
   refine code_ext ?_ ?_ <;> simp [Code.map, Multiset.map_add]
 
-theorem wc_map {F : Type u} (f : E → F) (w : List (Fin m × Bool)) (ρ : ℕ → Fin (m + 1) → E) :
+theorem wc_map {F : Type u} (f : E → F) (w : List (Option (Fin m × Bool))) (ρ : ℕ → Fin (m + 1) → E) :
     (wc w ρ).map f = wc w (fun k => f ∘ ρ k) := by
   induction w generalizing ρ with
   | nil => exact code_ext (by simp [wc, cd, Code.map]) (by simp [wc, cd, Code.map])
@@ -100,9 +102,14 @@ structure Rows (R : Code E) (ρ : ℕ → Fin (m + 1) → E) (n : ℕ) : Prop wh
   inj : ∀ k k' p p', k ≤ n → k' ≤ n → ρ k p = ρ k' p' → k = k' ∧ p = p'
   fresh : ∀ k p, 0 < k → k < n → ¬ R.Occurs (ρ k p)
 
-theorem occurs_lc {x : Fin m × Bool} {top bot : Fin (m + 1) → E} {e : E} (h : (lc x top bot).Occurs e) :
+theorem occurs_lc {x : Option (Fin m × Bool)} {top bot : Fin (m + 1) → E} {e : E} (h : (lc x top bot).Occurs e) :
     ∃ p, e = top p ∨ e = bot p := by
-  obtain ⟨i, b⟩ := x
+  rcases x with _ | ⟨i, b⟩
+  · rcases h with ⟨_, h, _⟩ | ⟨j, hj, hm⟩
+    · simp [lc, ic, cd] at h
+    · simp only [lc, ic, cd, Multiset.mem_map] at hj
+      obtain ⟨p, _, rfl⟩ := hj
+      exact ⟨p, by tauto⟩
   rcases h with ⟨c, hc, hm⟩ | ⟨j, hj, hm⟩
   · simp only [lc, cd, Multiset.mem_singleton] at hc; subst hc
     cases b <;> simp only [lx, Crossing.Mentions] at hm <;>
@@ -111,7 +118,7 @@ theorem occurs_lc {x : Fin m × Bool} {top bot : Fin (m + 1) → E} {e : E} (h :
     obtain ⟨p, _, rfl⟩ := hj
     exact ⟨p, by tauto⟩
 
-theorem occurs_wc {w : List (Fin m × Bool)} {ρ : ℕ → Fin (m + 1) → E} {e : E} (h : (wc w ρ).Occurs e) :
+theorem occurs_wc {w : List (Option (Fin m × Bool))} {ρ : ℕ → Fin (m + 1) → E} {e : E} (h : (wc w ρ).Occurs e) :
     ∃ k p, k ≤ w.length ∧ e = ρ k p := by
   induction w generalizing ρ with
   | nil => rcases h with ⟨_, h, _⟩ | ⟨_, h, _⟩ <;> simp [wc, cd] at h
@@ -138,7 +145,7 @@ theorem idx_none [DecidableEq E] {ρ : ℕ → Fin (m + 1) → E} {n : ℕ} {x :
   have := List.find?_eq_none.1 h (⟨k, hkn⟩, p) (by simp [List.mem_product])
   simp [hk, e] at this
 
-theorem wc_congr (w : List (Fin m × Bool)) {ρ σ : ℕ → Fin (m + 1) → E}
+theorem wc_congr (w : List (Option (Fin m × Bool))) {ρ σ : ℕ → Fin (m + 1) → E}
     (h : ∀ k ≤ w.length, ρ k = σ k) : wc w ρ = wc w σ := by
   induction w generalizing ρ σ with
   | nil => rfl
@@ -186,7 +193,7 @@ theorem toG_injective (ρ : ℕ → Fin (m + 1) → E) (n : ℕ) : Function.Inje
 def canon (ρ : ℕ → Fin (m + 1) → E) (n : ℕ) (k : ℕ) (p : Fin (m + 1)) : E ⊕ ULift.{u} (Fin n × Fin (m + 1)) :=
   if hk : 0 < k ∧ k < n then .inr ⟨(⟨k, hk.2⟩, p)⟩ else .inl (ρ k p)
 
-theorem map_toG {R : Code E} {w : List (Fin m × Bool)} {ρ : ℕ → Fin (m + 1) → E} (h : Rows R ρ w.length) :
+theorem map_toG {R : Code E} {w : List (Option (Fin m × Bool))} {ρ : ℕ → Fin (m + 1) → E} (h : Rows R ρ w.length) :
     (R + wc w ρ).map (toG ρ w.length) = R.map Sum.inl + wc w (canon ρ w.length) := by
   rw [map_add, wc_map]
   congr 1
@@ -203,7 +210,7 @@ theorem map_toG {R : Code E} {w : List (Fin m × Bool)} {ρ : ℕ → Fin (m + 1
 
 /-- **The inner rows can be relabelled**: two labellings of the rows of a word that agree on the
 first and the last row and are fresh inside give Reidemeister equivalent codes. -/
-theorem relabel [Fintype E] {R : Code E} {w : List (Fin m × Bool)} {ρ ρ' : ℕ → Fin (m + 1) → E}
+theorem relabel [Fintype E] {R : Code E} {w : List (Option (Fin m × Bool))} {ρ ρ' : ℕ → Fin (m + 1) → E}
     (h : Rows R ρ w.length) (h' : Rows R ρ' w.length) (h0 : ρ' 0 = ρ 0) (hn : ρ' w.length = ρ w.length) :
     ReidemeisterEquiv ⟨E, R + wc w ρ⟩ ⟨E, R + wc w ρ'⟩ := by
   have e1 := ReidemeisterEquiv.of_move (Move.embed ⟨_, toG_injective ρ w.length⟩ (R + wc w ρ))
@@ -320,6 +327,7 @@ theorem absorbRow [Fintype E] (R K : Code E) (dir : Bool) (S : List (Fin (m + 1)
     refine ReidemeisterEquiv.trans (ReidemeisterEquiv.of_eq key (code_ext (by simp [cd, ← Multiset.singleton_add] <;> abel)
       (by simp [cd, ← Multiset.singleton_add] <;> abel)) rfl) (ReidemeisterEquiv.of_eq (.refl _) rfl ?_)
     rw [Code.map_map]
+    congr 1
     refine Code.map_congr_occurs _ _ _ fun x _ => ?_
     simp only [Function.comp_apply]
     rw [rn_cons]
@@ -329,7 +337,92 @@ theorem absorbRow [Fintype E] (R K : Code E) (dir : Bool) (S : List (Fin (m + 1)
       refine Function.update_of_ne ?_ _ _
       rcases rn_cases S mid bot x with h | ⟨q, hq, h⟩
       · rw [h]; exact Ne.symm hx'
-      · rw [h]; exact Ne.symm (hmb.2 q hq).1 |>.symm.symm ▸ fun e => (hmb.1.2 q hq) e.symm
+      · rw [h]; exact Ne.symm (hmb.1.2 q hq)
+
+/-! ### Local equivalence of words -/
+
+theorem lc_occurs_top (x : Option (Fin m × Bool)) (top bot : Fin (m + 1) → E) (p : Fin (m + 1)) :
+    (lc x top bot).Occurs (top p) := by
+  rcases x with _ | ⟨i, b⟩
+  · exact .inr ⟨(top p, bot p, 0), Multiset.mem_map.2 ⟨p, Finset.mem_univ_val _, rfl⟩, .inl rfl⟩
+  by_cases hp : p = i.castSucc ∨ p = i.succ
+  · refine .inl ⟨lx i b top bot, by simp [lc, cd], ?_⟩
+    rcases hp with rfl | rfl <;> cases b <;> simp [lx, Crossing.Mentions]
+  · push_neg at hp
+    refine .inr ⟨(top p, bot p, 0), ?_, .inl rfl⟩
+    simp only [lc, cd, lj, others, Multiset.mem_map, Finset.mem_val, Finset.mem_filter, Finset.mem_univ,
+      true_and]
+    exact ⟨p, hp, rfl⟩
+
+theorem lc_occurs_bot (x : Option (Fin m × Bool)) (top bot : Fin (m + 1) → E) (p : Fin (m + 1)) :
+    (lc x top bot).Occurs (bot p) := by
+  rcases x with _ | ⟨i, b⟩
+  · exact .inr ⟨(top p, bot p, 0), Multiset.mem_map.2 ⟨p, Finset.mem_univ_val _, rfl⟩, .inr rfl⟩
+  by_cases hp : p = i.castSucc ∨ p = i.succ
+  · refine .inl ⟨lx i b top bot, by simp [lc, cd], ?_⟩
+    rcases hp with rfl | rfl <;> cases b <;> simp [lx, Crossing.Mentions]
+  · push_neg at hp
+    refine .inr ⟨(top p, bot p, 0), ?_, .inr rfl⟩
+    simp only [lc, cd, lj, others, Multiset.mem_map, Finset.mem_val, Finset.mem_filter, Finset.mem_univ,
+      true_and]
+    exact ⟨p, hp, rfl⟩
+
+theorem ic_eq (t : ℤ) (top bot : Fin (m + 1) → E) :
+    ic t top bot = cd 0 ↑((List.finRange (m + 1)).map fun p => (top p, bot p, t)) := by
+  simp only [ic, Fin.univ_val_map, List.ofFn_eq_map]
+
+/-- Two words are **locally equivalent** if, in every context and for all labellings of their rows
+that share the first and the last row, their codes are Reidemeister equivalent. -/
+def Loc (w w' : List (Option (Fin m × Bool))) : Prop :=
+  ∀ (E : Type u) [Fintype E] [DecidableEq E] (R : Code E) (ρ ρ' : ℕ → Fin (m + 1) → E),
+    Rows R ρ w.length → Rows R ρ' w'.length → ρ' 0 = ρ 0 → ρ' w'.length = ρ w.length →
+    ReidemeisterEquiv ⟨E, R + wc w ρ⟩ ⟨E, R + wc w' ρ'⟩
+
+/-- An empty level before a letter goes. -/
+theorem loc_none_left (x : Option (Fin m × Bool)) : Loc.{u} [none, x] [x] := by
+  intro E _ _ R ρ ρ' h h' h0 h1
+  simp only [List.length_cons, List.length_nil] at h h' h1
+  have key := absorbRow R (lc x (ρ 1) (ρ 2)) false (List.finRange (m + 1)) (List.nodup_finRange _)
+    (ρ 1) (ρ 0) (fun p _ q _ e => (h.inj 1 1 p q (by omega) (by omega) e).2)
+    (fun p _ q _ e => by have := (h.inj 1 0 p q (by omega) (by omega) e).1; omega)
+    (fun p _ => h.fresh 1 p (by omega) (by omega)) (fun p _ => lc_occurs_top _ _ _ p)
+  refine ReidemeisterEquiv.trans (ReidemeisterEquiv.of_eq key ?_ rfl) (ReidemeisterEquiv.of_eq (.refl _) rfl ?_)
+  · have e : wc [none, x] ρ = ic 0 (ρ 0) (ρ 1) + (lc x (ρ 1) (ρ 2) + cd 0 0) := rfl
+    have ej : (List.finRange (m + 1)).map (jn false (ρ 1) (ρ 0)) =
+        (List.finRange (m + 1)).map fun p => (ρ 0 p, ρ 1 p, 0) := by simp [jn]
+    rw [e, ic_eq, ej]
+    refine code_ext ?_ ?_ <;> simp only [add_xs, add_js, cd, add_zero, zero_add] <;> abel
+  · have e : wc [x] ρ' = lc x (ρ' 0) (ρ' 1) + cd 0 0 := rfl
+    rw [e, h0, h1, lc_map]
+    have e1 : (rn (List.finRange (m + 1)) (ρ 1) (ρ 0)) ∘ ρ 1 = ρ 0 := funext fun p =>
+      rn_mid (fun p _ q _ e => (h.inj 1 1 p q (by omega) (by omega) e).2) (List.mem_finRange p)
+    have e2 : (rn (List.finRange (m + 1)) (ρ 1) (ρ 0)) ∘ ρ 2 = ρ 2 := funext fun p =>
+      rn_of_not_mem fun q _ e => by have := (h.inj 1 2 q p (by omega) (by omega) e).1; omega
+    rw [e1, e2]
+    exact code_ext (by simp [cd]) (by simp [cd])
+
+/-- An empty level after a letter goes. -/
+theorem loc_none_right (x : Option (Fin m × Bool)) : Loc.{u} [x, none] [x] := by
+  intro E _ _ R ρ ρ' h h' h0 h1
+  simp only [List.length_cons, List.length_nil] at h h' h1
+  have key := absorbRow R (lc x (ρ 0) (ρ 1)) true (List.finRange (m + 1)) (List.nodup_finRange _)
+    (ρ 1) (ρ 2) (fun p _ q _ e => (h.inj 1 1 p q (by omega) (by omega) e).2)
+    (fun p _ q _ e => by have := (h.inj 1 2 p q (by omega) (by omega) e).1; omega)
+    (fun p _ => h.fresh 1 p (by omega) (by omega)) (fun p _ => lc_occurs_bot _ _ _ p)
+  refine ReidemeisterEquiv.trans (ReidemeisterEquiv.of_eq key ?_ rfl) (ReidemeisterEquiv.of_eq (.refl _) rfl ?_)
+  · have e : wc [x, none] ρ = lc x (ρ 0) (ρ 1) + (ic 0 (ρ 1) (ρ 2) + cd 0 0) := rfl
+    have ej : (List.finRange (m + 1)).map (jn true (ρ 1) (ρ 2)) =
+        (List.finRange (m + 1)).map fun p => (ρ 1 p, ρ 2 p, 0) := by simp [jn]
+    rw [e, ic_eq, ej]
+    refine code_ext ?_ ?_ <;> simp only [add_xs, add_js, cd, add_zero, zero_add] <;> abel
+  · have e : wc [x] ρ' = lc x (ρ' 0) (ρ' 1) + cd 0 0 := rfl
+    rw [e, h0, h1, lc_map]
+    have e1 : (rn (List.finRange (m + 1)) (ρ 1) (ρ 2)) ∘ ρ 1 = ρ 2 := funext fun p =>
+      rn_mid (fun p _ q _ e => (h.inj 1 1 p q (by omega) (by omega) e).2) (List.mem_finRange p)
+    have e2 : (rn (List.finRange (m + 1)) (ρ 1) (ρ 2)) ∘ ρ 0 = ρ 0 := funext fun p =>
+      rn_of_not_mem fun q _ e => by have := (h.inj 1 0 q p (by omega) (by omega) e).1; omega
+    rw [e1, e2]
+    exact code_ext (by simp [cd]) (by simp [cd])
 
 end Markov
 
