@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/hecke-semisimple-criterion",
+    "path": "folio/quantum-observable-universe/braids-and-knots/hecke-semisimple-criterion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c4c6b05c7795",
+          "ts": "cccef64dbd66"
+        },
+        "result": "pass",
+        "evidence": "Narrative: R commutative, q a unit, n >= 1. (i) If q^2-1 is zero or a unit, H_n(q) is semisimple iff R is semisimple and 1+q^2+...+q^{2(k-1)} is a unit for all 2<=k<=n. (ii) If q^{2k}-1 is a unit for 1<=k<=n, the seminormal representations exist over R and give H_n(q) = prod_{lambda |- n} End_R(V_lambda). Lean: isSemisimpleRing_hecke_iff: for CommRing R, m : Nat, q a unit with q^2=1 or IsUnit(q^2-1), IsSemisimpleRing (Hecke R q q^-1 m) iff IsSemisimpleRing R and for all 2<=k<=m+1 the sum over i<k of (q^2)^i is a unit. heckeSplitting (named in authorNotes): under SeparatedUpTo q (m+1) an algebra isomorphism Hecke R q q^-1 m = prod over partitions of m+1 of End_R(SYT -> R), given by the seminormal representations. With n = m+1 the hypotheses, quantifier range and conclusion of (i) are identical, including n=1, q^2=1 and the zero ring. (ii) is heckeSplitting; its condition for negative exponents follows from the positive ones since q is a unit. Both directions of the narrative proof follow the Lean argument and each step checks. The Lean file recompiles without error or sorry; axioms are propext, Classical.choice, Quot.sound; the hypotheses are satisfiable (any field). Wording defects that do not change the claim: the overview paragraph overlooks q^2=1, and the last remark on roots of unity should say q^2 != 1.",
+        "notes": "Independent read by a reviewer agent that did not write the text; passages reworded after it were read again by a second agent (agent:independent-review-a1b62931), which agreed.",
+        "reviewed_at": "2026-12-23T01:38:13.000Z",
+        "reviewed_sha": "b23f87642f036acce00161ea7484b7cc3e83667a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a9000fb0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c4c6b05c7795",
+          "ts": "cccef64dbd66"
+        },
+        "result": "pass",
+        "evidence": "Narrative: R commutative, q a unit, n >= 1. (i) If q^2-1 is zero or a unit, H_n(q) is semisimple iff R is semisimple and 1+q^2+...+q^{2(k-1)} is a unit for all 2<=k<=n. (ii) If q^{2k}-1 is a unit for 1<=k<=n, the seminormal representations exist over R and give H_n(q) = prod_{lambda |- n} End_R(V_lambda). Lean: isSemisimpleRing_hecke_iff: for CommRing R, m : Nat, q a unit with q^2=1 or IsUnit(q^2-1), IsSemisimpleRing (Hecke R q q^-1 m) iff IsSemisimpleRing R and for all 2<=k<=m+1 the sum over i<k of (q^2)^i is a unit. heckeSplitting (named in authorNotes): under SeparatedUpTo q (m+1) an algebra isomorphism Hecke R q q^-1 m = prod over partitions of m+1 of End_R(SYT -> R), given by the seminormal representations. With n = m+1 the hypotheses, quantifier range and conclusion of (i) are identical, including n=1, q^2=1 and the zero ring. (ii) is heckeSplitting; its condition for negative exponents follows from the positive ones since q is a unit. Both directions of the narrative proof follow the Lean argument and each step checks. The Lean file recompiles without error or sorry; axioms are propext, Classical.choice, Quot.sound; the hypotheses are satisfiable (any field). Wording defects that do not change the claim: the overview paragraph overlooks q^2=1, and the last remark on roots of unity should say q^2 != 1.",
+        "notes": "Independent read by a reviewer agent that did not write the text; passages reworded after it were read again by a second agent (agent:independent-review-a1b62931), which agreed.",
+        "reviewed_at": "2026-12-23T01:38:13.000Z",
+        "reviewed_sha": "b23f87642f036acce00161ea7484b7cc3e83667a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a9000fb0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
