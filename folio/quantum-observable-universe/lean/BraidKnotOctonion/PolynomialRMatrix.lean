@@ -289,7 +289,7 @@ theorem trunc2_F {p : ℕ} (hp : p + 1 < n + 1) : trunc2 R mon ∘ₗ colActF q 
 noncomputable abbrev flp (R : Type*) [CommRing R] (D : ℕ) :
     Tensor R D 1 ⊗[R] Tensor R D 1 →ₗ[R] Tensor R D 1 ⊗[R] Tensor R D 1 := (TensorProduct.comm R _ _).toLinearMap
 
-theorem flp_trunc2 : flp R D ∘ₗ trunc2 R mon = trunc2 R mon ∘ₗ (QOU.Mass.QuantumSl2.Alg.flip R n).toLinearMap :=
+theorem flp_trunc2 : flp R D ∘ₗ trunc2 R mon = trunc2 R mon ∘ₗ (rowFlip R n).toLinearMap :=
   TensorProduct.ext' fun _ _ => rfl
 
 section Intertwine

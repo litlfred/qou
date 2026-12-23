@@ -129,7 +129,7 @@ theorem drinfeld_kohno_sl2 (ρ : QWt (1 : ℂˣ) a1 (fun _ => 1) (Module.End ℂ
     rw [← sum_lcomp, hsum, LinearMap.id_comp]
   -- the conjugator
   obtain ⟨U, hU1, -, hU3⟩ := ghostBlock_conj (d := 2) (⅟2 : ℂ) ⟨1 / 2, by simp⟩ hκ V hV m K
-  obtain ⟨R, hR⟩ := exists_gBraid_rep hκ 2 (len m K)
+  obtain ⟨R, hR⟩ := exists_gBraid_rep hκ (⅟2 : ℂ) 2 (len m K)
   choose Nr hNr using fun r => (powWt (ghostWt (sC_mul κ)) r).exists_nil
   let N' := (Finset.range (len m K + 1)).sup Nr + N + 1
   have hN' : ∀ r ≤ len m K, (powWt (ghostWt (sC_mul κ)) r).Nil N' := fun r h =>
