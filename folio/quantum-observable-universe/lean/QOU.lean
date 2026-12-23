@@ -8287,6 +8287,7 @@ import QOU.Transcendental.HyperbolicVolume.Cusped.HoroRay
 import QOU.Transcendental.HyperbolicVolume.Cusped.HoroSmulH
 import QOU.Transcendental.HyperbolicVolume.Cusped.Horofunction
 import QOU.Transcendental.HyperbolicVolume.Cusped.IVolNear
+import QOU.Transcendental.HyperbolicVolume.Cusped.IdealTiling
 import QOU.Transcendental.HyperbolicVolume.Cusped.LiftBHypVec
 import QOU.Transcendental.HyperbolicVolume.Cusped.NearIdealPoint
 import QOU.Transcendental.HyperbolicVolume.Cusped.NormEqVolume

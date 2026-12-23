@@ -28,4 +28,6 @@ Since $K$ is compact and connected, a class in $H_3(M, M \setminus K; \mathbb{R}
 $$
 V_0 \, \lVert r w \rVert_1 \;=\; \lvert r \rvert \, V_0 \, \lVert w \rVert_1 \;\le\; \lvert r \rvert \operatorname{vol}(w) \;=\; \lvert \operatorname{vol}(z) \rvert .
 $$
-So $V_0 \lVert z \rVert \le \lvert \operatorname{vol}(z) \rvert$ for all $V_0 < v_3$, and therefore $v_3 \lVert z \rVert \le \lvert \operatorname{vol}(z) \rvert$. ∎
+So $V_0 \lVert z \rVert \le \lvert \operatorname{vol}(z) \rvert$ for all $V_0 < v_3$, and therefore $v_3 \lVert z \rVert \le \lvert \operatorname{vol}(z) \rvert$.
+
+If $z$ is the sum of the tetrahedra of an ideal triangulation, $\operatorname{vol}(z)$ is the sum of their volumes, because they are positively oriented. This is the volume of their union, a fundamental domain, and hence $\operatorname{Vol}(M)$. ∎

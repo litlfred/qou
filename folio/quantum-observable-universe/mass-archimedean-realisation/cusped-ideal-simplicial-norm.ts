@@ -13,7 +13,7 @@ export default theorem({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "Not formalised in Lean: that a complete orientable hyperbolic 3-manifold of finite volume has a system of cusps and horoballs as in the theorem (the thick-thin decomposition), that the cycle of an ideal triangulation has the volume of the manifold, and that the norm of this theorem is the relative simplicial volume. The rank bound of Step 4 is formalised over any commutative ring in any dimension (`Cusps.Quot.exists_proportional`), and the inequality of Steps 2 to 5 for any alternating invariant cocycle with values at most $V$ in any dimension (`Horo.exists_rep_le`).",
+      body: "Not formalised in Lean: that a complete orientable hyperbolic 3-manifold of finite volume has a system of cusps and horoballs as in the theorem (the thick-thin decomposition), and that the norm of this theorem is the relative simplicial volume. The statement on ideal triangulations is `CuspSystem.isGLB_l1_of_tiling`. The rank bound of Step 4 is formalised over any commutative ring in any dimension (`Cusps.Quot.exists_proportional`), and the inequality of Steps 2 to 5 for any alternating invariant cocycle with values at most $V$ in any dimension (`Horo.exists_rep_le`).",
     },
   ],
   tags: ["simplicial-volume", "hyperbolic-volume", "smearing", "cusps", "ideal-tetrahedra", "regular-ideal-tetrahedron"],

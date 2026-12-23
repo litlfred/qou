@@ -20,4 +20,4 @@ $$
 $$
 where $v_3$ is the volume of the regular ideal tetrahedron.
 
-For example, an oriented triangulation of the manifold by ideal tetrahedra that are positively oriented gives a cycle whose volume is that of the manifold.
+In particular, let $M = \Gamma \backslash \mathbb{H}^3$ have an ideal triangulation: finitely many positively oriented ideal tetrahedra with vertices at cusps that overlap only in sets of measure zero, whose union is a fundamental domain for $\Gamma$, and whose sum $z$ is a cycle. Then $\operatorname{Vol}(M) = v_3 \lVert z \rVert$.

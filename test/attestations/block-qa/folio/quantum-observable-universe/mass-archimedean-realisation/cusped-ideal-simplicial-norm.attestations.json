@@ -25,6 +25,24 @@
         "severity": "info",
         "evidence": "Hypotheses and conclusion compared clause by clause with lean.ref (CuspSystem.isGLB_l1); each proof step compared with the Lean lemma that carries it",
         "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "3236a4eb0d26",
+          "ts": "5977e5fd64cd",
+          "lean": "cea6e5efb074",
+          "lean_statement": "cfd3dcab4b57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0505bef0b968ed6b0043f8fe1e49948078316ec8",
+        "severity": "info",
+        "evidence": "Hypotheses and conclusion compared clause by clause with lean.ref (CuspSystem.isGLB_l1), and the last paragraph with CuspSystem.isGLB_l1_of_tiling; each proof step compared with the Lean lemma that carries it",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
       }
     ]
   }
