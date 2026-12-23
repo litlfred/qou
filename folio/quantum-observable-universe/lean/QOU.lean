@@ -8459,6 +8459,7 @@ import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology.FinrankUnitaryInvariantsBasic
 import QOU.Transcendental.MathlibExt.HomogeneousRepresentation
 import QOU.Transcendental.MathlibExt.LieCohomologyComplexPlace.Stability
+import QOU.Transcendental.MathlibExt.LatticeGreen.Decay.CubicAndTetrahedral
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Archimedean
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.NormOne
 import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Vanishing
