@@ -72,10 +72,10 @@ B_SYM_PER_A_FROM_AUDIT: dict[str, str] = {
 }
 
 # Pre-registered decision bounds.
-mp.mp.dps = max(DPS, mp.mp.dps)
-SUPPORT_MAX_REL = mp.mpf("0.10")
-REFUTE_MAX_REL = mp.mpf("0.25")
-P_WINDOW = (mp.mpf("0.70"), mp.mpf("0.80"))
+with mp.workdps(max(DPS, mp.mp.dps)):
+    SUPPORT_MAX_REL = mp.mpf("0.10")
+    REFUTE_MAX_REL = mp.mpf("0.25")
+    P_WINDOW = (mp.mpf("0.70"), mp.mpf("0.80"))
 
 
 def _mean(xs: list[mp.mpf]) -> mp.mpf:
@@ -202,7 +202,11 @@ def run_target(name: str, labels: list[str], A: list[mp.mpf],
 
 
 def main() -> int:
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
 
     labels = [lab for _, _, lab in NUCLIDES]
     A_all = [mp.mpf(a) for _, a, _ in NUCLIDES]

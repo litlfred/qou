@@ -123,7 +123,11 @@ def _framed_mul_3(
 
 
 def main() -> int:
-    mp.dps = 80
+    with mp.workdps(max(80, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("framed-braid-twist-and-srow3-audit", engine="sympy+mpmath")
     w.set_description(
         "Verification witness for beans qou-kebu and qou-jkmh: (1) FramedBraidWord 3 "

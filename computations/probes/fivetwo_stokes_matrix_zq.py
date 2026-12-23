@@ -64,8 +64,6 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
@@ -99,7 +97,8 @@ S_M_TARGET = _sw.S_M_TARGET   # [[1,0,3],[-4,1,-3],[0,0,1]]
 # one witness. Bean qou-3f7a.
 from q_parameter import q_at  # noqa: E402
 from knot_volumes import vol_at  # noqa: E402 — canonical volume registry
-Q0 = mp.mpf(str(q_at(mp.mp.dps)))
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0 = mp.mpf(str(q_at(mp.mp.dps)))
 
 
 # ------------------------------------------------------------------ helpers
@@ -161,6 +160,11 @@ def _det3_series(S):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" 5₂ Z[q^±] Stokes prefactor — inversion relation (eq 4) + "
           "AK-integral tie")

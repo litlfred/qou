@@ -26,14 +26,13 @@ import mpmath as mp
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-mp.mp.dps = 60
 import composition_feasibility_a2_probe as cf  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
-Q = cf.Q
-QI = 1 / Q
-ELL = mp.mpf(-1) / 6
+with mp.workdps(max(60, mp.mp.dps)):
+    Q = cf.Q
+    QI = 1 / Q
+    ELL = mp.mpf(-1) / 6
 
 
 def mat(M):
@@ -53,6 +52,11 @@ def norm(M):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):

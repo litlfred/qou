@@ -80,7 +80,6 @@ def _eval_at_q0(expr: Any, q_sympy: Any | None = None) -> mp.mpf:
 
 def main() -> int:
     set_compute_dps(WORK_DPS)
-    mp.dps = WORK_DPS
 
     builder = WitnessBuilder(
         "frobenius-gram-matrix-probe",

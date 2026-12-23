@@ -42,8 +42,6 @@ sys.path.insert(0, ROOT)
 
 from mpmath import mp, mpf  # noqa: E402
 
-mp.dps = 30  # inputs are f64-resolution; mp only to avoid f64 arithmetic
-
 SIDES = {
     "initial": ["deuteron", "tritium"],
     "final": ["he4", "neutron"],
@@ -73,6 +71,11 @@ def load(atom):
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     subjects = {a: load(a) for side in SIDES.values() for a in side}
     ok = True
 

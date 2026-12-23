@@ -130,13 +130,12 @@ from q_parameter import q_at                                  # noqa: E402
 from pyhecke import gram                                      # noqa: E402
 from qou_substrate.witness import WitnessBuilder              # noqa: E402
 
-mp.dps = 40
 MAGIC = {2, 8, 20, 28, 50, 82, 126}
 
 
 def walk(Z, N, dps=25):
     """Replay the production chain, recording state after each stage."""
-    with mp.workdps(dps + 5):
+    with mp.workdps(max(dps + 5, mp.dps)):
         q0 = q_at(dps + 5)
         h = q0 - mp.mpf(1) / q0
         half, one, zero = mp.mpf(1) / 2, mp.mpf(1), mp.mpf(0)
@@ -184,6 +183,11 @@ def walk(Z, N, dps=25):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     # 1. no tower
     dims = set()
     for Z, N in ((1, 0), (2, 2), (4, 4), (82, 126)):

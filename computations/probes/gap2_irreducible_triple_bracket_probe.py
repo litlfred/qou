@@ -77,9 +77,6 @@ import mpmath as mp  # noqa: E402
 
 import ame_2020_binding_energies as ame  # noqa: E402
 
-mp.mp.dps = 60
-
-
 def _B(Z: int, A: int) -> mp.mpf:
     return mp.mpf(str(ame._binding_mev_exact(Z, A)))
 
@@ -122,6 +119,11 @@ def _deltahedron(A: int) -> set[frozenset[int]]:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ISO = [("D", 1, 2), ("T", 1, 3), ("4He", 2, 4),
            ("5Li", 3, 5), ("6Li", 3, 6), ("7Li", 3, 7)]
     # July witness counts, asserted against the graphs built here.
