@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-23T04:44:03Z
-updated_at: 2026-12-23T04:44:03Z
+updated_at: 2026-12-23T04:55:07Z
 parent: qou-fpjy
 ---
 
@@ -23,3 +23,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).
 - DeTurck-Gluck Theorem 7: the helicity bound on S3 and H3 was missing; proved (`abs_helicity_le_S3`, `abs_helicity_le_H3`).
 - 8 rows set to proved-here, 9 to stated with the missing part named.
 - Left to the threads that hold them: Kohno 1.2.8, Bost-Connes 5 and 8, Springer 2.1, Khesin 2.5, GGM 9, Reyes-Carocca 2, Drinfeld A.
+
+2026-12-23: branch claude/library-rows-behind-lean-2026-12-23 at 6dea3714be. DeTurck-Gluck Theorem 7 proved on S^3 and H^3 (abs_helicity_le_S3, abs_helicity_le_H3; standard axioms). 17 library rows corrected: 8 proved-here, 9 stated with the missing part named. 14 ratchets 0, KG check passes. Owner card out for open and merge. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
