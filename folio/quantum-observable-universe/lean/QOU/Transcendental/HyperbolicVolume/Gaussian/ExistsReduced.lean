@@ -1,4 +1,4 @@
-import QOU.Transcendental.HyperbolicVolume.Gaussian.ExistsMinSize
+import QOU.Core.HyperbolicVolume.GaussianMinSize
 import QOU.Transcendental.HyperbolicVolume.Gaussian.THeight
 import QOU.Transcendental.HyperbolicVolume.Generators.SmulHTm
 import QOU.Transcendental.HyperbolicVolume.Moebius.SmulHMul

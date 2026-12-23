@@ -1,9 +1,10 @@
-import QOU.Transcendental.HyperbolicVolume.Gaussian.PtSmul
+import QOU.Core.HyperbolicVolume.ParabolicColours
 
 /-!
-# Proportional Gaussian vectors have the same point at infinity
+# The point at infinity of a vector over the Gaussian integers
 
-Archimedean step: T3 `pt_eq`
+The vector `(a, b)` gives the point `a / b` of the sphere at infinity, and `∞` if `b = 0`. Proportional
+vectors give the same point (`pt_eq`).
 -/
 
 set_option autoImplicit false
@@ -12,7 +13,12 @@ noncomputable section
 
 namespace QOU.HyperbolicVolume
 
-open Mat2 SLtwo
+/-- The point at infinity of a vector over the Gaussian integers. -/
+def pt (v : Vec GaussianInt) : Option ℂ :=
+  if v.b = 0 then none else some (GaussianInt.toComplex v.a / GaussianInt.toComplex v.b)
+
+/-- Matrices over the Gaussian integers as complex matrices. -/
+abbrev toSL : SLtwo GaussianInt →* SL2 := mapSL GaussianInt.toComplex
 
 /-- Proportional vectors give the same point. -/
 theorem pt_eq {u v : Vec GaussianInt} (hu : u ≠ ⟨0, 0⟩) (hv : v ≠ ⟨0, 0⟩) (h : dt u v = 0) :

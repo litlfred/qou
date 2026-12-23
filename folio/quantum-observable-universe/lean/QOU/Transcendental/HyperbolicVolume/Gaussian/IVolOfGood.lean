@@ -1,4 +1,4 @@
-import QOU.Transcendental.HyperbolicVolume.Gaussian.PtEq
+import QOU.Core.HyperbolicVolume.GaussianPoint
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolShape
 
 /-!

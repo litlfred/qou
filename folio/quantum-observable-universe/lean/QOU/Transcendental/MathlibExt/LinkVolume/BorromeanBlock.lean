@@ -1,6 +1,7 @@
 import QOU.Transcendental.MathlibExt.LinkVolume.IdealLowerBound
 import QOU.Core.HyperbolicVolume.BorromeanRep
 import QOU.Transcendental.HyperbolicVolume.Gaussian.IVolOfGood
+import QOU.Transcendental.HyperbolicVolume.Gaussian.PtSmul
 
 /-!
 # The simplicial volume of the Borromean block is at least `8 G / v₃`

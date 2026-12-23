@@ -1,8 +1,8 @@
-import QOU.Core.HyperbolicVolume.ParabolicColours
+import QOU.Core.HyperbolicVolume.GaussianPoint
 import QOU.Transcendental.HyperbolicVolume.Moebius
 
 /-!
-# The point at infinity of a vector over the Gaussian integers
+# `SL₂(ℤ[i])` acts on the points at infinity of Gaussian vectors
 
 Archimedean step: T3 `pt_smul`
 -/
@@ -14,13 +14,6 @@ noncomputable section
 namespace QOU.HyperbolicVolume
 
 open Mat2 SLtwo
-
-/-- The point at infinity of a vector over the Gaussian integers. -/
-def pt (v : Vec GaussianInt) : Option ℂ :=
-  if v.b = 0 then none else some (GaussianInt.toComplex v.a / GaussianInt.toComplex v.b)
-
-/-- Matrices over the Gaussian integers as complex matrices. -/
-abbrev toSL : SLtwo GaussianInt →* SL2 := mapSL GaussianInt.toComplex
 
 /-- **The point of a vector is equivariant.** -/
 theorem pt_smul (g : SLtwo GaussianInt) {v : Vec GaussianInt} (hv : v ≠ ⟨0, 0⟩) :
