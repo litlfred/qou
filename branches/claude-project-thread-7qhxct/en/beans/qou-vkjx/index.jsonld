@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vkjx",
+  "dcterms:title": "Riemann hypothesis for curves over finite fields from the point-count bound, and the Weil zeta instance (Lean)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T23:02:37Z",
+  "dcterms:modified": "2026-12-22T23:05:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-8e6n/",
+      "dcterms:identifier": "qou-8e6n",
+      "dcterms:title": "Formalise Weil's bound for curves over finite fields in Lean (thm:hasse-weil-bound, provedIn weil1948)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vkjx--riemann-hypothesis-for-curves-over-finite-fields-f.md"
+  },
+  "dcterms:description": "Work package 5 of qou-8e6n (plan: project folder weil-riemann-roch/PLAN.md). In Lean 4: from a lower bound N_{mr} ≥ q^{mr} − C q^{mr/2} on the point counts of a function field F over F_q, deduce |α_i| = √q; build the LocalQZetaFunction of a genus-4 F and its IsWeilZeta instance.\n\n## Done when\n\nThe Riemann hypothesis for every F finite separable over F_q(x) is a sorry-free Lean theorem on the standard axioms with no bound as a hypothesis, and IsWeilZeta follows in genus 4. Going into qou, and repointing thm:hasse-weil-bound, wait for the owner's card.\n\n## 2026-12-22 — claimed (session_01Qmmkt6Zw27qmx77N15X63w), branch claude/project-thread-dvvvf6\n\nW1–W4 compile in the project folder. Only a lower bound is needed, one-sided, along the multiples of one m (curveRH_of_lower_bound). The bound is still a hypothesis: it comes from work package 4 (qou-lwb4). Next: base change of the one-field lower bound to all large extensions.\n\n## 2026-12-22 — W1–W8 compile in the project folder (session_01Qmmkt6Zw27qmx77N15X63w)\n\nSorry-free on the standard axioms; see W-README.md there. curveRH_of_oneField: the Riemann hypothesis for every finite separable F over F_q(x), and isWeilZeta_of_oneField: IsWeilZeta in genus 4, both from one hypothesis, OneFieldLowerBound (W7), which is work package 4 (qou-lwb4). Remaining: prove that input and pass it in; owner's card; port. Not covered: that Bring's curve over F_q is a function field of genus 4."
+}

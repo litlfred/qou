@@ -109,37 +109,37 @@
    "remark": 4
   },
   "citedBy": {
-   "files": 16,
+   "files": 17,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/10b985d8ce677080ea0497fe32eafdddc324694e/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/10b985d8ce677080ea0497fe32eafdddc324694e/folio/quantum-observable-universe/mass-theory"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/appendix-surreals"
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/10b985d8ce677080ea0497fe32eafdddc324694e/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/10b985d8ce677080ea0497fe32eafdddc324694e/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/10b985d8ce677080ea0497fe32eafdddc324694e/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     },
     {
      "path": "folio/speculative-open-problems/vol41-transcendence-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/311f74fd98040f8c9a34d74a531f392d17f84c3c/folio/speculative-open-problems/vol41-transcendence-framing"
+     "href": "https://github.com/litlfred/qou/tree/10b985d8ce677080ea0497fe32eafdddc324694e/folio/speculative-open-problems/vol41-transcendence-framing"
     }
    ]
   }

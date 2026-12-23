@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jones-markov-weights-unique",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jones-markov-weights-unique",
+  "kind": "proof",
+  "title": "Proof that the Jones--Markov weights are unique",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jones-markov-weights-unique",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/ram1991"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.markov_eq_sum_iff",
+  "text": "jones-markov-weights-unique-proof.md",
+  "provenance": "authored"
+}

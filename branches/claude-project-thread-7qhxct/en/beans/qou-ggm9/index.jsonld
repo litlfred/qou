@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ggm9",
+  "dcterms:title": "Prove GGM Theorem 9 for all indices, and the q-exponential (GK 34, FG 51-54), in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T23:02:30Z",
+  "dcterms:modified": "2026-12-22T23:02:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dk7p/",
+    "dcterms:identifier": "qou-dk7p",
+    "dcterms:title": "Analytic / transcendental stratification"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ggm9--ggm-theorem-9-and-the-q-exponential-in-lean.md"
+  },
+  "dcterms:description": "Thread \"Complete the universe chapter, blocks A–M\", session_01Qmmkt4rWNKiWgFepCMM6CW. From round5/library-links/results-needing-proof.md. Branch `claude/ggm-theorem9-all-indices`, head f616bf38bb.\n\n- [x] `arxiv-2012.00062v3#theorem:9`: (49), (52), (54), (55) for all integers m, l over any commutative ring, at q and at q^-1 (`QCalculus.GGMFigureEightAllIndices`). (53) is misprinted in the source: `symmetry` is the corrected law, `symmetry_as_printed_false` refutes the printed one.\n- [x] `arxiv-1107.5588v2#equation:34` and `arxiv-math-0311245v7#equation:51`, formal part (`QCalculus.QExponential`): product, (52), uniqueness up to a constant, (53), logarithm (sign error in the source, already noted in CitedClusterDilog).\n- [x] (54), `QOU.Transcendental.QCalculus.QExponentialAsymptotics`.\n- [ ] Ratchets against the merge base; owner card; PR; merge.\n- [ ] After PR #17736 (library entries) and this one are merged: set the three claims to proved, linked to the theorems above."
+}
