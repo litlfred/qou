@@ -95,6 +95,7 @@ def main() -> int:
     wb.add_data("can_return_quantum", [show(n) for n in at_base])
     wb.add_data("mirror_reachable", mirror in reach)
     wb.add_data("ring_reachable", [show(n) for n in rings])
+    wb.add_assertion("collider_alone_feasible_k", [k for k, ok in coll.items() if ok], [3, 6])  # qou-srvu
     print(f"witness -> {wb.save()}")
     return 0
 
