@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:hyperbolic-knot-shape-fields",
   title:
-    "Shape fields of hyperbolic knot triangulations, with the edge equations verified exactly",
+    "Shape fields of hyperbolic knot triangulations, with the edge and cusp equations verified exactly",
   computation: {
     engine: "sympy",
     script:
@@ -28,6 +28,7 @@ export default proposition({
   proofs: ["prf:hyperbolic-knot-shape-fields"],
   cites: ["thurston1978", "neumann-zagier1985", "martelli2016"],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Issue #18309: the statement now includes both cusp equations for all four knots (before: 4_1 only, the others by machine check outside the proposition), with the shapes and the exponents in the table. Lean: `SatisfiesCuspEquation`, `cusp41`, `cusp52`, `cusp61`, `cusp72`."},
     {
       kind: "status",
       date: "2026-12-11",

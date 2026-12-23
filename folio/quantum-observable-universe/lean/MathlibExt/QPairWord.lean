@@ -16,6 +16,43 @@ namespace PairPatternWords
 
 open InjectionPairs PairPartitionWeight
 
+/-- The inversion factors of a word of pair pattern `V` multiply to one factor per edge of the pairs
+of `V`. The coefficients satisfy `C ⋆ ⋆ = μ`, `C ⋆ 1 = t μ`, `C 1 1 = μ⁻¹` and `C 1 ⋆ = (t μ)⁻¹` below
+the diagonal. -/
+theorem inversion_prod_eq_edgeProd {k : Type*} [CommRing k] {C : Bool → Bool → ℕ → ℕ → k} {t : k}
+    {μ : ℕ → ℕ → k} (r1 : ∀ i j, i < j → C true true i j = μ i j)
+    (r2 : ∀ i j, i < j → C true false i j = t * μ i j)
+    (r3 : ∀ i j, i < j → C true true i j * C false false i j = 1)
+    (r4 : ∀ i j, i < j → C true false i j * C false true i j = 1)
+    {m : ℕ} (ε : Fin m → Bool) {V : Equiv.Perm (Fin m)} (hV : IsPairPartition V)
+    (g : Opener V ↪ ℕ) (hgood : ∀ w, w < V w → ε w = false ∧ ε (V w) = true) :
+    (∏ k, ∏ l, if k < l ∧ g (openerOf hV l) < g (openerOf hV k) then
+        C (ε l) (ε k) (g (openerOf hV l)) (g (openerOf hV k)) else 1)
+      = edgeProd (edgeFactor V t) g
+          (fun e => μ (min (g e.1.1) (g e.1.2)) (max (g e.1.1) (g e.1.2))) := by
+  have hpat (l l' : Fin m) : g (openerOf hV l') = g (openerOf hV l) ↔ l' = l ∨ l' = V l := by
+    rw [g.injective.eq_iff]; exact openerOf_eq_iff hV l l'
+  refine (inversion_prod_eq C r3 r4 hV (fun l => g (openerOf hV l)) ε hpat hgood).trans ?_
+  rw [prod_openers_eq_prod_edge V fun w w' => weight C (V w) w' (V w') (g (openerOf hV w))
+    (g (openerOf hV w')), edgeProd]
+  refine Finset.prod_congr rfl fun e _ => ?_
+  rw [openerOf_opener, openerOf_opener]
+  have hne : g e.1.1 ≠ g e.1.2 := fun h => e.2.ne (g.injective h)
+  unfold weight edgeFactor
+  by_cases a1 : V e.1.1.1 < e.1.2.1
+  · rw [if_pos a1, if_pos a1]
+  rw [if_neg a1, if_neg a1]
+  by_cases a2 : V e.1.1.1 < V e.1.2.1
+  · rw [if_pos a2, if_pos a2]
+    exact r2 _ _ (min_lt_max.2 hne)
+  rw [if_neg a2, if_neg a2]
+  by_cases a3 : g e.1.1 < g e.1.2
+  · rw [if_pos a3, if_pos (by simpa using a3), min_eq_left a3.le, max_eq_right a3.le, r1 _ _ a3,
+      r2 _ _ a3]
+  · have a4 : g e.1.2 < g e.1.1 := lt_of_le_of_ne (not_lt.1 a3) hne.symm
+    rw [if_neg a3, if_neg (by simpa using a3), r2 _ _ a4, mul_left_comm, mul_comm (C _ _ _ _),
+      ← r1 _ _ a4, r3 _ _ a4, mul_one]
+
 /-- The value of `φ` on a word of pair pattern `V`: one factor per edge of the pairs of `V`, times one
 covariance per pair. The coefficients satisfy `C ⋆ ⋆ = μ`, `C ⋆ 1 = t μ`, `C 1 1 = μ⁻¹` and
 `C 1 ⋆ = (t μ)⁻¹` below the diagonal. -/
@@ -48,27 +85,7 @@ theorem map_word_pair {k A : Type*} [CommRing k] [Ring A] [Algebra k A] {φ : A 
     exact hcov _ _ _
   rw [hK]
   by_cases hgood : ∀ w, w < V w → ε w = false ∧ ε (V w) = true
-  · congr 1
-    refine (inversion_prod_eq C t r3 r4 (fun i j hij => ?_) hV (fun l => g (openerOf hV l)) ε hpat
-      hgood).trans ?_
-    · rw [r2 i j hij, mul_left_comm, mul_comm (C _ _ _ _), ← r1 i j hij, r3 i j hij, mul_one]
-    rw [prod_openers_eq_prod_edge V fun w w' => weight C t (V w) w' (V w') (g (openerOf hV w))
-      (g (openerOf hV w')), edgeProd]
-    refine Finset.prod_congr rfl fun e _ => ?_
-    rw [openerOf_opener, openerOf_opener]
-    have hne : g e.1.1 ≠ g e.1.2 := fun h => e.2.ne (g.injective h)
-    unfold weight edgeFactor
-    by_cases a1 : V e.1.1.1 < e.1.2.1
-    · rw [if_pos a1, if_pos a1]
-    rw [if_neg a1, if_neg a1]
-    by_cases a2 : V e.1.1.1 < V e.1.2.1
-    · rw [if_pos a2, if_pos a2]
-      exact r2 _ _ (min_lt_max.2 hne)
-    rw [if_neg a2, if_neg a2]
-    by_cases a3 : g e.1.1 < g e.1.2
-    · rw [if_pos a3, if_pos (by simpa using a3), min_eq_left a3.le, max_eq_right a3.le, r1 _ _ a3,
-        r2 _ _ a3]
-    · rw [if_neg a3, if_neg (by simpa using a3)]
+  · rw [inversion_prod_eq_edgeProd r1 r2 r3 r4 ε hV g hgood]
   · push_neg at hgood
     obtain ⟨w, hw, hne⟩ := hgood
     rw [Finset.prod_eq_zero (Finset.mem_filter.2 ⟨Finset.mem_univ w, hw⟩)
