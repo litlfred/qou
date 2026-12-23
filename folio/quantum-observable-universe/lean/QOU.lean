@@ -279,6 +279,7 @@ import CompactQuantumMetrics.DerivationRankNullity
 import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2Casimir
+import CompactQuantumMetrics.OqSU2ConjugateStar
 import QOU.Transcendental.CompactQuantumMetrics.OqSU2PeterWeylL2
 import CompactQuantumMetrics.PosSemidefTraceZero
 import CompactQuantumMetrics.SDP
@@ -7313,6 +7314,7 @@ import QOU.Transcendental.MathlibExt.Kesten.Group
 import QOU.Transcendental.MathlibExt.Kesten.HalfLine
 import QOU.Transcendental.MathlibExt.Kesten.Mean
 import QOU.Transcendental.MathlibExt.Kesten.Norm
+import QOU.Transcendental.MathlibExt.Kesten.SUq2
 import QOU.Transcendental.MathlibExt.SurrealNumbers.RealNumbers
 import QOU.Transcendental.MathlibExt.CutoffExistence
 import QOU.Transcendental.MathlibExt.InvariantFormsComparison
