@@ -12,10 +12,11 @@
   ],
   "label": "thm:vacuum-ring-sqrt-q",
   "kind": "theorem",
-  "title": "The braiding of a model gives a square root of its parameter $q$",
+  "title": "The standard rank-two braiding with a cup and a cap gives a square root of $q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-snake-identity",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists",
     "papers/quantum-observable-universe/blocks/prop-vacuum-ring-sqrt-q-criterion"
   ],
   "proofs": [
@@ -28,7 +29,7 @@
     "inertia",
     "ribbon"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.vacuum_ring_sqrt_q",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.vacuum_ring_square_root",
   "text": "vacuum-ring-sqrt-q.md",
   "leanSource": "vacuum-ring-sqrt-q.lean",
   "provenance": "authored"

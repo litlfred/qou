@@ -12,7 +12,7 @@
   ],
   "label": "prf:vacuum-ring-sqrt-q",
   "kind": "proof",
-  "title": "Proof that the braiding of a model gives a square root of its parameter",
+  "title": "Proof that the standard rank-two braiding with a cup and a cap gives a square root of q",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-vacuum-ring-sqrt-q",
     "papers/quantum-observable-universe/blocks/prop-vacuum-ring-sqrt-q-criterion"
