@@ -15,7 +15,7 @@ import Mathlib.Tactic
 Compiled formalisation of `prop:borel-partial-resolution`.
 
 Borel's rank theorem is `KTheory.borel_rank_theorem`, and `borel_partial_resolution_kGroups`
-(`QOU.Transcendental.Observations.BorelPartialResolutionKGroups`) applies it to these fields. Here it
+(`QOU.Observations.BorelPartialResolutionKGroups`) applies it to these fields. Here it
 enters as the formula
 `borelRankPredicted n r₁ r₂` (`r₂` for even `n`, `r₁ + r₂` for odd `n`) of
 `MathlibExt.BorelRank`, evaluated at the numbers of real and complex places of each field.
