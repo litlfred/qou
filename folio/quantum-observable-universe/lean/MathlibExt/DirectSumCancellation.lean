@@ -2,12 +2,16 @@ import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.RingTheory.Noetherian.Orzech
 import Mathlib.LinearAlgebra.Projection
+import Mathlib.Algebra.FreeAlgebra
+import Mathlib.RingTheory.Artinian.Module
 
 /-!
 # Cancellation of a summand of finite length
 
 **`DirectSumCancellation.cancel`**: if `X ⊕ M ≅ Y ⊕ M` as modules over a ring and `M` has finite length, then `X ≅ Y`. The modules `X`, `Y`
 are arbitrary.
+
+**`cancel_ops`**: the same for modules with families of operators over a commutative ring.
 
 *Proof.* If `M` splits as a sum of two non-zero summands, cancel them one after the other. Otherwise every endomorphism of `M` is a unit or
 nilpotent (Fitting). Write the isomorphism as a matrix `(a b; c d)`. If `d` is a unit then `x ↦ a x − b d⁻¹ c x` is an isomorphism `X ≅ Y`
@@ -139,5 +143,44 @@ theorem cancel {A : Type*} [Ring A] {X Y M : Type u} [AddCommGroup X] [Module A 
       (((LinearEquiv.prodAssoc A X P Q).trans ((LinearEquiv.refl A X).prodCongr e)).trans
         (φ.trans ((LinearEquiv.prodAssoc A Y P Q).trans ((LinearEquiv.refl A Y).prodCongr e)).symm))
     exact ih P (hlt p q hpq hq) X Y ψ
+
+/-- **Cancellation for families of operators.** If `f ⊕ h` and `g ⊕ h` are conjugate and the module of `h` has finite length, then `f` and `g` are
+conjugate. -/
+theorem cancel_ops {K J : Type*} [CommRing K] {X Y M : Type u} [AddCommGroup X] [Module K X] [AddCommGroup Y] [Module K Y] [AddCommGroup M]
+    [Module K M] [IsNoetherian K M] [IsArtinian K M] {f : J → Module.End K X} {g : J → Module.End K Y} {h : J → Module.End K M}
+    (φ : (X × M) ≃ₗ[K] Y × M) (hφ : ∀ j x m, φ (f j x, h j m) = (g j (φ (x, m)).1, h j (φ (x, m)).2)) :
+    ∃ ψ : X ≃ₗ[K] Y, ∀ j x, ψ (f j x) = g j (ψ x) := by
+  let A := FreeAlgebra K J
+  letI : Module A X := Module.compHom X (FreeAlgebra.lift K f).toRingHom
+  letI : Module A Y := Module.compHom Y (FreeAlgebra.lift K g).toRingHom
+  letI : Module A M := Module.compHom M (FreeAlgebra.lift K h).toRingHom
+  have tX : ∀ (c : K) (x : X), (algebraMap K A c) • x = c • x := fun c x => LinearMap.congr_fun ((FreeAlgebra.lift K f).commutes c) x
+  have tY : ∀ (c : K) (x : Y), (algebraMap K A c) • x = c • x := fun c x => LinearMap.congr_fun ((FreeAlgebra.lift K g).commutes c) x
+  have tM : ∀ (c : K) (x : M), (algebraMap K A c) • x = c • x := fun c x => LinearMap.congr_fun ((FreeAlgebra.lift K h).commutes c) x
+  have oX : ∀ (j : J) (x : X), (FreeAlgebra.ι K j : A) • x = f j x := fun j x => LinearMap.congr_fun (FreeAlgebra.lift_ι_apply f j) x
+  have oY : ∀ (j : J) (x : Y), (FreeAlgebra.ι K j : A) • x = g j x := fun j x => LinearMap.congr_fun (FreeAlgebra.lift_ι_apply g j) x
+  have oM : ∀ (j : J) (x : M), (FreeAlgebra.ι K j : A) • x = h j x := fun j x => LinearMap.congr_fun (FreeAlgebra.lift_ι_apply h j) x
+  haveI : IsScalarTower K A M := ⟨fun c z x => by rw [Algebra.smul_def, mul_smul, tM]⟩
+  haveI : IsNoetherian A M := isNoetherian_of_tower K inferInstance
+  haveI : IsArtinian A M := isArtinian_of_tower K inferInstance
+  have key : ∀ (z : A) (x : X × M), φ (z • x) = z • φ x := fun z => by
+    induction z using FreeAlgebra.induction with
+    | grade0 c =>
+      intro x
+      have h1 : (algebraMap K (FreeAlgebra K J) c : A) • x = c • x := Prod.ext (tX _ _) (tM _ _)
+      have h2 : ∀ y : Y × M, (algebraMap K (FreeAlgebra K J) c : A) • y = c • y := fun y => Prod.ext (tY _ _) (tM _ _)
+      rw [h1, h2, φ.map_smul]
+    | grade1 j =>
+      intro x
+      have h1 : (FreeAlgebra.ι K j : A) • x = (f j x.1, h j x.2) := Prod.ext (oX _ _) (oM _ _)
+      rw [h1, hφ]; exact Prod.ext (oY _ _).symm (oM _ _).symm
+    | mul a b ha hb => intro x; rw [mul_smul, ha, hb, mul_smul]
+    | add a b ha hb => intro x; rw [add_smul, map_add, ha, hb, add_smul]
+  obtain ⟨ψ⟩ := cancel (A := A) (X := X) (Y := Y) (M := M) { φ with map_smul' := key }
+  refine ⟨{ ψ with map_smul' := fun c x => ?_ }, fun j x => ?_⟩
+  · have := ψ.map_smul (algebraMap K A c) x
+    rwa [tX, tY] at this
+  · have := ψ.map_smul (FreeAlgebra.ι K j : A) x
+    rwa [oX, oY] at this
 
 end DirectSumCancellation
