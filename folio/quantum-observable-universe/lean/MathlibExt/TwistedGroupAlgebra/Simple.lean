@@ -9,8 +9,9 @@ import Mathlib.SetTheory.Cardinal.Finite
 
 Let every element of `G` have square `1` and let `F` be altercommutative, `F(x, y) = -F(y, x)` for
 distinct `x, y ≠ 1`. If `2` and `|G| - 2` are units of `R` (with `|G| = 0` when `G` is infinite),
-then the two-sided ideals of `R_F[G]` are exactly the ideals of the base ring `R`. When `R` is a
-field this says that `R_F[G]` is simple, which is Proposition 3.6 of Albuquerque and Majid.
+then the two-sided ideals of `R_F[G]` are exactly the ideals of the base ring `R`. So `R_F[G]`
+is simple if and only if `R` is a field; Proposition 3.6 of Albuquerque and Majid is the case of a
+field.
 
 Reference: H. Albuquerque, S. Majid, *Quasialgebra structure of the octonions*, section 3
 (arXiv:math/9802116).
@@ -105,12 +106,15 @@ noncomputable def idealEquiv (h : ∀ I : TwoSidedIdeal (TwistedGroupAlgebra F),
       simpa using (mem_coeffIdeal K _).1 this 1
     · exact (mem_coeffIdeal K a).2 fun x => hJK ((mem_coeffIdeal J a).1 ha x)
 
-/-- Over a field, the same hypothesis says that `R_F[G]` is simple. -/
-theorem isSimpleRing_of_const (hR : IsField R)
+/-- If every two-sided ideal contains the constant term of each of its members, then the two-sided
+ideals of `R_F[G]` are those with coefficients in an ideal of `R`, for exactly one ideal of `R`. In
+particular `R_F[G]` is simple if and only if `R` is a field. -/
+theorem isSimpleRing_iff_of_const
     (h : ∀ I : TwoSidedIdeal (TwistedGroupAlgebra F), ∀ a ∈ I, of F 1 (a 1) ∈ I) :
-    IsSimpleRing (TwistedGroupAlgebra F) := by
-  have := Ring.isField_iff_isSimpleOrder_ideal.1 hR
-  exact ⟨(idealEquiv h).symm.isSimpleOrder⟩
+    Function.Bijective (coeffIdeal F) ∧ (IsSimpleRing (TwistedGroupAlgebra F) ↔ IsField R) := by
+  refine ⟨(idealEquiv h).bijective, ?_⟩
+  rw [Ring.isField_iff_isSimpleOrder_ideal, (idealEquiv h).isSimpleOrder_iff]
+  exact ⟨fun h => h.simple, fun h => ⟨h⟩⟩
 
 end Group
 
@@ -182,20 +186,17 @@ noncomputable def idealEquivOfAltercommutative [DecidableEq G] (sq : ∀ x : G, 
     Ideal R ≃o TwoSidedIdeal (TwistedGroupAlgebra F) :=
   idealEquiv fun I a ha => const_mem_of_isAltercommutative sq hF h2 hG I a ha
 
-/-- **Albuquerque–Majid, Proposition 3.6**, for any diagonal strong involution and for finite or
-infinite `G`: over a field in which `2 ≠ 0` and `|G| ≠ 2`, the algebra `R_F[G]` is simple.
+/-- **Albuquerque–Majid, Proposition 3.6**, for any diagonal strong involution, for finite or
+infinite `G`, and over a commutative ring in which `2` and `|G| - 2` are invertible: the two-sided
+ideals of `R_F[G]` are the ideals of `R`, and `R_F[G]` is simple if and only if `R` is a field.
 
 Cited result: arxiv-math-9802116v1#proposition:3.6 -/
-theorem isSimpleRing_of_isStrongInvolution [DecidableEq G] (hR : IsField R) (s : G → R)
-    (h : IsStrongInvolution (diag F s)) (h2 : (2 : R) ≠ 0) (hG : (Nat.card G : R) ≠ 2) :
-    IsSimpleRing (TwistedGroupAlgebra F) := by
-  have := hR.nontrivial
+theorem isSimpleRing_iff_of_isStrongInvolution [DecidableEq G] [Nontrivial R] (s : G → R)
+    (h : IsStrongInvolution (diag F s)) (h2 : IsUnit (2 : R))
+    (hG : IsUnit ((Nat.card G : R) - 2)) :
+    Function.Bijective (coeffIdeal F) ∧ (IsSimpleRing (TwistedGroupAlgebra F) ↔ IsField R) := by
   obtain ⟨sq, -, hF⟩ := (isStrongInvolution_diag_iff s).1 h
-  have unit : ∀ r : R, r ≠ 0 → IsUnit r := fun r hr =>
-    let ⟨t, ht⟩ := hR.mul_inv_cancel hr
-    ⟨⟨r, t, ht, (mul_comm t r).trans ht⟩, rfl⟩
-  exact isSimpleRing_of_const hR
-    (const_mem_of_isAltercommutative sq hF (unit _ h2) (unit _ (sub_ne_zero.2 hG)))
+  exact isSimpleRing_iff_of_const (const_mem_of_isAltercommutative sq hF h2 hG)
 
 end Comm
 

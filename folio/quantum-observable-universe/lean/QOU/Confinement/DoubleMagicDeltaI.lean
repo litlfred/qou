@@ -21,7 +21,6 @@ LaTeX label: `conj:double-magic-delta-i-bound`
 ## References
 
 - [leitner2026] observations / double-magic-delta-i-bound
-- [leitner2026] conj:diagrammatic-double-magic-lr-fusion
 - [leitner2026] rem:torus-knot-shell-binding
 -/
 
@@ -96,10 +95,10 @@ theorem empirical_deltaI_in_zero_one :
     prediction. -/
 -- Ref: [leitner2026] conj:double-magic-delta-i-bound
 class DeltaIBoundConjecture where
-  /-- Predicate: is the (iZ, iN)-shell pair LR-fusion-compatible
-      (=> can support a doubly-magic isotope)? -/
+  /-- Predicate: can the (iZ, iN)-shell pair support a doubly-magic
+      isotope? -/
   IsLRCompatible : ℕ → ℕ → Prop
-  /-- The conjectural iff: LR-fusion is compatible iff `|Δi| ≤ 1`. -/
+  /-- The conjectural iff: the pair is compatible iff `|Δi| ≤ 1`. -/
   compatible_iff_deltaI_le_one :
     ∀ (iZ iN : ℕ), 1 ≤ iZ → iZ ≤ 7 → 1 ≤ iN → iN ≤ 7 →
       (IsLRCompatible iZ iN ↔ |((iN : ℤ) - iZ)| ≤ 1)
@@ -112,7 +111,7 @@ def allShellPairs : List (ℕ × ℕ) :=
   idx.product idx
 
 /-- The set of (iZ, iN) pairs with |Δi| ≤ 1 — the
-    LR-fusion-compatible band. -/
+    compatible band. -/
 def lrCompatiblePairs : List (ℕ × ℕ) :=
   allShellPairs.filter (fun ⟨iZ, iN⟩ =>
     decide (|((iN : ℤ) - iZ)| ≤ 1))
@@ -123,7 +122,7 @@ theorem allShellPairs_card : allShellPairs.length = 49 := by
 
 /-- **Theorem (compute speedup).** The LR-compatible band has 19
     ordered pairs out of 49 — both orderings (iZ, iN) and (iN, iZ)
-    are included since the LR-fusion is non-commutative. -/
+    are included. -/
 -- Ref: [leitner2026] conj:double-magic-delta-i-bound §compute-optimisations
 theorem lrCompatiblePairs_card : lrCompatiblePairs.length = 19 := by
   decide

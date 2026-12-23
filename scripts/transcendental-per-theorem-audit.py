@@ -20,7 +20,7 @@ counts whether or not a transcendental number appears in it:
   transcendental  exp, log, π, sin/cos/…, Γ, rpow, cpow, dilog, Clausen, …
   limit           Tendsto, nhds, atTop, limUnder, CauchySeq, HasSum, tsum, ∑',
                   Summable, Multipliable, HasProd
-  calculus        deriv, HasDerivAt, Differentiable, ∫, integral, MeasureTheory,
+  calculus        deriv, HasDerivAt, Differentiable, MDifferentiable, ∫, integral, MeasureTheory,
                   AnalyticAt, holomorphy (DifferentiableOn ℂ)
   completion      Real.sqrt, √, sSup, iSup, LUB, CompleteSpace, NormedAlgebra ℂ
   topology        Continuous, ContinuousOn, IsCompact, Metric, ‖x‖ < 1
@@ -96,7 +96,7 @@ DEBT = {
         r"|\^\s*\(\(?[^()\n]*:\s*[ℝℂ]\)",
     "limit": r"\bTendsto\b|\bnhds\b|\batTop\b|\blimUnder\b|\bCauchySeq\b|\bHasSum\b|\btsum\b|∑'|∏'"
         r"|\bSummable\b|\bMultipliable\b|\bHasProd\b|\bsummable_\w+|\btendsto_\w+|\bhasSum_\w+|\bFilter\.\w+",
-    "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bDifferentiable\w*|\bintervalIntegral\b|∫"
+    "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bM?Differentiable\w*|\bintervalIntegral\b|∫"
         r"|\bintegral_\w+|\bMeasureTheory\b|\bAnalyticAt\b|\bAnalyticOn\w*|\bHasFPowerSeries\w*|\biteratedDeriv\b"
         r"|\bderiv_\w+|\bhasDerivAt_\w+|\bHasFDerivAt\w*|\bHasFDerivWithinAt\b|\bfderiv\w*|\bhasFDerivAt_\w+|→L\["
         r"|\bgaussianReal\b|\bgaussianPDF\w*",

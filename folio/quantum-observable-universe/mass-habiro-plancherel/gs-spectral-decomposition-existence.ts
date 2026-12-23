@@ -18,9 +18,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:graded-trace-residue-split",
     "conj:gs-residue-at-root-existence",
-    "conj:knot-mass-formula-unified",
   ],
   tags: [
     "gs-filtration",
