@@ -1,7 +1,6 @@
 import MathlibExt.JacobiTripleProduct
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Degree.Support
 import Mathlib.Algebra.BigOperators.Intervals
@@ -367,12 +366,23 @@ theorem S_eval_lam {n i : ℕ} (h : i < n) : (S a n).eval (lam a i) = 0 := by
 
 /-- The Hopf pairing with `S_n`, times `{1}`: `L_n(f) = {1} ⟨f, S_n⟩ = ∑_k x_{n,k} f(λ_{2k}) {2k+1}`,
 from `⟨f, e_j⟩ = f(λ_j) ⟨e_j⟩` and `⟨e_j⟩ = (−1)^j [j+1]`. -/
-noncomputable def L (n : ℕ) : R[X] →ₗ[R] R :=
-  ∑ k ∈ range (n + 1), (x a n k * brace a (2 * k + 1)) • leval (lam a (2 * k))
+noncomputable def L (n : ℕ) (f : R[X]) : R :=
+  ∑ k ∈ range (n + 1), x a n k * brace a (2 * k + 1) * f.eval (lam a (2 * k))
 
 theorem L_apply (n : ℕ) (f : R[X]) :
-    L a n f = ∑ k ∈ range (n + 1), x a n k * brace a (2 * k + 1) * f.eval (lam a (2 * k)) := by
-  simp [L, leval, LinearMap.sum_apply, smul_eq_mul]
+    L a n f = ∑ k ∈ range (n + 1), x a n k * brace a (2 * k + 1) * f.eval (lam a (2 * k)) := rfl
+
+theorem L_add (n : ℕ) (f g : R[X]) : L a n (f + g) = L a n f + L a n g := by
+  simp only [L, eval_add, mul_add, sum_add_distrib]
+
+theorem L_C_mul (n : ℕ) (r : R) (f : R[X]) : L a n (C r * f) = r * L a n f := by
+  simp only [L, eval_mul, eval_C, mul_sum]
+  exact sum_congr rfl fun _ _ => by ring
+
+theorem L_sum (n : ℕ) {ι : Type*} (s : Finset ι) (g : ι → R[X]) :
+    L a n (∑ i ∈ s, g i) = ∑ i ∈ s, L a n (g i) := by
+  simp only [L, eval_finset_sum, mul_sum]
+  exact sum_comm
 
 /-- `L_n(e_i) = (−1)^i {i+1} S_n(λ_i)`: the pairing is symmetric on the eigenbasis. -/
 theorem L_e (n i : ℕ) : L a n (e i) = (-1) ^ i * brace a (i + 1) * (S a n).eval (lam a i) := by
@@ -391,17 +401,17 @@ theorem L_X_pow_mul_e (n : ℕ) : ∀ j i : ℕ, i + j < n → L a n (X ^ j * e 
     rw [pow_succ, mul_assoc, show (X : R[X]) * e 0 = e 1 by simp [e]]
     exact L_X_pow_mul_e n j 1 (by omega)
   | j + 1, i + 1, h => by
-    rw [pow_succ, mul_assoc, X_mul_e, mul_add, map_add, L_X_pow_mul_e n j (i + 2) (by omega),
+    rw [pow_succ, mul_assoc, X_mul_e, mul_add, L_add, L_X_pow_mul_e n j (i + 2) (by omega),
       L_X_pow_mul_e n j i (by omega), add_zero]
 
 /-- **Orthogonality.** `L_n` vanishes on polynomials of degree less than `n`. -/
 theorem L_of_natDegree_lt {n : ℕ} (f : R[X]) (hf : f.natDegree < n) : L a n f = 0 := by
-  rw [as_sum_range_C_mul_X_pow' f hf, map_sum]
+  rw [as_sum_range_C_mul_X_pow' f hf, L_sum]
   refine sum_eq_zero fun j hj => ?_
-  rw [← smul_eq_C_mul, map_smul]
+  rw [L_C_mul]
   have := L_X_pow_mul_e a n j 0 (by simp at hj; omega)
   rw [show (e 0 : R[X]) = 1 from rfl, mul_one] at this
-  rw [this, smul_zero]
+  rw [this, mul_zero]
 
 /-- Habiro's polynomial `R_n = ∏_{i<n} (z − λ_{2i})`. -/
 noncomputable def Rh (n : ℕ) : R[X] := ∏ i ∈ range n, (X - C (lam a (2 * i)))
@@ -465,10 +475,10 @@ def twistTrace (n p : ℕ) : R := ∑ k ∈ range (n + 1), x a n k * mu2 a k ^ p
 out. -/
 theorem masbaum_coeff [Nontrivial R] (c : ℕ → R) {n N : ℕ} (hn : n ≤ N) :
     L a n (∑ m ∈ range (N + 1), C (c m) * Rh a m) = c n * ((-1) ^ n * braceFact a (2 * n + 1)) := by
-  rw [map_sum, sum_eq_single n]
-  · rw [← smul_eq_C_mul, map_smul, L_Rh_self, smul_eq_mul]
+  rw [L_sum, sum_eq_single n]
+  · rw [L_C_mul, L_Rh_self]
   · intro m _ hmn
-    rw [← smul_eq_C_mul, map_smul, smul_eq_mul]
+    rw [L_C_mul]
     rcases Nat.lt_or_gt_of_ne hmn with h | h
     · rw [L_Rh_of_gt a h, mul_zero]
     · rw [L_Rh_of_lt a h, mul_zero]
