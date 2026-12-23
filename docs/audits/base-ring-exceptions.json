@@ -1783,6 +1783,11 @@
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
    "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The finiteness property of Siegel sets is about a number field K, its ring of integers (norms of nonzero integers at least one, fractions of integers), its infinite places and the mixed space K tensor R; a number field is a field by definition, so there is no ring to restate it over."
   },
+  "MathlibExt/StarGramSchmidtOrth.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder. It identifies StarDot Gram-Schmidt with LatticeReduction.orth, which is defined over a field (it divides by the torus coordinates, with x / 0 = 0); over a ring Ring.inverse and division differ, so the identification is a statement about fields. The ring-level Gram-Schmidt is in StarGramSchmidt.lean."
+  },
   "MathlibExt/SiegelSetGL.lean": {
    "field-class": 1,
    "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
