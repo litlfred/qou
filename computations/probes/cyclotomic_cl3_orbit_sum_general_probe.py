@@ -93,12 +93,12 @@ def main() -> int:
         max_half_residue = max(max_half_residue, half_residue)
         results.append({
             "N": N,
-            "full_sum_direct": float(full_sum),
-            "full_closed_form": float(full_closed),
-            "full_residue": float(full_residue),
-            "half_sum_direct": float(half_sum),
-            "half_closed_form": float(half_closed),
-            "half_residue": float(half_residue),
+            "full_sum_direct": mp.nstr(full_sum, 30),
+            "full_closed_form": mp.nstr(full_closed, 30),
+            "full_residue": mp.nstr(full_residue, 30),
+            "half_sum_direct": mp.nstr(half_sum, 30),
+            "half_closed_form": mp.nstr(half_closed, 30),
+            "half_residue": mp.nstr(half_residue, 30),
         })
 
     (
@@ -119,14 +119,14 @@ def main() -> int:
             "prop:cyclotomic-cl3-orbit-sum-general")
         .add_parameter("N_range_odd_only", "3, 5, 7, 9, 11")
         .add_parameter("max_full_sum_residue",
-                       float(max_full_residue))
+                       mp.nstr(max_full_residue, 30))
         .add_parameter("max_half_sum_residue",
-                       float(max_half_residue))
+                       mp.nstr(max_half_residue, 30))
         .add_data("per_N_results", results)
         .add_assertion(
             name="cl3_full_orbit_sum_closed_form",
             computed=max_full_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=1e-40,
             unit=(
                 "max over N ∈ {3,5,7,9,11} of |Σ Cl_3 − "
                 "(−(N²−1)/N² · ζ(3))|"
@@ -139,7 +139,7 @@ def main() -> int:
         .add_assertion(
             name="cl3_half_orbit_sum_closed_form_odd_N",
             computed=max_half_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=1e-40,
             unit=(
                 "max over N ∈ {3,5,7,9,11} of |Σ_{k=1..(N-1)/2} "
                 "Cl_3 − (−(N²−1)/(2N²) · ζ(3))|"
@@ -160,10 +160,10 @@ def main() -> int:
           f"{'half sum':<18} {'-(N²-1)/(2N²) ζ(3)':<18}")
     for r in results:
         print(f"  {r['N']:<2} "
-              f"{r['full_sum_direct']:<18.12f} "
-              f"{r['full_closed_form']:<18.12f} "
-              f"{r['half_sum_direct']:<18.12f} "
-              f"{r['half_closed_form']:<18.12f}")
+              f"{float(mpf(r['full_sum_direct'])):<18.12f} "
+              f"{float(mpf(r['full_closed_form'])):<18.12f} "
+              f"{float(mpf(r['half_sum_direct'])):<18.12f} "
+              f"{float(mpf(r['half_closed_form'])):<18.12f}")
     print()
     print(f"max full-sum residue: {float(max_full_residue):.2e}")
     print(f"max half-sum residue: {float(max_half_residue):.2e}")

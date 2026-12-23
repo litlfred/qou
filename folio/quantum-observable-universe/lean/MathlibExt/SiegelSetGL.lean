@@ -68,13 +68,13 @@ theorem frame_mul {N : ℕ} (x : levelGL K N) (γ : levelGL ℤ N) (i : Fin N) :
       ∑ j, ((levelGLEquiv ℤ N γ : LinearMap.GeneralLinearGroup ℤ (Fin N → ℤ)) :
         Module.End ℤ (Fin N → ℤ)) (Pi.single i 1) j • frame x j := by
   have e : (Finsupp.single (i : ℕ) 1 : ℕ →₀ K) =
-      coeffMap (Int.castRingHom K) (levelIncl ℤ N (Pi.single i 1)) := by
-    rw [levelIncl_single, coeffMap_single, map_one]
+      mapVec (Int.castRingHom K) (levelIncl ℤ N (Pi.single i 1)) := by
+    rw [levelIncl_single, mapVec_single, map_one]
   change ((x : (StableEnd K)ˣ) : StableEnd K)
     (((levelGLMap (Int.castRingHom K) N γ : (StableEnd K)ˣ) : StableEnd K) _) = _
   rw [e, levelGLMap_apply, levelGL_apply_incl, levelIncl_apply, map_sum, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [coeffMap_single, frame, ← Int.cast_smul_eq_zsmul K, ← map_smul, Finsupp.smul_single,
+  rw [mapVec_single, frame, ← Int.cast_smul_eq_zsmul K, ← map_smul, Finsupp.smul_single,
     smul_eq_mul, mul_one]
   rfl
 

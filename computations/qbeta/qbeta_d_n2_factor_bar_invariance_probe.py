@@ -116,12 +116,12 @@ def main() -> int:
     # numeric size of the discrepancy at the proton pin, for scale only
     from qou_substrate.constants import q_at
     import mpmath as mpm
-    mpm.mp.dps = 40
-    q0 = q_at(40)
-    Vhat_val = sp.N(Vhat_D.subs(q, sp.Float(str(q0), 40)), 30)
-    print(f"At the proton pin q0 = {mpm.nstr(q0, 15)}:")
-    print(f"  Vhat_D    = {Vhat_val}")
-    print(f"  Vhat_D^2  = {sp.N(Vhat_val**2, 30)}   <- the k=2 rung rescaling")
+    with mpm.workdps(max(40, mpm.mp.dps)):
+        q0 = q_at(40)
+        Vhat_val = sp.N(Vhat_D.subs(q, sp.Float(str(q0), 40)), 30)
+        print(f"At the proton pin q0 = {mpm.nstr(q0, 15)}:")
+        print(f"  Vhat_D    = {Vhat_val}")
+        print(f"  Vhat_D^2  = {sp.N(Vhat_val**2, 30)}   <- the k=2 rung rescaling")
 
     print("\n--- checks ---")
     ok = True
