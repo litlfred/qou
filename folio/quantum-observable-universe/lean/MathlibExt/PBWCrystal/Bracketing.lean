@@ -308,6 +308,7 @@ theorem mv_congr {ℓ : Block I} {c c' : (I → ℤ) → ℕ} {α : I → ℤ} (
   cases ℓ <;> simp only [pts, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at h h1 <;>
     simp only [mv, h0, h] <;> rcases h1 with rfl | rfl | rfl | rfl <;> simp
 
+omit [DecidableEq I] in
 theorem eps_congr {ℓ : Block I} {c c' : (I → ℤ) → ℕ} {α : I → ℤ} (h : ∀ γ ∈ ℓ.pts α, c γ = c' γ) : ℓ.eps α c = ℓ.eps α c' := by
   refine mv_congr (by simp [put]) (fun γ hγ => ?_) (.inl rfl)
   simp only [put, h γ hγ]
@@ -315,11 +316,13 @@ theorem eps_congr {ℓ : Block I} {c c' : (I → ℤ) → ℕ} {α : I → ℤ} 
 theorem phi_congr {ℓ : Block I} {c c' : (I → ℤ) → ℕ} (h : ∀ γ ∈ ℓ.pts (Weyl.e i), c γ = c' γ) : ℓ.phi C i c = ℓ.phi C i c' := by
   rw [phi, phi, eps_congr h, List.map_congr_left fun γ hγ => by rw [h γ hγ]]
 
+omit [DecidableEq I] in
 theorem act_off {ℓ : Block I} {c : (I → ℤ) → ℕ} {α γ : I → ℤ} (h2 : γ ∉ ℓ.pts α) : ℓ.act α c γ = c γ := by
   by_cases h1 : γ = α
   · simp [act, put, h1]
   · simp only [act, put, h1, if_false, mv_off h1 h2, up]
 
+omit [DecidableEq I] in
 theorem act_congr {ℓ : Block I} {c c' : (I → ℤ) → ℕ} {α : I → ℤ} (h : ∀ γ ∈ ℓ.pts α, c γ = c' γ) {γ : I → ℤ} (h1 : γ ∈ ℓ.pts α)
     (h2 : γ ≠ α) : ℓ.act α c γ = ℓ.act α c' γ := by
   simp only [act, put, h2, if_false]
