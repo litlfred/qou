@@ -464,6 +464,7 @@ import MathlibExt.AffineSimplicialSSet
 import MathlibExt.AdicDeformation
 import MathlibExt.AdicDeformationGauge
 import MathlibExt.AdicDeformationOneParameter
+import MathlibExt.FlatOfRegularComplete
 import MathlibExt.AcyclicResolution
 import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
@@ -638,6 +639,7 @@ import MathlibExt.QuadraticIrrationalBadlyApproximable
 import MathlibExt.QuantumDilogFunctionalEquation
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.DeckInvolution
+import MathlibExt.DualSurjective
 import MathlibExt.DomainWallZeroMode
 import MathlibExt.BarParityCoupling
 import MathlibExt.ChartCell
@@ -6567,6 +6569,10 @@ import QOU.Transcendental.MathlibExt.PrincipalBundle.Hemispheres
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SphereGroup
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SquareLift
 import QOU.Transcendental.MathlibExt.QEulerSeries
+import QOU.Transcendental.MathlibExt.QEulerSeries.IsUnitOneSubPow
+import QOU.Transcendental.MathlibExt.QEulerSeries.IsUnitQPoch
+import QOU.Transcendental.MathlibExt.QEulerSeries.IsUnitPochInf
+import QOU.Transcendental.MathlibExt.QEulerSeries.HasSumJacksonRing
 import QOU.Transcendental.MathlibExt.QEulerSeries.Defs
 import QOU.Transcendental.MathlibExt.QEulerSeries.EulerTermStep
 import QOU.Transcendental.MathlibExt.QEulerSeries.HasSumJackson
