@@ -1,4 +1,4 @@
-import MathlibExt.ExcisionGluing
+import QOU.Transcendental.MathlibExt.ExcisionGluing
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import Mathlib.Algebra.Homology.QuasiIso
 
@@ -166,7 +166,6 @@ theorem relIso_of_bijective (i : A ⟶ X) (j : B ⟶ Y) (p : A ⟶ B) (q : X ⟶
       replace hx := (R n x).symm.trans hx
       rw [cokernel_eq_zero_iff] at hx ⊢
       obtain ⟨b, hb⟩ := hx
-      classical
       change (X _⦋n⦌) →₀ k at x
       change (B _⦋n⦌) →₀ k at b
       replace hb : Finsupp.mapDomain (j.app _) b = Finsupp.mapDomain (q.app _) x := hb
@@ -182,9 +181,9 @@ theorem relIso_of_bijective (i : A ⟶ X) (j : B ⟶ Y) (p : A ⟶ B) (q : X ⟶
             · exact hA h
           · intro h; rw [Finsupp.notMem_support_iff.mp h, Finsupp.single_zero]; rfl
         rw [← hb] at e
-        have : q.app _ z ∈ (Finsupp.mapDomain (j.app _) b).support := by
-          rw [Finsupp.mem_support_iff, e]; exact hz
-        obtain ⟨y, _, hy⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support this)
+        obtain ⟨y, hy⟩ : q.app _ z ∈ Set.range (j.app (op ⦋n⦌)) := by
+          by_contra hn
+          exact hz (e.symm.trans (Finsupp.mapDomain_notin_range _ _ hn))
         exact hA (pre n z y hy.symm)
       exact ⟨Finsupp.comapDomain (i.app _) x (hi n).injOn,
         Finsupp.mapDomain_comapDomain _ (hi n) x fun z hz => supp z (by simpa using hz)⟩

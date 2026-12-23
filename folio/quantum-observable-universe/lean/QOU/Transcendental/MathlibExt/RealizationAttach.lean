@@ -1,5 +1,5 @@
-import MathlibExt.RealizationTopology
-import MathlibExt.RelativeChains
+import QOU.Transcendental.MathlibExt.RealizationTopology
+import QOU.Transcendental.MathlibExt.RelativeChains
 
 /-!
 # Attaching one simplex to a simplicial set

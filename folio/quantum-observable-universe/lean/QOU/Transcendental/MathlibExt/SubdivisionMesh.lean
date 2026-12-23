@@ -1,4 +1,4 @@
-import MathlibExt.Subdivision
+import QOU.Transcendental.MathlibExt.Subdivision
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
 import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic

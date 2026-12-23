@@ -1,4 +1,4 @@
-import MathlibExt.SmallChains
+import QOU.Transcendental.MathlibExt.SmallChains
 import MathlibExt.ConeAcyclic
 
 /-!
@@ -49,16 +49,15 @@ theorem isGluing_chains (p₁ : K₀ ⟶ K₁) (p₂ : K₀ ⟶ K₂) (i₁ : K�
     obtain ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, h⟩ := Submodule.mem_sup.mp this
     exact ⟨a, b, h.symm⟩
   inter n a b h := by
-    classical
     change (K₁ _⦋n⦌) →₀ k at a
     change (K₂ _⦋n⦌) →₀ k at b
     replace h : Finsupp.mapDomain (i₁.app _) a = Finsupp.mapDomain (i₂.app _) b := h
     have supp (x : K₁ _⦋n⦌) (hx : a x ≠ 0) : x ∈ Set.range (p₁.app (op ⦋n⦌)) := by
       have e := Finsupp.mapDomain_apply (h₁ n) a x
       rw [h] at e
-      have : i₁.app _ x ∈ (Finsupp.mapDomain (i₂.app _) b).support := by
-        rw [Finsupp.mem_support_iff, e]; exact hx
-      obtain ⟨y, _, hy⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support this)
+      obtain ⟨y, hy⟩ : i₁.app _ x ∈ Set.range (i₂.app (op ⦋n⦌)) := by
+        by_contra hn
+        exact hx (e.symm.trans (Finsupp.mapDomain_notin_range _ _ hn))
       obtain ⟨z, hz, _⟩ := inter n x y hy.symm
       exact ⟨z, hz⟩
     refine ⟨Finsupp.comapDomain (p₁.app _) a (h₀ n).injOn, ?_, ?_⟩

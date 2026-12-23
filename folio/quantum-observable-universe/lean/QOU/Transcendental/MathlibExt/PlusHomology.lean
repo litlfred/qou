@@ -1,6 +1,6 @@
-import MathlibExt.MappingConeHomology
+import QOU.Transcendental.MathlibExt.MappingConeHomology
 import MathlibExt.NerveChains
-import MathlibExt.RealizationComparison
+import QOU.Transcendental.MathlibExt.RealizationComparison
 
 /-!
 # The plus construction does not change homology
