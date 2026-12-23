@@ -56,6 +56,21 @@
         },
         "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement corrected to 3 kappa_W = 2 z Delta and 36 kappa_W = 32 z (w_pn - w_like), N_even <= 3A^2/16 + O(A); matches the edited Lean kappa_W_from_edge_weights (hk 3*kW = 2*z*Del, conclusion 36*kW = 32*z*(wPn - wLike))."
+      },
+      {
+        "field_hash": {
+          "md": "56e09c60024d",
+          "ts": "443d073893cf",
+          "lean": "79ba5cd2382c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exact-error-bounds-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
+        "evidence": "Items 1-4 unchanged. The text after them now states EvenPairCount.even_count_exact, defect_nonneg, defect_eq_zero_iff, contact_energy_exact and defect_two_pairs, which are outside lean.ref. That the shape (m+T,m+T,m,m) carries S=0 with isospin T is cited as classical, not formalised. Reviewed by the thread that made the edit, not independently."
       }
     ]
   }

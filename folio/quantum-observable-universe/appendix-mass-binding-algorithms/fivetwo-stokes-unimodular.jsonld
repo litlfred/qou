@@ -12,11 +12,12 @@
   ],
   "label": "prop:fivetwo-stokes-unimodular",
   "kind": "proposition",
-  "title": "The leading $5_2$ Stokes matrices are unimodular and mutually inverse under transposition, and the $W_{-1}$ block has determinant $-2$",
+  "title": "The $5_2$ Stokes matrices are integral, unimodular and mutually inverse under transposition, and $\\det W_m(q) = 2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-dt-spectrum-split"
   ],
   "cites": [
+    "references/garoufalidis-gu-marino2023peacock",
     "references/faddeev_kashaev1994",
     "references/andersen-kashaev2014",
     "references/dimofte-gaiotto-gukov2013",
@@ -36,7 +37,7 @@
     "stokes-sandwich",
     "resurgence"
   ],
-  "leanRef": "qou:QOU.QBeta.FiveTwoStokes.fiveTwo_stokes_unimodular",
+  "leanRef": "qou:QCalculus.FiveTwoStokesQSeries.fiveTwo_stokes_all_orders",
   "text": "fivetwo-stokes-unimodular.md",
   "provenance": "authored"
 }

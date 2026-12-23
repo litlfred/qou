@@ -48,7 +48,7 @@ theorem exists_local_monodromy [T2Space M] [ConnectedSpace M] {G : Type v} [Grou
         Continuous σ ∧ σ 0 = ψ.symm ε ∧ σ 1 = g • σ 0 ∧
         ∀ t : ℝ, Quotient.mk (MulAction.orbitRel G M) (σ t) =
           χ.symm ((ε : ℂ) ^ k * exp (2 * π * I * t)) := by
-  obtain ⟨χ, ψ, r, k, hr, hk0, hpψ, hψp, hψt, -, -, -, -, hχ, -, -, d, hdinj, hrot, hdsurj,
+  obtain ⟨χ, ψ, r, k, hr, hk0, hpψ, hψp, hψt, -, -, -, -, hχ, -, -, d, hdinj, hrot, -, hdsurj,
     hk⟩ := QuotientChart.exists_quotient_chart hhol p
   have hk' : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hk0.ne'
   obtain ⟨h, hh, hgen⟩ := MathlibExt.CyclicRotationCharacter.exists_generator d hdinj hk

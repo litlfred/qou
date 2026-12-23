@@ -10,7 +10,7 @@ Let `k` be a commutative ring. The homology of a simplicial `k`-module is that o
 complex.
 
 * `SimplicialModule.exists_homology`: every family of modules is the homology of a simplicial module.
-* `SimplicialModule.exists_homologyMap_eq`: if `k` is semisimple, then every family of linear maps
+* `SimplicialModule.exists_homologyMap_eq`: if the normalized complexes are split, then every family of linear maps
   between the homology modules of two simplicial modules comes from a map of simplicial modules.
 
 Both follow from the Dold–Kan equivalence and the statement for chain complexes. For the second one, a
@@ -27,8 +27,8 @@ namespace ChainTensor
 
 variable {k : Type u} [CommRing k]
 
-/-- Every family of linear maps on homology comes from a chain map, over a semisimple ring. -/
-theorem exists_hm_eq [IsSemisimpleRing k] {A B : ChainComplex (ModuleCat.{u} k) ℕ}
+/-- Every family of linear maps on homology comes from a chain map, if the complexes are split. -/
+theorem exists_hm_eq {A B : ChainComplex (ModuleCat.{u} k) ℕ} [IsSplit A] [IsSplit B]
     (φ : ∀ n, A.homology n →ₗ[k] B.homology n) : ∃ f : A ⟶ B, ∀ n, hm f n = φ n := by
   let g : hcx A ⟶ hcx B :=
     { f := fun n => ModuleCat.ofHom (φ n)
@@ -57,9 +57,11 @@ theorem hm_inclusion_bijective (K : SimplicialObject (ModuleCat.{u} k)) (n : ℕ
   exact ConcreteCategory.bijective_of_isIso
     (HomologicalComplex.homologyMap (inclusionOfMooreComplexMap K) n)
 
-/-- **Every family of linear maps on homology comes from a map of simplicial modules**, over a semisimple
-ring. -/
-theorem exists_homologyMap_eq [IsSemisimpleRing k] {K E : SimplicialObject (ModuleCat.{u} k)}
+/-- **Every family of linear maps on homology comes from a map of simplicial modules**, if the
+normalized complexes are split, for example over a semisimple ring. -/
+theorem exists_homologyMap_eq {K E : SimplicialObject (ModuleCat.{u} k)}
+    [ChainTensor.IsSplit ((normalizedMooreComplex _).obj K)]
+    [ChainTensor.IsSplit ((normalizedMooreComplex _).obj E)]
     (φ : ∀ n, ((alternatingFaceMapComplex _).obj K).homology n →ₗ[k]
       ((alternatingFaceMapComplex _).obj E).homology n) :
     ∃ f : K ⟶ E, ∀ n, hm ((alternatingFaceMapComplex _).map f) n = φ n := by
