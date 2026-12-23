@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.GrossKoblitz.NormTeleTermLe
 /-!
 # Gross–Koblitz formula: `tendsto_index`
 
-One analytic step of the proof of the Gross–Koblitz formula (`QOU.Transcendental.MathlibExt.GrossKoblitz`).
+One analytic step of the proof of the Gross–Koblitz formula (`MoritaGamma.gaussSum_eq_of_normed`, in `GrossKoblitz/GaussSumEqOfNormed.lean`).
 
 Archimedean step: T2 tendsto_index
 -/

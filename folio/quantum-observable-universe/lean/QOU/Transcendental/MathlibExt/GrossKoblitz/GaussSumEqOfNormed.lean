@@ -1,9 +1,19 @@
 import QOU.Transcendental.MathlibExt.GrossKoblitz.AddCharEqTsum
 
 /-!
-# Gross–Koblitz formula: `gaussSum_eq_of_normed`
+# The Gross–Koblitz formula
 
-One analytic step of the proof of the Gross–Koblitz formula (`QOU.Transcendental.MathlibExt.GrossKoblitz`).
+**The Gross–Koblitz formula** (B. Gross, N. Koblitz, *Gauss sums and the p-adic Γ-function*,
+Ann. of Math. 109 (1979) 569–581), over the prime field. Let `E` be a complete ultrametric
+normed field over `ℚ_p`, `p` odd, `π ∈ E` with `π^{p-1} = -p`, `ψ` an additive character of `𝔽_p`
+with `‖ψ(1) - (1 + π)‖ ≤ ‖π‖²`, and `ω` the Teichmüller character. For `0 ≤ a < p - 1` and
+`(p - 1) t = a`,
+
+  `g(ω^{-a}, ψ) = -π^a Γ_p(t)`  (`gaussSum_eq_of_normed`).
+
+No primitivity of `ψ` is assumed. The earlier steps are a chain of modules under
+`GrossKoblitz/`, one analytic step each; the algebra is in `MathlibExt.GrossKoblitzAlgebra` and
+`MathlibExt.DworkExp`.
 
 Archimedean step: T2 gaussSum_eq_of_normed
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.GrossKoblitz.TendstoTele
 /-!
 # Gross–Koblitz formula: `sum_dworkCoeff_eq_gammaZp`
 
-One analytic step of the proof of the Gross–Koblitz formula (`QOU.Transcendental.MathlibExt.GrossKoblitz`).
+One analytic step of the proof of the Gross–Koblitz formula (`MoritaGamma.gaussSum_eq_of_normed`, in `GrossKoblitz/GaussSumEqOfNormed.lean`).
 
 Archimedean step: T2 sum_dworkCoeff_eq_gammaZp
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.GrossKoblitz.NormUniformizerLtOne
 /-!
 # Gross–Koblitz formula: `norm_pow_le_factorial`
 
-One analytic step of the proof of the Gross–Koblitz formula (`QOU.Transcendental.MathlibExt.GrossKoblitz`).
+One analytic step of the proof of the Gross–Koblitz formula (`MoritaGamma.gaussSum_eq_of_normed`, in `GrossKoblitz/GaussSumEqOfNormed.lean`).
 
 Archimedean step: T2 norm_pow_le_factorial
 -/

@@ -9,7 +9,7 @@ import Mathlib.Analysis.Normed.Module.Completion
 /-!
 # Gross–Koblitz formula: `norm_gammaZp_sub_le`
 
-One analytic step of the proof of the Gross–Koblitz formula (`QOU.Transcendental.MathlibExt.GrossKoblitz`).
+One analytic step of the proof of the Gross–Koblitz formula (`MoritaGamma.gaussSum_eq_of_normed`, in `GrossKoblitz/GaussSumEqOfNormed.lean`).
 
 Archimedean step: T2 norm_gammaZp_sub_le
 -/
