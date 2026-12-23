@@ -1390,6 +1390,7 @@ import QOU.Core.LatticeBasisChange
 import QOU.Core.LatticeOrbitalMoment
 import QOU.Core.LaurentBoundedness
 import QOU.Core.LawvereCut
+import QOU.Core.LawvereFixedPoint
 import QOU.Core.LevelWeightSignAlgebra
 import QOU.Core.LeverLogDerivative
 import QOU.Core.LightningPath
@@ -2187,6 +2188,7 @@ import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.InterfaceLengthPinned
 import QOU.MassTheory.InvolutionStatisticHookMinimum
 import QOU.MassTheory.InvolutionStatisticGeneral
+import QOU.MassTheory.TailDoubleRoot
 import QOU.MassTheory.InterfaceLetterCrossingMixture
 import QOU.MassTheory.InvariantFormTransport
 import QOU.MassTheory.InvolutionSelectionRule
