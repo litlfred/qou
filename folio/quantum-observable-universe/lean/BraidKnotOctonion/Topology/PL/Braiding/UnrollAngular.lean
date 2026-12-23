@@ -58,7 +58,8 @@ open Set
 
 variable {n : ℕ}
 
-lemma eq_zero_of_det2 {a b : ℝ × ℝ} (h : det2 a b ≠ 0) {s t : ℝ}
+lemma eq_zero_of_det2 {𝕜 : Type*} [CommRing 𝕜] [IsDomain 𝕜] {a b : 𝕜 × 𝕜} (h : det2 a b ≠ 0)
+    {s t : 𝕜}
     (h1 : s * a.1 + t * b.1 = 0) (h2 : s * a.2 + t * b.2 = 0) : s = 0 ∧ t = 0 := by
   unfold det2 at h
   constructor
@@ -81,25 +82,30 @@ def angDataNext (p : Fin n) (k : ℕ) : 𝕜 × 𝕜 := if k + 1 < M then D p (k
 
 end data
 
+section ordered
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] (d : ℕ → 𝕜 × 𝕜) (D : Fin n → ℕ → 𝕜 × 𝕜)
+
+/-- **The half-open sectors are pairwise disjoint**: the directions turn once around the
+axis. -/
+def SectorsDisjoint : Prop :=
+  ∀ k k' : ℕ, k < M → k' < M → ∀ α β α' β' : 𝕜, 0 < α → 0 ≤ β → 0 < α' → 0 ≤ β' →
+    α • d k + β • angDirNext M d k = α' • d k' + β' • angDirNext M d k' → k = k'
+
+/-- **Slab-distinct strands**: in every sector, the straight segments of the projective data of
+distinct strands never meet at the same parameter. -/
+def SlabDistinct : Prop :=
+  ∀ k : ℕ, k < M → ∀ t ∈ Icc (0 : 𝕜) 1, ∀ p p' : Fin n,
+    (1 - t) • D p k + t • angDataNext M σ D p k =
+      (1 - t) • D p' k + t • angDataNext M σ D p' k → p = p'
+
+end ordered
+
 variable (d : ℕ → ℝ × ℝ) (D : Fin n → ℕ → ℝ × ℝ)
 
 /-- **The vertex** of strand `p` on the `k`-th half-plane: `Y⁻¹ • (d k, Z)` for
 `(Y, Z) = D p k`. -/
 noncomputable def angVert (p : Fin n) (k : ℕ) : Fin 3 → ℝ :=
   ![(D p k).1⁻¹ * (d k).1, (D p k).1⁻¹ * (d k).2, (D p k).1⁻¹ * (D p k).2]
-
-/-- **The half-open sectors are pairwise disjoint**: the directions turn once around the
-axis. -/
-def SectorsDisjoint : Prop :=
-  ∀ k k' : ℕ, k < M → k' < M → ∀ α β α' β' : ℝ, 0 < α → 0 ≤ β → 0 < α' → 0 ≤ β' →
-    α • d k + β • angDirNext M d k = α' • d k' + β' • angDirNext M d k' → k = k'
-
-/-- **Slab-distinct strands**: in every sector, the straight segments of the projective data of
-distinct strands never meet at the same parameter. -/
-def SlabDistinct : Prop :=
-  ∀ k : ℕ, k < M → ∀ t ∈ Icc (0 : ℝ) 1, ∀ p p' : Fin n,
-    (1 - t) • D p k + t • angDataNext M σ D p k =
-      (1 - t) • D p' k + t • angDataNext M σ D p' k → p = p'
 
 lemma angVert_passNext (p : Fin n) (k : ℕ) :
     passNext M σ (angVert d D) p k =
