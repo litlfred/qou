@@ -31,3 +31,5 @@ Released to todo: no proof route from the QOU axioms is available now, and no ch
 Branch claude/project-thread-z2s5g1, audit docs/audits/2026-12-23-nuclear-charge-distribution.md. No PR yet: the owner is asked first. Bean stays open.
 
 UniformSphereVersusSites.lean: class UniformSphereFccCharge is empty over characteristic-0 domains (its law is asked at A = 0), so he3 was vacuous; asking A >= 1 repairs it, and then the energy must be a parameter. For Z >= 2, A <= 10 the sphere energy exceeds that of any placement on packed sites (potential at most 1/r); the bound 10 is sharp. Owner decision needed on the repair.
+
+2026-12-23: these results are in PR https://github.com/litlfred/qou/pull/18432 (issue #18431).
