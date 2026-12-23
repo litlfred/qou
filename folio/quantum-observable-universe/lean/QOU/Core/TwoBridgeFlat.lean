@@ -8,7 +8,8 @@ vertices to a group `Γ` is given, up to a choice in each tetrahedron, by an ele
 face pairing such that the product round each edge is `1`. We record the last condition by
 **potentials** (`Word.FlatCocycle`): an element `pot x e` for each edge `e` of each tetrahedron `x`,
 multiplied by the element of a face whenever that face is crossed. Then every closed walk round an
-edge has product `1` (`Word.FlatCocycle.edge_walk`).
+edge has product `1` (`Word.FlatCocycle.edge_walk`), and conversely potentials exist if these products are `1`
+(`Word.FlatCocycle.exists_of_edge_walk`).
 
 `Word.exists_flatCocycle`: every labelling of the regions of the diagram that satisfies Dehn's
 relations of the knot group gives a flat cocycle on the collapsed triangulation of the word, with
@@ -36,26 +37,82 @@ structure FlatCocycle (w : Word n) (Γ : Type*) [Group Γ] where
     ¬ w.Removed y → w.diagram.Through cut (x, f) (y, g) σ → ∀ e : Sym2 (Fin 4), ¬ e.IsDiag →
       f ∉ e → pot x e * el x f = pot y (e.map σ)
 
+/-- A walk round an edge, with the product of the elements of the faces it crosses. -/
+inductive EdgeWalk (w : Word n) (el : Fin (n + 1) × Fin 4 → Fin 4 → Γ) (e : TetEdge n) :
+    TetEdge n → Γ → Prop
+  | refl : EdgeWalk w el e e 1
+  | step {x y : Fin (n + 1) × Fin 4} {f g : Fin 4} {σ : Fin 4 → Fin 4} {e' : Sym2 (Fin 4)} {m : Γ}
+      (h : EdgeWalk w el e (x, e') m) (hx : ¬ w.Removed x) (hy : ¬ w.Removed y)
+      (ht : w.diagram.Through cut (x, f) (y, g) σ) (he : ¬ e'.IsDiag) (hf : f ∉ e') :
+      EdgeWalk w el e (y, e'.map σ) (m * el x f)
+
+namespace EdgeWalk
+
+variable {el : Fin (n + 1) × Fin 4 → Fin 4 → Γ}
+
+theorem trans {e e' e'' : TetEdge n} {m m' : Γ} (h : w.EdgeWalk el e e' m)
+    (h' : w.EdgeWalk el e' e'' m') : w.EdgeWalk el e e'' (m * m') := by
+  induction h' with
+  | refl => rw [mul_one]; exact h
+  | step _ hx hy ht he hf ih => rw [← mul_assoc]; exact ih.step hx hy ht he hf
+
+/-- Walks can be walked back, if crossing a face back gives the inverse element. -/
+theorem symm (hback : ∀ (x y : Fin (n + 1) × Fin 4) (f g : Fin 4) (σ : Fin 4 → Fin 4),
+      ¬ w.Removed x → ¬ w.Removed y → w.diagram.Through cut (x, f) (y, g) σ →
+        σ f = g ∧ el y g = (el x f)⁻¹)
+    {e e' : TetEdge n} {m : Γ} (h : w.EdgeWalk el e e' m) : w.EdgeWalk el e' e m⁻¹ := by
+  induction h with
+  | refl => rw [inv_one]; exact .refl
+  | @step x y f g σ e' m _ hx hy ht he hf ih =>
+    obtain ⟨τ, h1, h2⟩ := ht.symm
+    obtain ⟨h3, h4⟩ := hback x y f g σ hx hy ht
+    have hinj : Function.Injective σ := Function.LeftInverse.injective h2
+    have hd : ¬ (e'.map σ).IsDiag := fun hd => he ((Sym2.isDiag_map hinj).1 hd)
+    have hg : g ∉ e'.map σ := by
+      rw [← h3, Sym2.mem_map]
+      rintro ⟨a, ha, hab⟩
+      exact hf (hinj hab ▸ ha)
+    have s := (EdgeWalk.refl (w := w) (el := el) (e := (y, e'.map σ))).step hy hx h1 hd hg
+    rw [Sym2.map_map, show τ ∘ σ = id from funext h2, Sym2.map_id, one_mul, h4] at s
+    rw [mul_inv_rev]
+    exact s.trans ih
+
+end EdgeWalk
+
 namespace FlatCocycle
 
-/-- A walk round an edge, with the product of the elements of the faces it crosses. -/
-inductive EdgeWalk (c : w.FlatCocycle Γ) (e : TetEdge n) : TetEdge n → Γ → Prop
-  | refl : EdgeWalk c e e 1
-  | step {x y : Fin (n + 1) × Fin 4} {f g : Fin 4} {σ : Fin 4 → Fin 4} {e' : Sym2 (Fin 4)} {m : Γ}
-      (h : EdgeWalk c e (x, e') m) (hx : ¬ w.Removed x) (hy : ¬ w.Removed y)
-      (ht : w.diagram.Through cut (x, f) (y, g) σ) (he : ¬ e'.IsDiag) (hf : f ∉ e') :
-      EdgeWalk c e (y, e'.map σ) (m * c.el x f)
-
 /-- The product along a walk is the quotient of the potentials. -/
-theorem EdgeWalk.eq {c : w.FlatCocycle Γ} {e e' : TetEdge n} {m : Γ} (h : c.EdgeWalk e e' m) :
+theorem walk_eq {c : w.FlatCocycle Γ} {e e' : TetEdge n} {m : Γ} (h : w.EdgeWalk c.el e e' m) :
     c.pot e.1 e.2 * m = c.pot e'.1 e'.2 := by
   induction h with
   | refl => exact mul_one _
   | step h hx hy ht he hf ih => rw [← mul_assoc, ih]; exact c.flat _ _ _ _ _ hx hy ht _ he hf
 
 /-- **The product round each edge is `1`.** -/
-theorem edge_walk {c : w.FlatCocycle Γ} {e : TetEdge n} {m : Γ} (h : c.EdgeWalk e e m) : m = 1 :=
-  mul_eq_left.1 h.eq
+theorem edge_walk {c : w.FlatCocycle Γ} {e : TetEdge n} {m : Γ} (h : w.EdgeWalk c.el e e m) :
+    m = 1 :=
+  mul_eq_left.1 (walk_eq h)
+
+/-- **Potentials exist** as soon as crossing a face back gives the inverse element and the product round
+each edge is `1`. So a flat cocycle is the same as elements of the faces with these two properties. -/
+theorem exists_of_edge_walk (el : Fin (n + 1) × Fin 4 → Fin 4 → Γ)
+    (hback : ∀ (x y : Fin (n + 1) × Fin 4) (f g : Fin 4) (σ : Fin 4 → Fin 4),
+      ¬ w.Removed x → ¬ w.Removed y → w.diagram.Through cut (x, f) (y, g) σ →
+        σ f = g ∧ el y g = (el x f)⁻¹)
+    (hedge : ∀ e m, w.EdgeWalk el e e m → m = 1) : ∃ c : w.FlatCocycle Γ, c.el = el := by
+  let R : Setoid (TetEdge n) := ⟨fun e e' => ∃ m, w.EdgeWalk el e e' m, fun _ => ⟨1, .refl⟩,
+    fun ⟨m, h⟩ => ⟨m⁻¹, h.symm hback⟩, fun ⟨m, h⟩ ⟨m', h'⟩ => ⟨m * m', h.trans h'⟩⟩
+  have hrep : ∀ e : TetEdge n, ∃ m, w.EdgeWalk el (Quotient.out (Quotient.mk R e)) e m := fun e =>
+    Quotient.exact (Quotient.out_eq (Quotient.mk R e))
+  choose pot hpot using hrep
+  refine ⟨⟨el, fun x e => pot (x, e), fun x y f g σ hx hy ht e he hf => ?_⟩, rfl⟩
+  have s1 := (hpot (x, e)).step hx hy ht he hf
+  have hq : Quotient.mk R (y, e.map σ) = Quotient.mk R (x, e) :=
+    Quotient.sound (R.symm ⟨_, EdgeWalk.refl.step hx hy ht he hf⟩)
+  have s2 := hpot (y, e.map σ)
+  rw [hq] at s2
+  have := hedge _ _ (s1.trans (s2.symm hback))
+  exact mul_inv_eq_one.1 this
 
 end FlatCocycle
 
