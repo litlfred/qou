@@ -1,15 +1,17 @@
 import QOU.MassTheory.BridgeAAetherInstance
-import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
+import QOU.BraidsAndKnots.NucleonWeightSpaceEnd
 
 /-!
-# The nucleon weight-space braid matrices are the aether tower's monodromy, read in a TL fibre
+# The nucleon weight-space braid operators are the aether tower's monodromy, read in a TL fibre
 
-Every operator is an endomorphism of `K³ = Fin 3 → K`; the nucleon files' 3×3 arrays enter only
-through `toLin'` (owner card 2026-12-20, "Restate as Module.End").
+Every operator is an endomorphism of `K³ = Fin 3 → K`; no coordinate array enters
+(owner card 2026-12-20, "Restate as Module.End").
 
-`NucleonWeightSpaceTraces` writes the level-2 Jimbo braiding on the `(2,1)` and `(1,2)` weight
-spaces of `(C²)^{⊗3}` as 3×3 matrices `A₁, A₂` and `B₁, B₂` (inverses `A₁Inv, …` in
-`NucleonWeightSpaceTwoTerm`). `BridgeAAetherInstance` builds the aether tower
+`NucleonWeightSpaceEnd` writes the level-2 Jimbo braiding on the `(2,1)` and `(1,2)` weight
+spaces of `(C²)^{⊗3}` as the crossing operators `R₁, R₂` and their inverses: the proton reads
+`σ₁ ↦ R₁, σ₂ ↦ R₂`, the neutron `σ₁ ↦ R₂, σ₂ ↦ R₁`. In the standard basis these are the arrays
+`A₁, A₂, B₁, B₂` of `NucleonWeightSpaceTraces` (`NucleonWeightSpaceTwoTerm.toLin'_A₁`, …,
+`toLin'_borromeanV3A`, `toLin'_borromeanV3B`). `BridgeAAetherInstance` builds the aether tower
 `TL_∞ = colim TL_{n+1}(q + q⁻¹)`, with the stable braid group acting by
 `monodromyInf : B_∞ →* TL_∞ˣ`, `σᵢ ↦ gᵢ = q − eᵢ`.
 
@@ -21,25 +23,23 @@ Here:
   the nucleon's `Aᵢ`, `Aᵢ⁻¹` (resp. `Bᵢ`, `Bᵢ⁻¹`) **on the nose**.
 * `nucleon_on_aether`: for every signed braid word `w` in `σ₀, σ₁`, there is one `x ∈ TL₃`
   with `lv 2 x = monodromyInf (w)` in `TL_∞`, `ρ_p x = w(A)` and `ρ_n x = w(B)`.
-* `borromean_on_aether`: the case `w = (σ₀σ₁⁻¹)³`: `x` maps to `borromeanV3A`, `borromeanV3B`.
+* `borromean_on_aether`: the case `w = (σ₀σ₁⁻¹)³`: `x` maps to `borromeanP`, `borromeanN`.
 
-Scope: the matrices are read through level 2 of the tower (`TL₃`). `TL_∞` itself has no
+Scope: the operators are read through level 2 of the tower (`TL₃`). `TL_∞` itself has no
 3×3 representation extending these, and `lv 2` is not claimed injective, so the statement is
 "one element of `TL₃` whose image in the aether is the monodromy and whose image in the fibre
-is the Jimbo matrix" — the honest form of "`Aᵢ = ρ(monodromyInf σᵢ)`".
+is the Jimbo operator", the honest form of "`Aᵢ = ρ(monodromyInf σᵢ)`".
 
-Ring-first: `K` a commutative ring, `q : Kˣ`; the nucleon files' `Ring.inverse q` is `↑q⁻¹`
-(`Ring.inverse_unit`). No measured value.
+Ring-first: `K` a commutative ring, `q : Kˣ`. No measured value.
 -/
 
 noncomputable section
 
 namespace QOU.MassTheory.NucleonAetherLink
 
-open Matrix
 open QOU.MathlibExt.TemperleyLieb QOU.MassTheory.BridgeAP1FromAether
 open QOU.MassTheory.BridgeAAetherInstance
-open QOU.BraidsAndKnots.NucleonWeightSpaceTraces QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
+open QOU.BraidsAndKnots.NucleonWeightSpaceEnd
 
 variable {K : Type*} [CommRing K] (q : Kˣ)
 
@@ -53,12 +53,6 @@ def eP1 : Module.End K (Fin 3 → K) := LinearMap.pi ![(q : K) • π 0 - π 1, 
 /-- The proton and neutron families of TL generators. -/
 def ePfam : Fin 2 → Module.End K (Fin 3 → K) := ![eP0 q, eP1 q]
 def eNfam : Fin 2 → Module.End K (Fin 3 → K) := ![eP1 q, eP0 q]
-
-theorem ring_inverse_q : Ring.inverse (q : K) = ↑q⁻¹ := Ring.inverse_unit q
-
-/-- Coordinate evaluation of an endomorphism identity on `Fin 3 → K`. -/
-macro "end_eval" : tactic => `(tactic|
-  (refine LinearMap.ext fun v => funext fun a => ?_; fin_cases a))
 
 theorem eP0_sq : eP0 q * eP0 q = algebraMap K _ (δq q) * eP0 q := by
   have h := q.mul_inv
@@ -104,42 +98,40 @@ def rhoP : TLFin K (δq q) 2 →ₐ[K] Module.End K (Fin 3 → K) :=
 def rhoN : TLFin K (δq q) 2 →ₐ[K] Module.End K (Fin 3 → K) :=
   lift K (δq q) _ (eNfam q) (fam_sq q _ (Or.inr rfl)) (fam_adj q _ (Or.inr rfl)) (fam_comm _)
 
-/-- The nucleon generators of `NucleonWeightSpaceTraces`, read as endomorphisms of `K³`
-(`0 ↦ σ₁`, `1 ↦ σ₂` in the nucleon files). -/
-def Afam : Fin 2 → Module.End K (Fin 3 → K) := ![toLin' (A₁ (q : K)), toLin' (A₂ (q : K))]
-def AInvfam : Fin 2 → Module.End K (Fin 3 → K) :=
-  ![toLin' (A₁Inv (q : K)), toLin' (A₂Inv (q : K))]
-def Bfam : Fin 2 → Module.End K (Fin 3 → K) := ![toLin' (B₁ (q : K)), toLin' (B₂ (q : K))]
-def BInvfam : Fin 2 → Module.End K (Fin 3 → K) :=
-  ![toLin' (B₁Inv (q : K)), toLin' (B₂Inv (q : K))]
+/-- The nucleon crossing operators of `NucleonWeightSpaceEnd` (`0 ↦ σ₁`, `1 ↦ σ₂`): the proton
+reads `(R₁, R₂)`, the neutron `(R₂, R₁)`. -/
+def Afam : Fin 2 → Module.End K (Fin 3 → K) := ![R₁ q, R₂ q]
+def AInvfam : Fin 2 → Module.End K (Fin 3 → K) := ![R₁Inv q, R₂Inv q]
+def Bfam : Fin 2 → Module.End K (Fin 3 → K) := ![R₂ q, R₁ q]
+def BInvfam : Fin 2 → Module.End K (Fin 3 → K) := ![R₂Inv q, R₁Inv q]
 
 theorem rhoP_heckeGen (i : Fin 2) : rhoP q (heckeGen (q : K) ↑q⁻¹ i) = Afam q i := by
   have h := q.mul_inv
   simp only [rhoP, heckeGen, map_sub, AlgHom.commutes, lift_e]
   fin_cases i <;> end_eval <;>
-    simp [ePfam, Afam, eP0, eP1, A₁, A₂, Module.algebraMap_end_apply, toLin'_apply, mulVec,
-      dotProduct, Fin.sum_univ_three, ring_inverse_q, Units.smul_def] <;> ring
+    simp [ePfam, Afam, R₁, R₂, eP0, eP1, Module.algebraMap_end_apply,
+      Units.smul_def] <;> ring
 
 theorem rhoP_heckeGenInv (i : Fin 2) : rhoP q (heckeGenInv (q : K) ↑q⁻¹ i) = AInvfam q i := by
   have h := q.mul_inv
   simp only [rhoP, heckeGenInv, map_sub, AlgHom.commutes, lift_e]
   fin_cases i <;> end_eval <;>
-    simp [ePfam, AInvfam, eP0, eP1, A₁Inv, A₂Inv, Module.algebraMap_end_apply, toLin'_apply,
-      mulVec, dotProduct, Fin.sum_univ_three, ring_inverse_q, Units.smul_def] <;> ring
+    simp [ePfam, AInvfam, R₁Inv, R₂Inv, eP0, eP1, Module.algebraMap_end_apply,
+      Units.smul_def] <;> ring
 
 theorem rhoN_heckeGen (i : Fin 2) : rhoN q (heckeGen (q : K) ↑q⁻¹ i) = Bfam q i := by
   have h := q.mul_inv
   simp only [rhoN, heckeGen, map_sub, AlgHom.commutes, lift_e]
   fin_cases i <;> end_eval <;>
-    simp [eNfam, Bfam, eP0, eP1, B₁, B₂, Module.algebraMap_end_apply, toLin'_apply, mulVec,
-      dotProduct, Fin.sum_univ_three, ring_inverse_q, Units.smul_def] <;> ring
+    simp [eNfam, Bfam, R₁, R₂, eP0, eP1, Module.algebraMap_end_apply,
+      Units.smul_def] <;> ring
 
 theorem rhoN_heckeGenInv (i : Fin 2) : rhoN q (heckeGenInv (q : K) ↑q⁻¹ i) = BInvfam q i := by
   have h := q.mul_inv
   simp only [rhoN, heckeGenInv, map_sub, AlgHom.commutes, lift_e]
   fin_cases i <;> end_eval <;>
-    simp [eNfam, BInvfam, eP0, eP1, B₁Inv, B₂Inv, Module.algebraMap_end_apply, toLin'_apply,
-      mulVec, dotProduct, Fin.sum_univ_three, ring_inverse_q, Units.smul_def] <;> ring
+    simp [eNfam, BInvfam, R₁Inv, R₂Inv, eP0, eP1, Module.algebraMap_end_apply,
+      Units.smul_def] <;> ring
 
 /-! ## The aether side: the monodromy of `σ₀^{±1}, σ₁^{±1}` lives at level 2 -/
 
@@ -206,22 +198,18 @@ def borromeanWord : List (Fin 2 × Bool) :=
   [(0, true), (1, false), (0, true), (1, false), (0, true), (1, false)]
 
 theorem borromeanWord_P :
-    (borromeanWord.map (letterP q)).prod = toLin' (borromeanV3A (q : K)) := by
-  simp only [borromeanWord, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
-    letterP, Afam, AInvfam, cons_val_zero, cons_val_one, borromeanV3A, borromeanVA, toLin'_mul,
-    ← Module.End.mul_eq_comp, mul_assoc]
+    (borromeanWord.map (letterP q)).prod = borromeanP q := by
+  simp [borromeanWord, letterP, Afam, AInvfam, borromeanP, mul_assoc]
 
 theorem borromeanWord_N :
-    (borromeanWord.map (letterN q)).prod = toLin' (borromeanV3B (q : K)) := by
-  simp only [borromeanWord, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
-    letterN, Bfam, BInvfam, cons_val_zero, cons_val_one, borromeanV3B, borromeanVB, toLin'_mul,
-    ← Module.End.mul_eq_comp, mul_assoc]
+    (borromeanWord.map (letterN q)).prod = borromeanN q := by
+  simp [borromeanWord, letterN, Bfam, BInvfam, borromeanN, mul_assoc]
 
 /-- **The n–p Borromean matrices are the aether's `(σ₀σ₁⁻¹)³`, read in the two fibres.** -/
 theorem borromean_on_aether :
     ∃ x : TLFin K (δq q) 2,
       lv q 2 x = (monodromyInf q ((sInf 0 * (sInf 1)⁻¹) ^ 3) : TLInf q) ∧
-      rhoP q x = toLin' (borromeanV3A (q : K)) ∧ rhoN q x = toLin' (borromeanV3B (q : K)) := by
+      rhoP q x = borromeanP q ∧ rhoN q x = borromeanN q := by
   obtain ⟨x, h1, h2, h3⟩ := nucleon_on_aether q borromeanWord
   refine ⟨x, ?_, h2.trans (borromeanWord_P q), h3.trans (borromeanWord_N q)⟩
   rw [h1]; simp [borromeanWord, letterB, pow_succ, mul_assoc]
