@@ -17,15 +17,6 @@ set_option autoImplicit false
 
 namespace MathlibExt.KLR
 
-/-- The generators. -/
-inductive Gen
-  /-- idempotents -/
-  | e (i : List ℤ)
-  /-- dots -/
-  | y (r : ℕ)
-  /-- crossings -/
-  | ψ (r : ℕ)
-
 /-- A family that satisfies the relations for the words with the letters `α`: words with other
 letters give `0`, as do dots and crossings outside the word, and the idempotents add up to `1`. -/
 structure BlockKLR (A : Type*) [Ring A] (α : Multiset ℤ) extends LevelOneKLR A where
@@ -35,6 +26,15 @@ structure BlockKLR (A : Type*) [Ring A] (α : Multiset ℤ) extends LevelOneKLR 
   sum_e : ∑ i ∈ α.lists.toFinset, e i = 1
 
 namespace LevelOneKLRAlgebra
+
+/-- The generators. -/
+inductive Gen
+  /-- idempotents -/
+  | e (i : List ℤ)
+  /-- dots -/
+  | y (r : ℕ)
+  /-- crossings -/
+  | ψ (r : ℕ)
 
 variable (k : Type*) [CommRing k]
 
