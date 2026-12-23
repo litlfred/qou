@@ -40,6 +40,11 @@ variable {n : ℕ} (G : Gluing n) {M : Type*} [AddCommGroup M]
 noncomputable def edgeSum (x : Fin n × Fin 3 → M) (φ : Flag n) : M :=
   cycleSum G x φ (Function.minimalPeriod G.next φ)
 
+/-- No edge is glued to itself with its direction reversed, so that the glued space is a
+manifold. -/
+def NoReversedEdge : Prop :=
+  ∀ (i : Fin n) (k l : Fin 4), k ≠ l → ∀ m, G.next^[m] (i, k, l) ≠ (i, l, k)
+
 /-- **An angle structure** on the gluing, with half turn `π`. -/
 structure IsAngled {R : Type*} [CommRing R] [LinearOrder R] (π : R) (p : Fin n × Fin 3 → R) :
     Prop where
