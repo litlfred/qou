@@ -2,12 +2,12 @@
 # qou-lrf1
 $schema: bean/1.0.0
 title: Correct two false Littlewood-Richardson statements, and settle n = 2 in the neutrality conjecture
-status: todo
+status: in-progress
 type: task
 priority: normal
 parent: qou-59vq
 created_at: 2026-12-23T08:55:00Z
-updated_at: 2026-12-23T08:55:00Z
+updated_at: 2026-12-23T09:50:00Z
 ---
 
 Left over from qou-hcl7.
@@ -15,6 +15,8 @@ Left over from qou-hcl7.
 - `crystal-r-matrix-sub-lemma`: corrected on main by another change (seen 2026-12-23).
 - `observations/diagrammatic-double-magic-lr-fusion-context.md`: content sums are not additive along fusion, and a product of self-conjugate partitions has other terms too: (1)(1) = (2) + (1,1), content sums 1 and -1.
 - `mass-endomorphism/categorical-neutrality-saturated-shells`: no partition of 2 has content sum zero, so at n = 2 the conjecture forces Phi_2 = 0. Whether 2 stays in its range is the owner's decision.
+- 2026-12-23: owner tapped "Move it out, merge when green". The conjecture, its context page and its dependants moved to fsh-guts in PR 18195 (issue 18194), so the second item goes with them.
+- `observations/double-magic-delta-i-bound`: false as written for 48Ni (Z = 28, N = 20, delta i = -1), and possibly other proton-rich nuclei. The Lean class uses |delta i| <= 1. Owner's decision.
 
 ## Done when
 
