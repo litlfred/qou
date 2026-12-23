@@ -567,6 +567,7 @@ import BraidKnotOctonion.Topology.PL.StdTriangleEdges
 import QOU.Transcendental.MathlibExt.FundamentalSet.MeasureLeOfDisjointImages
 import QOU.Transcendental.MathlibExt.FundamentalSet.VolumeStrip
 import QOU.Transcendental.MathlibExt.FundamentalSet
+import QOU.Transcendental.HyperbolicVolume.ConjH
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolSlab
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.VolEqTopOfSimilarity
 import QOU.Transcendental.HyperbolicVolume.CyclicQuotient.IsomApply
@@ -1180,6 +1181,18 @@ import MathlibExt.RigidDual.Dualizing
 import MathlibExt.RigidDual.Frobenius
 import MathlibExt.RigidDual.Enveloping
 import MathlibExt.RigidDual.ExtVanishing
+import MathlibExt.RigidDual.BaseChange
+import MathlibExt.RigidDual.Rees
+import MathlibExt.RigidDual.ReesFibres
+import MathlibExt.RigidDual.ReesDual
+import MathlibExt.RigidDual.ExtQuotient
+import MathlibExt.RigidDual.GroundRing
+import MathlibExt.RigidDual.LineCover
+import MathlibExt.RigidDual.FiniteDimension
+import MathlibExt.RigidDual.LineRigid
+import MathlibExt.RigidDual.InducedExt
+import MathlibExt.RigidDual.DualDimension
+import MathlibExt.RigidDual.LineDimension
 import MathlibExt.QuantumKoszul.Complex
 import MathlibExt.QuantumKoszul.Transfer
 import MathlibExt.QuantumKoszul.Enveloping
@@ -1187,6 +1200,7 @@ import MathlibExt.QuantumKoszul.ExtGroups
 import MathlibExt.QuantumKoszul.Bimodule
 import MathlibExt.QuantumKoszul.Operators
 import MathlibExt.QuantumKoszul.ProjectiveDimension
+import MathlibExt.QuantumKoszul.InjectiveDimension
 import MathlibExt.QuantumKoszul.TwistedRegular
 import MathlibExt.QuantumKoszul.Duality
 import MathlibExt.QuantumKoszul.ExtClassNaturality
@@ -1394,6 +1408,9 @@ import QOU.BringsSurface.BringFourValentUqLatticeGauge
 import QOU.BringsSurface.BringFrobeniusTraces
 import QOU.BringsSurface.BringG2OddTwist
 import QOU.BringsSurface.BringH1Standard
+import QOU.BringsSurface.BringH1ModTwo
+import QOU.BringsSurface.BringH1Cup
+import QOU.BringsSurface.BringH1ThetaModel
 import QOU.BringsSurface.BringHeckeCommensurability
 import QOU.BringsSurface.BringLatticeSpan
 import QOU.BringsSurface.BringLatticeSpanFiniteQuotient

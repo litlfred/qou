@@ -16,8 +16,8 @@ open MeasureTheory Set Complex QOU.FluidDynamics
 namespace QOU.HyperbolicVolume
 
 theorem measurable_invH : Measurable invH := by
-  refine H3.measurableEmbedding_coords.measurable_comp_iff.1 ?_
+  refine H3.isOpenEmbedding_coords.measurableEmbedding.measurable_comp_iff.1 ?_
   show Measurable (fun p => inv3 (H3.coords p))
-  exact measurable_inv3.comp H3.measurableEmbedding_coords.measurable
+  exact measurable_inv3.comp H3.isOpenEmbedding_coords.measurableEmbedding.measurable
 
 end QOU.HyperbolicVolume
