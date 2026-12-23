@@ -1114,6 +1114,7 @@ import QOU.Core.ClassicalLogBindingCycleCount
 import QOU.Core.ClosureNormalisationDefectAlgebra
 import QOU.Core.ColourFidelityRealAlgebra
 import QOU.Core.ComplexCutDomains
+import QOU.Core.ComplexDilogDomains
 import QOU.Core.ConcaveHermiteHadamardStagedCut
 import QOU.Core.ConditionalCorollaries
 import QOU.Core.ConfigurationDiscriminant
@@ -1160,6 +1161,7 @@ import QOU.Core.DenominatorFreeCommRingFormulations
 import QOU.Core.DevelopedTets
 import QOU.Core.DigitTower
 import QOU.Core.DilogArgumentMaps
+import QOU.Core.DilogPartBSchedule
 import QOU.Core.DilogPentagonAssociator
 import QOU.Core.DiprotonResponseClosedForm
 import QOU.Core.DiprotonSecondOrder
@@ -1372,6 +1374,7 @@ import QOU.Core.MonomialAlgebraicCut
 import QOU.Core.MultiplicativeFormalGroupDomain
 import QOU.Core.MultiplicityNotExtensiveCuts
 import QOU.Core.MuCubicRootRealPart
+import QOU.Core.MuCubicRootComplex
 import QOU.Core.NSymHostStructure
 import QOU.Core.NSymSlotDerivation
 import QOU.Core.NSymTraceAlgebra
@@ -6714,6 +6717,10 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.Connec
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.M21Generators
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.ThetaInversion
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.CocycleEq
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.EntryModular
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.EulerCubeInversion
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.OmegaSModularHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds

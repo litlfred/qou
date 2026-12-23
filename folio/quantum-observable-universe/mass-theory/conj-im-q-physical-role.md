@@ -243,5 +243,3 @@ canonical choice is **$\mathrm{Im}(q_0) = 0$** (real q). This is:
 - [Lusztig bar vs Hermitian-$\ast$](lusztig-vs-hermitian-bar.md) — involution split for complex q
 - [Im(q) is not the EM / P_skew channel — distinct mechanisms](rem-im-q-vs-p-skew.md) — the distinction from P_skew
 - [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md) — modulus projection
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
