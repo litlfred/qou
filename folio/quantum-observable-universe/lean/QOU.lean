@@ -467,6 +467,7 @@ import MathlibExt.AffineSimplicialSSet
 import MathlibExt.AdicDeformation
 import MathlibExt.AdicDeformationGauge
 import MathlibExt.AdicDeformationOneParameter
+import MathlibExt.PresheafLiftTwist
 import MathlibExt.FlatOfRegularComplete
 import MathlibExt.AcyclicResolution
 import MathlibExt.SetAction
@@ -1485,6 +1486,7 @@ import QOU.Core.Cech.TriSurface
 import QOU.Core.Cech.OrientedTriangulation
 import QOU.Core.Cech.OrientedTriangulationFaceCount
 import QOU.Core.Cech.Contraction
+import QOU.Core.Cech.SplitExtension
 import QOU.Core.Cech.TwistedGluing
 import QOU.LiftingDescent.TwistedDeformation
 import QOU.LiftingDescent.GluedDeformation
@@ -1493,6 +1495,7 @@ import QOU.LiftingDescent.DeformationClasses
 import QOU.LiftingDescent.FineLayers
 import QOU.LiftingDescent.OneParameter
 import QOU.LiftingDescent.SmoothAlgebra
+import QOU.LiftingDescent.TangentTorsors
 import QOU.Core.Cech.SimplexPieces
 import QOU.Core.Cech.EdgeSubdivMaps
 import QOU.Core.Cech.SquaredLength
@@ -6215,6 +6218,7 @@ import QOU.Transcendental.MathlibExt.ChartCellEquiv
 import QOU.Transcendental.MathlibExt.ChartCellCover
 import QOU.Transcendental.MathlibExt.ChartCellNhds
 import QOU.Transcendental.LiftingDescent.SmoothGluing
+import QOU.Transcendental.LiftingDescent.SmoothTangentTorsors
 import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
 import QOU.Transcendental.MathlibExt.ClausenSeries
 import QOU.Transcendental.MathlibExt.CompactExtends
