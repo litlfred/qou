@@ -2,15 +2,21 @@ import { corollary } from "../../schema/builders";
 
 export default corollary({
   label: "cor:five-two-triangulation-classes-agree",
-  title: "The two $5_2$ triangulation classes agree up to $3$-torsion",
+  title: "The two $5_2$ triangulation classes differ by an element of order $3$ over the trace field",
   lean: {
-    ref: "qou:QOU.Archimedean.FiveTwoShapeBloch.three_smul_fiveTwoClass_eq",
+    ref: "qou:QOU.Archimedean.FiveTwoTriangulationDifference.five_two_comparison_statement",
     validation: "not_checked",
   },
   uses: ["prop:pre-archimedean-five-two-bloch-class"],
   cites: ["suslin1991", "dupont-sah1982"],
   tags: ["bloch-group", "five-two-knot", "pre-archimedean", "five-term-relation"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "Statement completed: exact difference, equality with a root of x^2 - x + 1, order 3 over the trace field. Lean: `QOU/MassTheory/FiveTwoTriangulationDifference.lean` (`five_two_comparison_statement`), on `PreBlochSymmetry.lean` (Dupont–Sah symmetries over a commutative ring) and `PreBlochPlace.lean` (maps from a place). Standard axioms only. The Dupont–Sah symmetry, cited until now, is proved.",
+    },
     {
       kind: "status",
       date: "2026-12-15",
