@@ -1,12 +1,11 @@
 ---
 # qou-s7z2
-$schema: bean/1.0.0
 title: WenzlTowerStep at the Markov trace over the TL_n quotient (successor to the refuted qou-vndn)
 status: todo
 type: task
 priority: normal
 created_at: 2026-08-26T17:57:00Z
-updated_at: 2026-12-22T20:49:45Z
+updated_at: 2026-12-23T01:06:12Z
 parent: qou-59vq
 ---
 
@@ -682,3 +681,8 @@ Applied the recorded recommendation (coordinator relay, 2026-12-07 16:33Z; rever
 ## 2026-12-22, backlog lane 2 (evening)
 
 2026-12-22 (lane 2): the Gram determinant of the Markov trace tr_z on H_n(R,q) in the T_w basis is proved in Lean for every n, over any commutative ring with q a unit: QOU.SchurWeyl.MarkovTraceGram.markov_trace_gram (BraidKnotOctonion/MarkovTraceGramDeterminant.lean, MarkovTraceJucysMurphy.lean), axioms standard, checked independently in exact arithmetic for n=2,3,4 at q=3/2, z=5/7. The form is perfect iff 1+z q^c[c]_q is a unit for |c|<=n-1. On local branch lane2-wave7 (bundle gram-on-main.bundle), not merged; proposed text prop:markov-trace-gram-determinant waits for the owner's card. This does not touch WenzlTowerStep itself, which stays as the recorded recommendation says. Keep open.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17711 is on main (2026-12-23T00:58:58Z). It adds what a tower step can use: `hecke_centre_and_separability` (separability and centre of H_n(R,q) when q and [1]..[n] are units) and the Gram determinant of the Markov trace. The tower step itself is not proved; this bean stays open.

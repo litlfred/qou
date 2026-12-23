@@ -1,8 +1,7 @@
 ---
 # qou-qy9v
-$schema: bean/1.0.0
 title: Formalise in Lean the U_q(sl2)-H_n(q) Schur-Weyl decomposition of V^{⊗n} for q not a root of unity (cited jimbo1986 in cor:descartes-knot-eigenbasis)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:10:00Z
-updated_at: 2026-12-22T18:39:13Z
+updated_at: 2026-12-23T01:06:09Z
 parent: qou-pcit
 ---
 
@@ -66,3 +65,8 @@ PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). The general fiel
 ## 2026-12-22, backlog lane 2 (evening)
 
 The conjecture is settled in characteristic 0: `QOU.SchurWeyl.QuantumGL.knot_eigenbasis_general` (BraidKnotOctonion/TensorTowerDetection.lean). As stated, over any field, it was false: in characteristic 2 the component at the identity braid is W_λ·dim S_λ = 0 for λ = (2,1). Block becomes prop:descartes-knot-eigenbasis-general-q on local branch lane2-wave3, waiting for the owner's card.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17711 merged into main at 2026-12-23T00:58:58Z (bd6cbc6cb8). Done-when met for all n: `QOU.SchurWeyl.QuantumGL.knot_eigenbasis_general` (lean/BraidKnotOctonion/TensorTowerDetection.lean:132 on main) proves the decomposition, detection at the identity braid and spanning of the direct limit over any field of characteristic 0; it is the lean.ref of prop:descartes-knot-eigenbasis-general-q. Characteristic 0 is needed: in characteristic 2 the component of (2,1) vanishes.

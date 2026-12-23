@@ -1,12 +1,11 @@
 ---
 # qou-gzsp
-$schema: bean/1.0.0
 title: '#7673 assembly: Jimbo side as a continuous family + the KZ≅Jimbo comparison theorem with gaps as explicit hypotheses'
 status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T18:31:38Z
-updated_at: 2026-12-22T22:54:39Z
+updated_at: 2026-12-23T01:06:13Z
 parent: qou-59vq
 ---
 
@@ -57,3 +56,8 @@ Merged 2026-12-22: PR #17554 (T(q) to Core).
 ## 2026-12-22, backlog lane 2 (evening)
 
 Note on KohnoBCD (types B, C, D): it is relative to JimboVectorData, whose fields do not pin the R-matrix. By hand: the constant R(x,q) = x^2 flip satisfies every field, and the statement fails for it already on two strands, because the KZ half-turn has three distinct eigenvalues. The hypothesis needs the explicit matrix of Jimbo (1986). Nothing depends on KohnoBCD.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17711 is on main (2026-12-23T00:58:58Z) and holds `QOU.Mass.KohnoThm128.kohnoTypeA`, the conjugacy clause of Kohno Thm 1.2.8 in type A for every number of strands. The comparison with the quantum group is PR 17605; after both are on main the conjunction is stated.

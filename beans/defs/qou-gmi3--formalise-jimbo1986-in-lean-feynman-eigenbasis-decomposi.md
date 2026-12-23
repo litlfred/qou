@@ -1,8 +1,7 @@
 ---
 # qou-gmi3
-$schema: bean/1.0.0
 title: Formalise jimbo1986 in Lean (lem:feynman-eigenbasis-decomposition, provedIn)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T18:35:39Z
+updated_at: 2026-12-23T01:06:10Z
 parent: qou-pcit
 ---
 
@@ -41,3 +40,8 @@ Lean proves the statement jimbo1986 gives at the locator above, in the form the 
 ## 2026-12-22, backlog lane 2 (evening)
 
 Same block as qou-4r7w, same remaining step: lean.ref must name one theorem for all three parts (lane2-wave3).
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+Same block as qou-4r7w. PR 17711 merged into main at 2026-12-23T00:58:58Z (bd6cbc6cb8); lean.ref is `QOU.FeynmanEigenbasis.feynman_eigenbasis_decomposition`, the whole lemma, and provedIn is gone.

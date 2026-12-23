@@ -1,15 +1,14 @@
 ---
 # qou-4r7w
-$schema: bean/1.0.0
 title: Formalise in Lean the cited result lem:feynman-eigenbasis-decomposition (provedIn jimbo1986)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-22T18:39:13Z
+updated_at: 2026-12-23T01:06:10Z
 parent: qou-pcit
 ---
 
@@ -42,3 +41,8 @@ PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). All three parts 
 ## 2026-12-22, backlog lane 2 (evening)
 
 What is left for one lean.ref: `decomposition_proved_part` uses Ř with q − q⁻¹ on e₁⊗e₀ (QuantumSchurWeylSl2.σop), the Schur–Weyl files use it on e₀⊗e₁ (rCheckN). Swapping the two letters intertwines them; that bridge, for σ_i, E, F and K, is not written yet.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17711 merged into main at 2026-12-23T00:58:58Z (bd6cbc6cb8). Done-when met: one theorem for the whole lemma, `QOU.FeynmanEigenbasis.feynman_eigenbasis_decomposition` (braids-and-knots/feynman-eigenbasis-decomposition.lean:184 on main), is the lean.ref.

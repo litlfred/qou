@@ -1,15 +1,14 @@
 ---
 # qou-vaxh
-$schema: bean/1.0.0
 title: Formalise in Lean the cited decomposition of the tensor tower (prop:knot-eigenbasis-complete, provedIn jimbo1986/wenzl1988)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T05:06:06Z
-updated_at: 2026-12-22T18:35:39Z
+updated_at: 2026-12-23T01:06:08Z
 parent: qou-pcit
 ---
 
@@ -33,3 +32,8 @@ Backlog lane 2 (evening): the cited theorem is proved in Lean on branch lane2-ma
 ## 2026-12-22, backlog lane 2 (evening)
 
 `QOU.SchurWeyl.QuantumGL.tensor_tower_decomposition` (BraidKnotOctonion/TensorTowerDecomposition.lean) proves the whole proposition for every n over a field of characteristic 0, including TL_n = commutant of U_q(sl2). On local branch lane2-wave3, waiting for a card and PR.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+PR 17711 merged into main at 2026-12-23T00:58:58Z (bd6cbc6cb8). Done-when met: `lean.ref` of prop:knot-eigenbasis-complete is `QOU.SchurWeyl.QuantumGL.tensor_tower_decomposition` (lean/BraidKnotOctonion/TensorTowerDecomposition.lean:111 on main), for every n, over any field of characteristic 0 with q not a root of unity; provedIn removed.
