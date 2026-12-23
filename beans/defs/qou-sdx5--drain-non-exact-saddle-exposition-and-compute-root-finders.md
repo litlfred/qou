@@ -2,14 +2,14 @@
 # qou-sdx5
 $schema: bean/1.0.0
 title: 'Drain non-exact saddle exposition (Lean docs, paper) and compute root finders'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - saddle-exactness
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T23:10:33Z
+updated_at: 2026-12-23T03:35:00Z
 parent: qou-sdx0
 ---
 
@@ -26,3 +26,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 slice merged, claim released
 PR #17570 is on main. Ten saddle probes take their roots from the exact polynomial solver. Baselines after it: Lean 6 files, paper 6, compute 54. Still open: those.
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched drain of remaining `saddle-exactness-audit.py` compute scripts (replacing numeric saddle root-finders with exact algebraic roots / certified brackets; zero edits to Lean docs, paper prose, or shared baseline JSON in parallel PRs).
