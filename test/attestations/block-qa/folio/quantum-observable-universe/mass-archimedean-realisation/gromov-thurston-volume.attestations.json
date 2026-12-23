@@ -25,6 +25,23 @@
         "severity": "info",
         "evidence": "Hypotheses and conclusion compared clause by clause with lean.ref; each proof step compared with the Lean lemma that carries it",
         "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "877170c2f294",
+          "ts": "0e283962f087",
+          "lean": "e0c34f2e2c27",
+          "lean_statement": "146733805e5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-straight-simplex-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "4584660bdcbe778bc60efefb4cb764ad4c3c031d",
+        "evidence": "Independent second reading at 29d2070642: statement and proof agree with lean.ref; the omissions of the first reading are repaired. Read only, not compiled by the reviewer.",
+        "notes": "Recorded by the authoring session from the reviewer's verdict file of 2026-12-23."
       }
     ]
   }
