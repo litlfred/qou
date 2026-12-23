@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T08:01:00Z
+updated_at: 2026-12-23T08:46:00Z
 parent: qou-sdx0
 ---
 
@@ -48,3 +48,7 @@ _2026-12-22T20:49:11Z_ — Batch 3 READY PR #17635 (Refs #17620, head `b349b1839
 - **2026-12-23T08:01:00Z (antigravity swarm):** Batch 6 Ready PR **`#18093`** (`Refs #17620`, branch `antigravity/sdx6-exact-libs-batch6-2026-12-23`, head `45f92a45520a`, `KG-UPDATE: PASS`, 239 `cargo test --lib` PASS, 0 overlaps across 177 open PRs): **7 Rust files / `119 -> 0` non-exact sites drained** (`tl_cable.rs`, `tl_cable_qstar.rs`, `gp_cross_validate.rs`, `v14_irrep.rs`, `v15_molecular.rs`, `v19_nuclear_mass.rs`, `hecke_canonical_chi.rs`).
 
 - **2026-12-23T08:01:00Z (antigravity swarm):** Batch 7 Ready PR **`#18134`** (`Refs #17620`, branch `antigravity/sdx6-exact-libs-batch7-2026-12-23`, head `659742328183`, `KG-UPDATE: PASS`, 239 `cargo test --lib` PASS, 0 overlaps across 209 open PRs): **4 live Rust binaries / `100 -> 0` non-exact sites drained** (`v6.rs`, `h9_beta.rs`, `v9.rs`, `v8.rs`), upgrading to 192-484-bit MPFR `rug::Float` at solved `q0_proton(prec)` + exact `BigRational` CODATA and fixing stale truncated `1.10998_f64` in `batch_witness` (Batches 4 `#17988` & 5 `#18002` already MERGED onto `origin/main`).
+
+- **2026-12-23T08:46:00Z (antigravity swarm):** Batch 8 Ready PR **`#18156`** (`Refs #17620`, branch `antigravity/sdx6-exact-libs-batch8-2026-12-23`, head `2294c5168510`, `KG-UPDATE: PASS`, 0 overlaps across 202 open PRs): **5 archive Pauli engines (`v2,v3,v4,v5,v7.rs`) / `173 -> 0` sites drained** via 192-bit MPFR `rug::Float` at solved `q0_proton(192)` (10/10 standalone rustc PASS + 4He smoke checks).
+
+- **2026-12-23T08:46:00Z (antigravity swarm):** Batch 9 Ready PR **`#18161`** (`Refs #17620`, branch `antigravity/sdx6-exact-libs-batch9-2026-12-23`, head `11bdd3d39389`, `KG-UPDATE: PASS`, 0 overlaps across 194 open PRs): **6 live compiled files across 4 crates (`operator_selection_lp.rs`, `laurent_poly_q.rs`, `hecke-engine-wasm`, `hecke-engine-jvm`, `qou-clarabel/batch.rs`, `seminormal.rs`) / `-17` genuine sites (`10 -> 0` literals)**, lifting the 300-digit f64 underflow ceiling in `solve_operator_selection_lp<F>` and fixing 2 stale pre-convention-D `gram_det_finite` tests. All open-free non-`clarabel-sdp` non-ABI Rust compute files are now exhausted.
