@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T07:50:50Z
+updated_at: 2026-12-23T09:26:05Z
 parent: qou-swrm
 ---
 
@@ -730,3 +729,7 @@ Drinfeld-Kohno PROVED for every finite-dimensional sl_2-module (qou-86jb), stand
 qou-a3l1 closed (PR #17990). 13 conflicting Antigravity PRs merged with main locally, checks pass, waiting for permission to push; #17641 on hold (old neutron mass).
 
 2026-12-23 07:52Z, R5-N4: 15 more skill overlays done (26 in all, #18104). PR #18096 is in the steward's train 411. Found on the way: validate-references-human-review.ts cannot run in qou because nothing loads qou's reference registry into it.
+
+
+
+2026-12-23 09:25Z heartbeat: 1,622 open; stabilization tree 130; cited-result Lean beans 20. The other swarm has 16 ready PRs, down from 53; 15 new ones sent to the steward. litlfred's CommRing rule (07:17Z) was sent to 13 lanes.
