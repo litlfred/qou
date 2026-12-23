@@ -68,7 +68,7 @@ lemma det₃_expand (u v w : Fin 3 → ℝ) : det₃ u v w =
   rfl
 
 /-- Cramer's rule. -/
-lemma cramer (u v w z : Fin 3 → ℝ) :
+lemma chart_cramer (u v w z : Fin 3 → ℝ) :
     det₃ u v w • z = det₃ z v w • u + det₃ u z w • v + det₃ u v z • w := by
   ext i; fin_cases i <;> simp [det₃] <;> ring
 
@@ -157,7 +157,7 @@ theorem exists_chart : ∃ fX fY fZ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ,
       rw [show z - z' = (z - pt a b μ) - (z' - pt a b μ) by abel, map_sub, h3, sub_self]
     have hi := inv_ne_zero hD
     rw [aX] at g1; rw [aY] at g2; rw [aZ] at g3
-    have k := cramer u v w (z - z')
+    have k := chart_cramer u v w (z - z')
     rw [← cyc (z - z') v w] at g1
     rw [cyc w u] at g2
     rw [(mul_eq_zero.1 g1).resolve_left hi, (mul_eq_zero.1 g2).resolve_left hi,
