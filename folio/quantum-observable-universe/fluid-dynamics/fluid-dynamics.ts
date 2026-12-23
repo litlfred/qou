@@ -75,6 +75,8 @@ export default chapter({
         "helicity-asymptotic-linking-scope",
         "gauss-linking-integral",
         "gauss-linking-integral-proof",
+        "arnold-sphere-asymptotic-linking",
+        "arnold-sphere-asymptotic-linking-proof",
         "trefoil-vortex-chirality-flip",
         "vortex-reconnection",
       ],

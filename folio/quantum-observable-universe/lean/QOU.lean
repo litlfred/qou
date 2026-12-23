@@ -5904,6 +5904,7 @@ import QOU.Transcendental.MathlibExt.JensenZeroCounting.JensenEntireLe
 import QOU.Transcendental.MathlibExt.JensenZeroCounting.ZeroCountLe
 import QOU.Transcendental.MathlibExt.AsymptoticLinking.KhesinTheoremR3
 import QOU.Transcendental.MathlibExt.GaussLinking.GaussTheorem
+import QOU.Transcendental.MathlibExt.ArnoldSphere.ArnoldInteger
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.LiouvilleThird
 import QOU.Transcendental.MathlibExt.LiouvilleThird.FiniteInterOfLocallyIsolated
