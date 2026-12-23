@@ -7258,6 +7258,11 @@ import QOU.Transcendental.MathlibExt.GeneralLinearCohomology
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.AdjointSum
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.InnerSum
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.TraceComp
+import QOU.Transcendental.MathlibExt.HilbertSchmidt.TraceCompComm
+import QOU.Transcendental.MathlibExt.HilbertSchmidt.TraceCompSummable
+import QOU.Transcendental.MathlibExt.HilbertSchmidt.HadamardDet
+import QOU.Transcendental.MathlibExt.HilbertSchmidt.SummableProdFinset
+import QOU.Transcendental.MathlibExt.HilbertSchmidt.FredholmMinor
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
