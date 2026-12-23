@@ -99,7 +99,7 @@ theorem isRegularProj : L.IsRegularProj := by
 theorem exists_diagram (hc : S.Connected) (hL : L.dedges.Nonempty) :
     ∃ (M : PolygonalLink ℝ (Fin 3 → ℝ)) (_ : Fintype M.doublePoints) (_ : DecidableEq M.doublePoints) (D : Shadow M.Vtx M.doublePoints)
       (ε : M.doublePoints → Bool), DeltaEquiv L M ∧ M.Fine ∧ D.Fits Finset.univ ε (fun p => M.vert p 2) ∧
-      D.IsLift Finset.univ (fun p => M.vert p 2) M ∧ Nonempty M.Vtx ∧
+      D.IsLift Finset.univ (fun p => M.vert p 2) M ∧ (∃ v₀, ∀ x, D.r v₀ ∉ D.hull x) ∧
       ∀ (K : Type) [Field K] (v₀ : M.Vtx) [FiniteDimensional K (Col K D.σ D.a D.c ε v₀)],
         (Module.finrank K (Col K D.σ D.a D.c ε v₀) : ℤ) ≤ 1 - S.euler := by
   -- the points where an interior edge meets a boundary edge
@@ -113,7 +113,7 @@ theorem exists_diagram (hc : S.Connected) (hL : L.dedges.Nonempty) :
   have hBf : B.Finite := hS.finite_Zs.subset fun y ⟨e, q, hq, h1, h2⟩ =>
     ⟨_, _, _, _, S.tri_ne _ _, S.tri_ne _ _, hne e q hq, openSegment_subset_segment ℝ _ _ h1, openSegment_subset_segment ℝ _ _ h2⟩
   have hreg := hS.isRegularProj
-  obtain ⟨M, g1, g2, hM, goff, part⟩ := hreg.exists_fine_off hBf
+  obtain ⟨M, g1, g2, hM, goff, gold, part⟩ := hreg.exists_fine_off hBf
   haveI : Finite M.doublePoints := hM.reg.finite_doublePoints
   letI : Fintype M.doublePoints := Fintype.ofFinite _
   letI : DecidableEq M.doublePoints := Subtype.instDecidableEq
@@ -332,11 +332,17 @@ theorem exists_diagram (hc : S.Connected) (hL : L.dedges.Nonempty) :
     obtain ⟨v, i⟩ := f
     cases i
     exacts [⟨hr' v e, hm' v e⟩, ⟨hm' v e, hr' (D.σ v) e⟩]
-  have hV : Nonempty M.Vtx := by
+  have hV : ∃ v₀, ∀ x, D.r v₀ ∉ D.hull x := by
     obtain ⟨e, he⟩ := hL
-    obtain ⟨p, rfl⟩ := exists_vtx he
-    obtain ⟨v, -⟩ := exists_seg (L := M) (g2.symm ▸ seg_sub p (left_mem p))
-    exact ⟨v⟩
+    obtain ⟨p, -⟩ := exists_vtx he
+    obtain ⟨⟨v, hv⟩, h⟩ := gold p
+    refine ⟨v, fun x hx' => h (D.a x) (D.c x) x.1 x.2 ?_ ?_ ?_⟩
+    · have := (hx x).1; rw [hr, hσ] at this; exact this
+    · have := (hx x).2; rw [hr, hσ] at this; exact this
+    · unfold Shadow.hull at hx'
+      rw [hr, hσ] at hx'
+      have hvp : M.pt v = L.pt p := congrArg pr hv
+      rw [← hvp]; exact hx'
   exact ⟨M, _, _, D, ε, g1, hM, hfit, hlift, hV, fun K _ v₀ _ => H.finrank_le hS hn hc hL v₀⟩
 
 end Generic
