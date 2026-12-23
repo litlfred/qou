@@ -535,6 +535,26 @@ theorem SiegelFrame.nap_coord_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame 
         _ = Y * q ^ (m + 1) := by simp only [q]; ring
   exact key N l (by omega) hl
 
+/-- **Finiteness property of Siegel sets over a number field.** Only finitely many integral
+matrices `γ` carry a Siegel frame `v` of `E^N` to a Siegel frame `v γ` (same constants) whose
+`𝓞 K`-lattice contains that of `v`. For `γ ∈ GL_N(𝓞 K)` the last condition holds with
+`z = γ⁻¹`. -/
+theorem finite_siegel_coords (N : ℕ) {ρ t c : ℝ} (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) :
+    {G : Fin N → Fin N → 𝓞 K | ∃ (v v' : ℕ → Fin N → mixedSpace K) (γ z : ℕ → ℕ → 𝓞 K),
+      SiegelFrame N ρ t c v ∧ SiegelFrame N ρ t c v' ∧
+      (∀ k < N, v' k = ∑ l ∈ range N, mixedEmbedding K (γ l k : K) • v l) ∧
+      (∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) ∧
+      ∀ i j : Fin N, G i j = γ i j}.Finite := by
+  set B := (1 + N * c) * pairConst K N ρ t c * (1 + N * c) ^ N
+  refine (Set.Finite.pi (t := fun _ : Fin N => Set.pi Set.univ fun _ : Fin N =>
+    {a : 𝓞 K | ∀ w : InfinitePlace K, normAtPlace w (mixedEmbedding K (a : K)) ≤ B})
+    fun _ => Set.Finite.pi fun _ => finite_int_le B).subset ?_
+  rintro G ⟨v, v', γ, z, h, h', hγ, hz, hG⟩
+  simp only [Set.mem_pi, Set.mem_univ, true_implies, Set.mem_setOf_eq]
+  intro i j w
+  rw [hG]
+  exact h.nap_coord_le h' hρ ht hc γ z hγ hz i.2 j.2 w
+
 end Two
 
 end NumberField.mixedEmbedding
