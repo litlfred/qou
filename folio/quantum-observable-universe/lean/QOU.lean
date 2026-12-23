@@ -2830,6 +2830,7 @@ import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.MuonReadoutSchwarzian
+import QOU.MassTheory.MuonSeriesCollapse
 import QOU.MassTheory.NaStokesKeystone
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.NonAbelianLatticeStokes
@@ -2909,6 +2910,8 @@ import QOU.MassTheory.TauS5EquivarianceReduction
 import QOU.MassTheory.TensorPictureGenerator
 import QOU.MassTheory.TetrahedronDimerPacking
 import QOU.MassTheory.ThetaSlopeArithmetic
+import QOU.MassTheory.TotalSpinShellNoGo
+import QOU.MassTheory.OneDeformationShellLadder
 import QOU.MassTheory.ThreeRowExtensiveCumulant
 import QOU.MassTheory.ThreeRowSpringerFintypeAndBraidTwist
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation
@@ -3161,6 +3164,8 @@ import QOU.Nuclear.BohrWheelerSpheroidShapeFactors
 import QOU.Nuclear.BondCountExtensivity
 import QOU.Nuclear.BondH4Additivity
 import QOU.Nuclear.BondLetterPositiveBasisNoGo
+import QOU.Nuclear.BondNetworkFeedbackBound
+import QOU.Nuclear.BondNetworkTrace
 import QOU.Nuclear.BondWordOptions
 import QOU.Nuclear.BondWordReadingsTrace
 import QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit
@@ -3336,6 +3341,7 @@ import QOU.Nuclear.NFCounitGapOrder
 import QOU.Nuclear.NPCurrentLoopUnit
 import QOU.Nuclear.NPFramingFreeUnit
 import QOU.Nuclear.NPHookProjection
+import QOU.Nuclear.NPTraceReadingBound
 import QOU.Nuclear.NPSplitR2Structure
 import QOU.Nuclear.NPU1UnitCovariance
 import QOU.Nuclear.NeumannZagierCuspParity
@@ -7642,6 +7648,7 @@ import QOU.Transcendental.Nuclear.BetaVertexBudget.QbetaBLt
 import QOU.Transcendental.Nuclear.BetaVertexBudget.VertexNeededB
 import QOU.Transcendental.Nuclear.BohrWheelerSpheroidShapeFactors
 import QOU.Transcendental.Nuclear.BondDecayRates
+import QOU.Transcendental.Nuclear.BondNetworkBindingBound
 import QOU.Transcendental.Nuclear.BondScaleUniversality
 import QOU.Transcendental.Nuclear.BondScaleUniversality.TraceOnlyOfScalesEqual
 import QOU.Transcendental.Nuclear.BondScaleUniversality.NoTraceFunctionOfDistinctScales
