@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.Basic
 # QOU.BraidKnot.WenzlAOperator — the Wenzl A-operator A^λ_{μν}(I)
 
 Content-sibling formalisation of `def:wenzl-A-operator`
-(`mass-theory/wenzl-A-operator.md`).  Names the operator data of
+(`mass-habiro-plancherel/wenzl-A-operator.md`).  Names the operator data of
 Wenzl 1988 Sub-lemma 2.1: for `λ ⊢ n = n₁ + n₂` and an inter-block
 interface generator `I = σ_{n₁} ∈ H_n(q)`, its `(μ, ν)`-block is
 
