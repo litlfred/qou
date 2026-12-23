@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-23T14:55:00Z
-updated_at: 2026-12-23T14:55:00Z
+updated_at: 2026-12-23T17:20:00Z
 ---
 
 The m_tau_over_m_e row is Conditional on K-b alone (docs/audits/2026-12-13-muon-and-koide-premises-definition-or-choice.md).
@@ -20,7 +20,16 @@ Note: docs/audits/2026-12-23-tau-equipartition-independence.md.
 - K-b is false for all nonzero rational masses, and for masses rational in q and v as formal variables
   (koide_masses_not_rational, muon_rule_and_koide_tau_not_rational).
 
+Update, same day: the owner approved "Lean, note and conjecture" (card tap 15:55:35Z). PR #18441, issue #18440, with
+`conj:lepton-equipartition` linked from the tau row.
+
+- Hecke form of Koide (owner question 15:55:51Z), also in PR #18441: `QOU/MassTheory/Backing/KoideHecke.lean`, note
+  docs/audits/2026-12-23-koide-hecke-form.md. (q^4+q^2+1)(x^2+y^2+z^2) = 2(q^2 x+q y+z)^2. Invariance does not force equal
+  norm, and the no-go for rational masses carries over. At q0 none of the twelve order and basis choices fits the measured
+  masses. The coordinator chose to add these files to the PR; the owner did not answer the card.
+- PR #18441 is held from merging: it is on the owner's open card about pull requests that affect accuracy.
+
 ## Done when
 
-- [ ] Owner decides on the PR and on the conjecture block.
-- [ ] K-b is stated as a conjecture that the tau row links to, or is derived.
+- [x] Owner decides on the PR and on the conjecture block.
+- [ ] K-b is stated as a conjecture that the tau row links to (PR #18441, when merged), or is derived.
