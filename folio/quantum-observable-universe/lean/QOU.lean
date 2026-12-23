@@ -474,6 +474,7 @@ import MathlibExt.AveragingZigzag
 import MathlibExt.HomotopyDescent
 import MathlibExt.CobdDuality
 import MathlibExt.InvariantTensor
+import MathlibExt.InverseCosetFunction
 import MathlibExt.TraceDeterminant
 import MathlibExt.UnitModulus
 import MathlibExt.AlternatingInsertion
@@ -580,6 +581,8 @@ import MathlibExt.Electrical.MatrixTree
 import MathlibExt.Electrical.SpanningTreeCount
 import MathlibExt.Electrical.TopologicalFoldingRebound
 import MathlibExt.EndSemisimple
+import MathlibExt.EquivariantFormAdjoint
+import MathlibExt.EquivariantFormD
 import MathlibExt.FiveTwoFiveTermArguments
 import MathlibExt.FiveTwoLevelSevenLadder
 import MathlibExt.FiveTwoRogersExtend
@@ -634,6 +637,7 @@ import MathlibExt.PhiQPiece
 import MathlibExt.PivotalCategory
 import MathlibExt.PivotalDuality
 import MathlibExt.PivotalTrace
+import MathlibExt.PositiveTrace
 import MathlibExt.PosSemidefDiagZero
 import MathlibExt.QBesselContiguityRecurrence
 import MathlibExt.QCharacter
@@ -6097,6 +6101,7 @@ import QOU.Transcendental.MathlibExt.BorelWatsonSector.AnalyticAtCpowConst
 import QOU.Transcendental.MathlibExt.BorelWatsonShift
 import QOU.Transcendental.MathlibExt.BorelWatsonUniqueness
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff
+import QOU.Transcendental.MathlibExt.CasimirDecomposition
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff.TendstoQIntAtTop
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff.TendstoLogQIntSub
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff.TendstoZeroOfTwoStepContraction
@@ -6382,6 +6387,7 @@ import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection.RogersLOneSub
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection.HasDerivAtRogersL
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection.RogersLDerivSymm
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
+import QOU.Transcendental.MathlibExt.FixedVectors
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.LogNegOfImNeg
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.LogNegOfPosReal
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.BranchShiftEqLogNeg
@@ -6457,6 +6463,8 @@ import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsEntireLog
 import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsNormLeOfNormExpLe
 import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsPolynomialOfZeroFree
 import QOU.Transcendental.MathlibExt.HalfPlaneNonCancellation
+import QOU.Transcendental.MathlibExt.HarmonicInvariance
+import QOU.Transcendental.MathlibExt.HarmonicRepresentative
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.ΒLtPi
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.ΓLtPi
@@ -6774,6 +6782,10 @@ import QOU.Transcendental.MathlibExt.SaddleExpansion.SegmentExpansion
 import QOU.Transcendental.MathlibExt.SaddleExpansion.TaylorBound
 import QOU.Transcendental.MathlibExt.SaddleExpansion.VerticalSegment
 import QOU.Transcendental.MathlibExt.SphereMapExtension
+import QOU.Transcendental.MathlibExt.SquareIntegrableBound
+import QOU.Transcendental.MathlibExt.SquareIntegrableClass
+import QOU.Transcendental.MathlibExt.SquareIntegrableComparison
+import QOU.Transcendental.MathlibExt.StarDecomposition
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MathlibExt.SinCubeBounds
 import QOU.Transcendental.MathlibExt.SinCubeBounds.CosLtOneSubSqDivTwoAddPowFourDiv24
@@ -6837,6 +6849,7 @@ import QOU.Transcendental.MathlibExt.HalfPlaneGrowth.ExistsLogBounded
 import QOU.Transcendental.MathlibExt.HalfPlaneGrowth.NormLogLe
 import QOU.Transcendental.MathlibExt.HalfPlaneGrowth.NormLogLeRpow
 import QOU.Transcendental.MathlibExt.PerronSum
+import QOU.Transcendental.MathlibExt.PlacesDecomposition
 import QOU.Transcendental.MathlibExt.PerronSum.HasSumPerron
 import QOU.Transcendental.MathlibExt.PerronSum.IntegrableInv
 import QOU.Transcendental.MathlibExt.PerronSum.IntegrableLine
@@ -7818,6 +7831,7 @@ import QOU.Transcendental.MathlibExt.EquivariantDecomposition
 import QOU.Transcendental.MathlibExt.InvariantWeights
 import QOU.Transcendental.MathlibExt.HaarUnits
 import QOU.Transcendental.MathlibExt.SmoothingDerivative
+import QOU.Transcendental.MathlibExt.SmoothRepresentatives
 import QOU.Transcendental.MathlibExt.FormsFromFunctions
 import QOU.Transcendental.MathlibExt.ConeMeasure
 import QOU.Transcendental.MathlibExt.ConeTransitive
