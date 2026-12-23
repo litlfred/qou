@@ -197,6 +197,11 @@
    "pr": "branch lane2-markov-weights (stack of beans qou-gl34, qou-gl343, qou-vfgm)",
    "reason": "Hand-reviewed 2026-12-22: one file-level binder, any field. It is the two-dimensional case of quantum_schur_weyl_duality, plus Lagrange interpolation at the points q^(n-2k), which divides by their differences. Same stack as QuantumGLIsotypic.lean and QuantumGLGenericField.lean, already excepted under qou-gl34: heckeWedderburnF is proved only over fields, because over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit."
   },
+  "BraidKnotOctonion/RossoJonesSpecht.lean": {
+   "field-class": 1,
+   "pr": "branch claude/rosso-jones-specht-7rv0kw",
+   "reason": "Hand-reviewed 2026-12-23: the tensor model it bridges (Em, S, Wmod in SchurWeylTrace) is defined over a field because its operators carry q inverse; the Specht step is exists_hwSpace_equiv_specht, over a field of characteristic 0 since modules are compared by traces."
+  },
   "BraidKnotOctonion/TensorTowerLimit.lean": {
    "field-class": 1,
    "pr": "bean qou-lxvm",
