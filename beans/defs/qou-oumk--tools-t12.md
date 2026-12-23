@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-23T16:58:00Z
+updated_at: 2026-12-23T18:05:44Z
 parent: qou-k3er
 ---
 
@@ -38,3 +38,5 @@ check-citation-keys.py needs no port: the platform Tool cited-result-audit alrea
 Merged 2026-12-23: folio-assistant-core #1020 (Tool prose-references; replaces internal-ref-check.py and prose-mention-ref-audit.py: 85 of 85 and 180 of 180 findings the same) and #1021 (Tool library-uncited; replaces library-relevance-rank.py: same scores, 9 alternates of cited works no longer listed). Open: #1022 (prose-references --audit undeclared; replaces scan-uses-candidates.ts: all 3,348 pairs plus 254).
 
 block-manifest-audit.ts needs no port: the platform validator has the check no-unlisted-block (pipeline/validate.ts), and a listed block that does not load is already an error there. Measured on main 2026-12-23 with --orphans: 0 of 6,217 blocks do not load; 18 blocks are on disk and in no chapter list. Of these, 4 are finished proofs of results that ARE in the paper (prf:hoefsmit-ew-cell-content, prf:brunnian-property-of-borromean, prf:confinement-level-unique, prf:knot-particle-correspondence); owner card open. prop:cup-eigenspace-vacuum-algebra and its proof are both unlisted (audit 2026-12-18); the other 12 are 10 simulation blocks, one table and nuclear-interactions/wigner-su4-alpha-cluster-probe.
+
+2026-12-23: library-propose-references, library-refresh-metadata and library-resolve-duplicates were one-time clean-ups. Measured now: 2 unregistered library documents (07243231 and 2023unat1343, both with a title read wrongly from page 1), so no port is planned. library-duplicates (core) covers finding copies. Left for this bean: the Recycle Bin step after qou #18478.
