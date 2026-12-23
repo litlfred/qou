@@ -38,7 +38,7 @@ theorem dcoeff_nsmul (D : Divisor (chart₁ k F) (chart₂ k F)) (n : ℕ)
   · change (n • D.1) v = _; rw [Finsupp.smul_apply, nsmul_eq_mul]; rfl
   · change (n • D.2) v = _; rw [Finsupp.smul_apply, nsmul_eq_mul]; rfl
 
-theorem dcoeff_pdiv (f : F) (q : Place (chart₁ k F) (chart₂ k F)) :
+theorem Plucker.dcoeff_pdiv (f : F) (q : Place (chart₁ k F) (chart₂ k F)) :
     dcoeff (pdiv (chart₁ k F) (chart₂ k F) f) q = -pord q f := by
   rcases q with v | v <;> rfl
 
@@ -61,11 +61,11 @@ theorem weierstrassWeight_sum :
   obtain ⟨P₀⟩ := nonempty_place₁ k F
   obtain ⟨π₀, -, hπ₀⟩ := (isNormVal_pord (Sum.inl P₀ : Place (chart₁ k F) (chart₂ k F))).surj
   have hWr : Wr ≠ 0 :=
-    (weight_eq hk hRR (placeDeg_eq_one _) hD hW hWg B hπ₀).1
+    (weight_eq hk hRR (Plucker.placeDeg_eq_one _) hD hW hWg B hπ₀).1
   refine ⟨-pdiv (chart₁ k F) (chart₂ k F) Wr + genus k F • W + c • δ, fun p => ?_, ?_⟩
   · obtain ⟨π, -, hπ⟩ := (isNormVal_pord p).surj
-    rw [(weight_eq hk hRR (placeDeg_eq_one p) hD hW hWg B hπ).2, hδ p π hπ, dcoeff_add',
-      dcoeff_add', dcoeff_neg', dcoeff_pdiv, dcoeff_nsmul, dcoeff_nsmul]
+    rw [(weight_eq hk hRR (Plucker.placeDeg_eq_one p) hD hW hWg B hπ).2, hδ p π hπ, dcoeff_add',
+      dcoeff_add', dcoeff_neg', Plucker.dcoeff_pdiv, dcoeff_nsmul, dcoeff_nsmul]
     ring
   · rw [deg_add, deg_add, deg_neg, deg_pdiv' _ (riemann k F) hWr, deg_nsmul', deg_nsmul', hW,
       hδdeg]

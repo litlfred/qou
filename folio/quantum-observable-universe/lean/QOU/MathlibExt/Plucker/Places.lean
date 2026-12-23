@@ -283,7 +283,7 @@ theorem residueIs_pord [IsAlgClosed k] (p : Place (chart₁ k F) (chart₂ k F))
   · exact residueIs_ord v
 
 omit hD in
-theorem placeDeg_eq_one [IsAlgClosed k] (p : Place (chart₁ k F) (chart₂ k F)) :
+theorem Plucker.placeDeg_eq_one [IsAlgClosed k] (p : Place (chart₁ k F) (chart₂ k F)) :
     placeDeg k (chart₁ k F) (chart₂ k F) p = 1 := by
   rcases p with v | v
   · exact finrank_residue_eq_one v

@@ -8,9 +8,9 @@ import QOU.MathlibExt.FunctionFieldGenus.Rational
 
 Let `B / A` be a finite extension of Dedekind domains, with fraction fields `L / K`.
 
-* `conorm_apply`: the conorm of `D` at `P` is `e(P) D(v)`, `v` the prime under `P`.
-* `extended_spanSingleton`: `(a) B = (a)`.
-* `ord_algebraMap`: **`ord_P a = e(P) ord_v a`** for `a ∈ K`.
+* `Plucker.conorm_apply`: the conorm of `D` at `P` is `e(P) D(v)`, `v` the prime under `P`.
+* `Plucker.extended_spanSingleton`: `(a) B = (a)`.
+* `Plucker.ord_algebraMap`: **`ord_P a = e(P) ord_v a`** for `a ∈ K`.
 * `divOfIdeal_differentIdeal_charZero`: over a perfect field `k` of characteristic `0` with
   finite residue fields, the different has exponent `e(P) - 1` at every `P`.
 -/
@@ -26,6 +26,8 @@ variable {k : Type*} [Field k]
 variable {A : Type*} [CommRing A] [IsDedekindDomain A] [Algebra k A]
 variable {B : Type*} [CommRing B] [IsDedekindDomain B] [Algebra k B]
 variable [Algebra A B] [IsScalarTower k A B] [NoZeroSMulDivisors A B] [Module.Finite A B]
+
+namespace Plucker
 
 theorem liftPrime_apply_self (P : HeightOneSpectrum B) :
     liftPrime (below A P) P = ramificationIdx (algebraMap A B) (below A P).asIdeal P.asIdeal := by
@@ -92,6 +94,11 @@ theorem ord_algebraMap (P : HeightOneSpectrum B) {a : K} (ha : a ≠ 0) :
   unfold ord
   rw [h2]
   ring
+
+end Plucker
+
+variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [Algebra B L]
+  [IsFractionRing B L] [Algebra K L] [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
 
 /-- **The different in characteristic `0`.** Every prime is tame, so the different has exponent
 `e(P) - 1` at `P`. -/

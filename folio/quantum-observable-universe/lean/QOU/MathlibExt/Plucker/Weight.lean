@@ -53,7 +53,7 @@ variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X]
   [IsScalarTower k (RatFunc k) F] [FiniteDimensional (RatFunc k) F]
   [Algebra.IsSeparable (RatFunc k) F]
 
-theorem dcoeff_sub (D D' : Divisor (chart₁ k F) (chart₂ k F)) (q : Place (chart₁ k F) (chart₂ k F)) :
+theorem Plucker.dcoeff_sub (D D' : Divisor (chart₁ k F) (chart₂ k F)) (q : Place (chart₁ k F) (chart₂ k F)) :
     dcoeff (D - D') q = dcoeff D q - dcoeff D' q := by
   rcases q with v | v <;> rfl
 
@@ -64,7 +64,7 @@ theorem mem_L_sub_pointDiv (W : Divisor (chart₁ k F) (chart₂ k F))
     (p : Place (chart₁ k F) (chart₂ k F)) (s : ℕ) {f : F} (hf : f ≠ 0) :
     f ∈ L k F (W - pointDiv k F p s) ↔ f ∈ L k F W ∧ (s : ℤ) - dcoeff W p ≤ pord p f := by
   rw [mem_L_iff_pord hf, mem_L_iff_pord hf]
-  simp only [dcoeff_sub, dcoeff_pointDiv]
+  simp only [Plucker.dcoeff_sub, dcoeff_pointDiv]
   constructor
   · intro h
     refine ⟨fun q => ?_, ?_⟩
