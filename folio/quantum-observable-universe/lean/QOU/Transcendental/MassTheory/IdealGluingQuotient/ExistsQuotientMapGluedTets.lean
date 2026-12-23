@@ -119,7 +119,7 @@ theorem exists_quotientMap_gluedTets [NeZero n] (hC : D.Conditions) :
     have hj : p.1 ∈ D.devTile ⟨(i, 1), (hreach i 1).2 (one_mem _)⟩ := by
       rw [hloc]
       simp only [inv_one]
-      have : poincareExt ((1 : SL2C) : Matrix (Fin 2) (Fin 2) ℂ) p.1.1 = p.1.1 := poincareExt_one _
+      have : poincareExt (1 : SL2C) p.1.1 = p.1.1 := poincareExt_one _
       rw [this]; exact p.2
     refine (hqF ⟨(⟨(i, 1), (hreach i 1).2 (one_mem _)⟩, p.1), hj⟩).trans ?_
     refine congrArg (Quot.mk _) (Sigma.ext rfl (heq_of_eq (Subtype.ext (Subtype.ext ?_))))
