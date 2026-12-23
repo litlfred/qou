@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T23:46:34Z
-updated_at: 2026-12-23T05:30:00Z
+updated_at: 2026-12-23T07:30:00Z
 ---
 
 Shared Lean core for the two statements that stay cited after qou-e4fb and qou-n0wz closed on their finite models: the multiplicativity of the Euler characteristic for the smooth sphere bundle in `prop:euler-char-stability` (via Mayer–Vietoris over a finite trivialising cover), and the Euler number of the tangent bundle of a smooth closed surface in `lem:unit-tangent-euler-number` (via the Gysin sequence). Route comparison: `/mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/ALLOCATION.md`, section "Route comparison for the triangulation row". Mathlib defines singular homology but proves none of these.
@@ -24,6 +24,7 @@ Claimed 2026-12-22T23:46:34Z by thread "Work the backlog, lane 1 of 3 (evening)"
 - [x] χ(A ∪ B) = χ(A) + χ(B) − χ(A ∩ B) from the Mayer–Vietoris sequence (`MathlibExt/MayerVietorisEuler.lean`, `QOU/Transcendental/MathlibExt/SingularMayerVietorisEuler.lean`). Branch `claude/mv-euler-formula`.
 - [x] Bridge to Mathlib's `singularHomologyFunctor`: the chains of `singular X` are Mathlib's singular chains, and χ is a homotopy invariant (`MathlibExt/AffineSimplicialSSet.lean`, `QOU/Transcendental/MathlibExt/SingularChainsBridge.lean`). Branch `claude/singular-chains-bridge`.
 - [x] χ(E) = χ(F)·χ(B) for a map with a finite cover of the base by open sets closed under intersection, each empty or contractible with homotopy-trivial preimage; finite homology derived along the way (`MathlibExt/AffineSimplicialEmbedding.lean`, `EulerCharFinite.lean`, `MayerVietorisFinite.lean`, `QOU/Transcendental/MathlibExt/SingularSubspace.lean`, `SingularOpenMayerVietoris.lean`, `SingularPoint.lean`, `FibreEulerStep.lean`, `FibreEulerBase.lean`, `FibreEuler.lean`). Branch `claude/fibre-bundle-euler`. Künneth is not needed on this route.
+- [x] χ of a realised finite simplicial complex is the alternating face count; Bring's 24-vertex surface has χ = −6 in singular homology, and its tangent Chern degree equals that χ (`QOU/Transcendental/MathlibExt/EulerInclusionExclusion.lean`, `SimplicialPieceEuler.lean`, `SimplicialComplexEuler.lean`, `BringSurfaceEuler.lean`, `BringPoincareHopf.lean`; `Bring.bring_face_count`). Branch `claude/fibre-bundle-euler`.
 - [ ] A compact smooth manifold has a finite good cover (Bott–Tu Thm 5.1), to apply this to the sphere bundles of `prop:euler-char-stability`.
 - [ ] Finite-dimensionality for compact manifolds with a finite good cover; Euler characteristic.
 
