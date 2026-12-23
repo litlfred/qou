@@ -7353,6 +7353,7 @@ import QOU.Transcendental.MathlibExt.SquareIntegrableGrowth
 import QOU.Transcendental.MathlibExt.StableCohomology
 import QOU.Transcendental.MathlibExt.StableRationalHomology
 import QOU.MathlibExt.BorelRankTheorem
+import QOU.MathlibExt.BorelRankFields
 import QOU.Transcendental.MathlibExt.StarDecomposition
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MathlibExt.SiegelBump
