@@ -9,6 +9,7 @@ export default proposition({
   proofs: ["prf:fcc-site-sum-ball-limit"],
   tags: ["coulomb", "nuclear-radius", "fcc", "lattice-sum"],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "2026-12-23: the constant is stated in the block. `fccBall_siteSum_bound` bounds the ordered-pair sum, `|5ρ·2S_A − 6A²| ≤ 5(52·17·32⁴ + 740π)Aρ`, which is `|S_A − (3/5)A²/ρ| ≤ (442·2²⁰ + 370π)A`." },
     {
       kind: "status",
       date: "2026-12-15",
