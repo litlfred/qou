@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T18:13:36.591715+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-23T02:51:19.209717+00:00",
+  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "assertions": [
     {
       "name": "bar_even_eigenvalue_bar_invariant",
@@ -21,8 +21,8 @@
   "durationMs": 0,
   "computation": "qbeta-h4-gram-barchannel-split",
   "scriptFile": "qbeta_h4_gram_barchannel_probe.py",
-  "scriptHash": "353a596395fb",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "e195f947920e",
+  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -32,15 +32,12 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -59,16 +56,16 @@
       "eigenvalue": "(q**2 + 1)*(q**2 + q + 1)/q**2",
       "eigenvalue_factored": "delta*(delta+1) = (q^2+1)(q^2+q+1)/q^2",
       "role": "where a c_4^even rung must live (symmetric singlet)",
-      "value_at_q0": 6.054604415731851
+      "value_at_q0": "6.0546044157318506679952266219169892586285913529784"
     },
     "bar_odd_channel": {
       "eigenvector": "u1 - u2",
       "eigenvalue": "(q**2 + 1)*(q**2 - q + 1)/q**2",
       "eigenvalue_factored": "delta*(delta-1) = (q^2+1)(q^2-q+1)/q^2",
       "role": "bar-odd channel (the 4-strand analogue of e_-)",
-      "value_at_q0": 2.0328101484477554
+      "value_at_q0": "2.0328101484477554590725433303261497840434636930205"
     },
-    "delta_at_q0": 2.0108971336420476,
+    "delta_at_q0": "2.0108971336420476044613416457954197372925638299789",
     "singlet_dim_n4": "Catalan(2) = 2  (dim Hom(1, A^{tensor 4}), generic q)",
     "owner_gated_linkage": "The SDP objective weights t and net target n_target for the n=4 singlet selection, and the selected-channel -> Q_beta net-route ladder linkage, are framework choices (NOT agent ansatz). This probe fixes only the Gram + its bar-channel split."
   },

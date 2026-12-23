@@ -50,7 +50,7 @@ from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from chi_general_word import chi_all_lambda_any  # noqa: E402
 from tr_m_atom_via_transfer import _trM  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_MP as Q0  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 EXPERIMENTAL_CSB_BOUND = 0.01
