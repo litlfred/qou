@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Constructions.HaarToSphere
 # Integrals over the unit sphere as integrals over the unit ball
 
 For an additive Haar measure `μ` on a finite-dimensional real normed space `E` of dimension
-`d ≥ 1`, and a measurable `ψ : E → [0, ∞]` that is constant along rays from the origin,
+`d ≥ 1`, and `ψ : E → [0, ∞]`, almost everywhere measurable on the ball and constant along rays from the origin,
 
 `∫⁻ v, ψ v ∂μ.toSphere = d * ∫⁻ x in ball 0 1, ψ x ∂μ`
 
@@ -33,7 +33,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- **An integral over the unit sphere is `d` times the integral over the ball of the radial
 extension.** -/
-theorem lintegral_toSphere_eq_mul_lintegral_ball (ψ : E → ℝ≥0∞) (hψ : Measurable ψ)
+theorem lintegral_toSphere_eq_mul_lintegral_ball (ψ : E → ℝ≥0∞)
+    (hψ : AEMeasurable ψ (μ.restrict (ball 0 1)))
     (hhom : ∀ x ≠ 0, ψ (‖x‖⁻¹ • x) = ψ x) :
     ∫⁻ v, ψ v ∂μ.toSphere = Module.finrank ℝ E * ∫⁻ x in ball 0 1, ψ x ∂μ := by
   set d := Module.finrank ℝ E
@@ -79,12 +80,30 @@ theorem lintegral_toSphere_eq_mul_lintegral_ball (ψ : E → ℝ≥0∞) (hψ : 
             ψ p.1 * (Iio (⟨1, mem_Ioi.mpr one_pos⟩ : Ioi (0 : ℝ))).indicator 1 p.2
               ∂(μ.toSphere.prod ν) := by
           congr 1; funext p; exact hsplit p
-      _ = (∫⁻ v, ψ v ∂μ.toSphere) *
-            ∫⁻ r, (Iio (⟨1, mem_Ioi.mpr one_pos⟩ : Ioi (0 : ℝ))).indicator 1 r ∂ν :=
-          lintegral_prod_mul (hψ.comp measurable_subtype_coe).aemeasurable
-            (measurable_one.indicator measurableSet_Iio).aemeasurable
+      _ = ∫⁻ v, ∫⁻ r, ψ v * (Iio (⟨1, mem_Ioi.mpr one_pos⟩ : Ioi (0 : ℝ))).indicator 1 r ∂ν
+            ∂μ.toSphere := by
+          refine lintegral_prod _ ?_
+          have hF : AEMeasurable F (μ.toSphere.prod ν) := by
+            rw [← (μ.measurePreserving_homeomorphUnitSphereProd).map_eq,
+              (Homeomorph.measurableEmbedding _).aemeasurable_map_iff]
+            have h1 : AEMeasurable ((ball (0 : E) 1).indicator ψ) μ :=
+              (aemeasurable_indicator_iff measurableSet_ball).mpr hψ
+            have h2 : AEMeasurable (fun x : ({0}ᶜ : Set E) => (ball (0 : E) 1).indicator ψ x)
+                (μ.comap (↑)) := by
+              have h3 : AEMeasurable ((ball (0 : E) 1).indicator ψ)
+                  (Measure.map (↑) (μ.comap ((↑) : ({0}ᶜ : Set E) → E))) := by
+                rw [map_comap_subtype_coe (measurableSet_singleton (0 : E)).compl]; exact h1.restrict
+              exact (MeasurableEmbedding.subtype_coe
+                (measurableSet_singleton (0 : E)).compl).aemeasurable_map_iff.mp h3
+            refine h2.congr (Filter.Eventually.of_forall fun x => ?_)
+            simp only [F, Function.comp_apply, Homeomorph.symm_apply_apply]
+          exact hF.congr (Filter.Eventually.of_forall hsplit)
+      _ = ∫⁻ v, ψ v * ν (Iio ⟨1, mem_Ioi.mpr one_pos⟩) ∂μ.toSphere := by
+          congr 1; funext v
+          rw [lintegral_const_mul _ (measurable_one.indicator measurableSet_Iio),
+            lintegral_indicator_one measurableSet_Iio]
       _ = (∫⁻ v, ψ v ∂μ.toSphere) * ENNReal.ofReal (1 / d) := by
-          rw [lintegral_indicator_one measurableSet_Iio, hν]
+          rw [hν, lintegral_mul_const' _ _ ENNReal.ofReal_ne_top]
   rw [hball, mul_comm (∫⁻ v, ψ v ∂μ.toSphere), ← mul_assoc, ← ENNReal.ofReal_natCast,
     ← ENNReal.ofReal_mul (Nat.cast_nonneg _), mul_one_div_cancel (by exact_mod_cast hd.ne'),
     ENNReal.ofReal_one, one_mul]

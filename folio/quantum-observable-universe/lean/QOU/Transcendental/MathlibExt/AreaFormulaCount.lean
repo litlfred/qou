@@ -13,7 +13,8 @@ set `s` with derivative `f'`, and an additive Haar measure `μ`,
 
 `∫⁻ y, #(s ∩ f⁻¹ {y}) ∂μ = ∫⁻ x in s, |det f' x| ∂μ`
 
-(`lintegral_encard_preimage_eq_lintegral_abs_det_fderiv`): integrating the number of preimages
+(`lintegral_encard_preimage_eq_lintegral_abs_det_fderiv`, which also gives that the number of
+preimages is almost everywhere measurable): integrating the number of preimages
 gives the integral of the Jacobian. This is Banach's indicatrix form of the change of variables;
 Mathlib has the injective case, `lintegral_abs_det_fderiv_eq_addHaar_image`.
 
@@ -45,7 +46,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem lintegral_encard_preimage_eq_lintegral_abs_det_fderiv {s : Set E} {f : E → E}
     {f' : E → E →L[ℝ] E} (hs : MeasurableSet s)
     (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) :
-    ∫⁻ y, ((s ∩ f ⁻¹' {y}).encard : ℝ≥0∞) ∂μ = ∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ := by
+    AEMeasurable (fun y => ((s ∩ f ⁻¹' {y}).encard : ℝ≥0∞)) μ ∧
+      ∫⁻ y, ((s ∩ f ⁻¹' {y}).encard : ℝ≥0∞) ∂μ = ∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ := by
   -- a measurable modification of `f'`
   obtain ⟨g, hg, hfg⟩ := aemeasurable_fderivWithin μ hs hf'
   obtain ⟨Z, hZsub, hZm, hZ0⟩ := exists_measurable_superset_of_null
@@ -146,10 +148,12 @@ theorem lintegral_encard_preimage_eq_lintegral_abs_det_fderiv {s : Set E} {f : E
     · rw [indicator_of_notMem hyn]
       have : P n ∩ f ⁻¹' {y} = ∅ := eq_empty_of_forall_notMem fun x hx => hyn ⟨x, hx.1, hx.2⟩
       rw [this, encard_empty]; simp
+  have hae : (fun y => ((s ∩ f ⁻¹' {y}).encard : ℝ≥0∞)) =ᵐ[μ]
+      fun y => ∑' n, (f '' P n).indicator 1 y := by
+    filter_upwards [measure_eq_zero_iff_ae_notMem.mp hB] with y hy using hcount y hy
+  refine ⟨⟨_, Measurable.ennreal_tsum fun n => measurable_one.indicator (himm n), hae⟩, ?_⟩
   calc ∫⁻ y, ((s ∩ f ⁻¹' {y}).encard : ℝ≥0∞) ∂μ
-      = ∫⁻ y, ∑' n, (f '' P n).indicator 1 y ∂μ := by
-        refine lintegral_congr_ae ?_
-        filter_upwards [measure_eq_zero_iff_ae_notMem.mp hB] with y hy using hcount y hy
+      = ∫⁻ y, ∑' n, (f '' P n).indicator 1 y ∂μ := lintegral_congr_ae hae
     _ = ∑' n, μ (f '' P n) := by
         rw [lintegral_tsum fun n => (measurable_one.indicator (himm n)).aemeasurable]
         congr 1; funext n; exact lintegral_indicator_one (himm n)
