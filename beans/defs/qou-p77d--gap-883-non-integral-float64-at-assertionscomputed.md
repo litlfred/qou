@@ -2,14 +2,14 @@
 # qou-p77d
 $schema: bean/1.0.0
 title: 'GAP: 883 non-integral float64 at .assertions[].computed/.expected across 300 witnesses — the class #5910 deferred'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-29T02:28:37Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-23T01:34:00Z
 parent: qou-9nnz
 ---
 
@@ -615,3 +615,5 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched producer-level drain of non-integral raw float64 `.assertions[].computed`/`.expected` fields (zero overlap with open PRs; never editing shared baseline/exclusions JSON in parallel PRs).
