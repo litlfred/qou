@@ -60,7 +60,6 @@ theorem exists_quotient_chart [T2Space M] [ConnectedSpace M] {G : Type v} [Group
           (h : G) • x ∈ ψ.source ∧ ψ ((h : G) • x) = d h * ψ x) ∧
         (∀ ζ : ℂ, ζ ^ k = 1 → ∃ h : MulAction.stabilizer G p, d h = ζ) ∧
         k = Nat.card (MulAction.stabilizer G p) := by
-  classical
   haveI : Fintype G := Fintype.ofFinite G
   haveI : ContinuousConstSMul G M := ⟨fun g => (hhol g).continuous⟩
   obtain ⟨ψ, r, d, hr, hpψ, hψp, hψt, hψs, hdinj, hrot, hslice, hhol1, hhol2⟩ :=
@@ -70,6 +69,7 @@ theorem exists_quotient_chart [T2Space M] [ConnectedSpace M] {G : Type v} [Group
   have hπeq : ∀ a b : M, π a = π b ↔ ∃ g : G, g • b = a := fun a b =>
     Quotient.eq.trans (MulAction.orbitRel_apply.trans MulAction.mem_orbit_iff)
   set U := ψ.source with hU
+  haveI : Fintype (MulAction.stabilizer G p) := Fintype.ofFinite _
   set k := Fintype.card (MulAction.stabilizer G p) with hk
   have hk0 : 0 < k := Fintype.card_pos
   haveI : NeZero k := ⟨hk0.ne'⟩
@@ -113,11 +113,11 @@ theorem exists_quotient_chart [T2Space M] [ConnectedSpace M] {G : Type v} [Group
         rw [← ψ.injOn hhy hx this]
         exact ((hπeq _ _).2 ⟨h, rfl⟩)
   -- a representative in `U`
-  set rep : MulAction.orbitRel.Quotient G M → M :=
-    fun q => if h : ∃ x ∈ U, π x = q then h.choose else p with hrep
+  haveI : Nonempty M := ⟨p⟩
+  set rep : MulAction.orbitRel.Quotient G M → M := Function.invFunOn π U with hrep
   have hrepU : ∀ x ∈ U, rep (π x) ∈ U ∧ π (rep (π x)) = π x := fun x hx => by
     have h : ∃ y ∈ U, π y = π x := ⟨x, hx, rfl⟩
-    simp only [hrep, dif_pos h]; exact h.choose_spec
+    exact ⟨Function.invFunOn_mem h, Function.invFunOn_eq h⟩
   set F : MulAction.orbitRel.Quotient G M → ℂ := fun q => ψ (rep q) ^ k with hF
   have hFπ : ∀ x ∈ U, F (π x) = ψ x ^ k := fun x hx =>
     ((hsame _ (hrepU x hx).1 x hx).1 (hrepU x hx).2)

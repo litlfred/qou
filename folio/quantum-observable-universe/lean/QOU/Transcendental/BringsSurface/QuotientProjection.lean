@@ -32,7 +32,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘
 theorem mdifferentiable_mk (hhol : ∀ g : G, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun x : M => g • x)) :
     letI := chartedSpace hhol
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Quotient.mk (MulAction.orbitRel G M)) := by
-  classical
   letI := chartedSpace hhol
   haveI : IsManifold 𝓘(ℂ) 1 (MulAction.orbitRel.Quotient G M) :=
     (isManifold_quotient hhol).of_le le_top

@@ -61,7 +61,6 @@ manifold whose transition maps are analytic. -/
 theorem isManifold_quotient (hhol : ∀ g : G, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun x : M => g • x)) :
     @IsManifold ℂ _ ℂ _ _ ℂ _ 𝓘(ℂ) ω (MulAction.orbitRel.Quotient G M) _
       (chartedSpace hhol) := by
-  classical
   letI := chartedSpace hhol
   have spec : ∀ p : M, ∃ (ψ : OpenPartialHomeomorph M ℂ) (r : ℝ) (k : ℕ),
       0 < r ∧ 0 < k ∧ p ∈ ψ.source ∧ ψ p = 0 ∧ ψ.target = Metric.ball 0 r ∧

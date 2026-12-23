@@ -58,9 +58,9 @@ theorem exists_linearizing_chart [T2Space M] [ConnectedSpace M] {G : Type v} [Gr
       (∀ x ∈ ψ.source,
         DifferentiableAt ℂ (fun w => ψ ((chartAt ℂ p).symm w)) (chartAt ℂ p x)) ∧
       (∀ z ∈ ψ.target, DifferentiableAt ℂ (fun w => chartAt ℂ p (ψ.symm w)) z) := by
-  classical
   haveI : Fintype G := Fintype.ofFinite G
   set H := MulAction.stabilizer G p with hH
+  haveI : Fintype H := Fintype.ofFinite H
   haveI : ContinuousConstSMul H M := ⟨fun h => (hhol (h : G)).continuous⟩
   -- the chart at `p`, moved so that `p` sits at `0`
   set φ0 := chartAt ℂ p with hφ0
