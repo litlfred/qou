@@ -78,7 +78,8 @@ theorem cross_naturality {p q n : ℕ} (h : p + q = n) (f : K ⟶ K') (g : L ⟶
     (y : H k L q) :
     cross h (Hmap k f p x ⊗ₜ Hmap k g q y) = Hmap k (f ⊗ₘ g) n (cross h (x ⊗ₜ y)) := by
   have e₁ := ChainTensor.cross_naturality ((chains k).map f) ((chains k).map g) h (x ⊗ₜ y)
-  have e₂ := congrArg (fun φ => (HomologicalComplex.homologyMap φ n).hom
+  have e₂ := congrArg (fun φ : ChainTensor.complex _ _ ⟶ (chains k).obj (K' ⊗ L') =>
+    (HomologicalComplex.homologyMap φ n).hom
     (ChainTensor.cross h (x ⊗ₜ y))) (awPair_naturality k f g)
   simp only [HomologicalComplex.homologyMap_comp] at e₂
   exact (congrArg (HomologicalComplex.homologyMap (awPair k K' L') n).hom e₁).trans e₂
