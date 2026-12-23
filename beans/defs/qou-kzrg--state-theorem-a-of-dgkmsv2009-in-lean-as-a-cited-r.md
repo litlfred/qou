@@ -8,7 +8,7 @@ priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T22:55:30Z
+updated_at: 2026-12-23T23:39:00Z
 parent: qou-5vkl
 ---
 
@@ -48,3 +48,6 @@ Second reading, 2026-12-23, by "Prove cited information and knot results in Lean
 4. Two links with the same linking numbers are joined by a chain of links in which one component changes at a time and all linking numbers stay the same (choose Z'' and then Y'' with the right linking numbers with both links).
 5. The invariance of mu under cyclic permutations, for the steps in which X or Y changes. The braid version is `milnor_triple_number`, item 3.
 Size: several thousand lines.
+
+2026-12-23, step 1 of the plan is PROVED in Lean (branch claude/pontryagin-invariant-2026-12-23): `sphDeg_mul`, `sphDeg_homotopy`, `sphDeg_expMap`, `exists_lift_homotopy`, `isPontryagin_iff`, `pontryagin_modEq` (the values of nu(g, g_L) are one residue class modulo 2 gcd(p,q,r), if there is one). Method: a homotopy of w G w^-1 lifts to a homotopy of w; no classification theorem is used.
+Improved plan for steps 2 and 3 (sketch, not checked in Lean): fix X, Y. For a loop c in the complement U lift F o c : T^2 x [0,1] -> S^2 to w with w_0 = 1; w_1 commutes with f = F_{Z(0)}, so w_1 ~ exp(2 pi (a s + b t) f). This gives a map pi_1(U) -> {(a,b,nu)} with nu(cc') = nu + nu' + 2 (product of degrees), modulo 2d. The parity of nu is then a homomorphism to Z/2, so it is a function eps a + eps' b of the linking numbers, and phi = (nu - eps a - eps' b)/2 has the properties of `IsMilnor`. So the existence of phi follows from nu and from H_1(U) = Z^2 (a loop with linking numbers 0 is a product of commutators), without the values on meridians; the same fact gives the uniqueness of mu. 2(k-k') = nu follows when only Z changes. Still open: the steps in which X or Y changes (cyclic invariance of mu, or a comparison with a standard third component).
