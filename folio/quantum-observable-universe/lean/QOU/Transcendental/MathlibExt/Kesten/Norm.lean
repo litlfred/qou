@@ -60,7 +60,7 @@ theorem sum_act_le [DecidableEq I] {r : ℝ} (hr : 0 < r)
     exact sum_le_sum_of_subset_of_nonneg subset_union_right fun _ _ _ => sq_nonneg _
   calc ∑ a ∈ F, ‖G.act 𝕜 x a‖ ^ 2 ≤ ∑ a ∈ F, G.op z a ^ 2 :=
         sum_le_sum fun a ha => pow_le_pow_left₀ (norm_nonneg _) (h2 a ha) 2
-    _ ≤ r ^ 2 * ip z z := h3.trans (G.normSq_op_le hr h z)
+    _ ≤ r ^ 2 * ip z z := h3.trans (by simpa using G.normSq_op_le zero_le_one hr (by simpa using h) z)
     _ ≤ _ := mul_le_mul_of_nonneg_left (h1 ▸ hC V) (sq_nonneg r)
 
 theorem sum_sq_le_normSq (x : lp (fun _ : I => 𝕜) 2) (V : Finset I) :
@@ -221,7 +221,11 @@ theorem norm_eq_iff [Nonempty I] : ‖G.l2op 𝕜‖ = G.D ↔ G.Amenable := by
         rw [indicator_apply, if_pos hc]; exact (G.d_pos c).le
       have h5 : 0 < G.D * G.mass {a} := by nlinarith [mul_pos hδ h3]
       exact pos_of_mul_pos_left h5 h3.le
-    have hform := G.form_le hδ.le hD hS'
+    have hform : ∀ x, ip x (G.op x) ≤ (G.D - δ ^ 2 / (2 * G.D)) * ip x x := fun x => by
+      have h1 := G.form_le hδ.le hD hS' x
+      refine le_of_mul_le_mul_left (a := 2 * G.D) (h1.trans_eq ?_) (by positivity)
+      have h2 : 2 * G.D * (δ ^ 2 / (2 * G.D)) = δ ^ 2 := mul_div_cancel₀ _ (by positivity)
+      linear_combination ip x x * h2
     set r := max (G.D - δ ^ 2 / (2 * G.D)) 0
     have := (G.norm_le_iff (𝕜 := 𝕜) (le_max_right _ _ : 0 ≤ r)).2
       (G.form_le_of_le (le_max_left _ _) hform)

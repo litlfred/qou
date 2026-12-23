@@ -467,7 +467,9 @@ theorem nsq_character_mul_le (hχ : star u.character = u.character) {r : ℝ} (h
       have : k (m + 1) = (G.fusionGraph hχ).op (k m) := by
         simp only [k, pow_succ']; rfl
       rw [this, pow_succ']
-      exact ((G.fusionGraph hχ).normSq_op_le hr h _).trans
+      have h1 := (G.fusionGraph hχ).normSq_op_le zero_le_one hr (by simpa using h) (k m)
+      rw [one_pow, one_mul] at h1
+      exact h1.trans
         (mul_le_mul_of_nonneg_left ih (sq_nonneg r))
   have hpow : ∀ m, χ ^ m = G.comb (k m) := by
     intro m
