@@ -128,7 +128,7 @@ lemma Bd.prev {S : SeifertSurface L} {q : S.T × Fin 3} (h : S.Bd q.1 q.2) : ∃
 
 /-- **The boundary edges close up** for all positions for which the triangles meet properly. -/
 theorem edgeSystem {g : S.V → Fin 3 → ℝ} (hg : ∀ i j, MeetsProperly g (Finset.univ.image (S.tri i)) (Finset.univ.image (S.tri j))) :
-    EdgeSystem (fun q : {q : S.T × Fin 3 // S.Bd q.1 q.2} => g (S.tri q.1.1 q.1.2)) fun q => g (S.tri q.1.1 (q.1.2 + 1)) where
+    EdgeSystem ℝ (fun q : {q : S.T × Fin 3 // S.Bd q.1 q.2} => g (S.tri q.1.1 q.1.2)) fun q => g (S.tri q.1.1 (q.1.2 + 1)) where
   inj := by
     rintro ⟨q, hq⟩ ⟨q', hq'⟩ u u' ⟨u0, u1⟩ ⟨u0', u1'⟩ e
     dsimp only at e
