@@ -30,5 +30,6 @@
   ],
   "leanRef": "qou:QOU.QuantumObservableUniverses.dual_rigid_bimodule",
   "text": "dual-rigid-bimodule.md",
+  "leanSource": "dual-rigid-bimodule.lean",
   "provenance": "authored"
 }
