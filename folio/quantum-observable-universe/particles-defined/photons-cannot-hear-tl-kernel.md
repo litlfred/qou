@@ -16,7 +16,7 @@ $$
 5. *There is exactly one linear functional $t$ on $H_3(q)$ with the two-row Markov values, and it is a trace.*
 6. *For this $t$, the elements $x$ with $t(xy) = 0$ for all $y$ are exactly the ideal $(e)$ if and only if $[3]_q = q^2 + 1 + q^{-2}$ and $[4]_q = q^3 + q + q^{-1} + q^{-3}$ are not zero divisors in $R$.*
 
-*So when $[3]_q$ and $[4]_q$ are not zero divisors, the photons hear exactly the Temperley–Lieb quotient, and otherwise they hear strictly less.*
+*So when $[3]_q$ and $[4]_q$ are not zero divisors, the photons on three strands hear exactly the Temperley–Lieb quotient $\mathrm{TL}_3(\delta)$, and otherwise they hear strictly less.*
 
 **Proof.** The antisymmetriser is built so that each generator acts on it by its second eigenvalue. Multiplying $e$ by $\sigma_0$ and reducing with $\sigma_0^2 = h\sigma_0 + 1$, each term of $e$ is carried to the term one letter longer, and the coefficients line up because $1 - q^{-1}h = q^{-2}$. For $\sigma_1$ the same happens once the braid relation turns $\sigma_1\sigma_0\sigma_1$ into $\sigma_0\sigma_1\sigma_0$, and $\sigma_0^2 = h\sigma_0 + 1$ reduces the resulting $\sigma_0\sigma_1\sigma_0\sigma_0$. Products of the generators therefore act on $e$ by scalars, and so do sums of products. That gives item 1.
 
@@ -40,4 +40,4 @@ $$
 
 There is a matrix $N$ over $\mathbb{Z}[\delta]$ with $NG = (\delta^2 - 1)(\delta^2 - 2)$; its first row is $(\delta^2 - 1, -\delta, -\delta, 1, 1)$. Here $\delta^2 - 1 = [3]_q$ and $\delta(\delta^2 - 2) = [4]_q$. If neither is a zero divisor, then $Gc = 0$ forces $c = 0$, and $x$ lies in $(e)$ by item 4. Conversely, if $r\,[3]_q = 0$, the element $r(\delta e_0 - 1)$ of $\mathrm{TL}_3(\delta)$ satisfies the five equations, and if $r\,[4]_q = 0$, so does $r(1 - \delta(e_0 + e_1) + e_0e_1 + e_1e_0)$. If the radical is $(e)$, both elements are zero, and the coefficient of the word $1$ gives $r = 0$. $\square$
 
-The quotient by the antisymmetrisers and the non-degeneracy for generic $q$ go back to Jones \cite{jones1985} and Goodman, de la Harpe and Jones \cite{goodman-delaharpe-jones1989}. The exceptional value $[4]_q = 0$ is the same one at which [the one-photon response](#prop:photon-response-determines-q) stops determining $q$.
+The quotient by the antisymmetrisers and the non-degeneracy for generic $q$ were first found by Jones \cite{jones1985} and Goodman, de la Harpe and Jones \cite{goodman-delaharpe-jones1989}. The exceptional value $[4]_q = 0$ is the same one at which [the one-photon response](#prop:photon-response-determines-q) stops determining $q$.

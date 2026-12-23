@@ -72,6 +72,8 @@ import BraidKnotOctonion.HeckeMapFaceSize
 import BraidKnotOctonion.HeckeMurnaghanNakayama
 import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeSemisimpleCriterion
+import BraidKnotOctonion.HeckeSplittingUniform
+import BraidKnotOctonion.HashBlockIdempotent
 import BraidKnotOctonion.HeckeSemisimpleGeneral
 import BraidKnotOctonion.HeckeSemisimpleReal
 import BraidKnotOctonion.HeckeWedderburnAnyChar
