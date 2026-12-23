@@ -24,7 +24,7 @@ carrying the edges, and a change of the cone point.
 ## Proof
 
 As for `iotaBoundary_symm`: everything is a function of the fifteen orientations of the six
-points. Real orientations satisfy the three-term Grassmann–Plücker relations (`plucker`) and,
+points. The orientations satisfy the three-term Grassmann–Plücker relations (`plucker`) and,
 for each five of the points, the five-term relation `five_point` (the expansion of a `5 × 5`
 determinant with a repeated column of ones). The second says no five of the points are in
 "cyclic" position, which the Grassmann–Plücker relations alone do not exclude, and without
@@ -34,15 +34,17 @@ which the identity fails. The identity holds for every sign pattern obeying both
 
 namespace QOU.MathlibExt.PL
 
-/-- **Five-point relation.** The alternating sum of the orientations of five points of `ℝ³`,
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+/-- **Five-point relation.** The alternating sum of the orientations of five points of `𝕜³`,
 each omitting one point, vanishes. -/
-theorem five_point (x0 x1 x2 x3 x4 : Fin 3 → ℝ) :
+theorem five_point (x0 x1 x2 x3 x4 : Fin 3 → 𝕜) :
     det4 x1 x2 x3 x4 - det4 x0 x2 x3 x4 + det4 x0 x1 x3 x4 - det4 x0 x1 x2 x4 +
       det4 x0 x1 x2 x3 = 0 := by
   simp only [det4]; ring
 
-/-- Five nonzero reals with alternating sum zero are not all of one alternating sign. -/
-lemma alt5_core {d0 d1 d2 d3 d4 : ℝ} (h : d0 - d1 + d2 - d3 + d4 = 0) (h0 : d0 ≠ 0)
+/-- Five nonzero scalars with alternating sum zero are not all of one alternating sign. -/
+lemma alt5_core {d0 d1 d2 d3 d4 : 𝕜} (h : d0 - d1 + d2 - d3 + d4 = 0) (h0 : d0 ≠ 0)
     (h1 : d1 ≠ 0) (h2 : d2 ≠ 0) (h3 : d3 ≠ 0) (h4 : d4 ≠ 0) :
     ¬ (posB d0 = !posB d1 ∧ (!posB d1) = posB d2 ∧ posB d2 = !posB d3 ∧ (!posB d3) = posB d4) := by
   unfold posB
@@ -68,7 +70,7 @@ lemma alt5_core {d0 d1 d2 d3 d4 : ℝ} (h : d0 - d1 + d2 - d3 + d4 = 0) (h0 : d0
     linarith
 
 /-- The five-point relation as a sign constraint. -/
-lemma acyc_real (x0 x1 x2 x3 x4 : Fin 3 → ℝ) (h0 : det4 x1 x2 x3 x4 ≠ 0)
+lemma acyc_real (x0 x1 x2 x3 x4 : Fin 3 → 𝕜) (h0 : det4 x1 x2 x3 x4 ≠ 0)
     (h1 : det4 x0 x2 x3 x4 ≠ 0) (h2 : det4 x0 x1 x3 x4 ≠ 0) (h3 : det4 x0 x1 x2 x4 ≠ 0)
     (h4 : det4 x0 x1 x2 x3 ≠ 0) :
     ¬ (posB (det4 x1 x2 x3 x4) = !posB (det4 x0 x2 x3 x4) ∧
@@ -79,7 +81,7 @@ lemma acyc_real (x0 x1 x2 x3 x4 : Fin 3 → ℝ) (h0 : det4 x1 x2 x3 x4 ≠ 0)
 
 /-- Whether `x` lies inside the tetrahedron `v₀v₁v₂v₃`: replacing any vertex by `x` keeps
 the orientation. -/
-noncomputable def inside (x v0 v1 v2 v3 : Fin 3 → ℝ) : ℤ :=
+noncomputable def inside (x v0 v1 v2 v3 : Fin 3 → 𝕜) : ℤ :=
   if posB (det4 x v1 v2 v3) = posB (det4 v0 v1 v2 v3) ∧
       posB (det4 v0 x v2 v3) = posB (det4 v0 v1 v2 v3) ∧
       posB (det4 v0 v1 x v3) = posB (det4 v0 v1 v2 v3) ∧
@@ -126,7 +128,7 @@ theorem tetra_sign_identity : ∀ x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 
 set_option maxHeartbeats 0 in
 /-- **The tetrahedron identity.** For a segment `pq` and a tetrahedron `v₀v₁v₂v₃` with the six
 points in general position, `o · ι(pq, ∂[v₀v₁v₂v₃]) = [p inside] − [q inside]`. -/
-theorem tetra_identity {p q v0 v1 v2 v3 : Fin 3 → ℝ} (h : GenPos6 p q v0 v1 v2 v3) :
+theorem tetra_identity {p q v0 v1 v2 v3 : Fin 3 → 𝕜} (h : GenPos6 p q v0 v1 v2 v3) :
     sI (posB (det4 v0 v1 v2 v3)) * (iota p q v1 v2 v3 - iota p q v0 v2 v3 + iota p q v0 v1 v3 -
       iota p q v0 v1 v2) = inside p v0 v1 v2 v3 - inside q v0 v1 v2 v3 := by
   obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩ := h
