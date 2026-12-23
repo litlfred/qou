@@ -120,7 +120,7 @@ theorem exists_remove (hL : L'.dedges = insert (a, x) (insert (x, b) S)) (hab : 
     · rcases dedges_meet (hsub he) hxb (fun h => hn2 (h ▸ he)) hz' (right_mem_segment ℝ _ _) with h | h
       · exact absurd h.2.symm hxb'
       · exact Or.inl ⟨rfl, h.1⟩
-  have hsys : EdgeSystem (fun e : T => e.1.1) (fun e : T => e.1.2) := by
+  have hsys : EdgeSystem ℝ (fun e : T => e.1.1) (fun e : T => e.1.2) := by
     refine EdgeSystem.of_closed ?_ ?_ ?_ ?_
     · rintro ⟨e, rfl | he⟩
       · exact hab
@@ -261,7 +261,7 @@ lemma Mir.braided (h : Mir L K) (hL : L.IsBraided) : K.IsBraided := by
 
 theorem exists_mir (L : PolygonalLink ℝ (Fin 3 → ℝ)) : ∃ K, Mir L K := by
   have h := L.edgeSystem.swap
-  have h' : EdgeSystem (fun e : L.dedges => refl e.1.2) (fun e : L.dedges => refl e.1.1) := by
+  have h' : EdgeSystem ℝ (fun e : L.dedges => refl e.1.2) (fun e : L.dedges => refl e.1.1) := by
     refine ⟨fun i j u u' hu hu' e => ?_, fun i => ?_, fun i => ?_⟩
     · rw [← refl_comb, ← refl_comb] at e
       exact h.inj i j u u' hu hu' (refl_injective e)
