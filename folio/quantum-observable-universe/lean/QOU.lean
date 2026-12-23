@@ -91,6 +91,8 @@ import BraidKnotOctonion.HeckeWedderburnDataGeneral
 import BraidKnotOctonion.HeckeWedderburnGeneral
 import BraidKnotOctonion.LevelOneKLRHecke
 import BraidKnotOctonion.ConfinementLevelOfBraids
+import MathlibExt.CrystalBase
+import MathlibExt.FoxCalculusClosedBraid
 import MathlibExt.KLR.Grading
 import MathlibExt.KLR.LevelOneRelations
 import BraidKnotOctonion.SeminormalIrreducibles
@@ -299,6 +301,7 @@ import CompactQuantumMetrics.DerivationRankNullity
 import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2Casimir
+import CompactQuantumMetrics.OqSU2ConjugateStar
 import QOU.Transcendental.CompactQuantumMetrics.OqSU2PeterWeylL2
 import CompactQuantumMetrics.PosSemidefTraceZero
 import CompactQuantumMetrics.SDP
@@ -492,6 +495,7 @@ import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
 import MathlibExt.StarGramSchmidtTriangular
 import MathlibExt.CausalSite
+import MathlibExt.WeightedGraph.Cheeger
 import MathlibExt.SurrealNumbers.Cut
 import MathlibExt.SurrealNumbers.Dyadic
 import MathlibExt.SurrealNumbers.Field
@@ -706,6 +710,7 @@ import MathlibExt.FormalBorelDividedPower
 import MathlibExt.FormalWeierstrassLaurentODE
 import MathlibExt.GaussianWindowSum
 import MathlibExt.GenWronskian
+import MathlibExt.GeneralizedWeylAlgebra
 import MathlibExt.GenericConeDecomposition
 import MathlibExt.GerbeCentralExtensionAndCocycleComparison
 import MathlibExt.GermStabiliserCyclic
@@ -725,6 +730,7 @@ import MathlibExt.HochschildSeparableHomology
 import MathlibExt.HurwitzBessel
 import MathlibExt.LatticeConeCount
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
+import MathlibExt.KashiwaraOperators
 import MathlibExt.KleinIcosahedral.Theorem
 import MathlibExt.LaurentTwoValuation
 import MathlibExt.LexMinimalCone
@@ -776,6 +782,7 @@ import MathlibExt.DimensionZero
 import MathlibExt.CoefficientChange
 import MathlibExt.CompactVanishing
 import MathlibExt.HiggsZOrdering
+import MathlibExt.QuantumStrings
 import MathlibExt.QuantumTorus
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances
@@ -855,6 +862,7 @@ import MathlibExt.TranscendentalAdjoint
 import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UqSl2Classification
 import MathlibExt.UqSl2Modules
+import MathlibExt.UqSl2SpinOne
 import MathlibExt.UqSl2TensorInvariants
 import MathlibExt.WeightedProductBound
 import MathlibExt.WronskianHeight
@@ -2161,6 +2169,7 @@ import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T1RelationQuotientPresheaf
 import QOU.PreTranscription.T0EvaluationUnique
 import QOU.BringsSurface.BringQuadric
+import QOU.BringsSurface.LeptonAlexander
 import QOU.Core.VanDerPutReversatAlgebra
 import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
@@ -2497,6 +2506,9 @@ import QOU.LiftingDescent.RegularDimension
 import QOU.LiftingDescent.TangentNoIntegral
 import QOU.LiftingDescent.Torsion
 import QOU.LiftingDescent.UqSl2Bialgebra
+import QOU.LiftingDescent.UqSl2Casimir
+import QOU.LiftingDescent.UqSl2Center
+import QOU.LiftingDescent.UqSl2InvariantForm
 import QOU.LiftingDescent.YekutieliGerbeTower
 import QOU.LiftingDescent.algebraic_filter_classification
 import QOU.LiftingDescent.ccg_cosimplicial_identities
@@ -3967,6 +3979,7 @@ import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.StandardModel.QuarkWordMassDeterminant
 import QOU.StandardModel.CharmStrangeLabelCollapse
+import QOU.StandardModel.EulerWeightSewing
 import QOU.StandardModel.GaugeSelfCouplingValue
 import QOU.StandardModel.LeptonWordPermutationOrbit
 import QOU.StandardModel.QuaternionicElectroweak
@@ -5849,6 +5862,7 @@ import QOU.Transcendental.MassTheory.ArchimedeanLimitUniform.MonotoneOnLiTwo
 import QOU.Transcendental.MassTheory.ArchimedeanTraceBridge.HeckeConnectedSum
 import QOU.Transcendental.MassTheory.B3AggSecantExponent
 import QOU.Transcendental.MassTheory.Backing.DeltaMaxUniformBound
+import QOU.Transcendental.MassTheory.Backing.MtowerProductForm
 import QOU.Transcendental.MassTheory.Backing.ToroidalHarmonicsDeltaLambda
 import QOU.Transcendental.MassTheory.BalancedKernelConfluence
 import QOU.Transcendental.MassTheory.BalancedKernelTightness
@@ -7390,10 +7404,16 @@ import QOU.Transcendental.MathlibExt.PolylogarithmReal
 import QOU.Transcendental.MathlibExt.PositiveFormBasis
 import QOU.Transcendental.MathlibExt.TypeThree.Theorem5
 import QOU.Transcendental.MathlibExt.PrincipalBundle
+import QOU.Transcendental.MathlibExt.PrincipalBundle.Connection
+import QOU.Transcendental.MathlibExt.PrincipalBundle.ConnectionSmooth
 import QOU.Transcendental.MathlibExt.ProductDomination
 import QOU.Transcendental.MathlibExt.PullbackGrowth
 import QOU.Transcendental.MathlibExt.PrincipalBundle.Hemispheres
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SphereGroup
+import QOU.Transcendental.MathlibExt.PrincipalBundle.Smoothing
+import QOU.Transcendental.MathlibExt.PrincipalBundle.SmoothSection
+import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2
+import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2Connection
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SquareLift
 import QOU.Transcendental.MathlibExt.QEulerSeries
 import QOU.Transcendental.MathlibExt.QEulerSeries.IsUnitOneSubPow
@@ -8647,6 +8667,13 @@ import QOU.Transcendental.MathlibExt.PoincareLemma
 import QOU.Transcendental.MathlibExt.PullbackSmooth
 import QOU.Transcendental.MathlibExt.SmoothForms
 import QOU.Transcendental.MathlibExt.SmoothFormsAcyclic
+import QOU.Transcendental.MathlibExt.Kesten.Banica
+import QOU.Transcendental.MathlibExt.Kesten.CompactQuantumGroup
+import QOU.Transcendental.MathlibExt.Kesten.Group
+import QOU.Transcendental.MathlibExt.Kesten.HalfLine
+import QOU.Transcendental.MathlibExt.Kesten.Mean
+import QOU.Transcendental.MathlibExt.Kesten.Norm
+import QOU.Transcendental.MathlibExt.Kesten.SUq2
 import QOU.Transcendental.MathlibExt.SurrealNumbers.RealNumbers
 import QOU.Transcendental.MathlibExt.CutoffExistence
 import QOU.Transcendental.MathlibExt.CutoffGrowth
@@ -8801,6 +8828,7 @@ import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
+import QOU.Transcendental.FluidDynamics.KestenAmenability
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology.FinrankUnitaryInvariantsBasic
 import QOU.Transcendental.MathlibExt.HomogeneousRepresentation
 import QOU.Transcendental.MathlibExt.LieCohomologyComplexPlace.Stability
