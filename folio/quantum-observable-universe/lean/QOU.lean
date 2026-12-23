@@ -1731,6 +1731,7 @@ import QOU.Core.KashaevWindow
 import QOU.Core.KauffmanCrossingHeckeQuadratic
 import QOU.Core.KenyonChainKronRealAlgebra
 import QOU.Core.KinematicInertiaDispersion
+import QOU.Core.ConeDispersionUnique
 import QOU.Core.KowalskiWeylIndependence
 import QOU.Core.LacunaryRecurrence
 import QOU.Core.LadderConventionLocalisation
