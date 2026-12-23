@@ -7,7 +7,8 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 /-!
 # The torus of phases
 
-A family `z` of numbers of absolute value one, one for each prime, gives the phase `n ↦ ∏ z_p^{v_p(n)}` (`ph`).
+A family `z` in a commutative monoid, one element for each prime, gives the multiplicative function
+`n ↦ ∏ z_p^{v_p(n)}` (`primeHom`). For numbers of absolute value one it is a phase (`ph`).
 These phases form the compact group `Torus`, and for `a ≠ b` the mean of `ph z a / ph z b` over the group is zero
 (`integral_ph`).
 -/
@@ -25,12 +26,17 @@ abbrev Torus : Type := Nat.Primes → Circle
 noncomputable instance : MeasurableSpace Torus := borel Torus
 instance : BorelSpace Torus := ⟨rfl⟩
 
-/-- `n ↦ ∏ z_p^{v_p(n)}`. -/
-noncomputable def ph (z : Torus) (n : ℕ) : Circle :=
+section
+
+variable {M : Type*} [CommMonoid M]
+
+/-- `n ↦ ∏ z_p^{v_p(n)}`, for a family `z` in a commutative monoid. -/
+noncomputable def primeHom (z : Nat.Primes → M) (n : ℕ) : M :=
   n.factorization.prod fun p k => if h : p.Prime then z ⟨p, h⟩ ^ k else 1
 
-theorem ph_mul (z : Torus) {n m : ℕ} (hn : 0 < n) (hm : 0 < m) : ph z (n * m) = ph z n * ph z m := by
-  rw [ph, Nat.factorization_mul hn.ne' hm.ne', Finsupp.prod_add_index']
+theorem primeHom_mul (z : Nat.Primes → M) {n m : ℕ} (hn : 0 < n) (hm : 0 < m) :
+    primeHom z (n * m) = primeHom z n * primeHom z m := by
+  rw [primeHom, Nat.factorization_mul hn.ne' hm.ne', Finsupp.prod_add_index']
   · rfl
   · intro p; split_ifs <;> simp
   · intro p k l
@@ -38,12 +44,40 @@ theorem ph_mul (z : Torus) {n m : ℕ} (hn : 0 < n) (hm : 0 < m) : ph z (n * m) 
     · rw [pow_add]
     · rw [one_mul]
 
-theorem ph_mul_left (w z : Torus) (n : ℕ) : ph (w * z) n = ph w n * ph z n := by
-  rw [ph, ph, ph, ← Finsupp.prod_mul]
+theorem primeHom_mul_left (w z : Nat.Primes → M) (n : ℕ) :
+    primeHom (w * z) n = primeHom w n * primeHom z n := by
+  rw [primeHom, primeHom, primeHom, ← Finsupp.prod_mul]
   refine Finsupp.prod_congr fun p _ => ?_
   split_ifs
   · rw [Pi.mul_apply, mul_pow]
   · rw [one_mul]
+
+/-- The value for the family that is `c` at one prime and `1` elsewhere. -/
+theorem primeHom_single (p : Nat.Primes) (c : M) (n : ℕ) :
+    primeHom (fun q => if q = p then c else 1) n = c ^ n.factorization p := by
+  rw [primeHom, Finsupp.prod, Finset.prod_eq_single (p : ℕ)]
+  · rw [dif_pos p.2]
+    exact congrArg (· ^ _) (if_pos rfl)
+  · intro q _ hq
+    by_cases h : q.Prime
+    · rw [dif_pos h, if_neg (fun h' => hq (congrArg Subtype.val h')), one_pow]
+    · rw [dif_neg h]
+  · intro h
+    rw [dif_pos p.2, Finsupp.notMem_support_iff.1 h, pow_zero]
+
+end
+
+/-- `n ↦ ∏ z_p^{v_p(n)}`. -/
+noncomputable def ph (z : Torus) (n : ℕ) : Circle := primeHom z n
+
+theorem ph_mul (z : Torus) {n m : ℕ} (hn : 0 < n) (hm : 0 < m) : ph z (n * m) = ph z n * ph z m :=
+  primeHom_mul z hn hm
+
+theorem ph_mul_left (w z : Torus) (n : ℕ) : ph (w * z) n = ph w n * ph z n := primeHom_mul_left w z n
+
+/-- The phase that is `c` at one prime and `1` elsewhere. -/
+theorem ph_single (p : Nat.Primes) (c : Circle) (n : ℕ) :
+    ph (fun q => if q = p then c else 1) n = c ^ n.factorization p := primeHom_single p c n
 
 theorem continuous_ph (n : ℕ) : Continuous fun z => ph z n := by
   show Continuous fun z : Torus => ∏ p ∈ n.factorization.support,
@@ -60,19 +94,6 @@ theorem isPhase_ph (z : Torus) : IsPhase fun n => (ph z n : ℂ) where
   unit n _ := by
     rw [mul_comm, Complex.mul_conj, Circle.normSq_coe, Complex.ofReal_one]
   mul n m hn hm := by rw [ph_mul z hn hm, Circle.coe_mul]
-
-/-- The phase that is `c` at one prime and `1` elsewhere. -/
-theorem ph_single (p : Nat.Primes) (c : Circle) (n : ℕ) :
-    ph (fun q => if q = p then c else 1) n = c ^ n.factorization p := by
-  rw [ph, Finsupp.prod, Finset.prod_eq_single (p : ℕ)]
-  · rw [dif_pos p.2]
-    exact congrArg (· ^ _) (if_pos rfl)
-  · intro q _ hq
-    by_cases h : q.Prime
-    · rw [dif_pos h, if_neg (fun h' => hq (congrArg Subtype.val h')), one_pow]
-    · rw [dif_neg h]
-  · intro h
-    rw [dif_pos p.2, Finsupp.notMem_support_iff.1 h, pow_zero]
 
 /-- Different numbers are separated by a phase. -/
 theorem exists_ph_ne {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b) : ∃ w : Torus, ph w a ≠ ph w b := by
