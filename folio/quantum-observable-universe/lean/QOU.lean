@@ -2826,6 +2826,7 @@ import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.LeptonTwoRuleReading
 import QOU.MassTheory.LeptonEquipartitionIndependence
+import QOU.MassTheory.Backing.KoideHecke
 import QOU.MassTheory.Backing.KoideRationalNoGo
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
