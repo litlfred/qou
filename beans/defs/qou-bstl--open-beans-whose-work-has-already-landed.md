@@ -1,14 +1,13 @@
 ---
 # qou-bstl
-$schema: bean/1.0.0
 title: Open beans whose work has already landed — measured, and it cost this session three times
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-23T17:14:59Z
 parent: qou-5vkl
 ---
 
@@ -377,3 +376,9 @@ Precision of the close-condition pass: 4 of 11 merged-PR hits. Still a read queu
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+
+## 2026-12-23 claim (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Claimed 17:15Z for the stabilization drain (owner: "Try all that you can").

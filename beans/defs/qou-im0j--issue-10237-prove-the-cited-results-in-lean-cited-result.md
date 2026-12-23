@@ -1,15 +1,14 @@
 ---
 # qou-im0j
-$schema: bean/1.0.0
 title: 'Issue #10237: Prove the cited results in Lean (cited-result escalation)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T04:20:00Z
+updated_at: 2026-12-23T17:15:00Z
 parent: qou-5vkl
 ---
 
@@ -44,3 +43,9 @@ The issue was already checked against its merged PRs in the 2026-12-05 triage (c
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+
+
+## 2026-12-23 claim (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Claimed 17:15Z for the stabilization drain (owner: "Try all that you can").
