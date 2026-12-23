@@ -35,9 +35,6 @@ theorem swap (H : Integrable q d α h V E F) : Integrable q d α h (fun μ => V 
   E_nil := H.F_nil
   F_nil := H.E_nil
 
-theorem F_pow_wt (H : Integrable q d α h V E F) (i : I) {μ : Λ} {x : M} (hx : x ∈ V μ) (n : ℕ) :
-    (F i ^ n) x ∈ V (μ - n • α i) := H.F_pow_mem i hx n
-
 /-- `E Fⁿ⁺¹ = Fⁿ⁺¹ E + [n+1][h-n] Fⁿ`. -/
 theorem E_pow (H : Integrable q d α h V E F) (i : I) {μ : Λ} {x : M} (hx : x ∈ V μ) (n : ℕ) :
     E i ((F i ^ (n + 1)) x) = (F i ^ (n + 1)) (E i x) +

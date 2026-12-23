@@ -79,4 +79,30 @@ theorem basic_singular (he : e ≠ 1) (ht : (t : R) = q) (hr : t ∈ Ideal.jacob
     (raise_empty he) (fun _ _ => raise_lower_comm he) (not_low_empty he) (low_wf he)
     (singular_lifts he ht) hx hE
 
+/-- **Irreducibility.** A nonzero submodule of `basic` that is stable under all `E i` contains a
+nonzero multiple of the empty partition. If `R` is a field and the submodule is also stable under
+all `F i`, it is therefore all of `basic`. -/
+theorem basic_irreducible (he : e ≠ 1) (ht : (t : R) = q) (hr : t ∈ Ideal.jacobson (⊥ : Ideal A))
+    {N : Submodule R (Rows →₀ R)} (hN : N ≤ basic q he)
+    (hE : ∀ i, ∀ x ∈ N, (signs he).E q (fun _ => 1) i x ∈ N) (h0 : N ≠ ⊥) :
+    ∃ r : R, r ≠ 0 ∧ r • Finsupp.single empty 1 ∈ N := by
+  obtain ⟨x, hx, hx0⟩ := N.ne_bot_iff.1 h0
+  obtain ⟨n, hn⟩ : ∃ n, x ∈ Finsupp.supported R R {l | l.nodes < n} :=
+    ⟨x.support.sup nodes + 1, fun l hl => Nat.lt_succ_of_le (le_sup (f := nodes) hl)⟩
+  induction n generalizing x with
+  | zero =>
+    refine absurd (Finsupp.support_eq_empty.1 (eq_empty_of_forall_notMem fun l hl => ?_)) hx0
+    exact Nat.not_lt_zero _ (hn hl)
+  | succ n ih =>
+    by_cases h : ∀ i, (signs he).E q (fun _ => 1) i x = 0
+    · have h1 := basic_singular he ht hr (hN hx) h
+      exact ⟨x empty, fun h2 => hx0 (by rw [h1, h2, zero_smul]), h1 ▸ hx⟩
+    · obtain ⟨i, h⟩ := not_forall.1 h
+      refine ih _ (hE i x hx) h (opE_mem _ _ (S := {l : Rows | l.nodes < n + 1})
+        (T := {l : Rows | l.nodes < n}) (fun l hl p hp => ?_) hn)
+      have hl : l.nodes < n + 1 := hl
+      have h2 := nodes_turn' (l := l) (i := i) (p := p) hp
+      show (turn p l).nodes < n
+      omega
+
 end MisraMiwa.Rows
