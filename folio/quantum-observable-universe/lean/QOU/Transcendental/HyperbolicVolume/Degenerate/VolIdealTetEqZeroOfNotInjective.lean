@@ -21,6 +21,6 @@ theorem vol_idealTet_eq_zero_of_not_injective {v : Fin 4 → Option ℂ}
     (h : ¬ Function.Injective v) : H3.vol (idealTet v) = 0 := by
   simp only [Function.Injective, not_forall] at h
   obtain ⟨i, j, hij, hne⟩ := h
-  exact vol_idealTet_eq_zero_of_det (det4.map_eq_zero_of_eq (liftB ∘ v) (by simp [hij]) hne)
+  exact vol_idealTet_eq_zero_of_det (det4_eq_zero_of_eq (liftB ∘ v) hne (by simp [hij]))
 
 end QOU.HyperbolicVolume

@@ -1,26 +1,25 @@
 import QOU.Core.HyperbolicVolume.LorentzForm
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic.FinCases
 import Mathlib.Data.Complex.BigOperators
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
 
 set_option autoImplicit false
 
 /-!
 # Coordinates on Hermitian `2 × 2` matrices and four-vector determinants
 
-`V = ℝ × ℂ × ℝ` is a real vector space of dimension four, with coordinates
-`rowV (a, w, c) = (a, Re w, Im w, c)`. The orientation is the alternating form `det4`, the
-determinant in the basis these coordinates define. It gives:
+`V = ℝ × ℂ × ℝ` carries the coordinates `(a, Re w, Im w, c)` of `(a, w, c)`. The orientation of
+four vectors is the explicit polynomial `d4` in these coordinates (the Laplace expansion along
+the first two vectors). Everything here is a ring identity in the coordinates:
 
-* `plucker`: five vectors satisfy `Σⱼ (−1)ʲ det4 (X ∘ δⱼ) • Xⱼ = 0`, because the alternating
-  `5`-form `Σⱼ (−1)ʲ φ(Xⱼ) det4 (X ∘ δⱼ)` vanishes on a four-dimensional space;
-* a family with `det4 ≠ 0` is a basis (`eq_zero_of_det4_ne_zero`,
-  `exists_coords_of_det4_ne_zero`), and one with `det4 = 0` is killed by a nonzero functional
-  (`exists_lin_kill`).
+* `d4` is alternating (`d4_swap₀₁`, …, `det4_eq_zero_of_eq`) and multilinear
+  (`det4_update_add`, `det4_update_smul`, `det4_smul`, `det4_update_sum`);
+* `plucker`: five vectors satisfy `Σⱼ (−1)ʲ det4 (X ∘ δⱼ) • Xⱼ = 0`;
+* Cramer's rule (`det4_smul_eq_sum`): a family with `det4 ≠ 0` is independent and spans;
+* `cof A B C`, the functional `Z ↦ d4 A B C Z`, gives a nonzero functional killing any family
+  whose four-vector determinants all vanish (`exists_lin_kill_of`), in particular four vectors
+  with `det4 = 0` (`exists_lin_kill`).
 -/
 
 namespace QOU.HyperbolicVolume
@@ -47,80 +46,140 @@ theorem lin_fsum {ι : Type*} (x : Fin 4 → ℝ) (s : Finset ι) (c : ι → �
 theorem lin_sum (x : Fin 4 → ℝ) (μ : Fin 4 → ℝ) (Y : Fin 4 → ℝ × ℂ × ℝ) :
     lin x (∑ i, μ i • Y i) = ∑ i, μ i * lin x (Y i) := lin_fsum x _ μ Y
 
-/-- The coordinates of `(a, w, c)` in `ℝ⁴`. -/
-def rowV (X : ℝ × ℂ × ℝ) : Fin 4 → ℝ := ![X.1, X.2.1.re, X.2.1.im, X.2.2]
+/-- The `2 × 2` minor of two vectors in the coordinates `i`, `j`. -/
+def mnr (A B : ℝ × ℂ × ℝ) (i j : Fin 4) : ℝ :=
+  lin (fun k => if k = i then 1 else 0) A * lin (fun k => if k = j then 1 else 0) B -
+    lin (fun k => if k = j then 1 else 0) A * lin (fun k => if k = i then 1 else 0) B
 
-theorem rowV_fsum {ι : Type*} (s : Finset ι) (c : ι → ℝ) (X : ι → ℝ × ℂ × ℝ) (r : Fin 4) :
-    rowV (∑ i ∈ s, c i • X i) r = ∑ i ∈ s, c i * rowV (X i) r := by
-  fin_cases r <;>
-    simp [rowV, Prod.fst_sum, Prod.snd_sum, Complex.re_sum, Complex.im_sum]
+/-- **The orientation of four vectors**, the determinant of their coordinates, by the Laplace
+expansion along the first two. -/
+def d4 (A B C D : ℝ × ℂ × ℝ) : ℝ :=
+  (A.1 * B.2.1.re - A.2.1.re * B.1) * (C.2.1.im * D.2.2 - C.2.2 * D.2.1.im)
+  - (A.1 * B.2.1.im - A.2.1.im * B.1) * (C.2.1.re * D.2.2 - C.2.2 * D.2.1.re)
+  + (A.1 * B.2.2 - A.2.2 * B.1) * (C.2.1.re * D.2.1.im - C.2.1.im * D.2.1.re)
+  + (A.2.1.re * B.2.1.im - A.2.1.im * B.2.1.re) * (C.1 * D.2.2 - C.2.2 * D.1)
+  - (A.2.1.re * B.2.2 - A.2.2 * B.2.1.re) * (C.1 * D.2.1.im - C.2.1.im * D.1)
+  + (A.2.1.im * B.2.2 - A.2.2 * B.2.1.im) * (C.1 * D.2.1.re - C.2.1.re * D.1)
 
-theorem rowV_smul (r : ℝ) (X : ℝ × ℂ × ℝ) (s : Fin 4) : rowV (r • X) s = r * rowV X s := by
-  fin_cases s <;> simp [rowV]
+/-- The orientation of a family of four vectors. -/
+def det4 (X : Fin 4 → ℝ × ℂ × ℝ) : ℝ := d4 (X 0) (X 1) (X 2) (X 3)
 
-theorem rowV_inj {X Y : ℝ × ℂ × ℝ} (h : ∀ r, rowV X r = rowV Y r) : X = Y := by
-  obtain ⟨a, w, c⟩ := X; obtain ⟨a', w', c'⟩ := Y
-  have h0 := h 0; have h1 := h 1; have h2 := h 2; have h3 := h 3
-  simp [rowV] at h0 h1 h2 h3
-  exact Prod.ext h0 (Prod.ext (Complex.ext h1 h2) h3)
+theorem d4_swap₀₁ (A B C D : ℝ × ℂ × ℝ) : d4 B A C D = -d4 A B C D := by unfold d4; ring
+theorem d4_swap₁₂ (A B C D : ℝ × ℂ × ℝ) : d4 A C B D = -d4 A B C D := by unfold d4; ring
+theorem d4_swap₂₃ (A B C D : ℝ × ℂ × ℝ) : d4 A B D C = -d4 A B C D := by unfold d4; ring
 
-/-- The coordinates as a linear equivalence `V ≃ ℝ⁴`. -/
-noncomputable def eqvV : (ℝ × ℂ × ℝ) ≃ₗ[ℝ] (Fin 4 → ℝ) where
-  toFun := rowV
-  invFun v := (v 0, ⟨v 1, v 2⟩, v 3)
-  map_add' X Y := by funext r; fin_cases r <;> simp [rowV]
-  map_smul' s X := by funext r; fin_cases r <;> simp [rowV]
-  left_inv X := by obtain ⟨a, w, c⟩ := X; simp [rowV]
-  right_inv v := by funext r; fin_cases r <;> simp [rowV]
+/-- A family with two equal vectors has orientation zero. -/
+theorem det4_eq_zero_of_eq (X : Fin 4 → ℝ × ℂ × ℝ) {i j : Fin 4} (hij : i ≠ j) (h : X i = X j) :
+    det4 X = 0 := by
+  unfold det4
+  fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, ne_eq,
+    not_true_eq_false] at hij h ⊢ <;> first | exact absurd trivial hij | (rw [h]; unfold d4; ring)
 
-/-- The basis these coordinates define. -/
-noncomputable def bV : Module.Basis (Fin 4) ℝ (ℝ × ℂ × ℝ) := Module.Basis.ofEquivFun eqvV
+/-- A family containing the zero vector has orientation zero. -/
+theorem det4_eq_zero_of_zero (X : Fin 4 → ℝ × ℂ × ℝ) (j : Fin 4) (h : X j = 0) : det4 X = 0 := by
+  unfold det4
+  fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] at h ⊢ <;>
+    (rw [h]; simp [d4])
 
-/-- The orientation of four Hermitian matrices: their determinant in the basis `bV`. -/
-noncomputable def det4 : (ℝ × ℂ × ℝ) [⋀^Fin 4]→ₗ[ℝ] ℝ := bV.det
+theorem det4_smul (r : Fin 4 → ℝ) (X : Fin 4 → ℝ × ℂ × ℝ) :
+    det4 (fun i => r i • X i) = (∏ i, r i) * det4 X := by
+  simp only [det4, d4, Fin.prod_univ_four, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
+    Complex.smul_re, Complex.smul_im]
+  ring
 
-theorem finrank_V : Module.finrank ℝ (ℝ × ℂ × ℝ) = 4 := by
-  rw [eqvV.finrank_eq, Module.finrank_fin_fun]
+theorem prod_ext {X Y : ℝ × ℂ × ℝ} (h1 : X.1 = Y.1) (h2 : X.2.1.re = Y.2.1.re)
+    (h3 : X.2.1.im = Y.2.1.im) (h4 : X.2.2 = Y.2.2) : X = Y :=
+  Prod.ext h1 (Prod.ext (Complex.ext h2 h3) h4)
+
+/-- **The Plücker relation** for five named vectors. -/
+theorem plucker5 (A B C D E : ℝ × ℂ × ℝ) :
+    d4 B C D E • A - d4 A C D E • B + d4 A B D E • C - d4 A B C E • D + d4 A B C D • E = 0 := by
+  refine prod_ext ?_ ?_ ?_ ?_ <;>
+    simp only [Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub, Prod.smul_fst,
+      Prod.smul_snd, smul_eq_mul, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+      Complex.smul_re, Complex.smul_im, Prod.fst_zero, Prod.snd_zero, Complex.zero_re,
+      Complex.zero_im] <;> unfold d4 <;> ring
 
 /-- **The Plücker relation**: `Σⱼ (−1)ʲ det4 (X ∘ δⱼ) • Xⱼ = 0` for five vectors. -/
 theorem plucker (X : Fin 5 → ℝ × ℂ × ℝ) :
     ∑ j : Fin 5, ((-1 : ℝ) ^ (j : ℕ) * det4 (X ∘ j.succAbove)) • X j = 0 := by
-  have hφ : ∀ φ : Module.Dual ℝ (ℝ × ℂ × ℝ),
-      φ (∑ j : Fin 5, ((-1 : ℝ) ^ (j : ℕ) * det4 (X ∘ j.succAbove)) • X j) = 0 := by
-    intro φ
-    have h0 : AlternatingMap.alternatizeUncurryFin (LinearMap.smulRight φ det4) X = 0 := by
-      refine AlternatingMap.map_linearDependent _ X fun hli => ?_
-      have := hli.fintype_card_le_finrank
-      rw [finrank_V, Fintype.card_fin] at this
-      omega
-    rw [AlternatingMap.alternatizeUncurryFin_apply] at h0
-    rw [← h0, map_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    simp only [map_smul, LinearMap.smulRight_apply, AlternatingMap.smul_apply, smul_eq_mul]
-    have hr : j.removeNth X = X ∘ j.succAbove := rfl
-    rw [hr]
-    simp only [zsmul_eq_mul, Int.cast_pow, Int.cast_neg, Int.cast_one]; ring
-  have := hφ
-  refine eqvV.injective (funext fun r => ?_)
-  rw [map_zero]
-  exact hφ ((LinearMap.proj r).comp eqvV.toLinearMap)
+  rw [Fin.sum_univ_five]
+  have h := plucker5 (X 0) (X 1) (X 2) (X 3) (X 4)
+  have e0 : det4 (X ∘ Fin.succAbove 0) = d4 (X 1) (X 2) (X 3) (X 4) := rfl
+  have e1 : det4 (X ∘ Fin.succAbove 1) = d4 (X 0) (X 2) (X 3) (X 4) := rfl
+  have e2 : det4 (X ∘ Fin.succAbove 2) = d4 (X 0) (X 1) (X 3) (X 4) := rfl
+  have e3 : det4 (X ∘ Fin.succAbove 3) = d4 (X 0) (X 1) (X 2) (X 4) := rfl
+  have e4 : det4 (X ∘ Fin.succAbove 4) = d4 (X 0) (X 1) (X 2) (X 3) := rfl
+  rw [e0, e1, e2, e3, e4]
+  simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_zero, pow_one, one_mul, neg_mul,
+    neg_smul]
+  have h3 : ((3 : Fin 5) : ℕ) = 3 := rfl
+  have h4 : ((4 : Fin 5) : ℕ) = 4 := rfl
+  rw [h3, h4]
+  rw [← h]
+  simp only [show ((-1 : ℝ) ^ 2) = 1 by norm_num, show ((-1 : ℝ) ^ 3) = -1 by norm_num,
+    show ((-1 : ℝ) ^ 4) = 1 by norm_num, one_mul, neg_mul, one_mul, neg_smul]
+  abel
 
-theorem isUnit_det4_iff {X : Fin 4 → ℝ × ℂ × ℝ} :
-    IsUnit (det4 X) ↔ LinearIndependent ℝ X ∧ Submodule.span ℝ (Set.range X) = ⊤ :=
-  (bV.is_basis_iff_det).symm
+/-- **Cramer's rule**: `det4 X • Y = Σᵢ det4 (X with Y in place of Xᵢ) • Xᵢ`. -/
+theorem det4_smul_eq_sum (X : Fin 4 → ℝ × ℂ × ℝ) (Y : ℝ × ℂ × ℝ) :
+    det4 X • Y = ∑ i, det4 (Function.update X i Y) • X i := by
+  rw [Fin.sum_univ_four]
+  simp only [det4, Function.update_self, ne_eq, Fin.reduceEq, not_false_eq_true,
+    Function.update_of_ne]
+  refine prod_ext ?_ ?_ ?_ ?_ <;>
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
+      Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im] <;> unfold d4 <;> ring
+
+/-- Multilinearity and alternation in one slot: `det4 (X with Σ cᵢ Xᵢ in place of Xⱼ) = cⱼ det4 X`. -/
+theorem det4_update_sum (X : Fin 4 → ℝ × ℂ × ℝ) (c : Fin 4 → ℝ) (j : Fin 4) :
+    det4 (Function.update X j (∑ i, c i • X i)) = c j * det4 X := by
+  rw [Fin.sum_univ_four]
+  fin_cases j <;>
+    simp only [det4, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Function.update_self, ne_eq,
+      Fin.reduceEq, not_false_eq_true, Function.update_of_ne] <;>
+    unfold d4 <;>
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
+      Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im] <;> ring
+
+/-- Additivity in one slot. -/
+theorem det4_update_add (X : Fin 4 → ℝ × ℂ × ℝ) (j : Fin 4) (Y Z : ℝ × ℂ × ℝ) :
+    det4 (Function.update X j (Y + Z)) =
+      det4 (Function.update X j Y) + det4 (Function.update X j Z) := by
+  fin_cases j <;>
+    simp only [det4, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Function.update_self, ne_eq,
+      Fin.reduceEq, not_false_eq_true, Function.update_of_ne] <;>
+    unfold d4 <;>
+    simp only [Prod.fst_add, Prod.snd_add, Complex.add_re, Complex.add_im] <;> ring
+
+/-- Homogeneity in one slot. -/
+theorem det4_update_smul (X : Fin 4 → ℝ × ℂ × ℝ) (j : Fin 4) (r : ℝ) (Y : ℝ × ℂ × ℝ) :
+    det4 (Function.update X j (r • Y)) = r * det4 (Function.update X j Y) := by
+  fin_cases j <;>
+    simp only [det4, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Function.update_self, ne_eq,
+      Fin.reduceEq, not_false_eq_true, Function.update_of_ne] <;>
+    unfold d4 <;>
+    simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, Complex.smul_re, Complex.smul_im] <;>
+    ring
 
 /-- A family with nonzero determinant is independent. -/
 theorem eq_zero_of_det4_ne_zero {X : Fin 4 → ℝ × ℂ × ℝ} (hD : det4 X ≠ 0) {c : Fin 4 → ℝ}
-    (hc : ∑ i, c i • X i = 0) : c = 0 :=
-  funext fun i => Fintype.linearIndependent_iff.1 (isUnit_det4_iff.1 (isUnit_iff_ne_zero.2 hD)).1
-    c hc i
+    (hc : ∑ i, c i • X i = 0) : c = 0 := by
+  funext j
+  have h := det4_update_sum X c j
+  rw [hc, det4_eq_zero_of_zero _ j (Function.update_self j 0 X)] at h
+  exact (mul_eq_zero.1 h.symm).resolve_right hD
 
 /-- A family with nonzero determinant spans. -/
 theorem exists_coords_of_det4_ne_zero {X : Fin 4 → ℝ × ℂ × ℝ} (hD : det4 X ≠ 0)
     (Y : ℝ × ℂ × ℝ) : ∃ c : Fin 4 → ℝ, ∑ i, c i • X i = Y := by
-  have hs := (isUnit_det4_iff.1 (isUnit_iff_ne_zero.2 hD)).2
-  have hY : Y ∈ Submodule.span ℝ (Set.range X) := by rw [hs]; trivial
-  exact (Submodule.mem_span_range_iff_exists_fun ℝ).1 hY
+  refine ⟨fun i => det4 (Function.update X i Y) / det4 X, ?_⟩
+  have h := det4_smul_eq_sum X Y
+  have : ∑ i, (det4 (Function.update X i Y) / det4 X) • X i = (det4 X)⁻¹ • (det4 X • Y) := by
+    rw [h, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [smul_smul, div_eq_inv_mul]
+  rw [this, smul_smul, inv_mul_cancel₀ hD, one_smul]
 
 /-- A relation among five vectors that vanishes at an index whose facet is independent is `0`. -/
 theorem relation_eq_zero {X : Fin 5 → ℝ × ℂ × ℝ} {j : Fin 5}
@@ -134,41 +193,80 @@ theorem relation_eq_zero {X : Fin 5 → ℝ × ℂ × ℝ} {j : Fin 5}
   · obtain ⟨a, rfl⟩ := Fin.exists_succAbove_eq hk
     exact congr_fun h a
 
-/-- The standard basis of `V` in the coordinates `rowV`. -/
+/-- The standard basis of `V` in these coordinates. -/
 def eV : Fin 4 → ℝ × ℂ × ℝ := ![(1, 0, 0), (0, 1, 0), (0, Complex.I, 0), (0, 0, 1)]
 
-theorem rowV_eV (s r : Fin 4) : rowV (eV s) r = if r = s then 1 else 0 := by
-  fin_cases s <;> fin_cases r <;> simp [eV, rowV]
+/-- The functional `Z ↦ d4 A B C Z`, a generalized cross product. -/
+def cof (A B C : ℝ × ℂ × ℝ) (k : Fin 4) : ℝ := d4 A B C (eV k)
 
-theorem eq_sum_eV (X : ℝ × ℂ × ℝ) : X = ∑ s, rowV X s • eV s := by
-  refine rowV_inj fun r => ?_
-  rw [rowV_fsum]
-  simp [rowV_eV]
+theorem lin_cof (A B C Z : ℝ × ℂ × ℝ) : lin (cof A B C) Z = d4 A B C Z := by
+  simp only [lin, cof, eV]
+  simp [d4]
+  ring
 
-theorem lin_eq_dual (φ : Module.Dual ℝ (ℝ × ℂ × ℝ)) (Y : ℝ × ℂ × ℝ) :
-    lin (fun i => φ (eV i)) Y = φ Y := by
-  conv_rhs => rw [eq_sum_eV Y]
-  rw [map_sum]
-  simp only [map_smul, smul_eq_mul, Fin.sum_univ_four, lin, rowV]
-  simp; ring
+theorem cof_eV_ne_zero : cof (eV 0) (eV 1) (eV 2) ≠ 0 := by
+  intro h
+  have := congr_fun h 3
+  simp [cof, eV, d4] at this
+
+/-- **A family whose four-vector determinants all vanish is killed by one nonzero functional.** -/
+theorem exists_lin_kill_of {ι : Type*} (Y : ι → ℝ × ℂ × ℝ)
+    (h : ∀ a b c i, d4 (Y a) (Y b) (Y c) (Y i) = 0) :
+    ∃ x : Fin 4 → ℝ, x ≠ 0 ∧ ∀ i, lin x (Y i) = 0 := by
+  by_cases h3 : ∃ a b c, cof (Y a) (Y b) (Y c) ≠ 0
+  · obtain ⟨a, b, c, hne⟩ := h3
+    exact ⟨_, hne, fun i => by rw [lin_cof]; exact h a b c i⟩
+  push_neg at h3
+  by_cases h2 : ∃ a b k, cof (Y a) (Y b) (eV k) ≠ 0
+  · obtain ⟨a, b, k, hne⟩ := h2
+    refine ⟨_, hne, fun i => ?_⟩
+    rw [lin_cof, d4_swap₂₃, ← lin_cof, h3 a b i]; simp [lin]
+  push_neg at h2
+  by_cases h1 : ∃ a k l, cof (Y a) (eV k) (eV l) ≠ 0
+  · obtain ⟨a, k, l, hne⟩ := h1
+    refine ⟨_, hne, fun i => ?_⟩
+    rw [lin_cof, d4_swap₂₃, d4_swap₁₂, neg_neg, ← lin_cof, h2 a i k]; simp [lin]
+  push_neg at h1
+  refine ⟨_, cof_eV_ne_zero, fun i => ?_⟩
+  rw [lin_cof, d4_swap₂₃, d4_swap₁₂, d4_swap₀₁, neg_neg, ← lin_cof, h1 i 0 1]; simp [lin]
+
+theorem d4_eq₀₁ (A C D : ℝ × ℂ × ℝ) : d4 A A C D = 0 := by unfold d4; ring
+theorem d4_eq₀₂ (A B D : ℝ × ℂ × ℝ) : d4 A B A D = 0 := by unfold d4; ring
+theorem d4_eq₀₃ (A B C : ℝ × ℂ × ℝ) : d4 A B C A = 0 := by unfold d4; ring
+theorem d4_eq₁₂ (A B D : ℝ × ℂ × ℝ) : d4 A B B D = 0 := by unfold d4; ring
+theorem d4_eq₁₃ (A B C : ℝ × ℂ × ℝ) : d4 A B C B = 0 := by unfold d4; ring
+theorem d4_eq₂₃ (A B C : ℝ × ℂ × ℝ) : d4 A B C C = 0 := by unfold d4; ring
+
+/-- Any four members of a family of four vectors with zero determinant have zero determinant. -/
+theorem d4_comp_eq_zero {Y : Fin 4 → ℝ × ℂ × ℝ} (h : det4 Y = 0) (a b c i : Fin 4) :
+    d4 (Y a) (Y b) (Y c) (Y i) = 0 := by
+  by_cases hab : a = b
+  · rw [hab, d4_eq₀₁]
+  by_cases hac : a = c
+  · rw [hac, d4_eq₀₂]
+  by_cases hai : a = i
+  · rw [hai, d4_eq₀₃]
+  by_cases hbc : b = c
+  · rw [hbc, d4_eq₁₂]
+  by_cases hbi : b = i
+  · rw [hbi, d4_eq₁₃]
+  by_cases hci : c = i
+  · rw [hci, d4_eq₂₃]
+  unfold det4 at h
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases i <;>
+    first
+    | (exfalso; revert hab hac hai hbc hbi hci; decide)
+    | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+       first
+       | exact h
+       | (rw [d4_swap₀₁]; simp only [h, neg_zero])
+       | (unfold d4 at h ⊢; linear_combination h)
+       | (unfold d4 at h ⊢; linear_combination -h))
 
 /-- **Four vectors with zero determinant are all killed by one nonzero functional.** -/
 theorem exists_lin_kill {Y : Fin 4 → ℝ × ℂ × ℝ} (h : det4 Y = 0) :
-    ∃ x : Fin 4 → ℝ, x ≠ 0 ∧ ∀ i, lin x (Y i) = 0 := by
-  set W := Submodule.span ℝ (Set.range Y)
-  have hW : W < ⊤ := by
-    refine lt_top_iff_ne_top.2 fun hW => ?_
-    have hli : LinearIndependent ℝ Y :=
-      linearIndependent_of_top_le_span_of_card_eq_finrank hW.ge (by simp)
-    have := isUnit_det4_iff.2 ⟨hli, hW⟩
-    rw [h] at this; exact not_isUnit_zero this
-  obtain ⟨φ, hφ0, hφW⟩ := Submodule.exists_dual_map_eq_bot_of_lt_top hW inferInstance
-  refine ⟨fun i => φ (eV i), fun hx => hφ0 ?_, fun i => ?_⟩
-  · refine LinearMap.ext fun Y' => ?_
-    rw [← lin_eq_dual, hx]; simp [lin]
-  · rw [lin_eq_dual]
-    have hmem : φ (Y i) ∈ W.map φ := Submodule.mem_map_of_mem (Submodule.subset_span ⟨i, rfl⟩)
-    rw [hφW] at hmem; exact (Submodule.mem_bot ℝ).1 hmem
+    ∃ x : Fin 4 → ℝ, x ≠ 0 ∧ ∀ i, lin x (Y i) = 0 :=
+  exists_lin_kill_of Y (d4_comp_eq_zero h)
 
 /-- Any three of five vectors are killed by one nonzero functional. -/
 theorem exists_lin_kill_three (X : Fin 5 → ℝ × ℂ × ℝ) {i j : Fin 5} (hij : i ≠ j) :
@@ -178,16 +276,12 @@ theorem exists_lin_kill_three (X : Fin 5 → ℝ × ℂ × ℝ) {i j : Fin 5} (h
   obtain ⟨b, hb⟩ := Fin.exists_succAbove_eq hk0i
   have hab : a ≠ b := by rintro rfl; exact hk0j (hb.symm.trans ha)
   set Y : Fin 4 → ℝ × ℂ × ℝ := fun c => if c = a then X k0 else X (i.succAbove c)
-  have hY : det4 Y = 0 := det4.map_eq_zero_of_eq Y (i := a) (j := b) (by simp [Y, hab.symm, hb]) hab
+  have hY : det4 Y = 0 := det4_eq_zero_of_eq Y hab (by simp [Y, hab.symm, hb])
   obtain ⟨x, hx, hk⟩ := exists_lin_kill hY
   refine ⟨x, hx, fun k hki hkj => ?_⟩
   obtain ⟨c, rfl⟩ := Fin.exists_succAbove_eq hki
   have hca : c ≠ a := by rintro rfl; exact hkj ha
   have := hk c
   simpa [Y, hca] using this
-
-theorem det4_smul (r : Fin 4 → ℝ) (X : Fin 4 → ℝ × ℂ × ℝ) :
-    det4 (fun i => r i • X i) = (∏ i, r i) * det4 X := by
-  exact (det4.map_smul_univ r X).trans (smul_eq_mul _ _)
 
 end QOU.HyperbolicVolume

@@ -16,6 +16,9 @@ open scoped ComplexConjugate
 
 namespace QOU.HyperbolicVolume
 
+/-- `z ↦ −z̄`. -/
+noncomputable def negConj : ℂ ≃ₗ[ℝ] ℂ := Complex.conjAe.toLinearEquiv.trans (LinearEquiv.neg ℝ)
+
 theorem smulH_Jm (p : H3) : smulH Jm p = linH negConj one_pos (invH p) := by
   have hρ : 0 < ‖p.z‖ ^ 2 + p.t ^ 2 := by nlinarith [p.pos, sq_nonneg ‖p.z‖]
   have hρc : ((‖p.z‖ : ℂ) ^ 2 + (p.t : ℂ) ^ 2) ≠ 0 := by exact_mod_cast hρ.ne'

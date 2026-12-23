@@ -27,11 +27,10 @@ theorem sVol_smulH (g : SL2) (v : Fin 4 → H3) : sVol (smulH g ∘ v) = sVol v 
     rw [this, ← image_smulH_geodSimplex, vol_image_smulH]
   choose r hr hlift using fun i => liftH_smulH g (v i)
   have hdet : det4 (liftH ∘ (smulH g ∘ v))
-      = (∏ i, r i) * (LinearMap.det (lorL (ent g)) * det4 (liftH ∘ v)) := by
+      = (∏ i, r i) * det4 (liftH ∘ v) := by
     have : liftH ∘ (smulH g ∘ v) = fun i => r i • hermAct (ent g) (liftH (v i)) := funext hlift
-    rw [this, det4_smul, det4_hermAct]; rfl
-  have hpos : 0 < (∏ i, r i) * LinearMap.det (lorL (ent g)) :=
-    mul_pos (Finset.prod_pos fun i _ => hr i) (det_lorL_pos g)
-  rw [sVol, sVol, hvol, hdet, ← mul_assoc, sign_mul, sign_pos hpos, one_mul]
+    rw [this, det4_smul, det4_hermAct_SL g (fun i => liftH (v i))]; rfl
+  have hpos : 0 < ∏ i, r i := Finset.prod_pos fun i _ => hr i
+  rw [sVol, sVol, hvol, hdet, sign_mul, sign_pos hpos, one_mul]
 
 end QOU.HyperbolicVolume

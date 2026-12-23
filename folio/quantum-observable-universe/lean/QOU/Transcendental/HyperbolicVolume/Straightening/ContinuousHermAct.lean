@@ -16,7 +16,7 @@ open scoped NNReal
 
 namespace QOU.HyperbolicVolume
 
-theorem continuous_hermAct (g : Module.End ℂ C2) : Continuous (hermAct g) := by
+theorem continuous_hermAct (g : Mat2 ℂ) : Continuous (hermAct g) := by
   unfold hermAct A00 A01 A11
   have hc : Continuous fun z : ℂ => (starRingEnd ℂ) z := continuous_conj
   fun_prop

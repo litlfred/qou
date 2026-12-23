@@ -10,8 +10,9 @@ set_option autoImplicit false
 `(a, w, c) ∈ ℝ × ℂ × ℝ` is the Hermitian matrix `[[a, w], [w̄, c]]`, and the entries of
 `g X g*` are written out from the entries of `g`. The action is real-linear, multiplicative,
 multiplies the Lorentz form by `|det g|²` (so `SL2` preserves it, `Q_hermAct_SL`), keeps the
-causal cone (`causal_hermAct`), and preserves the orientation `det4` (`det4_hermAct`,
-`det_lorL_pos`): its determinant on `ℝ⁴` is positive because each generator is a square.
+causal cone (`causal_hermAct`), and preserves the orientation `det4` (`det4_hermAct_SL`): each
+generator does, by an explicit polynomial identity, and every element is a product of
+generators.
 -/
 
 namespace QOU.HyperbolicVolume
@@ -21,7 +22,7 @@ open Complex
 
 section Herm
 
-variable (g : Module.End ℂ C2) (X : ℝ × ℂ × ℝ)
+variable (g : Mat2 ℂ) (X : ℝ × ℂ × ℝ)
 
 /-- Entry `(0,0)` of `g X g*`. -/
 def A00 : ℂ :=
@@ -57,7 +58,7 @@ theorem Q_ofReal (X : ℝ × ℂ × ℝ) : (Q X : ℂ) = X.1 * X.2.2 - X.2.1 * c
   rw [Q, Complex.mul_conj]; push_cast; ring
 
 /-- **`det (g X g*) = |det g|² det X`.** -/
-theorem Q_hermAct (g : Module.End ℂ C2) (X : ℝ × ℂ × ℝ) :
+theorem Q_hermAct (g : Mat2 ℂ) (X : ℝ × ℂ × ℝ) :
     (Q (hermAct g X) : ℂ) = (detE g * conj (detE g)) * Q X := by
   rw [Q_ofReal, Q_ofReal, detE]
   simp only [hermAct, re_A00, re_A11]
@@ -69,14 +70,14 @@ theorem Q_hermAct_SL (g : SL2) (X : ℝ × ℂ × ℝ) : Q (hermAct (ent g) X) =
   rw [detE_ent, map_one, mul_one, one_mul] at h
   exact_mod_cast h
 
-theorem hermAct_add (g : Module.End ℂ C2) (X Y : ℝ × ℂ × ℝ) :
+theorem hermAct_add (g : Mat2 ℂ) (X Y : ℝ × ℂ × ℝ) :
     hermAct g (X + Y) = hermAct g X + hermAct g Y := by
   simp only [hermAct, A00, A01, A11, Prod.fst_add, Prod.snd_add, Prod.mk_add_mk, ofReal_add,
     map_add]
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;>
     first | (rw [← Complex.add_re]; congr 1; ring) | ring
 
-theorem hermAct_smul (g : Module.End ℂ C2) (s : ℝ) (X : ℝ × ℂ × ℝ) :
+theorem hermAct_smul (g : Mat2 ℂ) (s : ℝ) (X : ℝ × ℂ × ℝ) :
     hermAct g (s • X) = s • hermAct g X := by
   simp only [hermAct, A00, A01, A11, Prod.smul_fst, Prod.smul_snd, Prod.smul_mk, smul_eq_mul,
     ofReal_mul, Complex.real_smul, map_mul, conj_ofReal]
@@ -85,31 +86,27 @@ theorem hermAct_smul (g : Module.End ℂ C2) (s : ℝ) (X : ℝ × ℂ × ℝ) :
   · ring
   · rw [← Complex.re_ofReal_mul]; congr 1; ring
 
-theorem hermAct_zero (g : Module.End ℂ C2) : hermAct g 0 = 0 := by
+theorem hermAct_zero (g : Mat2 ℂ) : hermAct g 0 = 0 := by
   have := hermAct_smul g 0 0
   rwa [zero_smul, zero_smul] at this
 
-/-- The action as a real-linear map of `V = ℝ × ℂ × ℝ`. -/
-def lorL (g : Module.End ℂ C2) : (ℝ × ℂ × ℝ) →ₗ[ℝ] (ℝ × ℂ × ℝ) where
-  toFun := hermAct g
-  map_add' := hermAct_add g
-  map_smul' := hermAct_smul g
-
-theorem lorL_apply (g : Module.End ℂ C2) (X : ℝ × ℂ × ℝ) : lorL g X = hermAct g X := rfl
-
-theorem hermAct_fsum (g : Module.End ℂ C2) {ι : Type*} (s : Finset ι) (c : ι → ℝ)
+theorem hermAct_fsum (g : Mat2 ℂ) {ι : Type*} (s : Finset ι) (c : ι → ℝ)
     (X : ι → ℝ × ℂ × ℝ) : hermAct g (∑ i ∈ s, c i • X i) = ∑ i ∈ s, c i • hermAct g (X i) := by
-  rw [← lorL_apply, map_sum]; simp only [map_smul, lorL_apply]
+  induction s using Finset.cons_induction with
+  | empty => simp [hermAct_zero]
+  | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, hermAct_add, hermAct_smul, ih]
 
-theorem hermAct_finset_sum (g : Module.End ℂ C2) {ι : Type*} (s : Finset ι)
+theorem hermAct_finset_sum (g : Mat2 ℂ) {ι : Type*} (s : Finset ι)
     (X : ι → ℝ × ℂ × ℝ) : hermAct g (∑ i ∈ s, X i) = ∑ i ∈ s, hermAct g (X i) := by
-  rw [← lorL_apply, map_sum]; rfl
+  induction s using Finset.cons_induction with
+  | empty => simp [hermAct_zero]
+  | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, hermAct_add, ih]
 
-theorem hermAct_sum (g : Module.End ℂ C2) (μ : Fin 4 → ℝ) (Y : Fin 4 → ℝ × ℂ × ℝ) :
+theorem hermAct_sum (g : Mat2 ℂ) (μ : Fin 4 → ℝ) (Y : Fin 4 → ℝ × ℂ × ℝ) :
     hermAct g (∑ i, μ i • Y i) = ∑ i, μ i • hermAct g (Y i) := hermAct_fsum g _ μ Y
 
 /-- **`(g h) X (g h)* = g (h X h*) g*`.** -/
-theorem hermAct_mul (g h : Module.End ℂ C2) (X : ℝ × ℂ × ℝ) :
+theorem hermAct_mul (g h : Mat2 ℂ) (X : ℝ × ℂ × ℝ) :
     hermAct (g * h) X = hermAct g (hermAct h X) := by
   have hfst : ((hermAct h X).1 : ℂ) = A00 h X := re_A00 h X
   have hsnd : (hermAct h X).2.1 = A01 h X := rfl
@@ -136,13 +133,8 @@ theorem hermAct_one (X : ℝ × ℂ × ℝ) : hermAct 1 X = X := by
   obtain ⟨a, w, c⟩ := X
   simp [hermAct, A00, A01, A11]
 
-theorem lorL_mul (g h : Module.End ℂ C2) : lorL (g * h) = lorL g * lorL h :=
-  LinearMap.ext fun X => hermAct_mul g h X
-
-theorem lorL_one : lorL 1 = 1 := LinearMap.ext hermAct_one
-
 /-- The `(1,1)` entry after the action: `a · c' = |aγ + δ w̄|² + |δ|² (a c − |w|²)`. -/
-theorem A11_identity (g : Module.End ℂ C2) (X : ℝ × ℂ × ℝ) :
+theorem A11_identity (g : Mat2 ℂ) (X : ℝ × ℂ × ℝ) :
     X.1 * (hermAct g X).2.2
       = Complex.normSq (X.1 * e10 g + e11 g * conj X.2.1) + Complex.normSq (e11 g) * Q X := by
   apply Complex.ofReal_injective
@@ -152,7 +144,7 @@ theorem A11_identity (g : Module.End ℂ C2) (X : ℝ × ℂ × ℝ) :
   ring
 
 /-- The same for the `(0,0)` entry. -/
-theorem A00_identity (g : Module.End ℂ C2) (X : ℝ × ℂ × ℝ) :
+theorem A00_identity (g : Mat2 ℂ) (X : ℝ × ℂ × ℝ) :
     X.1 * (hermAct g X).1
       = Complex.normSq (X.1 * e00 g + e01 g * conj X.2.1) + Complex.normSq (e01 g) * Q X := by
   apply Complex.ofReal_injective
@@ -211,7 +203,7 @@ theorem Bf_hermAct (g : SL2) (X Y : ℝ × ℂ × ℝ) :
     Bf (hermAct (ent g) X) (hermAct (ent g) Y) = Bf X Y := by
   rw [Bf_polar, Bf_polar, ← hermAct_add, Q_hermAct_SL, Q_hermAct_SL, Q_hermAct_SL]
 
-theorem hermAct_eq_smul {g : Module.End ℂ C2} {X Y : ℝ × ℂ × ℝ} {r : ℝ}
+theorem hermAct_eq_smul {g : Mat2 ℂ} {X Y : ℝ × ℂ × ℝ} {r : ℝ}
     (h0 : A00 g X = r * Y.1) (h1 : A01 g X = r * Y.2.1) (h2 : A11 g X = r * Y.2.2) :
     hermAct g X = r • Y := by
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
@@ -224,43 +216,69 @@ theorem hermAct_eq_smul {g : Module.End ℂ C2} {X Y : ℝ × ℂ × ℝ} {r : �
 
 /-! ### Orientation -/
 
-/-- **`det4 (g X g*) = det (lorL g) · det4 X`.** -/
-theorem det4_hermAct (g : Module.End ℂ C2) (X : Fin 4 → ℝ × ℂ × ℝ) :
-    det4 (fun i => hermAct g (X i)) = LinearMap.det (lorL g) * det4 X :=
-  bV.det_comp (lorL g) X
+/-- The action by `[[1, b], [0, 1]]` keeps every four-vector determinant. -/
+theorem d4_hermAct_Tm (b : ℂ) (A B C D : ℝ × ℂ × ℝ) :
+    d4 (hermAct (ent (Tm b)) A) (hermAct (ent (Tm b)) B) (hermAct (ent (Tm b)) C)
+      (hermAct (ent (Tm b)) D) = d4 A B C D := by
+  simp only [d4, hermAct, A00, A01, A11, Tm, ent_mkSL, e00_ofE, e01_ofE, e10_ofE, e11_ofE,
+    Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.one_re, Complex.one_im,
+    Complex.zero_re, Complex.zero_im, map_zero, map_one]
+  ring
 
-theorem det_lorL_ne_zero (g : SL2) : LinearMap.det (lorL (ent g)) ≠ 0 := by
-  intro h
-  have := congrArg (fun f => LinearMap.det (lorL f)) (ent_inv_mul g)
-  simp only [lorL_mul, lorL_one, map_mul, map_one, h, mul_zero] at this
-  exact zero_ne_one this
+/-- The action by `[[0, −1], [1, 0]]` keeps every four-vector determinant. -/
+theorem d4_hermAct_Jm (A B C D : ℝ × ℂ × ℝ) :
+    d4 (hermAct (ent Jm) A) (hermAct (ent Jm) B) (hermAct (ent Jm) C) (hermAct (ent Jm) D)
+      = d4 A B C D := by
+  simp only [d4, hermAct, A00, A01, A11, Jm, ent_mkSL, e00_ofE, e01_ofE, e10_ofE, e11_ofE,
+    Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.one_re, Complex.one_im,
+    Complex.zero_re, Complex.zero_im, Complex.neg_re, Complex.neg_im, map_zero, map_one, map_neg]
+  ring
 
-theorem det_lorL_sq_pos (h : SL2) : 0 < LinearMap.det (lorL (ent (h * h))) := by
-  rw [ent_mul, lorL_mul, map_mul]
-  exact mul_self_pos.2 (det_lorL_ne_zero h)
+/-- The action by `[[a, 0], [0, d]]` scales four-vector determinants by
+`|a|² |d|² |a d̄|²`. -/
+theorem d4_hermAct_diag (a d : ℂ) (A B C D : ℝ × ℂ × ℝ) :
+    d4 (hermAct (ofE a 0 0 d) A) (hermAct (ofE a 0 0 d) B) (hermAct (ofE a 0 0 d) C)
+      (hermAct (ofE a 0 0 d) D)
+      = Complex.normSq a * Complex.normSq d * Complex.normSq (a * conj d) * d4 A B C D := by
+  simp only [d4, hermAct, A00, A01, A11, e00_ofE, e01_ofE, e10_ofE, e11_ofE,
+    Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_re, Complex.zero_im,
+    map_zero, Complex.normSq_apply]
+  ring
 
-theorem det_lorL_mul (g h : SL2) :
-    LinearMap.det (lorL (ent (g * h))) = LinearMap.det (lorL (ent g)) * LinearMap.det (lorL (ent h)) := by
-  rw [ent_mul, lorL_mul, map_mul]
+/-- The action by `[[λ, 0], [0, λ⁻¹]]` keeps every four-vector determinant. -/
+theorem d4_hermAct_Dm (l : ℂ) (hl : l ≠ 0) (A B C D : ℝ × ℂ × ℝ) :
+    d4 (hermAct (ent (Dm l hl)) A) (hermAct (ent (Dm l hl)) B) (hermAct (ent (Dm l hl)) C)
+      (hermAct (ent (Dm l hl)) D) = d4 A B C D := by
+  rw [ent_Dm, d4_hermAct_diag, Complex.normSq_mul, Complex.normSq_conj, ← Complex.normSq_mul,
+    mul_inv_cancel₀ hl, Complex.normSq_one, one_mul, one_mul]
 
-theorem det_lorL_Tm_pos (b : ℂ) : 0 < LinearMap.det (lorL (ent (Tm b))) := by
-  rw [Tm_sq]; exact det_lorL_sq_pos _
+/-- The elements whose action keeps every four-vector determinant. -/
+def KeepsOr (g : SL2) : Prop :=
+  ∀ A B C D : ℝ × ℂ × ℝ, d4 (hermAct (ent g) A) (hermAct (ent g) B) (hermAct (ent g) C)
+    (hermAct (ent g) D) = d4 A B C D
 
-theorem det_lorL_Dm_pos (l : ℂ) (hl : l ≠ 0) : 0 < LinearMap.det (lorL (ent (Dm l hl))) := by
-  obtain ⟨s, hs, h⟩ := Dm_sq l hl; rw [h]; exact det_lorL_sq_pos _
+theorem KeepsOr.mul {g h : SL2} (hg : KeepsOr g) (hh : KeepsOr h) : KeepsOr (g * h) := by
+  intro A B C D
+  simp only [ent_mul, hermAct_mul]
+  rw [hg, hh]
 
-theorem det_lorL_Jm_pos : 0 < LinearMap.det (lorL (ent Jm)) := by
-  obtain ⟨R, h⟩ := Jm_sq; rw [h]; exact det_lorL_sq_pos _
-
-/-- **Every element of `SL₂(ℂ)` preserves orientation.** -/
-theorem det_lorL_pos (g : SL2) : 0 < LinearMap.det (lorL (ent g)) := by
+/-- **Every element of `SL₂(ℂ)` keeps the orientation of four vectors.** -/
+theorem keepsOr (g : SL2) : KeepsOr g := by
   by_cases hγ : e10 (ent g) = 0
   · have hα : e00 (ent g) ≠ 0 := by
       intro h; have := det_SL g; rw [h, hγ] at this; simp at this
-    rw [factor_upper g hγ hα, det_lorL_mul]
-    exact mul_pos (det_lorL_Dm_pos _ _) (det_lorL_Tm_pos _)
-  · rw [factor_lower g hγ, det_lorL_mul, det_lorL_mul, det_lorL_mul]
-    exact mul_pos (det_lorL_Tm_pos _)
-      (mul_pos det_lorL_Jm_pos (mul_pos (det_lorL_Dm_pos _ _) (det_lorL_Tm_pos _)))
+    rw [factor_upper g hγ hα]
+    exact KeepsOr.mul (d4_hermAct_Dm _ hα) (d4_hermAct_Tm _)
+  · rw [factor_lower g hγ]
+    exact KeepsOr.mul (d4_hermAct_Tm _)
+      (KeepsOr.mul d4_hermAct_Jm (KeepsOr.mul (d4_hermAct_Dm _ hγ) (d4_hermAct_Tm _)))
+
+/-- **`det4 (g X g*) = det4 X`** for `g ∈ SL₂(ℂ)`. -/
+theorem det4_hermAct_SL (g : SL2) (X : Fin 4 → ℝ × ℂ × ℝ) :
+    det4 (fun i => hermAct (ent g) (X i)) = det4 X :=
+  keepsOr g _ _ _ _
 
 end QOU.HyperbolicVolume

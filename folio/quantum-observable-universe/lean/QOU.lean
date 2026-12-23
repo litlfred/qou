@@ -7287,7 +7287,6 @@ import QOU.Core.HyperbolicVolume.HermAct
 import QOU.Core.HyperbolicVolume.LorentzForm
 import QOU.Core.HyperbolicVolume.Planar
 import QOU.Core.HyperbolicVolume.SL2
-import QOU.Core.HyperbolicVolume.Similarities
 import QOU.Transcendental.HyperbolicVolume.Approximation
 import QOU.Transcendental.HyperbolicVolume.Approximation.BfLiftBPos
 import QOU.Transcendental.HyperbolicVolume.Approximation.CausalBary

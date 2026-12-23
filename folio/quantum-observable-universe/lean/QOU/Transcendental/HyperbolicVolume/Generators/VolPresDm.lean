@@ -21,6 +21,9 @@ theorem volPres_Dm (l : ℂ) (hl : l ≠ 0) : VolPres (smulH (Dm l hl)) := by
     funext (smulH_Dm l hl)
   rw [this]
   refine vol_image_linH _ _ ?_
-  rw [det_mulE, abs_of_nonneg (Complex.normSq_nonneg _), Complex.normSq_eq_norm_sq, norm_pow]
+  have hdet : LinearMap.det (mulE (l ^ 2) (pow_ne_zero 2 hl) : ℂ →ₗ[ℝ] ℂ) = Complex.normSq (l ^ 2) := by
+    rw [← Algebra.norm_complex_apply, Algebra.norm_apply]
+    congr 1
+  rw [hdet, abs_of_nonneg (Complex.normSq_nonneg _), Complex.normSq_eq_norm_sq, norm_pow]
 
 end QOU.HyperbolicVolume

@@ -18,6 +18,12 @@ open scoped Real ComplexConjugate
 
 namespace QOU.HyperbolicVolume
 
+/-- `cross a` as a linear functional. -/
+def crossL (a : ℂ) : ℂ →ₗ[ℝ] ℝ where
+  toFun := cross a
+  map_add' x y := by simp only [cross_eq, add_re, add_im]; ring
+  map_smul' r x := by simp only [cross_eq, smul_re, smul_im, smul_eq_mul, RingHom.id_apply]; ring
+
 /-- A line `{w | a × (w − b) = 0}` (`a ≠ 0`) is Lebesgue-null. -/
 theorem volume_line {a : ℂ} (ha : a ≠ 0) (b : ℂ) :
     volume {w : ℂ | cross a (w - b) = 0} = 0 := by

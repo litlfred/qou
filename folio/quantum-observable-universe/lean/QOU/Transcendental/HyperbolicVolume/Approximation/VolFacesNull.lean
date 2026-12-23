@@ -24,7 +24,7 @@ theorem vol_faces_null (v : Fin 4 → Option ℂ) (j : Fin 4) :
     H3.vol {p : H3 | ∃ μ : Fin 4 → ℝ, (∀ i, 0 ≤ μ i) ∧ μ j = 0 ∧
       liftH p = ∑ i, μ i • liftB (v i)} = 0 := by
   set Y := Function.update (fun i => liftB (v i)) j 0
-  have hdet : det4 Y = 0 := det4.map_coord_zero j (by simp [Y])
+  have hdet : det4 Y = 0 := det4_eq_zero_of_zero Y j (by simp [Y])
   obtain ⟨x, hx, hk⟩ := exists_lin_kill hdet
   refine measure_mono_null (fun p hp => ?_) (vol_lin_null hx)
   obtain ⟨μ, -, hj, hμ⟩ := hp

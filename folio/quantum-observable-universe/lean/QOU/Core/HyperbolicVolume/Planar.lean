@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.Module
 import Mathlib.Data.Sign.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
@@ -93,12 +92,6 @@ def cross (a b : ℂ) : ℝ := (conj a * b).im
 
 theorem cross_eq (a b : ℂ) : cross a b = a.re * b.im - a.im * b.re := by
   simp [cross, mul_im]; ring
-
-/-- `cross a` as a linear functional. -/
-def crossL (a : ℂ) : ℂ →ₗ[ℝ] ℝ where
-  toFun := cross a
-  map_add' x y := by simp only [cross_eq, add_re, add_im]; ring
-  map_smul' r x := by simp only [cross_eq, smul_re, smul_im, smul_eq_mul, RingHom.id_apply]; ring
 
 theorem cross_mul_mul (z a b : ℂ) : cross (z * a) (z * b) = normSq z * cross a b := by
   simp only [cross_eq, mul_re, mul_im, normSq_apply]; ring

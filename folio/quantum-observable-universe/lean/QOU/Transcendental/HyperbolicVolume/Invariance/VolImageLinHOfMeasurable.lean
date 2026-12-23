@@ -1,5 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Moebius
-import QOU.Core.HyperbolicVolume.Similarities
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.RingTheory.Complex
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume
 
 set_option autoImplicit false
@@ -23,6 +24,10 @@ namespace QOU.HyperbolicVolume
 /-- The map `(z, t) ↦ (A z, s t)` of `H³`. -/
 def linH (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0 < s) (p : H3) : H3 := ⟨A p.z, s * p.t, mul_pos hs p.pos⟩
 
+/-- The same map on coordinates, `(z, t) ↦ (A z, s t)`. -/
+noncomputable def linL (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0 < s) : (ℂ × ℝ) ≃ₗ[ℝ] (ℂ × ℝ) :=
+  A.prodCongr (LinearEquiv.smulOfNeZero ℝ ℝ s hs.ne')
+
 theorem vol_image_linH_of_measurable (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0 < s)
     (hA : |LinearMap.det (A : ℂ →ₗ[ℝ] ℂ)| = s ^ 2) {S : Set H3} (hS : MeasurableSet S) :
     H3.vol (linH A hs '' S) = H3.vol S := by
@@ -45,7 +50,12 @@ theorem vol_image_linH_of_measurable (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0
   refine setLIntegral_congr_fun hBm (fun x _ => ?_)
   have hdet : |f'.det| = s ^ 3 := by
     show |LinearMap.det (L : (ℂ × ℝ) →ₗ[ℝ] (ℂ × ℝ))| = s ^ 3
-    rw [det_linL, abs_mul, hA, abs_of_pos hs]; ring
+    have hL : LinearMap.det (L : (ℂ × ℝ) →ₗ[ℝ] (ℂ × ℝ)) = LinearMap.det (A : ℂ →ₗ[ℝ] ℂ) * s := by
+      have : (L : (ℂ × ℝ) →ₗ[ℝ] (ℂ × ℝ)) = (A : ℂ →ₗ[ℝ] ℂ).prodMap (s • LinearMap.id) := by
+        ext x <;> simp [L, linL]
+      rw [this, LinearMap.det_prodMap, LinearMap.det_smul, LinearMap.det_id, Module.finrank_self]
+      ring
+    rw [hL, abs_mul, hA, abs_of_pos hs]; ring
   rw [hdet, ← ENNReal.ofReal_mul (by positivity)]
   congr 1
   show s ^ 3 * ((s * x.2) ^ 3)⁻¹ = (x.2 ^ 3)⁻¹
