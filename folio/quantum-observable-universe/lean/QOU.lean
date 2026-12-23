@@ -3598,6 +3598,7 @@ import BraidKnotOctonion.Topology.PL.Braiding.AngularRefine
 import BraidKnotOctonion.Topology.PL.Braiding.AngularOrder
 import BraidKnotOctonion.Topology.PL.Braiding.AngularCuts
 import BraidKnotOctonion.Topology.PL.Braiding.AngularEvents
+import BraidKnotOctonion.Topology.PL.Braiding.AngularComb
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollCones
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollSimple
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollGraded
