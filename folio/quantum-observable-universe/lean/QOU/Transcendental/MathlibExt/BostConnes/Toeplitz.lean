@@ -498,7 +498,7 @@ eigenvectors `δ_n` and the eigenvalues `(1 - v) v^(n-1)`. -/
 theorem bostConnesProp8_toeplitz {p β : ℝ} (hp : 1 < p) (hβ : 0 < β) :
     (∃! σ : ℝ → Toep →⋆ₐ[ℂ] Toep, ∀ t, σ t toepS = cexp (Real.log p * t * I) • toepS) ∧
     ∀ σ : ℝ → Toep →⋆ₐ[ℂ] Toep, (∀ t, σ t toepS = cexp (Real.log p * t * I) • toepS) →
-      ∃! φ : Toep →L[ℂ] ℂ, φ ∈ kmsStatesOf σ β ∧
+      ∃ φ : Toep →L[ℂ] ℂ, φ ∈ kmsStatesOf σ β ∧ (∀ ψ ∈ kmsStatesOf σ β, ψ = φ) ∧
         ∃ (π : Toep →⋆ₐ[ℂ] (Mult ℕ+ Fock →L[ℂ] Mult ℕ+ Fock)) (ω : Mult ℕ+ Fock), ‖ω‖ = 1 ∧
           (∀ x, φ x = inner ℂ ω (π x ω)) ∧ Dense (Set.range fun x => π x ω) ∧
           (Set.range π).centralizer.centralizer = Set.range (ample ℕ+ Fock) ∧
@@ -520,8 +520,8 @@ theorem bostConnesProp8_toeplitz {p β : ℝ} (hp : 1 < p) (hβ : 0 < β) :
   · have hm := toepState_mem h0 h1 hβ hv hσ
     have hM : ∀ T : Fock →L[ℂ] Fock, (∀ S ∈ Set.range (Toep.subtype), S * T = T * S) → ∃ c : ℂ, T = c • 1 := fun T hT =>
       shift_irreducible T (hT _ ⟨toepS, rfl⟩) (hT _ ⟨star toepS, star_shiftR⟩)
-    refine ⟨toepState h0 h1, ⟨hm, toepRep, geoVec h0 h1, norm_geoVec h0 h1, fun x => rfl,
-      ?_, ?_, fun T => inner_geoVec h0 h1 T⟩, fun φ hφ => kms_unique isGen_toepS hl hβ hσ hφ.1 hm⟩
+    refine ⟨toepState h0 h1, hm, fun φ hφ => kms_unique isGen_toepS hl hβ hσ hφ hm, toepRep, geoVec h0 h1, norm_geoVec h0 h1, fun x => rfl,
+      ?_, ?_, fun T => inner_geoVec h0 h1 T⟩
     · refine dense_orbit _ _ (fun n => ?_) hM ?_ ?_
       · rw [geoRoot, Complex.ofReal_ne_zero]
         exact (Real.sqrt_pos.2 (geo_pos h0 h1 n)).ne'
