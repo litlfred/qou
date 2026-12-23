@@ -1,4 +1,5 @@
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.M21Generators
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashUpperHalfPlane
 import QOU.Core.CosetAverageInvariant
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 
@@ -29,44 +30,10 @@ def avM21 (z u τ : ℂ) : ℂ :=
 theorem avM21_modular (γ : SL(2, ℤ)) (z u : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     jfac γ τ ≠ 0 ∧ 0 < (actT γ τ).im ∧
       avM21 (z / jfac γ τ) (u / jfac γ τ) (actT γ τ) = avM21 z u τ / jfac γ τ := by
-  have hdet : ∀ γ : SL(2, ℤ), ((γ 0 0 : ℤ) : ℝ) * (γ 1 1 : ℤ) - (γ 0 1 : ℤ) * (γ 1 0 : ℤ) = 1 := by
-    intro γ
-    have h := entries_det γ
-    exact_mod_cast h
-  have hj : ∀ γ : SL(2, ℤ), jfac γ τ ≠ 0 := by
-    intro γ h
-    have him := congrArg Complex.im h
-    have hre := congrArg Complex.re h
-    simp [jfac] at him hre
-    rcases him with hc | hc
-    · have hd := hdet γ
-      simp [hc] at hre hd
-      simp [hre] at hd
-    · exact hτ.ne' hc
-  have him : ∀ γ : SL(2, ℤ), 0 < (actT γ τ).im := by
-    intro γ
-    have hd := hdet γ
-    have : (actT γ τ).im = τ.im / Complex.normSq (jfac γ τ) := by
-      rw [actT, Complex.div_im, ← sub_div]
-      congr 1
-      simp [jfac]
-      linear_combination τ.im * hd
-    rw [this]; exact div_pos hτ (Complex.normSq_pos.mpr (hj γ))
+  have hj : ∀ γ : SL(2, ℤ), jfac γ τ ≠ 0 := fun γ => (jfac_ne_zero_and_actT_im_pos γ hτ).1
+  have him : ∀ γ : SL(2, ℤ), 0 < (actT γ τ).im := fun γ => (jfac_ne_zero_and_actT_im_pos γ hτ).2
   have hmul : ∀ (a b : SL(2, ℤ)) (i k : Fin 2), (a * b) i k = a i 0 * b 0 k + a i 1 * b 1 k :=
     fun a b i k => Fin.sum_univ_two (fun l => a i l * b l k)
-  have hjmul : ∀ a b : SL(2, ℤ), jfac (a * b) τ = jfac a (actT b τ) * jfac b τ := by
-    intro a b
-    have h := hj b
-    rw [jfac, jfac, add_mul, mul_assoc, actT, div_mul_cancel₀ _ h, hmul, hmul, jfac]
-    push_cast; ring
-  have hact : ∀ a b : SL(2, ℤ), actT (a * b) τ = actT a (actT b τ) := by
-    intro a b
-    have h := hj b
-    have hnum : (((a * b) 0 0 : ℤ) : ℂ) * τ + ((a * b) 0 1 : ℤ) =
-        ((a 0 0 : ℤ) * actT b τ + (a 0 1 : ℤ)) * jfac b τ := by
-      rw [actT, add_mul, mul_assoc, div_mul_cancel₀ _ h, hmul, hmul, jfac]
-      push_cast; ring
-    rw [actT, hjmul a b, hnum, mul_div_mul_right _ _ h]; rfl
   set f : SL(2, ℤ) → ℂ := fun γ => jfac γ τ * M21 (z / jfac γ τ) (u / jfac γ τ) (actT γ τ)
     with hf
   have step : ∀ δ γ : SL(2, ℤ), f (δ * γ) = jfac γ τ * (jfac δ (actT γ τ) *
@@ -74,7 +41,7 @@ theorem avM21_modular (γ : SL(2, ℤ)) (z u : ℂ) {τ : ℂ} (hτ : 0 < τ.im)
         (actT δ (actT γ τ))) := by
     intro δ γ
     simp only [hf]
-    rw [hjmul, hact, div_div, div_div, mul_comm (jfac γ τ) (jfac δ _)]; ring
+    rw [jfac_mul _ _ (hj γ), actT_mul _ _ (hj γ), div_div, div_div, mul_comm (jfac γ τ) (jfac δ _)]; ring
   have hjT : ∀ σ : ℂ, jfac T σ = 1 := fun σ => by simp [jfac, T]
   have haT : ∀ σ : ℂ, actT T σ = σ + 1 := fun σ => by simp [actT, jfac, T]
   have hjS : ∀ σ : ℂ, jfac S σ = σ := fun σ => by simp [jfac, S]
@@ -90,7 +57,7 @@ theorem avM21_modular (γ : SL(2, ℤ)) (z u : ℂ) {τ : ℂ} (hτ : 0 < τ.im)
     exact (him γ).ne' this
   have h1 : ∀ x, f (T * (T * x)) = f x := by
     intro x
-    rw [step, hjmul, hact]
+    rw [step, jfac_mul _ _ (hj x), actT_mul _ _ (hj x)]
     simp only [hjT, haT, one_mul, div_one]
     rw [show actT x τ + 1 + 1 = actT x τ + 2 by ring, M21_add_two]
   have h2 : ∀ x, f (S * T * S * x) = f x := by
