@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:25:00Z
-updated_at: 2026-12-23T03:00:00Z
+updated_at: 2026-12-23T04:58:00Z
 parent: qou-g7f9
 ---
 
@@ -95,7 +95,10 @@ Local branches, only in git bundles in the project files, `borel-rank-lean/`. No
   - `MathlibExt/`: `HomologyOfCycles`, `ResolutionHomology`, `FibrePowers`, `ResolutionComparison`, `ProductHomology`, `TorsionQuotient`, `TorsionIso`.
 - `bridge/slice18.bundle`: the step from the counts at the places to `HermitianSquares.unitaryInvariants`, on main.
 
-Axioms: propext, Classical.choice, Quot.sound. No sorry. KG check not run on these branches.
+  - A9 of the Milnor-Moore plan: `MathlibExt/SimplicialModuleHomology` (`SimplicialModule.exists_homologyMap_eq`, `exists_homology`).
+  - A11: `MathlibExt/PrimitiveElementary` (`KTheory.primitiveHomologyEquiv`): for n >= 2 the primitive parts of H_n(E(R); k) and H_n(GL(R); k) agree, every ring R, k a commutative semisimple Q-algebra. It rests on `KanComplex/GroupExtension` and `GroupExtensionHomology` (extensions with the same quotient), `HomologyConjugate` (`homologyMap_eq_of_conj`), `BlockEmbedding` (`exists_blockSum_conj`: block sums along two injections are conjugate on finite sets by an element of E(R)), `PrimitiveProduct`, `PrimitiveExtension`, `FreeSubgroupFiniteIndex`.
+
+Axioms: propext, Classical.choice, Quot.sound. No sorry. `kan-homology` at 91b50cc05c passes lint and the KG check; the strangler ratchet has not finished on it. KG and strangler were not run on slice 18.
 
 What is left:
 
