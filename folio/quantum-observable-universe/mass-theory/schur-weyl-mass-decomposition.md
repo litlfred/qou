@@ -13,7 +13,7 @@ $$
   \frac{\prod_{x \in \lambda} [2 + c(x)]_q}{[2]_q^{\,3A}\, H_q(\lambda)},
 $$
 
-*where $s_\lambda(q, q^{-1})$ is the Schur polynomial in the two variables $q, q^{-1}$, $H_q(\lambda) = \prod_{x \in \lambda} [h(x)]_q$ is the $q$-hook product, $c(x)$ and $h(x)$ are the content and the hook length of the cell $x$, $[m]_q = (q^m - q^{-m})/(q - q^{-1})$, and $\chi^\lambda$ is the Specht-module character. In particular $w_\lambda = 0$ for every $\lambda$ with three or more rows.*
+*where $s_\lambda(q, q^{-1})$ is the Schur polynomial in the two variables $q, q^{-1}$, $H_q(\lambda) = \prod_{x \in \lambda} [h(x)]_q$ is the $q$-hook product, $c(x)$ and $h(x)$ are the content and the hook length of the cell $x$, $[m]_q = (q^m - q^{-m})/(q - q^{-1})$, and $\chi^\lambda$ is the character of the irreducible $H_{3A}(q)$-module of shape $\lambda$. In particular $w_\lambda = 0$ for every $\lambda$ with three or more rows.*
 
 For a single nucleon ($A=1$), the $H_3(q)$ partitions $\{(3), (2,1), (1,1,1)\}$ correspond to the symmetric, standard, and antisymmetric Wedderburn blocks. The weights are $w_{(3)} = [4]_q/[2]_q^3$, $w_{(2,1)} = [2]_q/[2]_q^3$ and $w_{(1,1,1)} = 0$, so the Markov trace sees the symmetric and standard blocks but gives the antisymmetric block zero weight. The weights therefore do not by themselves recover the three-parameter Wedderburn mass formula: its antisymmetric parameter is invisible to $\mathrm{tr}_M$.
 

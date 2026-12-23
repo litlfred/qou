@@ -15,8 +15,6 @@ export default proposition({
       "computations/jonquiere-cyclotomic-general.witness.json",
     status: "verified",
   },
-  tracking: ["qou-r5wd"],
-  provedIn: { cite: "lewin1981", locator: "Jonquière's inversion relation for Li_n(z), evaluated at z = ζ_K" },
   cites: ["lewin1981", "bloch2000", "zagier1986"],
   tags: [
     "jonquiere-inversion",
@@ -31,6 +29,7 @@ export default proposition({
   ],
   uses: ["prop:cyclotomic-trilog-imaginary-closed-form"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "The written proof now derives the formula from the Fourier series of the Bernoulli polynomials, as the Lean proof does, so `provedIn` is removed; Lewin stays cited for the name of the relation." },
     { kind: "status", date: "2026-12-15", body: "`lean.ref` now points at `jonquiere_tate_rationality_complex` (`QOU/Transcendental/BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean`), which proves the displayed inversion formula over $\\mathbb{C}$ for $n \\ge 2$, $K \\ge 2$, with $\\mathrm{Li}_n$ the series, from Mathlib's Fourier series of the Bernoulli polynomials; no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only. The Beilinson-regulator reading is still not formalised. Bean qou-r5wd." },
     { kind: "status", date: "2026-12-08", body: "The displayed inversion formula is Jonquière's, proved in Lewin's monograph; this paper cites it (`provedIn`) and draws the Tate-rationality reading from it." },
     {

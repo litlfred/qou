@@ -1,19 +1,9 @@
-By input (C), stated as [a conjecture](#conj:bond-order-eq-jet-degree) and assumed here,
-the binding is the body-order series,
-$B(K)=\sum_{n}\,(\text{$n$-body term})$. By the conditional input (B), each
-body term factors as $B_n = m_e\,a_D^{(n)}$. Substituting and pulling the
-common scale $m_e$ out of the (finite) sum,
+The two inputs do different jobs: (C) says the binding is a sum over body orders, and (B) says every term of that sum carries the same factor $m_e$. A common factor of a finite sum can be taken outside it, and nothing more is needed for the first formula.
+
+By (C), $B(K)=\sum_{n} B_n$, a finite sum. By (B), $B_n = m_e\,a_D^{(n)}$ for each $n$. Hence
 
 $$
 B(K) \;=\; \sum_n B_n \;=\; \sum_n m_e\,a_D^{(n)} \;=\; m_e\sum_n a_D^{(n)} .
 $$
 
-Rewriting each period through the residue form
-([The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum)) gives the second
-displayed equality of the statement; the growth law of the $a_D^{(n)}$ is the
-solution of the $q$-difference recurrence
-([The binding generating function's q-difference equation gives a depth-d recurrence](#prop:binding-genfun-qdifference)). Given
-(C) and (B), the closed form of
-[Binding closure, conditional on the per-term mass identity](#thm:binding-closure-conditional)
-follows by distributing the factor over the finite sum and comparing the
-sums termwise; the result is conditional exactly on inputs (C) and (B). $\qquad\blacksquare$
+For the second formula, each $\gamma_n$ bounds a region containing exactly the poles in $E_n$, so [the residue form of the period](#prop:sw-period-residue-sum) gives $a_D^{(n)} = 2\pi i\sum_{p\in E_n}\mathrm{Res}_p\,\lambda_{\mathrm{SW}}^{(n)}$. Substituting this into the first formula term by term gives the second. $\qquad\blacksquare$
