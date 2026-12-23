@@ -138,7 +138,7 @@ theorem edgeSystem_arcs (hK : 0 < K) (hB : B.Distinct) {M : ℕ} (hM : 0 < M)
       (1 - u) • B.stripS i + u • B.stripT i ≠ (1 - u') • w q j + u' • w q (j + 1))
     (h0 : ∀ q, w q 0 = arcPt (-lvl q) (B.x (Fin.last K), 0))
     (h1 : ∀ q, w q M = arcPt (-lvl q) (0, 0)) :
-    EdgeSystem (Sum.elim B.stripS fun i : Fin n × Fin M => w i.1 i.2)
+    EdgeSystem ℝ (Sum.elim B.stripS fun i : Fin n × Fin M => w i.1 i.2)
       (Sum.elim B.stripT fun i : Fin n × Fin M => w i.1 (i.2 + 1)) := by
   refine edgeSystem_strandsArcs hM (B.strip_inj hB) hW hA (fun i => ?_) (fun i => ?_)
     (fun q => ?_) (fun q => ?_)
@@ -182,7 +182,7 @@ lemma rotV_flat {m H t a : ℝ} (hH : 0 < H) {j : ℕ} (hj : j < 5) (u : ℝ) :
 
 lemma edgeSystem_rot (hK : 0 < K) (hB : B.Distinct) {H : ℝ} (hH0 : 0 < H)
     (hH : ∀ p j, (B.pos p j).2 < H) (t : ℝ) :
-    EdgeSystem (Sum.elim B.stripS
+    EdgeSystem ℝ (Sum.elim B.stripS
         fun i : Fin n × Fin 5 => rotV (B.x (Fin.last K)) H t (lvl i.1) i.2)
       (Sum.elim B.stripT
         fun i : Fin n × Fin 5 => rotV (B.x (Fin.last K)) H t (lvl i.1) (i.2 + 1)) := by
@@ -283,7 +283,7 @@ theorem edgeSystem_side (hK : 0 < K) (hB : B.Distinct) {H : ℝ} (hH : ∀ p j, 
     (hA : ∀ q, ∀ j < M, ∀ u ∈ Ico (0 : ℝ) 1, ∀ x z, 0 ≤ x → x < B.x (Fin.last K) → z < H →
       (x = 0 → z = 0) → (1 - u) • a q j + u • a q (j + 1) ≠ (x, z))
     (h0 : ∀ q, a q 0 = (B.x (Fin.last K), 0)) (h1 : ∀ q, a q M = (0, 0)) :
-    EdgeSystem (B.sideS M a) (B.sideT M a) := by
+    EdgeSystem ℝ (B.sideS M a) (B.sideT M a) := by
   refine edgeSystem_arcs (w := fun q j => arcPt (-lvl q) (a q j)) hK hB hM ?_ ?_
     (fun q => congrArg (arcPt _) (h0 q))
     (fun q => congrArg (arcPt _) (h1 q))
@@ -301,7 +301,7 @@ theorem edgeSystem_side (hK : 0 < K) (hB : B.Distinct) {H : ℝ} (hH : ∀ p j, 
 lemma edgeSystem_side₅ (hK : 0 < K) (hB : B.Distinct) {H : ℝ} (hH : ∀ p j, (B.pos p j).2 < H)
     {T δ α δ' α' : Fin n → ℝ} (hT : ∀ q, H ≤ T q)
     (h : ∀ q, ArcOK 0 (B.x (Fin.last K)) (T q) (δ q) (α q) (δ' q) (α' q)) :
-    EdgeSystem
+    EdgeSystem ℝ
       (B.sideS 5 fun q => arc₅ 0 (B.x (Fin.last K)) (T q) (δ q) (α q) (δ' q) (α' q))
       (B.sideT 5 fun q => arc₅ 0 (B.x (Fin.last K)) (T q) (δ q) (α q) (δ' q) (α' q)) :=
   edgeSystem_side hK hB hH (by norm_num) (fun q => arc₅_pathInj (h q))
@@ -314,7 +314,7 @@ lemma x_last_pos (hK : 0 < K) : 0 < B.x (Fin.last K) := by
 
 lemma edgeSystem_side₃ (hK : 0 < K) (hB : B.Distinct) {H : ℝ} (hH0 : 0 < H)
     (hH : ∀ p j, (B.pos p j).2 < H) :
-    EdgeSystem (B.sideS 3 fun _ => arc₃ 0 (B.x (Fin.last K)) H)
+    EdgeSystem ℝ (B.sideS 3 fun _ => arc₃ 0 (B.x (Fin.last K)) H)
       (B.sideT 3 fun _ => arc₃ 0 (B.x (Fin.last K)) H) :=
   edgeSystem_side hK hB hH (by norm_num) (fun _ => arc₃_pathInj (x_last_pos hK) hH0)
     (fun _ _ hj _ hu _ _ hx hx' hz h0 => arc₃_avoid (x_last_pos hK) hH0 hj hu hx hx' hz h0)
