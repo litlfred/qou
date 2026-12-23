@@ -1,0 +1,7 @@
+The [count of fixed flags](#prop:nilpotent-fixed-flag-count) and (1) give two leading terms for the same numbers. They must agree as $q\to\infty$, so $d_x=n(\mu)$ and $\dim H_x=f^\mu=\dim S^\mu$.
+
+Next, which flags in (2) exist? From $(x-1)U_j\subseteq U_{j+1}$ we get $(x-1)^jk^n\subseteq U_j$, so $\nu'_0+\dots+\nu'_{j-1}\le\mu'_0+\dots+\mu'_{j-1}$ for all $j$. The function $\sum_j\binom{\nu'_j}{2}$ is strictly convex, so this forces $n(\nu)\le n(\mu)$, with equality only for $\nu=\mu$. For $\nu=\mu$ the inclusions are equalities and there is exactly one flag, $U_j=(x-1)^jk^n$. By (2), $H_x$ has a line of sign vectors for the columns of $\mu$, and none for the columns of any other $\nu$ with $n(\nu)\ge n(\mu)$.
+
+Take a sign vector $v\ne0$ for the columns of $\mu$. By Maschke's theorem $v$ has a non-zero image in some irreducible quotient of $H_x$, and this quotient is a Specht module $S^\nu$. Its image is a sign vector in $S^\nu$ for the columns of $\mu$, and such a vector exists only if $\mu$ dominates $\nu$; then $n(\nu)\ge n(\mu)$, with equality only for $\nu=\mu$. But $S^\nu$ contains the polytabloid, a sign vector for the columns of $\nu$, and averaging over the Young subgroup lifts it to $H_x$. By the previous paragraph $\nu=\mu$. So $H_x$ maps onto $S^\mu$, and the dimensions are equal.
+
+For the last sentence: Specht modules of different shapes are not isomorphic and exhaust the irreducible representations; two unipotents of the same Jordan type are conjugate; and every type occurs. $\square$
