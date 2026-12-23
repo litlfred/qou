@@ -20,7 +20,7 @@ Lean, in [`QOU/Nuclear/ClosedLayer/`](../../folio/quantum-observable-universe/le
 
 **Still chosen in N44:** the split between the tetrahedral and the octahedral factor. The existing theorems show that it is free.
 
-Proposed wording: replace "(class counts matching the corpus layer formulas, checked by enumeration for `n ≤ 6`)" by "(class counts proved for every `n`)".
+New wording (owner card 2026-12-23): replace "(class counts matching the corpus layer formulas, checked by enumeration for `n ≤ 6`)" by "(class counts proved for every `n`)".
 
 ## Every active row on 2026-12-23
 

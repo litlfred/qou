@@ -34,7 +34,7 @@ The metric in the last five rows is any central one that no non-zero scalar kill
 3. **That `V` is the left-invariant part of Heckenberger and Schmüdgen's `Γ_1(u)`** in their basis, and that the central metric is the member `β = -q⁴α` of their family. This is the exact computation of the 2026-12-18 audit.
 4. **The choice itself:** Heckenberger–Schmüdgen's condition over Bhowmick–Mukhopadhyay's, and the soldering of the curvature in `R_∫`.
 
-## Proposed wording for the N28 row
+## New wording of the N28 row (owner card 2026-12-23)
 
 Old sentence:
 
