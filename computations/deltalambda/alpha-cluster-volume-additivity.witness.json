@@ -2,45 +2,45 @@
  "computation": "alpha-cluster-volume-additivity",
  "description": "A>=5 atom->knot rule constraint quantification + alpha-cluster volume-additivity test: exact AME2020 back-outs, supra-linearity of the linear-chain cluster measure C(A+1,3) vs linear B, the p^Z n^N ordering gap (unassigned ppp/nnn carriers), and zero-fit additivity predictions for 6Li/7Li/8Be/9Be/11B/12C/14N/16O/19F from A<=4 cluster values. Research-queue item research-atom-to-knot-rule-A5plus.",
  "audit_only": true,
- "computedAt": "2026-12-19T12:43:27.231083+00:00",
+ "computedAt": "2026-12-23T03:02:01.192096+00:00",
  "engine": "mpmath",
  "inputs": {
   "m_e_MeV": {
-   "value": 0.51099895069,
+   "value": "0.510998950690000000000000000000000000000000000000000000000000",
    "source": "codata_constants.M_E_MEV (CODATA 2022, CAL-1)"
   },
   "AME2020": {
    "source": "qou-mass/src/qou_mass/data/ame2020.json via _ame_binding_mev (validation-only)",
    "binding_MeV": {
-    "d": 2.2245662,
-    "t": 8.4817962,
-    "3He": 7.71804132,
-    "4He": 28.2956624,
-    "6Li": 31.9939872,
-    "7Li": 39.2450807,
-    "8Be": 56.4994848,
-    "9Be": 58.1640237,
-    "11B": 76.2050553,
-    "12C": 92.1617352,
-    "14N": 104.6586072,
-    "16O": 127.6193152,
-    "19F": 147.8013648
+    "d": "2.22456620000000000000000000000000000000000000000000000000000",
+    "t": "8.48179620000000000000000000000000000000000000000000000000000",
+    "3He": "7.71804132000000000000000000000000000000000000000000000000000",
+    "4He": "28.2956624000000000000000000000000000000000000000000000000000",
+    "6Li": "31.9939872000000000000000000000000000000000000000000000000000",
+    "7Li": "39.2450807000000000000000000000000000000000000000000000000000",
+    "8Be": "56.4994848000000000000000000000000000000000000000000000000000",
+    "9Be": "58.1640237000000000000000000000000000000000000000000000000000",
+    "11B": "76.2050553000000000000000000000000000000000000000000000000000",
+    "12C": "92.1617352000000000000000000000000000000000000000000000000000",
+    "14N": "104.658607200000000000000000000000000000000000000000000000000",
+    "16O": "127.619315200000000000000000000000000000000000000000000000000",
+    "19F": "147.801364800000000000000000000000000000000000000000000000000"
    }
   },
   "Vol_L6a4_ppn": {
-   "value": 7.327724753417752,
+   "value": "7.32772475341775212043682811945907288619319499425337707413198",
    "source": "binding-link-volumes.witness.json (deprecated volume-search ID)"
   },
   "Vol_8_11_pnn": {
-   "value": 8.286316817806593,
+   "value": "8.28631681780659258812682479775116716294874424541110000000000",
    "source": "binding-link-volumes.witness.json (deprecated volume-search ID)"
   },
   "Vol_2body": {
-   "value": 0.0,
+   "value": 0,
    "source": "Hopf link non-hyperbolic (KMM convention)"
   },
   "Vol4_AME_implied_GUARDED": {
-   "value": 8.048382268684042,
+   "value": "8.04838226868404238045647078591161179404502599835493971061145",
    "guard": "AME-implied, not derived; conditional everywhere used"
   }
  },
@@ -50,32 +50,32 @@
    "t": {
     "A": 3,
     "cluster_measure": 4,
-    "avg_vol_required": 4.149615272471236
+    "avg_vol_required": "4.14961527247123592327312455914350519544312452137963117193891"
    },
    "4He": {
     "A": 4,
     "cluster_measure": 10,
-    "avg_vol_required": 5.537322994850082
+    "avg_vol_required": "5.53732299485008165584967181921553154804189564743937732800983"
    },
    "6Li": {
     "A": 6,
     "cluster_measure": 35,
-    "avg_vol_required": 1.7888763152364116
+    "avg_vol_required": "1.78887631523641162567335212388476930240171566173045207510894"
    },
    "7Li": {
     "A": 7,
     "cluster_measure": 56,
-    "avg_vol_required": 1.3714411968042313
+    "avg_vol_required": "1.37144119680423134764774050929666107647638778363691829364919"
    },
    "12C": {
     "A": 12,
     "cluster_measure": 286,
-    "avg_vol_required": 0.630615442429979
+    "avg_vol_required": "0.630615442429978995754658835013094986732037489559466810711330"
    },
    "16O": {
     "A": 16,
     "cluster_measure": 680,
-    "avg_vol_required": 0.3672717199829751
+    "avg_vol_required": "0.367271719982975068574269194926781603149587661470599053890064"
    }
   },
   "strictly_decreasing_from_A4": true
@@ -89,16 +89,16 @@
   "n3_partial_sum_brackets": {
    "6Li": {
     "n3_clusters": 4,
-    "B_n3_lo": 29.955677279532882,
-    "B_n3_hi": 33.87439359187255,
-    "B_AME": 31.9939872,
+    "B_n3_lo": "29.9556772795328825980939333878037777219596194454562901189628",
+    "B_n3_hi": "33.8743935918725497591771105943385431359167404452659835814293",
+    "B_AME": "31.9939872000000000000000000000000000000000000000000000000000",
     "AME_inside_bracket": true
    },
    "7Li": {
     "n3_clusters": 5,
-    "B_n3_lo": 37.4445965994161,
-    "B_n3_hi": 42.342991989840684,
-    "B_AME": 39.2450807,
+    "B_n3_lo": "37.4445965994161032476174167347547221524495243068203626487035",
+    "B_n3_hi": "42.3429919898406871989713882429231789198959255565824794767866",
+    "B_AME": "39.2450807000000000000000000000000000000000000000000000000000",
     "AME_inside_bracket": true
    }
   }
@@ -109,36 +109,36 @@
     "4He",
     "d"
    ],
-   "B_add_MeV": 30.5202286,
-   "B_AME_MeV": 31.9939872,
-   "rel_err": -0.04606361160262013,
-   "deficit_MeV": 1.4737586,
+   "B_add_MeV": "30.5202286000000000000000000000000000000000000000000000000000",
+   "B_AME_MeV": "31.9939872000000000000000000000000000000000000000000000000000",
+   "rel_err": "-0.0460636116026201323228634660452699062153778695016793655527874",
+   "deficit_MeV": "1.47375860000000000000000000000000000000000000000000000000000",
    "n_intercluster_bonds": 1,
-   "implied_vol_per_bond_GUARDED": 2.8840736326561713
+   "implied_vol_per_bond_GUARDED": "2.88407363265617119852641942418232091732125587938748884556932"
   },
   "7Li": {
    "pieces": [
     "4He",
     "t"
    ],
-   "B_add_MeV": 36.7774586,
-   "B_AME_MeV": 39.2450807,
-   "rel_err": -0.06287723342609919,
-   "deficit_MeV": 2.4676221,
+   "B_add_MeV": "36.7774586000000000000000000000000000000000000000000000000000",
+   "B_AME_MeV": "39.2450807000000000000000000000000000000000000000000000000000",
+   "rel_err": "-0.0628772334260991849610338551297717168409339007933292388413919",
+   "deficit_MeV": "2.46762210000000000000000000000000000000000000000000000000000",
    "n_intercluster_bonds": 1,
-   "implied_vol_per_bond_GUARDED": 4.829015982651195
+   "implied_vol_per_bond_GUARDED": "4.82901598265119521668425209188368402048626132375512647650051"
   },
   "8Be": {
    "pieces": [
     "4He",
     "4He"
    ],
-   "B_add_MeV": 56.5913248,
-   "B_AME_MeV": 56.4994848,
-   "rel_err": 0.0016255015479362388,
-   "deficit_MeV": -0.09184,
+   "B_add_MeV": "56.5913248000000000000000000000000000000000000000000000000000",
+   "B_AME_MeV": "56.4994848000000000000000000000000000000000000000000000000000",
+   "rel_err": "0.00162550154793623888053577437222931986806364648479060113482663",
+   "deficit_MeV": "-0.0918400000000000000000000000000000000000000000000000000000000",
    "n_intercluster_bonds": 1,
-   "implied_vol_per_bond_GUARDED": -0.1797263964553915
+   "implied_vol_per_bond_GUARDED": "-0.179726396455391515864719201582202372251998488736857566481435"
   },
   "9Be": {
    "pieces": [
@@ -146,12 +146,12 @@
     "4He",
     "n"
    ],
-   "B_add_MeV": 56.5913248,
-   "B_AME_MeV": 58.1640237,
-   "rel_err": -0.02703903203312944,
-   "deficit_MeV": 1.5726989,
+   "B_add_MeV": "56.5913248000000000000000000000000000000000000000000000000000",
+   "B_AME_MeV": "58.1640237000000000000000000000000000000000000000000000000000",
+   "rel_err": "-0.0270390320331294411462802563984238250009515761888392188382937",
+   "deficit_MeV": "1.57269890000000000000000000000000000000000000000000000000000",
    "n_intercluster_bonds": 2,
-   "implied_vol_per_bond_GUARDED": 1.5388474847907128
+   "implied_vol_per_bond_GUARDED": "1.53884748479071284881193617779403272222402300761170668696662"
   },
   "11B": {
    "pieces": [
@@ -159,12 +159,12 @@
     "4He",
     "t"
    ],
-   "B_add_MeV": 65.073121,
-   "B_AME_MeV": 76.2050553,
-   "rel_err": -0.1460786854123574,
-   "deficit_MeV": 11.1319343,
+   "B_add_MeV": "65.0731210000000000000000000000000000000000000000000000000000",
+   "B_AME_MeV": "76.2050553000000000000000000000000000000000000000000000000000",
+   "rel_err": "-0.146078685412357413511384198155683249008809524477833427935325",
+   "deficit_MeV": "11.1319343000000000000000000000000000000000000000000000000000",
    "n_intercluster_bonds": 2,
-   "implied_vol_per_bond_GUARDED": 10.892325987136168
+   "implied_vol_per_bond_GUARDED": "10.8923259871361674400232025259229794055607045966789439162087"
   },
   "12C": {
    "pieces": [
@@ -172,12 +172,12 @@
     "4He",
     "4He"
    ],
-   "B_add_MeV": 84.8869872,
-   "B_AME_MeV": 92.1617352,
-   "rel_err": -0.07893458151816568,
-   "deficit_MeV": 7.274748,
+   "B_add_MeV": "84.8869872000000000000000000000000000000000000000000000000000",
+   "B_AME_MeV": "92.1617352000000000000000000000000000000000000000000000000000",
+   "rel_err": "-0.0789345815181656866200149408645248684510445285105699702581121",
+   "deficit_MeV": "7.27474800000000000000000000000000000000000000000000000000000",
    "n_intercluster_bonds": 2,
-   "implied_vol_per_bond_GUARDED": 7.1181633447357715
+   "implied_vol_per_bond_GUARDED": "7.11816334473577155517113611863960988205292629541309401157275"
   },
   "14N": {
    "pieces": [
@@ -186,12 +186,12 @@
     "4He",
     "d"
    ],
-   "B_add_MeV": 87.1115534,
-   "B_AME_MeV": 104.6586072,
-   "rel_err": -0.16765992085551087,
-   "deficit_MeV": 17.5470538,
+   "B_add_MeV": "87.1115534000000000000000000000000000000000000000000000000000",
+   "B_AME_MeV": "104.658607200000000000000000000000000000000000000000000000000",
+   "rel_err": "-0.167659920855510869057313424671678604184596868971136088270053",
+   "deficit_MeV": "17.5470538000000000000000000000000000000000000000000000000000",
    "n_intercluster_bonds": 3,
-   "implied_vol_per_bond_GUARDED": 11.446242551839736
+   "implied_vol_per_bond_GUARDED": "11.4462425518397366033020519456153823620551852474750789851438"
   },
   "16O": {
    "pieces": [
@@ -200,12 +200,12 @@
     "4He",
     "4He"
    ],
-   "B_add_MeV": 113.1826496,
-   "B_AME_MeV": 127.6193152,
-   "rel_err": -0.1131228887835311,
-   "deficit_MeV": 14.4366656,
+   "B_add_MeV": "113.182649600000000000000000000000000000000000000000000000000",
+   "B_AME_MeV": "127.619315200000000000000000000000000000000000000000000000000",
+   "rel_err": "-0.113122888783531099844046177737208230999816554414484117213003",
+   "deficit_MeV": "14.4366656000000000000000000000000000000000000000000000000000",
    "n_intercluster_bonds": 3,
-   "implied_vol_per_bond_GUARDED": 9.417283264806594
+   "implied_vol_per_bond_GUARDED": "9.41728326480659346550539326053007607334792796747742117495006"
   },
   "19F": {
    "pieces": [
@@ -215,24 +215,24 @@
     "4He",
     "t"
    ],
-   "B_add_MeV": 121.6644458,
-   "B_AME_MeV": 147.8013648,
-   "rel_err": -0.17683814378417703,
-   "deficit_MeV": 26.136919,
+   "B_add_MeV": "121.664445800000000000000000000000000000000000000000000000000",
+   "B_AME_MeV": "147.801364800000000000000000000000000000000000000000000000000",
+   "rel_err": "-0.176838143784177018641440853596231474041165281580674551389528",
+   "deficit_MeV": "26.1369190000000000000000000000000000000000000000000000000000",
    "n_intercluster_bonds": 4,
-   "implied_vol_per_bond_GUARDED": 12.78716862564366
+   "implied_vol_per_bond_GUARDED": "12.7871686256436606147740111321284169347733342994274241334450"
   }
  },
  "tower_level_conditional": {
   "6Li": {
-   "B_pred_MeV": 28.2956624,
+   "B_pred_MeV": "28.2956624000000000000000000000000000000000000000000000000000",
    "note": "alpha(conditional) + d(Hopf, Vol=0)",
-   "rel_err": -0.11559437018215722
+   "rel_err": "-0.115594370182157227343017753035795425960537985087397922069557"
   },
   "7Li": {
-   "B_pred_MeV": 36.764260797968134,
+   "B_pred_MeV": "36.7642607979681374397942776485846357839791851113164958953573",
    "note": "alpha(conditional) + t(m_e\u00b72\u00b7Vol(8_11))",
-   "rel_err": -0.06321352530769203
+   "rel_err": "-0.0632135253076919411253936433214001319666241605838640587797971"
   }
  },
  "verdict": "Scope-(a) constraint analysis for the A>=5 atom->knot rule. (1) The untruncated linear-chain tower is excluded by arithmetic at A>=5 unless Vol_n collapses (required avg volume falls 5.54 -> 1.79 from A=4 to A=6 vs the 7.3-8.3 corpus 3-carriers); with the \u2074He census-gap negative, the single-volume linear-chain reading does not extend. (2) The p^Z n^N ordering leaves ppp/nnn 3-carriers unassigned at A>=5 \u2014 the rule is underdetermined even at n=3 \u2014 though the bracketed n<=3 layer alone spans AME at A=6,7. (3) ALPHA-CLUSTER ADDITIVITY (zero fit, AME-level clusters): the 2-alpha anchor 8Be reproduces AME to +0.16%; one-bond composites undershoot mildly (6Li -4.61%, 7Li -6.29%, 9Be -2.70%); multi-bond composites degrade (11B -14.6%, 14N -16.8%, 19F -17.7%). Additivity is a consistent LOWER BOUND (all deficits > 0 except the famously 2alpha-unbound 8Be) whose deficit is the inter-cluster bond term; the implied per-bond volumes (2.9 -> 12.8, guarded) are NON-CONSTANT, so the missing term is not one universal volume. This constrains the composite rule class as-is; it does not exclude the composite ingredient (permanence principle: the cluster pieces are structurally exact lower-bound contributions). The principled route to the actual A>=5 links remains the R5-full SDP canonical knot-ID (conj:canonical-knot-id-sdp, #604), which must first resolve its own A<=3 anchor non-confirmation. Nothing wired; no fit; every use of Vol4=8.048 is conditional/AME-implied.",
@@ -277,11 +277,11 @@
  ],
  "allPassed": true,
  "scriptFile": "alpha_cluster_volume_additivity_probe.py",
- "scriptHash": "ec6f039694a3",
- "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
- "commitSha": "73e7b2f19dfa32d37a5479bacc3721d0e4f29b18",
+ "scriptHash": "758aa1ae6528",
+ "scriptCommitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
+ "commitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
  "durationMs": 0,
- "engineVersion": "mpmath 1.4.1",
+ "engineVersion": "mpmath 1.3.0",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

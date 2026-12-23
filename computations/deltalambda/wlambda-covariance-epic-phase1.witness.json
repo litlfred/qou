@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:59:56.936197+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:02:20.017001+00:00",
+  "commitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
   "assertions": [
     {
       "name": "covariance_epic_phase1_two_routes_eliminated",
@@ -14,29 +14,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 17,
   "computation": "wlambda-covariance-epic-phase1",
   "scriptFile": "wlambda_covariance_epic_phase1.py",
-  "scriptHash": "0d3831c36387",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "1ba34528f263",
+  "scriptCommitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -54,13 +49,13 @@
     "beta_monotonicity_violations_4to5": [
       [
         4,
-        5.733333333333333,
-        5.7846153846153845
+        "5.73333333333333333333333333333333333333333333333333333333333",
+        "5.78461538461538461538461538461538461538461538461538461538462"
       ],
       [
         8,
-        26.386267083339334,
-        26.397864068283315
+        "26.3862670833393338037702155849018563055343538933452382666801",
+        "26.3978640682833165466668785821132767288776990778093375028681"
       ]
     ],
     "cov_seq_head": [
