@@ -11,7 +11,7 @@ Then there is a $\sigma^m$-derivation $D$ with $D=\delta$ on $A$ and $D=D_0$ on 
 $$
 (u,v)\mapsto(\sigma^m(x)\wedge u+D_0(x)\wedge v,\ x\wedge v).
 $$
-By the third condition this operator is $A$-linear, by the second it depends $A$-linearly on $x$, and by the fourth its square is zero. The universal property of the exterior algebra then gives an action of $B$ on $B\times B$, and $D(w)$ is the first component of $w\cdot(0,1)$.
+By the third condition this operator is $A$-linear, by the second it depends $A$-linearly on $x$, and by the fourth its square is zero. The universal property of the exterior algebra then gives an action of $B$ on $B\times B$, and $D(w)$ is defined as the first component of $w\cdot(0,1)$. By induction on the number of factors, $w\cdot(u,v)=(\sigma^m(w)\wedge u+D(w)\wedge v,\ w\wedge v)$. Applied to $v\cdot(w\cdot(0,1))=(v\wedge w)\cdot(0,1)$, this says that $D$ is a $\sigma^m$-derivation.
 
 *The Lie derivative.* For $x\in L$ the values $f\mapsto\rho(x)(f)$ and $y\mapsto[x,y]$ satisfy the four conditions with $m=0$. The second one is the rule for $[x,f\,y]$, and the fourth is $y\wedge[x,y]+[x,y]\wedge y=0$. This gives a derivation $L_x$ of $B$, which preserves degrees. It is additive in $x$, and
 $$
