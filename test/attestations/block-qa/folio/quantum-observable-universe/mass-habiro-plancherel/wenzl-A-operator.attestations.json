@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/wenzl-A-operator",
-    "path": "folio/quantum-observable-universe/mass-theory/wenzl-A-operator"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/wenzl-A-operator",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/wenzl-A-operator"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
