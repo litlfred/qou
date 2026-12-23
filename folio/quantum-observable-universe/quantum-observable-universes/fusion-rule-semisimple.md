@@ -2,7 +2,7 @@ Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:q
 $$
   e = \eta \circ \epsilon \in \operatorname{End}_{\mathbf C}(V_0 \otimes V_0)
 $$
-for the cup–cap. Assume that $\delta$ and the next two Chebyshev values $\delta^2 - 1$ and $\delta^3 - 2\delta$ are units, that the transcription $\tau$ is faithful on $\operatorname{End}(V_0 \otimes V_0)$, and that every transcribed endomorphism, acting on $\tau(V_0 \otimes V_0) = V \otimes V$, commutes with the coaction of the coend Hopf algebra $H$ of the transcription $\tau$. Then
+for the cup–cap. Assume that $\delta = -(q + q^{-1})$ for a unit $q \in R$, that $\delta$ is a unit, that the transcription $\tau$ is faithful on $\operatorname{End}(V_0 \otimes V_0)$, and that every transcribed endomorphism, acting on $\tau(V_0 \otimes V_0) = V \otimes V$, commutes with the coaction of the coend Hopf algebra $H$ of the transcription $\tau$. Then
 $$
   \operatorname{End}_{\mathbf C}(V_0 \otimes V_0) \;\cong\; R \times R
 $$

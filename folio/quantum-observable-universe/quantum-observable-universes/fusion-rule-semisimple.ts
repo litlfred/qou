@@ -18,7 +18,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "Now over every commutative ring, where it was over an integral domain (owner 2026-12-23: 'If a proof is over a field, reprove COMMRING r'). The faithfulness of the Temperley–Lieb action on tensor powers (RTL.Inj.rho_linearIndependent, TLRectFibre.rhoM_injective, rhoF_faithful) needs only q to be a unit; the converse (BridgeAFusionSemisimple.isUnit_of_fusion) needs no hypothesis on the ring; 'the cup-cap is not a scalar' is replaced by 'no nonzero idempotent multiple of it is a scalar' (cupCap_not_scalar), which the monoidal fibre gives.",
+      body: "Now over every commutative ring, where it was over an integral domain (owner 2026-12-23: 'If a proof is over a field, reprove COMMRING r'). The faithfulness of the Temperley–Lieb action on tensor powers (RTL.Inj.rho_linearIndependent, TLRectFibre.rhoM_injective, rhoF_faithful) needs only q to be a unit; the converse (BridgeAFusionSemisimple.isUnit_of_fusion) needs no hypothesis on the ring; 'the cup-cap is not a scalar' is replaced by 'no nonzero idempotent multiple of it is a scalar' (cupCap_not_scalar), which the monoidal fibre gives. The hypotheses that δ² − 1 and δ³ − 2δ are units are gone: they were used only for fullness, which prop:temperley-lieb-comodule-maps now gives for every unit q.",
     },
     {
       kind: "note",
