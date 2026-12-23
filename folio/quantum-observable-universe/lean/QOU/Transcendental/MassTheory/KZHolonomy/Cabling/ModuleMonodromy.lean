@@ -89,7 +89,7 @@ theorem genFundOf_intertwine {d d' n n' : ℕ} (L : Tensor ℂ d (n + 1) →ₗ[
 /-! ### Modules at the points -/
 
 theorem isSplit_one (n : ℕ) : IsSplit (one : Fin n → (Fin 1 ↪ Fin n)) :=
-  ⟨fun x y h => Prod.ext h (Subsingleton.elim _ _), fun x => ⟨(x, 0), rfl⟩⟩
+  ⟨fun _ _ h => Prod.ext h (Subsingleton.elim _ _), fun x => ⟨(x, 0), rfl⟩⟩
 
 theorem isSplit_blockSites (m k : ℕ) : IsSplit (blockSites m k) := finProdFinEquiv.bijective
 
