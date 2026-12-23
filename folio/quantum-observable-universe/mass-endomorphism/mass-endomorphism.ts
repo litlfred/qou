@@ -107,6 +107,8 @@ export default chapter({
         "tetrahedral-net-symmetry",
         "quantum-six-j-identities",
         "quantum-six-j-identities-proof",
+        "quantum-six-j-q-racah",
+        "quantum-six-j-q-racah-proof",
         "categorical-mass-markov",
         "kz-connection-sl2",
         "categorical-mass-markov-proof",

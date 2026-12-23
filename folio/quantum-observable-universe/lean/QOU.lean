@@ -1310,7 +1310,9 @@ import MathlibExt.StraightDegree.Orientation
 import MathlibExt.SubdivisionDetection
 import MathlibExt.TorsionIso
 import MathlibExt.TorsionQuotient
+import MathlibExt.QuantumSixJ.QRacah
 import MathlibExt.QuantumSixJ.RacahPentagon
+import MathlibExt.QuantumSixJ.RacahRecurrence
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
