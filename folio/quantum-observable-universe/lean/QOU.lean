@@ -3340,6 +3340,8 @@ import QOU.BraidsAndKnots.GenBraid.Moves
 import QOU.BraidsAndKnots.GenBraid.TripStates
 import QOU.BraidsAndKnots.GenBraid.BraidRelation
 import QOU.BraidsAndKnots.GenBraid.BraidLink
+import BraidKnotOctonion.Topology.PL.Braiding.UnrollPassClosure
+import QOU.Transcendental.BraidKnotOctonion.Braiding.UnrollPassIsotopy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.CanonicalMuLtMirror
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.ChiralSignCanonical
