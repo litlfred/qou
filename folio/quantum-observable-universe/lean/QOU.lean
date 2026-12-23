@@ -82,6 +82,7 @@ import BraidKnotOctonion.HeckeWedderburnGeneral
 import BraidKnotOctonion.LevelOneKLRHecke
 import BraidKnotOctonion.ConfinementLevelOfBraids
 import MathlibExt.CrystalBase
+import MathlibExt.FoxCalculusClosedBraid
 import MathlibExt.KLR.Grading
 import BraidKnotOctonion.SeminormalIrreducibles
 import BraidKnotOctonion.HomflySkeinReference
@@ -1822,6 +1823,7 @@ import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T1RelationQuotientPresheaf
 import QOU.PreTranscription.T0EvaluationUnique
 import QOU.BringsSurface.BringQuadric
+import QOU.BringsSurface.LeptonAlexander
 import QOU.Core.VanDerPutReversatAlgebra
 import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts

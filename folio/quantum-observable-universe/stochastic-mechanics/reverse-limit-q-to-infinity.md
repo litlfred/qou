@@ -14,15 +14,15 @@ The main example has $R = \mathbb{Q}(q)$. Let $U_q(\mathfrak{g})$ be the quantis
 
 (a) If $b + a \le m'$, then $E^aF^{b+a}x$ is a unit times $F^bx$, because the factors are $[b+k+1][m'-b-k]$ with $0 \le k < a$. For $a > n$, $E^aF^nx = 0$.
 
-(b) $F^nx = 0$ for every $n > m'$. Some power of $F$ kills $x$. If $F^{n+1}x = 0$ with $n > m'$, then $0 = EF^{n+1}x = [n+1][m'-n]F^nx$, and the coefficient is a unit, so $F^nx = 0$. The same step works for $m' < 0$ and $n = 0$, where it gives $x = 0$.
+(b) $F^nx = 0$ for every $n > m'$. Some power of $F$ kills $x$. If $F^{n+1}x = 0$ with $n > m'$, then $0 = EF^{n+1}x = [n+1][m'-n]F^nx$, and the coefficient is a unit, so $F^nx = 0$.
 
-(c) Let $u$ have weight $m + 2n$ and $Eu = 0$. If $n + m < 0$, then $F^nu = 0$ by (b). If $n + m \ge 0$, then $E^nF^nu$ is a unit times $u$ by (a), so $F^nu = 0$ only for $u = 0$. So the last condition of the lemma says that $u_n = 0$ for $n + m < 0$.
+(c) Let $u$ have weight $m + 2n$ and $Eu = 0$. If $n + m < 0$, then $F^nu = 0$ by (b). If $n + m \ge 0$, then $E^nF^nu$ is a unit times $u$ by (a), so $F^nu = 0$ only for $u = 0$. So the last condition of the lemma says that $u_n = 0$ for $n + m < 0$. In this form the conditions on $(u_n)$ are linear.
 
-*Uniqueness.* By linearity it suffices to treat $v = 0$. If some $u_n$ is not zero, let $N$ be the largest such $n$. Applying $E^N$ to $\sum_n F^{(n)}u_n = 0$ kills the terms with $n < N$ by (a) and leaves a unit times $u_N$. So $u_N = 0$, a contradiction.
+*Uniqueness.* By linearity it suffices to treat $v = 0$. If some $u_n$ is not zero, let $N$ be the largest such $n$. By (c), $N + m \ge 0$. Applying $E^N$ to $\sum_n F^{(n)}u_n = 0$ kills the terms with $n < N$ by (a) and leaves a unit times $u_N$. So $u_N = 0$, a contradiction.
 
 *Existence for $m \ge 0$.* This is an induction on $N$ with $E^Nv = 0$. Let $E^{N+1}v = 0$. The vector $E^Nv$ has weight $m + 2N$ and is killed by $E$, and by (a) there is a multiple $u$ of it by a unit with $E^NF^{(N)}u = E^Nv$. Then $E^N$ kills $v - F^{(N)}u$, which has a decomposition by induction.
 
-*Existence for $m \le 0$.* Exchanging $E$ and $F$ changes the sign of the weights, so by the previous case $v = \sum_n E^{(n)}w_n$ with $w_n$ of weight $-\nu$, $\nu = 2n - m$, and $Fw_n = 0$. By (b) with $E$ and $F$ exchanged, $E^{\nu+1}w_n = 0$, so $x = E^\nu w_n$ has weight $\nu$ and is killed by $E$. By (a) with $E$ and $F$ exchanged, $F^{n-m}x = F^{n-m}E^{n+(n-m)}w_n$ is a unit times $E^nw_n$. So each term $E^{(n)}w_n$ is $F^{(n-m)}$ of a multiple of $x$, which is an expression of the required kind. $\square$
+*Existence for $m \le 0$.* Exchanging $E$ and $F$ changes the sign of the weights, so by the previous case $v = \sum_n E^{(n)}w_n$ with $w_n$ of weight $-\nu$, $\nu = 2n - m$, and $Fw_n = 0$. By (b) with $E$ and $F$ exchanged, $E^{\nu+1}w_n = 0$, so $x = E^\nu w_n$ has weight $\nu$ and is killed by $E$. By (a) with $E$ and $F$ exchanged, $F^{n-m}x = F^{n-m}E^{n+(n-m)}w_n$ is a unit times $E^nw_n$. So each term $E^{(n)}w_n$ is $F^{(n-m)}$ of a multiple of $x$, which is an expression of the required kind, and by (c) sums of such expressions are again of this kind. $\square$
 
 The *Kashiwara operators* are the linear maps $\tilde f_i, \tilde e_i$ on $M$ with
 $$
@@ -36,7 +36,7 @@ for $v \in M_\mu$ with the string decomposition of the lemma \cite{kashiwara1991
 - $B$ is a basis of $L/tL$ over $A/tA$ that consists of classes of weight vectors, and $\tilde e_i B$ and $\tilde f_i B$ are contained in $B \cup \{0\}$.
 - For $b, b' \in B$, $b' = \tilde f_i b$ if and only if $b = \tilde e_i b'$.
 
-For $R = \mathbb{Q}(q)$ write $A_0$ and $A_\infty$ for the rational functions in $q$ regular at $0$ and at $\infty$. The pair $(A_0, q)$ gives the crystal bases at $q = 0$, and $(A_\infty, q^{-1})$ gives the crystal bases at $q = \infty$. The map $f \mapsto \bar f$ sends $A_0$ onto $A_\infty$. For $V(\lambda)$ Kashiwara's theorem supplies a crystal base $(L(\lambda), B(\lambda))$ at $q = 0$ \cite{kashiwara1991}.
+For $R = \mathbb{Q}(q)$ write $A_0$ and $A_\infty$ for the rational functions in $q$ regular at $0$ and at $\infty$. The pair $(A_0, q)$ gives the crystal bases at $q = 0$, and $(A_\infty, q^{-1})$ gives the crystal bases at $q = \infty$. The map $f \mapsto \bar f$ sends $A_0$ onto $A_\infty$, because $f(q)$ is regular at $0$ exactly when $f(q^{-1})$ is regular at $\infty$. For $V(\lambda)$ Kashiwara's theorem supplies a crystal base $(L(\lambda), B(\lambda))$ at $q = 0$ \cite{kashiwara1991}.
 
 **Definition.** The **reverse crystal** of a crystal base $(L, B)$ is the pair $(L^\infty, B^\infty) = (\psi L, \psi B)$, where $\psi B$ is read in $\psi L / \bar t\,\psi L$.
 
@@ -54,7 +54,7 @@ The remaining conditions on $(\psi L, \psi B)$ are the images under $\psi$ of th
 
 **Cited background.** That $V(\lambda)$ has a bar involution and a crystal base at $q = 0$ is Lusztig's and Kashiwara's theorem. It supplies the main example, and the proposition does not use it.
 
-**The Hecke-algebra fragment.** The same duality holds for the Hecke algebra: an isomorphism of $0$-Hecke algebras intertwines the $q \to 0$ and $q \to \infty$ specialisations.
+**The Hecke-algebra fragment.** The Hecke algebra has a similar duality. Let its generators $T_i$ satisfy the braid relations and $(T_i - q)(T_i + 1) = 0$. The elements $X_i = -q^{-1}T_i$ satisfy the braid relations too, because both sides of each relation are multiplied by the same power of $-q^{-1}$, and $(T_i - q)(T_i + 1) = q^2 (X_i + 1)(X_i - q^{-1})$, so $(X_i - q^{-1})(X_i + 1) = 0$. So the $X_i$ present the Hecke algebra at the parameter $q^{-1}$. At $q = 0$ the $T_i$, and at $q^{-1} = 0$ the $X_i$, satisfy the relations of the $0$-Hecke algebra.
 
 **The four canonical limits of $H_n(q)$**
 
@@ -65,7 +65,7 @@ The remaining conditions on $(\psi L, \psi B)$ are the images under $\psi$ of th
 | **$q \to 0$** (Kashiwara) | crystal basis, 0-Hecke quotient | bar-paired with $q \to \infty$ (this proposition) |
 | **$q \to \infty$** (reverse limit) | reverse crystal | bar-paired with $q \to 0$ |
 
-**Significance**
+**Interpretation.** This paragraph is a reading within the framework, not a consequence of the proposition.
 
 If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), antimatter corresponds to reverse-crystal fixed points (at $q \to \infty$), and the bar involution swaps them. This gives a structural source for matter-antimatter conjugation orthogonal to the colour-tube charge-conjugation action of [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../nuclear-interactions/c-from-color-flavor-swap.md).
 
