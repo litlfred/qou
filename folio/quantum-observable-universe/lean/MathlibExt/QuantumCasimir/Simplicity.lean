@@ -47,32 +47,36 @@ lemma ht_rt {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) (w : Li
     have := hht i
     rw [rt_cons, map_add, List.length_cons]; push_cast; omega
 
-/-- Long words act by `0`. -/
-lemma exists_bound {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) :
-    ∃ N, ∀ n, N ≤ n → ∀ x ∈ Len A I n, ρ.fw x = 0 ∧ ρ.ew x = 0 := by
+/-- Long words lead out of the set of weights. -/
+lemma exists_weight_bound {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) :
+    ∃ N, ∀ w : List I, N ≤ w.length → ∀ μ, ρ.P μ = 0 ∨ ρ.P (μ + rt a w) = 0 := by
   obtain ⟨B, hB⟩ := (ρ.S.image fun μ => |ht μ|).exists_le
   have hB' : ∀ μ ∈ ρ.S, |ht μ| ≤ B := fun μ hμ =>
     hB _ (Finset.mem_image_of_mem (fun μ => |ht μ|) hμ)
-  have key : ∀ μ (w : List I), 2 * B < (w.length : ℤ) → ρ.P μ = 0 ∨ ρ.P (μ + rt a w) = 0 := by
-    intro μ w hw
-    by_contra h
-    push_neg at h
-    have h1 := hB' _ (by_contra fun h' => h.1 (ρ.P_eq_zero h'))
-    have h2 := hB' _ (by_contra fun h' => h.2 (ρ.P_eq_zero h'))
-    have h3 := ht_rt hht w
-    rw [map_add] at h2
-    rw [abs_le] at h1 h2
-    omega
-  refine ⟨(2 * B + 1).toNat, fun n hn x hx => ⟨?_, ?_⟩⟩
+  refine ⟨(2 * B + 1).toNat, fun w hw μ => ?_⟩
+  by_contra h
+  push_neg at h
+  have h1 := hB' _ (by_contra fun h' => h.1 (ρ.P_eq_zero h'))
+  have h2 := hB' _ (by_contra fun h' => h.2 (ρ.P_eq_zero h'))
+  have h3 := ht_rt hht w
+  rw [map_add] at h2
+  rw [abs_le] at h1 h2
+  omega
+
+/-- Long words act by `0`. -/
+lemma exists_bound {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) :
+    ∃ N, ∀ n, N ≤ n → ∀ x ∈ Len A I n, ρ.fw x = 0 ∧ ρ.ew x = 0 := by
+  obtain ⟨N, key⟩ := ρ.exists_weight_bound hht
+  refine ⟨N, fun n hn x hx => ⟨?_, ?_⟩⟩
   · refine len_eq (g := 0) (fun u hu => ρ.ext_P fun μ => ?_) hx
     rw [LinearMap.zero_apply, zero_mul, ρ.fw_P (wd_mem (.refl u))]
-    rcases key (μ - rt a u) u (by omega) with h | h
+    rcases key u (by omega) (μ - rt a u) with h | h
     · rw [h, zero_mul]
     · rw [sub_add_cancel] at h
       rw [← ρ.fw_P (wd_mem (.refl u)), h, mul_zero]
   · refine len_eq (g := 0) (fun u hu => ρ.ext_P fun μ => ?_) hx
     rw [LinearMap.zero_apply, zero_mul]
-    rcases key μ u (by omega) with h | h
+    rcases key u (by omega) μ with h | h
     · rw [h, mul_zero]
     · rw [ρ.ew_P (wd_mem (.refl u)), h, zero_mul]
 
