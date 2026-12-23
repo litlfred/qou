@@ -1,6 +1,6 @@
 # The Pauli-ladder spacing: what is proved, and the one number the premises leave free (2026-12-23)
 
-**Beans:** `qou-v0gn`, `qou-cojh` (both stay open). **Scope:** (b) for the Lean statements, on the premises listed.
+**Beans:** `qou-v0gn`, `qou-cojh` (both stay open). **Issue:** #18419. **Scope:** (b) for the Lean statements, on the premises listed.
 Nothing is wired; no number, scorecard row or paper text changes.
 **Lean:** `QOU/Nuclear/PauliLadderSpacingFreedom.lean`, `QOU/Nuclear/LatticeBandFermiLevel.lean`,
 `QOU/Transcendental/Nuclear/LatticeBandMoments.lean`. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`.
