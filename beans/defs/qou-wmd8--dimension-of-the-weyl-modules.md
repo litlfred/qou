@@ -1,5 +1,6 @@
 ---
 # qou-wmd8
+$schema: bean/1.0.0
 title: Prove the hook-content dimension formula for the modules in V^n
 status: in-progress
 type: task
