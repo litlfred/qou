@@ -3,11 +3,16 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:photons-cannot-hear-tl-kernel",
   title: "Under the two-row Markov trace the photons cannot hear the Temperley–Lieb kernel",
-  lean: { ref: "qou:QOU.PhotonInaudibleTL.trace_factors_through_TL" },
+  lean: { ref: "qou:QOU.PhotonInaudibleTL.photons_hear_exactly_TL" },
   uses: ["def:photon", "prop:photon-response-determines-q", "prop:q-integers-over-vacuum-ring"],
   cites: ["jones1985", "goodman-delaharpe-jones1989"],
   tags: ["photon", "markov-trace", "two-row-markov-trace", "temperley-lieb", "isospectral", "vacuum-ring", "ring-first"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-23",
+      body: "The two facts that were cited are proved, in BraidKnotOctonion/PhotonTLKernel.lean over any commutative ring: `toTL_eq_zero_iff` (for every n the kernel of H_n(q) → TL_n is the ideal of the antisymmetrisers), `isTwoRow_twoRow`, `IsTwoRow.eq`, `IsTwoRow.cyclic` (existence, uniqueness and cyclicity of the two-row functional on H_3), `radical_iff` (the radical is (e) if and only if [3] and [4] are not zero divisors). The earlier wording asked for [2], [3], [4] to be units. `photons_hear_exactly_TL` conjoins these with items 1 to 3. This closes the two pending notes of 2026-12-14. Axioms: propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "note",
       date: "2026-12-14",

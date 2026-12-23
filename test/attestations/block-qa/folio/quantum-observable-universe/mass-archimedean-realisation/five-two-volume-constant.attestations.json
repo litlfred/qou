@@ -10,6 +10,24 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "6425594a0a57",
+          "ts": "ddcd56470d09",
+          "lean": "a95fbb000720",
+          "lean_statement": "0f299c837f17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T00:46:10.920Z",
+        "reviewed_sha": "c9d78411f65b6e4f3687dd251a566fa98c2ccbed",
+        "evidence": "Statement and proof unchanged. lean.ref VOL_5_2_two_forms is item 1; items 2 to 4 are separate declarations, as before this edit. The edit is in the closing context paragraph: the volume of H^3/Gamma is proved by quotientVolume_fiveTwo_proved.",
+        "notes": "Reviewed by the session that made the edit; not an independent review."
+      },
+      {
+        "field_hash": {
           "md": "076eabc0216a",
           "ts": "28868cae3601",
           "lean": "722893a218d1",
@@ -58,6 +76,22 @@
         "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
         "evidence": "Only change: the explanatory sentence on why item 1 uses the continued function (|y_1| > 1, series diverges) is removed here and now sits in the shape-bounds lemma. Statement items and the algebraic proof unchanged.",
         "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "8464a814b0e8",
+          "ts": "60837acc25ff",
+          "lean": "a95fbb000720",
+          "lean_statement": "0f299c837f17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b9ea15330ca1175f4091849f2c617f9f3d13dab4",
+        "evidence": "Compared again after an edit to the closing explanatory paragraph only (the group is isomorphic to the knot group by prop:ideal-gluing-presentation); the displayed statement and its proof are unchanged, and VOL_5_2_two_forms gives the two forms of the volume constant."
       }
     ]
   }

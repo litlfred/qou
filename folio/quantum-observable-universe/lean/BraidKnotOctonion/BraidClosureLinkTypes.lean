@@ -82,7 +82,8 @@ theorem infinite_closureTypes (m : ℕ) : (closureTypes (m + 1)).Infinite := by
   have hP : ∀ k, P (Quot.mk Move (bc (powWord m k)))
       = (5 / 2) ^ (m + 1) * (1 / 4) ^ k * T.tr (m + 1) (Hecke.σ ℚ 2 2⁻¹ (m + 1) (Fin.last m) ^ k) := by
     intro k
-    have h := jones_eq_trace hV hq T (powWord m k)
+    have h := jones_eq_trace hV (JonesMarkovTrace.isUnit_two _ _ (Units.mul_inv q) hq)
+      (isUnit_sub_inv hq).mem_nonZeroDivisors T (powWord m k)
     rw [heckeWord_powWord, signedLength_powWord] at h
     refine h.trans ?_
     have e : ((q ^ (-(2 * (k : ℤ))) : ℚˣ) : ℚ) = (1 / 4) ^ k := by

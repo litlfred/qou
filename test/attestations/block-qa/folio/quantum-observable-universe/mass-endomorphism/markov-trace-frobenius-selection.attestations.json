@@ -464,6 +464,22 @@
         },
         "reviewed_tree": "4e5b9d00d8691f4c6eda550453521acfa5152c0a",
         "evidence": "Statement and Lean theorem unchanged; the text now links the proved general facts (Markov trace functional, two-row weights, radical is the TL kernel) instead of calling them cited."
+      },
+      {
+        "field_hash": {
+          "md": "649ff5a7cf31",
+          "ts": "8a657f4e5fd3",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b8c5f54f3cb1b752ab85d300d7b7c714ee21258d",
+        "evidence": "Statement and Lean theorem unchanged; the framing facts link the proved blocks, with the r = 2 computation written out, the ideal I_n defined by its map, and the field hypothesis of the radical theorem stated."
       }
     ],
     "proof-no-decide-masking": [
