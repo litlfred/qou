@@ -258,6 +258,7 @@ import BraidKnotOctonion.Topology.PL.CurveSample
 import BraidKnotOctonion.AlternatingThree
 import BraidKnotOctonion.Topology.PL.LinkMap
 import BraidKnotOctonion.Topology.PL.Shear
+import BraidKnotOctonion.Topology.PL.PolygonParam
 import BraidKnotOctonion.Topology.PL.ClosingEdge
 import BraidKnotOctonion.Topology.PL.AlexanderTrack
 import BraidKnotOctonion.Topology.PL.TriangleParam
