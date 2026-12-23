@@ -1946,6 +1946,8 @@ import QOU.Transcendental.SimplexGluing.OpenFixed
 import QOU.Transcendental.SimplexGluing.OpenEnd
 import QOU.Transcendental.SimplexGluing.RowThick
 import QOU.Transcendental.SimplexGluing.WordThick
+import QOU.Transcendental.SimplexGluing.Zip
+import QOU.Transcendental.SimplexGluing.ZipModel
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.Transport
