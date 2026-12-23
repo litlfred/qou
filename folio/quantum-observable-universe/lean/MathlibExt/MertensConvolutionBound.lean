@@ -18,8 +18,8 @@ rational (`ε = 1/k`) and the bound is cleared of roots,
 * `mertens_eq_sum_inv_zeta`: `M(n)` is the partial sum of the convolution inverse of `ζ`.
 * `abs_mertens_le`: the trivial bound `|M(n)| ≤ n`.
 * `MertensSqrtBound`: the non-analytic Prop. Nothing here proves it, and it is open: it is
-  equivalent to RH. The equivalence itself is cited, as the class
-  `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`, outside this file.
+  equivalent to RH. The equivalence is proved outside this file, as
+  `QOU.Transcendental.Zeta.MertensForm.littlewoodMertens`.
 * `mertensSqrtBound_iff_of_small`: the bound only has to be checked for `n` beyond any fixed
   `N₀`, because finitely many `n` can be absorbed into the constant.
 

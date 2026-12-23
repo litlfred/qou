@@ -5,7 +5,7 @@ export default lemma({
     {
       kind: "status",
       date: "2026-12-22",
-      body: "Part 2, cited to Jimbo 1986 before, is now proved: over any field, for every $q \\neq 0$ that is not a root of unity, `QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality_sl2` (`BraidKnotOctonion/QuantumSl2NotRootOfUnity.lean`) proves that the images of $U_q(\\mathfrak{sl}_2)$ and $H_n(q)$ on $V^{\\otimes n}$ are each other's commutants, that the nonzero $V_\\lambda$ are simple and pairwise non-isomorphic, and that $V_\\lambda = 0$ exactly when $\\lambda$ has more than two rows; in characteristic $0$, `mult_spin` (`BraidKnotOctonion/QuantumGLHighestWeight.lean`) gives the spin $(\\lambda_1 - \\lambda_2)/2$. `lean.ref` names parts 1 and 3. The statement now says that part 2 is over a field of characteristic $0$.",
+      body: "Part 2, cited to Jimbo 1986 before, is now proved: over any field, for every $q \\neq 0$ that is not a root of unity, `QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality_sl2` (`BraidKnotOctonion/QuantumSl2NotRootOfUnity.lean`) proves that the images of $U_q(\\mathfrak{sl}_2)$ and $H_n(q)$ on $V^{\\otimes n}$ are each other's commutants, that the nonzero $V_\\lambda$ are simple and pairwise non-isomorphic, and that $V_\\lambda = 0$ exactly when $\\lambda$ has more than two rows; in characteristic $0$, `mult_spin` (`BraidKnotOctonion/QuantumGLHighestWeight.lean`) gives the spin $(\\lambda_1 - \\lambda_2)/2$. `lean.ref` names one theorem for all three parts, `feynman_eigenbasis_decomposition`, stated for the operators $\\sigma_i, E, F, K$ of this lemma; `BraidKnotOctonion/SchurWeylLetterSwap.lean` proves that these are the operators of the duality after renaming $e_0 \\leftrightarrow e_1$. The statement now says that part 2 is over a field of characteristic $0$.",
     },
     {
       kind: "status",
@@ -29,9 +29,7 @@ export default lemma({
     },
   ],
   label: "lem:feynman-eigenbasis-decomposition",
-  lean: { ref: "qou:QOU.FeynmanEigenbasis.decomposition_proved_part",
-    validation: "not_checked",
-  },
+  lean: { ref: "qou:QOU.FeynmanEigenbasis.feynman_eigenbasis_decomposition", validation: "leanok" },
   title: "Eigenbasis decomposition for the Feynman amplitude",
   tags: ["schur-weyl", "eigenbasis", "feynman", "hecke", "decomposition"],
   uses: ["prop:knot-eigenbasis-complete", "prop:quantum-schur-weyl-duality"],

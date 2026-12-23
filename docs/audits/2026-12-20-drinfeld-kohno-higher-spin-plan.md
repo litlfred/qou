@@ -78,3 +78,23 @@ cluster), which stays one-variable and reuses `LocalMonodromy`.
 
 Step 1 first (ring-first, checkable now), then Step 2 one variable at a time, then 3 and 4.
 The block's general statement stays cited until Step 4 lands; no content change before then.
+
+## Step 2 done (2026-12-22)
+
+The cluster collision is proved in one variable, the size `ε` of the clusters, with no regular-singular
+theory in several variables. Files: `QOU/Transcendental/MassTheory/KZHolonomy/Cabling/`.
+
+- The monodromy of the clustered points is holomorphic in `ε` down to `ε = 0`
+  (`exists_isFundSol_differentiableOn`: solve the ODE in the disc algebra) and satisfies the Lax equation
+  `ε Y' = [M(ε), Y]`, because all branches of the flat section solve the same linear equation in `ε`.
+- At a non-resonant residue the Lax equation is rigid: one gauge `H(ε)` conjugates every `Y(ε)` to
+  `Y(0)` (`lax_eq_conj`). This gives `exists_conj_cable`.
+- The residue is non-resonant when `k − nκ` is a unit for all integers `k ≥ 1`, `n`
+  (`nonResonant_clusterSum`), since sums of transpositions inside clusters satisfy a polynomial with
+  integer roots over `ℤ` (`SwapSum.exists_int_roots`, by the Jucys–Murphy step).
+- With `kz_conj_jimboN_complex_σ` for all strands: `kzBlock_conj_cabledJimbo`, for `(ℂ^d)^{⊗(k+1)}` at each
+  point, at every `q` off the roots of unity.
+
+Step 3 is not needed in this form: the comparison on all strands is already the rigidity argument.
+What remains for `V_k = Sym^k ℂ²` is the corner: the same unit carries the symmetriser of each block to
+the `q`-symmetriser, so both sides restrict.
