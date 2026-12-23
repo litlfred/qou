@@ -102,10 +102,10 @@ lemma angVert_eq_smul {n n' : ℕ} {d d' : ℕ → ℝ × ℝ} {D : Fin n → �
     Matrix.head_cons, Matrix.tail_cons] at e0 e1 e2
   have key : ∀ a b : ℝ, (D p k).1⁻¹ * a = (D' q l).1⁻¹ * b →
       a = (D p k).1 * (D' q l).1⁻¹ * b := fun a b hab => by
-      calc a = (D p k).1 * ((D p k).1⁻¹ * a) := by field_simp
+      calc a = (D p k).1 * ((D p k).1⁻¹ * a) := by rw [← mul_assoc, mul_inv_cancel₀ h1.ne', one_mul]
         _ = (D p k).1 * (D' q l).1⁻¹ * b := by rw [hab]; ring
   refine ⟨Prod.ext ?_ ?_, Prod.ext ?_ ?_⟩
-  · simp only [Prod.smul_fst, smul_eq_mul]; field_simp
+  · simp only [Prod.smul_fst, smul_eq_mul]; rw [mul_assoc, inv_mul_cancel₀ h2.ne', mul_one]
   · exact key _ _ e2
   · exact key _ _ e0
   · exact key _ _ e1
