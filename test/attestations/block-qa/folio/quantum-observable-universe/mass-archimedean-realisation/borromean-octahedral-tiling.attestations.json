@@ -41,6 +41,22 @@
         },
         "reviewed_tree": "62a54cf9ca5282072f58ee26223fa0fcbd78fb96",
         "evidence": "Statement and proof unchanged since the last passing verdict except that the words 'Artin's automorphisms' now link to prop:artin-faithful-action, which states the same action."
+      },
+      {
+        "field_hash": {
+          "md": "75c37b0c19c2",
+          "ts": "69ee09d65a4f",
+          "lean": "19e2df6a5b2a",
+          "lean_statement": "a2b7569652b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3a7289da3bf1d35d050a1f98e1bc0b1d0635a8a4",
+        "evidence": "Compared on 2026-12-23 with borromean_octahedral_tiling. Item 1 is the first conjunct (holonomy sends x_0, x_1, x_2 to A, B, C); item 2 the IdealTiling by eight tetrahedra of shape i with the stated vertices; item 3 the quotientVolume 8 D(i) and D(i) as Catalan's series. Steps 1-5 of the proof are the holonomy, placement, pairing, edge/cusp and volume steps of BorromeanGluing and borromeanTiling. The two cited facts (link group, injectivity) are outside items 1-3 in both."
       }
     ]
   }
