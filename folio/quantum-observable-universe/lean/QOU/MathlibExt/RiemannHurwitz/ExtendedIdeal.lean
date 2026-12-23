@@ -70,6 +70,48 @@ theorem exists_chartIdeal_eq {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
   refine ⟨-D₂ + D₁, ?_⟩
   rw [chartIdeal_add, chartIdeal_neg, h₁, h₂, coeIdeal_span_singleton, spanSingleton_inv]
 
+
+/-- A prime factor of an ideal, as a point of the spectrum. -/
+noncomputable def factorSpec (J : Ideal R) (p : {p // p ∈ factors J}) : HeightOneSpectrum R where
+  asIdeal := p.1
+  isPrime := Ideal.isPrime_of_prime (prime_of_factor _ p.2)
+  ne_bot := (prime_of_factor _ p.2).ne_zero
+
+/-- The divisor `Σ_{p ∣ J} p` of an ideal, with multiplicity. -/
+noncomputable def divOfIdeal (J : Ideal R) : HeightOneSpectrum R →₀ ℤ :=
+  ((factors J).attach.map fun p => Finsupp.single (factorSpec J p) (1 : ℤ)).sum
+
+theorem chartIdeal_neg_sum (t : Multiset (HeightOneSpectrum R)) :
+    chartIdeal (K := K) (-(t.map fun v => Finsupp.single v (1 : ℤ)).sum) =
+      ((t.map HeightOneSpectrum.asIdeal).prod : FractionalIdeal R⁰ K) := by
+  induction t using Multiset.induction_on with
+  | empty => simp only [Multiset.map_zero, Multiset.sum_zero, neg_zero, Multiset.prod_zero,
+      Ideal.one_eq_top, coeIdeal_top]; exact chartIdeal_zero
+  | cons v t ih =>
+    rw [Multiset.map_cons, Multiset.sum_cons, neg_add, chartIdeal_add, ih, Multiset.map_cons,
+      Multiset.prod_cons, coeIdeal_mul, ← Finsupp.single_neg, chartIdeal_single, neg_neg, zpow_one]
+
+theorem divOfIdeal_nonneg (J : Ideal R) : 0 ≤ divOfIdeal J := by
+  unfold divOfIdeal
+  generalize (factors J).attach = t
+  induction t using Multiset.induction_on with
+  | empty => simp
+  | cons a t ih =>
+    rw [Multiset.map_cons, Multiset.sum_cons]
+    exact add_nonneg (Finsupp.single_nonneg.2 zero_le_one) ih
+
+/-- `I(Σ_{p ∣ J} p) = J⁻¹`. -/
+theorem chartIdeal_divOfIdeal {J : Ideal R} (hJ : J ≠ ⊥) :
+    chartIdeal (K := K) (divOfIdeal J) = (J : FractionalIdeal R⁰ K)⁻¹ := by
+  have h := chartIdeal_neg_sum (K := K) ((factors J).attach.map (factorSpec J))
+  rw [Multiset.map_map, Multiset.map_map] at h
+  have h1 : (factors J).attach.map (HeightOneSpectrum.asIdeal ∘ factorSpec J) = factors J :=
+    Multiset.attach_map_val _
+  have h2 : ((factors J).attach.map ((fun v => Finsupp.single v (1 : ℤ)) ∘ factorSpec J)) =
+      (factors J).attach.map fun p => Finsupp.single (factorSpec J p) (1 : ℤ) := rfl
+  rw [h1, h2, associated_iff_eq.1 (factors_prod hJ), chartIdeal_neg] at h
+  rw [divOfIdeal, ← h, inv_inv]
+
 end chartIdeal
 
 section extension

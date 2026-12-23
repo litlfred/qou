@@ -110,4 +110,29 @@ theorem trace_mem_iff {I : FractionalIdeal A⁰ K} (hI : I ≠ 0) (J : Fractiona
     rw [Algebra.traceForm_apply, mul_one, ← hone] at this
     exact this
 
+variable (A K L B) in
+include K L in
+theorem differentIdeal_ne_bot' : differentIdeal A B ≠ ⊥ := by
+  intro h
+  have e := coeIdeal_differentIdeal A K L B
+  rw [h, coeIdeal_bot] at e
+  have h1 : (1 : FractionalIdeal B⁰ L) ≠ 0 := by
+    rw [Ne, ← coeIdeal_top, coeIdeal_eq_zero]; exact top_ne_bot
+  exact inv_ne_zero (dual_ne_zero A K h1) e.symm
+
+
+/-- `I(conorm D + 𝔇) = I(D) B · 𝔇⁻¹`. -/
+theorem chartIdeal_conorm_add_diff (D : HeightOneSpectrum A →₀ ℤ) [Module.Finite A B] :
+    chartIdeal (K := L) (conorm (B := B) D + divOfIdeal (differentIdeal A B)) =
+      extendedHomₐ A K L B (chartIdeal (K := K) D) * dual A K (1 : FractionalIdeal B⁰ L) := by
+  rw [chartIdeal_add, extended_chartIdeal K L, chartIdeal_divOfIdeal (differentIdeal_ne_bot' A K L B),
+    coeIdeal_differentIdeal A K L B, inv_inv]
+
+/-- **Traces of a divisor's ideal.** `Tr(I(D')) ⊆ I(D) ↔ D' ≤ conorm D + 𝔇`. -/
+theorem trace_chartIdeal_iff (D : HeightOneSpectrum A →₀ ℤ) (D' : HeightOneSpectrum B →₀ ℤ)
+    [Module.Finite A B] :
+    (∀ y ∈ chartIdeal (K := L) D', Algebra.trace K L y ∈ chartIdeal (K := K) D) ↔
+      D' ≤ conorm (B := B) D + divOfIdeal (differentIdeal A B) := by
+  rw [trace_mem_iff (chartIdeal_ne_zero D), ← chartIdeal_conorm_add_diff, chartIdeal_le_iff]
+
 end RiemannRoch
