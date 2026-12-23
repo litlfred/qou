@@ -877,7 +877,9 @@ import QOU.BraidsAndKnots.RationalAssociator.KZLevelEight
 import QOU.BraidsAndKnots.RationalAssociator.KZLevelTen
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
+import QOU.BraidsAndKnots.RationalAssociator.AllLevels
 import QOU.BraidsAndKnots.RationalAssociator.NilAssociator
+import QOU.BraidsAndKnots.RationalAssociator.NilOfAssociator
 import QOU.BraidsAndKnots.RepresentationTheory
 import QOU.BraidsAndKnots.RibbonTwistRemainder
 import QOU.BraidsAndKnots.SeminormalDimSmall
@@ -4130,7 +4132,6 @@ import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator.KzPhi
 import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator.KzPhiN
 import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator
 import QOU.Transcendental.BraidsAndKnots.EigenvalueProductExpansionReal
-import QOU.Transcendental.BraidsAndKnots.FiniteAlgebraNorm
 import QOU.Transcendental.BraidsAndKnots.Flat2D
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic.BoundedOnKzM0

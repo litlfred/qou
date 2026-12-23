@@ -1,13 +1,13 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.JimboComparison
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorLevelTen
-import QOU.Transcendental.BraidsAndKnots.NilAssociatorKZ
+import QOU.BraidsAndKnots.RationalAssociator.AllLevels
 
 /-!
 # The Drinfeld–Kohno conjugacies for every nilpotent parameter
 
 Beans `qou-kzjb`, `qou-tnz5`. The conjugacies for `gl(V)` (`exists_conj_jimbo_gl`) and for `so(N)`,
 `sp(N)` (`exists_conjugate`, `exists_conjugate_braids`) take an associator as an argument. By Drinfeld's
-theorem (`QOU.KZ.NilAssociatorKZ.rational_associator`) there is one at every level, so for every nilpotent
+theorem (`RationalAssociator.exists_rational_associator`) there is one at every level, so for every nilpotent
 element `c` of a commutative `ℚ`-algebra the conjugacies hold with no hypothesis on associators. The
 exponential is `expHalfTrunc M`, that is `exp(x/2)` up to degree `M − 1`.
 
@@ -38,7 +38,7 @@ variable (V) in
 parameter `c` and exponential `exp(x/2)`. -/
 theorem exists_braidData {c : k} {m : ℕ} (hc : c ^ m = 0) :
     ∃ P : BraidData (glData k V), P.c = c ∧ P.E = expHalfTrunc (m + 2) := by
-  obtain ⟨Φ, hΦ, -⟩ := QOU.KZ.NilAssociatorKZ.rational_associator (N := m + 2) (by omega)
+  obtain ⟨Φ, hΦ, -⟩ := exists_rational_associator (N := m + 2) (by omega)
   exact ⟨{ N := m + 2, c := c, hc := pow_eq_zero_of_le (by omega) hc, U := glCounit k V
            E := expHalfTrunc (m + 2), hE := algebraMapInv_expHalfTrunc (by omega), Φ := Φ, assoc := hΦ },
     rfl, rfl⟩
@@ -76,7 +76,7 @@ theorem exists_conjugate_of_nilpotent {m : ℕ} (hm : c ^ m = 0) :
       ∀ p, ∃ U : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ, ∀ i : Fin (p + 1),
         vCross t N c (expHalfTrunc (2 * m + 2)) Φ p (flipIdx p i) * U = U * jCross t s N p i ∧
         (a' • vCap t N c Φ p (flipIdx p i)) * U = U * jCap t s N p i := by
-  obtain ⟨Φ, hΦ, -⟩ := QOU.KZ.NilAssociatorKZ.rational_associator (N := 2 * m + 2) (by omega)
+  obtain ⟨Φ, hΦ, -⟩ := exists_rational_associator (N := 2 * m + 2) (by omega)
   obtain ⟨a', h⟩ := exists_conjugate ht hN (algebraMapInv_expHalfTrunc (by omega)) hΦ
     (expHalfTrunc_linear (by omega)) hm (by omega) (pow_eq_zero_of_le (by omega) hm)
   exact ⟨Φ, _, a', hΦ, rfl, h⟩
@@ -102,7 +102,7 @@ theorem exists_conjugate_braids_of_nilpotent {m : ℕ} (hm : c ^ m = 0)
             (crossing (C := Deformed (drinfeld hE hΦ (Rep.infBraiding U) hc))
               (Rep.formObj (vectorDual ht k) U) (p + 1) (flipIdx p i))) * W =
           W * jCross t (halfUnit hE hΦ hc) N p i := by
-  obtain ⟨Φ, hΦ, -⟩ := QOU.KZ.NilAssociatorKZ.rational_associator (N := 2 * m + 2) (by omega)
+  obtain ⟨Φ, hΦ, -⟩ := exists_rational_associator (N := 2 * m + 2) (by omega)
   have hE := algebraMapInv_expHalfTrunc (N := 2 * m + 2) (by omega)
   have hc : c ^ (2 * m + 2) = 0 := pow_eq_zero_of_le (by omega) hm
   exact ⟨2 * m + 2, _, Φ, hE, hΦ, hc, rfl, rfl,
