@@ -27,8 +27,8 @@ enters.
 2. **An orbital term must push the other way** (`orbital_term_must_rise`). If the energy is
    `w(N) + f(j) + a(l)`, then `a(5) > a(3)`.
 3. **The window** (`nilsson_window`). For `w(N) - C (2 l.s) - D l(l+1)` with any `w`:
-   `C > 0` and `1/4 < D/C < 4/5`. The probe finds that these two bounds are the exact infimum and
-   supremum. So two natural sources fail at every strength: the twist on J (`D = C`), and the double
+   `C > 0` and `1/4 < D/C < 4/5`. The probe finds solutions within 10^-6 of each bound, so
+   neither can be improved by more than that. So two natural sources fail at every strength: the twist on J (`D = C`), and the double
    braiding of L with S (`D = 0`, `no_double_braiding_ladder`).
 4. **Two twists** (`framing_window`). With integer framings a on J and -b on L in one unit,
    `D/C = 1 - b/a`, so `4b < 3a` and `a < 5b`. The smallest pair is a = 2, b = 1, which is the

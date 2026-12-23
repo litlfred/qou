@@ -4,7 +4,7 @@ Usage: python3 total_spin_probe.py [T1 T2 ...]   (default: all). Exact rationals
 """
 import sys
 from fractions import Fraction
-from z3 import And, Bool, If, Implies, Not, Optimize, Or, Real, RealVal, Solver, Sum, sat
+from z3 import And, Bool, If, Implies, Not, Or, Real, RealVal, Solver, Sum, sat
 
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
 MJ_INTRUDER = {4: (3, 7), 5: (4, 9), 6: (5, 11), 7: (6, 13), 8: (7, 15)}  # group -> (N, 2j)
@@ -60,11 +60,9 @@ def run(which):
         s = Solver(); s.add(w[0] == 0, *[w[n + 1] > w[n] for n in range(7)])
         constrain(s, g, lambda u: w[u[0]] + f[u[1]], m); report("T3", s, base + w)
     if "T4" in which:
-        s = Optimize(); s.add(t >= 0)
+        s = Solver(); s.add(t >= 0)
         constrain(s, g, lambda u: u[0] + t * RealVal(Fraction(u[0] * (u[0] + 3), 2)) + f[u[1]], m)
-        h = s.minimize(t); r = report("T4", s, base + [t])
-        if r == sat:
-            print("    infimum of t:", s.lower(h))
+        report("T4", s, base + [t])
     if "T5" in which:
         a = {l: Real(f"a{l}") for l in range(8)}
         gl = with_l(g)
@@ -97,9 +95,11 @@ def run(which):
         ls = lambda u: u[2] if u[1] == 2 * u[2] + 1 else -(u[2] + 1)
         e = lambda u: w[u[0]] - ls(u) - r * u[2] * (u[2] + 1)
         s = Solver(); constrain(s, gl, e, m); s.add(r == 0); report("T8 double braiding only", s, w)
-        for side in ("minimize", "maximize"):
-            s = Optimize(); constrain(s, gl, e, m); h = getattr(s, side)(r)
-            print("T9", side, "D/C:", s.check(), s.lower(h) if side == "minimize" else s.upper(h))
+        eps = Fraction(1, 10**6)
+        for label, c in (("D/C <= 1/4", r <= RealVal(Fraction(1, 4))), ("D/C >= 4/5", r >= RealVal(Fraction(4, 5))),
+                         ("D/C = 1/4 + 1e-6", r == RealVal(Fraction(1, 4) + eps)),
+                         ("D/C = 4/5 - 1e-6", r == RealVal(Fraction(4, 5) - eps))):
+            s = Solver(); constrain(s, gl, e, m); s.add(c); print("T9", label, s.check())
         # controls: a point of the proved chamber, with and without the shell average of l(l+1)
         for cent in (1, 0):
             e = lambda u: RealVal(Fraction(u[0]) - Fraction(7, 100) * ls(u) - Fraction(11, 500)
