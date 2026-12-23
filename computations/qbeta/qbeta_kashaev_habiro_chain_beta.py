@@ -147,7 +147,7 @@ def main() -> int:
     }
 
     results = {}
-    tolerance_ppm = 10.0
+    tolerance_ppm = mpf(10)
     any_pass = False
 
     for name, formula in variants.items():
@@ -155,7 +155,7 @@ def main() -> int:
         print(f"  Variant: {name}")
         print("─" * 76)
         row = {"variant": name, "k_results": {}}
-        max_err_ppm = 0.0
+        max_err_ppm = mpf(0)
         passed_all = True
         for k in [2, 3, 4]:
             try:
@@ -166,12 +166,12 @@ def main() -> int:
                 row["k_results"][str(k)] = {
                     "computed": "error",
                     "target": mp.nstr(targets[k], 30),
-                    "err_ppm": float("inf"),
+                    "err_ppm": "inf",
                     "passed": False,
                     "error_message": str(e),
                 }
                 passed_all = False
-                max_err_ppm = float("inf")
+                max_err_ppm = mp.inf
                 continue
             target = targets[k]
             if abs(target) < mpf("1e-30"):
@@ -184,12 +184,12 @@ def main() -> int:
                 ok = True
             else:
                 if mp.isnan(value):
-                    err_ppm = float("inf")
+                    err_ppm = mp.inf
                     ok = False
                     ok_str = "NaN"
                 else:
-                    err_ppm = float(abs(value - target) / abs(target) * 1e6)
-                    ok = err_ppm <= tolerance_ppm
+                    err_ppm = abs(value - target) / abs(target) * mpf("1e6")
+                    ok = bool(err_ppm <= tolerance_ppm)
                     ok_str = "PASS" if ok else "FAIL"
                 if not ok:
                     passed_all = False
@@ -198,7 +198,7 @@ def main() -> int:
                     max_err_ppm = err_ppm
             print(f"    k={k}: K_k(q₀)  = {mp.nstr(value, 14):>22}  "
                   f"target = {mp.nstr(target, 14):>14}  "
-                  f"err = {_err_str(err_ppm, value)} ppm  {ok_str}")
+                  f"err = {_err_str(None if err_ppm is None else float(err_ppm), value)} ppm  {ok_str}")
             # A non-finite `value` means the formula itself blew up; that is a
             # DIVERGENCE (marker), distinct from the undefined-relative-error
             # case above (null). Both were bare JSON tokens before.
@@ -206,18 +206,18 @@ def main() -> int:
             row["k_results"][str(k)] = {
                 "computed": "nan" if _diverged else mp.nstr(value, 30),
                 "target": mp.nstr(target, 30),
-                "err_ppm": ("inf" if _diverged else err_ppm),
+                "err_ppm": ("inf" if _diverged else (None if err_ppm is None else mp.nstr(err_ppm, 30))),
                 "err_ppm_undefined_reason": (
                     REASON_TEXT if (err_ppm is None and not _diverged) else None),
                 "passed": ok,
             }
         row["all_passed"] = passed_all
-        row["max_err_ppm"] = max_err_ppm
+        row["max_err_ppm"] = mp.nstr(max_err_ppm, 30) if mp.isfinite(max_err_ppm) else "inf"
         if passed_all:
             any_pass = True
-            print(f"    → ALL PASS (max err {max_err_ppm:.2f} ppm) — candidate Habiro element!")
+            print(f"    → ALL PASS (max err {float(max_err_ppm):.2f} ppm) — candidate Habiro element!")
         else:
-            print(f"    → FAIL (max err {max_err_ppm:.2f} ppm)")
+            print(f"    → FAIL (max err {float(max_err_ppm):.2f} ppm)")
         print()
         results[name] = row
 

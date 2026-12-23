@@ -59,16 +59,18 @@ OUTPUT: qbeta-chain4-kashiwara-crystal-scaffold.witness.json
 
 from __future__ import annotations
 
+from decimal import Decimal, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 # Residue A from PR #1727's audit doc (canonical value).
 # Per docs/audits/2026-06-02-qbeta-1ppq-singularity-simple-pole-fibre-level.md
 # §3: A = tail × u_subst = 2.118e-13 × 0.00852 = 1.804 × 10⁻¹⁵.
-RESIDUE_A = 1.804e-15
+RESIDUE_A = Decimal("1.804e-15")
 
 # Substrate parameter ℏ_q at proton-pinned q₀ (post-2026-05-28 re-pin).
 # u_substrate ≈ 0.00852 (per qbeta-singularity-cross-anchor-probe.witness.json)
-H_Q_SUBSTRATE = 0.0922502  # ℏ_q at proton-pinned q₀ (50-dps value)
+H_Q_SUBSTRATE = Decimal("0.0922502")  # ℏ_q at proton-pinned q₀ (50-dps value)
 
 # Magnitude scale: A / ℏ_q^15 gives O(1) prefactor candidate.
 # 0.0922502^15 ≈ 2.79e-16; A / this ≈ 6.47 (consistent with the
@@ -108,7 +110,7 @@ def kashiwara_crystal_3_partitions() -> dict:
 
 
 def report_residue_proximity(
-    candidates: dict, target: float, tolerance: float = 0.1
+    candidates: dict[str, Fraction], target: Decimal, tolerance: Decimal = Decimal("0.1")
 ) -> dict:
     """Compute proximity of each Kashiwara invariant to A / ℏ_q^15.
 
@@ -119,29 +121,32 @@ def report_residue_proximity(
       'NEAR-FUZZY'  — within 10 %% of target
       'MISS'        — > 10 %% off
     """
-    prefactor_target = target / (H_Q_SUBSTRATE ** 15)
-    out = {}
-    for name, val in candidates.items():
-        if val == 0:
-            tier = "ZERO (cannot match nonzero target)"
-            ratio = 0.0
-        else:
-            ratio = val / prefactor_target
-            rel_err = abs(ratio - 1)
-            if rel_err < 1e-6:
-                tier = "NEAR-1PPM"
-            elif rel_err < 0.01:
-                tier = "NEAR-1PCT"
-            elif rel_err < 0.1:
-                tier = "NEAR-FUZZY"
+    with localcontext() as ctx:
+        ctx.prec = 50
+        prefactor_target = target / (H_Q_SUBSTRATE ** 15)
+        out = {}
+        for name, val in candidates.items():
+            val_dec = Decimal(val.numerator) / Decimal(val.denominator)
+            if val == 0:
+                tier = "ZERO (cannot match nonzero target)"
+                ratio = Decimal(0)
             else:
-                tier = "MISS"
-        out[name] = {
-            "value": val,
-            "ratio_to_target": ratio,
-            "tier": tier,
-        }
-    return out
+                ratio = val_dec / prefactor_target
+                rel_err = abs(ratio - Decimal(1))
+                if rel_err < Decimal("1e-6"):
+                    tier = "NEAR-1PPM"
+                elif rel_err < Decimal("0.01"):
+                    tier = "NEAR-1PCT"
+                elif rel_err < Decimal("0.1"):
+                    tier = "NEAR-FUZZY"
+                else:
+                    tier = "MISS"
+            out[name] = {
+                "value": str(val) if val.denominator != 1 else str(val.numerator),
+                "ratio_to_target": str(ratio),
+                "tier": tier,
+            }
+        return out
 
 
 def main() -> None:
@@ -156,13 +161,18 @@ def main() -> None:
                            / "tools" / "qou-substrate" / "python"))
     from qou_substrate.witness import WitnessBuilder
 
+    with localcontext() as ctx:
+        ctx.prec = 50
+        h15 = H_Q_SUBSTRATE ** 15
+        prefactor_target = RESIDUE_A / h15
+
     print("=" * 78)
     print("Q_β Chain 4 — Kashiwara crystal diagnostic SCAFFOLD")
     print("=" * 78)
     print()
-    print(f"Target: residue A = {RESIDUE_A:.3e}")
-    print(f"ℏ_q^15 = {H_Q_SUBSTRATE ** 15:.3e}")
-    print(f"A / ℏ_q^15 ≈ {RESIDUE_A / (H_Q_SUBSTRATE ** 15):.4f}  "
+    print(f"Target: residue A = {float(RESIDUE_A):.3e}")
+    print(f"ℏ_q^15 = {float(h15):.3e}")
+    print(f"A / ℏ_q^15 ≈ {float(prefactor_target):.4f}  "
           "(O(1) prefactor target)")
     print()
 
@@ -181,17 +191,17 @@ def main() -> None:
     # Candidate set for residue prefactor: linear combinations + ratios
     # of the basic invariants.
     candidates = {
-        "f_lambda_(3)": 1.0,
-        "f_lambda_(2,1)": 2.0,
-        "f_lambda_(1,1,1)": 1.0,
-        "sum_f_lambda": 4.0,  # 1 + 2 + 1
-        "cocharge_sum_(2,1)": 1.0,
-        "cocharge_sum_(1,1,1)": 3.0,
-        "total_cocharge_3-partitions": 4.0,  # 0 + 1 + 3
-        "hook_product_(3)_inv": 1.0 / 6.0,
-        "hook_product_(2,1)_inv": 1.0 / 3.0,
-        "hook_product_(1,1,1)_inv": 1.0 / 6.0,
-        "[2]_q-like_(q+q⁻¹)_at_q0": 2.0,  # leading term [2]_q = q + q^-1 ≈ 2 at q≈1
+        "f_lambda_(3)": Fraction(1),
+        "f_lambda_(2,1)": Fraction(2),
+        "f_lambda_(1,1,1)": Fraction(1),
+        "sum_f_lambda": Fraction(4),  # 1 + 2 + 1
+        "cocharge_sum_(2,1)": Fraction(1),
+        "cocharge_sum_(1,1,1)": Fraction(3),
+        "total_cocharge_3-partitions": Fraction(4),  # 0 + 1 + 3
+        "hook_product_(3)_inv": Fraction(1, 6),
+        "hook_product_(2,1)_inv": Fraction(1, 3),
+        "hook_product_(1,1,1)_inv": Fraction(1, 6),
+        "[2]_q-like_(q+q⁻¹)_at_q0": Fraction(2),  # leading term [2]_q = q + q^-1 ≈ 2 at q≈1
     }
 
     results = report_residue_proximity(candidates, RESIDUE_A)
@@ -202,8 +212,8 @@ def main() -> None:
     print("| Candidate | value | ratio_to_target | tier |")
     print("|-----------|-------|------------------|------|")
     for name, r in results.items():
-        print(f"| {name:35s} | {r['value']:5.3f} | "
-              f"{r['ratio_to_target']:15.4f} | {r['tier']} |")
+        print(f"| {name:35s} | {float(Fraction(r['value'])):5.3f} | "
+              f"{float(Decimal(r['ratio_to_target'])):15.4f} | {r['tier']} |")
     print()
 
     print("VERDICT (Step 1):")
@@ -245,15 +255,15 @@ def main() -> None:
     )
     wb.add_data(
         "residue_target_A",
-        RESIDUE_A,
+        str(RESIDUE_A),
     )
     wb.add_data(
         "h_q_substrate",
-        H_Q_SUBSTRATE,
+        str(H_Q_SUBSTRATE),
     )
     wb.add_data(
         "prefactor_target",
-        RESIDUE_A / (H_Q_SUBSTRATE ** 15),
+        str(prefactor_target),
     )
     wb.add_data(
         "crystal_data_3_partitions",
