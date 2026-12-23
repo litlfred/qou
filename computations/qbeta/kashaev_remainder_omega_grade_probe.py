@@ -151,8 +151,12 @@ def kashaev(N: int):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = _time.time()
-    mp.dps = DPS
 
     V = 2 * mp.clsin(2, mp.pi / 3)
     three_pi = 3 * mp.pi
