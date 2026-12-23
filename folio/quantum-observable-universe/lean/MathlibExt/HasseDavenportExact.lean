@@ -175,11 +175,19 @@ theorem prod_Ico_eq_neg {ψ : AddChar F O} (hψ : ψ.IsPrimitive) (ρ : MulChar 
   rw [prod_range_eq_mul_Ico _ hn, pow_zero, gaussSum_one_eq hψ]
   ring
 
-/-- **Hasse–Davenport in a local ring, odd residue characteristic.** -/
-theorem hasseDavenport_local [CharZero O] (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) [CharP F p]
+/-- **Hasse–Davenport in a local ring, from its core case.** The core case is the formula for
+`χ = τ^c`, `ρ = τ^K` with `nK = q - 1`, `c < K`, `τ` an inverse Teichmüller character. -/
+theorem hasseDavenport_local_of_core [CharZero O] (p : ℕ) [hp : Fact p.Prime] [CharP F p]
     {f : ℕ} (hf : Fintype.card F = p ^ f) {ζ : O} (hζ : IsPrimitiveRoot ζ (Fintype.card F - 1))
     (hpB : residue O (p : O) = 0) {ψ : AddChar F O} (hψ : ψ.IsPrimitive)
-    (hfrob : ∀ x, ψ (x ^ p) = ψ x) {n : ℕ} (χ ρ : MulChar F O) (hρ : orderOf ρ = n)
+    (hcore : ∀ {ι : F →+* ResidueField O} {τ : MulChar F O},
+      Stickelberger.InverseTeichmuller (residue O) ι τ → ∀ {g : Fˣ},
+      (∀ x, x ∈ Subgroup.zpowers g) → IsPrimitiveRoot (τ g) (Fintype.card F - 1) →
+      ∀ {n K c : ℕ}, n * K + 1 = Fintype.card F → 0 < n → c < K → (τ ^ c) ^ n ≠ 1 →
+      ∏ j ∈ range n, gaussSum (τ ^ (c + j * K)) ψ =
+        (τ ^ c)⁻¹ (n : F) ^ n *
+          (gaussSum (τ ^ (n * c)) ψ * ∏ j ∈ range (n - 1), gaussSum (τ ^ ((j + 1) * K)) ψ))
+    {n : ℕ} (χ ρ : MulChar F O) (hρ : orderOf ρ = n)
     (h : ∀ j < n, χ * ρ ^ j ≠ 1) :
     ∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ =
       (χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ := by
@@ -248,7 +256,7 @@ theorem hasseDavenport_local [CharZero O] (p : ℕ) [hp : Fact p.Prime] (hp2 : p
     rw [← hχn]; exact pow_ne_one_of_mul_pow_ne_one _ hρ h
   have hcK : c₀ < K := Nat.mod_lt c hK0
   have hnK : n * K + 1 = Fintype.card F := by omega
-  have hcore := hasseDavenport_core H p hp2 hf hg hτg hψ hfrob hnK hn hcK hcn
+  have hcore := hcore H hg hτg hnK hn hcK hcn
   -- the left side
   have hLHS : ∏ j ∈ range n, gaussSum (τ ^ c * (σ ^ e) ^ j) ψ =
       ∏ j ∈ range n, gaussSum (τ ^ (c₀ + j * K)) ψ := by
@@ -281,6 +289,18 @@ theorem hasseDavenport_local [CharZero O] (p : ℕ) [hp : Fact p.Prime] (hp2 : p
     rw [hσ, ← pow_mul, add_comm 1 j, mul_comm K]
   rw [hLHS, hcore, hu, hχn, hIco, ← pow_mul, mul_comm c₀ n]
   ring
+
+/-- **Hasse–Davenport in a local ring, odd residue characteristic.** -/
+theorem hasseDavenport_local [CharZero O] (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) [CharP F p]
+    {f : ℕ} (hf : Fintype.card F = p ^ f) {ζ : O} (hζ : IsPrimitiveRoot ζ (Fintype.card F - 1))
+    (hpB : residue O (p : O) = 0) {ψ : AddChar F O} (hψ : ψ.IsPrimitive)
+    (hfrob : ∀ x, ψ (x ^ p) = ψ x) {n : ℕ} (χ ρ : MulChar F O) (hρ : orderOf ρ = n)
+    (h : ∀ j < n, χ * ρ ^ j ≠ 1) :
+    ∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ =
+      (χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ :=
+  hasseDavenport_local_of_core p hf hζ hpB hψ
+    (fun H _ hg hτg _ _ _ hnK hn hc hcn => hasseDavenport_core H p hp2 hf hg hτg hψ hfrob hnK hn hc hcn)
+    χ ρ hρ h
 
 end Core
 
