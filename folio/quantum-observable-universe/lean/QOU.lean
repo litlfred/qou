@@ -7268,6 +7268,8 @@ import QOU.Transcendental.MathlibExt.AveragedDescent
 import QOU.Transcendental.MathlibExt.AveragedIntegralBound
 import QOU.Transcendental.MathlibExt.SmoothVectors
 import QOU.Transcendental.MathlibExt.SmoothVectorsDense
+import QOU.Transcendental.MathlibExt.SmoothVectorsQuadratic
+import QOU.Transcendental.MathlibExt.WeakDecomposition
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
