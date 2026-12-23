@@ -93,46 +93,27 @@ theorem finrank_residue :
     simpa using p.neg_mem hc
   rw [← (LinearEquiv.ofBijective _ hbij).finrank_eq, Module.finrank_self]
 
-set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
+/-- If `R / p = k`, then `[S / pS : k] = [L : K]`. -/
+theorem finrank_quotient_map_of_residue {k R S K L : Type*} [Field k] [CommRing R]
+    [IsDedekindDomain R] [CommRing S] [IsDomain S] [Field K] [Field L] [Algebra k R] [Algebra k S]
+    [Algebra R S] [IsScalarTower k R S] [Algebra R K] [IsFractionRing R K] [Algebra S L]
+    [IsFractionRing S L] [Algebra K L] [Algebra R L] [IsScalarTower R K L] [IsScalarTower R S L]
+    [Module.Finite R S] (p : Ideal R) [hp : p.IsMaximal] (h1 : Module.finrank k (R ⧸ p) = 1) :
+    Module.finrank k (S ⧸ Ideal.map (algebraMap R S) p) = Module.finrank K L := by
+  letI : Field (R ⧸ p) := Ideal.Quotient.field p
+  haveI : IsScalarTower k (R ⧸ p) (S ⧸ Ideal.map (algebraMap R S) p) :=
+    IsScalarTower.of_algebraMap_eq fun c => by
+      change Ideal.Quotient.mk _ (algebraMap k S c) = Ideal.Quotient.mk _ (algebraMap R S _)
+      rw [← IsScalarTower.algebraMap_apply k R S]
+  rw [← Ideal.finrank_quotient_map (S := S) p K L, ← Module.finrank_mul_finrank k (R ⧸ p), h1, one_mul]
+
 /-- `[R₂ / 𝔪R₂ : k] = [F : k(x)]`. -/
 theorem finrank_quotient_map_inftyUnif :
     Module.finrank k (chart₂ k F ⧸ Ideal.map (algebraMap (RatFunc.inftyRing k) (chart₂ k F))
       (Ideal.span {(RatFunc.inftyUnif : RatFunc.inftyRing k)})) =
       Module.finrank (RatFunc k) F := by
-  set p := Ideal.span {(RatFunc.inftyUnif : RatFunc.inftyRing k)}
-  haveI hmax : p.IsMaximal := span_inftyUnif_isMaximal k
-  letI iA : Algebra (RatFunc.inftyRing k ⧸ p)
-      (chart₂ k F ⧸ Ideal.map (algebraMap (RatFunc.inftyRing k) (chart₂ k F)) p) :=
-    Ideal.Quotient.algebraQuotientMapQuotient
-  have h : Module.finrank (RatFunc.inftyRing k ⧸ p)
-      (chart₂ k F ⧸ Ideal.map (algebraMap (RatFunc.inftyRing k) (chart₂ k F)) p) =
-      Module.finrank (RatFunc k) F := Ideal.finrank_quotient_map p (RatFunc k) F
-  haveI : IsScalarTower k (RatFunc.inftyRing k ⧸ p)
-      (chart₂ k F ⧸ Ideal.map (algebraMap (RatFunc.inftyRing k) (chart₂ k F)) p) :=
-    ⟨fun c a b => by
-      obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective a
-      obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective b
-      have e1 : c • Ideal.Quotient.mk p r = Ideal.Quotient.mk p (c • r) := rfl
-      have e2 : ∀ t : chart₂ k F,
-          c • Ideal.Quotient.mk (Ideal.map (algebraMap (RatFunc.inftyRing k) (chart₂ k F)) p) t =
-            Ideal.Quotient.mk (Ideal.map (algebraMap (RatFunc.inftyRing k) (chart₂ k F)) p)
-              (c • t) :=
-        fun t => rfl
-      have e3 : ∀ (a : RatFunc.inftyRing k) (t : chart₂ k F),
-          Ideal.Quotient.mk p a •
-              Ideal.Quotient.mk (Ideal.map (algebraMap (RatFunc.inftyRing k) (chart₂ k F)) p) t =
-            Ideal.Quotient.mk (Ideal.map (algebraMap (RatFunc.inftyRing k) (chart₂ k F)) p)
-              (algebraMap (RatFunc.inftyRing k) (chart₂ k F) a * t) :=
-        fun a t => by
-          rw [Algebra.smul_def, Ideal.Quotient.algebraMap_quotient_map_quotient, ← map_mul]
-      rw [e1, e3, e3, e2]
-      congr 1
-      rw [Algebra.smul_def, Algebra.smul_def, map_mul,
-        ← IsScalarTower.algebraMap_apply k (RatFunc.inftyRing k) (chart₂ k F), mul_assoc]⟩
-  letI : Field (RatFunc.inftyRing k ⧸ p) := Ideal.Quotient.field p
-  rw [← h, ← Module.finrank_mul_finrank k (RatFunc.inftyRing k ⧸ p), finrank_residue, one_mul]
-
+  haveI := span_inftyUnif_isMaximal k
+  exact finrank_quotient_map_of_residue _ (finrank_residue k)
 
 /-- The divisor of poles of the coordinate `x`: `(0, divOf (x · R₂))`. -/
 noncomputable def poleDiv : Divisor (chart₁ k F) (chart₂ k F) :=
@@ -185,36 +166,37 @@ theorem x_mem_L_poleDiv : algebraMap k[X] F X ∈ L k F (poleDiv k F) := by
     rw [chartIdeal_poleDiv]
     exact FractionalIdeal.mem_spanSingleton_self _ _
 
+/-- `dim_k (x S / S) = dim_k (S / J)`, when `J` is the ideal `x⁻¹ S`. -/
+theorem finrank_span_quot {k S F : Type*} [Field k] [CommRing S] [IsDedekindDomain S] [Field F]
+    [Algebra S F] [IsFractionRing S F] [Algebra k S] [Algebra k F] [IsScalarTower k S F] {x : F}
+    (hx : x ≠ 0) {J : Ideal S}
+    (hJ : (J : FractionalIdeal S⁰ F) = FractionalIdeal.spanSingleton S⁰ x⁻¹)
+    (h1 : (1 : FractionalIdeal S⁰ F) ≤ FractionalIdeal.spanSingleton S⁰ x) :
+    Module.finrank k ((FractionalIdeal.spanSingleton S⁰ x : Submodule S F).restrictScalars k ⧸
+      (((1 : FractionalIdeal S⁰ F) : Submodule S F).restrictScalars k).comap
+        ((FractionalIdeal.spanSingleton S⁰ x : Submodule S F).restrictScalars k).subtype) =
+      Module.finrank k (S ⧸ J) := by
+  refine (restrictQuotEquiv (k := k) _ _).finrank_eq.trans ?_
+  have H : FractionalIdeal.spanSingleton S⁰ x * FractionalIdeal.spanSingleton S⁰ x⁻¹ = 1 * 1 := by
+    rw [FractionalIdeal.spanSingleton_mul_spanSingleton, mul_inv_cancel₀ hx,
+      FractionalIdeal.spanSingleton_one, one_mul]
+  have e2 := ((FractionalIdeal.quotientEquiv (FractionalIdeal.spanSingleton S⁰ x) 1 1
+    (FractionalIdeal.spanSingleton S⁰ x⁻¹) H h1
+    (by rw [← hJ]; exact FractionalIdeal.coeIdeal_le_one)
+    (by rw [Ne, FractionalIdeal.spanSingleton_eq_zero_iff]; exact inv_ne_zero hx)
+    (by rw [Ne, FractionalIdeal.spanSingleton_eq_zero_iff]; exact hx)).restrictScalars k).finrank_eq
+  rw [e2, ← hJ]
+  exact ((idealEquiv (K := F) J).restrictScalars k).finrank_eq.symm
 
-set_option maxHeartbeats 1000000 in
 /-- `dim_k I₂(D∞) / I₂(0) = [F : k(x)]`. -/
 theorem finrank_quot_poleDiv :
     Module.finrank k (U₂ k F (poleDiv k F) ⧸
       (U₂ k F (0 : Divisor (chart₁ k F) (chart₂ k F))).comap
         (U₂ k F (poleDiv k F)).subtype) = Module.finrank (RatFunc k) F := by
-  set S := chart₂ k F
-  set J := Ideal.map (algebraMap (RatFunc.inftyRing k) S)
-      (Ideal.span {(RatFunc.inftyUnif : RatFunc.inftyRing k)})
-  have e1 := (restrictQuotEquiv (k := k)
-    ((chartIdeal (K := F) (0 : HeightOneSpectrum S →₀ ℤ) : FractionalIdeal S⁰ F) : Submodule S F)
-    ((chartIdeal (K := F) (poleDiv k F).2 : FractionalIdeal S⁰ F) : Submodule S F)).finrank_eq
-  refine e1.trans ?_
-  rw [chartIdeal_poleDiv, chartIdeal_zero₀]
-  have hx := x_ne_zero k F
-  have H : FractionalIdeal.spanSingleton S⁰ (algebraMap k[X] F X) *
-      FractionalIdeal.spanSingleton S⁰ (algebraMap k[X] F X)⁻¹ = 1 * 1 := by
-    rw [FractionalIdeal.spanSingleton_mul_spanSingleton, mul_inv_cancel₀ hx,
-      FractionalIdeal.spanSingleton_one, one_mul]
-  have e2 := ((FractionalIdeal.quotientEquiv
-    (FractionalIdeal.spanSingleton S⁰ (algebraMap k[X] F X)) 1 1
-    (FractionalIdeal.spanSingleton S⁰ (algebraMap k[X] F X)⁻¹) H (one_le_span_x k F)
-    (by rw [← coe_map_inftyUnif]; exact FractionalIdeal.coeIdeal_le_one)
-    (by rw [Ne, FractionalIdeal.spanSingleton_eq_zero_iff]; exact inv_ne_zero hx)
-    (by rw [Ne, FractionalIdeal.spanSingleton_eq_zero_iff]; exact hx)).restrictScalars k).finrank_eq
-  rw [e2, ← coe_map_inftyUnif]
-  rw [← ((idealEquiv (K := F) J).restrictScalars k).finrank_eq]
-  exact finrank_quotient_map_inftyUnif k F
-
+  have h := (finrank_span_quot (k := k) (x_ne_zero k F) (coe_map_inftyUnif k F)
+    (one_le_span_x k F)).trans (finrank_quotient_map_inftyUnif k F)
+  rw [← chartIdeal_poleDiv, ← chartIdeal_zero₀ (R := chart₂ k F) (K := F)] at h
+  exact h
 
 set_option maxHeartbeats 1000000 in
 /-- **`deg D∞ = [F : k(x)]`.** -/
