@@ -45,7 +45,7 @@ open Equiv (Perm)
 variable {k : Type} [Field k] {n : ℕ}
 
 /-- The nilpotent `x − 1` as an endomorphism of `k^n`. -/
-noncomputable def nil (x : Unipotent k n) : End k (Fin n → k) :=
+def nil {k : Type} [CommRing k] (x : Unipotent k n) : End k (Fin n → k) :=
   (x.1 : End k (Fin n → k)) - 1
 
 /-- The columns of `ν` are the classes of `f`. -/
@@ -106,7 +106,73 @@ abbrev PointCounts (S : SpringerData k n C) : Prop := TopCounts S.topData
 
 end Data
 
-/-! ### Jordan types of unipotents -/
+/-! ### Unipotent classes over any commutative ring -/
+
+section Ring
+
+variable {R : Type} [CommRing R]
+
+lemma conj_iff_nil {x y : Unipotent R n} : (∃ g, conjU g x = y) ↔
+    ∃ e : (Fin n → R) ≃ₗ[R] (Fin n → R), ∀ v, e (nil x v) = nil y (e v) := by
+  constructor
+  · rintro ⟨g, rfl⟩
+    refine ⟨LinearMap.GeneralLinearGroup.generalLinearEquiv R _ g, fun v => ?_⟩
+    have h : (g : End R (Fin n → R)) * nil x = nil (conjU g x) * (g : End R (Fin n → R)) := by
+      show _ = (((g * x.1 * g⁻¹ : GLn R n) : End R (Fin n → R)) - 1) * _
+      rw [conj_sub_one, mul_assoc, Units.inv_mul, mul_one]; rfl
+    exact LinearMap.congr_fun h v
+  · rintro ⟨e, he⟩
+    let g : GLn R n := LinearMap.GeneralLinearGroup.ofLinearEquiv e
+    have hcomp : (g : End R (Fin n → R)) * nil x = nil y * (g : End R (Fin n → R)) :=
+      LinearMap.ext he
+    refine ⟨g, Subtype.ext (Units.ext (sub_left_injective ((conj_sub_one g x.1).trans ?_)))⟩
+    show (g : End R (Fin n → R)) * nil x * ((g⁻¹ : GLn R n) : End R (Fin n → R)) = nil y
+    rw [hcomp, mul_assoc, Units.mul_inv, mul_one]
+
+/-- **Conjugacy of unipotents over any commutative ring**: unipotents whose modules `Q_j` are
+projective are conjugate exactly when these modules are isomorphic. -/
+theorem conj_iff_blocks {x y : Unipotent R n} [∀ j, Module.Projective R (Blocks (nil x) j)] :
+    (∃ g, conjU g x = y) ↔ ∀ j, Nonempty (Blocks (nil x) j ≃ₗ[R] Blocks (nil y) j) := by
+  rw [conj_iff_nil]
+  exact ⟨fun ⟨e, he⟩ => gradedEquiv e he, exists_equiv_of_graded x.2 y.2⟩
+
+/-- **The unipotent classes that have a Jordan form correspond to the diagrams with `n` cells**,
+over any non-zero commutative ring: such an `x` has exactly one type, and `x` and `y` are conjugate
+exactly when they have the same type. -/
+theorem conj_iff_hasForm [Nontrivial R] {x y : Unipotent R n} {μ ν : YoungDiagram}
+    (hx : HasForm (nil x) μ) (hy : HasForm (nil y) ν) : (∃ g, conjU g x = y) ↔ μ = ν := by
+  rw [conj_iff_nil]
+  constructor
+  · rintro ⟨e, he⟩
+    refine jordanForm_unique x.2 hx ((hasForm_iff x.2 ν).2 fun j => ?_)
+    exact ⟨(gradedEquiv e he j).some ≪≫ₗ ((hasForm_iff y.2 ν).1 hy j).some⟩
+  · rintro rfl
+    exact exists_equiv_of_hasForm hx hy
+
+/-- Every diagram with `n` cells is the type of a unipotent, over any commutative ring. -/
+theorem exists_unipotent_hasForm (R : Type) [CommRing R] {μ : YoungDiagram}
+    (hμ : μ.cells.card = n) : ∃ x : Unipotent R n, HasForm (nil x) μ := by
+  let t : Fin n ≃ μ.cells := Fintype.equivOfCardEq (by simp [hμ])
+  let E : (Fin n → R) ≃ₗ[R] (μ.cells → R) := LinearEquiv.funCongrLeft R R t.symm
+  let N : End R (Fin n → R) := E.symm.conj (shift R μ)
+  have hN : IsNilpotent N := by
+    obtain ⟨s, hs⟩ := shift_nilpotent R μ
+    refine ⟨s, ?_⟩
+    have hpow : ∀ j, N ^ j = E.symm.conj (shift R μ ^ j) := by
+      intro j
+      induction j with
+      | zero => rw [pow_zero, pow_zero]; exact (LinearEquiv.conj_id E.symm).symm
+      | succ j ih => rw [pow_succ, pow_succ, ih]; exact (LinearEquiv.conj_comp E.symm _ _).symm
+    rw [hpow, hs, map_zero]
+  obtain ⟨u, hu⟩ := hN.isUnit_add_one
+  have hu' : (u : End R (Fin n → R)) - 1 = N := by rw [hu, add_sub_cancel_right]
+  refine ⟨⟨u, hu'.symm ▸ hN⟩, E, fun v => ?_⟩
+  show E (((u : End R (Fin n → R)) - 1) v) = _
+  rw [hu', LinearEquiv.conj_apply_apply, LinearEquiv.apply_symm_apply, LinearEquiv.symm_symm]
+
+end Ring
+
+/-! ### Jordan types of unipotents over a field -/
 
 lemma hasJordanType_iff (x : Unipotent k n) (μ : YoungDiagram) :
     HasJordanType x μ ↔ μ.cells.card = n ∧ JType (nil x) ⊤ μ.colLen := by
@@ -128,54 +194,26 @@ theorem exists_hasJordanType (x : Unipotent k n) : ∃ μ, HasJordanType x μ :=
 /-- Unipotents of the same type are conjugate. -/
 theorem exists_conj_of_hasJordanType {x y : Unipotent k n} {μ : YoungDiagram}
     (hx : HasJordanType x μ) (hy : HasJordanType y μ) : ∃ g, conjU g x = y := by
-  obtain ⟨e, he⟩ := exists_equiv_of_jType ((hasJordanType_iff x μ).1 hx).2
-    ((hasJordanType_iff y μ).1 hy).2
-  let g : GLn k n := LinearMap.GeneralLinearGroup.ofLinearEquiv e
-  have hcomp : (g : End k (Fin n → k)) * nil x = nil y * (g : End k (Fin n → k)) :=
-    LinearMap.ext he
-  refine ⟨g, Subtype.ext (Units.ext (sub_left_injective ((conj_sub_one g x.1).trans ?_)))⟩
-  show (g : End k (Fin n → k)) * nil x * ((g⁻¹ : GLn k n) : End k (Fin n → k)) = nil y
-  rw [hcomp, mul_assoc, Units.mul_inv, mul_one]
+  rw [conj_iff_nil]
+  exact exists_equiv_of_jType ((hasJordanType_iff x μ).1 hx).2 ((hasJordanType_iff y μ).1 hy).2
 
-/-- A nilpotent of a given type on `F^n`. -/
-theorem exists_nilpotent (F : Type) [Field F] {μ : YoungDiagram} (hμ : μ.cells.card = n) :
-    ∃ N : End F (Fin n → F), JType N ⊤ μ.colLen := by
-  let t : Fin n ≃ μ.cells := Fintype.equivOfCardEq (by simp [hμ])
-  let E : (μ.cells → F) ≃ₗ[F] (Fin n → F) := LinearEquiv.funCongrLeft F F t
-  have hpow : ∀ j, (E.conj (shift F μ)) ^ j = E.conj (shift F μ ^ j) := by
-    intro j
-    induction j with
-    | zero => rw [pow_zero, pow_zero]; exact (LinearEquiv.conj_id E).symm
-    | succ j ih => rw [pow_succ, pow_succ, ih]; exact (LinearEquiv.conj_comp E _ _).symm
-  refine ⟨E.conj (shift F μ), (jType_iff_rank (by rw [finrank_fin_fun, hμ])).2 fun j => ?_⟩
-  have h := shift_rank (F := F) μ j
-  rw [hpow, finrank_fin_fun]
-  refine (congrArg (· + ∑ i ∈ Finset.range j, μ.colLen i) ?_).trans (h.trans hμ)
-  have hr : LinearMap.range (E.conj (shift F μ ^ j)) =
-      (LinearMap.range (shift F μ ^ j)).map E.toLinearMap := by
-    ext v
-    constructor
-    · rintro ⟨w, rfl⟩
-      exact ⟨_, ⟨E.symm w, rfl⟩, rfl⟩
-    · rintro ⟨_, ⟨w, rfl⟩, rfl⟩
-      exact ⟨E w, by rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply]; rfl⟩
-  rw [hr]
-  exact LinearEquiv.finrank_map_eq E _
+/-- Over a field, the type by ranks is the type of the Jordan form. -/
+lemma hasJordanType_iff_hasForm {x : Unipotent k n} {μ : YoungDiagram} (hμ : μ.cells.card = n) :
+    HasJordanType x μ ↔ HasForm (nil x) μ := by
+  rw [hasJordanType_iff, and_iff_right hμ,
+    jType_iff_hasForm (by rw [hμ, finrank_fin_fun])]
 
 /-- Every Young diagram with `n` cells is the type of a unipotent. -/
 theorem exists_unipotent {μ : YoungDiagram} (hμ : μ.cells.card = n) :
     ∃ x : Unipotent k n, HasJordanType x μ := by
-  obtain ⟨N, hN⟩ := exists_nilpotent k hμ
-  obtain ⟨s, hs⟩ := hN.1
-  have hNs : N ^ s = 0 := by
-    rw [Submodule.map_top] at hs
-    exact LinearMap.range_eq_bot.1 hs
-  have hM : IsNilpotent N := ⟨s, hNs⟩
-  obtain ⟨u, hu⟩ := hM.isUnit_add_one
-  have hu' : (u : End k (Fin n → k)) - 1 = N := by rw [hu, add_sub_cancel_right]
-  exact ⟨⟨u, hu'.symm ▸ hM⟩, (hasJordanType_iff _ μ).2 ⟨hμ, by
-    show JType ((u : End k (Fin n → k)) - 1) ⊤ μ.colLen
-    rw [hu']; exact hN⟩⟩
+  obtain ⟨x, hx⟩ := exists_unipotent_hasForm k hμ
+  exact ⟨x, (hasJordanType_iff_hasForm hμ).2 hx⟩
+
+/-- A nilpotent of a given type on `F^n`. -/
+theorem exists_nilpotent (F : Type) [Field F] {μ : YoungDiagram} (hμ : μ.cells.card = n) :
+    ∃ N : End F (Fin n → F), JType N ⊤ μ.colLen := by
+  obtain ⟨x, hx⟩ := exists_unipotent (k := F) hμ
+  exact ⟨nil x, ((hasJordanType_iff x μ).1 hx).2⟩
 
 /-! ### Large finite fields of the right characteristic -/
 
