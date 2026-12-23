@@ -1,58 +1,58 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-24T21:05:34.799344+00:00",
-  "commitSha": "dd5f163edbddf8601e4c32f0a7557244ca9c33df",
+  "computedAt": "2026-12-23T01:00:21.219696+00:00",
+  "commitSha": "23716ff08357efd5b1c8183071c5d97dd8ec8a8b",
   "assertions": [
     {
       "name": "trM_𝟏",
       "computed": "1.0",
       "expected": "1.0",
       "passed": true,
-      "tolerance": "1.0e-40"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40"
     },
     {
       "name": "trM_σ₀",
       "computed": "0.61268803714646525159582986394589924802630839154509",
       "expected": "0.61268803714646525159582986394589924802630839154509",
       "passed": true,
-      "tolerance": "1.0e-40"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40"
     },
     {
       "name": "trM_σ₀σ₁",
       "computed": "0.37538663086238838399937230337900991145330721988033",
       "expected": "0.37538663086238838399937230337900991145330721988033",
       "passed": true,
-      "tolerance": "1.0e-40"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40"
     },
     {
       "name": "trM_σ₀σ₁σ₀",
       "computed": "0.69116647835844452614771953097904620661424111867814",
       "expected": "0.69116647835844452614771953097904620661424111867814",
       "passed": true,
-      "tolerance": "1.0e-40"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40"
     },
     {
       "name": "trM_σ₁σ₀σ₁",
       "computed": "0.69116647835844452614771953097904620661424111867814",
       "expected": "0.69116647835844452614771953097904620661424111867814",
       "passed": true,
-      "tolerance": "1.0e-40"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40"
     },
     {
       "name": "trM_σ₀²",
       "computed": "1.1280887441143537855931516549992460492834828187552",
       "expected": "1.1280887441143537855931516549992460492834828187552",
       "passed": true,
-      "tolerance": "1.0e-40"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40"
     }
   ],
   "allPassed": true,
-  "durationMs": 360,
+  "durationMs": 1043,
   "computation": "markov-trace-canonical",
   "scriptFile": "markov_trace_canonical.py",
-  "scriptHash": "cfc128cf4276",
-  "scriptCommitSha": "e9f3e2544e015ddc2be3002791dc0163dd6b6854",
+  "scriptHash": "51e0311ddd28",
+  "scriptCommitSha": "23716ff08357efd5b1c8183071c5d97dd8ec8a8b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -60,15 +60,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
