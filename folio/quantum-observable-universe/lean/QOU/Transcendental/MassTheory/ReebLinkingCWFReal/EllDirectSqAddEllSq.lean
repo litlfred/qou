@@ -12,6 +12,6 @@ Archimedean step: T1 ellDirect_sq_add_ell_sq
 namespace QOU.MassTheory.ReebLinkingCWF
 
 theorem ellDirect_sq_add_ell_sq (z : ℝ) : ellDirect z ^ 2 + ell z ^ 2 = 1 :=
-  ellDirectOf_sq_add_ellOf_sq (sq_sqrt_one_add_sq z)
+  ellDirectOf_sq_add_ellOf_sq (isUnit_sqrt_one_add_sq z) (sq_sqrt_one_add_sq z)
 
 end QOU.MassTheory.ReebLinkingCWF

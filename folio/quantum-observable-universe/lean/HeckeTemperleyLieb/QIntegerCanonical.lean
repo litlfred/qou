@@ -146,15 +146,15 @@ theorem qIntBal_eq_twist_canonical (q : F) (n : ℕ) (hq : q ≠ 0) (hq2 : q ^ 2
 
 /-- **The canonical form is bar-even** — the property that forces it. -/
 theorem qIntBal_bar_even_canonical (q : F) (n : ℕ) :
-    qIntBal q⁻¹ n = qIntBal q n :=
-  QOU.Mass.QIntegerBarParity.qIntBal_bar_even q n
+    qIntBal q⁻¹ n = qIntBal q n := by
+  simpa only [Ring.inverse_eq_inv'] using QOU.Mass.QIntegerBarParity.qIntBal_bar_even q n
 
 /-- **The geometric form is bar-COVARIANT, not invariant** — weight `−(n−1)`.
 This is the separating fact: it is why a geometric `[n]` cannot carry a bar-even
 quantity. -/
 theorem qIntGeo_bar_covariant (q : F) (n : ℕ) (hq : q ≠ 0) :
     qIntGeo q⁻¹ n = q⁻¹ ^ (n - 1) * qIntGeo q n :=
-  QOU.Mass.QIntegerBarParity.qIntPoly_bar_covariant q n hq
+  QOU.Mass.QIntegerBarParity.qIntPoly_bar_covariant (mul_inv_cancel₀ hq) n
 
 end Bridge
 

@@ -14,6 +14,7 @@ namespace QOU.MassTheory.ReebLinkingCWF
 
 theorem ell_criticality (w : ℝ) (hw : w ≠ 0) :
     ell (1 / w) ^ 2 * (1 + w ^ 2) = 1 :=
-  ellOf_criticality hw (sq_sqrt_one_add_sq (1 / w))
+  ellOf_criticality (isUnit_sqrt_one_add_sq (1 / w)) (one_div_mul_cancel hw)
+    (sq_sqrt_one_add_sq (1 / w))
 
 end QOU.MassTheory.ReebLinkingCWF
