@@ -77,14 +77,14 @@ from datetime import datetime, timezone
 import mpmath
 from mpmath import mp, mpf, log, fabs
 
-mp.dps = 60
 
 M_MAX = 50                       # solution index m = 0..50 (task spec)
 N_FIT = 14                       # fit window m = 0..N_FIT (low m)
 TAIL = list(range(34, M_MAX + 1))  # extrapolation window (disjoint from fit)
 M_MILLER = 140                   # backward-recursion start for the minimal solution
-Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
-TOL_CONSISTENT = mpf("1e-40")
+with mp.workdps(max(60, mp.dps)):
+    Q_LIST = [mpf("0.9"), mpf("1.05"), mpf("1.10998")]
+    TOL_CONSISTENT = mpf("1e-40")
 
 
 def q_int(n, q):
@@ -299,6 +299,11 @@ def solver_selftest(q):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     results = []
     any_consistent = False
     selftest = [solver_selftest(q) for q in Q_LIST]

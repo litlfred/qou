@@ -91,7 +91,11 @@ def bracket(q, x):
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
     from qou_substrate.constants import Q_MP

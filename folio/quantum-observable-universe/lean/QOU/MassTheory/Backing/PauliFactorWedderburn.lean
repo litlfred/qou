@@ -28,7 +28,7 @@ value, so the integrals are the character values times the block weights `∫ e_
 
 Base ring: generic `[CommRing R]` with `q * q⁻¹ = 1` written `q * q' = 1`; no division.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/pauli-factor-wedderburn.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/pauli-factor-wedderburn.md
 -/
 
 set_option autoImplicit false

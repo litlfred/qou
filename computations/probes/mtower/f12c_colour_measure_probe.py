@@ -81,36 +81,36 @@ check("Sum_k tau(P_k) = G(1/[2]) = [2]^2", z(G.subs(t, 1 / D) - D ** 2))
 check("E[N] = Sum_(k>=1) tau(P_k) = [2]^2 - 1 = [3]", z(D ** 2 - 1 - br(3)))
 
 print("\n== O2 T2 numeric: law of large numbers of the walk, k_n/n -> (q - q^-1)/(q + q^-1) ==")
-mp.mp.dps = 40
-q0 = +Q_MP  # proton pin (registry)
-drift_lim = (q0 - 1 / q0) / (q0 + 1 / q0)
-for kk in (10, 100, 1000):
-    pu = (q0 ** (kk + 2) - q0 ** -(kk + 2)) / ((q0 + 1 / q0) * (q0 ** (kk + 1) - q0 ** -(kk + 1)))
-    print(f"  drift at k={kk}: p_up - p_down = {mp.nstr(2 * pu - 1, 15)}   limit {mp.nstr(drift_lim, 15)}")
-print("  The walk is transient with deterministic speed: the boundary point of tau is a single point,")
-print("  so tau carries no nontrivial measure on colour sectors at infinity (cf. extremality, T2).")
+with mp.workdps(max(40, mp.mp.dps)):
+    q0 = +Q_MP  # proton pin (registry)
+    drift_lim = (q0 - 1 / q0) / (q0 + 1 / q0)
+    for kk in (10, 100, 1000):
+        pu = (q0 ** (kk + 2) - q0 ** -(kk + 2)) / ((q0 + 1 / q0) * (q0 ** (kk + 1) - q0 ** -(kk + 1)))
+        print(f"  drift at k={kk}: p_up - p_down = {mp.nstr(2 * pu - 1, 15)}   limit {mp.nstr(drift_lim, 15)}")
+    print("  The walk is transient with deterministic speed: the boundary point of tau is a single point,")
+    print("  so tau carries no nontrivial measure on colour sectors at infinity (cf. extremality, T2).")
 
-print("\n== O7: the binding multiplier E_0 = Q_beta(n) against derived MeV scales, at proton q0 ==")
-from qou_substrate.constants import M_E_MEV_STR  # noqa: E402
-from pyhecke.constants import Q_BETA_N_MEV  # noqa: E402
-me = mp.mpf(M_E_MEV_STR)
-Qb = mp.mpf(str(Q_BETA_N_MEV))
-h = q0 - 1 / q0
-E0d = me / (q0 * (q0 - 1))
-dnet = abs(h * (h - 2) / 2)
-formA = me * abs(q0 ** 2 - 2 * q0 - 1) * (q0 + 1) / (2 * q0 ** 3)
-qs = sp.symbols("qs", positive=True)
-hs = qs - 1 / qs
-check("exact: Form A = |h(h-2)/2| * m_e/(q(q-1))",
-      z((qs ** 2 - 2 * qs - 1) * (qs + 1) / (2 * qs ** 3) - (hs * (hs - 2) / 2) / (qs * (qs - 1))))
-check("exact: qdim M(-1) = Sum_j q^-(2j+1) = q^-1/(1 - q^-2) = 1/h  (geometric series, q > 1)",
-      z((1 / qs) / (1 - qs ** -2) - 1 / hs))
-print(f"  |Delta(net)| = |h(h-2)/2| at q0 = {mp.nstr(dnet, 12)};  Q_beta/E_0^der = {mp.nstr(Qb / E0d, 12)}")
-rows = [("m_e (CAL-1 unit)", me), ("derived E_0 = m_e/(q(q-1))", E0d),
-        ("Form A = |h(h-2)/2| E_0^der (retired z=1 cell)", formA),
-        ("z_D-ruled cell (AGENTS, 2026-09-08)", mp.mpf("0.4447004")),
-        ("m_e * h", me * h)]
-print(f"  Q_beta(n) used by binding_3A_tower = {mp.nstr(Qb, 12)} MeV (pyhecke.constants.Q_BETA_N_MEV)")
-for nm, v in rows:
-    print(f"  {nm:48s} {mp.nstr(v, 12):>16} MeV   Q_beta/value = {mp.nstr(Qb / v, 10)}")
-print(f"\n  PASS {ok}  FAIL {fail}")
+    print("\n== O7: the binding multiplier E_0 = Q_beta(n) against derived MeV scales, at proton q0 ==")
+    from qou_substrate.constants import M_E_MEV_STR  # noqa: E402
+    from pyhecke.constants import Q_BETA_N_MEV  # noqa: E402
+    me = mp.mpf(M_E_MEV_STR)
+    Qb = mp.mpf(str(Q_BETA_N_MEV))
+    h = q0 - 1 / q0
+    E0d = me / (q0 * (q0 - 1))
+    dnet = abs(h * (h - 2) / 2)
+    formA = me * abs(q0 ** 2 - 2 * q0 - 1) * (q0 + 1) / (2 * q0 ** 3)
+    qs = sp.symbols("qs", positive=True)
+    hs = qs - 1 / qs
+    check("exact: Form A = |h(h-2)/2| * m_e/(q(q-1))",
+          z((qs ** 2 - 2 * qs - 1) * (qs + 1) / (2 * qs ** 3) - (hs * (hs - 2) / 2) / (qs * (qs - 1))))
+    check("exact: qdim M(-1) = Sum_j q^-(2j+1) = q^-1/(1 - q^-2) = 1/h  (geometric series, q > 1)",
+          z((1 / qs) / (1 - qs ** -2) - 1 / hs))
+    print(f"  |Delta(net)| = |h(h-2)/2| at q0 = {mp.nstr(dnet, 12)};  Q_beta/E_0^der = {mp.nstr(Qb / E0d, 12)}")
+    rows = [("m_e (CAL-1 unit)", me), ("derived E_0 = m_e/(q(q-1))", E0d),
+            ("Form A = |h(h-2)/2| E_0^der (retired z=1 cell)", formA),
+            ("z_D-ruled cell (AGENTS, 2026-09-08)", mp.mpf("0.4447004")),
+            ("m_e * h", me * h)]
+    print(f"  Q_beta(n) used by binding_3A_tower = {mp.nstr(Qb, 12)} MeV (pyhecke.constants.Q_BETA_N_MEV)")
+    for nm, v in rows:
+        print(f"  {nm:48s} {mp.nstr(v, 12):>16} MeV   Q_beta/value = {mp.nstr(Qb / v, 10)}")
+    print(f"\n  PASS {ok}  FAIL {fail}")

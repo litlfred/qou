@@ -94,7 +94,11 @@ def leading(expr, order):
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = Q_MP
     f = lambda e: sp.lambdify(q, e, "mpmath")(q0)  # noqa: E731
     n = lambda x, d=50: mp.nstr(x, d, strip_zeros=False)  # noqa: E731
