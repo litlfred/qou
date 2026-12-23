@@ -17,3 +17,5 @@ Not covered: the comparison with the homological linking number (intersection wi
 ## Done when
 
 The owner has answered the card, and the pull request it approves, if any, is merged.
+
+2026-12-23 07:25Z: approved by litlfred (DR-2072), https://github.com/litlfred/qou/pull/18068 (issue 18067).
