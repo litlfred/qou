@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -160,31 +161,19 @@ theorem ocneanu_param_of_two_dim_fibre [IsDomain R]
     linear_combination htr + (qi - q) * hqi
   exact mul_right_cancel₀ hb2ne key
 
-/-- **Convention D's parameter forces the three-row weight to vanish.**
+/-- **Convention D's parameter forces the three-row weight to vanish, over any commutative ring.**
 
-The converse direction of `markovWeights_eq_jones_of_threeRow_eq_zero`: there,
-`y_(1³) = 0` implies `z·[2] = q²`; here, `z·[2] = q²` implies `y_(1³) = 0`.
-Together the two say the Temperley–Lieb condition and the Ocneanu value are
-*equivalent* labels for the same trace, so the fibre-side route of
-`ocneanu_param_of_two_dim_fibre` lands on convention D's weight vector and not
-merely on its parameter.
-
-Hypotheses are the same Markov/character-table equations as in that file
-(`tr 1 = 1`, `tr σ₀ = z`, `tr σ₀σ₁ = z²` expanded against the `H₃(q)`
-`q`-character table), plus the two non-degeneracies the elimination needs:
-`[2]_q ≠ 0` and `[2]_q² ≠ 1`. The second is exactly `[3]_q ≠ 0`, since
-`[2]_q² − 1 = q² + 1 + qi² = [3]_q` when `q·qi = 1` — the root-of-unity
-degeneracy at which `TL₃` itself collapses, so its exclusion is expected rather
-than an artefact of the proof. -/
-theorem threeRow_eq_zero_of_jones_ocneanu [IsDomain R]
+The only hypothesis on `q` is that `[2]_q² − 1 = [3]_q` is not a zero divisor. That `[2]_q` is a
+unit is a consequence of the equations: they give `[2]_q² (y₂₁ + y₁₃) = 1`. The integral-domain
+form is `threeRow_eq_zero_of_jones_ocneanu`. -/
+theorem threeRow_eq_zero_of_regular
     (q qi z y₃ y₂₁ y₁₃ : R)
     (hqi : q * qi = 1)
     (hnorm : y₃ + 2 * y₂₁ + y₁₃ = 1)
     (hsigma : q * y₃ + (q - qi) * y₂₁ + (-qi) * y₁₃ = z)
     (hsigmasigma : q ^ 2 * y₃ + (-1) * y₂₁ + qi ^ 2 * y₁₃ = z ^ 2)
     (hzD : z * (q + qi) = q ^ 2)
-    (hb2ne : q + qi ≠ 0)
-    (h3ne : (q + qi) ^ 2 - 1 ≠ 0) :
+    (h3 : (q + qi) ^ 2 - 1 ∈ nonZeroDivisors R) :
     y₁₃ = 0 := by
   -- Eliminate `y₃` from the `σ₀` equation.
   have hA : (q + qi) * (y₂₁ + y₁₃) = q - z := by
@@ -206,9 +195,39 @@ theorem threeRow_eq_zero_of_jones_ocneanu [IsDomain R]
   have hkill : ((q + qi) ^ 2 * ((q + qi) ^ 2 - 1)) * y₁₃ = 0 := by
     linear_combination -hB' + (2 * q ^ 2 + 1) * hA'
       + 2 * (q + qi) ^ 2 * y₁₃ * hqi
-  rcases mul_eq_zero.mp hkill with h | h
-  · exact absurd h (mul_ne_zero (pow_ne_zero 2 hb2ne) h3ne)
-  · exact h
+  -- `[2]²` is a unit by `hA'`, and `[2]² − 1` is regular.
+  refine (mul_right_mem_nonZeroDivisors_eq_zero_iff h3).mp ?_
+  linear_combination (y₂₁ + y₁₃) * hkill - y₁₃ * ((q + qi) ^ 2 - 1) * hA'
+
+/-- **Convention D's parameter forces the three-row weight to vanish.**
+
+The converse direction of `markovWeights_eq_jones_of_threeRow_eq_zero`: there,
+`y_(1³) = 0` implies `z·[2] = q²`; here, `z·[2] = q²` implies `y_(1³) = 0`.
+Together the two say the Temperley–Lieb condition and the Ocneanu value are
+*equivalent* labels for the same trace, so the fibre-side route of
+`ocneanu_param_of_two_dim_fibre` lands on convention D's weight vector and not
+merely on its parameter.
+
+Hypotheses are the same Markov/character-table equations as in that file
+(`tr 1 = 1`, `tr σ₀ = z`, `tr σ₀σ₁ = z²` expanded against the `H₃(q)`
+`q`-character table), plus two non-degeneracies:
+`[2]_q ≠ 0`, which the equations already imply (`threeRow_eq_zero_of_regular`), and
+`[2]_q² ≠ 1`. The second is exactly `[3]_q ≠ 0`, since
+`[2]_q² − 1 = q² + 1 + qi² = [3]_q` when `q·qi = 1` — the root-of-unity
+degeneracy at which `TL₃` itself collapses, so its exclusion is expected rather
+than an artefact of the proof. -/
+theorem threeRow_eq_zero_of_jones_ocneanu [IsDomain R]
+    (q qi z y₃ y₂₁ y₁₃ : R)
+    (hqi : q * qi = 1)
+    (hnorm : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (hsigma : q * y₃ + (q - qi) * y₂₁ + (-qi) * y₁₃ = z)
+    (hsigmasigma : q ^ 2 * y₃ + (-1) * y₂₁ + qi ^ 2 * y₁₃ = z ^ 2)
+    (hzD : z * (q + qi) = q ^ 2)
+    (_hb2ne : q + qi ≠ 0)
+    (h3ne : (q + qi) ^ 2 - 1 ≠ 0) :
+    y₁₃ = 0 := by
+  exact threeRow_eq_zero_of_regular q qi z y₃ y₂₁ y₁₃ hqi hnorm hsigma hsigmasigma hzD
+    (mem_nonZeroDivisors_of_ne_zero h3ne)
 
 /-- **The composite: a two-dimensional fibre pins the whole `H₃(q)` weight
 vector, with no experimental input.**

@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import MathlibExt.UnitSpecialization
 
 /-!
 # QOU.BraidKnot.HabiroNewtonLadder
@@ -47,9 +48,9 @@ statement the probe checked per-`N`.
 ## Base ring (§7c)
 
 The Newton-ladder section is generic `{R : Type*} [CommRing R]` (no
-inverses).  Nodes `λ_j`, the Habiro term, and the colored Jones need `q⁻¹`,
-hence `{K : Type*} [Field K]` — still fully algebraic, no `ℝ`, no ordering,
-no archimedean construct.  Bar involution is the literal map `q ↦ q⁻¹`.
+inverses).  Nodes `λ_j`, the Habiro term, and the colored Jones need only that `q` be a
+unit: they are stated over any `{K : Type*} [CommRing K]` with `Ring.inverse`.
+Bar involution is the map `q ↦ Ring.inverse q`.
 
 ## What this file does NOT prove
 
@@ -132,56 +133,60 @@ theorem newtonLadder_sum_stable (a : ℕ → R) {x : R} {m : ℕ}
 
 end NewtonLadder
 
-/-! ## The figure-eight instance — bar-even nodes over a field -/
+/-! ## The figure-eight instance — bar-even nodes at a unit `q` -/
 
 section FigureEight
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The bar-even node `λ_j = q^j + q^{−j}` (written inverse-explicitly). -/
-def lam (q : K) (j : ℕ) : K := q ^ j + (q ^ j)⁻¹
+noncomputable def lam (q : K) (j : ℕ) : K := q ^ j + Ring.inverse (q ^ j)
 
-/-- **Nodes are bar-even**: `λ_j(q⁻¹) = λ_j(q)`.  Holds unconditionally over
-    a field (`0⁻¹ = 0` covers `q = 0`). -/
-@[simp] theorem lam_bar_even (q : K) (j : ℕ) : lam q⁻¹ j = lam q j := by
-  simp [lam, inv_pow, add_comm]
+/-- **Nodes are bar-even**: `λ_j(q⁻¹) = λ_j(q)`.  Holds for every unit `q`. -/
+theorem lam_bar_even {q : K} (hq : IsUnit q) (j : ℕ) :
+    lam (Ring.inverse q) j = lam q j := by
+  obtain ⟨u, rfl⟩ := hq
+  rw [lam, lam, Ring.inverse_unit, ← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val,
+    Ring.inverse_unit, Ring.inverse_unit, inv_pow, inv_inv, add_comm]
 
 /-- **The ladder multiplier `A_k = x − λ_{k+1}` is bar-even** (for any
     bar-fixed `x`) — the shape requirement of the 1jrh one-recurrence
     hypothesis, satisfied on the proved knot side. -/
-theorem multiplier_bar_even (q x : K) (k : ℕ) :
-    x - lam q⁻¹ (k + 1) = x - lam q (k + 1) := by
-  rw [lam_bar_even]
+theorem multiplier_bar_even {q : K} (hq : IsUnit q) (x : K) (k : ℕ) :
+    x - lam (Ring.inverse q) (k + 1) = x - lam q (k + 1) := by
+  rw [lam_bar_even hq]
 
 /-- The Habiro–Lê summand of the figure-eight colored Jones:
     `q^{Nk} · (q^{−N−1}; q^{−1})_k · (q^{−N+1}; q)_k`, with the two
     q-Pochhammer products written inverse-explicitly. -/
-def habiroTerm (q : K) (N k : ℕ) : K :=
-  q ^ (N * k) * (∏ j ∈ Finset.range k, (1 - (q ^ (N + 1 + j))⁻¹))
-    * ∏ j ∈ Finset.range k, (1 - q ^ (j + 1) * (q ^ N)⁻¹)
+noncomputable def habiroTerm (q : K) (N k : ℕ) : K :=
+  q ^ (N * k) * (∏ j ∈ Finset.range k, (1 - Ring.inverse (q ^ (N + 1 + j))))
+    * ∏ j ∈ Finset.range k, (1 - q ^ (j + 1) * Ring.inverse (q ^ N))
 
 /-- Per-factor identity:
     `q^N (1 − q^{−N−1−j})(1 − q^{j+1−N}) = λ_N − λ_{j+1}`. -/
-theorem habiro_factor {q : K} (hq : q ≠ 0) (N j : ℕ) :
-    q ^ N * ((1 - (q ^ (N + 1 + j))⁻¹) * (1 - q ^ (j + 1) * (q ^ N)⁻¹))
+theorem habiro_factor {q : K} (hq : IsUnit q) (N j : ℕ) :
+    q ^ N * ((1 - Ring.inverse (q ^ (N + 1 + j))) * (1 - q ^ (j + 1) * Ring.inverse (q ^ N)))
       = lam q N - lam q (j + 1) := by
-  have hN : q ^ N ≠ 0 := pow_ne_zero _ hq
-  have hj : q ^ (j + 1) ≠ 0 := pow_ne_zero _ hq
-  have hNj : q ^ (N + 1 + j) ≠ 0 := pow_ne_zero _ hq
+  have eN := Ring.mul_inverse_cancel _ (hq.pow N)
+  have ej := Ring.mul_inverse_cancel _ (hq.pow (j + 1))
+  have hs : Ring.inverse (q ^ (N + 1 + j)) = Ring.inverse (q ^ (j + 1)) * Ring.inverse (q ^ N) := by
+    rw [← Ring.mul_inverse_rev, ← pow_add, show N + (j + 1) = N + 1 + j by omega]
+  rw [hs]
   unfold lam
-  field_simp
-  ring
+  linear_combination (Ring.inverse (q ^ N) * q ^ (j + 1) * Ring.inverse (q ^ (j + 1))
+    - Ring.inverse (q ^ (j + 1)) - q ^ (j + 1)) * eN + Ring.inverse (q ^ N) * ej
 
 /-- **Termwise Habiro ↔ Newton identity** (strictly stronger than the summed
     probe check): each Habiro–Lê summand IS the Newton-ladder element on the
     bar-even nodes, evaluated at `x = λ_N`. -/
-theorem habiroTerm_eq_newtonLadder {q : K} (hq : q ≠ 0) (N : ℕ) :
+theorem habiroTerm_eq_newtonLadder {q : K} (hq : IsUnit q) (N : ℕ) :
     ∀ k, habiroTerm q N k = newtonLadder (lam q) (lam q N) k := by
   intro k
   induction k with
   | zero => simp [habiroTerm]
   | succ k ih =>
       have step : habiroTerm q N (k + 1)
-          = q ^ N * ((1 - (q ^ (N + 1 + k))⁻¹) * (1 - q ^ (k + 1) * (q ^ N)⁻¹))
+          = q ^ N * ((1 - Ring.inverse (q ^ (N + 1 + k))) * (1 - q ^ (k + 1) * Ring.inverse (q ^ N)))
             * habiroTerm q N k := by
         unfold habiroTerm
         rw [Finset.prod_range_succ, Finset.prod_range_succ]
@@ -191,13 +196,13 @@ theorem habiroTerm_eq_newtonLadder {q : K} (hq : q ≠ 0) (N : ℕ) :
 /-- The N-colored Jones polynomial of the figure-eight knot `4₁`
     (Habiro–Lê form, normalized `J_1 = 1`), as used by
     `computations/figure_eight_aj_operator.py`. -/
-def coloredJones41 (q : K) (N : ℕ) : K :=
+noncomputable def coloredJones41 (q : K) (N : ℕ) : K :=
   ∑ k ∈ Finset.range N, habiroTerm q N k
 
 /-- **Main identity (Λ-Newton / cyclotomic form), all `N`**:
     `J_N(4₁; q) = ∑_{k<N} ∏_{j=1}^{k} (Λ_N − λ_j)` with `Λ_N = λ_N` — all
     Habiro cyclotomic coefficients equal 1. -/
-theorem coloredJones41_eq_newton_sum {q : K} (hq : q ≠ 0) (N : ℕ) :
+theorem coloredJones41_eq_newton_sum {q : K} (hq : IsUnit q) (N : ℕ) :
     coloredJones41 q N
       = ∑ k ∈ Finset.range N, newtonLadder (lam q) (lam q N) k :=
   Finset.sum_congr rfl fun k _ => habiroTerm_eq_newtonLadder hq N k
@@ -205,7 +210,7 @@ theorem coloredJones41_eq_newton_sum {q : K} (hq : q ≠ 0) (N : ℕ) :
 /-- **Termination, all `N ≥ 1`**: extending the Newton sum past `k = N − 1`
     changes nothing — the `j = N` factor is `λ_N − λ_N = 0` (the probe's
     check for `N ≤ 6`, now structural). -/
-theorem coloredJones41_sum_stable {q : K} (hq : q ≠ 0) {N k : ℕ}
+theorem coloredJones41_sum_stable {q : K} (hq : IsUnit q) {N k : ℕ}
     (hN : 1 ≤ N) (hK : N ≤ k) :
     coloredJones41 q N
       = ∑ i ∈ Finset.range k, newtonLadder (lam q) (lam q N) i := by
@@ -215,23 +220,28 @@ theorem coloredJones41_sum_stable {q : K} (hq : q ≠ 0) {N k : ℕ}
 /-- **Bar symmetry / amphichirality, all `N`**: `J_N(4₁; q⁻¹) = J_N(4₁; q)`
     — manifest from the Λ-Newton form since every node is bar-even (the
     probe's empirical check for `N ≤ 9`, now structural). -/
-theorem coloredJones41_bar_symmetric {q : K} (hq : q ≠ 0) (N : ℕ) :
-    coloredJones41 q⁻¹ N = coloredJones41 q N := by
-  rw [coloredJones41_eq_newton_sum (inv_ne_zero hq),
+theorem coloredJones41_bar_symmetric {q : K} (hq : IsUnit q) (N : ℕ) :
+    coloredJones41 (Ring.inverse q) N = coloredJones41 q N := by
+  rw [coloredJones41_eq_newton_sum hq.ringInverse,
       coloredJones41_eq_newton_sum hq]
   refine Finset.sum_congr rfl fun k _ => ?_
-  simp [newtonLadder]
+  simp only [newtonLadder, lam_bar_even hq]
 
 /-- **Anchor**: `J_2` is the Jones polynomial of the figure-eight,
     `V(4₁) = q² + q⁻² − q − q⁻¹ + 1` (the same anchor the compute uses). -/
-theorem coloredJones41_two {q : K} (hq : q ≠ 0) :
-    coloredJones41 q 2 = q ^ 2 + (q ^ 2)⁻¹ - q - q⁻¹ + 1 := by
-  have h2 : q ^ 2 ≠ 0 := pow_ne_zero _ hq
-  have h3 : q ^ 3 ≠ 0 := pow_ne_zero _ hq
-  simp only [coloredJones41, habiroTerm, Finset.sum_range_succ,
-    Finset.sum_range_zero, Finset.prod_range_succ, Finset.prod_range_zero]
-  field_simp
+theorem coloredJones41_two {q : K} (hq : IsUnit q) :
+    coloredJones41 q 2 = q ^ 2 + Ring.inverse (q ^ 2) - q - Ring.inverse q + 1 := by
+  have h := coloredJones41_eq_newton_sum hq 2
+  rw [h, Finset.sum_range_succ, Finset.sum_range_one, newtonLadder_zero, newtonLadder_succ,
+    newtonLadder_zero, lam, lam, zero_add, pow_one]
   ring
+
+/-- The tower commutes with ring homomorphisms on units. -/
+theorem map_coloredJones41 {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) {q : A}
+    (hq : IsUnit q) (N : ℕ) : f (coloredJones41 q N) = coloredJones41 (f q) N := by
+  have hi : ∀ m, f (Ring.inverse (q ^ m)) = Ring.inverse (f q ^ m) := fun m => by
+    rw [map_ringInverse f (hq.pow m), map_pow]
+  simp only [coloredJones41, habiroTerm, map_sum, map_mul, map_prod, map_sub, map_one, map_pow, hi]
 
 end FigureEight
 
