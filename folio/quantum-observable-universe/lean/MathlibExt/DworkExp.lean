@@ -5,10 +5,11 @@ import Mathlib.Data.Nat.Choose.Sum
 /-!
 # Exponential series for the Gross–Koblitz formula
 
-Formal power series over a `ℚ`-algebra. `expPow d y` is `exp(y X^d)`; these multiply as
+Formal power series over a `ℚ`-algebra, with every statement free of denominators. `expPow d y` is
+`exp(y X^d)`, built from the coefficients of Mathlib's `PowerSeries.exp`; these series multiply as
 exponentials (`expPow_mul`). The coefficients `c_n` of `exp(X + X^p / p)` (`dworkCoeff`) satisfy
 `n c_n = c_{n-1} + c_{n-p}` (`dworkCoeff_rec`), and, for `a < p`,
-`Σ_k C(m, k) (-p)^k k! c_{a + p k} = (-p)^m m! / (a + p m)!` (`sum_choose_dworkCoeff`), which is the
+`(a + p m)! Σ_k C(m, k) (-p)^k k! c_{a + p k} = (-p)^m m!` (`sum_choose_dworkCoeff`): the
 coefficient of `X^{a + p m}` in `exp(X + X^p / p) · exp(-X^p / p) = exp(X)`.
 -/
 
@@ -18,6 +19,7 @@ open Finset PowerSeries
 namespace DworkExp
 variable {A : Type*} [CommRing A]
 
+/-- `(k + l)! = C(k + l, k) k! l!`. -/
 theorem factorial_add_eq (k l : ℕ) :
     ((k + l).factorial : ℚ) = (k + l).choose k * k.factorial * l.factorial := by
   have := Nat.choose_mul_factorial_mul_factorial (Nat.le_add_right k l)
@@ -61,47 +63,61 @@ theorem mk_dvd_mul_mk_dvd {d : ℕ} (hd : d ≠ 0) (g h : ℕ → A) :
     · rw [if_neg fun hb => hn (hx ▸ dvd_add ha hb), mul_zero]
     · rw [if_neg ha, zero_mul]
 
+/-- `n! · (1/n!) = 1` for the coefficients of Mathlib's exponential. -/
+theorem factorial_mul_coeff_exp (n : ℕ) : (n.factorial : ℚ) * coeff n (exp ℚ) = 1 := by
+  rw [coeff_exp, Algebra.algebraMap_self_apply]
+  exact mul_one_div_cancel (Nat.cast_ne_zero.mpr n.factorial_ne_zero)
+
+/-- The coefficients of `exp` multiply as `1/k! · 1/l! = C(k + l, k) / (k + l)!`. -/
+theorem coeff_exp_mul_coeff_exp (k l : ℕ) :
+    coeff k (exp ℚ) * coeff l (exp ℚ) = ((k + l).choose k : ℕ) * coeff (k + l) (exp ℚ) := by
+  have h1 := factorial_mul_coeff_exp k
+  have h2 := factorial_mul_coeff_exp l
+  have h3 := factorial_mul_coeff_exp (k + l)
+  rw [factorial_add_eq] at h3
+  linear_combination (-(coeff k (exp ℚ) * coeff l (exp ℚ))) * h3
+    + ((k + l).choose k * coeff (k + l) (exp ℚ) * (l.factorial * coeff l (exp ℚ))) * h1
+    + ((k + l).choose k * coeff (k + l) (exp ℚ)) * h2
+
+/-- `(m + 1) · 1/(m + 1)! = 1/m!`. -/
+theorem succ_mul_coeff_exp (m : ℕ) :
+    ((m : ℚ) + 1) * coeff (m + 1) (exp ℚ) = coeff m (exp ℚ) := by
+  have h1 := factorial_mul_coeff_exp m
+  have h2 := factorial_mul_coeff_exp (m + 1)
+  rw [Nat.factorial_succ, Nat.cast_mul] at h2
+  have h3 : (m.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr m.factorial_ne_zero
+  refine mul_left_cancel₀ h3 ?_
+  push_cast at h2
+  linear_combination h2 - h1
+
 variable [Algebra ℚ A]
 
 /-- The series `exp(y X^d)`. -/
 noncomputable def expPow (d : ℕ) (y : A) : A⟦X⟧ :=
-  mk fun n => if d ∣ n then y ^ (n / d) * algebraMap ℚ A (1 / (n / d).factorial) else 0
+  mk fun n => if d ∣ n then y ^ (n / d) * algebraMap ℚ A (coeff (n / d) (exp ℚ)) else 0
 
 theorem coeff_expPow_mul {d : ℕ} (hd : d ≠ 0) (y : A) (m : ℕ) :
-    coeff (d * m) (expPow d y) = y ^ m * algebraMap ℚ A (1 / m.factorial) := by
+    coeff (d * m) (expPow d y) = y ^ m * algebraMap ℚ A (coeff m (exp ℚ)) := by
   rw [expPow, coeff_mk, if_pos (dvd_mul_right _ _), Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hd)]
 
 theorem coeff_expPow_of_not_dvd {d n : ℕ} (h : ¬ d ∣ n) (y : A) : coeff n (expPow d y) = 0 := by
   rw [expPow, coeff_mk, if_neg h]
 
-theorem coeff_exp (y : A) (n : ℕ) :
-    coeff n (expPow 1 y) = y ^ n * algebraMap ℚ A (1 / n.factorial) := by
+theorem coeff_expPow_one (y : A) (n : ℕ) :
+    coeff n (expPow 1 y) = y ^ n * algebraMap ℚ A (coeff n (exp ℚ)) := by
   simpa only [one_mul] using coeff_expPow_mul one_ne_zero y n
 
 theorem expPow_mul {d : ℕ} (hd : d ≠ 0) (y z : A) :
     expPow d y * expPow d z = expPow d (y + z) := by
-  rw [expPow, expPow, mk_dvd_mul_mk_dvd hd (fun n => y ^ n * algebraMap ℚ A (1 / n.factorial))
-    (fun n => z ^ n * algebraMap ℚ A (1 / n.factorial)), expPow]
+  rw [expPow, expPow, mk_dvd_mul_mk_dvd hd (fun n => y ^ n * algebraMap ℚ A (coeff n (exp ℚ)))
+    (fun n => z ^ n * algebraMap ℚ A (coeff n (exp ℚ))), expPow]
   congr 1; ext n
   split_ifs
   · rw [(Commute.all y z).add_pow', sum_mul]
     refine sum_congr rfl fun x hx => ?_
     rw [mem_antidiagonal] at hx
     rw [nsmul_eq_mul, ← hx, ← map_natCast (algebraMap ℚ A)]
-    have : (1 / x.1.factorial : ℚ) * (1 / x.2.factorial)
-        = ((x.1 + x.2).choose x.1 : ℕ) * (1 / (x.1 + x.2).factorial) := by
-      have h1 : (x.1.factorial : ℚ) * (1 / x.1.factorial) = 1 :=
-        mul_one_div_cancel (Nat.cast_ne_zero.mpr x.1.factorial_ne_zero)
-      have h2 : (x.2.factorial : ℚ) * (1 / x.2.factorial) = 1 :=
-        mul_one_div_cancel (Nat.cast_ne_zero.mpr x.2.factorial_ne_zero)
-      have h3 : ((x.1 + x.2).factorial : ℚ) * (1 / (x.1 + x.2).factorial) = 1 :=
-        mul_one_div_cancel (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))
-      set u := (1 / x.1.factorial : ℚ)
-      set v := (1 / x.2.factorial : ℚ)
-      set w := (1 / (x.1 + x.2).factorial : ℚ)
-      rw [factorial_add_eq] at h3
-      linear_combination (-(u * v)) * h3
-        + ((x.1 + x.2).choose x.1 * w * (x.2.factorial * v)) * h1 + ((x.1 + x.2).choose x.1 * w) * h2
+    have := coeff_exp_mul_coeff_exp x.1 x.2
     have h2 := congrArg (algebraMap ℚ A) this
     rw [map_mul, map_mul] at h2
     linear_combination (y ^ x.1 * z ^ x.2) * h2
@@ -135,12 +151,9 @@ theorem derivative_expPow (e : ℕ) (y : A) :
     subst hn
     rw [if_pos ⟨m + 1, hm⟩, if_pos (Nat.le_add_left _ _), Nat.add_sub_cancel, if_pos ⟨m, rfl⟩,
       hm, Nat.mul_div_cancel_left _ e.succ_pos, Nat.mul_div_cancel_left _ e.succ_pos]
-    have h1 : (1 / (m + 1).factorial : ℚ) * (((e + 1) * m + e : ℕ) + 1)
-        = ((e + 1 : ℕ) : ℚ) * (1 / m.factorial) := by
-      have h3 : (m.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr m.factorial_ne_zero
-      have h4 : ((m : ℚ) + 1) * ((m : ℚ) + 1)⁻¹ = 1 := mul_inv_cancel₀ (Nat.cast_add_one_ne_zero m)
-      rw [Nat.factorial_succ, one_div, one_div]; push_cast; rw [mul_inv]
-      linear_combination (((e : ℚ) + 1) * (m.factorial : ℚ)⁻¹) * h4
+    have h1 : coeff (m + 1) (exp ℚ) * (((e + 1) * m + e : ℕ) + 1)
+        = ((e + 1 : ℕ) : ℚ) * coeff m (exp ℚ) := by
+      push_cast; linear_combination ((e : ℚ) + 1) * succ_mul_coeff_exp m
     have h2 := congrArg (algebraMap ℚ A) h1
     simp only [map_mul, map_add, map_natCast, map_one] at h2
     linear_combination y ^ (m + 1) * h2
@@ -170,18 +183,20 @@ theorem dworkCoeff_rec {p : ℕ} (hp : p ≠ 0) (n : ℕ) :
   rw [Nat.succ_eq_add_one, ← add_assoc, Nat.add_sub_cancel, mul_comm, Nat.cast_succ]
   exact h1.trans (add_comm _ _)
 
-/-- `(-p)^m m! / (a + p m)! = Σ_k C(m, k) (-p)^k k! c_{a + p k}`, for `a < p`. -/
+/-- `(a + p m)! · Σ_k C(m, k) (-p)^k k! c_{a + p k} = (-p)^m m!`, for `a < p`: the coefficient of
+`X^{a + p m}` in `exp(X + X^p / p) · exp(-X^p / p) = exp(X)`. -/
 theorem sum_choose_dworkCoeff {p a : ℕ} (ha : a < p) (m : ℕ) :
-    ∑ k ∈ range (m + 1), (m.choose k : ℚ) * ((-(p : ℚ)) ^ k * k.factorial * dworkCoeff p (a + p * k))
-      = (-(p : ℚ)) ^ m * m.factorial / (a + p * m).factorial := by
+    ((a + p * m).factorial : ℚ) *
+      ∑ k ∈ range (m + 1), (m.choose k : ℚ) * ((-(p : ℚ)) ^ k * k.factorial * dworkCoeff p (a + p * k))
+      = (-(p : ℚ)) ^ m * m.factorial := by
   have hp : p ≠ 0 := by omega
   have hp0 : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hp
   have h : (expPow 1 (1 : ℚ) * expPow p (1 / p : ℚ)) * expPow p (-(1 / p) : ℚ) = expPow 1 1 := by
     rw [mul_assoc, expPow_mul hp, add_neg_cancel, expPow_zero p hp, mul_one]
   have h1 := congrArg (coeff (a + p * m)) h
-  rw [coeff_mul, coeff_exp, one_pow, one_mul] at h1
+  rw [coeff_mul, coeff_expPow_one, one_pow, one_mul] at h1
   have h2 : ∑ k ∈ range (m + 1), dworkCoeff p (a + p * k)
-      * ((-(1 / p) : ℚ) ^ (m - k) * (1 / (m - k).factorial)) = 1 / (a + p * m).factorial := by
+      * ((-(1 / p) : ℚ) ^ (m - k) * coeff (m - k) (exp ℚ)) = coeff (a + p * m) (exp ℚ) := by
     refine Eq.trans ?_ h1
     refine sum_of_injOn (fun k => (a + p * k, p * (m - k))) ?_ ?_ ?_ ?_
     · intro k hk l hl hkl
@@ -208,17 +223,36 @@ theorem sum_choose_dworkCoeff {p a : ℕ} (ha : a < p) (m : ℕ) :
     · intro k _
       rw [coeff_expPow_mul hp]
       rfl
-  rw [mul_div_assoc, div_eq_mul_one_div (m.factorial : ℚ), ← h2, mul_sum, mul_sum]
-  refine sum_congr rfl fun k hk => ?_
-  obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le (Nat.lt_succ_iff.mp (mem_range.mp hk))
-  have h3 := factorial_add_eq k l
-  have h4 : (l.factorial : ℚ) * (1 / l.factorial) = 1 :=
-    mul_one_div_cancel (Nat.cast_ne_zero.mpr l.factorial_ne_zero)
-  have h5 : (-(p : ℚ)) ^ l * (-(1 / p)) ^ l = 1 := by
-    rw [← mul_pow, neg_mul_neg, mul_one_div_cancel hp0, one_pow]
-  rw [Nat.add_sub_cancel_left, h3, pow_add]
-  set u := (1 / l.factorial : ℚ)
-  set v := (-(1 / p) : ℚ) ^ l
-  linear_combination (-(((k + l).choose k : ℚ) * (-(p : ℚ)) ^ k * k.factorial * dworkCoeff p (a + p * k)))
-    * (((-(p : ℚ)) ^ l * v) * h4 + h5)
+  have h3 : ∑ k ∈ range (m + 1), (m.choose k : ℚ) * ((-(p : ℚ)) ^ k * k.factorial * dworkCoeff p (a + p * k))
+      = (-(p : ℚ)) ^ m * m.factorial * coeff (a + p * m) (exp ℚ) := by
+    rw [← h2, mul_sum]
+    refine sum_congr rfl fun k hk => ?_
+    obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le (Nat.lt_succ_iff.mp (mem_range.mp hk))
+    have h4 := factorial_mul_coeff_exp l
+    have h5 : (-(p : ℚ)) ^ l * (-(1 / p)) ^ l = 1 := by
+      rw [← mul_pow, neg_mul_neg, mul_one_div_cancel hp0, one_pow]
+    rw [Nat.add_sub_cancel_left, factorial_add_eq, pow_add]
+    set u := coeff l (exp ℚ)
+    set v := (-(1 / p) : ℚ) ^ l
+    linear_combination (-(((k + l).choose k : ℚ) * (-(p : ℚ)) ^ k * k.factorial * dworkCoeff p (a + p * k)))
+      * (((-(p : ℚ)) ^ l * v) * h4 + h5)
+  rw [h3]
+  linear_combination ((-(p : ℚ)) ^ m * m.factorial) * factorial_mul_coeff_exp (a + p * m)
+
+/-- The coefficients of `exp(x + x^p / p)` as a series in `x`. -/
+theorem coeff_expPow_mul_expPow {A : Type*} [CommRing A] [Algebra ℚ A] {p : ℕ} (hp : p ≠ 0) (x : A)
+    (n : ℕ) :
+    coeff n (expPow 1 x * expPow p (x ^ p * algebraMap ℚ A (1 / p)))
+      = x ^ n * algebraMap ℚ A (dworkCoeff p n) := by
+  rw [dworkCoeff, coeff_mul, coeff_mul, map_sum, mul_sum]
+  refine sum_congr rfl fun y hy => ?_
+  rw [mem_antidiagonal] at hy
+  rw [coeff_expPow_one, coeff_expPow_one, one_pow, one_mul, Algebra.algebraMap_self_apply]
+  by_cases h : p ∣ y.2
+  · obtain ⟨m, hm⟩ := h
+    rw [← hy, hm, coeff_expPow_mul hp, coeff_expPow_mul hp, Algebra.algebraMap_self_apply, map_mul,
+      map_mul, map_pow, mul_pow, pow_add, pow_mul]
+    ring
+  · rw [coeff_expPow_of_not_dvd h, coeff_expPow_of_not_dvd h, mul_zero, mul_zero, map_zero, mul_zero]
+
 end DworkExp
