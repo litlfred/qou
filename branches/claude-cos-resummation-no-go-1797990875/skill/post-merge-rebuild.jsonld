@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/post-merge-rebuild.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/cos-resummation-no-go-1797990875",
+    "sha": "9b713ec3545bda8b3522e72c339236386202f88b",
+    "pr": "claude/cos-resummation-no-go-1797990875",
+    "run": "51229238346"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/post-merge-rebuild",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "post-merge-rebuild",
+      "title": "post-merge-rebuild",
+      "description": "Rebuild and publish qou's site after a merge to main, from an agent's checkout, because GitHub Actions is not enabled on push. Run after every merge to main.",
+      "instructionsPath": "skills/local/post-merge-rebuild.md",
+      "instructionLines": 129,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

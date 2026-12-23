@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/todo-review.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/cos-resummation-no-go-1797990875",
+    "sha": "9b713ec3545bda8b3522e72c339236386202f88b",
+    "pr": "claude/cos-resummation-no-go-1797990875",
+    "run": "51229238346"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/todo-review",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "todo-review",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/todo-review.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

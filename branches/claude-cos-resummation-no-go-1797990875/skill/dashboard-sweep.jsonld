@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/dashboard-sweep.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/cos-resummation-no-go-1797990875",
+    "sha": "9b713ec3545bda8b3522e72c339236386202f88b",
+    "pr": "claude/cos-resummation-no-go-1797990875",
+    "run": "51229238346"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/dashboard-sweep",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "dashboard-sweep",
+      "title": "/dashboard-sweep",
+      "description": "Mass-binding dashboard SWEEP across the mass range — a few low (²H,⁴He), low-mid (⁷Li,⁹Be,¹²C), mid (¹⁶O,²⁴Mg,⁴⁰Ca) and high (⁵⁶Fe) isotopes. Trace forms where the tr_M compute is feasible; the colour-weighted q-CLT + magic volume everywhere as the A→∞ extrapolation, so the method's breakdown past the light nuclei is visible. No args.",
+      "instructionsPath": "skills/local/dashboard-sweep.md",
+      "instructionLines": 17,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

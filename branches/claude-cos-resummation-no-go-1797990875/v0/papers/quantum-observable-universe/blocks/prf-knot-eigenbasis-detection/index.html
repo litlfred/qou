@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:knot-eigenbasis-detection</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-detection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:knot-eigenbasis-detection",
+  "kind": "proof",
+  "title": "Proof that every summand is detected by a knotted closure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-detection",
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/rolfsen",
+    "references/lickorish1997"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.KnotClosureDetection.exists_odd_powers_ne_zero",
+  "leanVerified": true,
+  "text": "knot-eigenbasis-detection-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-detection/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:knot-eigenbasis-detection</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-detection</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:knot-eigenbasis-detection">en/quantum-observable-universe/#prf:knot-eigenbasis-detection</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof that every summand is detected by a knotted closure.</strong> <strong>The weight is non-zero.</strong> The Markov trace is a trace on a semisimple algebra, so it is a combination <code class="language-math math-inline">\sum_\lambda y_\lambda \chi_\lambda</code> of the irreducible characters. On the Temperley–Lieb quotient it is the normalised quantum trace of <code class="language-math math-inline">\mathrm{End}(V^{\otimes n})</code>. On a block <code class="language-math math-inline">V_\lambda \otimes S_\lambda</code> that trace is <code class="language-math math-inline">\dim_q V_\lambda</code> times the character of <code class="language-math math-inline">S_\lambda</code>, so <code class="language-math math-inline">y_\lambda</code> is a non-zero multiple of <code class="language-math math-inline">[\lambda_1 - \lambda_2 + 1]_q</code> <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>. That quantum integer is non-zero because <code class="language-math math-inline">q</code> is not a root of unity. It remains to find <code class="language-math math-inline">\beta</code> with <code class="language-math math-inline">\chi_\lambda(\rho_n(\beta)) \ne 0</code>.</p>
+<p><strong>Odd powers are linear in the generator.</strong> Write <code class="language-math math-inline">a = q - q^{-1}</code>, so <code class="language-math math-inline">\sigma^2 = a\sigma + 1</code>. Multiplying out gives <code class="language-math math-inline">\sigma^3 = (a^2 + 1)\sigma + a</code> and <code class="language-math math-inline">\sigma^5 = (a^4 + 3a^2 + 1)\sigma + (a^3 + 2a)</code>. Write these as <code class="language-math math-inline">\sigma^{m} = A_m\sigma + B_m</code>. The two forms are independent: <code class="language-math math-inline">A_3 B_5 - A_5 B_3 = a</code>, which is non-zero for generic <code class="language-math math-inline">q</code>.</p>
+<p><strong>Elimination, one factor at a time.</strong> Let <code class="language-math math-inline">\psi</code> be any linear functional on the Hecke algebra. Suppose <code class="language-math math-inline">\psi</code> vanishes on every word <code class="language-math math-inline">\sigma_1^{m_1}\cdots\sigma_{n-1}^{m_{n-1}}</code> with all <code class="language-math math-inline">m_i \in \{3, 5\}</code>. Fix the exponents after the first and call the rest of the word <code class="language-math math-inline">P</code>. Then <code class="language-math math-inline">\psi(\sigma_1^{m} P) = A_m\,\psi(\sigma_1 P) + B_m\,\psi(P)</code>, and this vanishes for <code class="language-math math-inline">m = 3</code> and for <code class="language-math math-inline">m = 5</code>. Eliminating <code class="language-math math-inline">\psi(\sigma_1 P)</code> between the two equations gives <code class="language-math math-inline">(A_3B_5 - A_5B_3)\,\psi(P) = a\,\psi(P) = 0</code>. So <code class="language-math math-inline">\psi(P) = 0</code>, because the coefficient ring has no zero divisors. This holds for every choice of the remaining exponents, so <code class="language-math math-inline">\psi</code> vanishes on every shorter word of the same kind. Repeating the step <code class="language-math math-inline">n - 1</code> times leaves <code class="language-math math-inline">\psi(1) = 0</code>.</p>
+<p><strong>Conclusion.</strong> Take <code class="language-math math-inline">\psi = \chi_\lambda \circ \rho_n</code>. Then <code class="language-math math-inline">\psi(1) = \dim S_\lambda \ne 0</code>, so by the contrapositive some choice of exponents gives <code class="language-math math-inline">\chi_\lambda(\rho_n(\beta)) \ne 0</code>. Together with <code class="language-math math-inline">y_\lambda \ne 0</code>, the component is non-zero.</p>
+<p><strong>The closure.</strong> Each factor <code class="language-math math-inline">\sigma_i^{m_i}</code> with <code class="language-math math-inline">m_i</code> odd swaps strands <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code>. So the permutation of <code class="language-math math-inline">\beta</code> is the product of the adjacent transpositions <code class="language-math math-inline">(1\,2)(2\,3)\cdots(n{-}1\;n)</code>, an <code class="language-math math-inline">n</code>-cycle, and the closure has one component. Placing the factors one after another is a connected sum of their two-strand closures, so <code class="language-math math-inline">\hat\beta = T(2,m_1)\,\#\cdots\#\,T(2,m_{n-1})</code>, a non-trivial knot <span class="cite" data-keys="rolfsen">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>]</span> <span class="cite" data-keys="lickorish1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lickorish1997/">Lickorish 1997</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-detection-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-detection-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:knot-eigenbasis-detection</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that every summand is detected by a knotted closure</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-detection</li><li>papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/rolfsen</li><li>references/lickorish1997</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.KnotClosureDetection.exists_odd_powers_ne_zero</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>knot-eigenbasis-detection-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

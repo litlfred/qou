@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/cos-resummation-no-go-1797990875",
+    "sha": "9b713ec3545bda8b3522e72c339236386202f88b",
+    "pr": "claude/cos-resummation-no-go-1797990875",
+    "run": "51229238346"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection (folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

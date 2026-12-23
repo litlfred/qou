@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/sandbox-egress.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/cos-resummation-no-go-1797990875",
+    "sha": "9b713ec3545bda8b3522e72c339236386202f88b",
+    "pr": "claude/cos-resummation-no-go-1797990875",
+    "run": "51229238346"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/sandbox-egress",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "sandbox-egress",
+      "title": "Sandbox egress — what's open, what's blocked, and the mirror route",
+      "description": "Egress workarounds for firewalled sandboxes — github.com clones and PyPI work when a tool's own data host 403s. Route table + worked examples (mathlib, SnapPy/ptolemy). Read before declaring an external resource unreachable.",
+      "instructionsPath": "skills/local/sandbox-egress.md",
+      "instructionLines": 206,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
