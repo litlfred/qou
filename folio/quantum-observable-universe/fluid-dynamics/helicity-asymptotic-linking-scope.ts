@@ -5,6 +5,6 @@ export default remark({
   title: "What the asymptotic linking theorem does not say",
   interprets: "thm:helicity-asymptotic-linking",
   uses: ["thm:helicity-asymptotic-linking", "thm:gauss-linking-integral", "thm:arnold-sphere-asymptotic-linking", "conj:helicity-conservation"],
-  cites: ["khesin2003"],
+  cites: ["khesin2003", "perelman2003"],
   tags: ["helicity", "linking-number", "scope"],
 });
