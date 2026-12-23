@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "291488dd3498",
+          "ts": "dc685b8fc4ad",
+          "lean": "f25e8ada463f",
+          "lean_statement": "07f846b6b662"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:17:47.762Z",
+        "reviewed_sha": "6b13adc42c67bdc65c1af113d9f970aa967a5416",
+        "evidence": "hecke_length_limit_page_vanishing: units q,[1]..[n] give a separability family, then hecke_limit_page part 2; same two steps as the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "49c0bb365fc6",
+          "ts": "dc685b8fc4ad",
+          "lean": "f25e8ada463f",
+          "lean_statement": "07f846b6b662"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:27:24.718Z",
+        "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
+        "evidence": "Statement now over a commutative ring with units, p >= -N, total degree >= 1, pages r > (degree+2)N, exactly the Lean hypotheses; proof by separability and boundedness of the length filtration."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:27:24.718Z"
+}

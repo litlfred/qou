@@ -72,7 +72,7 @@ Over any field `k` with `q ≠ 0` and `q − q⁻¹ ≠ 0`:
 
 The constant shift `−(q + q⁻¹)/(q − q⁻¹)²` in the paper's `C_q` is a scalar,
 so it does not affect centrality. The eigenvalue `[j]_q[j+1]_q` on `V_j` is
-not proved here. -/
+`QCasimir_eigenvalue` in `q-casimir.lean`. -/
 
 namespace UqSl2
 
