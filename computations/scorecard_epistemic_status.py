@@ -448,10 +448,6 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                     "conditional on BorromeanDiquarkQuadrupoleSplitClass: free-neutron beta-decay Q-value "
                                     "Delta m_np - m_e = q_0^(-1/2) R_Bor^(4)(q_0) m_p - m_e = 0.790397 MeV (+1.0307% vs CODATA 2022, "
                                     "zero free parameters; instantiates NucleonSplitScale conditionally at Lambda = m_p, cutting -2.204% by 2.14x)"),
-    "m_n_em_insertion": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
-                         "class EMInsertionAddsToQ",
-                         "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, "
-                         "QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
                            "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
@@ -611,7 +607,6 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_free_neutron": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     "m_n": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
-    "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     "delta_m_np": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
@@ -803,12 +798,11 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "D1": ("C3 `NucleonSplitScale` (reading R2, owner 2026-12-07): m_n − m_p = |ε|·Λ, so Q_β = |ε|·Λ − m_e", "`QOU/Nuclear/NucleonSplitScale.lean`", "Open."),
     "D2": ("Neutron offset: [2]/2 per strand, [2]⁶, loop release", "PR #12778 (passes 6–7), pass 8 merged",
            "Open: [2]⁶ is not a normalisation double count; one cause on the doubled space is being tested."),
-    "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
-           "Retired on Q (owner card 2026-12-07): premise R forces exponent 0 "
-           "(`QOU/Nuclear/WeakAmplitudeWeightTrace.lean`, `premiseR_forces_exponent_zero`); "
-           "kept as a candidate rate factor (tau_n) only."),
-    "D4": ("`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β", "`QOU/Nuclear/EMInsertionNeutronMass.lean`",
-           "Open (labelled comparison column)."),
+    "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/ScoredSplitExcludesCorrections.lean`",
+           "Refuted on Q under D1: `one_sided_exponent_zero` forces vertex count 0; the conjecture is retired. "
+           "A factor on the decay rate (tau_n) is a different statement, not made by any block."),
+    "D4": ("`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β", "`QOU/Nuclear/ScoredSplitExcludesCorrections.lean`",
+           "Refuted under D1 for 1 < q, q² ≤ 2: `em_insertion_excluded`; the conjecture and its comparison row are retired."),
     "D5": ("n above p: the u/d split of the nucleon word", "PR #10488, `computations/probes/np_ordering/`",
            "PR #10488 (merged): every word has equal trace on p and n (`WeightSpaceWordIsospin.word_trace_eq`); the split "
            "is the pivot q^{2T³} forced by the ruled pivotal convention (owner card 2026-12-07 07:21Z, \"Derive u/d from the J4 label\")."),
@@ -839,7 +833,6 @@ RESTS_ON: dict[str, list[str]] = {
     "delta_m_np_borromean_quadrupole": ["D7"],
     "q_beta_borromean_quadrupole": ["D7"],
     "q_beta_free_neutron": ["D1", "D2", "D5"],
-    "m_n_em_insertion": ["D1", "D4"],
     "kashaev_hbar_readout": ["D8"],
     "deuteron_counit_skein": ["C1"],
     "ruled_trace_2h": ["C2"],

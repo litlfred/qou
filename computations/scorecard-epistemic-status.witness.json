@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-23T13:57:46.538256+00:00",
-  "commitSha": "2591cc04e26d67ff5ac06d9fd7bdf0141df00093",
+  "computedAt": "2026-12-23T16:03:45.825062+00:00",
+  "commitSha": "b5727b97fee2db546f20fb9c843e28c640dab63d",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "507540f69bf4",
-  "scriptCommitSha": "d27f020e0a69ec8471c02907b2b7bde31fd12523",
+  "scriptHash": "fc01933dea1c",
+  "scriptCommitSha": "4419e70495c6eed2d5dd22df8c974572396d20ca",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -32,7 +32,7 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -1682,44 +1682,6 @@
         ],
         "name": "neutron beta-decay Q-value, Borromean diquark-quadrupole split"
       },
-      "m_n_em_insertion": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
-        "basis_excerpt": "class EMInsertionAddsToQ",
-        "gloss": "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived",
-        "conjectures": [
-          {
-            "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
-            "title": "C3: the nucleon mass-split scale"
-          },
-          {
-            "label": "conj:em-insertion-adds-to-qbeta",
-            "md": "folio/quantum-observable-universe/observations/em-insertion-adds-to-qbeta.md",
-            "lean_ref": "qou:QOU.Nuclear.EMInsertionNeutronMass.EMInsertionAddsToQ",
-            "title": "The raw all-pairs charge insertion adds to $Q_\\beta$"
-          },
-          {
-            "label": "conj:weak-amplitude-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/weak-amplitude-weight-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
-            "title": "The weak amplitude is the weight-trace functional on the selected $V^3$ elements"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
-        "rests_on": [
-          "D1",
-          "D4"
-        ]
-      },
       "q_beta_nine_strand": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -2466,7 +2428,7 @@
       "Calibration": 3,
       "Derived": 0,
       "Selected": 13,
-      "Conditional": 70,
+      "Conditional": 69,
       "Identification": 1,
       "Unclassified": 7
     },
@@ -2636,13 +2598,13 @@
         },
         "D3": {
           "item": "One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`",
-          "where": "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
-          "status": "Retired on Q (owner card 2026-12-07): premise R forces exponent 0 (`QOU/Nuclear/WeakAmplitudeWeightTrace.lean`, `premiseR_forces_exponent_zero`); kept as a candidate rate factor (tau_n) only."
+          "where": "`QOU/Nuclear/ScoredSplitExcludesCorrections.lean`",
+          "status": "Refuted on Q under D1: `one_sided_exponent_zero` forces vertex count 0; the conjecture is retired. A factor on the decay rate (tau_n) is a different statement, not made by any block."
         },
         "D4": {
           "item": "`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β",
-          "where": "`QOU/Nuclear/EMInsertionNeutronMass.lean`",
-          "status": "Open (labelled comparison column)."
+          "where": "`QOU/Nuclear/ScoredSplitExcludesCorrections.lean`",
+          "status": "Refuted under D1 for 1 < q, q² ≤ 2: `em_insertion_excluded`; the conjecture and its comparison row are retired."
         },
         "D5": {
           "item": "n above p: the u/d split of the nucleon word",
@@ -2676,7 +2638,6 @@
         "delta_m_np_borromean_quadrupole",
         "q_beta_borromean_quadrupole",
         "q_beta_free_neutron",
-        "m_n_em_insertion",
         "kashaev_hbar_readout",
         "deuteron_counit_skein",
         "ruled_trace_2h",

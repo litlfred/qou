@@ -1,6 +1,6 @@
 # The three neutron beta corrections: what is refuted, derived and missing (2026-12-23)
 
-Beans `qou-lpih` (radiative dressing), `qou-6g8w` (charge insertion), `qou-k41e` (one-sided weight). No scored row moves and no block changes in this note. No probe was run; every number below is read from an existing witness or is one subtraction of such numbers.
+Beans `qou-lpih` (radiative dressing), `qou-6g8w` (charge insertion), `qou-k41e` (one-sided weight). The first two conjectures are retired to the Recycle Bin (`fsh-guts/retired-blocks/observations/`), with the comparison row "Neutron m_n with EM insertion"; the third is reworded to first order in `α` (owner card, 2026-12-23). No other scored row moves. No probe was run; every number below is read from an existing witness or is one subtraction of such numbers.
 
 Lean, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only:
 `QOU/Nuclear/ScoredSplitExcludesCorrections.lean`, `QOU/Nuclear/NeutronRadiativeSplitFreedom.lean`, and `QOU/Transcendental/StandardModel/NeutronOuterDressingEndpoint.lean` with the six modules under it.
@@ -13,7 +13,7 @@ Lean, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only:
 
 ## Charge insertion and one-sided weight
 
-C3 in the adopted reading R2 says `m_n − m_p = |ε|·Λ`, so `Q_β = |ε|·Λ − m_e` is the whole decay energy (`total_eq_scored`). Both conjectures say that the whole decay energy is something else. The step is short, and it is the point: both blocks list C3 in their `uses`, so each contradicts its own premise. They were written under the earlier reading R1, before the owner's ruling of 2026-12-07 (17:10Z).
+C3 in the adopted reading R2 says `m_n − m_p = |ε|·Λ`, so `Q_β = |ε|·Λ − m_e` is the whole decay energy (`total_eq_scored`). Both conjectures say that the whole decay energy is something else. The step is short, and it is the point: both blocks listed C3 in their `uses`, so each contradicts its own premise. They were written under the earlier reading R1, before the owner's ruling of 2026-12-07 (17:10Z).
 
 If C3 is dropped, nothing else in these statements mentions the total. For the same `q`, `m_e` and scored value there is a total that satisfies each class and one that does not. This is independence from the scored data, not from every statement of the paper.
 
@@ -30,7 +30,7 @@ Three facts about the insertion itself, without C3:
 ## Radiative dressing
 
 1. **The Lean class fixes nothing about the model.** Its dressing is a free function, so the class holds as soon as the dressing is defined to be the formula (`class_inhabited`).
-2. **The formula fails near the endpoint.** `g(E, E_m) → −∞` as `E → E_m` (`sirlinG_tendsto_atBot`), so for every `α > 0` the factor `1 + (α/2π) g` is negative at some energy (`dressed_rate_negative`). A rate cannot be. This is a known limit of the first-order formula, not an error in it. The block says "at every electron energy", which is too strong.
+2. **The formula fails near the endpoint.** `g(E, E_m) → −∞` as `E → E_m` (`sirlinG_tendsto_atBot`), so for every `α > 0` the factor `1 + (α/2π) g` is negative at some energy (`dressed_rate_negative`). A rate cannot be. This is a known limit of the first-order formula, not an error in it. The block said "at every electron energy", which was too strong; it now says to first order in `α`, at each fixed energy below the endpoint.
 3. **The endpoint logarithm comes from emitted photons.** Its coefficient `4(artanh β/β − 1)` equals `∫₋₁¹ β²(1−c²)/(1−βc)² dc`, the angular integral of the classical radiation of a charge that starts to move at speed `β` (`emission_integral`). No virtual photon is used. That the model's emission is this classical radiation is still an input.
 4. **Emission alone gives no finite answer.** Its integral over photon energies is unbounded as the cutoff goes to `0` (`emission_unbounded`). In the textbook a virtual photon loop cancels this. The ruling of 2026-11-16 excludes virtual photons, so the model needs its own reason for the cancellation. The natural one is that the probabilities of emitting `0, 1, 2, …` photons sum to one. That is not proved here.
 5. **The exponentiated factor is positive** and has the same logarithm at first order (`softFactor_pos_and_hasDerivAt`). It is a consistent candidate for that one term, not a derivation of the whole dressing.
@@ -49,9 +49,9 @@ g_A and V_ud are compared without photon effects (owner, 2026-12-23), so the lif
 
 So the +0.02 % agreement of the shared-G row depends on the omission. The factor itself is not derived: only the product `g_A(1 + δ)` enters the rate (`axial_photon_factor_absorbed`), and its value rests on Born constants taken over from the literature.
 
-## Stale text found
+## Stale text removed
 
-The footnote of the "with EM insertion" neutron row in `ACCURACY.md` says `Q` moves from 0.437345 to 0.380839 MeV. Those are values in the earlier energy unit. The scored `Q_β` is 0.765090 MeV, below the comparison value 0.782334 MeV, so the negative insertion now moves it away: 0.765090 − 0.0565 = 0.7086 MeV. The one-sided factor also lowers `Q_β`. Neither is used in any proof above.
+The footnote of the "with EM insertion" neutron row in `ACCURACY.md`, removed with the row, said `Q` moves from 0.437345 to 0.380839 MeV. Those are values in the earlier energy unit. The scored `Q_β` is 0.765090 MeV, below the comparison value 0.782334 MeV, so the negative insertion moves it away: 0.765090 − 0.0565 = 0.7086 MeV. The one-sided factor also lowers `Q_β`. Neither is used in any proof above.
 
 ## Literature
 

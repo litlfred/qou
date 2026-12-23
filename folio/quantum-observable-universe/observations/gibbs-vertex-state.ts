@@ -10,7 +10,6 @@ export default conjecture({
   title: "The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs (conditional)",
   lean: { ref: "qou:QOU.Nuclear.GibbsVertexState.VertexOnExtremalLegs" },
   tags: ["beta-decay", "neutron-mass", "gibbs"],
-  uses: ["conj:one-sided-vertex-normalisation"],
   tracking: ["qou-gvs1"],
   authorNotes: [
     { kind: "status", date: "2026-12-23", body: "The bar-even correction is exact: $4[3] = 3[2]^2 + h^2$ and $h/[2] = \\tanh\\ln q$. Lean: `singletCorrection_exact` in `QOU/Core/ExactJetRemainders.lean`, over a commutative ring and cleared of denominators." },

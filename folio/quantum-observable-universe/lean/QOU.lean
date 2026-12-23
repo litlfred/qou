@@ -3352,6 +3352,7 @@ import QOU.Nuclear.NeutronLoopRelease
 import QOU.Nuclear.NeutronPressureUnit
 import QOU.Nuclear.NeutronProtonIsospinTwoRowBridge
 import QOU.Nuclear.NeutronQInvTwo
+import QOU.Nuclear.NeutronRadiativeSplitFreedom
 import QOU.Nuclear.NeutronRateDoubled
 import QOU.Nuclear.NeutronReleaseClassical
 import QOU.Nuclear.NeutronStaticReading
@@ -3395,6 +3396,7 @@ import QOU.Nuclear.OhtsukiTowerBarParity
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.OneRadiusLawMoments
 import QOU.Nuclear.OneSidedVertexNormalisation
+import QOU.Nuclear.ScoredSplitExcludesCorrections
 import QOU.Nuclear.WeakVertexCountingBound
 import QOU.Nuclear.WeakVertexOnTripletChannel
 import QOU.Nuclear.OneStateBAndQ
@@ -8447,6 +8449,13 @@ import QOU.Transcendental.StandardModel.FormBVersusCSTowerClassicalLimit.DetGqOn
 import QOU.Transcendental.StandardModel.FormBVersusCSTowerClassicalLimit.KappaOne
 import QOU.Transcendental.StandardModel.KoideQVersionReal
 import QOU.Transcendental.StandardModel.NeutronInnerRadiativeBox
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.ClassInhabited
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.DressedRate
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.EmissionIntegral
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.EmissionUnbounded
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.NoNonnegDressing
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.SoftFactor
 import QOU.Transcendental.StandardModel.NeutronOuterRadiativeCorrection
 import QOU.Transcendental.StandardModel.NeutronPhaseSpaceIntegral
 import QOU.Transcendental.StandardModel.OneLoopEdgeLattice
