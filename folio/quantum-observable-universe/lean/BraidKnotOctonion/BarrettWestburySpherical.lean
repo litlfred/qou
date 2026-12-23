@@ -241,7 +241,9 @@ def BarrettWestburyProp36 (H : SphericalHopf F A) : Prop :=
       rightTrace b ρ H.w θ = LinearMap.trace F V (θ * ρ ↑H.w⁻¹) ∧
       (IsModuleEnd ρ θ → leftTrace b ρ H.w θ = rightTrace b ρ H.w θ))
 
-/-- **Prop. 3.6 holds.** -/
+/-- **Prop. 3.6 holds.**
+
+Cited result: arxiv-hep-th-9310164v2#proposition:3.6 -/
 theorem barrettWestbury_prop36 (H : SphericalHopf F A) : BarrettWestburyProp36 H := by
   intro V _ _ _ _ ρ
   refine ⟨pivot_intertwines ρ H.w H.sq, pivot_bijective ρ H.w,

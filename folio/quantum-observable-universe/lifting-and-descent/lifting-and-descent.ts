@@ -122,6 +122,7 @@ export default chapter({
         "jet-shell",
         "vacuum-state",
         "vacuum-state-proof",
+        "twisted-associative-deformation",
         "global-gluing",
         "global-gluing-proof",
         "global-gluing-twisted-quantization-remark",

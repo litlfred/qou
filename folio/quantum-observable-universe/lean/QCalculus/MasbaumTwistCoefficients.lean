@@ -350,7 +350,8 @@ and these coefficients do take those values.
 That `ω^p` has this evaluation property is the skein-theoretic input the source recalls from
 Blanchet–Habegger–Masbaum–Vogel and Habiro (§2, eqs. (3)–(4)); it is the hypothesis here, not
 proved. Everything else in Theorem 3.2 is proved.
-Cited result: agt-v3-n1-p17-p#theorem:3.2 -/
+Cited result: agt-v3-n1-p17-p#theorem:3.2 (part; missing:
+the skein theory that gives the values at the nodes) -/
 theorem masbaum_theorem_3_2 (hA0 : A ≠ 0) (hA : ∀ n : ℕ, 0 < n → A ^ n ≠ 1) (p : ℤ) :
     (∀ m, ∑ n ∈ range (m + 1), coeff A n p * R A n (lam A (2 * m)) = mu A (2 * m) ^ p) ∧
       ∀ d : ℕ → K,

@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/sec-012-44-riera-and-rodríguez-basis-algebraically.md (p. 12-15)",
     "claim_id": "sigma12-065#theorem:2",
-    "lean_status": "proved-here"
+    "lean_status": "doc-cited-in-lean-unlinked-claim"
   }
 }
