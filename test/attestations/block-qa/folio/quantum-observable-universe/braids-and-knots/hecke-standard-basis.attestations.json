@@ -24,6 +24,23 @@
           "id": "agent:independent-review-af49e6f5",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "048abfb22f5e",
+          "ts": "5b968c8e2f30",
+          "lean": "0d91528263cb"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over every nonzero commutative ring and every relation s^2 = a s + b the T_w are independent of the reduced word, form a basis (rank n!), and multiply by the two rules. Lean: hecke_standard_basis: every permutation has a word of length ninv; one basis T with T_w the product along any reduced word, both multiplication rules, and finrank (N+1)!. Independent reader 2026-12-23 checked the argument by hand and by computation for n <= 5; the three wording defects it reported were repaired.",
+        "notes": "Independent read by a reviewer agent that did not write the text; the wording defects it reported were repaired with its replacement wording.",
+        "reviewed_at": "2026-12-23T05:22:48.000Z",
+        "reviewed_sha": "74a840c9aa4c5df9a463593cebd0da6c347f1e3e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-af49e6f5",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -38,6 +55,23 @@
         "notes": "Independent read by a reviewer agent that did not write the text; the wording defects it reported were repaired with its replacement wording.",
         "reviewed_at": "2026-12-23T05:22:10.000Z",
         "reviewed_sha": "706fdd9b63e9be5bb69ec5b0e1f443fd4fed3590",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-af49e6f5",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "048abfb22f5e",
+          "ts": "5b968c8e2f30",
+          "lean": "0d91528263cb"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over every nonzero commutative ring and every relation s^2 = a s + b the T_w are independent of the reduced word, form a basis (rank n!), and multiply by the two rules. Lean: hecke_standard_basis: every permutation has a word of length ninv; one basis T with T_w the product along any reduced word, both multiplication rules, and finrank (N+1)!. Independent reader 2026-12-23 checked the argument by hand and by computation for n <= 5; the three wording defects it reported were repaired.",
+        "notes": "Independent read by a reviewer agent that did not write the text; the wording defects it reported were repaired with its replacement wording.",
+        "reviewed_at": "2026-12-23T05:22:48.000Z",
+        "reviewed_sha": "74a840c9aa4c5df9a463593cebd0da6c347f1e3e",
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-af49e6f5",
