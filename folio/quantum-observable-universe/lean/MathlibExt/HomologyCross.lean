@@ -125,6 +125,42 @@ theorem Hmap_point (f : L ⟶ L') (v : L _⦋0⦌) : Hmap k f 0 (point k v) = po
   refine (ChainTensor.homologyMap_cls _ _).trans (congrArg (ChainTensor.cls _ 0) (Subtype.ext ?_))
   exact chains_map_single f v
 
+/-- The map `x ↦ (x, v)`, for a vertex `v`. -/
+def atRight (K : SSet.{u}) (v : L _⦋0⦌) : K ⟶ K ⊗ L :=
+  CartesianMonoidalCategory.lift (𝟙 K) (toPt K ≫ yonedaEquiv.symm v)
+
+/-- The map `y ↦ (v, y)`, for a vertex `v`. -/
+def atLeft (L : SSet.{u}) (v : K _⦋0⦌) : L ⟶ K ⊗ L :=
+  CartesianMonoidalCategory.lift (toPt L ≫ yonedaEquiv.symm v) (𝟙 L)
+
+/-- The cross product with the class of a vertex on the right. -/
+theorem cross_point_right {p : ℕ} (x : H k K p) (v : L _⦋0⦌) :
+    cross (add_zero p) (x ⊗ₜ point k v) = Hmap k (atRight K v) p x := by
+  let c : Cone (Δ[0] : SSet.{u}) := stdSimplexCone 0
+  let i : (Δ[0] : SSet.{u}) ⟶ L := yonedaEquiv.symm v
+  have e₀ : Hmap k i 0 (point k (L := Δ[0]) c.pt) = point k v := by
+    rw [Hmap_point]
+    refine congrArg (point k) ?_
+    rw [stdSimplex_zero_eq c.pt (yonedaEquiv (𝟙 _)), ← yonedaEquiv_comp, Category.id_comp]
+    exact yonedaEquiv.apply_symm_apply v
+  have e₂ : cross (add_zero p) (x ⊗ₜ point k (L := Δ[0]) c.pt) = Hmap k (withPt c K) p x := by
+    have := congrArg (fun φ => φ.hom x) (homologyMap_inl_aw (k := k) c K p)
+    simp only [HomologicalComplex.homologyMap_comp] at this
+    refine (congrArg (HomologicalComplex.homologyMap (awPair k K Δ[0]) p).hom ?_).trans this
+    exact ChainTensor.cross_tmul_cls x _
+  have e₃ := cross_naturality (add_zero p) (𝟙 K) i x (point k (L := Δ[0]) c.pt)
+  rw [Hmap_id, e₀, e₂, ← Hmap_comp] at e₃
+  rw [e₃]
+  congr 1
+
+/-- The cross product with the class of a vertex on the left. -/
+theorem cross_point_left {q : ℕ} (v : K _⦋0⦌) (y : H k L q) :
+    cross (zero_add q) (point k v ⊗ₜ y) = Hmap k (atLeft L v) q y := by
+  have e := cross_swap (add_zero q) (zero_add q) y (point k v)
+  rw [mul_zero, pow_zero, one_smul] at e
+  rw [← e, cross_point_right, ← Hmap_comp]
+  rfl
+
 /-- The projection of a product to its first factor. -/
 def fst (K L : SSet.{u}) : K ⊗ L ⟶ K where
   app _ x := x.1

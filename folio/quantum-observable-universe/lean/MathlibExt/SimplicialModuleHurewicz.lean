@@ -94,8 +94,8 @@ noncomputable def piEval (n : ℕ) : Additive (KanPi (origin Y) (n + 1)) →+
     (hurewicz k (origin Y) n)
 
 /-- An element whose faces are zero, as a cycle. -/
-noncomputable def faceCycle {n : ℕ} (a : Sphere (origin Y) (n + 1)) :
-    LinearMap.ker (((alternatingFaceMapComplex _).obj Y).d (n + 2) (n + 1)).hom :=
+noncomputable def faceCycle {n : ℕ} (a : Sphere (origin Y) n) :
+    LinearMap.ker (((alternatingFaceMapComplex _).obj Y).d (n + 1) n).hom :=
   ⟨a.1, (d_eq_δ (Y := Y) a.1 fun i => δ_sphere a i.succ).trans (δ_sphere a 0)⟩
 
 theorem piEval_mk {n : ℕ} (a : Sphere (origin Y) (n + 1)) :
@@ -113,6 +113,24 @@ theorem d_PInfty {n : ℕ} (y : Y _⦋n + 1⦌) :
       (PInfty.f n : Y _⦋n⦌ ⟶ _) (((alternatingFaceMapComplex _).obj Y).d (n + 1) n y) :=
   ConcreteCategory.congr_hom ((PInfty : AlternatingFaceMapComplex.obj Y ⟶ _).comm (n + 1) n) y
 
+/-- A sphere whose class in `H_(n+1)(Y)` is zero is trivial in `π_(n+1)(U Y)`. -/
+theorem mk_eq_one {n : ℕ} (a : Sphere (origin Y) n)
+    (ha : homologyClass ((alternatingFaceMapComplex _).obj Y) n (faceCycle Y a) = 0) :
+    mk a = 1 := by
+  obtain ⟨w, hw⟩ := (homologyClass_eq_zero_iff _ _).1 ha
+  let w' : Y _⦋n + 2⦌ := (PInfty.f (n + 2) : Y _⦋n + 2⦌ ⟶ _) w
+  have h₀ : Y.δ 0 w' = (a.1 : Y _⦋n + 1⦌) := by
+    refine (d_eq_δ w' (δ_PInfty w)).symm.trans ((d_PInfty Y w).trans ?_)
+    refine (congrArg (PInfty.f (n + 1) : Y _⦋n + 1⦌ ⟶ _) hw).trans ?_
+    exact PInfty_eq_self _ fun i => δ_sphere a i.succ
+  have h : Bounds (four a 1 1 1) := ⟨w', fun j => by
+    refine Fin.cases h₀ (fun j => ?_) j
+    refine (δ_PInfty w j).trans ((pt_origin Y (n + 1)).symm.trans ?_)
+    obtain ⟨j, hj⟩ := j
+    rcases j with _ | _ | _ | j <;> rfl⟩
+  have h' := isProd_iff.1 (show IsProd 1 a 1 from h)
+  rwa [KanPi.mk_one, _root_.one_mul] at h'
+
 /-- **The homotopy groups of a simplicial module are its homology groups.** -/
 theorem piEval_bijective (n : ℕ) : Function.Bijective (piEval Y n) := by
   constructor
@@ -121,20 +139,7 @@ theorem piEval_bijective (n : ℕ) : Function.Bijective (piEval Y n) := by
     obtain ⟨a, rfl⟩ := Additive.ofMul.surjective a
     obtain ⟨a, rfl⟩ := mk_surjective a
     rw [piEval_mk] at ha
-    obtain ⟨w, hw⟩ := (homologyClass_eq_zero_iff _ _).1 ha
-    let w' : Y _⦋n + 3⦌ := (PInfty.f (n + 3) : Y _⦋n + 3⦌ ⟶ _) w
-    have h₀ : Y.δ 0 w' = (a.1 : Y _⦋n + 2⦌) := by
-      refine (d_eq_δ w' (δ_PInfty w)).symm.trans ((d_PInfty Y w).trans ?_)
-      refine (congrArg (PInfty.f (n + 2) : Y _⦋n + 2⦌ ⟶ _) hw).trans ?_
-      exact PInfty_eq_self _ fun i => δ_sphere a i.succ
-    have h : Bounds (four a 1 1 1) := ⟨w', fun j => by
-      refine Fin.cases h₀ (fun j => ?_) j
-      refine (δ_PInfty w j).trans ((pt_origin Y (n + 2)).symm.trans ?_)
-      obtain ⟨j, hj⟩ := j
-      rcases j with _ | _ | _ | j <;> rfl⟩
-    have h' := isProd_iff.1 (show IsProd 1 a 1 from h)
-    rw [KanPi.mk_one, _root_.one_mul] at h'
-    exact congrArg Additive.ofMul h'
+    exact congrArg Additive.ofMul (mk_eq_one Y a ha)
   · intro c
     obtain ⟨⟨y, hy⟩, rfl⟩ := homologyClass_surjective _ _ c
     let y' : Y _⦋n + 2⦌ := (PInfty.f (n + 2) : Y _⦋n + 2⦌ ⟶ _) y

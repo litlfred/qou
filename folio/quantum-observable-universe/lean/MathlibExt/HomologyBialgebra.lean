@@ -211,6 +211,7 @@ theorem sign_eq (i j : ℕ) : GradedBialgebra.sign k i j = (-1 : k) ^ (i * j) :=
     | succ n ih => rw [Monoid.npow_succ, pow_succ, ← ih]; simp
   exact h (i * j)
 
+omit [IsSemisimpleRing k] in
 /-- The product in the graded tensor product, for homogeneous inner factors. -/
 theorem of_mul_of (a d : m.Hopf) {q r : ℕ} {b c : m.Hopf} (hb : b ∈ m.grading q)
     (hc : c ∈ m.grading r) :
@@ -222,6 +223,7 @@ theorem of_mul_of (a d : m.Hopf) {q r : ℕ} {b c : m.Hopf} (hb : b ∈ m.gradin
   rw [← sign_eq, GradedBialgebra.sign, Int.cast_smul_eq_zsmul]
   rfl
 
+omit [IsSemisimpleRing k] in
 /-- The cross product of a product in the graded tensor product. -/
 theorem crossT_of_mul_of (s t : m.Hopf ⊗[k] m.Hopf) :
     crossT k K K ((GradedTensorProduct.of k m.grading m.grading).symm
