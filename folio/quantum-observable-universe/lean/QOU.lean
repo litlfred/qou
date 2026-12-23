@@ -470,6 +470,7 @@ import MathlibExt.FlatOfRegularComplete
 import MathlibExt.AcyclicResolution
 import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
+import MathlibExt.StarGramSchmidtTriangular
 import MathlibExt.AveragingZigzag
 import MathlibExt.HomotopyDescent
 import MathlibExt.CobdDuality
@@ -596,6 +597,7 @@ import MathlibExt.GenericConeDecomposition
 import MathlibExt.GerbeCentralExtensionAndCocycleComparison
 import MathlibExt.GermStabiliserCyclic
 import MathlibExt.GramNondegenerate
+import MathlibExt.GramRowExtend
 import MathlibExt.GridNonabelianStokes
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.HadamardRecurrence
@@ -6483,6 +6485,10 @@ import QOU.Transcendental.MathlibExt.GaussianTiltedSum.TsumTiltedGaussianPos
 import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
 import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
 import QOU.Transcendental.MathlibExt.GibbsRatioMonotonicity
+import QOU.Transcendental.MathlibExt.GramCoordinates
+import QOU.Transcendental.MathlibExt.GramRowSmooth
+import QOU.Transcendental.MathlibExt.GramSchmidtRCLike
+import QOU.Transcendental.MathlibExt.GramTriangular
 import QOU.Transcendental.MathlibExt.H4VertexEnergyReal
 import QOU.Transcendental.MathlibExt.HadamardFactorization
 import QOU.Transcendental.MathlibExt.HadamardFactorization.WeierstrassFactorGenusZero
@@ -6830,6 +6836,9 @@ import QOU.Transcendental.MathlibExt.SquareIntegrableComparison
 import QOU.Transcendental.MathlibExt.SquareIntegrableGrowth
 import QOU.Transcendental.MathlibExt.StarDecomposition
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
+import QOU.Transcendental.MathlibExt.SiegelBump
+import QOU.Transcendental.MathlibExt.SiegelComparison
+import QOU.Transcendental.MathlibExt.SiegelCutoff
 import QOU.Transcendental.MathlibExt.SinCubeBounds
 import QOU.Transcendental.MathlibExt.SinCubeBounds.CosLtOneSubSqDivTwoAddPowFourDiv24
 import QOU.Transcendental.MathlibExt.SinCubeBounds.MulCubeCosLtSinCube
@@ -6892,6 +6901,8 @@ import QOU.Transcendental.MathlibExt.HalfPlaneGrowth.ExistsLogBounded
 import QOU.Transcendental.MathlibExt.HalfPlaneGrowth.NormLogLe
 import QOU.Transcendental.MathlibExt.HalfPlaneGrowth.NormLogLeRpow
 import QOU.Transcendental.MathlibExt.PerronSum
+import QOU.Transcendental.MathlibExt.PlaceCoordinates
+import QOU.Transcendental.MathlibExt.PlaceCoordinatesGrowth
 import QOU.Transcendental.MathlibExt.PlacesDecomposition
 import QOU.Transcendental.MathlibExt.PerronSum.HasSumPerron
 import QOU.Transcendental.MathlibExt.PerronSum.IntegrableInv
@@ -7822,6 +7833,7 @@ import QOU.Transcendental.MathlibExt.PullbackSmooth
 import QOU.Transcendental.MathlibExt.SmoothForms
 import QOU.Transcendental.MathlibExt.SmoothFormsAcyclic
 import QOU.Transcendental.MathlibExt.CutoffExistence
+import QOU.Transcendental.MathlibExt.CutoffGrowth
 import QOU.Transcendental.MathlibExt.DeterminantNormalisation
 import QOU.Transcendental.MathlibExt.InvariantFormsComparison
 import QOU.Transcendental.MathlibExt.HomogeneousForms
