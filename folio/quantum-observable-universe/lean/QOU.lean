@@ -430,6 +430,9 @@ import HeckeTemperleyLieb.YoungTableaux
 import HeckeTemperleyLieb.q_oper_hecke
 import HeckeTemperleyLieb.SkeinModuleFree
 import HeckeTemperleyLieb.SkeinModuleSpanning
+import MathlibExt.AdicDeformation
+import MathlibExt.AdicDeformationGauge
+import MathlibExt.AdicDeformationOneParameter
 import MathlibExt.BarParityZeta4Swap
 import MathlibExt.BesselAiry
 import MathlibExt.BindingQHermiteOscillator
@@ -1092,6 +1095,10 @@ import QOU.Core.Cech.Contraction
 import QOU.Core.Cech.TwistedGluing
 import QOU.LiftingDescent.TwistedDeformation
 import QOU.LiftingDescent.GluedDeformation
+import QOU.LiftingDescent.TwistedEquivalence
+import QOU.LiftingDescent.DeformationClasses
+import QOU.LiftingDescent.FineLayers
+import QOU.LiftingDescent.OneParameter
 import QOU.Core.Cech.SimplexPieces
 import QOU.Core.Cech.EdgeSubdivMaps
 import QOU.Core.Cech.SquaredLength

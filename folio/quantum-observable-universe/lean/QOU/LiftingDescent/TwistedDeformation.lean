@@ -5,8 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import QOU.Core.Cech.TwistedGluing
 import MathlibExt.AdicDeformationGauge
 import Mathlib.Algebra.Category.CommAlgCat.Basic
-import Mathlib.Algebra.Order.Ring.GeomSum
-import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Tactic.NoncommRing
 
 /-!
@@ -33,8 +31,7 @@ The gauge group is filtered by `u ≡ 1 (mod 𝔞ⁿ⁺¹)`. Its layers are the 
 `(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪`, by the symbol of `MathlibExt.AdicDeformationGauge`, and the general theorem
 of `QOU.Core.Cech.TwistedGluing` applies. `R` is not assumed Noetherian or local.
 
-`IsFormalDeformation` is the elementwise form of the one-parameter case `R = κ[[h]]`;
-`IsFormalDeformation.isAdicDeformation` derives the general form from it.
+The one-parameter case and the undeformed example are in `QOU.LiftingDescent.OneParameter`.
 
 No `sorry`, no axiom, no empirical input.
 
@@ -48,44 +45,6 @@ universe w
 namespace QOU.LiftingDescent
 
 open MathlibExt.AdicDeformation
-
-/-! ### One algebra -/
-
-/-- `A` is a formal deformation of the commutative ring `O` with parameter `h`: `h` is central
-and not a zero divisor, `A/hA = O`, and `A` is `h`-adically complete and separated. -/
-structure IsFormalDeformation {A O : Type w} [Ring A] [CommRing O] (h : A) (π : A →+* O) :
-    Prop where
-  central : ∀ x, h * x = x * h
-  regular : ∀ x, h * x = 0 → x = 0
-  surj : Function.Surjective π
-  ker : ∀ x, π x = 0 ↔ ∃ y, x = h * y
-  complete : ∀ s : ℕ → A, (∀ n, ∃ y, s (n + 1) - s n = h ^ (n + 1) * y) →
-    ∃ x, ∀ n, ∃ y, x - s n = h ^ (n + 1) * y
-  separated : ∀ x, (∀ n, ∃ y, x = h ^ (n + 1) * y) → x = 0
-
-namespace IsFormalDeformation
-
-variable {A O : Type w} [Ring A] [CommRing O] {h : A} {π : A →+* O}
-  (H : IsFormalDeformation h π)
-
-include H
-
-theorem pow_central (n : ℕ) (x : A) : h ^ n * x = x * h ^ n :=
-  ((show Commute h x from H.central x).pow_left n).eq
-
-theorem pow_regular (n : ℕ) {x y : A} (e : h ^ n * x = h ^ n * y) : x = y := by
-  induction n with
-  | zero => simpa using e
-  | succ n ih =>
-    refine ih (sub_eq_zero.1 (H.regular _ ?_))
-    rw [mul_sub, ← mul_assoc, ← mul_assoc, ← pow_succ', e, sub_self]
-
-theorem map_h : π h = 0 := (H.ker h).2 ⟨1, (mul_one h).symm⟩
-
-theorem map_pow_mul (n : ℕ) (x : A) : π (h ^ (n + 1) * x) = 0 := by
-  rw [map_mul, map_pow, H.map_h, zero_pow (Nat.succ_ne_zero n), zero_mul]
-
-end IsFormalDeformation
 
 /-! ### Presheaves of deformations -/
 
@@ -381,36 +340,5 @@ noncomputable def sectionsEquiv {M : OverlapMaps U D} (hM : M.IsStrict) (k : I) 
         exact congrArg (fun F => F.hom x) ((D k).A.map_id (op T))
 
 end OverlapMaps
-
-/-! ### The undeformed product -/
-
-/-- Power series over `O` are a formal deformation of `O`, with the undeformed product. -/
-theorem isFormalDeformation_powerSeries (O : Type w) [CommRing O] :
-    IsFormalDeformation (PowerSeries.X : PowerSeries O) (PowerSeries.constantCoeff (R := O)) where
-  central x := mul_comm _ _
-  regular x hx := by
-    ext n
-    have := congrArg (PowerSeries.coeff (n + 1)) hx
-    rwa [PowerSeries.coeff_succ_X_mul, map_zero] at this
-  surj x := ⟨PowerSeries.C x, PowerSeries.constantCoeff_C x⟩
-  ker x := PowerSeries.X_dvd_iff.symm
-  complete s hs := by
-    have stable : ∀ n k, ∀ m < n + 1,
-        PowerSeries.coeff m (s (n + k)) = PowerSeries.coeff m (s n) := by
-      intro n k m hm
-      induction k with
-      | zero => rfl
-      | succ k ih =>
-        have h := PowerSeries.X_pow_dvd_iff.1 (hs (n + k)) m (by omega)
-        rw [map_sub, sub_eq_zero] at h
-        exact h.trans ih
-    refine ⟨PowerSeries.mk fun n => PowerSeries.coeff n (s n), fun n =>
-      PowerSeries.X_pow_dvd_iff.2 fun m hm => ?_⟩
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (Nat.lt_succ_iff.1 hm)
-    rw [map_sub, PowerSeries.coeff_mk, stable m k m (Nat.lt_succ_self m), sub_self]
-  separated x hx := by
-    ext n
-    rw [map_zero]
-    exact PowerSeries.X_pow_dvd_iff.1 (hx n) n (Nat.lt_succ_self n)
 
 end QOU.LiftingDescent

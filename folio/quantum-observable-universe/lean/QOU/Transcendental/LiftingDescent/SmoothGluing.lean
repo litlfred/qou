@@ -191,16 +191,29 @@ Noetherian local `ℝ`-algebra with residue field `ℝ`.
    `R`-deformations on `M`.
 2. The map from gauge classes of sheaf deformations to twisted gauge classes of twisted
    deformations, over all open covers, is a bijection, and the classes are those of an equivalence
-   relation. -/
+   relation.
+3. If the algebras of a direct system `S` are, compatibly with the transition maps, the global
+   sections of sheaf deformations `B n`, the direct limit of `S` is that of the algebras of global
+   sections. The parameter `ε' n` may depend on the level. -/
 theorem global_gluing_smooth {R : Type w} [CommRing R] {ε : R →+* ℝ} (hε : Function.Surjective ε)
     (hfg : (RingHom.ker ε).FG) :
     (∀ P : TwistedData (RingHom.ker ε) (smoothAlgebra J M ε),
       ∃ (A : SheafDeformation (RingHom.ker ε) (smoothAlgebra J M ε)) (h : A.IsOn P.U),
         Nonempty (TwistedGaugeEquiv P.G (A.twisted h))) ∧
     Function.Bijective (toTwistedClasses (RingHom.ker ε) (smoothAlgebra J M ε)) ∧
-    Equivalence (TwistedData.Rel (𝔞 := RingHom.ker ε) (𝒪 := smoothAlgebra J M ε)) :=
-  have h𝒪 := smoothAlgebra_hasGluing J M ε
-  have hK := smoothAlgebra_isFine (J := J) (M := M) hε hfg
-  ⟨TwistedData.exists_sheaf h𝒪 hK, classes_bijective h𝒪 hK, TwistedData.rel_equivalence h𝒪 hK⟩
+    Equivalence (TwistedData.Rel (𝔞 := RingHom.ker ε) (𝒪 := smoothAlgebra J M ε)) ∧
+    ∀ (ε' : ℕ → R →+* ℝ) (S : ℕ ⥤ AlgCat.{w} R)
+      (B : ∀ n, SheafDeformation (RingHom.ker (ε' n)) (smoothAlgebra J M (ε' n)))
+      (e : ∀ n, S.obj n ≅ (B n).A.obj (op ⊤))
+      (τ : ∀ {m n : ℕ}, (m ⟶ n) → ((B m).A.obj (op ⊤) ⟶ (B n).A.obj (op ⊤)))
+      (h : ∀ {m n : ℕ} (f : m ⟶ n), S.map f ≫ (e n).hom = (e m).hom ≫ τ f)
+      (c : Limits.Cocone S) (_ : Limits.IsColimit c),
+      ∃ c' : Limits.Cocone (sectionsSystem S B e τ h), c'.pt = c.pt ∧
+        Nonempty (Limits.IsColimit c') ∧
+          ∃ i : c.pt ≅ c'.pt, ∀ n, (e n).hom ≫ c'.ι.app n = c.ι.app n ≫ i.hom :=
+  ⟨TwistedData.exists_sheaf (smoothAlgebra_hasGluing J M ε) (smoothAlgebra_isFine hε hfg),
+    classes_bijective (smoothAlgebra_hasGluing J M ε) (smoothAlgebra_isFine hε hfg),
+    TwistedData.rel_equivalence (smoothAlgebra_hasGluing J M ε) (smoothAlgebra_isFine hε hfg),
+    fun _ S B e τ h c hc => directLimit_sections S B e τ h c hc⟩
 
 end QOU.LiftingDescent
