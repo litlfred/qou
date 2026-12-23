@@ -527,6 +527,31 @@ theorem cyc_isInternal :
     DirectSum.IsInternal fun μ => (S.V R μ).comap (S.cyc q d v₀).subtype :=
   Integrable.sub_isInternal S.isInternal (cyc_graded (S.integrable q d hu))
 
+section Perp
+
+variable (hv₀ : ∀ i s, ¬ (S.sys i).Low s v₀)
+  (hwf : WellFounded fun s s' => ∃ i, (S.sys i).Low s s')
+  (hsing : ∀ s, s ≠ v₀ → (∀ i s', ¬ (S.sys i).Low s' s) → ∃ x : X →₀ R,
+    x - Finsupp.single s 1 ∈ tL t (L X A) ∧ (∀ i, S.E q d i x = 0) ∧ x v₀ = 0)
+
+include ht hd hu hr hf hE₀ hEF hv₀ hwf hsing in
+/-- The form is nondegenerate on `cyc`. -/
+theorem cyc_perp {z : X →₀ R} (h1 : z ∈ S.cyc q d v₀) (h2 : z ∈ S.perp q d v₀) : z = 0 := by
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · exact Finsupp.ext fun s => Subsingleton.elim _ _
+  choose x hx hx' hxc using exists_lift_or (S := S) hE₀ hEF ht hd hu hr hf hv₀ hwf hsing
+  have h6 : ∀ y, form z y = 0 := fun y => by
+    obtain ⟨b, rfl⟩ := lin_surjective ht hr hf hx hx' y
+    rw [Finsupp.linearCombination_apply R b, Finsupp.sum, map_sum]
+    refine sum_eq_zero fun s _ => ?_
+    rw [map_smul]
+    rcases hxc s with h7 | h7
+    · rw [form_comm, h2 _ h7.2, smul_zero]
+    · rw [h7.2 _ h1, smul_zero]
+  exact Finsupp.ext fun s => by rw [← form_single, form_comm, h6]; rfl
+
+end Perp
+
 include ht hd hr hf in
 /-- **The crystal base of a highest weight submodule.** -/
 theorem cyc_isCrystalBase (hv₀ : ∀ i s, ¬ (S.sys i).Low s v₀)
@@ -594,16 +619,7 @@ theorem cyc_isCrystalBase (hv₀ : ∀ i s, ¬ (S.sys i).Low s v₀)
     have h5 : Finsupp.linearCombination R x c₂ ∈ S.cyc q d v₀ := by
       have := Submodule.sub_mem _ hc h3
       rwa [map_add, add_sub_cancel_left] at this
-    have h6 : ∀ y, form (Finsupp.linearCombination R x c₂) y = 0 := fun y => by
-      obtain ⟨b, rfl⟩ := lin_surjective ht hr hf hx hx' y
-      rw [Finsupp.linearCombination_apply R b, Finsupp.sum, map_sum]
-      refine sum_eq_zero fun s _ => ?_
-      rw [map_smul]
-      rcases hxc s with h7 | h7
-      · rw [form_comm, h4 _ h7.2, smul_zero]
-      · rw [h7.2 _ h5, smul_zero]
-    have h7 : Finsupp.linearCombination R x c₂ = 0 := Finsupp.ext fun s => by
-      rw [← form_single, form_comm, h6]; rfl
+    have h7 := cyc_perp ht hd hu hr hf hE₀ hEF hv₀ hwf hsing h5 h4
     rw [show c₂ = 0 from hli (h7.trans (map_zero _).symm), add_zero]; exact k1
   -- the basis
   let b : {s // S.Con v₀ s} → S.cyc q d v₀ := fun s => ⟨x s, hcon s.2⟩
