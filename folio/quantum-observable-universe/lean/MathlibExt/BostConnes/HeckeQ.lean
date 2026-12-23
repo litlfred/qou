@@ -126,19 +126,19 @@ theorem row_redMon_apply (i : RedIdx) (x : CosetSpace) :
   split_ifs <;> simp
 
 theorem linearIndependent_redMon : LinearIndependent ℚ (redMon muH eH) := by
-  rw [linearIndependent_iff']
-  intro s c hc i hi
+  -- the values at the base point are independent
+  refine LinearIndependent.of_comp row (linearIndependent_iff'.2 fun s c hc i hi => ?_)
   obtain ⟨δ, hδ⟩ : (divs i.1.1.2 i.1.2.2.1 i.2).Nonempty := by
     rw [← Finset.card_pos, card_divs]; exact i.1.2.2.1
   rw [mem_divs] at hδ
-  have h := DFunLike.congr_fun (congrArg row hc)
+  have h := DFunLike.congr_fun hc
     ((δ, (posNat i.1.1.2 i.1.2.2.1)⁻¹ * posNat i.1.1.1 i.1.2.1) : CosetSpace)
-  rw [map_sum, map_zero, Finsupp.finset_sum_apply, Finset.sum_eq_single_of_mem i hi] at h
-  · rw [map_smul, Finsupp.smul_apply, row_redMon_apply, if_pos ⟨hδ, rfl⟩] at h
+  rw [Finsupp.finset_sum_apply, Finset.sum_eq_single_of_mem i hi] at h
+  · rw [Finsupp.smul_apply, Function.comp_apply, row_redMon_apply, if_pos ⟨hδ, rfl⟩] at h
     have hb : (i.1.1.2 : ℚ)⁻¹ ≠ 0 := inv_ne_zero (by exact_mod_cast i.1.2.2.1.ne')
     exact (mul_eq_zero.mp h).resolve_right hb
   · intro j _ hj
-    rw [map_smul, Finsupp.smul_apply, row_redMon_apply, if_neg, smul_zero]
+    rw [Finsupp.smul_apply, Function.comp_apply, row_redMon_apply, if_neg, smul_zero]
     rintro ⟨h1, h2⟩
     obtain ⟨h3, h4⟩ := coprime_ratio _ _ _ _ i.1.2.2.2 j.1.2.2.2 h2
     refine hj (Prod.ext (Subtype.ext (Prod.ext h3.symm h4.symm)) ?_)
