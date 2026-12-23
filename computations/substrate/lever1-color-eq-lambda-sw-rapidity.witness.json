@@ -19,9 +19,9 @@
     "tau_binding_target": "2.64238630945",
     "tau_from_theta_spec": "2.00019875191",
     "tau_from_theta_spec_x2": "2.00079504713",
-    "rel_theta_spec_vs_binding": 0.9819594959684403,
-    "rel_theta_spec_x2_vs_binding": 0.9639189919368808,
-    "rel_theta_spec_vs_torus": 0.9324433309441287
+    "rel_theta_spec_vs_binding": "0.981959495968440396955307892891",
+    "rel_theta_spec_x2_vs_binding": "0.963918991936880793910615785782",
+    "rel_theta_spec_vs_torus": "0.932443330944128624715816572708"
   },
   "assertions": {
     "N_trace_free_sl2": true,
@@ -33,11 +33,11 @@
   "allPassed": true,
   "verdict": "NO 1% MATCH: the derived Gauss-Manin connection N(q) is SOLID (trace-free sl_2, period-validated to 4.168e-10 rel), but theta_spec = int sqrt(-det N) dq differs from theta_binding under the natural (half/full-period) conventions. N(q) is delivered as the concrete Picard-Fuchs input the prior sessions punted on; the residual is the precise abelianisation frame/normalisation. No fit; nothing wired.",
   "scriptFile": "lever1_color_eq_lambda_sw_rapidity.py",
-  "scriptHash": "396d61757aa0",
-  "scriptCommitSha": "9298a2900c7c80494a044a45a40074de73687427",
-  "commitSha": "9298a2900c7c80494a044a45a40074de73687427",
+  "scriptHash": "15b71fe6efdf",
+  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "engine": "sympy",
-  "computedAt": "2026-12-22T18:53:42.070549+00:00",
+  "computedAt": "2026-12-23T06:26:54.126092+00:00",
   "durationMs": 0,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",

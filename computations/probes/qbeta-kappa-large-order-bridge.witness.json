@@ -3,12 +3,12 @@
   "description": "Resurgence large-order (bridge-equation) probe of the 4_1 Ohtsuki rungs kappa_5/kappa_6 past the exact-kappa_4 frontier: solve the leading one-instanton (S, beta) form on exact rung pairs with the C1-stabilized A, predict kappa_5/kappa_6 with A-spread bands, and invert the observed rungs for (A, beta) (audit item 6, G2+C3).",
   "audit_only": true,
   "tier": "structural-exact (kappa_1..kappa_4 closed forms) + numerical (leading large-order form; order-limited; hypothesis-class test, no value fit)",
-  "computedAt": "2026-12-22T16:26:23.101407+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "computedAt": "2026-12-23T06:26:50.854332+00:00",
+  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_kappa_large_order_bridge_probe.py",
-  "scriptHash": "1d940f2a472b",
+  "scriptHash": "7bd37a6e94ef",
   "assertions": [
     {
       "name": "kappa_1_4_exact_match_witness",
@@ -100,7 +100,7 @@
         "0.31435108"
       ],
       "source": "qbeta-borel-conformal-pade.witness.json",
-      "source_scriptHash": "91b9a2e688e7"
+      "source_scriptHash": "1b1a95cc1c59"
     },
     "kappa_confident_digits": {
       "1": 36,
@@ -302,11 +302,11 @@
       "budget_arithmetic": {
         "admissible_height_at_pinned_digits": 0,
         "kappa5_projected_height": 4428675,
-        "kappa5_digits_needed_at_projected_height": 16.9,
+        "kappa5_digits_needed_at_projected_height": "16.89460761",
         "kappa5_witness_digits_available": 14,
-        "kappa5_digit_gap_even_with_witness_numerics": 2.9,
+        "kappa5_digit_gap_even_with_witness_numerics": "2.894607613",
         "kappa6_projected_height": 19683,
-        "kappa6_digits_needed_at_projected_height": 12.2,
+        "kappa6_digits_needed_at_projected_height": "12.19024258",
         "kappa6_witness_digits_available": 10
       },
       "reason": "the leading large-order form pins only ~1 stable digits of kappa_5 (A-spread band, frontier pair) \u2014 far below the 12-digit gate; admissible PSLQ height at that budget is 0 < floor 10. Even the 14 witness digits fall ~2.9 digits short of the ~16.9 needed at the height-growth-projected kappa_5 height ~4428675 (heights 108 -> 21870 on the odd sqrt3 line) \u2014 the same entropy wall that produced the #3571-class kappa_6 false positive. Refusing to over-ask."
@@ -324,7 +324,7 @@
     "budget_machinery": "computations/probes/qbeta_qsqrt3_borel_pslq_probe.py (C2)",
     "next": "bridge-equation arithmetic (Ecalle; Garoufalidis-Gu-Marino 4_1 Stokes structure over Q(sqrt(-3))) to generate kappa_5 exactly, or a higher-precision ladder extraction (~17+ trusted digits) to clear the PSLQ entropy wall"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
