@@ -92,14 +92,14 @@
     "corrects": "Step 21's 'no phase can hide in the jet tower' and Step 20/21's 'branch 3 is out of named candidates'. The vanishing Step 21 proved -- bar-odd operators have zero Plancherel trace -- STANDS and is unaffected; what is withdrawn is the inference from trace-realness to spectrum-realness.",
     "scope": "Scope-(a) for the finding, scope-(b) for the correction. Nothing derived, proposed, wired or readmitted; no c_k value asserted."
   },
-  "gitCommit": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "gitCommit": "c4fdff7b884727459921fe6a9747b10603c9b207",
   "durationMs": 0,
   "scriptFile": "qbeta_decay_operator_elliptic_spectrum_probe.py",
-  "scriptHash": "dc62be526faa",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-  "computedAt": "2026-12-22T17:21:59.870646+00:00",
-  "engineVersion": "mpmath 1.4.1",
+  "scriptHash": "86a50d433b2b",
+  "scriptCommitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
+  "commitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
+  "computedAt": "2026-12-23T06:44:51.275049+00:00",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561"
 }
