@@ -73,3 +73,13 @@ Filling order. Only the counts 2, 8, 20, 28, 50, 82, 126 are imposed; levels N <
 - V1. Total spin, any increasing w, f nonincreasing in j: feasible? No prediction.
 - V2. The same with f nondecreasing in j. No prediction.
 - V3. l.s and l(l+1) family, any increasing w: is D = C feasible? is D = 0? No prediction.
+
+## Addendum 4 (written before its run)
+
+Addendum 3 gave: U1 k = 2 and 3 only; U2 t in (1/36, 1/28) and (1/44, 1/36); V2 and V3 (D = 0)
+infeasible for every filling; V1 and V3 (D = C) feasible, with fillings where shell 2 or 5 enters
+before shell 1 is full.
+- W1. V1 and V3a again with one input less than Mayer-Jensen: only that 2, 8, 20 are the first
+  three oscillator shells. Prediction: infeasible.
+- W2. The one-object family scored to the cut-offs 140, 168 and 184 (no other gap as large as the
+  smallest magic one). No prediction.
