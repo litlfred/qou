@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="fa-search-exclude" content="true">
-<title>/proof-integration-watcher · Skill</title>
+<title>Proof Integration Watcher (qou overlay) · Skill</title>
 <link rel="alternate" type="application/ld+json" href="proof-integration-watcher.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proof-integration-watcher.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proof-integration-watcher","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proof-integration-watcher","title":"/proof-integration-watcher","description":"Proof-QA integration watcher — watches origin/main + open active PRs + newly-opened PRs for narrative-proof (`.md`) or Lean-proof (`.lean`) changes, runs the proof QA skill suite on every detected change, queues gaps, attempts auto-discharge for easy sorries / naked conjectures with provable scaffolding, and escalates the rest to the author. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake, post-completion one-voice, sibling-PR comment protocol) from `local/integration-watcher`.","instructionsPath":"skills/local/proof-integration-watcher.md","instructionLines":460,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proof-integration-watcher.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proof-integration-watcher","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proof-integration-watcher","title":"Proof Integration Watcher (qou overlay)","description":"qou overlay of the folio-assistant-sci `proof-integration-watcher` skill: run the proof QA suite on every narrative-proof or Lean-proof change on main and on open pull requests. Holds only qou's extra gates, thresholds measured here and the post-publication check.","instructionsPath":"skills/local/proof-integration-watcher.md","instructionLines":64,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -34,15 +34,15 @@ td .iri { font-size: 0.8em; }
 <body>
 <main class="fa-page-main">
 <p class="muted subject-kind">Skill</p>
-<h1>/proof-integration-watcher</h1>
+<h1>Proof Integration Watcher (qou overlay)</h1>
 <p class="iri muted">https://litlfred.github.io/qou/skill/proof-integration-watcher</p>
-<p data-fa-pin="https://litlfred.github.io/qou/skill/proof-integration-watcher" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="/proof-integration-watcher" data-fa-pin-href="proof-integration-watcher.html" data-fa-pin-source="qou"><a href="proof-integration-watcher.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin /proof-integration-watcher to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
+<p data-fa-pin="https://litlfred.github.io/qou/skill/proof-integration-watcher" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="Proof Integration Watcher (qou overlay)" data-fa-pin-href="proof-integration-watcher.html" data-fa-pin-source="qou"><a href="proof-integration-watcher.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin Proof Integration Watcher (qou overlay) to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
 <table class="fa-page-wide">
 <tr><th>name</th><td>proof-integration-watcher</td></tr>
-<tr><th>title</th><td>/proof-integration-watcher</td></tr>
-<tr><th>description</th><td>Proof-QA integration watcher — watches origin/main + open active PRs + newly-opened PRs for narrative-proof (<code>.md</code>) or Lean-proof (<code>.lean</code>) changes, runs the proof QA skill suite on every detected change, queues gaps, attempts auto-discharge for easy sorries / naked conjectures with provable scaffolding, and escalates the rest to the author. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake, post-completion one-voice, sibling-PR comment protocol) from <code>local/integration-watcher</code>.</td></tr>
+<tr><th>title</th><td>Proof Integration Watcher (qou overlay)</td></tr>
+<tr><th>description</th><td>qou overlay of the folio-assistant-sci <code>proof-integration-watcher</code> skill: run the proof QA suite on every narrative-proof or Lean-proof change on main and on open pull requests. Holds only qou&#39;s extra gates, thresholds measured here and the post-publication check.</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/proof-integration-watcher.md</td></tr>
-<tr><th>instructionLines</th><td>460</td></tr>
+<tr><th>instructionLines</th><td>64</td></tr>
 <tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
 <tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>

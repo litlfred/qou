@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="fa-search-exclude" content="true">
-<title>/proposition-consolidation-audit · Skill</title>
+<title>Proposition Consolidation Audit (qou overlay) · Skill</title>
 <link rel="alternate" type="application/ld+json" href="proposition-consolidation-audit.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proposition-consolidation-audit.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proposition-consolidation-audit","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proposition-consolidation-audit","title":"/proposition-consolidation-audit","description":"Scan a chapter (or the whole paper) for propositions/theorems/lemmas that overlap structurally — same boxed equation under different parametrisations, near-identical proof skeletons, explicit \"specialisation of\"/\"case of\"/\"corollary of\" wording in `.md`, or high-overlap on (uses, cites, tags). Reports candidates for consolidation: parent → corollary, true duplicates, mergeable statements. Run after large-scale chapter work or when the user notices the exposition has accreted special cases.","instructionsPath":"skills/local/proposition-consolidation-audit.md","instructionLines":319,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proposition-consolidation-audit.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proposition-consolidation-audit","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proposition-consolidation-audit","title":"Proposition Consolidation Audit (qou overlay)","description":"qou overlay of the folio-assistant-sci `proposition-consolidation-audit` skill: find propositions, theorems and lemmas that repeat one another and should be one result with corollaries. Holds only qou's Recycle Bin and owner-consent rules, its search patterns and a worked example.","instructionsPath":"skills/local/proposition-consolidation-audit.md","instructionLines":67,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -34,15 +34,15 @@ td .iri { font-size: 0.8em; }
 <body>
 <main class="fa-page-main">
 <p class="muted subject-kind">Skill</p>
-<h1>/proposition-consolidation-audit</h1>
+<h1>Proposition Consolidation Audit (qou overlay)</h1>
 <p class="iri muted">https://litlfred.github.io/qou/skill/proposition-consolidation-audit</p>
-<p data-fa-pin="https://litlfred.github.io/qou/skill/proposition-consolidation-audit" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="/proposition-consolidation-audit" data-fa-pin-href="proposition-consolidation-audit.html" data-fa-pin-source="qou"><a href="proposition-consolidation-audit.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin /proposition-consolidation-audit to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
+<p data-fa-pin="https://litlfred.github.io/qou/skill/proposition-consolidation-audit" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="Proposition Consolidation Audit (qou overlay)" data-fa-pin-href="proposition-consolidation-audit.html" data-fa-pin-source="qou"><a href="proposition-consolidation-audit.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin Proposition Consolidation Audit (qou overlay) to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
 <table class="fa-page-wide">
 <tr><th>name</th><td>proposition-consolidation-audit</td></tr>
-<tr><th>title</th><td>/proposition-consolidation-audit</td></tr>
-<tr><th>description</th><td>Scan a chapter (or the whole paper) for propositions/theorems/lemmas that overlap structurally — same boxed equation under different parametrisations, near-identical proof skeletons, explicit &quot;specialisation of&quot;/&quot;case of&quot;/&quot;corollary of&quot; wording in <code>.md</code>, or high-overlap on (uses, cites, tags). Reports candidates for consolidation: parent → corollary, true duplicates, mergeable statements. Run after large-scale chapter work or when the user notices the exposition has accreted special cases.</td></tr>
+<tr><th>title</th><td>Proposition Consolidation Audit (qou overlay)</td></tr>
+<tr><th>description</th><td>qou overlay of the folio-assistant-sci <code>proposition-consolidation-audit</code> skill: find propositions, theorems and lemmas that repeat one another and should be one result with corollaries. Holds only qou&#39;s Recycle Bin and owner-consent rules, its search patterns and a worked example.</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/proposition-consolidation-audit.md</td></tr>
-<tr><th>instructionLines</th><td>319</td></tr>
+<tr><th>instructionLines</th><td>67</td></tr>
 <tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
 <tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>

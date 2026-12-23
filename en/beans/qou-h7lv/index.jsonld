@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h7lv",
+  "dcterms:title": "Prove cited result arxiv-1103.3475v3#theorem:3.1 (lam-pylyavskyy2015) in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-23T17:29:17Z",
+  "dcterms:modified": "2026-12-23T17:29:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h7lv--prove-cited-result-arxiv-11033475v3theorem31-lam-p.md"
+  },
+  "dcterms:description": "Cited result `arxiv-1103.3475v3#theorem:3.1` (lam-pylyavskyy2015) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `MathlibExt/Electrical/ElectricalLieTheorem.lean`\nDeclarations: `MathlibExt.Electrical.ElectricalLie.equivSymplectic`\n\nStatement as extracted (may be garbled by PDF extraction): The Lie algebra el2n is isomorphic to the real symplectic Lie algebra sp2n.\n\n## Done when\n- [ ] A theorem with no `sorry` or axiom states the result, over a commutative ring where the result allows it (owner rule 2026-12-23), and carries `Cited result: arxiv-1103.3475v3#theorem:3.1` in its doc comment.\n- [ ] `cited-result-audit.py` reports it as **proved**.\n\nNo empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.\n\n## 2026-12-23 claimed\nThread \"Complete the mass theory results, I–P\", https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p . First reading: the linked declaration is a definition by data (an isomorphism or a homomorphism) with a complete construction, so the audit reads it as unproved. The work is a theorem that states the result, and the weakest condition on 2.\n\nProved on branch claude/project-thread-e5cdx0-lp, 9b9e856428 (axioms propext, Classical.choice, Quot.sound). Owner card posted 2026-12-23 for the pull request; the audit has not been rerun here."
+}

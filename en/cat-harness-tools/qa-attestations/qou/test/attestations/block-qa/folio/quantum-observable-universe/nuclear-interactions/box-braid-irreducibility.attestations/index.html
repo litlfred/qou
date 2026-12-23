@@ -425,6 +425,24 @@
       &quot;reviewed_sha&quot;: &quot;b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Class A/laundering: box-braid-irreducibility.lean:37-38 defines &#39;noncomputable def TorusKnot.crossingNumber (K) := min ((K.m - 1) * K.n) ((K.n - 1) * K.m)&#39; and :58-59 &#39;braidIndex := min K.m K.n&#39;; photon_neutrino_requires_T35 (:103-107) is norm_num on these formulas. The .md:1 claim &#39;its 10 crossings are the fewest of any diagram of T_{3,5}&#39; (Murasugi) and braid index 3 (Morton-Franks-Williams) are never stated in Lean; the theorems are baked into the definitions.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9aea3cfd87ff&quot;,
+        &quot;ts&quot;: &quot;8046ab6cab8e&quot;,
+        &quot;lean&quot;: &quot;009e79ee7c96&quot;,
+        &quot;lean_statement&quot;: &quot;f44e55d6bf76&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-i-p&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-23T01:47:02.860Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5276e11dc6d865ed17853685988a2a1ffde29ab4&quot;,
+      &quot;evidence&quot;: &quot;Read the statement, the narrative proof and QOU/BraidsAndKnots/PositiveFullTwistCrossingNumber.lean with HomflyDegree.lean and HomflyFullTwist.lean side by side.&quot;,
+      &quot;notes&quot;: &quot;Part 1 of positive_fullTwist_least is the general statement (positive w equal in the braid group to alpha times the full twist; every word with the same closure modulo the Markov moves has at least as many strands and letters); part 2 is the torus link case k &gt;= n+1 with length k n; part 3 is T(3,5) with 3 and 10. The proof steps match: homfly_window, homfly_mem, eval_homfly and bottom_not_mem, homfly_top and symTrace_pos, length_sub_le, ascPow_eq_halfTwist_sq. No hypothesis beyond those in the statement; closed braids only, as the statement says.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

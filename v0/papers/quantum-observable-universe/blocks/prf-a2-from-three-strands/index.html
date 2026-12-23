@@ -79,7 +79,8 @@ of <code class="language-math math-inline">S_3</code>. So <code class="language-
 <code class="language-math math-inline">m_{12} = 3</code>, the length of the braid relation.</p>
 <p>(2) For a simply laced Coxeter matrix the Cartan matrix is
 <code class="language-math math-inline">a_{ij} = -2\cos(\pi/m_{ij})</code> for <code class="language-math math-inline">i \neq j</code> and <code class="language-math math-inline">a_{ii} = 2</code>. With
-<code class="language-math math-inline">m_{12} = 3</code>, <code class="language-math math-inline">a_{12} = a_{21} = -2\cos(\pi/3) = -1</code>, which is the matrix stated.</p>
+<code class="language-math math-inline">m_{12} = 3</code>, <code class="language-math math-inline">a_{12} = a_{21} = -2\cos(\pi/3) = -1</code>, which is the matrix stated: <code class="language-math math-inline">\zeta = e^{i\pi/3}</code>
+satisfies <code class="language-math math-inline">\zeta(1 - \zeta) = 1</code>, so <code class="language-math math-inline">2\cos(\pi/3) = \zeta + \zeta^{-1} = 1</code>.</p>
 <p>(3) Realise the Cartan matrix by simple roots with
 <code class="language-math math-inline">\langle \alpha_i, \alpha_j\rangle = a_{ij}</code>. The simple reflection
 <code class="language-math math-inline">s_i(\beta) = \beta - \langle \beta, \alpha_i\rangle \alpha_i</code> gives
@@ -107,9 +108,11 @@ send them to <code class="language-math math-inline">(\tfrac12, \tfrac13)</code>
 the vertices of a triangle centred at the origin, with sides <code class="language-math math-inline">1</code>, <code class="language-math math-inline">\tfrac{\sqrt5}{2}</code>, <code class="language-math math-inline">\tfrac{\sqrt5}{2}</code> in these plain coordinates; rescaling <code class="language-math math-inline">Y</code> by <code class="language-math math-inline">\tfrac{\sqrt3}{2}</code>, which gives the Killing-form metric on the weight plane, makes it equilateral. The weights of
 <code class="language-math math-inline">\mathbf{3} \otimes \bar{\mathbf{3}}</code> are the differences of two of these
 vertices: the six nonzero differences are the roots, a regular hexagon, and
-the three zero differences contribute <code class="language-math math-inline">0</code> three times, of which one is the
-trace (singlet) and two remain in the adjoint, giving multiplicity <code class="language-math math-inline">2</code> at the
-origin.</p>
+the three zero differences contribute <code class="language-math math-inline">0</code> three times. The evaluation
+<code class="language-math math-inline">e_b \otimes e_c^* \mapsto \delta_{bc} (-q)^{-b}</code>, with <code class="language-math math-inline">b, c = 0, 1, 2</code>, commutes with <code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code>, and its kernel
+is the adjoint. It vanishes on the six vectors <code class="language-math math-inline">e_b \otimes e_c^*</code>, <code class="language-math math-inline">b \neq c</code>, so each root keeps multiplicity
+<code class="language-math math-inline">1</code>. On the span of the three <code class="language-math math-inline">e_b \otimes e_b^*</code> it is a linear form with unit coefficients, so its
+kernel there is free of rank <code class="language-math math-inline">2</code>: one zero weight is the singlet and two remain in the adjoint.</p>
 <p>The labelling of irreducibles by dominant weights belongs to the
 Schur--Weyl partner <code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code>, whose weights are the ones computed
 above; the irreducibles of <code class="language-math math-inline">H_3(q)</code> itself are labelled by the three partitions

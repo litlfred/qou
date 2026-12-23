@@ -21954,6 +21954,37 @@
     "note": "Upload weylweb.pdf. Ingested 2026-11-15 and held at library/du-1995-algebra-colloq-2-363/ from the owner upload (commit 947381c, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
   },
   {
+    "id": "du-parshall-scott1998",
+    "type": "article-journal",
+    "title": "Quantum Weyl Reciprocity and Tilting Modules",
+    "author": [
+      {
+        "family": "Du",
+        "given": "Jie"
+      },
+      {
+        "family": "Parshall",
+        "given": "Brian J."
+      },
+      {
+        "family": "Scott",
+        "given": "Leonard L."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "195",
+    "issue": "2",
+    "page": "321-352",
+    "DOI": "10.1007/s002200050392"
+  },
+  {
     "id": "du-fu-qschur-survey",
     "type": "paper-conference",
     "title": "Quantum $gl_n$, $q$-Schur algebras and their infinite/infinitesimal counterparts",
@@ -33327,7 +33358,7 @@
     "volume": "109",
     "issue": "3",
     "page": "569-581",
-    "note": "The Gross–Koblitz formula g(ω^{−a}) = −π^a Γ_p(a/(p−1)). Proved in Lean as MoritaGamma.gaussSum_eq_of_normed (QOU/Transcendental/MathlibExt/GrossKoblitz/GaussSumEqOfNormed.lean); the quadratic case up to sign is also proved algebraically in MathlibExt/MoritaGamma.lean. Record checked via MaRDI portal Publication:1257512 (2026-12-04)."
+    "note": "The Gross–Koblitz formula g(ω^{−a}) = −π^a Γ_p(a/(p−1)). Proved in Lean as MoritaGamma.gaussSum_eq_of_normed (QOU/Transcendental/MathlibExt/GrossKoblitz/GaussSumEqOfNormed.lean) over complete fields and MoritaGamma.gaussSum_eq (QOU/Transcendental/MathlibExt/GrossKoblitz.lean) over integral domains; the quadratic case up to sign is also proved algebraically in MathlibExt/MoritaGamma.lean. Record checked via MaRDI portal Publication:1257512 (2026-12-04)."
   },
   {
     "id": "gross-wilczek1973",

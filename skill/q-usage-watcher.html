@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="fa-search-exclude" content="true">
-<title>/q-usage-watcher · Skill</title>
+<title>q-usage-watcher (qou overlay) · Skill</title>
 <link rel="alternate" type="application/ld+json" href="q-usage-watcher.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/q-usage-watcher.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/q-usage-watcher","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"q-usage-watcher","title":"/q-usage-watcher","description":"q-usage integration watcher — detects how each content block treats the substrate parameter $q$ (symbolic / generic-R / real-positive / q > 1 / |q| > 1 / unit-circle / root-of-unity / fixed q_0 / n/a) and cross-checks the detected regime vector against the chapter's narrative-expected profile. Emits per-block `\u003cblock>.qa.json` sidecars under the `q-usage-*` criteria and a global witness JSON. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake) from `local/integration-watcher`.","instructionsPath":"skills/local/q-usage-watcher.md","instructionLines":323,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/q-usage-watcher.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/q-usage-watcher","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"q-usage-watcher","title":"q-usage-watcher (qou overlay)","description":"qou overlay of the folio-assistant-sci `q-usage-watcher` skill: detect how each block treats the parameter q and report where that differs from what its chapter expects. Holds only qou's chapter profile, its paths and the state of the axis in qou.","instructionsPath":"skills/local/q-usage-watcher.md","instructionLines":60,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -34,15 +34,15 @@ td .iri { font-size: 0.8em; }
 <body>
 <main class="fa-page-main">
 <p class="muted subject-kind">Skill</p>
-<h1>/q-usage-watcher</h1>
+<h1>q-usage-watcher (qou overlay)</h1>
 <p class="iri muted">https://litlfred.github.io/qou/skill/q-usage-watcher</p>
-<p data-fa-pin="https://litlfred.github.io/qou/skill/q-usage-watcher" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="/q-usage-watcher" data-fa-pin-href="q-usage-watcher.html" data-fa-pin-source="qou"><a href="q-usage-watcher.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin /q-usage-watcher to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
+<p data-fa-pin="https://litlfred.github.io/qou/skill/q-usage-watcher" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="q-usage-watcher (qou overlay)" data-fa-pin-href="q-usage-watcher.html" data-fa-pin-source="qou"><a href="q-usage-watcher.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin q-usage-watcher (qou overlay) to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
 <table class="fa-page-wide">
 <tr><th>name</th><td>q-usage-watcher</td></tr>
-<tr><th>title</th><td>/q-usage-watcher</td></tr>
-<tr><th>description</th><td>q-usage integration watcher — detects how each content block treats the substrate parameter $q$ (symbolic / generic-R / real-positive / q &gt; 1 / |q| &gt; 1 / unit-circle / root-of-unity / fixed q_0 / n/a) and cross-checks the detected regime vector against the chapter&#39;s narrative-expected profile. Emits per-block <code>&lt;block&gt;.qa.json</code> sidecars under the <code>q-usage-*</code> criteria and a global witness JSON. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake) from <code>local/integration-watcher</code>.</td></tr>
+<tr><th>title</th><td>q-usage-watcher (qou overlay)</td></tr>
+<tr><th>description</th><td>qou overlay of the folio-assistant-sci <code>q-usage-watcher</code> skill: detect how each block treats the parameter q and report where that differs from what its chapter expects. Holds only qou&#39;s chapter profile, its paths and the state of the axis in qou.</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/q-usage-watcher.md</td></tr>
-<tr><th>instructionLines</th><td>323</td></tr>
+<tr><th>instructionLines</th><td>60</td></tr>
 <tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
 <tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>

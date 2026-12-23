@@ -8,12 +8,12 @@
   "dcterms:identifier": "qou-mas5",
   "dcterms:title": "Masbaum Theorem 5.1: coloured Jones polynomial of every twist knot",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-23T13:30:00Z",
-  "dcterms:modified": "2026-12-23T13:30:00Z",
+  "dcterms:modified": "2026-12-23T16:30:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mas5--masbaum-twist-knot-coloured-jones.md"
   },
-  "dcterms:description": "Issue https://github.com/litlfred/qou/issues/18320, part of https://github.com/litlfred/qou/issues/18078.\n\nFiles, in `folio/quantum-observable-universe/lean/`: `QCalculus/RogersPolynomialTransform`, `QCalculus/ClaspSumTransform`, `BraidKnotOctonion/TwistKnotDiagram`, `QOU/MassTheory/TwistKnotColouredJones`, `QOU/MassTheory/TwistKnotColouredJonesExamples`. Block `thm:coloured-jones-twist-knots`.\n\n## Done when\n\nThe formula is proved for the diagram of every twist knot, every colour and every commutative ring, the text says the same, and the pull request is merged."
+  "dcterms:description": "Issue https://github.com/litlfred/qou/issues/18320, part of https://github.com/litlfred/qou/issues/18078.\n\nFiles, in `folio/quantum-observable-universe/lean/`: `QCalculus/RogersPolynomialTransform`, `QCalculus/ClaspSumTransform`, `BraidKnotOctonion/TwistKnotDiagram`, `QOU/MassTheory/TwistKnotColouredJones`, `QOU/MassTheory/TwistKnotColouredJonesExamples`. Block `thm:coloured-jones-twist-knots`.\n\n## Done when\n\nThe formula is proved for the diagram of every twist knot, every colour and every commutative ring, the text says the same, and the pull request is merged.\n\nMerged: https://github.com/litlfred/qou/pull/18385"
 }

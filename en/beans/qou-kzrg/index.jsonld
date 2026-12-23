@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kzrg",
+  "dcterms:title": "State Theorem A of dgkmsv2009 in Lean as a cited result",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-23T17:43:31Z",
+  "dcterms:modified": "2026-12-23T17:43:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kzrg--state-theorem-a-of-dgkmsv2009-in-lean-as-a-cited-r.md"
+  },
+  "dcterms:description": "**121 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `prop:brunnian-property-of-borromean`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#theorem:A` in `library/deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin/candidates.json`.\n\nPlaces that cite it:\n- `folio/quantum-observable-universe/knots-particles-confinement/brunnian-property-of-borromean.md:3`\n\n## Done when\n\n- A Lean statement as a named hypothesis (no `sorry`, no `axiom`) carries the line `Cited result: <claim id>` for `deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#theorem:A`, marked `(part; missing: ...)` if it covers less than the source.\n- **Before any proof starts, an agent other than the one who wrote the Lean statement reads it against the source and signs off here, by name and date.**\n- `python3 scripts/library-claim-citation-audit.py` shows the result as stated, partial or proved.\n- A Lean pull request has litlfred's yes on a card first."
+}

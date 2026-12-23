@@ -83,6 +83,9 @@
       "name": "decision-audit"
     },
     {
+      "name": "definition-clarity-audit"
+    },
+    {
       "name": "deployment-auth"
     },
     {
@@ -135,6 +138,9 @@
     },
     {
       "name": "initialization-steps"
+    },
+    {
+      "name": "integration-audit"
     },
     {
       "name": "journey-maps"
@@ -209,10 +215,19 @@
       "name": "lsi-indexing"
     },
     {
+      "name": "markdown-render-check"
+    },
+    {
       "name": "mesh-subject-indexing"
     },
     {
       "name": "npm-kg-distribution"
+    },
+    {
+      "name": "one-voice-audit"
+    },
+    {
+      "name": "one-voice-style-guide"
     },
     {
       "name": "ontologist"
@@ -225,6 +240,9 @@
     },
     {
       "name": "process-state"
+    },
+    {
+      "name": "proof-narrative-lean-equivalence"
     },
     {
       "name": "proof-status-tracking"
@@ -324,6 +342,9 @@
     },
     {
       "name": "wireframe-viewport-check"
+    },
+    {
+      "name": "witnessed-values"
     },
     {
       "name": "work-context"
@@ -3949,6 +3970,862 @@
         },
         "x-satisfies": [
           "compute-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-arity-conflation-candidates": {
+      "post": {
+        "operationId": "content-audit-arity-conflation-candidates",
+        "summary": "List arity-conflation candidates",
+        "description": "List paragraphs that may confuse a predicate that varies over states, levels or instances with the truth value of its universal closure. A candidate lister, not a gate. Source: `folio/pipeline/arity-conflation-candidates.ts`.",
+        "tags": [
+          "content-validation"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-arity-conflation-candidates/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-arity-conflation-candidates.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/arity-conflation-candidates.ts folio/quantum-observable-universe --quiet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "content-validation"
+        ]
+      }
+    },
+    "/tools/content-audit-block-manifest-audit": {
+      "post": {
+        "operationId": "content-audit-block-manifest-audit",
+        "summary": "Find blocks the pipeline cannot load",
+        "description": "Find content blocks whose `.ts` manifest does not import, has no default export or carries a label the schema rejects, so that they never enter the paper. Source: `folio/pipeline/block-manifest-audit.ts`.",
+        "tags": [
+          "content-validation"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-block-manifest-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-block-manifest-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/block-manifest-audit.ts --quiet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "content-validation"
+        ]
+      }
+    },
+    "/tools/content-audit-braid-word-closure-check": {
+      "post": {
+        "operationId": "content-audit-braid-word-closure-check",
+        "summary": "Check braid words against their table columns",
+        "description": "Compare each braid word in a content table with the crossing number, component count and T(p,q) symbol beside it. Rows that give a stabilised word for a torus link are reported and need reading. Source: `folio/pipeline/braid-word-closure-check.ts`.",
+        "tags": [
+          "content-validation"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-braid-word-closure-check/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-braid-word-closure-check.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/braid-word-closure-check.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "content-validation"
+        ]
+      }
+    },
+    "/tools/content-audit-circular-anchor-audit": {
+      "post": {
+        "operationId": "content-audit-circular-anchor-audit",
+        "summary": "Find probes whose confirmation is a round trip",
+        "description": "Find computations that derive a value by inverting a relation at a fixed constant and then report the constant as recovered. Exit 1 when a flagged probe is missing from the review ledger. Source: `folio/pipeline/circular-anchor-audit.ts`.",
+        "tags": [
+          "compute-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-circular-anchor-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-circular-anchor-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/circular-anchor-audit.ts --quiet --check-ledger"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-definition-clarity-audit": {
+      "post": {
+        "operationId": "content-audit-definition-clarity-audit",
+        "summary": "Audit definitions for clarity",
+        "description": "Report definitions whose defined term is not emphasised, that open with motivation, or that define several things in one block. Source: `folio/pipeline/definition-clarity-audit.ts`.",
+        "tags": [
+          "definition-clarity-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-definition-clarity-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-definition-clarity-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/definition-clarity-audit.ts --quiet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "definition-clarity-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-ega-sga-remarks-audit": {
+      "post": {
+        "operationId": "content-audit-ega-sga-remarks-audit",
+        "summary": "Audit the spine, exercises and remarks of pure-mathematics chapters",
+        "description": "Check each pure-mathematics chapter against its three-part order and the committed baseline of blocks still to move. Source: `folio/pipeline/ega-sga-remarks-audit.ts`.",
+        "tags": [
+          "one-voice-style-guide"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-ega-sga-remarks-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-ega-sga-remarks-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/ega-sga-remarks-audit.ts --quiet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "one-voice-style-guide"
+        ]
+      }
+    },
+    "/tools/content-audit-fence-close-check": {
+      "post": {
+        "operationId": "content-audit-fence-close-check",
+        "summary": "Find fenced blocks that are never closed",
+        "description": "Find a code or TeX fence that has no closing fence, which makes the rest of the file raw text and stops the LaTeX build. Source: `folio/pipeline/fence-close-check.ts`.",
+        "tags": [
+          "markdown-render-check"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-fence-close-check/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-fence-close-check.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/fence-close-check.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "markdown-render-check"
+        ],
+        "x-skill-contracts": {
+          "markdown-render-check.findings": {
+            "$ref": "#/components/schemas/skill.markdown-render-check.findings"
+          },
+          "markdown-render-check.target": {
+            "$ref": "#/components/schemas/skill.markdown-render-check.target"
+          }
+        }
+      }
+    },
+    "/tools/content-audit-glued-macro-scan": {
+      "post": {
+        "operationId": "content-audit-glued-macro-scan",
+        "summary": "Find LaTeX commands glued to the next letter",
+        "description": "Find control sequences such as `\\pic` for `\\pi c`, which print the wrong mathematics when the glued name happens to be defined. Candidates, not verdicts. Source: `folio/pipeline/glued-macro-scan.ts`.",
+        "tags": [
+          "markdown-render-check"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-glued-macro-scan/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-glued-macro-scan.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/glued-macro-scan.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "markdown-render-check"
+        ],
+        "x-skill-contracts": {
+          "markdown-render-check.findings": {
+            "$ref": "#/components/schemas/skill.markdown-render-check.findings"
+          },
+          "markdown-render-check.target": {
+            "$ref": "#/components/schemas/skill.markdown-render-check.target"
+          }
+        }
+      }
+    },
+    "/tools/content-audit-lean-orphan-audit": {
+      "post": {
+        "operationId": "content-audit-lean-orphan-audit",
+        "summary": "List Lean modules outside the umbrella import",
+        "description": "List the `.lean` modules of the QOU library that nothing imports. It does not measure build coverage, which the lakefile globs give. Source: `folio/pipeline/lean-orphan-audit.ts`.",
+        "tags": [
+          "lean-completeness-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-lean-orphan-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-lean-orphan-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/lean-orphan-audit.ts --quiet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-completeness-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-lean-vacuity-axiom-audit": {
+      "post": {
+        "operationId": "content-audit-lean-vacuity-axiom-audit",
+        "summary": "Find vacuous Lean proofs and provable axioms",
+        "description": "Find Lean declarations that assume their conclusion, conclude a tautology or rest on an impossible premise. Candidates for the agent-checked criterion; exit 1 when the ledger lacks one. Naming the root keeps it from rewriting the committed report. Source: `folio/pipeline/lean-vacuity-axiom-audit.ts`.",
+        "tags": [
+          "lean-proof-vacuity-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-lean-vacuity-axiom-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-lean-vacuity-axiom-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/lean-vacuity-axiom-audit.ts folio --quiet --check-ledger"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-proof-vacuity-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-negative-voice-audience-audit": {
+      "post": {
+        "operationId": "content-audit-negative-voice-audience-audit",
+        "summary": "Find internal discussion in paper prose",
+        "description": "Find agent-to-author discussion, audit notes and prose that does not address the chapter's reader, in every narrative block. Source: `folio/pipeline/negative-voice-audience-audit.ts`.",
+        "tags": [
+          "one-voice-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-negative-voice-audience-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-negative-voice-audience-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/negative-voice-audience-audit.ts --quiet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "one-voice-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-paper-commentary-audit": {
+      "post": {
+        "operationId": "content-audit-paper-commentary-audit",
+        "summary": "Find audit commentary in paper prose",
+        "description": "Find formalisation bookkeeping, ledger remarks and session commentary in the paper's `.md` files. Source: `folio/pipeline/paper-commentary-audit.ts`.",
+        "tags": [
+          "one-voice-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-paper-commentary-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-paper-commentary-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/paper-commentary-audit.ts --quiet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "one-voice-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-prefixless-ref-audit": {
+      "post": {
+        "operationId": "content-audit-prefixless-ref-audit",
+        "summary": "Resolve references that have no kind prefix",
+        "description": "Say for each reference without a kind prefix whether it is legitimate, breaks the convention or points at nothing. Source: `folio/pipeline/prefixless-ref-audit.ts`.",
+        "tags": [
+          "content-validation"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-prefixless-ref-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-prefixless-ref-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/prefixless-ref-audit.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "content-validation"
+        ]
+      }
+    },
+    "/tools/content-audit-qa-agent-entry": {
+      "post": {
+        "operationId": "content-audit-qa-agent-entry",
+        "summary": "Record an agent's QA verdict on a block",
+        "description": "Append one reviewer verdict to a block's QA record, with qou's Lean packages installed first so that the verdict carries the Lean hash. The one entry here that writes: the attestation it is given. Source: `folio/pipeline/qa-agent-entry.ts`.",
+        "tags": [
+          "integration-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-qa-agent-entry/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-qa-agent-entry.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/qa-agent-entry.ts --block <block.md> --criterion <id> --result <pass|fail|warn|n/a>"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "integration-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-qa-content-audit": {
+      "post": {
+        "operationId": "content-audit-qa-content-audit",
+        "summary": "Hold the content-QA counts to their baseline",
+        "description": "Count agent-voiced titles, gaps stated in prose, off-vocabulary status words and the two other content criteria, and exit 1 when a count grows past the baseline. Source: `folio/pipeline/qa-content-audit.ts`.",
+        "tags": [
+          "one-voice-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-qa-content-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-qa-content-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/qa-content-audit.ts --ratchet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "one-voice-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-qa-evidence-audit": {
+      "post": {
+        "operationId": "content-audit-qa-evidence-audit",
+        "summary": "Find QA verdicts that cite no evidence",
+        "description": "Report agent `fail` and `warn` verdicts whose evidence field is empty. Source: `folio/pipeline/qa-evidence-audit.ts`.",
+        "tags": [
+          "integration-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-qa-evidence-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-qa-evidence-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/qa-evidence-audit.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "integration-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-qa-evidence-migrate": {
+      "post": {
+        "operationId": "content-audit-qa-evidence-migrate",
+        "summary": "Preview moving misfiled verdict reasons",
+        "description": "List the verdicts whose reason was filed under another key and would be copied into `evidence`. A dry run; `--apply` writes and is not declared. Source: `folio/pipeline/qa-evidence-migrate.ts`.",
+        "tags": [
+          "integration-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-qa-evidence-migrate/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-qa-evidence-migrate.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/qa-evidence-migrate.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "integration-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-qa-flag-preservation-audit": {
+      "post": {
+        "operationId": "content-audit-qa-flag-preservation-audit",
+        "summary": "Find QA flags cleared without a reason",
+        "description": "Find a `fail` or `warn` that a later `n/a` discarded only because the earlier verdict was distrusted. Exit 1 on a finding. Source: `folio/pipeline/qa-flag-preservation-audit.ts`.",
+        "tags": [
+          "integration-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-qa-flag-preservation-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-qa-flag-preservation-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/qa-flag-preservation-audit.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "integration-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-superseded-block-lean-audit": {
+      "post": {
+        "operationId": "content-audit-superseded-block-lean-audit",
+        "summary": "Find Lean that still states a superseded form",
+        "description": "Find blocks whose prose says it replaced an earlier formula while the Lean sibling may still state the old one. A lower bound: a silent correction is not seen. Source: `folio/pipeline/superseded-block-lean-audit.ts`.",
+        "tags": [
+          "proof-narrative-lean-equivalence"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-superseded-block-lean-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-superseded-block-lean-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/superseded-block-lean-audit.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "proof-narrative-lean-equivalence"
+        ]
+      }
+    },
+    "/tools/content-audit-trace-convention-audit": {
+      "post": {
+        "operationId": "content-audit-trace-convention-audit",
+        "summary": "Find trace values that name no convention",
+        "description": "Find quoted Markov-trace values, and comparisons between them, that do not name a convention from the trace-convention registry. Source: `folio/pipeline/trace-convention-audit.ts`.",
+        "tags": [
+          "compute-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-trace-convention-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-trace-convention-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/trace-convention-audit.ts --quiet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-voice-leak-audit": {
+      "post": {
+        "operationId": "content-audit-voice-leak-audit",
+        "summary": "Find formalisation talk and names in prose",
+        "description": "Find the leak classes the commentary audit does not see: talk about Lean, Lean identifiers and people's names in the prose. Source: `folio/pipeline/voice-leak-audit.ts`.",
+        "tags": [
+          "one-voice-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-voice-leak-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-voice-leak-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/voice-leak-audit.ts --quiet"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "one-voice-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-voice-leak-diff": {
+      "post": {
+        "operationId": "content-audit-voice-leak-diff",
+        "summary": "List the voice leaks a branch adds",
+        "description": "Compare the leak counts of the prose files a branch changes with the merge base. A warning for the merge queue, never a block. Source: `folio/pipeline/voice-leak-diff.ts`.",
+        "tags": [
+          "one-voice-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-voice-leak-diff/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-voice-leak-diff.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/voice-leak-diff.ts --base origin/main"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "one-voice-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-voice-leak-ratchet": {
+      "post": {
+        "operationId": "content-audit-voice-leak-ratchet",
+        "summary": "Hold the voice-leak counts to their baseline",
+        "description": "Compare the live leak counts per file with the committed baseline, and exit 1 when one grows. Source: `folio/pipeline/voice-leak-ratchet.ts`.",
+        "tags": [
+          "one-voice-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-voice-leak-ratchet/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-voice-leak-ratchet.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/voice-leak-ratchet.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "one-voice-audit"
+        ]
+      }
+    },
+    "/tools/content-audit-witness-substitution-audit": {
+      "post": {
+        "operationId": "content-audit-witness-substitution-audit",
+        "summary": "Trace quoted numbers to a producer",
+        "description": "Say for each number quoted in a block with a computation whether its witness, a citation or nothing accounts for it. Takes about two minutes on the whole paper. Source: `folio/pipeline/witness-substitution-audit.ts`.",
+        "tags": [
+          "witnessed-values"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/content-audit-witness-substitution-audit/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/content-audit-witness-substitution-audit.jsonld",
+        "x-invoke": {
+          "shell": "bun run --preload ./scripts/preload-registry.ts folio/pipeline/witness-substitution-audit.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "witnessed-values"
         ]
       }
     },
@@ -44516,6 +45393,81 @@
         }
       },
       "skill.lsi-indexing.target": {
+        "title": "Targeted message",
+        "description": "The message, enriched with what the skill acts on. The input of a skill that works on named things: files, knowledge-graph nodes, pull requests, branches or work items.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "What the skill acts on, each as a repository path, a knowledge-graph node id, or a pull request, branch or work-item reference."
+          }
+        }
+      },
+      "skill.markdown-render-check.findings": {
+        "title": "Findings",
+        "description": "The message, enriched with a verdict and findings. The output of a skill that checks, audits, reviews or verifies. A finding has the shape of KgFindingSchema in cat-harness-tools schemas/sdlc/kg-qa.ts (where, detail), plus an optional severity. 'unknown' is a verdict, never a pass: a check over nothing is not a clean run.",
+        "allOf": [
+          {
+            "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "verdict",
+          "findings"
+        ],
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "where",
+                "detail"
+              ],
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "description": "The file, node or place the finding is about."
+                },
+                "detail": {
+                  "type": "string",
+                  "description": "What is wrong there, or what could not be determined."
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "skill.markdown-render-check.target": {
         "title": "Targeted message",
         "description": "The message, enriched with what the skill acts on. The input of a skill that works on named things: files, knowledge-graph nodes, pull requests, branches or work items.",
         "allOf": [

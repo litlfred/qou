@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-cj06",
   "dcterms:title": "Wave C6: Q_beta Cumulants, Electroweak / Standard Model, & N_v Tower Conjectures (14 blocks)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "open",
+  "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-11-19T19:55:00Z",
-  "dcterms:modified": "2026-11-19T19:55:00Z",
+  "dcterms:modified": "2026-12-23T16:59:27Z",
   "dcterms:isPartOf": {
     "@id": "../qou-cj90/",
     "dcterms:identifier": "qou-cj90",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cj06--wave-c6-q-beta-cumulants-electroweak-standard-model.md"
   },
-  "dcterms:description": "Attack the 14 Q_beta, electroweak/SM, and N_v tower conjectures: `conj:qbeta-ck-truncation-canonical`, `conj:qbeta-c-k-closed-forms`, `conj:q-beta-radius-of-convergence-gate`, `conj:qbeta-trace-counit-convergence`, `conj:flavor-split-habiro-derivation`, `conj:weinberg-angle-categorical`, `conj:n-v-bring-action`, `conj:n-v-leading-order-derivation`, `conj:n-v-tower-depth-ninety`, `conj:higgs-t28`, `conj:gauge-hecke-realization`, `conj:sm-colour-stabilizer-action`, `conj:sm-hypercharge-invariant`, `conj:g-action-on-substrate`."
+  "dcterms:description": "Attack the 14 Q_beta, electroweak/SM, and N_v tower conjectures: `conj:qbeta-ck-truncation-canonical`, `conj:qbeta-c-k-closed-forms`, `conj:q-beta-radius-of-convergence-gate`, `conj:qbeta-trace-counit-convergence`, `conj:flavor-split-habiro-derivation`, `conj:weinberg-angle-categorical`, `conj:n-v-bring-action`, `conj:n-v-leading-order-derivation`, `conj:n-v-tower-depth-ninety`, `conj:higgs-t28`, `conj:gauge-hecke-realization`, `conj:sm-colour-stabilizer-action`, `conj:sm-hypercharge-invariant`, `conj:g-action-on-substrate`.\n\nStatus spelling only (2026-12-23): `open` is not a status that the bean tools know, so this bean was in no list of open work. It is now `todo`, which means the same. Nothing about the work was judged."
 }

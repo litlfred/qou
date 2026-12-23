@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:temperley-lieb-comodule-maps</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:temperley-lieb-comodule-maps",
+  "kind": "proposition",
+  "title": "The Temperley--Lieb diagrams are a basis of the maps that commute with quantum $\\mathrm{SL}_2$, over any commutative ring",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-temperley-lieb-comodule-maps"
+  ],
+  "cites": [
+    "references/du-parshall-scott1998"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "schur-weyl",
+    "quantum-group",
+    "invariant-theory",
+    "root-of-unity"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLRectFibre.comodMaps_basis",
+  "text": "temperley-lieb-comodule-maps.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:temperley-lieb-comodule-maps</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:temperley-lieb-comodule-maps">en/quantum-observable-universe/#prop:temperley-lieb-comodule-maps</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.3.28</span> <strong>The Temperley--Lieb diagrams are a basis of the maps that commute with quantum <code class="language-math math-inline">\mathrm{SL}_2</code>, over any commutative ring.</strong> Let <code class="language-math math-inline">K</code> be a commutative ring, <code class="language-math math-inline">q \in K</code> a unit and <code class="language-math math-inline">p = q^{-1}</code>. Let <code class="language-math math-inline">\mathcal{O}</code> be the coordinate algebra of quantum <code class="language-math math-inline">\mathrm{SL}_2</code> over <code class="language-math math-inline">K</code>, generated by <code class="language-math math-inline">a, b, c, d</code> with</p>
+<pre><code class="language-math math-display">  ab = p\,ba,\quad ac = p\,ca,\quad bd = p\,db,\quad cd = p\,dc,\quad bc = cb,\quad ad - p\,bc = 1 = da - p^{-1}bc .</code></pre>
+<p>It coacts on <code class="language-math math-inline">V = K^2</code> through the matrix <code class="language-math math-inline">\begin{pmatrix} a &#x26; b \\ c &#x26; d\end{pmatrix}</code> and on <code class="language-math math-inline">V^{\otimes n}</code> through the ordered products of its entries. A <em>comodule map</em> is a <code class="language-math math-inline">K</code>-linear map <code class="language-math math-inline">V^{\otimes n} \to V^{\otimes m}</code> that commutes with the coactions. Let the cup and the cap act by</p>
+<pre><code class="language-math math-display">  \cup(1) = e_1 \otimes e_0 - q\, e_0 \otimes e_1, \qquad
+  \cap(e_0 \otimes e_1) = 1,\quad \cap(e_1 \otimes e_0) = -q^{-1},\quad \cap(e_0 \otimes e_0) = \cap(e_1 \otimes e_1) = 0,</code></pre>
+<p>so that every planar diagram <code class="language-math math-inline">d</code> of non-crossing arcs with <code class="language-math math-inline">n</code> points at the bottom and <code class="language-math math-inline">m</code> at the top gives a linear map <code class="language-math math-inline">\rho(d) \colon V^{\otimes n} \to V^{\otimes m}</code>. A closed loop has the value <code class="language-math math-inline">\delta = \cap \circ \cup = -(q + q^{-1})</code>.</p>
+<ol>
+<li><em>For all <code class="language-math math-inline">n</code> and <code class="language-math math-inline">m</code> the maps <code class="language-math math-inline">\rho(d)</code> are a <code class="language-math math-inline">K</code>-basis of the module of comodule maps <code class="language-math math-inline">V^{\otimes n} \to V^{\otimes m}</code>.</em> This module is free, of rank the Catalan number <code class="language-math math-inline">\frac{1}{k+1}\binom{2k}{k}</code> when <code class="language-math math-inline">n + m = 2k</code>, and it is zero when <code class="language-math math-inline">n + m</code> is odd.</li>
+<li><em>The Temperley–Lieb category over <code class="language-math math-inline">K</code> with loop value <code class="language-math math-inline">\delta</code> is equivalent, by <code class="language-math math-inline">\rho</code>, to the category of the comodules <code class="language-math math-inline">V^{\otimes n}</code> and their comodule maps.</em> The idempotent completions of the two categories are equivalent too.</li>
+</ol>
+<p>No quantum integer <code class="language-math math-inline">[k]_q</code> has to be a unit, or even nonzero. So <code class="language-math math-inline">q</code> may be a root of unity, where <code class="language-math math-inline">V^{\otimes n}</code> need not be a direct sum of simple comodules, and <code class="language-math math-inline">K</code> may have zero divisors.</p>
+<p>For the full <code class="language-math math-inline">q</code>-Schur algebra in place of the Temperley–Lieb algebra, the corresponding theorem over a field and an arbitrary <code class="language-math math-inline">q</code> is in <span class="cite" data-keys="du-parshall-scott1998">[<a href="../../../../../en/folio-assistant-core/bibliography/references/du-parshall-scott1998/">Du et al. 1998</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/temperley-lieb-comodule-maps.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/temperley-lieb-comodule-maps.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:temperley-lieb-comodule-maps</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Temperley--Lieb diagrams are a basis of the maps that commute with quantum $\mathrm{SL}_2$, over any commutative ring</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-temperley-lieb-comodule-maps</dd>
+<dt>cites</dt><dd>references/du-parshall-scott1998</dd>
+<dt>tags</dt><dd><ul><li>temperley-lieb</li><li>schur-weyl</li><li>quantum-group</li><li>invariant-theory</li><li>root-of-unity</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.TLRectFibre.comodMaps_basis</dd>
+<dt>text</dt><dd>temperley-lieb-comodule-maps.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,9 +1,9 @@
 {
   "$schema": "folio-slice-sqlite/v1",
   "slice": "kg",
-  "file": "kg.fed2fbe57c6ba6d0a889b5f0ae5ba845b74097feb6dfae81730c4fc81829ac68.sqlite3",
+  "file": "kg.b9c69ec45b329160abb807b76861523fd4401bbfacf67410562e115d441f64a6.sqlite3",
   "schemaVersion": 2,
-  "sha256": "fed2fbe57c6ba6d0a889b5f0ae5ba845b74097feb6dfae81730c4fc81829ac68",
+  "sha256": "b9c69ec45b329160abb807b76861523fd4401bbfacf67410562e115d441f64a6",
   "bytes": 4427776,
   "contentDigest": "1725a6dda7d0f1c157dc507c17db73ca4253115bf15bac1224ec0a46761821e8",
   "sqliteVersion": "3.53.4",

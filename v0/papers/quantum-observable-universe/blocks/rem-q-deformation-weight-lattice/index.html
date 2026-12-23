@@ -26,7 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
     "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding",
-    "papers/quantum-observable-universe/blocks/prop-quantum-weight-multiplicities"
+    "papers/quantum-observable-universe/blocks/prop-quantum-weight-multiplicities",
+    "papers/quantum-observable-universe/blocks/prop-quantum-modules-no-symmetry"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
   "leanRef": "qou:QOU.Eightfold.WeylInvarianceQDeformation.cartan_fixed_while_qSerre_moves",
@@ -65,7 +66,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-q-deformation-weight-lattice</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:q-deformation-weight-lattice">en/quantum-observable-universe/#rem:q-deformation-weight-lattice</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.8.2</span> <strong>The <code class="language-math math-inline">q</code>-deformation and the invariance of the root datum.</strong> Two distinct occurrences of the integer <code class="language-math math-inline">2</code> appear in the classical <code class="language-math math-inline">A_2</code>
+<p><span class="fa-block-kind">Remark II.8.3</span> <strong>The <code class="language-math math-inline">q</code>-deformation and the invariance of the root datum.</strong> Two distinct occurrences of the integer <code class="language-math math-inline">2</code> appear in the classical <code class="language-math math-inline">A_2</code>
 Serre relation and root system: one is a binomial coefficient that deforms
 into the Gaussian integer <code class="language-math math-inline">[2]_q = q + q^{-1}</code> under Drinfeld–Jimbo
 quantization, whereas the other is the diagonal Cartan entry <code class="language-math math-inline">a_{ii} = 2</code>
@@ -108,27 +109,25 @@ being constant, which is exactly the confusion at issue.</li>
 <li>The root-angle ratio <code class="language-math math-inline">\cos\theta = a_{ij}/a_{ii} = -1/2</code>
 .</li>
 </ul>
-<p><strong>Pending.</strong>
-That Drinfeld--Jimbo quantisation leaves the root datum and its weight
-combinatorics invariant is the
-<a href="../../../../../en/quantum-observable-universe/#prop:quantum-weight-multiplicities">deformation theorem for highest-weight modules</a>;
-it belongs to the standard list below, not to the proved list above.  What is proved is the
-<em>arithmetic</em> of the separation on the <code class="language-math math-inline">A_2</code> datum, which is a weaker
-statement and should not be cited for the stronger one.</p>
-<p><strong>What is <code class="language-math math-inline">q</code>-independent — standard.</strong>
-These follow from the Drinfeld--Jimbo construction and the
-<a href="../../../../../en/quantum-observable-universe/#prop:quantum-weight-multiplicities">deformation theorem for highest-weight modules</a>:</p>
+<p><strong>The root datum and the weights.</strong>
+The algebra <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{g})</code> is built from the Cartan matrix, so the
+root lattice <code class="language-math math-inline">\Lambda_R = \mathbb{Z}\alpha_1 \oplus \mathbb{Z}\alpha_2</code>, the weight
+lattice <code class="language-math math-inline">\Lambda_W = \mathbb{Z}\omega_1 \oplus \mathbb{Z}\omega_2</code> and the Weyl group
+<code class="language-math math-inline">W(A_2) \cong S_3</code> are the same for every <code class="language-math math-inline">q</code> by construction. The content is in the
+modules. For <code class="language-math math-inline">q</code> not a root of unity the
+<a href="../../../../../en/quantum-observable-universe/#prop:quantum-weight-multiplicities">weight multiplicity theorem</a> proves:</p>
 <ul>
-<li>The root lattice <code class="language-math math-inline">\Lambda_R = \mathbb{Z}\alpha_1 \oplus
-\mathbb{Z}\alpha_2</code> and the weight lattice <code class="language-math math-inline">\Lambda_W =
-\mathbb{Z}\omega_1 \oplus \mathbb{Z}\omega_2</code>.</li>
-<li>The Weyl group <code class="language-math math-inline">W(A_2) \cong S_3</code>.</li>
-<li>Weight multiplicities: for generic <code class="language-math math-inline">q</code> the representation category
-<code class="language-math math-inline">\mathrm{Rep}\,\mathcal{U}_q(\mathfrak{g})</code> is tensor-equivalent to
-<code class="language-math math-inline">\mathrm{Rep}\,\mathfrak{g}</code>.  Crystal bases exist precisely because
-the weight combinatorics is <code class="language-math math-inline">q</code>-independent (the <code class="language-math math-inline">q \to 0</code> limit
-retains the same lattice).</li>
+<li>the finite-dimensional irreducible type-<code class="language-math math-inline">1</code> modules are the <code class="language-math math-inline">L_q(\lambda)</code>, one for
+each dominant weight <code class="language-math math-inline">\lambda</code>;</li>
+<li>the weight multiplicities of <code class="language-math math-inline">L_q(\lambda)</code> are those of the irreducible
+<code class="language-math math-inline">\mathfrak{g}</code>-module <code class="language-math math-inline">L(\lambda)</code>, and they are invariant under <code class="language-math math-inline">W</code>;</li>
+<li>tensor products decompose with the same multiplicities as for <code class="language-math math-inline">\mathfrak{g}</code>.</li>
 </ul>
+<p>The two categories of modules are nevertheless
+<a href="../../../../../en/quantum-observable-universe/#prop:quantum-modules-no-symmetry">not tensor-equivalent</a>: the modules of
+<code class="language-math math-inline">\mathfrak{g}</code> have a symmetric crossing, and those of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{g})</code>
+have none. The weight lattice does not see <code class="language-math math-inline">q</code>; the way in which tensor products are
+re-bracketed and crossed does.</p>
 <p><strong>What <code class="language-math math-inline">q</code> does deform.</strong></p>
 <ul>
 <li>The braiding: the <code class="language-math math-inline">R</code>-matrix of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{sl}_3)</code>
@@ -162,7 +161,7 @@ predictions (mass ratios, decay rates) are specific to <code class="language-mat
 <dt>label</dt><dd>rem:q-deformation-weight-lattice</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The $q$-deformation and the invariance of the root datum</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</li><li>papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding</li><li>papers/quantum-observable-universe/blocks/prop-quantum-weight-multiplicities</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</li><li>papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding</li><li>papers/quantum-observable-universe/blocks/prop-quantum-weight-multiplicities</li><li>papers/quantum-observable-universe/blocks/prop-quantum-modules-no-symmetry</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</dd>
 <dt>leanRef</dt><dd>qou:QOU.Eightfold.WeylInvarianceQDeformation.cartan_fixed_while_qSerre_moves</dd>
 <dt>text</dt><dd>q-deformation-weight-lattice.md</dd>

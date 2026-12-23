@@ -217,6 +217,22 @@
       },
       &quot;result&quot;: &quot;pass&quot;,
       &quot;evidence&quot;: &quot;Pass at 2fc722e062, by reading; I did not compile it or print axioms (the author reports propext, Classical.choice and Quot.sound). The first reading, at 9ac38e39a5, failed because def:rigid-dualizing-complex was stated only for the Frobenius-Hopf aether algebra, which is finite-dimensional over a field and has a Frobenius form, so it covered neither example. The definition is now stated for an algebra over a field k; the diff changes that sentence only, and the statement, proof and Lean are byte for byte the ones I read. Remark, not a defect: the last sentence of the statement, on finite products of fields, reads the definition with k a commutative ring over which every module is projective; the definition itself says field. Checked, no defect. Hypotheses: a commutative semisimple ring is a finite product of fields, and the last sentence of the statement says this; q is a unit; B is finite over R. Degrees: with W in degree -d, W[d] (x) W[d] is in degree -2d, so RHom has Ext^i in degree i - 2d and Ext^d lands in degree -d; rigid_vanish for all i != d together with rigid is therefore condition 2, and groups in negative i vanish. W (x) W is the derived tensor product because every k-module is projective. Actions: outer is xu (x) vy; innerMap x y is u (x) v -&gt; uy (x) xv; rigid says Psi(x.z.y) = x.Psi(z).y, so Psi is an isomorphism of bimodules, and it is k-linear by taking x = r.1. Condition 3: dual_left is a bijection y -&gt; (m -&gt; m.y) from A to End of the left module W, dual_right is x -&gt; (m -&gt; x.m) for the right module, each with vanishing of the higher groups. Since Ext^0 = Hom and the canonical maps are maps of bimodules, this is equivalent to their being isomorphisms in the derived category; it is not weaker than the text. Condition 1: vanishing of Ext^i(M, W) for i &gt;= n and all M is injective dimension less than n, for modules in the universe of A, which is enough by Baer. For a complex with one term this is finite injective dimension of the complex. Item 1: recomputed the free right module map x -&gt; nu^-1(x), the element nu(f(1)) on the left and f(1) on the right; all correct, and Canon has the actions of the text. Item 2: (x.f.y)(b) = f(ybx) is a bimodule action, the dual of B^op is B^* with sides exchanged, and thm:dual-rigid-bimodule items 1 and 2 give what is used, since over k every M is projective. The proof and the Lean follow the same steps. Remark, not a defect: &#39;unique up to unique isomorphism&#39; in condition 2 of the definition holds for a pair of a complex and its rigidifying isomorphism, and it needs condition 3 too, so it would read better after the list.&quot;
+    },
+    {
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-23&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-23&quot;,
+      &quot;reviewed_sha&quot;: &quot;1372012b830289398b1a1cacc15092c0a26142f9&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;19b86b04f064&quot;,
+        &quot;ts&quot;: &quot;1b24bcf5dc34&quot;,
+        &quot;proof_md&quot;: &quot;73452665d71b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Hash update after a wording change in the statement: item 3 and the last remark now say &#39;satisfy these conditions&#39;, as items 1 and 2 do. The meaning is unchanged and agrees with QOU.QuantumObservableUniverses.rigid_dualizing_examples. Proof text, .ts and Lean are unchanged since 118bde52ac, where every step was checked and the whole import closure compiled with default options (axioms propext, Classical.choice, Quot.sound).&quot;
     }
   ]
 }</pre></dd>

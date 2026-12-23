@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-bh2f",
   "dcterms:title": "Lean: H¹ of Bring's {5,4} map over a ring with 2 = 0, and its cup form, is the theta model V₄ × V₄",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-23T13:40:00Z",
   "dcterms:modified": "2026-12-23T13:40:00Z",

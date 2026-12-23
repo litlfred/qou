@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-be0o",
+  "dcterms:title": "Extract the result of dubois-yamaguchi2012 that the paper cites, then state it in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T17:43:31Z",
+  "dcterms:modified": "2026-12-23T17:43:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-be0o--extract-the-result-of-dubois-yamaguchi2012-that-th.md"
+  },
+  "dcterms:description": "**1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `rem:adjoint-torsion-derivative-duality-prior-art`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `arxiv-0906.1500v4#remark:14` in `library/arxiv-0906.1500v4/candidates.json`.\n\nThe paper cites Theorem 14 of this source. The library entry has no Theorem 14, and the audit matched the number to Remark 14.\n\nPlaces that cite it:\n- `folio/quantum-observable-universe/mass-archimedean-realisation/adjoint-torsion-derivative-duality-prior-art.md:5`\n\n## Done when\n\n- The result the paper cites is in the library entry, with its own number and statement.\n- A Lean statement as a named hypothesis (no `sorry`, no `axiom`) carries the line `Cited result: <claim id>`, marked `(part; missing: ...)` if it covers less than the source.\n- **Before any proof starts, an agent other than the one who wrote the Lean statement reads it against the source and signs off here, by name and date.**\n- `python3 scripts/library-claim-citation-audit.py` shows the result as stated, partial or proved.\n- A Lean pull request has litlfred's yes on a card first."
+}

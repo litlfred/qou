@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "e0847bd6733d933c84a3b0fdbd38c222aa81139c67d765729e02dbdab7c38d8b",
-    "entries": 13873,
-    "bytes": 59663321
+    "sha256": "6d9947202f151c29b93e9a00c3c8be750bf0d897016bec990a3f0b5e15ed3a0f",
+    "entries": 14065,
+    "bytes": 59911046
   },
   "scopes": [
     {
@@ -18,8 +18,8 @@
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 10699,
-      "bytes": 42291872
+      "entries": 10891,
+      "bytes": 42458745
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -40,10 +40,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 483,
-      "bytes": 13275345,
+      "bytes": 13355464,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 37986074
+        "bytes": 38153584
       }
     },
     {
@@ -51,7 +51,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 27,
-      "bytes": 368249
+      "bytes": 368367
     },
     {
       "id": "doc-en-unital-groebner-bases",
@@ -72,10 +72,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2586,
-      "bytes": 3345373,
+      "bytes": 3347332,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 10180954
+        "bytes": 10190237
       }
     },
     {
@@ -104,5 +104,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/2a4298d46b83089405a097087cce74515a25c863/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/b9418a0d766bad304a08c4661f97eee03589512b/search-index/"
 }

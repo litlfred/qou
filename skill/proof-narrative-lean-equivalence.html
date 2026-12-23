@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="fa-search-exclude" content="true">
-<title>Proof Narrative ↔ Lean Equivalence Audit · Skill</title>
+<title>Proof Narrative and Lean Equivalence (qou overlay) · Skill</title>
 <link rel="alternate" type="application/ld+json" href="proof-narrative-lean-equivalence.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proof-narrative-lean-equivalence.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proof-narrative-lean-equivalence","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proof-narrative-lean-equivalence","title":"Proof Narrative ↔ Lean Equivalence Audit","description":"For each content block with both a narrative proof (.md) and a Lean sibling (.lean), verify the two prove the same thing. Detect stub-weakening (Lean claims less than the paper), overreach (Lean claims more than the paper), hypothesis mismatches, and notation drift. Produces a structured equivalence report; no edits.","instructionsPath":"skills/local/proof-narrative-lean-equivalence.md","instructionLines":389,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proof-narrative-lean-equivalence.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proof-narrative-lean-equivalence","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proof-narrative-lean-equivalence","title":"Proof Narrative and Lean Equivalence (qou overlay)","description":"qou overlay of the folio-assistant-sci `proof-narrative-lean-equivalence` skill: check that a narrative proof and its Lean proof say the same thing. Holds only the owner's rulings on explanatory proofs, the `Nonempty` kernel class and qou's commands and record.","instructionsPath":"skills/local/proof-narrative-lean-equivalence.md","instructionLines":151,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -34,15 +34,15 @@ td .iri { font-size: 0.8em; }
 <body>
 <main class="fa-page-main">
 <p class="muted subject-kind">Skill</p>
-<h1>Proof Narrative ↔ Lean Equivalence Audit</h1>
+<h1>Proof Narrative and Lean Equivalence (qou overlay)</h1>
 <p class="iri muted">https://litlfred.github.io/qou/skill/proof-narrative-lean-equivalence</p>
-<p data-fa-pin="https://litlfred.github.io/qou/skill/proof-narrative-lean-equivalence" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="Proof Narrative ↔ Lean Equivalence Audit" data-fa-pin-href="proof-narrative-lean-equivalence.html" data-fa-pin-source="qou"><a href="proof-narrative-lean-equivalence.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin Proof Narrative ↔ Lean Equivalence Audit to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
+<p data-fa-pin="https://litlfred.github.io/qou/skill/proof-narrative-lean-equivalence" data-fa-pin-kind="pin" data-fa-pin-node-kind="skills" data-fa-pin-title="Proof Narrative and Lean Equivalence (qou overlay)" data-fa-pin-href="proof-narrative-lean-equivalence.html" data-fa-pin-source="qou"><a href="proof-narrative-lean-equivalence.jsonld">JSON-LD</a> · in graph <a class="iri" href="https://litlfred.github.io/qou/qou.jsonld">qou.jsonld</a> · <button type="button" class="subject-pin" data-fa-pin-control aria-pressed="false" aria-label="Pin Proof Narrative and Lean Equivalence (qou overlay) to your folio glass" title="Pin to your folio">&#x1f4cc; Pin to folio</button></p>
 <table class="fa-page-wide">
 <tr><th>name</th><td>proof-narrative-lean-equivalence</td></tr>
-<tr><th>title</th><td>Proof Narrative ↔ Lean Equivalence Audit</td></tr>
-<tr><th>description</th><td>For each content block with both a narrative proof (.md) and a Lean sibling (.lean), verify the two prove the same thing. Detect stub-weakening (Lean claims less than the paper), overreach (Lean claims more than the paper), hypothesis mismatches, and notation drift. Produces a structured equivalence report; no edits.</td></tr>
+<tr><th>title</th><td>Proof Narrative and Lean Equivalence (qou overlay)</td></tr>
+<tr><th>description</th><td>qou overlay of the folio-assistant-sci <code>proof-narrative-lean-equivalence</code> skill: check that a narrative proof and its Lean proof say the same thing. Holds only the owner&#39;s rulings on explanatory proofs, the <code>Nonempty</code> kernel class and qou&#39;s commands and record.</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/proof-narrative-lean-equivalence.md</td></tr>
-<tr><th>instructionLines</th><td>389</td></tr>
+<tr><th>instructionLines</th><td>151</td></tr>
 <tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
 <tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>
