@@ -40,7 +40,7 @@ theorem pochInf_growth (hr0 : r ≠ 0) (hr : ‖r‖ < 1) {R : ℝ} (hR : 1 ≤ 
   · rw [pochInf_eq_tsum_eulerTerm hq, show 2 * m ^ 2 = 2 * (m ^ 2) by ring, pow_mul]
     refine le_of_eq_of_le ?_ h
     congr 2; refine tsum_congr fun k => ?_
-    unfold eulerTerm; rw [div_eq_mul_inv]; ring
+    unfold eulerTerm; rw [Ring.inverse_eq_inv']; ring
   · have ht : 2 * QOU.Core.QRothe.tri k + k = k ^ 2 := by
       clear hD
       induction k with

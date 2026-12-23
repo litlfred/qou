@@ -23,17 +23,12 @@
   ## Why doubly-magic requires a separate path
 
   The alpha-shift formula assumes a single hyperbolic force-carrier
-  knot per nucleus. For doubly-magic Z, N the
-  conj:diagrammatic-double-magic-lr-fusion conjecture proves the
-  Littlewood-Richardson fusion of the Z-block and N-block collapses
-  to a single self-conjugate Specht module — no Wedderburn channel
-  for crossings, no hyperbolic knot, no per-rep Reeb phase. The
-  binding is set by the universal Borromean residue 8G scaled by
-  nucleon count.
+  knot per nucleus. For doubly-magic Z, N no such knot is assigned:
+  the separate path is an assumption, in which the binding is set by
+  the universal Borromean residue 8G scaled by nucleon count.
 
   Ref: [leitner2026] prop:magic-A-binding-formula
        [leitner2026] rem:binding-alpha-shift-extension
-       [leitner2026] conj:diagrammatic-double-magic-lr-fusion
        [leitner2026] prop:gravity-spectral-prefactor
        [leitner2026] rem:strutinsky-from-graded-trace
        [audit] docs/audits/2026-05-31-binding-magic-A-wireup.md
@@ -142,13 +137,10 @@ theorem he4_is_doubly_magic : isDoublyMagic 2 2 := by
     The light-nucleus binding evaluator is the disjoint union of two
     categorical regimes. A nucleus `(Z, N)` is routed to exactly one:
 
-    - `DoublyMagic` — both `Z, N ∈ 𝔐`. The Littlewood–Richardson
-      fusion of the Z-block and N-block collapses to a single
-      self-conjugate Specht module
-      (`conj:diagrammatic-double-magic-lr-fusion`); there is no
-      Wedderburn channel, no hyperbolic force-carrier knot, no per-rep
-      Reeb phase. Binding is set by the universal Borromean residue
-      `8G` scaled by nucleon count via `MagicABindingFormula`.
+    - `DoublyMagic` — both `Z, N ∈ 𝔐`. By assumption there is no
+      hyperbolic force-carrier knot and no per-rep Reeb phase. Binding
+      is set by the universal Borromean residue `8G` scaled by nucleon
+      count via `MagicABindingFormula`.
     - `AlphaShift` — at least one of `Z, N ∉ 𝔐`. The nucleus carries a
       single hyperbolic force-carrier torus knot `T(p, k)` whose
       per-rep Reeb phase `α_shift = k·(p−1)` sets the binding via

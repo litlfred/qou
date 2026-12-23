@@ -17,9 +17,12 @@ error terms the Lean proof bounds separately is inside its own bound.
 Run:  python3 computations/probes/kashaev_assembly_bound_probe.py
 """
 
-from mpmath import mp, mpf, sin, cos, log, pi, factorial, clsin
+import pathlib as _pl, sys as _sys
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from mpmath import mp, mpf, sin, cos, log, pi, factorial, clsin  # noqa: E402
 
-mp.dps = 60
+set_compute_dps(max(60, mp.dps))
 
 
 def Lob(t):
