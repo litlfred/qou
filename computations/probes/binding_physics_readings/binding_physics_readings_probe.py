@@ -22,9 +22,10 @@ import mpmath as mp
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 from qou_substrate.constants import q_at  # noqa: E402  (proton pin)
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(max(50, mp.mp.dps))
 HERE = os.path.dirname(os.path.abspath(__file__))
 checks: list[tuple[str, bool, str]] = []
 

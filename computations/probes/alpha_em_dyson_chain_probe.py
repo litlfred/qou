@@ -22,10 +22,31 @@ aF = certified_real_root([T*h2 + H, T - h2, -1], (1 - _eF)/T, (1 + _eF)/T)
 a0 = 1/T0
 PiB = z + aB*H*(1 - h2*aB)
 dyson = a0/(1 + a0*PiB)
-geo = mp.nsum(lambda n: a0*(-a0*PiB)**n, [0, mp.inf])
+# Direct geometric series sum_{n>=0} a0 (-a0 PiB)^n with proved tail bound <= a0 |a0 PiB|^{N+1} / (1 - |a0 PiB|).
+_tol_s = mp.mpf(10) ** (-(mp.mp.dps + 5))
+_r_geo = -a0 * PiB
+_ar_geo = abs(_r_geo)
+geo = mp.mpf(0)
+_term_geo = a0
+while True:
+    geo += _term_geo
+    _term_geo *= _r_geo
+    if abs(_term_geo) / (1 - _ar_geo) < _tol_s:
+        break
 x = q**-2
 dB3 = mp.zeta(3) - mp.polylog(3, x)
-dB3_series = mp.nsum(lambda n: (1 - x**n)/n**3, [1, mp.inf], method="euler-maclaurin")
+# Direct series sum_{n>=1} (1 - x^n)/n^3 = zeta(3) - sum_{n>=1} x^n / n^3,
+# with proved tail bound <= x^{N+1} / ((N + 1)^3 (1 - x)) for 0 < x < 1.
+_sum_li3 = mp.mpf(0)
+_xn = x
+_n_li3 = 1
+while True:
+    _sum_li3 += _xn / (_n_li3 ** 3)
+    _n_li3 += 1
+    _xn *= x
+    if _xn / ((_n_li3 ** 3) * (1 - x)) < _tol_s:
+        break
+dB3_series = mp.zeta(3) - _sum_li3
 dB3_int = mp.quad(lambda t: mp.polylog(2, t)/t, [x, 1])
 dB3_prop = mp.quad(lambda s: mp.polylog(2, mp.e**-s), [0, 2*mp.log(q)])
 # Form C

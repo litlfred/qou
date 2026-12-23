@@ -111,10 +111,11 @@ fn main() {
     let k = 3usize; // 3-strand knot braids (B₃)
 
     // framing magnitude exponent fe = cN(cN+2)/2 (θ_{V_N} ribbon; may be half-int);
-    // sign alternates (−1)^cN. writhe(5₂)=4 ⇒ framing power = 4·fe (integer).
-    let fe = (c_n as f64) * (c_n as f64 + 2.0) / 2.0;
+    // sign alternates (−1)^cN. writhe(5₂)=4 ⇒ framing power = 4·fe = 2·cN·(cN+2) (exact integer).
+    let fe_num = c_n * (c_n + 2);
+    let fe = (fe_num / 2) as f64 + if fe_num % 2 == 1 { 0.5 } else { 0.0 };
     let fr_sign = if c_n % 2 == 0 { 1.0 } else { -1.0 };
-    let framing_pow_5two = 4.0 * fe; // 48 (N=5), 70 (N=6)
+    let framing_pow_5two = (2 * fe_num) as i32; // 48 (N=5), 70 (N=6)
 
     let t0 = Instant::now();
     println!("{}", "=".repeat(78));
@@ -265,7 +266,7 @@ fn main() {
         let jj = jp_f64(&BRAID_5_2, k, c_n, q, &engines);
         let jm = jp_f64(&BRAID_5_2, k, c_n, 1.0 / q, &engines);
         let fp = framing_pow_5two; // fr⁴ = q^{4·fe}
-        (q.powf(fp) * jj - (1.0 / q).powf(fp) * jm) / 2.0
+        (q.powi(fp) * jj - (1.0 / q).powi(fp) * jm) / 2.0
     };
     for i in 0..3 {
         let gate = format!("T{}", i + 1);

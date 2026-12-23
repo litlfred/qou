@@ -6,7 +6,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 
 ## Result
 
-- 42 hypotheses name the exact cited result: 32 open, 1 reduced, 9 concluded somewhere in the corpus.
+- 42 hypotheses name the exact cited result: 31 open, 1 reduced, 10 concluded somewhere in the corpus.
 - 7 of the open or reduced ones are assumed by another declaration. No content block's `lean.ref` is among those declarations.
 - 93 further classes and structures name a source but not the result, and 59 of them are assumed by some declaration. They need reading: some state a cited theorem and need the `Cited result:` link, others are a defined notion or a conjecture of this paper.
 - Every citation key resolves to a reference record or a library entry.
@@ -54,7 +54,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15` | modularqholonomicmodules#theorem:1.5 | reduced | 0 | none |
 | `QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy` | modularqholonomicmodules#theorem:1.5 | concluded | 1 | none |
 | `QOU.QCalculus.GaroufalidisWheelerPochhammerModule.OmegaSModular` | modularqholonomicmodules#theorem:1.5 | open | 1 | none |
-| `QOU.Springer.SpringerThm21` | arxiv-1909.06744v1#theorem:2.1 | open | 0 | none |
+| `QOU.Springer.SpringerThm21` | arxiv-1909.06744v1#theorem:2.1 | concluded (`QOU.Springer.springerThm21_of_pointCounts`, 2026-12-23, given the two point counts) | 0 | none |
 | `VanDerPutReversat.Prop1_3_part2` | afst-2007-6-16-3-665-0#proposition:1.3 | open | 0 | none |
 | `VanDerPutReversat.Prop1_3_part3` | afst-2007-6-16-3-665-0#proposition:1.3 | open | 0 | none |
 

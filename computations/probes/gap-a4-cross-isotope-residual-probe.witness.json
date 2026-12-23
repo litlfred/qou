@@ -1,24 +1,24 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:21:29.567738+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T01:44:58.883821+00:00",
+  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "assertions": [
     {
       "name": "negative_control_He3_under_R5_mismatch_24pct",
       "computed": "0.238873929906268472220869180178101549670467804827386853479739",
-      "expected": 0.24,
+      "expected": "0.24",
       "passed": true,
       "tolerance": "0.05",
       "source": "³He has Z·N = 2 under R5, so the predicted residual is sqrt([3]_q/[2]_q)^2 = [3]_q/[2]_q ≈ 1.514 vs actual 1.222 → +24 %.  This is an assertion that ³He doesn't satisfy R5 (the categorical Schur-Weyl rule), confirming we're in the numerology regime."
     }
   ],
   "allPassed": true,
-  "durationMs": 91,
+  "durationMs": 130,
   "computation": "gap-a4-cross-isotope-residual-probe",
   "scriptFile": "gap_a4_cross_isotope_residual_probe.py",
-  "scriptHash": "9303ffbceadd",
-  "scriptCommitSha": "ae77e13bf6838faeac8a3348dbd75218c8e0fa9c",
+  "scriptHash": "8a79a8815d96",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

@@ -7,7 +7,7 @@ $$
 $$
 *Each term is defined as follows:*
 
-1. ***Strong Binding ($q$-CLT/JSJ volume term).** The strong force contribution evaluates from the Hecke channel traces. As established in [q-CLT mass scaling](../mass-theory/q-clt-jsj-mass-scaling.md), the Jaco--Shalen--Johannson decomposition yields an additive scaling for the strong binding:*
+1. ***Strong Binding ($q$-CLT/JSJ volume term).** The strong force contribution evaluates from the Hecke channel traces. As established in [q-CLT mass scaling](../mass-habiro-plancherel/q-clt-jsj-mass-scaling.md), the Jaco--Shalen--Johannson decomposition yields an additive scaling for the strong binding:*
    $$
      \mathcal{L}_{\mathrm{qCLT}}
      = \alpha \sum_i \ln\lvert V_i\rvert,

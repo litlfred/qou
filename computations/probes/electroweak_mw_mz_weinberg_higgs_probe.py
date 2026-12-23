@@ -42,12 +42,10 @@ from _precision import set_compute_dps, fmt  # noqa: E402
 
 OUT_DPS = 80
 WORK_DPS = 125
-set_compute_dps(OUT_DPS)
+set_compute_dps(WORK_DPS)
 
 import mpmath as mp  # noqa: E402
 from mpmath import mpf, fabs, sqrt, log, log10, polylog, zeta, clsin  # noqa: E402
-
-mp.mp.dps = WORK_DPS
 
 from q_parameter import q_at, q_muon_at  # noqa: E402
 from codata_constants import (  # noqa: E402
