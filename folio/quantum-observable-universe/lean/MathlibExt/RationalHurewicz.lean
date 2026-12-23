@@ -37,6 +37,13 @@ namespace SSet
 
 namespace RationalHurewicz
 
+/-- Modules over a semisimple ring are flat. -/
+theorem flat_of_isSemisimpleRing (k M : Type*) [CommRing k] [IsSemisimpleRing k] [AddCommGroup M]
+    [Module k M] : Module.Flat k M :=
+  have : Module.Projective k M := .of_lifting_property'' fun f hf =>
+    IsSemisimpleModule.lifting_property f hf LinearMap.id
+  inferInstance
+
 variable {k : Type u} [CommRing k] [Algebra ℚ k] [IsSemisimpleRing k] {N : SSet.{u}}
   [Subsingleton (N _⦋0⦌)] (m : HomologyProduct k N)
 
@@ -375,12 +382,13 @@ theorem exists_model : ∃ (G : SimplicialObject (ModuleCat.{u} k))
   let e : ∀ n, (hom n).obj G ≃ₗ[k] primPart m (n + 1) := fun n => (he n).some
   obtain ⟨f, hf⟩ := exists_map (bar G) fun n => ψ m G e n ∘ₗ part m φ n
   refine ⟨G, e, f, hf, ?_, ?_⟩
-  · have hb : Function.Bijective (HTcoalgHom k f) := by
+  · have : Module.Flat k m.Hopf := flat_of_isSemisimpleRing k _
+    have hb : Function.Bijective (HTcoalgHom k f) := by
       refine m.isColorBialgebra.bijective_of_logId (filtration m) (fil_zero_le m)
         (isCoalgebraFiltration_fil X) (isCoalgebraFiltration_fil (toSSet.obj (bar G)))
         (e := ι k _ 0 (point k (origin (bar G)))) (comul_point _)
         ((augT_ι_zero _).trans (aug_point _)) ((fil_zero _).trans (gr_zero _))
-        (𝒟 := gr k (toSSet.obj (bar G))) iSup_gr (β := braidT k _ _) ?_ braidT_comul φ ?_
+        (𝒟 := gr k (toSSet.obj (bar G))) iSup_gr (β := braidT k _ _) ?_ braidT_comul (fun _ => flat_of_isSemisimpleRing k _) φ ?_
         (HTcoalgHom k f) ?_ (yT m G e) ?_ ?_ ?_ ?_ (yT_injective m G e hk)
       · rintro p q _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
         rw [HomologyProduct.sign_eq]

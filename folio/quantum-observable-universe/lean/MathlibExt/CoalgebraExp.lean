@@ -1,6 +1,5 @@
 import Mathlib.RingTheory.Coalgebra.Equiv
 import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.SimpleModule.Basic
 import MathlibExt.ColorBialgebra
 import MathlibExt.MilnorMoore
 
@@ -145,9 +144,12 @@ theorem IsPrimitive.counit_eq_zero {e x : C} (he : counit (R := k) e = 1) (h : I
   simpa [he] using h3
 
 /-- A map of coalgebras that is injective on the primitive elements is injective. The source has a
-filtration that starts with the span of the group-like element `e`. -/
-theorem injective_of_primitive [IsSemisimpleRing k] {F : ℕ → Submodule k C}
-    (hF : IsCoalgebraFiltration F) {e : C}
+filtration that starts with the span of the group-like element `e`.
+
+The terms of the filtration and the target are flat, so that the tensor square of the map is still
+injective on the terms of the filtration. Over a field every module is flat. -/
+theorem injective_of_primitive [Module.Flat k D] {F : ℕ → Submodule k C}
+    (hflat : ∀ n, Module.Flat k (F n)) (hF : IsCoalgebraFiltration F) {e : C}
     (he' : counit (R := k) e = 1) (hF0 : F 0 = Submodule.span k {e}) (f : C →ₗc[k] D)
     (hf : ∀ x, IsPrimitive k e x → f x = 0 → x = 0) : Function.Injective f := by
   have heF : ∀ n, e ∈ F n := fun n =>
@@ -236,7 +238,6 @@ theorem injective_of_primitive [IsSemisimpleRing k] {F : ℕ → Submodule k C}
     have hinj : Function.Injective (f.toLinearMap ∘ₗ (F n).subtype) := by
       rw [injective_iff_map_eq_zero]
       exact fun y hy => Subtype.ext (ih y y.2 hy)
-    obtain ⟨g, hg⟩ := IsSemisimpleModule.extension_property _ hinj LinearMap.id
     have hu0 : TensorProduct.map (f.toLinearMap ∘ₗ (F n).subtype) (f.toLinearMap ∘ₗ (F n).subtype)
         u = 0 := by
       rw [TensorProduct.map_comp, LinearMap.comp_apply]
@@ -247,9 +248,10 @@ theorem injective_of_primitive [IsSemisimpleRing k] {F : ℕ → Submodule k C}
       have e2 : f.toLinearMap x = 0 := hfx
       rw [e1, hfx, e2, map_zero, zero_tmul, tmul_zero, add_zero, sub_zero]
     have hu1 : u = 0 := by
-      have := congrArg (TensorProduct.map g g) hu0
-      rwa [← LinearMap.comp_apply, ← TensorProduct.map_comp, hg, TensorProduct.map_id,
-        LinearMap.id_apply, map_zero] at this
+      have := hflat n
+      rw [← LinearMap.lTensor_comp_rTensor, LinearMap.comp_apply] at hu0
+      exact (injective_iff_map_eq_zero _).1 (Module.Flat.rTensor_preserves_injective_linearMap _ hinj) _
+        ((injective_iff_map_eq_zero _).1 (Module.Flat.lTensor_preserves_injective_linearMap _ hinj) _ hu0)
     refine hf x ?_ hfx
     rw [IsPrimitive, ← sub_eq_zero, hu, hu1, map_zero]
 
@@ -389,7 +391,7 @@ open Convolution
 
 section Bijective
 
-variable {k ι C D H B : Type*} [CommRing k] [Algebra ℚ k] [IsSemisimpleRing k] [AddCommMonoid ι]
+variable {k ι C D H B : Type*} [CommRing k] [Algebra ℚ k] [AddCommMonoid ι]
   [DecidableEq ι] [Ring H] [Algebra k H] [Coalgebra k H] [Ring B] [Algebra k B] {χ : ι → ι → k}
   {𝒜 : ι → Submodule k H} [GradedAlgebra 𝒜] {T : H ⊗[k] H →ₗ[k] B}
   [AddCommGroup C] [Module k C] [Coalgebra k C] [AddCommGroup D] [Module k D] [Coalgebra k D]
@@ -402,10 +404,13 @@ variable {k ι C D H B : Type*} [CommRing k] [Algebra ℚ k] [IsSemisimpleRing k
   (hβ : ∀ i j, ∀ a ∈ 𝒟 i, ∀ b ∈ 𝒟 j, β (a ⊗ₜ b) = χ i j • (b ⊗ₜ a))
   (hβ' : ∀ x, β (comul x) = comul (R := k) x)
 
-include h hF hF0 hK hG he he' hG0 hsup hβ hβ' in
+variable [Module.Flat k H] (hflat : ∀ n, Module.Flat k (G n))
+
+include h hF hF0 hK hG he he' hG0 hsup hβ hβ' hflat in
 /-- Let `f : C → D` be a map of connected coalgebras and `φ : C ≃ H` an isomorphism of coalgebras
 to a bialgebra. If the logarithm of the identity of `H` extends along `f` to a map `y : D → H` with
-primitive values that is injective on the primitive elements of `D`, then `f` is bijective.
+primitive values that is injective on the primitive elements of `D`, then `f` is bijective. The
+modules `H` and `G n` are flat.
 
 The exponential of `y` is a map of coalgebras `D → H`. It is injective, since it is injective on
 the primitive elements, and its composition with `f` is `φ`. -/
@@ -421,7 +426,7 @@ theorem bijective_of_logId (φ : C ≃ₗc[k] H) (hφ : ∀ n, ∀ x ∈ K n, φ
     change y (c • e) = 0
     rw [map_smul, hy0, smul_zero]
   let g : D →ₗc[k] H := h.expHom hG hsup hβ hβ' (y := of y) hy hy' hp
-  have hg : Function.Injective g := injective_of_primitive hG he' hG0 g fun x hx hgx =>
+  have hg : Function.Injective g := injective_of_primitive hflat hG he' hG0 g fun x hx hgx =>
     hinj x hx ((exp_apply_isPrimitive hG he he' hy' hy0 hx).symm.trans hgx)
   have hgf : ∀ x, g (f x) = φ x := fun x => by
     have e₁ : precomp f (exp hG (of y) hy') =

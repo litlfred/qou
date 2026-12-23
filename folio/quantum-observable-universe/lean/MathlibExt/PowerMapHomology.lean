@@ -8,7 +8,7 @@ import MathlibExt.RationalKGroup
 /-!
 # Power maps on the homology of an abelian group
 
-Let `G` be an abelian group and `k` a commutative semisimple ring that contains `ℚ`. The map
+Let `G` be an abelian group and `k` a commutative `ℚ`-algebra. The map
 `g ↦ g ^ t` acts on `H_q(G; k)` as multiplication by `t ^ q` (`KTheory.homologyMap_pow`).
 
 Both sides are compatible with products, by the Künneth theorem, and with directed unions. So the
@@ -192,8 +192,8 @@ theorem powerLaw_fg [Algebra ℚ k] [SSet.SplitChains k] [Group.FG G] : PowerLaw
     e₂.symm.toMonoidHom (by ext x; exact e₂.apply_symm_apply x)
 
 variable (k) in
-/-- **Power maps in the homology of an abelian group.** If `k` is a commutative semisimple ring that
-contains `ℚ`, the map `g ↦ g ^ t` of an abelian group acts on `H_q(G; k)` as `t ^ q`. -/
+/-- **Power maps in the homology of an abelian group.** If `k` is a commutative
+`ℚ`-algebra, the map `g ↦ g ^ t` of an abelian group acts on `H_q(G; k)` as `t ^ q`. -/
 theorem homologyMap_pow [Algebra ℚ k] [SSet.SplitChains k] (t q : ℕ)
     (x : groupHomology (Rep.trivial k G k) q) :
     homologyMap k (powMonoidHom t : G →* G) q x = (t : k) ^ q • x := by
