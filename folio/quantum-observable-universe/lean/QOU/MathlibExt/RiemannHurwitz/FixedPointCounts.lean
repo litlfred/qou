@@ -48,34 +48,28 @@ variable [IsAlgClosed k] [CharZero k] [Algebra k[X] E]
   [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E]
   [Algebra.IsSeparable (RatFunc k) E]
 
-/-- **Fixed points of the powers of an automorphism.** -/
-theorem hurwitz_cyclic {σ : E ≃ₐ[k] E} {n : ℕ} (hn : 0 < n) (hσ : orderOf σ = n)
-    {ν : curvePoints k E} (hν : ν.1 ∉ weierstrassSet k E (genus k E)) (hf : σ • ν = ν) :
-    (∀ i ∈ Finset.Ico 1 n, (fixedBy (curvePoints k E) (σ ^ i)).Finite) ∧
-      (2 * genus k E - 2 : ℤ) = n * (2 * (genus k E / n : ℕ) - 2) +
+/-- **Fixed points of the powers of an automorphism**, with `g'` the genus of the quotient. -/
+theorem hurwitz_powers {σ : E ≃ₐ[k] E} {n : ℕ} (hn : 0 < n) (hσ : orderOf σ = n) :
+    ∃ g', IsQuotientGenus k (Subgroup.zpowers σ) (genus k E) g' ∧
+      (∀ i ∈ Finset.Ico 1 n, (fixedBy (curvePoints k E) (σ ^ i)).Finite) ∧
+      (2 * genus k E - 2 : ℤ) = n * (2 * g' - 2) +
         ∑ i ∈ Finset.Ico 1 n, (fixCount (σ ^ i) : ℤ) := by
   classical
   have hfin : IsOfFinOrder σ := orderOf_pos_iff.1 (hσ ▸ hn)
   haveI : Finite (Subgroup.zpowers σ) := hfin.finite_zpowers
   haveI := Fintype.ofFinite (Subgroup.zpowers σ)
   obtain ⟨g', h⟩ := exists_quotient (k := k) (E := E) (Subgroup.zpowers σ)
-  have htop : stabilizer (Subgroup.zpowers σ) ν = ⊤ := by
-    rw [eq_top_iff]
-    rintro ⟨_, i, rfl⟩ _
-    exact (stabilizer (E ≃ₐ[k] E) ν).zpow_mem hf i
-  have hg' := h.eq_div ν hν htop
-  rw [Nat.card_zpowers, hσ] at hg'
   obtain ⟨T, hT, hRH⟩ := h.hurwitz
   have hne : ∀ i ∈ Finset.Ico 1 n, σ ^ i ≠ 1 := fun i hi => by
     rw [Finset.mem_Ico] at hi
     exact pow_ne_one_of_lt_orderOf (by omega) (hσ ▸ hi.2)
-  refine ⟨fun i hi => T.finite_toSet.subset fun μ hμ => ?_, ?_⟩
+  refine ⟨g', h, fun i hi => T.finite_toSet.subset fun μ hμ => ?_, ?_⟩
   · by_contra hμT
     have h1 : (⟨σ ^ i, i, by simp⟩ : Subgroup.zpowers σ) ∈
         stabilizer (Subgroup.zpowers σ) μ := hμ
     rw [hT μ hμT, Subgroup.mem_bot] at h1
     exact hne i hi (congrArg Subtype.val h1)
-  · rw [hRH, Nat.card_zpowers, hσ, hg', sum_card_stabilizer_sub_one T hT, ← Nat.cast_sum]
+  · rw [hRH, Nat.card_zpowers, hσ, sum_card_stabilizer_sub_one T hT, ← Nat.cast_sum]
     congr 2
     symm
     refine Finset.sum_nbij (fun i => (⟨σ ^ i, i, by simp⟩ : Subgroup.zpowers σ))
@@ -90,6 +84,71 @@ theorem hurwitz_cyclic {σ : E ≃ₐ[k] E} {n : ℕ} (hn : 0 < n) (hσ : orderO
         rintro rfl
         exact (Finset.mem_erase.1 hτ).1 (Subtype.ext (pow_zero σ))
       exact ⟨i, by rw [Finset.mem_coe, Finset.mem_Ico]; have := Finset.mem_range.1 hi; omega, rfl⟩
+
+/-- The genus of the quotient is `⌊g / n⌋` if `σ` fixes a point that is not a Weierstrass point. -/
+theorem hurwitz_cyclic {σ : E ≃ₐ[k] E} {n : ℕ} (hn : 0 < n) (hσ : orderOf σ = n)
+    {ν : curvePoints k E} (hν : ν.1 ∉ weierstrassSet k E (genus k E)) (hf : σ • ν = ν) :
+    (∀ i ∈ Finset.Ico 1 n, (fixedBy (curvePoints k E) (σ ^ i)).Finite) ∧
+      (2 * genus k E - 2 : ℤ) = n * (2 * (genus k E / n : ℕ) - 2) +
+        ∑ i ∈ Finset.Ico 1 n, (fixCount (σ ^ i) : ℤ) := by
+  obtain ⟨g', h, h1, h2⟩ := hurwitz_powers (k := k) hn hσ
+  have hg' := h.eq_div ν hν (by
+    rw [eq_top_iff]
+    rintro ⟨_, i, rfl⟩ _
+    exact (stabilizer (E ≃ₐ[k] E) ν).zpow_mem hf i)
+  rw [Nat.card_zpowers, hσ] at hg'
+  exact ⟨h1, hg' ▸ h2⟩
+
+/-- **Involutions.** If there are more than `2 g + 2` Weierstrass points, the quotient by an
+involution has positive genus `g'`, and `2 g - 2 = 2 (2 g' - 2) + |Fix t|`. -/
+theorem hurwitz_involution {t : E ≃ₐ[k] E} (ht : orderOf t = 2)
+    (hW : 2 * genus k E + 2 < (weierstrassSet k E (genus k E)).ncard) :
+    (fixedBy (curvePoints k E) t).Finite ∧
+      ∃ g' : ℕ, 1 ≤ g' ∧ (2 * genus k E - 2 : ℤ) = 2 * (2 * g' - 2) + fixCount t := by
+  obtain ⟨g', h, h1, h2⟩ := hurwitz_powers (k := k) (by norm_num) ht
+  have hfin := h1 1 (by simp)
+  rw [pow_one] at hfin
+  simp only [Finset.sum_singleton, pow_one, show Finset.Ico 1 2 = {1} from rfl, Nat.cast_ofNat] at h2
+  refine ⟨hfin, g', Nat.one_le_iff_ne_zero.2 fun h0 => ?_, h2⟩
+  have h3 := h.double (by rw [Nat.card_zpowers, ht]) h0
+  have h4 : weierstrassSet k E (genus k E) ⊆ Subtype.val '' fixedBy (curvePoints k E) t :=
+    fun ν hν => ⟨⟨ν, hν.1⟩, by
+      have h5 : (⟨t, Subgroup.mem_zpowers t⟩ : Subgroup.zpowers t) ∈
+          stabilizer (Subgroup.zpowers t) (⟨ν, hν.1⟩ : curvePoints k E) := by
+        rw [h3 ⟨ν, hν.1⟩ hν]; exact Subgroup.mem_top _
+      exact h5, rfl⟩
+  have h5 := Set.ncard_le_ncard h4 (hfin.image _)
+  rw [Set.ncard_image_of_injective _ Subtype.val_injective] at h5
+  change _ ≤ fixCount t at h5
+  rw [h0] at h2
+  push_cast at h2
+  omega
+
+/-- If `u` of prime order `p` commutes with `t` and fixes no fixed point of `t`, then `p` divides
+the number of fixed points of `t`. -/
+theorem dvd_fixCount {t u : E ≃ₐ[k] E} {p : ℕ} [hp : Fact p.Prime] (hu : u ^ p = 1)
+    (htu : t * u = u * t) (hfin : (fixedBy (curvePoints k E) t).Finite)
+    (hfix : ∀ ν : curvePoints k E, t • ν = ν → u • ν ≠ ν) : p ∣ fixCount t := by
+  classical
+  haveI := hfin.fintype
+  have hmem : ∀ v : E ≃ₐ[k] E, t * v = v * t → ∀ ν ∈ fixedBy (curvePoints k E) t,
+      v • ν ∈ fixedBy (curvePoints k E) t := fun v hv ν hν => by
+    rw [mem_fixedBy, ← mul_smul, hv, mul_smul, mem_fixedBy.1 hν]
+  let π : Function.End (fixedBy (curvePoints k E) t) := fun ν => ⟨u • ν.1, hmem u htu ν.1 ν.2⟩
+  have hπ : ∀ n : ℕ, ∀ ν, ((π ^ n) ν).1 = u ^ n • ν.1 := fun n => by
+    induction n with
+    | zero => intro ν; rw [pow_zero, pow_zero, one_smul]; rfl
+    | succ n ih =>
+      intro ν
+      rw [pow_succ', pow_succ', mul_smul, ← ih]; rfl
+  have h1 : π ^ p ^ 1 = 1 := funext fun ν => Subtype.ext (by
+    rw [pow_one, hπ, hu, one_smul]; rfl)
+  have h2 := Equiv.Perm.card_fixedPoints_modEq h1
+  have h3 : Fintype.card (Function.fixedPoints π) = 0 :=
+    Fintype.card_eq_zero_iff.2 ⟨fun ν => hfix ν.1.1 ν.1.2 (congrArg Subtype.val ν.2)⟩
+  rw [h3] at h2
+  have h4 := Nat.modEq_zero_iff_dvd.1 h2
+  rwa [fixCount, ← Nat.card_coe_set_eq, Nat.card_eq_fintype_card]
 
 section orders
 
