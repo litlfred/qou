@@ -5,8 +5,8 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.M21Gen
 
 -- Ref: [garoufalidis-wheeler-modular] Theorem 1.7, eqs. (31)–(33).
 
-The modular laws (32) of `M` under `T²`, `STS` and `TST` are the laws of `M₂₁`, so what remains
-cited in Theorem 1.7(a) is the connection formula `V⁻¹ U = M`.
+The modular laws (32) of `M` under `T²`, `STS` and `TST` are the laws of `M₂₁`, so Theorem 1.7(a)
+reduces to the connection formula `V⁻¹ U = M`, proved in `GaroufalidisWheelerConnection`.
 
 Archimedean step: T3 GWTheorem17a_iff_monodromy
 -/
