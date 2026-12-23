@@ -909,6 +909,8 @@ import MathlibExt.TwistedGroupAlgebra.Onions
 import MathlibExt.TwistedGroupAlgebra.OnionsLow
 import MathlibExt.TwistedGroupAlgebra.Examples
 import MathlibExt.TwistedGroupAlgebra.OrderThree
+import MathlibExt.TwistedGroupAlgebra.QuasiMatrix
+import MathlibExt.TwistedGroupAlgebra.InternalEnd
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.Sl2WeightBound
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
