@@ -5924,6 +5924,11 @@ import BraidKnotOctonion.Topology.PL.Skein.Read
 import BraidKnotOctonion.Topology.PL.Skein.ReadTriple
 import BraidKnotOctonion.Topology.PL.Skein.Spread
 import BraidKnotOctonion.Topology.PL.Skein.Thin
+import BraidKnotOctonion.Topology.PL.Skein.FromOrder
+import BraidKnotOctonion.Topology.PL.Skein.Slim
+import BraidKnotOctonion.Topology.PL.Skein.Meet
+import BraidKnotOctonion.Topology.PL.Skein.MeetClean
+import BraidKnotOctonion.Topology.PL.Skein.MeetTied
 import BraidKnotOctonion.Topology.PL.Skein.Tied
 import BraidKnotOctonion.Topology.PL.Skein.Triple
 import BraidKnotOctonion.Topology.PL.Skein.Unbend
