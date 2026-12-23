@@ -31,7 +31,8 @@ variable {n : ℕ}
 abbrev Side (n : ℕ) := Fin n × Fin 4 × Fin 4
 
 /-- The next side in the link of `v`. -/
-def rotFace (v k : Fin 4) : Fin 4 := ![![0, 3, 1, 2], ![2, 1, 3, 0], ![3, 0, 2, 1], ![1, 2, 0, 3]] v k
+def rotFace (v k : Fin 4) : Fin 4 :=
+  ![![0, 3, 1, 2], ![2, 1, 3, 0], ![3, 0, 2, 1], ![1, 2, 0, 3]] v k
 
 /-- The next side of the same triangle. -/
 def rot (d : Side n) : Side n := (d.1, d.2.1, rotFace d.2.1 d.2.2)
@@ -172,7 +173,8 @@ theorem exists_curve {G : Gluing n} (h : G.WellFormed) {d : Side n} (hd : d.2.1 
     {b : ℕ → Bool} {N : ℕ} (hN : 0 < N) (hc : walk (step G) d b N = d) :
     ∃ s : ℕ → Seg n, IsClosedCurve G s N ∧
       ∀ j < N, s j = segOf (b j) (walk (step G) d b j) (walk_ne h hd b j) := by
-  refine ⟨fun j => segOf (b (j % N)) (walk (step G) d b (j % N)) (walk_ne h hd b _), ⟨fun j => ?_, ?_⟩, ?_⟩
+  refine ⟨fun j => segOf (b (j % N)) (walk (step G) d b (j % N)) (walk_ne h hd b _),
+    ⟨fun j => ?_, ?_⟩, ?_⟩
   · exact (follows_segOf _ _).2 (walk_mod hN hc j)
   · simp only [Nat.mod_self, Nat.zero_mod]
   · intro j hj
@@ -181,7 +183,8 @@ theorem exists_curve {G : Gluing n} (h : G.WellFormed) {d : Side n} (hd : d.2.1 
 /-- **A closed normal curve is a closed walk.** -/
 theorem exists_walk {G : Gluing n} (h : G.WellFormed) {s : ℕ → Seg n} {N : ℕ}
     (hs : IsClosedCurve G s N) : ∃ (d : Side n) (hd : d.2.1 ≠ d.2.2) (b : ℕ → Bool),
-      walk (step G) d b N = d ∧ ∀ j, s j = segOf (b j) (walk (step G) d b j) (walk_ne h hd b j) := by
+      walk (step G) d b N = d ∧
+        ∀ j, s j = segOf (b j) (walk (step G) d b j) (walk_ne h hd b j) := by
   refine ⟨(s 0).side, (s 0).enter_ne.symm, fun j => decide ((s j).turn = 1), ?_⟩
   have t : ∀ j, s j = segOf (decide ((s j).turn = 1)) (s j).side (s j).enter_ne.symm := fun j => by
     obtain ⟨b, hb⟩ := exists_eq_segOf (s j)

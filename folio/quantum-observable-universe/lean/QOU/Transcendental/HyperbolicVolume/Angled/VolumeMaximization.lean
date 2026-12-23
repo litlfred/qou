@@ -38,7 +38,8 @@ theorem log_shape (hp : IsAngled G Real.pi p) (x : Fin n × Fin 3) : Complex.log
   have h3 : 0 < p x := hp.pos x.1 x.2
   have h4 := angle_lt hp x
   rw [shape, Complex.log_ofReal_mul (div_pos h1 h2) (Complex.exp_ne_zero _),
-    Real.log_div h1.ne' h2.ne', Complex.log_exp (by simp; linarith [Real.pi_pos]) (by simp; linarith)]
+    Real.log_div h1.ne' h2.ne',
+    Complex.log_exp (by simp; linarith [Real.pi_pos]) (by simp; linarith)]
   rfl
 
 /-- The real part of the holonomy of one segment. -/

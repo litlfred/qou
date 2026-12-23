@@ -24,7 +24,7 @@ namespace QOU.Core.AngledGluing
 
 open QOU.Core.IdealGluingCombinatorics
 
-variable {n : ℕ} {G : Gluing n} {R : Type*} [Field R]
+variable {n : ℕ} {G : Gluing n} {R : Type*} [CommRing R]
 
 theorem mem_cycleFlags_comm (h : G.WellFormed) {φ ψ : Flag n} (hψ : ψ ∈ cycleFlags G φ) :
     φ ∈ cycleFlags G ψ := by
@@ -52,7 +52,7 @@ theorem cycleFlags_eq (h : G.WellFormed) {φ ψ : Flag n} (hψ : ψ ∈ cycleFla
   exact Finset.Subset.antisymm (key hψ) (key (mem_cycleFlags_comm h hψ))
 
 /-- A function of the edges of the glued space is orthogonal to the tangent directions. -/
-theorem sum_mul_edgeKey_eq_zero [CharZero R] (h : G.WellFormed) {w : Fin n × Fin 3 → R}
+theorem sum_mul_edgeKey_eq_zero [CharZero R] [NoZeroDivisors R] (h : G.WellFormed) {w : Fin n × Fin 3 → R}
     (hw : IsTangent G w) {y : Flag n → R} (hy : ∀ φ, y (G.next φ) = y φ)
     (hd : ∀ i k, y (i, k, k) = 0) : ∑ φ, y φ * w (edgeKey φ) = 0 := by
   have hy' : ∀ {φ ψ}, ψ ∈ cycleFlags G φ → y ψ = y φ := by
@@ -63,14 +63,21 @@ theorem sum_mul_edgeKey_eq_zero [CharZero R] (h : G.WellFormed) {w : Fin n × Fi
     | zero => rfl
     | succ m ih => rw [Function.iterate_succ_apply', hy, ih]
   have hs : ∀ φ, φ ∈ cycleFlags G φ := fun φ => (mem_cycleFlags h).2 ⟨0, rfl⟩
-  have e : ∀ φ, y φ * w (edgeKey φ) = ∑ ψ ∈ cycleFlags G φ,
-      y ψ * ((cycleFlags G ψ).card : R)⁻¹ * w (edgeKey φ) := by
+  -- the length of every cycle divides `J`
+  let J := (Fintype.card (Flag n)).factorial
+  have hJ : ∀ φ, (cycleFlags G φ).card * (J / (cycleFlags G φ).card) = J := fun φ =>
+    Nat.mul_div_cancel' (Nat.dvd_factorial (Finset.card_pos.2 ⟨φ, hs φ⟩) (Finset.card_le_univ _))
+  have e : ∀ φ, (J : R) * (y φ * w (edgeKey φ)) = ∑ ψ ∈ cycleFlags G φ,
+      y ψ * ((J / (cycleFlags G ψ).card : ℕ) : R) * w (edgeKey φ) := by
     intro φ
-    have hc : ((cycleFlags G φ).card : R) ≠ 0 :=
-      Nat.cast_ne_zero.2 (Finset.card_ne_zero_of_mem (hs φ))
     rw [Finset.sum_congr rfl fun ψ hψ => by rw [hy' hψ, cycleFlags_eq h hψ], Finset.sum_const,
       nsmul_eq_mul]
-    field_simp
+    have := congrArg (Nat.cast : ℕ → R) (hJ φ)
+    rw [Nat.cast_mul] at this
+    linear_combination (-(y φ * w (edgeKey φ))) * this
+  have hJ0 : (J : R) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+  refine (mul_eq_zero.1 ?_).resolve_left hJ0
+  rw [Finset.mul_sum]
   simp only [e]
   rw [Finset.sum_comm' (t' := Finset.univ) (s' := fun ψ => cycleFlags G ψ) fun φ ψ => by
     simp only [Finset.mem_univ, true_and, and_true]
@@ -90,7 +97,7 @@ def penner (u : Side n → R) (φ : Flag n) : R :=
 
 variable {m : Side n → R} {L : Fin n × Fin 3 → R}
 
-omit [Field R] in
+omit [CommRing R] in
 private theorem m_eq (hm : ∀ d, m (rot d) = m d) (i : Fin n) :
     (m (i, 0, 2) = m (i, 0, 1) ∧ m (i, 0, 3) = m (i, 0, 1)) ∧
     (m (i, 1, 2) = m (i, 1, 0) ∧ m (i, 1, 3) = m (i, 1, 0)) ∧
@@ -128,7 +135,7 @@ theorem penner_next (h : G.WellFormed) (hm : ∀ d, m (rot d) = m d)
     · exact hc (i, v, k) fun e => e' (.inl e)
 
 /-- **`L` is orthogonal to the tangent directions.** -/
-theorem sum_mul_eq_zero [CharZero R] (h : G.WellFormed) (hm : ∀ d, m (rot d) = m d)
+theorem sum_mul_eq_zero [CharZero R] [NoZeroDivisors R] (h : G.WellFormed) (hm : ∀ d, m (rot d) = m d)
     (hc : ∀ d : Side n, d.2.1 ≠ d.2.2 →
       m (cross G d) + L (sideKey (cross G d)) = m d + L (sideKey d))
     {w : Fin n × Fin 3 → R} (hw : IsTangent G w) : ∑ x, w x * L x = 0 := by

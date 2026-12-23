@@ -197,7 +197,8 @@ noncomputable def linkOfGluing (h : G.WellFormed) (hp : IsAngled G Real.pi p) (m
     generalize sideKey d.1 = x at *
     obtain ⟨i, c⟩ := x
     simp only [Complex.ofReal_mul]
-    fin_cases c <;> simp [-Complex.ofReal_sin, -Complex.ofReal_exp] <;> linear_combination ((Real.exp (m d.1) : ℝ) : ℂ) * this
+    fin_cases c <;> simp [-Complex.ofReal_sin, -Complex.ofReal_exp] <;>
+      linear_combination ((Real.exp (m d.1) : ℝ) : ℂ) * this
   angle e := by
     rw [← hp.edge (cornerFlag e.1) (by
       have : ∀ v k, v ≠ k → rotFace v k ≠ rotFace v (rotFace v k) := by decide

@@ -43,7 +43,8 @@ noncomputable def form (P Q : Vec) : ℝ :=
 
 /-- The half-space of `P`. -/
 def halfSpace (P : Vec) : Set H3 :=
-  {p | P.a * (p.z.re ^ 2 + p.z.im ^ 2 + p.t ^ 2) + 2 * (P.b.re * p.z.re + P.b.im * p.z.im) + P.c ≤ 0}
+  {p | P.a * (p.z.re ^ 2 + p.z.im ^ 2 + p.t ^ 2) +
+    2 * (P.b.re * p.z.re + P.b.im * p.z.im) + P.c ≤ 0}
 
 /-- The two faces that meet in an edge. -/
 def edgeFaces : Fin 6 → Fin 4 × Fin 4 := ![(2, 3), (1, 3), (1, 2), (0, 1), (0, 2), (0, 3)]

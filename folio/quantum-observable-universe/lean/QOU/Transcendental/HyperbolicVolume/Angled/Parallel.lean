@@ -62,9 +62,9 @@ def triangleFns : Submodule ℂ (D → ℂ) where
 theorem finrank_eq_sum [Fintype D] [DecidableEq D] (P : (D → ℂ) →ₗ[ℂ] (D → ℂ))
     (S : Submodule ℂ (D → ℂ)) (h1 : ∀ f, P f ∈ S) (h2 : ∀ f ∈ S, P f = f) :
     (finrank ℂ S : ℂ) = ∑ e, P (Pi.single e 1) e := by
-  rw [← (LinearMap.IsProj.mk h1 h2).trace, LinearMap.trace_eq_matrix_trace ℂ (Pi.basisFun ℂ D),
-    Matrix.trace]
-  simp only [Matrix.diag_apply, LinearMap.toMatrix_apply, Pi.basisFun_apply, Pi.basisFun_repr]
+  rw [← (LinearMap.IsProj.mk h1 h2).trace, LinearMap.trace_eq_matrix_trace ℂ (Pi.basisFun ℂ D)]
+  change ∑ e, LinearMap.toMatrix (Pi.basisFun ℂ D) (Pi.basisFun ℂ D) P e e = _
+  simp only [LinearMap.toMatrix_apply, Pi.basisFun_apply, Pi.basisFun_repr]
 
 theorem finrank_triangleFns [Fintype D] [DecidableEq D] :
     3 * finrank ℂ F.triangleFns = Fintype.card D := by

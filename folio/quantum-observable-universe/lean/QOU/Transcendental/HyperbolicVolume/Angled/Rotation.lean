@@ -150,7 +150,8 @@ theorem rotation_trivial [Finite D] {d : D} {b : ℕ → Bool} {N : ℕ}
     | refl => exact fun _ => rfl
     | @step e W b h ih =>
       intro h'
-      have : (⟨F.move b e, h'⟩ : {e // P e}) = G.move b ⟨e, _, h⟩ := Subtype.ext (hm b ⟨e, _, h⟩).symm
+      have : (⟨F.move b e, h'⟩ : {e // P e}) = G.move b ⟨e, _, h⟩ :=
+        Subtype.ext (hm b ⟨e, _, h⟩).symm
       rw [this, hg.move, norm_mul, G.c_norm, one_mul, ih]
   have hd : g d' ≠ 0 := fun h => g0 (by
     ext ⟨e, W, he⟩
