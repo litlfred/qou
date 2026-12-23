@@ -2441,6 +2441,7 @@ import QOU.Core.TLBraidingQuadratic
 import QOU.Core.TaitEdgeWeight
 import QOU.Core.TaitEdgeWeightTests
 import QOU.Core.ComponentChirality
+import QOU.Core.ConeQuadraticBounds
 import QOU.Core.CosetAverageInvariant
 import QOU.Core.CrushedGluing
 import QOU.Core.CrushedPaths
@@ -2449,6 +2450,7 @@ import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
 import QOU.Core.EdgeCrushing
 import QOU.Core.ExactJetRemainders
+import QOU.Core.HalfSpaceGroup
 import QOU.Core.HermitianCone
 import QOU.Core.HermitianFrame
 import QOU.Core.IdealGluingCyclesMap
@@ -3260,6 +3262,7 @@ import QOU.MassTheory.TetrahedronDimerPacking
 import QOU.MassTheory.ThetaSlopeArithmetic
 import QOU.MassTheory.TotalSpinShellNoGo
 import QOU.MassTheory.OneDeformationShellLadder
+import QOU.MassTheory.ShellLadderPremises
 import QOU.MassTheory.ThreeRowExtensiveCumulant
 import QOU.MassTheory.ThreeRowSpringerFintypeAndBraidTwist
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation
@@ -5970,6 +5973,7 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Measurability
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.HelicityBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.NotUnique
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.Bkm
@@ -9757,3 +9761,13 @@ import QOU.BraidsAndKnots.BraidClosureSurface
 import QOU.BraidsAndKnots.KashaevLinkModel
 import QOU.BraidsAndKnots.KashaevLinkTypes
 import QOU.BringsSurface.EmbeddabilityClosure
+import MathlibExt.RibbonStrandCircle
+import MathlibExt.MurphyPowerSumAlgebra
+import BraidKnotOctonion.MortonMurphyPowerSums
+import MathlibExt.TwistTensor
+import BraidKnotOctonion.OS.Rotate
+import BraidKnotOctonion.OS.HalfBraiding
+import BraidKnotOctonion.OS.Letters
+import BraidKnotOctonion.OS.Braiding
+import BraidKnotOctonion.OS.Ribbon
+import BraidKnotOctonion.OS.MortonPowerSums
