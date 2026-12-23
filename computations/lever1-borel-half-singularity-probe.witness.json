@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T04:37:27.307933+00:00",
-  "commitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
+  "computedAt": "2026-12-23T11:52:11.816166+00:00",
+  "commitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "assertions": [
     {
       "name": "borel_half_singularity_at_inv_sqrt2_q1_and_q0_class_change",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 33,
   "computation": "lever1-borel-half-singularity-probe",
   "scriptFile": "lever1_borel_half_singularity_probe.py",
-  "scriptHash": "3f8b96c5453b",
-  "scriptCommitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
+  "scriptHash": "acb472c03cea",
+  "scriptCommitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

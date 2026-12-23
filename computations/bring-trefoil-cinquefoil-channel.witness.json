@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:52:19.713692+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T09:40:38.863637+00:00",
+  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "assertions": [
     {
       "name": "chiral channel = trefoil T_(2,3) has Seifert genus 1",
@@ -105,29 +105,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 78,
   "computation": "bring-trefoil-cinquefoil-channel",
   "scriptFile": "bring_trefoil_cinquefoil_channel.py",
-  "scriptHash": "860dfc6d5a71",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "444f9529560a",
+  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -169,12 +164,12 @@
     ],
     "color_tube_cubic_roots": 3,
     "quintic_branch_points": 5,
-    "zeta5_re": 0.30901699437494745,
-    "zeta5_im": 0.9510565162951535,
-    "gauss_sum": 2.23606797749979,
-    "gauss_sum_sq": 5.000000000000001,
-    "sqrt5": 2.23606797749979,
-    "inv_sqrt5_bring": 0.4472135954999579,
+    "zeta5_re": "0.309016994374947424102293417182819058860154589902881431067724",
+    "zeta5_im": "0.951056516295153572116439333379382143405698634125750222447306",
+    "gauss_sum": "2.23606797749978969640917366873127623544061835961152572427090",
+    "gauss_sum_sq": "5.00000000000000000000000000000000000000000000000000000000000",
+    "sqrt5": "2.23606797749978969640917366873127623544061835961152572427090",
+    "inv_sqrt5_bring": "0.447213595499957939281834733746255247088123671922305144854179",
     "finding": "The H₂S Bring 1/√5 geometry: the chiral channel is the trefoil T_(2,3) (genus 1) and the ζ₅ carrier is the cinquefoil T_(2,5) (genus 2); both embed in Bring's Σ₄ (genus ≤ 4), they are distinct, and Aut(B)=S₅ links them — two torus knots in one Σ₄. The quintic embeds via the w₁ Lagrange resolvent of ℤ₅⊂S₅; the ℤ₅-orbit Gauss sum satisfies g²=5 (g=√5), the unique irrationality of ζ₅. So the chiral residue's irrational scale is √5 and the Bring constant is 1/√5. The exact ζ₅-residue normalisation (=1/√5) is the conjecture's open monodromy computation."
   }
 }

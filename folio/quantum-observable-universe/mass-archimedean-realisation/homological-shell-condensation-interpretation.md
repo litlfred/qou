@@ -16,11 +16,11 @@ rather than via shell-model fitting.
 **Conditional content via the categorical-neutrality conjecture**
 
 Conditional on
-[Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n$](../mass-endomorphism/categorical-neutrality-saturated-shells.md),
+[Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n \geq 8$](../mass-endomorphism/categorical-neutrality-saturated-shells.md),
 the full-twist $\Delta_n^2$ acts as the identity on $\Phi_n$ at
-$n \in \mathfrak{M}$. The categorical neutrality forces the
-Wedderburn support of $\Phi_n$ onto self-conjugate partitions. Pairing
-this with Yekutieli rigidity \cite{yekutieli2010}, the :refterm[descent projection]{#descent-involution}
+$n \in \mathfrak{M}$ with $n \geq 8$. For $n \leq 14$ this forces the
+Wedderburn support of $\Phi_n$ onto self-conjugate partitions; for larger
+$n$ self-conjugate support is a further assumption. Pairing it with Yekutieli rigidity \cite{yekutieli2010}, the :refterm[descent projection]{#descent-involution}
 $\hat\tau$ inherits the corresponding self-conjugacy on
 $A_n$, and the BB stratification becomes self-dual: the strata above
 the $E_2$ collapse line cancel pairwise. The conjectured
@@ -30,7 +30,7 @@ of this cancellation.
 This conditional structure justifies authoring both conjectures
 together. The categorical conjecture forms the Hecke-side
 content; the homological conjecture forms its brane-tower-side image
-under Yekutieli rigidity. A proof of either implies the other under
+under Yekutieli rigidity. For $n \geq 8$ a proof of either implies the other under
 the aether axioms.
 
 **Relation to the Hoefsmit / matrix-evaluation programme**
@@ -65,7 +65,7 @@ This remains conjectural. The supporting evidence comprises:
 1. Numerical verification at $n \in \{2, 8, 20\}$ via the
  matrix-evaluation programme.
 2. Conditional equivalence with
- [Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n$](../mass-endomorphism/categorical-neutrality-saturated-shells.md)
+ [Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n \geq 8$](../mass-endomorphism/categorical-neutrality-saturated-shells.md)
  under Yekutieli rigidity (the Hecke-side conjecture is stated
  independently).
 3. Phenomenological agreement: the seven values

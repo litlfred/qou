@@ -28,13 +28,17 @@ namespace QOU.KZ.AssociatorLaws
 open CategoryTheory MonoidalCategory Limits QOU.KZ.FuchsianFormal
 
 variable (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
-  [MonoidalPreadditive C] [MonoidalLinear ℂ C] [HasBinaryBiproducts C]
+  [MonoidalPreadditive C] [MonoidalLinear ℂ C]
   [∀ X Y : C, Module.Finite ℂ (X ⟶ Y)]
 
 instance (X : C) : Module.Finite ℂ (End X) := inferInstanceAs (Module.Finite ℂ (X ⟶ X))
 
 /-- `End X` as a finite-dimensional algebra. -/
 def endAlg (X : C) : FiniteAlg.{v} := ⟨End X⟩
+
+/-- Finiteness of the spaces of morphisms passes to the additive envelope. -/
+instance (M N : Mat_ C) : Module.Finite ℂ (M ⟶ N) :=
+  inferInstanceAs (Module.Finite ℂ (∀ i j, M.X i ⟶ N.X j))
 
 variable (Ψ : Associator finiteClass.{v})
 
@@ -44,7 +48,7 @@ def pairAlg (X Y : C) : FiniteAlg.{v} := ⟨End X × End Y⟩
 /-- An associator on finite-dimensional `ℂ`-algebras gives one on the endomorphism rings of `C`,
 natural in the morphisms of `C`. -/
 noncomputable def ofFinite : CatAssociator C where
-  toAssociator := Ψ.comap (endAlg C) (fun f => WhiskerMap C f) (by
+  toAssociatorOn := (Ψ.comap (endAlg C) (fun f => WhiskerMap C f) (by
     intro X Y f hf r
     cases hf with
     | right X Z =>
@@ -52,25 +56,27 @@ noncomputable def ofFinite : CatAssociator C where
       simp
     | left W X =>
       change W ◁ (r • 𝟙 X) = r • 𝟙 (W ⊗ X)
-      simp)
+      simp)).toAssociatorOn
   Joint {X Y} A A' := Ψ.Adm (X := pairAlg C X Y) (A, A') ∧
-    Ψ.Adm (X := endAlg C (X ⊞ Y)) (blockHom X Y (A, A'))
-  e_comp {X Y} f A A' h := by
-    have c := Ψ.commute (X := endAlg C (X ⊞ Y)) ((offDiag_comm f A A').2 h)
-    have m := Ψ.map (X := pairAlg C X Y) (Y := endAlg C (X ⊞ Y)) (blockHom X Y)
-      (blockHom_smul X Y) (A, A')
+    Ψ.Adm (X := endAlg (Mat_ C) (blockObj X Y)) (blockHom X Y (A, A'))
+  e_comp {X Y} f A A' _ _ h := by
+    have c := Ψ.commute (X := endAlg (Mat_ C) (blockObj X Y)) (Ψ.mem_dom _)
+      ((offDiag_comm f A A').2 h)
+    have m := Ψ.map (X := pairAlg C X Y) (Y := endAlg (Mat_ C) (blockObj X Y)) (blockHom X Y)
+      (blockHom_scalar X Y) (A, A') (Ψ.mem_dom _)
     have p1 := Ψ.map (X := pairAlg C X Y) (Y := endAlg C X) (RingHom.fst _ _)
-      (fun _ => rfl) (A, A')
+      (fun _ => rfl) (A, A') (Ψ.mem_dom _)
     have p2 := Ψ.map (X := pairAlg C X Y) (Y := endAlg C Y) (RingHom.snd _ _)
-      (fun _ => rfl) (A, A')
+      (fun _ => rfl) (A, A') (Ψ.mem_dom _)
     have c' := (offDiag_comm f _ _).1 ((congrArg (fun z => Commute (offDiag f) z) m).mpr c)
     exact (congrArg (fun z : X ⟶ X => z ≫ f) p1).symm.trans
       (c'.trans (congrArg (fun z : Y ⟶ Y => f ≫ z) p2))
   Φ_comp {X Y} f A B A' B' hA hB hA' hB' jA jB h h' := by
-    have c := Ψ.commute_Φ (X := endAlg C (X ⊞ Y)) jA.2 jB.2 ((offDiag_comm f A A').2 h)
+    have c := Ψ.commute_Φ (X := endAlg (Mat_ C) (blockObj X Y)) jA.2 jB.2
+      ((offDiag_comm f A A').2 h)
       ((offDiag_comm f B B').2 h')
-    have m := Ψ.map_Φ (X := pairAlg C X Y) (Y := endAlg C (X ⊞ Y)) (blockHom X Y)
-      (blockHom_smul X Y) (A, A') (B, B') jA.1 jB.1 jA.2 jB.2
+    have m := Ψ.map_Φ (X := pairAlg C X Y) (Y := endAlg (Mat_ C) (blockObj X Y)) (blockHom X Y)
+      (blockHom_scalar X Y) (A, A') (B, B') jA.1 jB.1 jA.2 jB.2
     have p1 := Ψ.map_Φ (X := pairAlg C X Y) (Y := endAlg C X) (RingHom.fst _ _) (fun _ => rfl)
       (A, A') (B, B') jA.1 jB.1 hA hB
     have p2 := Ψ.map_Φ (X := pairAlg C X Y) (Y := endAlg C Y) (RingHom.snd _ _) (fun _ => rfl)
@@ -94,7 +100,7 @@ noncomputable def finiteFamily (I : InfBraiding C) (N : NilIdeal C)
       rwa [map_natCast] at this) h)
   AdmFamily.ofNilIdeal _ I N ht (fun {X} _ h => key (endAlg C X) _ h)
     (fun {X Y} _ _ h h' => ⟨key (pairAlg C X Y) _ (isNilpotent_pair h h'),
-      key (endAlg C (X ⊞ Y)) _ ((isNilpotent_pair h h').map (blockHom X Y))⟩)
+      key (endAlg (Mat_ C) (blockObj X Y)) _ ((isNilpotent_pair h h').map (blockHom X Y))⟩)
 
 /-- The admissible family of `ħ t`, for a nilpotent scalar `ħ` and any infinitesimal braiding `t`.
 `Deformed (kzFamily C I ħ hħ)` is **Drinfeld's braided monoidal category** at finite order. -/
