@@ -156,7 +156,7 @@ def main():
     lo, hi = (int(x) for x in sys.argv[2:4]) if len(sys.argv) > 3 else (0, len(gs))
     out = [row(i, gs[i].edges(), o) | {"edges": sorted(sorted(e) for e in gs[i].edges())}
            for i in range(lo, hi) for o in ("p" * 10, "n" * 10, "pn" * 5)]
-    (HERE / f"t1.{lo}-{hi}.out.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / f"t1.{lo}-{hi}.out.json").write_text("[\n" + ",\n".join(json.dumps(r) for r in out) + "\n]\n")
 
 
 if __name__ == "__main__":

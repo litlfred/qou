@@ -44,7 +44,7 @@ def main():
     print(len(rows), "graphs;", sum(r["first w"] is not None for r in rows), "with a negative root")
     for r in rows[:4]:
         print(r["A"], r["first w"], r["first r"], r["edges"])
-    (HERE / "cell_ratio.out.json").write_text(json.dumps(rows, indent=0) + "\n")
+    (HERE / "cell_ratio.out.json").write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n")
 
 
 if __name__ == "__main__":
