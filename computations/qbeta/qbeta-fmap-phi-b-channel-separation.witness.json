@@ -1,48 +1,48 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-21T18:36:11.154841+00:00",
-  "commitSha": "cf9c86db5f7c58395baefaeb58e40f7ccaf8641e",
+  "computedAt": "2026-12-23T02:11:17.989585+00:00",
+  "commitSha": "1ca5534b78bb1916ef2a22810ddbbfb81df76d2a",
   "assertions": [
     {
       "name": "G1a_unimodular_magnitude",
-      "computed": 9.055679078826712e-72,
-      "expected": 0.0,
+      "computed": "9.0556790788267123675091192908877917806825311981391e-72",
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-25",
       "source": "|Φ_b(z)| = 1 at real b, real z (pure phase; prop:phi-b-unitary-bar-odd)"
     },
     {
       "name": "G1b_magnitude_derivative_flat",
-      "computed": 9.055679078826712e-66,
-      "expected": 0.0,
+      "computed": "9.0556790788267123675091192908877917806825311981391e-66",
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-20",
       "source": "d|Φ_b|/dz ≈ 0 — magnitude channel carries no variation"
     },
     {
       "name": "G2_phase_derivative_nonzero",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.5",
       "source": "|d arg Φ_b/dz| ≥ 1e-3 (min observed 1.7737) — phase channel carries the variation"
     },
     {
       "name": "G3_crossfactor_sigma_unitary",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-20",
       "source": "|Φ_b(z₂)·conj Φ_b(z₁)| = 1 — witnesses QOU.QBeta.crossFactor"
     }
   ],
   "allPassed": true,
-  "durationMs": 2321,
+  "durationMs": 6939,
   "computation": "qbeta-fmap-phi-b-channel-separation",
   "scriptFile": "qbeta_fmap_phi_b_channel_separation_probe.py",
-  "scriptHash": "2ab70dad9b6d",
-  "scriptCommitSha": "b21207b146d997ef0d46e0d10f21b038afcaa775",
+  "scriptHash": "7683a1172294",
+  "scriptCommitSha": "1ca5534b78bb1916ef2a22810ddbbfb81df76d2a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,14 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -79,14 +77,14 @@
             "abs_Phi_b_minus_1": "9.056e-72",
             "d_abs_dz": "9.056e-66",
             "d_arg_dz": "1.773672",
-            "crossfactor_abs_minus_1": "0.000e+00"
+            "crossfactor_abs_minus_1": "0.0"
           },
           {
             "z": "0.2",
-            "abs_Phi_b_minus_1": "0.000e+00",
-            "d_abs_dz": "0.000e+00",
-            "d_arg_dz": "2.157240",
-            "crossfactor_abs_minus_1": "0.000e+00"
+            "abs_Phi_b_minus_1": "0.0",
+            "d_abs_dz": "0.0",
+            "d_arg_dz": "2.15724",
+            "crossfactor_abs_minus_1": "0.0"
           }
         ]
       },
@@ -97,17 +95,17 @@
         "points": [
           {
             "z": "0.1",
-            "abs_Phi_b_minus_1": "0.000e+00",
-            "d_abs_dz": "0.000e+00",
+            "abs_Phi_b_minus_1": "0.0",
+            "d_abs_dz": "0.0",
             "d_arg_dz": "2.059236",
-            "crossfactor_abs_minus_1": "0.000e+00"
+            "crossfactor_abs_minus_1": "0.0"
           },
           {
             "z": "0.2",
-            "abs_Phi_b_minus_1": "0.000e+00",
-            "d_abs_dz": "0.000e+00",
+            "abs_Phi_b_minus_1": "0.0",
+            "d_abs_dz": "0.0",
             "d_arg_dz": "2.431784",
-            "crossfactor_abs_minus_1": "0.000e+00"
+            "crossfactor_abs_minus_1": "0.0"
           }
         ]
       }
@@ -116,6 +114,6 @@
     "evaluator": "computations/qbeta/phi_b_evaluator.py (battery-gated)",
     "lean_witnessed": "QOU.QBeta.crossFactor (FaddeevModularDouble.lean, sorry-free)",
     "channel_classification_of_c3_swing": "phase (bar-odd / Im 𝔙 / decay); PR #1821 dc_3/dq≈4.66e6 is a magnitude-channel bound, silent on the phase channel",
-    "min_phase_derivative": "1.773672"
+    "min_phase_derivative": "1.7736719794635341272816123287085266533465234816643"
   }
 }
