@@ -113,3 +113,9 @@ Not started: item 4 (de Rham for discrete groups on symmetric spaces), item 6 (B
 Correction to the plan for item 6. For the full group GL_N at the archimedean places, invariant forms -> H^*(Γ;ℝ) is not an isomorphism even stably: d log det Y is invariant but exact on Γ\X for Γ = GL_N(Z), and for O_F the invariant 1-forms have dimension r1+r2 while H^1 has dimension r1+r2-1. The stable theorem must be stated for G^1, cut out by prod |det g_v|^{e_v} = 1. Generators in degree at least 2 do not change.
 
 On `claude/k-one-any-ring-2026-12-22`, stacked on #17764, no PR until the owner answers a card: levelGL, stableGL, Whitehead's lemma, KOne, RationalK and their theorems for any ring R (they needed R commutative); and `groupHomology.map_conj`, conjugation acts trivially on H_n(G;A).
+
+**2026-12-23, 00:05Z.** Merged: PRs #17747, #17749, #17764, #17775. Open: #17813 (K1 along a surjective local homomorphism: h-adic, power series, local rings; owner card 23:48Z "Open it, merge when green"). Side task from the owner, not part of Borel: quasi-zeros, issue #17811, PR #17812.
+
+Reports from the other threads, not re-checked here: homological stability proved for Dedekind domains, range 4*(q+1) <= n, on `claude/project-thread-7txkb2`; relative Lie algebra cohomology at real and complex places, degrees n <= N, on `claude/project-thread-uq78o9`; reduction theory and finite covolume for SL_n(Z) on `claude/siegel-covolume-2026-12-23`; H_n of free groups and the acyclic cover functor on `claude/project-thread-zdegiz`.
+
+Interfaces fixed today: the ranks come from dimensions alone (Milnor-Moore), so no cup product or named generators are needed; the reduction theory has to be done for GL_N(O_F) inside G^1 with a finite set of cusps, since the Z case only gives F = Q.
