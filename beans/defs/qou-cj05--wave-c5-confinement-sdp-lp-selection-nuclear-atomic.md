@@ -2,11 +2,11 @@
 # qou-cj05
 $schema: bean/1.0.0
 title: 'Wave C5: Confinement, SDP/LP Selection, & Nuclear / Atomic Structure Conjectures (16 blocks)'
-status: open
+status: todo
 type: task
 priority: high
 created_at: 2026-11-19T19:55:00Z
-updated_at: 2026-12-11T20:49:32Z
+updated_at: 2026-12-23T16:59:27Z
 parent: qou-cj90
 ---
 
@@ -15,3 +15,5 @@ Attack the 16 confinement, SDP/LP selection, and nuclear/atomic shell conjecture
 
 
 2026-12-11 (owner card "Apply all", worker R1): the benchmark paragraph of conj:confinement-nf-structure-forcing moved to rem:confinement-nf-structure-forcing-benchmark; the free-carrier Lean class ConfinementNfStructureForcing and its only consumer WedderburnCatalanConfinementBridge were retired to fsh-guts. Remaining work: define NF shift, active LP set and duality gap on real compound braids, then state and prove or refute.
+
+Status spelling only (2026-12-23): `open` is not a status that the bean tools know, so this bean was in no list of open work. It is now `todo`, which means the same. Nothing about the work was judged.

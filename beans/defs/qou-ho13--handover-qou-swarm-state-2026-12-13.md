@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T18:54:45Z
+updated_at: 2026-12-23T16:59:27Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -1086,3 +1086,5 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T18:22:40Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T18:38:33Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T18:54:45Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+
+Status spelling only (2026-12-23): `working` is not a status that the bean tools know; it is now `in-progress`, which means the same.
