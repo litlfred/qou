@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.BraidsAndKnots.GenBraid.DiagramCrossingNumber
 import BraidKnotOctonion.Topology.PL.LinkDiagram.BraidDiagram
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.Isotopy
+import QOU.Transcendental.BraidKnotOctonion.GenBraid.SkewIsotopy
 import QOU.Transcendental.BraidKnotOctonion.PLRegularProjection
 
 set_option autoImplicit false
@@ -33,23 +33,7 @@ noncomputable def crossingNumber (c : LinkClass) : ℕ :=
 /-- The closure of a braid word has a regular projection with at most one double point for each letter. -/
 theorem exists_regular_closureLink {n : ℕ} (w : BraidWord n) : ∃ L : PolygonalLink ℝ (Fin 3 → ℝ),
     DeltaEquiv (closureLink w) L ∧ L.IsRegularProj ∧ L.doublePoints.ncard ≤ w.length := by
-  -- move the middle vertices from `1/2` to `3/4`
-  have h0 : ∀ t : unitInterval, (0 : ℝ) < 1 / 2 + t.1 / 4 := fun t => by linarith [t.2.1]
-  have h1 : ∀ t : unitInterval, 1 / 2 + t.1 / 4 < (1 : ℝ) := fun t => by linarith [t.2.2]
-  have h := GenBraid.deltaEquiv_of_isotopy (fun t => skewBraid w (1 / 2 + t.1 / 4) (h0 t) (h1 t))
-    (fun j => by
-      change Continuous fun t : unitInterval => ((j.val / 2 : ℕ) : ℝ) + (j.val % 2 : ℕ) * (1 / 2 + t.1 / 4)
-      fun_prop)
-    (fun p j => by
-      change Continuous fun t : unitInterval => (skewY w p (j.val / 2) ((j.val % 2 : ℕ) * (1 / 2 + t.1 / 4)), _)
-      unfold skewY; fun_prop) (fun _ => rfl) (fun t => skew_distinct (h0 t) (h1 t))
-  have e : ∀ B : GenBraid n (2 * w.length), B = geomBraid w → ∀ hB : B.Distinct, B.genClosure hB = closureLink w := by
-    rintro _ rfl hB; exact (closureLink_eq_genClosure w).symm
-  have e0 : skewBraid w (1 / 2 + (0 : unitInterval).1 / 4) (h0 0) (h1 0) = geomBraid w := by
-    rw [← skewBraid_half (w := w) (by norm_num) (by norm_num)]
-    congr 1; norm_num
-  rw [e _ e0] at h
-  refine ⟨_, h, skew_isRegularProj _ _ ?_, skew_ncard_le _ _⟩
+  refine ⟨_, deltaEquiv_skew w, skew_isRegularProj _ _ ?_, skew_ncard_le _ _⟩
   norm_num
 
 theorem crossingNumber_le {m : ℕ} (w : List (Letter m)) :
