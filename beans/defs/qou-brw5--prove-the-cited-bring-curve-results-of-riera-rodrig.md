@@ -10,7 +10,7 @@ tags:
     - library
 parent: qou-pcit
 created_at: 2026-12-22T23:50:00Z
-updated_at: 2026-12-22T23:50:00Z
+updated_at: 2026-12-23T04:50:00Z
 ---
 
 The library links of these results pointed at unrelated theorems (qou-ld71). Prove them: pjm-v154-n1-p09-s Theorems 1, 2, 3; s40879-023-00706-0 Theorems 2.12 and 3.4, Propositions 3.3, 3.9, 4.6.
@@ -50,3 +50,14 @@ Plan for the rest of Theorem 3.4, all algebraic (replaces the plan above; no cov
 3. A curve with an involution with quotient of genus 0 has at most 2g+2 Weierstrass points. Genus 6, order 420: an involution commutes with an element of order 7, all involutions are conjugate and fix 14 points, so the quotient has genus 0; contradiction.
 4. Genus 3, order 24, (2,2,2,3) or (3,4,4): count elements by fixed points; G = S4.
 5. Left: genus 3, order 168 (Klein) and genus 4, order 60 or 120 (Bring): uniqueness of the curve with that group.
+
+2026-12-23 04:50Z: more on branch claude/bring-weierstrass-1766555 (local, owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgLw1BesEGUNrPpUaD3WX25r). All in Lean, axioms propext, Classical.choice, Quot.sound only.
+- Theorem 3.4: genus 3 gives S4 or Klein's quartic, genus 4 gives Bring's curve or a group of order 60 (`transitive_curves`, `transitive_aut`). The order 60 case is being proved in the thread on Weierstrass weights.
+- Propositions 3.1 and 4.1 (`IsBring.orbits`, `IsBring.quotient_table`). The table of the paper gives genus 0 for the class of (123)(45); the proved value is 1.
+- Proposition 2.13 (`quarter_turn`), Proposition 5.6 and Corollary 5.7 (`tritangent_planes`).
+- Propositions 2.8 and 5.12, Corollary 5.10, Theorem 5.11 on the function field (`IsBring.theta`, `IsBring.unique_theta`).
+- Proposition 2.11 (`card_le_of_genus_four`): a finite group of automorphisms in genus 4 has at most 120 elements, with 120 only for Bring's curve.
+Still open:
+- 5.6: that there are no other tritangent planes. The equations for a plane with r = -1 have a solution space of dimension 200 (Singular, mod 32003), so a direct Groebner certificate is large; a count of 2-torsion classes would need the Jacobian.
+- 2.11: that the automorphism group of each curve of genus 4 is finite. `finite_autEquiv` gives it from more than g + 1 Weierstrass points, which the sum of the Weierstrass weights gives.
+- 3.6 (coordinates of the Weierstrass points on the sextic), 5.9 (orbits of the even characteristics), 4.4, 5.13, 2.10; the link from Riemann surfaces to function fields.
