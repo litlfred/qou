@@ -5600,6 +5600,7 @@ import QOU.Transcendental.MassTheory.eos_borromean_cfl
 import QOU.Transcendental.MathlibExt.AreaFormulaCount
 import QOU.Transcendental.MathlibExt.LintegralToSphere
 import QOU.Transcendental.MathlibExt.SphereAreaFormula
+import QOU.Transcendental.MathlibExt.GaussMapAreaFormula
 import QOU.Transcendental.MathlibExt.AbsExpSecondOrderLe
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
