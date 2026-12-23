@@ -4,15 +4,16 @@ import QOU.StandardModel.Photon
 /-!
 # QOU.Photon: the volume of closures is not linear
 
-A linear map that vanishes on a set vanishes on its span (`linearVol_eq_zero_of_mem_span`). The six positive permutation
-braids span `H_3(q)` and close to links that are not hyperbolic, so a linear map that agrees with `Vol` on them would vanish
-on all of `H_3(q)`, including on the figure-eight braid, whose closure has nonzero volume.
+The six words `1, s, t, st, ts, sts` span `H_3(q)`. A linear map that agrees with `Vol` vanishes on the first five, because
+their closures are unlinks. The words `sts` and `s²t` are conjugate, so they have the same closure, and the quadratic
+relation puts `s²t` into the span of `st` and `t`. So the map vanishes on `sts` too, and it is zero
+(`eq_zero_of_conj_invariant`). The figure-eight braid has nonzero volume, so there is no such map.
 
 **Photon.** The photon is `def:photon`, `QOU.Photon.photon`, `γ(φ) = 𝟙 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹`.
 `photon_mem_span_support` places it in the span of its four support words, and `linearVol_photon_eq_zero` shows that "the
 volume of the photon by linearity" is zero for all colour weights, so it carries no information.
 
-Not here: the figure-eight knot complement is hyperbolic [thurston1978], and the Hopf link is not [martelli2016].
+Not here: the figure-eight knot complement is hyperbolic [thurston1978].
 
 Base ring: every commutative ring. Nothing archimedean is used.
 
@@ -21,7 +22,6 @@ LaTeX label: `lem:hyperbolic-volume-not-linear`
 ## References
 
 - [thurston1978] https://library.slmath.org/books/gt3m/
-- [martelli2016] https://arxiv.org/abs/1610.02592
 -/
 
 namespace QOU.Photon
@@ -50,6 +50,26 @@ theorem no_linear_vol_of_span_top {R M : Type*} [CommRing R]
     (hS : Submodule.span R S = ⊤) (h : ∀ s ∈ S, vol s = 0) (x : M) :
     vol x = 0 :=
   linearVol_eq_zero_of_mem_span vol S h (hS ▸ Submodule.mem_top)
+
+/-- **A linear map on the three-strand Hecke algebra that takes the same value on `sts` and `s²t`, and vanishes on the five
+shorter words, is zero.** The quadratic relation is `s² = a s + b`, with any coefficients. -/
+-- Ref: [leitner2026] lem:hyperbolic-volume-not-linear
+theorem eq_zero_of_conj_invariant {R A M : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module R M]
+    (f : A →ₗ[R] M) (s t : A) (a b : R) (hs : s * s = a • s + b • 1)
+    (hspan : Submodule.span R ({1, s, t, s * t, t * s, s * t * s} : Set A) = ⊤)
+    (h : ∀ x ∈ ({1, s, t, s * t, t * s} : Set A), f x = 0) (hconj : f (s * t * s) = f (s * s * t)) : f = 0 := by
+  refine LinearMap.ext_on hspan fun x hx => ?_
+  have h1 : f (s * t * s) = 0 := by
+    rw [hconj, hs, add_mul, smul_mul_assoc, smul_mul_assoc, one_mul, map_add, map_smul, map_smul, h (s * t) (by simp),
+      h t (by simp), smul_zero, smul_zero, add_zero]
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact h _ (by simp)
+  · exact h _ (by simp)
+  · exact h _ (by simp)
+  · exact h _ (by simp)
+  · exact h _ (by simp)
+  · exact h1
 
 open QOU.Photon in
 /-- The photon lies in the `R`-span of its four support words

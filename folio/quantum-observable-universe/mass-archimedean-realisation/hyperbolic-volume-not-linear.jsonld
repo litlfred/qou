@@ -25,7 +25,7 @@
     "hyperbolic-volume",
     "figure-eight-knot"
   ],
-  "leanRef": "qou:QOU.Photon.linearVol_eq_zero_of_mem_span",
+  "leanRef": "qou:QOU.Photon.eq_zero_of_conj_invariant",
   "text": "hyperbolic-volume-not-linear.md",
   "leanSource": "hyperbolic-volume-not-linear.lean",
   "provenance": "authored"
