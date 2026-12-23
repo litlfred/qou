@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/q-beta-c-k-recursion-from-habiro-q-difference",
-    "path": "folio/quantum-observable-universe/mass-theory/q-beta-c-k-recursion-from-habiro-q-difference"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

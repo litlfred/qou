@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/z-habiro-ring",
-    "path": "folio/quantum-observable-universe/mass-theory/z-habiro-ring"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/z-habiro-ring",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/z-habiro-ring"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

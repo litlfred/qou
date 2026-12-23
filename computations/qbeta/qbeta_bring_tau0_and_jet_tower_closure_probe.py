@@ -124,8 +124,8 @@ _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
 from certified_roots import bracket_real_root  # noqa: E402  (certified roots, bean qou-0png)
 from flint import acb, arb  # noqa: E402
 
-mp.mp.dps = 40
-Q0 = q_at(mp.mp.dps)
+with mp.workdps(max(40, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
 J_TAU0 = Fraction(-25, 2)
 J_5TAU0 = Fraction(-5 * 29 ** 3, 32)
 
@@ -170,6 +170,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" branch 3 closure: tau_0 is not CM, and the jet tower is blind to decay")
