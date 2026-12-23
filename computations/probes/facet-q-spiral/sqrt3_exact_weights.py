@@ -39,14 +39,15 @@ import mpmath as mp, pathlib
 src = (pathlib.Path(__file__).resolve().parents[1]/'facet-subdivision'/'sqrt3_tet_probe.py').read_text()
 src = src.replace("(('v', v, f), a_vg, a_fg, a_vf), (('v', v, g), a_vf, a_fg, a_vg)",
                   "(('v', v, f), a_vf, a_fg, a_vg), (('v', v, g), a_vg, a_fg, a_vf)").split("for qv in ['1', '1.1', '2', '4']:")[0]
-ns = {}; exec(compile(src, 'fixed', 'exec'), ns); mp.mp.dps = 60
-worst = 0
-for qv in ['1/5', '7/10', '11/10', '3/2', '2', '3', '10']:
-    qq = sp.Rational(qv); mesh = ns['run'](mp.mpf(qq.p)/qq.q, 'q-barycentre')
-    mn = mesh[0]
-    ex = min(sp.N((e/r).subs(q, qq), 60) for e in closed.values())
-    res = abs(mn - mp.mpf(str(ex))); worst = max(worst, res)
-    print(f"q={qv}: corrected mesh min {mp.nstr(mn, 20)}  exact min {sp.N(ex, 20)}  residual {mp.nstr(res, 5)}")
-print("worst residual", mp.nstr(worst, 5))
+ns = {}; exec(compile(src, 'fixed', 'exec'), ns)
+with mp.workdps(max(60, mp.mp.dps)):
+    worst = 0
+    for qv in ['1/5', '7/10', '11/10', '3/2', '2', '3', '10']:
+        qq = sp.Rational(qv); mesh = ns['run'](mp.mpf(qq.p)/qq.q, 'q-barycentre')
+        mn = mesh[0]
+        ex = min(sp.N((e/r).subs(q, qq), 60) for e in closed.values())
+        res = abs(mn - mp.mpf(str(ex))); worst = max(worst, res)
+        print(f"q={qv}: corrected mesh min {mp.nstr(mn, 20)}  exact min {sp.N(ex, 20)}  residual {mp.nstr(res, 5)}")
+    print("worst residual", mp.nstr(worst, 5))
 print("OUTCOME: preregistered F2/F3 FAIL (they were built on the mislabelled probe); F1 holds; every weight is r^-1 times")
 print("a positive monomial in q, so the flipped mesh is positive (intrinsically Delaunay) for every q > 0.")

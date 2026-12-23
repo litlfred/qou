@@ -187,8 +187,8 @@ def main() -> int:
     print("=" * 74)
     print(" θ_λ magnitude — derive-or-refute (formalize-first invariant + kernel)")
     print("=" * 74)
-    print(f"  q₀ = {float(q0):.8f}   ℏ_q = {float(HBAR_Q):.8f}   "
-          f"m_e = {float(M_E):.6f} MeV   μ₀ = {float(MU_0):.6f} MeV")
+    print(f"  q₀ = {mp.nstr(q0, 10)}   ℏ_q = {mp.nstr(HBAR_Q, 10)}   "
+          f"m_e = {mp.nstr(M_E, 8)} MeV   μ₀ = {mp.nstr(MU_0, 8)} MeV")
 
     # ── 1. Required amplifications κ per observable, per weighting ──────
     required: dict[str, dict[str, str]] = {}
@@ -204,7 +204,7 @@ def main() -> int:
         required[w]["_dS_mirror"] = mp.nstr(dS_mirror, 10)
         print(f"\n  required 𝒜 (weighting w = {w}):")
         for k in ["D", "T", "3He", "4He", "mirror"]:
-            print(f"    {k:>7s}  𝒜_req = {float(kap[k]):>10.3f}")
+            print(f"    {k:>7s}  𝒜_req = {mp.nstr(kap[k], 7):>10s}")
 
     # ── 1b. The "~270×" convention family (mirror only, documentation) ──
     yT = {r["key"]: r for r in rows["T"]}
@@ -227,7 +227,7 @@ def main() -> int:
         amp = SPLIT_AME / abs(me * s)
         mirror_family[name] = {"m_e_S_MeV": mp.nstr(me * s, 8),
                                "amplification_needed": mp.nstr(amp, 8)}
-        print(f"    {name:<26s} m_e·S = {float(me*s):+.6f} MeV   needs ×{float(amp):.1f}")
+        print(f"    {name:<26s} m_e·S = {mp.nstr(me*s, 7)} MeV   needs ×{mp.nstr(amp, 5)}")
 
     # ── 2. INVARIANT I1 — uniform-𝒜 prune (cross-observable rigidity) ───
     prune = {}
@@ -238,8 +238,8 @@ def main() -> int:
         prune[w] = {"dispersion_max_over_min": mp.nstr(disp, 8),
                     "band_allowed": mp.nstr(1 + 2 * INTER_SCHEME_BAND, 4),
                     "uniform_class_refuted": bool(disp > 1 + 2 * INTER_SCHEME_BAND)}
-        print(f"    w = {w:<6s}: dispersion max/min = {float(disp):8.2f}   "
-              f"(band allows ≤ {float(1 + 2*INTER_SCHEME_BAND):.2f})  "
+        print(f"    w = {w:<6s}: dispersion max/min = {mp.nstr(disp, 5):>8s}   "
+              f"(band allows ≤ {mp.nstr(1 + 2*INTER_SCHEME_BAND, 4)})  "
               f"→ {'REFUTED (scope-(a))' if prune[w]['uniform_class_refuted'] else 'compatible'}")
 
     # ── 3. Candidate table — derived constants vs required 𝒜's ─────────
@@ -285,12 +285,12 @@ def main() -> int:
         n_match_all += int(matches_all)
         cand_table[name] = {"value": mp.nstr(val, 10), "structural_tie": tie,
                             "matches": matches, "matches_all_observables": matches_all}
-        print(f"    {name:<20s} {float(val):>10.3f}   {matches if matches else '—'}")
+        print(f"    {name:<20s} {mp.nstr(val, 7):>10s}   {matches if matches else '—'}")
 
     # Guarded datum (anti-fit): κ_D(y·dim) vs [3]_q!
     guard = abs(kappas["y_dim"]["D"] / qfact(3) - 1)
-    print(f"\n  GUARDED DATUM: 𝒜_req(D, y·dim) = {float(kappas['y_dim']['D']):.4f} "
-          f"vs [3]_q! = {float(qfact(3)):.4f}  (rel diff {float(guard)*100:.2f} %) — "
+    print(f"\n  GUARDED DATUM: 𝒜_req(D, y·dim) = {mp.nstr(kappas['y_dim']['D'], 6)} "
+          f"vs [3]_q! = {mp.nstr(qfact(3), 6)}  (rel diff {mp.nstr(guard*100, 4)} %) — "
           f"single-observable near-match, breaks at A≥3; datum only, NOT a closure.")
 
     # ── 3b. GUARDED PATTERN — the required 𝒜 is GEOMETRIC in A ─────────
@@ -317,10 +317,10 @@ def main() -> int:
     }
     print("\n  GUARDED PATTERN — per-added-nucleon amplification ratio (w = y·dim):")
     for k, v in steps.items():
-        print(f"    𝒜({k}) = {float(v):.4f}")
+        print(f"    𝒜({k}) = {mp.nstr(v, 6)}")
     print("    degenerate identification candidates (all inside the ±3 % scatter):")
     for k, v in ratio_candidates.items():
-        print(f"      {k:<18s} = {float(v):.4f}")
+        print(f"      {k:<18s} = {mp.nstr(v, 6)}")
     # Composite guarded formula (post-hoc selection — DATUM ONLY):
     #   𝒜(A) = [3]_q! · (e^{Vol(𝓑₃)/2π})^{A−2}
     r_kash = mp.e ** (VOL_K["3He"] / (2 * mp.pi))
@@ -332,13 +332,13 @@ def main() -> int:
         rel = pred / kd[a] - 1
         composite[a] = {"A": A_of[a], "pred": mp.nstr(pred, 8),
                         "required": mp.nstr(kd[a], 8), "rel_diff": mp.nstr(rel, 6)}
-        print(f"      {a:>4s}  pred = {float(pred):>8.3f}   req = {float(kd[a]):>8.3f}"
-              f"   ({float(rel)*100:+.2f} %)")
+        print(f"      {a:>4s}  pred = {mp.nstr(pred, 6):>8s}   req = {mp.nstr(kd[a], 6):>8s}"
+              f"   ({mp.nstr(rel*100, 4)} %)")
     # its mirror check (differences amplify the absolute residuals):
     split_comp = (qfact(3) * r_kash) * M_E * (sum_w(rows["T"], "y_dim")
                                               - sum_w(rows["3He"], "y_dim"))
-    print(f"      mirror split pred = {float(split_comp):.4f} MeV vs "
-          f"{float(SPLIT_AME):.4f}  ({float(split_comp/SPLIT_AME-1)*100:+.1f} %) — "
+    print(f"      mirror split pred = {mp.nstr(split_comp, 6)} MeV vs "
+          f"{mp.nstr(SPLIT_AME, 6)}  ({mp.nstr((split_comp/SPLIT_AME-1)*100, 4)} %) — "
           f"the difference does NOT close; absolutes-only pattern.")
     composite["mirror"] = {"split_pred_MeV": mp.nstr(split_comp, 8),
                            "split_AME_MeV": mp.nstr(SPLIT_AME, 8),
@@ -356,8 +356,8 @@ def main() -> int:
         kernel_res[a] = {"B_pred_MeV": mp.nstr(B_pred, 10),
                          "B_AME_MeV": mp.nstr(B_AME[a], 10),
                          "rel_err": mp.nstr(rel, 8)}
-        print(f"    {a:>4s}  B_pred = {float(B_pred):>14.3f} MeV   "
-              f"B_AME = {float(B_AME[a]):>8.3f}   rel = {float(rel)*100:+.1f} %")
+        print(f"    {a:>4s}  B_pred = {mp.nstr(B_pred, 8):>14s} MeV   "
+              f"B_AME = {mp.nstr(B_AME[a], 6):>8s}   rel = {mp.nstr(rel*100, 5)} %")
     # mirror under the kernel
     SkT = sum(r["y"] * r["dim"] * mp.e ** (VOL_K['T'] * color_N(r["partition"]) / (2 * mp.pi))
               * r["abs_dtheta"] for r in rows["T"])
@@ -367,8 +367,8 @@ def main() -> int:
     kernel_res["mirror"] = {"split_pred_MeV": mp.nstr(mir_pred, 10),
                             "split_AME_MeV": mp.nstr(SPLIT_AME, 10),
                             "rel_err": mp.nstr((mir_pred - SPLIT_AME) / SPLIT_AME, 8)}
-    print(f"    mirror  split_pred = {float(mir_pred):>10.3f} MeV   "
-          f"AME = {float(SPLIT_AME):.4f}   rel = {float((mir_pred-SPLIT_AME)/SPLIT_AME)*100:+.1f} %")
+    print(f"    mirror  split_pred = {mp.nstr(mir_pred, 7):>10s} MeV   "
+          f"AME = {mp.nstr(SPLIT_AME, 6)}   rel = {mp.nstr((mir_pred-SPLIT_AME)/SPLIT_AME*100, 5)} %")
     d_rel = abs(mp.mpf(kernel_res["D"]["rel_err"]))
     kernel_refuted = bool(d_rel > INTER_SCHEME_BAND)
     print(f"    → deuteron consistency band ±9 %: "
@@ -421,13 +421,13 @@ def main() -> int:
     wb.add_assertion(
         "deuteron_bare_kappa_reproduced",
         computed=kappas["y_dim"]["D"],
-        expected=6.0426, tolerance=0.01,
+        expected=mp.mpf("6.0426"), tolerance=0.01,
         source="B_D/(m_e·Σ y·dim·|Δθ|) from cached canonical witnesses "
                "(matches binding-a3plus-full-theta-assembly rho_need/m_e)")
     wb.add_assertion(
         "I1_uniform_scale_dispersion_y_dim",
         computed=mp.mpf(prune["y_dim"]["dispersion_max_over_min"]),
-        expected=10.4, tolerance=1.0,
+        expected=mp.mpf("10.4"), tolerance=1.0,
         source="max/min of required 𝒜 across {D,T,³He,⁴He,mirror}, w=y·dim — "
                "≫ 1.18 band ⇒ scalar-𝒜 sub-class refuted (scope-(a))")
     wb.add_assertion(
@@ -438,7 +438,7 @@ def main() -> int:
     wb.add_assertion(
         "geometric_in_A_pattern_ratio_scatter",
         computed=max(steps.values()) / min(steps.values()),
-        expected=1.06, tolerance=0.05,
+        expected=mp.mpf("1.06"), tolerance=0.05,
         source="per-added-nucleon 𝒜 ratios (3.14–3.32) agree within ~6 % — "
                "the geometric-extensivity CONSTRAINT (guarded; identification "
                "of the ratio constant is degenerate)")

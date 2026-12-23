@@ -430,7 +430,11 @@ def _self_check() -> int:
     )
     from markov_trace_canonical import tr_M_element, H_SYMB as h_sym
 
-    mp.mp.dps = 50
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _self_check_body(mp, sp, Q_50_DIGIT_STR, SymbolicHeckeElement, q_sym, z_sym, tr_M_element, h_sym)
+
+
+def _self_check_body(mp, sp, Q_50_DIGIT_STR, SymbolicHeckeElement, q_sym, z_sym, tr_M_element, h_sym):
     q_mp = mp.mpf(Q_50_DIGIT_STR)
     z_mp = q_mp**3 / (q_mp**2 + 1)
     h_mp = q_mp - 1 / q_mp

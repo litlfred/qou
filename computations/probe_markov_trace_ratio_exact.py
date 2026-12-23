@@ -63,8 +63,8 @@ from qou_substrate import WitnessBuilder  # noqa: E402
 from qou_substrate.precision import COMPUTE_DPS, OUTPUT_DPS  # noqa: E402
 
 # 50-dps compute floor + guard digits.
-mp.mp.dps = COMPUTE_DPS + 15
-TOL = mp.mpf("1e-25")  # the compute-author 50-dps cross-check bar
+with mp.workdps(max(COMPUTE_DPS + 15, mp.mp.dps)):
+    TOL = mp.mpf("1e-25")  # the compute-author 50-dps cross-check bar
 
 
 def _sqrt(q):
@@ -101,6 +101,11 @@ def markov_z_h(q):
 
 
 def main() -> int:
+    with mp.workdps(max(COMPUTE_DPS + 15, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(Q_50_DIGIT_STR)
     z, h = markov_z_h(q0)
 

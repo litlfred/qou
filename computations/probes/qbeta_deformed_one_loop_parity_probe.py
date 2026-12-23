@@ -67,11 +67,11 @@ from mpmath import mp, mpf, mpc, log, exp, sqrt, pi, polylog, im, re, arg, fabs,
 # stay counted by the raw-float64 ratchet. Bean qou-9tqx.
 from qou_substrate.witness import declared_tolerance as _tol  # noqa: E402
 
-mp.dps = 60
 
-I = mpc(0, 1)
-TWO_PI_I = 2 * pi * I
-OMEGA = exp(I * pi / 3)  # complete-structure shape z1 = z2 = e^{i pi/3}
+with mp.workdps(max(60, mp.dps)):
+    I = mpc(0, 1)
+    TWO_PI_I = 2 * pi * I
+    OMEGA = exp(I * pi / 3)  # complete-structure shape z1 = z2 = e^{i pi/3}
 
 NDIG = 45  # digits to print / serialize
 
@@ -100,7 +100,9 @@ def jacobian(z1, z2):
     return j11, j12, j21, j22
 
 
-def newton_solve(u, z1, z2, tol=mpf("1e-55"), maxit=60):
+def newton_solve(u, z1, z2, tol=None, maxit=60):
+    if tol is None:
+        tol = mpf("1e-55")
     for _ in range(maxit):
         f1, f2 = F(z1, z2, u)
         if fabs(f1) < tol and fabs(f2) < tol:
@@ -333,6 +335,11 @@ def taylor_analysis(s=mpf("1e-5"), deg=11):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     out = {
         "manifold": "4_1 (m004), 2 ideal tetrahedra",
         "precision_dps": mp.dps,

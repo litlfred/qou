@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """85-dps SymPy + mpmath Zero-Fit Probe for `qou-7g4i` (`V^3` Bond Deficit) & `qou-frso` (Ribbon/Belt Spin-Orbit Scale).
 
-Unifies and audits with zero fitted parameters (`free_parameters = 0`, `mp.mp.dps = 85`, zero `float64`,
+Unifies and audits with zero fitted parameters (`free_parameters = 0`, 85-dps working precision, zero `float64`,
 `q0_comparison` at both proton default `q_p` and muon comparison `q_mu`):
 
 1. **`qou-7g4i` — First-Principles `V^3` Bond Deficit Closed Form & `0.0021 * E` Single-Bond Cap:**
@@ -74,7 +74,6 @@ from tetrahedral_3d_electrical_stokes_binding_table_probe import (  # noqa: E402
 WORK_DPS = 85
 SER_DPS = 65
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 MAGIC_LIST = [2, 8, 20, 28, 50, 82, 126]
 MAGIC_SET = set(MAGIC_LIST)
@@ -200,7 +199,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="skip writing witness JSON")
     args = ap.parse_args()
 
-    mp.mp.dps = WORK_DPS
+    set_compute_dps(max(WORK_DPS, mp.mp.dps))
     one, two, three, four = mpf(1), mpf(2), mpf(3), mpf(4)
 
     # -----------------------------------------------------------------------
