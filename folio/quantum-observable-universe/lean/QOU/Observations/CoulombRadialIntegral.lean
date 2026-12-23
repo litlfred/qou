@@ -9,8 +9,8 @@ import Mathlib.RingTheory.Polynomial.Basic
 The averages of `1/r`, `1/r²` and `1/r³` and the density at the origin, on the bound states
 `u = r^ν e^{−pr} P(r)` of `CoulombRadialLadder`, from integration by parts alone.
 
-A *radial integral* with weight `r^a e^{−cr}` is a linear functional `J` on polynomials that kills
-every total derivative: `r^{1−1} d(r^{a+1} e^{−cr} Q)` read on `Q`, that is
+A *radial integral* with weight `r^a e^{−cr}` is an additive functional `J` on polynomials with
+`J (C s · Q) = s · J Q` that kills every total derivative: `r^{1−1} d(r^{a+1} e^{−cr} Q)` read on `Q`, that is
 `J (X Q′ + ((a+1) − cX) Q) = 0` (`IsRadialIntegral`). Over a commutative ring such a functional is
 determined by `J 1` up to powers of `c` (`IsRadialIntegral.pow_mul_apply`), and `trunc a c M` is an
 explicit one on polynomials of degree below `M`, with no division (`trunc_rule`).
@@ -38,23 +38,46 @@ variable {R : Type*} [CommRing R]
 
 theorem C_three : (C (3 : R) : R[X]) = 3 := map_ofNat C 3
 
-/-- A linear functional that behaves like `Q ↦ ∫₀^∞ r^a e^{−cr} Q(r) dr`: it kills the total
-derivative of `r^{a+1} e^{−cr} Q`. -/
-def IsRadialIntegral (a c : R) (J : R[X] →ₗ[R] R) : Prop :=
-  ∀ Q : R[X], J (X * derivative Q + (C (a + 1) - C c * X) * Q) = 0
+/-- A functional that behaves like `Q ↦ ∫₀^∞ r^a e^{−cr} Q(r) dr`: scalars come out, and it kills
+the total derivative of `r^{a+1} e^{−cr} Q`. -/
+structure IsRadialIntegral (a c : R) (J : R[X] →+ R) : Prop where
+  map_C_mul : ∀ (s : R) (Q : R[X]), J (C s * Q) = s * J Q
+  rule : ∀ Q : R[X], J (X * derivative Q + (C (a + 1) - C c * X) * Q) = 0
 
 /-- The moments: `c · J(X^{k+1}) = (a + 1 + k) · J(X^k)`. -/
-theorem IsRadialIntegral.moment {a c : R} {J : R[X] →ₗ[R] R} (hJ : IsRadialIntegral a c J)
+theorem IsRadialIntegral.moment {a c : R} {J : R[X] →+ R} (hJ : IsRadialIntegral a c J)
     (k : ℕ) : c * J (X ^ (k + 1)) = (a + 1 + k) * J (X ^ k) := by
-  have h := hJ (X ^ k)
+  have h := hJ.rule (X ^ k)
   have e : X * derivative ((X : R[X]) ^ k) + (C (a + 1) - C c * X) * X ^ k
-      = (a + 1 + k) • X ^ k - c • X ^ (k + 1) := by
+      = C (a + 1 + k) * X ^ k - C c * X ^ (k + 1) := by
     rcases k with _ | k
-    · simp [smul_eq_C_mul]
-    · simp only [derivative_X_pow, smul_eq_C_mul, C_add, C_1, map_natCast, Nat.add_sub_cancel]
+    · simp
+    · simp only [derivative_X_pow, C_add, C_1, map_natCast, Nat.add_sub_cancel]
       push_cast; ring
-  rw [e, map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul, sub_eq_zero] at h
+  rw [e, map_sub, hJ.map_C_mul, hJ.map_C_mul, sub_eq_zero] at h
   exact h.symm
+
+/-- The moments determine the rule: a functional with the Gamma recurrence is a radial integral. -/
+theorem isRadialIntegral_of_moment {a c : R} {J : R[X] →+ R}
+    (hs : ∀ (s : R) (Q : R[X]), J (C s * Q) = s * J Q)
+    (hm : ∀ k : ℕ, c * J (X ^ (k + 1)) = (a + 1 + k) * J (X ^ k)) : IsRadialIntegral a c J := by
+  refine ⟨hs, fun Q => ?_⟩
+  induction Q using Polynomial.induction_on' with
+  | add P Q hP hQ =>
+    have e : X * derivative (P + Q) + (C (a + 1) - C c * X) * (P + Q)
+        = (X * derivative P + (C (a + 1) - C c * X) * P)
+          + (X * derivative Q + (C (a + 1) - C c * X) * Q) := by rw [derivative_add]; ring
+    rw [e, map_add, hP, hQ, add_zero]
+  | monomial k q =>
+    have e : X * derivative (monomial k q) + (C (a + 1) - C c * X) * monomial k q
+        = C (q * (a + 1 + k)) * (X : R[X]) ^ k - C (q * c) * X ^ (k + 1) := by
+      rw [← C_mul_X_pow_eq_monomial, derivative_C_mul_X_pow]
+      rcases k with _ | k
+      · simp; ring
+      · simp only [C_add, C_mul, C_1, map_natCast, Nat.add_sub_cancel]
+        push_cast; ring
+    rw [e, map_sub, hs, hs]
+    linear_combination -q * hm k
 
 /-! ### The explicit functional on polynomials of bounded degree -/
 
@@ -109,7 +132,7 @@ theorem lag_map {S : Type*} [CommRing S] (f : R →+* S) (ν p : R) (n : ℕ) :
   ext k; simp [coeff_lag, lagCoeff, map_prod, map_ofNat f 2]
 
 /-- Every radial integral is `J 1` times the explicit one, up to a power of the rate. -/
-theorem IsRadialIntegral.pow_mul_apply {a c : R} {J : R[X] →ₗ[R] R}
+theorem IsRadialIntegral.pow_mul_apply {a c : R} {J : R[X] →+ R}
     (hJ : IsRadialIntegral a c J) {M : ℕ} {Q : R[X]} (hQ : Q.natDegree ≤ M) :
     c ^ M * J Q = trunc a c M Q * J 1 := by
   have hk : ∀ k, c ^ k * J (X ^ k) = (∏ j ∈ range k, (a + 1 + (j : R))) * J 1 := by
@@ -123,7 +146,7 @@ theorem IsRadialIntegral.pow_mul_apply {a c : R} {J : R[X] →ₗ[R] R}
   rw [map_sum, mul_sum, trunc, sum_mul]
   refine sum_congr rfl fun k hkM => ?_
   have hkM' : k ≤ M := Nat.lt_succ_iff.1 (mem_range.1 hkM)
-  rw [← smul_eq_C_mul, map_smul, smul_eq_mul, truncMoment]
+  rw [hJ.map_C_mul, truncMoment]
   have : c ^ M = c ^ (M - k) * c ^ k := by rw [← pow_add]; congr 1; omega
   rw [this]
   linear_combination c ^ (M - k) * Q.coeff k * hk k
@@ -131,22 +154,22 @@ theorem IsRadialIntegral.pow_mul_apply {a c : R} {J : R[X] →ₗ[R] R}
 /-! ### The relations -/
 
 /-- **Virial relation**, `b ⟨1/r⟩ = p² ⟨1⟩`, for every solution of the radial equation. -/
-theorem virial {ν p b : R} {P : R[X]} (h : RadialCoulomb ν p b P) {J : R[X] →ₗ[R] R}
+theorem virial {ν p b : R} {P : R[X]} (h : RadialCoulomb ν p b P) {J : R[X] →+ R}
     (hJ : IsRadialIntegral (2 * ν - 2) (2 * p) J) :
     2 * (b * J (X * P ^ 2)) = 2 * (p ^ 2 * J (X ^ 2 * P ^ 2)) := by
-  have key := hJ (theta ν p P ^ 2
+  have key := hJ.rule (theta ν p P ^ 2
     - (C (ν * (ν - 1)) - 2 * C b * X + C p ^ 2 * X ^ 2) * P ^ 2 - P * theta ν p P)
   have e : X * derivative (theta ν p P ^ 2
         - (C (ν * (ν - 1)) - 2 * C b * X + C p ^ 2 * X ^ 2) * P ^ 2 - P * theta ν p P)
       + (C (2 * ν - 2 + 1) - C (2 * p) * X) * (theta ν p P ^ 2
         - (C (ν * (ν - 1)) - 2 * C b * X + C p ^ 2 * X ^ 2) * P ^ 2 - P * theta ν p P)
-      = (2 * b) • (X * P ^ 2) - (2 * p ^ 2) • (X ^ 2 * P ^ 2) := by
+      = C (2 * b) * (X * P ^ 2) - C (2 * p ^ 2) * (X ^ 2 * P ^ 2) := by
     rw [RadialCoulomb] at h
     have hT : X * derivative (theta ν p P)
         = theta ν p (theta ν p P) - (C ν - C p * X) * theta ν p P := X_mul_derivative _ _ _
     have hP : X * derivative P = theta ν p P - (C ν - C p * X) * P := X_mul_derivative _ _ _
     simp only [derivative_sub, derivative_mul, derivative_pow, derivative_add, derivative_X,
-      derivative_C, derivative_one, derivative_ofNat, smul_eq_C_mul, C_mul, C_sub, C_add, C_1, C_two, C_pow,
+      derivative_C, derivative_one, derivative_ofNat, C_mul, C_sub, C_add, C_1, C_two, C_pow,
       Nat.cast_ofNat] at h ⊢
     generalize theta ν p (theta ν p P) = TT at *
     generalize theta ν p P = T at *
@@ -155,27 +178,27 @@ theorem virial {ν p b : R} {P : R[X]} (h : RadialCoulomb ν p b P) {J : R[X] �
     linear_combination (2 * T - P) * hT
       + (-(2 * (C ν * (C ν - 1) - 2 * C b * X + C p ^ 2 * X ^ 2) * P) - T) * hP
       + (2 * T - P) * h
-  rw [e, map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul, sub_eq_zero] at key
+  rw [e, map_sub, hJ.map_C_mul, hJ.map_C_mul, sub_eq_zero] at key
   linear_combination key
 
 /-- **`⟨1/r³⟩` from `⟨1/r²⟩`**: `ν(ν − 1) ⟨1/r³⟩ = b ⟨1/r²⟩`, for every solution. Here `K` has
 weight `2ν − 3`, so `K (P²)` is `∫ u²/r³` and `K (X P²)` is `∫ u²/r²`. -/
-theorem inverse_cube {ν p b : R} {P : R[X]} (h : RadialCoulomb ν p b P) {K : R[X] →ₗ[R] R}
+theorem inverse_cube {ν p b : R} {P : R[X]} (h : RadialCoulomb ν p b P) {K : R[X] →+ R}
     (hK : IsRadialIntegral (2 * ν - 3) (2 * p) K) :
     2 * (ν * (ν - 1) * K (P ^ 2)) = 2 * (b * K (X * P ^ 2)) := by
-  have key := hK (theta ν p P ^ 2
+  have key := hK.rule (theta ν p P ^ 2
     - (C (ν * (ν - 1)) - 2 * C b * X + C p ^ 2 * X ^ 2) * P ^ 2)
   have e : X * derivative (theta ν p P ^ 2
         - (C (ν * (ν - 1)) - 2 * C b * X + C p ^ 2 * X ^ 2) * P ^ 2)
       + (C (2 * ν - 3 + 1) - C (2 * p) * X) * (theta ν p P ^ 2
         - (C (ν * (ν - 1)) - 2 * C b * X + C p ^ 2 * X ^ 2) * P ^ 2)
-      = (2 * (ν * (ν - 1))) • P ^ 2 - (2 * b) • (X * P ^ 2) := by
+      = C (2 * (ν * (ν - 1))) * P ^ 2 - C (2 * b) * (X * P ^ 2) := by
     rw [RadialCoulomb] at h
     have hT : X * derivative (theta ν p P)
         = theta ν p (theta ν p P) - (C ν - C p * X) * theta ν p P := X_mul_derivative _ _ _
     have hP : X * derivative P = theta ν p P - (C ν - C p * X) * P := X_mul_derivative _ _ _
     simp only [derivative_sub, derivative_mul, derivative_pow, derivative_add, derivative_X,
-      derivative_C, derivative_one, derivative_ofNat, smul_eq_C_mul, C_mul, C_sub, C_add, C_1, C_two, C_three,
+      derivative_C, derivative_one, derivative_ofNat, C_mul, C_sub, C_add, C_1, C_two, C_three,
       Nat.cast_ofNat] at h ⊢
     generalize theta ν p (theta ν p P) = TT at *
     generalize theta ν p P = T at *
@@ -184,7 +207,7 @@ theorem inverse_cube {ν p b : R} {P : R[X]} (h : RadialCoulomb ν p b P) {K : R
     linear_combination (2 * T) * hT
       + (-(2 * (C ν * (C ν - 1) - 2 * C b * X + C p ^ 2 * X ^ 2) * P)) * hP
       + (2 * T) * h
-  rw [e, map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul, sub_eq_zero] at key
+  rw [e, map_sub, hK.map_C_mul, hK.map_C_mul, sub_eq_zero] at key
   linear_combination key
 
 /-- The Wronskian of two solutions with one rate `p`, as a total derivative. -/
@@ -279,7 +302,7 @@ theorem hfDefect_eq_zero (ν ν' p : R) (n : ℕ) : hfDefect ν ν' p n = 0 := b
 
 /-- **`⟨1/r²⟩` from `⟨1/r⟩`** (Hellmann–Feynman in the orbital number, proved):
 `(2ν − 1) ⟨1/r²⟩ = 2p ⟨1/r⟩` on the state `lag ν p n`, when `2p` is not a zero divisor. -/
-theorem inverse_square {ν p : R} (n : ℕ) (hp : 2 * p ∈ nonZeroDivisors R) {J : R[X] →ₗ[R] R}
+theorem inverse_square {ν p : R} (n : ℕ) (hp : 2 * p ∈ nonZeroDivisors R) {J : R[X] →+ R}
     (hJ : IsRadialIntegral (2 * ν - 2) (2 * p) J) :
     (2 * ν - 1) * J (lag ν p n ^ 2) = 2 * p * J (X * lag ν p n ^ 2) := by
   have h0 := hfDefect_eq_zero ν ν p n
@@ -297,16 +320,16 @@ theorem inverse_square {ν p : R} (n : ℕ) (hp : 2 * p ∈ nonZeroDivisors R) {
   rw [h0, zero_mul] at h3
   have h4 := (mul_left_mem_nonZeroDivisors_eq_zero_iff (pow_mem hp _)).1 h3
   have e : (C (2 * ν - 1) - 2 * C p * X) * (lag ν p n * lag ν p n)
-      = (2 * ν - 1) • lag ν p n ^ 2 - (2 * p) • (X * lag ν p n ^ 2) := by
-    simp only [smul_eq_C_mul, C_mul, C_two]; ring
-  rw [e, map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul, sub_eq_zero] at h4
+      = C (2 * ν - 1) * lag ν p n ^ 2 - C (2 * p) * (X * lag ν p n ^ 2) := by
+    simp only [C_mul, C_two]; ring
+  rw [e, map_sub, hJ.map_C_mul, hJ.map_C_mul, sub_eq_zero] at h4
   exact h4
 
 /-- **The Hellmann–Feynman value**: `(2ν − 1) (n + ν) ⟨1/r²⟩ = 2p² ⟨1⟩`. With `p = b/(n + ν)` this
 is `⟨1/r²⟩ = 2b²/((2ν − 1) N³)`, `N = n + ν`, the premise of
 `LambPrefactorFromLadder.invRSq_of_hellmannFeynman`. -/
 theorem inverse_square_value {ν p : R} (n : ℕ) (hp : 2 * p ∈ nonZeroDivisors R)
-    {J : R[X] →ₗ[R] R} (hJ : IsRadialIntegral (2 * ν - 2) (2 * p) J) :
+    {J : R[X] →+ R} (hJ : IsRadialIntegral (2 * ν - 2) (2 * p) J) :
     (2 * ν - 1) * (n + ν) * J (lag ν p n ^ 2) = 2 * p ^ 2 * J (X ^ 2 * lag ν p n ^ 2) := by
   have h1 := inverse_square n hp hJ
   have h2 := virial (radialCoulomb_lag ν p n) hJ

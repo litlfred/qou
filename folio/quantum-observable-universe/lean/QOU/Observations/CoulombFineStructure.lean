@@ -36,17 +36,19 @@ def shift8 (b p s A₀ A₁ A₂ A₃ D : R) : R :=
   -(4 * b ^ 2 * A₂ - 4 * p ^ 2 * b * A₁ + p ^ 4 * A₀) + 2 * b * s * A₃ + b * D
 
 /-- A radial integral of weight `a` read on `X · Q` has weight `a + 1`. -/
-theorem IsRadialIntegral.comp_X {a c : R} {K : R[X] →ₗ[R] R} (hK : IsRadialIntegral a c K) :
-    IsRadialIntegral (a + 1) c (K ∘ₗ LinearMap.mulLeft R X) := by
-  intro Q
+theorem IsRadialIntegral.comp_X {a c : R} {K : R[X] →+ R} (hK : IsRadialIntegral a c K) :
+    IsRadialIntegral (a + 1) c (K.comp (AddMonoidHom.mulLeft X)) := by
+  refine ⟨fun s Q => ?_, fun Q => ?_⟩
+  · rw [AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, AddMonoidHom.coe_mulLeft, ← hK.map_C_mul]
+    congr 1; ring
   have e : X * (X * derivative Q + (C (a + 1 + 1) - C c * X) * Q)
       = X * derivative (X * Q) + (C (a + 1) - C c * X) * (X * Q) := by
     simp only [derivative_mul, derivative_X, C_add, C_1]; ring
-  rw [LinearMap.comp_apply, LinearMap.mulLeft_apply, e, hK]
+  rw [AddMonoidHom.comp_apply, AddMonoidHom.coe_mulLeft, e, hK.rule]
 
 section Orbital
 
-variable {p : R} (n ℓ : ℕ) {K : R[X] →ₗ[R] R}
+variable {p : R} (n ℓ : ℕ) {K : R[X] →+ R}
 
 /-- The averages of `lag (ℓ + 1) p n`, from one functional `K` of weight `2ν − 3`. -/
 theorem averages (hp : 2 * p ∈ nonZeroDivisors R)
@@ -57,12 +59,12 @@ theorem averages (hp : 2 * p ∈ nonZeroDivisors R)
         = 2 * p ^ 2 * K (X * (X ^ 2 * lag ((ℓ : R) + 1) p n ^ 2)))
     ∧ (2 * (((ℓ : R) + 1) * ℓ * K (lag ((ℓ : R) + 1) p n ^ 2))
         = 2 * (p * (n + (ℓ + 1)) * K (X * lag ((ℓ : R) + 1) p n ^ 2))) := by
-  have hJ : IsRadialIntegral (2 * ((ℓ : R) + 1) - 2) (2 * p) (K ∘ₗ LinearMap.mulLeft R X) := by
+  have hJ : IsRadialIntegral (2 * ((ℓ : R) + 1) - 2) (2 * p) (K.comp (AddMonoidHom.mulLeft X)) := by
     convert hK.comp_X using 1; ring
   have hv := virial (radialCoulomb_lag ((ℓ : R) + 1) p n) hJ
   have hs := inverse_square_value n hp hJ
   have hc := inverse_cube (radialCoulomb_lag ((ℓ : R) + 1) p n) hK
-  simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply] at hv hs
+  simp only [AddMonoidHom.comp_apply, AddMonoidHom.coe_mulLeft] at hv hs
   refine ⟨?_, hs, by linear_combination hc⟩
   have h2 : (2 : R) ∈ nonZeroDivisors R := (mul_mem_nonZeroDivisors.1 hp).1
   exact (mul_cancel_left_mem_nonZeroDivisors h2).1 hv
@@ -98,7 +100,7 @@ end Orbital
 
 /-- **`ℓ = 0`, `j = ½`**: the contact term takes the place of the spin–orbit term, and the formula is
 the same with `j + ½ = 1`. -/
-theorem shift_S {p : R} (n : ℕ) (hp : 2 * p ∈ nonZeroDivisors R) {J : R[X] →ₗ[R] R}
+theorem shift_S {p : R} (n : ℕ) (hp : 2 * p ∈ nonZeroDivisors R) {J : R[X] →+ R}
     (hJ : IsBoundaryIntegral (2 * p) J) (A₃ : R) :
     shift8 (p * (n + 1)) p 0 (J (X ^ 2 * lag 1 p n ^ 2)) (J (X * lag 1 p n ^ 2))
         (J (lag 1 p n ^ 2)) A₃ ((lag 1 p n).coeff 0 ^ 2)
@@ -115,7 +117,7 @@ theorem shift_S {p : R} (n : ℕ) (hp : 2 * p ∈ nonZeroDivisors R) {J : R[X] �
 /-- **The `j` degeneracy.** The state `(ℓ, j = ℓ + ½)` of radial degree `n + 1` and the state
 `(ℓ + 1, j = ℓ + ½)` of radial degree `n` have the same `N = n + ℓ + 2`; when both are normalised
 their shifts agree, up to the common factor `j + ½ = ℓ + 1`. -/
-theorem degenerate {p : R} (n ℓ : ℕ) (hp : 2 * p ∈ nonZeroDivisors R) {K K' : R[X] →ₗ[R] R}
+theorem degenerate {p : R} (n ℓ : ℕ) (hp : 2 * p ∈ nonZeroDivisors R) {K K' : R[X] →+ R}
     (hK : IsRadialIntegral (2 * ((ℓ : R) + 1) - 3) (2 * p) K)
     (hK' : IsRadialIntegral (2 * (((ℓ + 1 : ℕ) : R) + 1) - 3) (2 * p) K')
     (h : K (X * (X ^ 2 * lag ((ℓ : R) + 1) p (n + 1) ^ 2)) = 1)
