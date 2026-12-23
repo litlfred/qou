@@ -58,10 +58,10 @@
     }
   ],
   "scriptFile": "weak_scale_crossing_count_nv_probe.py",
-  "scriptHash": "bbddaf05b6b7",
-  "scriptCommitSha": "9a5f460939667ad6740f51fc28c19cdbdfb6a017",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+  "scriptHash": "3fd157d69b2e",
+  "scriptCommitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
+  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
   "engine": "python",
-  "computedAt": "2026-12-22T19:01:30.537769+00:00",
+  "computedAt": "2026-12-23T00:08:02.673057+00:00",
   "durationMs": 0
 }

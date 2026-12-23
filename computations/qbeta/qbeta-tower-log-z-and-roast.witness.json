@@ -243,13 +243,13 @@
     ]
   },
   "provenance": {
-    "headSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+    "headSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
     "producer": "computations/qbeta/qbeta_tower_log_z_and_roast_probe.py",
-    "elapsed_sec": 2.742
+    "elapsed_sec": 4.244
   },
   "engine": "python",
-  "computedAt": "2026-12-22T19:01:24.294491+00:00",
+  "computedAt": "2026-12-23T00:07:55.542148+00:00",
   "scriptFile": "qbeta_tower_log_z_and_roast_probe.py",
-  "scriptHash": "e61219820fe8",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "7f8ac89ec221",
+  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63"
 }

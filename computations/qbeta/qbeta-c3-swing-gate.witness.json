@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T20:17:21.706553+00:00",
-  "commitSha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T00:07:44.444693+00:00",
+  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
   "assertions": [
     {
       "name": "swing_matches_o2",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 48,
   "computation": "qbeta-c3-swing-gate",
   "scriptFile": "qbeta_c3_swing_gate_probe.py",
-  "scriptHash": "6bc7dd29309a",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "441aedae8068",
+  "scriptCommitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

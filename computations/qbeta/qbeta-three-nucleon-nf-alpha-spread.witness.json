@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath+pyhecke",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T16:50:28.064577+00:00",
-  "commitSha": "65ef104c9fd87ac424a83f90b6f335e11dd39fe4",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:07:50.339963+00:00",
+  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
   "assertions": [
     {
       "name": "three_builders_give_three_distinct_alphas",
@@ -63,8 +63,8 @@
   "durationMs": 0,
   "computation": "qbeta-three-nucleon-nf-alpha-spread",
   "scriptFile": "qbeta_three_nucleon_nf_alpha_spread_probe.py",
-  "scriptHash": "7ad3c1f839c0",
-  "scriptCommitSha": "8dcff9fff7f4bde9ca4ee313fab4917932547558",
+  "scriptHash": "004976ad1aa2",
+  "scriptCommitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -72,14 +72,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

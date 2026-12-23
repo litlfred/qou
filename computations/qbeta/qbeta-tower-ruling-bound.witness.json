@@ -113,12 +113,13 @@
     "scale_freedom_pct": "0.9914519137"
   },
   "provenance": {
-    "headSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+    "headSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
     "producer": "computations/qbeta/qbeta_tower_ruling_bound_probe.py",
-    "elapsed_s": 0.195
+    "elapsed_s": 0.655
   },
   "engine": "python",
+  "computedAt": "2026-12-23T00:07:57.028607+00:00",
   "scriptFile": "qbeta_tower_ruling_bound_probe.py",
-  "scriptHash": "760038e7dce4",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
+  "scriptHash": "155be15e1f9a",
+  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63"
 }
