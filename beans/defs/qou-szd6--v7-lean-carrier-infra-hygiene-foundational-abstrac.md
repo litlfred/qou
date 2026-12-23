@@ -2,7 +2,7 @@
 # qou-szd6
 $schema: bean/1.0.0
 title: 'V7 Lean carrier + infra hygiene (foundational): abstract keystone carriers (#3773), de-fabricate vacuous carriers (#3793 needs reconcile vs current main), sign audit (#4054). Formalization spine + olean cone growth.'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -282,3 +282,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-23 17:15Z claimed (lane 1 thread, session_01Qmmkt4qaJYpd5vfkXzZ8Sg)
+Re-measuring the vacuous-carrier class on main 0581a9b2f13, then one batch per owner card.
