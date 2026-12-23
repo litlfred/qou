@@ -118,20 +118,19 @@ theorem chart_apply {e Z : ℂ} (he : normSq e = 1) {s : ℝ} (hs : 0 < s) :
   unfold chart
   simp only [hn, ofReal_inv, map_mul, conj_ofReal]
   refine Prod.ext ?_ ?_
-  · field_simp
-  · field_simp
-    linear_combination Z * h
+  · grind
+  · grind
 
 theorem exists_chart {p : E} (h : p.2 ≠ 0) :
     ∃ (e Z : ℂ) (s : ℝ), normSq e = 1 ∧ 0 < s ∧ p = (Z * e, s * e) := by
   have hn : (0 : ℝ) < ‖p.2‖ := norm_pos_iff.2 h
   have hn' : ((‖p.2‖ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hn.ne'
   have he : normSq (p.2 / ‖p.2‖) = 1 := by
-    rw [normSq_div, normSq_ofReal, normSq_eq_norm_sq]; field_simp
+    rw [normSq_div, normSq_ofReal, normSq_eq_norm_sq, ← pow_two, div_self (by positivity)]
   have h1 : conj (p.2 / (‖p.2‖ : ℂ)) * (p.2 / ‖p.2‖) = 1 := by rw [mul_comm, mul_conj, he]; simp
   refine ⟨p.2 / ‖p.2‖, p.1 * conj (p.2 / ‖p.2‖), ‖p.2‖, he, hn, Prod.ext ?_ ?_⟩
   · simp only; linear_combination (-p.1) * h1
-  · simp only; field_simp
+  · simp only; rw [mul_div_cancel₀ _ hn']
 
 /-- The coefficient of the perturbed form. -/
 def m (p : E) : ℝ := cut (normSq p.2) • (K.κ (chart p) / normSq p.2)
@@ -185,7 +184,7 @@ theorem V_apply (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) :
   · rw [cut_one (half_le h hZ).le, one_smul]
     refine Prod.ext ?_ ?_
     · simp only [Prod.fst_add]; push_cast; ring
-    · simp only [Prod.snd_add]; push_cast; field_simp; ring
+    · simp only [Prod.snd_add]; push_cast; grind
   · rw [K.Y_eq_zero hZ]
     refine Prod.ext ?_ ?_ <;> simp <;> ring
 
@@ -302,9 +301,8 @@ theorem α_apply (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) (a 
   simp only [conj_mul_unit he]
   have hs0 := hs.ne'
   rw [normSq_apply] at h
-  field_simp
   simp only [mul_im, mul_re, add_re, add_im, conj_re, conj_im, ofReal_re, ofReal_im, I_re, I_im]
-  linear_combination s ^ 2 * τ * h
+  grind
 
 /-- The value of the form on the unnormalised Reeb field. -/
 def ρ (x : ℂ × ℂ) : ℝ := 1 + (K.κ x + (conj x.2 * K.Y x).im)
@@ -320,7 +318,7 @@ theorem α_V (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) :
 
 theorem tangent_V (hs : 0 < s) :
     (conj Z * K.Y (e, Z)).re + s * (-(conj Z * K.Y (e, Z)).re / s) = 0 := by
-  field_simp; ring
+  grind
 
 /-- Away from the circle `w = 0`, the Reeb direction is `V`. -/
 theorem dForm_V (he : normSq e = 1) (hs : 0 < s) (h : normSq Z + s ^ 2 = 1) {v : E}
@@ -481,12 +479,11 @@ theorem tangent_V_all (p : E) : Tangent p (K.V p) := by
       simp only [V, chart_apply he hs, normSq_mul_unit he, ← hc]
       refine Prod.ext ?_ ?_
       · simp only [Prod.fst_add, Prod.smul_fst, real_smul]; push_cast; ring
-      · simp only [Prod.snd_add, Prod.smul_snd, real_smul]; push_cast; field_simp; ring
+      · simp only [Prod.snd_add, Prod.smul_snd, real_smul]; push_cast; grind
     rw [hV, tangent_coords he]
     have := hs.ne'
-    field_simp
     simp only [mul_im, mul_re, conj_re, conj_im, ofReal_re, ofReal_im]
-    ring
+    grind
 
 theorem tangent_R (p : E) : Tangent p (K.R p) := by
   have h := K.tangent_V_all p

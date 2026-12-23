@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Contact forms on the 3-sphere with a prescribed return map
@@ -101,7 +100,7 @@ theorem exists_coords {e : ℂ} (he : normSq e = 1) (Z : ℂ) {s : ℝ} (hs : s 
   · have : (w.re : ℂ) + I * s * (w.im / s : ℝ) = w := by
       have hs' : (s : ℂ) ≠ 0 := by exact_mod_cast hs
       push_cast
-      rw [show I * s * (w.im / s) = w.im * I by field_simp]
+      rw [show I * s * (w.im / s) = w.im * I by rw [mul_assoc, mul_div_cancel₀ _ hs', mul_comm]]
       exact re_add_im w
     simp only [this]
     rw [hw]; linear_combination (-u.2) * h

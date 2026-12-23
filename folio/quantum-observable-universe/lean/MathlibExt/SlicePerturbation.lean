@@ -76,30 +76,14 @@ theorem halfField_ham (hg : ∀ j, Good (h j)) {N : ℝ} (hN : N ≠ 0) (e Z : �
   · simp only [halfField, fderiv_ham hg, toC_re, Prod.smul_fst, Prod.fst_sum, smul_eq_mul, field, hs,
       I_re, I_im, Finset.mul_sum, Finset.sum_div]
     refine Finset.sum_congr rfl fun j _ => ?_
-    field_simp
+    grind
   · simp only [halfField, fderiv_ham hg, toC_im, Prod.smul_snd, Prod.snd_sum, smul_eq_mul, field, hs,
       one_re, one_im, Finset.mul_sum, Finset.sum_div, neg_div, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
-    field_simp
+    grind
 
 /-- The function that has to be small. -/
 def g (f : ℝ × ℝ → ℝ) (w : ℝ × ℝ) : ℝ := 2 * f w + (w.1 * (field f w).2 - w.2 * (field f w).1)
-
-theorem exists_bound {f : ℝ × ℝ → ℝ} (hf : Good f) : ∃ C, ∀ w, |g f w| ≤ C := by
-  have hd : ∀ v, Continuous fun w => fderiv ℝ f w v := fun v =>
-    (hf.1.continuous_fderiv (by simp)).clm_apply continuous_const
-  have hc : Continuous (g f) := by
-    unfold g field
-    have := hf.1.continuous
-    have h1 := hd (0, 1)
-    have h2 := hd (1, 0)
-    fun_prop
-  obtain ⟨C, hC⟩ := hf.2.isCompact.exists_bound_of_continuousOn hc.continuousOn
-  refine ⟨max C 0, fun w => ?_⟩
-  by_cases hw : w ∈ tsupport f
-  · exact (hC w hw).trans (le_max_left _ _)
-  · have h1 : fderiv ℝ f w = 0 := fderiv_of_notMem_tsupport (𝕜 := ℝ) hw
-    simp [g, field, h1, image_eq_zero_of_notMem_tsupport hw]
 
 theorem exists_bound_b (n j : ℕ) : ∃ C, ∀ e : ℂ, normSq e = 1 → |b n j e| ≤ C := by
   obtain ⟨C, hC⟩ := (isCompact_sphere (0 : ℂ) 1).exists_bound_of_continuousOn
@@ -116,6 +100,21 @@ theorem exists_radius {f : ℝ × ℝ → ℝ} (hf : Good f) : ∃ r, ∀ w, r <
 /-- **For every large scale the Hamiltonian is a perturbation.** -/
 theorem exists_perturbation (hg : ∀ j, Good (h j)) : ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →
     ∃ K : Perturbation, K.κ = ham n h N := by
+  have exists_bound : ∀ {f : ℝ × ℝ → ℝ}, Good f → ∃ C, ∀ w, |g f w| ≤ C := fun {f} hf => by
+    have hd : ∀ v, Continuous fun w => fderiv ℝ f w v := fun v =>
+      (hf.1.continuous_fderiv (by simp)).clm_apply continuous_const
+    have hc : Continuous (g f) := by
+      unfold g field
+      have := hf.1.continuous
+      have h1 := hd (0, 1)
+      have h2 := hd (1, 0)
+      fun_prop
+    obtain ⟨C, hC⟩ := hf.2.isCompact.exists_bound_of_continuousOn hc.continuousOn
+    refine ⟨max C 0, fun w => ?_⟩
+    by_cases hw : w ∈ tsupport f
+    · exact (hC w hw).trans (le_max_left _ _)
+    · have h1 : fderiv ℝ f w = 0 := fderiv_of_notMem_tsupport (𝕜 := ℝ) hw
+      simp [g, field, h1, image_eq_zero_of_notMem_tsupport hw]
   choose C hC using fun j => exists_bound (hg j)
   choose B hB using exists_bound_b n
   choose r hr using fun j => exists_radius (hg j)
@@ -148,8 +147,7 @@ theorem exists_perturbation (hg : ∀ j, Good (h j)) : ∃ N₀ : ℕ, 0 < N₀ 
         Prod.snd_sum, smul_eq_mul, ham, Finset.mul_sum, Finset.sum_div, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun j _ => ?_
       simp only [g, scale_apply]
-      field_simp
-      ring
+      grind
     rw [key, abs_div, abs_of_nonneg (by positivity : (0 : ℝ) ≤ (N : ℝ) ^ 2), div_le_iff₀ (by positivity)]
     calc |∑ j ∈ Finset.range n, b n j e * g (h j) (scale N (e, Z))|
         ≤ ∑ j ∈ Finset.range n, |b n j e * g (h j) (scale N (e, Z))| := Finset.abs_sum_le_sum_abs _ _
@@ -181,22 +179,23 @@ section curve
 
 variable {P : ℕ → ℝ × ℝ} {γ : ℕ → ℝ → ℝ × ℝ} {M : ℝ}
 
-/-- The curve that follows the pieces one after the other. -/
-def curve (n : ℕ) (P : ℕ → ℝ × ℝ) (γ : ℕ → ℝ → ℝ × ℝ) (θ : ℝ) : ℝ × ℝ :=
-  P 0 + ∑ j ∈ Finset.range n, (γ j (σ n j θ) - P j)
-
-theorem curve_eq (h0 : ∀ j < n, γ j 0 = P j) (h1 : ∀ j < n, γ j 1 = P (j + 1)) {J : ℕ} (hJ : J < n)
-    {θ : ℝ} (hl : ∀ i < J, σ n i θ = 1) (hr : ∀ i < n, J < i → σ n i θ = 0) :
-    curve n P γ θ = γ J (σ n J θ) := by
-  have e1 : ∑ j ∈ Finset.range J, (γ j (σ n j θ) - P j) = P J - P 0 := by
+/-- At most one piece is under way: the earlier ones are finished, the later ones have not begun. -/
+theorem sum_pieces_eq {n : ℕ} {s : ℕ → ℝ} (h0 : ∀ j < n, γ j 0 = P j) (h1 : ∀ j < n, γ j 1 = P (j + 1))
+    {J : ℕ} (hJ : J < n) (hl : ∀ i < J, s i = 1) (hr : ∀ i < n, J < i → s i = 0) :
+    P 0 + ∑ j ∈ Finset.range n, (γ j (s j) - P j) = γ J (s J) := by
+  have e1 : ∑ j ∈ Finset.range J, (γ j (s j) - P j) = P J - P 0 := by
     rw [← Finset.sum_range_sub]
     exact Finset.sum_congr rfl fun j hj => by
       rw [Finset.mem_range] at hj; rw [hl j hj, h1 j (hj.trans hJ)]
-  have e2 : ∑ j ∈ Finset.Ico (J + 1) n, (γ j (σ n j θ) - P j) = 0 := Finset.sum_eq_zero fun j hj => by
+  have e2 : ∑ j ∈ Finset.Ico (J + 1) n, (γ j (s j) - P j) = 0 := Finset.sum_eq_zero fun j hj => by
     rw [Finset.mem_Ico] at hj
     rw [hr j hj.2 hj.1, h0 j hj.2, sub_self]
-  rw [curve, ← Finset.sum_range_add_sum_Ico _ (Nat.succ_le_of_lt hJ), Finset.sum_range_succ, e1, e2]
+  rw [← Finset.sum_range_add_sum_Ico _ (Nat.succ_le_of_lt hJ), Finset.sum_range_succ, e1, e2]
   abel
+
+/-- The curve that follows the pieces one after the other. -/
+def curve (n : ℕ) (P : ℕ → ℝ × ℝ) (γ : ℕ → ℝ → ℝ × ℝ) (θ : ℝ) : ℝ × ℝ :=
+  P 0 + ∑ j ∈ Finset.range n, (γ j (σ n j θ) - P j)
 
 theorem norm_curve_le (hP : ∀ j, ‖P j‖ ≤ M) (h0 : ∀ j < n, γ j 0 = P j)
     (h1 : ∀ j < n, γ j 1 = P (j + 1)) (hγ : ∀ j < n, ∀ t ∈ Icc (0 : ℝ) 1, ‖γ j t‖ ≤ M) {θ : ℝ}
@@ -204,7 +203,7 @@ theorem norm_curve_le (hP : ∀ j, ‖P j‖ ≤ M) (h0 : ∀ j < n, γ j 0 = P 
   classical
   by_cases h : ∃ i, i < n ∧ σ n i θ ≠ 1
   · have hs := Nat.find_spec h
-    rw [curve_eq h0 h1 hs.1 (fun i hi => by
+    rw [curve, sum_pieces_eq h0 h1 hs.1 (fun i hi => by
       by_contra hn; exact Nat.find_min h hi ⟨hi.trans hs.1, hn⟩)
       fun i hi hij => σ_order hij hi hθ hθ' hs.2]
     exact hγ _ hs.1 _ (σ_mem hs.1 hθ hθ')
@@ -212,7 +211,7 @@ theorem norm_curve_le (hP : ∀ j, ‖P j‖ ≤ M) (h0 : ∀ j < n, γ j 0 = P 
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · simpa [curve] using hP 0
     · have hn' : n - 1 < n := by omega
-      rw [curve_eq h0 h1 hn' (fun i hi => h i (hi.trans hn')) fun i hi hij => absurd hij (by omega)]
+      rw [curve, sum_pieces_eq h0 h1 hn' (fun i hi => h i (hi.trans hn')) fun i hi hij => absurd hij (by omega)]
       exact hγ _ hn' _ (σ_mem hn' hθ hθ')
 
 theorem hasDerivAt_curve (h0 : ∀ j < n, γ j 0 = P j) (h1 : ∀ j < n, γ j 1 = P (j + 1))
@@ -230,7 +229,7 @@ theorem hasDerivAt_curve (h0 : ∀ j < n, γ j 0 = P j) (h1 : ∀ j < n, γ j 1 
   by_cases hb : b n j (cexp (θ * I)) = 0
   · rw [hb, zero_smul, zero_smul]
   · have hh := fun i (hi : i < n) => σ_of_b_ne_zero hj hθ hθ' hb hi
-    rw [curve_eq h0 h1 hj (fun i hi => (hh i (hi.trans hj)).1 hi) fun i hi => (hh i hi).2]
+    rw [curve, sum_pieces_eq h0 h1 hj (fun i hi => (hh i (hi.trans hj)).1 hi) fun i hi => (hh i hi).2]
 
 end curve
 

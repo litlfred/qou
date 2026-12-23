@@ -83,7 +83,7 @@ theorem digit_sep (hm : (1 : ℝ) ≤ m) {k k' : ℕ} {t t' : ℝ} (ht : t ∈ I
     (ht' : t' ∈ Icc (0 : ℝ) 1) (h : (2 * k + t) / (2 * m) = (2 * k' + t') / (2 * m)) : k = k' ∧ t = t' := by
   have h1 : 2 * (k : ℝ) + t = 2 * k' + t' := by
     have : (2 * m : ℝ) ≠ 0 := by positivity
-    field_simp at h; linarith
+    linarith [(div_left_inj' this).1 h]
   have h2 : k = k' := by
     rcases lt_trichotomy k k' with h2 | h2 | h2
     · have : (k : ℝ) + 1 ≤ k' := by exact_mod_cast h2

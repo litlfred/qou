@@ -24,6 +24,33 @@ section digits
 
 variable {A : Type*} {d : A → ℕ} {m : ℕ}
 
+/-- Symbols and pairs of sequences are recovered from the two numbers `3 κ(c) + e(T₀, T₁, …)` and
+`e(T₋₁, T₋₂, …)`, for every injective map `e` of the sequences into `[0, 1]`. -/
+theorem pair_injective {C : Type*} {κ : C → ℕ} {e : (ℕ → A) → ℝ} (hκ : Function.Injective κ)
+    (he : Function.Injective e) (hm : ∀ u, e u ∈ Icc (0 : ℝ) 1) {c c' : C} {T T' : ℤ → A}
+    (h1 : 3 * κ c + e (fun i => T i) = 3 * κ c' + e fun i => T' i)
+    (h2 : e (fun i => T (-1 - i)) = e fun i => T' (-1 - i)) : (c, T) = (c', T') := by
+  have k1 := hm fun i : ℕ => T i
+  have k2 := hm fun i : ℕ => T' i
+  have hc : κ c = κ c' := by
+    rcases lt_trichotomy (κ c) (κ c') with h | h | h
+    · have : (κ c : ℝ) + 1 ≤ κ c' := by exact_mod_cast h
+      linarith [k1.1, k1.2, k2.1, k2.2]
+    · exact h
+    · have : (κ c' : ℝ) + 1 ≤ κ c := by exact_mod_cast h
+      linarith [k1.1, k1.2, k2.1, k2.2]
+  rw [hc] at h1
+  have e1 := he (add_left_cancel h1)
+  have e2 := he h2
+  refine Prod.ext (hκ hc) (funext fun i => ?_)
+  rcases le_or_gt 0 i with hi | hi
+  · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hi
+    exact congrFun e1 n
+  · obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ -1 - i by omega)
+    have := congrFun e2 n
+    simp only at this
+    rwa [show (-1 : ℤ) - n = i by omega] at this
+
 theorem code_injective (hdi : Function.Injective d) (hd : ∀ a, d a < m) :
     Function.Injective (code d m) := by
   have key : ∀ (i : ℕ) (u v : ℕ → A), code d m u = code d m v → u i = v i := fun i => by
@@ -36,32 +63,6 @@ theorem code_injective (hdi : Function.Injective d) (hd : ∀ a, d a < m) :
     | zero => exact fun u v h => (h1 u v h).1
     | succ i ih => exact fun u v h => ih _ _ (h1 u v h).2
   exact fun u v h => funext fun i => key i u v h
-
-theorem pt_injective {C : Type*} {κ : C → ℕ} (hκ : Function.Injective κ) (hdi : Function.Injective d)
-    (hd : ∀ a, d a < m) : Function.Injective (pt κ d m) := by
-  rintro ⟨c, T⟩ ⟨c', T'⟩ h
-  simp only [pt, Prod.mk.injEq] at h
-  obtain ⟨h1, h2⟩ := h
-  have k1 := code_mem hd fun i : ℕ => T i
-  have k2 := code_mem hd fun i : ℕ => T' i
-  have hc : κ c = κ c' := by
-    rcases lt_trichotomy (κ c) (κ c') with h | h | h
-    · have : (κ c : ℝ) + 1 ≤ κ c' := by exact_mod_cast h
-      linarith [k1.1, k1.2, k2.1, k2.2]
-    · exact h
-    · have : (κ c' : ℝ) + 1 ≤ κ c := by exact_mod_cast h
-      linarith [k1.1, k1.2, k2.1, k2.2]
-  rw [hc] at h1
-  have e1 := code_injective hdi hd (add_left_cancel h1)
-  have e2 := code_injective hdi hd h2
-  refine Prod.ext (hκ hc) (funext fun i => ?_)
-  rcases le_or_gt 0 i with hi | hi
-  · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hi
-    exact congrFun e1 n
-  · obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ -1 - i by omega)
-    have := congrFun e2 n
-    simp only at this
-    rwa [show (-1 : ℤ) - n = i by omega] at this
 
 /-- The number with constant digits. -/
 theorem code_const (hd : ∀ a, d a < m) (a : A) : code d m (fun _ => a) = 2 * d a / (2 * m - 1) := by
@@ -257,7 +258,7 @@ theorem exists_reeb_simulation [Finite Γ] [Finite Λ] (M : TM0.Machine Γ Λ) :
     obtain ⟨h1, h2⟩ := over_injective h
     have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
     rw [div_left_inj' hN'] at h1 h2
-    exact pt_injective hκ hdi hd (Prod.ext h1 h2)
+    exact pair_injective hκ (code_injective hdi hd) (code_mem hd) h1 h2
   · exact ((H _ φ h1 h2).2).trans (eval_dom_iff M l)
   · change base N (pt κ d n (start l)) = _
     rw [start_eq hd h0 hN]; push_cast; rfl

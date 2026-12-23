@@ -57,7 +57,7 @@ theorem right_lt_left {n i j : ℕ} (h : i < j) : right n i < left n j := by
   have : (2 * (i : ℝ) + 1) / (2 * (n + 1)) + 1 / (n + 1) ≤ (2 * j + 1) / (2 * (n + 1)) := by
     rw [div_add_div _ _ (by positivity) (by positivity), div_le_div_iff₀ (by positivity) (by positivity)]
     nlinarith [mul_pos hn hn, mul_nonneg hn.le (sub_nonneg.2 h')]
-  have h4 : 1 / (4 * ((n : ℝ) + 1)) = 1 / (n + 1) / 4 := by field_simp
+  have h4 : 1 / (4 * ((n : ℝ) + 1)) = 1 / (n + 1) / 4 := by rw [div_div, mul_comm]
   have : 0 < 1 / ((n : ℝ) + 1) := by positivity
   linarith
 
@@ -82,40 +82,41 @@ theorem right_lt {n j : ℕ} (hj : j < n) : right n j < 1 / 2 := by
 /-- The primitive of the `j`-th bump. -/
 def F (n j : ℕ) (c : ℝ) : ℝ := ∫ x in (-1 : ℝ)..c, f n j x
 
-theorem hasDerivAt_F (n j : ℕ) (c : ℝ) : HasDerivAt (F n j) (f n j c) c :=
-  intervalIntegral.integral_hasDerivAt_right ((contDiff_f n j).continuous.intervalIntegrable _ _)
-    ((contDiff_f n j).continuous.stronglyMeasurableAtFilter _ _) (contDiff_f n j).continuous.continuousAt
-
-theorem F_eq_zero {n j : ℕ} {c : ℝ} (h1 : -1 ≤ c) (h : c ≤ left n j) : F n j c = 0 := by
-  unfold F
-  rw [intervalIntegral.integral_congr (g := fun _ => 0) fun x hx => ?_]
-  · simp
-  · rw [uIcc_of_le h1] at hx
-    exact f_eq_zero (Or.inl (hx.2.trans h))
-
-theorem F_eq_one {n j : ℕ} {c : ℝ} (h : right n j ≤ c) : F n j c = 1 := by
-  unfold F
-  rw [intervalIntegral.integral_eq_integral_of_support_subset, f, (bump n j).integral_normed]
-  intro x hx
-  have h1 := left_gt n j
-  by_contra hn
-  simp only [mem_Ioc, not_and_or, not_lt, not_le] at hn
-  refine hx (f_eq_zero ?_)
-  rcases hn with hn | hn
-  · left; linarith
-  · right; linarith
-
-theorem F_mem {n j : ℕ} {c : ℝ} (h1 : -1 ≤ c) : F n j c ∈ Icc (0 : ℝ) 1 := by
-  have hi : ∀ a b, IntervalIntegrable (f n j) volume a b := fun a b =>
-    (contDiff_f n j).continuous.intervalIntegrable _ _
-  refine ⟨intervalIntegral.integral_nonneg h1 fun x _ => f_nonneg n j x, ?_⟩
-  have h2 : F n j (max c (right n j)) = 1 := F_eq_one (le_max_right _ _)
-  rw [← h2]
-  unfold F
-  have h3 : (0 : ℝ) ≤ ∫ x in c..max c (right n j), f n j x :=
-    intervalIntegral.integral_nonneg (le_max_left _ _) fun x _ => f_nonneg n j x
-  rw [← intervalIntegral.integral_add_adjacent_intervals (hi (-1) c) (hi c (max c (right n j)))]
-  linarith
+/-- The primitive has derivative the bump, vanishes before the slot, is `1` after it, and takes values in
+`[0, 1]`. -/
+theorem F_spec (n j : ℕ) : (∀ c, HasDerivAt (F n j) (f n j c) c) ∧
+    (∀ {c : ℝ}, -1 ≤ c → c ≤ left n j → F n j c = 0) ∧ (∀ {c : ℝ}, right n j ≤ c → F n j c = 1) ∧
+    ∀ {c : ℝ}, -1 ≤ c → F n j c ∈ Icc (0 : ℝ) 1 := by
+  have one : ∀ {c : ℝ}, right n j ≤ c → F n j c = 1 := fun {c} h => by
+    unfold F
+    rw [intervalIntegral.integral_eq_integral_of_support_subset, f, (bump n j).integral_normed]
+    intro x hx
+    have h1 := left_gt n j
+    by_contra hn
+    simp only [mem_Ioc, not_and_or, not_lt, not_le] at hn
+    refine hx (f_eq_zero ?_)
+    rcases hn with hn | hn
+    · left; linarith
+    · right; linarith
+  refine ⟨fun c => intervalIntegral.integral_hasDerivAt_right
+    ((contDiff_f n j).continuous.intervalIntegrable _ _)
+    ((contDiff_f n j).continuous.stronglyMeasurableAtFilter _ _) (contDiff_f n j).continuous.continuousAt,
+    fun {c} h1 h => ?_, one, fun {c} h1 => ?_⟩
+  · unfold F
+    rw [intervalIntegral.integral_congr (g := fun _ => 0) fun x hx => ?_]
+    · simp
+    · rw [uIcc_of_le h1] at hx
+      exact f_eq_zero (Or.inl (hx.2.trans h))
+  · have hi : ∀ a b, IntervalIntegrable (f n j) volume a b := fun a b =>
+      (contDiff_f n j).continuous.intervalIntegrable _ _
+    refine ⟨intervalIntegral.integral_nonneg h1 fun x _ => f_nonneg n j x, ?_⟩
+    have h2 : F n j (max c (right n j)) = 1 := one (le_max_right _ _)
+    rw [← h2]
+    unfold F
+    have h3 : (0 : ℝ) ≤ ∫ x in c..max c (right n j), f n j x :=
+      intervalIntegral.integral_nonneg (le_max_left _ _) fun x _ => f_nonneg n j x
+    rw [← intervalIntegral.integral_add_adjacent_intervals (hi (-1) c) (hi c (max c (right n j)))]
+    linarith
 
 /-- The `j`-th slot, a smooth function on the plane. -/
 def b (n j : ℕ) (e : ℂ) : ℝ := Real.smoothTransition (2 * e.im) * f n j (-e.re) * e.im
@@ -159,13 +160,13 @@ theorem b_exp' (n j : ℕ) {θ : ℝ} (h0 : Real.pi ≤ θ) (h1 : θ ≤ 2 * Rea
 theorem σ_eq {n j : ℕ} (hj : j < n) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ Real.pi) :
     σ n j θ = F n j (-Real.cos θ) := by
   have hF : ∀ x, HasDerivAt (fun x => F n j (-Real.cos x)) (f n j (-Real.cos x) * Real.sin x) x :=
-    fun x => by simpa using (hasDerivAt_F n j (-Real.cos x)).comp x (Real.hasDerivAt_cos x).neg
+    fun x => by simpa using ((F_spec n j).1 (-Real.cos x)).comp x (Real.hasDerivAt_cos x).neg
   have hc : Continuous fun x : ℝ => f n j (-Real.cos x) * Real.sin x :=
     ((contDiff_f n j).continuous.comp Real.continuous_cos.neg).mul Real.continuous_sin
   have := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hF x)
     (hc.intervalIntegrable 0 θ)
   rw [σ, intervalIntegral.integral_congr (g := fun x => f n j (-Real.cos x) * Real.sin x), this,
-    Real.cos_zero, F_eq_zero le_rfl (by linarith [left_gt n j]), sub_zero]
+    Real.cos_zero, (F_spec _ _).2.1 le_rfl (by linarith [left_gt n j]), sub_zero]
   intro x hx
   rw [uIcc_of_le h0] at hx
   exact b_exp hj hx.1 (hx.2.trans h1)
@@ -176,7 +177,7 @@ theorem σ_eq_one {n j : ℕ} (hj : j < n) {θ : ℝ} (h0 : Real.pi ≤ θ) (h1 
     (contDiff_b n j).continuous.comp (by fun_prop)
   have h2 : σ n j Real.pi = 1 := by
     rw [σ_eq hj Real.pi_pos.le le_rfl, Real.cos_pi, neg_neg]
-    exact F_eq_one (by linarith [right_lt hj])
+    exact (F_spec _ _).2.2.1 (by linarith [right_lt hj])
   unfold σ at h2 ⊢
   rw [← intervalIntegral.integral_add_adjacent_intervals (h.intervalIntegrable 0 Real.pi)
     (h.intervalIntegrable _ θ), h2, intervalIntegral.integral_congr (g := fun _ => 0) fun x hx => ?_]
@@ -187,14 +188,14 @@ theorem σ_eq_one {n j : ℕ} (hj : j < n) {θ : ℝ} (h0 : Real.pi ≤ θ) (h1 
 theorem σ_mem {n j : ℕ} (hj : j < n) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ 2 * Real.pi) :
     σ n j θ ∈ Icc (0 : ℝ) 1 := by
   rcases le_total θ Real.pi with h | h
-  · rw [σ_eq hj h0 h]; exact F_mem (by linarith [Real.cos_le_one θ])
+  · rw [σ_eq hj h0 h]; exact (F_spec _ _).2.2.2 (by linarith [Real.cos_le_one θ])
   · rw [σ_eq_one hj h h1]; simp
 
 /-- Nothing happens for `θ ≤ π / 3`. -/
 theorem σ_eq_zero {n j : ℕ} (hj : j < n) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ Real.pi / 3) :
     σ n j θ = 0 := by
   rw [σ_eq hj h0 (by linarith [Real.pi_pos])]
-  refine F_eq_zero (by linarith [Real.cos_le_one θ]) ?_
+  refine (F_spec _ _).2.1 (by linarith [Real.cos_le_one θ]) ?_
   have : Real.cos (Real.pi / 3) ≤ Real.cos θ :=
     Real.cos_le_cos_of_nonneg_of_le_pi h0 (by linarith [Real.pi_pos]) h1
   rw [Real.cos_pi_div_three] at this
@@ -208,8 +209,8 @@ theorem σ_order {n i j : ℕ} (hij : i < j) (hj : j < n) {θ : ℝ} (h0 : 0 ≤
   · rw [σ_eq hi h0 hθ] at h
     rw [σ_eq hj h0 hθ]
     have h2 : -Real.cos θ < right n i := by
-      by_contra hn; exact h (F_eq_one (not_lt.1 hn))
-    exact F_eq_zero (by linarith [Real.cos_le_one θ]) (by linarith [right_lt_left (n := n) hij])
+      by_contra hn; exact h ((F_spec _ _).2.2.1 (not_lt.1 hn))
+    exact (F_spec _ _).2.1 (by linarith [Real.cos_le_one θ]) (by linarith [right_lt_left (n := n) hij])
   · exact absurd (σ_eq_one hi hθ h1) h
 
 theorem σ_of_b_ne_zero {n j : ℕ} (hj : j < n) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ 2 * Real.pi)
@@ -222,8 +223,8 @@ theorem σ_of_b_ne_zero {n j : ℕ} (hj : j < n) {θ : ℝ} (h0 : 0 ≤ θ) (h1 
       simp only [not_and_or, not_lt] at hn
       exact h (by rw [f_eq_zero hn, zero_mul])
     rw [σ_eq hi h0 hθ]
-    exact ⟨fun hij => F_eq_one (by linarith [right_lt_left (n := n) hij]),
-      fun hij => F_eq_zero (by linarith [Real.cos_le_one θ]) (by linarith [right_lt_left (n := n) hij])⟩
+    exact ⟨fun hij => (F_spec _ _).2.2.1 (by linarith [right_lt_left (n := n) hij]),
+      fun hij => (F_spec _ _).2.1 (by linarith [Real.cos_le_one θ]) (by linarith [right_lt_left (n := n) hij])⟩
   · exact absurd (b_exp' n j hθ h1) h
 
 end MathlibExt.TimeSlots
