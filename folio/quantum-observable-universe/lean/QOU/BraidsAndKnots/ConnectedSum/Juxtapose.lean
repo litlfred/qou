@@ -17,7 +17,7 @@ position `q < k` runs straight past `B₂`, and a strand at a position `q > k` r
 In the side closure of `B` each of these straight runs lies, with its closing arc, in a plane of
 its own. So the arc can be pulled back, within that plane, until it goes up at the end of `B₁`
 (for `q < k`) or comes down at the start of `B₂` (for `q > k`). What is left is the picture of
-`GenBraid.exists_planeSplit`: the two side closures next to each other, joined along the strand
+`GenBraid.exists_splitAlong`: the two side closures next to each other, joined along the strand
 at position `k`.
 
 ## What is a DEFINITION here
@@ -818,11 +818,16 @@ theorem deltaEquiv_join (h : Juxt B B₁ B₂ π) (hK₁ : 0 < K₁) (hK₂ : 0 
           simp [P, hq.ne', left, right, show ¬ (upR k r).val < k by omega,
             show ¬ (upR k r).val ≤ k by omega]⟩
 
-/-- **The closure of a braid split along one strand is a connected sum** of the closures of its
-two parts. -/
-theorem isConnectedSum (h : Juxt B B₁ B₂ π) (hK₁ : 0 < K₁) (hK₂ : 0 < K₂) (hB : B.Distinct)
+/-- **The closure of a braid split along one strand is split by a plane** into the closures of its
+two parts, up to Δ-equivalence, and the edges that close the two sides correspond to the closing
+arcs of the last strand of the first part and of the first strand of the second. -/
+theorem exists_splitAlong (h : Juxt B B₁ B₂ π) (hK₁ : 0 < K₁) (hK₂ : 0 < K₂) (hB : B.Distinct)
     (h₁ : B₁.Distinct) (h₂ : B₂.Distinct) :
-    IsConnectedSum (B.genClosure hB) (B₁.genClosure h₁) (B₂.genClosure h₂) := by
+    ∃ (L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)) (p q : Fin 3 → ℝ),
+      DeltaEquiv (B.genClosure hB) L ∧ SplitAlong p q L L₁ L₂ ∧
+      DeltaEquiv (B₁.genClosure h₁) L₁ ∧ DeltaEquiv (B₂.genClosure h₂) L₂ ∧
+      HostEquiv (B₁.genClosure h₁) (B₁.closeS (Fin.last k)) (B₁.closeT (Fin.last k)) L₁ q p ∧
+      HostEquiv (B₂.genClosure h₂) (B₂.closeS 0) (B₂.closeT 0) L₂ p q := by
   -- a height above all three braids
   have bdd : ∀ {n K : ℕ} (C : GenBraid n K), ∃ H : ℝ, ∀ p j, (C.pos p j).2 < H := fun C => by
     obtain ⟨H, hH⟩ := (Set.finite_range fun x : _ × _ => (C.pos x.1 x.2).2).bddAbove
@@ -835,12 +840,19 @@ theorem isConnectedSum (h : Juxt B B₁ B₂ π) (hK₁ : 0 < K₁) (hK₂ : 0 <
   have t : H ≤ T := (le_max_left _ _).trans (le_max_left _ _)
   have t₁ : H₁ ≤ T := (le_max_right _ _).trans (le_max_left _ _)
   have t₂ : H₂ ≤ T := (le_max_left _ _).trans (le_max_right _ _)
-  obtain ⟨L, hL, hs⟩ := exists_planeSplit B₁ B₂ hK₁ hK₂ h₁ h₂ t0
+  obtain ⟨L, L₁, L₂, p, q, hL, hs⟩ := GenBraid.exists_splitAlong B₁ B₂ hK₁ hK₂ h₁ h₂ t0
     (fun p j => (hH₁ p j).trans_le t₁) (fun p j => (hH₂ p j).trans_le t₂)
     (fun p j => by rw [pos_eq]; exact h.le p j (Nat.lt_succ_iff.1 j.isLt))
-  exact hs.congr (Relation.EqvGen.symm _ _
-    (h.deltaEquiv_join hK₁ hK₂ hB t0 (fun p j => (hH p j).trans_le t) hL))
-    (Relation.EqvGen.refl _) (Relation.EqvGen.refl _)
+  exact ⟨L, L₁, L₂, p, q,
+    h.deltaEquiv_join hK₁ hK₂ hB t0 (fun p j => (hH p j).trans_le t) hL, hs⟩
+
+/-- **The closure of a braid split along one strand is a connected sum** of the closures of its
+two parts. -/
+theorem isConnectedSum (h : Juxt B B₁ B₂ π) (hK₁ : 0 < K₁) (hK₂ : 0 < K₂) (hB : B.Distinct)
+    (h₁ : B₁.Distinct) (h₂ : B₂.Distinct) :
+    IsConnectedSum (B.genClosure hB) (B₁.genClosure h₁) (B₂.genClosure h₂) := by
+  obtain ⟨L, L₁, L₂, p, q, e, hs, e₁, e₂, -, -⟩ := h.exists_splitAlong hK₁ hK₂ hB h₁ h₂
+  exact ⟨L, L₁, L₂, e, e₁, e₂, hs.planeSplit⟩
 
 end Juxt
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Basic
-import QOU.BraidsAndKnots.ConnectedSum.SideClosure
+import QOU.BraidsAndKnots.ConnectedSum.SideMark
 
 set_option autoImplicit false
 
@@ -29,8 +29,9 @@ the plane meets the joined link in the two ends of the segment only.
 
 * `EdgeSystem.translate`, `EdgeSystem.deltaEquiv_translate` : translating an edge system gives a
   Δ-equivalent link.
-* `GenBraid.exists_planeSplit` : **a link with the joined edges is a connected sum of the
-  closures of `B₁` and `B₂`.**
+* `GenBraid.exists_splitAlong` : **a plane splits a link with the joined edges into the closures of
+  `B₁` and `B₂`**, and the edges that close the two sides correspond to the closing arcs of the last
+  strand of `B₁` and of the first strand of `B₂`.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -73,14 +74,18 @@ def JoinEdges (B₁ : GenBraid (k + 1) K₁) (B₂ : GenBraid (b + 1) K₂) (H :
   {e | ∃ i ≠ Sum.inr (0, 2), e = (B₂.sideS 3 (B₂.sideArc H) i + shiftVec (B₁.x (Fin.last K₁)) k,
     B₂.sideT 3 (B₂.sideArc H) i + shiftVec (B₁.x (Fin.last K₁)) k)}
 
-/-- **The joined link is a connected sum of the closures of the two braids.** The strands of `B₁`
-stay on the side of its last strand (`hl`). -/
-theorem exists_planeSplit (B₁ : GenBraid (k + 1) K₁) (B₂ : GenBraid (b + 1) K₂) (hK₁ : 0 < K₁)
+/-- **A plane splits the joined link into the closures of the two braids**, and the edges closed by
+it correspond to the closing arcs of the last strand of `B₁` and of the first strand of `B₂`. The
+strands of `B₁` stay on the side of its last strand (`hl`). -/
+theorem exists_splitAlong (B₁ : GenBraid (k + 1) K₁) (B₂ : GenBraid (b + 1) K₂) (hK₁ : 0 < K₁)
     (hK₂ : 0 < K₂) (h₁ : B₁.Distinct) (h₂ : B₂.Distinct) {H : ℝ} (hH0 : 0 < H)
     (hH₁ : ∀ p j, (B₁.pos p j).2 < H) (hH₂ : ∀ p j, (B₂.pos p j).2 < H)
     (hl : ∀ p j, -((k : ℝ) + 1) ≤ (B₁.pos p j).1) :
-    ∃ L : PolygonalLink ℝ (Fin 3 → ℝ), L.dedges = JoinEdges B₁ B₂ H ∧
-      IsConnectedSum L (B₁.genClosure h₁) (B₂.genClosure h₂) := by
+    ∃ (L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)) (p q : Fin 3 → ℝ),
+      L.dedges = JoinEdges B₁ B₂ H ∧ SplitAlong p q L L₁ L₂ ∧
+      DeltaEquiv (B₁.genClosure h₁) L₁ ∧ DeltaEquiv (B₂.genClosure h₂) L₂ ∧
+      HostEquiv (B₁.genClosure h₁) (B₁.closeS (Fin.last k)) (B₁.closeT (Fin.last k)) L₁ q p ∧
+      HostEquiv (B₂.genClosure h₂) (B₂.closeS 0) (B₂.closeT 0) L₂ p q := by
   set m := B₁.x (Fin.last K₁) with hmdef
   have hm : 0 < m := x_last_pos hK₁
   have hm₂ : 0 < B₂.x (Fin.last K₂) := x_last_pos hK₂
@@ -233,10 +238,17 @@ theorem exists_planeSplit (B₁ : GenBraid (k + 1) K₁) (B₂ : GenBraid (b + 1
     · rintro (⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩)
       · exact ⟨Sum.inl ⟨i, hi⟩, rfl⟩
       · exact ⟨Sum.inr ⟨i, hi⟩, rfl⟩
-  refine ⟨L, hLe, L, L₁, L₂', Relation.EqvGen.refl _, deltaEquiv_side₃ hK₁ h₁ hH0 hH₁ hL₁,
+  have H₁ : HostEquiv (B₁.genClosure h₁) (B₁.closeS (Fin.last k)) (B₁.closeT (Fin.last k)) L₁ q p := by
+    have := hostEquiv_side₃ hK₁ h₁ hH0 hH₁ hL₁ (Fin.last k) 0
+    exact hi.1 ▸ hi.2 ▸ this
+  have H₂ : HostEquiv (B₂.genClosure h₂) (B₂.closeS 0) (B₂.closeT 0) L₂' p q := by
+    have := (hostEquiv_side₃ hK₂ h₂ hH0 hH₂ hL₂ 0 2).trans
+      (E₂.hostEquiv_translate v hL₂ hL₂' j₀)
+    exact hj.1 ▸ hj.2 ▸ this
+  refine ⟨L, L₁, L₂', p, q, hLe, ⟨φ, m + (k + 1), A, B, ?_, ?_, ?_, ?_, ?_, hLe, ?_, ?_⟩,
+    deltaEquiv_side₃ hK₁ h₁ hH0 hH₁ hL₁,
     Relation.EqvGen.trans _ _ _ (deltaEquiv_side₃ hK₂ h₂ hH0 hH₂ hL₂)
-      (E₂.deltaEquiv_translate v hL₂ hL₂'),
-    φ, m + (k + 1), p, q, A, B, ?_, ?_, ?_, ?_, ?_, hLe, ?_, ?_⟩
+      (E₂.deltaEquiv_translate v hL₂ hL₂'), H₁, H₂⟩
   · intro h
     exact hH0.ne' (congrFun h 2)
   · show m - -((k : ℝ) + 1) = _; ring
