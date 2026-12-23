@@ -125,7 +125,8 @@ theorem poly_eight (hg : ∀ j ≤ 28, IsUnit (qint δ (j + 1))) (h0 : qint δ 3
     rw [show (10 : ℕ) = 5 + 4 + 1 from rfl, qint_add_succ, show qint δ 4 = δ ^ 3 - 2 * δ by
       simp only [qint]; ring]
     ring
-  have q15 : qint δ (15 + 1) - qint δ 14 = δ ^ 15 - 15 * δ ^ 13 + 90 * δ ^ 11 - 275 * δ ^ 9 + 450 * δ ^ 7 - 378 * δ ^ 5 + 140 * δ ^ 3 - 15 * δ := by
+  have q15 : qint δ (15 + 1) - qint δ 14 = δ ^ 15 - 15 * δ ^ 13 + 90 * δ ^ 11 - 275 * δ ^ 9 +
+      450 * δ ^ 7 - 378 * δ ^ 5 + 140 * δ ^ 3 - 15 * δ := by
     have e1 : qint δ (15 + 1) = _ := qint_add_succ 9 6
     have e2 : qint δ 14 = _ := qint_add_succ 7 6
     rw [e1, e2]

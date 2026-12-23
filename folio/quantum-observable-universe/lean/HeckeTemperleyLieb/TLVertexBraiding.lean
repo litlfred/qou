@@ -507,7 +507,8 @@ theorem IsChannel.succ {m l i : ℕ} {hl : l ≤ k + 1} (hi : i + 2 ≤ k) (hm :
   have hf : fusionN k (i + 1 + 1) (i + 1 + 1) l = 1 := by
     unfold fusionN; rw [if_pos (by omega)]
   rw [hf] at e
-  let L : (obj T hε hU l hl ⟶ obj T hε hU (i + 1 + 1) (by omega) ⊗ obj T hε hU (i + 1 + 1) (by omega))
+  let L : (obj T hε hU l hl ⟶
+      obj T hε hU (i + 1 + 1) (by omega) ⊗ obj T hε hU (i + 1 + 1) (by omega))
       →ₗ[K] (obj T hε hU l hl ⟶ obj T hε hU (i + 1) (by omega) ⊗ obj T hε hU (i + 1) (by omega)) :=
     { toFun := closeCup ι₂
       map_add' := fun x y => by simp only [closeCup, monoidalComp, Preadditive.add_comp]

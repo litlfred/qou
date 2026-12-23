@@ -386,6 +386,9 @@ import HeckeTemperleyLieb.KazhdanLusztigBasis
 import HeckeTemperleyLieb.KirillovOstrikEveryLevel
 import HeckeTemperleyLieb.KirillovOstrikTypeD
 import HeckeTemperleyLieb.TLGluedTypeD
+import HeckeTemperleyLieb.TLPathRepresent
+import HeckeTemperleyLieb.TLVertexBraiding
+import MathlibExt.CategoryTheory.Monoidal.InternalEnd
 import HeckeTemperleyLieb.KnotFactor
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
 import HeckeTemperleyLieb.MacdonaldTelescope
