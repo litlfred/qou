@@ -13,3 +13,5 @@ updated_at: 2026-12-23T16:45:21Z
 Owner 2026-12-23: If a proof is over a field, reprove COMMRING r.
 
 Lane R5-N7. Item 3 of prop:transcription-fibre-rank-two cited Zhang and Stephenson–Zhang. Proved in Lean over every nonzero commutative Noetherian ring (MathlibExt/CupAlgebraNoetherian.lean, MathlibExt/VacuumAlgebraNoetherianIff.lean) on branch tmp-stdform. Waiting for the owner's card.
+
+2026-12-23T22:22Z: PR https://github.com/litlfred/qou/pull/18548 (issue 18547) is open.
