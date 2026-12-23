@@ -325,47 +325,57 @@ theorem trp_stokesPlus_mul_stokesMinus (h2 : IsLeftRegular (2 : R)) :
 
 variable (R)
 
-/-- `2 S⁺` in the base file is twice the integral record. -/
-theorem twoStokesPlus_eq : twoStokesPlus R =
-    !![2 * (stokesPlus R).m00, 2 * (stokesPlus R).m01;
-       2 * (stokesPlus R).m10, 2 * (stokesPlus R).m11] := by
-  refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;>
-    simp [twoStokesPlus, stokesPlus, halfGram, W, cst, Matrix.mul_apply, Fin.sum_univ_two,
-      Mat2.mul, G_one_eq] <;> ring1
+/-- The constant terms of the entries of a record. -/
+noncomputable def constantTerms (m : Mat2 (PowerSeries R)) : Mat2 R :=
+  ⟨constantCoeff m.m00, constantCoeff m.m01, constantCoeff m.m10, constantCoeff m.m11⟩
 
-/-- `2 S⁻` in the base file is twice the integral record. -/
-theorem twoStokesMinus_eq : twoStokesMinus R =
-    !![2 * (stokesMinus R).m00, 2 * (stokesMinus R).m01;
-       2 * (stokesMinus R).m10, 2 * (stokesMinus R).m11] := by
-  refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;>
-    simp [twoStokesMinus, stokesMinus, halfGram, W, cst, Matrix.mul_apply, Fin.sum_univ_two,
-      Mat2.mul, G_one_eq] <;> ring1
+lemma constantTerms_wEntries : constantTerms R (wEntries R) = ⟨0, -2, 1, 1⟩ := by
+  have h := constantCoeff_W R
+  have h00 := congrFun (congrFun h 0) 0
+  have h01 := congrFun (congrFun h 0) 1
+  have h10 := congrFun (congrFun h 1) 0
+  have h11 := congrFun (congrFun h 1) 1
+  simp only [constantTerms, wEntries]
+  congr 1
 
-/-- **The Stokes matrices of `4₁`, to all orders in `q`.** The constant terms; the determinant
-`2` of two consecutive rows, for every row index; the matrices `2 S^±` are twice matrices of power
-series; and where `2` is not a zero divisor these have determinant `1` and `(S⁺)ᵀ S⁻ = 1`. -/
+lemma constantTerms_cleared : constantTerms R (ggmClearedStokesPlus (wEntries R)) = ⟨2, 6, 0, 2⟩ ∧
+    constantTerms R (clearedStokesMinus (wEntries R)) = ⟨2, 0, -6, 2⟩ := by
+  have h := constantTerms_wEntries R
+  simp only [constantTerms, Mat2.mk.injEq] at h
+  obtain ⟨h00, h01, h10, h11⟩ := h
+  constructor <;>
+    simp only [constantTerms, ggmClearedStokesPlus, clearedStokesMinus, Mat2.mul, Mat2.trp,
+      map_add, map_mul, map_neg, map_zero, map_one, map_ofNat, h00, h01, h10, h11] <;>
+    congr 1 <;> ring1
+
+/-- **The Stokes matrices of `4₁`, to all orders in `q`.** The constant terms of `W_{-1}` and of
+the products `2 S^±`; the determinant `2` of two consecutive rows, for every row index; the
+products `2 S^±` are twice records of power series; and where `2` is not a zero divisor these
+have determinant `1`, satisfy `(S⁺)ᵀ S⁻ = 1` and have the displayed constant terms. -/
 theorem figureEight_stokes_all_orders :
-    ((W R).map constantCoeff = !![0, -2; 1, 1]
-        ∧ (twoStokesPlus R).map constantCoeff = !![2, 6; 0, 2]
-        ∧ (twoStokesMinus R).map constantCoeff = !![2, 0; -6, 2])
+    (constantTerms R (wEntries R) = ⟨0, -2, 1, 1⟩
+        ∧ constantTerms R (ggmClearedStokesPlus (wEntries R)) = ⟨2, 6, 0, 2⟩
+        ∧ constantTerms R (clearedStokesMinus (wEntries R)) = ⟨2, 0, -6, 2⟩)
       ∧ (∀ k, G R 0 k * G R 1 (k + 1) - G R 1 k * G R 0 (k + 1) = 2)
-      ∧ (twoStokesPlus R =
-          !![2 * (stokesPlus R).m00, 2 * (stokesPlus R).m01;
-             2 * (stokesPlus R).m10, 2 * (stokesPlus R).m11]
-        ∧ twoStokesMinus R =
-          !![2 * (stokesMinus R).m00, 2 * (stokesMinus R).m01;
-             2 * (stokesMinus R).m10, 2 * (stokesMinus R).m11])
+      ∧ ((stokesPlus R).smul 2 = ggmClearedStokesPlus (wEntries R)
+        ∧ (stokesMinus R).smul 2 = clearedStokesMinus (wEntries R))
       ∧ (IsLeftRegular (2 : R) → (stokesPlus R).det = 1 ∧ (stokesMinus R).det = 1
         ∧ Mat2.mul (stokesPlus R).trp (stokesMinus R) = ⟨1, 0, 0, 1⟩
-        ∧ ∀ Sp Sm : Matrix (Fin 2) (Fin 2) R,
-          (2 : R) • Sp = (twoStokesPlus R).map constantCoeff →
-          (2 : R) • Sm = (twoStokesMinus R).map constantCoeff →
-          Sp = !![1, 3; 0, 1] ∧ Sm = !![1, 0; -3, 1]) :=
-  ⟨⟨constantCoeff_W R, stokesPlus_zero R, stokesMinus_zero R⟩, casoratian_eq_two R,
-    ⟨twoStokesPlus_eq R, twoStokesMinus_eq R⟩,
-    fun h2 => ⟨det_stokesPlus h2, det_stokesMinus h2, trp_stokesPlus_mul_stokesMinus h2,
-      fun _ _ hp hm => figureEight_stokes_leading_halved R h2 hp hm⟩⟩
+        ∧ constantTerms R (stokesPlus R) = ⟨1, 3, 0, 1⟩
+        ∧ constantTerms R (stokesMinus R) = ⟨1, 0, -3, 1⟩) := by
+  obtain ⟨hp, hm⟩ := constantTerms_cleared R
+  refine ⟨⟨constantTerms_wEntries R, hp, hm⟩, casoratian_eq_two R,
+    ⟨two_smul_stokesPlus R, two_smul_stokesMinus R⟩,
+    fun h2 => ⟨det_stokesPlus h2, det_stokesMinus h2, trp_stokesPlus_mul_stokesMinus h2, ?_, ?_⟩⟩
+  · rw [← two_smul_stokesPlus] at hp
+    simp only [constantTerms, Mat2.smul, map_mul, map_ofNat, Mat2.mk.injEq] at hp ⊢
+    obtain ⟨a, b, c, d⟩ := hp
+    exact ⟨h2 (by linear_combination a), h2 (by linear_combination b),
+      h2 (by linear_combination c), h2 (by linear_combination d)⟩
+  · rw [← two_smul_stokesMinus] at hm
+    simp only [constantTerms, Mat2.smul, map_mul, map_ofNat, Mat2.mk.injEq] at hm ⊢
+    obtain ⟨a, b, c, d⟩ := hm
+    exact ⟨h2 (by linear_combination a), h2 (by linear_combination b),
+      h2 (by linear_combination c), h2 (by linear_combination d)⟩
 
 end QCalculus.FigureEightStokesQSeries
