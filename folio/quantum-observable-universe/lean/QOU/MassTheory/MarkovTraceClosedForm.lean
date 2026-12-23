@@ -346,7 +346,7 @@ theorem hookContent_level (hq : IsUnit q) (r : ℕ) (ν : YoungDiagram) :
 /-- **`prop:y-lambda-closed-form-wenzl-bridge`, at every parameter.** The coefficients of the
 irreducible characters in the Markov trace are determined by the trace, and each is the normalised
 hook-content product. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/y-lambda-closed-form-wenzl-bridge.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.md
 theorem markov_coefficient_iff (hqi : q * qi = 1) (hg : GenericUnits q) {X : R}
     (hX : X * (1 - q ^ 2 + q * z) = q * z) (T : HeckeCoset.MarkovTraceFamily R q qi z) (n : ℕ)
     (y : {ν : YoungDiagram // ν.cells.card = n + 1} → R) :
