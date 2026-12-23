@@ -41,7 +41,7 @@ export default proposition({
       kind: "status",
       date: "2026-12-23",
       body:
-        "Proved in Lean (owner card tap 09:12Z 2026-12-23, option \"Lean and mark proved\"): `haploid_exists_isStandardQSystem_uqRep` in `QOU.Transcendental.OperatorAlgebra.HaploidAetherQSystem`, from `haploid_exists_isQSystem` (Carpi–Gaudio–Giorgetti–Hillier Theorem 3.2) and `IsQSystem.isStandard`, applied to the C*-tensor category `UqRep ℂ q FinHilb`. Axioms: propext, Classical.choice, Quot.sound. The two open inputs (haploidy at q₀, the Reeb-form identification) are unchanged and still tracked by qou-t3wz.",
+        "Proved in Lean (owner card tap 09:12Z 2026-12-23, option \"Lean and mark proved\"): `haploid_exists_isStandardQSystem_uqRep` in `QOU.Transcendental.OperatorAlgebra.HaploidAetherQSystemUqRep`, from `haploid_exists_isQSystem` (Carpi–Gaudio–Giorgetti–Hillier Theorem 3.2) and `IsQSystem.isStandard`, applied to the C*-tensor category `UqRep ℂ q FinHilb`. Axioms: propext, Classical.choice, Quot.sound. The two open inputs (haploidy at q₀, the Reeb-form identification) are unchanged and still tracked by qou-t3wz.",
     },
   ],
 });
