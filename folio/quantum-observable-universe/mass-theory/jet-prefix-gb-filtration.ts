@@ -11,7 +11,6 @@ export default definition({
   },
   uses: [
     "def:confinement-level",
-    "conj:confinement-grading-correspondence",
   ],
   tags: [
     "jet-level",

@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/hecke-level-one-klr",
+    "path": "folio/quantum-observable-universe/mass-theory/hecke-level-one-klr"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b3379d30b3dd",
+          "ts": "33ca774d4baf",
+          "lean": "e89bc6a9eaa3",
+          "lean_statement": "1030cc50c1f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:02:16.513Z",
+        "reviewed_sha": "d53faa4eba5af0849fc8b3da9625bee47a850894",
+        "evidence": "Read statement, narrative proof and LevelOneKLRHecke.lean, ContentWords.lean, KLR/Structure.lean, KLR/Homogeneous.lean side by side.",
+        "notes": "heckeEquivKLR_qJM: commutative ring, q invertible, GenericUnits q (all 1-q^m units), the isomorphism to the product over partitions, L_k to the sum of q^(2 i_k) e(i); exists_partition_of_nontrivial for the other blocks; Homogeneous.lean for the vanishing generators. Steps 1-5 follow the Lean order: vanishing, action on admissible words, bijectivity, content words, comparison by surjectivity and rank."
+      }
+    ]
+  }
+}
