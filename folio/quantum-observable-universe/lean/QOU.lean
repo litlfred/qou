@@ -456,6 +456,8 @@ import MathlibExt.LinearSimplices
 import MathlibExt.SimplicialHomotopyChain
 import MathlibExt.SingularHomotopyInvariance
 import MathlibExt.SingularSubdivision
+import MathlibExt.SmallChainsRetraction
+import MathlibExt.SmallSingularChains
 import MathlibExt.SubgroupsS5
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
