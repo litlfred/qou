@@ -1,5 +1,5 @@
 import BraidKnotOctonion.SkewHowe.Degree
-import MathlibExt.QuantumExterior.Action
+import MathlibExt.QuantumExterior.Grading
 
 /-!
 # The tensor power operators are the operators of the quantum exterior algebra
@@ -74,14 +74,6 @@ theorem moveEnd_ket (μ : Move n) {K : ℕ} (x : Fin K → Fin n) :
   · simp [hs]
 
 /-! ## Products of generators -/
-
-/-- The product of the letters of `g`. -/
-noncomputable def letters {K : ℕ} (g : Fin K → Fin n × Fin n') : QExt q n n' :=
-  (List.ofFn fun k => gen q (g k).1 (g k).2).prod
-
-theorem letters_succ {K : ℕ} (g : Fin (K + 1) → Fin n × Fin n') :
-    letters q g = gen q (g 0).1 (g 0).2 * letters q fun k => g k.succ := by
-  rw [letters, List.ofFn_succ, List.prod_cons]; rfl
 
 theorem rowK_letters (w : Fin n → R) {K : ℕ} (g : Fin K → Fin n × Fin n') :
     rowK w (letters q g) = (∏ k, w (g k).1) • letters q g := by
