@@ -1513,6 +1513,7 @@ import QOU.Core.PauliRadialSplit
 import QOU.Core.PLParamGeneric
 import QOU.Core.PLSampleGeneric
 import QOU.Core.PLSampleTimes
+import QOU.Core.PL.CrossingNumber
 import QOU.Core.PadicNatDensity
 import QOU.Core.PeriodConjectureCuts
 import QOU.Core.PeriodPhaseAlgebra
@@ -5624,6 +5625,7 @@ import QOU.Transcendental.MathlibExt.SingularLebesgue
 import QOU.Transcendental.MathlibExt.StdSimplexCompact
 import QOU.Transcendental.MathlibExt.WatsonFCC
 import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
+import QOU.Transcendental.BraidKnotOctonion.ExistsDiagram
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.BorelCaratheodory.NormLeOfReLe
 import QOU.Transcendental.MathlibExt.BorelLaplace
