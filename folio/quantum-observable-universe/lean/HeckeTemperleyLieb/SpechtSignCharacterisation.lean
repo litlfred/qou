@@ -1,5 +1,5 @@
 import HeckeTemperleyLieb.SpechtClassification
-import HeckeTemperleyLieb.SpechtFinrankWired
+import HeckeTemperleyLieb.SpechtCharFreeStandardBasis
 import HeckeTemperleyLieb.SpechtIrreducible
 import Mathlib.RepresentationTheory.Maschke
 
@@ -28,7 +28,9 @@ namespace QOU.BraidKnot.SpechtSign
 open Equiv (Perm)
 open Specht SpechtClassification
 
-variable {k : Type} [Field k] [CharZero k] {n : ℕ}
+section Ring
+
+variable {k : Type} [CommRing k] {n : ℕ}
 
 /-- The sign vectors of `f`: `ρ π v = sgn π • v` for every `π` with `f ∘ π = f`. -/
 def signVec {V : Type} [AddCommGroup V] [Module k V] (ρ : Representation k (Perm (Fin n)) V)
@@ -38,12 +40,17 @@ def signVec {V : Type} [AddCommGroup V] [Module k V] (ρ : Representation k (Per
   zero_mem' π _ := by rw [map_zero, smul_zero]
   smul_mem' c v hv π hπ := by rw [map_smul, hv π hπ, smul_comm]
 
-omit [CharZero k] in
 lemma map_signVec {V W : Type} [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
     {ρ : Representation k (Perm (Fin n)) V} {σ : Representation k (Perm (Fin n)) W}
     (θ : V →ₗ[k] W) (hθ : ∀ g v, θ (ρ g v) = σ g (θ v)) {f : Fin n → ℕ} {v : V}
     (hv : v ∈ signVec ρ f) : θ v ∈ signVec σ f := fun π hπ => by
   rw [← hθ, hv π hπ, map_zsmul]
+
+end Ring
+
+section CharZeroField
+
+variable {k : Type} [Field k] [CharZero k] {n : ℕ}
 
 /-- A stable subspace has a stable complement (Maschke). -/
 lemma exists_stable_compl {V : Type} [AddCommGroup V] [Module k V]
@@ -138,17 +145,25 @@ theorem exists_specht_quotient {V : Type} [AddCommGroup V] [Module k V] [FiniteD
       exact (Submodule.disjoint_def.1 hc.disjoint) v a2 a1
     · exact step U U' hU hU' hc ht h1
 
+end CharZeroField
+
 /-! ### Sign vectors of Specht modules -/
+
+section Ring
+
+variable {k : Type} [CommRing k] {n : ℕ}
 
 /-- The column function of a tableau, on `Fin n`. -/
 def colFn {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ) : Fin n → ℕ :=
   fun i => colPattern t (finCongr h.symm i)
 
-/-- **Sign vectors force dominance**: a non-zero sign vector of `S^ν` for the columns of `μ`
-gives `μ ⊵ ν`. -/
+/-- **Sign vectors force dominance**, over any commutative ring: if `S^ν` has a sign vector `v`
+for the columns of `μ`, and `|C_t| v ≠ 0` for the column stabiliser `C_t`, then `μ ⊵ ν`. Over
+`ℤ/2` the condition `v ≠ 0` is not enough: all vectors of `S^{(1,1)}` and of `S^{(2)}` are sign
+vectors of `S_2` there. -/
 theorem dom_of_signVec {μ ν : YoungDiagram} (hμ : nOf μ = n) (hν : nOf ν = n) (t : Tableau μ)
     {v : SpechtSubmodule (k := k) ν} (hv : v ∈ signVec (spechtRepAt (k := k) hν) (colFn hμ t))
-    (h0 : v ≠ 0) : partitionDom μ ν := by
+    (h0 : Fintype.card (colStab t) • v ≠ 0) : partitionDom μ ν := by
   subst hμ
   have h : nOf μ = nOf ν := hν.symm
   have hπ : ∀ π : colStab t, Mtab.rep ν (SpechtCrossKappa.transportPerm h
@@ -173,12 +188,7 @@ theorem dom_of_signVec {μ ν : YoungDiagram} (hμ : nOf μ = n) (hν : nOf ν =
     rw [Finset.sum_const, Finset.card_univ]
   have hne : SpechtCrossKappa.kapCross (k := k) h t (v : Mtab (k := k) ν) ≠ 0 := by
     rw [hkap]
-    haveI : Nonempty (colStab t) := ⟨1⟩
-    intro hz
-    rw [← Nat.cast_smul_eq_nsmul (R := k)] at hz
-    rcases smul_eq_zero.mp hz with hc | hv'
-    · exact (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) hc
-    · exact h0 (Subtype.ext hv')
+    exact fun hz => h0 (Subtype.ext hz)
   by_contra hdom
   refine hne ?_
   have hall : SpechtCrossKappa.kapCross (k := k) h t = 0 := by
@@ -196,7 +206,6 @@ theorem dom_of_signVec {μ ν : YoungDiagram} (hμ : nOf μ = n) (hν : nOf ν =
 lemma exists_tableau {ν : YoungDiagram} (_ : nOf ν = n) : ∃ _ : Tableau ν, True :=
   ⟨Fintype.equivOfCardEq (by simp [nOf]), trivial⟩
 
-omit [CharZero k] in
 /-- The polytabloid is a sign vector for the columns of its tableau. -/
 theorem polytabloid_mem_signVec {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν) :
     (⟨polytabloid t, polytabloid_mem_specht t⟩ : SpechtSubmodule (k := k) ν) ∈
@@ -222,97 +231,68 @@ theorem polytabloid_mem_signVec {ν : YoungDiagram} (hν : nOf ν = n) (t : Tabl
   rw [Perm.sign_mul, Units.val_mul, ← mul_assoc]
   rcases Int.units_eq_one_or (Perm.sign π) with h | h <;> simp [h]
 
-/-- **The sign vectors of `S^ν` for the columns of `ν` form a line**, that of the polytabloid. -/
-theorem finrank_signVec_specht_self {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν) :
-    Module.finrank k (signVec (spechtRepAt (k := k) hν) (colFn hν t)) = 1 := by
+/-- **The sign vectors of `S^ν` for the columns of `ν` are the multiples of the polytabloid**,
+over any commutative ring in which the order of the column stabiliser is not a zero divisor. -/
+theorem signVec_specht_self {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν)
+    (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
+    signVec (spechtRepAt (k := k) hν) (colFn hν t) =
+      Submodule.span k {⟨polytabloid t, polytabloid_mem_specht t⟩} := by
   have he := polytabloid_mem_signVec (k := k) hν t
   subst hν
-  have hne : (⟨polytabloid t, polytabloid_mem_specht t⟩ : SpechtSubmodule (k := k) ν) ≠ 0 :=
-    fun hz => SpechtCrossKappa.polytabloid_ne_zero (K := k) ν t (congrArg Subtype.val hz)
-  have hspan : signVec (spechtRepAt (k := k) (rfl : nOf ν = nOf ν)) (colFn rfl t) =
-      Submodule.span k {⟨polytabloid t, polytabloid_mem_specht t⟩} := by
-    refine le_antisymm (fun v hv => ?_) ((Submodule.span_singleton_le_iff_mem _ _).2 he)
-    have hπ : ∀ π : colStab t, Mtab.rep ν (π : Perm (Fin (nOf ν))) (v : Mtab (k := k) ν) =
-        (Perm.sign (π : Perm (Fin (nOf ν))) : ℤ) • (v : Mtab (k := k) ν) := fun π =>
-      congrArg Subtype.val (hv _ fun i => by
-        have := congrFun (mem_colStab.1 π.2) ((π : Perm (Fin (nOf ν))) i)
-        rw [arrow_smul_apply, Equiv.symm_apply_apply] at this
-        exact this.symm)
-    have hkap : SpechtIrreducible.kapL (k := k) ν t (v : Mtab (k := k) ν) =
-        (Fintype.card (colStab t) : k) • (v : Mtab (k := k) ν) := by
-      rw [SpechtIrreducible.kapL_apply, Finset.sum_congr rfl fun π _ => by
-        rw [hπ, smul_smul, show ((Perm.sign (π : Perm (Fin (nOf ν))) : ℤ) *
-          (Perm.sign (π : Perm (Fin (nOf ν))) : ℤ)) = 1 by
-            rcases Int.units_eq_one_or (Perm.sign (π : Perm (Fin (nOf ν)))) with h | h <;> simp [h],
-          one_smul], Finset.sum_const, Finset.card_univ, Nat.cast_smul_eq_nsmul]
-    obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1
-      (SpechtIrreducible.kapL_mem_line (k := k) ν t (v : Mtab (k := k) ν))
-    haveI : Nonempty (colStab t) := ⟨1⟩
-    have hc : (Fintype.card (colStab t) : k) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
-    refine Submodule.mem_span_singleton.2 ⟨(Fintype.card (colStab t) : k)⁻¹ * a, Subtype.ext ?_⟩
-    show ((Fintype.card (colStab t) : k)⁻¹ * a) • polytabloid (k := k) t = _
-    rw [mul_smul, ha, hkap, smul_smul, inv_mul_cancel₀ hc, one_smul]
-  rw [hspan]
-  exact finrank_span_singleton hne
+  refine le_antisymm (fun v hv => ?_) ((Submodule.span_singleton_le_iff_mem _ _).2 he)
+  have hπ : ∀ π : colStab t, Mtab.rep ν (π : Perm (Fin (nOf ν))) (v : Mtab (k := k) ν) =
+      (Perm.sign (π : Perm (Fin (nOf ν))) : ℤ) • (v : Mtab (k := k) ν) := fun π =>
+    congrArg Subtype.val (hv _ fun i => by
+      have := congrFun (mem_colStab.1 π.2) ((π : Perm (Fin (nOf ν))) i)
+      rw [arrow_smul_apply, Equiv.symm_apply_apply] at this
+      exact this.symm)
+  have hkap : SpechtIrreducible.kapL (k := k) ν t (v : Mtab (k := k) ν) =
+      (Fintype.card (colStab t) : k) • (v : Mtab (k := k) ν) := by
+    rw [SpechtIrreducible.kapL_apply, Finset.sum_congr rfl fun π _ => by
+      rw [hπ, smul_smul, show ((Perm.sign (π : Perm (Fin (nOf ν))) : ℤ) *
+        (Perm.sign (π : Perm (Fin (nOf ν))) : ℤ)) = 1 by
+          rcases Int.units_eq_one_or (Perm.sign (π : Perm (Fin (nOf ν)))) with h | h <;> simp [h],
+        one_smul], Finset.sum_const, Finset.card_univ, Nat.cast_smul_eq_nsmul]
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1
+    (SpechtIrreducible.kapL_mem_line (k := k) ν t (v : Mtab (k := k) ν))
+  rw [hkap] at ha
+  -- the coefficient of `e_t` at the tabloid of `t` is `1`
+  have ha' : a = (Fintype.card (colStab t) : k) * (v : Mtab (k := k) ν) (Tabloid.mk t) := by
+    have := DFunLike.congr_fun ha (Tabloid.mk t)
+    rwa [Finsupp.smul_apply, Finsupp.smul_apply,
+      SpechtCharFreeStandardBasis.polytabloid_diag_one, smul_eq_mul, smul_eq_mul, mul_one] at this
+  refine Submodule.mem_span_singleton.2 ⟨(v : Mtab (k := k) ν) (Tabloid.mk t), Subtype.ext ?_⟩
+  refine Finsupp.ext fun d => sub_eq_zero.1 (hc _ ?_)
+  have := DFunLike.congr_fun ha d
+  rw [Finsupp.smul_apply, Finsupp.smul_apply, smul_eq_mul, smul_eq_mul, ha'] at this
+  show (Fintype.card (colStab t) : k) *
+    ((v : Mtab (k := k) ν) (Tabloid.mk t) * polytabloid (k := k) t d - (v : Mtab (k := k) ν) d) = 0
+  rw [mul_sub, ← mul_assoc, this, sub_self]
 
-/-- **Sign vectors lift along surjections** (average over the Young subgroup). -/
-theorem exists_signVec_lift {V W : Type} [AddCommGroup V] [Module k V] [AddCommGroup W]
-    [Module k W] {ρ : Representation k (Perm (Fin n)) V} {σ : Representation k (Perm (Fin n)) W}
-    (θ : V →ₗ[k] W) (hθ : ∀ g v, θ (ρ g v) = σ g (θ v)) (hs : Function.Surjective θ)
-    (f : Fin n → ℕ) {w : W} (hw : w ∈ signVec σ f) (h0 : w ≠ 0) :
-    ∃ v ∈ signVec ρ f, v ≠ 0 := by
-  obtain ⟨v, rfl⟩ := hs w
-  let G : Finset (Perm (Fin n)) := Finset.univ.filter fun π => ∀ i, f (π i) = f i
-  have hsg : ∀ π : Perm (Fin n), (Perm.sign π : ℤ) * (Perm.sign π : ℤ) = 1 := fun π => by
-    rcases Int.units_eq_one_or (Perm.sign π) with h | h <;> simp [h]
-  refine ⟨∑ π ∈ G, (Perm.sign π : ℤ) • ρ π v, ?_, fun hz => ?_⟩
-  · intro π hπ
-    rw [map_sum, Finset.smul_sum]
-    refine Finset.sum_equiv (Equiv.mulLeft π) (fun τ => ?_) fun τ _ => ?_
-    · simp only [G, Finset.mem_filter, Finset.mem_univ, true_and, Equiv.coe_mulLeft,
-        Perm.mul_apply, hπ]
-    · rw [map_zsmul, smul_smul, Equiv.coe_mulLeft]
-      beta_reduce
-      rw [map_mul, map_mul, Units.val_mul, ← mul_assoc, hsg, one_mul]
-      rfl
-  · have := congrArg θ hz
-    rw [map_sum, map_zero, Finset.sum_congr rfl fun π hπ => by
-      rw [map_zsmul, hθ, hw π (Finset.mem_filter.1 hπ).2, smul_smul, hsg, one_smul],
-      Finset.sum_const, ← Nat.cast_smul_eq_nsmul k] at this
-    rcases smul_eq_zero.1 this with h | h
-    · exact (Finset.card_ne_zero_of_mem (Finset.mem_filter.2
-        ⟨Finset.mem_univ (1 : Perm (Fin n)), fun _ => rfl⟩)) (Nat.cast_eq_zero.1 h)
-    · exact h0 h
+/-- A multiple `a e_t` of the polytabloid is `0` only for `a = 0`, over any commutative ring. -/
+lemma smul_polytabloid_eq_zero {ν : YoungDiagram} (t : Tableau ν) {a : k}
+    (h : a • polytabloid (k := k) t = 0) : a = 0 := by
+  have := DFunLike.congr_fun h (Tabloid.mk t)
+  rwa [Finsupp.smul_apply, SpechtCharFreeStandardBasis.polytabloid_diag_one, smul_eq_mul,
+    mul_one] at this
 
-/-- **Recognition of a Specht module.** Let `V` have the dimension of `S^μ`, a non-zero sign
-vector for the columns of `μ`, and none for the columns of any `ν ≠ μ` dominated by `μ`. Then
-`V ≅ S^μ`. -/
-theorem iso_specht_of_signVec {V : Type} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
-    (ρ : Representation k (Perm (Fin n)) V) {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ)
-    (h1 : signVec ρ (colFn h t) ≠ ⊥)
-    (h2 : ∀ (ν : YoungDiagram) (hν : nOf ν = n) (s : Tableau ν), ν ≠ μ → partitionDom μ ν →
-      signVec ρ (colFn hν s) = ⊥)
-    (hd : Module.finrank k V = Module.finrank k (SpechtSubmodule (k := k) μ)) :
-    ∃ e : V ≃ₗ[k] SpechtSubmodule (k := k) μ,
-      ∀ g v, e (ρ g v) = spechtRepAt (k := k) h g (e v) := by
-  obtain ⟨v, hv, h0⟩ := (Submodule.ne_bot_iff _).1 h1
-  obtain ⟨ν, hν, θ, hθ, hθv⟩ := exists_specht_quotient ρ h0
-  have hdom := dom_of_signVec h hν t (map_signVec θ hθ hv) hθv
-  have hsurj : Function.Surjective θ := by
-    rw [← LinearMap.range_eq_top]
-    refine (spechtRepAt_stable (k := k) hν (LinearMap.range θ) ?_).resolve_left fun hb => hθv ?_
-    · rintro g _ ⟨x, rfl⟩
-      exact ⟨ρ g x, hθ g x⟩
-    · rw [LinearMap.range_eq_bot.1 hb, LinearMap.zero_apply]
-  obtain rfl : ν = μ := by
-    by_contra hne
-    obtain ⟨s, _⟩ := exists_tableau hν
-    obtain ⟨w, hw, hw0⟩ := exists_signVec_lift θ hθ hsurj _
-      (polytabloid_mem_signVec (k := k) hν s)
-      (fun hz => SpechtCrossKappa.polytabloid_ne_zero (K := k) ν s (congrArg Subtype.val hz))
-    rw [h2 ν hν s hne hdom] at hw
-    exact hw0 ((Submodule.mem_bot k).1 hw)
-  exact ⟨LinearEquiv.ofBijective θ
-    ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).2 hsurj, hsurj⟩, hθ⟩
+/-- **The sign vectors of `S^ν` for the columns of `ν` form a free line.** -/
+theorem signVec_specht_self_free {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν)
+    (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
+    Nonempty (signVec (spechtRepAt (k := k) hν) (colFn hν t) ≃ₗ[k] k) := by
+  rw [signVec_specht_self hν t hc]
+  let e := LinearEquiv.ofInjective (LinearMap.toSpanSingleton k (SpechtSubmodule (k := k) ν)
+    ⟨polytabloid t, polytabloid_mem_specht t⟩) ((injective_iff_map_eq_zero _).2 fun a ha =>
+      smul_polytabloid_eq_zero t (congrArg Subtype.val ha))
+  rw [← LinearMap.range_toSpanSingleton]
+  exact ⟨e.symm⟩
+
+theorem finrank_signVec_specht_self [Nontrivial k] {ν : YoungDiagram} (hν : nOf ν = n)
+    (t : Tableau ν) (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
+    Module.finrank k (signVec (spechtRepAt (k := k) hν) (colFn hν t)) = 1 := by
+  obtain ⟨e⟩ := signVec_specht_self_free hν t hc
+  rw [e.finrank_eq, Module.finrank_self]
+
+end Ring
 
 end QOU.BraidKnot.SpechtSign

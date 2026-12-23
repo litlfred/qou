@@ -10,8 +10,8 @@ proton and neutron magic numbers in adjacent or equal Bring shells
 (`|Δi| ≤ 1`). This module:
 
 1. Records the empirical data as a list of (Z, N, i_Z, i_N) tuples.
-2. Proves the partial claim: all 9 observed double-magic isotopes
-   satisfy Δi ∈ {0, 1}.
+2. Proves the partial claim: the 10 listed double-magic isotopes
+   satisfy Δi ∈ {-1, 0, 1}.
 3. States the framework conjecture as a typeclass.
 4. Computes the search-space reduction (73%) for compute
    optimisation.
@@ -50,12 +50,13 @@ structure DoubleMagicIsotope where
 def DoubleMagicIsotope.deltaI (iso : DoubleMagicIsotope) : ℤ :=
   (iso.iN : ℤ) - (iso.iZ : ℤ)
 
-/-- The 9 empirically observed doubly-magic isotopes. -/
+/-- Ten empirically observed doubly-magic isotopes. -/
 def empiricalDoubleMagicIsotopes : List DoubleMagicIsotope := [
   ⟨"He-4", 2, 2, 1, 1, by decide, by decide, rfl, rfl⟩,
   ⟨"O-16", 8, 8, 2, 2, by decide, by decide, rfl, rfl⟩,
   ⟨"Ca-40", 20, 20, 3, 3, by decide, by decide, rfl, rfl⟩,
   ⟨"Ca-48", 20, 28, 3, 4, by decide, by decide, rfl, rfl⟩,
+  ⟨"Ni-48", 28, 20, 4, 3, by decide, by decide, rfl, rfl⟩,
   ⟨"Ni-56", 28, 28, 4, 4, by decide, by decide, rfl, rfl⟩,
   ⟨"Ni-78", 28, 50, 4, 5, by decide, by decide, rfl, rfl⟩,
   ⟨"Sn-100", 50, 50, 5, 5, by decide, by decide, rfl, rfl⟩,
@@ -65,9 +66,8 @@ def empiricalDoubleMagicIsotopes : List DoubleMagicIsotope := [
 
 /-! ## §2  The Δi ≤ 1 rule on empirical data -/
 
-/-- **Theorem (PROVED).** Every empirically observed doubly-magic
-    isotope satisfies `|Δi| ≤ 1` (in fact, `Δi ∈ {0, 1}` since
-    nuclei have N ≥ Z in stable cases). -/
+/-- **Theorem (PROVED).** Every listed doubly-magic isotope satisfies
+    `|Δi| ≤ 1`. -/
 -- Ref: [leitner2026] conj:double-magic-delta-i-bound
 theorem empirical_deltaI_le_one :
     ∀ iso ∈ empiricalDoubleMagicIsotopes, |iso.deltaI| ≤ 1 := by
@@ -75,11 +75,12 @@ theorem empirical_deltaI_le_one :
   -- Case-split on which isotope.
   fin_cases h <;> decide
 
-/-- **Theorem.** All 9 empirical doubly-magic isotopes have
-    `Δi ∈ {0, 1}` (non-negative). -/
+/-- **Theorem.** Every listed doubly-magic isotope other than the
+    proton-rich `⁴⁸Ni` has `Δi ∈ {0, 1}`. -/
 -- Ref: [leitner2026] conj:double-magic-delta-i-bound
 theorem empirical_deltaI_in_zero_one :
-    ∀ iso ∈ empiricalDoubleMagicIsotopes, iso.deltaI ∈ ({0, 1} : Set ℤ) := by
+    ∀ iso ∈ empiricalDoubleMagicIsotopes, iso.name ≠ "Ni-48" →
+      iso.deltaI ∈ ({0, 1} : Set ℤ) := by
   intro iso h
   fin_cases h <;>
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] <;>

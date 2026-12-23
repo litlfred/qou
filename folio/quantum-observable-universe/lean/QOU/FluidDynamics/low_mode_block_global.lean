@@ -48,16 +48,16 @@ question is the honest remainder of epic `qou-a3n3`; nothing in this
 file (or the corpus) resolves it.
 
 Hypothesis-carrying discrete style as in the GP bricks (§7c: generic
-linearly ordered field; sequences with step inequalities as explicit
+strictly ordered commutative ring; sequences with step inequalities as explicit
 hypotheses — the derivation of those inequalities from a concrete ODE
 discretization is the consumer's obligation, not smuggled in here).
 -/
 
 namespace QOU.FluidDynamics.LowModeBlock
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-omit [Field K] [IsStrictOrderedRing K] in
+omit [CommRing K] [IsStrictOrderedRing K] in
 /-- Monotone energy stays below its initial value. -/
 theorem energy_le_initial (E : ℕ → K) (hmono : ∀ n, E (n + 1) ≤ E n) :
     ∀ n, E n ≤ E 0 := by
