@@ -1909,6 +1909,7 @@ import QOU.Core.RowFlips
 import QOU.Core.RowTable
 import QOU.Core.RowRespects
 import QOU.Core.RowEdges
+import QOU.Core.Band
 import QOU.Core.FoldedProduct
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Hausdorff
@@ -1946,6 +1947,9 @@ import QOU.Transcendental.SimplexGluing.OpenFixed
 import QOU.Transcendental.SimplexGluing.OpenEnd
 import QOU.Transcendental.SimplexGluing.RowThick
 import QOU.Transcendental.SimplexGluing.WordThick
+import QOU.Transcendental.SimplexGluing.BandMap
+import QOU.Transcendental.SimplexGluing.ClosedPieces
+import QOU.Transcendental.SimplexGluing.InequalityPieces
 import QOU.Transcendental.SimplexGluing.Zip
 import QOU.Transcendental.SimplexGluing.ZipModel
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
