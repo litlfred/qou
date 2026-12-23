@@ -99,7 +99,7 @@ SITES = {
         ("folio/quantum-observable-universe/mass-theory/wedderburn-mass-formula.md", "H_{A+Z}(q)"),
     ],
     "3A": [
-        ("folio/quantum-observable-universe/mass-theory/schur-weyl-mass-decomposition.md", "H_{3A}(q)"),
+        ("folio/quantum-observable-universe/mass-archimedean-realisation/schur-weyl-mass-decomposition.md", "H_{3A}(q)"),
         ("folio/quantum-observable-universe/notation/notation-register-table3-data.md", "H_{3A}(q)"),
         ("computations/hecke/hecke_3a_weights.py", "H_{3A}"),
     ],

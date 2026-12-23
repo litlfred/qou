@@ -27,24 +27,24 @@ r = sp.factor(eps / w)
 lim = sp.limit(r, q, 1)
 assert lim == sp.Rational(-3, 2)
 
-mp.mp.dps = 70
-q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
-_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
-from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-me = +_CODATA_M_E
-codata = mp.mpf("0.78233")
-Q = abs(sp.lambdify(q, r, "mpmath")(q0)) * me
-out = {
-    "tau_e": str(tau),
-    "rewrite_channel": str(w),
-    "g": str(g),
-    "g_at_1": "1/2",
-    "Qbeta_over_me_closed": str(r),
-    "limit_q1": str(lim),
-    "g_at_q0": mp.nstr(sp.lambdify(q, g, "mpmath")(q0), 12),
-    "Qbeta_MeV": mp.nstr(Q, 12),
-    "miss_pct": mp.nstr((Q / codata - 1) * 100, 6),
-    "status": "Reading, post-hoc, unscored",
-}
-print(json.dumps(out, indent=1, default=str))
+with mp.workdps(max(70, mp.mp.dps)):
+    q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+    _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E
+    codata = mp.mpf("0.78233")
+    Q = abs(sp.lambdify(q, r, "mpmath")(q0)) * me
+    out = {
+        "tau_e": str(tau),
+        "rewrite_channel": str(w),
+        "g": str(g),
+        "g_at_1": "1/2",
+        "Qbeta_over_me_closed": str(r),
+        "limit_q1": str(lim),
+        "g_at_q0": mp.nstr(sp.lambdify(q, g, "mpmath")(q0), 12),
+        "Qbeta_MeV": mp.nstr(Q, 12),
+        "miss_pct": mp.nstr((Q / codata - 1) * 100, 6),
+        "status": "Reading, post-hoc, unscored",
+    }
+    print(json.dumps(out, indent=1, default=str))

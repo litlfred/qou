@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 27813,
+  "type": 27767,
   "literal": 1866
  },
  "files": {
@@ -830,9 +830,6 @@
   },
   "lean/HeckeTemperleyLieb/SpechtIrreducible.lean": {
    "type": 5
-  },
-  "lean/HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
-   "type": 29
   },
   "lean/HeckeTemperleyLieb/SymmetricCoxeter.lean": {
    "type": 2
@@ -3140,9 +3137,6 @@
    "type": 6,
    "literal": 3
   },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/AdjugateJacInvFun.lean": {
    "type": 5
   },
@@ -3537,21 +3531,21 @@
   "mass-endomorphism/universal-braid-branching.lean": {
    "type": 7
   },
-  "mass-theory/alpha-k-derivation-procedure.lean": {
+  "mass-archimedean-realisation/alpha-k-derivation-procedure.lean": {
    "type": 10,
    "literal": 1
   },
-  "mass-theory/centre-cocentre-descent.lean": {
+  "mass-archimedean-realisation/centre-cocentre-descent.lean": {
    "type": 104,
    "literal": 2
   },
-  "mass-theory/confinement-sdp.lean": {
+  "mass-habiro-plancherel/confinement-sdp.lean": {
    "type": 10
   },
-  "mass-theory/conj-canonical-knot-id-sdp.lean": {
+  "mass-archimedean-realisation/conj-canonical-knot-id-sdp.lean": {
    "type": 1
   },
-  "mass-theory/knot-operator-lp-selection.lean": {
+  "mass-habiro-plancherel/knot-operator-lp-selection.lean": {
    "type": 15
   },
   "mass-theory/transfer-matrix-identities.lean": {

@@ -87,5 +87,7 @@
    "LC_vs_mp_plus_me_pct": "-31.122699"
   }
  },
+ "q0Anchor": "comparison",
+ "q0AnchorReason": "evaluates and compares both proton and CAL-2 muon q_0 pins",
  "note": "CODATA m_p, m_n in comparison rows only; m_mu/m_e (CAL-2) fixes the muon pin."
 }
