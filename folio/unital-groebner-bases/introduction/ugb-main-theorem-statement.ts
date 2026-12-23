@@ -10,7 +10,7 @@ export default theorem({
     paperLocation: "§1, p. 2",
     formalStatus: "proved",
   },
-  uses: ["def:admissible-system", "def:groebner-basis", "def:unital"],
+  uses: ["def:admissible-system", "def:groebner-basis", "def:unital", "def:remainder-module"],
   proofs: ["prf:ugb-main"],
   authorNotes: [
     {

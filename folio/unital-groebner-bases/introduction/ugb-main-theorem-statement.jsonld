@@ -16,7 +16,8 @@
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
     "papers/unital-groebner-bases/blocks/def-groebner-basis",
-    "papers/unital-groebner-bases/blocks/def-unital"
+    "papers/unital-groebner-bases/blocks/def-unital",
+    "papers/unital-groebner-bases/blocks/def-remainder-module"
   ],
   "proofs": [
     "papers/unital-groebner-bases/blocks/prf-ugb-main"
