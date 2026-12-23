@@ -212,6 +212,38 @@
         "reviewed_at": "2026-12-11T19:53:22.460Z",
         "reviewed_sha": "41cbba6f0dcd37da4c397e8414cb34ab34827ce8",
         "evidence": "Case (c), provedIn yekutieli2015-twisted-dq checked in library/arxiv-0905.0488v5 (PDF numbering): Setup 2.6 (char 0 field, parameter algebra per Def 2.1 = complete noetherian local with residue field K, enough O_X-acyclic opens); Ex 2.5(3) differentiable manifold, K=R, every open set N-acyclic for any O_X-module; Thm 7.2 (Total Trivialization): H2(U,O_X)=0 => gauge gerbe G(U) nonempty, H1=0 => connected = items 1 and the connectivity used for 2; Cor 7.5: H1=H2=0 => Ob-bar(P(R,X)(X)) -> TwOb-bar bijection = item 2 as now worded; intro §0.4 states the differentiable consequence. Statement hypotheses (R parameter R-algebra, O_M real smooth functions) match Setup 2.6. Proof.md explains the filtration/obstruction argument faithfully; item 3 is a colimit identification under its stated hypothesis. Lean bean qou-dm62 exists on cat/cat-harness/beans. lean.ref QOU.Torsion.global_gluing is not a formalisation (caveat in .ts says so); it is not the proof of record."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:44:54.000Z",
+        "reviewed_sha": "39d47e390ed39e7422fa6c75e6b9e535a63abb81",
+        "field_hash": {
+          "md": "4bcbc96a8c86",
+          "ts": "4dff2b464dc9"
+        },
+        "result": "warn",
+        "severity": "minor",
+        "evidence": "Items 1 and 2 and all hypotheses match global_gluing_smooth; compiled, standard axioms only. Item 3 speaks of 'the level-n deformation', which the statement never introduces; Lean takes one deformation per level over the same R and M. The proof's remark that really twisted deformations exist on complex manifolds is uncited."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:47:06.000Z",
+        "reviewed_sha": "f2b709fcd03eeca310efde1f7c63eb8336cf8462",
+        "field_hash": {
+          "md": "488e277aaa9a",
+          "ts": "f7d77a5042a5",
+          "proof_md": "2f16a9fb5cec"
+        },
+        "result": "pass",
+        "evidence": "Second reading, of the diff from 39d47e390e: only the three text files changed. Item 3 now introduces one twisted deformation per level with a level-dependent map R -> reals, as global_gluing_smooth does; the uncited remark is gone. Lean unchanged, so the earlier compile and axiom print stand."
       }
     ],
     "proof-rater-strategy-clarity": [
