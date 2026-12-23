@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 The remaining cases: `(a, b)` turns negatively, and so does at least one new edge. For a small
 triangle there is one apex `c` beyond the axis such that the three triangles that join `c` to the
-sides of `(a, b, x)` avoid the rest of the link (`exists_cone`). Throw the negatively turning edges
+sides of `(a, b, x)` avoid the rest of the link (`exists_apex_cone`). Throw the negatively turning edges
 through `c`. The two results differ by a triangle move with corner `c`, whose old edge turns
 positively (`cls_cone_left`, `cls_cone_right`), and this case is known.
 
@@ -293,7 +293,7 @@ lemma sign_heights (P : ℝ) {Q σ : ℝ} (hQ : Q ≠ 0) (hσ : σ ≠ 0) :
     linarith
 
 /-- **Near each point of the triangle one height serves all small triangles.** -/
-theorem exists_cone (hL : NoFlat L) (h : IsDelta L L' a₀ b₀ x₀) (hA : area a₀ b₀ x₀ ≠ 0)
+theorem exists_apex_cone (hL : NoFlat L) (h : IsDelta L L' a₀ b₀ x₀) (hA : area a₀ b₀ x₀ ≠ 0)
     (hp : p ∈ convexHull ℝ {a₀, b₀, x₀}) : ∃ d, pl a₀ b₀ x₀ (axisPt d) ≠ 0 ∧ ∃ ε > 0,
     ∀ u ∈ convexHull ℝ {a₀, b₀, x₀}, ∀ v ∈ convexHull ℝ {a₀, b₀, x₀},
       ∀ m ∈ convexHull ℝ {a₀, b₀, x₀}, dist u p < ε → dist v p < ε → dist m p < ε →
@@ -527,7 +527,7 @@ theorem cls_delta (hL : NoFlat L) (hL' : NoFlat L') (h : IsDelta L L' a₀ b₀ 
     (Set.Finite.isCompact_convexHull (by simp)) ?_ ?_ ?_ ?_ hull₁ hull₂ hull₃ hF₀
   · exact fun M M' a b x hM _ _ _ hx hd => cls_flat (flat_of hM) hd hx
   · intro p hp
-    obtain ⟨d, hd, ε, hε, hcone⟩ := exists_cone hL h hA hp
+    obtain ⟨d, hd, ε, hε, hcone⟩ := exists_apex_cone hL h hA hp
     refine ⟨Metric.ball p ε, Metric.ball_mem_nhds p hε, ?_⟩
     intro M M' a b x hM hM' ha hb hx ha' hb' hx' hF hδ
     have nM := flat_of hM
