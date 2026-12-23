@@ -2,13 +2,13 @@
 # qou-ca27
 $schema: bean/1.0.0
 title: cable-cut-rank producer times out at 600 s
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - stabilization
 created_at: 2026-12-22T21:40:00Z
-updated_at: 2026-12-23T07:03:00Z
+updated_at: 2026-12-23T08:02:00Z
 parent: qou-agvb
 ---
 
@@ -28,3 +28,5 @@ A detached full run from main dff1746b247 finished in 3690 s (about 62 minutes).
 - **2026-12-23T06:53:00Z (antigravity swarm):** Claimed (`todo -> in-progress`) by Worker 2 (branch `antigravity/ca27-cable-cut-rank-resumable-2026-12-23`): add per-row checkpointing/resumable execution (and safe algorithmic speedup if exact-identical) to `computations/probes/cable_cut_rank/cable_cut_rank_probe.py` so it completes cleanly within a 600s sweep budget without altering witness outputs.
 
 - **2026-12-23T07:03:00Z (antigravity swarm):** Opened **Ready PR `#18037`** (`Closes #18032`, branch `antigravity/ca27-cable-cut-rank-resumable-2026-12-23`, head `503a97b2cfe7`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 164 open PRs): **100x exact speedup (3,690 s -> 36.7 s on 1 core!)** via exact meet-in-the-middle forward/adjoint TL contraction (4 A=6 sequential-capture cases 684-825 s -> 4.2-4.3 s each) + per-row `--resume`/`--checkpoint`/`--max-seconds` checkpointing; all 33/33 witness rows & checks 100% bit-for-bit identical to `origin/main`.
+
+- **2026-12-23T08:02:00Z (antigravity swarm):** Completed — PR `#18037` **MERGED 6a3edc637** onto `origin/main` (auto-closing `#18032`): 100x exact speedup (`3,690 s -> 36.7 s`) + per-row `--resume`/`--checkpoint`/`--max-seconds` checkpointing with 33/33 bit-identical witness rows.
