@@ -8,9 +8,7 @@ Take the doublet $V=\mathbb{C}^2$ with $K=\mathrm{diag}(q,q^{-1})$. Assume (i) t
 
 **Convention.** $K=q^H$ with $H=\mathrm{diag}(1,-1)$, so $KEK^{-1}=q^2E$. With the Hecke normalisation used here the Gibbs state of $K$ is the one that makes the partial trace of the braiding scalar, whereas $K^2$ is not.
 
-**Haar weights.** Let $a, b$ be the entries of the first column of the fundamental matrix of $\mathrm{SU}_Q(2)$, so $a^*a + b^*b = 1$, and let $h$ be a Haar state, that is $h(1) = 1$ and $(h \otimes \mathrm{id})\Delta(x) = h(x)\,1$. Then
-$$h(b^*b) = \frac{1}{1+Q^2}, \qquad h(a^*a) = \frac{Q^2}{1+Q^2},$$
-which are the Gibbs weights $p_+$ and $p_-$ at the inverse parameter $q = Q^{-1}$. *Proof.* The coproduct sends $b \mapsto b \otimes a + a^* \otimes b$, hence $b^*b \mapsto b^*b \otimes a^*a + aa^* \otimes b^*b$ plus two terms whose second factors are $a^*b$ and $b^*a$. By the ordered monomial basis these two are independent of $1$ and $b^*b$. Apply $h$ to the first factor. Invariance and $a^*a = 1 - b^*b$ give, on comparing coefficients of $b^*b$, the equation $h(aa^*) = h(b^*b)$. The other relation $aa^* = 1 - Q^2\,b^*b$ turns this into $(1+Q^2)\,h(b^*b) = 1$. $\square$ The argument uses only the algebra relations, so it holds over every commutative ring in which $1+Q^2$ and $Q$ are units. The values are those of \cite{carey-rennie-tong2008}, Prop. 1 and eq. (2).
+**Haar weights.** For $\mathrm{SU}_q(2)$ at spin $1/2$ the Haar weights $h(a^*a),h(b^*b)$ equal the Gibbs weights at the inverse parameter $q\mapsto q^{-1}$ (given the cited relation $h(b^*b)(1+Q^2)=1$).
 
 **Why highest weight.** In $V\\otimes V$ the only basis vectors of non-zero weight are both-up and both-down. So if the weak vertex carries charge, that is, has non-zero weight, it is automatically extremal, and the exponent $2$ is the leg count. A neutral vertex (photon, $Z$) has weight $0$ and gets $1/(1-o^2)$, with no handed factor. That a weak vertex is charged is part of the dictionary, not proved. The sign of the weight is the charge of the process: the both-down value $(1-o)^{-2}$ belongs to the conjugate process, not to the same one.
 

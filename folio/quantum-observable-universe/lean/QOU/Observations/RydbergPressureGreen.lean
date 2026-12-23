@@ -30,8 +30,8 @@ reciprocal law forces the ratio `2`. This file reads both degrees off one graph 
    `A₃`, the edges of the tetrahedral–octahedral honeycomb) have first moment `0` and second
    moment `8 I₃`, so its Laplacian is `4Δ` at long wavelength.
 
-The lattice asymptotics of the Green function (decay `n^(2−d)`) are proved in
-`QOU/Transcendental/MathlibExt/LatticeGreen/Decay`. Why the aether is the `A₃` lattice is not derived. No measured value enters.
+The lattice asymptotics of the Green function (decay `n^(2−d)`, Watson, Joyce) are cited, not
+proved here. Why the aether is the `A₃` lattice is not derived. No measured value enters.
 -/
 
 namespace QOU.Observations.RydbergPressureGreen

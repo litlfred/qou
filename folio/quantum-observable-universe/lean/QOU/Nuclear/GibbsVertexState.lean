@@ -121,8 +121,7 @@ theorem kms_forces_gibbs (q qi si : R) (hqi : q * qi = 1) (hsi : (q + qi) * si =
 
 /-- The Haar weights of `SU_q(2)` at spin 1/2 (Carey–Rennie–Tong, parameter `Q = qi`) are the Gibbs weights:
 from `h(a*a) + h(b*b) = 1` and `h(b*b)(1 + Q²) = 1` one gets `h(b*b) = gibbsUp` and `h(a*a) = gibbsDown`.
-Both relations are proved for every invariant functional on `O_Q(SU(2))` in
-`CompactQuantumMetrics.OqSU2HaarSpinHalf` (`leftInvariant_weights`, `haar_weights`). -/
+The input `h(b*b)(1+Q²) = 1` is the cited relation, not derived here. -/
 theorem haar_eq_gibbs (q qi si x y : R) (hqi : q * qi = 1) (hsi : (q + qi) * si = 1)
     (hxy : x + y = 1) (hy : y * (1 + qi ^ 2) = 1) :
     y = gibbsUp q qi si ∧ x = gibbsDown q qi si := by

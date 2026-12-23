@@ -12,6 +12,6 @@ export default proposition({
   proofs: ["prf:lattice-green-function-decay"],
   cites: ["watson1939-triple", "joyce1998"],
   authorNotes: [
-    { kind: "note", date: "2026-12-23", body: "Issue #18362: replaces the citation of Watson and Joyce for the decay n^(2-d) in prop:rydberg-scale-balance. Lean: QOU/Transcendental/MathlibExt/LatticeGreen/Decay (six files), on the algebra of walks over an ordered commutative ring in MathlibExt/LatticeWalkFrame.lean; the length |x|_w is Walk.Frame.rad, item 4 is tendsto_green_fcc." },
+    { kind: "note", date: "2026-12-23", body: "Issue #18362: the decay n^(2-d) that prop:rydberg-scale-balance cites from Watson and Joyce. Lean: QOU/Transcendental/MathlibExt/LatticeGreen/Decay (six files), on the algebra of walks over an ordered commutative ring in MathlibExt/LatticeWalkFrame.lean; the length |x|_w is Walk.Frame.rad, item 4 is tendsto_green_fcc." },
   ],
 });
