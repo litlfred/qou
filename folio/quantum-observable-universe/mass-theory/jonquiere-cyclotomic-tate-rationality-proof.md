@@ -1,33 +1,23 @@
-The inversion formula relates $\mathrm{Li}_n(z)$ and $\mathrm{Li}_n(1/z)$ through a Bernoulli polynomial in $\log(-z)$. On the unit circle $1/z$ is the complex conjugate of $z$, so the left side becomes twice the real or the imaginary part, depending on the parity of $n$; at a root of unity the Bernoulli argument is the rational number $1/K$, which makes the right side a rational multiple of $\pi^n$.
+The two polylogarithms on the left are the two halves of one Fourier series: the terms of positive frequency give $\mathrm{Li}_n(z)$ and those of negative frequency give $\mathrm{Li}_n(z^{-1})$. That series is the Fourier series of a Bernoulli polynomial. On the unit circle $1/z$ is the complex conjugate of $z$, so the left side is twice the real or the imaginary part, depending on the parity of $n$; at a root of unity the Bernoulli argument is the rational number $1/K$, which makes the right side a rational multiple of $\pi^n$.
 
-**Step 1 (Jonquière inversion formula \cite{lewin1981}).** For
-$z \notin (0, 1)$ and $n \geq 1$:
-
-$$
-  \mathrm{Li}_n(z) \;=\; (-1)^{n - 1}\,\mathrm{Li}_n(z^{-1})
-  \;-\; \frac{(2\pi i)^n}{n!} B_n\!\left(\tfrac{1}{2} + \tfrac{\log(-z)}{2\pi i}\right),
-$$
-
-where the principal branch of $\log$ is taken.
-
-**Step 2 (specialise at $z = \zeta_K = e^{2\pi i/K}$, $K \geq 2$).**
-Here $-\zeta_K = e^{i (2\pi/K + \pi)}$. For $K \geq 2$, the angle
-$2\pi/K + \pi$ exceeds $\pi$, so the principal log subtracts $2\pi$:
+**Step 1 (Fourier series of $B_n$).** For $k \neq 0$ let
+$c_k(n) = \int_0^1 B_n(x)\,e^{-2\pi i k x}\,dx$. The Bernoulli polynomials satisfy $B_n' = n B_{n-1}$ and $\int_0^1 B_n = 0$ for $n \geq 1$, so $B_n(1) = B_n(0)$ for $n \geq 2$, while $B_1(1) - B_1(0) = 1$. Integration by parts gives
 
 $$
-  \log(-\zeta_K) \;=\; i\pi (2 - K)/K.
+  c_k(1) = -\frac{1}{2\pi i k}, \qquad
+  c_k(n) = \frac{n}{2\pi i k}\,c_k(n-1) \quad (n \geq 2),
+  \qquad\text{hence}\qquad
+  c_k(n) = -\frac{n!}{(2\pi i k)^n}.
 $$
 
-Compute the Bernoulli argument:
+For $n \geq 2$ these coefficients are absolutely summable, and $B_n$ on $[0,1]$ is a continuous function with equal values at the two ends, so it is the sum of its Fourier series:
 
 $$
-  \frac{1}{2} + \frac{\log(-\zeta_K)}{2\pi i}
-  \;=\; \frac{1}{2} + \frac{2 - K}{2K}
-  \;=\; \frac{K + (2 - K)}{2K}
-  \;=\; \frac{1}{K}.
+  \sum_{k \neq 0} \frac{e^{2\pi i k x}}{k^n} \;=\; -\frac{(2\pi i)^n}{n!}\,B_n(x),
+  \qquad 0 \leq x \leq 1 .
 $$
 
-The Bernoulli polynomial is therefore evaluated at $1/K$. Substituting into Step 1:
+**Step 2 (the two halves, at $x = 1/K$).** Put $z = e^{2\pi i x}$. The terms with $k \geq 1$ add up to $\mathrm{Li}_n(z)$. The terms with $k = -m$, $m \geq 1$, add up to $(-1)^n\,\mathrm{Li}_n(z^{-1})$, because $(-m)^{-n} = (-1)^n m^{-n}$. This is Jonquière's inversion relation on the unit circle \cite{lewin1981}. At $x = 1/K$ the point $z$ is $\zeta_K = e^{2\pi i/K}$, and
 
 $$
   \mathrm{Li}_n(\zeta_K) - (-1)^{n - 1}\,\mathrm{Li}_n(\zeta_K^{-1})
