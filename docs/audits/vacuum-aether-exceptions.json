@@ -1,5 +1,20 @@
 {
  "files": {
+  "QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
+   "gratuitous_post_tau_fibre": 9,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any nontrivial commutative ring (chiral_odd_rank_two, with IsUnit and non-zero-divisor hypotheses, no field). The Matrix and LinearMap tokens are the transfer matrix F diag(0, u, v) F whose rank is the statement.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/AveragedLetterSpectrum.lean": {
+   "chiral_q_on_bar_even": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the flagged declaration is the definition qTwo q = q + q^-1, the map from the chiral unit q to the vacuum-ring parameter delta. The theorems that use it evaluate the averaged letter on the eigenvalues q and -q^-1 of the Hecke generator, which need the chiral root, so the definition stays on units.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean": {
+   "gratuitous_post_tau_fibre": 48,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the Matrix tokens are Matrix.cons_val_* and head/tail simp lemmas for the vector notation ![...] of shape triples, not matrices; the statements are edge and cusp equations of shapes at a root t of a polynomial. (Whether they hold over a field other than C is a base-ring question, not a post-transcription one.)",
+   "pr": "qou-aq30 first half"
+  },
   "QOU/MathlibExt/Plucker/RatFuncDeriv.lean": {
    "field_on_ring_algebra": 1,
    "gratuitous_post_tau_fibre": 4,
