@@ -88,14 +88,13 @@ lemma linkOfList_step {L₁ L₂ : List (Fin m × Bool)} (h : Red.Step L₁ L₂
   obtain @⟨L₁, L₂, x, b⟩ := h
   apply Quotient.sound
   show DeltaEquiv _ _
-  have hp := pad_ne_nil_of_letter x
   have e1 : toBraidWord (L₁ ++ (x, b) :: (x, !b) :: L₂) ++ pad m =
       toBraidWord L₁ ++ [letter (x, b), flip (letter (x, b))] ++ (toBraidWord L₂ ++ pad m) := by
     simp [toBraidWord, letter_not]
   have e2 : toBraidWord (L₁ ++ L₂) ++ pad m = toBraidWord L₁ ++ (toBraidWord L₂ ++ pad m) := by
     simp [toBraidWord]
   rw [e1, e2]
-  exact closureLink_rII _ _ _ (by simp [hp])
+  exact closureLink_rII _ _ _
 
 /-- The link class of a free-group element. -/
 noncomputable def linkOfFree (g : FreeGroup (Fin m)) : LinkClass :=
@@ -190,7 +189,7 @@ theorem braidLink_mk (L : List (Fin m × Bool)) (hL : L ≠ []) :
   | succ k =>
     apply Quotient.sound
     show DeltaEquiv _ _
-    have h := closureLink_rII (toBraidWord (x :: L')) [] ⟨⟨0, by omega⟩, true⟩ (by simp [toBraidWord])
+    have h := closureLink_rII (toBraidWord (x :: L')) [] ⟨⟨0, by omega⟩, true⟩
     simpa [pad] using h
 
 /-- Every braid is the class of a nonempty word. -/
