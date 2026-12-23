@@ -1394,12 +1394,12 @@ pub fn evaluate_spec(spec: &ObservableSpec, ctx: &SubstrateContext) -> Evaluated
     let (jac, agree) = certified_jacobian(spec, ctx);
     let [do_dme, do_dq, do_dmpi] = jac.map(|d| Float::with_val(prec, d));
 
-    // Truncation floor 10^{-dps}
-    let trunc_floor = f_i64(prec, 1) / f_i64(prec, 10).pow(dps as u32);
+    // Digit serialization floor 10^{-dps}
+    let digit_floor = f_i64(prec, 1) / f_i64(prec, 10).pow(dps as u32);
     let var_pred: Float = Float::with_val(prec, &do_dme * &ctx.m_e_sigma_mev).pow(2)
         + Float::with_val(prec, &do_dq * &ctx.q0_proton_sigma).pow(2)
         + Float::with_val(prec, &do_dmpi * &ctx.m_pi_pm_sigma_mev).pow(2)
-        + trunc_floor.pow(2);
+        + digit_floor.pow(2);
     let sigma_pred = var_pred.sqrt();
 
     let delta_mu_pin_on_hold = ctx.q0_muon_opt.as_ref().map(|q_mu| {

@@ -1,8 +1,7 @@
 {
-  "computedAt": "2026-05-06T00:15:18.181865+00:00",
   "computation": "ew-interface-knot-probe",
+  "computedAt": "2026-12-22T23:55:23.590826+00:00",
   "description": "Hoefsmit-action enumeration of β_EW(Δ_I^minimal) on H_6(q) standard tableaux.  Δ_I^minimal := σ_2 · σ_4 · σ_2 (per def:ew-interface-knot).  Quantifies which tableaux remain simultaneous eigenvectors of all five σ_1..σ_5 (and are therefore Higgs-invariant under Δ_I^minimal coupling) vs which acquire off-diagonal mixing from the interface generators σ_2, σ_4.",
-  "auditOnly": "docs/audits/2026-05-06-delta-I-interface-knot-refinement.md",
   "reference_blocks": [
     "def:ew-interface-knot",
     "conj:hoefsmit-ew-cell-content",
@@ -87,7 +86,12 @@
   },
   "verdict": "delta-I-trivialises-on-2-of-20-pure-tableaux",
   "interpretation": "If Δ_I^minimal mixes ALL disjoint-pure tableaux, then the Higgs-vev coupling has no diagonal-invariant subspace in the EW pure-eigenspace decomposition — every state acquires non-trivial Δ_I-induced rotation.  This is structurally consistent with EWSB being a genuinely non-abelian (non-disjoint) coupling.  Quantitative match against Weinberg θ_W requires extracting the actual eigenvalue structure of β_EW(Δ_I^minimal), not just counting which tableaux become mixed.",
-  "engine": "python",
   "scriptFile": "ew_interface_knot_probe.py",
-  "commitSha": "610a6aa2bde5fabec35796ead6bbb0adb76f6533"
+  "scriptHash": "d4fd908d786b",
+  "scriptCommitSha": "4263f0efdb341089537a5f7d27a7850d59420d16",
+  "commitSha": "4263f0efdb341089537a5f7d27a7850d59420d16",
+  "engine": "python",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
