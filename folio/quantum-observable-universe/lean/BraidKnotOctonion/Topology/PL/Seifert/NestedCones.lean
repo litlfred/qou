@@ -209,9 +209,10 @@ lemma exists_cw {l : Fin n} {k : Fin (2 * m + 5)} {t : V n m → ℝ}
     rw [e, cw, show c = 1 - α by linarith]
     simp [coneTri]
   · have hbc : 0 < b + c := by linarith
+    have hd : (b + c) * (c / (b + c)) = c := by rw [← mul_div_assoc, mul_comm, mul_div_assoc, div_self hbc.ne', mul_one]
     refine ⟨k, c / (b + c), α, ⟨by positivity, (div_lt_one hbc).2 (by linarith)⟩, a0, by linarith, ?_⟩
     rw [e, cw, smul_add, smul_smul, smul_smul, show (1 - α) = b + c by linarith,
-      show (b + c) * (1 - c / (b + c)) = b by field_simp; ring, show (b + c) * (c / (b + c)) = c by field_simp, add_assoc]
+      show (b + c) * (1 - c / (b + c)) = b by rw [mul_sub, hd]; ring, hd, add_assoc]
     rfl
 
 lemma level_aux {a a' h α α' x y rx ry rx' ry' κ : ℝ} (ha : 0 < a) (hh : 0 ≤ h) (hκ : 0 < κ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
