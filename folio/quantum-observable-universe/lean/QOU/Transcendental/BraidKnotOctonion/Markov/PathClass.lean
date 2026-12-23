@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.Topology.PL.Markov.PathWord
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathWord
 import BraidKnotOctonion.Topology.PL.Braiding.AngularEvents
 import QOU.BraidsAndKnots.GenBraid.ReadsClass
 
@@ -55,7 +55,7 @@ lemma ClassIs.unique {β β' : BraidClosure} (h : ClassIs M σ D β) (h' : Class
 /-- The uniform cut into `N` parts. -/
 lemma cutOK_uniform {N : ℕ} (hN : 1 ≤ N) : CutOK N fun j => (j : ℝ) / N := by
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
-  refine ⟨hN, by simp, by field_simp, fun a b hab _ => ?_⟩
+  refine ⟨hN, by simp, div_self hN'.ne', fun a b hab _ => ?_⟩
   exact div_lt_div_of_pos_right (by exact_mod_cast hab) hN'
 
 /-- **Data in general position have a closed braid.** -/
