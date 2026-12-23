@@ -356,8 +356,6 @@ theorem jones_two (hr : ∀ n, IsRegular (sFact r n)) {l : ℕ} (hl : l < N) (u 
   rw [mem_range] at hp
   obtain ⟨q, rfl⟩ := Nat.exists_eq_add_of_le (by omega : p ≤ m)
   rw [Nat.add_sub_cancel_left, map_smul, smul_smul, tq_tp, jc_mul r N hr (by omega)]
-  congr 1
-  ring
 
 /-- **The Yang–Baxter equation for `R_J`**, when no `s^k - s^{-k}`, `k ≥ 1`, is a zero divisor. -/
 theorem jonesOp_yb_of_regular (hr : ∀ n, IsRegular (sFact r n)) :
@@ -441,5 +439,6 @@ theorem jonesOp_mul_inv_of_regular (hr : ∀ n, IsRegular (sFact r n)) : jonesOp
         rw [← h4]; refine sum_congr rfl fun n _ => ?_; push_cast; rw [add_sub_cancel_right]]
       rw [mul_zero, zero_smul]
   rw [sum_congr rfl h2, sum_ite_eq' (range ((i : ℕ) + 1)) 0, if_pos (by simp)]
+  rfl
 
 end MathlibExt.KashaevJones
