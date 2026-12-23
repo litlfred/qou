@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/idle-backlog.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/unitarity-counterexample",
+    "sha": "214b4f06bd0561fdcda652255aad4fd66dafb13e",
+    "pr": "claude/unitarity-counterexample",
+    "run": "51197946855"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/idle-backlog",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "idle-backlog",
+      "title": "idle-backlog",
+      "description": "While idle or waiting on a long-running async task (Lean build, compute script, CI run, background agent), pull the applicable backlog in priority order and work non-conflicting items instead of stalling. Generalises AGENTS.md's 5-minute idle trigger into a reusable skill. Use whenever blocked on an async wait with no substantive output to produce.",
+      "instructionsPath": "skills/local/idle-backlog.md",
+      "instructionLines": 62,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
