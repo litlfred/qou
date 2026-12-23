@@ -9,12 +9,12 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.FirstPage.PermLength.hecke_limit_page",
     validation: "leanok",
   },
-  provedIn: {
-    cite: "weibel1994",
-    locator:
-      "§9.2 (HH^k(A, M) = 0 for k >= 1 on separable algebras), §9.1 (HH^0(A, A) = Z(A)), and §5.5 (bounded-filtration spectral-sequence limit page)",
-  },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "`provedIn` removed: the Lean theorem named in `lean.ref` proves the whole statement and `prf:spectral-sequence-collapse` now proves the vanishing theorem instead of quoting it.",
+    },
     {
       kind: "status",
       date: "2026-12-22",

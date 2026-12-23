@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Complete decomposition of the tensor tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor"
+    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-complete"
@@ -30,7 +31,7 @@
     "knot-invariant",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.Braiding.two_strand_decomposition",
+  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.tensor_tower_decomposition",
   "text": "knot-eigenbasis-complete.md",
   "leanSource": "knot-eigenbasis-complete.lean",
   "provenance": "authored"
