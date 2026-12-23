@@ -60,16 +60,18 @@ HONEST SCOPE (stated up front, NOT overclaimed):
 from __future__ import annotations
 
 import importlib.util
-import math
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
+
+import mpmath as mp
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 # reuse the certified 5₂ sandwich machinery UNCHANGED (K1/K2/K3 ✓, unflipped)
@@ -88,11 +90,15 @@ ORD = 18  # exact-integer q-series order the sandwich certifies (K2)
 # the same 3. Corpus q-drift of that off-diagonal entry (StokesSymmetryConstant
 # R1, cited — NOT recomputed here): 3 at q→0 → 1.5852 at the substrate q̃_sub.
 FOURONE_DT_CONST = 3
-FOURONE_SUBSTRATE_R1 = 1.5852  # cited: StokesSymmetryConstant.lean (R1 reading)
+FOURONE_SUBSTRATE_R1 = "1.5852"  # cited: StokesSymmetryConstant.lean (R1 reading)
 
 
 def _coeff(series, k):
     return series[k] if k < len(series) else Fr(0)
+
+
+def _frac_to_mpf(x: Fr) -> mp.mpf:
+    return mp.mpf(x.numerator) / mp.mpf(x.denominator)
 
 
 def build_5two_S():
@@ -112,26 +118,29 @@ def series_add(a, b, order=ORD):
     return [_coeff(a, k) + _coeff(b, k) for k in range(order + 1)]
 
 
-def eval_series(series, q, order):
-    return sum(float(_coeff(series, k)) * q ** k for k in range(order + 1))
+def eval_series(series, q: Fr, order: int) -> Fr:
+    return sum((_coeff(series, k) * (q ** k) for k in range(order + 1)), Fr(0))
 
 
 def is_q_constant(series, order=ORD):
     return all(_coeff(series, k) == 0 for k in range(1, order + 1))
 
 
-def saddle_geometry(cp0, cm0):
+def saddle_geometry(cp0: Fr, cm0: Fr):
     """(angle off diagonal, magnitude, perpendicular offset distance) for the
     leading (q→0) saddle vector v = (cp0, cm0)."""
-    o = cp0 - cm0
-    s = cp0 + cm0
-    angle = math.degrees(math.atan2(float(o), float(s)))
-    mag = math.hypot(float(cp0), float(cm0))
-    perp = abs(float(o)) / math.sqrt(2.0)
+    o = _frac_to_mpf(cp0 - cm0)
+    s = _frac_to_mpf(cp0 + cm0)
+    cp_mp = _frac_to_mpf(cp0)
+    cm_mp = _frac_to_mpf(cm0)
+    angle = mp.degrees(mp.atan2(o, s))
+    mag = mp.hypot(cp_mp, cm_mp)
+    perp = abs(o) / mp.sqrt(2)
     return angle, mag, perp
 
 
 def main() -> int:
+    set_compute_dps()
     print("=" * 78)
     print(" saddle-offset probe — 4₁ (amphichiral) vs 5₂ (chiral) certified "
           "Stokes data")
@@ -157,8 +166,8 @@ def main() -> int:
     print(f"     ι-odd OFFSET o(q) = c⁺−c⁻ = "
           f"{[str(_coeff(offset, k)) for k in range(6)]} …")
     print(f"     q→0 offset o(0) = {o0}   (the {{3,4}} ι-odd difference)")
-    print(f"     saddle angle θ(0) = {angle2:.4f}°   |v(0)| = {mag2:.4f}   "
-          f"perp offset = {perp2:.4f}")
+    print(f"     saddle angle θ(0) = {float(angle2):.4f}°   |v(0)| = {float(mag2):.4f}   "
+          f"perp offset = {float(perp2):.4f}")
     print(f"     offset q-independent? {off_is_const}  "
           f"(picture predicts NO — the saddle is q-deformed)")
 
@@ -166,19 +175,28 @@ def main() -> int:
     # truncation-stability guard (compare O(q^18) vs O(q^12)).
     print("\n[5₂] saddle drift at |q|<1 (truncation-stable points only):")
     drift = {}
-    for q in (0.02, 0.05, 0.10, 0.20):
-        cp_hi, cm_hi = eval_series(c_plus, q, ORD), eval_series(c_minus, q, ORD)
-        cp_lo, cm_lo = eval_series(c_plus, q, 12), eval_series(c_minus, q, 12)
-        stable = (abs(cp_hi - cp_lo) < 1e-6 and abs(cm_hi - cm_lo) < 1e-6)
+    for q_label, q_frac in (("0.02", Fr(2, 100)), ("0.05", Fr(5, 100)),
+                            ("0.1", Fr(1, 10)), ("0.2", Fr(1, 5))):
+        cp_hi_f, cm_hi_f = eval_series(c_plus, q_frac, ORD), eval_series(c_minus, q_frac, ORD)
+        cp_lo_f, cm_lo_f = eval_series(c_plus, q_frac, 12), eval_series(c_minus, q_frac, 12)
+        stable = (abs(cp_hi_f - cp_lo_f) < Fr(1, 10**6)
+                  and abs(cm_hi_f - cm_lo_f) < Fr(1, 10**6))
+        cp_hi = _frac_to_mpf(cp_hi_f)
+        cm_hi = _frac_to_mpf(cm_hi_f)
         o = cp_hi - cm_hi
-        ang = math.degrees(math.atan2(o, cp_hi + cm_hi))
-        mag = math.hypot(cp_hi, cm_hi)
-        drift[f"q={q}"] = {"c_plus": cp_hi, "c_minus": cm_hi, "offset": o,
-                           "angle_deg": ang, "magnitude": mag,
-                           "trunc_stable": stable}
+        ang = mp.degrees(mp.atan2(o, cp_hi + cm_hi))
+        mag = mp.hypot(cp_hi, cm_hi)
+        drift[f"q={q_label}"] = {
+            "c_plus": mp.nstr(cp_hi, 30),
+            "c_minus": mp.nstr(cm_hi, 30),
+            "offset": mp.nstr(o, 30),
+            "angle_deg": mp.nstr(ang, 30),
+            "magnitude": mp.nstr(mag, 30),
+            "trunc_stable": stable,
+        }
         flag = "stable" if stable else "UNSTABLE (series radius exceeded)"
-        print(f"     q={q:<5}: offset={o:+.5f}  angle={ang:+.4f}°  "
-              f"|v|={mag:.5f}  [{flag}]")
+        print(f"     q={q_label:<5}: offset={float(o):+.5f}  angle={float(ang):+.4f}°  "
+              f"|v|={float(mag):.5f}  [{flag}]")
 
     # ================= 4₁ (amphichiral control) ============================
     # Decidable from the certified S⁺(0)=[[1,3],[0,1]] + amphichiral collapse:
@@ -190,7 +208,7 @@ def main() -> int:
           "DT const 3):")
     print(f"     saddle vector v = (3, 3)  ON the classical diagonal")
     print(f"     ι-odd OFFSET o = 3 − 3 = {o0_41}   (vanishes — amphichiral)")
-    print(f"     saddle angle θ = {angle41:.4f}°   |v| = {mag41:.4f}")
+    print(f"     saddle angle θ = {float(angle41):.4f}°   |v| = {float(mag41):.4f}")
     print(f"     [cited, not recomputed] off-diagonal q-drift: 3 (q→0) → "
           f"{FOURONE_SUBSTRATE_R1} (substrate) — the MAGNITUDE moves while the "
           f"OFFSET stays 0 (StokesSymmetryConstant R1).")
@@ -198,7 +216,7 @@ def main() -> int:
     # ================= verdict (honest, scope-labelled) ====================
     a1 = (o0 == 1)
     a2 = (o0_41 == 0)
-    a3 = (angle2 > 0.0 and angle41 == 0.0)
+    a3 = (angle2 > 0 and angle41 == 0)
     a4 = (not off_is_const)
     all_dt_legs = a1 and a2 and a3 and a4
 
@@ -206,7 +224,7 @@ def main() -> int:
         "SADDLE-OFFSET PICTURE CONFIRMED AT THE DT LIMIT [scope-(a)], q=1 leg "
         "OPEN. Lifting the certified {3,4} Stokes data into a 2-D saddle "
         f"vector v(q)=(c⁺,c⁻): chiral 5₂ has v(0)=({cp0},{cm0}) sitting OFF "
-        f"the classical (amphichiral) diagonal at angle {angle2:.3f}° with "
+        f"the classical (amphichiral) diagonal at angle {float(angle2):.3f}° with "
         f"ι-odd offset o(0) = c⁺−c⁻ = {o0} — reproducing EXACTLY the ι-odd "
         "{3,4} difference (the merged distinguisher's chiralityOdd 4 3 = 1) as "
         "the SEMICLASSICAL (q→0) displacement of the saddle. Amphichiral 4₁ "
@@ -257,17 +275,17 @@ def main() -> int:
         "offset_series": [str(_coeff(offset, k)) for k in range(ORD + 1)],
         "saddle_vector_q0": [str(cp0), str(cm0)],
         "offset_q0": str(o0),
-        "saddle_angle_q0_deg": angle2,
-        "magnitude_q0": mag2,
-        "perp_offset_q0": perp2,
+        "saddle_angle_q0_deg": mp.nstr(angle2, 30),
+        "magnitude_q0": mp.nstr(mag2, 30),
+        "perp_offset_q0": mp.nstr(perp2, 30),
         "offset_is_q_constant": off_is_const,
         "drift_samples": drift,
         "provenance": "qbeta_g3_5two_stokes_sandwich.py (K1/K2/K3 ✓, unflipped)"})
     wb.add_data("fourone", {
         "saddle_vector": ["3", "3"],
         "offset": str(o0_41),
-        "saddle_angle_deg": angle41,
-        "magnitude": mag41,
+        "saddle_angle_deg": mp.nstr(angle41, 30),
+        "magnitude": mp.nstr(mag41, 30),
         "dt_spectrum": "{3} (amphichiral collapse of {3,4})",
         "offdiag_drift_cited": {"q_to_0": 3, "substrate_R1": FOURONE_SUBSTRATE_R1,
                                 "source": "StokesSymmetryConstant.lean (R1)"},
@@ -282,20 +300,20 @@ def main() -> int:
     wb.add_data("verdict", verdict)
     wb.add_assertion(
         "fivetwo_offset_q0_reproduces_34_difference",
-        computed=float(o0), expected=1.0, tolerance=0.5,
+        computed=str(o0), expected="1", tolerance="0.5",
         source="o(0) = c^+(0) - c^-(0) = 4 - 3 = 1, the ι-odd {3,4} datum "
                "(DEFINED before compute; not tuned)")
     wb.add_assertion(
         "fourone_offset_vanishes_amphichiral",
-        computed=float(o0_41), expected=0.0, tolerance=0.5,
+        computed=str(o0_41), expected="0", tolerance="0.5",
         source="amphichiral 4₁: single DT constant 3, v=(3,3) on diagonal")
     wb.add_assertion(
         "saddle_angle_split_chiral_vs_amphichiral",
-        computed=1.0 if a3 else 0.0, expected=1.0, tolerance=0.5,
+        computed="1" if a3 else "0", expected="1", tolerance="0.5",
         source="5₂ angle>0 (near-but-not-on), 4₁ angle=0 (on the saddle)")
     wb.add_assertion(
         "fivetwo_offset_is_q_deformed",
-        computed=0.0 if off_is_const else 1.0, expected=1.0, tolerance=0.5,
+        computed="0" if off_is_const else "1", expected="1", tolerance="0.5",
         source="o(q) is NOT a q-constant — the saddle genuinely deforms with q "
                "(picture: near-but-not-on, moves off the classical position)")
     wb.save()

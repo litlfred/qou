@@ -92,15 +92,15 @@ def main() -> int:
         M = sigmas[0]  # σ_1
         chi = _trace(M, dim)
         ratio = chi / h
-        residue = float(mp.fabs(ratio - mp.mpf(c_expected)))
-        max_self_conj_residue = max(max_self_conj_residue, mp.mpf(residue))
+        residue = mp.fabs(ratio - mp.mpf(c_expected))
+        max_self_conj_residue = max(max_self_conj_residue, residue)
         self_conj_results.append({
             "shape": str(shape),
             "dim": dim,
-            "chi_lambda_sigma_1": float(chi),
-            "chi_over_h": float(ratio),
+            "chi_lambda_sigma_1": mp.nstr(chi, 30),
+            "chi_over_h": mp.nstr(ratio, 30),
             "expected_integer": c_expected,
-            "residue": residue,
+            "residue": mp.nstr(residue, 30),
         })
 
     # === Pair characters for λ = (3, 1, 1) in H_5 ===
@@ -133,17 +133,17 @@ def main() -> int:
 
     pair_results = {
         "lambda": "(3, 1, 1)",
-        "adjacent_pair_chi_value": float(chi_adj),
-        "adjacent_pair_chi_expected_h2": float(chi_adj_expected),
-        "adjacent_pair_residue": res_adj,
-        "nonadjacent_pair_chi_value": float(chi_nonadj),
+        "adjacent_pair_chi_value": mp.nstr(chi_adj, 30),
+        "adjacent_pair_chi_expected_h2": mp.nstr(chi_adj_expected, 30),
+        "adjacent_pair_residue": mp.nstr(res_adj, 30),
+        "nonadjacent_pair_chi_value": mp.nstr(chi_nonadj, 30),
         "nonadjacent_pair_chi_expected_h2_minus_2":
-            float(chi_nonadj_expected),
-        "nonadjacent_pair_residue": res_nonadj,
-        "coxeter_triple_chi_value": float(chi_triple),
+            mp.nstr(chi_nonadj_expected, 30),
+        "nonadjacent_pair_residue": mp.nstr(res_nonadj, 30),
+        "coxeter_triple_chi_value": mp.nstr(chi_triple, 30),
         "coxeter_triple_chi_expected_minus_h":
-            float(chi_triple_expected),
-        "coxeter_triple_residue": res_triple,
+            mp.nstr(chi_triple_expected, 30),
+        "coxeter_triple_residue": mp.nstr(res_triple, 30),
     }
 
     (
@@ -161,17 +161,17 @@ def main() -> int:
         )
         .set_content_block("prop:symbolic-character-table")
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
-        .add_parameter("h_at_q0", float(h))
+        .add_parameter("h_at_q0", mp.nstr(h, 30))
         .add_parameter("max_self_conj_residue",
-                       float(max_self_conj_residue))
+                       mp.nstr(max_self_conj_residue, 30))
         .add_data("self_conjugate_single_generator_table",
                   self_conj_results)
         .add_data("pair_character_identities_lambda_311", pair_results)
         .add_assertion(
             name="self_conjugate_chi_over_h_are_integers",
-            computed=max_self_conj_residue,
-            expected=0.0,
-            tolerance=1e-40,
+            computed=mp.nstr(max_self_conj_residue, 30),
+            expected="0",
+            tolerance="1e-40",
             unit=(
                 "max over {(2,1), (3,1,1), (3,2,1), (4,1,1,1)} of "
                 "|χ_λ(σ_1)/h − c_λ|, c_λ ∈ {1, 3, 8, 10}"
@@ -183,22 +183,22 @@ def main() -> int:
         )
         .add_assertion(
             name="pair_character_311_adjacent_equals_h_squared",
-            computed=res_adj,
-            expected=0.0, tolerance=1e-40,
+            computed=mp.nstr(res_adj, 30),
+            expected="0", tolerance="1e-40",
             unit="|χ_(3,1,1)(σ_1 σ_2) − h²|",
             source="prop:symbolic-character-table pair-character row.",
         )
         .add_assertion(
             name="pair_character_311_nonadjacent_equals_h_squared_minus_2",
-            computed=res_nonadj,
-            expected=0.0, tolerance=1e-40,
+            computed=mp.nstr(res_nonadj, 30),
+            expected="0", tolerance="1e-40",
             unit="|χ_(3,1,1)(σ_1 σ_3) − (h² − 2)|",
             source="prop:symbolic-character-table pair-character row.",
         )
         .add_assertion(
             name="coxeter_triple_311_equals_minus_h",
-            computed=res_triple,
-            expected=0.0, tolerance=1e-40,
+            computed=mp.nstr(res_triple, 30),
+            expected="0", tolerance="1e-40",
             unit="|χ_(3,1,1)(σ_1 σ_2 σ_3) − (−h)|",
             source="prop:symbolic-character-table Coxeter-triple row.",
         )
@@ -211,7 +211,7 @@ def main() -> int:
     print(f"{'shape':<15} {'dim':<5} {'χ/h':<20} {'expected':<10} {'residue':<10}")
     for r in self_conj_results:
         print(f"  {r['shape']:<13} {r['dim']:<5} "
-              f"{r['chi_over_h']:<20.15f} {r['expected_integer']:<10} "
+              f"{float(r['chi_over_h']):<20.15f} {r['expected_integer']:<10} "
               f"{float(r['residue']):.2e}")
     print()
     print(f"Pair characters for λ = (3,1,1):")

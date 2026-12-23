@@ -135,7 +135,14 @@ def main() -> int:
           "The bound uses only the exact identity S1=k!/3, Cauchy–Schwarz, and Σf≤I(k).")
 
     try:
+        from decimal import Decimal, localcontext
         from witness_base import WitnessBuilder
+
+        def _fmt_frac(frac: Fraction) -> str:
+            with localcontext() as ctx:
+                ctx.prec = 30
+                return str(Decimal(frac.numerator) / Decimal(frac.denominator))
+
         wb = WitnessBuilder("keystone-c8-superexp-proof", engine="python-exact")
         wb.set_description(
             "PROOF of s5-so3 keystone necessary-condition C8: the Plancherel-weighted "
@@ -144,7 +151,7 @@ def main() -> int:
             "(C) Σf^(λ/(2,1))≤I(k) ⇒ w_std≥k!/(9 I(k)), super-exp (I(k)=involution#=S(n)|q=1). "
             "Upgrades C8 from verified-k≤10 to proved growth class. No fit; adds a test-proof, "
             "does not construct geometric W_λ.")
-        wb.add_data("bound_table", {str(k): {kk: (float(vv) if kk in ('w_std', 'lb') else int(vv))
+        wb.add_data("bound_table", {str(k): {kk: (_fmt_frac(vv) if kk in ('w_std', 'lb') else int(vv))
                                              for kk, vv in v.items()} for k, v in rows.items()})
         wb.add_assertion(
             name="c8_superexp_lower_bound_proved",
