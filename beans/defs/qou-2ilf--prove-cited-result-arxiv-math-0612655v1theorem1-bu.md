@@ -2,7 +2,7 @@
 # qou-2ilf
 $schema: bean/1.0.0
 title: Prove cited result arxiv-math-0612655v1#theorem:1 (butruille2010) in Lean
-status: todo
+status: in-progress
 type: task
 tags:
     - cited-result
@@ -29,3 +29,10 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 This id is also used by beans/defs/qou-2ilf.md (icosahedral lift), which is a different, completed or running task.
 
 2026-12-23: Released, no Lean written. The statement was read and no free data or counterexample was found; the file has no sorry. A proof needs isometry groups as Lie groups, the classification of the pairs (G, H), and covering spaces. Files: /mnt/project-files/cited-geometry-2026-12-23/.
+
+## 2026-12-24 claimed, general pieces first
+Thread "Complete the mass theory results, I–P", https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p .
+
+A difference between the statement and the source: Theorem 1 also says that each of the four spaces carries an invariant nearly Kähler structure. ButruilleThm1 takes the four models as data (ButruilleTheory), so it does not assert that they exist. A full proof also needs Nonempty ButruilleTheory.
+
+First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commutative ring with an automorphism of order 3, the invariant nearly Kähler identity on the complement of the fixed subalgebra (the existence half, on the level of Lie algebras). Nothing is proved yet.
