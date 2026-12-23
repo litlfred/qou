@@ -2,13 +2,13 @@
 # qou-vfy1
 $schema: bean/1.0.0
 title: 221 blocks assert computation.status "verified"; 64 are not supported by the witness they cite
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T05:20:00Z
-updated_at: 2026-12-23T04:40:33Z
+updated_at: 2026-12-23T10:18:10Z
 parent: qou-5vkl
 ---
 
@@ -631,3 +631,5 @@ For the last two the honest outcome is a status change, not an assertion: an own
 term6-residues-at-roots now carries 42 assertions from the definition of Term 6 (all pass), exact 50-digit values, all 6 atoms. Unbacked verified: 3 → 2 once it merges (the other two are on the owner card).
 
 **Finding, not fixed:** the closed-form pole order 18Z + 21N + 1 of `computations/d_u_closed_form_proof.py` (PR #539, "categorically proved") disagrees with the reduced fraction for deuteron (46 vs 40), tritium (66 vs 61) and helium-4 (78 vs 79); helium-3 agrees (58). The non-zero-pole factor is (u^4+1)^m (q = ±i), not the stated (1+u^2)^(3A−1). It is recorded per row as `closed_form_match`, not asserted. Which trace the closed form was derived for (the older sympy tr_M_atomic or the LaurentQ fast path) needs checking before anything is called wrong.
+
+Done 2026-12-23. PR #18149 merged (merge commit 58d543fb1f). Evidence: intro-key-results and sigma-shell-from-beta-chain-derivation-table-data are now labelled experimental, as the owner chose on the card at 07:11:21Z ("Relabel both as experimental"). Duplicate keys were removed. The gates passed at head 4b3566cc2a.

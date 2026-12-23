@@ -2,11 +2,11 @@
 # qou-p0l3
 $schema: bean/1.0.0
 title: Prove both atom-trace pole orders in Lean and retire the 18Z+21N+1 passages
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T07:10:41Z
-updated_at: 2026-12-23T07:10:41Z
+updated_at: 2026-12-23T10:18:10Z
 parent: qou-5vkl
 ---
 
@@ -16,3 +16,5 @@ Scope: add `QOU/MassTheory/AtomTracePoleOrderCleared.lean` (cleared identity; po
 
 ## Done when
 The PR is merged with lean-direct exit 0, no sorry, standard axioms only.
+
+Done 2026-12-23. PR #18125 merged (merge commit 81288e0f74). Evidence: AtomTracePoleOrderCleared.lean (CommRing only) proves the pole order 12Z+20N+14 at u = 0 and 3Z+N−1 at each root of u⁴+1 for every Z, N; prop:per-nucleon-shift-additive-linearity now names it in lean.ref. The gates passed at head 0e7ea56a8d: KG check, result-completeness, strangler diff and preflight.
