@@ -38000,6 +38000,11 @@
           "size": "31.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/StdTriangleEdges.lean",
+          "bytes": 2280,
+          "size": "2.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/StrandPolygon.lean",
           "bytes": 10313,
           "size": "10.1 KB"
@@ -42943,6 +42948,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/ChartCellGood.lean",
           "bytes": 3535,
           "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/ChartDenominator.lean",
+          "bytes": 599,
+          "size": "599 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
@@ -48156,8 +48166,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 485320,
-          "size": "473.9 KB"
+          "bytes": 484977,
+          "size": "473.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Algebra/BlockDetProd.lean",
@@ -85641,8 +85651,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/BraidClosure/IsUnknotOfDeltaEquiv.lean",
-          "bytes": 2580,
-          "size": "2.5 KB"
+          "bytes": 2878,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/BraidClosure/SplitClosureLink.lean",
@@ -85846,13 +85856,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient.lean",
-          "bytes": 1669,
-          "size": "1.6 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/ExistsConjUpper.lean",
-          "bytes": 1127,
-          "size": "1.1 KB"
+          "bytes": 1332,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/IsomApply.lean",
@@ -85870,29 +85875,14 @@
           "size": "506 B"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/MeasurableT.lean",
-          "bytes": 560,
-          "size": "560 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/MeasurableZ.lean",
-          "bytes": 556,
-          "size": "556 B"
-        },
-        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/VolEqTopOfSimilarity.lean",
-          "bytes": 5404,
-          "size": "5.3 KB"
+          "bytes": 6185,
+          "size": "6.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/VolEqTopOfSmulH.lean",
-          "bytes": 2407,
-          "size": "2.4 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/VolPresZpow.lean",
-          "bytes": 1152,
-          "size": "1.1 KB"
+          "bytes": 3043,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/VolSlab.lean",
@@ -87101,7 +87091,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Unknot/VolEqTopOfIsometry.lean",
-          "bytes": 1944,
+          "bytes": 1951,
           "size": "1.9 KB"
         },
         {
@@ -101971,7 +101961,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FundamentalSet/MeasureLeOfDisjointImages.lean",
-          "bytes": 1718,
+          "bytes": 1736,
           "size": "1.7 KB"
         },
         {
@@ -109001,23 +108991,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/SphereChart.lean",
-          "bytes": 877,
-          "size": "877 B"
+          "bytes": 814,
+          "size": "814 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/SphereChart/ContinuousDen.lean",
-          "bytes": 479,
-          "size": "479 B"
+          "bytes": 507,
+          "size": "507 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/SphereChart/CoordSq.lean",
           "bytes": 1586,
           "size": "1.5 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/SphereChart/DenPos.lean",
-          "bytes": 738,
-          "size": "738 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/SphereChart/ExistsExtension.lean",
@@ -109031,13 +109016,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/SphereChart/IsEmbeddingChart.lean",
-          "bytes": 4106,
+          "bytes": 4122,
           "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/SphereChart/RangeChart.lean",
           "bytes": 605,
           "size": "605 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/SphereChart/Sphere.lean",
+          "bytes": 526,
+          "size": "526 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/SphereCharts.lean",
@@ -109586,28 +109576,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/TriangleCircle.lean",
-          "bytes": 863,
-          "size": "863 B"
+          "bytes": 670,
+          "size": "670 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/TriangleCircle/ExistsHomeomorphStdTriangle.lean",
-          "bytes": 2029,
-          "size": "2.0 KB"
+          "bytes": 1930,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/TriangleCircle/ExistsHomeomorphTriangle.lean",
-          "bytes": 2011,
-          "size": "2.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/TriangleCircle/FrontierSolidTriangle.lean",
-          "bytes": 2592,
-          "size": "2.5 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/TriangleCircle/MemCarrierStdTriangle.lean",
-          "bytes": 1974,
-          "size": "1.9 KB"
+          "bytes": 4027,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/TwoPowerCurveArea.lean",

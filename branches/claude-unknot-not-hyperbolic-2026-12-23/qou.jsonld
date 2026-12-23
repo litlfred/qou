@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/2a2282ccb03946d95f4f8673bc77a74ebb168d65",
-  "sourceCommitSha": "2a2282ccb03946d95f4f8673bc77a74ebb168d65",
-  "sourceTree": "30afb77434e5455810a25f03231a66c849560980",
-  "sourceCommitAt": "2026-12-23T11:58:02Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/44fb2e5277476f73f0d5dd606383813b65d5c8fa",
+  "sourceCommitSha": "44fb2e5277476f73f0d5dd606383813b65d5c8fa",
+  "sourceTree": "6f1c0d0e17950a857b66c788b0f80bbce022aa73",
+  "sourceCommitAt": "2026-12-23T12:26:25Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -47984,7 +47984,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 40749,
+      "fileCount": 40745,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -48372,7 +48372,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 17420,
+      "fileCount": 17416,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -63782,8 +63782,8 @@
   ],
   "staging": {
     "branch": "claude/unknot-not-hyperbolic-2026-12-23",
-    "sha": "2a2282ccb03946d95f4f8673bc77a74ebb168d65",
+    "sha": "44fb2e5277476f73f0d5dd606383813b65d5c8fa",
     "pr": "claude/unknot-not-hyperbolic-2026-12-23",
-    "run": "51326726528"
+    "run": "51331983146"
   }
 }
