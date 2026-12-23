@@ -904,12 +904,13 @@ theorem HasNabla.of_retract (hA : ProjFree A) (h : HasNabla q T) (j : M →ₗ[U
 powers of the two-dimensional module.** The ring is any commutative ring whose finitely generated
 projective modules are free, and `q` is any unit. -/
 theorem isTilting_iff (hA : ProjFree A) : IsTilting q M ↔
-    ∃ (l : List ℕ) (j : M →ₗ[U q] (tsum q l).carrier) (r : (tsum q l).carrier →ₗ[U q] M),
+    ∃ (l : List ℕ) (j : M →ₗ[U q] (tpowSum q l).carrier) (r : (tpowSum q l).carrier →ₗ[U q] M),
       r ∘ₗ j = LinearMap.id := by
   refine ⟨fun h => h.exists_summand, ?_⟩
   rintro ⟨l, j, r, hr⟩
   have hr' : ∀ x, r (j x) = x := fun x => LinearMap.congr_fun hr x
-  exact ⟨(isTilting_tsum l).1.of_retract hA j r hr', (isTilting_tsum l).2.of_retract hA j r hr'⟩
+  exact ⟨(isTilting_tpowSum l).1.of_retract hA j r hr',
+    (isTilting_tpowSum l).2.of_retract hA j r hr'⟩
 
 end Retract
 

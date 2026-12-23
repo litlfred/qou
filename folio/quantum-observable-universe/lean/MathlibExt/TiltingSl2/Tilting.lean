@@ -185,16 +185,16 @@ noncomputable def tpow : ℕ → Obj q
 
 variable (q) in
 /-- The direct sum of the `V^{⊗ n}`, for `n` in a list. -/
-noncomputable def tsum : List ℕ → Obj q
+noncomputable def tpowSum : List ℕ → Obj q
   | [] => ⟨PUnit⟩
-  | n :: l => ⟨(tpow q n).carrier × (tsum l).carrier⟩
+  | n :: l => ⟨(tpow q n).carrier × (tpowSum l).carrier⟩
 
 theorem isTilting_tpow (n : ℕ) : IsTilting q (tpow q n).carrier := by
   induction n with
   | zero => exact ⟨.of_mem iso_delta ⟨0, isDelta_triv⟩, .of_mem iso_nabla ⟨0, isNabla_triv⟩⟩
   | succ n ih => exact ⟨ih.1.twist, ih.2.twist⟩
 
-theorem isTilting_tsum (l : List ℕ) : IsTilting q (tsum q l).carrier := by
+theorem isTilting_tpowSum (l : List ℕ) : IsTilting q (tpowSum q l).carrier := by
   induction l with
   | nil => exact ⟨.zero _ (inferInstanceAs (Subsingleton PUnit)),
       .zero _ (inferInstanceAs (Subsingleton PUnit))⟩
@@ -285,8 +285,8 @@ theorem exists_delta_tpow (n : ℕ) {D : Type u} [AddCommGroup D] [Module (U q) 
 /-- A module with a Weyl filtration embeds in a sum of tensor powers, with a cokernel that has a
 Weyl filtration. -/
 theorem exists_embedding {M : Type u} [AddCommGroup M] [Module (U q) M] (h : HasDelta q M) :
-    ∃ (l : List ℕ) (j : M →ₗ[U q] (tsum q l).carrier), Function.Injective j ∧
-      HasDelta q ((tsum q l).carrier ⧸ LinearMap.range j) := by
+    ∃ (l : List ℕ) (j : M →ₗ[U q] (tpowSum q l).carrier), Function.Injective j ∧
+      HasDelta q ((tpowSum q l).carrier ⧸ LinearMap.range j) := by
   induction h with
   | zero M hM =>
     exact ⟨[], 0, fun x y _ => Subsingleton.elim x y, .zero _ ⟨fun x y => by
@@ -298,7 +298,7 @@ theorem exists_embedding {M : Type u} [AddCommGroup M] [Module (U q) M] (h : Has
     obtain ⟨n, hn⟩ := hq
     obtain ⟨ι, hι, hcι⟩ := exists_delta_tpow n hn
     obtain ⟨g, hg⟩ := NoExt.exists_extend W
-      (HasDelta.noExt (.of_mem iso_delta ⟨n, hn⟩) (isTilting_tsum l).2) u
+      (HasDelta.noExt (.of_mem iso_delta ⟨n, hn⟩) (isTilting_tpowSum l).2) u
     have hgu : g.domRestrict W = u := LinearMap.ext hg
     refine ⟨n :: l, (ι ∘ₗ W.mkQ).prod g, ?_, Filt.coker_prod iso_delta W ι g hι hcι (hgu ▸ hcu)⟩
     rw [injective_iff_map_eq_zero]
@@ -311,8 +311,8 @@ theorem exists_embedding {M : Type u} [AddCommGroup M] [Module (U q) M] (h : Has
 /-- **Every tilting module of `U_q(sl₂)` is a direct summand of a finite direct sum of tensor powers
 of the two-dimensional module**, over every commutative ring and for every unit `q`. -/
 theorem IsTilting.exists_summand {M : Type u} [AddCommGroup M] [Module (U q) M]
-    (h : IsTilting q M) : ∃ (l : List ℕ) (j : M →ₗ[U q] (tsum q l).carrier)
-      (r : (tsum q l).carrier →ₗ[U q] M), r ∘ₗ j = LinearMap.id := by
+    (h : IsTilting q M) : ∃ (l : List ℕ) (j : M →ₗ[U q] (tpowSum q l).carrier)
+      (r : (tpowSum q l).carrier →ₗ[U q] M), r ∘ₗ j = LinearMap.id := by
   obtain ⟨l, j, hj, hc⟩ := exists_embedding h.1
   obtain ⟨r, hr⟩ := NoExt.exists_extend (LinearMap.range j) (hc.noExt h.2)
     (LinearEquiv.ofInjective j hj).symm.toLinearMap
