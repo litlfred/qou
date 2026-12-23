@@ -50,7 +50,7 @@ sys.path.insert(0, str(_HERE))
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
 from mpmath import mp  # noqa: E402
-mp.dps = 50
+_WORK_DPS = 70
 
 try:
     from q_parameter import q_at
@@ -74,6 +74,11 @@ except Exception as _exc:  # pragma: no cover - fail loudly, never substitute
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("vdw-pskew-sinh-probe", engine="python")
     q = Q0
     lam = __import__("math").log(q)         # λ = ln q (the rapidity)

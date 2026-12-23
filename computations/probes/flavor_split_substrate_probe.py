@@ -171,7 +171,7 @@ def main() -> None:
         "identity_gap": mp.nstr(identity_gap, 12),
         "delta_codata": mp.nstr(delta_codata, 30),
         "rel_error": mp.nstr(rel_err, 12),
-        "rel_error_percent": float(rel_err) * 100,
+        "rel_error_percent": mp.nstr(rel_err * 100, 30),
         "tolerance": mp.nstr(REL_ERR_TOLERANCE, 6),
         "verdict": "PASS" if passed else "FAIL",
     })

@@ -24,7 +24,7 @@
     "references/fothleitner2003",
     "references/luweinstein1990"
   ],
-  "leanRef": "fothleitner2003:FothLeitner2003.QuatrissonAction.theorem_6_1_bracket",
+  "leanRef": "fothleitner2003:FothLeitner2003.QuatrissonAction.theorem_6_1_smooth",
   "text": "fl-lie-derivative-formula.md",
   "provenance": "authored"
 }

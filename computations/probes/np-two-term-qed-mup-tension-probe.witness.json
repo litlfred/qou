@@ -627,12 +627,12 @@
   ],
   "q0Anchor": "comparison",
   "q0Values": {
-    "muon": "1.109978595642739046681795129380001752700065561029011",
-    "proton": "1.109978582751380807591669095610768879874499121873578"
+    "muon": "1.109978595642739046681795129380001752700065561029012",
+    "proton": "1.109978582751380807591669095610768879874499121873579"
   },
   "q0AnchorReason": "measures the mu-p substrate tension: the probe solves both pins itself (q_proton from m_p/m_e, q_muon from m_mu/m_e) and reports each under its own key",
   "engine": "python",
-  "computedAt": "2026-12-22T16:37:46.304944+00:00",
-  "scriptHash": "a553b5c20f95",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625"
+  "computedAt": "2026-12-22T23:46:26.168586+00:00",
+  "scriptHash": "d58669d3697e",
+  "commitSha": "7c64a8f696cfe2d92b7b19c53b81fbda13ea7491"
 }
