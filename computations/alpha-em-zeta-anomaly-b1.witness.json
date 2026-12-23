@@ -1,40 +1,40 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T19:50:21.257183+00:00",
-  "commitSha": "8e6993a8e35d83f69cb2bc8e997419b07e6c047f",
+  "computedAt": "2026-12-23T06:26:40.459664+00:00",
+  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "assertions": [
     {
       "name": "scalar_epstein_Z0_is_minus_one",
       "computed": "0.00000000000401272492126750010731535202239293596543974626448410369850095",
-      "expected": 0.0,
+      "expected": "0",
       "passed": true,
-      "tolerance": "0.0001",
+      "tolerance": "1e-4",
       "source": "Z_Λ(0) = −1 for every flat n-torus (Seeley: a_{n/2}=0, dim ker=1); verified n∈{1,2,3,8}, several covolumes"
     },
     {
       "name": "zeta_1form_0_is_minus_b1",
       "computed": "-8.00000000000045021282772616001921380486874088211042078489415",
-      "expected": -8.0,
+      "expected": "-8",
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "1e-3",
       "source": "ζ_{1-form on T^{b₁}}(0)=b₁·Z_Λ(0)=−b₁ (1-form Laplacian = b₁ copies of scalar; b₁=8 for the g=4 Bring Jacobian)"
     },
     {
       "name": "covolume_in_heat_leading_not_in_zeta0",
       "computed": "3.60600098462058271716681114217745305112626703758403142798763e-20",
-      "expected": 0.0,
+      "expected": "0",
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "1e-3",
       "source": "covolume V appears in the leading heat coeff V/(4π)^{n/2} (μ-absorbable) — NOT in ζ(0), which is the bare count −b₁"
     }
   ],
   "allPassed": true,
-  "durationMs": 50056,
+  "durationMs": 23009,
   "computation": "alpha-em-zeta-anomaly-b1",
   "scriptFile": "alpha_em_zeta_anomaly_b1_probe.py",
-  "scriptHash": "50d02471fd14",
-  "scriptCommitSha": "8e6993a8e35d83f69cb2bc8e997419b07e6c047f",
+  "scriptHash": "6de25b89f55a",
+  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -59,16 +59,16 @@
   "data": {
     "b1_jacobian": 8,
     "scalar_Z0_by_lattice": {
-      "ℤ¹": -0.9999999999959873,
-      "ℤ²": -0.9999999999983935,
-      "ℤ³": -0.9999999999990112,
-      "ℤ⁸": -1.0000000000000562,
-      "rect cov=2, n=8": -1.000000000001689,
-      "rect cov=6, n=3": -0.9999999999999994,
-      "rect irrational, n=3": -0.9999999999996243
+      "ℤ¹": "-0.999999999995987275078732499893",
+      "ℤ²": "-0.999999999998393533494576187504",
+      "ℤ³": "-0.999999999999011190028321713789",
+      "ℤ⁸": "-1.00000000000005627660346577",
+      "rect cov=2, n=8": "-1.00000000000168914342203960348",
+      "rect cov=6, n=3": "-0.999999999999999480130286167277",
+      "rect irrational, n=3": "-0.999999999999624301885554919132"
     },
-    "max_abs_Z0_plus_1": 4.0127249212675005e-12,
-    "zeta_1form_0": -8.00000000000045,
+    "max_abs_Z0_plus_1": "4.01272492126750010731535202239e-12",
+    "zeta_1form_0": "-8.00000000000045021282772616002",
     "heat_leading_matches_covolume": true,
     "area_form_reference": "2/(3π) = b₁/Area, Area = 12π (metric-dependent)",
     "open_next_piece": "the 1/π per-mode weight (analog of the proved 1/(12π) template's geometric identity) — NOT derived here",
