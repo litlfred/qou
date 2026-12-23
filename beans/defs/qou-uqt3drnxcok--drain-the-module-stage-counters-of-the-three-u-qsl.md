@@ -1,5 +1,6 @@
 ---
 # qou-uqt3drnxcok
+$schema: bean/1.0.0
 title: Drain the module-stage counters of the three U_q(sl2) files
 status: in-progress
 type: task

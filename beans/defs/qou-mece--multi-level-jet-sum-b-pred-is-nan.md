@@ -2,13 +2,13 @@
 # qou-mece
 $schema: bean/1.0.0
 title: multi-level-jet-sum producer prints nan for every B_pred
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - stabilization
 created_at: 2026-12-22T21:40:00Z
-updated_at: 2026-12-23T08:13:48Z
+updated_at: 2026-12-23T11:36:49Z
 parent: qou-agvb
 ---
 
@@ -28,3 +28,5 @@ Claimed by the thread "Update the shape-of-a-drum work for the vacuum ring" (sel
 ## 2026-12-23 07:55Z claimed (thread "Drain the stability backlog chores")
 
 Owner card tap 07:12:00Z 2026-12-23, verbatim option "Extend to all z off the poles" on "Extend the q-factorial generating function past its current domain cutoff?". Scope: remove the |z| >= q cutoff from every production copy of Phi_q (computations/_phi_q_util.py, mass_endomorphism.py Phi_q and Phi_q_mp, substrate/hecke_core.py, habiro/habiro_exact_mass_endomorphism.py); find every witness that evaluated in the changed region (trace hook, not committed), refresh those under the moved-values procedure, and update the sim block sim:multi-level-jet-sum.
+
+Done 2026-12-23. PR #18211 merged (merge commit ddf25bb46d). Evidence: the |z| ≥ q cutoff is gone from _phi_q_util.phi_q, mass_endomorphism Phi_q/Phi_q_mp, substrate/hecke_core.Phi_q and habiro_exact_mass_endomorphism.Phi_q_mpfr, so Φ_q is defined at every z off its poles at z = q^k, as the owner chose on the card at 07:12:00Z ("Extend to all z off the poles"). The PR lists the five refreshed witnesses before and after. The gates passed at head 790a0bcdb6.
