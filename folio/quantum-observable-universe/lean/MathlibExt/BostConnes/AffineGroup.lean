@@ -13,8 +13,7 @@ import Mathlib.GroupTheory.GroupAction.Quotient
 `AffineQ` is the group `P_ℚ⁺` of matrices `(1 b; 0 a)` with `a > 0`. It acts on `ℚ/ℤ × ℚ₊` by
 `(b, a) • (β, α) = (bα + β, aα)`. The action is transitive, and the stabiliser of `(0, 1)` is the
 group `P_ℤ⁺` of the matrices with `a = 1` and `b` an integer, so `ℚ/ℤ × ℚ₊` is the space of cosets
-`P_ℚ⁺/P_ℤ⁺` (`cosetEquiv`). The inverse of the second coordinate is a weight for the
-action.
+`P_ℚ⁺/P_ℤ⁺` (`cosetEquiv`).
 -/
 
 namespace BostConnes
@@ -129,14 +128,5 @@ theorem cosetEquiv_smul (g : AffineQ) (c : AffineQ ⧸ AffineQ.integral) :
     cosetEquiv (g • c) = g • cosetEquiv c := by
   obtain ⟨h, rfl⟩ := QuotientGroup.mk_surjective c
   exact mul_smul g h base
-
-/-- The inverse of the second coordinate, as a weight. -/
-def wt (x : CosetSpace) : ℚ := (x.2 : ℚ)⁻¹
-
-theorem isWeight : IsWeight AffineQ wt fun g => (g.a : ℚ)⁻¹ where
-  isUnit x := (inv_ne_zero x.2.2.ne').isUnit
-  smul g x := by
-    rw [wt, smul_def, wt, ← mul_inv]
-    exact congrArg _ (Positive.val_mul _ _)
 
 end BostConnes

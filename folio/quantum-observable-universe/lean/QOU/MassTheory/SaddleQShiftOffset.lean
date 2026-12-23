@@ -45,20 +45,25 @@ namespace QOU.Mass
 
 /-- The quantum Planck constant `ℏ_q := 1 − q⁻¹`. -/
 def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
+/-- **Offset identity over any commutative ring.** Scaling a point `w` by `p` (the inverse of
+the shift `q`) moves it by `−(1 − p)·w`. -/
+theorem saddle_offset_ring {R : Type*} [CommRing R] (p w : R) :
+    w * p - w = -(QStep.stepBwd p) * w := by
+  unfold QStep.stepBwd
+  ring
+
 /-- **Offset identity.** Under the base shift `z ↦ q·z`, a saddle point `w`
 (root of the colour-cubic discriminant) maps to `w/q`, and the offset is
 `w/q − w = −ℏ_q · w`. -/
-theorem saddle_offset_eq {K : Type*} [Field K] (q w : K) (hq : q ≠ 0) :
+theorem saddle_offset_eq {K : Type*} [Field K] (q w : K) :
     w / q - w = -(hbarQ q) * w := by
-  unfold hbarQ
-  field_simp
-  ring
+  rw [div_eq_mul_inv, saddle_offset_ring, hbarQ]
 
 /-- **Offset magnitude.** `‖w/q − w‖ = ‖w‖ · ‖ℏ_q‖` — the offset magnitude is
 `|z*|` times the quantum Planck constant, vanishing at `q = 1`. -/
-theorem saddle_offset_norm {K : Type*} [NormedField K] (q w : K) (hq : q ≠ 0) :
+theorem saddle_offset_norm {K : Type*} [NormedField K] (q w : K) :
     ‖w / q - w‖ = ‖w‖ * ‖hbarQ q‖ := by
-  rw [saddle_offset_eq q w hq, norm_mul, norm_neg, mul_comm]
+  rw [saddle_offset_eq q w, norm_mul, norm_neg, mul_comm]
 
 /-- **Boundary condition.** At the symmetric point `q = 1`, `ℏ_q = 0`, so the
 offset vanishes: the saddle configuration is centred. -/
@@ -70,14 +75,14 @@ theorem hbarQ_one {K : Type*} [Field K] : hbarQ (1 : K) = 0 := by
 At the symmetric point `q = 1`, `w / (1 : K) - w = -(hbarQ (1 : K)) * w`. -/
 theorem saddle_offset_at_one {K : Type*} [Field K] (w : K) :
     w / (1 : K) - w = -(hbarQ (1 : K)) * w :=
-  saddle_offset_eq (1 : K) w one_ne_zero
+  saddle_offset_eq (1 : K) w
 
 /-- **Exact unit-circle saddle offset (`qou-sdx0`).**
 On any unit-modulus colour-sextic saddle `‖w‖ = 1` (`norm_eq_one_of_sq_eq`),
 the `q`-shift offset norm equals `‖ℏ_q‖` identically. -/
 theorem saddle_offset_norm_unit_circle {K : Type*} [NormedField K] (q w : K)
-    (hq : q ≠ 0) (hw : ‖w‖ = 1) :
+    (hw : ‖w‖ = 1) :
     ‖w / q - w‖ = ‖hbarQ q‖ := by
-  rw [saddle_offset_norm q w hq, hw, one_mul]
+  rw [saddle_offset_norm q w, hw, one_mul]
 
 end QOU.Mass

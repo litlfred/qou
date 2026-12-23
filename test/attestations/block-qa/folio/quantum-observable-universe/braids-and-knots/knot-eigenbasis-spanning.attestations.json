@@ -10,7 +10,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "e252f328e594",
+          "md": "d807fd573adf",
           "ts": "010f7431cbc0"
         },
         "result": "pass",
@@ -19,10 +19,10 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T13:54:26.000Z",
-        "reviewed_sha": "7624e7eebdec663522c4ea2f26d93431854ae675",
+        "reviewed_at": "2026-12-23T14:43:34.000Z",
+        "reviewed_sha": "cbc597ba17c67085aa883a0bf4893f3cf0431c15",
         "evidence": "Read statement, narrative proof and BraidKnotOctonion/TensorTowerLimit.lean, SchurWeylSeparatedRing.lean side by side.",
-        "notes": "Reviewed by the agent that edited the block. tensor_tower_spans: nonzero commutative ring, q and q^(2k) - 1 units, v0 killed by no nonzero scalar; append_injective, rhoGL_heckeIncl_append, append_not_cartan_equivariant (item 1), sum_block, block_eq_bot, iSup_map_block_eq_top, exists_level_eq_sum_block (item 2). The proof text follows block_eq_bot and row_lt."
+        "notes": "Reviewed by the agent that edited the block. tensor_tower_spans: nonzero commutative ring, q and q^(2k) - 1 units, v0 killed by no nonzero scalar; append_injective, rhoGL_heckeIncl_append, append_not_cartan_equivariant (item 1), sum_block, block_eq_bot, iSup_map_block_eq_top, exists_level_eq_sum_block (item 2). The proof text follows block_eq_bot and row_lt. 2026-12-23: the reference to the tensor tower no longer says characteristic 0."
       }
     ]
   }

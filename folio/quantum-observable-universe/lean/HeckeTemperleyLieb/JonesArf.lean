@@ -35,7 +35,7 @@ section Seifert
 variable {m n : ℕ} (col : Fin n → Fin m) (neg : Fin n → Bool)
 
 /-- The braid of a word: the letter `j` is `σ_{col j}`, or its inverse if `neg j`. -/
-def wordBraid : Braid m := (List.ofFn fun j => if neg j then (σ (col j))⁻¹ else σ (col j)).prod
+def arrayBraid : Braid m := (List.ofFn fun j => if neg j then (σ (col j))⁻¹ else σ (col j)).prod
 
 /-- The coefficients of the Seifert form. -/
 def seifertCoeff (j k : Fin n) : ℕ :=
@@ -104,8 +104,8 @@ section Step
 
 variable {m n : ℕ} (col : Fin (n + 1) → Fin m) (neg : Fin (n + 1) → Bool)
 
-theorem wordBraid_succ : wordBraid col neg = (if neg 0 then (σ (col 0))⁻¹ else σ (col 0)) * wordBraid (Fin.tail col) (Fin.tail neg) := by
-  rw [wordBraid, List.ofFn_succ, List.prod_cons]; rfl
+theorem arrayBraid_succ : arrayBraid col neg = (if neg 0 then (σ (col 0))⁻¹ else σ (col 0)) * arrayBraid (Fin.tail col) (Fin.tail neg) := by
+  rw [arrayBraid, List.ofFn_succ, List.prod_cons]; rfl
 
 theorem bdry_cons (a : ZMod 2) (x : Fin n → ZMod 2) :
     bdry col (Fin.cons a x) = a • (unitVec (col 0).castSucc + unitVec (col 0).succ) + bdry (Fin.tail col) x := by
@@ -149,12 +149,12 @@ variable {R : Type*} [CommRing R] {s : Rˣ} {h : R} (hs : Root s h) {m : ℕ}
 
 /-- **The coefficients at `0` of the operator of a braid**: the sum over the assignments `x` with boundary `S`, with sign `(−1)^{θ(x, x)}`. -/
 theorem cliff_col_zero {n : ℕ} : ∀ (col : Fin n → Fin m) (neg : Fin n → Bool) (S : Vec m),
-    ent (cliff hs m (wordBraid col neg) : Op R (Vec m)) S 0
+    ent (cliff hs m (arrayBraid col neg) : Op R (Vec m)) S 0
       = cval s h ^ n * ∑ x : Fin n → ZMod 2, if S = bdry col x then sgn R (seifert col neg x x) else 0 := by
   induction n with
   | zero =>
     intro col neg S
-    rw [wordBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, Units.val_one, pow_zero, one_mul, Fintype.sum_unique, ent_one]
+    rw [arrayBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, Units.val_one, pow_zero, one_mul, Fintype.sum_unique, ent_one]
     simp [bdry, seifert, sgn_zero]
   | succ n ih =>
     intro col neg S
@@ -168,7 +168,7 @@ theorem cliff_col_zero {n : ℕ} : ∀ (col : Fin n → Fin m) (neg : Fin n → 
       split_ifs
       · rw [cliff_σ_inv, sgn_one, neg_one_smul, sub_eq_add_neg]
       · rw [cliff_σ, sgn_zero, one_smul]
-    rw [wordBraid_succ, cliff_mul, h1, smul_mul_assoc, ent_smul, add_mul, one_mul, ent_add, smul_mul_assoc,
+    rw [arrayBraid_succ, cliff_mul, h1, smul_mul_assoc, ent_smul, add_mul, one_mul, ent_add, smul_mul_assoc,
       ent_smul, omega, weyl_mul, ih, ih, key, pow_succ', ← hp]
     simp only [bdry_cons, seifert_cons, zero_smul, zero_add, zero_mul, one_smul, one_mul, ← hp]
     rw [mul_assoc, mul_add (cval s h ^ n), Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
@@ -181,7 +181,7 @@ theorem cliff_col_zero {n : ℕ} : ∀ (col : Fin n → Fin m) (neg : Fin n → 
     · rw [if_neg h3, if_neg fun h => h3 (h2.2 h)]; ring
 
 theorem cliff_zero_zero {n : ℕ} (col : Fin n → Fin m) (neg : Fin n → Bool) :
-    ent (cliff hs m (wordBraid col neg) : Op R (Vec m)) 0 0 = cval s h ^ n * (gaussSum col neg : R) := by
+    ent (cliff hs m (arrayBraid col neg) : Op R (Vec m)) 0 0 = cval s h ^ n * (gaussSum col neg : R) := by
   rw [cliff_col_zero, gaussSum, Int.cast_sum]
   congr 1
   refine Finset.sum_congr rfl fun x _ => ?_
@@ -194,7 +194,7 @@ theorem cliff_zero_zero {n : ℕ} (col : Fin n → Fin m) (neg : Fin n → Bool)
 /-! ## Words of a knot -/
 
 /-- Every braid is the braid of a word. -/
-theorem exists_word (b : Braid m) : ∃ (n : ℕ) (col : Fin n → Fin m) (neg : Fin n → Bool), wordBraid col neg = b := by
+theorem exists_word (b : Braid m) : ∃ (n : ℕ) (col : Fin n → Fin m) (neg : Fin n → Bool), arrayBraid col neg = b := by
   have key : ∃ l : List (Fin m × Bool), (l.map fun a => if a.2 then (σ a.1)⁻¹ else σ a.1).prod = b := by
     induction b using braid_induction with
     | hσ i => exact ⟨[(i, false)], by simp⟩
@@ -212,39 +212,39 @@ theorem exists_word (b : Braid m) : ∃ (n : ℕ) (col : Fin n → Fin m) (neg :
       rcases a with ⟨i, _ | _⟩ <;> simp
   obtain ⟨l, hl⟩ := key
   refine ⟨l.length, fun j => (l.get j).1, fun j => (l.get j).2, ?_⟩
-  rw [← hl, wordBraid]
+  rw [← hl, arrayBraid]
   congr 1
   conv_rhs => rw [← List.ofFn_get l, List.map_ofFn]
   rfl
 
 theorem writhe_word {n : ℕ} : ∀ (col : Fin n → Fin m) (neg : Fin n → Bool),
-    (-1 : ℤˣ) ^ Multiplicative.toAdd (writhe m (wordBraid col neg)) = (-1) ^ n := by
+    (-1 : ℤˣ) ^ Multiplicative.toAdd (writhe m (arrayBraid col neg)) = (-1) ^ n := by
   induction n with
-  | zero => intro col neg; rw [wordBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, toAdd_one, zpow_zero, pow_zero]
+  | zero => intro col neg; rw [arrayBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, toAdd_one, zpow_zero, pow_zero]
   | succ n ih =>
     intro col neg
-    rw [wordBraid_succ, _root_.map_mul, toAdd_mul, zpow_add, ih, pow_succ']
+    rw [arrayBraid_succ, _root_.map_mul, toAdd_mul, zpow_add, ih, pow_succ']
     congr 1
     split_ifs <;> simp [writhe_σ]
 
 /-- In a word of a knot every generator occurs. -/
-theorem col_surjective {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} (hb : components (close ⟨m, wordBraid col neg⟩) = 1) :
+theorem col_surjective {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} (hb : components (close ⟨m, arrayBraid col neg⟩) = 1) :
     Function.Surjective col := by
   intro i
   by_contra hi
   have hi' : ∀ j, col j ≠ i := fun j h => hi ⟨j, h⟩
   have key : ∀ (n : ℕ) (col : Fin n → Fin m) (neg : Fin n → Bool), (∀ j, col j ≠ i) → ∀ k : Fin (m + 1),
-      ((permHom m (wordBraid col neg) k : ℕ) ≤ i ↔ (k : ℕ) ≤ i) := by
+      ((permHom m (arrayBraid col neg) k : ℕ) ≤ i ↔ (k : ℕ) ≤ i) := by
     intro n
     induction n with
-    | zero => intro col neg _ k; rw [wordBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, Perm.one_apply]
+    | zero => intro col neg _ k; rw [arrayBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, Perm.one_apply]
     | succ n ih =>
       intro col neg hc k
       have h0 : permHom m (if neg 0 then (σ (col 0))⁻¹ else σ (col 0)) = genPerm (col 0) := by
         split_ifs
         · rw [_root_.map_inv, permHom_σ]; exact inv_eq_of_mul_eq_one_left (genPerm_mul_self _)
         · exact permHom_σ _ _
-      rw [wordBraid_succ, _root_.map_mul, Perm.mul_apply, h0, ← ih (Fin.tail col) (Fin.tail neg) (fun j => hc j.succ) k, genPerm_apply]
+      rw [arrayBraid_succ, _root_.map_mul, Perm.mul_apply, h0, ← ih (Fin.tail col) (Fin.tail neg) (fun j => hc j.succ) k, genPerm_apply]
       have h1 : (col 0 : ℕ) ≠ i := fun h => hc 0 (Fin.ext h)
       split_ifs with h2 h3
       · rw [h2, Fin.val_succ, Fin.coe_castSucc]; omega
@@ -255,7 +255,7 @@ theorem col_surjective {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} 
   simp [h2] at h1
 
 /-- A word of a knot on `m + 1` strands has `m + 2g` letters, with `g` the genus of its surface. -/
-theorem exists_genus {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} (hb : components (close ⟨m, wordBraid col neg⟩) = 1) :
+theorem exists_genus {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} (hb : components (close ⟨m, arrayBraid col neg⟩) = 1) :
     ∃ g, n = m + 2 * g := by
   have h1 : m ≤ n := by simpa using Fintype.card_le_of_surjective _ (col_surjective hb)
   have h2 := writhe_word col neg
@@ -280,16 +280,16 @@ include hV in
 /-- **The Gauss sum of the Seifert form of a knot**: `∑ (−1)^{θ(x, x)} = 2^g (1 − 2 W_K(i))`, for a braid word with `m + 2g` letters
 on `m + 1` strands. -/
 theorem gaussSum_knot {g : ℕ} {col : Fin (m + 2 * g) → Fin m} {neg : Fin (m + 2 * g) → Bool}
-    {w : ℤ[T;T⁻¹]} (hw : 1 - V (close ⟨m, wordBraid col neg⟩) = ofT ((1 - T 1) * (1 - T 3) * w)) {a : ℤ} (ha : evalI w = a) :
+    {w : ℤ[T;T⁻¹]} (hw : 1 - V (close ⟨m, arrayBraid col neg⟩) = ofT ((1 - T 1) * (1 - T 3) * w)) {a : ℤ} (ha : evalI w = a) :
     gaussSum col neg = 2 ^ g * (1 - 2 * a) := by
   obtain ⟨U, hU, -⟩ := existsUnique_isJones qroot
-  have h1 := jones_eq_cliff qroot_root hU (wordBraid col neg)
+  have h1 := jones_eq_cliff qroot_root hU (arrayBraid col neg)
   rw [cliff_zero_zero] at h1
   have h2 := jones_eq_W hV hw hU
   have h3 : ((qroot ^ 2 : QRingˣ) : QRing) ^ 2 = -1 := by rw [Units.val_pow_eq_pow_val, ← pow_mul, qroot_root.four]
   rw [eval_eq_evalI h3, ha] at h2
   have h4 := qroot_root.four
-  have h5 : U (close ⟨m, wordBraid col neg⟩) = 1 - 2 * a := by
+  have h5 : U (close ⟨m, arrayBraid col neg⟩) = 1 - 2 * a := by
     rw [h2]
     simp only [Zsqrtd.re_intCast, Zsqrtd.im_intCast, Int.cast_zero, zero_mul, add_zero]
     linear_combination -(a : QRing) * ((qroot : QRing) ^ 4 - (qroot : QRing) ^ 2 - 1) * h4
@@ -304,8 +304,8 @@ theorem gaussSum_knot {g : ℕ} {col : Fin (m + 2 * g) → Fin m} {neg : Fin (m 
 
 include hV in
 /-- **Jones 1985, Theorem 19, on closed braids: the Arf invariant of a knot is `W_K(i)`**, for every braid word of the knot. -/
-theorem jones_theorem_19 {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} (hb : components (close ⟨m, wordBraid col neg⟩) = 1)
-    {w : ℤ[T;T⁻¹]} (hw : 1 - V (close ⟨m, wordBraid col neg⟩) = ofT ((1 - T 1) * (1 - T 3) * w)) : evalI w = arf col neg := by
+theorem jones_theorem_19 {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} (hb : components (close ⟨m, arrayBraid col neg⟩) = 1)
+    {w : ℤ[T;T⁻¹]} (hw : 1 - V (close ⟨m, arrayBraid col neg⟩) = ofT ((1 - T 1) * (1 - T 3) * w)) : evalI w = arf col neg := by
   obtain ⟨g, rfl⟩ := exists_genus hb
   have hp : (0 : ℤ) < 2 ^ g := by positivity
   rcases jonesW_gauss hV hb hw with h | h
@@ -318,7 +318,7 @@ theorem jones_theorem_19 {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool
 
 /-- The Arf invariant depends only on the knot, not on the braid word. -/
 theorem arf_eq_of_close_eq {m m' n n' : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} {col' : Fin n' → Fin m'} {neg' : Fin n' → Bool}
-    (hb : components (close ⟨m, wordBraid col neg⟩) = 1) (he : close ⟨m, wordBraid col neg⟩ = close ⟨m', wordBraid col' neg'⟩) :
+    (hb : components (close ⟨m, arrayBraid col neg⟩) = 1) (he : close ⟨m, arrayBraid col neg⟩ = close ⟨m', arrayBraid col' neg'⟩) :
     arf col neg = arf col' neg' := by
   obtain ⟨V, hV⟩ := exists_isJones_laurent
   obtain ⟨w, hw, -⟩ := existsUnique_jonesW hV hb
@@ -329,9 +329,9 @@ theorem arf_eq_of_close_eq {m m' n n' : ℕ} {col : Fin n → Fin m} {neg : Fin 
 
 /-- **Jones 1985, Corollary 20, on closed braids** (Levine): for a knot, `Δ(−1)` is an integer which is `1` modulo `8` if the Arf
 invariant is `0`, and `5` modulo `8` if it is `1`. Here `D` is the Conway polynomial at `√t = s`, `s² = −1`. -/
-theorem jones_corollary_20 {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} (hb : components (close ⟨m, wordBraid col neg⟩) = 1)
+theorem jones_corollary_20 {n : ℕ} {col : Fin n → Fin m} {neg : Fin n → Bool} (hb : components (close ⟨m, arrayBraid col neg⟩) = 1)
     {D : BraidClosure → GaussianInt} (hD : IsConway gaussI D) :
-    ∃ k : ℤ, D (close ⟨m, wordBraid col neg⟩) = k ∧ ((arf col neg = 0 ∧ k % 8 = 1) ∨ (arf col neg = 1 ∧ k % 8 = 5)) := by
+    ∃ k : ℤ, D (close ⟨m, arrayBraid col neg⟩) = k ∧ ((arf col neg = 0 ∧ k % 8 = 1) ∨ (arf col neg = 1 ∧ k % 8 = 5)) := by
   obtain ⟨V, hV⟩ := exists_isJones_laurent
   obtain ⟨w, hw, -⟩ := existsUnique_jonesW hV hb
   obtain ⟨k, h1, h2⟩ := conway_knot_mod_eight hV hb hw

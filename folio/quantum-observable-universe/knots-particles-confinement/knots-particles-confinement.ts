@@ -162,6 +162,8 @@ export default chapter({
             "tau-excluded-braid-closure-figure",
             "interaction-sector-taxonomy",
             "fusion-process",
+            "closed-braid-alexander",
+            "closed-braid-alexander-proof",
             "lepton-ladder-burau-alexander",
             "lepton-ladder-confinement-chirality",
             "cohomological-embedding-hadron-remark",

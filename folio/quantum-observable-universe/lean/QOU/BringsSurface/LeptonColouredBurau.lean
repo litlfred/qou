@@ -22,7 +22,8 @@ The topological step, that this minor is the Alexander polynomial of the closed
 braid up to a unit (Morton's formula for the coloured Burau matrix), is **not**
 proved. It is carried as the named hypothesis `BurauAlexanderHypothesis` (H5).
 Under it, `tabulated_delta_of_burau` derives the three polynomials. No
-measured value enters.
+measured value enters. `QOU.BringsSurface.LeptonAlexander` proves the three
+polynomials without H5, from Morton's formula `ClosedBraid.morton`.
 
 Convention, fixed by exact computation: a positive crossing `σᵢ` at positions
 `i, i+1` acts on that block by `[[1 - t, t], [1, 0]]`, where `t` is the colour of

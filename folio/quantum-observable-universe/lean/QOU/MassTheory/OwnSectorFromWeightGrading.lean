@@ -81,13 +81,13 @@ end Sectors
 
 section Uniform
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **A uniform rule cannot make the neutron heavier.** If the volume term and the constant
 term carry the same rule (both bare or both Cartan-weighted), `s > 0`, `q > 1`, and the proton
 mass is positive, then the neutron is not heavier. -/
-theorem uniform_rule_neutron_not_heavier (a : Assembly R) {s q : R} (hrule : a.wVol = a.wConst)
-    (hs : 0 < s) (hq : 1 < q) (hpos : 0 < mass a s q .p) :
+theorem uniform_rule_neutron_not_heavier (a : Assembly R) {s : R} {q : Rˣ} (hrule : a.wVol = a.wConst)
+    (hs : 0 < s) (hq : 1 < (q : R)) (hpos : 0 < mass a s q .p) :
     ¬ mass a s q .p < mass a s q .n := by
   rcases a with ⟨v, c, wv, wc⟩
   simp only at hrule
@@ -97,7 +97,7 @@ theorem uniform_rule_neutron_not_heavier (a : Assembly R) {s q : R} (hrule : a.w
     simp [mass, termWeight]
   | true =>
     rw [neutron_heavier_iff _ hs hq]
-    have hq0 : 0 < q := lt_trans zero_lt_one hq
+    have hq0 : 0 < (q : R) := lt_trans zero_lt_one hq
     have hsq : 0 < s * q := mul_pos hs hq0
     have hp : mass ⟨v, c, true, true⟩ s q .p = s * q * (v - c) := by
       simp [mass, termWeight, weight]; ring
@@ -108,7 +108,8 @@ theorem uniform_rule_neutron_not_heavier (a : Assembly R) {s q : R} (hrule : a.w
 
 /-- The term-specific rule (constant resolved, volume bare) is the only one of the four that
 makes the neutron heavier for a positive constant. Restated from `NeutronCartanConstant`. -/
-theorem term_specific_rule_neutron_heavier {v c s q : R} (hc : 0 < c) (hs : 0 < s) (hq : 1 < q) :
+theorem term_specific_rule_neutron_heavier {v c s : R} {q : Rˣ} (hc : 0 < c) (hs : 0 < s)
+    (hq : 1 < (q : R)) :
     mass ⟨v, c, false, true⟩ s q .p < mass ⟨v, c, false, true⟩ s q .n :=
   const_weighted_neutron_heavier hc hs hq
 
