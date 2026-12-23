@@ -216,6 +216,46 @@ theorem raise_lower_comm (he : e ≠ 1) {i j : ZMod e} (hij : i ≠ j) (x : Rows
 theorem Low.nodes {l l' : Rows} {i : ZMod e} (h : Low l i l') : l'.nodes = l.nodes + 1 := by
   obtain ⟨_, h, -⟩ := h; exact h.nodes
 
+variable {A : Subring R} {t : A}
+
+/-- The hypotheses of the general theorem hold for the empty partition. -/
+theorem singular_lifts (he : e ≠ 1) (ht : (t : R) = q) (l : Rows) (hl : l ≠ empty)
+    (h : ∀ i l', ¬ ((signs he).sys i).Low l' l) : ∃ x : Rows →₀ R,
+      x - Finsupp.single l 1 ∈ tL t (L Rows A) ∧ (∀ i, (signs he).E q (fun _ => 1) i x = 0) ∧
+        x empty = 0 := by
+  have hdvd : ∀ j, e ∣ l.len j := by
+    by_contra h1
+    obtain ⟨i, l', h2⟩ := exists_low_of_not_dvd he h1
+    exact h i l' ((fock_low_iff he).2 h2)
+  have hn : l.nodes ≠ 0 := fun h0 => hl (ext fun j => by
+    have h1 := lt_rows (l := l) (j := j)
+    have h2 := rows_le l
+    show l.len j = 0
+    by_contra h3
+    have := h1.2 h3; omega)
+  have h2 : 2 ≤ e := by
+    by_contra h3
+    obtain rfl : e = 0 := by omega
+    exact hl (ext fun j => Nat.eq_zero_of_zero_dvd (hdvd j))
+  obtain ⟨x, -, h3, h4, h5⟩ := exists_singular (A := A) h2 he ht hdvd
+  refine ⟨x, h5, h4, ?_⟩
+  by_contra h6
+  exact hn ((show empty.nodes = l.nodes from h3 (Finsupp.mem_support_iff.2 h6)).symm.trans
+    nodes_empty)
+
+theorem not_low_empty (he : e ≠ 1) (i : ZMod e) (l : Rows) :
+    ¬ ((signs he).sys i).Low l empty := fun h => by
+  have := Low.nodes ((fock_low_iff he).1 h)
+  rw [nodes_empty] at this; omega
+
+theorem low_wf (he : e ≠ 1) : WellFounded fun l l' => ∃ i, ((signs he).sys i).Low l l' := by
+  refine Subrelation.wf (r := InvImage (· < ·) nodes) (fun {l l'} h => ?_)
+    (InvImage.wf _ wellFounded_lt)
+  obtain ⟨i, h⟩ := h
+  have := Low.nodes ((fock_low_iff he).1 h)
+  show l.nodes < l'.nodes
+  omega
+
 theorem con_iff (he : e ≠ 1) {l : Rows} : (signs he).Con empty l ↔ Restricted e l := by
   rw [← reach_iff he]
   constructor
@@ -231,8 +271,6 @@ theorem con_iff (he : e ≠ 1) {l : Rows} : (signs he).Con empty l ↔ Restricte
 variable (q) in
 /-- The submodule of the Fock space that the empty partition generates. -/
 def basic (he : e ≠ 1) : Submodule R (Rows →₀ R) := (signs he).cyc q (fun _ => 1) empty
-
-variable {A : Subring R} {t : A}
 
 variable (q A) in
 /-- The lattice of `basic`: the vectors with coordinates in `A`. -/
@@ -265,35 +303,9 @@ theorem basic_isCrystalBase (he : e ≠ 1) (ht : (t : R) = q)
     IsCrystalBase (basic_integrable he fun _ => units' ht hr le_rfl)
       (cyc_isInternal fun _ => units' ht hr le_rfl) A t (basicL q A he) (basicB q t he) := by
   rw [basicB_eq]
-  refine cyc_isCrystalBase ht (fun _ => le_rfl) (fun _ => units' ht hr le_rfl) hr (finite_wt he)
-    (raise_empty he) (fun _ _ => raise_lower_comm he) (fun i l h => ?_) ?_ fun l hl h => ?_
-  · have := Low.nodes ((fock_low_iff he).1 h)
-    rw [nodes_empty] at this; omega
-  · refine Subrelation.wf (r := InvImage (· < ·) nodes) (fun {l l'} h => ?_)
-      (InvImage.wf _ wellFounded_lt)
-    obtain ⟨i, h⟩ := h
-    have := Low.nodes ((fock_low_iff he).1 h)
-    show l.nodes < l'.nodes
-    omega
-  · have hdvd : ∀ j, e ∣ l.len j := by
-      by_contra h1
-      obtain ⟨i, l', h2⟩ := exists_low_of_not_dvd he h1
-      exact h i l' ((fock_low_iff he).2 h2)
-    have hn : l.nodes ≠ 0 := fun h0 => hl (ext fun j => by
-      have h1 := lt_rows (l := l) (j := j)
-      have h2 := rows_le l
-      show l.len j = 0
-      by_contra h3
-      have := h1.2 h3; omega)
-    have h2 : 2 ≤ e := by
-      by_contra h3
-      obtain rfl : e = 0 := by omega
-      exact hl (ext fun j => Nat.eq_zero_of_zero_dvd (hdvd j))
-    obtain ⟨x, -, h3, h4, h5⟩ := exists_singular (A := A) h2 he ht hdvd
-    refine ⟨x, h5, h4, ?_⟩
-    by_contra h6
-    exact hn ((show empty.nodes = l.nodes from h3 (Finsupp.mem_support_iff.2 h6)).symm.trans
-      nodes_empty)
+  exact cyc_isCrystalBase ht (fun _ => le_rfl) (fun _ => units' ht hr le_rfl) hr (finite_wt he)
+    (raise_empty he) (fun _ _ => raise_lower_comm he) (not_low_empty he) (low_wf he)
+    (singular_lifts he ht)
 
 end
 
