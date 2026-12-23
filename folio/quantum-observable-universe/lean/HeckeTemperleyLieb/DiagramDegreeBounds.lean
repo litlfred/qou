@@ -6,6 +6,7 @@ import HeckeTemperleyLieb.HomflyDegree
 import MathlibExt.LinkDiagram.CycleParity
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 /-!
 # Morton's two degree bounds, from the skein relation
@@ -56,9 +57,9 @@ lemma InWindow.single_mul {e i : ℤ} {a : K} (ha : a ∈ Φ.F e) (hf : InWindow
     InWindow Φ (e + d) (i + j) (C a * T i * f) := by
   have hs : C a * T i = (Finsupp.single i a : K[T;T⁻¹]) := (single_eq_C_mul_T a i).symm
   refine ⟨hs ▸ (coeffIn_single ha).mul hf.1, fun k hk => ?_⟩
-  have h1 : (Finsupp.single i a * f : K[T;T⁻¹]) k = a * f (-i + k) :=
-    AddMonoidAlgebra.single_mul_apply f a i k
-  rw [hs, h1, hf.2 _ (by omega), mul_zero]
+  have h1 : (C a * T i * f : K[T;T⁻¹]) k = a * f (-i + k) := by
+    rw [hs]; exact AddMonoidAlgebra.single_mul_apply f a i k
+  rw [h1, hf.2 _ (by omega), mul_zero]
 
 variable {V X : Type*} [Fintype V] [DecidableEq V] [DecidableEq X]
 
@@ -83,7 +84,7 @@ lemma stateWrithe_not (A : Finset X) (ε : X → Bool) :
     stateWrithe A (fun x => !ε x) = -stateWrithe A ε := by
   unfold stateWrithe
   rw [← Finset.sum_neg_distrib]
-  exact Finset.sum_congr rfl fun x _ => by cases ε x <;> rfl
+  exact Finset.sum_congr rfl fun x _ => by cases h : ε x <;> simp [h]
 
 variable {z : K} {F : Finset X → (X → Bool) → K[T;T⁻¹]}
 
