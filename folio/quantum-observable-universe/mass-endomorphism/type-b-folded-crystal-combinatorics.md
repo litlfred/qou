@@ -33,4 +33,4 @@ Self-dual partitions satisfy $\lambda = \lambda^T$ and contribute zero to the nu
 
 **Significance**
 
-This proposition closes a structural gap. The cell-level cancellation driving folded-crystal symmetry is proved. The full chirality computation requires the character imbalance $\chi^\lambda(\beta) - \chi^{\lambda^T}(\beta)$. The partition-content cancellation provides the necessary structural infrastructure.
+The cancellation removes the content sums from the problem: once the Wedderburn weights are transpose-invariant, the numerator of $\langle c \rangle_\beta$ depends on $\beta$ only through the character imbalances $\chi^\lambda(\beta) - \chi^{\lambda^T}(\beta)$. Computing these for a given braid word is a separate problem, which the proposition does not address.

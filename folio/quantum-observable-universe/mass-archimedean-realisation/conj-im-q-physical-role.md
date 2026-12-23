@@ -199,8 +199,8 @@ present; the third is not.
   opposite of an absence — the rate formula is manifestly real at real $q$, so
   it exhibits a width needing no $\mathrm{Im}\,q$. Separately, the reciprocal
   mechanism $\Gamma = \hbar/\mathfrak{Q}_\beta$ misses $\Gamma_n$ by $24.02$
-  orders of magnitude, and the rate's overall scale is imported pending the
-  weak-scale crossing count $N_v$.
+  orders of magnitude, and the rate's overall scale is imported, because
+  the weak-scale crossing count $N_v$ has not been derived.
 
 The framework's mass formula explicitly **projects away** Im(q)
 content via $|\cdot|$, so no mass observable can detect Im(q)
