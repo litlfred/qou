@@ -25,7 +25,9 @@ local infixl:74 " ⨯₃ " => crossProduct
 /-- **DeTurck, Gluck, Komendarczyk, Melvin, Shonkwiler, Vela-Vick, Theorem A, first statement**: the degrees of the
 characteristic map `g(s, t, u) = F(X(s), Y(t), Z(u)) / ‖F(X(s), Y(t), Z(u))‖` of a three-component link in `S³` on the
 two-dimensional coordinate tori are the pairwise linking numbers. The tori have the cyclic orientations `(t, u)`, `(u, s)`,
-`(s, t)`; the linking numbers are computed in the stereographic projections from any points `p`, `q`, `r` off the two curves. -/
+`(s, t)`; the linking numbers are computed in the stereographic projections from any points `p`, `q`, `r` off the two curves.
+
+Cited result: deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#theorem:A (part; missing: link homotopy is the homotopy of the characteristic maps, and `ν = 2μ` modulo `2 gcd (p, q, r)`) -/
 theorem degrees_charMap {a b c : ℝ} {X Y Z : ℝ → S3} (hX : S3.ClosedCurve a X) (hY : S3.ClosedCurve b Y) (hZ : S3.ClosedCurve c Z)
     (hXY : ∀ s ∈ Icc 0 a, ∀ t ∈ Icc 0 b, X s ≠ Y t) (hYZ : ∀ t ∈ Icc 0 b, ∀ u ∈ Icc 0 c, Y t ≠ Z u)
     (hZX : ∀ u ∈ Icc 0 c, ∀ s ∈ Icc 0 a, Z u ≠ X s) :
