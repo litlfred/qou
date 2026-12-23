@@ -23,7 +23,7 @@ where `π` is the projection of `End W` onto `𝔤` along the trace-orthogonal c
 Over any field: the identity uses only the dual-basis relations and the cyclicity of the trace.
 -/
 
-namespace QOU.Core.KohnoBCD
+namespace QOU.KohnoBCD
 
 open Module
 
@@ -224,7 +224,6 @@ theorem contr2_tmul (φ : Module.Dual K W) (x y : W) : contr2 φ (x ⊗ₜ y) = 
 omit [FiniteDimensional K W] hsym in
 /-- A tensor of `W ⊗ W` is determined by its contractions on the second factor. -/
 theorem eq_of_contr2 {t t' : W ⊗[K] W} (h : ∀ φ, contr2 φ t = contr2 φ t') : t = t' := by
-  classical
   let b := Module.Basis.ofVectorSpace K W
   have key : ∀ (s : W ⊗[K] W) (i j), (b.tensorProduct b).repr s (i, j)
       = b.coord i (contr2 (b.coord j) s) := by
@@ -436,4 +435,4 @@ theorem casimirOp_eq_spectral (h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K
 
 end Form
 
-end QOU.Core.KohnoBCD
+end QOU.KohnoBCD

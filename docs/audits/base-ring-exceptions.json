@@ -88,6 +88,12 @@
    "pr": "front-C kappa-family (stacked on #11624)",
    "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
   },
+  "BraidKnotOctonion/KohnoBCDCasimir.lean": {
+   "field-class": 1,
+   "pr": "branch claude/kohno-bcd-7rv0kw",
+   "reason": "Hand-reviewed 2026-12-23: the projection identity for the trace-form Casimir (sum_trace_smul_eq_proj) is over any commutative ring. The so(B)/sp(B) part needs a nondegenerate form to define the adjoint through B.toDual and a basis of W, and divides by 2, so it is over a field. field_simp is used only to clear the factor 1/2 in the scalar identities of the spectral idempotents.",
+   "field-tactic": 6
+  },
   "BraidKnotOctonion/MarkovTraceEveryStrandCount.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -985,11 +991,6 @@
    "field-class": 1,
    "pr": "#11549",
    "reason": "five_tet_regge_gap_ordered_field evaluates Chebyshev polynomials at 1/3 and compares with 1/2 in a strictly ordered field (the exact values are already proved over ℚ). Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
-  },
-  "QOU/Core/KohnoBCDCasimir.lean": {
-   "field-class": 1,
-   "pr": "branch claude/kohno-bcd-7rv0kw",
-   "reason": "Hand-reviewed 2026-12-23: the projection identity for the trace-form Casimir (sum_trace_smul_eq_proj) is over any commutative ring. The so(B)/sp(B) part needs a nondegenerate form to define the adjoint through B.toDual and a basis of W, and divides by 2, so it is over a field."
   },
   "QOU/Core/LagrangeSpectralWeight.lean": {
    "field-class": 1,
