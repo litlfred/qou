@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+-/
 import BraidKnotOctonion.OS.HalfBraiding
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
+
+/-!
+# The two letters cross every tangle
+
+For parameters with `q qi = 1`, `t ti = 1` and `(q - qi) δ = t - ti` (`Good`), the strands `E` and `F`
+have half braidings (`letter`): a strand slides over every tangle. All that enters is the skein
+relation, the braid relation, the zigzags and the value of one closed loop (`loop_eq`), so any
+commutative ring will do.
+
+-- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators
+-/
 
 namespace QOU.OrientedSkein.OS
 

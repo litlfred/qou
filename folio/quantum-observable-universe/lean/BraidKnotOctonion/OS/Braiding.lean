@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+-/
 import BraidKnotOctonion.OS.Letters
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
+
+/-!
+# The oriented skein category is braided
+
+The letters lie in the centre by `OS.Letters`, so words do too (`cw`). Every tangle is a morphism of
+the centre (`cen`): it is enough to see this for the cup, the cap and the two crossings, and a
+morphism that is central against `E` is central against `F` (`comm_dual`). This gives the braiding
+(`braided`), whose value on two upward strands is the positive crossing (`br_EE`).
+
+-- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators
+-/
 
 namespace QOU.OrientedSkein.OS
 

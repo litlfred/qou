@@ -1,7 +1,20 @@
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+-/
 import BraidKnotOctonion.OS.Rotate
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
+
+/-!
+# Half braidings on the skein category from their values on letters
+
+An object `X` that crosses `E` and `F` crosses every word, one letter at a time (`hbw`). If this is
+natural for the four generators `S, T, C, D`, it is natural for every tangle (`natAt_of_gen`), and
+`X` has a half braiding (`halfBraiding`).
+
+-- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators
+-/
 
 namespace QOU.OrientedSkein.OS
 

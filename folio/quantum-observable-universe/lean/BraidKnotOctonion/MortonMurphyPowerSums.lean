@@ -30,9 +30,11 @@ whose twist is the scalar `v⁻¹`. For every `n` and `m`
   (`psiE_join`) and central (`psiE_central`).
 * `ψ_0(g)` (`beside`): the closure of `g` beside the `n` strands.
 
-**What this file covers.** Morton works in the Homfly skein of the disc and the annulus. Here `End`
-of `E^{⊗n}` in an arbitrary ribbon category with the same relations takes the place of the skein
-`H_n`, so the formula holds for the image of the skein under every ribbon functor to such a category.
+The family `H` is a hypothesis of the theorem. `RowIdempotents.exists` supplies it.
+
+**What this file covers.** `End(E^{⊗n})` in an arbitrary ribbon category with the same relations takes
+the place of the skein `H_n`. The skein itself is such a category (`OS.Ribbon`), and the theorem for it
+is `morton_powerSum_skein` in `OS.MortonPowerSums`.
 
 -- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators, Theorem 3.9
 -/

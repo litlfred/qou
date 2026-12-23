@@ -1,9 +1,22 @@
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+-/
 import BraidKnotOctonion.OS.Unique
 import MathlibExt.RigidTensorDual
 import Mathlib.CategoryTheory.Monoidal.Center
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
+
+/-!
+# Rotating a crossing
+
+Bend one strand of `b : E ⊗ U ⟶ V ⊗ E` around, using the pairing of `F` and `E`: the result
+`rot F b : U ⊗ F ⟶ F ⊗ V` crosses `F`. Rotation is natural (`rot_natural`), respects tensor
+products (`rot_tensor`), and turns the cup and cap (`cup_rot`, `rot_cap`).
+
+-- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators
+-/
 
 namespace QOU.OrientedSkein.OS
 
