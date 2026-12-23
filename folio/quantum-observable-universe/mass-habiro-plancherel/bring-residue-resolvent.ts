@@ -4,13 +4,14 @@ export default definition({
   label: "def:bring-resolvent",
   renamedFrom: ["conj:bring-residue-resolvent"],
   tracking: ["qou-e7uk"],
-  title: "The Bring resolvent $1/(1 - h_q \\cdot q^{n})$ and the residue it names",
+  title: "The Bring resolvent $1/(1 - h_q \\cdot q^{n})$",
   cites: ["suslin1991", "thurston1978"],
   uses: ["sec:introduction-named-choices"],
   defines: ["bring-resolvent"],
   tags: ["normalization", "no-fitting", "uniqueness", "bring", "residue"],
   lean: { ref: "qou:QOU.BraidKnot.bring_residue_equation" },
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Named choice N70 retired: the residue claim is dropped and F_n is a definition (owner card tap 13:52:22Z 2026-12-23, option \"Proofs, wording and N70\"). Lean over any commutative ring: QOU.PreTranscription.T2BringResolventResidue. Construction of a residue stays tracked by qou-e7uk." },
     { kind: "status", date: "2026-12-15", body: "Restated as a definition plus named choice N70 by owner card tap 17:28:10Z 2026-12-15, option \"Definition plus named choice\" (thread \"Define and report the T3 braid conjectures\", issue #14939). Construction of the residue stays tracked by qou-e7uk. Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"so the statement is a conjecture and its Lean carrier states it rather than proving it.\"" },
     {

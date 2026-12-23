@@ -17,6 +17,8 @@ The axiom data carry a rank-two object `V` with `Λ²V ≅ 𝟙` and the flavour
 A diagonal abelian charge commuting with `SU(V) × SU(W)` is constant on the two `V` lines (`yV`)
 and on the three `W*` lines (`yW`) (Schur). It acts on `Λ⁵` by the sum of the line charges,
 `detCharge = 2 yV + 3 yW`, so it preserves the trivialisation iff `detCharge = 0`.
+Only the product of the two volume forms is preserved: a charge preserving `Λ²V ≅ 𝟙` and `Λ³W ≅ 𝟙`
+separately leaves no lepton neutral (`QOU.PreTranscription.T2ColourDeterminantCharacter.charge_not_neutral`).
 
 Matter is `Λ^even(V ⊕ W*) = 1 ⊕ 10 ⊕ 5̄` (convention of `OddExteriorAnomalyFreedom`):
 

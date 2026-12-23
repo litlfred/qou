@@ -41,15 +41,15 @@ The QOU mass identity at $A \geq 2$ contracts a per-interface averaging function
 > is wrong, and it does not by itself bear on which convention should be
 > canonical.
 
-**Derivation chain for the closed-form weight**
+**The closed-form weight**
 
-The aether evaluation $w(t, t', q) = 1/(1 - h_q \cdot q^{10})$ derives from Bring's surface geometry:
+The weight $w(t, t', q) = 1/(1 - h_q \cdot q^{10})$ is the [Bring resolvent](#def:bring-resolvent) $F_{10}$. It is chosen, not derived; the exponent is read off as follows:
 - Bring's surface has genus $g = 4$.
 - The genus-4 force-carrier pair is $\{T(2,9), T(3,5)\}$.
-- $\alpha_{\text{shift}}(T_{p,k}) = k \cdot (p-1)$. For $T(3,5)$, $\alpha_{\text{shift}}(T(3,5)) = 10$. This specifies the pole order of $\sigma$.
-- The Bring color-tube weight inherits this derived pole order $q^{10}$.
+- $\alpha_{\text{shift}}(T_{p,k}) = k \cdot (p-1)$. For $T(3,5)$, $\alpha_{\text{shift}}(T(3,5)) = 10$.
+- The Bring color-tube weight uses this exponent, $q^{10}$.
 
-All statements above are proved: $\overline{z} = z - h$ for $z = q^{3}/(q^{2}+1)$,
+The following are proved: $\overline{z} = z - h$ for $z = q^{3}/(q^{2}+1)$,
 the bar-invariance criterion, the uniqueness among constant coefficients, and
 the bar-invariance of $z - h/2$. In addition, two averagings with the same
 9-pair colour weight agree. Choosing that weight is open.

@@ -1,65 +1,11 @@
-**The shared smaller-scope open math, now scaffolded**
+**Where the Bring resolvent is used**
 
-The α_shift universal derivation chain identified the pole-order origin
-of the q-integer indices in several "empirical" fits.  What remained shared across the α_EM, p-n averaging,
-and meson m_K/m_π treatments was
-the residue/resolvent step: deriving the closed form
-$F_n(q) = 1 / (1 - h_q \cdot q^n)$ from the contour-integral
-evaluation on Bring's surface.
+The [Bring resolvent](#def:bring-resolvent) $F_n(q) = 1/(1 - h_q\,q^n)$ is a definition. The equation $(1 - h_q\,q^n)\,F_n(q) = 1$ holds in every commutative ring in which $1 - h_q\,q^n$ is a unit, and nothing else is needed for the algebra below.
 
-With named choice N70 for the identification, the resolvent step reduces to a single hypothesis
-together with a theorem, then specialises to the three concrete pole
-orders used downstream.
+**When it exists.** Over the aether ring $1 - h_q\,q^n$ has the norm $1 - (\delta^2 - 4)(1 + u_n(\delta))$ in the vacuum ring, with $u_n(\delta) = (q^n - q^{-n})/(q - q^{-1})$, and it is a unit, or a non-zero-divisor, exactly when that norm is. Over $\mathbb Z[\delta]$ it is a non-zero-divisor and not a unit for every $n$, so $F_n$ lives in a localisation. This decides whether $F_n$ exists; it says nothing about a residue on :refterm[Bring's surface]{#brings-surface}.
 
-**Structure of the reduction**
+**Construction without an inverse hypothesis.** Item 2 of [the cleared Cauchy--Clark spectral duality theorem](#thm:spectral-duality-and-cleared-clark-saddles) defines the depth-$M$ Cauchy--Clark moment pairing $\mathcal{C}_{\le M}[\delta_a](w) = \sum_{m=0}^M a^m w^m$ \cite{cima-matheson-ross2006} over any commutative ring $R$ and proves $(1 - h_q q^n)\,\mathcal{C}_{\le M}[\delta_{q^n}](h_q) = 1 - (h_q q^n)^{M+1}$. In the $(h_q)$-adic tower $\varprojlim_M R/(h_q^{M+1})$ this produces $(1 - h_q q^n)^{-1}$.
 
-- **Hypothesis (pole non-vanishing at order $n$).** Over a field, the
-  contour-integral / Schwarz-integral input is axiomatised by the single
-  condition $1 - h_q \cdot q^n \neq 0$ — the **pole non-vanishing**, the
-  substantive output any concrete contour route must establish.
-- **Resolvent equation.** Given the hypothesis, the canonical resolvent
-  $F_n(q) = (1 - h_q \cdot q^n)^{-1}$ satisfies
-  $(1 - h_q \cdot q^n) \cdot F_n(q) = 1$.
-- Two specialisations:
-  - pole order 10, used by p-n averaging
-    ([p-n averaging uniqueness](#prop:pn-averaging-uniqueness));
-  - pole orders 3 and 4, used by
-    $m_K^2/m_\pi^2$
-    ([meson color-tube uniqueness](#rem:meson-color-tube-uniqueness)).
+**What is open.** No differential on Bring's surface with $F_n$ as a residue is constructed. One differential cannot serve every torus knot: a finite set of poles carries only finitely many values, while the values $F_{k(p-1)}$ for coprime $p, k \ge 2$ are pairwise different for different exponents whenever $h_q(q^a - q^b) = 0$ only for $a = b$.
 
-**Establishing the hypothesis**
-
-Establishing the pole non-vanishing hypothesis at order $n$ requires either:
-
-1. **Analytic route:** residue calculus (removable singularities and
-   circle integrals) applied to the
-   $\sigma$-action on Hecke representations at the torus-knot
-   surface.
-2. **Algebraic route:** via the aether's Bloch-Suslin framework,
-   identifying the contour integral with a specific Bloch-group
-   class on Bring's surface.
-3. **Pre-Archimedean Cauchy--Clark jet route:** before passing to a field, Item 2 of [the cleared Cauchy--Clark spectral duality theorem](#thm:spectral-duality-and-cleared-clark-saddles) defines the depth-$M$ Cauchy--Clark moment pairing $\mathcal{C}_{\le M}[\delta_a](w) = \sum_{m=0}^M a^m w^m$ \cite{cima-matheson-ross2006} over any commutative ring $R$ and proves $(1 - h_q q^n)\,\mathcal{C}_{\le M}[\delta_{q^n}](h_q) = 1 - (h_q q^n)^{M+1}$ without assuming invertibility of $1 - h_q q^n$. Consequently, in the $(h_q)$-adic projective tower $\varprojlim_M R/(h_q^{M+1})$, evaluating the formal Cauchy--Clark operator on the $n$-th spiral atom $\delta_{q^n}$ constructively produces $(1 - h_q q^n)^{-1}$ with no tautological inverse hypothesis.
-
-Both routes converge on the same closed form
-$F_n(q) = 1 / (1 - h_q \cdot q^n)$.  Until the hypothesis is
-established, the statement is the
-**conditional uniqueness** of the resolvent form.
-
-**Downstream consequence**
-
-Each specialisation collapses a separate residue-normalisation gap
-into a **single shared open hypothesis**:
-
-| where used | downstream form | pole order $n$ |
-|---|---|---|
-| [p-n averaging uniqueness](#prop:pn-averaging-uniqueness) | $\sigma_{pn}(q)$ Bring color-tube weight $1/(1 - h_q \cdot q^{10})$ | $10$ |
-| [meson color-tube uniqueness](#rem:meson-color-tube-uniqueness) | $m_K^2 / m_\pi^2 = [3]_q \cdot [4]_q$ | $3$ and $4$ (meson pair) |
-
-Establishing the hypothesis once therefore discharges the residue open
-math in all three cases.
-
-**Status**
-
-This proposition is **proved conditional on the pole non-vanishing
-hypothesis at the relevant pole orders**. The specialisations above are
-conditional on the same hypothesis, which remains open.
+**Use.** The Bring colour-tube weight $1/(1 - h_q\,q^{10})$ of the [p-n averaging](#prop:pn-averaging-uniqueness) is $F_{10}$, as a chosen weight. The meson ratio $m_K^2/m_\pi^2 = [3]_q\,[4]_q$ of the [meson color-tube remark](#rem:meson-color-tube-uniqueness) does not contain $F_n$.
