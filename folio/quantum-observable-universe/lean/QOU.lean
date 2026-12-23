@@ -1353,6 +1353,7 @@ import QOU.Core.LatticeBasisChange
 import QOU.Core.LatticeOrbitalMoment
 import QOU.Core.LaurentBoundedness
 import QOU.Core.LawvereCut
+import QOU.Core.LawvereFixedPoint
 import QOU.Core.LevelWeightSignAlgebra
 import QOU.Core.LeverLogDerivative
 import QOU.Core.LightningPath
