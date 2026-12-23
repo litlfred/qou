@@ -7,7 +7,7 @@ type: task
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:46Z
-updated_at: 2026-11-29T16:33:46Z
+updated_at: 2026-12-23T01:16:00Z
 parent: qou-uisz
 ---
 
@@ -21,3 +21,5 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 - The kernel of TG -> G is Lie(G) with the adjoint action, so it is central only when that action is trivial: the banding hypothesis cannot be proved in general. The zero section splits TG -> G, so there is no obstruction class.
 - Proved in Lean, standard axioms only: `exists_tangent_lift` (every 1-cocycle of G(O) lifts to TG(O), any sheaf of algebras O, any commutative Hopf algebra), `tower_map_bijective` and `tower_torsors_smooth` (on a smooth manifold the lift is unique up to isomorphism, at every level of the tower), from `SplitExtension.map_bijective`.
 - Owner card open, 2026-12-23T00:25Z: restate prop:yekutieli-lifting as two theorems (recommended), keep only the general criterion, or keep the assumption.
+
+2026-12-23: Lean finished on branch `claude/tangent-torsor-lifts` (`tower_torsor_lifting`). The passages that rested on the brane tower being a central extension are drafted there for the recommended option of the open card. Still to do after the answer: independent reading and litlfred's card for the pull request. `thm:qu-to-qou` still assumes the lifting condition for the brane tower; its items do not use that assumption, so it can be dropped in the same change if litlfred agrees.

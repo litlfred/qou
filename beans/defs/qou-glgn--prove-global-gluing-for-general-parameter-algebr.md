@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-22T23:55:00Z
+updated_at: 2026-12-23T01:16:00Z
 parent: qou-pcit
 ---
 qou-dm62 was closed while part of the result stayed cited. This bean holds that part.
@@ -29,3 +29,5 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 - New definition block `def:twisted-associative-deformation`.
 - Independent agent review at 39d47e390e: definition pass, proposition warn minor (item 3 wording, an uncited remark); both fixed, second reading asked.
 - Next: full ratchet comparison, owner card, PR.
+
+2026-12-23: all 14 ratchets clean and the KG check passes at ef408371c91b. The card to open and merge the pull request is out. Branch `claude/global-gluing-general`.
