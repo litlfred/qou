@@ -1,16 +1,13 @@
-import QOU.Transcendental.HyperbolicVolume.Ideal.SumIVolFaces
-
-set_option autoImplicit false
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Core.HyperbolicVolume.Coordinates
+import Mathlib.GroupTheory.Perm.Sign
+import Mathlib.Tactic.FinCases
 
 /-!
 # The orientation of four vectors under permutations
-
-Archimedean step: T3 `det4_perm`
 -/
 
-open MeasureTheory Set Complex QOU.FluidDynamics
-open IdealTetrahedronConcavity BlochWignerLobachevsky ClausenFunctionMathlibFiller
-  QOU.Archimedean.FiveTermProof
+set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume
 
@@ -28,7 +25,7 @@ theorem det4_perm (X : Fin 4 → ℝ × ℂ × ℝ) (π : Equiv.Perm (Fin 4)) :
         first
           | exact absurd rfl hxy
           | (simp only [Function.comp, Equiv.swap_apply_def, Fin.zero_eta, Fin.mk_one,
-              Fin.reduceFinMk, Fin.reduceEq, if_true, if_false]
+              Fin.reduceFinMk, Fin.reduceEq, if_true, if_false, ite_true, ite_false]
              ring)
     rw [h1, h2, ih, Equiv.Perm.sign_mul, Equiv.Perm.sign_swap hxy]
     push_cast; ring

@@ -1,4 +1,5 @@
-import QOU.Transcendental.HyperbolicVolume.Ideal.Det4Perm
+import QOU.Transcendental.HyperbolicVolume.Ideal.SumIVolFaces
+import QOU.Core.HyperbolicVolume.Det4Perm
 
 set_option autoImplicit false
 

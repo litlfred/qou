@@ -8005,6 +8005,7 @@ import QOU.Core.HyperbolicVolume.GaussianMinSize
 import QOU.Core.HyperbolicVolume.GaussianPoint
 import QOU.Core.HyperbolicVolume.ParabolicColours
 import QOU.Core.HyperbolicVolume.Coordinates
+import QOU.Core.HyperbolicVolume.Det4Perm
 import QOU.Core.HyperbolicVolume.HermAct
 import QOU.Core.HyperbolicVolume.LorentzForm
 import QOU.Core.HyperbolicVolume.NullVec
@@ -8017,7 +8018,6 @@ import QOU.Transcendental.HyperbolicVolume.Gaussian.IVolOfGood
 import QOU.Transcendental.HyperbolicVolume.Gaussian.IsCompactBox
 import QOU.Transcendental.HyperbolicVolume.Gaussian.PtSmul
 import QOU.Transcendental.HyperbolicVolume.Ideal.Det4Infty
-import QOU.Transcendental.HyperbolicVolume.Ideal.Det4Perm
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolShape
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolSymmetry
 import QOU.Transcendental.HyperbolicVolume.Ideal.ParabolicFixedPoint
