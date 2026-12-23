@@ -174,6 +174,7 @@ import BraidKnotOctonion.TensorTowerLimit
 import BraidKnotOctonion.HookProductRatio
 import BraidKnotOctonion.HyperellipticZ5Uniqueness
 import BraidKnotOctonion.JucysMurphyMoments
+import BraidKnotOctonion.KLRInductionCharacter
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
 import BraidKnotOctonion.TemperleyLiebCommutantSL2
@@ -829,6 +830,7 @@ import QOU.BraidsAndKnots.HeckeFourStrandBrunnian
 import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.CemeteryGroupInduction
+import QOU.BraidsAndKnots.ShuffleCharacter
 import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
 import QOU.BraidsAndKnots.ArtinRepresentation
 import QOU.BraidsAndKnots.PureBraidGenerators
@@ -3029,6 +3031,7 @@ import QOU.Nuclear.WindingLatticeNormForm
 import QOU.Nuclear.WritheNormalisation
 import QOU.Nuclear.YekutieliTrefoilDiscretization
 import QOU.Nuclear.Zeta4DescentCarrier
+import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
 import QOU.Observations.AppendixSurreals
 import QOU.Observations.AxisConvolutionOperator
@@ -7362,6 +7365,7 @@ import ToricConicOpt.FusionResonance
 import ToricConicOpt.L6a4AngleStructure
 import ToricConicOpt.M004AngleStructure
 import ToricConicOpt.OperatorSelectionStrongDuality
+import ToricConicOpt.OrderedRingFarkas
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
 import TwistedFrobeniusHopf.HopfCubicOddCarrier
