@@ -514,6 +514,9 @@ import MathlibExt.Electrical.CartanMaxwellContinuumLimit
 import MathlibExt.Electrical.ConstructiveStrataClassification
 import MathlibExt.Electrical.KronGroebnerElimination
 import MathlibExt.Electrical.ElectricalLieTwo
+import MathlibExt.Electrical.ElectricalLieC3
+import MathlibExt.Electrical.ElectricalLieStabilizer
+import QOU.Transcendental.Electrical.ElectricalExpTypeB
 import MathlibExt.Electrical.KenyonWilson
 import MathlibExt.Electrical.SeriesParallel
 import MathlibExt.Electrical.StarTriangleResponse

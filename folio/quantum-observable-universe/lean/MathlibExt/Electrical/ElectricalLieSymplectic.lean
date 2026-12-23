@@ -1,5 +1,5 @@
 import MathlibExt.Electrical.ElectricalLiePresentation
-import MathlibExt.Electrical.ElectricalSymplectic
+import MathlibExt.Electrical.ElectricalLieQuadratic
 import Mathlib.Algebra.Lie.SkewAdjoint
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.Dimension.Finrank
@@ -64,76 +64,33 @@ theorem lie_trans_symOp (hω : ω.IsAlt) (x u v : V) :
     trans_apply, map_smul, map_add, LinearMap.smul_apply, symOp_apply, h, h']
   module
 
+theorem isQuadratic_trans (hω : ω.IsAlt) : IsQuadratic ω (trans ω) (symOp ω) where
+  comm := symOp_comm
+  self _ := (two_zsmul _).symm
+  lie_sq := lie_trans_trans hω
+  lie_sym := lie_trans_symOp hω
+
 /-! ## The relations -/
 
 section Path
 
 variable {m : ℕ} {x : Fin m → V}
 
-theorem neg_one_pow_mul_self (i : ℕ) : (-1 : k) ^ i * (-1 : k) ^ i = 1 := by
-  rw [← mul_pow]; simp
+theorem isElectrical_gen (hω : ω.IsAlt) (hx : IsPath ω x) : IsElectrical (ExpBraid.gen ω x) :=
+  (isQuadratic_trans hω).isElectrical hω hx
 
-theorem isElectrical_gen (hω : ω.IsAlt) (hx : IsPath ω x) : IsElectrical (ExpBraid.gen ω x) where
-  far i j hij := by
-    have hs := serreFamily_gen hω hx
-    rw [Ring.lie_def, sub_eq_zero]
-    exact hij.elim (fun h => (hs.far i j h).eq) fun h => (hs.far j i h).eq.symm
-  near i j hij := by
-    have sq : ExpBraid.gen ω x i * ExpBraid.gen ω x i = 0 := by rw [← pow_two, gen_sq hω]
-    have h3 := gen_mul_gen_mul_gen hω hx hij
-    simp only [Ring.lie_def, mul_sub, sub_mul]
-    rw [← mul_assoc, ← mul_assoc, h3, sq, zero_mul, mul_assoc _ _ (ExpBraid.gen ω x i), sq, mul_zero]
-    module
-
-/-- The bracket of two consecutive generators. -/
-theorem lie_gen_next (hω : ω.IsAlt) (hx : IsPath ω x) {i j : Fin m} (hij : (i : ℕ) + 1 = j) :
-    ⁅ExpBraid.gen ω x i, ExpBraid.gen ω x j⁆ = -symOp ω (x i) (x j) := by
-  have s : (-1 : k) ^ (i : ℕ) * (-1 : k) ^ (j : ℕ) = -1 := by
-    rw [← hij, pow_succ, ← mul_assoc, neg_one_pow_mul_self, one_mul]
-  rw [ExpBraid.gen, ExpBraid.gen, smul_lie, lie_smul, smul_smul, s, lie_trans_trans hω,
-    hx.next i j hij, one_smul, neg_one_smul]
-
-theorem isMiddle_gen (hω : ω.IsAlt) (hx : IsPath ω x) : IsMiddle (ExpBraid.gen ω x) := by
-  intro i j l hij hjl
-  have h1 := hx.next i j hij
-  have h2 := hx.next j l hjl
-  have h3 := hx.far i l (by omega)
-  have h4 : ω (x j) (x i) = -1 := by rw [← hω.neg_eq, h1]
-  have s : (-1 : k) ^ (j : ℕ) * (-1 : k) ^ (i : ℕ) = -1 := by
-    rw [← hij, pow_succ, mul_right_comm, neg_one_pow_mul_self, one_mul]
-  rw [lie_gen_next hω hx hij, lie_gen_next hω hx hjl, lie_neg, lie_neg, ExpBraid.gen, ExpBraid.gen]
-  simp only [smul_lie, lie_smul, smul_smul, mul_comm _ ((-1 : k) ^ (j : ℕ)), s]
-  rw [lie_trans_symOp hω, h1, h3, zero_smul, zero_add,
-    one_smul, lie_trans_symOp hω, h2, h4, symOp_comm (x l) (x j)]
-  module
+theorem isMiddle_gen (hω : ω.IsAlt) (hx : IsPath ω x) : IsMiddle (ExpBraid.gen ω x) :=
+  (isQuadratic_trans hω).isMiddle hω hx
 
 /-- The chains of length at least two are the operators `±(ω(xᵢ, ·) xⱼ + ω(xⱼ, ·) xᵢ)`. -/
-theorem chain_gen (hω : ω.IsAlt) (hx : IsPath ω x) (d : ℕ) : ∀ i j : Fin m, (i : ℕ) + d + 1 = j →
+theorem chain_gen (hω : ω.IsAlt) (hx : IsPath ω x) (d : ℕ) (i j : Fin m) (hij : (i : ℕ) + d + 1 = j) :
     ∃ s : k, s * s = 1 ∧
-      chain (extend (ExpBraid.gen ω x)) i (d + 1) = s • symOp ω (x i) (x j) := by
-  induction d with
-  | zero =>
-    intro i j hij
-    refine ⟨-1, by ring, ?_⟩
-    rw [chain_succ, chain_zero, show (i : ℕ) + 1 = j from hij, extend_of_lt _ i.2,
-      extend_of_lt _ j.2, neg_one_smul]
-    exact lie_gen_next hω hx hij
-  | succ d ih =>
-    intro i j hij
-    have hi : (i : ℕ) + 1 < m := by have := j.2; omega
-    obtain ⟨s, hs, h⟩ := ih ⟨i + 1, hi⟩ j (by simp only; omega)
-    refine ⟨(-1 : k) ^ (i : ℕ) * s, ?_, ?_⟩
-    · rw [mul_mul_mul_comm, neg_one_pow_mul_self, hs, one_mul]
-    · rw [chain_succ]
-      simp only at h
-      rw [h, extend_of_lt _ i.2, ExpBraid.gen, smul_lie, lie_smul, lie_trans_symOp hω,
-        hx.far i j (by omega), hx.next i ⟨i + 1, hi⟩ rfl, zero_smul, zero_add, one_smul, smul_smul,
-        symOp_comm]
+      chain (extend (ExpBraid.gen ω x)) i (d + 1) = s • symOp ω (x i) (x j) :=
+  (isQuadratic_trans hω).chain_eq hx d i j hij
 
 /-- The chains of length one are the operators `±ω(xᵢ, ·) xᵢ`. -/
 theorem chain_gen_zero (i : Fin m) : chain (extend (ExpBraid.gen ω x)) i 0
-    = (-1 : k) ^ (i : ℕ) • trans ω (x i) := by
-  rw [chain_zero, extend_of_lt _ i.2]; rfl
+    = (-1 : k) ^ (i : ℕ) • trans ω (x i) := IsQuadratic.chain_zero_eq i
 
 /-! ## Linear independence -/
 
