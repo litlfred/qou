@@ -21,3 +21,5 @@ Open: the two properties for the actual etale cohomology (Lefschetz trace formul
 ## Done when
 
 The owner has answered the card, and the pull request it approves, if any, is merged.
+
+2026-12-23 04:20Z: approved by litlfred (DR-2069), https://github.com/litlfred/qou/pull/17979 (issue 17942).
