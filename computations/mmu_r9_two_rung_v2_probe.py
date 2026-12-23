@@ -118,7 +118,7 @@ def main() -> int:
 
     delta_r9 = hbar_q ** 6 * q_mp / 5
 
-    sigma_exp_ppb = float(sigma_exp / m_mu_codata * 1e9)
+    sigma_exp_ppb = sigma_exp / m_mu_codata * mpf("1e9")
     target_100x_ppb = sigma_exp_ppb / 100
 
     candidates = {
@@ -143,7 +143,7 @@ def main() -> int:
 
     results = {}
     any_pass = False
-    best_miss = float("inf")
+    best_miss = mp.inf
     best_name = None
 
     for name, formula in candidates.items():
@@ -151,24 +151,24 @@ def main() -> int:
             delta_2 = formula(q_mp)
             delta_total = delta_r9 + delta_2  # ADD (corrected sign)
             m_mu_pred = me * vol_4_1 / hbar_q_sq * (1 - delta_total)
-            err_ppb = float((m_mu_pred - m_mu_codata) / m_mu_codata * 1e9)
-            miss = float(abs(err_ppb) / target_100x_ppb)
-            ok = miss <= 1.0
+            err_ppb = (m_mu_pred - m_mu_codata) / m_mu_codata * mpf("1e9")
+            miss = abs(err_ppb) / target_100x_ppb
+            ok = bool(miss <= 1)
             status = "PASS (100× L2 met!)" if ok else "FAIL"
         except Exception as e:
             delta_2 = mpf("nan")
-            err_ppb = float("inf")
-            miss = float("inf")
+            err_ppb = mp.inf
+            miss = mp.inf
             ok = False
             status = f"ERROR: {e}"
 
         print(f"  {name}")
-        print(f"     δ_2 = {mp.nstr(delta_2, 10):>16}  err = {err_ppb:+.4f} ppb  miss = {miss:.4f}×  {status}")
+        print(f"     δ_2 = {mp.nstr(delta_2, 10):>16}  err = {mp.nstr(err_ppb, 8)} ppb  miss = {mp.nstr(miss, 6)}×  {status}")
 
         results[name] = {
             "delta_2": mp.nstr(delta_2, 30) if not mp.isnan(delta_2) else "nan",
-            "err_ppb": err_ppb,
-            "miss_factor": miss,
+            "err_ppb": mp.nstr(err_ppb, 30),
+            "miss_factor": mp.nstr(miss, 30),
             "passed_100x_l2": ok,
         }
         if ok:
@@ -181,7 +181,7 @@ def main() -> int:
     print("=" * 76)
     print(" VERDICT")
     print("=" * 76)
-    print(f"  Best candidate: {best_name}  ({best_miss:.4f}× L2 miss)")
+    print(f"  Best candidate: {best_name}  ({mp.nstr(best_miss, 6)}× L2 miss)")
     print()
     if any_pass:
         print("  ★ POSITIVE — combined R9 + 2nd rung MEETS 100× L2!")
@@ -204,11 +204,11 @@ def main() -> int:
     )
 
     wb.add_data("q_substrate", mp.nstr(q_mp, 30))
-    wb.add_data("target_100x_ppb", target_100x_ppb)
+    wb.add_data("target_100x_ppb", mp.nstr(target_100x_ppb, 30))
     wb.add_data("candidates_tested", list(candidates.keys()))
     wb.add_data("per_candidate_results", results)
     wb.add_data("best_candidate_name", best_name)
-    wb.add_data("best_miss_factor", best_miss)
+    wb.add_data("best_miss_factor", mp.nstr(best_miss, 30))
     wb.add_data("any_meets_100x_l2", any_pass)
 
     out = wb.save()

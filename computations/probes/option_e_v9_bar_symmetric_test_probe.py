@@ -154,51 +154,51 @@ def main() -> int:
     print("-" * 100)
     results = []
     for name, val in candidates:
-        err_pct = float((val - required_factor) / required_factor * 100)
-        print(f"  {name:<53} {fmt(val)[:24]:<25} {err_pct:+15.4f}%")
+        err_pct = (val - required_factor) / required_factor * 100
+        pred_B = v8_base_MeV * val
+        err_target = (pred_B - target_MeV) / target_MeV * 100
+        print(f"  {name:<53} {fmt(val)[:24]:<25} {mp.nstr(err_pct, 6):>15}%")
         results.append({
             "name": name,
             "value": fmt(val),
-            "value_at_q_proton": float(val),
-            "err_vs_required_factor_pct": err_pct,
-            "predicted_B_diff_MeV": float(v8_base_MeV * val),
-            "err_vs_target_pct": float(
-                (v8_base_MeV * val - target_MeV) / target_MeV * 100
-            ),
+            "value_at_q_proton": mp.nstr(val, 50),
+            "err_vs_required_factor_pct": mp.nstr(err_pct, 30),
+            "predicted_B_diff_MeV": mp.nstr(pred_B, 30),
+            "err_vs_target_pct": mp.nstr(err_target, 30),
         })
 
     print()
 
     # VERDICT
     bar_sym_candidates = [r for i, r in enumerate(results) if i > 0]
-    best_bar_sym = min(bar_sym_candidates, key=lambda r: abs(r["err_vs_target_pct"]))
-    original_err = results[0]["err_vs_target_pct"]
-    best_bar_sym_err = best_bar_sym["err_vs_target_pct"]
+    best_bar_sym = min(bar_sym_candidates, key=lambda r: abs(mp.mpf(r["err_vs_target_pct"])))
+    original_err = mp.mpf(results[0]["err_vs_target_pct"])
+    best_bar_sym_err = mp.mpf(best_bar_sym["err_vs_target_pct"])
 
     print("=" * 78)
     print(" VERDICTS")
     print("=" * 78)
     print()
-    if abs(best_bar_sym_err) < 0.5:
+    if abs(best_bar_sym_err) < mp.mpf("0.5"):
         verdict = (
             f"BAR-SYMMETRIC CANDIDATE MATCHES — best is "
-            f"{best_bar_sym['name']} with err {best_bar_sym_err:+.4f}%. "
+            f"{best_bar_sym['name']} with err {mp.nstr(best_bar_sym_err, 6)}%. "
             f"v9 (1+q)/2 was secretly bar-symmetric (a rewriting of the "
             f"true form); discipline-aligned."
         )
     elif abs(best_bar_sym_err) < 5:
         verdict = (
             f"BAR-SYMMETRIC CANDIDATES NEAR-MATCH — best is "
-            f"{best_bar_sym['name']} with err {best_bar_sym_err:+.2f}% "
-            f"(v9 original was {original_err:+.4f}%). Discipline-aligned "
+            f"{best_bar_sym['name']} with err {mp.nstr(best_bar_sym_err, 4)}% "
+            f"(v9 original was {mp.nstr(original_err, 6)}%). Discipline-aligned "
             f"version exists but differs by ~5% — suggests v9 was a "
             f"bar-ASYMMETRIC near-match that doesn't survive symmetrization."
         )
     else:
         verdict = (
             f"BAR-SYMMETRIC REPLACEMENT FAILS — best candidate is "
-            f"{best_bar_sym['name']} at err {best_bar_sym_err:+.2f}% vs "
-            f"v9 original at {original_err:+.4f}%. The (1+q)/2 v9 form "
+            f"{best_bar_sym['name']} at err {mp.nstr(best_bar_sym_err, 4)}% vs "
+            f"v9 original at {mp.nstr(original_err, 6)}%. The (1+q)/2 v9 form "
             f"is INHERENTLY bar-asymmetric near-match — NOT a structural "
             f"derivation. The 0.11% closure was anchor-coincidental, "
             f"violating the bar-discipline of prop:li2q-phiq-bar-symmetrization."
