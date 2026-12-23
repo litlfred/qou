@@ -1,0 +1,69 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1208.1663v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1208.1663v2#lemma:5.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.2",
+    "pages": "14-16",
+    "block": "lem-sec-014-01"
+   },
+   {
+    "claim": "arxiv-1208.1663v2#lemma:A",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "23-26",
+    "block": "lem-sec-022-01"
+   },
+   {
+    "claim": "arxiv-1208.1663v2#lemma:A",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "27-28",
+    "block": "lem-sec-024-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 3
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 8,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/a7c9fd3658db9fe57db814db6604f357af9b0638/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/a7c9fd3658db9fe57db814db6604f357af9b0638/folio/quantum-observable-universe/lean/ToricConicOpt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a7c9fd3658db9fe57db814db6604f357af9b0638/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The 3D index of an ideal triangulation and angle structures",
+  "reference": "garoufalidis2012",
+  "authors": [
+   "Stavros Garoufalidis"
+  ],
+  "issued": "2012",
+  "url": "https://arxiv.org/abs/1208.1663"
+ }
+}

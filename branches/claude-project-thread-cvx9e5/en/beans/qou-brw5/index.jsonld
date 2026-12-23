@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-brw5",
+  "dcterms:title": "Prove the cited Bring-curve results of Riera-Rodriguez and Braden-Disney-Hogg in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T23:50:00Z",
+  "dcterms:modified": "2026-12-22T23:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brw5--prove-the-cited-bring-curve-results-of-riera-rodrig.md"
+  },
+  "dcterms:description": "The library links of these results pointed at unrelated theorems (qou-ld71). Prove them: pjm-v154-n1-p09-s Theorems 1, 2, 3; s40879-023-00706-0 Theorems 2.12 and 3.4, Propositions 3.3, 3.9, 4.6.\n\n## Done when\n\nEach is proved in Lean on main with its library entry linked, or its `Cited result:` line says which part is missing and why.\n\nClaimed 2026-12-22 by thread \"Prove cited descent and Bring results in Lean\", session https://claude.ai/code/session_01Qmmkt5SFscHwDpFEuB2awc\n\n2026-12-22: written and compiling (axioms propext, Classical.choice, Quot.sound), branch claude/bring-curve-results-1766444, not yet pushed; PR waits for the owner's card.\n- Full: Theorem 2.12 (A5 acts on the plane sextic by collineations); also Proposition 2.9 (the sextic is birational to the power-sum curve).\n- Theorem 1: the half-plane, the stabilizer S5 x Gamma_0(5) and its action. Missing: that Bring's own period satisfies no integral quadratic equation (last sentence of the theorem).\n- Proposition 4.6: the splitting of the period torus. Missing: that the Jacobian is that torus.\n- Proposition 3.9 (and 3.8 in the canonical model): all fixed points of permutations of order 4 and 5. Missing: Aut = S5, and the identification with the vertices and face centres of the tessellation.\n- Proposition 3.3: the points where a plane has contact of order 4 are exactly 60, one S5-orbit. Missing: that the differentials are the linear forms, and Aut = S5.\n- Theorem 3: for the q-expansions, the Schottky relation is a polynomial in the one-variable theta constants at 5 tau and tau, and begins with -65536 q^20, so it is not trivial. Missing: convergence, the one zero modulo N.\n- Theorem 2, algebraic part: the quotients by a cyclic group of order 4 and a Klein four-group are elliptic curves with j = -25/2 and -5 29^3/2^5; explicit 5-isogeny. Missing: the link of these j-values to tau_0 and 5 tau_0, and uniqueness modulo Gamma_0(5).\n- Theorem 3.4 is not started and cannot be stated yet: Mathlib has no compact Riemann surfaces with genus, Weierstrass points or Riemann-Hurwitz. Its proof needs all three.\nPatch: /mnt/project-files/milestone-drain-2026-12-22/round5/bring-curve/bring.patch\nLibrary entries updated on the branch. KG check passes.\n\n2026-12-23: the first seven proofs are PR 17837 (with the merge steward). Missing steps now proved, not yet in qou (files Y1-Y12, /mnt/project-files/weil-riemann-roch/Y-README.md; axioms propext, Classical.choice, Quot.sound):\n- the coordinates are the canonical map of the function field (`model_canonical`), and every automorphism of the function field permutes them (`IsBring.automorphism`);\n- exactly 60 Weierstrass points, defined by pole orders at the valuations, equal to the 60 explicit points (`IsBring.weierstrass_points`; k algebraically closed, 30 != 0).\nStill missing: the converse (each permutation is an automorphism, Aut = S5), asked of the Bring lower-bound thread; the link with Riemann surfaces; Theorem 3.4 (classification for every genus, needs Riemann-Hurwitz, qou-vfmg). The second PR waits for K4-K9 and V6 in qou main and for the owner's card."
+}
