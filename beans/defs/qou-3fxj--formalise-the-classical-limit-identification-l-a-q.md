@@ -32,3 +32,5 @@ Owner card tap 17:28:37Z, option "Conjecture + start q-holonomic layer". `conj:a
 conj:aether-classical-limit-canonical-ring landed in PR #17463; this work item stays open as its tracker.
 
 CLAIMED 2026-12-23 (12:55Z) by thread "Prove cited quantum-group results in Lean" (session_01Qmmkt7GhxfXaiusooQkKNJ). First finding, being formalised: conj:aether-classical-limit-canonical-ring looks false as stated. Read with A_q = O_q(SL_2), no k-algebra map O_q(SL_2) -> R onto the canonical ring R is surjective, for any non-trivial commutative ring k and any unit q (the vertex of the cone has 4 tangent directions, a point of SL_2 has 3). Read with A_q self-dual in the sense of def:frobenius-hopf-aether, its fibre is finite over k and R is not. Candidate correction: R is the cubic section of the quadric cone k[a,b,c,d]/(ad-bc), the qdet -> 0 limit of the family O_q(M_2)/(qdet = t) at q = 1. The statement change goes on an owner card.
+
+- 2026-12-23 (R5-N1): in PR #18374, head e67891a5d3, owner card tap 13:57Z (DR-2418); handed to the merge steward. Close after the merge.

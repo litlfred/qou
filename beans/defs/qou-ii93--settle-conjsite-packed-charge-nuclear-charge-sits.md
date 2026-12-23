@@ -23,3 +23,11 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: math. Verdict: open; card M. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-23 results (thread "Derive the nuclear charge distribution")
+
+Branch claude/project-thread-z2s5g1, audit docs/audits/2026-12-23-nuclear-charge-distribution.md. No PR yet: the owner is asked first. Bean stays open.
+
+ChargePlacementMirrorLaw.lean, SiteCentredThreeFour.lean: the mirror law needs only equal one-site proton occupation, and for all symmetric pair potentials on 3 or more sites this is exact (iff). On mutually touching sites it holds for every state. It is independent of the sites, the potential and Z. At A = 3, 4 the site-centred ball differs from the triangle and tetrahedron. Missing: spacing (N47), charge on the sites, equal occupation.
+
+2026-12-23: these results are in PR https://github.com/litlfred/qou/pull/18432 (issue #18431).

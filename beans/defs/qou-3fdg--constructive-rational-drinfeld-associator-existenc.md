@@ -204,3 +204,5 @@ Category: math/content. Verdict: open; math or content, owned elsewhere or too l
 **2026-12-23, PR #18138 (issue #18137).** `exists_formal_rational_associator` and `exists_rational_associator` are in it. The proof descends from ℂ; a proof inside algebra, degree by degree, is not given. Not yet on main: it merges after the Kohno B, C, D branch `claude/kohno-bcd-7rv0kw`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
 
 **2026-12-23, PR #18138 merged** (12:19Z, merge commit `5844ef16e2`). On main now. Still open under this title: a proof inside algebra, degree by degree, without the descent from ℂ. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
+
+**2026-12-23, PR #18343 merged** (15:28Z, merge commit `de4b3c844b`, issue #18340). The rational-associator files no longer assume an integral domain: their results hold over any commutative ℚ-algebra (nontrivial where a theorem descends to ℚ), and descent has a version over any commutative ring with a retraction (`Descent.lean`, `exists_of_baseChange_of_retraction`). The open part of this title is unchanged. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq

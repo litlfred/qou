@@ -34,3 +34,5 @@ The issue was already checked against its merged PRs in the 2026-12-05 triage (c
 ## 2026-12-23: answered, waiting for the owner's card (thread "Prove cited quantum-group results in Lean")
 
 `QOU.KummerObstruction.not_kummer_of_natural` and `exists_trace_obstruction` (`BraidKnotOctonion/KummerTraceTower.lean`, over any commutative ring): a level-independent braiding has kappa_n = 0 at every level, so it differs from the Kummer obstruction at n = 4; without that condition every sequence is a kappa. The owner kept C-5a open on 2026-11-15, so the change of its text is on a card. This adds to `StrandTowerObstruction` and `R2TwistTower`, which excluded two given towers.
+
+- 2026-12-23 (R5-N1): in PR #18374, head e67891a5d3, owner card tap 13:57Z (DR-2418); handed to the merge steward. Close after the merge.

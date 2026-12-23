@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:39:01Z
-updated_at: 2026-12-07T23:39:01Z
+updated_at: 2026-12-23T15:00:00Z
 parent: qou-dtrs
 ---
 
@@ -23,3 +23,9 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: math. Verdict: open; card M. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-23 not derived; the premises leave ε free (thread "Derive the Pauli ladder spacing")
+
+Branch `claude/project-thread-avgz2j`, note `docs/audits/2026-12-23-pauli-ladder-spacing-not-fixed.md`. No PR yet (owner card).
+- On the fold closures this law and `conj:pauli-ladder-fermi-spacing` hold together only for `w = 0`, `c₀ = 4ε` (`layer_width_eq_zero`).
+- So the scored instance (`c₀ = 0`, `w ≠ 0`) contradicts the Fermi law: they are alternatives. `w` is still not derived. Bean stays open.

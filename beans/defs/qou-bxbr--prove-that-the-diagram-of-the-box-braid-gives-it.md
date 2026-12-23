@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-23T13:24:14Z
+updated_at: 2026-12-23T14:08:43Z
 parent: qou-pcit
 ---
 qou-i2nx was closed while part of the result stayed cited. This bean holds that part.
@@ -53,3 +53,9 @@ Plan (no virtual codes, no Seifert surfaces, no Whitney index):
 3. Base case, mu components, P = ((v^-1 - v)/z)^(mu-1). The z bound needs only s <= c + mu (transpositions). For the v bound take the descending diagram or its mirror image, whichever has w >= 0: then s >= mu is enough. That is the only place where the plane is used: smoothing two crossings of the same two components keeps mu, and two closed polygons in the plane cross an even number of times.
 4. A positive braid with a full twist (n strands, l letters) has deg_z P = l - n + 1 and deg_v P = l + n - 1 (PR 18084). So c >= w >= l + n - s and c >= l - n + s, hence c >= l.
 5. Geometry on PolygonalLink: refine a regular projection to a spread shadow with the same crossings; same shadow and same over/under data give equivalent links; the three states at a crossing are a SkeinTriple (PR 18229); a descending state is an unlink.
+
+### 2026-12-23 slice 2 proved (issue #18331, branch claude/link-diagram-crossing-bound-2026-12-23, 53ff78a3c8)
+`QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal`: for a positive braid with a full twist, every regular projection of every link of the type of its closure has at least as many double points as the braid has letters, and some projection has exactly this number (`crossingNumber_eq`). T(n+1,k), k >= n+1: k n; T(3,5): 10. No cited step, axioms propext, Classical.choice, Quot.sound. The block prop:box-braid-irreducibility states and explains it. Stacks on PR #18084. Next: merge checks, then the owner's card.
+Follow-up, not part of this bean: prf:em-coupling-projection (mass-theory, an earlier chapter) still cites murasugi1996 for the crossing number p(m-1) of T_{m,p}; `crossingNumber_torus` proves it for every p >= m.
+
+2026-12-23: slice 1 merged, PR #18084 (16:27Z, DR-2094): the bound for closed braids. Slice 2 (every link diagram) stays open here.

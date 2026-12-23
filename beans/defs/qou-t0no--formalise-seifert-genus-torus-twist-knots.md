@@ -10,7 +10,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:40:00Z
-updated_at: 2026-12-14T23:39:28Z
+updated_at: 2026-12-23T15:47:55Z
 parent: qou-pcit
 ---
 
@@ -32,3 +32,10 @@ RESEARCH: no Seifert surfaces/genus/Alexander polynomial in Mathlib or the repo;
 
 - 2026-12-22 claimed by thread "Build knot-theory Lean layer" (round 5, knot-layer cited).
 - 2026-12-22 sizing (thread "Build knot-theory Lean layer", main 25651c4f38): the repo has a braid carrier (`QOU/BraidsAndKnots/LinkCarrier.lean`: Braid, MarkovEquiv, BraidClosure, statements `AlexanderTheorem`/`MarkovTheorem` as Props over an abstract `LinkModel`) and a combinatorial diagram layer (`MathlibExt/LinkDiagramCode.lean`, Reidemeister moves; `HeckeTemperleyLieb/LinkDiagramMarkov.lean`). Mathlib has no PL topology, no isotopy of links, no Seifert surfaces. Seifert genus needs surfaces (no Mathlib support). A combinatorial substitute: canonical Seifert surface from Seifert circles gives the upper bound g ≤ (c − s + 1 − μ)/2 on diagrams; the lower bound 2g ≥ span of the Alexander polynomial needs the Seifert matrix and its invariance (S-equivalence). Size: multi-week. Kept in-progress for the owner card.
+
+### 2026-12-23 14:35Z taken by thread "Clear stalled milestone items, part 1"
+https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE ; the knot-layer thread, which sized this item, has been told. New files only, on top of the diagram files of issue #18331. Goal: embedded triangulated Seifert surfaces of a PolygonalLink, the surface of a closed braid, and deg of the Conway polynomial at most 1 - chi for every Seifert surface. Nothing is proved yet.
+
+2026-12-23: slice 1 proved on branch claude/seifert-surfaces-2026-12-23 (head 72696da250, issue #18391). Lean: SeifertSurface, seifertGenus, braidSurface (chi = strands - letters, boundary = closed braid), components_torus (gcd), genus_torusType_le ((p-1)(q-1)/2), embeddability_closure (the block thm:embeddability-closure, no citation left), braid_closure_geometry item 3 for the real closed braid. Open: the lower bound (genera exact), and genus 1 for 5_2 (the braid surface gives 2). Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-23: branch claude/seifert-genus-lower-bound-2026-12-23 pushed. Proved: colouring determinant = Conway solution (Shadow.colourDet_eq); points beside strands (Seifert/PlanePaths.lean). Plan of the rest: /mnt/project-files/seifert-genus/lower-bound-plan.md. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE

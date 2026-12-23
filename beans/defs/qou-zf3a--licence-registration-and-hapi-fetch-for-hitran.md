@@ -2,13 +2,13 @@
 # qou-zf3a
 $schema: bean/1.0.0
 title: Licence, registration and HAPI fetch for HITRAN
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-22T16:56:56Z
+updated_at: 2026-12-23T16:00:40Z
 parent: qou-zfe3
 ---
 
@@ -38,3 +38,6 @@ Checked against qou `main` at `b8421f26e5`.
 
 ## 2026-12-22 — prep merged; stays open (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 PR litlfred/qou#17345 merged 16:22Z: published NIST/Shimanouchi line constants for CO2 and CH4, scripts/hitran-fetch.{py,sh}, and computations/benchmarks/hitran/README.md. Remaining: the owner makes a free HITRAN account and runs ./scripts/hitran-fetch.sh with HITRAN_API_KEY set; then compare against the fetched lines.
+
+## 2026-12-23 — parked by owner card (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+Owner card 15:58Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqgPMbkz2dgYv8Z7VYVQMFA3s): "Keep tables, park the account". Published NIST/Shimanouchi tables stay in use; no HITRAN account for now. Reopen when a QOU route predicts molecular lines (watch qou-zf1e anharmonic ladder, qou-zf3f, qou-zf1d, qou-zf1f). Script scripts/hitran-fetch.sh is ready on main.

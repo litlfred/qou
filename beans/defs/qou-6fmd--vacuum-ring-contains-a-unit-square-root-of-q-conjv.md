@@ -2,11 +2,11 @@
 # qou-6fmd
 $schema: bean/1.0.0
 title: 'Vacuum ring contains a unit square root of q (conj:vacuum-ring-sqrt-q)'
-status: completed
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-12T13:51:15Z
-updated_at: 2026-12-22T13:13:10Z
+updated_at: 2026-12-23T16:20:33Z
 parent: b9cj
 ---
 
@@ -29,3 +29,6 @@ PR #17193 (issue #17190), owner card "PR and narrow the conjecture"; restated ov
 
 ## 2026-12-22 — completed (lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
 PR #17193 merged to main on 2026-12-22 (GitHub pull_request.closed, outcome merged), with the owner's "Merge both".
+
+## 2026-12-23T16:20:33Z — claimed again: proof found (thread "Complete the universe chapter, blocks A–M", https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW)
+Issue #18447, branch claude/half-twist-root (on top of claude/algebraic-podles, #18417). The cup slides past a third strand, so a braiding r c_q on a rank-two fibre with a cup and a cap has r^2 q = 1, and u = rq is a unit with u^2 = q. Lean: MathlibExt/QuantumSL2/HalfTwist.lean, no sorry. The loop value is -(q + 1/q), so the condition holds for d = -delta. The pull request waits for the owner's card.

@@ -43,3 +43,7 @@ Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302)
 ## 2026-12-23 — thread "Close mass, binding and spectra gaps", second result
 QOU/MassTheory/NucleonVertexBond.lean gives the signs for the production proton and neutron words, every h > 0, convention D: the chain b3 is negative for powers {1,2}x{1,2} and for (3,3), positive when one bond has power 3 and the other 1 or 2. Transported (non-neighbour) bonds are not covered.
 Not on main yet: compiled locally, sorry-free; PR waits for the owner's card. Copy: /mnt/project-files/coulomb-gaps-2026-12-23/.
+
+## 2026-12-23 — same thread, third result
+QOU/MassTheory/NucleonTransportedBond.lean and NucleonTwoBonds.lean (sorry-free, not on main yet). A bond carried past other nucleons has the factor of a neighbour bond, so any tree of bonds has the product as trace; in convention D no tree of V^3 bonds between production nucleons lowers the trace. Two bonds into one nucleon: tr(a) bond(j+k) + gamma(j,k) delta, one extra number delta. STILL OPEN: the sign of delta for the production words (all three pairs of 3H).
+Copy: /mnt/project-files/coulomb-gaps-2026-12-23/. NucleonVertexBond.lean is in PR #18409.

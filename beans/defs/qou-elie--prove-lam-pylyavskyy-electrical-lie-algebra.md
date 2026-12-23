@@ -2,14 +2,14 @@
 # qou-elie
 $schema: bean/1.0.0
 title: 'Lam-Pylyavskyy, Electrical networks and Lie theory: prove the electrical Lie algebra results'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-23T06:36:06Z
-updated_at: 2026-12-23T11:47:25Z
+updated_at: 2026-12-23T14:08:43Z
 parent: qou-fpjy
 ---
 
@@ -40,3 +40,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).
 Corollary 4.7 of Lam-Pylyavskyy is proved in Lean on branch claude/circular-planar-minors-2026-12-23 (corollary_4_7, planarResponse_subset_closure); axioms: propext, Classical.choice, Quot.sound only. It holds over every ordered commutative ring in which positive elements are units, and does not use the theorem of de Verdiere, Gitler and Vertigan. PRs #18197 (first set) handed to the merge steward; the owner has not yet been asked about the 4.7 branch.
 
 2026-12-23: PR #18197 merged. PR #18270 (Corollary 4.7, the last open result) is with the merge steward; this bean closes when it merges.
+
+2026-12-23: PR #18270 (Corollary 4.7, density of the orbit) merged at 13:42:41Z (d2d0f8cd6a). With #18054 and #18197 all results of the paper named in the plan above are proved in Lean with standard axioms. Done.

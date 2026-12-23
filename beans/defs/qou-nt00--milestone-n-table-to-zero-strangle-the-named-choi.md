@@ -32,3 +32,6 @@ Released 2026-12-07 16:20Z by thread "Drain the N-table to zero": PRs #12869 and
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-0uga; children unchanged.
+
+## 2026-12-23 — thread "Narrow the open N-table derivation gaps" (https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB)
+Top level of the register worked through: PR 18345 (N20 and the dependency links of N64, N69) and the PR for issue 18371 (N18, N26, N28, N34, N43, N47, N64, N69 narrowed; N70 becomes a definition). After both: 15 active, seven at the top level (N18, N20, N26, N28, N34, N43, N47). Follow-up not started: the massless Green function on the A4* lattice (N64) from LatticeGreen.existsUnique_green, now on main.

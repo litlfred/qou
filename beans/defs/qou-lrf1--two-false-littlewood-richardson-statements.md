@@ -25,3 +25,6 @@ Left over from qou-hcl7.
 The statements are corrected on main (needs the owner's card).
 
 2026-12-23 13:41Z: PRs 18195 and 18233 merged. Left: the unproved equivalence on the homological page.
+
+2026-12-23: owner tapped "Correct pages, retire empty Lean". PR 18361 (issue 18357) corrects the shell-condensation pages and retires ShellCondensationConjecture.
+Still to check: `mass-endomorphism/categorical-neutrality-saturated-shells-interpretation` says that numerical verification at k = 3..10 confirms the shell pattern at n = 8, but Phi_n is not defined in the corpus (class note, bean qou-dx7g). Also `predicted-spectra/hopf-link-non-magic`, which sorts magic and non-magic nuclei by E_infinity slots.

@@ -2,7 +2,7 @@
 # qou-zqp4
 $schema: bean/1.0.0
 title: 'Issue #10155: Topology infrastructure for the generation count (PL braid closures, surfaces, annuli)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -56,3 +56,5 @@ With tau = sigma0^6 sigma1^-1 (closure T(2,6), owner card 2026-12-18) the three-
 Stage C claimed (no objection from "part 2" of the knot layer; "Build knot-theory Lean layer" asked, no answer yet). Done on branch claude/project-thread-e5cdx0-twelve, head 54c4a49309, awaiting the owner's card: `BraidKnotOctonion/Topology/Surface/SeifertMatrix.lean` restated over any commutative ring; invariance of the Alexander polynomial under S-equivalence; span of the polynomial <= size of every S-equivalent matrix; a matrix with nonzero determinant is minimal in its class; skein relation. Left in stage C: that the Seifert matrices of one link are S-equivalent (topology), or its combinatorial form for braid closures.
 
 Second result, same branch, head effdb4f9f4: `HeckeTemperleyLieb/ConwayDegreeBound.lean`. The Conway polynomial of a closed braid is defined over any commutative ring with q·qi = 1, without inverting z; for a word with k letters on m + 1 strands every exponent of q lies in [-(k-m), k-m], where k - m = 1 - chi of the surface of discs and bands, and this holds for every braid presentation of the link. Left in stage C: surfaces that do not come from a braid word. Stages B, D and E not started; see the 2026-12-19 note on their reduced relevance before investing.
+
+2026-12-23 15:10Z: stage C results are in PR #18355 (approved, in the merge queue). The rest of stage C (deg Conway <= 1 - chi for every Seifert surface) and part of stage B (Lean Seifert surfaces, surfaces of closed braids) are with bean qou-t0no, issue #18391, branch claude/seifert-surfaces-2026-12-23. The claim here is released; stages D and E are open.
