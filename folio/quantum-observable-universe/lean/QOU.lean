@@ -2461,6 +2461,7 @@ import QOU.MassTheory.BreitWheelerProduct
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.MassTheory.NucleonAetherLink
 import QOU.MassTheory.BridgeAAssembly
+import QOU.MassTheory.BridgeAActionSector
 import QOU.MassTheory.BridgeAAssemblyModel
 import QOU.MassTheory.BridgeAClusterFactorization
 import QOU.MassTheory.BridgeACupCapTL
@@ -2470,9 +2471,11 @@ import QOU.MassTheory.BridgeAFusionFreeness
 import QOU.MassTheory.BridgeAFusionSemisimple
 import QOU.MassTheory.BridgeAFusionTLBraided
 import QOU.MassTheory.BridgeAHeckeFromLocalResidue
+import QOU.MassTheory.BridgeAHeckeIndependence
 import QOU.MassTheory.BridgeAHeckeNStrand
 import QOU.MassTheory.BridgeAHeckeTypeFromFusion
 import QOU.MassTheory.BridgeAP1FromAether
+import QOU.MassTheory.BridgeASimpleFibreNotHecke
 import QOU.MassTheory.BridgeASl3Tower
 import QOU.MassTheory.BringMaximalDegeneration
 import QOU.MassTheory.BringS4LegendreFamily
