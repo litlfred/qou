@@ -10,9 +10,11 @@ import Mathlib.Topology.Instances.NNReal.Lemmas
 For points `w_0, …, w_m` of the standard simplex `Δ^p`, the linear simplex
 `lin w : Δ^m → Δ^p` sends `t` to `Σ_i t_i w_i`. These maps are closed under composition
 (`lin_lin`), contain the identity (`lin_vert`) and the maps `toTopMap φ` of the simplex category
-(`toTopMap_eq_lin`), and send barycentres to barycentres (`lin_baryΔ`). The standard simplex is
-compact (`isCompact_univ_toTopObj`), and the image of a linear simplex lies in the convex hull of
-its vertices (`emb_lin_mem_convexHull`), where `emb : Δ^p → ℝ^{p+1}` is the coordinate embedding.
+(`toTopMap_eq_lin`), and send barycentres to barycentres (`lin_baryΔ`). The image of a linear
+simplex lies in the convex hull of its vertices (`emb_lin_mem_convexHull`), where
+`emb : Δ^p → ℝ^{p+1}` is the coordinate embedding. Continuity of `lin w` and compactness of `Δ^p`
+are the archimedean inputs, in `QOU.Transcendental.MathlibExt.LinearSimplexContinuity` and
+`QOU.Transcendental.MathlibExt.StdSimplexCompact`.
 -/
 
 set_option autoImplicit false
@@ -37,14 +39,6 @@ def lin {m p : ℕ} (w : Fin (m + 1) → Δ p) (t : Δ m) : Δ p :=
 
 theorem lin_apply {m p : ℕ} (w : Fin (m + 1) → Δ p) (t : Δ m) (j : Fin (p + 1)) :
     (lin w t).1 j = ∑ i : Fin (m + 1), t.1 i * (w i).1 j := rfl
-
-theorem continuous_lin {m p : ℕ} (w : Fin (m + 1) → Δ p) : Continuous (lin w) := by
-  refine Continuous.subtype_mk (continuous_pi fun j => ?_) _
-  refine continuous_finset_sum _ fun i _ => ?_
-  exact ((continuous_apply i).comp continuous_subtype_val).mul continuous_const
-
-/-- `lin w` as a continuous map. -/
-def linC {m p : ℕ} (w : Fin (m + 1) → Δ p) : C(Δ m, Δ p) := ⟨lin w, continuous_lin w⟩
 
 /-- The vertex `e_i` of `Δ^p`. -/
 def vert (p : ℕ) (i : Fin (p + 1)) : Δ p :=
@@ -124,21 +118,6 @@ theorem emb_baryΔ (m : ℕ) {p : ℕ} (w : Fin (m + 1) → Δ p) :
   rw [baryΔ, emb_lin, Finset.smul_sum]
   push_cast
   rfl
-
-/-- The standard simplex is compact. -/
-theorem isCompact_univ_toTopObj (p : ℕ) : IsCompact (univ : Set (Δ p)) := by
-  rw [Subtype.isCompact_iff, image_univ, Subtype.range_coe]
-  refine (isCompact_univ_pi fun _ => isCompact_Icc (a := (0 : ℝ≥0)) (b := 1)).of_isClosed_subset
-    ?_ ?_
-  · exact isClosed_eq (continuous_finset_sum _ fun j _ => continuous_apply j) continuous_const
-  · intro x hx
-    simp only [mem_pi, mem_univ, mem_Icc, zero_le, true_and, forall_const]
-    intro j
-    have hx' : ∑ i : Fin (p + 1), x i = 1 := hx
-    rw [← hx']
-    exact Finset.single_le_sum (fun i _ => zero_le (x i)) (Finset.mem_univ j)
-
-instance (p : ℕ) : CompactSpace (Δ p) := ⟨isCompact_univ_toTopObj p⟩
 
 end MathlibExt.LinearSimplices
 

@@ -1,21 +1,25 @@
-import QOU.Transcendental.MathlibExt.SingularSubdivision
+import MathlibExt.SingularSubdivision
 import MathlibExt.BarycentricSubdivisionDiameter
 
 /-!
-# Iterated subdivision makes singular chains small
+# Iterated subdivision makes chains small
 
-Let `U` be a family of subsets of `X` whose interiors cover `X`. A singular simplex is
-`U`-small when its image lies in some `U α`. For every singular simplex `σ` some iterated
-subdivision `S^r σ` is a combination of `U`-small simplices (`exists_sS_pow_small`); moreover
-the least such `r`, as given by the Lebesgue condition `Leb`, does not grow on the faces of `σ`
-(`Leb.face`), and is `0` on small simplices (`Leb.of_small`). This is Hatcher, *Algebraic
-Topology*, Prop. 2.21, step (3).
+Let `A` be an affine simplicial set (`MathlibExt.SingularSubdivision.AffineSimplicial`) and `V`
+a sieve on it: a family of simplices closed under pullback along linear simplices (`Sieve`).
+For singular simplices and a family of subsets `U α` of a space, `V` is the simplices whose
+image lies in some `U α`. The `V`-small chains `Csm V` are closed under `∂`, `S` and `T`
+(`sbd_mem_Csm`, `sS_mem_Csm`, `sT_mem_Csm`).
 
-**Why.** The sets `σ⁻¹(interior U α)` are an open cover of the compact simplex `Δⁿ`, so they
-have a Lebesgue number `δ`. A linear simplex of diameter less than `δ` lies in one ball of
-radius `δ` and hence in one of the sets. The linear simplices of `S^r ιₙ` have diameter at most
-`(n/(n+1))^r` (`MathlibExt.BarycentricSubdivisionDiameter.small_S_pow`), which is less than `δ`
-for large `r`. The face maps are isometric, which gives the bound on faces.
+The Lebesgue condition `Leb V σ r` says that every linear simplex of diameter at most
+`(n/(n+1))^r` in `Δⁿ` pulls `σ` back into `V`. It implies that `S^r σ` is `V`-small
+(`sS_pow_mem`), it passes to faces (`Leb.face`), and it holds with `r = 0` on `V` (`Leb.of_small`).
+This is Hatcher, *Algebraic Topology*, Prop. 2.21, step (3), with the topology factored out:
+that every singular simplex satisfies `Leb V σ r` for some `r` when the interiors of the `U α`
+cover the space is the Lebesgue number lemma, in
+`QOU.Transcendental.MathlibExt.SingularLebesgue`.
+
+**Why.** The linear simplices of `S^r ιₙ` have diameter at most `(n/(n+1))^r`
+(`MathlibExt.BarycentricSubdivisionDiameter.small_S_pow`), and the face maps are isometric.
 -/
 
 set_option autoImplicit false
@@ -27,14 +31,30 @@ namespace MathlibExt.SmallSingularChains
 open Finsupp Set Metric MathlibExt.ConeSubdivisionChains MathlibExt.LinearSimplices
   MathlibExt.SingularSubdivision MathlibExt.BarycentricSubdivisionDiameter
 
-variable {k : Type*} [CommRing k] {X : Type*} [TopologicalSpace X] {ι : Type*} (U : ι → Set X)
+universe u
 
-/-- A singular simplex is `U`-small when its image lies in some `U α`. -/
-def IsSmall {n : ℕ} (σ : Sing X n) : Prop := ∃ α, range σ ⊆ U α
+variable {k : Type*} [CommRing k] {A : AffineSimplicial.{u}}
 
-/-- The `U`-small chains. -/
-abbrev Csm (k : Type*) [CommRing k] (n : ℕ) : Submodule k (SC k X n) :=
-  supported k k {σ : Sing X n | IsSmall U σ}
+/-- A sieve: simplices closed under pullback along linear simplices. -/
+structure Sieve (A : AffineSimplicial.{u}) where
+  /-- Membership. -/
+  P : ∀ {n : ℕ}, A.S n → Prop
+  act_mem : ∀ {m p : ℕ} (w : Fin (m + 1) → Δ p) {σ : A.S p}, P σ → P (A.act w σ)
+
+variable (V : Sieve A)
+
+/-- The intersection of two sieves. -/
+def Sieve.inf (V W : Sieve A) : Sieve A :=
+  ⟨fun σ => V.P σ ∧ W.P σ, fun w _ h => ⟨V.act_mem w h.1, W.act_mem w h.2⟩⟩
+
+/-- The union of two sieves. -/
+def Sieve.sup (V W : Sieve A) : Sieve A :=
+  ⟨fun σ => V.P σ ∨ W.P σ, fun w _ h => h.imp (V.act_mem w) (W.act_mem w)⟩
+
+
+/-- The `V`-small chains. -/
+abbrev Csm (k : Type*) [CommRing k] (n : ℕ) : Submodule k (SC A k n) :=
+  supported k k {σ : A.S n | V.P σ}
 
 /-- The contraction factor `n / (n + 1)`. -/
 def q (n : ℕ) : ℝ := n / (n + 1)
@@ -50,28 +70,26 @@ theorem q_le_q_succ (n : ℕ) : q n ≤ q (n + 1) := by
 
 /-- The Lebesgue condition: every linear simplex of diameter at most `q n ^ r` is `U`-small
 after composing with `σ`. -/
-def Leb {n : ℕ} (σ : Sing X n) (r : ℕ) : Prop :=
-  ∀ (a : ℕ) (v : Fin (a + 1) → Δ n), diam (range v) ≤ q n ^ r → IsSmall U (σ.comp (linC v))
+def Leb {n : ℕ} (σ : A.S n) (r : ℕ) : Prop :=
+  ∀ (a : ℕ) (v : Fin (a + 1) → Δ n), diam (range v) ≤ q n ^ r → V.P (A.act v σ)
 
-variable {U}
+variable {V}
 
-theorem Leb.of_small {n : ℕ} {σ : Sing X n} (h : IsSmall U σ) : Leb U σ 0 := by
-  obtain ⟨α, hα⟩ := h
-  intro a v _
-  exact ⟨α, (range_comp_subset_range (linC v) σ).trans hα⟩
+theorem Leb.of_small {n : ℕ} {σ : A.S n} (h : V.P σ) : Leb V σ 0 :=
+  fun _ v _ => V.act_mem v h
 
-theorem Leb.mono {n : ℕ} {σ : Sing X n} {r s : ℕ} (h : Leb U σ r) (hrs : r ≤ s) : Leb U σ s :=
+theorem Leb.mono {n : ℕ} {σ : A.S n} {r s : ℕ} (h : Leb V σ r) (hrs : r ≤ s) : Leb V σ s :=
   fun a v hv => h a v (hv.trans (pow_le_pow_of_le_one (q_nonneg n) (q_lt_one n).le hrs))
 
 /-- The face maps are isometric. -/
 theorem dist_faceMap_le {n : ℕ} (i : Fin (n + 2)) (x y : Δ n) :
-    dist (faceMap n i x) (faceMap n i y) ≤ dist x y := by
+    dist (lin (fv n i) x) (lin (fv n i) y) ≤ dist x y := by
   rw [Subtype.dist_eq, Subtype.dist_eq]
   refine (dist_pi_le_iff dist_nonneg).2 fun j => ?_
-  have hcoord : ∀ z : Δ n, (faceMap n i z).1 j =
+  have hcoord : ∀ z : Δ n, (lin (fv n i) z).1 j =
       ∑ l : Fin (n + 1), z.1 l * (if i.succAbove l = j then 1 else 0) := by
     intro z
-    simp only [faceMap, linC, ContinuousMap.coe_mk, lin_apply, vert]
+    simp only [fv, lin_apply, vert]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [Pi.single_apply]
     simp only [eq_comm]
@@ -91,22 +109,17 @@ theorem dist_faceMap_le {n : ℕ} (i : Fin (n + 2)) (x y : Δ n) :
     exact dist_le_pi_dist x.1 y.1 l₀
 
 theorem diam_range_faceMap_le {n a : ℕ} (i : Fin (n + 2)) (v : Fin (a + 1) → Δ n) :
-    diam (range (faceMap n i ∘ v)) ≤ diam (range v) := by
+    diam (range (lin (fv n i) ∘ v)) ≤ diam (range v) := by
   refine diam_le_of_forall_dist_le diam_nonneg ?_
   rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
   exact (dist_faceMap_le i (v x) (v y)).trans
     (dist_le_diam_of_mem (finite_range v).isBounded (mem_range_self x) (mem_range_self y))
 
-theorem faceMap_comp_linC {n a : ℕ} (i : Fin (n + 2)) (v : Fin (a + 1) → Δ n) :
-    (faceMap n i).comp (linC v) = linC (faceMap n i ∘ v) := by
-  ext1 t
-  exact lin_lin _ v t
-
 /-- The Lebesgue condition passes to faces. -/
-theorem Leb.face {n r : ℕ} {σ : Sing X (n + 1)} (h : Leb U σ r) (i : Fin (n + 2)) :
-    Leb U (σ.comp (faceMap n i)) r := by
+theorem Leb.face {n r : ℕ} {σ : A.S (n + 1)} (h : Leb V σ r) (i : Fin (n + 2)) :
+    Leb V (A.act (fv n i) σ) r := by
   intro a v hv
-  rw [ContinuousMap.comp_assoc, faceMap_comp_linC]
+  rw [A.act_act]
   exact h a _ ((diam_range_faceMap_le i v).trans (hv.trans
     (pow_le_pow_left₀ (q_nonneg n) (q_le_q_succ n) r)))
 
@@ -117,21 +130,6 @@ theorem dist_lin_le {n a : ℕ} (v : Fin (a + 1) → Δ n) (t : Δ a) :
     ← convexHull_diam]
   refine dist_le_diam_of_mem (isBounded_convexHull.2 (finite_range _).isBounded)
     (emb_lin_mem_convexHull v t) (subset_convexHull ℝ _ (mem_range_self 0))
-
-/-- Every singular simplex satisfies the Lebesgue condition for some `r`. -/
-theorem exists_leb (hU : ∀ x, ∃ α, U α ∈ nhds x) {n : ℕ} (σ : Sing X n) : ∃ r, Leb U σ r := by
-  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric (isCompact_univ_toTopObj n)
-    (c := fun α => σ ⁻¹' interior (U α)) (fun α => isOpen_interior.preimage σ.continuous)
-    (fun x _ => by
-      obtain ⟨α, hα⟩ := hU (σ x)
-      exact mem_iUnion.2 ⟨α, mem_interior_iff_mem_nhds.2 hα⟩)
-  obtain ⟨r, hr⟩ := exists_pow_lt_of_lt_one hδ (q_lt_one n)
-  refine ⟨r, fun a v hv => ?_⟩
-  obtain ⟨α, hα⟩ := hball (v 0) (mem_univ _)
-  refine ⟨α, ?_⟩
-  rintro _ ⟨t, rfl⟩
-  have : lin v t ∈ ball (v 0) δ := mem_ball.2 ((dist_lin_le v t).trans_lt (hv.trans_lt hr))
-  exact interior_subset (hα this)
 
 theorem map_S_pow {P P' : Type*} (bary : ∀ m : ℕ, (Fin (m + 1) → P) → P)
     (bary' : ∀ m : ℕ, (Fin (m + 1) → P') → P') (f : P → P')
@@ -180,31 +178,22 @@ theorem diam_le_of_mem_support (n r : ℕ) {v : Fin (n + 1) → Δ n}
         (pow_nonneg (q_nonneg n) r)
     _ = q n ^ r := mul_one _
 
-theorem push_linCh_eq {n : ℕ} (σ : Sing X n) (y : Ch k (Δ n) n) :
-    push σ n (linCh n n y) = lmapDomain k k (fun v => σ.comp (linC v)) y := by
-  induction y using Finsupp.induction_linear with
-  | zero => simp
-  | add x y hx hy => simp only [map_add, hx, hy]
-  | single v c =>
-    rw [← smul_single_one, map_smul, map_smul, map_smul, linCh_single, push_single,
-      lmapDomain_apply, mapDomain_single]
-
 /-- Under the Lebesgue condition, `S^r σ` is a `U`-small chain. -/
-theorem sS_pow_mem {n r : ℕ} {σ : Sing X n} (h : Leb U σ r) :
-    ((sS (k := k) n) ^ r) (single σ 1) ∈ Csm U k n := by
-  rw [sS_pow_single, push_linCh_eq]
+theorem sS_pow_mem {n r : ℕ} {σ : A.S n} (h : Leb V σ r) :
+    ((sS (k := k) n) ^ r) (single σ 1) ∈ Csm V k n := by
+  rw [sS_pow_single]
   have hy : ((S (k := k) (bΔ n) n) ^ r) (single (vert n) 1) ∈
       supported k k {v : Fin (n + 1) → Δ n | diam (range v) ≤ q n ^ r} :=
     (mem_supported k _).2 fun v hv => diam_le_of_mem_support n r hv
-  have := Submodule.mem_map_of_mem (f := lmapDomain k k (fun v => σ.comp (linC v))) hy
-  rw [lmapDomain_supported] at this
+  have := Submodule.mem_map_of_mem (f := ev (k := k) σ n) hy
+  rw [ev, lmapDomain_supported] at this
   refine supported_mono ?_ this
   rintro _ ⟨v, hv, rfl⟩
   exact h n v hv
 
 /-- A linear map that sends small simplices to small chains preserves small chains. -/
-theorem map_mem_Csm {n m : ℕ} {N : Submodule k (SC k X m)} (L : SC k X n →ₗ[k] SC k X m)
-    (hL : ∀ σ : Sing X n, IsSmall U σ → L (single σ 1) ∈ N) {y : SC k X n} (hy : y ∈ Csm U k n) :
+theorem map_mem_Csm {n m : ℕ} {N : Submodule k (SC A k m)} (L : SC A k n →ₗ[k] SC A k m)
+    (hL : ∀ σ : A.S n, V.P σ → L (single σ 1) ∈ N) {y : SC A k n} (hy : y ∈ Csm V k n) :
     L y ∈ N := by
   rw [Csm, supported_eq_span_single] at hy
   induction hy using Submodule.span_induction with
@@ -215,39 +204,36 @@ theorem map_mem_Csm {n m : ℕ} {N : Submodule k (SC k X m)} (L : SC k X n →�
   | add x y _ _ hx hy => rw [map_add]; exact N.add_mem hx hy
   | smul c x _ hx => rw [map_smul]; exact N.smul_mem c hx
 
-theorem single_mem_Csm {n : ℕ} {σ : Sing X n} (h : IsSmall U σ) : single σ (1 : k) ∈ Csm U k n :=
+theorem single_mem_Csm {n : ℕ} {σ : A.S n} (h : V.P σ) : single σ (1 : k) ∈ Csm V k n :=
   single_mem_supported k _ h
 
-theorem push_mem_Csm {n p : ℕ} {σ : Sing X p} (h : IsSmall U σ) (y : C(Δ n, Δ p) →₀ k) :
-    push σ n y ∈ Csm U k n := by
+theorem ev_mem_Csm {n p : ℕ} {σ : A.S p} (h : V.P σ) (y : Ch k (Δ p) n) :
+    ev σ n y ∈ Csm V k n := by
   induction y using Finsupp.induction_linear with
   | zero => simp
   | add x y hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
   | single τ c =>
-    rw [← smul_single_one, map_smul, push_single]
-    refine Submodule.smul_mem _ c (single_mem_Csm ?_)
-    obtain ⟨α, hα⟩ := h
-    exact ⟨α, (range_comp_subset_range τ σ).trans hα⟩
+    rw [← smul_single_one, map_smul, ev_single]
+    exact Submodule.smul_mem _ c (single_mem_Csm (V.act_mem τ h))
 
-theorem sbd_mem_Csm {n : ℕ} {y : SC k X (n + 1)} (hy : y ∈ Csm U k (n + 1)) :
-    sbd n y ∈ Csm U k n := by
+theorem sbd_mem_Csm {n : ℕ} {y : SC A k (n + 1)} (hy : y ∈ Csm V k (n + 1)) :
+    sbd n y ∈ Csm V k n := by
   refine map_mem_Csm _ (fun σ hσ => ?_) hy
   rw [sbd_single]
-  refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (single_mem_Csm ?_)
-  obtain ⟨α, hα⟩ := hσ
-  exact ⟨α, (range_comp_subset_range _ σ).trans hα⟩
+  exact Submodule.sum_mem _ fun i _ =>
+    Submodule.smul_mem _ _ (single_mem_Csm (V.act_mem _ hσ))
 
-theorem sS_mem_Csm {n : ℕ} {y : SC k X n} (hy : y ∈ Csm U k n) : sS n y ∈ Csm U k n :=
-  map_mem_Csm _ (fun σ hσ => by rw [sS_single]; exact push_mem_Csm hσ _) hy
+theorem sS_mem_Csm {n : ℕ} {y : SC A k n} (hy : y ∈ Csm V k n) : sS n y ∈ Csm V k n :=
+  map_mem_Csm _ (fun σ hσ => by rw [sS_single]; exact ev_mem_Csm hσ _) hy
 
-theorem sS_pow_mem_Csm {n : ℕ} (r : ℕ) {y : SC k X n} (hy : y ∈ Csm U k n) :
-    ((sS n) ^ r) y ∈ Csm U k n := by
+theorem sS_pow_mem_Csm {n : ℕ} (r : ℕ) {y : SC A k n} (hy : y ∈ Csm V k n) :
+    ((sS n) ^ r) y ∈ Csm V k n := by
   induction r with
   | zero => simpa using hy
   | succ r ih => rw [pow_succ', Module.End.mul_apply]; exact sS_mem_Csm ih
 
-theorem sT_mem_Csm {n : ℕ} {y : SC k X n} (hy : y ∈ Csm U k n) : sT n y ∈ Csm U k (n + 1) :=
-  map_mem_Csm _ (fun σ hσ => by rw [sT_single]; exact push_mem_Csm hσ _) hy
+theorem sT_mem_Csm {n : ℕ} {y : SC A k n} (hy : y ∈ Csm V k n) : sT n y ∈ Csm V k (n + 1) :=
+  map_mem_Csm _ (fun σ hσ => by rw [sT_single]; exact ev_mem_Csm hσ _) hy
 
 end MathlibExt.SmallSingularChains
 
