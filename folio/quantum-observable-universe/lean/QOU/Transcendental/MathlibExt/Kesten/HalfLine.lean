@@ -126,4 +126,16 @@ theorem halfLine_amenable_iff {q : ℝ} (hq : 0 < q) : (halfLine q hq).Amenable 
     exact sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 this)
   · rintro rfl; norm_num
 
+/-- A graph that is the half-line, with eigenvalue `2`, is amenable. -/
+theorem amenable_of_halfLine {I : Type*} [DecidableEq I] (G : WeightedGraph I ℝ) (e : I ≃ ℕ)
+    (hN : ∀ a b, G.N a b = if e a = e b + 1 ∨ e b = e a + 1 then 1 else 0) (hD : G.D = 2) :
+    G.Amenable := by
+  refine Amenable.of_relabel G e (((G.relabel e).norm_eq_iff (𝕜 := ℝ)).1 ?_)
+  have h : (G.relabel e).N = (halfLine 1 one_pos).N := by
+    refine funext fun m => Finsupp.ext fun n => ?_
+    change G.N (e.symm m) (e.symm n) = halfLineRow m n
+    rw [hN, halfLineRow_apply, e.apply_symm_apply, e.apply_symm_apply]
+  rw [l2op_congr _ _ h, halfLine_norm]
+  exact hD.symm
+
 end MathlibExt.WeightedGraph

@@ -581,4 +581,14 @@ theorem coamenable_iff_amenable (hu : Generates u) (hχ : star u.character = u.c
   haveI : Nonempty G.Irr := ⟨G.triv⟩
   exact (G.banica ℝ hu hχ).trans (G.fusionGraph hχ).norm_eq_iff
 
+variable {u} in
+/-- If `u` has dimension `2` and its fusion graph is the half-line, as for the fundamental
+corepresentation of `SU_q(2)`, the quantum group is coamenable. -/
+theorem coamenable_of_halfLine (hu : Generates u) (hχ : star u.character = u.character)
+    (hcard : Fintype.card ι = 2) (e : G.Irr ≃ ℕ)
+    (he : ∀ a b, (G.fusionGraph hχ).N a b = if e a = e b + 1 ∨ e b = e a + 1 then 1 else 0) :
+    G.Coamenable :=
+  (G.coamenable_iff_amenable hu hχ).2
+    (amenable_of_halfLine _ e he (by change (Fintype.card ι : ℝ) = 2; rw [hcard]; norm_num))
+
 end MathlibExt.CompactQuantumGroup

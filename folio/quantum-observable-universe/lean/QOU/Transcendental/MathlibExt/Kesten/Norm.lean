@@ -236,4 +236,42 @@ theorem norm_eq_iff [Nonempty I] : ‖G.l2op 𝕜‖ = G.D ↔ G.Amenable := by
     refine le_of_mul_le_mul_right ?_ h2
     linarith
 
+/-! ## Relabelling the vertices -/
+
+/-- The same graph on another set of labels. -/
+noncomputable def relabel {J : Type*} (e : I ≃ J) : WeightedGraph J ℝ where
+  N j := (G.N (e.symm j)).equivMapDomain e
+  d j := G.d (e.symm j)
+  D := G.D
+  nonneg _ _ := G.nonneg _ _
+  symm _ _ := G.symm _ _
+  d_pos _ := G.d_pos _
+  eigen j := by
+    rw [Finsupp.sum_equivMapDomain, ← G.eigen]
+    simp only [Equiv.symm_apply_apply]
+
+theorem Amenable.of_relabel {J : Type*} [DecidableEq J] (e : I ≃ J) (h : (G.relabel e).Amenable) :
+    G.Amenable := by
+  intro ε hε
+  obtain ⟨S, hne, hS⟩ := h ε hε
+  refine ⟨S.map e.symm.toEmbedding, hne.map, ?_⟩
+  have h1 : G.mass (S.map e.symm.toEmbedding) = (G.relabel e).mass S := by
+    rw [mass, sum_map]; rfl
+  have h2 : G.boundary (S.map e.symm.toEmbedding) = (G.relabel e).boundary S := by
+    rw [boundary, sum_map]
+    refine sum_congr rfl fun a _ => ?_
+    refine sum_nbij' e e.symm (fun b hb => ?_) (fun b hb => ?_) (fun b _ => e.symm_apply_apply b)
+      (fun b _ => e.apply_symm_apply b) fun b _ => ?_
+    · rw [mem_sdiff, Finsupp.mem_support_iff] at hb ⊢
+      refine ⟨?_, fun h => hb.2 (mem_map.2 ⟨e b, h, e.symm_apply_apply b⟩)⟩
+      change G.N (e.symm a) (e.symm (e b)) ≠ 0
+      rw [e.symm_apply_apply]; exact hb.1
+    · rw [mem_sdiff, Finsupp.mem_support_iff] at hb ⊢
+      refine ⟨hb.1, fun h => hb.2 ?_⟩
+      obtain ⟨c, hc, hce⟩ := mem_map.1 h
+      exact e.symm.injective hce ▸ hc
+    · change _ = G.N (e.symm a) (e.symm (e b)) * _ * G.d (e.symm (e b))
+      rw [e.symm_apply_apply]; rfl
+  rw [h1, h2]; exact hS
+
 end MathlibExt.WeightedGraph
