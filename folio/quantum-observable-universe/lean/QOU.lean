@@ -9607,6 +9607,13 @@ import QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.PairingOfEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.ShapeRoot
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Defs
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.FactorialGrowth
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.FactorialLimit
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.RacahLimit
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJEvaluation
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJFactor
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJLimit
+import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJPhase
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement
 import QOU.Transcendental.BringsSurface.TriangleSurface.Statement
 import QOU.Transcendental.HyperbolicVolume.Triangle
