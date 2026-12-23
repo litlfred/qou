@@ -9,7 +9,7 @@ tags:
     - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-23T17:55:33Z
+updated_at: 2026-12-23T23:50:14Z
 parent: qou-5vkl
 ---
 
@@ -35,3 +35,6 @@ Before a proof can start, the volume, the Chern-Simons invariant (Meyerhoff's ex
 ### Statement to correct (2026-12-23, rule in round5/README.md)
 
 Free quantities in the Lean: `vol` and `cs` of the manifold, `vol`, `cs`, `lam` and `filled` of each surgery, and the set of surgeries. The source defines all of them from the geometry. Fix the statement first; a second reader then checks it against the source. Nobody has taken this on yet.
+
+## 2026-12-23 claim
+Claimed by thread "Clear stalled milestone items, part 2": correct the statement first (define volume, Chern-Simons and the surgery values), second reader against the source, then the proof.
