@@ -29,3 +29,4 @@ Claimed by thread "Complete the surreals appendix results" (2026-12-23 06:4xZ, A
 - 2026-12-23: collapse proved well-formed (head 2cd2eaad54, bundle): crushing in any gluing, applied to a cut diagram; figure-eight collapsible at every segment. Next: Collapsible for 2-bridge diagrams, edge classes of the collapse, glued space.
 - 2026-12-23: every 2-bridge diagram (word in two letters, >= 3 crossings) proved alternating, reduced and collapsible; its collapsed gluing is well-formed (head a924b1f78b, bundle). Next: edge classes and gluing equations, glued space.
 - 2026-12-23: algebra files restated over endomorphisms (no Matrix); the corners kept by the 2-bridge collapse found and counted (TwoBridgeCorners, 3n-7 for crossings 0..n, n >= 3), head 8049054484. Next: explicit gluing table, edge classes.
+- 2026-12-23: every face pairing of the 2-bridge collapse proved (TwoBridgeTable), head 283eeb6b70. Next: edge classes, gluing equations.
