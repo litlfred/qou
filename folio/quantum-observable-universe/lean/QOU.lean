@@ -913,6 +913,7 @@ import MathlibExt.LieCohomology.Relative
 import MathlibExt.LieCohomology.SemilinearInvolution
 import MathlibExt.LieCohomology.Stability
 import MathlibExt.LieCohomology.StarAlgebra
+import MathlibExt.LieCohomology.StarAlgebraPair
 import MathlibExt.LieCohomology.SymmetricInvariants
 import MathlibExt.LieCohomology.SymmetricPair
 import MathlibExt.LieCohomology.TraceForm
