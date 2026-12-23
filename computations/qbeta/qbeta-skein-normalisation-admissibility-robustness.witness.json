@@ -70,12 +70,12 @@
     {
       "name": "CALIBRATION_reproduces_the_merged_H_misses",
       "passed": true,
-      "detail": "(H) at z = q gives 12.47002247 % and at z = z_D gives -43.15717529 % -- matching the +12.470 % / -43.157 % of #6722/#6763 to 3 dp, so the (J) cells above come from machinery already validated against the merged numbers"
+      "detail": "(H) at z = q gives 12.47000091 % and at z = z_D gives -43.15718619 % -- matching the +12.470 % / -43.157 % of #6722/#6763 to 3 dp, so the (J) cells above come from machinery already validated against the merged numbers"
     },
     {
       "name": "no_J_admissible_cell_lands_within_1_pct_of_CODATA",
       "passed": true,
-      "detail": "every (J) admissible cell across both readings misses CODATA by more than 1 % (min |miss| = 5.5184338 %) -- the 0.17 % landing is not recoverable by changing normalisation, which is the whole question this probe asks"
+      "detail": "every (J) admissible cell across both readings misses CODATA by more than 1 % (min |miss| = 5.5184519 %) -- the 0.17 % landing is not recoverable by changing normalisation, which is the whole question this probe asks"
     }
   ],
   "transport": {
@@ -89,7 +89,7 @@
   },
   "supergolden_note": "under (H), z = 1 would be admissible at the supergolden ratio q^3 = q^2 + 1; q_0 is not that point",
   "abs_tr_at_published_form": "0.1872071945293783207298365",
-  "abs_tr_CODATA_demands": "0.1868936675566543413712045",
+  "abs_tr_CODATA_demands": "0.1868937033905672238561943",
   "B_reading_solutions": {
     "+": [
       "-1.741183466834246386224999"
@@ -104,33 +104,33 @@
       "reading": "C-reading",
       "zeta": "u^-1",
       "Q_beta_MeV": "0.73916085831113558607",
-      "pct_vs_CODATA": "-5.518433763"
+      "pct_vs_CODATA": "-5.518451878"
     },
     {
       "convention": "J",
       "reading": "B-reading",
       "zeta": "u^-1",
       "Q_beta_MeV": "0.39194717632734237881",
-      "pct_vs_CODATA": "-49.90023797"
+      "pct_vs_CODATA": "-49.90024758"
     },
     {
       "convention": "J",
       "reading": "C-reading",
       "zeta": "kernel(u)",
       "Q_beta_MeV": "0.3454897792347328007",
-      "pct_vs_CODATA": "-55.83854976"
+      "pct_vs_CODATA": "-55.83855823"
     },
     {
       "convention": "J",
       "reading": "B-reading",
       "zeta": "kernel(u)",
       "Q_beta_MeV": "0.1953792015644573352",
-      "pct_vs_CODATA": "-75.02609511"
+      "pct_vs_CODATA": "-75.0260999"
     }
   ],
   "H_calibration_pct": {
-    "z=q": "12.47002247",
-    "z=z_D": "-43.15717529"
+    "z=q": "12.47000091",
+    "z=z_D": "-43.15718619"
   },
   "caveats": [
     "Delta_S is convention-laden (its typed-crossing shift d is a multiple of the bridge), and the corpus has no (J) version of it. Both readings tested here are CONSTRUCTED by this probe. Both fail, which is evidence for robustness and not an exhaustion over every element expressible in (J).",
@@ -151,16 +151,16 @@
     "QOU.QBeta.ConventionDAdmissibleRoots",
     "QOU.BraidKnot.MarkovConventionSeparation",
     "qou-cds1 / 336a35ff278 (C and D are different algebras; z is a rank label)",
-    "content/quantum-observable-universe/lean/QOU/Braiding/SkeinNormalisation.lean",
+    "folio/quantum-observable-universe/lean/QOU/Braiding/SkeinNormalisation.lean",
     "library/li-braid-closures (HOMFLYPT normalisation change, held, uncited)"
   ],
   "source": "beans qou-99qc (robustness) and qou-8bxv (the two normalisations)",
   "scriptFile": "qbeta_skein_normalisation_admissibility_robustness_probe.py",
-  "scriptHash": "c1babd05b537",
-  "scriptCommitSha": "3de7ecd93c139681d7e00bfa72e1c398a0e6f108",
-  "commitSha": "3de7ecd93c139681d7e00bfa72e1c398a0e6f108",
+  "scriptHash": "f89f079af499",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "engine": "python+sympy",
-  "computedAt": "2026-09-07T16:40:09.696379+00:00",
+  "computedAt": "2026-12-22T22:16:59.663159+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",

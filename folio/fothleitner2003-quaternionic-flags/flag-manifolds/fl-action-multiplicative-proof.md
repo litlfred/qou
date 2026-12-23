@@ -13,3 +13,5 @@ $$
 \aleph(y\cdot g)=\aleph(p(hg))=p_*\kappa(hg)=(p\circ L_h)_*\kappa(g)+(p\circ R_g)_*\kappa(h)=\beta_{y*}\kappa(g)+\beta_{g*}\bigl(p_*\kappa(h)\bigr)=\beta_{y*}\kappa(g)+\beta_{g*}\aleph(y).
 $$
 This is the multiplicativity identity of Definition 5.2 for the action, with respect to $\kappa\oplus\aleph$. $\square$
+
+Lean: `FothLeitner2003.prop_5_4` proves this identity in the abstract setting of [Lemma 5.3](#lem:fl-kappa-multiplicative). Only the descent part of [Proposition 5.1](#prop:fl-bruhat-quatrisson-flag) is used, and it holds for every $n$. For $n\ge3$ the field $\aleph$ is not quatrisson (erratum E5.4), so Definition 5.2 is read for a $4$-vector field without that condition. The Lean statement assumes the two equations for $\beta_g$ and $\beta_y$, and that $\aleph(p(h))=p_*\kappa(h)$.
