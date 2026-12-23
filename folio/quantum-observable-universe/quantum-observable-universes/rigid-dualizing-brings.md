@@ -1,28 +1,11 @@
-The :refterm[rigid dualizing complex]{#rigid-dualizing-complex} $\omega_A^\bullet$ for Bring's coordinate ring is constructed explicitly as follows.
+Let $k$ be a field, $q \in k^\times$ and $A = \mathcal{O}_q(\mathrm{SU}(2))$. Let $\nu$ be the automorphism $(\alpha, \beta, \gamma, \delta) \mapsto (q^2\alpha, \beta, \gamma, q^{-2}\delta)$, and let $\omega$ be the bimodule $A$ with right action twisted by $\nu^{-1}$. By [the theorem on $\mathcal{O}_q(\mathrm{SU}(2))$](#thm:rigid-dualizing-oq-su2), the complex $\omega[3]$, which is $\omega$ in degree $-3$, satisfies conditions 1 and 2 of the definition of a :refterm[rigid dualizing complex]{#rigid-dualizing-complex}. We look at what it says in small cases.
 
-**Step 1: Identify the algebra.** Set $A = \mathcal{O}_q(\mathrm{SU}(2))$. As a $q$-deformation of a $3$-dimensional Lie group, $A$ is an Artin–Schelter regular algebra of global dimension $d = 3$.
-
-**Step 2: Compute the dualizing complex.** For Artin–Schelter regular algebras of dimension $d$, the rigid dualizing complex is a shift of $A$ itself: $\omega_A^\bullet \cong A_\sigma[-3]$, where $A_\sigma$ denotes $A$ with bimodule structure twisted by the Nakayama automorphism $\sigma$.
-
-**Step 3: Compute the Nakayama automorphism.** The Nakayama automorphism is determined by the modular element of the Haar state. On the generators:
-
+**The top group for $N = A$.** Item 4 of the theorem gives
 $$
-  \sigma(\alpha) = q^{-2}\alpha, \quad
-  \sigma(\beta) = q^{2}\beta, \quad
-  \sigma(\bar\alpha) = q^{2}\bar\alpha, \quad
-  \sigma(\bar\beta) = q^{-2}\bar\beta.
+\mathrm{Ext}^3_{A^e}(A, A) \cong A \big/ \langle\, u\,x - x\,\nu(u) \,\rangle .
 $$
+For $x = 1$ and $u = \alpha$ the relation is $(1 - q^2)\alpha = 0$. So if $q^2 \neq 1$, the class of $\alpha$ is zero, and the class of $\delta$ is zero for the same reason. For $u = \beta$ and $x = \alpha$ the relation is $(1 - q)\beta\alpha = 0$, so for $q \neq 1$ the class of $\beta\alpha$ is zero too.
 
-**Step 4: Verify the rigidifying isomorphism.** The rigid dualizing complex must satisfy $\omega_A^\bullet \simeq R\mathrm{Hom}_{A^e}(A, A^e)$ in $D(A^e)$. By Van den Bergh's theorem:
+**The commutative case.** For $q = 1$ the algebra is the coordinate ring of $\mathrm{SL}_2$ and $\nu$ is the identity. Then $\omega = A$ with its usual bimodule structure and $\omega[3] = A[3]$. This agrees with geometry: $\mathrm{SL}_2$ is a smooth variety of dimension $3$, and a left-invariant volume form trivializes its canonical bundle. In this case $\mathrm{Ext}^3_{A^e}(A, A) = A$.
 
-$$
-  \mathrm{Ext}^i_{A^e}(A, A^e)
-  = \begin{cases}
-    A_\sigma & \text{if } i = 3, \\
-    0 & \text{otherwise}.
-  \end{cases}
-$$
-
-**Step 5: Van den Bergh duality.** For any finitely generated $A$-bimodule $M$, $\mathrm{Ext}^i_A(M, \omega_A^\bullet) \cong \mathrm{Tor}_{3-i}^A(M, A_\sigma)^\vee$.
-
-On Bring's :refterm[quantum observable universe]{#quantum-observable-universe}, the dualizing complex encodes the Serre duality of the genus-$4$ curve. The Nakayama automorphism at $q = q_{\mathrm{Bring}}$ acts on the $8$ differentials by scaling with $q^{\pm 2}$, reflecting the $q$-deformed Hodge structure. The rigidity condition ensures this complex is intrinsic to Bring's curve.
+**Twist and inverse.** The bimodule in item 3 of the theorem is $\mathrm{Ext}^3_{A^e}(A, A^e) = A$ with the action $v \cdot x \cdot u = v\,x\,\nu(u)$. It is twisted by $\nu$, and $\omega$ is twisted by $\nu^{-1}$. So $R\mathrm{Hom}_{A^e}(A, A^e)$ is the inverse of $\omega[3]$ for the tensor product over $A$, and the bimodules of the two are isomorphic only when $\nu^2$ is an inner automorphism.

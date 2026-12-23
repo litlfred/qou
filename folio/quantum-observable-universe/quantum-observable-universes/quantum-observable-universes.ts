@@ -335,6 +335,8 @@ export default chapter({
         "substrate-self-duality-proof",
         "dual-rigid-bimodule",
         "dual-rigid-bimodule-proof",
+        "rigid-dualizing-oq-su2",
+        "rigid-dualizing-oq-su2-proof",
         "reeb-epsilon",
         "reeb-epsilon-remark",
         "q-from-epsilon",

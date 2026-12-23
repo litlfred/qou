@@ -975,6 +975,17 @@ import MathlibExt.RigidDual.Dualizing
 import MathlibExt.RigidDual.Frobenius
 import MathlibExt.RigidDual.Enveloping
 import MathlibExt.RigidDual.ExtVanishing
+import MathlibExt.QuantumKoszul.Complex
+import MathlibExt.QuantumKoszul.Transfer
+import MathlibExt.QuantumKoszul.Enveloping
+import MathlibExt.QuantumKoszul.ExtGroups
+import MathlibExt.QuantumKoszul.Bimodule
+import MathlibExt.QuantumKoszul.Operators
+import MathlibExt.QuantumKoszul.ProjectiveDimension
+import MathlibExt.QuantumKoszul.Duality
+import CompactQuantumMetrics.OqSU2Hopf
+import CompactQuantumMetrics.OqSU2Regular
+import CompactQuantumMetrics.OqSU2Dualizing
 import MathlibExt.AdaptedMetric
 import MathlibExt.BoxIsotopy
 import MathlibExt.LipschitzFlow
