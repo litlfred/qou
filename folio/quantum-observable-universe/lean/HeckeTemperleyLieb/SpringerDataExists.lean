@@ -188,7 +188,8 @@ theorem modelData_pointCounts (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ 
     refine (finrank_signVec_congr C e he _).trans ?_
     by_cases hne : ν = ty x
     · subst hne
-      rw [finrank_signVec_specht_self,
+      rw [finrank_signVec_specht_self _ _ fun a ha => (mul_eq_zero.1 ha).resolve_left
+          (Nat.cast_ne_zero.2 Fintype.card_ne_zero),
         flagCount_cols _ le_top hJ n fun i hi => colLen_eq_zero _ (hc.le.trans hi)]
     · have h0 : flagCount (nil x) ⊤ ((List.range n).map ν.colLen) = 0 := by
         unfold flagCount
@@ -199,7 +200,8 @@ theorem modelData_pointCounts (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ 
       refine Submodule.finrank_eq_zero.2 ((Submodule.eq_bot_iff _).2 fun v hv => ?_)
       by_contra hv0
       exact hne (eq_of_dom_of_nStat (hν.trans hc.symm)
-        (dom_of_signVec hν (ty_spec x).1 t hv hv0) hd).symm
+        (dom_of_signVec hν (ty_spec x).1 t hv
+          (smul_ne_zero Fintype.card_ne_zero hv0)) hd).symm
 
 /-- **Springer data with the right point counts exist** over every algebraically closed `k`. -/
 theorem exists_pointCounts (k : Type) [Field k] [IsAlgClosed k] (n : ℕ) :

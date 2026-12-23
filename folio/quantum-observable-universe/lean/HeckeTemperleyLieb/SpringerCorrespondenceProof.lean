@@ -1,4 +1,6 @@
 import HeckeTemperleyLieb.SpringerCorrespondenceGLn
+import HeckeTemperleyLieb.SpechtRecognition
+import HeckeTemperleyLieb.SpechtFinrankWired
 import HeckeTemperleyLieb.StrictFlagDominance
 import HeckeTemperleyLieb.SytMathlibBridge
 import HeckeTemperleyLieb.NumSYTPos
@@ -308,7 +310,7 @@ theorem top_iso_specht {S : TopData k n C} (hS : TopCounts S) {x : Unipotent k n
   obtain ⟨hd, hf⟩ := dim_and_finrank hS hx
   have hJ := ((hasJordanType_iff x μ).1 hx).2
   obtain ⟨t, _⟩ := exists_tableau h
-  refine iso_specht_of_signVec (S.top x) h t ?_ ?_ ?_
+  refine iso_specht_of_signVec (Nat.cast_ne_zero.2 n.factorial_ne_zero) (S.top x) h t ?_ ?_ ?_
   · have h1 := hS.sign x μ _ h (carries_colFn h t) hd.le
     rw [flagCount_cols _ le_top hJ n fun i hi => colLen_eq_zero μ (h.le.trans hi)] at h1
     intro hb
