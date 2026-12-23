@@ -4,6 +4,8 @@ Released under Apache 2.0 license.
 -/
 import QOU.BraidsAndKnots.GenBraid.StabFamily
 import BraidKnotOctonion.Topology.PL.FanDrop
+import BraidKnotOctonion.Topology.PL.GenBraid.LiftedWindow
+import BraidKnotOctonion.Topology.PL.MoveVertexAt
 
 set_option autoImplicit false
 
@@ -164,6 +166,141 @@ theorem piece_mem_fanSets (p : Fin (k + 2)) {kk : ℕ} (hkk : kk < 2 * (stabW w 
     left; left; left
     show (B1 w b).ζ ((B1 w b).perm p) = 0
     rw [B1_ζ, if_neg (fun h => hp ((B1_perm_eq_nN_iff w b p).1 h))]
+
+/-! ## The cycle through the crossing -/
+
+section Cycle
+
+open GenBraid (period period_pos pow_eq_of_period pow_period)
+
+/-- The number of pieces of a pass. -/
+abbrev KS : ℕ := 2 * (stabW w b).length
+
+lemma B1_perm_apply (p : Fin (k + 2)) :
+    (B1 w b).perm p = Equiv.swap nLo nN (endOld w p) := endPerm_stabW w b p
+
+lemma B1_perm_nN : (B1 w b).perm nN = nLo := by
+  rw [B1_perm_apply, endOld_nN, Equiv.swap_apply_right]
+
+lemma B1_perm_qS : (B1 w b).perm (qS w) = nN := (B1_perm_eq_nN_iff w b _).2 rfl
+
+lemma two_le_period : 2 ≤ period (B1 w b).perm nLo := by
+  have h0 := period_pos (B1 w b).perm nLo
+  by_contra hc
+  have h1 : period (B1 w b).perm nLo = 1 := by omega
+  have := pow_period (B1 w b).perm nLo
+  rw [h1, pow_one, B1_perm_apply, Equiv.swap_apply_eq_iff, Equiv.swap_apply_left] at this
+  exact nLo_ne_nN ((endPerm (inclW w)).injective (this.trans (endOld_nN w).symm))
+
+lemma pow_period_sub_one : ((B1 w b).perm ^ (period (B1 w b).perm nLo - 1)) nLo = nN := by
+  apply (B1 w b).perm.injective
+  have h2 := two_le_period w b
+  rw [← Equiv.Perm.mul_apply, ← pow_succ', Nat.sub_add_cancel (by omega), pow_period, B1_perm_nN]
+
+lemma pow_period_sub_two : ((B1 w b).perm ^ (period (B1 w b).perm nLo - 2)) nLo = qS w := by
+  apply (B1 w b).perm.injective
+  have h2 := two_le_period w b
+  rw [← Equiv.Perm.mul_apply, ← pow_succ', B1_perm_qS,
+    show period (B1 w b).perm nLo - 2 + 1 = period (B1 w b).perm nLo - 1 by omega, pow_period_sub_one]
+
+lemma pow_ne_of_lt {s : ℕ} (hs : s < period (B1 w b).perm nLo - 2) :
+    ((B1 w b).perm ^ s) nLo ≠ nN ∧ ((B1 w b).perm ^ s) nLo ≠ qS w := by
+  have h2 := two_le_period w b
+  constructor
+  · intro h
+    have := pow_eq_of_period (σ := (B1 w b).perm) (r := nLo) (a := s) (b := period (B1 w b).perm nLo - 1)
+      (by omega) (by omega) (h.trans (pow_period_sub_one w b).symm)
+    omega
+  · intro h
+    have := pow_eq_of_period (σ := (B1 w b).perm) (r := nLo) (a := s) (b := period (B1 w b).perm nLo - 2)
+      (by omega) (by omega) (h.trans (pow_period_sub_two w b).symm)
+    omega
+
+end Cycle
+
+/-! ## The vertices of the component through `nLo` -/
+
+section Verts
+
+open GenBraid (period period_pos pow_eq_of_period pow_period vertN_add)
+
+/-- The vertex list of the component through `nLo`. -/
+noncomputable abbrev lN : List (Fin 3 → ℝ) := List.ofFn ((B1 w b).verts (B1 w b).perm nLo)
+
+lemma lN_length : (lN w b).length = period (B1 w b).perm nLo * (KS w b + 5) := by
+  simp only [lN, List.length_ofFn, vertN_add]
+
+/-- Vertex `r` of pass `q`. -/
+lemma lN_get {q r : ℕ} (hr : r < KS w b + 5) (h : q * (KS w b + 5) + r < (lN w b).length) :
+    (lN w b)[q * (KS w b + 5) + r] = (B1 w b).pt (((B1 w b).perm ^ q) nLo) r 0 := by
+  simp only [lN, List.getElem_ofFn, GenBraidZ.verts, GenBraidZ.compVerts]
+  have hM : 0 < KS w b + 5 := by omega
+  rw [show q * (KS w b + 5) + r = r + q * (KS w b + 5) by ring, Nat.add_mul_div_right _ _ hM,
+    Nat.add_mul_mod_self_right, Nat.div_eq_of_lt hr, Nat.mod_eq_of_lt hr, zero_add]
+
+/-- The width of the lift. -/
+noncomputable abbrev DS : ℝ := (w.length : ℝ) + k + 4
+
+lemma hgt_cases : hgt w b = DS w ∨ hgt w b = -DS w := by
+  unfold hgt DS
+  rcases sg_lastC_cases (k := k) b with h | h <;> rw [h] <;> [right; left] <;> ring
+
+lemma DS_pos : 0 < DS (k := k) w := hgt_D_pos w
+
+lemma KS_eq : KS w b = 2 * w.length + 2 := by simp [KS]; ring
+
+/-- **The arc of `Q`**: at height `H`, on the side `y ≥ -a`, right of `M - D`. -/
+lemma arcQ_vert {j : ℕ} (hj : j < 5) :
+    (B1 w b).pt (qS w) (KS w b + j) 0 2 = hgt w b ∧
+      -((k : ℝ) + 2) ≤ (B1 w b).pt (qS w) (KS w b + j) 0 1 ∧
+      (w.length : ℝ) + 1 - DS w < (B1 w b).pt (qS w) (KS w b + j) 0 0 := by
+  rw [GenBraidZ.pt_arc _ _ (by simp only [KS]; omega), B1_perm_qS, B1_x_last, lvl_nN,
+    show KS w b + j - KS w b = j by omega]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons]
+  rw [B1_ζ, if_pos rfl]
+  unfold DS
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have hL : (0 : ℝ) ≤ w.length := Nat.cast_nonneg _
+  interval_cases j <;> simp only [closureRect] <;> refine ⟨trivial, by linarith, by linarith⟩
+
+/-- **The strip of `N`**: at height `H`, on the side `y ≥ -a`, right of `M - D`. -/
+lemma stripN_vert {j : ℕ} (hj : j < KS w b) :
+    (B1 w b).pt nN j 0 2 = hgt w b ∧ -((k : ℝ) + 2) ≤ (B1 w b).pt nN j 0 1 ∧
+      (w.length : ℝ) + 1 - DS w < (B1 w b).pt nN j 0 0 := by
+  rw [GenBraidZ.pt_strip _ _ hj]
+  have hyz := stabBraid_lerpYZ w b one_mem_Icc nN ⟨j, hj⟩ 0
+  simp only [B1] at hyz ⊢
+  rw [hyz]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons, GenBraidZ.xlerp, sub_zero, one_mul, zero_mul, add_zero]
+  have hx : (0 : ℝ) ≤ ((Fin.castSucc (⟨j, hj⟩ : Fin _)).val : ℝ) / 2 := by positivity
+  have hD := DS_pos w
+  unfold DS at hD ⊢
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  rcases le_or_gt j (2 * w.length) with hle | hgt'
+  · rw [stabPos_nN_le w b 1 hle]
+    refine ⟨by ring, by simp, ?_⟩
+    show _ < (((Fin.castSucc (⟨j, hj⟩ : Fin _)).val : ℝ) / 2)
+    linarith
+  · have hj1 : j = 2 * w.length + 1 := by have := KS_eq w b; omega
+    subst hj1
+    rw [stabPos_nN_tail1]
+    refine ⟨by ring, by simp only; linarith, ?_⟩
+    show _ < (((Fin.castSucc (⟨2 * w.length + 1, hj⟩ : Fin _)).val : ℝ) / 2)
+    linarith
+
+/-- **The apex**: the start of the arc of `N`, at `z = 0`, `x = M`, `y = -(k + 1)`. -/
+lemma apex_vert :
+    (B1 w b).pt nN (KS w b) 0 2 = 0 ∧ (B1 w b).pt nN (KS w b) 0 0 = (w.length : ℝ) + 1 ∧
+      -((k : ℝ) + 2) < (B1 w b).pt nN (KS w b) 0 1 := by
+  rw [GenBraidZ.pt_arc _ _ (by simp only [KS]; omega), B1_perm_nN, B1_x_last, lvl_nLo, Nat.sub_self]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons, closureRect]
+  rw [B1_ζ, if_neg nLo_ne_nN]
+  refine ⟨rfl, by ring, by linarith⟩
+
+end Verts
 
 end GenBraid
 
