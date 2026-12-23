@@ -2,14 +2,14 @@
 # qou-sa14
 $schema: bean/1.0.0
 title: 'raw-float64 backlog triaged by what draining would require: 72 pct is ordinary scalar work, not the solver wall the large entries suggest'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-11-27T14:18:45Z
+updated_at: 2026-12-23T02:15:00Z
 parent: qou-9nnz
 ---
 
@@ -158,3 +158,5 @@ screenable entries are **#7 `all-nuclides-sdp-admissibility` (336)** and **#8
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched producer-level drain of ordinary scalar raw-float64 witness payloads (mpmath/exact source computation + `mp.nstr`/string serialization; zero float64 stringification; zero baseline/exclusions JSON edits in parallel PRs).
