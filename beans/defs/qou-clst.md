@@ -1,7 +1,7 @@
 ---
 $schema: bean/1.0.0
 title: 'Cox-Little-Schenck, Prop. 4.3.3 and (7.1.4): sections of a toric divisor are counted by lattice points; Lam-Pylyavskyy Prop. 2.1'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-23T03:40:00Z
@@ -20,3 +20,6 @@ This bean closes when the PR merges.
 
 ## In the merge queue (2026-12-23)
 Owner card answered 09:16:40Z, "Open it, merge when checks pass". Issue #18187, PR #18188, head 4217ee3e47, with the merge steward. Now also over any commutative ring (`RelativeSections`).
+
+## Merged (2026-12-23)
+PR #18188 merged 09:59Z.
