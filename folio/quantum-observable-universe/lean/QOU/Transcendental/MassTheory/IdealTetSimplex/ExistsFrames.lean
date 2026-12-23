@@ -32,22 +32,17 @@ theorem exists_frames {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Con
   have hβ : ∀ i k, Horiz (pullSL (D.stdForms i k) (D.g i)⁻¹).β := fun i k =>
     horiz_pullSL_β _ (horiz_tetForms_β _ _ _ k) _
   have hw : ∀ c, 0 < ‖ψ c‖⁻¹ := fun c => inv_pos.2 (norm_pos_iff.2 (hψ0 c))
-  have ha : ∀ i k, 0 < ‖ψ (i, k)‖⁻¹ * qb (pullSL (D.stdForms i k) (D.g i)⁻¹) (D.vtx (i, k)) := fun i k =>
-    mul_pos (hw _) (face_forms_dual D hC i k).2
-  refine ⟨fun i => 
+  let T : Fin n → Frame := fun i =>
     { v := fun m => D.vtx (i, m)
       w := fun m => ‖ψ (i, m)‖⁻¹
-      l := fun k => (‖ψ (i, k)‖⁻¹ * qb (pullSL (D.stdForms i k) (D.g i)⁻¹) (D.vtx (i, k)))⁻¹ •
-        pairing (pullSL (D.stdForms i k) (D.g i)⁻¹)
+      F := fun k => pullSL (D.stdForms i k) (D.g i)⁻¹
       w_pos := fun m => hw _
       vdet_ne := hdet i
-      dual := fun k m => ?_ }, fun i k => ⟨_, ha i k, fun p => ?_⟩, fun i k m hm => ?_⟩
-  · rw [LinearMap.smul_apply, map_smul, pairing_rk (hβ i k)]
-    split_ifs with h
-    · subst h; exact inv_mul_cancel₀ (ha i k).ne'
-    · rw [(face_forms_dual D hC i k).1 m (Ne.symm h), smul_zero, smul_zero]
-  · refine Eq.trans ?_ (mul_inv_cancel_left₀ (ha i k).ne' _).symm
-    rw [pairing_lift (hβ i k), faceVal, one_mul]
+      horiz := hβ i
+      face := fun k => (face_forms_dual D hC i k).1
+      pos := fun k => (face_forms_dual D hC i k).2 }
+  refine ⟨T, fun i k => ⟨(T i).scale k, (T i).scale_pos k, fun p => ?_⟩, fun i k m hm => ?_⟩
+  · rw [← (T i).eval_eq, faceVal, one_mul]
   · obtain ⟨d, hd, h1, h2⟩ := hpv i k m hm
     show hermAct _ (‖ψ (i, m)‖⁻¹ • rk (D.vtx (i, m))) = ‖ψ _‖⁻¹ • rk (D.vtx _)
     rw [hermAct_smul, hermAct_rk, h1]

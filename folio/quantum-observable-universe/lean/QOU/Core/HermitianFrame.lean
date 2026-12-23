@@ -1,14 +1,16 @@
 import QOU.Core.HermitianCone
-import QOU.Core.DualFamily
+import MathlibExt.DualFamily
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # QOU.Core.HermitianFrame — four ideal points and the functionals of the opposite faces
 
-A `Frame` is four pairwise independent vectors `v m ∈ ℂ²` with positive weights `w m`, and four linear functions `l k` of
-Hermitian matrices dual to the matrices `w m • v m (v m)*`: the ideal vertices of a tetrahedron and its faces. Every Hermitian
-matrix is a unique combination of the four vertex matrices (`Frame.mat_l`). A combination with coefficients `t ≥ 0` has
-positive determinant exactly when two coefficients are not zero (`Frame.Q_mat_pos_iff`): it is a point of `ℍ³` exactly when it is not a vertex.
+A `Frame` is four pairwise independent vectors `v m ∈ ℂ²` with positive weights `w m`, and four geodesic-plane forms
+`F k` such that `F k` is zero at the vectors other than `v k` and positive at `v k`: the ideal vertices of a
+tetrahedron and its faces. The functions `Frame.l k` are the forms scaled so that they are dual to the matrices `w m •
+v m (v m)*`. Every Hermitian matrix is a unique combination of the four vertex matrices (`Frame.mat_l`). A combination
+with coefficients `t ≥ 0` has positive determinant exactly when two coefficients are not zero (`Frame.Q_mat_pos_iff`):
+it is a point of `ℍ³` exactly when it is not a vertex.
 
 -- Ref: [thurston1978] Ch. 4
 -/
@@ -20,28 +22,59 @@ namespace QOU.Core.HermitianCone
 open Complex QOU.HyperbolicVolume QOU.Core.PlacedTetSides QOU.Core.CuspLinkTriangle QOU.Core.IdealTetSideForms
 open QOU.Core.QuaternionPoincare QOU.Core.GeodesicHermitianForm QOU.Core.GeodesicHermitianMobius
 open QOU.Core.UnitSphereInversion
-open QOU.Core.DualFamily
 
-/-- A tetrahedron with vertex matrices `w m • v m (v m)*` and functionals dual to them. -/
+/-- An ideal tetrahedron: its four vertices, with weights, and the forms of the opposite faces. -/
 structure Frame where
   v : Fin 4 → ℂ × ℂ
   w : Fin 4 → ℝ
-  l : Fin 4 → (ℝ × ℂ × ℝ) →ₗ[ℝ] ℝ
+  F : Fin 4 → HermForm ℝ
   w_pos : ∀ m, 0 < w m
   vdet_ne : ∀ a b, a ≠ b → vdet (v a) (v b) ≠ 0
-  dual : ∀ k m, l k (w m • rk (v m)) = if k = m then 1 else 0
+  horiz : ∀ k, Horiz (F k).β
+  face : ∀ k m, m ≠ k → qb (F k) (v m) = 0
+  pos : ∀ k, 0 < qb (F k) (v k)
 
 namespace Frame
 
 variable (T : Frame)
 
+/-- The scale of the form of the face `k`. -/
+noncomputable def scale (k : Fin 4) : ℝ := T.w k * qb (T.F k) (T.v k)
+
+theorem scale_pos (k : Fin 4) : 0 < T.scale k := mul_pos (T.w_pos k) (T.pos k)
+
+/-- The form of the face `k`, scaled to be `1` at the vertex matrix `k`. -/
+noncomputable def l (k : Fin 4) (X : ℝ × ℂ × ℝ) : ℝ := (T.scale k)⁻¹ * pairing (T.F k) X
+
+theorem l_smul (k : Fin 4) (s : ℝ) (X : ℝ × ℂ × ℝ) : T.l k (s • X) = s * T.l k X := by
+  rw [l, l, pairing_smul]; ring
+
+theorem l_linear (k : Fin 4) : IsLinearMap ℝ (T.l k) where
+  map_add X Y := by rw [l, l, l, pairing_add, mul_add]
+  map_smul s X := T.l_smul k s X
+
+theorem dual (k m : Fin 4) : T.l k (T.w m • rk (T.v m)) = if k = m then 1 else 0 := by
+  rw [l, pairing_smul, pairing_rk (T.horiz k)]
+  split_ifs with h
+  · subst h; exact inv_mul_cancel₀ (T.scale_pos k).ne'
+  · rw [T.face k m (Ne.symm h), mul_zero, mul_zero]
+
+/-- The value of a face form at a point. -/
+theorem eval_eq (k : Fin 4) (p : Fin 3 → ℝ) : (T.F k).eval (emb p) = T.scale k * T.l k (lift p) := by
+  rw [l, mul_inv_cancel_left₀ (T.scale_pos k).ne', pairing_lift (T.horiz k)]
+
 /-- The Hermitian matrix with the given coordinates. -/
 noncomputable def mat (t : Fin 4 → ℝ) : ℝ × ℂ × ℝ := ∑ m, t m • T.w m • rk (T.v m)
 
-theorem l_mat (t : Fin 4 → ℝ) (k : Fin 4) : T.l k (T.mat t) = t k := by simp [mat, T.dual]
-
 theorem mat_l (X : ℝ × ℂ × ℝ) : T.mat (fun k => T.l k X) = X :=
-  (eq_sum_of_dual (LinearEquiv.ofFinrankEq _ _ (by simp [Complex.finrank_real_complex])) T.dual X).symm
+  (MathlibExt.DualFamily.eq_sum_of_dual ⟨LinearEquiv.ofFinrankEq _ _ (by simp [Complex.finrank_real_complex])⟩
+    T.l_linear T.dual X).symm
+
+theorem l_mat (t : Fin 4 → ℝ) (k : Fin 4) : T.l k (T.mat t) = t k := by
+  rw [mat, show T.l k (∑ m, t m • T.w m • rk (T.v m)) = (T.l_linear k).mk' _ (∑ m, t m • T.w m • rk (T.v m)) from rfl,
+    map_sum]
+  simp only [IsLinearMap.mk'_apply, T.l_smul k (t _), T.dual]
+  simp
 
 theorem Q_mat_pos_iff {t : Fin 4 → ℝ} (ht : ∀ m, 0 ≤ t m) :
     0 < Q (T.mat t) ↔ 2 ≤ (Finset.univ.filter fun m => t m ≠ 0).card := by

@@ -44,7 +44,7 @@ theorem gluedTets_homeomorph {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
   have hface : ∀ i p k, p.coord k = 0 ↔ faceVal D (φ i p).1.1 (i, 1) k = 0 := by
     intro i p k
     obtain ⟨a, ha, h⟩ := hT i k
-    rw [h, hφ, lift_toPt (hQ i p).le (hc i p).ne', map_smul, Frame.l_mat, smul_eq_mul]
+    rw [h, hφ, lift_toPt (hQ i p).le (hc i p).ne', Frame.l_smul, Frame.l_mat]
     simp [ha.ne', (hc i p).ne']
   -- the bijections of vertices
   have hbij : ∀ i k, Function.Injective (D.perm i k) := fun i k =>

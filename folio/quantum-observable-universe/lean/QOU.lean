@@ -708,6 +708,7 @@ import MathlibExt.BarParityCoupling
 import MathlibExt.ChartCell
 import MathlibExt.ChartCellGood
 import MathlibExt.DimensionZero
+import MathlibExt.DualFamily
 import MathlibExt.CoefficientChange
 import MathlibExt.CompactVanishing
 import MathlibExt.HiggsZOrdering
@@ -1998,7 +1999,6 @@ import QOU.Core.CrushedPaths
 import QOU.Core.GroupAlgebraQuantumUniverse
 import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
-import QOU.Core.DualFamily
 import QOU.Core.EdgeCrushing
 import QOU.Core.HermitianCone
 import QOU.Core.HermitianFrame

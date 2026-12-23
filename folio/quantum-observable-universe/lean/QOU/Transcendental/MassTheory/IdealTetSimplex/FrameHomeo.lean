@@ -5,7 +5,6 @@ import QOU.Transcendental.MassTheory.IdealTetSimplex.ToPtMem
 import QOU.Transcendental.MassTheory.IdealTetSimplex.ContinuousLift
 import QOU.Transcendental.MassTheory.IdealTetSimplex.ContinuousOnToPt
 import QOU.Transcendental.SimplexGluing.Space
-import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Homeomorph.Defs
 
 /-!
@@ -34,7 +33,7 @@ noncomputable def homeo : Point (Fin 4) ℝ 2 ≃ₜ T.Closed where
     have hQ := (T.Q_mat_pos_iff t.nonneg).2 t.card
     have hc := T.mat_c_pos t.nonneg hQ
     show 0 ≤ T.l k (lift (toPt _))
-    rw [lift_toPt hQ.le hc.ne', map_smul, l_mat]
+    rw [lift_toPt hQ.le hc.ne', l_smul, l_mat]
     exact mul_nonneg (inv_nonneg.2 hc.le) (t.nonneg k)⟩
   invFun p := 
     { coord := fun k => T.l k (lift p.1.1) / ∑ j, T.l j (lift p.1.1)
@@ -51,7 +50,7 @@ noncomputable def homeo : Point (Fin 4) ℝ 2 ≃ₜ T.Closed where
     have hc := T.mat_c_pos t.nonneg hQ
     refine Point.ext (funext fun k => ?_)
     show T.l k (lift (toPt _)) / ∑ j, T.l j (lift (toPt _)) = t.coord k
-    simp only [lift_toPt hQ.le hc.ne', map_smul, l_mat, smul_eq_mul, ← Finset.mul_sum, t.sum_eq, mul_one]
+    simp only [lift_toPt hQ.le hc.ne', l_smul, l_mat, smul_eq_mul, ← Finset.mul_sum, t.sum_eq, mul_one]
     exact mul_div_cancel_left₀ _ (inv_ne_zero hc.ne')
   right_inv p := by
     refine Subtype.ext (Subtype.ext ?_)
@@ -69,8 +68,9 @@ noncomputable def homeo : Point (Fin 4) ℝ 2 ≃ₜ T.Closed where
     exact (continuous_apply m).comp continuous_induced_dom
   continuous_invFun := by
     refine continuous_induced_rng.2 (continuous_pi fun k => ?_)
+    have hl : ∀ j, Continuous (T.l j) := fun j => by unfold l pairing; fun_prop
     have h : ∀ j, Continuous fun p : T.Closed => T.l j (lift p.1.1) := fun j =>
-      (T.l j).continuous_of_finiteDimensional.comp (continuous_lift.comp (continuous_subtype_val.comp continuous_subtype_val))
+      (hl j).comp (continuous_lift.comp (continuous_subtype_val.comp continuous_subtype_val))
     exact (h k).div (continuous_finset_sum _ fun j _ => h j) fun p => (T.sum_l_pos p).ne'
 
 end QOU.Core.HermitianCone.Frame

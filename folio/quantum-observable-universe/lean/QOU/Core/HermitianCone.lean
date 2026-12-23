@@ -34,21 +34,24 @@ noncomputable def rk (v : ℂ × ℂ) : ℝ × ℂ × ℝ := (normSq v.1, v.1 * 
 /-- The Hermitian matrix of determinant `t²` over a point `z + t j` of the upper half-space. -/
 def lift (p : Fin 3 → ℝ) : ℝ × ℂ × ℝ := (nsq p, ⟨p 0, p 1⟩, 1)
 
-/-- The pairing of a geodesic-plane form with a Hermitian matrix, a linear function of the matrix. -/
-def pairing (F : HermForm ℝ) : (ℝ × ℂ × ℝ) →ₗ[ℝ] ℝ where
-  toFun X := F.A * X.1 + 2 * (F.β.re * X.2.1.re + F.β.imI * X.2.1.im) + F.D * X.2.2
-  map_add' X Y := by simp only [Prod.fst_add, Prod.snd_add, add_re, add_im]; ring
-  map_smul' s X := by
-    simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, real_smul, re_ofReal_mul, im_ofReal_mul, RingHom.id_apply]; ring
+/-- The pairing of a geodesic-plane form with a Hermitian matrix. -/
+def pairing (F : HermForm ℝ) (X : ℝ × ℂ × ℝ) : ℝ :=
+  F.A * X.1 + 2 * (F.β.re * X.2.1.re + F.β.imI * X.2.1.im) + F.D * X.2.2
+
+theorem pairing_add (F : HermForm ℝ) (X Y : ℝ × ℂ × ℝ) : pairing F (X + Y) = pairing F X + pairing F Y := by
+  simp only [pairing, Prod.fst_add, Prod.snd_add, add_re, add_im]; ring
+
+theorem pairing_smul (F : HermForm ℝ) (s : ℝ) (X : ℝ × ℂ × ℝ) : pairing F (s • X) = s * pairing F X := by
+  simp only [pairing, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, real_smul, re_ofReal_mul, im_ofReal_mul]; ring
 
 theorem pairing_lift {F : HermForm ℝ} (hβ : Horiz F.β) (p : Fin 3 → ℝ) : pairing F (lift p) = F.eval (emb p) := by
   have h := hβ.1
   rw [QOU.Core.EdgeWedge.eval_emb_expand, h]
-  simp only [pairing, lift, LinearMap.coe_mk, AddHom.coe_mk, nsq]; ring
+  simp only [pairing, lift, nsq]; ring
 
 theorem pairing_rk {F : HermForm ℝ} (hβ : Horiz F.β) (v : ℂ × ℂ) : pairing F (rk v) = qb F v := by
   obtain ⟨h1, h2⟩ := hβ
-  simp only [pairing, rk, LinearMap.coe_mk, AddHom.coe_mk, qb, HermForm.evalPair, Quaternion.normSq_def', cq, Complex.normSq_apply]
+  simp only [pairing, rk, qb, HermForm.evalPair, Quaternion.normSq_def', cq, Complex.normSq_apply]
   simp [h1, h2, cq]
   ring
 

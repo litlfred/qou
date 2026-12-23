@@ -21,7 +21,7 @@ so the maps of neighbouring tetrahedra agree on the common face. Without complet
 
 **What is not proved here**: that these spaces are homeomorphic to the complements of the knots and of the link.
 
-The algebra is in `QOU.Core.HermitianCone`, `QOU.Core.HermitianFrame` and `QOU.Core.DualFamily`. The analytic statements are
+The algebra is in `QOU.Core.HermitianCone`, `QOU.Core.HermitianFrame` and `MathlibExt.DualFamily`. The analytic statements are
 split one per module, in this order:
 
 * `toPt` (`ToPt`), `lift_toPt` (`LiftToPt`), `toPt_smul_lift` (`ToPtSmulLift`), `toPt_mem` (`ToPtMem`),
