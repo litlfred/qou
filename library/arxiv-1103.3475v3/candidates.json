@@ -53,9 +53,18 @@
    "block_id": "prop-sec-004-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/prop-sec-004-01",
    "claim_id": "arxiv-1103.3475v3#proposition:2.1",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/LocalMoves.lean:response_congr",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/LocalMoves.lean:series",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/LocalMoves.lean:parallel",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/LocalMoves.lean:loop",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/LocalMoves.lean:pendant",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/LocalMoves.lean:star_mesh"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved over any commutative ring, for the response relation between boundary potentials and currents, which exists for every network and is the graph of the response matrix when that is defined. `star_mesh` is the move for any number of terminals.",
+   "lean_updated": "2026-12-23 (session_01Qmmkt7CddvgCYLFbNcztr4)"
   },
   {
    "kind": "proposition",
@@ -194,7 +203,9 @@
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalExpBraid.lean:SerreFamily.commute_exp",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalExpBraid.lean:SerreFamily.braid",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalSymplectic.lean:symplectic_theorem_4_1",
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical/ElectricalExpReal.lean:theorem_4_1_analytic"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical/ElectricalExpReal.lean:theorem_4_1_analytic",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/NonabelianKron.lean:electrical_braid",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:electrical_braid_kks"
    ],
    "needs_lean_proof": false,
    "extracted_statement": "The elements ui(a) satisfy the relations",
@@ -229,9 +240,13 @@
    "block_id": "rem-sec-006-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/rem-sec-006-01",
    "claim_id": "arxiv-1103.3475v3#remark:4.1",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": false
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalExpBraid.lean:SerreFamily.braid"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "The relation with a + c + t abc is proved for every parameter t; t = 0 is Lusztig's relation and t = 1 is Theorem 4.1 (3).",
+   "lean_updated": "2026-12-23 qou-klsh (session_01Qmmkt7CddvgCYLFbNcztr4)"
   },
   {
    "kind": "proposition",

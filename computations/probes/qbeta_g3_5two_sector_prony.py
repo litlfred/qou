@@ -77,7 +77,26 @@ def prony3(zs):
     rhs = mp.matrix([zs[3], zs[4], zs[5]])
     sol = mp.lu_solve(M, rhs)
     a, b, c = sol[0], sol[1], sol[2]
-    roots = mp.polyroots([mp.mpc(1), -a, -b, -c], maxsteps=200, extraprec=60)
+    # Exact closed-form Cardano roots of z^3 - a*z^2 - b*z - c = 0 (sdx8)
+    dps = mp.mp.dps
+    with mp.workdps(dps + 25):
+        c1, c2, c3 = mp.mpc(-a), mp.mpc(-b), mp.mpc(-c)
+        shift = c1 / 3
+        p = c2 - c1 ** 2 / 3
+        q = (2 * c1 ** 3 - 9 * c1 * c2 + 27 * c3) / 27
+        s = mp.sqrt((q / 2) ** 2 + (p / 3) ** 3)
+        u3_a, u3_b = -q / 2 + s, -q / 2 - s
+        u3 = u3_a if abs(u3_a) >= abs(u3_b) else u3_b
+        if u3 == 0:
+            ts = [mp.mpc(0), mp.mpc(0), mp.mpc(0)]
+        else:
+            u = u3 ** (mp.mpf(1) / 3)
+            v = -p / (3 * u)
+            w = mp.mpc(-mp.mpf(1) / 2, mp.sqrt(3) / 2)
+            w2 = mp.mpc(-mp.mpf(1) / 2, -mp.sqrt(3) / 2)
+            ts = [u + v, w * u + w2 * v, w2 * u + w * v]
+        res = [t - shift for t in ts]
+    roots = [+r for r in res]
     return roots, (a, b, c)
 
 

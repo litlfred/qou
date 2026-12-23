@@ -11,6 +11,6 @@ $$
 
 *Here (C) is the computation rule of the archimedean realization: $\tau_{\mathrm{arch}}$ evaluates the algebraic quantum volume $\mathrm{Vol}_q(\beta)$ as the Kashaev limit of $K_\beta$ ([Kashaev as archimedean realization](#rem:kashaev-as-archimedean-realization)). The statement assumes (C); it does not prove it.*
 
-The quantifier is over braids $\beta \in B_n$, not general elements of $H_n(R,q)$. The quotient homomorphism $\rho : B_n \to H_n(R,q)$ is neither injective nor surjective, and a Hecke element outside $\rho(B_n)$ has no link closure, so the statement assigns no volume to such an element. In particular, the linear combinations $c\,\sigma_g + d\,\mathbf{1}$ are general Hecke elements rather than braids, and the statement does not apply to them.
+The quantifier is over braids $\beta \in B_n$, not general elements of $H_n(R,q)$. The homomorphism $\rho : B_n \to H_n(R,q)$ is not surjective. For $q$ not a root of unity it is injective for $n = 2$ ($\sigma$ has eigenvalues $q$ and $-q^{-1}$) and for $n = 3$ (it contains the faithful reduced Burau representation of $B_3$), and for $n \ge 4$ its faithfulness is open. A Hecke element outside $\rho(B_n)$ has no closure as a link, so the statement assigns no volume to such an element. In particular, the linear combinations $c\,\sigma_g + d\,\mathbf{1}$ are general Hecke elements rather than braids, and the statement does not apply to them.
 
 Why $\tau$ is expected to be the only archimedean route is discussed in [the exclusivity remark](#rem:vol-through-tau-exclusivity).

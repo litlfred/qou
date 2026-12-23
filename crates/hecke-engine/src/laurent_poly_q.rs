@@ -407,25 +407,26 @@ mod tests {
         let p = LaurentPolyQ::q_pow(1) + LaurentPolyQ::q_pow(-1);
         let q = rug::Float::with_val(180, 2);
         let v = p.evaluate_mpfr(&q);
-        let v_f64: f64 = v.to_f64();
-        // Expected: 2 + 0.5 = 2.5.
-        assert!((v_f64 - 2.5).abs() < 1e-50);
+        // Expected: exact 5/2 = 2.5 at 180 bits.
+        let expected = rug::Float::with_val(180, 5u32) / 2u32;
+        let diff = rug::Float::with_val(180, &v - &expected).abs();
+        let tol = rug::Float::with_val(180, rug::Float::parse("1e-50").unwrap());
+        assert!(diff < tol, "expected 5/2, got {v}");
     }
 
     #[test]
     fn evaluate_mpfr_hecke_h_at_q0() {
-        // h = q − q^{-1} at the canonical substrate q_0 =
-        // 1.10997859555418057528159407960950937799328227995870.
+        // h = q − q^{-1} at the solved proton substrate pin q_0 (180 bits).
         let h = LaurentPolyQ::hecke_h();
-        let q_str = "1.10997859555418057528159407960950937799328227995870";
-        let q = rug::Float::with_val(180, rug::Float::parse(q_str).unwrap());
+        let q = qou_constants::q0::proton(180);
         let h_at_q0 = h.evaluate_mpfr(&q);
-        // h = q − 1/q. At q_0 = 1.10998 → 1/q_0 ≈ 0.90091.
-        // Expected: ≈ 0.20906.
-        let h_f64: f64 = h_at_q0.to_f64();
+        let inv_q = rug::Float::with_val(180, 1u32) / &q;
+        let expected = rug::Float::with_val(180, &q - &inv_q);
+        let diff = rug::Float::with_val(180, &h_at_q0 - &expected).abs();
+        let tol = rug::Float::with_val(180, rug::Float::parse("1e-50").unwrap());
         assert!(
-            (h_f64 - 0.20906).abs() < 1e-4,
-            "h at q_0 ≈ 0.20906, got {h_f64}"
+            diff < tol,
+            "h(q_0) != q_0 - 1/q_0 at 50 dps: diff = {diff}"
         );
     }
 
@@ -435,18 +436,22 @@ mod tests {
         let p = LaurentPolyQ::q_half_pow(1);
         let q = rug::Float::with_val(180, 4);
         let v = p.evaluate_mpfr(&q);
-        let v_f64: f64 = v.to_f64();
-        assert!((v_f64 - 2.0).abs() < 1e-50);
+        let expected = rug::Float::with_val(180, 2u32);
+        let diff = rug::Float::with_val(180, &v - &expected).abs();
+        let tol = rug::Float::with_val(180, rug::Float::parse("1e-50").unwrap());
+        assert!(diff < tol, "expected 2, got {v}");
     }
 
     #[test]
     fn evaluate_mpfr_negative_half_exponent() {
-        // q^{-3/2} at q = 4 → 1/8 = 0.125.
+        // q^{-3/2} at q = 4 → 1/8.
         let p = LaurentPolyQ::q_half_pow(-3);
         let q = rug::Float::with_val(180, 4);
         let v = p.evaluate_mpfr(&q);
-        let v_f64: f64 = v.to_f64();
-        assert!((v_f64 - 0.125).abs() < 1e-50);
+        let expected = rug::Float::with_val(180, 1u32) / 8u32;
+        let diff = rug::Float::with_val(180, &v - &expected).abs();
+        let tol = rug::Float::with_val(180, rug::Float::parse("1e-50").unwrap());
+        assert!(diff < tol, "expected 1/8, got {v}");
     }
 
     #[test]
@@ -462,12 +467,10 @@ mod tests {
         let expected = rug::Float::with_val(180, rug::Float::parse(
             "1267650600228229401496703205376"
         ).unwrap());
-        let diff = rug::Float::with_val(180, &v - &expected);
-        // Full-precision equality at 180 bits.
-        let diff_f64: f64 = diff.abs().to_f64();
+        let diff = rug::Float::with_val(180, &v - &expected).abs();
         assert!(
-            diff_f64 < 1e-100,
-            "2^100 coefficient lost precision through round-trip: diff = {diff_f64}"
+            diff.is_zero(),
+            "2^100 coefficient lost precision through round-trip: diff = {diff}"
         );
     }
 }

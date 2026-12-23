@@ -370,6 +370,9 @@
   "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
    "stage": 4
   },
+  "QOU/BraidsAndKnots/NucleonWeightSpaceEnd.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "stage": 4
   },
@@ -3231,6 +3234,39 @@
   },
   "QOU/MathlibExt/WeightedMonomialInvariants.lean": {
    "stage": 3
+  },
+  "QOU/MathlibExt/WeilLowerBound/ChartTower.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusElements.lean": {
+   "stage": 3
+  },
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusPower.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/GaloisAction.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/Main.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/ProjectiveLine.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/RationalPlaces.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/Transport.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/TwistedCount.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/WeilLowerBound/TwistedSum.lean": {
+   "stage": 4
   },
   "QOU/Nuclear/A3AntiSelfAdjointLift.lean": {
    "stage": 4

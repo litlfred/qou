@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T21:28:42.141412+00:00",
-  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "computedAt": "2026-12-23T08:17:54.030225+00:00",
+  "commitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "assertions": [
     {
       "name": "grade0_chirality_parity_blocker_verified",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1169,
+  "durationMs": 1490,
   "computation": "joint-ohtsuki-graded-tower-annihilator",
   "scriptFile": "joint_ohtsuki_graded_tower_annihilator_probe.py",
-  "scriptHash": "d0a6dfca1f0e",
-  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "scriptHash": "698184959ce1",
+  "scriptCommitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,

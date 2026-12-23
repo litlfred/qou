@@ -15,7 +15,8 @@ Probe only: writes no witness, changes no row.
 import sympy as sp
 import mpmath as mp
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(40, mp.mp.dps))
 checks = []
 
 q, z, a, b, c = sp.symbols("q z a b c", positive=True)

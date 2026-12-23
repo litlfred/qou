@@ -197,6 +197,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: on the seminormal basis, L_k v_T = q^{2c} v_T with c the content of the box holding k (generic q). Lean seminormalRep_qJM (K a field, q ≠ 0, NotRootOfUnity q): the seminormal representation sends qJM k to jmDiagVal q (k+1) = diagonal(q^(2·cellContent(cellOf T (k+1)))), the same eigenvalue with Lean's 0-based index. Narrative proof is the same induction L_{k+1} = σ_k L_k σ_k through the seminormal rational identity. The 'sorry' strings in QJucysMurphyEigen.lean are in comments only.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "8a39b34933d8",
+          "ts": "c1f14c4a1927"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity, the Jucys-Murphy element L_k acts on the seminormal basis vector of a standard tableau T by q^(2c), where c = j - i is the content of the box of T holding k. The reading of content as a datum of the growth of T, and not as a weight, is now a remark outside the italic statement. Lean: seminormalRep_qJM: over any field, q nonzero and not a root of unity, for a diagram with n + 1 cells and every k <= n, the seminormal matrix of the (k+1)-th Jucys-Murphy element is diagonal with entry q^(2 content) at T, for the cell holding k + 1. The displayed identity is the named theorem with the index shifted by one. The link now goes to the duality for general N, which fits the statement, where all shapes occur. The induction in the proof is correct and shows the cancellation that makes it work. The theorem uses only propext, Classical.choice and Quot.sound.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -983,6 +999,24 @@
         "reviewed_at": "2026-08-21T14:55:32.205Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
         "evidence": "proposition, 123 w: read in full (Schur-Weyl content=m_j statement, 5-row content->BW-scaling table, closing pair-counting sentence). No trap construction in any of the ten categories."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8a39b34933d8",
+          "ts": "c1f14c4a1927"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity, the Jucys-Murphy element L_k acts on the seminormal basis vector of a standard tableau T by q^(2c), where c = j - i is the content of the box of T holding k. The reading of content as a datum of the growth of T, and not as a weight, is now a remark outside the italic statement. Lean: seminormalRep_qJM: over any field, q nonzero and not a root of unity, for a diagram with n + 1 cells and every k <= n, the seminormal matrix of the (k+1)-th Jucys-Murphy element is diagonal with entry q^(2 content) at T, for the cell holding k + 1. The displayed identity is the named theorem with the index shifted by one. The link now goes to the duality for general N, which fits the statement, where all shapes occur. The induction in the proof is correct and shows the cancellation that makes it work. The theorem uses only propext, Classical.choice and Quot.sound.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

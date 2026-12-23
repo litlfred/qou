@@ -1,3 +1,4 @@
+import Mathlib.Data.Int.ModEq
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Data.Finsupp.Basic
@@ -105,5 +106,44 @@ theorem isBalanced_reflection {N : ℕ} (hN : 0 < N) {r : ℤ} (hr : ¬ (N : ℤ
     IsBalanced N (Finsupp.single ((r : ℚ) / N) 1 + Finsupp.single (-((r : ℚ) / N)) 1) := by
   intro t ht
   rw [weight_reflection hN hr ht, weight_reflection hN hr isCoprime_one_left]
+
+/-- At level `N` the weight depends only on the multiplier modulo `N`. -/
+theorem weight_congr {N : ℕ} (hN : 0 < N) {m : Monomial} 
+    (hm : ∀ a ∈ m.support, ∃ r : ℤ, a = (r : ℚ) / N) {t t' : ℤ}
+    (h : t ≡ t' [ZMOD N]) : weight m t = weight m t' := by
+  refine Finsupp.sum_congr fun a ha => ?_
+  obtain ⟨r, rfl⟩ := hm a ha
+  obtain ⟨c, hc⟩ := h.symm.dvd
+  congr 1
+  refine Int.fract_eq_fract.mpr ⟨c * r, ?_⟩
+  have h1 : (t : ℚ) - t' = N * c := by exact_mod_cast hc
+  rw [← sub_mul, h1, mul_right_comm, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hN.ne')]
+  push_cast; ring
+
+/-- The character exponent `r mod N` of `a = r / N` has the fractional parts of `a`. -/
+theorem fract_mul_floor_emod {N : ℕ} (hN : 0 < N) {a : ℚ} {r : ℤ} (ha : a = r / N) (t : ℤ) :
+    Int.fract ((t : ℚ) * ((Int.toNat (⌊(N : ℚ) * a⌋ % (N : ℤ)) : ℚ) / N)) = Int.fract ((t : ℚ) * a) := by
+  have hN0 : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
+  have h1 : (Int.toNat (⌊(N : ℚ) * a⌋ % (N : ℤ)) : ℤ) = r % N := by
+    rw [ha, mul_div_cancel₀ _ hN0, Int.floor_intCast,
+      Int.toNat_of_nonneg (Int.emod_nonneg _ (by omega))]
+  have h2 : (Int.toNat (⌊(N : ℚ) * a⌋ % (N : ℤ)) : ℚ) = r - N * (r / N : ℤ) := by
+    have : ((Int.toNat (⌊(N : ℚ) * a⌋ % (N : ℤ)) : ℤ) : ℚ) = ((r - N * (r / N) : ℤ) : ℚ) := by
+      rw [h1, Int.emod_def]
+    push_cast at this; exact this
+  refine Int.fract_eq_fract.mpr ⟨-(t * (r / N : ℤ)), ?_⟩
+  rw [h2, ha, sub_div, mul_div_cancel_left₀ _ hN0]
+  push_cast; ring
+
+/-- `r mod N` is not divisible by `N` when `r` is not. -/
+theorem not_dvd_floor_emod {N : ℕ} (hN : 0 < N) {a : ℚ} {r : ℤ} (ha : a = r / N)
+    (hr : ¬ (N : ℤ) ∣ r) : ¬ N ∣ Int.toNat (⌊(N : ℚ) * a⌋ % (N : ℤ)) := by
+  have hN0 : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
+  have h1 : (Int.toNat (⌊(N : ℚ) * a⌋ % (N : ℤ)) : ℤ) = r % N := by
+    rw [ha, mul_div_cancel₀ _ hN0, Int.floor_intCast,
+      Int.toNat_of_nonneg (Int.emod_nonneg _ (by omega))]
+  intro h
+  have h2 : (N : ℤ) ∣ r % N := h1 ▸ Int.natCast_dvd_natCast.mpr h
+  exact hr (Int.emod_add_mul_ediv r N ▸ dvd_add h2 (dvd_mul_right _ _))
 
 end BetaSystem
