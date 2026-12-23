@@ -119,7 +119,7 @@ from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 DPS = 60
-set_compute_dps(DPS)          # corpus convention, not a bare `mp.dps =`
+set_compute_dps(DPS)          # corpus precision convention
 TOL = mp.mpf("1e-45")
 
 FAILURES: list[str] = []

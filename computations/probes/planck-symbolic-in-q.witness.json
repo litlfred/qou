@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:09:01.590062+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:27:38.395847+00:00",
+  "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "assertions": [
     {
       "name": "G_in_planck_units_is_identically_one",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 0,
+  "durationMs": 6,
   "computation": "planck-symbolic-in-q",
   "scriptFile": "planck_symbolic_in_q_probe.py",
-  "scriptHash": "065060e15d3c",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "9824a1bc0b82",
+  "scriptCommitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -82,15 +82,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

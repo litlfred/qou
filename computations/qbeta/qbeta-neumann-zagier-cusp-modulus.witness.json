@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T16:53:57.917859+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T20:33:10.668727+00:00",
+  "commitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
   "assertions": [
     {
       "name": "nz_series_is_odd_only_every_even_coefficient_vanishes",
@@ -44,14 +44,14 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "the largest DERIVED energy shift is 0.00637123 against 0.0429233 for the O(u) drift I picked by hand. NZ's odd series [A1] forces the leading tau correction to be u^2, so the real sensitivity is quadratically suppressed. CORRECTS my own uncommitted measurement, which drifted omega at the O(u) = 10.4% scale in three directions and reported 3.9-16.3% energy shifts as the bridge's modulus sensitivity. Those numbers were correct for the drifts I chose and wrong about the drift the framework actually has"
+      "source": "the largest DERIVED energy shift is 0.00637162 against 0.0429244 for the O(u) drift I picked by hand. NZ's odd series [A1] forces the leading tau correction to be u^2, so the real sensitivity is quadratically suppressed. CORRECTS my own uncommitted measurement, which drifted omega at the O(u) = 10.4% scale in three directions and reported 3.9-16.3% energy shifts as the bridge's modulus sensitivity. Those numbers were correct for the drifts I chose and wrong about the drift the framework actually has"
     },
     {
       "name": "the_bridge_energies_are_robust_to_the_real_modulus_drift",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "the O'Hara energy of the (2,3) class moves by 0.00637123 between the complete structure and the deformed cusp, on the WORSE of the two normalisation branches. So the bridge probe's figures, computed at omega, are good at the sub-percent to few-percent level and its ranking cannot be an artefact of evaluating at u = 0. This answers the concern qbeta_cusp_shape_drift_robustness_probe raises without needing the binary above resolved -- both branches clear it"
+      "source": "the O'Hara energy of the (2,3) class moves by 0.00637162 between the complete structure and the deformed cusp, on the WORSE of the two normalisation branches. So the bridge probe's figures, computed at omega, are good at the sub-percent to few-percent level and its ranking cannot be an artefact of evaluating at u = 0. This answers the concern qbeta_cusp_shape_drift_robustness_probe raises without needing the binary above resolved -- both branches clear it"
     },
     {
       "name": "no_modulus_can_fix_the_bridge_order_blindness",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20080,
+  "durationMs": 1993,
   "computation": "qbeta-neumann-zagier-cusp-modulus",
   "scriptFile": "qbeta_neumann_zagier_cusp_modulus_probe.py",
-  "scriptHash": "4cc951dcef83",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "6ab21c7495d2",
+  "scriptCommitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,
@@ -76,15 +76,12 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -118,7 +115,7 @@
       "note": "both branches clear the robustness check, so the bridge's conclusion does not depend on which is right"
     },
     "corrects": {
-      "my own uncommitted modulus measurement": "I drifted omega at the O(u) = 10.4% scale in three hand-picked directions and reported 3.9-16.3% energy shifts as the bridge's modulus sensitivity. NZ's odd series makes the real drift O(u^2), so the derived shift is 0.00637123 -- an order of magnitude smaller. The old numbers were right about the drifts I chose and wrong about the drift the framework has"
+      "my own uncommitted modulus measurement": "I drifted omega at the O(u) = 10.4% scale in three hand-picked directions and reported 3.9-16.3% energy shifts as the bridge's modulus sensitivity. NZ's odd series makes the real drift O(u^2), so the derived shift is 0.00637162 -- an order of magnitude smaller. The old numbers were right about the drifts I chose and wrong about the drift the framework has"
     },
     "scope": {
       "class": "(a) scope-limited -- the 4_1 cusp, the NZ family of deformations, one geodesic class",

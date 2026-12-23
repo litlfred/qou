@@ -1,13 +1,13 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:21:23.440734+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T01:44:53.984494+00:00",
+  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "assertions": [
     {
       "name": "L1b_He3_matches_PR1874_value",
       "computed": "-0.181508485638378144864052642986994610627929711526598317399028",
-      "expected": -0.1815,
+      "expected": "-0.1815",
       "passed": true,
       "tolerance": "0.002",
       "source": "Re-derived L1b(3He) must reproduce PR #1874's -18.15% rel_err."
@@ -15,18 +15,18 @@
     {
       "name": "lambdaA_over_2_baseline_reproduced",
       "computed": "0.0365293282553231045028491714737932274920154222051076516510662",
-      "expected": 0.0365,
+      "expected": "0.0365",
       "passed": true,
       "tolerance": "0.002",
       "source": "PR #1882 baseline: lambda_A/2 ~ 1.2664 vs target 1.2218 (+3.65%, NEAR-MATCH <5%, filed as numerology)."
     }
   ],
   "allPassed": true,
-  "durationMs": 36,
+  "durationMs": 101,
   "computation": "gap-a4-He3-residual-probe-perknot-rerun",
   "scriptFile": "gap_a4_He3_residual_probe_perknot_rerun.py",
-  "scriptHash": "310a3721fc4f",
-  "scriptCommitSha": "ae77e13bf6838faeac8a3348dbd75218c8e0fa9c",
+  "scriptHash": "b23f6ed2641e",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

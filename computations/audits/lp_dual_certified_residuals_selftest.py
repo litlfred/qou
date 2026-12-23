@@ -30,8 +30,9 @@ sys.path.insert(0, str(_ROOT / "tools" / "pyhecke" / "python"))
 
 from pyhecke.lp_dual_solver import duality_gap_residuals  # noqa: E402
 
-mp.dps = 60
-TOL = mp.mpf(10) ** (-45)
+_WORK_DPS = 60
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    TOL = mp.mpf(10) ** (-45)
 
 
 def _gap_direct(t, G, n_target, x, y0):
@@ -50,6 +51,11 @@ def _rand_case(rng, d):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     rng = random.Random(20260904)
     failures: list[str] = []
 

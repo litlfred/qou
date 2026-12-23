@@ -175,6 +175,36 @@ def power_series_invert(D_poly, u, k):
     return sum(c * u**i for i, c in enumerate(I) if c != 0)
 
 
+OUT_DIGITS = 50
+
+
+def _eval_exact(expr, u, u0_exact) -> str:
+    """Evaluate a rational function with rational coefficients at the exact
+    algebraic point u0 = sqrt(q0) to OUT_DIGITS significant digits.
+
+    sympy's evalf works adaptively from the exact expression, so the digits
+    returned are correct to the precision asked for; no float64 is involved.
+    The coefficients are rational and u0 is real, so the value is real."""
+    val = sp.N(sp.sympify(expr).subs(u, u0_exact), OUT_DIGITS)
+    re_, im_ = val.as_real_imag()
+    if im_ != 0:
+        raise ValueError(f"non-real value at real u0: {val}")
+    return sp.Float(re_, OUT_DIGITS).__str__()
+
+
+def _is_cyclotomic_product(poly, u) -> bool:
+    """True when every irreducible factor of `poly` over Q is a cyclotomic
+    polynomial Phi_n(u) (a constant factor allowed), i.e. every root of
+    `poly` is a root of unity."""
+    _, factors = sp.factor_list(poly.as_expr(), u)
+    for f, _mult in factors:
+        fp = sp.Poly(f, u)
+        lc = fp.LC()
+        if not sp.polys.polytools.Poly(fp.as_expr() / lc, u).is_cyclotomic:
+            return False
+    return True
+
+
 def split_polar_at_u0(tr_u_expr, u, u0_sp) -> dict:
     """Partial-fraction split of `tr_u_expr` at u = u0_sp.
 
@@ -207,10 +237,18 @@ def split_polar_at_u0(tr_u_expr, u, u0_sp) -> dict:
     num, den = sp.fraction(tr_u_expr)
     num_p = sp.Poly(num, u)
     den_p = sp.Poly(den, u)
+    # Reduce N/D to lowest terms: `sp.together` does not cancel common
+    # factors, and an unreduced D reports spurious poles (e.g. a shared
+    # (u^4 + 1)^2 at the deuteron).  The split itself is unique either way;
+    # the pole order and Dprime recorded below are those of the function.
+    g = sp.gcd(num_p, den_p)
+    if g.degree() > 0:
+        num_p, r1 = sp.div(num_p, g, u)
+        den_p, r2 = sp.div(den_p, g, u)
+        assert r1.is_zero and r2.is_zero
 
     # 1) Polynomial division: separate the entire (polynomial) part
     quot, rem = sp.div(num_p, den_p, u)
-    entire_at_u0 = complex(sp.N(quot.as_expr().subs(u, u0_sp), 30))
 
     # 2) Factor u^k out of the denominator.  Read the multiplicity
     #    directly from the trailing-zero count of the dense coefficient
@@ -233,15 +271,18 @@ def split_polar_at_u0(tr_u_expr, u, u0_sp) -> dict:
 
     if k == 0:
         # No u = 0 pole; the proper rational is entirely Term 6.
-        full = complex(sp.N(
-            (rem.as_expr() / den_p.as_expr()).subs(u, u0_sp), 30
-        ))
         return {
-            "entire": entire_at_u0,
-            "pp_at_zero": 0.0 + 0j,
-            "pp_at_roots": full,
+            "entire": _eval_exact(quot.as_expr(), u, u0_sp),
+            "pp_at_zero": "0",
+            "pp_at_roots": _eval_exact(rem.as_expr() / den_p.as_expr(), u, u0_sp),
             "pole_order_at_zero": 0,
             "denom_factor_no_zero": str(sp.factor(Dprime.as_expr())),
+            "checks": {
+                "decomposition_exact": (quot * den_p + rem - num_p).is_zero,
+                "principal_part_at_roots_is_proper": rem.degree() < den_p.degree(),
+                "nonzero_poles_are_roots_of_unity": _is_cyclotomic_product(den_p, u),
+                "no_pole_at_q_eq_1": not (den_p.eval(1) == 0 or den_p.eval(-1) == 0),
+            },
         }
 
     # 3) Power-series inversion: A(u) = R(u) · Dprime(u)^{-1} MOD u^k.
@@ -269,12 +310,28 @@ def split_polar_at_u0(tr_u_expr, u, u0_sp) -> dict:
         raise ValueError("u^k does not divide diff exactly — check A_series")
     B = B_p.as_expr()
 
-    pp_at_zero = complex(sp.N((A_series / u**k).subs(u, u0_sp), 30))
-    pp_at_roots = complex(sp.N((B / Dprime.as_expr()).subs(u, u0_sp), 30))
+    # Exact checks that follow from the definition of Term 6 as the sum of
+    # principal parts at the non-zero poles, all at roots of unity zeta_l,
+    # l >= 2 (def:six-term-mass-expression):
+    #   N = quot*D + rem and rem = A*Dprime + u^k*B as polynomials over Q;
+    #   deg A < k and deg B < deg Dprime (both parts proper);
+    #   Dprime(0) != 0, and every root of Dprime is a root of unity;
+    #   no pole at q = 1 (u = +-1), the l = 1 term the sum excludes.
+    A_poly = sp.Poly(A_series, u) if A_series != 0 else sp.Poly(0, u)
+    checks = {
+        "decomposition_exact": (quot * den_p + rem - num_p).is_zero
+        and (A_poly * Dprime + sp.Poly(u**k, u) * B_p - rem).is_zero,
+        "principal_part_at_zero_is_proper": A_poly.is_zero or A_poly.degree() < k,
+        "principal_part_at_roots_is_proper": B_p.is_zero or B_p.degree() < Dprime.degree(),
+        "dprime_nonzero_at_zero": Dprime.eval(0) != 0,
+        "nonzero_poles_are_roots_of_unity": _is_cyclotomic_product(Dprime, u),
+        "no_pole_at_q_eq_1": not (Dprime.eval(1) == 0 or Dprime.eval(-1) == 0),
+    }
     return {
-        "entire": entire_at_u0,
-        "pp_at_zero": pp_at_zero,
-        "pp_at_roots": pp_at_roots,
+        "entire": _eval_exact(quot.as_expr(), u, u0_sp),
+        "pp_at_zero": _eval_exact(A_series / u**k, u, u0_sp),
+        "pp_at_roots": _eval_exact(B / Dprime.as_expr(), u, u0_sp),
+        "checks": checks,
         "pole_order_at_zero": k,
         "denom_factor_no_zero": str(sp.factor(Dprime.as_expr())),
     }
@@ -297,9 +354,9 @@ def compute_atom(Z: int, N: int) -> dict:
     tr_u = sp.together(lift_q_to_u(tr_sym, q_sym, u_sym))
     t_subs = time.time() - t0
 
-    q0_mp = mpmath.mpf(str(Q0))
-    u0_mp = mpmath.sqrt(q0_mp)
-    u0_sp = sp.Float(str(u0_mp), 30)
+    # u0 = sqrt(q0) exactly: q0 is the pinned 50-digit decimal, read as a
+    # rational, so the split is evaluated at an exact algebraic point.
+    u0_sp = sp.sqrt(sp.Rational(str(Q0)))
 
     t0 = time.time()
     split = split_polar_at_u0(tr_u, u_sym, u0_sp)
@@ -331,14 +388,16 @@ def compute_atom(Z: int, N: int) -> dict:
         "elapsed_peel_sec":  round(t_peel,  3),
         "elapsed_subs_sec":  round(t_subs,  3),
         "elapsed_split_sec": round(t_split, 3),
-        # Numeric components at u₀ — kept as Python complex strings so
-        # the witness round-trips through json.dumps reliably.
-        "entire_at_u0":      str(split["entire"]),
-        "pp_at_zero_at_u0":  str(split["pp_at_zero"]),
-        "pp_at_roots_at_u0": str(pp_roots),
-        "term6_at_q0":       str(pp_roots),  # alias for downstream consumers
-        "term6_at_q0_real":  float(pp_roots.real),
-        "term6_at_q0_imag":  float(pp_roots.imag),
+        # Values at u0 as OUT_DIGITS-digit decimal strings, evaluated from
+        # the exact split (no float64).  Real, because the coefficients are
+        # rational and u0 is real.
+        "entire_at_u0":      split["entire"],
+        "pp_at_zero_at_u0":  split["pp_at_zero"],
+        "pp_at_roots_at_u0": pp_roots,
+        "term6_at_q0":       pp_roots,  # alias for downstream consumers
+        "term6_at_q0_real":  pp_roots,
+        "term6_at_q0_imag":  "0",
+        "checks":            split["checks"],
     }
 
 
@@ -421,7 +480,17 @@ def main() -> int:
     w.set_content_block("thm:six-term-mass-formula-complete")
     w.add_parameter("q0", str(Q0))
     w.add_parameter("method", "partial_fraction_split_u_plane")
+    w.add_parameter("output_digits", OUT_DIGITS)
     w.add_data("results", rows)
+    for r in rows:
+        w.add_assertion(f"{r['atom']}:computed", "error" not in r, True)
+        for name, ok in (r.get("checks") or {}).items():
+            w.add_assertion(f"{r['atom']}:{name}", bool(ok), True)
+    # The closed-form pole order 18Z + 21N + 1 (d_u_closed_form_proof.py,
+    # PR #539) is a claim of a different block; it is recorded per row as
+    # data (`closed_form_match`), not asserted here.  On the reduced
+    # fraction it matches helium-3 only (deuteron 46 vs 40, tritium 66 vs
+    # 61, helium-4 78 vs 79), tracked on work item qou-vfy1.
     out_path = w.save()
     print(f"\n  → wrote {out_path}", flush=True)
     return 0
