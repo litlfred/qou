@@ -6,7 +6,7 @@ $$
 $$
 So $\beta(v, u) = -q^{-1}\beta(u, v)$ and $\beta(v, v) = 0$. Apply $K$, with $\epsilon(K) = 1$: $K(u \otimes u) = q^2\,u \otimes u$ gives $(q^2 - 1)\beta(u, u) = 0$.
 
-*Part 1, the conditions suffice.* For $F$, the two remaining basis vectors $v \otimes u$ and $v \otimes v$ go to $q\,v \otimes v$ and to $0$, so $\beta$ vanishes on them. The elements $K^{\pm1}$ fix $u \otimes v$ and $v \otimes u$, and they multiply $u \otimes u$ by $q^{\pm2}$, where $q^{\pm2}\beta(u, u) = \beta(u, u)$. For $E$, put $a = c\,(q - q^{-1})$. Then
+*Part 1, the conditions suffice.* For $F$, the two remaining basis vectors $v \otimes u$ and $v \otimes v$ go to $q\,v \otimes v$ and to $0$, so $\beta$ vanishes on them. The elements $K^{\pm1}$ fix $u \otimes v$ and $v \otimes u$, they multiply $u \otimes u$ by $q^{\pm2}$, where $q^{\pm2}\beta(u, u) = \beta(u, u)$, and they multiply $v \otimes v$ by $q^{\mp2}$, where $\beta(v, v) = 0$. For $E$, put $a = c\,(q - q^{-1})$. Then
 $$
   E(v \otimes v) = a\,(q^{-1}\,u \otimes v + v \otimes u), \qquad E(u \otimes v) = a\,u \otimes u, \qquad E(v \otimes u) = aq\,u \otimes u, \qquad E(u \otimes u) = 0 .
 $$
