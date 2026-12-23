@@ -228,10 +228,9 @@ theorem e_dp_self {u : U} (h0 : e u = 0) (n : ℕ) :
 
 /-- **Existence of `f̃`.** Suppose `U` has a basis `D (n, m) = y^{(n)} D (0, m)` with `e (D (0, m)) = 0`.
 Then there is a linear `f̃` with `f̃(y^{(n)} u) = y^{(n+1)} u` whenever `e u = 0`. -/
-theorem exists_fPart {κ : Type*} (b : Module.Basis (ℕ × κ) K U)
+theorem exists_fPart {κ : Type*} [DecidableEq κ] (b : Module.Basis (ℕ × κ) K U)
     (hD : ∀ n m, b (n, m) = dp p y n * b (0, m)) (h0 : ∀ m, e (b (0, m)) = 0) :
     ∃ f : U →ₗ[K] U, ∀ n u, e u = 0 → f (dp p y n * u) = dp p y (n + 1) * u := by
-  classical
   refine ⟨b.constr K fun c => b (c.1 + 1, c.2), fun n u hu0 => ?_⟩
   have hker : ∀ n m, b.repr u (n + 1, m) = 0 := by
     intro n m
@@ -255,7 +254,7 @@ theorem exists_fPart {κ : Type*} (b : Module.Basis (ℕ × κ) K U)
     simp only [map_smul, Finsupp.smul_apply, h2, smul_eq_mul, mul_ite, mul_zero,
       Finset.sum_ite_eq', Finsupp.mem_support_iff] at h3
     by_contra hne
-    rw [if_pos hne] at h3
+    rw [if_pos (Finsupp.mem_support_iff.2 hne)] at h3
     apply hne
     calc b.repr u (n + 1, m)
         = b.repr u (n + 1, m) * ((p⁻¹ : Kˣ) : K) ^ n * (p : K) ^ n := by

@@ -31,7 +31,7 @@ open UqMinus UqSl2Mod
 
 /-- The Cartan matrix of type `B₂`, `α₁` long. -/
 def cartan : SymmCartan (Fin 2) where
-  A := !![2, -1; -2, 2]
+  A i j := if i = j then 2 else if i = 0 then -1 else -2
   d := ![2, 1]
   d_pos i := by fin_cases i <;> simp
   diag i := by fin_cases i <;> simp

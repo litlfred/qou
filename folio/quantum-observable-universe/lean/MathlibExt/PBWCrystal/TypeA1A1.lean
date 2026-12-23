@@ -22,7 +22,7 @@ open UqMinus UqSl2Mod
 
 /-- The Cartan matrix of type `A₁ × A₁`. -/
 def cartan : SymmCartan (Fin 2) where
-  A := !![2, 0; 0, 2]
+  A i j := if i = j then 2 else 0
   d := ![1, 1]
   d_pos i := by fin_cases i <;> simp
   diag i := by fin_cases i <;> simp

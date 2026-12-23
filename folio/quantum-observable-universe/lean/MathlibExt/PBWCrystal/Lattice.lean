@@ -196,7 +196,6 @@ theorem latt_eq_of_Lh {B' : ι → U} (h : ∀ μ, Lh S B' wt μ = Lh S B wt μ)
 /-- Independent families stay distinct modulo `q`. -/
 theorem lead_injective [Nontrivial K] (hS : AtZero S q) (hB : LinearIndependent K B) {c d : ι}
     (h : Cong q (latt S B) (B c) (B d)) : c = d := by
-  classical
   by_contra hcd
   obtain ⟨z, hz, h1⟩ := h
   have key : ∀ z ∈ latt S B, ∃ f : ι →₀ K, (∀ i, f i ∈ S) ∧ Finsupp.linearCombination K B f = z := by
@@ -213,7 +212,7 @@ theorem lead_injective [Nontrivial K] (hS : AtZero S q) (hB : LinearIndependent 
     simpa using h1
   have h3 := DFunLike.congr_fun (hB h2) c
   simp only [Finsupp.single_eq_same, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul,
-    Finsupp.single_apply, if_neg (Ne.symm hcd), zero_add] at h3
+    Finsupp.single_eq_of_ne hcd, zero_add] at h3
   obtain ⟨b, -, hb⟩ := hS.inv (-f c) (S.neg_mem (hf c))
   have : (1 + (q : K) * -f c) = 0 := by linear_combination h3
   rw [this, zero_mul] at hb
