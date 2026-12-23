@@ -3528,10 +3528,6 @@ import BraidKnotOctonion.Topology.PL.Markov.Moves
 import BraidKnotOctonion.Topology.PL.Markov.Pages
 import BraidKnotOctonion.Topology.PL.Markov.Pair
 import BraidKnotOctonion.Topology.PL.Markov.Parts
-import BraidKnotOctonion.Topology.PL.Markov.PathAssembly
-import BraidKnotOctonion.Topology.PL.Markov.PathClass
-import BraidKnotOctonion.Topology.PL.Markov.PathSame
-import BraidKnotOctonion.Topology.PL.Markov.PathWord
 import BraidKnotOctonion.Topology.PL.Markov.Perturb
 import BraidKnotOctonion.Topology.PL.Markov.Pull
 import BraidKnotOctonion.Topology.PL.Markov.Reduce
