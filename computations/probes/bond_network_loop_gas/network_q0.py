@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """T6 (exploratory, not preregistered): full network trace at q0 with centre-expectation cells.
-usage: network_q0.py <graph index> ; graphs = connected simple cubic graphs on 8 vertices."""
+usage: network_q0.py <graph index> [labelling] ; graphs = connected simple cubic graphs on 8 vertices."""
 import json
 import sys
 from pathlib import Path
@@ -41,10 +41,13 @@ if __name__ == "__main__":
     G = nx.complete_graph(4) if i < 0 else P.cubic_graphs(8)[8][i]
     n = len(G)
     rows = []
-    for order in (("ppnn",) if i < 0 else ("pppppppp", "nnnnnnnn", "pnpnpnpn", "ppppnnnn", "nnnnpppp")):
+    orders = ("ppnn",) if i < 0 else ("pppppppp", "nnnnnnnn", "pnpnpnpn", "ppppnnnn", "nnnnpppp")
+    if len(sys.argv) > 2:
+        orders = (sys.argv[2],)
+    for order in orders:
         r, l = L(G, order)
         rows.append({"order": order, "ratio*d^E": mp.nstr(r * d ** G.number_of_edges(), 10),
                      "L/A": mp.nstr(l / n, 8) if l is not None else None})
     out = {"graph": i, "edges": sorted(map(list, G.edges())), "rows": rows}
     print(json.dumps(out))
-    (HERE / f"network_q0.g{i}.out.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / f"network_q0.g{i}{"." + sys.argv[2] if len(sys.argv) > 2 else ""}.out.json").write_text(json.dumps(out, indent=1) + "\n")

@@ -70,7 +70,7 @@ Preregistered predictions: **P1 fails**, P2, P3, P4 and P5 hold.
 
 * **P5, and the added run at `q₀`** (exploratory, added after the fact, full trace): ⁴He `L/A = 2.1259`,
   which is 6.28 MeV per nucleon. The five graphs with A = 8, five labellings each, on the "over" route,
-  give 1.434 to 1.753. The best value is 48 % short of 12.0.
+  give 1.272 to 1.753. The best value is 48 % short of 12.0.
 
 ## Literature
 * The `q = 1` network is the norm of the valence-bond-solid state of Affleck, Kennedy, Lieb and Tasaki on
