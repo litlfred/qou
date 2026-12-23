@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/h3-frobenius-casimir-markov-trace",
-    "path": "folio/quantum-observable-universe/mass-theory/h3-frobenius-casimir-markov-trace"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/h3-frobenius-casimir-markov-trace",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/h3-frobenius-casimir-markov-trace"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

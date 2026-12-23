@@ -14,14 +14,13 @@
   "kind": "proposition",
   "title": "Box content is the $q$-Jucys--Murphy eigenvalue exponent",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-content-scaling-correspondence"
   ],
   "cites": [
-    "references/jimbo1986",
     "references/ram1997"
   ],
   "tags": [

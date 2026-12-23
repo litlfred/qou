@@ -51,12 +51,13 @@ import importlib.util
 import pathlib
 import mpmath as mp
 
-mp.mp.dps = 30
+_WORK_DPS = 30
 
 from _m1_io_constants import M_INF, SIG_RATIO_INF  # merged #5901 IO leading constants -- single source, see that module
-C_TARGET = M_INF * mp.sqrt(79)              # margin-level requirement (PR #5929 n^-1/2 shape)
-V_A_INF = 8 / (9 * mp.pi ** 2)              # de-poissonized V_A/n^2 limit, PR #5969
-V_D_INF = SIG_RATIO_INF ** 2 * V_A_INF      # forced by sig_ratio_inf = sqrt(v_D/v_A)
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    C_TARGET = M_INF * mp.sqrt(79)              # margin-level requirement (PR #5929 n^-1/2 shape)
+    V_A_INF = 8 / (9 * mp.pi ** 2)              # de-poissonized V_A/n^2 limit, PR #5969
+    V_D_INF = SIG_RATIO_INF ** 2 * V_A_INF      # forced by sig_ratio_inf = sqrt(v_D/v_A)
 
 
 def _load_legs():
@@ -74,6 +75,11 @@ def _load_legs():
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        _run()
+
+
+def _run():
     legmod = _load_legs()
     stats = legmod._load_partitions_and_stats()
     nmax = 40

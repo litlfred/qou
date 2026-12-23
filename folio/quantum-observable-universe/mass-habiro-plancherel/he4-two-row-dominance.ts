@@ -21,10 +21,13 @@ import { proposition } from "../../schema/builders";
  *
  *   Σ_λ c_λ(q_0) = tr_M(β_{⁴He})(q_0) = 0.011237417660.
  *
- * **Proposition.** The two-row stratum (def:two-row-stratum)
- * carries the trace at ≥ 80 %:
+ * **Proposition.** For every element β of H_12(q), over any
+ * commutative ring in which q and every 1 - q^m (m ≠ 0) are units,
+ * the two-row stratum (def:two-row-stratum) carries the whole trace:
  *
- *   |Σ_{λ ∈ Λ²(12)} c_λ| / |tr_M(β_{⁴He})| ≥ 0.80.
+ *   tr_M(β) = Σ_{λ ∈ Λ²(12)} c_λ,
+ *
+ * the weights y_λ, λ ∈ Λ²(12), are units, and the other 70 are 0.
  *
  * Empirically (witness): the ratio is **exactly 1** — all 70
  * partitions of 12 with more than two rows contribute 0, so the
@@ -56,19 +59,9 @@ import { proposition } from "../../schema/builders";
  * same pattern empirically across {D, T, ³He, ⁴He}: the dominant
  * Wedderburn block is always two-row.
  *
- * **Conditional on:** the empirical witness file
- * `he4-canonical-tr-m-block-fingerprint.witness.json` for the
- * within-stratum per-block ranking (`HasHe4DominantBlock`), while
- * the two-row stratum support (`ratio = 1`) holds unconditionally
- * under convention D (`z_D = q^3/(q^2+1)`, Wenzl level `r = 2`) by
- * `QOU.MassTheory.TwoRowCap.twoRow_share_eq_one_of_wenzl`
- * (specialized in the Lean sibling as
- * `he4_twoRow_share_eq_one_of_wenzl`; `bean qou-58w3`).  The class
- * `HasHe4TwoRowDominance` carries `ratio := 1` (`ratio_eq_one :
- * ratio = 1`) together with the implied `4/5 <= ratio <= 1` bounds,
- * retiring the superseded convention-C `866/1000` numeral.  The
- * companion `HasHe4DominantBlock` pins `[9, 3]` as the leading
- * non-trivial block alongside `[12]` as the largest block overall.
+ * The statement is a theorem and rests on no numerical input
+ * (`he4_trace_eq_two_row_sum`, `he4_weight_isUnit`). The ranking of the
+ * blocks inside the stratum is numerical and is not part of it.
  *
  * Used by:
  *   - rem:he4-magic-shell-fingerprint — physical interpretation
@@ -84,7 +77,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:he4-two-row-dominance",
   title:
-    "Two-row stratum carries $\\ge 80\\%$ of $\\mathrm{tr}_M(\\beta_{^4\\mathrm{He}})$ at $q_0$ (exactly $1$ empirically)",
+    "The two-row stratum carries the whole Markov trace $\\mathrm{tr}_M(\\beta_{^4\\mathrm{He}})$",
   uses: ["def:two-row-stratum", "def:atomic-braid"],
   proofs: ["prf:he4-two-row-dominance"],
   computation: {
@@ -94,7 +87,7 @@ export default proposition({
     status: "verified",
     requires: ["numpy", "scipy", "sympy", "mpmath"],
   },
-  lean: { ref: "qou:QOU.BraidKnot.He4TwoRowDominance.he4_twoRow_share_eq_one_of_wenzl" },
+  lean: { ref: "qou:QOU.BraidKnot.He4TwoRowDominance.he4_trace_eq_two_row_sum" },
   tags: [
     "he4",
     "doubly-magic",
@@ -103,9 +96,9 @@ export default proposition({
     "magic-shell",
     "su2-schur-weyl",
     "f1-fingerprint",
-    "verified-empirically",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The statement is now the exact theorem, for every element of $H_{12}(q)$, in place of the bound $\\ge 0.80$ at $q_0$ that was stated conditionally on the numerical fingerprint; the numerical table stays as an evaluation outside the proposition. Lean: `he4_trace_eq_two_row_sum` and `he4_weight_isUnit`, from `QOU.MassTheory.MarkovTraceClosedForm.markov_trace_eq_sum_rows_le`, which does not assume the form of the weights. Issue #17973." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([Canonical q-deformed Wedderburn-block weight $\\tilde w_\\lambda$ and named scalings (BW, LP for all $\\lambda$)](#prop:wedderburn-weight-canonical))" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **Proposition (conditional on [`he4-canonical-tr-m-block-fingerprint.witness.json`](../../../computations/he4-canonical-tr-m-block-fingerprint.witness.json)).**" },
     {

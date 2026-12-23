@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof",
-    "path": "folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/atom-word-mass-derivation-proof",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/atom-word-mass-derivation-proof"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
