@@ -29,15 +29,14 @@ $$
   2 C_2 = 2\,\bigl(N - \tfrac1N\bigr) + 2\,\bigl(P - \tfrac1N\bigr), \qquad\text{that is}\qquad
   2\,(C_2 - 2 C_F) = 2\,\bigl(P - \tfrac1N\bigr).
 $$
-The flip is $1$ on symmetric and $-1$ on antisymmetric tensors, which gives the two values. (If $2$ is not a unit in $R$,
-$C_2 - 2C_F$ means $P - \tfrac1N$.)
+Halve this. The flip is $1$ on symmetric and $-1$ on antisymmetric tensors, which gives the two values.
 
 *Item 3.* As $N \cdot 2 c_{\mathrm S} = N - 1$ and $N \cdot 2 c_{\mathrm A} = -(N + 1)$, the powers
 $q^{2 c_{\mathrm S}} = x^{N-1}$ and $q^{2 c_{\mathrm A}} = x^{-(N+1)}$ are defined. By the eigenvalues found in item 1,
 $\sigma^{\mathfrak{sl}}$ acts as $x^{-1} q = x^{N-1}$ on $\mathrm{Sym}^2_q V$ and as
 $-x^{-1} q^{-1} = -x^{-(N+1)}$ on $\Lambda^2_q V$.
 
-*Item 4.* The equation $-1 - \tfrac1N = -2\,(1 - \tfrac1N)$ says $\tfrac3N = 1$, that is $N = 3$.
+*Item 4.* After doubling, the equation $-1 - \tfrac1N = -2\,(1 - \tfrac1N)$ says $\tfrac3N = 1$, that is $N = 3$.
 
 *Item 5.* Number the generators from $0$, put $m = N - 1$, and let
 $Y_m = \sum_{w} (-q^{-1})^{\ell(w)} \sigma_w$ be the antisymmetriser of the first $N$ of $N + 1$ strands. The last strand
@@ -60,9 +59,12 @@ $Y_{m+1} = Y_m + \sum_j (-q^{-1})^{m-j+1}\, Y_m\, \sigma_m \cdots \sigma_j$. Tog
 $$
   Y_m L = Y_m + (q - q^{-1})\, q\, (Y_m - Y_{m+1}) = q^2\, Y_m - (q^2 - 1)\, Y_{m+1} .
 $$
-On $V^{\otimes (N+1)}$ every basis tensor repeats a letter, and $Y_{m+1}$ kills it: the letters can be sorted until the two
-equal ones are neighbours, where $\sigma_i$ acts as $q$ while $Y_{m+1} \sigma_i = -q^{-1} Y_{m+1}$; with
-$Y_{m+1} = Y'(1 - q^{-1} \sigma_i)$ the value is $0$. As $L$ commutes with $Y_m$, it acts on the image
+On $V^{\otimes (N+1)}$ every basis tensor repeats a letter, and $Y_{m+1}$ kills it. To see this, exchange neighbouring letters until the two
+equal ones are neighbours. Each exchange is $\sigma_i$ or $\sigma_i^{-1}$ applied to the tensor, and
+$Y_{m+1} \sigma_i^{\pm 1} = (-q^{\mp 1})\, Y_{m+1}$, so it changes the value of $Y_{m+1}$ only by a unit. On a tensor with equal
+letters at $i, i+1$ the generator $\sigma_i$ acts as $q$, and $Y_{m+1} = Y'(1 - q^{-1} \sigma_i)$ for some $Y'$, so the value is
+$0$. The element $L$ commutes with $\sigma_0, \dots, \sigma_{m-1}$, because a strand that goes around all the others does not
+see how they are braided; so it commutes with $Y_m$ and acts on the image
 $\Lambda^N_q V \otimes V$ of $Y_m$ as $q^2$. The word $L$ has $2N$ letters, so with $c\,\sigma_i$ in place of $\sigma_i$ the
 scalar is $c^{2N} q^2$.
 

@@ -312,6 +312,22 @@
         "reviewed_at": "2026-12-14T21:12:55.596Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:8 'cited; its Lean statement is pending' became 'a cited input'; .md:10,14 'machine-checked part' became 'part proved in full generality', and 'not formalised' became 'follow from the narrative argument of the proof'. The Scope note still separates the idempotent algebra, [3]_q != 0 and 9 = 8 + 1 (meson-octet-decomposition.lean:62 meson_octet_splitting) from dim ker e = 8 and the weight table, and irreducibility is still cited (fulton-harris1991). The agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "fe2510011bda",
+          "ts": "d5ee4222c4fb",
+          "lean": "0302bd8f2f3a",
+          "lean_statement": "a93e022e7964"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8da561658e3379617de33a7e10e1937e6d617ab4",
+        "evidence": "Items 1 to 4 against meson_octet, meson_octet_splitting and meson_octet_three. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed with optional notes only."
       }
     ]
   }
