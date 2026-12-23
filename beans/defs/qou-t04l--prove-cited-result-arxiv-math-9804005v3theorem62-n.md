@@ -2,7 +2,7 @@
 # qou-t04l
 $schema: bean/1.0.0
 title: Prove cited result arxiv-math-9804005v3#theorem:6.2 (no reference key) in Lean
-status: todo
+status: in-progress
 type: task
 tags:
     - cited-result
@@ -24,3 +24,7 @@ Statement as extracted (may be garbled by PDF extraction):
 - [ ] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+Claimed 2026-12-23 by thread "Complete the universe chapter, blocks A–M", https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW.
+
+Finding while fixing the statement: `dehom`, described as the derived tensor A ⊗^L_Ã R̃ ⊗^L_Ã A, gives a false theorem if taken literally. For A = k, Ã = k[t] and R̃ = k[t](-1)[1] it gives, after the shift [-1], k ⊕ k[1], which is not dualizing over k. The object meant in the source is the internal degree 0 part of R̃ after t is inverted on both sides, restricted to A^e. The new statement uses that.
