@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/pair-graph-regime-trichotomy",
-    "path": "folio/quantum-observable-universe/mass-theory/pair-graph-regime-trichotomy"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/pair-graph-regime-trichotomy",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/pair-graph-regime-trichotomy"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
