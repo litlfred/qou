@@ -14,24 +14,21 @@
   "kind": "theorem",
   "title": "Self-duality of the algebraic layer",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex"
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-aether-self-duality"
   ],
   "cites": [
-    "references/yekutieli2015",
     "references/kock2004",
-    "references/lorenz2011",
-    "references/yekutieli2010",
-    "references/yekutieli-zhang1999-auslander-dualizing"
+    "references/lorenz2011"
   ],
   "tags": [
     "self-duality",
     "frobenius",
-    "dualizing-complex"
+    "nakayama-automorphism"
   ],
-  "leanRef": "qou:QOU.FrobeniusSelfDuality.selfDual_bimodule",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.aether_self_duality",
   "text": "substrate-self-duality.md",
   "leanSource": "substrate-self-duality.lean",
   "provenance": "authored"
