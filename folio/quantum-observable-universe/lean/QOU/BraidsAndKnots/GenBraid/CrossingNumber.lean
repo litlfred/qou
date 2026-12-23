@@ -30,6 +30,20 @@ open QOU.SchurWeyl.HomflyMFW
 noncomputable def crossingNumber (c : LinkClass) : ℕ :=
   sInf {m | ∃ L : PolygonalLink ℝ (Fin 3 → ℝ), (⟦L⟧ : LinkClass) = c ∧ L.IsRegularProj ∧ L.doublePoints.ncard = m}
 
+/-- The skew picture of a braid word, with the middle vertices of the crossings at `3/4` in place of `1/2`, has the same closure. -/
+theorem deltaEquiv_skew {n : ℕ} (w : BraidWord n) : DeltaEquiv (closureLink w)
+    ((skewBraid w (3 / 4) (by norm_num) (by norm_num)).genClosure (skew_distinct (by norm_num) (by norm_num))) := by
+  have h := deltaEquiv_skew_path w (θ := fun t => 1 / 2 + t.1 / 4) (by fun_prop) (fun t => by linarith [t.2.1]) fun t => by linarith [t.2.2]
+  have e : ∀ B : GenBraid n (2 * w.length), B = geomBraid w → ∀ hB : B.Distinct, B.genClosure hB = closureLink w := by
+    rintro _ rfl hB; exact (closureLink_eq_genClosure w).symm
+  have e0 : ∀ (θ : ℝ) (a : 0 < θ) (b : θ < 1), θ = 1 / 2 → skewBraid w θ a b = geomBraid w := by
+    rintro _ a b rfl; exact skewBraid_half _ _
+  have e1 : ∀ (θ : ℝ) (a : 0 < θ) (b : θ < 1), θ = 3 / 4 → (skewBraid w θ a b).genClosure (skew_distinct a b) =
+      (skewBraid w (3 / 4) (by norm_num) (by norm_num)).genClosure (skew_distinct (by norm_num) (by norm_num)) := by
+    rintro _ a b rfl; rfl
+  rw [e _ (e0 _ _ _ (by norm_num)), e1 _ _ _ (by norm_num)] at h
+  exact h
+
 /-- The closure of a braid word has a regular projection with at most one double point for each letter. -/
 theorem exists_regular_closureLink {n : ℕ} (w : BraidWord n) : ∃ L : PolygonalLink ℝ (Fin 3 → ℝ),
     DeltaEquiv (closureLink w) L ∧ L.IsRegularProj ∧ L.doublePoints.ncard ≤ w.length := by

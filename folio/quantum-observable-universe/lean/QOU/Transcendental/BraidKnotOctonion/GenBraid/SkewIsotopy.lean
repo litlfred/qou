@@ -10,10 +10,10 @@ set_option autoImplicit false
 /-!
 # The skew picture of a braid word has the same closure
 
-`deltaEquiv_skew`: moving the middle vertices of the crossings from `1/2` to `3/4` is a braid isotopy, so the closures are
-Δ-equivalent.
+`deltaEquiv_skew_path`: when the middle vertices of the crossings move along a continuous path in `(0, 1)`, the closures at the two ends
+are Δ-equivalent.
 
-Archimedean step: T3 deltaEquiv_skew
+Archimedean step: T3 deltaEquiv_skew_path
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -22,27 +22,16 @@ namespace QOU.MathlibExt.PL.GeomBraid
 
 open QOU.BraidKnot
 
-theorem deltaEquiv_skew {n : ℕ} (w : BraidWord n) : DeltaEquiv (closureLink w)
-    ((skewBraid w (3 / 4) (by norm_num) (by norm_num)).genClosure (skew_distinct (by norm_num) (by norm_num))) := by
-  -- move the middle vertices from `1/2` to `3/4`
-  have h0 : ∀ t : unitInterval, (0 : ℝ) < 1 / 2 + t.1 / 4 := fun t => by linarith [t.2.1]
-  have h1 : ∀ t : unitInterval, 1 / 2 + t.1 / 4 < (1 : ℝ) := fun t => by linarith [t.2.2]
-  have h := GenBraid.deltaEquiv_of_isotopy (fun t => skewBraid w (1 / 2 + t.1 / 4) (h0 t) (h1 t))
+/-- **Moving the middle vertices of the crossings is a braid isotopy.** -/
+theorem deltaEquiv_skew_path {n : ℕ} (w : BraidWord n) {θ : unitInterval → ℝ} (hθ : Continuous θ) (h0 : ∀ t, 0 < θ t)
+    (h1 : ∀ t, θ t < 1) : DeltaEquiv ((skewBraid w (θ 0) (h0 0) (h1 0)).genClosure (skew_distinct (h0 0) (h1 0)))
+      ((skewBraid w (θ 1) (h0 1) (h1 1)).genClosure (skew_distinct (h0 1) (h1 1))) :=
+  GenBraid.deltaEquiv_of_isotopy (fun t => skewBraid w (θ t) (h0 t) (h1 t))
     (fun j => by
-      change Continuous fun t : unitInterval => ((j.val / 2 : ℕ) : ℝ) + (j.val % 2 : ℕ) * (1 / 2 + t.1 / 4)
+      change Continuous fun t : unitInterval => ((j.val / 2 : ℕ) : ℝ) + (j.val % 2 : ℕ) * θ t
       fun_prop)
     (fun p j => by
-      change Continuous fun t : unitInterval => (skewY w p (j.val / 2) ((j.val % 2 : ℕ) * (1 / 2 + t.1 / 4)), _)
+      change Continuous fun t : unitInterval => (skewY w p (j.val / 2) ((j.val % 2 : ℕ) * θ t), _)
       unfold skewY; fun_prop) (fun _ => rfl) (fun t => skew_distinct (h0 t) (h1 t))
-  have e : ∀ B : GenBraid n (2 * w.length), B = geomBraid w → ∀ hB : B.Distinct, B.genClosure hB = closureLink w := by
-    rintro _ rfl hB; exact (closureLink_eq_genClosure w).symm
-  have e0 : skewBraid w (1 / 2 + (0 : unitInterval).1 / 4) (h0 0) (h1 0) = geomBraid w := by
-    rw [← skewBraid_half (w := w) (by norm_num) (by norm_num)]
-    congr 1; norm_num
-  have e1 : ∀ (θ : ℝ) (a : 0 < θ) (b : θ < 1), θ = 3 / 4 → (skewBraid w θ a b).genClosure (skew_distinct a b) =
-      (skewBraid w (3 / 4) (by norm_num) (by norm_num)).genClosure (skew_distinct (by norm_num) (by norm_num)) := by
-    rintro _ a b rfl; rfl
-  rw [e _ e0, e1 _ _ _ (by norm_num)] at h
-  exact h
 
 end QOU.MathlibExt.PL.GeomBraid
