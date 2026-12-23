@@ -2,7 +2,7 @@
 # qou-hpwf
 $schema: bean/1.0.0
 title: Why does the short-model Δ_S match Q_β(n) when the 11-crossing production Δ misses by 21.5%?
-status: todo
+status: completed
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
@@ -134,3 +134,7 @@ Lean `QOU/Nuclear/ShortModelDeltaReadings.lean`, sorry-free, h = 2k, for the ful
 Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
 
 2026-12-23 11:36Z: merged as PR #18223 (issue #18222). Claim released (in-progress → todo); the open parts are in the result note above.
+
+
+## Summary of Changes
+Closed 2026-12-23 (thread "Complete the mass theory results, I–P"). Both parts of "Done when" are met. Which reading holds: 1 and 2 are refuted in Lean for the full-twist word (PR #18223), and by the preregistered probe on the 11-crossing words, so the match is a value of the short model at one q and nothing selects it. The restatement card was answered on 2026-12-22 10:39Z ("Restate on the full twist") and the block and its consumers are on the full twist on main (PRs #17216, #17272). The production gluon is tracked on qou-yrxx.

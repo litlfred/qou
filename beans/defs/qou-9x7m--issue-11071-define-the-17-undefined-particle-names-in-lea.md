@@ -48,3 +48,7 @@ Lean: define 17 particle names (issue #11071). Belongs to the Lean foundations w
 
 ## Claim 2026-12-23 12:50Z (thread "Complete the mass theory results, I–P")
 Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). Worked in the order b3sp, rqg9, 2k68, 9x7m.
+
+
+## Result 2026-12-23 (thread "Complete the mass theory results, I–P")
+Bonded light nuclei are defined as elements of the Hecke tower with the ruled cup-cap bond, any tree routing; the trace does not depend on the routing (`QOU/Nuclear/BondedNucleusElement.lean`). `CanonicalWeakIsospinFromBowtie` is gone from main (#11111). By owner ruling the graviton and the neutrino flavour stay open. Not covered: nuclei whose bonds close a cycle (the routing is then extra data). Branch claude/project-thread-e5cdx0-twelve, head ea294f81c5; owner card posted for the PR.

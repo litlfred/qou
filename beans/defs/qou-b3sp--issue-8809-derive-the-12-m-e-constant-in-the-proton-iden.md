@@ -47,3 +47,7 @@ Also tracks GitHub issue https://github.com/litlfred/qou/issues/12471 (#12471: R
 
 ## Claim 2026-12-23 12:50Z (thread "Complete the mass theory results, I–P")
 Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). Worked in the order b3sp, rqg9, 2k68, 9x7m.
+
+
+## Result 2026-12-23 (thread "Complete the mass theory results, I–P")
+The 12 is still a fitted input, and this is now a theorem about the attempts: a mass rule that is natural in the volume readout and vanishes at the zero readout forces the 12 term to be 0 (`QOU/MassTheory/ProtonConstantNoGo.lean`: `offset_eq_zero_of_rule`, `twelve_eq_zero_of_rule`). Every constant is equally consistent with the other premises (`existsUnique_offset`). A derivation therefore needs a premise that does not vanish with the volume. Not derived; the bean stays open. Branch claude/project-thread-e5cdx0-twelve, head ea294f81c5; owner card posted for the PR.
