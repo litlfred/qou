@@ -39,3 +39,5 @@ Checked by computer algebra: a point of 𝒞_t fixed by an involution is a flex 
 Two slips in the source, neither in the statement:
 - Remark 4.1 lists the Weierstrass points of 𝒞₃ as the points fixed by [x:y:z] ↦ [−x:y:z]. Those are not flexes. The 12 points are the orbit of [1:1:±i], fixed by the involutions that exchange two coordinates. Do not use the remark in the proof.
 - The parameter of Klein's quartic is printed as (3/2)(−1 ± 7i); it should be (3/2)(−1 ± √7 i). The doc comment in ReyesCaroccaWeierstrass.lean copies the misprint.
+
+Check of the Klein parameter: the degree-2 contravariant of 𝒞_t is 𝒞_m with m = 2t(t+6)/(t²+12). For Klein its square m(m(t)) returns t, which leaves t = 0, t = 2 or t² + 3t + 18 = 0, that is t = (3/2)(−1 ± √7 i).
