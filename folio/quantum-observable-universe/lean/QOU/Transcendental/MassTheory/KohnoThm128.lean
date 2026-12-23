@@ -59,16 +59,12 @@ The KZ representation is `KZHolonomy.kzBraidRep (permRepN) κ c` on `(ℂ^d)^{�
 * `kohnoTypeA` (`KohnoThm128/KohnoTypeAAll`) — **`KohnoTypeA d N` for every `d` and every number of
   strands**, with the conjugator `R Σ_w Ř(T_w) θ_κ(T_{w⁻¹})`, `R` the reversal of the basis.
 
-## Types B, C, D, over a foundation
+## Types B, C, D
 
-`JimboVectorData` carries `𝔤 ⊆ gl(W)` as the Lie algebra of a non-degenerate symmetric or
-skew form (`so` or `sp`, with the small-rank coincidences excluded), a basis and its trace-dual
-basis (so the Casimir `(ρ⊗ρ)(Ω) = Σ_a X_a ⊗ Y_a` is a *definition*), Jimbo's `Ř(x, q)` as a
-polynomial of degree `≤ 2` in `x` satisfying the spectral Yang–Baxter equation, `T(q)` its
-`x²`-coefficient, `T(1) = flip`, and Chevalley-type generators `e_i, f_i, h_i` generating `𝔤`.
-Mathlib has none of Jimbo's matrices or `U_q(𝔤)`. `KohnoBCD` states the theorem relative to it.
-The KZ transport along the half-turns is the solution of an explicit linear ODE, quantified over
-all solutions (they exist and are unique; not re-proved here).
+`KohnoThm128/KohnoBCD` states the theorem for `so(N)`, every `N`, and `sp(N)`, `N` even, with the
+Casimir of an arbitrary basis, arbitrary solutions of the KZ transport equation, and explicit
+operators for Jimbo's `Ř(x, q)`, `T(q)` and the generators of `U_q(𝔤)`. `KohnoThm128/KohnoSoProof`
+and `KohnoThm128/KohnoSpProof` prove it (`kohnoSo`, `kohnoSp`).
 
 ## Readings and source notes
 
@@ -76,8 +72,8 @@ all solutions (they exist and are unique; not re-proved here).
   terms of `λ` are illegible. In type A they are *derived* here in the corpus normalisation: the
   two-strand computation forces `q = e^{−2πiκ}` and the scalar `e^{2πiκ(1−1/d)}`
   (`kohnoTypeA_two`), i.e. `q = e^{−πiλ}` and scalar `q^{−(d−1)/d}` in Kohno's `λ`. In types
-  B, C, D the trace-form normalisation is not checked against the PDF, so `KohnoBCD` quantifies
-  over the constant `a` in `q = e^{aκ}` and over an analytic scalar with value `1` at `0`.
+  B, C, D they are computed for the trace form of the vector representation: `q = e^{πiκ}` and no
+  scalar (`KohnoThm128/KohnoBCD`).
 * **(1.2.9).** The placement of the `(1 − q²)` term (`α > β` vs `α < β`) is illegible; `α > β` is
   the reading under which `T(q)` commutes with Kohno's coproduct as printed (checked numerically
   for `d = 2, 3` before writing `KohnoUqTypeA`); with `α < β` it commutes with the opposite
@@ -161,101 +157,5 @@ lemma qK_zero : qK 0 = 1 := by simp [qK]
 noncomputable def U2 (d : ℕ) (κ : ℂ) : MatN d 1 :=
   1 + invol (qK κ) (Tsite (d := d) 1 0 (qK κ)) *
     (permRepN (R := ℂ) (d := d) (k := 2) (adjSwap (0 : Fin 1)))
-
-/-! ## Types B, C, D, over a foundation -/
-
-/-- **Jimbo's vector-representation data for a classical Lie algebra of type B, C or D**
-(foundation; Mathlib has no Jimbo R-matrices and no `U_q(𝔤)`):
-* `𝔤 = {X : Xᵀ J + J X = 0}` for a non-degenerate form `J` with `Jᵀ = ε J`: `so` (`ε = 1`,
-  `dim W ≥ 5`) or `sp` (`ε = −1`, `dim W ≥ 4`), excluding `so(3) ≅ sl₂`, `so(4)` (not simple);
-* a basis `X` of `𝔤` and its dual `Y` under `tr(XY)`, so `(ρ⊗ρ)(Ω) = Σ_a X_a ⊗ Y_a`;
-* Jimbo's `Ř(x, q) = Σ_{k ≤ 2} x^k R_k(q)` (degree `d = 2`), satisfying the spectral braid
-  (Yang–Baxter) relation on `W^{⊗3}`; `T(q) = R_2(q) = lim x^{-2} Ř(x, q)`, with `T(1)` the flip;
-* generators `e_i, f_i` of `𝔤` with weights `h_i` (`K_i = diag(s^{h_i})` in `U_q`, `s² = q`).
-The statement `KohnoBCD` is relative to any instance. -/
-structure JimboVectorData where
-  m : ℕ
-  J : Matrix (Fin m) (Fin m) ℂ
-  J_unit : IsUnit J
-  ε : ℂ
-  J_sym : Jᵀ = ε • J
-  type_cond : (ε = 1 ∧ 5 ≤ m) ∨ (ε = -1 ∧ 4 ≤ m)
-  r : ℕ
-  X : Fin r → Matrix (Fin m) (Fin m) ℂ
-  Y : Fin r → Matrix (Fin m) (Fin m) ℂ
-  X_mem : ∀ a, (X a)ᵀ * J + J * X a = 0
-  Y_mem : ∀ a, (Y a)ᵀ * J + J * Y a = 0
-  X_basis : LinearIndependent ℂ X ∧
-    ∀ Z : Matrix (Fin m) (Fin m) ℂ, Zᵀ * J + J * Z = 0 → Z ∈ Submodule.span ℂ (Set.range X)
-  dual : ∀ a b, trace (X a * Y b) = if a = b then 1 else 0
-  R : Fin 3 → ℂ → Matrix ((Fin m) × (Fin m)) ((Fin m) × (Fin m)) ℂ
-  ybe : ∀ x y q : ℂ,
-    let Rs := fun z => ∑ k : Fin 3, z ^ (k : ℕ) • R k q
-    embedPair (n := 3) 0 1 (Rs x) * embedPair 1 2 (Rs (x * y)) * embedPair 0 1 (Rs y) =
-      embedPair 1 2 (Rs y) * embedPair 0 1 (Rs (x * y)) * embedPair 1 2 (Rs x)
-  T_one : R 2 1 = Matrix.of fun a b => if a = (b.2, b.1) then 1 else 0
-  rk : ℕ
-  e : Fin rk → Matrix (Fin m) (Fin m) ℂ
-  f : Fin rk → Matrix (Fin m) (Fin m) ℂ
-  h : Fin rk → (Fin m) → ℤ
-  ef_bracket : ∀ i, e i * f i - f i * e i = Matrix.diagonal fun a => (h i a : ℂ)
-  ef_generate : ∀ Z : Matrix (Fin m) (Fin m) ℂ, Zᵀ * J + J * Z = 0 →
-    Z ∈ Algebra.adjoin ℂ (Set.range e ∪ Set.range f)
-
-
-namespace JimboVectorData
-
-variable (D : JimboVectorData)
-
-/-- The Casimir `(ρ⊗ρ)(Ω) = Σ_a X_a ⊗ Y_a` (trace form). -/
-noncomputable def casimir : Matrix ((Fin D.m) × (Fin D.m)) ((Fin D.m) × (Fin D.m)) ℂ :=
-  ∑ a, Matrix.kroneckerMap (· * ·) (D.X a) (D.Y a)
-
-/-- `T(q)`. -/
-def T (q : ℂ) : Matrix ((Fin D.m) × (Fin D.m)) ((Fin D.m) × (Fin D.m)) ℂ := D.R 2 q
-
-end JimboVectorData
-
-/-- The KZ coefficient along the half-turn `γ_j`:
-`κ Σ_{a,b} (γ'_a − γ'_b)/(γ_a − γ_b) Ω_{ab}` at time `t`. -/
-noncomputable def kzCoeffG (D : JimboVectorData) {N : ℕ} (κ : ℂ) (j : Fin N) (t : ℝ) :
-    Matrix (Fin (N + 1) → (Fin D.m)) (Fin (N + 1) → (Fin D.m)) ℂ :=
-  ∑ a, ∑ b, if a = b then 0 else
-    (κ * (genPath' j t a - genPath' j t b) / (genPath j t a - genPath j t b)) •
-      embedPair a b D.casimir
-
-/-- The place permutation of the sites `j, j+1` on `W^{⊗(N+1)}`. -/
-def flipSite (D : JimboVectorData) {N : ℕ} (j : Fin N) :
-    Matrix (Fin (N + 1) → (Fin D.m)) (Fin (N + 1) → (Fin D.m)) ℂ :=
-  Matrix.of fun a b => if b = a ∘ adjSwap j then 1 else 0
-
-/-- **Kohno, Thm 1.2.8, types B, C, D**, relative to the Jimbo data `D`: for every family of
-KZ transports `Usol κ j` along the half-turns (`Usol' = ω Usol`, `Usol(0) = 1`), the generator
-images `θ_κ(σ_j) = P_{j,j+1} Usol κ j 1` are simultaneously conjugate, by one `U(κ)` analytic and
-invertible near `κ = 0`, to `s(κ) T_{j,j+1}(e^{aκ})`, for some constant `a ≠ 0` and an analytic
-scalar `s` with `s(0) = 1`; and `T_{j,j+1}(q)` commutes with the multi-diagonal action of the
-`U_q(𝔤)` generators. Readings: module docstring.
-
-Cited result: kohno1987-aif#theorem:1.2.8 -/
-def KohnoBCD (D : JimboVectorData) (N : ℕ) : Prop :=
-  (∀ Usol : ℂ → Fin N → ℝ → Matrix (Fin (N + 1) → (Fin D.m)) (Fin (N + 1) → (Fin D.m)) ℂ,
-    (∀ κ j, Usol κ j 0 = 1 ∧
-      ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt (Usol κ j) (kzCoeffG D κ j t * Usol κ j t) t) →
-    ∃ a : ℂ, a ≠ 0 ∧ ∃ ε > 0, ∃ (s : ℂ → ℂ) (U : ℂ → Matrix (Fin (N + 1) → (Fin D.m))
-        (Fin (N + 1) → (Fin D.m)) ℂ),
-      AnalyticOnNhd ℂ s (Metric.ball 0 ε) ∧ s 0 = 1 ∧
-      AnalyticOnNhd ℂ U (Metric.ball 0 ε) ∧
-      ∀ κ ∈ Metric.ball (0 : ℂ) ε, IsUnit (U κ) ∧ ∀ j : Fin N,
-        U κ * (flipSite D j * Usol κ j 1) =
-          (s κ • embedPair j.castSucc j.succ (D.T (Complex.exp (a * κ)))) * U κ) ∧
-  (∀ (q σ : ℂ), σ ^ 2 = q → σ ≠ 0 → ∀ (i : Fin D.rk) (j : Fin N),
-    let K := Matrix.diagonal fun x => σ ^ (D.h i x)
-    let Ki := Matrix.diagonal fun x => σ⁻¹ ^ (D.h i x)
-    let Tj := embedPair (n := N + 1) j.castSucc j.succ (D.T q)
-    let site := fun (Z : Matrix (Fin D.m) (Fin D.m) ℂ) (k : Fin (N + 1)) =>
-      (Matrix.of fun (a b : Fin (N + 1) → (Fin D.m)) =>
-        ∏ l, (if l < k then K else if l = k then Z else Ki) (a l) (b l))
-    Commute Tj (∑ k, site (D.e i) k) ∧ Commute Tj (∑ k, site (D.f i) k) ∧
-      Commute Tj (Matrix.of fun (a b : Fin (N + 1) → (Fin D.m)) => ∏ l, K (a l) (b l)))
 
 end QOU.Mass.KohnoThm128

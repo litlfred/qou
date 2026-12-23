@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:rigid-dualizing-examples",
+  "kind": "theorem",
+  "title": "Two rigid dualizing complexes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2",
+    "papers/quantum-observable-universe/blocks/thm-dual-rigid-bimodule"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-rigid-dualizing-examples"
+  ],
+  "tags": [
+    "dualizing-complex",
+    "quantum-group",
+    "frobenius"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.rigid_dualizing_examples",
+  "text": "rigid-dualizing-examples.md",
+  "leanSource": "rigid-dualizing-examples.lean",
+  "provenance": "authored"
+}
