@@ -1,4 +1,4 @@
-import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -30,12 +30,13 @@ namespace QOU.Nuclear.VolumeRatioReciprocity
 
 section Reciprocity
 
-variable {R V W : Type*} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
+variable {R V W : Type*} [CommRing R]
 
-/-- The squared matrix element of `T` from `i` to `f` is that of its adjoint from `f` to `i`. -/
-theorem reciprocity (B : LinearMap.BilinForm R V) (B' : LinearMap.BilinForm R W)
-    (T : V →ₗ[R] W) (T' : W →ₗ[R] V) (hB : ∀ x y, B x y = B y x)
-    (hT : ∀ x y, B' (T x) y = B x (T' y)) (i : V) (f : W) :
+/-- The squared matrix element of `T` from `i` to `f` is that of its adjoint `T'` from `f` to `i`.
+Only the adjoint identity and the symmetry of the pairing on the initial states are used, so the
+pairings need not be linear. -/
+theorem reciprocity (B : V → V → R) (B' : W → W → R) (T : V → W) (T' : W → V)
+    (hB : ∀ x y, B x y = B y x) (hT : ∀ x y, B' (T x) y = B x (T' y)) (i : V) (f : W) :
     (B' (T i) f) ^ 2 = (B (T' f) i) ^ 2 := by
   rw [hT, hB]
 
