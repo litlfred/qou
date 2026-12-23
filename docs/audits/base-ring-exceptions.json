@@ -1068,9 +1068,9 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (15 errors; first: failed to synthesize Inv F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Core/MilnorK/Basic.lean": {
-   "field-class": 4,
-   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3)",
-   "reason": "Hand-reviewed 2026-12-23: the ring-level part (MilnorK2/K3 of a commutative ring, symbols, functoriality) is over CommRing; the field section needs a - 1 to be a unit for every a ≠ 1 ({a,-a} = 0, {a,a} = {-1,a}) and the Residue structure is a discrete valuation of a field with its residue field."
+   "field-class": 1,
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3); restated over CommRing 2026-12-23 (owner rule 07:17Z)",
+   "reason": "Hand-reviewed 2026-12-23: everything is over a commutative ring. Skew-symmetry, {a,a} = {a,-1} and the residue map K3(E) -> K2(k) need only the class NegSelf k ({a,-a} = 0 for every unit), which holds whenever 1 - a is a unit (sym2_neg_self_of_isUnit) and can fail in a ring with few units. The one field binder left is the instance NegSelf k for a field k."
   },
   "QOU/Core/MilnorK/BraidSymbol.lean": {
    "field-class": 1,
