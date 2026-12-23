@@ -10,4 +10,4 @@ parent: qou-pcit
 ---
 Owner direction, 2026-12-22 21:59Z, verbatim: "No exceptions. Do everything as general as possible".
 
-Issue #18329. prop:bring-cone-2i-action cited the lift of A5 to 2I and its real parts; rem:bring-kepler-small-stellated used 2I = SL(2, F_5). Proved: MathlibExt/BinaryIcosahedral{,Table}, QOU/BringsSurface/{BringConeTwoIAction, BringBraidIcosahedral}. Same pull request as qou-tcs1. Claimed by thread "Prove all temporarily approved results".
+Issue #18329. prop:bring-cone-2i-action cited the lift of A5 to 2I and its real parts; rem:bring-kepler-small-stellated used 2I = SL(2, F_5). Proved: MathlibExt/BinaryIcosahedral{,Table}, QOU/BringsSurface/{BringConeTwoIAction, BringBraidIcosahedral}, MathlibExt/BinaryIcosahedralSL. Same pull request as qou-tcs1. Claimed by thread "Prove all temporarily approved results".
