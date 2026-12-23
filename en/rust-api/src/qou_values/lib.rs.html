@@ -298,7 +298,7 @@
 <a href=#296 id=296 data-nosnippet>296</a>        <span class="kw">for _ in </span><span class="number">0</span>..<span class="number">10 </span>{
 <a href=#297 id=297 data-nosnippet>297</a>            last = <span class="prelude-val">Some</span>(math::vol_4_1_binary_split_certified(prec));
 <a href=#298 id=298 data-nosnippet>298</a>        }
-<a href=#299 id=299 data-nosnippet>299</a>        <span class="kw">let </span>avg_us = t0.elapsed().as_micros() <span class="kw">as </span>f64 / <span class="number">10.0</span>;
+<a href=#299 id=299 data-nosnippet>299</a>        <span class="kw">let </span>avg_us = t0.elapsed().as_micros() / <span class="number">10</span>;
 <a href=#300 id=300 data-nosnippet>300</a>        <span class="kw">let </span>(v41_bs, n_max, rem_num, rem_den) = last.unwrap();
 <a href=#301 id=301 data-nosnippet>301</a>
 <a href=#302 id=302 data-nosnippet>302</a>        <span class="comment">// Independent 1024-bit Clausen-zeta reference:
@@ -344,11 +344,11 @@
 <a href=#342 id=342 data-nosnippet>342</a>            bound_f.to_string_radix(<span class="number">10</span>, <span class="prelude-val">Some</span>(<span class="number">10</span>))
 <a href=#343 id=343 data-nosnippet>343</a>        );
 <a href=#344 id=344 data-nosnippet>344</a>
-<a href=#345 id=345 data-nosnippet>345</a>        <span class="comment">// 3. Speed target: &lt; 0.3 ms (300 us) at 250 dps in release builds (allow generous 2,000 us in debug)
-<a href=#346 id=346 data-nosnippet>346</a>        </span><span class="kw">let </span>limit_us = <span class="kw">if </span><span class="macro">cfg!</span>(debug_assertions) { <span class="number">5_000.0 </span>} <span class="kw">else </span>{ <span class="number">300.0 </span>};
+<a href=#345 id=345 data-nosnippet>345</a>        <span class="comment">// 3. Speed target: &lt; 0.3 ms (300 us) at 250 dps in release builds (allow generous 5,000 us in debug)
+<a href=#346 id=346 data-nosnippet>346</a>        </span><span class="kw">let </span>limit_us: u128 = <span class="kw">if </span><span class="macro">cfg!</span>(debug_assertions) { <span class="number">5_000 </span>} <span class="kw">else </span>{ <span class="number">300 </span>};
 <a href=#347 id=347 data-nosnippet>347</a>        <span class="macro">assert!</span>(
 <a href=#348 id=348 data-nosnippet>348</a>            avg_us &lt; limit_us,
-<a href=#349 id=349 data-nosnippet>349</a>            <span class="string">"Vol(4_1) 250-dps binary-splitting took {avg_us:.1} us &gt;= {limit_us:.1} us"
+<a href=#349 id=349 data-nosnippet>349</a>            <span class="string">"Vol(4_1) 250-dps binary-splitting took {avg_us} us &gt;= {limit_us} us"
 <a href=#350 id=350 data-nosnippet>350</a>        </span>);
 <a href=#351 id=351 data-nosnippet>351</a>
 <a href=#352 id=352 data-nosnippet>352</a>        <span class="comment">// 4. First-principles Lupas binary-splitting Catalan G matches MPFR Constant::Catalan to 250 dps &amp; bit-exact

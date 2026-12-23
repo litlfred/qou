@@ -130,9 +130,9 @@
 <a href=#128 id=128 data-nosnippet>128</a>    <span class="kw">let </span>r = solve_operator_selection_lp(<span class="kw-2">&amp;</span>t, <span class="kw-2">&amp;</span>g, <span class="kw-2">&amp;</span>n_target, <span class="kw-2">&amp;</span>m_bound, <span class="kw-2">&amp;</span>dual_tol, prec_bits);
 <a href=#129 id=129 data-nosnippet>129</a>
 <a href=#130 id=130 data-nosnippet>130</a>    <span class="prelude-val">Ok</span>(<span class="macro">json!</span>({
-<a href=#131 id=131 data-nosnippet>131</a>        <span class="string">"x_star"</span>: r.x_star.iter().map(to_f64).collect::&lt;Vec&lt;f64&gt;&gt;(),
+<a href=#131 id=131 data-nosnippet>131</a>        <span class="string">"x_star"</span>: r.x_star.iter().map(to_f64).collect::&lt;Vec&lt;<span class="kw">_</span>&gt;&gt;(),
 <a href=#132 id=132 data-nosnippet>132</a>        <span class="string">"y0_star"</span>: to_f64(<span class="kw-2">&amp;</span>r.y0_star),
-<a href=#133 id=133 data-nosnippet>133</a>        <span class="string">"y_star"</span>: r.y_star.iter().map(to_f64).collect::&lt;Vec&lt;f64&gt;&gt;(),
+<a href=#133 id=133 data-nosnippet>133</a>        <span class="string">"y_star"</span>: r.y_star.iter().map(to_f64).collect::&lt;Vec&lt;<span class="kw">_</span>&gt;&gt;(),
 <a href=#134 id=134 data-nosnippet>134</a>        <span class="string">"active_set"</span>: r.active_set,
 <a href=#135 id=135 data-nosnippet>135</a>        <span class="string">"primal_obj"</span>: to_f64(<span class="kw-2">&amp;</span>r.primal_obj),
 <a href=#136 id=136 data-nosnippet>136</a>        <span class="string">"dual_obj"</span>: to_f64(<span class="kw-2">&amp;</span>r.dual_obj),

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["default_prec","main"],"struct":["Batch","Job","JobResult","Output"]};
+window.SIDEBAR_ITEMS = {"fn":["default_prec","main"],"struct":["Batch","Job"]};

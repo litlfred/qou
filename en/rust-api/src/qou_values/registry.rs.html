@@ -1396,12 +1396,12 @@
 <a href=#1394 id=1394 data-nosnippet>1394</a>    </span><span class="kw">let </span>(jac, agree) = certified_jacobian(spec, ctx);
 <a href=#1395 id=1395 data-nosnippet>1395</a>    <span class="kw">let </span>[do_dme, do_dq, do_dmpi] = jac.map(|d| Float::with_val(prec, d));
 <a href=#1396 id=1396 data-nosnippet>1396</a>
-<a href=#1397 id=1397 data-nosnippet>1397</a>    <span class="comment">// Truncation floor 10^{-dps}
-<a href=#1398 id=1398 data-nosnippet>1398</a>    </span><span class="kw">let </span>trunc_floor = f_i64(prec, <span class="number">1</span>) / f_i64(prec, <span class="number">10</span>).pow(dps <span class="kw">as </span>u32);
+<a href=#1397 id=1397 data-nosnippet>1397</a>    <span class="comment">// Digit serialization floor 10^{-dps}
+<a href=#1398 id=1398 data-nosnippet>1398</a>    </span><span class="kw">let </span>digit_floor = f_i64(prec, <span class="number">1</span>) / f_i64(prec, <span class="number">10</span>).pow(dps <span class="kw">as </span>u32);
 <a href=#1399 id=1399 data-nosnippet>1399</a>    <span class="kw">let </span>var_pred: Float = Float::with_val(prec, <span class="kw-2">&amp;</span>do_dme * <span class="kw-2">&amp;</span>ctx.m_e_sigma_mev).pow(<span class="number">2</span>)
 <a href=#1400 id=1400 data-nosnippet>1400</a>        + Float::with_val(prec, <span class="kw-2">&amp;</span>do_dq * <span class="kw-2">&amp;</span>ctx.q0_proton_sigma).pow(<span class="number">2</span>)
 <a href=#1401 id=1401 data-nosnippet>1401</a>        + Float::with_val(prec, <span class="kw-2">&amp;</span>do_dmpi * <span class="kw-2">&amp;</span>ctx.m_pi_pm_sigma_mev).pow(<span class="number">2</span>)
-<a href=#1402 id=1402 data-nosnippet>1402</a>        + trunc_floor.pow(<span class="number">2</span>);
+<a href=#1402 id=1402 data-nosnippet>1402</a>        + digit_floor.pow(<span class="number">2</span>);
 <a href=#1403 id=1403 data-nosnippet>1403</a>    <span class="kw">let </span>sigma_pred = var_pred.sqrt();
 <a href=#1404 id=1404 data-nosnippet>1404</a>
 <a href=#1405 id=1405 data-nosnippet>1405</a>    <span class="kw">let </span>delta_mu_pin_on_hold = ctx.q0_muon_opt.as_ref().map(|q_mu| {

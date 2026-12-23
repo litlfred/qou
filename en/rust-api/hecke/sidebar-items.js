@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["Cmd","SchemaKind"],"fn":["exec_legacy","main"],"struct":["Cli"]};
+window.SIDEBAR_ITEMS = {"enum":["Cmd","SchemaKind"],"fn":["exec_legacy","main","parse_decimal_to_gram_q"],"struct":["Cli"]};

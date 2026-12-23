@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["build_block_matrix","dense_dense_mul","invert_matrix","main","print_matrix","registry","sparse_to_dense"]};
+window.SIDEBAR_ITEMS = {"constant":["MPFR_DPS","MPFR_PREC"],"fn":["build_block_matrix","main","print_matrix","registry"]};

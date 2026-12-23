@@ -824,8 +824,8 @@
    "provenance": {
     "file": "computations/alpha-em-no-pi-correction-probe.witness.json",
     "path": "data.correction_alpha_over_4pi",
-    "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
-    "scriptHash": "bdb0c8bc49d5"
+    "commitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
+    "scriptHash": "82ee1d17e78b"
    }
   },
   {
@@ -2131,12 +2131,12 @@
     "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
    ],
    "formatted": "0.2815",
-   "value": "0.281508992937936",
+   "value": "0.2815089929379356203592506",
    "provenance": {
     "file": "computations/markov-free-energy-qvalues.witness.json",
     "path": "decays.0.dF",
-    "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
-    "scriptHash": "0ebfd63dc896"
+    "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+    "scriptHash": "5ede4680676f"
    }
   },
   {
@@ -2147,12 +2147,12 @@
     "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
    ],
    "formatted": "-0.6149",
-   "value": "-0.61488598392682",
+   "value": "-0.6148859839268201470686635",
    "provenance": {
     "file": "computations/markov-free-energy-qvalues.witness.json",
     "path": "decays.0.Phi_dau",
-    "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
-    "scriptHash": "0ebfd63dc896"
+    "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+    "scriptHash": "5ede4680676f"
    }
   },
   {
@@ -2163,12 +2163,12 @@
     "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
    ],
    "formatted": "-0.8964",
-   "value": "-0.896394976864756",
+   "value": "-0.8963949768647557674279141",
    "provenance": {
     "file": "computations/markov-free-energy-qvalues.witness.json",
     "path": "decays.0.Phi_par",
-    "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
-    "scriptHash": "0ebfd63dc896"
+    "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+    "scriptHash": "5ede4680676f"
    }
   },
   {

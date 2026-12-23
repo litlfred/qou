@@ -698,9 +698,9 @@
 <a href=#696 id=696 data-nosnippet>696</a>        <span class="kw">let </span>one = FreeAlg::&lt;usize, L&gt;::one();
 <a href=#697 id=697 data-nosnippet>697</a>
 <a href=#698 id=698 data-nosnippet>698</a>        <span class="comment">// 1. Quadratic and braid relations map to 0 in TL_3(q + q^-1):
-<a href=#699 id=699 data-nosnippet>699</a>        </span><span class="kw">let </span>quad = <span class="kw-2">&amp;</span>(<span class="kw-2">&amp;</span>s0 * <span class="kw-2">&amp;</span>s0) - <span class="kw-2">&amp;</span>(<span class="kw-2">&amp;</span>s0.scale(<span class="kw-2">&amp;</span>h) + <span class="kw-2">&amp;</span>one);
+<a href=#699 id=699 data-nosnippet>699</a>        </span><span class="kw">let </span>hecke_rel = <span class="kw-2">&amp;</span>(<span class="kw-2">&amp;</span>s0 * <span class="kw-2">&amp;</span>s0) - <span class="kw-2">&amp;</span>(<span class="kw-2">&amp;</span>s0.scale(<span class="kw-2">&amp;</span>h) + <span class="kw-2">&amp;</span>one);
 <a href=#700 id=700 data-nosnippet>700</a>        <span class="kw">let </span>braid = <span class="kw-2">&amp;</span>(<span class="kw-2">&amp;</span>(<span class="kw-2">&amp;</span>s1 * <span class="kw-2">&amp;</span>s0) * <span class="kw-2">&amp;</span>s1) - <span class="kw-2">&amp;</span>(<span class="kw-2">&amp;</span>(<span class="kw-2">&amp;</span>s0 * <span class="kw-2">&amp;</span>s1) * <span class="kw-2">&amp;</span>s0);
-<a href=#701 id=701 data-nosnippet>701</a>        <span class="macro">assert!</span>(tl3.reduce(<span class="kw-2">&amp;</span>quad).is_zero());
+<a href=#701 id=701 data-nosnippet>701</a>        <span class="macro">assert!</span>(tl3.reduce(<span class="kw-2">&amp;</span>hecke_rel).is_zero());
 <a href=#702 id=702 data-nosnippet>702</a>        <span class="macro">assert!</span>(tl3.reduce(<span class="kw-2">&amp;</span>braid).is_zero());
 <a href=#703 id=703 data-nosnippet>703</a>
 <a href=#704 id=704 data-nosnippet>704</a>        <span class="comment">// 2. Factoring through BokutShiaoHecke agrees with direct TL reduction:

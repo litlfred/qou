@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1650,
+      "count": 1641,
       "unit": "open beans"
     }
   },
@@ -5546,14 +5546,14 @@
     {
       "id": "hkmt",
       "title": "BWH-1: the root-of-unity Hecke/TL quotient is a modular tensor category (S,T from Markov trace)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-02T09:20:00Z",
-      "updatedAt": "2026-12-18T00:00:00Z",
+      "updatedAt": "2026-12-23T08:25:00Z",
       "preview": "Parent: rtep. TIER: ACHIEVABLE INCREMENTALLY. Formalize the Hecke/Temperley-Lieb side AS a modular\ncategory: simple objects = Hecke blocks λ, qDim = the corpus d_q (Markov-trace/Hoefsmit, already in\nQOU.HeckeAlgebra.MarkovTrace / Hoefsmit), twist θ_λ=q^{2c(λ)} (KeystoneModularTwist.theta, proved),\nS-matrix from the double-braiding trace. Prove the modular-data relations we can (S_{0λ}=d_λ/D done;\n",
       "file": "beans/defs/hkmt--hecke-category-as-modular-tensor-category.md",
       "page": "hkmt/"
@@ -17044,7 +17044,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-29T02:13:12Z",
-      "updatedAt": "2026-12-22T19:28:14Z",
+      "updatedAt": "2026-12-23T08:23:00Z",
       "preview": "---\n\n## A commit from this bean's own drain STRIPPED a q0 stamp (found 2026-09-04, session on qou-y98b)\n\n`9c2058f0bd` (*\\\"drain(qou-3f7a): q0 drift NEW 10 -> 5\\\"*) removed **both**\n`q0Anchor` and `q0Value` from `computations/chi-neutron-h3.witness.json`,\nleaving it unstamped. It is now a NEW entry on the sibling\n**q0-anchor refill ratchet** (`computations/audits/q0_anchor_ratchet.py`).\n\n**Net effe",
       "file": "beans/defs/qou-3f7a--fix-the-two-red-q0-gates-anchor-flip-value-drift-r.md",
       "page": "qou-3f7a/"
@@ -20490,7 +20490,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:10:15Z",
-      "updatedAt": "2026-12-23T07:16:07Z",
+      "updatedAt": "2026-12-23T08:16:25Z",
       "preview": "Size M. Owner ruling 2026-10-04 (decision 11): QA sidecars use cat-harness qa-reports. README markers via readme:sync:check. Audit 786 .tex tables vs 444 table blocks and REPORT tables that exist only in .tex; never drop content.\n\nOwner hard rule: no math or physics content is changed. Every story ends with a parity check: block, chapter and .lean counts unchanged, statements byte-identical by has",
       "file": "beans/defs/qou-4rhu--s3-conform-to-the-folio-init-layout-qa-results-to.md",
       "page": "qou-4rhu/"
@@ -28143,7 +28143,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T04:16:27Z",
-      "updatedAt": "2026-12-15T16:00:00Z",
+      "updatedAt": "2026-12-23T07:40:00Z",
       "preview": "2026-12-13: step 1 done: OqMatDefs.lean (O_q(M_n) FRT quotient, relations, lift). Next: qdet for n=3, O_q(SL3), spanning by ordered monomials, then independence via a representation.\n\n2026-12-13 queued from Peter-Weyl thread: class SU3FundamentalWeights (w_{j+1}/w_j = q^2, h(u_ij S(u_kl)) = delta_il delta_jk w_j) as a named Conditional hypothesis; derive ratio from S^2(u_ij)=q^{2(i-j)}u_ij plus mo",
       "file": "beans/defs/qou-7l5v--o-qsl3-minimal-definition-pbw-normal-form-in-lean.md",
       "page": "qou-7l5v/"
@@ -29640,7 +29640,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:54:30Z",
-      "updatedAt": "2026-12-23T04:44:00Z",
+      "updatedAt": "2026-12-23T07:52:00Z",
       "preview": "Owner directive, restated: NO FLOAT64. Branch claude/anchor-followups-2026-08-08.\n\n## Why this was not caught before\n\n`computations/f64_into_mpmath_audit.py` reports **LAUNDERED — none**, and that\nreading was used as assurance (a \"117 -> 0\" sweep earlier this session). Its\nLAUNDERED tier is defined as `mpf(str(<f64 const>))` ONLY. It therefore misses\nevery other way an f64 enters a high-precision ",
       "file": "beans/defs/qou-840k--excise-float64-222-float-casts-of-q-derived-consta.md",
       "page": "qou-840k/"
@@ -33471,7 +33471,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-23T20:55:54Z",
-      "updatedAt": "2026-12-23T07:26:00Z",
+      "updatedAt": "2026-12-23T08:23:00Z",
       "preview": "Actionable GitHub Issues cluster (`4` open issues on `litlfred/qou`).\n\n### Resolution & Closure Protocol\n- Do NOT close any GitHub issue on partial progress (`Part of #...`); only close once 100% of stated deliverables have merged to `origin/main` with exact PR + commit SHA citations.\n- **Special Guard on `#9154`:** Do NOT close `#9154` until BOTH Bilson-Thompson–Hackett–Kauffman 2009 `references.",
       "file": "beans/defs/qou-9f1c--issues-cluster-1-precision-gates-codata-2022-pin-r.md",
       "page": "qou-9f1c/"
@@ -37062,14 +37062,14 @@
     {
       "id": "qou-ah50",
       "title": "[SKILLS2 S11] Upstream the generic deltas",
-      "status": "todo",
+      "status": "in-progress",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-7vh1",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:51Z",
-      "updatedAt": "2026-12-15T13:00:00Z",
+      "updatedAt": "2026-12-23T08:15:28Z",
       "preview": "From the SKILLS2 migration analysis (2026-10-04), story S11. Full report: docs/audits/2026-10-04-workplan-and-migration/SKILLS2_report.md.\n\n3. S11 Upstream the generic deltas. Covers 8 diverged skills, 3 missing skills and `lean-infra-rule`; PRs go to ch, core and sci. Done when: every hunk is either upstreamed or listed as qou residue, and nothing of the qou residue is lost (diff parity). Size L.",
       "file": "beans/defs/qou-ah50--skills2-s11-3-s11-upstream-the-generic-deltas-cove.md",
       "page": "qou-ah50/"
@@ -42484,14 +42484,14 @@
     {
       "id": "qou-c1fz",
       "title": "CAL-3 dataset: AME-2020 vs CODATA-2022",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-2002",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:10:19Z",
-      "updatedAt": "2026-12-23T07:03:32Z",
+      "updatedAt": "2026-12-23T07:54:02Z",
       "preview": "Extracted 2026-10-04 from the prose of session log `qou-vyvt` (work had no bean).\n\n## 2026-11-16 — verification assertion & dataset diagnostics wired (PR #8146)\n\nAdded `cal3_q_beta_dataset_diagnostics()` and `assert_cal3_q_beta_dataset_consistent()` (plus `__main__` self-test and `M_N_MINUS_P_MEV` exports in `__all__`/`summary()`) in `computations/codata_2022_source.py` (and synced `qou-mass/src/q",
       "file": "beans/defs/qou-c1fz--cal-3-dataset-ame-2020-vs-codata-2022.md",
       "page": "qou-c1fz/"
@@ -43146,14 +43146,14 @@
     {
       "id": "qou-ca27",
       "title": "cable-cut-rank producer times out at 600 s",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-agvb",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T21:40:00Z",
-      "updatedAt": "2026-12-23T07:03:00Z",
+      "updatedAt": "2026-12-23T08:02:00Z",
       "preview": "computations/probes/cable_cut_rank/cable_cut_rank_probe.py is still running at 600 s and has written only 27 of the 33 rows. Find the slow case, then make it faster or give it a resumable run.\n\nFound while tracing moved values for qou-agvb; details are in /mnt/project-files/moved-results-2026-12-22/README.md (section 3). Do not refresh the witness until the producer is fixed.\n\n## 2026-12-22 21:50Z",
       "file": "beans/defs/qou-ca27--cable-cut-rank-times-out.md",
       "page": "qou-ca27/"
@@ -43990,14 +43990,14 @@
     {
       "id": "qou-cgbd",
       "title": "CONSISTENCY: pick CODATA-2022 or AME per quantity in compute and stop mixing",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-2002",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T06:53:56Z",
-      "updatedAt": "2026-12-23T07:03:32Z",
+      "updatedAt": "2026-12-23T07:54:02Z",
       "preview": "## Why this matters, measured 2026-08-30\n\nOwner instruction: *\"be consistent in use of CODATA 2022 vs AME data in\ncompute. don't mix.\"*\n\nThe corpus carries BOTH, deliberately and documented:\n\n  codata_2022_source.py lists  (1) CODATA-2022 direct  m_n = 939.56542194(48)\n                               (2) AME-derived         m_n = 939.56542179\n  qou_substrate.constants.M_N_MEV carries (2), with the ",
       "file": "beans/defs/qou-cgbd--consistency-pick-codata-2022-or-ame-per-quantity-i.md",
       "page": "qou-cgbd/"
@@ -45143,6 +45143,21 @@
       "preview": "Independent proof-narrative-lean-equiv review, 2026-12-07 (epic qou-lfe3), recorded in folio/quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin.qa.json.\n\nFinding: disagree: ComplexifiedCartanModularDoubleHitchinBridge.lean:229 'abbrev BringUnitTangentH1 := (Fin 8 -> Z) x ZMod 6' builds the H1 claim into a definition, so the exactness (:250-279) is trivial; items ",
       "file": "beans/defs/qou-crbo--fix-agreement-disagree-complexified-cartan-modular.md",
       "page": "qou-crbo/"
+    },
+    {
+      "id": "qou-crg1",
+      "title": "Foth–Leitner, Jordan form, Specht and Springer proofs over commutative rings",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T08:45:00Z",
+      "updatedAt": "2026-12-23T08:45:00Z",
+      "preview": "Owner, 2026-12-23T07:17:13Z: \"If a proof is over a field, reprove COMMRING r\". Issue https://github.com/litlfred/qou/issues/18160, part of https://github.com/litlfred/qou/issues/18078.\n\nFiles: `folio/fothleitner2003-quaternionic-flags/lean/`, and in `HeckeTemperleyLieb/`: NilpotentOverRing, FreeFlag, HyperplaneCount, StrictFlagCount, StrictFlagDominance, NilpotentJordanType, SpechtClassification, ",
+      "file": "beans/defs/qou-crg1--commutative-ring-versions-foth-specht-springer.md",
+      "page": "qou-crg1/"
     },
     {
       "id": "qou-crwk",
@@ -50501,7 +50516,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T06:36:06Z",
-      "updatedAt": "2026-12-23T06:59:37Z",
+      "updatedAt": "2026-12-23T08:25:20Z",
       "preview": "arXiv:1103.3475 is cited for the star-triangle move. Theorem 3.1, Lemma 3.2 and the Section 5 examples had no Lean proof.\n\n## Done when\nTheorem 3.1, Lemma 3.2 and the Section 5 results are proved in Lean in the generality in which they hold, and the\nlibrary rows say so.\n\n2026-12-23: branch `claude/electrical-lie-algebra-2026-12-23` (thread \"Clear stalled milestone items, part 1\",\nhttps://claude.ai",
       "file": "beans/defs/qou-elie--prove-lam-pylyavskyy-electrical-lie-algebra.md",
       "page": "qou-elie/"
@@ -52423,14 +52438,14 @@
     {
       "id": "qou-fccg",
       "title": "Prove that the cubic lattice Green functions are squares of Heun functions (Guttmann 2010, eq. 20-23)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-fpjy",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T04:30:02Z",
-      "updatedAt": "2026-12-23T04:30:02Z",
+      "updatedAt": "2026-12-23T07:56:03Z",
       "preview": "Library: arxiv-1004.1435v1, equation 22 (and 20, 21, 23 of the same section).\n\n## Done when\nEach is a Lean theorem with standard axioms only, as general as it holds, and the library entry points to it.\n\n2026-12-23: PROVED on branch `claude/fcc-green-heun-2026-12-23` (thread \"Clear stalled milestone items, part 1\",\nhttps://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).\n- `QOU/MathlibExt/Heun/`: ",
       "file": "beans/defs/qou-fccg--prove-the-cubic-lattice-green-functions-are-heun-squares.md",
       "page": "qou-fccg/"
@@ -53192,14 +53207,14 @@
     {
       "id": "qou-flwd",
       "title": "Prove Freedman-Larsen-Wang 2002 Theorem 0.1 in Lean: the braid group is dense in the product of the SU(W_lambda), with Solovay-Kitaev word lengths",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pddf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T04:50:00Z",
-      "updatedAt": "2026-12-23T04:50:00Z",
+      "updatedAt": "2026-12-23T08:25:00Z",
       "preview": "Claimed by thread \"Prove cited information and knot results in Lean\". Block prop:flw-jones-wenzl-density, items 1 to 3.\n\nRoute: (1) the path model of Temperley-Lieb over a commutative ring, one block for each end vertex; (2) a linear space of operators that is closed under brackets and under e X (delta - e), and that contains the off-diagonal units on three strands, contains them on every number o",
       "file": "beans/defs/qou-flwd--prove-freedman-larsen-wang-density.md",
       "page": "qou-flwd/"
@@ -55924,7 +55939,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:55Z",
-      "updatedAt": "2026-12-23T07:16:07Z",
+      "updatedAt": "2026-12-23T08:09:35Z",
       "preview": "From the CONTENT migration analysis (2026-10-04), story C3. Full report: docs/audits/2026-10-04-workplan-and-migration/CONTENT_report.md.\n\n3. C3 (platform, cat-harness): `computation.consumers`, and nested unknown-field reporting (S; none). - Done when: `tsc` over qou shows 0 TS2353; a test shows a nested unknown field is warned about; P-C holds with 0 qou edits.\n\nOwner hard rule: no math or physi",
       "file": "beans/defs/qou-ghum--content-c3-3-c3-platform-cat-harness-computationco.md",
       "page": "qou-ghum/"
@@ -65287,7 +65302,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T03:35:00Z",
-      "updatedAt": "2026-12-23T04:30:11Z",
+      "updatedAt": "2026-12-23T07:56:03Z",
       "preview": "Library: s0273-0979-1985-15304-2. A braid in the kernel of the Jones representation at t = e^(2 pi i/k), k > 3, has the\nleast number of strands for its closure (8); the same for words whose exponents have a common divisor (9); the trace\ninvariant detects the kernel at roots of unity (10) and at transcendental t (11).\n\n## Done when\nEach is a Lean theorem with standard axioms only, as general as it ",
       "file": "beans/defs/qou-jnk8.md",
       "page": "qou-jnk8/"
@@ -67982,6 +67997,21 @@
       "preview": "2026-12-23 03:55Z: proved in Lean (`MathlibExt.ArnoldSphere.arnold_sphere`) for every positive C^1 volume form and every field with a C^2 potential: existence of the flow, the orbit of the pole is null, L^1 convergence of the normalised linking integrals as S and T go to infinity independently, integral of the limit = helicity for every C^2 potential. `exists_int_chartOrbit`: the linking integrals",
       "file": "beans/defs/qou-khl3--arnold-theorem-on-the-3-sphere-lean-proof.md",
       "page": "qou-khl3/"
+    },
+    {
+      "id": "qou-khl4",
+      "title": "Drain the 33 transcendental-per-theorem baseline entries of the helicity and linking proofs",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-khl1",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T07:40:00Z",
+      "updatedAt": "2026-12-23T07:40:00Z",
+      "preview": "https://github.com/litlfred/qou/pull/18068 raises `docs/audits/transcendental-per-theorem-baseline.json` by 33 files with 353 statements in `QOU/Transcendental/MathlibExt/{AsymptoticLinking,GaussLinking,ArnoldSphere}/`. litlfred accepted them unsplit on a card (DR-2072, 2026-12-23). Admits are temporary (owner, 2026-12-19), so this bean drains them.\n\nHow to drain: move each statement that is algeb",
+      "file": "beans/defs/qou-khl4--drain-transcendental-baseline-helicity-linking.md",
+      "page": "qou-khl4/"
     },
     {
       "id": "qou-khmj",
@@ -71540,14 +71570,14 @@
     {
       "id": "qou-lrbl",
       "title": "Library rows that lag behind their Lean proofs, and the helicity bound of DeTurck-Gluck on S3 and H3",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-fpjy",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T04:44:03Z",
-      "updatedAt": "2026-12-23T04:55:07Z",
+      "updatedAt": "2026-12-23T07:56:03Z",
       "preview": "On main, 25 rows of `library/*/candidates.json` said unformalized or stated while a Lean docstring cited them as proved.\n\n## Done when\nEach row states what Lean proves and what it does not, after reading the Lean statement against the source.\n\n2026-12-23: branch `claude/library-rows-behind-lean-2026-12-23` (thread \"Clear stalled milestone items, part 1\",\nhttps://claude.ai/code/session_01Qmmkt7PMZN",
       "file": "beans/defs/qou-lrbl--set-library-rows-behind-their-lean-proofs.md",
       "page": "qou-lrbl/"
@@ -73628,14 +73658,14 @@
     {
       "id": "qou-mece",
       "title": "multi-level-jet-sum producer prints nan for every B_pred",
-      "status": "todo",
+      "status": "in-progress",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-agvb",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T21:40:00Z",
-      "updatedAt": "2026-12-22T21:40:00Z",
+      "updatedAt": "2026-12-23T08:13:48Z",
       "preview": "computations/multi_level_jet_sum.py on main prints B_pred = nan and |Δm/m| = nan for all ten atoms, and says 'Jet-level multi-level summation is STUBBED'. The committed witness still holds the old finite values. The paper sim block sim:multi-level-jet-sum (mass-theory/multi-level-jet-sum-sim) shows this output. Find where the nan comes from, fix it, then refresh the witness and the sim text.\n\nFoun",
       "file": "beans/defs/qou-mece--multi-level-jet-sum-b-pred-is-nan.md",
       "page": "qou-mece/"
@@ -79378,14 +79408,14 @@
     {
       "id": "qou-o0z5",
       "title": "[SKILLS2 S12] Write the 21 qou overlays",
-      "status": "todo",
+      "status": "in-progress",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-7vh1",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:51Z",
-      "updatedAt": "2026-12-15T13:00:00Z",
+      "updatedAt": "2026-12-23T07:50:50Z",
       "preview": "From the SKILLS2 migration analysis (2026-10-04), story S12. Full report: docs/audits/2026-10-04-workplan-and-migration/SKILLS2_report.md.\n\n4. S12 Write the 21 qou overlays. Each becomes `qou/<name>` with a base pointer, holding only qou data and examples. Done when: the union of base and overlay covers every line of the old qou copy (a line-coverage check), with zero math text changed. Size L. De",
       "file": "beans/defs/qou-o0z5--skills2-s12-4-s12-write-the-21-qou-overlays-each-b.md",
       "page": "qou-o0z5/"
@@ -82301,14 +82331,14 @@
     {
       "id": "qou-p2jv",
       "title": "[CONTENT C8] folio/pipeline → Tools",
-      "status": "todo",
+      "status": "in-progress",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-k3er",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:57Z",
-      "updatedAt": "2026-12-15T13:00:00Z",
+      "updatedAt": "2026-12-23T08:16:25Z",
       "preview": "From the CONTENT migration analysis (2026-10-04), story C8. Full report: docs/audits/2026-10-04-workplan-and-migration/CONTENT_report.md.\n\n8. C8: `folio/pipeline` → Tools (M; coordinate with TOOLS). - Diff the 3 forks and upstream them; declare 26 Tool and test nodes. - Done when: each script resolves as a Tool node; the math scripts are byte-identical; P-C holds.\n\nOwner hard rule: no math or phys",
       "file": "beans/defs/qou-p2jv--content-c8-8-c8-foliopipeline-tools-m-coordinate-w.md",
       "page": "qou-p2jv/"
@@ -84684,14 +84714,14 @@
     {
       "id": "qou-ptpv",
       "title": "The cited-result audit counts 25 partly proved results as proved",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T22:55:00Z",
-      "updatedAt": "2026-12-22T22:55:00Z",
+      "updatedAt": "2026-12-23T07:45:00Z",
       "preview": "`cited-result-audit.py` counts a cited result as proved when any theorem carries its `Cited result:` line. On main of 2026-12-22, 25 of 41 such results are special cases, one part, or conditional. The list, with what each lacks: /mnt/project-files/milestone-drain-2026-12-22/round5/library-links/partly-proved-but-counted-proved.md\n\nWaits for the owner's card on how to mark a partial proof. No docst",
       "file": "beans/defs/qou-ptpv--audit-counts-partial-proofs-as-proved.md",
       "page": "qou-ptpv/"
@@ -84826,7 +84856,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T20:25:00Z",
-      "updatedAt": "2026-12-23T05:37:06Z",
+      "updatedAt": "2026-12-23T08:15:28Z",
       "preview": "Issue #17614. Every full-site preview fails after more than an hour of runner time: `stage-local.ts` (cat-harness-tools) refuses a preview over 200 MB and they store 224 to 244 MB (runs 51132758757, 51137690795, 51137667719, 51134495764). Two slim previews on gh-pages already measure 189 MB and 195 MB.\n\n## qou side (thread \"Clear the stabilization platform chores\", in PR #17535)\n`scripts/site-prev",
       "file": "beans/defs/qou-pv2m--full-site-previews-refused-over-200-mb.md",
       "page": "qou-pv2m/"
@@ -87148,14 +87178,14 @@
     {
       "id": "qou-qerc",
       "title": "Prove q-Ehrhart reciprocity and the Newton polygon conjecture of Chapoton in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-fpjy",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T02:28:00Z",
-      "updatedAt": "2026-12-23T03:05:25Z",
+      "updatedAt": "2026-12-23T07:56:03Z",
       "preview": "Claimed by thread \"Clear stalled milestone items, part 1\" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), branch claude/q-ehrhart-reciprocity-2026-12-23. Proved: every result of Beck and Kunze (arxiv-2505.22900v2; Theorem 9 and Corollaries 6 and 10 are corrected), Chapoton's Theorem 2.5 and Conjecture 4.3 (arxiv-1301.1844v2), Kim and Song's Theorem 2.5 and Conjecture 1.2 (arxiv-1704.056",
       "file": "beans/defs/qou-qerc.md",
       "page": "qou-qerc/"
@@ -92486,7 +92516,7 @@
     {
       "id": "qou-s4mk",
       "title": "Derive hw (tau mod h is the S_4 Markov trace) in HeckeTraceCommutator from Markov axioms",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "",
@@ -92931,7 +92961,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-13T13:19:30Z",
-      "updatedAt": "2026-12-23T07:13:00Z",
+      "updatedAt": "2026-12-23T08:01:00Z",
       "preview": "Measured 2026-09-13 after three consecutive drain targets (`r5-full-canonical-knot-solver`,\n`binding_k_solver`, `pn-alpha-lp-dual`) all hit a solver or matrix wall rather\nthan a fixable cast. That was starting to read as \"the backlog is mostly\nundrainable\". **At the population level it is not**, and the sample was biased:\nthose three are the LARGEST entries, and size correlates with having a solve",
       "file": "beans/defs/qou-sa14--raw-float64-backlog-triaged-by-what-draining-would.md",
       "page": "qou-sa14/"
@@ -93280,7 +93310,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T19:20:00Z",
-      "updatedAt": "2026-12-23T06:31:00Z",
+      "updatedAt": "2026-12-23T08:25:00Z",
       "preview": "2451 mp.dps / prec settings in 1915 python files: a value known only to N digits. Where the quantity is algebraic, compute it exactly (sympy / python-flint exact rationals and number fields); where it is transcendental, produce a rational interval with a proved width (a cut). Largest single cluster, so drain by directory: probes, qbeta, deltalambda, substrate.\n\n_2026-12-22T20:49:11Z_ — Claimed by ",
       "file": "beans/defs/qou-sdx10--fixed-precision-evaluation-to-exact-or-interval-cuts.md",
       "page": "qou-sdx10/"
@@ -93430,7 +93460,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T19:20:00Z",
-      "updatedAt": "2026-12-23T04:50:00Z",
+      "updatedAt": "2026-12-23T08:01:00Z",
       "preview": "Production code first. Baseline (scripts/nonexact-compute-audit.py): qou-mass/src 59 hits (mp.dps 37, typed-in literals 15, quadrature 6, root finder 1 in y_lambda_su_n); crates/hecke-engine 1316 (f64 1080, literals 213). Target: Hecke/Markov/Ocneanu quantities as exact elements of Q(q) or Z[q^±1] (rational functions, cyclotomic integers), with a single closed-form cut at the pinned q₀ at the end.",
       "file": "beans/defs/qou-sdx6--production-compute-exact-qou-mass-and-hecke-engine.md",
       "page": "qou-sdx6/"
@@ -93674,7 +93704,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-14T23:34:08Z",
-      "updatedAt": "2026-12-23T06:51:45Z",
+      "updatedAt": "2026-12-23T07:50:50Z",
       "preview": "Swarm work item (handover document) for the milestone-backlog drain. Rule: parent milestone qou-swrm.\n\n**Goal.** Owner, 2026-12-14 23:29Z, verbatim: \"drain mileston backlogs on idle siblgins\". Drain the open beans of the work-plan milestones (qou has no GitHub milestones; the milestones are beans) in independent batches, a few sibling threads at a time.\n\n**Manager.** Project thread \"Drain the mile",
       "file": "beans/defs/qou-sfms--swarm-drain-the-milestone-backlogs-2026-12-14.md",
       "page": "qou-sfms/"
@@ -97498,7 +97528,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T05:15:54Z",
-      "updatedAt": "2026-12-23T06:22:12Z",
+      "updatedAt": "2026-12-23T07:56:03Z",
       "preview": "arXiv:math/9802116 is cited by the octonion block. None of its 32 library rows had a Lean proof; their links pointed to\nunrelated declarations.\n\n## Done when\nEach numbered result is proved in Lean in the generality in which it holds, and its library row says so.\n\n2026-12-23: branch `claude/twisted-group-algebras-2026-12-23` (thread \"Clear stalled milestone items, part 1\",\nhttps://claude.ai/code/se",
       "file": "beans/defs/qou-tgal--prove-albuquerque-majid-octonion-quasialgebra.md",
       "page": "qou-tgal/"
@@ -99415,7 +99445,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:40Z",
-      "updatedAt": "2026-12-23T07:16:07Z",
+      "updatedAt": "2026-12-23T08:09:35Z",
       "preview": "From the TARGET migration analysis (2026-10-04), story T7. Full report: docs/audits/2026-10-04-workplan-and-migration/TARGET_report.md.\n\nT7 — Move qou-specific CI and BPMN (item 14) out of the platform. Size M. Depends on: T6. - Done when: - The moves are pure renames. - `check:workflow-coverage` is green in both repositories.\n\nOwner hard rule: no math or physics content is changed. Done-when must",
       "file": "beans/defs/qou-tzej--target-t7-move-qou-specific-ci-and-bpmn-item-14-ou.md",
       "page": "qou-tzej/"
@@ -103259,7 +103289,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T01:03:11Z",
-      "updatedAt": "2026-12-23T03:13:59Z",
+      "updatedAt": "2026-12-23T08:00:04Z",
       "preview": "From the UGB audit (coordinator note 2026-12-23, for thread \"Extend Gröbner bases to h-adic algebras\"). Owner rule 2026-12-22: \"No exceptions. Do everything as general as possible\".\n\nNow: pbw-corollary links Leitner2005.Thesis.cor_3_2_2_pbw → QOU.GrobnerShirshov.Splay.lie_pbw (QOU/GrobnerShirshov/LiePBW.lean), which needs [Fintype G], an injective rank G → ℕ (so a countable basis), and at least tw",
       "file": "beans/defs/qou-v8x2--pbw-for-a-lie-algebra-free-on-any-basis-and-ug-sg.md",
       "page": "qou-v8x2/"
@@ -106489,7 +106519,7 @@
     {
       "id": "qou-w8mt",
       "title": "Prove the Markov-trace weight results instead of citing them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "b9cj",
@@ -113050,7 +113080,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T14:40:00Z",
-      "updatedAt": "2026-12-23T04:01:50Z",
+      "updatedAt": "2026-12-23T08:21:04Z",
       "preview": "`prop:closed-braid-connected-sum` (`folio/quantum-observable-universe/braids-and-knots/closed-braid-connected-sum.ts`) is provedIn **birman1974**: Ch. 2 (closed-braid connected sum along a shared strand).\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- No lean.ref.\n- Block caveat: Lean pendin",
       "file": "beans/defs/qou-yhwl--formalise-birman1974-in-lean-closed-braid-connected-sum.md",
       "page": "qou-yhwl/"
@@ -123828,13 +123858,13 @@
         "status": "in-progress",
         "epics": 33,
         "total": 1038,
-        "closed": 553,
-        "open": 485,
-        "inProgress": 45,
+        "closed": 555,
+        "open": 483,
+        "inProgress": 43,
         "todo": 439,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5327552986512524,
+        "share": 0.5346820809248555,
         "page": "qou-10v9/"
       },
       {
@@ -123860,13 +123890,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 833,
-        "closed": 639,
-        "open": 194,
-        "inProgress": 94,
+        "closed": 644,
+        "open": 189,
+        "inProgress": 89,
         "todo": 99,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.7671068427370948,
+        "share": 0.773109243697479,
         "page": "qou-rtxm/"
       },
       {
@@ -123876,13 +123906,13 @@
         "status": "in-progress",
         "epics": 31,
         "total": 683,
-        "closed": 318,
-        "open": 357,
-        "inProgress": 19,
+        "closed": 320,
+        "open": 355,
+        "inProgress": 17,
         "todo": 337,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.4711111111111111,
+        "share": 0.4740740740740741,
         "page": "b9cj/"
       },
       {
@@ -123907,14 +123937,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 19,
-        "total": 649,
-        "closed": 519,
+        "total": 650,
+        "closed": 520,
         "open": 130,
-        "inProgress": 43,
-        "todo": 81,
+        "inProgress": 46,
+        "todo": 78,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.7996918335901386,
+        "share": 0.8,
         "page": "qou-5vkl/"
       },
       {
@@ -123935,8 +123965,8 @@
       }
     ],
     "orphanOpen": 12,
-    "openTotal": 1650,
-    "coveredOpen": 1631,
+    "openTotal": 1641,
+    "coveredOpen": 1622,
     "duplicateIds": 0
   }
 }
