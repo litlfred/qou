@@ -390,11 +390,20 @@ def main() -> int:
         "tier": "structural-exact annihilation; convention-sorted L-free-factor match at q=1",
     }
     from witness_base import WitnessBuilder  # noqa: E402
-    out = WitnessBuilder.wrap_legacy(
+    wb = WitnessBuilder.wrap_legacy(
         "aj-figure-eight-operator-construct-verify", payload,
         script_path=__file__, engine="sympy",
         engine_version=sp.__version__, start_time=t0,
-    ).save()
+    )
+    # Record the exact checks this script already runs (qou-srvu): the
+    # operator annihilates J_N(4_1) symbolically for each N, and its q -> 1
+    # homogeneous part matches the classical A-polynomial up to an L-free
+    # factor in M under at least one convention map.
+    for N, v in ver_ok.items():
+        wb.add_assertion(f"symbolic_annihilation_N={N}", bool(v), True)
+    wb.add_assertion("q_to_1_matches_classical_A_polynomial_up_to_L_free_factor",
+                     bool(any_match), True)
+    out = wb.save()
     print(f"  Witness: {out}")
     return 0
 
