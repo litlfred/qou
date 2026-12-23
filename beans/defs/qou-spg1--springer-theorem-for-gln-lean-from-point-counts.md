@@ -2,7 +2,7 @@
 # qou-spg1
 $schema: bean/1.0.0
 title: 'Springer''s theorem for GL_n (arXiv 1909.06744, Thm 2.1): Lean proof'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T01:15:00Z
@@ -23,3 +23,5 @@ Open: the two properties for the actual etale cohomology (Lefschetz trace formul
 The owner has answered the card, and the pull request it approves, if any, is merged.
 
 2026-12-23 04:20Z: approved by litlfred (DR-2069), https://github.com/litlfred/qou/pull/17979 (issue 17942).
+
+2026-12-23 06:10Z: PR 17979 is merged.
