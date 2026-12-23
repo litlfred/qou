@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:50:01.367957+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T02:36:22.803930+00:00",
+  "commitSha": "ce96c1700b4753407d9294921da0340161caace7",
   "assertions": [
     {
       "name": "family_a_disagrees_jones_at_h2_corrected",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 26,
   "computation": "gamma-gamma-pair-production-decomposition",
   "scriptFile": "gamma_gamma_pair_production_decomposition.py",
-  "scriptHash": "0877dfe7684c",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "4fe82ea70f66",
+  "scriptCommitSha": "ce96c1700b4753407d9294921da0340161caace7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -69,8 +66,8 @@
   "description": "γγ̄ pair-production decomposition of β_Bor = (σ₀σ₁⁻¹)³ at each Gröbner-Shirshov filtration order (h-power).  Compares PROVED Family A linking_weight (which terminates at h²) against the Markov-trace-via-Jones-polynomial route (all orders in h) and against the CODATA-anchor target.  Localises whether the 2.89% VolDensity(𝓑₃) gap enters at h² (Reading-A hypothesis: +3/4 h² should be −G h²) or at h⁴⁺ (q-dilog tower hypothesis: Family A truncates higher-order corrections). Audit-only — no CODATA value flows into a prediction; the anchor inversion is for target reconstruction only.",
   "auditOnly": "docs/audits/2026-05-25-non-abelian-stokes-reading-a-exploration.md",
   "parameters": {
-    "q0": "1.1099785827513808",
-    "h0": "0.20906029879563937022",
+    "q0": "1.1099785827513808076",
+    "h0": "0.20906029879563931543",
     "borromean_braid_word": "(σ₀·σ₁⁻¹)³",
     "gamma_gamma_bar_factors": 3,
     "four_term_photons_in_beta_Bor": 2,
@@ -78,12 +75,12 @@
   },
   "data": {
     "point_eval_at_q0": {
-      "family_a": "2.5327796563993915092",
-      "via_jones": "2.494248655347149169",
-      "exact_anchor": "2.4599522717037915795",
-      "delta_exact_minus_family_a": "-0.072827384695599929754",
-      "delta_jones_minus_family_a": "-0.038531001052242340221",
-      "delta_exact_minus_jones": "-0.034296383643357589533"
+      "family_a": "2.5327796563993914921",
+      "via_jones": "2.4942486553471490638",
+      "exact_anchor": "2.4599522717037903606",
+      "delta_exact_minus_family_a": "-0.072827384695601131427",
+      "delta_jones_minus_family_a": "-0.038531001052242428247",
+      "delta_exact_minus_jones": "-0.03429638364335870318"
     },
     "h_order_decomposition": [
       {
@@ -133,13 +130,13 @@
       }
     ],
     "gap_localisation": {
-      "family_a_at_q0": "2.5327796563993915092",
-      "jones_at_q0_lean_correct": "2.494248655347149169",
-      "codata_anchor_target": "2.4599522717037915795",
-      "family_a_residual_signed": "-0.072827384695599929754",
-      "jones_residual_signed": "-0.034296383643357589533",
-      "family_a_residual_abs": "0.072827384695599929754",
-      "jones_residual_abs": "0.034296383643357589533",
+      "family_a_at_q0": "2.5327796563993914921",
+      "jones_at_q0_lean_correct": "2.4942486553471490638",
+      "codata_anchor_target": "2.4599522717037903606",
+      "family_a_residual_signed": "-0.072827384695601131427",
+      "jones_residual_signed": "-0.03429638364335870318",
+      "family_a_residual_abs": "0.072827384695601131427",
+      "jones_residual_abs": "0.03429638364335870318",
       "fraction_of_fa_gap_closed_by_jones": "52.907297",
       "interpretation": "Family A (Wedderburn dim sum on H_4) and Jones (H_3 Markov trace of β_Bor, Lean-proved closed form via [2]_q² normalisation) DISAGREE at h² coefficient: Family A's +3/4 vs Jones's 0.  Both are independently Lean-proved theorems about DIFFERENT mathematical objects.  Numerically, the Lean-correct Jones value lands ~47% closer to the CODATA-anchor target than Family A — suggesting the actual `linking_weight` may be the H_3 Markov trace, not the H_4 Wedderburn dim sum.  Open question: which is the categorically-correct `linking_weight`?  The simple bridge `linking_weight = 5/2 + 4·(tr_M − 1)` is itself a hack (forces tr_M(q=1)=1 to equal Family A's 5/2 by adding a constant)."
     }
