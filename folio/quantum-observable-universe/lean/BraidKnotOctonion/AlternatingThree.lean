@@ -17,6 +17,7 @@ For an alternating form `f` in three vectors over a commutative ring:
   first vector to the second or third does not change `f`;
 * `alternatingThree_smul_add_smul`: `f (c • w, c • a + λ • w, c • b + μ • w) = c³ · f (w, a, b)`;
 * `alternatingThree_rotate`: `f (w, a, b) = f (a, b, w)` (a cyclic permutation is even).
+* `alternatingThree_span_two`: `f` vanishes on three vectors in the span of two.
 
 These are the steps that compute the Jacobian of a map into the unit sphere without
 coordinates. Ring arithmetic only. No `sorry`, no axiom, no empirical input.
@@ -76,5 +77,31 @@ theorem alternatingThree_rotate (w a b : M) : f ![w, a, b] = f ![a, b, w] := by
   have hs : Equiv.Perm.sign (finRotate 3).symm = 1 := by decide
   rw [e, hs, one_smul] at h
   exact h
+
+/-- **An alternating form in three vectors vanishes on vectors in the span of two.** -/
+theorem alternatingThree_span_two (p q : M) (x₁ x₂ y₁ y₂ z₁ z₂ : R) :
+    f ![x₁ • p + x₂ • q, y₁ • p + y₂ • q, z₁ • p + z₂ • q] = 0 := by
+  have up : ∀ (i : Fin 3) (a b c : M) (w : M), Function.update ![a, b, c] i w =
+      ![if i = 0 then w else a, if i = 1 then w else b, if i = 2 then w else c] := by
+    intro i a b c w; funext j; fin_cases i <;> fin_cases j <;> simp
+  have add0 : ∀ a b c d : M, f ![a + b, c, d] = f ![a, c, d] + f ![b, c, d] := by
+    intro a b c d
+    have := f.map_update_add ![a, c, d] 0 a b
+    simpa [up] using this
+  have add1 : ∀ a b c d : M, f ![a, b + c, d] = f ![a, b, d] + f ![a, c, d] := by
+    intro a b c d
+    have := f.map_update_add ![a, b, d] 1 b c
+    simpa [up] using this
+  have add2 : ∀ a b c d : M, f ![a, b, c + d] = f ![a, b, c] + f ![a, b, d] := by
+    intro a b c d
+    have := f.map_update_add ![a, b, c] 2 c d
+    simpa [up] using this
+  have z01 : ∀ a c : M, f ![a, a, c] = 0 := fun a c =>
+    f.map_eq_zero_of_eq _ (i := 0) (j := 1) (by simp) (by decide)
+  have z02 : ∀ a c : M, f ![a, c, a] = 0 := fun a c =>
+    f.map_eq_zero_of_eq _ (i := 0) (j := 2) (by simp) (by decide)
+  have z12 : ∀ a c : M, f ![c, a, a] = 0 := fun a c =>
+    f.map_eq_zero_of_eq _ (i := 1) (j := 2) (by simp) (by decide)
+  simp only [add0, add1, add2, alternatingThree_smul, z01, z02, z12, mul_zero, add_zero]
 
 end QOU.MathlibExt
