@@ -106,8 +106,8 @@ from codata_constants import M_E_MEV, Q_BETA_MEV               # noqa: E402
 from q_parameter import q_at                                   # noqa: E402
 
 DPS = 50
-mp.dps = DPS   # before the module-scope mpf literals below (import-time dps ratchet)
-TARGET_OWN_UNCERTAINTY = mp.mpf("4.0e-4")   # form-vs-experiment gap, PR #6688
+with mp.workdps(max(DPS, mp.dps)):
+    TARGET_OWN_UNCERTAINTY = mp.mpf("4.0e-4")   # form-vs-experiment gap, PR #6688
 
 results: list[tuple[str, bool, str]] = []
 
@@ -136,7 +136,11 @@ def convergents(x: mp.mpf, n: int = 8):
 
 
 def main() -> int:
-    mp.dps = DPS
+    with mp.workdps(max(DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = q_at(DPS)
     h = q - 1 / q
     hbar = (q - 1) / q
