@@ -1,13 +1,13 @@
 ---
 # qou-ofs4
 title: State Theorem 1.2 of futer-gueritaud-angled in Lean as a cited result
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T21:14:56Z
+updated_at: 2026-12-23T22:51:15Z
 parent: qou-5vkl
 ---
 
@@ -42,3 +42,7 @@ Places that cite it:
 
 
 2026-12-23 21:15Z: in PR 18518 (with the steward): evb4 is proved in both directions; ofs4 is stated with complete metrics (gluingEquations, isCritical_iff_complete). Gap against the source: "complete metric" means the hypotheses of Poincaré's theorem, not the quotient manifold, and the incomplete metrics are not constructed.
+
+
+
+2026-12-23 22:52Z: proved on main via PR 18518 (merged 21:49 UTC). The remaining gap against the source is filed separately as qou-fgpm.

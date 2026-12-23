@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T19:26:29Z
+updated_at: 2026-12-23T22:51:16Z
 parent: qou-5vkl
 ---
 
@@ -36,3 +36,7 @@ Places that cite it:
 
 
 2026-12-23 19:26Z: stated in Lean (copies in /mnt/project-files/cited-hyperbolic-2026-12-23/), with lane 3 for second reading. Not pushed.
+
+
+
+2026-12-23 22:52Z: stated on main; stays cited. The proof needs Courant's nodal domain theorem and the spectral theory of compact surfaces, neither in Mathlib.
