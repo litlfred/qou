@@ -1,4 +1,5 @@
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
+import BraidKnotOctonion.SchurWeylSeparatedRing
 import Mathlib.Algebra.Colimit.Module
 
 /-!
@@ -9,15 +10,14 @@ import Mathlib.Algebra.Colimit.Module
 
 * `rhoGL_heckeIncl_append`: one step intertwines `H_n(q)` with its restriction from
   `H_{n+1}(q)`, over any commutative ring with `q · qi = 1`.
-* `append_injective`: over a domain with `v₀ ≠ 0` each step is injective.
-* `append_not_cartan_equivariant`: with `d = 2`, `v₀ ≠ 0` and `q ≠ 1`, no step commutes with the
+* `append_injective`: each step is injective when no nonzero scalar kills `v₀`.
+* `append_not_cartan_equivariant`: with `d = 2`, `v₀ ≠ 0` and `q - 1` a unit, no step commutes with the
   Cartan element `K` of `U_q(sl₂)`; `eq_zero_of_cartan_fixed` is the reason, that `V` has no
   nonzero vector fixed by `K`.
-* `iSup_map_block_eq_top`: `V = K²` over a field, `q ≠ 0` not a root of unity. The isotypic blocks
+* `iSup_map_block_eq_top`: `V = R²` over a commutative ring in which `q` and `q^{2k} - 1`,
+  `k ≥ 1`, are units (over a field: `q ≠ 0` is not a root of unity). The isotypic blocks
   `M_λ ⊗ S_λ` with `λ` of at most two rows, at all levels, span the limit.
   `exists_level_eq_sum_block`: each vector is a finite sum of block components from one level.
-
-The span statement is over a field because the block decomposition is.
 
 LaTeX label: `prop:knot-eigenbasis-spanning`
 -/
@@ -102,33 +102,32 @@ theorem rhoGL_heckeIncl_append (q qi : R) (hqi : q * qi = 1) (m : ℕ) (h : Heck
   | add y z _ _ hy hz => simp only [map_add, LinearMap.add_apply, hy, hz]
   | mul y z _ _ hy hz => simp only [map_mul, Module.End.mul_apply, hy, hz]
 
-/-- Each step is injective when `v₀ ≠ 0`. -/
-theorem append_injective [NoZeroDivisors R] (hv : v₀ ≠ 0) (m : ℕ) :
+/-- Each step is injective when no nonzero scalar kills `v₀` (over a domain: when `v₀ ≠ 0`). -/
+theorem append_injective (hv : ∀ r : R, r • v₀ = 0 → r = 0) (m : ℕ) :
     Function.Injective (append v₀ m) := by
-  obtain ⟨y, hy⟩ := Function.ne_iff.mp hv
-  refine (injective_iff_map_eq_zero _).mpr fun x hx => funext fun b => ?_
+  refine (injective_iff_map_eq_zero _).mpr fun x hx => funext fun b => hv _ (funext fun y => ?_)
   have h := congrFun hx (Fin.snoc b y)
   rw [append_apply] at h
-  simp only [Fin.snoc_castSucc, Fin.snoc_last] at h
-  exact (mul_eq_zero.mp h).resolve_right hy
+  simpa only [Fin.snoc_castSucc, Fin.snoc_last] using h
 
-/-- `V` has no nonzero vector fixed by `K`. -/
-theorem eq_zero_of_cartan_fixed [NoZeroDivisors R] {q qi : R} (hqi : q * qi = 1) (h1 : q ≠ 1)
+/-- `V` has no nonzero vector fixed by `K`, when `q - 1` is a unit. -/
+theorem eq_zero_of_cartan_fixed {q qi : R} (hqi : q * qi = 1) (h1 : IsUnit (q - 1))
     {w : Fin 2 → R} (hw : ∀ y, kSl2 q qi y * w y = w y) : w = 0 := by
-  have hk : ∀ y, kSl2 q qi y ≠ 1 := by
-    intro y h
-    apply h1
-    unfold kSl2 at h
-    split_ifs at h
-    · exact h
-    · rw [← hqi, h, mul_one]
+  have hk : ∀ y, IsUnit (kSl2 q qi y - 1) := by
+    intro y
+    unfold kSl2
+    split_ifs
+    · exact h1
+    · have e : qi - 1 = -qi * (q - 1) := by linear_combination hqi
+      rw [e]
+      exact (isUnit_of_mul_eq_one qi q (by rw [mul_comm, hqi])).neg.mul h1
   funext y
   have h2 : (kSl2 q qi y - 1) * w y = 0 := by rw [sub_mul, hw y, one_mul, sub_self]
-  exact (mul_eq_zero.mp h2).resolve_left (sub_ne_zero.mpr (hk y))
+  exact ((hk y).mul_right_eq_zero).1 h2
 
 /-- **No step is equivariant** for the Cartan element `K` of `U_q(sl₂)`. -/
-theorem append_not_cartan_equivariant [NoZeroDivisors R] {q qi : R}
-    (hqi : q * qi = 1) (h1 : q ≠ 1) {w : Fin 2 → R} (hw : w ≠ 0) (m : ℕ) :
+theorem append_not_cartan_equivariant {q qi : R}
+    (hqi : q * qi = 1) (h1 : IsUnit (q - 1)) {w : Fin 2 → R} (hw : w ≠ 0) (m : ℕ) :
     ¬ ∀ x, cartanEnd (kSl2 q qi) (append w m x) = append w m (cartanEnd (kSl2 q qi) x) := by
   intro h
   refine hw (eq_zero_of_cartan_fixed hqi h1 fun y => ?_)
@@ -176,80 +175,81 @@ end Ring
 
 section Span
 
-open QOU.SchurWeyl.QuantumGL QOU.Mathlib
+open QOU.Mathlib QOU.SchurWeyl.SeparatedRing QOU.SchurWeyl.SemisimpleCriterion
 
-variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
-  (hq2 : GenericParameter.NotRootOfUnity q) (v₀ : Fin 2 → K)
-
-/-- The isotypic block `M_λ ⊗ S_λ` of `V^{⊗(m+1)}`: the image of the `λ` component under the
-decomposition `isotypicDecomp`. -/
-noncomputable def block (m : ℕ) (lam : Nat.Partition (m + 1)) :
-    Submodule K (Tensor K 2 (m + 1)) :=
-  LinearMap.range ((isotypicDecomp 2 q hq hq2 m).toLinearMap.comp (LinearMap.single K _ lam))
+variable {R : Type*} [CommRing R] {q : Rˣ}
 
 /-- Every tensor is the sum of its components in the blocks with at most two rows. -/
-theorem exists_eq_sum_block (m : ℕ) (x : Tensor K 2 (m + 1)) :
-    ∃ y : Nat.Partition (m + 1) → Tensor K 2 (m + 1),
-      (∀ lam, y lam ∈ block q hq hq2 m lam) ∧
+theorem exists_eq_sum_block {m : ℕ} (h : SeparatedUpTo q (m + 1)) (x : Tensor R 2 (m + 1)) :
+    ∃ y : Nat.Partition (m + 1) → Tensor R 2 (m + 1),
+      (∀ lam, y lam ∈ block 2 h lam) ∧
       (∀ lam, 2 < (partitionShape lam).colLen 0 → y lam = 0) ∧ x = ∑ lam, y lam := by
-  set f := (isotypicDecomp 2 q hq hq2 m).symm x with hf
-  refine ⟨fun lam => isotypicDecomp 2 q hq hq2 m (LinearMap.single K _ lam (f lam)),
-    fun lam => ⟨_, rfl⟩, fun lam hlam => ?_, ?_⟩
-  · have hbot := ((quantum_schur_weyl_duality_sl2 q hq hq2 m).2.1 lam).mpr hlam
-    have h0 : f lam = 0 := funext fun k =>
-      Subtype.ext ((Submodule.eq_bot_iff _).mp hbot _ (f lam k).2)
-    show isotypicDecomp 2 q hq hq2 m (LinearMap.single K _ lam (f lam)) = 0
-    rw [h0, map_zero, map_zero]
-  · show x = ∑ lam, isotypicDecomp 2 q hq hq2 m (LinearMap.single K _ lam (f lam))
-    rw [← map_sum]
-    have : ∑ lam, LinearMap.single K _ lam (f lam) = f := by
-      simpa using Finset.univ_sum_single f
-    rw [this, hf, LinearEquiv.apply_symm_apply]
+  refine ⟨fun lam => act 2 m q (idem h lam) x, fun lam => ⟨x, rfl⟩, fun lam hlam => ?_,
+    (sum_block h x).symm⟩
+  exact (Submodule.eq_bot_iff _).mp (block_eq_bot h lam hlam) _ ⟨x, rfl⟩
+
+variable (hq : ∀ n, SeparatedUpTo q n) (v₀ : Fin 2 → R)
 
 /-- **Finite sums suffice.** Each vector of the limit comes from one level, and there it is a
 finite sum of components in the blocks of at most two rows. -/
 theorem exists_level_eq_sum_block (z : towerLimit v₀) :
-    ∃ (m : ℕ) (y : Nat.Partition (m + 1) → Tensor K 2 (m + 1)),
-      (∀ lam, y lam ∈ block q hq hq2 m lam) ∧
+    ∃ (m : ℕ) (y : Nat.Partition (m + 1) → Tensor R 2 (m + 1)),
+      (∀ lam, y lam ∈ block 2 (hq (m + 1)) lam) ∧
       (∀ lam, 2 < (partitionShape lam).colLen 0 → y lam = 0) ∧
       z = ∑ lam, toLimit v₀ m (y lam) := by
   obtain ⟨m, x, rfl⟩ := Module.DirectLimit.exists_of z
-  obtain ⟨y, h1, h2, h3⟩ := exists_eq_sum_block q hq hq2 m x
+  obtain ⟨y, h1, h2, h3⟩ := exists_eq_sum_block (hq (m + 1)) x
   exact ⟨m, y, h1, h2, by rw [← map_sum, ← h3]⟩
 
 /-- **The two-row blocks span the physical state space.** -/
 theorem iSup_map_block_eq_top :
     ⨆ (m : ℕ) (lam : {lam : Nat.Partition (m + 1) // (partitionShape lam).colLen 0 ≤ 2}),
-      (block q hq hq2 m lam.1).map (toLimit v₀ m) = ⊤ := by
+      (block 2 (hq (m + 1)) lam.1).map (toLimit v₀ m) = ⊤ := by
   refine eq_top_iff.mpr fun z _ => ?_
-  obtain ⟨m, y, h1, h2, rfl⟩ := exists_level_eq_sum_block q hq hq2 v₀ z
+  obtain ⟨m, y, h1, h2, rfl⟩ := exists_level_eq_sum_block hq v₀ z
   refine Submodule.sum_mem _ fun lam _ => ?_
   rcases le_or_gt ((partitionShape lam).colLen 0) 2 with h | h
   · exact Submodule.mem_iSup_of_mem m (Submodule.mem_iSup_of_mem ⟨lam, h⟩ ⟨_, h1 lam, rfl⟩)
   · rw [h2 lam h, map_zero]; exact zero_mem _
 
-/-- **The tensor tower.** `V = K²`, `q ≠ 0` not a root of unity, `v₀ ≠ 0`. (1) Each step
+/-- **The tensor tower.** `R` is a nonzero commutative ring, `V = R²`, `q` a unit such that
+`q^{2k} - 1` is a unit for every `k ≥ 1`, and `v₀ ∈ V` is killed by no nonzero scalar. (1) Each step
 `x ↦ x ⊗ v₀` is injective, intertwines `H_n(q)` with its restriction from `H_{n+1}(q)`, and does
 not commute with the Cartan element of `U_q(sl₂)`. (2) The blocks `M_λ ⊗ S_λ` with at most two
-rows span the direct limit, and each vector is a finite sum of components from one level. -/
-theorem tensor_tower_spans (hv : v₀ ≠ 0) :
+rows span the direct limit, and each vector is a finite sum of components from one level.
+`SeparatedRing.block_eq_range` gives the form `M_λ ⊗ S_λ` of a block. -/
+theorem tensor_tower_spans [Nontrivial R]
+    (hu : ∀ k : ℕ, 0 < k → IsUnit ((q : R) ^ (2 * k) - 1)) (hv : ∀ r : R, r • v₀ = 0 → r = 0) :
     (∀ m, Function.Injective (append v₀ m) ∧
-      (∀ (h : Hecke K q q⁻¹ m) (x : Tensor K 2 (m + 1)),
-        rho 2 q hq (m + 1) (heckeIncl K q q⁻¹ m h) (append v₀ m x)
-          = append v₀ m (rho 2 q hq m h x)) ∧
-      ¬ ∀ x, cartanEnd (kSl2 q q⁻¹) (append v₀ m x)
-          = append v₀ m (cartanEnd (kSl2 q q⁻¹) x)) ∧
+      (∀ (h : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) (x : Tensor R 2 (m + 1)),
+        act 2 (m + 1) q (heckeIncl R (q : R) ((q⁻¹ : Rˣ) : R) m h) (append v₀ m x)
+          = append v₀ m (act 2 m q h x)) ∧
+      ¬ ∀ x, cartanEnd (kSl2 (q : R) ((q⁻¹ : Rˣ) : R)) (append v₀ m x)
+          = append v₀ m (cartanEnd (kSl2 (q : R) ((q⁻¹ : Rˣ) : R)) x)) ∧
     (⨆ (m : ℕ) (lam : {lam : Nat.Partition (m + 1) // (partitionShape lam).colLen 0 ≤ 2}),
-      (block q hq hq2 m lam.1).map (toLimit v₀ m) = ⊤) ∧
-    ∀ z : towerLimit v₀, ∃ (m : ℕ) (y : Nat.Partition (m + 1) → Tensor K 2 (m + 1)),
-      (∀ lam, y lam ∈ block q hq hq2 m lam) ∧
+      (block 2 (separatedUpTo_of_units hu (m + 1)) lam.1).map (toLimit v₀ m) = ⊤) ∧
+    ∀ z : towerLimit v₀, ∃ (m : ℕ) (y : Nat.Partition (m + 1) → Tensor R 2 (m + 1)),
+      (∀ lam, y lam ∈ block 2 (separatedUpTo_of_units hu (m + 1)) lam) ∧
       (∀ lam, 2 < (partitionShape lam).colLen 0 → y lam = 0) ∧
-      z = ∑ lam, toLimit v₀ m (y lam) :=
-  ⟨fun m => ⟨append_injective v₀ hv m,
-      fun h x => rhoGL_heckeIncl_append v₀ q q⁻¹ (mul_inv_cancel₀ hq) m h x,
-      append_not_cartan_equivariant (mul_inv_cancel₀ hq)
-        (fun h1 => hq2 1 one_pos (by rw [h1, one_pow])) hv m⟩,
-    iSup_map_block_eq_top q hq hq2 v₀, exists_level_eq_sum_block q hq hq2 v₀⟩
+      z = ∑ lam, toLimit v₀ m (y lam) := by
+  have h1 : IsUnit ((q : R) - 1) := by
+    have h := hu 1 one_pos
+    rw [show (q : R) ^ (2 * 1) - 1 = ((q : R) - 1) * ((q : R) + 1) by ring] at h
+    exact isUnit_of_mul_isUnit_left h
+  have h0 : v₀ ≠ 0 := by
+    rintro rfl
+    exact one_ne_zero (hv 1 (smul_zero _))
+  exact ⟨fun m => ⟨append_injective v₀ hv m,
+      fun h x => rhoGL_heckeIncl_append v₀ _ _ (Units.mul_inv q) m h x,
+      append_not_cartan_equivariant (Units.mul_inv q) h1 h0 m⟩,
+    iSup_map_block_eq_top (separatedUpTo_of_units hu) v₀,
+    exists_level_eq_sum_block (separatedUpTo_of_units hu) v₀⟩
+
+/-- Over a field the hypotheses are: `q ≠ 0` is not a root of unity, and `v₀ ≠ 0`. -/
+theorem units_of_notRootOfUnity {K : Type*} [Field K] {q : Kˣ}
+    (hq : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (q : K)) (k : ℕ) (hk : 0 < k) :
+    IsUnit ((q : K) ^ (2 * k) - 1) :=
+  (sub_ne_zero.2 (hq (2 * k) (by omega))).isUnit
 
 end Span
 
