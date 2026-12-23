@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.KohnoBCDVectorAnalytic
+import QOU.Transcendental.BraidKnotOctonion.KohnoBCDVectorParameterZero
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 /-!
@@ -14,12 +15,6 @@ Archimedean step: T1 `analyticAt_vecRep_sPar`
 namespace QOU.KohnoBCD.BMWTensor
 
 open PairExtension RMatrixBraid
-
-/-- `s = e^{πiκ/2}`. -/
-noncomputable def sPar (κ : ℂ) : ℂˣ :=
-  Units.mk0 (Complex.exp (κ * (Real.pi * Complex.I / 2))) (Complex.exp_ne_zero _)
-
-@[simp] lemma sPar_zero : sPar 0 = 1 := Units.ext (by simp [sPar])
 
 /-- **`ρ_κ` is analytic in `κ`**, for weights `±s^k`; `soWeight_eq` and `spWeight_eq` are the
 hypothesis `hd` for `so(N)` and `sp(N)`. -/

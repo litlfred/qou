@@ -21,7 +21,7 @@ open QOU.KZ.FuchsianFormal Filter Topology
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
 
 /-- **Small residues are non-resonant.** -/
-theorem eventually_nonResonant (D : B) : ∀ᶠ κ : ℂ in 𝓝 0, NonResonant (κ • D) := by
+theorem eventually_nonResonant (D : B) : ∀ᶠ κ : ℂ in nhds 0, NonResonant (κ • D) := by
   let T : ℂ → B →L[ℂ] B := fun κ =>
     ContinuousLinearMap.mul ℂ B (κ • D) - (ContinuousLinearMap.mul ℂ B).flip (κ • D)
   have hT : Continuous T := by

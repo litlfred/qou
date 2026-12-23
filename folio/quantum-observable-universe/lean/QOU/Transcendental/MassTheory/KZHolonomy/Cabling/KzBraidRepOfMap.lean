@@ -20,7 +20,7 @@ variable {m : ℕ} {A B : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteS
   [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
 
 /-- **Naturality of the KZ monodromy.** -/
-theorem map_kzBraidRepOf_σ (f : A →A[ℂ] B)
+theorem map_kzBraidRepOf_σ (f : ContinuousAlgHom ℂ A B)
     {P : Equiv.Perm (Fin (m + 1)) →* A} {Ω : Fin (m + 1) → Fin (m + 1) → A}
     {P' : Equiv.Perm (Fin (m + 1)) →* B} {Ω' : Fin (m + 1) → Fin (m + 1) → B}
     (hΩ : FourT Ω) (hP : Equivariant P Ω) (hΩ' : FourT Ω') (hP' : Equivariant P' Ω')
