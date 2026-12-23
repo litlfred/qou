@@ -488,6 +488,10 @@ import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.Electrical.CartanMaxwellContinuumLimit
 import MathlibExt.Electrical.ConstructiveStrataClassification
 import MathlibExt.Electrical.KronGroebnerElimination
+import MathlibExt.Electrical.KenyonWilson
+import MathlibExt.Electrical.SeriesParallel
+import MathlibExt.Electrical.StarTriangleResponse
+import QOU.Transcendental.Electrical.FosterReactance
 import MathlibExt.Electrical.MatrixTree
 import MathlibExt.Electrical.SpanningTreeCount
 import MathlibExt.Electrical.TopologicalFoldingRebound
