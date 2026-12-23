@@ -195,7 +195,7 @@ theorem permE_mul_blockR (π : Equiv.Perm (Fin n)) (ι : Fin (k + 1) ↪ Fin n) 
     permE R d π * blockR ρ N ι ι' h = blockR ρ N _ _ (h.perm π) * permE R d π := permE_mul_pairHom π ι ι' h _
 
 theorem Disj.left {ι : Fin (k + 1) ↪ Fin n} {ι' : Fin l ↪ Fin n} (h : Disj ι ι') : Disj (Fin.castSuccEmb.trans ι) ι' :=
-  fun s t => h _ t
+  fun _ t => h _ t
 
 theorem Disj.lastLeft {ι : Fin (k + 1) ↪ Fin n} {ι' : Fin l ↪ Fin n} (h : Disj ι ι') :
     Disj ((one (Fin.last k)).trans ι) ι' := fun _ t => h _ t
