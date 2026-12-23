@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T21:30:32.523561+00:00",
-  "commitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
+  "computedAt": "2026-12-23T07:37:56.602037+00:00",
+  "commitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "assertions": [
     {
       "name": "cut_entropy_is_constant_across_the_chain",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 104,
+  "durationMs": 342,
   "computation": "cut-entropy-is-A-independent",
   "scriptFile": "cut_entropy_is_A_independent_probe.py",
-  "scriptHash": "3e24f88eb74a",
-  "scriptCommitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
+  "scriptHash": "8fd469626ae8",
+  "scriptCommitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

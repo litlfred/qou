@@ -1,24 +1,24 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T21:36:15.654826+00:00",
-  "commitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "computedAt": "2026-12-23T07:34:16.001901+00:00",
+  "commitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "assertions": [
     {
       "name": "L1b_He3_matches_PR1874_value",
-      "computed": "-0.181508485638378144864052642986994610627929711526598317399028",
-      "expected": -0.1815,
+      "computed": "-0.1815084856383781448640526429869946106279297115266",
+      "expected": "-0.1815",
       "passed": true,
-      "tolerance": "0.002",
+      "tolerance": "2e-3",
       "source": "Sanity check: this probe re-derives L1b(³He) from the Phase-4 formula and should reproduce PR #1874's -18.15 % rel_err verdict to better than 0.2 %."
     }
   ],
   "allPassed": true,
-  "durationMs": 440,
+  "durationMs": 283,
   "computation": "gap-a4-He3-residual-probe",
   "scriptFile": "gap_a4_He3_residual_probe.py",
-  "scriptHash": "eff1359f13c0",
-  "scriptCommitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "scriptHash": "dd140eb75160",
+  "scriptCommitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
