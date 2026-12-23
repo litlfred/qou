@@ -2119,8 +2119,8 @@
    "provenance": {
     "file": "computations/hyperbolic-volumes.witness.json",
     "path": "data.vol_4_1_decimal_50",
-    "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
-    "scriptHash": "0b9f006adfde"
+    "commitSha": "4e76468652772fd9841980597a37c19a9c8f0495",
+    "scriptHash": "8a4c9ade29ba"
    }
   },
   {

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
-    "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit",
+    "papers/quantum-observable-universe/blocks/thm-dilogarithm-archimedean-limit",
     "papers/quantum-observable-universe/blocks/conj-algebraic-geometric-dilog-equivalence",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
     "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization",

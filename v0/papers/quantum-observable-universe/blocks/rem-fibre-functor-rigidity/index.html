@@ -24,7 +24,9 @@
   "kind": "remark",
   "title": "Rigidity of $\\tau$ and relaxation of observability",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes"
+    "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes",
+    "papers/quantum-observable-universe/blocks/prop-quantum-gauge-group-maximal-torus",
+    "papers/quantum-observable-universe/blocks/prop-fibre-functor-gerbe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
   "cites": [
@@ -73,7 +75,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:fibre-functor-rigidity">en/quantum-observable-universe/#rem:fibre-functor-rigidity</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark I.3.229</span> <strong>Rigidity of <code class="language-math math-inline">\tau</code> and relaxation of observability.</strong> The fibre functor <code class="language-math math-inline">\tau</code> plays a rigid, passive role precisely because of the observability axiom. The condition <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code> is equivalent to the vanishing of the zeroth adjoint cohomology <code class="language-math math-inline">H^0_G(\mathrm{Ad}(A)) = 0</code>. This kills all infinitesimal automorphisms of <code class="language-math math-inline">\tau</code>. Tannaka--Krein reconstruction pins the functor uniquely up to natural isomorphism.</p>
+<p><span class="fa-block-kind">Remark I.3.229</span> <strong>Rigidity of <code class="language-math math-inline">\tau</code> and relaxation of observability.</strong> Observability does not make the fibre functor <code class="language-math math-inline">\tau</code> infinitesimally rigid. Part (a) of <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">observability</a>, the condition <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code>, is the vanishing of the zeroth adjoint cohomology, <code class="language-math math-inline">H^0_G(\mathrm{Ad}(A)) = 0</code>. Suppose first that <code class="language-math math-inline">\mathbf{C}</code> is the category of finite-dimensional representations of an affine algebraic group <code class="language-math math-inline">G</code> over a field, and that <code class="language-math math-inline">\mathrm{Ad}(A)</code> is the adjoint representation <code class="language-math math-inline">\mathfrak{g}</code>. Then the infinitesimal automorphisms of <code class="language-math math-inline">\tau</code> form <code class="language-math math-inline">\mathfrak{g}</code>, and the condition says <code class="language-math math-inline">\mathfrak{g}^G = 0</code>: no non-zero infinitesimal automorphism of <code class="language-math math-inline">\tau</code> is fixed by the adjoint action. The others remain; for <code class="language-math math-inline">\mathrm{SL}_2</code> in characteristic different from <code class="language-math math-inline">2</code> this condition holds, although <code class="language-math math-inline">\mathfrak{g}</code> has dimension <code class="language-math math-inline">3</code>.</p>
+<p>In the quantum case <code class="language-math math-inline">\mathrm{Ad}(A)</code> need not be the module of infinitesimal automorphisms. For <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> over <code class="language-math math-inline">R</code> with <code class="language-math math-inline">q^2 - 1</code> invertible, the automorphisms of <code class="language-math math-inline">\tau</code> are the <code class="language-math math-inline">R</code>-points of the <a href="../../../../../en/quantum-observable-universe/#prop:quantum-gauge-group-maximal-torus">maximal torus</a>. The same classification over <code class="language-math math-inline">R[\epsilon]/(\epsilon^2)</code> shows that the infinitesimal automorphisms are <code class="language-math math-inline">u = 1 + a\epsilon</code> with <code class="language-math math-inline">a \in R</code>, a free module of rank one. This does not use observability.</p>
+<p>Tannaka--Krein reconstruction recovers the gauge group from <code class="language-math math-inline">\mathbf{C}</code> together with <code class="language-math math-inline">\tau</code>; it does not show that <code class="language-math math-inline">\tau</code> is the only fibre functor. Whether every fibre functor is isomorphic to <code class="language-math math-inline">\tau</code> is the condition in the <a href="../../../../../en/quantum-observable-universe/#prop:fibre-functor-gerbe">fibre-functor gerbe</a>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -84,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:fibre-functor-rigidity</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Rigidity of $\tau$ and relaxation of observability</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-yekutieli-stokes</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-yekutieli-stokes</li><li>papers/quantum-observable-universe/blocks/prop-quantum-gauge-group-maximal-torus</li><li>papers/quantum-observable-universe/blocks/prop-fibre-functor-gerbe</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</dd>
 <dt>cites</dt><dd><ul><li>references/yekutieli2008</li><li>references/yekutieli2009</li><li>references/yekutieli2010</li></ul></dd>
 <dt>tags</dt><dd><ul><li>fibre-functor</li><li>adjoint-cohomology</li><li>yekutieli</li><li>obstructions</li></ul></dd>

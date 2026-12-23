@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "1590cf5c1b1d3a438f75ca35acea818ed94994804de08b5afff86a2ae5f10709",
+    "sha256": "d460a6ec09d8839fda63e8709636c4e0a0486d07771ad5335ad378bda717d3a7",
     "entries": 12834,
-    "bytes": 53849806
+    "bytes": 53891786
   },
   "scopes": [
     {
@@ -19,7 +19,7 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 9661,
-      "bytes": 37146338
+      "bytes": 37147690
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -40,10 +40,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 483,
-      "bytes": 12704880,
+      "bytes": 12744285,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 36697088
+        "bytes": 36783617
       }
     },
     {
@@ -51,7 +51,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 27,
-      "bytes": 365047
+      "bytes": 365753
     },
     {
       "id": "doc-en-unital-groebner-bases",
@@ -72,10 +72,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2586,
-      "bytes": 3311835,
+      "bytes": 3312352,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 10084315
+        "bytes": 10084008
       }
     },
     {
@@ -94,6 +94,7 @@
     "folio-assistant-core",
     "folio-assistant-sci"
   ],
+  "kgSearch": "slices/search.html?slice=kg",
   "sourceLocale": "en",
   "unindexedLocales": [
     "ar",
@@ -103,5 +104,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/3db22132c3c2e6e499ef39d2e2d19195aeb34590/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/4be8f1e7f02dd9e157efb7255ec5b74f7af2629b/search-index/"
 }

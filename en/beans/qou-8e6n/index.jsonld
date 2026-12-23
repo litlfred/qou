@@ -23,6 +23,11 @@
       "dcterms:title": "Zeta function of a curve over a finite field: rationality, functional equation, point counts (Lean)"
     },
     {
+      "@id": "../qou-s1ty/",
+      "dcterms:identifier": "qou-s1ty",
+      "dcterms:title": "Bring's curve as a genus-4 function field over F_q in Lean"
+    },
+    {
       "@id": "../qou-vkjx/",
       "dcterms:identifier": "qou-vkjx",
       "dcterms:title": "Riemann hypothesis for curves over finite fields from the point-count bound, and the Weil zeta instance (Lean)"

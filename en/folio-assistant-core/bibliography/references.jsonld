@@ -18665,6 +18665,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0403304"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/dubois-kashaev2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the asymptotic expansion of the colored Jones polynomial for torus knots",
+      "dcterms:creator": [
+        "Dubois, Jérôme",
+        "Kashaev, Rinat"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Mathematische Annalen",
+      "bibo:volume": "339",
+      "bibo:pages": "757-782",
+      "bibo:doi": "10.1007/s00208-007-0109-z",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0510607"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/dubois2007",
       "@type": [
         "fabio:Work",

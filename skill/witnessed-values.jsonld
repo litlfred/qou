@@ -9,7 +9,7 @@
       "name": "witnessed-values",
       "title": "Witnessed Values Skill",
       "instructionsPath": "skills/local/witnessed-values.md",
-      "instructionLines": 283,
+      "instructionLines": 282,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ar3f",
+  "dcterms:title": "Faithfulness of the Artin representation B_n -> Aut(F_n)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T00:30:00Z",
+  "dcterms:modified": "2026-12-23T00:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ar3f--faithfulness-of-artin-representation.md"
+  },
+  "dcterms:description": "Needed by the drum thread (Borromean 8G result, identifying the closure of (s1 s2^-1)^3).\nQueued after qou-ar3n by the thread \"Prove the Wulff stiffness limit\".\n\n2026-12-23: claimed by the thread \"Prove the Wulff stiffness limit\" (session_01Qmmkt8B5tfg6onU4LmB8aA).\nRoute (Birman 1974, Thm 1.9 / Artin combing): U_n = <A_{i,n}> is normal in P_n, P_n = U_n P_{n-1},\nU_n acts freely on the last generator, induct on n. Reuse PureBraid.twistGroup_normal,\nker_braidPerm_eq_closure, crossings (branch claude/project-thread-u2h2qw)."
+}

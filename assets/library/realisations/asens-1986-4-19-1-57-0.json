@@ -183,9 +183,19 @@
    {
     "claim": "asens-1986-4-19-1-57-0#theorem:6.1",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "6.1",
-    "pages": "37-38"
+    "pages": "37-38",
+    "lean": [
+     {
+      "name": "condExp_ge_smul",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "pimsnerPopaIneq_TL_iff",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "asens-1986-4-19-1-57-0#lemma:6.6",
@@ -238,14 +248,26 @@
    }
   ],
   "tally": {
-   "none": 33
+   "ingest-linked": 1,
+   "none": 32
   },
   "notListed": {
    "remark": 4
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Confinement"
+    }
+   ]
   }
  },
  "source": {

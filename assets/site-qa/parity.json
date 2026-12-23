@@ -2,7 +2,7 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, python-api/, rust-api/, schema-docs/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
@@ -11,12 +11,12 @@
   }
  ],
  "current": {
-  "pages": 104346,
+  "pages": 104385,
   "counts": {
    "siteNav": 0,
-   "search": 85032,
-   "navbarRow": 85032,
-   "rail": 91155,
+   "search": 85063,
+   "navbarRow": 85063,
+   "rail": 91190,
    "translationMeta": 7095
   },
   "dirs": [
@@ -63,13 +63,13 @@
   ]
  },
  "candidate": {
-  "pages": 104380,
+  "pages": 104444,
   "counts": {
    "siteNav": 0,
-   "search": 85058,
-   "navbarRow": 85058,
-   "rail": 91185,
-   "translationMeta": 7090
+   "search": 85112,
+   "navbarRow": 85112,
+   "rail": 91243,
+   "translationMeta": 7091
   },
   "dirs": [
    "about",
@@ -91,12 +91,14 @@
    "id-lookup",
    "leitner2005-formal-groups",
    "ns",
+   "payload",
    "process",
    "qou",
    "quantum-observable-universe",
    "ru",
    "simulators",
    "skill",
+   "slices",
    "speculative-open-problems",
    "todo-items",
    "tools",

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fibre-functor-gerbe</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fibre-functor-gerbe",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fibre-functor-gerbe",
+  "kind": "proposition",
+  "title": "Transitions of fibre functors and the $G$-gerbe they form",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fibre-functor-atlas",
+    "papers/quantum-observable-universe/blocks/rem-tannaka-krein-overview",
+    "papers/quantum-observable-universe/blocks/prop-quantum-gauge-group-maximal-torus"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fibre-functor-gerbe"
+  ],
+  "cites": [
+    "references/deligne1990",
+    "references/etingof-gelaki-nikshych-ostrik2015-tensor-categories"
+  ],
+  "tags": [
+    "fibre-functor",
+    "G-torsor",
+    "cocycle",
+    "gerbe"
+  ],
+  "leanRef": "qou:MathlibExt.ConnectedGroupoidGerbe.fibreFunctors_gerbe_iff",
+  "text": "fibre-functor-gerbe.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-fibre-functor-gerbe/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fibre-functor-gerbe</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fibre-functor-gerbe</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fibre-functor-gerbe">en/quantum-observable-universe/#prop:fibre-functor-gerbe</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.3.38</span> <strong>Transitions of fibre functors and the <code class="language-math math-inline">G</code>-gerbe they form.</strong> Let <code class="language-math math-inline">\tau</code> be a fibre functor on an <code class="language-math math-inline">R</code>-linear monoidal category <code class="language-math math-inline">\mathbf{C}</code>, for example that of a quantum observable universe, and let <code class="language-math math-inline">G = \mathrm{Aut}^{\otimes}(\tau)</code>. Write <code class="language-math math-inline">\beta\alpha</code> for <code class="language-math math-inline">\alpha</code> followed by <code class="language-math math-inline">\beta</code>.</p>
+<ol>
+<li><em>Automorphisms.</em> Let <code class="language-math math-inline">\eta \colon \tau \Rightarrow \tau'</code> be a monoidal natural isomorphism. Then <code class="language-math math-inline">g \mapsto \eta\, g\, \eta^{-1}</code> is an isomorphism <code class="language-math math-inline">G \cong \mathrm{Aut}^{\otimes}(\tau')</code>. Another choice of <code class="language-math math-inline">\eta</code> changes it by an inner automorphism of <code class="language-math math-inline">G</code>.</li>
+<li><em>Transitions.</em> Let <code class="language-math math-inline">(\tau_i)_{i \in I}</code> be fibre functors with monoidal natural isomorphisms <code class="language-math math-inline">\theta_i \colon \tau \Rightarrow \tau_i</code> and changes of chart <code class="language-math math-inline">\alpha_{ij} \colon \tau_i \Rightarrow \tau_j</code>, and put <code class="language-math math-inline">g_{ij} = \theta_j^{-1} \alpha_{ij}\, \theta_i \in G</code>. For each <code class="language-math math-inline">i, j, k</code>, the condition <code class="language-math math-inline">g_{ik} = g_{jk}\, g_{ij}</code> holds if and only if <code class="language-math math-inline">\alpha_{ik} = \alpha_{jk}\, \alpha_{ij}</code>. If it holds for all <code class="language-math math-inline">i, j, k</code>, then <code class="language-math math-inline">g_{ij} = g_{oj}\, g_{oi}^{-1}</code> for any fixed <code class="language-math math-inline">o \in I</code>, so the cocycle is a coboundary. If <code class="language-math math-inline">G \neq 1</code> and <code class="language-math math-inline">I \neq \emptyset</code>, there are charts and changes of chart for which the cocycle condition fails.</li>
+<li><em>Gerbe.</em> The groupoid of fibre functors and monoidal natural isomorphisms is a trivial <code class="language-math math-inline">G</code>-gerbe over a point, with <code class="language-math math-inline">G</code> as an abstract group, that is, the inclusion of the one-object groupoid of <code class="language-math math-inline">G</code> at <code class="language-math math-inline">\tau</code> is an equivalence, if and only if every fibre functor is isomorphic to <code class="language-math math-inline">\tau</code>.</li>
+</ol>
+<p>The condition in 3 holds by Deligne's theorem <span class="cite" data-keys="deligne1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/deligne1990/">Deligne 1990</a>]</span>, together with the triviality of torsors over an algebraically closed field, when <code class="language-math math-inline">R</code> is an algebraically closed field, <code class="language-math math-inline">\mathbf{C}</code> carries a symmetry for which it is neutral Tannakian, and the fibre functors, <code class="language-math math-inline">\tau</code> included, are symmetric monoidal for it. For a quantum observable universe, two-strand chirality says that the braiding of <code class="language-math math-inline">\mathbf{C}</code> is not a symmetry, and the condition is not automatic <span class="cite" data-keys="etingof-gelaki-nikshych-ostrik2015-tensor-categories">[<a href="../../../../../en/folio-assistant-core/bibliography/references/etingof-gelaki-nikshych-ostrik2015-tensor-categories/">Etingof et al. 2015</a>]</span>.</p>
+<p>For <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> with <code class="language-math math-inline">q^2 - 1</code> invertible, let <code class="language-math math-inline">\tau</code> be the forgetful functor on its comodules of finite rank. Tannaka--Krein duality identifies <code class="language-math math-inline">G</code> with the group of <code class="language-math math-inline">R</code>-valued characters, which is <code class="language-math math-inline">R^{\times}</code>, the group of points of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-maximal-torus">maximal torus</a>, by the <a href="../../../../../en/quantum-observable-universe/#prop:quantum-gauge-group-maximal-torus">classification of characters</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-gerbe.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-gerbe.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fibre-functor-gerbe</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Transitions of fibre functors and the $G$-gerbe they form</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fibre-functor-atlas</li><li>papers/quantum-observable-universe/blocks/rem-tannaka-krein-overview</li><li>papers/quantum-observable-universe/blocks/prop-quantum-gauge-group-maximal-torus</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fibre-functor-gerbe</dd>
+<dt>cites</dt><dd><ul><li>references/deligne1990</li><li>references/etingof-gelaki-nikshych-ostrik2015-tensor-categories</li></ul></dd>
+<dt>tags</dt><dd><ul><li>fibre-functor</li><li>G-torsor</li><li>cocycle</li><li>gerbe</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.ConnectedGroupoidGerbe.fibreFunctors_gerbe_iff</dd>
+<dt>text</dt><dd>fibre-functor-gerbe.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

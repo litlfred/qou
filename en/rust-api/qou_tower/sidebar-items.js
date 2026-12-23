@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["action","examples","sparse","temperley_lieb"]};
+window.SIDEBAR_ITEMS = {"mod":["action","coloured","examples","field","program","sparse","temperley_lieb"]};

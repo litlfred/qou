@@ -17,14 +17,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 371
+      "line": 374
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",
      "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesProp18",
      "description": {
       "layer": "L2",
-      "text": "**Prop. 18 (named hypothesis).** `H`, standing for the rational Hecke algebra `H_ℚ`, with its\nelements `μ n` and `e γ`, satisfies `HeckeRelations` and is universal: every algebra with\ninvolution carrying elements that satisfy the relations receives exactly one `*`-homomorphism\nfrom `H` matching the generators `μ n`, `n ≥ 1`, and `e γ`. (`μ 0` is a junk value that no relation\nconstrains, so asking `f (μ 0) = μ' 0` would make the statement false for `H_ℚ`.) The partial result proved in `BostConnesHecke.lean`\n(`rho_mul`, `avgProj_mul_self`) is the multiplicativity of relation (f) on `ℚ[G]`."
+      "text": "**Prop. 18**, proved for the Hecke algebra as `bostConnesProp18_heckeQ`. `H`, standing for the rational Hecke algebra `H_ℚ`, with its\nelements `μ n` and `e γ`, satisfies `HeckeRelations` and is universal: every algebra with\ninvolution carrying elements that satisfy the relations receives exactly one `*`-homomorphism\nfrom `H` matching the generators `μ n`, `n ≥ 1`, and `e γ`. (`μ 0` is a junk value that no relation\nconstrains, so asking `f (μ 0) = μ' 0` would make the statement false for `H_ℚ`.) The partial result proved in `BostConnesHecke.lean`\n(`rho_mul`, `avgProj_mul_self`) is the multiplicativity of relation (f) on `ℚ[G]`."
      },
      "usedBy": []
     }
@@ -50,7 +50,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 315
+      "line": 318
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",
@@ -69,7 +69,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 330
+      "line": 333
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",
@@ -102,7 +102,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 387
+      "line": 390
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",

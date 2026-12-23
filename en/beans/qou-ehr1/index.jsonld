@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-ehr1",
   "dcterms:title": "Prove Ehrhart's theorem and Ehrhart-Macdonald reciprocity in Lean (Beck-Robins 3.8 and 4.1)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T19:45:00Z",
-  "dcterms:modified": "2026-12-22T20:00:00Z",
+  "dcterms:modified": "2026-12-22T23:20:24Z",
   "dcterms:isPartOf": {
     "@id": "../qou-fpjy/",
     "dcterms:identifier": "qou-fpjy",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ehr1--prove-ehrharts-theorem-and-reciprocity-in-lean.md"
   },
-  "dcterms:description": "`EhrhartTheorem` and `EhrhartMacdonaldReciprocity` were cited statements in `QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean`, with no proof and no use elsewhere.\n\nClaimed and done 2026-12-22 by thread \"Work the backlog, lane 1 of 3 (evening)\", branch `claude/ehrhart-theorem-proved`: both are proved for every dimension d, for integral polytopes of full dimension, standard axioms only (`QOU/MathlibExt/EhrhartTheorem.lean`). The one topological step is `QOU/Transcendental/MathlibExt/OpenSetLineEscape.lean`; the combinatorics is in five `MathlibExt` modules.\n\nNot covered: rational (non-integral) polytopes, where the count is a quasipolynomial, and polytopes of lower dimension than the ambient space.\n\n## Done when\n\nThe branch is merged."
+  "dcterms:description": "`EhrhartTheorem` and `EhrhartMacdonaldReciprocity` were cited statements in `QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean`, with no proof and no use elsewhere.\n\nClaimed and done 2026-12-22 by thread \"Work the backlog, lane 1 of 3 (evening)\", branch `claude/ehrhart-theorem-proved`: both are proved for every dimension d, for integral polytopes of full dimension, standard axioms only (`QOU/MathlibExt/EhrhartTheorem.lean`). The one topological step is `QOU/Transcendental/MathlibExt/OpenSetLineEscape.lean`; the combinatorics is in five `MathlibExt` modules.\n\nNot covered: rational (non-integral) polytopes, where the count is a quasipolynomial, and polytopes of lower dimension than the ambient space.\n\n## Done when\n\nThe branch is merged.\n\n## Completed 2026-12-22T23:20:24Z\n\nMerged in PR #17611 (thread \"Work the backlog, lane 1 of 3 (evening)\")."
 }

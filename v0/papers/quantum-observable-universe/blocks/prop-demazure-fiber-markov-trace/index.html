@@ -30,7 +30,7 @@
     "papers/quantum-observable-universe/blocks/prf-demazure-fiber-markov-trace"
   ],
   "cites": [
-    "references/fulton-harris1991",
+    "references/kashiwara1990-duke",
     "references/lecouvey2007",
     "references/macdonald1995"
   ],
@@ -43,7 +43,7 @@
     "wenzl-bridge",
     "crystal-basis-shortcut"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum",
+  "leanRef": "qou:Demazure.fiber_trace",
   "text": "demazure-fiber-markov-trace.md",
   "leanSource": "demazure-fiber-markov-trace.lean",
   "provenance": "authored"
@@ -80,7 +80,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-demazure-fiber-markov-trace</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:demazure-fiber-markov-trace">en/quantum-observable-universe/#prop:demazure-fiber-markov-trace</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.9.449</span> <strong>Demazure-fiber Markov-trace functional <code class="language-math math-inline">T^{\mathrm{Dem}}(\lambda; w) = y_\lambda \cdot D_w(\lambda) / D_{w_0}(\lambda)</code>.</strong> <em>Let <code class="language-math math-inline">D_w(\lambda)</code> be the Demazure character of the irreducible <code class="language-math math-inline">\mathrm{GL}_n</code>-module <code class="language-math math-inline">V(\lambda)</code> of highest weight <code class="language-math math-inline">\lambda</code> (Demazure characters are defined for highest-weight modules, not for <code class="language-math math-inline">S_n</code>-modules). Define the Demazure-fiber functional via principal specialisation <code class="language-math math-inline">x_i \mapsto q^{i-1}</code>:</em></p>
+<p><span class="fa-block-kind">Proposition II.9.448</span> <strong>Demazure-fiber Markov-trace functional <code class="language-math math-inline">T^{\mathrm{Dem}}(\lambda; w) = y_\lambda \cdot D_w(\lambda) / D_{w_0}(\lambda)</code>.</strong> <em>Let <code class="language-math math-inline">\lambda</code> be a partition and let <code class="language-math math-inline">S_n</code> permute the variables of <code class="language-math math-inline">\mathbb{Z}[x_1, \dots, x_n]</code>. For <code class="language-math math-inline">w \in S_n</code> with reduced word <code class="language-math math-inline">s_{i_1} \cdots s_{i_k}</code> put <code class="language-math math-inline">\pi_w = \pi_{i_1} \cdots \pi_{i_k}</code>, where</em></p>
+<pre><code class="language-math math-display">  \pi_i f \;=\; \frac{x_i f - x_{i+1}\, s_i(f)}{x_i - x_{i+1}} .</code></pre>
+<p><em>This does not depend on the reduced word. Let <code class="language-math math-inline">D_w(\lambda) = \pi_w(x^\lambda)</code> be the Demazure character; it is the character of the Demazure module of <code class="language-math math-inline">w</code> in the irreducible <code class="language-math math-inline">\mathrm{GL}_n</code>-module of highest weight <code class="language-math math-inline">\lambda</code> <span class="cite" data-keys="kashiwara1990-duke">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashiwara1990-duke/">Kashiwara 1993</a>]</span>. Define the Demazure-fiber functional via principal specialisation <code class="language-math math-inline">x_i \mapsto q^{i-1}</code>:</em></p>
 <pre><code class="language-math math-display">  \boxed{\;
     T^{\mathrm{Dem}}(\lambda;\, w)
     \;:=\;
@@ -88,7 +90,7 @@ addEventListener("DOMContentLoaded", () => {
     \cdot
     \frac{D_w(\lambda)}{D_{w_0}(\lambda)}.
   \;}</code></pre>
-<p><em>Assume <code class="language-math math-inline">\ell(\lambda) \le n</code> and <code class="language-math math-inline">q > 0</code>. Then the denominator <code class="language-math math-inline">D_{w_0}(\lambda)</code> is non-zero, so the functional is defined at <code class="language-math math-inline">w_0</code>, and at the longest element it saturates to the Jones–Markov coefficient:</em></p>
+<p><em>Assume <code class="language-math math-inline">\ell(\lambda) \le n</code> and <code class="language-math math-inline">q > 0</code>. Then <code class="language-math math-inline">D_{w_0}(\lambda)</code> is the sum of <code class="language-math math-inline">x^T</code> over the semistandard tableaux <code class="language-math math-inline">T</code> of shape <code class="language-math math-inline">\lambda</code> with entries in <code class="language-math math-inline">\{1, \dots, n\}</code>. At the principal specialisation it is non-zero, so the functional is defined, and at the longest element it saturates to the Jones–Markov coefficient:</em></p>
 <pre><code class="language-math math-display">  T^{\mathrm{Dem}}(\lambda;\, w_0) \;=\; y_\lambda .</code></pre>
 <p><em>Its values at <code class="language-math math-inline">w &#x3C; w_0</code>, read as <code class="language-math math-inline">q</code>-weighted shares of <code class="language-math math-inline">V(\lambda)</code>, are described in <a href="../../../../../en/quantum-observable-universe/#rem:demazure-fiber-share">the Demazure-fiber share</a>.</em></p>
 </div>
@@ -103,9 +105,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Demazure-fiber Markov-trace functional $T^{\mathrm{Dem}}(\lambda; w) = y_\lambda \cdot D_w(\lambda) / D_{w_0}(\lambda)$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-demazure-fiber-markov-trace</dd>
-<dt>cites</dt><dd><ul><li>references/fulton-harris1991</li><li>references/lecouvey2007</li><li>references/macdonald1995</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/kashiwara1990-duke</li><li>references/lecouvey2007</li><li>references/macdonald1995</li></ul></dd>
 <dt>tags</dt><dd><ul><li>demazure</li><li>markov-trace</li><li>resonance</li><li>kashiwara-graph</li><li>weight-lattice</li><li>wenzl-bridge</li><li>crystal-basis-shortcut</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum</dd>
+<dt>leanRef</dt><dd>qou:Demazure.fiber_trace</dd>
 <dt>text</dt><dd>demazure-fiber-markov-trace.md</dd>
 <dt>leanSource</dt><dd>demazure-fiber-markov-trace.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

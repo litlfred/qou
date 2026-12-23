@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-joh9",
   "dcterms:title": "Prove Johansson's Lemma 3.9 in Lean: Bessel functions at the Airy edge",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T20:29:00Z",
-  "dcterms:modified": "2026-12-22T21:00:00Z",
+  "dcterms:modified": "2026-12-22T23:20:24Z",
   "dcterms:isPartOf": {
     "@id": "../qou-fpjy/",
     "dcterms:identifier": "qou-fpjy",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-joh9--prove-johanssons-lemma-3-9.md"
   },
-  "dcterms:description": "`JohanssonLemma39` (arxiv-math-9906120v3, Lemma 3.9) was a named hypothesis in `QOU/Transcendental/BraidKnotOctonion/JohanssonBesselEdge.lean`.\n\nClaimed and proved 2026-12-22 by thread \"Work the backlog, lane 1 of 3 (evening)\", branch `claude/biane-characters-concentrate` (together with qou-bia2): `johanssonLemma39`, standard axioms only. Both the bound (3.41) and the uniform Airy limit (3.42), for Bessel functions of every real order.\n\nReusable, in `QOU/Transcendental/MathlibExt/SchlafliBessel/`: Hankel's integral for 1/Γ (`im_contour_hankel`), Schläfli's integral for real order (`im_contour_schlafli`), the Airy function as an integral on the ray of angle π/3 (`airyAi_eq_ray`).\n\n## Done when\n\nThe branch is merged."
+  "dcterms:description": "`JohanssonLemma39` (arxiv-math-9906120v3, Lemma 3.9) was a named hypothesis in `QOU/Transcendental/BraidKnotOctonion/JohanssonBesselEdge.lean`.\n\nClaimed and proved 2026-12-22 by thread \"Work the backlog, lane 1 of 3 (evening)\", branch `claude/biane-characters-concentrate` (together with qou-bia2): `johanssonLemma39`, standard axioms only. Both the bound (3.41) and the uniform Airy limit (3.42), for Bessel functions of every real order.\n\nReusable, in `QOU/Transcendental/MathlibExt/SchlafliBessel/`: Hankel's integral for 1/Γ (`im_contour_hankel`), Schläfli's integral for real order (`im_contour_schlafli`), the Airy function as an integral on the ray of angle π/3 (`airyAi_eq_ray`).\n\n## Done when\n\nThe branch is merged.\n\n## Completed 2026-12-22T23:20:24Z\n\nMerged in PR #17653 (thread \"Work the backlog, lane 1 of 3 (evening)\")."
 }

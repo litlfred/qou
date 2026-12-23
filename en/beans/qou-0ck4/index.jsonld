@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-0ck4",
   "dcterms:title": "Strengthen the Lean of thm:graded-observational-completeness beyond finite Bool completeness",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T15:08:24Z",
-  "dcterms:modified": "2026-12-22T15:08:24Z",
+  "dcterms:modified": "2026-12-23T00:05:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-da6d/",
     "dcterms:identifier": "qou-da6d",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ck4--strengthen-the-lean-of-thm-graded-observational-co.md"
   },
-  "dcterms:description": "Owner card 2026-12-22 15:05Z (\"Both: scope now, Lean later\") on the RT-3 finding that the title of `thm:graded-observational-completeness` promises more than its Lean proves. A scope sentence and narrower title were added to the statement on the same day; this item is the \"Lean later\" half.\n\nThe Lean proves completeness over finite admissible sets with Bool evaluation, consistency as non-provability of bottom over finite models, and the trivial recursive fixed point. Strengthen toward the Goedel/Lawvere-shaped results the block's framing suggests, or keep the narrowed scope.\n\n## Done when\nThe Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first.\n\nClaimed 2026-12-22 by thread \"Work the backlog, lane 1 of 3 (evening)\".\n\n2026-12-22: proved on branch `claude/neutron-strand-labels` (`QOU/InformationTheory/BoundedObservationalCompleteness.lean`, clause 5 of the statement). Waits for an owner card."
+  "dcterms:description": "Owner card 2026-12-22 15:05Z (\"Both: scope now, Lean later\") on the RT-3 finding that the title of `thm:graded-observational-completeness` promises more than its Lean proves. A scope sentence and narrower title were added to the statement on the same day; this item is the \"Lean later\" half.\n\nThe Lean proves completeness over finite admissible sets with Bool evaluation, consistency as non-provability of bottom over finite models, and the trivial recursive fixed point. Strengthen toward the Goedel/Lawvere-shaped results the block's framing suggests, or keep the narrowed scope.\n\n## Done when\nThe Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first.\n\nClaimed 2026-12-22 by thread \"Work the backlog, lane 1 of 3 (evening)\".\n\n2026-12-22: proved on branch `claude/neutron-strand-labels` (`QOU/InformationTheory/BoundedObservationalCompleteness.lean`, clause 5 of the statement). Waits for an owner card.\n\n## Completed 2026-12-22T23:20:24Z\n\nMerged in PR #17611 (thread \"Work the backlog, lane 1 of 3 (evening)\").\n\n2026-12-22: Lawvere's fixed-point theorem, in any category with binary products and a terminal object and for types, added in PR litlfred/qou#17809 (owner card 23:06Z); clause 1's diagonal obstruction is derived from it. Lane 1 had landed clause 5 in #17611."
 }

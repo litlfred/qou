@@ -4122,7 +4122,8 @@
       "module": "schemas/lean-packages.ts",
       "instance": "qou",
       "name": "lean-packages",
-      "graphNode": "undeclared",
+      "graphNode": "none",
+      "reason": "a registry the pipeline imports, not a schema document",
       "summary": "Lean package registry — single source of truth for mapping",
       "isTest": false
     },
@@ -4130,7 +4131,8 @@
       "module": "schemas/qou-types.ts",
       "instance": "qou",
       "name": "qou-types",
-      "graphNode": "undeclared",
+      "graphNode": "none",
+      "reason": "TypeScript types the pipeline imports, not a schema document",
       "summary": "QOU Type Definitions — Proof Objects, Glossary, and Formalization Pipeline",
       "isTest": false
     }

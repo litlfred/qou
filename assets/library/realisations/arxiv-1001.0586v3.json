@@ -7,24 +7,24 @@
    "claim": "arxiv-1001.0586v3#theorem:1",
    "kind": "theorem",
    "number": "1",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.MassTheory.TetrahedronDimerPacking.CEGNoOverlap",
-     "keyword": "class",
-     "status": "stated",
+     "name": "QOU.MassTheory.TetrahedronDimerPacking.chen_engel_glotzer_theorem1",
+     "keyword": "theorem",
+     "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/TetrahedronDimerPacking.lean",
-      "line": 135
+      "line": 303
      },
      "package": "qou",
      "module": "QOU.MassTheory.TetrahedronDimerPacking",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.TetrahedronDimerPacking/QOU.MassTheory.TetrahedronDimerPacking.CEGNoOverlap",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.TetrahedronDimerPacking/QOU.MassTheory.TetrahedronDimerPacking.chen_engel_glotzer_theorem1",
      "description": {
       "layer": "L2",
-      "text": "Chen–Engel–Glotzer Theorem 1, its packing claim: distinct translates of the motif's\ntetrahedra by `L₊` have disjoint interiors. Stated until proved."
+      "text": "**Chen–Engel–Glotzer Theorem 1**: the double dimer configuration is a packing, and its\ndensity is `4000/4671`."
      },
      "usedBy": []
     }
@@ -84,20 +84,20 @@
    {
     "claim": "arxiv-1001.0586v3#theorem:1",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "1",
     "pages": "7-7",
     "lean": [
      {
-      "name": "QOU.MassTheory.TetrahedronDimerPacking.CEGNoOverlap",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.MassTheory.TetrahedronDimerPacking/QOU.MassTheory.TetrahedronDimerPacking.CEGNoOverlap"
+      "name": "QOU.MassTheory.TetrahedronDimerPacking.chen_engel_glotzer_theorem1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.TetrahedronDimerPacking/QOU.MassTheory.TetrahedronDimerPacking.chen_engel_glotzer_theorem1"
      }
     ]
    }
   ],
   "tally": {
-   "stated": 1,
+   "proved": 1,
    "none": 4
   },
   "notListed": {},

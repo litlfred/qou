@@ -24,7 +24,8 @@
   "kind": "proof",
   "title": "Spectral theory and Sobolev embedding of the $q$-Laplacian on $\\Omega^1(A)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev"
+    "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev",
+    "papers/quantum-observable-universe/blocks/prop-q-integer-square-bounds"
   ],
   "proofSketch": true,
   "text": "p1-spectral-sobolev-proof.md",
@@ -102,14 +103,7 @@ Since <code class="language-math math-inline">[k]_q = q^{k-1} + q^{k-3} + \cdots
   \frac{q^2}{q^2 - 1}
    &#x3C;  \infty .</code></pre>
 <p><strong>Part (b).</strong>
-By Step 3, <code class="language-math math-inline">\mu_k^{(q)} = [k]_q^2</code> with
-<code class="language-math math-inline">[k]_q = (q^k - q^{-k})/(q - q^{-1})</code>, so</p>
-<pre><code class="language-math math-display">  \mu_k^{(q)}
-  = \frac{q^{2k} - 2 + q^{-2k}}{(q - q^{-1})^2}
-  \;\leq\;
-  \frac{q^{2k}}{(q - q^{-1})^2}\left(1 + q^{-4k}\right),</code></pre>
-<p>and, from <code class="language-math math-inline">[k]_q \geq q^{k-1}</code>, <code class="language-math math-inline">\mu_k^{(q)} \geq q^{2k-2}</code> for <code class="language-math math-inline">k \geq 1</code>.
-Hence <code class="language-math math-inline">\mu_k^{(q)} = \Theta(q^{2k})</code>.</p>
+By Step 3, <code class="language-math math-inline">\mu_k^{(q)} = [k]_q^2</code>. The growth <code class="language-math math-inline">\mu_k^{(q)} = \Theta(q^{2k})</code> is then <a href="../../../../../en/quantum-observable-universe/#prop:q-integer-square-bounds">the two-sided bound on the square of a <code class="language-math math-inline">q</code>-integer</a>.</p>
 <p><strong>Part (c): Sobolev embedding.</strong></p>
 <p>For <code class="language-math math-inline">v = \sum_k \hat{v}_kz^k</code> with
 <code class="language-math math-inline">\lVert v \rVert_{H^1_q}^2
@@ -139,7 +133,7 @@ Hence <code class="language-math math-inline">\mu_k^{(q)} = \Theta(q^{2k})</code
 <dt>label</dt><dd>prf:q-spectral-sobolev-sketch</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Spectral theory and Sobolev embedding of the $q$-Laplacian on $\Omega^1(A)$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev</li><li>papers/quantum-observable-universe/blocks/prop-q-integer-square-bounds</li></ul></dd>
 <dt>proofSketch</dt><dd>true</dd>
 <dt>text</dt><dd>p1-spectral-sobolev-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

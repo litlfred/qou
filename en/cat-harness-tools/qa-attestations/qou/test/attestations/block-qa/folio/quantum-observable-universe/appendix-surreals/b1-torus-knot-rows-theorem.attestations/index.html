@@ -233,6 +233,24 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;appendix-surreals/b1-torus-knot-rows-theorem.md:1 &#39;Every torus-knot row of [GS-depth ...] is theorem-level&#39; vs lean/QOU/Observations/B1TorusKnotRowsTheorem.lean:20 &#39;b1_holds : ℕ → ℕ → Prop&#39; and :35-37 &#39;theorem b1_torus_knot_rows [ctx : B1TorusKnotRowsContext] : ∀ r s : ℕ, Nat.Coprime r s → 2 ≤ r → 2 ≤ s → ctx.b1_holds r s := ctx.b1_from_tate_rationality ctx.h_bloch_suslin ctx.h_garoufalidis_le&#39;&quot;,
       &quot;notes&quot;: &quot;Lean b1_torus_knot_rows (QOU/Observations/B1TorusKnotRowsTheorem.lean:35, sorry-free) applies the class field b1_from_tate_rationality to the class&#39;s own witness fields; b1_holds is an opaque ℕ → ℕ → Prop, so the theorem has no content about torus knots (Vol = 0 in P_2/P_1, CS ∈ pi^2·Q ⊂ P_2, Kashaev–Tirkkonen). It also cites Garoufalidis–Lê where the narrative uses Kashaev–Tirkkonen. Fix: formalise the checkable part concretely (e.g. the CS rational factor -(p^2-1)(q^2-1)/(24pq) for the six knots, and pi^2 = -(i·pi)^2 as a product of two depth-1 periods in whatever period-filtration type exists), and cite the Seifert-fibred/volume and Kashaev–Tirkkonen inputs via provedIn, or demote to a conjecture with a bean.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f18ade1e46f0&quot;,
+        &quot;ts&quot;: &quot;03cb1a7dc7fb&quot;,
+        &quot;lean&quot;: &quot;1ba5a8294ffe&quot;,
+        &quot;lean_statement&quot;: &quot;0544a8c3600a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:torus-knot-rows-review-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T18:02:41.426Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9783f77a64137fd406d3ae2a65ff3af6e161476c&quot;,
+      &quot;evidence&quot;: &quot;Two independent readers. Table, component pairing, Kashaev-Tirkkonen phases and the sign at meridian trace -2 were recomputed from the cited papers; the volume, Chern-Simons and growth items match the hypotheses and conclusions of b1_torus_knot_rows. Hypotheses are satisfiable; placement in step 2 is proved. Standard axioms only.&quot;,
+      &quot;notes&quot;: &quot;The second reader&#39;s wording corrections were applied afterwards by the author agent; the claims and the Lean did not change after that reading.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

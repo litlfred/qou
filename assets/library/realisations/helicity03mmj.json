@@ -67,19 +67,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
-     "keyword": "def",
-     "status": "stated",
+     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+     "keyword": "theorem",
+     "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/OfGauge.lean",
-      "line": 29
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean",
+      "line": 25
      },
      "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
+     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
      "description": {
       "layer": "L2",
-      "text": "**Khesin Thm. 2.2 on `ℝ³`**: for a volume-preserving `C²` diffeomorphism `φ` and a compactly\nsupported field `ξ = curl A`, the helicity of `φ_* ξ`, computed with *any* `C¹` potential, equals\nthe helicity of `ξ`."
+      "text": "**Helicity is invariant under volume-preserving diffeomorphisms**, with the potential\ntransported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both\nsides are Bochner integrals, related by the change-of-variables formula)."
      },
      "usedBy": [
       {
@@ -95,19 +95,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
-     "keyword": "theorem",
-     "status": "proved",
+     "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
+     "keyword": "def",
+     "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean",
-      "line": 25
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/OfGauge.lean",
+      "line": 29
      },
      "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
      "description": {
       "layer": "L2",
-      "text": "**Helicity is invariant under volume-preserving diffeomorphisms**, with the potential\ntransported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both\nsides are Bochner integrals, related by the change-of-variables formula)."
+      "text": "**Khesin Thm. 2.2 on `ℝ³`**: for a volume-preserving `C²` diffeomorphism `φ` and a compactly\nsupported field `ξ = curl A`, the helicity of `φ_* ξ`, computed with *any* `C¹` potential, equals\nthe helicity of `ξ`."
      },
      "usedBy": [
       {
@@ -247,14 +247,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3/QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22"
      },
      {
-      "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22"
-     },
-     {
       "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot"
+     },
+     {
+      "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22"
      },
      {
       "name": "MathlibExt.KhesinHelicityInvariance.VF",
@@ -394,12 +394,12 @@
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/fluid-dynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

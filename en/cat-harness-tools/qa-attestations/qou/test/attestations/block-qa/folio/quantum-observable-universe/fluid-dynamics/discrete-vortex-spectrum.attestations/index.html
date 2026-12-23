@@ -377,6 +377,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Lean: `def` returning four context fields (self-assuming). Item 3 is wrong as stated: the ladder operators E_± of U_q(sl₂) preserve each irreducible V_j (they change the weight m by ±1), so they cannot mediate j → j±1 transitions; a Δj = ±1 rule needs a vector (tensor) operator&quot;,
       &quot;notes&quot;: &quot;Hand review 2026-11-15 (statement vs Lean); issue #8020. &quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f5b66bfc614c&quot;,
+        &quot;ts&quot;: &quot;26d96dda1a70&quot;,
+        &quot;lean&quot;: &quot;be9ce1d5eb21&quot;,
+        &quot;lean_statement&quot;: &quot;ab8402310efd&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session_01Qmmkt7PMZNBmBucEeLrTrE&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T20:57:49.462Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;739b3a812b33549c836f01b778d66790bd79b7a0&quot;,
+      &quot;evidence&quot;: &quot;Read statement, proof and Lean in full. discrete_vortex_spectrum: R commutative ring, s a unit, q = s^2, n = 2j; IsBracket s n a is (q - q^-1) a = s^n - s^-n; q - q^-1 not a zero divisor on M (hM) or in R (hR), as the block assumes. Item 1: H F^l w = c [j][j+1] F^l w for every l, w of highest weight s^(2n) = q^(2j). Item 2: level difference c [2j+2] (IsBracket s (2(n+2))). Existence of half-odd brackets when s + s^-1 is a unit is exists_isBracket. The proof follows apply_string and transition. Not in Lean, and said outside the numbered items: the limit q -&gt; 1 and the spin rule, which the block states is an assumption.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

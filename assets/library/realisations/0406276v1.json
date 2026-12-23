@@ -68,19 +68,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
+     "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/HelicityBound.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/NormBound.lean",
       "line": 27
      },
      "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound/QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
      "description": {
       "layer": "L2",
-      "text": "**DeTurck–Gluck Thm 7, the helicity bound on `ℝ³`**: `|H(V)| ≤ R |V|²_{L²(Ω)}`."
+      "text": "**DeTurck–Gluck Thm 7, the `ℝ³` clause**: `|BS(V)|_{L²(Ω)} ≤ R |V|_{L²(Ω)}`."
      },
      "usedBy": [
       {
@@ -96,19 +96,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
+     "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/NormBound.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/HelicityBound.lean",
       "line": 27
      },
      "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound/QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
      "description": {
       "layer": "L2",
-      "text": "**DeTurck–Gluck Thm 7, the `ℝ³` clause**: `|BS(V)|_{L²(Ω)} ≤ R |V|_{L²(Ω)}`."
+      "text": "**DeTurck–Gluck Thm 7, the helicity bound on `ℝ³`**: `|H(V)| ≤ R |V|²_{L²(Ω)}`."
      },
      "usedBy": [
       {
@@ -237,14 +237,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3"
      },
      {
-      "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le"
-     },
-     {
       "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound/QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3"
+     },
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le"
      },
      {
       "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckS3H3",
@@ -282,7 +282,7 @@
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/a50fc9dc1ac2ff18a6b23505996f9ca415c733d7/folio/quantum-observable-universe/fluid-dynamics"
     }
    ]
   }

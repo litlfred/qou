@@ -22,7 +22,7 @@
   ],
   "label": "prop:quantum-universe-exists",
   "kind": "proposition",
-  "title": "Existence of quantum universes (trivial witness)",
+  "title": "Existence of quantum universes",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
@@ -35,7 +35,7 @@
     "existence",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.QuantumUniverse.exists_instance",
+  "leanRef": "qou:QOU.QuantumUniverse.exists_with_nontrivial",
   "text": "quantum-universe-exists.md",
   "leanSource": "quantum-universe-exists.lean",
   "provenance": "authored"
@@ -72,8 +72,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-quantum-universe-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:quantum-universe-exists">en/quantum-observable-universe/#prop:quantum-universe-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.1.27</span> <strong>Existence of quantum universes (trivial witness).</strong> The four <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> axioms and the conditions on a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">model</a> are jointly satisfiable: over every commutative ring <code class="language-math math-inline">R</code>, there exists a model <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code>.</p>
-<p><strong>Scope.</strong> The witness is the trivial one: <code class="language-math math-inline">R</code>-modules with <code class="language-math math-inline">A = \mathbb{1}</code>. It shows the axioms are consistent, not that a non-trivial quantum universe exists, and it does not extend to a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>, whose two-strand chirality condition fails for the flip, since the flip is its own inverse.</p>
+<p><span class="fa-block-kind">Proposition I.1.27</span> <strong>Existence of quantum universes.</strong> The four <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> axioms and the conditions on a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">model</a> are jointly satisfiable: over every commutative ring <code class="language-math math-inline">R</code>, there exists a model <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code>.</p>
+<p>If <code class="language-math math-inline">R \neq 0</code>, there is one that is not the trivial choice <code class="language-math math-inline">A = \mathbb{1}</code>. For every finite group <code class="language-math math-inline">G \neq 1</code>, the category <code class="language-math math-inline">\mathbf{C} = R\text{-}\mathbf{Mod}</code> with the group algebra <code class="language-math math-inline">A = R[G]</code> is a model: its aether object has a non-zero augmentation ideal <code class="language-math math-inline">\ker \varepsilon</code>, so it is not isomorphic to <code class="language-math math-inline">\mathbb{1}</code>.</p>
+<p><strong>Scope.</strong> The braiding of these models is the flip and the twist is the identity, so they do not see <code class="language-math math-inline">q</code>. They do not extend to a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>, whose two-strand chirality condition fails for the flip, since the flip is its own inverse.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -83,11 +84,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:quantum-universe-exists</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Existence of quantum universes (trivial witness)</dd>
+<dt>title</dt><dd>Existence of quantum universes</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-universe</li><li>papers/quantum-observable-universe/blocks/def-quantum-universe-model</li><li>papers/quantum-observable-universe/blocks/ex-rigid-monoidal-vect</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-quantum-universe-exists</dd>
 <dt>tags</dt><dd><ul><li>existence</li><li>quantum-universe</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.QuantumUniverse.exists_instance</dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumUniverse.exists_with_nontrivial</dd>
 <dt>text</dt><dd>quantum-universe-exists.md</dd>
 <dt>leanSource</dt><dd>quantum-universe-exists.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
