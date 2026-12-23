@@ -7284,6 +7284,7 @@ import QOU.Transcendental.MathlibExt.EquivariantForms
 import QOU.Transcendental.MathlibExt.EquivariantDecomposition
 import QOU.Transcendental.MathlibExt.InvariantWeights
 import QOU.Transcendental.MathlibExt.HaarUnits
+import QOU.Transcendental.MathlibExt.SmoothingDerivative
 import QOU.Transcendental.MathlibExt.InfinitesimalEquivariance
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
