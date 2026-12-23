@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1987",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open and merge a PR with the relative cohomology of gl(N) in Lean",
+  "decides": "Open a PR for the relative cohomology of GL(N)?",
+  "statement": "Open one PR that proves in Lean, for every finite set of real and complex places and every degree n at most N, the dimension of the relative Lie algebra cohomology of the product of the gl(V) relative to the product of the orthogonal and unitary groups, and the same for the elements of norm one, and merge it once its checks pass. This is one part of Borel's rank theorem.",
+  "topics": [
+    "decision-cards",
+    "lean",
+    "borel-rank"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:relative-cohomology-thread",
+      "name": "Relative Lie algebra cohomology thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Open it, ask before merging",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDArqaQQX9fTNhkntnLcP6r"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/LieCohomologyPlaces/Dimension.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/LieCohomologyPlaces/NormOne.lean"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge a PR with the relative cohomology of gl(N) in Lean",
+  "createdAt": "2026-12-22",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "relative-cohomology-thread",
+        "displayName": "Relative Lie algebra cohomology thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "In-paper proof in sections/sec-012-6-case-s2.md (p. 8-9)",
     "claim_id": "arxiv-1404.0331v1#proposition:6.1",
-    "lean_status": "doc-cited-in-lean-unlinked-claim"
+    "lean_status": "proved-here"
   }
 }

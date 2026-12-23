@@ -101,6 +101,9 @@ GATES = [
     g("q-integer-carriers", "No new q-integer recursion or aether-ring carrier (canonical + bridges)",
       [PY, S + "q-integer-carrier-lint.py", "--check"], "warn",
       because="owner 2026-12-17: 'A Canonical + bridges'; canonical u_n is Polynomial.Chebyshev.S, canonical aether ring is the pair ring AetherExt"),
+    g("proof-pullback", "Agent audit: proofs that could be pulled back to an earlier stage or made simpler",
+      [PY, S + "proof-pullback-audit.py", "--check"], "census", clean=r"\b0 open proposals\b",
+      because="owner 2026-12-23: \"Set up qa agentic audit for proofs if they could be pulled back or simpler\""),
     # ── vacuity and self-assumption ────────────────────────────────────────────
     g("vacuity-ledger", "Vacuity candidates carry a fresh agent verdict (review ledger)",
       ["bun", "run", "folio/pipeline/lean-vacuity-axiom-audit.ts", "--check-ledger", "--quiet"], "warn"),

@@ -49,7 +49,38 @@ def w_e(q):
 
 
 def G(z, q):
-    return mp.nsum(lambda m: (m + 1) * z * q ** (-m) / (1 - z * q ** (-m)), [0, mp.inf])
+    """q-volume via exact head + rearranged tail with proved geometric remainder bound."""
+    qi = 1 / q
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
+    az = abs(z)
+    if az == 0:
+        return mp.mpf(0)
+    M = 0
+    r = az
+    while r > mp.mpf(1) / 4:
+        M += 1
+        r *= qi
+    head = mp.mpf(0)
+    qm = mp.mpf(1)
+    for m in range(M):
+        w = z * qm
+        head += (m + 1) * w / (1 - w)
+        qm *= qi
+    pref = (M + 1) / ((1 - qi) ** 2 * (1 - r))
+    tail = mp.mpf(0)
+    zk = z
+    qkm = qm
+    qk = qi
+    r_pow = r
+    while True:
+        tail += zk * qkm * (M + 1 - M * qk) / ((1 - qk) ** 2)
+        r_pow *= r
+        if pref * r_pow < tol:
+            break
+        zk *= z
+        qkm *= qm
+        qk *= qi
+    return head + tail
 
 
 def W_mu(q):

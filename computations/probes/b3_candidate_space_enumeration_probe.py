@@ -118,7 +118,7 @@ def c2_poly(N):
     return lambda n: mp.mpf(N + 1) * n * (N - n) / (2 * N)
 
 
-def c2_trunc(N):
+def c2_support_capped(N):
     return lambda n: (mp.mpf(N + 1) * n * (N - n) / (2 * N) if n <= N else mp.mpf(0))
 
 
@@ -153,7 +153,7 @@ def main() -> int:
     print("\n  polynomial vs SUPPORT-TRUNCATED (the bug my first scan hit):")
     trows = []
     for N in (2, 3, 4, 5, 6):
-        p, t = d3(c2_poly(N)), d3(c2_trunc(N))
+        p, t = d3(c2_poly(N)), d3(c2_support_capped(N))
         trows.append({"N": N, "d3_poly": fmt(p), "d3_truncated": fmt(t),
                       "cutoff_at": N + 1, "cutoff_in_window": N + 1 <= 4})
         print(f"    N={N}  D^3 poly {mp.nstr(p,3):>10}   D^3 trunc {mp.nstr(t,6):>10}   "
@@ -176,7 +176,7 @@ def main() -> int:
              ("su4_cubic_anomaly", lambda n: mp.mpf(ANOM[n])),
              ("partition_count", lambda n: mp.mpf(PARTS[n])),
              ("A_cubed", lambda n: mp.mpf(n ** 3)),
-             ("su2_C2_support_truncated", c2_trunc(2))]
+             ("su2_C2_support_truncated", c2_support_capped(2))]
     rows, n_wrong = [], 0
     for nm, f in cands:
         a, b = d3(f), d4(f)
