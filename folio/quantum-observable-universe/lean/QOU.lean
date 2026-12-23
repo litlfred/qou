@@ -7580,3 +7580,4 @@ import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Vanishing
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
 import QOU.Transcendental.OperatorAlgebra.HaploidStandard
 import QOU.Transcendental.OperatorAlgebra.HaploidAetherQSystem
+import QOU.Transcendental.OperatorAlgebra.HaploidAetherQSystemUqRep
