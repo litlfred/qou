@@ -67,7 +67,8 @@ theorem finite_between (L : Submodule R V) (m : R)
   let N := range (lsmul R L m)
   let f : Submodule R V → Set (L ⧸ N) := fun Q => ((Q.comap L.subtype).map N.mkQ : Set _)
   haveI : Finite (L ⧸ N) := hfin
-  refine Set.Finite.of_finite_image (f := f) (Set.finite_univ.subset (Set.subset_univ _)) fun Q hQ Q' hQ' hf => ?_
+  refine Set.Finite.of_finite_image (f := f) (Set.finite_univ.subset (Set.subset_univ _))
+    fun Q hQ Q' hQ' hf => ?_
   have hker (Q : Submodule R V) (hQ : L.map (lsmul R V m) ≤ Q) : N ≤ Q.comap L.subtype := by
     rintro _ ⟨w, rfl⟩
     exact hQ ⟨w, w.2, rfl⟩
