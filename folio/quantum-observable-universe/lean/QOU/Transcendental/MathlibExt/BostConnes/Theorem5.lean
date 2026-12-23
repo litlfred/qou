@@ -19,7 +19,7 @@ A state is a `ℂ`-linear functional on the complexified Hecke algebra, given by
 (`IsKMS`). The version for the C*-dynamical system of the paper is `bostConnesThm5_cstar` in
 `Theorem5Final.lean`; its C*-algebra is the closure of the convolution operators (`bostConnes_reduced`). The factors for `β > 1`
 are of type `I_∞` (`bostConnesThm5_typeOne`), and for `β ≤ 1` the KMS state generates a factor
-(`bostConnesThm5_factor`); that its type is `III_1` is not proved.
+(`bostConnesThm5_factor`), of type `III_1` (`TypeThree.bostConnesThm5_typeThree` in `TypeThree/Theorem5.lean`).
 
 ## References
 - [bost-connes1995] J.-B. Bost, A. Connes, Selecta Math. 1 (1995) 411–457

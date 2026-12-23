@@ -44,7 +44,7 @@ Prop. 18 (f) and of the Galois symmetry are proved in `MathlibExt/BostConnesHeck
    `Theorem5Final.lean`, and `bostConnes_reduced` in `Reduced.lean` identifies the C*-algebra with the
    closure of the convolution operators on `ℓ²` of the cosets. For `β > 1` the factors are of type `I_∞`
    (`bostConnesThm5_typeOne`), and for `β ≤ 1` the KMS state generates a factor
-   (`bostConnesThm5_factor`); that its type is `III_1` is not proved.
+   (`bostConnesThm5_factor`), of type `III_1` (`TypeThree.bostConnesThm5_typeThree`).
 
 Nothing here uses `ℝ`, limits or a measured value.
 -/

@@ -6,8 +6,8 @@ import QOU.Transcendental.MathlibExt.BostConnes.GNSUnique
 # Bost–Connes, Theorem 5
 
 The theorem for the C*-dynamical system (`bostConnesThm5_cstar`), and the type of the factors for `β > 1`
-(`bostConnesThm5_typeOne`). For `β ≤ 1` the KMS state generates a factor (`bostConnesThm5_factor`); that its type is
-`III_1` is not proved here.
+(`bostConnesThm5_typeOne`). For `β ≤ 1` the KMS state generates a factor (`bostConnesThm5_factor`); its type is `III_1`
+(`TypeThree.bostConnesThm5_typeThree` in `TypeThree/Theorem5.lean`).
 
 The C*-algebra here is the universal one, the completion of the Hecke algebra in all of its states. Bost and
 Connes take the reduced one, the closure of the convolution operators on `ℓ²(Γ₀\Γ)`. The two agree
@@ -74,8 +74,8 @@ theorem bostConnesThm5_typeOne {σ : ℝ → CHecke →⋆ₐ[ℂ] CHecke} (hσ 
 
 /-- **Bost–Connes, Theorem 5, the factor for `β ≤ 1`.** The KMS_β state `φ` has a cyclic representation `(π, ω)`, and
 for every such representation the von Neumann algebra `π(A)''` is a factor: its centre consists of the scalars.
-(`K` ranges over the Hilbert spaces in `Type`; every cyclic representation is unitarily equivalent to one of them.) That
-the type is `III_1` is not proved here. -/
+(`K` ranges over the Hilbert spaces in `Type`; every cyclic representation is unitarily equivalent to one of them.) The
+type is `III_1` (`TypeThree.bostConnesThm5_typeThree`). -/
 theorem bostConnesThm5_factor {σ : ℝ → CHecke →⋆ₐ[ℂ] CHecke} (hσ : IsEvolution heckeBasis.isBdd muH eH σ) {β : ℝ}
     (h0 : 0 < β) (h1 : β ≤ 1) {φ : CHecke →L[ℂ] ℂ} (hφ : φ ∈ kmsStatesCStar σ β) :
     (∃ (K : Submodule ℂ (Hil HeckeQ)) (_ : CompleteSpace K) (π : CHecke →⋆ₐ[ℂ] (K →L[ℂ] K)) (ω : K),

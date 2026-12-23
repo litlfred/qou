@@ -1,12 +1,13 @@
 import QOU.Transcendental.MathlibExt.TypeThree.BostConnes
+import QOU.Transcendental.MathlibExt.TypeThree.Unique
 import QOU.Transcendental.MathlibExt.BostConnes.Theorem5Final
 
 /-!
 # Bost–Connes, Theorem 5: the factor for `β ≤ 1` has type `III₁`
 
 `exists_eigen` finds eigenvectors of the modular flow in every corner by a fixed projection, with frequencies near any
-given negative number; the adjoints have the opposite frequencies. So the Connes spectrum is `ℝ`
-(`bostConnesThm5_typeThree`).
+given negative number; the adjoints have the opposite frequencies. So the Connes spectrum is `ℝ`. This holds for every
+modular flow, because the state determines it on `π(A)` (`flow_eq`). The result is `bostConnesThm5_typeThree`.
 
 ## References
 - [bost-connes1995] J.-B. Bost, A. Connes, Selecta Math. 1 (1995) 411–457
@@ -306,6 +307,30 @@ theorem connesSpectrum_eq (B : HeckeBasis μ e) (hσ : IsEvolution hb μ e σ) (
     · rw [mul_div_cancel₀ _ hβ.ne', mul_div_cancel₀ _ hβ.ne'] at h4
       rwa [show -s' - s = -(s' + s) by ring, abs_neg]
 
+/-- **Every modular flow is `π(x) ↦ π(σ_{-βt}(x))` on `π(A)`.** -/
+theorem flow_eq (B : HeckeBasis μ e) (hσ : IsEvolution hb μ e σ) (hβ : 0 < β) (hk : IsKMSFor σ β φ)
+    (hω : ∀ x, φ x = ⟪ω, π x ω⟫_ℂ) (hd : Dense (Set.range fun x => π x ω))
+    {α : ℝ → Alg (gen π) →⋆ₐ[ℂ] Alg (gen π)} (hα : IsModularFlow (gen π) ω α) (t : ℝ) (x : Env hb) :
+    α t (toGen π x) = toGen π (σ (-(β * t)) x) := by
+  have hc : Dense {v | ∃ x ∈ gen π, x ω = v} :=
+    hd.mono (by rintro _ ⟨x, rfl⟩; exact ⟨π x, map_mem_gen x, rfl⟩)
+  let ρ : Env hb →⋆ₐ[ℂ] (K →L[ℂ] K) := (gen π).toStarSubalgebra.subtype.comp
+    ((α t).comp (π.codRestrict (gen π).toStarSubalgebra map_mem_gen))
+  let ρ' : Env hb →⋆ₐ[ℂ] (K →L[ℂ] K) := π.comp (σ (-(β * t)))
+  have hcont : ∀ f : Env hb →⋆ₐ[ℂ] (K →L[ℂ] K), Continuous f := fun f =>
+    AddMonoidHomClass.continuous_of_bound f 1 fun y => by
+      rw [one_mul]; exact NonUnitalStarAlgHom.norm_apply_le f y
+  have h1 : (⟨ρ.toAlgHom.toLinearMap, hcont ρ⟩ : Env hb →L[ℂ] (K →L[ℂ] K)) = ⟨ρ'.toAlgHom.toLinearMap, hcont ρ'⟩ :=
+    ext_mon hb B fun a b ha hb' γ => by
+      have h2 := hα.apply_eig hc (fun X hX h0 => separating hσ hβ hk B hω hd hX h0)
+        (m := toGen π (ι hb (mon μ e a b γ))) (eig_of hω (mon_eigen hσ hβ hk ha hb' γ)) t
+      refine h2.trans ?_
+      show _ • π _ = π (σ _ _)
+      rw [hσ.mon _ a b ha hb', map_smul]
+      congr 2
+      push_cast; ring
+  exact Subtype.ext (DFunLike.congr_fun h1 x)
+
 /-- **A unique KMS state with `β ≤ 1` generates a factor of type `III₁`.** -/
 theorem isTypeThreeOne (B : HeckeBasis μ e) (hσ : IsEvolution hb μ e σ) (hβ : 0 < β) (hβ1 : β ≤ 1)
     (hφ : φ ∈ kmsStatesCStar σ β) (hu : ∀ ψ ∈ kmsStatesCStar σ β, ψ = φ) (hω : ∀ x, φ x = ⟪ω, π x ω⟫_ℂ)
@@ -320,13 +345,14 @@ theorem isTypeThreeOne (B : HeckeBasis μ e) (hσ : IsEvolution hb μ e σ) (hβ
     exact h3.imp fun _ h => h.symm
   cyclic := hd.mono (by rintro _ ⟨x, rfl⟩; exact ⟨π x, map_mem_gen x, rfl⟩)
   separating _ hx hx0 := separating hσ hβ hφ.2.2 B hω hd hx hx0
-  modular := by
+  exists_modular := by
     have a1 : ∀ x, σ 0 x = x := hσ.zero B
     have a2 : ∀ s t x, σ (s + t) x = σ s (σ t x) := hσ.add B
     have a3 : ∀ x, Continuous fun t => σ t x := continuous_evolution hσ B
     have a4 : ∀ t x, φ (σ t x) = φ x := state_inv hσ hβ hφ.2.2 B
-    obtain ⟨α, h2, h3⟩ := exists_modularFlow (φ := φ) (σ := σ) (π := π) hβ a1 a2 a3 hω hd a4 hφ.2.2
-    exact ⟨α, h2, connesSpectrum_eq B hσ hβ hβ1 hφ.2.2 hω hd h3⟩
+    obtain ⟨α, h2, -⟩ := exists_modularFlow (φ := φ) (σ := σ) (π := π) hβ a1 a2 a3 hω hd a4 hφ.2.2
+    exact ⟨α, h2⟩
+  spectrum _ hα := connesSpectrum_eq B hσ hβ hβ1 hφ.2.2 hω hd (flow_eq B hσ hβ hφ.2.2 hω hd hα)
 
 /-- **Bost–Connes, Theorem 5, the type of the factor for `β ≤ 1`.** Let `0 < β ≤ 1`, let `φ` be the KMS_β state and
 `(π, ω)` a cyclic representation with `φ(x) = ⟨ω, π(x) ω⟩`. Such a representation exists (`bostConnesThm5_factor`). The von

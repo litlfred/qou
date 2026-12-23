@@ -17,8 +17,10 @@ Let `M` be a von Neumann algebra on a Hilbert space and `ω` a cyclic and separa
   all integrable `f` with `∫ f(t) α_t(x) dt = 0` for every `x` in `S` (weak integral).
 * `connesSpectrum α`: the intersection of the spectra on the corners `e M e`, where `e` runs through the nonzero
   projections with `α_t(e) = e` for all `t`.
-* `IsTypeThreeOne M ω`: `M` is a factor, `ω` is cyclic and separating, and there is a modular flow with Connes
-  spectrum `ℝ`. This is Connes' definition of type `III₁`, with the state of `ω`.
+* `IsTypeThreeOne M ω`: `M` is a factor, `ω` is cyclic and separating, there is a modular flow, and every modular flow
+  has the Connes spectrum `ℝ`. This is Connes' definition of type `III₁`, with the state of `ω`. (There is only one
+  modular flow, by a theorem of Takesaki, and the Connes spectrum does not depend on the state, by a theorem of Connes.
+  Neither fact is used.)
 
 An eigenvector of the flow puts its frequency in the spectrum (`mem_spectrumOn`), and the spectrum is closed
 (`mem_spectrumOn_of_approx`).
@@ -72,7 +74,8 @@ structure IsTypeThreeOne (M : VonNeumannAlgebra K) (ω : K) : Prop where
   factor : ∀ z ∈ M, z ∈ M.commutant → ∃ c : ℂ, z = c • 1
   cyclic : Dense {v | ∃ x ∈ M, x ω = v}
   separating : ∀ x ∈ M, x ω = 0 → x = 0
-  modular : ∃ α, IsModularFlow M ω α ∧ connesSpectrum α = Set.univ
+  exists_modular : ∃ α, IsModularFlow M ω α
+  spectrum : ∀ α, IsModularFlow M ω α → connesSpectrum α = Set.univ
 
 /-- The frequency of an eigenvector is in the spectrum. -/
 theorem mem_spectrumOn {S : Set (Alg M)} {x : Alg M} (hx : x ∈ S) (h0 : x ≠ 0) {s : ℝ}
