@@ -666,6 +666,14 @@ def main() -> int:
     wb.add_data("issue_5_bovier_resistance", {"A1_0_to_3": bov1, "A2_331_to_361": bov2})
     wb.add_data("issue_4_coulomb_mirror_splitting", coul)
     wb.add_data("issue_3_hopf_meson_endpoint_audit", hopf)
+    # Record the checks this probe already asserts (qou-srvu).
+    for tag, res in (("A1_H3", res1), ("A2_H6", res2), ("A3_H9", res3)):
+        fb = res["form_B_violAugHeight_at_rho_star"]
+        wb.add_assertion(f"{tag}:formB_metastable_confined_equals_mu_inf_metastable",
+                         fb["n_metastable_confined"], res["n_mu_inf_metastable"])
+    for tag, res in (("A2_H6", res2), ("A3_H9", res3)):
+        wb.add_assertion(f"{tag}:formB_all_global_mins_confined",
+                         bool(res["form_B_violAugHeight_at_rho_star"]["all_global_mins_confined"]), True)
     wpath = wb.save()
     print(f"witness -> {wpath} (wall {time.time() - t0:.1f} s)", flush=True)
     return 0

@@ -16,7 +16,7 @@ Ground ring: any `CommRing R` with `q` a unit (`ℤ[q^{±1}]` is the intended in
 No division and no field appear. Parity of `k` plays no role.
 -/
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/alpha-basis-knot-delta-q.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/alpha-basis-knot-delta-q.md
 
 namespace QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ
 

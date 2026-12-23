@@ -43,9 +43,9 @@ def build(primal, swapA, swapB):
         if swapA: tA = 1 / tA
         if swapB: tB = 1 / tB
         if not primal: tA, tB = 1 / tA, 1 / tB
-        for quad, c in (((("u", k - 1), ("u", k), ("m", k), ("m", k - 1)), tA),
-                        ((("m", k - 1), ("m", k), ("d", k), ("d", k - 1)), tB)):
-            a, b, cc, d = quad
+        for rhombus, c in (((("u", k - 1), ("u", k), ("m", k), ("m", k - 1)), tA),
+                           ((("m", k - 1), ("m", k), ("d", k), ("d", k - 1)), tB)):
+            a, b, cc, d = rhombus
             for x, y in ((a, cc), (b, d)):          # the two diagonals
                 if col[x] == want and col[y] == want:
                     edges.append((x, y, c))
