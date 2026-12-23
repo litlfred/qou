@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/node/Task_ScopeShortlist.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/two-conjecture-edge-cases",
+    "sha": "001f909ce514e8954bfadda41047d67c6c5bfab0",
+    "pr": "claude/two-conjecture-edge-cases",
+    "run": "51323950586"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/node/Task_ScopeShortlist",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Write topic areas & shortlist papers/data",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance",
+      "inLane": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance#flow/Flow_1"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance#flow/Flow_2"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

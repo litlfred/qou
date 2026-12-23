@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/delivery-summary.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/two-conjecture-edge-cases",
+    "sha": "001f909ce514e8954bfadda41047d67c6c5bfab0",
+    "pr": "claude/two-conjecture-edge-cases",
+    "run": "51323950586"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/delivery-summary",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "delivery-summary",
+      "title": "Delivery Summary",
+      "description": "Post-delivery summary with server restart command and viewer links",
+      "instructionsPath": "skills/local/delivery-summary.md",
+      "instructionLines": 182,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
