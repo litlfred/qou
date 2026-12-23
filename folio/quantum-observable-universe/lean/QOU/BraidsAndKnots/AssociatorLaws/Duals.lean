@@ -68,10 +68,10 @@ def AdmFamily.Unipotent (F : AdmFamily Ψ I) (N : NilIdeal C) : Prop :=
 
 variable (F : AdmFamily Ψ I) {N : NilIdeal C}
 
-/-- The first zigzag of a dual pair of `C` is invertible in `Deformed F`. -/
-theorem isIso_zigX (hF : F.Unipotent N) (X Y : C) [ExactPairing X Y] :
-    IsIso (zigX (D := Deformed F) (X := X) (Y := Y) (unitC X Y) (counitC X Y)) := by
-  refine N.isIso (X := X) _ ?_
+/-- The first zigzag of a dual pair of `C` is the identity modulo the ideal in `Deformed F`. -/
+theorem zigX_sub_mem (hF : F.Unipotent N) (X Y : C) [ExactPairing X Y] :
+    (show X ⟶ X from zigX (D := Deformed F) (X := X) (Y := Y) (unitC X Y) (counitC X Y)) - 𝟙 X ∈
+      N.J X X := by
   let p : X ⟶ (X ⊗ Y) ⊗ X := (λ_ X).inv ≫ unitC X Y ▷ X
   let s : (X ⊗ Y) ⊗ X ⟶ X := (α_ X Y X).hom ≫ X ◁ counitC X Y ≫ (ρ_ X).hom
   let P : (X ⊗ Y) ⊗ X ⟶ (X ⊗ Y) ⊗ X := (F.Φiso X Y X).hom
@@ -85,6 +85,11 @@ theorem isIso_zigX (hF : F.Unipotent N) (X Y : C) [ExactPairing X Y] :
   change z - 𝟙 X ∈ N.J X X
   rw [h2, h3]
   exact N.comp_left p (N.comp_right s (hF _ _ (F.t12_mem X Y X) (F.t23_mem X Y X)))
+
+/-- The first zigzag of a dual pair of `C` is invertible in `Deformed F`. -/
+theorem isIso_zigX (hF : F.Unipotent N) (X Y : C) [ExactPairing X Y] :
+    IsIso (zigX (D := Deformed F) (X := X) (Y := Y) (unitC X Y) (counitC X Y)) :=
+  N.isIso (X := X) _ (zigX_sub_mem F hF X Y)
 
 /-- The second zigzag of a dual pair of `C` is invertible in `Deformed F`. -/
 theorem isIso_zigY (hF : F.Unipotent N) (X Y : C) [ExactPairing X Y] :
@@ -110,6 +115,27 @@ noncomputable def dualPairing (hF : F.Unipotent N) (X Y : C) [ExactPairing X Y] 
   haveI := isIso_zigX F hF X Y
   haveI := isIso_zigY F hF X Y
   exactPairingOfIso (D := Deformed F) (X := X) (Y := Y) (unitC X Y) (counitC X Y)
+
+/-- The corrected counit of `dualPairing` is the counit of `C` modulo the ideal. -/
+theorem dualPairing_evaluation_sub_mem (hF : F.Unipotent N) (X Y : C) [ExactPairing X Y] :
+    (show Y ⊗ X ⟶ 𝟙_ C from (dualPairing F hF X Y).evaluation') - counitC X Y ∈ N.J _ _ := by
+  haveI := isIso_zigX F hF X Y
+  let z : X ⟶ X := zigX (D := Deformed F) (X := X) (Y := Y) (unitC X Y) (counitC X Y)
+  let w : X ⟶ X := inv (zigX (D := Deformed F) (X := X) (Y := Y) (unitC X Y) (counitC X Y))
+  have hw : w ≫ z = 𝟙 X := IsIso.inv_hom_id (C := Deformed F) _
+  have h1 : w - 𝟙 X ∈ N.J X X := by
+    have : w - 𝟙 X = w ≫ (-(z - 𝟙 X)) := by
+      rw [Preadditive.comp_neg, Preadditive.comp_sub, hw, Category.comp_id, neg_sub]
+    rw [this]
+    exact N.comp_left w (neg_mem (zigX_sub_mem F hF X Y))
+  have h2 : (Y ◁ w ≫ ε_ X Y - ε_ X Y : Y ⊗ X ⟶ 𝟙_ C) = Y ◁ (w - 𝟙 X) ≫ ε_ X Y := by
+    have e : Y ◁ (w - 𝟙 X) = Y ◁ w - 𝟙 _ := by
+      rw [eq_sub_iff_add_eq, ← MonoidalCategory.whiskerLeft_id, ← MonoidalPreadditive.whiskerLeft_add,
+        sub_add_cancel]
+    rw [e, Preadditive.sub_comp, Category.id_comp]
+  change (Y ◁ w ≫ ε_ X Y - ε_ X Y : Y ⊗ X ⟶ 𝟙_ C) ∈ _
+  rw [h2]
+  exact N.comp_right _ (N.whisker_left Y h1)
 
 /-- **The deformation of a rigid category is rigid.** -/
 noncomputable def rigid (hF : F.Unipotent N) [RigidCategory C] : RigidCategory (Deformed F) where
