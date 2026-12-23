@@ -24,8 +24,8 @@ speculative and stays out of this file.
    (`disphenoid_mirror_all_faces_reversed`). Every vertex has degree 3, as item 1 requires.
 3. **The chiral-odd transfer has rank 2.** With `F` the involution of `PhotonSixJ`, the
    difference of the twist-weighted transfer and its mirror is `F · diag(0, θ₂−θ₂⁻¹, θ₄−θ₄⁻¹) · F`.
-   `chiral_odd_rank_two`: when `F` is defined and both twist differences are nonzero, its rank
-   is 2. The vacuum channel `c = 0` carries no chiral-odd component of its own.
+   `chiral_odd_rank_two`: when `F` is defined and neither twist difference is a zero divisor,
+   its rank is 2, over any nontrivial commutative ring. The vacuum channel `c = 0` carries no chiral-odd component of its own.
 -/
 
 namespace QOU.QTetrahedron.ChiralLabelling
@@ -76,19 +76,36 @@ theorem disphenoid_mirror_all_faces_reversed :
 open QOU.QTetrahedron.PhotonSixJ Matrix
 
 /-- **The chiral-odd transfer has rank 2.** -/
-theorem chiral_odd_rank_two {K : Type*} [Field K] [DecidableEq K] (d u v : K) (h1 : d ^ 2 - 1 ≠ 0)
-    (h2 : d ^ 2 - 2 ≠ 0) (hu : u ≠ 0) (hv : v ≠ 0) :
+theorem chiral_odd_rank_two {K : Type*} [CommRing K] [Nontrivial K] (d u v : K)
+    (h1 : IsUnit (d ^ 2 - 1)) (h2 : IsUnit (d ^ 2 - 2)) (hu : u ∈ nonZeroDivisors K)
+    (hv : v ∈ nonZeroDivisors K) :
     (F d * diagonal ![0, u, v] * F d).rank = 2 := by
   have hF : IsUnit (F d).det := by
-    have := congrArg Matrix.det
-      (F_sq d (isUnit_iff_ne_zero.mpr h1) (isUnit_iff_ne_zero.mpr h2))
+    have := congrArg Matrix.det (F_sq d h1 h2)
     rw [det_mul, det_one] at this
     exact isUnit_of_mul_eq_one _ _ this
-  rw [rank_mul_eq_left_of_isUnit_det _ _ hF, rank_mul_eq_right_of_isUnit_det _ _ hF,
-    rank_diagonal]
-  rw [Fintype.card_subtype]
-  rw [show (Finset.univ.filter fun i : Fin 3 => ![(0 : K), u, v] i ≠ 0) = {1, 2} by
-    ext i; fin_cases i <;> simp [hu, hv]]
-  rfl
+  rw [rank_mul_eq_left_of_isUnit_det _ _ hF, rank_mul_eq_right_of_isUnit_det _ _ hF]
+  -- The image of the diagonal map is the image of the injective map `(a, b) ↦ (0, ua, vb)`.
+  let g : (Fin 2 → K) →ₗ[K] (Fin 3 → K) := (!![0, 0; u, 0; 0, v] : Matrix (Fin 3) (Fin 2) K).mulVecLin
+  have hg : ∀ x, g x = ![0, u * x 0, v * x 1] := fun x => by
+    ext i; fin_cases i <;> simp [g, mulVec, dotProduct, Fin.sum_univ_two]
+  have hD : ∀ y, (diagonal ![0, u, v]).mulVecLin y = ![0, u * y 1, v * y 2] := fun y => by
+    ext i; fin_cases i <;> simp [mulVec_diagonal]
+  have hrange : LinearMap.range (diagonal ![0, u, v]).mulVecLin = LinearMap.range g := by
+    ext w
+    simp only [LinearMap.mem_range, hg, hD]
+    exact ⟨fun ⟨y, hy⟩ => ⟨![y 1, y 2], by simpa using hy⟩,
+      fun ⟨x, hx⟩ => ⟨![0, x 0, x 1], by simpa using hx⟩⟩
+  have hinj : Function.Injective g := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro x hx
+    rw [hg] at hx
+    have h0 : u * x 0 = 0 := by simpa using congrFun hx 1
+    have h1 : v * x 1 = 0 := by simpa using congrFun hx 2
+    ext i; fin_cases i
+    · exact (mul_left_mem_nonZeroDivisors_eq_zero_iff hu).mp h0
+    · exact (mul_left_mem_nonZeroDivisors_eq_zero_iff hv).mp h1
+  rw [Matrix.rank, hrange, LinearMap.finrank_range_of_inj hinj]
+  simp
 
 end QOU.QTetrahedron.ChiralLabelling
