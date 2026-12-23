@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/deployment-auth.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-e5cdx0-skein",
+    "sha": "ec951204d9d264e11258492c138a6f1e4c26a73f",
+    "pr": "claude/project-thread-e5cdx0-skein",
+    "run": "51347735467"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/deployment-auth",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "deployment-auth",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/deployment-auth.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

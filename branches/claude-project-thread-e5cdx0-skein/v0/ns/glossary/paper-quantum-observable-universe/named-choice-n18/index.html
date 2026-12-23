@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N18</title>
+<script type="application/ld+json">
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
+    "_generated": {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
+      "@type": "@json"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/named-choice-n18",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "N18",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "| Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable) | N18 | Extensivity (N18): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former N17). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what N18 chooses is extensivity on the levels of a slot. That is one premise with reading the radial factor as a $K$-normalised log-determinant over the Verma module ([premise remark](#rem:mtower-radial-trace-log-premise)): the log-determinant is additive over any splitting of the levels (Lean `SlotFockTrace.cost_union`, `SlotFockTrace.det_one_add_prodMap`), and conversely additive levels give the log-determinant form through the derived logarithm (Lean `QOU.MassTheory.SlotLogUniqueness.primitive_coeff_cleared`) and the [Verma origin](#prop:mtower-verma-origin). Through a mixed-shape cable the scalar cut fails and no extensivity is chosen; on the $(2,1)$ cable of three strands the failure is exact. The two transition weights $1/[2]_q^2$ and $[3]_q/[2]_q^2$ follow from the Temperley–Lieb relations, with no channel imposed. For a piece with weights $a_0, a_1$ on the two-dimensional multiplicity space and a piece with weights $b_0, b_1$ in the recoupled basis, twice the glued trace differs from $[2]_q^2$ times the product of the two traces by $-([2]_q^2 - 2)(a_0 - a_1)(b_0 - b_1)$. So over a counting ring without zero divisors and with $[2]_q^2 \\neq 2$ the trace factorises exactly when one of the two pieces is scalar on the multiplicity space. A piece central in the cable window (a full twist, a symmetric function of the Jucys–Murphy elements) is scalar there, and extensivity through the cable is a theorem for it; two single crossings on adjacent strand pairs are not, with defect $-([2]_q^2 - 2)[2]_q^2$. No mass formula or accuracy row of the paper glues pieces through a mixed-shape cable: the production words are connected sums through one strand, so this case is outside the choice. Non-negative mass-excitation passivity above the $\\sqcup$-identity unknot vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$ and $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ for every word whose [colour–fidelity chart](#def:mass-tower-colour-fidelity) differs from the vacuum, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixes the positive slot-cost sign $\\lambda > 0$ (absorbs former N24). The scale of the electroweak trace (former N15) is not a separate choice: a normalised functional on $\\mathrm{End}(V_1)$ that is invariant under the adjoint action is $\\mathrm{tr}/\\dim V_1$, so on the doublet weights $\\{q, q^{-1}\\}$ it gives the arithmetic mean $[2]_q/2$. What N18 assumes here is that the invariance is the undeformed adjoint action; the quantum adjoint action would give the quantum trace, with scale $1/\\dim_q V_1$ and value $(q^2 + q^{-2})/[2]_q$. | — |",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "named-choice-n18",
+      "skos:scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
+      "dcterms:source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
+      "skos:note": "candidate"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/ns/glossary/paper-quantum-observable-universe/named-choice-n18/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>N18</h1>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/named-choice-n18</code></p>
+<p class="links"><a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/named-choice-n18/">Term page</a> · <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/glossary/instance/qou/m-o/#qou--paper-quantum-observable-universe--named-choice-n18">Glossary entry</a> · <a href="../../../../../assets/glossary/qou--paper-quantum-observable-universe.skos.jsonld">SKOS</a></p>
+<p class="type"><code>skos:Concept</code></p>
+<dl>
+<dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
+<dt>Label</dt><dd><span lang="en">N18</span> <small>(en)</small></dd>
+<dt>Definition</dt><dd><span lang="en">| Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable) | N18 | Extensivity (N18): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\#$ and $\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former N17). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what N18 chooses is extensivity on the levels of a slot. That is one premise with reading the radial factor as a $K$-normalised log-determinant over the Verma module ([premise remark](#rem:mtower-radial-trace-log-premise)): the log-determinant is additive over any splitting of the levels (Lean `SlotFockTrace.cost_union`, `SlotFockTrace.det_one_add_prodMap`), and conversely additive levels give the log-determinant form through the derived logarithm (Lean `QOU.MassTheory.SlotLogUniqueness.primitive_coeff_cleared`) and the [Verma origin](#prop:mtower-verma-origin). Through a mixed-shape cable the scalar cut fails and no extensivity is chosen; on the $(2,1)$ cable of three strands the failure is exact. The two transition weights $1/[2]_q^2$ and $[3]_q/[2]_q^2$ follow from the Temperley–Lieb relations, with no channel imposed. For a piece with weights $a_0, a_1$ on the two-dimensional multiplicity space and a piece with weights $b_0, b_1$ in the recoupled basis, twice the glued trace differs from $[2]_q^2$ times the product of the two traces by $-([2]_q^2 - 2)(a_0 - a_1)(b_0 - b_1)$. So over a counting ring without zero divisors and with $[2]_q^2 \neq 2$ the trace factorises exactly when one of the two pieces is scalar on the multiplicity space. A piece central in the cable window (a full twist, a symmetric function of the Jucys–Murphy elements) is scalar there, and extensivity through the cable is a theorem for it; two single crossings on adjacent strand pairs are not, with defect $-([2]_q^2 - 2)[2]_q^2$. No mass formula or accuracy row of the paper glues pieces through a mixed-shape cable: the production words are connected sums through one strand, so this case is outside the choice. Non-negative mass-excitation passivity above the $\sqcup$-identity unknot vacuum ($\mathcal{M}(\mathrm{unknot}) = 0$ and $\Delta E(W) := -\mathcal{M}(W) \ge 0$ for every word whose [colour–fidelity chart](#def:mass-tower-colour-fidelity) differs from the vacuum, preventing unbounded negative-energy $\sqcup$-creation instability and matching negative bulk quantum pressure $q\,Q_{\mathrm{bulk}}(q) = -(q-1)^2 &lt; 0$) fixes the positive slot-cost sign $\lambda &gt; 0$ (absorbs former N24). The scale of the electroweak trace (former N15) is not a separate choice: a normalised functional on $\mathrm{End}(V_1)$ that is invariant under the adjoint action is $\mathrm{tr}/\dim V_1$, so on the doublet weights $\{q, q^{-1}\}$ it gives the arithmetic mean $[2]_q/2$. What N18 assumes here is that the invariance is the undeformed adjoint action; the quantum adjoint action would give the quantum trace, with scale $1/\dim_q V_1$ and value $(q^2 + q^{-2})/[2]_q$. | — |</span> <small>(en)</small></dd>
+<dt>Code</dt><dd>named-choice-n18</dd>
+<dt>Scope note</dt><dd>Defined at sec:introduction-named-choices (prose) in &quot;Introduction&quot;, section &quot;For physicists&quot;.</dd>
+<dt>Source</dt><dd>folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices</dd>
+<dt>Note</dt><dd>candidate</dd>
+</dl>
+
+</body>
+</html>
