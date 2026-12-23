@@ -253,8 +253,8 @@
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean:proposition_4_2",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean:evalWord_injective",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean:eq_of_evalWord_eq",
-    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCellHomeo.lean:proposition_4_2_symplectic",
-    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCellHomeo.lean:isEmbedding_evalWord"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ElectricalCellHomeo.lean:proposition_4_2_symplectic",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ElectricalCellHomeo.lean:isEmbedding_evalWord"
    ],
    "needs_lean_proof": false,
    "lean_note": "Proved over every ordered commutative ring in which positive elements are units, with a topology in which addition, multiplication and inversion of units are continuous (the paper has the real numbers). Disjointness and injectivity need no order: the parameters may be any elements that are not zero divisors, in any commutative ring.",

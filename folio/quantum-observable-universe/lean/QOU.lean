@@ -529,7 +529,7 @@ import MathlibExt.Electrical.ElectricalLieC3
 import MathlibExt.Electrical.ElectricalLieStabilizer
 import MathlibExt.Electrical.ElectricalWords
 import MathlibExt.Electrical.ElectricalCells
-import MathlibExt.Electrical.ElectricalCellHomeo
+import QOU.Transcendental.MathlibExt.ElectricalCellHomeo
 import MathlibExt.Electrical.ElectricalRepresentation
 import MathlibExt.Electrical.ElectricalResponse
 import MathlibExt.Electrical.ElectricalPlanar

@@ -619,8 +619,9 @@ theorem braidRelations_expGen (hω : ω.IsAlt) (hx : IsPath ω x) : BraidRelatio
 def cell (hω : ω.IsAlt) (x : Fin m → V) (w : Perm (Fin (m + 1))) : Set (Module.End K V) :=
   {g | ∃ l, IsReduced l w ∧ ∃ a : Fin l.length → K, (∀ k, 0 < a k) ∧ evalWord (expGen hω x) l a = g}
 
-/-- **Lam–Pylyavskyy, Proposition 4.2**, without the topology (which is in
-`MathlibExt.Electrical.ElectricalCellHomeo`), for a path of `m` vectors with a left end over an ordered commutative ring:
+/-- **Lam–Pylyavskyy, Proposition 4.2**, without the topology, which is in
+`QOU.Transcendental.MathlibExt.ElectricalCellHomeo`. For a path of `m` vectors with a left end over an
+ordered commutative ring:
 1. the sets `E(w)` are disjoint;
 2. every `ψ_l` is injective on positive parameters;
 3. if positive elements are invertible, `E(w)` is the image of `ψ_l` for every reduced word `l` of
