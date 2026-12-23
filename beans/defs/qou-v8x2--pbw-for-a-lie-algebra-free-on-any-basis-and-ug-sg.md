@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-23T01:03:11Z
-updated_at: 2026-12-23T02:46:59Z
+updated_at: 2026-12-23T03:13:59Z
 parent: qou-1o8n
 ---
 
@@ -19,3 +19,5 @@ Plan:
 3. Splay Gröbner–Shirshov system on any well-ordered alphabet; drop the two-element hypothesis (0 or 1 generator: the quotient is k or k[x]).
 4. Sorted words basis ⇒ R-linear iso with the symmetric algebra (MvPolynomial G k ≅ SymmetricAlgebra of the free module), and the iso with Mathlib's UniversalEnvelopingAlgebra.
 Alternative route: the UGB library (NormalFormsRing.theorem2_unital + BuchbergerConverse) on FreeAlgebra with basisFreeMonoid, once step 2 exists.
+
+2026-12-23: done locally at commit e2db247dc1 (not pushed; patch /mnt/project-files/ugb-pbw-general/pbw-general.patch). Corpus: general PBW (any linearly ordered basis) was already Leitner2005 PBW.lean cor_3_2_2. Added PBWUniversal.lean: equivUEA, pbwBasisUEA, pbwEquivSymmetric, free_of_free, nonempty_equiv_symmetric. cor:pbw restated for any basis; agreement reviewed twice (pass). Awaiting the owner's card on PR routing.
