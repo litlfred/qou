@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/sec-001-21-the-1-loop-invariant.md (p. 2-3)",
     "claim_id": "arxiv-2411.03801v2#theorem:1.1",
-    "lean_status": "proved-here"
+    "lean_status": "doc-cited-in-lean-unlinked-claim"
   }
 }

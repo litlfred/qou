@@ -39,9 +39,9 @@
    "in-paper": 1
   },
   "by_lean_status": {
-   "proved-here": 1
+   "stated": 1
   },
-  "needs_lean_proof": 0
+  "needs_lean_proof": 1
  },
  "candidates": [
   {

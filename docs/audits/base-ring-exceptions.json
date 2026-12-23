@@ -198,6 +198,11 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (84 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/RossoJonesForm.lean": {
+   "field-class": 1,
+   "pr": "qou-q425",
+   "reason": "Hand-reviewed: a minimal idempotent is defined by the rank (finrank of the range) of its image in a block, and the radical and the vanishing of d_lambda cancel nonzero elements; both need a field. The quantities d_lambda = prod [2+c]/[h] and the Wedderburn isomorphism used here are over a field as well."
+  },
   "BraidKnotOctonion/Sl3AltBlockUnits.lean": {
    "field-class": 1,
    "pr": "branch claude/sl3-faithful-1797280418 (owner card 2026-12-14)",
