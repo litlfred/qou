@@ -15,6 +15,8 @@ Archimedean step: T2 symmetry of second derivatives
 open Filter Topology Set
 open scoped NNReal RealInnerProductSpace
 
+open MathlibExt.Stereographic
+
 namespace MathlibExt.ArnoldSphere
 
 variable {a : Eu4 → Eu4}
@@ -34,62 +36,23 @@ lemma clm_apply4 (L : Eu4 →L[ℝ] Eu4) (u : Eu4) (l : Fin 4) :
 
 /-- The field `*(x ∧ da)`. -/
 noncomputable def Zf (a : Eu4 → Eu4) (x : Eu4) : Eu4 :=
-  WithLp.toLp 2 ![-(x 1 * om a 2 3 x - x 2 * om a 1 3 x + x 3 * om a 1 2 x),
-    x 0 * om a 2 3 x - x 2 * om a 0 3 x + x 3 * om a 0 2 x,
-    -(x 0 * om a 1 3 x - x 1 * om a 0 3 x + x 3 * om a 0 1 x),
-    x 0 * om a 1 2 x - x 1 * om a 0 2 x + x 2 * om a 0 1 x]
-
-lemma Zf_0 (x : Eu4) :
-    Zf a x 0 = -(x 1 * om a 2 3 x - x 2 * om a 1 3 x + x 3 * om a 1 2 x) := rfl
-lemma Zf_1 (x : Eu4) : Zf a x 1 = x 0 * om a 2 3 x - x 2 * om a 0 3 x + x 3 * om a 0 2 x := rfl
-lemma Zf_2 (x : Eu4) :
-    Zf a x 2 = -(x 0 * om a 1 3 x - x 1 * om a 0 3 x + x 3 * om a 0 1 x) := rfl
-lemma Zf_3 (x : Eu4) : Zf a x 3 = x 0 * om a 1 2 x - x 1 * om a 0 2 x + x 2 * om a 0 1 x := rfl
+  WithLp.toLp 2 (starR (WithLp.ofLp x) fun k l => om a k l x)
 
 lemma inner_Zf (x : Eu4) : ⟪x, Zf a x⟫ = 0 := by
-  rw [inner_eq4, Zf_0, Zf_1, Zf_2, Zf_3]; ring
+  rw [inner_eq_dot]; exact dot_starR (WithLp.ofLp x) fun k l => om a k l x
+
+lemma dal_eq (x u v : Eu4) :
+    dal a x u v = formR (fun k l => fderiv ℝ a x (ee k) l) (WithLp.ofLp u) (WithLp.ofLp v) := by
+  have hL : ∀ (w : Eu4) l, WithLp.ofLp (fderiv ℝ a x w) l = WithLp.ofLp w 0 * fderiv ℝ a x (ee 0) l +
+      WithLp.ofLp w 1 * fderiv ℝ a x (ee 1) l + WithLp.ofLp w 2 * fderiv ℝ a x (ee 2) l +
+      WithLp.ofLp w 3 * fderiv ℝ a x (ee 3) l := clm_apply4 _
+  simp only [dal, inner_eq_dot, formR, dotProduct, Fin.sum_univ_four, hL]
+  ring
 
 lemma vol4_Zf (x u v : Eu4) : vol4 x (Zf a x) u v =
     ⟪x, x⟫ * dal a x u v - ⟪x, u⟫ * dal a x x v - ⟪x, v⟫ * dal a x u x := by
-  simp only [dal, inner_eq4, clm_apply4 (fderiv ℝ a x) u, clm_apply4 (fderiv ℝ a x) v,
-    clm_apply4 (fderiv ℝ a x) x]
-  rw [vol4_eq, Zf_0, Zf_1, Zf_2, Zf_3]
-  simp only [om]
-  ring
-
-lemma vol4_proj (x d u v : Eu4) (r s : ℝ) : vol4 x d (u - r • x) (v - s • x) = vol4 x d u v := by
-  rw [vol4_eq, vol4_eq]
-  simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-  ring
-
-/-- A tangent vector `d` at a point of the sphere is zero if `det(x, d, u, v) = 0` for all tangent
-`u`, `v`. -/
-lemma eq_zero_of_vol4 {x d : Eu4} (hx : ⟪x, x⟫ = 1) (hd : ⟪x, d⟫ = 0)
-    (h : ∀ u v, ⟪x, u⟫ = 0 → ⟪x, v⟫ = 0 → vol4 x d u v = 0) : d = 0 := by
-  have h' : ∀ u v, vol4 x d u v = 0 := fun u v => by
-    rw [← vol4_proj x d u v ⟪x, u⟫ ⟪x, v⟫]
-    refine h _ _ ?_ ?_ <;> rw [inner_sub_right, inner_smul_right, hx, mul_one, sub_self]
-  have e : ∀ i j : Fin 4, (ee i : Eu4) j = if j = i then 1 else 0 := fun i j => by
-    simp [ee, Pi.single_apply]
-  have m01 := h' (ee 2) (ee 3)
-  have m02 := h' (ee 1) (ee 3)
-  have m03 := h' (ee 1) (ee 2)
-  have m12 := h' (ee 0) (ee 3)
-  have m13 := h' (ee 0) (ee 2)
-  have m23 := h' (ee 0) (ee 1)
-  rw [vol4_eq] at m01 m02 m03 m12 m13 m23
-  simp [e] at m01 m02 m03 m12 m13 m23
-  rw [inner_eq4] at hx hd
-  ext j
-  fin_cases j
-  · change d 0 = 0
-    linear_combination (-(d 0)) * hx + x 0 * hd - x 1 * m01 + x 2 * m02 - x 3 * m03
-  · change d 1 = 0
-    linear_combination (-(d 1)) * hx + x 1 * hd + x 0 * m01 - x 2 * m12 + x 3 * m13
-  · change d 2 = 0
-    linear_combination (-(d 2)) * hx + x 2 * hd - x 0 * m02 + x 1 * m12 - x 3 * m23
-  · change d 3 = 0
-    linear_combination (-(d 3)) * hx + x 3 * hd + x 0 * m03 - x 1 * m13 + x 2 * m23
+  rw [vol4_eq, dal_eq, dal_eq, dal_eq, inner_eq_dot, inner_eq_dot, inner_eq_dot]
+  exact alt4_starR (WithLp.ofLp x) (WithLp.ofLp u) (WithLp.ofLp v) fun k l => fderiv ℝ a x (ee k) l
 
 section Smooth
 
@@ -167,7 +130,11 @@ theorem divE_Zf (x : Eu4) : divE (Zf a) x = 0 := by
     (ha.contDiffAt.isSymmSndFDerivAt (by simp)).eq
   rw [divE, Fin.sum_univ_four, ← fderiv_comp4 hd, ← fderiv_comp4 hd, ← fderiv_comp4 hd,
     ← fderiv_comp4 hd]
-  simp only [Zf_0, Zf_1, Zf_2, Zf_3]
+  have z0 : ∀ y : Eu4, Zf a y 0 = -(y 1 * om a 2 3 y - y 2 * om a 1 3 y + y 3 * om a 1 2 y) := fun _ => rfl
+  have z1 : ∀ y : Eu4, Zf a y 1 = y 0 * om a 2 3 y - y 2 * om a 0 3 y + y 3 * om a 0 2 y := fun _ => rfl
+  have z2 : ∀ y : Eu4, Zf a y 2 = -(y 0 * om a 1 3 y - y 1 * om a 0 3 y + y 3 * om a 0 1 y) := fun _ => rfl
+  have z3 : ∀ y : Eu4, Zf a y 3 = y 0 * om a 1 2 y - y 1 * om a 0 2 y + y 2 * om a 0 1 y := fun _ => rfl
+  simp only [z0, z1, z2, z3]
   rw [fderiv_fun_neg, fderiv_fun_neg]
   simp only [ContinuousLinearMap.neg_apply, fderiv_three ha, fderiv_om ha]
   rw [hs (ee 0) (ee 1), hs (ee 0) (ee 2), hs (ee 0) (ee 3), hs (ee 1) (ee 2), hs (ee 1) (ee 3),
@@ -254,16 +221,22 @@ theorem IsPotential.eq_fld {ξ : Eu4 → Eu4} (h : IsPotential ρ a ξ) (hρ : �
   have hxx : ⟪x, x⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hx, one_pow]
   have h0 := (hρ x).ne'
   have key : ρ x • ξ x - Zf a x = 0 := by
-    refine eq_zero_of_vol4 hxx ?_ fun u v hu hv => ?_
-    · rw [inner_sub_right, inner_smul_right, h.tan x hx, inner_Zf, mul_zero, sub_zero]
-    · have e1 := h.eq x u v hx hu hv
-      have e2 := vol4_Zf (a := a) x u v
-      rw [hxx, hu, hv, one_mul, zero_mul, zero_mul, sub_zero, sub_zero] at e2
-      have e3 : vol4 x (ρ x • ξ x - Zf a x) u v = ρ x * vol4 x (ξ x) u v - vol4 x (Zf a x) u v := by
-        rw [vol4_eq, vol4_eq, vol4_eq]
-        simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-        ring
-      rw [e3, e1, e2, sub_self]
+    have ht : ⟪x, ρ x • ξ x - Zf a x⟫ = 0 := by
+      rw [inner_sub_right, inner_smul_right, h.tan x hx, inner_Zf, mul_zero, sub_zero]
+    rw [inner_eq_dot] at hxx ht
+    refine congrArg (WithLp.toLp 2)
+      (eq_zero_of_alt4 (d := WithLp.ofLp (ρ x • ξ x - Zf a x)) hxx ht fun u v hu hv => ?_)
+    have hu' : ⟪x, WithLp.toLp 2 u⟫ = 0 := (inner_eq_dot _ _).trans hu
+    have hv' : ⟪x, WithLp.toLp 2 v⟫ = 0 := (inner_eq_dot _ _).trans hv
+    have e2 := vol4_Zf (a := a) x (WithLp.toLp 2 u) (WithLp.toLp 2 v)
+    rw [hu', hv', inner_eq_dot, hxx, one_mul, zero_mul, zero_mul, sub_zero, sub_zero,
+      ← h.eq x _ _ hx hu' hv', vol4_eq, vol4_eq] at e2
+    have e3 : alt4 ![WithLp.ofLp x, WithLp.ofLp (Zf a x), u, v] =
+      ρ x * alt4 ![WithLp.ofLp x, WithLp.ofLp (ξ x), u, v] := e2
+    rw [alt4_eq, alt4_eq] at e3
+    rw [alt4_eq]
+    simp only [WithLp.ofLp_sub, WithLp.ofLp_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    linear_combination -e3
   rw [fld, chi_eq_one hx, one_mul, ← sub_eq_zero.1 key, smul_smul, inv_mul_cancel₀ h0, one_smul]
 
 end MathlibExt.ArnoldSphere

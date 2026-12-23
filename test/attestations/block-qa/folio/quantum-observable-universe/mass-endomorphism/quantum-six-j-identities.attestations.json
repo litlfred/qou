@@ -1,0 +1,26 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-identities",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-identities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fe7f1e2755a5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "notes": "The narrative proof follows MathlibExt.QuantumSixJ.quantum_sixJ_identities: eq_of_universal and isUnit_qInt_universal for the reduction, rSum_up_up / rSum_down_down / rSum_up_down with the telescoping summand G for colour one (pentagon_edge_one), pentagon_edge_zero, exists_unit_tet and the five sets of five points p1..p5 in the induction (pentagon), and orthogonality. The bound on M in the statement is the four (resp. four) sum hypotheses of racah_pentagon and racah_orthogonality.",
+        "reviewed_tree": "99bfb93bb059395711817ddb6bf570c121d70853"
+      }
+    ]
+  }
+}

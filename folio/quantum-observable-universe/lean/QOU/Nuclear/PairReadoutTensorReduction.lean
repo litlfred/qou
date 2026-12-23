@@ -122,6 +122,7 @@ theorem readout_eq_pairReadout (q h kA kB : R)
   simp only [← Matrix.mul_assoc] at zfA zeA zeB zfB ⊢
   rw [zfA, zeA, zeB, zfB, kA1, kAi, kB1, kBi]
   unfold QCasimirPairGenericQ.pairReadout
+  simp only [Ring.inverse_eq_inv']
   ring
 
 end QOU.QBeta.PairReadoutTensorReduction

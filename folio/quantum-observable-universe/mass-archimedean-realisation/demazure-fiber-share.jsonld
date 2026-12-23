@@ -14,13 +14,11 @@
   "kind": "remark",
   "title": "The Demazure-fiber functional below the longest element: a $q$-weighted share",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-demazure-fiber-markov-trace"
+    "papers/quantum-observable-universe/blocks/prop-demazure-fiber-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-demazure-standard-columns",
+    "papers/quantum-observable-universe/blocks/prop-demazure-character-formula"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-demazure-fiber-markov-trace",
-  "cites": [
-    "references/kashiwara1991",
-    "references/lecouvey2007"
-  ],
   "tags": [
     "demazure",
     "crystal",

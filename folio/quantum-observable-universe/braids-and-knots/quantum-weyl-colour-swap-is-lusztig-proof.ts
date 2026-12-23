@@ -6,7 +6,7 @@ export default proof({
   of: "prop:quantum-weyl-colour-swap-is-lusztig",
   title: "Proof that the explicit colour swap is Lusztig's quantum Weyl element",
   uses: ["prop:quantum-weyl-colour-swap-is-lusztig", "prop:quantum-weyl-colour-swap"],
-  lean: { ref: "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig" },
+  lean: { ref: "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_is_lusztig" },
   cites: ["lusztig1993"],
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: the Lean check works over $\\mathbb{Z}[q, q^{-1}]$-style data with $q\\,q^{-1} = 1$ written as a hypothesis, never dividing." },

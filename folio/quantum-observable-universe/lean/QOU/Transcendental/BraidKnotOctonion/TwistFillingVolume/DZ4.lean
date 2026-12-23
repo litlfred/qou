@@ -20,7 +20,7 @@ open QOU.Archimedean QOU.Core.WhiteheadDeformationCurve BlochWignerLobachevsky
 theorem D_z₄ (z : ℂ) (h1 : z - 1 ≠ 0) (h2 : z - 1 ≠ 1) :
     BlochWigner_lob (z₄ z) = BlochWigner_lob (z - 1) := by
   have e : z₄ z = 1 - 1 / (z - 1) := by
-    unfold z₄; field_simp; ring
+    rw [z₄, Ring.inverse_eq_inv']; field_simp; ring
   rw [e]
   exact BlochWigner_lob_mobius_cycle (z - 1) h1 h2
 

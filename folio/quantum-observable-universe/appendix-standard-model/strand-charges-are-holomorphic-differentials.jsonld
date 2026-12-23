@@ -15,14 +15,18 @@
   "title": "Strand charges are Bring's holomorphic differentials up to sign",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-strand-count-from-bring",
-    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types"
+    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types",
+    "papers/quantum-observable-universe/blocks/lem-bring-map-euler-characteristic"
+  ],
+  "cites": [
+    "references/farkas-kra1992"
   ],
   "tags": [
     "appendix",
     "standard-model",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.StandardModel.StrandDifferentials.h0K_is_signed_strand_charges",
+  "leanRef": "qou:MathlibExt.BringHodgeSplitting.hodge_splitting",
   "text": "strand-charges-are-holomorphic-differentials.md",
   "provenance": "authored"
 }

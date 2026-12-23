@@ -7,6 +7,10 @@
 # folio/references/<name>.json): the preview then keeps the pages of the entries
 # the branch changed and takes the others from the live site.
 #
+# A source written =glob holds one page per file, at the file's own path below the
+# site path (test/attestations/<path>.attestations.json); a source written @glob
+# holds content blocks, one page per block at its @id. Both keep the changed pages only.
+#
 # The work plan lives on its own branch, not on the previewed one.
 en/beans                               -
 todo-items                             -
@@ -25,3 +29,8 @@ en/cat-harness/library/*               ~library/* index.lock.json
 en/cat-harness/software-library/*      tool-defs/* index.lock.json
 en/cat-harness/tools/*                 tool-defs/* index.lock.json
 en/cat-harness/translation-status/*    index.lock.json
+# One page per checking record, and per library document's footnotes. Main adds records on every merge.
+en/cat-harness-tools/qa-attestations/*          =test/attestations/* index.lock.json
+en/cat-harness-tools/folio-document-footnotes/* =library/* index.lock.json
+# One page per content block. A Lean change can alter the "Lean verified" mark of any block, so it keeps them all.
+v0/papers/*/blocks                     @folio/* folio/*.lean index.lock.json scripts/site-step.sh

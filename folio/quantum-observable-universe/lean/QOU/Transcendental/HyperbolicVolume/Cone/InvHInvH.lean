@@ -16,7 +16,7 @@ open MeasureTheory Set Complex QOU.FluidDynamics
 namespace QOU.HyperbolicVolume
 
 theorem invH_invH (p : H3) : invH (invH p) = p := by
-  apply H3.coords_injective
+  apply H3.isOpenEmbedding_coords.injective
   rw [coords_invH, coords_invH, inv3_inv3 _ p.pos]
 
 end QOU.HyperbolicVolume

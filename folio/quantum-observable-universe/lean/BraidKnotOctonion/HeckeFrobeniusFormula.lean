@@ -1,6 +1,7 @@
 import BraidKnotOctonion.AlternantDiagram
 import BraidKnotOctonion.MarkovAssembly
 import HeckeTemperleyLieb.StandardYoungTableauBot
+import MathlibExt.MvPolynomialSubRegular
 import Mathlib.Algebra.MvPolynomial.Basic
 
 /-!
@@ -427,28 +428,8 @@ theorem map_runProd (φ : R →+* S) (a b : R) (β : ℕ → Bool) (n k : ℕ) :
 
 /-- A difference of two variables is a regular element. -/
 theorem isRegular_X_sub_X {i j : Fin N} (h : i ≠ j) :
-    IsRegular (MvPolynomial.X i - MvPolynomial.X j : MvPolynomial (Fin N) K) := by
-  let e : K → MvPolynomial (Fin N) K →ₐ[K] MvPolynomial (Fin N) K := fun c =>
-    MvPolynomial.aeval (Function.update MvPolynomial.X i
-      (MvPolynomial.X i + MvPolynomial.C c * MvPolynomial.X j))
-  have hj : ∀ c, e c (MvPolynomial.X j) = MvPolynomial.X j := fun c => by
-    simp [e, Function.update_of_ne h.symm]
-  have hi : ∀ c, e c (MvPolynomial.X i) = MvPolynomial.X i + MvPolynomial.C c * MvPolynomial.X j :=
-    fun c => by simp [e]
-  have hinv : ∀ p, e (-1) (e 1 p) = p := by
-    intro p
-    have : (e (-1)).comp (e 1) = AlgHom.id K _ := by
-      refine MvPolynomial.algHom_ext fun k => ?_
-      rcases eq_or_ne k i with rfl | hk
-      · simp [hi, hj]
-      · simp [e, Function.update_of_ne hk]
-    exact congrArg (fun φ => φ p) this
-  have hl : IsLeftRegular (MvPolynomial.X i - MvPolynomial.X j : MvPolynomial (Fin N) K) := by
-    intro a b hab
-    have h1 := congrArg (e 1) hab
-    simp only [map_mul, map_sub, hi, hj, map_one, one_mul, add_sub_cancel_right] at h1
-    rw [← hinv a, ← hinv b, MvPolynomial.isRegular_X.left h1]
-  exact ⟨hl, hl.right_of_commute (Commute.all _)⟩
+    IsRegular (MvPolynomial.X i - MvPolynomial.X j : MvPolynomial (Fin N) K) :=
+  MathlibExt.MvPolynomialSubRegular.isRegular_X_sub_X h
 
 /-- The Vandermonde alternant is regular if the differences of its variables are. -/
 theorem isRegular_alt_stair_of {S : Type*} [CommRing S] : ∀ {N : ℕ} (x : Fin N → S),
@@ -545,7 +526,8 @@ theorem runProd_blocks (a c : R) (l : List ℕ) (n : ℕ) (hl : size l = n + 1) 
 
 /-- **The Frobenius formula for the characters of the Hecke algebra** (Ram 1991, Thm. 4.14): on
 blocks with `m_1, …, m_ℓ` consecutive generators, that is with `μ_i = m_i + 1` strands,
-`∑_{λ ⊢ n+1} χ^λ(γ_μ) s_λ(x) = ∏_i q̃_{μ_i}(x)`. -/
+`∑_{λ ⊢ n+1} χ^λ(γ_μ) s_λ(x) = ∏_i q̃_{μ_i}(x)`.
+Cited result: ram1991-frobenius-formula#theorem:4.14 -/
 theorem frobenius_formula_blocks (left : ℕ → Bool) (l : List ℕ) (n : ℕ) (hl : size l = n + 1) (x : Fin N → K) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
         character qi hqi hq n L.2 (word q qi left (bits l) n) * bsum L.1 N x =

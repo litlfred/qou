@@ -23,7 +23,7 @@ namespace QOU.AppendixSurreals
 
 
 /-- Force per unit area from `PlateModeCountFunctor Real.pi`. -/
-theorem force_per_area_of_functor [VacuumEpsilon] [PlateModeCountFunctor Real.pi]
+theorem force_per_area_of_functor [PlateModeCountFunctor Real.pi]
     (d : ℝ) (hd : 0 < d) :
     deriv (CasimirEpsilonVacuum.energyPerArea (p := Real.pi)) d =
       Real.pi ^ 2 / (240 * d ^ 4) :=
