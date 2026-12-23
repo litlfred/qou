@@ -6960,6 +6960,7 @@ import QOU.Transcendental.MathlibExt.InvariantFormsComparison
 import QOU.Transcendental.MathlibExt.HomogeneousForms
 import QOU.Transcendental.MathlibExt.HermitianSquares
 import QOU.Transcendental.MathlibExt.ConeCohomology
+import QOU.Transcendental.MathlibExt.UnitaryInvariantForms
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite

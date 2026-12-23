@@ -32,7 +32,6 @@ structure LocalSection (p : E) where
   contDiffOn_fderiv : ContDiffOn ℝ ∞ (fun x => fderiv ℝ (A.act (s x)⁻¹) x) V
   contDiffOn_coeff : ContDiffOn ℝ ∞ (fun x => σ (s x)) V
 
-open Classical in
 /-- The invariant form with a given value at `p`, as a function.  Only its values on the orbit of
 `p` matter. -/
 noncomputable def extend (p : E) (α : E [⋀^Fin n]→L[ℝ] F) (x : E) : E [⋀^Fin n]→L[ℝ] F :=
