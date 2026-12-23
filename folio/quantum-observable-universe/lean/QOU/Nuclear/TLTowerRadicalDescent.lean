@@ -60,7 +60,7 @@ open QOU.QBeta.TemperleyLiebTower
 open QOU.Machinery.HeckeTower
 open QOU.Machinery.MarkovTowerBridge
 
-variable {R : Type*} [Field R] {q : R}
+variable {R : Type*} [CommRing R] {q : Rˣ}
 variable {Hn Hn1 : Type*} [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
 variable {σn1 : ℕ → Hn1} {rankHi : ℕ} [HeckeBraidedPresentationOfRank q rankHi Hn1 σn1]
 variable (ι : Hn →ₐ[R] Hn1) (ε : Hn1 →ₗ[R] Hn)
