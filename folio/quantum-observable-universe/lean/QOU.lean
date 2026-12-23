@@ -1292,6 +1292,17 @@ import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
 import MathlibExt.FibrePowers
 import MathlibExt.FreeSubgroupFiniteIndex
 import MathlibExt.GroupExtensionHomology
+import MathlibExt.ModifiedTrace.LeftTrace
+import MathlibExt.ModifiedTrace.Ambidextrous
+import MathlibExt.ModifiedTrace.Circle
+import MathlibExt.ModifiedTrace.Presentation
+import MathlibExt.ModifiedTrace.ModifiedDimension
+import MathlibExt.ModifiedTrace.RibbonGraph
+import MathlibExt.ModifiedTrace.Cut
+import MathlibExt.ModifiedTrace.Isotopy
+import MathlibExt.ModifiedTrace.ClosedGraph
+import MathlibExt.ModifiedTrace.Renormalized
+import MathlibExt.ModifiedTrace.GeerPatureauTuraev
 import MathlibExt.HomogeneousRegular
 import MathlibExt.HomologyConjugate
 import MathlibExt.HomologyOfCycles
