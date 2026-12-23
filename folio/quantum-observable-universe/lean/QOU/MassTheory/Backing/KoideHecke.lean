@@ -10,16 +10,19 @@ import QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge
 
 The generation space is the permutation module of `S₃`: a singlet along `(1,1,1)` and a doublet.
 Its Hecke deformation is the three-dimensional weight space of
-`KoideIdempotentRankProtectionAndWhiteheadBridge`, with singlet line `w = (q², q, 1)` and the
-projections `projSym_3 q`, `projMixed_3 q`, cleared by `D = q⁴ + q² + 1`.
+`KoideIdempotentRankProtectionAndWhiteheadBridge`, with singlet line `w = (q², q, 1)`. The cleared
+Temperley-Lieb generators are `v ↦ (a₁ · v) a₁` and `v ↦ (a₂ · v) a₂` with `a₁ = (1, -q, 0)` and
+`a₂ = (0, 1, -q)`, both orthogonal to `w`. With `D = q⁴ + q² + 1 = w · w`, the cleared sector parts
+of `v` are `singletPart q v = (w · v) w` and `doubletPart q v = D v - (w · v) w`.
 
 * `hecke_equal_norm_iff`: equal norm in the deformed singlet and doublet is
   `D (x² + y² + z²) = 2 (q² x + q y + z)²` (`HeckeKoide`).
 * `heckeKoide_one`: at `q = 1` it is Koide's relation.
 * `heckeKoide_reverse`: inverting `q` is the same as reversing the order of the generations.
-* `invariant_form`: a symmetric form invariant under both generators is
-  `a · projSym_3 q + b · projMixed_3 q` after clearing `D`. So the relative normalisation of the
-  two sectors is a free choice, for every `q`, including `q = 1`.
+* `invariant_form`: a symmetric bilinear form for which both generators are self-adjoint is, after
+  clearing `D`, `a` times the singlet form plus `b` times the doublet form. `invariant_form_free`:
+  every `a`, `b` occurs. So the relative normalisation of the two sectors is a free choice, for
+  every invertible `q`, including `q = 1`.
 * `heckeKoide_at_most_two`: given two roots, at most two values of the third satisfy it, so it is
   an extra condition on the roots, as Koide's relation is.
 * `heckeKoide_masses_not_rational`: no nonzero nonnegative roots satisfy it whose squares are, up
@@ -33,11 +36,11 @@ set_option autoImplicit false
 
 namespace QOU.MassTheory.Backing.KoideHecke
 
-open Polynomial Matrix
+open Polynomial
 open QOU.MassTheory.Backing.KoideFibreGenerationWeight (nsq tot)
 open QOU.MassTheory.Backing.KoideRationalNoGo
 open QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge
-  (d3Clear projSym_3 projMixed_3 tl3GenU1_3 tl3GenU2_3)
+  (d3Clear)
 
 section Ring
 
@@ -47,15 +50,44 @@ variable {R : Type*} [CommRing R]
 def HeckeKoide (q x y z : R) : Prop :=
   d3Clear q * (x ^ 2 + y ^ 2 + z ^ 2) = 2 * (q ^ 2 * x + q * y + z) ^ 2
 
+/-- The deformed singlet line. -/
+def line (q : R) : Fin 3 → R := ![q ^ 2, q, 1]
+
+/-- The direction of the first generator. -/
+def dir₁ (q : R) : Fin 3 → R := ![1, -q, 0]
+
+/-- The direction of the second generator. -/
+def dir₂ (q : R) : Fin 3 → R := ![0, 1, -q]
+
+/-- The first cleared Temperley-Lieb generator. -/
+def gen₁ (q : R) (v : Fin 3 → R) : Fin 3 → R := dotProduct (dir₁ q) v • dir₁ q
+
+/-- The second cleared Temperley-Lieb generator. -/
+def gen₂ (q : R) (v : Fin 3 → R) : Fin 3 → R := dotProduct (dir₂ q) v • dir₂ q
+
+/-- The singlet part of `v`, multiplied by `D`. -/
+def singletPart (q : R) (v : Fin 3 → R) : Fin 3 → R := dotProduct (line q) v • line q
+
+/-- The doublet part of `v`, multiplied by `D`. -/
+def doubletPart (q : R) (v : Fin 3 → R) : Fin 3 → R := d3Clear q • v - singletPart q v
+
+/-- Both generators vanish on the singlet part and the doublet part is orthogonal to the line. -/
+theorem sectors (q : R) (v : Fin 3 → R) :
+    gen₁ q (singletPart q v) = 0 ∧ gen₂ q (singletPart q v) = 0 ∧
+      dotProduct (line q) (doubletPart q v) = 0 := by
+  have h₁ : dotProduct (dir₁ q) (singletPart q v) = 0 := by
+    simp [singletPart, dir₁, line, dotProduct, Fin.sum_univ_three]; ring
+  have h₂ : dotProduct (dir₂ q) (singletPart q v) = 0 := by
+    simp [singletPart, dir₂, line, dotProduct, Fin.sum_univ_three]; ring
+  refine ⟨by rw [gen₁, h₁, zero_smul], by rw [gen₂, h₂, zero_smul], ?_⟩
+  simp [doubletPart, singletPart, line, d3Clear, dotProduct, Fin.sum_univ_three]; ring
+
 /-- Equal norm in the two deformed sectors is `HeckeKoide`, when `D` is not a zero divisor. -/
 theorem hecke_equal_norm_iff {q : R} (hD : IsLeftRegular (d3Clear q)) (x y z : R) :
-    projSym_3 q *ᵥ ![x, y, z] ⬝ᵥ projSym_3 q *ᵥ ![x, y, z] =
-      projMixed_3 q *ᵥ ![x, y, z] ⬝ᵥ projMixed_3 q *ᵥ ![x, y, z] ↔ HeckeKoide q x y z := by
-  have e : projMixed_3 q *ᵥ ![x, y, z] ⬝ᵥ projMixed_3 q *ᵥ ![x, y, z] -
-      projSym_3 q *ᵥ ![x, y, z] ⬝ᵥ projSym_3 q *ᵥ ![x, y, z] =
+    nsq (singletPart q ![x, y, z]) = nsq (doubletPart q ![x, y, z]) ↔ HeckeKoide q x y z := by
+  have e : nsq (doubletPart q ![x, y, z]) - nsq (singletPart q ![x, y, z]) =
       d3Clear q * (d3Clear q * (x ^ 2 + y ^ 2 + z ^ 2) - 2 * (q ^ 2 * x + q * y + z) ^ 2) := by
-    simp [projMixed_3, projSym_3, d3Clear, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
-      Matrix.one_apply]
+    simp [nsq, doubletPart, singletPart, line, d3Clear, dotProduct, Fin.sum_univ_three]
     ring
   unfold HeckeKoide
   constructor
@@ -90,44 +122,73 @@ theorem heckeKoide_reverse {q p : R} (h : q * p = 1) (x y z : R) :
   unfold HeckeKoide
   rw [← sub_eq_zero, ← sub_eq_zero (a := d3Clear q * _), ← e, hq.mul_right_eq_zero]
 
-/-- **The invariant forms.** A symmetric matrix commuting with both generators is, after clearing
-`D`, a combination of the two projections. The two coefficients are free. -/
-theorem invariant_form {q p : R} (hq : q * p = 1) (B : Matrix (Fin 3) (Fin 3) R) (hB : Bᵀ = B)
-    (h₁ : B * tl3GenU1_3 q = tl3GenU1_3 q * B) (h₂ : B * tl3GenU2_3 q = tl3GenU2_3 q * B) :
-    ∃ a b : R, d3Clear q • B = a • projSym_3 q + b • projMixed_3 q := by
-  have s10 : B 1 0 = B 0 1 := congrFun (congrFun hB 0) 1
-  have s20 : B 2 0 = B 0 2 := congrFun (congrFun hB 0) 2
-  have s21 : B 2 1 = B 1 2 := congrFun (congrFun hB 1) 2
-  have e₁ := congrFun (congrFun h₁ 0) 1
-  have e₂ := congrFun (congrFun h₁ 0) 2
-  have e₃ := congrFun (congrFun h₂ 0) 1
-  have e₄ := congrFun (congrFun h₂ 1) 2
-  simp [tl3GenU1_3, tl3GenU2_3, Matrix.mul_apply, Fin.sum_univ_three] at e₁ e₂ e₃ e₄
-  -- `B = β + γ · projSym_3 q`
-  have b12 : B 1 2 = p * B 0 2 := by linear_combination -(B 1 2) * hq + p * e₂
-  have b01 : B 0 1 = q * B 0 2 := by linear_combination e₃
-  have b11 : B 1 1 = B 0 0 + (1 - q ^ 2) * B 0 2 := by
-    linear_combination p * e₁ + p * (1 - q ^ 2) * b01 +
-      ((1 - q ^ 2) * B 0 2 + B 0 0 - B 1 1) * hq
-  have b22 : B 2 2 = B 0 0 + (p ^ 2 - q ^ 2) * B 0 2 := by
-    linear_combination p * e₄ + (B 1 1 - B 2 2 - q * B 1 2) * hq + b11 + (p - q) * b12 -
-      B 0 2 * hq
-  refine ⟨B 0 0 - q ^ 4 * (p ^ 2 * B 0 2) + d3Clear q * (p ^ 2 * B 0 2),
-    B 0 0 - q ^ 4 * (p ^ 2 * B 0 2), ?_⟩
-  have h2 : q ^ 2 * p ^ 2 = 1 := by rw [← mul_pow, hq, one_pow]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [projMixed_3, projSym_3, s10, s20, s21, b01, b11, b12, b22] <;>
-    unfold d3Clear
-  · ring
-  · linear_combination -(q ^ 4 + q ^ 2 + 1) * q * B 0 2 * h2
-  · linear_combination -(q ^ 4 + q ^ 2 + 1) * B 0 2 * h2
-  · linear_combination -(q ^ 4 + q ^ 2 + 1) * q * B 0 2 * h2
-  · linear_combination (q ^ 4 + q ^ 2 + 1) * (q ^ 2 - 1) * B 0 2 * h2
-  · linear_combination -(q ^ 4 + q ^ 2 + 1) * p * B 0 2 * hq
-  · linear_combination -(q ^ 4 + q ^ 2 + 1) * B 0 2 * h2
-  · linear_combination -(q ^ 4 + q ^ 2 + 1) * p * B 0 2 * hq
-  · linear_combination (q ^ 4 + q ^ 2 + 1) * q ^ 2 * B 0 2 * h2
+/-- **The invariant forms.** A symmetric bilinear form for which both generators are self-adjoint
+is, after clearing `D`, a combination of the singlet form `(w · v)(w · v')` and the doublet form
+`D (v · v') - (w · v)(w · v')`. -/
+theorem invariant_form {q p : R} (hq : q * p = 1) (B : (Fin 3 → R) → (Fin 3 → R) → R)
+    (hadd : ∀ u v w, B (u + v) w = B u w + B v w) (hsmul : ∀ (r : R) u w, B (r • u) w = r * B u w)
+    (hsymm : ∀ u v, B u v = B v u)
+    (h₁ : ∀ u v, B (gen₁ q u) v = B u (gen₁ q v)) (h₂ : ∀ u v, B (gen₂ q u) v = B u (gen₂ q v)) :
+    ∃ a b : R, ∀ u v, d3Clear q * B u v =
+      a * (dotProduct (line q) u * dotProduct (line q) v) +
+        b * (d3Clear q * dotProduct u v - dotProduct (line q) u * dotProduct (line q) v) := by
+  let e : Fin 3 → R := ![1, 0, 0]
+  let f : Fin 3 → R := ![0, 1, 0]
+  have ge : gen₁ q e = dir₁ q := by simp [gen₁, dir₁, e, dotProduct, Fin.sum_univ_three]
+  have gf : gen₂ q f = dir₂ q := by simp [gen₂, dir₂, f, dotProduct, Fin.sum_univ_three]
+  have r₁ : ∀ v, B (dir₁ q) v = dotProduct (dir₁ q) v * B e (dir₁ q) := fun v => by
+    rw [← ge, h₁, ge, hsymm, gen₁, hsmul, hsymm]
+  have r₂ : ∀ v, B (dir₂ q) v = dotProduct (dir₂ q) v * B f (dir₂ q) := fun v => by
+    rw [← gf, h₂, gf, hsymm, gen₂, hsmul, hsymm]
+  -- the two directions are not orthogonal, so the two constants agree
+  have hc : B f (dir₂ q) = B e (dir₁ q) := by
+    have a := r₁ (dir₂ q)
+    have d₁ : dotProduct (dir₁ q) (dir₂ q) = -q := by
+      simp [dir₁, dir₂, dotProduct, Fin.sum_univ_three]
+    have d₂ : dotProduct (dir₂ q) (dir₁ q) = -q := by
+      simp [dir₁, dir₂, dotProduct, Fin.sum_univ_three]
+    rw [hsymm, r₂, d₁, d₂] at a
+    linear_combination -p * a - (B f (dir₂ q) - B e (dir₁ q)) * hq
+  rw [hc] at r₂
+  -- every vector is a multiple of `e` plus a combination of the two directions
+  have dec : ∀ v : Fin 3 → R, v = (p ^ 2 * dotProduct (line q) v) • e +
+      ((-(p * v 1) - p ^ 2 * v 2) • dir₁ q + (-(p * v 2)) • dir₂ q) := fun v => by
+    ext i
+    fin_cases i <;> simp [e, line, dir₁, dir₂, dotProduct, Fin.sum_univ_three]
+    · linear_combination -(v 0 * (q * p + 1) + p * v 1) * hq
+    · linear_combination -(v 1 + p * v 2) * hq
+    · linear_combination -(v 2) * hq
+  have ex : ∀ u v, B u v = p ^ 2 * dotProduct (line q) u * B e v +
+      B e (dir₁ q) * (dotProduct u v - p ^ 2 * dotProduct (line q) u * v 0) := fun u v => by
+    have d : dotProduct u v = p ^ 2 * dotProduct (line q) u * v 0 +
+        ((-(p * u 1) - p ^ 2 * u 2) * dotProduct (dir₁ q) v +
+          (-(p * u 2)) * dotProduct (dir₂ q) v) := by
+      conv_lhs => rw [dec u]
+      simp only [dotProduct, Fin.sum_univ_three, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      simp [e]
+      ring
+    conv_lhs => rw [dec u]
+    rw [hadd, hadd, hsmul, hsmul, hsmul, r₁, r₂, d]
+    ring
+  refine ⟨B e (dir₁ q) + d3Clear q * p ^ 4 * (B e e - B e (dir₁ q)), B e (dir₁ q),
+    fun u v => ?_⟩
+  have hev : B e v = p ^ 2 * dotProduct (line q) v * B e e +
+      B e (dir₁ q) * (v 0 - p ^ 2 * dotProduct (line q) v) := by
+    rw [hsymm e v, ex v e]
+    simp [e, dotProduct, Fin.sum_univ_three]
+  rw [ex u v, hev]
+  ring
+
+/-- **Both coefficients are free.** For all `a`, `b` the combination is symmetric and both
+generators are self-adjoint for it. -/
+theorem invariant_form_free (q a b : R) :
+    let B : (Fin 3 → R) → (Fin 3 → R) → R := fun u v =>
+      a * (dotProduct (line q) u * dotProduct (line q) v) +
+        b * (d3Clear q * dotProduct u v - dotProduct (line q) u * dotProduct (line q) v)
+    (∀ u v, B u v = B v u) ∧ (∀ u v, B (gen₁ q u) v = B u (gen₁ q v)) ∧
+      ∀ u v, B (gen₂ q u) v = B u (gen₂ q v) := by
+  refine ⟨fun u v => ?_, fun u v => ?_, fun u v => ?_⟩ <;>
+    simp [gen₁, gen₂, dir₁, dir₂, line, dotProduct, Fin.sum_univ_three] <;> ring
 
 /-- **The condition on the third root.** With `k = q⁴ + q² − 1` and `L = q² x + q y`, the relation
 multiplied by `k` is `(k z − 2L)² = D (2L² − k (x² + y²))`. -/

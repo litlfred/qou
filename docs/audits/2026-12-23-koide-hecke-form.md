@@ -31,9 +31,11 @@ with `x, y, z` the root masses in a chosen order. At `q = 1` it is Koide's relat
 3. **Basis.** The root masses are read here as coordinates in the orthonormal basis, where the generators are
    symmetric. In the rescaled basis, where the singlet is `(1,1,1)`, they give
    `D (q⁴x² + q²y² + z²) = 2 (q⁴x + q²y + z)²`. Both return Koide at `q = 1`.
-4. **Relative normalisation of the two sectors.** Every invariant symmetric form is
-   `a · projSym_3 + b · projMixed_3` with `a`, `b` free (`invariant_form`, `q` a unit). Invariance never fixes
-   `a : b`. The same holds at `q = 1`. Taking the standard form (`a = b`) is a choice.
+4. **Relative normalisation of the two sectors.** Call a symmetric bilinear form invariant when both generators are
+   self-adjoint for it. With `w = (q², q, 1)`, `D` times every such form is
+   `a (w·u)(w·v) + b (D u·v − (w·u)(w·v))` (`invariant_form`, `q` a unit), and every `a`, `b` occurs
+   (`invariant_form_free`). Invariance never fixes `a : b`. The same holds at `q = 1`. Taking the standard form
+   (`a = b`) is a choice.
 
 ## Is equal norm forced?
 
