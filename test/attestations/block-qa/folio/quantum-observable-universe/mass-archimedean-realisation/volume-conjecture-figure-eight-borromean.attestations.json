@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/volume-conjecture-figure-eight-borromean",
-    "path": "folio/quantum-observable-universe/mass-theory/volume-conjecture-figure-eight-borromean"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-figure-eight-borromean",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-figure-eight-borromean"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

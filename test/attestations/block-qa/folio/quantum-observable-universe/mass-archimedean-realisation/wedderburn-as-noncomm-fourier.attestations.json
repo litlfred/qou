@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/wedderburn-as-noncomm-fourier",
-    "path": "folio/quantum-observable-universe/mass-theory/wedderburn-as-noncomm-fourier"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/wedderburn-as-noncomm-fourier",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/wedderburn-as-noncomm-fourier"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

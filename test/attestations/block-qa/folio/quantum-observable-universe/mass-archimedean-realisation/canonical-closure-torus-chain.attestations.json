@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/canonical-closure-torus-chain",
-    "path": "folio/quantum-observable-universe/mass-theory/canonical-closure-torus-chain"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/canonical-closure-torus-chain",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/canonical-closure-torus-chain"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
