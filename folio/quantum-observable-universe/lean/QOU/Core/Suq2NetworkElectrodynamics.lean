@@ -58,7 +58,8 @@ braiding chirality (`prop:suq2-kirchhoff-gyrator-right-hand-rule`):
 4. **§4 Non-Abelian Temperley–Lieb Cycle-Rank Loop Amplification:**
    * Graph cycle rank `β₁(V, E, c) = E + c - V` evaluates to `0, 1, 3` on `K₂, K₃, K₄`
      (`d, t, ⁴He`), and the Temperley–Lieb loop factor `(-[2]_q)^{β₁}` (Kauffman sign; the vacuum loop is
-     `d = [2]_q`, so the factor is `(-d)^{β₁}`) satisfies `[2]_q > 2` for
+     `d = [2]_q`, so the factor is `(-d)^{β₁}`; the loop rule is proved for the cap `E_std(q⁻¹)`,
+     `temperley_lieb_loop_rule`) satisfies `[2]_q > 2` for
      all `q > 0, q ≠ 1` (`twoQ_gt_two_of_pos_ne_one`) and strict tetrahedral super-additivity
      `[2]_q³ > 1 + 3([2]_q - 1)` and `[2]_q³ > 8` (`skein_cycle_weight_super_additive`).
 
@@ -588,6 +589,31 @@ theorem tlSignedLoopWeight_succ {R : Type*} [CommRing R] (δ : R) (β1 : ℕ) :
   unfold tlSignedLoopWeight
   rw [pow_succ']
 
+/-- The cup dual to the cap `capMat q⁻¹`: the entries `(0, 1) ↦ -q`, `(1, 0) ↦ 1`. -/
+def cupStd {R : Type*} [CommRing R] (q : R) : Fin 2 → Fin 2 → R :=
+  ![![0, -q], ![1, 0]]
+
+/-- **The Temperley–Lieb loop rule.** The cap `E_std(q⁻¹)` and the cup `cupStd q` satisfy both
+zigzag identities, and `n` disjoint closed loops, each a cup closed by a cap and summed over all
+labels, have the value `(-(q + q⁻¹))^n`. -/
+theorem temperley_lieb_loop_rule {R : Type*} [CommRing R] {q qinv : R} (h : q * qinv = 1) :
+    (∀ i k, ∑ j, capMat qinv i j * cupStd q j k = if i = k then 1 else 0) ∧
+      (∀ i k, ∑ j, cupStd q i j * capMat qinv j k = if i = k then 1 else 0) ∧
+      ∀ n : ℕ, ∑ s : Fin n → Fin 2 × Fin 2,
+        ∏ t, capMat qinv (s t).1 (s t).2 * cupStd q (s t).1 (s t).2 =
+          tlSignedLoopWeight (q + qinv) n := by
+  have h' : qinv * q = 1 := by rw [mul_comm, h]
+  refine ⟨fun i k => ?_, fun i k => ?_, fun n => ?_⟩
+  · fin_cases i <;> fin_cases k <;> simp [Fin.sum_univ_two, capMat, cupStd, h']
+  · fin_cases i <;> fin_cases k <;> simp [Fin.sum_univ_two, capMat, cupStd, h]
+  · have key := Finset.prod_univ_sum (fun _ : Fin n => (univ : Finset (Fin 2 × Fin 2)))
+      fun _ x => capMat qinv x.1 x.2 * cupStd q x.1 x.2
+    rw [← Fintype.piFinset_univ, ← key, Finset.prod_const, Finset.card_univ,
+      Fintype.card_fin, tlSignedLoopWeight]
+    congr 1
+    simp only [Fintype.sum_prod_type, Fin.sum_univ_two, capMat, cupStd]
+    simp [add_comm]
+
 section OrderedLoop
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -727,6 +753,12 @@ theorem suq2_network_electrodynamics_full
     -- Item 4: cycle rank and Temperley–Lieb loop amplification
     (∀ A : ℕ, completeGraphCycleRank (A + 1) = A * (A - 1) / 2) ∧
     (∀ (δ : R) (β1 : ℕ), tlSignedLoopWeight δ (β1 + 1) = (-δ) * tlSignedLoopWeight δ β1) ∧
+    (∀ q qinv : R, q * qinv = 1 →
+        (∀ i k, ∑ j, capMat qinv i j * cupStd q j k = if i = k then 1 else 0) ∧
+        (∀ i k, ∑ j, cupStd q i j * capMat qinv j k = if i = k then 1 else 0) ∧
+        ∀ n : ℕ, ∑ s : Fin n → Fin 2 × Fin 2,
+          ∏ t, capMat qinv (s t).1 (s t).2 * cupStd q (s t).1 (s t).2 =
+            tlSignedLoopWeight (q + qinv) n) ∧
     (∀ q : K, 0 < q → q ≠ 1 →
         2 < q + q⁻¹ ∧ (∀ β1 : ℕ, 1 + (β1 : K) * ((q + q⁻¹) - 1) ≤ (q + q⁻¹) ^ β1) ∧
         1 + 3 * ((q + q⁻¹) - 1) < (q + q⁻¹) ^ completeGraphCycleRank 4 ∧
@@ -747,7 +779,8 @@ theorem suq2_network_electrodynamics_full
     symmetric_capacitive_load_is_negative,
     fun q C C1 C2 hq hC hC1 hC2 => ⟨emergent_inductance_pos hq hC,
       lc_gyrator_eigenfreq_pos hq hC1 hC2⟩,
-    cycleRank_complete, tlSignedLoopWeight_succ, fun q hq0 hq1 => ?_⟩
+    cycleRank_complete, tlSignedLoopWeight_succ, fun q qinv h => temperley_lieb_loop_rule h,
+    fun q hq0 hq1 => ?_⟩
   obtain ⟨-, -, -, h2, h3, h8⟩ := skein_cycle_weight_super_additive hq0 hq1
   exact ⟨h2, tlLoopWeight_bernoulli_lower (le_of_lt (lt_trans one_lt_two h2)), h3, h8⟩
 
