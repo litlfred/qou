@@ -40,6 +40,15 @@ For large A the averaged site sum tends to the sphere law, which is already prov
 * **The choice of trace matters.** If the readout carries the charge weight K ⊗ K of the quantum trace, equal entries λ become q²λ and q⁻²λ. For the braiding these agree only if q⁴ = 1. So the premise holds for a plain-trace readout and fails for a charge-weighted one.
 * **Proved.** The determinants of the two triangles agree exactly when `2χ_np(χ_pp − χ_nn) = 0`.
 
-**Missing:** the statement that the strong bond is read by the plain trace of an operator commuting with isospin lowering.
+### Does the paper supply the premise?
+
+`QOU/Nuclear/StrongBondFlavourBlind.lean`. The ruled bond word is the cup–cap `e = q − σ` (owner ruling 2026-12-07). Commutation of the Hecke generators with isospin is Jimbo's theorem, formalised in `HeckeCommutesCoproductEveryN`; equal weight traces come from `LoweringBijectiveEveryN`.
+
+* **Proved: the word commutes with isospin lowering**, on any number of strands (`bond_commutes`). Every letter `α + βσ` reads the same value `α + βq` on pp and on nn, at every unit `q`. The cup–cap reads 0 on both, because it projects to the pn singlet.
+* **Proved: the spin reading gives the same conclusion for a plain trace.** A word that commutes with the exchange of the two flavours has equal traces on them (`trace_eq_of_flavour_blind`).
+* **Proved: for a ratio of traces the choice of trace no longer matters** (generic `q`). On one weight space the charge weight is a scalar, so it cancels between numerator and denominator (`quantumTrace_ratio`). It also cancels against the product of Z free protons and N free neutrons (`quantumTrace_free_ratio`). The corpus defines the bond factor as such a ratio, `r₂ = τ(abℓ)/τ(ab)` (`BondWordOptions.ratio_eq_tr2`), though of traces over all charges.
+* **Proved: without the ratio it fails.** For generic `q` and Z ≠ N, one quantum trace agrees on a nucleus and its mirror only if the plain trace is zero (`quantumTrace_rev_iff`).
+
+**Missing:** one identification. The strong part of a nucleus has to be a function of such a ratio, taken over the charge sector of that nucleus. The algebra and the ruled word do not say this. The production evaluator is a placement that seats protons first, and it is not such a ratio. Its agreement with a ratio on nuclei with Z ≤ N would not give the symmetry (`placement_not_forced`): the proton-rich side is separate information, which is the existing named choice min(Z, N).
 
 The ³H/³He split, its lattice step and its score belong to the beta decay work and are not touched.
