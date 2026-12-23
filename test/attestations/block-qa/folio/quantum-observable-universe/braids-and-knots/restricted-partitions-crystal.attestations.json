@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/restricted-partitions-crystal",
+    "path": "folio/quantum-observable-universe/braids-and-knots/restricted-partitions-crystal"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "17ffe37e8496",
+          "ts": "8302d0437aaf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18503",
+          "version": "v1"
+        },
+        "reviewed_tree": "53557d5d82e7988bf5fb3263e5bb823ea81735da",
+        "evidence": "Rows.Low.unique, unique_left; Rows.exists_strings, total_eq; Rows.Low.restricted_iff, reach_iff; simple_classification_crystal",
+        "notes": "Parts 1 to 4 match the Lean statements; e = infinity is e = 0. The identification with B(Lambda_0) is said to be cited, outside the statement."
+      }
+    ]
+  }
+}

@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-observable-mtc",
     "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular",
     "papers/quantum-observable-universe/blocks/prop-observable-mtc-verlinde",
-    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted"
+    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted",
+    "papers/quantum-observable-universe/blocks/prop-restricted-partitions-crystal"
   ],
   "cites": [
     "references/kitaev2006",

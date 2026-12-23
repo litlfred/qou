@@ -15,7 +15,8 @@
   "title": "The Gröbner–Shirshov order realises the crystal labelling of simple Hecke modules",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
-    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted"
+    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted",
+    "papers/quantum-observable-universe/blocks/prop-restricted-partitions-crystal"
   ],
   "cites": [
     "references/ariki2007finite",

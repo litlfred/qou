@@ -10,6 +10,7 @@ export default conjecture({
     "prop:observable-mtc-modular",
     "prop:observable-mtc-verlinde",
     "prop:hecke-simple-modules-restricted",
+    "prop:restricted-partitions-crystal",
   ],
   cites: [
     "kitaev2006",
@@ -28,6 +29,7 @@ export default conjecture({
     "tilting-modules",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Issue #18503: the good-node description of the labels in item 1 now points at prop:restricted-partitions-crystal, proved in Lean. Only the identification with Kashiwara's B(Lambda_0) stays cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "The labelling of the simple modules in item 1 now points at prop:hecke-simple-modules-restricted, proved in Lean; the crystal structure on the labels stays cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Item 2 at q = e^{πi/ℓ} now points at the proofs merged in PR 18092 (TLGluedModularRoot, TLGluedFusion) instead of being only cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-15", body: "Restated (owner card \"All six as proposed\", 2026-12-15; issue #14952; answers the audit verdict FALSE of 2026-11-28): the simple H_n(q)-modules at a root of unity are labelled by e-restricted partitions (Ariki 2007 survey Thms 3.27, 3.31; Kleshchev's labelling, the transpose of Dipper–James's e-regular one), and the modular category is the tilting-module quotient of U_q(sl_2) (Andersen 1992; Bakalov–Kirillov 2001 §3.3); both are stated as cited items. The conjecture is now only the identification of its simple objects with the aether anyons. The lean.ref to the old stub carrier is dropped. Superseded wording in fsh-guts retired-content/2026-12-15-t2-restatements/." },
