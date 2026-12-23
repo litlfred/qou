@@ -20,13 +20,11 @@ open QOU.Mathlib (StandardYoungTableau partitionShape)
 
 variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
 
-open Classical in
 /-- The matrix unit at `(S, T)` in the block `λ`. -/
 noncomputable def heckeUnit (l : Nat.Partition (n + 1)) (S T : StandardYoungTableau (partitionShape l)) : Hecke K q q⁻¹ n :=
   (heckeWedderburnF q hq0 hq2 n).symm (Pi.single l fun S' T' => if S' = S ∧ T' = T then 1 else 0)
 
 theorem heckeUnits : MatrixUnitsGlue.Units (R := K) (heckeUnit q hq0 hq2 n) := by
-  classical
   have hm : ∀ {l : Nat.Partition (n + 1)} (S T S' T' : StandardYoungTableau (partitionShape l)),
       heckeUnit q hq0 hq2 n l S T * heckeUnit q hq0 hq2 n l S' T' = if T = S' then heckeUnit q hq0 hq2 n l S T' else 0 := fun {l} S T S' T' => by
     rw [heckeUnit, heckeUnit, ← map_mul, ← Pi.single_mul]
@@ -40,7 +38,7 @@ theorem heckeUnits : MatrixUnitsGlue.Units (R := K) (heckeUnit q hq0 hq2 n) := b
     · rw [if_neg hT, ← map_zero (heckeWedderburnF q hq0 hq2 n).symm, ← Pi.single_zero l]
       exact congrArg (fun M => (heckeWedderburnF q hq0 hq2 n).symm (Pi.single l M)) (funext fun A => funext fun B => (h A B).trans (if_neg hT))
   have hsum : ∀ {l : Nat.Partition (n + 1)} (s : Finset (StandardYoungTableau (partitionShape l)))
-      (f : StandardYoungTableau (partitionShape l) → Matrix (StandardYoungTableau (partitionShape l)) (StandardYoungTableau (partitionShape l)) K) (A B),
+      (f : StandardYoungTableau (partitionShape l) → StandardYoungTableau (partitionShape l) → StandardYoungTableau (partitionShape l) → K) (A B),
       (∑ S ∈ s, f S) A B = ∑ S ∈ s, f S A B := fun s f A B => (congrFun (Finset.sum_apply A s f) B).trans (Finset.sum_apply B s fun S => f S A)
   refine ⟨fun l i j k => (hm i j j k).trans (if_pos rfl), fun l i j j' k h => (hm i j j' k).trans (if_neg h), fun l l' i j i' j' h => ?_, ?_, ?_⟩
   · rw [heckeUnit, heckeUnit, ← map_mul, ← map_zero (heckeWedderburnF q hq0 hq2 n).symm]
