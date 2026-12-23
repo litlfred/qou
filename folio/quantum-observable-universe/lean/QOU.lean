@@ -768,7 +768,15 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.Pentagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.QuasiBialgebra
 import QOU.BraidsAndKnots.HAdicDrinfeld.SecondHexagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.Sl2HeckeAndMassTrace
+import QOU.BraidsAndKnots.HAdicDrinfeld.StrandReverse
 import QOU.BraidsAndKnots.HAdicDrinfeld.TowerBase
+import QOU.BraidsAndKnots.HAdicDrinfeld.VectorConjugacy
+import QOU.BraidsAndKnots.HAdicDrinfeld.VectorKernel
+import QOU.BraidsAndKnots.HAdicDrinfeld.VectorLoop
+import QOU.BraidsAndKnots.HAdicDrinfeld.VectorSpan
+import QOU.BraidsAndKnots.HAdicDrinfeld.VectorWords
+import QOU.BraidsAndKnots.HAdicDrinfeld.WeightForm
+import QOU.BraidsAndKnots.HAdicDrinfeld.WeightWords
 import QOU.BraidsAndKnots.HabiroAdicCutAndHahnTransseriesError
 import QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
 import QOU.BraidsAndKnots.HeckeAlgebra
@@ -806,6 +814,8 @@ import QOU.BraidsAndKnots.AssociatorLaws.Nilpotent
 import QOU.BraidsAndKnots.AssociatorLaws.Scale
 import QOU.BraidsAndKnots.AssociatorLaws.StrandCongruence
 import QOU.BraidsAndKnots.AssociatorLaws.StrandHecke
+import QOU.BraidsAndKnots.AssociatorLaws.StrandWordsCap
+import QOU.BraidsAndKnots.AssociatorLaws.StrandWords
 import QOU.BraidsAndKnots.AssociatorLaws.StrandOrthogonal
 import QOU.BraidsAndKnots.AssociatorLaws.Twist
 import QOU.BraidsAndKnots.KZResidues

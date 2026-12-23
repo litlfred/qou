@@ -218,6 +218,45 @@ theorem exists_conjugate {M m : ℕ} (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ
   · have := hU (FreeAlgebra.ι k (Sum.inr i))
     rwa [drinfeldRep, jimboRep, FreeAlgebra.lift_ι_apply, FreeAlgebra.lift_ι_apply] at this
 
+include ht in
+variable (k) in
+/-- The invariant form of the vector representation: symmetric for `so(N)`, alternating for
+`sp(N)`. -/
+theorem vectorDual : FormDual (weightForm (unitWeight k t N)) (algebraMap ℚ k (t.sign : ℚ))
+    (fun i : Fin N => (unitWeight k t N i : k) • Pi.basisFun k (Fin N) i.rev)
+    fun i => Pi.basisFun k (Fin N) i :=
+  weightDual (by rw [← map_mul, ← map_one (algebraMap ℚ k)]
+                 exact congrArg _ (by exact_mod_cast t.sign_mul_sign))
+    t.weight_one_sq fun i => (t.weight_mul_rev ht 1 i).trans (map_intCast (algebraMap ℚ k) _).symm
+
+open QOU.HeckeTemperleyLieb.BraidedTensorPowerAction CategoryTheory in
+include hN in
+set_option smartUnfolding false in
+/-- **The braids of the h-adic Drinfeld category are conjugate to Jimbo's.** `X` is the vector
+representation of `so(N)` or `sp(N)` in the category of representations over `k`, with the associativity
+and the braiding deformed by the associator. On `X^{⊗(p+2)}` one invertible operator conjugates the
+crossings of `X`, read from right to left, to Jimbo's `R`-matrices for `s² = E(c)`. -/
+theorem exists_conjugate_braids {M m : ℕ} (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : AssocU4 M E Φ)
+    (hl : (eval (Polynomial.X : Polynomial ℚ) 0 E).coeff 1 ≠ 0) (hm : c ^ m = 0) (hmM : 2 * m ≤ M)
+    (hc : c ^ M = 0)
+    [Algebra ℚ (UniversalEnvelopingAlgebra k
+      (skewAdjointLieSubalgebra (weightForm (unitWeight k t N))))]
+    [IsScalarTower ℚ k (UniversalEnvelopingAlgebra k
+      (skewAdjointLieSubalgebra (weightForm (unitWeight k t N))))]
+    (U : CounitData (formData (vectorDual ht k) (algebraMap ℚ k (-1 / 2)))) (p : ℕ) :
+    ∃ W : (Module.End k (TPow k (Fin N → k) (p + 2)))ˣ, ∀ i : Fin (p + 1),
+      (show Module.End k (TPow k (Fin N → k) (p + 2)) from
+        Rep.revEnd (Rep.formObj (vectorDual ht k) U) (p + 2)
+          (crossing (C := Deformed (drinfeld hE hΦ (Rep.infBraiding U) hc))
+            (Rep.formObj (vectorDual ht k) U) (p + 1) (flipIdx p i))) * W =
+        W * jCross t (halfUnit hE hΦ hc) N p i := by
+  obtain ⟨a', h⟩ := exists_conjugate ht hN hE hΦ hl hm hmM hc
+  obtain ⟨W, hW⟩ := h p
+  refine ⟨W, fun i => Eq.trans (congrArg (· * (W : Module.End k (TPow k (Fin N → k) (p + 2)))) ?_)
+    (hW i).1⟩
+  refine (revEnd_crossing_form (vectorDual ht k) U hE hΦ hc p (flipIdx p i)).trans ?_
+  rw [← weightQ_eq]
+
 end Conjugate
 
 end QOU.BraidsAndKnots.HAdicDrinfeld

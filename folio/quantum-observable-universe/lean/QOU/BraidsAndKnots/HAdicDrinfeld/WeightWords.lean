@@ -103,6 +103,22 @@ lemma revRat_one (n : ℕ) : revRat X n (c • 1) = c • 1 := by rw [revRat_smu
 variable {X}
 
 set_option smartUnfolding false in
+/-- The crossings of the h-adic Drinfeld category on `X^{⊗(n+2)}`, read from right to left, are the
+operators `crossOp`. -/
+theorem revEnd_crossing [ExactPairing X X] {M : ℕ} (hE : FreeAlgebra.algebraMapInv E = 1)
+    (hΦ : AssocU4 M E Φ) (hc : c ^ M = 0)
+    (ht : (show X ⊗ X ⟶ X ⊗ X from (Rep.infBraiding U).t X X) =
+      (β_ X X).hom - s • capCup X) {Q : Module.End k (X.V ⊗[k] X.V)}
+    (hQ : Rep.flipEnd (capCup X) = Q) (n : ℕ) (i : Fin (n + 1)) :
+    Rep.revEnd X (n + 2)
+      (crossing (C := Deformed (drinfeld hE hΦ (Rep.infBraiding U) hc)) X (n + 1) i) =
+        crossOp Q s c E Φ n i := by
+  subst hQ
+  refine ((congrArg (revRat X (n + 2)) (crossing_deformed hE hΦ (Rep.infBraiding U) hc s
+    (capCup X) ht (n + 1) i)).trans (map_crossingWord (revRat X (n + 2)) ..)).trans ?_
+  rw [revRat_one, revRat_braiding, revRat_strand]; rfl
+
+set_option smartUnfolding false in
 /-- The relations of the deformed category, as relations of operators on `V^{⊗(n+2)}`. -/
 theorem words_abstract [ExactPairing X X] {M : ℕ} {δ₀ : k} (h0 : s * s = 1)
     (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : AssocU4 M E Φ) (hc : c ^ M = 0)
@@ -142,10 +158,7 @@ theorem words_abstract [ExactPairing X X] {M : ℕ} {δ₀ : k} (h0 : s * s = 1)
     rw [mul_one] at this
     refine cast ?_ this
     congr 1
-    · funext i
-      refine ((congrArg (revRat X (n + 2)) (crossing_deformed hE hΦ (Rep.infBraiding U) hc s
-        (capCup X) ht (n + 1) i)).trans (map_crossingWord (revRat X (n + 2)) ..)).trans ?_
-      rw [revRat_one, hb, he]; rfl
+    · exact funext fun i => revEnd_crossing hE hΦ hc ht rfl n i
     · funext i
       refine ((congrArg (revRat X (n + 2)) (hcap (n + 1) i)).trans ?_)
       refine (revRat_smul X (n + 2) a' _).trans (congrArg (a' • ·) ?_)
@@ -170,6 +183,39 @@ theorem flipEnd_form {V : Type u} {ι : Type*} [AddCommGroup V] [Module k V] [Fi
   change TensorProduct.comm k V V (B y x • cupVector (k := k) e f) = B x y • cupVector (k := k) e f
   rw [map_smul, e1, H.symm x y, smul_smul, mul_comm]
 
+/-- The residue of the vector representation of `so(B)`, for the Casimir element scaled by `−1/2`. -/
+theorem form_residue {V : Type u} {ι : Type*} [AddCommGroup V] [Module k V] [Fintype ι]
+    {B : LinearMap.BilinForm k V} {e f : ι → V} (H : FormDual B (algebraMap ℚ k s) e f)
+    [Algebra ℚ (UniversalEnvelopingAlgebra k (skewAdjointLieSubalgebra B))]
+    [IsScalarTower ℚ k (UniversalEnvelopingAlgebra k (skewAdjointLieSubalgebra B))]
+    (U : CounitData (formData H (algebraMap ℚ k (-1 / 2)))) :
+    letI := Rep.formPairing H U
+    letI X := Rep.formObj H U
+    (show X ⊗ X ⟶ X ⊗ X from (Rep.infBraiding U).t X X) = (β_ X X).hom - s • capCup X := by
+  letI := Rep.formPairing H U
+  have hκ : -(2 * algebraMap ℚ k (-1 / 2)) = 1 := by
+    rw [← map_ofNat (algebraMap ℚ k) 2, ← map_mul, ← map_neg, ← map_one (algebraMap ℚ k)]
+    norm_num
+  refine (Rep.infBraiding_form H U).trans ?_
+  rw [hκ, one_smul]
+  exact congrArg (fun q => (β_ (Rep.formObj H U) (Rep.formObj H U)).hom - q)
+    (algebraMap_smul k s (capCup (Rep.formObj H U)))
+
+set_option smartUnfolding false in
+/-- `revEnd_crossing` for the vector representation of `so(B)`. -/
+theorem revEnd_crossing_form {V : Type u} {ι : Type*} [AddCommGroup V] [Module k V] [Fintype ι]
+    {B : LinearMap.BilinForm k V} {e f : ι → V} (H : FormDual B (algebraMap ℚ k s) e f)
+    [Algebra ℚ (UniversalEnvelopingAlgebra k (skewAdjointLieSubalgebra B))]
+    [IsScalarTower ℚ k (UniversalEnvelopingAlgebra k (skewAdjointLieSubalgebra B))]
+    (U : CounitData (formData H (algebraMap ℚ k (-1 / 2)))) {M : ℕ}
+    (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : AssocU4 M E Φ) (hc : c ^ M = 0) (n : ℕ)
+    (i : Fin (n + 1)) :
+    Rep.revEnd (Rep.formObj H U) (n + 2)
+      (crossing (C := Deformed (drinfeld hE hΦ (Rep.infBraiding U) hc)) (Rep.formObj H U) (n + 1) i) =
+        crossOp ((TensorProduct.lift B).smulRight (cupVector (k := k) e f)) s c E Φ n i :=
+  letI := Rep.formPairing H U
+  revEnd_crossing hE hΦ hc (form_residue H U) (flipEnd_form H U) n i
+
 /-- `words_abstract` for the vector representation of `so(B)`. -/
 theorem words_form {V : Type u} {ι : Type*} [AddCommGroup V] [Module k V] [Fintype ι]
     {B : LinearMap.BilinForm k V} {e f : ι → V} (H : FormDual B (algebraMap ℚ k s) e f) {δ₀ : k}
@@ -191,17 +237,11 @@ theorem words_form {V : Type u} {ι : Type*} [AddCommGroup V] [Module k V] [Fint
   haveI : IsScalarTower ℚ k (UniversalEnvelopingAlgebra k (skewAdjointLieSubalgebra B)) :=
     .of_algebraMap_eq fun _ => rfl
   let κ : k := algebraMap ℚ k (-1 / 2)
-  have hκ : -(2 * κ) = 1 := by
-    rw [← map_ofNat (algebraMap ℚ k) 2, ← map_mul, ← map_neg, ← map_one (algebraMap ℚ k)]
-    norm_num
   let U : CounitData (formData H κ) := formCounit H κ
   let X := Rep.formObj H U
   letI := Rep.formPairing H U
   have ht : (show X ⊗ X ⟶ X ⊗ X from (Rep.infBraiding U).t X X) =
-      (β_ X X).hom - s • capCup X := by
-    refine (Rep.infBraiding_form H U).trans ?_
-    rw [hκ, one_smul]
-    exact congrArg (fun q => (β_ X X).hom - q) (algebraMap_smul k s (capCup X))
+      (β_ X X).hom - s • capCup X := form_residue H U
   exact words_abstract h0 hE hΦ hc (Rep.formCup_braiding H U) (Rep.formPairing_loop H U) hu hu'
     (Rep.unit_end H U) ht ((flipEnd_form H U).trans hQ.symm)
 
