@@ -28,14 +28,15 @@ open QuantumWeight QuantumWeight.QWt QOU.BraidsAndKnots.CasimirFlatness
 
 variable {K : Type u} [Field K] [CharZero K] {m : ℕ}
 
-omit [CharZero K] in
-/-- In a finite-dimensional module some power kills all `E_i`. -/
-theorem exists_pow_E {I : Type*} [DecidableEq I] [Fintype I] {q : Kˣ} {a : I → I → ℤ} {d : I → ℕ} {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i))
-    {V : Type*} [AddCommGroup V] [Module K V] (ρ : QWt q a d (Module.End K V)) : ∃ N, ∀ i, ρ.E i ^ N = 0 := by
-  obtain ⟨B, hB⟩ := (ρ.S.image fun ν => ht ν).exists_le
-  obtain ⟨C, hC⟩ := (ρ.S.image fun ν => -ht ν).exists_le
+/-- Some power, which depends only on the set of weights, kills all `E_i`. -/
+theorem exists_pow_E_weights {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i))
+    (S : Finset (I → ℤ)) : ∃ N, ∀ {A 𝓔 : Type u} [CommRing A] [Ring 𝓔] [Algebra A 𝓔] {q : Aˣ} {d : I → ℕ} (ρ : QWt q a d 𝓔), ρ.S = S →
+      ∀ i, ρ.E i ^ N = 0 := by
+  obtain ⟨B, hB⟩ := (S.image fun ν => ht ν).exists_le
+  obtain ⟨C, hC⟩ := (S.image fun ν => -ht ν).exists_le
+  refine ⟨(B + C + 1).toNat, fun {A 𝓔} _ _ _ {q d} ρ hS i => ?_⟩
+  subst hS
   have hmem : ∀ {ν}, ρ.P ν ≠ 0 → ν ∈ ρ.S := fun {ν} h => by_contra fun h' => h (ρ.P_eq_zero h')
-  refine ⟨(B + C + 1).toNat, fun i => ?_⟩
   have h1 : ∀ (n : ℕ) (μ : I → ℤ), ρ.E i ^ n * ρ.P μ = ρ.P (μ + n • root a i) * ρ.E i ^ n := fun n => by
     induction n with
     | zero => intro μ; rw [pow_zero, one_mul, mul_one, zero_smul, add_zero]
@@ -51,6 +52,13 @@ theorem exists_pow_E {I : Type*} [DecidableEq I] [Fintype I] {q : Kˣ} {a : I �
     have h5 := mul_le_mul_of_nonneg_left (show (1 : ℤ) ≤ ht (root a i) from hht i) (Int.natCast_nonneg (B + C + 1).toNat)
     have h6 := Int.self_le_toNat (B + C + 1)
     omega
+
+omit [CharZero K] in
+/-- In a finite-dimensional module some power kills all `E_i`. -/
+theorem exists_pow_E {I : Type*} [DecidableEq I] [Fintype I] {q : Kˣ} {a : I → I → ℤ} {d : I → ℕ} {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i))
+    {V : Type u} [AddCommGroup V] [Module K V] (ρ : QWt q a d (Module.End K V)) : ∃ N, ∀ i, ρ.E i ^ N = 0 := by
+  obtain ⟨N, hN⟩ := exists_pow_E_weights hht ρ.S
+  exact ⟨N, hN ρ rfl⟩
 
 /-- A map that commutes with the simple raising and lowering operators commutes with all `x_{ab}`, `a ≠ b`. -/
 theorem offdiag_of_simple {R V W : Type*} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
