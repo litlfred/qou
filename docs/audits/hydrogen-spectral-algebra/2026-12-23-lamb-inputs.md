@@ -14,6 +14,8 @@ out of the paper (owner ruling 2026-12-14).
 |---|---|
 | Two polarisations | Proved from a massless gauge field in 3+1 dimensions. That the photon is such a field is a modelling choice. |
 | Bethe logarithm, 1s | Proved as an exact series, from the radial Coulomb equation alone. |
+| Bethe logarithm, 2s | Proved the same way: 10/3 plus one exact series (section 2a). |
+| Joining the low and high sums | Proved that the cutoff cancels and which constant is left (section 5). That the bound-state sum splits into these two sums is not proved. |
 | Constant 5/6 of the low/high split | Proved, given the sum over the three polarisations of a massive mode. |
 | Constant −1/5 (vacuum polarisation) | The integral is proved. The dispersion relation that leads to it is cited. |
 | Constant 3/8 (magnetic moment) | On main already, given the cited sum rule of `AnomalousMomentSumRule`. |
@@ -63,7 +65,27 @@ here. The thread "Prove hydrogen spectrum is complete" reports it proved, on the
 that builds on this one: `DipoleStates.dipole_resolution` gives the measure, and `DipoleStates.bethe_log_states` writes the
 left side as a sum over the P levels plus an integral over the continuum.
 
-Excited states are not covered. For `nS` with `n ≥ 3` the integral needs principal values at the lower levels.
+## 2a. The Bethe logarithm of 2s
+
+Now `p` is the scale of the 2s state, so `4p²` is one rydberg (times `Z²`), the coupling term is `4p/r`, and the dipole is
+`v = r(2 − pr) e^{−pr} = 2 (r e^{−pr}) − p (r² e^{−pr})`.
+
+1. `twoP_ode`: `r² e^{−pr}` is the 2p state, at the same energy as 2s. The resolvent acts on it as `1/(κ² − p²)`. So only
+   `r e^{−pr}` needs an integral, and that is the 1s integral `χ` at an independent coupling (`resC_ode`).
+2. `resTwo_ode` and `resTwo_unique`: the explicit solution, and its uniqueness for every `κ > p`. The potential is negative on an interval
+   when `κ² < 2p²`; the comparison function is the 2p state plus a small constant (`unique_of_supersolution`).
+3. `matTwo_eq`: `M₂(κ) = 4 M(κ) − 3/(4p³(κ² − p²))`, with `M` the 1s matrix element taken at the coupling of 2s.
+4. `bethe_log_twoS`: with `q = ((1 − z)/(1 + z))²`, as `K → ∞`,
+
+   `ln(K/4p²) − (p/2) ∫₀^K (1/(4p³) − k M₂(√(p² + k))) dk  →  10/3 + Σ_{k ≥ 2} ∫₀¹ 64 z(4z² − 1) q^k / ((1 − z²)³ (k − 2z)) dz`.
+
+   The norm `1/(4p³)` and `⟨v, (H − E)v⟩ = 2/p` are `dipTwo_norm` and `dipTwo_form`.
+
+A numerical evaluation of the right side, outside Lean, gives 2.81176989312056, the known value of `ln k₀(2S)`.
+
+The 1s lemmas were restated at an independent coupling for this, and the 1s results are now special cases (`resC_ode`, `matC_hasSum`,
+`pairing_power`, `energy_cov`, `cutoff_limit`). For `nS` with `n ≥ 3` the integral needs principal values at the lower levels, and is not done.
+Neither are the P states.
 
 ## 3. The constants of the bracket
 
@@ -103,6 +125,18 @@ is the change of the kinetic energy that a cutoff on `|k|` leaves behind, since 
 removes it. This is the point at which French and Weisskopf introduce their mass operator. The values 23/24 and 1/8 were computed in
 exact arithmetic and are not in Lean.
 
+## 5. Joining the two sums at the cutoff
+
+`cutoff_scale` says that the low-energy sum of section 2 depends on the cutoff only through its size in rydbergs. `cutoff_join` then adds it to
+the high-energy sum of section 4, with electron mass 1, `p = Zα` and `k = 2K`. For any family of cutoffs with `K → 0` and `K/p² → ∞`,
+
+`low + high − ln(1/p²)  →  5/6 − (2 + 4 ln 2 + Σ (2/k − I_k))`.
+
+No particular dependence of `K` on `Zα` is assumed, and the logarithms of `K` cancel exactly, before any limit. This is the 1s case.
+
+What it does not prove is that the full sum over the states of a bound electron equals low plus high up to terms that vanish. That
+needs bounds on the binding above `K`, and on recoil and the photon's wavelength below `K`.
+
 ## What is chosen, and what is open
 
 Modelling choices:
@@ -118,9 +152,9 @@ Open or cited:
 
 1. The dispersion relation with the pair-production rate behind −1/5 is cited, not proved. The sum rule behind 3/8 is cited too, but the
    bracket no longer uses it. It is used only to split 5/6 into the magnetic part and −3/8.
-2. That the low-energy sum of section 2 and the high-energy sum of section 4 join at `K` with `Zα m ≪ K ≪ m` is the standard
-   argument, and is not proved.
-3. The excited states. (The measure `μ` of section 2 is on the branch named there, not yet on main.)
+2. That the sum over the states of a bound electron splits at `K`, with `(Zα)² m ≪ K ≪ m`, into the low-energy sum of section 2 and the
+   high-energy sum of section 4 is the standard argument, and is not proved. Given the two sums, their joining is proved (section 5).
+3. Excited states other than 2s. (The measure `μ` of section 2 is on the branch named there, not yet on main.)
 
 ## Literature
 
