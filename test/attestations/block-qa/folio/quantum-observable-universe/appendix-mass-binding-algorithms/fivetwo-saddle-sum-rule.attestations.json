@@ -234,6 +234,22 @@
           "reviewed_at": "2026-12-07T23:43:00.421Z",
           "md": "344cc89c3c5a"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4c29dad0d03e",
+          "ts": "c89ad3c6bbe9",
+          "lean": "945db1f45195",
+          "lean_statement": "dda5b5dc10cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "fbaf5da9af407f8affae718bf957524b143f78f2",
+        "evidence": "Compared again after an edit to the explanatory text only; the displayed statement is unchanged. fiveTwo_saddle_sum_rule gives real t in (0,1) and complex a with Im a > 0, the three cubic equations for t, a, conj a, and cLiTwoExt a + cLiTwoExt (conj a) + cLiTwoExt t = -pi^2/6 - (log t)^2/2 + (2/3)(arg a - pi)^2, which is the statement in the text."
       }
     ]
   }
