@@ -177,7 +177,7 @@ instance : Preadditive (Mod_ C A) where
   add_comp _ _ _ f g h := by ext; simp
   comp_add _ _ _ f g h := by ext; simp
 
-variable (K : Type*) [Field K] [Linear K C] [MonoidalLinear K C]
+variable (K : Type*) [CommRing K] [Linear K C] [MonoidalLinear K C]
 
 instance (M N : Mod_ C A) : SMul K (M ⟶ N) := ⟨fun c f => homMk (c • f.hom) (by simp [act_hom])⟩
 
@@ -197,9 +197,9 @@ instance : Linear K (Mod_ C A) where
 def homLin (M N : Mod_ C A) : (M ⟶ N) →ₗ[K] (M.X ⟶ N.X) :=
   { homAdd M N with map_smul' := fun _ _ => rfl }
 
-instance [∀ X Y : C, FiniteDimensional K (X ⟶ Y)] (M N : Mod_ C A) :
-    FiniteDimensional K (M ⟶ N) :=
-  FiniteDimensional.of_injective (homLin K M N) (hom_injective M N)
+instance [IsNoetherianRing K] [∀ X Y : C, Module.Finite K (X ⟶ Y)] (M N : Mod_ C A) :
+    Module.Finite K (M ⟶ N) :=
+  Module.Finite.of_injective (homLin K M N) (hom_injective M N)
 
 omit [Preadditive C] [MonoidalPreadditive C] in
 /-- **Maschke's theorem.** Modules over a separable algebra in a regular category form a regular
@@ -388,7 +388,7 @@ instance (A : C) [MonObj A] : (free A).Additive where
 instance (A : C) [MonObj A] (L : C) : (right A L).Additive where
   map_add {_ _ f g} := Mod_.hom_ext _ _ (MonoidalPreadditive.add_whiskerRight f.hom g.hom)
 
-variable (K : Type*) [Field K] [Linear K C] [MonoidalLinear K C]
+variable (K : Type*) [CommRing K] [Linear K C] [MonoidalLinear K C]
 
 instance (A : C) [MonObj A] (L : C) : (right A L).Linear K where
   map_smul f c := Mod_.hom_ext _ _ (MonoidalLinear.smul_whiskerRight c f.hom L)

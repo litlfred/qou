@@ -63,11 +63,13 @@ theorem Regular.isIso (hD : Regular D) {M N : D} (hM : Indec M) (hN : Indec N) {
   · refine (hN.2 _ h2).resolve_left fun h0 => hf ?_
     rw [← hg, h0, Limits.comp_zero]
 
-variable (K : Type*) [Field K] [Linear K D]
+section Ring
+
+variable (K : Type*) [CommRing K] [Linear K D]
 
 /-- Morphisms into a direct sum are families of morphisms into the summands. -/
-theorem IsSum.finrank_to [∀ X Y : D, FiniteDimensional K (X ⟶ Y)] {M : D} {α : Type} [Fintype α]
-    {P : α → D} (h : IsSum M P) (X : D) :
+theorem IsSum.finrank_to [Nontrivial K] [∀ X Y : D, Module.Free K (X ⟶ Y)]
+    [∀ X Y : D, Module.Finite K (X ⟶ Y)] {M : D} {α : Type} [Fintype α] {P : α → D} (h : IsSum M P) (X : D) :
     finrank K (X ⟶ M) = ∑ a, finrank K (X ⟶ P a) := by
   obtain ⟨i, p, h1, h2, h3⟩ := h
   rw [← Module.finrank_pi_fintype]
@@ -85,8 +87,8 @@ theorem IsSum.finrank_to [∀ X Y : D, FiniteDimensional K (X ⟶ Y)] {M : D} {�
       (fun hb => absurd (Finset.mem_univ b) hb), h1, Category.comp_id]
 
 /-- Morphisms out of a direct sum are families of morphisms out of the summands. -/
-theorem IsSum.finrank_from [∀ X Y : D, FiniteDimensional K (X ⟶ Y)] {M : D} {α : Type} [Fintype α]
-    {P : α → D} (h : IsSum M P) (X : D) :
+theorem IsSum.finrank_from [Nontrivial K] [∀ X Y : D, Module.Free K (X ⟶ Y)]
+    [∀ X Y : D, Module.Finite K (X ⟶ Y)] {M : D} {α : Type} [Fintype α] {P : α → D} (h : IsSum M P) (X : D) :
     finrank K (M ⟶ X) = ∑ a, finrank K (P a ⟶ X) := by
   obtain ⟨i, p, h1, h2, h3⟩ := h
   rw [← Module.finrank_pi_fintype]
@@ -109,7 +111,19 @@ theorem finrank_congr_right {X Y Z : D} (e : Y ≅ Z) : finrank K (X ⟶ Y) = fi
 theorem finrank_congr_left {X Y Z : D} (e : X ≅ Y) : finrank K (X ⟶ Z) = finrank K (Y ⟶ Z) :=
   LinearEquiv.finrank_eq (Linear.homCongr K e (Iso.refl Z))
 
-variable [∀ X Y : D, FiniteDimensional K (X ⟶ Y)]
+/-- The adjunction of a linear functor is linear. -/
+theorem finrank_adj {T S : D ⥤ D} [S.Additive] [S.Linear K] (adj : T ⊣ S) (M N : D) :
+    finrank K (T.obj M ⟶ N) = finrank K (M ⟶ S.obj N) := by
+  refine LinearEquiv.finrank_eq
+    { adj.homEquiv M N with
+      map_add' := fun f g => ?_
+      map_smul' := fun c f => ?_ }
+  · simp [Adjunction.homEquiv_unit]
+  · simp [Adjunction.homEquiv_unit]
+
+end Ring
+
+variable (K : Type*) [Field K] [Linear K D] [∀ X Y : D, FiniteDimensional K (X ⟶ Y)]
 
 include K in
 /-- Every object is a finite direct sum of objects without idempotents. -/
@@ -251,16 +265,5 @@ theorem exists_reps (n : ℕ) (P : Fin n → D) : ∃ (m : ℕ) (r : Fin m → F
       · induction a using Fin.cases with
         | zero => exact ⟨0, ⟨Iso.refl _⟩⟩
         | succ a => obtain ⟨i, hi⟩ := h2 a; exact ⟨i.succ, by simpa using hi⟩
-
-omit [IsAlgClosed K] [∀ X Y : D, FiniteDimensional K (X ⟶ Y)] in
-/-- The adjunction of a linear functor is linear. -/
-theorem finrank_adj {T S : D ⥤ D} [S.Additive] [S.Linear K] (adj : T ⊣ S) (M N : D) :
-    finrank K (T.obj M ⟶ N) = finrank K (M ⟶ S.obj N) := by
-  refine LinearEquiv.finrank_eq
-    { adj.homEquiv M N with
-      map_add' := fun f g => ?_
-      map_smul' := fun c f => ?_ }
-  · simp [Adjunction.homEquiv_unit]
-  · simp [Adjunction.homEquiv_unit]
 
 end CategoryTheory.RegularLinear
