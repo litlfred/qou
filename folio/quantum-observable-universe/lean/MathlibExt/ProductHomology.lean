@@ -1,11 +1,14 @@
+import Mathlib.RingTheory.Flat.Basic
 import MathlibExt.KunnethUnit
+import MathlibExt.SplitChains
 import MathlibExt.ResolutionComparison
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
 /-!
 # Homology of a product of simplicial sets, in terms of the factors
 
-Let `k` be a commutative semisimple ring, for example a field. The Künneth theorem and the
+Let `k` be a commutative ring over which the chains of simplicial sets split, for example a
+commutative `ℚ`-algebra. The Künneth theorem and the
 Eilenberg-Zilber theorem describe the homology of `K ⊗ L` by a bijective map `SSet.EZ.prodKunneth`,
 natural in `K` and `L`. The consequences here are:
 
@@ -49,7 +52,7 @@ noncomputable def prodKunneth (n : ℕ) :
     TensorHomology k K L n →ₗ[k] ((chains k).obj (K ⊗ L)).homology n :=
   hm (awMap k K L) n ∘ₗ ChainTensor.kunneth _ _ n
 
-theorem prodKunneth_bijective [IsSemisimpleRing k] (n : ℕ) :
+theorem prodKunneth_bijective [SplitChains k] (n : ℕ) :
     Function.Bijective (prodKunneth (k := k) (K := K) (L := L) n) :=
   (homologyMap_aw_bijective (K, L) n).comp (ChainTensor.kunneth_bijective _ _ n)
 
@@ -139,24 +142,15 @@ theorem hm_atVertex (v : L _⦋0⦌) (n : ℕ) (y : ((chains k).obj K).homology 
   rw [prodKunneth_vertex, inl_aw, hm_comp, h, atVertex_eq, CategoryTheory.Functor.map_comp,
     hm_comp]
 
-section Semisimple
+section Split
 
-variable [IsSemisimpleRing k]
+variable [SplitChains k]
 
-omit [IsSemisimpleRing k] in
+omit [SplitChains k] in
 theorem tensorHomologyMap_whiskerRight (f : K ⟶ K') {n : ℕ} (x : TensorHomology k K L n)
     (pq : ChainTensor.Pair n) : tensorHomologyMap f (𝟙 L) n x pq =
       (hm ((chains k).map f) pq.1.1).rTensor _ (x pq) := by
   rw [tensorHomologyMap_apply, CategoryTheory.Functor.map_id, hm_id]
-  rfl
-
-omit [IsSemisimpleRing k] in
-theorem rTensor_injective [IsSemisimpleRing k] {A B M : Type u} [AddCommGroup A] [Module k A]
-    [AddCommGroup B] [Module k B] [AddCommGroup M] [Module k M] {f : A →ₗ[k] B}
-    (hf : Function.Injective f) : Function.Injective (f.rTensor M) := by
-  obtain ⟨g, hg⟩ := IsSemisimpleModule.extension_property f hf LinearMap.id
-  refine Function.LeftInverse.injective (g := g.rTensor M) fun x => ?_
-  rw [← LinearMap.comp_apply, ← LinearMap.rTensor_comp, hg, LinearMap.rTensor_id]
   rfl
 
 /-- **Connectivity passes to products.** -/
@@ -167,7 +161,7 @@ theorem homologyMap_whiskerRight_connected {f : K ⟶ K'} {j : ℕ}
   · obtain ⟨x, rfl⟩ := (prodKunneth_bijective n).2 b
     rw [← prodKunneth_whiskerRight] at hb
     have hb := (injective_iff_map_eq_zero _).mp (prodKunneth_bijective n).1 _ hb
-    rw [show x = 0 from funext fun pq => rTensor_injective (hf.1 pq.1.1 (by
+    rw [show x = 0 from funext fun pq => Module.Flat.rTensor_preserves_injective_linearMap _ (hf.1 pq.1.1 (by
       have := ChainTensor.sum_eq pq; omega)) (by
         rw [← tensorHomologyMap_whiskerRight, hb, Pi.zero_apply, Pi.zero_apply, map_zero]), map_zero]
   · obtain ⟨x, rfl⟩ := (prodKunneth_bijective n).2 b
@@ -182,7 +176,7 @@ theorem homologyMap_whiskerRight_connected {f : K ⟶ K'} {j : ℕ}
 def IsGeneratedBy (k : Type u) [CommRing k] (v : L _⦋0⦌) : Prop :=
   ∀ c : ((chains k).obj L).homology 0, ∃ r : k, r • vertexClass k v = c
 
-omit [IsSemisimpleRing k] in
+omit [SplitChains k] in
 theorem exists_tmul {v : L _⦋0⦌} (hv : IsGeneratedBy k v) {A : Type u} [AddCommGroup A] [Module k A]
     (t : A ⊗[k] ((chains k).obj L).homology 0) : ∃ u : A, u ⊗ₜ vertexClass k v = t := by
   induction t using TensorProduct.induction_on with
@@ -195,7 +189,7 @@ theorem exists_tmul {v : L _⦋0⦌} (hv : IsGeneratedBy k v) {A : Type u} [AddC
     obtain ⟨u', rfl⟩ := h'
     exact ⟨u + u', add_tmul _ _ _⟩
 
-omit [IsSemisimpleRing k] in
+omit [SplitChains k] in
 /-- An element concentrated in the last bidegree comes from the inclusion at `v`. -/
 theorem exists_atVertex {v : L _⦋0⦌} (hv : IsGeneratedBy k v) {n : ℕ} (x : TensorHomology k K L n)
     (hx : ∀ pq : ChainTensor.Pair n, pq.1.1 < n → x pq = 0) :
@@ -219,7 +213,7 @@ theorem exists_of_whiskerRight_eq_zero {v : L _⦋0⦌} (hv : IsGeneratedBy k v)
   have hb' := hb
   rw [← prodKunneth_whiskerRight] at hb'
   have hb' := (injective_iff_map_eq_zero _).mp (prodKunneth_bijective n).1 _ hb'
-  obtain ⟨u, hu⟩ := exists_atVertex hv x fun pq hpq => rTensor_injective (hf _ hpq) (by
+  obtain ⟨u, hu⟩ := exists_atVertex hv x fun pq hpq => Module.Flat.rTensor_preserves_injective_linearMap _ (hf _ hpq) (by
     rw [← tensorHomologyMap_whiskerRight, hb', Pi.zero_apply, map_zero])
   refine ⟨u, ?_, hu⟩
   have h : hm ((chains k).map (atVertex K' v)) n (hm ((chains k).map f) n u) = 0 := by
@@ -248,6 +242,6 @@ theorem exists_add_atVertex {v : L _⦋0⦌} (hv : IsGeneratedBy k v) {f : K ⟶
   refine ⟨prodKunneth n y, u, ?_⟩
   rw [hu, map_sub, prodKunneth_whiskerRight, add_sub_cancel]
 
-end Semisimple
+end Split
 
 end SSet.EZ

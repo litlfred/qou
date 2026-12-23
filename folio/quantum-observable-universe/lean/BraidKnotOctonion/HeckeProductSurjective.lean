@@ -162,9 +162,13 @@ theorem heckeProduct_jmPowSum {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : 
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n m
   simpa only [contentPowSumR, GenericParameter.rzpow_eq_zpow] using h
 
+section FieldForm
+
+variable {K : Type*} [Field K] [CharZero K]
+
 /-- **The block scalars separate the partitions.**  Contrapositive of
 `youngDiagram_eq_of_contentPowSum_eq`, plus injectivity of `partitionShape`. -/
-theorem contentPowSum_separates {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+theorem contentPowSum_separates (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (lam lam' : Partition (n + 1)) (hne : lam ≠ lam') :
     ∃ m : ℕ, (∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, (q ^ (2 * cellContent c)) ^ m)
       ≠ ∑ c ∈ (QOU.Mathlib.partitionShape lam').cells, (q ^ (2 * cellContent c)) ^ m := by
@@ -175,22 +179,32 @@ theorem contentPowSum_separates {K : Type*} [Field K] [CharZero K] (q : K) (hq0 
       (partitionShape_card_succ lam) (partitionShape_card_succ lam')
       (fun m => (hcon m).symm)))
 
-/-- **`Φ` is surjective.**  Field form of `heckeProductOf_range_eq_top`: over a field a nonzero
-difference is a unit, so `contentPowSum_separates` supplies the separation hypothesis. -/
-theorem heckeProduct_range_eq_top {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
-    (heckeProduct q hq0 hq2 n).range = ⊤ := by
-  refine heckeProductOf_range_eq_top q q⁻¹ (mul_inv_cancel₀ hq0)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n (fun lam lam' hne => ?_)
+/-- Over a field of characteristic zero the separation hypothesis of `heckeProductOf_surjective`
+holds at every nonzero `q` that is not a root of unity. -/
+theorem contentPowSumR_separates (q : K) (hq0 : q ≠ 0)
+    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (lam lam' : Partition (n + 1)) (hne : lam ≠ lam') :
+    ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m) := by
   obtain ⟨m, hm⟩ := contentPowSum_separates q hq0 hq2 n lam lam' hne
   refine ⟨m, (sub_ne_zero.mpr ?_).isUnit⟩
   simpa only [contentPowSumR, GenericParameter.rzpow_eq_zpow] using hm
 
-theorem heckeProduct_surjective {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
+/-- **`Φ` is surjective.**  Field form of `heckeProductOf_range_eq_top`: over a field a nonzero
+difference is a unit, so `contentPowSum_separates` supplies the separation hypothesis. -/
+theorem heckeProduct_range_eq_top (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    (heckeProduct q hq0 hq2 n).range = ⊤ := by
+  exact heckeProductOf_range_eq_top q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n
+    (contentPowSumR_separates q hq0 hq2 n)
+
+theorem heckeProduct_surjective (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Function.Surjective (heckeProduct q hq0 hq2 n) := by
   intro x
   have hx : x ∈ (heckeProduct q hq0 hq2 n).range := by
     rw [heckeProduct_range_eq_top]; exact Algebra.mem_top
   obtain ⟨h, hh⟩ := hx
   exact ⟨h, hh⟩
+
+end FieldForm
 
 end QOU.SchurWeyl

@@ -1120,10 +1120,6 @@
   "HeckeTemperleyLieb/PiBlockSeparation.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/QCasimirPairGenericQ.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
   "HeckeTemperleyLieb/QGaussianBinomialPascal.lean": {
    "field-tactic": 1
   },
@@ -1226,16 +1222,10 @@
   "HeckeTemperleyLieb/SpechtBlockDimension.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/SpechtCharFreeStandardBasis.lean": {
-   "field-class": 2
-  },
   "HeckeTemperleyLieb/SpechtClassification.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtCrossKappa.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/SpechtDominanceCore.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtFinrankWired.lean": {
@@ -1248,15 +1238,6 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtSchurDiagonal.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/SpechtStandardBasis.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/SpechtStandardBasisCore.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/SpechtTriangularCore.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtWedderburnCriterion.lean": {

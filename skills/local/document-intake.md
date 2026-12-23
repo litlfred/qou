@@ -2,17 +2,27 @@
 name: document-intake
 roles: [collaborator, owner]
 description: >
-  Process uploaded documents (PDFs, scans, LaTeX, WHO L1/L2 guidelines, etc.)
-  from library/ into structured content objects. Handles OCR extraction,
-  environment detection, structural analysis, and content-object generation.
-  Supports multi-stage pipelines: raw upload → extracted text → structured
-  blocks → .ts/.md content objects.
+  qou overlay of the folio-assistant-core `document-intake` skill: turn an
+  uploaded or fetched document in library/ into structured content. Use when a
+  paper, scan or guideline is added or a cited result needs its source. Holds
+  only qou's folder, fetch routes, licence rule, ledger rows, Lean pages,
+  usefulness report and re-scan rule.
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
 input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
 output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
-# Document Intake
+# Document intake (qou overlay)
+
+**Follow the core skill first:**
+[`folio-assistant-core/skills/library/ingestion/document-intake.md`](../../folio-assistant-core/skills/library/ingestion/document-intake.md)
+(`skill_fetch("document-intake")`).
+It has the overview, the stages from upload to generated content (mapping and
+generation unchanged) and the checklist. This file holds only what is qou's;
+where the two differ on a qou rule, this file wins. Read `content/` in the
+core skill as `folio/`.
+
+qou's intake folder is `library/<document-id>/`, with its state in `intake.json`.
 
 > **Bib human-review integration (2026-06-09).** Track per-upload ingestion
 > status in `library/intake.json` (identified passage, formalised?, matched?) and
@@ -34,22 +44,6 @@ output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.sc
 > or year in the ledger — bibliographic metadata belongs in
 > `folio/schema/references.ts` alone.
 
-## Overview
-
-This skill manages the `library/` directory as an intake pipeline for
-converting raw documents into structured content objects. It handles:
-
-1. **Scanned PDFs / images** — OCR extraction → text → blocks
-2. **LaTeX source** — environment extraction → blocks
-3. **WHO L1 → L2 guidelines** — normative structure → blocks
-4. **arXiv papers** — fetched source → blocks (delegates to paper-importer)
-5. **Arbitrary documents** — best-effort structural analysis
-
-The key distinction from `paper-importer`: this skill owns the full
-lifecycle of `library/`, including tracking processing state, partial
-extractions, and multi-pass refinement. Paper-importer focuses on the
-final content-object generation step.
-
 ## When to Use This Skill
 
 - User says "upload", "scan", "process document", "intake"
@@ -57,20 +51,6 @@ final content-object generation step.
 - User mentions WHO, L1, L2, guideline, normative
 - User wants to convert a raw document into content objects
 - Files appear in `library/` that haven't been processed yet
-
-## library/ Directory Convention
-
-```
-library/
-  <document-id>/
-    intake.json                  ← processing state + metadata
-    original.pdf                 ← raw upload (PDF, scan, etc.)
-    original.tex                 ← or LaTeX source
-    extracted-text.md            ← OCR or parser output (intermediate)
-    extracted-blocks.json        ← structured extraction (intermediate)
-    mapping.json                 ← label/section mapping decisions
-    README.md                    ← human notes about the document
-```
 
 ### intake.json schema
 
@@ -101,8 +81,6 @@ library/
   "targetPaper": "content/<paper-id>/"
 }
 ```
-
-## Pipeline Stages
 
 ### Stage 1: Upload (→ `uploaded`)
 
@@ -252,39 +230,6 @@ the content-object type system.
 
 **Output**: `extracted-blocks.json` — array of detected blocks with
 provisional kinds, titles, and content.
-
-### Stage 4: Mapping (→ `mapped`)
-
-Interactive step — present extracted blocks to user for review:
-
-1. Show block count by kind
-2. Let user rename, reclassify, skip, or merge blocks
-3. Let user define chapter/section structure
-4. Let user set the target paper ID
-5. Generate `mapping.json` with confirmed decisions
-
-### Stage 5: Content Generation (→ `generated`)
-
-Generate content objects under `content/<paper-id>/`:
-
-1. **`.ts` manifests** via `folio/schema/builders.ts`
-2. **`.md` content** in project markdown conventions
-3. **Chapter `.ts` manifests** with section structure
-4. **Paper `.ts` manifest** (new or updated)
-
-Tag all generated blocks with:
-```typescript
-tags: ["imported", "source:<document-id>"]
-```
-
-Add `meta.source` referencing the upload:
-```typescript
-meta: {
-  source: "library/<document-id>",
-  originalSection: "3.2",
-  importedAt: "2026-03-25T..."
-}
-```
 
 ## WHO-Specific Processing
 
@@ -480,16 +425,6 @@ A document is ingested for one question; it must stay findable for the next. So:
 
 The process is `processes/content/evidence-gathering-and-provenance.bpmn`
 (`Task_RescanLibrary` first, `Task_UsefulnessReport` last).
-
-## Integration with Other Skills
-
-| Skill | Integration point |
-|-------|-------------------|
-| `paper-importer` | Delegates Phase 5 generation for academic papers |
-| `content-validation` | Validates generated content objects |
-| `editor` | Reviews generated narrative content |
-| `scientific-accuracy` | Checks extracted statements |
-| `ontologist` | Maps terminology to glossary |
 
 ## Resuming Partial Processing
 

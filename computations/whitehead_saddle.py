@@ -83,21 +83,35 @@ def continuum_saddle_value():
     return 4 * (a.mid - b.mid)
 
 
+def exact_log_S_mp(N: int, ns: int, ks: int):
+    """Evaluate log S_{n*,k*} at exact integer (ns, ks) in arbitrary-precision mpmath."""
+    import mpmath as mp
+    return ns * mp.log(2) + mp.fsum(
+        2 * mp.log(mp.sin((ks + j) * mp.pi / N)) - mp.log(mp.sin(j * mp.pi / N))
+        for j in range(1, ns + 1)
+    )
+
+
 if __name__ == "__main__":
+    import mpmath as mp
+    set_compute_dps()
     print("Whitehead VC saddle — validating the Lean `hsaddle` input\n")
     print(f"  {'N':>5}  {'(2π/N)logS_max':>15}  {'t*=n*/N':>8}  {'x*=k*/N':>8}  err vs 4G")
     rows = []
+    vol_4g_mp = 4 * mp.catalan
     for N in (201, 401, 801, 1601, 3201):
-        v, ns, ks = discrete_saddle(N)
-        g = 2 * math.pi * v / N
-        rows.append((N, g, ns / N, ks / N))
-        print(f"  {N:>5}  {g:>15.5f}  {ns / N:>8.4f}  {ks / N:>8.4f}  {g - VOL_4G:+.4f}")
+        _v_f64, ns, ks = discrete_saddle(N)
+        v_mp = exact_log_S_mp(N, ns, ks)
+        g_mp = 2 * mp.pi * v_mp / N
+        t_mp = mp.mpf(ns) / N
+        x_mp = mp.mpf(ks) / N
+        rows.append((N, g_mp, t_mp, x_mp))
+        print(f"  {N:>5}  {float(g_mp):>15.5f}  {float(t_mp):>8.4f}  {float(x_mp):>8.4f}  {float(g_mp - vol_4g_mp):+.4f}")
 
-    import mpmath as mp
     V = continuum_saddle_value()
-    exact = abs(V - 4 * mp.catalan) < mp.mpf(10) ** -30    # true 4G, not the float64 constant
+    exact = abs(V - vol_4g_mp) < mp.mpf(10) ** -30    # true 4G, not the float64 constant
     print(f"\n  continuum saddle value 2π·I = {mp.nstr(V, 20)}")
-    print(f"  4G                          = {mp.nstr(4 * mp.catalan, 20)}")
+    print(f"  4G                          = {mp.nstr(vol_4g_mp, 20)}")
     print(f"  EXACT match (40 dps): {exact}")
     print("\n  => hsaddle is TRUE; saddle at (t*,x*)=(1/2,1/4); value = 4G = 8Λ(π/4).")
 
@@ -105,13 +119,20 @@ if __name__ == "__main__":
         "description": "Whitehead VC saddle: the Lean conditional-VC input (2π/N)logS_{n*,k*}→4G, validated. Discrete saddle → (t*,x*)=(1/2,1/4); continuum saddle integral = 4G exactly (40 dps). The concrete Clausen obligation to discharge whitehead_vc_of_saddle_value's hsaddle.",
         "computation": "whitehead_saddle", "audit_only": True,
         "reference": "van der Veen arXiv:math/0611181; Clausen/Lobachevsky",
-        "saddle_location": {"t_star": 0.5, "x_star": 0.25,
+        "saddle_location": {"t_star": "0.5", "x_star": "0.25",
                             # exact (t*, x*) = (1/2, 1/4), written in full
                             "t_star_str": "0." + "5" + "0" * 39,
                             "x_star_str": "0." + "25" + "0" * 38},
-        "discrete_tower": {str(N): {"scaled_log": g, "t": t, "x": x} for (N, g, t, x) in rows},
+        "discrete_tower": {
+            str(N): {
+                "scaled_log": mp.nstr(g, 50),
+                "t": mp.nstr(t, 50),
+                "x": mp.nstr(x, 50),
+            }
+            for (N, g, t, x) in rows
+        },
         "continuum_saddle_value": str(V),
-        "vol_4G": VOL_4G,
+        "vol_4G": mp.nstr(vol_4g_mp, 50),
         "exact_match_40dps": bool(exact),
         "continuum_integral": "2π ∫_0^{1/2} [log2 + 2 log sin(π(u+1/4)) − log sin(π u)] du",
         "lean_target": "whitehead_vc_of_saddle_value hsaddle: nseq→N/2, kseq→N/4; Riemann sum → integral = 4G via QOU.Knot.Clausen",

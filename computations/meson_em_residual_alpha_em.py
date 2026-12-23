@@ -66,9 +66,11 @@ def main():
     print()
     print(f"  α_EM⁻¹ = q·[9]_q·[10]_q = {float(alpha_em_inv):.4f}")
     print(f"  α_EM    = {float(alpha_em):.6e}")
-    alpha_em_inv_codata = _NI.ALPHA_EM_INV_CODATA2022
-    print(f"  CODATA α_EM⁻¹ = {alpha_em_inv_codata}; framework miss = "
-          f"{abs(float(alpha_em_inv)-alpha_em_inv_codata)/alpha_em_inv_codata*100:.2f}%")
+    alpha_em_inv_codata_str = str(_NI.ALPHA_EM_INV_CODATA2022)
+    alpha_em_inv_codata = mp.mpf(alpha_em_inv_codata_str)
+    alpha_miss_pct = abs(alpha_em_inv - alpha_em_inv_codata) / alpha_em_inv_codata * 100
+    print(f"  CODATA α_EM⁻¹ = {alpha_em_inv_codata_str}; framework miss = "
+          f"{float(alpha_miss_pct):.2f}%")
     print()
 
     # ---------------------------------------------------------------
@@ -115,13 +117,12 @@ def main():
     print(f"  {'─'*25} {'─'*14} {'─'*10}")
     best = None
     for name, val in candidates:
-        v = float(val)
-        ratio = v / float(resid_MeV2)
-        if best is None or abs(mp.log(abs(ratio))) < abs(mp.log(abs(best[2]/float(resid_MeV2)))):
-            best = (name, val, v)
-        print(f"  {name:<25s} {v:>14.2f} {ratio:>9.3f}×")
+        ratio = val / resid_MeV2
+        if best is None or abs(mp.log(abs(ratio))) < abs(mp.log(abs(best[1] / resid_MeV2))):
+            best = (name, val)
+        print(f"  {name:<25s} {float(val):>14.2f} {float(ratio):>9.3f}×")
     print()
-    print(f"  Closest to 49.5 MeV²: {best[0]} = {best[2]:.2f} MeV²")
+    print(f"  Closest to 49.5 MeV²: {best[0]} = {float(best[1]):.2f} MeV²")
     print()
 
     # ---------------------------------------------------------------
@@ -157,23 +158,25 @@ def main():
     best_sinh = None
     for name, mult in sinh_cands:
         pred = lo_apim * mult
-        m = abs(float(pred / resid_MeV2 - 1))*100
+        m = abs(pred / resid_MeV2 - 1) * 100
         if best_sinh is None or m < best_sinh[2]:
             best_sinh = (name, mult, m, pred)
-        print(f"  {name:<32s} {float(mult):>10.5f} {float(pred):>10.2f} ({m:.2f}%)")
+        print(f"  {name:<32s} {float(mult):>10.5f} {float(pred):>10.2f} ({float(m):.2f}%)")
     print()
     print(f"  Best sinh-channel candidate: {best_sinh[0]}")
     print(f"  ⟹ (α/π)·m_π² · {best_sinh[0]} = {float(best_sinh[3]):.2f} MeV² "
-          f"vs 49.51 measured ({best_sinh[2]:.2f}% miss)")
+          f"vs 49.51 measured ({float(best_sinh[2]):.2f}% miss)")
     print()
 
     # ---------------------------------------------------------------
     # The reference EM scale: π± − π⁰ splitting (Dashen LO, ~pure EM)
     # ---------------------------------------------------------------
-    em_pi_meas = float(m_pi_pm**2) - _NI.M_PI_0_MEV_VALIDATION**2
-    print(f"  Reference: (m_π±² − m_π⁰²)_meas = {em_pi_meas:.1f} MeV² (~pure EM)")
-    print(f"  Residual / em_pi_meas = {float(resid_MeV2)/em_pi_meas:.3f}")
-    print(f"  ⟹ meson residual ≈ {float(resid_MeV2)/em_pi_meas*100:.0f}% of the π EM splitting")
+    m_pi_0 = mp.mpf(str(_NI.M_PI_0_MEV_VALIDATION))
+    em_pi_meas = m_pi_pm**2 - m_pi_0**2
+    resid_over_pi_em = resid_MeV2 / em_pi_meas
+    print(f"  Reference: (m_π±² − m_π⁰²)_meas = {float(em_pi_meas):.1f} MeV² (~pure EM)")
+    print(f"  Residual / em_pi_meas = {float(resid_over_pi_em):.3f}")
+    print(f"  ⟹ meson residual ≈ {float(resid_over_pi_em)*100:.0f}% of the π EM splitting")
     print()
 
     # ---------------------------------------------------------------
@@ -192,7 +195,7 @@ def main():
     # channel of #1417's cosh/sinh bridge).
     # Full closure: the meson m_K²/m_π² as both pieces derived.
     full_prediction = prod_34 + alpha_em/mp.pi * (1 + hbar_q - hbar_q**2/2)
-    full_miss_ppm = float((full_prediction - ratio_sq)/ratio_sq) * 1e6
+    full_miss_ppm = (full_prediction - ratio_sq) / ratio_sq * mp.mpf("1e6")
 
     print(f"  • Framework α_em (CS tower, exactly resummed, Witten κ): "
           f"α⁻¹ = {mp.nstr(alpha_em_inv, 16)}")
@@ -200,14 +203,14 @@ def main():
     print(f"  • LO (α/π)·m_π² misses the 49.5 MeV² residual by 9%.")
     print(f"  • (α/π)·m_π²·(1+ℏ_q) [LO Planck truncation]: 0.46% miss.")
     print(f"  • (α/π)·m_π²·(1+ℏ_q − ℏ_q²/2) [next sinh-channel term, =")
-    print(f"    truncation of log(1+ℏ_q)]: {best_sinh[2]:.4f}% = "
-          f"{abs(best_sinh[2])*1e4:.1f} ppm miss on the EM piece.")
+    print(f"    truncation of log(1+ℏ_q)]: {float(best_sinh[2]):.4f}% = "
+          f"{float(abs(best_sinh[2]))*1e4:.1f} ppm miss on the EM piece.")
     print()
     print("  FULL CLOSURE FORM (both pieces derived):")
     print("    m_K²/m_π² = [3]_q·[4]_q + (α_em/π)·(1 + ℏ_q − ℏ_q²/2)")
     print(f"  prediction  = {float(full_prediction):.6f}")
     print(f"  measured    = {float(ratio_sq):.6f}")
-    print(f"  full miss   = {full_miss_ppm:+.3f} ppm on m_K²/m_π²")
+    print(f"  full miss   = {float(full_miss_ppm):+.3f} ppm on m_K²/m_π²")
     print()
     print("  Still open: rigorous derivation of (1+ℏ_q − ℏ_q²/2) as the")
     print("  exact sinh-channel categorical-action correction. The form")
@@ -227,17 +230,17 @@ def main():
         f"χPT matching via #1417's sinh/Coulomb channel."
     )
     w.set_audit_only("docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md")
-    w.add_data("alpha_em_inv_framework", float(alpha_em_inv))
-    w.add_data("alpha_em_inv_codata", alpha_em_inv_codata)
-    w.add_data("framework_alpha_miss_pct", abs(float(alpha_em_inv)-alpha_em_inv_codata)/alpha_em_inv_codata*100)
-    w.add_data("residual_MeV2", float(resid_MeV2))
-    w.add_data("residual_over_pi_em_splitting", float(resid_MeV2)/em_pi_meas)
+    w.add_data("alpha_em_inv_framework", mp.nstr(alpha_em_inv, 50))
+    w.add_data("alpha_em_inv_codata", alpha_em_inv_codata_str)
+    w.add_data("framework_alpha_miss_pct", mp.nstr(alpha_miss_pct, 50))
+    w.add_data("residual_MeV2", mp.nstr(resid_MeV2, 50))
+    w.add_data("residual_over_pi_em_splitting", mp.nstr(resid_over_pi_em, 50))
     w.add_data("closest_em_candidate", best[0])
-    w.add_data("closest_em_value_MeV2", best[2])
+    w.add_data("closest_em_value_MeV2", mp.nstr(best[1], 50))
     w.add_data("conclusion", "α_em is the right scale; NLO χPT matching open")
 
     w.add_assertion("residual_in_em_window",
-                    computed=1 if 10 < float(resid_MeV2) < 500 else 0,
+                    computed=1 if 10 < resid_MeV2 < 500 else 0,
                     expected=1, tolerance=0,
                     source="residual within α_em × {f_π², ⟨q̄q⟩²} χPT window")
 

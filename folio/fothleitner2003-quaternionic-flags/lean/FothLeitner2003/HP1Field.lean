@@ -24,7 +24,7 @@ open Matrix hiding map
 open BruhatQuatrisson
 open LeafRank (alephR)
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The coset representative `k_v`, with `r` in place of `1/√(1+|v|²)`. -/
 def kv (r : K) (v : ℍ[K]) : Mat K 2 :=
@@ -96,15 +96,14 @@ theorem alephR_kv {r : K} {v : ℍ[K]} (h : r ^ 2 * (1 + nsq v) = 1) :
   rw [← h3, sub_smul, one_smul]
 
 /-- **Proposition 4.2 of [fothleitner2003]**: `ℵ = (1 + 3ρ⁴)/(1 + ρ²)³ · χ` with `ρ = |v|`, where
-`χ` is the invariant 4-vector field with the value of `ℵ` at the South pole `v = 0`. -/
-theorem prop_4_2 {r : K} {v : ℍ[K]} (h : r ^ 2 * (1 + nsq v) = 1) :
-    alephR (kv r v) = ((1 + 3 * nsq v ^ 2) / (1 + nsq v) ^ 3) • alephR (kv (1 : K) 0) := by
+`χ` is the invariant 4-vector field with the value of `ℵ` at the South pole `v = 0`; over every
+commutative ring. `1 + ρ²` is a unit by `h`, with inverse `r²`. -/
+theorem prop_4_2 {r : K} {v : ℍ[K]} [Invertible (1 + nsq v)] (h : r ^ 2 * (1 + nsq v) = 1) :
+    alephR (kv r v) = ((1 + 3 * nsq v ^ 2) * ⅟(1 + nsq v) ^ 3) • alephR (kv (1 : K) 0) := by
   have h0 : nsq (0 : ℍ[K]) = 0 := by simp [nsq]
-  have hN : 1 + nsq v ≠ 0 := right_ne_zero_of_mul_eq_one h
-  rw [alephR_kv h, alephR_kv (by rw [h0]; ring), h0, smul_smul]
+  have hN : ⅟(1 + nsq v) = r ^ 2 := invOf_eq_left_inv h
+  rw [alephR_kv h, alephR_kv (by rw [h0]; ring), h0, smul_smul, hN]
   congr 1
-  have h4 : (r ^ 2 * (1 + nsq v)) ^ 3 = 1 := by rw [h, one_pow]
-  field_simp
-  linear_combination (-2 * (1 + 3 * nsq v ^ 2)) * h4
+  ring
 
 end FothLeitner2003.HP1
