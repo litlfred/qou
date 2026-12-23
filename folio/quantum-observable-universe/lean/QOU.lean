@@ -3620,6 +3620,7 @@ import QOU.Nuclear.BarOddAntisymOffDiagonal
 import QOU.Nuclear.BarOddLadderEdgeSuppression
 import QOU.Nuclear.BarOddQOneCentringNonselective
 import QOU.Nuclear.BerezinianBarOddIsolation
+import QOU.Nuclear.BetaScaleIndependence
 import QOU.Nuclear.BerezinianCrossTermParity
 import QOU.Nuclear.BetaAnalogIsospinSplit
 import QOU.Nuclear.BetaAverageVsArranged
