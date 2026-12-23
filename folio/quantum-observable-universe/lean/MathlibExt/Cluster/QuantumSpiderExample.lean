@@ -1,4 +1,4 @@
-import MathlibExt.Cluster.QuantumSpiderMove
+import MathlibExt.Cluster.QuantumSpiderTorus
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Tactic.NormNum
@@ -14,7 +14,10 @@ The lattice is `ℤ²` with the determinant form, `K` is a commutative ring, and
 * `isTorus_rep`, `factors_rep`: the representation;
 * `quantum_hamiltonian_example`: a spider move on a graph with four white and four black vertices,
   with the central face of class `(1, 0)`;
-* `quantum_hamiltonian_rat`: the case `K = ℚ`, `q = 2`.
+* `spider_hamiltonian_example`: Proposition 4.9 for a ribbon graph with nine edges, whose quantum
+  torus is realised by the same operators;
+* `ribbonMove_example`: the ribbon structure of the graph after the move;
+* `quantum_hamiltonian_rat`, `spider_hamiltonian_rat`: the case `K = ℚ`, `q = 2`.
 -/
 
 namespace MathlibExt.Cluster.SpiderMove.Example
@@ -129,5 +132,141 @@ theorem quantum_hamiltonian_rat {g : ℤ × ℤ → ℚ} (hg : ∀ v, g (v + (1,
         partition (O := Fin 2) (extend (id : Fin 4 → Fin 4) (before (mono ℚ (0, 0)) (mono ℚ (0, 1))
           (mono ℚ (0, 1)) (mono ℚ (1, 1)) (mono ℚ (0, 1)) (mono ℚ (0, 0)))) fun _ _ => mono ℚ 0) :=
   quantum_hamiltonian_example (Units.mk0 (2 : ℚ) two_ne_zero) two_factor hg
+
+/-! ## A ribbon graph with nine edges
+
+Two outside white vertices: the first is joined to the external vertices `0` and `1`, the second to
+the external vertex `2`. The lattice of cycles has rank two. -/
+
+open ConjugateSurface SpiderGraph
+
+/-- White ends of the three edges outside. -/
+def outSrc : Fin 3 → Fin 2 := ![0, 0, 1]
+
+/-- Black ends of the three edges outside. -/
+def outTgt : Fin 3 → Fin 4 := ![0, 1, 2]
+
+/-- Ranks of the edges at the white vertices. -/
+def rankWhite : Fin 6 ⊕ Fin 3 → ℤ := Sum.elim ![2, 1, 0, 0, 1, 2] ![0, 1, 0]
+
+/-- Ranks of the edges at the black vertices. -/
+def rankBlack : Fin 6 ⊕ Fin 3 → ℤ := Sum.elim ![0, 0, 1, 1, 0, 0] ![1, 2, 1]
+
+/-- The lattice of cycles of the graph. -/
+abbrev Cyc : AddSubgroup (Fin 6 ⊕ Fin 3 → ℤ) := cycles (srcBefore outSrc) (tgtBefore id outTgt)
+
+theorem ranked_white : Ranked (srcBefore outSrc) rankWhite := by unfold Ranked; decide
+
+theorem ranked_black : Ranked (tgtBefore id outTgt) rankBlack := by unfold Ranked; decide
+
+theorem isFace_example : IsFace (srcBefore outSrc) (tgtBefore id outTgt) rankWhite rankBlack
+    (.inl 1) (.inl 2) (.inl 3) (.inl 4) := by
+  constructor <;> unfold Next <;> decide
+
+/-- The dimer cover used as reference. -/
+def refChain : Fin 6 ⊕ Fin 3 → ℤ := Sum.elim ![1, 0, 0, 1, 0, 0] ![0, 1, 1]
+
+theorem isReference_example : IsReference (srcBefore outSrc) (tgtBefore id outTgt) refChain := by
+  constructor <;> funext x <;> revert x <;> simp only [weight_apply] <;> decide
+
+/-- The second generator of the lattice. -/
+def secondCycle : Cyc :=
+  ⟨Sum.elim ![1, 0, -1, 0, 0, 0] ![-1, 1, 0],
+    mem_cycles.2 (by constructor <;> funext x <;> revert x <;> simp only [weight_apply] <;> decide)⟩
+
+/-- The coordinates of a cycle: its weights at the edge `d` and at the first edge outside. -/
+def coords : Cyc →+ ℤ × ℤ where
+  toFun z := (z.1 (.inl 3), z.1 (.inr 0))
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+theorem cycle_eq (z : Cyc) :
+    z = (coords z).1 • faceClass outSrc id outTgt - (coords z).2 • secondCycle := by
+  obtain ⟨z, h⟩ := z
+  obtain ⟨h1, h2⟩ := mem_cycles.1 h
+  have w0 := congrFun h1 (.inl 0)
+  have w1 := congrFun h1 (.inl 1)
+  have w2 := congrFun h1 (.inr 0)
+  have w3 := congrFun h1 (.inr 1)
+  have b0 := congrFun h2 0
+  have b1 := congrFun h2 1
+  have b2 := congrFun h2 2
+  have b3 := congrFun h2 3
+  simp [weight_apply, Fin.sum_univ_six, Fin.sum_univ_three, srcBefore, tgtBefore, outSrc, outTgt]
+    at w0 w1 w2 w3 b0 b1 b2 b3
+  refine Subtype.ext (funext fun e => ?_)
+  rcases e with k | k <;> fin_cases k <;>
+    simp [coords, faceClass, faceChain, secondCycle] <;> linarith
+
+theorem form_coords (z z' : Cyc) :
+    ConjugateSurface.form ranked_white ranked_black z z' = form (coords z) (coords z') := by
+  have hF := fun y : Cyc => form_face ranked_white ranked_black isFace_example
+    (faceClass outSrc id outTgt) y rfl
+  have h0 := form_swap (form_self ranked_white ranked_black) secondCycle
+    (faceClass outSrc id outTgt)
+  rw [hF] at h0
+  have h1 : ((secondCycle : Cyc) : Fin 6 ⊕ Fin 3 → ℤ) (.inl 1) + secondCycle.1 (.inl 2)
+      + secondCycle.1 (.inl 3) + secondCycle.1 (.inl 4) = -1 := by decide
+  have h2 := form_self ranked_white ranked_black secondCycle
+  have h3 := form_self ranked_white ranked_black (faceClass outSrc id outTgt)
+  have h4 := hF secondCycle
+  rw [h1] at h0 h4
+  conv_lhs => rw [cycle_eq z, cycle_eq z']
+  simp only [map_sub, map_zsmul, AddMonoidHom.sub_apply, AddMonoidHom.zsmul_apply, h0, h2, h3, h4,
+    smul_eq_mul, form_apply]
+  ring
+
+/-- The quantum torus of the graph, acting on the functions `ℤ → K`. -/
+def graphRep (q : Kˣ) (z : Cyc) : Module.End K (ℤ → K) := rep q (coords z)
+
+theorem isTorus_graphRep (q : Kˣ) :
+    IsTorus q (ConjugateSurface.form ranked_white ranked_black) (graphRep q) where
+  zero := by rw [graphRep, map_zero]; exact (isTorus_rep q).zero
+  mul z z' := by
+    rw [form_coords, graphRep, graphRep, (isTorus_rep q).mul, graphRep, map_add]
+
+/-- Proposition 4.9 for the graph with nine edges. -/
+theorem spider_hamiltonian_example (q : Kˣ)
+    (hq : ∀ i : ℤ, IsUnit (1 + ((q ^ (2 * i + 1) : Kˣ) : K))) {g : Cyc → K}
+    (hg : ∀ z, g (z + faceClass outSrc id outTgt) = g z) :
+    hamiltonian isReference_example.transfer_symm (fun z => g (transferCycles outSrc id outTgt z))
+        (fun z => mutate (ConjugateSurface.form ranked_white ranked_black) (graphRep q)
+          (faceClass outSrc id outTgt) (factor q hq) (transferCycles outSrc id outTgt z))
+      = hamiltonian isReference_example g (graphRep q) :=
+  spider_hamiltonian Function.injective_id ranked_white ranked_black isFace_example
+    (isTorus_graphRep q) (factors_rep q hq) isReference_example (by decide) hg
+
+/-- Ranks of the edges at the white vertices after the move. -/
+def newRankWhite : Fin 6 ⊕ Fin 3 → ℤ := Sum.elim ![2, 0, 2, 0, 1, 1] ![0, 1, 0]
+
+/-- Ranks of the edges at the black vertices after the move. -/
+def newRankBlack : Fin 6 ⊕ Fin 3 → ℤ := Sum.elim ![0, -1, 0, -1, 0, 0] ![1, 2, 1]
+
+theorem newRanked_white : Ranked (srcAfter outSrc) newRankWhite := by unfold Ranked; decide
+
+theorem newRanked_black : Ranked (tgtAfter id outTgt) newRankBlack := by unfold Ranked; decide
+
+theorem ribbonMove_example :
+    RibbonMove id outTgt rankWhite rankBlack newRankWhite newRankBlack := by
+  constructor <;> decide
+
+/-- The quantum torus of the graph after the move, acting on the functions `ℤ → K` through the
+quantum cluster transformation. -/
+theorem isTorus_example (q : Kˣ) (hq : ∀ i : ℤ, IsUnit (1 + ((q ^ (2 * i + 1) : Kˣ) : K))) :
+    IsTorus q (ConjugateSurface.form newRanked_white newRanked_black) fun z =>
+      mutate (ConjugateSurface.form ranked_white ranked_black) (graphRep q)
+        (faceClass outSrc id outTgt) (factor q hq) (transferCycles outSrc id outTgt z) :=
+  isTorus_spider Function.injective_id ranked_white ranked_black newRanked_white newRanked_black
+    ribbonMove_example (isTorus_graphRep q) (factors_rep q hq)
+
+/-- The hypotheses hold over `ℚ` with `q = 2`. -/
+theorem spider_hamiltonian_rat {g : Cyc → ℚ}
+    (hg : ∀ z, g (z + faceClass outSrc id outTgt) = g z) :
+    hamiltonian isReference_example.transfer_symm (fun z => g (transferCycles outSrc id outTgt z))
+        (fun z => mutate (ConjugateSurface.form ranked_white ranked_black)
+          (graphRep (Units.mk0 (2 : ℚ) two_ne_zero)) (faceClass outSrc id outTgt)
+          (factor _ two_factor) (transferCycles outSrc id outTgt z))
+      = hamiltonian isReference_example g (graphRep (Units.mk0 (2 : ℚ) two_ne_zero)) :=
+  spider_hamiltonian_example _ two_factor hg
 
 end MathlibExt.Cluster.SpiderMove.Example

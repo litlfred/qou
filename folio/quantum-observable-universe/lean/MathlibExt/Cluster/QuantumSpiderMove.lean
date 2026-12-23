@@ -37,6 +37,9 @@ minus one, after the move with the opposite sign.
 * `quantum_hamiltonian_eq`: Proposition 4.9 for the Hamiltonians;
 * `QuantumMutation.mutate_casimir`: Proposition 4.9 for the Casimirs.
 
+`QuantumSpiderGraph` derives the hypotheses on the classes from a ribbon graph and states the
+proposition for its dimer covers.
+
 ## References
 
 * A. B. Goncharov, R. Kenyon, *Dimers and cluster integrable systems*, Ann. Sci. Éc. Norm.
