@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/dual-rigid-bimodule",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/dual-rigid-bimodule"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T03:23:52.000Z",
+        "reviewed_sha": "cca3d7650f6ea5d6d462d22b275b0f43fa757066",
+        "field_hash": {
+          "md": "04c8c5ac14db",
+          "ts": "97b1deeb5f28",
+          "proof_md": "1edbed014d67"
+        },
+        "result": "pass",
+        "evidence": "Pass, by reading; I did not compile it or print axioms (a text search of the two theorem files and MathlibExt/RigidDual at cca3d7650f found no sorry, axiom or native_decide). Item by item the narrative is dual_rigid_bimodule with the same hypotheses; the modules of the Lean statement live in the universe of R and A. Definitions checked against the text: Env is A over A tensor A^op; Outer is W tensor W with x on the first factor and y on the second; Rigid is an injective rho onto the outer centre, linear for the inner action, and homOuter identifies the outer centre with Hom over A^e by the value at 1; RelInjective is the stated extension property. The RHom sentence in item 2 is a reading of the isomorphism and the Ext vanishing, both of which are in Lean. The uniqueness proof in item 3 can be followed: I recomputed j(v(-y)) = y j(v), j(v(x-)) = j(v)x, the formula w = sum q_l(w j(v_l)), injectivity and surjectivity of j, bimodule linearity of phi, and that compatibility with rho_0 and rho forces v(phi'(f)) = f(j(v))."
+      }
+    ]
+  }
+}
