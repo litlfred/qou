@@ -182,8 +182,7 @@ def kksGen {S : Type*} [Add S] [Mul S] [Div S] (x : S × S × S) : S × S × S :
 
 /-- Over a field `kksGen` is the corpus electric map `Cited.kksR`. -/
 theorem kksGen_eq_kksR {K : Type*} [Field K] (x : K × K × K) :
-    kksGen x = MathlibExt.Electrical.Cited.kksR x := by
-  simp only [kksGen, MathlibExt.Electrical.Cited.kksR, Ring.inverse_eq_inv', div_eq_mul_inv]
+    kksGen x = MathlibExt.Electrical.Cited.kksR x := rfl
 
 /-- **Bridge: the tropical electric map is the combinatorial 3D R on non-negative data.**
 The cubic term `x₁x₂x₃` of the KKS denominator tropicalises to `i + j + k`, which never beats

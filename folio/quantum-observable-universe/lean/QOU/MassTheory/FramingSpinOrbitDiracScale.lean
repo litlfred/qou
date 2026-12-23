@@ -1,4 +1,3 @@
-import QOU.Core.RingInverse
 import QOU.Core.CategoricalLagrangianTwoTermBridge
 import MathlibExt.MagicNumbers
 import Mathlib.Algebra.Order.Field.Basic
@@ -161,72 +160,76 @@ end CategoricalDiracScale
 
 section HadronicAndRibbonCasimir
 
-variable {F : Type*} [CommRing F]
+variable {F : Type*} [Field F]
 
 open QOU.CategoricalLagrangianTwoTermBridge
 
 /-- **Hadronic scale times kinetic-normalized Dirac spin-orbit ratio**:
     `E₀(q) * (q - 1) = m_e / q`. -/
-theorem hadronicScale_mul_kinetic_so_ratio (m_e q : F) (hq : IsUnit q)
-    (hq1 : IsUnit (q - 1)) :
-    hadronicScale m_e q * (q - 1) = m_e * Ring.inverse q := by
+theorem hadronicScale_mul_kinetic_so_ratio (m_e q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
+    hadronicScale m_e q * (q - 1) = m_e / q := by
   unfold hadronicScale
-  rw [QOU.Core.RingInverse.inverse_mul_of_isUnit hq hq1]
-  linear_combination m_e * Ring.inverse q * Ring.mul_inverse_cancel _ hq1
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-m_e*q⁻¹*(q*(q - 1)⁻¹ - (q - 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq)
+      + (q*m_e*q⁻¹^2) * (mul_inv_cancel₀ hq1)
 
 /-- **Hadronic scale times raw Dirac spin-orbit weight**:
     `E₀(q) * (q⁻¹ (1 - q⁻¹)) = m_e / q³`. -/
-theorem hadronicScale_mul_diracSpinOrbitWeight (m_e q : F) (hq : IsUnit q)
-    (hq1 : IsUnit (q - 1)) :
-    hadronicScale m_e q * diracSpinOrbitWeight (Ring.inverse q) = m_e * Ring.inverse q ^ 3 := by
-  have h := hadronicScale_mul_kinetic_so_ratio m_e q hq hq1
-  unfold diracSpinOrbitWeight
-  linear_combination Ring.inverse q ^ 2 * h -
-    hadronicScale m_e q * Ring.inverse q * Ring.mul_inverse_cancel q hq
+theorem hadronicScale_mul_diracSpinOrbitWeight (m_e q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
+    hadronicScale m_e q * diracSpinOrbitWeight q⁻¹ = m_e / q ^ 3 := by
+  unfold hadronicScale diracSpinOrbitWeight
+  have h1q : 1 - q⁻¹ = (q - 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination -mul_inv_cancel₀ hq
+  rw [h1q]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-m_e*q⁻¹^3*(q*(q - 1)⁻¹ - (q - 1)⁻¹ - 1)*(q^2*q⁻¹^2 + q*q⁻¹
+      + 1)) * (mul_inv_cancel₀ hq) + (q^3*m_e*q⁻¹^6) * (mul_inv_cancel₀ hq1)
 
 /-- Quadratic SU(2) / ribbon twist Casimir `C(x) = x(x + 1)`. -/
 def casimirVal (x : F) : F :=
   x * (x + 1)
 
-/-! In the rest of this section `2` is invertible, and `x / 2` reads `x * ⅟2`. -/
-
-variable [Invertible (2 : F)]
-
 /-- Landé spin-orbit eigenvalue `(C(j) - C(ℓ) - C(1/2)) / 2` for spin `s = 1/2`. -/
 def spinOrbitEigen (j l : F) : F :=
-  (casimirVal j - casimirVal l - casimirVal ⅟2) * ⅟2
+  (casimirVal j - casimirVal l - casimirVal (1 / 2)) / 2
 
 /-- **Parameter-free ribbon Casimir difference (`def:strand-twist-datum`)**:
     Between `j_+ = ℓ + 1/2` and `j_- = ℓ - 1/2`, `C(ℓ + 1/2) - C(ℓ - 1/2) = 2ℓ + 1`. -/
-theorem casimir_spin_half_split (l : F) :
-    casimirVal (l + ⅟2) - casimirVal (l - ⅟2) = 2 * l + 1 := by
+theorem casimir_spin_half_split (l : F) (h2 : (2 : F) ≠ 0) :
+    casimirVal (l + 1 / 2) - casimirVal (l - 1 / 2) = 2 * l + 1 := by
   unfold casimirVal
-  linear_combination (2 * l + 1) * mul_invOf_self (2 : F)
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (2*l + 1) * (mul_inv_cancel₀ h2)
 
 /-- Aligned spin-orbit eigenvalue `j_+ = ℓ + 1/2` equals `ℓ / 2`. -/
-theorem spinOrbitEigen_aligned (l : F) : spinOrbitEigen (l + ⅟2) l = l * ⅟2 := by
+theorem spinOrbitEigen_aligned (l : F) (h2 : (2 : F) ≠ 0) :
+    spinOrbitEigen (l + 1 / 2) l = l / 2 := by
   unfold spinOrbitEigen casimirVal
-  linear_combination l * ⅟2 * mul_invOf_self (2 : F)
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (l*2⁻¹) * (mul_inv_cancel₀ h2)
 
 /-- Anti-aligned spin-orbit eigenvalue `j_- = ℓ - 1/2` equals `-(ℓ + 1) / 2`. -/
-theorem spinOrbitEigen_antialigned (l : F) :
-    spinOrbitEigen (l - ⅟2) l = -(l + 1) * ⅟2 := by
+theorem spinOrbitEigen_antialigned (l : F) (h2 : (2 : F) ≠ 0) :
+    spinOrbitEigen (l - 1 / 2) l = -(l + 1) / 2 := by
   unfold spinOrbitEigen casimirVal
-  linear_combination -(l + 1) * ⅟2 * mul_invOf_self (2 : F)
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2⁻¹*(l + 1)) * (mul_inv_cancel₀ h2)
 
 /-- **Pauli–Dirac `2(l·s)` doublet splitting equals `2ℓ + 1`**. -/
-theorem two_spinOrbitEigen_split (l : F) :
-    2 * spinOrbitEigen (l + ⅟2) l - 2 * spinOrbitEigen (l - ⅟2) l = 2 * l + 1 := by
-  rw [spinOrbitEigen_aligned, spinOrbitEigen_antialigned]
-  linear_combination (2 * l + 1) * mul_invOf_self (2 : F)
+theorem two_spinOrbitEigen_split (l : F) (h2 : (2 : F) ≠ 0) :
+    2 * spinOrbitEigen (l + 1 / 2) l - 2 * spinOrbitEigen (l - 1 / 2) l = 2 * l + 1 := by
+  rw [spinOrbitEigen_aligned l h2, spinOrbitEigen_antialigned l h2]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (2*l + 1) * (mul_inv_cancel₀ h2)
 
 /-- **Degeneracy-weighted multiplet centroid conservation**:
     `(2j_+ + 1)(l·s)_+ + (2j_- + 1)(l·s)_- = 0` for every orbital `ℓ`. -/
-theorem spinOrbitEigen_multiplet_trace_zero (l : F) :
-    (2 * (l + ⅟2) + 1) * spinOrbitEigen (l + ⅟2) l +
-      (2 * (l - ⅟2) + 1) * spinOrbitEigen (l - ⅟2) l = 0 := by
-  rw [spinOrbitEigen_aligned, spinOrbitEigen_antialigned]
-  linear_combination (2 * l + 1) * ⅟2 * mul_invOf_self (2 : F)
+theorem spinOrbitEigen_multiplet_trace_zero (l : F) (h2 : (2 : F) ≠ 0) :
+    (2 * (l + 1 / 2) + 1) * spinOrbitEigen (l + 1 / 2) l +
+      (2 * (l - 1 / 2) + 1) * spinOrbitEigen (l - 1 / 2) l = 0 := by
+  rw [spinOrbitEigen_aligned l h2, spinOrbitEigen_antialigned l h2]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (2⁻¹*(2*l + 1)) * (mul_inv_cancel₀ h2)
 
 end HadronicAndRibbonCasimir
 
