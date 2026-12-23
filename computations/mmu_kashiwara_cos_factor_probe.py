@@ -145,24 +145,24 @@ def main() -> int:
             eta = formula(q_mp)
             value = 1 - cos(eta)  # the actual δ from the cos factor
             err_rel = abs(value - target_delta) / target_delta
-            err_ppm = float(err_rel) * 1e6
-            ok = err_ppm <= 10.0
+            err_ppm = err_rel * mpf("1e6")
+            ok = bool(err_ppm <= 10)
             status = "PASS" if ok else "FAIL"
         except Exception as e:
             value = mpf("nan")
             eta = mpf("nan")
             err_rel = mpf("inf")
-            err_ppm = float("inf")
+            err_ppm = mp.inf
             ok = False
             status = f"ERROR: {e}"
 
         print(f"  {name}")
-        print(f"     eta = {mp.nstr(eta, 12):>18}  delta = 1-cos = {mp.nstr(value, 12):>22}  miss: {err_ppm:>14.2f} ppm  {status}")
+        print(f"     eta = {mp.nstr(eta, 12):>18}  delta = 1-cos = {mp.nstr(value, 12):>22}  miss: {mp.nstr(err_ppm, 8):>14} ppm  {status}")
 
         results[name] = {
             "computed_eta": mp.nstr(eta, 30) if not mp.isnan(eta) else "nan",
             "computed_delta_from_cos": mp.nstr(value, 30) if not mp.isnan(value) else "nan",
-            "err_ppm_vs_target_delta": err_ppm,
+            "err_ppm_vs_target_delta": mp.nstr(err_ppm, 30),
             "passed": ok,
         }
         if ok:
@@ -171,13 +171,13 @@ def main() -> int:
             best_err_rel = err_rel
             best_name = name
 
-    best_err_ppm = float(best_err_rel) * 1e6
+    best_err_ppm = best_err_rel * mpf("1e6")
 
     print()
     print("=" * 76)
     print(" VERDICT")
     print("=" * 76)
-    print(f"  Best candidate: {best_name}  ({best_err_ppm:.2f} ppm)")
+    print(f"  Best candidate: {best_name}  ({mp.nstr(best_err_ppm, 8)} ppm)")
     print()
     if any_pass:
         print("  POSITIVE — Kashiwara cos-factor candidate matches within 10 ppm.")
@@ -202,7 +202,7 @@ def main() -> int:
     wb.add_data("candidates_tested", list(candidates.keys()))
     wb.add_data("per_candidate_results", results)
     wb.add_data("best_candidate_name", best_name)
-    wb.add_data("best_candidate_err_ppm", best_err_ppm)
+    wb.add_data("best_candidate_err_ppm", mp.nstr(best_err_ppm, 30))
     wb.add_data("any_candidate_passes_10_ppm", any_pass)
 
     out = wb.save()

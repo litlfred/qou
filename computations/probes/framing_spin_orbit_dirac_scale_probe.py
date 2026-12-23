@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """80-dps SymPy + mpmath Probe for Categorical Framing Spin-Orbit Scale (`qou-frso`).
 
-Derives over Q(q) in SymPy and tests at 80 decimal places (mp.mp.dps = 80, zero float64,
+Derives over Q(q) in SymPy and tests at 80 decimal places (zero float64,
 NO FITTING, q0_comparison at proton default q_p and muon comparison q_mu) the parameter-free
 spin-orbit coupling scales induced by QOU's categorical Dirac spatial-Reeb anticommutator
 (`CategoricalLagrangianTwoTermBridge.dirac_sq_three_term_expansion`) + ribbon framing
@@ -42,8 +42,7 @@ from q_parameter import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.witness import WitnessBuilder, q0_comparison  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = 80
+set_compute_dps(80)
 
 MAGIC_LIST = [2, 8, 20, 28, 50, 82, 126]
 MAGIC_SET = set(MAGIC_LIST)
@@ -117,7 +116,7 @@ def evaluate_top_gaps(levels: list[tuple[mpf, int, int, int, int]], k: int = 7, 
 
 
 def main() -> int:
-    mp.mp.dps = 80
+    set_compute_dps(max(80, mp.mp.dps))
 
     # ------------------------------------------------------------------
     # Part 1: Exact Q(q) Symbolic Derivation in SymPy

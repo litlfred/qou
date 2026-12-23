@@ -169,11 +169,15 @@ def verify(tables, checks, q, z_D) -> list[str]:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     ap.add_argument("--check", action="store_true", help="verify without writing")
     args = ap.parse_args()
 
-    mp.mp.dps = DPS
     q = mp.mpf(Q0_STR)
     tables, checks, z_D = build(q)
     for n in sorted(tables):
