@@ -5397,6 +5397,12 @@ import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.NormUnitT
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.NormUnitTSubLe
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound.SignNearMax
 import QOU.Transcendental.Knot.MilnorSmooth.Count
+import QOU.Transcendental.Knot.MilnorSmooth.Count.ContinuousHeight
+import QOU.Transcendental.Knot.MilnorSmooth.Count.CritNumLe
+import QOU.Transcendental.Knot.MilnorSmooth.Count.Defs
+import QOU.Transcendental.Knot.MilnorSmooth.Count.ExistsNext
+import QOU.Transcendental.Knot.MilnorSmooth.Count.MaxNumEq
+import QOU.Transcendental.Knot.MilnorSmooth.Count.SignNearMin
 import QOU.Transcendental.Knot.MilnorSmooth.UnitTangent
 import QOU.Transcendental.Knot.MilnorSmooth.UnitTangent.NormDerivUnitTGraphLe
 import QOU.Transcendental.Knot.MilnorSmooth.UnitTangent.NormDerivUnitTLe
@@ -7695,6 +7701,12 @@ import QOU.Transcendental.RpowSqrtHelpers.RealSqrtLtOfLtSq
 import QOU.Transcendental.RpowSqrtHelpers.SqrtAddInvGeTwo
 import QOU.Transcendental.SqueezeModulus
 import QOU.Transcendental.Representations.SU2Group
+import QOU.Transcendental.Representations.SU2Group.ClebschGordan
+import QOU.Transcendental.Representations.SU2Group.ExistsIsoSpinRep
+import QOU.Transcendental.Representations.SU2Group.SpinLabels
+import QOU.Transcendental.Representations.SU2Group.SpinRepContinuous
+import QOU.Transcendental.Representations.SU2Group.SpinRepIrreducible
+import QOU.Transcendental.Representations.SU2Group.Sym2Adjoint
 import QOU.Transcendental.Representations.SU2Irreducibles
 import QOU.Transcendental.Representations.SU2Irreducibles.Alg
 import QOU.Transcendental.Representations.SU2Irreducibles.Coeff

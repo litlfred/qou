@@ -1,5 +1,4 @@
 import QOU.Transcendental.Representations.SU2Irreducibles
-import MathlibExt.SpinLabelsClassification
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.Complex.Basic
@@ -8,8 +7,8 @@ import Mathlib.Analysis.Complex.Basic
 # `SU(2)` itself: its irreducible representations, Clebsch–Gordan, and `Sym²` of the adjoint
 
 The statements for Mathlib's group `SU(2)`, the unitary `2 × 2` matrices of determinant `1`. This
-is a thin file: it identifies that group with the unitary elements of `SL₂(ℂ)` (`isSU2`) and reads
-off the results of `MathlibExt.SL2ClebschGordan` and
+file identifies that group with the unitary elements of `SL₂(ℂ)` (`isSU2`). The files in `SU2Group/`,
+one for each theorem below, read off the results of `MathlibExt.SL2ClebschGordan` and
 `QOU.Transcendental.Representations.SU2Irreducibles`.
 
 * `spinRep n`: the representation `V_{n/2}` of `SU(2)`, on binary forms of degree `n`.
@@ -116,76 +115,5 @@ instance : CompactSpace SU₂ := by
 degree `n`, with `SU(2)` acting by linear substitution. -/
 noncomputable def spinRep (n : ℕ) : Representation ℂ SU₂ (Fin (n + 1) → ℂ) :=
   (SL2.repV n).comp toSL2
-
-/-- `V_{n/2}` is irreducible. -/
-theorem spinRep_irreducible {n : ℕ} (p : Submodule ℂ (Fin (n + 1) → ℂ))
-    (hp : ∀ u, ∀ v ∈ p, spinRep n u v ∈ p) : p = ⊥ ∨ p = ⊤ := isSU2.eq_bot_or_top p hp
-
-/-- **Clebsch–Gordan for `SU(2)`.** Every `V_{n/2}` is irreducible. `V_{m/2} ⊗ V_{n/2}` is the direct sum of the
-`V_{(m+n)/2−k}`, `0 ≤ k ≤ min(m,n)`, as representations of `SU(2)`. For `m = n` the swap acts on the
-summand with index `k` by `(−1)^k`: it lies in the symmetric square for even `k` and in the
-alternating square for odd `k`. -/
-theorem clebsch_gordan (m n : ℕ) :
-    (∀ (r : ℕ) (p : Submodule ℂ (Fin (r + 1) → ℂ)),
-      (∀ u, ∀ v ∈ p, spinRep r u v ∈ p) → p = ⊥ ∨ p = ⊤) ∧
-    (∃ Φ : CGDom ℂ m n ≃ₗ[ℂ] (Fin (m + 1) → ℂ) ⊗[ℂ] (Fin (n + 1) → ℂ),
-      ∀ (u : SU₂) y, Φ (fun k => spinRep (m + n - 2 * k.val) u (y k)) =
-        (spinRep m).tprod (spinRep n) u (Φ y)) ∧
-    ∃ Φ : CGDom ℂ m m ≃ₗ[ℂ] (Fin (m + 1) → ℂ) ⊗[ℂ] (Fin (m + 1) → ℂ),
-      (∀ (u : SU₂) y, Φ (fun k => spinRep (m + m - 2 * k.val) u (y k)) =
-        (spinRep m).tprod (spinRep m) u (Φ y)) ∧
-      ∀ (k : Fin (min m m + 1)) (v : Fin (m + m - 2 * k.val + 1) → ℂ),
-        TensorProduct.comm ℂ _ _ (Φ (Pi.single k v)) = (-1 : ℂ) ^ k.val • Φ (Pi.single k v) := by
-  obtain ⟨⟨Φ, hΦ⟩, Ψ, hΨ, hs⟩ := SL2.clebsch_gordan (K := ℂ) m n
-  exact ⟨fun _ p hp => spinRep_irreducible p hp, ⟨Φ, fun u => hΦ (toSL2 u)⟩, Ψ, fun u => hΨ (toSL2 u), hs⟩
-
-/-- **`Sym²(V_1) ≅ V_0 ⊕ V_2` for `SU(2)`**: the symmetric tensors of `V_1 ⊗ V_1` are stable under
-`SU(2)`, and isomorphic to `V_0 ⊕ V_2` by a map that commutes with `SU(2)`. -/
-theorem sym2_adjoint :
-    (∀ u : SU₂, ∀ x ∈ symSq ℂ, (spinRep 2).tprod (spinRep 2) u x ∈ symSq ℂ) ∧
-    ∃ Θ : ((Fin 1 → ℂ) × (Fin 5 → ℂ)) ≃ₗ[ℂ] symSq ℂ, ∀ (u : SU₂) y,
-      (Θ (spinRep 0 u y.1, spinRep 4 u y.2) : (Fin 3 → ℂ) ⊗[ℂ] (Fin 3 → ℂ)) =
-        (spinRep 2).tprod (spinRep 2) u (Θ y) := by
-  obtain ⟨h, Θ, hΘ⟩ := SL2.sym2_adjoint_iso (K := ℂ)
-  exact ⟨fun u => h (toSL2 u), Θ, fun u => hΘ (toSL2 u)⟩
-
-/-- `V_{n/2}` is a continuous representation. -/
-theorem spinRep_continuous (n : ℕ) (v : Fin (n + 1) → ℂ) : Continuous fun u => spinRep n u v :=
-  isSU2.cont_repV n v
-
-/-- **The irreducible representations of `SU(2)`.** Every finite-dimensional irreducible continuous
-complex representation of `SU(2)` is isomorphic to `V_{n/2}` for exactly one `n`. -/
-theorem exists_iso_spinRep {W : Type*} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
-    [Nontrivial W] (π : Representation ℂ SU₂ W)
-    (hπ : ∀ (φ : Module.Dual ℂ W) (w : W), Continuous fun u => φ (π u w))
-    (hirr : ∀ p : Submodule ℂ W, (∀ u, ∀ w ∈ p, π u w ∈ p) → p = ⊥ ∨ p = ⊤) :
-    ∃! n, ∃ T : (Fin (n + 1) → ℂ) ≃ₗ[ℂ] W, ∀ u v, T (spinRep n u v) = π u (T v) :=
-  isSU2.exists_iso_repV π hπ hirr
-
-/-- **Spin labels.** At `q = 1`: every finite-dimensional irreducible continuous complex
-representation of `SU(2)` is isomorphic to `V_{n/2}` for exactly one `n`, and then its dimension is
-`n + 1`; every `V_{n/2}` is irreducible. For `q` not a root of unity: every simple
-finite-dimensional `U_q(sl₂)`-module is isomorphic to a `V_{ε,n}`, `ε = ±1`, of dimension `n + 1`,
-and every `V_{ε,n}` is simple; the type-`1` modules are those with `ε = 1`.
-[kassel1995, Ch. V, Ch. VI] -/
-theorem spin_labels (q : ℂˣ) (hq : ∀ n : ℕ, 0 < n → (q : ℂ) ^ n ≠ 1) :
-    (∀ (W : Type) [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] [Nontrivial W]
-        (π : Representation ℂ SU₂ W),
-        (∀ (φ : Module.Dual ℂ W) (w : W), Continuous fun u => φ (π u w)) →
-        (∀ p : Submodule ℂ W, (∀ u, ∀ w ∈ p, π u w ∈ p) → p = ⊥ ∨ p = ⊤) →
-        ∃! n, Module.finrank ℂ W = n + 1 ∧
-          ∃ T : (Fin (n + 1) → ℂ) ≃ₗ[ℂ] W, ∀ u v, T (spinRep n u v) = π u (T v)) ∧
-      (∀ (n : ℕ) (p : Submodule ℂ (Fin (n + 1) → ℂ)),
-        (∀ u, ∀ v ∈ p, spinRep n u v ∈ p) → p = ⊥ ∨ p = ⊤) ∧
-      (∀ (W : Type) [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
-        (ρ : UqSl2Mod.QRep q W), ρ.IsSimple →
-        ∃ n : ℕ, ∃ ε : ℂ, ∃ hε : ε * ε = 1, (ε = 1 ∨ ε = -1) ∧ Module.finrank ℂ W = n + 1 ∧
-          ∃ φ : (Fin (n + 1) → ℂ) ≃ₗ[ℂ] W,
-            UqSl2Mod.QIntertwines (UqSl2Mod.V q n hε) ρ φ.toLinearMap) ∧
-      (∀ (n : ℕ) (ε : ℂ) (hε : ε * ε = 1), (UqSl2Mod.V q n hε).IsSimple) := by
-  refine ⟨?_, fun _ p hp => spinRep_irreducible p hp, (UqSl2Mod.spin_labels ℂ q hq).2.2⟩
-  intro W _ _ _ _ π hπ hirr
-  obtain ⟨n, ⟨T, hT⟩, hn⟩ := exists_iso_spinRep π hπ hirr
-  exact ⟨n, ⟨by rw [← T.finrank_eq, Module.finrank_fin_fun], T, hT⟩, fun m hm => hn m hm.2⟩
 
 end QOU.SU2
