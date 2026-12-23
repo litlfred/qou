@@ -2,14 +2,14 @@
 # qou-lat7
 $schema: bean/1.0.0
 title: 'Prove the A_n coordinator polynomial (every n) and Milnor 1982 Lemma 1 (every integer n) in Lean'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-22T23:15:01Z
-updated_at: 2026-12-23T01:22:43Z
+updated_at: 2026-12-23T03:05:14Z
 parent: qou-fpjy
 ---
 
@@ -18,3 +18,5 @@ Proved by thread "Clear stalled milestone items, part 1" (https://claude.ai/code
 2026-12-23: PR #17785 merged. Library entries relinked in PR #17825; close when it merges. Still open in the library: Conway-Sloane Theorem 2.6 and the transfer of Theorem 2.4 to a general lattice.
 
 2026-12-23: PR #17825 merged (54e4c14b5f39). Conway-Sloane Theorems 2.4 and 2.6 and the shell formula in dimension 3 are proved for general lattices on branch claude/conway-sloane-lattices-2026-12-23 (card out). Close this bean when that branch merges.
+
+2026-12-23: PR #17917 merged at 02:54:47Z (470e37c1eb68). Conway-Sloane Theorems 2.4 and 2.6 and the shell formula in dimension 3 are on main for general lattices. Done.
