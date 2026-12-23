@@ -146,6 +146,7 @@ theorem kzSymCorner_eq_pBlocks (c κ : ℂ)
     ((U.isUnit.map T).mul ((hw0.map (algebraMap ℂ (MatN 2 (len m k)))).map T))).1
   have hTUU : T Ui * T Uu = 1 := by rw [← map_mul, hUi, map_one]
   obtain ⟨v, hv, hli⟩ := exists_sorted_family (m := m) (k := k) ℂ
+    (mem_nonZeroDivisors_of_ne_zero (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)))
   rw [← toEnd_innerSym_pairRep] at hv
   have hv' : ∀ i, A (v i) ∈ LinearMap.range E := by
     intro i

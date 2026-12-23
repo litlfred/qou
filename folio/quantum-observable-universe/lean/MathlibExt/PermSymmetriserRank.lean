@@ -2,7 +2,8 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Algebra.CharZero.Defs
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import Mathlib.GroupTheory.Coset.Card
 import Mathlib.Data.Fintype.Card
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
@@ -12,8 +13,12 @@ import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 A finite group `G` acts on a finite set `X`, and so on functions `X → R` by `(g f)(x) = f(g⁻¹ x)`.
 The symmetriser `Σ_g g` sends the indicator of `x` to `y ↦ #{g : g⁻¹ y = x}`, which vanishes off the
-orbit of `x` and is `#Stab(x) ≠ 0` at `x`. So for points `T` in distinct orbits these images are
-linearly independent (`R` a domain of characteristic zero): **`card_le_finrank_range_symm`**.
+orbit of `x` and is `#Stab(x)` at `x`. So for points `T` in distinct orbits these images are
+linearly independent as soon as each `#Stab(x)` is a non-zero-divisor of `R`
+(**`linearIndependent_symm_single`**, over any commutative ring), hence
+**`card_le_finrank_range_symm`**. The condition is necessary: if `a · #Stab(x) = 0` with `a ≠ 0`,
+then `a` kills the image of `x`. It holds when `|G|` is a non-zero-divisor, since `#Stab(x)` divides
+`|G|` (`linearIndependent_symm_single_of_card`).
 -/
 
 namespace MathlibExt.PermSymm
@@ -41,18 +46,15 @@ theorem symm_single_apply (x y : X) :
   · simp [h, Pi.single_apply]
 
 /-- **The symmetrised points of distinct orbits are independent.** -/
-theorem linearIndependent_symm_single [IsDomain R] [CharZero R] (T : Finset X)
-    (hT : ∀ x ∈ T, ∀ y ∈ T, ∀ g : G, g • x = y → x = y) :
+theorem linearIndependent_symm_single (T : Finset X)
+    (hT : ∀ x ∈ T, ∀ y ∈ T, ∀ g : G, g • x = y → x = y)
+    (hstab : ∀ x ∈ T, ((Finset.univ.filter fun g : G => g⁻¹ • x = x).card : R) ∈ nonZeroDivisors R) :
     LinearIndependent R fun x : T => symm (R := R) (G := G) (X := X) (Pi.single x.1 1) := by
-  have hdiag : ∀ x : X,
-      ((Finset.univ.filter fun g : G => g⁻¹ • x = x).card : R) ≠ 0 := by
-    intro x
-    rw [Nat.cast_ne_zero, ← Nat.pos_iff_ne_zero, Finset.card_pos]
-    exact ⟨1, by simp⟩
   have hoff : ∀ x ∈ T, ∀ y ∈ T, x ≠ y →
       ((Finset.univ.filter fun g : G => g⁻¹ • y = x).card : R) = 0 := by
     intro x hx y hy hxy
-    rw [Nat.cast_eq_zero, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    suffices h : (Finset.univ.filter fun g : G => g⁻¹ • y = x).card = 0 by rw [h, Nat.cast_zero]
+    rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
     intro g _ hg
     exact hxy (hT x hx y hy g (by rw [← hg, smul_inv_smul]))
   rw [linearIndependent_iff']
@@ -63,16 +65,39 @@ theorem linearIndependent_symm_single [IsDomain R] [CharZero R] (T : Finset X)
   rw [Finset.sum_eq_single y (fun x _ hxy => by
     rw [hoff x.1 x.2 y.1 y.2 (fun h => hxy (Subtype.ext h)), mul_zero])
     (fun h => absurd hy h)] at h
-  exact (mul_eq_zero.mp h).resolve_right (hdiag y.1)
+  exact (mem_nonZeroDivisors_iff.mp (hstab y.1 y.2)).2 _ h
 
 /-- **Rank at least the number of orbits.** -/
-theorem card_le_finrank_range_symm [IsDomain R] [CharZero R] (T : Finset X)
-    (hT : ∀ x ∈ T, ∀ y ∈ T, ∀ g : G, g • x = y → x = y) :
+theorem card_le_finrank_range_symm [Nontrivial R] (T : Finset X)
+    (hT : ∀ x ∈ T, ∀ y ∈ T, ∀ g : G, g • x = y → x = y)
+    (hstab : ∀ x ∈ T, ((Finset.univ.filter fun g : G => g⁻¹ • x = x).card : R) ∈ nonZeroDivisors R) :
     T.card ≤ Module.finrank R (LinearMap.range (symm (R := R) (G := G) (X := X))) := by
   let v : T → LinearMap.range (symm (R := R) (G := G) (X := X)) := fun x =>
     ⟨symm (Pi.single x.1 1), LinearMap.mem_range_self _ _⟩
   have hli : LinearIndependent R v :=
-    LinearIndependent.of_comp (LinearMap.range _).subtype (linearIndependent_symm_single T hT)
+    LinearIndependent.of_comp (LinearMap.range _).subtype (linearIndependent_symm_single T hT hstab)
   simpa using hli.fintype_card_le_finrank
+
+/-- `#Stab(x)` divides `|G|`. -/
+theorem card_stab_dvd (x : X) :
+    (Finset.univ.filter fun g : G => g⁻¹ • x = x).card ∣ Fintype.card G := by
+  classical
+  have h : (Finset.univ.filter fun g : G => g⁻¹ • x = x) =
+      Finset.univ.filter fun g : G => g ∈ MulAction.stabilizer G x := by
+    ext g; simp only [Finset.mem_filter, Finset.mem_univ, true_and, MulAction.mem_stabilizer_iff]
+    exact ⟨fun h => (inv_smul_eq_iff.mp h).symm, fun h => inv_smul_eq_iff.mpr h.symm⟩
+  rw [h, ← Fintype.card_subtype]
+  have := Subgroup.card_subgroup_dvd_card (MulAction.stabilizer G x)
+  simpa [Nat.card_eq_fintype_card] using this
+
+/-- **Independent when `|G|` is a non-zero-divisor.** -/
+theorem linearIndependent_symm_single_of_card (T : Finset X)
+    (hT : ∀ x ∈ T, ∀ y ∈ T, ∀ g : G, g • x = y → x = y)
+    (hG : ((Fintype.card G : ℕ) : R) ∈ nonZeroDivisors R) :
+    LinearIndependent R fun x : T => symm (R := R) (G := G) (X := X) (Pi.single x.1 1) := by
+  refine linearIndependent_symm_single T hT fun x _ => ?_
+  obtain ⟨c, hc⟩ := card_stab_dvd (G := G) x
+  rw [hc, Nat.cast_mul] at hG
+  exact (mul_mem_nonZeroDivisors.mp hG).1
 
 end MathlibExt.PermSymm

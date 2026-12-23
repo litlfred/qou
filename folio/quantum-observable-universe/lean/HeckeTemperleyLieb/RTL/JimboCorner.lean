@@ -13,8 +13,8 @@ Jimbo's Temperley–Lieb generators `cupTL q qi` (`q qi = 1`, with `q^j − qi^j
 whose range contains as many linearly independent vectors as there are colourings sorted in
 every block, is `P`.
 
-The comparison is **`eq_of_le_of_linearIndependent`**, which holds for any module without zero
-divisors over a commutative ring: if `P E = E = E P`, `range E` holds `r` independent vectors and
+The comparison is **`eq_of_le_of_linearIndependent`**, which holds for any finitely generated
+module without zero divisors over a commutative ring: if `P E = E = E P`, `range E` holds `r` independent vectors and
 `range P` has rank at most `r`, then `E = P`. Otherwise `D = P − E` is a nonzero idempotent with
 `D E = 0`; a vector `d = D w ≠ 0` and the `r` vectors are independent (apply `D`: it fixes `d` and
 kills the rest, and `a d = 0` forces `a = 0`), so `range P` would hold `r + 1` of them.
@@ -22,8 +22,12 @@ kills the rest, and `a d = 0` forces `a = 0`), so `range P` would hold `r + 1` o
 Here `P E = E = E P` (`le_pBlocks`), the cups kill `P` (`kill_pBlocks`), and `rank P` is at most
 the number of sorted colourings (`finrank_range_le_card_sorted`).
 
-The domain hypothesis is what `a d = 0 ⇒ a = 0` needs: over `R = ℤ/6`, multiplication by `3` on
-`R` is an idempotent `D ≠ 0` with `2 · D = 0`, so the extra vector is not independent. No
+Without zero divisors in the module the comparison fails: over `R = ℤ/6` on `R²`, take
+`P = diag(1, 3)` and `E = diag(1, 0)`. Both are idempotent with `P E = E = E P`, `(1, 0)` is an
+independent vector in `range E`, and `range P ≅ R ⊕ 3R` has rank `1`; yet `E ≠ P`, because the
+extra vector `(0, 3)` is killed by `2`. Finite generation is needed too, or `finrank` is `0`. For
+`eq_pBlocks` the integral domain is what this proof uses, through the comparison; it is not
+known to be necessary (over a product of fields the result holds factor by factor). No
 characteristic hypothesis and no trace is used.
 -/
 
@@ -48,11 +52,14 @@ theorem inBlockGens_decomp {k : ℕ} {g : Fin n} (hg : g ∈ inBlockGens n k) :
   simp only [Nat.succ_eq_add_one] at this; omega
 
 /-- **Comparing idempotents by independent vectors.** -/
-theorem eq_of_le_of_linearIndependent {R M : Type*} [CommRing R] [Nontrivial R] [AddCommGroup M]
+theorem eq_of_le_of_linearIndependent {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [NoZeroSMulDivisors R M] [Module.Finite R M] {E P : Module.End R M}
     (hE : IsIdempotentElem E) (hP : IsIdempotentElem P) (hPE : P * E = E) (hEP : E * P = E)
     {r : ℕ} (v : Fin r → M) (hv : ∀ i, v i ∈ LinearMap.range E) (hli : LinearIndependent R v)
     (hr : Module.finrank R (LinearMap.range P) ≤ r) : E = P := by
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · haveI : Subsingleton M := Module.subsingleton R M
+    exact LinearMap.ext fun _ => Subsingleton.elim _ _
   by_contra hne
   set D := P - E with hD
   have hDi : IsIdempotentElem D := hE.sub_of_le hP hPE hEP

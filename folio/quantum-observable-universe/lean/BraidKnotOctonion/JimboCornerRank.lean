@@ -11,9 +11,10 @@ a sorted colouring is monotone on each block, and a colouring sorted in every bl
 one in its orbit under the in-block permutations (`KZHolonomy.General.comp_innerPerm_eq_of_monotone`).
 So **`exists_sorted_family`**: the symmetrised sorted colourings are linearly independent vectors
 in the range of the symmetriser of the in-block permutations
-(`MathlibExt.PermSymm.linearIndependent_symm_single`), over any domain of characteristic zero.
-Characteristic zero is needed: a colouring is fixed by `(k+1)!` permutations of a constant block,
-and that count must not vanish.
+(`MathlibExt.PermSymm.linearIndependent_symm_single_of_card`), over any commutative ring in which
+`(k+1)!` is a non-zero-divisor. That condition is also necessary: the colouring that is `0`
+everywhere is sorted and fixed by all `((k+1)!)^{m+1}` in-block permutations, so if
+`a · (k+1)! = 0` with `a ≠ 0` then `a` kills its symmetrisation.
 -/
 
 set_option autoImplicit false
@@ -81,8 +82,9 @@ theorem sorted_orbit :
   rw [blockSite_finProdFinEquiv, this]
 
 /-- **The block symmetriser has as many independent vectors in its range as there are sorted
-colourings**: the symmetrised sorted colourings, over any domain of characteristic zero. -/
-theorem exists_sorted_family (R : Type*) [CommRing R] [IsDomain R] [CharZero R] :
+colourings**: the symmetrised sorted colourings, wherever `(k+1)!` is a non-zero-divisor. -/
+theorem exists_sorted_family (R : Type*) [CommRing R]
+    (h : (((k + 1).factorial : ℕ) : R) ∈ nonZeroDivisors R) :
     letI := siteAction (d := 2) (blockSite m k)
     ∃ v : Fin (Finset.univ.filter fun c : Fin ((m + 1) * (k + 1)) → Fin 2 =>
         Sorted (inBlockGens ((m + 1) * k + m) k) c).card →
@@ -95,7 +97,8 @@ theorem exists_sorted_family (R : Type*) [CommRing R] [IsDomain R] [CharZero R] 
     Sorted (inBlockGens ((m + 1) * k + m) k) c
   exact ⟨fun i => MathlibExt.PermSymm.symm (Pi.single (T.equivFin.symm i : _) 1),
     fun i => LinearMap.mem_range_self _ _,
-    (MathlibExt.PermSymm.linearIndependent_symm_single T sorted_orbit).comp _
-      T.equivFin.symm.injective⟩
+    (MathlibExt.PermSymm.linearIndependent_symm_single_of_card T sorted_orbit (by
+      rw [Fintype.card_fun, Fintype.card_perm, Fintype.card_fin, Fintype.card_fin, Nat.cast_pow]
+      exact pow_mem h _)).comp _ T.equivFin.symm.injective⟩
 
 end QOU.Mass.KohnoAssemblyGL

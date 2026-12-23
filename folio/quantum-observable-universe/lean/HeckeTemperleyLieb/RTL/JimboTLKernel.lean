@@ -97,7 +97,9 @@ theorem eq_zero_of_cup_of_sorted {S : Finset (Fin n)} {f : V R n 2}
         have := posSum_swapAt h1 h0; omega), mul_zero]
 
 /-- **The rank bound.** An endomorphism that every cup in `S` kills on the left has range of
-dimension at most the number of sorted colourings. -/
+dimension at most the number of sorted colourings. Over any nontrivial commutative ring; the zero
+ring is left out because `Module.finrank` there follows Mathlib's cardinal convention rather than
+counting independent vectors. -/
 theorem finrank_range_le_card_sorted [Nontrivial R] {S : Finset (Fin n)} (P : Module.End R (V R n 2))
     (hP : ∀ k ∈ S, cup q qi k * P = 0) :
     Module.finrank R (LinearMap.range P) ≤ Fintype.card {c : ColorConfig n 2 // Sorted S c} := by
