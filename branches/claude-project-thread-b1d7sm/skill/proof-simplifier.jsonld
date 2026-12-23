@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/proof-simplifier.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-b1d7sm",
+    "sha": "8b828a00170704e9d9c4786bcd6f5e421897e826",
+    "pr": "claude/project-thread-b1d7sm",
+    "run": "51390466430"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/proof-simplifier",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "proof-simplifier",
+      "title": "Proof Simplifier (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `proof-simplifier` skill: find simplifications in clusters of 2 to 4 connected proofs. Holds only qou's validation commands and the wall between archimedean and categorical blocks.",
+      "instructionsPath": "skills/local/proof-simplifier.md",
+      "instructionLines": 35,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

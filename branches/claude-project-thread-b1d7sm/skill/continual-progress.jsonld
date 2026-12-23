@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/continual-progress.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-b1d7sm",
+    "sha": "8b828a00170704e9d9c4786bcd6f5e421897e826",
+    "pr": "claude/project-thread-b1d7sm",
+    "run": "51390466430"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/continual-progress",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "continual-progress",
+      "title": "Continual Progress (qou overlay)",
+      "description": "qou overlay of the cat-harness `continual-progress` skill: open the pull request at the first commit, push small steps and keep its checklist current. Holds only qou's links and its exception for math pull requests.",
+      "instructionsPath": "skills/local/continual-progress.md",
+      "instructionLines": 36,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/build-docs.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-b1d7sm",
+    "sha": "8b828a00170704e9d9c4786bcd6f5e421897e826",
+    "pr": "claude/project-thread-b1d7sm",
+    "run": "51390466430"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/build-docs",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "build-docs",
+      "title": "/build-docs (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `build-docs` skill: build the Lean HTML documentation (doc-gen4) locally. Holds only qou's paper, Lake target and pinned doc-gen4 revision.",
+      "instructionsPath": "skills/local/build-docs.md",
+      "instructionLines": 33,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
