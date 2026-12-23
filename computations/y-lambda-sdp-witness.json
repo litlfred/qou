@@ -98,5 +98,6 @@
   "markov_convention": "D",
   "markov_parameter_symbolic": "q**3/(q**2 + 1)",
   "scriptFile": "computations/regenerate_y_lambda_sdp_conventionD.py",
-  "partition_order": "descending-lex"
+  "partition_order": "descending-lex",
+  "q0Anchor": "muon"
 }
