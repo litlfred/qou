@@ -5,6 +5,7 @@ status: todo
 type: task
 tags:
     - cited-result
+    - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
 updated_at: 2026-12-23T17:55:33Z
@@ -29,3 +30,7 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 Not claimed. Finding from session https://claude.ai/code/session_01Qmmkt5rQBsdk5N7WYx8fWh: the statement cannot be proved for all inputs as it stands. `IdealTriangulatedCusped` and `DehnSurgery` take `vol`, `cs` and `lam` as free fields, tied to no geometry, so `∀ M X, NeumannTheorem1 M X` is false. Checked in Lean (standard axioms only): with no tetrahedra, no cusps and volume 1, the theorem forces 1 = 0. File: `/mnt/project-files/cited-results-biane-neumann/NeumannStatementCounterexample.lean`. That example is degenerate; it shows that the fields need definitions, and says nothing against Neumann's theorem.
 
 Before a proof can start, the volume, the Chern-Simons invariant (Meyerhoff's extension to cusped manifolds) and the complex length of the added geodesic need definitions, or the theorem needs hypotheses that tie the fields to them.
+
+### Statement to correct (2026-12-23, rule in round5/README.md)
+
+Free quantities in the Lean: `vol` and `cs` of the manifold, `vol`, `cs`, `lam` and `filled` of each surgery, and the set of surgeries. The source defines all of them from the geometry. Fix the statement first; a second reader then checks it against the source. Nobody has taken this on yet.

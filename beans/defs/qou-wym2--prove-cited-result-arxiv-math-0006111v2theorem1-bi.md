@@ -29,3 +29,10 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 Claimed by session https://claude.ai/code/session_01Qmmkt5rQBsdk5N7WYx8fWh. The theorem is already proved on main: `bianeTheorem1 : BianeTheorem1` in `QOU/Transcendental/Observations/BianeConcentration/MomentsConcentrate.lean` (PR #17653, merged 2026-12-22, 880bf95098). Compiled here from the sources on main: no error, axioms propext, Classical.choice, Quot.sound.
 
 The audit says "stated" because the theorem's doc comment lacks the `Cited result:` line. With that line added, `cited-result-audit.py` reports **proved** (run on main plus the patch). The patch is `/mnt/project-files/cited-results-biane-neumann/biane-links.patch`, comments only, passed to lane 3 for its branch claude/lane3-cited-links-1798047062. Close this when that lands.
+
+### Statement check against the source (2026-12-23, rule in round5/README.md)
+
+Read against Biane, arXiv math/0006111v2, Definition 1.3 and pp. 2 to 4. **No free quantities**: the diagram's character, the length, the moments, the class F and the weights p are all defined in Lean, and c, n, δ, q, ψ are quantified as in the paper. Three differences in form:
+- c is indexed from 0, not 1. Taking c 0 = 1 gives the paper's class for l ≥ 1.
+- p is any expansion of ψ in characters with nonnegative weights of sum 1, where the paper takes the one from Fourier analysis.
+- The transition measure is defined by Kerov's product formula, not by the paper's equation (1.1). I did not find a Lean proof that the two agree. This one matters for Theorem 1, whose moments use it.
