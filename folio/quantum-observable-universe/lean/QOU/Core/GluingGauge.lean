@@ -3,8 +3,8 @@ import QOU.Core.IdealGluingCycles
 /-!
 # Change of placement of a gluing
 
-Let `pair` be face pairings of a connected gluing with values in a group. Move the tetrahedron `i` by
-`g i`; then the pairing of the face `(i, k)` becomes `g j * pair i k * (g i)⁻¹`, where `j` is the
+Let `pair` be face pairings of a connected gluing with values in a group. Move the tetrahedron
+`i` by `g i`; then the pairing of the face `(i, k)` becomes `g j * pair i k * (g i)⁻¹`, where `j` is the
 tetrahedron across the face. If `g i` is the holonomy of a path from `i₀` to `i`, then every
 tetrahedron is reached from `i₀` with holonomy `1`, and every new pairing is the holonomy of a loop
 at `i₀`.

@@ -212,8 +212,8 @@ theorem exists_pairingSigns (h : G.WellFormed) (hr : NoReversedEdge G)
       have m1 : (lam j l' b' : R) * lam j b' a' * lam j a' l' =
           (e i k l * e i k b * lam j l' b') * (e i k b * e i k a * lam j b' a') *
             (e i k a * e i k l * lam j a' l') := by
-        linear_combination -(lam j l' b' : R) * lam j b' a' * lam j a' l' * (d1 + e i k l * e i k l *
-          (d2 + e i k a * e i k a * d3))
+        linear_combination -(lam j l' b' : R) * lam j b' a' * lam j a' l' *
+          (d1 + e i k l * e i k l * (d2 + e i k a * e i k a * d3))
       rw [c1, c2, c3] at m1
       linear_combination b1 + m1 + b2 - (s (i, k) : R) ^ 2 * a4
     obtain ⟨u, hu⟩ := exists_signUnit (w := s (G.partner i k) * (I * s (i, k))⁻¹) (by

@@ -131,7 +131,8 @@ theorem exists_intertwiner {M M' : S → S} (hM : ∀ x, M (M x) = x) (hM' : ∀
           <;> simp_all
     refine ⟨⟨f, f, ff, ff⟩, fM, fz, ?_⟩
     rw [sign_eq_prod_of_comm hM hz _ fM]
-    refine Finset.prod_bij' (i := fun x hx => ⟨M x, (hZ x).2 ((hz1 x).1 (Finset.mem_filter.1 hx).2)⟩)
+    refine Finset.prod_bij'
+      (i := fun x hx => ⟨M x, (hZ x).2 ((hz1 x).1 (Finset.mem_filter.1 hx).2)⟩)
       (j := fun x _ => M x.1) (fun _ _ => Finset.mem_univ _) (fun x _ => ?_) (fun x _ => hM x)
       (fun x _ => Subtype.ext (hM x.1)) fun x _ => ?_
     · rw [Finset.mem_filter, hz1, hZ, not_not]
