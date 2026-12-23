@@ -1980,6 +1980,7 @@ import QOU.Core.AngledGluingPotential
 import QOU.Core.AngledGluingScaling
 import QOU.Core.AngledGluingCorner
 import QOU.Core.LinkFrame
+import QOU.Core.GluingGauge
 import QOU.Core.IdealGluingCycles
 import QOU.Core.IdealGluingFree
 import QOU.Core.TetFaceCorners
@@ -9540,6 +9541,10 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Rotation
 import QOU.Transcendental.HyperbolicVolume.Angled.Statement
 import QOU.Transcendental.HyperbolicVolume.Angled.VolumeMaximization
 import QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves
+import QOU.Transcendental.HyperbolicVolume.Angled.Converse
+import QOU.Transcendental.HyperbolicVolume.Angled.Horospheres
+import QOU.Transcendental.HyperbolicVolume.Angled.ExpHolonomy
+import QOU.Transcendental.HyperbolicVolume.Angled.SideRatio
 import QOU.Transcendental.HyperbolicVolume.Angled.VertexBracket
 import QOU.Transcendental.HyperbolicVolume.Angled.LogShape
 import QOU.Transcendental.HyperbolicVolume.Angled.VertexCount
