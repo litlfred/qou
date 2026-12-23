@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-23T15:05:36Z
+updated_at: 2026-12-23T15:58:49Z
 parent: qou-n4r9
 ---
 
@@ -76,3 +76,5 @@ P2 first piece done: folio-assistant-sci #352 and folio-assistant-core #1007 mer
 P2, audit and QA tools: folio-assistant-core #1009, folio-assistant-sci #354, folio-assistant-core #1011 merged (owner card 2026-12-23 14:22Z "Merge all three in order"): the 12 paper-only tools live in folio-assistant-sci, and addPipelineDir lets them find the 10 scripts that had moved there. Follow-up open: cat-harness-tools #2732, folio-assistant-core #1013, folio-assistant-sci #356 (merge in that order; owner card open). Left in P2: RENDER_TARGETS.paper, content_build in core validate.ts, build.ts reached by path, a tools/ declaration in sci; then P5, Q2, Q4 (owner D4).
 
 Next P2 piece ready locally (patches lane-R5-N4-pending/{sci,core}-build-tool.patch; push after core #1013 and sci #356 merge; needs an owner card to merge). content_build moves from core to the sci paper adapter; it pointed at folio/pipeline/build.ts, which no longer exists, so it failed on every paper. Also: resolveLeanFile re-read the whole Lean tree for each block; now it indexes the tree once. Main paper LaTeX generation 3 min 4 s to 58 s; same file found for all 2,059 distinct Lean names qou refers to.
+
+Merged on the owner tap of 15:56Z: tools #2732 (de94e8dc), core #1013 (b5ac7202), sci #356 (3edc5d1b). Next piece open: sci #360 then core #1017 (content_build, one-pass Lean lookup, general skills for qou-ah50). Main paper LaTeX: 58 s complete; the old lookup had taken 3 min 4 s when it stopped before the last chapters.
