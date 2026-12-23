@@ -241,7 +241,7 @@ With `HeckeConditionalExpectation` and `HeckeMarkovExpectation` re-pointed at
 fields, so both classes are now inhabited at this rung. -/
 
 /-- **`HeckeConditionalExpectation`, instantiated** for `H₂ ⊂ H₃`. -/
-instance heckeConditionalExpectation_H2_H3 (q z : R) :
+instance heckeConditionalExpectation_H2_H3 (q : Rˣ) (z : R) :
     HeckeConditionalExpectation R q 3 (H2A R (q - (↑q⁻¹ : R))) (H3A R (q - (↑q⁻¹ : R)))
       (gen (q - (↑q⁻¹ : R))) (H2A.iotaAlg (h := q - (↑q⁻¹ : R))) (epsLin (q - (↑q⁻¹ : R)) z) where
   retract := epsLin_retract (q - (↑q⁻¹ : R)) z
@@ -249,7 +249,7 @@ instance heckeConditionalExpectation_H2_H3 (q z : R) :
 
 /-- **`HeckeMarkovExpectation`, instantiated** for `H₂ ⊂ H₃` at the coset
 generator `σ₁`, with the Ocneanu scalar `z`. -/
-instance heckeMarkovExpectation_H2_H3 (q z : R) :
+instance heckeMarkovExpectation_H2_H3 (q : Rˣ) (z : R) :
     HeckeMarkovExpectation R q 3 (H2A R (q - (↑q⁻¹ : R))) (H3A R (q - (↑q⁻¹ : R)))
       (gen (q - (↑q⁻¹ : R))) (H2A.iotaAlg (h := q - (↑q⁻¹ : R))) (epsLin (q - (↑q⁻¹ : R)) z) 1 z where
   markov b c := by simpa [gen] using epsLin_markov (q - (↑q⁻¹ : R)) z b c
@@ -261,7 +261,7 @@ quietly breaks resolution for any one of them fails here.
 
 What this does NOT say: nothing about general `n`. Every component is fixed at
 rank 3, and `WenzlTowerStep` is not among them. -/
-theorem tower_classes_inhabited_H2_H3 (q z : R) :
+theorem tower_classes_inhabited_H2_H3 (q : Rˣ) (z : R) :
     HeckeBraidedPresentationOfRank q 3 (H3A R (q - (↑q⁻¹ : R))) (gen (q - (↑q⁻¹ : R)))
       ∧ HeckeCosetSpanning R q 3 (H2A R (q - (↑q⁻¹ : R))) (H3A R (q - (↑q⁻¹ : R)))
           (gen (q - (↑q⁻¹ : R))) (H2A.iotaAlg (h := q - (↑q⁻¹ : R))) 1
@@ -297,14 +297,15 @@ discarded; the conclusion is `isSemisimpleRing_H3A`.
 Stated as a theorem taking the genericity conditions explicitly rather than as an
 `instance`, for two reasons: `isSemisimpleRing_H3A` needs them, and an instance
 would invite instance search to present a trivial discharge as though it were the
-ascent. The base is a field here because the conclusion is semisimplicity of the algebra, which
-already fails for `H₁ = R` over a ring `R` that is not semisimple. -/
-theorem wenzlTowerStep_H2_H3_trivial {K : Type*} [Field K] (q : Kˣ)
-    (h2 : (q : K) ^ 2 + 1 ≠ 0) (h3 : (q : K) ^ 4 + (q : K) ^ 2 + 1 ≠ 0) (trn1 : H3A K (q - (↑q⁻¹ : K)) → K) :
+ascent. The base ring is semisimple because it is a factor of `H₃(q)`. -/
+theorem wenzlTowerStep_H2_H3_trivial {K : Type*} [CommRing K] [IsSemisimpleRing K]
+    (q : Kˣ) (h2 : IsUnit ((q : K) ^ 2 + 1)) (h3 : IsUnit ((q : K) ^ 4 + (q : K) ^ 2 + 1))
+    (trn1 : H3A K (q - (↑q⁻¹ : K)) → K) :
     WenzlTowerStep K q 3 (H2A K (q - (↑q⁻¹ : K))) (H3A K (q - (↑q⁻¹ : K)))
       (gen (q - (↑q⁻¹ : K))) (H2A.iotaAlg (h := q - (↑q⁻¹ : K))) trn1 where
   semisimple_ascend _ _ := by
-    simpa using isSemisimpleRing_H3A (q : K) q.ne_zero h2 h3
+    have h := isSemisimpleRing_H3A (q : K) q.isUnit h2 h3
+    rwa [Ring.inverse_unit] at h
 
 /-! ## `WenzlTowerStep` at GENERAL rank, for the regular trace
 
@@ -354,7 +355,7 @@ Contrast `wenzlTowerStep_H2_H3_trivial`, which discards BOTH hypotheses and
 therefore carries no content. Here the nondegeneracy hypothesis does the work. -/
 theorem wenzlTowerStep_regTrace {rank : ℕ}
     {Hn Hn1 : Type*} [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
-    [FiniteDimensional R Hn1]
+    [IsArtinianRing R] [IsReduced R] [Module.Finite R Hn1]
     (q : Rˣ) (σn1 : ℕ → Hn1) [HeckeBraidedPresentationOfRank q rank Hn1 σn1]
     (ι : Hn →ₐ[R] Hn1) :
     WenzlTowerStep R q rank Hn Hn1 σn1 ι

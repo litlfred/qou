@@ -165,7 +165,7 @@ theorem photon_mul_photon_ne_smul_T_longest [IsReduced K] (φ ψ : Colour K) (c 
       = c • (σ K ((t : K) ^ 2) 2 0 * σ K ((t : K) ^ 2) 2 1 * σ K ((t : K) ^ 2) 2 0)) :
     c = 0 := by
   have hlong : σ K ((t : K) ^ 2) 2 0 * σ K ((t : K) ^ 2) 2 1 * σ K ((t : K) ^ 2) 2 0
-      = (t * t * t) • (sg t 0 * sg t 1 * sg t 0) := by
+      = ((t : K) * t * t) • (sg t 0 * sg t 1 * sg t 0) := by
     simp only [sg, smul_mul_smul_comm, smul_smul]
     have e := t.mul_inv
     rw [show t * t * t * ((↑t⁻¹ : K) * (↑t⁻¹ : K) * (↑t⁻¹ : K)) = 1 by
