@@ -3363,6 +3363,7 @@ import BraidKnotOctonion.Topology.PL.Braiding.BridgeEmpty
 import BraidKnotOctonion.Topology.PL.Braiding.BridgeRotate
 import BraidKnotOctonion.Topology.PL.Braiding.BridgeRelabel
 import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgePhaseIsotopy
+import QOU.Transcendental.BraidKnotOctonion.Braiding.BridgeAngularIsotopy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.CanonicalMuLtMirror
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.ChiralSignCanonical

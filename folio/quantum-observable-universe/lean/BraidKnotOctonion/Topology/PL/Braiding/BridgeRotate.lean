@@ -29,6 +29,7 @@ polygon started `j` vertices later. The two closures are one relabelling apart.
 * `Bridge.deltaEquiv_passClosure_rotV` — **re-starting every pass `j < M` vertices later gives
   a Δ-equivalent closure.**
 * `Bridge.deltaEquiv_passClosure_of_lt` — the closure depends only on the vertices `k < M`.
+* `Bridge.passInjective_of_lt` — so does injectivity of the pieces.
 
 Ring arithmetic and the order only. No `sorry`, no axiom, no empirical input.
 -/
@@ -70,6 +71,20 @@ theorem deltaEquiv_passClosure_of_lt (M : ℕ) (hM : 3 ≤ M) (σ : Equiv.Perm (
   refine passComp_eq_rotateBy M hM σ σ V W _ _ rfl 0 fun i hi => ?_
   rw [Nat.add_zero, Nat.mod_eq_of_lt hi]
   exact (hVW _ _ (Nat.mod_lt _ (by omega))).symm
+
+/-- **Injectivity depends only on the vertices `k < M`.** -/
+theorem passInjective_of_lt (M : ℕ) (hM : 0 < M) (σ : Equiv.Perm (Fin n))
+    {V W : Fin n → ℕ → E} (hVW : ∀ p k, k < M → V p k = W p k) (h : PassInjective M σ V) :
+    PassInjective M σ W := by
+  have hp : ∀ p k u, k < M → passPiece M σ W p k u = passPiece M σ V p k u := by
+    intro p k u hk
+    unfold passPiece passNext
+    split_ifs with h1
+    · rw [hVW p k hk, hVW p (k + 1) h1]
+    · rw [hVW p k hk, hVW (σ p) 0 hM]
+  intro p p' k k' u u' hk hk' hu hu' he
+  rw [hp p k u hk, hp p' k' u' hk'] at he
+  exact h _ _ _ _ _ _ hk hk' hu hu' he
 
 /-- **The passes started `j` vertices later.** -/
 def rotV (M j : ℕ) (σ : Equiv.Perm (Fin n)) (V : Fin n → ℕ → E) (p : Fin n) (k : ℕ) : E :=
