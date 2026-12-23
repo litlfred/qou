@@ -38,7 +38,7 @@ theorem vol_preimage_vecHomeo {A : Set (Fin 3 → ℝ)} (hA : MeasurableSet A) :
   have hB : MeasurableSet (n ⁻¹' A) := hn hA
   have hmA : m ⁻¹' (n ⁻¹' A) = A := by ext p; simp only [mem_preimage, hnm]
   have h1 : H3.vol ((fun p => (vecHomeo p).1) ⁻¹' A) ≤ H3.coordVol (n ⁻¹' A) := by
-    rw [H3.vol, H3.measurableEmbedding_coords.comap_apply]
+    rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply]
     refine measure_mono ?_
     rintro _ ⟨p, hp, rfl⟩
     exact hp

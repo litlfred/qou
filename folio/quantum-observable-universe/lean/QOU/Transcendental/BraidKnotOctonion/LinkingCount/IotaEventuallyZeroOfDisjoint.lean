@@ -39,7 +39,7 @@ theorem iota_eventually_zero_of_disjoint {X : Type*} [TopologicalSpace X]
     near hb (subset_convexHull ℝ {a t₀, b t₀, c t₀} (Set.mem_insert_of_mem _ (Set.mem_insert _ _))),
     near hc (subset_convexHull ℝ {a t₀, b t₀, c t₀}
       (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))] with t h1 h2 h3 h4 h5
-  apply iota_eq_zero_of_disjoint
+  refine iota_eq_zero_of_disjoint (fun _ hx => hx.ne'.isUnit) ?_
   have key := disjoint_hulls_of_near (convex_segment _ _) (convex_convexHull ℝ _) hd
     (s := {p t, q t}) (t := {a t, b t, c t}) (pair_sub h1 h2) (triple_sub h3 h4 h5)
   rwa [convexHull_pair] at key
