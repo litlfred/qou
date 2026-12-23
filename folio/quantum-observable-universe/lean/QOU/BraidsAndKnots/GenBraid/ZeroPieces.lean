@@ -3,8 +3,9 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.ZeroStretchCont
+import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
 import QOU.BraidsAndKnots.GenBraid.WordSlab
-import BraidKnotOctonion.PLCollinear
+import BraidKnotOctonion.Topology.PL.InsertAll
 import BraidKnotOctonion.Topology.PL.MoveVertexAt
 
 set_option autoImplicit false
@@ -14,15 +15,13 @@ set_option autoImplicit false
 
 A braid with no pieces (the braid of the empty word) is closed by nested squares, one at each
 level. Its closure is Δ-equivalent to the closure of any braid whose strands stay at their levels,
-whatever its number of pieces: insert a corner on the bottom of each square, stretch the squares to
+whatever its number of pieces: insert a corner on the bottom of each square (`PolygonalLink.deltaEquiv_insertAll`), stretch the squares to
 the right (`GeomBraid.deltaEquiv_sLink`), and read the stretched squares as the closure of a braid
 with one piece. So repeating a breakpoint (`GenBraid.deltaEquiv_stutter`) needs no piece to repeat
 it on (`GenBraid.deltaEquiv_stutter_all`).
 
 ## What is a THEOREM here
 
-* `PolygonalLink.deltaEquiv_insertAll` — a collinear corner can be put on the closing edge of every
-  component at once.
 * `GenBraid.distinct_of_const` — strands that stay at their levels never meet.
 * `GenBraid.deltaEquiv_zero` — **the closure of a braid with no pieces is the closure of any braid
   whose strands stay at their levels.**
@@ -35,39 +34,6 @@ No `sorry`, no axiom, no empirical input.
 namespace QOU.MathlibExt.PL
 
 open Set
-
-namespace PolygonalLink
-
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
-
-/-- **A collinear corner on the closing edge of every component.** -/
-theorem deltaEquiv_insertAll (L : PolygonalLink ℝ E) (c : Fin L.k → E)
-    (hc : ∀ i, c i ∈ openSegment ℝ ((L.comp i).v (Fin.last _)) ((L.comp i).v 0)) :
-    ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧ ∃ hk : L.k = L'.k,
-      ∀ i, L'.comp (Fin.cast hk i) = (L.comp i).subdivideLast (c i) := by
-  have key : ∀ S : Finset (Fin L.k), ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
-      ∃ hk : L.k = L'.k, ∀ i, L'.comp (Fin.cast hk i) =
-        if i ∈ S then (L.comp i).subdivideLast (c i) else L.comp i := by
-    intro S
-    induction S using Finset.induction_on with
-    | empty => exact ⟨L, Relation.EqvGen.refl _, rfl, fun i => by simp⟩
-    | insert a S ha ih =>
-      obtain ⟨L', hd, hk, hc'⟩ := ih
-      have hca : c a ∈ openSegment ℝ ((L'.comp (Fin.cast hk a)).v (Fin.last _))
-          ((L'.comp (Fin.cast hk a)).v 0) := by
-        rw [hc', if_neg ha]; exact hc a
-      refine ⟨L'.insertCollinear (Fin.cast hk a) (c a) hca,
-        Relation.EqvGen.trans _ _ _ hd (L'.deltaEquiv_insertCollinear _ _ hca), hk, fun i => ?_⟩
-      rw [insertCollinear_comp]
-      by_cases hi : i = a
-      · subst hi
-        rw [Function.update_self, hc', if_neg ha, if_pos (Finset.mem_insert_self _ _)]
-      · rw [Function.update_of_ne (fun e => hi (Fin.cast_injective hk e)), hc']
-        simp [Finset.mem_insert, hi]
-  obtain ⟨L', hd, hk, hc'⟩ := key Finset.univ
-  exact ⟨L', hd, hk, fun i => by rw [hc', if_pos (Finset.mem_univ _)]⟩
-
-end PolygonalLink
 
 namespace GenBraid
 
@@ -154,7 +120,7 @@ theorem deltaEquiv_zero_sq0 (hB : B.Distinct) : DeltaEquiv (B.genClosure hB) (sq
     · rw [sub_pos, div_lt_one hA0]; exact hA
     · have hAne : compLvl B.perm a ≠ 0 := hA0.ne'
       funext i
-      fin_cases i <;> simp [c, sVerts, sRect, hAdef, hAne] <;> (try field_simp) <;> (try ring)
+      fin_cases i <;> simp [c, sVerts, sRect, hAdef, hAne] <;> (try simp only [div_eq_mul_inv]) <;> (try ring_nf) <;> (try simp [hAne]) <;> (try ring)
   obtain ⟨L', hd, hk, hc'⟩ := PolygonalLink.deltaEquiv_insertAll L c hc
   refine Relation.EqvGen.trans _ _ _ hd (Relation.EqvGen.rel _ _ (Move.relabel L' (sq0 B.perm)
     (finCongr hk.symm) (fun _ => 0) fun i => ?_))
@@ -257,6 +223,21 @@ theorem deltaEquiv_one_sq1 (B : GenBraid n 1) (hB : B.Distinct)
     interval_cases j <;> simp [sVerts, sRect, closureRect, compLvl] <;> ring_nf
 
 end One
+
+/-- **Stretching the closing squares is a Δ-equivalence.** The vertices at stretch `t m` move
+continuously (`GeomBraid.sVerts_continuous`) and form a link at every `t ∈ [0, 1]`. -/
+theorem _root_.QOU.MathlibExt.PL.GeomBraid.deltaEquiv_sLink {k : ℕ} (A : Fin k → ℝ)
+    (hA : Function.Injective A) {e : ℝ} (he : 0 < e) (heA : ∀ i, e < A i) {m : ℝ} (hm : 0 ≤ m) :
+    DeltaEquiv (sLink A hA le_rfl he heA) (sLink A hA hm he heA) := by
+  have hnn : ∀ t : unitInterval, 0 ≤ t.1 * m := fun t => mul_nonneg t.2.1 hm
+  refine PolygonalLink.deltaEquiv_of_preconnected (N := fun _ : Fin k => 3)
+    (fun t i => sVerts (t.1 * m) e (A i)) (fun i => sVerts_continuous m e (A i))
+    (fun t => ⟨sLink A hA (hnn t) he heA, rfl, fun _ => rfl⟩) 0 1
+    ⟨rfl, fun i => ?_⟩ ⟨rfl, fun i => ?_⟩
+  · show polyOf ℝ (sVerts 0 e (A i)) = polyOf ℝ (sVerts ((0 : unitInterval).1 * m) e (A i))
+    simp
+  · show polyOf ℝ (sVerts m e (A i)) = polyOf ℝ (sVerts ((1 : unitInterval).1 * m) e (A i))
+    simp
 
 /-- **The closure of a braid with no pieces is the closure of any one-piece braid whose strands
 stay at their levels.** -/
