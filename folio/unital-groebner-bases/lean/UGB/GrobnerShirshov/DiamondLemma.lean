@@ -1092,4 +1092,13 @@ theorem isGrobnerShirshovBasis_iff_compositionsTrivial
   ⟨CompositionsTrivial.of_isGrobnerShirshovBasis,
     fun ht => isGrobnerShirshovBasis_of_compositionsTrivial ht hlc⟩
 
+/-- **The diamond lemma** (`prop:gs-diamond-lemma`). With unit leading coefficients over a
+    commutative ring: a set of rules is a Gröbner–Shirshov basis exactly when every
+    composition is trivial modulo its word, and then every element has a unique
+    normal form, up to `CoeffEq`. -/
+theorem diamond_lemma (hlc : ∀ r ∈ sys.rules, IsUnit (r.lc ord)) :
+    (IsGrobnerShirshovBasis G k ord sys ↔ CompositionsTrivial ord sys) ∧
+      (IsGrobnerShirshovBasis G k ord sys → ∀ f : AlgElement G k, RU ord sys f) :=
+  ⟨isGrobnerShirshovBasis_iff_compositionsTrivial hlc, fun h f => reductionUnique ord sys h hlc f⟩
+
 end UGB.GrobnerShirshov.Diamond
