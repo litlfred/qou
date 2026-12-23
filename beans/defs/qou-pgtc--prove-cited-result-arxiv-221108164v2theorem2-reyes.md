@@ -27,3 +27,5 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 2026-12-23 17:40Z: claimed by the thread "Prove hydrogen spectrum is complete" (branch claude/project-thread-5b6um8).
 
 2026-12-23: ReyesCaroccaThm2 as stated leaves the dimensions l(nP) free and is false for some choice, given a genus 3 surface with an orbit of 24 points (not_reyesCaroccaThm2). The theorem itself is open and needs l(nP) defined by meromorphic functions. Pull request waits on the owner's card. Files: /mnt/project-files/cited-geometry-2026-12-23/.
+
+2026-12-23: statement to correct. A corrected statement with every quantity defined is drafted in /mnt/project-files/cited-geometry-2026-12-23/corrected-statements/ and needs a second reader before a proof starts. The proofs so far are in https://github.com/litlfred/qou/pull/18486 (issue 18485).
