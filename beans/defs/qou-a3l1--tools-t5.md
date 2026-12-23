@@ -9,7 +9,7 @@ tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:42Z
-updated_at: 2026-12-23T03:45:45Z
+updated_at: 2026-12-23T04:05:34Z
 parent: qou-k3er
 ---
 
@@ -104,3 +104,6 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 
 ## 2026-12-23 — claimed (thread "Clear the stabilization platform chores")
 Stale again on main. Doing the qou side: refresh, coverage check, producer-to-witness edge check.
+
+## 2026-12-23 — qou side ready, PR waits for #17891 (one branch per thread)
+Patch: /mnt/project-files/milestone-drain-2026-12-22/patches/qou-a3l1-producer-tools.patch. 202 of 557 script-witness pairs credited a script that only reads the witness; the generator now uses the scriptFile the witness records. 429 scripts; 1 no longer in the tree (q_beta_predicted.py), 20 write no witness a block names. KG check, 14 ratchets and paper-preflight pass.
