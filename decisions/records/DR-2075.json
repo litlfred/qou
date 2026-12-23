@@ -55,7 +55,7 @@
       "note": "from owner-rulings.md line 1892"
     }
   ],
-  "summary": "Add the commutative ring proofs of the algebra under the helicity and linking theorems, keep the analytic files whole, and merge when the checks pass",
+  "summary": "Add the commutative ring proofs under the helicity and linking theorems",
   "createdAt": "2026-12-23",
   "priority": "medium",
   "origin": "human",
