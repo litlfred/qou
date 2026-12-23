@@ -55,5 +55,17 @@ export default chapter({
         "pbw-corollary-proof",
       ],
     }),
+    section({
+      title: "Unital Gröbner Bases in h-adically Complete Algebras",
+      label: "sec:ugb-hadic",
+      blocks: [
+        "hadic-intro",
+        "hadic-setting",
+        "hadic-topological-basis",
+        "hadic-topological-basis-proof",
+        "hadic-groebner",
+        "hadic-groebner-proof",
+      ],
+    }),
   ],
 });

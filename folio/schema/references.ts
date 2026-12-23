@@ -764,6 +764,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Bergman 1978 ──────────────────────────────────────────────
   { id: "bergman1978" },
+  { id: "hellstrom2007diamond" },
+  { id: "chenaviercluzeaumussonleymarie2024" },
 
   // ── Faddeev 1994 ──────────────────────────────────────────────
   { id: "faddeev1994" },

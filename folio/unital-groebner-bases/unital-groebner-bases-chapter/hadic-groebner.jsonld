@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/thm-ugb-hadic-groebner",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:ugb-hadic-groebner",
+  "kind": "theorem",
+  "title": "Theorem (unital Gröbner bases in h-adically complete algebras)",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/def-ugb-hadic-setting",
+    "papers/unital-groebner-bases/blocks/lem-ugb-adic-topological-basis",
+    "papers/unital-groebner-bases/blocks/def-unital",
+    "papers/unital-groebner-bases/blocks/def-groebner-basis",
+    "papers/unital-groebner-bases/blocks/def-s-polynomial",
+    "papers/unital-groebner-bases/blocks/thm-buchberger"
+  ],
+  "proofs": [
+    "papers/unital-groebner-bases/blocks/prf-ugb-hadic-groebner"
+  ],
+  "cites": [
+    "references/hellstrom2007diamond",
+    "references/bergman1978"
+  ],
+  "tags": [
+    "groebner-basis",
+    "buchberger",
+    "h-adic",
+    "completion",
+    "deformation",
+    "diamond-lemma"
+  ],
+  "leanRef": "ugb:UGB.Adic.hAdicNormalEquiv",
+  "text": "hadic-groebner.md",
+  "meta": {
+    "formalStatus": "proved"
+  },
+  "provenance": "authored"
+}

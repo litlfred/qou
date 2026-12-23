@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/prf-ugb-hadic-groebner",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ugb-hadic-groebner",
+  "kind": "proof",
+  "title": "Proof of the h-adic theorem",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/thm-ugb-hadic-groebner",
+    "papers/unital-groebner-bases/blocks/lem-ugb-adic-topological-basis",
+    "papers/unital-groebner-bases/blocks/thm-buchberger",
+    "papers/unital-groebner-bases/blocks/def-division-algorithm"
+  ],
+  "leanRef": "ugb:UGB.Adic.hAdicNormalEquiv",
+  "leanVerified": true,
+  "text": "hadic-groebner-proof.md",
+  "provenance": "authored"
+}

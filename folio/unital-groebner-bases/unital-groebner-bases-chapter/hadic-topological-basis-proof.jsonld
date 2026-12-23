@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/prf-ugb-adic-topological-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ugb-adic-topological-basis",
+  "kind": "proof",
+  "title": "Proof of the lifting lemma",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/lem-ugb-adic-topological-basis"
+  ],
+  "leanRef": "ugb:AdicCompletion.equivOfForallBijective",
+  "leanVerified": true,
+  "text": "hadic-topological-basis-proof.md",
+  "provenance": "authored"
+}

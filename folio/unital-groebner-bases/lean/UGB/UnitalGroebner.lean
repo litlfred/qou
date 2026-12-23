@@ -6,3 +6,8 @@ import UGB.UnitalGroebner.NormalFormsRing
 import UGB.UnitalGroebner.Buchberger
 import UGB.UnitalGroebner.BuchbergerConverse
 import UGB.UnitalGroebner.GeneratorChoice
+import UGB.UnitalGroebner.Adic.TopologicalBasis
+import UGB.UnitalGroebner.Adic.NormalWords
+import UGB.UnitalGroebner.Adic.ClosedIdeal
+import UGB.UnitalGroebner.Adic.Buchberger
+import UGB.UnitalGroebner.Adic.Example
