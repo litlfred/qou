@@ -2,11 +2,11 @@
 # qou-pbr9
 $schema: bean/1.0.0
 title: 'Nine probes import _path_bridge before computations/ is on sys.path, so they exit 1 when run directly'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-21T22:21:22Z
-updated_at: 2026-12-23T03:31:57Z
+updated_at: 2026-12-23T04:41:16Z
 parent: qou-5vkl
 ---
 
@@ -42,3 +42,7 @@ Taking the remaining item: `computations/probes/forward_vs_average_step/tables.p
 ## 2026-12-23 — last piece in PR #17962
 
 `forward_vs_average_step/tables.py` now starts: the bridge import moved above `codata_constants`, as in the other probes. It runs to exit 0. Its numbers have moved since `tables_out.txt` was written (for example, m_ruled forward/scored mean |err| is 0.59648% now against 0.60781%), so the output is not refreshed; the new run is in /mnt/project-files/milestone-drain-2026-12-22/forward-vs-average-step-tables-2026-12-23.txt. Close once #17962 merges.
+
+## 2026-12-23 — completed
+
+PR #17962 merged 2026-12-23T04:27:02Z as a94b53f5a2: computations/probes/forward_vs_average_step/tables.py runs to exit 0 (import order fixed); tables_out.txt not refreshed because its numbers moved (moved-values procedure).

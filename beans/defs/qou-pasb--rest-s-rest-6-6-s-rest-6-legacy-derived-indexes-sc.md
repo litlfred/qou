@@ -2,7 +2,7 @@
 # qou-pasb
 $schema: bean/1.0.0
 title: '[REST S-REST-6] Legacy derived indexes'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - rest
     - needs-owner
 created_at: 2026-10-04T16:36:00Z
-updated_at: 2026-12-23T03:29:09Z
+updated_at: 2026-12-23T04:41:16Z
 parent: qou-5lsb
 ---
 
@@ -43,3 +43,7 @@ PR #17380 merged: the two legacy .tex compilations are in the bin. Owner card 17
 - references.bib is no longer a legacy index: it is generated from folio/references by pipeline/export-bibtex.ts, and paper-preflight check 1 fails when it drifts. On main 2026-12-23 it differs only by its generated-at timestamp, so it stays as a rendering target.
 
 Close this item once #17961 merges.
+
+## 2026-12-23 — completed
+
+PR #17961 merged 2026-12-23T03:52:10Z as ed81dfa2c0: root glossary.json retired to fsh-guts (retired-legacy-indexes/april-2026); prose-mention audit parity 1345 = 1345.
