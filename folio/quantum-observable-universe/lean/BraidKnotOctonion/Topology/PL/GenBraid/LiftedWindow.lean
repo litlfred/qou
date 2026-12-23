@@ -1,0 +1,120 @@
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import BraidKnotOctonion.Topology.PL.GenBraid.LiftedClosure
+import BraidKnotOctonion.PLListPolygon
+
+set_option autoImplicit false
+
+/-!
+# Windows of edges of a component of a lifted closure
+
+Bookkeeping for Δ-moves on one component of `GenBraidZ.genClosure`.
+
+* `Polygon.pathCarrier_rotate_take` — the path through the first `c` vertices of a re-indexed
+  polygon is a union of its edges, numbered cyclically from the shift.
+* `GenBraidZ.edge_comp_subset` — an edge of a component is a piece of a pass.
+* `GenBraidZ.ofFn_verts_rotate` — re-indexing by whole passes moves the component to start at a
+  later strand of the same cycle.
+
+Finite index arithmetic and segments; no limit.
+
+No `sorry`, no axiom, no empirical input.
+-/
+
+namespace QOU.MathlibExt.PL
+
+open Set
+
+namespace Polygon
+
+variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+
+/-- The cyclic successor in index form. -/
+lemma next_val_mod (P : Polygon ℝ E) (i : ℕ) (hi : i % (P.n + 1) < P.n + 1) :
+    (P.next ⟨i % (P.n + 1), hi⟩).val = (i + 1) % (P.n + 1) := by
+  rw [P.next_val]
+  have h1 : (i + 1) % (P.n + 1) = (i % (P.n + 1) + 1) % (P.n + 1) := by
+    have hN : 1 < P.n + 1 := by have := P.two_le; omega
+    rw [Nat.add_mod, Nat.mod_eq_of_lt hN]
+  rw [h1]
+  simp only
+  split_ifs with h
+  · rw [h, Nat.mod_self]
+  · rw [Nat.mod_eq_of_lt (a := i % (P.n + 1) + 1) (by omega)]
+
+/-- **A window of a re-indexed polygon is a union of its edges.** -/
+theorem pathCarrier_rotate_take (P : Polygon ℝ E) (R c : ℕ) :
+    pathCarrier (((List.ofFn P.v).rotate R).take c) ⊆
+      ⋃ (j : ℕ) (_ : j + 1 < c ∧ j < P.n + 1),
+        P.edge ⟨(j + R) % (P.n + 1), Nat.mod_lt _ (Nat.succ_pos _)⟩ := by
+  intro z hz
+  obtain ⟨i, hi, hz⟩ := mem_pathCarrier.1 hz
+  simp only [List.length_take, List.length_rotate, List.length_ofFn] at hi
+  have hic : i + 1 < c := lt_of_lt_of_le hi (min_le_left _ _)
+  have hiN : i + 1 < P.n + 1 := lt_of_lt_of_le hi (min_le_right _ _)
+  refine mem_iUnion₂.2 ⟨i, ⟨hic, by omega⟩, ?_⟩
+  simp only [List.getElem_take, List.getElem_rotate, List.length_ofFn, List.getElem_ofFn] at hz
+  unfold edge
+  convert hz using 2
+  congr 1
+  apply Fin.ext
+  rw [next_val_mod]
+  ring_nf
+
+end Polygon
+
+namespace GenBraidZ
+
+open GenBraid (period period_pos pow_eq_of_period pow_period vertN vertN_add)
+
+variable {n K : ℕ} (B : GenBraidZ n K)
+
+/-- **An edge of a component is a piece of a pass.** -/
+theorem edge_comp_subset (r : Fin n) (i : Fin ((B.comp B.perm r).n + 1)) :
+    (B.comp B.perm r).edge i ⊆
+      {z | ∃ u ∈ Icc (0 : ℝ) 1, z = B.pt ((B.perm ^ (i.val / (K + 5))) r) (i.val % (K + 5)) u} := by
+  intro z hz
+  unfold Polygon.edge at hz
+  rw [segment_eq_image] at hz
+  obtain ⟨u, hu, rfl⟩ := hz
+  refine ⟨u, hu, ?_⟩
+  rw [← comp_seg]
+  rfl
+
+lemma pow_mod_period (σ : Equiv.Perm (Fin n)) (r : Fin n) (a : ℕ) :
+    (σ ^ (a % period σ r)) r = (σ ^ a) r := by
+  have := Function.iterate_mod_minimalPeriod_eq (f := σ) (x := r) (n := a)
+  simpa only [Equiv.Perm.iterate_eq_pow] using this
+
+lemma period_pow_apply (σ : Equiv.Perm (Fin n)) (r : Fin n) (s : ℕ) :
+    period σ ((σ ^ s) r) = period σ r := by
+  unfold period
+  rw [← Equiv.Perm.iterate_eq_pow]
+  exact Function.minimalPeriod_apply_iterate
+    (Function.minimalPeriod_pos_iff_mem_periodicPts.1 (period_pos σ r)) s
+
+/-- **Re-indexing a component by whole passes.** -/
+theorem ofFn_verts_rotate (σ : Equiv.Perm (Fin n)) (r : Fin n) (s : ℕ) :
+    (List.ofFn (B.verts σ r)).rotate (s * (K + 5)) = List.ofFn (B.verts σ ((σ ^ s) r)) := by
+  have hM : 0 < K + 5 := by omega
+  have hl : (List.ofFn (B.verts σ r)).length = period σ r * (K + 5) := by
+    rw [List.length_ofFn, vertN_add]
+  apply List.ext_getElem
+  · simp only [List.length_rotate, List.length_ofFn, vertN_add, period_pow_apply]
+  · intro i h1 h2
+    rw [List.getElem_rotate, List.getElem_ofFn, List.getElem_ofFn]
+    simp only [verts, compVerts]
+    rw [hl]
+    have e1 : (σ ^ ((i + s * (K + 5)) % (period σ r * (K + 5)) / (K + 5))) r =
+        (σ ^ (i / (K + 5))) ((σ ^ s) r) := by
+      rw [Nat.mod_mul_left_div_self, Nat.add_mul_div_right _ _ hM, pow_mod_period, pow_add,
+        Equiv.Perm.mul_apply]
+    have e2 : (i + s * (K + 5)) % (period σ r * (K + 5)) % (K + 5) = i % (K + 5) := by
+      rw [Nat.mod_mul_left_mod, Nat.add_mul_mod_self_right]
+    rw [e1, e2]
+
+end GenBraidZ
+
+end QOU.MathlibExt.PL
