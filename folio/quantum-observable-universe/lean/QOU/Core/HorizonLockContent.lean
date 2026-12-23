@@ -12,8 +12,7 @@ Bean `qou-slfm`. `LCQHorizonPunctureAreaConjecture` asks for three functions of 
   triple, `S = N s`, `B = ħ w⁻¹ N s`, `A = 4Għc⁻³ N s`. The laws define `A` and `B` from `s`; they
   do not restrict `s`. So the conjecture has content only for an area that is defined
   independently of these laws.
-* `lcq_of_puncture_entropy`: in particular the class as stated in the corpus is satisfied for every
-  value of `s` and `G`.
+* `horizon_laws_solvable`: in particular the laws have a solution for every value of `s` and `G`.
 * `exact_extensivity_fails`: the law `S(N) = N s` says that the number of states is `cᵐ` for a fixed
   `c`. The singlet count of `2m` punctures is the Catalan number (`tlSingletDim_even`), and no
   element `c` of any nontrivial commutative ring has `Cₘ = cᵐ` for all `m`. The law can only hold
@@ -52,15 +51,11 @@ theorem horizon_laws_iff {R : Type*} [CommRing R] (w hbar c : Rˣ) (G s : R) (S 
     linear_combination (4 * G * hbar * ↑(c⁻¹ ^ 3) * (N * s)) * hw
   rw [e]
 
-/-- **The class holds for every puncture entropy `s`**, with area and boost energy defined by the
-laws themselves. -/
-theorem lcq_of_puncture_entropy {K : Type*} [Field K] {w hbar : K} (c G s : K) (hw : w ≠ 0)
-    (hh : hbar ≠ 0) :
-    LCQHorizonPunctureAreaConjecture w hbar c G s (fun N => N * s)
-      (fun N => 4 * w * G / c ^ 3 * (hbar / w * (N * s))) (fun N => hbar / w * (N * s)) where
-  microscopic_channel_entropy _ := rfl
-  modular_boost_entropy N := by field_simp
-  raychaudhuri_null_focusing _ := rfl
+/-- **Every puncture entropy `s` admits horizon functions satisfying the three laws.** -/
+theorem horizon_laws_solvable {R : Type*} [CommRing R] (w hbar c : Rˣ) (G s : R) :
+    ∃ S A B : R → R, (∀ N, S N = N * s) ∧ (∀ N, S N = w * ↑hbar⁻¹ * B N) ∧
+      ∀ N, A N = 4 * w * G * ↑(c⁻¹ ^ 3) * B N :=
+  ⟨_, _, _, (horizon_laws_iff w hbar c G s _ _ _).2 ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩⟩
 
 /-- **The singlet count is not exactly exponential**: no `c` has `Cₘ = cᵐ` for all `m`. -/
 theorem exact_extensivity_fails {R : Type*} [CommRing R] [Nontrivial R] :
