@@ -450,6 +450,8 @@ import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
+import MathlibExt.LaurentReciprocalQuadratic
+import MathlibExt.ShiftRecurrence
 import MathlibExt.SubgroupsS5
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
@@ -678,6 +680,11 @@ import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 import QOU.BraidsAndKnots.CupChangeOfGenerators
+import QOU.BraidsAndKnots.FigureEightJones
+import QOU.BraidsAndKnots.FigureEightJonesDegree
+import QOU.BraidsAndKnots.FigureEightReduction
+import QOU.BraidsAndKnots.FigureEightSymmetricOperator
+import QOU.BraidsAndKnots.StrongAJFigureEightTheorem
 import QOU.BraidsAndKnots.TraceSideCatalan
 import QOU.BraidsAndKnots.TranCables
 import QOU.BraidsAndKnots.NguyenTranTorus
