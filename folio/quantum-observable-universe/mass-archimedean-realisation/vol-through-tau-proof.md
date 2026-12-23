@@ -10,7 +10,7 @@ $$
 $$
 the Kashaev limit of $K_\beta$. This is where the restriction to braids enters: a Hecke element outside $\rho(B_n)$ has no closure, so the right-hand side is undefined for it and the proposition says nothing about it.
 
-**Step 3: the volume conjecture.** The [volume conjecture](#conj:kashaev-volume-conjecture) for $K_\beta$ \cite{kashaev1997} \cite{murakami-murakami2001} states that the same Kashaev limit equals $\mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K_\beta)$, with value $0$ when the complement is not hyperbolic.
+**Step 3: the volume conjecture.** The [volume conjecture](#conj:kashaev-volume-conjecture) for $K_\beta$ \cite{kashaev1997} \cite{murakami-murakami2001} states that the same Kashaev limit equals the simplicial volume $v_3\,\lVert S^3 \setminus K_\beta \rVert$, which is $\mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K_\beta)$ when the complement is hyperbolic; it can be non-zero for a non-hyperbolic complement, for example a satellite with a hyperbolic piece. The closure $K_\beta$ is in general a link.
 
 **Step 4: compose.** Steps 2 and 3 express $\mathrm{Vol}(K_\beta)$ and $\tau_{\mathrm{arch}}(\mathrm{Vol}_q(\beta))$ as the same Kashaev limit, so they are equal, and Step 1 rewrites the right-hand side as $(\pi_\infty\circ\tau)(\mathrm{Vol}_q(\beta))$.
 

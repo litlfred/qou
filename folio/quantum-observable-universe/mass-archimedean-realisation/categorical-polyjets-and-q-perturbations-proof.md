@@ -24,7 +24,7 @@ Over $\mathbb{Q}$, take $N = 2$. The weight-$w$ polylogarithm $\mathrm{Li}_w = \
 
 *$\exp X$ is transcendental.* Let $E = \exp X$, so that $E' = E$ and $(E^i)' = iE^i$. Take a monic minimal relation $\sum_{i \le m} a_i E^i = 0$. Differentiating and subtracting $m$ times the relation gives $\sum_{i<m}(a_i' + (i-m)a_i)E^i = 0$, which has degree less than $m$. So $a_i' = (m-i)a_i$ for every $i < m$. Some $a_i$ with $i < m$ is nonzero, because $E^m \ne 0$. For that $i$, write $a_i = P/Q$ with polynomials $P, Q \ne 0$. Then $QP' - Q'P = (m-i)QP$. The left side has degree at most $\deg P + \deg Q - 1$, and the right side has degree exactly $\deg P + \deg Q$. This is a contradiction.
 
-*Remainder transfer.* Let $L_{\mathrm{approx}}$ be the integer polynomial evaluated on the stage-$M$ truncations, $L_{\mathrm{exact}}$ the same polynomial evaluated on the exact values, and $S = D_M q^{dM}$. By hypothesis $S L_{\mathrm{approx}}$ is a nonzero integer, so $S|L_{\mathrm{approx}}| \ge 1$. By the triangle inequality $|L_{\mathrm{approx}}| \le |L_{\mathrm{exact}}| + \varepsilon_{\mathrm{tot}}$, so
+*Remainder transfer.* Let $L_{\mathrm{approx}}$ be the integer polynomial evaluated on the stage-$M$ truncations, $L_{\mathrm{exact}}$ the same polynomial evaluated on the exact values, and $S = D_M^d q^{dM}$. By hypothesis $S L_{\mathrm{approx}}$ is a nonzero integer, so $S|L_{\mathrm{approx}}| \ge 1$. By the triangle inequality $|L_{\mathrm{approx}}| \le |L_{\mathrm{exact}}| + \varepsilon_{\mathrm{tot}}$, so
 $$
 S\,|L_{\mathrm{exact}}| \;\ge\; 1 - S\,\varepsilon_{\mathrm{tot}} \;>\; 0.
 $$
