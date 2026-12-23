@@ -11,8 +11,7 @@ characteristic zero.
 * `finite_autEquiv`: if the curve has finitely many Weierstrass points and more than `g + 1` of
   them, then `Aut_k E` is finite.
 * `transitive_aut`: if `g ≥ 3` and `Aut_k E` permutes `g³ - g` Weierstrass points transitively,
-  then `g = 3` and `Aut_k E ≅ S₄`, or the curve is Klein's quartic, or Bring's curve, or `g = 4`
-  and `|Aut_k E| = 60`.
+  then `g = 3` and `Aut_k E ≅ S₄`, or the curve is Klein's quartic, or Bring's curve.
 
 Proof of `finite_autEquiv`. Let `ν₀` be a Weierstrass point, and `f` a nonconstant function whose
 only pole is at `ν₀`, of order at most `g`. If `σ` fixes all Weierstrass points, then `σ f - f` has
@@ -165,17 +164,15 @@ theorem finite_autEquiv (hW : genus k E + 1 < (weierstrassSet k E (genus k E)).n
 
 /-- **Curves whose automorphism group is transitive on `g³ - g` Weierstrass points.**
 
-Cited result: s40879-023-00706-0#theorem:3.4 (part; missing: that the curve of genus 4 with a
-group of order 60 is Bring's; and that the meromorphic functions on a compact Riemann surface form
-such a function field) -/
+Cited result: s40879-023-00706-0#theorem:3.4 (part; missing: that the meromorphic functions on a
+compact Riemann surface form such a function field) -/
 theorem transitive_aut (hg : 3 ≤ genus k E)
     (hcard : (weierstrassSet k E (genus k E)).ncard = genus k E ^ 3 - genus k E)
     (htrans : ∀ ν ∈ weierstrassSet k E (genus k E), ∀ ν' ∈ weierstrassSet k E (genus k E),
       ∃ σ : E ≃ₐ[k] E, ν' = fun f => ν (σ f)) :
     Finite (E ≃ₐ[k] E) ∧ ((genus k E = 3 ∧ Nonempty ((E ≃ₐ[k] E) ≃* Equiv.Perm (Fin 4))) ∨
       (genus k E = 3 ∧ ∃ u v : E, IsKlein k u v) ∨
-      (genus k E = 4 ∧ ∃ x t : E, IsBringModel k x t) ∨
-      (genus k E = 4 ∧ Nat.card (E ≃ₐ[k] E) = 60)) := by
+      (genus k E = 4 ∧ ∃ x t : E, IsBringModel k x t)) := by
   haveI : Finite (E ≃ₐ[k] E) := finite_autEquiv (by
     rw [hcard]
     have : genus k E * 9 ≤ genus k E ^ 3 := by nlinarith [Nat.pow_le_pow_left hg 2]
@@ -183,10 +180,9 @@ theorem transitive_aut (hg : 3 ≤ genus k E)
   refine ⟨this, ?_⟩
   rcases transitive_curves hg hcard ⊤ (fun ν hν ν' hν' => by
     obtain ⟨σ, h⟩ := htrans ν hν ν' hν'
-    exact ⟨σ, Subgroup.mem_top σ, h⟩) with ⟨h1, ⟨e⟩⟩ | h | h | ⟨h1, h2⟩
+    exact ⟨σ, Subgroup.mem_top σ, h⟩) with ⟨h1, ⟨e⟩⟩ | h | h
   · exact .inl ⟨h1, ⟨Subgroup.topEquiv.symm.trans e⟩⟩
   · exact .inr (.inl h)
-  · exact .inr (.inr (.inl h))
-  · exact .inr (.inr (.inr ⟨h1, by rwa [Subgroup.card_top] at h2⟩))
+  · exact .inr (.inr h)
 
 end RiemannRoch
