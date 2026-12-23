@@ -1,4 +1,4 @@
-import MathlibExt.RelativeChains
+import MathlibExt.AffineRelativeChains
 
 /-!
 # The sequence of a triple, and suspension

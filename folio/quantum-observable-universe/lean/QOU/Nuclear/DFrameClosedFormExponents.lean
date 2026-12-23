@@ -28,6 +28,13 @@ from are exact, but their `(Z,N)` closed forms are three-parameter fits over
 four atoms (one degree of validation each). This file therefore proves things
 *about* the fits; it does not upgrade them to derivations. See the audit.
 
+UPDATE (2026-12-23, work item qou-p0l3). The two convention-D exponents are no longer
+fits: `QOU.MassTheory.AtomTracePoleOrderCleared` proves, for every `Z, N ≥ 1`, that the
+convention-D atom trace has pole order exactly `12Z + 20N + 14` at `u = 0` and
+`3Z + N − 1 = A + 2Z − 1` at each root of `u⁴ + 1` (`atomTrace_cleared`,
+`atomNumerator_at_zero`, `atomNumerator_at_i`). The convention-C law stays a fit
+of a superseded convention; the agreement theorems below are unchanged.
+
 §7c: generic `CommRing` (`s : Kˣ`, no `ℝ`). The C spelling needs a square root of `q`,
 which is supplied as a hypothesis `s^2 = q` rather than by `Real.sqrt`, so nothing
 here crosses the substrate→archimedean wall.
@@ -91,13 +98,13 @@ theorem zD_at_usq (u : K) :
 /-- Cyclotomic exponent of the landed convention-C law: `3A − 1`. -/
 def cycloExpC (Z N : ℤ) : ℤ := 3 * (Z + N) - 1
 
-/-- Cyclotomic exponent measured in convention D: `A + 2Z − 1`. -/
+/-- Cyclotomic exponent in convention D: `A + 2Z − 1` (proved in `AtomTracePoleOrderCleared`). -/
 def cycloExpD (Z N : ℤ) : ℤ := (Z + N) + 2 * Z - 1
 
 /-- `u`-exponent of the landed convention-C law: `18Z + 21N + 1`. -/
 def uExpC (Z N : ℤ) : ℤ := 18 * Z + 21 * N + 1
 
-/-- `u`-exponent measured in convention D: `12Z + 20N + 14`. -/
+/-- `u`-exponent in convention D: `12Z + 20N + 14` (proved in `AtomTracePoleOrderCleared`). -/
 def uExpD (Z N : ℤ) : ℤ := 12 * Z + 20 * N + 14
 
 /-- **Convention C is blind to the proton/neutron distinction, and this says

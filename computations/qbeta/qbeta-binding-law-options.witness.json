@@ -224,13 +224,13 @@
     }
   },
   "provenance": {
-    "headSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+    "headSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
     "producer": "computations/qbeta/qbeta_binding_law_options_probe.py",
-    "elapsed_sec": 0.958
+    "elapsed_sec": 3.052
   },
   "engine": "python",
-  "computedAt": "2026-12-22T22:15:42.368283+00:00",
+  "computedAt": "2026-12-23T06:47:48.787158+00:00",
   "scriptFile": "qbeta_binding_law_options_probe.py",
-  "scriptHash": "40e0b83a3f04",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
+  "scriptHash": "7fb3749852dc",
+  "commitSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b"
 }

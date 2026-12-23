@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/molien-weight-probability",
-    "path": "folio/quantum-observable-universe/mass-theory/molien-weight-probability"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/molien-weight-probability",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/molien-weight-probability"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

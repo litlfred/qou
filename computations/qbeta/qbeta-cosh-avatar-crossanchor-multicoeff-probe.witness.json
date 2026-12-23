@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:45:54.937031+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-23T06:43:52.298640+00:00",
+  "commitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
   "assertions": [
     {
       "name": "c2_filter_yields_at_least_one_candidate",
@@ -19,11 +19,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 21,
   "computation": "qbeta-cosh-avatar-crossanchor-multicoeff-probe",
   "scriptFile": "qbeta_cosh_avatar_crossanchor_multicoeff_probe.py",
-  "scriptHash": "9c3cd1b84e16",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "49e4e065758c",
+  "scriptCommitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,8 +31,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -53,11 +53,11 @@
     "q_muon": "1.10997859564273904668179512938000175270006556102901155697405",
     "ck_target_proton": [
       "-1.00000000000000000000000000000000000000000000000000000000000",
-      "-1.76045485833244113729941248537926622785094931846760078724592"
+      "-1.76045485833244113729941248537926622785094931697142931455447"
     ],
     "ck_target_muon": [
       "-1.00000000000000000000000000000000000000000000000000000000000",
-      "-1.71097277973195176697774085810501554513190946153355049220390"
+      "-1.71097277973195176697774085810501554513190946003737992355114"
     ],
     "ck_cross_anchor_swings": [
       "0.0",

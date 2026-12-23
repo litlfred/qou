@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/alpha-shift-torus-knot",
-    "path": "folio/quantum-observable-universe/mass-theory/alpha-shift-torus-knot"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/alpha-shift-torus-knot",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/alpha-shift-torus-knot"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

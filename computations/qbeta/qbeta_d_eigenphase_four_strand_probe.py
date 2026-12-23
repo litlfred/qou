@@ -43,7 +43,6 @@ _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
 from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 DPS = 60
-mp.mp.dps = DPS
 q = sp.Symbol("q", positive=True)
 lam = sp.Symbol("lam")
 h = q - 1 / q
@@ -106,6 +105,11 @@ def classify(roots):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     S0, S1, S2 = sigma(0), sigma(1), sigma(2)
     hecke = all(sp.simplify(S * S - (h * S + sp.eye(16))) == sp.zeros(16, 16)
                 for S in (S0, S1, S2))

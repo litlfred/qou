@@ -14,10 +14,10 @@
   "kind": "proof",
   "title": "Proof of the Littlewood–Richardson rule for Iwahori–Hecke branching",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-lr-coefficient-hecke"
+    "papers/quantum-observable-universe/blocks/prop-lr-coefficient-hecke",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "cites": [
-    "references/wenzl1988",
     "references/ram1991",
     "references/macdonald1995"
   ],
