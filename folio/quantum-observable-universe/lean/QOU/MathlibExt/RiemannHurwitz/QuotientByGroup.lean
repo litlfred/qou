@@ -37,6 +37,47 @@ structure IsQuotientGenus (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k
     (2 * g - 2 : ℚ) = Nat.card H * (2 * g' - 2 + (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum)
   double : Nat.card H = 2 → g' = 0 → ∀ ν : curvePoints k E, ν.1 ∈ weierstrassSet k E g →
     stabilizer H ν = ⊤
+  line : g' = 0 → ∀ ν : curvePoints k E, ∃ x : E, Transcendental k x ∧ (∀ σ ∈ H, σ x = x) ∧
+    ν.1 x = -Nat.card (stabilizer H ν) ∧ (∀ μ ∉ orbit H ν, 0 ≤ μ.1 x) ∧
+    ∀ f : E, (∀ σ ∈ H, σ f = f) → f ∈ IntermediateField.adjoin k {x}
+  rational : ∀ w : E, Transcendental k w → (∀ σ ∈ H, σ w = w) →
+    (∀ f : E, (∀ σ ∈ H, σ f = f) → f ∈ IntermediateField.adjoin k {w}) → g' = 0
+
+section line
+
+variable {k : Type*} [Field k] [IsAlgClosed k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X] F]
+  [Algebra (RatFunc k) F] [IsScalarTower k[X] (RatFunc k) F] [IsScalarTower k k[X] F]
+  [IsScalarTower k (RatFunc k) F] [FiniteDimensional (RatFunc k) F]
+  [Algebra.IsSeparable (RatFunc k) F]
+
+/-- A function whose only pole is simple generates the function field. -/
+theorem isRational_of_pole {p : Place (chart₁ k F) (chart₂ k F)} {x : F} (hx : x ≠ 0)
+    (h1 : pord p x = -1) (h2 : ∀ q, q ≠ p → 0 ≤ pord q x) : IsRational k x := by
+  have ht : Transcendental k x := fun ha => by
+    have := pord_const p hx ha
+    omega
+  haveI : Fact (Transcendental k x) := ⟨ht⟩
+  refine ⟨ht, ?_⟩
+  have hW : (0 : Divisor (chart₁ k F) (chart₂ k F)) ≤ pointDiv k F p 1 := by
+    rw [← pointDiv_zero (k := k) p]; exact pointDiv_mono p (by norm_num)
+  have hrank := Hyperelliptic.rank_coord_le (k := k) hW (d := 1)
+    (by rw [deg_pointDiv, placeDeg_eq_one]; norm_num) ((mem_L_pointDiv hx).2 ⟨h1.ge, h2⟩)
+  haveI : FiniteDimensional (RatFunc k) (Rebase k F x) :=
+    Module.rank_lt_aleph0_iff.1 (hrank.trans_lt (Cardinal.nat_lt_aleph0 _))
+  have hfin : Module.finrank (RatFunc k) (Rebase k F x) = 1 := by
+    refine le_antisymm ?_ Module.finrank_pos
+    rw [← Module.finrank_eq_rank] at hrank
+    exact_mod_cast hrank
+  rw [eq_top_iff]
+  intro f _
+  obtain ⟨r, hr⟩ := (finrank_eq_one_iff_of_nonzero' (1 : Rebase k F x) one_ne_zero).1 hfin f
+  rw [Algebra.smul_def, mul_one] at hr
+  rw [← hr, Rebase.algebraMap_ratFunc]
+  refine (IntermediateField.mem_adjoin_simple_iff k _).2 ⟨r.num, r.denom, ?_⟩
+  conv_lhs => rw [← RatFunc.num_div_denom r]
+  rw [map_div₀, Rebase.lift_algebraMap, Rebase.lift_algebraMap]
+
+end line
 
 section galois
 
@@ -137,7 +178,11 @@ theorem isQuotientGenus_galois {H : Subgroup (E ≃ₐ[k] E)}
       obtain ⟨Q, hQ⟩ := (toPoint_bijective (k := k) (E := E)).2 (σ • toPoint P)
       have h1 := h Q ((mem_orbit_iff_under hH P Q).1 (hQ ▸ mem_orbit _ σ))
       rw [mem_stabilizer_iff, ← hQ, h1]
-  refine ⟨riemannHurwitz_stabilizer hH, fun ν hν hs => ?_, exists_signature hH, fun h2 h0 ν hν => ?_⟩
+  have hfix : ∀ f : E, (∀ σ ∈ H, σ f = f) → ∃ z : F, algebraMap F E z = f := fun f hf =>
+    (IsGalois.mem_range_algebraMap_iff_fixed (F := F) f).2 fun σ =>
+      hf (σ.restrictScalars k) ((hH _).2 fun x => σ.commutes x)
+  refine ⟨riemannHurwitz_stabilizer hH, fun ν hν hs => ?_, exists_signature hH, fun h2 h0 ν hν => ?_,
+    fun h0 ν => ?_, fun w hw hwH hgen => ?_⟩
   · obtain ⟨P, rfl⟩ := (toPoint_bijective (k := k) (E := E)).2 ν
     rw [natCard_eq_finrank hH]
     exact genus_eq_div ((horb P).1 hs) fun h => hν ((isWeierstrass_iff_mem P).1 h)
@@ -147,6 +192,32 @@ theorem isQuotientGenus_galois {H : Subgroup (E ≃ₐ[k] E)}
     by_contra hne
     exact not_isWeierstrass_of_double ((natCard_eq_finrank hH).symm.trans h2) h0 hne hQ
       ((isWeierstrass_iff_mem P).2 hν)
+  · obtain ⟨P, rfl⟩ := (toPoint_bijective (k := k) (E := E)).2 ν
+    obtain ⟨x, hx, h1, h2⟩ := isPoleOrder_one h0 (under k F P)
+    have hr := isRational_of_pole hx (by simpa using h1) h2
+    refine ⟨algebraMap F E x, (transcendental_algebraMap_iff (algebraMap F E).injective).2 hr.trans,
+      fun σ hσ => (hH σ).1 hσ x, ?_, fun μ hμ => ?_, fun f hf => ?_⟩
+    · change pord P (algebraMap F E x) = _
+      rw [pord_algebraMap P hx, h1, card_stabilizer hH]
+      push_cast; ring
+    · obtain ⟨Q, rfl⟩ := (toPoint_bijective (k := k) (E := E)).2 μ
+      change 0 ≤ pord Q (algebraMap F E x)
+      rw [pord_algebraMap Q hx]
+      exact mul_nonneg (Int.natCast_nonneg _) (h2 _ fun h => hμ ((mem_orbit_iff_under hH P Q).2 h))
+    · obtain ⟨z, rfl⟩ := hfix f hf
+      obtain ⟨r, s, hz⟩ := (IntermediateField.mem_adjoin_simple_iff k z).1
+        (hr.gen ▸ IntermediateField.mem_top : z ∈ IntermediateField.adjoin k {x})
+      refine (IntermediateField.mem_adjoin_simple_iff k _).2 ⟨r, s, ?_⟩
+      rw [aeval_algebraMap_apply, aeval_algebraMap_apply, ← map_div₀, ← hz]
+  · obtain ⟨z, rfl⟩ := hfix w hwH
+    refine (genus_rational (K := k) (s := z) ⟨(transcendental_algebraMap_iff
+      (algebraMap F E).injective).1 hw, ?_⟩).1
+    rw [eq_top_iff]
+    intro f _
+    obtain ⟨r, s, hf⟩ := (IntermediateField.mem_adjoin_simple_iff k _).1
+      (hgen (algebraMap F E f) fun σ hσ => (hH σ).1 hσ f)
+    refine (IntermediateField.mem_adjoin_simple_iff k _).2 ⟨r, s, (algebraMap F E).injective ?_⟩
+    rw [hf, map_div₀, aeval_algebraMap_apply, aeval_algebraMap_apply]
 
 end galois
 
