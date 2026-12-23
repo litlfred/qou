@@ -7446,6 +7446,7 @@ import QOU.OperatorAlgebra.UqSu2Rep
 import QOU.OperatorAlgebra.SpecialFrobenius
 import QOU.OperatorAlgebra.QSystem
 import QOU.OperatorAlgebra.QSystemFrobeniusForm
+import QOU.OperatorAlgebra.QSystemConjugate
 import QOU.Transcendental.OperatorAlgebra.CStarCategory
 import QOU.Transcendental.OperatorAlgebra.FinHilb
 import QOU.Transcendental.OperatorAlgebra.UqSu2RepCStar
@@ -7455,3 +7456,4 @@ import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
+import QOU.Transcendental.OperatorAlgebra.HaploidStandard
