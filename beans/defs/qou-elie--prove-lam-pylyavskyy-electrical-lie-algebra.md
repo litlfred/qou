@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-23T06:36:06Z
-updated_at: 2026-12-23T09:49:43Z
+updated_at: 2026-12-23T11:47:25Z
 parent: qou-fpjy
 ---
 
@@ -38,3 +38,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).
 2026-12-23, session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE. Corollary 4.7 (density), REVISED PLAN replacing steps 2-4 of the earlier note (reason: the parameters are not all ratios of circular minors, tripod-type sums are needed). Phase space M = R^{2N} (voltages, currents); functionals y_{2k-1} = current k, y_{2k} = v_{k+1}-v_k; u_i(t) = 1 + t a_i (x) y_i with y_i(a_i)=0; on the exterior algebra it acts as 1 + t D_i, D_i w = a_i ^ (y_i contracted with w). (1) Forest expansion: the N-vector of a network is, after contracting interior currents, sum over edge sets S of prod(weights) D_S w_0, and D_S w_0 depends only on the partition that S induces. (2) For a drawing in the half plane these partitions are noncrossing (PlanarPairing.lean, proved). (3) Every noncrossing partition vector is reached from w_0 by limit operators D_{k,k+1} and D_{spike k} (induction on the smallest gap between the first two elements of a block), so every linear functional that is >=0 on the orbit is >=0 on planar networks. (4) Peeling: z_i = y_i + y_{i-2} + ..., u spanning the common kernel of v_1,z_1..z_{n-1}, h_c = z_c(u), t_c = +-h_{c-1}/h_c; T^k_m = contraction with v_1, y_1..y_{k-1} and the sum over alternating-parity i_1<...<i_r <= m+r-1 (r=n-k+1) of y_{i_1}..y_{i_r}; T is linear, and T^k_m = T'^k_m * h_{m+n-k} for the peeled network. Checked numerically for n<=5 (exact rationals). (5) For X planar and g in the top cell T(gX) has the sign of T(g0), so gX is in the cell; g->1 gives density. Not proved in Lean yet except (2); row 4.7 stays open.
 
 Corollary 4.7 of Lam-Pylyavskyy is proved in Lean on branch claude/circular-planar-minors-2026-12-23 (corollary_4_7, planarResponse_subset_closure); axioms: propext, Classical.choice, Quot.sound only. It holds over every ordered commutative ring in which positive elements are units, and does not use the theorem of de Verdiere, Gitler and Vertigan. PRs #18197 (first set) handed to the merge steward; the owner has not yet been asked about the 4.7 branch.
+
+2026-12-23: PR #18197 merged. PR #18270 (Corollary 4.7, the last open result) is with the merge steward; this bean closes when it merges.
