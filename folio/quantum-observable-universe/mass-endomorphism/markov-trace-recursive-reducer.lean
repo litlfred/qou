@@ -951,8 +951,8 @@ example : trWord (5 : ℤ) 3 3 [0, 0, 2, 2] = trWord (5 : ℤ) 3 1 [0, 0] * trWo
 `trWord` is normalised (`trWord_nil`) and stable under adding a strand
 (`trWord_stable`); it also satisfies the Hecke relation (`trWord_hecke`) and
 far commutation (`trWord_far_comm`), the braid relation (`trWord_braid`) and
-Markov stabilisation (`trWord_strip`), proved further below. Cyclicity is not
-yet proved for `trWord`. -/
+Markov stabilisation (`trWord_strip`), and cyclicity
+(`trWord_cyclic`), proved further below. -/
 
 theorem trBasis_range {R : Type*} [CommRing R] (z h : R) :
     ∀ m : ℕ, trBasis z h m (List.range m) = 1

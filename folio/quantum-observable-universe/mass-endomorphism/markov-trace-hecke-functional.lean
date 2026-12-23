@@ -628,8 +628,9 @@ omit [Fintype ι] [DecidableEq ι] in
 that `κ` is central. The element is `κ = Σ_w t(T_w) T^∨_w`, with `T^∨` the `τ`-dual basis. -/
 theorem existsUnique_central_tau (t : QOU.Hecke.IwahoriHecke K q n →ₗ[K] K)
     (ht : ∀ x y, t (x * y) = t (y * x)) :
-    ∃! κ : QOU.Hecke.IwahoriHecke K q n, (∀ y, κ * y = y * κ) ∧
-      ∀ x, t x = QOU.Hecke.TwBasis.tau K q n (x * κ) := by
+    ∃ κ : QOU.Hecke.IwahoriHecke K q n, (∀ y, κ * y = y * κ) ∧
+      (∀ x, t x = QOU.Hecke.TwBasis.tau K q n (x * κ)) ∧
+      ∀ κ', (∀ x, t x = QOU.Hecke.TwBasis.tau K q n (x * κ')) → κ' = κ := by
   have hτ := QOU.Hecke.TwBasis.tau_mul_comm K q n
   have key : ∃ κ : QOU.Hecke.IwahoriHecke K q n,
       ∀ x, t x = QOU.Hecke.TwBasis.tau K q n (x * κ) := by
@@ -638,13 +639,13 @@ theorem existsUnique_central_tau (t : QOU.Hecke.IwahoriHecke K q n →ₗ[K] K)
     simp only [map_sum, map_smul, Finset.mul_sum, mul_smul_comm, smul_eq_mul]
     exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
   obtain ⟨κ, hκ⟩ := key
-  refine ⟨κ, ⟨fun y => ?_, hκ⟩, fun κ' h' => ?_⟩
+  refine ⟨κ, fun y => ?_, hκ, fun κ' h' => ?_⟩
   · rw [← sub_eq_zero]
     refine QOU.Hecke.TwBasis.tau_eq_zero_of_forall_mul K q n hq fun x => ?_
     rw [sub_mul, map_sub, sub_eq_zero, mul_assoc, hτ κ, ← hκ, ht, hκ, mul_assoc, hτ x]
   · rw [← sub_eq_zero]
     refine QOU.Hecke.TwBasis.tau_eq_zero_of_forall_mul K q n hq fun x => ?_
-    rw [hτ, mul_sub, map_sub, ← hκ, ← h'.2, sub_self]
+    rw [hτ, mul_sub, map_sub, ← hκ, ← h', sub_self]
 
 end KnotFactor
 
@@ -2665,8 +2666,10 @@ theorem markov_trace_hecke_functional_whole :
       ∀ i : Fin n, heckeMarkovTrace s h z hs hh (QOU.Hecke.IwahoriHecke.σ R q n i) = s * z) ∧
     ∀ {q : K} (n : ℕ), q ≠ 0 →
       ∀ (s h z : K) (hs : s * s = q) (hh : s * h = q - 1),
-      ∃! κ : QOU.Hecke.IwahoriHecke K q n, (∀ y, κ * y = y * κ) ∧
-        ∀ x, heckeMarkovTrace s h z hs hh x = QOU.Hecke.TwBasis.tau K q n (x * κ) :=
+      ∃ κ : QOU.Hecke.IwahoriHecke K q n, (∀ y, κ * y = y * κ) ∧
+        (∀ x, heckeMarkovTrace s h z hs hh x = QOU.Hecke.TwBasis.tau K q n (x * κ)) ∧
+        ∀ κ', (∀ x, heckeMarkovTrace s h z hs hh x = QOU.Hecke.TwBasis.tau K q n (x * κ')) →
+          κ' = κ :=
   ⟨fun z h => markov_trace_hecke_functional z h,
     fun _ s h z hs hh => ⟨toTower_σ s h hs hh, heckeMarkovTrace_apply s h z hs hh,
       heckeMarkovTrace_one s h z hs hh, heckeMarkovTrace_mul_comm s h z hs hh,

@@ -1,8 +1,11 @@
-*Let $\beta \in B_n$ be any braid word. There is a terminating structural recursion on words that returns a closed-form symbolic expression for $\mathrm{tr}_M(\beta) \in \mathbb{Q}(q)$ using only:*
-- *the Hecke quadratic $\sigma_i^2 = h \sigma_i + 1$ (with $h = q - q^{-1}$);*
+*Let $\beta$ be a positive word in $\sigma_1, \ldots, \sigma_{n-1}$. There is a terminating structural recursion on words that returns $\mathrm{tr}_M(\beta)$ as a polynomial in $z$ and $h$ with integer coefficients, using only:*
+- *the Hecke quadratic $\sigma_i^2 = h \sigma_i + 1$ ($h = q - q^{-1}$ in $H_n(q)$);*
 - *the Markov axiom $\mathrm{tr}_M(\alpha \sigma_n) = z \mathrm{tr}_M(\alpha)$ for $\alpha \in H_n \subset H_{n+1}$, for the Markov parameter $z$;*
 - *cyclicity $\mathrm{tr}_M(\alpha\beta) = \mathrm{tr}_M(\beta\alpha)$;*
-- *and the braid relations.*
+- *normalisation $\mathrm{tr}_M(1) = 1$, and stability: a word of $H_n$ has the same trace in $H_{n+1}$;*
+- *and the braid and far-commutation relations.*
+
+*The function it computes satisfies all of these rules, over any commutative ring and for every $z$ and $h$, and it is the only function of positive words that does. A braid word with inverse letters is first expanded into positive words by $\sigma_i^{-1} = \sigma_i - h$.*
 
 *The trace it computes has the **disjoint-product property**. Number the generators from $1$. Let $\alpha$ be a word in $\sigma_1, \ldots, \sigma_{k+1}$ and $\beta$ a word in $\sigma_1, \ldots, \sigma_m$, and write $\beta^{\uparrow}$ for $\beta$ with every generator index raised by $k+1$, so that $\beta^{\uparrow}$ uses $\sigma_{k+2}, \ldots, \sigma_{k+m+1}$. Then*
 $$
@@ -10,7 +13,7 @@ $$
 $$
 *The two clusters share the strand $k+2$.*
 
-*The split form also holds: $\mathrm{tr}_M(\alpha \otimes \beta) = \mathrm{tr}_M(\alpha) \cdot \mathrm{tr}_M(\beta)$ for $\alpha \in H_k(q)$ on strands $\{1, \ldots, k\}$ and $\beta \in H_{n-k-1}(q)$ on strands $\{k+2, \ldots, n\}$, separated by the unused generator $\sigma_{k+1}$.*
+*The split form also holds: $\mathrm{tr}_M(\alpha \otimes \beta) = \mathrm{tr}_M(\alpha) \cdot \mathrm{tr}_M(\beta)$ for $\alpha \in H_k(q)$ on strands $\{1, \ldots, k\}$ and $\beta \in H_{n-k}(q)$ on strands $\{k+1, \ldots, n\}$, separated by the unused generator $\sigma_k$.*
 
 The algorithm is **parametric in $z$**: no step below
 evaluates the Markov parameter, so the statement holds for whatever value the
@@ -52,7 +55,7 @@ def tr_M(perm, n):
 
 **Remark on the axioms**
 
-Besides stripping and cyclicity, the trace uses two properties that do not follow from them: **normalisation** $\mathrm{tr}_M(1) = 1$, and **stability under the trivial embedding** $H_n \subset H_{n+1}$, so that the value of a word does not depend on the ambient algebra.
+Besides stripping and cyclicity, the list above has two properties that do not follow from them: **normalisation** $\mathrm{tr}_M(1) = 1$, and **stability under the trivial embedding** $H_n \subset H_{n+1}$, so that the value of a word does not depend on the ambient algebra.
 
 Stripping and cyclicity alone admit a counter-model. Put $\mathrm{tr}_M$ on
 $H_n$ equal to $2^n$ for every word, with $z = 2$. Stripping holds, since

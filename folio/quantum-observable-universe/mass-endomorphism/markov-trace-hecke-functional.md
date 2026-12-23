@@ -10,7 +10,7 @@
    \mathrm{tr}_M\bigl(x\,(a + b\,\sigma_m)\,y^{\uparrow (m+1)}\bigr) = (a + b z)\,\mathrm{tr}_M(x)\,\mathrm{tr}_M(y).
    $$
 
-*Let $q, s \in R$ with $s^2 = q$ and $s h = q - 1$. Then $\sigma_i \mapsto s\,\sigma_i$ is an algebra map from $H_n(q)$, presented with $\sigma_i^2 = (q-1)\sigma_i + q$, into $H_\infty$. Composing gives a linear trace on $H_n(q)$ with $\mathrm{tr}_M(\sigma_i) = s z$. When $R$ is a field and $q \neq 0$, there is exactly one $\kappa \in H_n(q)$ such that this trace equals $x \mapsto \tau(x\,\kappa)$, where $\tau$ is the canonical symmetrizing trace, and $\kappa$ is central.*
+*Let $q, s \in R$ with $s^2 = q$ and $s h = q - 1$. Then $\sigma_i \mapsto s\,\sigma_i$ is an algebra map into $H_\infty$ from $H_n(q)$, the algebra with generators $\sigma_0, \ldots, \sigma_{n-1}$, the braid and far-commutation relations, and $\sigma_i^2 = (q-1)\sigma_i + q$. Composing gives a linear trace on $H_n(q)$ with $\mathrm{tr}_M(\sigma_i) = s z$. When $R$ is a field and $q \neq 0$, there is exactly one $\kappa \in H_n(q)$ such that this trace equals $x \mapsto \tau(x\,\kappa)$, where $\tau$ is the canonical symmetrizing trace, and $\kappa$ is central.*
 
 **Remark on scope**
 
@@ -30,7 +30,7 @@ The same argument covers any bond word placed on its own block of generators. If
 $$
   \mathrm{tr}_M\bigl(x\,B^{\uparrow m}\,y^{\uparrow (m+k)}\bigr) = \mathrm{tr}_M(x)\,\mathrm{tr}_M(B)\,\mathrm{tr}_M(y).
 $$
-For $B = V^3 = (\sigma_0\sigma_1^{-1})^3 \in H_2$, a direct computation in $H_3$ with $\sigma_1^{-1} = \sigma_1 - h$ gives the factor $\mathrm{tr}_M(V^3) = 1 - h^4 + h^4 z^2 - h^5 z$, the Borromean trace.
+For $B = V^3 = (\sigma_0\sigma_1^{-1})^3 \in H_2$, a direct computation in $H_2$ (three strands) with $\sigma_1^{-1} = \sigma_1 - h$ gives the factor $\mathrm{tr}_M(V^3) = 1 - h^4 + h^4 z^2 - h^5 z$, the Borromean trace.
 
 The $\gamma\gamma$ bond $(\sigma_2\sigma_3^{-1})^3 = (V^3)^{\uparrow 2}$ between a first block word $x \in H_2$ and a second block word $y^{\uparrow 3}$ is not of this block form: its letter $\sigma_3$ is also a generator of the second block. For a bond $B \in H_2$ that overlaps the second cluster in this way,
 
