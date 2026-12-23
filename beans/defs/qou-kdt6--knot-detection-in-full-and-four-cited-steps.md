@@ -2,12 +2,12 @@
 # qou-kdt6
 $schema: bean/1.0.0
 title: Prove knot detection in full, and replace cited steps in four Hecke-algebra proofs (#17987)
-status: in-progress
+status: completed
 type: task
 priority: normal
 parent: qou-59vq
 created_at: 2026-12-23T04:26:00Z
-updated_at: 2026-12-23T04:26:00Z
+updated_at: 2026-12-23T08:55:00Z
 ---
 
 Issue #17987, branch `claude/knotted-closure-detection`, on top of `claude/fourier-and-pieri` (qou-npf5).
@@ -22,3 +22,5 @@ Issue #17987, branch `claude/knotted-closure-detection`, on top of `claude/fouri
 ## Done when
 
 The pull request is merged (needs the owner's card).
+
+Merged in PR #18064 (8c1b1f821e), 2026-12-23.

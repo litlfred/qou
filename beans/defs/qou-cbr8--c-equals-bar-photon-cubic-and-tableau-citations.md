@@ -2,12 +2,12 @@
 # qou-cbr8
 $schema: bean/1.0.0
 title: C = bar for every n, the photon-pair cubic in the Hecke algebra, and tableau facts proved in the text
-status: in-progress
+status: completed
 type: task
 priority: normal
 parent: qou-59vq
 created_at: 2026-12-23T05:50:00Z
-updated_at: 2026-12-23T05:50:00Z
+updated_at: 2026-12-23T08:55:00Z
 ---
 
 Branch `claude/bar-and-tableau-citations`, on top of `claude/ocneanu-and-garnir` (qou-ocg7).
@@ -20,3 +20,5 @@ Branch `claude/bar-and-tableau-citations`, on top of `claude/ocneanu-and-garnir`
 ## Done when
 
 The pull request is merged (needs the owner's card).
+
+Merged in PR #18064 (8c1b1f821e), 2026-12-23.

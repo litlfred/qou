@@ -2,12 +2,12 @@
 # qou-klt2
 $schema: bean/1.0.0
 title: Prove the link-type count and the Markov weights instead of citing them (#17965)
-status: in-progress
+status: completed
 type: task
 priority: normal
 parent: qou-59vq
 created_at: 2026-12-23T04:45:00Z
-updated_at: 2026-12-23T04:45:00Z
+updated_at: 2026-12-23T08:55:00Z
 ---
 
 Issue #17965, branch `claude/summands-and-link-types`, on top of `claude/weyl-module-dimension` (qou-wmd8).
@@ -22,3 +22,5 @@ Issue #17965, branch `claude/summands-and-link-types`, on top of `claude/weyl-mo
 ## Done when
 
 The pull request is merged (needs the owner's card).
+
+Merged in PR #18064 (8c1b1f821e), 2026-12-23.

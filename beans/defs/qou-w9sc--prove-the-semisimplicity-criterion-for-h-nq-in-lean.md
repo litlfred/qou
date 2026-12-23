@@ -2,11 +2,11 @@
 # qou-w9sc
 $schema: bean/1.0.0
 title: 'Prove the semisimplicity criterion for H_n(q) in Lean instead of citing it (#17887)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T01:38:13Z
-updated_at: 2026-12-23T01:38:13Z
+updated_at: 2026-12-23T08:55:00Z
 parent: qou-59vq
 ---
 
@@ -24,3 +24,5 @@ Related: qou-otbb (completed) and PR 17274 cover generic q only. New here: the c
 
 - `SchurElementCriterion` (`X` arbitrary) carries no content as stated; see `WenzlSchurElementInstances.lean`.
 - `knot-eigenbasis-complete-proof` still cites the criterion: it stands before the new block in the chapter, so a link would point forward.
+
+Merged in PR #18064 (8c1b1f821e), 2026-12-23.
