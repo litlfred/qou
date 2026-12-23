@@ -1714,6 +1714,9 @@ import QOU.Core.TwistFillingQuadratic
 import QOU.Core.TwoBlockUnits
 import QOU.Core.TwoBridgeCorners
 import QOU.Core.TwoBridgeDiagram
+import QOU.Core.TwoBridgeEdgeClasses
+import QOU.Core.TwoBridgeEdgeGlue
+import QOU.Core.TwoBridgeEdges
 import QOU.Core.TwoBridgeSegments
 import QOU.Core.TwoBridgeTable
 import QOU.Core.TwoChannelTotalBindingFloor
