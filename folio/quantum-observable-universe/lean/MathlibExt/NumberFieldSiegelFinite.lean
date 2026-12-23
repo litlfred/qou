@@ -234,4 +234,136 @@ theorem SiegelFrame.nap_dot_v_le (h : SiegelFrame N ρ t c v) (hρ : 0 < ρ) (ht
 
 end Siegel
 
+/-! ## Comparing two Siegel frames of one lattice -/
+
+/-- A nonzero integer of `K` has norm at least one. -/
+theorem one_le_norm_int {z : 𝓞 K} (hz : z ≠ 0) :
+    1 ≤ mixedEmbedding.norm (mixedEmbedding K (z : K)) := by
+  rw [norm_eq_norm, ← Algebra.coe_norm_int]
+  have := Int.one_le_abs (Algebra.norm_ne_zero_iff.mpr hz)
+  have h2 : (1 : ℚ) ≤ |((Algebra.norm ℤ z : ℤ) : ℚ)| := by exact_mod_cast this
+  exact_mod_cast h2
+
+theorem coef_sum {n : Type*} [Fintype n] (o : n → mixedSpace K) (s : Finset ℕ)
+    (f : ℕ → n → mixedSpace K) : coef o (∑ l ∈ s, f l) = ∑ l ∈ s, coef o (f l) := by
+  simp only [coef, dot_sum_right, Finset.mul_sum]
+
+/-- **Lattice lower bound.** A vector of the lattice of `v'` whose top coordinate is at `L`
+has squared length of norm at least `N(d'_L)`. -/
+theorem norm_gs_le_norm_dot {n : Type*} [Fintype n] (v' : ℕ → n → mixedSpace K) {L : ℕ}
+    (hu : ∀ i < L + 1, IsUnit (dot (gs v' i) (gs v' i))) (z : ℕ → 𝓞 K) (hz : z L ≠ 0) :
+    mixedEmbedding.norm (dot (gs v' L) (gs v' L)) ≤
+      mixedEmbedding.norm (dot (∑ l ∈ range (L + 1), mixedEmbedding K (z l : K) • v' l)
+        (∑ l ∈ range (L + 1), mixedEmbedding K (z l : K) • v' l)) := by
+  set y := ∑ l ∈ range (L + 1), mixedEmbedding K (z l : K) • v' l with hy
+  have hu' : ∀ i < L, IsUnit (dot (gs v' i) (gs v' i)) := fun i hi => hu i (by omega)
+  have hP : proj v' L y = mixedEmbedding K (z L : K) • gs v' L := by
+    rw [hy, Finset.sum_range_succ, proj_add, proj_sum_smul_v v' hu', zero_add, proj_smul,
+      ← gs_eq_proj]
+  have h1 := one_le_norm_int hz
+  have h0 := mixedEmbedding.norm_nonneg (dot (gs v' L) (gs v' L))
+  calc mixedEmbedding.norm (dot (gs v' L) (gs v' L))
+      ≤ mixedEmbedding.norm (mixedEmbedding K (z L : K)) ^ 2 *
+          mixedEmbedding.norm (dot (gs v' L) (gs v' L)) :=
+        le_mul_of_one_le_left h0 (one_le_pow₀ h1)
+    _ = mixedEmbedding.norm (dot (proj v' L y) (proj v' L y)) := by
+        rw [hP, dot_smul_left, dot_smul_right, ← mul_assoc, map_mul, norm_star_mul]
+    _ ≤ (1 : ℝ) ^ Module.finrank ℚ K * mixedEmbedding.norm (dot y y) :=
+        norm_le_of_forall_le zero_le_one fun w => by
+          rw [one_mul]; exact normAtPlace_proj_le v' hu' w y
+    _ = _ := by rw [one_pow, one_mul]
+
+/-- A bounded property of naturals that holds somewhere has a greatest witness. -/
+theorem exists_top (P : ℕ → Prop) (N : ℕ) (h : ∃ l < N, P l) :
+    ∃ L < N, P L ∧ ∀ l, L < l → l < N → ¬ P l := by
+  induction N with
+  | zero => obtain ⟨l, hl, -⟩ := h; omega
+  | succ N ih =>
+    by_cases hN : P N
+    · exact ⟨N, Nat.lt_succ_self N, hN, fun l hl hl' => by omega⟩
+    · obtain ⟨l, hl, hPl⟩ := h
+      have hlN : l < N := by
+        rcases Nat.lt_succ_iff_lt_or_eq.mp hl with h | rfl
+        · exact h
+        · exact absurd hPl hN
+      obtain ⟨L, hLN, hPL, hmax⟩ := ih ⟨l, hlN, hPl⟩
+      refine ⟨L, by omega, hPL, fun m hLm hm => ?_⟩
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hm with h | rfl
+      · exact hmax m hLm h
+      · exact hN
+
+section Two
+
+variable {N : ℕ} {ρ t c : ℝ} {v v' : ℕ → Fin N → mixedSpace K}
+
+theorem dot_gs_v_of_lt (h : SiegelFrame N ρ t c v) {k l : ℕ} (hk : k < N) (hl : l < k) :
+    dot (gs v k) (v l) = 0 := by
+  rw [← coef_mul_dot (h.isUnit hk), coef_gs_v_of_lt v (fun m hm => h.isUnit (by omega)) hl,
+    zero_mul]
+
+/-- **Comparison of torus coordinates.** If `gs'_k` is not orthogonal to `gs_j`, then
+`N(d'_k)` is at most a constant times `N(d_j)`. -/
+theorem SiegelFrame.norm_le_of_dot_ne (h : SiegelFrame N ρ t c v) (h' : SiegelFrame N ρ t c v')
+    (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) (z : ℕ → ℕ → 𝓞 K)
+    (hz : ∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {k j : ℕ}
+    (hk : k < N) (hj : j < N) (hne : dot (gs v' k) (gs v j) ≠ 0) :
+    mixedEmbedding.norm (dot (gs v' k) (gs v' k)) ≤
+      max t 1 ^ N * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^ Module.finrank ℚ K *
+        (max t 1 ^ N * mixedEmbedding.norm (dot (gs v j) (gs v j)))) := by
+  set A := N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)
+  have hA : 0 ≤ A := by positivity
+  -- some `v_p`, `p ≤ j`, has a coordinate along some `v'_l`, `l ≥ k`
+  have hex : ∃ p ≤ j, ∃ l, k ≤ l ∧ l < N ∧ z l p ≠ 0 := by
+    by_contra hno
+    push_neg at hno
+    have hvp : ∀ p ≤ j, dot (gs v' k) (v p) = 0 := by
+      intro p hp
+      have e1 : ∑ l ∈ range k, dot (gs v' k) (mixedEmbedding K (z l p : K) • v' l) = 0 :=
+        Finset.sum_eq_zero fun l hl => by
+          rw [dot_smul_right, dot_gs_v_of_lt h' hk (Finset.mem_range.mp hl), mul_zero]
+      have e2 : ∑ l ∈ Ico k N, dot (gs v' k) (mixedEmbedding K (z l p : K) • v' l) = 0 :=
+        Finset.sum_eq_zero fun l hl => by
+          rw [hno p hp l (Finset.mem_Ico.mp hl).1 (Finset.mem_Ico.mp hl).2]
+          simp [dot]
+      rw [hz p (by omega), dot_sum_right, ← Finset.sum_range_add_sum_Ico _ hk.le, e1, e2,
+        add_zero]
+    obtain ⟨b, hb⟩ := exists_sub_proj v j (v j)
+    have hgs : gs v j = v j - ∑ l ∈ range j, b l • v l := by
+      rw [← hb, gs_eq_proj]; abel
+    apply hne
+    rw [hgs, dot_sub_right, dot_sum_right, hvp j le_rfl, zero_sub, neg_eq_zero]
+    exact Finset.sum_eq_zero fun l hl => by
+      rw [dot_smul_right, hvp l (Finset.mem_range.mp hl).le, mul_zero]
+  obtain ⟨p, hpj, l₀, hkl₀, hl₀N, hzl₀⟩ := hex
+  obtain ⟨L, hLN, ⟨hkL, hzL⟩, htop'⟩ := exists_top (fun l => k ≤ l ∧ z l p ≠ 0) N
+    ⟨l₀, hl₀N, hkl₀, hzl₀⟩
+  have htop : ∀ l, L < l → l < N → z l p = 0 := by
+    intro l hLl hlN
+    by_contra hzl
+    exact htop' l hLl hlN ⟨by omega, hzl⟩
+  have hvp : v p = ∑ l ∈ range (L + 1), mixedEmbedding K (z l p : K) • v' l := by
+    have e : ∑ l ∈ Ico (L + 1) N, mixedEmbedding K (z l p : K) • v' l = 0 :=
+      Finset.sum_eq_zero fun l hl => by
+        rw [htop l (by have := (Finset.mem_Ico.mp hl).1; omega) (Finset.mem_Ico.mp hl).2]
+        simp
+    rw [hz p (by omega), ← Finset.sum_range_add_sum_Ico _ (show L + 1 ≤ N by omega), e,
+      add_zero]
+  have h1 : mixedEmbedding.norm (dot (gs v' L) (gs v' L)) ≤
+      mixedEmbedding.norm (dot (v p) (v p)) := by
+    rw [hvp]
+    exact norm_gs_le_norm_dot v' (fun i hi => h'.isUnit (by omega)) (fun l => z l p) hzL
+  have h2 : mixedEmbedding.norm (dot (v p) (v p)) ≤
+      A ^ Module.finrank ℚ K * mixedEmbedding.norm (dot (gs v p) (gs v p)) :=
+    norm_le_of_forall_le hA fun w => h.nap_dot_v_le hρ ht hc (by omega) w
+  have h3 := h.norm_le hpj hj
+  have h4 := h'.norm_le hkL hLN
+  have hT : 0 ≤ max t 1 ^ N := by positivity
+  calc mixedEmbedding.norm (dot (gs v' k) (gs v' k))
+      ≤ max t 1 ^ N * mixedEmbedding.norm (dot (gs v' L) (gs v' L)) := h4
+    _ ≤ max t 1 ^ N * (A ^ Module.finrank ℚ K * mixedEmbedding.norm (dot (gs v p) (gs v p))) :=
+        mul_le_mul_of_nonneg_left (h1.trans h2) hT
+    _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h3 (by positivity)) hT
+
+end Two
+
 end NumberField.mixedEmbedding
