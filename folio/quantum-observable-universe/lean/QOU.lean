@@ -1190,6 +1190,7 @@ import MathlibExt.PairPartitionWeight
 import MathlibExt.PairPatternWords
 import MathlibExt.QCommutationWord
 import MathlibExt.QPairWord
+import MathlibExt.PairPatternWeight
 import MathlibExt.RelativeCycleLift
 import MathlibExt.RelativeCycles
 import MathlibExt.RelativeMayerVietoris
@@ -8862,7 +8863,9 @@ import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
+import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem1
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
+import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem3
 import QOU.Transcendental.FluidDynamics.KestenAmenability
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology.FinrankUnitaryInvariantsBasic
 import QOU.Transcendental.MathlibExt.HomogeneousRepresentation
