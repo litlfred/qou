@@ -89,47 +89,47 @@ def _trM_worker(args):
     """
     key, factors, q_str = args
     import mpmath as _mp
-    _mp.mp.dps = 50
     import pyhecke_native as _p
     from per_irrep_pole_atom import parts_of as _parts
     from tr_m_wenzl_bridge_mpfr import _load_y_lambda as _ly
-    yt = _ly(N_STRANDS, None)
-    total = _mp.mpf(0)
-    # Skip terms whose y_λ is structurally zero under convention D.
-    #
-    # The guard used to be `if y is None`, which only skips a MISSING entry.
-    # Under convention D, `y_λ = 0` for ℓ(λ) > 2 — but the loaded table carries
-    # those zeros as ROUND-OFF, not as exact 0, so `.get()` returns a tiny
-    # nonzero and every one of them was computed in full.
-    #
-    # MEASURED on the H₁₂ table (77 partitions of 12):
-    #
-    #     7 shapes   |y| ~ 1e-3    <- ℓ(λ) ≤ 2, the ones that contribute
-    #    70 shapes   |y| ≤ 1e-73   <- ℓ(λ) > 2, convention-D zeros as noise
-    #
-    # `count(|y| > 1e-40) == count(rows ≤ 2) == 7`. A 70-order gap, so the
-    # threshold is not a tuned parameter — anything in (1e-73, 1e-3) picks out
-    # the same 7 shapes.
-    #
-    # This was the ENTIRE cost. The skipped shapes are the expensive ones:
-    # (5,3,2,1,1) is dim 7700 and 120 s in MPFR by itself, against a y_λ of
-    # 1e-77, while the 7 that matter top out at dim 132. With them in, the
-    # MPFR run exceeded 3300 s and was killed. So this is NOT an MPFR
-    # affordability problem — the producer was doing convention-C-shaped work
-    # (every row contributes) against convention-D weights.
-    Y_VANISHING = _mp.mpf("1e-40")
-    for sh in _parts(N_STRANDS):
-        st = tuple(sh)
-        y = yt.get(st)
-        if y is None or abs(_mp.mpf(str(y))) < Y_VANISHING:
-            continue
-        # `chi_q_atomic_mpfr`, not `chi_q_atomic`. The f64 entry returns a
-        # double, and `_mp.mpf(str(<double>))` then lifted it back into a
-        # 50-dps accumulator — the laundering idiom, on a value with ~15 real
-        # digits. The MPFR entry returns a decimal string at `dps`.
-        chi = _p.chi_q_atomic_mpfr(st, factors, q_str, 50)
-        total += _mp.mpf(str(y)) * _mp.mpf(chi)
-    return key, _mp.nstr(total, 50)
+    with _mp.workdps(50):
+        yt = _ly(N_STRANDS, None)
+        total = _mp.mpf(0)
+        # Skip terms whose y_λ is structurally zero under convention D.
+        #
+        # The guard used to be `if y is None`, which only skips a MISSING entry.
+        # Under convention D, `y_λ = 0` for ℓ(λ) > 2 — but the loaded table carries
+        # those zeros as ROUND-OFF, not as exact 0, so `.get()` returns a tiny
+        # nonzero and every one of them was computed in full.
+        #
+        # MEASURED on the H₁₂ table (77 partitions of 12):
+        #
+        #     7 shapes   |y| ~ 1e-3    <- ℓ(λ) ≤ 2, the ones that contribute
+        #    70 shapes   |y| ≤ 1e-73   <- ℓ(λ) > 2, convention-D zeros as noise
+        #
+        # `count(|y| > 1e-40) == count(rows ≤ 2) == 7`. A 70-order gap, so the
+        # threshold is not a tuned parameter — anything in (1e-73, 1e-3) picks out
+        # the same 7 shapes.
+        #
+        # This was the ENTIRE cost. The skipped shapes are the expensive ones:
+        # (5,3,2,1,1) is dim 7700 and 120 s in MPFR by itself, against a y_λ of
+        # 1e-77, while the 7 that matter top out at dim 132. With them in, the
+        # MPFR run exceeded 3300 s and was killed. So this is NOT an MPFR
+        # affordability problem — the producer was doing convention-C-shaped work
+        # (every row contributes) against convention-D weights.
+        Y_VANISHING = _mp.mpf("1e-40")
+        for sh in _parts(N_STRANDS):
+            st = tuple(sh)
+            y = yt.get(st)
+            if y is None or abs(_mp.mpf(str(y))) < Y_VANISHING:
+                continue
+            # `chi_q_atomic_mpfr`, not `chi_q_atomic`. The f64 entry returns a
+            # double, and `_mp.mpf(str(<double>))` then lifted it back into a
+            # 50-dps accumulator — the laundering idiom, on a value with ~15 real
+            # digits. The MPFR entry returns a decimal string at `dps`.
+            chi = _p.chi_q_atomic_mpfr(st, factors, q_str, 50)
+            total += _mp.mpf(str(y)) * _mp.mpf(chi)
+        return key, _mp.nstr(total, 50)
 
 
 def main() -> int:
