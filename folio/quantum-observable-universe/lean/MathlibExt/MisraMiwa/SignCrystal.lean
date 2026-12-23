@@ -672,31 +672,37 @@ theorem exists_lift (i : I) (s : X) : ∃ x ∈ S.V R (S.wt s), x - Finsupp.sing
       rw [if_neg (by omega), Nat.add_sub_cancel, hF]; exact hc _ (by omega)
 
 omit [DecidableEq Λ] in
+/-- **Nakayama's lemma**: lifts of the elements of `X` span the lattice. -/
+theorem single_mem_lifts (ht : (t : R) = q) (hr : t ∈ Ideal.jacobson (⊥ : Ideal A))
+    (hf : ∀ μ, {s | S.wt s = μ}.Finite) {x : X → X →₀ R} (hx : ∀ s, x s ∈ S.V R (S.wt s))
+    (hx' : ∀ s, x s - Finsupp.single s 1 ∈ tL t (L X A)) (s : X) :
+    Finsupp.single s (1 : R) ∈ Submodule.span A (x '' {s' | S.wt s' = S.wt s}) := by
+  set T := {s' | S.wt s' = S.wt s}
+  refine Submodule.le_of_le_smul_of_le_jacobson_bot (I := Ideal.span {t})
+    (N' := Submodule.span A ((fun s => Finsupp.single s (1 : R)) '' T))
+    (Submodule.fg_span ((hf _).image _)) ((Ideal.span_singleton_le_iff_mem _).2 hr) ?_
+    (Submodule.subset_span ⟨s, rfl, rfl⟩)
+  rw [Submodule.span_le]
+  rintro _ ⟨s', hs', rfl⟩
+  refine Submodule.mem_sup.2 ⟨x s', Submodule.subset_span ⟨s', hs', rfl⟩,
+    Finsupp.single s' 1 - x s', ?_, add_sub_cancel _ _⟩
+  have h1 : x s' - Finsupp.single s' 1 ∈ Finsupp.supported R R T :=
+    Submodule.sub_mem _ (by have := hx s'; rwa [show S.wt s' = _ from hs'] at this)
+      (Finsupp.single_mem_supported R _ hs')
+  have h2 : ((q⁻¹ : Rˣ) : R) • (x s' - Finsupp.single s' 1) ∈
+      Submodule.span A ((fun s => Finsupp.single s (1 : R)) '' T) :=
+    mem_span_iff.2 ⟨mem_L.1 ((mem_tL_iff ht).1 (hx' s')), Submodule.smul_mem _ _ h1⟩
+  have h3 := Submodule.smul_mem_smul (Ideal.mem_span_singleton_self t) (Submodule.neg_mem _ h2)
+  rwa [Subring.smul_def, ht, smul_neg, smul_smul, Units.mul_inv, one_smul, neg_sub] at h3
+
+omit [DecidableEq Λ] in
 /-- **Nakayama's lemma**: an operator that maps lifts of the elements of `X` into the lattice
 preserves the lattice. -/
 theorem map_L (ht : (t : R) = q) (hr : t ∈ Ideal.jacobson (⊥ : Ideal A))
     (hf : ∀ μ, {s | S.wt s = μ}.Finite) {T : (X →₀ R) →ₗ[R] (X →₀ R)} {x : X → X →₀ R}
     (hx : ∀ s, x s ∈ S.V R (S.wt s)) (hx' : ∀ s, x s - Finsupp.single s 1 ∈ tL t (L X A))
     (hT : ∀ s, T (x s) ∈ L X A) {y : X →₀ R} (hy : y ∈ L X A) : T y ∈ L X A := by
-  have key : ∀ s, Finsupp.single s (1 : R) ∈ Submodule.span A (x '' {s' | S.wt s' = S.wt s}) := by
-    intro s
-    set T := {s' | S.wt s' = S.wt s}
-    refine Submodule.le_of_le_smul_of_le_jacobson_bot (I := Ideal.span {t})
-      (N' := Submodule.span A ((fun s => Finsupp.single s (1 : R)) '' T))
-      (Submodule.fg_span ((hf _).image _)) ((Ideal.span_singleton_le_iff_mem _).2 hr) ?_
-      (Submodule.subset_span ⟨s, rfl, rfl⟩)
-    rw [Submodule.span_le]
-    rintro _ ⟨s', hs', rfl⟩
-    refine Submodule.mem_sup.2 ⟨x s', Submodule.subset_span ⟨s', hs', rfl⟩,
-      Finsupp.single s' 1 - x s', ?_, add_sub_cancel _ _⟩
-    have h1 : x s' - Finsupp.single s' 1 ∈ Finsupp.supported R R T :=
-      Submodule.sub_mem _ (by have := hx s'; rwa [show S.wt s' = _ from hs'] at this)
-        (Finsupp.single_mem_supported R _ hs')
-    have h2 : ((q⁻¹ : Rˣ) : R) • (x s' - Finsupp.single s' 1) ∈
-        Submodule.span A ((fun s => Finsupp.single s (1 : R)) '' T) :=
-      mem_span_iff.2 ⟨mem_L.1 ((mem_tL_iff ht).1 (hx' s')), Submodule.smul_mem _ _ h1⟩
-    have h3 := Submodule.smul_mem_smul (Ideal.mem_span_singleton_self t) (Submodule.neg_mem _ h2)
-    rwa [Subring.smul_def, ht, smul_neg, smul_smul, Units.mul_inv, one_smul, neg_sub] at h3
+  have key := S.single_mem_lifts ht hr hf hx hx'
   have h2 : ∀ z ∈ L X A, z ∈ Submodule.span A (Set.range x) := fun z hz =>
     (Submodule.span_le.2 (by
       rintro _ ⟨s, rfl⟩
