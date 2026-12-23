@@ -342,10 +342,13 @@ def main() -> int:
     # muon/proton layer to declare. `independent` is the producer-declared token
     # for exactly that state -- see computations/audits/q0_anchor_consistency_audit.py
     # (AGENTS.md q0-anchor convention rule 4, "say which pin you used").
-    out = WitnessBuilder.wrap_legacy(
+    wb = WitnessBuilder.wrap_legacy(
         "chi-branch-point-count-genericity", witness,
         script_path=__file__, engine="python", start_time=t0,
-    ).save({
+    )
+    for name, ok, _ in checks:
+        wb.add_assertion(name, ok, True)
+    out = wb.save({
         "q0Anchor": "independent",
         "q0AnchorReason": (
             "q0-free: the probe is exact integer / Fraction combinatorics "

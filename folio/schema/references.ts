@@ -1795,6 +1795,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "haxel-jensen-suess1949" },
   { id: "bohr-mottelson-pines1958" },
   { id: "racah1943" },
+  { id: "scott1952" },
   { id: "kerman1961" },
   { id: "richardson1963" },
   { id: "dukelsky-pittel-sierra2004" },
@@ -2331,6 +2332,8 @@ const ORDER: Array<FileSlot | Reference> = [
   // library/ itself and checking it against the bibliography. 27 were
   // cited from computations/ with no entry at all.
 
+
+  { id: "dubois-kashaev2007" },
 
   { id: "neumann2004" },
 

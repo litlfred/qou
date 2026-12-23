@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2ba3e1329d9e",
+          "ts": "cd8c8627c0c7",
+          "lean": "cfa93375064b",
+          "lean_statement": "b699781404a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:52:51.774Z",
+        "reviewed_sha": "a08be3fb060a5baf560521448004d0c74ce063cb",
+        "evidence": "QOU.SchurWeyl.HeckeLR.pairMult_eq_lrCoeff, heckeChar_pair, character_word_append; QOU.Mathlib.SchurProduct.bsum_mul_bsum; QOU.Mathlib.SchurCauchy.prod_hsym, jt_expo",
+        "notes": "Author's own reading: Steps 1 to 4 match the Lean, for a field of characteristic 0, q not a root of unity, n_1, n_2 at least 1. Step 5 (q = 1) and the empty-partition conventions are proved in the text only. Not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:52:51.774Z"
+}

@@ -1,0 +1,9 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:descartes-knot-eigenbasis-general-q",
+  title: "Proof of knot eigenbasis completeness at a general parameter",
+  of: "prop:descartes-knot-eigenbasis-general-q",
+  uses: ["prop:descartes-knot-eigenbasis-general-q", "prop:quantum-schur-weyl-duality", "prop:knot-eigenbasis-complete", "thm:jones-markov-trace"],
+  lean: { ref: "qou:QOU.SchurWeyl.QuantumGL.knot_eigenbasis_general", validation: "leanok" },
+});

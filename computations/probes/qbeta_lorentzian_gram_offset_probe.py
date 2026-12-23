@@ -498,7 +498,7 @@ def main() -> int:
                      source=f"inertia ({pos},{neg},{nul}) holds at every tested q >= 1.05, an "
                             f"interval containing q0; transition at "
                             f"lambda_min -> -3/4 at q = 1 with no crossing")
-    wb.save()
+    wb.save({"q0Anchor": "proton"})
     print("  witness -> computations/probes/qbeta-lorentzian-gram-offset.witness.json")
     return 0
 

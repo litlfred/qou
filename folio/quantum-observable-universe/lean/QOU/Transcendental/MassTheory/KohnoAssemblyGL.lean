@@ -152,6 +152,13 @@ abbrev MatN (d m : ℕ) := Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
+/-- The norm of `End((ℂ^d)^{⊗(m+1)})` used by the KZ equation, for later files. -/
+noncomputable abbrev matNNormedRing (d m : ℕ) : NormedRing (MatN d m) := inferInstance
+
+/-- The norm of `End((ℂ^d)^{⊗(m+1)})` is compatible with the scalars. -/
+noncomputable abbrev matNNormedAlgebra (d m : ℕ) :
+    @NormedAlgebra ℂ (MatN d m) _ (matNNormedRing d m).toSeminormedRing := inferInstance
+
 theorem kzQuadN (m : ℕ) (c κ : ℂ) :
     ∀ hm : 0 < m, IsHeckeQuad (Complex.exp (2 * κ * (Real.pi * I) * c)) (qC κ) (qC κ)⁻¹
       ((kzBraidRep (permRepN (R := ℂ) (d := d) (k := m + 1)) κ c (σ ⟨0, hm⟩) :

@@ -2,6 +2,7 @@
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(HERE, "..", "composite_beta_error_split"))
+import _path_bridge  # noqa: F401,E402  (puts computations/substrate on the path; qou-pa02)
 import mpmath as mp
 import qou_substrate.precision as _P
 setattr(mp.mp, "dps", _P.COMPUTE_DPS)

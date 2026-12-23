@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-22T11:26:39.021Z",
         "reviewed_sha": "c6d3c193ccc39eddccdfc47215048886a5d32805",
         "evidence": "Read statement against Lean: parts 1 and 3 are decomposition_proved_part (any commutative ring; words, extended to the image by linearity as the proof says); part 2 is quantum_schur_weyl_duality_sl2 with isotypicDecomp, and mult_spin gives spin (l1-l2)/2 in characteristic 0, matching the restriction in the text. Reviewed by the agent that wrote the proof."
+      },
+      {
+        "field_hash": {
+          "md": "c6a4cc3aed34",
+          "ts": "ff3906d7a8c4",
+          "lean": "3df7ddf78460",
+          "lean_statement": "965475d670df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:43:10.299Z",
+        "reviewed_sha": "cc478eeb670e18967e1bc68e9dab81e7ed06931f",
+        "evidence": "Every clause of the statement is a clause of the lean.ref theorem; char 0, q not a root of unity in both."
       }
     ]
   },
-  "updated_at": "2026-12-22T11:26:39.021Z"
+  "updated_at": "2026-12-22T18:43:10.299Z"
 }

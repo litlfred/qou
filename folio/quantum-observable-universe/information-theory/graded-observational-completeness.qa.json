@@ -33,8 +33,58 @@
         "reviewed_at": "2026-12-22T15:09:54.037Z",
         "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
         "notes": "Scope sentence and narrower title added (owner card 2026-12-22): completeness over finite admissible sets with Bool evaluation, which is what the Lean proves."
+      },
+      {
+        "field_hash": {
+          "md": "d3f77dcc974b",
+          "ts": "22bcc795bda8",
+          "lean": "09f5b94f92f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:35:02.062Z",
+        "reviewed_sha": "793f47f0de52c219a80faaacb43b58faefe2fea1",
+        "evidence": "graded_observational_completeness: nine conjuncts for clauses 1-4 unchanged; clause 5 = derives_iff_entails, not_derives_bot_iff, entails_compact, derives_comap_iff; proof follows exists_finite, exists_maximal, holds_iff_mem.",
+        "notes": "Clause 5 read against the Lean; clauses 1-4 unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "1e4899bfaa88",
+          "ts": "22bcc795bda8",
+          "lean": "09f5b94f92f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:36:05.621Z",
+        "reviewed_sha": "bc2708d07e1708b32bd0b8b98cadf9e717c9e333",
+        "evidence": "graded_observational_completeness: conjuncts for clauses 1-4 unchanged; clause 5 = derives_iff_entails, not_derives_bot_iff, entails_compact, derives_comap_iff.",
+        "notes": "Clause 5 read against the Lean; clauses 1-4 unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "d8fb51106bc8",
+          "ts": "22bcc795bda8",
+          "lean": "09f5b94f92f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:47:05.900Z",
+        "reviewed_sha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+        "notes": "Clause 1 now states Lawvere's fixed-point theorem in any category with binary products and a terminal object, and for types; the Lean adds the matching conjuncts (QOU.Lawvere.fixed_point, Function.lawvere_fixed_point) and derives the diagonal obstruction from it. Owner card 2026-12-22 23:06Z."
       }
     ]
   },
-  "updated_at": "2026-12-22T15:09:54.037Z"
+  "updated_at": "2026-12-22T23:47:05.900Z"
 }

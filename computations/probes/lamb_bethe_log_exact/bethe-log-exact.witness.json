@@ -4,5 +4,10 @@
   "ln_k0_1s_Ry": "2.984128555765497610759777",
   "literature": "2.984128555765 (Drake-Swainson 1990)",
   "q0Anchor": "independent",
-  "q0AnchorReason": "Coulomb problem in atomic units only; no q0"
+  "q0AnchorReason": "Coulomb problem in atomic units only; no q0",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:57:55.607664+00:00",
+  "scriptFile": "bethe_log_exact.py",
+  "scriptHash": "b01325d3a1e9",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

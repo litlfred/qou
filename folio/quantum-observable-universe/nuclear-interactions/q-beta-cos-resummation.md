@@ -1,4 +1,4 @@
-**$\mathfrak{Q}_\beta$ cos-resummation (conditional on the $\beta$-decay :refterm[transfer matrix]{#transfer-matrix-operator}).**
+**$\mathfrak{Q}_\beta$ cos-resummation (the trace identity is conditional on the spectrum of the $\beta$-decay :refterm[transfer matrix]{#transfer-matrix-operator}).**
 *Let $z = q^3/(q^2+1)$ be the Markov parameter and $h = q - q^{-1}$. The cos-resummation dresses a $\mathfrak{Q}_\beta$ base by the classical cosine of the half eigenphase:*
 $$
   \mathfrak{Q}_\beta^{\mathrm{cos}}
@@ -23,4 +23,4 @@ $$
 $$
 
 
-**Non-invariance under the :refterm[bar involution]{#bar-involution}.** Deriving an even resummation factor from $q \mapsto q^{-1}$ would require $z(q^{-1}) = z(q)$ so that $\alpha \mapsto -\alpha$. For $z(q) = q^3/(q^2+1)$, however, $z(q^{-1}) = 1/(q^3+q) \neq z(q)$ whenever $q \neq 1$ (unlike bar-symmetric expressions such as $1/(q^{1/2}+q^{-1/2})$). Consequently, the bar involution does not negate $\alpha$ at $z = q^3/(q^2+1)$, and the cosine factor is stated as a tested definition rather than a consequence of bar symmetry.
+**Non-invariance under the :refterm[bar involution]{#bar-involution}.** Deriving an even resummation factor from $q \mapsto q^{-1}$ would require $z(q^{-1}) = z(q)$ so that $\alpha \mapsto -\alpha$. For $z(q) = q^3/(q^2+1)$, however, $z(q^{-1}) = 1/(q^3+q) \neq z(q)$ for every $q > 0$ with $q \neq 1$ (equality holds exactly when $q^4 = 1$) (unlike bar-symmetric expressions such as $1/(q^{1/2}+q^{-1/2})$). Consequently, the bar involution does not negate $\alpha$ at $z = q^3/(q^2+1)$, and the cosine factor is stated as a tested definition rather than a consequence of bar symmetry.

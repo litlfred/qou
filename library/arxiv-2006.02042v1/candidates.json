@@ -39,9 +39,9 @@
    "in-paper": 1
   },
   "by_lean_status": {
-   "proved-here": 1
+   "stated": 1
   },
-  "needs_lean_proof": 0
+  "needs_lean_proof": 1
  },
  "candidates": [
   {
@@ -89,7 +89,7 @@
    "claim_id": "arxiv-2006.02042v1#lemma:2.1",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Machinery/AJMinimality.lean:hc3_eq"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NguyenTranTorus.lean:nguyen_tran_lemma_2_1"
    ],
    "needs_lean_proof": false
   }

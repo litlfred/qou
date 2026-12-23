@@ -31,6 +31,8 @@ menu of parameter-free categorical candidates and REPORTS the residual.
 Output: flavor-split-3strand-derivation-probe.witness.json + stdout table.
 """
 from __future__ import annotations
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -72,7 +74,7 @@ COMP = HERE.parent
 sys.path.insert(0, str(COMP))
 sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP / "markov"))
-sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
+sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 import _path_bridge  # noqa: E402, F401
 
 from markov_trace_canonical import tr_M_word  # noqa: E402

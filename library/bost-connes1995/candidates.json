@@ -44,11 +44,12 @@
    "statement": "H_Q is presented by isometries μ_n and unitaries e(γ), γ ∈ Q/Z, with μ_nμ_m = μ_{nm}, μ_n*μ_n = 1, μ_nμ_m* = μ_m*μ_n for (n,m) = 1, e(γ)μ_n = μ_n e(nγ), and μ_n e(γ) μ_n* = (1/n) Σ_{nδ=γ} e(δ).",
    "lean": "QOU.MathlibExt.BostConnes.rho_mul, QOU.MathlibExt.BostConnes.avgProj_mul_self",
    "lean_file": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-   "status": "partial: relation (f) is multiplicative with unit the idempotent μ_nμ_n*; the presentation itself is not formalised",
+   "status": "proved: BostConnes.bostConnesProp18_heckeQ, for the algebra of finitely supported functions on the double cosets with convolution; the involution is twisted by the modular character, which replaces the factor n^{-1/2} in μ_n",
    "claim_id": "bost-connes1995#proposition:18",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_named_hypothesis": "BostConnes.BostConnesProp18",
    "lean_partial": [
+    "BostConnes.bostConnesProp18_heckeQ",
     "BostConnes.rho_mul",
     "BostConnes.avgProj_mul_self"
    ],

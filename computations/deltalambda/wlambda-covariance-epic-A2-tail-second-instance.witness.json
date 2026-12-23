@@ -172,5 +172,14 @@
    "sign": "+"
   }
  ],
- "runtime_s": 0.201416015625
+ "runtime_s": "0.207",
+ "scriptFile": "wlambda_covariance_epic_A2_tail_second_instance_probe.py",
+ "scriptHash": "bc8147efa393",
+ "scriptCommitSha": "unknown",
+ "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:49:24.248702+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
