@@ -108,6 +108,8 @@ export default chapter({
         "observable-mtc",
         "observable-mtc-modular",
         "observable-mtc-modular-proof",
+        "observable-mtc-verlinde",
+        "observable-mtc-verlinde-proof",
         "observable-mtc-remark",
         "observable-mtc-braiding",
         "bn-mtc-action",
