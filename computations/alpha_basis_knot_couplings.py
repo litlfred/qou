@@ -88,8 +88,10 @@ def delta_q(q, k):
 
 
 def main() -> None:
+    if not HAVE_MP:
+        raise RuntimeError("mpmath is required; refusing float64 fallback.")
     w = WitnessBuilder("alpha-basis-knot-couplings", engine="python")
-    q = mp.mpf(Q0) if HAVE_MP else float(Q0)
+    q = mp.mpf(Q0)
     h = q - 1 / q
 
     # The 6 cohomological force-knots and their effective delta_q exponent.
@@ -108,8 +110,7 @@ def main() -> None:
     print("=" * 74)
     print("alpha_{basis-knot} couplings — PRE-ARCHIMEDEAN foundation (no pi)")
     print("=" * 74)
-    print(f"  q0 = {mp.nstr(q, 12) if HAVE_MP else q}   h = q - 1/q = "
-          f"{mp.nstr(h, 8) if HAVE_MP else h}")
+    print(f"  q0 = {mp.nstr(q, 12)}   h = q - 1/q = {mp.nstr(h, 8)}")
     print(f"  delta_q(T_{{2,k}}) = q^k - q^-k = h*[k]_q  (in Z[q^+-1/2, h^-1], NO pi)")
     print()
     print(f"  {'knot':6s} {'strand':>6s} {'k_eff':>6s} {'[k]_q':>14s} "
@@ -124,8 +125,8 @@ def main() -> None:
             continue
         bk = qbracket(q, keff)
         dq = delta_q(q, keff)
-        bks = mp.nstr(bk, 10) if HAVE_MP else f"{bk:.6f}"
-        dqs = mp.nstr(dq, 10) if HAVE_MP else f"{dq:.6f}"
+        bks = mp.nstr(bk, 10)
+        dqs = mp.nstr(dq, 10)
         print(f"  {name:6s} {strand:>6d} {keff:>6d} {bks:>14s} {dqs:>14s}  {force}")
         data[name] = {"strand": strand, "k_eff": keff, "force": force,
                       "qbracket": str(bk), "delta_q": str(dq)}
@@ -134,7 +135,7 @@ def main() -> None:
     inv_alpha = q * qbracket(q, 9) * qbracket(q, 10)
     # cross-check the trace-ratio identity h^2/(q dq9 dq10) = 1/(q[9][10]):
     alt = h ** 2 / (q * delta_q(q, 9) * delta_q(q, 10))
-    codata = mp.mpf(CODATA_INV_ALPHA) if HAVE_MP else float(CODATA_INV_ALPHA)
+    codata = mp.mpf(CODATA_INV_ALPHA)
     resid = (inv_alpha - codata) / codata
     print()
     print(f"  alpha_EM := alpha_{{T_2_3}} (electromagnetic). PRE-ARCHIMEDEAN bare:")
