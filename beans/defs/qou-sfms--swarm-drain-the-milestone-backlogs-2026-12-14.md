@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T03:24:00Z
+updated_at: 2026-12-23T04:11:42Z
 parent: qou-swrm
 ---
 
@@ -715,3 +715,6 @@ R-matrix of U_q(g) for every finite type PROVED (standard axioms, no admit); on 
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 2026-12-23 (lane: open conjectures). Three more cited classes are now proved in Lean, saved on local branches and offered to the owner on one card with Haberland (#17888): Koblitz–Ogus criterion (#17914, class DeligneKoblitzOgus removed); Gauss-sum criterion (#17932): the class StickelbergerTateType was FALSE (F_16, N = 5, m = [1/5] − 3[2/5]) and is replaced by a proved criterion over integral domains; Gross–Koblitz formula (#17959, class GrossKoblitz removed, MoritaGamma.gaussSum_eq in QOU/Transcendental/MathlibExt/GrossKoblitz/). Patch: /mnt/project-files/open-conjectures-lane/koblitz-ogus-stickelberger-grosskoblitz.patch. Standard axioms only.
+
+## 2026-12-23 - lane R5-N1
+Drinfeld-Kohno PROVED for every finite-dimensional sl_2-module (qou-86jb), standard axioms; one owner card with qou-07pq and the R-matrix. Next: qou-t3cm, the KZ side for symmetric powers of C^k, every k.

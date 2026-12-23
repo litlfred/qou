@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-23T01:58:45Z
+updated_at: 2026-12-23T04:11:42Z
 ---
 
 Block `prop:drinfeld-kohno-theorem` (folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem.ts) is provedIn `kassel1995` (Thm. XIX.4.2 (after Kohno 1987 and Drinfeld 1990)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-86jb"]`.
@@ -45,3 +45,8 @@ PR 17838 merged (tensor powers of C^d at each point, type A). Outside type A the
 ## 2026-12-23 (01:55Z) - R-matrix layer proved for every finite type
 Branch claude/project-thread-ulzdgk f357984bc69, owner's card posted. 8 new files, about 2,300 lines: MathlibExt/QuantumCasimir/{WordCoproduct, QuasiR, RMatrix, YangBaxter, RMatrixFiniteType, TensorAssoc, DoubleBraiding}.lean and BraidKnotOctonion/QuantumGroupBraidAction.lean. Over any commutative ring where q_i - q_i^-1 and [m]_{q_i} are units: R intertwines the two coproducts, both coproduct rules, Yang-Baxter, invertibility, braid group action on M^{(n+2)} commuting with U_q(g), and Drinfeld's formula for the double braiding (rCheckWt_double). QWt.exists_rmatrix gives the hypotheses over a field, for q not a root of unity with a b-th root of q. Strangler debt: the simply-laced tensor lemmas in MathlibExt/QuantumWeightIntertwiner.lean (tensor, intertwines_assoc) are special cases of tensorOf and intertwines_assocOf.
 Still open here: every finite-dimensional sl_2-module V on the KZ side, after the corner step (branch claude/dk-corner-conj-2026-12-22).
+
+## 2026-12-23 - Drinfeld-Kohno proved for every finite-dimensional sl_2-module
+Branch claude/project-thread-ulzdgk 9b5f4b4afe8, owner's card posted (with qou-07pq and the R-matrix). `KZHolonomy.Cabling.drinfeld_kohno`: for q = e^{2 pi i kappa} not a root of unity there is one U_q(sl_2)-module tau on the space V, with the weight spaces of V, such that on every V^{(m+1)} the KZ monodromy is conjugate to sigma_j -> P_j R_{j,j+1}. Axioms: propext, Classical.choice, Quot.sound. The proposition prop:drinfeld-kohno-theorem points at it; its statement changed to q = e^{pi i lambda} for d Phi = omega Phi, with no scalar factor.
+Layer size: about 6,000 lines. Analytic side: 32 files in KZHolonomy/Cabling, one theorem each. Algebra over any commutative ring: BraidKnotOctonion/{SiteEmbedding, GhostStrands, SiteRMatrix, SiteFamily, SymPowerModel, WeightCorner, ModulePieces, CasimirSites, GhostCasimir, ClusterAssembly, BlockSites, GhostArrays, ModuleResidues, WordContent, FlipAlgebra} and others.
+Strangler debt: kzBlock_conj_cabledJimbo and kzBlock_conj_alg are close to special cases of ghostBlock_conj; exists_conj_of_continuous repeats the connectivity step of kz_conj_jimbo_complex; the old spin steps are special cases of drinfeld_kohno. Close after the merge.

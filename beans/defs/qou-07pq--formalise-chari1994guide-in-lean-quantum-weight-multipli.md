@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-23T01:58:45Z
+updated_at: 2026-12-23T04:11:42Z
 parent: qou-pcit
 ---
 
@@ -106,3 +106,6 @@ Branch claude/project-thread-ulzdgk at 646180cee2b, rebased on main after PR 178
 
 ## 2026-12-23 (01:55Z) - card renewed
 Branch claude/project-thread-ulzdgk at f357984bc69, merged with main dfed577d1c. The owner's card now covers this proof and the R-matrix batch (one PR). KG-UPDATE PASS, 14 strangler ratchets clean, paper-preflight pass.
+
+## 2026-12-23 - on the combined card
+Branch claude/project-thread-ulzdgk 9b5f4b4afe8, one owner card with qou-86jb. 14 strangler ratchets clean, KG-UPDATE PASS.

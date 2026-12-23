@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-22T20:35:38Z
+updated_at: 2026-12-23T04:11:42Z
 parent: qou-pcit
 ---
 
@@ -105,3 +105,6 @@ Limits: R is defined by the product formula, on polynomials, not as an element o
 Layer size: 4 files, about 1930 lines. Axioms: propext, Classical.choice, Quot.sound. Strangler, KG and preflight not yet run on this commit.
 Bundle: /mnt/project-files/quantum-group-lane/k-columns.bundle (applies on b9d14a27b29).
 Remaining for Theorem 7.1: Kohno-Drinfeld for higher spin (qou-86jb, PR #17531 in progress in another thread).
+
+## 2026-12-23 - plan for the last step of Theorem 7.1
+`KZHolonomy.Cabling.ghostBlock_conj` (qou-86jb, branch claude/project-thread-ulzdgk 9b5f4b4afe8) holds for every d and every element of the span of the permutations, so it applies to the symmetrisers. Next: Kohno-Drinfeld for gl_k on S^{mu_1} C^k (x) ... (x) S^{mu_n} C^k, then the comparison with `weylOp_eq_columnR`.
