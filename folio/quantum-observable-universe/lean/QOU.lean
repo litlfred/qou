@@ -506,6 +506,9 @@ import MathlibExt.LinearSimplices
 import MathlibExt.MayerVietorisChains
 import MathlibExt.MayerVietorisEuler
 import MathlibExt.MayerVietorisFinite
+import MathlibExt.RelativeChains
+import MathlibExt.TripleChains
+import MathlibExt.ChainNaturality
 import MathlibExt.ProjectiveFrame
 import MathlibExt.SimplicialHomotopyChain
 import MathlibExt.SingularHomotopyInvariance
@@ -5677,6 +5680,13 @@ import QOU.Transcendental.MathlibExt.SphereEuler
 import QOU.Transcendental.MathlibExt.SphereBundleEuler
 import QOU.Transcendental.MathlibExt.SingularAffine
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
+import QOU.Transcendental.MathlibExt.SingularExcision
+import QOU.Transcendental.MathlibExt.SingularSphere
+import QOU.Transcendental.MathlibExt.SphereCharts
+import QOU.Transcendental.MathlibExt.PuncturedSphere
+import QOU.Transcendental.MathlibExt.SingularSphereBase
+import QOU.Transcendental.MathlibExt.SingularPairs
+import QOU.Transcendental.MathlibExt.SingularNaturality
 import QOU.Transcendental.MathlibExt.SingularLebesgue
 import QOU.Transcendental.MathlibExt.SingularMayerVietorisEuler
 import QOU.Transcendental.MathlibExt.SingularOpenMayerVietoris

@@ -6,7 +6,7 @@ the electron knot is the trefoil 3_1 = T(2,3) = σ₀σ₁σ₀, a (2,3) TORUS k
 hence Seifert-fibered, hence NON-hyperbolic.  Its hyperbolic volume is 0
 (Gromov norm of a torus-knot complement = 0; KVC's convention sends the
 Kashaev limit of a non-hyperbolic knot to 0 — see
-content/.../mass-theory/kashaev-volume-conjecture.md, line "with the
+content/.../mass-archimedean-realisation/kashaev-volume-conjecture.md, line "with the
 convention that the right-hand side vanishes when K is not hyperbolic").
 
 Yet its ALGEBRAIC quantum volume — the Markov trace tr_M / Jones polynomial —

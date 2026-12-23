@@ -223,23 +223,97 @@ def ohara_integrand(u, v, vhat, L, scale=None, radius: int = LATTICE_R):
     return 1 / d_nt ** 2 - 1 / d_arc ** 2
 
 
+def _ohara_voronoi_energy(v, scale=None, radius: int = LATTICE_R):
+    """Exact closed-form O'Hara energy on the flat torus via 1D Voronoi envelope.
+
+    Along u in [0, L], |u*vhat - lam|^2 = u^2 - 2*u_lam*u + |lam|^2 is a linear
+    function of u plus u^2. The lower envelope partitions [0, L] into exact
+    subintervals [a_k, b_k] on each of which a single lattice point lam_k is
+    nearest. On trivial cells (0 or v) the integrand vanishes identically; on
+    every non-trivial cell (h_k > 0),
+      int_{a_k}^{b_k} du / ((u - u_k)^2 + h_k^2) = [atan((u - u_k)/h_k) / h_k]
+    and int_{a_k}^{b_k} du / d_arc(u)^2 is elementary (-1/u or 1/(L - u)).
+    """
+    L = abs(v)
+    if L == 0:
+        return None
+    vhat = v / L
+    one = mp.mpf(1) if scale is None else scale
+    key_dps = max(15, mp.mp.dps - 5)
+    pts: dict[str, tuple] = {}
+    # Seed with the two trivial translates 0 and v (which define d_arc(u)).
+    for r2, u_lam, h_lam, is_triv in (
+        (mp.mpf(0), mp.mpf(0), mp.mpf(0), True),
+        (L * L, L, mp.mpf(0), True),
+    ):
+        pts[mp.nstr(u_lam, key_dps)] = (r2, u_lam, h_lam, is_triv)
+    for a in range(-radius, radius + 1):
+        for b in range(-radius, radius + 1):
+            lam = (mp.mpf(a) + mp.mpf(b) * OMEGA) * one
+            if abs(lam) < TOL or abs(lam - v) < TOL:
+                continue
+            z = lam * mp.conj(vhat)
+            u_lam = mp.re(z)
+            h_lam = abs(mp.im(z))
+            r2 = abs(lam) ** 2
+            k = mp.nstr(u_lam, key_dps)
+            if k not in pts or r2 < pts[k][0]:
+                pts[k] = (r2, u_lam, h_lam, False)
+    lines = sorted(pts.values(), key=lambda item: item[1])
+    hull = []
+    for r2, u_lam, h_lam, is_triv in lines:
+        while hull:
+            x_prev, r2_p, u_p, h_p, _ = hull[-1]
+            if u_lam == u_p:
+                if r2 < r2_p:
+                    hull.pop()
+                    continue
+                break
+            x_int = (r2 - r2_p) / (2 * (u_lam - u_p))
+            if x_int <= x_prev:
+                hull.pop()
+            else:
+                hull.append((x_int, r2, u_lam, h_lam, is_triv))
+                break
+        if not hull:
+            hull.append((-mp.inf, r2, u_lam, h_lam, is_triv))
+    half_L = L / 2
+    total = mp.mpf(0)
+    for idx, (x0, r2, u_lam, h_lam, is_triv) in enumerate(hull):
+        x1 = hull[idx + 1][0] if idx + 1 < len(hull) else mp.inf
+        s_lo = max(mp.mpf(0), x0)
+        s_hi = min(L, x1)
+        if s_hi <= s_lo or is_triv:
+            continue
+        if h_lam < TOL:
+            # Non-primitive multiply-covered geodesic: a non-trivial lattice
+            # translate lies on the open segment (0, L), so 1/d_ambient^2 has a
+            # non-integrable double pole (infinite O'Hara energy).
+            return None
+        segs = (
+            [(s_lo, half_L, True), (half_L, s_hi, False)]
+            if s_lo < half_L < s_hi
+            else [(s_lo, s_hi, s_hi <= half_L)]
+        )
+        for seg_a, seg_b, is_left in segs:
+            i_amb = (mp.atan((seg_b - u_lam) / h_lam) - mp.atan((seg_a - u_lam) / h_lam)) / h_lam
+            i_arc = ((-1 / seg_b) - (-1 / seg_a)) if is_left else ((1 / (L - seg_b)) - (1 / (L - seg_a)))
+            total += i_amb - i_arc
+    return L * total
+
+
 def ohara_energy(m: int, ell: int, radius: int = LATTICE_R):
     """HALF C: the O'Hara / Moebius energy of the closed geodesic in class
     `(m, l)` on the flat cusp torus.
 
         E = L * int_0^L [ 1/d_ambient(u)^2 - 1/d_arc(u)^2 ] du
 
-    by translation invariance along the geodesic. The integrand is identically
-    zero near `u = 0` and `u = L` (check [C2]), so the quadrature sees no
-    singularity."""
+    evaluated in exact closed form over the 1D Voronoi partition of [0, L]."""
     v = lattice_vector(m, ell)
     L = abs(v)
     if L == 0:
         return None, L
-    vhat = v / L
-    val = mp.quad(lambda u: ohara_integrand(u, v, vhat, L, None, radius),
-                  [mp.mpf(0), L / 2, L])
-    return L * val, L
+    return _ohara_voronoi_energy(v, None, radius), L
 
 
 def main() -> int:
@@ -312,11 +386,7 @@ def main() -> int:
 
     def scaled_energy(m, ell, scale):
         vv = lattice_vector(m, ell) * scale
-        LL = abs(vv)
-        vh = vv / LL
-        return LL * mp.quad(
-            lambda u: ohara_integrand(u, vv, vh, LL, scale),
-            [mp.mpf(0), LL / 2, LL])
+        return _ohara_voronoi_energy(vv, scale)
 
     lnq = mp.log(Q0)
     e_unit = scaled_energy(1, 3, mp.mpf(1))
