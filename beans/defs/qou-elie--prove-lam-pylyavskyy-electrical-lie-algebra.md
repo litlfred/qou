@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - cited-result
 created_at: 2026-12-23T06:36:06Z
-updated_at: 2026-12-23T06:36:06Z
+updated_at: 2026-12-23T06:59:37Z
 parent: qou-fpjy
 ---
 
@@ -24,3 +24,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).
 - Theorem 3.1 and Lemma 3.2 proved over every commutative ring in which 2 is invertible; rank m(m+1)/2 for every m.
 - For n at least 2 the isomorphism with sp_2n fails when 2 is not invertible (proved).
 - Open: Lemmas 5.4, 5.5, 5.6, Proposition 5.7, Section 4.3.
+
+2026-12-23: branch claude/electrical-lie-algebra-2026-12-23 at 215d94d5d0. Proved: Theorem 3.1, Lemma 3.2, Proposition 4.9, Theorem 4.10 (false as printed for n >= 2: [e_2,e_3] is missing from the generators; corrected), Lemmas 5.4, 5.5, 5.6, Proposition 5.7 with Remark 5.1. Formula (6) has a misprint. Checks: 14 ratchets 0, KG-UPDATE PASS, standard axioms only. Open in the paper: Proposition 4.2, Theorems 4.3 and 4.5, Corollaries 4.6 and 4.7, Lemma 4.8, Lemma 5.1 for all types. Waits for the owner's card to open and merge.
