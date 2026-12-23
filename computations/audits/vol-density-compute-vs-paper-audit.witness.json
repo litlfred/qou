@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:06.109508+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 4,
+  "computedAt": "2026-12-22T22:10:26.673086+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "durationMs": 3,
   "computation": "vol-density-compute-vs-paper-audit",
   "scriptFile": "vol_density_compute_vs_paper_audit.py",
   "scriptHash": "32b77b34915b",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -15,7 +15,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -23,7 +23,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -113,12 +113,12 @@
       "paper_J_B3_q0": "0.998562163836787265951213135147",
       "ratio_lw_over_J": "2.53642662232230202524964399443",
       "m_e_MeV": "0.51099895069",
-      "m_avg_codata_MeV": "938.91875561",
+      "m_avg_codata_MeV": "938.918755685",
       "m_avg_production_MeV": "966.04982446659753566",
       "m_avg_paper_perblock_MeV": "380.87040088788432299",
-      "gap_production_pct": "2.88960772106",
-      "gap_paper_perblock_pct": "-59.4352121936",
-      "fraction_of_prod_gap_recovered_pct": "-1956.86092823"
+      "gap_production_pct": "2.88960771284",
+      "gap_paper_perblock_pct": "-59.4352121968",
+      "fraction_of_prod_gap_recovered_pct": "-1956.86093419"
     }
   },
   "q0Anchor": "proton",

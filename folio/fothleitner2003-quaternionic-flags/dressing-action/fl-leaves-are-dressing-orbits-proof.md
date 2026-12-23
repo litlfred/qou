@@ -9,3 +9,7 @@ B_i=\mathrm{diag}(d_1^i,\dots,d_n^i)\,\mathrm{diag}(r_1^i,\dots,r_n^i),\qquad r_
 $$
 
 But as the orbits are parametrized by $\Sigma$, we know that $d_j^1$ corresponds to $d_j^2$, which implies that $B_2B_1^{-1}$ must be in $\mathcal{R}$, from which it follows that the $K_i$'s lie in the same orbit. $\square$
+
+> **Erratum E7.1** *(settled by the author, 2026-12-22)*. False for every $n\ge2$. The proof assumes at the start that the leaves fill $\mathrm{Sp}(n)$, and by [erratum E5.5](#prf:fl-leaves-in-cells) they do not.
+
+**Check (this edition, erratum E7.1).** The orbits of the dressing action cover $\mathrm{Sp}(n)$. So if the leaves were the orbits, every point would lie on a leaf. By [erratum E5.5](#prf:fl-leaves-in-cells) no leaf passes through $f_{1,2}(A)$, where $A$ is a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$.

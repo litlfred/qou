@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T12:52:11.166250+00:00",
-  "commitSha": "5f5a375148698debdab67831e13ae0c18bd5a505",
+  "computedAt": "2026-12-22T22:13:50.744452+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "codata2022_central_values_match_nist_table_80dps",
@@ -44,11 +44,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "experimental-constants-codata2022-crosscheck",
   "scriptFile": "experimental_constants_codata2022_crosscheck_probe.py",
   "scriptHash": "18e6fcd8223d",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "scriptCommitSha": "9ff610d0ad0071d921c769145cf43b1ffa11bc63",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -57,14 +57,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -145,11 +145,11 @@
       "M_N_MINUS_P_MEV_codata2022": "1.29333251000000000000000000000000000000000000000000000000000",
       "M_N_MINUS_P_MEV_ERR_codata2022": "0.000000380000000000000000000000000000000000000000000000000000000000",
       "L2_DELTA_PN_VALUE": "1.29333251000000000000000000000000000000000000000000000000000",
-      "Q_NEUTRON_MEV_ame_3input": "0.782333409310000000000000000000000000000000000000000000000000",
-      "Q_NEUTRON_MEV_ERR_ame_3input": "0.000000666408302469289468560497761249533160304081412493672051410504",
+      "Q_NEUTRON_MEV_ame_3input": "0.782333559310000000000000000000000000000000000000000000000000",
+      "Q_NEUTRON_MEV_ERR_ame_3input": "0.000000560803018536812085872042136960920615748048446528013806076269",
       "Q_BETA_MEV_codata2022_direct": "0.782333559310000000000000000000000000000000000000000000000000",
       "Q_BETA_MEV_codata2022_err": "0.000000380000033684209033386923414598403364027374930708595076342612",
-      "ame_vs_codata_qbeta_z_score": "0.195532073880107088170302011188668776641739195294093671466389",
+      "ame_vs_codata_qbeta_z_score": "1.55622401654811552245319687215826641700001120884683347442208e-75",
       "alpha_em_inv": {
         "ALPHA_EM_INV": "137.035999177000000000000000000000000000000000000000000000000",
         "ALPHA_EM_INV_codata2022_table": "137.035999177"

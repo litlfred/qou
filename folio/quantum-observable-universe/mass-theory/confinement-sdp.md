@@ -27,5 +27,3 @@ $$
 
 1. *(Strong duality) $\langle T, \Phi^* \rangle = n_{\mathrm{target}}\, y_0^*$;*
 2. *(Complementary slackness) $\Phi^*\bigl(T - y_0^* I - \sum_\lambda y_\lambda^* \pi_\lambda - \sum_i P_i Z_i^* P_i^{\top}\bigr) = \Phi^*\,(T - y_0^* I) = 0$.*
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-analytic constructs. Any generic categorical identities remain valid over an abstract coefficient ring.

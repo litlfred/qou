@@ -33,8 +33,9 @@ the probe's linking neutrality implies it.
 5. `perm_eq_one_of_selfNeutral_reading3` — on six strands, self-neutral + classical reading 3
    ⇒ pure braid.
 
-The character-to-`a_k` bridge (Young's rule) is cited, not formalised, exactly as in
-`QOU.MassTheory.ClassicalReading3MergeBound`. Statements are at `q = 1`; no `q₀` and no measured
+The step from characters to `a_k` (Young's rule) is proved in
+`BraidKnotOctonion/TwoRowYoungRule.lean`, with item 5 stated on characters there
+(`perm_eq_one_of_character_nonneg`). Statements are at `q = 1`; no `q₀` and no measured
 value appears. Passing from `q = 1` to an interval around it is continuity of a Laurent
 polynomial, argued in the audit.
 -/
@@ -295,8 +296,7 @@ these cycle lengths. Same quantity as `ClassicalReading3MergeBound.subsetSums`. 
 def ak (m : Multiset ℕ) (k : ℕ) : ℕ := (m.powerset.filter fun s => s.sum = k).card
 
 /-- Classical (`q = 1`) reading 3 on the two-row blocks of `S₆`: `χ_{(6−k,k)} = a_k − a_{k−1} ≥ 0`
-for `k = 1, 2, 3` (Young's rule; the character-to-`a_k` bridge is cited, as in
-`ClassicalReading3MergeBound`). -/
+for `k = 1, 2, 3` (Young's rule, `TwoRowYoungRule.spechtRep_trace_eq_ak`). -/
 def Reading3Six (m : Multiset ℕ) : Prop := ak m 0 ≤ ak m 1 ∧ ak m 1 ≤ ak m 2 ∧ ak m 2 ≤ ak m 3
 
 /-- **Theorem B.** Odd cycle lengths summing to `6` pass classical reading 3 only when every

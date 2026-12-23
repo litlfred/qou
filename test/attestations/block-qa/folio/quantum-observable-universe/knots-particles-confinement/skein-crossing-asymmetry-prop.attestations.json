@@ -218,6 +218,23 @@
         "reviewed_sha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
         "evidence": "Correction identity and positivity, ratio = tanh(ln q), vanishing at q = 1 and the limit 1 are the conjuncts of QOU.Braiding.skein_crossing_asymmetry_ratio. Compiled with lean-direct 2026-12-22, exit 0, no sorry, axioms propext, Classical.choice, Quot.sound.",
         "notes": "Read by the agent that wrote this change, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "8ad37830509d",
+          "ts": "fd5214599ebd",
+          "lean": "532c67a6201c"
+        },
+        "result": "pass",
+        "evidence": "QOU.Braiding.skein_crossing_asymmetry_ratio proves the correction and its positivity for q > 1, the ratio = tanh(ln q) for q > 0, the vanishing at q = 1 and the limit 1, which are all the stated claims. The narrative derives each from the two weights; 'For q > 1' is still in the statement.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -789,6 +806,25 @@
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Statement prose clean.",
         "notes": "Convention flag (not edited): skein relation stated as qL+ - q^-1 L- = (q^{1/2}-q^{-1/2})L0, diverging from the AGENTS.md 7a canonical L+ - L- = (q-q^-1)L0 used by sibling skein-bar-antisymmetry in the same chapter."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8ad37830509d",
+          "ts": "fd5214599ebd",
+          "lean": "532c67a6201c"
+        },
+        "result": "pass",
+        "evidence": "QOU.Braiding.skein_crossing_asymmetry_ratio proves the correction and its positivity for q > 1, the ratio = tanh(ln q) for q > 0, the vanishing at q = 1 and the limit 1, which are all the stated claims. The narrative derives each from the two weights; 'For q > 1' is still in the statement.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

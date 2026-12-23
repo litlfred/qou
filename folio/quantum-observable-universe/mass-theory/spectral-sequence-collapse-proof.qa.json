@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f631c2482dba",
+          "ts": "01c95c0ab142"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:06:42.099Z",
+        "reviewed_sha": "e72006cfac52d188baa7b4fa05d4f66245f998b2",
+        "evidence": "hecke_limit_page: contracting homotopy of a separability family (valDiff_valHomotopy), degree-0 centre (coordDiff_eq_zero_iff_center) and convergence (perm_hecke_convergence) are the narrative's three steps."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T19:06:42.099Z"
+}
