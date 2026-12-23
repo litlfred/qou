@@ -72,6 +72,25 @@ theorem finite_vec_le (N : ℕ) (r : ℝ) :
   simp only [Set.mem_pi, Set.mem_univ, true_implies, Set.mem_setOf_eq]
   exact fun i w => hx i w
 
+omit [NumberField K] in
+theorem normAtPlace_sum_le {ι' : Type*} (w : InfinitePlace K) (s : Finset ι')
+    (f : ι' → mixedSpace K) : normAtPlace w (∑ i ∈ s, f i) ≤ ∑ i ∈ s, normAtPlace w (f i) :=
+  Finset.le_sum_of_subadditive (normAtPlace w) (map_zero _) (normAtPlace_add_le w) s f
+
+variable (K) in
+/-- `e` is balanced up to `ρ`: at every place, `|e|_w ^ d` is within a factor `ρ` of `N(e)`,
+with `d` the degree. -/
+def Balanced (ρ : ℝ) (e : mixedSpace K) : Prop :=
+  ∀ w : InfinitePlace K, normAtPlace w e ^ Module.finrank ℚ K ≤ ρ * mixedEmbedding.norm e ∧
+    mixedEmbedding.norm e ≤ ρ * normAtPlace w e ^ Module.finrank ℚ K
+
+variable (K) in
+/-- Units balance squared lengths up to `ρ`: the multiplicative form of Dirichlet's unit
+theorem used here, proved in `UnitBalance.lean`. -/
+def UnitBalance (ρ : ℝ) : Prop :=
+  ∀ e : mixedSpace K, mixedEmbedding.norm e ≠ 0 →
+    ∃ u : (𝓞 K)ˣ, Balanced K ρ (star (mixedEmbedding K (u : K)) * mixedEmbedding K (u : K) * e)
+
 section Frame
 
 variable {N : ℕ} (g : (Fin N → mixedSpace K) ≃ₗ[mixedSpace K] (Fin N → mixedSpace K))
@@ -211,6 +230,122 @@ theorem hgt_comb_unit (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
     (cs : ℕ → 𝓞 K) :
     hgt g xs k ((ε : 𝓞 K) • y - ∑ i ∈ Finset.range k, cs i • xs i) = hgt g xs k y := by
   rw [hgt, hdot_comb g xs hli, map_mul, norm_star_mul, norm_unit, one_pow, one_mul, hgt]
+
+/-- **Bounded representatives.** Off `W_k`, every `y` of height at most `B` has, up to a unit
+and integral multiples of the first `k` vectors, a representative of the same height, balanced,
+with every coordinate bounded at every place by a constant depending only on `B`. -/
+theorem exists_bounded (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
+    (hli : LinearIndependent K fun i : Fin k => kvec (xs i)) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hb : UnitBalance K ρ) (B : ℝ) : ∃ r : ℝ, ∀ y : Fin N → 𝓞 K, kvec y ∉ wspan xs k → hgt g xs k y ≤ B →
+      ∃ y' : Fin N → 𝓞 K, kvec y' ∉ wspan xs k ∧ hgt g xs k y' = hgt g xs k y ∧
+        Balanced K ρ (hdot g xs k y') ∧
+        ∀ l w, normAtPlace w (mixedEmbedding K (y' l : K)) ≤ r := by
+  obtain ⟨c, hc, hround, -⟩ := exists_approx K
+  set v := frame g xs
+  set G : Fin N → Fin N → mixedSpace K := fun l m => g.symm (Pi.single m 1) l
+  set Gs := ∑ l, ∑ m, ∑ w, normAtPlace w (G l m)
+  set Vs := ∑ l ∈ Finset.range k, ∑ m, ∑ w, normAtPlace w (v l m)
+  refine ⟨Gs * (max 1 (ρ * B) + c * Vs), fun y hy hB => ?_⟩
+  have hn : mixedEmbedding.norm (hdot g xs k y) ≠ 0 :=
+    ((isUnit_hdot g xs hli hy).map mixedEmbedding.norm).ne_zero
+  obtain ⟨ε, hε⟩ := hb _ hn
+  set Y1 := g (ivec ((ε : 𝓞 K) • y))
+  obtain ⟨b, hbY⟩ := exists_sub_proj v k Y1
+  choose cs hcs using fun l => hround (b l)
+  set y' := (ε : 𝓞 K) • y - ∑ i ∈ Finset.range k, cs i • xs i
+  have hε0 : (ε : 𝓞 K) ≠ 0 := ε.ne_zero
+  have hy' : kvec y' ∉ wspan xs k := by rwa [comb_mem_wspan_iff xs k hε0]
+  have hgt' : hgt g xs k y' = hgt g xs k y := hgt_comb_unit g xs hli ε y cs
+  have hdot' : hdot g xs k y' =
+      star (mixedEmbedding K ((ε : 𝓞 K) : K)) * mixedEmbedding K ((ε : 𝓞 K) : K) *
+        hdot g xs k y := hdot_comb g xs hli _ y cs
+  have hbal' : Balanced K ρ (hdot g xs k y') := by rw [hdot']; exact hε
+  refine ⟨y', hy', hgt', hbal', fun l w => ?_⟩
+  set M := max 1 (ρ * B)
+  have hM1 : 1 ≤ M := le_max_left _ _
+  -- the frame vector of `y'` is its projection plus a combination with small coefficients
+  set P := proj v k (g (ivec y'))
+  have hsmul : ivec ((ε : 𝓞 K) • y) = mixedEmbedding K ((ε : 𝓞 K) : K) • ivec y := by
+    funext m
+    simp [ivec]
+  have hP : P = proj v k Y1 := by
+    simp only [P, Y1, y', v]
+    rw [proj_frame_comb g xs (isUnit_dot_gs_lt g xs hli), hsmul, map_smul, proj_smul]
+  have hZ : g (ivec y') = P + ∑ l ∈ Finset.range k, (b l - mixedEmbedding K (cs l : K)) • v l := by
+    have h1 : Y1 = proj v k Y1 + ∑ l ∈ Finset.range k, b l • v l := by
+      rw [← hbY, add_sub_cancel]
+    have hY : mixedEmbedding K ((ε : 𝓞 K) : K) • g (ivec y) = Y1 := by
+      simp only [Y1]
+      rw [hsmul, map_smul]
+    have h2 : ∑ x ∈ Finset.range k, g (mixedEmbedding K (cs x : K) • ivec (xs x)) =
+        ∑ x ∈ Finset.range k, mixedEmbedding K (cs x : K) • v x :=
+      Finset.sum_congr rfl fun x _ => map_smul g _ _
+    simp only [y']
+    rw [ivec_comb, map_sub, map_sum, map_smul, hY, h2, h1, ← hP]
+    simp only [sub_smul, Finset.sum_sub_distrib]
+    abel
+  -- the bound at a place for a projected coordinate
+  have hPm (m : Fin N) : normAtPlace w (P m) ≤ M := by
+    have ht : normAtPlace w (hdot g xs k y') ≤ M := by
+      have h1 := (hbal' w).1
+      rw [← hgt, hgt'] at h1
+      have h2 : normAtPlace w (hdot g xs k y') ^ Module.finrank ℚ K ≤ ρ * B :=
+        h1.trans (mul_le_mul_of_nonneg_left hB hρ)
+      by_cases h3 : normAtPlace w (hdot g xs k y') ≤ 1
+      · exact h3.trans hM1
+      · push_neg at h3
+        exact (le_self_pow₀ h3.le Module.finrank_pos.ne').trans (h2.trans (le_max_right _ _))
+    have hs : normAtPlace w (P m) ^ 2 ≤ normAtPlace w (hdot g xs k y') := by
+      rw [hdot, normAtPlace_dot_self]
+      exact Finset.single_le_sum (f := fun m' => normAtPlace w (P m') ^ 2)
+        (fun _ _ => sq_nonneg _) (Finset.mem_univ m)
+    by_cases h4 : normAtPlace w (P m) ≤ 1
+    · exact h4.trans hM1
+    · push_neg at h4
+      nlinarith
+  have hcV (m : Fin N) : ∑ l ∈ Finset.range k, normAtPlace w (v l m) ≤ Vs :=
+    Finset.sum_le_sum fun l _ => (Finset.single_le_sum (f := fun m' => ∑ w', normAtPlace w' (v l m'))
+      (fun _ _ => Finset.sum_nonneg fun _ _ => normAtPlace_nonneg _ _) (Finset.mem_univ m)).trans'
+      (Finset.single_le_sum (f := fun w' => normAtPlace w' (v l m))
+        (fun _ _ => normAtPlace_nonneg _ _) (Finset.mem_univ w))
+  have hZm (m : Fin N) : normAtPlace w (g (ivec y') m) ≤ M + c * Vs := by
+    rw [hZ, Pi.add_apply, Finset.sum_apply]
+    refine (normAtPlace_add_le w _ _).trans (add_le_add (hPm m) ?_)
+    refine (normAtPlace_sum_le w _ _).trans ?_
+    calc ∑ l ∈ Finset.range k, normAtPlace w (((b l - mixedEmbedding K (cs l : K)) • v l) m)
+        ≤ ∑ l ∈ Finset.range k, c * normAtPlace w (v l m) := Finset.sum_le_sum fun l _ => by
+          rw [Pi.smul_apply, smul_eq_mul, map_mul]
+          exact mul_le_mul_of_nonneg_right (hcs l w) (normAtPlace_nonneg _ _)
+      _ = c * ∑ l ∈ Finset.range k, normAtPlace w (v l m) := by rw [Finset.mul_sum]
+      _ ≤ c * Vs := mul_le_mul_of_nonneg_left (hcV m) hc.le
+  -- inverting `g`
+  have hexp (z : Fin N → mixedSpace K) : g.symm z l = ∑ m, z m * G l m := by
+    conv_lhs => rw [← Finset.univ_sum_single z]
+    rw [map_sum, Finset.sum_apply]
+    refine Finset.sum_congr rfl fun m _ => ?_
+    rw [show Pi.single m (z m) = z m • (Pi.single m 1 : Fin N → mixedSpace K) by
+      funext j; by_cases h : j = m <;> simp [Pi.single_apply, h], map_smul, Pi.smul_apply,
+      smul_eq_mul]
+  have hGl : ∑ m, normAtPlace w (G l m) ≤ Gs :=
+    (Finset.sum_le_sum fun m _ => Finset.single_le_sum (f := fun w' => normAtPlace w' (G l m))
+      (fun _ _ => normAtPlace_nonneg _ _) (Finset.mem_univ w)).trans
+      (Finset.single_le_sum (f := fun l' => ∑ m, ∑ w', normAtPlace w' (G l' m))
+        (fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
+          normAtPlace_nonneg _ _) (Finset.mem_univ l))
+  have hM' : 0 ≤ M + c * Vs := by
+    have : 0 ≤ Vs := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
+      Finset.sum_nonneg fun _ _ => normAtPlace_nonneg _ _
+    nlinarith
+  change normAtPlace w (ivec y' l) ≤ _
+  rw [← g.symm_apply_apply (ivec y'), hexp]
+  calc normAtPlace w (∑ m, g (ivec y') m * G l m)
+      ≤ ∑ m, normAtPlace w (g (ivec y') m) * normAtPlace w (G l m) :=
+        (normAtPlace_sum_le w _ _).trans (le_of_eq (Finset.sum_congr rfl fun m _ => map_mul _ _ _))
+    _ ≤ ∑ m, (M + c * Vs) * normAtPlace w (G l m) :=
+        Finset.sum_le_sum fun m _ => mul_le_mul_of_nonneg_right (hZm m) (normAtPlace_nonneg _ _)
+    _ = (M + c * Vs) * ∑ m, normAtPlace w (G l m) := (Finset.mul_sum _ _ _).symm
+    _ ≤ (M + c * Vs) * Gs := mul_le_mul_of_nonneg_left hGl hM'
+    _ = Gs * (M + c * Vs) := mul_comm _ _
 
 end Frame
 
