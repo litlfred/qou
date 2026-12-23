@@ -12,6 +12,7 @@ import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.RingTheory.GroebnerShirshov.OrderedNormalForm
 import Leitner2005.RingTheory.GroebnerShirshov.OrderedBasis
 import Leitner2005.RingTheory.GroebnerShirshov.PBW
+import Leitner2005.RingTheory.GroebnerShirshov.PBWUniversal
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.BiderivationRigidity
 import Leitner2005.Thesis.ChangeOfBasis
@@ -34,10 +35,14 @@ import Leitner2005.Thesis.DistWeakFamily
 import Leitner2005.Thesis.Errata
 import Leitner2005.Thesis.ErrataFormalGroupLaw
 import Leitner2005.Thesis.FormalGroups
+import Leitner2005.Thesis.FreeProductRigidity
 import Leitner2005.Thesis.Items
+import Leitner2005.Thesis.LazardCommutativity
+import Leitner2005.Thesis.LazardTheorem
 import Leitner2005.Thesis.Multiplicative
 import Leitner2005.Thesis.Pending
 import Leitner2005.Thesis.PBWFreeness
+import Leitner2005.Thesis.SkewPoissonIntegration
 import Leitner2005.Thesis.Transport
 
 /-!
@@ -102,6 +107,12 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
   1-geometric group (Prop. 6.2.13);
 * `Thesis.BiderivationRigidity`: a bi-derivation of a non-commutative algebra is tied to the
   commutator (why Prop. 6.2.13 gives the bracket on letters);
+* `Thesis.LazardCommutativity`, `Thesis.LazardTheorem` (import `QOU`): one-dimensional formal group
+  laws are commutative exactly over the rings without nilpotent torsion;
+* `Thesis.FreeProductRigidity` (imports `QOU`): a strongly filtered Poisson structure on a free
+  product of commutative algebras vanishes;
+* `Thesis.SkewPoissonIntegration` (imports `QOU`): Prop. 6.2.13 over commutative rings of
+  characteristic `p`, and the vanishing of the bracket under the hypotheses printed in the preprint;
 * `Thesis.DistAffineTorsion` (imports `QOU`): `B_λ` has no first order data for the affine group
   (errata E6.18, E2.6);
 * `Thesis.DistFlatness` (imports `QOU`): `Dist(G)` commutes with change of base ring, and `B_λ` is

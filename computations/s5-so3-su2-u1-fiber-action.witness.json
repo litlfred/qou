@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T00:15:12.410277+00:00",
-  "commitSha": "549a905e67b03352e855c53359d5df35427fb12d",
-  "durationMs": 574,
+  "computedAt": "2026-12-23T08:43:52.266346+00:00",
+  "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
+  "durationMs": 1493,
   "computation": "s5-so3-su2-u1-fiber-action",
   "scriptFile": "s5_so3_su2_u1_fiber_action.py",
-  "scriptHash": "fb8ac2f00a07",
-  "scriptCommitSha": "549a905e67b03352e855c53359d5df35427fb12d",
+  "scriptHash": "121bff6fc3ee",
+  "scriptCommitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -43,7 +43,7 @@
         },
         "dim_check": 1,
         "dim_expected": 1,
-        "max_integrality_residual": 2.074338425953714e-62
+        "max_integrality_residual": "2.0743384259537139024e-62"
       },
       "1": {
         "multiplicities": {
@@ -55,7 +55,7 @@
         },
         "dim_check": 3,
         "dim_expected": 3,
-        "max_integrality_residual": 1.5557538194652854e-61
+        "max_integrality_residual": "1.5557538194652854268e-61"
       },
       "2": {
         "multiplicities": {
@@ -67,7 +67,7 @@
         },
         "dim_check": 5,
         "dim_expected": 5,
-        "max_integrality_residual": 1.5557538194652854e-61
+        "max_integrality_residual": "1.5557538194652854268e-61"
       },
       "3": {
         "multiplicities": {
@@ -79,7 +79,7 @@
         },
         "dim_check": 7,
         "dim_expected": 7,
-        "max_integrality_residual": 2.333630729197928e-61
+        "max_integrality_residual": "2.3336307291979281402e-61"
       },
       "4": {
         "multiplicities": {
@@ -91,7 +91,7 @@
         },
         "dim_check": 9,
         "dim_expected": 9,
-        "max_integrality_residual": 2.0743384259537138e-61
+        "max_integrality_residual": "2.0743384259537139024e-61"
       },
       "5": {
         "multiplicities": {
@@ -103,7 +103,7 @@
         },
         "dim_check": 11,
         "dim_expected": 11,
-        "max_integrality_residual": 1.659470740762971e-61
+        "max_integrality_residual": "1.6594707407629711219e-61"
       },
       "6": {
         "multiplicities": {
@@ -115,7 +115,7 @@
         },
         "dim_check": 13,
         "dim_expected": 13,
-        "max_integrality_residual": 4.667261458395856e-61
+        "max_integrality_residual": "4.6672614583958562804e-61"
       }
     },
     "s3_rotation_subgroup_branching": {

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/categorical-higgs-mechanism",
-    "path": "folio/quantum-observable-universe/mass-theory/categorical-higgs-mechanism"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-higgs-mechanism",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-higgs-mechanism"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

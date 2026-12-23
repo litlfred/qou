@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T22:19:23.084261+00:00",
-  "commitSha": "2b525e523ebc9085a54af89efdef4111cec989fa",
+  "computedAt": "2026-12-23T07:15:48.009481+00:00",
+  "commitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
   "assertions": [
     {
       "name": "j_at_q1_eq_128",
@@ -15,7 +15,7 @@
     {
       "name": "j_at_q0_eq_129_86",
       "computed": "129.86",
-      "expected": 129.86,
+      "expected": "129.86",
       "passed": true,
       "tolerance": "0.05",
       "source": "descartes-elliptic-curve.md j(q₀)=129.9"
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 60,
+  "durationMs": 62,
   "computation": "lever1-descartes-eq-qfamily-geometry",
   "scriptFile": "lever1_descartes_eq_qfamily_geometry.py",
-  "scriptHash": "8b3fd82afaa3",
-  "scriptCommitSha": "2b525e523ebc9085a54af89efdef4111cec989fa",
+  "scriptHash": "0facce4bb221",
+  "scriptCommitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

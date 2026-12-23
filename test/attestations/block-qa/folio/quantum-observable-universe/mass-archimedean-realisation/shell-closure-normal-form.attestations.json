@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form",
-    "path": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/shell-closure-normal-form",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shell-closure-normal-form"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -173,6 +173,22 @@
         "reviewed_at": "2026-12-18T16:34:51.423Z",
         "reviewed_sha": "38139974a3a1171504478b7f5a99c6ba0a0f3fab",
         "evidence": "R10 re-review on 38139974a3 (stale after main's narrative drain moved the palindrome sentence from .md to an authorNote and de-'we'd the proof; no math change; Lean file unchanged since R3). lean.ref QOU.SchurWeyl.HeckeGS.normalWords_basis_card (lean/HeckeTemperleyLieb/HeckeGroebnerShirshovNormalWords.lean:467) compiled with leanc, #print axioms = propext, Classical.choice, Quot.sound. [CommRing K], any q, qi (statement's q>1, qi=q^-1 is a special case). IsLead (:140) = aa, ab (b+1<a), (i+1)i..j(i+1) = KLLO Prop 4.3 leading words; NormalWord (:337) = words with no leading factor; bundle gives #normal words=(m+1)!, bijection to S_{m+1}, unique normal-word expansion of every x (existsUnique_normalForm, word products via wordElt :370), support <= (m+1)!. With A=m+1 this is the statement: N(p,n) in GS normal form, <= A! terms. Termination of the division algorithm is narrative-only and not needed (unique expansion exists by the basis). Not vacuous; no measured values."
+      },
+      {
+        "field_hash": {
+          "md": "fcb3ab11f900",
+          "ts": "8ff4c12afe8e",
+          "lean": "ce23c9e636b3",
+          "lean_statement": "e9485de27725"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ],
     "proof-statement-integrity": [

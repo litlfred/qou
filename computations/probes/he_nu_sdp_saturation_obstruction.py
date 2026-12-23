@@ -169,7 +169,7 @@ def main() -> int:
     print("=" * 84)
     nu_conf = {"D": 1, "T": 2, "3He": 2}
     out = {}
-    for label, q in [("q→1⁺ (well-posed)", 1.0005), ("q₀", Q0)]:
+    for label, q in [("q→1⁺ (well-posed)", 1 + 5e-4), ("q₀", Q0)]:
         print(f"\n  {label}   q={q}")
         out[label] = {}
         for nm, Z, N in [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1)]:

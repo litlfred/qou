@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/state-integral-residue-holomorphic-blocks",
-    "path": "folio/quantum-observable-universe/mass-theory/state-integral-residue-holomorphic-blocks"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/state-integral-residue-holomorphic-blocks",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/state-integral-residue-holomorphic-blocks"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
