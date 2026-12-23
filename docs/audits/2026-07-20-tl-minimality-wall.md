@@ -1,5 +1,14 @@
 # TL-minimality — what [Tr4] L3.1–3.3 prove, and why full minimality is a wall
 
+> **2026-12-23: the wall is passed.** Minimality is proved in Lean without character varieties or
+> `q`-holonomic rank: `QOU.BraidsAndKnots.FigureEightJones.eq_zero_of_order_two`, in
+> `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/StrongAJFigureEightTheorem.lean`, which also
+> proves Nguyen–Tran's Theorem 1 (`strong_AJ_figure_eight`). A low-order relation leads to a Riccati
+> equation, and dividing by powers of `t + 1` reduces it to the quadratic form of the A-polynomial, which
+> has no zero over `k(M)`. The premise `NoLowOrderHomogAnnihilator` named below was false as written,
+> because it allowed arbitrary functions `ℤ → K` as coefficients; it and the reduction from it are gone
+> from `AJMinimality.lean`. The rest of this page is the state of July 2026.
+
 Bean `qou-jshd`; branch `claude/qlift-borel-kernel-derivation-2026-07-20`.
 Companion Lean: `content/quantum-observable-universe/lean/QOU/Machinery/AJMinimality.lean`
 (verified `lean`-direct exit 0, sorry-free). Closes the last-open-hypothesis
