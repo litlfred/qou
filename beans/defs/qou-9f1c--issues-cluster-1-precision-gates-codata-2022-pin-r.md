@@ -2,13 +2,13 @@
 # qou-9f1c
 $schema: bean/1.0.0
 title: 'Issues-Cluster-1: Precision Gates, CODATA-2022 Pin Refresh & Retired Muon c3 (4 Open GitHub Issues)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-19T05:00:00Z
+updated_at: 2026-12-23T04:16:00Z
 parent: qou-xip2
 ---
 
@@ -55,3 +55,5 @@ Four GitHub issues on precision gates and the CODATA-2022 pin; overlaps the prot
 
 ## 2026-12-20 re-check (thread "Drain the stability backlog chores")
 #7589 is now closed (owner-approved content fix, 2026-12-19). Still open: #8010 and #9104 (precision-gate reds), being drained in batches by another thread (#15798 batch 1, comment on #8010 2026-12-19) under qou-rlqb. Nothing left for this cluster item that is not tracked there; leave open until those two close.
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) to turn the 3 red CI precision gates on `main` (`mpf_import_time_dps_audit.py --strict`, `never_raises_dps_audit.py --strict`, and the 2 remaining `h2plus` NEW dirty witnesses in `witness_raw_float64_audit.py --strict`) 100% green at the source (`Refs #8010`).
