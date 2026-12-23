@@ -1,4 +1,4 @@
-The proposition is conditional: its hypothesis is the identification of the bar-odd binding component with the chiral residue, and the value of the chiral weight $\kappa$ is an open input tied to the identification `BWVacuumRowIsHecke`. Granting the hypothesis, the conclusion is a two-line computation, and the point of the proof is to see why the answer cannot depend on $A$.
+The proposition is conditional: its hypothesis is the identification of the bar-odd binding component with the chiral residue, and the value of the chiral weight $\kappa$ is an open input. Granting the hypothesis, the conclusion is a two-line computation, and the point of the proof is to see why the answer cannot depend on $A$.
 
 **The hypothesis in formulas.** The identification states that the isovector part of the binding residual is the chiral weight times the isovector part of the writhe. By [the mirror-pair cancellation](#prop:mirror-baseline-cancellation) the writhe is $w = 4Z = 2A + 2(Z - N)$, whose part odd under $Z \leftrightarrow N$ is $2(Z - N)$. So the hypothesis reads
 

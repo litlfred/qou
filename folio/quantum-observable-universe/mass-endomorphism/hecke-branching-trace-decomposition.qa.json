@@ -35,8 +35,42 @@
         "reviewed_at": "2026-12-22T16:25:17.865Z",
         "reviewed_sha": "f1a122ce4ac6563673f72bc43f93d376bbe9580b",
         "notes": "Re-review after moving the coordinate lemmas into the sibling: Step 5 = hecke_branching_trace_decomposition_one_strand with seminormal_heckeIncl_branched and seminormal_scalar_branched (scalar as the seminormal image of algebraMap r)."
+      },
+      {
+        "field_hash": {
+          "md": "be1dda194fcd",
+          "ts": "10317f6b166d",
+          "lean": "187f0fff296f",
+          "lean_statement": "645984d1f354"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt85ToaaBtxQ34JPSN2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:25:31.711Z",
+        "reviewed_sha": "4e21ba6decae5bd1786cd9d3d59900261cf7a09d",
+        "notes": "Step 6 (branched basis for every split) matches hecke_branching_trace_decomposition_general: commuting matrix units of the two factors, joint isotypic iso (HeckeBranched.branchedEquiv), coordinates via a basis of each multiplicity space (branchedCoord), blocks rho_mu(x) x 1 and 1 x rho_nu(y) (toMatrix_left/right); LR multiplicity in char 0 is finrank_M_eq_lrCoeff."
+      },
+      {
+        "field_hash": {
+          "md": "be1dda194fcd",
+          "ts": "226b0e184157",
+          "lean": "1bce39dd8c14",
+          "lean_statement": "62e9c0721d27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt85ToaaBtxQ34JPSN2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:20:11.544Z",
+        "reviewed_sha": "ae3258a7c64b7920170ee82879c54323af67d103",
+        "notes": "Step 6 (every split) matches hecke_branching_trace_decomposition_general: commuting matrix units of the two factors give the joint decomposition HeckeBranched.phi of V_lambda into blocks V_mu x V_nu x M_munu; with block inclusions and projections summing to 1 and D = rho(beta2)rho(beta1) acting blockwise, tr(XD) = sum tr(pi X iota D_munu) (LinearMap.trace_comp_eq_sum_blocks, by inserting the identity and cyclicity), giving branching_trace and branching_character; no basis is chosen. LR multiplicity in char 0 is finrank_M_eq_lrCoeff."
       }
     ]
   },
-  "updated_at": "2026-12-22T16:25:17.865Z"
+  "updated_at": "2026-12-23T00:20:11.544Z"
 }

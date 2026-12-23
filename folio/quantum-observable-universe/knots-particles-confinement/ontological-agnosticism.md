@@ -1,4 +1,4 @@
-The crystal-graph realisation of Hecke normal forms and the confinement–grading correspondence provide a sharp computational mechanism. Every observable extracted by the Observation Frame $\tau$ is determined by its image at the crystal limit $q \to 0$ and transported back to the generic fibre $\mathcal{S}_p$ along the flat $q$-connection.
+The crystal-graph realisation of Hecke normal forms provides a sharp computational mechanism. Every observable extracted by the Observation Frame $\tau$ is determined by its image at the crystal limit $q \to 0$ and transported back to the generic fibre $\mathcal{S}_p$ along the flat $q$-connection.
 
 **Mechanism**
 

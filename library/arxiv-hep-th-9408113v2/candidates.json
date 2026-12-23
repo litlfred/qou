@@ -1309,11 +1309,11 @@
    "block_id": "prop-sec-010-06",
    "block_iri": "library/arxiv-hep-th-9408113v2/blocks/prop-sec-010-06",
    "claim_id": "arxiv-hep-th-9408113v2#proposition:2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `li2q_at_zero`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/QuantumDilogFunctionalEquation.lean:kirillov_prop_2"
+   ],
+   "needs_lean_proof": false
   },
   {
    "kind": "corollary",
