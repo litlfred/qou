@@ -6,13 +6,13 @@ import BraidKnotOctonion.GhostStrands
 /-!
 # The KZ monodromy with trivial strands
 
-On `U^{⊗(m+1)}`, `U = ℂ^d ⊕ ℂ`, consider the KZ equation with residues `Ω_{xy} = P_{xy} p_x p_y`, where `p_x` is the
-projection onto the words that are real at `x`: two real sites interact by the flip, and a trivial site does not interact.
+On `U^{⊗(m+1)}`, `U = ℂ^d ⊕ ℂ`, consider the KZ equation with residues `Ω_{xy} = (P_{xy} − c) p_x p_y`, where `p_x` is the
+projection onto the words that are real at `x`: two real sites interact by the flip minus `c`, and a trivial site does not interact.
 
 * `ghost_step`: on the part with real sites `ι`, the monodromy of the half-turn `σ_j` is computed by the KZ transport on
   the real sites alone;
 * `ghost_kz_conj`: **if `q = e^{2πiκ}` is not a root of unity, one invertible operator `W`, diagonal in the sets of real
-  sites, carries the monodromy of every `σ_j` to the braiding `gBraid q q⁻¹ j`**: Jimbo's `Ř` if both sites are real, the
+  sites, carries the monodromy of every `σ_j` to the braiding `gBraid s q q⁻¹ j`**: `s Ř`, `s = e^{−2πiκc}`, with Jimbo's `Ř`, if both sites are real, the
   flip if one is trivial. On the words whose real sites are the first `k+1` ones, `W` is any intertwiner of
   the monodromy and of Jimbo's representation on `(ℂ^d)^{⊗(k+1)}`.
 
@@ -44,26 +44,27 @@ theorem sites_realN : Sites (permRepN : Equiv.Perm (Fin (m + 1)) →* MatN (d + 
     rw [map_mul, map_mul, endOf_realN, endOf_realN]; exact sites_realE.perm π x)
 
 /-- The residues with trivial strands. -/
-noncomputable def ghostRes (d m : ℕ) : Fin (m + 1) → Fin (m + 1) → MatN (d + 1) m := gRes permRepN (realN d m)
+noncomputable def ghostRes (d m : ℕ) (c : ℂ) : Fin (m + 1) → Fin (m + 1) → MatN (d + 1) m :=
+  sRes permRepN (realN d m) c
 
-theorem endOf_ghostRes (x y : Fin (m + 1)) :
-    endOf ℂ (d + 1) (m + 1) (ghostRes d m x y) = gRes (permHom ℂ (d + 1) (m + 1)) (realE ℂ d) x y := by
-  rw [ghostRes, gRes, map_mul, map_mul, endOf_realN, endOf_realN]; rfl
+theorem endOf_ghostRes (c : ℂ) (x y : Fin (m + 1)) :
+    endOf ℂ (d + 1) (m + 1) (ghostRes d m c x y) = sRes (permHom ℂ (d + 1) (m + 1)) (realE ℂ d) c x y := by
+  rw [ghostRes, sRes, gRes, map_sub, map_smul, map_mul, map_mul, endOf_realN, endOf_realN]; rfl
 
-theorem ghostRes_fourT : FourT (ghostRes d m) := sites_realN.pairFourT.fourT
+theorem ghostRes_fourT (c : ℂ) : FourT (ghostRes d m c) := (sites_realN.sRes_pairFourT c).fourT
 
-theorem ghostRes_equivariant : Equivariant permRepN (ghostRes d m) := sites_realN.equivariant
+theorem ghostRes_equivariant (c : ℂ) : Equivariant permRepN (ghostRes d m c) := sites_realN.sRes_equivariant c
 
 /-- The monodromy of the KZ equation with trivial strands. -/
-noncomputable def ghostKZ (d m : ℕ) (κ : ℂ) : BraidGroup m →* (MatN (d + 1) m)ˣ :=
-  kzBraidRepOf ghostRes_fourT κ ghostRes_equivariant
+noncomputable def ghostKZ (d m : ℕ) (c κ : ℂ) : BraidGroup m →* (MatN (d + 1) m)ˣ :=
+  kzBraidRepOf (ghostRes_fourT c) κ (ghostRes_equivariant c)
 
 /-- **The monodromy on the part with real sites `ι`** is computed by the transport on the real sites. -/
 theorem ghost_step {B : Type*} [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B] [FiniteDimensional ℂ B]
     (g : B →ₐ[ℂ] Module.End ℂ (Tensor ℂ d r)) {Ω' : Fin r → Fin r → B} (hΩ' : FourT Ω')
-    (hg : ∀ s t, g (Ω' s t) = permHom ℂ d r (Equiv.swap s t)) (κ : ℂ) (ι : Fin r ↪ Fin (m + 1)) (hι : StrictMono ι)
+    (c : ℂ) (hg : ∀ s t, g (Ω' s t) = permHom ℂ d r (Equiv.swap s t) - algebraMap ℂ _ c) (κ : ℂ) (ι : Fin r ↪ Fin (m + 1)) (hι : StrictMono ι)
     (j : Fin m) (φ : Tensor ℂ d r) :
-    endOf ℂ (d + 1) (m + 1) (ghostKZ d m κ (σ j) : (MatN (d + 1) m)ˣ)
+    endOf ℂ (d + 1) (m + 1) (ghostKZ d m c κ (σ j) : (MatN (d + 1) m)ˣ)
         (inn ℂ ι (g (radialTransport (kzFormOf Ω' κ) (kzCenter r) (basePt 1 ∘ ι)) φ)) =
       permE ℂ (d + 1) (Equiv.swap j.castSucc j.succ)
         (inn ℂ ι (g (radialTransport (kzFormOf Ω' κ) (kzCenter r) (basePt (Equiv.swap j.castSucc j.succ) ∘ ι)) φ)) := by
@@ -80,14 +81,14 @@ theorem ghost_step {B : Type*} [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpa
     rw [map_mul E, Module.End.mul_apply, hf, hf, hf, out_inn, map_mul]; rfl)
   have hf1 : ∀ ψ, E (f 1) ψ = inn ℂ ι (out ℂ ι ψ) := fun ψ => by rw [hf, map_one]; rfl
   have key := fun z hz => corner_radialTransport f (LinearMap.continuous_of_finiteDimensional f) hmul hι
-    (ghostRes_fourT (d := d) (m := m)) hΩ' (fun s t => E.injective (LinearMap.ext fun ψ => by
-      rw [map_mul, Module.End.mul_apply, hf1, hf, endOf_ghostRes, gRes_inn, hg]))
+    (ghostRes_fourT (d := d) (m := m) c) hΩ' (fun s t => E.injective (LinearMap.ext fun ψ => by
+      rw [map_mul, Module.End.mul_apply, hf1, hf, endOf_ghostRes, sRes_inn, hg]))
     (fun a b hab => E.injective (LinearMap.ext fun ψ => by
       rw [map_mul, Module.End.mul_apply, hf1, endOf_ghostRes, map_zero]
       rcases hab with h | h
-      · exact gRes_inn_left ι (fun s hs => h ⟨s, hs⟩) b _
-      · exact gRes_inn_right ι (fun s hs => h ⟨s, hs⟩) a _)) κ (z := z) hz
-  have hpsi : ∀ π ψ, E (psiOf permRepN (ghostRes d m) κ π)
+      · exact sRes_inn_left ι c (fun s hs => h ⟨s, hs⟩) b _
+      · exact sRes_inn_right ι c (fun s hs => h ⟨s, hs⟩) a _)) κ (z := z) hz
+  have hpsi : ∀ π ψ, E (psiOf permRepN (ghostRes d m c) κ π)
       (inn ℂ ι (g (radialTransport (kzFormOf Ω' κ) (kzCenter r) (kzCenter (m + 1) ∘ ι)) ψ)) =
       permE ℂ (d + 1) π (inn ℂ ι (g (radialTransport (kzFormOf Ω' κ) (kzCenter r) (basePt π ∘ ι)) ψ)) := fun π ψ => by
     rw [psiOf, map_mul, Module.End.mul_apply, endOf_perm, ← hfi, ← hfi, ← key _ (basePt_mem π), map_mul,
@@ -98,7 +99,7 @@ theorem ghost_step {B : Type*} [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpa
   rw [← h1, ← hpsi, ← Module.End.mul_apply, ← map_mul]
   congr 2
   rw [ghostKZ, kzBraidRepOf_σ]
-  have := gen_mul_psiOf (ghostRes_fourT (d := d) (m := m)) κ ghostRes_equivariant j 1 (by simp)
+  have := gen_mul_psiOf (ghostRes_fourT (d := d) (m := m) c) κ (ghostRes_equivariant c) j 1 (by simp)
   rwa [mul_one] at this
 
 /-- The initial segment of the sites. -/
@@ -107,15 +108,30 @@ def firstSites {k m : ℕ} (h : k ≤ m) : Fin (k + 1) ↪ Fin (m + 1) := (Fin.c
 theorem firstSites_strictMono {k m : ℕ} (h : k ≤ m) : StrictMono (firstSites h) :=
   Fin.strictMono_castLE (Nat.succ_le_succ h)
 
-/-- `V` intertwines the monodromy of the KZ equation and Jimbo's representation on `(ℂ^d)^{⊗(k+1)}`. -/
-def IsKZJimbo (κ : ℂ) {k : ℕ} (V : (MatN d k)ˣ) : Prop := ∀ i : Fin k,
-  (V : MatN d k) * ((kzBraidRep permRepN κ 0 (σ i) : (MatN d k)ˣ) : MatN d k) =
-    strandBraid (d := d) (qC κ) (qC κ)⁻¹ i * V
+/-- The factor `e^{−2πiκc}` of every crossing. -/
+noncomputable def shiftC (c κ : ℂ) : ℂ := (Complex.exp (2 * κ * (Real.pi * Complex.I) * c))⁻¹
 
-theorem exists_isKZJimbo {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (d k : ℕ) :
-    ∃ V : (MatN d k)ˣ, IsKZJimbo κ V := by
-  obtain ⟨V, hV⟩ := kz_conj_jimboN_complex_σ (d := d) (m := k) 0 κ hκ
-  exact ⟨V, fun i => by simpa only [mul_zero, Complex.exp_zero, one_smul] using hV i⟩
+/-- `V` intertwines the monodromy of the KZ equation with residues `P_{ab} − c` on `(ℂ^d)^{⊗(k+1)}` and Jimbo's
+representation, multiplied by `e^{−2πiκc}` on every crossing. -/
+def IsKZJimbo (c κ : ℂ) {k : ℕ} (V : (MatN d k)ˣ) : Prop := ∀ i : Fin k,
+  (V : MatN d k) * ((kzBraidRep permRepN κ c (σ i) : (MatN d k)ˣ) : MatN d k) =
+    (shiftC c κ • strandBraid (d := d) (qC κ) (qC κ)⁻¹ i) * V
+
+theorem isKZJimbo_iff {c κ : ℂ} {k : ℕ} {V : (MatN d k)ˣ} : IsKZJimbo c κ V ↔ ∀ i : Fin k,
+    (V : MatN d k) * (Complex.exp (2 * κ * (Real.pi * Complex.I) * c) •
+      ((kzBraidRep permRepN κ c (σ i) : (MatN d k)ˣ) : MatN d k)) =
+        strandBraid (d := d) (qC κ) (qC κ)⁻¹ i * V := forall_congr' fun i => by
+  have hne := Complex.exp_ne_zero (2 * κ * (Real.pi * Complex.I) * c)
+  constructor
+  · intro h
+    rw [mul_smul_comm, h, shiftC, smul_mul_assoc, smul_smul, mul_inv_cancel₀ hne, one_smul]
+  · intro h
+    rw [smul_mul_assoc, ← h, mul_smul_comm, shiftC, smul_smul, inv_mul_cancel₀ hne, one_smul]
+
+theorem exists_isKZJimbo {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (c : ℂ) (d k : ℕ) :
+    ∃ V : (MatN d k)ˣ, IsKZJimbo c κ V := by
+  obtain ⟨V, hV⟩ := kz_conj_jimboN_complex_σ (d := d) (m := k) c κ hκ
+  exact ⟨V, isKZJimbo_iff.2 hV⟩
 
 theorem chamber_comp {ι : Fin r → Fin (m + 1)} (hι : StrictMono ι) : Chamber (basePt (1 : Equiv.Perm (Fin (m + 1))) ∘ ι) :=
   fun a b hab => by
@@ -182,23 +198,23 @@ def FrameInit (V : ∀ k, (MatN d k)ˣ) :
       (G (firstSites h) : Module.End ℂ (Tensor ℂ d (k + 1))) (endOf ℂ d (k + 1) (V k : MatN d k) φ) = φ
 
 /-- Frames on the parts of `U^{⊗(m+1)}` in which the monodromy is the braiding. -/
-theorem exists_frames {κ : ℂ} (V : ∀ k, (MatN d k)ˣ) (hV : ∀ k, IsKZJimbo κ (V k)) (m r : ℕ) :
+theorem exists_frames {c κ : ℂ} (V : ∀ k, (MatN d k)ˣ) (hV : ∀ k, IsKZJimbo c κ (V k)) (m r : ℕ) :
     ∃ G : (Fin r ↪ Fin (m + 1)) → (Module.End ℂ (Tensor ℂ d r))ˣ, FrameInit V r G ∧
       ∀ ι : Fin r ↪ Fin (m + 1), StrictMono ι → ∀ (j : Fin m) (φ : Tensor ℂ d r),
         ∃ ι' : Fin r ↪ Fin (m + 1), StrictMono ι' ∧ ∃ φ' : Tensor ℂ d r,
-          gBraid (qC κ) (qC κ)⁻¹ j (inn ℂ ι φ) = inn ℂ ι' φ' ∧
-          endOf ℂ (d + 1) (m + 1) (ghostKZ d m κ (σ j) : (MatN (d + 1) m)ˣ)
+          gBraid (shiftC c κ) (qC κ) (qC κ)⁻¹ j (inn ℂ ι φ) = inn ℂ ι' φ' ∧
+          endOf ℂ (d + 1) (m + 1) (ghostKZ d m c κ (σ j) : (MatN (d + 1) m)ˣ)
             (inn ℂ ι ((G ι : Module.End ℂ (Tensor ℂ d r)) φ)) =
               inn ℂ ι' ((G ι' : Module.End ℂ (Tensor ℂ d r)) φ') := by
   cases r with
   | zero =>
     refine ⟨fun _ => 1, trivial, fun ι hι j φ => ⟨_, strictMono_ghost hι (Or.inl fun s => s.elim0), φ,
-      gBraid_inn_ghost ι _ _ (Or.inl fun s => s.elim0) φ, ?_⟩⟩
-    have hΩ : FourT (fun _ _ : Fin 0 => (0 : ℂ)) := ⟨fun a => a.elim0, fun a => a.elim0, fun a => a.elim0⟩
+      gBraid_inn_ghost ι _ _ _ (Or.inl fun s => s.elim0) φ, ?_⟩⟩
+    have hΩ : FourT (fun _ _ : Fin 0 => c) := ⟨fun a => a.elim0, fun a => a.elim0, fun a => a.elim0⟩
     have hu := isUnit_radialTransport (starConvex_kzRegion 0)
       ((kzFormOf_isFlatOn hΩ κ).mono (kzRegion_subset_injective 0)) (x := basePt (1 : Equiv.Perm (Fin (m + 1))) ∘ ι)
       fun a => a.elim0
-    have h := ghost_step (Algebra.ofId ℂ (Module.End ℂ (Tensor ℂ d 0))) hΩ (fun s => s.elim0) κ ι hι j φ
+    have h := ghost_step (Algebra.ofId ℂ (Module.End ℂ (Tensor ℂ d 0))) hΩ c (fun s => s.elim0) κ ι hι j φ
     rw [Subsingleton.elim (basePt (Equiv.swap j.castSucc j.succ) ∘ ι) (basePt 1 ∘ ι)] at h
     simp only [Algebra.ofId_apply, Module.algebraMap_end_apply, map_smul] at h
     change _ = inn ℂ _ φ
@@ -206,18 +222,18 @@ theorem exists_frames {κ : ℂ} (V : ∀ k, (MatN d k)ˣ) (hV : ∀ k, IsKZJimb
     exact smul_right_injective _ hu.ne_zero h
   | succ k =>
     let E := endOf ℂ d (k + 1)
-    have hΩ : FourT (resid (permRepN : Equiv.Perm (Fin (k + 1)) →* MatN d k) (0 : ℂ)) := kzResidue_fourT _ _
+    have hΩ : FourT (resid (permRepN : Equiv.Perm (Fin (k + 1)) →* MatN d k) c) := kzResidue_fourT _ _
     obtain ⟨A₀, hA⟩ := exists_frame hΩ (permResid_equivariant _ _) κ (V k)
-      (fun i => strandBraid (d := d) (qC κ) (qC κ)⁻¹ i) fun i => by
+      (fun i => shiftC c κ • strandBraid (d := d) (qC κ) (qC κ)⁻¹ i) fun i => by
         have := hV k i
         rwa [kzBraidRep_σ] at this
     have hex : ∀ ι : Fin (k + 1) ↪ Fin (m + 1), ∃ G : (MatN d k)ˣ, StrictMono ι →
         (G : MatN d k) * A₀ =
-          radialTransport (kzFormOf (resid permRepN (0 : ℂ)) κ) (kzCenter (k + 1)) (basePt 1 ∘ ι) ∧
+          radialTransport (kzFormOf (resid permRepN c) κ) (kzCenter (k + 1)) (basePt 1 ∘ ι) ∧
         (∀ i : Fin k, (permRepN (Equiv.swap i.castSucc i.succ) : MatN d k) *
-          radialTransport (kzFormOf (resid permRepN (0 : ℂ)) κ) (kzCenter (k + 1))
+          radialTransport (kzFormOf (resid permRepN c) κ) (kzCenter (k + 1))
             ((basePt 1 ∘ ι) ∘ Equiv.swap i.castSucc i.succ) =
-              G * strandBraid (d := d) (qC κ) (qC κ)⁻¹ i * A₀) ∧
+              G * (shiftC c κ • strandBraid (d := d) (qC κ) (qC κ)⁻¹ i) * A₀) ∧
         (basePt 1 ∘ ι = basePt 1 → G = (V k)⁻¹) := fun ι => by
       by_cases h : StrictMono ι
       · obtain ⟨G, hG⟩ := hA _ (chamber_comp h)
@@ -230,10 +246,10 @@ theorem exists_frames {κ : ℂ} (V : ∀ k, (MatN d k)ˣ) (hV : ∀ k, IsKZJimb
     have hφ : E (A₀ : MatN d k) (E ((A₀⁻¹ : (MatN d k)ˣ) : MatN d k) φ) = φ := by
       rw [← Module.End.mul_apply, ← map_mul, Units.mul_inv, map_one]; rfl
     set ψ := E ((A₀⁻¹ : (MatN d k)ˣ) : MatN d k) φ with hψ
-    have h := ghost_step (E : MatN d k →ₐ[ℂ] _) hΩ (fun s t => by
-      change E (permRepN _ - algebraMap ℂ _ 0) = _
-      rw [map_zero, sub_zero]; rfl) κ ι hι j ψ
-    have hl : E (radialTransport (kzFormOf (resid permRepN (0 : ℂ)) κ) (kzCenter (k + 1)) (basePt 1 ∘ ι)) ψ =
+    have h := ghost_step (E : MatN d k →ₐ[ℂ] _) hΩ c (fun s t => by
+      change E (permRepN _ - algebraMap ℂ _ c) = _
+      rw [map_sub, AlgEquiv.commutes]; rfl) κ ι hι j ψ
+    have hl : E (radialTransport (kzFormOf (resid permRepN c) κ) (kzCenter (k + 1)) (basePt 1 ∘ ι)) ψ =
         E (G ι : MatN d k) φ := by
       rw [← (hG ι hι).1, map_mul, Module.End.mul_apply, hφ]
     change endOf ℂ (d + 1) (m + 1) _ (inn ℂ ι (E _ ψ)) = permE ℂ (d + 1) _ (inn ℂ ι (E _ ψ)) at h
@@ -255,31 +271,31 @@ theorem exists_frames {κ : ℂ} (V : ∀ k, (MatN d k)ˣ) (hV : ∀ k, IsKZJimb
       have h1 : ι i.succ = j.succ := by rw [← ht]; exact congrArg ι (Fin.ext hst.symm)
       have hcomm : ∀ x, Equiv.swap j.castSucc j.succ (ι x) = ι (Equiv.swap i.castSucc i.succ x) := fun x => by
         rw [← h0, ← h1]; exact ι.injective.swap_apply _ _ x
-      refine ⟨ι, hι, braidEnd (qC κ) (qC κ)⁻¹ i φ, gBraid_inn_real ι _ _ h0 h1 φ, h.trans ?_⟩
+      refine ⟨ι, hι, (shiftC c κ • braidEnd (qC κ) (qC κ)⁻¹ i) φ, gBraid_inn_real ι _ _ _ h0 h1 φ, h.trans ?_⟩
       have hb : basePt (Equiv.swap j.castSucc j.succ) ∘ ι = (basePt 1 ∘ ι) ∘ Equiv.swap i.castSucc i.succ :=
         funext fun x => congrArg (fun y : Fin (m + 1) => ((y : ℕ) : ℂ)) (hcomm x)
       have he : ι.trans (Equiv.swap j.castSucc j.succ).toEmbedding =
           (Equiv.swap i.castSucc i.succ).toEmbedding.trans ι := Function.Embedding.ext hcomm
       have e := congrArg (fun X : MatN d k => E X ψ) ((hG ι hι).2.1 i)
-      simp only [map_mul, Module.End.mul_apply, hφ] at e
+      simp only [map_mul, map_smul, Module.End.mul_apply, hφ] at e
       rw [perm_inn, he, inn_perm, hb, ← permHom_apply]
       exact congrArg (inn ℂ ι) e
     · have hg : (∀ s, ι s ≠ j.castSucc) ∨ ∀ s, ι s ≠ j.succ := by
         rw [not_and_or, not_exists, not_exists] at hr; exact hr
       have hm := strictMono_ghost hι hg
-      refine ⟨_, hm, φ, gBraid_inn_ghost ι _ _ hg φ, h.trans ?_⟩
+      refine ⟨_, hm, φ, gBraid_inn_ghost ι _ _ _ hg φ, h.trans ?_⟩
       rw [perm_inn]
       refine congrArg _ ?_
-      change E (radialTransport (kzFormOf (resid permRepN (0 : ℂ)) κ) (kzCenter (k + 1))
+      change E (radialTransport (kzFormOf (resid permRepN c) κ) (kzCenter (k + 1))
         (basePt 1 ∘ ι.trans (Equiv.swap j.castSucc j.succ).toEmbedding)) ψ = E _ φ
       rw [← (hG _ hm).1, map_mul, Module.End.mul_apply, hφ]
 
 /-- **The monodromy with trivial strands is conjugate to the braiding.** -/
-theorem ghost_kz_conj {κ : ℂ} (V : ∀ k, (MatN d k)ˣ) (hV : ∀ k, IsKZJimbo κ (V k)) (m : ℕ) :
+theorem ghost_kz_conj {c κ : ℂ} (V : ∀ k, (MatN d k)ˣ) (hV : ∀ k, IsKZJimbo c κ (V k)) (m : ℕ) :
     ∃ W : (Module.End ℂ (Tensor ℂ (d + 1) (m + 1)))ˣ,
       (∀ j, (W : Module.End ℂ (Tensor ℂ (d + 1) (m + 1))) *
-          endOf ℂ (d + 1) (m + 1) (ghostKZ d m κ (σ j) : (MatN (d + 1) m)ˣ) =
-            gBraid (d := d) (qC κ) (qC κ)⁻¹ j * W) ∧
+          endOf ℂ (d + 1) (m + 1) (ghostKZ d m c κ (σ j) : (MatN (d + 1) m)ˣ) =
+            gBraid (d := d) (shiftC c κ) (qC κ) (qC κ)⁻¹ j * W) ∧
       (∀ x, Commute (W : Module.End ℂ (Tensor ℂ (d + 1) (m + 1))) (realE ℂ d x)) ∧
       ∀ (k : ℕ) (h : k ≤ m) (φ : Tensor ℂ d (k + 1)),
         (W : Module.End ℂ (Tensor ℂ (d + 1) (m + 1))) (inn ℂ (firstSites h) φ) =

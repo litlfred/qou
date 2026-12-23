@@ -1,5 +1,5 @@
 import BraidKnotOctonion.SiteEmbedding
-import MathlibExt.KZHolonomy.GhostResidues
+import MathlibExt.KZHolonomy.GhostResiduesShift
 
 /-!
 # Tensor powers of `ℂ^d ⊕ ℂ`
@@ -14,7 +14,7 @@ sites,
   idempotents, permuted by the permutations of the sites;
 * `gRes_inn`: the residue `P(x y) p_x p_y` acts on the image of `inn ι` as the flip of the two factors if both sites are
   real, and as `0` otherwise;
-* `gBraid q qi j`, the braiding of the sites `j, j+1`: Jimbo's `Ř` if both are real, the flip otherwise
+* `gBraid s q qi j`, the braiding of the sites `j, j+1`: `s Ř`, with Jimbo's `Ř`, if both are real, the flip otherwise
   (`gBraid_inn_real`, `gBraid_inn_ghost`);
 * `inn_cover`: every word is in the image of `inn ι` for exactly one increasing `ι`.
 
@@ -209,6 +209,13 @@ theorem gRes_inn (s t : Fin r) (φ : Tensor R d r) :
   refine congrArg (fun e => inn R e φ) (Function.Embedding.ext fun u => ?_)
   exact ι.injective.swap_apply s t u
 
+/-- Two real sites, with the shift by `c`. -/
+theorem sRes_inn (c : R) (s t : Fin r) (φ : Tensor R d r) :
+    sRes (permHom R (d + 1) n) (realE R d) c (ι s) (ι t) (inn R ι φ) =
+      inn R ι ((permHom R d r (Equiv.swap s t) - algebraMap R _ c) φ) := by
+  rw [sRes, LinearMap.sub_apply, gRes_inn, LinearMap.smul_apply, Module.End.mul_apply, realE_inn_real, realE_inn_real,
+    LinearMap.sub_apply, map_sub, Module.algebraMap_end_apply, map_smul]
+
 /-- A trivial site: the residue is `0`. -/
 theorem gRes_inn_left {x : Fin n} (hx : ∀ s, ι s ≠ x) (y : Fin n) (φ : Tensor R d r) :
     gRes (permHom R (d + 1) n) (realE R d) x y (inn R ι φ) = 0 := by
@@ -219,17 +226,26 @@ theorem gRes_inn_right {y : Fin n} (hy : ∀ s, ι s ≠ y) (x : Fin n) (φ : Te
     gRes (permHom R (d + 1) n) (realE R d) x y (inn R ι φ) = 0 := by
   rw [sites_realE.gRes_symm]; exact gRes_inn_left ι hy x φ
 
+theorem sRes_inn_left (c : R) {x : Fin n} (hx : ∀ s, ι s ≠ x) (y : Fin n) (φ : Tensor R d r) :
+    sRes (permHom R (d + 1) n) (realE R d) c x y (inn R ι φ) = 0 := by
+  rw [sRes, LinearMap.sub_apply, gRes_inn_left ι hx, LinearMap.smul_apply, (sites_realE.comm x y).eq,
+    Module.End.mul_apply, realE_inn_ghost ι hx, map_zero, smul_zero, sub_zero]
+
+theorem sRes_inn_right (c : R) {y : Fin n} (hy : ∀ s, ι s ≠ y) (x : Fin n) (φ : Tensor R d r) :
+    sRes (permHom R (d + 1) n) (realE R d) c x y (inn R ι φ) = 0 := by
+  rw [(sites_realE.sRes_pairFourT c).symm]; exact sRes_inn_left ι c hy x φ
+
 end Maps
 
 /-! ### The braiding -/
 
 section Braiding
 
-variable {k m : ℕ} (ι : Fin (k + 1) ↪ Fin (m + 1)) (q qi : R)
+variable {k m : ℕ} (ι : Fin (k + 1) ↪ Fin (m + 1)) (s q qi : R)
 
-/-- The braiding of the sites `j, j+1`: `Ř` if both are real, the flip otherwise. -/
+/-- The braiding of the sites `j, j+1`: `s Ř` if both are real, the flip otherwise. -/
 noncomputable def gBraid (j : Fin m) : Module.End R (Tensor R (d + 1) (m + 1)) :=
-  braidEnd q qi j * (realE R d j.castSucc * realE R d j.succ) +
+  (s • braidEnd q qi j) * (realE R d j.castSucc * realE R d j.succ) +
     permHom R (d + 1) (m + 1) (Equiv.swap j.castSucc j.succ) * (1 - realE R d j.castSucc * realE R d j.succ)
 
 theorem rCheckN_castSucc (a b c e : Fin d) :
@@ -274,14 +290,15 @@ theorem strandBraid_wd_off {i : Fin k} {j : Fin m} (h0 : ι i.castSucc = j.castS
   · subst hx'; exact ⟨fun _ => ⟨_, h1⟩, fun _ => hj.2⟩
   · rw [h x hx hx']; exact wd_real_iff ι w x
 
-/-- **Two real neighbours are braided by Jimbo's `Ř`.** -/
+/-- **Two real neighbours are braided by `s Ř`.** -/
 theorem gBraid_inn_real {i : Fin k} {j : Fin m} (h0 : ι i.castSucc = j.castSucc) (h1 : ι i.succ = j.succ)
-    (φ : Tensor R d (k + 1)) : gBraid q qi j (inn R ι φ) = inn R ι (braidEnd q qi i φ) := by
+    (φ : Tensor R d (k + 1)) : gBraid s q qi j (inn R ι φ) = inn R ι ((s • braidEnd q qi i) φ) := by
   have e : (realE R d j.castSucc * realE R d j.succ) (inn R ι φ) = inn R ι φ := by
     rw [Module.End.mul_apply, ← h1, realE_inn_real, ← h0, realE_inn_real]
-  rw [gBraid, LinearMap.add_apply, Module.End.mul_apply (braidEnd _ _ _), Module.End.mul_apply (permHom _ _ _ _),
+  rw [gBraid, LinearMap.add_apply, Module.End.mul_apply (s • braidEnd _ _ _), Module.End.mul_apply (permHom _ _ _ _),
     LinearMap.sub_apply, e,
-    Module.End.one_apply, sub_self, map_zero, add_zero]
+    Module.End.one_apply, sub_self, map_zero, add_zero, LinearMap.smul_apply, LinearMap.smul_apply, map_smul]
+  refine congrArg (s • ·) ?_
   have hsum : ∀ a, braidEnd (d := d + 1) q qi j (inn R ι φ) a =
       ∑ w, strandBraid (d := d + 1) q qi j a (wd ι w) * φ w := fun a => by
     rw [braidEnd, endOf_apply]
@@ -296,14 +313,14 @@ theorem gBraid_inn_real {i : Fin k} {j : Fin m} (h0 : ι i.castSucc = j.castSucc
 end Braiding
 
 /-- **If one of the neighbours is trivial, the braiding is the flip.** -/
-theorem gBraid_inn_ghost {m : ℕ} (ι : Fin r ↪ Fin (m + 1)) (q qi : R) {j : Fin m}
+theorem gBraid_inn_ghost {m : ℕ} (ι : Fin r ↪ Fin (m + 1)) (s q qi : R) {j : Fin m}
     (h : (∀ s, ι s ≠ j.castSucc) ∨ ∀ s, ι s ≠ j.succ) (φ : Tensor R d r) :
-    gBraid q qi j (inn R ι φ) = inn R (ι.trans (Equiv.swap j.castSucc j.succ).toEmbedding) φ := by
+    gBraid s q qi j (inn R ι φ) = inn R (ι.trans (Equiv.swap j.castSucc j.succ).toEmbedding) φ := by
   have e : (realE R d j.castSucc * realE R d j.succ) (inn R ι φ) = 0 := by
     rcases h with h | h
     · rw [(sites_realE.comm _ _).eq, Module.End.mul_apply, realE_inn_ghost ι h, map_zero]
     · rw [Module.End.mul_apply, realE_inn_ghost ι h, map_zero]
-  rw [gBraid, LinearMap.add_apply, Module.End.mul_apply (braidEnd _ _ _), Module.End.mul_apply (permHom _ _ _ _),
+  rw [gBraid, LinearMap.add_apply, Module.End.mul_apply (s • braidEnd _ _ _), Module.End.mul_apply (permHom _ _ _ _),
     LinearMap.sub_apply, e, map_zero,
     zero_add, sub_zero, Module.End.one_apply, permHom_apply, perm_inn]
 
@@ -465,9 +482,9 @@ theorem siteEnd_realE {k : ℕ} (ι : Fin k ↪ Fin n) (x : Fin k) :
   exact congrArg ψ (SiteEmbedding.repl_self ι a)
 
 /-- The braiding `gBraid` of two neighbouring factors goes to that of their images. -/
-theorem siteEnd_gBraid {k m : ℕ} (ι : Fin (k + 1) ↪ Fin (m + 1)) (q qi : R) {i : Fin k} {j : Fin m}
+theorem siteEnd_gBraid {k m : ℕ} (ι : Fin (k + 1) ↪ Fin (m + 1)) (s q qi : R) {i : Fin k} {j : Fin m}
     (h0 : ι i.castSucc = j.castSucc) (h1 : ι i.succ = j.succ) :
-    SiteEmbedding.siteEnd ι (gBraid (d := d) q qi i) = gBraid q qi j := by
+    SiteEmbedding.siteEnd ι (gBraid (d := d) s q qi i) = gBraid s q qi j := by
   have hb : SiteEmbedding.siteEnd ι (braidEnd (d := d + 1) q qi i) = braidEnd q qi j := by
     rw [braidEnd, braidEnd, ← SiteEmbedding.endOf_siteHom, SiteEmbedding.siteHom_strandBraid ι q qi h0 h1]
   have hp : SiteEmbedding.siteEnd ι (permHom R (d + 1) (k + 1) (Equiv.swap i.castSucc i.succ)) =
@@ -477,7 +494,7 @@ theorem siteEnd_gBraid {k m : ℕ} (ι : Fin (k + 1) ↪ Fin (m + 1)) (q qi : R)
       fun x hx => ?_]
     · rw [← h0, ← h1]; exact ι.injective.swap_apply _ _ s
     · rw [← h0, ← h1]; exact Equiv.swap_apply_of_ne_of_ne (hx _).symm (hx _).symm
-  rw [gBraid, gBraid, map_add, map_mul, map_mul, map_mul, map_sub, map_mul, map_one, hb, hp, siteEnd_realE, siteEnd_realE,
+  rw [gBraid, gBraid, map_add, map_mul, map_mul, map_mul, map_sub, map_mul, map_one, map_smul, hb, hp, siteEnd_realE, siteEnd_realE,
     h0, h1]
 
 end QOU.SchurWeyl.GhostStrands

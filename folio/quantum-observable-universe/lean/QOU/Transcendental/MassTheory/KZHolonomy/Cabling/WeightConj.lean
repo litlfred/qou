@@ -214,10 +214,10 @@ theorem exists_conj_of_continuous {ι : Type*} [Fintype ι] [DecidableEq ι]
   exact this
 
 /-- **An intertwiner on the words of one content.** -/
-theorem exists_onContent {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (d m : ℕ) (μ : Fin d → ℕ) :
+theorem exists_onContent {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (c : ℂ) (d m : ℕ) (μ : Fin d → ℕ) :
     ∃ U : (Module.End ℂ (WSpace d m μ))ˣ, ∀ j : Fin m,
-      (U : Module.End ℂ (WSpace d m μ)) * onContent μ ⟨_, kz_mem_contentAlg κ 0 (σ j)⟩ =
-        onContent μ ⟨_, strandBraid_mem_contentAlg (qC κ) (qC κ)⁻¹ j⟩ * U := by
+      (U : Module.End ℂ (WSpace d m μ)) * (Complex.exp (2 * κ * (Real.pi * Complex.I) * c) •
+          onContent μ ⟨_, kz_mem_contentAlg κ c (σ j)⟩) = onContent μ ⟨_, strandBraid_mem_contentAlg (qC κ) (qC κ)⁻¹ j⟩ * U := by
   have hgen : ∀ (q qi : ℂ) (f : Hecke ℂ q qi m →ₐ[ℂ] MatN d m),
       (∀ j, f (Hecke.σ ℂ q qi m j) ∈ contentAlg d m) → ∀ h, f h ∈ contentAlg d m := fun q qi f hf h => by
     have h1 : (Algebra.adjoin ℂ (Set.range (Hecke.σ ℂ q qi m))).map f ≤ contentAlg d m := by
@@ -226,33 +226,32 @@ theorem exists_onContent {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC �
       exact hf j
     rw [HeckeInclusion.adjoin_range_σ_eq_top] at h1
     exact h1 ⟨h, trivial, rfl⟩
-  have h1 : ∀ x h, kzHeckeN (d := d) m 0 x h ∈ contentAlg d m := fun x => hgen _ _ _ fun j => by
-    rw [kzHeckeN_σ]; exact Subalgebra.smul_mem _ (kz_mem_contentAlg x 0 _) _
+  have h1 : ∀ x h, kzHeckeN (d := d) m c x h ∈ contentAlg d m := fun x => hgen _ _ _ fun j => by
+    rw [kzHeckeN_σ]; exact Subalgebra.smul_mem _ (kz_mem_contentAlg x c _) _
   have h2 : ∀ x h, jimboRepN (d := d) (qC x) (qC_ne_zero x) m h ∈ contentAlg d m := fun x => hgen _ _ _ fun j => by
     rw [jimboRepN_σ]; exact strandBraid_mem_contentAlg _ _ j
   have hentry : ∀ a b : Fin (m + 1) → Fin d, Continuous fun X : MatN d m => X a b := fun a b =>
     LinearMap.continuous_of_finiteDimensional
       ({ toFun := fun X => X a b, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl } : MatN d m →ₗ[ℂ] ℂ)
   obtain ⟨U, hU⟩ := exists_conj_of_continuous
-    (fun x => (onContent μ).comp ((kzHeckeN (d := d) m 0 x).codRestrict (contentAlg d m) (h1 x)))
+    (fun x => (onContent μ).comp ((kzHeckeN (d := d) m c x).codRestrict (contentAlg d m) (h1 x)))
     (fun x => (onContent μ).comp ((jimboRepN (d := d) (qC x) (qC_ne_zero x) m).codRestrict (contentAlg d m) (h2 x)))
     (fun j a b => by
       simp only [AlgHom.comp_apply, onContent_entry]
-      exact (hentry a b).comp (continuous_kzHeckeN_σ 0 j))
+      exact (hentry a b).comp (continuous_kzHeckeN_σ c j))
     (fun j a b => by
       simp only [AlgHom.comp_apply, onContent_entry]
       exact (hentry a b).comp (continuous_jimboRepN_σ j))
-    (fun j => congrArg (onContent μ) (Subtype.ext (kzHeckeN_zero_σ 0 j))) hκ
+    (fun j => congrArg (onContent μ) (Subtype.ext (kzHeckeN_zero_σ c j))) hκ
   refine ⟨U, fun j => ?_⟩
   have h := hU (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j)
-  have e1 : (kzHeckeN (d := d) m 0 κ).codRestrict (contentAlg d m) (h1 κ) (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j) =
-      ⟨_, kz_mem_contentAlg κ 0 (σ j)⟩ := Subtype.ext (by
-    change kzHeckeN m 0 κ _ = _
-    rw [kzHeckeN_σ, mul_zero, Complex.exp_zero, one_smul])
+  have e1 : (kzHeckeN (d := d) m c κ).codRestrict (contentAlg d m) (h1 κ) (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j) =
+      Complex.exp (2 * κ * (Real.pi * Complex.I) * c) • ⟨_, kz_mem_contentAlg κ c (σ j)⟩ :=
+    Subtype.ext (kzHeckeN_σ c κ j)
   have e2 : (jimboRepN (d := d) (qC κ) (qC_ne_zero κ) m).codRestrict (contentAlg d m) (h2 κ)
       (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j) = ⟨_, strandBraid_mem_contentAlg (qC κ) (qC κ)⁻¹ j⟩ :=
     Subtype.ext (jimboRepN_σ _ _ _ _)
-  rwa [AlgHom.comp_apply, AlgHom.comp_apply, e1, e2] at h
+  rwa [AlgHom.comp_apply, AlgHom.comp_apply, e1, e2, map_smul] at h
 
 /-- An operator given on the words of each content. -/
 noncomputable def glue (U : ∀ μ : Fin d → ℕ, Module.End ℂ (WSpace d m μ)) : Module.End ℂ (Tensor ℂ d (m + 1)) where
@@ -267,9 +266,9 @@ theorem ext_wres {φ ψ : Tensor ℂ d (m + 1)} (h : ∀ μ, wres μ φ = wres �
   congrFun (h (content a)) ⟨a, rfl⟩
 
 /-- **An intertwiner of the KZ monodromy and Jimbo's representation that preserves weights.** -/
-theorem exists_weight_isKZJimbo {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (d m : ℕ) :
-    ∃ V : (MatN d m)ˣ, IsKZJimbo κ V ∧ (V : MatN d m) ∈ contentAlg d m := by
-  choose U hU using exists_onContent hκ d m
+theorem exists_weight_isKZJimbo {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (c : ℂ) (d m : ℕ) :
+    ∃ V : (MatN d m)ˣ, IsKZJimbo c κ V ∧ (V : MatN d m) ∈ contentAlg d m := by
+  choose U hU using exists_onContent hκ c d m
   let W : (Module.End ℂ (Tensor ℂ d (m + 1)))ˣ :=
     ⟨glue fun μ => U μ, glue fun μ => ((U μ)⁻¹ : (Module.End ℂ (WSpace d m μ))ˣ),
       LinearMap.ext fun φ => ext_wres fun μ => by
@@ -279,9 +278,12 @@ theorem exists_weight_isKZJimbo {κ : ℂ} (hκ : GenericParameter.NotRootOfUnit
   let E := endOf ℂ d (m + 1)
   let V : (MatN d m)ˣ := Units.map E.symm.toAlgHom.toMonoidHom W
   have hV : E (V : MatN d m) = glue fun μ => U μ := E.apply_symm_apply _
-  refine ⟨V, fun j => E.injective (LinearMap.ext fun φ => ext_wres fun μ => ?_), fun a b hab => ?_⟩
+  refine ⟨V, isKZJimbo_iff.2 fun j => E.injective (LinearMap.ext fun φ => ext_wres fun μ => ?_), fun a b hab => ?_⟩
   · rw [map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, hV, wres_glue]
-    refine (congrArg _ (onContent_wres μ ⟨_, kz_mem_contentAlg κ 0 (σ j)⟩ φ).symm).trans ?_
+    rw [map_smul, LinearMap.smul_apply, map_smul]
+    have h1 : onContent μ ⟨_, kz_mem_contentAlg κ c (σ j)⟩ (wres μ φ) =
+        wres μ (endOf ℂ d (m + 1) ((kzBraidRep permRepN κ c (σ j) : (MatN d m)ˣ) : MatN d m) φ) := onContent_wres μ _ φ
+    rw [← h1]
     refine Eq.trans ?_ (onContent_wres μ ⟨_, strandBraid_mem_contentAlg (qC κ) (qC κ)⁻¹ j⟩ _)
     rw [wres_glue]
     exact LinearMap.congr_fun (hU μ j) _
