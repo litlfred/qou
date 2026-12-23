@@ -49,3 +49,5 @@ QOU/MassTheory/NucleonTransportedBond.lean and NucleonTwoBonds.lean (sorry-free,
 Copy: /mnt/project-files/coulomb-gaps-2026-12-23/. NucleonVertexBond.lean is in PR #18409.
 
 Same day, later: NucleonAllPairs.lean and NucleonAllPairsSign.lean (sorry-free, not on main yet) give the exact trace with a bond on all three pairs of three nucleons, the (1,3) bond over the second nucleon, and prove that V^3 on every pair raises the trace above the free value for 1 < q, q^2 <= 2, for every production nucleon in places 2 and 3. NucleonAllPairsUnder.lean and NucleonAllPairsUnderSign.lean do the same for the under passage. This settles the sign of delta left open above. STILL OPEN: A = 4.
+
+2026-12-23 22:40Z: PR #18409 merged. The third-round Lean files are in PR #18553 (issue #18552), handed to the merge steward, who judges it against the accuracy limit.

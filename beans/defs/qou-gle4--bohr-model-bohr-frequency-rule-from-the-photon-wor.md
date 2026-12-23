@@ -19,3 +19,5 @@ Note and copies: /mnt/project-files/coulomb-gaps-2026-12-23/.
 ## 2026-12-23 — same thread, third result
 QOU/Observations/BohrTwistTransfer.lean (sorry-free, not on main yet). With strands of its own for the photon, a central reading of atom and photon is conserved without a premise and transfers m^2 - n^2. But 4->1 and 8->7 both transfer 15, so over a domain of characteristic zero no function of m^2 - n^2 is the Rydberg energy (no_energy_from_twist). STILL OPEN: energy conservation and additivity, and a further photon label.
 Copy: /mnt/project-files/coulomb-gaps-2026-12-23/. BohrFrequencyRule.lean is in PR #18409.
+
+2026-12-23 22:40Z: PR #18409 merged. The third-round Lean files are in PR #18553 (issue #18552), handed to the merge steward, who judges it against the accuracy limit.
