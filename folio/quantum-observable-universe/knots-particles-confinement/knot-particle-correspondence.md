@@ -1,9 +1,9 @@
-*Let $V = V_{1/2}$ be the fundamental representation of $\mathcal{U}_q(\mathfrak{su}(2))$ at generic $q$, and let $B_n$ act on $V^{\otimes n}$ via the $R$-matrix braiding. The two-row partitions $\lambda = (n - j, j) \vdash n$, $0 \le j \le \lfloor n/2 \rfloor$, are $\lfloor n/2 \rfloor + 1$ in number, and no map from them onto an infinite set is surjective. By [quantum Schur–Weyl duality](#prop:knot-eigenbasis-complete) these partitions label the irreducible summands of $V^{\otimes n}$. Granting one input that is cited — that for $n \ge 2$ the closures of $n$-strand braids realise infinitely many link types, the torus links $T(2,k)$ being pairwise distinct \cite{rolfsen} — no map from the summands to these link types is surjective: there is no bijection between summands and link types.*
+*Let $V = V_{1/2}$ be the fundamental representation of $\mathcal{U}_q(\mathfrak{su}(2))$ at generic $q$, and let $B_n$ act on $V^{\otimes n}$ via the $R$-matrix braiding. By [quantum Schur–Weyl duality](#prop:knot-eigenbasis-complete) the irreducible summands of $V^{\otimes n}$ are labelled by the two-row partitions $\lambda = (n - j, j) \vdash n$, $0 \le j \le \lfloor n/2 \rfloor$, which are $\lfloor n/2 \rfloor + 1$ in number. For $n \ge 2$ the closures of $n$-strand braids have infinitely many link types, a link type being a class of oriented link diagrams under the Reidemeister moves. So no map from the summands to these link types is surjective: there is no bijection between summands and link types.*
 
-The summands still all enter every link invariant. By $q$-Schur–Weyl duality the Markov trace is a weighted sum of the irreducible characters,
+*The summands still all enter every link invariant. For a braid $\beta \in B_n$ with exponent sum $w$, the Jones polynomial of the closure $\hat\beta$ at $t = q^{-2}$, $\sqrt t = -q^{-1}$, is*
 
 $$
-  \mathrm{tr}_M \;=\; \sum_{\lambda} y_\lambda\, \chi_\lambda ,
+  V_{\hat\beta} \;=\; [2]_q^{\,n-1}\, q^{-2w} \sum_{\lambda \vdash n} y_\lambda\, \chi_\lambda(\beta) ,
 $$
 
-and the link invariant of the closure $\hat\beta$ is a normalisation of $\mathrm{tr}_M(\beta)$, so each summand contributes $y_\lambda\,\chi_\lambda(\beta)$ to the invariant of every $n$-strand closure (cited \cite{jones1987}). The correspondence between summands and links is therefore a weighting, not a labelling.
+*where $\chi_\lambda$ are the irreducible characters of the Hecke algebra $H_n(q)$, and the weight $y_\lambda$ is non-zero for every two-row partition and zero for all others. The correspondence between summands and links is therefore a weighting, not a labelling.*

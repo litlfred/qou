@@ -5,11 +5,12 @@ export default proposition({
   title:
     "Wedderburn--Bratteli recursion for Jones--Markov weights $y_\\lambda$ at $H_n(R, q)$",
   lean: {
-    ref: "qou:QOU.MassTheory.Backing.WedderburnBratteliRecursion.wedderburn_bratteli_recursion_full",
+    ref: "qou:QOU.MassTheory.Backing.WedderburnBratteliRecursion.markov_weights_bratteli",
     validation: "not_checked",
   },
   uses: [
     "prop:explicit-alpha-k-h3",
+    "thm:jones-markov-trace",
   ],
   proofs: ["prf:wedderburn-bratteli-recursion"],
   tags: [
@@ -23,6 +24,11 @@ export default proposition({
     "structural-derivation",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "The weight formula is no longer an input. `lean.ref` is `markov_weights_bratteli`: it starts from the unique Markov trace at $z = q^3/(q^2+1)$ (`thm:jones-markov-trace`), whose weight on the block of $\\lambda$ is $s_\\lambda(q, q^{-1})/[2]_q^n$, and proves the vanishing, the closed form and both recursions for these weights, over any nontrivial commutative ring in which $q$ and every $1 - q^m$, $m \\neq 0$, are units. The proof uses the Schur polynomial in place of the per-cell product, which `schurTwo_weight_eq_ocneanuWeight` shows to be equal to it.",
+    },
     {
       kind: "status",
       date: "2026-12-04",

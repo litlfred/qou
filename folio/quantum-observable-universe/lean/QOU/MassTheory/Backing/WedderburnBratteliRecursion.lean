@@ -4,6 +4,7 @@ import HeckeTemperleyLieb.OcneanuWeightBranching
 import HeckeTemperleyLieb.QIntegerCanonical
 import HeckeTemperleyLieb.OcneanuWeightWenzl
 import QOU.MassTheory.TwoRowBratteliWeights
+import BraidKnotOctonion.JonesMarkovTraceAllStrands
 
 /-!
 # Backing for `prop:wedderburn-bratteli-recursion`
@@ -17,8 +18,10 @@ per-cell product formula of Ocneanu–Jones–Wenzl for the Markov-trace weights
 4. single edge: `[2]_q [d]_q y_(a+1,b) = [d+1]_q y_(a,b)` and `[2]_q [d]_q y_(a,b+1) = [d−1]_q y_(a,b)`,
    `d = a − b + 1`.
 
-`wedderburn_bratteli_recursion_full` bundles all four. The weight formula `ocneanuWeight` is the
-cited input (Jones 1987, Wenzl 1988); everything after it is proved here.
+`wedderburn_bratteli_recursion_full` bundles all four for the product formula. Nothing is cited:
+`markov_weights_bratteli` starts from the Markov trace itself, the only one at this `z`, whose
+weight on the block of `λ` is `s_λ(q, q⁻¹) / [2]_q^n` (`JonesMarkovTrace.jones_markov_trace`), and
+`schurTwo_weight_eq_ocneanuWeight` says that this is the product formula.
 
 Base: any commutative ring `K`, with genericity of `q` as unit hypotheses: `q`, `q² + 1`,
 `q² − 1` and every `1 − q^{2i}` (`i > 0`) are units (over a field: `q ≠ 0`, `q² + 1 ≠ 0`,
@@ -152,5 +155,63 @@ theorem wedderburn_bratteli_recursion_full {q : K} (hq : IsUnit q) (hq21 : IsUni
    fun _ _ h => twoRow_weight_eq_y q hq hq21 h1 hgen h,
    restriction hq hq21, diag_succ q,
    fun a b => ⟨edge_row hq hq21 a b, edge_col hq hq21 a b⟩⟩
+
+open GenericParameter MarkovWeights WenzlRingTransfer in
+/-- The weight `s_λ(q, q⁻¹) / [2]_q^n` of the Markov trace is the product formula at
+`z = q³/(q²+1)`. -/
+theorem schurTwo_weight_eq_ocneanuWeight {q qi : K} (hqi : q * qi = 1) (hq2 : GenericUnits q)
+    (ν : YoungDiagram) :
+    schurTwo q qi ν * Ring.inverse ((q + qi) ^ ν.cells.card)
+      = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν := by
+  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq21 := isUnit_sq_add_one hq2
+  rw [ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21 ν,
+    schurPrincipal_two_eq q qi hqi hq2 ν]
+  have e : (q ^ 2 + 1) ^ ν.cells.card = q ^ ν.cells.card * (q + qi) ^ ν.cells.card := by
+    rw [← mul_pow]; congr 1; linear_combination (-1 : K) * hqi
+  have hB := hq21.pow ν.cells.card
+  have b := Ring.mul_inverse_cancel _ hB
+  rw [e] at hB b ⊢
+  have a := Ring.mul_inverse_cancel _ (isUnit_of_mul_isUnit_right hB)
+  linear_combination (-(schurTwo q qi ν * Ring.inverse ((q + qi) ^ ν.cells.card))) * b
+    + (schurTwo q qi ν * q ^ ν.cells.card
+      * Ring.inverse (q ^ ν.cells.card * (q + qi) ^ ν.cells.card)) * a
+
+open GenericParameter MarkovWeights WenzlRingTransfer in
+/-- **`prop:wedderburn-bratteli-recursion` for the Markov trace.** At `z = q³/(q²+1)` there is one
+Markov trace on the Hecke tower. Its weight on the block of a shape with three or more rows is `0`,
+on that of `(a, b)` it is `y_(a,b) = [a−b+1]_q/[2]_q^{a+b}`, and these satisfy the restriction rule
+and the two single-edge rules. -/
+theorem markov_weights_bratteli [Nontrivial K] {q qi : K} (hqi : q * qi = 1)
+    (hq2 : GenericUnits q) :
+    ∃ (T : HeckeCoset.MarkovTraceFamily K q qi (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+      (w : YoungDiagram → K),
+      (∀ (S : HeckeCoset.MarkovTraceFamily K q qi (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+        (n : ℕ) (x : Hecke K q qi n), S.tr n x = T.tr n x) ∧
+      (∀ (n : ℕ) (x : Hecke K q qi n), T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
+        w ν.1 * (SeminormalRep.seminormalRepOf q qi hqi hq2 n ν.2 x).trace) ∧
+      (∀ ν : YoungDiagram, 0 < ν.rowLen 2 → w ν = 0) ∧
+      (∀ (a b : ℕ) (h : b ≤ a), w (twoRow a b h) =
+        qIntBalZ q ((a : ℤ) - b + 1) * Ring.inverse ((q + qi) ^ (a + b))) ∧
+      (∀ a b : ℕ, y q a b = y q (a + 1) b + y q a (b + 1)) ∧
+      (∀ a : ℕ, y q a (a + 1) = 0) ∧
+      (∀ a b : ℕ, (q + qi) * qIntBalZ q ((a : ℤ) - b + 1) * y q (a + 1) b =
+          qIntBalZ q ((a : ℤ) - b + 1 + 1) * y q a b ∧
+        (q + qi) * qIntBalZ q ((a : ℤ) - b + 1) * y q a (b + 1) =
+          qIntBalZ q ((a : ℤ) - b + 1 - 1) * y q a b) := by
+  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hinv : Ring.inverse q = qi := inverse_eq_of_mul_eq_one hqi
+  have hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i) := fun i hi =>
+    isUnit_one_sub_sq_pow hq2 hi
+  have h1 : IsUnit (q ^ 2 - 1) := by
+    have := (hgen 1 one_pos).neg
+    rwa [pow_one, neg_sub] at this
+  obtain ⟨h3, h2, hr, hd, he⟩ := wedderburn_bratteli_recursion_full hq (isUnit_sq_add_one hq2) h1 hgen
+  obtain ⟨T, hu, ht, -⟩ := JonesMarkovTrace.jones_markov_trace q qi hqi hq2
+  rw [hinv] at h2 he
+  refine ⟨T, ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)), hu, fun n x => ?_, h3, h2, hr, hd, he⟩
+  rw [ht]
+  refine Finset.sum_congr rfl fun ν _ => ?_
+  rw [← schurTwo_weight_eq_ocneanuWeight hqi hq2, ν.2]
 
 end QOU.MassTheory.Backing.WedderburnBratteliRecursion
