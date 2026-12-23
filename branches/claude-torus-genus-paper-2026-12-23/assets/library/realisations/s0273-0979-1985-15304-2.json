@@ -1,0 +1,1188 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "s0273-0979-1985-15304-2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "s0273-0979-1985-15304-2#corollary:11",
+   "kind": "corollary",
+   "number": "11",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_corollary_11",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesBraidIndexCorollaries.lean",
+      "line": 51
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesBraidIndexCorollaries",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesBraidIndexCorollaries/QOU.LinkCarrier.jones_corollary_11",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Corollary 11**, over every commutative ring: for `t` transcendental over the\nintegers, the trace invariant of the closure of a braid `b` on `m + 1` strands is `(−(√t + 1/√t))^m`\nexactly when `b` acts as the identity in the Temperley–Lieb algebra."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "cor-sec-front-matter-12",
+   "excerpt": {
+    "text": "For transcendental £, b G kerrt if and only ifVb*{t) = ( _ ( t + l ) / v / t ) n - l . For transcendental t, rt is very likely to be faithful. There is an alternate way to calculate VL without first converting L into a closed braid. In [6] Conway describes a method for rapidly computing the Alexander polynomials of links inductively. In fact, his first identity suffices in principle—see [11]. This",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#corollary:23",
+   "kind": "corollary",
+   "number": "23",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.burau₀",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesThreeBraidKnot.lean",
+      "line": 30
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesThreeBraidKnot",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesThreeBraidKnot/QOU.LinkCarrier.burau₀",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.ne_three_braid_of_norm",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesThreeBraidKnot.lean",
+      "line": 439
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesThreeBraidKnot",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesThreeBraidKnot/QOU.LinkCarrier.ne_three_braid_of_norm",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Corollary 23, for closed braids.** If the Alexander polynomial of a knot at `t = i` has absolute value more\nthan `3`, the knot is not the closure of a 3-braid. It holds in every normed domain with `(√t)⁴ = −1`; for the complex\nnumbers `√t` is a primitive eighth root of unity."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "cor-sec-front-matter-24",
+   "excerpt": {
+    "text": "If K is a knot and \\AK{Ï)\\ > 3, then K cannot be represented as a closed 3 braid. Of the 59 knots with 9 crossings or less which are known not to be closed 3 braids, this simple criterion establishes the result for 43 of them, at a glance.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#corollary:24",
+   "kind": "corollary",
+   "number": "24",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.ne_four_braid_of_norm",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesFourBraidExample.lean",
+      "line": 195
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesFourBraidExample",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesFourBraidExample/QOU.LinkCarrier.ne_four_braid_of_norm",
+     "description": {
+      "layer": "L2",
+      "text": "**A corrected form of Corollary 24.** If the Alexander polynomial of a link at `t = e^{2πi/5}` has absolute value more than `8`,\nthe link is not the closure of a 4-braid. The printed bound is `6.5`, and `corollary_24_counterexample` shows that it is too small."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "cor-sec-front-matter-25",
+   "excerpt": {
+    "text": "If K is a knot and AK(e27ri/5) > 6.5, then K cannot be represented as a closed 4 braid. For n > 4 there should be no simple relation with the Alexander poly- nomial, since the other direct summands of rt look less and less like Burau representations. In conclusion, we would like to point out that the ç-state Potts model could be solved if one understood enough about the trace invariant for braids ",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#corollary:9",
+   "kind": "corollary",
+   "number": "9",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_corollary_9_word",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesBraidIndexCorollaries.lean",
+      "line": 35
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesBraidIndexCorollaries",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesBraidIndexCorollaries/QOU.LinkCarrier.jones_corollary_9_word",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Corollary 9**: a word in the generators whose exponents are all divisible by some\n`d ≠ 1` has the least number of strands among all braids with the same closure."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "cor-sec-front-matter-10",
+   "excerpt": {
+    "text": "If the greatest common divisor of the exponents ofbE Bn is more than 1, then the braid index of bA is n. More interesting examples can be obtained by using generators and rela- tions for certain finite groups; e.g., the finite simple group of order 25,920 (see [10, 7]). In general, the trace invariant can probably be used to determine the braid index in a great many cases. Note also that the trace",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#definition:17",
+   "kind": "definition",
+   "number": "17",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.components_cross_inv",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraidDerivative.lean",
+      "line": 35
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesClosedBraidDerivative",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidDerivative/QOU.LinkCarrier.components_cross_inv",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "def-sec-front-matter-18",
+   "excerpt": {
+    "text": "If K is a knot, define WK to be the Laurent polynomial WK(t) = (l-VK(t))/(l-t3)(l-t). Amphicheirality is less obvious for W. In fact, WK~{t) = 1/£ 4WK(1/£). It is amusing that for W the unknot is 0 and the trefoil is 1. The connected sum is also less easy to see in the W picture. For the record the formula is ^ W K 2 = WKl + WK2 - (1 - t)(l - t*)WKlWK2.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:10",
+   "kind": "theorem",
+   "number": "10",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_theorem_10",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex/TheoremTen.lean",
+      "line": 22
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen/QOU.LinkCarrier.jones_theorem_10",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 10**: at `t = e^{2πi/k}`, `k ≥ 3`, the trace invariant of the closure of a\nbraid `b` on `m + 1` strands is `(−2 cos(π/k))^m` exactly when `b` is in the kernel of `r_t`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.traceInvariant_eq_iff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesTraceKernel.lean",
+      "line": 243
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesTraceKernel",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.traceInvariant_eq_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 10**, for every positive trace: the trace invariant of the closure of a\nbraid `b` on `m + 1` strands is `(−(√t + 1/√t))^m` exactly when `b` is in the kernel of `r_t`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-11",
+   "excerpt": {
+    "text": "For t = e2lx%lk,k = 3,4,5,..., Vb*(t) = (-2cos7r/A:)n-1 if and only ifbE ker rt (for b G Bn).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:12",
+   "kind": "theorem",
+   "number": "12",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.IsJones",
+     "keyword": "structure",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraid.lean",
+      "line": 30
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesClosedBraid",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraid/QOU.LinkCarrier.IsJones",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.existsUnique_isJones",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraid.lean",
+      "line": 128
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesClosedBraid",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraid/QOU.LinkCarrier.existsUnique_isJones",
+     "description": {
+      "layer": "L2",
+      "text": "**Existence and uniqueness of the Jones polynomial of closed braids**, over every commutative ring and at every\nunit `√t`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-13",
+   "excerpt": {
+    "text": "l/tVL- -tVL+ = {Vt-l/Vt)VL.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:14",
+   "kind": "theorem",
+   "number": "14",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.closureSign_stab",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraidValues.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesClosedBraidValues",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.sign_genPerm",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinkCarrierConway.lean",
+      "line": 39
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.LinkCarrierConway",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-15",
+   "excerpt": {
+    "text": "If K is a knot then VK{e27Tl/s) = 1.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:15",
+   "kind": "theorem",
+   "number": "15",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceAtOne.lean",
+      "line": 44
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.MarkovTraceAtOne",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.permHom",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinkCarrierComponents.lean",
+      "line": 31
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.LinkCarrierComponents",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.permHom",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_one_close",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinkCarrierComponents.lean",
+      "line": 109
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.LinkCarrierComponents",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.jones_one_close",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 15, on closed braids.** With `(−2) · z = 1`, the normalised Markov trace\n`(−2)^m · tr_m` at `q = 1` of a braid on `m + 1` strands is `(−2)^{p − 1}`, where `p` is the number\nof components of its closure. In particular it depends only on the closure."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-16",
+   "excerpt": {
+    "text": "VL(1) = (-2) p _ 1, where p is the number of components ofL. A more subtle analysis at t = 1 via the Temperley-Lieb-Pimsner-Popa representation gives the next result.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:16",
+   "kind": "theorem",
+   "number": "16",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.components_cross_inv",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraidDerivative.lean",
+      "line": 35
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesClosedBraidDerivative",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidDerivative/QOU.LinkCarrier.components_cross_inv",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-17",
+   "excerpt": {
+    "text": "If K is a knot then d/dtVK{l) = 0. It is thus sensible to simplify the trace invariant for knots as follows.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:2",
+   "kind": "theorem",
+   "number": "2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.closureSign_stab",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraidValues.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesClosedBraidValues",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-03",
+   "excerpt": {
+    "text": "If the link L has an odd number of components, VL(£) is a Laurent polynomial over the integers. If the number of components is even, VL{t) is \\fi times a Laurent polynomial. The reader may have observed that the von Neumann algebra structure (i.e., the * operation) and condition (VI) are redundant for the definition of Visit). This explains why VL can be extended to all values of t except 0. Howev",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:21",
+   "kind": "theorem",
+   "number": "21",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_three_braid",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesThreeBraid.lean",
+      "line": 30
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesThreeBraid",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesThreeBraid/QOU.LinkCarrier.jones_three_braid",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-22",
+   "excerpt": {
+    "text": "Ifbin B% has exponent sum e, and bA is a knot, then Vb, (t) = *e/2(l + te + t + 1/t - t<'2-\\l +1 4-12)AÖA (*)).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:22",
+   "kind": "theorem",
+   "number": "22",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_four_braid",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesFourBraid.lean",
+      "line": 25
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesFourBraid",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesFourBraid/QOU.LinkCarrier.jones_four_braid",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-23",
+   "excerpt": {
+    "text": "Ifbin B± has exponent sum e, and bA is a knot, then rev{t) + tev{i/t) =(r3/2 + r1'2 + tx>2 + t^2)(te^2 + rc'2) - ( r 2 + r 1 + 2 + t + t2)A(t) (where V = V&A and A = A&A). These formulas have many interesting consequences. They show that, ex- cept in special cases, e is a knot invariant. They also give many obstructions to being closed 3 and 4 braids.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:3",
+   "kind": "theorem",
+   "number": "3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.closureSign_stab",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraidValues.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesClosedBraidValues",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-04",
+   "excerpt": {
+    "text": "VL~{t) = VL(l/t). Thus, the trace invariant can be used to detect a lack of amphicheirality. It seems to be very good at this. A glance at Table 1 shows that it distin- guishes the trefoil knot from its mirror image and hence, via Theorem 6, it distinguishes the two granny knots and the square knot.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:5",
+   "kind": "theorem",
+   "number": "5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_close",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraidDegree.lean",
+      "line": 34
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.JonesClosedBraidDegree",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidDegree/QOU.LinkCarrier.jones_close",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-06",
+   "excerpt": {
+    "text": "Ifb+— 36_ — n-f 1 is positive, then bA is not amphicheiral. For b- = 0, i.e., positive braids, this follows from a recent result of L. Rudolf [21]. Also, if the condition of the theorem holds, we conclude that bA is not the unknot. This is similar in kind to a recent result of D. Bennequin [3]. The connected sum of two links can be handled in the braid group provided one pays proper attention to t",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:7",
+   "kind": "theorem",
+   "number": "7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_theorem_7",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesExchangeForm.lean",
+      "line": 248
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesExchangeForm",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeForm/QOU.LinkCarrier.jones_theorem_7",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 7**: for every `n ≥ 1` there are infinitely many closures of braids on\n`n + 1` strands (here `n = k + 1`) which are not closures of braids `U s⁻¹ V s`, with `U`, `V` on\nthe first `n` strands and `s` the last generator."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesExchangeExample.lean",
+      "line": 264
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesExchangeExample",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeExample/QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 7, the example**: all but finitely many powers of `s₁⁻¹s₂s₃` have a\nclosure which is not the closure of a braid `U s₃⁻¹ V s₃` with `U`, `V` braids on the first three\nstrands."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-08",
+   "excerpt": {
+    "text": "For every n there are infinitely many words in Bn+\\ which give close braids inequivalent to closed braids coming from elements of the form Us~lVsn, where U and V are in Bn. Explicit examples are easy to find; e.g., all but a finite number of powers of s^1S2Ss will do.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:8",
+   "kind": "theorem",
+   "number": "8",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.jones_theorem_8",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex/TheoremEight.lean",
+      "line": 22
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight/QOU.LinkCarrier.jones_theorem_8",
+     "description": {
+      "layer": "L2",
+      "text": "**Jones 1985, Theorem 8**: if `b` is in the kernel of `r_t` at `t = e^{2πi/k}` for some `k > 3`,\nthen no braid with the same closure has fewer strands than `b`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.strands_le_of_mem_ker",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesTraceKernel.lean",
+      "line": 294
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.JonesTraceKernel",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.strands_le_of_mem_ker",
+     "description": {
+      "layer": "L2",
+      "text": "Theorem 8 for a braid in the kernel of `r_t`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "SEE [4 P. 217, Q. 8]",
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-09",
+   "excerpt": {
+    "text": "If b is in Bn and there is an integer k greater than 3 for which b G kerrt, t = e2lK%lk, then bA has braid index n. Here the braid index of a link L is the smallest n for which there is a pair (6, n) with bA = L. The kernel of rt is not hard to get into for these values oft.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-01"
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#def-sec-front-matter-02",
+    "kind": "definition",
+    "status": "paper-cited",
+    "pages": "1-7",
+    "block": "def-sec-front-matter-02"
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-03",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.closureSign_stab",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:3",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "3",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-04",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.closureSign_stab",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#conjecture:4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4",
+    "pages": "1-7",
+    "block": "conj-sec-front-matter-05"
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:5",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "5",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-06",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.jones_close",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidDegree/QOU.LinkCarrier.jones_close"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-07"
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:7",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "7",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-08",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.jones_theorem_7",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeForm/QOU.LinkCarrier.jones_theorem_7"
+     },
+     {
+      "name": "QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesExchangeExample/QOU.LinkCarrier.ExchangeExample.jones_theorem_7_example"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:8",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "8",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-09",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.jones_theorem_8",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremEight/QOU.LinkCarrier.jones_theorem_8"
+     },
+     {
+      "name": "QOU.LinkCarrier.strands_le_of_mem_ker",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.strands_le_of_mem_ker"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#corollary:9",
+    "kind": "corollary",
+    "status": "proved",
+    "number": "9",
+    "pages": "1-7",
+    "block": "cor-sec-front-matter-10",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.jones_corollary_9_word",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesBraidIndexCorollaries/QOU.LinkCarrier.jones_corollary_9_word"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:10",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "10",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-11",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.jones_theorem_10",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.JonesBraidIndex.TheoremTen/QOU.LinkCarrier.jones_theorem_10"
+     },
+     {
+      "name": "QOU.LinkCarrier.traceInvariant_eq_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesTraceKernel/QOU.LinkCarrier.traceInvariant_eq_iff"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#corollary:11",
+    "kind": "corollary",
+    "status": "proved",
+    "number": "11",
+    "pages": "1-7",
+    "block": "cor-sec-front-matter-12",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.jones_corollary_11",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.JonesBraidIndexCorollaries/QOU.LinkCarrier.jones_corollary_11"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:12",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "12",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-13",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.IsJones",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraid/QOU.LinkCarrier.IsJones"
+     },
+     {
+      "name": "QOU.LinkCarrier.existsUnique_isJones",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraid/QOU.LinkCarrier.existsUnique_isJones"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#corollary:13",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "13",
+    "pages": "1-7",
+    "block": "cor-sec-front-matter-14"
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:14",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "14",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-15",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.closureSign_stab",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidValues/QOU.LinkCarrier.closureSign_stab"
+     },
+     {
+      "name": "QOU.LinkCarrier.sign_genPerm",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:15",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "15",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-16",
+    "lean": [
+     {
+      "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm"
+     },
+     {
+      "name": "QOU.LinkCarrier.permHom",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.permHom"
+     },
+     {
+      "name": "QOU.LinkCarrier.jones_one_close",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.jones_one_close"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:16",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "16",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-17",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.components_cross_inv",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidDerivative/QOU.LinkCarrier.components_cross_inv"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#definition:17",
+    "kind": "definition",
+    "status": "proved",
+    "number": "17",
+    "pages": "1-7",
+    "block": "def-sec-front-matter-18",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.components_cross_inv",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesClosedBraidDerivative/QOU.LinkCarrier.components_cross_inv"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#corollary:18",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "18",
+    "pages": "1-7",
+    "block": "cor-sec-front-matter-19"
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:19",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "19",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-20"
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#corollary:20",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "20",
+    "pages": "1-7",
+    "block": "cor-sec-front-matter-21"
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:21",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "21",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-22",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.jones_three_braid",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesThreeBraid/QOU.LinkCarrier.jones_three_braid"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#theorem:22",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "22",
+    "pages": "1-7",
+    "block": "thm-sec-front-matter-23",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.jones_four_braid",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesFourBraid/QOU.LinkCarrier.jones_four_braid"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#corollary:23",
+    "kind": "corollary",
+    "status": "proved",
+    "number": "23",
+    "pages": "1-7",
+    "block": "cor-sec-front-matter-24",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.burau₀",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesThreeBraidKnot/QOU.LinkCarrier.burau₀"
+     },
+     {
+      "name": "QOU.LinkCarrier.ne_three_braid_of_norm",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesThreeBraidKnot/QOU.LinkCarrier.ne_three_braid_of_norm"
+     }
+    ]
+   },
+   {
+    "claim": "s0273-0979-1985-15304-2#corollary:24",
+    "kind": "corollary",
+    "status": "proved",
+    "number": "24",
+    "pages": "1-7",
+    "block": "cor-sec-front-matter-25",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.ne_four_braid_of_norm",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.JonesFourBraidExample/QOU.LinkCarrier.ne_four_braid_of_norm"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 17,
+   "paper-cited": 5,
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 41,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/mass-habiro-plancherel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/nuclear-interactions"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/particles-defined",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/particles-defined"
+    },
+    {
+     "path": "folio/quantum-observable-universe/stochastic-mechanics",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/stochastic-mechanics"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/appendix-formalisation-notes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/lean/QOU/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/mass-archimedean-realisation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/4201e94d74e6b8f7c44f832e50e83b9216784024/folio/quantum-observable-universe/mechanics-of-the-aether"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "A polynomial invariant for knots via von Neumann algebras",
+  "reference": "jones1985",
+  "authors": [
+   "V. F. R. Jones"
+  ],
+  "issued": "1985",
+  "container": "Bulletin of the American Mathematical Society",
+  "url": "https://doi.org/10.1090/S0273-0979-1985-15304-2"
+ }
+}
