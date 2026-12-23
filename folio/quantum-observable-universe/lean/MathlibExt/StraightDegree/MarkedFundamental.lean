@@ -3,8 +3,6 @@ import QOU.Transcendental.MathlibExt.StraightDegree.QuotientChart
 /-!
 # The fundamental cycle is marked
 
-Archimedean step: T3 Cover.marks_of_fund
-
 Let `o` be the orientation of a compact quotient by marking simplices. The class at each point of a
 cycle `z` that represents the fundamental class for `o` is that of a marking simplex.
 -/

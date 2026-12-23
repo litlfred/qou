@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.StraightDegree.MeasurableHull
+import QOU.Transcendental.MathlibExt.StraightDegree.ClosedHull
 import QOU.Transcendental.MathlibExt.StraightDegree.VolumeDefs
 
 /-!
@@ -30,7 +30,7 @@ theorem Geom.svol_univ (v : Fin (d + 1) → Y) : g.svol ν univ v =
   rw [Geom.svol, Measure.restrict_univ]
   by_cases hD : g.ω (g.L ∘ v) = 0
   · simp only [Geom.dg, deg_of_apply_eq_zero hD, hD, sign_zero]; simp
-  · rw [Geom.dg_eq_indicator, integral_indicator (Geom.measurableSet_hull hD), setIntegral_const,
+  · rw [Geom.dg_eq_indicator, integral_indicator (Geom.isClosed_hull hD).measurableSet, setIntegral_const,
       smul_eq_mul, mul_comm]; rfl
 
 end MathlibExt.StraightDegree

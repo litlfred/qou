@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.StraightDegree.MarkedFundamental
+import MathlibExt.StraightDegree.MarkedFundamental
 import QOU.Transcendental.MathlibExt.StraightDegree.SumVolume
 
 /-!

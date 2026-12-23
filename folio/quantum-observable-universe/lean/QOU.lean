@@ -943,6 +943,7 @@ import MathlibExt.StraightDegree.Cover
 import MathlibExt.StraightDegree.DegreeGerm
 import MathlibExt.StraightDegree.Geometry
 import MathlibExt.StraightDegree.LocalDegree
+import MathlibExt.StraightDegree.MarkedFundamental
 import MathlibExt.StraightDegree.Marks
 import MathlibExt.StraightDegree.Orientation
 import MathlibExt.SubdivisionDetection
@@ -7340,6 +7341,7 @@ import QOU.Transcendental.MathlibExt.SimplexImageClosed
 import QOU.Transcendental.MathlibExt.SingularLebesgueLocal
 import QOU.Transcendental.MathlibExt.StarConvexRadial
 import QOU.Transcendental.MathlibExt.StraightDegree.CountNearPoint
+import QOU.Transcendental.MathlibExt.StraightDegree.ClosedHull
 import QOU.Transcendental.MathlibExt.StraightDegree.CountableDeck
 import QOU.Transcendental.MathlibExt.StraightDegree.Euclidean.FinHull
 import QOU.Transcendental.MathlibExt.StraightDegree.Euclidean.Geometry
@@ -7353,9 +7355,7 @@ import QOU.Transcendental.MathlibExt.StraightDegree.ExistsSmall
 import QOU.Transcendental.MathlibExt.StraightDegree.FundamentalVolume
 import QOU.Transcendental.MathlibExt.StraightDegree.IntegrableDegree
 import QOU.Transcendental.MathlibExt.StraightDegree.IsOpenDegree
-import QOU.Transcendental.MathlibExt.StraightDegree.MarkedFundamental
 import QOU.Transcendental.MathlibExt.StraightDegree.MarkedVolume
-import QOU.Transcendental.MathlibExt.StraightDegree.MeasurableHull
 import QOU.Transcendental.MathlibExt.StraightDegree.QuotientChart
 import QOU.Transcendental.MathlibExt.StraightDegree.QuotientMeasure
 import QOU.Transcendental.MathlibExt.StraightDegree.SectionVolume

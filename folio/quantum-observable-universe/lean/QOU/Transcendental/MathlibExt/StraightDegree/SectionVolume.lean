@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.StraightDegree.CountableDeck
+import QOU.Transcendental.MathlibExt.StraightDegree.VolumeDefs
 
 /-!
 # Two sections have the same volume
@@ -22,13 +23,21 @@ open Set Filter Topology MeasureTheory Function
 
 variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} [MeasurableSpace Y] [BorelSpace Y]
-  {ν : Measure Y} {M : Type*} [TopologicalSpace M] {p : C(Y, M)}
+  {M : Type*} [TopologicalSpace M] {p : C(Y, M)}
 
 /-- **Two measurable sections over the same set have the same volume.** -/
-theorem Geom.Quot.measure_eq [SecondCountableTopology Y] (h : g.Quot ν p) {S S' : Set Y}
-    (hS : MeasurableSet S) (hS' : MeasurableSet S') (hi : InjOn p S) (hi' : InjOn p S')
+theorem Geom.Quot.measure_eq [SecondCountableTopology Y] {ν : MeasureTheory.Measure Y}
+    (h : g.Quot ν p) {S S' : Set Y} (hS : MeasurableSet S) (hS' : MeasurableSet S') (hi : InjOn p S) (hi' : InjOn p S')
     (he : p '' S = p '' S') : ν S = ν S' := by
-  obtain ⟨F, hF, hFy⟩ := h.exists_countable_deck
+  let ι := {f : Y ≃ₜ Y // g.Sym ν f ∧ ∀ z, p (f z) = p z}
+  haveI : Nonempty ι := ⟨⟨Homeomorph.refl Y, ⟨MeasurePreserving.id ν, fun _ _ => rfl⟩,
+    fun _ => rfl⟩⟩
+  obtain ⟨e, he'⟩ := exists_countable_deck (f := fun i : ι => (i.1 : Y → Y))
+    h.cov.isLocalHomeomorph.isLocallyInjective (fun i => i.1.continuous) (fun i => i.2.2)
+    fun y y' hy => (h.deck y y' hy).elim fun f hf => ⟨⟨f, hf.1, hf.2.1⟩, hf.2.2⟩
+  let F : ℕ → Y ≃ₜ Y := fun n => (e n).1
+  have hF : ∀ n, g.Sym ν (F n) ∧ ∀ z, p (F n z) = p z := fun n => (e n).2
+  have hFy : ∀ y y', p y = p y' → ∃ n, F n y = y' := he'
   let T : ℕ → Set Y := disjointed fun n => S ∩ F n ⁻¹' S'
   have hTm : ∀ n, MeasurableSet (T n) := fun n =>
     MeasurableSet.disjointed (fun n => hS.inter ((F n).continuous.measurable hS')) n
