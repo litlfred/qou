@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:25:00Z
-updated_at: 2026-12-23T01:25:00Z
+updated_at: 2026-12-23T03:20:00Z
 parent: qou-g7f9
 ---
 
@@ -70,8 +70,16 @@ Axioms: propext, Classical.choice, Quot.sound. Lint and KG check pass.
 
 Axioms: propext, Classical.choice, Quot.sound. No sorry. Slices 11 to 15 are not in a pull request yet.
 
+## 2026-12-23 — slices 16 and 17
+
+- Slice 16, in `MathlibExt/LieCohomology/`: `LabelParity`, `DerDetermines`, `UnitaryInvariance`. An alternating form of degree q on the symmetric matrices that is killed by so(N) is invariant under all of O(N) when 2q < N (`derDetermines_herm_symmetric`); the same over a product of real, complex and quadratic places (`derDetermines_unitary_pi`, `compLinearMap_unitary_eq`).
+- Slice 17, `QOU/Transcendental/MathlibExt/HomogeneousRepresentation` and its folder, and `MathlibExt/HomogeneousRegular.lean`: the representation of G on Lp(G/L) is strongly continuous (1 <= p < oo) and orthogonal for p = 2; smoothed vectors have smooth representatives given at every point by the integral, and the Lie algebra acts by differentiation (`exists_smooth_representative`, for G the units of a finite-dimensional real algebra, any subgroup L, G not assumed unimodular); integration by parts (`inner_lieHom_of_fderiv`); the bound of the integral over a compact set of G by the Lp norm (`exists_integral_orbit_le`).
+
+Axioms: propext, Classical.choice, Quot.sound. No sorry. Slices 11 to 17 are not in a pull request yet. Slice 17 imports the files `SmoothVectors*` of the de Rham work (qou-drmc), which are not on main. Until then the commits are only in git bundles in the project files, `borel-rank-lean/slices-12-16.bundle` and `borel-rank-lean/slice-17/slice17.bundle`.
+
 What is left:
 
 - [ ] Merge of PR 17904.
-- [ ] A card, then a second pull request, for slices 11 to 15.
+- [ ] A card, then a second pull request, for slices 11 to 16. It also adds the modules of both pull requests to `QOU.lean`.
+- [ ] Slice 17, once the `SmoothVectors*` files are on main.
 - [ ] The step to `HermitianSquares.unitaryInvariants` (#17858), once that is on main.
