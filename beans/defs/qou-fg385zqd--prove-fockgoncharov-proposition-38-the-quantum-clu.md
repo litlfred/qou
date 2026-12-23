@@ -1,5 +1,6 @@
 ---
 # qou-fg385zqd
+$schema: bean/1.0.0
 title: 'Prove Fock–Goncharov Proposition 3.8: the quantum cluster space as a functor'
 status: in-progress
 type: task

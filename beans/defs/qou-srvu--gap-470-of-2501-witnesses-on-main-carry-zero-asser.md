@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-12-23T03:42:46Z
+updated_at: 2026-12-23T04:40:16Z
 parent: qou-5vkl
 ---
 
@@ -241,3 +241,7 @@ Re-measuring the remaining live witnesses with an empty assertion list and allPa
 ## 2026-12-23 — slice in PR #17970
 
 Re-measured on main: 39 live witnesses (outside fsh-guts) have an empty assertion list and allPassed=true. PR #17970 (issue #17969) records the existing checks of 5 of them (33 assertions, all pass, data identical on re-run): nucleon-down-quark-strand, nucleon-down-strand-self-energy, collision-open-issues-canonical-rho-gamow, photon-pair-chain-hadic, photon-pair-polygon-exact-lp. The other 34 run no explicit check: each needs a check written from its own preregistration or block claim, so they are not mechanical. Their producers take from under a second to 13 minutes.
+
+## 2026-12-23 — second slice, and the rest listed
+
+PR #17997: aj-figure-eight-operator-construct-verify (13), collider-particle-probe (1), ptolemy-duality-sigma-coboundary-test (5) record their existing exact checks; data identical on re-run. PR #17992 gives term6-residues-at-roots 42 checks from its definition. With #17970 that is 10 of 39. The other 30 (two are copies of mass-endomorphism) have no check to record: each is descriptive, a measured comparison, a preregistered verdict, a figure or an exploratory probe, and no citing block makes an exact claim on it. Reasons per witness: /mnt/project-files/milestone-drain-2026-12-22/srvu-remaining-2026-12-23.md. Close when #17970, #17992 and #17997 merge: the remaining descriptive witnesses are legitimate and are reported as vacuous by scripts/check-computation-status.py, not as verified.
