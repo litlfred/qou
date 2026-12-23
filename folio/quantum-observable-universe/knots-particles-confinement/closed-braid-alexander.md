@@ -20,7 +20,7 @@ The coloured Burau matrix $B(w)$ is the product of these matrices from left to r
 
 1. *There is exactly one $\Delta \in R$ with $m_j = (c_j - 1)\Delta$ for every $j$.*
 2. *The first elementary ideal is $E_1 = \Delta \cdot (c_0 - 1, \dots, c_n - 1)$.*
-3. *(Morton's formula.) If no $c_j - 1$ is a zero divisor, then $M_{00} = (c_0 - 1)\Delta$.*
+3. *(Morton's formula.) If no $c_j - 1$ is a zero divisor, then $M_{00} = m_0 = (c_0 - 1)\Delta$. The equality $M_{00} = m_0$ does not need the condition on $c_a$ and $c_b$.*
 4. *If $R$ is a domain, $c_a - 1$ is prime and $c_a - 1$ does not divide $c_b - 1$, then the Alexander polynomials of the closure are exactly the elements $u\Delta$ with $u$ a unit of $R$.*
 
-Morton found the formula in part 3 for the reduced matrix over the Laurent polynomials \cite{morton1999}. A condition on the colours cannot be left out. If every $c_j = 1$ and $R \neq 0$, the right-hand sides in part 1 are all $0$, so $\Delta$ is not unique.
+Morton stated his formula over the Laurent polynomials for a reduced coloured Burau matrix \cite{morton1999}. The minor $M_{00}$ of the unreduced matrix is a different normalisation of the same quantity. The equality $M_{00} = m_0$ also covers a knot, where all colours agree. For part 1 a condition on the colours cannot be left out. If every $c_j = 1$ and $R \neq 0$, the right-hand sides in part 1 are all $0$, so $\Delta$ is not unique.

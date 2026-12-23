@@ -2162,6 +2162,7 @@ import QOU.LiftingDescent.Torsion
 import QOU.LiftingDescent.UqSl2Bialgebra
 import QOU.LiftingDescent.UqSl2Casimir
 import QOU.LiftingDescent.UqSl2Center
+import QOU.LiftingDescent.UqSl2InvariantForm
 import QOU.LiftingDescent.YekutieliGerbeTower
 import QOU.LiftingDescent.algebraic_filter_classification
 import QOU.LiftingDescent.ccg_cosimplicial_identities
@@ -5095,6 +5096,7 @@ import QOU.Transcendental.MassTheory.ArchimedeanLimitUniform.MonotoneOnLiTwo
 import QOU.Transcendental.MassTheory.ArchimedeanTraceBridge.HeckeConnectedSum
 import QOU.Transcendental.MassTheory.B3AggSecantExponent
 import QOU.Transcendental.MassTheory.Backing.DeltaMaxUniformBound
+import QOU.Transcendental.MassTheory.Backing.MtowerProductForm
 import QOU.Transcendental.MassTheory.Backing.ToroidalHarmonicsDeltaLambda
 import QOU.Transcendental.MassTheory.BalancedKernelConfluence
 import QOU.Transcendental.MassTheory.BalancedKernelTightness

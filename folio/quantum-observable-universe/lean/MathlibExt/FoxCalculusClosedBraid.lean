@@ -549,13 +549,15 @@ theorem morton (hc : final w c = c) (hr : ∀ j, IsLeftRegular (1 - (c j : R))) 
 
 /-- **The Alexander polynomial of a closed coloured braid.** Existence and uniqueness of `Δ`, the first elementary
 ideal, and Morton's formula. -/
-theorem alexander (hc : final w c = c) {a b : Fin (n + 1)} (ha : IsLeftRegular ((c a : R) - 1))
-    (hab : ∀ x, (c a : R) - 1 ∣ ((c b : R) - 1) * x → (c a : R) - 1 ∣ x) :
+theorem alexander (hc : final w c = c) : ((∀ j, IsLeftRegular (1 - (c j : R))) → burauMinor w c = mainMinor w c 0) ∧
+    ∀ a b : Fin (n + 1), IsLeftRegular ((c a : R) - 1) →
+    (∀ x, (c a : R) - 1 ∣ ((c b : R) - 1) * x → (c a : R) - 1 ∣ x) →
     ∃ Δ : R, (∀ Δ', (∀ j, mainMinor w c j = ((c j : R) - 1) * Δ') ↔ Δ' = Δ) ∧
       minorIdeal (alex w c) = Ideal.span {Δ} * Ideal.span (Set.range fun j => (c j : R) - 1) ∧
       ((∀ j, IsLeftRegular (1 - (c j : R))) → burauMinor w c = ((c 0 : R) - 1) * Δ) ∧
       ((∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) → Prime ((c a : R) - 1) → ¬ (c a : R) - 1 ∣ (c b : R) - 1 →
         ∀ Δ', IsAlexander w c Δ' ↔ Associated Δ' Δ) := by
+  refine ⟨burauMinor_eq hc, fun a b ha hab => ?_⟩
   obtain ⟨Δ, h, hu⟩ := exists_alexander hc ha hab
   refine ⟨Δ, fun Δ' => ⟨hu Δ', fun h1 => h1 ▸ h⟩, minorIdeal_alex hc h, fun hr => ?_, fun h0 hp hn Δ' => ?_⟩
   · rw [morton hc hr h]; ring
