@@ -87,21 +87,6 @@ theorem edge_contribution {o : ℂ} {R α θ : ℝ} (hR : 0 < R) (h0 : 0 < θ) (
     rw [show 2 * (π - θ) = 2 * π - 2 * θ by ring, QOU.Knot.Cl_2_two_pi_sub]
     simp; ring
 
-/-- The sign identity, with any value in place of `1`. -/
-theorem fan_sign_identity' {M : Type*} [AddCommMonoid M] (x : M) {s1 s2 s3 K12 K23 K31 : ℝ}
-    (hrel : K23 * s1 + K31 * s2 + K12 * s3 = 0) (harea : 0 < K12 + K23 + K31)
-    (h1 : s1 ≠ 0) (h2 : s2 ≠ 0) (h3 : s3 ≠ 0)
-    (g12 : s2 - s1 + K12 ≠ 0) (g23 : s3 - s2 + K23 ≠ 0) (g31 : s1 - s3 + K31 ≠ 0) :
-    (if 0 < s2 - s1 + K12 ∧ 0 < s3 - s2 + K23 ∧ 0 < s1 - s3 + K31 then x else 0)
-      + ((if s1 < 0 ∧ 0 < s2 ∧ s2 - s1 + K12 < 0 then x else 0)
-        + (if s2 < 0 ∧ 0 < s3 ∧ s3 - s2 + K23 < 0 then x else 0)
-        + (if s3 < 0 ∧ 0 < s1 ∧ s1 - s3 + K31 < 0 then x else 0))
-    = (if 0 < s1 ∧ s2 < 0 ∧ 0 < s2 - s1 + K12 then x else 0)
-      + (if 0 < s2 ∧ s3 < 0 ∧ 0 < s3 - s2 + K23 then x else 0)
-      + (if 0 < s3 ∧ s1 < 0 ∧ 0 < s1 - s3 + K31 then x else 0) := by
-  have h := congrArg (fun n : ℕ => n • x) (fan_sign_identity hrel harea h1 h2 h3 g12 g23 g31)
-  simpa only [add_smul, ite_smul, one_smul, zero_smul] using h
-
 /-- `sin x + sin y − sin(x + y) = 4 sin(x/2) sin(y/2) sin((x+y)/2)`. -/
 theorem sin_add_sin_sub_sin (p q : ℝ) :
     Real.sin (2 * p) + Real.sin (2 * q) - Real.sin (2 * p + 2 * q)

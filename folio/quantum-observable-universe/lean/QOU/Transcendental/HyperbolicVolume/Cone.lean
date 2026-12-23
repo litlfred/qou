@@ -52,42 +52,6 @@ theorem mem_idealTet_infty (p : H3) (v1 v2 v3 : ℂ) :
 theorem sq_norm_eq (w : ℂ) : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
   rw [Complex.sq_norm, Complex.normSq_apply]; ring
 
-/-- Barycentric coordinates of a point of a triangle inscribed in a circle, and the height
-identity, in real coordinates. -/
-theorem cone_aux (x1 y1 x2 y2 x3 y3 zx zy t ox oy R : ℝ)
-    (e1 : (x1 - ox) ^ 2 + (y1 - oy) ^ 2 = R ^ 2) (e2 : (x2 - ox) ^ 2 + (y2 - oy) ^ 2 = R ^ 2)
-    (e3 : (x3 - ox) ^ 2 + (y3 - oy) ^ 2 = R ^ 2)
-    (hC : (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1) ≠ 0) :
-    let C := (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1)
-    let E12 := (x2 - x1) * (zy - y1) - (y2 - y1) * (zx - x1)
-    let E23 := (x3 - x2) * (zy - y2) - (y3 - y2) * (zx - x2)
-    let E31 := (x1 - x3) * (zy - y3) - (y1 - y3) * (zx - x3)
-    1 = E23 / C + E31 / C + E12 / C ∧
-    zx = E23 / C * x1 + E31 / C * x2 + E12 / C * x3 ∧
-    zy = E23 / C * y1 + E31 / C * y2 + E12 / C * y3 ∧
-    zx ^ 2 + zy ^ 2 + t ^ 2 = ((zx - ox) ^ 2 + (zy - oy) ^ 2 + t ^ 2 - R ^ 2)
-      + E23 / C * (x1 ^ 2 + y1 ^ 2) + E31 / C * (x2 ^ 2 + y2 ^ 2) + E12 / C * (x3 ^ 2 + y3 ^ 2) := by
-  intro C E12 E23 E31
-  have hsum : E23 + E31 + E12 = C := by simp only [C, E12, E23, E31]; ring
-  have hre : E23 * x1 + E31 * x2 + E12 * x3 = C * zx := by simp only [C, E12, E23, E31]; ring
-  have him : E23 * y1 + E31 * y2 + E12 * y3 = C * zy := by simp only [C, E12, E23, E31]; ring
-  have hkey : E23 * (x1 ^ 2 + y1 ^ 2) + E31 * (x2 ^ 2 + y2 ^ 2) + E12 * (x3 ^ 2 + y3 ^ 2)
-      = C * (zx ^ 2 + zy ^ 2 - ((zx - ox) ^ 2 + (zy - oy) ^ 2) + R ^ 2) := by
-    linear_combination E23 * e1 + E31 * e2 + E12 * e3 + (2 * ox) * hre + (2 * oy) * him
-      + (R ^ 2 - ox ^ 2 - oy ^ 2) * hsum
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [← add_div, ← add_div, hsum, div_self hC]
-  · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, ← add_div, hre,
-      mul_div_cancel_left₀ _ hC]
-  · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, ← add_div, him,
-      mul_div_cancel_left₀ _ hC]
-  · have h' : E23 / C * (x1 ^ 2 + y1 ^ 2) + E31 / C * (x2 ^ 2 + y2 ^ 2)
-        + E12 / C * (x3 ^ 2 + y3 ^ 2)
-        = C * (zx ^ 2 + zy ^ 2 - ((zx - ox) ^ 2 + (zy - oy) ^ 2) + R ^ 2) / C := by
-      rw [← hkey]; ring
-    rw [mul_div_cancel_left₀ _ hC] at h'
-    linarith
-
 /-- **The tetrahedron with a vertex at `∞`** is the region above the hemisphere through the other
 three vertices, over the triangle they span (positively oriented). -/
 theorem idealTet_infty_eq {o : ℂ} {R : ℝ} {v1 v2 v3 : ℂ} (h1 : ‖v1 - o‖ = R) (h2 : ‖v2 - o‖ = R)

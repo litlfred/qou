@@ -34,42 +34,42 @@ theorem blochD_eq_volChart {z : ℂ} (hz : 0 < z.im) : blochD z = volChart (angl
 theorem regular_mem : ((π / 3, π / 3) : ℝ × ℝ) ∈ angleSimplex :=
   ⟨by positivity, by positivity, by show π / 3 + π / 3 < π; linarith [Real.pi_pos]⟩
 
-/-- The regular shape `ω = e^{iπ/3}`. -/
-noncomputable def ω : ℂ := exp (((π / 3 : ℝ) : ℂ) * I)
+/-- The regular shape `ωReg = e^{iπ/3}`. -/
+noncomputable def ωReg : ℂ := exp (((π / 3 : ℝ) : ℂ) * I)
 
-theorem ω_eq : ω = (1 / 2 : ℂ) + (Real.sqrt 3 / 2 : ℝ) * I := by
-  rw [ω, ← Complex.cos_add_sin_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
+theorem ω_eq : ωReg = (1 / 2 : ℂ) + (Real.sqrt 3 / 2 : ℝ) * I := by
+  rw [ωReg, ← Complex.cos_add_sin_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
     Real.cos_pi_div_three, Real.sin_pi_div_three]
   push_cast; ring
 
-theorem ω_im : 0 < ω.im := by
+theorem ω_im : 0 < ωReg.im := by
   rw [ω_eq]; simp
 
-theorem arg_ω : ω.arg = π / 3 := by
-  rw [ω, Complex.arg_exp_mul_I, toIocMod_eq_self]
+theorem arg_ω : ωReg.arg = π / 3 := by
+  rw [ωReg, Complex.arg_exp_mul_I, toIocMod_eq_self]
   constructor <;> linarith [Real.pi_pos]
 
-theorem one_div_one_sub_ω : 1 / (1 - ω) = ω := by
+theorem one_div_one_sub_ω : 1 / (1 - ωReg) = ωReg := by
   have h3 : (Real.sqrt 3 : ℂ) ^ 2 = 3 := by
     rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
-  have hne : (1 : ℂ) - ω ≠ 0 := by
+  have hne : (1 : ℂ) - ωReg ≠ 0 := by
     intro h; have := congrArg Complex.im h
     rw [Complex.sub_im, Complex.one_im, Complex.zero_im] at this; linarith [ω_im]
   rw [div_eq_iff hne, ω_eq]
   push_cast
   linear_combination (1 / 4 : ℂ) * I ^ 2 * h3 + (3 / 4 : ℂ) * Complex.I_sq
 
-theorem anglePair_ω : anglePair ω = (π / 3, π / 3) := by
+theorem anglePair_ω : anglePair ωReg = (π / 3, π / 3) := by
   simp only [anglePair, tetAngle₁, tetAngle₂]; rw [one_div_one_sub_ω, arg_ω]
 
-/-- `D(ω) = Л(π/3) + Л(π/3) + Л(π/3)`, the value of the chart at the regular angles. -/
-theorem blochD_ω : blochD ω = volChart (π / 3, π / 3) := by
+/-- `D(ωReg) = Л(π/3) + Л(π/3) + Л(π/3)`, the value of the chart at the regular angles. -/
+theorem blochD_ω : blochD ωReg = volChart (π / 3, π / 3) := by
   rw [blochD_eq_volChart ω_im, anglePair_ω]
 
-theorem blochD_ω_pos : 0 < blochD ω := blochD_pos' ω_im
+theorem blochD_ω_pos : 0 < blochD ωReg := blochD_pos' ω_im
 
 /-- **`|D(z)| ≤ D(e^{iπ/3})` for every `z`.** -/
-theorem abs_blochD_le (z : ℂ) : |blochD z| ≤ blochD ω := by
+theorem abs_blochD_le (z : ℂ) : |blochD z| ≤ blochD ωReg := by
   rcases lt_trichotomy z.im 0 with h | h | h
   · have hc : 0 < ((starRingEnd ℂ) z).im := by simpa using h
     have := blochD_pos' hc
@@ -82,9 +82,9 @@ theorem abs_blochD_le (z : ℂ) : |blochD z| ≤ blochD ω := by
   · rw [abs_of_pos (blochD_pos' h), blochD_eq_volChart h, blochD_ω]
     exact volChart_isMaxOn_regular (anglePair_mem h)
 
-/-- In the upper half plane, the two dihedral angles `π/3, π/3` force the shape `ω`. -/
+/-- In the upper half plane, the two dihedral angles `π/3, π/3` force the shape `ωReg`. -/
 theorem eq_ω_of_anglePair {z : ℂ} (hz : 0 < z.im) (ha : anglePair z = (π / 3, π / 3)) :
-    z = ω := by
+    z = ωReg := by
   simp only [anglePair, tetAngle₁, tetAngle₂, Prod.mk.injEq] at ha
   obtain ⟨h1, h2⟩ := ha
   obtain ⟨hw, -⟩ := tet_im_pos z hz
@@ -93,23 +93,23 @@ theorem eq_ω_of_anglePair {z : ℂ} (hz : 0 < z.im) (ha : anglePair z = (π / 3
   have hz1 : (1 : ℂ) - z ≠ 0 := by
     intro h; have := congrArg Complex.im h
     rw [Complex.sub_im, Complex.one_im, Complex.zero_im] at this; linarith
-  have ez : z = (‖z‖ : ℂ) * ω := by
+  have ez : z = (‖z‖ : ℂ) * ωReg := by
     conv_lhs => rw [← Complex.norm_mul_exp_arg_mul_I z]
-    rw [h1, ω]
-  have ew : w = (‖w‖ : ℂ) * ω := by
+    rw [h1, ωReg]
+  have ew : w = (‖w‖ : ℂ) * ωReg := by
     conv_lhs => rw [← Complex.norm_mul_exp_arg_mul_I w]
-    rw [h2, ω]
+    rw [h2, ωReg]
   have hprod : (1 - z) * w = 1 := by rw [hwdef]; field_simp
-  have hω : ω * (1 - ω) = 1 := by
+  have hω : ωReg * (1 - ωReg) = 1 := by
     have := one_div_one_sub_ω
-    have hne : (1 : ℂ) - ω ≠ 0 := by
+    have hne : (1 : ℂ) - ωReg ≠ 0 := by
       intro h; rw [h, div_zero] at this
       have := congrArg Complex.im this
       rw [Complex.zero_im] at this; linarith [ω_im]
     rw [div_eq_iff hne] at this; exact this.symm
   set r := ‖z‖; set s := ‖w‖
   rw [ez, ew] at hprod
-  have key : ((s * (1 - r) : ℝ) : ℂ) * ω = ((1 - r * s : ℝ) : ℂ) := by
+  have key : ((s * (1 - r) : ℝ) : ℂ) * ωReg = ((1 - r * s : ℝ) : ℂ) := by
     push_cast; linear_combination hprod - ((r : ℂ) * s) * hω
   have him := congrArg Complex.im key
   rw [Complex.im_ofReal_mul, Complex.ofReal_im] at him
@@ -122,10 +122,10 @@ theorem eq_ω_of_anglePair {z : ℂ} (hz : 0 < z.im) (ha : anglePair z = (π / 3
     · exact absurd h (ne_of_gt ω_im)
   rw [ez, hr]; simp
 
-/-- **Equality case:** `|D(z)| = D(ω)` exactly for `z = ω` and `z = ω̄`. -/
+/-- **Equality case:** `|D(z)| = D(ωReg)` exactly for `z = ωReg` and `z = ωReḡ`. -/
 theorem abs_blochD_eq_iff (z : ℂ) :
-    |blochD z| = blochD ω ↔ z = ω ∨ z = (starRingEnd ℂ) ω := by
-  have up : ∀ {u : ℂ}, 0 < u.im → blochD u = blochD ω → u = ω := by
+    |blochD z| = blochD ωReg ↔ z = ωReg ∨ z = (starRingEnd ℂ) ωReg := by
+  have up : ∀ {u : ℂ}, 0 < u.im → blochD u = blochD ωReg → u = ωReg := by
     intro u hu he
     rw [blochD_eq_volChart hu, blochD_ω] at he
     have hmax : IsMaxOn volChart angleSimplex (anglePair u) := by
@@ -215,7 +215,7 @@ theorem exists_injective_superset (v : Fin 4 → Option ℂ) :
   exists_injective_superset_aux 4 v (by omega)
 
 theorem vol_idealTet_le_of_injective {w : Fin 4 → Option ℂ} (hw : Function.Injective w) :
-    H3.vol (idealTet w) ≤ ENNReal.ofReal (blochD ω) := by
+    H3.vol (idealTet w) ≤ ENNReal.ofReal (blochD ωReg) := by
   by_cases hn : ∃ i, w i = none
   · obtain ⟨i, hi⟩ := hn
     rw [← idealTet_perm w (Equiv.swap 0 i)]
@@ -249,28 +249,28 @@ theorem vol_idealTet_le_of_injective {w : Fin 4 → Option ℂ} (hw : Function.I
 /-- **Every ideal tetrahedron in `H³` has volume at most `v₃ = D(e^{iπ/3}) = Cl₂(π/3)`**, for
 any four vertices in `ℂ ∪ {∞}`, coincident ones included. -/
 theorem vol_idealTet_le (v : Fin 4 → Option ℂ) :
-    H3.vol (idealTet v) ≤ ENNReal.ofReal (blochD ω) := by
+    H3.vol (idealTet v) ≤ ENNReal.ofReal (blochD ωReg) := by
   obtain ⟨w, hw, hsub⟩ := exists_injective_superset v
   exact (measure_mono hsub).trans (vol_idealTet_le_of_injective hw)
 
-theorem blochD_ω_eq_Cl_2 : blochD ω = Cl_2 (π / 3) :=
+theorem blochD_ω_eq_Cl_2 : blochD ωReg = Cl_2 (π / 3) :=
   QOU.Archimedean.Cl2PentagonFromBlochWigner.blochD_exp _
 
 /-- **Uniqueness** (four finite vertices): the volume is `v₃` exactly when the cross-ratio is
 `e^{±iπ/3}`, that is, when the tetrahedron is regular. -/
 theorem vol_idealTet_eq_iff {a b c d : ℂ} (hab : a ≠ b) (had : a ≠ d) (hbd : b ≠ d)
     (hcd : c ≠ d) :
-    H3.vol (idealTet ![some a, some b, some c, some d]) = ENNReal.ofReal (blochD ω) ↔
-      ((a - c) * (b - d) / ((a - b) * (c - d)) = ω ∨
-        (a - c) * (b - d) / ((a - b) * (c - d)) = (starRingEnd ℂ) ω) := by
+    H3.vol (idealTet ![some a, some b, some c, some d]) = ENNReal.ofReal (blochD ωReg) ↔
+      ((a - c) * (b - d) / ((a - b) * (c - d)) = ωReg ∨
+        (a - c) * (b - d) / ((a - b) * (c - d)) = (starRingEnd ℂ) ωReg) := by
   rw [vol_idealTet hab had hbd hcd,
     ENNReal.ofReal_eq_ofReal_iff (abs_nonneg _) blochD_ω_pos.le, abs_blochD_eq_iff]
 
 /-- **Uniqueness** with one vertex at `∞`: the volume is `v₃` exactly when the triangle
 `u₁ u₂ u₃` is equilateral. -/
 theorem vol_idealTet_infty_eq_iff {u1 u2 u3 : ℂ} (h12 : u1 ≠ u2) :
-    H3.vol (idealTet ![none, some u1, some u2, some u3]) = ENNReal.ofReal (blochD ω) ↔
-      ((u3 - u1) / (u2 - u1) = ω ∨ (u3 - u1) / (u2 - u1) = (starRingEnd ℂ) ω) := by
+    H3.vol (idealTet ![none, some u1, some u2, some u3]) = ENNReal.ofReal (blochD ωReg) ↔
+      ((u3 - u1) / (u2 - u1) = ωReg ∨ (u3 - u1) / (u2 - u1) = (starRingEnd ℂ) ωReg) := by
   rw [vol_idealTet_infty h12,
     ENNReal.ofReal_eq_ofReal_iff (abs_nonneg _) blochD_ω_pos.le, abs_blochD_eq_iff]
 

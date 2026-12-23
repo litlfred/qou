@@ -1,4 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.MaxVolume
+import QOU.Core.HyperbolicVolume.LorentzForm
 
 set_option autoImplicit false
 
@@ -9,69 +10,18 @@ namespace QOU.HyperbolicVolume
 /-! ### The Lorentz form on Hermitian `2 × 2` matrices
 
 `(a, w, c)` is the matrix `[[a, w], [w̄, c]]`; its determinant `Q = a c − |w|²` is the Lorentz
-form, `liftH p` is timelike (`Q = t²`) and `liftB b` is null. -/
+form (`QOU.Core.HyperbolicVolume.LorentzForm`), `liftH p` is timelike (`Q = t²`) and `liftB b`
+is null. -/
 
-/-- The Lorentz form `a c − |w|²` (the determinant). -/
-noncomputable def Q (X : ℝ × ℂ × ℝ) : ℝ := X.1 * X.2.2 - ‖X.2.1‖ ^ 2
-
-/-- Its polarisation. -/
-noncomputable def Bf (X Y : ℝ × ℂ × ℝ) : ℝ :=
-  (X.1 * Y.2.2 + Y.1 * X.2.2) / 2 - (X.2.1.re * Y.2.1.re + X.2.1.im * Y.2.1.im)
-
-/-- Future causal: `Q ≥ 0` with both diagonal entries `≥ 0`. -/
-def Causal (X : ℝ × ℂ × ℝ) : Prop := 0 ≤ Q X ∧ 0 ≤ X.1 ∧ 0 ≤ X.2.2
-
-theorem Q_eq (X : ℝ × ℂ × ℝ) :
-    Q X = X.1 * X.2.2 - (X.2.1.re ^ 2 + X.2.1.im ^ 2) := by
-  rw [Q, sq_norm_eq]
-
-theorem Q_sub_smul (X Y : ℝ × ℂ × ℝ) (s : ℝ) :
-    Q (X - s • Y) = Q X - 2 * s * Bf X Y + s ^ 2 * Q Y := by
-  simp only [Q_eq, Bf, Prod.fst_sub, Prod.snd_sub, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
-    Complex.sub_re, Complex.sub_im, Complex.smul_re, Complex.smul_im]
-  ring
-
-theorem Q_add (X Y : ℝ × ℂ × ℝ) : Q (X + Y) = Q X + Q Y + 2 * Bf X Y := by
-  simp only [Q_eq, Bf, Prod.fst_add, Prod.snd_add, Complex.add_re, Complex.add_im]
-  ring
-
-theorem Bf_nonneg {X Y : ℝ × ℂ × ℝ} (hX : Causal X) (hY : Causal Y) : 0 ≤ Bf X Y := by
-  obtain ⟨hq, ha, hc⟩ := hX
-  obtain ⟨hq', ha', hc'⟩ := hY
-  rw [Q_eq] at hq hq'
-  set a := X.1; set c := X.2.2; set x := X.2.1.re; set y := X.2.1.im
-  set a' := Y.1; set c' := Y.2.2; set x' := Y.2.1.re; set y' := Y.2.1.im
-  show 0 ≤ (a * c' + a' * c) / 2 - (x * x' + y * y')
-  have h1 : (x * x' + y * y') ^ 2 ≤ (x ^ 2 + y ^ 2) * (x' ^ 2 + y' ^ 2) := by
-    nlinarith [sq_nonneg (x * y' - y * x')]
-  have h2 : (x ^ 2 + y ^ 2) * (x' ^ 2 + y' ^ 2) ≤ (a * c) * (a' * c') :=
-    mul_le_mul (by linarith) (by linarith) (by positivity) (by nlinarith)
-  have h3 : (a * c) * (a' * c') ≤ ((a * c' + a' * c) / 2) ^ 2 := by
-    nlinarith [sq_nonneg (a * c' - a' * c)]
-  have h4 : 0 ≤ (a * c' + a' * c) / 2 := by positivity
-  nlinarith [abs_le_of_sq_le_sq' (h1.trans (h2.trans h3)) h4]
-
-theorem Causal.add {X Y : ℝ × ℂ × ℝ} (hX : Causal X) (hY : Causal Y) : Causal (X + Y) := by
-  refine ⟨?_, add_nonneg hX.2.1 hY.2.1, add_nonneg hX.2.2 hY.2.2⟩
-  rw [Q_add]; nlinarith [hX.1, hY.1, Bf_nonneg hX hY]
-
-theorem Q_add_ge {X Y : ℝ × ℂ × ℝ} (hX : Causal X) (hY : Causal Y) : Q X ≤ Q (X + Y) := by
-  rw [Q_add]; nlinarith [hY.1, Bf_nonneg hX hY]
-
-theorem Causal.smul {X : ℝ × ℂ × ℝ} (hX : Causal X) {s : ℝ} (hs : 0 ≤ s) : Causal (s • X) := by
-  refine ⟨?_, ?_, ?_⟩
-  · have : Q (s • X) = s ^ 2 * Q X := by
-      simp only [Q_eq, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, Complex.smul_re,
-        Complex.smul_im]; ring
-    rw [this]; exact mul_nonneg (sq_nonneg _) hX.1
-  · exact mul_nonneg hs hX.2.1
-  · exact mul_nonneg hs hX.2.2
+/-- The Lorentz form with the archimedean absolute value, `|w|² = ‖w‖²`. -/
+theorem Q_eq_norm (X : ℝ × ℂ × ℝ) : Q X = X.1 * X.2.2 - ‖X.2.1‖ ^ 2 := by
+  rw [Q, Complex.normSq_eq_norm_sq]
 
 theorem Q_liftH (p : H3) : Q (liftH p) = p.t ^ 2 := by
-  simp [Q, liftH]
+  simp [Q_eq_norm, liftH]
 
 theorem Q_liftB (b : Option ℂ) : Q (liftB b) = 0 := by
-  cases b <;> simp [Q, liftB]
+  cases b <;> simp [Q_eq_norm, liftB]
 
 theorem causal_liftH (p : H3) : Causal (liftH p) :=
   ⟨by rw [Q_liftH]; positivity, by simp only [liftH]; positivity, by simp [liftH]⟩
@@ -93,11 +43,11 @@ theorem causal_eq_comb {X : ℝ × ℂ × ℝ} (hX : Causal X) :
     simp only [liftB, Prod.smul_mk, smul_eq_mul, Prod.mk_add_mk, mul_one, mul_zero,
       zero_add, Prod.mk.injEq]
     refine ⟨?_, ?_, trivial⟩
-    · rw [Q, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hc]
+    · rw [Q_eq_norm, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hc]
       field_simp; ring
     · rw [smul_zero, zero_add, Complex.real_smul, mul_div_cancel₀ _ (by exact_mod_cast hc0)]
   · have hw : X.2.1 = 0 := by
-      rw [Q, ← hc, mul_zero, zero_sub, neg_nonneg] at hq
+      rw [Q_eq_norm, ← hc, mul_zero, zero_sub, neg_nonneg] at hq
       exact norm_eq_zero.1 (pow_eq_zero_iff (n := 2) (by norm_num) |>.1
         (le_antisymm hq (sq_nonneg _)))
     refine ⟨X.1, 0, ha, le_refl _, none, ?_⟩
@@ -116,12 +66,12 @@ theorem null_eq_smul {X : ℝ × ℂ × ℝ} (hX : Causal X) (h0 : Q X = 0) :
     simp only at hc0 h0 ⊢
     simp only [liftB, Prod.smul_mk, smul_eq_mul, mul_one, Prod.mk.injEq]
     refine ⟨?_, ?_, trivial⟩
-    · rw [Q] at h0
+    · rw [Q_eq_norm] at h0
       rw [norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hc]
       field_simp; simp only at h0; linarith
     · rw [Complex.real_smul, mul_div_cancel₀ _ (by exact_mod_cast hc0)]
   · have hw : X.2.1 = 0 := by
-      rw [Q, ← hc, mul_zero, zero_sub, neg_eq_zero] at h0
+      rw [Q_eq_norm, ← hc, mul_zero, zero_sub, neg_eq_zero] at h0
       exact norm_eq_zero.1 (pow_eq_zero_iff (n := 2) (by norm_num) |>.1 h0)
     refine ⟨X.1, ha, none, ?_⟩
     obtain ⟨a, w, c⟩ := X
@@ -134,15 +84,8 @@ section Push
 
 variable {X O : ℝ × ℂ × ℝ}
 
-/-- The discriminant of `s ↦ Q(X − s O)`. -/
-noncomputable def disc (X O : ℝ × ℂ × ℝ) : ℝ := Bf X O ^ 2 - Q X * Q O
-
 /-- The first `s ≥ 0` at which `X − s O` leaves the future cone. -/
 noncomputable def pushT (X O : ℝ × ℂ × ℝ) : ℝ := (Bf X O - Real.sqrt (disc X O)) / Q O
-
-theorem Q_push_mul (s : ℝ) :
-    Q O * Q (X - s • O) = (Q O * s - Bf X O) ^ 2 - disc X O := by
-  rw [Q_sub_smul, disc]; ring
 
 /-- If `X − s₀ O` is not timelike, then the discriminant is `≥ 0` and `pushT ≤ s₀`. -/
 theorem pushT_le (hO : 0 < Q O) (s₀ : ℝ) (h : Q (X - s₀ • O) ≤ 0) :
@@ -167,20 +110,20 @@ theorem push_causal_null (hOc : Causal O) (hO : 0 < Q O) :
   have hOa : 0 < O.1 := by
     rcases hOc.2.1.lt_or_eq with h | h
     · exact h
-    · rw [Q, ← h, zero_mul] at hO; nlinarith [sq_nonneg ‖O.2.1‖]
+    · rw [Q_eq_norm, ← h, zero_mul] at hO; nlinarith [sq_nonneg ‖O.2.1‖]
   have hOd : 0 < O.2.2 := by
     rcases hOc.2.2.lt_or_eq with h | h
     · exact h
-    · rw [Q, ← h, mul_zero] at hO; nlinarith [sq_nonneg ‖O.2.1‖]
+    · rw [Q_eq_norm, ← h, mul_zero] at hO; nlinarith [sq_nonneg ‖O.2.1‖]
   -- at `s = X.c / O.c` the `c` entry vanishes, so `Q ≤ 0`; the same for `a`
   have hc : Q (X - (X.2.2 / O.2.2) • O) ≤ 0 := by
     have : (X - (X.2.2 / O.2.2) • O).2.2 = 0 := by
       simp only [Prod.snd_sub, Prod.smul_snd, smul_eq_mul]; field_simp; ring
-    rw [Q, this, mul_zero]; nlinarith [sq_nonneg ‖(X - (X.2.2 / O.2.2) • O).2.1‖]
+    rw [Q_eq_norm, this, mul_zero]; nlinarith [sq_nonneg ‖(X - (X.2.2 / O.2.2) • O).2.1‖]
   have ha : Q (X - (X.1 / O.1) • O) ≤ 0 := by
     have : (X - (X.1 / O.1) • O).1 = 0 := by
       simp only [Prod.fst_sub, Prod.smul_fst, smul_eq_mul]; field_simp; ring
-    rw [Q, this, zero_mul]; nlinarith [sq_nonneg ‖(X - (X.1 / O.1) • O).2.1‖]
+    rw [Q_eq_norm, this, zero_mul]; nlinarith [sq_nonneg ‖(X - (X.1 / O.1) • O).2.1‖]
   obtain ⟨hD, hsc⟩ := pushT_le hO _ hc
   obtain ⟨-, hsa⟩ := pushT_le hO _ ha
   have hnull : Q (X - pushT X O • O) = 0 := by
@@ -216,21 +159,6 @@ def geodSimplex (P : Fin 4 → H3 ⊕ Option ℂ) : Set H3 :=
   {p | ∃ μ : Fin 4 → ℝ, (∀ i, 0 ≤ μ i) ∧ liftH p = ∑ i, μ i • lift (P i)}
 
 theorem geodSimplex_inr (v : Fin 4 → Option ℂ) : geodSimplex (Sum.inr ∘ v) = idealTet v := rfl
-
-theorem causal_sum (X : Fin 4 → ℝ × ℂ × ℝ) (hX : ∀ i, Causal (X i)) (s : Finset (Fin 4)) :
-    Causal (∑ i ∈ s, X i) := by
-  induction s using Finset.induction_on with
-  | empty => simp [Causal, Q]
-  | insert a s ha ih => rw [Finset.sum_insert ha]; exact (hX a).add ih
-
-theorem pos_of_Q_pos {O : ℝ × ℂ × ℝ} (hOc : Causal O) (hO : 0 < Q O) : 0 < O.1 ∧ 0 < O.2.2 := by
-  constructor
-  · rcases hOc.2.1.lt_or_eq with h | h
-    · exact h
-    · rw [Q, ← h, zero_mul] at hO; nlinarith [sq_nonneg ‖O.2.1‖]
-  · rcases hOc.2.2.lt_or_eq with h | h
-    · exact h
-    · rw [Q, ← h, mul_zero] at hO; nlinarith [sq_nonneg ‖O.2.1‖]
 
 /-- **Every geodesic simplex lies in an ideal tetrahedron.** Push each vertex out along the
 ray from the barycentre `O = Σ Xᵢ` to the sphere at infinity: `Nᵢ = Xᵢ − sᵢ O` is null, and
@@ -307,7 +235,7 @@ theorem geodSimplex_subset_idealTet (P : Fin 4 → H3 ⊕ Option ℂ) :
     have hN0 : ∀ i, N i = 0 := by
       intro i
       have hq := (hN i).2
-      rw [Q, hNa i (Finset.mem_univ _), zero_mul, zero_sub, neg_eq_zero] at hq
+      rw [Q_eq_norm, hNa i (Finset.mem_univ _), zero_mul, zero_sub, neg_eq_zero] at hq
       have hw : (N i).2.1 = 0 := norm_eq_zero.1 (pow_eq_zero_iff (n := 2) (by norm_num) |>.1 hq)
       exact Prod.ext (hNa i (Finset.mem_univ _)) (Prod.ext hw (hNd i (Finset.mem_univ _)))
     obtain ⟨l₁, l₂, hl₁, hl₂, b0, hb0⟩ := causal_eq_comb hOc
@@ -325,7 +253,7 @@ theorem geodSimplex_subset_idealTet (P : Fin 4 → H3 ⊕ Option ℂ) :
 /-- **Every geodesic simplex in `H³` has volume at most `v₃`**, the volume of the regular
 ideal tetrahedron, whatever its vertices in `H³ ∪ ∂H³`. -/
 theorem vol_geodSimplex_le (P : Fin 4 → H3 ⊕ Option ℂ) :
-    H3.vol (geodSimplex P) ≤ ENNReal.ofReal (blochD ω) := by
+    H3.vol (geodSimplex P) ≤ ENNReal.ofReal (blochD ωReg) := by
   obtain ⟨v, hv⟩ := geodSimplex_subset_idealTet P
   exact (measure_mono hv).trans (vol_idealTet_le v)
 

@@ -1,4 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Lorentz
+import QOU.Core.HyperbolicVolume.Coordinates
 
 set_option autoImplicit false
 
@@ -7,44 +8,6 @@ open MeasureTheory Set Complex QOU.FluidDynamics
 namespace QOU.HyperbolicVolume
 
 /-! ### Linear functionals on Hermitian matrices, and the null sets they cut out -/
-
-/-- The linear functional `(a, w, c) ↦ x₀ a + x₁ Re w + x₂ Im w + x₃ c`. -/
-def lin (x : Fin 4 → ℝ) (X : ℝ × ℂ × ℝ) : ℝ :=
-  x 0 * X.1 + x 1 * X.2.1.re + x 2 * X.2.1.im + x 3 * X.2.2
-
-theorem lin_add (x : Fin 4 → ℝ) (X Y : ℝ × ℂ × ℝ) : lin x (X + Y) = lin x X + lin x Y := by
-  simp only [lin, Prod.fst_add, Prod.snd_add, Complex.add_re, Complex.add_im]; ring
-
-theorem lin_smul (x : Fin 4 → ℝ) (s : ℝ) (X : ℝ × ℂ × ℝ) : lin x (s • X) = s * lin x X := by
-  simp only [lin, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, Complex.smul_re, Complex.smul_im]
-  ring
-
-theorem lin_sum (x : Fin 4 → ℝ) (μ : Fin 4 → ℝ) (Y : Fin 4 → ℝ × ℂ × ℝ) :
-    lin x (∑ i, μ i • Y i) = ∑ i, μ i * lin x (Y i) := by
-  simp only [Fin.sum_univ_four, lin_add, lin_smul]
-
-/-- The coordinates of `(a, w, c)` in `ℝ⁴`. -/
-def rowV (X : ℝ × ℂ × ℝ) : Fin 4 → ℝ := ![X.1, X.2.1.re, X.2.1.im, X.2.2]
-
-/-- The `4 × 4` matrix whose rows are four Hermitian matrices. -/
-def rowsM (Y : Fin 4 → ℝ × ℂ × ℝ) : Matrix (Fin 4) (Fin 4) ℝ := Matrix.of fun i j => rowV (Y i) j
-
-theorem rowsM_mulVec (Y : Fin 4 → ℝ × ℂ × ℝ) (x : Fin 4 → ℝ) :
-    Matrix.mulVec (rowsM Y) x = fun i => lin x (Y i) := by
-  funext i
-  simp only [rowsM, Matrix.mulVec, dotProduct, Matrix.of_apply, Fin.sum_univ_four, rowV, lin,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three]
-  simp only [Matrix.vecHead, Matrix.vecTail, Function.comp, Matrix.cons_val_succ,
-    Matrix.cons_val_zero]
-  ring
-
-/-- Four linearly dependent vectors are all killed by one nonzero functional. -/
-theorem exists_lin_kill {Y : Fin 4 → ℝ × ℂ × ℝ} (h : (rowsM Y).det = 0) :
-    ∃ x : Fin 4 → ℝ, x ≠ 0 ∧ ∀ i, lin x (Y i) = 0 := by
-  obtain ⟨x, hx, hM⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h
-  refine ⟨x, hx, fun i => ?_⟩
-  have := congr_fun hM i
-  rw [rowsM_mulVec] at this; exact this
 
 /-- **A sphere, plane or empty set in `H³` has volume zero**: for `x ≠ 0`, the set
 `x₀(|z|² + t²) + x₁ Re z + x₂ Im z + x₃ = 0`. -/
@@ -126,7 +89,7 @@ theorem cone_subset_lin {Y : Fin 4 → ℝ × ℂ × ℝ} {x : Fin 4 → ℝ} (h
 
 /-- **A flat ideal tetrahedron has volume zero**: one whose four null vectors are linearly
 dependent (coincident vertices, or four vertices on one circle). -/
-theorem vol_idealTet_eq_zero_of_det {v : Fin 4 → Option ℂ} (h : (rowsM (liftB ∘ v)).det = 0) :
+theorem vol_idealTet_eq_zero_of_det {v : Fin 4 → Option ℂ} (h : det4 (liftB ∘ v) = 0) :
     H3.vol (idealTet v) = 0 := by
   obtain ⟨x, hx, hk⟩ := exists_lin_kill h
   refine measure_mono_null (fun p hp => ?_) (vol_lin_null hx)
@@ -138,13 +101,12 @@ theorem vol_idealTet_eq_zero_of_not_injective {v : Fin 4 → Option ℂ}
     (h : ¬ Function.Injective v) : H3.vol (idealTet v) = 0 := by
   simp only [Function.Injective, not_forall] at h
   obtain ⟨i, j, hij, hne⟩ := h
-  refine vol_idealTet_eq_zero_of_det (Matrix.det_zero_of_row_eq hne ?_)
-  funext k; simp [rowsM, hij]
+  exact vol_idealTet_eq_zero_of_det (det4.map_eq_zero_of_eq (liftB ∘ v) (by simp [hij]) hne)
 
 /-- **Only the regular tetrahedron has volume `v₃`**: an ideal tetrahedron of volume `v₃` has
 four distinct vertices (and then, by `vol_idealTet_eq_iff`, cross-ratio `e^{±iπ/3}`). -/
 theorem injective_of_vol_idealTet_eq {v : Fin 4 → Option ℂ}
-    (h : H3.vol (idealTet v) = ENNReal.ofReal (QOU.Archimedean.FiveTermProof.blochD ω)) :
+    (h : H3.vol (idealTet v) = ENNReal.ofReal (QOU.Archimedean.FiveTermProof.blochD ωReg)) :
     Function.Injective v := by
   by_contra hn
   rw [vol_idealTet_eq_zero_of_not_injective hn] at h

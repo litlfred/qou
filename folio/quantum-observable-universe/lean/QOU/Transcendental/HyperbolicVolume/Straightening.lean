@@ -9,8 +9,6 @@ open scoped NNReal
 
 namespace QOU.HyperbolicVolume
 
-local notation "SL2" => Matrix.SpecialLinearGroup (Fin 2) ℂ
-
 /-! ### The hyperboloid vector of a point -/
 
 /-- The point `p` as a unit future timelike vector, `liftH p / t` (so `Q = 1`). -/
@@ -25,23 +23,10 @@ theorem causal_hyp (p : H3) : Causal (hyp p) :=
 theorem hyp_c (p : H3) : (hyp p).2.2 = p.t⁻¹ := by simp [hyp, liftH]
 
 /-- An isometry acts linearly on hyperboloid vectors. -/
-theorem hyp_smulH (g : SL2) (p : H3) : hyp (smulH g p) = hermAct g (hyp p) := by
+theorem hyp_smulH (g : SL2) (p : H3) : hyp (smulH g p) = hermAct (ent g) (hyp p) := by
   obtain ⟨r, hr, h⟩ := liftH_smulH g p
   rw [hyp, h, t_smulH g p hr h, hyp, hermAct_smul, smul_smul]
   congr 1; have := p.pos; field_simp
-
-theorem causal_fsum {ι : Type*} (s : Finset ι) (X : ι → ℝ × ℂ × ℝ) (hX : ∀ i, Causal (X i)) :
-    Causal (∑ i ∈ s, X i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [Causal, Q]
-  | insert a s ha ih => rw [Finset.sum_insert ha]; exact (hX a).add ih
-
-theorem Q_fsum_ge {ι : Type*} [Fintype ι] (X : ι → ℝ × ℂ × ℝ) (hX : ∀ i, Causal (X i)) (k : ι) :
-    Q (X k) ≤ Q (∑ i, X i) := by
-  classical
-  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ k)]
-  exact Q_add_ge (hX k) (causal_fsum _ X hX)
 
 /-- The point on the ray of a future timelike vector (`Q > 0`, `c > 0`), as a total map. -/
 noncomputable def rayPt (Y : ℝ × ℂ × ℝ) (hY : Causal Y) (hQ : 0 < Q Y) : H3 :=
@@ -57,7 +42,7 @@ theorem rayPt_hyp (p : H3) : rayPt (hyp p) (causal_hyp p) (by rw [Q_hyp]; exact 
   exact eq_of_liftH_ray h2 (one_smul ℝ _).symm
 
 theorem smulH_rayPt (g : SL2) (Y : ℝ × ℂ × ℝ) (hY : Causal Y) (hQ : 0 < Q Y) :
-    smulH g (rayPt Y hY hQ) = rayPt (hermAct g Y) (causal_hermAct g hY)
+    smulH g (rayPt Y hY hQ) = rayPt (hermAct (ent g) Y) (causal_hermAct g hY)
       (by rw [Q_hermAct_SL]; exact hQ) := by
   obtain ⟨r, -, h⟩ := liftH_smulH g (rayPt Y hY hQ)
   rw [liftH_rayPt, hermAct_smul, smul_smul] at h
@@ -81,22 +66,12 @@ theorem continuous_coords_ptOf {α : Type*} [TopologicalSpace α] {Y : α → �
   show Continuous fun a => ((Y a).2.1 / (Y a).2.2, Real.sqrt (Q (Y a)) / (Y a).2.2)
   have hc' : ∀ a, ((Y a).2.2 : ℂ) ≠ 0 := fun a => by exact_mod_cast (hc a).ne'
   have hQc : Continuous fun a => Q (Y a) := by
-    simp only [Q]; fun_prop
+    simp only [Q_eq_norm]; fun_prop
   refine Continuous.prodMk ?_ ?_
   · exact (by fun_prop : Continuous fun a => (Y a).2.1).div
       (Complex.continuous_ofReal.comp (by fun_prop)) hc'
   · exact (Real.continuous_sqrt.comp hQc).div (by fun_prop) fun a => (hc a).ne'
 
-
-theorem hermAct_zero (g : Matrix (Fin 2) (Fin 2) ℂ) : hermAct g 0 = 0 := by
-  have := hermAct_smul g 0 0; rwa [zero_smul, zero_smul] at this
-
-theorem hermAct_fsum {ι : Type*} (g : Matrix (Fin 2) (Fin 2) ℂ) (s : Finset ι)
-    (X : ι → ℝ × ℂ × ℝ) : hermAct g (∑ i ∈ s, X i) = ∑ i ∈ s, hermAct g (X i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [hermAct_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, hermAct_add, ih]
 
 theorem continuous_H3_z : Continuous fun p : H3 => p.z :=
   continuous_fst.comp H3.isOpenEmbedding_coords.continuous
@@ -108,7 +83,7 @@ theorem continuous_liftH : Continuous liftH := by
   have hz := continuous_H3_z; have ht := continuous_H3_t
   unfold liftH; fun_prop
 
-theorem continuous_hermAct (g : Matrix (Fin 2) (Fin 2) ℂ) : Continuous (hermAct g) := by
+theorem continuous_hermAct (g : Module.End ℂ C2) : Continuous (hermAct g) := by
   unfold hermAct A00 A01 A11
   have hc : Continuous fun z : ℂ => (starRingEnd ℂ) z := continuous_conj
   fun_prop
@@ -145,7 +120,7 @@ noncomputable def comb (v : ι → H3) (f : Bary ι) : ℝ × ℂ × ℝ :=
   ∑ i, ((f i : ℝ≥0) : ℝ) • hyp (v i)
 
 theorem causal_comb (v : ι → H3) (f : Bary ι) : Causal (comb v f) :=
-  causal_fsum _ _ fun i => (causal_hyp (v i)).smul (f i).2
+  causal_fsum _ _ fun i _ => (causal_hyp (v i)).smul (f i).2
 
 theorem Q_comb_pos (v : ι → H3) (f : Bary ι) : 0 < Q (comb v f) := by
   obtain ⟨k, hk⟩ : ∃ k, 0 < ((f k : ℝ≥0) : ℝ) := by
@@ -194,7 +169,6 @@ noncomputable def str (σ : C(Bary ι, H3)) : C(Bary ι, H3) :=
 theorem str_apply (σ : C(Bary ι, H3)) (f : Bary ι) : str σ f = straight (verts σ) f := rfl
 
 theorem comb_vertex (v : ι → H3) (i : ι) : comb v (vertex i) = hyp (v i) := by
-  classical
   simp only [comb, vertex]
   rw [Finset.sum_eq_single i]
   · simp
@@ -254,9 +228,9 @@ theorem str_smulH (g : SL2) (σ : C(Bary ι, H3)) :
       = (⟨smulH g, continuous_smulH g⟩ : C(H3, H3)).comp (str σ) := by
   ext1 f
   have : comb (verts ((⟨smulH g, continuous_smulH g⟩ : C(H3, H3)).comp σ)) f
-      = hermAct g (comb (verts σ) f) := by
+      = hermAct (ent g) (comb (verts σ) f) := by
     simp only [comb, verts, ContinuousMap.comp_apply, ContinuousMap.coe_mk, hyp_smulH]
-    rw [hermAct_fsum]; simp only [hermAct_smul]
+    rw [hermAct_finset_sum]; simp only [hermAct_smul]
   rw [ContinuousMap.comp_apply, str_apply, str_apply, ContinuousMap.coe_mk, straight,
     straight, smulH_rayPt]
   exact rayPt_congr this _ _ _ _

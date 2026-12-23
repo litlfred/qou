@@ -1,5 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Height
-import QOU.Transcendental.HyperbolicVolume.FanSigns
+import QOU.Core.HyperbolicVolume.Planar
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 set_option autoImplicit false
@@ -8,18 +8,6 @@ open MeasureTheory Set Complex
 open scoped Real ComplexConjugate
 
 namespace QOU.HyperbolicVolume
-
-/-- The cross product `a × b = Im(ā b)`, twice the signed area of the triangle `(0, a, b)`. -/
-def cross (a b : ℂ) : ℝ := (conj a * b).im
-
-theorem cross_eq (a b : ℂ) : cross a b = a.re * b.im - a.im * b.re := by
-  simp [cross, mul_im]; ring
-
-/-- `w ↦ a × w` as a real-linear map. -/
-noncomputable def crossL (a : ℂ) : ℂ →ₗ[ℝ] ℝ where
-  toFun := cross a
-  map_add' x y := by simp only [cross_eq, add_re, add_im]; ring
-  map_smul' r x := by simp only [cross_eq, smul_re, smul_im, smul_eq_mul, RingHom.id_apply]; ring
 
 /-- A line `{w | a × (w − b) = 0}` (`a ≠ 0`) is Lebesgue-null. -/
 theorem volume_line {a : ℂ} (ha : a ≠ 0) (b : ℂ) :
@@ -39,18 +27,6 @@ theorem volume_line {a : ℂ} (ha : a ≠ 0) (b : ℂ) :
     apply ha
     apply Complex.ext <;> simp <;> nlinarith [sq_nonneg a.re, sq_nonneg a.im]
   rw [← hs]; exact Measure.addHaar_affineSubspace volume s hne
-
-theorem cross_mul_mul (z a b : ℂ) : cross (z * a) (z * b) = normSq z * cross a b := by
-  simp only [cross, map_mul]
-  have : conj z * conj a * (z * b) = (conj z * z) * (conj a * b) := by ring
-  rw [this, Complex.conj_mul', ← Complex.ofReal_pow, Complex.im_ofReal_mul,
-    Complex.normSq_eq_norm_sq]
-
-theorem cross_sub_left (a b c : ℂ) : cross (a - b) c = cross a c - cross b c := by
-  simp only [cross_eq, sub_re, sub_im]; ring
-
-theorem cross_sub_right (a b c : ℂ) : cross a (b - c) = cross a b - cross a c := by
-  simp only [cross_eq, sub_re, sub_im]; ring
 
 /-- The closed triangle `(o, v_i, v_j)`, as three closed half-planes. -/
 def closedFan (o vi vj : ℂ) : Set ℂ :=
@@ -129,17 +105,6 @@ theorem closedFan_eq_image {o : ℂ} {R α θ : ℝ} (hR : 0 < R) (h0 : 0 < θ) 
 theorem norm_R_exp {R : ℝ} (hR : 0 < R) (x : ℝ) : ‖(R : ℂ) * exp ((x : ℝ) * I)‖ = R := by
   rw [norm_mul, Complex.norm_exp_ofReal_mul_I, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hR,
     mul_one]
-
-/-- The edge function in terms of the spoke functions: `e_ij = s_j − s_i + K_ij`. -/
-theorem cross_edge (o vi vj w : ℂ) :
-    cross (vj - vi) (w - vi)
-      = cross (vj - o) (w - o) - cross (vi - o) (w - o) + cross (vi - o) (vj - o) := by
-  simp only [cross_eq, sub_re, sub_im]; ring
-
-/-- The linear relation between the three spoke functions. -/
-theorem cross_relation (a b c w : ℂ) :
-    cross b c * cross a w + cross c a * cross b w + cross a b * cross c w = 0 := by
-  simp only [cross_eq]; ring
 
 theorem cross_exp {R : ℝ} (x y : ℝ) :
     cross ((R : ℂ) * exp ((x : ℝ) * I)) ((R : ℂ) * exp ((y : ℝ) * I)) = R ^ 2 * Real.sin (y - x) := by

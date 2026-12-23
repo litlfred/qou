@@ -1,6 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Straightening
-import QOU.Transcendental.HyperbolicVolume.Cocycle.Cancel
-import QOU.Transcendental.HyperbolicVolume.Cocycle.Orientation
+import QOU.Transcendental.HyperbolicVolume.Generators
+import QOU.Core.HyperbolicVolume.Cancel
 
 set_option autoImplicit false
 
@@ -13,7 +13,7 @@ sign of the orientation of the four lifted vertices. It is
 
 * linear on real chains (`volC`),
 * zero on every boundary of a singular 4-chain (`volC_bdry`), by a Plücker relation and the
-  pointwise cancellation of `Cocycle/Cancel.lean`, integrated over `H³`,
+  pointwise cancellation of `QOU.Core.HyperbolicVolume.Cancel`, integrated over `H³`,
 * invariant under `SL₂(ℂ)` (`volCochain_smulH`), and
 * bounded by `Cl₂(π/3)` in absolute value (`abs_volCochain_le`).
 -/
@@ -24,8 +24,6 @@ open QOU.Archimedean.FiveTermProof IdealTetrahedronConcavity BlochWignerLobachev
   ClausenFunctionMathlibFiller
 
 namespace QOU.HyperbolicVolume
-
-local notation "SL2" => Matrix.SpecialLinearGroup (Fin 2) ℂ
 
 /-! ### The image of a straight simplex is the geodesic simplex -/
 
@@ -87,16 +85,16 @@ theorem volCochain_eq (σ : C(Bary (Fin 4), H3)) :
 theorem vol_geodSimplex_lt_top (P : Fin 4 → H3 ⊕ Option ℂ) : H3.vol (geodSimplex P) < ⊤ :=
   lt_of_le_of_lt (vol_geodSimplex_le P) ENNReal.ofReal_lt_top
 
-theorem abs_sVol_le (v : Fin 4 → H3) : |sVol v| ≤ blochD ω := by
+theorem abs_sVol_le (v : Fin 4 → H3) : |sVol v| ≤ blochD ωReg := by
   rw [sVol, abs_mul]
   have h1 : |((SignType.sign (det4 (liftH ∘ v)) : SignType) : ℝ)| ≤ 1 := by
     rcases SignType.sign (det4 (liftH ∘ v)) with _ | _ | _ <;> simp
-  have h2 : (H3.vol (geodSimplex (Sum.inl ∘ v))).toReal ≤ blochD ω :=
+  have h2 : (H3.vol (geodSimplex (Sum.inl ∘ v))).toReal ≤ blochD ωReg :=
     ENNReal.toReal_le_of_le_ofReal blochD_ω_pos.le (vol_geodSimplex_le _)
   rw [abs_of_nonneg ENNReal.toReal_nonneg]
   calc _ ≤ 1 * (H3.vol (geodSimplex (Sum.inl ∘ v))).toReal :=
         mul_le_mul_of_nonneg_right h1 ENNReal.toReal_nonneg
-    _ ≤ blochD ω := by rw [one_mul]; exact h2
+    _ ≤ blochD ωReg := by rw [one_mul]; exact h2
 
 /-- **`|volCochain σ| ≤ Cl₂(π/3)`.** -/
 theorem abs_volCochain_le (σ : C(Bary (Fin 4), H3)) :
@@ -105,26 +103,17 @@ theorem abs_volCochain_le (σ : C(Bary (Fin 4), H3)) :
 
 /-! ### Invariance -/
 
-theorem rowV_smul (r : ℝ) (X : ℝ × ℂ × ℝ) (s : Fin 4) : rowV (r • X) s = r * rowV X s := by
-  fin_cases s <;> simp [rowV]
-
-theorem det4_smul (r : Fin 4 → ℝ) (X : Fin 4 → ℝ × ℂ × ℝ) :
-    det4 (fun i => r i • X i) = (∏ i, r i) * det4 X := by
-  have : rowsM (fun i => r i • X i) = Matrix.of fun i s => r i * rowsM X i s := by
-    ext i s; simp [rowsM, rowV_smul]
-  rw [det4, this, Matrix.det_mul_column, det4]
-
 theorem sVol_smulH (g : SL2) (v : Fin 4 → H3) : sVol (smulH g ∘ v) = sVol v := by
   have hvol : H3.vol (geodSimplex (Sum.inl ∘ (smulH g ∘ v))) = H3.vol (geodSimplex (Sum.inl ∘ v)) := by
     have : Sum.inl ∘ (smulH g ∘ v) = smulV g ∘ (Sum.inl ∘ v) := rfl
     rw [this, ← image_smulH_geodSimplex, vol_image_smulH]
   choose r hr hlift using fun i => liftH_smulH g (v i)
   have hdet : det4 (liftH ∘ (smulH g ∘ v))
-      = (∏ i, r i) * ((lorM (g : Matrix (Fin 2) (Fin 2) ℂ)).det * det4 (liftH ∘ v)) := by
-    have : liftH ∘ (smulH g ∘ v) = fun i => r i • hermAct g (liftH (v i)) := funext hlift
+      = (∏ i, r i) * (LinearMap.det (lorL (ent g)) * det4 (liftH ∘ v)) := by
+    have : liftH ∘ (smulH g ∘ v) = fun i => r i • hermAct (ent g) (liftH (v i)) := funext hlift
     rw [this, det4_smul, det4_hermAct]; rfl
-  have hpos : 0 < (∏ i, r i) * (lorM (g : Matrix (Fin 2) (Fin 2) ℂ)).det :=
-    mul_pos (Finset.prod_pos fun i _ => hr i) (det_lorM_pos g)
+  have hpos : 0 < (∏ i, r i) * LinearMap.det (lorL (ent g)) :=
+    mul_pos (Finset.prod_pos fun i _ => hr i) (det_lorL_pos g)
   rw [sVol, sVol, hvol, hdet, ← mul_assoc, sign_mul, sign_pos hpos, one_mul]
 
 /-- **Invariance under the isometries `SL₂(ℂ)`.** -/
@@ -179,26 +168,6 @@ theorem vol_badSet (X : Fin 5 → ℝ × ℂ × ℝ) {i j : Fin 5} (hij : i ≠ 
   · rw [hkj, hj, zero_mul]
   rw [hk k hki hkj, mul_zero]
 
-theorem exists_pos_neg {ι : Type*} [Fintype ι] {l : ι → ℝ} (h : ∑ i, l i = 0) {j : ι}
-    (hj : l j ≠ 0) : (∃ i, 0 < l i) ∧ ∃ i, l i < 0 := by
-  constructor
-  · by_contra hc; push_neg at hc
-    exact hj ((Finset.sum_eq_zero_iff_of_nonpos fun i _ => hc i).1 h j (Finset.mem_univ j))
-  · by_contra hc; push_neg at hc
-    exact hj ((Finset.sum_eq_zero_iff_of_nonneg fun i _ => hc i).1 h j (Finset.mem_univ j))
-
-theorem coe_sign_neg_one_pow_mul (n : ℕ) (d : ℝ) :
-    ((SignType.sign ((-1 : ℝ) ^ n * d) : SignType) : ℝ) = (-1) ^ n * ((SignType.sign d : SignType) : ℝ) := by
-  rw [sign_mul, SignType.coe_mul, sign_pow, SignType.coe_pow, sign_neg (by norm_num : (-1 : ℝ) < 0)]
-  simp
-
-/-- The representations `m + t λ` of a lifted point. -/
-theorem sum_add_mul_smul (X : Fin 5 → ℝ × ℂ × ℝ) {m l : Fin 5 → ℝ} {Y : ℝ × ℂ × ℝ}
-    (hm : ∑ k, m k • X k = Y) (hl : ∑ k, l k • X k = 0) (t : ℝ) :
-    ∑ k, (m k + t * l k) • X k = Y := by
-  simp only [add_smul, Finset.sum_add_distrib, mul_smul, ← Finset.smul_sum, hm, hl, smul_zero,
-    add_zero]
-
 /-- **The pointwise cocycle identity**: off the null bad sets, the signed count of the faces of
 a 4-simplex whose geodesic simplex contains `p` is zero. -/
 theorem sum_faces_indicator (v : Fin 5 → H3) (p : H3)
@@ -225,20 +194,12 @@ theorem sum_faces_indicator (v : Fin 5 → H3) (p : H3)
     simpa [Prod.snd_sum, X, liftH_c] using this
   have hl0 : l j0 ≠ 0 := mul_ne_zero (pow_ne_zero _ (by norm_num)) hD0
   obtain ⟨hpos, hneg⟩ := exists_pos_neg hsum hl0
-  have hgen : ∀ i j, i ≠ j → ∀ t : ℝ, m i + t * l i = 0 → m j + t * l j ≠ 0 := by
-    intro i j hij t hi hj
-    exact hp i j hij ⟨fun k => m k + t * l k, hi, hj, (sum_add_mul_smul X hm hrel t).symm⟩
-  have key := sum_sign_onFacet hpos hneg hgen
-  rw [← key]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  have hsg : ((SignType.sign (l j) : SignType) : ℝ)
-      = (-1) ^ (j : ℕ) * ((SignType.sign (det4 (liftH ∘ (v ∘ j.succAbove))) : SignType) : ℝ) :=
-    coe_sign_neg_one_pow_mul _ _
-  by_cases hDj : det4 (liftH ∘ (v ∘ j.succAbove)) = 0
-  · have : l j = 0 := by simp only [l]; rw [show X ∘ j.succAbove = liftH ∘ (v ∘ j.succAbove) from rfl, hDj, mul_zero]
-    rw [hDj, this, sign_zero]; split_ifs <;> simp
-  -- membership in the face's geodesic simplex is `OnFacet`
-  have hmem : p ∈ geodSimplex (Sum.inl ∘ (v ∘ j.succAbove)) ↔ OnFacet m l j := by
+  have hgen : Generic m l := generic_of_real fun i j hij t hi hj =>
+    hp i j hij ⟨fun k => m k + t * l k, hi, hj, (sum_add_mul_smul X hm hrel t).symm⟩
+  -- membership in a face's geodesic simplex is `OnFacet`
+  have hmemF : ∀ j, p ∈ geodSimplex (Sum.inl ∘ (v ∘ j.succAbove)) ↔ OnFacet m l j := by
+    intro j
+    rw [onFacet_iff_real]
     constructor
     · rintro ⟨μ, hμ, hpμ⟩
       set ν : Fin 5 → ℝ := Fin.insertNth j 0 μ with hνdef
@@ -267,10 +228,16 @@ theorem sum_faces_indicator (v : Fin 5 → H3) (p : H3)
       refine ⟨fun a => m (j.succAbove a) + t * l (j.succAbove a), fun a => htpos _, ?_⟩
       rw [← hν, Fin.sum_univ_succAbove _ j, ht0, zero_smul, zero_add]
       rfl
+  have key := sum_sign_mul_onFacet hpos hneg hgen
+    (fun j => (geodSimplex (Sum.inl ∘ (v ∘ j.succAbove))).indicator 1 p)
+    (fun j hF => Set.indicator_of_mem ((hmemF j).2 hF) _)
+    (fun j hF => Set.indicator_of_notMem (fun h => hF ((hmemF j).1 h)) _)
+  rw [← key]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have hsg : ((SignType.sign (l j) : SignType) : ℝ)
+      = (-1) ^ (j : ℕ) * ((SignType.sign (det4 (liftH ∘ (v ∘ j.succAbove))) : SignType) : ℝ) :=
+    coe_sign_neg_one_pow_mul _ _
   rw [hsg]
-  by_cases hF : OnFacet m l j
-  · rw [if_pos hF, Set.indicator_of_mem (hmem.2 hF)]; simp
-  · rw [if_neg hF, Set.indicator_of_notMem (fun h => hF (hmem.1 h))]; simp
 
 /-- **The cocycle identity**: the alternating sum of the signed volumes of the faces of any
 five points of `H³` is zero. -/

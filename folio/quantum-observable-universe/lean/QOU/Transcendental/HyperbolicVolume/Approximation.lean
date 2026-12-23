@@ -18,7 +18,7 @@ theorem liftH_ptOf (X : ℝ × ℂ × ℝ) (hQ : 0 < Q X) (hc : 0 < X.2.2) :
   simp only at hc
   simp only [liftH, ptOf, Prod.smul_mk, smul_eq_mul, Prod.mk.injEq]
   refine ⟨?_, ?_, ?_⟩
-  · rw [div_pow, Real.sq_sqrt hQ.le, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hc, Q]
+  · rw [div_pow, Real.sq_sqrt hQ.le, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hc, Q_eq_norm]
     simp only
     field_simp; ring
   · rw [Complex.real_smul, div_eq_inv_mul]; push_cast; ring
@@ -191,11 +191,7 @@ theorem vol_faces_null (v : Fin 4 → Option ℂ) (j : Fin 4) :
     H3.vol {p : H3 | ∃ μ : Fin 4 → ℝ, (∀ i, 0 ≤ μ i) ∧ μ j = 0 ∧
       liftH p = ∑ i, μ i • liftB (v i)} = 0 := by
   set Y := Function.update (fun i => liftB (v i)) j 0
-  have hdet : (rowsM Y).det = 0 := by
-    refine Matrix.det_eq_zero_of_row_eq_zero j fun k => ?_
-    simp only [rowsM, Y, rowV, Matrix.of_apply, Function.update_self, Prod.fst_zero,
-      Prod.snd_zero, Complex.zero_re, Complex.zero_im]
-    fin_cases k <;> rfl
+  have hdet : det4 Y = 0 := det4.map_coord_zero j (by simp [Y])
   obtain ⟨x, hx, hk⟩ := exists_lin_kill hdet
   refine measure_mono_null (fun p hp => ?_) (vol_lin_null hx)
   obtain ⟨μ, -, hj, hμ⟩ := hp
@@ -243,15 +239,15 @@ namespace QOU.HyperbolicVolume
 /-- **The regular ideal tetrahedron is exhausted by finite simplices**: their volumes tend to
 `v₃ = Cl₂(π/3)`. -/
 theorem tendsto_vol_truncSimplex_regular :
-    let v : Fin 4 → Option ℂ := ![none, some 0, some 1, some ω]
+    let v : Fin 4 → Option ℂ := ![none, some 0, some 1, some ωReg]
     ∃ hv : Function.Injective v,
       Tendsto (fun n : ℕ => H3.vol (geodSimplex (Sum.inl ∘
         truncPt hv (Nat.one_div_pos_of_nat (n := n))))) atTop
         (𝓝 (ENNReal.ofReal (ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)))) := by
   intro v
   have h01 : (0 : ℂ) ≠ 1 := zero_ne_one
-  have hω0 : ω ≠ 0 := fun h => by have := ω_im; rw [h, Complex.zero_im] at this; exact lt_irrefl _ this
-  have hω1 : ω ≠ 1 := fun h => by have := ω_im; rw [h, Complex.one_im] at this; exact lt_irrefl _ this
+  have hω0 : ωReg ≠ 0 := fun h => by have := ω_im; rw [h, Complex.zero_im] at this; exact lt_irrefl _ this
+  have hω1 : ωReg ≠ 1 := fun h => by have := ω_im; rw [h, Complex.one_im] at this; exact lt_irrefl _ this
   have hv : Function.Injective v := by
     intro i j h
     fin_cases i <;> fin_cases j <;> simp_all [v, eq_comm]

@@ -7,85 +7,37 @@ open scoped ComplexConjugate
 
 namespace QOU.HyperbolicVolume
 
-local notation "SL2" => Matrix.SpecialLinearGroup (Fin 2) ℂ
-
 /-! ### The generators of `SL₂(ℂ)` -/
-
-/-- `z ↦ z + b`. -/
-def Tm (b : ℂ) : SL2 := ⟨!![1, b; 0, 1], by simp [Matrix.det_fin_two]⟩
-
-/-- `z ↦ λ² z`. -/
-noncomputable def Dm (l : ℂ) (hl : l ≠ 0) : SL2 :=
-  ⟨!![l, 0; 0, l⁻¹], by simp [Matrix.det_fin_two, hl]⟩
-
-/-- `z ↦ −1/z`. -/
-def Jm : SL2 := ⟨!![0, -1; 1, 0], by simp [Matrix.det_fin_two]⟩
 
 theorem ofReal_norm_sq' (z : ℂ) : ((‖z‖ : ℂ)) ^ 2 = z * conj z := by
   rw [← ofReal_pow, ofReal_norm_sq]
 
-theorem hermAct_eq_smul {g : Matrix (Fin 2) (Fin 2) ℂ} {X Y : ℝ × ℂ × ℝ} {r : ℝ}
-    (h0 : A00 g X = r * Y.1) (h1 : A01 g X = r * Y.2.1) (h2 : A11 g X = r * Y.2.2) :
-    hermAct g X = r • Y := by
-  refine Prod.ext ?_ (Prod.ext ?_ ?_)
-  · show (A00 g X).re = r * Y.1
-    rw [h0, ← ofReal_mul, ofReal_re]
-  · show A01 g X = r • Y.2.1
-    rw [h1, Complex.real_smul]
-  · show (A11 g X).re = r * Y.2.2
-    rw [h2, ← ofReal_mul, ofReal_re]
-
 theorem smulH_eq_of {g : SL2} {p q : H3} {r : ℝ}
-    (h : hermAct g (liftH p) = r • liftH q) : smulH g p = q := by
+    (h : hermAct (ent g) (liftH p) = r • liftH q) : smulH g p = q := by
   obtain ⟨r1, -, h1⟩ := liftH_smulH g p
   rw [h, smul_smul] at h1
   exact eq_of_liftH_ray h1 (one_smul ℝ _).symm
 
 theorem smulH_Tm (b : ℂ) (p : H3) : smulH (Tm b) p = transH b p := by
   refine smulH_eq_of (r := 1) (hermAct_eq_smul ?_ ?_ ?_) <;>
-    simp only [A00, A01, A11, Tm, liftH, transH, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val',
-      Matrix.cons_val_fin_one, Matrix.head_fin_const, ofReal_add, ofReal_pow, ofReal_one,
+    simp only [A00, A01, A11, Tm, liftH, transH, ent_mkSL, e00_ofE, e01_ofE, e10_ofE, e11_ofE, ofReal_add, ofReal_pow, ofReal_one,
       ofReal_norm_sq', map_one, map_zero, map_add, ofReal_ofNat] <;> ring
-
-/-- `(z, t) ↦ (μ z, |μ| t)`. -/
-noncomputable def mulE (μ : ℂ) (hμ : μ ≠ 0) : ℂ ≃ₗ[ℝ] ℂ :=
-  (LinearEquiv.smulOfNeZero ℂ ℂ μ hμ).restrictScalars ℝ
-
-theorem det_mulE (μ : ℂ) (hμ : μ ≠ 0) :
-    LinearMap.det (mulE μ hμ : ℂ →ₗ[ℝ] ℂ) = Complex.normSq μ := by
-  rw [← Algebra.norm_complex_apply, Algebra.norm_apply]
-  congr 1
 
 theorem smulH_Dm (l : ℂ) (hl : l ≠ 0) (p : H3) :
     smulH (Dm l hl) p = linH (mulE (l ^ 2) (pow_ne_zero 2 hl)) (pow_pos (norm_pos_iff.2 hl) 2) p := by
   have hc : conj l ≠ 0 := (map_ne_zero _).2 hl
   refine smulH_eq_of (r := (‖l‖ ^ 2)⁻¹) (hermAct_eq_smul ?_ ?_ ?_) <;>
-    simp only [A00, A01, A11, Dm, liftH, linH, mulE, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val',
-      Matrix.cons_val_fin_one, Matrix.head_fin_const, ofReal_add, ofReal_pow, ofReal_one,
+    simp only [A00, A01, A11, Dm, liftH, linH, mulE, ent_mkSL, e00_ofE, e01_ofE, e10_ofE, e11_ofE, ofReal_add, ofReal_pow, ofReal_one,
       ofReal_mul, ofReal_inv, ofReal_norm_sq', map_one, map_zero, map_add, map_inv₀, map_pow,
       map_mul, LinearEquiv.restrictScalars_apply, LinearEquiv.smulOfNeZero_apply, smul_eq_mul,
       ofReal_ofNat] <;> field_simp <;> ring
-
-/-- `(z, t) ↦ (−z̄, t)`. -/
-noncomputable def negConj : ℂ ≃ₗ[ℝ] ℂ := Complex.conjAe.toLinearEquiv.trans (LinearEquiv.neg ℝ)
-
-theorem det_negConj : |LinearMap.det (negConj : ℂ →ₗ[ℝ] ℂ)| = 1 ^ 2 := by
-  have : (negConj : ℂ →ₗ[ℝ] ℂ) = (-1 : ℝ) • (Complex.conjAe.toLinearMap) := by
-    ext z <;> simp [negConj]
-  rw [this, LinearMap.det_smul, ← LinearMap.det_toMatrix Complex.basisOneI,
-    Complex.toMatrix_conjAe, Matrix.det_fin_two_of, Complex.finrank_real_complex]
-  norm_num
 
 theorem smulH_Jm (p : H3) : smulH Jm p = linH negConj one_pos (invH p) := by
   have hρ : 0 < ‖p.z‖ ^ 2 + p.t ^ 2 := by nlinarith [p.pos, sq_nonneg ‖p.z‖]
   have hρc : ((‖p.z‖ : ℂ) ^ 2 + (p.t : ℂ) ^ 2) ≠ 0 := by exact_mod_cast hρ.ne'
   refine smulH_eq_of (r := ‖p.z‖ ^ 2 + p.t ^ 2) (hermAct_eq_smul ?_ ?_ ?_)
   all_goals
-    simp only [A00, A01, A11, Jm, liftH, linH, invH, negConj, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const, ofReal_add, ofReal_pow,
+    simp only [A00, A01, A11, Jm, liftH, linH, invH, negConj, ent_mkSL, e00_ofE, e01_ofE, e10_ofE, e11_ofE, ofReal_add, ofReal_pow,
       ofReal_one, ofReal_mul, ofReal_inv, map_one, map_zero, map_add, map_neg,
       LinearEquiv.trans_apply, AlgEquiv.toLinearEquiv_apply, Complex.conjAe_coe,
       LinearEquiv.neg_apply, Complex.real_smul, one_mul, ofReal_ofNat]
@@ -134,40 +86,10 @@ theorem volPres_Jm : VolPres (smulH Jm) := by
     (vol_image_of_inverse invH_invH invH_invH measurable_invH measurable_invH
       (fun S hS => vol_image_invH hS))
 
-theorem factor_upper (g : SL2) (hγ : (g : Matrix (Fin 2) (Fin 2) ℂ) 1 0 = 0)
-    (hα : (g : Matrix (Fin 2) (Fin 2) ℂ) 0 0 ≠ 0) :
-    g = Dm (g 0 0) hα * Tm (g 0 1 / g 0 0) := by
-  have hdet := det_SL g
-  rw [hγ, mul_zero, sub_zero] at hdet
-  have hδ : (g : Matrix (Fin 2) (Fin 2) ℂ) 1 1 = (g 0 0)⁻¹ := eq_inv_of_mul_eq_one_right hdet
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_mul]
-  simp only [Dm, Tm]
-  rw [Matrix.mul_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j
-  · simp
-  · simp; field_simp
-  · simp [hγ]
-  · simp [hδ]
-
-theorem factor_lower (g : SL2) (hγ : (g : Matrix (Fin 2) (Fin 2) ℂ) 1 0 ≠ 0) :
-    g = Tm (g 0 0 / g 1 0) * (Jm * (Dm (g 1 0) hγ * Tm (g 1 1 / g 1 0))) := by
-  have hdet := det_SL g
-  apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_mul, Dm, Tm, Jm]
-  rw [Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j
-  · simp; field_simp
-  · simp; field_simp; linear_combination -hdet
-  · simp
-  · simp; field_simp
-
 /-- **`SL₂(ℂ)` preserves hyperbolic volume**: `vol (g · S) = vol S` for every set `S`. -/
 theorem vol_image_smulH (g : SL2) (S : Set H3) : H3.vol (smulH g '' S) = H3.vol S := by
-  by_cases hγ : (g : Matrix (Fin 2) (Fin 2) ℂ) 1 0 = 0
-  · have hα : (g : Matrix (Fin 2) (Fin 2) ℂ) 0 0 ≠ 0 := by
+  by_cases hγ : e10 (ent g) = 0
+  · have hα : e00 (ent g) ≠ 0 := by
       intro h; have := det_SL g; rw [h, hγ] at this; simp at this
     rw [factor_upper g hγ hα]
     exact volPres_smulH_mul (volPres_Dm _ hα) (volPres_Tm _) S

@@ -1,5 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Moebius
-import Mathlib.RingTheory.Complex
+import QOU.Core.HyperbolicVolume.Similarities
 
 set_option autoImplicit false
 
@@ -8,27 +8,10 @@ open scoped ComplexConjugate
 
 namespace QOU.HyperbolicVolume
 
-local notation "SL2" => Matrix.SpecialLinearGroup (Fin 2) ℂ
-
 /-! ### Maps `(z, t) ↦ (A z, s t)` with `|det A| = s²` preserve volume -/
 
 /-- The map `(z, t) ↦ (A z, s t)` of `H³`. -/
 def linH (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0 < s) (p : H3) : H3 := ⟨A p.z, s * p.t, mul_pos hs p.pos⟩
-
-/-- The same map on coordinates. -/
-noncomputable def linL (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0 < s) : (ℂ × ℝ) ≃ₗ[ℝ] (ℂ × ℝ) :=
-  A.prodCongr (LinearEquiv.smulOfNeZero ℝ ℝ s hs.ne')
-
-theorem linL_apply (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0 < s) (x : ℂ × ℝ) :
-    linL A hs x = (A x.1, s * x.2) := rfl
-
-theorem det_linL (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0 < s) :
-    LinearMap.det (linL A hs : (ℂ × ℝ) →ₗ[ℝ] (ℂ × ℝ)) = LinearMap.det (A : ℂ →ₗ[ℝ] ℂ) * s := by
-  have : (linL A hs : (ℂ × ℝ) →ₗ[ℝ] (ℂ × ℝ)) =
-      (A : ℂ →ₗ[ℝ] ℂ).prodMap (s • LinearMap.id) := by
-    ext x <;> simp [linL_apply]
-  rw [this, LinearMap.det_prodMap, LinearMap.det_smul, LinearMap.det_id, Module.finrank_self]
-  ring
 
 theorem coords_linH (A : ℂ ≃ₗ[ℝ] ℂ) {s : ℝ} (hs : 0 < s) (p : H3) :
     H3.coords (linH A hs p) = linL A hs (H3.coords p) := rfl
