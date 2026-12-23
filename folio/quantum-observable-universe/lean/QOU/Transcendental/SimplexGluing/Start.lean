@@ -73,7 +73,7 @@ theorem exists_collar {I : Type*} [Fintype I] [DecidableEq I] [Nonempty I]
     le_antisymm ((m_le p i).trans_eq hi) (m0 p)
   have Mz : ∀ z : {p : Point I ℝ 2 // ∃ i, p.coord i = 0}, 0 < 1 - M z.1 ∧ 1 - M z.1 ≤ 1 :=
     fun z => by
-      have h0 : 0 ≤ M z.1 := (z.1.nonneg (Classical.arbitrary I)).trans (le_M _ _)
+      have h0 : 0 ≤ M z.1 := (M_ex z.1).elim fun i _ => (z.1.nonneg i).trans (le_M _ i)
       rcases M_lt z.1 with h | h
       · rw [mz, mul_zero, add_zero] at h; exact ⟨by linarith, by linarith⟩
       · exact absurd (mz z) h.1.ne'
