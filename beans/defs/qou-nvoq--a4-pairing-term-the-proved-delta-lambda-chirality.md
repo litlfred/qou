@@ -2,13 +2,13 @@
 # qou-nvoq
 $schema: bean/1.0.0
 title: 'A4: pairing term = the proved Delta_lambda chirality sign'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:37:42Z
-updated_at: 2026-12-23T14:10:00Z
+updated_at: 2026-12-23T15:37:00Z
 parent: qou-v2om
 ---
 
@@ -37,3 +37,6 @@ On branch claude/project-thread-tlhozq, 802a3f71d1; audit docs/audits/2026-12-23
 
 ## 2026-12-23 PR 18356 with the merge steward
 Head b3988ff79f, issue #18350, owner tap 13:55:25Z covers the merge. Close this bean when the PR merges.
+
+## 2026-12-23 closed
+PR 18356 merged (65a63aff19). The sign of Delta_lambda is not a pairing term: for N > Z it does not depend on the parities of N and Z (`ExchangeRatio.sign_ignores_parity`, `conjugate_sign_alternates`). The pairing strength itself stays open in qou-r6r0.
