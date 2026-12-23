@@ -15,6 +15,7 @@ and zero for `i ≠ 1` (`exists_groundRigid`). So `Omega P L`, placed in degree 
 -/
 
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 open TensorProduct MulOpposite CategoryTheory Abelian
 

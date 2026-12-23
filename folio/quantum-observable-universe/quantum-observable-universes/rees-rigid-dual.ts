@@ -6,10 +6,11 @@ export default theorem({
       kind: "note",
       date: "2026-12-23",
       body:
-        "Yekutieli and Zhang 1999, Theorem 6.2, item 1, obtains the rigid dualizing complex of a noetherian filtered algebra $A$ over a " +
-        "field from a balanced dualizing complex of its Rees algebra. This theorem covers algebras that are finitely generated as modules, " +
-        "over a commutative ring, with $\\tilde\\omega[1]$ in place of the balanced complex. Items 2 and 3 of their theorem, on the " +
-        "Auslander and Cohen–Macaulay conditions, are not treated.",
+        "Yekutieli and Zhang 1999, Theorem 6.2, item 1, obtains the rigid dualizing complex of an algebra $A$ over a field with a " +
+        "noetherian connected filtration from a balanced dualizing complex of its Rees algebra. This theorem covers algebras that are " +
+        "finitely generated as modules, with $\\tilde\\omega[1]$ in place of the balanced complex. Items 1 to 3 hold over every " +
+        "commutative ring; item 4 needs a finite product of fields, because the definition asks for finite injective dimension. " +
+        "Items 2 and 3 of their theorem, on the Auslander and Cohen–Macaulay conditions, are not treated.",
     },
     {
       kind: "note",
