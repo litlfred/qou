@@ -77,6 +77,30 @@ theorem normAtPlace_sum_le {ι' : Type*} (w : InfinitePlace K) (s : Finset ι')
     (f : ι' → mixedSpace K) : normAtPlace w (∑ i ∈ s, f i) ≤ ∑ i ∈ s, normAtPlace w (f i) :=
   Finset.le_sum_of_subadditive (normAtPlace w) (map_zero _) (normAtPlace_add_le w) s f
 
+
+theorem normAtPlace_pos_of_isUnit {e : mixedSpace K} (he : IsUnit e) (w : InfinitePlace K) :
+    0 < normAtPlace w e := by
+  obtain ⟨u, rfl⟩ := he
+  refine (normAtPlace_nonneg w _).lt_of_ne fun h => ?_
+  have := congrArg (normAtPlace w) u.mul_inv
+  rw [map_mul, ← h, zero_mul, map_one] at this
+  exact zero_ne_one this
+
+theorem norm_pos_of_isUnit {e : mixedSpace K} (he : IsUnit e) : 0 < mixedEmbedding.norm e :=
+  (mixedEmbedding.norm_nonneg e).lt_of_ne
+    (mixedEmbedding.norm_ne_zero_iff.mpr fun w => (normAtPlace_pos_of_isUnit he w).ne').symm
+
+/-- A bound at every place by `q` times another element gives the norm bound by `q ^ d`. -/
+theorem norm_le_of_forall_le {q : ℝ} (hq : 0 ≤ q) {x y : mixedSpace K}
+    (h : ∀ w, normAtPlace w x ≤ q * normAtPlace w y) :
+    mixedEmbedding.norm x ≤ q ^ Module.finrank ℚ K * mixedEmbedding.norm y := by
+  simp only [mixedEmbedding.norm_apply]
+  calc ∏ w, normAtPlace w x ^ w.mult ≤ ∏ w, (q * normAtPlace w y) ^ w.mult :=
+        Finset.prod_le_prod (fun w _ => pow_nonneg (normAtPlace_nonneg w x) _)
+          fun w _ => pow_le_pow_left₀ (normAtPlace_nonneg w x) (h w) _
+    _ = q ^ Module.finrank ℚ K * ∏ w, normAtPlace w y ^ w.mult := by
+        simp only [mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, sum_mult_eq]
+
 variable (K) in
 /-- `e` is balanced up to `ρ`: at every place, `|e|_w ^ d` is within a factor `ρ` of `N(e)`,
 with `d` the degree. -/
@@ -542,6 +566,148 @@ theorem exists_greedy {ρ c : ℝ} (hρ : 0 ≤ ρ) (hb : UnitBalance K ρ)
     obtain ⟨xs, hxs⟩ := ih (Nat.le_of_succ_le hk)
     obtain ⟨x, hx⟩ := greedy_succ g hρ hb hround hk hxs
     exact ⟨_, hx⟩
+
+theorem wspan_mono (xs : ℕ → Fin N → 𝓞 K) {j k : ℕ} (h : j ≤ k) : wspan xs j ≤ wspan xs k :=
+  Submodule.span_mono <| by
+    rintro _ ⟨i, rfl⟩
+    exact ⟨⟨i, lt_of_lt_of_le i.2 h⟩, rfl⟩
+
+/-- The `j`-th vector of an independent family lies off `W_j`. -/
+theorem kvec_not_mem_wspan (xs : ℕ → Fin N → 𝓞 K) {k j : ℕ}
+    (hli : LinearIndependent K fun i : Fin k => kvec (xs i)) (hj : j < k) :
+    kvec (xs j) ∉ wspan xs j := by
+  have h := hli.notMem_span_image (s := {i : Fin k | i.val < j}) (x := ⟨j, hj⟩)
+    (by simp)
+  intro hmem
+  refine h (Submodule.span_mono ?_ hmem)
+  rintro _ ⟨i, rfl⟩
+  exact ⟨⟨i, i.2.trans hj⟩, i.2, rfl⟩
+
+/-- The `j`-th squared length of the frame. -/
+theorem hdot_self (xs : ℕ → Fin N → 𝓞 K) (j : ℕ) :
+    hdot g xs j (xs j) = dot (gs (frame g xs) j) (gs (frame g xs) j) := by
+  rw [gs_eq_proj]
+  rfl
+
+/-- **The ratio bound.** For the greedy frame, the norms of consecutive squared lengths satisfy
+`N(d_j) ≤ t N(d_{j+1})`, with `t` depending only on `K` and `ρ`. -/
+theorem exists_ratio {ρ : ℝ} (hρ : 0 < ρ) : ∃ t : ℝ, ∀ (xs : ℕ → Fin N → 𝓞 K) (k : ℕ),
+    (LinearIndependent K fun i : Fin k => kvec (xs i)) → ∀ j, j + 1 < k →
+    (∀ y : Fin N → 𝓞 K, kvec y ∉ wspan xs j → hgt g xs j (xs j) ≤ hgt g xs j y) →
+    Balanced K ρ (hdot g xs j (xs j)) → Balanced K ρ (hdot g xs (j + 1) (xs (j + 1))) →
+    mixedEmbedding.norm (hdot g xs j (xs j)) ≤
+      t * mixedEmbedding.norm (hdot g xs (j + 1) (xs (j + 1))) := by
+  obtain ⟨c, hc, -, happrox⟩ := exists_approx (K := K)
+  obtain ⟨M, hM⟩ := exists_nat_gt (2 * c)
+  have hM0 : (0 : ℝ) < M := by linarith
+  have hM0' : 0 < M := by exact_mod_cast hM0
+  set d := Module.finrank ℚ K
+  have hd : d ≠ 0 := Module.finrank_pos.ne'
+  set q := (M * c) ^ 2
+  have hq : 0 ≤ q := sq_nonneg _
+  refine ⟨ρ ^ 2 * (2 * q) ^ d, fun xs k hli j hj hmin hbj hbj1 => ?_⟩
+  set v := frame g xs
+  have hu : ∀ i < j + 2, IsUnit (dot (gs v i) (gs v i)) :=
+    fun i hi => isUnit_dot_gs_lt g xs hli i (by omega)
+  set μ := coef (gs v j) (v (j + 1))
+  obtain ⟨γ, α, hγ, hγα⟩ := happrox M hM0' μ
+  set cs : ℕ → 𝓞 K := fun l => if l = j then α else 0
+  set y := γ • xs (j + 1) - ∑ l ∈ Finset.range (j + 1), cs l • xs l
+  have hsum : ∑ l ∈ Finset.range (j + 1), cs l • xs l = α • xs j := by
+    simp [cs, ite_smul, Finset.sum_ite_eq']
+  have hyW : kvec y ∉ wspan xs j := by
+    intro h
+    have h1 := wspan_mono xs (Nat.le_succ j) h
+    rw [comb_mem_wspan_iff xs (j + 1) hγ] at h1
+    exact kvec_not_mem_wspan xs hli hj h1
+  set u := gs v (j + 1)
+  set z := gs v j
+  have hproj1 : proj v j (v (j + 1)) = u + μ • z := by
+    calc proj v j (v (j + 1)) = (proj v j (v (j + 1)) - μ • z) + μ • z := by abel
+      _ = u + μ • z := by rw [← proj_succ, ← gs_eq_proj]
+  have hy : y = γ • xs (j + 1) - α • xs j := by simp only [y, hsum]
+  have hgy : g (ivec y) = mixedEmbedding K (γ : K) • v (j + 1) -
+      mixedEmbedding K (α : K) • v j := by
+    have : ivec (γ • xs (j + 1) - α • xs j) =
+        mixedEmbedding K (γ : K) • ivec (xs (j + 1)) - mixedEmbedding K (α : K) • ivec (xs j) := by
+      funext i
+      simp [ivec]
+    rw [hy, this, map_sub, map_smul, map_smul]
+    rfl
+  set a := mixedEmbedding K (γ : K)
+  set e := a * μ - mixedEmbedding K (α : K)
+  have hp : proj v j (g (ivec y)) = a • u + e • z := by
+    rw [hgy, proj_sub, proj_smul, proj_smul, hproj1, ← gs_eq_proj]
+    simp only [e, smul_add, sub_smul, mul_smul]
+    abel
+  have huz : dot u z = 0 := dot_gs_gs v hu (by omega) (by omega) (by omega)
+  have hzu : dot z u = 0 := dot_gs_gs v hu (by omega) (by omega) (by omega)
+  have hdy : hdot g xs j y = star a * a * dot u u + star e * e * dot z z := by
+    rw [hdot, hp, dot_add_left, dot_add_right, dot_add_right, dot_smul_left, dot_smul_left,
+      dot_smul_left, dot_smul_left, dot_smul_right, dot_smul_right, dot_smul_right,
+      dot_smul_right, huz, hzu]
+    ring
+  set B := dot z z
+  set A := dot u u
+  have hB : hdot g xs j (xs j) = B := hdot_self g xs j
+  have hA : hdot g xs (j + 1) (xs (j + 1)) = A := hdot_self g xs (j + 1)
+  rw [hB] at hbj
+  rw [hA] at hbj1
+  rw [hB, hA]
+  have hBpos : 0 < mixedEmbedding.norm B := norm_pos_of_isUnit (hu j (by omega))
+  by_contra hlt
+  push_neg at hlt
+  have hcM : c / M ≤ 1 / 2 := by
+    rw [div_le_iff₀ hM0]
+    linarith
+  have hcM2 : (c / M) ^ 2 ≤ 1 / 4 := by
+    have h0 : 0 ≤ c / M := div_nonneg hc.le hM0.le
+    calc (c / M) ^ 2 ≤ (1 / 2) ^ 2 := pow_le_pow_left₀ h0 hcM 2
+      _ = 1 / 4 := by norm_num
+  have hplace : ∀ w, normAtPlace w (hdot g xs j y) ≤ (3 / 4) * normAtPlace w B := by
+    intro w
+    have hAw := normAtPlace_nonneg w A
+    have hBw := normAtPlace_nonneg w B
+    have h2 : 2 * q * normAtPlace w A ≤ normAtPlace w B := by
+      rw [← pow_le_pow_iff_left₀ (by positivity) hBw hd]
+      have h1 := (hbj1 w).1
+      have h3 := (hbj w).2
+      have h4 : ρ * (ρ * (2 * q) ^ d * mixedEmbedding.norm A) ≤ ρ * normAtPlace w B ^ d :=
+        calc ρ * (ρ * (2 * q) ^ d * mixedEmbedding.norm A)
+            = ρ ^ 2 * (2 * q) ^ d * mixedEmbedding.norm A := by ring
+          _ ≤ mixedEmbedding.norm B := hlt.le
+          _ ≤ _ := h3
+      have h5 := le_of_mul_le_mul_left h4 hρ
+      calc (2 * q * normAtPlace w A) ^ d = (2 * q) ^ d * normAtPlace w A ^ d := mul_pow _ _ _
+        _ ≤ (2 * q) ^ d * (ρ * mixedEmbedding.norm A) :=
+            mul_le_mul_of_nonneg_left h1 (by positivity)
+        _ = ρ * (2 * q) ^ d * mixedEmbedding.norm A := by ring
+        _ ≤ _ := h5
+    have ha := (hγα w).1
+    have he := (hγα w).2
+    have ha2 : normAtPlace w a ^ 2 ≤ q :=
+      pow_le_pow_left₀ (normAtPlace_nonneg w a) ha 2
+    have he2 : normAtPlace w e ^ 2 ≤ (c / M) ^ 2 :=
+      pow_le_pow_left₀ (normAtPlace_nonneg w e) he 2
+    rw [hdy]
+    calc normAtPlace w (star a * a * A + star e * e * B)
+        ≤ normAtPlace w (star a * a * A) + normAtPlace w (star e * e * B) :=
+          normAtPlace_add_le w _ _
+      _ = normAtPlace w a ^ 2 * normAtPlace w A + normAtPlace w e ^ 2 * normAtPlace w B := by
+          simp only [map_mul, normAtPlace_star]
+          ring
+      _ ≤ q * normAtPlace w A + (1 / 4) * normAtPlace w B :=
+          add_le_add (mul_le_mul_of_nonneg_right ha2 hAw)
+            (mul_le_mul_of_nonneg_right (he2.trans hcM2) hBw)
+      _ ≤ (3 / 4) * normAtPlace w B := by linarith
+  have hle := norm_le_of_forall_le (by norm_num) hplace
+  have hm := hmin y hyW
+  simp only [hgt] at hm
+  rw [hB] at hm
+  have hlt1 : ((3 : ℝ) / 4) ^ d < 1 := pow_lt_one₀ (by norm_num) (by norm_num) hd
+  have : mixedEmbedding.norm B ≤ (3 / 4) ^ d * mixedEmbedding.norm B := hm.trans hle
+  have := mul_lt_of_lt_one_left hBpos hlt1
+  linarith
 
 end Frame
 
