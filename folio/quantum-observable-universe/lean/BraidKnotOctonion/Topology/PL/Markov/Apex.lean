@@ -3,7 +3,8 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Markov.Small
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.Convex.Topology
+import QOU.Transcendental.BraidKnotOctonion.Markov.NearOfContinuous
 
 set_option autoImplicit false
 
@@ -25,8 +26,9 @@ point `p` of the edge and `η` small, and `|d|` large.
   change of its corners.
 * `segment_free` : an edge `[u, v]` of nonzero turn that misses `p` blocks at most one point of the
   axis from `p`.
-* `convex_free` : **a convex compact set that misses `p` leaves free all high points of the axis, or
-  all deep ones.**
+
+A convex compact set that misses `p` leaves free all high points of the axis, or all deep ones
+(`convex_free`, proved behind the analysis boundary).
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -55,13 +57,13 @@ lemma turn_axisPt (s : Fin 3 → ℝ) (d : ℝ) : turn s (axisPt d) = 0 := by si
 theorem eventually_disjoint_tri (hK : IsClosed K) (h : Disjoint (convexHull ℝ {u, v, w}) K) :
     ∀ᶠ q : (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) in 𝓝 (u, v, w),
       Disjoint (convexHull ℝ {q.1, q.2.1, q.2.2}) K := by
-  have hΔ : IsCompact (stdSimplex ℝ (Fin 3)) := isCompact_stdSimplex (Fin 3)
   have key : ∀ᶠ q : (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) in 𝓝 (u, v, w),
       ∀ k ∈ stdSimplex ℝ (Fin 3), k 0 • q.1 + k 1 • q.2.1 + k 2 • q.2.2 ∈ Kᶜ := by
-    refine hΔ.eventually_forall_of_forall_eventually fun k hk => ?_
-    have hc : Continuous fun z : ((Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)) × (Fin 3 → ℝ) =>
-        z.2 0 • z.1.1 + z.2 1 • z.1.2.1 + z.2 2 • z.1.2.2 := by fun_prop
-    refine hc.continuousAt.eventually_mem (hK.isOpen_compl.mem_nhds ?_)
+    refine (isCompact_stdSimplex (Fin 3)).eventually_forall_of_forall_eventually fun k hk => ?_
+    refine near_of_continuous
+      (f := fun z : ((Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)) × (Fin 3 → ℝ) =>
+        z.2 0 • z.1.1 + z.2 1 • z.1.2.1 + z.2 2 • z.1.2.2) (P := (· ∈ Kᶜ)) (by fun_prop)
+      (hK.isOpen_compl.mem_nhds ?_)
     refine Set.disjoint_left.1 h (mem_tri.2 ⟨k 0, k 1, k 2, hk.1 0, hk.1 1, hk.1 2, ?_, rfl⟩)
     have := hk.2
     rwa [Fin.sum_univ_three] at this
@@ -119,58 +121,6 @@ theorem segment_free (huv : turn u v ≠ 0) (hp : p ∉ segment ℝ u v) :
   have g4 : (1 - ν) * u 2 + ν * v 2 = (α * u 2 + β * v 2) / k := by
     rw [g1, g2, hμk]; ring
   rw [← g4, c2, hμk]; ring
-
-/-- The same, for all high and all deep points. -/
-theorem segment_free' (huv : turn u v ≠ 0) (hp : p ∉ segment ℝ u v) :
-    (∀ᶠ d in atTop, Disjoint (segment ℝ p (axisPt d)) (segment ℝ u v)) ∧
-      ∀ᶠ d in atBot, Disjoint (segment ℝ p (axisPt d)) (segment ℝ u v) := by
-  obtain ⟨d₀, h⟩ := segment_free huv hp
-  exact ⟨(eventually_ne_atTop d₀).mono h, (eventually_ne_atBot d₀).mono h⟩
-
-/-- **A convex obstacle leaves the high points of the axis free, or the deep ones.** -/
-theorem convex_free (hK : Convex ℝ K) (hc : IsCompact K) (hp : p ∉ K) :
-    (∀ᶠ d in atTop, Disjoint (segment ℝ p (axisPt d)) K) ∨
-      ∀ᶠ d in atBot, Disjoint (segment ℝ p (axisPt d)) K := by
-  obtain ⟨f, r, hf, hr⟩ := geometric_hahn_banach_point_closed hK hc.isClosed hp
-  -- tilt the functional so that it changes along the axis
-  obtain ⟨C, hC⟩ := hc.isBounded.exists_norm_le
-  obtain ⟨g, r', hg, hr', hne⟩ : ∃ (g : (Fin 3 → ℝ) →L[ℝ] ℝ) (r' : ℝ), g p < r' ∧
-      (∀ z ∈ K, r' < g z) ∧ g (axisPt 1) ≠ 0 := by
-    by_cases h0 : f (axisPt 1) = 0
-    · set e : (Fin 3 → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj 2
-      set δ := (r - f p) / (2 * (|C| + |p 2| + 1)) with hδ
-      have hq : 0 < 2 * (|C| + |p 2| + 1) := by positivity
-      have hδ0 : 0 < δ := div_pos (by linarith) hq
-      have hδe : δ * (|C| + |p 2| + 1) = (r - f p) / 2 := by
-        rw [hδ, div_mul_eq_mul_div, div_eq_div_iff hq.ne' two_ne_zero]; ring
-      refine ⟨f + δ • e, r - δ * |C|, ?_, fun z hz => ?_, ?_⟩
-      · show f p + δ * p 2 < _
-        nlinarith [le_abs_self (p 2), abs_nonneg C, abs_nonneg (p 2)]
-      · show _ < f z + δ * z 2
-        have h1 : |z 2| ≤ |C| := ((norm_le_pi_norm z 2).trans (hC z hz)).trans (le_abs_self C)
-        nlinarith [neg_abs_le (z 2), hr z hz]
-      · show f (axisPt 1) + δ * (axisPt 1) 2 ≠ 0
-        rw [h0]; simp [axisPt, hδ0.ne']
-    · exact ⟨f, r, hf, hr, h0⟩
-  have hax : ∀ d, g (axisPt d) = d * g (axisPt 1) := fun d => by
-    rw [show axisPt d = d • axisPt 1 by ext i; fin_cases i <;> simp [axisPt], map_smul, smul_eq_mul]
-  have free : ∀ d, g (axisPt d) < r' → Disjoint (segment ℝ p (axisPt d)) K := by
-    intro d hd
-    rw [Set.disjoint_left]
-    rintro z ⟨α, β, h1, h2, h3, rfl⟩ hz
-    have h4 := hr' _ hz
-    rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul] at h4
-    have : α * g p + β * g (axisPt d) ≤ α * r' + β * r' :=
-      add_le_add (mul_le_mul_of_nonneg_left hg.le h1) (mul_le_mul_of_nonneg_left hd.le h2)
-    rw [← add_mul, h3, one_mul] at this
-    linarith
-  rcases lt_or_gt_of_ne hne with h | h
-  · left
-    filter_upwards [eventually_gt_atTop (r' / g (axisPt 1))] with d hd
-    exact free d (by rw [hax]; rwa [div_lt_iff_of_neg h] at hd)
-  · right
-    filter_upwards [eventually_lt_atBot (r' / g (axisPt 1))] with d hd
-    exact free d (by rw [hax]; rwa [lt_div_iff₀ h] at hd)
 
 /-! ## Obstacles that touch the edge in one of its ends -/
 
@@ -346,9 +296,9 @@ lemma det_zero {u v w : Fin 3 → ℝ} (hu : u ≠ 0) (h : det₃ u v w = 0) :
 only there, for all high axis points or for all deep ones. -/
 theorem triangle_touch (hab : turn a b ≠ 0) {p₀ u₁ u₂ : Fin 3 → ℝ} (hp : p₀ ∈ segment ℝ a b)
     (hF : Frame p₀ u₁ u₂) (hK : convexHull ℝ {p₀, u₁, u₂} ∩ segment ℝ a b ⊆ {p₀}) :
-    (∀ᶠ d in atTop, ∀ s ∈ segment ℝ a b, ∀ t ∈ segment ℝ a b, ∀ m ∈ segment ℝ a b, ∀ η > 0,
+    (∃ d₀ : ℝ, ∀ d, d₀ < d → ∀ s ∈ segment ℝ a b, ∀ t ∈ segment ℝ a b, ∀ m ∈ segment ℝ a b, ∀ η > 0,
       convexHull ℝ {s, t, beyond d m η} ∩ convexHull ℝ {p₀, u₁, u₂} ⊆ {p₀}) ∨
-    ∀ᶠ d in atBot, ∀ s ∈ segment ℝ a b, ∀ t ∈ segment ℝ a b, ∀ m ∈ segment ℝ a b, ∀ η > 0,
+    ∃ d₀ : ℝ, ∀ d, d < d₀ → ∀ s ∈ segment ℝ a b, ∀ t ∈ segment ℝ a b, ∀ m ∈ segment ℝ a b, ∀ η > 0,
       convexHull ℝ {s, t, beyond d m η} ∩ convexHull ℝ {p₀, u₁, u₂} ⊆ {p₀} := by
   obtain ⟨π, hπ0, hπ1, hpe⟩ := eq_line hp
   by_cases hD : det₃ (b - a) (u₁ - p₀) (u₂ - p₀) = 0
@@ -398,7 +348,8 @@ theorem triangle_touch (hab : turn a b ≠ 0) {p₀ u₁ u₂ : Fin 3 → ℝ} (
           obtain rfl : α = -(β * μ) := by linarith
           exact ⟨π + β * κ, by rw [hκ]; nth_rw 1 [hpe]; module⟩
     obtain ⟨d₀, h⟩ := key
-    filter_upwards [eventually_ne_atTop d₀] with d hd s hs t ht m hm η hη
+    refine ⟨d₀, fun d hd s hs t ht m hm η hη => ?_⟩
+    replace hd := hd.ne'
     rintro w ⟨hw, hw'⟩
     have h1 := det_beyond hs ht hm hw
     obtain ⟨α, β, γ, -, -, -, h4, h5⟩ := mem_tri.1 hw'
@@ -514,10 +465,8 @@ theorem triangle_touch (hab : turn a b ≠ 0) {p₀ u₁ u₂ : Fin 3 → ℝ} (
       rw [mem_singleton_iff, ← h5', show α' = 1 by linarith]; module
     rcases lt_or_gt_of_ne f3 with h | h
     · left
-      filter_upwards [eventually_gt_atTop (f a / f (axisPt 1))] with d hd
-      exact free d (by rw [hax]; rwa [div_lt_iff_of_neg h] at hd)
+      exact ⟨f a / f (axisPt 1), fun d hd => free d (by rw [hax]; rwa [div_lt_iff_of_neg h] at hd)⟩
     · right
-      filter_upwards [eventually_lt_atBot (f a / f (axisPt 1))] with d hd
-      exact free d (by rw [hax]; rwa [lt_div_iff₀ h] at hd)
+      exact ⟨f a / f (axisPt 1), fun d hd => free d (by rw [hax]; rwa [lt_div_iff₀ h] at hd)⟩
 
 end QOU.MathlibExt.PL

@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Transcendental.BraidKnotOctonion.Markov.DeltaInductionSmall
 import BraidKnotOctonion.Topology.PL.Markov.Delta
 
 set_option autoImplicit false
@@ -268,13 +269,11 @@ theorem cone_disjoint (hO : IsClosed O) (h : Disjoint (segment ℝ p (axisPt d))
     rw [show ({p, p, axisPt d} : Set (Fin 3 → ℝ)) = {p, axisPt d} by simp, convexHull_pair]
     exact h
   have h2 := eventually_disjoint_tri hO h1
-  have hc : Continuous fun q : (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ =>
-      (q.1, q.2.1, beyond d q.2.2.1 q.2.2.2) := by unfold beyond; fun_prop
-  have h3 : Tendsto (fun q : (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ =>
-      (q.1, q.2.1, beyond d q.2.2.1 q.2.2.2)) (𝓝 (p, p, p, 0)) (𝓝 (p, p, axisPt d)) := by
-    have := hc.tendsto (p, p, p, 0)
-    simpa [beyond] using this
-  obtain ⟨ε, hε, h4⟩ := Metric.eventually_nhds_iff.1 (h3.eventually h2)
+  have h3 := near_of_continuous (x₀ := (p, p, p, (0 : ℝ)))
+    (f := fun q : (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ =>
+      (q.1, q.2.1, beyond d q.2.2.1 q.2.2.2)) (by unfold beyond; fun_prop)
+    (by simpa [beyond] using h2)
+  obtain ⟨ε, hε, h4⟩ := Metric.eventually_nhds_iff.1 h3
   refine ⟨ε, hε, fun u v m η hu hv hm h5 h6 => ?_⟩
   exact h4 (y := (u, v, m, η)) (by
     simp only [Prod.dist_eq, max_lt_iff, Real.dist_eq, sub_zero]
@@ -502,8 +501,8 @@ lemma exists_weight {A C A' C' : ℝ} (hA : A < 0) (hA' : A' < 0) : ∃ δ : ℝ
     (1 - 2 * δ) * A + δ * C < 0 ∧ (1 - 2 * δ) * A' + δ * C' < 0 := by
   have h1 : ∀ A C : ℝ, A < 0 → ∀ᶠ δ in 𝓝[>] (0 : ℝ), (1 - 2 * δ) * A + δ * C < 0 := by
     intro A C hA
-    have hc : Continuous fun δ : ℝ => (1 - 2 * δ) * A + δ * C := by fun_prop
-    exact nhdsWithin_le_nhds (hc.continuousAt.eventually_lt continuousAt_const (by simpa using hA))
+    exact nhdsWithin_le_nhds (near_of_continuous (P := (· < 0))
+      (f := fun δ : ℝ => (1 - 2 * δ) * A + δ * C) (by fun_prop) (gt_mem_nhds (by simpa using hA)))
   obtain ⟨δ, ⟨h2, h3⟩, h4⟩ := (((h1 A C hA).and (h1 A' C' hA')).and
     (Ioo_mem_nhdsGT (show (0 : ℝ) < 1 / 2 by norm_num))).exists
   exact ⟨δ, h4.1, h4.2, h2, h3⟩

@@ -2,6 +2,8 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Transcendental.BraidKnotOctonion.Markov.ContinuousDataOf
+import QOU.Transcendental.BraidKnotOctonion.Markov.NearOfContinuous
 import BraidKnotOctonion.Topology.PL.Markov.Graded
 import BraidKnotOctonion.Topology.PL.Braiding.Reads
 import BraidKnotOctonion.Topology.PL.GeneralPosition
@@ -24,7 +26,7 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.MathlibExt.PL
 
-open Set PolygonalLink MvPolynomial
+open Set PolygonalLink MvPolynomial Topology
 
 variable {m : ℕ}
 
@@ -60,13 +62,6 @@ lemma nx_inj (hM : 0 < M) {p q : Fin (m + 1)} {k : Fin M} (h : nx M σ hM p k = 
   split_ifs at h with h1
   · exact congrArg Prod.fst h
   · exact σ.injective (congrArg Prod.fst h)
-
-/-- The coordinates of the data: strand, half-plane, and `true` for `Y`, `false` for `Z`. -/
-abbrev Coord (m M : ℕ) : Type := (Fin (m + 1) × Fin M) × Bool
-
-/-- The data with coordinates `x`. -/
-def dataOf (x : Coord m M → ℝ) (p : Fin (m + 1)) (k : ℕ) : ℝ × ℝ :=
-  if h : k < M then (x ((p, ⟨k, h⟩), true), x ((p, ⟨k, h⟩), false)) else 0
 
 lemma dataOf_next (hM : 0 < M) (x : Coord m M → ℝ) (p : Fin (m + 1)) (k : Fin M) :
     angDataNext M σ (dataOf x) p k = (x (nx M σ hM p k, true), x (nx M σ hM p k, false)) := by
@@ -204,7 +199,7 @@ lemma datAt_pos (hY : ∀ p k, k < M → 0 < (D p k).1) (p : Fin (m + 1)) {i : �
 /-- The points of all sectors depend continuously on the data, uniformly in the place. -/
 lemma eventually_place (hY : ∀ p k, k < M → 0 < (D p k).1) {ε : ℝ} (hε : 0 < ε)
     {x₀ : Coord m M → ℝ} (hx₀ : ∀ p k, k < M → dataOf x₀ p k = D p k) (p : Fin (m + 1)) {i : ℕ}
-    (hi : i < M) : ∀ᶠ x in nhds x₀, ∀ t ∈ Icc (0 : ℝ) 1,
+    (hi : i < M) : ∀ᶠ x in 𝓝 x₀, ∀ t ∈ Icc (0 : ℝ) 1,
       dist (angPt (dirAt M d i t) (datAt M σ (dataOf x) p i t))
         (angPt (dirAt M d i t) (datAt M σ D p i t)) < ε := by
   refine isCompact_Icc.eventually_forall_of_forall_eventually fun t ht => ?_
@@ -215,34 +210,32 @@ lemma eventually_place (hY : ∀ p k, k < M → 0 < (D p k).1) {ε : ℝ} (hε :
     split_ifs with h1
     · rw [hx₀ p _ h1]
     · rw [hx₀ (σ p) 0 (by omega)]
-  have cx : ∀ p k, Continuous fun x : Coord m M → ℝ => dataOf x p k := by
-    intro p k
-    by_cases hk : k < M
-    · simp only [dataOf, hk, dif_pos]; fun_prop
-    · simp only [dataOf, hk, dif_neg, not_false_eq_true]; exact continuous_const
-  have cn : Continuous fun x : Coord m M → ℝ => angDataNext M σ (dataOf x) p i := by
+  have cx : ∀ (p : Fin (m + 1)) (k : ℕ), ContinuousAt
+      (fun z : (Coord m M → ℝ) × ℝ => dataOf z.1 p k) (x₀, t) := fun p k =>
+    ((AngData.continuous_dataOf p k).comp continuous_fst).continuousAt
+  have cn : ContinuousAt (fun z : (Coord m M → ℝ) × ℝ => angDataNext M σ (dataOf z.1) p i)
+      (x₀, t) := by
     unfold angDataNext; split_ifs
     · exact cx _ _
     · exact cx _ _
-  have c1 : Continuous fun z : (Coord m M → ℝ) × ℝ => datAt M σ (dataOf z.1) p i z.2 := by
-    have a1 := (cx p i).comp (continuous_fst (X := Coord m M → ℝ) (Y := ℝ))
-    have a2 := cn.comp (continuous_fst (X := Coord m M → ℝ) (Y := ℝ))
-    exact ((continuous_const.sub continuous_snd).smul a1).add (continuous_snd.smul a2)
-  have c2 : Continuous fun z : (Coord m M → ℝ) × ℝ => datAt M σ D p i z.2 := by
+  have cs : ContinuousAt (fun z : (Coord m M → ℝ) × ℝ => z.2) (x₀, t) := continuousAt_snd
+  have c1 : ContinuousAt (fun z : (Coord m M → ℝ) × ℝ => datAt M σ (dataOf z.1) p i z.2) (x₀, t) :=
+    ((continuousAt_const.sub cs).smul (cx p i)).add (cs.smul cn)
+  have c2 : ContinuousAt (fun z : (Coord m M → ℝ) × ℝ => datAt M σ D p i z.2) (x₀, t) := by
     unfold datAt; fun_prop
-  have c3 : Continuous fun z : (Coord m M → ℝ) × ℝ => dirAt M d i z.2 := by
+  have c3 : ContinuousAt (fun z : (Coord m M → ℝ) × ℝ => dirAt M d i z.2) (x₀, t) := by
     unfold dirAt; fun_prop
   have hp := (datAt_pos (σ := σ) hY p hi ht.1 ht.2).ne'
-  have cp : ∀ {F : (Coord m M → ℝ) × ℝ → ℝ × ℝ}, Continuous F → F (x₀, t) = datAt M σ D p i t →
+  have cp : ∀ {F : (Coord m M → ℝ) × ℝ → ℝ × ℝ}, ContinuousAt F (x₀, t) →
+      F (x₀, t) = datAt M σ D p i t →
       ContinuousAt (fun z => angPt (dirAt M d i z.2) (F z)) (x₀, t) := by
     intro F hF e
-    have ci : ContinuousAt (fun z => (F z).1⁻¹) (x₀, t) :=
-      hF.fst.continuousAt.inv₀ (by rw [e]; exact hp)
+    have ci : ContinuousAt (fun z => (F z).1⁻¹) (x₀, t) := hF.fst.inv₀ (by rw [e]; exact hp)
     refine continuousAt_pi.2 fun j => ?_
     fin_cases j
-    · exact ci.mul c3.fst.continuousAt
-    · exact ci.mul c3.snd.continuousAt
-    · exact ci.mul hF.snd.continuousAt
+    · exact ci.mul c3.fst
+    · exact ci.mul c3.snd
+    · exact ci.mul hF.snd
   have hd := (cp c1 (hD t)).dist (cp c2 rfl)
   refine hd.eventually_lt continuousAt_const ?_
   simp only [hD, dist_self]
@@ -295,15 +288,13 @@ theorem exists_general_good (hM : 3 ≤ M) (h : PassInjective M σ (angVert d D)
   obtain ⟨ε', hε', H⟩ := hb.exists_nhd
   let x₀ : Coord m M → ℝ := fun v => if v.2 then (D v.1.1 v.1.2).1 else (D v.1.1 v.1.2).2
   have hx₀ : ∀ p k, k < M → dataOf x₀ p k = D p k := fun p k hk => by simp [dataOf, x₀, hk]
-  have hc : ∀ p (k : Fin M), ∀ᶠ x in nhds x₀, 0 < (dataOf x p k).1 ∧
+  have hc : ∀ p (k : Fin M), ∀ᶠ x in 𝓝 x₀, 0 < (dataOf x p k).1 ∧
       ∀ t ∈ Icc (0 : ℝ) 1, dist (angPt (dirAt M d k t) (datAt M σ (dataOf x) p k t))
         (angPt (dirAt M d k t) (datAt M σ D p k t)) < min ε ε' := by
     intro p k
     refine Filter.Eventually.and ?_ (eventually_place d hY (lt_min hε hε') hx₀ p k.2)
-    have c1 : Continuous fun x : Coord m M → ℝ => (dataOf x p k).1 := by
-      simp only [dataOf, Fin.is_lt, dif_pos]; fun_prop
-    refine continuousAt_const.eventually_lt c1.continuousAt ?_
-    rw [hx₀ p k k.2]; exact hY p k k.2
+    exact near_of_continuous (P := fun y : ℝ × ℝ => 0 < y.1) (AngData.continuous_dataOf p k)
+      (continuousAt_fst.eventually (lt_mem_nhds (by rw [hx₀ p k k.2]; exact hY p k k.2)))
   obtain ⟨δ, hδ, Hδ⟩ := Metric.eventually_nhds_iff.1
     (Filter.eventually_all.2 fun p => Filter.eventually_all.2 fun k => hc p k)
   obtain ⟨x, hx, hg⟩ := exists_general (σ := σ) hM x₀ hδ

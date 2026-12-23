@@ -54,23 +54,27 @@ theorem exists_parts (C : Finset ℝ) : ∃ N : ℕ, 1 ≤ N ∧
         · exact h c' hc' hr
   obtain ⟨K, hK, h1⟩ := h1
   -- a bound for the distances
-  have h2 : ∀ᶠ B : ℕ in Filter.atTop, ∀ c ∈ C, ∀ c' ∈ C, c ≠ c' → 1 < (B : ℝ) * |c - c'| := by
-    refine (Filter.eventually_all_finset C).2 fun c _ => (Filter.eventually_all_finset C).2 fun c' _ => ?_
-    by_cases hc : c = c'
-    · exact Filter.Eventually.of_forall fun _ h => absurd hc h
-    · have hp : 0 < |c - c'| := abs_pos.2 (sub_ne_zero.2 hc)
-      obtain ⟨B, hB⟩ := exists_nat_gt (1 / |c - c'|)
-      filter_upwards [Filter.eventually_ge_atTop B] with B' hB' _
-      rw [div_lt_iff₀ hp] at hB
-      have : (B : ℝ) ≤ B' := by exact_mod_cast hB'
-      nlinarith
-  obtain ⟨B, hB⟩ := h2.exists
+  have h2 : ∀ S : Finset (ℝ × ℝ), ∃ B : ℕ, ∀ c ∈ S, c.1 ≠ c.2 → 1 < (B : ℝ) * |c.1 - c.2| := by
+    intro S
+    induction S using Finset.induction_on with
+    | empty => exact ⟨0, by simp⟩
+    | insert c S _ ih =>
+      obtain ⟨B, hB⟩ := ih
+      obtain ⟨B', hB'⟩ := exists_nat_gt (1 / |c.1 - c.2|)
+      refine ⟨B + B', fun c' hc' hne => ?_⟩
+      have hp : 0 < |c'.1 - c'.2| := abs_pos.2 (sub_ne_zero.2 hne)
+      push_cast
+      rcases Finset.mem_insert.1 hc' with rfl | hc'
+      · rw [div_lt_iff₀ hp] at hB'
+        nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) B) hp.le]
+      · nlinarith [hB c' hc' hne, mul_nonneg (Nat.cast_nonneg (α := ℝ) B') hp.le]
+  obtain ⟨B, hB⟩ := h2 (C ×ˢ C)
   refine ⟨1 + K * B, by omega, fun c hc hz j hj => ?_, fun c hc c' hc' hne => ?_⟩
   · obtain ⟨z, hz'⟩ := h1 c hc ⟨1 + K * B, by omega, j, by exact_mod_cast hj⟩
     refine hz (j - B * z) ?_
     push_cast at hj ⊢
     linear_combination hj - (B : ℝ) * hz'
-  · have h3 := hB c hc c' hc' hne
+  · have h3 := hB (c, c') (Finset.mk_mem_product hc hc') hne
     have hp : 0 ≤ |c - c'| := abs_nonneg _
     have hK' : (1 : ℝ) ≤ K := by exact_mod_cast hK
     have hB' : (0 : ℝ) ≤ B := Nat.cast_nonneg _

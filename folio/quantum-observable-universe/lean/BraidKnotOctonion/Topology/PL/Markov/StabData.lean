@@ -37,7 +37,7 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.MathlibExt.PL
 
-open Set PolygonalLink
+open Set PolygonalLink Topology
 
 variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {d : ℕ → ℝ × ℝ} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
   {L K : PolygonalLink ℝ (Fin 3 → ℝ)}
@@ -84,18 +84,12 @@ def coords (M : ℕ) (D : Fin (m + 1) → ℕ → ℝ × ℝ) : Coord m M → �
 lemma dataOf_coords (D : Fin (m + 1) → ℕ → ℝ × ℝ) (p : Fin (m + 1)) {k : ℕ} (hk : k < M) :
     dataOf (coords M D) p k = D p k := by simp [dataOf, coords, hk]
 
-lemma continuous_dataOf (p : Fin (m + 1)) (k : ℕ) :
-    Continuous fun x : Coord m M → ℝ => dataOf x p k := by
-  by_cases hk : k < M
-  · simp only [dataOf, hk, dif_pos]; fun_prop
-  · simp only [dataOf, hk, dif_neg, not_false_eq_true]; exact continuous_const
-
 /-- **A small change of the data** is an isotopy through closed braids. -/
-theorem eventually_good (h : AngData M σ d D) : ∀ᶠ x in nhds (coords M D),
+theorem eventually_good (h : AngData M σ d D) : ∀ᶠ x in 𝓝 (coords M D),
     (∀ p k, k < M → 0 < (dataOf x p k).1) ∧
       ∀ h' : AngData M σ d (dataOf x), GoodEquiv h.link h'.link := by
   obtain ⟨ε, hε, H⟩ := h.braided.exists_nhd
-  have hc : ∀ p (k : Fin M), ∀ᶠ x in nhds (coords M D), 0 < (dataOf x p k).1 ∧
+  have hc : ∀ p (k : Fin M), ∀ᶠ x in 𝓝 (coords M D), 0 < (dataOf x p k).1 ∧
       ∀ t ∈ Icc (0 : ℝ) 1, dist (angPt (dirAt M d k t) (datAt M σ (dataOf x) p k t))
         (angPt (dirAt M d k t) (datAt M σ D p k t)) < ε := by
     intro p k
@@ -363,35 +357,36 @@ theorem stab_data (h : AngData M σ d D) (h' : AngData M σ' d D') (hn : NewStra
       Reads K' (u.map up ++ (0, e) :: v.map up) := by
   -- forgetting the new strand
   let φ : (Coord (m + 1) M → ℝ) → Coord m M → ℝ := fun x v => x ((v.1.1.succ, v.1.2), v.2)
-  have hφ : Continuous φ := by unfold φ; fun_prop
   have hφ0 : φ (AngData.coords M D') = AngData.coords M D := by
     funext v
     simp only [φ, AngData.coords, hn.dat v.1.1 v.1.2 v.1.2.2]
   have hφ1 : ∀ x p k, dataOf (φ x) p k = dataOf x p.succ k := fun x p k => rfl
   have e1 := h'.eventually_good
-  have e2 : ∀ᶠ x in nhds (AngData.coords M D'),
+  have e2 : ∀ᶠ x in 𝓝 (AngData.coords M D'),
       (∀ p k, k < M → 0 < (dataOf (φ x) p k).1) ∧
         ∀ h' : AngData M σ d (dataOf (φ x)), GoodEquiv h.link h'.link :=
-    hφ.continuousAt.eventually (by rw [hφ0]; exact h.eventually_good)
+    near_of_continuous (f := φ) (P := fun y => (∀ p k, k < M → 0 < (dataOf y p k).1) ∧
+        ∀ h' : AngData M σ d (dataOf y), GoodEquiv h.link h'.link)
+      (by unfold φ; fun_prop) (by rw [hφ0]; exact h.eventually_good)
   have lt : ∀ p q k l, k < M → l < M → (D' p k).1 < (D' q l).1 →
-      ∀ᶠ x in nhds (AngData.coords M D'), (dataOf x p k).1 < (dataOf x q l).1 := by
+      ∀ᶠ x in 𝓝 (AngData.coords M D'), (dataOf x p k).1 < (dataOf x q l).1 := by
     intro p q k l hk hl hlt
     refine (AngData.continuous_dataOf p k).fst.continuousAt.eventually_lt
       (AngData.continuous_dataOf q l).fst.continuousAt ?_
     rw [AngData.dataOf_coords D' p hk, AngData.dataOf_coords D' q hl]; exact hlt
   have hM := h.three
-  have e3 : ∀ᶠ x in nhds (AngData.coords M D'), ∀ r (k : Fin M),
+  have e3 : ∀ᶠ x in 𝓝 (AngData.coords M D'), ∀ r (k : Fin M),
       (dataOf x (Fin.succ r) k).1 < (dataOf x 0 k).1 :=
     Filter.eventually_all.2 fun r => Filter.eventually_all.2 fun k => lt _ _ _ _ k.2 k.2 (by
       rw [hn.dat r k k.2]; exact hn.inner r k k.2)
-  have e4 : ∀ᶠ x in nhds (AngData.coords M D'), ∀ r, r ≠ s →
+  have e4 : ∀ᶠ x in 𝓝 (AngData.coords M D'), ∀ r, r ≠ s →
       (dataOf x (Fin.succ r) (M - 1)).1 < (dataOf x s.succ (M - 1)).1 := by
     refine Filter.eventually_all.2 fun r => ?_
     by_cases hr : r = s
     · exact Filter.Eventually.of_forall fun _ h => absurd hr h
     · filter_upwards [lt r.succ s.succ (M - 1) (M - 1) (by omega) (by omega) (by
         rw [hn.dat _ _ (by omega), hn.dat _ _ (by omega)]; exact hn.last r hr)] with x hx _ using hx
-  have e5 : ∀ᶠ x in nhds (AngData.coords M D'), ∀ r, r ≠ s →
+  have e5 : ∀ᶠ x in 𝓝 (AngData.coords M D'), ∀ r, r ≠ s →
       (dataOf x (Fin.succ (σ r)) 0).1 < (dataOf x (σ s).succ 0).1 := by
     refine Filter.eventually_all.2 fun r => ?_
     by_cases hr : r = s

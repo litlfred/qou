@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Transcendental.BraidKnotOctonion.Markov.NearPos
 import BraidKnotOctonion.Topology.PL.Markov.Pull
 
 set_option autoImplicit false
@@ -46,7 +47,7 @@ structure Corner (R : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ))) (a b m d z : Fin
 /-- Four points close to a triangle span a tetrahedron close to it. -/
 lemma exists_thin {K : Set (Fin 3 → ℝ)} (hK : IsClosed K) (h : Disjoint (convexHull ℝ {m, b, d}) K) :
     ∃ η, 0 < η ∧ ∀ p q, dist p b < η → dist q b < η → ∀ w, Bary w → bc p q m d w ∉ K := by
-  have hT : IsCompact (convexHull ℝ {m, b, d}) := (Set.toFinite _).isCompact_convexHull
+  have hT := (Set.toFinite {m, b, d}).isCompact_convexHull
   obtain ⟨δ, hδ, hs⟩ := hT.exists_thickening_subset_open hK.isOpen_compl
     (disjoint_left.1 h)
   refine ⟨δ / 2, by positivity, fun p q hp hq w hw => hs ?_⟩
@@ -67,10 +68,6 @@ lemma exists_thin {K : Set (Fin 3 → ℝ)} (hK : IsClosed K) (h : Disjoint (con
 lemma isClosed_edges (hR : R.Finite) : IsClosed (⋃ e ∈ R, segment ℝ e.1 e.2) :=
   hR.isClosed_biUnion fun e _ => by
     rw [segment_eq_image]; exact (isCompact_Icc.image (by fun_prop)).isClosed
-
-/-- A continuous function that is positive at `0` is positive close to it. -/
-lemma ev_pos {f : ℝ → ℝ} (hf : Continuous f) (h : 0 < f 0) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < f ε :=
-  (hf.continuousAt.eventually (lt_mem_nhds h)).filter_mono nhdsWithin_le_nhds
 
 lemma ev_dist (b z : Fin 3 → ℝ) {η : ℝ} (hη : 0 < η) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), dist (pt b z ε) b < η := by
   have := ev_pos (f := fun ε => η - dist (pt b z ε) b) (by unfold pt; fun_prop) (by simpa using hη)

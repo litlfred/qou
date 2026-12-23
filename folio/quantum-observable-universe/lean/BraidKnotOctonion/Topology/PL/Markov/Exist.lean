@@ -48,19 +48,13 @@ theorem clear_of_disjoint (hO : IsClosed O) (h : Disjoint (segment ℝ p (axisPt
     rw [show ({p, p, axisPt d₁} : Set (Fin 3 → ℝ)) = {p, axisPt d₁} by simp, convexHull_pair]
     exact h
   have h2 := eventually_disjoint_tri hO h1
-  have cax : Continuous axisPt := by
-    unfold axisPt; exact continuous_pi fun i => by fin_cases i <;> simp <;> fun_prop
-  have hc : Continuous fun q : ℝ × (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ =>
-      (q.2.1, q.2.2.1, beyond q.1 q.2.2.2.1 q.2.2.2.2) := by
-    have := cax.comp (continuous_fst (X := ℝ) (Y := (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ))
-    simp only [Function.comp_def] at this
-    unfold beyond; fun_prop
-  have h3 : Tendsto (fun q : ℝ × (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ =>
-      (q.2.1, q.2.2.1, beyond q.1 q.2.2.2.1 q.2.2.2.2)) (𝓝 (d₁, p, p, p, 0))
-      (𝓝 (p, p, axisPt d₁)) := by
-    have := hc.tendsto (d₁, p, p, p, 0)
-    simpa [beyond] using this
-  obtain ⟨ε, hε, h4⟩ := Metric.eventually_nhds_iff.1 (h3.eventually h2)
+  have eax : ∀ d : ℝ, axisPt d = d • ![0, 0, 1] := fun d => by
+    ext i; fin_cases i <;> simp [axisPt]
+  have h3 := near_of_continuous (x₀ := (d₁, p, p, p, (0 : ℝ)))
+    (f := fun q : ℝ × (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × ℝ =>
+      (q.2.1, q.2.2.1, beyond q.1 q.2.2.2.1 q.2.2.2.2))
+    (by unfold beyond; simp only [eax]; fun_prop) (by simpa [beyond] using h2)
+  obtain ⟨ε, hε, h4⟩ := Metric.eventually_nhds_iff.1 h3
   refine ⟨ε, hε, fun d s t m η hd _ _ _ hs ht hm h5 h6 => ?_⟩
   have := h4 (y := (d, s, t, m, η)) (by
     simp only [Prod.dist_eq, max_lt_iff, Real.dist_eq, sub_zero]
@@ -230,9 +224,8 @@ theorem exists_short (hO : ∀ p ∈ segment ℝ a b, ∃ d₁, Clear O a b d₁
     ∃ δ > 0, ∀ κ κ', 0 ≤ κ → κ < κ' → κ' ≤ 1 → κ' - κ < δ → ∃ d₁, ∃ ε > 0, ∀ d ν η,
       |d - d₁| < ε → κ < ν → ν < κ' → 0 < η → η < ε →
         convexHull ℝ {pt a b κ, pt a b κ', beyond d (pt a b ν) η} ∩ O ⊆ segment ℝ a b := by
-  have hcomp : IsCompact (segment ℝ a b) := by
-    rw [segment_eq_image]
-    exact isCompact_Icc.image (by fun_prop)
+  have hcomp := (Set.toFinite {a, b}).isCompact_convexHull
+  rw [convexHull_pair] at hcomp
   choose! d₁ hd using hO
   choose! ε hε hc using hd
   obtain ⟨δ, hδ, h⟩ := lebesgue_number_lemma_of_metric (ι := segment ℝ a b)

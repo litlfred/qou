@@ -109,7 +109,9 @@ lemma dl_ph_pos : 0 < dl m s + ph s := by
 lemma dl_add : dl m s + ph s * tt m s = mu s * (m / 2) := by
   unfold dl ph tt; ring
 omit hs in
-lemma lam_half : lam m s * (m / 2) = s := by unfold lam; field_simp
+lemma lam_half : lam m s * (m / 2) = s := by
+  have h := mul_inv_cancel₀ hm.ne'
+  unfold lam; rw [div_eq_mul_inv]; linear_combination s * h
 lemma qq_pos {y : ℝ} (hy : -(m / 2) < y) : 0 < qq m s y := by
   unfold qq lam
   rcases le_or_gt 0 y with h | h
@@ -122,7 +124,9 @@ lemma qq_pos {y : ℝ} (hy : -(m / 2) < y) : 0 < qq m s y := by
       linarith
     have h2 : 2 / m * y > -1 := by
       rw [gt_iff_lt, ← sub_pos]
-      have : 2 / m * y - -1 = 2 / m * (y + m / 2) := by field_simp; ring
+      have : 2 / m * y - -1 = 2 / m * (y + m / 2) := by
+        have h := mul_inv_cancel₀ hm.ne'
+        rw [div_eq_mul_inv]; linear_combination (-1 : ℝ) * h
       rw [this]; exact mul_pos (by positivity) (by linarith)
     linarith
 lemma rho_pos {a : ℝ} (ha : 1 ≤ a) : 0 < rho m s a := by
@@ -216,12 +220,20 @@ lemma rep_combo {qA qC u : ℝ} (hA : 0 < qA) (hC : 0 < qC) (hu : u ∈ Ico (0 :
     (1 - u) * (a / qA) + u * (c / qC) =
       ((1 - rep qA qC u) * a + rep qA qC u * c) / ((1 - rep qA qC u) * qA + rep qA qC u * qC) := by
   have hd := rep_den_pos hA hC hu
-  have h1 : (1 - rep qA qC u) * qA + rep qA qC u * qC = qA * qC / ((1 - u) * qC + u * qA) := by
-    unfold rep; field_simp; ring
-  rw [h1]
+  have hv := rep_mem hA hC hu
+  have hD : 0 < (1 - rep qA qC u) * qA + rep qA qC u * qC := by
+    have := mul_pos (by linarith [hv.2] : (0 : ℝ) < 1 - rep qA qC u) hA
+    have := mul_nonneg hv.1 hC.le
+    linarith
+  rw [eq_div_iff hD.ne']
+  have h1 := mul_inv_cancel₀ hA.ne'
+  have h2 := mul_inv_cancel₀ hC.ne'
+  have h3 := mul_inv_cancel₀ hd.ne'
   unfold rep
-  field_simp
-  ring
+  simp only [div_eq_mul_inv]
+  linear_combination
+    (a * (u - 1) * (((1 - u) * qC + u * qA)⁻¹ * qA * u - ((1 - u) * qC + u * qA)⁻¹ * qC * u - 1))
+      * h1 + (c * ((1 - u) * qC + u * qA)⁻¹ * qA * u) * h2 + (u * (a - c * qC⁻¹ * qA)) * h3
 
 lemma qq_affine (m s : ℝ) (v a c : ℝ) :
     qq m s ((1 - v) * a + v * c) = (1 - v) * qq m s a + v * qq m s c := by
@@ -252,17 +264,15 @@ lemma proj_segment (m s : ℝ) (A C : Fin 3 → ℝ) (hA : 0 < qq m s (A 1))
 /-- The projective images of the ends `(m, -a, 0)` and `(0, -a, 0)` of the strip. -/
 lemma proj_end_right {m s a : ℝ} (hm : 0 < m) (hq : 0 < qq m s (-a)) :
     proj m s ![m, -a, 0] = ![m / 2 + dl m s + ph s * rt m s a, tt m s - rt m s a, 0] := by
-  have hd : m - 2 * s * a ≠ 0 := by
-    have : qq m s (-a) = (m - 2 * s * a) / m := by unfold qq lam; field_simp; ring
-    rw [this] at hq
-    exact (pos_of_mul_pos_left (by simpa [div_eq_mul_inv] using hq) (inv_pos.2 hm).le).ne'
-  have e : qq m s (-a) = (m - 2 * s * a) / m := by unfold qq lam; field_simp; ring
+  have hm1 := mul_inv_cancel₀ hm.ne'
+  have hQ := mul_inv_cancel₀ hq.ne'
+  have e : qq m s (-a) * m = m - 2 * s * a := by
+    unfold qq lam; rw [div_eq_mul_inv]; linear_combination (-2 * s * a) * hm1
   ext i; fin_cases i
   · show m / 2 + mu s * (m - m / 2) / qq m s (-a) = m / 2 + dl m s + ph s * rt m s a
     unfold dl ph rt tt mu
-    rw [e]
-    field_simp
-    ring
+    rw [div_eq_mul_inv, div_eq_mul_inv a]
+    linear_combination (-(m * (s - 2) / 4)) * hQ + (((qq m s (-a))⁻¹ * (s - 2) / 4)) * e
   · show (-a) / qq m s (-a) = tt m s - rt m s a
     unfold rt; ring
   · show (0 : ℝ) / qq m s (-a) = 0
@@ -270,17 +280,15 @@ lemma proj_end_right {m s a : ℝ} (hm : 0 < m) (hq : 0 < qq m s (-a)) :
 
 lemma proj_end_left {m s a : ℝ} (hm : 0 < m) (hq : 0 < qq m s (-a)) :
     proj m s ![0, -a, 0] = ![m / 2 - dl m s - ph s * rt m s a, tt m s - rt m s a, 0] := by
-  have hd : m - 2 * s * a ≠ 0 := by
-    have : qq m s (-a) = (m - 2 * s * a) / m := by unfold qq lam; field_simp; ring
-    rw [this] at hq
-    exact (pos_of_mul_pos_left (by simpa [div_eq_mul_inv] using hq) (inv_pos.2 hm).le).ne'
-  have e : qq m s (-a) = (m - 2 * s * a) / m := by unfold qq lam; field_simp; ring
+  have hm1 := mul_inv_cancel₀ hm.ne'
+  have hQ := mul_inv_cancel₀ hq.ne'
+  have e : qq m s (-a) * m = m - 2 * s * a := by
+    unfold qq lam; rw [div_eq_mul_inv]; linear_combination (-2 * s * a) * hm1
   ext i; fin_cases i
   · show m / 2 + mu s * (0 - m / 2) / qq m s (-a) = m / 2 - dl m s - ph s * rt m s a
     unfold dl ph rt tt mu
-    rw [e]
-    field_simp
-    ring
+    rw [div_eq_mul_inv, div_eq_mul_inv a]
+    linear_combination ((m * (s - 2) / 4)) * hQ + (-((qq m s (-a))⁻¹ * (s - 2) / 4)) * e
   · show (-a) / qq m s (-a) = tt m s - rt m s a
     unfold rt; ring
   · show (0 : ℝ) / qq m s (-a) = 0
@@ -812,7 +820,7 @@ theorem V_one (hG : Good B) : V B 1 = angVert (dirS B) (datS B) := by
     ext i; fin_cases i
     · show len B / 2 + mu 1 * (w 0 - len B / 2) / qq (len B) 1 (w 1) - len B / 2 =
         (qq (len B) 1 (w 1))⁻¹ * ((B.x ⟨k, _⟩ - len B / 2) / 2)
-      rw [hx]; unfold mu; field_simp; ring
+      rw [hx]; unfold mu; rw [div_eq_mul_inv, div_eq_mul_inv]; ring
     · show w 1 / qq (len B) 1 (w 1) - len B / 2 = (qq (len B) 1 (w 1))⁻¹ * (-(len B / 2))
       rw [inv_mul_eq_div, eq_div_iff hq.ne', sub_mul, div_mul_cancel₀ _ hq.ne']
       unfold qq; linear_combination (-(w 1)) * hl
@@ -833,5 +841,11 @@ theorem angS_passInjective (hG : Good B) (hB : B.Distinct) :
   rw [← V_one hG]; exact V_passInjective hG hB ⟨zero_le_one, le_rfl⟩
 
 end Bridge
+
+/-- Closures of equal families of passes are equal. -/
+lemma passClosure_congr {n M : ℕ} {σ : Equiv.Perm (Fin n)} {V W : Fin n → ℕ → Fin 3 → ℝ}
+    (hM : 3 ≤ M) (e : V = W) (h : PassInjective M σ V) (h' : PassInjective M σ W) :
+    passClosure M σ V hM h = passClosure M σ W hM h' := by
+  subst e; rfl
 
 end QOU.MathlibExt.PL

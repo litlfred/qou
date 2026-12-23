@@ -43,7 +43,9 @@ def tilt (t : ℝ) (a : Fin 3 → ℝ) : Fin 3 → ℝ :=
 lemma tilt_zero (a : Fin 3 → ℝ) : tilt 0 a = a := by
   funext i; fin_cases i <;> simp [tilt]
 
-lemma continuous_tilt (a : Fin 3 → ℝ) : Continuous fun t => tilt t a := by
+lemma near_tilt (a : Fin 3 → ℝ) {P : (Fin 3 → ℝ) → Prop} (h : ∀ᶠ y in 𝓝 a, P y) :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ), P (tilt t a) := by
+  refine nhdsWithin_le_nhds (near_of_continuous (f := fun t => tilt t a) ?_ (by simpa only [tilt_zero] using h))
   refine continuous_pi fun i => ?_
   fin_cases i <;> simp only [tilt] <;> simp <;> fun_prop
 
@@ -229,10 +231,8 @@ theorem PolygonalLink.IsBraided.tilted (hL : L.IsBraided) : ∀ᶠ t in 𝓝[>] 
     ∀ K, Tilted t L K → Cls L K := by
   obtain ⟨ε, hε, H⟩ := hL.exists_nhd
   have : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ e ∈ L.dedges, dist (tilt t e.1) e.1 < ε := by
-    refine (Filter.eventually_all_finite L.dedges_finite).2 fun e _ => nhdsWithin_le_nhds ?_
-    have := (continuous_tilt e.1).tendsto 0
-    rw [tilt_zero] at this
-    exact this.eventually (Metric.ball_mem_nhds _ hε)
+    refine (Filter.eventually_all_finite L.dedges_finite).2 fun e _ =>
+      near_tilt e.1 (Metric.ball_mem_nhds _ hε)
   filter_upwards [this] with t ht K hK
   exact (H (tilt t) ht K hK).mk.cls
 
