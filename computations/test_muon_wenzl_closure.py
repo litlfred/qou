@@ -10,7 +10,11 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP
 from witness_base import WitnessBuilder
 
 def main():
-    mp.mp.dps = 100
+    with mp.workdps(max(100, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     q = Q_MP
     m_e = mp.mpf('0.51099895069')
     m_mu_codata = mp.mpf(M_MU_MEV_VALIDATION)

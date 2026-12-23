@@ -54,14 +54,17 @@ from witness_base import WitnessBuilder
 
 try:
     import mpmath as mp
-    mp.mp.dps = 70
     HAVE_MP = True
 except Exception:
     HAVE_MP = False
 
 try:
     from q_parameter import q_at
-    Q0 = str(q_at())
+    if HAVE_MP:
+        with mp.workdps(max(70, mp.mp.dps)):
+            Q0 = str(q_at())
+    else:
+        Q0 = str(q_at())
 except Exception:
     # HARD REFUSAL, replacing a silent fallback (bean qou-9ugp, 2026-09-04).
     # This `except` bound the RETIRED self-certified muon pin A
@@ -93,6 +96,14 @@ CODATA_INV_ALPHA = "137.035999177"
 
 
 def main() -> None:
+    if HAVE_MP:
+        with mp.workdps(max(70, mp.mp.dps)):
+            _main()
+    else:
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("rt-identity-chain-consolidation", engine="python")
     if not HAVE_MP:
         raise SystemExit("mpmath required")

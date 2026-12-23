@@ -215,7 +215,7 @@ from pathlib import Path
 
 from mpmath import almosteq, exp, j, mp, mpc, mpf, nstr, pi
 
-mp.dps = 60
+_WORK_DPS = 60
 
 ROOT = Path(__file__).resolve().parent
 WITNESS = ROOT / "snappy-cusp-seeding.witness.json"
@@ -223,7 +223,8 @@ WITNESS = ROOT / "snappy-cusp-seeding.witness.json"
 # Tolerance for matching SnapPy's output, which the witness stores to 10
 # decimal digits. Not a precision claim about this probe's arithmetic, which is
 # exact: the orbit identities below are rational/algebraic and hold at 60 dps.
-SNAPPY_TOL = mpf("1e-9")
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    SNAPPY_TOL = mpf("1e-9")
 
 
 def orbit(z):
@@ -253,6 +254,11 @@ def dihedral_angles(z):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     if not WITNESS.exists():
         print(f"MISSING: {WITNESS}")
         return 2

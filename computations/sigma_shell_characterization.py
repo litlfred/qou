@@ -70,9 +70,10 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-su
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
-mpmath.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
-q0 = mpmath.mpf(str(q0_f))
-qi = 1 / q0
+_WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+with mpmath.workdps(max(_WORK_DPS, mpmath.mp.dps)):
+    q0 = mpmath.mpf(str(q0_f))
+    qi = 1 / q0
 
 
 def q_int_mp(k):
@@ -267,7 +268,7 @@ def shell_contribution(atom_Z, atom_N, A_magic):
     }
 
 
-if __name__ == "__main__":
+def _run_main() -> None:
     print("σ_SHELL CHARACTERIZATION (3 approaches)")
     print("=" * 80)
     print(f"q_0 = {q0}, precision = {mpmath.mp.dps} digits")
@@ -367,3 +368,8 @@ if __name__ == "__main__":
         "sigma-shell-characterization", witness, script_path=__file__, engine="mpmath",
     ))
     print(f"Witness: {out}")
+
+
+if __name__ == "__main__":
+    with mpmath.workdps(max(_WORK_DPS, mpmath.mp.dps)):
+        _run_main()

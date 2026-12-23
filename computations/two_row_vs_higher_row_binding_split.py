@@ -47,7 +47,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
-from decimal import Decimal, getcontext
+from decimal import Decimal, localcontext
 from math import factorial
 from pathlib import Path
 
@@ -63,7 +63,7 @@ import _path_bridge  # noqa: E402, F401
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 from mpmath import nstr as _ame_nstr  # noqa: E402  (AME registry, string form)
 
-getcontext().prec = 60
+_WORK_PREC = 60
 
 HERE = Path(__file__).resolve().parent
 
@@ -171,6 +171,12 @@ def analyse(atom: str) -> dict:
 
 
 def main() -> None:
+    with localcontext() as _ctx:
+        _ctx.prec = max(_WORK_PREC, _ctx.prec)
+        _main()
+
+
+def _main() -> None:
     _selftest()
     results = [analyse(a) for a in ("deuteron", "tritium", "helium-3", "helium-4")]
 

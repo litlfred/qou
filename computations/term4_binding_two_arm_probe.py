@@ -24,8 +24,9 @@ from mpmath import mp
 from term4_two_arm_dimq_probe import arms
 from codata_constants import M_E_MEV  # noqa: E402  (sweep: M_E_MEV_DERIV = M_E_MEV)
 
-mp.dps = 60
-M_E = mp.mpf(str(M_E_MEV))
+_WORK_DPS = 60
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    M_E = mp.mpf(str(M_E_MEV))
 
 # AME2020 total binding energies (MeV), context only.
 AME = {2: ("2H", "2.224566"), 3: ("3H", "8.481798"), 4: ("4He", "28.295673"),
@@ -33,6 +34,11 @@ AME = {2: ("2H", "2.224566"), 3: ("3H", "8.481798"), 4: ("4He", "28.295673"),
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        _main()
+
+
+def _main() -> None:
     print(f"m_e = {mp.nstr(M_E, 12)} MeV")
     print("Canonical sweep: binding_T4 = m_e*(T4(A) - T4(A)) = 0 under every arm.\n")
     print("Additive consumers: shift in B (MeV) if Term 4 switched from production")
