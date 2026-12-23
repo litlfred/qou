@@ -213,6 +213,46 @@ theorem exists_lid (p : Point (Fin 4) R 2) :
   · refine .inl (key _ ?_)
     rw [lid_coord]; exact sub_eq_zero.2 h.symm
 
+/-- **The points over a place** lie at the heights from `0` to the thickness. -/
+theorem exists_height (p : Point (Fin 4) R 2) {c : R} (h0 : 0 ≤ c) (h1 : c ≤ thick p) :
+    ∃ p' : Point (Fin 4) R 2, foot p' = foot p ∧ min (p'.coord 2) (p'.coord 3) = c := by
+  have b2 := foot_bottom p
+  have hs := (foot p).sum_eq
+  rw [Fin.sum_univ_four] at hs
+  rw [← thick_foot] at h1
+  have z0 := h1.trans (min_le_left _ _)
+  have z1 := h1.trans (min_le_right _ _)
+  have k2 := (foot p).nonneg 2
+  have k3 := (foot p).nonneg 3
+  have key : ∀ j, j = 2 ∨ j = 3 → (foot p).coord j + c < 1 := fun j hj => by
+    rcases h0.eq_or_lt with h | h
+    · rw [← h, add_zero]; exact (foot p).coord_lt_one j
+    · rcases hj with rfl | rfl <;> linarith
+  have hm : min ((foot p).coord 2 + c) ((foot p).coord 3 + c) = c := by
+    rw [min_add_add_right, b2, zero_add]
+  refine ⟨ofLt ![(foot p).coord 0 - c, (foot p).coord 1 - c, (foot p).coord 2 + c, (foot p).coord 3 + c]
+    (fun i => ?_) ?_ (fun i => ?_), Point.ext (funext fun i => ?_), hm⟩
+  · fin_cases i
+    · exact sub_nonneg.2 z0
+    · exact sub_nonneg.2 z1
+    · exact add_nonneg k2 h0
+    · exact add_nonneg k3 h0
+  · rw [Fin.sum_univ_four]
+    change (foot p).coord 0 - c + ((foot p).coord 1 - c) + ((foot p).coord 2 + c) +
+      ((foot p).coord 3 + c) = 1
+    linarith
+  · fin_cases i
+    · exact (sub_le_self _ h0).trans_lt ((foot p).coord_lt_one 0)
+    · exact (sub_le_self _ h0).trans_lt ((foot p).coord_lt_one 1)
+    · exact key 2 (.inl rfl)
+    · exact key 3 (.inr rfl)
+  · rw [foot_coord]
+    fin_cases i
+    · exact (congrArg (_ + ·) hm).trans (sub_add_cancel _ _)
+    · exact (congrArg (_ + ·) hm).trans (sub_add_cancel _ _)
+    · exact (congrArg (_ - ·) hm).trans (add_sub_cancel_right _ _)
+    · exact (congrArg (_ - ·) hm).trans (add_sub_cancel_right _ _)
+
 end Point
 
 open Point
