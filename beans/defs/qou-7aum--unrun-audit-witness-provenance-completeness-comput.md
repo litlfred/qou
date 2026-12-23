@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-22T23:38:42Z
+updated_at: 2026-12-23T04:38:21Z
 parent: qou-trd0
 ---
 
@@ -143,3 +143,6 @@ Baseline on main is 68. Re-running each producer that writes its witness; those 
 
 ## 2026-12-22 — PR #17795 (issue #17794)
 one-valence-second-order drained: its producer crashed on Fraction / mpf in the comparison step; fixed, full 20 min re-run gives the same payload. Baseline 68 -> 49. Left: 49 baseline entries, ground-state-exact-maximum (about 95 min) and sodium-like-second-order (over 2 h; it saves each part in /tmp and resumes).
+
+## 2026-12-23 — sodium-like-second-order: 9 of 20 parts saved
+Parts are in /mnt/project-files/milestone-drain-2026-12-22/sodium-parts/. To finish: copy them to /tmp/sodium_like_second_order_cache, then run the producer with --write; it skips saved parts. The settings N=12, L=6 need about 3 to 4 GB per worker, so four workers run out of memory on a 15 GB machine; use two. About two more hours, and it needs a machine that stays up that long.
