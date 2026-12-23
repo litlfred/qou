@@ -106,11 +106,11 @@
     "sum_rule_status": "PROVED"
   },
   "scriptFile": "qbeta_5two_route73_law_of_sines_radial_probe.py",
-  "scriptHash": "66263b50ed2d",
-  "scriptCommitSha": "9152bafc177ea64aeb256741a63fd5833e890d8c",
-  "commitSha": "9152bafc177ea64aeb256741a63fd5833e890d8c",
+  "scriptHash": "137b48252bb5",
+  "scriptCommitSha": "9e69d5d9d37c97d6401388f273f185bfad0a762c",
+  "commitSha": "9e69d5d9d37c97d6401388f273f185bfad0a762c",
   "engine": "python",
-  "computedAt": "2026-12-23T06:25:48.251809+00:00",
+  "computedAt": "2026-12-23T10:50:17.809738+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

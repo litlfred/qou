@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.SpringerCorrespondenceGLn
+import HeckeTemperleyLieb.SpechtRecognition
 import HeckeTemperleyLieb.StrictFlagDominance
 import HeckeTemperleyLieb.SytMathlibBridge
 import HeckeTemperleyLieb.NumSYTPos
@@ -23,11 +24,14 @@ Borho–MacPherson description of the sign part, `H^{2d_x}(𝓑_x)^{sgn} = H^{2(
 strict partial flags. Neither mentions a Specht module, a dominance order, irreducibility or
 `d_x = n(μ)`; these are conclusions:
 
+* `springer_of_topCounts_ring`: `H_x ≅ S^μ` and the classification of the `H_x`, for `k` any field
+  and coefficients in any commutative ring in which `n!` is a unit;
 * `springer_of_topCounts`: the theorem for any family of non-zero representations with the two
   counts; the other properties of `SpringerData` are not used;
 * `springerThm21_of_pointCounts`: all four clauses of Springer's theorem;
 * `dim_eq_nStat`: `d_x = n(μ)` for `x ∈ O_μ`;
-* `exists_pointCounts`: such data exist, so the theorem is not vacuous.
+* `exists_topCounts`, `exists_pointCounts` (`SpringerDataExists`): such data exist, over every such
+  coefficient ring, so the theorems are not vacuous.
 
 -- Ref: [borho1983partial] W. Borho, R. MacPherson, *Partial resolutions of nilpotent varieties*.
 -/
@@ -43,7 +47,7 @@ open Equiv (Perm)
 variable {k : Type} [Field k] {n : ℕ}
 
 /-- The nilpotent `x − 1` as an endomorphism of `k^n`. -/
-noncomputable def nil (x : Unipotent k n) : End k (Fin n → k) :=
+def nil {k : Type} [CommRing k] (x : Unipotent k n) : End k (Fin n → k) :=
   (x.1 : End k (Fin n → k)) - 1
 
 /-- The columns of `ν` are the classes of `f`. -/
@@ -52,13 +56,12 @@ def Carries (f : Fin n → ℕ) (ν : YoungDiagram) : Prop :=
 
 section Data
 
-variable [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
-
-variable (k n C) in
-/-- A non-zero representation of `S_n` and an integer for each unipotent `x`: what the proof uses
-of the top cohomology `H^{2d_x}(𝓑_x)` and of `d_x = dim 𝓑_x`. No compatibility between different
-`x`, not even for conjugate ones, is asked for. -/
-structure TopData where
+variable (k n) in
+/-- A non-zero free module `H_x` of finite rank over a commutative ring `C` with an action of `S_n`,
+and an integer, for each unipotent `x`: what the proof uses of the top cohomology `H^{2d_x}(𝓑_x)`
+and of `d_x = dim 𝓑_x`. No compatibility between different `x`, not even for conjugate ones, is
+asked for. -/
+structure TopData (C : Type) [CommRing C] where
   /-- A prime, or any number, other than the characteristic of `k`. Finite fields of characteristic
   `ell` are left out of the count. -/
   ell : ℕ
@@ -69,15 +72,16 @@ structure TopData where
   H : Unipotent k n → Type
   [acg : ∀ x, AddCommGroup (H x)]
   [mod : ∀ x, Module C (H x)]
-  [fin : ∀ x, FiniteDimensional C (H x)]
+  [fin : ∀ x, Module.Finite C (H x)]
+  [free : ∀ x, Module.Free C (H x)]
   /-- The action of `S_n`. -/
   top : ∀ x, Representation C (Perm (Fin n)) (H x)
   nontrivial : ∀ x, Nontrivial (H x)
 
-attribute [instance] TopData.acg TopData.mod TopData.fin
+attribute [instance] TopData.acg TopData.mod TopData.fin TopData.free
 
 /-- **The representations have the size that point counting gives.** See the module docstring. -/
-structure TopCounts (S : TopData k n C) : Prop where
+structure TopCounts {C : Type} [CommRing C] (S : TopData k n C) : Prop where
   full : ∀ x, ∃ K : ℤ, ∀ (F : Type) [Field F] [Finite F],
     (ringChar k = 0 ∨ ringChar F = ringChar k) → ringChar F ≠ S.ell →
     ∀ N : End F (Fin n → F),
@@ -88,7 +92,10 @@ structure TopCounts (S : TopData k n C) : Prop where
         K * (Nat.card F : ℤ) ^ S.dim x
   sign : ∀ (x : Unipotent k n) (ν : YoungDiagram) (f : Fin n → ℕ), ν.cells.card = n →
     Carries f ν → S.dim x ≤ nStat ν →
-    finrank C (signVec (S.top x) f) = flagCount (nil x) ⊤ ((List.range n).map ν.colLen)
+    Nonempty (signVec (S.top x) f ≃ₗ[C]
+      (Fin (flagCount (nil x) ⊤ ((List.range n).map ν.colLen)) → C))
+
+variable [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
 
 /-- The top degree of Springer data. -/
 def SpringerData.topData (S : SpringerData k n C) : TopData k n C where
@@ -104,7 +111,73 @@ abbrev PointCounts (S : SpringerData k n C) : Prop := TopCounts S.topData
 
 end Data
 
-/-! ### Jordan types of unipotents -/
+/-! ### Unipotent classes over any commutative ring -/
+
+section Ring
+
+variable {R : Type} [CommRing R]
+
+lemma conj_iff_nil {x y : Unipotent R n} : (∃ g, conjU g x = y) ↔
+    ∃ e : (Fin n → R) ≃ₗ[R] (Fin n → R), ∀ v, e (nil x v) = nil y (e v) := by
+  constructor
+  · rintro ⟨g, rfl⟩
+    refine ⟨LinearMap.GeneralLinearGroup.generalLinearEquiv R _ g, fun v => ?_⟩
+    have h : (g : End R (Fin n → R)) * nil x = nil (conjU g x) * (g : End R (Fin n → R)) := by
+      show _ = (((g * x.1 * g⁻¹ : GLn R n) : End R (Fin n → R)) - 1) * _
+      rw [conj_sub_one, mul_assoc, Units.inv_mul, mul_one]; rfl
+    exact LinearMap.congr_fun h v
+  · rintro ⟨e, he⟩
+    let g : GLn R n := LinearMap.GeneralLinearGroup.ofLinearEquiv e
+    have hcomp : (g : End R (Fin n → R)) * nil x = nil y * (g : End R (Fin n → R)) :=
+      LinearMap.ext he
+    refine ⟨g, Subtype.ext (Units.ext (sub_left_injective ((conj_sub_one g x.1).trans ?_)))⟩
+    show (g : End R (Fin n → R)) * nil x * ((g⁻¹ : GLn R n) : End R (Fin n → R)) = nil y
+    rw [hcomp, mul_assoc, Units.mul_inv, mul_one]
+
+/-- **Conjugacy of unipotents over any commutative ring**: unipotents whose modules `Q_j` are
+projective are conjugate exactly when these modules are isomorphic. -/
+theorem conj_iff_blocks {x y : Unipotent R n} [∀ j, Module.Projective R (Blocks (nil x) j)] :
+    (∃ g, conjU g x = y) ↔ ∀ j, Nonempty (Blocks (nil x) j ≃ₗ[R] Blocks (nil y) j) := by
+  rw [conj_iff_nil]
+  exact ⟨fun ⟨e, he⟩ => gradedEquiv e he, exists_equiv_of_graded x.2 y.2⟩
+
+/-- **The unipotent classes that have a Jordan form correspond to the diagrams with `n` cells**,
+over any non-zero commutative ring: such an `x` has exactly one type, and `x` and `y` are conjugate
+exactly when they have the same type. -/
+theorem conj_iff_hasForm [Nontrivial R] {x y : Unipotent R n} {μ ν : YoungDiagram}
+    (hx : HasForm (nil x) μ) (hy : HasForm (nil y) ν) : (∃ g, conjU g x = y) ↔ μ = ν := by
+  rw [conj_iff_nil]
+  constructor
+  · rintro ⟨e, he⟩
+    refine jordanForm_unique x.2 hx ((hasForm_iff x.2 ν).2 fun j => ?_)
+    exact ⟨(gradedEquiv e he j).some ≪≫ₗ ((hasForm_iff y.2 ν).1 hy j).some⟩
+  · rintro rfl
+    exact exists_equiv_of_hasForm hx hy
+
+/-- Every diagram with `n` cells is the type of a unipotent, over any commutative ring. -/
+theorem exists_unipotent_hasForm (R : Type) [CommRing R] {μ : YoungDiagram}
+    (hμ : μ.cells.card = n) : ∃ x : Unipotent R n, HasForm (nil x) μ := by
+  let t : Fin n ≃ μ.cells := Fintype.equivOfCardEq (by simp [hμ])
+  let E : (Fin n → R) ≃ₗ[R] (μ.cells → R) := LinearEquiv.funCongrLeft R R t.symm
+  let N : End R (Fin n → R) := E.symm.conj (shift R μ)
+  have hN : IsNilpotent N := by
+    obtain ⟨s, hs⟩ := shift_nilpotent R μ
+    refine ⟨s, ?_⟩
+    have hpow : ∀ j, N ^ j = E.symm.conj (shift R μ ^ j) := by
+      intro j
+      induction j with
+      | zero => rw [pow_zero, pow_zero]; exact (LinearEquiv.conj_id E.symm).symm
+      | succ j ih => rw [pow_succ, pow_succ, ih]; exact (LinearEquiv.conj_comp E.symm _ _).symm
+    rw [hpow, hs, map_zero]
+  obtain ⟨u, hu⟩ := hN.isUnit_add_one
+  have hu' : (u : End R (Fin n → R)) - 1 = N := by rw [hu, add_sub_cancel_right]
+  refine ⟨⟨u, hu'.symm ▸ hN⟩, E, fun v => ?_⟩
+  show E (((u : End R (Fin n → R)) - 1) v) = _
+  rw [hu', LinearEquiv.conj_apply_apply, LinearEquiv.apply_symm_apply, LinearEquiv.symm_symm]
+
+end Ring
+
+/-! ### Jordan types of unipotents over a field -/
 
 lemma hasJordanType_iff (x : Unipotent k n) (μ : YoungDiagram) :
     HasJordanType x μ ↔ μ.cells.card = n ∧ JType (nil x) ⊤ μ.colLen := by
@@ -126,54 +199,26 @@ theorem exists_hasJordanType (x : Unipotent k n) : ∃ μ, HasJordanType x μ :=
 /-- Unipotents of the same type are conjugate. -/
 theorem exists_conj_of_hasJordanType {x y : Unipotent k n} {μ : YoungDiagram}
     (hx : HasJordanType x μ) (hy : HasJordanType y μ) : ∃ g, conjU g x = y := by
-  obtain ⟨e, he⟩ := exists_equiv_of_jType ((hasJordanType_iff x μ).1 hx).2
-    ((hasJordanType_iff y μ).1 hy).2
-  let g : GLn k n := LinearMap.GeneralLinearGroup.ofLinearEquiv e
-  have hcomp : (g : End k (Fin n → k)) * nil x = nil y * (g : End k (Fin n → k)) :=
-    LinearMap.ext he
-  refine ⟨g, Subtype.ext (Units.ext (sub_left_injective ((conj_sub_one g x.1).trans ?_)))⟩
-  show (g : End k (Fin n → k)) * nil x * ((g⁻¹ : GLn k n) : End k (Fin n → k)) = nil y
-  rw [hcomp, mul_assoc, Units.mul_inv, mul_one]
+  rw [conj_iff_nil]
+  exact exists_equiv_of_jType ((hasJordanType_iff x μ).1 hx).2 ((hasJordanType_iff y μ).1 hy).2
 
-/-- A nilpotent of a given type on `F^n`. -/
-theorem exists_nilpotent (F : Type) [Field F] {μ : YoungDiagram} (hμ : μ.cells.card = n) :
-    ∃ N : End F (Fin n → F), JType N ⊤ μ.colLen := by
-  let t : Fin n ≃ μ.cells := Fintype.equivOfCardEq (by simp [hμ])
-  let E : (μ.cells → F) ≃ₗ[F] (Fin n → F) := LinearEquiv.funCongrLeft F F t
-  have hpow : ∀ j, (E.conj (shift F μ)) ^ j = E.conj (shift F μ ^ j) := by
-    intro j
-    induction j with
-    | zero => rw [pow_zero, pow_zero]; exact (LinearEquiv.conj_id E).symm
-    | succ j ih => rw [pow_succ, pow_succ, ih]; exact (LinearEquiv.conj_comp E _ _).symm
-  refine ⟨E.conj (shift F μ), (jType_iff_rank (by rw [finrank_fin_fun, hμ])).2 fun j => ?_⟩
-  have h := shift_rank (F := F) μ j
-  rw [hpow, finrank_fin_fun]
-  refine (congrArg (· + ∑ i ∈ Finset.range j, μ.colLen i) ?_).trans (h.trans hμ)
-  have hr : LinearMap.range (E.conj (shift F μ ^ j)) =
-      (LinearMap.range (shift F μ ^ j)).map E.toLinearMap := by
-    ext v
-    constructor
-    · rintro ⟨w, rfl⟩
-      exact ⟨_, ⟨E.symm w, rfl⟩, rfl⟩
-    · rintro ⟨_, ⟨w, rfl⟩, rfl⟩
-      exact ⟨E w, by rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply]; rfl⟩
-  rw [hr]
-  exact LinearEquiv.finrank_map_eq E _
+/-- Over a field, the type by ranks is the type of the Jordan form. -/
+lemma hasJordanType_iff_hasForm {x : Unipotent k n} {μ : YoungDiagram} (hμ : μ.cells.card = n) :
+    HasJordanType x μ ↔ HasForm (nil x) μ := by
+  rw [hasJordanType_iff, and_iff_right hμ,
+    jType_iff_hasForm (by rw [hμ, finrank_fin_fun])]
 
 /-- Every Young diagram with `n` cells is the type of a unipotent. -/
 theorem exists_unipotent {μ : YoungDiagram} (hμ : μ.cells.card = n) :
     ∃ x : Unipotent k n, HasJordanType x μ := by
-  obtain ⟨N, hN⟩ := exists_nilpotent k hμ
-  obtain ⟨s, hs⟩ := hN.1
-  have hNs : N ^ s = 0 := by
-    rw [Submodule.map_top] at hs
-    exact LinearMap.range_eq_bot.1 hs
-  have hM : IsNilpotent N := ⟨s, hNs⟩
-  obtain ⟨u, hu⟩ := hM.isUnit_add_one
-  have hu' : (u : End k (Fin n → k)) - 1 = N := by rw [hu, add_sub_cancel_right]
-  exact ⟨⟨u, hu'.symm ▸ hM⟩, (hasJordanType_iff _ μ).2 ⟨hμ, by
-    show JType ((u : End k (Fin n → k)) - 1) ⊤ μ.colLen
-    rw [hu']; exact hN⟩⟩
+  obtain ⟨x, hx⟩ := exists_unipotent_hasForm k hμ
+  exact ⟨x, (hasJordanType_iff_hasForm hμ).2 hx⟩
+
+/-- A nilpotent of a given type on `F^n`. -/
+theorem exists_nilpotent (F : Type) [Field F] {μ : YoungDiagram} (hμ : μ.cells.card = n) :
+    ∃ N : End F (Fin n → F), JType N ⊤ μ.colLen := by
+  obtain ⟨x, hx⟩ := exists_unipotent (k := F) hμ
+  exact ⟨nil x, ((hasJordanType_iff x μ).1 hx).2⟩
 
 /-! ### Large finite fields of the right characteristic -/
 
@@ -269,10 +314,11 @@ lemma carries_colFn {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ) :
     show ((t (t.symm ⟨x, _⟩) : μ.cells) : ℕ × ℕ).2 = c
     rw [Equiv.apply_symm_apply]; exact h2
 
-variable [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
+section CoefficientRing
 
-omit [IsAlgClosed k] [IsAlgClosed C] [CharZero C] in
-/-- `d_x = n(μ)` and `dim H_x = f^μ` for `x ∈ O_μ`. -/
+variable {C : Type} [CommRing C] [Nontrivial C]
+
+/-- `d_x = n(μ)` and `rank H_x = f^μ` for `x ∈ O_μ`. -/
 theorem dim_and_finrank {S : TopData k n C} (hS : TopCounts S) {x : Unipotent k n}
     {μ : YoungDiagram} (hx : HasJordanType x μ) :
     S.dim x = nStat μ ∧
@@ -280,8 +326,11 @@ theorem dim_and_finrank {S : TopData k n C} (hS : TopCounts S) {x : Unipotent k 
   obtain ⟨K, hK⟩ := hS.full x
   obtain ⟨L, hL0, hL⟩ := card_fullFlag n μ hx.1
   haveI := S.nontrivial x
-  refine leading_unique (K := max K 0) (L := L) Module.finrank_pos (numStandardYoungTableaux_pos μ)
+  refine leading_unique (K := max K 0) (L := L) (Nat.pos_of_ne_zero fun h0 => ?_)
+    (numStandardYoungTableaux_pos μ)
     (le_max_right _ _) hL0 fun B => ?_
+  · haveI : IsEmpty (Fin (finrank C (S.H x))) := by rw [h0]; infer_instance
+    exact not_subsingleton (S.H x) (Module.finBasis C (S.H x)).repr.toEquiv.subsingleton
   obtain ⟨F, _, _, h1, h2, h3⟩ := exists_finite_field k S.ell S.ell_ne_char B
   obtain ⟨N, hN⟩ := exists_nilpotent F (hx.1 : μ.cells.card = n)
   refine ⟨Nat.card F, h3, flagCount N ⊤ (List.replicate n 1), ?_, ?_⟩
@@ -294,39 +343,89 @@ theorem dim_and_finrank {S : TopData k n C} (hS : TopCounts S) {x : Unipotent k 
     omega
   · exact hL F (Fin n → F) N ⊤ le_top hN (by rw [finrank_top, finrank_fin_fun])
 
-/-- `d_x = n(μ)` for `x ∈ O_μ`. -/
-theorem dim_eq_nStat {S : SpringerData k n C} (hS : PointCounts S) {x : Unipotent k n}
-    {μ : YoungDiagram} (hx : HasJordanType x μ) : S.dim x = nStat μ :=
-  (dim_and_finrank hS hx).1
-
-omit [IsAlgClosed k] [IsAlgClosed C] in
-/-- **Clause (iv).** `H^{2d_x}(𝓑_x) ≅ S^μ` for `x ∈ O_μ`. -/
-theorem top_iso_specht {S : TopData k n C} (hS : TopCounts S) {x : Unipotent k n}
-    {μ : YoungDiagram} (hx : HasJordanType x μ) (h : nOf μ = n) :
+/-- **`H_x ≅ S^μ` for `x ∈ O_μ`**, over any coefficient ring in which `n!` is a unit. -/
+theorem top_iso_specht (hC : IsUnit (n.factorial : C)) {S : TopData k n C} (hS : TopCounts S)
+    {x : Unipotent k n} {μ : YoungDiagram} (hx : HasJordanType x μ) (h : nOf μ = n) :
     ∃ e : S.H x ≃ₗ[C] SpechtSubmodule (k := C) μ,
       ∀ g v, e (S.top x g v) = spechtRepAt (k := C) h g (e v) := by
   obtain ⟨hd, hf⟩ := dim_and_finrank hS hx
   have hJ := ((hasJordanType_iff x μ).1 hx).2
   obtain ⟨t, _⟩ := exists_tableau h
-  refine iso_specht_of_signVec (S.top x) h t ?_ ?_ ?_
+  refine iso_specht_of_signVec_free hC (S.top x) h t ?_ ?_ ?_
   · have h1 := hS.sign x μ _ h (carries_colFn h t) hd.le
-    rw [flagCount_cols _ le_top hJ n fun i hi => colLen_eq_zero μ (h.le.trans hi)] at h1
-    intro hb
-    rw [hb, finrank_bot] at h1
-    exact zero_ne_one h1
+    rwa [flagCount_cols _ le_top hJ n fun i hi => colLen_eq_zero μ (h.le.trans hi)] at h1
   · intro ν hν s hne hdom
     have hlt : nStat μ < nStat ν := not_le.1 fun hle =>
       hne (eq_of_dom_of_nStat (h.trans hν.symm) hdom hle)
-    have h1 := hS.sign x ν _ hν (carries_colFn hν s) (hd ▸ hlt.le)
+    obtain ⟨e⟩ := hS.sign x ν _ hν (carries_colFn hν s) (hd ▸ hlt.le)
     have h2 : flagCount (nil x) ⊤ ((List.range n).map ν.colLen) = 0 := by
       unfold flagCount
       haveI : IsEmpty {l // IsStrictFlag (nil x) ⊤ ((List.range n).map ν.colLen) l} :=
         ⟨fun l => hne (eq_of_strictFlag hJ (by rw [finrank_fin_fun]; exact hν) hlt.le
           hν l.2)⟩
       exact Nat.card_of_isEmpty
-    exact Submodule.finrank_eq_zero.1 (h1.trans h2)
-  · rw [hf, QOU.BraidKnot.SpechtFinrankWired.specht_finrank_eq_numSYT_wired]
+    rw [h2] at e
+    haveI := e.toEquiv.subsingleton
+    exact Submodule.subsingleton_iff_eq_bot.1 inferInstance
+  · rw [hf, QOU.BraidKnot.SpechtCharFreeStandardBasis.specht_finrank_eq_numSYT_charFree]
     exact (QOU.BraidKnot.numSYT_eq_numStandardYoungTableaux μ).symm
+
+/-- `H_x ≅ H_y` exactly when `x` and `y` are conjugate. -/
+theorem top_iso_iff_conj (hC : IsUnit (n.factorial : C)) {S : TopData k n C} (hS : TopCounts S)
+    (x y : Unipotent k n) : RepEquivalent (S.top x) (S.top y) ↔ ∃ g, conjU g x = y := by
+  obtain ⟨μ, hμ⟩ := exists_hasJordanType x
+  obtain ⟨a, ha⟩ := top_iso_specht hC hS hμ hμ.1
+  constructor
+  · rintro ⟨e, he⟩
+    obtain ⟨ν, hν⟩ := exists_hasJordanType y
+    obtain ⟨b, hb⟩ := top_iso_specht hC hS hν hν.1
+    obtain rfl : μ = ν := by
+      refine eq_of_iso hC hμ.1 hν.1 (a.symm.trans (e.trans b)) fun g v => ?_
+      obtain ⟨w, rfl⟩ := a.surjective v
+      simp only [LinearEquiv.trans_apply]
+      rw [← ha, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply, he, hb]
+    exact exists_conj_of_hasJordanType hμ hν
+  · rintro ⟨g, rfl⟩
+    obtain ⟨b, hb⟩ := top_iso_specht hC hS (hasJordanType_conj g hμ) hμ.1
+    refine ⟨a.trans b.symm, fun σ v => ?_⟩
+    rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, ha, LinearEquiv.symm_apply_eq, hb,
+      LinearEquiv.apply_symm_apply]
+
+/-- **Springer's theorem for `GL_n` from point counts, over a coefficient ring**: `k` is any field
+and `C` any non-zero commutative ring in which `n!` is a unit. For `x` of type `μ`, `d_x = n(μ)`
+and `H_x ≅ S^μ`; `H_x ≅ H_y` exactly when `x` and `y` are conjugate; and every `S^μ` occurs. -/
+theorem springer_of_topCounts_ring (hC : IsUnit (n.factorial : C)) (S : TopData k n C)
+    (hS : TopCounts S) :
+    (∀ (μ : YoungDiagram) (h : n = nOf μ) (x : Unipotent k n),
+        HasJordanType x μ → S.dim x = nStat μ ∧ IsoToSpecht (S.top x) μ h) ∧
+    (∀ x y, RepEquivalent (S.top x) (S.top y) ↔ ∃ g, conjU g x = y) ∧
+    (∀ (μ : YoungDiagram) (h : n = nOf μ), ∃ x : Unipotent k n, IsoToSpecht (S.top x) μ h) := by
+  have h1 : ∀ (μ : YoungDiagram) (h : n = nOf μ) (x : Unipotent k n),
+      HasJordanType x μ → S.dim x = nStat μ ∧ IsoToSpecht (S.top x) μ h := by
+    intro μ h x hx
+    obtain ⟨e, he⟩ := top_iso_specht hC hS hx h.symm
+    exact ⟨(dim_and_finrank hS hx).1, e, fun σ v => congrArg Subtype.val (he σ v)⟩
+  refine ⟨h1, top_iso_iff_conj hC hS, fun μ h => ?_⟩
+  obtain ⟨x, hx⟩ := exists_unipotent (k := k) (h.symm : μ.cells.card = n)
+  exact ⟨x, (h1 μ h x hx).2⟩
+
+end CoefficientRing
+
+section CoefficientField
+
+variable [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
+
+omit [IsAlgClosed C] [CharZero C] in
+/-- Over a field, the sign condition is one on dimensions. -/
+lemma sign_iff_finrank {V : Type} [AddCommGroup V] [Module C V] [FiniteDimensional C V]
+    (U : Submodule C V) (m : ℕ) : Nonempty (U ≃ₗ[C] (Fin m → C)) ↔ finrank C U = m :=
+  ⟨fun ⟨e⟩ => e.finrank_eq.trans (finrank_fin_fun C), fun h =>
+    ⟨LinearEquiv.ofFinrankEq _ _ (h.trans (finrank_fin_fun C).symm)⟩⟩
+
+/-- `d_x = n(μ)` for `x ∈ O_μ`. -/
+theorem dim_eq_nStat {S : SpringerData k n C} (hS : PointCounts S) {x : Unipotent k n}
+    {μ : YoungDiagram} (hx : HasJordanType x μ) : S.dim x = nStat μ :=
+  (dim_and_finrank hS hx).1
 
 omit [IsAlgClosed C] in
 lemma specht_irreducible {μ : YoungDiagram} (h : nOf μ = n) :
@@ -367,34 +466,17 @@ theorem springer_of_topCounts (S : TopData k n C) (hS : TopCounts S) :
         IsIrreducibleRep ρ → ∃ x, RepEquivalent ρ (S.top x)) ∧
     (∀ (μ : YoungDiagram) (h : n = nOf μ) (x : Unipotent k n),
         HasJordanType x μ → S.dim x = nStat μ ∧ IsoToSpecht (S.top x) μ h) := by
-  refine ⟨fun x => ?_, fun x y => ⟨?_, ?_⟩, ?_, ?_⟩
+  have hC : IsUnit (n.factorial : C) := isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 n.factorial_ne_zero)
+  have hr := springer_of_topCounts_ring hC S hS
+  refine ⟨fun x => ?_, hr.2.1, ?_, hr.1⟩
   · obtain ⟨μ, hμ⟩ := exists_hasJordanType x
-    exact irreducible_of_equiv (top_iso_specht hS hμ hμ.1) (specht_irreducible hμ.1)
-  · rintro ⟨e, he⟩
-    obtain ⟨μ, hμ⟩ := exists_hasJordanType x
-    obtain ⟨ν, hν⟩ := exists_hasJordanType y
-    obtain ⟨a, ha⟩ := top_iso_specht hS hμ hμ.1
-    obtain ⟨b, hb⟩ := top_iso_specht hS hν hν.1
-    obtain rfl : μ = ν := by
-      by_contra hne
-      refine spechtRepAt_noniso (k := C) hμ.1 hν.1 hne (a.symm.trans (e.trans b)) fun g v => ?_
-      obtain ⟨w, rfl⟩ := a.surjective v
-      simp only [LinearEquiv.trans_apply]
-      rw [← ha, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply, he, hb]
-    exact exists_conj_of_hasJordanType hμ hν
-  · rintro ⟨g, rfl⟩
-    obtain ⟨μ, hμ⟩ := exists_hasJordanType x
-    obtain ⟨a, ha⟩ := top_iso_specht hS hμ hμ.1
-    obtain ⟨b, hb⟩ := top_iso_specht hS (hasJordanType_conj g hμ) hμ.1
-    refine ⟨a.trans b.symm, fun σ v => ?_⟩
-    rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, ha, LinearEquiv.symm_apply_eq, hb,
-      LinearEquiv.apply_symm_apply]
+    exact irreducible_of_equiv (top_iso_specht hC hS hμ hμ.1) (specht_irreducible hμ.1)
   · intro V _ _ _ ρ hρ
     haveI := hρ.1
     obtain ⟨v, hv⟩ := exists_ne (0 : V)
     obtain ⟨μ, h, θ, hθ, hθv⟩ := exists_specht_quotient ρ hv
     obtain ⟨x, hx⟩ := exists_unipotent (k := k) (h : μ.cells.card = n)
-    obtain ⟨a, ha⟩ := top_iso_specht hS hx h
+    obtain ⟨a, ha⟩ := top_iso_specht hC hS hx h
     have hker : LinearMap.ker θ = ⊥ := (hρ.2 _ fun g u hu => by
       rw [LinearMap.mem_ker] at hu ⊢; rw [hθ, hu, map_zero]).resolve_right fun ht =>
         hθv (LinearMap.congr_fun (LinearMap.ker_eq_top.1 ht) v)
@@ -406,9 +488,6 @@ theorem springer_of_topCounts (S : TopData k n C) (hS : TopCounts S) :
     rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, LinearEquiv.symm_apply_eq, ha,
       LinearEquiv.apply_symm_apply]
     exact hθ g u
-  · intro μ h x hx
-    obtain ⟨e, he⟩ := top_iso_specht hS hx h.symm
-    exact ⟨(dim_and_finrank hS hx).1, e, fun σ v => congrArg Subtype.val (he σ v)⟩
 
 /-- **Springer's theorem for `GL_n`** (Shoji, Theorem 2.1): all four clauses, for every
 Springer data whose top cohomology has the size that point counting gives. -/
@@ -416,5 +495,7 @@ theorem springerThm21_of_pointCounts (S : SpringerData k n C) (hS : PointCounts 
     SpringerThm21 S :=
   have h := springer_of_topCounts S.topData hS
   ⟨h.1, h.2.1, h.2.2.1, fun μ e x hx => (h.2.2.2 μ e x hx).2⟩
+
+end CoefficientField
 
 end QOU.Springer

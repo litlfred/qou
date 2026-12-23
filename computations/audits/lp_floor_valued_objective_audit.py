@@ -59,8 +59,9 @@ import subprocess
 from pathlib import Path
 
 from mpmath import mp
+from qou_substrate.precision import set_compute_dps
 
-mp.dps = 60
+set_compute_dps(60)
 
 _ROOT = Path(__file__).resolve().parents[2]
 LP_KEYS = {"y0_star", "y_star", "primal_obj", "dual_obj", "duality_gap"}

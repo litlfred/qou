@@ -63,7 +63,6 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 WORK_DPS = 110
 OUT_DPS = 85
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 
 def fmt85(val: mp.mpf) -> str:
@@ -496,6 +495,11 @@ def measure_qbessel_and_qjacobi_perturbations(q0: mp.mpf) -> dict[str, object]:
 
 
 def main() -> int:
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = q_at(WORK_DPS)
     sec1 = measure_filtration_and_bombieri_transfer()
     sec2 = measure_kummer_and_transcendence_ledger(q0)

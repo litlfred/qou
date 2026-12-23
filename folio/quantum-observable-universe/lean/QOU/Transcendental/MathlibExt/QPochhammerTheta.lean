@@ -162,7 +162,8 @@ theorem jacobiTheta_mul_q {t q : ℂ} (ht : t ≠ 0) (hq0 : q ≠ 0) (hq : ‖q�
 theorem jacobiTheta_one (q : ℂ) : jacobiTheta 1 q = 0 := by
   have h : ∑' k, jacobiThetaTerm 1 q (negSubOne k) = ∑' k, -jacobiThetaTerm 1 q k := by
     congr 1; funext k
-    simpa [jacobiThetaTerm, jacobiThetaTermField] using jacobiThetaTermField_negSubOne q k
+    simpa [jacobiThetaTerm, jacobiThetaTermField] using
+      jacobiThetaTermField_negSubOne isUnit_one q k
   rw [negSubOne.tsum_eq, tsum_neg] at h
   unfold jacobiTheta
   linear_combination h / 2

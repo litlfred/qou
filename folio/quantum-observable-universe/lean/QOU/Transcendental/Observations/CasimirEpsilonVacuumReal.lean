@@ -22,7 +22,7 @@ namespace QOU.AppendixSurreals
 /-- **Conditional Casimir-energy gradient** for period symbol `p : ℝ`:
 `deriv (CasimirEpsilonVacuum.energyPerArea (p := p)) d = p ^ 2 / (240 * d ^ 4)` for `0 < d`. -/
 theorem energyPerArea_deriv (p : ℝ)
-    [VacuumEpsilon] [CasimirEpsilonVacuum p]
+    [CasimirEpsilonVacuum p]
     (d : ℝ) (hd : 0 < d) :
     deriv (CasimirEpsilonVacuum.energyPerArea (p := p)) d = p ^ 2 / (240 * d ^ 4) := by
   -- Ref: [casimir1948] https://dwc.knaw.nl/DL/publications/PU00018547.pdf
