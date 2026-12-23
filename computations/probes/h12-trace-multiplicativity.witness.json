@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T04:47:24.608690+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:41:55.543358+00:00",
+  "commitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
   "assertions": [
     {
       "name": "multiplicativity_refuted",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 27,
   "computation": "h12-trace-multiplicativity",
   "scriptFile": "h12_trace_multiplicativity_probe.py",
-  "scriptHash": "7a3086abeb37",
-  "scriptCommitSha": "6ae41e00659ec19600fefd4d8975d2335c472dcb",
+  "scriptHash": "8d85a555763a",
+  "scriptCommitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -24,14 +24,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -50,8 +48,8 @@
           "(0, 2)",
           "(1, 2)"
         ],
-        "g0_root_upper": "0.951876322924531559010542734295969164121750276905653890313028",
-        "g0_root_lower": "0.224911431243453742333209572091676308187358360475022172798584"
+        "g0_root_upper": "0.951876322924531559010542734295969164121757385685341117061030",
+        "g0_root_lower": "0.224911431243453742333209572091676308187361425170631064057153"
       },
       {
         "triangle": "(0, 1, 3)",
@@ -60,8 +58,8 @@
           "(0, 3)",
           "(1, 3)"
         ],
-        "g0_root_upper": "0.942487082977707631689813978327710204992514308074598096488115",
-        "g0_root_lower": "0.225442096984838705606820138280558577185595277897217519430745"
+        "g0_root_upper": "0.942487082977707631689813978327710204992514829200829763001269",
+        "g0_root_lower": "0.225442096984838705606820138280558577185595739850105546120821"
       },
       {
         "triangle": "(0, 2, 3)",
@@ -70,8 +68,8 @@
           "(0, 3)",
           "(2, 3)"
         ],
-        "g0_root_upper": "0.938071421278180027059281521848251203710841269705039500963371",
-        "g0_root_lower": "0.261942304443345603308371503216058657442831920910287791793555"
+        "g0_root_upper": "0.938071421278180027059281521848251203710837389384128754425259",
+        "g0_root_lower": "0.261942304443345603308371503216058657442836683974507463036049"
       },
       {
         "triangle": "(1, 2, 3)",
@@ -80,12 +78,12 @@
           "(1, 3)",
           "(2, 3)"
         ],
-        "g0_root_upper": "0.956926730684765897154685976108444038700831830583721073670307",
-        "g0_root_lower": "0.260508970458306519167030272870756625444887358687741955260168"
+        "g0_root_upper": "0.956926730684765897154685976108444038700830805604830381313989",
+        "g0_root_lower": "0.260508970458306519167030272870756625444889279405687183746539"
       }
     ],
-    "upper_branch_relative_spread": "0.0199034155159460656187963952474991908768508732831015865854216",
-    "lower_branch_relative_spread": "0.152264351823704470457196463147032760590804247287078544698004",
+    "upper_branch_relative_spread": "0.0199034155159460656187963952474991908768541590312885262506785",
+    "lower_branch_relative_spread": "0.152264351823704470457196463147032760590808266355191521889217",
     "multiplicative": false,
     "reading": "No single g0 solves all four triangles, so the H12 subset-trace is NOT a multiplicative Mayer weight. A Mayer/Ursell identity should therefore not be expected to hold of it at ANY order; #6152's n=3 match is the coincidence to explain, not its n=4 miss. This says nothing against the alternation, which the committed He4 witness reproduces."
   },
