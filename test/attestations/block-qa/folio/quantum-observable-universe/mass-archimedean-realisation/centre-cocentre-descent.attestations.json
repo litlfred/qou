@@ -97,10 +97,10 @@
       },
       {
         "field_hash": {
-          "md": "0ac31fdeea2d",
-          "ts": "b90132eb3ec7",
-          "lean": "24460ecab8fc",
-          "lean_statement": "6d482e830812"
+          "md": "d7a1df64565b",
+          "ts": "9250dc3f7989",
+          "lean": "befb59be5e96",
+          "lean_statement": "254b63014775"
         },
         "result": "pass",
         "reviewer": {
@@ -108,8 +108,8 @@
           "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
-        "notes": "Read against centre_cocentre_descent and hecke_desc_quantum_integers: item 6 transports the splitting of a product of matrix algebras along the quantum-integer splitting; same steps."
+        "reviewed_tree": "f5fb5a77c7ce41c4ac562a92f6379a6471d57bf2",
+        "evidence": "Item 6 over commutative rings against the Lean of the block. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied and the changed passages were read again against the Lean."
       }
     ],
     "proof-substantive": [

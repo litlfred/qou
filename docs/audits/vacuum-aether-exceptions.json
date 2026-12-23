@@ -280,11 +280,6 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
   },
-  "QOU/MathlibExt/RiemannRoch/FiniteQuotient.lean": {
-   "field_on_ring_algebra": 1,
-   "pr": "qou-aq30 second half",
-   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
-  },
   "QOU/MathlibExt/RiemannRoch/InftyRing.lean": {
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
@@ -612,6 +607,11 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where the submodules I·(V ⊗ V*) are the two trivial ones; item 2 is the classical case SU(3) over ℂ."
   },
+  "folio/quantum-observable-universe/eightfold-way/meson-octet-intro.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the submodules are classified over a commutative ring; the sentence adds that the two summands are irreducible over a field, which is false over a ring with a proper nonzero ideal."
+  },
   "folio/quantum-observable-universe/eightfold-way/quantum-modules-no-symmetry.md": {
    "field_on_ring_algebra": 3,
    "pr": "qou-aq30 second half",
@@ -651,6 +651,11 @@
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): a definition: τ is an alternating sum of dimensions of finite-dimensional graded modules over a KLR algebra, and dimension needs a field. The Lean definition works with the graded character, a list of homogeneous basis vectors."
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/shell-schur-weyl-self-duality.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring with unit quantum integers; the sentence translates that hypothesis to a field and names the idempotents there."
   },
   "folio/quantum-observable-universe/lifting-and-descent/aether-classical-limit-canonical-ring.md": {
    "field_on_ring_algebra": 1,

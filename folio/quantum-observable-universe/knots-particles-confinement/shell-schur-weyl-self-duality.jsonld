@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-quantum-su2",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks",
-    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "tags": [
     "schur-weyl",

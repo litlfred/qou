@@ -169,6 +169,7 @@ export default chapter({
         "q-exponential-taylor",
         "q-exponential-taylor-proof",
         "q-exponential-taylor-regimes",
+        "q-exponential-taylor-regimes-proof",
         "q-gaussian-solves-q-heat",
         "q-gaussian-solves-q-heat-proof",
         "q-heat-kernel-peter-weyl",

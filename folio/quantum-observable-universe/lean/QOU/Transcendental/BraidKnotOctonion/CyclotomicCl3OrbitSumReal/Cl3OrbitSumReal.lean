@@ -49,7 +49,7 @@ theorem cl3_orbit_sum_real (N : ℕ) (hN : 1 ≤ N) :
     · split_ifs <;> [exact le_rfl; positivity]
   rw [Summable.tsum_sub (hs2.mul_left _) summable_inv_cube, tsum_mul_left,
     tsum_multiples N hN]
-  unfold cl3OrbitSumPredicted
+  rw [cl3OrbitSumPredicted, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
   field_simp
   ring

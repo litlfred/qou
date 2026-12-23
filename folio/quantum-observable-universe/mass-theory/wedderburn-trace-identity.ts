@@ -17,14 +17,18 @@ export default proposition({
     "partition",
   ],
   lean: {
-    ref: "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity_quantum_integers",
+    ref: "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity_ring",
     validation: "leanok",
   },
-  uses: ["prop:three-parameters-wedderburn", "prop:hecke-separable-quantum-integers"],
+  uses: ["prop:three-parameters-wedderburn", "prop:hecke-semisimple-criterion"],
   proofs: ["prf:wedderburn-trace-identity"],
   cites: ["wenzl1988", "jones1987"],
   authorNotes: [
-    { kind: "status", date: "2026-12-23", body: "Clause (2) now needs only that $[1]_q, \\dots, [n]_q$ and $[2]_q$ are units (it needed every $1 - q^m$). Lean: `wedderburn_trace_identity_quantum_integers` in `BraidKnotOctonion/MarkovWeightsQuantumIntegers.lean`; the characters and the trace are carried from the universal ring by `CharTableRing.blockChar_heckeMap` and `CharTableRing.tr_heckeMap`. Bean qou-aq30." },
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Clause (2) no longer asks that every $1 - q^m$ be a unit (owner, 2026-12-23: \"If a proof is over a field, reprove COMMRING r\"): $[2]_q$ and the sums $1 + q^2 + \\cdots + q^{2(k-1)}$, $k \\le n$, are enough, so $q$ may be a root of unity of large order. `lean.ref` is `wedderburn_trace_identity_ring` (`BraidKnotOctonion/WedderburnTraceIdentityRing.lean`). Axioms: propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "status",
       date: "2026-12-22",

@@ -7,6 +7,60 @@
     "path": "folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity"
   },
   "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "134c3c39c909",
+          "ts": "8b4b98050120",
+          "lean": "582b1a26e769"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "134c3c39c909",
+          "ts": "8b4b98050120",
+          "lean": "582b1a26e769"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote mass-theory_seq1.md for Milnor standards: stripped technical debt disclaimers, declarative voice.",
+        "reviewed_at": "2026-07-07T14:26:56.820715Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.820715Z"
+        },
+        "field_hash": {
+          "md": "ecc0c529dd8b",
+          "ts": "8b4b98050120"
+        }
+      }
+    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -91,91 +145,18 @@
       },
       {
         "field_hash": {
-          "md": "bee76f66632f",
-          "ts": "82984f9a811a",
-          "lean": "470965b717d2",
-          "lean_statement": "5624bd11124b"
+          "md": "3687cc61198e",
+          "ts": "777d73cd96a4"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:author-review-lane1-2026-12-22",
-          "version": "v1"
+          "id": "agent:backlog-lane-2-evening",
+          "agent_skill": "proof-narrative-lean-equivalence"
         },
-        "reviewed_at": "2026-12-22T18:10:24.571Z",
-        "reviewed_sha": "cda3c58ecd3237219727f6b3035a693e41b418cb",
-        "evidence": "wedderburn_trace_identity has three clauses matching statements (1)-(3); the narrative proof follows the Lean: diagonal units see one value (trace_rankOne), cell-adding rule (schurTwo_addable_sum), induction with corner/addable exchange (sum_numSYT_mul_schurTwo). The splitting criterion [k]_q != 0 is cited after the statement and is not claimed in Lean.",
-        "notes": "Author's own reading, not an independent review."
-      },
-      {
-        "field_hash": {
-          "md": "05e95910cdeb",
-          "ts": "35bcdf3c22d7",
-          "lean": "39c08e0d9730",
-          "lean_statement": "75ff063c8a6a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:session",
-          "version": "v1"
-        },
-        "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
-        "notes": "Read against wedderburn_trace_identity_quantum_integers: identity over the universal ring from its fractions, then base change; same steps."
-      }
-    ],
-    "voice-scholarly-default": [
-      {
-        "field_hash": {
-          "md": "134c3c39c909",
-          "ts": "8b4b98050120",
-          "lean": "582b1a26e769"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
-    "voice-ai-slop": [
-      {
-        "field_hash": {
-          "md": "134c3c39c909",
-          "ts": "8b4b98050120",
-          "lean": "582b1a26e769"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
-    "milnor-amalgamated-flow": [
-      {
-        "result": "pass",
-        "notes": "Rewrote mass-theory_seq1.md for Milnor standards: stripped technical debt disclaimers, declarative voice.",
-        "reviewed_at": "2026-07-07T14:26:56.820715Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "milnor-editor",
-          "version": "v1",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.820715Z"
-        },
-        "field_hash": {
-          "md": "ecc0c529dd8b",
-          "ts": "8b4b98050120"
-        }
+        "reviewed_at": "2026-12-23T12:05:00.000Z",
+        "reviewed_sha": "e351a59f0701c96f51976ad3d304bfba445b74c8",
+        "evidence": "Part (2) over commutative rings against WedderburnTraceIdentityRing.lean and MarkovBlockWeights.lean; the field case is read off in the fraction field of a domain. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied."
       }
     ],
     "proof-statement-integrity": [

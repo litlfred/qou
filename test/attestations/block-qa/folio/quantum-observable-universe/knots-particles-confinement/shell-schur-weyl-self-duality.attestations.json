@@ -252,10 +252,10 @@
       },
       {
         "field_hash": {
-          "md": "80d5dd3288d9",
-          "ts": "3c54ef514129",
-          "lean": "5e2442ddda90",
-          "lean_statement": "e15519f94ead"
+          "md": "d20dd2e6882b",
+          "ts": "c5c37c54029e",
+          "lean": "58cc1771aad5",
+          "lean_statement": "36f7cb15f8ae"
         },
         "result": "pass",
         "reviewer": {
@@ -263,8 +263,8 @@
           "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
-        "notes": "Read against shell_schur_weyl_self_duality: # sends additive Jucys-Murphy elements to those of the transposed tableau, projections are products of unit multiples of factors, independence of the e_lambda over a ring; same steps."
+        "reviewed_tree": "f5fb5a77c7ce41c4ac562a92f6379a6471d57bf2",
+        "evidence": "Statement against shell_schur_weyl_self_duality: ranks of the two parts of the centre, with 2 a unit only for the direct sum. The seminormal projectors are now a section of ExplicitCentralIdempotentCentreBasis.lean, same statements. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied and the changed passages were read again against the Lean."
       }
     ],
     "proof-rater-strategy-clarity": [
