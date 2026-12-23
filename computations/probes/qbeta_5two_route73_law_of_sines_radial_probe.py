@@ -48,7 +48,11 @@ import json
 import pathlib
 
 from mpmath import (arg, clsin, exp, fabs, im, log, mp, mpc, mpf, nstr, pi,
-                    polylog, polyroots, sin)
+                    polylog, sin)
+
+if str(pathlib.Path(__file__).resolve().parent.parent) not in _qou_sys.path:
+    _qou_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from exact_algebraic import upper_half_root  # noqa: E402
 
 
 def lam(t):
@@ -72,8 +76,8 @@ def main() -> int:
     mp.dps = 60
     tol = mpf(10) ** -45
     gates = []
-    y1 = [r for r in polyroots([1, -2, 3, -1], maxsteps=2000, extraprec=6000)
-          if im(r) > mpf(10) ** -40][0]
+    # Exact upper-half root of y^3 - 2y^2 + 3y - 1 over Q (exact_algebraic, sdx8)
+    y1 = upper_half_root([1, -2, 3, -1]).approx()
     shapes = [mpc('0.3', '0.7'), mpc('1.5', '0.8'), mpc('-0.4', '1.2'),
               mpc('0.2', '2.5'), mpc('3', '0.1'), y1]
 
