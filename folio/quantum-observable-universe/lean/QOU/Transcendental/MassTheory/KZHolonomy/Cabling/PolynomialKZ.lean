@@ -7,6 +7,7 @@ import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.SCSq
 import BraidKnotOctonion.ModuleResidues
 import BraidKnotOctonion.SymmetricRange
 import BraidKnotOctonion.SymmetricTransfer
+import BraidKnotOctonion.PolynomialDegree
 
 /-!
 # The Drinfeld–Kohno theorem for `𝔤𝔩_{n+1}` on polynomials
@@ -20,13 +21,15 @@ of `𝔤𝔩_{n+1}`, `r ≤ k+1`. Let `q = e^{2πiκ}` be not a root of unity.
 
 on `P^{⊗(m+1)}` is conjugate to the representation `σ_j ↦ P_j R_{j,j+1}`, with `R` the R-matrix `polyR` of `U_q(𝔤𝔩_{n+1})` on
 polynomials: the ordered product of the `q`-exponentials of the root vectors, times `q^{Σ_l N_l ⊗ N_l}`. No scalar factor is needed.
+The conjugating operator preserves the degree at each point, and the total exponent of each `x_l`.
 
 *Proof.* Embed `P` into `M = (ℂ^{n+1} ⊕ ℂ)^{⊗(k+1)}` as symmetric tensors (`J`), and as quantum symmetric tensors (`J'`).
 `J^{⊗(m+1)}` carries the KZ equation to that of `m+1` clusters of strands (`kz_intertwine`), and `J'^{⊗(m+1)}` carries `P_j R_{j,j+1}`
 to the crossing of two cables (`cable_polyR`). By `ghostBlock_conj` one operator `U` carries the monodromy of the clusters
 to the crossings of the cables, and the symmetrisers to conjugate projections. These projections fix the quantum
 symmetric tensors, because both sides see the eigenvalue `q` of all braidings (`conj_fix`), and they have the same rank as
-the symmetrisers (`finrank_symP`). So `U` carries the image of `J` to the image of `J'`. ∎
+the symmetrisers (`finrank_symP`). So `U` carries the image of `J` to the image of `J'`. The degree at a point is the number of
+real letters there (`symW_degP`), and the total exponent of `x_l` is the number of letters `x_l` (`pt_numP`); `U` commutes with both. ∎
 
 -- Ref: [kohno1987] T. Kohno, Ann. Inst. Fourier 37 (1987).
 -- Ref: [drinfeld1990] V. G. Drinfeld, Quasi-Hopf algebras, Leningrad Math. J. 1 (1990).
@@ -56,8 +59,10 @@ noncomputable def polyKZ (mon : Num n (k + 1) D) (κ : ℂ) (m : ℕ) : BraidGro
 
 /-- **The Drinfeld–Kohno theorem for `𝔤𝔩_{n+1}` on polynomials.** -/
 theorem polyKZ_conj (mon : Num n (k + 1) D) {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) {K : ℕ} (hK : 2 * (k + 1) < K)
-    (m : ℕ) : ∃ Φ : (Module.End ℂ (Tensor ℂ D (m + 1)))ˣ, ∀ j : Fin m,
-      (Φ : Module.End ℂ (Tensor ℂ D (m + 1))) * endOf ℂ D (m + 1) (polyKZ mon κ m (σ j) : (MatN D m)ˣ) =
+    (m : ℕ) : ∃ Φ : (Module.End ℂ (Tensor ℂ D (m + 1)))ˣ,
+      (∀ a : Fin (m + 1), Commute (Φ : Module.End ℂ (Tensor ℂ D (m + 1))) (siteEnd (one a) (degP ℂ mon))) ∧
+      (∀ l, Commute (Φ : Module.End ℂ (Tensor ℂ D (m + 1))) (∑ a : Fin (m + 1), siteEnd (one a) (numP ℂ mon l))) ∧
+      ∀ j : Fin m, (Φ : Module.End ℂ (Tensor ℂ D (m + 1))) * endOf ℂ D (m + 1) (polyKZ mon κ m (σ j) : (MatN D m)ˣ) =
         braidP (sC κ) (sC κ)⁻¹ K m mon j * Φ := by
   have hqq : qC κ * (qC κ)⁻¹ = 1 := mul_inv_cancel₀ (qC_ne_zero κ)
   have hsi : (sC κ)⁻¹ ^ 2 = (qC κ)⁻¹ := by rw [inv_pow, sC_sq]
@@ -69,7 +74,7 @@ theorem polyKZ_conj (mon : Num n (k + 1) D) {κ : ℂ} (hκ : GenericParameter.N
   have hs0 : shiftC 0 κ = 1 := by rw [shiftC, mul_zero, Complex.exp_zero, inv_one]
   -- the operator for the clusters
   choose V hV hVc using fun r => exists_weight_isKZJimbo hκ 0 (n + 1) r
-  obtain ⟨U, hU1, hU2, hU3⟩ := ghostBlock_conj (d := n + 1) (0 : ℂ) ⟨0, by simp⟩ hκ V hV m k
+  obtain ⟨U, hU1, hU2, hU3, hU4⟩ := ghostBlock_conj (d := n + 1) (0 : ℂ) ⟨0, by simp⟩ hκ V hV m k
   obtain ⟨ρ, hρ⟩ := exists_gBraid_rep hκ 0 (n + 1) (len m k)
   -- the two projections
   choose x hx hxs using fun r => symP_mem_flipAlg (K := ℂ) (d := n + 1) (r := r)
@@ -152,7 +157,33 @@ theorem polyKZ_conj (mon : Num n (k + 1) D) {κ : ℂ} (hκ : GenericParameter.N
   obtain ⟨Φ, hΦ⟩ := exists_transfer (P := Tensor ℂ D (m + 1)) U (hTT hI1) (hTT hI1') (by
     rw [hTT' hI2, hTT' hI2']
     exact semiconj_pt (isSplit_blockSites m k) hUy)
-  refine ⟨Φ, fun j => ?_⟩
+  have hinj : Function.Injective (T (symW (qC κ) (qC κ)⁻¹ mon)) := fun a b h => by
+    have := congrArg (T' I') h
+    rwa [← LinearMap.comp_apply, ← LinearMap.comp_apply, hTT hI1'] at this
+  have hdeg : ∀ (q : ℂ) (a : Fin (m + 1)), T (symW q q⁻¹ mon) ∘ₗ siteEnd (one a) (degP ℂ mon) =
+      (∑ x, realE ℂ (n + 1) (blockSites m k a x) : Module.End ℂ (Tensor ℂ (n + 2) (len m k + 1))) ∘ₗ T (symW q q⁻¹ mon) := fun q a => by
+    refine (pt_siteEnd (isSplit_one _) (isSplit_blockSites m k) _ (symW_degP q q⁻¹ mon)).trans ?_
+    rw [map_sum]
+    exact congrArg (· ∘ₗ _) (Finset.sum_congr rfl fun x _ => siteEnd_realE _ x)
+  have hcomm : ∀ (X : Module.End ℂ (Tensor ℂ D (m + 1))) (Y : Module.End ℂ (Tensor ℂ (n + 2) (len m k + 1))),
+      (∀ q : ℂ, T (symW q q⁻¹ mon) ∘ₗ X = Y ∘ₗ T (symW q q⁻¹ mon)) → Commute (U : Module.End ℂ _) Y →
+        Commute (Φ : Module.End ℂ (Tensor ℂ D (m + 1))) X := fun X Y hXY hY => LinearMap.ext fun ψ => hinj (by
+    have e0 := hXY 1
+    rw [inv_one] at e0
+    have e1 := fun x => LinearMap.congr_fun hΦ x
+    have e2 := fun x => LinearMap.congr_fun e0 x
+    have e3 := fun x => LinearMap.congr_fun (hXY (qC κ)) x
+    have e4 := fun x => LinearMap.congr_fun hY.eq x
+    simp only [LinearMap.comp_apply, Module.End.mul_apply] at e1 e2 e3 e4
+    rw [Module.End.mul_apply, Module.End.mul_apply]
+    refine (e1 _).trans ((congrArg _ (e2 _)).trans ((e4 _).trans ?_))
+    rw [← e1]
+    exact (e3 _).symm)
+  refine ⟨Φ, fun a => hcomm _ _ (fun q => hdeg q a) (Commute.sum_right _ _ _ fun x _ => hU2 _),
+    fun l => hcomm _ _ (fun q => pt_numP q q⁻¹ mon l) ?_, fun j => ?_⟩
+  · have e : lt n l = (l.rev : Fin (n + 1)).castSucc := Fin.ext (by simp [lt, Fin.rev])
+    rw [e]
+    exact hU4 hVc _
   -- the KZ equation and the crossing of the cables, on polynomials
   have hKZ : endOf ℂ (n + 2) (len m k + 1) (clusterKZ (n + 1) m k 0 κ (σ j) : (MatN (n + 2) (len m k))ˣ) ∘ₗ T (symW 1 1 mon) =
       T (symW 1 1 mon) ∘ₗ endOf ℂ D (m + 1) (polyKZ mon κ m (σ j) : (MatN D m)ˣ) := by
@@ -164,9 +195,6 @@ theorem polyKZ_conj (mon : Num n (k + 1) D) {κ : ℂ} (hκ : GenericParameter.N
   have hB := cable_polyR mon (sC_mul κ) (by rw [sC_sq, hsi]; exact isUnit_sub_inv hqq hpow) (by rw [sC_sq, hsi]; exact hu) hK
     (θ := (Units.coeHom _).comp ρ) (fun i => by rw [sC_sq, hsi]; exact (hρ i).trans (by rw [hs0])) j
   rw [sC_sq, hsi] at hB
-  have hinj : Function.Injective (T (symW (qC κ) (qC κ)⁻¹ mon)) := fun a b h => by
-    have := congrArg (T' I') h
-    rwa [← LinearMap.comp_apply, ← LinearMap.comp_apply, hTT hI1'] at this
   refine LinearMap.ext fun ψ => hinj ?_
   have e1 := fun x => LinearMap.congr_fun hΦ x
   have e2 := fun x => LinearMap.congr_fun hKZ x

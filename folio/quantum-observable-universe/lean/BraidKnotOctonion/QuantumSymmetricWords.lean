@@ -19,7 +19,7 @@ of degree `r ≤ N` becomes a `q`-symmetric tensor in the first `r` factors.
 
 * `dOp_E`, `dOp_F`, …: the derivatives and the generators of `U_q(𝔤𝔩_{n+1})`;
 * **`jw_E`**, **`jw_F`**: `jw` is a map of `U_q(𝔤𝔩_{n+1})`-modules, for the coproduct on `U^{⊗N}`;
-* **`braid_jw`**: Jimbo's braiding of two factors acts on the tensors of degree `N` by `q`;
+* **`braid_jw` (in `InitialWords.lean`)**: Jimbo's braiding of two factors acts on the tensors of degree `N` by `q`;
 * `jw_injective`: `jw N` is injective on polynomials of degree at most `N` if the quantum integers are units.
 
 No factorial is divided out. Base ring: any commutative ring.
