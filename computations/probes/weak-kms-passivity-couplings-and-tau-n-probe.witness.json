@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-20T18:19:06.821375+00:00",
-  "commitSha": "bb2cf4ab709598e08489197c1da14e14d34601dd",
+  "computedAt": "2026-12-23T06:32:50.297471+00:00",
+  "commitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
   "assertions": [
     {
       "name": "qTwoUnit_sq_sub_one_eq_qThreeUnit",
@@ -70,7 +70,7 @@
     },
     {
       "name": "ew_fixed_point_cubic_residual_zero",
-      "computed": "0.0",
+      "computed": "7.4906821675075173234493590621738825118640373420707e-96",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 710,
+  "durationMs": 2420,
   "computation": "weak-kms-passivity-couplings-and-tau-n-probe",
   "scriptFile": "weak_kms_passivity_couplings_and_tau_n_probe.py",
-  "scriptHash": "cc817b913dbb",
-  "scriptCommitSha": "bb2cf4ab709598e08489197c1da14e14d34601dd",
+  "scriptHash": "6960ab76a335",
+  "scriptCommitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -98,15 +98,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
