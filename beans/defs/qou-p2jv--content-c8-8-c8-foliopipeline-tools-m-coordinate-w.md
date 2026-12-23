@@ -9,7 +9,7 @@ tags:
     - migration
     - content
 created_at: 2026-10-04T16:35:57Z
-updated_at: 2026-12-23T07:40:42Z
+updated_at: 2026-12-23T08:16:25Z
 parent: qou-k3er
 ---
 
@@ -34,3 +34,5 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 Re-measured: the three forks are upstream already (qou-aq9i); folio/pipeline/qa-agent-entry.ts is a wrapper. Written, waiting for a free branch: 24 Tool nodes (tool-defs/index.ts, content-audits.test.ts), and four scripts whose default folder was the old content/ (they scanned 0 files): braid-word-closure-check, fence-close-check, glued-macro-scan, prefixless-ref-audit.
 With the folder fixed, braid-word-closure-check reports 5 rows. Three are stabilised three-strand words for torus links in knot-particle-dictionary-table1-data.md (not errors). Two files are reported as mixing 0-based and 1-based generators and need a reading: particle-knot-catalogue.md, fundamental-knots-operator-basis.md.
 Patch: /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/.
+
+2026-12-23: 24 Tool nodes, the coverage test and the folder fix in four checks are committed (issue #18152, patch lane-R5-N4-pending/p2jv.patch); opens as a PR after #18096. The braid-word check's five reports: three stabilised torus words in knot-particle-dictionary-table1 (correct as written), and two tables that mix 0-based and 1-based generators (fundamental-knots-operator-basis, particle-knot-catalogue), now on an owner card.
