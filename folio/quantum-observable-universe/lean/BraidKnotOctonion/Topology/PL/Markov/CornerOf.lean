@@ -32,11 +32,6 @@ variable {a b c m d x z u v : Fin 3 → ℝ} {R S : Set ((Fin 3 → ℝ) × (Fin
 
 /-! ## Facts on Δ-moves -/
 
-lemma dedges_fst_unique {a b b' : Fin 3 → ℝ} (h : (a, b) ∈ L.dedges) (h' : (a, b') ∈ L.dedges) :
-    b = b' :=
-  congrArg (fun x : L.dedges => x.1.2)
-    (L.edgeSystem.start_injective (a₁ := ⟨_, h⟩) (a₂ := ⟨_, h'⟩) rfl)
-
 lemma exists_next (h : (a, b) ∈ L.dedges) : ∃ z, (b, z) ∈ L.dedges := by
   obtain ⟨⟨⟨p, z⟩, hf⟩, e⟩ := L.edgeSystem.ends ⟨_, h⟩
   exact ⟨z, by rw [show b = p from e.symm]; exact hf⟩
