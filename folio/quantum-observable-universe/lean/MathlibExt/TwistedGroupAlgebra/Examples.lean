@@ -154,14 +154,14 @@ theorem not_comm_of_isAltercommutative (hF : F.IsAltercommutative) (h2 : (2 : R)
 end Skew
 
 /-- The sign `1` on squares and `-1` on non-squares of a ring. -/
-noncomputable def squareSign (K R : Type*) [CommRing K] [CommRing R] (a : K) : Rˣ :=
-  open Classical in if IsSquare a then 1 else -1
+def squareSign (K R : Type*) [CommRing K] [DecidablePred (IsSquare : K → Prop)] [CommRing R]
+    (a : K) : Rˣ :=
+  if IsSquare a then 1 else -1
 
 /-- In a finite field with `q ≡ 3 (mod 4)` elements, `-1` exchanges squares and non-squares. -/
-theorem squareSign_neg {K : Type*} [CommRing K] [Fintype K] (hK : IsField K)
+theorem squareSign_neg {K : Type*} [CommRing K] [DecidableEq K] [Fintype K] (hK : IsField K)
     (hq : Fintype.card K % 4 = 3) {a : K} (ha : a ≠ 0) :
     squareSign K R (-a) = -squareSign K R a := by
-  classical
   letI := hK.toField
   have hc : ringChar K ≠ 2 := fun h => by
     have := FiniteField.even_card_iff_char_two.1 h
@@ -182,9 +182,10 @@ theorem squareSign_neg {K : Type*} [CommRing K] [Fintype K] (hK : IsField K)
 /-- The Paley cochain. Let the elements of `G` other than `1` be labelled by a finite field `K`
 through `e`. Then `F(x, x) = -1` and `F(x, y) = -χ(e(x) - e(y))` for distinct `x, y ≠ 1`, where `χ`
 is the quadratic character of `K`. -/
-noncomputable def paleyCochain {G K : Type*} (R : Type*) [MulOneClass G] [CommRing K] [CommRing R]
+def paleyCochain {G K : Type*} (R : Type*) [MulOneClass G] [DecidableEq G] [CommRing K]
+    [DecidablePred (IsSquare : K → Prop)] [CommRing R]
     (e : G → K) : UnitCochain G R where
-  toFun x y := open Classical in
+  toFun x y :=
     if x = 1 ∨ y = 1 then 1 else if x = y then -1 else -squareSign K R (e x - e y)
   one_left' y := by simp
   one_right' x := by simp
@@ -195,7 +196,7 @@ and let every element of `G` have square `1`, with the elements other than `1` l
 `F(x, x) = -1` for `x ≠ 1`.
 
 Cited result: arxiv-math-9802116v1#proposition:5.2 -/
-theorem paley_isAltercommutative {K : Type*} [CommGroup G] [CommRing K] [Fintype K] (hK : IsField K)
+theorem paley_isAltercommutative [DecidableEq G] {K : Type*} [CommGroup G] [CommRing K] [DecidableEq K] [Fintype K] (hK : IsField K)
     (hq : Fintype.card K % 4 = 3) (e : G → K) (he : ∀ x y, x ≠ 1 → y ≠ 1 → e x = e y → x = y) :
     (paleyCochain R e).IsAltercommutative ∧ ∀ x, x ≠ 1 → paleyCochain R e x x = -1 := by
   refine ⟨fun x y hx hy hxy => ?_, fun x hx => by simp [paleyCochain, hx]⟩
@@ -210,13 +211,12 @@ algebra is simple; it is not commutative as soon as `G` has two distinct element
 The paper does not mention the hypothesis `|G| ≠ 2` in the field, which its proof uses.
 
 Cited result: arxiv-math-9802116v1#proposition:5.2 -/
-theorem paley_isSimpleRing {K : Type*} [CommGroup G] [CommRing K] [Fintype K] (hK : IsField K)
+theorem paley_isSimpleRing [DecidableEq G] {K : Type*} [CommGroup G] [CommRing K] [DecidableEq K] [Fintype K] (hK : IsField K)
     (hq : Fintype.card K % 4 = 3) (e : G → K) (he : ∀ x y, x ≠ 1 → y ≠ 1 → e x = e y → x = y)
     (sq : ∀ x : G, x * x = 1) (hR : IsField R) (h2 : (2 : R) ≠ 0) (hG : (Nat.card G : R) ≠ 2)
     {x y : G} (hx : x ≠ 1) (hy : y ≠ 1) (hxy : x ≠ y) :
     IsSimpleRing (TwistedGroupAlgebra (paleyCochain R e)) ∧
       ¬ ∀ a b : TwistedGroupAlgebra (paleyCochain R e), a * b = b * a := by
-  classical
   obtain ⟨hF, -⟩ := paley_isAltercommutative (R := R) hK hq e he
   exact ⟨isSimpleRing_of_isStrongInvolution hR (fun x => if x = 1 then 1 else -1)
     (isStrongInvolution_diag_of _ sq (if_pos rfl) (fun x hx => if_neg hx) hF) h2 hG,

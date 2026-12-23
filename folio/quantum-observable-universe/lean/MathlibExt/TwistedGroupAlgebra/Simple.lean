@@ -117,7 +117,7 @@ end Group
 section Comm
 variable [CommGroup G] {F : UnitCochain G R}
 
-theorem const_mem_of_isAltercommutative (sq : ∀ x : G, x * x = 1) (hF : F.IsAltercommutative)
+theorem const_mem_of_isAltercommutative [DecidableEq G] (sq : ∀ x : G, x * x = 1) (hF : F.IsAltercommutative)
     (h2 : IsUnit (2 : R)) (hG : IsUnit ((Nat.card G : R) - 2))
     (I : TwoSidedIdeal (TwistedGroupAlgebra F)) (a : TwistedGroupAlgebra F) (ha : a ∈ I) :
     of F 1 (a 1) ∈ I := by
@@ -158,7 +158,6 @@ theorem const_mem_of_isAltercommutative (sq : ∀ x : G, x * x = 1) (hF : F.IsAl
       · exact Set.mem_insert_of_mem _ (h x hx)
     have : Finite G := Set.finite_univ_iff.1 fin
     have := Fintype.ofFinite G
-    have := Classical.decEq G
     have s1 : ∑ y ∈ Finset.univ.erase (1 : G), (of F y (a y) + of F 1 (a 1)) ∈ I :=
       sum_mem fun y hy => key y (Finset.ne_of_mem_erase hy)
     have s2 : ∑ y ∈ Finset.univ.erase (1 : G), of F y (a y) = a - of F 1 (a 1) := by
@@ -178,7 +177,7 @@ theorem const_mem_of_isAltercommutative (sq : ∀ x : G, x * x = 1) (hF : F.IsAl
 
 /-- **The ideals of an altercommutative twisted group algebra**, for `2` and `|G| - 2` invertible:
 they are the ideals of the base ring. -/
-noncomputable def idealEquivOfAltercommutative (sq : ∀ x : G, x * x = 1) (hF : F.IsAltercommutative)
+noncomputable def idealEquivOfAltercommutative [DecidableEq G] (sq : ∀ x : G, x * x = 1) (hF : F.IsAltercommutative)
     (h2 : IsUnit (2 : R)) (hG : IsUnit ((Nat.card G : R) - 2)) :
     Ideal R ≃o TwoSidedIdeal (TwistedGroupAlgebra F) :=
   idealEquiv fun I a ha => const_mem_of_isAltercommutative sq hF h2 hG I a ha
@@ -187,7 +186,7 @@ noncomputable def idealEquivOfAltercommutative (sq : ∀ x : G, x * x = 1) (hF :
 infinite `G`: over a field in which `2 ≠ 0` and `|G| ≠ 2`, the algebra `R_F[G]` is simple.
 
 Cited result: arxiv-math-9802116v1#proposition:3.6 -/
-theorem isSimpleRing_of_isStrongInvolution (hR : IsField R) (s : G → R)
+theorem isSimpleRing_of_isStrongInvolution [DecidableEq G] (hR : IsField R) (s : G → R)
     (h : IsStrongInvolution (diag F s)) (h2 : (2 : R) ≠ 0) (hG : (Nat.card G : R) ≠ 2) :
     IsSimpleRing (TwistedGroupAlgebra F) := by
   have := hR.nontrivial

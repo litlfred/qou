@@ -163,9 +163,8 @@ end Magma
 section Group
 variable [Group G] {F : UnitCochain G R}
 
-open Classical in
 /-- **When `N(a) = ∑ₓ w(x) aₓ²` is multiplicative**, for an arbitrary group and weight. -/
-theorem normForm_mul_iff (w : G → R) (h2 : ∀ r : R, 2 * r = 0 → r = 0) :
+theorem normForm_mul_iff [DecidableEq G] (w : G → R) (h2 : ∀ r : R, 2 * r = 0 → r = 0) :
     (∀ a b, normForm F w (a * b) = normForm F w a * normForm F w b) ↔
     (∀ x y, w (x * y) * (F x y : R) ^ 2 = w x * w y) ∧
     ∀ x y u v, x ≠ y → u ≠ v →
@@ -202,7 +201,7 @@ theorem normForm_mul_iff (w : G → R) (h2 : ∀ r : R, 2 * r = 0 → r = 0) :
       · rw [h3 x y u v hxy huv, diagForm_of_ne w hxy]; ring
 
 /-- The criterion when every element of `G` has square `1`. -/
-theorem normForm_mul_iff_of_sq (w : G → R) (h2 : ∀ r : R, 2 * r = 0 → r = 0)
+theorem normForm_mul_iff_of_sq [DecidableEq G] (w : G → R) (h2 : ∀ r : R, 2 * r = 0 → r = 0)
     (sq : ∀ x : G, x * x = 1) :
     (∀ a b, normForm F w (a * b) = normForm F w a * normForm F w b) ↔
     (∀ x y, w (x * y) * (F x y : R) ^ 2 = w x * w y) ∧
@@ -295,7 +294,7 @@ The Euclidean norm makes `R_F[G]` a composition algebra if and only if `F² = 1`
 `F(x, xz) F(y, yz) + F(x, yz) F(y, xz) = 0` for `x ≠ y`.
 
 Cited result: arxiv-math-9802116v1#proposition:3.7 -/
-theorem euclidean_mul_iff (h2 : ∀ r : R, 2 * r = 0 → r = 0) (sq : ∀ x : G, x * x = 1) :
+theorem euclidean_mul_iff [DecidableEq G] (h2 : ∀ r : R, 2 * r = 0 → r = 0) (sq : ∀ x : G, x * x = 1) :
     (∀ a b, normForm F (fun _ => 1) (a * b) = normForm F (fun _ => 1) a *
       normForm F (fun _ => 1) b) ↔
     (∀ x y, F x y ^ 2 = 1) ∧
@@ -342,7 +341,7 @@ theorem isAltercommutative_of_euclidean (F2 : ∀ x y, F x y ^ 2 = 1)
 
 /-- The commutativity factor of an altercommutative cochain with `F² = 1`, and the form that the
 alternative law then takes. -/
-theorem alternative_iff_of_isAltercommutative
+theorem alternative_iff_of_isAltercommutative [DecidableEq G]
     (sq : ∀ x : G, x * x = 1) (F2 : ∀ x y, F x y ^ 2 = 1) (hF : F.IsAltercommutative)
     (hd : ∀ x, x ≠ 1 → (F x x : R) = -1) :
     ((∀ a b : TwistedGroupAlgebra F, a * a * b = a * (a * b)) ∧
@@ -418,7 +417,6 @@ theorem alternative_iff_of_isAltercommutative
     have hl := leftAlternative_iff_basis.2 ⟨l1, l2⟩
     refine ⟨hl, ?_⟩
     -- the right law follows by applying the diagonal involution
-    have := Classical.decEq G
     let s : G → R := fun x => if x = 1 then 1 else -1
     have hs := isStrongInvolution_diag_of (F := F) s sq (if_pos rfl) (fun x hx => if_neg hx) hF
     intro p q
@@ -429,7 +427,7 @@ theorem alternative_iff_of_isAltercommutative
 composition algebra, then `x ↦ F(x, x) x` is a strong involution and `R_F[G]` is alternative.
 
 Cited result: arxiv-math-9802116v1#proposition:3.7 -/
-theorem alternative_of_euclidean (h2 : ∀ r : R, 2 * r = 0 → r = 0) (sq : ∀ x : G, x * x = 1)
+theorem alternative_of_euclidean [DecidableEq G] (h2 : ∀ r : R, 2 * r = 0 → r = 0) (sq : ∀ x : G, x * x = 1)
     (h : ∀ a b, normForm F (fun _ => 1) (a * b) = normForm F (fun _ => 1) a *
       normForm F (fun _ => 1) b) :
     IsStrongInvolution (diag F fun x => F x x) ∧
@@ -444,7 +442,7 @@ theorem alternative_of_euclidean (h2 : ∀ r : R, 2 * r = 0 → r = 0) (sq : ∀
 a composition algebra `R_F[G]` for the Euclidean norm is simple.
 
 Cited result: arxiv-math-9802116v1#proposition:3.7 -/
-theorem isSimpleRing_of_euclidean (hR : IsField R) (h2 : (2 : R) ≠ 0) (hG : (Nat.card G : R) ≠ 2)
+theorem isSimpleRing_of_euclidean [DecidableEq G] (hR : IsField R) (h2 : (2 : R) ≠ 0) (hG : (Nat.card G : R) ≠ 2)
     (sq : ∀ x : G, x * x = 1)
     (h : ∀ a b, normForm F (fun _ => 1) (a * b) = normForm F (fun _ => 1) a *
       normForm F (fun _ => 1) b) : IsSimpleRing (TwistedGroupAlgebra F) := by
@@ -457,7 +455,7 @@ theorem isSimpleRing_of_euclidean (hR : IsField R) (h2 : (2 : R) ≠ 0) (hG : (N
 then `R_F[G]` is alternative if and only if it is a composition algebra for the Euclidean norm.
 
 Cited result: arxiv-math-9802116v1#corollary:3.8 -/
-theorem alternative_iff_euclidean [Nontrivial R] (h2 : ∀ r : R, 2 * r = 0 → r = 0)
+theorem alternative_iff_euclidean [DecidableEq G] [Nontrivial R] (h2 : ∀ r : R, 2 * r = 0 → r = 0)
     (hs : IsStrongInvolution (diag F fun x => (F x x : R))) (F2 : ∀ x y, F x y ^ 2 = 1) :
     ((∀ a b : TwistedGroupAlgebra F, a * a * b = a * (a * b)) ∧
       ∀ a b : TwistedGroupAlgebra F, a * b * b = a * (b * b)) ↔
@@ -491,7 +489,7 @@ theorem mul_diag_eq_normForm [Nontrivial R] (s : G → R) (h : IsStrongInvolutio
 `F(x, xz) F(y, yz) F(z, z) s(z) + F(x, yz) F(y, xz) F(xyz, xyz) s(xyz) = 0` for all `z` and `x ≠ y`.
 
 Cited result: arxiv-math-9802116v1#proposition:3.9 -/
-theorem mul_diag_mul_iff [Nontrivial R] (h2 : ∀ r : R, 2 * r = 0 → r = 0) (s : G → R)
+theorem mul_diag_mul_iff [DecidableEq G] [Nontrivial R] (h2 : ∀ r : R, 2 * r = 0 → r = 0) (s : G → R)
     (h : IsStrongInvolution (diag F s)) :
     (∀ a b : TwistedGroupAlgebra F,
       a * b * diag F s (a * b) = a * diag F s a * (b * diag F s b)) ↔

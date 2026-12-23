@@ -650,13 +650,15 @@
    "block_id": "prop-sec-006-03",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-006-03",
    "claim_id": "arxiv-math-9802116v1#proposition:5.5",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean:diagSign_zmod",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean:diagSign_isSimpleRing",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean:diagSign_not_assoc"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every group with an element y such that y^2 and y^3 are not 1, over a field with 2 not 0.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -679,13 +681,11 @@
    "block_id": "prop-sec-007-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-01",
    "claim_id": "arxiv-math-9802116v1#proposition:6.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -708,13 +708,11 @@
    "block_id": "prop-sec-007-02",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-02",
    "claim_id": "arxiv-math-9802116v1#proposition:6.2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -739,13 +737,11 @@
    "block_id": "prop-sec-007-03",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-03",
    "claim_id": "arxiv-math-9802116v1#proposition:6.3",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -768,13 +764,11 @@
    "block_id": "prop-sec-007-04",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-04",
    "claim_id": "arxiv-math-9802116v1#proposition:6.4",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -797,13 +791,11 @@
    "block_id": "prop-sec-007-05",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-05",
    "claim_id": "arxiv-math-9802116v1#proposition:6.5",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
@@ -826,13 +818,11 @@
    "block_id": "cor-sec-007-06",
    "block_iri": "library/arxiv-math-9802116v1/blocks/cor-sec-007-06",
    "claim_id": "arxiv-math-9802116v1#corollary:6.6",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "example",
@@ -877,13 +867,11 @@
    "block_id": "prop-sec-007-08",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-007-08",
    "claim_id": "arxiv-math-9802116v1#proposition:6.8",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -906,13 +894,11 @@
    "block_id": "prop-sec-008-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-008-01",
    "claim_id": "arxiv-math-9802116v1#proposition:7.2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -935,13 +921,11 @@
    "block_id": "prop-sec-008-02",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-008-02",
    "claim_id": "arxiv-math-9802116v1#proposition:7.3",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   }
  ]
 }
