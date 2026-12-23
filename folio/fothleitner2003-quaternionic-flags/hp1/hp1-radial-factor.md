@@ -32,4 +32,4 @@ $$
 
 At the South pole $v=0$ it is $-2$. Dividing by this value gives $\aleph/\chi=\frac{1+3\rho^4}{(1+\rho^2)^3}$, as in Proposition 4.2. $\square$
 
-Lean: `FothLeitner2003.HP1.prop_4_2` proves this for every $v\in\mathbb{H}$, and `alephR_kv` gives the coefficient. The formula for $\chi$ in the coordinates $\rho,\theta_1,\theta_2,\theta_3$ is not in Lean.
+Lean: `FothLeitner2003.HP1.prop_4_2` proves this for every $v\in\mathbb{H}$, and over any commutative ring $K$ in place of $\mathbb{R}$, for $v$ in the quaternions over $K$ with $r\in K$ such that $r^2(1+|v|^2)=1$; and `alephR_kv` gives the coefficient. The formula for $\chi$ in the coordinates $\rho,\theta_1,\theta_2,\theta_3$ is not in Lean.

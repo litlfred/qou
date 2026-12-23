@@ -3,8 +3,8 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:skein-generation",
   title: "Proof of Skein generation",
-  uses: ["prop:skein-generation"],
-  cites: ["birman1974", "lickorish1997"],
+  uses: ["prop:skein-generation", "prop:alexander-theorem", "prop:markov-theorem"],
+  cites: ["lickorish1997"],
   authorNotes: [
     {
       kind: "note",
