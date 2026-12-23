@@ -3306,8 +3306,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"Constituent moment $\\sum_i e_i\\sigma_z^{{(i)}}$ on the spin-up $q$-CG proton: $(1+3G)/(1-3G)$, $G = 3 - 4/[3]_{{q_0}}$ | "
             f"`{_fmt_fixed(mu_pred, 5)}` | `{_fmt_fixed(mu_exp, 7)} ± {_fmt_sci(mu_unc, 1)}` | "
             f"`{_fmt_rel_human(mu_rel)}` | `{_fmt_ppq(mu_rel)}` | `{_fmt_fixed(mu_pull, 0, signed=True)}σ` | "
-            f"{_st('mu_p_mu_n')}: on `SharedSpinIsospinElement` (`QOU.StandardModel.NucleonMagneticMoment`, no instance) "
-            f"and on the spin-up member of the $q$-CG doublet; shares $G$ with $g_A$, and the two rows need "
+            f"{_st('mu_p_mu_n')}: on the undeformed one-body operator of [the constituent magnetic moment](folio/quantum-observable-universe/eightfold-way/constituent-magnetic-moment.md), "
+            f"whose neutron element is $-G$ (`twoSector_reads_one_G`), and on the spin-up member of the $q$-CG doublet; "
+            f"not on `conj:shared-spin-isospin-element`, whose neutron element is $-q^2G$. This row and $g_A$ need "
             f"$G = {_fmt_fixed(mu_G_mu, 5)}$ vs ${_fmt_fixed(mu_G_A, 5)}$ (`both_close_iff`), so they cannot both close on one $G$; "
             f"classical $-3/2$ gives `{_fmt_rel_human(mu_cl_rel)}` (`computations/probes/magnetic_moment_definition/`) |"
         ),

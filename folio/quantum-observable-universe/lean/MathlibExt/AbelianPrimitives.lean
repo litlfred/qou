@@ -13,9 +13,9 @@ For an abelian group `A` and `m ≥ 2`, every primitive class in `H_m(A; ℚ)` i
 * `groupHomology.eq_zero_of_bijective_int`: `ℤ` has no homology in degrees `≥ 2` (Wang sequence).
 * `groupHomology.exists_eq_smul_one`: `H_0(G; k)` is spanned by the unit class.
 * `KTheory.homologyMap_pow_primitive`: `x ↦ x ^ j` multiplies a primitive class by `j`.
-* `KTheory.Scales.freeAb`: on `H_m(ℤ^r; k)`, `k` semisimple, `x ↦ x ^ j` is multiplication by
+* `KTheory.Scales.freeAb`: on `H_m(ℤ^r; k)`, for `k` over which chains split, `x ↦ x ^ j` is multiplication by
   `j ^ m` (Künneth).
-* `KTheory.primitive_eq_zero`: for an abelian group `A`, `m ≥ 2` and `k` a semisimple
+* `KTheory.primitive_eq_zero`: for an abelian group `A`, `m ≥ 2` and `k` a commutative
   `ℚ`-algebra, every primitive class of `H_m(A; k)` is zero.  The proof uses the structure theorem
   for finitely generated abelian groups and no computation of `H_*(A; k)`.
 
@@ -236,11 +236,11 @@ theorem Scales.int {k : Type} [CommRing k] : Scales k (Multiplicative ℤ) := by
     rw [groupHomology.eq_zero_of_bijective_int (MonoidHom.id _) Function.bijective_id z, map_zero,
       smul_zero]
 
-/-- **Products scale** (Künneth): over a semisimple ring, if `G` and `H` scale, so does `G × H`.
+/-- **Products scale** (Künneth): if the chains over `k` split and `G` and `H` scale, so does `G × H`.
 Every class of `H_n(G × H)` is a sum of cross products `x × y` of degrees `p + q = n`, and the
 power map of `G × H` is the product of the power maps, so it multiplies `x × y` by
 `j ^ p · j ^ q = j ^ n`. -/
-theorem Scales.prod [IsSemisimpleRing k] {G H : Type u} [CommGroup G] [CommGroup H]
+theorem Scales.prod [SSet.SplitChains k] {G H : Type u} [CommGroup G] [CommGroup H]
     (hG : Scales k G) (hH : Scales k H) : Scales k (G × H) := by
   intro j n y
   obtain ⟨x, rfl⟩ := (groupHomology.kunneth_bijective (k := k) (G := G) (H := H) n).2 y
@@ -270,18 +270,18 @@ def consMulEquiv (r : ℕ) : Multiplicative ℤ × FreeAb r ≃* FreeAb (r + 1) 
   { Fin.consEquiv (fun _ => Multiplicative ℤ) with
     map_mul' := fun x y => funext (Fin.cases rfl (by simp)) }
 
-/-- **Free abelian groups scale**, over any semisimple ring. -/
-theorem Scales.freeAb {k : Type} [CommRing k] [IsSemisimpleRing k] (r : ℕ) :
+/-- **Free abelian groups scale**, if the chains over `k` split. -/
+theorem Scales.freeAb {k : Type} [CommRing k] [SSet.SplitChains k] (r : ℕ) :
     Scales k (FreeAb r) := by
   induction r with
   | zero => exact Scales.of_subsingleton
   | succ r ih => exact (Scales.int.prod ih).of_mulEquiv (consMulEquiv r)
 
 /-- **Primitive classes of a finitely generated abelian group vanish in degrees `≥ 2`**, over a
-semisimple `ℚ`-algebra.  By the structure theorem `A ≅ ℤ^r × T` with `T` finite; for `N` the product
+commutative `ℚ`-algebra.  By the structure theorem `A ≅ ℤ^r × T` with `T` finite; for `N` the product
 of the orders of the cyclic factors of `T` and `E = 2 N`, the `E`-th power map of `A` factors as
 `A → ℤ^r → A` (projection, then `E`-th power and inclusion), and `ℤ^r` scales. -/
-theorem primitive_eq_zero_of_fg {k : Type} [CommRing k] [IsSemisimpleRing k] [Algebra ℚ k]
+theorem primitive_eq_zero_of_fg {k : Type} [CommRing k] [Algebra ℚ k]
     {A : Type} [CommGroup A] [Group.FG A] {m : ℕ} (hm : 2 ≤ m)
     {y : groupHomology (Rep.trivial k A k) m} (hy : y ∈ primitiveHomology k A m) : y = 0 := by
   haveI : AddGroup.FG (Additive A) := GroupFG.iff_add_fg.1 inferInstance
@@ -314,10 +314,10 @@ theorem primitive_eq_zero_of_fg {k : Type} [CommRing k] [IsSemisimpleRing k] [Al
     rw [← h2, ← Prod.smul_mk, ← map_nsmul, AddEquiv.symm_apply_apply]
     rfl
 
-/-- **Primitive classes of an abelian group vanish in degrees `≥ 2`**, over a semisimple
+/-- **Primitive classes of an abelian group vanish in degrees `≥ 2`**, over a commutative
 `ℚ`-algebra such as `ℚ`.  A primitive class comes from a primitive class of a finitely generated
 subgroup. -/
-theorem primitive_eq_zero {k : Type} [CommRing k] [IsSemisimpleRing k] [Algebra ℚ k]
+theorem primitive_eq_zero {k : Type} [CommRing k] [Algebra ℚ k]
     {A : Type} [CommGroup A] {m : ℕ} (hm : 2 ≤ m)
     {y : groupHomology (Rep.trivial k A k) m} (hy : y ∈ primitiveHomology k A m) : y = 0 := by
   have hS : Directed (· ≤ ·) fun s : {s : Set A // s.Finite} => Subgroup.closure s.1 :=
@@ -333,10 +333,10 @@ theorem primitive_eq_zero {k : Type} [CommRing k] [IsSemisimpleRing k] [Algebra 
 
 /-- **Twisting by an abelian group does not move primitive classes.**  Let `d : G → U` be a
 homomorphism to an abelian group and `m ≥ 2`.  For a primitive class `x` of `H_m(G; k)`, `k` a
-semisimple `ℚ`-algebra, the homomorphism `g ↦ (g, d g)` sends `x` where `g ↦ (g, 1)` does:
+commutative `ℚ`-algebra, the homomorphism `g ↦ (g, d g)` sends `x` where `g ↦ (g, 1)` does:
 `(g, d g)` is `(id × d)` of the diagonal, the diagonal sends `x` to `inl x + inr x`, and `d_* x`
 is a primitive class of `U`, so zero. -/
-theorem homologyMap_prod_primitive {k : Type} [CommRing k] [IsSemisimpleRing k] [Algebra ℚ k]
+theorem homologyMap_prod_primitive {k : Type} [CommRing k] [Algebra ℚ k]
     {G U : Type} [Group G] [CommGroup U] (d : G →* U) {m : ℕ} (hm : 2 ≤ m)
     {x : groupHomology (Rep.trivial k G k) m} (hx : x ∈ primitiveHomology k G m) :
     homologyMap k ((MonoidHom.id G).prod d) m x = homologyMap k (MonoidHom.inl G U) m x := by
@@ -354,7 +354,7 @@ theorem homologyMap_prod_primitive {k : Type} [CommRing k] [IsSemisimpleRing k] 
 
 /-- The form used for block matrices: if `Ψ : G × U → H` is a homomorphism, `g ↦ Ψ (g, d g)` and
 `g ↦ Ψ (g, 1)` agree on primitive classes of degree `≥ 2`. -/
-theorem homologyMap_twist_primitive {k : Type} [CommRing k] [IsSemisimpleRing k] [Algebra ℚ k]
+theorem homologyMap_twist_primitive {k : Type} [CommRing k] [Algebra ℚ k]
     {G U H : Type} [Group G] [CommGroup U] [Group H] (Ψ : G × U →* H) (d : G →* U) {m : ℕ}
     (hm : 2 ≤ m) {x : groupHomology (Rep.trivial k G k) m}
     (hx : x ∈ primitiveHomology k G m) :

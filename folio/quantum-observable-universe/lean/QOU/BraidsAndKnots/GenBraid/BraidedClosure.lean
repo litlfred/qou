@@ -148,8 +148,8 @@ theorem exists_braided_closureLink :
       (by simpa using hsep 1 ⟨zero_le_one, le_rfl⟩)
       (by simpa using hD 1 ⟨zero_le_one, le_rfl⟩)).exists_link
     refine ⟨A, ?_, hbr hA, hA⟩
-    exact LevelClosure.deltaEquiv_mix hK' (geomBraid w).x_strictMono (geomBraid w).x_zero
-      (geomBraid w).perm h0₀ h0₁ hl₀ hl₁ (geomBraid w).pos_fst_le hy₁ hlv hlam hsep hD hL hA
+    exact (LevelClosure.mix hK' (geomBraid w).x_strictMono (geomBraid w).x_zero
+      (geomBraid w).perm h0₀ h0₁ hl₀ hl₁ (geomBraid w).pos_fst_le hy₁ hlv hlam hsep hD hL hA).1
 
 end GeomBraid
 

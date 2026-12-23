@@ -8,6 +8,6 @@ $$
 
 1. *The $\alpha_{\mathrm{EM}}$ kernel $H(q) = [2]_q \,(1 - h^2 \alpha)$, with $h = q - q^{-1}$ and $\alpha$ independent of $q$, is bar-even.*
 2. *The N=2 factor $1 - u^2 = 1 - b^2 \hbar_q^4$ is not bar-even: under $q \mapsto q^{-1}$ it changes by $-\,b^2 \hbar_q^4 (q^4 - 1)$, which is non-zero for $q^4 \neq 1$, $q \neq 1$.*
-3. *The N=2 factor is not even in $t := q - 1$ either: $\hbar_q^4 = t^4 - 4t^5 + O(t^6)$.*
+3. *The N=2 factor is not even in $t := q - 1$ either: $\hbar_q^4 = t^4 - 4t^5 + t^6\,\dfrac{10 + 20t + 15t^2 + 4t^3}{(1+t)^4}$ exactly.*
 
 The aether variable $u$ has a double zero at $q = 1$. Bar-evenness is the property under which an expansion in integer powers of $u$ is expected to avoid a $\sqrt{u}$ branch; items 2 and 3 record that the N=2 factor of the $\mathfrak{Q}_\beta$ ladder does not have it, in either reading.

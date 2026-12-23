@@ -54,25 +54,25 @@ theorem kzSymCorner_eq_pBlocks (c κ : ℂ)
     ∃ U : (MatN 2 (len m k))ˣ,
       (∀ j : Fin m, (U : MatN 2 (len m k)) *
           (Complex.exp (2 * κ * (Real.pi * Complex.I) * c) ^ ((k + 1) ^ 2) •
-            ((kzBraidRepBlock (blockPermRep 2 m k) c κ (σ j) : (MatN 2 (len m k))ˣ) :
+            ((kzBraidRepBlock (blockPermRep ℂ 2 m k) c κ (σ j) : (MatN 2 (len m k))ˣ) :
               MatN 2 (len m k))) =
         ((jimboBraid (d := 2) (mul_inv_cancel₀ (qC_ne_zero κ)) (len m k) (blockCrossing k j) :
           (MatN 2 (len m k))ˣ) : MatN 2 (len m k)) * U) ∧
       (∀ (a : Fin (m + 1)) (i : Fin k), (U : MatN 2 (len m k)) *
           (Complex.exp (2 * κ * (Real.pi * Complex.I) * c) •
-            ((kzBraidRepOf (innerRes_fourT (permResid_pairFourT (blockPermRep 2 m k) c) a) κ
-              (innerRes_equivariant (permResid_equivariant (blockPermRep 2 m k) c) a) (σ i) :
+            ((kzBraidRepOf (innerRes_fourT (permResid_pairFourT (blockPermRep ℂ 2 m k) c) a) κ
+              (innerRes_equivariant (permResid_equivariant (blockPermRep ℂ 2 m k) c) a) (σ i) :
               (MatN 2 (len m k))ˣ) : MatN 2 (len m k))) =
         strandBraid (d := 2) (qC κ) (qC κ)⁻¹ ⟨(k + 1) * a + i, inBlock_lt a i⟩ * U) ∧
       toEnd ℂ (ColorConfig (len m k) 2) ((U : MatN 2 (len m k)) *
-          innerSymNorm (blockPermRep 2 m k) (algebraMap ℂ (MatN 2 (len m k)) w) *
+          innerSymNorm (blockPermRep ℂ 2 m k) (algebraMap ℂ (MatN 2 (len m k)) w) *
           ((U⁻¹ : (MatN 2 (len m k))ˣ) : MatN 2 (len m k))) =
         pBlocks (qC κ + (qC κ)⁻¹) (cupTL (n := len m k) (qC κ) (qC κ)⁻¹) k (m + 1) := by
   obtain ⟨U, hblk, hin⟩ := kzBlock_conj_cabledJimbo (d := 2) (m := m) (k := k) c κ hκ
   refine ⟨U, hblk, hin, ?_⟩
   set q := qC κ with hqdef
   have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ (qC_ne_zero κ)
-  set ρ := blockPermRep 2 m k
+  set ρ := blockPermRep ℂ 2 m k
   set e := innerSymNorm ρ (algebraMap ℂ (MatN 2 (len m k)) w) with hedef
   set Uu : MatN 2 (len m k) := (U : MatN 2 (len m k))
   set Ui : MatN 2 (len m k) := ((U⁻¹ : (MatN 2 (len m k))ˣ) : MatN 2 (len m k))

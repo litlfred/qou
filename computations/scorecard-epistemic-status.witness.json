@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-23T14:37:04.128969+00:00",
-  "commitSha": "b8af4a442c6e575f8549f0af1de1111d52c95f17",
+  "computedAt": "2026-12-23T16:29:55.085175+00:00",
+  "commitSha": "779d5c1a70f5d868736ec2e863b5a43fa98de613",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 78,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "bc83b5c4d1d3",
-  "scriptCommitSha": "8b30e1d7d3f43b26170b91dd0bb9084c9d8951eb",
+  "scriptHash": "15e4c70f3c3b",
+  "scriptCommitSha": "d78fdba89303270f5ac51a459fe66d00773f7345",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1861,17 +1861,11 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
-        "basis_excerpt": "class SharedSpinIsospinElement",
-        "gloss": "constituent moment ratio (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q_0}; no fitted parameter, conditional on SharedSpinIsospinElement (no instance); shares G with g_A, and both_close_iff shows one G cannot close both rows",
-        "conjectures": [
-          {
-            "label": "conj:shared-spin-isospin-element",
-            "md": "folio/quantum-observable-universe/eightfold-way/shared-spin-isospin-element.md",
-            "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedSpinIsospinElement",
-            "title": "One spin-isospin element for the magnetic and axial channels"
-          }
-        ],
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonTwoSectorState.lean",
+        "basis_excerpt": "theorem twoSector_reads_one_G",
+        "gloss": "constituent moment ratio (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q_0}; no fitted parameter, conditional on reading the magnetic current as the undeformed one-body operator sum_i e_i sigma_z (def:constituent-magnetic-moment), whose neutron element is -G; not on conj:shared-spin-isospin-element, whose neutron element is -q^2 G [owner 2026-12-23]; both_close_iff shows one G cannot close this row and the axial row",
+        "conjectures": [],
+        "conjecture_missing": "reading the magnetic current as the undeformed one-body operator of def:constituent-magnetic-moment",
         "depends_on": [
           {
             "row": "g_a_zero",
@@ -2478,6 +2472,7 @@
     "conditional_without_paper_conjecture": [
       "m_tau_over_m_e",
       "charge_Q",
+      "mu_p_mu_n",
       "bbn_mass5_gap",
       "bbn_mass8_gap",
       "fusion_li6_sign",
