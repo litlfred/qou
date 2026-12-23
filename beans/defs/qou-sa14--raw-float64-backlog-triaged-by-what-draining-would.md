@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-12-23T08:01:00Z
+updated_at: 2026-12-23T09:00:00Z
 parent: qou-9nnz
 ---
 
@@ -174,3 +174,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 - **2026-12-23T07:13:00Z (antigravity swarm):** Batch 11 Ready PR **`#18048`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch11-postmerge-2026-12-23`, head `2c64306f0caa`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 161 open PRs): **14/14 post-merge unblocked ordinary-scalar witnesses cleared to `0` raw float64 fields (`-350` fields; repo total `9,496 -> 9,146`)**, zero float64 stringification.
 
 - **2026-12-23T08:01:00Z (antigravity swarm):** Batch 12 Ready PR **`#18130`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch12-al-qbeta-2026-12-23`, head `85c65947f492`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 210 open PRs): **13/13 ordinary-scalar witnesses cleared to `0` raw float64 fields (`-49` fields; repo total `476 -> 463` witnesses / `9,251 -> 9,202` fields)**, exhausting 100% of fast/moderate (`<=30s`) clean open-PR-free scalar producers across `qbeta/`, `probes/[a-l]*`, and root `[a-l]*.py`.
+
+- **2026-12-23T09:00:00Z (antigravity swarm):** Batch 13 Ready PR **`#18165`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch13-mz-subfolders-2026-12-23`, head `ce3256687`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 166 open PRs): **12/12 ordinary-scalar witnesses cleared to `0` raw float64 fields (`-59` fields)**, exhausting 100% of fast/moderate (`<=45s`) clean `f64_into_mpmath_audit`-free open-PR-free scalar producers across `probes/[m-z]*`, root `[m-z]*.py`, and non-`qbeta`/non-`probes` subfolders.
