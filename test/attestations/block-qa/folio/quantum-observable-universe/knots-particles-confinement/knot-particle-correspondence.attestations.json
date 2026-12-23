@@ -266,6 +266,23 @@
         "reviewed_at": "2026-12-14T21:14:41.704Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only changes (lines 1, 9): 'cited, with Lean statements pending' became 'cited', and '(cited; Lean statement pending)' became '(cited)'; pending status moved to .ts. The statement still says 'Granting two inputs that are cited', so the hypotheses of QOU.Braiding.knot_particle_correspondence (knot-particle-correspondence.lean), which takes them as hypotheses, are stated exactly. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "19ce02039318",
+          "ts": "1604b7a14a60",
+          "lean": "5b0992419cf9"
+        },
+        "result": "pass",
+        "evidence": "Narrative: There are floor(n/2) + 1 two-row partitions of n, and no map from them onto an infinite set is surjective. By the linked duality they label the summands of the n-th tensor power of V. Granting the cited fact that closures of n-strand braids give infinitely many link types for n >= 2, no map from summands to link types is surjective. Lean: knot_particle_correspondence: the set of pairs (a,b) with a + b = n and b <= a has n/2 + 1 elements (integer division), and for every infinite type K no map from this set to K is surjective. The changed sentence now names the input that is not formalised, the one on link types, and this is accurate. The previous verdict stands.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1082,6 +1099,25 @@
         "reviewed_at": "2026-08-15T11:10:06.426Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full-block read; no instance of this construction found."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "19ce02039318",
+          "ts": "1604b7a14a60",
+          "lean": "5b0992419cf9"
+        },
+        "result": "pass",
+        "evidence": "Narrative: There are floor(n/2) + 1 two-row partitions of n, and no map from them onto an infinite set is surjective. By the linked duality they label the summands of the n-th tensor power of V. Granting the cited fact that closures of n-strand braids give infinitely many link types for n >= 2, no map from summands to link types is surjective. Lean: knot_particle_correspondence: the set of pairs (a,b) with a + b = n and b <= a has n/2 + 1 elements (integer division), and for every infinite type K no map from this set to K is surjective. The changed sentence now names the input that is not formalised, the one on link types, and this is accurate. The previous verdict stands.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

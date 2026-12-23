@@ -232,6 +232,23 @@
         "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
         "evidence": "lean.ref shell_schur_weyl_self_duality (shell-schur-weyl-self-duality.lean:149) proves hash sigma_i = (q-qi) - sigma_i, hash.comp hash = id (hash built by Hecke.lift from hashGen_quadratic/braid/commute, l.80; hashEquiv l.99), and for any linearly independent finite family e with involution star and hypothesis '_hcited : forall l, hash (e l) = e (star l)', 'hash (sum x l • e l) = sum x l • e l <-> forall l, x l = x (star l)'. .md now states #(e_lambda)=e_lambda* as a hypothesis and labels it cited; linear independence of orthogonal idempotents is proved (l.109). Lean generalises (any K, any finite index with involution; h-sigma form, equal to -sigma^-1 when q*qi=1, argued in prose). Narrative proof explains. Compiled: pass, sorry-free.",
         "notes": "Lean does not state h - sigma_i = -sigma_i^{-1}; it is a one-line remark in the proof under q*qi=1."
+      },
+      {
+        "field_hash": {
+          "md": "e03620761fee",
+          "ts": "b5195312842d",
+          "lean": "1df1f8afc5da"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over a commutative ring, s_i -> h - s_i = -1/s_i extends to an involutive automorphism # of H_n. Over a field with q nonzero and not a root of unity, # sends the central idempotent of l to that of the conjugate partition, and a combination of these idempotents is fixed by # exactly when its coefficients agree on conjugate partitions. Lean: shell_schur_weyl_self_duality: over any commutative ring the algebra map # has the stated values on generators and # composed with itself is the identity. Over any field, q nonzero and not a root of unity, for every n: # of the central idempotent of a partition of n + 1 is that of its conjugate, and the combination is fixed iff x_l = x_{l*} for all l. The clauses and hypotheses match for every strand number, and no step is assumed. The proof is correct: # inverts the Jucys-Murphy elements, so it negates contents and transposes tableaux; linear independence follows from orthogonality and non-vanishing.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1038,6 +1055,25 @@
         "reviewed_at": "2026-08-15T21:31:03.223Z",
         "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
         "evidence": "Full-context read; prose parses aloud; noun chains within normal mathematical register."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e03620761fee",
+          "ts": "b5195312842d",
+          "lean": "1df1f8afc5da"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over a commutative ring, s_i -> h - s_i = -1/s_i extends to an involutive automorphism # of H_n. Over a field with q nonzero and not a root of unity, # sends the central idempotent of l to that of the conjugate partition, and a combination of these idempotents is fixed by # exactly when its coefficients agree on conjugate partitions. Lean: shell_schur_weyl_self_duality: over any commutative ring the algebra map # has the stated values on generators and # composed with itself is the identity. Over any field, q nonzero and not a root of unity, for every n: # of the central idempotent of a partition of n + 1 is that of its conjugate, and the combination is fixed iff x_l = x_{l*} for all l. The clauses and hypotheses match for every strand number, and no step is assumed. The proof is correct: # inverts the Jucys-Murphy elements, so it negates contents and transposes tableaux; linear independence follows from orthogonality and non-vanishing.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

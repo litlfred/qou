@@ -337,6 +337,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.Braiding.jonesMarkov_H3_conventionD (braids-and-knots/jones-markov-trace.lean:373) states, for H3(q) only in a 6-dim normal-form model, tr(1)=1, the trace property, and tr(x σ1^{±1}) = z^{(±)} tr(x) for x in H2 (v 2 = ... = v 5 = 0). The theorem claims for every n: existence AND uniqueness of tr_M on H_n(C,q), q not a root of unity, the block weights y_λ, vanishing exactly for ℓ(λ) ≥ 3, radical = ⊕ those blocks, H_n/rad ≅ TL_n with Catalan dimension, and Jones-polynomial invariance. Lean is the n = 3 existence special case (trM_mulNF_c3Anti_eq_zero adds only the λ=(1^3) radical line at n=3); the .ts authorNote itself says general-n existence and uniqueness remain external.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "964c5ab872c5",
+          "ts": "656c191e0d33",
+          "lean": "8f66347a4b6a"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For complex q, nonzero and not a root of unity, there is exactly one normalised trace on the Hecke tower with Markov parameter z = q^3/(q^2+1). On the block of a partition l of n it is s_l(q,1/q)/[2]^n times the character, and this weight is zero exactly when l has three or more rows. The blocks with three or more rows form the radical, the quotient is the Temperley-Lieb algebra through s_i -> q - e_i, and its dimension is the Catalan number C_n. On a braid with n strands and exponent sum w, the Jones polynomial of the closure at t = q^-2 is [2]^(n-1) q^(-2w) times the trace. Lean: jones_markov_trace_closure_complex, on n + 1 strands for every n: a Markov trace family with that z exists and every other one is equal to it; it is the sum over diagrams with n + 1 cells of schurTwo(q,1/q)/[2]^(n+1) times the trace of the seminormal representation; the coefficient is zero if there is a third row and a unit if not; the radical is the set of elements acting as zero on all blocks with at most two rows; a surjection onto the Temperley-Lieb algebra sends s_i to q - e_i, has the radical as kernel, and the target has rank catalan(n+1); a function of link diagrams with the Jones properties exists; and every such function is [2]^m q^(-2w) times the trace on closed braids with m + 1 strands. The formula added to the statement is the coefficient in the theorem, with the strand number shifted by one, and schurTwo is defined as the sum over fillings with two letters. The proof derives the same formula; the branching identity, the two diagonal-entry identities, the partial trace, the skein substitution and both stabilisation factors were checked by hand, and the weights were checked exactly for n = 3. The hypotheses match and nothing is assumed. The source and all 273 project files it imports contain no sorry and no axiom; the module was not recompiled here.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1487,6 +1504,25 @@
         "reviewed_at": "2026-11-21T15:49:16.000Z",
         "reviewed_sha": "68ebfb21a05c58a51fa7d62fe1fa0fb5e4abbe6b",
         "evidence": "Full read of jones-markov-trace.md at 68ebfb21a05 (#8889 changed only the .ts cites: + jones1987, kimlee2018; both resolve, and Kim-Lee 2018 Prop. 2.9 states dim TL_n = C_n, matching the md's Catalan count 2, 5, 14, 42, 132, 429). Declarative theorem prose; one em-dash introducing the Catalan list; no reflex triple, pivot, warmth, superlative or unspeakable notation."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "964c5ab872c5",
+          "ts": "656c191e0d33",
+          "lean": "8f66347a4b6a"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For complex q, nonzero and not a root of unity, there is exactly one normalised trace on the Hecke tower with Markov parameter z = q^3/(q^2+1). On the block of a partition l of n it is s_l(q,1/q)/[2]^n times the character, and this weight is zero exactly when l has three or more rows. The blocks with three or more rows form the radical, the quotient is the Temperley-Lieb algebra through s_i -> q - e_i, and its dimension is the Catalan number C_n. On a braid with n strands and exponent sum w, the Jones polynomial of the closure at t = q^-2 is [2]^(n-1) q^(-2w) times the trace. Lean: jones_markov_trace_closure_complex, on n + 1 strands for every n: a Markov trace family with that z exists and every other one is equal to it; it is the sum over diagrams with n + 1 cells of schurTwo(q,1/q)/[2]^(n+1) times the trace of the seminormal representation; the coefficient is zero if there is a third row and a unit if not; the radical is the set of elements acting as zero on all blocks with at most two rows; a surjection onto the Temperley-Lieb algebra sends s_i to q - e_i, has the radical as kernel, and the target has rank catalan(n+1); a function of link diagrams with the Jones properties exists; and every such function is [2]^m q^(-2w) times the trace on closed braids with m + 1 strands. The formula added to the statement is the coefficient in the theorem, with the strand number shifted by one, and schurTwo is defined as the sum over fillings with two letters. The proof derives the same formula; the branching identity, the two diagonal-entry identities, the partial trace, the skein substitution and both stabilisation factors were checked by hand, and the weights were checked exactly for n = 3. The hypotheses match and nothing is assumed. The source and all 273 project files it imports contain no sorry and no axiom; the module was not recompiled here.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

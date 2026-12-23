@@ -126,6 +126,22 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "major",
         "evidence": "The lean.ref QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe (over R) proves (a) sum_i d_i * (s_i/Z) = 1 for arbitrary data with Z = sum d_j s_j != 0 and (b) some block has d_i y_i != 0, where the identity sum d_i y_i = 1 is the field ctx.normalization; it never mentions H_n, the Markov trace or partitions (the .ts caveat of 2026-11-29 says the same). The narrative proof argues tr_M = sum_lambda y_lambda chi^lambda and evaluates at 1. Closer Lean exists: mass-theory/y-lambda-recipe-from-partition.lean's plancherel_via_recipe (Field R, sum over partitionsOf n of hookDim * yLambdaRecipe = 1); with WenzlRecipeSpec (y_lambda is the Jones-Markov coefficient) it would match. Fix: repoint lean.ref to a capstone combining those two and say in the proof that the identity is the recipe normalisation plus the Wenzl identification."
+      },
+      {
+        "field_hash": {
+          "md": "17978af54d65",
+          "ts": "409fc1592f81"
+        },
+        "result": "pass",
+        "evidence": "Narrative: (1) On a split Hecke algebra over any commutative ring, a normalised trace is a weighted sum of block characters and the sum of d_l y_l is 1. (2) If every 1 - q^m is a unit, the Markov trace with z = q^3/(q^2+1) has weights s_l(q,1/q)/[2]^n over the partitions of n, with d_l = f^l. (3) The sum of f^l y_l is 1 whenever [2] is a unit. Lean: wedderburn_trace_identity, on n + 1 strands: the same three clauses, for any splitting into matrix blocks, for q + qi a unit, and for every 1 - q^m with m nonzero a unit. The sentence added to the proof closes the small gap named before: the image of the trace over the universal ring has the three defining properties, and these determine the trace by induction, because every element of H_(n+1) is a combination of elements x and x s_n y with x, y in H_n. The previous verdict stands.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -704,6 +720,24 @@
         "reviewed_at": "2026-08-22T06:38:29.750Z",
         "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
         "evidence": "Full read. Statement plus a cross-reference closer (false-positive class: bookkeeping)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "17978af54d65",
+          "ts": "409fc1592f81"
+        },
+        "result": "pass",
+        "evidence": "Narrative: (1) On a split Hecke algebra over any commutative ring, a normalised trace is a weighted sum of block characters and the sum of d_l y_l is 1. (2) If every 1 - q^m is a unit, the Markov trace with z = q^3/(q^2+1) has weights s_l(q,1/q)/[2]^n over the partitions of n, with d_l = f^l. (3) The sum of f^l y_l is 1 whenever [2] is a unit. Lean: wedderburn_trace_identity, on n + 1 strands: the same three clauses, for any splitting into matrix blocks, for q + qi a unit, and for every 1 - q^m with m nonzero a unit. The sentence added to the proof closes the small gap named before: the image of the trace over the universal ring has the three defining properties, and these determine the trace by induction, because every element of H_(n+1) is a combination of elements x and x s_n y with x, y in H_n. The previous verdict stands.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

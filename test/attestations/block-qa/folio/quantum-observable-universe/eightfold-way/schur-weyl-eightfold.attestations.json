@@ -257,6 +257,40 @@
         "reviewed_at": "2026-12-17T02:17:07.272Z",
         "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
         "notes": "Re-review after jargon purge (#15325): .md:97,121 replaced 'scope-(b) exclusion' with 'structural exclusion' and dropped dangling tag '(T3b)'. Scoped statement, proof, and MathlibExt/RowCapObstruction.lean (weyl_dim_alt_eq_zero_iff, schur_weyl_cube_split_two_three, decuplet_forces_three, singlet_forces_three) are unchanged; agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "bad79e66490f",
+          "ts": "f470fbfafc3c"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Conditional on dim V = 3, on the linked duality and on the cited hook-content formula, the decuplet, octet and singlet are the partners of H_3(q). Proved here: binom(N,3) = 0 exactly when N < 3, and N^3 = binom(N+2,3) + 4 binom(N+1,3) + binom(N,3) for every N. Lean: row_cap_arithmetic: for every natural N, the alternating dimension is 0 iff N < 3, N^3 is the sum of the symmetric, twice the mixed and the alternating dimensions, and the values are 4, 2, 0 at N = 2 and 10, 8, 1 at N = 3. The changed sentence is right: the linked statement is over the complex numbers and its formal proof is over any field. The changed Lean comment is also right, since the identity for all N is proved in the same file. The previous verdict stands.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "bad79e66490f",
+          "ts": "f470fbfafc3c"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Conditional on dim V = 3, on the linked duality and on the cited hook-content formula, the decuplet, octet and singlet are the partners of H_3(q). Proved here: binom(N,3) = 0 exactly when N < 3, and N^3 = binom(N+2,3) + 4 binom(N+1,3) + binom(N,3) for every N. Lean: row_cap_arithmetic: for every natural N, the alternating dimension is 0 iff N < 3, N^3 is the sum of the symmetric, twice the mixed and the alternating dimensions, and the values are 4, 2, 0 at N = 2 and 10, 8, 1 at N = 3. The changed sentence is right: the linked statement is over the complex numbers and its formal proof is over any field. The changed Lean comment is also right, since the identity for all N is proved in the same file. The previous verdict stands.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

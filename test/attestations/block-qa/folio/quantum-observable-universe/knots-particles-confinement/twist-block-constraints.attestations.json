@@ -61,6 +61,22 @@
         "reviewed_at": "2026-12-14T21:15:05.246Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only change (line 27): 'cited, not proved here' became 'cited' for the twist scalars q^6 and 1 of blocks (3), (2,1); 'Lean statement pending' moved to .ts. Item 4 (q^-6) is still identified as proved and the other two as cited; QOU.TwistBlockConstraints.twist_trace_constraint (lean/QOU/Confinement/TwistBlockConstraints.lean) unchanged. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "c62d3737036f",
+          "ts": "957a57fe6686"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For central orthogonal idempotents summing to 1 and T acting on block l by c_l: p(T) is the sum of p(c_l) e_l and P_l(T) = V_l e_l; the weighted trace of P_l(T) w is V_l y_l chi_l(w); over an ordered ring the sign of V_l y_l decides the direction of the equivalent inequality; and on H_3(q) the full twist acts on the q-antisymmetriser by q^-6. Lean: twist_block_constraints: the same four items in one conjunction, for any commutative ring and algebra with T e_i = c_i e_i and sum e_i = 1 (idempotency, orthogonality and linear characters where used); a linearly ordered ring for the sign equivalences; and for any pair with the H_3 relations and q*qi = 1, (ab)^3 times the antisymmetriser equals qi^6 times it. The items correspond one to one. The formal hypotheses are no stronger than those of the statement, since centrality of the idempotents is not needed. The proof is correct and gives the mechanism, one block at a time with Lagrange interpolation without division. The remarks after the proof are not claimed as part of the result and are correct for q not a root of unity.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -97,6 +113,22 @@
         "reviewed_at": "2026-12-14T18:17:29.071Z",
         "reviewed_sha": "feac17714c85da57b91f1899eaaede68e011b29b",
         "evidence": "Re-review at feac17714c8. TwistBlockConstraints.lean compiles with lean (lean-direct-env); no sorry/axiom. #print axioms: twist_trace_constraint, interp_twist, constraint_iff_twist_trace, constraint_iff_twist_trace_neg -> propext, Classical.choice, Quot.sound; fullTwist_mul_antisym -> propext, Quot.sound. New lemma is a real proof (neg_nonneg, neg_mul, mul_nonneg_iff_of_pos_left), hypotheses satisfiable (any k<0 in an ordered ring)."
+      },
+      {
+        "field_hash": {
+          "md": "c62d3737036f",
+          "ts": "957a57fe6686"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For central orthogonal idempotents summing to 1 and T acting on block l by c_l: p(T) is the sum of p(c_l) e_l and P_l(T) = V_l e_l; the weighted trace of P_l(T) w is V_l y_l chi_l(w); over an ordered ring the sign of V_l y_l decides the direction of the equivalent inequality; and on H_3(q) the full twist acts on the q-antisymmetriser by q^-6. Lean: twist_block_constraints: the same four items in one conjunction, for any commutative ring and algebra with T e_i = c_i e_i and sum e_i = 1 (idempotency, orthogonality and linear characters where used); a linearly ordered ring for the sign equivalences; and for any pair with the H_3 relations and q*qi = 1, (ab)^3 times the antisymmetriser equals qi^6 times it. The items correspond one to one. The formal hypotheses are no stronger than those of the statement, since centrality of the idempotents is not needed. The proof is correct and gives the mechanism, one block at a time with Lagrange interpolation without division. The remarks after the proof are not claimed as part of the result and are correct for q not a root of unity.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
