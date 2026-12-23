@@ -69,6 +69,7 @@ from pathlib import Path
 
 import sympy as sp
 import mpmath as mp
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 # Try to import precision util; fallback OK
 try:
@@ -118,9 +119,8 @@ def verify_p8():
 
 def compute_roots():
     """50-dps roots; classify as real/complex/on-unit-circle/root-of-unity."""
-    # Use mpmath.polyroots for high precision
-    coeffs_mp = [mp.mpf(c) for c in P8_coeffs_desc]
-    roots = mp.polyroots(coeffs_mp, maxsteps=500, extraprec=200)
+    # Exact algebraic roots of P_8 over Q (exact_algebraic, sdx8)
+    roots = all_roots_mp(P8_coeffs_desc)
 
     classified = []
     for r in roots:
