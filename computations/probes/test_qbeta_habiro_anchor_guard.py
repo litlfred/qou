@@ -69,7 +69,7 @@ def test_proton_value_under_a_muon_label_fires():
         _assert_anchor_matches_value(d)
 
 
-def test_truncated_five_digit_literal_fires():
+def test_short_five_digit_literal_fires():
     """1.10998 is 1277 ppb off -- the truncated-muon class (qou-8q0u)."""
     d = _pin()
     d["derived_50_digit"]["q"] = "1.10998"
