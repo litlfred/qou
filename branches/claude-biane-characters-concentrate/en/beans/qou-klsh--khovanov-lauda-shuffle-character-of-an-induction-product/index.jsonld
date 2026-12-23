@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-klsh--khovanov-lauda-shuffle-character-of-an-induction-product",
+  "dcterms:title": "Khovanov-Lauda 2009, Prop. 2.16 and Lemma 2.20: the character of an induction product is the quantum shuffle",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-22T23:56:00Z",
+  "dcterms:modified": "2026-12-23T00:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-klsh--khovanov-lauda-shuffle-character-of-an-induction-product.md"
+  },
+  "dcterms:description": "Owner direction, 2026-12-22 22:52Z, verbatim: \"There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories\"; and 21:59Z: \"No exceptions. Do everything as general as possible\".\n\n## Missing\nPR 17533 (bean qou-mmes, completed) defines the character of M o N in `CemeteryGroupInduction.lean` as the quantum shuffle of the characters; that the induction product of modules over the KLR algebra has this character is cited. Needs the KLR algebra by generators and relations, and its basis theorem.\n\nClaimed by thread \"Prove all temporarily approved results\", 2026-12-23.\n\nRegister: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread \"Prove all temporarily approved results\", session_01Qmmkt7CddvgCYLFbNcztr4."
+}

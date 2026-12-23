@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-eln4",
+  "dcterms:title": "Prove the cited electrical-network results in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T23:35:00Z",
+  "dcterms:modified": "2026-12-22T23:35:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-eln4--prove-the-cited-electrical-network-results.md"
+  },
+  "dcterms:description": "Issue #17776. Thread \"Complete the mass theory results, I–P\" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p).\n\nDoyle–Snell Theorem 1.4 (series, parallel), Foster 1924 Theorem 1 (reactance theorem), Kenyon–Wilson 2011 Theorem 1.1, arXiv 1103.3475 Proposition 2.2. All four are proved on the local branch claude/project-thread-e5cdx0-electrical, sorry-free with standard axioms; no PR until the owner answers a card.\n\n## Done when\nThe proofs are on main and the four library entries point at them."
+}

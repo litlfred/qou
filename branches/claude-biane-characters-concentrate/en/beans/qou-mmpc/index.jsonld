@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mmpc",
+  "dcterms:title": "Prove Milnor–Moore and Quillen's plus construction in Lean (part 7 of Borel, qou-g7f9)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-22T23:14:00Z",
+  "dcterms:modified": "2026-12-23T00:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-g7f9/",
+    "dcterms:identifier": "qou-g7f9",
+    "dcterms:title": "Formalise Borel's rank theorem in Lean (prop:borel-partial-resolution, provedIn borel1974)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mmpc--milnor-moore-and-the-plus-construction-in-lean.md"
+  },
+  "dcterms:description": "Part 7 of the list on qou-g7f9. Issue #17599.\n\n## Claimed\nSession https://claude.ai/code/session_01Qmmkt8Qr87Pu1VXUdRF7iM, project thread \"Prove Milnor–Moore and the plus construction\", branch `claude/project-thread-zdegiz`. Owner card before any math PR.\n\n## Definition agreed with the lead thread (2026-12-22)\nFor a perfect normal subgroup N of G: an acyclic group A with a homomorphism onto N, and BG⁺ = BG with the cone on BA glued on, along a mapping cylinder. K_n(R) = π_n(BGL(R)⁺) with N = E(R), n ≥ 1, R any ring.\n\n## Slices\n1. The logarithm of a comonoid map is primitive, in any braided preadditive monoidal category, without division. Proved on the branch: `MathlibExt/TruncatedLog.lean`, `MathlibExt/PrimitiveLogarithm.lean`. The local form (`isPrimitiveHom_comp_convLog`) is the one to use for coalgebras that are only locally conilpotent.\n2. The acyclic group A. Proved on the branch: `MathlibExt/FreeGroupHomology.lean` (H_n of a free group vanishes for n ≥ 2, any coefficients), `MathlibExt/GroupHomologyDirectedColimit.lean`, `MathlibExt/AcyclicCover.lean` (for every group P a functorial acyclic group whose image in P is the largest perfect subgroup). Stacked on PR #17747.\n3. The structure theorem: a conilpotent cocommutative Hopf algebra over a ℚ-algebra is the enveloping algebra of its primitives.\n4. The space BG⁺, π_1 = G/N, the homology isomorphism, the universal property; K_1 agrees with KTheory.KOne.\n5. The Künneth isomorphism for group homology, and K_n(R) ⊗ ℚ ≃ KTheory.RationalK R n, natural in R (rational Hurewicz for H-spaces).\n\n## State 2026-12-23\n- Slice 3 proved, on the branch `claude/project-thread-zdegiz` at d53a35c942 (main merged in, #17747 is merged): `MathlibExt/TruncatedExpLog.lean`, `ConvolutionAlgebra.lean`, `ColorBialgebra.lean`, `MilnorMoore.lean`. Any commutative ring containing ℚ, any commutation factor; corollaries `Bialgebra.lift_primitiveLie_bijective` and `GradedBialgebra.fromEnveloping_bijective`. No PBW, no flatness. No sorry; axioms propext, Classical.choice, Quot.sound.\n- Owner card asks about one PR for slices 1 to 3.\n- Slice 4a, definitions only, not pushed to the branch: `MathlibExt/PlusConstruction.lean` (BG, mapping cone, plusSpace, functoriality in the group, range of the acyclic cover of GL(R) is E(R), `KTheory.KGroupSucc`). Git bundle at /mnt/project-files/milnor-moore/slice4a.bundle, on top of d53a35c942.\n- Not proved: π_1 = G/N, the homology isomorphism, the universal property, K_1 agreement, functoriality in R, Künneth, the rational Hurewicz theorem for H-spaces.\n- Slice 4 needs van Kampen for the glued space and π_1(BG) = G; neither was found in the pinned Mathlib. An alternative to weigh with the lead thread: a simplicial-group model, where homotopy groups are homology of the Moore complex. It would change the agreed definition.\n\n## Agreed with the lead thread (2026-12-23)\n- The topological definition of K_n(R) stays the official one. A simplicial group may be used inside proofs only if the comparison is proved. If the topological route proves far more expensive at the rational Hurewicz step, stop and send the lead both lists of missing lemmas; changing the definition is the owner's decision, on a card.\n- The lead needs only the groups: K_n(R) functorial in R, and for n ≥ 1 a natural isomorphism K_n(R) ⊗ ℚ ≅ RationalK. Borel uses n ≥ 2, so K_1 agreement can come last.\n- For functoriality in R, use `mapUnits` and `kOneMap` from PR #17813. For π_1(BG) = G, try the covering EG → BG; lifting theory in the pinned Mathlib is unchecked.\n\n## Done when\nK_n(R) is defined as above and the isomorphism of slice 5 is a Lean theorem, with no sorry and no new axioms."
+}
