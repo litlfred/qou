@@ -1475,9 +1475,6 @@
    "field-class": 8,
    "field-tactic": 13
   },
-  "QOU/Core/ReebWorldlineSignature.lean": {
-   "field-class": 1
-  },
   "QOU/Core/TarskiSign.lean": {
    "field-class": 2,
    "field-tactic": 1
