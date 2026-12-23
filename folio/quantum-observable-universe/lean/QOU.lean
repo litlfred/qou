@@ -3495,6 +3495,7 @@ import BraidKnotOctonion.Topology.PL.GenBraid.WordBridge
 import BraidKnotOctonion.Topology.PL.GenBraid.Refine
 import QOU.BraidsAndKnots.GenBraid.InnerStab
 import QOU.BraidsAndKnots.GenBraid.MarkovHard
+import QOU.BraidsAndKnots.GenBraid.LinkTypes
 import QOU.BraidsAndKnots.GenBraid.Linear
 import QOU.BraidsAndKnots.GenBraid.Subdivide
 import QOU.BraidsAndKnots.GenBraid.Slab
@@ -5843,6 +5844,14 @@ import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
 import QOU.Transcendental.BraidKnotOctonion.Markov.ContinuousDataOf
 import QOU.Transcendental.BraidKnotOctonion.Markov.ConvexFree
 import QOU.Transcendental.BraidKnotOctonion.Markov.DeltaInductionSmall
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathAssembly
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathClass
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathDelta
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathDeltaGeom
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathFinal
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathMove
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathSame
+import QOU.Transcendental.BraidKnotOctonion.Markov.PathWord
 import QOU.Transcendental.BraidKnotOctonion.Markov.GoodInductionSmall
 import QOU.Transcendental.BraidKnotOctonion.Markov.GoodStepInduction
 import QOU.Transcendental.BraidKnotOctonion.Markov.NearOfContinuous
