@@ -41,7 +41,8 @@ Prop. 18 (f) and of the Galois symmetry are proved in `MathlibExt/BostConnesHeck
    `ℚ^cycl → ℚ̄` (equivalently into `ℂ`), and `Gal(ℚ^cycl/ℚ)` acts on both sides compatibly.
    The partition function is `ζ(β)`. Proved as `bostConnesThm5`, for states on the Hecke algebra
    itself; the C*-algebra version, with its time evolution, is `bostConnesThm5_cstar` in
-   `Theorem5Final.lean`. For `β > 1` the factors are of type `I_∞`
+   `Theorem5Final.lean`, and `bostConnes_reduced` in `Reduced.lean` identifies the C*-algebra with the
+   closure of the convolution operators on `ℓ²` of the cosets. For `β > 1` the factors are of type `I_∞`
    (`bostConnesThm5_typeOne`); type `III_1` for `β ≤ 1` is not treated.
 
 Nothing here uses `ℝ`, limits or a measured value.

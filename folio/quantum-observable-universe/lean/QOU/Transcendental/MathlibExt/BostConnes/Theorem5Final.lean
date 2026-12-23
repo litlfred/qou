@@ -8,8 +8,8 @@ The theorem for the C*-dynamical system (`bostConnesThm5_cstar`), and the type o
 (`bostConnesThm5_typeOne`). The type `III_1` of the factor for `β ≤ 1` is not treated.
 
 The C*-algebra here is the universal one, the completion of the Hecke algebra in all of its states. Bost and
-Connes take the reduced one, the closure of the convolution operators on `ℓ²(Γ₀\Γ)`; that the two agree is a
-theorem of Laca and Raeburn on semigroup crossed products, which is not used here.
+Connes take the reduced one, the closure of the convolution operators on `ℓ²(Γ₀\Γ)`. The two agree
+(`bostConnes_reduced` in `Reduced.lean`).
 
 The limits of the extreme states as `β → ∞`, with values of the rational
 Hecke algebra in the cyclotomic field, are in `ZeroTemperature.lean`.

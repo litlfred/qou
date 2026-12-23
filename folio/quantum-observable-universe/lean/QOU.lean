@@ -3537,6 +3537,13 @@ import QOU.Transcendental.MathlibExt.BostConnes.TypeOne
 import QOU.Transcendental.MathlibExt.BostConnes.GNSUnique
 import QOU.Transcendental.MathlibExt.BostConnes.Theorem5Final
 import QOU.Transcendental.MathlibExt.BostConnes.ZeroTemperature
+import QOU.Transcendental.MathlibExt.BostConnes.Torus
+import QOU.Transcendental.MathlibExt.BostConnes.TorusMean
+import QOU.Transcendental.MathlibExt.BostConnes.Mean
+import QOU.Transcendental.MathlibExt.BostConnes.Bounded
+import QOU.Transcendental.MathlibExt.BostConnes.Weighted
+import QOU.Transcendental.MathlibExt.BostConnes.Faithful
+import QOU.Transcendental.MathlibExt.BostConnes.Reduced
 import QOU.Transcendental.MathlibExt.BostConnes.Waves
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.BranchDataReflectionSum
 import QOU.Transcendental.BraidKnotOctonion.VolumeConjectureFigureEightBorromean

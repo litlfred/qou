@@ -29,7 +29,8 @@ variable {φ : H →ₗ[ℚ] ℂ} (B : HeckeBasis μ e)
 include B
 
 /-- Positivity on the squares `k̄ k`. -/
-theorem toPer_sq_nonneg (hφ : IsKMS μ e β φ) (k : Per) : 0 ≤ toPer e φ (cj' k * k) := by
+theorem toPer_sq_nonneg (hφ : ∀ (n : ℕ) (c : Fin n → ℂ) (x : Fin n → H),
+    0 ≤ ∑ i, ∑ j, conj (c i) * c j * φ (star (x i) * x j)) (k : Per) : 0 ≤ toPer e φ (cj' k * k) := by
   set s := (waveBasis.repr k).support
   let en := s.equivFin
   let γ : Fin s.card → QmodZ := fun i => en.symm i
@@ -47,10 +48,12 @@ theorem toPer_sq_nonneg (hφ : IsKMS μ e β φ) (k : Per) : 0 ≤ toPer e φ (c
       rw [B.rel.e_star, ← B.rel.e_add])
   rw [Finset.sum_singleton, one_mul, ← hk] at h2
   rw [← h2]
-  exact hφ.nonneg _ c fun i => e (γ i)
+  exact hφ _ c fun i => e (γ i)
 
-theorem isState_toPer (hφ : IsKMS μ e β φ) : IsState (toPer e φ) where
-  one := by rw [← wave_zero, toPer_wave, B.rel.e_zero, hφ.one]
+/-- A state of the Hecke algebra restricts to a state on the periodic functions. -/
+theorem isState_toPer' (h1 : φ 1 = 1) (hφ : ∀ (n : ℕ) (c : Fin n → ℂ) (x : Fin n → H),
+    0 ≤ ∑ i, ∑ j, conj (c i) * c j * φ (star (x i) * x j)) : IsState (toPer e φ) where
+  one := by rw [← wave_zero, toPer_wave, B.rel.e_zero, h1]
   nonneg h hh := by
     have h1 : h = cj' (comp (fun z => ((Real.sqrt z.re : ℝ) : ℂ)) h) *
         comp (fun z => ((Real.sqrt z.re : ℝ) : ℂ)) h := by
@@ -61,6 +64,8 @@ theorem isState_toPer (hφ : IsKMS μ e β φ) : IsState (toPer e φ) where
       exact Complex.ext rfl h3.symm
     rw [h1]
     exact toPer_sq_nonneg B hφ _
+
+theorem isState_toPer (hφ : IsKMS μ e β φ) : IsState (toPer e φ) := isState_toPer' B hφ.one hφ.nonneg
 
 theorem scales_toPer (hφ : IsKMS μ e β φ) : Scales β (toPer e φ) := by
   intro n hn h

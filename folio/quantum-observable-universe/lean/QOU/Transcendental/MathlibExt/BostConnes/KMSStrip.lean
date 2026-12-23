@@ -78,14 +78,14 @@ theorem isClosed_joinsSub (hβ : 0 ≤ β) (x : A) : IsClosed (joinsSub σ β φ
             (mul_le_mul_of_nonneg_right (NonUnitalStarAlgHom.norm_apply_le (σ t) _) (norm_nonneg _))
       _ = _ := by ring
 
-/-- The elements with a continuous orbit. -/
-def orbitSub (σ : ℝ → A →⋆ₐ[ℂ] A) : Submodule ℂ A where
+/-- The elements with a continuous orbit, for a family of endomorphisms over a space `T`. -/
+def orbitSub {T : Type*} [TopologicalSpace T] (σ : T → A →⋆ₐ[ℂ] A) : Submodule ℂ A where
   carrier := {x | Continuous fun t => σ t x}
   zero_mem' := by simpa only [Set.mem_setOf_eq, map_zero] using continuous_const
   add_mem' hx hy := by simpa only [Set.mem_setOf_eq, map_add] using Continuous.add hx hy
   smul_mem' c x hx := by simpa only [Set.mem_setOf_eq, map_smul] using Continuous.const_smul hx c
 
-theorem isClosed_orbitSub : IsClosed (orbitSub σ : Set A) := by
+theorem isClosed_orbitSub {T : Type*} [TopologicalSpace T] {σ : T → A →⋆ₐ[ℂ] A} : IsClosed (orbitSub σ : Set A) := by
   refine isClosed_of_closure_subset fun y hy => ?_
   refine continuous_of_uniform_approx_of_continuous fun u hu => ?_
   obtain ⟨ε, hε, hu'⟩ := Metric.mem_uniformity_dist.1 hu

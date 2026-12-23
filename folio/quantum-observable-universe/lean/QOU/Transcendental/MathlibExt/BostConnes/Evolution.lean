@@ -60,16 +60,23 @@ theorem cis_mul (t : ℝ) {n m : ℕ} (hn : 0 < n) (hm : 0 < m) : cis t (n * m) 
 @[reducible] noncomputable def ratAlgebra (A : Type*) [Ring A] [Algebra ℂ A] : Algebra ℚ A :=
   Algebra.compHom A (algebraMap ℚ ℂ)
 
+/-- A character of the multiplicative semigroup `ℕ*` with values of absolute value one. -/
+structure IsPhase (u : ℕ → ℂ) : Prop where
+  unit : ∀ n, 0 < n → conj (u n) * u n = 1
+  mul : ∀ n m, 0 < n → 0 < m → u (n * m) = u n * u m
+
+theorem isPhase_cis (t : ℝ) : IsPhase (cis t) := ⟨fun n _ => conj_cis_mul t n, fun _ _ hn hm => cis_mul t hn hm⟩
+
 omit [StarModule ℚ H] in
 /-- **The twisted generators satisfy the relations.** -/
 theorem relations_twist {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A] [Algebra ℚ A]
     (hR : HeckeRelations H QmodZ μ e) (j : H →+* A) (hj : ∀ a, j (star a) = star (j a))
-    (t : ℝ) : HeckeRelations A QmodZ (fun n => cis t n • j (μ n)) fun γ => j (e γ) where
+    {u : ℕ → ℂ} (hu : IsPhase u) : HeckeRelations A QmodZ (fun n => u n • j (μ n)) fun γ => j (e γ) where
   isometry n hn := by
     rw [star_smul, smul_mul_smul_comm, ← hj, ← map_mul, hR.isometry n hn, map_one]
-    exact (congrArg (· • (1 : A)) (conj_cis_mul t n)).trans (one_smul _ _)
+    exact (congrArg (· • (1 : A)) (hu.unit n hn)).trans (one_smul _ _)
   mul n m hn hm := by
-    rw [hR.mul n m hn hm, map_mul, smul_mul_smul_comm, cis_mul t hn hm]
+    rw [hR.mul n m hn hm, map_mul, smul_mul_smul_comm, hu.mul n m hn hm]
   commute_coprime n m hn hm h := by
     rw [star_smul, smul_mul_smul_comm, smul_mul_smul_comm, ← hj, ← map_mul, ← map_mul,
       hR.commute_coprime n m hn hm h, mul_comm]
@@ -83,7 +90,7 @@ theorem relations_twist {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarM
     rw [smul_mul_assoc, star_smul, smul_mul_smul_comm, ← hj, ← map_mul, ← map_mul,
       hR.average n γ hn, finsum_mem_eq_finite_toFinset_sum _ hfin,
       finsum_mem_eq_finite_toFinset_sum _ hfin, mul_comm]
-    refine (congrArg (· • _) (conj_cis_mul t n)).trans ((one_smul _ _).trans ?_)
+    refine (congrArg (· • _) (hu.unit n hn)).trans ((one_smul _ _).trans ?_)
     have h1 := map_rat_smul (⟨⟨j, map_zero j⟩, map_add j⟩ : H →+ A) (n : ℚ)⁻¹
       (∑ δ ∈ hfin.toFinset, e δ)
     refine h1.trans (congrArg ((n : ℚ)⁻¹ • ·) ?_)
@@ -141,25 +148,33 @@ theorem exists_hom (f : H →+* Env hb) (hf : ∀ x, f (star x) = star (f x)) :
     | single x c => rw [lin_single, map_smul, hgι]; exact SMulMemClass.smul_mem c (f x).2
   exact ⟨g.codRestrict (Env hb) hmem, hg.subtype_mk _, fun x => Subtype.ext (hgι x)⟩
 
-/-- One automorphism of the evolution. -/
-theorem exists_evolution_at (h18 : BostConnesProp18 H μ e) (t : ℝ) : ∃ s : Env hb →⋆ₐ[ℂ] Env hb, Continuous s ∧
+/-- **The automorphism of a phase**: `μ_a e(γ) μ_b* ↦ u(a) ū(b) μ_a e(γ) μ_b*`. -/
+theorem exists_twist (h18 : BostConnesProp18 H μ e) {u : ℕ → ℂ} (hu : IsPhase u) : ∃ s : Env hb →⋆ₐ[ℂ] Env hb, Continuous s ∧
     ∀ (a b : ℕ) (_ : 0 < a) (_ : 0 < b) (γ : QmodZ),
       s (ι hb (BostConnes.mon μ e a b γ)) =
-        cexp ((Real.log (a / b) : ℝ) * t * I) • ι hb (BostConnes.mon μ e a b γ) := by
+        (u a * conj (u b)) • ι hb (BostConnes.mon μ e a b γ) := by
   letI : Algebra ℚ (Env hb) := ratAlgebra (Env hb)
   have hq : ∀ (q : ℚ) (x : Env hb), q • x = (q : ℂ) • x := fun _ _ => rfl
   haveI : StarModule ℚ (Env hb) := ⟨fun q x => by
     rw [hq, hq, star_trivial q]
     exact (star_smul (q : ℂ) x).trans (congrArg (· • star x) (map_ratCast (starRingEnd ℂ) q))⟩
   obtain ⟨f, ⟨hf1, hf2⟩, -⟩ := h18.2 (Env hb) _ _
-    (relations_twist h18.1 (ι hb) (ι_star hb) t)
+    (relations_twist h18.1 (ι hb) (ι_star hb) hu)
   have hfm : ∀ (a b : ℕ) (_ : 0 < a) (_ : 0 < b) (γ : QmodZ), f (BostConnes.mon μ e a b γ) =
-      cexp ((Real.log (a / b) : ℝ) * t * I) • ι hb (BostConnes.mon μ e a b γ) := fun a b ha hb' γ => by
+      (u a * conj (u b)) • ι hb (BostConnes.mon μ e a b γ) := fun a b ha hb' γ => by
     rw [BostConnes.mon, map_mul, map_mul, map_star, hf1 a ha, hf1 b hb', hf2, star_smul, smul_mul_assoc,
       smul_mul_smul_comm, ← ι_star, ← map_mul, ← map_mul]
-    exact congrArg (· • _) (cis_div t ha hb')
+    rfl
   obtain ⟨g, hg, hgι⟩ := exists_hom hb (f : H →ₐ[ℚ] Env hb).toRingHom fun x => map_star f x
   exact ⟨g, hg, fun a b ha hb' γ => (hgι _).trans (hfm a b ha hb' γ)⟩
+
+/-- One automorphism of the evolution. -/
+theorem exists_evolution_at (h18 : BostConnesProp18 H μ e) (t : ℝ) : ∃ s : Env hb →⋆ₐ[ℂ] Env hb, Continuous s ∧
+    ∀ (a b : ℕ) (_ : 0 < a) (_ : 0 < b) (γ : QmodZ),
+      s (ι hb (BostConnes.mon μ e a b γ)) =
+        cexp ((Real.log (a / b) : ℝ) * t * I) • ι hb (BostConnes.mon μ e a b γ) := by
+  obtain ⟨s, h1, h2⟩ := exists_twist hb h18 (isPhase_cis t)
+  exact ⟨s, h1, fun a b ha hb' γ => (h2 a b ha hb' γ).trans (congrArg (· • _) (cis_div t ha hb'))⟩
 
 /-- **The time evolution exists.** -/
 theorem exists_evolution (h18 : BostConnesProp18 H μ e) : ∃ σ, IsEvolution hb μ e σ := by
