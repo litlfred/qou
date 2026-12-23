@@ -22,7 +22,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity` | beck-robins2015#theorem:4.1 | open | 0 | none |
 | `MathlibExt.CitedLattice.EhrhartTheorem` | beck-robins2015#theorem:3.8 | open | 0 | none |
 | `MathlibExt.CitedLattice.WatsonFCC` | arxiv-1004.1435v1#display:p4-watson | open | 0 | none |
-| `MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25` | helicity03mmj#theorem:2.5 | open | 0 | none |
+| `MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25` | helicity03mmj#theorem:2.5 | open for a general 3-manifold; proved on ℝ³ (`MathlibExt.AsymptoticLinking.asymptotic_linking`) and on S³ with any volume form (`MathlibExt.ArnoldSphere.arnold_sphere_paths`), 2026-12-23 | 0 | none |
 | `MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22` | helicity03mmj#theorem:2.2 | concluded | 0 | none |
 | `MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1` | cspaper#theorem:1 | open | 0 | none |
 | `MathlibExt.Tetrahedron.KunibaOkado.KOQuantumTetrahedron` | arxiv-1208.1586v4#equation:2.40 | concluded | 0 | none |

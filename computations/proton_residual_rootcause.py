@@ -58,7 +58,6 @@ from hecke_core import (
     _PROTON_G0, _PROTON_G1,
     z as Z_MARKOV,
 )
-from q_parameter import Q as Q0_F64  # noqa: E402
 
 # MPFR Phi_q implementation — Branch B
 from _phi_q_util import phi_q as PhiQ_legacy_mpfr
@@ -165,7 +164,7 @@ def PhiQ_euler_mpfr(v, n_max: int = 50):
 def _phi_safe_per_block(v, cap_frac: float = 199 / 200) -> float:
     """Phi_q(|v|) with soft cap to avoid saturation (inlined from retired per_block_phi_q.py)."""
     a = abs(v)
-    q0_f = float(Q0_F64)
+    q0_f = float(Q0_MP)
     if a >= q0_f * cap_frac:
         return _ME_Phi_q(q0_f * cap_frac)
     return _ME_Phi_q(a)

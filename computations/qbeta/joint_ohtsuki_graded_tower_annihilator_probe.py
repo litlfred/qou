@@ -32,8 +32,7 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 DPS = 80
-set_compute_dps(DPS)
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 
 Q0_STR = Q_50_DIGIT_STR
 Q0 = mp.mpf(Q0_STR)
@@ -106,8 +105,7 @@ def compute_five_two_complex_volume_and_kappa(
 
 def main() -> int:
     t0 = time.time()
-    set_compute_dps(DPS)
-    mp.mp.dps = DPS
+    set_compute_dps(max(DPS, mp.mp.dps))
 
     t_sub = mp.log(Q0)
     pi_mp = mp.pi
