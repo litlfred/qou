@@ -2,11 +2,11 @@
 # qou-ezhl
 $schema: bean/1.0.0
 title: Rydberg claim in shell-structure-eigenvalues-proof does not hold at q0
-status: todo
+status: in-progress
 type: bug
 priority: normal
 created_at: 2026-11-28T22:04:32Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-23T11:41:43Z
 parent: qou-qdpz
 ---
 
@@ -43,3 +43,6 @@ Checked against main 129211883. Status unchanged (todo). The false Rydberg sente
 ## 2026-12-22 drain lane D3: re-measured, unchanged
 
 Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.
+
+## 2026-12-23 — claimed (thread "Close mass, binding and spectra gaps", https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3)
+Branch claude/project-thread-g6o3hm. Target: replace the assumed Coulomb ladder by a proof from the radial equation (polynomial times exponential states, over a commutative ring), the same for the first-order Dirac-Coulomb pair, and prove the three inputs of the Lamb prefactor (1/r^2 average, contact density, dipole sum rule).
