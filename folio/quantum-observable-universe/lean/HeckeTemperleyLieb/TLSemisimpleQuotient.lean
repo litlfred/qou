@@ -58,7 +58,7 @@ variable (δ : K)
 theorem aug_jw : ∀ n, augmentation K δ adjFin (jw δ n) = 1
   | 0 => by simp [jw]
   | n + 1 => by
-    rw [jw_succ, map_sub, map_smul, map_mul, map_mul, aug_incl, aug_jw n, augmentation_e]
+    rw [jw_succ_inverse, map_sub, map_smul, map_mul, map_mul, aug_incl, aug_jw n, augmentation_e]
     simp
 
 /-- `p_n ≠ 0`. -/
@@ -125,7 +125,8 @@ theorem qint_root_top : qint ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) (k + 2) = 0 := b
   have hpos : ζ ^ (((k + 2 : ℕ)) : ℤ) = -1 := by rw [zpow_natCast, hp]
   have hneg : ζ ^ (-((k + 2 : ℕ) : ℤ)) = -1 := by rw [zpow_neg, hpos, inv_neg_one]
   rw [hpos, hneg, sub_self] at h
-  exact mem_nonZeroDivisors_iff_right.1 (qDelta_regular k hζ.root) _ (by rw [mul_comm]; exact h)
+  have hd : qDelta ζ ∈ nonZeroDivisors K := qDelta_regular k hζ.root
+  exact cancel_regular hd (h.trans (mul_zero (qDelta ζ)).symm)
 
 /-- `p_0, …, p_k` are defined. -/
 theorem jwSpec_root {n : ℕ} (hn : n ≤ k) : JWSpec ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) n :=
