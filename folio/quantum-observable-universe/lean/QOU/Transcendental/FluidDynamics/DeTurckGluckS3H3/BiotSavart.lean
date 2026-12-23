@@ -18,7 +18,8 @@ The statement. The source asks four properties of the operator `BS` on smooth, c
 
 **Two corrections on `H³`.**
 * Property (1) is stated for `div V = 0`. The kernel `ϕ'` decays as `e^{-α}` and the area of the sphere of radius `α` grows as `e^{2α}`. If
-  `V` is a bump with a constant direction, `|BS(V)|²` therefore has infinite integral. If `div V = 0` the leading term cancels.
+  `V` is a bump with a nearly constant direction, `|BS(V)|²` therefore has infinite integral (`H3.exists_infinite_energy`). If
+  `div V = 0` the leading term cancels.
 * The four properties do not determine the operator on all compactly supported fields. Let `h` be harmonic and not constant, and `W` a
   field of finite energy without divergence, not zero. Then `V ↦ (∫ div V · h) W` vanishes on fields without divergence and on gradients
   `∇f` of compact support, and it is not zero; so it can be added to the operator. The same holds in `ℝ³`.
