@@ -11,7 +11,8 @@ That `G` glues nothing else is the hypothesis `hG`: maps of the tetrahedra that 
 surfaces, and respect the two foldings, respect `G`.
 
 * `exists_folded`: then the glued space is the part `0 ≤ s ≤ h z` of `Z × ℝ`, with the bottom `s = 0` and the
-  top `s = h z` folded.
+  top `s = h z` folded. The surface `Z` carries the triangulations `M i` of the sequence, and over the
+  tetrahedron `q i` of a flip `h` is at least the thickness, so it is positive where something is flipped.
 
 Archimedean step: T3 `exists_folded`
 -/
@@ -48,13 +49,17 @@ theorem exists_folded {T : Type*} {S : Type} [Finite S] [DecidableEq S] {G : Glu
       Continuous h ∧ (∀ z, 0 ≤ h z) ∧ IsMarked μ ∧ Respects ℝ (E N) μ ∧ (∀ s, IsProperMap (μ s)) ∧
         Continuous e ∧ Continuous e.symm ∧
         (∀ s a x, x.1 = (Glue.pt (E 0) s a, 0) → e (W 0 s a) = Quot.mk _ x) ∧
-        ∀ s a x, x.1 = (μ s a, h (μ s a)) → e (W N s a) = Quot.mk _ x := by
+        (∀ s a x, x.1 = (μ s a, h (μ s a)) → e (W N s a) = Quot.mk _ x) ∧
+        ∃ (M : ℕ → S → Point (Fin 3) ℝ 2 → Glue.Space (E 0) ℝ 2)
+          (q : ℕ → Point (Fin 4) ℝ 2 → Glue.Space (E 0) ℝ 2), M 0 = Glue.pt (E 0) ∧ M N = μ ∧
+            (∀ i < N, FlipMaps (f i) (g i) (q i) (fun s a => M i s (a.map (ρ i s))) (M (i + 1))) ∧
+            ∀ i < N, ∀ p, thick p ≤ h (q i p) := by
   have ind : IsInducing (coord : Point (Fin 4) ℝ 2 → Fin 4 → ℝ) := ⟨rfl⟩
   have hmap : ∀ σ : Equiv.Perm (Fin 4), Continuous fun p : Point (Fin 4) ℝ 2 => p.map σ := fun σ =>
     ind.continuous_iff.2 (continuous_pi fun i => (continuous_apply (σ.symm i)).comp ind.continuous)
   have cpt := (Glue.t2Space (G := G) (R := ℝ) (c := 2)).2
   have heq := (Glue.isOpen_nbhdSet (G := G) (R := ℝ) (c := 2)).1
-  obtain ⟨h, J, L, Φ, ch, h0, cJ, cΦ, cov, hF, hL0, hLN, m1, m2, m3, hΦJ, hΦ0, hΦN⟩ :=
+  obtain ⟨h, J, L, Φ, ch, h0, cJ, cΦ, cov, hF, hL0, hLN, m1, m2, m3, hΦJ, hΦ0, hΦN, hth⟩ :=
     exists_layered N hE₀ hfg hd hEs (fun i _ => (cpt (n i)).comp (hmap (α i))) hW hWN hused
   let μ : S → Point (Fin 3) ℝ 2 → Glue.Space (E 0) ℝ 2 := fun s a => (L N s a).1
   have hLμ : ∀ s a, L N s a = (μ s a, h (μ s a)) := fun s a => Prod.ext rfl (hLN s a)
@@ -140,7 +145,12 @@ theorem exists_folded {T : Type*} {S : Type} [Finite S] [DecidableEq S] {G : Glu
       change Ψ (Φ (J i p)) = _
       rw [hΦJ i hi p]
       exact hΨJ i hi p⟩
-  refine ⟨h, μ, e, ch, h0, m1, m2, m3, cΨ, cΘ, fun s a x hx => ?_, fun s a x hx => ?_⟩
+  refine ⟨h, μ, e, ch, h0, m1, m2, m3, cΨ, cΘ, fun s a x hx => ?_, fun s a x hx => ?_,
+    fun i s a => (L i s a).1, fun i p => (J i p).1, funext fun s => funext fun a => congrArg Prod.fst (hL0 s a),
+    rfl, fun i hi => ⟨fun a => congrArg Prod.fst ((hF i hi).bot_f a),
+      fun a => congrArg Prod.fst ((hF i hi).bot_g a), fun a => congrArg Prod.fst ((hF i hi).top_f a),
+      fun a => congrArg Prod.fst ((hF i hi).top_g a),
+      fun s a hf hg => congrArg Prod.fst ((hF i hi).other s a hf hg)⟩, hth⟩
   · refine (Equiv.apply_eq_iff_eq_symm_apply e).2 ?_
     change _ = Φ x.1
     rw [hx, ← hL0, hΦ0]

@@ -9,7 +9,8 @@ import QOU.Core.WordRow
   triangulation, without the vertices, is homeomorphic to the part `0 ≤ s ≤ h z` of `Z × ℝ` with its bottom and
   its top folded. Here `Z` is the surface of four triangles after the flip that starts the row of crossings (a
   sphere without the four vertices), the bottom is folded by `foldφ₀`, `foldτ₀`, and the top by `foldφ₁`,
-  `foldτ₁` in the triangulation `μ` of `Z` that the flips of the word end with.
+  `foldτ₁` in the triangulation `μ` of `Z` that the flips of the word end with. The triangulations `M k` in
+  between are part of the statement: `H` is positive wherever one of the flips changes something.
 
 That this space is the complement of the knot is a separate statement and is not claimed here.
 
@@ -40,7 +41,12 @@ theorem exists_folded [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)] (
               H (μ (foldφ₁ (w.letter p) s) (a.map (foldτ₁ (w.letter p) s))))),
       Continuous H ∧ (∀ z, 0 ≤ H z) ∧ IsMarked μ ∧
         Respects ℝ (Glue.rowE w.ell (3 * (p.val - 1) + 1)) μ ∧ (∀ s, IsProperMap (μ s)) ∧
-          Continuous e ∧ Continuous e.symm := by
+          Continuous e ∧ Continuous e.symm ∧
+        ∃ (M : ℕ → Fin 4 → Point (Fin 3) ℝ 2 → Glue.Space (Glue.rowE w.ell 2) ℝ 2)
+          (q : ℕ → Point (Fin 4) ℝ 2 → Glue.Space (Glue.rowE w.ell 2) ℝ 2),
+          M 2 = Glue.pt (Glue.rowE w.ell 2) ∧ M (3 * (p.val - 1) + 1) = μ ∧
+          ∀ k, 2 ≤ k → k ≤ 3 * (p.val - 1) → FlipMaps (Glue.rowF w.ell k) (Glue.rowG w.ell k) (q k)
+            (fun s a => M k s (a.map (Glue.rowρ w.ell k s))) (M (k + 1)) ∧ ∀ x, thick x ≤ H (q k x) := by
   have ho := h.one_val
   have hop := Fin.lt_def.1 h.one_lt
   have hpn := h.p_val
@@ -163,7 +169,7 @@ theorem exists_folded [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)] (
     have := ((rowTable_iff_fits h v).1 T').respects h (hm i hi i' a) (hm j hj j' b) e hq
     rw [a, b, hv, hv] at this
     exact this
-  obtain ⟨H, μ, e, c1, c2, c3, c4, c5, c6, c7, -, -⟩ := SimplexGluing.exists_folded (G := w.tetGlue) N
+  obtain ⟨H, μ, e, c1, c2, c3, c4, c5, c6, c7, -, -, M, Q, M0, MN, hM, hQ⟩ := SimplexGluing.exists_folded (G := w.tetGlue) N
     (E := fun k => Glue.rowE w.ell (k + 2)) hsurf (ρ := fun k => Glue.rowρ w.ell (k + 2))
     (f := fun k => Glue.rowF w.ell (k + 2)) (g := fun k => Glue.rowG w.ell (k + 2))
     (fun k _ => (Glue.row_flip w.ell (k + 2)).1) (fun k _ => (Glue.row_flip w.ell (k + 2)).2.1)
@@ -179,8 +185,13 @@ theorem exists_folded [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)] (
     (by
       change ∀ s a, W (N + 2) s a = W (N + 2) _ _
       rw [hN, ← ep]; exact h1) hG
-  refine ⟨H, μ, e, c1, c2, c3, ?_, c5, c6, c7⟩
-  rw [← hN]; exact c4
+  refine ⟨H, μ, e, c1, c2, c3, ?_, c5, c6, c7, fun k => M (k - 2), fun k => Q (k - 2), M0, ?_, ?_⟩
+  · rw [← hN]; exact c4
+  · dsimp only
+    rw [← hN]; exact MN
+  · intro k hk hkP
+    obtain ⟨k, rfl⟩ : ∃ k', k = k' + 2 := ⟨k - 2, by omega⟩
+    exact ⟨hM k (by omega), hQ k (by omega)⟩
 
 end Word
 

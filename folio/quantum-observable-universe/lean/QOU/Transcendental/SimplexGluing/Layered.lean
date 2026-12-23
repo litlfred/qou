@@ -14,7 +14,8 @@ by renaming vertices and flipping one edge. The flip `i` is a tetrahedron, mappe
 
 * `exists_layered`: let `Z` be the surface `E 0`. The tetrahedra lie over `Z` by maps `J i`, whose bottoms and
   tops are the `L i`, and they fill the part `0 ≤ s ≤ h z` of `Z × ℝ`. This part has a continuous map `Φ` to
-  `X` with `Φ ∘ J i = u i` and `Φ ∘ L i = W i` for the first and the last surface.
+  `X` with `Φ ∘ J i = u i` and `Φ ∘ L i = W i` for the first and the last surface. Over a tetrahedron, `h` is
+  at least its thickness.
 
 Archimedean step: T3 `exists_layered`
 -/
@@ -46,7 +47,7 @@ theorem exists_layered {X S : Type*} [TopologicalSpace X] [Finite S] [DecidableE
       IsMarked (fun s a => (L N s a).1) ∧ Respects ℝ (E N) (fun s a => (L N s a).1) ∧
       (∀ s, IsProperMap fun a => (L N s a).1) ∧
       (∀ i < N, ∀ p, Φ (J i p) = u i p) ∧ (∀ s a, Φ (L 0 s a) = W 0 s a) ∧
-      ∀ s a, Φ (L N s a) = W N s a := by
+      (∀ s a, Φ (L N s a) = W N s a) ∧ ∀ i < N, ∀ p, thick p ≤ h (J i p).1 := by
   -- Every surface is closed.
   have hE : ∀ i ≤ N, (E i).IsSurf := by
     intro i
@@ -241,7 +242,7 @@ theorem exists_layered {X S : Type*} [TopologicalSpace X] [Finite S] [DecidableE
     fun i s a => (μ i s a, ∑ j ∈ Finset.range i, H j (μ i s a)), Φ, cH N le_rfl,
     fun z => Finset.sum_nonneg fun j hj => H0 j (Finset.mem_range.1 hj) z, fun i hi => ?_, p1,
     fun x => ⟨fun h => p5 x h.1 h.2, ?_⟩, fun i hi => ?_, fun s a => rfl, fun s a => rfl,
-    (hP N le_rfl).1, (hP N le_rfl).2.2, (hP N le_rfl).2.1, p2, fun s a => ?_, fun s a => ?_⟩
+    (hP N le_rfl).1, (hP N le_rfl).2.2, (hP N le_rfl).2.1, p2, fun s a => ?_, fun s a => ?_, fun i hi p => ?_⟩
   · have hc := (hQ i hi).1.continuous
     exact hc.prodMk (((cH i hi.le).comp hc).add ((hco 2).min (hco 3)))
   · rintro ⟨i, hi, p, rfl⟩
@@ -276,5 +277,8 @@ theorem exists_layered {X S : Type*} [TopologicalSpace X] [Finite S] [DecidableE
     rw [show (∑ j ∈ Finset.range 0, H j (μ 0 s a)) = 0 from Finset.sum_range_zero _, p3]
     exact hV 0 _ N.zero_le s a rfl
   · exact (p4 _).trans (hV N _ le_rfl s a rfl)
+  · rw [← (hQ i hi).2.2.1 p]
+    exact Finset.single_le_sum (f := fun j => H j (q i p)) (fun j hj => H0 j (Finset.mem_range.1 hj) _)
+      (Finset.mem_range.2 hi)
 
 end QOU.Core.SimplexGluing
