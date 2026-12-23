@@ -129,8 +129,17 @@ end QOU.KohnoBCD.BrauerSpectral
 
 namespace QOU.KohnoBCD
 
-/-- The tangle generator defined by the skein relation from `t`. -/
-def tangle {k R : Type*} [DivisionRing k] [Ring R] [Module k R] (z r : k) (t : R) : R :=
-  (z * r)⁻¹ • (1 + z • t - t * t)
+/-- The condition on the parameters, for the transposition `T` and the contraction `E` of two
+strands: the generic case, `sp(2)`, and `so(1)`. -/
+def Admissible {k R : Type*} [CommRing k] [Ring R] (T E : R) (ε nN : k) : Prop :=
+  (nN ≠ ε ∧ ε * nN + 2 ≠ 0) ∨ (ε = -1 ∧ nN = 2 ∧ E = 1 - T) ∨
+    (ε = 1 ∧ nN = 1 ∧ E = 1 ∧ T = 1)
+
+lemma Admissible.map {k R S : Type*} [CommRing k] [Ring R] [Ring S] {T E : R} {ε nN : k}
+    (h : Admissible T E ε nN) (f : R →+* S) : Admissible (f T) (f E) ε nN := by
+  rcases h with h | ⟨h1, h2, rfl⟩ | ⟨h1, h2, rfl, rfl⟩
+  · exact .inl h
+  · exact .inr (.inl ⟨h1, h2, by rw [map_sub, map_one]⟩)
+  · exact .inr (.inr ⟨h1, h2, map_one f, map_one f⟩)
 
 end QOU.KohnoBCD

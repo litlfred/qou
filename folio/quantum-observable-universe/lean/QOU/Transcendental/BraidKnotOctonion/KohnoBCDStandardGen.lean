@@ -17,6 +17,10 @@ namespace QOU.KohnoBCD
 open Complex KZHolonomy KZHolonomy.LocalMonodromyOf KZHolonomy.TwoStrandSpectral BrauerSpectral
 open QOU.Mass.KZTwoStrandHecke
 
+/-- The tangle generator defined by the skein relation from `t`. -/
+def tangle {k R : Type*} [DivisionRing k] [Ring R] [Module k R] (z r : k) (t : R) : R :=
+  (z * r)⁻¹ • (1 + z • t - t * t)
+
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 /-- **The local monodromy of the residue `½(P - K)`.** -/

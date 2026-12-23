@@ -25,12 +25,6 @@ open BrauerSpectral QOU.MathlibExt.Braid
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 variable {P : Equiv.Perm (Fin (1 + 2)) →* A} {E : A} {ε nN : ℂ}
 
-/-- The condition on the parameters, for the transposition `T` and the contraction `E` of two
-strands: the generic case, `sp(2)`, and `so(1)`. -/
-def Admissible (T E : A) (ε nN : ℂ) : Prop :=
-  (nN ≠ ε ∧ ε * nN + 2 ≠ 0) ∨ (ε = -1 ∧ nN = 2 ∧ E = 1 - T) ∨
-    (ε = 1 ∧ nN = 1 ∧ E = 1 ∧ T = 1)
-
 /-- **All BMW relations on three strands, for the KZ monodromy near zero coupling.** -/
 theorem eventually_threeStrand_scalar (h : IsBrauer P E ε nN) (hN : nN ≠ 0) (hE0 : E ≠ 0)
     (hadm : Admissible (P (Equiv.swap 0 1)) E ε nN) {S : Subalgebra ℂ A}

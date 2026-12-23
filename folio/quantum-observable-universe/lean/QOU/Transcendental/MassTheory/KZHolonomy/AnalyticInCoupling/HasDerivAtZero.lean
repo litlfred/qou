@@ -1,3 +1,4 @@
+import QOU.Transcendental.MassTheory.KZHolonomy.AnalyticInCoupling.HasDerivAtFundSol
 import QOU.Transcendental.MassTheory.KZHolonomy.AnalyticInCoupling.ExistsPrimitive
 import QOU.Transcendental.MassTheory.KZHolonomy.AnalyticInCoupling.KzFormOfSmul
 import QOU.Transcendental.MassTheory.KZHolonomy.AnalyticInCoupling.Variation
@@ -30,7 +31,6 @@ theorem hasDerivAt_kzBraidRepOf_zero (hΩ : General.FourT Ω) (hP : General.Equi
       HasDerivAt (fun κ : ℂ => (kzBraidRepOf hΩ κ hP (σ j) : A)) (P (adjSwap j) * X) 0 ∧
       X + P (adjSwap j) * X * P (adjSwap j) =
         (4 * (Real.pi * I)) • Ω j.castSucc j.succ := by
-  classical
   have hB := continuousOn_genCoeffOf hΩ 1 j
   have hU : ∀ κ, IsFundSol
       (fun t => κ • kzFormOf Ω 1 (genPath j t) (genPath' j t)) (genFundOf hΩ κ j) := fun κ => by
