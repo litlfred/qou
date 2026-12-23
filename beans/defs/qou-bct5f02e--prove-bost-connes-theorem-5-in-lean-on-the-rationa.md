@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T01:10:28Z
-updated_at: 2026-12-23T02:50:21Z
+updated_at: 2026-12-23T02:57:03Z
 ---
 
 `bost-connes1995#theorem:5` was a named hypothesis (`BostConnes.BostConnesThm5`) with the set of extreme states and the Galois action as parameters. No block of the paper cites it.
@@ -32,3 +32,8 @@ The factors for beta > 1 are proved to be of type I_infinity: `bostConnesThm5_ty
 ## 2026-12-23, backlog lane 2 (evening)
 
 2026-12-23 lane 2: the paper's algebra is now treated. BostConnes.bostConnes_reduced (BostConnes/Reduced.lean): CHecke is isometrically isomorphic to the closure of the span of the convolution operators on l2 of the cosets P_Q+/P_Z+. Proof: the state with value 1 at the unit and 0 at the other reduced monomials is faithful (Faithful.lean, eq_zero_of_state). Axioms propext, Classical.choice, Quot.sound. On local branch lane2-wave9, for the PR after 17877. Open: the factor for beta <= 1 is of type III_1.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+2026-12-23 lane 2: for beta <= 1 the KMS state generates a factor: BostConnes.bostConnesThm5_factor (Theorem5Final.lean, from Factor.lean: density theorem for one and two vectors, cyclic representation of a state, centre_of_unique). Open: that this factor is of type III_1 (needs the modular spectrum; the centralizer of the state has to be a factor).
