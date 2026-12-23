@@ -1,38 +1,41 @@
 import MathlibExt.SmallCentredSimplex
-import QOU.Transcendental.MathlibExt.StraightDegree.Scratch2
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Analysis.InnerProductSpace.PiL2
+import QOU.Transcendental.MathlibExt.StraightDegree.ExistsConv
+
+/-!
+# Small straight simplices
+
+Archimedean step: T3 exists_small
+
+In a geometry that fills its hyperplane locally, every neighbourhood of a point `x` contains a straight
+simplex of degree `1` at `x`, together with its hull.
+
+**Why.** Around `L x` there are arbitrarily small independent vectors `X₀, …, X_d` in the hyperplane with
+barycentre `L x` and positive determinant (`SmallCentredSimplex.exists_centred`). The linear simplex on them
+stays in a small ball, and the geometry fills this ball, so it lifts to `Y`.
+-/
 
 set_option autoImplicit false
-
-noncomputable section
 
 namespace MathlibExt.StraightDegree
 
 open Set Filter Topology MathlibExt.OrderedConeCocycle MathlibExt.LinearSimplices
   MathlibExt.SingularSubdivision MathlibExt.SingularAffine MathlibExt.SmallCentredSimplex
 
-variable {m : ℕ} {Y : Type*} [TopologicalSpace Y] (g : Geom (m + 1) Y)
-
-/-- The geometry fills a neighbourhood of each of its points in the hyperplane `φ = 1`. -/
-def Geom.Full {d : ℕ} (g : Geom d Y) : Prop :=
-  ∀ y, ∀ᶠ w in 𝓝 (g.L y), g.φ w = 1 → w ∈ range g.L
-
-variable {g}
-
 /-- **Small straight simplices.** Every neighbourhood of a point `x` contains a straight simplex of
 degree `1` at `x`, together with its hull. -/
-theorem Geom.Full.exists_small (hg : g.Full) (x : Y) {U : Set Y} (hU : U ∈ 𝓝 x) :
+theorem Geom.Full.exists_small {m : ℕ} {Y : Type*} [TopologicalSpace Y] {g : Geom (m + 1) Y}
+    (hg : g.Full) (x : Y) {U : Set Y} (hUo : IsOpen U) (hxU : x ∈ U) :
     ∃ τ : C(Δ (m + 1), Y), g.FaceStraight τ ∧ (∀ j : Fin (m + 2), x ∉ g.hull (vts τ ∘ j.succAbove)) ∧
       g.dg (vts τ) x = 1 ∧ range τ ⊆ U ∧ g.hull (vts τ) ⊆ U := by
-  obtain ⟨C, hCo, hxC, hCU, hC⟩ := g.exists_conv x hU
+  obtain ⟨C, hCo, hxC, hCU, hC⟩ := g.exists_conv hUo hxU
+  obtain ⟨W, hWo, hxW, hW⟩ := hg x
   have hC' : ∀ᶠ w in 𝓝 (g.L x), ∀ y, g.L y = w → y ∈ C := by
     have h := hCo.mem_nhds hxC
     rw [g.ind.nhds_eq_comap, mem_comap] at h
     obtain ⟨T, hT, hTC⟩ := h
     filter_upwards [hT] with w hw y hy
     exact hTC (by rw [mem_preimage, hy]; exact hw)
-  obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff_ball.1 ((hg x).and hC')
+  obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff_ball.1 ((eventually_of_mem (hWo.mem_nhds hxW) hW).and hC')
   obtain ⟨X, hX1, hXε, hXs, hXd⟩ := exists_centred (g.φ_L x) hε
   have hXb : ∀ i, X i ∈ Metric.ball (g.L x) ε := fun i => by
     rw [Metric.mem_ball, dist_eq_norm]; exact hXε i
@@ -90,54 +93,5 @@ theorem Geom.Full.exists_small (hg : g.Full) (x : Y) {U : Set Y} (hU : U ∈ �
     rw [hvX, deg_of_mem hin, sign_pos hXd]; rfl
   · rintro _ ⟨t, rfl⟩
     exact hCU ((hb _ (hFb t)).2 _ (hf t))
-
-/-- A geometry of dimension `m + 1` that fills its hyperplane locally is a manifold of dimension
-`m + 1`. -/
-theorem Geom.Full.exists_chart [T2Space Y] (hg : g.Full) (x : Y) {V : Set Y} (hV : V ∈ 𝓝 x) :
-    ∃ U : Set Y, IsOpen U ∧ x ∈ U ∧ U ⊆ V ∧ Nonempty (U ≃ₜ EuclideanSpace ℝ (Fin (m + 1))) := by
-  have hC' : ∀ᶠ w in 𝓝 (g.L x), ∀ y, g.L y = w → y ∈ V := by
-    rw [g.ind.nhds_eq_comap, mem_comap] at hV
-    obtain ⟨T, hT, hTC⟩ := hV
-    filter_upwards [hT] with w hw y hy
-    exact hTC (by rw [mem_preimage, hy]; exact hw)
-  obtain ⟨ε, hε, hb⟩ := Metric.eventually_nhds_iff_ball.1 ((hg x).and hC')
-  have hemb : IsEmbedding g.L := ⟨g.ind, fun a b h => (g.ind.inseparable_iff.1 (h ▸ .refl _)).eq⟩
-  let K := LinearMap.ker g.φ
-  let U : Set Y := g.L ⁻¹' Metric.ball (g.L x) ε
-  have hmem : ∀ y : Y, g.L y - g.L x ∈ K := fun y => by simp [K, g.φ_L]
-  let F : U → Metric.ball (0 : K) ε := fun y => ⟨⟨g.L y - g.L x, hmem _⟩, by
-    have h : g.L y ∈ Metric.ball (g.L x) ε := y.2
-    rw [Metric.mem_ball, dist_eq_norm] at h
-    rw [Metric.mem_ball, dist_zero_right]; exact h⟩
-  have hFs : Function.Surjective F := fun k => by
-    have hk : ‖((k : K) : Fin (m + 2) → ℝ)‖ < ε := by
-      have := k.2
-      rwa [Metric.mem_ball, dist_zero_right] at this
-    have h1 : g.L x + (k : K) ∈ Metric.ball (g.L x) ε := by
-      rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left]; exact hk
-    obtain ⟨y, hy⟩ := (hb _ h1).1 (by
-      have : g.φ ((k : K) : Fin (m + 2) → ℝ) = 0 := (k : K).2
-      rw [map_add, g.φ_L, this, add_zero])
-    exact ⟨⟨y, by rw [mem_preimage, hy]; exact h1⟩,
-      Subtype.ext (Subtype.ext (by simp [F, hy]))⟩
-  have hFe : IsEmbedding F := by
-    refine IsEmbedding.of_comp (f := F)
-      (g := fun k : Metric.ball (0 : K) ε => g.L x + ((k : K) : Fin (m + 2) → ℝ)) ?_ ?_ ?_
-    · exact Continuous.subtype_mk (Continuous.subtype_mk
-        ((g.ind.continuous.comp continuous_subtype_val).sub continuous_const) _) _
-    · exact continuous_const.add (continuous_subtype_val.comp continuous_subtype_val)
-    · convert hemb.comp (IsEmbedding.subtypeVal (p := (· ∈ U))) using 1
-      funext y; simp [F]
-  let e₁ : U ≃ₜ Metric.ball (0 : K) ε := hFe.toHomeomorphOfSurjective hFs
-  let e₂ : K ≃ₜ Metric.ball (0 : K) ε :=
-    ((Homeomorph.Set.univ K).symm.trans (Homeomorph.setCongr
-      (OpenPartialHomeomorph.univBall_source (0 : K) ε).symm)).trans
-      ((OpenPartialHomeomorph.univBall (0 : K) ε).toHomeomorphSourceTarget.trans
-        (Homeomorph.setCongr (OpenPartialHomeomorph.univBall_target (0 : K) hε)))
-  have hfr : Module.finrank ℝ K = Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) := by
-    rw [finrank_ker (g.φ_L x)]; simp
-  exact ⟨U, Metric.isOpen_ball.preimage g.ind.continuous, Metric.mem_ball_self hε,
-    fun y hy => (hb _ hy).2 y rfl,
-    ⟨(e₁.trans e₂.symm).trans (ContinuousLinearEquiv.ofFinrankEq hfr).toHomeomorph⟩⟩
 
 end MathlibExt.StraightDegree
