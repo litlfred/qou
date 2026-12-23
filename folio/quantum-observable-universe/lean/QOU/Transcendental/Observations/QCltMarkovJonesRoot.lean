@@ -113,8 +113,8 @@ noncomputable def trM (δ : ℝ) (v₀ : V) (n : ℕ) : Matrix (Path A n) (Path 
 
 theorem trM_rep (v₀ : V) (hδ : δ ≠ 0) (x : TLFin ℝ δ n) :
     trM ν δ v₀ n (repM hA hν heig n x) = (pathTower hA hν heig v₀ hδ).τ n x := by
-  show _ * ∑ p, wt ν v₀ p * LinearMap.toMatrix' (repE hA hν heig n x) p p =
-    _ * ∑ p, wt ν v₀ p * (repE hA hν heig n x) (Pi.single p 1) p
+  rw [pathTower_apply]
+  show _ * ∑ p, wt ν v₀ p * LinearMap.toMatrix' (repE hA hν heig n x) p p = _
   simp only [toMatrix'_single]
 
 /-- **Every Markov tower at `(δ, δ⁻¹)` is the path-model weighted matrix trace.** -/
