@@ -5,6 +5,7 @@ export default proof({
   title: "Proof of Bring's surface is a quantum observable universe",
   uses: [
     "prop:brings-is-qou",
+    "def:quantum-observable-universe",
     "thm:qu-to-qou",
     "prop:yekutieli-lifting",
     "lem:brings-euler-characteristic",

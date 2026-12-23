@@ -46,6 +46,15 @@ S^{+}(0) = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix},
 S^{-}(0) = \begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix}.
 $$
 
+*To all orders in $q$, the determinant of two consecutive rows is
+$G^{0}_{m} G^{1}_{m+1} - G^{1}_{m} G^{0}_{m+1} = 2$ for every $m \ge -1$, so
+$\det W_{-1}(q) = 2$. The matrices $2S^{\pm}(q)$ are twice matrices $S^{\pm}(q)$
+of formal power series, and if $2$ is not a zero divisor,*
+
+$$
+\det S^{+}(q) = \det S^{-}(q) = 1, \qquad S^{+}(q)^{\mathsf T}\, S^{-}(q) = I .
+$$
+
 **What the statement does**
 
 **Every sum is finite at each order.** The $n$-th term of each $G$ starts at
@@ -57,10 +66,7 @@ Stokes matrices are elements of a matrix ring over $\mathbb{Z}[[q]]$.
 **The constants are the $4_1$ Stokes constants.** The off-diagonal entries
 $\pm 3$ are the Stokes constants of the figure-eight knot at the trivial
 saddle, and both leading matrices are unimodular. This is the $4_1$ companion
-of [the leading $5_2$ Stokes matrices](#prop:fivetwo-stokes-unimodular).
-
-**The determinant.** $\det W_{-1}(0) = 2$ is the $q^{0}$ instance of the
-identity $\det W_m(q) = 2$ that the source proves for all $q$.
+of [the $5_2$ Stokes matrices](#prop:fivetwo-stokes-unimodular).
 
 **The left factor of $S^{+}$**
 
@@ -78,5 +84,4 @@ $1 - 8q - 9q^{2} + 18q^{3} + \cdots$, with leading coefficient $+1$.
 **What is not claimed**
 
 That these $q$-series *are* the Stokes matrices of the resummed perturbative
-series of $4_1$ is a conjecture of the source, and is analytic. Integrality
-beyond $q^{0}$ and $\det W_{-1}(q) = 2$ at all orders are not proved here.
+series of $4_1$ is a conjecture of the source, and is analytic.
