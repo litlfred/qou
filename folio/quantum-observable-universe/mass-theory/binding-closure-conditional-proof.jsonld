@@ -12,7 +12,7 @@
   ],
   "label": "prf:binding-closure-conditional",
   "kind": "proof",
-  "title": "Proof of binding closure conditional on the per-term mass identity",
+  "title": "Proof of binding closure conditional on the body-order series and the per-term mass identity",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-binding-closure-conditional"
   ],

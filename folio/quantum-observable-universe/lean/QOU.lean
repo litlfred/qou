@@ -172,6 +172,7 @@ import BraidKnotOctonion.HyperellipticZ5Uniqueness
 import BraidKnotOctonion.JucysMurphyMoments
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
+import BraidKnotOctonion.TemperleyLiebCommutantSL2
 import BraidKnotOctonion.RibbonFramedTrace
 import BraidKnotOctonion.SchurWeylLetterSwap
 import BraidKnotOctonion.TensorTowerDecomposition
@@ -644,6 +645,7 @@ import QCalculus.MasbaumHabiroFormula
 import QCalculus.MasbaumTwistCoefficient
 import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QBorelKernel
+import QCalculus.QPartialFractions
 import QCalculus.QDifferenceConfluentObstruction
 import QCalculus.QDifferenceOperator
 import QCalculus.QExponential
@@ -769,6 +771,7 @@ import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.CemeteryGroupInduction
 import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
+import QOU.BraidsAndKnots.PureBraidGenerators
 import QOU.BraidsAndKnots.HeckeTraceCommutator
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.BraidsAndKnots.HeckeWordFirstOrderLinking
@@ -1519,6 +1522,7 @@ import QOU.Core.QHankelWindowCut
 import QOU.Core.QIntegerConventionBridge
 import QOU.Core.QIntegralTransforms
 import QOU.Core.QLiouville
+import QOU.Core.QPochhammerConvolution
 import QOU.Core.QPochhammerHornSplit
 import QOU.Core.QPochhammerQDifference
 import QOU.Core.QPochhammerThetaTerm
@@ -2187,6 +2191,7 @@ import QOU.MassTheory.InterfaceLengthPinned
 import QOU.MassTheory.InvolutionStatisticHookMinimum
 import QOU.MassTheory.InvolutionStatisticGeneral
 import QOU.MassTheory.TailDoubleRoot
+import QOU.MassTheory.KeystoneTailDerivation
 import QOU.MassTheory.InterfaceLetterCrossingMixture
 import QOU.MassTheory.InvariantFormTransport
 import QOU.MassTheory.InvolutionSelectionRule
@@ -6908,14 +6913,17 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.SumCLiTwoExtClosed
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRule
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSumV
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRuleHolds
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.AverageModular
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.CocycleEq
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.ConnectionFormula
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.M21Generators
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.MonodromyTheorem
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.ThetaInversion
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricConnection
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.CocycleEq
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.EntryModular
@@ -7167,8 +7175,10 @@ import QOU.Transcendental.Confinement.PhaseBoundariesFinite
 import QOU.OperatorAlgebra.DaggerConvolution
 import QOU.OperatorAlgebra.SpecialFrobenius
 import QOU.OperatorAlgebra.QSystem
+import QOU.OperatorAlgebra.QSystemFrobeniusForm
 import QOU.Transcendental.OperatorAlgebra.CStarCategory
 import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.HaploidSpecialFrobenius
 import QOU.Transcendental.OperatorAlgebra.HaploidQSystem
+import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
