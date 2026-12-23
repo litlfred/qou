@@ -621,7 +621,7 @@
    "field-class": 1
   },
   "CompactQuantumMetrics/FiniteRieffelQuantumMetric.lean": {
-   "field-class": 3
+   "field-class": 2
   },
   "CompactQuantumMetrics/OqSU2HaarModularEntanglement.lean": {
    "field-class": 17,
@@ -654,9 +654,6 @@
   },
   "HeckeTemperleyLieb/GenericParameter.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/GeometricTailBound.lean": {
-   "field-tactic": 1
   },
   "HeckeTemperleyLieb/H2KaehlerDegrees.lean": {
    "field-class": 2,
@@ -925,19 +922,12 @@
   "MathlibExt/H4VertexEnergy.lean": {
    "field-class": 1
   },
-  "MathlibExt/HomogeneousCoordinates.lean": {
-   "field-class": 2
-  },
   "MathlibExt/KZHolonomy/GaudinCommute.lean": {
    "field-class": 1,
    "field-tactic": 1
   },
   "MathlibExt/LagrangeCoeffSum.lean": {
    "field-class": 1
-  },
-  "MathlibExt/LagrangeCornerNodeSum.lean": {
-   "field-class": 1,
-   "field-tactic": 4
   },
   "MathlibExt/MatrixSemisimple.lean": {
    "field-class": 1
@@ -1009,9 +999,6 @@
    "field-class": 1
   },
   "MathlibExt/TraceLeDim.lean": {
-   "field-class": 2
-  },
-  "MathlibExt/VandermondeUpdateRatio.lean": {
    "field-class": 2
   },
   "MathlibExt/ZBarParity.lean": {
@@ -1378,10 +1365,6 @@
   "QOU/Core/CutLimit.lean": {
    "field-class": 1
   },
-  "QOU/Core/FeffermanLorentzianHorizonEntropy.lean": {
-   "field-class": 17,
-   "field-tactic": 13
-  },
   "QOU/Core/HeckeGoldmanIwahori.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -1406,10 +1389,6 @@
   },
   "QOU/Core/ReebHamiltonianChartBridge.lean": {
    "field-class": 1
-  },
-  "QOU/Core/ReebLengthTimeAndLightConeEntropy.lean": {
-   "field-class": 8,
-   "field-tactic": 13
   },
   "QOU/Core/TarskiSign.lean": {
    "field-class": 2,
@@ -1504,8 +1483,7 @@
    "field-class": 1
   },
   "QOU/InformationTheory/UnifiedClockScaleLayers.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": {
    "field-class": 7,
@@ -1792,9 +1770,6 @@
   },
   "QOU/MassTheory/SelfConjugateStratumVanishes.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/SelfMutualPartition.lean": {
-   "field-tactic": 1
   },
   "QOU/MassTheory/SkewHoweProtonSchurNorm.lean": {
    "field-class": 1,
