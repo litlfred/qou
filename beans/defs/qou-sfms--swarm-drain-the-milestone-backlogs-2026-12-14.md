@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T04:11:42Z
+updated_at: 2026-12-23T06:11:16Z
 parent: qou-swrm
 ---
 
@@ -721,3 +720,7 @@ Drinfeld-Kohno PROVED for every finite-dimensional sl_2-module (qou-86jb), stand
 
 
 2026-12-23 04:12Z heartbeat: 1,630 open; stabilization tree 134; cited-result Lean beans 20. The other swarm has 92 ready PRs, 39 new; none of the 53 listed earlier has merged. Sent to the steward with the saturation-meta-merge suggestion.
+
+
+
+2026-12-23 06:12Z heartbeat: 1,639 open; stabilization tree 130; cited-result Lean beans 20, all but about five claimed. The other swarm has 53 ready PRs, down from 92; 6 new ones were sent to the steward. Checks now run every 3 h.
