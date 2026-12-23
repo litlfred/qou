@@ -1,7 +1,7 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove that the diagram of the box braid gives its skein tree (prop:box-braid-irreducibility)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
@@ -21,3 +21,8 @@ The block's statement is a Lean theorem with no cited step, no named hypothesis 
 Free when filed (links cluster).
 
 Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread "Prove all temporarily approved results", session_01Qmmkt7CddvgCYLFbNcztr4.
+
+### 2026-12-23 01:35Z claimed by thread "Complete the mass theory results, I–P"
+(https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p) Slice 1: every braid word, on any number of strands, whose
+closure is Markov-equivalent to (s0 s1)^5 has at least 3 strands and at least 10 letters, on `BraidClosure` with the
+real HOMFLY polynomial (no skein-tree hypothesis), as general as it goes (positive braids). Slice 2: all link diagrams.
