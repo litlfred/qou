@@ -4832,6 +4832,12 @@ import QOU.Transcendental.Knot.MilnorCrofton.LuneVolEq
 import QOU.Transcendental.Knot.MilnorCrofton.NatMulVolumeLe
 import QOU.Transcendental.Knot.MilnorCrofton.TwoPiMulLeTotalCurv
 import QOU.Transcendental.Knot.MilnorCrofton.TwoPiLeTotalCurv
+import QOU.Transcendental.Knot.MilnorSmooth.AeMorse
+import QOU.Transcendental.Knot.MilnorSmooth.LowerBound
+import QOU.Transcendental.Knot.MilnorSmooth.Count
+import QOU.Transcendental.Knot.MilnorSmooth.UnitTangent
+import QOU.Transcendental.Knot.MilnorSmooth.Flatten
+import QOU.Transcendental.Knot.MilnorSmooth.BridgeTheorem
 import QOU.Transcendental.Knot.MilnorTriangleSharp
 import QOU.Transcendental.Knot.MilnorTriangleSharp.IsLeastTwoPi
 import QOU.Transcendental.MassTheory.BranchIntegerPinning
