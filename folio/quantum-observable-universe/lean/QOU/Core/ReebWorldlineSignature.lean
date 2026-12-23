@@ -28,7 +28,7 @@ real seminormal blocks):
   symmetric, the cross term vanishes and `Q = ω² τ(X²) + u² τ(Y²)` with `τ(X²) ≤ 0 ≤ τ(Y²)`.
   This form is indefinite, and its null cone is `u² τ(Y²) = ω² (-τ(X²))`.
 * `einbein_stationary_value`: for a timelike `Q = s² > 0`, the einbein Lagrangian
-  `-Q/(2e) - e m²/2` at its stationary point `e = s/m` equals `-m s`. This is the mechanism that
+  `-Q/(2e) - e m²/2` at its stationary point `m e = s` equals `-m s` (stated without division). This is the mechanism that
   produces the square root.
 
 Consequence, recorded in `qou-2k68`: deriving the worldline needs the corpus to fix the
@@ -115,17 +115,14 @@ theorem traceSq_null_iff {X Y : Matrix n n K} (hX : Xᵀ = -X) (hY : Yᵀ = Y) (
   rw [traceSq_eq_of_skew_symm hX hY]
   constructor <;> intro h <;> linarith
 
-/-- **Einbein elimination.** For `Q = s²` with `s > 0` and `m > 0`, the einbein Lagrangian
-`L(e) = -Q/(2e) - e m²/2` is stationary at `e = s/m` (`dL/de = Q/(2e²) - m²/2 = 0`), and its value
-there is `-m s`: the square-root worldline Lagrangian. -/
-theorem einbein_stationary_value {Q s m : K} (hs : 0 < s) (hm : 0 < m) (hQ : Q = s * s) :
-    Q / (2 * (s / m) ^ 2) - m ^ 2 / 2 = 0 ∧
-      -Q / (2 * (s / m)) - (s / m) * m ^ 2 / 2 = -m * s := by
-  have hs0 : s ≠ 0 := ne_of_gt hs
-  have hm0 : m ≠ 0 := ne_of_gt hm
-  subst hQ
-  constructor
-  · field_simp; ring
-  · field_simp; ring
+/-- **Einbein elimination.** For `Q = s²`, the einbein Lagrangian `L(e) = -Q/(2e) - e m²/2` is
+stationary at `m e = s` (`dL/de = Q/(2e²) - m²/2 = 0`, that is `Q = e² m²`), and its value there
+is `-m s`, that is `Q + e² m² = 2 e (m s)`: the square-root worldline Lagrangian. Stated without
+division, over any commutative ring. -/
+theorem einbein_stationary_value {R : Type*} [CommRing R] {Q s m e : R}
+    (he : m * e = s) (hQ : Q = s * s) :
+    Q = e ^ 2 * m ^ 2 ∧ Q + e ^ 2 * m ^ 2 = 2 * e * (m * s) := by
+  subst hQ he
+  constructor <;> ring
 
 end QOU.Core.ReebWorldlineSignature

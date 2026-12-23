@@ -30,8 +30,8 @@ export default proposition({
         "($(q;q)_n^2 = q^{n(n+1)}(q^{-1};q^{-1})_n^2$) absorbs the residual " +
         "prefactor. Corollaries in `QOU.QBeta.HabiroTailCorollaries`: `That` " +
         "(the RHS named), `star_That`, `That_split` (transient structure), " +
-        "`qPoch_succ`. Base ring generic `Field R`, no archimedean construct " +
-        "(§7c, pre-wall).",
+        "`qPoch_succ`. Base ring any commutative ring, with $a$ a unit; no " +
+        "archimedean construct (§7c, pre-wall).",
     },
     {
       kind: "note",

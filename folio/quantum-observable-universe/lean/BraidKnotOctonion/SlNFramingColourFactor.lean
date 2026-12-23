@@ -37,6 +37,17 @@ theorem sl_ratio_eq_two_iff {N ν : R} (hν : N * ν = 1) : -1 - ν = -2 * (1 - 
   · rintro rfl
     linear_combination -hν
 
+/-- The same with a quotient: if `N` and `N - 1` are units, `(1 + 1/N) / (1 - 1/N) = 2` exactly when `N = 3`. -/
+theorem sl_ratio_inverse_eq_two_iff {N : R} (hN : IsUnit N) (hN1 : IsUnit (N - 1)) :
+    (1 + Ring.inverse N) * Ring.inverse (1 - Ring.inverse N) = 2 ↔ N = 3 := by
+  have e := Ring.mul_inverse_cancel _ hN
+  have hu : IsUnit (1 - Ring.inverse N) := by
+    have h : 1 - Ring.inverse N = (N - 1) * Ring.inverse N := by linear_combination -e
+    rw [h]
+    exact hN1.mul hN.ringInverse
+  rw [eq_comm, Ring.eq_mul_inverse_iff_mul_eq _ _ _ hu, ← sl_ratio_eq_two_iff e]
+  constructor <;> intro h <;> linear_combination h
+
 /-- Rescaling preserves a quadratic relation. -/
 theorem rescale_hecke {A : Type*} [Ring A] [Algebra R A] (σ : A) (a b c : R)
     (h : (σ - algebraMap R A a) * (σ - algebraMap R A b) = 0) :
