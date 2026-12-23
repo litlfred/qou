@@ -2517,6 +2517,11 @@ import QOU.MathlibExt.BringGenus.AutomorphismGroup
 import QOU.MathlibExt.BringGenus.LowDegree
 import QOU.MathlibExt.BringGenus.LowDegreeModel
 import QOU.MathlibExt.BringGenus.NotHyperelliptic
+import QOU.MathlibExt.BringGenus.PoleDegree
+import QOU.MathlibExt.BringGenus.SectionDegree
+import QOU.MathlibExt.BringGenus.BaseChangeDegree
+import QOU.MathlibExt.BringGenus.NotHyperellipticAnyField
+import QOU.MathlibExt.BringGenus.AutomorphismGroupAnyField
 import QOU.MathlibExt.RiemannHurwitz.Tame
 import QOU.MathlibExt.RiemannHurwitz.Galois
 import QOU.MathlibExt.RiemannHurwitz.GaloisFormula
