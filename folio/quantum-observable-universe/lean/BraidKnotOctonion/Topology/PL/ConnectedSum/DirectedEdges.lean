@@ -486,20 +486,19 @@ theorem exists_refine (L : PolygonalLink ℝ E) (d : E × E → ℕ) (c : E × E
     (hc : ∀ e ∈ L.dedges, ∀ i, 1 ≤ i → i ≤ d e → c e i ∈ openSegment ℝ (c e 0) (c e (i + 1))) :
     ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
       L'.dedges = {x | ∃ e ∈ L.dedges, x ∈ chainEdges (d e) (c e)} := by
-  classical
-  have key : ∀ S : Finset (E × E), (S : Set (E × E)) ⊆ L.dedges →
+  have key : ∀ S : Set (E × E), S.Finite → S ⊆ L.dedges →
       ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
         L'.dedges = (L.dedges \ S) ∪ {x | ∃ e ∈ S, x ∈ chainEdges (d e) (c e)} := by
-    intro S
-    induction S using Finset.induction_on with
+    intro S hSf
+    induction S, hSf using Set.Finite.induction_on with
     | empty => exact fun _ => ⟨L, Relation.EqvGen.refl _, by simp⟩
-    | insert e S heS ih =>
+    | @insert e S heS _ ih =>
       intro hS
-      rw [Finset.coe_insert, insert_subset_iff] at hS
+      rw [insert_subset_iff] at hS
       obtain ⟨M, hd, hM⟩ := ih hS.2
       have he : (c e 0, c e (d e + 1)) = e := Prod.ext (h0 e hS.1) (h1 e hS.1)
       have heM : e ∈ M.dedges := by
-        rw [hM]; exact Or.inl ⟨hS.1, by simpa using heS⟩
+        rw [hM]; exact Or.inl ⟨hS.1, heS⟩
       obtain ⟨M', hd', hM'⟩ := M.exists_insert_chain (d e) (c e) (by rw [he]; exact heM)
         (hc e hS.1)
       refine ⟨M', Relation.EqvGen.trans _ _ _ hd hd', ?_⟩
@@ -555,8 +554,7 @@ theorem exists_refine (L : PolygonalLink ℝ E) (d : E × E → ℕ) (c : E × E
               ((L.comp a').edge_subset_carrier j' hmem)
       rw [hM', hM, he]
       ext x
-      simp only [mem_union, mem_diff, mem_singleton_iff, Finset.coe_insert, mem_insert_iff,
-        mem_setOf_eq, Finset.mem_insert, Finset.mem_coe]
+      simp only [mem_union, mem_diff, mem_singleton_iff, mem_insert_iff, mem_setOf_eq]
       constructor
       · rintro (⟨h | ⟨e', he', h⟩, hx⟩ | h)
         · exact Or.inl ⟨h.1, fun h' => h'.elim hx h.2⟩
@@ -568,7 +566,7 @@ theorem exists_refine (L : PolygonalLink ℝ E) (d : E × E → ℕ) (c : E × E
         · refine Or.inl ⟨Or.inr ⟨e', he', h⟩, ?_⟩
           rintro rfl
           exact hnot e' he' h
-  obtain ⟨L', hd, hL'⟩ := key L.dedges_finite.toFinset (by simp)
+  obtain ⟨L', hd, hL'⟩ := key L.dedges L.dedges_finite subset_rfl
   refine ⟨L', hd, ?_⟩
   rw [hL']
   simp

@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.BraidsAndKnots.ConnectedSum.Host
-import Mathlib.Analysis.Convex.Join
+import BraidKnotOctonion.Topology.PL.ConnectedSum.Triangle
 
 set_option autoImplicit false
 
@@ -31,27 +31,6 @@ open Set AffineMap Metric PolygonalLink
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ## Points of the triangle -/
-
-lemma mem_triangle {a b c x : E} : x ∈ convexHull ℝ {a, b, c} ↔
-    ∃ r s : ℝ, 0 ≤ r ∧ 0 ≤ s ∧ r + s ≤ 1 ∧ x = a + r • (b - a) + s • (c - a) := by
-  rw [convexHull_insert (by simp), convexHull_pair]
-  simp only [mem_convexJoin, mem_singleton_iff, exists_eq_left]
-  constructor
-  · rintro ⟨y, ⟨u, v, hu, hv, huv, rfl⟩, ⟨k, l, hk, hl, hkl, rfl⟩⟩
-    refine ⟨l * u, l * v, by positivity, by positivity, by rw [← mul_add, huv]; linarith, ?_⟩
-    obtain rfl : k = 1 - l := by linarith
-    obtain rfl : u = 1 - v := by linarith
-    module
-  · rintro ⟨r, s, hr, hs, hrs, rfl⟩
-    rcases eq_or_lt_of_le (add_nonneg hr hs) with h0 | h0
-    · obtain rfl : r = 0 := by linarith
-      obtain rfl : s = 0 := by linarith
-      exact ⟨b, left_mem_segment ℝ _ _, by simpa using left_mem_segment ℝ a b⟩
-    · refine ⟨(r / (r + s)) • b + (s / (r + s)) • c,
-        ⟨_, _, by positivity, by positivity, by field_simp, rfl⟩,
-        ⟨1 - (r + s), r + s, by linarith, h0.le, by ring, ?_⟩⟩
-      rw [smul_add, smul_smul, smul_smul, mul_div_cancel₀ _ h0.ne', mul_div_cancel₀ _ h0.ne']
-      module
 
 /-- In a Δ-replacement across a flat triangle the new vertex is inside the edge. -/
 lemma PolygonalLink.IsDelta.flat {N N' : PolygonalLink ℝ E} {a b c : E} (h : IsDelta N N' a b c)
@@ -296,11 +275,7 @@ theorem carries_turn {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) (hb
         rw [show zz θ = b from g.2, hb] at this; norm_num at this
     · have : (1 / 2 : ℝ) ≤ lam (zz θ - a) := hx
       rw [hlz] at this; norm_num at this)
-  have hhalf : Convex ℝ {x : E | (1 / 2 : ℝ) ≤ lam (x - a)} := by
-    have : {x : E | (1 / 2 : ℝ) ≤ lam (x - a)} = {x | 1 / 2 + lam a ≤ lam x} := by
-      ext x; simp only [mem_setOf_eq, map_sub]; constructor <;> intro h <;> linarith
-    rw [this]
-    exact convex_halfSpace_ge (lam : E →ₗ[ℝ] ℝ).isLinear _
+  have hhalf := convex_ge lam.toLinearMap a (1 / 2)
   let k : unitInterval → ℝ := fun θ => θ.1 * (θ₁ - θ₀)
   have ck : Continuous k := by fun_prop
   have hk : ∀ θ, |k θ| ≤ 1 := fun ⟨θ, g0, g1⟩ => by
@@ -308,17 +283,9 @@ theorem carries_turn {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) (hb
     constructor
     · show -1 ≤ θ * (θ₁ - θ₀); nlinarith [h0.1, h1.1, h0.2, h1.2]
     · show θ * (θ₁ - θ₀) ≤ 1; nlinarith [h0.1, h1.1, h0.2, h1.2]
-  let g : unitInterval → E →ᵃ[ℝ] E := fun θ =>
-    { toFun := fun x => x + (k θ * lam (x - a)) • (c - b)
-      linear := LinearMap.id + k θ • ((lam : E →ₗ[ℝ] ℝ).smulRight (c - b))
-      map_vadd' := fun x v => by
-        simp only [vadd_eq_add, LinearMap.add_apply, LinearMap.id_apply, LinearMap.smul_apply,
-          LinearMap.smulRight_apply, ContinuousLinearMap.coe_coe, add_sub_assoc, map_add]
-        module }
+  let g : unitInterval → E →ᵃ[ℝ] E := fun θ => shear lam.toLinearMap a (c - b) (k θ)
   have hg : ∀ θ x, g θ x = x + (k θ * lam (x - a)) • (c - b) := fun θ x => rfl
   have hcb := lam_cb hb hc
-  have lg : ∀ θ x, lam (g θ x) = lam x := fun θ x => by
-    rw [hg, map_add, map_smul, hcb, smul_zero, add_zero]
   have ga : ∀ θ, g θ a = a := fun θ => by rw [hg]; simp
   have gV : ∀ θ, g θ (turnV a b c θ₀) = turnV a b c (f θ) := fun θ => by
     rw [hg, lam_turnV hb hc]
@@ -340,19 +307,8 @@ theorem carries_turn {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b c) (hb
       · exact continuous_const
   · intro x; rw [hg]; simp [k]
   · intro x; simp only [hg]; fun_prop
-  · intro θ x y e
-    have h2 : lam (x - a) = lam (y - a) := by
-      have := congrArg lam e
-      rw [lg, lg] at this
-      rw [map_sub, map_sub, this]
-    rw [hg, hg, h2] at e
-    exact add_right_cancel e
-  · intro θ φ d
-    refine ⟨φ - (k θ * φ (c - b)) • (lam : E →ₗ[ℝ] ℝ), d - k θ * φ (c - b) * lam a, 1, one_pos,
-      fun x => ?_⟩
-    simp only [LinearMap.sub_apply, LinearMap.smul_apply, ContinuousLinearMap.coe_coe, lg,
-      smul_eq_mul]
-    rw [hg, map_add, map_smul, map_sub lam x a, smul_eq_mul]; ring
+  · exact fun θ => shear_injective hcb
+  · exact fun θ => shear_plane hcb
   · rintro θ p q - - ⟨α, β, g0, g1, g2, rfl, rfl⟩
     show Placed a _ (g θ (lineMap a (turnV a b c (f 0)) α)) (g θ (lineMap a (turnV a b c (f 0)) β))
     rw [f0, gl, gl]
@@ -398,29 +354,6 @@ section corner
 
 variable [FiniteDimensional ℝ E] {N N' : PolygonalLink ℝ E} {a b c : E}
 
-/-- For a triangle that is not flat there is a functional with value `1` on both sides at `a`. -/
-lemma exists_lam (hab : a ≠ b) (hflat : ∀ τ : ℝ, c ≠ lineMap a b τ) :
-    ∃ lam : E →L[ℝ] ℝ, lam (b - a) = 1 ∧ lam (c - a) = 1 := by
-  have hn : b - a ∉ Submodule.span ℝ {c - b} := by
-    rw [Submodule.mem_span_singleton]
-    rintro ⟨k, hk⟩
-    have hk0 : k ≠ 0 := by
-      rintro rfl
-      rw [zero_smul] at hk
-      exact hab (sub_eq_zero.1 hk.symm).symm
-    refine hflat (1 + k⁻¹) ?_
-    have h1 : c - b = k⁻¹ • (b - a) := by rw [← hk, smul_smul, inv_mul_cancel₀ hk0, one_smul]
-    rw [lineMap_apply_module', add_smul, one_smul, ← h1]; abel
-  obtain ⟨f, hf, hker⟩ := Submodule.exists_le_ker_of_notMem hn
-  have h1 : f (c - b) = 0 := hker (Submodule.mem_span_singleton_self _)
-  refine ⟨LinearMap.toContinuousLinearMap ((f (b - a))⁻¹ • f), ?_, ?_⟩
-  · simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.smul_apply, smul_eq_mul]
-    exact inv_mul_cancel₀ hf
-  · have h2 : f (c - a) = f (b - a) := by
-      rw [show c - a = (c - b) + (b - a) by abel, map_add, h1, zero_add]
-    simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.smul_apply, smul_eq_mul, h2]
-    exact inv_mul_cancel₀ hf
-
 lemma lineMap_mem_open {x y : E} {γ : ℝ} (h0 : 0 < γ) (h1 : γ < 1) :
     lineMap x y γ ∈ openSegment ℝ x y := mem_openSegment_iff_lineMap.2 ⟨γ, ⟨h0, h1⟩, rfl⟩
 
@@ -459,7 +392,9 @@ theorem carries_corner_iff {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' a b 
       simp only [lineMap_apply_module']; module
     exact (slideN hz hzb).trans (carries_insert_iff h.mem hc h.eq hz')
   · push_neg at hflat
-    obtain ⟨lam, hb, hc⟩ := exists_lam h.ab hflat
+    obtain ⟨lam, hb, hc⟩ : ∃ lam : E →L[ℝ] ℝ, lam (b - a) = 1 ∧ lam (c - a) = 1 := by
+      obtain ⟨f, h1, h2⟩ := exists_lam h.ab hflat
+      exact ⟨f.toContinuousLinearMap, h1, h2⟩
     set m := turnV a b c 0 with hm
     set m' := turnV a b c 1 with hm'
     have em : m = lineMap a b (1 / 2 : ℝ) := by

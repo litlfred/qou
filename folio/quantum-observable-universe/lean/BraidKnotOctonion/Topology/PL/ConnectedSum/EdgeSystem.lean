@@ -128,7 +128,6 @@ lemma cyc_seg (h : CycInj V σ) (r : Fin n) (i : Fin ((polyOf ℝ (cycVerts V σ
 /-- A point and the representative of its cycle. -/
 lemma exists_rep (σ : Equiv.Perm (Fin n)) (j : Fin n) :
     ∃ (a : Fin (reps σ).card) (m : ℕ), m < period σ (repOf σ a) ∧ (σ ^ m) (repOf σ a) = j := by
-  classical
   set S : Finset (Fin n) := Finset.univ.filter fun x => σ.SameCycle j x
   have hS : S.Nonempty := ⟨j, Finset.mem_filter.2 ⟨Finset.mem_univ _, Equiv.Perm.SameCycle.refl σ j⟩⟩
   have hmem := S.min'_mem hS
@@ -215,6 +214,20 @@ theorem exists_link [Finite I] (h : EdgeSystem s t) :
     simp only [Function.comp_apply, Equiv.symm_apply_apply] at this ⊢
     exact this.symm
 
+/-- A translated edge system is an edge system. -/
+theorem translate (h : EdgeSystem s t) (e : E) : EdgeSystem (fun i => s i + e) (fun i => t i + e) where
+  inj i j u u' hu hu' he := h.inj i j u u' hu hu' (by
+    have h1 : ∀ (v : ℝ) (a b : E), (1 - v) • (a + e) + v • (b + e) =
+        ((1 - v) • a + v • b) + e := fun v a b => by module
+    rw [h1, h1] at he
+    exact add_right_cancel he)
+  ends i := by
+    obtain ⟨j, hj⟩ := h.ends i
+    exact ⟨j, by rw [hj]⟩
+  starts i := by
+    obtain ⟨j, hj⟩ := h.starts i
+    exact ⟨j, by rw [hj]⟩
+
 /-- **Inserting points on the edges of a system**: `d i` points `c i 1, …, c i (d i)` on the edge
 `i`, listed from its start to its end. -/
 theorem exists_refine (h : EdgeSystem s t) {L : PolygonalLink ℝ E} (hL : L.dedges = edgeSet s t)
@@ -222,31 +235,30 @@ theorem exists_refine (h : EdgeSystem s t) {L : PolygonalLink ℝ E} (hL : L.ded
     (hc : ∀ i j, 1 ≤ j → j ≤ d i → c i j ∈ openSegment ℝ (s i) (c i (j + 1))) :
     ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
       L'.dedges = {x | ∃ i, x ∈ PolygonalLink.chainEdges (d i) (c i)} := by
-  classical
-  let f : E × E → Option I := fun e => if he : ∃ i, e = (s i, t i) then some he.choose else none
-  have hf : ∀ i, f (s i, t i) = some i := fun i => by
-    have he : ∃ j, (s i, t i) = (s j, t j) := ⟨i, rfl⟩
-    show (if he : ∃ j, (s i, t i) = (s j, t j) then some he.choose else none) = some i
-    rw [dif_pos he]
-    exact congrArg some (h.start_injective (congrArg Prod.fst he.choose_spec).symm)
-  obtain ⟨L', hd, hL'⟩ := L.exists_refine (fun e => ((f e).map d).getD 0)
-    (fun e => ((f e).map c).getD fun _ => 0)
-    (by rw [hL]; rintro _ ⟨i, rfl⟩; simp [hf, h0])
-    (by rw [hL]; rintro _ ⟨i, rfl⟩; simp [hf, h1])
+  -- read `d` and `c` off the edges
+  let e : I → E × E := fun i => (s i, t i)
+  have he : Function.Injective e := fun i j h' => h.start_injective (congrArg Prod.fst h')
+  let d' : E × E → ℕ := Function.extend e d fun _ => 0
+  let c' : E × E → ℕ → E := Function.extend e c fun _ _ => 0
+  have hd' : ∀ i, d' (s i, t i) = d i := fun i => he.extend_apply _ _ i
+  have hc' : ∀ i, c' (s i, t i) = c i := fun i => he.extend_apply _ _ i
+  obtain ⟨L', hd, hL'⟩ := L.exists_refine d' c'
+    (by rw [hL]; rintro _ ⟨i, rfl⟩; simp only [hc', h0])
+    (by rw [hL]; rintro _ ⟨i, rfl⟩; simp only [hd', hc', h1])
     (by
       rw [hL]; rintro _ ⟨i, rfl⟩ j hj hj'
-      simp only [hf, Option.map_some, Option.getD_some] at hj' ⊢
+      simp only [hd', hc'] at hj' ⊢
       rw [h0]; exact hc i j hj hj')
   refine ⟨L', hd, ?_⟩
   rw [hL', hL]
   ext x
   constructor
   · rintro ⟨_, ⟨i, rfl⟩, hx⟩
-    simp only [hf, Option.map_some, Option.getD_some] at hx
+    simp only [hd', hc'] at hx
     exact ⟨i, hx⟩
   · rintro ⟨i, hx⟩
     refine ⟨_, ⟨i, rfl⟩, ?_⟩
-    simp only [hf, Option.map_some, Option.getD_some]
+    simp only [hd', hc']
     exact hx
 
 /-- **Two systems glued across a plane.** The first system lies on the side `φ ≤ c` and has the

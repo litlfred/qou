@@ -47,6 +47,10 @@ def PathInj (M : ℕ) (w : ℕ → ℝ × ℝ) : Prop :=
 /-- The point `(w.1, y, w.2)`. -/
 def arcPt (y : ℝ) (w : ℝ × ℝ) : Fin 3 → ℝ := ![w.1, y, w.2]
 
+/-- The linear functional `x - y`. -/
+noncomputable def subYX : (Fin 3 → ℝ) →ₗ[ℝ] ℝ :=
+  (LinearMap.proj 0 : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) - (LinearMap.proj 1 : (Fin 3 → ℝ) →ₗ[ℝ] ℝ)
+
 @[simp] lemma arcPt_zero (y : ℝ) (w : ℝ × ℝ) : arcPt y w 0 = w.1 := rfl
 @[simp] lemma arcPt_one (y : ℝ) (w : ℝ × ℝ) : arcPt y w 1 = y := rfl
 @[simp] lemma arcPt_two (y : ℝ) (w : ℝ × ℝ) : arcPt y w 2 = w.2 := rfl

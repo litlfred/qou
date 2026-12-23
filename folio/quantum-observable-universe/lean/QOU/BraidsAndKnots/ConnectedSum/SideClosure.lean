@@ -172,8 +172,13 @@ lemma rotV_flat {m H t a : ℝ} (hH : 0 < H) {j : ℕ} (hj : j < 5) (u : ℝ) :
     (((1 - u) • rotV m H t a j + u • rotV m H t a (j + 1)) 0,
       ((1 - u) • rotV m H t a j + u • rotV m H t a (j + 1)) 1 +
         ((1 - u) • rotV m H t a j + u • rotV m H t a (j + 1)) 2 / H) = closureRect m a j u := by
-  have := hH.ne'
-  interval_cases j <;> simp only [rotV, closureRect] <;> ext <;> simp <;> field_simp <;> ring
+  have e : H * H⁻¹ = 1 := mul_inv_cancel₀ hH.ne'
+  interval_cases j <;> simp only [rotV, closureRect] <;> ext <;> simp [div_eq_mul_inv] <;>
+    first
+    | ring1
+    | linear_combination (u * (2 * a * t)) * e
+    | linear_combination (2 * a * t) * e
+    | linear_combination ((1 - u) * (2 * a * t)) * e
 
 lemma edgeSystem_rot (hK : 0 < K) (hB : B.Distinct) {H : ℝ} (hH0 : 0 < H)
     (hH : ∀ p j, (B.pos p j).2 < H) (t : ℝ) :

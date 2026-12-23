@@ -27,16 +27,29 @@ open Set
 
 /-! ## Nested hexagons -/
 
+/-- The `x` of the vertices of the hexagon. -/
+def hexX (a x X : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | 1 => x
+  | 2 => X
+  | 3 => X
+  | 4 => -a
+  | 5 => -a
+  | _ => 0
+
+/-- The `y` of the vertices of the hexagon. -/
+def hexY (a : ℝ) : ℕ → ℝ
+  | 3 => a
+  | 4 => a
+  | _ => -a
+
 /-- The rectangle `-a ≤ x ≤ X`, `-a ≤ y ≤ a` in the plane `z = 0`, listed from `(0, -a)`, with
 the extra point `(x, -a)`. -/
-def hexV (a x X : ℝ) : ℕ → Fin 3 → ℝ
-  | 0 => ![0, -a, 0]
-  | 1 => ![x, -a, 0]
-  | 2 => ![X, -a, 0]
-  | 3 => ![X, a, 0]
-  | 4 => ![-a, a, 0]
-  | 5 => ![-a, -a, 0]
-  | _ => ![0, -a, 0]
+def hexV (a x X : ℝ) (i : ℕ) : Fin 3 → ℝ := ![hexX a x X i, hexY a i, 0]
+
+lemma hexV_zero (a x X : ℝ) (i : ℕ) : hexV a x X i 0 = hexX a x X i := rfl
+
+lemma hexV_one (a x X : ℝ) (i : ℕ) : hexV a x X i 1 = hexY a i := rfl
 
 /-- Two different sides of a hexagon are disjoint. -/
 lemma hexV_ne {a x X : ℝ} (ha : 0 < a) (hx : 0 < x) (hX : x < X) {i j : ℕ} (hij : i < j)
@@ -59,8 +72,7 @@ lemma hexV_ne {a x X : ℝ} (ha : 0 < a) (hx : 0 < x) (hX : x < X) {i j : ℕ} (
   obtain ⟨uA, uA'⟩ := key (by linarith : 0 < X + a) u0 u1
   obtain ⟨vA, vA'⟩ := key (by linarith : 0 < X + a) v0 v1
   interval_cases j <;> interval_cases i <;>
-    simp only [hexV, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero,
-      Matrix.cons_val_one] at h0 h1 <;> linarith
+    simp only [hexV_zero, hexV_one, hexX, hexY, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h0 h1 <;> linarith
 
 /-- One hexagon has no double points. -/
 lemma hexV_inj {a x X : ℝ} (ha : 0 < a) (hx : 0 < x) (hX : x < X) {i j : ℕ} (hi : i < 6)
@@ -75,8 +87,7 @@ lemma hexV_inj {a x X : ℝ} (ha : 0 < a) (hx : 0 < x) (hX : x < X) {i j : ℕ} 
     have fin : ∀ {b : ℝ}, 0 < b → u * b = v * b → u = v := fun hb e =>
       mul_right_cancel₀ hb.ne' e
     interval_cases i <;>
-      simp only [hexV, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero,
-        Matrix.cons_val_one] at h0 h1
+      simp only [hexV_zero, hexV_one, hexX, hexY, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h0 h1
     · exact fin hx (by linarith)
     · exact fin (sub_pos.2 hX) (by linarith)
     · exact fin ha (by linarith)
@@ -102,8 +113,7 @@ lemma hexV_onRect {m a x : ℝ} (ha : 0 < a) (hm : 0 ≤ m) (hx : 0 < x) (hX : x
       (((1 - u) • hexV a x (a + m) i + u • hexV a x (a + m) (i + 1)) 1) := by
   obtain ⟨u0, u1⟩ := hu
   unfold OnRect
-  interval_cases i <;> simp only [hexV, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-    Matrix.cons_val_zero, Matrix.cons_val_one]
+  interval_cases i <;> simp only [hexV_zero, hexV_one, hexX, hexY, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   · exact ⟨by nlinarith, by nlinarith, by linarith, by linarith, .inr (.inr (.inl (by ring)))⟩
   · exact ⟨by nlinarith, by nlinarith, by linarith, by linarith, .inr (.inr (.inl (by ring)))⟩
   · exact ⟨by linarith, by linarith, by nlinarith, by nlinarith, .inr (.inl (by ring))⟩
@@ -219,7 +229,7 @@ theorem deltaEquiv_straight_one (n : ℕ) :
       rintro ⟨q, i⟩
       simp only
       split_ifs with hi
-      · rw [hi]; simp [rotV, hexV]
+      · rw [hi]; simp [rotV, hexV, hexX, hexY]
       · rfl)
     (by
       rintro ⟨q, i⟩ j hj hj'
@@ -228,7 +238,7 @@ theorem deltaEquiv_straight_one (n : ℕ) :
       · obtain rfl : j = 1 := by omega
         rw [hi]
         refine ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, ?_⟩
-        ext x; fin_cases x <;> simp [rotV, hexV] <;> ring
+        ext x; fin_cases x <;> simp [rotV, hexV, hexX, hexY] <;> ring
       · omega)
   refine Relation.EqvGen.trans _ _ _ hd ?_
   -- the strip grows
@@ -241,10 +251,10 @@ theorem deltaEquiv_straight_one (n : ℕ) :
       (x := fun q => (1 - θ.1) * (lvl q / 2) + θ.1) θ.2.1 (fun q => ?_) (fun q => ?_)) ?_ ?_
   · rintro ⟨q, i⟩
     refine continuous_pi fun x => ?_
-    fin_cases i <;> fin_cases x <;> simp [hexV] <;> fun_prop
+    fin_cases i <;> fin_cases x <;> simp [hexV, hexX, hexY] <;> fun_prop
   · rintro ⟨q, i⟩
     refine continuous_pi fun x => ?_
-    fin_cases i <;> fin_cases x <;> simp [hexV] <;> fun_prop
+    fin_cases i <;> fin_cases x <;> simp [hexV, hexX, hexY] <;> fun_prop
   · obtain ⟨θ, h0, h1⟩ := θ
     have := one_le_lvl q
     simp only
@@ -266,24 +276,24 @@ theorem deltaEquiv_straight_one (n : ℕ) :
         refine ⟨(q, ⟨i + 1, by omega⟩), ?_⟩
         fin_cases i
         · exact absurd rfl hi
-        all_goals simp [hexV, rotV]
+        all_goals simp [hexV, hexX, hexY, rotV]
     · rintro ⟨⟨q, i⟩, rfl⟩
       fin_cases i
       · exact ⟨(q, 0), 0, by simp, by simp⟩
       · exact ⟨(q, 0), 1, by simp, by simp⟩
-      · exact ⟨(q, 1), 0, by simp, by simp [hexV, rotV]⟩
-      · exact ⟨(q, 2), 0, by simp, by simp [hexV, rotV]⟩
-      · exact ⟨(q, 3), 0, by simp, by simp [hexV, rotV]⟩
-      · exact ⟨(q, 4), 0, by simp, by simp [hexV, rotV]⟩
+      · exact ⟨(q, 1), 0, by simp, by simp [hexV, hexX, hexY, rotV]⟩
+      · exact ⟨(q, 2), 0, by simp, by simp [hexV, hexX, hexY, rotV]⟩
+      · exact ⟨(q, 3), 0, by simp, by simp [hexV, hexX, hexY, rotV]⟩
+      · exact ⟨(q, 4), 0, by simp, by simp [hexV, hexX, hexY, rotV]⟩
   · rw [genClosure_dedges _ 1]
     have hx : (straight n 1).x (Fin.last 1) = 1 := by simp [straight, mkStd]
     rw [hx]
     have hs : ∀ q : Fin n, ((straight n 1).stripS (q, 0), (straight n 1).stripT (q, 0)) =
         (hexV (lvl q) 1 (lvl q + 1) 0, hexV (lvl q) 1 (lvl q + 1) 1) := fun q => by
-      simp [stripS, stripT, vtx, straight, mkStd, hexV]
+      simp [stripS, stripT, vtx, straight, mkStd, hexV, hexX, hexY]
     have hr : ∀ (q : Fin n) (j : Fin 5), (rotV 1 1 0 (lvl q) j, rotV 1 1 0 (lvl q) (j + 1)) =
         (hexV (lvl q) 1 (lvl q + 1) (j + 1), hexV (lvl q) 1 (lvl q + 1) (j + 1 + 1)) :=
-      fun q j => by fin_cases j <;> simp [hexV, rotV, add_comm]
+      fun q j => by fin_cases j <;> simp [hexV, hexX, hexY, rotV, add_comm]
     ext e
     constructor
     · rintro ⟨⟨q, j⟩ | ⟨q, j⟩, rfl⟩

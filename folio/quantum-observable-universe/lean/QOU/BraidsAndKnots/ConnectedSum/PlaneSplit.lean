@@ -42,21 +42,6 @@ open GeomBraid (lvl one_le_lvl lvl_injective)
 
 namespace EdgeSystem
 
-/-- A translated edge system is an edge system. -/
-theorem translate {E I : Type*} [AddCommGroup E] [Module ℝ E] {s t : I → E}
-    (h : EdgeSystem s t) (e : E) : EdgeSystem (fun i => s i + e) (fun i => t i + e) where
-  inj i j u u' hu hu' he := h.inj i j u u' hu hu' (by
-    have h1 : ∀ (v : ℝ) (a b : E), (1 - v) • (a + e) + v • (b + e) =
-        ((1 - v) • a + v • b) + e := fun v a b => by module
-    rw [h1, h1] at he
-    exact add_right_cancel he)
-  ends i := by
-    obtain ⟨j, hj⟩ := h.ends i
-    exact ⟨j, by rw [hj]⟩
-  starts i := by
-    obtain ⟨j, hj⟩ := h.starts i
-    exact ⟨j, by rw [hj]⟩
-
 /-- **Translating an edge system gives a Δ-equivalent link.** -/
 theorem deltaEquiv_translate {E I : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finite I]
     {s t : I → E} (h : EdgeSystem s t) (e : E) {L L' : PolygonalLink ℝ E}
@@ -103,7 +88,7 @@ theorem exists_planeSplit (B₁ : GenBraid (k + 1) K₁) (B₂ : GenBraid (b + 1
   have E₁ := edgeSystem_side₃ hK₁ h₁ hH0 hH₁
   have E₂ := edgeSystem_side₃ hK₂ h₂ hH0 hH₂
   have E₂' := E₂.translate v
-  let φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ := (LinearMap.proj 0 : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) - (LinearMap.proj 1 : (Fin 3 → ℝ) →ₗ[ℝ] ℝ)
+  let φ := subYX
   have hφ : ∀ x : Fin 3 → ℝ, φ x = x 0 - x 1 := fun x => rfl
   let q : Fin 3 → ℝ := ![m, -((k : ℝ) + 1), 0]
   let p : Fin 3 → ℝ := ![m, -((k : ℝ) + 1), H]

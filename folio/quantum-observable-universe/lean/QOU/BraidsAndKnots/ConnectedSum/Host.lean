@@ -47,25 +47,35 @@ lemma edgeSet_others (N : PolygonalLink ℝ E) (a b : E) : N.dedges \ {(a, b)} =
 theorem hostSystem (hab : (a, b) ∈ N.dedges) :
     EdgeSystem (fun o : Option (Others N a b) => o.elim a fun e => e.1.1)
       (fun o => o.elim b fun e => e.1.2) := by
-  let f : Option (Others N a b) ≃ N.dedges :=
-    { toFun := fun o => o.elim ⟨(a, b), hab⟩ fun e => ⟨e.1, e.2.1⟩
-      invFun := by
-        classical
-        exact fun e => if h : e.1 = (a, b) then none else some ⟨e.1, e.2, h⟩
-      left_inv := by
-        classical
-        rintro (_ | e)
-        · simp
-        · have : e.1 ≠ (a, b) := e.2.2
-          simp [this]
-      right_inv := by
-        classical
-        rintro ⟨e, he⟩
-        by_cases h : e = (a, b)
-        · subst h; simp
-        · simp [h] }
-  have := N.edgeSystem.comp_equiv f
-  convert this using 1 <;> · funext o; cases o <;> rfl
+  refine EdgeSystem.of_closed ?_ ?_ ?_ ?_
+  · rintro (_ | e)
+    · exact dedges_ne hab
+    · exact dedges_ne (a := e.1.1) (b := e.1.2) e.2.1
+  · rintro (_ | e) (_ | f) hij x hx hx'
+    · exact absurd rfl hij
+    · exact dedges_meet hab f.2.1 (fun h => f.2.2 h.symm) hx hx'
+    · exact dedges_meet e.2.1 hab e.2.2 hx hx'
+    · exact dedges_meet e.2.1 f.2.1 (fun h => hij (congrArg some (Subtype.ext h))) hx hx'
+  · have old : ∀ f : N.dedges, ∃ o : Option (Others N a b),
+        (o.elim a fun e => e.1.1) = f.1.1 := fun f => by
+      by_cases h : f.1 = (a, b)
+      · exact ⟨none, by rw [h]; rfl⟩
+      · exact ⟨some ⟨f.1, f.2, h⟩, rfl⟩
+    rintro (_ | e)
+    · obtain ⟨f, hf⟩ := N.edgeSystem.ends ⟨_, hab⟩
+      exact (old f).imp fun o h => h.trans hf
+    · obtain ⟨f, hf⟩ := N.edgeSystem.ends ⟨_, e.2.1⟩
+      exact (old f).imp fun o h => h.trans hf
+  · have old : ∀ f : N.dedges, ∃ o : Option (Others N a b),
+        (o.elim b fun e => e.1.2) = f.1.2 := fun f => by
+      by_cases h : f.1 = (a, b)
+      · exact ⟨none, by rw [h]; rfl⟩
+      · exact ⟨some ⟨f.1, f.2, h⟩, rfl⟩
+    rintro (_ | e)
+    · obtain ⟨f, hf⟩ := N.edgeSystem.starts ⟨_, hab⟩
+      exact (old f).imp fun o h => h.trans hf
+    · obtain ⟨f, hf⟩ := N.edgeSystem.starts ⟨_, e.2.1⟩
+      exact (old f).imp fun o h => h.trans hf
 
 /-- An inner point of an edge is not on another edge. -/
 lemma not_mem_other (hab : (a, b) ∈ N.dedges) {x : E} (hx : x ∈ openSegment ℝ a b) {e : E × E}

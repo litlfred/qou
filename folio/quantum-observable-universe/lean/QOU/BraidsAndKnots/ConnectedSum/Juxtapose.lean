@@ -410,10 +410,11 @@ lemma edgeSystem_pull (h : Juxt B B₁ B₂ π) (hK₁ : 0 < K₁) (hK₂ : 0 < 
 lemma arcPt_openSegment {y a x c z : ℝ} (h1 : a < x) (h2 : x < c) :
     arcPt y (x, z) ∈ openSegment ℝ (arcPt y (a, z)) (arcPt y (c, z)) := by
   have hd : 0 < c - a := by linarith
-  refine ⟨(c - x) / (c - a), (x - a) / (c - a), div_pos (by linarith) hd,
-    div_pos (by linarith) hd, by field_simp; ring, ?_⟩
-  have := hd.ne'
-  ext i; fin_cases i <;> simp [arcPt] <;> field_simp <;> ring
+  have e : (x - a) / (c - a) * (c - a) = x - a := div_mul_cancel₀ _ hd.ne'
+  refine ⟨1 - (x - a) / (c - a), (x - a) / (c - a),
+    sub_pos.2 ((div_lt_one hd).2 (by linarith)), div_pos (by linarith) hd, by ring, ?_⟩
+  ext i
+  fin_cases i <;> simp [arcPt] <;> linarith
 
 lemma arcPt_mid {y x H : ℝ} :
     arcPt y (x, H / 2) ∈ openSegment ℝ (arcPt y (x, 0)) (arcPt y (x, H)) ∧
