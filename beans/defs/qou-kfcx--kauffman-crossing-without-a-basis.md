@@ -14,6 +14,6 @@ Issue #18473, branch claude/kauffman-crossing-simple (stacked on claude/half-twi
 
 ## Follow-on
 - [ ] corollary for a two-strand chiral universe over a domain with delta^2 != 4, from crossingInSpan_of_loopScalar, after PR #18437 merges
-- [ ] End(V x V) = R + R(cup-cap) in the same form, without a basis
+- [x] End(V x V) = R + R(cup-cap) in the same form, without a basis: thm:kauffman-fusion, issue #18480, branch claude/kauffman-fusion (stacked), Lean MathlibExt/QuantumSL2/KauffmanSquare.lean; condition: delta(delta^2 - 4) not a zero divisor
 
 https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW
