@@ -188,12 +188,9 @@ theorem exists_hasConway.{u} [Nonempty V] {ε : X → Bool} {h : V → ℝ} (hf 
 
 open LaurentPolynomial
 
-/-- **The determinant of the colouring equations is the Conway polynomial**, up to a power of `q`. -/
-theorem colourDet_eq_eval {K : Type} [Field K] {v₀ : V} (h₀ : ∀ x, D.r v₀ ∉ D.hull x) {ε : X → Bool} {h : V → ℝ}
-    (hf : D.Fits Finset.univ ε h) {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : D.IsLift Finset.univ h L) {P : Polynomial ℤ}
-    (hP : HasConway.{0} ⟦L⟧ P) : ∃ m : ℤ, D.colourDet (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε =
-      T m * P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1)) := by
-  haveI : Nonempty V := ⟨v₀⟩
+/-- The Laurent polynomials in `q` over a field embed in a ring with a function that has the Conway skein relation for `z = q - q⁻¹`. -/
+theorem exists_isConway_laurent (K : Type) [Field K] : ∃ (E : Type) (_ : CommRing E) (φ : K[T;T⁻¹] →+* E) (s : Eˣ) (F : BraidClosure → E),
+    Function.Injective φ ∧ IsConway s F ∧ (s : E) = φ (T 1) ∧ ((s⁻¹ : Eˣ) : E) = φ (T (-1)) ∧ ∀ n : ℤ, ((s ^ n : Eˣ) : E) = φ (T n) := by
   set E := FractionRing K[T;T⁻¹]
   set φ : K[T;T⁻¹] →+* E := algebraMap _ _ with hφ
   have hinj : Function.Injective φ := IsFractionRing.injective _ _
@@ -217,11 +214,18 @@ theorem colourDet_eq_eval {K : Type} [Field K] {v₀ : V} (h₀ : ∀ x, D.r v�
   have hzs : ((s : E) - ((s⁻¹ : Eˣ) : E)) * ((s : E) - ((s⁻¹ : Eˣ) : E))⁻¹ = 1 := by
     refine mul_inv_cancel₀ ?_
     rw [s1, s2, ← map_sub]; exact (map_ne_zero_iff φ hinj).2 hz
-  have hF := isConway_conway _ hzs
+  exact ⟨E, inferInstance, φ, s, _, hinj, isConway_conway _ hzs, s1, s2, fun n => by rw [hs, ← map_zpow, ← hq]; rfl⟩
+
+/-- **The determinant of the colouring equations is the Conway polynomial**, up to a power of `q`. -/
+theorem colourDet_eq_eval {K : Type} [Field K] {v₀ : V} (h₀ : ∀ x, D.r v₀ ∉ D.hull x) {ε : X → Bool} {h : V → ℝ}
+    (hf : D.Fits Finset.univ ε h) {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : D.IsLift Finset.univ h L) {P : Polynomial ℤ}
+    (hP : HasConway.{0} ⟦L⟧ P) : ∃ m : ℤ, D.colourDet (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε =
+      T m * P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1)) := by
+  haveI : Nonempty V := ⟨v₀⟩
+  obtain ⟨E, _, φ, s, F, hinj, hF, s1, s2, h2⟩ := exists_isConway_laurent K
   have h1 := colourDet_eq (D := D) (isConwayState hF) h₀ Finset.univ ε
   simp only at h1
   rw [stateLink_type hf hL, hP E s _ hF, s1, s2, ← colourDet_map, ← map_sub] at h1
-  have h2 : ∀ n : ℤ, ((s ^ n : Eˣ) : E) = φ (T n) := fun n => by rw [hs, ← map_zpow, ← hq]; rfl
   have h5 : P.eval₂ (Int.castRingHom E) (φ (T 1 - T (-1))) = φ (P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1))) := by
     rw [Polynomial.hom_eval₂]; congr 1; exact RingHom.ext_int _ _
   rw [h2, h2, h5, ← map_mul, ← map_mul] at h1
