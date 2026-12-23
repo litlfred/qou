@@ -16,8 +16,8 @@ read off the probe's quotient complexes:
   and faces, `(g, c)` fixes a cell only when `g` is a transposition (class `1`) or a double
   transposition (class `2`) (`rev_vertex_count`, `rev_edge_counts`, `rev_face_count`).
 
-The table `sigRefl` of the reflecting quotients `B/(H × c)` is probe data, checked for
-consistency only; it is the content of `rem:bring-orbifold-reflection-quotients`.
+The table `sigRefl` of the reflecting quotients `B/(H × c)` is proved separately, in
+`BringReflectingQuotients.lean`.
 -/
 
 namespace QOU.Brings.OrbifoldSignatures

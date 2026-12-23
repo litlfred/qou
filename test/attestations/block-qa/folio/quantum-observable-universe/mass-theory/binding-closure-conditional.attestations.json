@@ -168,6 +168,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: given (C) B = Σ_n B_n and (B) B_n = m_e a_D^(n), then B = m_e Σ_n a_D^(n). Lean binding_closure_conditional [BindingClosureInput]: H.total = H.m_e * Σ_{n<maxOrder} H.swPeriod n, from fields body_is_series (C) and term_id (B) by Finset.mul_sum; the narrative proof is the same substitute-and-factor argument. The second (residue) equality is cited to prop:sw-period-residue-sum, not reproved here, as the statement says.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "baf20a02b336",
+          "ts": "2a53414e6c39",
+          "lean": "816e79dc892c"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Given (C) B(K)=finite sum of B_n and (B) B_n=m_e a_D^(n): B(K)=m_e sum a_D^(n). If each period is an integral over a positively oriented boundary enclosing exactly the poles E_n, B(K)=2 pi i m_e sum of residues. Lean: binding_closure_conditional: from the class fields body_is_series and term_id over R, total=m_e*sum over range maxOrder of swPeriod. The residue form is not in it. First formula is distributivity over a finite sum; the second is the cited residue proposition applied termwise, whose hypotheses are stated. Both inputs are plainly marked as hypotheses.",
+        "notes": "Second independent read, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T22:45:53.000Z",
+        "reviewed_sha": "cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a56f4df3",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -971,6 +988,25 @@
         "severity": "minor",
         "evidence": "Same sentence: a 42-word single clause whose subject is a 20-word gerund phrase ('packaging the multi-body sum structure through this specific closure mechanism to capture the Seiberg-Witten periods') before the verb 'establishes' ever arrives.",
         "notes": "NOT fixed - resolved by the deletion proposed under trap-closing-aphorism."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "baf20a02b336",
+          "ts": "2a53414e6c39",
+          "lean": "816e79dc892c"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Given (C) B(K)=finite sum of B_n and (B) B_n=m_e a_D^(n): B(K)=m_e sum a_D^(n). If each period is an integral over a positively oriented boundary enclosing exactly the poles E_n, B(K)=2 pi i m_e sum of residues. Lean: binding_closure_conditional: from the class fields body_is_series and term_id over R, total=m_e*sum over range maxOrder of swPeriod. The residue form is not in it. First formula is distributivity over a finite sum; the second is the cited residue proposition applied termwise, whose hypotheses are stated. Both inputs are plainly marked as hypotheses.",
+        "notes": "Second independent read, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T22:45:53.000Z",
+        "reviewed_sha": "cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a56f4df3",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

@@ -16,7 +16,6 @@ Continues `QOU.LiftingDescent.TwistedDeformation`.
 * `TwistedGaugeEquiv.exists_localIso`: untwisted deformations that are twisted gauge equivalent
   are gauge equivalent. With existence, this is the bijection of Yekutieli's Cor 7.5.
 * `global_gluing`: existence and uniqueness in one statement.
-* `Deformation.trivial`, `TwistedDeformation.trivial`: the definitions are inhabited.
 
 No `sorry`, no axiom, no empirical input.
 
@@ -29,21 +28,22 @@ universe w u
 
 namespace QOU.LiftingDescent
 
-open CategoryTheory Opposite TopologicalSpace CentralExtension.Cech
+open CategoryTheory Opposite TopologicalSpace CentralExtension.Cech MathlibExt.AdicDeformation
 
-variable {X : Type u} [TopologicalSpace X] {I : Type w} {𝒪 : (Opens X)ᵒᵖ ⥤ CommRingCat.{w}}
-  {U : I → Opens X} {D D' : ∀ i, Deformation 𝒪 (U i)}
+variable {X : Type u} [TopologicalSpace X] {I : Type w} {R : Type w} [CommRing R]
+  {𝔞 : Ideal R} {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} R}
+  {U : I → Opens X} {D D' : ∀ i, Deformation 𝔞 𝒪 (U i)}
 
-theorem map_map_ring (A : (Opens X)ᵒᵖ ⥤ RingCat.{w}) {S T V : Opens X} (f : T ⟶ S) (g : V ⟶ T)
+theorem map_map_ring (A : (Opens X)ᵒᵖ ⥤ AlgCat.{w} R) {S T V : Opens X} (f : T ⟶ S) (g : V ⟶ T)
     (x : A.obj (op S)) : (A.map g.op).hom ((A.map f.op).hom x) = (A.map (g ≫ f).op).hom x := by
-  rw [← RingCat.comp_apply, ← Functor.map_comp]; rfl
+  rw [← AlgCat.comp_apply, ← Functor.map_comp]; rfl
 
 namespace OverlapMaps
 
 variable (M : OverlapMaps U D)
 
 /-- Restriction of glued sections. -/
-def restrict {S T : Opens X} (f : T ⟶ S) : M.sections S →+* M.sections T where
+def restrict {S T : Opens X} (f : T ⟶ S) : M.sections S →ₐ[R] M.sections T where
   toFun s := ⟨fun i => ((D i).A.map (homOfLE (inf_le_inf_right (U i) (leOfHom f))).op).hom (s.1 i),
     fun i j V a b => by
       rw [map_map_ring, map_map_ring]
@@ -52,14 +52,15 @@ def restrict {S T : Opens X} (f : T ⟶ S) : M.sections S →+* M.sections T whe
   map_mul' _ _ := Subtype.ext (funext fun _ => map_mul _ _ _)
   map_zero' := Subtype.ext (funext fun _ => map_zero _)
   map_add' _ _ := Subtype.ext (funext fun _ => map_add _ _ _)
+  commutes' r := Subtype.ext (funext fun i => ((D i).A.map _).hom.commutes r)
 
 /-- **The glued presheaf of algebras.** -/
-def glued : (Opens X)ᵒᵖ ⥤ RingCat.{w} where
-  obj T := RingCat.of (M.sections T.unop)
-  map f := RingCat.ofHom (M.restrict f.unop)
-  map_id T := RingCat.hom_ext <| RingHom.ext fun (s : M.sections T.unop) =>
+def glued : (Opens X)ᵒᵖ ⥤ AlgCat.{w} R where
+  obj T := AlgCat.of R (M.sections T.unop)
+  map f := AlgCat.ofHom (M.restrict f.unop)
+  map_id T := AlgCat.hom_ext _ <| AlgHom.ext fun (s : M.sections T.unop) =>
     Subtype.ext <| funext fun i => congrArg (fun F => F.hom (s.1 i)) ((D i).A.map_id _)
-  map_comp _ _ := RingCat.hom_ext <| RingHom.ext fun (s : M.sections _) =>
+  map_comp _ _ := AlgCat.hom_ext _ <| AlgHom.ext fun (s : M.sections _) =>
     Subtype.ext <| funext fun i => (map_map_ring (D i).A _ _ (s.1 i)).symm
 
 /-- The local identifications of `sectionsEquiv` commute with restriction. -/
@@ -82,7 +83,7 @@ end OverlapMaps
 
 /-- The gluing axiom over open sets `T ⊆ S`, in elements: for any open cover `V` of `T`, matching sections come from
 exactly one section. -/
-def HasGluing (S : Opens X) (A : (Opens X)ᵒᵖ ⥤ RingCat.{w}) : Prop :=
+def HasGluing (S : Opens X) (A : (Opens X)ᵒᵖ ⥤ AlgCat.{w} R) : Prop :=
   ∀ {K : Type w} (T : Opens X) (_ : T ≤ S) (V : K → Opens X) (hV : ∀ k, V k ≤ T) (_ : T ≤ ⨆ k, V k)
     (s : ∀ k, A.obj (op (V k))),
     (∀ (k l : K) ⦃W : Opens X⦄ (a : W ⟶ V k) (b : W ⟶ V l),
@@ -135,13 +136,12 @@ theorem OverlapMaps.glued_hasGluing (M : OverlapMaps U D) (hD : ∀ i, HasGluing
 
 /-! ### Item 2: untwisted deformations with the same twisted deformation are isomorphic -/
 
-/-- A family of isomorphisms of local deformations over the cover, the identity modulo `h`. -/
-structure LocalIso (U : I → Opens X) (D D' : ∀ i, Deformation 𝒪 (U i)) where
+/-- A family of isomorphisms of local deformations over the cover, the identity modulo `𝔞`. -/
+structure LocalIso (U : I → Opens X) (D D' : ∀ i, Deformation 𝔞 𝒪 (U i)) where
   /-- The isomorphism over `T ⊆ Uᵢ`. -/
-  θ (i : I) ⦃T : Opens X⦄ (a : T ⟶ U i) : (D i).A.obj (op T) ≃+* (D' i).A.obj (op T)
+  θ (i : I) ⦃T : Opens X⦄ (a : T ⟶ U i) : (D i).A.obj (op T) ≃ₐ[R] (D' i).A.obj (op T)
   π_θ (i : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (x : (D i).A.obj (op T)) :
     (D' i).π (op T) (θ i a x) = (D i).π (op T) x
-  θ_h (i : I) ⦃T : Opens X⦄ (a : T ⟶ U i) : θ i a ((D i).h (op T)) = (D' i).h (op T)
   map_θ (i : I) ⦃T T' : Opens X⦄ (f : T ⟶ T') (a : T' ⟶ U i) (x : (D i).A.obj (op T')) :
     ((D' i).A.map f.op).hom (θ i a x) = θ i (f ≫ a) (((D i).A.map f.op).hom x)
 
@@ -173,17 +173,16 @@ def TwistedDeformation.untwist (G : TwistedDeformation U D)
 def TwistedDeformation.untwistEquiv (G : TwistedDeformation U D)
     (b : GaugeCochain U fun i => (D i).gauges) (hb : G.toTwistedGluing.Untwisted b) :
     TwistedGaugeEquiv G (G.untwist b hb) where
-  θ _ _ _ := RingEquiv.refl _
+  θ _ _ _ := AlgEquiv.refl
   π_θ _ _ _ _ := rfl
-  θ_h _ _ _ := rfl
   map_θ _ _ _ _ _ _ := rfl
   b := b
   ψ_θ _ _ _ _ _ _ := rfl
   g_θ i j k _ p q r := congrArg (D i).val (hb i j k p q r).symm
 
 /-- Conjugation by a gauge element, as an automorphism. -/
-def Deformation.conjEquiv {V : Opens X} (D : Deformation 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
-    D.A.obj T ≃+* D.A.obj T :=
+def Deformation.conjEquiv {V : Opens X} (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
+    D.A.obj T ≃ₐ[R] D.A.obj T :=
   { D.conj u with
     invFun := D.conj u⁻¹
     left_inv := fun x => by
@@ -196,10 +195,10 @@ def Deformation.conjEquiv {V : Opens X} (D : Deformation 𝒪 V) {T : (Opens X)�
 
 /-- **Uniqueness of the global object, as injectivity of `deformations → twisted deformations`**
 (Yekutieli, Cor 7.5). If two untwisted deformations are twisted gauge equivalent, they are gauge
-equivalent: some local isomorphisms, the identity modulo `h`, commute with the gluing maps on the
+equivalent: some local isomorphisms, the identity modulo `𝔞`, commute with the gluing maps on the
 nose, so they glue to an isomorphism of the global algebras. -/
 theorem TwistedGaugeEquiv.exists_localIso {G : TwistedDeformation U D}
-    {G' : TwistedDeformation U D'} (e : TwistedGaugeEquiv G G') (K : Contraction (layer 𝒪) U)
+    {G' : TwistedDeformation U D'} (e : TwistedGaugeEquiv G G') (K : ∀ n, Contraction (layer 𝔞 𝒪 n) U)
     (hG : ∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
       G.g i j k p q r = 1)
     (hG' : ∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
@@ -217,15 +216,11 @@ theorem TwistedGaugeEquiv.exists_localIso {G : TwistedDeformation U D}
   obtain ⟨v, hv⟩ := G.exists_intertwiner K 1 e.b h1 hb
   let c : ∀ (i : I) ⦃T : Opens X⦄ (_ : T ⟶ U i), (D i).gauges.obj (op T) :=
     fun i T a => (D i).gauges.map a.op (v i)
-  refine ⟨⟨fun i T a => ((D i).conjEquiv (c i a)).trans (e.θ i a), ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨fun i T a => ((D i).conjEquiv (c i a)).trans (e.θ i a), ?_, ?_⟩, ?_⟩
   · intro i T a x
     refine (e.π_θ i a _).trans ?_
     change (D i).π _ ((D i).val _ * x * (D i).val _) = _
     rw [map_mul, map_mul, (D i).π_val, (D i).π_val, one_mul, mul_one]
-  · intro i T a
-    refine Eq.trans (congrArg (e.θ i a) ?_) (e.θ_h i a)
-    change (D i).val _ * _ * (D i).val _ = _
-    rw [← ((D i).formal a).central, mul_assoc, (D i).val_mul_inv, mul_one]
   · intro i T T' f a x
     refine (e.map_θ i f a _).trans (congrArg _ ?_)
     change ((D i).A.map f.op).hom ((D i).val _ * x * (D i).val _) = (D i).val _ * _ * (D i).val _
@@ -240,28 +235,28 @@ theorem TwistedGaugeEquiv.exists_localIso {G : TwistedDeformation U D}
 
 /-! ### The two items together -/
 
-/-- **Global gluing** (Yekutieli, Thm 7.2 and Cor 7.5, on a fixed cover). Suppose the Čech complex
-of `𝒪` on `U` is contractible.
+/-- **Global gluing** (Yekutieli, Thm 7.2 and Cor 7.5, on a fixed cover). Suppose the Čech
+complexes on `U` of the layers `(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪` are contractible.
 
 1. Every twisted deformation `G` is twisted gauge equivalent to an untwisted one, `H`. The overlap
    maps of `H` compose on the nose. Its glued presheaf of algebras is a sheaf when the local
    algebras are sheaves on the `Uᵢ`. Inside `Uₖ` it is the `k`-th local algebra, compatibly with
    restriction and with the overlap maps.
 2. Two untwisted deformations that are twisted gauge equivalent are gauge equivalent. -/
-theorem global_gluing (K : Contraction (layer 𝒪) U) :
-    (∀ {D : ∀ i, Deformation 𝒪 (U i)} (G : TwistedDeformation U D),
+theorem global_gluing (K : ∀ n, Contraction (layer 𝔞 𝒪 n) U) :
+    (∀ {D : ∀ i, Deformation 𝔞 𝒪 (U i)} (G : TwistedDeformation U D),
       ∃ (H : TwistedDeformation U D) (_ : TwistedGaugeEquiv G H),
         (∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
           H.g i j k p q r = 1) ∧
         H.IsStrict ∧
         ((∀ i, HasGluing (U i) (D i).A) → HasGluing ⊤ H.glued) ∧
         ∃ e : ∀ (k : I) ⦃T : Opens X⦄ (_ : T ⟶ U k),
-            H.glued.obj (op T) ≃+* (D k).A.obj (op T),
+            H.glued.obj (op T) ≃ₐ[R] (D k).A.obj (op T),
           (∀ (k : I) ⦃T S : Opens X⦄ (f : T ⟶ S) (a : S ⟶ U k) (s : H.glued.obj (op S)),
             e k (f ≫ a) ((H.glued.map f.op).hom s) = ((D k).A.map f.op).hom (e k a s)) ∧
           ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (s : H.glued.obj (op T)),
             e i p s = H.ψ i j p q (e j q s)) ∧
-    ∀ {D D' : ∀ i, Deformation 𝒪 (U i)} {G : TwistedDeformation U D}
+    ∀ {D D' : ∀ i, Deformation 𝔞 𝒪 (U i)} {G : TwistedDeformation U D}
       {G' : TwistedDeformation U D'} (_ : TwistedGaugeEquiv G G'),
       (∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
         G.g i j k p q r = 1) →
@@ -276,47 +271,5 @@ theorem global_gluing (K : Contraction (layer 𝒪) U) :
     (G.change b).glued_hasGluing, fun k _ a => OverlapMaps.sectionsEquiv hs k a,
     fun k _ _ f a s => OverlapMaps.sectionsEquiv_restrict hs k f a s,
     fun i j _ p q s => OverlapMaps.sectionsEquiv_overlap hs i j p q s⟩
-
-/-! ### The definitions are inhabited -/
-
-/-- The undeformed power series over `𝒪`. -/
-noncomputable def Deformation.trivial (𝒪 : (Opens X)ᵒᵖ ⥤ CommRingCat.{w}) (V : Opens X) :
-    Deformation 𝒪 V where
-  A :=
-    { obj := fun T => RingCat.of (PowerSeries (𝒪.obj T))
-      map := fun f => RingCat.ofHom (PowerSeries.map (𝒪.map f).hom)
-      map_id := fun T => RingCat.hom_ext <| RingHom.ext fun (x : PowerSeries (𝒪.obj T)) =>
-        PowerSeries.ext fun n => by
-          change PowerSeries.coeff n (PowerSeries.map _ x) = PowerSeries.coeff n x
-          rw [PowerSeries.coeff_map, 𝒪.map_id]; rfl
-      map_comp := fun {T _ _} f g => RingCat.hom_ext <| RingHom.ext
-        fun (x : PowerSeries (𝒪.obj T)) => PowerSeries.ext fun n => by
-          change PowerSeries.coeff n (PowerSeries.map _ x) =
-            PowerSeries.coeff n (PowerSeries.map _ (PowerSeries.map _ x))
-          rw [PowerSeries.coeff_map, PowerSeries.coeff_map, PowerSeries.coeff_map, 𝒪.map_comp]
-          rfl }
-  h _ := PowerSeries.X
-  π _ := PowerSeries.constantCoeff
-  map_h f := PowerSeries.map_X _
-  π_map f x := by
-    change PowerSeries.constantCoeff (PowerSeries.map _ x) = _
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
-      PowerSeries.coeff_zero_eq_constantCoeff_apply]
-  formal {T} _ := isFormalDeformation_powerSeries (𝒪.obj (op T))
-
-/-- The twisted deformation with one local object, identity maps and no twist. -/
-noncomputable def TwistedDeformation.trivial (U : I → Opens X)
-    (𝒪 : (Opens X)ᵒᵖ ⥤ CommRingCat.{w}) :
-    TwistedDeformation U fun i => Deformation.trivial 𝒪 (U i) where
-  ψ _ _ _ _ _ := RingHom.id _
-  ψ_h _ _ _ _ _ := rfl
-  π_ψ _ _ _ _ _ _ := rfl
-  map_ψ _ _ _ _ _ _ _ _ := rfl
-  g _ _ _ _ _ _ _ := 1
-  map_g _ _ _ _ _ _ _ _ _ := map_one _
-  ψ_ψ _ _ _ _ _ _ _ x := by
-    rw [inv_one, Deformation.val_one, one_mul, mul_one]; rfl
-  tetrahedron _ _ _ _ _ _ _ _ _ := by
-    rw [Deformation.val_one]; rfl
 
 end QOU.LiftingDescent

@@ -100,6 +100,11 @@ magnitudes are not interpreted.
 brackets nonzero, the hook-length definition above gives $q^{m_n}D(n) = P_n(q)$ for an explicit
 $P_n \in \mathbb{Z}[q]$. In particular $D(2) = D(3) = 0$, $D(4) = q^{-2}\Phi_1^2\Phi_3$ and
 $D(5) = 2q^{-4}\Phi_1^2\Phi_2^2\Phi_3\Phi_6$, so the forward direction holds for every $n \le 5$.
+For $n = 4, 5, 6$ these values need no hypothesis on $q$: over every commutative ring and for every
+unit $q$, the definition gives $q^2D(4) = \Phi_1^2\Phi_3$, $q^4D(5) = 2\Phi_1^2\Phi_2^2\Phi_3\Phi_6$
+and $q^7D(6) = \Phi_1^2\Phi_5\,C_6$. Each shape's $\dim_q(\lambda)$ is computed once in
+$\mathbb Z[q, q^{-1}]$, where the hook brackets are nonzero, and the identity is carried to any ring
+by the substitution $q \mapsto q$.
 *The converse through $n = 20$:* for $6 \le n \le 20$, $P_n$ is not $c\,q^j\prod_k\Phi_k$. The
 certificate is finite integer arithmetic: if $P = c\,q^j\prod\Phi_k$ and $p \mid P(a)$,
 $p \nmid a$, $p \nmid P(b)$, then $a^k \equiv 1 \pmod p$ for some factor $\Phi_k$, so the

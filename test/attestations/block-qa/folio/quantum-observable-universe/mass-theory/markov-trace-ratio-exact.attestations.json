@@ -56,6 +56,23 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New Backing markov_trace_ratio_exact: with s=q^{1/2}>0 and J = (-s-s^-1)^{n-1} (-s^-3)^{-w} tr, proves J1 != 0-safe ratio J1/J2 = (-s^-3)^{w2-w1} tr1/tr2 (writhe factor now included; the old Lean dropped it), equality when writhes agree, and for c>0 invariance of Gram/cost ratios, LP argmin and dual feasibility under rescaling. Traces enter as scalars, as in the statement."
+      },
+      {
+        "field_hash": {
+          "md": "45b645d3ba17",
+          "ts": "fdeb253d8a87",
+          "lean": "3b5dacdd1c92"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q>0, tr(b2)!=0, equal strand number: J1/J2=(-q^{-3/2})^{w2-w1} tr1/tr2. Rescaling tr_M by c>0 keeps ratios, feasible points and minimisers of the LP, and maps dual optima (y0,y,w) to (c y0,y,c w). Lean: markov_trace_ratio_exact: the same over a commutative ring with s=q^{1/2} a unit and s^2+1, tr2 units; Gram/cost ratios; argmin over any fixed feasible set; Gx>=0 invariant; DualOptimal iff under (c y0,y,c w), c>0 a unit. Signs, exponents and the dual equation/objective agree with operator-selection-lp. The non-invariance remark holds: for sigma_1 in B_2, J=(q^2+q)z, not 1 at z=q^3/(q^2+1).",
+        "notes": "Second independent read, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T22:45:53.000Z",
+        "reviewed_sha": "cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a56f4df3",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -690,6 +707,25 @@
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
         "evidence": "Speakable.",
         "notes": "Two out-of-criterion notes. (1) STATEMENT/PROOF MISMATCH: this block gives C(n,q) = (-q^{1/2}-q^{-1/2})^{n-1} with no writhe factor, while its proof sibling gives C(n,q) = (-q^{1/2}-q^{-1/2})^{n-1} (-q^{-3/2})^{-w(beta)} and explicitly notes the writhe term only cancels for equal-writhe braids; as stated here the proposition is false for braids of different writhe. (2) CONVENTION: that C is the loop value (-1/z)^{n-1} at convention C, since 1/(q^{1/2}+q^{-1/2}) is exactly z_C; under production convention D the loop value is 1/z_D = (q^2+1)/q^3. Not load-bearing for the ratio claim (any C depending only on n, q, w cancels), but the identity J = C tr_M as written is convention-C-tied. Cross-check: z/z_- = q^4 identically at D but not at C (symbolic), i.e. only D kills l(lambda)>=3, so the Jones/TL reading belongs to D."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "45b645d3ba17",
+          "ts": "fdeb253d8a87",
+          "lean": "3b5dacdd1c92"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q>0, tr(b2)!=0, equal strand number: J1/J2=(-q^{-3/2})^{w2-w1} tr1/tr2. Rescaling tr_M by c>0 keeps ratios, feasible points and minimisers of the LP, and maps dual optima (y0,y,w) to (c y0,y,c w). Lean: markov_trace_ratio_exact: the same over a commutative ring with s=q^{1/2} a unit and s^2+1, tr2 units; Gram/cost ratios; argmin over any fixed feasible set; Gx>=0 invariant; DualOptimal iff under (c y0,y,c w), c>0 a unit. Signs, exponents and the dual equation/objective agree with operator-selection-lp. The non-invariance remark holds: for sigma_1 in B_2, J=(q^2+q)z, not 1 at z=q^3/(q^2+1).",
+        "notes": "Second independent read, by a reviewer agent that did not write the text.",
+        "reviewed_at": "2026-12-22T22:45:53.000Z",
+        "reviewed_sha": "cd269bb1dd8a70ed2b233b0efe4b61f2b66e030e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a56f4df3",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
