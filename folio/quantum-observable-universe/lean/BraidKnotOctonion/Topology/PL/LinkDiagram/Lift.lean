@@ -6,6 +6,7 @@ import BraidKnotOctonion.Topology.PL.LinkDiagram.Shadow
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
 import BraidKnotOctonion.Topology.PL.RegularProjection
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.EdgeSystemFamily
+import QOU.Transcendental.BraidKnotOctonion.LinkDiagram.LiftCont
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -139,20 +140,12 @@ lemma Fits.convex (hf : D.Fits A ε h) (hf' : D.Fits A ε h') {x : ℝ} (h0 : 0 
     D.Fits A ε fun v => (1 - x) * h v + x * h' v := fun y hy =>
   ⟨fun e => ((hf y hy).1 e).convex ((hf' y hy).1 e) h0 h1, fun e => ((hf y hy).2 e).convex ((hf' y hy).2 e) h0 h1⟩
 
-lemma continuous_lift (v : V) : Continuous fun x : unitInterval => D.lift (fun v => (1 - x.1) * h v + x.1 * h' v) v := by
-  refine continuous_pi fun i => ?_
-  fin_cases i
-  · exact continuous_const
-  · exact continuous_const
-  · change Continuous fun x : unitInterval => (1 - x.1) * h v + x.1 * h' v
-    fun_prop
-
 /-- **The type of the link does not depend on the heights.** -/
 theorem IsLift.deltaEquiv {L L' : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : D.IsLift A h L) (hL' : D.IsLift A h' L')
     (hf : D.Fits A ε h) (hf' : D.Fits A ε h') : DeltaEquiv L L' := by
   refine EdgeSystem.deltaEquiv_of_family (I := V) (fun x => D.lift fun v => (1 - x.1) * h v + x.1 * h' v)
     (fun x v => D.lift (fun v => (1 - x.1) * h v + x.1 * h' v) (D.next A v))
-    (fun v => continuous_lift v) (fun v => continuous_lift _)
+    (fun v => continuous_vertical _ _ _ _) (fun v => continuous_vertical _ _ _ _)
     (fun x => edgeSystem_lift (hf.convex hf' x.2.1 x.2.2)) ?_ ?_
   · simpa using hL
   · simpa using hL'

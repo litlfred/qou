@@ -280,12 +280,12 @@ theorem exists_detour (hx : x ∈ A) (hk : D.Fits (A.erase x) ε k)
     (EdgeSystem.deltaEquiv_of_family _ _ ?_ ?_ sys ?_ hN))
   · rintro (_ | v)
     · exact continuous_const
-    · exact continuous_lift v
+    · exact continuous_vertical _ _ _ _
   · rintro (_ | v)
-    · exact continuous_lift _
+    · exact continuous_vertical _ _ _ _
     · by_cases hv : v = D.a x
       · simp only [detT, if_pos hv]; exact continuous_const
-      · simp only [detT, if_neg hv]; exact continuous_lift _
+      · simp only [detT, if_neg hv]; exact continuous_vertical _ _ _ _
   · simpa using hK'
 
 end Shadow

@@ -8752,6 +8752,7 @@ import MathlibExt.LinkDiagram.PlaneParity
 import MathlibExt.LinkDiagram.CycleRank
 import HeckeTemperleyLieb.DiagramDegreeBounds
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Shadow
+import QOU.Transcendental.BraidKnotOctonion.LinkDiagram.LiftCont
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Lift
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Detour
 import BraidKnotOctonion.Topology.PL.LinkDiagram.SkeinState
@@ -8766,4 +8767,5 @@ import BraidKnotOctonion.Topology.PL.LinkDiagram.ShortEdges
 import BraidKnotOctonion.Topology.PL.LinkDiagram.BraidDiagram
 import QOU.BraidsAndKnots.GenBraid.DiagramCrossings
 import QOU.BraidsAndKnots.GenBraid.DiagramCrossingNumber
+import QOU.Transcendental.BraidKnotOctonion.GenBraid.SkewIsotopy
 import QOU.BraidsAndKnots.GenBraid.CrossingNumber
