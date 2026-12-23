@@ -43,10 +43,57 @@ theorem stableGLMap_apply (g : stableGL R) (v : ℕ →₀ R) :
       coeffMap φ (((g : (StableEnd R)ˣ) : StableEnd R) v) :=
   stableEndMap_coeffMap φ _ v
 
+theorem coeffMap_comp {T : Type*} [Ring T] (ψ : S →+* T) (v : ℕ →₀ R) :
+    coeffMap (ψ.comp φ) v = coeffMap ψ (coeffMap φ v) := Finsupp.ext fun _ => rfl
+
+theorem stableGLMap_comp {T : Type*} [Ring T] (ψ : S →+* T) :
+    stableGLMap (ψ.comp φ) = (stableGLMap ψ).comp (stableGLMap φ) :=
+  MonoidHom.ext fun g => Subtype.ext (Units.ext (stableEnd_ext (ψ.comp φ) fun v => by
+    change stableEndMap (ψ.comp φ) _ _ = stableEndMap ψ (stableEndMap φ _) _
+    rw [stableEndMap_coeffMap]
+    simp only [coeffMap_comp, stableEndMap_coeffMap]))
+
+omit [Ring S] in
+theorem coeffMap_id (v : ℕ →₀ R) : coeffMap (RingHom.id R) v = v := Finsupp.ext fun _ => rfl
+
+omit [Ring S] in
+theorem stableGLMap_id : stableGLMap (RingHom.id R) = MonoidHom.id _ :=
+  MonoidHom.ext fun g => Subtype.ext (Units.ext (stableEnd_ext (RingHom.id R) fun v => by
+    change stableEndMap (RingHom.id R) _ _ = _
+    rw [stableEndMap_coeffMap, coeffMap_id, coeffMap_id]
+    rfl))
+
 /-- **The map `K_m(R)_ℚ → K_m(S)_ℚ`** induced by a ring homomorphism. -/
 noncomputable def rationalKMap {R S : Type} [Ring R] [Ring S] (φ : R →+* S) (m : ℕ) :
     RationalK R m →ₗ[ℚ] RationalK S m :=
   (homologyMap ℚ (stableGLMap φ) m).restrict fun _ hx => map_mem_primitiveHomology ℚ _ hx
+
+theorem rationalKMap_comp {R S T : Type} [Ring R] [Ring S] [Ring T] (φ : R →+* S) (ψ : S →+* T)
+    (m : ℕ) : rationalKMap (ψ.comp φ) m = (rationalKMap ψ m).comp (rationalKMap φ m) :=
+  LinearMap.ext fun x => Subtype.ext (by
+    change homologyMap ℚ (stableGLMap (ψ.comp φ)) m x.1 =
+      homologyMap ℚ (stableGLMap ψ) m (homologyMap ℚ (stableGLMap φ) m x.1)
+    rw [stableGLMap_comp, homologyMap_comp])
+
+theorem rationalKMap_id {R : Type} [Ring R] (m : ℕ) :
+    rationalKMap (RingHom.id R) m = LinearMap.id :=
+  LinearMap.ext fun x => Subtype.ext (by
+    change homologyMap ℚ (stableGLMap (RingHom.id R)) m x.1 = x.1
+    rw [stableGLMap_id, homologyMap_id])
+
+/-- A ring isomorphism induces an isomorphism of rational K-groups. -/
+theorem rationalKMap_bijective_of_ringEquiv {R S : Type} [Ring R] [Ring S] (e : R ≃+* S)
+    (m : ℕ) : Function.Bijective (rationalKMap (e : R →+* S) m) := by
+  refine Function.bijective_iff_has_inverse.2 ⟨rationalKMap (e.symm : S →+* R) m, fun x => ?_,
+    fun x => ?_⟩
+  · have h := congrArg (fun f => f x) (rationalKMap_comp (e : R →+* S) (e.symm : S →+* R) m)
+    simp only [RingEquiv.symm_comp, rationalKMap_id, LinearMap.id_apply,
+      LinearMap.comp_apply] at h
+    exact h.symm
+  · have h := congrArg (fun f => f x) (rationalKMap_comp (e.symm : S →+* R) (e : R →+* S) m)
+    simp only [RingEquiv.comp_symm, rationalKMap_id, LinearMap.id_apply,
+      LinearMap.comp_apply] at h
+    exact h.symm
 
 end StableMap
 
@@ -92,7 +139,7 @@ omit [IsDomain R] [IsDedekindDomain R] in
 theorem incl_injective : Function.Injective (incl R N) := fun _ _ h =>
   funext fun i => IsFractionRing.injective R K (congrFun h i)
 
-omit [IsDedekindDomain R] in
+omit [IsDomain R] [IsDedekindDomain R] in
 theorem incl_single (j : Fin N) : incl R N (Pi.single j 1) = Pi.single j 1 := by
   refine funext fun i => ?_
   rw [incl_apply]
@@ -116,7 +163,7 @@ noncomputable def baseLvl : levelInStable R N →* (V ≃ₗ[K] V) :=
 noncomputable def toGL (a : levelInStable R N) : LinearMap.GeneralLinearGroup R (Fin N → R) :=
   levelGLEquiv R N (Subgroup.subgroupOfEquivOfLe (le_iSup (levelGL R) N) a)
 
-omit [IsDedekindDomain R] in
+omit [IsDomain R] [IsDedekindDomain R] in
 theorem baseLvl_incl (a : levelInStable R N) (w : Fin N → R) :
     baseLvl R N a (incl R N w) = incl R N ((toGL a : Module.End R (Fin N → R)) w) := by
   refine funext fun i => ?_
@@ -125,7 +172,7 @@ theorem baseLvl_incl (a : levelInStable R N) (w : Fin N → R) :
     algebraMap R K ((((a : stableGL R) : (StableEnd R)ˣ) : StableEnd R) (levelIncl R N w) i)
   rw [levelIncl_incl, stableEndMap_coeffMap, coeffMap_apply]
 
-omit [IsDedekindDomain R] in
+omit [IsDomain R] [IsDedekindDomain R] in
 /-- **`det` commutes with base change**: `det (a ⊗ K) = det a`. -/
 theorem det_baseLvl (a : levelInStable R N) :
     LinearMap.det (baseLvl R N a : V →ₗ[K] V) =
@@ -154,7 +201,7 @@ theorem det_baseLvl (a : levelInStable R N) :
     rw [LinearEquiv.coe_coe, this]; rfl
   rw [h, LinearMap.det_conj, LinearMap.det_baseChange]
 
-omit [IsDedekindDomain R] in
+omit [IsDomain R] [IsDedekindDomain R] in
 theorem baseLvl_inv_incl (a : levelInStable R N) (w : Fin N → R) :
     (baseLvl R N a)⁻¹ (incl R N w) = incl R N ((toGL a⁻¹ : Module.End R (Fin N → R)) w) := by
   rw [← map_inv, baseLvl_incl]
@@ -192,18 +239,51 @@ theorem exists_entry {g : V ≃ₗ[K] V} (hg : g ∈ Γ₀ R ∅ (def0 N)) (j i 
     obtain ⟨o, ho⟩ := mem_std_zero.1 hm i
     exact ⟨o, ho.symm⟩
 
-/-- The `R`-linear endomorphism of `R^N` given by an element of `Γ₀ ∅ def0`. -/
-noncomputable def lift {g : V ≃ₗ[K] V} (hg : g ∈ Γ₀ R ∅ (def0 N)) : Module.End R (Fin N → R) :=
-  (Pi.basisFun R (Fin N)).constr R fun j i => (exists_entry hg j i).choose
+/-- The `R`-linear endomorphism of `R^N` given by an automorphism of `K^N` with entries in `R`. -/
+noncomputable def lift {g : V ≃ₗ[K] V}
+    (hg : ∀ j i, ∃ r : R, g (Pi.single j 1) i = algebraMap R K r) : Module.End R (Fin N → R) :=
+  (Pi.basisFun R (Fin N)).constr R fun j i => (hg j i).choose
 
-theorem incl_lift {g : V ≃ₗ[K] V} (hg : g ∈ Γ₀ R ∅ (def0 N)) (w : Fin N → R) :
-    incl R N (lift hg w) = g (incl R N w) := by
+omit [IsDomain R] [IsDedekindDomain R] in
+theorem incl_lift {g : V ≃ₗ[K] V} (hg : ∀ j i, ∃ r : R, g (Pi.single j 1) i = algebraMap R K r)
+    (w : Fin N → R) : incl R N (lift hg w) = g (incl R N w) := by
   have h : incl R N ∘ₗ lift hg = (g : V →ₗ[K] V).restrictScalars R ∘ₗ incl R N :=
     (Pi.basisFun R (Fin N)).ext fun j => by
       rw [LinearMap.comp_apply, LinearMap.comp_apply, lift, Module.Basis.constr_basis,
         Pi.basisFun_apply, incl_single]
-      exact funext fun i => (exists_entry hg j i).choose_spec.symm
+      exact funext fun i => (hg j i).choose_spec.symm
   exact LinearMap.congr_fun h w
+
+omit [IsDomain R] [IsDedekindDomain R] in
+/-- **An automorphism of `K^N` whose entries and whose inverse's entries are in `R` comes from
+`GL_N(R)`.** -/
+theorem exists_baseLvl_eq {g : V ≃ₗ[K] V}
+    (hg : ∀ j i, ∃ r : R, g (Pi.single j 1) i = algebraMap R K r)
+    (hg' : ∀ j i, ∃ r : R, g⁻¹ (Pi.single j 1) i = algebraMap R K r) :
+    ∃ a : levelInStable R N, baseLvl R N a = g := by
+  have e₁ : lift hg * lift hg' = 1 := LinearMap.ext fun w => incl_injective (by
+    rw [Module.End.mul_apply, incl_lift, incl_lift]
+    exact g.apply_symm_apply _)
+  have e₂ : lift hg' * lift hg = 1 := LinearMap.ext fun w => incl_injective (by
+    rw [Module.End.mul_apply, incl_lift, incl_lift]
+    exact g.symm_apply_apply _)
+  let u : LinearMap.GeneralLinearGroup R (Fin N → R) := ⟨lift hg, lift hg', e₁, e₂⟩
+  refine ⟨(Subgroup.subgroupOfEquivOfLe (le_iSup (levelGL R) N)).symm
+    ((levelGLEquiv R N).symm u), ?_⟩
+  have hu : toGL ((Subgroup.subgroupOfEquivOfLe (le_iSup (levelGL R) N)).symm
+      ((levelGLEquiv R N).symm u)) = u := by
+    rw [toGL, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
+  refine LinearEquiv.toLinearMap_injective ((Pi.basisFun K (Fin N)).ext fun j => ?_)
+  change baseLvl R N _ (Pi.basisFun K (Fin N) j) = g (Pi.basisFun K (Fin N) j)
+  rw [Pi.basisFun_apply, ← incl_single, baseLvl_incl, hu]
+  exact incl_lift hg _
+
+theorem mem_of_entries {g : V ≃ₗ[K] V}
+    (hg : ∀ j i, ∃ r : R, g (Pi.single j 1) i = algebraMap R K r)
+    (hg' : ∀ j i, ∃ r : R, g⁻¹ (Pi.single j 1) i = algebraMap R K r) :
+    g ∈ Γ₀ R ∅ (def0 N) := by
+  obtain ⟨a, rfl⟩ := exists_baseLvl_eq hg hg'
+  exact baseLvl_mem a
 
 theorem baseΓ_bijective : Function.Bijective (baseΓ R N) := by
   refine ⟨fun a b hab => ?_, fun g => ?_⟩
@@ -212,23 +292,8 @@ theorem baseΓ_bijective : Function.Bijective (baseΓ R N) := by
       exact congrArg (fun g : Γ₀ R ∅ (def0 N) => (g : V ≃ₗ[K] V) (incl R N w)) hab))
     exact (Subgroup.subgroupOfEquivOfLe _).injective ((levelGLEquiv R N).injective h)
   · obtain ⟨g, hg⟩ := g
-    have hg' : g⁻¹ ∈ Γ₀ R ∅ (def0 N) := inv_mem hg
-    have e₁ : lift hg * lift hg' = 1 := LinearMap.ext fun w => incl_injective (by
-      rw [Module.End.mul_apply, incl_lift, incl_lift]
-      exact g.apply_symm_apply _)
-    have e₂ : lift hg' * lift hg = 1 := LinearMap.ext fun w => incl_injective (by
-      rw [Module.End.mul_apply, incl_lift, incl_lift]
-      exact g.symm_apply_apply _)
-    let u : LinearMap.GeneralLinearGroup R (Fin N → R) := ⟨lift hg, lift hg', e₁, e₂⟩
-    refine ⟨(Subgroup.subgroupOfEquivOfLe (le_iSup (levelGL R) N)).symm
-      ((levelGLEquiv R N).symm u), Subtype.ext ?_⟩
-    have hu : toGL ((Subgroup.subgroupOfEquivOfLe (le_iSup (levelGL R) N)).symm
-        ((levelGLEquiv R N).symm u)) = u := by
-      rw [toGL, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
-    refine LinearEquiv.toLinearMap_injective ((Pi.basisFun K (Fin N)).ext fun j => ?_)
-    change baseLvl R N _ (Pi.basisFun K (Fin N) j) = g (Pi.basisFun K (Fin N) j)
-    rw [Pi.basisFun_apply, ← incl_single, baseLvl_incl, hu]
-    exact incl_lift hg _
+    obtain ⟨a, ha⟩ := exists_baseLvl_eq (exists_entry hg) (exists_entry (inv_mem hg))
+    exact ⟨a, Subtype.ext ha⟩
 
 /-- `GL_N(R) ≅ Γ₀ ∅ def0`. -/
 noncomputable def baseΓEquiv : levelInStable R N ≃* Γ₀ R ∅ (def0 N) :=
