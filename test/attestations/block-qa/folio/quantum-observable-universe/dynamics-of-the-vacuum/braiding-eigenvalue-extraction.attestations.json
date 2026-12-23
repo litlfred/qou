@@ -318,8 +318,8 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T13:49:40.000Z",
-        "reviewed_sha": "25e69926f56d52de0a22dd817445217eb983a522",
+        "reviewed_at": "2026-12-23T13:54:26.000Z",
+        "reviewed_sha": "7624e7eebdec663522c4ea2f26d93431854ae675",
         "evidence": "Read statement, narrative proof and the block Lean file side by side.",
         "notes": "Reviewed by the agent that edited the block. braiding_hecke_extraction: nonzero commutative ring, basis 1, beta; unique coefficients, items 1 to 3, mem_spectrum_iff for item 2. Field remarks: exists_basis_of_finrank, braiding_spectrum_field. The closing paragraph on S^2 V + Lambda^2 V refers to prop:braiding-hecke-relation."
       }

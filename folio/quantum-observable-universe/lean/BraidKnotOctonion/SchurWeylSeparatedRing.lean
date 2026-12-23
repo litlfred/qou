@@ -11,7 +11,7 @@ unity. The seminormal splitting `H_{m+1}(q) ≅ ∏_λ End(V_λ)` (`heckeSplitti
 
 * `block h lam`: the image of the central idempotent of `λ`. `sum_block`: each tensor is the sum of
   its components in the blocks.
-* `blockEquiv`: `block h lam ≅ M_λ ⊗ S_λ`, as the space of functions from the standard tableaux of
+* `block_eq_range`: `block h lam ≅ M_λ ⊗ S_λ`, as the space of functions from the standard tableaux of
   shape `λ` to the multiplicity space `M_λ`; `H_{m+1}(q)` acts on the tableaux by the seminormal
   form and trivially on `M_λ` (`Module.SplitIsotypic.rep_isotypicEquiv`).
 * `block_eq_bot`: the block of `λ` is zero when `λ` has more than `d` rows.
@@ -95,27 +95,25 @@ theorem sum_block (h : SeparatedUpTo (R := R) q (m + 1)) (x : Tensor R d (m + 1)
 
 theorem idem_eq_sum (h : SeparatedUpTo (R := R) q (m + 1)) (lam : Nat.Partition (m + 1)) :
     idem h lam = ∑ T, unitA (wed h) lam T T := by
-  apply (wed h).injective
-  rw [map_sum]
-  simp only [W_unitA]
-  have e : wed h (idem h lam) = Pi.single lam 1 := by
-    funext nu
-    show LinearMap.toMatrixAlgEquiv' (heckeSplitting h (idem h lam) nu) = _
-    rw [idem, AlgEquiv.apply_symm_apply]
-    by_cases hn : nu = lam
-    · subst hn; rw [Pi.single_eq_same, Pi.single_eq_same, map_one]
-    · rw [Pi.single_eq_of_ne hn, Pi.single_eq_of_ne hn, map_zero]
-  rw [e]
-  funext nu
-  rw [Finset.sum_apply]
-  by_cases hn : nu = lam
-  · subst hn
-    simp only [Pi.single_eq_same]
-    ext a b
-    simp only [Matrix.sum_apply, Matrix.single, Matrix.of_apply, Matrix.one_apply, ite_and]
-    rw [Finset.sum_ite_eq' Finset.univ a]
-    simp
-  · simp only [Pi.single_eq_of_ne hn, Finset.sum_const_zero]
+  have hr : ∀ nu, rep h (partitionShape nu) (idem h lam) =
+      (Pi.single lam 1 : Blocks R m) nu := fun nu =>
+    congrFun ((heckeSplitting h).apply_symm_apply (Pi.single lam 1)) nu
+  rw [← mul_one (idem h lam), ← sum_unitA_diag (wed h), Finset.mul_sum,
+    Finset.sum_eq_single lam]
+  · rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun T _ => ?_
+    rw [mul_unitA, Finset.sum_eq_single T]
+    · rw [wed_apply, hr, Pi.single_eq_same, Module.End.one_apply, Pi.single_eq_same, one_smul]
+    · intro S _ hS
+      rw [wed_apply, hr, Pi.single_eq_same, Module.End.one_apply, Pi.single_eq_of_ne hS, zero_smul]
+    · exact fun hn => absurd (Finset.mem_univ _) hn
+  · intro nu _ hn
+    rw [Finset.mul_sum]
+    refine Finset.sum_eq_zero fun T _ => ?_
+    rw [mul_unitA]
+    refine Finset.sum_eq_zero fun S _ => ?_
+    rw [wed_apply, hr, Pi.single_eq_of_ne hn, LinearMap.zero_apply, Pi.zero_apply, zero_smul]
+  · exact fun hn => absurd (Finset.mem_univ _) hn
 
 /-- **The block of `λ` is `M_λ ⊗ S_λ`**: it is the image of the functions from the standard tableaux
 of shape `λ` to the multiplicity space `M_λ`, under the isotypic decomposition. -/
