@@ -210,6 +210,28 @@ noncomputable def waveEquiv (hR : ∀ N : ℕ, 0 < N → IsUnit (N : R)) :
   AlgEquiv.ofBijective (waveMap φ)
     ⟨waveMap_injective hφ fun N hN _ h => (hR N hN).mul_right_eq_zero.1 h, waveMap_surjective hφ hR⟩
 
+/-- **The waves are linearly independent** when no positive integer is a zero divisor in `R`. -/
+theorem linearIndependent_waveR (hR : ∀ N : ℕ, 0 < N → ∀ a : R, (N : R) * a = 0 → a = 0) :
+    LinearIndependent R (waveR φ) := by
+  have h : ∀ f : QmodZ →₀ R, Finsupp.linearCombination R (waveR φ) f = waveMap φ f := by
+    intro f
+    induction f using Finsupp.induction_linear with
+    | zero => rw [map_zero]; exact (map_zero (waveMap φ)).symm
+    | add f g hf hg => rw [map_add, hf, hg]; exact (map_add (waveMap φ) f g).symm
+    | single γ a => rw [Finsupp.linearCombination_single]; exact (waveMap_single φ γ a).symm
+  exact fun f g e => waveMap_injective hφ hR (((h f).symm.trans e).trans (h g))
+
+/-- **The waves span the periodic functions** when every positive integer is a unit in `R`. -/
+theorem span_waveR (hR : ∀ N : ℕ, 0 < N → IsUnit (N : R)) :
+    Submodule.span R (Set.range (waveR φ)) = ⊤ := by
+  refine Submodule.eq_top_iff'.2 fun h => ?_
+  obtain ⟨f, rfl⟩ := waveMap_surjective hφ hR h
+  induction f using Finsupp.induction_linear with
+  | zero => exact (map_zero (waveMap φ)).symm ▸ Submodule.zero_mem _
+  | add f g hf hg => exact (map_add (waveMap φ) f g).symm ▸ Submodule.add_mem _ hf hg
+  | single γ a =>
+    exact (waveMap_single φ γ a).symm ▸ Submodule.smul_mem _ _ (Submodule.subset_span ⟨γ, rfl⟩)
+
 /-- **`n · shift n (wave γ) = ∑_{n δ = γ} wave δ`**, over every commutative ring. -/
 theorem natCast_smul_shift_wave {n : ℕ} (hn : 0 < n) (γ : QmodZ) :
     (n : R) • PerR.shift R n hn (waveR φ γ) = ∑ δ ∈ divs n hn γ, waveR φ δ := by

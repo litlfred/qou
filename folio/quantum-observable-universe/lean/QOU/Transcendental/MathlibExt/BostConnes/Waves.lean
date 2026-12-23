@@ -47,10 +47,6 @@ noncomputable def fourier : AddMonoidAlgebra ℂ QmodZ ≃ₐ[ℂ] Per :=
   waveEquiv (φ := rtHom) (fun _ hN => aeval_rtHom hN) fun _ hN =>
     (Nat.cast_ne_zero.2 hN.ne').isUnit
 
-theorem fourier_single (γ : QmodZ) (a : ℂ) :
-    fourier (AddMonoidAlgebra.single γ a) = a • wave γ :=
-  (waveMap_single rtHom γ a).trans (congrArg (a • ·) (waveR_rtHom γ))
-
 /-- The sum of `rt δ ^ x` over the solutions of `n δ = γ`. -/
 theorem sum_divs_zpow {n : ℕ} (hn : 0 < n) (γ : QmodZ) (x : ℤ) :
     ∑ δ ∈ divs n hn γ, rt δ ^ x = n * shift n hn (wave γ) x := by
@@ -76,12 +72,6 @@ noncomputable def waveBasis : Module.Basis QmodZ ℂ Per :=
 @[simp] theorem waveBasis_apply (γ : QmodZ) : waveBasis γ = wave γ := by
   refine (Module.Basis.map_apply _ _ _).trans ?_
   rw [Finsupp.coe_basisSingleOne]
-  exact (fourier_single γ 1).trans (one_smul _ _)
-
-theorem linearIndependent_wave : LinearIndependent ℂ wave := by
-  simpa only [funext waveBasis_apply] using waveBasis.linearIndependent
-
-theorem span_wave : ⊤ ≤ Submodule.span ℂ (Set.range wave) := by
-  rw [← funext waveBasis_apply, waveBasis.span_eq]
+  exact (waveMap_single rtHom γ 1).trans ((one_smul _ _).trans (waveR_rtHom γ))
 
 end BostConnes

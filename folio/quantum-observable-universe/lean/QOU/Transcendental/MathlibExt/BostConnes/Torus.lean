@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.BostConnes.Evolution
+import MathlibExt.BostConnes.PrimeHom
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Analysis.Complex.Circle
@@ -7,8 +8,8 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 /-!
 # The torus of phases
 
-A family `z` in a commutative monoid, one element for each prime, gives the multiplicative function
-`n ↦ ∏ z_p^{v_p(n)}` (`primeHom`). For numbers of absolute value one it is a phase (`ph`).
+A family `z` of numbers of absolute value one, one for each prime, gives the phase
+`n ↦ ∏ z_p^{v_p(n)}` (`ph`), the case of the circle of `MathlibExt.BostConnes.PrimeHom`.
 These phases form the compact group `Torus`, and for `a ≠ b` the mean of `ph z a / ph z b` over the group is zero
 (`integral_ph`).
 -/
@@ -25,47 +26,6 @@ abbrev Torus : Type := Nat.Primes → Circle
 
 noncomputable instance : MeasurableSpace Torus := borel Torus
 instance : BorelSpace Torus := ⟨rfl⟩
-
-section
-
-variable {M : Type*} [CommMonoid M]
-
-/-- `n ↦ ∏ z_p^{v_p(n)}`, for a family `z` in a commutative monoid. -/
-noncomputable def primeHom (z : Nat.Primes → M) (n : ℕ) : M :=
-  n.factorization.prod fun p k => if h : p.Prime then z ⟨p, h⟩ ^ k else 1
-
-theorem primeHom_mul (z : Nat.Primes → M) {n m : ℕ} (hn : 0 < n) (hm : 0 < m) :
-    primeHom z (n * m) = primeHom z n * primeHom z m := by
-  rw [primeHom, Nat.factorization_mul hn.ne' hm.ne', Finsupp.prod_add_index']
-  · rfl
-  · intro p; split_ifs <;> simp
-  · intro p k l
-    split_ifs
-    · rw [pow_add]
-    · rw [one_mul]
-
-theorem primeHom_mul_left (w z : Nat.Primes → M) (n : ℕ) :
-    primeHom (w * z) n = primeHom w n * primeHom z n := by
-  rw [primeHom, primeHom, primeHom, ← Finsupp.prod_mul]
-  refine Finsupp.prod_congr fun p _ => ?_
-  split_ifs
-  · rw [Pi.mul_apply, mul_pow]
-  · rw [one_mul]
-
-/-- The value for the family that is `c` at one prime and `1` elsewhere. -/
-theorem primeHom_single (p : Nat.Primes) (c : M) (n : ℕ) :
-    primeHom (fun q => if q = p then c else 1) n = c ^ n.factorization p := by
-  rw [primeHom, Finsupp.prod, Finset.prod_eq_single (p : ℕ)]
-  · rw [dif_pos p.2]
-    exact congrArg (· ^ _) (if_pos rfl)
-  · intro q _ hq
-    by_cases h : q.Prime
-    · rw [dif_pos h, if_neg (fun h' => hq (congrArg Subtype.val h')), one_pow]
-    · rw [dif_neg h]
-  · intro h
-    rw [dif_pos p.2, Finsupp.notMem_support_iff.1 h, pow_zero]
-
-end
 
 /-- `n ↦ ∏ z_p^{v_p(n)}`. -/
 noncomputable def ph (z : Torus) (n : ℕ) : Circle := primeHom z n
