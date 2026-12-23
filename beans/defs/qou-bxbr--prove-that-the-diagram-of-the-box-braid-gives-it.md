@@ -34,3 +34,12 @@ strands, 10 letters. No skein tree, no hypothesis. Merge waits on the owner card
 Slice 2 (diagrams that are not closed braids) needs the regular-projection model and Alexander's and Markov's theorems
 for PolygonalLink, slices S4 and S5 of thread "Build knot-theory Lean layer" (qou-1js9, qou-37dd). Then: HOMFLY of a
 diagram, its skein relation at a crossing, and Morton's bound c - s + 1 by Seifert circles.
+
+## 2026-12-23, route for slice 2 (all link diagrams)
+
+Nothing below is proved; it is a plan. It may avoid Alexander's and Markov's theorems.
+
+- `MathlibExt/LinkDiagramCode.lean` has diagram codes with Reidemeister moves, and `LinkDiagramMarkov` / `LinkDiagramBraidMarkov` prove that the closure of a braid is well defined there. The sl_N state sums are invariants of a code.
+- A code D equivalent to the closure of the positive full-twist word (n strands, c letters) must satisfy c(D) >= c. Two bounds on a planar code give it: s(D) >= n from the v-spread (Morton, Franks-Williams), and c - n <= c(D) - s(D) from the z-degree (Morton).
+- Both bounds need planarity, and a code has none (it also describes virtual diagrams). The missing definition is a planar code: at least, every Seifert circle has total turn +1 or -1.
+- To check against the knot layer (qou-1js9): that planar codes up to these moves are the links of `PolygonalLink`. Without that, the result is about codes, not links.
