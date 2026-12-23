@@ -17,10 +17,10 @@ factors $(q^2 - 1)$ for $q > 0$.
 
 The block is a rigorous conditional consequence of the per-block
 $\chi_\lambda$ closed-form theorems landed in
-`qbeta-per-block-chi-closed-forms.lean` (PR #1764). The only
-unproved input is a concrete instance of `CanonicalMarkovWeightsH3`,
-which axiomatises the canonical Wenzl–Markov weights (`√q`-bearing,
-currently open at the formalisation level).
+`qbeta-per-block-chi-closed-forms.lean` (PR #1764). The weights
+enter through `CanonicalMarkovWeightsH3`. That the closed forms are the
+characters of `Δ_{T_β}` is `conj:qbeta-per-block-chi-closed-forms` and is
+not used here.
 
 LaTeX label: `prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor`
 
@@ -43,14 +43,32 @@ the parent block's Lake-tree mirror, which provides:
 
 namespace QOU.BraidKnot
 
+/-- The cofactor of `chi_block_3`: `P_(3) = -(q² + 1)² / (4q)`. -/
+noncomputable def cofactor_3 (q : ℝ) : ℝ := -(q^2 + 1)^2 / (4 * q)
+
+/-- The cofactor of `chi_block_21`. -/
+noncomputable def cofactor_21 (q : ℝ) : ℝ :=
+  (q^4 + 1) * (2*q^12 - 5*q^10 + 5*q^8 - 5*q^6 + 5*q^4 - 5*q^2 + 2) / (4 * q^9)
+
+/-- The cofactor of `chi_block_111`: `P_(1,1,1) = -(q² + 1)² / (4q⁵)`. -/
+noncomputable def cofactor_111 (q : ℝ) : ℝ := -(q^2 + 1)^2 / (4 * q^5)
+
+/-- **The factorisation with its explicit cofactor.**
+`Δtr_M^can(q) = (q² - 1) · (y₃ P₃ + y₂₁ P₂₁ + y₁₁₁ P₁₁₁)(q)` for `q > 0`. -/
+theorem delta_tau_M_canonical_eq_factor
+    [w : CanonicalMarkovWeightsH3] (q : ℝ) (_hq : 0 < q) :
+    delta_tau_M_canonical q
+      = (q^2 - 1) * (w.y3 q * cofactor_3 q + w.y21 q * cofactor_21 q
+          + w.y111 q * cofactor_111 q) := by
+  unfold delta_tau_M_canonical chi_block_3 chi_block_21 chi_block_111
+    cofactor_3 cofactor_21 cofactor_111
+  ring
+
 /-- **Theorem (conditional on `CanonicalMarkovWeightsH3`,
 §3b-cond pattern).** The canonical $\Delta\tau_M$ factors $(q^2 - 1)$
 for any $q > 0$.
 
-**Proof.** By `chi_blocks_have_q2_minus_1_factor` each per-block
-$\chi_\lambda(q) = (q^2 - 1) \cdot P_\lambda(q)$. Substituting into
-`delta_tau_M_canonical` and factoring out $(q^2 - 1)$ from the
-weighted sum gives the claim with
+**Proof.** `delta_tau_M_canonical_eq_factor` gives the cofactor
 $P^{\text{can}}(q) = y_3(q) P_3(q) + y_{21}(q) P_{21}(q) + y_{111}(q) P_{111}(q)$.
 
 This is fully verified by Lean modulo the single class instance —
@@ -58,13 +76,7 @@ the §3b-cond conditional rigour pattern. -/
 theorem delta_tau_M_canonical_has_q2_minus_1_factor
     [w : CanonicalMarkovWeightsH3] (q : ℝ) (hq : 0 < q) :
     ∃ P : ℝ, delta_tau_M_canonical q = (q^2 - 1) * P := by
-  -- Pull per-block factorisations from the parent block's theorem.
-  obtain ⟨P3, P21, P111, h3, h21, h111⟩ :=
-    chi_blocks_have_q2_minus_1_factor q hq
-  refine ⟨w.y3 q * P3 q + w.y21 q * P21 q + w.y111 q * P111 q, ?_⟩
-  unfold delta_tau_M_canonical
-  rw [h3, h21, h111]
-  ring
+  exact ⟨_, delta_tau_M_canonical_eq_factor q hq⟩
 
 /-- **Corollary (vanishing at q = 1 from the factorisation).** As an
 immediate consequence of the factorisation,
