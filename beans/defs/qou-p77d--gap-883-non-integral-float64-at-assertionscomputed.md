@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-29T02:28:37Z
-updated_at: 2026-12-23T01:34:00Z
+updated_at: 2026-12-23T01:51:00Z
 parent: qou-9nnz
 ---
 
@@ -617,3 +617,4 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched producer-level drain of non-integral raw float64 `.assertions[].computed`/`.expected` fields (zero overlap with open PRs; never editing shared baseline/exclusions JSON in parallel PRs).
+- **2026-12-23 Batch 1 (`#17901`, head `ccdd34f7ff5f`, Ready, Refs `#17885`):** Converted 23 live producers, draining `46 -> 0` non-integral assertion float64 fields and `-191` total raw float64 fields (`280 -> 89`, global `witness_raw_float64_audit` `714 -> 696` dirty witnesses, 18 witnesses hitting `0` total raw float64s incl. `operator-valued-ansatze-from-mass-endo` `136 -> 0` via full 70-dps mpmath Frobenius decomposition; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps).
