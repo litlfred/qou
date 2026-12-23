@@ -11,11 +11,14 @@ projector of each block, `p_{k+1}` of the shifted family `i ↦ e (a(k+1) + i)`.
 * `p_commute_of`: `p_n` commutes with whatever commutes with `e 1, …, e (n−1)`. No relation used.
 * `mul_pBlocks_of_kill`, `pBlocks_mul_of_kill`: `pBlocks` fixes what the in-block cups kill, on
   either side (from `p_mul_of_kill`; no relation and no genericity).
-* `cup_mul_pBlocks`, `pBlocks_mul_cup`: the in-block cups kill `pBlocks`, given the TL relations and
-  the Chebyshev numbers `Δ_j`, `j ≤ k`, units.
-* `isIdempotentElem_pBlocks`, and `pBlocks_mul_eq`, `mul_pBlocks_eq`: every `f` with `e_s f = 0`
-  (resp. `f e_s = 0`) for the in-block cups lies under `pBlocks`. So `pBlocks` is the largest
-  idempotent the in-block cups kill.
+* `commute_cup_pBlock`, `pBlock_kill`, `commute_cup_pBlocks`, `kill_pBlocks`: the in-block cups
+  kill `pBlocks` on both sides, given the TL relations and the Chebyshev numbers `Δ_j`, `j ≤ k`,
+  units; `isIdempotentElem_pBlocks`: then `pBlocks` is an idempotent.
+* `le_pBlocks`: every `f` that the in-block cups kill on both sides satisfies
+  `pBlocks f = f = f pBlocks`. With `kill_pBlocks`, `pBlocks` is the largest idempotent the
+  in-block cups kill.
+* `Δ_qint_pos`, `isUnit_Δ_pos`: at loop `q + qi` with `q qi = 1`,
+  `Δ_k (q − qi) = q^{k+1} − qi^{k+1}`, so `Δ_k` is a unit when `q^{k+1} − qi^{k+1}` is.
 -/
 
 namespace RTL
@@ -74,8 +77,9 @@ theorem mul_pBlocks_of_kill {k : ℕ} {x : A} :
     rw [pBlocks, ← mul_assoc, mul_pBlocks_of_kill nb (fun a ha i h1 h2 => h a (by omega) i h1 h2),
       pBlock, mul_p_of_kill (k + 1) (fun i h1 h2 => h nb (by omega) i h1 (by omega))]
 
-/-- **`pBlocks` is the largest idempotent the in-block cups kill.** An `f` that the in-block
-cups kill on both sides satisfies `pBlocks f = f = f pBlocks`. -/
+/-- **`pBlocks` absorbs what the in-block cups kill.** An `f` that the in-block cups kill on both
+sides satisfies `pBlocks f = f = f pBlocks`; no idempotence of `f` and no relation is needed.
+Together with `kill_pBlocks` this makes `pBlocks` the largest idempotent the cups kill. -/
 theorem le_pBlocks {k nb : ℕ} {f : A} (hl : KillsLeft e k nb f) (hr : KillsRight e k nb f) :
     pBlocks δ e k nb * f = f ∧ f * pBlocks δ e k nb = f :=
   ⟨pBlocks_mul_of_kill nb hl, mul_pBlocks_of_kill nb hr⟩

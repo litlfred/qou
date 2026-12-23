@@ -23,7 +23,7 @@ action `g • c = c ∘ ρ(g⁻¹)` on colourings (`siteAction`).
 
 This file is the one bridge from the matrix statements of the Kohno–Drinfeld comparison to the
 matrix-free Temperley–Lieb and Jones–Wenzl lemmas of the spin-`j` corner step.
-**`toEnd_innerSym_pairRep`**: the sum of the in-block permutations of `m + 1` blocks of `k + 1`
+**`toLin'_innerSym_pairRep`**: the sum of the in-block permutations of `m + 1` blocks of `k + 1`
 sites is the symmetriser of the in-block permutations acting on colourings through `blockSite`.
 -/
 

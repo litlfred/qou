@@ -10,7 +10,7 @@ In any algebra with elements `e 1, e 2, …`, Wenzl's recursion
 correction term is `p_{k+1} e_{k+1} (p_{k+1} x) = p_{k+1} (e_{k+1} x) = 0`.
 
 So an idempotent `f` with `e_i f = 0 = f e_i` satisfies `p_n f = f = f p_n`: `f ≤ p_n`. With equal
-traces this gives `f = p_n` (`LinearMap.eq_of_isIdempotentElem_of_le_of_trace_eq`).
+traces this gives `f = p_n` (`QOU.Mass.IdempotentTraceRigidity.eq_of_le_of_trace_eq`).
 -/
 
 namespace RTL

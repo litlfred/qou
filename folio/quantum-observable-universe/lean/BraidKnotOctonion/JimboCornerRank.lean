@@ -38,7 +38,7 @@ open HeckeTemperleyLieb.Sl3JimboTower HeckeTemperleyLieb.GeneralNOcneanuMarkovTr
 
 variable {m k : ℕ}
 
-theorem le_of_not_desc {u v : Fin 2} (h : ¬(u = 1 ∧ v = 0)) : u ≤ v := by
+private theorem le_of_not_desc {u v : Fin 2} (h : ¬(u = 1 ∧ v = 0)) : u ≤ v := by
   revert u v; decide
 
 /-- A colouring sorted in every block is monotone on each block. -/
@@ -95,11 +95,11 @@ theorem sorted_orbit :
   rw [blockSite_finProdFinEquiv, this]
 
 /-- **The block symmetriser has rank at least the number of sorted colourings.** -/
-theorem card_sorted_le_finrank_symm :
+theorem card_sorted_le_finrank_symm (R : Type*) [CommRing R] [IsDomain R] [CharZero R] :
     letI := siteAction (d := 2) (blockSite m k)
     Fintype.card {c : Fin ((m + 1) * (k + 1)) → Fin 2 //
         Sorted (inBlockGens ((m + 1) * k + m) k) c} ≤
-      Module.finrank ℂ (LinearMap.range (MathlibExt.PermSymm.symm (R := ℂ)
+      Module.finrank R (LinearMap.range (MathlibExt.PermSymm.symm (R := R)
         (G := Fin (m + 1) → Equiv.Perm (Fin (k + 1))) (X := Fin ((m + 1) * (k + 1)) → Fin 2))) := by
   letI := siteAction (d := 2) (blockSite m k)
   rw [Fintype.card_subtype]

@@ -51,7 +51,6 @@ theorem cup_far (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) :
   simp only [cup, sub_mul, mul_sub, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, hc]
   module
 
-set_option maxHeartbeats 4000000 in
 /-- **Temperley–Lieb, first cubic relation**, `d = 2`. -/
 theorem cup_up (hqi : q * qi = 1) (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     cup q qi i * cup q qi ⟨(i : ℕ) + 1, hi⟩ * cup q qi i = cup q qi i := by
@@ -64,7 +63,6 @@ theorem cup_up (hqi : q * qi = 1) (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     swapAt_tri0, swapAt_tri1]
   fin_cases a <;> fin_cases b <;> fin_cases e <;> simp [jimboDiag] <;> grind
 
-set_option maxHeartbeats 4000000 in
 /-- **Temperley–Lieb, second cubic relation**, `d = 2`. -/
 theorem cup_down (hqi : q * qi = 1) (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     cup q qi ⟨(i : ℕ) + 1, hi⟩ * cup q qi i * cup q qi ⟨(i : ℕ) + 1, hi⟩ =

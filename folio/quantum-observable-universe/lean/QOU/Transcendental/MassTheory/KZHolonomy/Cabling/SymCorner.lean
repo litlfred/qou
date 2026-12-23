@@ -147,7 +147,7 @@ theorem kzSymCorner_eq_pBlocks (c κ : ℂ)
         ((hw0.map (algebraMap ℂ (MatN 2 (len m k)))).map (toEnd ℂ (len m k) 2))
     have hb : IsUnit (toEnd ℂ (len m k) 2 Ui) := (U⁻¹).isUnit.map (toEnd ℂ (len m k) 2)
     rw [hEeq, LinearMap.finrank_range_mul_mul ha hb]
-    have h := card_sorted_le_finrank_symm (m := m) (k := k)
+    have h := card_sorted_le_finrank_symm (m := m) (k := k) ℂ
     rw [← toLin'_innerSym_pairRep] at h
     exact h
   have hEi : IsIdempotentElem E := by
