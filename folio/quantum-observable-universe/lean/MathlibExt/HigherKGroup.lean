@@ -1,4 +1,5 @@
 import MathlibExt.PlusConstruction
+import MathlibExt.HomotopyGroupFunctor
 import MathlibExt.AlgebraicKOneLocal
 
 /-!
@@ -48,16 +49,15 @@ abbrev KGroupSucc (R : Type u) [Ring R] (n : ℕ) : Type u :=
 
 /-- The homomorphism of K-groups of a ring homomorphism. -/
 noncomputable def kGroupSuccMap (f : R →+* S) (n : ℕ) : KGroupSucc R n →* KGroupSucc S n :=
-  MonoidHom.mk' (HomotopyGroup.map (bglPlusMap f).hom (plusSpace.map_pt _))
-    (HomotopyGroup.map_mul _ _)
+  HomotopyGroupFunctor.homotopyGroupHom (bglPlusMap f).hom (plusSpace.map_pt _)
 
 theorem kGroupSuccMap_id (n : ℕ) : kGroupSuccMap (RingHom.id R) n = MonoidHom.id _ := by
   have h : bglPlusMap (RingHom.id R) = CategoryTheory.CategoryStruct.id _ := by
     rw [bglPlusMap, mapStableGL_id, plusSpace.map_id]
   ext a
-  change HomotopyGroup.map (bglPlusMap _).hom _ a = a
+  change HomotopyGroupFunctor.homotopyGroupMap (bglPlusMap _).hom _ a = a
   simp only [h]
-  exact HomotopyGroup.map_id _ a
+  exact congrFun (HomotopyGroupFunctor.homotopyGroupMap_id _) a
 
 theorem kGroupSuccMap_comp (g : S →+* T) (f : R →+* S) (n : ℕ) :
     kGroupSuccMap (g.comp f) n = (kGroupSuccMap g n).comp (kGroupSuccMap f n) := by
@@ -65,8 +65,8 @@ theorem kGroupSuccMap_comp (g : S →+* T) (f : R →+* S) (n : ℕ) :
       (bglPlusMap g) := by
     rw [bglPlusMap, mapStableGL_comp, plusSpace.map_comp]; rfl
   ext a
-  change HomotopyGroup.map (bglPlusMap _).hom _ a = _
+  change HomotopyGroupFunctor.homotopyGroupMap (bglPlusMap _).hom _ a = _
   simp only [h]
-  exact HomotopyGroup.map_comp _ _ _ _ a
+  exact congrFun (HomotopyGroupFunctor.homotopyGroupMap_comp _ _ _ _) a
 
 end KTheory
