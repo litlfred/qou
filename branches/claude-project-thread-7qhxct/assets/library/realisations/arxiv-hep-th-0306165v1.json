@@ -1,0 +1,65 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-th-0306165v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-th-0306165v1#ex-sec-011-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "20-25",
+    "block": "ex-sec-011-01"
+   },
+   {
+    "claim": "arxiv-hep-th-0306165v1#ex-sec-014-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "31-34",
+    "block": "ex-sec-014-01"
+   },
+   {
+    "claim": "arxiv-hep-th-0306165v1#ex-sec-015-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "34-37",
+    "block": "ex-sec-015-01"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/stochastic-mechanics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/stochastic-mechanics"
+    },
+    {
+     "path": "folio/speculative-open-problems/q-geometric-langlands",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/speculative-open-problems/q-geometric-langlands"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Three-Dimensional Quantum Gravity, Chern-Simons Theory, and the A-Polynomial",
+  "reference": "arxiv-hep-th-0306165v1",
+  "authors": [
+   "Sergei Gukov"
+  ],
+  "issued": "2005",
+  "container": "Communications in Mathematical Physics",
+  "url": "https://arxiv.org/abs/hep-th/0306165"
+ }
+}

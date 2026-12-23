@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:milnor-total-curvature-bridge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:milnor-total-curvature-bridge",
+  "kind": "proposition",
+  "title": "Milnor's theorem: the least total curvature in an isotopy class is $2\\pi$ times the bridge number",
+  "cites": [
+    "references/milnor1950"
+  ],
+  "tags": [
+    "total-curvature",
+    "bridge-number",
+    "fary-milnor",
+    "classical",
+    "knot-theory"
+  ],
+  "leanRef": "qou:QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three",
+  "text": "milnor-total-curvature-bridge.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:milnor-total-curvature-bridge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:milnor-total-curvature-bridge">en/quantum-observable-universe/#prop:milnor-total-curvature-bridge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.9.397</span> <strong>Milnor's theorem: the least total curvature in an isotopy class is <code class="language-math math-inline">2\pi</code> times the bridge number.</strong> <em>Let <code class="language-math math-inline">L \subset \mathbb{R}^3</code> be a tame knot or link, with total curvature <code class="language-math math-inline">\int \kappa\, ds</code> summed over its components. The infimum of the total curvature over smooth representatives of the isotopy class of <code class="language-math math-inline">L</code> equals <code class="language-math math-inline">2\pi\, b(L)</code>, where <code class="language-math math-inline">b(L)</code> is the bridge number.</em></p>
+<p><strong>Proof.</strong> The theorem is due to Milnor <span class="cite" data-keys="milnor1950">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/milnor1950/">Milnor 1950</a>]</span>. The idea is that a direction <code class="language-math math-inline">u</code> sees the curve as a height function, that the total curvature is <code class="language-math math-inline">2\pi</code> times the average number of maxima of these heights, and that a curve squeezed onto one line has little curvature apart from its turning points on that line.</p>
+<p>A link is tame here when it is ambient isotopic to a smooth link, and the isotopy class is the ambient one. Let a smooth representative have components <code class="language-math math-inline">\gamma_1, \dots, \gamma_m</code>, each of period <code class="language-math math-inline">1</code> with velocity <code class="language-math math-inline">v = \gamma_i' \ne 0</code>, and unit tangent <code class="language-math math-inline">T = v/|v|</code>. Then <code class="language-math math-inline">\int \kappa\, ds = \int_0^1 |T'|\, dt</code>, the length of the closed curve <code class="language-math math-inline">T</code> on the unit sphere. A time <code class="language-math math-inline">t</code> is critical for the height <code class="language-math math-inline">\langle u, \gamma_i\rangle</code> when <code class="language-math math-inline">\langle u, v(t)\rangle = 0</code>, and nondegenerate when also <code class="language-math math-inline">\langle u, v'(t)\rangle \ne 0</code>. The bridge number <code class="language-math math-inline">b(L)</code> is the least number of maxima of a height function with nondegenerate critical points, over all representatives and directions.</p>
+<p><em>Almost every direction is nondegenerate.</em> The velocity <code class="language-math math-inline">v</code> is periodic, continuous and nowhere zero, so <code class="language-math math-inline">|v| \ge c</code> for some <code class="language-math math-inline">c > 0</code>. Cut <code class="language-math math-inline">[0,1]</code> into <code class="language-math math-inline">n</code> intervals. If <code class="language-math math-inline">u</code>, with <code class="language-math math-inline">|u| \le R</code>, has a degenerate critical point in the <code class="language-math math-inline">i</code>-th interval, then both <code class="language-math math-inline">\langle u, v\rangle</code> and its derivative vanish there. As <code class="language-math math-inline">v'</code> is uniformly continuous, <code class="language-math math-inline">|\langle u, v(i/n)\rangle| \le \delta_n</code> with <code class="language-math math-inline">n \delta_n \to 0</code>. These <code class="language-math math-inline">u</code> fill a slab of width at most <code class="language-math math-inline">2\delta_n/c</code> in the ball of radius <code class="language-math math-inline">R</code>, and the <code class="language-math math-inline">n</code> slabs together have volume <code class="language-math math-inline">O(n\delta_n)</code>, which tends to <code class="language-math math-inline">0</code>.</p>
+<p><em>Lower bound.</em> Sample the tangents <code class="language-math math-inline">T(0), T(1/n), \dots, T(1)</code>. The vectors <code class="language-math math-inline">u</code> of the unit ball with <code class="language-math math-inline">\langle u, x\rangle > 0 > \langle u, y\rangle</code> form a lune, which fills the fraction <code class="language-math math-inline">\angle(x,y)/2\pi</code> of the ball. Take <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> to be consecutive samples: at such <code class="language-math math-inline">u</code> the height rises at the first and falls at the second. A direction with nondegenerate critical points that is not orthogonal to any sample sees each of its maxima in this way once <code class="language-math math-inline">n</code> is large, and different maxima in different intervals. So by Fatou's lemma the average over <code class="language-math math-inline">u</code> of the number of maxima is at most</p>
+<pre><code class="language-math math-display">  \liminf_{n \to \infty} \frac{1}{2\pi} \sum_{i} \angle\bigl(T(\tfrac{i}{n}), T(\tfrac{i+1}{n})\bigr) \;\le\; \frac{1}{2\pi} \int_0^1 |T'|\, dt .</code></pre>
+<p>The last step holds because the angle of two unit vectors is their distance up to a cubic error, and the distance is at most the integral of <code class="language-math math-inline">|T'|</code> between the two times. Sum over the components. For almost every <code class="language-math math-inline">u</code> the total number of maxima is at least <code class="language-math math-inline">b(L)</code>, so the total curvature is at least <code class="language-math math-inline">2\pi\, b(L)</code>.</p>
+<p><em>Upper bound.</em> Choose a representative and a unit vector <code class="language-math math-inline">u</code> with exactly <code class="language-math math-inline">b(L)</code> maxima and nondegenerate critical points. For <code class="language-math math-inline">0 &#x3C; \varepsilon \le 1</code> let <code class="language-math math-inline">A_\varepsilon</code> be the linear map that fixes <code class="language-math math-inline">u</code> and multiplies the plane orthogonal to <code class="language-math math-inline">u</code> by <code class="language-math math-inline">\varepsilon</code>. The maps <code class="language-math math-inline">A_s</code> with <code class="language-math math-inline">\varepsilon \le s \le 1</code> join the identity to <code class="language-math math-inline">A_\varepsilon</code>, so the image of the link under <code class="language-math math-inline">A_\varepsilon</code> is again a representative of <code class="language-math math-inline">L</code>. Write <code class="language-math math-inline">v = f u + w</code> with <code class="language-math math-inline">f = \langle u, v\rangle</code> and <code class="language-math math-inline">w \perp u</code>. The velocity of the image is <code class="language-math math-inline">f u + \varepsilon w</code>.</p>
+<p>Choose a short interval about each critical point, before <code class="language-math math-inline">\varepsilon</code> is chosen. Outside these intervals <code class="language-math math-inline">|f|</code> is bounded below, and the unit tangent of the image turns with speed <code class="language-math math-inline">O(\varepsilon)</code>. At a critical point <code class="language-math math-inline">f = 0</code>, so <code class="language-math math-inline">w \ne 0</code>. Near it put <code class="language-math math-inline">h = f/|w|</code> and <code class="language-math math-inline">e = w/|w|</code>. The unit tangent of the image is that of <code class="language-math math-inline">(h/\varepsilon)\, u + e</code>, and since <code class="language-math math-inline">u</code> and <code class="language-math math-inline">e</code> are orthogonal unit vectors, its speed is at most</p>
+<pre><code class="language-math math-display">  \frac{|(h/\varepsilon)'|}{1 + (h/\varepsilon)^2} + |e'| .</code></pre>
+<p>The derivative of <code class="language-math math-inline">h</code> at the critical point is <code class="language-math math-inline">f'/|w| \ne 0</code>, so <code class="language-math math-inline">h</code> is monotone nearby, and the first term is the absolute value of the derivative of <code class="language-math math-inline">\arctan(h/\varepsilon)</code>. Its integral is at most <code class="language-math math-inline">\pi</code> for every <code class="language-math math-inline">\varepsilon</code>. The integral of <code class="language-math math-inline">|e'|</code> is as small as wished on a short interval. So as <code class="language-math math-inline">\varepsilon \to 0</code> the total curvature of the image is at most <code class="language-math math-inline">\pi</code> times the number of critical points, plus an arbitrarily small number.</p>
+<p>On a closed curve there are at most as many minima as maxima: after a minimum the height rises up to the next critical point, which is therefore a maximum, and two minima have different next critical points. So there are at most <code class="language-math math-inline">2\, b(L)</code> critical points, and the infimum is at most <code class="language-math math-inline">2\pi\, b(L)</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/milnor-total-curvature-bridge.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/milnor-total-curvature-bridge.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:milnor-total-curvature-bridge</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Milnor's theorem: the least total curvature in an isotopy class is $2\pi$ times the bridge number</dd>
+<dt>cites</dt><dd>references/milnor1950</dd>
+<dt>tags</dt><dd><ul><li>total-curvature</li><li>bridge-number</li><li>fary-milnor</li><li>classical</li><li>knot-theory</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three</dd>
+<dt>text</dt><dd>milnor-total-curvature-bridge.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

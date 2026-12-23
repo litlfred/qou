@@ -1,0 +1,140 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "sigma12-065",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "sigma12-065#theorem:1",
+   "kind": "theorem",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringHulekCraig.dye_hulekCraig",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringHulekCraig.lean",
+      "line": 69
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.BringHulekCraig",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.BringHulekCraig/BringHulekCraig.dye_hulekCraig",
+     "description": {
+      "layer": "L2",
+      "text": "**Braden–Northover (2012), Theorem 1**, with the sign corrected:\n`D(A x) = 960 (9 + 4√5) C(x)`, where `9 + 4√5 = 5 + 8j` and\n`A x = (j x + y + z, s(z - y), x - j y - j z)`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "3-3",
+   "section": "The Hulek–Craig sextic",
+   "sectionFile": "sections/sec-003-22-the-hulekcraig-sextic.md",
+   "block": "thm-sec-003-01",
+   "excerpt": {
+    "text": "With A =   j −i√2 + j i√2 + j −j −j  then D(Ax) = −960(9+4 √ 5)C(x) and hence D(x) = 0 ⇐⇒C(A−1x) = 0. This may be directly verified. The choice of the matrix A follows upon consideration of the conjugacy classes of automorphisms of both models (see [15] for further details). We observe that the antiholomorphic involution [¯x, ¯y, ¯z] 7→[¯x∗, ¯y∗, ¯z∗] (where ∗is complex conjugation) is a symme",
+    "truncated": true,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "sigma12-065#theorem:1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1",
+    "pages": "3-3",
+    "block": "thm-sec-003-01",
+    "lean": [
+     {
+      "name": "BringHulekCraig.dye_hulekCraig",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.BringHulekCraig/BringHulekCraig.dye_hulekCraig"
+     }
+    ]
+   },
+   {
+    "claim": "sigma12-065#theorem:2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "12-15",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "sigma12-065#lemma:1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "16-17",
+    "block": "lem-sec-015-01"
+   },
+   {
+    "claim": "sigma12-065#corollary:1",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "16-17",
+    "block": "cor-sec-015-03"
+   },
+   {
+    "claim": "sigma12-065#theorem:3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3",
+    "pages": "17-19",
+    "block": "thm-sec-016-01"
+   },
+   {
+    "claim": "sigma12-065#theorem:4",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4",
+    "pages": "17-19",
+    "block": "thm-sec-016-02"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "paper-cited": 5
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 6,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/nuclear-interactions"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Bring's Curve: its Period Matrix and the Vector of Riemann Constants",
+  "reference": "braden-northover-2012",
+  "authors": [
+   "Harry W. Braden",
+   "Timothy P. Northover"
+  ],
+  "issued": "2012",
+  "container": "SIGMA (Symmetry, Integrability and Geometry: Methods and Applications)",
+  "url": "https://doi.org/10.3842/SIGMA.2012.065"
+ }
+}

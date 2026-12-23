@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:coloured-jones-q-holonomic</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-coloured-jones-q-holonomic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coloured-jones-q-holonomic",
+  "kind": "proposition",
+  "title": "The coloured Jones function of a knot is $q$-holonomic",
+  "cites": [
+    "references/garoufalidis-le-2005"
+  ],
+  "tags": [
+    "coloured-jones",
+    "q-holonomic",
+    "q-difference",
+    "classical",
+    "knot-invariant"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.StateSumHolonomic.cj_qDifference",
+  "text": "coloured-jones-q-holonomic.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-coloured-jones-q-holonomic/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:coloured-jones-q-holonomic</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-coloured-jones-q-holonomic</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:coloured-jones-q-holonomic">en/quantum-observable-universe/#prop:coloured-jones-q-holonomic</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.9.179</span> <strong>The coloured Jones function of a knot is <code class="language-math math-inline">q</code>-holonomic.</strong> <em>Let <code class="language-math math-inline">K</code> be a knot and <code class="language-math math-inline">J_K(n) \in \mathbb{Z}[q^{\pm 1}]</code> its coloured Jones function, the <code class="language-math math-inline">n</code>-th term being the Jones polynomial coloured by the <code class="language-math math-inline">(n+1)</code>-dimensional irreducible representation. There are <code class="language-math math-inline">d \ge 1</code> and polynomials <code class="language-math math-inline">a_0, \dots, a_d \in \mathbb{Z}[q^{\pm 1}, Q]</code>, not all zero, such that</em></p>
+<pre><code class="language-math math-display">  \sum_{j = 0}^{d} a_j(q, q^{n})\, J_K(n + j) \;=\; 0 \qquad \text{for all } n \ge 0 .</code></pre>
+<p><em>No bound on <code class="language-math math-inline">d</code> is part of the statement.</em></p>
+<p><strong>Proof.</strong> The result is Theorem 1 of Garoufalidis and Lê <span class="cite" data-keys="garoufalidis-le-2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-le-2005/">Garoufalidis and Lê 2005</a>]</span>. The idea is that <code class="language-math math-inline">J_K(n)</code> is a finite sum of explicit products, and that there are too few such products for all their shifts to be independent. Write <code class="language-math math-inline">q = s^2</code>, <code class="language-math math-inline">[k] = (q^k - q^{-k})/(q - q^{-1})</code>, and work first over the field <code class="language-math math-inline">\mathbb{Q}(s)</code>.</p>
+<p><em>The state sum.</em> Take a diagram of <code class="language-math math-inline">K</code> and label its edges by <code class="language-math math-inline">0, \dots, n</code>, the basis <code class="language-math math-inline">v_0, \dots, v_n</code> of the representation. Then <code class="language-math math-inline">J_K(n)</code> is the sum, over all labellings, of a product of one entry of <code class="language-math math-inline">\check R^{\pm 1}</code> for each crossing, a weight <code class="language-math math-inline">s^{\pm 2(n - 2a)}</code> for each turn, where <code class="language-math math-inline">a</code> is the label there, and a framing factor <code class="language-math math-inline">s^{-n(n+2)w}</code>, with <code class="language-math math-inline">w</code> the writhe. The entry of <code class="language-math math-inline">\check R</code> from <code class="language-math math-inline">v_x \otimes v_y</code> to <code class="language-math math-inline">v_a \otimes v_b</code> is <code class="language-math math-inline">0</code> unless <code class="language-math math-inline">a + b = x + y</code> and <code class="language-math math-inline">m = a - y \ge 0</code>, and then it is</p>
+<pre><code class="language-math math-display">  s^{(n - 2a)(n - 2b)}\; s^{m(m-1)}\, \frac{(q - q^{-1})^m}{[m]!}\; \frac{[n-b]!}{[n-x]!}\; \frac{[a]!}{[y]!} .</code></pre>
+<p>The entries of <code class="language-math math-inline">\check R^{-1}</code> have the same shape, by crossing symmetry. So <code class="language-math math-inline">J_K(n) = \sum_k f(n, k)</code>, where <code class="language-math math-inline">k</code> runs over the labels, extended to all of <code class="language-math math-inline">\mathbb{Z}^r</code>, and <code class="language-math math-inline">f</code> is a product of three kinds of factor: <code class="language-math math-inline">q</code>-factorials or their inverses at integer linear forms, powers of <code class="language-math math-inline">s</code> with exponents of degree at most two, and conditions that a linear form is <code class="language-math math-inline">\ge 0</code> or <code class="language-math math-inline">= 0</code>.</p>
+<p><em>Elimination.</em> Suppose first that <code class="language-math math-inline">f</code> has no zeros. A shift of the variables multiplies <code class="language-math math-inline">f</code> by a rational function of <code class="language-math math-inline">s^n, s^{k_1}, \dots, s^{k_r}</code>. So for <code class="language-math math-inline">0 \le \alpha, b_i \le H</code> all the functions <code class="language-math math-inline">q^{\alpha n} f(n + b_0, k + b)</code> are one fixed function, which contains the common denominator of these rational functions, times Laurent polynomials in <code class="language-math math-inline">s^n, s^{k_1}, \dots, s^{k_r}</code> with exponents bounded by a multiple of <code class="language-math math-inline">H + 1</code>. There are <code class="language-math math-inline">(H+1)^{r+2}</code> of these functions, and the polynomials span a space of dimension <code class="language-math math-inline">O(H^{r+1})</code>. For large <code class="language-math math-inline">H</code> there is therefore a linear relation</p>
+<pre><code class="language-math math-display">  \sum_{\alpha, b_0, b} c_{\alpha, b_0, b}\; q^{\alpha n} f(n + b_0, k + b) \;=\; 0,
+  \qquad c \ne 0,</code></pre>
+<p>and its coefficients do not contain <code class="language-math math-inline">k</code>.</p>
+<p>The actual <code class="language-math math-inline">f</code> has zeros, from the conditions and from <code class="language-math math-inline">1/[m]! = 0</code> for <code class="language-math math-inline">m &#x3C; 0</code>. It is the value at <code class="language-math math-inline">\varepsilon = 0</code> of a product without zeros. For <code class="language-math math-inline">\rho = s^4</code>, the inverse of <code class="language-math math-inline">\prod_{j \le m} (1 - (1 + \varepsilon)\rho^j)</code>, continued to <code class="language-math math-inline">m &#x3C; 0</code> by its recurrence, contains the factor <code class="language-math math-inline">1 - (1 + \varepsilon) = -\varepsilon</code> when <code class="language-math math-inline">m &#x3C; 0</code>, so it vanishes at <code class="language-math math-inline">\varepsilon = 0</code> exactly where it should. The <code class="language-math math-inline">q</code>-factorial that is <code class="language-math math-inline">0</code> for <code class="language-math math-inline">m &#x3C; 0</code> is deformed to <code class="language-math math-inline">\prod_{j \le m} (1 - (1 + \varepsilon)\rho^j)^2 / (1 - (1 + \varepsilon^3)\rho^j)</code>. Its recurrence, continued to <code class="language-math math-inline">m &#x3C; 0</code>, gives the factor <code class="language-math math-inline">-\varepsilon^3 / (-\varepsilon)^2 = -\varepsilon</code>, so it too vanishes at <code class="language-math math-inline">\varepsilon = 0</code> for <code class="language-math math-inline">m &#x3C; 0</code>. The condition <code class="language-math math-inline">m \ge 0</code> is the product of the two. The relation is found over the power series in <code class="language-math math-inline">\varepsilon</code>, divided by the highest power of <code class="language-math math-inline">\varepsilon</code> that divides all its coefficients, and then taken at <code class="language-math math-inline">\varepsilon = 0</code>. It remains non-zero.</p>
+<p><em>Summation.</em> Let <code class="language-math math-inline">E_i</code> be the shift of <code class="language-math math-inline">k_i</code>. The relation says that a non-zero polynomial <code class="language-math math-inline">P</code> in <code class="language-math math-inline">E_1, \dots, E_r</code>, with coefficients that are operators in <code class="language-math math-inline">n</code> alone, annihilates <code class="language-math math-inline">f</code>. Setting every <code class="language-math math-inline">E_i = 1</code> gives an operator that annihilates <code class="language-math math-inline">\sum_k f</code>, but it could be <code class="language-math math-inline">0</code>. This is avoided as follows. For fixed <code class="language-math math-inline">n</code> the function <code class="language-math math-inline">f</code> has finite support in <code class="language-math math-inline">k</code>, and a function of finite support that does not change under a shift is <code class="language-math math-inline">0</code>. So if <code class="language-math math-inline">(E_i - 1)P'</code> annihilates <code class="language-math math-inline">f</code>, then <code class="language-math math-inline">P'</code> does. Hence one can divide <code class="language-math math-inline">P</code> by the powers of <code class="language-math math-inline">E_1 - 1</code> that it contains, set <code class="language-math math-inline">E_1 = 1</code>, sum over <code class="language-math math-inline">k_1</code>, and go on with <code class="language-math math-inline">E_2</code>. The result is a non-zero operator in <code class="language-math math-inline">n</code> that annihilates <code class="language-math math-inline">J_K</code>.</p>
+<p><em>Integral coefficients.</em> In each entry above the <code class="language-math math-inline">q</code>-factorials combine to a <code class="language-math math-inline">q</code>-binomial coefficient <code class="language-math math-inline">[n-b]!/([n-x]!\,[m]!)</code> and a product <code class="language-math math-inline">[a]!/[y]!</code> of <code class="language-math math-inline">q</code>-integers. So each entry is <code class="language-math math-inline">s^{-n}</code> times an element of <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>. The turn weights are powers of <code class="language-math math-inline">q</code>. The writhe has the parity of the number of crossings, so the framing factor makes the total power of <code class="language-math math-inline">s</code> even, and <code class="language-math math-inline">J_K(n) \in \mathbb{Z}[q^{\pm 1}]</code>. Now apply to the equation a <code class="language-math math-inline">\mathbb{Q}(q)</code>-linear map <code class="language-math math-inline">\mathbb{Q}(s) \to \mathbb{Q}(q)</code> that does not kill one chosen non-zero coefficient. The values <code class="language-math math-inline">J_K(n + j)</code> and the powers of <code class="language-math math-inline">q^n</code> come out of the map, so the equation keeps its form, now with coefficients in <code class="language-math math-inline">\mathbb{Q}(q)</code>. Multiplication by a common denominator puts them in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/coloured-jones-q-holonomic.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/coloured-jones-q-holonomic.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:coloured-jones-q-holonomic</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The coloured Jones function of a knot is $q$-holonomic</dd>
+<dt>cites</dt><dd>references/garoufalidis-le-2005</dd>
+<dt>tags</dt><dd><ul><li>coloured-jones</li><li>q-holonomic</li><li>q-difference</li><li>classical</li><li>knot-invariant</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.QuantumSl2.StateSumHolonomic.cj_qDifference</dd>
+<dt>text</dt><dd>coloured-jones-q-holonomic.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mst3",
+  "dcterms:title": "Prove the metastable Markov chain theorem of Bovier, Eckhoff, Gayrard and Klein in corrected form in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T01:45:00Z",
+  "dcterms:modified": "2026-12-23T01:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fpjy/",
+    "dcterms:identifier": "qou-fpjy",
+    "dcterms:title": "Class-carried external inputs are invisible to #print axioms and the vacuity audit"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mst3.md"
+  },
+  "dcterms:description": "Claimed by thread \"Clear stalled milestone items, part 1\" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), branch claude/metastable-exit-times-2026-12-23, library entry bovier-eckhoff-gayrard-klein2002#theorem:1.2 (Theorem 1.3 in the journal). The printed theorem is false: MetastableExitCounterexample.lean has a three-state chain. Proved in corrected form: MetastableExitTime.lean, MetastableEigenvalue.lean, MetastableExponentialLaw.lean, MetastableSaddle.lean. Not covered: bovier-eckhoff-gayrard-klein2004 (small-noise diffusions)."
+}

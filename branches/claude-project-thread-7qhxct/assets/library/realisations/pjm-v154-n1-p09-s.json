@@ -1,0 +1,243 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "pjm-v154-n1-p09-s",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "pjm-v154-n1-p09-s#theorem:1",
+   "kind": "theorem",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringLineStabilizer.stabilizer_iff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringLineStabilizer.lean",
+      "line": 978
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringLineStabilizer",
+     "href": "en/lean/qou/#/m/MathlibExt.BringLineStabilizer/BringLineStabilizer.stabilizer_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**Riera–Rodríguez, Theorem 1.** The stabilizer of Bring's half-plane in `Sp(8, ℤ)` is the\nproduct of `S₅` and `Γ₀(5)`. The fixed half-plane itself is `mem_halfPlane_iff`, and the action of\nthe two groups on it is `act_line`.\n\nsatisfies no quadratic equation over the integers, which `mem_of_act_point` needs to give the\nlast sentence of the theorem)"
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "7-7",
+   "section": "Page 7",
+   "sectionFile": "sections/page-007.md",
+   "block": "thm-page-007-01",
+   "excerpt": {
+    "text": "There is a one complex parameter family—Bring's half-plane—ofRiemann matrices Z in SiegeΓs upper half space fixed under the action ofSpS^- These are the matrices of the form Z = τ c, τeC, Imτ > 0. The stabilizer of B ring's half plane in Sp(8, Z) is the product of the groups SρJ?5, which fixes the set pointwise, and SpΓo(5), which acts by τc —> τ*c, where τ* = pτ + m If TQC is a Riemann matrix for",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "pjm-v154-n1-p09-s#theorem:2",
+   "kind": "theorem",
+   "number": "2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringEllipticQuotients.toB_eq_iff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringEllipticQuotients.lean",
+      "line": 344
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringEllipticQuotients",
+     "href": "en/lean/qou/#/m/MathlibExt.BringEllipticQuotients/BringEllipticQuotients.toB_eq_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**The second elliptic curve is the quotient of Bring's curve by a Klein four-group.** Two\npoints with `b ≠ 0` have the same image if and only if one of the permutations\n`1, (0 1)(2 3), (0 2)(1 3), (0 3)(1 2)` takes one to the other.\n\n`τ₀P` with `j` of the lattices of `τ₀` and `5τ₀` equal to these two values, and that the values\ndetermine `τ₀` modulo `Γ₀(5)`)"
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "9-9",
+   "section": "Page 9",
+   "sectionFile": "sections/page-009.md",
+   "block": "thm-page-009-01",
+   "excerpt": {
+    "text": "Γλe period matrix of Bring's curve is Z = τo c, c/αss 1 of τo modulo ΓQ(5) £S characterized by the two values v Λ",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "pjm-v154-n1-p09-s#theorem:3",
+   "kind": "theorem",
+   "number": "3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringSchottkyRelation.sqrt_relation_ne",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringSchottkyRelation.lean",
+      "line": 776
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringSchottkyRelation",
+     "href": "en/lean/qou/#/m/MathlibExt.BringSchottkyRelation/BringSchottkyRelation.sqrt_relation_ne",
+     "description": {
+      "layer": "L2",
+      "text": "No choice of square roots satisfies the Schottky relation `√r₁ = √r₂ + √r₃` identically\nin `τ`, in any commutative ring that contains the series.\n\nhalf-plane, and that the differential form has one zero modulo the group N)"
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "15-15",
+   "section": "Page 15",
+   "sectionFile": "sections/page-015.md",
+   "block": "thm-page-015-01",
+   "excerpt": {
+    "text": "The Schottky relation restricted to Bring's half plane defines a non trivial algebraic equation in the theta-nullwerte of one complex variable with moduli 5τ, τ.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "pjm-v154-n1-p09-s#lemma:1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1",
+    "pages": "6-6",
+    "block": "lem-page-006-01"
+   },
+   {
+    "claim": "pjm-v154-n1-p09-s#theorem:1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1",
+    "pages": "7-7",
+    "block": "thm-page-007-01",
+    "lean": [
+     {
+      "name": "BringLineStabilizer.stabilizer_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.BringLineStabilizer/BringLineStabilizer.stabilizer_iff"
+     }
+    ]
+   },
+   {
+    "claim": "pjm-v154-n1-p09-s#theorem:2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2",
+    "pages": "9-9",
+    "block": "thm-page-009-01",
+    "lean": [
+     {
+      "name": "BringEllipticQuotients.toB_eq_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.BringEllipticQuotients/BringEllipticQuotients.toB_eq_iff"
+     }
+    ]
+   },
+   {
+    "claim": "pjm-v154-n1-p09-s#theorem:3",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "3",
+    "pages": "15-15",
+    "block": "thm-page-015-01",
+    "lean": [
+     {
+      "name": "BringSchottkyRelation.sqrt_relation_ne",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.BringSchottkyRelation/BringSchottkyRelation.sqrt_relation_ne"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 3,
+   "paper-cited": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 30,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/appendix-standard-model"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/predicted-spectra"
+    },
+    {
+     "path": "folio/quantum-observable-universe/eightfold-way",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/eightfold-way"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1a4a0fa0fd4263b7061c64eebe1a322e569ae28c/folio/quantum-observable-universe/nuclear-interactions"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The period matrix of Bring's curve",
+  "reference": "riera-rodriguez-1992",
+  "authors": [
+   "Gonzalo Riera",
+   "Rubí E. Rodríguez"
+  ],
+  "issued": "1992",
+  "container": "Pacific Journal of Mathematics",
+  "url": "https://doi.org/10.2140/pjm.1992.154.179"
+ }
+}

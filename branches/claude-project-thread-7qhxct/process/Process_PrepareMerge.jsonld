@@ -1,0 +1,207 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-7qhxct",
+    "sha": "1a4a0fa0fd4263b7061c64eebe1a322e569ae28c",
+    "pr": "claude/project-thread-7qhxct",
+    "run": "51222933185"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Process",
+      "name": "Prepare a branch for merge",
+      "summary": "Get a qou branch to a clean, conflict-free, green, pushed state and hand it to the merge steward.",
+      "description": "Get a qou branch to a clean, conflict-free, green, pushed state and hand it to the merge steward. The steps are those of .claude/commands/prepare-merge.md, in its order; step 6 (external reviews) runs in parallel with step 4, as the command allows. Where the command and a skill disagree, the skill wins: merges go through the merge steward (qou-merge-workflow), never self-merged, never squashed.",
+      "enforcement": "strict",
+      "sourcePath": "processes/tools/prepare-merge.bpmn",
+      "sourceUrl": "https://github.com/litlfred/qou/blob/main/processes/tools/prepare-merge.bpmn",
+      "startNode": [
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/StartEvent_Ready"
+      ],
+      "nodeCount": 22,
+      "flowCount": 22,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_1",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/StartEvent_Ready",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Rebase",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_2",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Rebase",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_WitnessDrift",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_3",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_WitnessDrift",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_LeanRefMigrate",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_4",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_LeanRefMigrate",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Integrate",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_5",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Integrate",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_ReuseSimplify",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_6",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_ReuseSimplify",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_OneVoice",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_7",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_OneVoice",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Fork",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_8",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Fork",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Lean",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_9",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Fork",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Reviews",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_10",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Lean",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_MirrorDrift",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_11",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_MirrorDrift",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Precision",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_12",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Precision",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_VoiceLeak",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_13",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_VoiceLeak",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_DeletionGuard",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_14",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_DeletionGuard",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Join",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_15",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Reviews",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Join",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_16",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Join",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Green",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_17",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "yes",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Green",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_FinalRebase",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_18",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "name": "no",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Gateway_Green",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Blocker",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_19",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Blocker",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/EndEvent_Stopped",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_20",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_FinalRebase",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_ConfirmMerge",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_21",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_ConfirmMerge",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Merge",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_22",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "from": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Merge",
+      "to": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/EndEvent_Merged",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}
