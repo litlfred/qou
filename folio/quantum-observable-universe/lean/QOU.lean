@@ -552,6 +552,7 @@ import MathlibExt.GridNonabelianStokes
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.HadamardRecurrence
 import MathlibExt.H4VertexEnergy
+import MathlibExt.HigherKGroup
 import MathlibExt.HalfOpenSimplexCount
 import MathlibExt.HbarQCanonical
 import MathlibExt.HochschildChainComplexAndHKR
@@ -7399,6 +7400,7 @@ import QOU.Transcendental.MathlibExt.InvariantFormsComparison
 import QOU.Transcendental.MathlibExt.HomogeneousForms
 import QOU.Transcendental.MathlibExt.HermitianSquares
 import QOU.Transcendental.MathlibExt.ConeCohomology
+import QOU.Transcendental.MathlibExt.ConeCoverHomology
 import QOU.Transcendental.MathlibExt.UnitaryInvariantForms
 import QOU.Transcendental.MathlibExt.DiscreteLinearGroup
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology

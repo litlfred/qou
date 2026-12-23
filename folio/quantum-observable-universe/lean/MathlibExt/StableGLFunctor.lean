@@ -7,11 +7,9 @@ import MathlibExt.AlgebraicKOneLocal
 induced by a ring homomorphism `R → S`.
 -/
 
-universe u
-
 namespace KTheory
 
-variable {R S T : Type u} [Ring R] [Ring S] [Ring T]
+variable {R S T : Type*} [Ring R] [Ring S] [Ring T]
 
 theorem mapVec_id : mapVec (RingHom.id R) = AddMonoidHom.id _ :=
   AddMonoidHom.ext fun _ => Finsupp.ext fun _ => rfl
