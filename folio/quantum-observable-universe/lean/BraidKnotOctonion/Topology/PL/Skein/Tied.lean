@@ -137,6 +137,21 @@ lemma Crossing.ne_points (h : Crossing a b c e m μ κ ν) : pt a b μ ≠ pt c 
   · have := C.Zm; rw [h, Z₁] at this; linarith
   · have := C.Zm; rw [h, Z₂] at this; linarith
 
+/-- **Data that refine the first link carry the triple.** -/
+theorem Held.exists_tied_of {x₁ x₂ : Fin 3 → ℝ} (h : Held m x₁ x₂ S a b c e μ κ ν P N O)
+    (A : AngData M σ d D) (sK : SubdividedBy P A.link) (e₁ : x₁ = angVert d D s 0)
+    (e₂ : x₂ = angVert d D t 0) :
+    ∃ (S' : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ))) (a' b' c' e' : Fin 3 → ℝ) (μ' κ' : ℝ)
+      (P' N' O' : PolygonalLink ℝ (Fin 3 → ℝ)), Tied M σ d D s t m S' a' b' c' e' μ' κ' ν P' N' O' ∧
+      DeltaEquiv P P' ∧ DeltaEquiv N N' ∧ DeltaEquiv O O' := by
+  have hM := A.three
+  have k : ∀ p, angVert d D p 0 ∈ vset A.link := fun p =>
+    ⟨(angVert d D p 0, passNext M σ (angVert d D) p 0), by
+      rw [A.link_dedges]; exact ⟨p, 0, by omega, rfl⟩, rfl⟩
+  subst e₁ e₂
+  obtain ⟨S', a', b', c', e', μ', κ', P', N', O', h', hE, eP, eN, eO⟩ := h.carry sK (k s) (k t)
+  exact ⟨S', a', b', c', e', μ', κ', P', N', O', ⟨A, h', hE⟩, eP, eN, eO⟩
+
 /-- **Every closed skein triple in position has data on half-planes.** -/
 theorem Held.exists_tied {x₁ x₂ : Fin 3 → ℝ} (h : Held m x₁ x₂ S a b c e μ κ ν P N O) :
     ∃ (n M : ℕ) (σ : Equiv.Perm (Fin (n + 1))) (d : ℕ → ℝ × ℝ) (D : Fin (n + 1) → ℕ → ℝ × ℝ)
@@ -204,12 +219,8 @@ theorem Held.exists_tied {x₁ x₂ : Fin 3 → ℝ} (h : Held m x₁ x₂ S a b
   have sK : SubdividedBy P A'.link := by
     have := s₂.trans hA
     exact ⟨fun f hf => by rw [hA']; exact this.vtx f hf, fun f hf => this.edge f (by rwa [hA'] at hf)⟩
-  have vv : vset A'.link = vset A.link := by unfold vset; rw [hA']
-  obtain ⟨S', a', b', c', e', μ', κ', P', N', O', h', hE, eP, eN, eO⟩ :=
-    h.carry sK (by rw [vv]; exact k₁) (by rw [vv]; exact k₂)
-  refine ⟨n, M, σ, _, _, (AngRead.tw M j σ 0).symm s₀, (AngRead.tw M j σ 0).symm t₀, S', a', b', c', e', μ', κ', P', N', O', ⟨A', ?_, ?_⟩, eP, eN, eO⟩
-  · rw [← f₁, ← f₂]; exact h'
-  · rw [← f₁, ← f₂]; exact hE
+  obtain ⟨S', a', b', c', e', μ', κ', P', N', O', T, E⟩ := h.exists_tied_of A' sK f₁ f₂
+  exact ⟨n, M, σ, _, _, _, _, S', a', b', c', e', μ', κ', P', N', O', T, E⟩
 
 namespace Tied
 
@@ -320,24 +331,46 @@ lemma lift_fst : (lift D s m p' k).1 = (D p' k).1 := by
 lemma vert_lift_of (h : ¬ (p' = s ∧ k = 0)) : angVert d (lift D s m) p' k = angVert d D p' k := by
   unfold angVert; rw [lift_of h]
 
+lemma lift_far (hM : 3 ≤ M) (p : Fin (n + 1)) (k : ℕ) (hk : k < M) (hn : ¬ Near M σ s t p k) :
+    angVert d (lift D s m) p k = angVert d D p k ∧
+      passNext M σ (angVert d (lift D s m)) p k = passNext M σ (angVert d D) p k := by
+  have h1 : ¬ (p = s ∧ k = 0) := fun e => hn (Or.inl ⟨e.2, Or.inl e.1⟩)
+  refine ⟨vert_lift_of h1, ?_⟩
+  unfold passNext
+  split_ifs with h2
+  · exact vert_lift_of (by omega)
+  · exact vert_lift_of fun e => hn (Or.inr ⟨by omega, Or.inl e.1⟩)
+
+lemma smooth_far (hM : 3 ≤ M) (p : Fin (n + 1)) (k : ℕ) (hk : k < M) (hn : ¬ Near M σ s t p k) :
+    angVert d D p k = angVert d D p k ∧
+      passNext M (Equiv.swap s t * σ) (angVert d D) p k = passNext M σ (angVert d D) p k := by
+  refine ⟨rfl, ?_⟩
+  unfold passNext
+  split_ifs with h2
+  · rfl
+  · rw [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne]
+    · exact fun e => hn (Or.inr ⟨by omega, Or.inl e⟩)
+    · exact fun e => hn (Or.inr ⟨by omega, Or.inr e⟩)
+
 lemma ext_hor {x y : Fin 3 → ℝ} (h0 : x 0 = y 0) (h1 : x 1 = y 1) (h2 : x 2 = y 2) : x = y := by
   funext i; fin_cases i
   exacts [h0, h1, h2]
+
+lemma lift_vert' (hY : 0 < (D s 0).1) (g0 : m 0 = angVert d D s 0 0) (g1 : m 1 = angVert d D s 0 1) :
+    angVert d (lift D s m) s 0 = m := by
+  refine ext_hor ?_ ?_ ?_
+  · rw [g0]; simp [angVert, lift_self]
+  · rw [g1]; simp [angVert, lift_self]
+  · simp [angVert, lift_self, hY.ne']
 
 namespace Tied
 
 variable (h : Tied M σ d D s t m S a b c e μ κ ν P N O)
 include h
 
-lemma lift_vert : angVert d (lift D s m) s 0 = m := by
-  have hY := h.ang.pos s 0 (by have := h.ang.three; omega)
-  have g0 := h.held.stand.hor0
-  have g1 := h.held.stand.hor1
-  rw [h.held.h₁] at g0 g1
-  refine ext_hor ?_ ?_ ?_
-  · rw [g0]; simp [angVert, lift_self]
-  · rw [g1]; simp [angVert, lift_self]
-  · simp [angVert, lift_self, hY.ne']
+lemma lift_vert : angVert d (lift D s m) s 0 = m :=
+  lift_vert' (h.ang.pos s 0 (by have := h.ang.three; omega)) (by rw [← h.held.h₁]; exact h.held.stand.hor0)
+    (by rw [← h.held.h₁]; exact h.held.stand.hor1)
 
 /-- **The second link** has the data of the first, with one height changed. -/
 theorem other : ∃ h' : AngData M σ d (lift D s m), DeltaEquiv N h'.link := by
@@ -351,13 +384,7 @@ theorem other : ∃ h' : AngData M σ d (lift D s m), DeltaEquiv N h'.link := by
       vert_lift_of (p' := σ.symm s) (k := M - 1) (by omega), vert_lift_of (p' := s) (k := 1) (by omega),
       vert_lift_of (p' := σ.symm t) (k := M - 1) (by omega), vert_lift_of (p' := t) (k := 1) (by omega),
       vert_lift_of (p' := t) (k := 0) (fun e => st e.1.symm), ← ha, ← hb, ← hc, ← he, ← h.rest_eq, h.lift_vert]
-    intro p k hk hn
-    have h1 : ¬ (p = s ∧ k = 0) := fun e => hn (Or.inl ⟨e.2, Or.inl e.1⟩)
-    refine ⟨vert_lift_of h1, ?_⟩
-    unfold passNext
-    split_ifs with h2
-    · exact vert_lift_of (by omega)
-    · exact vert_lift_of fun e => hn (Or.inr ⟨by omega, Or.inl e.1⟩)
+    exact lift_far hM
   have A : AngData M σ d (lift D s m) := by
     refine .of_link hM (fun p k hk => by rw [lift_fst]; exact h.ang.pos p k hk) h.ang.det h.ang.sec hE ?_
     have key : ∀ p, angVert d (lift D s m) p 0 = angVert d (lift D s m) s 0 → p = s := by
@@ -394,14 +421,7 @@ theorem smooth : ∃ h' : AngData M (Equiv.swap s t * σ) d D, DeltaEquiv O h'.l
       Equiv.swap_apply_left, Equiv.swap_apply_right, h.held.h₁, h.held.h₂, ← ha, ← hb, ← hc, ← he,
       ← h.rest_eq]
     · ext f; simp only [mem_insert_iff]; tauto
-    intro p k hk hn
-    refine ⟨rfl, ?_⟩
-    unfold passNext
-    split_ifs with h2
-    · rfl
-    · rw [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne]
-      · exact fun e => hn (Or.inr ⟨by omega, Or.inl e⟩)
-      · exact fun e => hn (Or.inr ⟨by omega, Or.inr e⟩)
+    exact smooth_far hM
   have A : AngData M (Equiv.swap s t * σ) d D :=
     .of_link hM h.ang.pos h.ang.det h.ang.sec hE fun k hk p p' e => h.ang.vert_inj hk e
   exact ⟨A, .trans _ _ _ eO (deltaEquiv_of_dedges_eq (hE.trans A.link_dedges.symm))⟩
