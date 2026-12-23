@@ -206,6 +206,196 @@ theorem midS_eq :
 
 end Old
 
+/-! ## The cycles -/
+
+section Cycles
+
+/-- **The passes through the crossing**: up to `Q`, the stabilised braid runs through old strands
+in the order of the old braid. -/
+theorem pow_nLo {q : ℕ} (hq : q ≤ period (B1 w b).perm nLo - 2) :
+    ((B1 w b).perm ^ q) nLo = Fin.castSucc ((endPerm w ^ q) (Fin.last k)) := by
+  induction q with
+  | zero => rfl
+  | succ q ih =>
+    have ih' := ih (by omega)
+    have hne := (pow_ne_of_lt w b (s := q) (by omega)).2
+    rw [ih'] at hne
+    rw [pow_succ', Equiv.Perm.mul_apply, ih', B1_perm_castSucc w b hne, pow_succ',
+      Equiv.Perm.mul_apply]
+
+lemma pow_last_qO : (endPerm w ^ (period (B1 w b).perm nLo - 2)) (Fin.last k) = qO w := by
+  apply Fin.castSucc_injective
+  rw [castSucc_qO, ← pow_nLo w b le_rfl, pow_period_sub_two]
+
+/-- **The cycle of the old braid through the crossing is one pass shorter.** -/
+theorem period_last : period (endPerm w) (Fin.last k) = period (B1 w b).perm nLo - 1 := by
+  have hP := two_le_period w b
+  have h1 : (endPerm w ^ (period (B1 w b).perm nLo - 1)) (Fin.last k) = Fin.last k := by
+    rw [show period (B1 w b).perm nLo - 1 = (period (B1 w b).perm nLo - 2) + 1 by omega,
+      pow_succ', Equiv.Perm.mul_apply, pow_last_qO, endPerm_qO]
+  apply le_antisymm
+  · show Function.minimalPeriod _ _ ≤ _
+    refine Function.IsPeriodicPt.minimalPeriod_le (by omega) ?_
+    show (endPerm w)^[_] _ = _
+    rw [Equiv.Perm.iterate_eq_pow]; exact h1
+  · by_contra hc
+    push_neg at hc
+    have hm0 := period_pos (endPerm w) (Fin.last k)
+    have hm := pow_period (endPerm w) (Fin.last k)
+    have e := pow_nLo w b (q := period (endPerm w) (Fin.last k)) (by omega)
+    rw [hm] at e
+    have := pow_eq_of_period (σ := (B1 w b).perm) (r := nLo) (a := period (endPerm w) (Fin.last k))
+      (b := 0) (by omega) (period_pos _ _) (by rw [e]; rfl)
+    omega
+
+lemma sameCycle_last_of_eq {p : Fin (k + 1)} {q : ℕ} (h : (endPerm w ^ q) p = Fin.last k) :
+    (endPerm w).SameCycle p (Fin.last k) := by
+  rw [← h]; exact Equiv.Perm.sameCycle_pow_right.2 (Equiv.Perm.SameCycle.refl _ _)
+
+/-- **A cycle of the old braid away from the crossing is a cycle of the stabilised braid.** -/
+theorem pow_castSucc_of_not {p : Fin (k + 1)} (hp : ¬ (endPerm w).SameCycle p (Fin.last k))
+    (q : ℕ) : ((B1 w b).perm ^ q) (Fin.castSucc p) = Fin.castSucc ((endPerm w ^ q) p) := by
+  induction q with
+  | zero => rfl
+  | succ q ih =>
+    have hne : Fin.castSucc ((endPerm w ^ q) p) ≠ qS w := by
+      rw [castSucc_ne_qS_iff]
+      intro e
+      rw [← Equiv.Perm.mul_apply, ← pow_succ'] at e
+      exact hp (sameCycle_last_of_eq w e)
+    rw [pow_succ', Equiv.Perm.mul_apply, ih, B1_perm_castSucc w b hne, pow_succ',
+      Equiv.Perm.mul_apply]
+
+lemma castSucc_ne_qS_of_not {p : Fin (k + 1)} (hp : ¬ (endPerm w).SameCycle p (Fin.last k)) :
+    Fin.castSucc p ≠ qS w := by
+  rw [castSucc_ne_qS_iff]
+  intro e
+  exact hp (sameCycle_last_of_eq w (q := 1) (by rw [pow_one]; exact e))
+
+theorem period_castSucc_of_not {p : Fin (k + 1)} (hp : ¬ (endPerm w).SameCycle p (Fin.last k)) :
+    period (B1 w b).perm (Fin.castSucc p) = period (endPerm w) p := by
+  show Function.minimalPeriod _ _ = Function.minimalPeriod _ _
+  rw [Function.minimalPeriod_eq_minimalPeriod_iff]
+  intro n
+  show (B1 w b).perm^[n] _ = _ ↔ (endPerm w)^[n] _ = _
+  rw [Equiv.Perm.iterate_eq_pow, Equiv.Perm.iterate_eq_pow, pow_castSucc_of_not w b hp]
+  exact ⟨fun h => Fin.castSucc_injective _ h, fun h => by rw [h]⟩
+
+/-- **The vertices of a component away from the crossing.** -/
+theorem ofFn_old {p : Fin (k + 1)} (hp : ¬ (endPerm w).SameCycle p (Fin.last k)) :
+    List.ofFn ((B1 w b).verts (B1 w b).perm (Fin.castSucc p)) =
+      List.ofFn ((BZ w b).verts (BZ w b).perm p) := by
+  apply List.ext_getElem
+  · simp only [List.length_ofFn, vertN_add]
+    rw [period_castSucc_of_not w b hp, BZ_perm]
+  · intro i h1 h2
+    rw [List.getElem_ofFn, List.getElem_ofFn]
+    simp only [GenBraidZ.verts, GenBraidZ.compVerts]
+    rw [BZ_perm, pow_castSucc_of_not w b hp]
+    refine pt_old w b _ _ (Or.inl ?_)
+    refine castSucc_ne_qS_of_not w (fun h => hp ?_)
+    exact (Equiv.Perm.sameCycle_pow_right.2 (Equiv.Perm.SameCycle.refl _ _)).trans h
+
+end Cycles
+
+/-! ## The component through the crossing -/
+
+section Crossing
+
+/-- The vertices of the old component through the crossing. -/
+noncomputable abbrev lB : List (Fin 3 → ℝ) :=
+  List.ofFn ((BZ w b).verts (BZ w b).perm (Fin.last k))
+
+lemma lB_length : (lB w b).length = (period (B1 w b).perm nLo - 1) * (KS w b + 5) := by
+  simp only [lB, List.length_ofFn, vertN_add]
+  rw [BZ_perm, period_last]
+
+lemma lB_get {i : ℕ} (h : i < (lB w b).length) :
+    (lB w b)[i] = (BZ w b).pt ((endPerm w ^ (i / (KS w b + 5))) (Fin.last k)) (i % (KS w b + 5)) 0 := by
+  simp only [lB, List.getElem_ofFn, GenBraidZ.verts, GenBraidZ.compVerts]
+  rw [BZ_perm]
+
+/-- **The cut component is the old component, started at the arc of `Q`.** -/
+theorem lB_rotate {T R : ℕ}
+    (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5))
+    (hRl5 : R + 5 = (lN w b).length) :
+    (lB w b).rotate T = (lN w b)[R] :: (((lN w b).drop (R + 1) ++
+      (lN w b).take (T - 2)) ++ [(lN w b)[T - 2]'(by omega),
+        midS ((lN w b)[T - 2]'(by omega)) ((lN w b)[R]'(by omega))]) := by
+  have hP := two_le_period w b
+  have hKS := KS_eq w b
+  obtain ⟨X, hX⟩ : ∃ X, X = (period (B1 w b).perm nLo - 2) * (KS w b + 5) := ⟨_, rfl⟩
+  have hPX : (period (B1 w b).perm nLo - 1) * (KS w b + 5) = X + (KS w b + 5) := by
+    rw [hX, ← add_one_mul]; congr 1; omega
+  have hlen : (lB w b).length = T + 5 := by rw [lB_length, hPX, hT, ← hX]; ring
+  rw [← hX] at hT
+  have hRl : R < (lN w b).length := by omega
+  -- the vertices before the kink agree
+  have hF : ∀ i (h : i < T - 1), (lB w b)[i]'(by omega) = (lN w b)[i]'(by omega) := by
+    intro i h
+    have hdm := (Nat.div_add_mod' i (KS w b + 5)).symm
+    have hr := Nat.mod_lt i (show 0 < KS w b + 5 by omega)
+    have hq : i / (KS w b + 5) ≤ period (B1 w b).perm nLo - 2 := by
+      by_contra hc
+      have : (period (B1 w b).perm nLo - 2 + 1) * (KS w b + 5) ≤ i / (KS w b + 5) * (KS w b + 5) :=
+        Nat.mul_le_mul_right _ (by omega)
+      rw [add_one_mul, ← hX] at this
+      omega
+    rw [lB_get, lN_get_of_eq w b hdm hr, pow_nLo w b hq]
+    refine (pt_old w b _ _ ?_).symm
+    rcases lt_or_eq_of_le hq with hlt | heq
+    · left
+      have := (pow_ne_of_lt w b hlt).2
+      rwa [pow_nLo w b hq] at this
+    · right
+      rw [heq, ← hX] at hdm
+      omega
+  -- the arc
+  have hA : (lB w b).drop T = (lN w b).drop R := by
+    apply List.ext_getElem
+    · simp only [List.length_drop]; omega
+    · intro i h1 h2
+      simp only [List.length_drop] at h1 h2
+      rw [List.getElem_drop, List.getElem_drop, lB_get]
+      obtain ⟨hq, hr⟩ := divmod_of_eq (i := T + i) (q := period (B1 w b).perm nLo - 2)
+        (r := KS w b + i) (M := KS w b + 5) (by rw [hT, hX]; ring) (by omega)
+      rw [hq, hr, pow_last_qO]
+      rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 1) (r := KS w b + i)
+        (by
+          have e : period (B1 w b).perm nLo - 1 = (period (B1 w b).perm nLo - 2) + 1 := by omega
+          rw [hR, hT, e, hX]; ring) (by omega), pow_period_sub_one]
+      exact (pt_arcN w b (by omega)).symm
+  -- the kink
+  have hy2 : (lN w b)[T - 2]'(by omega) = (B1 w b).pt (qS w) (2 * w.length) 0 := by
+    rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 2) (r := 2 * w.length)
+      (by rw [hT, hX]; omega) (by omega), pow_period_sub_two]
+  have hx : (lN w b)[R] = (B1 w b).pt nN (KS w b) 0 := by
+    rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 1) (r := KS w b)
+      (by
+        have e : period (B1 w b).perm nLo - 1 = (period (B1 w b).perm nLo - 2) + 1 := by omega
+        rw [hR, hT, e, hX]; ring) (by omega), pow_period_sub_one]
+  have hM : (lB w b)[T - 1]'(by omega) =
+      midS ((lN w b)[T - 2]'(by omega)) ((lN w b)[R]'(by omega)) := by
+    rw [hy2, hx, midS_eq, lB_get]
+    obtain ⟨hq, hr⟩ := divmod_of_eq (i := T - 1) (q := period (B1 w b).perm nLo - 2)
+      (r := 2 * w.length + 1) (M := KS w b + 5) (by rw [hT]; omega) (by omega)
+    rw [hq, hr, pow_last_qO]
+  have hTk : (lB w b).take T = (lN w b).take (T - 2) ++ [(lN w b)[T - 2]'(by omega),
+      midS ((lN w b)[T - 2]'(by omega)) ((lN w b)[R]'(by omega))] := by
+    rw [take_split_two (lB w b) (by omega) (by omega), hM, hF (T - 2) (by omega)]
+    congr 1
+    apply List.ext_getElem
+    · simp only [List.length_take]; omega
+    · intro i h1 h2
+      simp only [List.length_take] at h1 h2
+      rw [List.getElem_take, List.getElem_take]
+      exact hF i (by omega)
+  rw [List.rotate_eq_drop_append_take (by omega), hA, hTk,
+    List.drop_eq_getElem_cons hRl]
+  simp only [List.cons_append, List.append_assoc]
+
+end Crossing
+
 end GenBraid
 
 end QOU.MathlibExt.PL
