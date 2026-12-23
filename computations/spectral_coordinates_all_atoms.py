@@ -20,28 +20,38 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from canonical_braid_crossings import (  # noqa: E402
     atom_canonical_crossings, d_for_ctype,
 )
 
 
+def _eigvals_2x2_mp(M):
+    """Exact 2x2 eigenvalues in high-precision mpmath via quadratic formula."""
+    a, b, c, d = M[0, 0], M[0, 1], M[1, 0], M[1, 1]
+    tr = a + d
+    disc = mp.sqrt((a - d) ** 2 + 4 * b * c)
+    return ((tr + disc) / 2, (tr - disc) / 2)
+
+
 def spectral_coordinates(Z, N):
     """Compute per-generator spectral coordinates V̂_i for atom (Z,N)."""
     set_compute_dps()
-    q = float(Q_50_DIGIT_STR[:20])
+    q = Q_MP
     h = q - 1 / q
     d1 = q**3 / (q**2 + 1)
     d2 = -1 / q / (q**2 + 1)
-    b = float(((q**4 + q**2 + 1) / (q**2 + 1)**2) ** 0.5)
+    b = mp.sqrt(q**4 + q**2 + 1) / (q**2 + 1)
 
     # Hoefsmit seminormal V_(2,1) of H_3. The off-diagonal generator must
     # use diagonal entries (d2, d1) — NOT (d1, d2) — to satisfy the braid
     # relation σ₀σ₁σ₀ = σ₁σ₀σ₁ (verified symbolically; the swapped form
     # fails it). The (d1, d2) ordering was a latent bug.
-    sigma0 = np.array([[q, 0], [0, -1 / q]])
-    sigma1 = np.array([[d2, b], [b, d1]])
+    I2 = mp.eye(2)
+    sigma0 = mp.matrix([[q, mp.mpf(0)], [mp.mpf(0), -1 / q]])
+    sigma1 = mp.matrix([[d2, b], [b, d1]])
 
     crossings = atom_canonical_crossings(Z, N)
 
@@ -54,20 +64,20 @@ def spectral_coordinates(Z, N):
         # `averaged_weighted` was added for the colour-weighted p-n interface
         # (qou-gdtb), every Z>=1,N>=1 atom silently lost its one interface
         # crossing from the spectral coordinate, with no error raised.
-        M = sigma + float(d_for_ctype(ctype, h)) * np.eye(2)
+        M = sigma + d_for_ctype(ctype, h) * I2
 
         if gen not in gen_products:
-            gen_products[gen] = np.eye(2)
-        gen_products[gen] = gen_products[gen] @ M
+            gen_products[gen] = mp.eye(2)
+        gen_products[gen] = gen_products[gen] * M
 
     result = {}
     for gen in sorted(gen_products.keys()):
-        eigvals = np.linalg.eigvals(gen_products[gen])
-        V_hat = float(np.max(np.abs(eigvals)))
-        converges = V_hat < q  # Li₂^q converges for |V| < q
+        eigvals = _eigvals_2x2_mp(gen_products[gen])
+        V_hat = max(abs(e) for e in eigvals)
+        converges = bool(V_hat < q)  # Li₂^q converges for |V| < q
         result[gen] = {
             "V_hat": V_hat,
-            "eigenvalues": [complex(e) for e in eigvals],
+            "eigenvalues": eigvals,
             "li2q_converges": converges,
         }
 
@@ -98,17 +108,17 @@ def main():
                 "Z": Z, "N": N,
                 "crossings": n_cross,
                 "generators": n_gen,
-                "max_V_hat": max_V,
+                "max_V_hat": fmt(max_V),
                 "li2q_all_converge": converges,
                 "per_generator": {
-                    str(g): {"V_hat": s["V_hat"], "converges": s["li2q_converges"]}
+                    str(g): {"V_hat": fmt(s["V_hat"]), "converges": s["li2q_converges"]}
                     for g, s in specs.items()
                 },
             }
 
             status = "✓ converges" if converges else "✗ DIVERGES"
             print(f"{name:10s} (Z={Z},N={N}): {n_cross} crossings, "
-                  f"{n_gen} gens, max V̂={max_V:.4f} {status}")
+                  f"{n_gen} gens, max V̂={mp.nstr(max_V, 6)} {status}")
         except Exception as e:
             print(f"{name:10s}: ERROR — {e}")
 

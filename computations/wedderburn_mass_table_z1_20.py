@@ -92,7 +92,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # origin/main, which fails identically.
 import _path_bridge as _bridge  # noqa: E402, F401
 
-from qou_substrate.constants import Q as Q_PROTON  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION

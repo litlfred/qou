@@ -96,14 +96,17 @@ out['S4'] = {'V unitary': bool(unit), 'V_ub': str(V[0, 2]), 'V_cb': str(V[1, 2])
 # --- C: labelled comparison (no feedback into S1-S4) ---
 q0 = sp.Rational('1.1099785827513808')
 C = {}
-C['g_A0(q0)'] = float((gnum/gden).subs(q, q0))
-C['|V_ud|(q0)'] = float(sp.sqrt(vud.subs(q, q0)))
-C['|V_us|(q0)'] = float(sp.sqrt(vus.subs(q, q0)))
-C['|V_us| vs PDG 0.2243 rel %'] = 100*(C['|V_us|(q0)']/float(sp.Rational('0.2243')) - 1)
+_g_A0_q0 = sp.N((gnum/gden).subs(q, q0), 30)
+_Vud_q0 = sp.N(sp.sqrt(vud.subs(q, q0)), 30)
+_Vus_q0 = sp.N(sp.sqrt(vus.subs(q, q0)), 30)
+C['g_A0(q0)'] = str(_g_A0_q0)
+C['|V_ud|(q0)'] = str(_Vud_q0)
+C['|V_us|(q0)'] = str(_Vus_q0)
+C['|V_us| vs PDG 0.2243 rel %'] = str(sp.N(100*(_Vus_q0/sp.Rational('0.2243') - 1), 15))
 Vud_pdg = sp.Rational('0.97373')  # comparator, exact decimal
-C['implied g_A0 from sum rule at PDG |V_ud|'] = float((5/Vud_pdg**2 + 55)/48)
+C['implied g_A0 from sum rule at PDG |V_ud|'] = str(sp.N((5/Vud_pdg**2 + 55)/48, 30))
 for lab, g in [('FLAG 1.246', sp.Rational('1.246')), ('PDG lambda 1.2754', sp.Rational('1.2754'))]:
-    C[f'implied |V_ud| from sum rule at g_A {lab}'] = float(sp.sqrt(5/(48*g - 55)))
+    C[f'implied |V_ud| from sum rule at g_A {lab}'] = str(sp.N(sp.sqrt(5/(48*g - 55)), 30))
 C['framework |V_ub|, J'] = '0, 0 (forced) vs PDG |V_ub| = 3.82e-3, J = 3.08e-5'
 out['C_comparison'] = C
 print(json.dumps(out, indent=1))

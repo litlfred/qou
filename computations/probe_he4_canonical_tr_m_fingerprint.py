@@ -55,7 +55,7 @@ from _precision import fmt, set_compute_dps, str_at_true_precision  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 from partition_utils import hook_lengths  # noqa: E402
-from q_parameter import Q as Q_0_FLOAT  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 import math  # noqa: E402
 
@@ -154,7 +154,7 @@ def main() -> int:
     #                  in wedderburn_jones_markov.y_lambda_at)
     #   contribution = y_λ(q_0) · χ^λ_q(β_⁴He)   (Frobenius pairing)
     n_strands = 12
-    y_at_q0 = y_lambda_at(n_strands, Q_0_FLOAT)
+    y_at_q0 = y_lambda_at(n_strands, Q_MP)
     fact_n = math.factorial(n_strands)
 
     with mp.workdps(50):
