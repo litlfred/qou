@@ -20,29 +20,32 @@ Markov axiom is given. The [Jones–Markov trace](#thm:jones-markov-trace) is th
 
 **Input:** braid word $\beta = \sigma_{i_1}^{\varepsilon_1} \cdots \sigma_{i_m}^{\varepsilon_m}$ with $\varepsilon_j \in \{\pm 1\}$ and $1 \leq i_j \leq n - 1$.
 
+**Step 0.** Replace each $\sigma_i^{-1}$ by $\sigma_i - h$ and expand, so that only positive words remain.
+
 **Step 1 (Hecke expansion).** Expand $\beta$ into the standard Iwahori-Hecke basis $T_w$ for $w \in S_n$:
 $$
   \beta \;=\; \sum_{w \in S_n} c_w(q) T_w.
 $$
 
-**Step 2 (recursive basis-element trace).** For each $w \in S_n$ appearing with non-zero coefficient, compute $\mathrm{tr}_M(T_w)$ recursively:
+**Step 2 (recursive basis-element trace).** For each $w \in S_n$ appearing with non-zero coefficient, compute $\mathrm{tr}_M(T_w)$ recursively. The reduced word of $w$ is chosen so that the top generator occurs at most once: write $w = s_k s_{k+1} \cdots s_{n-1}\,u$ with $u \in S_{n-1}$ and $\ell(w) = \ell(u) + n - k$, and continue with $u$. The code numbers the generators from $0$, so the top generator of $H_n$ is $\sigma_{n-2}$ there:
 
 ```python
 def tr_M(perm, n):
     if perm == identity:
         return 1
-    word = canonical_reduced_word(perm)          # 0-indexed gens
+    word = canonical_reduced_word(perm)          # 0-indexed gens; the largest occurs once
     max_gen = max(word)                          # ∈ {0, …, n-2}
     if max_gen < n - 2:
         # w ∈ H_{max_gen+2} ⊂ H_n; truncate.
         return tr_M(perm[:max_gen+2], max_gen+2)
     # max_gen == n-2: peel σ_{n-2} via Markov axiom + cyclicity.
-    k = rightmost position of max_gen in word
+    k = position of max_gen in word              # it is the only one
     rotated = word[k+1:] + word[:k]              # length ℓ(w) - 1
-    # Reduce `rotated` back into the H_n basis (may involve
-    # Hecke quadratic firings if σ_{n-2} re-appears).
-    E = expand_in_hecke_basis(rotated, n)
-    return z * Σ_{w' ∈ E} c_{w'} · tr_M(T_{w'}, n)
+    # `rotated` avoids σ_{n-2}, so it lies in H_{n-1} and the Markov
+    # axiom applies. Expand it in the basis of H_{n-1}; the Hecke
+    # quadratic is used when the rotated word is not reduced.
+    E = expand_in_hecke_basis(rotated, n-1)
+    return z * Σ_{w' ∈ E} c_{w'} · tr_M(T_{w'}, n-1)
 ```
 
 **Step 3 (combine).** Output $\mathrm{tr}_M(\beta) = \sum_w c_w \cdot \mathrm{tr}_M(T_w)$.

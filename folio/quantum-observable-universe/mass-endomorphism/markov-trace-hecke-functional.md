@@ -10,7 +10,7 @@
    \mathrm{tr}_M\bigl(x\,(a + b\,\sigma_m)\,y^{\uparrow (m+1)}\bigr) = (a + b z)\,\mathrm{tr}_M(x)\,\mathrm{tr}_M(y).
    $$
 
-*Let $q, s \in R$ with $s^2 = q$ and $s h = q - 1$. Then $\sigma_i \mapsto s\,\sigma_i$ is an algebra map from $H_n(q)$, presented with $\sigma_i^2 = (q-1)\sigma_i + q$, into $H_\infty$. Composing gives a linear trace on $H_n(q)$ with $\mathrm{tr}_M(\sigma_i) = s z$. When $R$ is a field and $q \neq 0$, for every splitting of $H_n(q)$ into matrix blocks this trace equals $x \mapsto \tau(x\,\kappa)$ for a central element $\kappa$, where $\tau$ is the canonical symmetrizing trace.*
+*Let $q, s \in R$ with $s^2 = q$ and $s h = q - 1$. Then $\sigma_i \mapsto s\,\sigma_i$ is an algebra map from $H_n(q)$, presented with $\sigma_i^2 = (q-1)\sigma_i + q$, into $H_\infty$. Composing gives a linear trace on $H_n(q)$ with $\mathrm{tr}_M(\sigma_i) = s z$. When $R$ is a field and $q \neq 0$, there is exactly one $\kappa \in H_n(q)$ such that this trace equals $x \mapsto \tau(x\,\kappa)$, where $\tau$ is the canonical symmetrizing trace, and $\kappa$ is central.*
 
 **Remark on scope**
 
