@@ -165,8 +165,7 @@ theorem modelData_pointCounts (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ 
     obtain ⟨L, _, hL⟩ := card_fullFlag n (ty x) (ty_spec x).1
     refine ⟨L, fun F _ _ _ _ N hN => ?_⟩
     have hc : (ty x).cells.card = n := (ty_spec x).1
-    have hdim : finrank C ((modelData (k := k) (n := n) C ell h1 h2).H x
-        (2 * (modelData (k := k) (n := n) C ell h1 h2).dim x)) =
+    have hdim : finrank C ((modelData (k := k) (n := n) C ell h1 h2).topData.H x) =
         numStandardYoungTableaux (ty x) := by
       obtain ⟨e, _⟩ := degRep_top C (ty_spec x).1
       refine e.finrank_eq.trans ?_

@@ -23,6 +23,8 @@ Borho–MacPherson description of the sign part, `H^{2d_x}(𝓑_x)^{sgn} = H^{2(
 strict partial flags. Neither mentions a Specht module, a dominance order, irreducibility or
 `d_x = n(μ)`; these are conclusions:
 
+* `springer_of_topCounts`: the theorem for any family of non-zero representations with the two
+  counts; the other properties of `SpringerData` are not used;
 * `springerThm21_of_pointCounts`: all four clauses of Springer's theorem;
 * `dim_eq_nStat`: `d_x = n(μ)` for `x ∈ O_μ`;
 * `exists_pointCounts`: such data exist, so the theorem is not vacuous.
@@ -48,20 +50,58 @@ noncomputable def nil (x : Unipotent k n) : End k (Fin n → k) :=
 def Carries (f : Fin n → ℕ) (ν : YoungDiagram) : Prop :=
   ∀ c, (Finset.univ.filter fun i => f i = c).card = ν.colLen c
 
-/-- **The cohomology has the size that point counting gives.** See the module docstring. -/
-structure PointCounts [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
-    (S : SpringerData k n C) : Prop where
+section Data
+
+variable [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
+
+/-- A non-zero representation of `S_n` and an integer for each unipotent `x`: what the proof uses
+of the top cohomology `H^{2d_x}(𝓑_x)` and of `d_x = dim 𝓑_x`. No compatibility between different
+`x`, not even for conjugate ones, is asked for. -/
+structure TopData (k : Type) [Field k] (n : ℕ) (C : Type) [Field C] where
+  /-- A prime, or any number, other than the characteristic of `k`. Finite fields of characteristic
+  `ell` are left out of the count. -/
+  ell : ℕ
+  ell_ne_char : ringChar k ≠ ell
+  /-- `d_x`. -/
+  dim : Unipotent k n → ℕ
+  /-- `H_x`. -/
+  H : Unipotent k n → Type
+  [acg : ∀ x, AddCommGroup (H x)]
+  [mod : ∀ x, Module C (H x)]
+  [fin : ∀ x, FiniteDimensional C (H x)]
+  /-- The action of `S_n`. -/
+  top : ∀ x, Representation C (Perm (Fin n)) (H x)
+  nontrivial : ∀ x, Nontrivial (H x)
+
+attribute [instance] TopData.acg TopData.mod TopData.fin
+
+/-- **The representations have the size that point counting gives.** See the module docstring. -/
+structure TopCounts (S : TopData k n C) : Prop where
   full : ∀ x, ∃ K : ℤ, ∀ (F : Type) [Field F] [Finite F],
     (ringChar k = 0 ∨ ringChar F = ringChar k) → ringChar F ≠ S.ell →
     ∀ N : End F (Fin n → F),
       (∀ j, finrank F (LinearMap.range (N ^ j)) =
         finrank k (LinearMap.range (nil x ^ j))) →
       |(flagCount N ⊤ (List.replicate n 1) : ℤ) -
-          finrank C (S.H x (2 * S.dim x)) * (Nat.card F : ℤ) ^ S.dim x| * Nat.card F ≤
+          finrank C (S.H x) * (Nat.card F : ℤ) ^ S.dim x| * Nat.card F ≤
         K * (Nat.card F : ℤ) ^ S.dim x
   sign : ∀ (x : Unipotent k n) (ν : YoungDiagram) (f : Fin n → ℕ), ν.cells.card = n →
     Carries f ν → S.dim x ≤ nStat ν →
     finrank C (signVec (S.top x) f) = flagCount (nil x) ⊤ ((List.range n).map ν.colLen)
+
+/-- The top degree of Springer data. -/
+def SpringerData.topData (S : SpringerData k n C) : TopData k n C where
+  ell := S.ell
+  ell_ne_char := S.ell_ne_char
+  dim := S.dim
+  H x := S.H x (2 * S.dim x)
+  top := S.top
+  nontrivial := S.top_nontrivial
+
+/-- The top cohomology of `S` has the size that point counting gives. -/
+abbrev PointCounts (S : SpringerData k n C) : Prop := TopCounts S.topData
+
+end Data
 
 /-! ### Jordan types of unipotents -/
 
@@ -230,14 +270,15 @@ lemma carries_colFn {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ) :
 
 variable [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C] [CharZero C]
 
-/-- `d_x = n(μ)` and `dim H^{2d_x} = f^μ` for `x ∈ O_μ`. -/
-theorem dim_and_finrank {S : SpringerData k n C} (hS : PointCounts S) {x : Unipotent k n}
+omit [IsAlgClosed k] [IsAlgClosed C] [CharZero C] in
+/-- `d_x = n(μ)` and `dim H_x = f^μ` for `x ∈ O_μ`. -/
+theorem dim_and_finrank {S : TopData k n C} (hS : TopCounts S) {x : Unipotent k n}
     {μ : YoungDiagram} (hx : HasJordanType x μ) :
     S.dim x = nStat μ ∧
-      finrank C (S.H x (2 * S.dim x)) = numStandardYoungTableaux μ := by
+      finrank C (S.H x) = numStandardYoungTableaux μ := by
   obtain ⟨K, hK⟩ := hS.full x
   obtain ⟨L, hL0, hL⟩ := card_fullFlag n μ hx.1
-  haveI := S.top_nontrivial x
+  haveI := S.nontrivial x
   refine leading_unique (K := max K 0) (L := L) Module.finrank_pos (numStandardYoungTableaux_pos μ)
     (le_max_right _ _) hL0 fun B => ?_
   obtain ⟨F, _, _, h1, h2, h3⟩ := exists_finite_field k S.ell S.ell_ne_char B
@@ -257,10 +298,11 @@ theorem dim_eq_nStat {S : SpringerData k n C} (hS : PointCounts S) {x : Unipoten
     {μ : YoungDiagram} (hx : HasJordanType x μ) : S.dim x = nStat μ :=
   (dim_and_finrank hS hx).1
 
+omit [IsAlgClosed k] [IsAlgClosed C] in
 /-- **Clause (iv).** `H^{2d_x}(𝓑_x) ≅ S^μ` for `x ∈ O_μ`. -/
-theorem top_iso_specht {S : SpringerData k n C} (hS : PointCounts S) {x : Unipotent k n}
+theorem top_iso_specht {S : TopData k n C} (hS : TopCounts S) {x : Unipotent k n}
     {μ : YoungDiagram} (hx : HasJordanType x μ) (h : nOf μ = n) :
-    ∃ e : S.H x (2 * S.dim x) ≃ₗ[C] SpechtSubmodule (k := C) μ,
+    ∃ e : S.H x ≃ₗ[C] SpechtSubmodule (k := C) μ,
       ∀ g v, e (S.top x g v) = spechtRepAt (k := C) h g (e v) := by
   obtain ⟨hd, hf⟩ := dim_and_finrank hS hx
   have hJ := ((hasJordanType_iff x μ).1 hx).2
@@ -311,10 +353,18 @@ lemma irreducible_of_equiv {V W : Type} [AddCommGroup V] [Module C V] [AddCommGr
     obtain ⟨u, hu, huv⟩ : e v ∈ U.map e.toLinearMap := h ▸ Submodule.mem_top
     exact e.injective huv ▸ hu
 
-/-- **Springer's theorem for `GL_n`** (Shoji, Theorem 2.1): all four clauses, for every
-Springer data whose top cohomology has the size that point counting gives. -/
-theorem springerThm21_of_pointCounts (S : SpringerData k n C) (hS : PointCounts S) :
-    SpringerThm21 S := by
+/-- **Springer's theorem for `GL_n` from point counts**, for any non-zero representations `H_x`
+and integers `d_x` with the two counts: every `H_x` is irreducible; `H_x ≅ H_y` exactly when `x`
+and `y` are conjugate; every irreducible representation occurs; and for `x` of type `μ`,
+`d_x = n(μ)` and `H_x ≅ S^μ`. -/
+theorem springer_of_topCounts (S : TopData k n C) (hS : TopCounts S) :
+    (∀ x, IsIrreducibleRep (S.top x)) ∧
+    (∀ x y, RepEquivalent (S.top x) (S.top y) ↔ ∃ g, conjU g x = y) ∧
+    (∀ (V : Type) [AddCommGroup V] [Module C V] [FiniteDimensional C V]
+        (ρ : Representation C (Perm (Fin n)) V),
+        IsIrreducibleRep ρ → ∃ x, RepEquivalent ρ (S.top x)) ∧
+    (∀ (μ : YoungDiagram) (h : n = nOf μ) (x : Unipotent k n),
+        HasJordanType x μ → S.dim x = nStat μ ∧ IsoToSpecht (S.top x) μ h) := by
   refine ⟨fun x => ?_, fun x y => ⟨?_, ?_⟩, ?_, ?_⟩
   · obtain ⟨μ, hμ⟩ := exists_hasJordanType x
     exact irreducible_of_equiv (top_iso_specht hS hμ hμ.1) (specht_irreducible hμ.1)
@@ -356,6 +406,13 @@ theorem springerThm21_of_pointCounts (S : SpringerData k n C) (hS : PointCounts 
     exact hθ g u
   · intro μ h x hx
     obtain ⟨e, he⟩ := top_iso_specht hS hx h.symm
-    exact ⟨e, fun σ v => congrArg Subtype.val (he σ v)⟩
+    exact ⟨(dim_and_finrank hS hx).1, e, fun σ v => congrArg Subtype.val (he σ v)⟩
+
+/-- **Springer's theorem for `GL_n`** (Shoji, Theorem 2.1): all four clauses, for every
+Springer data whose top cohomology has the size that point counting gives. -/
+theorem springerThm21_of_pointCounts (S : SpringerData k n C) (hS : PointCounts S) :
+    SpringerThm21 S :=
+  have h := springer_of_topCounts S.topData hS
+  ⟨h.1, h.2.1, h.2.2.1, fun μ e x hx => (h.2.2.2 μ e x hx).2⟩
 
 end QOU.Springer
