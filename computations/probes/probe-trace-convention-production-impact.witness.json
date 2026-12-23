@@ -1,20 +1,20 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T21:36:01.239244+00:00",
-  "commitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "computedAt": "2026-12-23T07:15:40.731169+00:00",
+  "commitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
   "assertions": [
     {
       "name": "rel_gap_matches_registry",
-      "computed": 0.00019586127459391962,
-      "expected": 0.0001958,
+      "computed": "0.000195861274593919615132975086787062922998964897710086192258245",
+      "expected": "0.0001958",
       "passed": true,
       "tolerance": "2e-06",
       "source": "the D-C gap at q0 must reproduce the registry figure"
     },
     {
       "name": "proton_repin_solves",
-      "computed": 9.273015376718553e-69,
+      "computed": "9.27301537671855346432933815386909878341891194689447750613260e-69",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-30",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 37,
   "computation": "probe-trace-convention-production-impact",
   "scriptFile": "probe_trace_convention_production_impact.py",
-  "scriptHash": "035c936b303c",
-  "scriptCommitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "scriptHash": "214e039f4b39",
+  "scriptCommitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

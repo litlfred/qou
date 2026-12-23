@@ -27,7 +27,8 @@ since `E` is nilpotent in `X`), is invertible, and
 For the first axiom, conjugation by `R` followed by the flip is a map of weight algebras from
 `Y ⊗ X` to `X ⊗ Y`; compatibility of `x` with this map is the claim.
 
-What is not here: that the map from `U_q(sl₂)` to `Hat1` is injective.
+`QuantumSl2CompletionEmbedding` proves that `U_q(sl₂)` and its tensor square and cube embed in
+`Hat1`, `Hat2` and `Hat3`, compatibly with the coproducts.
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Def. VIII.2.2, Ch. XVII
 -/
@@ -143,7 +144,7 @@ variable {hsi}
 /-! ### Structure maps -/
 
 /-- An algebra map into families from its members. -/
-def famHom {ι : Type*} {C : Type*} [Ring C] [Algebra R C] {B : ι → Type*} [∀ i, Ring (B i)]
+def famHom {ι : Type*} {C : Type*} [Semiring C] [Algebra R C] {B : ι → Type*} [∀ i, Ring (B i)]
     [∀ i, Algebra R (B i)] (S : Subalgebra R (∀ i, B i)) (f : ∀ i, C →ₐ[R] B i)
     (h : ∀ c, (fun i => f i c) ∈ S) : C →ₐ[R] S :=
   (Pi.algHom R B f).codRestrict S h

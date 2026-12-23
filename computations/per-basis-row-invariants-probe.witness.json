@@ -1,24 +1,24 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:47:46.950581+00:00",
-  "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "computedAt": "2026-12-23T07:04:44.952447+00:00",
+  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "assertions": [
     {
       "name": "structural_invariants_extracted",
-      "computed": 6.0,
-      "expected": 6.0,
+      "computed": 6,
+      "expected": 6,
       "passed": true,
-      "tolerance": 0.0,
+      "tolerance": 0,
       "source": "All 6 H_3(q) NF basis rows have closed-form τ and G⁻¹_diag"
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 20,
   "computation": "per-basis-row-invariants-probe",
   "scriptFile": "per_basis_row_invariants_probe.py",
-  "scriptHash": "db67db986292",
-  "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "scriptHash": "e22891750447",
+  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -55,10 +55,10 @@
         "wedderburn_block": "(3)",
         "tau_canonical": "1.0",
         "tau_stale_muon_pin": "1.0",
-        "tau_pct_drift": 0.0,
+        "tau_pct_drift": "0.0",
         "ginv_diag_canonical": "6.12057927791506346151306076719",
         "ginv_diag_stale_muon_pin": "6.12057930475619091239147634394",
-        "ginv_diag_pct_drift": 4.385390047593939e-07,
+        "ginv_diag_pct_drift": "0.000000438539004759393877543207758503986673008019072168142436258766",
         "q0_stable_to_compute_precision": false
       },
       {
@@ -69,10 +69,10 @@
         "wedderburn_block": "(2,1)",
         "tau_canonical": "0.612688037146465251595829863946",
         "tau_stale_muon_pin": "0.612688050545589099835762887389",
-        "tau_pct_drift": 2.1869406673329293e-06,
+        "tau_pct_drift": "0.00000218694066733292931469166370989246918974705284337161071605074",
         "ginv_diag_canonical": "1.52185310426626099470100966784",
         "ginv_diag_stale_muon_pin": "1.52185310911525603887913994414",
-        "ginv_diag_pct_drift": 3.186243817215198e-07,
+        "ginv_diag_pct_drift": "0.000000318624381721519807615213671482838114153665634889488126808955",
         "q0_stable_to_compute_precision": false
       },
       {
@@ -83,10 +83,10 @@
         "wedderburn_block": "(2,1)",
         "tau_canonical": "0.612688037146465251595829863946",
         "tau_stale_muon_pin": "0.612688050545589099835762887389",
-        "tau_pct_drift": 2.1869406673329293e-06,
+        "tau_pct_drift": "0.00000218694066733292931469166370989246918974705284337161071605074",
         "ginv_diag_canonical": "1.52185310426626099470100966784",
         "ginv_diag_stale_muon_pin": "1.52185310911525603887913994414",
-        "ginv_diag_pct_drift": 3.186243817215198e-07,
+        "ginv_diag_pct_drift": "0.000000318624381721519807615213671482838114153665634889488126808955",
         "q0_stable_to_compute_precision": false
       },
       {
@@ -97,10 +97,10 @@
         "wedderburn_block": "(2,1)",
         "tau_canonical": "0.375386630862388383999372303379",
         "tau_stale_muon_pin": "0.375386647281354343656925233332",
-        "tau_pct_drift": 4.373881382492954e-06,
+        "tau_pct_drift": "0.00000437388138249295345372930946160615632634333550263849006144319",
         "ginv_diag_canonical": "1.52185310426626099470100966784",
         "ginv_diag_stale_muon_pin": "1.52185310911525603887913994414",
-        "ginv_diag_pct_drift": 3.186243817215198e-07,
+        "ginv_diag_pct_drift": "0.000000318624381721519807615213671482838114153665634889488126808955",
         "q0_stable_to_compute_precision": false
       },
       {
@@ -111,10 +111,10 @@
         "wedderburn_block": "(2,1)",
         "tau_canonical": "0.375386630862388383999372303379",
         "tau_stale_muon_pin": "0.375386647281354343656925233332",
-        "tau_pct_drift": 4.373881382492954e-06,
+        "tau_pct_drift": "0.00000437388138249295345372930946160615632634333550263849006144319",
         "ginv_diag_canonical": "1.52185310426626099470100966784",
         "ginv_diag_stale_muon_pin": "1.52185310911525603887913994414",
-        "ginv_diag_pct_drift": 3.186243817215198e-07,
+        "ginv_diag_pct_drift": "0.000000318624381721519807615213671482838114153665634889488126808955",
         "q0_stable_to_compute_precision": false
       },
       {
@@ -125,10 +125,10 @@
         "wedderburn_block": "(1,1,1)",
         "tau_canonical": "0.691166478358444526147719530979",
         "tau_stale_muon_pin": "0.691166503896930348351030588573",
-        "tau_pct_drift": 3.6949832814314883e-06,
+        "tau_pct_drift": "0.00000369498328143148831116046603302432035864392911943129070981445",
         "ginv_diag_canonical": "6.12057927791506346151306076719",
         "ginv_diag_stale_muon_pin": "6.12057930475619091239147634394",
-        "ginv_diag_pct_drift": 4.385390047593939e-07,
+        "ginv_diag_pct_drift": "0.000000438539004759393877543207758503986673008019072168142436258766",
         "q0_stable_to_compute_precision": false
       }
     ],
@@ -138,84 +138,84 @@
         "invariant_kind": "τ(γ)",
         "invariant_value": "1.0",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 99.27026474307
+        "closest_candidate_residual_pct": "99.2702647430700000000000000000000000000000000000000000000000"
       },
       {
         "row": "γ",
         "invariant_kind": "G⁻¹_diag[(3)]",
         "invariant_value": "6.1205792779150634615",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 95.53359750807022
+        "closest_candidate_residual_pct": "95.5335975080702172901955114345052210242431542379582257839926"
       },
       {
         "row": "σ₀",
         "invariant_kind": "τ(σ₀)",
         "invariant_value": "0.6126880371464652516",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 99.55289993779499
+        "closest_candidate_residual_pct": "99.5528999377949867955854000017168722686216280504964308881049"
       },
       {
         "row": "σ₀",
         "invariant_kind": "G⁻¹_diag[(2,1)]",
         "invariant_value": "1.5218531042662609947",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 98.88945013394854
+        "closest_candidate_residual_pct": "98.8894501339485419539014213415093165630899569783157524697024"
       },
       {
         "row": "σ₁",
         "invariant_kind": "τ(σ₁)",
         "invariant_value": "0.6126880371464652516",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 99.55289993779499
+        "closest_candidate_residual_pct": "99.5528999377949867955854000017168722686216280504964308881049"
       },
       {
         "row": "σ₁",
         "invariant_kind": "G⁻¹_diag[(2,1)]",
         "invariant_value": "1.5218531042662609947",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 98.88945013394854
+        "closest_candidate_residual_pct": "98.8894501339485419539014213415093165630899569783157524697024"
       },
       {
         "row": "L₊",
         "invariant_kind": "τ(L₊)",
         "invariant_value": "0.375386630862388384",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 99.72606714047954
+        "closest_candidate_residual_pct": "99.7260671404795479451287705512349922950966043062024023953464"
       },
       {
         "row": "L₊",
         "invariant_kind": "G⁻¹_diag[(2,1)]",
         "invariant_value": "1.5218531042662609947",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 98.88945013394854
+        "closest_candidate_residual_pct": "98.8894501339485419539014213415093165630899569783157524697024"
       },
       {
         "row": "L₋",
         "invariant_kind": "τ(L₋)",
         "invariant_value": "0.375386630862388384",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 99.72606714047954
+        "closest_candidate_residual_pct": "99.7260671404795479451287705512349922950966043062024023953464"
       },
       {
         "row": "L₋",
         "invariant_kind": "G⁻¹_diag[(2,1)]",
         "invariant_value": "1.5218531042662609947",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 98.88945013394854
+        "closest_candidate_residual_pct": "98.8894501339485419539014213415093165630899569783157524697024"
       },
       {
         "row": "e⁻",
         "invariant_kind": "τ(e⁻)",
         "invariant_value": "0.69116647835844452615",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 99.4956314523337
+        "closest_candidate_residual_pct": "99.4956314523336971990764417849274266219700148918644354612985"
       },
       {
         "row": "e⁻",
         "invariant_kind": "G⁻¹_diag[(1,1,1)]",
         "invariant_value": "6.1205792779150634615",
         "closest_candidate": "1/α_EM",
-        "closest_candidate_residual_pct": 95.53359750807022
+        "closest_candidate_residual_pct": "95.5335975080702172901955114345052210242431542379582257839926"
       }
     ],
     "verdict": {

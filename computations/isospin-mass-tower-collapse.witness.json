@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T01:44:49.885805+00:00",
-  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "computedAt": "2026-12-23T07:04:43.995950+00:00",
+  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "assertions": [
     {
       "name": "T_eq_3He_corrected_under_isospin",
@@ -18,8 +18,8 @@
   "durationMs": 16,
   "computation": "isospin-mass-tower-collapse",
   "scriptFile": "isospin_mass_tower_collapse.py",
-  "scriptHash": "98e78ded1a0b",
-  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "scriptHash": "31d30fdb0360",
+  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -43,38 +43,38 @@
   "description": "Tests whether the T vs 3He gap in the mass-tower ratios is the Coulomb correction (isospin symmetry). Mirror nuclei T (1p,2n) and 3He (2p,1n) should have identical strong-force binding; their AME values differ by ~0.76 MeV due to Coulomb repulsion of the extra pp pair in 3He. Removing this from B(3He) should make T and 3He ratios coincide.",
   "contentBlock": "rem:commutative-crossing-energy",
   "parameters": {
-    "alpha_MeV": 3.7444596599416102,
-    "E_coulomb_3He_MeV": 0.76,
+    "alpha_MeV": "3.74445965994161026321864888000000000000000000000000000000000",
+    "E_coulomb_3He_MeV": "0.760000000000000000000000000000000000000000000000000000000000",
     "note": "Coulomb energy of 3He ground state ≈ 0.76 MeV (well-known)."
   },
   "data": {
     "raw_ratios": {
-      "D": 3.0520119465251496,
-      "T": 3.4763546712512072,
-      "3He": 3.819243442967705
+      "D": "3.05201194652514997351829348892655484970655402388115040136814",
+      "T": "3.47635467125120698897373232893070034460117775524953075387499",
+      "3He": "3.81924344296770549860527953342429612681184246367833646166590"
     },
     "isospin_corrected": {
-      "D": 3.0520119465251496,
-      "T": 3.4763546712512072,
-      "3He_corrected": 3.4768736777003357,
-      "T_minus_3He_corr_pct": 0.014929617320711994
+      "D": "3.05201194652514997351829348892655484970655402388115040136814",
+      "T": "3.47635467125120698897373232893070034460117775524953075387499",
+      "3He_corrected": "3.47687367770033638663921371512247342982397259653837120010639",
+      "T_minus_3He_corr_pct": "0.0149296173207377960125478797728437595376470667261858805631391"
     },
     "branch_phase_predictions": {
-      "sin72_2x": 1.902113032590307,
-      "sin144_2x": 1.1755705045849463,
-      "sin72_over_sin144": 1.618033988749895,
-      "phi": 1.618033988749895,
+      "sin72_2x": "1.90211303259030714423287866675876428681139726825150044489461",
+      "sin144_2x": "1.17557050458494625833741190927814553719530487528629198214454",
+      "sin72_over_sin144": "1.61803398874989484820458683436563811772030917980576286213545",
+      "phi": "1.61803398874989484820458683436563811772030917980576286213545",
       "D_pred": {
         "formula": "2|sin72| + 2|sin144|",
-        "value": 3.0776835371752536,
-        "obs": 3.0520119465251496,
-        "err_pct": 0.8411366370741773
+        "value": "3.07768353717525340257029057603690982400670214353779242703916",
+        "obs": "3.05201194652514997351829348892655484970655402388115040136814",
+        "err_pct": "0.841136637074165640410289594483581843013089387343319560950455"
       },
       "T_3He_pred": {
         "formula": "3 * 2|sin144|",
-        "value": 3.526711513754839,
-        "obs": 3.4766141744757713,
-        "err_pct": 1.440980700328116
+        "value": "3.52671151375483877501223572783443661158591462585887594643363",
+        "obs": "3.47661417447577168780647302202658688721257517589395097699069",
+        "err_pct": "1.44098070032810344881387902014481112670544759114099226655250"
       }
     },
     "structural_reading": "Two distinct branch-phase magnitudes 2|sin(2*pi*k/5)|: outer (k=1,4) = phi*inner (k=2,3). D (A=2) sums one of each; A=3 nuclei (T and Coulomb-corrected 3He) match 3 copies of the inner phase, suggesting the per-nucleon scaling pulls in the inner phase only. Both fits at <1.5% level, with the A=3 fit improving once Coulomb is removed."
