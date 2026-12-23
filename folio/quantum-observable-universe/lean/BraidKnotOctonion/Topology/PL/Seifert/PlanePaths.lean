@@ -51,16 +51,16 @@ lemma side_smul_add (a b x v : ℝ × ℝ) (r : ℝ) :
     side a b (x + r • v) = side a b x + r * (side a b (x + v) - side a b x) := by
   simp only [side, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
 
-lemma isClosed_segment (a b : ℝ × ℝ) : IsClosed (segment ℝ a b) := by
+lemma isClosed_seg₂ (a b : ℝ × ℝ) : IsClosed (segment ℝ a b) := by
   rw [segment_eq_image]; exact (isCompact_Icc.image (by fun_prop)).isClosed
 
-lemma isCompact_segment (a b : ℝ × ℝ) : IsCompact (segment ℝ a b) := by
+lemma isCompact_seg₂ (a b : ℝ × ℝ) : IsCompact (segment ℝ a b) := by
   rw [segment_eq_image]; exact isCompact_Icc.image (by fun_prop)
 
 /-- A compact set away from the other edges has a margin. -/
 lemma exists_margin (Ab' : Set Φ) {C : Set (ℝ × ℝ)} (hC : IsCompact C) (hd : ∀ g ∈ Ab', Disjoint C (segment ℝ (t g) (h g))) :
     ∃ δ > 0, ∀ x ∈ C, ∀ y, dist y x < δ → ∀ g ∈ Ab', y ∉ segment ℝ (t g) (h g) := by
-  have hcl : IsClosed (⋃ g ∈ Ab', segment ℝ (t g) (h g)) := (toFinite Ab').isClosed_biUnion fun g _ => isClosed_segment _ _
+  have hcl : IsClosed (⋃ g ∈ Ab', segment ℝ (t g) (h g)) := (toFinite Ab').isClosed_biUnion fun g _ => isClosed_seg₂ _ _
   have hdis : Disjoint C (⋃ g ∈ Ab', segment ℝ (t g) (h g)) := by
     rw [disjoint_iUnion₂_right]; exact hd
   obtain ⟨δ, hδ, hth⟩ := hdis.exists_thickenings hC hcl
@@ -88,7 +88,7 @@ theorem eq_of_beside {M : Type*} (Q : ℝ × ℝ → M) (hU : Convex ℝ U)
   obtain ⟨hpU, hps, z, hz, hzU, hzp⟩ := hp
   obtain ⟨hpU', hps', z', hz', hzU', hzp'⟩ := hp'
   have hsub : segment ℝ z z' ⊆ openSegment ℝ (t f) (h f) := (convex_openSegment _ _).segment_subset hz hz'
-  obtain ⟨δ, hδ, hmar⟩ := exists_margin (t := t) (h := h) (Ab ∩ {g | g ≠ f}) (isCompact_segment z z')
+  obtain ⟨δ, hδ, hmar⟩ := exists_margin (t := t) (h := h) (Ab ∩ {g | g ≠ f}) (isCompact_seg₂ z z')
     fun g hg => (hf g hg.1 hg.2).mono_left hsub
   set B := ‖p - z‖ + ‖p' - z'‖ + 1 with hB
   have hB0 : 0 < B := by positivity
@@ -456,7 +456,7 @@ theorem exists_extension [Nonempty M] (hW : OffLines W) {Z : Set (ℝ × ℝ)} (
     ∃ R : ℝ × ℝ → M, (∀ p ∈ U, p ∈ W → (∀ g ∈ Ab, p ∉ segment ℝ (t g) (h g)) → R p = Q p) ∧
       (∀ p ∈ U, (∀ g ∈ Ab, p ∉ segment ℝ (t g) (h g)) → Near Q W p (R p)) ∧
       ∀ p ∈ U, ∀ q ∈ U, Free t h Ab p q → R p = R q := by
-  have hcl : IsClosed (⋃ g ∈ Ab, segment ℝ (t g) (h g)) := (toFinite Ab).isClosed_biUnion fun g _ => isClosed_segment _ _
+  have hcl : IsClosed (⋃ g ∈ Ab, segment ℝ (t g) (h g)) := (toFinite Ab).isClosed_biUnion fun g _ => isClosed_seg₂ _ _
   have key : ∀ p, p ∈ U → (∀ g ∈ Ab, p ∉ segment ℝ (t g) (h g)) → ∃ m, Near Q W p m := by
     intro p hp hg
     obtain ⟨r, hr, hb⟩ := Metric.isOpen_iff.1 (hO.sdiff hcl) p ⟨hp, by simpa using hg⟩

@@ -287,13 +287,13 @@ theorem cut (x : X) : ∃ (B : Finset S.T), ∃ O ∈ 𝓝 (m (ovr D.a D.c ε x)
     Filter.eventually_all.2 fun f => by
       by_cases h : c ∈ segment ℝ (C.t f) (C.h f)
       · exact Filter.Eventually.of_forall fun _ h' => absurd h h'
-      · exact ((isClosed_segment _ _).isOpen_compl.eventually_mem h).mono fun _ h _ => h
+      · exact ((isClosed_seg₂ _ _).isOpen_compl.eventually_mem h).mono fun _ h _ => h
   have N2 : ∀ᶠ p in 𝓝 c, ∀ q : S.T × Fin 3, c ∉ segment ℝ (S.P (S.tri q.1 q.2)) (S.P (S.tri q.1 (q.2 + 1))) →
       p ∉ segment ℝ (S.P (S.tri q.1 q.2)) (S.P (S.tri q.1 (q.2 + 1))) :=
     Filter.eventually_all.2 fun q => by
       by_cases h : c ∈ segment ℝ (S.P (S.tri q.1 q.2)) (S.P (S.tri q.1 (q.2 + 1)))
       · exact Filter.Eventually.of_forall fun _ h' => absurd h h'
-      · exact ((isClosed_segment _ _).isOpen_compl.eventually_mem h).mono fun _ h _ => h
+      · exact ((isClosed_seg₂ _ _).isOpen_compl.eventually_mem h).mono fun _ h _ => h
   have N3 : ∀ᶠ p in 𝓝 c, p ≠ c → p ∉ (C.sheets hS).Z := by
     have : ((C.sheets hS).Z \ {c})ᶜ ∈ 𝓝 c := ((C.sheets hS).hZ.subset diff_subset).isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl
     filter_upwards [this] with p hp h1 h2 using hp ⟨h2, h1⟩
