@@ -1,3 +1,4 @@
+import MathlibExt.DetPairSums
 import QOU.Observations.StaticLatticeReduction
 import QOU.Transcendental.MathlibExt.LatticeGreenDecay
 import QOU.Transcendental.MathlibExt.LatticeGreen
@@ -28,19 +29,6 @@ namespace QOU.Transcendental.Observations.StaticStarGreen
 
 open QOU.Observations.StaticLatticeReduction LatticeGreenDecay Real Finset
 
-/-- The four projected steps in the basis `p₁, p₂, p₃`. -/
-def step : Fin 4 → Fin 3 → ℤ := ![![1, 0, 0], ![0, 1, 0], ![0, 0, 1], ![-1, -1, -1]]
-
-/-- The eight projected steps. -/
-def steps : Finset (Fin 3 → ℤ) := univ.image step ∪ univ.image fun a => -step a
-
-/-- The position in space of the lattice point with coordinates `v`. -/
-def position (v : Fin 3 → ℤ) (b : Fin 3) : ℤ := ∑ i : Fin 3, v i * corner i.castSucc b
-
-theorem sum_steps {M : Type*} [AddCommMonoid M] (f : (Fin 3 → ℤ) → M) :
-    ∑ e ∈ steps, f e = ∑ a, (f (step a) + f (-step a)) := by
-  rw [steps, sum_union (by decide), sum_image (by decide), sum_image (by decide), sum_add_distrib]
-
 /-- The map `T` of `green_asymptotic`: `k ↦ (k₀ + k₁, k₀ + k₂, −k₁ − k₂)`. -/
 def mapT : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) where
   toFun k := ![k 0 + k 1, k 0 + k 2, -k 1 - k 2]
@@ -52,16 +40,6 @@ noncomputable def mapU : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) where
   toFun v := ![(v 0 + v 1 - v 2) / 2, (v 0 - v 1 + v 2) / 2, (v 0 - v 1 - v 2) / 2]
   map_add' k l := by ext i; fin_cases i <;> simp <;> ring
   map_smul' c k := by ext i; fin_cases i <;> simp <;> ring
-
-theorem det_mapT : LinearMap.det mapT = 2 := by
-  rw [← LinearMap.det_toMatrix', Matrix.det_fin_three]
-  simp [LinearMap.toMatrix'_apply, mapT]
-  norm_num
-
-theorem sq_mapU (v : Fin 3 → ℤ) :
-    LatticeGreenDecay.sq (mapU fun i => (v i : ℝ)) = (∑ b, (position v b : ℝ) ^ 2) / 4 := by
-  simp [LatticeGreenDecay.sq, mapU, position, corner, Fin.sum_univ_three]
-  ring
 
 /-- **The Coulomb potential of a charge at rest.** -/
 theorem static_star_coulomb :
@@ -97,6 +75,13 @@ theorem static_star_coulomb :
     ring
   have hU : ∀ v k : Fin 3 → ℝ, ∑ j, mapU v j * mapT k j = ∑ j, v j * k j := fun v k => by
     simp [mapU, mapT, Fin.sum_univ_three]
+    ring
+  have det_mapT : LinearMap.det mapT = 2 :=
+    LinearMap.det_eq_two_of_pair_sums (Pi.basisFun ℝ (Fin 3)) mapT fun i => by
+      fin_cases i <;> (funext j; fin_cases j <;> simp [mapT])
+  have sq_mapU : ∀ v : Fin 3 → ℤ, LatticeGreenDecay.sq (mapU fun i => (v i : ℝ))
+      = (∑ b, (position v b : ℝ) ^ 2) / 4 := fun v => by
+    simp [LatticeGreenDecay.sq, mapU, position, corner, Fin.sum_univ_three]
     ring
   have hdet : LinearMap.det mapT ≠ 0 := by rw [det_mapT]; norm_num
   refine ⟨LatticeGreen.green steps fun _ => 1, fun x => ?_, ?_⟩

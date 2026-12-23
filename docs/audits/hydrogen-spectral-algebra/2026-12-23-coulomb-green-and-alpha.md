@@ -20,8 +20,8 @@ constant along p₀.
 
 | Statement | Lean | Ring |
 |---|---|---|
-| A static field sees exactly the projected steps, in one dimension less | `StaticLatticeReduction.static_iff` | any commutative ring |
-| A field that is multiplied by ζ per step along p₀ gets the extra term w(2 − ζ − ζ⁻¹); it vanishes at ζ = 1 | `laplacian_character`, `mass_zero` | any commutative ring |
+| A static field sees exactly the projected steps, in one dimension less | `StaticLatticeReduction.static_iff` | any additive group of values, additive operators as weights |
+| A field that is multiplied by ζ per step along p₀ gets the extra term w(2 − ζ − ζ⁻¹); it vanishes at ζ = 1 | `laplacian_character`, `mass_zero` | the same |
 | Isotropy of the second moment survives the projection | `isotropic_comp` | any commutative ring |
 | Along p₀ the other steps become the eight neighbours (±1, ±1, ±1) of the body-centred cubic lattice, with second moment 8δ_ab | `star_projects`, `bcc_second_moment` | integers |
 | For every finite symmetric walk that generates ℤ^d, d ≥ 3: G(v) = c·\|v\|_Q^(2−d) + O(\|v\|^(−d)), c explicit | `LatticeGreenDecay.green_asymptotic` | real (analysis) |
@@ -60,14 +60,14 @@ This agrees with the ruling "One forward jet step" (2026-12-21) and with the pre
 κ₀ = ħc/([9][10]), stay open.
 
 **The factor 4π.** In the unit-source normalisation the coefficient of 1/r is ρ/(4π). For rational δ and nonzero
-ρ in ℚ(δ) this is never ħc/([9][10]) with both in ℚ(δ) (`coulomb_needs_pi`). So the squared charge has to
-contain 4π (`charge_with_pi`), or the source has to be normalised with 4π from the start.
+ρ in ℚ(δ) this is never ħc/([9][10]) with both in ℚ(δ) (`rat_div_pi_not_vacuum`). So the squared charge has to
+contain 4π, or the source has to be normalised with 4π from the start.
 
 ## The per-loop measure
 
 * Main already proves that every coefficient of Form B is linear in μ₁ (`EmFormBLoopMeasure`), so μ₁ is its only
   measure input.
-* New: 1/(8π) is not the value at a rational δ of any quotient of integer polynomials (`perLoop_not_vacuum`). So no identity
+* New: 1/(8π) is not the value at a rational δ of any quotient of integer polynomials (`rat_div_pi_not_vacuum`). So no identity
   in the vacuum ring gives it, and a source of π is needed. The 2026-12-04 ruling supplies one by grounding it on π b₁.
 * The 4π of the Green function is a possible second source of π. That 1/(8π) is half of 1/(4π) is only
   an observation. No derivation was found, and none is claimed.

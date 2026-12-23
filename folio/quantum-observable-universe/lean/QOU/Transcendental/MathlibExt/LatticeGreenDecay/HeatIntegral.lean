@@ -1,3 +1,7 @@
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.Defs
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.ContinuousDot
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.ContinuousSq
+import QOU.Transcendental.MathlibExt.LatticeGreenDecay.HeatAux
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
@@ -17,15 +21,6 @@ set_option autoImplicit false
 namespace LatticeGreenDecay
 
 open MeasureTheory Set Real
-
-theorem heat_aux {p s a t : ℝ} (ht : t ∈ Ioi (0 : ℝ)) :
-    (|-p| * t ^ (-p - 1)) • ((t ^ (-p)) ^ (s - 1) * exp (-(a * t ^ (-p))))
-      = |p| * (t ^ (-(s * p) - 1) * exp (-(a * t ^ (-p)))) := by
-  have ht : 0 < t := ht
-  rw [← rpow_mul ht.le, smul_eq_mul, abs_neg]
-  have : t ^ (-(s * p) - 1) = t ^ (-p - 1) * t ^ (-p * (s - 1)) := by
-    rw [← rpow_add ht]; congr 1; ring
-  rw [this]; ring
 
 /-- The time integral of `t^(-s p - 1) e^{-a t^(-p)}`, and its convergence. -/
 theorem heat_integral {p s a : ℝ} (hp : 0 < p) (hs : 0 < s) (ha : 0 < a) :
