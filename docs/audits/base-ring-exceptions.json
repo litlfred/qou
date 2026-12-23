@@ -224,6 +224,11 @@
    "pr": "#17395 (TL ≅ U_q(gl_2) commutant, qou-voa6); owner approved this entry on a decision card 2026-12-22 18:02Z",
    "reason": "Hand-reviewed 2026-12-22: one file-level binder. The isomorphism TL_{m+1}(q+q^-1) ≅ commutant of U_q(gl_2) on V^(m+1) combines range_rhoGL_eq_commutant_generic (already an exception here, field-bound) with tlRep_injective (in the baseline, field-bound); the identification of the range with the centralizer is a dimension count over a field. q is transcendental over Q, so the statement is generic, not at a specialised value."
   },
+  "BraidKnotOctonion/TemperleyLiebCommutantSL2.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (owner card 2026-12-23; stack of beans qou-gl34, qou-gl343, bean qou-tlsl)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder, any field. With zero divisors the statement is false when the quantum integers are only nonzero: take R free over k[t]/(t^2) with q^2 - t q + 1 = 0, so [2]_q = t is nonzero and nilpotent. At t = 0 and n = 3 the commutant of E, F, K has dimension 8 and the faithful image of TL_3 has dimension 5, so t times a commuting map outside the image commutes over R and is not in the image. The types and Schur-Weyl duality come from QuantumSl2NotRootOfUnity.lean and QuantumGLNotRootOfUnity.lean, already excepted under qou-gl34 (heckeWedderburnF is proved only over fields)."
+  },
   "BraidKnotOctonion/Topology/PL/BraidClosureUnknot.lean": {
    "field-class": 1,
    "field-tactic": 1,
