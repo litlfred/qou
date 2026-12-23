@@ -6721,9 +6721,6 @@ import QOU.Transcendental.MathlibExt.LatticeGreen.Symbol
 import QOU.Transcendental.MathlibExt.LatticeGreen.SymbolPos
 import QOU.Transcendental.MathlibExt.LatticeGreen.Symmetry
 import QOU.Transcendental.MathlibExt.LatticeGreen.Tendsto
-import QOU.Transcendental.MathlibExt.LatticeGreen.MFourierTorusHom
-import QOU.Transcendental.MathlibExt.LatticeGreen.SurjectiveTorusHom
-import QOU.Transcendental.MathlibExt.LatticeGreen.TorusHom
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.SimplicialComplexEuler
 import QOU.Transcendental.MathlibExt.SimplicialPieceEuler
