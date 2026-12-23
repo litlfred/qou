@@ -3,12 +3,12 @@
   "description": "Symbolic preflight pinning the H\u2084(q) NF tables (24-word S\u2084 basis, H\u2083 prefix, exact length-rule generator actions) and UNIQUELY deriving the 24 Markov-trace weights; tr\u2084\u2218\u03b9 = tr\u2083 exact. Provenance for QOU/Machinery/HeckeH4StabilizationRung.lean. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-hecke-h4-stabilization-rung.md",
   "tier": "symbolic-exact (sympy over \u211a(z,h))",
-  "computedAt": "2026-12-22T16:27:04.631104+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "computedAt": "2026-12-22T20:14:55.313943+00:00",
+  "commitSha": "b1c6cbfb5bda5451c87d35baf8cc7ae50bd66d2a",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "hecke_h4_nf_table_preflight.py",
-  "scriptHash": "4d53653fc7e9",
+  "scriptHash": "4e2725b9915a",
   "assertions": [
     {
       "name": "basis_is_S4_with_H3_prefix",
@@ -187,7 +187,7 @@
     ],
     "verdict": "H\u2084 NF TABLE PREFLIGHT \u2014 EXACT (provenance for HeckeH4StabilizationRung.lean): 24-word S\u2084 basis with the H\u2083 Lean basis as its prefix; generator actions by the exact Iwahori\u2013Hecke length rule; presentation laws (quadratic \u00d73, braid \u00d72, far commutation) verified over \u211a(z,h); the 24 Markov weights UNIQUELY derived from cyclicity + Markov reduction + tr(1)=1, with tr\u2084\u2218\u03b9 = tr\u2083 exact. General-n MarkovStabilization instance stays OPEN. Nothing wired; no q\u2080."
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "b1c6cbfb5bda5451c87d35baf8cc7ae50bd66d2a",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

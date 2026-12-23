@@ -216,9 +216,20 @@ _MEM = _ME if isinstance(_ME, mp.mpf) else mp.mpf(str(_ME))
 ALPHA = float(_qbeta_e0.order_zero_scaled(_MEM, _Q))
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
-AME_2H, AME_4HE = AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION
-REF_PAIR = {"pp": 0.489899384255, "pn": 0.676821592386, "nn": 0.907262265533}
-REF_PPN = 1.607030798          # H9, bonds appended after all nucleon words
+AME_2H, AME_4HE = float(AME_B_DEUTERON_MEV_VALIDATION), float(AME_B_HE4_MEV_VALIDATION)
+def _load_upstream_refs() -> tuple[dict[str, float], float]:
+    import json as _json
+    from pathlib import Path as _Path
+    _dir = _Path(__file__).resolve().parent
+    _pw = _json.loads((_dir / "pairwise_ceiling_is_overstated_probe.witness.json").read_text(encoding="utf-8"))
+    _bc = _pw["data"]["bond_constants"]
+    ref_pair = {k: float(_bc[k]["measured"]) for k in ("pp", "pn", "nn")}
+    _tw = _json.loads((_dir / "three_body_term_has_the_wrong_sign_probe.witness.json").read_text(encoding="utf-8"))
+    ref_ppn = float(_tw["data"]["three_body_by_ordering"]["ppn"]["true_K3"])
+    return ref_pair, ref_ppn
+
+
+REF_PAIR, REF_PPN = _load_upstream_refs()  # H6 pair constants & H9 ppn true_K3
 ORDERS4 = ("ppnn", "pnpn", "pnnp", "nppn", "npnp", "nnpp")
 ALLB = list(combinations(range(4), 2))
 
@@ -442,7 +453,7 @@ def main() -> int:
         B = ALPHA * full
         res[order] = (full, s2, s3, c4, B)
         print(f"     {order:<6s} {full:11.7f} {s2:10.6f} {s3:10.6f} "
-              f"{c4:11.7f} {B:9.5f} {100 * (B / AME_4HE - 1):+8.2f}%")
+              f"{c4:11.7f} {B:9.5f} {100 * (B / float(AME_4HE) - 1):+8.2f}%")
     naive = REF_PAIR["pp"] + 4 * REF_PAIR["pn"] + REF_PAIR["nn"]
     s2v = res["ppnn"][1]
     print(f"     sum c2 = {s2v:.6f} reproduces the independent naive sum "

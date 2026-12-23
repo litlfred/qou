@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/fothleitner2003-quaternionic-flags/quatrisson-action/fl-lie-derivative-formula",
+    "path": "folio/fothleitner2003-quaternionic-flags/quatrisson-action/fl-lie-derivative-formula"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T06:46:35Z",
+        "reviewed_sha": "da8e5bc271b9899925be41c52b36a314305e005c",
+        "field_hash": {
+          "md": "59bb46d058a5",
+          "ts": "37ce02f7d0e7",
+          "proof_md": "25bb361dcc15"
+        },
+        "result": "pass",
+        "evidence": "Update of the pass at 6ccbdcc663. The only content change is in the .md: it now says that mu(e) = 0, since mu is multiplicative, so the derivative at e does not depend on the identification of the fibres and the formula is the intrinsic derivative for either side. This is correct: by the product rule the change of identification contributes a term linear in mu(e). The .ts, the -proof.md and the Lean are unchanged. STATEMENT: agrees with FothLeitner2003.QuatrissonAction.theorem_6_1_smooth. (1) pushforwards: each field is Mathlib's mfderiv of the right map at the right point: dσ = d(act . h) at p, dO = d(act p) at h, back = d(act . h^-1) at act p h, rt = d(s.mul . h^-1) at h, gamma = d(act p) at 1. back ends in the tangent space at (p h) h^-1 and rt in that at h h^-1. These points equal p and 1; mfderiv is written in the preferred chart of the image point, which depends only on the point, so the values are the vectors at p and at 1. The chain rules are proved. IsMultiplicative with these maps is Definition 5.2. (2) Side: for Side.left, s.mul g h = h g and act p (h g) = act (act p g) h, so act p h = h.p is the left action of Definition 5.2, and s.mul . h^-1 is h' -> h^-1 h', the tau_h of the text; for Side.right it is h' h^-1. (3) IsIntrinsicDeriv: every linear functional of h -> (tau_h)_* mu(h) is differentiable at e with derivative Phi(d mu X). By the chain rule along exp(tX) this is the formula in the text. For finite-dimensional H testing on all functionals is the ordinary derivative; the file header and the authorNote say that this is how curves are differentiated, and exists_isIntrinsicDeriv gives existence and linearity. (4) back p (c t) is the push-forward by the action of c(t)^-1 = c(-t), that is (phi_-t)_*. isMIntegralCurve_orbit shows that the orbits are the integral curves of gamma(X). (5) pair w is the value on w1 /\\ w2 /\\ w3 /\\ w4 (the determinant on a product of four vectors, 0 in other degrees), and bracket4 is the dual of d mu; zeta_i = w_i o gamma. The first formula has no condition on the degree, as the text says. PROOF, checked by hand: the local integral curve through e, its left translates, completeness from a uniform interval, and c(s+t) = c(s)c(t) by uniqueness of integral curves; the flow property for a left action, c(t+s)p = c(s)(c(t)p); beta_(h^-1) o beta_p = beta_p o tau_h; the constant term xi(p); the derivative along c; the second formula by naturality of the pairing (pair_map); the right action. All steps hold and follow the Lean. No cited step remains. COMPILED at 6ccbdcc663, with the same Lean files, with no error and no sorry: OneParameterSubgroup, SchoutenLie, QuatrissonAction, QuatrissonActionSmooth. #print axioms of theorem_6_1_smooth, exists_isIntrinsicDeriv and exists_oneParameterSubgroup: propext, Classical.choice, Quot.sound. NOT compiled: the root FothLeitner2003.lean and the other modules."
+      }
+    ]
+  }
+}

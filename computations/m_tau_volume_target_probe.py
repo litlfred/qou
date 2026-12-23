@@ -47,10 +47,12 @@ M_TAU_OVER_M_E = mpf("3477.23")
 # Census-reach reference points (Rolfsen/SnapPea standard values, quoted
 # to 6 dp for orientation only — the verdicts depend on order of
 # magnitude, not on these digits).
+from substrate.knot_volumes import vol_at as _vol_at  # noqa: E402
+
 CENSUS_LANDMARKS = {
     "4_1": _NI.VOL_4_1_6DP,
     "5_2": _NI.VOL_THREE_TWIST_6DP,
-    "6_1": 3.163963,
+    "6_1": round(float(_vol_at("6_1", 50)), 6),
     "6_2": _NI.VOL_6_2,
     "7_2": 3.331744,
     "8_15 (max 8-crossing)": 9.93065,

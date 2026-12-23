@@ -64,7 +64,6 @@ from chi_general_word import chi_all_lambda_any as chi_all_lambda  # noqa: E402
 from hecke_core import (  # noqa: E402
     _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1,
 )
-from q_parameter import Q as Q0  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 
 set_compute_dps()

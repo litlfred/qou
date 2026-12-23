@@ -43,7 +43,7 @@ import _path_bridge  # noqa: F401,E402 — substrate/ (witness_base) on path
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from qou_substrate.constants import Q_MP as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
@@ -118,9 +118,9 @@ def main() -> int:
     # convenience constant naming the same anchor. Check rather than assume:
     # a witness built at a different pin must fail loudly, not silently
     # weight the variants below by the wrong q.
-    assert mp.almosteq(q0, mp.mpf(Q0_PROTON), rel_eps=mp.mpf("1e-15")), (
+    assert mp.almosteq(q0, Q0_PROTON, rel_eps=mp.mpf("1e-45")), (
         f"chi witness q0={mp.nstr(q0, 20)} is not the proton pin "
-        f"{mp.nstr(mp.mpf(Q0_PROTON), 20)}")
+        f"{mp.nstr(Q0_PROTON, 20)}")
 
     target_mev = AME_B["tritium"] - AME_B["helium-3"]          # +0.7638
     target_me = target_mev / M_E_MEV                            # +1.4947

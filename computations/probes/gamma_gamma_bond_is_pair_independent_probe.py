@@ -96,8 +96,8 @@ from pyhecke.wedderburn import partitions_of  # noqa: E402
 from y_lambda_su_n import y_lambda_su_n  # noqa: E402
 
 DPS = 60
-mp.mp.dps = DPS
-TOL = mp.mpf("1e-40")
+with mp.workdps(max(DPS, mp.mp.dps)):
+    TOL = mp.mpf("1e-40")
 
 
 def _head_sha() -> str:
@@ -157,6 +157,11 @@ def trace(M, dim):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.time()
     anchor = os.environ.get("QOU_Q0_ANCHOR", "").strip().lower()
     if anchor in ("ideal", "muon", "canonical"):

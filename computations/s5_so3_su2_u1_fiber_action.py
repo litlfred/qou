@@ -70,7 +70,7 @@ if str(_HERE) not in sys.path:
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 START = time.monotonic()
 
 
@@ -99,24 +99,25 @@ START = time.monotonic()
 # SO(3) ℓ-character at rotation angle θ:  χ_ℓ(θ) = sin((2ℓ+1)θ/2)/sin(θ/2),
 # and χ_ℓ(0) = 2ℓ+1.
 
-ICOS_CLASSES = [
-    ("E", 1, mp.mpf(0)),
-    ("12C5", 12, 2 * mp.pi / 5),
-    ("12C5^2", 12, 4 * mp.pi / 5),
-    ("20C3", 20, 2 * mp.pi / 3),
-    ("15C2", 15, mp.pi),
-]
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    ICOS_CLASSES = [
+        ("E", 1, mp.mpf(0)),
+        ("12C5", 12, 2 * mp.pi / 5),
+        ("12C5^2", 12, 4 * mp.pi / 5),
+        ("20C3", 20, 2 * mp.pi / 3),
+        ("15C2", 15, mp.pi),
+    ]
 
-phi = (1 + mp.sqrt(5)) / 2
-ONE_MINUS_PHI = 1 - phi
+    phi = (1 + mp.sqrt(5)) / 2
+    ONE_MINUS_PHI = 1 - phi
 
-ICOS_IRREP_CHARS = {
-    "A":  [mp.mpf(1), mp.mpf(1), mp.mpf(1), mp.mpf(1), mp.mpf(1)],
-    "T1": [mp.mpf(3), phi, ONE_MINUS_PHI, mp.mpf(0), mp.mpf(-1)],
-    "T2": [mp.mpf(3), ONE_MINUS_PHI, phi, mp.mpf(0), mp.mpf(-1)],
-    "G":  [mp.mpf(4), mp.mpf(-1), mp.mpf(-1), mp.mpf(1), mp.mpf(0)],
-    "H":  [mp.mpf(5), mp.mpf(0), mp.mpf(0), mp.mpf(-1), mp.mpf(1)],
-}
+    ICOS_IRREP_CHARS = {
+        "A":  [mp.mpf(1), mp.mpf(1), mp.mpf(1), mp.mpf(1), mp.mpf(1)],
+        "T1": [mp.mpf(3), phi, ONE_MINUS_PHI, mp.mpf(0), mp.mpf(-1)],
+        "T2": [mp.mpf(3), ONE_MINUS_PHI, phi, mp.mpf(0), mp.mpf(-1)],
+        "G":  [mp.mpf(4), mp.mpf(-1), mp.mpf(-1), mp.mpf(1), mp.mpf(0)],
+        "H":  [mp.mpf(5), mp.mpf(0), mp.mpf(0), mp.mpf(-1), mp.mpf(1)],
+    }
 ICOS_IRREP_DIM = {"A": 1, "T1": 3, "T2": 3, "G": 4, "H": 5}
 
 
@@ -262,6 +263,11 @@ def writhe_of_inter_nucleon_words():
 # ---------------------------------------------------------------------------
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     print("[s5-so3-su2-u1] starting", flush=True)
 
     table = icosahedral_branching_table(ell_max=6)

@@ -100,23 +100,23 @@ def main() -> int:
     coul = {}
     for r in ("1.7", "1.9", "2.0", "2.2"):
         c = E2_OVER_4PIEPS0_MEV_FM / mp.mpf(r)
-        coul[r] = float(c)
-        print(f"     r={r} fm : {float(c):.4f} MeV")
+        coul[r] = c
+        print(f"     r={r} fm : {mp.nstr(c, 6)} MeV")
     coul_best = coul["1.9"]
-    strong_residual = float(split_ame) - coul_best
-    print(f"  ⇒ Coulomb at r≈1.9 fm ({coul_best:.3f}) reproduces the whole split "
-          f"({float(split_ame):.3f}); point-charge residual ≈ {strong_residual:+.3f} MeV")
-    print(f"    (model-independent strong-CSB = the ~{float(NOLEN_SCHIFFER_MEV):.2f} MeV "
+    strong_residual = split_ame - coul_best
+    print(f"  ⇒ Coulomb at r≈1.9 fm ({mp.nstr(coul_best, 5)}) reproduces the whole split "
+          f"({mp.nstr(split_ame, 5)}); point-charge residual ≈ {mp.nstr(strong_residual, 4)} MeV")
+    print(f"    (model-independent strong-CSB = the ~{mp.nstr(NOLEN_SCHIFFER_MEV, 3)} MeV "
           "Nolen–Schiffer anomaly; charge symmetry holds to ~1%).\n")
 
     # ── the overshoot ─────────────────────────────────────────────────────────
-    over_total = float(strong_split / split_ame)
-    over_ns = float(strong_split / NOLEN_SCHIFFER_MEV)             # vs physical NS residual
-    over_pc = abs(float(strong_split) / strong_residual) if strong_residual else float("inf")
+    over_total = strong_split / split_ame
+    over_ns = strong_split / NOLEN_SCHIFFER_MEV             # vs physical NS residual
+    over_pc = abs(strong_split / strong_residual) if strong_residual else mp.inf
     print("### The #2089 kernel STRONG mirror split overshoots")
-    print(f"  E₀·(ε_nn−ε_pp) = {float(strong_split):.3f} MeV  (pure strong/categorical)")
-    print(f"  ⇒ {over_total:.1f}× the TOTAL observed split;  ~{over_ns:.0f}× the physical "
-          f"(Nolen–Schiffer) strong residual;  ~{over_pc:.0f}× the point-charge residual.")
+    print(f"  E₀·(ε_nn−ε_pp) = {mp.nstr(strong_split, 5)} MeV  (pure strong/categorical)")
+    print(f"  ⇒ {mp.nstr(over_total, 4)}× the TOTAL observed split;  ~{mp.nstr(over_ns, 4)}× the physical "
+          f"(Nolen–Schiffer) strong residual;  ~{mp.nstr(over_pc, 4)}× the point-charge residual.")
     print("    Either way the kernel over-breaks charge symmetry.")
 
     print("\n### Reading — two framings (not decided; framework question)")
@@ -142,21 +142,21 @@ def main() -> int:
                 "direction: charge-symmetric strong bond (f_pp≈f_nn) + separate Coulomb; this "
                 "also collapses the 1.78× nucleon ε-spread, restoring equal-weight coordination "
                 "counting (#3557). Scope-(a) diagnosis, no re-derivation, no wiring.")
-            wb.add_data("q0", float(q))
-            wb.add_data("E0_MeV", float(E0))
-            wb.add_data("ame_mirror_split_MeV", float(split_ame))
-            wb.add_data("coulomb_pp_MeV_by_r", coul)
-            wb.add_data("point_charge_residual_MeV", strong_residual)
-            wb.add_data("nolen_schiffer_residual_MeV", float(NOLEN_SCHIFFER_MEV))
-            wb.add_data("kernel_strong_split_MeV", float(strong_split))
-            wb.add_data("overshoot_vs_total", over_total)
-            wb.add_data("overshoot_vs_nolen_schiffer", over_ns)
+            wb.add_data("q0", mp.nstr(q, 50))
+            wb.add_data("E0_MeV", mp.nstr(E0, 50))
+            wb.add_data("ame_mirror_split_MeV", mp.nstr(split_ame, 50))
+            wb.add_data("coulomb_pp_MeV_by_r", {r: mp.nstr(val, 50) for r, val in coul.items()})
+            wb.add_data("point_charge_residual_MeV", mp.nstr(strong_residual, 50))
+            wb.add_data("nolen_schiffer_residual_MeV", mp.nstr(NOLEN_SCHIFFER_MEV, 50))
+            wb.add_data("kernel_strong_split_MeV", mp.nstr(strong_split, 50))
+            wb.add_data("overshoot_vs_total", mp.nstr(over_total, 50))
+            wb.add_data("overshoot_vs_nolen_schiffer", mp.nstr(over_ns, 50))
             wb.add_assertion(
                 name="mirror_split_is_coulomb_kernel_strong_csb_overshoots_3x",
-                computed=str(int(2.5 < over_total < 3.5)), expected="1", tolerance=0,
-                source=(f"AME split {float(split_ame):.3f} ≈ pp Coulomb {coul_best:.3f} (r≈1.9 fm) "
-                        f"⇒ strong CSB ≈{strong_residual:+.3f}; #2089 strong split "
-                        f"{float(strong_split):.3f} = {over_total:.1f}× total ⇒ kernel over-breaks "
+                computed=str(int(mp.mpf("2.5") < over_total < mp.mpf("3.5"))), expected="1", tolerance=0,
+                source=(f"AME split {mp.nstr(split_ame, 5)} ≈ pp Coulomb {mp.nstr(coul_best, 5)} (r≈1.9 fm) "
+                        f"⇒ strong CSB ≈{mp.nstr(strong_residual, 4)}; #2089 strong split "
+                        f"{mp.nstr(strong_split, 5)} = {mp.nstr(over_total, 4)}× total ⇒ kernel over-breaks "
                         "charge symmetry. Fix: charge-symmetric strong bond + separate Coulomb."))
             out = wb.save()
             print(f"\nWitness: {out}")

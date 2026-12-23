@@ -362,7 +362,7 @@ def block_c3_ladder(wb: WitnessBuilder) -> None:
         ybar = sum(ys) / N
         slope = sum((x - xbar) * (y - ybar) for x, y in zip(xs, ys)) \
             / sum((x - xbar) ** 2 for x in xs)
-        slopes[n] = float(slope)
+        slopes[n] = slope
         assert RATE_LO < slope < RATE_HI, (n, slope)
         # numeric h² extraction at the smallest rung vs exact rational
         q0 = ladder[-1]
@@ -371,16 +371,16 @@ def block_c3_ladder(wb: WitnessBuilder) -> None:
         c2_ex = mpf(c2_target(n).p) / mpf(c2_target(n).q)
         rel = abs(c2_num / c2_ex - 1)
         assert rel < TOL_C2_NUM, (n, rel)
-        extract[n] = {"slope": float(slope),
+        extract[n] = {"slope": mp.nstr(slope, 30),
                       "c2_numeric_at_k6": mp.nstr(c2_num, 20),
                       "c2_exact": str(c2_target(n)),
                       "rel_err": mp.nstr(rel, 5)}
     wb.add_assertion(
         "confluence_rate_h2",
-        computed=float(max(abs(s - 2) for s in slopes.values())),
+        computed=mp.nstr(max(abs(s - 2) for s in slopes.values()), 30),
         expected="0", tolerance=0.1,
         source=f"max |slope − 2| over n = 3..{N_MOMENTS} (slopes "
-               f"{min(slopes.values()):.4f}..{max(slopes.values()):.4f}): "
+               f"{float(min(slopes.values())):.4f}..{float(max(slopes.values())):.4f}): "
                f"log-log fit of |N^bal_q(n)/(n−1)! − 1| vs h = ln q over "
                f"q = 1+10^(−k), k = 1..{LADDER_K} (60 dps, exact product "
                f"formula): slope in [{RATE_LO}, {RATE_HI}] for every "

@@ -55,7 +55,6 @@ sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 60
 
 u = sp.Symbol("u", positive=True)          # u = sqrt(q); qou-ndt5 calls it s
 zsym = sp.Symbol("z")
@@ -160,18 +159,17 @@ hdr("[5] The number, at the proton pin (mpmath, 60 dps -- no float64)")
 
 from qou_substrate.constants import q_at  # noqa: E402
 
-q0 = q_at(dps=60)
-u0 = mp.sqrt(q0)
-z0 = u0 - 1 / u0
-
-
 def r_num(x):
     return mp.mpf(5) / 27 * (4 * x ** 3 + 3 * x ** 2 + 3 * x + 4)
 
 
-rp, rm = r_num(z0), r_num(-z0)
-rel_sum = abs(rp - rm) / abs(rp + rm)
-rel_mean = abs(rp - rm) / (abs(rp + rm) / 2)
+with mp.workdps(max(60, mp.mp.dps)):
+    q0 = q_at(dps=60)
+    u0 = mp.sqrt(q0)
+    z0 = u0 - 1 / u0
+    rp, rm = r_num(z0), r_num(-z0)
+    rel_sum = abs(rp - rm) / abs(rp + rm)
+    rel_mean = abs(rp - rm) / (abs(rp + rm) / 2)
 
 print(f"  q0                = {mp.nstr(q0, 30)}")
 print(f"  u0 = sqrt(q0)     = {mp.nstr(u0, 30)}")
