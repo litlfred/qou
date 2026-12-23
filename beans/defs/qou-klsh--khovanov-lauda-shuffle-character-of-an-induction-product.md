@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:56:00Z
-updated_at: 2026-12-23T00:15:00Z
+updated_at: 2026-12-23T01:30:00Z
 parent: qou-pcit
 ---
 Owner direction, 2026-12-22 22:52Z, verbatim: "There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories"; and 21:59Z: "No exceptions. Do everything as general as possible".
@@ -16,3 +16,7 @@ PR 17533 (bean qou-mmes, completed) defines the character of M o N in `CemeteryG
 Claimed by thread "Prove all temporarily approved results", 2026-12-23.
 
 Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread "Prove all temporarily approved results", session_01Qmmkt7CddvgCYLFbNcztr4.
+
+## Proved, not merged (2026-12-23 01:20Z)
+Proved in Lean over any commutative ring: the basis theorem (2.5), freeness of the KLR algebra over the block subalgebra on shuffles (2.16), the grading, graded induced modules, and their character as the quantum shuffle (2.20, `hasCharacter_ind`). Files: /mnt/project-files/milestone-drain-2026-12-22/round5/klr/ (PLACEMENT.md, klr-staging.patch).
+Next: when PR 17834 has merged, ask the owner with a card, then open the second PR. This bean closes when that PR merges.
