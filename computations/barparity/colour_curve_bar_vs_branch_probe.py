@@ -47,7 +47,6 @@ sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 60
 
 s = sp.Symbol("s", nonzero=True)
 z = sp.Symbol("z")
@@ -138,36 +137,37 @@ hdr("[4] Numbers at the substrate anchor")
 
 from qou_substrate.constants import q_at  # noqa: E402
 
-q0 = q_at(dps=60)
-s0 = mp.sqrt(q0)
-z0 = s0 - 1 / s0
+with mp.workdps(max(60, mp.mp.dps)):
+    q0 = q_at(dps=60)
+    s0 = mp.sqrt(q0)
+    z0 = s0 - 1 / s0
 
 
-def r_num(zv):
-    return mp.mpf(5) / 27 * (4 * zv**3 + 3 * zv**2 + 3 * zv + 4)
+    def r_num(zv):
+        return mp.mpf(5) / 27 * (4 * zv**3 + 3 * zv**2 + 3 * zv + 4)
 
 
-print(f"  q0            = {mp.nstr(q0, 30)}")
-print(f"  s0 = +sqrt(q0)= {mp.nstr(s0, 30)}")
-print(f"  z0 = s0 - 1/s0= {mp.nstr(z0, 30)}")
-print()
-print(f"  r(+z0)        = {mp.nstr(r_num(z0), 25)}")
-print(f"  r(-z0)        = {mp.nstr(r_num(-z0), 25)}")
-# TWO NORMALISATIONS, and they differ by exactly a factor of 2.  Report both
-# and name them, because AGENTS.md records this exact trap -- "a quantity
-# differing only by normalisation, mistaken for a discrepancy" -- and a
-# reader meeting one figure beside the bean's other one would read a
-# contradiction where there is none.
-num = r_num(z0) - r_num(-z0)
-rel_sum = num / (r_num(z0) + r_num(-z0))          # qou-fi93's convention
-rel_mean = num / ((r_num(z0) + r_num(-z0)) / 2)   # twice that
-print(f"  (r+ - r-)/(r+ + r-)       = {mp.nstr(100 * rel_sum, 12)} %"
-      "   <- qou-fi93's 7.878 %, sum-normalised")
-print(f"  (r+ - r-)/mean(r+, r-)    = {mp.nstr(100 * rel_mean, 12)} %"
-      "   <- the same defect, mean-normalised")
-print(f"  ratio of the two          = {mp.nstr(rel_mean / rel_sum, 6)}"
-      "   <- exactly 2, by construction; NOT a discrepancy")
-assert abs(rel_mean / rel_sum - 2) < mp.mpf("1e-50")
+    print(f"  q0            = {mp.nstr(q0, 30)}")
+    print(f"  s0 = +sqrt(q0)= {mp.nstr(s0, 30)}")
+    print(f"  z0 = s0 - 1/s0= {mp.nstr(z0, 30)}")
+    print()
+    print(f"  r(+z0)        = {mp.nstr(r_num(z0), 25)}")
+    print(f"  r(-z0)        = {mp.nstr(r_num(-z0), 25)}")
+    # TWO NORMALISATIONS, and they differ by exactly a factor of 2.  Report both
+    # and name them, because AGENTS.md records this exact trap -- "a quantity
+    # differing only by normalisation, mistaken for a discrepancy" -- and a
+    # reader meeting one figure beside the bean's other one would read a
+    # contradiction where there is none.
+    num = r_num(z0) - r_num(-z0)
+    rel_sum = num / (r_num(z0) + r_num(-z0))          # qou-fi93's convention
+    rel_mean = num / ((r_num(z0) + r_num(-z0)) / 2)   # twice that
+    print(f"  (r+ - r-)/(r+ + r-)       = {mp.nstr(100 * rel_sum, 12)} %"
+          "   <- qou-fi93's 7.878 %, sum-normalised")
+    print(f"  (r+ - r-)/mean(r+, r-)    = {mp.nstr(100 * rel_mean, 12)} %"
+          "   <- the same defect, mean-normalised")
+    print(f"  ratio of the two          = {mp.nstr(rel_mean / rel_sum, 6)}"
+          "   <- exactly 2, by construction; NOT a discrepancy")
+    assert abs(rel_mean / rel_sum - 2) < mp.mpf("1e-50")
 print()
 print("  And note z0 = sqrt(q0) - 1/sqrt(q0) is the bar-odd factor OF THE")
 print("  SQUARE-ROOT VARIABLE -- the s-analogue of the (q - 1/q) that the")

@@ -40,12 +40,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str((HERE / ".." / ".." / "tools" / "qou-substrate" / "python").resolve()))
 from qou_substrate.constants import Q_50_DIGIT_STR  # proton-pin q₀, 50-digit string  # noqa: E402
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
-q0 = mp.mpf(Q_50_DIGIT_STR)
-h = q0 - 1 / q0
-h2 = h ** 2
-hbarq = 1 - 1 / q0            # ℏ_q = 1 − q₀⁻¹
-hbarq2 = hbarq ** 2
+_WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    q0 = mp.mpf(Q_50_DIGIT_STR)
+    h = q0 - 1 / q0
+    h2 = h ** 2
+    hbarq = 1 - 1 / q0            # ℏ_q = 1 − q₀⁻¹
+    hbarq2 = hbarq ** 2
 
 
 def deficit_closed(A: int) -> mp.mpf:
@@ -55,6 +56,11 @@ def deficit_closed(A: int) -> mp.mpf:
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     # deficit at q0 for A = 3..8
     deficits = {}
     for A in range(3, 9):

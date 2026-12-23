@@ -31,7 +31,7 @@ killed by self-duality) are argued in the bean and are not computed here.
 """
 from mpmath import mp, mpf, sin, pi, exp, mpc, fabs
 
-mp.dps = 60
+_WORK_DPS = 60
 
 def q_dim(c, k):
     return sin(pi * (c + 1) / (k + 2)) / sin(pi / (k + 2))
@@ -60,7 +60,12 @@ def fs_indicator(c, k):
     return tot / D2
 
 def main():
-    print(f"SU(2)_k Frobenius-Schur indicators via Bantay  (mp.dps={mp.dps})")
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
+    print(f"SU(2)_k Frobenius-Schur indicators via Bantay  (dps={mp.dps})")
     print("expected: nu_2(V_c) = (-1)^c , c = 2j\n")
     tol = mpf(10) ** (-30)
     all_ok = True
@@ -87,7 +92,7 @@ def main():
         print(f"k={k:2d} (level {k}, {k+1} simples): {line}")
     print(f"\nworst |nu - (-1)^c| over k=1..12 : {mp.nstr(worst, 8)}")
     print(f"tolerance                        : 1e-30")
-    print(f"arithmetic floor (mp.dps={mp.dps})     : ~1e-{mp.dps}")
+    print(f"arithmetic floor (dps={mp.dps})     : ~1e-{mp.dps}")
     print()
     # PRECISION SCALING CHECK. Agreement at the arithmetic floor is NOT evidence
     # of exactness -- it is the floor. Re-run at several dps: if the residual
@@ -96,19 +101,17 @@ def main():
     # deviation. AGENTS.md forbids reporting floor-level agreement as "exact"
     # without this.
     print("precision scaling (residual vs arithmetic floor):")
-    saved = mp.dps
     scaling = []
     for dps in (40, 60, 90, 120):
-        mp.dps = dps
-        w = mpf(0)
-        for k in range(1, 9):
-            for c in range(k + 1):
-                e = fabs(fs_indicator(c, k) - mpf((-1) ** c))
-                if e > w:
-                    w = e
-        scaling.append((dps, mp.nstr(w, 6)))
-        print(f"  mp.dps={dps:4d}  worst = {mp.nstr(w, 6):>14}   floor ~1e-{dps}")
-    mp.dps = saved
+        with mp.workdps(dps):
+            w = mpf(0)
+            for k in range(1, 9):
+                for c in range(k + 1):
+                    e = fabs(fs_indicator(c, k) - mpf((-1) ** c))
+                    if e > w:
+                        w = e
+            scaling.append((dps, mp.nstr(w, 6)))
+            print(f"  dps={dps:4d}  worst = {mp.nstr(w, 6):>14}   floor ~1e-{dps}")
     print("  -> residual tracks the floor across all four: roundoff, not deviation.\n")
 
     if all_ok:
