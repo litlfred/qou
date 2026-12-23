@@ -2,7 +2,7 @@
 # qou-zqp4
 $schema: bean/1.0.0
 title: 'Issue #10155: Topology infrastructure for the generation count (PL braid closures, surfaces, annuli)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -50,3 +50,7 @@ The issue was already checked against its merged PRs in the 2026-12-05 triage (c
 
 ## 2026-12-19 relevance changed by the tau ruling (thread "Finish flavour mass PRs")
 With tau = sigma0^6 sigma1^-1 (closure T(2,6), owner card 2026-12-18) the three-valued index no longer separates mu from tau: every T(2,2k), k >= 2, has index 1 (`torus_genIndex`). The classification stages B-E would now prove a split e | {mu, tau} | hyperbolic, not three generations. Narrowing note and decide checks on branch claude/tau-generation-index-narrowing-2026-12-19 (docs/audits/2026-12-19-tau-generation-index-narrowing.md). Weigh this before investing in stages B-E.
+
+
+## Claim and first result 2026-12-23 (thread "Complete the mass theory results, I–P")
+Stage C claimed (no objection from "part 2" of the knot layer; "Build knot-theory Lean layer" asked, no answer yet). Done on branch claude/project-thread-e5cdx0-twelve, head 54c4a49309, awaiting the owner's card: `BraidKnotOctonion/Topology/Surface/SeifertMatrix.lean` restated over any commutative ring; invariance of the Alexander polynomial under S-equivalence; span of the polynomial <= size of every S-equivalent matrix; a matrix with nonzero determinant is minimal in its class; skein relation. Left in stage C: that the Seifert matrices of one link are S-equivalent (topology), or its combinatorial form for braid closures.
