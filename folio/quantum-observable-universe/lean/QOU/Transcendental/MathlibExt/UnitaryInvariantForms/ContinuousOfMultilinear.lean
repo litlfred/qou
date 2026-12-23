@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.UnitaryInvariantForms.IsotropyInvariantsIff
 
 /-!
-# Unitary invariant alternating forms, step 2 of 3: `continuous_of_multilinear`
+# Unitary invariant alternating forms, step 2 of 5: `continuous_of_multilinear`
 
 The overview is in `QOU.Transcendental.MathlibExt.UnitaryInvariantForms`.
 

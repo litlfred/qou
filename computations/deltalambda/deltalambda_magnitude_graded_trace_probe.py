@@ -65,7 +65,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 # q0 read BY NAME (bean qou-9ugp, 2026-09-04). This was a hardcoded PROTON
 # literal -- the right VALUE by the wrong MECHANISM: it cannot follow the
@@ -143,23 +143,24 @@ def main():
     # 2. magnitude = CLASSICAL q=1 dim, NOT substrate q₀ quantum dimension.
     rows = []
     mag_ne_q0 = False
-    max_gap = 0.0
+    max_gap = mp.mpf(0)
     for lam in partitions(5):
         d = dim_ordinary(lam)
-        dq = float(dim_q(lam, q0))
-        gap = abs(dq - d) / d * 100 if d else 0.0
-        max_gap = max(max_gap, gap)
-        if gap > 1e-6:
+        dq = dim_q(lam, q0)
+        gap = abs(dq - d) / d * 100 if d else mp.mpf(0)
+        if gap > max_gap:
+            max_gap = gap
+        if gap > mp.mpf("1e-6"):
             mag_ne_q0 = True
         rows.append({"lambda": list(lam), "dim_q1": d, "Delta_lambda": target_sign(lam) * d,
-                     "dim_q_q0": dq, "gap_pct": gap})
+                     "dim_q_q0": fmt(dq), "gap_pct": fmt(gap)})
     check("magnitude_is_classical_not_substrate_q0",
-          mag_ne_q0 and max_gap > 1.0,
+          mag_ne_q0 and max_gap > 1,
           f"|Δ_λ|=dim(λ) is the q=1 ordinary dim; the substrate q-dimension dim_q(q₀) "
-          f"differs by up to {max_gap:.2f}% => magnitude anchor is q=1, not q₀")
+          f"differs by up to {float(max_gap):.2f}% => magnitude anchor is q=1, not q₀")
 
     # 3. two-anchor: magnitude q=1, sign ζ₄, neither at q₀ (real, ≈1.11, not a root of unity).
-    q0_not_root = abs(q0 - 1.0) > 1e-3 and q0 > 1.0    # real >1, not ζ₄
+    q0_not_root = abs(q0 - 1) > mp.mpf("1e-3") and q0 > 1    # real >1, not ζ₄
     check("two_anchor_neither_at_substrate_q0", q0_not_root,
           "magnitude anchor q=1 (classical dim) ⊗ sign anchor ζ₄ (grading); substrate "
           f"q₀={mp.nstr(q0, 7)} (real>1) is NEITHER => Δ_λ is a two-anchor object")
@@ -170,7 +171,7 @@ def main():
         "(-1)^{n(λ)}·dim(λ), so the magnitude |Δ_λ|=dim(λ) is not a seventh weight-ansatz — "
         "it is the ordinary dimension carried by the SAME object whose trace gives the sign "
         "(the ρ-grading g_ρ). The magnitude is the CLASSICAL q=1 dimension, NOT the substrate "
-        f"q₀ quantum dimension (dim_q(q₀) differs by up to {max_gap:.2f}%). So Δ_λ is a "
+        f"q₀ quantum dimension (dim_q(q₀) differs by up to {float(max_gap):.2f}%). So Δ_λ is a "
         "two-anchor object: magnitude at q=1, sign at ζ₄, NEITHER at the substrate q₀. This "
         "REDUCES the whole Δ_λ closure to constructing the single object g_ρ (the principal "
         "ρ-grading) and pruning the substrate q-dimension. It does NOT derive g_ρ from the 13 "
@@ -203,7 +204,7 @@ def main():
         "scriptHash": hashlib.sha256(src).hexdigest()[:12],
         "q0_source": q0src, "q0": mp.nstr(q0, 20),
         "assertions": assertions, "allPassed": all_passed,
-        "result": {"per_partition": rows, "max_q0_gap_pct": max_gap,
+        "result": {"per_partition": rows, "max_q0_gap_pct": fmt(max_gap),
                    "delta_lambda_form": "tr_{V_λ}(g_ρ) = (q^{2n(λ)}|_{q=i})·dim(λ)",
                    "magnitude_anchor": "q=1 (classical dim)", "sign_anchor": "ζ₄ (grading)",
                    "verdict": verdict},

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/rem-im-q-vs-p-skew",
-    "path": "folio/quantum-observable-universe/mass-theory/rem-im-q-vs-p-skew"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/rem-im-q-vs-p-skew",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/rem-im-q-vs-p-skew"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -7,7 +7,8 @@ sys.path.insert(0, "computations/probes/bond_word_options")
 import hecke_exact as H
 from sympy import sympify, Matrix, symbols, simplify, factor, cancel, sqrt, eye, zeros, nsimplify, Rational
 import mpmath as mp
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(50, mp.mp.dps))
 qs = symbols('q', positive=True)
 def S(x):  # field element -> sympy expr in positive q
     if isinstance(x,int): return Rational(x)

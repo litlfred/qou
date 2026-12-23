@@ -178,7 +178,7 @@ def main() -> int:
     print("=" * 74)
     print("  float64 excised from the UIC resolvent cone -- and what is left")
     print("=" * 74)
-    print(f"  mp.dps = {mp.dps}   q0 = {QP.Q_50_DIGIT_STR[:24]}...  (proton pin)")
+    print(f"  working precision: {mp.dps} dps   q0 = {QP.Q_50_DIGIT_STR[:24]}...  (proton pin)")
     print("  convention D (z = q^3/(q^2+1)) -- the Markov parameter is not on")
     print("  this path; recorded because every binding number in this repo is.")
     print()

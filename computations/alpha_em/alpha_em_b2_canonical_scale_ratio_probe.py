@@ -338,7 +338,7 @@ def _main() -> int:
         f"invariantForm_pullback_smul) — full normalization-freedom of the "
         f"magnitude is impossible with two pins; the third scale IS the "
         f"tau-scale gate",
-        computed=abs(c4_t / c4_0 - expected_factor), expected=0.0,
+        computed=abs(c4_t / c4_0 - expected_factor), expected="0",
         tolerance="1e-40")
 
     # ---- K2: theta_5 — the conditional invariant restatement ---------------
@@ -354,7 +354,7 @@ def _main() -> int:
         f"narrowing, Markov leg UNVERIFIED) theta_5 is gauge-invariant and "
         f"'25 = deg^2' restates normalization-independently as theta_5 = 0. "
         f"CONDITIONAL, not derived; H5's Markov leg is tested next",
-        computed=theta5, expected=0.0, tolerance="5e-5")
+        computed=theta5, expected="0", tolerance="5e-5")
 
     # ---- K3: Markov-side canonical pins ------------------------------------
     # (a) Jones-Markov y_(4,1)(q0) — corpus-canonical producer.
@@ -417,7 +417,7 @@ def _main() -> int:
         f"corpus-STRICT presentation, dictionary T = q*sigma exact "
         f"({dict_ok}); its two unverified convention legs NAMED "
         f"(tableau-0 = T^lam; Hoefsmit-natural = Murphy-unitriangular)",
-        computed=[float(y41), float(w41), float(gamma_anchor)],
+        computed=[mp.nstr(y41, 30), mp.nstr(w41, 30), mp.nstr(gamma_anchor, 30)],
         expected="three declared intrinsic candidates", tolerance=None)
 
     # F1: mutual 5-class inequivalence
@@ -436,7 +436,7 @@ def _main() -> int:
         f"> 1e-3: the intrinsic Markov candidates are MUTUALLY "
         f"INEQUIVALENT mod 5^Z; there is no unique canonical Markov "
         f"5-class, so H5's Markov leg FAILS for the declared pin menu",
-        computed=[float(d) for d in pair_dev], expected="all > 1e-3",
+        computed=[mp.nstr(d, 30) for d in pair_dev], expected="all > 1e-3",
         tolerance="1e-3")
 
     # F2: structural — trace pins transmit no module scale.
@@ -459,7 +459,7 @@ def _main() -> int:
         f"form scale cancels — the canonical trace normalizations (a),(b) "
         f"are ALGEBRA scalars and transmit NO canonical scale to the module "
         f"Gram entering c. A trace pin is not a module pin (structural)",
-        computed=adj_dev, expected=0.0, tolerance="1e-45")
+        computed=adj_dev, expected="0", tolerance="1e-45")
 
     # ---- K4: does the 25 survive the declared pins? (per-pin rows) ---------
     # Replacing entry-[0,0]=1 by pin p rescales G_M by lam_p = p (the
