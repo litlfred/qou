@@ -306,16 +306,74 @@ theorem Row.symm {x y : Fin (n + 1) × Fin 4} {f g : Fin 4} {σ : Fin 4 → Fin 
   exact (ha u' v' (fun e => huv (by rw [e])) (fun e => hu (by rw [e, hσ]))
     (fun e => hv (by rw [e, hσ]))).symm
 
-/-- **The table covers every face** of every tetrahedron of the collapse. -/
-theorem exists_row (h : w.Mixed one p) {x : Fin (n + 1) × Fin 4} (hx : w.IsTet one p x)
-    (f : Fin 4) : ∃ y g σ, w.Row one p x f y g σ := by
-  have hf : ∀ (b : Bool) (f : Fin 4), f = 0 ∨ f = 1 ∨ f = fa b ∨ f = fb b := by decide
+/-- **The table**: the face pairings of the collapse, each in one direction. -/
+inductive Table (w : Word n) (one p : Fin (n + 1)) :
+    Fin (n + 1) × Fin 4 → Fin 4 → Fin (n + 1) × Fin 4 → Fin 4 → (Fin 4 → Fin 4) → Prop
+  | north_inner {i} : one < i → i < p →
+      Table w one p (w.N i) (fa (w.letter i)) (w.I i) (fb (w.letter i)) ![0, 1, 3, 2]
+  | south_inner {i} : one < i → i < p →
+      Table w one p (w.S i) (fb (w.letter i)) (w.I i) (fa (w.letter i)) ![0, 1, 3, 2]
+  | north_south {i} : one < i → i < p →
+      Table w one p (w.N i) (fb (w.letter i)) (w.S i) (fa (w.letter i)) ![0, 1, 3, 2]
+  | middle_SN {i j} : i.val + 1 = j.val → one ≤ i → j ≤ p → w.letter j = w.letter i →
+      Table w one p (w.S i) 0 (w.N j) 1 ![1, 0, 2, 3]
+  | middle_SI {i j} : i.val + 1 = j.val → one ≤ i → j < p → w.letter j ≠ w.letter i →
+      Table w one p (w.S i) 0 (w.I j) 1 ![1, 0, 2, 3]
+  | middle_II {i j} : i.val + 1 = j.val → one < i → j < p → w.letter j = w.letter i →
+      Table w one p (w.I i) 0 (w.I j) 1 ![1, 0, 2, 3]
+  | middle_IN {i j} : i.val + 1 = j.val → one < i → j ≤ p → w.letter j ≠ w.letter i →
+      Table w one p (w.I i) 0 (w.N j) 1 ![1, 0, 2, 3]
+  | outer {i j} : w.Next i j → one ≤ i → j ≤ p →
+      Table w one p (w.S i) 1 (w.N j) 0 ![1, 0, 2, 3]
+  | first_inner_I {j} : one.val + 1 = j.val → w.letter j = w.letter one →
+      Table w one p (w.S one) (fb (w.letter one)) (w.I j) 1 (permFirstInner (w.letter one))
+  | first_inner_N {j} : one.val + 1 = j.val → w.letter j ≠ w.letter one →
+      Table w one p (w.S one) (fb (w.letter one)) (w.N j) 1 (permFirstInner (w.letter one))
+  | last_inner_I {i} : i.val + 1 = p.val → w.letter p = w.letter i →
+      Table w one p (w.N p) (fa (w.letter p)) (w.I i) 0 (permLastInner (w.letter p))
+  | last_inner_S {i} : i.val + 1 = p.val → w.letter p ≠ w.letter i →
+      Table w one p (w.N p) (fa (w.letter p)) (w.S i) 0 (permLastInner (w.letter p))
+  | first_outer {t} : one < t → w.letter t ≠ w.letter one →
+      (∀ m, one < m → w.letter m ≠ w.letter one → t ≤ m) →
+      Table w one p (w.S one) (fa (w.letter one)) (w.N t) 0 (permFirstOuter (w.letter one))
+  | last_outer :
+      Table w one p (w.N p) (fb (w.letter p)) (w.S (w.turn p)) 1 (permLastOuter (w.letter p))
+
+theorem Table.row (h : w.Mixed one p) {x y : Fin (n + 1) × Fin 4} {f g : Fin 4}
+    {σ : Fin 4 → Fin 4} (t : w.Table one p x f y g σ) : w.Row one p x f y g σ := by
+  cases t with
+  | north_inner a b => exact row_north_inner a b
+  | south_inner a b => exact row_south_inner a b
+  | north_south a b => exact row_north_south h a b
+  | middle_SN a b c d => exact row_middle_SN h a b c d
+  | middle_SI a b c d => exact row_middle_SI h a b c d
+  | middle_II a b c d => exact row_middle_II a b c d
+  | middle_IN a b c d => exact row_middle_IN a b c d
+  | outer a b c => exact row_outer h a b c
+  | first_inner_I a b => exact (row_first_inner h a).1 b
+  | first_inner_N a b => exact (row_first_inner h a).2 b
+  | last_inner_I a b => exact (row_last_inner h a).1 b
+  | last_inner_S a b => exact (row_last_inner h a).2 b
+  | first_outer a b c => exact row_first_outer h a b c
+  | last_outer => exact row_last_outer h
+
+/-- The correspondence takes the face to the face. -/
+theorem Table.map_face {x y : Fin (n + 1) × Fin 4} {f g : Fin 4}
+    {σ : Fin 4 → Fin 4} (t : w.Table one p x f y g σ) : σ f = g := by
   have s1 : ∀ b, (![0, 1, 3, 2] : Fin 4 → Fin 4) (fa b) = fb b := by decide
   have s2 : ∀ b, (![0, 1, 3, 2] : Fin 4 → Fin 4) (fb b) = fa b := by decide
   have s3 : ∀ b, permFirstInner b (fb b) = 1 := by decide
   have s4 : ∀ b, permLastInner b (fa b) = 0 := by decide
   have s5 : ∀ b, permFirstOuter b (fa b) = 0 := by decide
   have s6 : ∀ b, permLastOuter b (fb b) = 1 := by decide
+  cases t <;> first | rfl | exact s1 _ | exact s2 _ | exact s3 _ | exact s4 _ | exact s5 _ |
+    exact s6 _
+
+/-- **The table covers every face** of every tetrahedron of the collapse, in one direction or the
+other. -/
+theorem exists_table (h : w.Mixed one p) {x : Fin (n + 1) × Fin 4} (hx : w.IsTet one p x)
+    (f : Fin 4) : (∃ y g σ, w.Table one p x f y g σ) ∨ ∃ y g σ, w.Table one p y g x f σ := by
+  have hf : ∀ (b : Bool) (f : Fin 4), f = 0 ∨ f = 1 ∨ f = fa b ∨ f = fb b := by decide
   have h1 := h.one_val
   have hp := h.p_val
   -- A crossing after `1` has one before it, and a crossing before `p` one after it.
@@ -332,44 +390,43 @@ theorem exists_row (h : w.Mixed one p) {x : Fin (n + 1) × Fin 4} (hx : w.IsTet 
     rcases w.before_cases (w.letter i) i with ⟨-, h2⟩ | ⟨h2, h3, h4, h5⟩
     · have h01 : 0 < one := Fin.lt_def.2 (by rw [h1]; exact Nat.one_pos)
       have hne := h2 one h01 hi1
-      obtain ⟨τ, hτ⟩ := (row_first_outer h hi1 hne.symm fun m a b => by
+      have hτ : w.Table one p _ _ _ _ _ := (.first_outer hi1 hne.symm fun m a b => by
         by_contra hc
         refine h2 m (h01.trans a) (not_le.1 hc) ?_
-        revert b hne; cases w.letter m <;> cases w.letter i <;> cases w.letter one <;> simp).symm
-          (s5 _)
-      exact ⟨_, _, _, hτ⟩
+        revert b hne; cases w.letter m <;> cases w.letter i <;> cases w.letter one <;> simp)
+      exact Or.inr ⟨_, _, _, hτ⟩
     · have hnext : w.Next (w.before (w.letter i) i) i := ⟨h3, h4.symm, fun m a b => by
         by_contra hc; exact h5 m a (not_le.1 hc) (b.trans h4)⟩
-      obtain ⟨τ, hτ⟩ := (row_outer h hnext (Fin.le_def.2 (by
-        have := Fin.lt_def.1 h2; rw [Fin.val_zero] at this; omega)) hi2).symm rfl
-      exact ⟨_, _, _, hτ⟩
+      have hτ : w.Table one p _ _ _ _ _ := (.outer hnext (Fin.le_def.2 (by
+        have := Fin.lt_def.1 h2; rw [Fin.val_zero] at this; omega)) hi2)
+      exact Or.inr ⟨_, _, _, hτ⟩
   · -- `N`, middle column
     obtain ⟨j, hj, hj1⟩ := hpred i hi1
     by_cases hl : w.letter i = w.letter j
-    · obtain ⟨τ, hτ⟩ := (row_middle_SN h hj hj1 hi2 hl).symm rfl
-      exact ⟨_, _, _, hτ⟩
+    · have hτ : w.Table one p _ _ _ _ _ := (.middle_SN hj hj1 hi2 hl)
+      exact Or.inr ⟨_, _, _, hτ⟩
     · rcases hj1.eq_or_lt with rfl | hj1
-      · obtain ⟨τ, hτ⟩ := ((row_first_inner h hj).2 hl).symm (s3 _)
-        exact ⟨_, _, _, hτ⟩
-      · obtain ⟨τ, hτ⟩ := (row_middle_IN hj hj1 hi2 hl).symm rfl
-        exact ⟨_, _, _, hτ⟩
+      · have hτ : w.Table one p _ _ _ _ _ := (.first_inner_N hj hl)
+        exact Or.inr ⟨_, _, _, hτ⟩
+      · have hτ : w.Table one p _ _ _ _ _ := (.middle_IN hj hj1 hi2 hl)
+        exact Or.inr ⟨_, _, _, hτ⟩
   · rcases hi2.eq_or_lt with rfl | hi2
     · obtain ⟨j, hj, -⟩ := hpred i hi1
       by_cases hl : w.letter i = w.letter j
-      · exact ⟨_, _, _, (row_last_inner h hj).1 hl⟩
-      · exact ⟨_, _, _, (row_last_inner h hj).2 hl⟩
-    · exact ⟨_, _, _, row_north_inner hi1 hi2⟩
+      · exact Or.inl ⟨_, _, _, .last_inner_I hj hl⟩
+      · exact Or.inl ⟨_, _, _, .last_inner_S hj hl⟩
+    · exact Or.inl ⟨_, _, _, .north_inner hi1 hi2⟩
   · rcases hi2.eq_or_lt with rfl | hi2
-    · exact ⟨_, _, _, row_last_outer h⟩
-    · exact ⟨_, _, _, row_north_south h hi1 hi2⟩
+    · exact Or.inl ⟨_, _, _, .last_outer⟩
+    · exact Or.inl ⟨_, _, _, .north_south hi1 hi2⟩
   · -- `S`, middle column
     obtain ⟨j, hj, hj1⟩ := hsucc i hi2
     by_cases hl : w.letter j = w.letter i
-    · exact ⟨_, _, _, row_middle_SN h hj hi1 hj1 hl⟩
+    · exact Or.inl ⟨_, _, _, .middle_SN hj hi1 hj1 hl⟩
     · rcases hj1.eq_or_lt with rfl | hj1
-      · obtain ⟨τ, hτ⟩ := ((row_last_inner h hj).2 hl).symm (s4 _)
-        exact ⟨_, _, _, hτ⟩
-      · exact ⟨_, _, _, row_middle_SI h hj hi1 hj1 hl⟩
+      · have hτ : w.Table one _ _ _ _ _ _ := (.last_inner_S hj hl)
+        exact Or.inr ⟨_, _, _, hτ⟩
+      · exact Or.inl ⟨_, _, _, .middle_SI hj hi1 hj1 hl⟩
   · -- `S`, outer column
     by_cases hex : ∃ m, i < m ∧ m ≤ p ∧ w.letter m = w.letter i
     · have hne : (Finset.univ.filter fun m => i < m ∧ w.letter m = w.letter i).Nonempty := by
@@ -380,7 +437,7 @@ theorem exists_row (h : w.Mixed one p) {x : Fin (n + 1) × Fin 4} (hx : w.IsTet 
           (Finset.univ.filter fun m => i < m ∧ w.letter m = w.letter i).min' hne ≤ m :=
         fun m d e => Finset.min'_le _ _ (Finset.mem_filter.2 ⟨Finset.mem_univ _, d, e⟩)
       obtain ⟨m, d, e, k⟩ := hex
-      exact ⟨_, _, _, row_outer h ⟨a, c, hmin⟩ hi1 ((hmin m d k).trans e)⟩
+      exact Or.inl ⟨_, _, _, .outer ⟨a, c, hmin⟩ hi1 ((hmin m d k).trans e)⟩
     · have hno : ∀ m, i < m → m ≤ p → w.letter m ≠ w.letter i := fun m a b c => hex ⟨m, a, b, c⟩
       have hip := hno p hi2 le_rfl
       have h0 : 0 < i := Fin.lt_def.2 (by
@@ -388,47 +445,55 @@ theorem exists_row (h : w.Mixed one p) {x : Fin (n + 1) × Fin 4} (hx : w.IsTet 
       have hti : w.turn p = i := w.before_eq h0 hi2 (Bool.eq_not.2 hip.symm) fun m a b c => by
         refine hno m a b.le ?_
         rw [c]; exact (Bool.eq_not.2 hip.symm).symm
-      obtain ⟨τ, hτ⟩ := (row_last_outer h).symm (s6 _)
+      have hτ : w.Table one p _ _ _ _ _ := (.last_outer)
       rw [hti] at hτ
-      exact ⟨_, _, _, hτ⟩
+      exact Or.inr ⟨_, _, _, hτ⟩
   · rcases hi1.eq_or_lt with rfl | hi1
     · -- the first crossing after `1` with another letter
       have hne : (Finset.univ.filter fun m => one < m ∧ w.letter m ≠ w.letter one).Nonempty := by
         obtain ⟨m, a, -, c⟩ := h.exists_ne
         exact ⟨m, Finset.mem_filter.2 ⟨Finset.mem_univ _, a, c⟩⟩
       obtain ⟨-, a, c⟩ := Finset.mem_filter.1 (Finset.min'_mem _ hne)
-      exact ⟨_, _, _, row_first_outer h a c fun m d e =>
+      exact Or.inl ⟨_, _, _, .first_outer a c fun m d e =>
         Finset.min'_le _ _ (Finset.mem_filter.2 ⟨Finset.mem_univ _, d, e⟩)⟩
-    · obtain ⟨τ, hτ⟩ := (row_north_south h hi1 hi2).symm (s2 _)
-      exact ⟨_, _, _, hτ⟩
+    · have hτ : w.Table one p _ _ _ _ _ := (.north_south hi1 hi2)
+      exact Or.inr ⟨_, _, _, hτ⟩
   · rcases hi1.eq_or_lt with rfl | hi1
     · obtain ⟨j, hj, -⟩ := hsucc one hi2
       by_cases hl : w.letter j = w.letter one
-      · exact ⟨_, _, _, (row_first_inner h hj).1 hl⟩
-      · exact ⟨_, _, _, (row_first_inner h hj).2 hl⟩
-    · exact ⟨_, _, _, row_south_inner hi1 hi2⟩
+      · exact Or.inl ⟨_, _, _, .first_inner_I hj hl⟩
+      · exact Or.inl ⟨_, _, _, .first_inner_N hj hl⟩
+    · exact Or.inl ⟨_, _, _, .south_inner hi1 hi2⟩
   · -- `I`, down the middle column
     obtain ⟨j, hj, hj1⟩ := hsucc i hi2
     by_cases hl : w.letter j = w.letter i
     · rcases hj1.eq_or_lt with rfl | hj1
-      · obtain ⟨τ, hτ⟩ := ((row_last_inner h hj).1 hl).symm (s4 _)
-        exact ⟨_, _, _, hτ⟩
-      · exact ⟨_, _, _, row_middle_II hj hi1 hj1 hl⟩
-    · exact ⟨_, _, _, row_middle_IN hj hi1 hj1 hl⟩
+      · have hτ : w.Table one _ _ _ _ _ _ := (.last_inner_I hj hl)
+        exact Or.inr ⟨_, _, _, hτ⟩
+      · exact Or.inl ⟨_, _, _, .middle_II hj hi1 hj1 hl⟩
+    · exact Or.inl ⟨_, _, _, .middle_IN hj hi1 hj1 hl⟩
   · -- `I`, up the middle column
     obtain ⟨j, hj, hj1⟩ := hpred i hi1
     by_cases hl : w.letter i = w.letter j
     · rcases hj1.eq_or_lt with rfl | hj1
-      · obtain ⟨τ, hτ⟩ := ((row_first_inner h hj).1 hl).symm (s3 _)
-        exact ⟨_, _, _, hτ⟩
-      · obtain ⟨τ, hτ⟩ := (row_middle_II hj hj1 hi2 hl).symm rfl
-        exact ⟨_, _, _, hτ⟩
-    · obtain ⟨τ, hτ⟩ := (row_middle_SI h hj hj1 hi2 hl).symm rfl
-      exact ⟨_, _, _, hτ⟩
-  · obtain ⟨τ, hτ⟩ := (row_south_inner hi1 hi2).symm (s2 _)
-    exact ⟨_, _, _, hτ⟩
-  · obtain ⟨τ, hτ⟩ := (row_north_inner hi1 hi2).symm (s1 _)
-    exact ⟨_, _, _, hτ⟩
+      · have hτ : w.Table one p _ _ _ _ _ := (.first_inner_I hj hl)
+        exact Or.inr ⟨_, _, _, hτ⟩
+      · have hτ : w.Table one p _ _ _ _ _ := (.middle_II hj hj1 hi2 hl)
+        exact Or.inr ⟨_, _, _, hτ⟩
+    · have hτ : w.Table one p _ _ _ _ _ := (.middle_SI hj hj1 hi2 hl)
+      exact Or.inr ⟨_, _, _, hτ⟩
+  · have hτ : w.Table one p _ _ _ _ _ := (.south_inner hi1 hi2)
+    exact Or.inr ⟨_, _, _, hτ⟩
+  · have hτ : w.Table one p _ _ _ _ _ := (.north_inner hi1 hi2)
+    exact Or.inr ⟨_, _, _, hτ⟩
+
+/-- Every face of every tetrahedron of the collapse is glued by a row. -/
+theorem exists_row (h : w.Mixed one p) {x : Fin (n + 1) × Fin 4} (hx : w.IsTet one p x)
+    (f : Fin 4) : ∃ y g σ, w.Row one p x f y g σ := by
+  rcases exists_table h hx f with ⟨y, g, σ, t⟩ | ⟨y, g, σ, t⟩
+  · exact ⟨y, g, σ, t.row h⟩
+  · obtain ⟨τ, hτ⟩ := (t.row h).symm t.map_face
+    exact ⟨y, g, τ, hτ⟩
 
 /-- **Every face pairing of the collapsed triangulation keeps the labels of the edges.** -/
 theorem edgeLab_glued [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)]
