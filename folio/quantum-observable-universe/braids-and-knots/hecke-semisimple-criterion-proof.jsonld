@@ -15,7 +15,8 @@
   "title": "Proof of the semisimplicity criterion for $H_n(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
   ],
   "text": "hecke-semisimple-criterion-proof.md",
   "provenance": "authored"
