@@ -3513,11 +3513,14 @@ import BraidKnotOctonion.Topology.PL.ConnectedSum.StripArcs
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Basic
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.EdgeSystemFamily
 import QOU.BraidsAndKnots.ConnectedSum.SideClosure
+import QOU.BraidsAndKnots.ConnectedSum.SideMark
 import QOU.BraidsAndKnots.ConnectedSum.PlaneSplit
 import QOU.BraidsAndKnots.ConnectedSum.Juxtapose
 import QOU.BraidsAndKnots.ConnectedSum.WordShift
 import QOU.BraidsAndKnots.ConnectedSum.WordPad
+import QOU.BraidsAndKnots.ConnectedSum.MoveStrand
 import QOU.BraidsAndKnots.ConnectedSum.Words
+import QOU.BraidsAndKnots.ConnectedSum.SumOfBraids
 import QOU.BraidsAndKnots.ConnectedSum.Unknot
 import BraidKnotOctonion.Topology.PL.FanDrop
 import BraidKnotOctonion.Topology.PL.InsertAll
