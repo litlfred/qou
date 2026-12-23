@@ -76,9 +76,10 @@ for p in (str(HERE.parent / "substrate"), str(HERE.parent), str(HERE)):
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
-from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(60)
+from qou_substrate.constants import q_at  # noqa: E402
 
 
 # ---------- exact transfer-operator Z_n(q) (mirrors lever1 W6/W9) ----------

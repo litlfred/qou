@@ -30,7 +30,7 @@ import subprocess
 
 import mpmath as mp
 
-mp.mp.dps = 220
+WORK_DPS = 220
 
 
 def _repo_root():
@@ -99,6 +99,11 @@ def is_rational(x, tol=mp.mpf(10) ** (-22), maxcoeff=10 ** 7):
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
     K = 9
     Ns = list(range(300, 1181, 40))
     print(f"computing log J_N(4_1) for {len(Ns)} N (dps {mp.mp.dps}) ...")

@@ -2,6 +2,7 @@ import FothLeitner2003.QuaternionicMatrices
 import FothLeitner2003.Sp2Basis
 import FothLeitner2003.RankErratum
 import FothLeitner2003.RankClassification
+import FothLeitner2003.RankDomain
 import FothLeitner2003.RankCorrected
 import FothLeitner2003.Cited
 import FothLeitner2003.HP1

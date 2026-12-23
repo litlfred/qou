@@ -1,12 +1,17 @@
+import HeckeTemperleyLieb.FreeFlag
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.FieldTheory.Finiteness
 import Mathlib.LinearAlgebra.Projectivization.Cardinality
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 /-!
 # Hyperplanes of a subspace that contain a given subspace
 
 Over a finite field with `q` elements, the number `θ` of hyperplanes `U` of `W` with
-`A ≤ U` satisfies `θ (q − 1) + 1 = q ^ (dim W − dim A)`.
+`A ≤ U` satisfies `θ (q − 1) + 1 = q ^ (dim W − dim A)`. This is the case of a field of
+`card_rankOneQuot`, which counts the `U` with `W / U ≅ R` over any commutative ring `R` by the
+linear maps of `W / A` onto `R`. The formula itself needs a field: over `ℤ/4` there are `16 − 4`
+linear maps of `R²` onto `R` and two units, so `θ = 6`, and `6 · 3 + 1 ≠ 16`.
 -/
 
 namespace QOU.Springer
@@ -15,58 +20,54 @@ open Module Submodule
 
 variable {F V : Type} [Field F] [AddCommGroup V] [Module F V] [FiniteDimensional F V]
 
+/-- Over a field, a free quotient is a difference of dimensions. -/
+lemma freeQuot_iff_finrank {A B : Submodule F V} (h : A ≤ B) (m : ℕ) :
+    FreeQuot A B m ↔ finrank F A + m = finrank F B := by
+  have a := Submodule.finrank_quotient_add_finrank (A.submoduleOf B)
+  rw [(submoduleOfEquivOfLe h).finrank_eq] at a
+  rw [freeQuot_iff h]
+  constructor
+  · rintro ⟨e⟩
+    have := e.finrank_eq
+    rw [finrank_fin_fun] at this
+    omega
+  · intro h'
+    exact ⟨LinearEquiv.ofFinrankEq _ _ (by rw [finrank_fin_fun]; omega)⟩
+
 /-- The hyperplanes of `W` that contain `A`. -/
 def Hyper (A W : Submodule F V) : Set (Submodule F V) :=
   {U | A ≤ U ∧ U ≤ W ∧ finrank F U + 1 = finrank F W}
 
-/-- Hyperplanes of `W` through `A` are the lines in the annihilator of `A` in `W*`. -/
-noncomputable def hyperEquiv (A W : Submodule F V) (hA : A ≤ W) :
-    Hyper A W ≃ Projectivization F (A.submoduleOf W).dualAnnihilator := by
-  let D := (A.submoduleOf W).dualAnnihilator
-  let e1 : Hyper A W ≃ {P : Submodule F W // A.submoduleOf W ≤ P ∧ finrank F P + 1 = finrank F W} :=
-    { toFun := fun U => ⟨U.1.submoduleOf W, Submodule.comap_mono U.2.1, by
-        rw [(submoduleOfEquivOfLe U.2.2.1).finrank_eq]; exact U.2.2.2⟩
-      invFun := fun P => ⟨P.1.map W.subtype, by
-        refine ⟨fun a ha => ⟨⟨a, hA ha⟩, P.2.1 ha, rfl⟩, map_subtype_le _ _, ?_⟩
-        rw [LinearEquiv.finrank_eq (equivMapOfInjective _ W.injective_subtype P.1).symm]
-        exact P.2.2⟩
-      left_inv := fun U => Subtype.ext (by
-        show (U.1.comap W.subtype).map W.subtype = U.1
-        rw [map_comap_subtype, inf_eq_right]; exact U.2.2.1)
-      right_inv := fun P => Subtype.ext (by
-        show (P.1.map W.subtype).comap W.subtype = P.1
-        exact comap_map_eq_of_injective W.injective_subtype _) }
-  let e2 : {P : Submodule F W // A.submoduleOf W ≤ P ∧ finrank F P + 1 = finrank F W} ≃
-      {L : Submodule F (Dual F W) // L ≤ D ∧ finrank F L = 1} :=
-    Equiv.subtypeEquiv (Subspace.orderIsoFiniteDimensional (K := F) (V := W)).toEquiv fun P => by
-      show _ ↔ P.dualAnnihilator ≤ D ∧ finrank F P.dualAnnihilator = 1
-      have := Subspace.finrank_add_finrank_dualAnnihilator_eq P
-      rw [Subspace.dualAnnihilator_le_dualAnnihilator_iff]
-      exact and_congr_right fun _ => by omega
-  let e3 : {L : Submodule F (Dual F W) // L ≤ D ∧ finrank F L = 1} ≃
-      {L : Submodule F D // finrank F L = 1} :=
-    { toFun := fun L => ⟨L.1.submoduleOf D, by
-        rw [(submoduleOfEquivOfLe L.2.1).finrank_eq]; exact L.2.2⟩
-      invFun := fun L => ⟨L.1.map D.subtype, map_subtype_le _ _, by
-        rw [LinearEquiv.finrank_eq (equivMapOfInjective _ D.injective_subtype L.1).symm]
-        exact L.2⟩
-      left_inv := fun L => Subtype.ext (by
-        show (L.1.comap D.subtype).map D.subtype = L.1
-        rw [map_comap_subtype, inf_eq_right]; exact L.2.1)
-      right_inv := fun L => Subtype.ext
-        (comap_map_eq_of_injective D.injective_subtype _) }
-  exact e1.trans (e2.trans (e3.trans (Projectivization.equivSubmodule F D).symm))
+lemma hyper_eq (A W : Submodule F V) : Hyper A W = RankOneQuot A W :=
+  Set.ext fun _ => and_congr_right fun _ =>
+    ⟨fun h => (freeQuot_iff_finrank h.1 1).2 h.2, fun h => ⟨h.1, (freeQuot_iff_finrank h.1 1).1 h⟩⟩
 
 /-- **The number of hyperplanes of `W` through `A`.** -/
 theorem card_hyper [Finite F] (A W : Submodule F V) (hA : A ≤ W) :
     Nat.card (Hyper A W) * (Nat.card F - 1) + 1 = Nat.card F ^ (finrank F W - finrank F A) := by
-  haveI : Finite (Dual F W) := Module.finite_of_finite F
-  haveI : Finite (A.submoduleOf W).dualAnnihilator := inferInstance
-  rw [Nat.card_congr (hyperEquiv A W hA), ← Projectivization.card', Module.natCard_eq_pow_finrank (K := F)]
+  have hr := Submodule.finrank_mono hA
+  have h := card_rankOneQuot
+    ((freeQuot_iff_finrank hA (finrank F W - finrank F A)).2 (by omega))
+  rw [Nat.card_units] at h
+  rw [hyper_eq, h]
+  generalize finrank F W - finrank F A = m
+  let D := (Fin m → F) →ₗ[F] F
+  haveI : Finite D := Module.finite_of_finite F
+  -- a linear form is onto exactly when it is not zero
+  have hs : ∀ φ : D, Function.Surjective φ ↔ φ ≠ 0 := fun φ => by
+    constructor
+    · rintro hφ rfl
+      obtain ⟨x, hx⟩ := hφ 1
+      exact zero_ne_one hx
+    · exact LinearMap.surjective
+  have hd : Nat.card {φ : D // φ ≠ 0} + 1 = Nat.card D := by
+    have := Set.ncard_diff_singleton_add_one (Set.mem_univ (0 : D)) (Set.toFinite _)
+    rw [Set.ncard_univ] at this
+    rw [← this, ← Nat.card_coe_set_eq]
+    exact congrArg (· + 1) (Nat.card_congr (Equiv.subtypeEquivRight fun φ => by simp))
+  rw [Nat.card_congr (Equiv.subtypeEquivRight hs), hd, Module.natCard_eq_pow_finrank (K := F)]
   congr 1
-  have h1 := Subspace.finrank_add_finrank_dualAnnihilator_eq (A.submoduleOf W)
-  rw [(submoduleOfEquivOfLe hA).finrank_eq] at h1
-  omega
+  rw [Module.finrank_linearMap, finrank_fin_fun, finrank_self, mul_one]
 
 omit [FiniteDimensional F V] in
 /-- A finite space has finitely many subspaces. -/
