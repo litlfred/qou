@@ -40,3 +40,8 @@ functions of one number per nucleon species.
 If P1 fails the state sum is wrong and nothing else is reported. If P4 and P5 hold, the reading is that
 bonds plus derived cells cannot carry the strong part, and the missing part is not a cell term of this
 network. Not allowed afterwards: a different cell, a different unit, or dropping graphs.
+
+## Added 2026-12-23 after stages T1–T3 (not preregistered: exploratory)
+T6: the full network trace at q₀ (not the loop gas) on the cubic graphs with A = 8, on the production lift,
+to see whether the readout exists (positive ratio) and how `L/A` compares with K₄. The loop gas fails at q₀
+(T2, P1 failed there), so this uses `../strong_deficit_cluster_cycles/route_average.trace`.
