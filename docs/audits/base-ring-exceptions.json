@@ -380,12 +380,6 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (48 errors; first: failed to synthesize HDiv ℕ ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "MathlibExt/Electrical/CitedStarTriangle.lean": {
-   "field-class": 1,
-   "field-tactic": 18,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (64 errors; first: failed to synthesize HDiv K K ?m.17). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "MathlibExt/Electrical/ConstructiveStrataClassification.lean": {
    "field-class": 5,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
@@ -492,12 +486,6 @@
    "field-tactic": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
-  },
-  "MathlibExt/Electrical/StarTriangleDuality.lean": {
-   "field-class": 1,
-   "field-tactic": 4,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (47 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "MathlibExt/Electrical/StellarAll.lean": {
    "field-class": 1,
@@ -1576,8 +1564,8 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (30 errors; first: failed to synthesize HDiv K ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "ToricConicOpt/ElectricalCollisionSaddle.lean": {
-   "field-class": 9,
-   "field-tactic": 5,
+   "field-class": 8,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv K K ?m.57). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
