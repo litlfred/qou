@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T22:35:00Z
+updated_at: 2026-12-23T02:09:00Z
 parent: qou-sdx0
 ---
 
@@ -58,3 +58,4 @@ _2026-12-22T21:32:12Z_ — Truncation Batch 3 READY PR #17666 (Refs #17565, head
 
 _2026-12-22T22:07:08Z_ — Truncation Batch 4 READY PR #17684 (Refs #17565, head `fe99e075c4f1`, 11 pure-`truncation` probes / **46 truncation sites -> 0**, 7/7 tracked witnesses bit-for-bit identical; cumulative **115 scripts, 385 sites** drained across 12 PRs, KG-UPDATE PASS). Rolling into final clean sweep Batch 5 (last 10 drainable pure-`truncation` probes).
 - **2026-12-22 Truncation Batch 5 FINAL CLEAN SWEEP (`#17726`, head `dbb0a4cf0543`, Ready):** Drained last 4 fast/clean pure-`truncation` probes (`13 -> 0`; 3/3 witnesses bit-for-bit value-identical, all QA gates + `KG-UPDATE: PASS`, 0 conflicts). Remaining 6 pure-`truncation` candidates triaged (5 >300s runtime cap; 1 explicit heuristic `magnus_sign_row_truncation_probe.py`). **Cumulative `qou-sdx9` sweep complete for all fast runnable `quadrature` + pure-`truncation` files repo-wide: 13 Ready PRs (`#17567`, `#17574`, `#17576`, `#17582`, `#17609`, `#17631`, `#17632`, `#17638`, `#17639`, `#17644`, `#17666`, `#17684`, `#17726`), 119 scripts, 398 sites drained.**
+- **2026-12-23 `grid` + `measured_inverse` Sweep (`#17925`, head `bd02ffcd23fe`, Ready):** Drained 20 `grid` sites -> 0 across all 4 metallic-`q` sweeps (`metallic_q_jones_sign_sweep`, `metallic_q_wenzl_sign_sweep`, `metallic_q_n4_character_sweep`, `metallic_q_quark_bifurcation`) via exact Sturm root isolation (`exact_algebraic.roots`) and symbolic `sympy.Poly` positivity proofs (4/4 witnesses identical verdicts, shaved 10,491 grid lines; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 228 open PRs). Complete triage: all 21 clean `measured_inverse` files are intentional `# measured-inverse:` diagnostics (owner card 2026-12-04); remaining 14 `grid` files triaged (6 visual plots, 2 numerical cross-checks, 2 slow eigvalsh, 3 missing deps, + **1 mathematical catch** filed as bean `qou-r57g` on `qbeta_5two_route57_on_the_cut_probe.py`).
