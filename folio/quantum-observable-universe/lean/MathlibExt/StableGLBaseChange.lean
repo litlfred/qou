@@ -64,10 +64,12 @@ theorem levelIncl_comp_levelRestr : levelIncl R N ∘ₗ levelRestr R N = proj (
   simp
 
 theorem levelRestr_comp_proj : levelRestr R N ∘ₗ proj (Finset.range N) = levelRestr R N := by
-  rw [← levelIncl_comp_levelRestr, ← LinearMap.comp_assoc, levelRestr_comp_levelIncl, LinearMap.id_comp]
+  rw [← levelIncl_comp_levelRestr, ← LinearMap.comp_assoc, levelRestr_comp_levelIncl,
+    LinearMap.id_comp]
 
 theorem proj_comp_levelIncl : proj (Finset.range N) ∘ₗ levelIncl R N = levelIncl R N := by
-  rw [← levelIncl_comp_levelRestr, LinearMap.comp_assoc, levelRestr_comp_levelIncl, LinearMap.comp_id]
+  rw [← levelIncl_comp_levelRestr, LinearMap.comp_assoc, levelRestr_comp_levelIncl,
+    LinearMap.comp_id]
 
 /-- An element of `GL_N(R)` commutes with the projection to the first `N` coordinates. -/
 theorem levelGL_comm (g : levelGL R N) :

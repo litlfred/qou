@@ -130,7 +130,8 @@ omit hB' hc h in
 /-- Changing the signs of the vectors of a frame does not move it in or out of a Siegel set:
 the orthogonalised vectors change sign with them, the torus coordinates do not change, and the
 unipotent coordinates change sign. -/
-theorem isSiegel_sign [IsStrictOrderedRing K] {b : Fin n → V} (hb : LinearIndependent K b) {s : Fin n → K}
+theorem isSiegel_sign [IsStrictOrderedRing K] {b : Fin n → V} (hb : LinearIndependent K b)
+    {s : Fin n → K}
     (hs : ∀ i, s i * s i = 1) {t u : K} :
     IsSiegel B t u (fun i => s i • b i) ↔ IsSiegel B t u b := by
   have hsum (i : Fin n) : s i • b i = s i • orth B b i +
