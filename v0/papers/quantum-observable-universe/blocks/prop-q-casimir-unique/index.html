@@ -34,7 +34,7 @@
     "casimir",
     "central-element"
   ],
-  "leanRef": "qou:QOU.QCasimirUnique.eq_paperCasimir_of_hwValue",
+  "leanRef": "qou:QOU.UqSl2.casimirType_unique",
   "text": "q-casimir-unique.md",
   "leanSource": "q-casimir-unique.lean",
   "provenance": "authored"
@@ -71,7 +71,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-q-casimir-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:q-casimir-unique">en/quantum-observable-universe/#prop:q-casimir-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Uniqueness of the <code class="language-math math-inline">q</code>-Casimir element among Casimir-type elements.</strong> Let <code class="language-math math-inline">k</code> be a field and let <code class="language-math math-inline">q \in k</code> be nonzero and not a root of unity. Call an element of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{su}(2))</code> of the form <code class="language-math math-inline">FE + \phi(K, K^{-1})</code>, with <code class="language-math math-inline">\phi</code> a Laurent polynomial over <code class="language-math math-inline">k</code>, a <em>Casimir-type element</em>. On the highest-weight vector <code class="language-math math-inline">v</code> of the simple module <code class="language-math math-inline">V_j</code> (<code class="language-math math-inline">Ev = 0</code>, <code class="language-math math-inline">Kv = q^{2j} v</code>) it acts by the scalar <code class="language-math math-inline">\phi(q^{2j}, q^{-2j})</code>. Then the <code class="language-math math-inline">q</code>-Casimir element <code class="language-math math-inline">C_q</code> of <a href="../../../../../en/quantum-observable-universe/#prop:q-casimir-exists">existence of the <code class="language-math math-inline">q</code>-Casimir</a> is the only Casimir-type element that acts on the highest-weight vector of every <code class="language-math math-inline">V_j</code> by <code class="language-math math-inline">[j]_q [j+1]_q</code>. More generally, two Casimir-type elements with the same highest-weight values on every <code class="language-math math-inline">V_j</code> are equal, and so are their Laurent polynomials.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Uniqueness of the <code class="language-math math-inline">q</code>-Casimir element among Casimir-type elements.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">q \in R</code> be a unit such that <code class="language-math math-inline">q - q^{-1}</code> is a unit. Suppose that no <code class="language-math math-inline">q^{2n} - 1</code> with <code class="language-math math-inline">n \ge 1</code> is a zero divisor in <code class="language-math math-inline">R</code>; when <code class="language-math math-inline">R</code> is a field, this says that <code class="language-math math-inline">q</code> is not a root of unity. Call an element of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{su}(2))</code> of the form <code class="language-math math-inline">FE + \phi(K, K^{-1})</code>, with <code class="language-math math-inline">\phi</code> a Laurent polynomial over <code class="language-math math-inline">R</code>, a <em>Casimir-type element</em>. On a vector <code class="language-math math-inline">v</code> of any module with <code class="language-math math-inline">Ev = 0</code> and <code class="language-math math-inline">Kv = uv</code>, where <code class="language-math math-inline">u \in R</code> is a unit, it acts by the scalar <code class="language-math math-inline">\phi(u, u^{-1})</code>. For <code class="language-math math-inline">u = q^{2j}</code> this scalar is the <em>highest-weight value</em> at spin <code class="language-math math-inline">j \in \{0, \tfrac12, 1, \dots\}</code>.</p>
+<ol>
+<li>Two Casimir-type elements with the same highest-weight value at every spin <code class="language-math math-inline">j</code> are equal, and so are their Laurent polynomials.</li>
+<li>The <code class="language-math math-inline">q</code>-Casimir element <code class="language-math math-inline">C_q</code> of <a href="../../../../../en/quantum-observable-universe/#prop:q-casimir-exists">existence of the <code class="language-math math-inline">q</code>-Casimir</a> is the only Casimir-type element whose highest-weight value at every spin <code class="language-math math-inline">j</code> is</li>
+</ol>
+<pre><code class="language-math math-display">  \frac{q^{2j+1} + q^{-2j-1} - q - q^{-1}}{(q - q^{-1})^2},</code></pre>
+<p>which is <code class="language-math math-inline">[j]_q [j+1]_q</code> when <code class="language-math math-inline">j</code> is an integer.</p>
+<p>The hypothesis on <code class="language-math math-inline">q^{2n} - 1</code> cannot be weakened: if some <code class="language-math math-inline">q^{2n} - 1</code> with <code class="language-math math-inline">n \ge 1</code> is a zero divisor, there are two different Laurent polynomials with the same highest-weight values.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -85,7 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-q-casimir-exists</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-q-casimir-unique</dd>
 <dt>tags</dt><dd><ul><li>uniqueness</li><li>casimir</li><li>central-element</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.QCasimirUnique.eq_paperCasimir_of_hwValue</dd>
+<dt>leanRef</dt><dd>qou:QOU.UqSl2.casimirType_unique</dd>
 <dt>text</dt><dd>q-casimir-unique.md</dd>
 <dt>leanSource</dt><dd>q-casimir-unique.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

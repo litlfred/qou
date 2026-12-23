@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:kesten-amenability</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kesten-amenability",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kesten-amenability",
+  "kind": "proposition",
+  "title": "Amenability is equality of the norm and the dimension",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kesten-amenability"
+  ],
+  "cites": [
+    "references/kesten1959",
+    "references/popa1994",
+    "references/banica1998-quantum-subfactors"
+  ],
+  "tags": [
+    "kesten",
+    "amenability",
+    "fusion-graph",
+    "compact-quantum-group"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.kesten_amenability",
+  "text": "kesten-amenability.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-kesten-amenability/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:kesten-amenability</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-kesten-amenability</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:kesten-amenability">en/quantum-observable-universe/#prop:kesten-amenability</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.11.19</span> <strong>Amenability is equality of the norm and the dimension.</strong> Kesten <span class="cite" data-keys="kesten1959">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kesten1959/">Kesten 1959</a>]</span> proved that a group is amenable exactly when the norm of a symmetric random walk on it is as large as it can be. Popa <span class="cite" data-keys="popa1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/popa1994/">Popa 1994</a>]</span> and Banica <span class="cite" data-keys="banica1998-quantum-subfactors">[<a href="../../../../../en/folio-assistant-core/bibliography/references/banica1998-quantum-subfactors/">Banica 1998</a>]</span> compare the same two numbers for subfactors and for compact quantum groups. This proposition proves the comparison for every weighted graph, and from it the statements for groups and for compact quantum groups.</p>
+<p>A <em>weighted graph</em> on a set <code class="language-math math-inline">I</code> is a matrix <code class="language-math math-inline">N_{ab} \geq 0</code>, symmetric and with finitely many non-zero entries in each row, together with a positive function <code class="language-math math-inline">d</code> on <code class="language-math math-inline">I</code> and a number <code class="language-math math-inline">D</code> with <code class="language-math math-inline">\sum_b N_{ab} d_b = D\, d_a</code>. The fusion graph of a self-dual object <code class="language-math math-inline">X</code> is an example: <code class="language-math math-inline">d</code> is a dimension function and <code class="language-math math-inline">D = d_X</code>. Write <code class="language-math math-inline">\lVert N \rVert</code> for the norm of <code class="language-math math-inline">N</code> as an operator on <code class="language-math math-inline">\ell^2(I)</code>. For a finite set <code class="language-math math-inline">S \subseteq I</code> put</p>
+<pre><code class="language-math math-display">  m(S) = \sum_{a \in S} d_a^2, \qquad \partial S = \sum_{a \in S,\; b \notin S} N_{ab}\, d_a d_b .</code></pre>
+<p>The weighted graph is <em>amenable</em> when for every <code class="language-math math-inline">\varepsilon > 0</code> there is a non-empty finite set <code class="language-math math-inline">S</code> with <code class="language-math math-inline">\partial S \leq \varepsilon\, m(S)</code>. A <em>mean</em> on <code class="language-math math-inline">I</code> is a positive linear functional <code class="language-math math-inline">\mu</code> on the bounded functions with <code class="language-math math-inline">\mu(1) = 1</code>. The <em>outflow</em> of a bounded function <code class="language-math math-inline">\varphi</code> on <code class="language-math math-inline">I \times I</code> is <code class="language-math math-inline">(\mathrm{fl}\,\varphi)(a) = d_a^{-1} \sum_b N_{ab} d_b\, \varphi(a, b)</code>. A mean is <em>reversible</em> when <code class="language-math math-inline">\mu(\mathrm{fl}\,\varphi) = \mu(\mathrm{fl}\,\varphi^{T})</code> for every bounded <code class="language-math math-inline">\varphi</code>, where <code class="language-math math-inline">\varphi^{T}(a,b) = \varphi(b,a)</code>.</p>
+<p><strong>Proposition.</strong></p>
+<ol>
+<li><strong>(Norm.)</strong> For <code class="language-math math-inline">I \neq \emptyset</code>, <code class="language-math math-inline">\lVert N \rVert</code> is the supremum of the quotients <code class="language-math math-inline">\langle x, Nx\rangle / \lVert x\rVert^2</code> over the finitely supported real vectors <code class="language-math math-inline">x \neq 0</code>, and <code class="language-math math-inline">\lVert N\rVert \leq D</code>.</li>
+<li><strong>(Kesten's theorem for weighted graphs.)</strong> <code class="language-math math-inline">\lVert N \rVert = D</code> if and only if the weighted graph is amenable, and if and only if it has a reversible mean.</li>
+<li><strong>(Groups.)</strong> Let <code class="language-math math-inline">w \geq 0</code> be a finitely supported weight on a group <code class="language-math math-inline">\Gamma</code> with <code class="language-math math-inline">w(s^{-1}) = w(s)</code>, whose support generates <code class="language-math math-inline">\Gamma</code>. The operator <code class="language-math math-inline">(x \mapsto \sum_s w(s)\, x(g s))</code> on <code class="language-math math-inline">\ell^2(\Gamma)</code> has norm <code class="language-math math-inline">\sum_s w(s)</code> if and only if <code class="language-math math-inline">\Gamma</code> has a left-invariant mean.</li>
+<li><strong>(The half-line.)</strong> For <code class="language-math math-inline">q > 0</code> consider the half-line <code class="language-math math-inline">0 - 1 - 2 - \cdots</code> with unit weights, <code class="language-math math-inline">d_n = [n+1]_q</code> and <code class="language-math math-inline">D = [2]_q = q + q^{-1}</code>. Its norm is <code class="language-math math-inline">2</code> for every <code class="language-math math-inline">q</code>, and it is amenable if and only if <code class="language-math math-inline">q = 1</code>.</li>
+<li><strong>(Compact quantum groups.)</strong> Let <code class="language-math math-inline">u</code> be a unitary corepresentation of dimension <code class="language-math math-inline">n</code> of a compact quantum group. Assume that the coefficients of <code class="language-math math-inline">u</code> generate the algebra and that its character is self-adjoint. The quantum group is coamenable if and only if the fusion graph of <code class="language-math math-inline">u</code> has norm <code class="language-math math-inline">n</code>. In particular, it is coamenable when <code class="language-math math-inline">n = 2</code> and the fusion graph is the half-line.</li>
+<li><strong>(The quantum group <code class="language-math math-inline">SU_q(2)</code>.)</strong> Let <code class="language-math math-inline">q \neq 0, \pm 1</code> be real. The algebra <code class="language-math math-inline">\mathcal{O}_q(SU(2))</code> over <code class="language-math math-inline">\mathbb{C}</code>, with the star <code class="language-math math-inline">\alpha^* = \delta</code>, <code class="language-math math-inline">\beta^* = -q\gamma</code>, <code class="language-math math-inline">\gamma^* = -q^{-1}\beta</code> and <code class="language-math math-inline">\delta^* = \alpha</code>, is a compact quantum group in this sense. Its irreducible corepresentations <code class="language-math math-inline">U^n</code>, <code class="language-math math-inline">n \geq 0</code>, have dimension <code class="language-math math-inline">n+1</code>, and <code class="language-math math-inline">U^1 \otimes U^a</code> contains <code class="language-math math-inline">U^b</code> once if <code class="language-math math-inline">|a - b| = 1</code> and not otherwise. So the fusion graph of <code class="language-math math-inline">U^1</code> is the half-line, its norm is <code class="language-math math-inline">2 = \dim U^1</code>, and <code class="language-math math-inline">SU_q(2)</code> is coamenable.</li>
+</ol>
+<p>In parts 5 and 6 a compact quantum group is given by its <code class="language-math math-inline">*</code>-bialgebra <code class="language-math math-inline">A</code> of matrix coefficients. The coefficients of the irreducible unitary corepresentations are a basis of <code class="language-math math-inline">A</code>, and <code class="language-math math-inline">A</code> has an invariant state <code class="language-math math-inline">h</code>, the Haar state, with <code class="language-math math-inline">h(x^* x) > 0</code> for <code class="language-math math-inline">x \neq 0</code>. The fusion graph of <code class="language-math math-inline">u</code> has the irreducible corepresentations as vertices, <code class="language-math math-inline">N_{ab}</code> is the multiplicity of <code class="language-math math-inline">b</code> in <code class="language-math math-inline">u \otimes a</code>, and <code class="language-math math-inline">d_a = \dim a</code>. <em>Coamenable</em> means that the counit <code class="language-math math-inline">\epsilon</code> is bounded by the norm of left multiplication for <code class="language-math math-inline">\lVert x \rVert_h^2 = h(x^* x)</code>. That is, if <code class="language-math math-inline">\lVert a x\rVert_h^2 \leq C \lVert x\rVert_h^2</code> for all <code class="language-math math-inline">x \in A</code>, then <code class="language-math math-inline">|\epsilon(a)|^2 \leq C</code>. So <code class="language-math math-inline">\epsilon</code> extends to the reduced C*-algebra.</p>
+<p>The number <code class="language-math math-inline">D</code> belongs to the function <code class="language-math math-inline">d</code>, and <code class="language-math math-inline">\lVert N \rVert</code> does not. The same graph can therefore be amenable for one dimension function and not for another. The half-line is the basic example.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/kesten-amenability.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/kesten-amenability.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:kesten-amenability</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Amenability is equality of the norm and the dimension</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-kesten-amenability</dd>
+<dt>cites</dt><dd><ul><li>references/kesten1959</li><li>references/popa1994</li><li>references/banica1998-quantum-subfactors</li></ul></dd>
+<dt>tags</dt><dd><ul><li>kesten</li><li>amenability</li><li>fusion-graph</li><li>compact-quantum-group</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.kesten_amenability</dd>
+<dt>text</dt><dd>kesten-amenability.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

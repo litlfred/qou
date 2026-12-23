@@ -23,57 +23,57 @@
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/quantum-observable-universes"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/speculative-open-problems/q-geometric-langlands",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/speculative-open-problems/q-geometric-langlands"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/speculative-open-problems/q-geometric-langlands"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus/BraidKnot",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/QCalculus/BraidKnot"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/QCalculus/BraidKnot"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/speculative-open-problems/vol41-transcendence-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/speculative-open-problems/vol41-transcendence-framing"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/speculative-open-problems/vol41-transcendence-framing"
     }
    ]
   }

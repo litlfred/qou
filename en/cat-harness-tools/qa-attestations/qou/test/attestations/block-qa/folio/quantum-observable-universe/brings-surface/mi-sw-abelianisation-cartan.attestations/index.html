@@ -201,6 +201,124 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;af92dc6ac618&quot;,
+        &quot;ts&quot;: &quot;a2abf98f4eb5&quot;,
+        &quot;lean&quot;: &quot;a157f80b6513&quot;,
+        &quot;lean_statement&quot;: &quot;7403effca32e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qa-refresh-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T16:29:49.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d8c74f6949d&quot;,
+      &quot;evidence&quot;: &quot;Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;49e1722d0baa&quot;,
+        &quot;ts&quot;: &quot;42faa8684adf&quot;,
+        &quot;lean&quot;: &quot;a157f80b6513&quot;,
+        &quot;lean_statement&quot;: &quot;7403effca32e&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:bring-drain-reviewer-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:00.339Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;disagree: items 1 (bundle triviality) and 2 (unique H,E+- decomposition) not formalised; item 3 is transitivity of two class fields (mi_sw_cartan_reduction.lean:121-149).&quot;,
+      &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain Bring&#39;s surface proofs&#39;, bean qou-lfe3.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;772c0ff5a8bf&quot;,
+        &quot;ts&quot;: &quot;d468ebae1d90&quot;,
+        &quot;lean&quot;: &quot;4d8d0f9ff840&quot;,
+        &quot;lean_statement&quot;: &quot;d26d84e4a728&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rr-left-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T16:30:15.238Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2f3d54f59759c61894e655fe38d5c046ab894e54&quot;,
+      &quot;evidence&quot;: &quot;Bundle triviality now a hypothesis (md:1). Item 2 = mi_sw_cartan_weight_split (mi-sw-abelianisation-cartan.lean:79): unique a H + b E+ + c E- for traceless M, and for skew-Hermitian M Re a = 0, c = -conj b; proof md explains pointwise. Item 1 is the pullback along a section (prose, definitional). Former item 3 and classification in rem:mi-sw-cartan-seiberg-witten; prf:mi-sw-abelianisation cites the remark. Compiled, standard axioms.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a9c801a7beb1&quot;,
+        &quot;ts&quot;: &quot;d468ebae1d90&quot;,
+        &quot;lean&quot;: &quot;4d8d0f9ff840&quot;,
+        &quot;lean_statement&quot;: &quot;d26d84e4a728&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-r4-vol3left-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T17:26:58.092Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a6bcf15db406a966307d53340be9ac4df40af402&quot;,
+      &quot;evidence&quot;: &quot;Lean mi_sw_cartan_weight_split (mi-sw-abelianisation-cartan.lean:71-75) compiled, axioms propext/Classical.choice/Quot.sound: traceless 2x2 complex M = aH+bE+ +cE- uniquely, and skew-Hermitian M gives Re a=0, c=-conj b; matches item 2 (.md:3-13) and the proof item 2 (-proof.md). Item 1 is the pullback along the assumed trivialisation (stated hypothesis). Fix round 3 changed only the closing pointer (.md:15): SW differential can be the Cartan coefficient only of a complexified sl2(C) connection since A^0 is purely imaginary; correct (holomorphic f dz imaginary on d/dx and d/dy forces f=0), no new claim in the lemma.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;eabd48f2be5c&quot;,
+        &quot;ts&quot;: &quot;604270011742&quot;,
+        &quot;lean&quot;: &quot;4d8d0f9ff840&quot;,
+        &quot;lean_statement&quot;: &quot;d26d84e4a728&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;independent-review-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T17:14:11.205Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2c1a1b1bc7956617875c66370a8ae98d94a50eb9&quot;,
+      &quot;evidence&quot;: &quot;Independent review 2026-12-22 (second pass): hypotheses, conclusion and proof steps match the Lean; requested wording fixes applied.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;38ce3ee23179&quot;,
+        &quot;ts&quot;: &quot;6b8807e18c62&quot;,
+        &quot;lean&quot;: &quot;4d8d0f9ff840&quot;,
+        &quot;lean_statement&quot;: &quot;d26d84e4a728&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;34866b327fc6689f465a94ce46e59f0995ee6d4e&quot;,
+      &quot;evidence&quot;: &quot;Independent reading of the statement, narrative proof and SU2Sphere.connection_split (Connection, ConnectionSmooth, SU2Connection), 2026-12-23: bijection, regularity, gauge rule in matrices, su(2) and the weight split all match.&quot;
+    }
+  ],
   &quot;voice-branch-jargon&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -644,91 +762,6 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T16:29:49.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;d8c74f6949d&quot;,
       &quot;evidence&quot;: &quot;Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands.&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-08&quot;
-      }
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;af92dc6ac618&quot;,
-        &quot;ts&quot;: &quot;a2abf98f4eb5&quot;,
-        &quot;lean&quot;: &quot;a157f80b6513&quot;,
-        &quot;lean_statement&quot;: &quot;7403effca32e&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:qa-refresh-2026-11-21&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-11-21T16:29:49.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;d8c74f6949d&quot;,
-      &quot;evidence&quot;: &quot;Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;49e1722d0baa&quot;,
-        &quot;ts&quot;: &quot;42faa8684adf&quot;,
-        &quot;lean&quot;: &quot;a157f80b6513&quot;,
-        &quot;lean_statement&quot;: &quot;7403effca32e&quot;
-      },
-      &quot;result&quot;: &quot;fail&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:bring-drain-reviewer-2026-12-07&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:00.339Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
-      &quot;severity&quot;: &quot;major&quot;,
-      &quot;evidence&quot;: &quot;disagree: items 1 (bundle triviality) and 2 (unique H,E+- decomposition) not formalised; item 3 is transitivity of two class fields (mi_sw_cartan_reduction.lean:121-149).&quot;,
-      &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain Bring&#39;s surface proofs&#39;, bean qou-lfe3.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;772c0ff5a8bf&quot;,
-        &quot;ts&quot;: &quot;d468ebae1d90&quot;,
-        &quot;lean&quot;: &quot;4d8d0f9ff840&quot;,
-        &quot;lean_statement&quot;: &quot;d26d84e4a728&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:rc-independent-review-rr-left-2026-12-11&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-11T16:30:15.238Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;2f3d54f59759c61894e655fe38d5c046ab894e54&quot;,
-      &quot;evidence&quot;: &quot;Bundle triviality now a hypothesis (md:1). Item 2 = mi_sw_cartan_weight_split (mi-sw-abelianisation-cartan.lean:79): unique a H + b E+ + c E- for traceless M, and for skew-Hermitian M Re a = 0, c = -conj b; proof md explains pointwise. Item 1 is the pullback along a section (prose, definitional). Former item 3 and classification in rem:mi-sw-cartan-seiberg-witten; prf:mi-sw-abelianisation cites the remark. Compiled, standard axioms.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;a9c801a7beb1&quot;,
-        &quot;ts&quot;: &quot;d468ebae1d90&quot;,
-        &quot;lean&quot;: &quot;4d8d0f9ff840&quot;,
-        &quot;lean_statement&quot;: &quot;d26d84e4a728&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:rc-independent-review-r4-vol3left-2026-12-11&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-11T17:26:58.092Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;a6bcf15db406a966307d53340be9ac4df40af402&quot;,
-      &quot;evidence&quot;: &quot;Lean mi_sw_cartan_weight_split (mi-sw-abelianisation-cartan.lean:71-75) compiled, axioms propext/Classical.choice/Quot.sound: traceless 2x2 complex M = aH+bE+ +cE- uniquely, and skew-Hermitian M gives Re a=0, c=-conj b; matches item 2 (.md:3-13) and the proof item 2 (-proof.md). Item 1 is the pullback along the assumed trivialisation (stated hypothesis). Fix round 3 changed only the closing pointer (.md:15): SW differential can be the Cartan coefficient only of a complexified sl2(C) connection since A^0 is purely imaginary; correct (holomorphic f dz imaginary on d/dx and d/dy forces f=0), no new claim in the lemma.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

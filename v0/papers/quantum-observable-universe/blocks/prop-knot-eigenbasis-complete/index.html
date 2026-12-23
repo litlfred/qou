@@ -24,8 +24,7 @@
   "kind": "proposition",
   "title": "Complete decomposition of the tensor tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
-    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
+    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-complete"
@@ -41,7 +40,7 @@
     "knot-invariant",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.tensor_tower_decomposition",
+  "leanRef": "qou:QOU.SchurWeyl.TwoRow.tensor_tower_decomposition",
   "text": "knot-eigenbasis-complete.md",
   "leanSource": "knot-eigenbasis-complete.lean",
   "provenance": "authored"
@@ -78,13 +77,22 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:knot-eigenbasis-complete">en/quantum-observable-universe/#prop:knot-eigenbasis-complete</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Complete decomposition of the tensor tower.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with <code class="language-math math-inline">\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))</code> over a field <code class="language-math math-inline">\Bbbk</code> of characteristic <code class="language-math math-inline">0</code> and <code class="language-math math-inline">V</code> the fundamental representation. Assume <code class="language-math math-inline">q</code> is not a root of unity.</p>
-<p><strong>Semisimplicity.</strong> The Iwahori--Hecke algebra <code class="language-math math-inline">H_n(\Bbbk, q)</code> is semisimple. It acts on <code class="language-math math-inline">V^{\otimes n}</code> through its Temperley--Lieb quotient, <code class="language-math math-inline">H_n(\Bbbk, q) \twoheadrightarrow \mathrm{TL}_n(q) \cong \mathrm{End}_{\mathrm{SU}_q(2)}(V^{\otimes n})</code>, and <code class="language-math math-inline">V^{\otimes n}</code> decomposes completely into irreducible <code class="language-math math-inline">H_n(\Bbbk, q)</code>-modules:</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Complete decomposition of the tensor tower.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with <code class="language-math math-inline">\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))</code> and <code class="language-math math-inline">V</code> the fundamental representation over a commutative ring <code class="language-math math-inline">R</code>, free with basis <code class="language-math math-inline">e_+, e_-</code>, where <code class="language-math math-inline">K e_\pm = q^{\pm 1} e_\pm</code> and <code class="language-math math-inline">E e_- = e_+</code>. Let <code class="language-math math-inline">n \geq 1</code>, and let <code class="language-math math-inline">q \in R</code> be a unit such that <code class="language-math math-inline">q^{2k} - 1</code> is a unit for <code class="language-math math-inline">1 \leq k \leq \max(n, 2)</code>. Over a field, of any characteristic, this holds for all <code class="language-math math-inline">n</code> when <code class="language-math math-inline">q</code> is nonzero and not a root of unity.</p>
+<ol>
+<li><strong>Splitting.</strong> For <code class="language-math math-inline">\lambda \vdash n</code> let <code class="language-math math-inline">S_\lambda</code> be the free <code class="language-math math-inline">R</code>-module on the standard tableaux of shape <code class="language-math math-inline">\lambda</code>, with the seminormal action of the Iwahori--Hecke algebra. These actions give an isomorphism <code class="language-math math-inline">H_n(R, q) \cong \prod_{\lambda \vdash n} \mathrm{End}_R(S_\lambda)</code>.</li>
+<li><strong>The commutant.</strong> <code class="language-math math-inline">H_n(R, q)</code> acts on <code class="language-math math-inline">V^{\otimes n}</code> through its Temperley--Lieb quotient <code class="language-math math-inline">H_n(R, q) \twoheadrightarrow \mathrm{TL}_n(q)</code>, <code class="language-math math-inline">\sigma_i \mapsto q - e_i</code>, and <code class="language-math math-inline">\mathrm{TL}_n(q) \cong \mathrm{End}_{\mathrm{SU}_q(2)}(V^{\otimes n})</code>.</li>
+<li><strong>Decomposition.</strong> As a module over <code class="language-math math-inline">\mathrm{SU}_q(2)</code> and <code class="language-math math-inline">H_n(R, q)</code>,</li>
+</ol>
 <pre><code class="language-math math-display">  V^{\otimes n}
    \cong 
   \bigoplus_{\lambda \vdash n}
-  V_\lambda \otimes S_\lambda.</code></pre>
-<p>Here, <code class="language-math math-inline">\lambda</code> ranges over partitions of <code class="language-math math-inline">n</code> with at most two parts. <code class="language-math math-inline">V_\lambda</code> is the irreducible <code class="language-math math-inline">\mathrm{SU}_q(2)</code>-module of spin <code class="language-math math-inline">j = (\lambda_1 - \lambda_2)/2</code>, and <code class="language-math math-inline">S_\lambda</code> is the irreducible <code class="language-math math-inline">H_n(\Bbbk, q)</code>-module labelled by <code class="language-math math-inline">\lambda</code>.</p>
+  V_\lambda \otimes S_\lambda,</code></pre>
+<p>where <code class="language-math math-inline">\lambda</code> ranges over the partitions of <code class="language-math math-inline">n</code> with at most two parts. For <code class="language-math math-inline">\lambda = (\lambda_1, \lambda_2)</code>, <code class="language-math math-inline">V_\lambda</code> is the submodule of those <code class="language-math math-inline">x \in V^{\otimes n}</code> with <code class="language-math math-inline">\sigma_i x = -q^{-1} x</code> for <code class="language-math math-inline">i = 1, 3, \ldots, 2\lambda_2 - 1</code> and <code class="language-math math-inline">\sigma_i x = q x</code> for <code class="language-math math-inline">i > 2 \lambda_2</code>.</p>
+<ol start="4">
+<li><strong>Spin.</strong> Let <code class="language-math math-inline">j = (\lambda_1 - \lambda_2)/2</code>. <code class="language-math math-inline">V_\lambda</code> is free of rank <code class="language-math math-inline">2j + 1</code>, with a basis <code class="language-math math-inline">v, Fv, \ldots, F^{2j} v</code> such that <code class="language-math math-inline">E v = 0</code> and <code class="language-math math-inline">K F^k v = q^{2j - 2k} F^k v</code>.</li>
+<li><strong>Irreducibility.</strong> Every <code class="language-math math-inline">R</code>-linear endomorphism of <code class="language-math math-inline">V_\lambda</code> is the action of an element of <code class="language-math math-inline">\mathrm{SU}_q(2)</code> that acts as zero on all <code class="language-math math-inline">V_\mu</code> with <code class="language-math math-inline">\mu \neq \lambda</code>. Hence the <code class="language-math math-inline">\mathrm{SU}_q(2)</code>-submodules of <code class="language-math math-inline">V_\lambda</code> are the <code class="language-math math-inline">I V_\lambda</code> for the ideals <code class="language-math math-inline">I</code> of <code class="language-math math-inline">R</code>, and there is no nonzero <code class="language-math math-inline">\mathrm{SU}_q(2)</code>-map <code class="language-math math-inline">V_\lambda \to V_\mu</code> for <code class="language-math math-inline">\mu \neq \lambda</code>. The same holds for the <code class="language-math math-inline">S_\lambda</code> over <code class="language-math math-inline">H_n(R, q)</code>.</li>
+</ol>
+<p>If <code class="language-math math-inline">R</code> is a field, then <code class="language-math math-inline">H_n(R, q)</code> is semisimple, the <code class="language-math math-inline">V_\lambda</code> are irreducible and pairwise non-isomorphic, and so are the <code class="language-math math-inline">S_\lambda</code>.</p>
 <p>A reading of this decomposition as a knot-type eigenbasis is given in <a href="../../../../../en/quantum-observable-universe/#rem:knot-eigenbasis-complete-reading">the knot-type tensor-tower basis remark</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -96,11 +104,11 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:knot-eigenbasis-complete</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Complete decomposition of the tensor tower</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-braid-action-tensor</li><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li></ul></dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-braid-action-tensor</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-complete</dd>
 <dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/wenzl1988</li><li>references/geckpfeiffer2000</li></ul></dd>
 <dt>tags</dt><dd><ul><li>braid-group</li><li>hecke-algebra</li><li>knot-invariant</li><li>schur-weyl</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.QuantumGL.tensor_tower_decomposition</dd>
+<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.TwoRow.tensor_tower_decomposition</dd>
 <dt>text</dt><dd>knot-eigenbasis-complete.md</dd>
 <dt>leanSource</dt><dd>knot-eigenbasis-complete.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

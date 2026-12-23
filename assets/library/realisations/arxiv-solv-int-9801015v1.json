@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 193
+      "line": 195
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.CitedStarTriangle",
@@ -52,7 +52,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 119
+      "line": 121
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.CitedStarTriangle",
@@ -71,7 +71,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 125
+      "line": 127
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.CitedStarTriangle",
@@ -167,7 +167,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     }
    ]
   }

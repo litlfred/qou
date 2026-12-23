@@ -24,10 +24,11 @@
   "kind": "proposition",
   "title": "The lepton ladder's Alexander polynomials from the coloured Burau matrices",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-alexander"
   ],
   "cites": [
-    "references/rolfsen"
+    "references/birman1974"
   ],
   "tags": [
     "generation",
@@ -37,7 +38,7 @@
     "three-braid",
     "two-component-link"
   ],
-  "leanRef": "qou:QOU.BringsSurface.LeptonColouredBurau.tabulated_delta_of_burau",
+  "leanRef": "qou:QOU.BringsSurface.LeptonAlexander.ladder_alexander",
   "text": "lepton-ladder-burau-alexander.md",
   "provenance": "authored"
 }
@@ -73,20 +74,26 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:lepton-ladder-burau-alexander">en/quantum-observable-universe/#prop:lepton-ladder-burau-alexander</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.7.43</span> <strong>The lepton ladder's Alexander polynomials from the coloured Burau matrices.</strong> Colour the three strands of a braid word by the variables <code class="language-math math-inline">t_1, t_2</code>. A positive crossing <code class="language-math math-inline">\sigma_i</code> acts on positions <code class="language-math math-inline">i, i+1</code> by</p>
-<pre><code class="language-math math-display">\begin{pmatrix} 1 - t &#x26; t \\ 1 &#x26; 0 \end{pmatrix},</code></pre>
-<p>where <code class="language-math math-inline">t</code> is the colour of the strand at position <code class="language-math math-inline">i+1</code>. A negative crossing <code class="language-math math-inline">\sigma_i^{-1}</code> acts by</p>
-<pre><code class="language-math math-display">\begin{pmatrix} 0 &#x26; 1 \\ t^{-1} &#x26; 1 - t^{-1} \end{pmatrix},</code></pre>
-<p>where <code class="language-math math-inline">t</code> is the colour of the strand at position <code class="language-math math-inline">i</code>. The product of these matrices along the word is the coloured Burau matrix <code class="language-math math-inline">B(w)</code>. Write <code class="language-math math-inline">M_{00}(w)</code> for the principal minor of <code class="language-math math-inline">I - B(w)</code> obtained by deleting the first row and column.</p>
-<p><strong>Proposition (conditional on hypothesis H5).</strong> <em>For the words <code class="language-math math-inline">e = \sigma_0\sigma_1\sigma_0</code>, <code class="language-math math-inline">\mu = \sigma_0^4\sigma_1^{-1}</code> and <code class="language-math math-inline">\tau = \sigma_0^6\sigma_1^{-1}</code>, colour each strand by its component of the closure, with strand <code class="language-math math-inline">0</code> coloured <code class="language-math math-inline">t_1</code>. Then the colouring closes up, and</em></p>
+<p><span class="fa-block-kind">Proposition II.7.44</span> <strong>The lepton ladder's Alexander polynomials from the coloured Burau matrices.</strong> <a href="../../../../../en/quantum-observable-universe/#thm:closed-braid-alexander">The Alexander polynomial of a closed coloured braid</a> can be read off from one minor of its coloured Burau matrix. This is carried out here for the three lepton words <code class="language-math math-inline">e = \sigma_0\sigma_1\sigma_0</code>, <code class="language-math math-inline">\mu = \sigma_0^4\sigma_1^{-1}</code> and <code class="language-math math-inline">\tau = \sigma_0^6\sigma_1^{-1}</code>, and for all words <code class="language-math math-inline">\sigma_0^{2k}\sigma_1^{-1}</code> with <code class="language-math math-inline">k \ge 0</code>.</p>
+<p>Each closure has two components. Colour each strand by its component, <code class="language-math math-inline">t_1</code> for the component of strand <code class="language-math math-inline">0</code> and <code class="language-math math-inline">t_2</code> for the other one. The colours of the three strands are <code class="language-math math-inline">(t_1, t_2, t_1)</code> for <code class="language-math math-inline">e</code> and <code class="language-math math-inline">(t_1, t_2, t_2)</code> for <code class="language-math math-inline">\sigma_0^{2k}\sigma_1^{-1}</code>, and the word returns them to their places.</p>
+<p><strong>Proposition.</strong> <em>Let <code class="language-math math-inline">M_{00}(w)</code> be the minor of <code class="language-math math-inline">I - B(w)</code> without the first row and column. Over every commutative ring, for units <code class="language-math math-inline">t_1, t_2</code> and <code class="language-math math-inline">k \ge 0</code>,</em></p>
 <pre><code class="language-math math-display">M_{00}(e) = 1 - t_1, \qquad
-M_{00}(\mu) = t_2^{-1}(1 - t_1)(1 + t_1 t_2), \qquad
-M_{00}(\tau) = t_2^{-1}(1 - t_1)\bigl(1 + t_1 t_2 + (t_1 t_2)^2\bigr).</code></pre>
-<p><em>Under H5 the Alexander polynomials of the three closures are</em></p>
-<pre><code class="language-math math-display">\Delta_e = 1, \qquad \Delta_\mu = 1 + t_1 t_2, \qquad \Delta_\tau = 1 + t_1 t_2 + (t_1 t_2)^2.</code></pre>
-<p><strong>H5.</strong> <em>For each of the three closures, <code class="language-math math-inline">M_{00} = u\,(1 - t_1)\,\Delta</code>, with <code class="language-math math-inline">u</code> the monomial shown above.</em> This is Morton's formula for the coloured Burau matrix of a closed braid, specialised to these links; it is cited. The Alexander polynomial is defined only up to a factor <code class="language-math math-inline">\pm t_1^a t_2^b</code>, so fixing <code class="language-math math-inline">u</code> fixes the representative.</p>
-<p><em>Proof.</em> The three minors are products of <code class="language-math math-inline">3 \times 3</code> matrices with entries in <code class="language-math math-inline">\mathbb{Z}[t_1^{\pm 1}, t_2^{\pm 1}]</code>. Given H5, cancel the nonzero factor <code class="language-math math-inline">u\,(1 - t_1)</code> when <code class="language-math math-inline">t_1 \neq 1</code>. <code class="language-math math-inline">\square</code></p>
-<p>These are the Alexander polynomials of the torus links <code class="language-math math-inline">T(2,2)</code>, <code class="language-math math-inline">T(2,4)</code> and <code class="language-math math-inline">T(2,6)</code>, <code class="language-math math-inline">\Delta_{T(2,2k)} = \sum_{j=0}^{k-1}(t_1t_2)^j</code> for <code class="language-math math-inline">k = 1, 2, 3</code> <span class="cite" data-keys="rolfsen">[<a href="../../../../../en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>]</span>. With this result they are computed from the braid words rather than read from a table, and the remaining topological step is the single named hypothesis H5.</p>
+M_{00}\bigl(\sigma_0^{2k}\sigma_1^{-1}\bigr) = t_2^{-1}(1 - t_1)\sum_{j=0}^{k-1}(t_1t_2)^j .</code></pre>
+<p><em>Let <code class="language-math math-inline">A</code> be a domain and <code class="language-math math-inline">t_2 \neq 1</code> a unit of <code class="language-math math-inline">A</code>. Over <code class="language-math math-inline">A[t_1^{\pm1}]</code> the Alexander polynomials of the closures are, up to units,</em></p>
+<pre><code class="language-math math-display">\Delta_e = 1, \qquad
+\Delta_{\sigma_0^{2k}\sigma_1^{-1}} = \sum_{j=0}^{k-1}(t_1t_2)^j .</code></pre>
+<p><em>In particular <code class="language-math math-inline">\Delta_\mu = 1 + t_1t_2</code> and <code class="language-math math-inline">\Delta_\tau = 1 + t_1t_2 + (t_1t_2)^2</code>.</em></p>
+<p>For <code class="language-math math-inline">A = \mathbb{Z}[t_2^{\pm1}]</code> the ring is <code class="language-math math-inline">\mathbb{Z}[t_1^{\pm1}, t_2^{\pm1}]</code>, and the units are the monomials <code class="language-math math-inline">\pm t_1^at_2^b</code>.</p>
+<p><em>Proof.</em> Let <code class="language-math math-inline">e_0, e_1, e_2</code> be the standard basis and <code class="language-math math-inline">S_k = \sum_{j&#x3C;k}(t_1t_2)^j</code>. The rows of <code class="language-math math-inline">B(\sigma_0^{2k}\sigma_1^{-1})</code> are</p>
+<pre><code class="language-math math-display">\begin{aligned}
+r_0 &#x26;= e_2 + \bigl((t_1t_2)^k + (1 - t_1)S_k\bigr)(e_0 - e_2),\\
+r_1 &#x26;= e_2 + (1 - t_1)S_k\,(e_0 - e_2),\\
+r_2 &#x26;= t_2^{-1}e_1 + (1 - t_2^{-1})e_2 .
+\end{aligned}</code></pre>
+<p>This is an induction on <code class="language-math math-inline">k</code>. For <code class="language-math math-inline">k = 0</code> the matrix is that of <code class="language-math math-inline">\sigma_1^{-1}</code>. In front of a word that starts with the colours <code class="language-math math-inline">(t_1, t_2, t_2)</code>, the right-hand letter of <code class="language-math math-inline">\sigma_0\sigma_0</code> acts first. It replaces <code class="language-math math-inline">(r_0, r_1)</code> by <code class="language-math math-inline">\bigl((1 - t_1)r_0 + t_1r_1,\ r_0\bigr)</code>. The left-hand letter then replaces the pair <code class="language-math math-inline">(r_0', r_1')</code> so obtained by <code class="language-math math-inline">\bigl((1 - t_2)r_0' + t_2r_1',\ r_0'\bigr)</code>. The new second row is <code class="language-math math-inline">r_1 + (1 - t_1)(r_0 - r_1)</code>, and the difference of the two rows is multiplied by <code class="language-math math-inline">t_1t_2</code>. Since <code class="language-math math-inline">r_0 - r_1 = (t_1t_2)^k(e_0 - e_2)</code>, this is the claim for <code class="language-math math-inline">k + 1</code>.</p>
+<p>The entries of <code class="language-math math-inline">I - B</code> in the rows and columns <code class="language-math math-inline">1, 2</code> are <code class="language-math math-inline">1</code> and <code class="language-math math-inline">-1 + (1 - t_1)S_k</code> in row <code class="language-math math-inline">1</code>, and <code class="language-math math-inline">-t_2^{-1}</code> and <code class="language-math math-inline">t_2^{-1}</code> in row <code class="language-math math-inline">2</code>. Their determinant is <code class="language-math math-inline">t_2^{-1}(1 - t_1)S_k</code>. For <code class="language-math math-inline">e</code> the product of the three matrices is computed directly.</p>
+<p>Over <code class="language-math math-inline">A[t_1^{\pm1}]</code>, an element is divisible by <code class="language-math math-inline">t_1 - 1</code> exactly when its value at <code class="language-math math-inline">t_1 = 1</code> is <code class="language-math math-inline">0</code>. So <code class="language-math math-inline">t_1 - 1</code> is prime, because <code class="language-math math-inline">A</code> is a domain. It does not divide <code class="language-math math-inline">t_2 - 1</code>, whose value at <code class="language-math math-inline">t_1 = 1</code> is <code class="language-math math-inline">t_2 - 1 \neq 0</code>. The theorem therefore applies with <code class="language-math math-inline">c_a = t_1</code> and <code class="language-math math-inline">c_b = t_2</code>, and <code class="language-math math-inline">M_{00} = (t_1 - 1)\Delta</code>. Cancelling <code class="language-math math-inline">t_1 - 1</code> gives <code class="language-math math-inline">\Delta = -1</code> for <code class="language-math math-inline">e</code> and <code class="language-math math-inline">\Delta = -t_2^{-1}S_k</code> for <code class="language-math math-inline">\sigma_0^{2k}\sigma_1^{-1}</code>. These are <code class="language-math math-inline">1</code> and <code class="language-math math-inline">S_k</code> up to units. <code class="language-math math-inline">\square</code></p>
+<p>The proposition is a statement about the presentation of the group of the closure. By Artin's theorem <span class="cite" data-keys="birman1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/birman1974/">Birman 1974</a>]</span> that group is the fundamental group of the link complement, so these are the two-variable Alexander polynomials of the links. The link itself is the torus link <code class="language-math math-inline">T(2,2k)</code>: Markov moves turn <code class="language-math math-inline">\sigma_0^{2k}\sigma_1^{-1}</code> into <code class="language-math math-inline">\sigma_0^{2k}</code> on two strands, and <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> into <code class="language-math math-inline">\sigma_0^2</code>. These two facts are background and are not part of the proof.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -97,10 +104,10 @@ M_{00}(\tau) = t_2^{-1}(1 - t_1)\bigl(1 + t_1 t_2 + (t_1 t_2)^2\bigr).</code></p
 <dt>label</dt><dd>prop:lepton-ladder-burau-alexander</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The lepton ladder's Alexander polynomials from the coloured Burau matrices</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary</dd>
-<dt>cites</dt><dd>references/rolfsen</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary</li><li>papers/quantum-observable-universe/blocks/thm-closed-braid-alexander</li></ul></dd>
+<dt>cites</dt><dd>references/birman1974</dd>
 <dt>tags</dt><dd><ul><li>generation</li><li>leptons</li><li>alexander-polynomial</li><li>burau</li><li>three-braid</li><li>two-component-link</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BringsSurface.LeptonColouredBurau.tabulated_delta_of_burau</dd>
+<dt>leanRef</dt><dd>qou:QOU.BringsSurface.LeptonAlexander.ladder_alexander</dd>
 <dt>text</dt><dd>lepton-ladder-burau-alexander.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

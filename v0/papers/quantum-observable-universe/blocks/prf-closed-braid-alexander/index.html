@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:closed-braid-alexander</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-closed-braid-alexander",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:closed-braid-alexander",
+  "kind": "proof",
+  "title": "Proof of Morton's formula for a closed coloured braid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-alexander"
+  ],
+  "text": "closed-braid-alexander-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-closed-braid-alexander/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:closed-braid-alexander</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-closed-braid-alexander</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:closed-braid-alexander">en/quantum-observable-universe/#prf:closed-braid-alexander</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Morton's formula for a closed coloured braid.</strong> The Alexander matrix satisfies one linear relation between its columns and one between its rows. They leave only one minor to know, up to the factors <code class="language-math math-inline">c_j - 1</code>. The Burau matrix is the Alexander matrix after a diagonal change of basis, and this gives Morton's formula.</p>
+<p><em>The two relations.</em> The rule <code class="language-math math-inline">\partial(uv) = \partial u + \chi(u)\,\partial v</code>, with <code class="language-math math-inline">\chi</code> the character <code class="language-math math-inline">x_i \mapsto c_i</code>, gives by induction on words <code class="language-math math-inline">\sum_j \frac{\partial u}{\partial x_j}(c_j - 1) = \chi(u) - 1</code> for every <code class="language-math math-inline">u</code> in the free group. The colours close up, so <code class="language-math math-inline">\chi(T_i) = c_i</code>, and the row <code class="language-math math-inline">A_i</code> satisfies</p>
+<pre><code class="language-math math-display">  \sum_j A_{ij}(c_j - 1) = (c_i - 1) - (c_i - 1) = 0.</code></pre>
+<p>Each letter preserves the product of the tuple, so <code class="language-math math-inline">T_0T_1\cdots T_n = x_0x_1\cdots x_n</code>. Taking derivatives of both sides gives <code class="language-math math-inline">\sum_k p_k A_k = 0</code> with the units <code class="language-math math-inline">p_k = c_0c_1\cdots c_{k-1}</code>.</p>
+<p><em>Columns.</em> Put <code class="language-math math-inline">a_j = c_j - 1</code> and let <code class="language-math math-inline">f(x) = \sum_j x_ja_j</code>. First, <code class="language-math math-inline">n + 1</code> vectors <code class="language-math math-inline">u_0, \dots, u_n</code> in the kernel of <code class="language-math math-inline">f</code> have determinant <code class="language-math math-inline">0</code> when some <code class="language-math math-inline">a_l</code> is no zero divisor. Indeed, the map <code class="language-math math-inline">L(x) = a_lx - f(x)e_l</code> kills <code class="language-math math-inline">e_l</code>, so <code class="language-math math-inline">\det L = 0</code>. It multiplies each <code class="language-math math-inline">u_i</code> by <code class="language-math math-inline">a_l</code>, so <code class="language-math math-inline">a_l^{\,n+1}\det(u_0, \dots, u_n) = \det L \cdot \det(u_0, \dots, u_n) = 0</code>. Next, <code class="language-math math-inline">m_j</code> is the determinant with rows <code class="language-math math-inline">e_j, A_1, \dots, A_n</code>. The vector <code class="language-math math-inline">a_ke_j - a_je_k</code> is in the kernel of <code class="language-math math-inline">f</code>, and so are the rows of <code class="language-math math-inline">A</code>. Hence</p>
+<pre><code class="language-math math-display">  a_km_j = a_jm_k \qquad\text{for all } j, k.</code></pre>
+<p><em>Part 1.</em> By this identity <code class="language-math math-inline">a_am_b = a_bm_a</code>, so <code class="language-math math-inline">a_a</code> divides <code class="language-math math-inline">a_bm_a</code>. By the hypothesis <code class="language-math math-inline">m_a = a_a\Delta</code> for some <code class="language-math math-inline">\Delta</code>. Then <code class="language-math math-inline">a_am_j = a_jm_a = a_a a_j\Delta</code>, and <code class="language-math math-inline">a_a</code> can be cancelled, so <code class="language-math math-inline">m_j = a_j\Delta</code>. The case <code class="language-math math-inline">j = a</code> shows that <code class="language-math math-inline">\Delta</code> is unique.</p>
+<p><em>Part 2.</em> The relation between the rows expresses <code class="language-math math-inline">A_0</code> by <code class="language-math math-inline">A_1, \dots, A_n</code>, because <code class="language-math math-inline">p_0</code> is a unit. So any <code class="language-math math-inline">n</code> rows of <code class="language-math math-inline">A</code> are combinations of <code class="language-math math-inline">A_1, \dots, A_n</code>, and their minor without column <code class="language-math math-inline">j</code> is <code class="language-math math-inline">r\,m_j</code>, where <code class="language-math math-inline">r</code> is the determinant of the coefficients. So <code class="language-math math-inline">E_1</code> is generated by <code class="language-math math-inline">m_0, \dots, m_n</code>, that is, by the elements <code class="language-math math-inline">a_j\Delta</code>.</p>
+<p><em>Part 3.</em> The key is the identity</p>
+<pre><code class="language-math math-display">  \frac{\partial T_k}{\partial x_j}\,(1 - c_j) = (1 - c_k)\,B(w)_{kj}.</code></pre>
+<p>Here the colours are those before <code class="language-math math-inline">w</code> in the factor <code class="language-math math-inline">1 - c_k</code> and those after <code class="language-math math-inline">w</code> in the factor <code class="language-math math-inline">1 - c_j</code>, so that the identity also makes sense for a word that does not close up. It is proved by induction on the word. For the empty word both sides are <code class="language-math math-inline">(1 - c_k)\delta_{kj}</code>. For a letter <code class="language-math math-inline">\sigma_i</code> in front of <code class="language-math math-inline">w'</code>, let <code class="language-math math-inline">Y</code> be the tuple of <code class="language-math math-inline">w'</code>, with rows <code class="language-math math-inline">V_k</code> of <code class="language-math math-inline">B(w')</code>, and let <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code> be the colours at <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code> before the letter. After the letter they are exchanged, so <code class="language-math math-inline">\chi(Y_i) = t</code> and <code class="language-math math-inline">\chi(Y_{i+1}) = s</code>. The derivative of <code class="language-math math-inline">Y_iY_{i+1}Y_i^{-1}</code> is <code class="language-math math-inline">(1 - s)\,\partial Y_i + t\,\partial Y_{i+1}</code>. After the change of basis it becomes</p>
+<pre><code class="language-math math-display">  (1 - s)(1 - t)V_i + t(1 - s)V_{i+1} = (1 - s)\bigl((1 - t)V_i + tV_{i+1}\bigr),</code></pre>
+<p>which is <code class="language-math math-inline">1 - s</code> times the row that the Burau matrix of <code class="language-math math-inline">\sigma_i</code> produces. The entry at <code class="language-math math-inline">i + 1</code> is <code class="language-math math-inline">Y_i</code>, with <code class="language-math math-inline">(1 - t)V_i</code>. The letter <code class="language-math math-inline">\sigma_i^{-1}</code> is the same computation with <code class="language-math math-inline">Y_{i+1}^{-1}Y_iY_{i+1}</code>.</p>
+<p>For a word that closes up, let <code class="language-math math-inline">D</code> be the diagonal matrix with entries <code class="language-math math-inline">1 - c_j</code>. The identity says <code class="language-math math-inline">AD = D(I - B(w))</code>. Replace row <code class="language-math math-inline">0</code> of <code class="language-math math-inline">A</code> and of <code class="language-math math-inline">I - B(w)</code> by <code class="language-math math-inline">e_0</code>; the relation still holds. Taking determinants gives <code class="language-math math-inline">m_0\det D = \det D\cdot M_{00}</code>. The element <code class="language-math math-inline">\det D = \prod_j(1 - c_j)</code> is no zero divisor, so <code class="language-math math-inline">M_{00} = m_0</code>. This step uses no other condition on the colours. Under the condition of part 1, <code class="language-math math-inline">m_0 = (c_0 - 1)\Delta</code>.</p>
+<p><em>Part 4.</em> By part 2, <code class="language-math math-inline">\Delta</code> divides every element of <code class="language-math math-inline">E_1</code>. Let <code class="language-math math-inline">d</code> divide every element of <code class="language-math math-inline">E_1</code>. Then <code class="language-math math-inline">d</code> divides <code class="language-math math-inline">a_a\Delta</code> and <code class="language-math math-inline">a_b\Delta</code>. Write <code class="language-math math-inline">a_a\Delta = de</code>. The prime <code class="language-math math-inline">a_a</code> divides <code class="language-math math-inline">d</code> or <code class="language-math math-inline">e</code>. If it divides <code class="language-math math-inline">e</code>, cancel it, and <code class="language-math math-inline">d</code> divides <code class="language-math math-inline">\Delta</code>. If <code class="language-math math-inline">d = a_ad'</code>, then <code class="language-math math-inline">\Delta = d'e</code>. When <code class="language-math math-inline">d' = 0</code> this gives <code class="language-math math-inline">\Delta = 0</code>, and <code class="language-math math-inline">d</code> divides <code class="language-math math-inline">\Delta</code>. Otherwise <code class="language-math math-inline">a_b\Delta = df</code> becomes <code class="language-math math-inline">a_be = a_af</code> after cancelling <code class="language-math math-inline">d'</code>. The prime <code class="language-math math-inline">a_a</code> does not divide <code class="language-math math-inline">a_b</code>, so it divides <code class="language-math math-inline">e</code>, and <code class="language-math math-inline">d = a_ad'</code> divides <code class="language-math math-inline">d'e = \Delta</code>. So <code class="language-math math-inline">\Delta</code> is a greatest common divisor of <code class="language-math math-inline">E_1</code>, and in a domain the greatest common divisors are the elements <code class="language-math math-inline">u\Delta</code> with <code class="language-math math-inline">u</code> a unit. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/closed-braid-alexander-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/closed-braid-alexander-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:closed-braid-alexander</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Morton's formula for a closed coloured braid</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-closed-braid-alexander</dd>
+<dt>text</dt><dd>closed-braid-alexander-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

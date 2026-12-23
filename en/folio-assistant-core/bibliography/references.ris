@@ -16477,6 +16477,22 @@ EP  - 457
 ER  - 
 
 TY  - JOUR
+ID  - frigerio-moraschini2021
+AU  - Frigerio, Roberto
+AU  - Moraschini, Marco
+TI  - Ideal simplicial volume of manifolds with boundary
+T2  - International Mathematics Research Notices
+PY  - 2021
+DA  - 2021
+VL  - 2021
+IS  - 7
+SP  - 5214
+EP  - 5260
+DO  - 10.1093/imrn/rny302
+UR  - https://arxiv.org/abs/1802.05223
+ER  - 
+
+TY  - JOUR
 ID  - fritzsch-xing2000
 AU  - Fritzsch, H.
 AU  - Xing, Z.-Z.
@@ -31633,6 +31649,20 @@ IS  - 1
 SP  - 107
 EP  - 109
 DO  - 10.1017/S0305004100063982
+ER  - 
+
+TY  - CHAP
+ID  - morton1999
+AU  - Morton, Hugh R.
+TI  - The multivariable Alexander polynomial for a closed braid
+T2  - Low-Dimensional Topology (Funchal, 1998)
+PY  - 1999
+DA  - 1999
+PB  - American Mathematical Society
+VL  - 233
+SP  - 167
+EP  - 172
+UR  - https://arxiv.org/abs/math/9803138
 ER  - 
 
 TY  - JOUR

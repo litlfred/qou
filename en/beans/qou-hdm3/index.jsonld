@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hdm3",
+  "dcterms:title": "Hadji-Morton 2009, Corollary 1.3: the idempotent of the single row",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-23T19:38:17Z",
+  "dcterms:modified": "2026-12-23T19:38:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hdm3--hadji-morton-2009-corollary-1-3.md"
+  },
+  "dcterms:description": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-math-0408078v2#corollary:1.3. `corollary_1_3` in `BraidKnotOctonion/HadjiMortonIdempotent.lean`. Theorems 3.1, 3.4, 3.5 of the same paper need the Homfly skein of the annulus, which Lean does not have yet; not claimed."
+}

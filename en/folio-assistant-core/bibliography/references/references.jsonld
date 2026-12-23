@@ -16647,6 +16647,25 @@
       "bibo:pages": "435-457"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/frigerio-moraschini2021",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Ideal simplicial volume of manifolds with boundary",
+      "dcterms:creator": [
+        "Frigerio, Roberto",
+        "Moraschini, Marco"
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:isPartOf": "International Mathematics Research Notices",
+      "bibo:volume": "2021",
+      "bibo:issue": "7",
+      "bibo:pages": "5214-5260",
+      "bibo:doi": "10.1093/imrn/rny302",
+      "dcterms:identifier": "https://arxiv.org/abs/1802.05223"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/fritzsch-xing2000",
       "@type": [
         "fabio:Work",
@@ -32402,6 +32421,23 @@
       "bibo:issue": "1",
       "bibo:pages": "107-109",
       "bibo:doi": "10.1017/S0305004100063982"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/morton1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "The multivariable Alexander polynomial for a closed braid",
+      "dcterms:creator": [
+        "Morton, Hugh R."
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Low-Dimensional Topology (Funchal, 1998)",
+      "bibo:volume": "233",
+      "bibo:pages": "167-172",
+      "dcterms:identifier": "https://arxiv.org/abs/math/9803138"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/morton-2001-skein-murphy",

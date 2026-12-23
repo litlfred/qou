@@ -495,6 +495,23 @@
       &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
       &quot;evidence&quot;: &quot;QOU.Braiding.knot_eigenbasis_complete (braids-and-knots/knot-eigenbasis-complete.lean:353) takes &#39;kec : KnotEigenbasisData q qi n&#39; whose fields are the conclusions: SchurWeylDecomposition.complete &#39;: forall v : tensorPower, exists mu ... summand_embed mu h w s = v&#39; (tensorPower, V_irrep, S_irrep are arbitrary Type* fields, not V^{\\otimes n} or Hecke modules), AlexanderSurjectivity.surjective over arbitrary Link/Braid types, and &#39;summands_detected : forall mu in decomp.partitions, exists beta, trBlock mu (braid_rep beta) != 0&#39;. The theorem just composes complete with summands_detected. Semisimplicity, q-Schur-Weyl / TL factorisation, the two-row restriction, Alexander&#39;s theorem, nonvanishing of y_lambda and the direct-limit spanning (items 1-3) are all assumed, not proved. Hypotheses assume the conclusion: vacuous. (two_strand_decomposition / two_strand_blocks_detected at n=2 over R are genuine but are a special case.)&quot;,
       &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain braids-and-knots proofs&#39;, bean qou-kmab.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d752de933455&quot;,
+        &quot;ts&quot;: &quot;64e832ff18d3&quot;,
+        &quot;lean&quot;: &quot;be745fb1b39f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:cited-results-in-lean&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-23T14:59:44.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;90f5ac42b8ee2bd29b99be91212a5b15c0e6347c&quot;,
+      &quot;evidence&quot;: &quot;Read statement, narrative proof and BraidKnotOctonion/TwoRowMultiplicity.lean, TensorTowerRing.lean, TemperleyLiebFaithfulRing.lean, TensorTowerComplete.lean side by side.&quot;,
+      &quot;notes&quot;: &quot;Reviewed by the agent that edited the block. TwoRow.tensor_tower_decomposition: commutative ring, q and q^(2k) - 1 units for 1 &lt;= k &lt;= max(n, 2). Item 1 repAll_bijective; item 2 heckeToTL_surjective, tlEquivCommutant, tlAct_heckeToTL, heckeToTL_sigma; item 3 exists_isotypic, mult_eq_bot, cupSpace; item 4 exists_weight_basis; item 5 exists_act_mult, mult_simple, mult_hom_eq_zero, seminormal_simple, seminormal_hom_eq_zero. Proof text follows range_E_cupTab, coord_mem, E_fVec_succ, isUnit_fVec, topProj_fVec, exists_coeff, tlAct_injective. The closing field paragraph is the case of ideals 0 and R (isSemisimpleRing_of_separated).&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

@@ -118,7 +118,7 @@
    "claim": "arxiv-1107.5588v2#equation:49",
    "kind": "equation",
    "number": "49",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -138,6 +138,25 @@
       "text": "Goncharov–Kenyon eq. (49): `α = bc/(a+b+c)`, `β = ac/(a+b+c)`, `γ = ab/(a+b+c)`."
      },
      "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.gk_49_eq_kennelly",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 74
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.gk_49_eq_kennelly",
+     "description": {
+      "layer": "L2",
+      "text": "**Linkage.** Goncharov–Kenyon's (49) is Lam–Pylyavskyy's (Kennelly's) Y→Δ map."
+     },
+     "usedBy": []
     }
    ]
   },
@@ -155,7 +174,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 237
+      "line": 239
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.CitedStarTriangle",
@@ -904,22 +923,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/QCalculus"
     }
    ]
   }

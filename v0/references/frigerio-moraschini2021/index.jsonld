@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/frigerio-moraschini2021",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Ideal simplicial volume of manifolds with boundary",
+  "dcterms:creator": [
+    "Frigerio, Roberto",
+    "Moraschini, Marco"
+  ],
+  "dcterms:issued": "2021",
+  "dcterms:isPartOf": "International Mathematics Research Notices",
+  "bibo:volume": "2021",
+  "bibo:issue": "7",
+  "bibo:pages": "5214-5260",
+  "bibo:doi": "10.1093/imrn/rny302",
+  "dcterms:identifier": "https://arxiv.org/abs/1802.05223"
+}

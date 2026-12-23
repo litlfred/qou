@@ -7,7 +7,7 @@
    "claim": "arxiv-math-9906120v3#lemma:3.9",
    "kind": "lemma",
    "number": "3.9",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -25,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**Johansson, Lemma 3.9** (proved as `johanssonLemma39`; the source refers to [Wa] for it)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidsAndKnots.JohanssonBesselEdge.johanssonLemma39",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/JohanssonLemma39/JohanssonLemma39.lean",
+      "line": 26
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39/QOU.BraidsAndKnots.JohanssonBesselEdge.johanssonLemma39",
+     "description": {
+      "layer": "L2",
+      "text": "**Johansson's Lemma 3.9**: the statement `JohanssonLemma39`, with its two parts written out."
      },
      "usedBy": []
     }
@@ -146,7 +165,7 @@
    {
     "claim": "arxiv-math-9906120v3#lemma:3.9",
     "kind": "lemma",
-    "status": "stated",
+    "status": "proved",
     "number": "3.9",
     "pages": "12-27",
     "block": "lem-sec-003-08",
@@ -155,6 +174,11 @@
       "name": "QOU.BraidsAndKnots.JohanssonBesselEdge.JohanssonLemma39",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.JohanssonBesselEdge/QOU.BraidsAndKnots.JohanssonBesselEdge.JohanssonLemma39"
+     },
+     {
+      "name": "QOU.BraidsAndKnots.JohanssonBesselEdge.johanssonLemma39",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39/QOU.BraidsAndKnots.JohanssonBesselEdge.johanssonLemma39"
      }
     ]
    },
@@ -200,7 +224,7 @@
    }
   ],
   "tally": {
-   "stated": 1,
+   "proved": 1,
    "paper-cited": 16
   },
   "notListed": {
@@ -212,22 +236,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }

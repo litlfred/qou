@@ -443,6 +443,22 @@
       &quot;reviewed_sha&quot;: &quot;5276e11dc6d865ed17853685988a2a1ffde29ab4&quot;,
       &quot;evidence&quot;: &quot;Read the statement, the narrative proof and QOU/BraidsAndKnots/PositiveFullTwistCrossingNumber.lean with HomflyDegree.lean and HomflyFullTwist.lean side by side.&quot;,
       &quot;notes&quot;: &quot;Part 1 of positive_fullTwist_least is the general statement (positive w equal in the braid group to alpha times the full twist; every word with the same closure modulo the Markov moves has at least as many strands and letters); part 2 is the torus link case k &gt;= n+1 with length k n; part 3 is T(3,5) with 3 and 10. The proof steps match: homfly_window, homfly_mem, eval_homfly and bottom_not_mem, homfly_top and symTrace_pos, length_sub_le, ascPow_eq_halfTwist_sq. No hypothesis beyond those in the statement; closed braids only, as the statement says.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3f77a1563d54&quot;,
+        &quot;ts&quot;: &quot;e1c1884d34df&quot;,
+        &quot;lean&quot;: &quot;715792106f11&quot;,
+        &quot;lean_statement&quot;: &quot;77a2660e35f4&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;claude-code&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;247d6f156dcb0235d26b994f390647a021c89101&quot;,
+      &quot;evidence&quot;: &quot;Compared with QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal: part 1 is its first clause (all n&#39;, all words w&#39; with the same link type: n+1 &lt;= n&#39;+1 and letters &gt;= letters), part 2 its second and third (every regular projection has finitely many double points, at least w.length; one has exactly w.length), the torus sentence the clause for k &gt;= n+1 with length k*n and full twist, T(3,5) the last clause crossingNumber = 10. IsRegularProj and doublePoints are the diagram and the crossings of the text. No hypothesis beyond beta = alpha Delta^2 with alpha positive.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

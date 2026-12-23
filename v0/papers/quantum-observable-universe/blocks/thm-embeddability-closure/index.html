@@ -30,9 +30,6 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-embeddability-closure"
   ],
-  "cites": [
-    "references/seifert1935"
-  ],
   "tags": [
     "embeddability",
     "genus",
@@ -42,8 +39,8 @@
     "localized-knot",
     "spectral-filter"
   ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.embeddability_closure",
   "text": "embeddability-closure.md",
-  "leanSource": "embeddability-closure.lean",
   "provenance": "authored"
 }
 </script>
@@ -78,8 +75,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-embeddability-closure</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:embeddability-closure">en/quantum-observable-universe/#thm:embeddability-closure</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Theorem I.8.74</span> <strong>Embeddability closure under knot-particle generation.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be the Descartes universe with <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> and fiber genus <code class="language-math math-inline">g(\Sigma_4) = 4</code>. Let <code class="language-math math-inline">K</code> be a knot type that is either a component of a link produced from generators in <code class="language-math math-inline">\mathcal{G}</code> by a finite sequence of Hopf linkings <code class="language-math math-inline">\ell_H</code> and color-tube threadings <code class="language-math math-inline">\ell_c</code>, or one of the Skein descendants <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code> of the knot--particle dictionary. Then the Seifert genus of <code class="language-math math-inline">K</code> satisfies</p>
+<p><span class="fa-block-kind">Theorem I.8.75</span> <strong>Embeddability closure under knot-particle generation.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be the Descartes universe with <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> and fiber genus <code class="language-math math-inline">g(\Sigma_4) = 4</code>. Let <code class="language-math math-inline">K</code> be a knot type that is either a component of a link produced from generators in <code class="language-math math-inline">\mathcal{G}</code> by a finite sequence of Hopf linkings <code class="language-math math-inline">\ell_H</code> and color-tube threadings <code class="language-math math-inline">\ell_c</code>, or one of the Skein descendants <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code> of the knot--particle dictionary. Then the Seifert genus of <code class="language-math math-inline">K</code> satisfies</p>
 <pre><code class="language-math math-display">  g(K) \leq 4.</code></pre>
+<p>A linking, of either kind, takes several links to one link whose components are the components of all of them, each with its knot type unchanged.</p>
 <p>What this bound gives for localized knots and their descent under <code class="language-math math-inline">\tau</code>, under the genus-<code class="language-math math-inline">4</code> spectral filter, is in <a href="../../../../../en/quantum-observable-universe/#rem:embeddability-closure-spectral-filter">the spectral-filter remark</a>.</p>
 <p>Arbitrary Skein crossing changes are excluded: since <code class="language-math math-inline">\mathcal{G}</code> contains the unknot <code class="language-math math-inline">T_{1,0}</code> and every knot has finite unknotting number, crossing changes alone reach every knot type, of unbounded genus.</p>
 </div>
@@ -94,10 +92,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Embeddability closure under knot-particle generation</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li><li>papers/quantum-observable-universe/blocks/rem-embeddability-closure-spectral-filter</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-embeddability-closure</dd>
-<dt>cites</dt><dd>references/seifert1935</dd>
 <dt>tags</dt><dd><ul><li>embeddability</li><li>genus</li><li>torus-knot</li><li>generation</li><li>descent</li><li>localized-knot</li><li>spectral-filter</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MathlibExt.PL.GeomBraid.embeddability_closure</dd>
 <dt>text</dt><dd>embeddability-closure.md</dd>
-<dt>leanSource</dt><dd>embeddability-closure.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
 <p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>

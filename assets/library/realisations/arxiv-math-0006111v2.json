@@ -7,7 +7,7 @@
    "claim": "arxiv-math-0006111v2#theorem:1",
    "kind": "theorem",
    "number": "1",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -36,6 +36,34 @@
        "href": "en/quantum-observable-universe/#conj:q-plancherel-asymptotic-skeleton"
       }
      ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Observations.BianeConcentration.bianeTheorem1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration/MomentsConcentrate.lean",
+      "line": 30
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate/QOU.Observations.BianeConcentration.bianeTheorem1",
+     "description": {
+      "layer": "L2",
+      "text": "**Biane, Theorem 1** (moments concentrate), from Theorem 2."
+     },
+     "usedBy": [
+      {
+       "label": "conj:q-plancherel-asymptotic-skeleton",
+       "title": "Asymptotic skeleton of the q-Plancherel measure $\\\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/observations/q-plancherel-asymptotic-skeleton.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:q-plancherel-asymptotic-skeleton"
+      }
+     ]
     }
    ],
    "pages": "4-4",
@@ -52,7 +80,7 @@
    "claim": "arxiv-math-0006111v2#theorem:2",
    "kind": "theorem",
    "number": "2",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -70,6 +98,25 @@
      "description": {
       "layer": "L2",
       "text": "**Biane, Theorem 2** (characters concentrate) — the bound the corpus actually quotes.\nProved as `bianeTheorem2`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Observations.BianeConcentration.bianeTheorem2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration/CharactersConcentrate.lean",
+      "line": 31
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.Observations.BianeConcentration.CharactersConcentrate",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration.CharactersConcentrate/QOU.Observations.BianeConcentration.bianeTheorem2",
+     "description": {
+      "layer": "L2",
+      "text": "**Biane, Theorem 2** (characters concentrate)."
      },
      "usedBy": []
     }
@@ -90,7 +137,7 @@
    {
     "claim": "arxiv-math-0006111v2#theorem:1",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "1",
     "pages": "4-4",
     "block": "thm-page-004-01",
@@ -99,6 +146,11 @@
       "name": "QOU.Observations.BianeConcentration.BianeTheorem1",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration/QOU.Observations.BianeConcentration.BianeTheorem1"
+     },
+     {
+      "name": "QOU.Observations.BianeConcentration.bianeTheorem1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate/QOU.Observations.BianeConcentration.bianeTheorem1"
      }
     ]
    },
@@ -113,7 +165,7 @@
    {
     "claim": "arxiv-math-0006111v2#theorem:2",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "2",
     "pages": "4-4",
     "block": "thm-page-004-03",
@@ -122,13 +174,18 @@
       "name": "QOU.Observations.BianeConcentration.BianeTheorem2",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration/QOU.Observations.BianeConcentration.BianeTheorem2"
+     },
+     {
+      "name": "QOU.Observations.BianeConcentration.bianeTheorem2",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration.CharactersConcentrate/QOU.Observations.BianeConcentration.bianeTheorem2"
      }
     ]
    },
    {
     "claim": "arxiv-math-0006111v2#theorem:1",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "1",
     "pages": "7-7",
     "block": "thm-page-007-01",
@@ -137,6 +194,11 @@
       "name": "QOU.Observations.BianeConcentration.BianeTheorem1",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration/QOU.Observations.BianeConcentration.BianeTheorem1"
+     },
+     {
+      "name": "QOU.Observations.BianeConcentration.bianeTheorem1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate/QOU.Observations.BianeConcentration.bianeTheorem1"
      }
     ]
    },
@@ -150,7 +212,7 @@
    }
   ],
   "tally": {
-   "stated": 3,
+   "proved": 3,
    "none": 2
   },
   "notListed": {
@@ -162,7 +224,7 @@
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/observations"
     }
    ]
   }

@@ -22,8 +22,10 @@
   ],
   "label": "prop:box-braid-irreducibility",
   "kind": "proposition",
-  "title": "Positive closed braids with a full twist are minimal; the $T_{3,5}$ box braid",
+  "title": "Positive closed braids with a full twist are minimal diagrams; the $T_{3,5}$ box braid",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-polygonal-link-type",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem",
     "papers/quantum-observable-universe/blocks/rem-virtual-particles-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/ex-photon-wavefront"
   ],
@@ -42,7 +44,7 @@
     "photon",
     "virtual-particles"
   ],
-  "leanRef": "qou:QOU.LinkCarrier.positive_fullTwist_least",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal",
   "text": "box-braid-irreducibility.md",
   "provenance": "authored"
 }
@@ -78,9 +80,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-box-braid-irreducibility</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:box-braid-irreducibility">en/quantum-observable-universe/#prop:box-braid-irreducibility</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.12.11</span> <strong>Positive closed braids with a full twist are minimal; the <code class="language-math math-inline">T_{3,5}</code> box braid.</strong> <em>Let <code class="language-math math-inline">\beta</code> be a positive braid on <code class="language-math math-inline">n + 1</code> strands with <code class="language-math math-inline">c</code> crossings that contains the full twist: <code class="language-math math-inline">\beta = \alpha\,\Delta^2</code> with <code class="language-math math-inline">\alpha</code> positive. Then every braid whose closure is the closure of <code class="language-math math-inline">\beta</code> has at least <code class="language-math math-inline">n + 1</code> strands, and every word for it has at least <code class="language-math math-inline">c</code> crossings.</em></p>
-<p><em>In particular, for <code class="language-math math-inline">k \ge n + 1</code> the braid <code class="language-math math-inline">(\sigma_0\sigma_1\cdots\sigma_{n-1})^k</code>, whose closure is the torus link <code class="language-math math-inline">T_{n+1,k}</code>, has the fewest strands, <code class="language-math math-inline">n + 1</code>, and the fewest crossings, <code class="language-math math-inline">n k</code>, among all closed braids that represent this link. For <code class="language-math math-inline">T_{3,5}</code> the numbers are <code class="language-math math-inline">3</code> strands and <code class="language-math math-inline">10</code> crossings, attained by <code class="language-math math-inline">(\sigma_0\sigma_1)^5 \in B_3</code>.</em></p>
-<p>Here two braids have the same closure when they are related by conjugation and by adding or removing a strand with one crossing. The reading of <code class="language-math math-inline">T_{3,5}</code> as the box braid of the process <code class="language-math math-inline">\gamma\gamma \to \nu\nu^{\sigma}</code>, and what that reading would imply for the process, are set out in the <a href="../../../../../en/quantum-observable-universe/#rem:box-braid-irreducibility-interpretation">box-braid remark</a>.</p>
+<p><span class="fa-block-kind">Proposition II.12.11</span> <strong>Positive closed braids with a full twist are minimal diagrams; the <code class="language-math math-inline">T_{3,5}</code> box braid.</strong> <em>Let <code class="language-math math-inline">\beta</code> be a positive braid on <code class="language-math math-inline">n + 1</code> strands with <code class="language-math math-inline">c</code> crossings that contains the full twist: <code class="language-math math-inline">\beta = \alpha\,\Delta^2</code> with <code class="language-math math-inline">\alpha</code> positive. Let <code class="language-math math-inline">K</code> be the <a href="../../../../../en/quantum-observable-universe/#def:polygonal-link-type">link type</a> of its closure.</em></p>
+<ol>
+<li><em>Every braid whose closure has type <code class="language-math math-inline">K</code> has at least <code class="language-math math-inline">n + 1</code> strands, and every word for it has at least <code class="language-math math-inline">c</code> crossings.</em></li>
+<li><em>Every diagram of <code class="language-math math-inline">K</code> has at least <code class="language-math math-inline">c</code> crossings, and some diagram has exactly <code class="language-math math-inline">c</code>. So the crossing number of <code class="language-math math-inline">K</code> is <code class="language-math math-inline">c</code>.</em></li>
+</ol>
+<p><em>In particular, for <code class="language-math math-inline">k \ge n + 1</code> this holds for the braid <code class="language-math math-inline">(\sigma_0\sigma_1\cdots\sigma_{n-1})^k</code>, whose closure is the torus link <code class="language-math math-inline">T_{n+1,k}</code>: the least number of strands is <code class="language-math math-inline">n + 1</code> and the crossing number is <code class="language-math math-inline">n k</code>. For <code class="language-math math-inline">T_{3,5}</code> the numbers are <code class="language-math math-inline">3</code> strands and <code class="language-math math-inline">10</code> crossings, attained by <code class="language-math math-inline">(\sigma_0\sigma_1)^5 \in B_3</code>.</em></p>
+<p>Here a diagram of <code class="language-math math-inline">K</code> is a regular projection to the plane of a link of type <code class="language-math math-inline">K</code>: at most two points of the link lie over any point of the plane, and no vertex lies over another point of the link. Its crossings are the points of the plane with two points of the link over them. The reading of <code class="language-math math-inline">T_{3,5}</code> as the box braid of the process <code class="language-math math-inline">\gamma\gamma \to \nu\nu^{\sigma}</code>, and what that reading would imply for the process, are set out in the <a href="../../../../../en/quantum-observable-universe/#rem:box-braid-irreducibility-interpretation">box-braid remark</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -90,11 +96,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:box-braid-irreducibility</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Positive closed braids with a full twist are minimal; the $T_{3,5}$ box braid</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-virtual-particles-exceptional-divisor</li><li>papers/quantum-observable-universe/blocks/ex-photon-wavefront</li></ul></dd>
+<dt>title</dt><dd>Positive closed braids with a full twist are minimal diagrams; the $T_{3,5}$ box braid</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-polygonal-link-type</li><li>papers/quantum-observable-universe/blocks/prop-markov-theorem</li><li>papers/quantum-observable-universe/blocks/rem-virtual-particles-exceptional-divisor</li><li>papers/quantum-observable-universe/blocks/ex-photon-wavefront</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/franks1987</li><li>references/morton1986</li></ul></dd>
 <dt>tags</dt><dd><ul><li>neutrino</li><li>stability</li><li>box-diagram</li><li>groebner-basis</li><li>irreducibility</li><li>skein-relation</li><li>weak-force</li><li>photon</li><li>virtual-particles</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.LinkCarrier.positive_fullTwist_least</dd>
+<dt>leanRef</dt><dd>qou:QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal</dd>
 <dt>text</dt><dd>box-braid-irreducibility.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

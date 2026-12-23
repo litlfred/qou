@@ -38,7 +38,7 @@
     "braid-group",
     "lusztig"
   ],
-  "leanRef": "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig",
+  "leanRef": "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_is_lusztig",
   "text": "quantum-weyl-colour-swap-is-lusztig.md",
   "provenance": "authored"
 }
@@ -76,8 +76,8 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition</span> <strong>The explicit colour swap is Lusztig's quantum Weyl element.</strong> <em>Let <code class="language-math math-inline">T</code> be the map of <code class="language-math math-inline">V^{\otimes 3}</code>, <code class="language-math math-inline">V = K^3</code>, given by the table in <a href="../../../../../en/quantum-observable-universe/#prop:quantum-weyl-colour-swap">the explicit colour swap</a>. Then <code class="language-math math-inline">T</code> is the action on <code class="language-math math-inline">V^{\otimes 3}</code>, through the iterated coproduct of <code class="language-math math-inline">U_q(\mathfrak{gl}_3)</code>, of Lusztig's quantum Weyl element for the simple root exchanging colours <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code> <span class="cite" data-keys="lusztig1993">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lusztig1993/">Lusztig 1993</a>]</span>, given on a vector <code class="language-math math-inline">v</code> of weight <code class="language-math math-inline">n</code> under the simple coroot by</em></p>
 <pre><code class="language-math math-display">  T v = \sum_{a - b + c = -n} (-1)^{b} q^{\,b - ac} E^{(a)} F^{(b)} E^{(c)} v .</code></pre>
-<p><em>Here <code class="language-math math-inline">E^{(a)}</code> and <code class="language-math math-inline">F^{(b)}</code> are the divided powers of Lusztig's integral form over <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>, whose action on <code class="language-math math-inline">V^{\otimes 3}</code> has entries in <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>, specialised to <code class="language-math math-inline">K</code>; the identity holds for every unit <code class="language-math math-inline">q</code> of any commutative ring <code class="language-math math-inline">K</code>. (Formalised: the identity for the explicit matrices <code class="language-math math-inline">E^{(a)}, F^{(b)}</code> with <code class="language-math math-inline">[a]_q!\,E^{(a)} = E^a</code> and <code class="language-math math-inline">[b]_q!\,F^{(b)} = F^b</code>; that these matrices are the specialisations of the integral-form divided powers is the standard step recorded in the proof and not formalised, and so is the weight argument that discards the terms with <code class="language-math math-inline">a</code>, <code class="language-math math-inline">b</code> or <code class="language-math math-inline">c \ge 4</code>.)</em></p>
-<p>On <code class="language-math math-inline">V</code> itself the same formula gives <code class="language-math math-inline">e_0 \mapsto -q\,e_1</code>, <code class="language-math math-inline">e_1 \mapsto e_0</code> and <code class="language-math math-inline">e_2 \mapsto e_2</code>, the corrected swap (checked by hand in the proof, not formalised).</p>
+<p><em>Here <code class="language-math math-inline">E^{(a)}</code> and <code class="language-math math-inline">F^{(b)}</code> are the divided powers of Lusztig's integral form over <code class="language-math math-inline">\mathbb{Z}[v, v^{-1}]</code>, specialised at <code class="language-math math-inline">v = q</code>. On the lattice <code class="language-math math-inline">\mathbb{Z}[v, v^{-1}]^{27}</code> the divided power <code class="language-math math-inline">E^{(a)}</code> is the unique operator with <code class="language-math math-inline">[a]_v!\,E^{(a)} = E^a</code>, and on <code class="language-math math-inline">V^{\otimes 3}</code> it is the unique <code class="language-math math-inline">K</code>-linear operator that agrees with it on the image of the lattice; the same holds for <code class="language-math math-inline">F^{(b)}</code>. The sum runs over all <code class="language-math math-inline">a, b, c \ge 0</code> and is finite, because the divided powers of index at least <code class="language-math math-inline">4</code> are zero. The identity holds for every unit <code class="language-math math-inline">q</code> of any commutative ring <code class="language-math math-inline">K</code>.</em></p>
+<p><em>On <code class="language-math math-inline">V</code> itself the same formula is the corrected swap <code class="language-math math-inline">e_0 \mapsto -q\,e_1</code>, <code class="language-math math-inline">e_1 \mapsto e_0</code>, <code class="language-math math-inline">e_2 \mapsto e_2</code>.</em></p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -92,7 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-quantum-weyl-colour-swap-is-lusztig</dd>
 <dt>cites</dt><dd>references/lusztig1993</dd>
 <dt>tags</dt><dd><ul><li>colour</li><li>quantum-group</li><li>braid-group</li><li>lusztig</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig</dd>
+<dt>leanRef</dt><dd>qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_is_lusztig</dd>
 <dt>text</dt><dd>quantum-weyl-colour-swap-is-lusztig.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

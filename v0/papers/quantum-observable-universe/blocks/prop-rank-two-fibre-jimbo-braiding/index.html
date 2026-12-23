@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:rank-two-fibre-jimbo-braiding</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-rank-two-fibre-jimbo-braiding",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:rank-two-fibre-jimbo-braiding",
+  "kind": "proposition",
+  "title": "The tensor square of the rank-two fibre: Jimbo's braiding and the quantum adjoint",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-spin-labels"
+  ],
+  "cites": [
+    "references/kassel1995"
+  ],
+  "tags": [
+    "quantum-group",
+    "su2",
+    "braiding",
+    "temperley-lieb",
+    "adjoint-representation"
+  ],
+  "leanRef": "qou:MathlibExt.UqRankTwoFibre.rank_two_fibre",
+  "text": "rank-two-fibre-jimbo-braiding.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-rank-two-fibre-jimbo-braiding/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:rank-two-fibre-jimbo-braiding</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-rank-two-fibre-jimbo-braiding</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:rank-two-fibre-jimbo-braiding">en/quantum-observable-universe/#prop:rank-two-fibre-jimbo-braiding</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.7.21</span> <strong>The tensor square of the rank-two fibre: Jimbo's braiding and the quantum adjoint.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R^{\times}</code> and <code class="language-math math-inline">[2]_q = q + q^{-1}</code>. Let <code class="language-math math-inline">V = R^2</code> be the two-dimensional module of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{sl}_2)</code>: <code class="language-math math-inline">E e_1 = e_0</code>, <code class="language-math math-inline">F e_0 = e_1</code>, <code class="language-math math-inline">E e_0 = F e_1 = 0</code>, <code class="language-math math-inline">K = \mathrm{diag}(q, q^{-1})</code>. Let <code class="language-math math-inline">V \otimes V</code> carry the coproduct <code class="language-math math-inline">\Delta E = E \otimes 1 + K \otimes E</code>, <code class="language-math math-inline">\Delta F = F \otimes K^{-1} + 1 \otimes F</code>, <code class="language-math math-inline">\Delta K = K \otimes K</code>. Write <code class="language-math math-inline">c = e_0 \otimes e_1 - q\, e_1 \otimes e_0</code>, and let <code class="language-math math-inline">\cap \colon V \otimes V \to R</code> be the form with <code class="language-math math-inline">\cap(e_1 \otimes e_0) = 1</code>, <code class="language-math math-inline">\cap(e_0 \otimes e_1) = -q^{-1}</code> and <code class="language-math math-inline">\cap(e_i \otimes e_i) = 0</code>. Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">\cap</code> and <code class="language-math math-inline">c</code> are invariant, and <code class="language-math math-inline">\cap(c) = -[2]_q</code>.</em></li>
+<li><em>Suppose <code class="language-math math-inline">[2]_q</code> is not a zero divisor in <code class="language-math math-inline">R</code>. A linear map <code class="language-math math-inline">B</code> of <code class="language-math math-inline">V \otimes V</code> commutes with <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code> exactly when <code class="language-math math-inline">B = a + d\,U</code> with <code class="language-math math-inline">a, d \in R</code>, where <code class="language-math math-inline">U(x) = -\cap(x)\,c</code> is the Temperley–Lieb generator. The only such <code class="language-math math-inline">B</code> that is <code class="language-math math-inline">q</code> on <code class="language-math math-inline">e_0 \otimes e_0</code> and <code class="language-math math-inline">-q^{-1}</code> on <code class="language-math math-inline">c</code> is Jimbo's braiding <code class="language-math math-inline">\check{R}(q) = q - U</code>: <code class="language-math math-inline">e_i \otimes e_i \mapsto q\, e_i \otimes e_i</code>, <code class="language-math math-inline">e_1 \otimes e_0 \mapsto e_0 \otimes e_1</code>, <code class="language-math math-inline">e_0 \otimes e_1 \mapsto e_1 \otimes e_0 + (q - q^{-1})\, e_0 \otimes e_1</code>.</em></li>
+<li><em><code class="language-math math-inline">V \otimes V = Rc \oplus \ker \cap</code> exactly when <code class="language-math math-inline">[2]_q</code> is a unit.</em></li>
+<li><em><code class="language-math math-inline">\ker \cap</code> is isomorphic, as a <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{sl}_2)</code>-module, to the traceless <code class="language-math math-inline">2 \times 2</code> matrices <code class="language-math math-inline">\mathfrak{sl}_2(R)</code> with the quantum adjoint action</em></li>
+</ol>
+<pre><code class="language-math math-display">E \cdot Y = E Y - K Y E K^{-1}, \qquad F \cdot Y = F Y K - Y K F, \qquad K \cdot Y = K Y K^{-1} .</code></pre>
+<p><em>In particular it is free of rank <code class="language-math math-inline">3</code>. At <code class="language-math math-inline">q = 1</code> the action of <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code> is the commutator.</em></p>
+<p><em>Proof.</em> Write a vector of <code class="language-math math-inline">V \otimes V</code> as a matrix <code class="language-math math-inline">X = (X_{ij})</code>, the coefficient of <code class="language-math math-inline">e_i \otimes e_j</code>. Then</p>
+<pre><code class="language-math math-display">E X = \begin{pmatrix} X_{10} + q X_{01} &#x26; X_{11} \\ q^{-1} X_{11} &#x26; 0 \end{pmatrix}, \qquad
+F X = \begin{pmatrix} 0 &#x26; X_{00} \\ q^{-1} X_{00} &#x26; q X_{01} + X_{10} \end{pmatrix}, \qquad
+\cap(X) = X_{10} - q^{-1} X_{01} .</code></pre>
+<p><strong>Item 1.</strong> For <code class="language-math math-inline">c</code> we have <code class="language-math math-inline">X_{01} = 1</code> and <code class="language-math math-inline">X_{10} = -q</code>, so <code class="language-math math-inline">Ec = Fc = 0</code> and <code class="language-math math-inline">\cap(c) = -q - q^{-1}</code>. Both <code class="language-math math-inline">EX</code> and <code class="language-math math-inline">FX</code> have their <code class="language-math math-inline">(1,0)</code> entry equal to <code class="language-math math-inline">q^{-1}</code> times their <code class="language-math math-inline">(0,1)</code> entry, so <code class="language-math math-inline">\cap(EX) = \cap(FX) = 0</code>.</p>
+<p><strong>Item 2.</strong> Every <code class="language-math math-inline">a + dU</code> commutes with <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code>, by item 1. Conversely let <code class="language-math math-inline">B</code> commute with them. The idea is that <code class="language-math math-inline">B</code> is determined on the ladder <code class="language-math math-inline">e_0 \otimes e_0,\ F(e_0 \otimes e_0),\ F^2(e_0 \otimes e_0)</code> by its value at the top, and on <code class="language-math math-inline">c</code> separately; the factor <code class="language-math math-inline">[2]_q</code> appears because the ladder and <code class="language-math math-inline">c</code> together span only a submodule in which <code class="language-math math-inline">[2]_q</code> is not yet divided out.</p>
+<p>Let <code class="language-math math-inline">v = e_0 \otimes e_0</code>. Since <code class="language-math math-inline">Ev = 0</code>, also <code class="language-math math-inline">E(Bv) = 0</code>, so <code class="language-math math-inline">Bv = a v + b c</code> for some <code class="language-math math-inline">a, b \in R</code>. Now <code class="language-math math-inline">EFv = [2]_q v</code> and <code class="language-math math-inline">Fc = 0</code>, so applying <code class="language-math math-inline">EF</code> to <code class="language-math math-inline">Bv</code> gives <code class="language-math math-inline">[2]_q a v</code>, while <code class="language-math math-inline">B(EFv) = [2]_q(av + bc)</code>. Hence <code class="language-math math-inline">[2]_q b = 0</code> and <code class="language-math math-inline">b = 0</code>. So <code class="language-math math-inline">B(Fv) = aFv</code>, and from <code class="language-math math-inline">F^2 v = [2]_q\, e_1 \otimes e_1</code> also <code class="language-math math-inline">B(e_1 \otimes e_1) = a\, e_1 \otimes e_1</code>, after cancelling <code class="language-math math-inline">[2]_q</code>. The vectors killed by <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code> are the multiples of <code class="language-math math-inline">c</code>, so <code class="language-math math-inline">Bc = \gamma c</code> with <code class="language-math math-inline">\gamma \in R</code>. Finally let <code class="language-math math-inline">w = e_0 \otimes e_1</code>. Then <code class="language-math math-inline">[2]_q w = q^{-1} c + q F v</code>, so</p>
+<pre><code class="language-math math-display">[2]_q\,(Bw - a w) = q^{-1}(\gamma - a)\, c .</code></pre>
+<p>The <code class="language-math math-inline">(0,1)</code> entry of <code class="language-math math-inline">c</code> is <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">q^{-1}(\gamma - a) = [2]_q\, d_0</code>, where <code class="language-math math-inline">d_0</code> is the <code class="language-math math-inline">(0,1)</code> entry of <code class="language-math math-inline">Bw - aw</code>, and cancelling <code class="language-math math-inline">[2]_q</code> gives <code class="language-math math-inline">Bw = aw + d_0 c</code>. Since <code class="language-math math-inline">e_1 \otimes e_0 = q^{-1}(w - c)</code>, the map <code class="language-math math-inline">B</code> is now known on a basis, and it agrees with <code class="language-math math-inline">a + q d_0\, U</code> there.</p>
+<p>If <code class="language-math math-inline">B = a + dU</code> is <code class="language-math math-inline">q</code> on <code class="language-math math-inline">v</code>, then <code class="language-math math-inline">a = q</code>. Since <code class="language-math math-inline">Uc = [2]_q c</code>, the value <code class="language-math math-inline">-q^{-1}</code> on <code class="language-math math-inline">c</code> gives <code class="language-math math-inline">q + d[2]_q = -q^{-1}</code>, so <code class="language-math math-inline">(d + 1)[2]_q = 0</code> and <code class="language-math math-inline">d = -1</code>. Expanding <code class="language-math math-inline">q - U</code> in the basis gives the formula for <code class="language-math math-inline">\check{R}(q)</code>.</p>
+<p><strong>Item 3.</strong> If <code class="language-math math-inline">V \otimes V = Rc \oplus \ker\cap</code>, write <code class="language-math math-inline">e_1 \otimes e_0 = tc + z</code> with <code class="language-math math-inline">\cap(z) = 0</code> and apply <code class="language-math math-inline">\cap</code>: <code class="language-math math-inline">1 = -t[2]_q</code>. Conversely, if <code class="language-math math-inline">[2]_q</code> is a unit, then <code class="language-math math-inline">x = -[2]_q^{-1}\cap(x)\,c + z</code> with <code class="language-math math-inline">\cap(z) = 0</code>, and <code class="language-math math-inline">tc \in \ker\cap</code> forces <code class="language-math math-inline">t[2]_q = 0</code>, so <code class="language-math math-inline">t = 0</code>.</p>
+<p><strong>Item 4.</strong> Contract the second factor with the form: <code class="language-math math-inline">Y = XM</code> with <code class="language-math math-inline">M = \begin{pmatrix} 0 &#x26; 1 \\ -q^{-1} &#x26; 0\end{pmatrix}</code>, which is invertible. Then <code class="language-math math-inline">\mathrm{tr}\,Y = X_{10} - q^{-1}X_{01} = \cap(X)</code>, so <code class="language-math math-inline">\ker\cap</code> goes to the traceless matrices. In matrix form <code class="language-math math-inline">EX = E X + K X E^{\mathsf T}</code>, and <code class="language-math math-inline">M^{-1} E^{\mathsf T} M = -qE = -E K^{-1}</code>, so <code class="language-math math-inline">E</code> acts on <code class="language-math math-inline">Y</code> by <code class="language-math math-inline">EY - KYEK^{-1}</code>. In the same way <code class="language-math math-inline">M^{-1}K^{-1}M = K</code> and <code class="language-math math-inline">M^{-1}F^{\mathsf T}M = -q^{-1}F = -KF</code> give the action of <code class="language-math math-inline">F</code>, and <code class="language-math math-inline">M^{-1}KM = K^{-1}</code> that of <code class="language-math math-inline">K</code>. A traceless matrix is given by its entries <code class="language-math math-inline">Y_{00}, Y_{01}, Y_{10}</code>. <code class="language-math math-inline">\square</code></p>
+<p>The three formulas in item 4 are one rule, <code class="language-math math-inline">a \cdot Y = \sum a_{(1)}\, Y\, S^{-1}(a_{(2)})</code> with <code class="language-math math-inline">S</code> the antipode. For the finite-dimensional modules over a field see <span class="cite" data-keys="kassel1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>. If the two basis vectors are interchanged, the form <code class="language-math math-inline">\cap</code> becomes the pairing <code class="language-math math-inline">\begin{pmatrix} 0 &#x26; 1 \\ -q^{-1} &#x26; 0\end{pmatrix}</code> of <a href="../../../../../en/quantum-observable-universe/#prop:suq2-kirchhoff-gyrator-right-hand-rule">the circuit laws below</a>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/rank-two-fibre-jimbo-braiding.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/rank-two-fibre-jimbo-braiding.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:rank-two-fibre-jimbo-braiding</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The tensor square of the rank-two fibre: Jimbo's braiding and the quantum adjoint</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-spin-labels</dd>
+<dt>cites</dt><dd>references/kassel1995</dd>
+<dt>tags</dt><dd><ul><li>quantum-group</li><li>su2</li><li>braiding</li><li>temperley-lieb</li><li>adjoint-representation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.UqRankTwoFibre.rank_two_fibre</dd>
+<dt>text</dt><dd>rank-two-fibre-jimbo-braiding.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

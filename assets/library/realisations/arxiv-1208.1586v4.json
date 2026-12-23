@@ -72,7 +72,7 @@
    "claim": "arxiv-1208.1586v4#equation:2.40",
    "kind": "equation",
    "number": "2.40",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -90,6 +90,25 @@
      "description": {
       "layer": "L2",
       "text": "**KO eq. (2.40)**, the tetrahedron equation of the quantum 3D R (2.20), stated for a family\nof operators `R` on `V^{⊗6}` presented by slot actions `Rslot p r s`. Proved for the operators with\nthe matrix elements (2.20) in `QuantumR.quantumTetrahedron`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Tetrahedron.QuantumR.quantumTetrahedron",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/QuantumRClosedForm.lean",
+      "line": 144
+     },
+     "package": "qou",
+     "module": "MathlibExt.Tetrahedron.QuantumRClosedForm",
+     "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.QuantumRClosedForm/MathlibExt.Tetrahedron.QuantumR.quantumTetrahedron",
+     "description": {
+      "layer": "L2",
+      "text": "**The tetrahedron equation (2.40) of Kuniba and Okado for the quantum 3D R.**"
      },
      "usedBy": []
     }
@@ -298,7 +317,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/30b3c97d04b080f0ed61bcb56d74be505aa07112/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/58b9cfab9dc6d162419d679d52a4044913d70d08/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }

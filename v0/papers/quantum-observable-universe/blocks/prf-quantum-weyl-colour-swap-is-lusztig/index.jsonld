@@ -20,7 +20,7 @@
   "cites": [
     "references/lusztig1993"
   ],
-  "leanRef": "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig",
+  "leanRef": "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_is_lusztig",
   "text": "quantum-weyl-colour-swap-is-lusztig-proof.md",
   "provenance": "authored"
 }

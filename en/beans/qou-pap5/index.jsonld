@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pap5",
+  "dcterms:title": "Papi: reduced words of the longest element and convex orders",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-23T19:40:00Z",
+  "dcterms:modified": "2026-12-23T19:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pap5--papi-theorem-reduced-words-and-convex-orders.md"
+  },
+  "dcterms:description": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1606.01978v2#theorem:2.5 (Papi 1994). Plan: a bijection for every finite reduced crystallographic root pairing of Mathlib with a base, over a commutative domain of characteristic zero."
+}

@@ -34025,6 +34025,34 @@
     "note": "PDF library/0504116v2/"
   },
   {
+    "id": "frigerio-moraschini2021",
+    "type": "article-journal",
+    "title": "Ideal simplicial volume of manifolds with boundary",
+    "author": [
+      {
+        "family": "Frigerio",
+        "given": "Roberto"
+      },
+      {
+        "family": "Moraschini",
+        "given": "Marco"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "International Mathematics Research Notices",
+    "volume": "2021",
+    "issue": "7",
+    "page": "5214-5260",
+    "DOI": "10.1093/imrn/rny302",
+    "URL": "https://arxiv.org/abs/1802.05223"
+  },
+  {
     "id": "fritzsch-xing2000",
     "type": "article-journal",
     "title": "Mass and flavor mixing schemes of quarks and leptons",
@@ -66818,6 +66846,30 @@
     "issue": "1",
     "page": "107-109",
     "DOI": "10.1017/S0305004100063982"
+  },
+  {
+    "id": "morton1999",
+    "type": "chapter",
+    "title": "The multivariable Alexander polynomial for a closed braid",
+    "author": [
+      {
+        "family": "Morton",
+        "given": "Hugh R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Low-Dimensional Topology (Funchal, 1998)",
+    "publisher": "American Mathematical Society",
+    "volume": "233",
+    "page": "167-172",
+    "URL": "https://arxiv.org/abs/math/9803138",
+    "collection-title": "Contemporary Mathematics"
   },
   {
     "id": "morton-2001-skein-murphy",
