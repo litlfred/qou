@@ -33,7 +33,7 @@ theorem vol_cylinder_ne_top (R : ℝ) {a : ℝ} (ha : 0 < a) :
     simp only [lintegral_const, Measure.restrict_apply MeasurableSet.univ, univ_inter]
     rw [lintegral_mul_const _ (by fun_prop)]
     exact ENNReal.mul_ne_top hi.lintegral_lt_top.ne measure_closedBall_lt_top.ne
-  · rw [H3.vol, H3.measurableEmbedding_coords.comap_apply]
+  · rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply]
     refine measure_mono ?_
     rintro _ ⟨y, ⟨h1, h2⟩, rfl⟩
     exact ⟨by rw [mem_closedBall_zero_iff]; exact h1, h2⟩
