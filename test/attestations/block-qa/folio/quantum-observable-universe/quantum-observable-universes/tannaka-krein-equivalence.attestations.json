@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-equivalence",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-equivalence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "49424883d009",
+          "ts": "679bc3fa5c91",
+          "lean": "abdd7bbeda23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T09:26:20.000Z",
+        "reviewed_sha": "473cbd82504fab21e31b3632486d3425ace9edb6",
+        "evidence": "Compared the changed paragraphs of the proof with TannakaCriterion.lean and FibreIsomFlat.lean; the statement is unchanged.",
+        "notes": "Statement and tannaka_krein_equivalence are unchanged: conjuncts 1 to 4 are items 1 to 4. The criterion coeff_eq_zero_iff and flat are now derived from tc_eq_zero_iff and FibreIsom.flat through the isomorphism toIso of the coend with Iso F F, and the narrative says the same: the case of two equal functors. The remaining paragraphs follow exists_subobject, compare_full, exists_kill / exists_embedding / compare_essSurj, coact_mu, existsUnique_bialgHom, antipode_coeff and rForm."
+      }
+    ]
+  }
+}

@@ -10,7 +10,7 @@ Follows the merged c_3-wall thread (#3600/#3636/#3654/#3675/#3682) and
 coordinates with #3628 (kappa-tower) and the fmap-resurgence action audit
 (2026-07-07).
 
-RESULTS (scope-(a); C14; mp.dps = 80; zero float64; zero fit; no c_k wired):
+RESULTS (scope-(a); C14; 80 dps; zero float64; zero fit; no c_k wired):
 
   1. **Action A = Vol(4_1)/pi ≈ 0.64613184 (literature cross-check).** The
      large-order ratio `kappa_{n+1}/kappa_n ~ n/A` gives `A ≈ 0.62–0.65`,
@@ -229,22 +229,36 @@ def main() -> int:
     b = [KAP[n] / mp.factorial(n + 1) for n in range(6)]
     c = [mp.mpf(0)] + b
     p_pad, q_pad = mp.pade(c, 3, 3)
-    xi_pole_41 = _poly_roots_nearest(q_pad, mp.mpc(A_lit, 0))
+    p_desc = list(reversed(p_pad))
+    q_desc = list(reversed(q_pad))
+    while len(q_desc) > 1 and abs(q_desc[0]) == 0:
+        q_desc.pop(0)
+    roots_41 = poly_roots(q_desc)
+    xi_pole_41 = min(roots_41, key=lambda r: abs(r - mp.mpc(A_lit, 0)))
 
-    def B(xi):
-        return mp.polyval(p_pad[::-1], xi) / mp.polyval(q_pad[::-1], xi)
-
+    # Exact analytical Borel–Laplace integral on [0, inf) via partial fractions:
+    #   B(xi) = P(xi)/Q(xi) = c_inf + sum_k res_k / (xi - r_k),  res_k = P(r_k)/Q'(r_k)
+    #   int_0^inf e^{-s} B(x s) ds = c_inf + (1/x) sum_k res_k * exp(-r_k/x) * E_1(-r_k/x)
+    # Valid for all poles r_k off the imaginary ray (here x = i*t is purely imaginary).
+    q_prime_desc = [(len(q_desc) - 1 - i) * q_desc[i] for i in range(len(q_desc) - 1)]
+    c_inf = p_desc[0] / q_desc[0] if len(p_desc) == len(q_desc) else mp.mpc(0)
     x = mp.mpc(0, 1) * t
-    g = mp.quad(lambda s: mp.exp(-s) * B(x * s), [0, 5, 20, 80])
+    g = c_inf + mp.fsum(
+        (mp.polyval(p_desc, rk) / mp.polyval(q_prime_desc, rk))
+        / x
+        * mp.exp(-rk / x)
+        * mp.e1(-rk / x)
+        for rk in roots_41
+    )
     imV = mp.im(g)
-    trunc = mp.im(sum(KAP[n] * x ** (n + 1) for n in range(4)))
-    rel_stable = abs(imV - trunc) / abs(imV)
+    partial_sum_4 = mp.im(sum(KAP[n] * x ** (n + 1) for n in range(4)))
+    rel_stable = abs(imV - partial_sum_4) / abs(imV)
     stable = rel_stable < mp.mpf("0.1")
     pole_41_real_pos = (mp.re(xi_pole_41) > mp.mpf("0.4")) and (abs(mp.im(xi_pole_41)) < mp.mpf("1e-60"))
 
-    print("\n[2] Borel–Padé[3/3] + Laplace at x=i*t (80 dps):")
+    print("\n[2] Borel–Padé[3/3] + exact partial-fraction Laplace at x=i*t (80 dps):")
     print(f"    resummed V_b = {mp.nstr(g, 12)}   Im V_b = {mp.nstr(imV, 12)}")
-    print(f"    (kappa_1..kappa_4 truncation Im = {mp.nstr(trunc, 12)}; Padé nearest pole xi_1 = {mp.nstr(xi_pole_41, 10)})")
+    print(f"    (kappa_1..kappa_4 partial sum Im = {mp.nstr(partial_sum_4, 12)}; Padé nearest pole xi_1 = {mp.nstr(xi_pole_41, 10)})")
 
     # ---- 3. Andersen–Mistegard (1811.05376v4) Thm 2 & Thm 3 cross-check ----
     am = cross_check_andersen_mistegard_2020()
@@ -278,7 +292,7 @@ def main() -> int:
     })
     wb.add_data("resummation", {
         "Im_V_resummed": fmt(imV),
-        "Im_V_kappa1_4_truncation": fmt(trunc),
+        "Im_V_kappa1_4_truncation": fmt(partial_sum_4),
         "relative_diff_vs_truncation": fmt(rel_stable),
         "stable": bool(stable),
     })
@@ -304,7 +318,7 @@ def main() -> int:
     wb.add_assertion(
         "borel_sum_singlevalued_smooth",
         computed=fmt(imV),
-        expected=fmt(trunc),
+        expected=fmt(partial_sum_4),
         tolerance=fmt(mp.mpf("0.1") * abs(imV)),
         source="80-dps Borel–Padé[3/3] resummed Im V = 0.0554524... stable vs kappa_1..4 truncation",
     )

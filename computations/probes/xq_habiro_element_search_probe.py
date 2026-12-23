@@ -179,25 +179,25 @@ def main() -> int:
             # Evaluate at q_m with the same α_star
             H_m_val = H_m(alpha_star)
             residual_m = (H_m_val - f_m) / f_m
-            ppb_m = float(residual_m * mp.mpf("1e9"))
+            ppb_m = residual_m * mp.mpf("1e9")
             # Tier
             if abs(ppb_m) < 1:
                 tier = "TIER 1 (cross-anchor proved-candidate)"
             elif abs(ppb_m) < 100:
                 tier = "TIER 1.5 (consistent)"
-            elif abs(ppb_m) < 1e5:
+            elif abs(ppb_m) < mp.mpf("1e5"):
                 tier = "TIER 2 (near-match)"
             else:
                 tier = "TIER 3 (refuted)"
             print(f"  {name_p:<43} {fmt(alpha_star)[:17]:>18} "
-                  f"{float(H_m_val):>18.10f} {ppb_m:>14.2f}  {tier}")
+                  f"{float(H_m_val):>18.10f} {float(ppb_m):>14.2f}  {tier}")
             results.append({
                 "name": name_p,
                 "structural_note": note,
                 "alpha_star_from_q_proton": fmt(alpha_star),
                 "H_at_q_muon": fmt(H_m_val),
                 "required_f_at_q_muon": fmt(f_m),
-                "residual_ppb_at_q_muon": ppb_m,
+                "residual_ppb_at_q_muon": fmt(ppb_m),
                 "tier": tier,
             })
         else:
@@ -275,7 +275,7 @@ def main() -> int:
         name="habiro_cross_anchor_evaluated",
         computed=len(results),
         expected=len(candidates_p),
-        tolerance=0.0,
+        tolerance=0,
         source="Cross-anchor Habiro enumeration",
     )
 

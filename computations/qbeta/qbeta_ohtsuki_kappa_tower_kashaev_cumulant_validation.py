@@ -42,8 +42,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import fmt  # noqa: E402
 
-mp.mp.dps = 260
+_WORK_DPS = 260
 
 
 def _kashaev_log(N):
@@ -72,6 +73,11 @@ def cumulants(Vol, Ns, M):
 
 
 def main() -> int:
+    with mp.workdps(_WORK_DPS):
+        return _main()
+
+
+def _main() -> int:
     print("=== First-principles validation of the Ohtsuki κ-tower from the Kashaev sum ===\n")
     Vol = 2 * mp.clsin(2, mp.pi / 3)
 
@@ -135,10 +141,10 @@ def main() -> int:
             "Kashaev data); no c_k wired; L2 2/7. Independently validates #3628's tower (grounds "
             "the #3692 Borel resummation and the #3805/#3872 A_ω target).")
         for n in range(4):
-            wb.add_data(f"kappa{n+1}_corpus", float(K[n]))
-            wb.add_data(f"kappa{n+1}_kashaev_cumulant", float((2 * mp.pi) ** (n + 1) * b[n]))
-            wb.add_data(f"kappa{n+1}_rel_err", float(rels[n]))
-        wb.add_data("kappa2_from_moment_wrong", float(kappa2_from_moment))
+            wb.add_data(f"kappa{n+1}_corpus", fmt(K[n]))
+            wb.add_data(f"kappa{n+1}_kashaev_cumulant", fmt((2 * mp.pi) ** (n + 1) * b[n]))
+            wb.add_data(f"kappa{n+1}_rel_err", fmt(rels[n]))
+        wb.add_data("kappa2_from_moment_wrong", fmt(kappa2_from_moment))
         wb.add_data("cumulants_stable_across_fit_order", bool(stable))
         wb.add_assertion(
             name="ohtsuki_kappa_tower_validated_as_kashaev_cumulants",

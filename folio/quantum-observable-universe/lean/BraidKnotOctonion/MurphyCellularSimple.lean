@@ -26,9 +26,9 @@ Let `rad S^λ` be the radical of the Gram form and `D^λ = S^λ / rad S^λ`.
 Together, over a field: `λ ↦ D^λ` is a bijection from the `λ` with nonzero Gram form to the isomorphism classes
 of simple `H`-modules.
 
-**Not here.** Which `λ` have a nonzero Gram form. Dipper–James: exactly the `e`-restricted ones in
-Mathas' conventions, `e` the quantum characteristic of `q` (quoted; see Mathas 1999, Ch. 3). At
-generic `q` it is every `λ` (`BraidKnotOctonion.HeckeSimpleModules`).
+Which `λ` have a nonzero Gram form is `BraidKnotOctonion.MurphyRestricted`: exactly the restricted
+ones, those with `1 + q + ⋯ + q^{m−1} ≠ 0` for `1 ≤ m ≤ λ_i − λ_{i+1}`. The simple modules over any
+commutative ring are `BraidKnotOctonion.MurphySimpleAnyRing`.
 
 -- Ref: [mathas1999] Mathas (1999), Ch. 2; Graham–Lehrer, Cellular algebras, Invent. Math. 123 (1996),
 -- section 3

@@ -158,10 +158,10 @@ def squareSign (K R : Type*) [CommRing K] [DecidablePred (IsSquare : K → Prop)
     (a : K) : Rˣ :=
   if IsSquare a then 1 else -1
 
-/-- In a finite field with `q ≡ 3 (mod 4)` elements, `-1` exchanges squares and non-squares. -/
-theorem squareSign_neg {K : Type*} [CommRing K] [DecidableEq K] [Fintype K] (hK : IsField K)
-    (hq : Fintype.card K % 4 = 3) {a : K} (ha : a ≠ 0) :
-    squareSign K R (-a) = -squareSign K R a := by
+/-- In a finite field with `q ≡ 3 (mod 4)` elements, exactly one of `a`, `-a` is a square, for
+`a ≠ 0`. -/
+theorem isSquare_neg_iff_of_card {K : Type*} [CommRing K] [DecidableEq K] [Fintype K] (hK : IsField K)
+    (hq : Fintype.card K % 4 = 3) (a : K) (ha : a ≠ 0) : IsSquare (-a) ↔ ¬ IsSquare a := by
   letI := hK.toField
   have hc : ringChar K ≠ 2 := fun h => by
     have := FiniteField.even_card_iff_char_two.1 h
@@ -171,16 +171,29 @@ theorem squareSign_neg {K : Type*} [CommRing K] [DecidableEq K] [Fintype K] (hK 
     simp [hq]
   have h2 : quadraticChar K (-a) = -quadraticChar K a := by
     rw [← neg_one_mul a, map_mul, h1, neg_one_mul]
-  have key : IsSquare (-a) ↔ ¬ IsSquare a := by
-    rw [← quadraticChar_neg_one_iff_not_isSquare, ← quadraticChar_one_iff_isSquare (neg_ne_zero.2 ha),
-      h2, neg_eq_iff_eq_neg]
+  rw [← quadraticChar_neg_one_iff_not_isSquare, ← quadraticChar_one_iff_isSquare (neg_ne_zero.2 ha),
+    h2, neg_eq_iff_eq_neg]
+
+/-- In an ordered commutative ring in which nonnegative elements are squares, for example the real
+numbers, exactly one of `a`, `-a` is a square, for `a ≠ 0`. -/
+theorem isSquare_neg_iff_of_order {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (hK : ∀ a : K, 0 ≤ a → IsSquare a) (a : K) (ha : a ≠ 0) : IsSquare (-a) ↔ ¬ IsSquare a := by
+  constructor
+  · intro h h'
+    exact ha (le_antisymm (neg_nonneg.1 h.nonneg) h'.nonneg)
+  · intro h
+    exact hK _ (neg_nonneg.2 (le_of_not_ge fun h' => h (hK a h')))
+
+theorem squareSign_neg {K : Type*} [CommRing K] [DecidablePred (IsSquare : K → Prop)]
+    (hK : ∀ a : K, a ≠ 0 → (IsSquare (-a) ↔ ¬ IsSquare a)) {a : K} (ha : a ≠ 0) :
+    squareSign K R (-a) = -squareSign K R a := by
   unfold squareSign
   by_cases h : IsSquare a
-  · rw [if_neg (fun h' => key.1 h' h), if_pos h]
-  · rw [if_pos (key.2 h), if_neg h, neg_neg]
+  · rw [if_neg (fun h' => (hK a ha).1 h' h), if_pos h]
+  · rw [if_pos ((hK a ha).2 h), if_neg h, neg_neg]
 
-/-- The Paley cochain. Let the elements of `G` other than `1` be labelled by a finite field `K`
-through `e`. Then `F(x, x) = -1` and `F(x, y) = -χ(e(x) - e(y))` for distinct `x, y ≠ 1`, where `χ`
+/-- The Paley cochain. Let the elements of `G` other than `1` be labelled by a commutative ring `K`
+through `e`, in the source a finite field. Then `F(x, x) = -1` and `F(x, y) = -χ(e(x) - e(y))` for distinct `x, y ≠ 1`, where `χ`
 is the quadratic character of `K`. -/
 def paleyCochain {G K : Type*} (R : Type*) [MulOneClass G] [DecidableEq G] [CommRing K]
     [DecidablePred (IsSquare : K → Prop)] [CommRing R]
@@ -190,37 +203,42 @@ def paleyCochain {G K : Type*} (R : Type*) [MulOneClass G] [DecidableEq G] [Comm
   one_left' y := by simp
   one_right' x := by simp
 
-/-- **Albuquerque–Majid, Proposition 5.2.** Let `K` be a finite field with `q ≡ 3 (mod 4)` elements
-and let every element of `G` have square `1`, with the elements other than `1` labelled by `K`
-(injectively; in the paper `|G| = 2ᵐ = q + 1`). The Paley cochain is altercommutative with
-`F(x, x) = -1` for `x ≠ 1`.
+/-- **Albuquerque–Majid, Proposition 5.2.** Let `K` be a commutative ring in which exactly one of
+`a`, `-a` is a square for `a ≠ 0`: a finite field with `q ≡ 3 (mod 4)` elements
+(`isSquare_neg_iff_of_card`), as in the source, or the real numbers (`isSquare_neg_iff_of_order`).
+Let the elements of `G` other than `1` be labelled by `K`, injectively. The Paley cochain is
+altercommutative with `F(x, x) = -1` for `x ≠ 1`.
 
 Cited result: arxiv-math-9802116v1#proposition:5.2 -/
-theorem paley_isAltercommutative [DecidableEq G] {K : Type*} [CommGroup G] [CommRing K] [DecidableEq K] [Fintype K] (hK : IsField K)
-    (hq : Fintype.card K % 4 = 3) (e : G → K) (he : ∀ x y, x ≠ 1 → y ≠ 1 → e x = e y → x = y) :
+theorem paley_isAltercommutative [DecidableEq G] {K : Type*} [CommGroup G] [CommRing K]
+    [DecidablePred (IsSquare : K → Prop)] (hK : ∀ a : K, a ≠ 0 → (IsSquare (-a) ↔ ¬ IsSquare a))
+    (e : G → K) (he : ∀ x y, x ≠ 1 → y ≠ 1 → e x = e y → x = y) :
     (paleyCochain R e).IsAltercommutative ∧ ∀ x, x ≠ 1 → paleyCochain R e x x = -1 := by
   refine ⟨fun x y hx hy hxy => ?_, fun x hx => by simp [paleyCochain, hx]⟩
   rw [UnitCochain.braid, div_eq_iff_eq_mul]
   have hne : e x - e y ≠ 0 := fun h => hxy (he x y hx hy (sub_eq_zero.1 h))
   simp only [paleyCochain, hx, hy, hxy, hxy.symm, or_self, if_false]
-  rw [← neg_sub (e x) (e y), squareSign_neg hK hq hne]
+  rw [← neg_sub (e x) (e y), squareSign_neg hK hne]
   simp
 
-/-- **Albuquerque–Majid, Proposition 5.2.** Over a field with `2 ≠ 0` and `|G| ≠ 2`, the Paley
-algebra is simple; it is not commutative as soon as `G` has two distinct elements other than `1`.
-The paper does not mention the hypothesis `|G| ≠ 2` in the field, which its proof uses.
+/-- **Albuquerque–Majid, Proposition 5.2**, over a commutative ring in which `2` and `|G| - 2` are
+invertible: the two-sided ideals of the Paley algebra are the ideals of the ring, and it is simple if
+and only if the ring is a field. It is not commutative as soon as `G` has two distinct elements other
+than `1`. The paper does not mention the hypothesis `|G| ≠ 2` in the field, which its proof uses.
 
 Cited result: arxiv-math-9802116v1#proposition:5.2 -/
-theorem paley_isSimpleRing [DecidableEq G] {K : Type*} [CommGroup G] [CommRing K] [DecidableEq K] [Fintype K] (hK : IsField K)
-    (hq : Fintype.card K % 4 = 3) (e : G → K) (he : ∀ x y, x ≠ 1 → y ≠ 1 → e x = e y → x = y)
-    (sq : ∀ x : G, x * x = 1) (hR : IsField R) (h2 : (2 : R) ≠ 0) (hG : (Nat.card G : R) ≠ 2)
+theorem paley_isSimpleRing_iff [DecidableEq G] [Nontrivial R] {K : Type*} [CommGroup G] [CommRing K]
+    [DecidablePred (IsSquare : K → Prop)] (hK : ∀ a : K, a ≠ 0 → (IsSquare (-a) ↔ ¬ IsSquare a))
+    (e : G → K) (he : ∀ x y, x ≠ 1 → y ≠ 1 → e x = e y → x = y) (sq : ∀ x : G, x * x = 1)
+    (h2 : IsUnit (2 : R)) (hG : IsUnit ((Nat.card G : R) - 2))
     {x y : G} (hx : x ≠ 1) (hy : y ≠ 1) (hxy : x ≠ y) :
-    IsSimpleRing (TwistedGroupAlgebra (paleyCochain R e)) ∧
+    Function.Bijective (coeffIdeal (paleyCochain R e)) ∧
+      (IsSimpleRing (TwistedGroupAlgebra (paleyCochain R e)) ↔ IsField R) ∧
       ¬ ∀ a b : TwistedGroupAlgebra (paleyCochain R e), a * b = b * a := by
-  obtain ⟨hF, -⟩ := paley_isAltercommutative (R := R) hK hq e he
-  exact ⟨isSimpleRing_of_isStrongInvolution hR (fun x => if x = 1 then 1 else -1)
-    (isStrongInvolution_diag_of _ sq (if_pos rfl) (fun x hx => if_neg hx) hF) h2 hG,
-    not_comm_of_isAltercommutative hF h2 hx hy hxy⟩
+  obtain ⟨hF, -⟩ := paley_isAltercommutative (R := R) hK e he
+  obtain ⟨h3, h4⟩ := isSimpleRing_iff_of_isStrongInvolution (fun x => if x = 1 then 1 else -1)
+    (isStrongInvolution_diag_of _ sq (if_pos rfl) (fun x hx => if_neg hx) hF) h2 hG
+  exact ⟨h3, h4, not_comm_of_isAltercommutative hF h2.ne_zero hx hy hxy⟩
 
 /-! ### The sign on the diagonal -/
 
@@ -297,15 +315,15 @@ theorem diagSign_const_mem {y : G} (h2 : IsUnit (2 : R)) (hy2 : y * y ≠ 1) (hy
   linear_combination -(2 * ((u⁻¹ : Rˣ) : R) * a 1) * e1 - a 1 * e2
 
 /-- **Albuquerque–Majid, Propositions 5.4 and 5.5, simplicity.** Let `G` have an element with
-`y² ≠ 1` and `y³ ≠ 1`, for example `G = ℤ/n` with `n ≥ 4`. Over a field with `2 ≠ 0` the algebra of
-the cochain `F(x, x) = -1` for `x ≠ 1`, `F = 1` otherwise, is simple.
+`y² ≠ 1` and `y³ ≠ 1`, for example `G = ℤ/n` with `n ≥ 4`, and let `2` be invertible in the
+commutative ring `R`. The two-sided ideals of the algebra of the cochain `F(x, x) = -1` for `x ≠ 1`,
+`F = 1` otherwise, are the ideals of `R`, and the algebra is simple if and only if `R` is a field.
 
 Cited result: arxiv-math-9802116v1#proposition:5.5 -/
-theorem diagSign_isSimpleRing (hR : IsField R) (h2 : (2 : R) ≠ 0) {y : G} (hy2 : y * y ≠ 1)
-    (hy3 : y * y * y ≠ 1) : IsSimpleRing (TwistedGroupAlgebra (diagSign G R)) := by
-  obtain ⟨t, ht⟩ := hR.mul_inv_cancel h2
-  exact isSimpleRing_of_const hR
-    (diagSign_const_mem ⟨⟨2, t, ht, (mul_comm t 2).trans ht⟩, rfl⟩ hy2 hy3)
+theorem diagSign_isSimpleRing_iff (h2 : IsUnit (2 : R)) {y : G} (hy2 : y * y ≠ 1)
+    (hy3 : y * y * y ≠ 1) : Function.Bijective (coeffIdeal (diagSign G R)) ∧
+      (IsSimpleRing (TwistedGroupAlgebra (diagSign G R)) ↔ IsField R) :=
+  isSimpleRing_iff_of_const (diagSign_const_mem h2 hy2 hy3)
 
 /-- **Albuquerque–Majid, Propositions 5.4 and 5.5, non-associativity.**
 
@@ -339,15 +357,18 @@ theorem diagSign_comm [CommGroup G] [DecidableEq G] (a b : TwistedGroupAlgebra (
   · rfl
   · rw [diagSign_ne h, diagSign_ne h.symm]
 
-/-- **Albuquerque–Majid, Proposition 5.5.** For `n ≥ 4` and a field with `2 ≠ 0`, the cochain
-`F(x, y) = (-1)^δ(x, y)` for `x, y ≠ 1` on the cyclic group `ℤ/n` gives a simple, commutative,
-non-associative algebra. The case `n = 5` is Proposition 5.4.
+/-- **Albuquerque–Majid, Proposition 5.5.** For `n ≥ 4` and a commutative ring `R ≠ 0` in which `2`
+is invertible, the cochain `F(x, y) = (-1)^δ(x, y)` for `x, y ≠ 1` on the cyclic group `ℤ/n` gives a
+commutative, non-associative algebra whose two-sided ideals are the ideals of `R`; it is simple if
+and only if `R` is a field. The case `n = 5` is Proposition 5.4.
 
 Cited result: arxiv-math-9802116v1#proposition:5.5
 Cited result: arxiv-math-9802116v1#proposition:5.4 -/
-theorem diagSign_zmod (hR : IsField R) (h2 : (2 : R) ≠ 0) {n : ℕ} (hn : 4 ≤ n) :
+theorem diagSign_zmod [Nontrivial R] (h2 : IsUnit (2 : R)) {n : ℕ} (hn : 4 ≤ n) :
     let A := TwistedGroupAlgebra (diagSign (Multiplicative (ZMod n)) R)
-    IsSimpleRing A ∧ (∀ a b : A, a * b = b * a) ∧ ¬ ∀ a b c : A, a * b * c = a * (b * c) := by
+    Function.Bijective (coeffIdeal (diagSign (Multiplicative (ZMod n)) R)) ∧
+      (IsSimpleRing A ↔ IsField R) ∧ (∀ a b : A, a * b = b * a) ∧
+      ¬ ∀ a b c : A, a * b * c = a * (b * c) := by
   have hy2 : Multiplicative.ofAdd (1 : ZMod n) * Multiplicative.ofAdd 1 ≠ 1 := by
     intro h
     have h : ((2 : ℕ) : ZMod n) = 0 := by
@@ -363,6 +384,7 @@ theorem diagSign_zmod (hR : IsField R) (h2 : (2 : R) ≠ 0) {n : ℕ} (hn : 4 �
       push_cast; linear_combination this
     rw [ZMod.natCast_eq_zero_iff] at h
     exact absurd (Nat.le_of_dvd (by norm_num) h) (by omega)
-  exact ⟨diagSign_isSimpleRing hR h2 hy2 hy3, diagSign_comm, diagSign_not_assoc h2 hy2 hy3⟩
+  obtain ⟨h3, h4⟩ := diagSign_isSimpleRing_iff (R := R) h2 hy2 hy3
+  exact ⟨h3, h4, diagSign_comm, diagSign_not_assoc h2.ne_zero hy2 hy3⟩
 
 end TwistedGroupAlgebra

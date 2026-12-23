@@ -10,7 +10,8 @@ adjoint. `bend i : X ⟶ X ⊗ X` is the multiplication with one leg bent by `i`
   `μ*`, because `μ` is recovered from `bend i` by the pairing.
 * `bend_defect`: if `μ μ* = γ`, the failure `D` of `bend i` to commute with `μ*` satisfies
   `D D* = z ⋆ 1 - γ z`, where `z = (bend i) (bend i)*`.
-* `IsFrobeniusForm.ofIso`, `IsHaploid.ofIso`: both properties pass to an isomorphic algebra.
+* `IsFrobeniusForm.ofIso`, `IsHaploid.ofIso`: both properties pass to an isomorphic algebra;
+  `IsHaploid.transport` for the algebra structure `MonObj.ofIso` transported along the isomorphism.
 -/
 
 open CategoryTheory MonoidalCategory MonObj
@@ -144,5 +145,19 @@ theorem IsHaploid.ofIso (h : IsHaploid R X) : IsHaploid R Y := by
       Category.comp_id]
 
 end Transport
+
+omit [StarRing R] [DaggerMonoidal R C] in
+/-- Haploidy passes to the algebra transported along an isomorphism (`MonObj.ofIso`). -/
+theorem IsHaploid.transport {Y : C} (e : X ≅ Y) (h : IsHaploid R X) :
+    letI := MonObj.ofIso e; IsHaploid R Y := by
+  letI : MonObj Y := MonObj.ofIso e
+  haveI : IsMonHom e.hom :=
+    { one_hom := by
+        show (η : 𝟙_ C ⟶ X) ≫ e.hom = (η : 𝟙_ C ⟶ X) ≫ e.hom
+        rfl
+      mul_hom := by
+        show (μ : X ⊗ X ⟶ X) ≫ e.hom = (e.hom ⊗ₘ e.hom) ≫ (e.inv ⊗ₘ e.inv) ≫ μ ≫ e.hom
+        simp }
+  exact h.ofIso e
 
 end QOU.OperatorAlgebra

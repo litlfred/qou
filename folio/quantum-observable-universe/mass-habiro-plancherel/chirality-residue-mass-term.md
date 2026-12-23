@@ -18,3 +18,5 @@ $$
     w_\lambda \cdot
     \log\Bigl|\!\int_{A_\lambda}\!\rho(\beta_\mathcal{K}) \cdot \mathcal{T}\Bigr|.
 $$
+
+*Forward reference (Chapter 12C).* The coefficients $\alpha_k$ as Wedderburn-block projections are the subject of [Mass-tower coefficients $(\lambda_V, \lambda_S, \lambda_{\mathrm{pair}}, \alpha_k)$ as Wedderburn-block projections](#conj:mass-tower-coefficient-stratification).

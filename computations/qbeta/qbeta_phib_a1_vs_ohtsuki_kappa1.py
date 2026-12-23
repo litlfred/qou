@@ -104,6 +104,7 @@ def _main() -> int:
     # Catch only ImportError (graceful when witness_base is absent); let real errors in
     # add_data/save FAIL LOUD per the repo witness-provenance discipline (Gemini #3874).
     try:
+        from _precision import fmt
         from witness_base import WitnessBuilder
         wb = WitnessBuilder("qbeta-phib-a1-vs-ohtsuki-kappa1", engine="mpmath")
         wb.set_description(
@@ -119,12 +120,12 @@ def _main() -> int:
             "object; the physical b-dictionary is the corpus κ-tower already derived. A₁↔d_k "
             "resolves: A₁ is not a loop invariant of the physical integral. No c_k wired; L2 "
             "2/7. Retires the Φ_b-2-loop b-dictionary line.")
-        wb.add_data("A1", [float(mp.re(A1)), float(mp.im(A1))])
+        wb.add_data("A1", [fmt(mp.re(A1)), fmt(mp.im(A1))])
         wb.add_data("A1_exact_form", "1/3 + (17*sqrt(3)/108)*i")
         wb.add_data("A1_re_is_one_third", bool(re_exact))
         wb.add_data("A1_im_is_17sqrt3_over_108", bool(im_exact))
-        wb.add_data("ohtsuki_kappa1", float(kappa1))
-        wb.add_data("best_rel_match_to_kappa1", float(best_rel))
+        wb.add_data("ohtsuki_kappa1", fmt(kappa1))
+        wb.add_data("best_rel_match_to_kappa1", fmt(best_rel))
         wb.add_data("A1_equals_kappa1", bool(matches))
         wb.add_assertion(
             name="A1_exact_but_not_ohtsuki_kappa1",

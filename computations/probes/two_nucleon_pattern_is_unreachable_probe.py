@@ -152,7 +152,9 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(40, mp.mp.dps))
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
 _Zp = _Q ** 3 / (_Q ** 2 + 1)

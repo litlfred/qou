@@ -24,7 +24,7 @@ Over $\mathbb{Q}$, take $N = 2$. The weight-$w$ polylogarithm $\mathrm{Li}_w = \
 
 *$\exp X$ is transcendental.* Let $E = \exp X$, so that $E' = E$ and $(E^i)' = iE^i$. Take a monic minimal relation $\sum_{i \le m} a_i E^i = 0$. Differentiating and subtracting $m$ times the relation gives $\sum_{i<m}(a_i' + (i-m)a_i)E^i = 0$, which has degree less than $m$. So $a_i' = (m-i)a_i$ for every $i < m$. Some $a_i$ with $i < m$ is nonzero, because $E^m \ne 0$. For that $i$, write $a_i = P/Q$ with polynomials $P, Q \ne 0$. Then $QP' - Q'P = (m-i)QP$. The left side has degree at most $\deg P + \deg Q - 1$, and the right side has degree exactly $\deg P + \deg Q$. This is a contradiction.
 
-*Remainder transfer.* Let $L_{\mathrm{approx}}$ be the integer polynomial evaluated on the stage-$M$ truncations, $L_{\mathrm{exact}}$ the same polynomial evaluated on the exact values, and $S = D_M q^{dM}$. By hypothesis $S L_{\mathrm{approx}}$ is a nonzero integer, so $S|L_{\mathrm{approx}}| \ge 1$. By the triangle inequality $|L_{\mathrm{approx}}| \le |L_{\mathrm{exact}}| + \varepsilon_{\mathrm{tot}}$, so
+*Remainder transfer.* Let $L_{\mathrm{approx}}$ be the integer polynomial evaluated on the stage-$M$ truncations, $L_{\mathrm{exact}}$ the same polynomial evaluated on the exact values, and $S = D_M^d q^{dM}$. By hypothesis $S L_{\mathrm{approx}}$ is a nonzero integer, so $S|L_{\mathrm{approx}}| \ge 1$. By the triangle inequality $|L_{\mathrm{approx}}| \le |L_{\mathrm{exact}}| + \varepsilon_{\mathrm{tot}}$, so
 $$
 S\,|L_{\mathrm{exact}}| \;\ge\; 1 - S\,\varepsilon_{\mathrm{tot}} \;>\; 0.
 $$
@@ -47,4 +47,6 @@ up to $O(\varepsilon^3)$. Multiply $[n]_{(1+\varepsilon)^{-2}}$ by $[n+1]_{(1+\v
 $$
 \tfrac{n(n+1)}{6}\bigl[n(4n-1) + (n-1)(4n+1) - 6n(n-1)\bigr] = \tfrac{n(n+1)(2n^2+2n-1)}{6}.
 $$
+The closed form gives the same coefficients. Since $q\sum_{j<m}q^{2j} = q^m[m]_q$ in balanced $q$-integers, and the same with $q$ and $q^{-1}$ exchanged, $\lambda_n = (q^{1-n}[n]_q)(q^{n}[n+1]_q) = q\,[n]_q[n+1]_q$; the product $[n]_q[n+1]_q$ is even in $\log q$ and so contributes no linear term, and the linear shift is that of the factor $q = 1 + \varepsilon$.
+
 These are the stated coefficients, and they can be checked directly at $n = 1$: there $\lambda_1 = [2]_{(1+\varepsilon)^2} = 1 + (1+\varepsilon)^2 = 2 + 2\varepsilon + \varepsilon^2$, which matches $2 + 2\varepsilon + \tfrac{2\cdot 3}{6}\varepsilon^2$. ∎
