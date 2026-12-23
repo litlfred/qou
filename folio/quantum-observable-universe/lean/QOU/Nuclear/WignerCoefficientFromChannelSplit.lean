@@ -18,12 +18,13 @@ Bean `qou-8d6i`.  Owner cards 2026-12-11 (verbatim): *"Yes, derive κ_W then 3 a
    `(1 − st)(s − t) = 2 (s − t)`.  A pair in contact is spatially even, so it lies on `st = −1`, the
    image of `(1 − st)/2`.  Summed over the even pairs, `s − t` therefore gives the same total as
    over all pairs: the spin-minus-isospin exchange does not care which pairs are even.
-2. **Pair sums (cited, as hypotheses of `PairSums`).**  Over the `A` nucleons of a state with spin
+2. **Pair sums (hypotheses of `PairSums` here, proved in `QOU.Nuclear.NucleonPairSums`).**
+   Over the `A` nucleons of a state with spin
    `S`, isospin `T` and spin–isospin shape `λ`:
    `4 Σ_{i<j} s_ij = 4S(S+1) + A(A − 4)` and `4 Σ_{i<j} t_ij = 4T(T+1) + A(A − 4)`, by Dirac's
    exchange identity `s_ij = (1 + σ_i·σ_j)/2` (Dirac 1929); and `Σ_{i<j} (st)_ij = c(λ)`, the content
-   sum, because the sum of all transpositions acts on the block `λ` by `c(λ)` (Jucys 1966; Murphy 1981;
-   cited in `NucleonSU4Characters`).  The number of spatially even pairs is
+   sum, because the sum of all transpositions acts on the block `λ` by `c(λ)` (Jucys 1966; Murphy 1981).
+   The number of spatially even pairs is
    `N_even = (A(A−1)/2 − c(λ))/2`, since `r_ij = −(st)_ij` for fermions.
 3. **Contact counting (the reading the owner chose for the edge weights, at the scale of a nucleus).**
    The `zA/2` contacts (FCC coordination `z = 12`) are spread evenly over the `N_even` even pairs, and
@@ -71,7 +72,8 @@ section Nucleus
 
 variable {R : Type*} [CommRing R]
 
-/-- **Pair sums over a nucleus (cited).**  `A` nucleons, `S2 = 4S(S+1)`, `T2 = 4T(T+1)`, `c` the content
+/-- **Pair sums over a nucleus** (proved for every nucleon state in
+`NucleonPairSums.pairSums_of_state`).  `A` nucleons, `S2 = 4S(S+1)`, `T2 = 4T(T+1)`, `c` the content
 sum of the spin–isospin shape, `sumS`, `sumT`, `sumST` the pair sums of the spin, isospin and
 spin–isospin exchanges, `nEven` the number of spatially even pairs.  The fields are Dirac's exchange
 identity, the class-sum-of-transpositions identity, and the fermion relation `r = −st`. -/
@@ -81,7 +83,7 @@ structure PairSums (A S2 T2 c sumS sumT sumST nEven : R) : Prop where
   content : sumST = c
   even_count : 4 * nEven = A * (A - 1) - 2 * c
 
-/-- **The contact energy of a nucleus.**  With the pair sums (cited), the even-sector sum
+/-- **The contact energy of a nucleus.**  With the pair sums, the even-sector sum
 `hEvenF4` (a hypothesis: the pair-sum reading of `even_projector_split`, that the even-pair sum of
 `s − t` is the all-pair sum), and contact counting
 `8 · nEven · E = z A · (Σ_even force4)` (that is, `nEven · E = (zA/2) · Σ_even F` with

@@ -3,9 +3,9 @@
   "id": "DR-1963",
   "status": "decided",
   "kind": "ruling",
-  "title": "Three library Lean proofs replace assumed results; two superseded Lean files are retired",
+  "title": "Library Lean proofs replace assumed results; two superseded Lean files are retired",
   "decides": "Merge three new Lean proofs for library results?",
-  "statement": "Merge three library Lean proofs that replace assumed results (the symmetric channel of the Hecke algebra sees only the writhe; nuclear spin parity; the graded energy bound), and retire the two superseded Lean files for the transfer matrix and the electromagnetic coupling to the Recycle Bin.",
+  "statement": "Merge three library Lean proofs that replace assumed results (the symmetric channel of the Hecke algebra sees only the writhe; nuclear spin parity; the graded energy bound), and retire the two superseded Lean files for the transfer matrix and the electromagnetic coupling to the Recycle Bin. The graded energy bound was afterwards withdrawn from the pull request (2026-12-23): the hypothesis of its Lean theorem cannot be satisfied, so it was not a proof.",
   "topics": [
     "lean",
     "merge",
@@ -63,7 +63,7 @@
     },
     {
       "kind": "file",
-      "ref": "`lean/HeckeTemperleyLieb/SymmetricChannelWrithe.lean`, `lean/QOU/MassTheory/nuclear_spin_parity.lean`, `mass-theory/graded-hecke-energy-truncation-bound.lean`; `fsh-guts/retired-lean/assumed-lean-2026-12-22/`; bean qou-mybv"
+      "ref": "`lean/HeckeTemperleyLieb/SymmetricChannelWrithe.lean`, `lean/QOU/MassTheory/nuclear_spin_parity.lean`; `fsh-guts/retired-lean/assumed-lean-2026-12-22/`; bean qou-mybv"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -83,7 +83,7 @@
       "note": "from owner-rulings.md line 17"
     }
   ],
-  "summary": "Three library Lean proofs replace assumed results; two superseded Lean files are retired",
+  "summary": "Library Lean proofs replace assumed results; two superseded Lean files are retired",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
