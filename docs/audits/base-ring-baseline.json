@@ -289,10 +289,6 @@
   "BraidKnotOctonion/KeystoneJucysMurphyTwist.lean": {
    "field-class": 2
   },
-  "BraidKnotOctonion/KeystoneLRModulusFold.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
   "BraidKnotOctonion/KeystoneMcKayValueMap.lean": {
    "field-class": 1
   },
@@ -628,9 +624,6 @@
    "field-class": 1,
    "field-tactic": 4
   },
-  "HeckeTemperleyLieb/CrossingConvexity.lean": {
-   "field-class": 2
-  },
   "HeckeTemperleyLieb/DiagonalSeparation.lean": {
    "field-class": 1
   },
@@ -642,10 +635,6 @@
   },
   "HeckeTemperleyLieb/GenericParameter.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/H2KaehlerDegrees.lean": {
-   "field-class": 2,
-   "field-tactic": 4
   },
   "HeckeTemperleyLieb/H2TraceForm.lean": {
    "field-class": 1
@@ -698,7 +687,6 @@
    "field-tactic": 1
   },
   "HeckeTemperleyLieb/MarkovTraceClassicalLimit.lean": {
-   "field-class": 3,
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/MarkovZFullBarCondition.lean": {
@@ -720,9 +708,6 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeight.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/OcneanuWeightAddCell.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightBranching.lean": {
@@ -979,15 +964,9 @@
   "QCalculus/FaddeevPhiEllipticFreedom.lean": {
    "field-tactic": 1
   },
-  "QCalculus/HabiroEvaluationTrichotomy.lean": {
-   "field-class": 2
-  },
   "QCalculus/QDifferenceConfluentObstruction.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QCalculus/QHeatKernelHabiroExpansion.lean": {
-   "field-class": 1
   },
   "QCalculus/ThomaeJacksonCalculus.lean": {
    "field-class": 1
@@ -1518,10 +1497,6 @@
   },
   "QOU/MassTheory/BrunnianWordN3TwoRow.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/C1FormalSolutionGrowth.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/MassTheory/C1KernelAsShiftSum.lean": {
    "field-class": 1

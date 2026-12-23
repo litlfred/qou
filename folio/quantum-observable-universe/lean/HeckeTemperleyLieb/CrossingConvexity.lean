@@ -60,9 +60,8 @@ that is what is proved.
 ## Base ring (§7c)
 
 §1–§4 are over a commutative ring, with `1/h` read as `Ring.inverse h` (which
-is `h⁻¹` over a field); the cone-exit inequality of §2 needs an ordered field
-for `0 < h`, and the averaged letters of §5 a characteristic-zero field for the
-literal `1/2`.  No archimedean content beyond the order.
+is `h⁻¹` over a field); the cone-exit inequality of §2 needs an order on the
+ring, for `0 < h`, and the averaged letters of §5 need a half in the ring.  No archimedean content beyond the order.
 -/
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -168,7 +167,7 @@ theorem pow_coords_spec {h s : K} (hs : IsCrossing h s) :
     than what was proved and made it look as though positivity were doing work
     somewhere. It also forced the whole statement into the ordered section,
     requiring `[LinearOrder K] [IsStrictOrderedRing K]` for an identity that
-    needs only `[Field K]` — the §7c defect of inheriting archimedean structure
+    needs only a commutative ring — the §7c defect of inheriting archimedean structure
     a statement does not use.
 
     Contrast `crossingCoord_snd_neg_of_two_le` immediately below in `Ordered`,
@@ -186,7 +185,7 @@ theorem sq_crossingCoord_snd {h : K} :
 end Coords
 
 section Ordered
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The constant coordinate of `s^{k+2}` is strictly positive when `h > 0`.
 Proved together with the next index so the two-step recursion closes. -/
@@ -206,15 +205,15 @@ theorem pow_coords_fst_pos {h : K} (hh : 0 < h) :
       rw [this]
       exact add_pos (mul_pos hh ih.2) ih.1
 
-/-- **Composing crossings leaves the cone.**  For `k ≥ 2` and `h > 0`, the
+/-- **Composing crossings leaves the cone.**  For `k ≥ 2` and a unit `h > 0`, the
 `s⁻¹` coordinate of `s^k` is strictly negative, so `s^k` is not a nonnegative
 combination of the two crossings. -/
-theorem crossingCoord_snd_neg_of_two_le {h : K} (hh : 0 < h) (k : ℕ) :
+theorem crossingCoord_snd_neg_of_two_le {h : K} (hh : 0 < h) (hu : IsUnit h) (k : ℕ) :
     (toCrossingCoords h (pow_coords h (k + 2)).1 (pow_coords h (k + 2)).2).2 < 0 := by
-  rw [crossingCoord_snd, Ring.inverse_eq_inv']
-  have := (pow_coords_fst_pos hh k).1
-  have : 0 < (pow_coords h (k + 2)).1 * h⁻¹ := mul_pos this (inv_pos.mpr hh)
-  linarith
+  rw [crossingCoord_snd, neg_lt_zero]
+  refine mul_pos (pow_coords_fst_pos hh k).1 (pos_of_mul_pos_right ?_ hh.le)
+  rw [Ring.mul_inverse_cancel h hu]
+  exact one_pos
 
 end Ordered
 
@@ -249,28 +248,26 @@ end Trace
 /-! ## 4. Every atom letter is a convex combination of the two crossings -/
 
 section Letters
--- `CharZero` is LOAD-BEARING, not decoration: the residual goal without it is
--- `2⁻¹ * 2 = 1`, which fails in characteristic 2, where `1/2` names nothing and
--- "convex combination" has no content. An earlier draft dropped the `2 ≠ 0`
--- hypotheses as unnecessary and Lean rejected it.
-variable {K : Type*} [Field K] [CharZero K]
+-- A half is needed: in characteristic 2 there is none, and "convex combination" has no content.
+-- Below `t` is a half of `K`, so `t ^ 2` is a quarter.
+variable {K : Type*} [CommRing K]
 
 /-- The averaged crossing is the midpoint of the two crossings. -/
-theorem averaged_letter (h s : K) :
-    s - h / 2 = (1 / 2) * s + (1 / 2) * opp h s := by
-  unfold opp; ring
+theorem averaged_letter (h s t : K) (ht : 2 * t = 1) :
+    s - h * t = t * s + t * opp h s := by
+  unfold opp; linear_combination -s * ht
 
 /-- The colour-weighted letter `σ - h(1/2 - δ/4)` in two-crossing coordinates. -/
-theorem weighted_letter (h s d : K) :
-    s - h * (1 / 2 - d / 4)
-      = (1 / 2 + d / 4) * s + (1 / 2 - d / 4) * opp h s := by
-  unfold opp; ring
+theorem weighted_letter (h s d t : K) (ht : 2 * t = 1) :
+    s - h * (t - d * t ^ 2)
+      = (t + d * t ^ 2) * s + (t - d * t ^ 2) * opp h s := by
+  unfold opp; linear_combination -s * ht
 
-/-- Its weights sum to one — the letter is an affine combination, and a convex
+/-- Its weights sum to one: the letter is an affine combination, and a convex
 one exactly when both weights are nonnegative. -/
-theorem weighted_letter_weights_sum (d : K) :
-    (1 / 2 + d / 4) + (1 / 2 - d / 4) = 1 := by
-  ring
+theorem weighted_letter_weights_sum (d t : K) (ht : 2 * t = 1) :
+    (t + d * t ^ 2) + (t - d * t ^ 2) = 1 := by
+  linear_combination ht
 
 end Letters
 
