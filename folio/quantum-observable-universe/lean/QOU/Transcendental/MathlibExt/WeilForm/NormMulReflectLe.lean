@@ -1,6 +1,5 @@
 import QOU.Transcendental.MathlibExt.LaplaceTest.Decay
 import QOU.Transcendental.MathlibExt.LaplaceTest.CompSub
-import QOU.Transcendental.MathlibExt.WeilForm.ReReflect
 
 /-!
 # Weil's form for an arbitrary set of zeros
@@ -36,7 +35,7 @@ theorem norm_mul_reflect_le {F : ℂ → ℂ} (hF : IsLaplace F) (B : ℝ) (k : 
   refine ⟨|C₂| * |C₃|, by positivity, fun ρ hρ => ?_⟩
   have h1 := hC₂ (ρ - 1 / 2) (by simpa using hρ)
   have h2 := hC₃ ((1 - conj ρ) - 1 / 2) (by
-    rw [show ((1 - conj ρ) - 1 / 2).re = (1 - conj ρ).re - 1 / 2 by simp, re_reflect, abs_neg]
+    rw [show ((1 - conj ρ) - 1 / 2).re = -(ρ.re - 1 / 2) by simp; ring, abs_neg]
     exact hρ)
   rw [sub_add_cancel] at h1 h2
   have h3 : ‖F ρ‖ ≤ (1 + ‖ρ - 1 / 2‖ ^ k)⁻¹ * |C₂| := by

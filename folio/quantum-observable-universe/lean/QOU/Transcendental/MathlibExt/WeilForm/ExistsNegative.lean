@@ -45,7 +45,7 @@ theorem exists_negative {m : ℂ → ℕ} {B : ℝ} (hB : ∀ ρ, m ρ ≠ 0 →
   obtain ⟨hsym, A, hA, hΨa⟩ := hev a
   set ρ₁ := 1 - conj ρ₀
   have hne : ρ₀ ≠ ρ₁ := fun h => ha <| by
-    have h1 := re_reflect ρ₀
+    have h1 : (1 - conj ρ₀).re - 1 / 2 = -(ρ₀.re - 1 / 2) := by simp; ring
     rw [show 1 - conj ρ₀ = ρ₁ from rfl, ← h] at h1
     change a = -a at h1; linarith
   set c : ℂ := 1 / 2 + ρ₀.im * I
@@ -61,7 +61,7 @@ theorem exists_negative {m : ℂ → ℕ} {B : ℝ} (hB : ∀ ρ, m ρ ≠ 0 →
   have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB ρ₀ h0)
   have hstrip : ∀ {ρ : ℂ}, |ρ.re - 1 / 2| ≤ B → |(ρ - 1 / 2).re| ≤ B := fun h => by simpa using h
   have hstrip' : ∀ {ρ : ℂ}, |ρ.re - 1 / 2| ≤ B → |((1 - conj ρ) - 1 / 2).re| ≤ B := fun {ρ} h => by
-    have := re_reflect ρ
+    have : (1 - conj ρ).re - 1 / 2 = -(ρ.re - 1 / 2) := by simp; ring
     rw [show ((1 - conj ρ) - 1 / 2).re = (1 - conj ρ).re - 1 / 2 by simp, this, abs_neg]; exact h
   -- far from the centre the transform is at most half of `A`
   have hcent : ∀ {F : ℂ → ℂ}, IsLaplace F → IsLaplace fun z => F (z + 1 / 2) := fun hF => by
