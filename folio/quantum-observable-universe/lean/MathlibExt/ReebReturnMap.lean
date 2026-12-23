@@ -31,6 +31,9 @@ def window (N : ℕ) (O : Set (ℝ × ℝ)) : Set E :=
   {p | ‖p.2‖ < 2 * p.2.re} ∩
     (fun p : E => ((N : ℝ) * (p.1 * conj p.2 / ‖p.2‖).re, (N : ℝ) * (p.1 * conj p.2 / ‖p.2‖).im)) ⁻¹' O
 
+/-- The disc transverse to the flow: the points where the second coordinate is real and positive. -/
+def disc : Set E := {p | p ∈ sphere ∧ p.2.im = 0 ∧ 0 < p.2.re}
+
 theorem isOpen_window (N : ℕ) {O : Set (ℝ × ℝ)} (hO : IsOpen O) : IsOpen (window N O) := by
   refine ContinuousOn.isOpen_inter_preimage ?_
     (isOpen_lt continuous_snd.norm (continuous_const.mul (continuous_re.comp continuous_snd))) hO
@@ -73,6 +76,23 @@ theorem sixth {θ : ℝ} (h : 1 / 2 < Real.cos θ) :
   rw [Real.cos_pi_div_three] at this
   linarith
 
+theorem lift_mem_disc {θ : ℝ} {Z : ℂ} (h : ‖Z‖ ≤ 1 / 2) :
+    Perturbation.lift θ Z ∈ disc ↔ Real.sin θ = 0 ∧ 0 < Real.cos θ := by
+  have hs : 0 < √(1 - normSq Z) := Real.sqrt_pos.2 (pos_of_le h)
+  rw [disc, mem_setOf_eq, and_iff_right (lift_mem h)]
+  simp only [Perturbation.lift, re_ofReal_mul, im_ofReal_mul,
+    exp_ofReal_mul_I_re, exp_ofReal_mul_I_im, mul_eq_zero, hs.ne', false_or, mul_pos_iff_of_pos_left hs]
+
+/-- Inside one turn the disc is not met. -/
+theorem not_mem_disc {θ : ℝ} (h0 : 0 < θ) (h1 : θ < 2 * Real.pi) :
+    ¬ (Real.sin θ = 0 ∧ 0 < Real.cos θ) := by
+  rintro ⟨h2, h3⟩
+  rcases lt_trichotomy θ Real.pi with h | h | h
+  · exact (Real.sin_pos_of_pos_of_lt_pi h0 h).ne' h2
+  · rw [h, Real.cos_pi] at h3; linarith
+  · rw [← Real.sin_sub_two_pi] at h2
+    exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith) (by linarith)).ne h2
+
 section period
 
 variable {K : Perturbation} {N : ℕ} {p q : ℝ × ℝ} {z : ℝ → ℂ}
@@ -82,7 +102,7 @@ theorem period (hN : 0 < N) (hq : ∀ θ ∈ Icc Real.pi (2 * Real.pi), z θ = t
     (hp : ∀ θ ∈ Icc 0 (Real.pi / 3), z θ = toC ((N : ℝ)⁻¹ • p))
     (hz : ∀ θ ∈ Icc 0 (2 * Real.pi), ‖z θ‖ ≤ 1 / 2 ∧ HasDerivAt z (K.Y (cexp (θ * I), z θ)) θ)
     {φ : ℝ → E} (hφ : ∀ t, HasDerivAt φ (K.R (φ t)) t) (h0 : φ 0 = base N p) :
-    ∃ T : ℝ, 1 ≤ T ∧ φ T = base N q ∧
+    ∃ T : ℝ, 1 ≤ T ∧ φ T = base N q ∧ (∀ t ∈ Ioo 0 T, φ t ∉ disc) ∧
       ∀ O : Set (ℝ × ℝ), p ∉ O → q ∉ O → ∀ t ∈ Icc 0 T, φ t ∉ window N O := by
   have hπ := Real.pi_pos
   have h2π : (0 : ℝ) ≤ 2 * Real.pi := by linarith
@@ -114,7 +134,7 @@ theorem period (hN : 0 < N) (hq : ∀ θ ∈ Icc Real.pi (2 * Real.pi), z θ = t
   set S : ℝ → ℝ := fun t => ∫ x in (0 : ℝ)..t, r x with hSd
   have hS0 : S 0 = 0 := by simp [hSd]
   have hSc : Continuous S := intervalIntegral.continuous_primitive (fun _ _ => hrc.intervalIntegrable _ _) 0
-  refine ⟨S (2 * Real.pi), ?_, ?_, fun O hpO hqO t ht => ?_⟩
+  refine ⟨S (2 * Real.pi), ?_, ?_, fun t ht => ?_, fun O hpO hqO t ht => ?_⟩
   · have := intervalIntegral.integral_mono_on h2π (intervalIntegrable_const (c := (7 / 8 : ℝ)))
       (hrc.intervalIntegrable (μ := volume) 0 (2 * Real.pi)) fun x _ => (hr1 x).1
     simp only [intervalIntegral.integral_const, smul_eq_mul] at this
@@ -123,6 +143,11 @@ theorem period (hN : 0 < N) (hq : ∀ θ ∈ Icc Real.pi (2 * Real.pi), z θ = t
   · rw [hS _ ⟨h2π, le_rfl⟩]
     simp only [hq _ ⟨by linarith, le_rfl⟩, base, Perturbation.lift]
     simp
+  · obtain ⟨θ, hθ, rfl⟩ := intermediate_value_Icc h2π hSc.continuousOn (hS0.symm ▸ Ioo_subset_Icc_self ht)
+    rw [hS θ hθ, lift_mem_disc (hz θ hθ).1]
+    refine not_mem_disc (lt_of_le_of_ne hθ.1 ?_) (lt_of_le_of_ne hθ.2 ?_)
+    · rintro rfl; exact ht.1.ne' hS0
+    · rintro rfl; exact ht.2.ne rfl
   · rw [← hS0] at ht
     obtain ⟨θ, hθ, rfl⟩ := intermediate_value_Icc h2π hSc.continuousOn ht
     rw [hS θ hθ, lift_mem_window (hz θ hθ).1]
@@ -133,24 +158,27 @@ theorem period (hN : 0 < N) (hq : ∀ θ ∈ Icc Real.pi (2 * Real.pi), z θ = t
 
 end period
 
+theorem norm_base {N : ℕ} (hN : 0 < N) {M : ℝ} (hM : 4 * M ≤ N) {p : ℝ × ℝ} (hp : ‖p‖ ≤ M) :
+    ‖toC ((N : ℝ)⁻¹ • p)‖ ≤ 1 / 2 := by
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  refine (norm_toC_le _).trans ?_
+  rw [norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos hN0, inv_mul_eq_div]
+  have : ‖p‖ / N ≤ 1 / 4 := by rw [div_le_iff₀ hN0]; linarith
+  linarith
+
 theorem base_mem_window {N : ℕ} (hN : 0 < N) {M : ℝ} (hM : 4 * M ≤ N) {p : ℝ × ℝ} (hp : ‖p‖ ≤ M)
     {O : Set (ℝ × ℝ)} : base N p ∈ window N O ↔ p ∈ O := by
-  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
-  have h : ‖toC ((N : ℝ)⁻¹ • p)‖ ≤ 1 / 2 := by
-    refine (norm_toC_le _).trans ?_
-    rw [norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos hN0, inv_mul_eq_div]
-    have : ‖p‖ / N ≤ 1 / 4 := by rw [div_le_iff₀ hN0]; linarith
-    linarith
-  rw [base, lift_mem_window h, scale_back hN, Real.cos_zero]
+  rw [base, lift_mem_window (norm_base hN hM hp), scale_back hN, Real.cos_zero]
   exact and_iff_right (by norm_num)
 
 /-- **A Reeb flow with a prescribed return map.** There are a scale `N` and a smooth contact form on the
 3-sphere, with Reeb field `K.R`, such that every integral curve `φ` that starts over `p` follows the steps
-`Path M L`: it reaches the window over `O` in finite positive time if a finite number of steps leads from `p`
+`Path M L`: its first return to the disc is over `q` if one step leads from `p` to `q`; it reaches the window over `O` in finite positive time if a finite number of steps leads from `p`
 into `O`, and it never does if an infinite sequence of steps starts at `p` and avoids `O`. -/
 theorem exists_reeb (L : List (ℝ × ℝ → ℝ)) (hL : ∀ f ∈ L, Good f) (M : ℝ) :
-    ∃ (N : ℕ) (K : Perturbation), 0 < N ∧ (∀ p, ‖p‖ ≤ M → base N p ∈ sphere) ∧
+    ∃ (N : ℕ) (K : Perturbation), 0 < N ∧ (∀ p, ‖p‖ ≤ M → base N p ∈ disc) ∧
       ∀ (p : ℝ × ℝ) (φ : ℝ → E), φ 0 = base N p → (∀ t, HasDerivAt φ (K.R (φ t)) t) →
+      (∀ q, ‖p‖ ≤ M → Path M L p q → ∃ T, 0 < T ∧ φ T = base N q ∧ ∀ t ∈ Ioo 0 T, φ t ∉ disc) ∧
       ∀ (O : Set (ℝ × ℝ)) (P : ℕ → ℝ × ℝ), P 0 = p → (∀ k, ‖P k‖ ≤ M) →
         (∀ n, (∀ k < n, Path M L (P k) (P (k + 1))) → P n ∈ O → ∃ t, 0 ≤ t ∧ φ t ∈ window N O) ∧
         ((∀ k, Path M L (P k) (P (k + 1))) → (∀ k, P k ∉ O) → ∀ t, 0 ≤ t → φ t ∉ window N O) := by
@@ -160,19 +188,17 @@ theorem exists_reeb (L : List (ℝ × ℝ → ℝ)) (hL : ∀ f ∈ L, Good f) (
   have hN : 0 < N := lt_max_of_lt_left hN₀
   have hNM : 4 * M ≤ N := hN₁.trans (by exact_mod_cast le_max_right _ _)
   obtain ⟨K, hK⟩ := H N (le_max_left _ _)
-  refine ⟨N, K, hN, fun p hp => ?_, fun p φ h0 hφ O P hP0 hP => ?_⟩
-  · refine lift_mem ?_
-    have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
-    refine (norm_toC_le _).trans ?_
-    rw [norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos hN0, inv_mul_eq_div]
-    have : ‖p‖ / N ≤ 1 / 4 := by rw [div_le_iff₀ hN0]; linarith
-    linarith
+  refine ⟨N, K, hN, fun p hp => ?_, fun p φ h0 hφ => ⟨fun q hp hq => ?_, fun O P hP0 hP => ?_⟩⟩
+  · rw [base, lift_mem_disc (norm_base hN hNM hp)]; simp
+  · obtain ⟨z, h1, h2, h3⟩ := hK _ _ hp hq
+    obtain ⟨T, hT, hT', h4, -⟩ := period hN h1 h2 h3 hφ h0
+    exact ⟨T, by linarith, hT', h4⟩
   -- one step, from any time
   have step : ∀ k, Path M L (P k) (P (k + 1)) → ∀ s, φ s = base N (P k) → ∃ s', s + 1 ≤ s' ∧
       φ s' = base N (P (k + 1)) ∧ (P k ∉ O → P (k + 1) ∉ O → ∀ t ∈ Icc s s', φ t ∉ window N O) := by
     intro k hk s hs
     obtain ⟨z, h1, h2, h3⟩ := hK _ _ (hP k) hk
-    obtain ⟨T, hT, hT', h4⟩ := period hN h1 h2 h3 (φ := fun t => φ (t + s))
+    obtain ⟨T, hT, hT', -, h4⟩ := period hN h1 h2 h3 (φ := fun t => φ (t + s))
       (fun t => (hφ (t + s)).comp_add_const t s) (by simpa using hs)
     refine ⟨T + s, by linarith, hT', fun h5 h6 t ht => ?_⟩
     simpa using h4 O h5 h6 (t - s) ⟨by linarith [ht.1], by linarith [ht.2]⟩
