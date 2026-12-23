@@ -2,13 +2,13 @@
 # qou-mmpc
 $schema: bean/1.0.0
 title: "Prove Milnor–Moore and Quillen's plus construction in Lean (part 7 of Borel, qou-g7f9)"
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T23:14:00Z
-updated_at: 2026-12-23T00:15:00Z
+updated_at: 2026-12-23T16:08:00Z
 parent: qou-g7f9
 ---
 
@@ -132,3 +132,12 @@ Left: the PRs, and the imports in QOU.lean. Borel's theorem itself is the parent
   /mnt/project-files/milnor-moore/bundle/k-theory-part2.bundle. Waits for PR #18097, the 35 Kan files of the
   thread on relative Lie algebra cohomology and the Kuenneth files of PR #18131. The bundle also holds the
   other threads' files as they were; ours to propose are listed in /mnt/project-files/milnor-moore/bundle/part2-files.txt.
+
+## Done, 2026-12-23
+
+Both requests are on main: PR #18097 (07 to 08 UTC work, merged 08:51 UTC) and PR #18246 (merged 15:06 UTC).
+K_n(R) is defined for every ring R; `KTheory.kPrimitiveEquiv` gives K_n(R) tensor k as the primitive part of
+H_n(GL(R); k) for n >= 2 and every commutative Q-algebra k; `rationalKEquiv` is the case k = Q;
+`kHurewicz_naturality` is naturality in R; `kOneEquiv` is K_1. No sorry, no new axioms.
+Still over a semisimple quotient of Q: `RationalHurewicz.lean`, VectorChains, VectorEigen. They are steps in the
+proof over Q; `SSet.hurewiczTensor_of_rat` extends the result to every commutative Q-algebra.
