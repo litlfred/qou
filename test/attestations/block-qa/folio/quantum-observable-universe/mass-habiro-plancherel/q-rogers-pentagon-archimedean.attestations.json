@@ -86,6 +86,22 @@
         "reviewed_at": "2026-12-11T20:56:01.573Z",
         "reviewed_sha": "436d2a63da2063417444f79282b3c54203b6091b",
         "evidence": "Statement .md:1-15 (q>0, Li2^q and log_q with symmetric [n]_q, uniform C_K(q-1)^2 on compact K in (0,1)^2 for q>=1/2) matches QRogersPentagonEstimate.lean:54 qRogers_pentagon_estimate (IsCompact K, K in (0,1)^2, exists C, forall q>=1/2, |five-term - logq*logq| <= C(q-1)^2); Li2q/logq (lines 44-49) are the stated series via symQInt (SymQIntReciprocalBound.lean:37 = (q^n-q^-n)/(q-q^-1)). No hidden hypotheses, not vacuous. Proof .md explains the Lean: Rogers-Abel in Li2 form (LiTwoFiveTermLogForm.liTwo_fiveTerm from rogersL_fiveTerm), |1/[n]_q-1/n|<=n log^2 q via sinh superadditivity and cubic Taylor (inv_symQInt_bound), series comparison, max of a continuous f on compact K gives r<1, log^2 q<=4(q-1)^2. Compiled after rebase onto 08e06d9628 in a private overlay; #print axioms: propext, Classical.choice, Quot.sound for all four theorems. No Matrix/field_simp."
+      },
+      {
+        "field_hash": {
+          "md": "9cee48b08cf0",
+          "ts": "408c053c0009",
+          "lean": "d03163bcb754",
+          "lean_statement": "ba90aecdff38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exact-error-bounds-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
+        "evidence": "Statement against qRogers_pentagon_explicit: q>0, 0<u,v<1, alpha and beta as defined, Rem the difference of the two sides, bounds with x=(q-1)^2/q, g and e as in the .md. The proof follows the Lean route: BalancedReciprocalBound, weighted_sub_bounds, liTwo_sub_bounds, log_sub_bounds, liTwo_fiveTerm. The closing remark on compact sets follows by continuity and is proved separately as qRogers_pentagon_estimate. Reviewed by the thread that made the edit, not independently."
       }
     ],
     "proof-statement-integrity": [
