@@ -1161,8 +1161,7 @@
    "field-tactic": 1
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/QBetaCanonicalMarkovWeightsDerived.lean": {
    "field-tactic": 4
@@ -1207,10 +1206,6 @@
   },
   "QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean": {
    "field-class": 2
-  },
-  "QOU/BraidsAndKnots/algebraic_quantum_volume_specialization.lean": {
-   "field-class": 3,
-   "field-tactic": 2
   },
   "QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean": {
    "field-class": 12,
@@ -1573,10 +1568,6 @@
   "QOU/MassTheory/BondChannelTzParity.lean": {
    "field-tactic": 6
   },
-  "QOU/MassTheory/BondFactorClassicalFloor.lean": {
-   "field-class": 1,
-   "field-tactic": 2
-  },
   "QOU/MassTheory/BorelProperTimeMoment.lean": {
    "field-class": 1
   },
@@ -1654,9 +1645,6 @@
   "QOU/MassTheory/EmFermionLoopFourTopology.lean": {
    "field-class": 5
   },
-  "QOU/MassTheory/FibreMonodromyOrderTwo.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/FourOneAPolynomialFromGluing.lean": {
    "field-class": 1,
    "field-tactic": 3
@@ -1695,9 +1683,6 @@
   "QOU/MassTheory/GroundStateOrderingRefutation.lean": {
    "field-class": 1,
    "field-tactic": 3
-  },
-  "QOU/MassTheory/GrowingWidthCutShapeExclusion.lean": {
-   "field-tactic": 1
   },
   "QOU/MassTheory/H4GPMTCumulantRatio.lean": {
    "field-class": 2,
@@ -1819,9 +1804,6 @@
   },
   "QOU/MassTheory/SWPeriodSuperExponential.lean": {
    "field-tactic": 1
-  },
-  "QOU/MassTheory/SaddleQShiftOffset.lean": {
-   "field-class": 4
   },
   "QOU/MassTheory/SelfConjugateStratumVanishes.lean": {
    "field-class": 1
