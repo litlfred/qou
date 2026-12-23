@@ -22,7 +22,7 @@ open scoped NNReal
 /-- **A locally compact group without characters is unimodular.** -/
 theorem isMulRightInvariant_of_forall_hom {G : Type*} [TopologicalSpace G] [Group G]
     [IsTopologicalGroup G] [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]
-    (h : ∀ (χ : G →* ℝ≥0) (g : G), χ g = 1) (μ : Measure G) [IsHaarMeasure μ] [InnerRegular μ] :
+    (h : ∀ (χ : G →* ℝ≥0) (g : G), χ g = 1) (μ : MeasureTheory.Measure G) [IsHaarMeasure μ] [InnerRegular μ] :
     μ.IsMulRightInvariant :=
   ⟨fun g => by
     rw [map_right_mul_eq_modularCharacterFun_smul μ g,

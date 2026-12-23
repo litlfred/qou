@@ -53,7 +53,8 @@ theorem exists_compact_smulH (y z : H3) (r : ℝ) :
     have h4 := mul_le_mul_of_nonneg_right h1 (norm_nonneg y.z)
     linarith
   have hKc : IsCompact (Metric.closedBall (0 : ℂ × ℂ × ℂ × ℂ) (max D E)) := isCompact_closedBall _ _
-  refine ⟨_, isClosedEmbedding_entries.isCompact_preimage hKc, fun g hg => ?_⟩
+  refine ⟨_, (Topology.IsClosedEmbedding.mk ⟨⟨rfl⟩, entries_injective⟩
+    isClosed_range_entries).isCompact_preimage hKc, fun g hg => ?_⟩
   obtain ⟨s, hs, h⟩ := liftH_smulH g y
   have h1 := near hg
   have h2 := near (p := z) (q := g • y) (C := r) (by rw [dist_comm]; exact hg)

@@ -17,7 +17,7 @@ namespace QOU.HyperbolicVolume
 open MeasureTheory Measure
 
 /-- **`SL₂(ℂ)` is unimodular.** -/
-theorem isMulRightInvariant_SL2 (μ : Measure SL2) [IsHaarMeasure μ] [InnerRegular μ] :
+theorem isMulRightInvariant_SL2 (μ : MeasureTheory.Measure SL2) [IsHaarMeasure μ] [InnerRegular μ] :
     μ.IsMulRightInvariant :=
   MathlibExt.Smearing.isMulRightInvariant_of_forall_hom (fun χ g => map_SL2_eq_one χ g) μ
 

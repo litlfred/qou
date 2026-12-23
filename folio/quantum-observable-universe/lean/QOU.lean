@@ -288,6 +288,7 @@ import CompactQuantumMetrics.OqSU2Casimir
 import QOU.Core.HyperbolicVolume.Reflection
 import QOU.Core.HyperbolicVolume.RegularVertices
 import QOU.Core.HyperbolicVolume.SL2Characters
+import QOU.Core.HyperbolicVolume.SL2Entries
 import QOU.Transcendental.CompactQuantumMetrics.OqSU2PeterWeylL2
 import CompactQuantumMetrics.PosSemidefTraceZero
 import CompactQuantumMetrics.SDP

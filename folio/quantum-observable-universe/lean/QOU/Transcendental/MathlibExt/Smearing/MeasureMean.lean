@@ -23,7 +23,7 @@ namespace MathlibExt.Smearing
 open MeasureTheory
 
 /-- The real size of the sets of finite measure, for a bi-invariant measure. -/
-def measureMean {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] (μ : Measure G)
+def measureMean {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] (μ : MeasureTheory.Measure G)
     [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] : InvariantMean G ℝ where
   P A := MeasurableSet A ∧ μ A ≠ ⊤
   m := μ.real
@@ -35,7 +35,7 @@ def measureMean {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] (μ 
   right g A _ := by rw [Measure.real, Measure.real, measure_preimage_mul_right]
 
 theorem measureMean_nonneg {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
-    (μ : Measure G) [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] (A : Set G) :
+    (μ : MeasureTheory.Measure G) [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] (A : Set G) :
     0 ≤ (measureMean μ).m A := measureReal_nonneg
 
 end MathlibExt.Smearing
