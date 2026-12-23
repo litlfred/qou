@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.DenseRadiusEqZero
 
 /-!
-# The `q`-exponential, step 26 of 29: `factorial_asymptotic`
+# The `q`-exponential, step 25 of 28: `factorial_asymptotic`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

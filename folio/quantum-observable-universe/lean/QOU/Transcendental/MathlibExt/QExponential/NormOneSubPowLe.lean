@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.TendstoConstRoot
 
 /-!
-# The `q`-exponential, step 15 of 29: `norm_one_sub_pow_le`
+# The `q`-exponential, step 15 of 28: `norm_one_sub_pow_le`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.RadiusInvOneSub
 
 /-!
-# The `q`-exponential, step 13 of 29: `radius_of_norm_eq_one`
+# The `q`-exponential, step 13 of 28: `radius_of_norm_eq_one`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

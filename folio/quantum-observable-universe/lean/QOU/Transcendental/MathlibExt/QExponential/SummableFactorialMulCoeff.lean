@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.TendstoFactorialDiv
 
 /-!
-# The `q`-exponential, step 28 of 29: `summable_factorial_mul_coeff`
+# The `q`-exponential, step 27 of 28: `summable_factorial_mul_coeff`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.RadiusOfLtOne
 
 /-!
-# The `q`-exponential, step 7 of 29: `bounded_of_recursion`
+# The `q`-exponential, step 7 of 28: `bounded_of_recursion`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

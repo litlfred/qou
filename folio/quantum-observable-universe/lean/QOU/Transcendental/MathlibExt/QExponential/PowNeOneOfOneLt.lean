@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.CoeffRatio
 
 /-!
-# The `q`-exponential, step 2 of 29: `pow_ne_one_of_one_lt`
+# The `q`-exponential, step 2 of 28: `pow_ne_one_of_one_lt`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

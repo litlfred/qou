@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.FactorialAsymptotic
 
 /-!
-# The `q`-exponential, step 27 of 29: `tendsto_factorial_div`
+# The `q`-exponential, step 26 of 28: `tendsto_factorial_div`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

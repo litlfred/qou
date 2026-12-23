@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.RadiusOfDiophantine
 
 /-!
-# The `q`-exponential, step 17 of 29: `radius_le`
+# The `q`-exponential, step 17 of 28: `radius_le`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

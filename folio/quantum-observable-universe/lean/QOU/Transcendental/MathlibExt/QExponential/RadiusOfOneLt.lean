@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.TendstoNormBracket
 
 /-!
-# The `q`-exponential, step 5 of 29: `radius_of_one_lt`
+# The `q`-exponential, step 5 of 28: `radius_of_one_lt`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

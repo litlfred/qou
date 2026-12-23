@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.NormEe
 
 /-!
-# The `q`-exponential, step 19 of 29: `ee_pow`
+# The `q`-exponential, step 19 of 28: `ee_pow`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

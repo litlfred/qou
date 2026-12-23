@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.SummableFactorialMulCoeff
 
 /-!
-# The `q`-exponential, step 29 of 29: `order_zero`
+# The `q`-exponential, step 28 of 28: `order_zero`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

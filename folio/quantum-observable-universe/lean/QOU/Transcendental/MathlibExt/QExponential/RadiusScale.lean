@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.RadiusScaleLe
 
 /-!
-# The `q`-exponential, step 11 of 29: `radius_scale`
+# The `q`-exponential, step 11 of 28: `radius_scale`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

@@ -2,7 +2,7 @@
 import QOU.Transcendental.MathlibExt.QExponential.BoundedOfRecursion
 
 /-!
-# The `q`-exponential, step 8 of 29: `norm_ofScalars`
+# The `q`-exponential, step 8 of 28: `norm_ofScalars`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in

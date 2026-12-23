@@ -14,10 +14,10 @@
      `C (a + b) ≤ C a * C b`, then `C k ≤ F₁ ^ k`.
   3. **Staircase count** (`sum_ceil_half`): `Σ_{r<n} ⌈r/2⌉ = ⌊n²/4⌋`.
 
-  The Hecke-specific inputs are standard theorems about the Iwahori–Matsumoto basis
-  `{T_w}` of `H_n(q)` \cite{iwahori1964, kassel2008}, not conjectures. They are carried here as
-  hypotheses because the corpus has a concrete Lean model of `H₃(q)` only
-  (`QOU.HeckeH3Model`):
+  The abstract statements take the Hecke-specific inputs as hypotheses. For `H_n(q)` itself they
+  are proved, over every nontrivial commutative ring, in
+  `QOU/StandardModel/PhotonStoppingDepthExact.lean` and in the sibling
+  `particles-defined/photon-filtration-depth-bounds.lean`:
   * `C m = span{T_w : ℓ(w) ≤ m}` is multiplicative, and `C (a+b) = C a * C b` for
     `a + b ≤ N`;
   * `T_{w₀} ∉ C (N − 1)`;
@@ -276,16 +276,16 @@ theorem photonSpace_pow_eq_top_of_le {k : ℕ} (hk : (m + 1) ^ 2 / 4 ≤ k) :
     Submodule.subset_span (Or.inl (Or.inl rfl))
   exact eq_top_iff.mpr ((photonSpace_pow_eq_top K q qi m).symm ▸ pow_mono_of_one_mem h1 hk)
 
-/-- **Photon stopping depth conjecture**, on presentation C. Let `q * qi = 1` (so `σᵢσInv i = 1`
+/-- **The photon stopping depth statement**, on presentation C. Let `q * qi = 1` (so `σᵢσInv i = 1`
 and the quadratic relation is `σ² = (q − qi)σ + 1`). If `q` is not a root of unity, the least
-power of the photon space that fills `H_{m+1}(q)` is `⌊(m+1)²/4⌋`. It is a named `Prop`, not
-asserted anywhere. (Restated by transport from `QOU.Hecke.IwahoriHecke`, owner card
+power of the photon space that fills `H_{m+1}(q)` is `⌊(m+1)²/4⌋`. It is proved, without the
+hypotheses, in `QOU/StandardModel/PhotonStoppingDepthExact.lean` (`photonStoppingDepthConj`). (Restated by transport from `QOU.Hecke.IwahoriHecke`, owner card
 2026-12-15.) -/
 def PhotonStoppingDepthConj : Prop :=
   q * qi = 1 → (∀ r : ℕ, 0 < r → q ^ r ≠ 1) →
     IsLeast {k : ℕ | photonSpace K q qi m ^ k = ⊤} ((m + 1) ^ 2 / 4)
 
-/-- With the upper bound proved, the conjecture is exactly its lower half. -/
+/-- With the upper bound proved, the statement is exactly its lower half. -/
 theorem conj_iff_lower :
     PhotonStoppingDepthConj K q qi m ↔
       (q * qi = 1 → (∀ r : ℕ, 0 < r → q ^ r ≠ 1) →

@@ -3466,6 +3466,7 @@ import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonModeNorm
 import QOU.StandardModel.PhotonStoppingDepth
+import QOU.StandardModel.PhotonStoppingDepthExact
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading
 import QOU.StandardModel.PhotonU1NeutralCut
@@ -7680,7 +7681,6 @@ import QOU.Transcendental.MathlibExt.QExponential.BoundedOfRecursion
 import QOU.Transcendental.MathlibExt.QExponential.CoeffRatio
 import QOU.Transcendental.MathlibExt.QExponential.DenseRadiusEqZero
 import QOU.Transcendental.MathlibExt.QExponential.EePow
-import QOU.Transcendental.MathlibExt.QExponential.EePowNeOne
 import QOU.Transcendental.MathlibExt.QExponential.FactorialAsymptotic
 import QOU.Transcendental.MathlibExt.QExponential.LeNormOneSubEe
 import QOU.Transcendental.MathlibExt.QExponential.NormEe

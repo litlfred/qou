@@ -11,7 +11,7 @@ import Mathlib.Topology.Instances.Irrational
 import Mathlib.Analysis.Complex.Exponential
 
 /-!
-# The `q`-exponential, step 1 of 29: `coeff_ratio`
+# The `q`-exponential, step 1 of 28: `coeff_ratio`
 
 Each module carries one archimedean step (issue #12834). The overview is in
 `QOU/Transcendental/MathlibExt/QExponential.lean`; the formal identities are in
