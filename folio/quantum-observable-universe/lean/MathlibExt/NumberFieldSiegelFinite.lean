@@ -294,15 +294,22 @@ theorem exists_top (P : ℕ → Prop) (N : ℕ) (h : ∃ l < N, P l) :
 
 variable (K) in
 /-- The constant bounding the pairings of two Siegel frames, in `SiegelFrame.nap_dot_gs_le`. -/
-noncomputable def pairConst (N : ℕ) (ρ t c : ℝ) : ℝ :=
-  max 1 (ρ ^ 2 * (max t 1 ^ N * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
-    Module.finrank ℚ K * max t 1 ^ N)))
+noncomputable def pairConst (N : ℕ) (ρ t c M : ℝ) : ℝ :=
+  max 1 (ρ ^ 2 * (max t 1 ^ N * (M * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
+    Module.finrank ℚ K * max t 1 ^ N))))
 
-theorem one_le_pairConst (N : ℕ) (ρ t c : ℝ) : 1 ≤ pairConst K N ρ t c := le_max_left _ _
+theorem one_le_pairConst (N : ℕ) (ρ t c M : ℝ) : 1 ≤ pairConst K N ρ t c M := le_max_left _ _
+
+/-- The image of a nonzero integer is a unit of `E`. -/
+theorem isUnit_of_ne {m : 𝓞 K} (hm : m ≠ 0) : IsUnit (mixedEmbedding K (m : K)) :=
+  (isUnit_iff_ne_zero.mpr (by exact_mod_cast hm : (m : K) ≠ 0)).map (mixedEmbedding K)
+
+/-- The squared norm of the scalar `m` of a denominator. -/
+noncomputable def denomConst (m : 𝓞 K) : ℝ := mixedEmbedding.norm (mixedEmbedding K (m : K)) ^ 2
 
 section Two
 
-variable {N : ℕ} {ρ t c : ℝ} {v v' : ℕ → Fin N → mixedSpace K}
+variable {N : ℕ} {ρ t c : ℝ} {v v' : ℕ → Fin N → mixedSpace K} {m : 𝓞 K}
 
 theorem dot_gs_v_of_lt (h : SiegelFrame N ρ t c v) {k l : ℕ} (hk : k < N) (hl : l < k) :
     dot (gs v k) (v l) = 0 := by
@@ -313,11 +320,12 @@ theorem dot_gs_v_of_lt (h : SiegelFrame N ρ t c v) {k l : ℕ} (hk : k < N) (hl
 `N(d'_k)` is at most a constant times `N(d_j)`. -/
 theorem SiegelFrame.norm_le_of_dot_ne (h : SiegelFrame N ρ t c v) (h' : SiegelFrame N ρ t c v')
     (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) (z : ℕ → ℕ → 𝓞 K)
-    (hz : ∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {k j : ℕ}
+    (hm : m ≠ 0)
+    (hz : ∀ p < N, mixedEmbedding K (m : K) • v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {k j : ℕ}
     (hk : k < N) (hj : j < N) (hne : dot (gs v' k) (gs v j) ≠ 0) :
     mixedEmbedding.norm (dot (gs v' k) (gs v' k)) ≤
-      max t 1 ^ N * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^ Module.finrank ℚ K *
-        (max t 1 ^ N * mixedEmbedding.norm (dot (gs v j) (gs v j)))) := by
+      max t 1 ^ N * (denomConst m * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
+        Module.finrank ℚ K * (max t 1 ^ N * mixedEmbedding.norm (dot (gs v j) (gs v j))))) := by
   set A := N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)
   have hA : 0 ≤ A := by positivity
   -- some `v_p`, `p ≤ j`, has a coordinate along some `v'_l`, `l ≥ k`
@@ -333,8 +341,10 @@ theorem SiegelFrame.norm_le_of_dot_ne (h : SiegelFrame N ρ t c v) (h' : SiegelF
         Finset.sum_eq_zero fun l hl => by
           rw [hno p hp l (Finset.mem_Ico.mp hl).1 (Finset.mem_Ico.mp hl).2]
           simp [dot]
-      rw [hz p (by omega), dot_sum_right, ← Finset.sum_range_add_sum_Ico _ hk.le, e1, e2,
-        add_zero]
+      have hm0 : mixedEmbedding K (m : K) * dot (gs v' k) (v p) = 0 := by
+        rw [← dot_smul_right, hz p (by omega), dot_sum_right,
+          ← Finset.sum_range_add_sum_Ico _ hk.le, e1, e2, add_zero]
+      exact ((isUnit_of_ne hm).mul_right_eq_zero).mp hm0
     obtain ⟨b, hb⟩ := exists_sub_proj v j (v j)
     have hgs : gs v j = v j - ∑ l ∈ range j, b l • v l := by
       rw [← hb, gs_eq_proj]; abel
@@ -349,7 +359,8 @@ theorem SiegelFrame.norm_le_of_dot_ne (h : SiegelFrame N ρ t c v) (h' : SiegelF
     intro l hLl hlN
     by_contra hzl
     exact htop' l hLl hlN ⟨by omega, hzl⟩
-  have hvp : v p = ∑ l ∈ range (L + 1), mixedEmbedding K (z l p : K) • v' l := by
+  have hvp : mixedEmbedding K (m : K) • v p =
+      ∑ l ∈ range (L + 1), mixedEmbedding K (z l p : K) • v' l := by
     have e : ∑ l ∈ Ico (L + 1) N, mixedEmbedding K (z l p : K) • v' l = 0 :=
       Finset.sum_eq_zero fun l hl => by
         rw [htop l (by have := (Finset.mem_Ico.mp hl).1; omega) (Finset.mem_Ico.mp hl).2]
@@ -357,8 +368,11 @@ theorem SiegelFrame.norm_le_of_dot_ne (h : SiegelFrame N ρ t c v) (h' : SiegelF
     rw [hz p (by omega), ← Finset.sum_range_add_sum_Ico _ (show L + 1 ≤ N by omega), e,
       add_zero]
   have h1 : mixedEmbedding.norm (dot (gs v' L) (gs v' L)) ≤
-      mixedEmbedding.norm (dot (v p) (v p)) := by
-    rw [hvp]
+      denomConst m * mixedEmbedding.norm (dot (v p) (v p)) := by
+    have e : mixedEmbedding.norm (dot (mixedEmbedding K (m : K) • v p)
+        (mixedEmbedding K (m : K) • v p)) = denomConst m * mixedEmbedding.norm (dot (v p) (v p)) := by
+      rw [dot_smul_left, dot_smul_right, ← mul_assoc, map_mul, norm_star_mul, denomConst]
+    rw [← e, hvp]
     exact norm_gs_le_norm_dot v' (fun i hi => h'.isUnit (by omega)) (fun l => z l p) hzL
   have h2 : mixedEmbedding.norm (dot (v p) (v p)) ≤
       A ^ Module.finrank ℚ K * mixedEmbedding.norm (dot (gs v p) (gs v p)) :=
@@ -366,23 +380,28 @@ theorem SiegelFrame.norm_le_of_dot_ne (h : SiegelFrame N ρ t c v) (h' : SiegelF
   have h3 := h.norm_le hpj hj
   have h4 := h'.norm_le hkL hLN
   have hT : 0 ≤ max t 1 ^ N := by positivity
+  have hM : 0 ≤ denomConst m := by rw [denomConst]; positivity
   calc mixedEmbedding.norm (dot (gs v' k) (gs v' k))
       ≤ max t 1 ^ N * mixedEmbedding.norm (dot (gs v' L) (gs v' L)) := h4
-    _ ≤ max t 1 ^ N * (A ^ Module.finrank ℚ K * mixedEmbedding.norm (dot (gs v p) (gs v p))) :=
-        mul_le_mul_of_nonneg_left (h1.trans h2) hT
-    _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h3 (by positivity)) hT
+    _ ≤ max t 1 ^ N * (denomConst m * (A ^ Module.finrank ℚ K *
+          mixedEmbedding.norm (dot (gs v p) (gs v p)))) :=
+        mul_le_mul_of_nonneg_left (h1.trans (mul_le_mul_of_nonneg_left h2 hM)) hT
+    _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left h3 (by positivity)) hM) hT
 
 /-- **Pairings of two Siegel frames.** At every place, `⟪gs'_k, gs_j⟫` is at most a constant
 times `|d_j|_w`. -/
 theorem SiegelFrame.nap_dot_gs_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame N ρ t c v')
     (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) (z : ℕ → ℕ → 𝓞 K)
-    (hz : ∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {k j : ℕ}
+    (hm : m ≠ 0)
+    (hz : ∀ p < N, mixedEmbedding K (m : K) • v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {k j : ℕ}
     (hk : k < N) (hj : j < N) (w : InfinitePlace K) :
     normAtPlace w (dot (gs v' k) (gs v j)) ≤
-      pairConst K N ρ t c * normAtPlace w (dot (gs v j) (gs v j)) := by
+      pairConst K N ρ t c (denomConst m) * normAtPlace w (dot (gs v j) (gs v j)) := by
   unfold pairConst
-  set C := max t 1 ^ N * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
-    Module.finrank ℚ K * max t 1 ^ N)
+  have hM : 0 ≤ denomConst m := by rw [denomConst]; positivity
+  set C := max t 1 ^ N * (denomConst m * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
+    Module.finrank ℚ K * max t 1 ^ N))
   set C' := max 1 (ρ ^ 2 * C)
   have hC' : 1 ≤ C' := le_max_left _ _
   have hdj := normAtPlace_nonneg w (dot (gs v j) (gs v j))
@@ -391,7 +410,7 @@ theorem SiegelFrame.nap_dot_gs_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame
     positivity
   set d := Module.finrank ℚ K
   have hd : d ≠ 0 := Module.finrank_pos.ne'
-  have hN := h.norm_le_of_dot_ne h' hρ ht hc z hz hk hj hne
+  have hN := h.norm_le_of_dot_ne h' hρ ht hc z hm hz hk hj hne
   have hN' : mixedEmbedding.norm (dot (gs v' k) (gs v' k)) ≤
       C * mixedEmbedding.norm (dot (gs v j) (gs v j)) := by
     refine hN.trans (le_of_eq ?_)
@@ -428,17 +447,18 @@ theorem SiegelFrame.nap_dot_gs_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame
 /-- The Gram–Schmidt coefficients of `v'` along `v` are bounded at every place. -/
 theorem SiegelFrame.nap_coef_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame N ρ t c v')
     (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) (z : ℕ → ℕ → 𝓞 K)
-    (hz : ∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {l k : ℕ}
+    (hm : m ≠ 0)
+    (hz : ∀ p < N, mixedEmbedding K (m : K) • v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {l k : ℕ}
     (hl : l < N) (hk : k < N) (w : InfinitePlace K) :
-    normAtPlace w (coef (gs v l) (v' k)) ≤ (1 + N * c) * pairConst K N ρ t c := by
-  set C' := pairConst K N ρ t c
-  have hC' : 1 ≤ C' := one_le_pairConst N ρ t c
+    normAtPlace w (coef (gs v l) (v' k)) ≤ (1 + N * c) * pairConst K N ρ t c (denomConst m) := by
+  set C' := pairConst K N ρ t c (denomConst m)
+  have hC' : 1 ≤ C' := one_le_pairConst N ρ t c _
   set a := normAtPlace w (dot (gs v l) (gs v l))
   have ha : 0 < a := normAtPlace_pos_of_isUnit (h.isUnit hl) w
   have hpair : ∀ i < N, normAtPlace w (dot (gs v l) (gs v' i)) ≤ C' * a := by
     intro i hi
     rw [dot_swap, normAtPlace_star]
-    exact h.nap_dot_gs_le h' hρ ht hc z hz hi hl w
+    exact h.nap_dot_gs_le h' hρ ht hc z hm hz hi hl w
   have hdot : normAtPlace w (dot (gs v l) (v' k)) ≤ (1 + N * c) * C' * a := by
     rw [v_eq v' k, dot_add_right, dot_sum_right]
     calc normAtPlace w (dot (gs v l) (gs v' k) +
@@ -465,9 +485,10 @@ theorem SiegelFrame.nap_coef_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame N
 
 /-- The coordinates of `v'_k` in the frame `v` solve a triangular system. -/
 theorem coef_eq_coord (h : SiegelFrame N ρ t c v) (γ : ℕ → ℕ → 𝓞 K)
-    (hγ : ∀ k < N, v' k = ∑ l ∈ range N, mixedEmbedding K (γ l k : K) • v l) {l k : ℕ}
+    (hγ : ∀ k < N, mixedEmbedding K (m : K) • v' k =
+      ∑ l ∈ range N, mixedEmbedding K (γ l k : K) • v l) {l k : ℕ}
     (hl : l < N) (hk : k < N) :
-    coef (gs v l) (v' k) = mixedEmbedding K (γ l k : K) +
+    coef (gs v l) (mixedEmbedding K (m : K) • v' k) = mixedEmbedding K (γ l k : K) +
       ∑ m ∈ Ico (l + 1) N, mixedEmbedding K (γ m k : K) * coef (gs v l) (v m) := by
   have hu : ∀ m < l + 1, IsUnit (dot (gs v m) (gs v m)) := fun m hm => h.isUnit (by omega)
   rw [hγ k hk, coef_sum, ← Finset.sum_range_add_sum_Ico _ hl.le,
@@ -483,30 +504,44 @@ theorem coef_eq_coord (h : SiegelFrame N ρ t c v) (γ : ℕ → ℕ → 𝓞 K)
 /-- **Bounded coordinates.** Every entry of `γ` is bounded at every place. -/
 theorem SiegelFrame.nap_coord_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame N ρ t c v')
     (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) (γ z : ℕ → ℕ → 𝓞 K)
-    (hγ : ∀ k < N, v' k = ∑ l ∈ range N, mixedEmbedding K (γ l k : K) • v l)
-    (hz : ∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {l k : ℕ}
+    (hγ : ∀ k < N, mixedEmbedding K (m : K) • v' k =
+      ∑ l ∈ range N, mixedEmbedding K (γ l k : K) • v l)
+    (hm : m ≠ 0)
+    (hz : ∀ p < N, mixedEmbedding K (m : K) • v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {l k : ℕ}
     (hl : l < N) (hk : k < N) (w : InfinitePlace K) :
     normAtPlace w (mixedEmbedding K (γ l k : K)) ≤
-      (1 + N * c) * pairConst K N ρ t c * (1 + N * c) ^ N := by
-  set Y := (1 + N * c) * pairConst K N ρ t c
+      (∑ w', normAtPlace w' (mixedEmbedding K (m : K))) * ((1 + N * c) *
+        pairConst K N ρ t c (denomConst m)) * (1 + N * c) ^ N := by
+  have hμ' : normAtPlace w (mixedEmbedding K (m : K)) ≤
+      ∑ w', normAtPlace w' (mixedEmbedding K (m : K)) :=
+    Finset.single_le_sum (f := fun w' => normAtPlace w' (mixedEmbedding K (m : K)))
+      (fun _ _ => normAtPlace_nonneg _ _) (Finset.mem_univ w)
+  set Y := (∑ w', normAtPlace w' (mixedEmbedding K (m : K))) * ((1 + N * c) *
+    pairConst K N ρ t c (denomConst m))
   have hY : 0 ≤ Y := by
-    have := one_le_pairConst (K := K) N ρ t c
+    have := one_le_pairConst (K := K) N ρ t c (denomConst m)
+    have := (normAtPlace_nonneg w _).trans hμ'
     positivity
   set q := 1 + N * c
   have hq : 1 ≤ q := by simp only [q]; nlinarith [hc]
-  have key : ∀ m l, N - m ≤ l → l < N →
-      normAtPlace w (mixedEmbedding K (γ l k : K)) ≤ Y * q ^ m := by
-    intro m
-    induction m with
+  have key : ∀ n' l, N - n' ≤ l → l < N →
+      normAtPlace w (mixedEmbedding K (γ l k : K)) ≤ Y * q ^ n' := by
+    intro n'
+    induction n' with
     | zero => intro l hl1 hl2; omega
-    | succ m ih =>
+    | succ n' ih =>
       intro l hl1 hl2
       have hcoef := coef_eq_coord h γ hγ hl2 hk
-      have hx : mixedEmbedding K (γ l k : K) = coef (gs v l) (v' k) -
+      have hcoefm' : normAtPlace w (coef (gs v l) (mixedEmbedding K (m : K) • v' k)) ≤ Y := by
+        rw [coef_smul, map_mul]
+        have := one_le_pairConst (K := K) N ρ t c (denomConst m)
+        exact mul_le_mul hμ' (h.nap_coef_le h' hρ ht hc z hm hz hl2 hk w) (normAtPlace_nonneg _ _)
+          ((normAtPlace_nonneg w _).trans hμ')
+      have hx : mixedEmbedding K (γ l k : K) = coef (gs v l) (mixedEmbedding K (m : K) • v' k) -
           ∑ m ∈ Ico (l + 1) N, mixedEmbedding K (γ m k : K) * coef (gs v l) (v m) := by
         rw [hcoef]; ring
       have hsum : ∑ m' ∈ Ico (l + 1) N, normAtPlace w (mixedEmbedding K (γ m' k : K) *
-          coef (gs v l) (v m')) ≤ ∑ m' ∈ Ico (l + 1) N, Y * q ^ m * c := by
+          coef (gs v l) (v m')) ≤ ∑ m' ∈ Ico (l + 1) N, Y * q ^ n' * c := by
         refine Finset.sum_le_sum fun m' hm' => ?_
         have hm'' := Finset.mem_Ico.mp hm'
         rw [map_mul]
@@ -515,43 +550,46 @@ theorem SiegelFrame.nap_coord_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame 
       have hcard : ((Ico (l + 1) N).card : ℝ) ≤ N := by
         rw [Nat.card_Ico]; exact_mod_cast Nat.sub_le _ _
       rw [hx]
-      calc normAtPlace w (coef (gs v l) (v' k) -
+      calc normAtPlace w (coef (gs v l) (mixedEmbedding K (m : K) • v' k) -
             ∑ m ∈ Ico (l + 1) N, mixedEmbedding K (γ m k : K) * coef (gs v l) (v m))
-          ≤ normAtPlace w (coef (gs v l) (v' k)) +
+          ≤ normAtPlace w (coef (gs v l) (mixedEmbedding K (m : K) • v' k)) +
             ∑ m' ∈ Ico (l + 1) N, normAtPlace w (mixedEmbedding K (γ m' k : K) *
               coef (gs v l) (v m')) := by
             rw [sub_eq_add_neg]
             refine (normAtPlace_add_le w _ _).trans (add_le_add le_rfl ?_)
             rw [normAtPlace_neg]
             exact normAtPlace_sum_le w _ _
-        _ ≤ Y + ∑ m' ∈ Ico (l + 1) N, Y * q ^ m * c :=
-            add_le_add (h.nap_coef_le h' hρ ht hc z hz hl2 hk w) hsum
-        _ = Y + (Ico (l + 1) N).card * (Y * q ^ m * c) := by
+        _ ≤ Y + ∑ m' ∈ Ico (l + 1) N, Y * q ^ n' * c :=
+            add_le_add hcoefm' hsum
+        _ = Y + (Ico (l + 1) N).card * (Y * q ^ n' * c) := by
             rw [Finset.sum_const, nsmul_eq_mul]
-        _ ≤ Y * q ^ m + N * (Y * q ^ m * c) := by
-            have h1 : Y ≤ Y * q ^ m := le_mul_of_one_le_right hY (one_le_pow₀ hq)
-            have h2 : 0 ≤ Y * q ^ m * c := by positivity
+        _ ≤ Y * q ^ n' + N * (Y * q ^ n' * c) := by
+            have h1 : Y ≤ Y * q ^ n' := le_mul_of_one_le_right hY (one_le_pow₀ hq)
+            have h2 : 0 ≤ Y * q ^ n' * c := by positivity
             nlinarith
-        _ = Y * q ^ (m + 1) := by simp only [q]; ring
+        _ = Y * q ^ (n' + 1) := by simp only [q]; ring
   exact key N l (by omega) hl
 
 variable (K) in
-/-- The integral matrices `γ` carrying a Siegel frame `v` of `E^N` to a Siegel frame `v γ`
-(same constants) whose `𝓞 K`-lattice contains that of `v`. -/
-def siegelCoords (N : ℕ) (ρ t c : ℝ) : Set (Fin N → Fin N → 𝓞 K) :=
+/-- The integral matrices `γ` with `m v' = v γ` for Siegel frames `v`, `v'` of `E^N` (same
+constants) such that also `m v = v' z` for an integral `z`. -/
+def siegelCoords (N : ℕ) (ρ t c : ℝ) (m : 𝓞 K) : Set (Fin N → Fin N → 𝓞 K) :=
   {G | ∃ (v v' : ℕ → Fin N → mixedSpace K) (γ z : ℕ → ℕ → 𝓞 K),
       SiegelFrame N ρ t c v ∧ SiegelFrame N ρ t c v' ∧
-      (∀ k < N, v' k = ∑ l ∈ range N, mixedEmbedding K (γ l k : K) • v l) ∧
-      (∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) ∧
+      (∀ k < N, mixedEmbedding K (m : K) • v' k =
+        ∑ l ∈ range N, mixedEmbedding K (γ l k : K) • v l) ∧
+      (∀ p < N, mixedEmbedding K (m : K) • v p =
+        ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) ∧
       ∀ i j : Fin N, G i j = γ i j}
 
-/-- **Finiteness property of Siegel sets over a number field.** Only finitely many integral
-matrices `γ` carry a Siegel frame `v` of `E^N` to a Siegel frame `v γ` (same constants) whose
-`𝓞 K`-lattice contains that of `v`. For `γ ∈ GL_N(𝓞 K)` the last condition holds with
-`z = γ⁻¹`. -/
-theorem finite_siegel_coords (N : ℕ) {ρ t c : ℝ} (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) :
-    (siegelCoords K N ρ t c).Finite := by
-  set B := (1 + N * c) * pairConst K N ρ t c * (1 + N * c) ^ N
+/-- **Finiteness property of Siegel sets over a number field, with denominators.** For a
+nonzero integer `m`, only finitely many integral matrices `γ` satisfy `m v' = v γ` and
+`m v = v' z` for Siegel frames `v`, `v'` of `E^N` (same constants) and an integral `z`. For
+`γ ∈ GL_N(𝓞 K)` this holds with `m = 1` and `z = γ⁻¹`. -/
+theorem finite_siegel_coords (N : ℕ) {ρ t c : ℝ} (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c)
+    {m : 𝓞 K} (hm : m ≠ 0) : (siegelCoords K N ρ t c m).Finite := by
+  set B := (∑ w', normAtPlace w' (mixedEmbedding K (m : K))) * ((1 + N * c) *
+    pairConst K N ρ t c (denomConst m)) * (1 + N * c) ^ N
   refine (Set.Finite.pi (t := fun _ : Fin N => Set.pi Set.univ fun _ : Fin N =>
     {a : 𝓞 K | ∀ w : InfinitePlace K, normAtPlace w (mixedEmbedding K (a : K)) ≤ B})
     fun _ => Set.Finite.pi fun _ => finite_int_le B).subset ?_
@@ -559,7 +597,7 @@ theorem finite_siegel_coords (N : ℕ) {ρ t c : ℝ} (hρ : 0 < ρ) (ht : 0 ≤
   simp only [Set.mem_pi, Set.mem_univ, true_implies, Set.mem_setOf_eq]
   intro i j w
   rw [hG]
-  exact h.nap_coord_le h' hρ ht hc γ z hγ hz i.2 j.2 w
+  exact h.nap_coord_le h' hρ ht hc γ z hγ hm hz i.2 j.2 w
 
 end Two
 
@@ -658,14 +696,15 @@ theorem finite_siegel_equiv (N : ℕ) {ρ t c : ℝ} (hρ : 0 < ρ) (ht : 0 ≤ 
     exact ⟨y, hy⟩
   choose F hF using hmem
   choose F' hF' using hmem'
-  have hfin := finite_siegel_coords (K := K) N hρ ht hc
+  have hfin := finite_siegel_coords (K := K) N hρ ht hc one_ne_zero
   haveI := hfin.to_subtype
   refine Set.finite_coe_iff.mp (Finite.of_injective
-    (fun γ : S => (⟨fun i j => F γ j i, ?_⟩ : siegelCoords K N ρ t c)) ?_)
+    (fun γ : S => (⟨fun i j => F γ j i, ?_⟩ : siegelCoords K N ρ t c 1)) ?_)
   · obtain ⟨-, g, h1, h2⟩ := γ.2
     refine ⟨_, _, fun l k => if h : l < N ∧ k < N then F γ ⟨k, h.2⟩ ⟨l, h.1⟩ else 0,
       fun l p => if h : l < N ∧ p < N then F' γ ⟨p, h.2⟩ ⟨l, h.1⟩ else 0, h1, h2, ?_, ?_, ?_⟩
     · intro k hk
+      rw [show mixedEmbedding K ((1 : 𝓞 K) : K) = 1 by simp, one_smul]
       rw [sum_range_eq_fin, dif_pos hk, ← hF γ ⟨k, hk⟩, kvec_eq_sum, ev_sum_smul, map_sum]
       refine Finset.sum_congr rfl fun l _ => ?_
       simp only [dif_pos (show (l : ℕ) < N ∧ k < N from ⟨l.2, hk⟩), dif_pos l.2, Fin.eta, map_smul]
@@ -674,6 +713,7 @@ theorem finite_siegel_equiv (N : ℕ) {ρ t c : ℝ} (hρ : 0 < ρ) (ht : 0 ≤ 
           ∑ l : Fin N, F' γ ⟨p, hp⟩ l • γ.1 (Pi.single l 1) := by
         rw [← γ.1.apply_symm_apply (Pi.single ⟨p, hp⟩ 1), ← hF' γ ⟨p, hp⟩, kvec_eq_sum, map_sum]
         exact Finset.sum_congr rfl fun l _ => map_smul _ _ _
+      rw [show mixedEmbedding K ((1 : 𝓞 K) : K) = 1 by simp, one_smul]
       rw [sum_range_eq_fin, dif_pos hp, e, ev_sum_smul, map_sum]
       refine Finset.sum_congr rfl fun l _ => ?_
       simp only [dif_pos (show (l : ℕ) < N ∧ p < N from ⟨l.2, hp⟩), dif_pos l.2, Fin.eta, map_smul]
@@ -687,5 +727,89 @@ theorem finite_siegel_equiv (N : ℕ) {ρ t c : ℝ} (hρ : 0 < ρ) (ht : 0 ≤ 
     congr 1
     funext i
     exact congrFun (congrFun hG i) j
+
+theorem single_mem_intLattice {N : ℕ} (j : Fin N) :
+    (Pi.single j (1 : K) : Fin N → K) ∈ intLattice K N :=
+  ⟨Pi.single j 1, by funext i; simp [kvecₗ, kvec, Pi.single_apply]⟩
+
+theorem linearEquiv_ext_single' {N : ℕ} {δ₁ δ₂ : (Fin N → K) ≃ₗ[K] (Fin N → K)}
+    (h : ∀ j : Fin N, δ₁ (Pi.single j 1) = δ₂ (Pi.single j 1)) : δ₁ = δ₂ := by
+  refine LinearEquiv.toLinearMap_injective (LinearMap.pi_ext' fun j => LinearMap.ext_ring ?_)
+  exact h j
+
+theorem ev_smul {N : ℕ} (a : K) (x : Fin N → K) :
+    (fun i => mixedEmbedding K ((a • x) i)) = mixedEmbedding K a • fun i => mixedEmbedding K (x i) := by
+  funext i
+  simp [map_mul]
+
+/-- **Finiteness property with denominators.** For a nonzero integer `m`, only finitely many
+`K`-linear automorphisms `δ` of `K^N` with `m δ` and `m δ⁻¹` integral move a Siegel frame
+`g e_j` of `GL_N(K ⊗ ℝ)` to a Siegel frame `g δ e_j`. This covers every subgroup of `GL_N(K)`
+commensurable with `GL_N(𝓞 K)`. -/
+theorem finite_siegel_equiv_denom (N : ℕ) {ρ t c : ℝ} (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c)
+    {m : 𝓞 K} (hm : m ≠ 0) :
+    {δ : (Fin N → K) ≃ₗ[K] (Fin N → K) |
+      (∀ x ∈ intLattice K N, (m : K) • δ x ∈ intLattice K N) ∧
+      (∀ x ∈ intLattice K N, (m : K) • δ.symm x ∈ intLattice K N) ∧
+      ∃ g : (Fin N → mixedSpace K) ≃ₗ[mixedSpace K] (Fin N → mixedSpace K),
+        SiegelFrame N ρ t c (fun j => if h : j < N then
+          g (fun i => mixedEmbedding K ((Pi.single ⟨j, h⟩ 1 : Fin N → K) i)) else 0) ∧
+        SiegelFrame N ρ t c (fun j => if h : j < N then
+          g (fun i => mixedEmbedding K (δ (Pi.single ⟨j, h⟩ 1) i)) else 0)}.Finite := by
+  set S := {δ : (Fin N → K) ≃ₗ[K] (Fin N → K) |
+      (∀ x ∈ intLattice K N, (m : K) • δ x ∈ intLattice K N) ∧
+      (∀ x ∈ intLattice K N, (m : K) • δ.symm x ∈ intLattice K N) ∧
+      ∃ g : (Fin N → mixedSpace K) ≃ₗ[mixedSpace K] (Fin N → mixedSpace K),
+        SiegelFrame N ρ t c (fun j => if h : j < N then
+          g (fun i => mixedEmbedding K ((Pi.single ⟨j, h⟩ 1 : Fin N → K) i)) else 0) ∧
+        SiegelFrame N ρ t c (fun j => if h : j < N then
+          g (fun i => mixedEmbedding K (δ (Pi.single ⟨j, h⟩ 1) i)) else 0)}
+  have hmem : ∀ δ : S, ∀ j : Fin N, ∃ y : Fin N → 𝓞 K,
+      kvec y = (m : K) • δ.1 (Pi.single j 1) := by
+    intro δ j
+    obtain ⟨y, hy⟩ := δ.2.1 _ (single_mem_intLattice j)
+    exact ⟨y, hy⟩
+  have hmem' : ∀ δ : S, ∀ j : Fin N, ∃ y : Fin N → 𝓞 K,
+      kvec y = (m : K) • δ.1.symm (Pi.single j 1) := by
+    intro δ j
+    obtain ⟨y, hy⟩ := δ.2.2.1 _ (single_mem_intLattice j)
+    exact ⟨y, hy⟩
+  choose F hF using hmem
+  choose F' hF' using hmem'
+  have hm' : (m : K) ≠ 0 := by exact_mod_cast hm
+  have hfin := finite_siegel_coords (K := K) N hρ ht hc hm
+  haveI := hfin.to_subtype
+  refine Set.finite_coe_iff.mp (Finite.of_injective
+    (fun δ : S => (⟨fun i j => F δ j i, ?_⟩ : siegelCoords K N ρ t c m)) ?_)
+  · obtain ⟨-, -, g, h1, h2⟩ := δ.2
+    refine ⟨_, _, fun l k => if h : l < N ∧ k < N then F δ ⟨k, h.2⟩ ⟨l, h.1⟩ else 0,
+      fun l p => if h : l < N ∧ p < N then F' δ ⟨p, h.2⟩ ⟨l, h.1⟩ else 0, h1, h2, ?_, ?_, ?_⟩
+    · intro k hk
+      rw [dif_pos hk, ← map_smul, ← ev_smul, ← hF δ ⟨k, hk⟩, kvec_eq_sum, ev_sum_smul, map_sum,
+        sum_range_eq_fin]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      simp only [dif_pos (show (l : ℕ) < N ∧ k < N from ⟨l.2, hk⟩), dif_pos l.2, Fin.eta, map_smul]
+    · intro p hp
+      have e : (m : K) • (Pi.single ⟨p, hp⟩ (1 : K) : Fin N → K) =
+          ∑ l : Fin N, F' δ ⟨p, hp⟩ l • δ.1 (Pi.single l 1) := by
+        rw [← δ.1.apply_symm_apply (Pi.single ⟨p, hp⟩ 1), ← map_smul, ← hF' δ ⟨p, hp⟩,
+          kvec_eq_sum, map_sum]
+        refine Finset.sum_congr rfl fun l _ => ?_
+        rw [algebra_compatible_smul K (F' δ ⟨p, hp⟩ l), map_smul, ← algebra_compatible_smul]
+      rw [dif_pos hp, ← map_smul, ← ev_smul, e, ev_sum_smul, map_sum, sum_range_eq_fin]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      simp only [dif_pos (show (l : ℕ) < N ∧ p < N from ⟨l.2, hp⟩), dif_pos l.2, Fin.eta, map_smul]
+    · intro i j
+      simp [i.2, j.2]
+  · intro δ₁ δ₂ heq
+    have hG := congrArg Subtype.val heq
+    simp only at hG
+    refine Subtype.ext (linearEquiv_ext_single' fun j => ?_)
+    have e : (m : K) • δ₁.1 (Pi.single j 1) = (m : K) • δ₂.1 (Pi.single j 1) := by
+      rw [← hF δ₁ j, ← hF δ₂ j]
+      congr 1
+      funext i
+      exact congrFun (congrFun hG i) j
+    exact smul_right_injective _ hm' e
 
 end NumberField.mixedEmbedding
