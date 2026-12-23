@@ -335,6 +335,11 @@ theorem flow_eq (B : HeckeBasis μ e) (hσ : IsEvolution hb μ e σ) (hβ : 0 < 
 theorem isTypeThreeOne (B : HeckeBasis μ e) (hσ : IsEvolution hb μ e σ) (hβ : 0 < β) (hβ1 : β ≤ 1)
     (hφ : φ ∈ kmsStatesCStar σ β) (hu : ∀ ψ ∈ kmsStatesCStar σ β, ψ = φ) (hω : ∀ x, φ x = ⟪ω, π x ω⟫_ℂ)
     (hd : Dense (Set.range fun x => π x ω)) : IsTypeThreeOne (gen π) ω where
+  ne := by
+    rintro rfl
+    have h1 := hω 1
+    rw [hφ.1, inner_zero_left] at h1
+    exact one_ne_zero h1
   factor z hz hz' := by
     have h2 := centre_of_unique hσ B hβ hφ hu hω hd
     have h3 : z ∈ (Set.range π).centralizer.centralizer ∩ (Set.range π).centralizer := by

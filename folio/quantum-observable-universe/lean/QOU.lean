@@ -582,6 +582,7 @@ import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.DeckInvolution
 import MathlibExt.DomainWallZeroMode
 import MathlibExt.BarParityCoupling
+import MathlibExt.Cluster.QuantumClusterFunctor
 import MathlibExt.HiggsZOrdering
 import MathlibExt.QuantumTorus
 import MathlibExt.QuasitriangularYangBaxter
@@ -7300,6 +7301,7 @@ import QOU.Transcendental.MathlibExt.ConeCohomology
 import QOU.Transcendental.MathlibExt.UnitaryInvariantForms
 import QOU.Transcendental.MathlibExt.DiscreteLinearGroup
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology
+import QOU.Transcendental.MathlibExt.TypeThree.Theorem5
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
