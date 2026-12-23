@@ -192,6 +192,11 @@ def main():
     wb.add_data("anchor", meta)
     wb.add_data("candidates", rows)
     wb.add_data("codata_comparison_only", {"dm_np_MeV": fmt(DM_NP_EXP)})
+    # Record the checks this probe already runs as assertions (qou-srvu).
+    wb.add_assertion("one_dim_chars_trivial_on_gg", bool(chars_ok), True)
+    for k, v in b.items():
+        wb.add_assertion(f"exact_check:{k}", bool(v), True)
+    wb.add_assertion("markov_curl_zD_over_zbarD_eq_q0_pow4", bool(curl_ok), True)
     path = wb.save({"q0Anchor": "proton"})
     print(f"\nwitness: {path}\nALL CHECKS {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1

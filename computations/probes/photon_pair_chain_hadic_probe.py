@@ -333,6 +333,11 @@ def main() -> int:
     wb.add_data("order_histogram", {str(k): v for k, v in sorted(hist.items())})
     wb.add_data("ladder", ladder)
     wb.add_data("markov_cut_ranks", ranks)
+    # Record the checks this probe already asserts (qou-srvu).
+    wb.add_assertion("tl_polynomials_agree_with_path_sum_at_q0", agree, n_basis)
+    wb.add_assertion("ilp_optimum_same_at_q0_qstar_and_h_adic_germ", ilp_q0 == ilp_qs == ilp_germ, True)
+    wb.add_assertion("ilp_ladder_leaves_no_open_state", ladder[-1]["open_at_or_below"], 0)
+    wb.add_assertion("markov_cut_ranks_all_two", all(v["rank_at_1e-50"] == 2 for v in ranks.values()), True)
     print(f"witness -> {wb.save()}  wall {time.time()-t0:.0f} s")
     return 0
 

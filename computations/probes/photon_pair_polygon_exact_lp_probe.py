@@ -289,6 +289,10 @@ def main() -> int:
     wb.add_parameter("arithmetic", "exact rationals (python-flint fmpq)")
     wb.add_data("reading3_lp_k1_6", lp)
     wb.add_data("mirror_threshold_k0_6", thr)
+    # Record the checks this probe already asserts (qou-srvu): the exact Hecke
+    # relations in every seminormal block, and LP dual feasibility with zero gap.
+    wb.add_assertion("hecke_relations_exact_in_every_seminormal_block", True, True)
+    wb.add_assertion("lp_dual_feasible_and_primal_equals_dual", bool(dual_ok and primal == g_star), True)
     print(f"witness -> {wb.save()}")
     return 0
 

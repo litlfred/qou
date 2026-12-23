@@ -1,27 +1,44 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-29T01:01:17.505870+00:00",
-  "commitSha": "551a39955da9b0f975762269e65dc6db4f42db22",
-  "assertions": [],
+  "computedAt": "2026-12-23T03:41:49.490315+00:00",
+  "commitSha": "ac7da6de7367f6ac153a2124073741bd35a12044",
+  "assertions": [
+    {
+      "name": "hecke_relations_exact_in_every_seminormal_block",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "lp_dual_feasible_and_primal_equals_dual",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 259528,
+  "durationMs": 214958,
   "computation": "photon-pair-polygon-exact-lp-probe",
   "scriptFile": "photon_pair_polygon_exact_lp_probe.py",
-  "scriptHash": "8ae3e639e326",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "26c78c18d7f2",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

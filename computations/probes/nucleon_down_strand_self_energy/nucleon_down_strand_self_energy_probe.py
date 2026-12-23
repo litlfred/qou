@@ -137,6 +137,10 @@ def main():
     wb.add_data("anchor", meta)
     wb.add_data("variants", rows)
     wb.add_data("codata_comparison_only", {"dm_np_MeV": fmt(DM_NP_EXP)})
+    # Record the checks this probe already runs as assertions (qou-srvu).
+    for k, v in ca.items():
+        wb.add_assertion(f"exact_check:{k}", bool(v), True)
+    wb.add_assertion("self_energy_order_below_2_log_q0", bool(order_ok), True)
     path = wb.save({"q0Anchor": "proton"})
     print(f"\nwitness: {path}\nALL CHECKS {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
