@@ -73,6 +73,22 @@
         "reviewed_at": "2026-12-08T01:07:15.801Z",
         "reviewed_sha": "d27ce13a0cdd1f16c576e7c9e4e9c776e9bcf304",
         "notes": "Items 1 and 3 match transcription_fibre_rank_two_statement (choose-2 arithmetic, RankNaturality n s 1 -> n = 2, ClebschGordan + nonneg + PolyBounded -> rank 2 and k+1) and item 2 matches bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity, which the proof now cites; item 3 uses W_k with W_1 = V_0, removing the V_0 clash. All identities rechecked (loop equation in off-diagonal basis, H = G^{-T}G^{-1}); no numbers or history wording."
+      },
+      {
+        "field_hash": {
+          "md": "cd5a0ebbabb5",
+          "ts": "40a694b794f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T15:58:32.000Z",
+        "reviewed_sha": "e41ec6e7381a984096d77350b3cd5dc68edddcdd",
+        "evidence": "Read statement, proof block, MathlibExt/RankTwoPairing.lean and MathlibExt/TranscriptionFibreRankTwo.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. transcription_fibre_rank_two bundles the three items. Item 2: sq_sub, sq_add, det_line, isCompl_line, exists_std_iff, exists_std_of_isLocalRing, exists_std_of_pid, gram_pos. Items 1 and 3 unchanged. Stated as hypotheses: the base change of item 1, the Clebsch-Gordan rule and growth bound of item 3. The Noetherian route in item 3 is stated as resting on cited steps."
       }
     ]
   }
