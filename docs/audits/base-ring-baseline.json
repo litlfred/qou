@@ -1790,7 +1790,7 @@
    "field-class": 2
   },
   "QOU/MassTheory/LagrangianKZIdentification.lean": {
-   "field-class": 7,
+   "field-class": 6,
    "field-tactic": 1
   },
   "QOU/MassTheory/LagrangianKZInputs.lean": {
