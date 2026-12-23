@@ -455,6 +455,7 @@ import MathlibExt.DemazureOperator
 import MathlibExt.LinearSimplices
 import MathlibExt.SimplicialHomotopyChain
 import MathlibExt.SingularHomotopyInvariance
+import MathlibExt.SingularSubdivision
 import MathlibExt.SubgroupsS5
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
