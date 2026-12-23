@@ -30,7 +30,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 /-- An edge system read off the directed edges of a link. -/
 theorem edgeSystem_of_dedges (L : PolygonalLink ℝ E) {I : Type*} {s t : I → E}
     (hinj : Function.Injective fun i => (s i, t i)) (h : edgeSet s t = L.dedges) :
-    EdgeSystem s t := by
+    EdgeSystem ℝ s t := by
   let f : I → L.dedges := fun i => ⟨(s i, t i), h ▸ ⟨i, rfl⟩⟩
   have hf : Function.Bijective f := by
     refine ⟨fun i j e => hinj (congrArg Subtype.val e), fun ⟨e, he⟩ => ?_⟩
@@ -46,7 +46,7 @@ arc touches the plane only in `p` and `q`; the edges of `R` may lie in the plane
 the segment `[p, q]` only in `p` and `q`. -/
 structure ArcSplit (X : PolygonalLink ℝ E) (R : Set (E × E)) (s t : Fin n → E) (p q : E)
     (φ : E →ₗ[ℝ] ℝ) (c : ℝ) : Prop where
-  sys : EdgeSystem (fun o : Option (Fin n) => o.elim q s) (fun o => o.elim p t)
+  sys : EdgeSystem ℝ (fun o : Option (Fin n) => o.elim q s) (fun o => o.elim p t)
   hp : φ p = c
   hq : φ q = c
   arc : ∀ i, ∀ x ∈ segment ℝ (s i) (t i), φ x ≤ c ∧ (φ x = c → x = p ∨ x = q)
@@ -199,7 +199,7 @@ def looseT (R : Set (E × E)) (t : Fin n → E) (q : E) (κ : ℝ) : R ⊕ Fin n
 /-- **`R` and the smaller arc, still attached at `p`, form an edge system.** -/
 theorem loose_system (h : ArcSplit X R s t p q φ c) (hn : Near s t p q φ c i₀ μ)
     (hκ : 0 < κ) (hκ1 : κ ≤ 1) (hκμ : 1 ≤ κ * (1 + μ)) :
-    EdgeSystem (looseS R s p q i₀ κ) (looseT R t q κ) := by
+    EdgeSystem ℝ (looseS R s p q i₀ κ) (looseT R t q κ) := by
   set g : E →ᵃ[ℝ] E := homothety q κ with hg
   have gq : g q = q := homothety_apply_same q κ
   have ginj : Function.Injective g := homothety_injective hκ.ne' q

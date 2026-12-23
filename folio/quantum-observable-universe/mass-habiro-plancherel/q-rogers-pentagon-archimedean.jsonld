@@ -31,7 +31,7 @@
     "q-logarithm",
     "log-squared-correction"
   ],
-  "leanRef": "qou:QOU.Transcendental.MassTheory.QRogersPentagonEstimate.qRogers_pentagon_estimate",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.QRogersPentagonExplicit.qRogers_pentagon_explicit",
   "text": "q-rogers-pentagon-archimedean.md",
   "provenance": "authored"
 }

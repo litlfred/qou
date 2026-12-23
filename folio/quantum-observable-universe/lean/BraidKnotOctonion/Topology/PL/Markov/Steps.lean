@@ -39,7 +39,7 @@ lemma Clean.insert {e : (Fin 3 → ℝ) × (Fin 3 → ℝ)}
   · exact h' f hf
 
 /-- The triangle is not degenerate, or `x` is a point inside of the edge. -/
-def Sharp (a b x : Fin 3 → ℝ) : Prop := Frame a b x ∨ x ∈ openSegment ℝ a b
+def Sharp (a b x : Fin 3 → ℝ) : Prop := Frame ℝ a b x ∨ x ∈ openSegment ℝ a b
 
 lemma mid_ne {a b : Fin 3 → ℝ} (h : a ≠ b) : ∃ z ∈ segment ℝ a b, z ≠ a ∧ z ≠ b := by
   refine ⟨(1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b, ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, rfl⟩,
@@ -120,7 +120,7 @@ theorem exists_remove (hL : L'.dedges = insert (a, x) (insert (x, b) S)) (hab : 
     · rcases dedges_meet (hsub he) hxb (fun h => hn2 (h ▸ he)) hz' (right_mem_segment ℝ _ _) with h | h
       · exact absurd h.2.symm hxb'
       · exact Or.inl ⟨rfl, h.1⟩
-  have hsys : EdgeSystem (fun e : T => e.1.1) (fun e : T => e.1.2) := by
+  have hsys : EdgeSystem ℝ (fun e : T => e.1.1) (fun e : T => e.1.2) := by
     refine EdgeSystem.of_closed ?_ ?_ ?_ ?_
     · rintro ⟨e, rfl | he⟩
       · exact hab
@@ -261,7 +261,7 @@ lemma Mir.braided (h : Mir L K) (hL : L.IsBraided) : K.IsBraided := by
 
 theorem exists_mir (L : PolygonalLink ℝ (Fin 3 → ℝ)) : ∃ K, Mir L K := by
   have h := L.edgeSystem.swap
-  have h' : EdgeSystem (fun e : L.dedges => refl e.1.2) (fun e : L.dedges => refl e.1.1) := by
+  have h' : EdgeSystem ℝ (fun e : L.dedges => refl e.1.2) (fun e : L.dedges => refl e.1.1) := by
     refine ⟨fun i j u u' hu hu' e => ?_, fun i => ?_, fun i => ?_⟩
     · rw [← refl_comb, ← refl_comb] at e
       exact h.inj i j u u' hu hu' (refl_injective e)
@@ -303,7 +303,7 @@ lemma Mir.isDelta (h : Mir L K) (h' : Mir L' K') (hd : IsDelta L L' a b x) :
 /-- **The mirror image of an isotopy.** -/
 theorem Mir.good (h : Mir L K) (h' : Mir L' K') (hg : GoodEquiv L L') : GoodEquiv K K' := by
   obtain ⟨h1, h2, e⟩ := hg
-  have key : ∀ A B : ClosedBraidLink, Relation.EqvGen (fun B B' => GoodStep B.1 B'.1) A B →
+  have key : ∀ A B : ClosedBraidLink ℝ, Relation.EqvGen (fun B B' => GoodStep B.1 B'.1) A B →
       ∀ K K', Mir A.1 K → Mir B.1 K' → GoodEquiv K K' := by
     intro A B hAB
     induction hAB with

@@ -110,20 +110,46 @@ theorem structureFactor_eq {R : Type*} [CommRing R] (h : ℕ × ℕ × ℕ) :
 
 /-! ### The Laue sum over a periodic crystal -/
 
-/-- **The Laue sum on a line**: for `ζ` a primitive `N`-th root of unity in a domain, the phases
-`ζ^(mj)`, `0 ≤ j < N`, add to `N` when `N ∣ m` and cancel otherwise. -/
-theorem laue_line {R : Type*} [CommRing R] [IsDomain R] {ζ : R} {N : ℕ}
-    (hζ : IsPrimitiveRoot ζ N) (m : ℕ) :
-    ∑ j ∈ range N, ζ ^ (m * j) = if N ∣ m then (N : R) else 0 := by
-  simp only [pow_mul]
+/-- What the Laue sum needs of `ω`, over any commutative ring: `ω^N = -1`, and `ω^(2j) - 1` is not a
+zero divisor for `0 < j < N`. In a domain a primitive `2N`-th root of unity is such an element
+(`LaueRoot.of_isPrimitiveRoot`). -/
+structure LaueRoot {R : Type*} [CommRing R] (ω : R) (N : ℕ) : Prop where
+  pow_eq : ω ^ N = -1
+  regular : ∀ j, 0 < j → j < N → (ω ^ 2) ^ j - 1 ∈ nonZeroDivisors R
+
+theorem LaueRoot.sq_pow {R : Type*} [CommRing R] {ω : R} {N : ℕ} (h : LaueRoot ω N) :
+    (ω ^ 2) ^ N = 1 := by rw [← pow_mul, mul_comm, pow_mul, h.pow_eq, neg_one_sq]
+
+theorem LaueRoot.of_isPrimitiveRoot {R : Type*} [CommRing R] [NoZeroDivisors R] {ω : R} {N : ℕ}
+    (hN : N ≠ 0) (hω : IsPrimitiveRoot ω (2 * N)) : LaueRoot ω N where
+  pow_eq := by
+    have h2 : IsPrimitiveRoot (ω ^ N) 2 := by
+      simpa [hN] using hω.pow_of_dvd hN (dvd_mul_left N 2)
+    exact h2.eq_neg_one_of_two_right
+  regular j h0 hj := by
+    have hζ : IsPrimitiveRoot (ω ^ 2) N := by
+      simpa using hω.pow_of_dvd two_ne_zero (dvd_mul_right 2 N)
+    have hne : (ω ^ 2) ^ j - 1 ≠ 0 := sub_ne_zero.2 (hζ.pow_ne_one_of_pos_of_lt h0.ne' hj)
+    rw [mem_nonZeroDivisors_iff_right]
+    exact fun x hx => (mul_eq_zero.1 hx).resolve_right hne
+
+/-- **The Laue sum on a line**, over any commutative ring: the phases `ω^(2mj)`, `0 ≤ j < N`, add to
+`N` when `N ∣ m` and cancel otherwise. -/
+theorem laue_line {R : Type*} [CommRing R] {ω : R} {N : ℕ} (hN : N ≠ 0) (hω : LaueRoot ω N)
+    (m : ℕ) : ∑ j ∈ range N, (ω ^ 2) ^ (m * j) = if N ∣ m then (N : R) else 0 := by
+  simp only [pow_mul (ω ^ 2)]
+  have hmod : (ω ^ 2) ^ m = (ω ^ 2) ^ (m % N) := by
+    conv_lhs => rw [← Nat.div_add_mod m N, pow_add, pow_mul, hω.sq_pow, one_pow, one_mul]
   split_ifs with hm
-  · rw [(hζ.pow_eq_one_iff_dvd m).2 hm]
+  · rw [hmod, Nat.mod_eq_zero_of_dvd hm]
     simp
-  · have hne : ζ ^ m - 1 ≠ 0 := sub_ne_zero.2 (fun h => hm ((hζ.pow_eq_one_iff_dvd m).1 h))
-    have key := mul_geom_sum (ζ ^ m) N
-    have hx : (ζ ^ m) ^ N = 1 := by rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
-    rw [hx, sub_self] at key
-    exact (mul_eq_zero.1 key).resolve_left hne
+  · have key := mul_geom_sum ((ω ^ 2) ^ m) N
+    have hx : ((ω ^ 2) ^ m) ^ N = 1 := by rw [← pow_mul, mul_comm, pow_mul, hω.sq_pow, one_pow]
+    rw [hx, sub_self, mul_comm] at key
+    refine (mem_nonZeroDivisors_iff_right.1 ?_) _ key
+    rw [hmod]
+    exact hω.regular _ (Nat.pos_of_ne_zero fun h => hm (Nat.dvd_of_mod_eq_zero h))
+      (Nat.mod_lt _ (Nat.pos_of_ne_zero hN))
 
 /-- The `N³` cubic cells of a periodic block. -/
 def cells (N : ℕ) : Finset (ℕ × ℕ × ℕ) := range N ×ˢ range N ×ˢ range N
@@ -197,41 +223,33 @@ theorem laueAmp_factor {R : Type*} [CommRing R] (ω : R) (N : ℕ) (m : ℕ × �
 
 /-- **Laue condition, off the reciprocal lattice**: if `N` fails to divide some component of `m`,
 the phases over the block cancel. -/
-theorem laueAmp_eq_zero_of_not_dvd {R : Type*} [CommRing R] [IsDomain R] {ω : R} {N : ℕ}
-    (hω : IsPrimitiveRoot ω (2 * N)) (m : ℕ × ℕ × ℕ)
+theorem laueAmp_eq_zero_of_not_dvd {R : Type*} [CommRing R] {ω : R} {N : ℕ}
+    (hN : N ≠ 0) (hω : LaueRoot ω N) (m : ℕ × ℕ × ℕ)
     (hm : ¬ (N ∣ m.1 ∧ N ∣ m.2.1 ∧ N ∣ m.2.2)) : laueAmp ω N m = 0 := by
-  have hζ : IsPrimitiveRoot (ω ^ 2) N := by
-    simpa using hω.pow_of_dvd two_ne_zero (dvd_mul_right 2 N)
-  rw [laueAmp_factor, laue_line hζ, laue_line hζ, laue_line hζ]
+  rw [laueAmp_factor, laue_line hN hω, laue_line hN hω, laue_line hN hω]
   by_cases h1 : N ∣ m.1 <;> by_cases h2 : N ∣ m.2.1 <;> by_cases h3 : N ∣ m.2.2 <;>
     simp_all
 
 /-- **Laue condition, on the lattice of the block**: at `m = N·h` the amplitude is `N³` times the
 structure factor of `h`. -/
-theorem laueAmp_mul {R : Type*} [CommRing R] [IsDomain R] {ω : R} {N : ℕ}
-    (hN : N ≠ 0) (hω : IsPrimitiveRoot ω (2 * N)) (h : ℕ × ℕ × ℕ) :
+theorem laueAmp_mul {R : Type*} [CommRing R] {ω : R} {N : ℕ}
+    (hN : N ≠ 0) (hω : LaueRoot ω N) (h : ℕ × ℕ × ℕ) :
     laueAmp ω N (N * h.1, N * h.2.1, N * h.2.2) = (N : R) ^ 3 * structureFactor h := by
-  have hζ : IsPrimitiveRoot (ω ^ 2) N := by
-    simpa using hω.pow_of_dvd two_ne_zero (dvd_mul_right 2 N)
-  have hneg : ω ^ N = -1 := by
-    have h2 : IsPrimitiveRoot (ω ^ N) 2 := by
-      simpa [hN] using hω.pow_of_dvd hN (dvd_mul_left N 2)
-    exact h2.eq_neg_one_of_two_right
-  rw [laueAmp_factor, laue_line hζ, laue_line hζ, laue_line hζ]
+  rw [laueAmp_factor, laue_line hN hω, laue_line hN hω, laue_line hN hω]
   simp only [dvd_mul_right, if_true]
   have hb : ∑ b ∈ basis, phase ω (N * h.1, N * h.2.1, N * h.2.2) b = structureFactor h := by
     simp only [structureFactor]
     refine sum_congr rfl fun b _ => ?_
     simp only [phase]
     rw [show N * h.1 * b.1 + N * h.2.1 * b.2.1 + N * h.2.2 * b.2.2 =
-        N * (h.1 * b.1 + h.2.1 * b.2.1 + h.2.2 * b.2.2) by ring, pow_mul, hneg]
+        N * (h.1 * b.1 + h.2.1 * b.2.1 + h.2.2 * b.2.2) by ring, pow_mul, hω.pow_eq]
   rw [hb]
   ring
 
 /-- **Laue's theorem for FCC**: on the reciprocal lattice of the block the amplitude is `4N³` at
 indices of one parity and `0` at mixed parity. -/
-theorem laueAmp_fcc {R : Type*} [CommRing R] [IsDomain R] {ω : R} {N : ℕ}
-    (hN : N ≠ 0) (hω : IsPrimitiveRoot ω (2 * N)) (h : ℕ × ℕ × ℕ) :
+theorem laueAmp_fcc {R : Type*} [CommRing R] {ω : R} {N : ℕ}
+    (hN : N ≠ 0) (hω : LaueRoot ω N) (h : ℕ × ℕ × ℕ) :
     laueAmp ω N (N * h.1, N * h.2.1, N * h.2.2) =
       if h.1 % 2 = h.2.1 % 2 ∧ h.2.1 % 2 = h.2.2 % 2 then 4 * (N : R) ^ 3 else 0 := by
   rw [laueAmp_mul hN hω, structureFactor_eq]
@@ -321,8 +339,7 @@ theorem fcc_bragg_reflection :
       IsFcc x.1 x.2.1 x.2.2 → ∃ n ∈ cells N, ∃ b ∈ basis, site n b = x) ∧
     (∀ n b n' b' : ℕ × ℕ × ℕ, b ∈ basis → b' ∈ basis → site n b = site n' b' →
       n = n' ∧ b = b') ∧
-    (∀ {R : Type*} [CommRing R] [IsDomain R] {ω : R} {N : ℕ}, N ≠ 0 →
-      IsPrimitiveRoot ω (2 * N) →
+    (∀ {R : Type*} [CommRing R] {ω : R} {N : ℕ}, N ≠ 0 → LaueRoot ω N →
       (∀ m : ℕ × ℕ × ℕ, ¬ (N ∣ m.1 ∧ N ∣ m.2.1 ∧ N ∣ m.2.2) → laueAmp ω N m = 0) ∧
       (∀ h : ℕ × ℕ × ℕ, laueAmp ω N (N * h.1, N * h.2.1, N * h.2.2) =
         if h.1 % 2 = h.2.1 % 2 ∧ h.2.1 % 2 = h.2.2 % 2 then 4 * (N : R) ^ 3 else 0)) ∧
@@ -337,7 +354,7 @@ theorem fcc_bragg_reflection :
       ((h, k, l) ≠ (0, 0, 0) → 3 ≤ h ^ 2 + k ^ 2 + l ^ 2)) ∧
     (InRecip 1 1 1 ∧ (1 : ℤ) ^ 2 + 1 ^ 2 + 1 ^ 2 = 3) :=
   ⟨inRecip_iff, site_isFcc, exists_site, site_injOn,
-   fun hN hω => ⟨laueAmp_eq_zero_of_not_dvd hω, laueAmp_fcc hN hω⟩,
+   fun hN hω => ⟨laueAmp_eq_zero_of_not_dvd hN hω, laueAmp_fcc hN hω⟩,
    fun k k' G K lam d s n => bragg_law k k' G K lam d s n,
    fun A g d h k l G => cubic_spacing A g d h k l G,
    fun h k l hr => ⟨fcc_sumSq_mod h k l hr, fcc_sumSq_ge_three h k l hr⟩,
