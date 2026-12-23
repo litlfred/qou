@@ -285,3 +285,10 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 
 ## 2026-12-23 17:15Z claimed (lane 1 thread, session_01Qmmkt4qaJYpd5vfkXzZ8Sg)
 Re-measuring the vacuous-carrier class on main 0581a9b2f13, then one batch per owner card.
+
+## 2026-12-23 18:30Z re-measure on main 0581a9b2f13 (lane 1 thread)
+- 404 blocks have lean.ref naming a structure/class, not a theorem: 188 conjecture, 175 definition, 21 remark, 13 identification, 6 example, 1 proof (prf:non-self-intersection). No theorem/proposition/lemma/corollary links a carrier.
+- Claim-labelled carriers with no consumer: ChiralEllipticCurve, EigenspaceDecomposition, FiberAdjointInvolution, IsLeibnizAlgebra, ClassicalLimitDegeneration (the last is linked by conj:feynman-classical-limit).
+- ClassicalLimitDegeneration.symmetric_degeneration was vacuous: hypothesis q = 1 against GenericHeckeParameter's q^1 ≠ 1.
+- vacuous-prop-carrier-probe (phase 1): 6 self-contained carriers, all in baseline; 8 baseline entries drained. Lean-checked vacuous: PLCorrectnessHypotheses (0 ≤ 0), PvsNPQou, QIntegerMassFormula, CrystalGraphRealization.
+Batch 1 (branch claude/carrier-hygiene-1, head 65c6755c0): prf:non-self-intersection ref -> non_self_intersection_of_uniform_contact; vacuous field removed; Hecke.σ_sq_eq_one_at_one proved. Card posted. Batch 2 (the four vacuous classes): card posted.
