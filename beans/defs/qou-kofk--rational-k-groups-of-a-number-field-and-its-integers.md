@@ -26,3 +26,7 @@ The target is a theorem on main with no sorry, no new axioms and no hypothesis t
 
 ## 2026-12-23, 01:50Z
 Proved in Lean (branch `claude/project-thread-7txkb2`, commit 9f5afffe6b, no PR yet): `LatticeComplex.acyclic`, the complex of lattices at an ideal is acyclic, for any commutative ring, ideal, module and base submodule; prism homotopies in `MathlibExt/ListPrism.lean`. Literature anchor: Borel and Serre, Topology 15 (1976). The hypothesis from the main line must include compatibility with conjugation by GL_N(K). Plan and sizes: /mnt/project-files/gln-stability/number-field-step.md.
+
+## 2026-12-23, 01:45Z. Künneth claimed here
+The Milnor-Moore thread (bean qou-mmpc) has not started Künneth and hands it to this bean; both need it. Statement agreed with them: the cross product κ : H_i(G;k) ⊗ H_j(H;k) → H_{i+j}(G × H;k) for any commutative ring k (shuffle map), natural, with κ(x ⊗ 1) = inl_* x and κ(1 ⊗ y) = inr_* y, associative, graded commutative under the swap, and bijective in total degree n when k is a field. Pinned Mathlib has neither Künneth nor Eilenberg-Zilber.
+Order: the orbit argument for the lattice complex (several orbits, infinite direct sums of permutation modules), then Künneth, then GL_N on lattices and strong approximation, then the determinant direction.
