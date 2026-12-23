@@ -42,8 +42,8 @@ evaluation at `b`, translation moves `b`, and the powers `(X - b)^w` span `V_w` 
 nonzero polynomial has finitely many roots (`eq_zero_of_pow_X_sub_C`).
 
 Haberland's formula itself, which identifies the Petersson product of two cusp forms with
-`H` applied to their period polynomials, is an integral identity. It is stated as a cited
-class in `QOU.Transcendental.Zeta.HaberlandPairing`.
+`H` applied to their period polynomials, is an integral identity. It is proved in
+`QOU.Transcendental.Zeta.HaberlandPairing.HaberlandFormula`.
 
 Base ring (§7c): `[CommRing K] [IsDomain K] [CharZero K] [Algebra ℚ K]`. The pairing inverts
 binomial coefficients (units of a `ℚ`-algebra) and the spanning argument needs a domain with

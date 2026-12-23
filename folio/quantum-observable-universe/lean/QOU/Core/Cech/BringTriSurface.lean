@@ -19,6 +19,9 @@ link ranks start at the smallest neighbour) and every fact is re-checked here by
   Gauss–Bonnet identity scaled by `90` (link degrees are `10` and `5`, both dividing `90`).
 * `bring_sum_faceChernInt`: `Σ_f faceChernInt f = −6 = 24 − 90 + 60`.
 * `bring_sum_coneDefect90_eq_euler`: the cone defects sum to `90 · (24 − 90 + 60)`.
+* `bring_face_count`: the alternating count of the nonempty vertex sets lying in a triangle is
+  `−6`; with `MathlibExt.BringSurfaceEuler.bring_euler` this is the Euler characteristic of the
+  realised surface in singular homology.
 
 So the combinatorial half of `deg c₁(T) = χ = −6` holds on this triangulation of Bring's
 surface.
@@ -251,6 +254,13 @@ theorem bring_sum_faceChernInt : (∑ f : Fin 60, bring.faceChernInt f) = (24 : 
 theorem bring_sum_coneDefect90_eq_euler :
     (∑ f : Fin 60, (bring.scaledConeDefect (bring.fA f) + bring.scaledConeDefect (bring.fB f) +
       bring.scaledConeDefect (bring.fC f))) = 90 * ((24 : ℤ) - 90 + 60) := by
+  decide +kernel
+
+/-- **The face count.** Over the nonempty vertex sets that lie in a triangle (the 24 vertices,
+the 90 edges and the 60 triangles), `Σ (-1)^{|T|+1} = 24 − 90 + 60 = −6`. -/
+theorem bring_face_count :
+    ∑ T ∈ ((Finset.univ.image bring.face).biUnion Finset.powerset).filter Finset.Nonempty,
+      ((-1 : ℤ) ^ (T.card + 1)) = -6 := by
   decide +kernel
 
 end CentralExtension.Cech.Bring

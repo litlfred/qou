@@ -17,10 +17,6 @@
     "papers/quantum-observable-universe/blocks/prop-wedderburn-bratteli-recursion",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
-  "cites": [
-    "references/jones1987",
-    "references/wenzl1988"
-  ],
   "text": "wedderburn-bratteli-recursion-full-proof.md",
   "provenance": "authored"
 }

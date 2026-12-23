@@ -113,8 +113,12 @@ def _borel(b, q, n):
 
 
 def main() -> None:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     t0 = time.perf_counter()
-    mp.mp.dps = DPS
     q = mp.mpf(Q_STR)
     lq = mp.log(q)
 

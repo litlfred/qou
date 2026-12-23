@@ -73,6 +73,23 @@
         "reviewed_at": "2026-12-07T20:10:27.929Z",
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "wedderburn_bratteli_recursion_full over a commutative ring with q, q²+1, q²-1 and every 1-q^{2i} units, at z = q³(q²+1)⁻¹: three-row Ocneanu weights vanish; the two-row weight is [a-b+1]_q·([2]_q^{a+b})⁻¹; y_(a,b) = y_(a+1,b) + y_(a,b+1); y_(a,a+1) = 0; and [2][d]y_(a+1,b) = [d+1]y_(a,b), [2][d]y_(a,b+1) = [d-1]y_(a,b)."
+      },
+      {
+        "field_hash": {
+          "md": "d7e74f2fb866",
+          "ts": "3fe1d8ba7a06",
+          "lean": "a49386c14f32"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity, the weights of the Markov trace at z = q^3/(q^2+1) vanish for three or more rows, equal [a-b+1]/[2]^(a+b) on two rows, and satisfy the restriction and the single-edge rules. Lean: markov_weights_bratteli: the trace is unique, expands with weights w, and w has the vanishing, closed form, restriction, diagonal zero and cross-multiplied edge rules. Same statement; the edge quotients are division-free in Lean with unit denominators. The two phrases the reader rejected (equivalent forms, reason for double counting) are corrected as the reader proposed.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T03:50:12.000Z",
+        "reviewed_sha": "a80e9b817433b39f62d3f81e49c03a30ffd07581",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -708,6 +725,25 @@
         "reviewed_at": "2026-08-22T06:38:29.747Z",
         "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
         "evidence": "Full read (statement + closing paragraph)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "d7e74f2fb866",
+          "ts": "3fe1d8ba7a06",
+          "lean": "a49386c14f32"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity, the weights of the Markov trace at z = q^3/(q^2+1) vanish for three or more rows, equal [a-b+1]/[2]^(a+b) on two rows, and satisfy the restriction and the single-edge rules. Lean: markov_weights_bratteli: the trace is unique, expands with weights w, and w has the vanishing, closed form, restriction, diagonal zero and cross-multiplied edge rules. Same statement; the edge quotients are division-free in Lean with unit denominators. The two phrases the reader rejected (equivalent forms, reason for double counting) are corrected as the reader proposed.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T03:50:12.000Z",
+        "reviewed_sha": "a80e9b817433b39f62d3f81e49c03a30ffd07581",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

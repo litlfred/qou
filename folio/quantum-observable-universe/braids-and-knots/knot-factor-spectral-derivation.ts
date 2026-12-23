@@ -24,6 +24,7 @@ export default proposition({
     "no-ad-hoc-fits",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The last claim (no weight on blocks with three or more rows) now names its hypothesis, that every $1 - q^{2k}$ is a unit; the Lean assumes it, and the seminormal form used in the proof needs it. Former wording: \"At $z = q^3/(q^2+1)$, $w_\\lambda = 0$ for every $\\lambda$ with three or more rows\"." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_factor_spectral_form holds by definition of the knot factor as a weighted sum over partitions; the identification of that sum with $\\tau(\\pi(\\beta_\\mathcal{K})\\beta_\\mathcal{K}^*)/\\tau(\\mathbf{1})$ through the central projection is not formalised." },
     {
       kind: "caveat",

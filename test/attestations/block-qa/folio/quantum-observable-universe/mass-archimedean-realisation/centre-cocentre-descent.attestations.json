@@ -77,6 +77,42 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Items map one to one onto the Lean: decomp / decomp_unique (1), desc_idem and desc_mul_central (2), trace_eq_trace_desc via trace_vanish_commSpan (3), desc_map_auto and desc_map_anti (4), refl_involutive with desc_of_centre / desc_of_comm (5), isCompl_matrix, commSpan_matrix_eq_ker_trace, isCompl_pi_matrix, desc_pi_matrix_eq (6), descent_range_not_central with hecke_g1_not_central in the explicit H₃ representation (7). Same hypotheses (K commutative ring, splitting given, d invertible). Sorry-free.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "0bfbea4e2cfe",
+          "ts": "db856fc4e43f",
+          "lean": "55617e0ecf62"
+        },
+        "result": "pass",
+        "evidence": "Narrative: If A = Z(A) + [A,A] is a direct sum, then: existence and uniqueness of the decomposition; the projection is idempotent and Z(A)-linear; traces see only the central part; the projection commutes with automorphisms and anti-automorphisms; 2 pi - 1 is an involution with the stated values; the formula for matrix algebras, finite products of them, and H_n(q) in characteristic 0 with q^(2k) != 1 for k up to n; and for n >= 2 over any nonzero K, the image of the descent idempotent contains the non-central g_1. Lean: centre_cocentre_descent: items 1 to 5 for any algebra with the splitting. Item 6 for the endomorphism algebra of a free module of rank d, for any algebra isomorphic to a finite product of these with invertible ranks, and for H_{m+1}(q) over a field of characteristic 0 with q^(2k) != 1 for 1 <= k <= m+1, blocks indexed by partitions with the numbers of standard tableaux as ranks. Item 7 for every nontrivial K, unit q, n = k + 2 and any linear left inverse of the inclusion: some element of the image is not central. All seven items are in the named theorem with the same hypotheses. The Markov-trace line of item 6 is item 3 applied to that trace. The regular-representation argument is correct: the formula was checked to satisfy the quadratic, braid and commutation relations on S_4, and the two products send e_1 to two different basis vectors.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "0bfbea4e2cfe",
+          "ts": "db856fc4e43f",
+          "lean": "55617e0ecf62"
+        },
+        "result": "pass",
+        "evidence": "Narrative: If A = Z(A) + [A,A] is a direct sum, then: existence and uniqueness of the decomposition; the projection is idempotent and Z(A)-linear; traces see only the central part; the projection commutes with automorphisms and anti-automorphisms; 2 pi - 1 is an involution with the stated values; the formula for matrix algebras, finite products of them, and H_n(q) in characteristic 0 with q^(2k) != 1 for k up to n; and for n >= 2 over any nonzero K, the image of the descent idempotent contains the non-central g_1. Lean: centre_cocentre_descent: items 1 to 5 for any algebra with the splitting. Item 6 for the endomorphism algebra of a free module of rank d, for any algebra isomorphic to a finite product of these with invertible ranks, and for H_{m+1}(q) over a field of characteristic 0 with q^(2k) != 1 for 1 <= k <= m+1, blocks indexed by partitions with the numbers of standard tableaux as ranks. Item 7 for every nontrivial K, unit q, n = k + 2 and any linear left inverse of the inclusion: some element of the image is not central. All seven items are in the named theorem with the same hypotheses. The Markov-trace line of item 6 is item 3 applied to that trace. The regular-representation argument is correct: the formula was checked to satisfy the quadratic, braid and commutation relations on S_4, and the two products send e_1 to two different basis vectors.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T02:37:38.000Z",
+        "reviewed_sha": "0e31ee0334d662046a6126487ee72d0d3ecd6104",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
