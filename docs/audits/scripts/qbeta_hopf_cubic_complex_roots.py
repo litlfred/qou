@@ -132,22 +132,23 @@ def main():
     # result. Kept as literals to preserve the standalone-audit convention
     # (docs/audits/scripts self-contained; no qou_substrate import coupling).
     anchors = {"proton": "1.10997858275138", "muon": "1.10997859555733"}
+    c3_anchors = {"proton": mp.mpf("-2.06934"), "muon": mp.mpf("-2.02019")}
     ch_vals = {}
     for name, q in anchors.items():
         q = mp.mpf(q); y0 = q ** 2 + q ** -2
         ch_vals[name] = cHopf(y0)
         print(f"  {name}: y0={mp.nstr(y0,10)}  C_Hopf(y0)={mp.nstr(cHopf(y0),8)}  "
-              f"(c_3≈{-2.06934 if name=='proton' else -2.02019})")
+              f"(c_3≈{mp.nstr(c3_anchors[name], 6)})")
     # C_Hopf(y0) is anchor-invariant to ~1e-8 (y0 barely moves) ⇒ it is the FIBRE
     # carrier, and the ~2.4% c_3 swing is NOT in it (that is the S leak).
     ch_swing = abs(ch_vals["proton"] / ch_vals["muon"] - 1)
-    c3_swing = abs(mp.mpf("-2.06934") / mp.mpf("-2.02019") - 1)
+    c3_swing = abs(c3_anchors["proton"] / c3_anchors["muon"] - 1)
     print(f"  C_Hopf(y0) cross-anchor swing = {mp.nstr(ch_swing,3)}  vs c_3 swing "
           f"{mp.nstr(c3_swing,3)} ⇒ cubic is FIBRE (invariant); swing is the S leak")
     check("cubic_is_fibre_not_swing", ch_swing < mp.mpf("1e-6") < c3_swing)
     # value close to c_3 (fibre-level), within a few %
     check("cHopf_y0_near_c3_fibre_level",
-          abs(ch_vals["proton"] / mp.mpf("-2.06934") - 1) < mp.mpf("0.02"))
+          abs(ch_vals["proton"] / c3_anchors["proton"] - 1) < mp.mpf("0.02"))
 
     all_passed = all(x["passed"] for x in assertions)
     verdict = (

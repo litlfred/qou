@@ -226,7 +226,7 @@ def main() -> int:
     #   1  catalogue                 definition-index.md, 18x H_3 from other titles
     per_nucleon = {
         "knots-particles-confinement/atom-word-exists-proof.md",
-        "mass-theory/active-set-trace-concentration.ts",
+        "mass-habiro-plancherel/active-set-trace-concentration.ts",
     }
     catalogue = {"index-of-definitions/definition-index.md"}
     trefoil = {"molecular-construction/electron-shell-braid-capacity.md"}
@@ -311,9 +311,9 @@ def main() -> int:
             "Hecke strand count: three strands per nucleon (`H_{3A}`)",
         "mass-theory/conj-rho-prefactor-structural.lean":
             "the strand count is exactly `3 * (Z + N)`",
-        "mass-theory/habiro-expansion-atomic.lean":
+        "mass-habiro-plancherel/habiro-expansion-atomic.lean":
             "H_{3A}(q)",
-        "mass-theory/schur-weyl-mass-decomposition.lean":
+        "mass-archimedean-realisation/schur-weyl-mass-decomposition.lean":
             "H_{3A}(q)",
     }
     missing = [f for f, q in lean_3a.items()

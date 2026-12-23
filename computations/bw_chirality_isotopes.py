@@ -81,7 +81,7 @@ import mpmath as mp
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
-from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP
+from q_parameter import Q_50_DIGIT_STR, Q_MP, Q_INV_MP
 from experimental_constants import M_E_MEV, M_P_MEV, M_N_MEV
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_LI6_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 
@@ -217,7 +217,7 @@ def main() -> int:
     print("=" * 100)
     print("Paper's BW + chirality formula for light isotopes")
     print("=" * 100)
-    print(f"  q_0 = {Q0_FLOAT}")
+    print(f"  q_0 = {Q_50_DIGIT_STR[:18]}")
     print(f"  [2]_q={float(B2):.6f}  [3]_q={float(B3):.6f}  "
           f"[4]_q={float(B4):.6f}  [6]_q={float(B6):.6f}  [7]_q={float(B7):.6f}")
     print(f"  h = q - q⁻¹ = {float(h):.6f}")
@@ -310,7 +310,7 @@ def main() -> int:
             "A≥5 where chirality limit → 1."
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "q_0": Q0_FLOAT,
+        "q_0": mp.nstr(Q_MP, 20),
         "coefficients_MeV": {
             "lambda_V": float(lambda_V),
             "lambda_S": float(lambda_S),

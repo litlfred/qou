@@ -108,14 +108,15 @@ def main() -> int:
             data = json.load(f)
         data = data.get("data", data)
         atoms_parts[k] = [tuple(e["partition"]) for e in data["atom"]["by_partition"]]
+    bind_ratio_mp = mpf(str(BIND_RATIO))
     for ename, efn in energy_fns.items():
         s_d = sum(efn(list(p)) for p in atoms_parts["D"])
         s_4 = sum(efn(list(p)) for p in atoms_parts["4He"])
-        ratio = float(s_4 / s_d) if s_d != 0 else None
-        egrow[ename] = {"S4_over_SD": ratio,
+        ratio = (s_4 / s_d) if s_d != 0 else None
+        egrow[ename] = {"S4_over_SD": mp.nstr(ratio, 30) if ratio is not None else None,
                         "abs_diff_from_12.72":
-                            abs(ratio - BIND_RATIO) if ratio is not None else None}
-        print(f"    {ename:<16} weight-only S(⁴He)/S(D) = {ratio:.2f}")
+                            mp.nstr(fabs(ratio - bind_ratio_mp), 15) if ratio is not None else None}
+        print(f"    {ename:<16} weight-only S(⁴He)/S(D) = {mp.nstr(ratio, 5) if ratio is not None else 'None'}")
 
     # ── (2) content-energy × |Δθ| (and × y_λ) joint test ──
     weights = {
@@ -144,6 +145,7 @@ def main() -> int:
     print("\n(2) content-energy × phase — joint absolute + T/³He difference:")
     results = {}
     best = None
+    best_joint = None
     for w in weights:
         num = sum(S[w][k] * AME_B[k] for k in CHI)
         den = sum(S[w][k] ** 2 for k in CHI)
@@ -151,20 +153,21 @@ def main() -> int:
         worst = mpf(0); per = {}
         for k in CHI:
             err = (scale * S[w][k] - AME_B[k]) / AME_B[k]
-            per[k] = float(err); worst = max(worst, fabs(err))
+            per[k] = mp.nstr(err, 30); worst = max(worst, fabs(err))
         diff = scale * (S[w]["T"] - S[w]["3He"])
         diff_err = (diff - (AME_B["T"] - AME_B["3He"])) / (AME_B["T"] - AME_B["3He"])
-        joint = max(float(worst), float(fabs(diff_err)))
-        results[w] = {"worst_abs_err": float(worst),
-                      "t_he3_diff_err": float(diff_err), "joint": joint,
+        joint = max(worst, fabs(diff_err))
+        results[w] = {"worst_abs_err": mp.nstr(worst, 30),
+                      "t_he3_diff_err": mp.nstr(diff_err, 30), "joint": mp.nstr(joint, 30),
                       "per_isotope": per}
-        if best is None or joint < results[best]["joint"]:
+        if best is None or joint < best_joint:
             best = w
-        print(f"    {w:<16} abs worst |err|={float(worst)*100:7.1f}%  "
-              f"T/³He diff={float(diff_err)*100:+7.1f}%  joint={joint*100:.1f}%")
+            best_joint = joint
+        print(f"    {w:<16} abs worst |err|={mp.nstr(worst * 100, 5):>7}%  "
+              f"T/³He diff={mp.nstr(diff_err * 100, 5):>7}%  joint={mp.nstr(joint * 100, 5)}%")
 
-    print(f"\nbest (min joint): {best}  joint={results[best]['joint']*100:.1f}%")
-    closes = results[best]["joint"] <= 0.05
+    print(f"\nbest (min joint): {best}  joint={mp.nstr(best_joint * 100, 5)}%")
+    closes = best_joint <= mpf("0.05")
 
     wb = WitnessBuilder("probe-content-energy-signed-phase", engine="mpmath")
     wb.set_description(
@@ -177,14 +180,14 @@ def main() -> int:
     wb.add_data("content_energy_A_growth", egrow)
     wb.add_data("joint_weights", results)
     wb.add_data("best_weight", best)
-    wb.add_data("target_A_growth", BIND_RATIO)
+    wb.add_data("target_A_growth", str(BIND_RATIO))
     wb.add_assertion(
         name="no_content_energy_phase_weight_jointly_closes",
         computed=str(int(not closes)),
         expected="1",
         tolerance=0,
         source=(f"best {best} joint (max of abs-worst, |T/³He diff|) = "
-                f"{results[best]['joint']*100:.1f}%; no content-energy×phase "
+                f"{mp.nstr(best_joint * 100, 4)}%; no content-energy×phase "
                 "weight jointly closes absolute + difference to 5%."),
     )
     out = wb.save()

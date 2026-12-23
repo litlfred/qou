@@ -42,10 +42,13 @@ from pathlib import Path
 import sympy as sp
 from mpmath import mp
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+_COMP = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_COMP / "substrate"))
+sys.path.insert(0, str(_COMP))
+from _precision import set_compute_dps  # noqa: E402
 from exact_algebraic import real_roots  # noqa: E402
 
-mp.dps = 60
+set_compute_dps(max(60, mp.dps))
 
 # Proton-pinned q0, 50 digits (AGENTS.md q0 anchor convention, ruling R2).
 Q0_STR = "1.1099785827513808075916690"

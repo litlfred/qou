@@ -125,18 +125,9 @@ class PhiPhi:
         return self._g_strip(phi0) + gc
 
 
-def saddle_solve(b, x0=None):
-    """Solve the u = 0 finite-γ saddle: g(x+iπ+iγ) + g(−x−iπ−iγ) = 0,
-    γ = πb², seeded at the classical x = iπ/3."""
-    P = PhiPhi(b)
-    igamma = mp.pi * mp.mpc(0, 1) * P.b2
-    ipi = mp.pi * mp.mpc(0, 1)
-
-    def f(x):
-        return P.g(x + ipi + igamma) + P.g(-x - ipi - igamma)
-
-    seed = x0 if x0 is not None else mp.mpc(0, 1) * mp.pi / 3
-    return mp.findroot(f, seed, maxsteps=80), P
+# Note: the finite-gamma quantum saddle stage is intentionally NOT run
+# (see STAGE GATE in main() below) pending the state-integral contour/branch
+# prescription outside the fundamental strip; no numeric saddle solver is invoked.
 
 
 def m_eff_from_saddle(x_add):

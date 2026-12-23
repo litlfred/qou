@@ -144,7 +144,8 @@ def main() -> int:
         word = atom_braid_word_3A(Z, N, include_inter=True)
         averaged = sum(
             1 for c, d, g in word
-            if abs(float(d)) > 1e-12 and abs(abs(float(d)) - float(h)) > 1e-9
+            if abs(mp.mpf(str(d))) > mp.mpf("1e-12")
+            and abs(abs(mp.mpf(str(d))) - h) > mp.mpf("1e-9")
         )
         table.append({"A": A, "strands": 3 * A, "letters": len(word),
                       "averaged_letters": averaged, "bonds": A - 1})

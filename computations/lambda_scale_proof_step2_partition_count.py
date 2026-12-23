@@ -126,6 +126,8 @@ def detailed_breakdown(n: int) -> dict:
             pairs.append({"partition": list(p), "conjugate": list(c)})
             seen.add(p)
             seen.add(c)
+    from decimal import Decimal
+    hsc = half_symmetric_count(n)
     return {
         "n": n,
         "total_partitions": len(parts),
@@ -134,8 +136,8 @@ def detailed_breakdown(n: int) -> dict:
         "self_conjugate": sc,
         "p_cp": len(pairs),
         "p_sc": len(sc),
-        "half_symmetric_count": str(half_symmetric_count(n)),
-        "half_symmetric_count_float": float(half_symmetric_count(n)),
+        "half_symmetric_count": str(hsc),
+        "half_symmetric_count_float": str(Decimal(hsc.numerator) / Decimal(hsc.denominator)),
     }
 
 

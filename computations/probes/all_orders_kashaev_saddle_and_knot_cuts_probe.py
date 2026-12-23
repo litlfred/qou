@@ -93,12 +93,12 @@ def derive_symbolic_four_one_loop_coefficients(k_max: int = 9) -> dict[str, obje
             )
 
     exp_pert_p = sp.Poly(sp.expand(exp_pert), eps)
-    pert_trunc = sum(exp_pert_p.nth(m) * (eps**m) for m in range(1, 2 * k_max + 1))
+    pert_mod_eps = sum(exp_pert_p.nth(m) * (eps**m) for m in range(1, 2 * k_max + 1))
 
     density_poly = sp.Integer(1)
     term_pow = sp.Integer(1)
     for n_pow in range(1, 2 * k_max + 1):
-        term_pow = sp.Poly(sp.expand(term_pow * pert_trunc), eps)
+        term_pow = sp.Poly(sp.expand(term_pow * pert_mod_eps), eps)
         term_pow = sum(term_pow.nth(m) * (eps**m) for m in range(n_pow, 2 * k_max + 1))
         density_poly = sp.expand(density_poly + term_pow / sp.factorial(n_pow))
 
@@ -170,7 +170,7 @@ def eval_ln_j_n_four_one(n: int) -> mp.mpf:
     return mp.log(tot)
 
 
-def measure_asymptotic_truncations_and_richardson(
+def measure_asymptotic_orders_and_richardson(
     omega_mp: dict[int, mp.mpf],
 ) -> tuple[mp.mpf, dict[str, object]]:
     mp.mp.dps = WORK_DPS
@@ -182,8 +182,8 @@ def measure_asymptotic_truncations_and_richardson(
     grid_ns = [60, 80, 100, 120, 160, 200, 250, 300, 400]
     ln_j_map = {n: eval_ln_j_n_four_one(n) for n in grid_ns}
 
-    # Check truncation errors across N and K = 1..8
-    trunc_rows: list[dict[str, object]] = []
+    # Measure exact asymptotic remainder across N and orders K = 1..8
+    order_rows: list[dict[str, object]] = []
     for n in (60, 100, 200, 300, 400):
         exact_ln = ln_j_map[n]
         base = vol_over_2pi * n + mp.mpf(3) / 2 * mp.log(n) + c0
@@ -202,7 +202,7 @@ def measure_asymptotic_truncations_and_richardson(
                     "rel_diff_from_exact_omega_Kplus1": mp.nstr(rel_err_to_next, 12),
                 }
             )
-        trunc_rows.append({"N": n, "orders_K1_to_8": per_k})
+        order_rows.append({"N": n, "orders_K1_to_8": per_k})
 
     # Vandermonde / Neville-Richardson extraction of omega_1..omega_8 from pure numerical ln J_N
     rich_ns = [250 + 25 * i for i in range(24)]
@@ -258,7 +258,7 @@ def measure_asymptotic_truncations_and_richardson(
         "n600_k8_abs_truncation_error": mp.nstr(n600_k8_err, 18),
         "n600_k8_scaled_rel_diff_from_omega9": mp.nstr(n600_k8_scaled_rel, 12),
         "max_richardson_rel_error_k1_to_8": mp.nstr(max_rel_err_k1_to_8, 12),
-        "truncation_sweeps": trunc_rows,
+        "truncation_sweeps": order_rows,
         "richardson_24pt_extraction_k1_to_8": richardson_rows,
     }
 
@@ -325,7 +325,7 @@ def main() -> None:
 
     sym_res = derive_symbolic_four_one_loop_coefficients(k_max=9)
     omega_mp = sym_res.pop("omega_mp")
-    vol_41, num_res = measure_asymptotic_truncations_and_richardson(omega_mp)
+    vol_41, num_res = measure_asymptotic_orders_and_richardson(omega_mp)
     knot_res = measure_five_knot_staged_cuts(vol_41)
 
     # Proton-pinned evaluation of the Ohtsuki/saddle real vs imaginary sub-towers at t_{q0} = ln(q0)

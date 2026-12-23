@@ -154,15 +154,15 @@ def main() -> int:
             c * DIM_3[mu] * DIM_3[nu]
             for (mu, nu), c in LR_COEFFS[lam].items()
         )
-        residue = float(mp.fabs(lhs - rhs))
+        residue = mp.fabs(lhs - rhs)
         results.append({
             "lambda": str(lam),
             "dim_H6": DIM_H6[lam],
             "dim_check_branching_sum": dim_check,
             "dim_check_match": dim_check == DIM_H6[lam],
-            "lhs_h6_direct_trace": float(lhs),
-            "rhs_lr_branching_sum": float(rhs),
-            "residue": residue,
+            "lhs_h6_direct_trace": mp.nstr(lhs, 50),
+            "rhs_lr_branching_sum": mp.nstr(rhs, 50),
+            "residue": mp.nstr(residue, 50),
         })
 
     (
@@ -183,9 +183,9 @@ def main() -> int:
         )
         .set_content_block("prop:hecke-branching-trace-decomposition")
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
-        .add_parameter("chi_3_single", float(chi_single[(3,)]))
-        .add_parameter("chi_21_single", float(chi_single[(2, 1)]))
-        .add_parameter("chi_111_single", float(chi_single[(1, 1, 1)]))
+        .add_parameter("chi_3_single", mp.nstr(chi_single[(3,)], 50))
+        .add_parameter("chi_21_single", mp.nstr(chi_single[(2, 1)], 50))
+        .add_parameter("chi_111_single", mp.nstr(chi_single[(1, 1, 1)], 50))
         .add_data("per_partition_results", results)
         .add_data("methodology", {
             "left_hand_side": (
@@ -220,8 +220,8 @@ def main() -> int:
             source=(
                 f"Closed-form (I=𝟙) branching for λ={r['lambda']} ⊢ 6, "
                 f"dim {r['dim_H6']}.  "
-                f"Direct trace ≈ {r['lhs_h6_direct_trace']:.6f}; "
-                f"LR prediction ≈ {r['rhs_lr_branching_sum']:.6f}."
+                f"Direct trace ≈ {mp.nstr(mp.mpf(r['lhs_h6_direct_trace']), 7)}; "
+                f"LR prediction ≈ {mp.nstr(mp.mpf(r['rhs_lr_branching_sum']), 7)}."
             ),
         )
 
@@ -231,9 +231,9 @@ def main() -> int:
     print(f"{'λ':<25} {'dim':<5} {'LHS':<25} {'RHS':<25} {'residue':<12}")
     for r in results:
         print(f"  {r['lambda']:<23} {r['dim_H6']:<5} "
-              f"{r['lhs_h6_direct_trace']:<25.15f} "
-              f"{r['rhs_lr_branching_sum']:<25.15f} "
-              f"{r['residue']:.2e}")
+              f"{mp.nstr(mp.mpf(r['lhs_h6_direct_trace']), 16):<25} "
+              f"{mp.nstr(mp.mpf(r['rhs_lr_branching_sum']), 16):<25} "
+              f"{mp.nstr(mp.mpf(r['residue']), 3)}")
     return 0
 
 

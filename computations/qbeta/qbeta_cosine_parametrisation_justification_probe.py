@@ -162,11 +162,11 @@ def main() -> int:
     for nm, z in (("C", Z_C), ("D", Z_D)):
         th = theta_of(z)
         cosv = mp.cos(th)
-        quad = 1 - th ** 2 / 2
-        signature = mp.fabs(cosv - quad)
+        quad_term = 1 - th ** 2 / 2
+        signature = mp.fabs(cosv - quad_term)
         residual = mp.fabs(TARGET / cosv - 1)
         rows[nm] = {
-            "z": z, "theta": th, "cos": cosv, "quad": quad,
+            "z": z, "theta": th, "cos": cosv, "quad": quad_term,
             "explains_pct": (1 - cosv) / dev * 100,
             "explains_no_offset_pct": (1 - mp.cos((z - 1) * H / 2)) / dev * 100,
             "signature": signature, "signature_sigma": signature / SIGMA,
