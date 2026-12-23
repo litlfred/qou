@@ -29,3 +29,5 @@ No sorry or new axioms, or the owner rules the citation sufficient.
 2026-12-22 (thread "Complete the lifting and climax-volume results"): `CellularEulerFibration.lean` is now on branch `claude/project-thread-r08moh`.
 
 2026-12-22 (thread "Complete the lifting and climax-volume results"): merged to main in PR #17497 (merge commit c761bac6b5). Both items of "Done when" are met: the pivotal trace (`trace_id_tower_pivotal`) and the finite cellular model (`cellEuler_eq_mul`, `cellEuler_sphere_bundle`).
+
+- 2026-12-23 (lane 1, thread "Euler characteristic lane"): the cellular-model caveat is replaced in singular homology. Branch `claude/sphere-euler` (606d59f5c1, stacked on `claude/surface-euler-number` → `claude/good-cover-triangulation`): `MathlibExt.SphereEuler.euler_sphere` (χ(Sⁿ) = 1 + (−1)ⁿ, unit sphere of ℝⁿ⁺¹, any field) and `MathlibExt.SphereBundleEuler.euler_sphere_bundle` (χ(E) = (1 + (−1)ⁿ)·χ(B) for an Sⁿ-bundle over a linearly triangulated base; n = 2 is the doubling). Still assumed: the base S_n is triangulated (or has a finite good trivialising cover, `FibreEuler.euler_mul`). Ratchet clean, KG PASS. Waiting on an owner card.
