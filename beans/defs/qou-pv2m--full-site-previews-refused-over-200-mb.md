@@ -9,7 +9,7 @@ tags:
     - site
     - previews
 created_at: 2026-12-22T20:25:00Z
-updated_at: 2026-12-23T05:37:06Z
+updated_at: 2026-12-23T08:10:53Z
 parent: qou-ufju
 ---
 
@@ -40,3 +40,5 @@ Run 51221332215 published at 175.9 MB (old rules just before: 191.8 MB). It lost
 
 ## 2026-12-23 — second preview did not publish
 Run 51238660893 (head 252ec6f51f) failed in site:realisations before publishing, so size and the three restored index pages are still unconfirmed there. Cause: three library entries with provenance.arxiv as text; repaired on main by #17996 (d3496620f9). Any preview whose branch contains both 7476ed35c8 and d3496620f9 can confirm this bean.
+
+2026-12-23 08:16Z, third preview did not publish: run 51258088349 (branch 6o5ijh, which contains the trim rules of PR #17891) stored 220.6 MB, over the 200 MB limit. The live site was last built at 04:15Z, so everything main merged since counts as this branch's own. Largest parts kept: v0/papers 37.2 MB (2,730 files), en/cat-harness-tools 29.5 MB (659, mostly qa-attestations and document pages), _build-record.json 24.0, blocks 22.9, en/lean 13.7. Next steps: (1) rules in scripts/site-preview-borrow.txt for en/cat-harness-tools/* (sources test/attestations/*, index.lock.json) and v0/papers (one page per block, named by label, not by file name, so the ~ rule needs a label lookup); (2) publish main more often than the 7 to 8 hours a run now waits (51265574611, queued 06:25Z, building since 07:15Z).
