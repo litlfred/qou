@@ -63,7 +63,7 @@ seminormal determinant scaling, and the discrete `Λ_FCC` Pauli exclusion combin
      `3 · ∑_{k=0}^N (k + 1)(k + 2) = (N + 1)(N + 2)(N + 3)` and evaluates the cumulative closures
      `[2, 8, 20, 40, 70, 112, 168]` for `N = 0..6`.
    - `fccPauliKineticSym_cube_ring` & `fccPauliKineticSym_cube_cleared`: proves over `[CommRing R]`
-     and `[CommRing R] [IsDomain R] [CharZero R]` the cleared Weyl Fermi kinetic symmetry cube law
+     and, when `3` is not a zero divisor, the cleared Weyl Fermi kinetic symmetry cube law
      `384 · (a_sym^kin · m_p)³ = π⁴ · m_π⁶` (`a_sym^kin = (1/6)(3π²/4)^{2/3} m_π² / m_p ≈ 13.14258 MeV`;
      Archimedean `ℝ` evaluation and rational enclosure live in
      `QOU.Transcendental.Nuclear.FccPauliKineticSymReal`).
@@ -349,28 +349,28 @@ theorem writhe_scaled_casimir_diff_ring {R : Type*} [CommRing R]
   have h := fermionicContent_diff_level3A_cleared hk hk₀
   linear_combination writhe * h
 
-/-- **`2`-Cancelled `writhe` Casimir Difference (`[CommRing R] [IsDomain R] [CharZero R]`):**
-cancelling `2` in any characteristic-zero integral domain gives
+/-- **`2`-Cancelled `writhe` Casimir Difference (`[CommRing R]`):**
+in any commutative ring in which `2` is not a zero divisor, cancelling `2` gives
 `writhe · (2 c_ferm(3A, k) - 2 c_ferm(3A, k₀)) = -2 · writhe · (T(T + 1) - T₀(T₀ + 1))`. -/
-theorem writhe_scaled_casimir_diff_cancel_two {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
-    {A k k₀ T T₀ : R} (writhe : R)
+theorem writhe_scaled_casimir_diff_cancel_two {R : Type*} [CommRing R]
+    (h2 : (2 : R) ∈ nonZeroDivisors R) {A k k₀ T T₀ : R} (writhe : R)
     (hk : 2 * k = 3 * A - 2 * T) (hk₀ : 2 * k₀ = 3 * A - 2 * T₀) :
     writhe * (fermionicTwoColContentTwo (3 * A) k - fermionicTwoColContentTwo (3 * A) k₀) =
       -2 * writhe * (T * (T + 1) - T₀ * (T₀ + 1)) := by
-  apply mul_left_cancel₀ (by norm_num : (2 : R) ≠ 0)
+  apply (mul_cancel_left_mem_nonZeroDivisors h2).1
   linear_combination writhe_scaled_casimir_diff_ring writhe hk hk₀
 
 /-- **Unit-Scaled `writhe / (3A(3A - 1))` Level-`3A` Identity (`den : Rˣ`):**
-over any characteristic-zero integral domain `R` and invertible `den : Rˣ` (specialising to
+over any commutative ring `R` in which `2` is not a zero divisor, and invertible `den : Rˣ` (specialising to
 `den = 3A(3A - 1)` whenever `3A(3A - 1)` is a unit in `R`), multiplying the writhe-weighted
 conjugate content shift by `den⁻¹` gives `-(2 · writhe · den⁻¹) · (T(T + 1) - T₀(T₀ + 1))`. -/
-theorem writhe_scaled_casimir_diff_units {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
-    {A k k₀ T T₀ : R} (writhe : R) (den : Rˣ)
+theorem writhe_scaled_casimir_diff_units {R : Type*} [CommRing R]
+    (h2 : (2 : R) ∈ nonZeroDivisors R) {A k k₀ T T₀ : R} (writhe : R) (den : Rˣ)
     (hk : 2 * k = 3 * A - 2 * T) (hk₀ : 2 * k₀ = 3 * A - 2 * T₀) :
     (↑den⁻¹ : R) *
         (writhe * (fermionicTwoColContentTwo (3 * A) k - fermionicTwoColContentTwo (3 * A) k₀)) =
       -(2 * writhe * (↑den⁻¹ : R)) * (T * (T + 1) - T₀ * (T₀ + 1)) := by
-  rw [writhe_scaled_casimir_diff_cancel_two writhe hk hk₀]
+  rw [writhe_scaled_casimir_diff_cancel_two h2 writhe hk hk₀]
   ring
 
 /-- **Ordered-Ring Cleared `Θ(1/A)` Bounds Across Corpus Writhe Regimes (`A ≥ 2`):**
@@ -574,14 +574,14 @@ theorem fccPauliKineticSym_cube_ring {R : Type*} [CommRing R]
     _ = (4 * u_F ^ 3) ^ 2 * m_pi ^ 6 := by ring
     _ = (3 * pi_sq) ^ 2 * m_pi ^ 6 := by rw [hu]
 
-/-- **Characteristic-Zero Domain Form of `FccPauliKineticSym`:**
-cancelling `9 = 3²` in any characteristic-zero integral domain `R` yields
+/-- **Cancelled Form of `FccPauliKineticSym`:**
+cancelling `9 = 3²` in any commutative ring `R` in which `3` is not a zero divisor yields
 `384 · (a_sym^kin · m_p)³ = π⁴ · m_π⁶` (clearing
 `a_sym^kin = (1/6) · (3 π² / 4)^{2/3} · (m_π² / m_p)`), alongside the exact `1/3` rational
 quadratic Taylor coefficient `(3/5) · (1/2) · 2 · C(5/3, 2) = 1/3` of
 `½[(1 + δ)^{5/3} + (1 - δ)^{5/3}]`. -/
-theorem fccPauliKineticSym_cube_cleared {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
-    {u_F pi_sq m_p m_pi eps_F a_kin : R}
+theorem fccPauliKineticSym_cube_cleared {R : Type*} [CommRing R]
+    (h3 : (3 : R) ∈ nonZeroDivisors R) {u_F pi_sq m_p m_pi eps_F a_kin : R}
     (hu : 4 * u_F ^ 3 = 3 * pi_sq)
     (heps : 2 * m_p * eps_F = (u_F * m_pi) ^ 2)
     (ha : 3 * a_kin = eps_F) :
@@ -589,8 +589,7 @@ theorem fccPauliKineticSym_cube_cleared {R : Type*} [CommRing R] [IsDomain R] [C
       ((3 / 5 : ℚ) * ((1 / 2) * (2 * ((1 / 2) * ((5 / 3) * (2 / 3))))) = 1 / 3) := by
   refine ⟨?_, by norm_num⟩
   have hring := fccPauliKineticSym_cube_ring hu heps ha
-  have h9 : (9 : R) ≠ 0 := by norm_num
-  apply mul_left_cancel₀ h9
+  apply (mul_cancel_left_mem_nonZeroDivisors (pow_mem h3 2)).1
   linear_combination hring
 
 /-- Strict monotonicity reflection `a³ < b³ → a < b` for `0 ≤ b` over any strict linearly ordered
