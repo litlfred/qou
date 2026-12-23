@@ -6,7 +6,7 @@ export default proof({
   of: "prop:knot-eigenbasis-complete",
   uses: ["prop:knot-eigenbasis-complete", "prop:quantum-schur-weyl-duality"],
   cites: ["jimbo1986", "wenzl1988"],
-  lean: { ref: "qou:QOU.SchurWeyl.QuantumGL.tensor_tower_decomposition", validation: "leanok" },
+  lean: { ref: "qou:QOU.SchurWeyl.TensorTower.tensor_tower_complete", validation: "leanok" },
   authorNotes: [
     { kind: "note", date: "2026-12-22", body: "Until 2026-12-22 the general case was cited and Lean checked $n = 2$ only." },
   ],

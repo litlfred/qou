@@ -12,6 +12,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.LinearAlgebra.Trace
 import BraidKnotOctonion.HeckeSemisimpleCriterion
+import BraidKnotOctonion.HeckeSplitQuantumIntegers
 import HeckeTemperleyLieb.HeckeInclusion
 
 set_option autoImplicit false
@@ -64,7 +65,8 @@ braid relations but `G1 * G2 ≠ G2 * G1` (`hecke_g1_not_central`).
 ## Part III — endomorphism algebras, `H_n(q)`, and the whole statement
 
 * `split_desc` : item 6 for every algebra isomorphic to `∏_λ End(M_λ)`, `M_λ` free of rank `d_λ`;
-* `hecke_desc` : item 6 for `H_n(q)`, through `SemisimpleCriterion.heckeSplitting`;
+* `hecke_desc_quantum_integers` : item 6 for `H_n(q)` when `[1]_q, …, [n]_q` and the block ranks are
+  units (`hecke_desc` is the same for the seminormal splitting);
 * `descent_image_not_central` : item 7 for every `n ≥ 2`, by the standard basis `T_w`;
 * `centre_cocentre_descent` : the seven items together.
 -/
@@ -864,6 +866,27 @@ theorem hecke_desc (q : Kˣ) (m : ℕ) (hq : SeparatedUpTo q (m + 1))
     ((SeminormalBridge.sytEquivFilling (partitionShape_card_succ lam)).symm.trans
       (Fintype.equivFin (SYT lam)))) hd (heckeSplitting hq)
 
+/-- The central projection of `H_{m+1}(q)` when `[1]_q, …, [m+1]_q` and the numbers of standard
+tableaux are units, `q^{k-1} [k]_q = 1 + q² + ⋯ + q^{2(k-1)}`. -/
+theorem hecke_desc_quantum_integers (q : Kˣ) (m : ℕ)
+    (hN : ∀ k, 1 ≤ k → k ≤ m + 1 → IsUnit (∑ i ∈ Finset.range k, (q : K) ^ (2 * i)))
+    (hd : ∀ lam : Nat.Partition (m + 1), IsUnit (dLambda lam : K)) :
+    ∃ (e : Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m ≃ₐ[K] ∀ lam : Nat.Partition (m + 1),
+        Module.End K (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam) → K))
+      (h : IsCompl (centreSub K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m))
+        (commSpan K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m))),
+      ∀ x, desc h x = ∑ lam, (LinearMap.trace K _ (e x lam) * ↑(hd lam).unit⁻¹) •
+        e.symm (Pi.single lam 1) := by
+  obtain ⟨e, -⟩ := HeckeSplit.exists_split_quantum_integers (q : K) ((q⁻¹ : Kˣ) : K)
+    q.mul_inv m hN
+  have hc : ∀ lam : Nat.Partition (m + 1), Fintype.card
+      (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam)) = dLambda lam :=
+    fun _ => rfl
+  obtain ⟨h, hx⟩ := split_desc (fun lam => (Pi.basisFun K
+    (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam))).reindex
+      (Fintype.equivFinOfCardEq (hc lam))) hd e
+  exact ⟨e, h, hx⟩
+
 /-- Over a field, `q^{2x} - 1` is non-zero for `0 < |x| ≤ n` as soon as `q^{2k} ≠ 1` for
 `1 ≤ k ≤ n`. -/
 theorem separatedUpTo_of_isField (hK : IsField K) (q : Kˣ) (n : ℕ)
@@ -957,14 +980,15 @@ theorem centre_cocentre_descent :
         (e : A ≃ₐ[K] ∀ i, Module.End K (M i)),
       ∃ h : IsCompl (centreSub K A) (commSpan K A), ∀ x, desc h x =
         ∑ i, (LinearMap.trace K (M i) (e x i) * ↑(hd i).unit⁻¹) • e.symm (Pi.single i 1)) ∧
-    (IsField K → CharZero K → ∀ (q : Kˣ) (m : ℕ),
-      (∀ k : ℕ, 1 ≤ k → k ≤ m + 1 → (q : K) ^ (2 * k) ≠ 1) →
-      ∃ (hq : SeparatedUpTo q (m + 1)) (hd : ∀ lam : Nat.Partition (m + 1), IsUnit (dLambda lam : K))
+    (∀ (q : Kˣ) (m : ℕ),
+      (∀ k, 1 ≤ k → k ≤ m + 1 → IsUnit (∑ i ∈ Finset.range k, (q : K) ^ (2 * i))) →
+      ∀ hd : ∀ lam : Nat.Partition (m + 1), IsUnit (dLambda lam : K),
+      ∃ (e : Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m ≃ₐ[K] ∀ lam : Nat.Partition (m + 1),
+          Module.End K (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam) → K))
         (h : IsCompl (centreSub K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m))
           (commSpan K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m))),
-        ∀ x, desc h x = ∑ lam,
-          (LinearMap.trace K _ (heckeSplitting hq x lam) * ↑(hd lam).unit⁻¹) •
-            (heckeSplitting hq).symm (Pi.single lam 1)) ∧
+        ∀ x, desc h x = ∑ lam, (LinearMap.trace K _ (e x lam) * ↑(hd lam).unit⁻¹) •
+          e.symm (Pi.single lam 1)) ∧
     -- 7. the image of the descent idempotent is not central
     (Nontrivial K → ∀ (q : Kˣ) (k : ℕ)
       (𝔡 : Hecke K (q : K) ((q⁻¹ : Kˣ) : K) (k + 2) →ₗ[K]
@@ -978,16 +1002,10 @@ theorem centre_cocentre_descent :
       fun τ hτ x => ⟨trace_eq_trace_desc h τ hτ x,
         trace_vanish_commSpan τ hτ (trans_mem_commSpan h x)⟩,
       desc_map_auto h, desc_map_anti h, refl_involutive h, fun z hz => ?_, fun c hc => ?_⟩,
-    centre_and_comm_end, fun b hd e => split_desc b hd e, fun hK _ q m hq => ?_,
+    centre_and_comm_end, fun b hd e => split_desc b hd e, hecke_desc_quantum_integers,
     fun _ q k 𝔡 hret => descent_image_not_central q k 𝔡 hret⟩
   · simp [refl, desc_of_centre h hz]
   · simp [refl, desc_of_comm h hc]
-  · have hd : ∀ lam : Nat.Partition (m + 1), IsUnit (dLambda lam : K) := fun lam => by
-      letI := hK.toField
-      exact isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr (dLambda_ne_zero lam))
-    have hs := separatedUpTo_of_isField hK q (m + 1) hq
-    obtain ⟨h, hx⟩ := hecke_desc q m hs hd
-    exact ⟨hs, hd, h, hx⟩
 
 end HeckeAlgebra
 

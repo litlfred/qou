@@ -6,12 +6,10 @@ $$
   \sum_{\lambda} d_\lambda\, y_\lambda = 1 .
 $$
 
-2. *Let $\tau = \mathrm{tr}_M$ be the Markov trace with parameter $z = q^3/(q^2+1)$, and let $1 - q^m$ be a unit of $R$ for every $m \ge 1$; over a field this says that $q$ is not a root of unity. Then $\lambda$ runs over the partitions of $n$, the dimension $d_\lambda = f^\lambda$ is the number of standard Young tableaux of shape $\lambda$, and the weights are $y_\lambda(q) = s_\lambda(q, q^{-1})/[2]_q^{\,n}$, where $s_\lambda$ is the Schur polynomial.*
+2. *Let $[1]_q, \dots, [n]_q$ and $[2]_q$ be units of $R$. Then $H_n$ splits, $\lambda$ runs over the partitions of $n$, and the dimension $d_\lambda = f^\lambda$ is the number of standard Young tableaux of shape $\lambda$. For the Markov trace $\tau = \mathrm{tr}_M$ with parameter $z = q^3/(q^2+1)$ the weights are $y_\lambda(q) = s_\lambda(q, q^{-1})/[2]_q^{\,n}$, where $s_\lambda$ is the Schur polynomial. Here $q$ may be a root of unity, as long as these quantum integers are units.*
 3. *These numbers satisfy $\sum_{\lambda \vdash n} f^\lambda\, y_\lambda(q) = 1$ for every $q$ with $[2]_q$ invertible, roots of unity included.*
 
-Over a field of characteristic $0$ the splitting in (1) holds when
-$q^{2k} \neq 1$ for $1 \le k \le n$, by [the semisimplicity criterion](#prop:hecke-semisimple-criterion) (ii), with the blocks
-labelled by the partitions of $n$ and $d_\lambda = f^\lambda$. So the weights
+The splitting in (2) is [the splitting theorem](#prop:hecke-separable-quantum-integers). So the weights
 $y_\lambda$ partition the total Markov weight $\mathrm{tr}_M(\mathbf{1}) = 1$
 among the irreducibles.
 
