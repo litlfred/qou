@@ -76,7 +76,6 @@ include hH
 
 /-- **A finite group of automorphisms that fix a point is cyclic.** -/
 theorem isCyclic_of_fixes : IsCyclic H := by
-  classical
   obtain ⟨π, hπ, hπ1⟩ := h.surj
   have hinv : ν π⁻¹ = -1 := by rw [h.inv hπ, hπ1]
   have hex : ∀ σ : H, ∃ c : k, Near ν 1 (σ.1 π * π⁻¹ - algebraMap k E c) := fun σ => by

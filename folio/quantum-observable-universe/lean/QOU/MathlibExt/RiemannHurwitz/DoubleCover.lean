@@ -74,7 +74,6 @@ variable [IsAlgClosed k] [CharZero k]
 theorem genus_lt_of_double (h2 : Module.finrank F E = 2) (hF : genus k F = 0)
     {P P' : Place (chart₁ k E) (chart₂ k E)} (hne : P' ≠ P) (hP : under k F P' = under k F P)
     {n : ℕ} (hn : 1 ≤ n) (h : IsPoleOrder P n) : genus k E < n := by
-  classical
   obtain ⟨f, hf, hf1, hf2⟩ := h
   obtain ⟨x, hx, hx1, hx2⟩ := isPoleOrder_one hF (under k F P)
   set y := algebraMap F E x with hy
@@ -126,24 +125,28 @@ theorem genus_lt_of_double (h2 : Module.finrank F E = 2) (hF : genus k F = 0)
     rw [hD, deg_add, deg_pointDiv, deg_pointDiv, placeDeg_eq_one, placeDeg_eq_one]
     push_cast; ring
   have hdim := finrank_L_large D (by rw [hdeg]; omega)
-  have hDc : ∀ Q, dcoeff D Q = (if Q = P then (m : ℤ) else 0) + if Q = P' then (m : ℤ) else 0 := by
+  have hDc : ∀ Q, dcoeff D Q = Finsupp.single P (m : ℤ) Q + Finsupp.single P' (m : ℤ) Q := by
     intro Q
     have : dcoeff D Q = dcoeff (pointDiv k E P m) Q + dcoeff (pointDiv k E P' m) Q := by
       rcases Q with v | v <;> rfl
-    rw [this, pointDiv, pointDiv, dcoeff_divEquiv, dcoeff_divEquiv, Finsupp.single_apply,
-      Finsupp.single_apply]
-    simp only [eq_comm]
+    rw [this, pointDiv, pointDiv, dcoeff_divEquiv, dcoeff_divEquiv]
+  have hself : ∀ A : Place (chart₁ k E) (chart₂ k E), Finsupp.single A (m : ℤ) A = m := fun A =>
+    Finsupp.single_eq_same
+  have hoff : ∀ A B : Place (chart₁ k E) (chart₂ k E), A ≠ B → Finsupp.single A (m : ℤ) B = 0 :=
+    fun A B hAB => by first
+      | exact Finsupp.single_eq_of_ne hAB
+      | exact Finsupp.single_eq_of_ne hAB.symm
   have hpow : ∀ i : ℕ, i ≤ m → y ^ i ∈ L k E D := fun i hi => by
     rw [mem_L_iff_pord (pow_ne_zero _ hy0)]
     intro Q
     rw [hDc, (isNormVal_pord Q).pow hy0]
     by_cases h3 : Q = P
     · subst h3
-      rw [if_pos rfl, if_neg hne.symm, hyP]; omega
+      rw [hself, hoff _ _ hne, hyP]; omega
     by_cases h4 : Q = P'
     · subst h4
-      rw [if_neg hne, if_pos rfl, hyP']; omega
-    · rw [if_neg h3, if_neg h4]
+      rw [hself, hoff _ _ (Ne.symm hne), hyP']; omega
+    · rw [hoff _ _ (Ne.symm h3), hoff _ _ (Ne.symm h4)]
       have := mul_nonneg (Int.natCast_nonneg i) (hyQ Q h3 h4)
       omega
   have hfpow : ∀ i : ℕ, i + n ≤ m → f * y ^ i ∈ L k E D := fun i hi => by
@@ -152,12 +155,12 @@ theorem genus_lt_of_double (h2 : Module.finrank F E = 2) (hF : genus k F = 0)
     rw [hDc, (isNormVal_pord Q).mul _ _ hf (pow_ne_zero _ hy0), (isNormVal_pord Q).pow hy0]
     by_cases h3 : Q = P
     · subst h3
-      rw [if_pos rfl, if_neg hne.symm, hyP, hf1]; omega
+      rw [hself, hoff _ _ hne, hyP, hf1]; omega
     by_cases h4 : Q = P'
     · subst h4
       have := hf2 Q hne
-      rw [if_neg hne, if_pos rfl, hyP']; omega
-    · rw [if_neg h3, if_neg h4]
+      rw [hself, hoff _ _ (Ne.symm hne), hyP']; omega
+    · rw [hoff _ _ (Ne.symm h3), hoff _ _ (Ne.symm h4)]
       have := mul_nonneg (Int.natCast_nonneg i) (hyQ Q h3 h4)
       have := hf2 Q h3
       omega

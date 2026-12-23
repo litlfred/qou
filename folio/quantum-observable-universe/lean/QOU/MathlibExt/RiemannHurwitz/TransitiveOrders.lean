@@ -46,7 +46,6 @@ theorem exists_type (hg : 3 ≤ genus k E)
     (htrans : ∀ ν ∈ weierstrassSet k E (genus k E), ∀ ν' ∈ weierstrassSet k E (genus k E),
       ∃ σ ∈ G, ν' = fun f => ν (σ f)) :
     ∃ e m, IsTransitiveType G (genus k E) e m := by
-  classical
   set g := genus k E with hgdef
   have hpos : 0 < g ^ 3 - g := by
     have : g * 9 ≤ g ^ 3 := by nlinarith [Nat.pow_le_pow_left hg 2, pow_succ g 2]

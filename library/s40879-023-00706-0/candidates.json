@@ -317,15 +317,17 @@
    "block_id": "prop-sec-006-03",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-006-03",
    "claim_id": "s40879-023-00706-0#proposition:2.13",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:quarter_turn",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:toBring_turn",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:turnFun_turnFun",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:turn_exceptional",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean:closure_eq_top",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/AutomorphismGroupAnyField.lean:IsBring.autEquivPerm'"
    ],
-   "needs_lean_proof": true
+   "lean_note": "Proved. U is given by polynomial coordinates and maps the plane sextic to itself; it induces the 4-cycle k -> 2k of the coordinates of Bring's curve; its square exchanges Y and Z; with R and S it generates S5. That S5 is the whole automorphism group is autEquivPerm'.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -353,15 +355,13 @@
    "block_id": "prop-sec-007-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-007-01",
    "claim_id": "s40879-023-00706-0#proposition:3.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean:IsBring.orbits",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean:IsTransitiveType.orbits"
    ],
-   "needs_lean_proof": true
+   "lean_note": "Proved for the automorphism group of the function field acting on its places: the orbits of size less than 120 have 24, 30 and 60 points, one of each.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -426,6 +426,11 @@
    "claim_id": "s40879-023-00706-0#theorem:3.4",
    "lean_status": "stated",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean:transitive_aut",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveCurves.lean:transitive_curves",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean:transitive_cases",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean:exists_isKlein",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourOrder120.lean:IsTransitiveType.exists_isBringModel",
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/TransitiveWeierstrass.lean:transitive_weierstrass",
     "folio/quantum-observable-universe/lean/MathlibExt/TransitiveWeierstrassSignatures.lean:signature_table",
     "folio/quantum-observable-universe/lean/MathlibExt/TriangleGroupsOrder60And72.lean:no_two_three_nine",
@@ -434,7 +439,7 @@
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean:IsBring.weierstrass_transitive"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Proved: for the function field of a curve of genus g > 2 over an algebraically closed field of characteristic 0, with exactly g^3 - g Weierstrass points permuted transitively by a finite group G, the group order and the ramification indices are one of 14 cases, of genus 3 to 6; three of them, with groups of order 60, 72 and 420, have no group with the required generators; and Bring's curve satisfies the hypotheses. Not proved: that G has those generators, which of the other 11 cases come from a curve, and that this curve is Bring's or Klein's or has automorphism group S_4. Earlier links withdrawn, not this result: `neg_six_admissible`, `weight_constant_of_transitive`.",
+   "lean_note": "Proved: for the function field of a curve of genus g > 2 over an algebraically closed field of characteristic 0, with exactly g^3 - g Weierstrass points permuted transitively by the automorphism group, that group is finite, and either g = 3 and it is isomorphic to S_4, or g = 3 and the curve is Klein's quartic, or g = 4 and the curve is Bring's curve, or g = 4 and the group has order 60. The same holds for any finite subgroup that acts transitively. Bring's curve satisfies the hypotheses. Not proved: that the last case gives Bring's curve too, and the link from Riemann surfaces to function fields. Earlier links withdrawn, not this result: `neg_six_admissible`, `weight_constant_of_transitive`.",
    "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
@@ -595,15 +600,14 @@
    "block_id": "prop-sec-011-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-011-01",
    "claim_id": "s40879-023-00706-0#proposition:4.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean:IsBring.quotient_table",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean:fixCount_table",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean:IsTransitiveType.sum_fixCount"
    ],
-   "needs_lean_proof": true
+   "lean_note": "Proved: the number of fixed points and the genus of the quotient for every cyclic subgroup. The table of the paper gives genus 0 for the class of (123)(45); the proved value is 1.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",

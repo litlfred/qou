@@ -23,31 +23,36 @@ section group
 
 variable {H X : Type*} [Group H] [Finite H] [MulAction H X]
 
+/-- Double counting without decidability. -/
+theorem sum_card_comm {A B : Type*} [Fintype A] [Fintype B] (R : A → B → Prop) :
+    ∑ a, Nat.card {b // R a b} = ∑ b, Nat.card {a // R a b} := by
+  rw [← Nat.card_sigma, ← Nat.card_sigma]
+  exact Nat.card_congr ⟨fun x => ⟨x.2.1, x.1, x.2.2⟩, fun x => ⟨x.2.1, x.1, x.2.2⟩,
+    fun _ => rfl, fun _ => rfl⟩
+
 /-- Double counting of the pairs `(σ, x)` with `σ ≠ 1` and `σ x = x`. -/
-theorem sum_card_stabilizer_sub_one [Fintype H] [DecidableEq H] (T : Finset X)
+theorem sum_card_stabilizer_sub_one [Fintype {σ : H // σ ≠ 1}] (T : Finset X)
     (hT : ∀ x ∉ T, stabilizer H x = ⊥) :
     ∑ x ∈ T, (Nat.card (stabilizer H x) - 1) =
-      ∑ σ ∈ Finset.univ.erase (1 : H), (fixedBy X σ).ncard := by
-  classical
-  have h1 : ∀ x ∈ T, Nat.card (stabilizer H x) - 1 =
-      ((Finset.univ.erase (1 : H)).filter fun σ => σ • x = x).card := fun x _ => by
-    rw [Finset.filter_erase, Finset.card_erase_of_mem (by simp), Nat.card_eq_fintype_card,
-      Fintype.card_subtype]
-    rfl
-  have h2 : ∀ σ ∈ Finset.univ.erase (1 : H),
-      (fixedBy X σ).ncard = (T.filter fun x => σ • x = x).card := fun σ hσ => by
-    rw [← Set.ncard_coe_finset]
-    congr 1
-    ext x
-    rw [Finset.coe_filter, Set.mem_setOf_eq, mem_fixedBy]
-    refine ⟨fun h => ⟨?_, h⟩, fun h => h.2⟩
+      ∑ σ : {σ : H // σ ≠ 1}, (fixedBy X σ.1).ncard := by
+  have h1 : ∀ x : T, Nat.card (stabilizer H x.1) - 1 =
+      Nat.card {σ : {σ : H // σ ≠ 1} // σ.1 • x.1 = x.1} := fun x => by
+    have h2 := Set.ncard_diff_singleton_of_mem (s := (stabilizer H x.1 : Set H)) (one_mem _)
+    rw [← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq] at h2
+    exact h2.symm.trans (Nat.card_congr ⟨fun σ => ⟨⟨σ.1, σ.2.2⟩, σ.2.1⟩,
+      fun σ => ⟨σ.1.1, σ.2, σ.1.2⟩, fun _ => rfl, fun _ => rfl⟩)
+  have h2 : ∀ σ : {σ : H // σ ≠ 1}, (fixedBy X σ.1).ncard =
+      Nat.card {x : T // σ.1 • x.1 = x.1} := fun σ => by
+    rw [← Nat.card_coe_set_eq]
+    refine Nat.card_congr ⟨fun x => ⟨⟨x.1, ?_⟩, x.2⟩, fun x => ⟨x.1.1, x.2⟩,
+      fun _ => rfl, fun _ => rfl⟩
     by_contra hx
-    have : σ ∈ stabilizer H x := h
-    rw [hT x hx, Subgroup.mem_bot] at this
-    exact (Finset.mem_erase.1 hσ).1 this
-  rw [Finset.sum_congr rfl h1, Finset.sum_congr rfl h2]
-  simp only [Finset.card_filter]
-  exact Finset.sum_comm
+    have : σ.1 ∈ stabilizer H x.1 := x.2
+    rw [hT _ hx, Subgroup.mem_bot] at this
+    exact σ.2 this
+  rw [← Finset.sum_coe_sort, Finset.sum_congr rfl fun x _ => h1 x,
+    Finset.sum_congr rfl fun σ _ => h2 σ]
+  exact sum_card_comm fun (x : T) (σ : {σ : H // σ ≠ 1}) => σ.1 • x.1 = x.1
 
 end group
 
@@ -144,7 +149,6 @@ theorem riemannHurwitz_stabilizer : ∃ T : Finset (curvePoints k E),
     (∀ ν ∉ T, stabilizer H ν = ⊥) ∧
     (2 * genus k E - 2 : ℤ) = Nat.card H * (2 * genus k F - 2) +
       ∑ ν ∈ T, (Nat.card (stabilizer H ν) - 1 : ℕ) := by
-  classical
   obtain ⟨S, hS, hRH⟩ := exists_riemannHurwitz_finset k F E
   have hpos : 0 < Module.finrank F E := Module.finrank_pos
   have hf : ∀ v, {P : Place (chart₁ k E) (chart₂ k E) | under k F P = v}.Finite := fun v => by
@@ -154,14 +158,21 @@ theorem riemannHurwitz_stabilizer : ∃ T : Finset (curvePoints k E),
     have := placeIdx_mul_fibreCard k F E v
     rw [h, mul_zero] at this
     omega
-  let T : Finset (curvePoints k E) := S.biUnion fun v => (hf v).toFinset.image toPoint
+  have hdis : (S : Set (Place (chart₁ k F) (chart₂ k F))).PairwiseDisjoint
+      fun v => (hf v).toFinset := fun v _ w _ hvw => by
+    rw [Function.onFun, Finset.disjoint_left]
+    intro P h1 h2
+    exact hvw (((hf v).mem_toFinset.1 h1).symm.trans ((hf w).mem_toFinset.1 h2))
+  let T : Finset (curvePoints k E) := (S.disjiUnion (fun v => (hf v).toFinset) hdis).map
+    ⟨toPoint, (toPoint_bijective (k := k) (E := E)).1⟩
   have hT : ∀ P : Place (chart₁ k E) (chart₂ k E), toPoint P ∈ T ↔ under k F P ∈ S := fun P => by
-    simp only [T, Finset.mem_biUnion, Finset.mem_image, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+    simp only [T, Finset.mem_map, Function.Embedding.coeFn_mk, Finset.mem_disjiUnion,
+      Set.Finite.mem_toFinset, Set.mem_setOf_eq]
     constructor
-    · rintro ⟨v, hv, Q, hQ, h⟩
+    · rintro ⟨Q, ⟨v, hv, hQ⟩, h⟩
       rw [← (toPoint_bijective (k := k) (E := E)).1 h, hQ]; exact hv
     · intro h
-      exact ⟨_, h, P, rfl, rfl⟩
+      exact ⟨P, ⟨_, h, rfl⟩, rfl⟩
   refine ⟨T, fun ν hν => ?_, ?_⟩
   · obtain ⟨P, rfl⟩ := (toPoint_bijective (k := k) (E := E)).2 ν
     rw [hT] at hν
@@ -170,20 +181,11 @@ theorem riemannHurwitz_stabilizer : ∃ T : Finset (curvePoints k E),
     exact Subgroup.card_eq_one.1 this
   · have h1 : ∑ ν ∈ T, (Nat.card (stabilizer H ν) - 1) =
         ∑ v ∈ S, fibreCard k F E v * (placeIdx k F E v - 1) := by
-      rw [Finset.sum_biUnion]
-      · refine Finset.sum_congr rfl fun v _ => ?_
-        rw [Finset.sum_image fun _ _ _ _ h => (toPoint_bijective (k := k) (E := E)).1 h,
-          Finset.sum_congr rfl (g := fun _ => placeIdx k F E v - 1) fun P hP => by
-            rw [card_stabilizer hH, (hf v).mem_toFinset.1 hP],
-          Finset.sum_const, ← Set.ncard_eq_toFinset_card _ (hf v), ncard_fibre, smul_eq_mul]
-      · intro v _ w _ hvw
-        rw [Function.onFun, Finset.disjoint_left]
-        intro ν h1 h2
-        obtain ⟨P, hP, rfl⟩ := Finset.mem_image.1 h1
-        obtain ⟨Q, hQ, h⟩ := Finset.mem_image.1 h2
-        have := (toPoint_bijective (k := k) (E := E)).1 h
-        subst this
-        exact hvw (((hf v).mem_toFinset.1 hP).symm.trans ((hf w).mem_toFinset.1 hQ))
+      rw [Finset.sum_map, Finset.sum_disjiUnion]
+      refine Finset.sum_congr rfl fun v _ => ?_
+      rw [Finset.sum_congr rfl (g := fun _ => placeIdx k F E v - 1) fun P hP => by
+          rw [Function.Embedding.coeFn_mk, card_stabilizer hH, (hf v).mem_toFinset.1 hP],
+        Finset.sum_const, ← Set.ncard_eq_toFinset_card _ (hf v), ncard_fibre, smul_eq_mul]
     have h2 : ∀ v ∈ S, (Module.finrank F E : ℚ) * (1 - (placeIdx k F E v : ℚ)⁻¹) =
         ((fibreCard k F E v * (placeIdx k F E v - 1) : ℕ) : ℚ) := fun v _ => by
       have h3 := one_le_placeIdx k F E v

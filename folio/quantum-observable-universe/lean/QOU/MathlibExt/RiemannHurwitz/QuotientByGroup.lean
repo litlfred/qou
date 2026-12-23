@@ -107,7 +107,6 @@ theorem exists_signature {H : Subgroup (E ≃ₐ[k] E)}
         l.count n * Nat.card H) ∧
       (2 * genus k E - 2 : ℚ) = Nat.card H * (2 * genus k F - 2 +
         (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum) := by
-  classical
   obtain ⟨S, hS, hRH⟩ := exists_riemannHurwitz_finset k F E
   have hinj := (toPoint_bijective (k := k) (E := E)).1
   refine ⟨S.toList.map (placeIdx k F E), fun a ha => ?_, fun n hn => ?_, ?_⟩
@@ -121,21 +120,26 @@ theorem exists_signature {H : Subgroup (E ≃ₐ[k] E)}
       have : 0 < Module.finrank F E := Module.finrank_pos
       rw [h, mul_zero] at *
       omega
+    have hdis : ((S.filter fun v => placeIdx k F E v = n : Finset _) :
+        Set (Place (chart₁ k F) (chart₂ k F))).PairwiseDisjoint
+          fun v => (hf v).toFinset := fun v _ w _ hvw => by
+      rw [Function.onFun, Finset.disjoint_left]
+      intro P h1 h2
+      exact hvw (((hf v).mem_toFinset.1 h1).symm.trans ((hf w).mem_toFinset.1 h2))
     have h1 : {ν : curvePoints k E | Nat.card (stabilizer H ν) = n} =
-        ((S.filter fun v => placeIdx k F E v = n).biUnion fun v =>
-          (hf v).toFinset.image toPoint : Finset (curvePoints k E)) := by
+        (((S.filter fun v => placeIdx k F E v = n).disjiUnion (fun v => (hf v).toFinset) hdis).map
+          ⟨toPoint, hinj⟩ : Finset (curvePoints k E)) := by
       ext ν
       obtain ⟨P, rfl⟩ := (toPoint_bijective (k := k) (E := E)).2 ν
-      rw [Set.mem_setOf_eq, card_stabilizer hH, Finset.mem_coe, Finset.mem_biUnion]
+      rw [Set.mem_setOf_eq, card_stabilizer hH, Finset.mem_coe, Finset.mem_map]
+      simp only [Finset.mem_disjiUnion, Function.Embedding.coeFn_mk]
       constructor
       · intro h
-        refine ⟨under k F P, Finset.mem_filter.2 ⟨?_, h⟩, Finset.mem_image_of_mem _
-          ((hf _).mem_toFinset.2 rfl)⟩
+        refine ⟨P, ⟨under k F P, Finset.mem_filter.2 ⟨?_, h⟩, (hf _).mem_toFinset.2 rfl⟩, rfl⟩
         by_contra h2
         rw [hS _ h2] at h
         omega
-      · rintro ⟨v, hv, h⟩
-        obtain ⟨Q, hQ, h⟩ := Finset.mem_image.1 h
+      · rintro ⟨Q, ⟨v, hv, hQ⟩, h⟩
         rw [← hinj h, (hf v).mem_toFinset.1 hQ]
         exact (Finset.mem_filter.1 hv).2
     have h2 : (S.toList.map (placeIdx k F E)).count n =
@@ -143,20 +147,11 @@ theorem exists_signature {H : Subgroup (E ≃ₐ[k] E)}
       rw [← Multiset.coe_count, ← Multiset.map_coe, Finset.coe_toList, Multiset.count_map]
       simp only [eq_comm]
       rfl
-    rw [h1, Set.ncard_coe_finset, Finset.card_biUnion, h2, Finset.sum_mul, natCard_eq_finrank hH,
-      Finset.card_eq_sum_ones, Finset.sum_mul]
-    · refine Finset.sum_congr rfl fun v hv => ?_
-      rw [Finset.card_image_of_injective _ hinj, ← Set.ncard_eq_toFinset_card _ (hf v),
-        ncard_fibre, one_mul, ← placeIdx_mul_fibreCard k F E v, (Finset.mem_filter.1 hv).2,
-        mul_comm]
-    · intro v _ w _ hvw
-      rw [Function.onFun, Finset.disjoint_left]
-      intro ν h1 h2
-      obtain ⟨P, hP, rfl⟩ := Finset.mem_image.1 h1
-      obtain ⟨Q, hQ, h⟩ := Finset.mem_image.1 h2
-      have := hinj h
-      subst this
-      exact hvw (((hf v).mem_toFinset.1 hP).symm.trans ((hf w).mem_toFinset.1 hQ))
+    rw [h1, Set.ncard_coe_finset, Finset.card_map, Finset.card_disjiUnion, h2, Finset.sum_mul,
+      natCard_eq_finrank hH, Finset.card_eq_sum_ones, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun v hv => ?_
+    rw [← Set.ncard_eq_toFinset_card _ (hf v), ncard_fibre, one_mul,
+      ← placeIdx_mul_fibreCard k F E v, (Finset.mem_filter.1 hv).2, mul_comm]
   · rw [hRH, natCard_eq_finrank hH, List.map_map]
     congr 2
     exact (Finset.sum_map_toList S _).symm
