@@ -2,14 +2,14 @@
 # qou-t3cf
 $schema: bean/1.0.0
 title: Formalise the cited confinement-phase results (Tarski-Seidenberg boundary count, analytic stability index)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:55:00Z
-updated_at: 2026-12-23T00:04:40Z
+updated_at: 2026-12-23T03:02:45Z
 parent: qou-pcit
 ---
 
@@ -48,3 +48,6 @@ Overlaps PR 15844 (item 1 partial, now has merge conflicts). Opening the PR wait
 
 ## 2026-12-23T00:04:40Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 2026-12-22/23 lane R5-F5 (thread 'Complete the Standard Model and isotope results', session https://claude.ai/code/session_01Qmmkt99DZVRJ9YToqkhZCf): the two parts left out are now Lean, local commit 269f0cc90a on claude/project-thread-khtbm3: isOpen_strictlyFeasible (q-independent equations, continuous entries), isPositiveTrace_opTrace + isPositiveTrace_piTrace (basis-free operator blocks), analyticOnNhd_of_nondegenerate_blocks; confinement_phases has all four parts; proof block added; strangler clean, KG PASS. PR waits for an owner card.
+
+## 2026-12-23T03:02:45Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR 17817 merged 2026-12-23 02:54Z: openness and the operator-block instance proved; prop:confinement-phase-boundaries-semialgebraic is proved with nothing cited.
