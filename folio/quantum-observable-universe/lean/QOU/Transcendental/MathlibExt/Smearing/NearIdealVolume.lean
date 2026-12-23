@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import MathlibExt.Smearing.HullPerm
+import QOU.Transcendental.MathlibExt.VolumeFormContinuous
 import QOU.Transcendental.MathlibExt.StraightDegree.SignedVolume
 
 /-!
@@ -28,8 +29,8 @@ variable {d : ℕ} {V Y : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Top
 theorem Geom.eventually_le_svol [BorelSpace Y] (hf : g.FinHull ν) {e : Fin (d + 1) → V}
     (he : 0 < g.ω e) {b : ℝ} (hb : ENNReal.ofReal b < ν (g.inside e)) :
     ∀ᶠ X in 𝓝 e, ∀ w : Fin (d + 1) → Y, g.L ∘ w = X → b ≤ g.svol ν univ w := by
-  haveI : FiniteDimensional ℝ V := .of_finrank_pos (by rw [g.rank]; exact Nat.succ_pos d)
-  have hdet : Continuous fun X : Fin (d + 1) → V => g.ω X := continuous_alternating g.ω
+  haveI := g.finiteDimensional
+  have hdet : Continuous fun X : Fin (d + 1) → V => g.ω X := VolumeFormContinuous.continuous_alternatingMap g.ω
   have hco : ∀ y : Y, ∀ i, Continuous fun X : Fin (d + 1) → V => g.ω X * coord g.ω X (g.L y) i :=
     fun y i => hdet.mul (hdet.comp (continuous_id.update i continuous_const))
   let A : ℕ → Set Y := fun n => {y | ∀ X ∈ Metric.ball e (1 / ((n : ℝ) + 1)), y ∈ g.inside X}
@@ -48,7 +49,7 @@ theorem Geom.eventually_le_svol [BorelSpace Y] (hf : g.FinHull ν) {e : Fin (d +
     hdet.continuousAt.eventually (lt_mem_nhds he)] with X hX hD w hw
   subst hw
   have hsub : A n ⊆ g.hull w := fun y hy =>
-    (mem_cone_iff (X := g.L ∘ w) hD.ne').2 fun i => (hy _ hX i).le
+    (mem_cone_iff g.top (X := g.L ∘ w) hD.ne').2 fun i => (hy _ hX i).le
   rw [Geom.svol_univ, sign_pos hD]
   have h1 := (ENNReal.ofReal_le_iff_le_toReal (hf w)).1 (hn.le.trans (measure_mono hsub))
   simpa using h1

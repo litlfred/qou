@@ -35,6 +35,6 @@ theorem Geom.measure_cone_le_inside (hν : g.NullPlanes ν) {e : Fin (d + 1) →
   by_cases h : ∃ i, coord g.ω e (g.L y) i = 0
   · exact Or.inr (mem_iUnion.2 h)
   · push_neg at h
-    exact Or.inl fun i => ((mem_cone_iff he).1 hy i).lt_of_ne' (mul_ne_zero he (h i))
+    exact Or.inl fun i => ((mem_cone_iff g.top he).1 hy i).lt_of_ne' (mul_ne_zero he (h i))
 
 end MathlibExt.StraightDegree
