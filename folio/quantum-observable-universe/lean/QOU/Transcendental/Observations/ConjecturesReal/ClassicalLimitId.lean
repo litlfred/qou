@@ -18,6 +18,8 @@ Archimedean step: T3 classicalLimit_id
 namespace QOU.AppendixSurreals
 
 open SurrealField Polynomial
+universe u
+
 variable (K : Type u) [SurrealField K]
 
 
