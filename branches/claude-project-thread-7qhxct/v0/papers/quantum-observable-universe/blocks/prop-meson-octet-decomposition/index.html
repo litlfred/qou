@@ -84,14 +84,13 @@ into irreducibles, in each of these settings:</em></p>
 <ol>
 <li><em><code class="language-math math-inline">\mathrm{SL}(V)</code> over <code class="language-math math-inline">R</code>, when <code class="language-math math-inline">3</code> is a unit of <code class="language-math math-inline">R</code>: the stable submodules of <code class="language-math math-inline">\ker e</code> are exactly the <code class="language-math math-inline">I(V \otimes V^*) \cap \ker e</code>, for <code class="language-math math-inline">I</code> an ideal of <code class="language-math math-inline">R</code>. Over a field these are <code class="language-math math-inline">0</code> and <code class="language-math math-inline">\ker e</code>.</em></li>
 <li><em><code class="language-math math-inline">\mathrm{SU}(3)</code> over <code class="language-math math-inline">\mathbb{C}</code>: the only stable complex subspaces of <code class="language-math math-inline">\ker e</code> are <code class="language-math math-inline">0</code> and <code class="language-math math-inline">\ker e</code>.</em></li>
-<li><em><code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code> for real <code class="language-math math-inline">q \neq 0</code> with <code class="language-math math-inline">q^2 \neq 1</code>: the only submodules of <code class="language-math math-inline">\ker e</code> are <code class="language-math math-inline">0</code> and <code class="language-math math-inline">\ker e</code>.</em></li>
+<li><em><code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code> over <code class="language-math math-inline">R</code>, when <code class="language-math math-inline">q</code> and <code class="language-math math-inline">[3]_q = q^2 + 1 + q^{-2}</code> are units of <code class="language-math math-inline">R</code>: the submodules of <code class="language-math math-inline">V \otimes V^*</code> are exactly the <code class="language-math math-inline">I \cdot \ker e \oplus J \cdot \operatorname{im} c</code>, for <code class="language-math math-inline">I</code> and <code class="language-math math-inline">J</code> ideals of <code class="language-math math-inline">R</code>. So for every real <code class="language-math math-inline">q \neq 0</code> the only submodules of <code class="language-math math-inline">\ker e</code> are <code class="language-math math-inline">0</code> and <code class="language-math math-inline">\ker e</code>.</em></li>
 </ol>
 <blockquote>
 <p><strong>Scope.</strong> The idempotent algebra of the splitting is valid in any linear
 category over a commutative ring. Items 1 to 3 hold for <code class="language-math math-inline">V</code> of any rank
-<code class="language-math math-inline">n \ge 1</code>, with <code class="language-math math-inline">3</code> replaced by <code class="language-math math-inline">n</code> and <code class="language-math math-inline">8</code> by <code class="language-math math-inline">n^2 - 1</code>, and item 3 holds
-over any commutative ring in which <code class="language-math math-inline">q</code>, <code class="language-math math-inline">q^3 - 1</code>, <code class="language-math math-inline">q^4 - 1</code> and
-<code class="language-math math-inline">\sum_{a&#x3C;n} q^{2a}</code> are units, with the submodules again given by ideals.
+<code class="language-math math-inline">n \ge 1</code>, with <code class="language-math math-inline">3</code> replaced by <code class="language-math math-inline">n</code>, <code class="language-math math-inline">8</code> by <code class="language-math math-inline">n^2 - 1</code> and <code class="language-math math-inline">[3]_q</code> by
+<code class="language-math math-inline">[n]_q = q^{n-1} + q^{n-3} + \cdots + q^{1-n}</code>. No condition is put on the order of <code class="language-math math-inline">q</code>.
 The weight table below follows from the narrative argument of the proof.
 The decomposition under <code class="language-math math-inline">\mathrm{SU}(3)</code> is classical <span class="cite" data-keys="fulton-harris1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/fulton-harris1991/">Fulton and Harris 1991</a>]</span>.</p>
 </blockquote>
@@ -195,10 +194,10 @@ acts on <code class="language-math math-inline">V^{\otimes 3}</code> by Schur--W
 <code class="language-math math-inline">c\colon U \to W</code> and <code class="language-math math-inline">e\colon W \to U</code> with <code class="language-math math-inline">e \circ c = d \cdot 1_U</code> and
 <code class="language-math math-inline">d \neq 0</code>, the maps <code class="language-math math-inline">p</code> and <code class="language-math math-inline">1 - p</code> are complementary idempotents,
 <code class="language-math math-inline">p \circ c = c</code>, <code class="language-math math-inline">e \circ p = e</code>, and <code class="language-math math-inline">e \circ (1 - p) = 0</code>.  The octet carries the
-adjoint action of <code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code> on <code class="language-math math-inline">V \otimes V^* = \operatorname{End}(V)</code>:
-<code class="language-math math-inline">K_i \cdot x = K_i x K_i^{-1}</code>, <code class="language-math math-inline">E_i \cdot x = E_i x - (K_i x K_i^{-1}) E_i</code> and
-<code class="language-math math-inline">F_i \cdot x = (F_i x - x F_i) K_i</code>, with the generators in the vector
-representation. By item 3 it is irreducible.</p>
+action of <code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code> on <code class="language-math math-inline">V \otimes V^* = \operatorname{End}(V)</code> given by the
+coproduct <code class="language-math math-inline">\Delta(E_i) = E_i \otimes K_i + 1 \otimes E_i</code>,
+<code class="language-math math-inline">\Delta(F_i) = F_i \otimes 1 + K_i^{-1} \otimes F_i</code> and the antipode, with the generators in the
+vector representation. By item 3 it is irreducible.</p>
 <p><strong>Conditional on <code class="language-math math-inline">N = 3</code>.</strong>
 This decomposition requires a three-dimensional fundamental
 (<code class="language-math math-inline">N = 3</code>): the rank-three object <code class="language-math math-inline">W</code>, read as the colour triple, or the derived approximate flavour triple.  The <code class="language-math math-inline">N = 3</code> question is

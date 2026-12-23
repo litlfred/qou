@@ -17,14 +17,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordon.lean",
-      "line": 236
+      "line": 234
      },
      "package": "qou",
      "module": "QOU.MassTheory.RacahSchultenGordon",
      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordon/QOU.MassTheory.RacahSchultenGordon.QSchultenGordon",
      "description": {
       "layer": "L2",
-      "text": "**Named hypothesis: the q-Schulten–Gordon recursion in Racah form.**\n\n\nTaylor–Woodward (2005), Prop. 4.1.1, states the recursion for the unitary 6j symbol\n`Δ(j,j₂,j₃) Δ(j,j₅,j₆) Δ(j₂,j₄,j₆) Δ(j₃,j₄,j₅) · S(j)`. Dividing by the `Δ` product, the\nratios `Q(j) Δ(j-1)/Δ(j)` and `Q(j+1) Δ(j+1)/Δ(j)` are the products `dnF·dnF` and\n`upF·upF` (square roots cancel), giving the statement below. TW print the second face of\n`Q` as `[j₂₄+j₃₄−j₂₃+1][j₂₄+j₃₄−j₂₃]`; the form consistent with face symmetry (and with the\nexact checks in the audit) is `[j₂₄+j₂₃−j₃₄][j₂₄+j₃₄−j₂₃+1]`, used here.\nStatus: the rows with `j ≥ 1` and plain Racah sums at `j ± 1` are proved in\n`RacahSchultenGordonProof.lean` (`qSchultenGordon_proved`, q-Zeilberger certificate); the\nLeonard column follows unconditionally (`racahCol_eq_overlap_proved`). This `Δ = 0` form is\nproved in full in `RacahSchultenGordonBoundary.lean` (`qSchultenGordon_holds`): above the top\nthe Racah window is empty."
+      "text": "**The q-Schulten–Gordon recursion in Racah form.**\n\n\nTaylor–Woodward (2005), Prop. 4.1.1, states the recursion for the unitary 6j symbol\n`Δ(j,j₂,j₃) Δ(j,j₅,j₆) Δ(j₂,j₄,j₆) Δ(j₃,j₄,j₅) · S(j)`. Dividing by the `Δ` product, the\nratios `Q(j) Δ(j-1)/Δ(j)` and `Q(j+1) Δ(j+1)/Δ(j)` are the products `dnF·dnF` and\n`upF·upF` (square roots cancel), giving the statement below. TW print the second face of\n`Q` as `[j₂₄+j₃₄−j₂₃+1][j₂₄+j₃₄−j₂₃]`; the form consistent with face symmetry (and with the\nexact checks in the audit) is `[j₂₄+j₂₃−j₃₄][j₂₄+j₃₄−j₂₃+1]`, used here.\nStatus: proved for every unit `q` of every commutative ring in `RacahSchultenGordonRing.lean`\n(`qSchultenGordon_ring`), from three contiguous relations of the Racah sum; the Leonard column\nfollows without a hypothesis (`racahCol_eq_overlap_ring`)."
      },
      "usedBy": [
       {
@@ -34,30 +34,14 @@
        "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.MassTheory.RacahSchultenGordon.mapU",
-     "keyword": "abbrev",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonRing.lean",
-      "line": 39
-     },
-     "package": "qou",
-     "module": "QOU.MassTheory.RacahSchultenGordonRing",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonRing/QOU.MassTheory.RacahSchultenGordon.mapU",
-     "usedBy": [
+      },
       {
-       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
-       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
+       "label": "prop:quantum-six-j-q-racah",
+       "title": "Quantum $6j$ symbols are $q$-Racah polynomials",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
+       "href": "en/quantum-observable-universe/#prop:quantum-six-j-q-racah"
       }
      ]
     },
@@ -69,14 +53,46 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonRing.lean",
-      "line": 183
+      "line": 35
+     },
+     "package": "qou",
+     "module": "QOU.MassTheory.RacahSchultenGordonRing",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonRing/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_ring",
+     "usedBy": [
+      {
+       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
+       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
+      },
+      {
+       "label": "prop:quantum-six-j-q-racah",
+       "title": "Quantum $6j$ symbols are $q$-Racah polynomials",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:quantum-six-j-q-racah"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_ring",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonRing.lean",
+      "line": 35
      },
      "package": "qou",
      "module": "QOU.MassTheory.RacahSchultenGordonRing",
      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonRing/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_ring",
      "description": {
       "layer": "L2",
-      "text": "**The q-Schulten–Gordon recursion over every commutative ring.** For every unit `q` of\nevery commutative ring `R`, the balanced Racah column satisfies the Taylor–Woodward recursion\nin the `Δ = 0` convention. No hypothesis on `q`: it is the image of the generic case under\n`T ↦ q`. Over a field this contains `qSchultenGordon_holds`."
+      "text": "**The q-Schulten–Gordon recursion over every commutative ring.** For every unit `q` of\nevery commutative ring `R`, the balanced Racah column satisfies the Taylor–Woodward recursion\nin the `Δ = 0` convention. No hypothesis on `q`."
      },
      "usedBy": [
       {
@@ -86,65 +102,21 @@
        "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.MassTheory.RacahSchultenGordon.nn",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonProof.lean",
-      "line": 48
-     },
-     "package": "qou",
-     "module": "QOU.MassTheory.RacahSchultenGordonProof",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonProof/QOU.MassTheory.RacahSchultenGordon.nn",
-     "usedBy": [
+      },
       {
-       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
-       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
+       "label": "prop:quantum-six-j-q-racah",
+       "title": "Quantum $6j$ symbols are $q$-Racah polynomials",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
+       "href": "en/quantum-observable-universe/#prop:quantum-six-j-q-racah"
       }
      ]
     },
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_proved",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonProof.lean",
-      "line": 455
-     },
-     "package": "qou",
-     "module": "QOU.MassTheory.RacahSchultenGordonProof",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonProof/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_proved",
-     "description": {
-      "layer": "L2",
-      "text": "**The q-Schulten–Gordon recursion, proved** (Taylor–Woodward Prop. 4.1.1 in Racah form,\nplain Racah sums at `j ± 1`)."
-     },
-     "usedBy": [
-      {
-       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
-       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.MassTheory.RacahSchultenGordon.dm2_0",
+     "name": "QOU.MassTheory.RacahSchultenGordon.qZ",
      "keyword": "def",
      "status": "stated",
      "source": {
@@ -153,7 +125,7 @@
      },
      "package": "qou",
      "module": "QOU.MassTheory.RacahSchultenGordonHalf",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonHalf/QOU.MassTheory.RacahSchultenGordon.dm2_0",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonHalf/QOU.MassTheory.RacahSchultenGordon.qZ",
      "usedBy": [
       {
        "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
@@ -162,6 +134,14 @@
        "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
+      },
+      {
+       "label": "prop:quantum-six-j-q-racah",
+       "title": "Quantum $6j$ symbols are $q$-Racah polynomials",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:quantum-six-j-q-racah"
       }
      ]
     },
@@ -173,7 +153,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonHalf.lean",
-      "line": 404
+      "line": 116
      },
      "package": "qou",
      "module": "QOU.MassTheory.RacahSchultenGordonHalf",
@@ -190,6 +170,14 @@
        "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
+      },
+      {
+       "label": "prop:quantum-six-j-q-racah",
+       "title": "Quantum $6j$ symbols are $q$-Racah polynomials",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:quantum-six-j-q-racah"
       }
      ]
     },
@@ -201,7 +189,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonHalf.lean",
-      "line": 465
+      "line": 168
      },
      "package": "qou",
      "module": "QOU.MassTheory.RacahSchultenGordonHalf",
@@ -218,58 +206,14 @@
        "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.MassTheory.RacahSchultenGordon.racahSumB_above",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonBoundary.lean",
-      "line": 33
-     },
-     "package": "qou",
-     "module": "QOU.MassTheory.RacahSchultenGordonBoundary",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonBoundary/QOU.MassTheory.RacahSchultenGordon.racahSumB_above",
-     "usedBy": [
+      },
       {
-       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
-       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
+       "label": "prop:quantum-six-j-q-racah",
+       "title": "Quantum $6j$ symbols are $q$-Racah polynomials",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_holds",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonBoundary.lean",
-      "line": 72
-     },
-     "package": "qou",
-     "module": "QOU.MassTheory.RacahSchultenGordonBoundary",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonBoundary/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_holds",
-     "description": {
-      "layer": "L2",
-      "text": "**The q-Schulten–Gordon recursion in the `Δ = 0` convention, proved.** Over a field\nwhere `q - q⁻¹ ≠ 0` and every `[n]`, `n ≥ 1`, is non-zero, the named hypothesis\n`QSchultenGordon` holds: all rows, including `j = 0` and the top and bottom of the\nadmissible range."
-     },
-     "usedBy": [
-      {
-       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
-       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
+       "href": "en/quantum-observable-universe/#prop:quantum-six-j-q-racah"
       }
      ]
     }
@@ -326,9 +270,9 @@
       "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordon/QOU.MassTheory.RacahSchultenGordon.QSchultenGordon"
      },
      {
-      "name": "QOU.MassTheory.RacahSchultenGordon.mapU",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonRing/QOU.MassTheory.RacahSchultenGordon.mapU"
+      "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_ring",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonRing/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_ring"
      },
      {
       "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_ring",
@@ -336,19 +280,9 @@
       "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonRing/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_ring"
      },
      {
-      "name": "QOU.MassTheory.RacahSchultenGordon.nn",
+      "name": "QOU.MassTheory.RacahSchultenGordon.qZ",
       "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonProof/QOU.MassTheory.RacahSchultenGordon.nn"
-     },
-     {
-      "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_proved",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonProof/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_proved"
-     },
-     {
-      "name": "QOU.MassTheory.RacahSchultenGordon.dm2_0",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonHalf/QOU.MassTheory.RacahSchultenGordon.dm2_0"
+      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonHalf/QOU.MassTheory.RacahSchultenGordon.qZ"
      },
      {
       "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_AB",
@@ -359,16 +293,6 @@
       "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_half",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonHalf/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_half"
-     },
-     {
-      "name": "QOU.MassTheory.RacahSchultenGordon.racahSumB_above",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonBoundary/QOU.MassTheory.RacahSchultenGordon.racahSumB_above"
-     },
-     {
-      "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_holds",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonBoundary/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_holds"
      }
     ]
    },
@@ -449,17 +373,17 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 2,
+   "files": 3,
    "places": [
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/72953db3a06249fb1011647229d9708955556ce9/folio/quantum-observable-universe/mass-endomorphism"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/424c31e3c73672564533beca0335f277296efb30/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/72953db3a06249fb1011647229d9708955556ce9/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/424c31e3c73672564533beca0335f277296efb30/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     }
    ]
   }

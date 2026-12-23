@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/artin1925",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Theorie der Zöpfe",
+  "dcterms:creator": [
+    "Artin, Emil"
+  ],
+  "dcterms:issued": "1925",
+  "dcterms:isPartOf": "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg",
+  "bibo:volume": "4",
+  "bibo:pages": "47-72",
+  "bibo:doi": "10.1007/BF02950718"
+}

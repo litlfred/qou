@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:descartes-knot-eigenbasis-general-q</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-descartes-knot-eigenbasis-general-q",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:descartes-knot-eigenbasis-general-q",
+  "kind": "proof",
+  "title": "Proof of knot eigenbasis completeness at a general parameter",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-descartes-knot-eigenbasis-general-q",
+    "papers/quantum-observable-universe/blocks/cor-descartes-knot-eigenbasis",
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.TwoRow.knot_eigenbasis_general",
+  "leanVerified": true,
+  "text": "descartes-knot-eigenbasis-general-q-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-descartes-knot-eigenbasis-general-q/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:descartes-knot-eigenbasis-general-q</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-descartes-knot-eigenbasis-general-q</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:descartes-knot-eigenbasis-general-q">en/quantum-observable-universe/#prf:descartes-knot-eigenbasis-general-q</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof of knot eigenbasis completeness at a general parameter.</strong> The <a href="../../../../../en/quantum-observable-universe/#cor:descartes-knot-eigenbasis">real case</a> uses the order on <code class="language-math math-inline">\mathbb{R}</code>. Here the argument is that every number one has to divide by is a product of units. The hypothesis covers <code class="language-math math-inline">1 \le k \le \max(n, 2)</code>, so the <a href="../../../../../en/quantum-observable-universe/#prop:knot-eigenbasis-complete">decomposition of the tensor tower</a> applies.</p>
+<p><em>Decomposition.</em> That result gives the isomorphism of item 1, the vanishing of <code class="language-math math-inline">V_\lambda</code> for more than two rows, all endomorphisms of <code class="language-math math-inline">V_\lambda</code>, and for <code class="language-math math-inline">\ell(\lambda) \le 2</code> a basis <code class="language-math math-inline">v, Fv, \ldots, F^d v</code> with <code class="language-math math-inline">d = \lambda_1 - \lambda_2</code>, <code class="language-math math-inline">Ev = 0</code> and <code class="language-math math-inline">K F^k v = q^{d - 2k} F^k v</code>. A free module of rank <code class="language-math math-inline">d + 1 \geq 1</code> over <code class="language-math math-inline">R \neq 0</code> is not zero.</p>
+<p><em>The two images.</em> The element <code class="language-math math-inline">K</code> acts on the span of the words with <code class="language-math math-inline">r</code> letters <code class="language-math math-inline">e_-</code> by <code class="language-math math-inline">q^{n - 2r}</code>. The differences of these scalars are units, so the projection <code class="language-math math-inline">P_r</code> onto this span is a polynomial in <code class="language-math math-inline">K</code>. A Cartan element of <code class="language-math math-inline">U_q(\mathfrak{gl}_2)</code> acts on <code class="language-math math-inline">V</code> by a diagonal matrix with entries <code class="language-math math-inline">c_+, c_-</code>, hence on <code class="language-math math-inline">V^{\otimes n}</code> by <code class="language-math math-inline">\sum_r c_+^{\,n - r} c_-^{\,r} P_r</code>. So it lies in the image of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code>. The remaining generators <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code> are the same for both.</p>
+<p><em>The quantum trace is a Markov trace.</em> Let <code class="language-math math-inline">\operatorname{qTr}_n(x) = \operatorname{Tr}(K^{\otimes n} x)</code> for <code class="language-math math-inline">x \in H_n(q)</code>, where <code class="language-math math-inline">K</code> acts on <code class="language-math math-inline">V</code> with eigenvalue <code class="language-math math-inline">q^{-1}</code> on the first basis vector and <code class="language-math math-inline">q</code> on the second. It is cyclic, because <code class="language-math math-inline">K^{\otimes n}</code> commutes with <code class="language-math math-inline">H_n(q)</code>. If <code class="language-math math-inline">x \in H_n(q)</code> is viewed in <code class="language-math math-inline">H_{n+1}(q)</code>, it does not act on the last factor, and the sum over the last letter gives</p>
+<pre><code class="language-math math-display">  \operatorname{qTr}_{n+1}(x) = (q + q^{-1}) \operatorname{qTr}_n(x) .</code></pre>
+<p>For <code class="language-math math-inline">x \sigma_n</code> fix the first <code class="language-math math-inline">n</code> letters of a basis word, the last of which is <code class="language-math math-inline">a</code>, and sum over the letter <code class="language-math math-inline">c</code> in place <code class="language-math math-inline">n + 1</code>. The generator <code class="language-math math-inline">\sigma_n</code> exchanges the last two letters, and adds the word itself with the coefficient <code class="language-math math-inline">q</code> if <code class="language-math math-inline">a = c</code>, <code class="language-math math-inline">q - q^{-1}</code> if <code class="language-math math-inline">a &#x3C; c</code>, and <code class="language-math math-inline">0</code> if <code class="language-math math-inline">a > c</code>. The exchanged word has another last letter than the original word if <code class="language-math math-inline">a \neq c</code>, and <code class="language-math math-inline">x</code> does not change the last letter, so only the second part meets the diagonal. For <code class="language-math math-inline">a</code> the first letter the sum over <code class="language-math math-inline">c</code> is <code class="language-math math-inline">q \cdot q^{-1} + (q - q^{-1}) \cdot q = q^2</code>, and for <code class="language-math math-inline">a</code> the second letter it is <code class="language-math math-inline">q \cdot q = q^2</code>. Hence</p>
+<pre><code class="language-math math-display">  \operatorname{qTr}_{n+1}(x \sigma_n) = q^2 \operatorname{qTr}_n(x) .</code></pre>
+<p>So <code class="language-math math-inline">\operatorname{qTr}_n / [2]^n</code> is <code class="language-math math-inline">1</code> at the identity, cyclic, compatible with the inclusions, and has the Markov property with parameter <code class="language-math math-inline">q^2/[2]</code>. Here <code class="language-math math-inline">[2]</code> is a unit because it divides <code class="language-math math-inline">q^4 - 1</code>. These four properties determine a trace: an element of <code class="language-math math-inline">H_{n+1}(q)</code> is a combination of elements of <code class="language-math math-inline">H_n(q)</code> and products <code class="language-math math-inline">x \sigma_n y</code> with <code class="language-math math-inline">x, y \in H_n(q)</code>, and on these the trace is known from the one on <code class="language-math math-inline">H_n(q)</code>.</p>
+<p><em>The weights.</em> Compute <code class="language-math math-inline">\operatorname{qTr}_n(x)</code> in the decomposition of item 1. The operator <code class="language-math math-inline">K</code> acts on the factor <code class="language-math math-inline">V_\lambda</code> and <code class="language-math math-inline">x</code> on the factor <code class="language-math math-inline">S_\lambda</code>, so the summand contributes <code class="language-math math-inline">\operatorname{Tr}(K|_{V_\lambda})\, \chi_\lambda(x)</code>. By the weight basis,</p>
+<pre><code class="language-math math-display">  \operatorname{Tr}(K|_{V_\lambda}) = q^{d} + q^{d-2} + \cdots + q^{-d} = [d + 1], \qquad d = \lambda_1 - \lambda_2 .</code></pre>
+<p><em>Detection.</em> At the identity <code class="language-math math-inline">\chi_\lambda(1) = f^\lambda</code>. Since <code class="language-math math-inline">q^{d}\,(q^2 - 1)\,[d+1] = q^{2(d+1)} - 1</code> and <code class="language-math math-inline">d + 1 \le n + 1</code>, the weight <code class="language-math math-inline">[d + 1]</code> is a unit. This is the only place that uses <code class="language-math math-inline">k = n + 1</code>, for <code class="language-math math-inline">\lambda = (n)</code>. It cannot be dropped: if <code class="language-math math-inline">q^{2(n+1)} = 1</code>, then <code class="language-math math-inline">[n + 1] = 0</code> and the trace does not see the summand <code class="language-math math-inline">(n)</code>. The integer <code class="language-math math-inline">f^\lambda</code> is positive, so it is nonzero in a field of characteristic <code class="language-math math-inline">0</code>. In characteristic <code class="language-math math-inline">p</code> it can vanish: <code class="language-math math-inline">f^{(2,1)} = 2</code> is zero in characteristic <code class="language-math math-inline">2</code>, although <code class="language-math math-inline">V_{(2,1)} \neq 0</code>.</p>
+<p><em>Spanning.</em> An element of <code class="language-math math-inline">\varinjlim V^{\otimes n}</code> comes from some <code class="language-math math-inline">v \in V^{\otimes n}</code> at a single stage, and <code class="language-math math-inline">v</code> is the sum of its components in the two-row summands. This uses only that the transition maps are linear.</p>
+<p><em>Over a field.</em> The nonzero elements are the units, so the hypothesis says that <code class="language-math math-inline">q^2</code> is not a root of unity of order at most <code class="language-math math-inline">n + 1</code>. A nonzero <code class="language-math math-inline">V_\lambda</code> on which all endomorphisms act is simple, and an element of the image that is <code class="language-math math-inline">1</code> on <code class="language-math math-inline">V_\lambda</code> and <code class="language-math math-inline">0</code> on <code class="language-math math-inline">V_\mu</code> shows that the two are not isomorphic. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis-general-q-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis-general-q-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:descartes-knot-eigenbasis-general-q</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of knot eigenbasis completeness at a general parameter</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-descartes-knot-eigenbasis-general-q</li><li>papers/quantum-observable-universe/blocks/cor-descartes-knot-eigenbasis</li><li>papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.TwoRow.knot_eigenbasis_general</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>descartes-knot-eigenbasis-general-q-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

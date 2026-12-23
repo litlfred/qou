@@ -68,7 +68,7 @@
    {
     "claim": "sigma12-065#lemma:1",
     "kind": "lemma",
-    "status": "paper-cited",
+    "status": "none",
     "number": "1",
     "pages": "16-17",
     "block": "lem-sec-015-01"
@@ -76,7 +76,7 @@
    {
     "claim": "sigma12-065#corollary:1",
     "kind": "corollary",
-    "status": "paper-cited",
+    "status": "none",
     "number": "1",
     "pages": "16-17",
     "block": "cor-sec-015-03"
@@ -92,7 +92,7 @@
    {
     "claim": "sigma12-065#theorem:4",
     "kind": "theorem",
-    "status": "paper-cited",
+    "status": "none",
     "number": "4",
     "pages": "17-19",
     "block": "thm-sec-016-02"
@@ -100,7 +100,8 @@
   ],
   "tally": {
    "proved": 1,
-   "paper-cited": 5
+   "paper-cited": 2,
+   "none": 3
   },
   "notListed": {
    "remark": 2
@@ -111,17 +112,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/72953db3a06249fb1011647229d9708955556ce9/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/424c31e3c73672564533beca0335f277296efb30/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/72953db3a06249fb1011647229d9708955556ce9/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/424c31e3c73672564533beca0335f277296efb30/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/72953db3a06249fb1011647229d9708955556ce9/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/424c31e3c73672564533beca0335f277296efb30/folio/quantum-observable-universe/nuclear-interactions"
     }
    ]
   }

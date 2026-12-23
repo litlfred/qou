@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-7qhxct",
-    "sha": "72953db3a06249fb1011647229d9708955556ce9",
+    "sha": "424c31e3c73672564533beca0335f277296efb30",
     "pr": "claude/project-thread-7qhxct",
-    "run": "51394201145"
+    "run": "51413765546"
   },
   "@graph": [
     {
@@ -16,7 +16,7 @@
       "title": "integration-watcher (abstract parent)",
       "description": "Abstract parent skill for domain-specific **integration watchers**. Encodes the shared mechanics — Monitor on `origin/main`, PR subscriptions, per-event QA dispatch, queue + ledger, idle backlog sweep, idle author-ask dispatcher, watch-PRs-you-prepare protocol, one-voice on PR diff, witness-drift CI recovery, billing-quick-fail flake handling — that every concrete watcher inherits. Children fill nine domain-specific slots; everything else is shared here.",
       "instructionsPath": "skills/local/integration-watcher.md",
-      "instructionLines": 1698,
+      "instructionLines": 1700,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 71245,
+ "pages": 71351,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -475,6 +475,30 @@
    "href": "../qou-5vkl/"
   },
   {
+   "page": "en/beans/qou-blv1/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-blv1/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-blv1/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-blv1/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-blv1/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-blv1/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
    "page": "en/beans/qou-bvp4/index.html",
    "href": "../assets/bean-page.css"
   },
@@ -496,6 +520,30 @@
   },
   {
    "page": "en/beans/qou-bvp4/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-bw35/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-bw35/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-bw35/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-bw35/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-bw35/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-bw35/index.html",
    "href": "../qou-5vkl/"
   },
   {
@@ -691,6 +739,30 @@
    "href": "../qou-5vkl/"
   },
   {
+   "page": "en/beans/qou-gp7t/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-gp7t/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-gp7t/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-gp7t/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-gp7t/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-gp7t/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
    "page": "en/beans/qou-gxno/index.html",
    "href": "../assets/bean-page.css"
   },
@@ -809,14 +881,6 @@
   {
    "page": "en/beans/qou-il1j/index.html",
    "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-injdrain3w6a/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-injdrain3w6a/index.html",
-   "href": "../assets/bean-page.js"
   },
   {
    "page": "en/beans/qou-jzo9/index.html",
@@ -915,28 +979,28 @@
    "href": "../qou-xp08/"
   },
   {
-   "page": "en/beans/qou-kos1--prove-the-kirillov-ostrik-list-of-algebras-at-every-level/index.html",
+   "page": "en/beans/qou-kl89/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-kos1--prove-the-kirillov-ostrik-list-of-algebras-at-every-level/index.html",
+   "page": "en/beans/qou-kl89/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-kos1--prove-the-kirillov-ostrik-list-of-algebras-at-every-level/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-kl89/index.html",
+   "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-kos1--prove-the-kirillov-ostrik-list-of-algebras-at-every-level/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-kl89/index.html",
+   "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-kos1--prove-the-kirillov-ostrik-list-of-algebras-at-every-level/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-kl89/index.html",
+   "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-kos1--prove-the-kirillov-ostrik-list-of-algebras-at-every-level/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-kl89/index.html",
+   "href": "../qou-5vkl/"
   },
   {
    "page": "en/beans/qou-kzrg/index.html",
@@ -984,6 +1048,30 @@
   },
   {
    "page": "en/beans/qou-lzis/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-mh9c/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-mh9c/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-mh9c/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-mh9c/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-mh9c/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-mh9c/index.html",
    "href": "../qou-5vkl/"
   },
   {
@@ -1227,30 +1315,6 @@
    "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-rdxr/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-rdxr/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-rdxr/index.html",
-   "href": "../qou-pcit/"
-  },
-  {
-   "page": "en/beans/qou-rdxr/index.html",
-   "href": "../qou-pcit/"
-  },
-  {
-   "page": "en/beans/qou-rdxr/index.html",
-   "href": "../qou-pcit/"
-  },
-  {
-   "page": "en/beans/qou-rdxr/index.html",
-   "href": "../qou-pcit/"
-  },
-  {
    "page": "en/beans/qou-rkgx/index.html",
    "href": "../assets/bean-page.css"
   },
@@ -1321,14 +1385,6 @@
   {
    "page": "en/beans/qou-tits/index.html",
    "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-torlnkmnqt/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-torlnkmnqt/index.html",
-   "href": "../assets/bean-page.js"
   },
   {
    "page": "en/beans/qou-u9q5/index.html",
@@ -7232,10 +7288,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-sum-rule.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-stokes-unimodular.attestations/"
   },
   {
@@ -8544,10 +8596,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-semisimple-criterion.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-standard-basis.attestations/"
   },
   {
@@ -8561,10 +8609,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hoefsmit-ew-cell-content-table2-data.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hoefsmit-ew-cell-content.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -8744,7 +8788,15 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/q-casimir-exists.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/q-casimir-unique-proof.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/q-casimir-unique.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -8797,6 +8849,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/tau-assignment-tower-square.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/temperley-lieb-sum-open-xxz-chain.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -9445,6 +9501,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan-proof.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -10136,10 +10196,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge.attestations/"
   },
   {
@@ -10153,10 +10209,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/sl-n-color-framing.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -11552,6 +11604,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-burau-alexander.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-confinement-chirality.attestations/"
   },
   {
@@ -11709,10 +11765,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/shell-schur-weyl-self-duality-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/shell-schur-weyl-self-duality.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -12516,10 +12568,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/centre-cocentre-descent.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/chern-simons-as-knot-invariant.attestations/"
   },
   {
@@ -12752,10 +12800,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/demazure-fiber-markov-trace.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/depth-stratified-frobenius-reciprocity.attestations/"
   },
   {
@@ -12816,10 +12860,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-ideal-triangulation.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-kashaev-habiro-reading.attestations/"
   },
   {
@@ -12861,10 +12901,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/five-two-unit-circle-root-structure.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/five-two-volume-constant.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -13000,6 +13036,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/gromov-thurston-volume.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/h3-character-sum-of-sigma-power.attestations/"
   },
   {
@@ -13077,10 +13117,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-positive-volume-via-reeb.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-shape-fields.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -13320,10 +13356,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/markov-quotient-frobenius-self-duality.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact-proof.attestations/"
   },
   {
@@ -13444,6 +13476,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-jacobi-triple-product-rothe.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-markov-moves.attestations/"
   },
   {
@@ -13457,6 +13493,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-q-base.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-radial-trace-log.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -13781,6 +13821,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/skein-finiteness-bound.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/smearing-simplicial-volume.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -14412,10 +14456,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-tl-kernel.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/intro-hecke-baer-star-chirality.attestations/"
   },
   {
@@ -14860,10 +14900,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/alpha-cluster-activation-gate.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/alpha-cluster-model-g-closure.attestations/"
   },
   {
@@ -15041,10 +15077,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/cell-depth-truncation-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/cell-depth-truncation.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -15880,10 +15912,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/cellular-depth-filtration.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/centered-hecke-variance-positive-proof.attestations/"
   },
   {
@@ -16505,10 +16533,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -19972,10 +19996,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-filtration-depth-bounds.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-gauge-blind-readout.attestations/"
   },
   {
@@ -20000,19 +20020,11 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-stopping-depth-upper-bound.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-vertex-class.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-wavefront-example.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photons-cannot-hear-tl-kernel.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -21472,10 +21484,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.attestations/"
   },
   {
@@ -21860,6 +21868,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3-proof.attestations/"
   },
   {
@@ -22165,6 +22177,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/twist-symmetric-power.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/two-fibre-functors.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -22649,6 +22665,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/stochastic-mechanics/q-beta-gamma-gamma-canonical-derivation.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -25452,10 +25472,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-sum-rule.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-stokes-unimodular.attestations/"
   },
   {
@@ -26764,10 +26780,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-semisimple-criterion.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-standard-basis.attestations/"
   },
   {
@@ -26781,10 +26793,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hoefsmit-ew-cell-content-table2-data.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hoefsmit-ew-cell-content.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -26964,7 +26972,15 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/q-casimir-exists.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/q-casimir-unique-proof.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/q-casimir-unique.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -27017,6 +27033,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/tau-assignment-tower-square.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/temperley-lieb-sum-open-xxz-chain.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -27665,6 +27685,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan-proof.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -28356,10 +28380,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge.attestations/"
   },
   {
@@ -28373,10 +28393,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/sl-n-color-framing.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -29772,6 +29788,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-burau-alexander.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-confinement-chirality.attestations/"
   },
   {
@@ -29929,10 +29949,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/shell-schur-weyl-self-duality-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/shell-schur-weyl-self-duality.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -30736,10 +30752,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/centre-cocentre-descent.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/chern-simons-as-knot-invariant.attestations/"
   },
   {
@@ -30972,10 +30984,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/demazure-fiber-markov-trace.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/depth-stratified-frobenius-reciprocity.attestations/"
   },
   {
@@ -31036,10 +31044,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-ideal-triangulation.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-kashaev-habiro-reading.attestations/"
   },
   {
@@ -31081,10 +31085,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/five-two-unit-circle-root-structure.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/five-two-volume-constant.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -31220,6 +31220,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/gromov-thurston-volume.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/h3-character-sum-of-sigma-power.attestations/"
   },
   {
@@ -31297,10 +31301,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-positive-volume-via-reeb.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-shape-fields.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -31540,10 +31540,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/markov-quotient-frobenius-self-duality.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact-proof.attestations/"
   },
   {
@@ -31664,6 +31660,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-jacobi-triple-product-rothe.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-markov-moves.attestations/"
   },
   {
@@ -31677,6 +31677,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-q-base.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-radial-trace-log.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -32001,6 +32005,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/skein-finiteness-bound.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/smearing-simplicial-volume.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -32632,10 +32640,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-tl-kernel.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/intro-hecke-baer-star-chirality.attestations/"
   },
   {
@@ -33080,10 +33084,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/alpha-cluster-activation-gate.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/alpha-cluster-model-g-closure.attestations/"
   },
   {
@@ -33261,10 +33261,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/cell-depth-truncation-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/cell-depth-truncation.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -34100,10 +34096,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/cellular-depth-filtration.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/centered-hecke-variance-positive-proof.attestations/"
   },
   {
@@ -34725,10 +34717,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -38192,10 +38180,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-filtration-depth-bounds.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-gauge-blind-readout.attestations/"
   },
   {
@@ -38220,19 +38204,11 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-stopping-depth-upper-bound.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-vertex-class.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-wavefront-example.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photons-cannot-hear-tl-kernel.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -39692,10 +39668,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.attestations/"
   },
   {
@@ -40080,6 +40052,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3-proof.attestations/"
   },
   {
@@ -40385,6 +40361,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/twist-symmetric-power.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/two-fibre-functors.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -40869,6 +40849,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/stochastic-mechanics/q-beta-gamma-gamma-canonical-derivation.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -43672,10 +43656,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-sum-rule.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-stokes-unimodular.attestations/"
   },
   {
@@ -44984,10 +44964,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-semisimple-criterion.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hecke-standard-basis.attestations/"
   },
   {
@@ -45001,10 +44977,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hoefsmit-ew-cell-content-table2-data.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/hoefsmit-ew-cell-content.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -45184,7 +45156,15 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/q-casimir-exists.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/q-casimir-unique-proof.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/q-casimir-unique.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -45237,6 +45217,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/tau-assignment-tower-square.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/temperley-lieb-sum-open-xxz-chain.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -45885,6 +45869,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan-proof.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -46576,10 +46564,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge.attestations/"
   },
   {
@@ -46593,10 +46577,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/sl-n-color-framing.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -47992,6 +47972,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-burau-alexander.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-confinement-chirality.attestations/"
   },
   {
@@ -48149,10 +48133,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/shell-schur-weyl-self-duality-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/shell-schur-weyl-self-duality.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -48956,10 +48936,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/centre-cocentre-descent.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/chern-simons-as-knot-invariant.attestations/"
   },
   {
@@ -49192,10 +49168,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/demazure-fiber-markov-trace.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/depth-stratified-frobenius-reciprocity.attestations/"
   },
   {
@@ -49256,10 +49228,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-ideal-triangulation.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-kashaev-habiro-reading.attestations/"
   },
   {
@@ -49301,10 +49269,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/five-two-unit-circle-root-structure.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/five-two-volume-constant.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -49440,6 +49404,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/gromov-thurston-volume.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/h3-character-sum-of-sigma-power.attestations/"
   },
   {
@@ -49517,10 +49485,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-positive-volume-via-reeb.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-shape-fields.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -49760,10 +49724,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/markov-quotient-frobenius-self-duality.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact-proof.attestations/"
   },
   {
@@ -49884,6 +49844,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-jacobi-triple-product-rothe.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-markov-moves.attestations/"
   },
   {
@@ -49897,6 +49861,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-q-base.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/mtower-radial-trace-log.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -50221,6 +50189,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/skein-finiteness-bound.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/smearing-simplicial-volume.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -50852,10 +50824,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-tl-kernel.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/intro-hecke-baer-star-chirality.attestations/"
   },
   {
@@ -51300,10 +51268,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/alpha-cluster-activation-gate.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/alpha-cluster-model-g-closure.attestations/"
   },
   {
@@ -51481,10 +51445,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/cell-depth-truncation-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/cell-depth-truncation.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -52320,10 +52280,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/cellular-depth-filtration.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/centered-hecke-variance-positive-proof.attestations/"
   },
   {
@@ -52945,10 +52901,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -56412,10 +56364,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-filtration-depth-bounds.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-gauge-blind-readout.attestations/"
   },
   {
@@ -56440,19 +56388,11 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-stopping-depth-upper-bound.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-vertex-class.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photon-wavefront-example.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/particles-defined/photons-cannot-hear-tl-kernel.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -57912,10 +57852,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.attestations/"
   },
   {
@@ -58300,6 +58236,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3-proof.attestations/"
   },
   {
@@ -58605,6 +58545,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/twist-symmetric-power.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/two-fibre-functors.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -59089,6 +59033,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/stochastic-mechanics/q-beta-gamma-gamma-canonical-derivation.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -66265,8 +66213,16 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/artin1925/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/artin1925/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/du-parshall-scott1998/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/du-parshall-scott1998/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/frigerio-moraschini2021/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/frigerio-moraschini2021/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/morton1999/index.html",

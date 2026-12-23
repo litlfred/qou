@@ -88,38 +88,38 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QuantumWeight.PBWCrystal.Lusztig.simplyLaced_move_two",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.move_two",
      "keyword": "theorem",
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/LusztigAction.lean",
-      "line": 848
+      "line": 286
      },
      "package": "qou",
      "module": "MathlibExt.PBWCrystal.LusztigAction",
-     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.simplyLaced_move_two",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_two",
      "description": {
       "layer": "L2",
-      "text": "**Lemma 2.16, last sentence, 2-term move**, in every simply laced type: in any word, the data of two adjacent\ncommuting letters are exchanged with the letters, and the other data do not change.\nthat the classes of the PBW monomials are the elements of `B(∞)`, for types other than rank two)"
+      "text": "**Lemma 2.16, last sentence, 2-term move**, in types `A` to `F`: in any word, the data of two adjacent commuting letters\nare exchanged with the letters, and the other data do not change.\nthat the classes of the PBW monomials are the elements of `B(∞)`, for types other than rank two)"
      },
      "usedBy": []
     },
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QuantumWeight.PBWCrystal.Lusztig.simplyLaced_move_three",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.move_three",
      "keyword": "theorem",
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/LusztigAction.lean",
-      "line": 859
+      "line": 299
      },
      "package": "qou",
      "module": "MathlibExt.PBWCrystal.LusztigAction",
-     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.simplyLaced_move_three",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_three",
      "description": {
       "layer": "L2",
-      "text": "**Lemma 2.16, last sentence, 3-term move**, in every simply laced type, with the formulas of the paper: if `(c₁, c₁₂, c₂)`\nare the data at three letters `i, j, i` of a word, those at `j, i, j` are `(c₂', c₁₂', c₁')`, and the other data do not\nchange.\nthat the classes of the PBW monomials are the elements of `B(∞)`, for types other than rank two)"
+      "text": "**Lemma 2.16, last sentence, 3-term move**, in types `A` to `F`, with the formulas of the paper: if `(c₁, c₁₂, c₂)`\nare the data at three letters `i, j, i` of a word, those at `j, i, j` are `(c₂', c₁₂', c₁')`, and the other data do not\nchange.\nthat the classes of the PBW monomials are the elements of `B(∞)`, for types other than rank two)"
      },
      "usedBy": []
     },
@@ -131,14 +131,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/RankTwo.lean",
-      "line": 32
+      "line": 33
      },
      "package": "qou",
      "module": "MathlibExt.PBWCrystal.RankTwo",
      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_16_1",
      "description": {
       "layer": "L2",
-      "text": "**Lemma 2.16(1)**, `𝔤 = sl₂ × sl₂`: the two Lusztig data of `b` agree at each root.\nsentence, on a braid move inside a longer reduced word, is in `BraidMove`)"
+      "text": "**Lemma 2.16(1)**, `𝔤 = sl₂ × sl₂`: the two Lusztig data of `b` agree at each root.\nsentence, on a braid move inside a longer reduced word, is in `LusztigAction`)"
      },
      "usedBy": []
     },
@@ -150,14 +150,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/RankTwo.lean",
-      "line": 42
+      "line": 43
      },
      "package": "qou",
      "module": "MathlibExt.PBWCrystal.RankTwo",
      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_16_2",
      "description": {
       "layer": "L2",
-      "text": "**Lemma 2.16(2)**, `𝔤 = sl₃`, with the formulas of the paper.\nsentence, on a braid move inside a longer reduced word, is in `BraidMove`)"
+      "text": "**Lemma 2.16(2)**, `𝔤 = sl₃`, with the formulas of the paper.\nsentence, on a braid move inside a longer reduced word, is in `LusztigAction`)"
      },
      "usedBy": []
     },
@@ -236,19 +236,38 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.Lusztig.move_four",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/LusztigAction.lean",
+      "line": 318
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.LusztigAction",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_four",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.17, last sentence, 4-term move**, in types `B`, `C`, `F`, with the formulas of the paper: let `i` be the long\nend of a double bond and `j` the short one. If `(c₁, c₁₂, c₁₂₂, c₂)` are the data at four letters `i, j, i, j` of a word, those at\n`j, i, j, i` are `(c₂', c₁₂₂', c₁₂', c₁')`, and the other data do not change.\nthat the classes of the PBW monomials are the elements of `B(∞)`, for types other than rank two)"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QuantumWeight.PBWCrystal.lemma_2_17",
      "keyword": "theorem",
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/RankTwo.lean",
-      "line": 55
+      "line": 56
      },
      "package": "qou",
      "module": "MathlibExt.PBWCrystal.RankTwo",
      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_17",
      "description": {
       "layer": "L2",
-      "text": "**Lemma 2.17**, `𝔤 = B₂` with `α₁` the long root, with the formulas of the paper.\nsentence, on a braid move inside a longer reduced word, is in `BraidMove`)"
+      "text": "**Lemma 2.17**, `𝔤 = B₂` with `α₁` the long root, with the formulas of the paper.\nsentence, on a braid move inside a longer reduced word, is in `LusztigAction`)"
      },
      "usedBy": []
     },
@@ -476,6 +495,11 @@
       "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2_weight"
      },
      {
+      "name": "QuantumWeight.PBWCrystal.Lusztig.move_four",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_four"
+     },
+     {
       "name": "QuantumWeight.PBWCrystal.lemma_2_17",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_17"
@@ -595,14 +619,14 @@
       "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA1A1/QuantumWeight.PBWCrystal.A1A1.isCrystalPair"
      },
      {
-      "name": "QuantumWeight.PBWCrystal.Lusztig.simplyLaced_move_two",
+      "name": "QuantumWeight.PBWCrystal.Lusztig.move_two",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.simplyLaced_move_two"
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_two"
      },
      {
-      "name": "QuantumWeight.PBWCrystal.Lusztig.simplyLaced_move_three",
+      "name": "QuantumWeight.PBWCrystal.Lusztig.move_three",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.simplyLaced_move_three"
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_three"
      },
      {
       "name": "QuantumWeight.PBWCrystal.lemma_2_16_1",
@@ -659,7 +683,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/72953db3a06249fb1011647229d9708955556ce9/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/424c31e3c73672564533beca0335f277296efb30/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }
