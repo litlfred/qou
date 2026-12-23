@@ -1,13 +1,14 @@
 ---
 # qou-bick
 title: Prove cited result arxiv-math-9906120v3#lemma:3.9 (johansson2001) in Lean
-status: todo
+status: in-progress
 type: task
+priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:17Z
-updated_at: 2026-12-23T17:29:17Z
+updated_at: 2026-12-23T17:34:14Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +24,7 @@ Statement as extracted (may be garbled by PDF extraction): Let M0 > 0 be given. 
 - [ ] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+
+## 2026-12-23 lane 3
+Already proved on main; only the doc-comment link was on the statement def. Branch claude/lane3-cited-links-1798047062 moves the link onto the proving theorem (cited-result-audit: proved). Complete when that merges.
