@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f9ebf29fe496",
+          "ts": "bfc705ce39f0"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity and a partition of n>=1, dim V_lambda is the number of semistandard tableaux of shape lambda with entries in 1..N, and equals the product of (N+c)/h; zero for more than N rows. Lean: Over any field, q nonzero and not a root of unity, finrank M_lambda is the number of semistandard fillings with d letters, and finrank M_lambda times the hook product is the product of (d+j-i). Same statement at K = C, n = m+1; the narrative follows the Lean route (sorted pairs bound, total count, principal specialisation). Checked numerically for small N, n.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T03:23:44.000Z",
+        "reviewed_sha": "149011783589bcdcd06e4215e02ab6cb30e63665",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "f9ebf29fe496",
+          "ts": "bfc705ce39f0"
+        },
+        "result": "pass",
+        "evidence": "Narrative: For q not a root of unity and a partition of n>=1, dim V_lambda is the number of semistandard tableaux of shape lambda with entries in 1..N, and equals the product of (N+c)/h; zero for more than N rows. Lean: Over any field, q nonzero and not a root of unity, finrank M_lambda is the number of semistandard fillings with d letters, and finrank M_lambda times the hook product is the product of (d+j-i). Same statement at K = C, n = m+1; the narrative follows the Lean route (sorted pairs bound, total count, principal specialisation). Checked numerically for small N, n.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T03:23:44.000Z",
+        "reviewed_sha": "149011783589bcdcd06e4215e02ab6cb30e63665",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
