@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-quantum-brings-surface.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-b1d7sm",
+    "sha": "5e6fd9c1576975e40dff67f584e5be81759e62b5",
+    "pr": "claude/project-thread-b1d7sm",
+    "run": "51185025453"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-quantum-brings-surface",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-quantum-brings-surface",
+      "path": "simulators/quantum_brings_surface.html",
+      "assetRole": "simulator"
+    }
+  ]
+}
