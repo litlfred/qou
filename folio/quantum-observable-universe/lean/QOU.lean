@@ -463,6 +463,7 @@ import MathlibExt.AffineSimplicialSSet
 import MathlibExt.AdicDeformation
 import MathlibExt.AdicDeformationGauge
 import MathlibExt.AdicDeformationOneParameter
+import MathlibExt.PresheafLiftTwist
 import MathlibExt.AcyclicResolution
 import MathlibExt.SetAction
 import MathlibExt.StarConvexRay
