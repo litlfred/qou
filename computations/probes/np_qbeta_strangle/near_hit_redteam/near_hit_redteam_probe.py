@@ -24,8 +24,9 @@ from qou_substrate.constants import q_at  # noqa: E402
 
 sys.path.insert(0, str(_ROOT / "computations" / "substrate"))
 from knot_volumes import vol_at  # noqa: E402 — canonical volume registry
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 60
+set_compute_dps(60)
 M6 = mp.mpf(10) ** 6
 
 
