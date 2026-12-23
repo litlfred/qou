@@ -1,0 +1,30 @@
+import BraidKnotOctonion.BMWWeightMap
+import QOU.Transcendental.BraidKnotOctonion.KohnoBCDVectorConjugacy
+
+/-!
+# Kohno's theorem for `so(N)`
+
+For `κ` near `0`, on `n + 2` strands and for every `N`, the KZ monodromy with residues
+`½(P_ab - K_ab)` on `(ℂ^N)^{⊗(n+2)}` is conjugate to the action of the `R`-matrix `Ř` of `so(N)`
+with `q = e^{πiκ}`. No statement about the monodromy is assumed.
+
+Archimedean step: T3 `so_kz_conj`
+-/
+
+set_option autoImplicit false
+
+namespace QOU.KohnoBCD.BMWTensor
+
+open Topology QOU.MathlibExt.Braid RMatrixBraid HeckeTemperleyLieb.YangBaxterBraidAction
+
+/-- **The KZ monodromy of `so(N)` is conjugate to its `R`-matrix representation.** -/
+theorem so_kz_conj (N n : ℕ) : ∀ᶠ κ in 𝓝 (0 : ℂ), ∃ U : (Op N n)ˣ, ∀ j : Fin (n + 1),
+    opA N n (strand (rMat (sPar κ ^ 2 : ℂˣ).1 ((sPar κ ^ 2)⁻¹ : ℂˣ).1 (soWeight (sPar κ))) n j) *
+      U = U * (kzVec (so_isVectorFamily ℂ N) n κ (σ j) : Op N n) := by
+  filter_upwards [eventually_conj_kzFam (so_isVectorFamily ℂ N) (so_isVectorFamily ℝ N)
+    (soWeight_map (algebraMap ℝ ℂ)) n] with κ ⟨U, hU⟩
+  refine ⟨U, fun j => ?_⟩
+  have h := hU (FreeAlgebra.ι ℂ (Sum.inl j))
+  rwa [vecRep_t, kzFam, FreeAlgebra.lift_ι_apply] at h
+
+end QOU.KohnoBCD.BMWTensor
