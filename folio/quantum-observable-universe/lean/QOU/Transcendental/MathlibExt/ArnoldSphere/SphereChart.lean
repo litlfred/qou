@@ -23,6 +23,49 @@ namespace MathlibExt.ArnoldSphere
 /-- Euclidean `ℝ⁴`. -/
 abbrev Eu4 := EuclideanSpace ℝ (Fin 4)
 
+private lemma upd [DecidableEq (Fin 4)] (m : Fin 4 → Fin 4 → ℝ) (x : Fin 4 → ℝ) :
+    Function.update m 0 x 1 = m 1 ∧ Function.update m 0 x 2 = m 2 ∧
+    Function.update m 0 x 3 = m 3 ∧ Function.update m 1 x 0 = m 0 ∧
+    Function.update m 1 x 2 = m 2 ∧ Function.update m 1 x 3 = m 3 ∧
+    Function.update m 2 x 0 = m 0 ∧ Function.update m 2 x 1 = m 1 ∧
+    Function.update m 2 x 3 = m 3 ∧ Function.update m 3 x 0 = m 0 ∧
+    Function.update m 3 x 1 = m 1 ∧ Function.update m 3 x 2 = m 2 := by
+  have h : ∀ i j : Fin 4, (j : ℕ) ≠ i → Function.update m i x j = m j := fun i j hij =>
+    Function.update_of_ne (fun e => hij (congrArg Fin.val e)) _ _
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> exact h _ _ (by simp)
+
+/-- The determinant of four vectors of `ℝ⁴`, as an alternating form. -/
+def alt4 : (Fin 4 → ℝ) [⋀^Fin 4]→ₗ[ℝ] ℝ where
+  toFun v :=
+    v 0 0 * (v 1 1 * (v 2 2 * v 3 3 - v 2 3 * v 3 2) - v 1 2 * (v 2 1 * v 3 3 - v 2 3 * v 3 1)
+      + v 1 3 * (v 2 1 * v 3 2 - v 2 2 * v 3 1))
+    - v 0 1 * (v 1 0 * (v 2 2 * v 3 3 - v 2 3 * v 3 2) - v 1 2 * (v 2 0 * v 3 3 - v 2 3 * v 3 0)
+      + v 1 3 * (v 2 0 * v 3 2 - v 2 2 * v 3 0))
+    + v 0 2 * (v 1 0 * (v 2 1 * v 3 3 - v 2 3 * v 3 1) - v 1 1 * (v 2 0 * v 3 3 - v 2 3 * v 3 0)
+      + v 1 3 * (v 2 0 * v 3 1 - v 2 1 * v 3 0))
+    - v 0 3 * (v 1 0 * (v 2 1 * v 3 2 - v 2 2 * v 3 1) - v 1 1 * (v 2 0 * v 3 2 - v 2 2 * v 3 0)
+      + v 1 2 * (v 2 0 * v 3 1 - v 2 1 * v 3 0))
+  map_update_add' m i x y := by
+    obtain rfl | rfl | rfl | rfl : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
+    all_goals simp only [Function.update_self, upd, Pi.add_apply]; ring
+  map_update_smul' m i c x := by
+    obtain rfl | rfl | rfl | rfl : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
+    all_goals simp only [Function.update_self, upd, Pi.smul_apply, smul_eq_mul]; ring
+  map_eq_zero_of_eq' v i j h hij := by
+    have h' : ∀ k, v i k = v j k := fun k => congrFun h k
+    fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij | (simp at h'; simp only [h']; ring)
+
+/-- An endomorphism of `ℝ⁴` has the determinant of the images of the standard basis. -/
+lemma det_eq_alt4 (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ) :
+    LinearMap.det L = alt4 fun i => L (Pi.single i 1) := by
+  have h1 : alt4 (Pi.basisFun ℝ (Fin 4)) = 1 := by simp [alt4]
+  have h2 := (Pi.basisFun ℝ (Fin 4)).det_comp L (Pi.basisFun ℝ (Fin 4))
+  rw [Module.Basis.det_self, mul_one] at h2
+  rw [← h2, alt4.eq_smul_basis_det (Pi.basisFun ℝ (Fin 4)), h1, one_smul]
+  congr 1
+  ext i
+  simp
+
 /-- The standard volume form on `ℝ⁴`. -/
 noncomputable def vol4 (a b c d : Eu4) : ℝ :=
   (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det ![a, b, c, d]
@@ -36,9 +79,14 @@ lemma vol4_eq (a b c d : Eu4) : vol4 a b c d =
       + b 3 * (c 0 * d 1 - c 1 * d 0))
     - a 3 * (b 0 * (c 1 * d 2 - c 2 * d 1) - b 1 * (c 0 * d 2 - c 2 * d 0)
       + b 2 * (c 0 * d 1 - c 1 * d 0)) := by
-  rw [vol4, Module.Basis.det_apply, ← Matrix.det_transpose, Matrix.det_succ_row_zero]
-  simp [Fin.sum_univ_succ, Matrix.det_fin_three, Module.Basis.toMatrix_apply, Fin.succAbove]
-  ring
+  let A : Eu4 [⋀^Fin 4]→ₗ[ℝ] ℝ :=
+    alt4.compLinearMap (WithLp.linearEquiv 2 ℝ (Fin 4 → ℝ)).toLinearMap
+  have h1 : A (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis = 1 := by
+    simp [A, alt4]
+  have h2 := A.eq_smul_basis_det (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
+  rw [h1, one_smul] at h2
+  rw [vol4, ← h2]
+  rfl
 
 lemma h1_mul (x : E3) : h1 x * (1 + (x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2)) = 1 := by
   have : nrm x ^ 2 = x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 := by

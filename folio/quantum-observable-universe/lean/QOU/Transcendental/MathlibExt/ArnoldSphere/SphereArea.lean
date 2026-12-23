@@ -53,13 +53,8 @@ lemma det_eq_vol4 (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ) (a b c d : Eu4
     (ha : ∀ i, L (Pi.single 0 1) i = a i) (hb : ∀ i, L (Pi.single 1 1) i = b i)
     (hc : ∀ i, L (Pi.single 2 1) i = c i) (hd : ∀ i, L (Pi.single 3 1) i = d i) :
     LinearMap.det L = vol4 a b c d := by
-  have he : ∀ j : Fin 4, (fun j' => if j' = j then (1 : ℝ) else 0) = Pi.single j 1 := fun j => by
-    ext k; simp [Pi.single_apply]
-  rw [← LinearMap.det_toMatrix', vol4_eq, ← Matrix.det_transpose, Matrix.det_succ_row_zero]
-  simp only [Fin.sum_univ_succ, Matrix.det_fin_three, Matrix.submatrix_apply,
-    Matrix.transpose_apply, LinearMap.toMatrix'_apply, he]
-  simp [Fin.succAbove, ha, hb, hc, hd]
-  ring
+  rw [det_eq_alt4, vol4_eq]
+  simp only [alt4, AlternatingMap.coe_mk, MultilinearMap.coe_mk, ha, hb, hc, hd]
 
 lemma det_cone (y : Fin 4 → ℝ) : (Dcone y).det = 8 * y 0 ^ 3 * h1 (tl y) ^ 3 := by
   have t0 : tl (Pi.single 0 1) = 0 := by ext j; fin_cases j <;> simp [tl]
