@@ -1003,6 +1003,7 @@ import QOU.BraidsAndKnots.TranCables
 import QOU.BraidsAndKnots.TranCablesOrderOne
 import QOU.BraidsAndKnots.NguyenTranTorus
 import BraidKnotOctonion.BringHulekCraig
+import BraidKnotOctonion.EnhancedClosureValue
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import QOU.BraidsAndKnots.FigureEightSelfDuality
@@ -3332,6 +3333,9 @@ import QOU.MathlibExt.RiemannHurwitz.TransitiveSignature
 import QOU.MathlibExt.RiemannHurwitz.PlaceOrbits
 import QOU.MathlibExt.RiemannHurwitz.TransitiveWeierstrass
 import MathlibExt.CommutingInvolution
+import MathlibExt.CrossedGroupoid
+import MathlibExt.CrossedGroupoidDescent
+import MathlibExt.CrossedGroupoidEquivalence
 import QOU.MathlibExt.RiemannHurwitz.RamifiedOrders
 import QOU.MathlibExt.RiemannHurwitz.Lewittes
 import QOU.MathlibExt.RiemannHurwitz.FixedPoints
@@ -9489,4 +9493,6 @@ import QOU.BraidsAndKnots.GenBraid.ConwayGenus
 import QOU.BraidsAndKnots.GenBraid.DiagramConway
 import QOU.BraidsAndKnots.GenBraid.PositiveGenus
 import QOU.BraidsAndKnots.BraidClosureSurface
+import QOU.BraidsAndKnots.KashaevLinkModel
+import QOU.BraidsAndKnots.KashaevLinkTypes
 import QOU.BringsSurface.EmbeddabilityClosure

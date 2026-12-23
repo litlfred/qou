@@ -19,8 +19,8 @@ scalar, because the entries of `K` are distinct and those of `X` are not zero. T
 because `R_J` does. This gives the two Markov constants from one matrix entry each, and shows that `T_{S_J,1}(b)` is a scalar
 `J(b)`. Then `J(b) · tr μ_J` is the full trace, which conjugation does not change, and `tr μ_J ≠ 0`. ∎
 
-Markov's theorem (closures of braids are isotopic exactly when the braids are Markov equivalent) is not proved here; the
-invariance is stated for Markov equivalence of braids.
+The invariance is stated here for Markov equivalence of braids. The passage to links in `ℝ³`, by the theorems of Alexander
+and Markov, is in `QOU/BraidsAndKnots/KashaevLinkTypes.lean`.
 
 -- Ref: [murakami-murakami2001] §2, §3, Lemma 4.5
 -/

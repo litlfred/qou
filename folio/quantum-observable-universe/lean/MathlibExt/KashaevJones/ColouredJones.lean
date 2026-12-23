@@ -18,8 +18,8 @@ For every commutative ring `R`, every unit `r` (`s = r²`) and every `N ≥ 1`:
 `R` by `T ↦ r`. Over `Λ`, `T_{S_J,1}(b)` commutes with `X` and `K`, so it is a scalar `J(b)`, and `J(b) · tr μ_J` is the full
 trace, which conjugation does not change; `tr μ_J ≠ 0` because it is `N` at `T = 1`. ∎
 
-Markov's theorem (closures of braids are isotopic exactly when the braids are Markov equivalent) is not proved here; the
-invariance is stated for Markov equivalence of braids.
+The invariance is stated here for Markov equivalence of braids. The passage to links in `ℝ³`, by the theorems of Alexander
+and Markov, is in `QOU/BraidsAndKnots/KashaevLinkTypes.lean`.
 
 -- Ref: [murakami-murakami2001] §2, §3, Lemma 4.5
 -/

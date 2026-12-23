@@ -13,8 +13,8 @@ Let `R` be a commutative ring, `N ≥ 1` invertible in `R`, and `r` a unit of `R
 * `openInv_kashaev_eq_jones`: `T_{S_K,1}(b) = T_{S_J,1}(b)`.
 
 The statement holds for every braid and is an equality of operators on `R^N`; `colouredJones N r` depends only on the Markov
-class of the braid (`colouredJones_markov`). Markov's theorem, which turns Markov classes into isotopy classes of links, is
-not proved here and not used.
+class of the braid (`colouredJones_markov`). The statement for links in `ℝ³`, by the
+theorems of Alexander and Markov, is `murakami_murakami` in `QOU/BraidsAndKnots/KashaevLinkTypes.lean`.
 
 *Proof.* `S_K` is the twist of `S_J` by `P` and `D` (`kashaev_twist`, `mu_twist`), with `-s = s^{-(N+1)(N-3)/2} s^{(N²-1)/2}`.
 Twisting conjugates the open invariant, and the open invariant of `S_J` is a scalar. ∎
