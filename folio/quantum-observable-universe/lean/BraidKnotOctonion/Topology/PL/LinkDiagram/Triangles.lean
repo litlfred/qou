@@ -42,7 +42,7 @@ structure TriGood (s : ℝ) (P : Fin n → Fin 3 → Fin 3 → ℝ) : Prop where
   off : ∀ i, offset (P i 0) (P i 1) (P i 2) ≠ 0
 
 /-- The edges of the triangles. -/
-def triEdges (P : Fin n → Fin 3 → Fin 3 → ℝ) : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ)) :=
+def triangleEdges (P : Fin n → Fin 3 → Fin 3 → ℝ) : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ)) :=
   edgeSet (fun q : Fin n × Fin 3 => P q.1 q.2) (fun q => P q.1 (q.2 + 1))
 
 lemma offset_eq_zero {a x b : Fin 3 → ℝ} {θ : ℝ} (h : x = a + θ • (b - a)) : offset a x b = 0 := by
@@ -67,7 +67,7 @@ lemma tri_apex {a x b z : Fin 3 → ℝ}
     rw [mul_smul, ← e', smul_smul, inv_mul_cancel₀ hv]; module
 
 lemma TriGood.edgeSystem {s : ℝ} {P : Fin n → Fin 3 → Fin 3 → ℝ} (h : TriGood s P) :
-    EdgeSystem (fun q : Fin n × Fin 3 => P q.1 q.2) (fun q => P q.1 (q.2 + 1)) := by
+    EdgeSystem ℝ (fun q : Fin n × Fin 3 => P q.1 q.2) (fun q => P q.1 (q.2 + 1)) := by
   have key : ∀ i, (∀ θ : ℝ, P i 1 ≠ P i 0 + θ • (P i 2 - P i 0)) ∧ ∀ θ : ℝ, P i 1 ≠ P i 2 + θ • (P i 0 - P i 2) :=
     fun i => ⟨fun θ e => h.off i (offset_eq_zero e),
       fun θ e => h.off i (offset_eq_zero (θ := 1 - θ) (by rw [e]; module))⟩
@@ -125,7 +125,7 @@ def mix (t : ℝ) (P Q : Fin n → Fin 3 → Fin 3 → ℝ) : Fin n → Fin 3 �
 
 /-- A straight motion through good triangles does not change the type. -/
 lemma exists_moveTri {s : ℝ} {P Q : Fin n → Fin 3 → Fin 3 → ℝ} (h : ∀ t : ℝ, 0 ≤ t → t ≤ 1 → TriGood s (mix t P Q))
-    {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : L.dedges = triEdges P) : ∃ L', L'.dedges = triEdges Q ∧ DeltaEquiv L L' := by
+    {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : L.dedges = triangleEdges P) : ∃ L', L'.dedges = triangleEdges Q ∧ DeltaEquiv L L' := by
   have h0 : mix 0 P Q = P := by funext i j; simp [mix]
   have h1 : mix 1 P Q = Q := by funext i j; simp [mix]
   have hQ := h 1 zero_le_one le_rfl
@@ -165,8 +165,8 @@ lemma offset_axis (d : ℝ × ℝ) (u v w : ℝ) : offset (above 0 u) (above d v
 
 /-- **Every tower of triangles has the type of the standard one.** -/
 theorem TriGood.exists_standard {s : ℝ} (hs : s * s = 1) {P : Fin n → Fin 3 → Fin 3 → ℝ} (h : TriGood s P)
-    {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : L.dedges = triEdges P) :
-    ∃ L', L'.dedges = triEdges (axisTri (fun (i : Fin n) j => -s * (3 * i.val + j.val)) fun _ => (1, 0)) ∧ DeltaEquiv L L' := by
+    {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : L.dedges = triangleEdges P) :
+    ∃ L', L'.dedges = triangleEdges (axisTri (fun (i : Fin n) j => -s * (3 * i.val + j.val)) fun _ => (1, 0)) ∧ DeltaEquiv L L' := by
   set g : Fin n → Fin 3 → ℝ := fun i j => P i j 2 with hg
   have hs0 : s ≠ 0 := by rintro rfl; norm_num at hs
   have hw : ∀ i, g i 2 - g i 0 ≠ 0 := fun i e => by
@@ -284,10 +284,10 @@ theorem IsTower.deltaEquiv {s : ℝ} (hs : s * s = 1) {k k' : Fin n → ℕ} {p 
     {L L' : PolygonalLink ℝ (Fin 3 → ℝ)} (h : IsTower (ht s) k p L) (h' : IsTower (ht s) k' p' L') : DeltaEquiv L L' := by
   have key : ∀ {k : Fin n → ℕ} {p : Fin n → ℕ → Fin 3 → ℝ} {L : PolygonalLink ℝ (Fin 3 → ℝ)}, IsTower (ht s) k p L →
       ∃ K : PolygonalLink ℝ (Fin 3 → ℝ),
-        K.dedges = triEdges (axisTri (fun (i : Fin n) j => -s * (3 * i.val + j.val)) fun _ => (1, 0)) ∧ DeltaEquiv L K := by
+        K.dedges = triangleEdges (axisTri (fun (i : Fin n) j => -s * (3 * i.val + j.val)) fun _ => (1, 0)) ∧ DeltaEquiv L K := by
     intro k p L h
     obtain ⟨q, K, h1, h2⟩ := h.exists_triangles
-    have hK : K.dedges = triEdges fun i (j : Fin 3) => q i j.val := by
+    have hK : K.dedges = triangleEdges fun i (j : Fin 3) => q i j.val := by
       rw [h2.edges]
       ext e
       constructor

@@ -58,6 +58,36 @@
         },
         "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "3397ab49fa44",
+          "ts": "541f70d54723"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "98618ee39977ca2a2637ccc96cbbaa245a229052",
+        "evidence": "The sentence on the list now points to prop:separable-algebras-level-k; items 1 to 4 and their Lean are unchanged.",
+        "notes": "Read by the author of the change."
+      },
+      {
+        "field_hash": {
+          "md": "bfb71c510537",
+          "ts": "e12d35d02375"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "3502d72862390793edd16b6bb7f732de1bf3cd9c",
+        "evidence": "Read against typeD, typeD_obj, OrderTwo.*, braiding_eq_id, ptrR_braiding, kirillovOstrik_list_of_twist",
+        "notes": "Statement and proof steps match the Lean; E6, E8 existence stays cited"
       }
     ]
   }

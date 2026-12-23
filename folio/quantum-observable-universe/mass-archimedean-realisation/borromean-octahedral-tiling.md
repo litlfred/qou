@@ -1,4 +1,4 @@
-The Borromean rings are the closure of the braid $\beta = (\sigma_0\sigma_1^{-1})^3$. By Artin's theorem \cite{birman1974} the group of their complement has one generator $x_j$ for each strand and the relations $\beta(x_j) = x_j$, where $\beta$ acts on the free group on $x_0, x_1, x_2$ by Artin's automorphisms.
+The Borromean rings are the closure of the braid $\beta = (\sigma_0\sigma_1^{-1})^3$. By Artin's theorem \cite{birman1974} the group of their complement has one generator $x_j$ for each strand and the relations $\beta(x_j) = x_j$, where $\beta$ acts on the free group on $x_0, x_1, x_2$ by [Artin's automorphisms](#prop:artin-faithful-action).
 
 *Let*
 
@@ -10,7 +10,7 @@ $$
 
 *in $\mathrm{SL}(2, \mathbb{Z}[i])$. Then:*
 
-1. *the braid $\beta$ fixes the triple $(A, B, C)$, so $x_0 \mapsto A$, $x_1 \mapsto B$, $x_2 \mapsto C$ is a representation of the Borromean group; let $\Gamma \subset \mathrm{SL}(2, \mathbb{C})$ be its image;*
+1. *the braid $\beta$ fixes the triple $(A, B, C)$, so $x_0 \mapsto A$, $x_1 \mapsto B$, $x_2 \mapsto C$ is a representation of the Borromean group in $\mathrm{SL}(2, \mathbb{C})$, and it is injective; let $\Gamma$ be its image;*
 2. *the ideal octahedron with vertices $\infty, 0, 1, 1+i, i, \tfrac{1+i}{2}$ and its translate by $-1$ together form a fundamental domain of $\Gamma$ in $\mathbb{H}^3$, up to a set of volume zero. Cut along the axis from $\infty$, each is four ideal tetrahedra of shape $i$;*
 3. *the hyperbolic volume of $\mathbb{H}^3/\Gamma$ is*
 
@@ -20,4 +20,4 @@ $$
 
 *where $D$ is the Bloch--Wigner function and $G$ is Catalan's constant.*
 
-The decomposition of the complement into two regular ideal octahedra is Thurston's \cite[Ch.~6]{thurston1978}. That the representation is injective, so that $\mathbb{H}^3/\Gamma$ is the complement of the Borromean rings and not a quotient of it, is part of that result and is cited; items 1 to 3 do not use it.
+The decomposition of the complement into two regular ideal octahedra is Thurston's \cite[Ch.~6]{thurston1978}. Since the representation is injective, $\Gamma$ is the Borromean group itself and not a proper quotient of it. That $\mathbb{H}^3/\Gamma$ is homeomorphic to the complement of the rings is part of Thurston's result and is cited; items 1 to 3 do not use it.
