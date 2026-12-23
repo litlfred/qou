@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probe-flavor-dressed-mass-from-substrate-split",
       "title": "Produce flavor-dressed-mass-from-substrate-split.witness.json",
-      "description": "Run the computation `computations/probe_flavor_dressed_mass_from_substrate_split.py`, which writes `computations/flavor-dressed-mass-from-substrate-split.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/flavor-dressed-mass-from-substrate-split.ts`, `folio/quantum-observable-universe/mass-theory/flavor-mass-splitting-bound.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probe_flavor_dressed_mass_from_substrate_split.py`, which writes `computations/flavor-dressed-mass-from-substrate-split.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/flavor-mass-splitting-bound.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

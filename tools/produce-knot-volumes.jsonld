@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-knot-volumes.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-knot-volumes",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/knot-volumes.py`, which writes `computations/q-pinning-50-digit.witness.json`, `computations/substrate/knot-volumes.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/knot-volumes-verification.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce knot-volumes.witness.json",
+      "description": "Run the computation `computations/knot-volumes.py`, which writes `computations/substrate/knot-volumes.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`, `folio/quantum-observable-universe/observations/knot-volumes-verification.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,11 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "q-pinning-50-digit",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/q-pinning-50-digit.witness.json`, a computation-witness node."
-          },
           {
             "name": "knot-volumes",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

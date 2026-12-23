@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-triton-axial-mec-and-zerofit-h2o-lvap-probe",
       "title": "Produce triton-axial-mec-and-zerofit-h2o-lvap.witness.json",
-      "description": "Run the computation `computations/nuclear/triton_axial_mec_and_zerofit_h2o_lvap_probe.py`, which writes `computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/triton_axial_mec_and_zerofit_h2o_lvap_probe.py`, which writes `computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.ts`, `folio/quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -479,7 +479,7 @@
  },
  "predicted": {
   "source": "computations/observations/bach2013_double_slit_reproduction.witness.json",
-  "computedAt": "2026-11-28T18:05:11.344992+00:00",
+  "computedAt": "2026-12-22T20:51:00.492841+00:00",
   "kinematics": {
    "lambda_m": "5.00539395609e-11",
    "fringe_rad": "0.000178764069860",

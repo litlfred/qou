@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-qbeta-route75-multiknot-gluing-symbolic-probe",
       "title": "Produce qbeta-route75-multiknot-gluing-symbolic.witness.json",
-      "description": "Run the computation `computations/probes/qbeta_route75_multiknot_gluing_symbolic_probe.py`, which writes `computations/qbeta-route75-multiknot-gluing-symbolic.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/mass-theory/gluing-certification-mechanical-reach.ts`, `folio/quantum-observable-universe/mass-theory/gluing-equations-do-not-detect-hyperbolicity.ts`, `folio/quantum-observable-universe/mass-theory/hyperbolic-knot-shape-fields.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/qbeta_route75_multiknot_gluing_symbolic_probe.py`, which writes `computations/qbeta-route75-multiknot-gluing-symbolic.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/gluing-certification-mechanical-reach.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/gluing-equations-do-not-detect-hyperbolicity.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-shape-fields.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

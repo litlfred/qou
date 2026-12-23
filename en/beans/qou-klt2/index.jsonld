@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-klt2",
+  "dcterms:title": "Prove the link-type count and the Markov weights instead of citing them (#17965)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T04:45:00Z",
+  "dcterms:modified": "2026-12-23T04:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-klt2--infinitely-many-link-types-and-the-bratteli-weights.md"
+  },
+  "dcterms:description": "Issue #17965, branch `claude/summands-and-link-types`, on top of `claude/weyl-module-dimension` (qou-wmd8).\n\n`prop:knot-particle-correspondence`: closures of braids on n >= 2 strands have infinitely many link types (`infinite_closureTypes`), and every two-row block has a unit weight in the Jones polynomial. `prop:wedderburn-bratteli-recursion`: stated for the weights of the Markov trace itself (`markov_weights_bratteli`).\n\n## Left over\n\n- `prop:wedderburn-as-noncomm-fourier`: the statement is not precise, `lean.ref` is about an arbitrary trace on a product of matrix algebras, and Step 5 of the proof says more about the mass formula than `thm:wedderburn-mass-formula` does.\n- `prop:pieri-photon-shift`: `lean.ref` covers only the first sentence of case 2, over the reals.\n\n## Done when\n\nThe pull request is merged (needs the owner's card)."
+}

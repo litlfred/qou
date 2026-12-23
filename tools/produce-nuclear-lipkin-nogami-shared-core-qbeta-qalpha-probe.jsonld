@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-lipkin-nogami-shared-core-qbeta-qalpha-probe",
       "title": "Produce lipkin-nogami-shared-core-qbeta-qalpha.witness.json",
-      "description": "Run the computation `computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`, which writes `computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`, which writes `computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.ts`, `folio/quantum-observable-universe/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

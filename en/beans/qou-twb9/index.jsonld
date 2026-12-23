@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-twb9",
+  "dcterms:title": "State and prove the standard basis theorem T_w of the Hecke algebra in the paper",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T05:45:00Z",
+  "dcterms:modified": "2026-12-23T05:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-twb9--hecke-standard-basis.md"
+  },
+  "dcterms:description": "Branch `claude/hecke-standard-basis`, on top of `claude/bar-and-tableau-citations` (qou-cbr8).\n\n- New `prop:hecke-standard-basis`: over every commutative ring and for every relation σ² = aσ + b the T_w are a basis, independent of the reduced word, with the multiplication rule. Lean `hecke_standard_basis`.\n- Links to it replace citations in `prf:assembly-projector-exists`, `prf:mass-element-nf`, `def:hecke-normal-form`, `prop:gb-spectral-sequence`.\n\n## Done when\n\nThe pull request is merged (needs the owner's card)."
+}

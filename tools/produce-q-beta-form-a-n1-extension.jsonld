@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-q-beta-form-a-n1-extension.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-q-beta-form-a-n1-extension",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/q_beta_form_a_n1_extension.py`, which writes `computations/confinement-operator-selection.witness.json`, `computations/q-beta-form-a-n1-extension.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/alpha-k-categorical-closure.ts`, `folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce q-beta-form-a-n1-extension.witness.json",
+      "description": "Run the computation `computations/q_beta_form_a_n1_extension.py`, which writes `computations/q-beta-form-a-n1-extension.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/alpha-k-categorical-closure.ts`, `folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,11 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "confinement-operator-selection",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/confinement-operator-selection.witness.json`, a computation-witness node."
-          },
           {
             "name": "q-beta-form-a-n1-extension",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

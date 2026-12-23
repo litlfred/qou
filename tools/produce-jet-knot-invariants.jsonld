@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-jet-knot-invariants.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-jet-knot-invariants",
-      "title": "Produce 3 witnesses",
-      "description": "Run the computation `computations/jet_knot_invariants.py`, which writes `computations/confined-knot-binding.witness.json`, `computations/intermediate-knot-detection.witness.json`, `computations/jet-knot-invariants.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/confined-knot-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce jet-knot-invariants.witness.json",
+      "description": "Run the computation `computations/jet_knot_invariants.py`, which writes `computations/jet-knot-invariants.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/confined-knot-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,16 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "confined-knot-binding",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/confined-knot-binding.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "intermediate-knot-detection",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/intermediate-knot-detection.witness.json`, a computation-witness node."
-          },
           {
             "name": "jet-knot-invariants",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

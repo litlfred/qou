@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-wedderburn-mass-table-convention-d",
       "title": "Produce wedderburn-mass-table-convention-d.witness.json",
-      "description": "Run the computation `computations/wedderburn_mass_table_convention_d.py`, which writes `computations/wedderburn-mass-table-convention-d.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/mass-table-z1-20-table-data.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/wedderburn_mass_table_convention_d.py`, which writes `computations/wedderburn-mass-table-convention-d.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/mass-table-z1-20-table-data.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

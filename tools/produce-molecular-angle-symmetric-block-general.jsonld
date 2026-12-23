@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-molecular-angle-symmetric-block-general.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-molecular-angle-symmetric-block-general",
-      "title": "Produce 7 witnesses",
-      "description": "Run the computation `computations/molecular_angle_symmetric_block_general.py`, which writes `computations/h2o-angle-q2-symmetric-block.witness.json`, `computations/h2s-lone-pair-asymmetry.witness.json`, `computations/hybridization-sp-gap-braid.witness.json`, `computations/molecular-angle-derive-related.witness.json`, `computations/molecular-angle-master-table.witness.json`, `computations/molecular-angle-symmetric-block-general.witness.json`, `computations/molecular-braid-angle-table.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts`, `folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce molecular-angle-symmetric-block-general.witness.json",
+      "description": "Run the computation `computations/molecular_angle_symmetric_block_general.py`, which writes `computations/molecular-angle-symmetric-block-general.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts`, `folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -378,39 +378,9 @@
         "inputs": [],
         "outputs": [
           {
-            "name": "h2o-angle-q2-symmetric-block",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/h2o-angle-q2-symmetric-block.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "h2s-lone-pair-asymmetry",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/h2s-lone-pair-asymmetry.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "hybridization-sp-gap-braid",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/hybridization-sp-gap-braid.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "molecular-angle-derive-related",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/molecular-angle-derive-related.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "molecular-angle-master-table",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/molecular-angle-master-table.witness.json`, a computation-witness node."
-          },
-          {
             "name": "molecular-angle-symmetric-block-general",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/molecular-angle-symmetric-block-general.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "molecular-braid-angle-table",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/molecular-braid-angle-table.witness.json`, a computation-witness node."
           }
         ]
       },

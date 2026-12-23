@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-qbeta-direction-sanity-gate-probe",
       "title": "Produce qbeta-direction-sanity-gate-probe.witness.json",
-      "description": "Run the computation `computations/qbeta/qbeta_direction_sanity_gate_probe.py`, which writes `computations/qbeta/qbeta-direction-sanity-gate-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/q-beta-direction-sanity-gate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qbeta/qbeta_direction_sanity_gate_probe.py`, which writes `computations/qbeta/qbeta-direction-sanity-gate-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-direction-sanity-gate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

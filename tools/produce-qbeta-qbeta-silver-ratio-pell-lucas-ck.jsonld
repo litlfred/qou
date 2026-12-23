@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-qbeta-silver-ratio-pell-lucas-ck",
       "title": "Produce qbeta-silver-ratio-pell-lucas-ck.witness.json",
-      "description": "Run the computation `computations/qbeta/qbeta_silver_ratio_pell_lucas_ck.py`, which writes `computations/qbeta/qbeta-silver-ratio-pell-lucas-ck.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/silver-ratio-beta-decay-null.ts`, `folio/quantum-observable-universe/stochastic-mechanics/c5-involution-leibniz-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qbeta/qbeta_silver_ratio_pell_lucas_ck.py`, which writes `computations/qbeta/qbeta-silver-ratio-pell-lucas-ck.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/stochastic-mechanics/c5-involution-leibniz-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

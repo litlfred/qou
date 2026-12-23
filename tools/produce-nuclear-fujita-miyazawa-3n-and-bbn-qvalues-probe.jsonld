@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-fujita-miyazawa-3n-and-bbn-qvalues-probe",
       "title": "Produce fujita-miyazawa-3n-and-bbn-qvalues.witness.json",
-      "description": "Run the computation `computations/nuclear/fujita_miyazawa_3n_and_bbn_qvalues_probe.py`, which writes `computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/fujita_miyazawa_3n_and_bbn_qvalues_probe.py`, which writes `computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts`, `folio/quantum-observable-universe/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-markov-markov-peel-atomic-witness",
       "title": "Produce markov-peel-atomic-tr-m.witness.json",
-      "description": "Run the computation `computations/markov/markov_peel_atomic_witness.py`, which writes `computations/markov/markov-peel-atomic-tr-m.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/markov-pair-z2.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/markov/markov_peel_atomic_witness.py`, which writes `computations/markov/markov-peel-atomic-tr-m.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/markov-axiom-recursive-ascent.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/markov-pair-z2.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

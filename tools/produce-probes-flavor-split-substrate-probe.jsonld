@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-flavor-split-substrate-probe",
       "title": "Produce flavor-split-substrate-probe.witness.json",
-      "description": "Run the computation `computations/probes/flavor_split_substrate_probe.py`, which writes `computations/probes/flavor-split-substrate-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.ts`, `folio/quantum-observable-universe/mass-theory/flavor-split-substrate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/flavor_split_substrate_probe.py`, which writes `computations/probes/flavor-split-substrate-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/flavor-split-substrate.ts`, `folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -31,7 +31,7 @@
        "label": "conj:c1-ggm-bar-parity-faces",
        "title": "The binding q-lift module and the resurgent Stokes carrier are bar-parity ",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/c1-ggm-bar-parity-faces.ts",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/c1-ggm-bar-parity-faces.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#conj:c1-ggm-bar-parity-faces"
       }
@@ -139,12 +139,12 @@
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/appendix-surreals"
     },
     {
-     "path": "folio/quantum-observable-universe/mass-theory",
+     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }

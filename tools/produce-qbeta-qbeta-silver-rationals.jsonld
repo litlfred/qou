@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-qbeta-silver-rationals",
       "title": "Produce qbeta-silver-rationals.witness.json",
-      "description": "Run the computation `computations/qbeta/qbeta_silver_rationals.py`, which writes `computations/qbeta/qbeta-silver-rationals.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/qbeta-c4-from-c3-c8-product-identity.ts`, `folio/quantum-observable-universe/mass-theory/qbeta-c8-c10-silver-rationals.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qbeta/qbeta_silver_rationals.py`, which writes `computations/qbeta/qbeta-silver-rationals.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-c4-from-c3-c8-product-identity.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-c8-c10-silver-rationals.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

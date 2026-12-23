@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-lever1-cyclotomic-boundary-keystone-conjecture",
       "title": "Produce lever1-cyclotomic-boundary-keystone-conjecture.witness.json",
-      "description": "Run the computation `computations/lever1_cyclotomic_boundary_keystone_conjecture.py`, which writes `computations/lever1-cyclotomic-boundary-keystone-conjecture.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/cyclotomic-boundary-at-keystone.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/lever1_cyclotomic_boundary_keystone_conjecture.py`, which writes `computations/lever1-cyclotomic-boundary-keystone-conjecture.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/cyclotomic-boundary-at-keystone.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

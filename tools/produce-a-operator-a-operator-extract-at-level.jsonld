@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-a-operator-a-operator-extract-at-level",
       "title": "Produce A-operator-extract-h9-pn.witness.json",
-      "description": "Run the computation `computations/a_operator/A_operator_extract_at_level.py`, which writes `computations/a_operator/A-operator-extract-h9-pn.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/wenzl-A-operator.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/a_operator/A_operator_extract_at_level.py`, which writes `computations/a_operator/A-operator-extract-h9-pn.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/wenzl-A-operator.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

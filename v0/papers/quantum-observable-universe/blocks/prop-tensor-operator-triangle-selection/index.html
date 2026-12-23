@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:tensor-operator-triangle-selection</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tensor-operator-triangle-selection",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tensor-operator-triangle-selection",
+  "kind": "proposition",
+  "title": "Weights of an irreducible image of a tensor product, and the triangle selection rule for tensor operators",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tensor-operator-triangle-selection"
+  ],
+  "tags": [
+    "selection-rules",
+    "tensor-operators",
+    "lie-modules",
+    "beta-decay",
+    "gamow-teller"
+  ],
+  "leanRef": "qou:IsSl2Triple.abs_sub_le_of_tensor",
+  "text": "tensor-operator-triangle-selection.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-tensor-operator-triangle-selection/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:tensor-operator-triangle-selection</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-tensor-operator-triangle-selection</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:tensor-operator-triangle-selection">en/quantum-observable-universe/#prop:tensor-operator-triangle-selection</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Weights of an irreducible image of a tensor product, and the triangle selection rule for tensor operators.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with a total order compatible with its ring structure, let <code class="language-math math-inline">L</code> be a Lie algebra over <code class="language-math math-inline">R</code>, and fix <code class="language-math math-inline">x \in L</code>. Say that <code class="language-math math-inline">x</code> <em>acts diagonalisably</em> on an <code class="language-math math-inline">L</code>-module <code class="language-math math-inline">M</code> with eigenvalues in a finite set <code class="language-math math-inline">S \subset R</code> when <code class="language-math math-inline">M</code> is the sum of the eigenspaces of <code class="language-math math-inline">x</code> for the eigenvalues in <code class="language-math math-inline">S</code>.</p>
+<ol>
+<li><em>Weights of an irreducible image.</em> Let <code class="language-math math-inline">x</code> act diagonalisably on <code class="language-math math-inline">M</code> with eigenvalues in <code class="language-math math-inline">S</code> and on <code class="language-math math-inline">N</code> with eigenvalues in <code class="language-math math-inline">T</code>, and let <code class="language-math math-inline">W</code> be an irreducible <code class="language-math math-inline">L</code>-module on which multiplication by a nonzero scalar is injective. If <code class="language-math math-inline">\varphi \colon M \otimes_R N \to W</code> is a nonzero map of <code class="language-math math-inline">L</code>-modules, then every eigenvalue of <code class="language-math math-inline">x</code> on <code class="language-math math-inline">W</code> is a sum <code class="language-math math-inline">s + t</code> with <code class="language-math math-inline">s \in S</code> and <code class="language-math math-inline">t \in T</code>. In particular, if every <code class="language-math math-inline">s \in S</code> has <code class="language-math math-inline">\lvert s \rvert \le a</code> and every <code class="language-math math-inline">t \in T</code> has <code class="language-math math-inline">\lvert t \rvert \le b</code>, then every eigenvalue of <code class="language-math math-inline">x</code> on <code class="language-math math-inline">W</code> is at most <code class="language-math math-inline">a + b</code>.</li>
+<li><em>Triangle selection rule.</em> Let <code class="language-math math-inline">x</code> act diagonalisably on <code class="language-math math-inline">L</code>-modules <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code>, <code class="language-math math-inline">C</code> with eigenvalues bounded in absolute value by <code class="language-math math-inline">a</code>, <code class="language-math math-inline">b</code>, <code class="language-math math-inline">c</code>, and let <code class="language-math math-inline">B</code> and <code class="language-math math-inline">C</code> be irreducible, with injective multiplication by nonzero scalars, and contain eigenvectors of <code class="language-math math-inline">x</code> with eigenvalues <code class="language-math math-inline">b</code> and <code class="language-math math-inline">c</code>. If there are nonzero maps of <code class="language-math math-inline">L</code>-modules <code class="language-math math-inline">A \otimes_R B \to C</code> and <code class="language-math math-inline">A \otimes_R C \to B</code>, then</li>
+</ol>
+<pre><code class="language-math math-display">\lvert b - c \rvert \le a .</code></pre>
+<ol start="3">
+<li><em>The case of <code class="language-math math-inline">\mathfrak{sl}_2</code>.</em> Let <code class="language-math math-inline">K</code> be a commutative ring with a compatible total order, and let <code class="language-math math-inline">L</code> be spanned over <code class="language-math math-inline">K</code> by an <code class="language-math math-inline">\mathfrak{sl}_2</code>-triple <code class="language-math math-inline">(h, e, f)</code>, so <code class="language-math math-inline">[h, e] = 2e</code>, <code class="language-math math-inline">[h, f] = -2f</code> and <code class="language-math math-inline">[e, f] = h</code>. A <em>primitive vector of weight <code class="language-math math-inline">\mu</code></em> in an <code class="language-math math-inline">L</code>-module is a nonzero <code class="language-math math-inline">m</code> with <code class="language-math math-inline">e\,m = 0</code> and <code class="language-math math-inline">h\,m = \mu\, m</code>. If <code class="language-math math-inline">V</code> is an irreducible <code class="language-math math-inline">L</code>-module that is Noetherian over <code class="language-math math-inline">K</code>, with injective multiplication by nonzero scalars (for instance, finite-dimensional over an ordered field), and has a primitive vector of weight <code class="language-math math-inline">\mu</code>, then <code class="language-math math-inline">\mu = n</code> is a natural number and <code class="language-math math-inline">V</code> is the sum of the <code class="language-math math-inline">h</code>-eigenspaces for the eigenvalues <code class="language-math math-inline">n - 2i</code>, <code class="language-math math-inline">0 \le i \le n</code>. Consequently, if <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code>, <code class="language-math math-inline">C</code> are such modules with primitive vectors of weights <code class="language-math math-inline">a</code>, <code class="language-math math-inline">b</code>, <code class="language-math math-inline">c</code>, and there are nonzero maps of <code class="language-math math-inline">L</code>-modules <code class="language-math math-inline">A \otimes_K B \to C</code> and <code class="language-math math-inline">A \otimes_K C \to B</code>, then <code class="language-math math-inline">a</code>, <code class="language-math math-inline">b</code>, <code class="language-math math-inline">c</code> are natural numbers with <code class="language-math math-inline">\lvert b - c \rvert \le a</code>.</li>
+</ol>
+<p>The spin-<code class="language-math math-inline">j</code> module <code class="language-math math-inline">V_j</code> is the irreducible module with a primitive vector of weight <code class="language-math math-inline">2j</code>. A rank-<code class="language-math math-inline">k</code> tensor operator from spin <code class="language-math math-inline">j</code> to spin <code class="language-math math-inline">j'</code> and its adjoint are the two maps of item 3 with <code class="language-math math-inline">A = V_k</code>, <code class="language-math math-inline">B = V_j</code>, <code class="language-math math-inline">C = V_{j'}</code>, so their matrix elements vanish unless <code class="language-math math-inline">\lvert j - j' \rvert \le k</code>. Gamow--Teller transitions are the case <code class="language-math math-inline">k = 1</code>, giving <code class="language-math math-inline">\lvert J_i - J_f \rvert \le 1</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/tensor-operator-triangle-selection.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/tensor-operator-triangle-selection.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:tensor-operator-triangle-selection</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Weights of an irreducible image of a tensor product, and the triangle selection rule for tensor operators</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-tensor-operator-triangle-selection</dd>
+<dt>tags</dt><dd><ul><li>selection-rules</li><li>tensor-operators</li><li>lie-modules</li><li>beta-decay</li><li>gamow-teller</li></ul></dd>
+<dt>leanRef</dt><dd>qou:IsSl2Triple.abs_sub_le_of_tensor</dd>
+<dt>text</dt><dd>tensor-operator-triangle-selection.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

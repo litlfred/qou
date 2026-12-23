@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-atomic-tr-m-mpfr-50dps.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-atomic-tr-m-mpfr-50dps",
-      "title": "Produce atomic-tr-m-mpfr-50dps-proton.witness.json",
-      "description": "Run the computation `computations/atomic_tr_m_mpfr_50dps.py`, which writes `computations/atomic-tr-m-mpfr-50dps-proton.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce 2 witnesses",
+      "description": "Run the computation `computations/atomic_tr_m_mpfr_50dps.py`, which writes `computations/atomic-tr-m-mpfr-50dps-proton.witness.json`, `computations/atomic-tr-m-mpfr-50dps.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.ts`, `folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,6 +381,11 @@
             "name": "atomic-tr-m-mpfr-50dps-proton",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/atomic-tr-m-mpfr-50dps-proton.witness.json`, a computation-witness node."
+          },
+          {
+            "name": "atomic-tr-m-mpfr-50dps",
+            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
+            "description": "`computations/atomic-tr-m-mpfr-50dps.witness.json`, a computation-witness node."
           }
         ]
       },

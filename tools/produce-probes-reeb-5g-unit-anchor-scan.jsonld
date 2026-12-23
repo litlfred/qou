@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-reeb-5g-unit-anchor-scan",
       "title": "Produce reeb-5g-unit-anchor-scan.witness.json",
-      "description": "Run the computation `computations/probes/reeb_5g_unit_anchor_scan.py`, which writes `computations/probes/reeb-5g-unit-anchor-scan.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/reeb-linking-cwf-normalization.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/reeb_5g_unit_anchor_scan.py`, which writes `computations/probes/reeb-5g-unit-anchor-scan.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/reeb-linking-cwf-normalization.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

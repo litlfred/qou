@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-jucys-murphy-central-elements-qou-probe",
       "title": "Produce jucys-murphy-central-elements-qou-probe.witness.json",
-      "description": "Run the computation `computations/probes/jucys_murphy_central_elements_qou_probe.py`, which writes `computations/probes/jucys-murphy-central-elements-qou-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/jucys-murphy-central-elements-qou.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/jucys_murphy_central_elements_qou_probe.py`, which writes `computations/probes/jucys-murphy-central-elements-qou-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/jucys-murphy-central-elements-qou.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

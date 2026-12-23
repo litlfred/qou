@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cbr8",
+  "dcterms:title": "C = bar for every n, the photon-pair cubic in the Hecke algebra, and tableau facts proved in the text",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T05:50:00Z",
+  "dcterms:modified": "2026-12-23T05:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cbr8--c-equals-bar-photon-cubic-and-tableau-citations.md"
+  },
+  "dcterms:description": "Branch `claude/bar-and-tableau-citations`, on top of `claude/ocneanu-and-garnir` (qou-ocg7).\n\n- `prop:c-equals-bar-iff-all-1dim`: every n and every partition, Lean `c_equals_bar`; Tits deformation no longer used.\n- `prop:photon-pair-cubic`: the cubic in H_n(q) itself, Lean `braid_pair_cubic` inside `photon_pair_cubic`.\n- `prop:binding-period-involution-statistic`: maj hook formula, descents and symmetry of row insertion written out.\n- `prop:tower-geometric-lower-bound`, `prop:rj-canonical-inner-product`, `cor:descartes-knot-eigenbasis`, `prop:cocenter-trace-and-outer-derivation-wall`: cited steps replaced.\n\n## Done when\n\nThe pull request is merged (needs the owner's card)."
+}

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-cl3-zeta5-orbit-sum",
       "title": "Produce cl3-zeta5-orbit-sum.witness.json",
-      "description": "Run the computation `computations/cl3_zeta5_orbit_sum.py`, which writes `computations/cl3-zeta5-orbit-sum.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/cl3-zeta5-orbit-sum-identity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/cl3_zeta5_orbit_sum.py`, which writes `computations/cl3-zeta5-orbit-sum.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/cl3-zeta5-orbit-sum-identity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

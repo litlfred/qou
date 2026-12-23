@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-precision-ladder-n5.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-qbeta-precision-ladder-n5",
-      "title": "Produce 3 witnesses",
-      "description": "Run the computation `computations/qbeta/qbeta_precision_ladder_n5.py`, which writes `computations/delta-S-chain-audit.witness.json`, `computations/q-beta-operator-valued-N3.witness.json`, `computations/qbeta/qbeta-precision-ladder-n5.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/q-beta-categorical-precision-ladder.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce qbeta-precision-ladder-n5.witness.json",
+      "description": "Run the computation `computations/qbeta/qbeta_precision_ladder_n5.py`, which writes `computations/qbeta/qbeta-precision-ladder-n5.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,16 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "delta-S-chain-audit",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/delta-S-chain-audit.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "q-beta-operator-valued-N3",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/q-beta-operator-valued-N3.witness.json`, a computation-witness node."
-          },
           {
             "name": "qbeta-precision-ladder-n5",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

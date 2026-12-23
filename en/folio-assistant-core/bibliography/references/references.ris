@@ -4943,6 +4943,20 @@ PY  - 1977
 DA  - 1977
 ER  - 
 
+TY  - JOUR
+ID  - borho-macpherson1983
+AU  - Borho, Walter
+AU  - MacPherson, Robert
+TI  - Partial resolutions of nilpotent varieties
+T2  - Astérisque
+PY  - 1983
+DA  - 1983
+VL  - 101-102
+SP  - 23
+EP  - 74
+UR  - https://www.numdam.org/item/AST_1983__101-102__23_0
+ER  - 
+
 TY  - BOOK
 ID  - born1978
 AU  - Born, Max
@@ -16226,6 +16240,30 @@ VL  - 43
 SP  - 305205
 DO  - 10.1088/1751-8113/43/30/305205
 UR  - https://arxiv.org/abs/1004.1435
+ER  - 
+
+TY  - JOUR
+ID  - gysbers-etal2019
+AU  - Gysbers, P.
+AU  - Hagen, G.
+AU  - Holt, J. D.
+AU  - Jansen, G. R.
+AU  - Morris, T. D.
+AU  - Navratil, P.
+AU  - Papenbrock, T.
+AU  - Quaglioni, S.
+AU  - Schwenk, A.
+AU  - Stroberg, S. R.
+AU  - Wendt, K. A.
+TI  - Discrepancy between experimental and theoretical β-decay rates resolved from first principles
+T2  - Nature Physics
+PY  - 2019
+DA  - 2019
+VL  - 15
+SP  - 428
+EP  - 431
+DO  - 10.1038/s41567-019-0450-7
+UR  - https://doi.org/10.1038/s41567-019-0450-7
 ER  - 
 
 TY  - JOUR
@@ -28287,6 +28325,24 @@ EP  - 310
 ER  - 
 
 TY  - JOUR
+ID  - ramirez-jimenez-etal2026
+AU  - Ramirez Jimenez, D. F.
+AU  - Heihoff, S.
+AU  - Golak, J.
+AU  - Epelbaum, E.
+AU  - Krebs, H.
+AU  - Reinert, P.
+AU  - Skibinski, R.
+AU  - Topolnicki, K.
+AU  - Witala, H.
+TI  - Challenging chiral EFT with tritium beta decay
+T2  - arXiv
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2606.26926
+ER  - 
+
+TY  - JOUR
 ID  - ramis-sauloy2006
 AU  - Ramis, Jean-Pierre
 AU  - Sauloy, Jacques
@@ -33947,6 +34003,103 @@ UR  - https://arxiv.org/abs/2606.17728
 ER  - 
 
 TY  - JOUR
+ID  - xu-etal2026
+AU  - Xu, Zhengyu
+AU  - Grzywacz, Robert
+AU  - Heinz, Matthias
+AU  - Papenbrock, Thomas
+AU  - Ong, Weijia
+AU  - Allmond, James
+AU  - Rasco, Bertis
+AU  - Rykaczewski, Krzysztof
+AU  - Schatz, Hendrik
+AU  - Sherrill, Bradley
+AU  - Tarasov, Oleg
+AU  - Gysbers, Peter
+AU  - Hagen, Gaute
+AU  - Navratil, Petr
+AU  - Ajayi, Samuel
+AU  - Arora, Honey
+AU  - Ayangeakaa, Akaa Daniel
+AU  - Berg, Hannah
+AU  - Berkman, Jessica
+AU  - Bleuel, Darren
+AU  - Bosmpotinis, Konstantinos
+AU  - Braukman, Nico
+AU  - Carpenter, Michael
+AU  - Cerizza, Giordano
+AU  - Chester, Aaron
+AU  - Christie, James
+AU  - Cox, Ian
+AU  - Crawford, Heather L.
+AU  - Crider, Benjamin
+AU  - Davis, Jacob
+AU  - Doetsch, Amelia
+AU  - Garcia-Duarte, Jeremias
+AU  - Estrade, Alfredo
+AU  - Fijalkowska, Aleksandra
+AU  - Frantzis, Christoforos
+AU  - Fukushima, Kei
+AU  - Gaballah, Tawfik
+AU  - Gray, Tim
+AU  - Good, Erin
+AU  - Haak, Kenny
+AU  - Hanai, Shutaro
+AU  - Harke, Jason
+AU  - Harris, Caley
+AU  - Hartley, Adam
+AU  - Hausmann, Marc
+AU  - Hermansen, Kirby
+AU  - Hoff, Daniel
+AU  - Hoskins, Donnie
+AU  - Huffman, James
+AU  - Jain, Rahul
+AU  - Karny, Marek
+AU  - King, Thomas
+AU  - Kitamura, Noritaka
+AU  - Kolos, Kay
+AU  - Kwan, Elaine
+AU  - Liddick, Sean
+AU  - Longfellow, Brenden
+AU  - Lubna, Rebeka
+AU  - Lyons, Stephanie
+AU  - Madurga, Miguel
+AU  - Mogannam, Mejdi
+AU  - Neupane, Shree
+AU  - Ogunbeku, Timilehin
+AU  - Owens-Fryar, Gerard
+AU  - Palomino, Jayden
+AU  - Portillo, Mauricio
+AU  - Rajabali, Mustafa
+AU  - Richard, Andrea
+AU  - Richardson, Isaiah
+AU  - Ronning, Eleanor
+AU  - Rose, Gregory
+AU  - Ruland, Thomas
+AU  - Scielzo, Nicholas
+AU  - Scriven, Dustin
+AU  - Seweryniak, Darek
+AU  - Siegl, Kevin
+AU  - Smith, Mallory
+AU  - Spyrou, Artemis
+AU  - Stepaniuk, Michał
+AU  - Sweet, Adriana
+AU  - Tripathi, Vandana
+AU  - Tsantiri, Artemis
+AU  - Uthayakumaar, Sivahami
+AU  - Walters, William
+AU  - Watters, Shane
+AU  - Wolinska-Cichocka, Marzena
+AU  - Yokoyama, Rin
+TI  - Beta decay of potassium-54 reveals the role of two-body currents in neutron-rich nuclei
+T2  - Nature Communications
+PY  - 2026
+DA  - 2026
+DO  - 10.1038/s41467-026-79731-y
+UR  - https://doi.org/10.1038/s41467-026-79731-y
+ER  - 
+
+TY  - JOUR
 ID  - yamamoto1966
 AU  - Yamamoto, Koichi
 TI  - On a conjecture of Hasse concerning multiplicative relations of Gaussian sums
@@ -34642,6 +34795,18 @@ VL  - 89
 SP  - 1146
 EP  - 1157
 DO  - 10.1007/BF01015906
+ER  - 
+
+TY  - JOUR
+ID  - zhou-wang-sun2025
+AU  - Zhou, Hao
+AU  - Wang, Long-Jun
+AU  - Sun, Yang
+TI  - Many-body correlations as the origin of Gamow-Teller quenching in nuclear β-decay
+T2  - arXiv
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2509.24542
 ER  - 
 
 TY  - JOUR

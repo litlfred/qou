@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-probes-confinement-layer-tower-chem-confinement-layer-tower-chem-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-confinement-layer-tower-chem-confinement-layer-tower-chem-probe",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/probes/confinement_layer_tower_chem/confinement_layer_tower_chem_probe.py`, which writes `computations/probes/confinement_layer_tower_chem/confinement-layer-tower-chem.witness.json`, `computations/probes/lp_bootstrap_dual_gaps/chamber-gs-model-a-b.witness.json`. Wired from 6 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.ts`, `folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability.ts`, `folio/quantum-observable-universe/molecular-construction/five-layer-confinement-tower-rg.ts`, `folio/quantum-observable-universe/molecular-construction/shell-filling-electronegativity-ilp.ts`, `folio/quantum-observable-universe/molecular-construction/toric-chemical-groebner-geometry.ts`, `folio/quantum-observable-universe/molecular-construction/toric-diophantine-stoichiometry.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce confinement-layer-tower-chem.witness.json",
+      "description": "Run the computation `computations/probes/confinement_layer_tower_chem/confinement_layer_tower_chem_probe.py`, which writes `computations/probes/confinement_layer_tower_chem/confinement-layer-tower-chem.witness.json`. Wired from 6 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.ts`, `folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability.ts`, `folio/quantum-observable-universe/molecular-construction/five-layer-confinement-tower-rg.ts`, `folio/quantum-observable-universe/molecular-construction/shell-filling-electronegativity-ilp.ts`, `folio/quantum-observable-universe/molecular-construction/toric-chemical-groebner-geometry.ts`, `folio/quantum-observable-universe/molecular-construction/toric-diophantine-stoichiometry.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,11 +381,6 @@
             "name": "confinement-layer-tower-chem",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/probes/confinement_layer_tower_chem/confinement-layer-tower-chem.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "chamber-gs-model-a-b",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/lp_bootstrap_dual_gaps/chamber-gs-model-a-b.witness.json`, a computation-witness node."
           }
         ]
       },

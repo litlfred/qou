@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-cyclotomic-depth3-dimension-pslq",
       "title": "Produce cyclotomic-depth3-dimension-pslq.witness.json",
-      "description": "Run the computation `computations/cyclotomic_depth3_dimension_pslq.py`, which writes `computations/cyclotomic-depth3-dimension-pslq.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/cyclotomic-depth3-dimension-synthesis.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/cyclotomic_depth3_dimension_pslq.py`, which writes `computations/cyclotomic-depth3-dimension-pslq.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-depth3-dimension-synthesis.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

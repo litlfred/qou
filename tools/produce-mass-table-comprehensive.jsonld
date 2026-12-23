@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-mass-table-comprehensive.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-mass-table-comprehensive",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/mass_table_comprehensive.py`, which writes `computations/mass-table-comprehensive.witness.json`, `computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce mass-table-comprehensive.witness.json",
+      "description": "Run the computation `computations/mass_table_comprehensive.py`, which writes `computations/mass-table-comprehensive.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,11 +381,6 @@
             "name": "mass-table-comprehensive",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/mass-table-comprehensive.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "tetrahedral-3d-electrical-stokes-binding-table-probe",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json`, a computation-witness node."
           }
         ]
       },

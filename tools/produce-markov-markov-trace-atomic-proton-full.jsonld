@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-markov-markov-trace-atomic-proton-full.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-markov-markov-trace-atomic-proton-full",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/markov/markov_trace_atomic_proton_full.py`, which writes `computations/markov/markov-trace-atomic-proton-full.witness.json`, `computations/markov/markov-trace-axiomatic-proton.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/markov-trace-axiomatic-closed-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce markov-trace-atomic-proton-full.witness.json",
+      "description": "Run the computation `computations/markov/markov_trace_atomic_proton_full.py`, which writes `computations/markov/markov-trace-atomic-proton-full.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/markov-trace-axiomatic-closed-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,11 +381,6 @@
             "name": "markov-trace-atomic-proton-full",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/markov/markov-trace-atomic-proton-full.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "markov-trace-axiomatic-proton",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/markov/markov-trace-axiomatic-proton.witness.json`, a computation-witness node."
           }
         ]
       },

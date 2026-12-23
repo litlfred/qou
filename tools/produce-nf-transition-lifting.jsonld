@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nf-transition-lifting",
       "title": "Produce nf-transition-lifting.witness.json",
-      "description": "Run the computation `computations/nf_transition_lifting.py`, which writes `computations/nf-transition-lifting.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/jet-filtered-knot-factor.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nf_transition_lifting.py`, which writes `computations/nf-transition-lifting.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

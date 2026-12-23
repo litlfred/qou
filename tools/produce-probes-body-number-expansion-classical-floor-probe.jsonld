@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-body-number-expansion-classical-floor-probe",
       "title": "Produce body-number-expansion-classical-floor.witness.json",
-      "description": "Run the computation `computations/probes/body_number_expansion_classical_floor_probe.py`, which writes `computations/probes/body-number-expansion-classical-floor.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/body-number-expansion-classical-floor.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/body_number_expansion_classical_floor_probe.py`, which writes `computations/probes/body-number-expansion-classical-floor.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/body-number-expansion-classical-floor.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

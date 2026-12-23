@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-aomega-bps-sector-nondegeneracy",
       "title": "Produce aomega-bps-sector-nondegeneracy.witness.json",
-      "description": "Run the computation `computations/probes/aomega_bps_sector_nondegeneracy.py`, which writes `computations/probes/aomega-bps-sector-nondegeneracy.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/aomega-fourone-dt-count.ts`, `folio/quantum-observable-universe/mass-theory/stokes-dt-bps-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/aomega_bps_sector_nondegeneracy.py`, which writes `computations/probes/aomega-bps-sector-nondegeneracy.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/aomega-fourone-dt-count.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/stokes-dt-bps-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

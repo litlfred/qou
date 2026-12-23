@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:twisted-associative-deformation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/def-twisted-associative-deformation",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:twisted-associative-deformation",
+  "kind": "definition",
+  "title": "Associative and twisted deformations of a sheaf of algebras",
+  "cites": [
+    "references/yekutieli2015-twisted-dq"
+  ],
+  "tags": [
+    "yekutieli",
+    "deformation",
+    "gerbe"
+  ],
+  "defines": [
+    "twisted-associative-deformation"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.TwistedData",
+  "text": "twisted-associative-deformation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-twisted-associative-deformation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:twisted-associative-deformation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-twisted-associative-deformation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:twisted-associative-deformation">en/quantum-observable-universe/#def:twisted-associative-deformation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition I.5.39</span> <strong>Associative and twisted deformations of a sheaf of algebras.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with an ideal <code class="language-math math-inline">\mathfrak{a}</code>, and let <code class="language-math math-inline">\mathcal{O}</code> be a sheaf of commutative <code class="language-math math-inline">R</code>-algebras on a topological space <code class="language-math math-inline">M</code>.</p>
+<p><strong>Deformations.</strong> An <em>associative <code class="language-math math-inline">R</code>-deformation</em> of <code class="language-math math-inline">\mathcal{O}</code> is a sheaf <code class="language-math math-inline">\mathcal{A}</code> of <code class="language-math math-inline">R</code>-algebras, not necessarily commutative, with a homomorphism <code class="language-math math-inline">\pi \colon \mathcal{A} \to \mathcal{O}</code> of sheaves of <code class="language-math math-inline">R</code>-algebras, such that <code class="language-math math-inline">M</code> has an open cover with the following property. For every open set <code class="language-math math-inline">T</code> inside a member of the cover, <code class="language-math math-inline">\mathcal{A}(T)</code> is flat over <code class="language-math math-inline">R</code> and <code class="language-math math-inline">\mathfrak{a}</code>-adically complete and separated, and <code class="language-math math-inline">\pi</code> induces an isomorphism <code class="language-math math-inline">\mathcal{A}(T)/\mathfrak{a}\mathcal{A}(T) \cong \mathcal{O}(T)</code>. A <em>gauge equivalence</em> of two deformations is an isomorphism of sheaves of <code class="language-math math-inline">R</code>-algebras that commutes with the maps to <code class="language-math math-inline">\mathcal{O}</code>.</p>
+<p><strong>Twisted deformations.</strong> A <strong><dfn class="defterm" id="term-twisted-associative-deformation">twisted associative deformation</dfn></strong> of <code class="language-math math-inline">\mathcal{O}</code> over <code class="language-math math-inline">R</code> consists of</p>
+<ul>
+<li>an open cover <code class="language-math math-inline">(U_i)</code> of <code class="language-math math-inline">M</code> and, for each <code class="language-math math-inline">i</code>, a sheaf <code class="language-math math-inline">\mathcal{A}_i</code> of <code class="language-math math-inline">R</code>-algebras on <code class="language-math math-inline">U_i</code> with a map <code class="language-math math-inline">\pi_i</code> to <code class="language-math math-inline">\mathcal{O}</code>, satisfying the conditions above for every open <code class="language-math math-inline">T \subseteq U_i</code>;</li>
+<li>homomorphisms <code class="language-math math-inline">\psi_{ij} \colon \mathcal{A}_j \to \mathcal{A}_i</code> of sheaves of <code class="language-math math-inline">R</code>-algebras over <code class="language-math math-inline">U_i \cap U_j</code> that commute with the maps to <code class="language-math math-inline">\mathcal{O}</code>;</li>
+<li>sections <code class="language-math math-inline">g_{ijk}</code> of <code class="language-math math-inline">\mathcal{A}_i</code> over <code class="language-math math-inline">U_i \cap U_j \cap U_k</code>, invertible and congruent to <code class="language-math math-inline">1</code> modulo <code class="language-math math-inline">\mathfrak{a}</code>, with</li>
+</ul>
+<pre><code class="language-math math-display">  \psi_{ij} \circ \psi_{jk} = \mathrm{Ad}(g_{ijk}) \circ \psi_{ik},
+  \qquad
+  g_{ijk}\, g_{ikl} = \psi_{ij}(g_{jkl})\, g_{ijl}.</code></pre>
+<p>It is <em>untwisted</em> when every <code class="language-math math-inline">g_{ijk}</code> is <code class="language-math math-inline">1</code>; then the <code class="language-math math-inline">\psi_{ij}</code> compose, and the <code class="language-math math-inline">\mathcal{A}_i</code> glue. A deformation <code class="language-math math-inline">\mathcal{A}</code> generates an untwisted one on any cover as in its definition: <code class="language-math math-inline">\mathcal{A}_i = \mathcal{A}|_{U_i}</code>, <code class="language-math math-inline">\psi_{ij} = \mathrm{id}</code>, <code class="language-math math-inline">g_{ijk} = 1</code>.</p>
+<p><strong>Twisted gauge equivalence.</strong> On one cover, a twisted gauge equivalence from <code class="language-math math-inline">(\mathcal{A}_i, \psi, g)</code> to <code class="language-math math-inline">(\mathcal{A}'_i, \psi', g')</code> consists of isomorphisms <code class="language-math math-inline">\theta_i \colon \mathcal{A}_i \to \mathcal{A}'_i</code> over <code class="language-math math-inline">\mathcal{O}</code> and sections <code class="language-math math-inline">b_{ij} \equiv 1 \pmod{\mathfrak{a}}</code> of <code class="language-math math-inline">\mathcal{A}_i</code> over <code class="language-math math-inline">U_i \cap U_j</code> with</p>
+<pre><code class="language-math math-display">  \psi'_{ij} \circ \theta_j = \theta_i \circ \mathrm{Ad}(b_{ij}) \circ \psi_{ij},
+  \qquad
+  g'_{ijk} = \theta_i\bigl(b_{ij}\, \psi_{ij}(b_{jk})\, g_{ijk}\, b_{ik}^{-1}\bigr).</code></pre>
+<p>Two twisted deformations on different covers are <em>twisted gauge equivalent</em> when they become so after restriction to some common refinement of the two covers.</p>
+<p>These are Yekutieli's notions <span class="cite" data-keys="yekutieli2015-twisted-dq">[<a href="../../../../../en/folio-assistant-core/bibliography/references/yekutieli2015-twisted-dq/">Yekutieli 2015</a>]</span>, described by an open cover.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/twisted-associative-deformation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/twisted-associative-deformation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:twisted-associative-deformation</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>Associative and twisted deformations of a sheaf of algebras</dd>
+<dt>cites</dt><dd>references/yekutieli2015-twisted-dq</dd>
+<dt>tags</dt><dd><ul><li>yekutieli</li><li>deformation</li><li>gerbe</li></ul></dd>
+<dt>defines</dt><dd>twisted-associative-deformation</dd>
+<dt>leanRef</dt><dd>qou:QOU.LiftingDescent.TwistedData</dd>
+<dt>text</dt><dd>twisted-associative-deformation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

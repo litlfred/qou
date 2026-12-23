@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w8mt",
+  "dcterms:title": "Prove the Markov-trace weight results instead of citing them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T04:20:00Z",
+  "dcterms:modified": "2026-12-23T04:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8mt--prove-the-markov-trace-weight-results.md"
+  },
+  "dcterms:description": "Issue #17973. Thread \"Complete the mass theory results, I–P\" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p).\n\nBlocks: prop:y-lambda-closed-form-wenzl-bridge, prop:macdonald-hook-telescope, prop:he4-two-row-dominance, prop:crystal-r-matrix-sub-lemma. Branch claude/project-thread-e5cdx0-weights: Lean over any commutative ring at every Markov parameter, self-contained written proofs, two corrected statements. No PR until the owner answers a card.\n\n## Done when\nThe four blocks on main have lean.ref at the general theorems and their written proofs cite nothing that is proved."
+}

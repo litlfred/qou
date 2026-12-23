@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-shared-alpha-octupole-and-gm-spin-qbeta-probe",
       "title": "Produce shared-alpha-octupole-and-gm-spin-qbeta.witness.json",
-      "description": "Run the computation `computations/nuclear/shared_alpha_octupole_and_gm_spin_qbeta_probe.py`, which writes `computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.ts`, `folio/quantum-observable-universe/observations/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/shared_alpha_octupole_and_gm_spin_qbeta_probe.py`, which writes `computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.ts`, `folio/quantum-observable-universe/observations/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

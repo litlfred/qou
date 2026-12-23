@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-delta-q-h-bracket-identity",
       "title": "Produce delta-q-h-bracket-identity.witness.json",
-      "description": "Run the computation `computations/delta_q_h_bracket_identity.py`, which writes `computations/delta-q-h-bracket-identity.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/alpha-basis-knot-delta-q.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/delta_q_h_bracket_identity.py`, which writes `computations/delta-q-h-bracket-identity.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/alpha-basis-knot-delta-q.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

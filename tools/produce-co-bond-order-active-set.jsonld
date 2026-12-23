@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-co-bond-order-active-set.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-co-bond-order-active-set",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/co_bond_order_active_set.py`, which writes `computations/co-bond-order-active-set.witness.json`, `computations/molecular-experimental-refs.witness.json`. Wired from 5 content block(s): `folio/quantum-observable-universe/molecular-construction/co-lp-dual-binding.ts`, `folio/quantum-observable-universe/molecular-construction/co-lp-dual-orthogonal-channels.ts`, `folio/quantum-observable-universe/molecular-construction/co-triple-bond-energy.ts`, `folio/quantum-observable-universe/molecular-construction/co2-lp-dual-binding.ts`, `folio/quantum-observable-universe/molecular-construction/co2-vsepr-and-per-bond-energy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce co-bond-order-active-set.witness.json",
+      "description": "Run the computation `computations/co_bond_order_active_set.py`, which writes `computations/co-bond-order-active-set.witness.json`. Wired from 5 content block(s): `folio/quantum-observable-universe/molecular-construction/co-lp-dual-binding.ts`, `folio/quantum-observable-universe/molecular-construction/co-lp-dual-orthogonal-channels.ts`, `folio/quantum-observable-universe/molecular-construction/co-triple-bond-energy.ts`, `folio/quantum-observable-universe/molecular-construction/co2-lp-dual-binding.ts`, `folio/quantum-observable-universe/molecular-construction/co2-vsepr-and-per-bond-energy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,11 +381,6 @@
             "name": "co-bond-order-active-set",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/co-bond-order-active-set.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "molecular-experimental-refs",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/molecular-experimental-refs.witness.json`, a computation-witness node."
           }
         ]
       },

@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean",
-      "line": 190
+      "line": 198
      },
      "package": "qou",
      "module": "HeckeTemperleyLieb.SpringerCorrespondenceGLn",
@@ -31,7 +31,7 @@
        "label": "prop:delta-lambda-dt-index-unification",
        "title": "$\\\\Delta_\\\\lambda = (-1)^{n(\\\\lambda)}\\\\dim V_\\\\lambda$ is a DT/3d-index Euler characteristic with geometric chirality",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/delta-lambda-dt-index-unification.ts",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/delta-lambda-dt-index-unification.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prop:delta-lambda-dt-index-unification"
       },
@@ -39,7 +39,7 @@
        "label": "rem:springer-fibre-convention-scope",
        "title": "Prior art: Springer",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/springer-fibre-convention-scope.ts",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/springer-fibre-convention-scope.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#rem:springer-fibre-convention-scope"
       }
@@ -327,9 +327,14 @@
    "files": 3,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/mass-theory",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/mass-theory"
+     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/mass-habiro-plancherel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-plancherel-weight-boundedness-probe",
       "title": "Produce plancherel-weight-boundedness-probe.witness.json",
-      "description": "Run the computation `computations/probes/plancherel_weight_boundedness_probe.py`, which writes `computations/probes/plancherel-weight-boundedness-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/plancherel-weight-boundedness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/plancherel_weight_boundedness_probe.py`, which writes `computations/probes/plancherel-weight-boundedness-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-weight-boundedness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

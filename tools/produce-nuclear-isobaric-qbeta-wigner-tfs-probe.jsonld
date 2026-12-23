@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-isobaric-qbeta-wigner-tfs-probe",
       "title": "Produce isobaric-qbeta-wigner-tfs.witness.json",
-      "description": "Run the computation `computations/nuclear/isobaric_qbeta_wigner_tfs_probe.py`, which writes `computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/isobaric_qbeta_wigner_tfs_probe.py`, which writes `computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.ts`, `folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

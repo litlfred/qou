@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-jonquiere-cyclotomic-general",
       "title": "Produce jonquiere-cyclotomic-general.witness.json",
-      "description": "Run the computation `computations/jonquiere_cyclotomic_general.py`, which writes `computations/jonquiere-cyclotomic-general.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/cyclotomic-orbit-sum-all-depths.ts`, `folio/quantum-observable-universe/mass-theory/jonquiere-cyclotomic-tate-rationality.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/jonquiere_cyclotomic_general.py`, which writes `computations/jonquiere-cyclotomic-general.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-orbit-sum-all-depths.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/jonquiere-cyclotomic-tate-rationality.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

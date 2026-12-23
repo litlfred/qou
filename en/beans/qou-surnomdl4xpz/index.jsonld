@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-surnomdl4xpz",
+  "dcterms:title": "SurrealField has no model: repair two axioms and construct Conway's surreals",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-23T05:38:49Z",
+  "dcterms:modified": "2026-12-23T06:03:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-surnomdl4xpz--surrealfield-has-no-model-repair-two-axioms-and-co.md"
+  },
+  "dcterms:description": "The class `SurrealField` (lean/QOU/Observations/Basic.lean) has no model: `isEmpty_surrealField` (Lean, axioms propext, Classical.choice, Quot.sound). So every theorem that assumes `[SurrealField K]` is empty.\n\nTwo of its axioms are false for Conway's surreal numbers, independently of each other:\n\n1. `simplicity` compares older numbers on one side only (`y < x ↔ y < z`). At x = 1/2, z = 1 the hypothesis holds and the conclusion says that 1/2 is born before 1. Conway's axiom also needs `x < y ↔ z < y`.\n2. `birthday_avg_le` (b((x+y)/2) ≤ b(x) ♯ b(y) + 1) fails at x = 0, y = ω: ω/2 = {n | ω − n} is born on day ω·2. With simplicity repaired, this axiom alone still makes the class empty.\n\n`BirthdayField` without the last two axioms does have models (the flat and dyadic birthdays on ℝ*), so results over it are not affected.\n\n## Done when\n\n- [ ] Both axioms are replaced by true ones and the consumers build.\n- [ ] The surreal numbers of Mathlib are an instance: field (Conway's inverse), embedding of ℝ, ω, birthday, simplicity.\n- [ ] Conway–Gonshor: the value of a finite sign word is a dyadic rational born on day equal to its length, each dyadic arises once, and every other real is born on day ω.\n- [ ] The surreals appendix states this and no longer takes Gonshor's theorem as an input (owner card for the text).\n\n\n## 2026-12-23, backlog lane 2 (evening)\n\nIssue #18015. Lean: conway_gonshor_sign_expansion proved (standard axioms only), axioms repaired, instance surrealFieldConway. Branch lane2-surreal (local, awaiting owner card). Independent reading 2026-12-23: mathematics right, six small defects, being fixed."
+}

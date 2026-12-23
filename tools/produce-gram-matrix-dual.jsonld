@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-gram-matrix-dual.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-gram-matrix-dual",
-      "title": "Produce 3 witnesses",
-      "description": "Run the computation `computations/gram-matrix-dual.py`, which writes `computations/gram-h3-symbolic-regression.witness.json`, `computations/gram-matrix-dual.witness.json`, `computations/probes/gram-h3-convention-frame-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/delta-max-uniform-bound.ts`, `folio/quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce gram-matrix-dual.witness.json",
+      "description": "Run the computation `computations/gram-matrix-dual.py`, which writes `computations/gram-matrix-dual.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/delta-max-uniform-bound.ts`, `folio/quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -378,19 +378,9 @@
         "inputs": [],
         "outputs": [
           {
-            "name": "gram-h3-symbolic-regression",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/gram-h3-symbolic-regression.witness.json`, a computation-witness node."
-          },
-          {
             "name": "gram-matrix-dual",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/gram-matrix-dual.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "gram-h3-convention-frame-probe",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/gram-h3-convention-frame-probe.witness.json`, a computation-witness node."
           }
         ]
       },

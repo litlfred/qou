@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-d-from-scratch.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-d-from-scratch",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/d_from_scratch.py`, which writes `computations/d-from-scratch.witness.json`, `computations/unified-low-isotope-predictor.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation.ts`, `folio/quantum-observable-universe/mass-theory/joint-tower-sdp-confinement.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce d-from-scratch.witness.json",
+      "description": "Run the computation `computations/d_from_scratch.py`, which writes `computations/d-from-scratch.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/atom-word-mass-derivation.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/joint-tower-sdp-confinement.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/full-pole-structure-mass-trace.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,11 +381,6 @@
             "name": "d-from-scratch",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/d-from-scratch.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "unified-low-isotope-predictor",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/unified-low-isotope-predictor.witness.json`, a computation-witness node."
           }
         ]
       },

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-b-over-a-evaluator",
       "title": "Produce b-over-a.witness.json",
-      "description": "Run the computation `computations/b_over_a_evaluator.py`, which writes `computations/b-over-a.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/wigner-np-pairing.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/b_over_a_evaluator.py`, which writes `computations/b-over-a.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/wigner-np-pairing.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

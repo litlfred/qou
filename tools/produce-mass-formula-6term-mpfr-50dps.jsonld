@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-mass-formula-6term-mpfr-50dps",
       "title": "Produce mass-formula-6term-mpfr-50dps.witness.json",
-      "description": "Run the computation `computations/mass_formula_6term_mpfr_50dps.py`, which writes `computations/mass-formula-6term-mpfr-50dps.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/knot-mass-formula-unified.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/mass_formula_6term_mpfr_50dps.py`, which writes `computations/mass-formula-6term-mpfr-50dps.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/knot-mass-formula-unified.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

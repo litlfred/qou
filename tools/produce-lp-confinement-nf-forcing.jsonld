@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-lp-confinement-nf-forcing.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-lp-confinement-nf-forcing",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/lp_confinement_nf_forcing.py`, which writes `computations/lp-confinement-nf-forcing.witness.json`, `computations/nh-basis-shift.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/confinement-nf-structure-forcing.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce lp-confinement-nf-forcing.witness.json",
+      "description": "Run the computation `computations/lp_confinement_nf_forcing.py`, which writes `computations/lp-confinement-nf-forcing.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/confinement-nf-structure-forcing.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,11 +381,6 @@
             "name": "lp-confinement-nf-forcing",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/lp-confinement-nf-forcing.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "nh-basis-shift",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/nh-basis-shift.witness.json`, a computation-witness node."
           }
         ]
       },

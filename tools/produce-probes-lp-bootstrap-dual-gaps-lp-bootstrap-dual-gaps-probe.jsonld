@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-probes-lp-bootstrap-dual-gaps-lp-bootstrap-dual-gaps-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-lp-bootstrap-dual-gaps-lp-bootstrap-dual-gaps-probe",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/probes/lp_bootstrap_dual_gaps/lp_bootstrap_dual_gaps_probe.py`, which writes `computations/probes/lp_bootstrap_dual_gaps/lp-bootstrap-dual-gaps.witness.json`, `computations/rho-k-h3a-lp-dual.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce lp-bootstrap-dual-gaps.witness.json",
+      "description": "Run the computation `computations/probes/lp_bootstrap_dual_gaps/lp_bootstrap_dual_gaps_probe.py`, which writes `computations/probes/lp_bootstrap_dual_gaps/lp-bootstrap-dual-gaps.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,11 +381,6 @@
             "name": "lp-bootstrap-dual-gaps",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/probes/lp_bootstrap_dual_gaps/lp-bootstrap-dual-gaps.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "rho-k-h3a-lp-dual",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/rho-k-h3a-lp-dual.witness.json`, a computation-witness node."
           }
         ]
       },

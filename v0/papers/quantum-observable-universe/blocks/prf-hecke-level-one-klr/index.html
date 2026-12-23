@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-level-one-klr</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-level-one-klr",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-level-one-klr",
+  "kind": "proof",
+  "title": "Proof that the Hecke algebra at generic $q$ is the level-one KLR algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr"
+  ],
+  "cites": [
+    "references/brundankleshchev2009"
+  ],
+  "text": "hecke-level-one-klr-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-level-one-klr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-level-one-klr</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-level-one-klr</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-level-one-klr">en/quantum-observable-universe/#prf:hecke-level-one-klr</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the Hecke algebra at generic <code class="language-math math-inline">q</code> is the level-one KLR algebra.</strong> Read a word as a sequence of moves of particles on <code class="language-math math-inline">\mathbb{Z}</code>. At first the sites <code class="language-math math-inline">x &#x3C; 0</code> are full, and the letter <code class="language-math math-inline">x</code> moves a particle from <code class="language-math math-inline">x - 1</code> to <code class="language-math math-inline">x</code>. Call a word <em>admissible</em> if every move is possible, that is, if <code class="language-math math-inline">x - 1</code> is full and <code class="language-math math-inline">x</code> is empty when the letter <code class="language-math math-inline">x</code> is read. The proof shows that only admissible words survive in <code class="language-math math-inline">\mathcal{R}_\alpha</code>, that they are the content words of standard tableaux, and that <code class="language-math math-inline">\mathcal{R}_\alpha</code> is the full matrix algebra on them. The Hecke algebra is the product of the same matrix algebras.</p>
+<p><em>Step 1: the generators of nonzero degree vanish.</em> By induction on the length of <code class="language-math math-inline">\boldsymbol{u}</code>, for every letter <code class="language-math math-inline">x</code> and every word <code class="language-math math-inline">\boldsymbol{v}</code>: <code class="language-math math-inline">e(\boldsymbol{u} x \boldsymbol{v}) = 0</code> if the move <code class="language-math math-inline">x</code> is not possible after <code class="language-math math-inline">\boldsymbol{u}</code>, and the dot on that letter <code class="language-math math-inline">x</code> is <code class="language-math math-inline">0</code>. The empty <code class="language-math math-inline">\boldsymbol{u}</code> is the cyclotomic relation. For the induction step let <code class="language-math math-inline">x'</code> be the last letter of <code class="language-math math-inline">\boldsymbol{u}</code>. If <code class="language-math math-inline">x</code> and <code class="language-math math-inline">x'</code> are at distance at least two, <code class="language-math math-inline">\psi^2 e = e</code> lets the two letters be exchanged, and the claim follows from the shorter word. If <code class="language-math math-inline">x = x'</code>, the relation <code class="language-math math-inline">y_{r+1}\psi_r e = (\psi_r y_r + 1) e</code> with <code class="language-math math-inline">y_r e = 0</code> gives <code class="language-math math-inline">e = y_{r+1} \psi_r e</code>. Multiplying by <code class="language-math math-inline">\psi_r</code> on the right gives <code class="language-math math-inline">e \psi_r = y_{r+1} \psi_r^2 e = 0</code>, and <code class="language-math math-inline">\psi_r e = e \psi_r</code> for equal letters, so <code class="language-math math-inline">e = 0</code>. If <code class="language-math math-inline">x</code> and <code class="language-math math-inline">x'</code> are adjacent, <code class="language-math math-inline">\psi_r^2 e = \pm (y_{r+1} - y_r) e</code>, so the new dot is <code class="language-math math-inline">\pm\psi_r^2 e</code>, which passes through the word with the two letters exchanged. That word is <code class="language-math math-inline">0</code>, because only one of two adjacent letters can be possible after the same word. If moreover <code class="language-math math-inline">x</code> is not possible after <code class="language-math math-inline">\boldsymbol{u}</code>, then <code class="language-math math-inline">x</code> occurs earlier in <code class="language-math math-inline">\boldsymbol{u}</code>, and the letters between its last occurrence and <code class="language-math math-inline">x'</code> are at distance at least two from <code class="language-math math-inline">x</code>. Moving that <code class="language-math math-inline">x</code> to the right gives the subword <code class="language-math math-inline">x\,x'\,x</code>, and the braid relation writes <code class="language-math math-inline">e</code> as a difference of two terms that pass through words with two equal letters in a row, so <code class="language-math math-inline">e = 0</code>. So <code class="language-math math-inline">\psi_r e(\boldsymbol{i})</code> vanishes when <code class="language-math math-inline">i_r</code> and <code class="language-math math-inline">i_{r+1}</code> are adjacent, and <code class="language-math math-inline">e(\boldsymbol{i}) = 0</code> when they are equal.</p>
+<p><em>Step 2: the algebra is not zero.</em> Let <code class="language-math math-inline">\mathcal{R}_\alpha</code> act on the functions on the admissible words with letters <code class="language-math math-inline">\alpha</code>: <code class="language-math math-inline">e(\boldsymbol{i})</code> restricts a function to <code class="language-math math-inline">\boldsymbol{i}</code>, the dots act by <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">\psi_r</code> exchanges the letters in places <code class="language-math math-inline">r</code> and <code class="language-math math-inline">r + 1</code> if they are at distance at least two and acts by <code class="language-math math-inline">0</code> if not. No admissible word contains <code class="language-math math-inline">x\,x</code>, <code class="language-math math-inline">x\,(x{+}1)\,x</code> or <code class="language-math math-inline">(x{+}1)\,x\,(x{+}1)</code>, so the relations whose right side has a correction term hold because both sides are <code class="language-math math-inline">0</code>, and the others hold because exchanges of distant letters satisfy the braid relations and are involutions.</p>
+<p><em>Step 3: the action is an isomorphism onto all endomorphisms.</em> Join words by <em>paths</em> of exchanges of distant letters; a path gives a product of crossings. Two admissible words with the same letters end in the same configuration of particles, since the number of particles at <code class="language-math math-inline">x</code> is determined by the number of letters <code class="language-math math-inline">x</code> and <code class="language-math math-inline">x + 1</code>. So if one of them ends in <code class="language-math math-inline">x</code>, then in the other all letters after the last <code class="language-math math-inline">x</code> are at distance at least two from <code class="language-math math-inline">x</code>, and that <code class="language-math math-inline">x</code> can be moved to the end; by induction the words are joined by a path. The product along a path depends only on its ends: follow the last letter of the starting word. Moving it back to the end turns each step of the path into a step on the other letters, by the braid relation when the step passes the moved letter and by <code class="language-math math-inline">\psi^2 e = e</code> when the step involves it, and induction on the length applies. Hence <code class="language-math math-inline">e(\boldsymbol{i})\,\mathcal{R}_\alpha\, e(\boldsymbol{j})</code> is spanned by one element, and this element acts as the matrix unit from <code class="language-math math-inline">\boldsymbol{j}</code> to <code class="language-math math-inline">\boldsymbol{i}</code>. The <code class="language-math math-inline">e(\boldsymbol{i})</code> add up to <code class="language-math math-inline">1</code>, so the action is injective, and it reaches every matrix unit, so it is surjective.</p>
+<p><em>Step 4: admissible words are content words.</em> Add the cells of a diagram one at a time. A cell of content <code class="language-math math-inline">x</code> can be added to a diagram exactly when <code class="language-math math-inline">x - 1</code> is full and <code class="language-math math-inline">x</code> is empty in the configuration of its contents, because a diagram is determined by the lengths of its diagonals. So the content words of standard tableaux of shape <code class="language-math math-inline">\lambda</code> are exactly the admissible words with letters <code class="language-math math-inline">c(\lambda)</code>, the tableau can be read off from its word, and multisets that are not of the form <code class="language-math math-inline">c(\lambda)</code> have no admissible words and give <code class="language-math math-inline">\mathcal{R}_\alpha = 0</code>.</p>
+<p><em>Step 5: comparison.</em> The seminormal representations are defined over <code class="language-math math-inline">R</code>, because their denominators are products of powers of <code class="language-math math-inline">q</code> and factors <code class="language-math math-inline">1 - q^m</code>. Together they give a homomorphism</p>
+<pre><code class="language-math math-display">  H_n(R, q) \;\longrightarrow\; \prod_{\lambda \vdash n} \mathrm{End}\bigl(R^{\mathrm{SYT}(\lambda)}\bigr)</code></pre>
+<p>in which <code class="language-math math-inline">L_k</code> multiplies the coordinate <code class="language-math math-inline">T</code> by <code class="language-math math-inline">q^{2c}</code>, where <code class="language-math math-inline">c</code> is the content of the <code class="language-math math-inline">k</code>-th cell of <code class="language-math math-inline">T</code>. Two different tableaux, of the same shape or not, have different content words by step 4, so for some <code class="language-math math-inline">k</code> their eigenvalues <code class="language-math math-inline">q^{2c}</code> and <code class="language-math math-inline">q^{2c'}</code> differ, and the difference is a unit. Hence the projection onto each coordinate <code class="language-math math-inline">T</code> is a polynomial in the <code class="language-math math-inline">L_k</code>, by Lagrange interpolation, and lies in the image. Each single representation is onto, because neighbouring tableaux are joined by a generator with an invertible matrix entry. Cutting with the projections, the image contains every element of the product. The algebra <code class="language-math math-inline">H_n(R, q)</code> is spanned by <code class="language-math math-inline">n!</code> elements, one for each permutation, and the product is free of rank <code class="language-math math-inline">\sum_\lambda \lvert \mathrm{SYT}(\lambda) \rvert^2 = n!</code>. A surjective map from <code class="language-math math-inline">R^{n!}</code> to itself is injective, so the homomorphism is bijective. By steps 3 and 4 the factor of <code class="language-math math-inline">\lambda</code> is <code class="language-math math-inline">\mathcal{R}_{c(\lambda)}</code>, and <code class="language-math math-inline">e(\boldsymbol{i})</code> is the projection onto the coordinate <code class="language-math math-inline">T</code> with content word <code class="language-math math-inline">\boldsymbol{i}</code>, which gives the stated image of <code class="language-math math-inline">L_k</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/hecke-level-one-klr-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/hecke-level-one-klr-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-level-one-klr</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the Hecke algebra at generic $q$ is the level-one KLR algebra</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr</dd>
+<dt>cites</dt><dd>references/brundankleshchev2009</dd>
+<dt>text</dt><dd>hecke-level-one-klr-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

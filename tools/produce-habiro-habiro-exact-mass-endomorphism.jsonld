@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-habiro-habiro-exact-mass-endomorphism",
       "title": "Produce habiro-exact-mass-endomorphism.witness.json",
-      "description": "Run the computation `computations/habiro/habiro_exact_mass_endomorphism.py`, which writes `computations/habiro/habiro-exact-mass-endomorphism.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/mass-endomorphism-tower.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/habiro/habiro_exact_mass_endomorphism.py`, which writes `computations/habiro/habiro-exact-mass-endomorphism.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/mass-endomorphism-tower.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

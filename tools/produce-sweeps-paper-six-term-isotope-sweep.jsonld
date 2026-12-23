@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-sweeps-paper-six-term-isotope-sweep.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-sweeps-paper-six-term-isotope-sweep",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/sweeps/paper_six_term_isotope_sweep.py`, which writes `computations/codata-masses.witness.json`, `computations/sweeps/paper-six-term-isotope-sweep.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce paper-six-term-isotope-sweep.witness.json",
+      "description": "Run the computation `computations/sweeps/paper_six_term_isotope_sweep.py`, which writes `computations/sweeps/paper-six-term-isotope-sweep.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/six-term-per-derivation-weights.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,11 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "codata-masses",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/codata-masses.witness.json`, a computation-witness node."
-          },
           {
             "name": "paper-six-term-isotope-sweep",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

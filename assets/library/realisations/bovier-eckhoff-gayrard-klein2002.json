@@ -8,23 +8,66 @@
    {
     "claim": "bovier-eckhoff-gayrard-klein2002#theorem:1.2",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1.2",
     "pages": "5-7",
-    "block": "thm-cited-01"
+    "block": "thm-cited-01",
+    "lean": [
+     {
+      "name": "tropical_q_power_effective_resistance_sandwich",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "mean_exit_time",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "IsEigenbasis.low_spectrum",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "IsEigenbasis.exists_eigenvalue_near",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "IsEigenbasis.eigenvector_near",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exponential_law",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "exists_saddle",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "saddle_mean_time",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "ten_mul_escape_mul_meanTime",
+      "status": "unconfirmed"
+     }
+    ]
    }
   ],
   "tally": {
-   "none": 1
+   "ingest-linked": 1
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
+   "files": 7,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/MathlibExt"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/ToricConicOpt"
     }
    ]
   }

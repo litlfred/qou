@@ -53,12 +53,12 @@
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane.lean",
+      "path": "folio/quantum-observable-universe/mass-habiro-plancherel/faddeev-kashaev-pentagon-quantum-plane.lean",
       "line": 113
      },
      "package": "folio",
-     "module": "folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane",
-     "href": "en/lean/folio/#/m/folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane/QOU.FaddeevKashaevPentagon.pentagon_rescaled",
+     "module": "folio.quantum-observable-universe.mass-habiro-plancherel.faddeev-kashaev-pentagon-quantum-plane",
+     "href": "en/lean/folio/#/m/folio.quantum-observable-universe.mass-habiro-plancherel.faddeev-kashaev-pentagon-quantum-plane/QOU.FaddeevKashaevPentagon.pentagon_rescaled",
      "description": {
       "layer": "L2",
       "text": "**The Faddeev–Kashaev pentagon for the rescaled pair.** With `ab = p·ba` and every\n`1 - p^(i+1)` a unit, for every `c : K`,\n\n  `e_p(ca) e_p(cb) = e_p(cb) e_p(-(cb)(ca)) e_p(ca)`\n\nin the completed quantum plane. At `c = p`, `a = v`, `b = u` this is the corpus form\n`Φ_q(v) Φ_q(u) = Φ_q(u) Φ_q(-vu) Φ_q(v)` with `uv = q·vu`, `p = q⁻¹` (module docstring).\nProof: apply the multiplicative rescaling to both sides of Kirillov's Theorem I."
@@ -76,7 +76,7 @@
        "label": "prf:faddeev-kashaev-pentagon-quantum-plane",
        "title": "Proof of the Faddeev–Kashaev pentagon in the corpus normalisation",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane-proof.ts",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/faddeev-kashaev-pentagon-quantum-plane-proof.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prf:faddeev-kashaev-pentagon-quantum-plane"
       },
@@ -84,7 +84,7 @@
        "label": "prop:faddeev-kashaev-pentagon-quantum-plane",
        "title": "The Faddeev–Kashaev pentagon for $\\\\Phi_q$ in the quantum plane",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane.ts",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/faddeev-kashaev-pentagon-quantum-plane.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prop:faddeev-kashaev-pentagon-quantum-plane"
       }
@@ -120,7 +120,7 @@
        "label": "prf:faddeev-kashaev-pentagon-quantum-plane",
        "title": "Proof of the Faddeev–Kashaev pentagon in the corpus normalisation",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane-proof.ts",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/faddeev-kashaev-pentagon-quantum-plane-proof.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prf:faddeev-kashaev-pentagon-quantum-plane"
       },
@@ -128,7 +128,7 @@
        "label": "prop:faddeev-kashaev-pentagon-quantum-plane",
        "title": "The Faddeev–Kashaev pentagon for $\\\\Phi_q$ in the quantum plane",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane.ts",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/faddeev-kashaev-pentagon-quantum-plane.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prop:faddeev-kashaev-pentagon-quantum-plane"
       }
@@ -481,7 +481,7 @@
      {
       "name": "QOU.FaddeevKashaevPentagon.pentagon_rescaled",
       "status": "proved",
-      "href": "en/lean/folio/#/m/folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane/QOU.FaddeevKashaevPentagon.pentagon_rescaled"
+      "href": "en/lean/folio/#/m/folio.quantum-observable-universe.mass-habiro-plancherel.faddeev-kashaev-pentagon-quantum-plane/QOU.FaddeevKashaevPentagon.pentagon_rescaled"
      },
      {
       "name": "QCalculus.KirillovPentagon.kirillov_theorem_I",
@@ -533,29 +533,34 @@
    "files": 8,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/mass-theory",
-     "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/mass-theory"
+     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

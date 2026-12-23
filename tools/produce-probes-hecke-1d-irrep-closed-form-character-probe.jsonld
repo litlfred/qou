@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-hecke-1d-irrep-closed-form-character-probe",
       "title": "Produce hecke-1d-irrep-closed-form-character-probe.witness.json",
-      "description": "Run the computation `computations/probes/hecke_1d_irrep_closed_form_character_probe.py`, which writes `computations/probes/hecke-1d-irrep-closed-form-character-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/hecke-1d-irrep-closed-form-character.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/hecke_1d_irrep_closed_form_character_probe.py`, which writes `computations/probes/hecke-1d-irrep-closed-form-character-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/hecke-1d-irrep-closed-form-character.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -42,8 +42,8 @@
    "reference": "folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/delta-skein-substrate-identity.md",
-    "folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-proof.md",
+    "folio/quantum-observable-universe/mass-archimedean-realisation/delta-skein-substrate-identity.md",
+    "folio/quantum-observable-universe/mass-archimedean-realisation/six-term-per-derivation-weights-proof.md",
     "folio/quantum-observable-universe/observations/mass-comparison-table.md"
    ],
    "formatted": "0.510999",
@@ -97,7 +97,7 @@
    "reference": "folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/neutron-proton-splitting.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
    ],
    "formatted": "939.56542194",
    "value": "939.56542194",
@@ -131,7 +131,7 @@
    "reference": "folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/neutron-proton-splitting.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
    ],
    "formatted": "1.29333251",
    "value": "1.29333251",
@@ -182,7 +182,7 @@
    "reference": "folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/neutron-proton-splitting.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
    ],
    "formatted": "938.27208943",
    "value": "938.27208943",
@@ -2103,8 +2103,8 @@
    "provenance": {
     "file": "computations/hbond-vdw-sdp.witness.json",
     "path": "data.sigma1sq_pct_symmetric",
-    "commitSha": "1fd2675fe97f65229d3f05ae2d2a8e977e031dcd",
-    "scriptHash": "791a4b691631"
+    "commitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+    "scriptHash": "c5d9a6cf1068"
    }
   },
   {
@@ -2112,7 +2112,7 @@
    "reference": "qou.computations.hyperbolic-volumes.data.vol_4_1_decimal_50 | precision: 6",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/vc-as-depth-2-instance.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/vc-as-depth-2-instance.md"
    ],
    "formatted": "2.02988",
    "value": "2.0298832128193072500424051085490405718833786150606",
@@ -2128,7 +2128,7 @@
    "reference": "qou.computations.markov-free-energy-qvalues.decays.0.dF | precision: 4",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/neutron-proton-splitting.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
    ],
    "formatted": "0.2815",
    "value": "0.281508992937936",
@@ -2144,7 +2144,7 @@
    "reference": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_dau | precision: 4",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/neutron-proton-splitting.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
    ],
    "formatted": "-0.6149",
    "value": "-0.61488598392682",
@@ -2160,7 +2160,7 @@
    "reference": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_par | precision: 4",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/neutron-proton-splitting.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
    ],
    "formatted": "-0.8964",
    "value": "-0.896394976864756",
@@ -2183,8 +2183,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.hbar_q_proton_80dps",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2199,8 +2199,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.markov_z_proton_80dps",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2215,8 +2215,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.q0_proton_80dps",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2231,8 +2231,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.vol_4_1_80dps",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2247,8 +2247,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.2.B_AME_MeV",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2263,8 +2263,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.3.B_AME_MeV",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2279,8 +2279,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.4.B_AME_MeV",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2295,8 +2295,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.5.B_AME_MeV",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2311,8 +2311,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.delta_m_np_MeV.pred",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2327,8 +2327,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_e_MeV.pred",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2343,8 +2343,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_k_pm_MeV.exp",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2359,8 +2359,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_k_pm_MeV.pred",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2375,8 +2375,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pred",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2391,8 +2391,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pred",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2407,8 +2407,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pull_exp",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2423,8 +2423,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.rel_ppb",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2439,8 +2439,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_pi_pm_MeV.exp",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2455,8 +2455,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_pi_pm_MeV.pred",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2471,8 +2471,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.q_beta_base_MeV.exp",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2487,8 +2487,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.q_beta_base_MeV.pred",
-    "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-    "scriptHash": "a84cea3913f3"
+    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
+    "scriptHash": "b976d11c95b8"
    }
   },
   {
@@ -2680,8 +2680,8 @@
    "provenance": {
     "file": "computations/per-observable-100x-status.witness.json",
     "path": "data.qbeta_ruled_base.err_pct",
-    "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
-    "scriptHash": "60b42527ad81"
+    "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+    "scriptHash": "b24b24ad0ee1"
    }
   },
   {
@@ -3478,13 +3478,13 @@
    "usedIn": [
     "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-benchmarks.md"
    ],
-   "formatted": "0.283",
-   "value": "0.2825327112999679",
+   "formatted": "0.303",
+   "value": "0.3033558340680179",
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.cohort_summary.mean_abs_dex",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -3494,13 +3494,13 @@
    "usedIn": [
     "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-benchmarks.md"
    ],
-   "formatted": "0.337",
-   "value": "0.3372564524854977",
+   "formatted": "0.307",
+   "value": "0.3066473421111325",
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.cohort_summary.median_abs_dex",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -3515,8 +3515,8 @@
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.k3_mirror_doublet.B_eff_3H",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -3526,13 +3526,13 @@
    "usedIn": [
     "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-benchmarks.md"
    ],
-   "formatted": "9.49",
-   "value": "9.49323270679",
+   "formatted": "119",
+   "value": "118.986465414",
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.nuclide_halflives.137Cs.rel_pct",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -3542,13 +3542,13 @@
    "usedIn": [
     "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-benchmarks.md"
    ],
-   "formatted": "1.0391 \\times 10^{9}",
-   "value": "1039090778.3874681986240174517928621612050729175092",
+   "formatted": "2.0782 \\times 10^{9}",
+   "value": "2078181556.7749363972480349035857243224101458350184",
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.nuclide_halflives.137Cs.t_half_pred_s",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -3563,8 +3563,8 @@
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.nuclide_halflives.3H.rel_pct",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -3579,8 +3579,40 @@
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.nuclide_halflives.3H.t_half_pred_s",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
+   }
+  },
+  {
+   "key": "qou.computations.probes.fcc-gamow-teller-halflife-selection-probe.data.nuclide_halflives.60Co.rel_pct",
+   "reference": "qou.computations.probes.fcc-gamow-teller-halflife-selection-probe.data.nuclide_halflives.60Co.rel_pct | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-benchmarks.md"
+   ],
+   "formatted": "-46.7",
+   "value": "-46.6514537201",
+   "provenance": {
+    "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
+    "path": "data.nuclide_halflives.60Co.rel_pct",
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
+   }
+  },
+  {
+   "key": "qou.computations.probes.fcc-gamow-teller-halflife-selection-probe.data.nuclide_halflives.60Co.t_half_pred_s",
+   "reference": "qou.computations.probes.fcc-gamow-teller-halflife-selection-probe.data.nuclide_halflives.60Co.t_half_pred_s | precision: 5 | scientific",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-benchmarks.md"
+   ],
+   "formatted": "8.8747 \\times 10^{7}",
+   "value": "88746763.151900998925672284027409927010099605616289",
+   "provenance": {
+    "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
+    "path": "data.nuclide_halflives.60Co.t_half_pred_s",
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -3595,8 +3627,8 @@
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.nuclide_halflives.90Sr.t_half_pred_s",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -3611,8 +3643,8 @@
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.superallowed_00.Ft_pred_s",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -3627,8 +3659,8 @@
    "provenance": {
     "file": "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
     "path": "data.superallowed_00.Ft_rel_pct",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "9a0dd3b9ca8c"
+    "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
+    "scriptHash": "e106cffd1311"
    }
   },
   {
@@ -5142,8 +5174,8 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "calibration_inputs.m_mu_over_e_str",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
+    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "9c29a9d259cd"
    }
   },
   {
@@ -5158,8 +5190,8 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "calibration_inputs.m_mu_over_e_str",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
+    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "9c29a9d259cd"
    }
   },
   {
@@ -5174,8 +5206,8 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "calibration_inputs.m_mu_over_e_str",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
+    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "9c29a9d259cd"
    }
   },
   {
@@ -5190,8 +5222,8 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "calibration_inputs.Vol_4_1_str",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
+    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "9c29a9d259cd"
    }
   },
   {
@@ -5201,8 +5233,8 @@
    "usedIn": [
     "folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.md",
     "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
-    "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.md",
-    "folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.md",
+    "folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.md",
+    "folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.md",
     "folio/quantum-observable-universe/observations/local-aether-q-comparison.md",
     "folio/quantum-observable-universe/observations/skein-mass-relation.md",
     "folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.md"
@@ -5212,8 +5244,8 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "calibration_inputs.Vol_4_1_str",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
+    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "9c29a9d259cd"
    }
   },
   {
@@ -5228,8 +5260,8 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "derived_50_digit.q",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
+    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "9c29a9d259cd"
    }
   },
   {
@@ -5244,8 +5276,8 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "derived_50_digit.q",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
+    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "9c29a9d259cd"
    }
   },
   {
@@ -5260,8 +5292,8 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "derived_50_digit.q",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
+    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "9c29a9d259cd"
    }
   },
   {
@@ -5276,8 +5308,8 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "derived_50_digit.q",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
+    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "9c29a9d259cd"
    }
   },
   {
@@ -5285,7 +5317,7 @@
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.abs_tr_M_beta_D | precision: 10",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation-table-data.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.md"
    ],
    "formatted": "0.1519683392",
    "value": "0.151968339204231607592665697751066141271240964655261151310301",
@@ -5301,7 +5333,7 @@
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.C_lambda_shell | precision: 10",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation-table-data.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.md"
    ],
    "formatted": "0.03748824145",
    "value": "0.0374882414474320101048710547827",
@@ -5317,7 +5349,7 @@
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.chi_lambda_on_beta_D | precision: 10",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation-table-data.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.md"
    ],
    "formatted": "0.3850286115",
    "value": "0.3850286115269139383819566521646909502942011013767451835827392627228462",
@@ -5333,7 +5365,7 @@
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.ratio_computed_over_benchmark",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation-table-data.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.md"
    ],
    "formatted": "0.0",
    "value": "0.0",
@@ -5349,7 +5381,7 @@
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_lambda_shell",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation-table-data.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.md"
    ],
    "formatted": "0.0",
    "value": "0.0",
@@ -5365,7 +5397,7 @@
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_target_benchmark_BoverAmp | precision: 4",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation-table-data.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.md"
    ],
    "formatted": "0.001185",
    "value": "0.001185459007605897809808412559293749384357619706117276953731883747738008",
@@ -5381,7 +5413,7 @@
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_target_computed",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation-table-data.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.md"
    ],
    "formatted": "0.0",
    "value": "0.0",
@@ -6845,12 +6877,12 @@
     "folio/quantum-observable-universe/information-theory/vdw-pskew-isolation-interpretation.md"
    ],
    "formatted": "1.0219",
-   "value": "1.0218531042662609947010096678386941548841069803568",
+   "value": "1.02185310426626099470100966783869415488410698035675305451798",
    "provenance": {
     "file": "computations/vdw-pskew-sinh-probe.witness.json",
     "path": "data.cosh_2lambda",
-    "commitSha": "8fc423a79a855b1728b7f6ee83414756a3163a61",
-    "scriptHash": "4a921f292d3f"
+    "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+    "scriptHash": "f5870801683b"
    }
   },
   {
@@ -6861,12 +6893,12 @@
     "folio/quantum-observable-universe/information-theory/vdw-pskew-isolation-interpretation.md"
    ],
    "formatted": "0.10624",
-   "value": "0.10623563984809279089214198716055189439937583839845",
+   "value": "0.106235639848092790892141987160551894399375838398455711118223",
    "provenance": {
     "file": "computations/vdw-pskew-sinh-probe.witness.json",
     "path": "data.vdw_bar_odd_residual",
-    "commitSha": "8fc423a79a855b1728b7f6ee83414756a3163a61",
-    "scriptHash": "4a921f292d3f"
+    "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+    "scriptHash": "f5870801683b"
    }
   }
  ]

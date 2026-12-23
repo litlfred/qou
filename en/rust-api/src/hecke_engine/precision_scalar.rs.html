@@ -54,8 +54,8 @@
 <a href=#52 id=52 data-nosnippet>52</a>    /// requested precision (≥ this scalar's source precision).
 <a href=#53 id=53 data-nosnippet>53</a>    /// Adds 8 buffer bits for safe rounding.
 <a href=#54 id=54 data-nosnippet>54</a>    </span><span class="kw">pub fn </span>to_rug(<span class="kw-2">&amp;</span><span class="self">self</span>, dps: u32) -&gt; rug::Float {
-<a href=#55 id=55 data-nosnippet>55</a>        <span class="comment">// bits = ceil(dps · log₂(10)) + 8 buffer
-<a href=#56 id=56 data-nosnippet>56</a>        </span><span class="kw">let </span>bits = (dps <span class="kw">as </span>f64 * std::f64::consts::LOG2_10 + <span class="number">8.0</span>).ceil() <span class="kw">as </span>u32;
+<a href=#55 id=55 data-nosnippet>55</a>        <span class="comment">// bits = ceil(dps · log₂(10)) + 8 buffer (3.32193 &gt; log₂(10) ≈ 3.32192809...)
+<a href=#56 id=56 data-nosnippet>56</a>        </span><span class="kw">let </span>bits = ((dps <span class="kw">as </span>u64 * <span class="number">332_193 </span>+ <span class="number">99_999</span>) / <span class="number">100_000 </span>+ <span class="number">8</span>) <span class="kw">as </span>u32;
 <a href=#57 id=57 data-nosnippet>57</a>        rug::Float::parse(<span class="kw-2">&amp;</span><span class="self">self</span>.value)
 <a href=#58 id=58 data-nosnippet>58</a>            .map(|p| rug::Float::with_val(bits, p))
 <a href=#59 id=59 data-nosnippet>59</a>            .unwrap_or_else(|e| {
@@ -121,34 +121,38 @@
 <a href=#119 id=119 data-nosnippet>119</a>
 <a href=#120 id=120 data-nosnippet>120</a>    <span class="attr">#[test]
 <a href=#121 id=121 data-nosnippet>121</a>    </span><span class="kw">fn </span>from_f64_records_16_dps() {
-<a href=#122 id=122 data-nosnippet>122</a>        <span class="kw">let </span>ps = PrecisionScalar::from_f64(<span class="number">1.10997859555418057</span>);
-<a href=#123 id=123 data-nosnippet>123</a>        <span class="macro">assert_eq!</span>(ps.dps, <span class="number">16</span>);
-<a href=#124 id=124 data-nosnippet>124</a>        <span class="macro">assert!</span>(ps.value.starts_with(<span class="string">"1.1099785955541805"</span>));
-<a href=#125 id=125 data-nosnippet>125</a>    }
-<a href=#126 id=126 data-nosnippet>126</a>
-<a href=#127 id=127 data-nosnippet>127</a>    <span class="attr">#[test]
-<a href=#128 id=128 data-nosnippet>128</a>    </span><span class="kw">fn </span>lossy_f64_is_an_escape_hatch() {
-<a href=#129 id=129 data-nosnippet>129</a>        <span class="kw">let </span>ps = PrecisionScalar {
-<a href=#130 id=130 data-nosnippet>130</a>            value: <span class="string">"1.10997859555418057"</span>.to_string(),
-<a href=#131 id=131 data-nosnippet>131</a>            dps: <span class="number">50</span>,
-<a href=#132 id=132 data-nosnippet>132</a>        };
-<a href=#133 id=133 data-nosnippet>133</a>        <span class="kw">let </span>f = ps.to_f64_lossy();
-<a href=#134 id=134 data-nosnippet>134</a>        <span class="comment">// f64 can carry ~16 sig figs, dps=50 gets truncated
-<a href=#135 id=135 data-nosnippet>135</a>        </span><span class="macro">assert!</span>((f - <span class="number">1.10997859555418057f64</span>).abs() &lt; <span class="number">1e-15</span>);
-<a href=#136 id=136 data-nosnippet>136</a>    }
-<a href=#137 id=137 data-nosnippet>137</a>
-<a href=#138 id=138 data-nosnippet>138</a>    <span class="attr">#[test]
-<a href=#139 id=139 data-nosnippet>139</a>    </span><span class="kw">fn </span>serde_round_trip() {
-<a href=#140 id=140 data-nosnippet>140</a>        <span class="kw">let </span>ps = PrecisionScalar {
-<a href=#141 id=141 data-nosnippet>141</a>            value: <span class="string">"1.10997859555418057528"</span>.to_string(),
-<a href=#142 id=142 data-nosnippet>142</a>            dps: <span class="number">20</span>,
-<a href=#143 id=143 data-nosnippet>143</a>        };
-<a href=#144 id=144 data-nosnippet>144</a>        <span class="kw">let </span>json = serde_json::to_string(<span class="kw-2">&amp;</span>ps).unwrap();
-<a href=#145 id=145 data-nosnippet>145</a>        <span class="macro">assert!</span>(json.contains(<span class="string">"\"value\""</span>));
-<a href=#146 id=146 data-nosnippet>146</a>        <span class="macro">assert!</span>(json.contains(<span class="string">"\"dps\""</span>));
-<a href=#147 id=147 data-nosnippet>147</a>        <span class="macro">assert!</span>(json.contains(<span class="string">"20"</span>));
-<a href=#148 id=148 data-nosnippet>148</a>        <span class="kw">let </span>back: PrecisionScalar = serde_json::from_str(<span class="kw-2">&amp;</span>json).unwrap();
-<a href=#149 id=149 data-nosnippet>149</a>        <span class="macro">assert_eq!</span>(back, ps);
-<a href=#150 id=150 data-nosnippet>150</a>    }
-<a href=#151 id=151 data-nosnippet>151</a>}
+<a href=#122 id=122 data-nosnippet>122</a>        <span class="kw">let </span>sample = <span class="string">"1.10997859555418057"</span>.parse().unwrap();
+<a href=#123 id=123 data-nosnippet>123</a>        <span class="kw">let </span>ps = PrecisionScalar::from_f64(sample);
+<a href=#124 id=124 data-nosnippet>124</a>        <span class="macro">assert_eq!</span>(ps.dps, <span class="number">16</span>);
+<a href=#125 id=125 data-nosnippet>125</a>        <span class="macro">assert!</span>(ps.value.starts_with(<span class="string">"1.1099785955541805"</span>));
+<a href=#126 id=126 data-nosnippet>126</a>    }
+<a href=#127 id=127 data-nosnippet>127</a>
+<a href=#128 id=128 data-nosnippet>128</a>    <span class="attr">#[test]
+<a href=#129 id=129 data-nosnippet>129</a>    </span><span class="kw">fn </span>lossy_f64_is_an_escape_hatch() {
+<a href=#130 id=130 data-nosnippet>130</a>        <span class="kw">let </span>ps = PrecisionScalar {
+<a href=#131 id=131 data-nosnippet>131</a>            value: <span class="string">"1.10997859555418057"</span>.to_string(),
+<a href=#132 id=132 data-nosnippet>132</a>            dps: <span class="number">50</span>,
+<a href=#133 id=133 data-nosnippet>133</a>        };
+<a href=#134 id=134 data-nosnippet>134</a>        <span class="kw">let </span>f = ps.to_f64_lossy();
+<a href=#135 id=135 data-nosnippet>135</a>        <span class="kw">let </span>expected = rug::Float::with_val(<span class="number">180</span>, rug::Float::parse(<span class="kw-2">&amp;</span>ps.value).unwrap());
+<a href=#136 id=136 data-nosnippet>136</a>        <span class="kw">let </span>diff = rug::Float::with_val(<span class="number">180</span>, rug::Float::with_val(<span class="number">180</span>, f) - <span class="kw-2">&amp;</span>expected).abs();
+<a href=#137 id=137 data-nosnippet>137</a>        <span class="kw">let </span>tol = rug::Float::with_val(<span class="number">180</span>, rug::Float::parse(<span class="string">"1e-15"</span>).unwrap());
+<a href=#138 id=138 data-nosnippet>138</a>        <span class="comment">// f64 can carry ~16 sig figs, dps=50 gets truncated
+<a href=#139 id=139 data-nosnippet>139</a>        </span><span class="macro">assert!</span>(diff &lt; tol);
+<a href=#140 id=140 data-nosnippet>140</a>    }
+<a href=#141 id=141 data-nosnippet>141</a>
+<a href=#142 id=142 data-nosnippet>142</a>    <span class="attr">#[test]
+<a href=#143 id=143 data-nosnippet>143</a>    </span><span class="kw">fn </span>serde_round_trip() {
+<a href=#144 id=144 data-nosnippet>144</a>        <span class="kw">let </span>ps = PrecisionScalar {
+<a href=#145 id=145 data-nosnippet>145</a>            value: <span class="string">"1.10997859555418057528"</span>.to_string(),
+<a href=#146 id=146 data-nosnippet>146</a>            dps: <span class="number">20</span>,
+<a href=#147 id=147 data-nosnippet>147</a>        };
+<a href=#148 id=148 data-nosnippet>148</a>        <span class="kw">let </span>json = serde_json::to_string(<span class="kw-2">&amp;</span>ps).unwrap();
+<a href=#149 id=149 data-nosnippet>149</a>        <span class="macro">assert!</span>(json.contains(<span class="string">"\"value\""</span>));
+<a href=#150 id=150 data-nosnippet>150</a>        <span class="macro">assert!</span>(json.contains(<span class="string">"\"dps\""</span>));
+<a href=#151 id=151 data-nosnippet>151</a>        <span class="macro">assert!</span>(json.contains(<span class="string">"20"</span>));
+<a href=#152 id=152 data-nosnippet>152</a>        <span class="kw">let </span>back: PrecisionScalar = serde_json::from_str(<span class="kw-2">&amp;</span>json).unwrap();
+<a href=#153 id=153 data-nosnippet>153</a>        <span class="macro">assert_eq!</span>(back, ps);
+<a href=#154 id=154 data-nosnippet>154</a>    }
+<a href=#155 id=155 data-nosnippet>155</a>}
 </code></pre></div></section></main></body></html>

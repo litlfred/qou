@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:graded-hecke-energy-degree-bound</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-graded-hecke-energy-degree-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:graded-hecke-energy-degree-bound",
+  "kind": "proof",
+  "title": "Proof that $P_K(q)$ has at most as many nonzero grades as its module has degrees of generators",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-graded-hecke-energy-degree-bound",
+    "papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr"
+  ],
+  "text": "graded-hecke-energy-truncation-bound-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-graded-hecke-energy-degree-bound/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:graded-hecke-energy-degree-bound</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-graded-hecke-energy-degree-bound</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:graded-hecke-energy-degree-bound">en/quantum-observable-universe/#prf:graded-hecke-energy-degree-bound</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that <code class="language-math math-inline">P_K(q)</code> has at most as many nonzero grades as its module has degrees of generators.</strong> The grading of <code class="language-math math-inline">\mathfrak{M}_K</code> is preserved by the whole algebra, not only by its part of degree <code class="language-math math-inline">0</code>, because the algebra has no other part. This is what makes the bound so strong.</p>
+<p><em>The pieces are submodules.</em> The generators of <code class="language-math math-inline">\mathcal{R}_{c(\lambda)}</code> are the <code class="language-math math-inline">e(\boldsymbol{i})</code>, of degree <code class="language-math math-inline">0</code>, the dots, of degree <code class="language-math math-inline">2</code>, and the crossings <code class="language-math math-inline">\psi_r e(\boldsymbol{i})</code>, of degree <code class="language-math math-inline">0</code>, <code class="language-math math-inline">1</code> or <code class="language-math math-inline">-2</code>. By <a href="../../../../../en/quantum-observable-universe/#thm:hecke-level-one-klr">the level-one theorem</a> every generator of nonzero degree is <code class="language-math math-inline">0</code>. So each homogeneous piece <code class="language-math math-inline">(\mathfrak{M}_K)_d</code> is carried to itself by all generators, and is a submodule.</p>
+<p><em>Degrees come from generators.</em> Let <code class="language-math math-inline">S</code> be a set of homogeneous generators and <code class="language-math math-inline">D</code> the set of their degrees. The sum of the pieces of degree in <code class="language-math math-inline">D</code> is a submodule and contains <code class="language-math math-inline">S</code>, so it is everything. The sum of all pieces is direct, so <code class="language-math math-inline">(\mathfrak{M}_K)_d = 0</code> for <code class="language-math math-inline">d \notin D</code>.</p>
+<p><em>Indecomposable modules.</em> If the piece of degree <code class="language-math math-inline">c</code> is nonzero, then <code class="language-math math-inline">\mathfrak{M}_K</code> is the direct sum of the submodules <code class="language-math math-inline">(\mathfrak{M}_K)_c</code> and <code class="language-math math-inline">\bigoplus_{d \neq c} (\mathfrak{M}_K)_d</code>. For an indecomposable module the second is <code class="language-math math-inline">0</code>.</p>
+<p><em>Homomorphisms.</em> A homomorphism <code class="language-math math-inline">P_d \to \mathfrak{M}_K</code> sends the generators of <code class="language-math math-inline">P_d</code> to <code class="language-math math-inline">(\mathfrak{M}_K)_d</code>. If this piece is <code class="language-math math-inline">0</code>, so is the homomorphism, and the term of degree <code class="language-math math-inline">d</code> in <code class="language-math math-inline">P_K(q)</code> vanishes. So the nonzero terms are among the degrees that occur in <code class="language-math math-inline">\mathfrak{M}_K</code>, which proves both bounds.</p>
+<p><em>Every finite set of degrees occurs.</em> For a finite set <code class="language-math math-inline">D</code> of integers take one copy of the algebra <code class="language-math math-inline">\mathcal{R}_{c(\lambda)}</code> in each degree <code class="language-math math-inline">d \in D</code>. The generators act within each copy and those of nonzero degree act by <code class="language-math math-inline">0</code>, so this is a graded module, and its nonzero degrees are exactly <code class="language-math math-inline">D</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-simulator" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/graded-hecke-energy-truncation-bound-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/graded-hecke-energy-truncation-bound-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:graded-hecke-energy-degree-bound</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that $P_K(q)$ has at most as many nonzero grades as its module has degrees of generators</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-graded-hecke-energy-degree-bound</li><li>papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr</li></ul></dd>
+<dt>text</dt><dd>graded-hecke-energy-truncation-bound-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

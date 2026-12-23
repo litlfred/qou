@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-probes-full-twist-root-of-unity-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-full-twist-root-of-unity-probe",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/probes/full_twist_root_of_unity_probe.py`, which writes `computations/full-twist-delta-n2-verification.witness.json`, `computations/probes/full-twist-root-of-unity-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/categorical-neutrality-saturated-shells.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce full-twist-root-of-unity-probe.witness.json",
+      "description": "Run the computation `computations/probes/full_twist_root_of_unity_probe.py`, which writes `computations/probes/full-twist-root-of-unity-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/categorical-neutrality-saturated-shells.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,11 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "full-twist-delta-n2-verification",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/full-twist-delta-n2-verification.witness.json`, a computation-witness node."
-          },
           {
             "name": "full-twist-root-of-unity-probe",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

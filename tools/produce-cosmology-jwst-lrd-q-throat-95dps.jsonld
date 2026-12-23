@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-cosmology-jwst-lrd-q-throat-95dps",
       "title": "Produce jwst-lrd-q-throat.witness.json",
-      "description": "Run the computation `computations/cosmology/jwst_lrd_q_throat_95dps.py`, which writes `computations/cosmology/jwst-lrd-q-throat.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift-comparison.ts`, `folio/quantum-observable-universe/gravity-spacetime/gabriels-horn-differential-redshift.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/cosmology/jwst_lrd_q_throat_95dps.py`, which writes `computations/cosmology/jwst-lrd-q-throat.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/gravity-spacetime/gabriels-horn-differential-redshift.ts`, `folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

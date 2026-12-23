@@ -17,14 +17,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 218
+      "line": 217
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi",
      "description": {
       "layer": "L2",
-      "text": "**KOY Thm 5 (γ = Φ)**, as a named hypothesis: the PBW transition matrix `γ` between two\nreduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated\nindex identification `ι`. The `A₂` instance (with `ι` = reversal of the second datum, `q ↦ q⁻¹`\nand root vectors rescaled by `−q`) is checked for all weights `≤ 6` in\n`computations/probes/ko_3d_r/a2_pbw_transition_q0.py`."
+      "text": "**KOY Thm 5 (γ = Φ)**, the statement: the PBW transition matrix `γ` between two\nreduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated\nindex identification `ι`. The `A₂` instance, with `Φ` given by (2.20), is proved in\n`QuantumR.koy_gamma_eq_phi`."
      },
      "usedBy": []
     }
@@ -114,7 +114,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }

@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-probes-collision-height-collision-height-cut-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-collision-height-collision-height-cut-probe",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/probes/collision_height/collision_height_cut_probe.py`, which writes `computations/probes/collision_height/collision-chain-cut-probe.witness.json`, `computations/probes/collision_height/collision-height-cut-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/collision-height-sdp-certificate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce collision-height-cut-probe.witness.json",
+      "description": "Run the computation `computations/probes/collision_height/collision_height_cut_probe.py`, which writes `computations/probes/collision_height/collision-height-cut-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/collision-height-sdp-certificate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,11 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "collision-chain-cut-probe",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/collision_height/collision-chain-cut-probe.witness.json`, a computation-witness node."
-          },
           {
             "name": "collision-height-cut-probe",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

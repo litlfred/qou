@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-qbeta-symbolic-chain-alpha-b",
       "title": "Produce qbeta-symbolic-chain-alpha-b.witness.json",
-      "description": "Run the computation `computations/qbeta/qbeta_symbolic_chain_alpha_b.py`, which writes `computations/qbeta/qbeta-symbolic-chain-alpha-b.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/q-beta-c-2-eq-neg-one-structural.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qbeta/qbeta_symbolic_chain_alpha_b.py`, which writes `computations/qbeta/qbeta-symbolic-chain-alpha-b.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-2-eq-neg-one-structural.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/borho-macpherson1983",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Partial resolutions of nilpotent varieties",
+  "dcterms:creator": [
+    "Borho, Walter",
+    "MacPherson, Robert"
+  ],
+  "dcterms:issued": "1983",
+  "dcterms:isPartOf": "Astérisque",
+  "bibo:volume": "101-102",
+  "bibo:pages": "23-74",
+  "dcterms:identifier": "https://www.numdam.org/item/AST_1983__101-102__23_0"
+}

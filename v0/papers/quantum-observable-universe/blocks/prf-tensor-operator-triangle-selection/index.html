@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:tensor-operator-triangle-selection</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tensor-operator-triangle-selection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tensor-operator-triangle-selection",
+  "kind": "proof",
+  "title": "Proof of the weight bound for irreducible images of tensor products and of the triangle selection rule",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tensor-operator-triangle-selection"
+  ],
+  "leanRef": "qou:IsSl2Triple.abs_sub_le_of_tensor",
+  "text": "tensor-operator-triangle-selection-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-tensor-operator-triangle-selection/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:tensor-operator-triangle-selection</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-tensor-operator-triangle-selection</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:tensor-operator-triangle-selection">en/quantum-observable-universe/#prf:tensor-operator-triangle-selection</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the weight bound for irreducible images of tensor products and of the triangle selection rule.</strong> <em>Item 1.</em> The idea is that <code class="language-math math-inline">x</code> acts on a pure tensor by the Leibniz rule, so eigenvectors multiply into eigenvectors with added eigenvalues, and an irreducible target sees nothing else. Write <code class="language-math math-inline">f</code>, <code class="language-math math-inline">g</code>, <code class="language-math math-inline">k</code> for the actions of <code class="language-math math-inline">x</code> on <code class="language-math math-inline">M</code>, <code class="language-math math-inline">N</code>, <code class="language-math math-inline">W</code>. Since <code class="language-math math-inline">\varphi</code> is a map of <code class="language-math math-inline">L</code>-modules, <code class="language-math math-inline">\varphi(f m \otimes n + m \otimes g n) = k\,\varphi(m \otimes n)</code>. If <code class="language-math math-inline">m</code> and <code class="language-math math-inline">n</code> are eigenvectors with eigenvalues <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code>, then <code class="language-math math-inline">\varphi(m \otimes n)</code> is an eigenvector of <code class="language-math math-inline">k</code> with eigenvalue <code class="language-math math-inline">s + t</code>, or zero. Because <code class="language-math math-inline">M</code> and <code class="language-math math-inline">N</code> are spanned by their eigenvectors, <code class="language-math math-inline">M \otimes_R N</code> is spanned by such pure tensors, so the image of <code class="language-math math-inline">\varphi</code> lies in the sum of the eigenspaces of <code class="language-math math-inline">k</code> for the eigenvalues <code class="language-math math-inline">s + t</code>. The image is a nonzero <code class="language-math math-inline">L</code>-submodule of the irreducible <code class="language-math math-inline">W</code>, hence all of <code class="language-math math-inline">W</code>. Now let <code class="language-math math-inline">w \ne 0</code> satisfy <code class="language-math math-inline">k w = \mu w</code>. Write <code class="language-math math-inline">w</code> as a finite sum of eigenvectors <code class="language-math math-inline">w_\nu</code> of <code class="language-math math-inline">k</code> with eigenvalues <code class="language-math math-inline">\nu</code> in the finite set <code class="language-math math-inline">S + T</code>. Eigenvectors for distinct eigenvalues are linearly independent when nonzero scalars act injectively, so comparing <code class="language-math math-inline">k w = \mu w</code> with <code class="language-math math-inline">\sum \nu w_\nu</code> forces <code class="language-math math-inline">w_\nu = 0</code> for every <code class="language-math math-inline">\nu \ne \mu</code>. Since <code class="language-math math-inline">w \ne 0</code>, some <code class="language-math math-inline">w_\nu</code> is nonzero, and then <code class="language-math math-inline">\mu = \nu = s + t</code>. The bound follows from <code class="language-math math-inline">s \le \lvert s \rvert \le a</code> and <code class="language-math math-inline">t \le \lvert t \rvert \le b</code>.</p>
+<p><em>Item 2.</em> Apply the bound of item 1 twice. The map <code class="language-math math-inline">A \otimes_R B \to C</code> and the eigenvector of <code class="language-math math-inline">x</code> in <code class="language-math math-inline">C</code> with eigenvalue <code class="language-math math-inline">c</code> give <code class="language-math math-inline">c \le a + b</code>. The map <code class="language-math math-inline">A \otimes_R C \to B</code> and the eigenvector in <code class="language-math math-inline">B</code> with eigenvalue <code class="language-math math-inline">b</code> give <code class="language-math math-inline">b \le a + c</code>. Together these say <code class="language-math math-inline">-a \le b - c \le a</code>, which is <code class="language-math math-inline">\lvert b - c \rvert \le a</code>. The two maps are needed: a single map <code class="language-math math-inline">V_k \otimes V_j \to V_{j'}</code> bounds <code class="language-math math-inline">j'</code> from above by <code class="language-math math-inline">j + k</code> but says nothing about how small <code class="language-math math-inline">j'</code> can be.</p>
+<p><em>Item 3.</em> Write <code class="language-math math-inline">\psi_i = f^i m</code> for the primitive vector <code class="language-math math-inline">m</code> of weight <code class="language-math math-inline">\mu</code>. Bracketing with <code class="language-math math-inline">h</code> lowers the weight by <code class="language-math math-inline">2</code> at each step, <code class="language-math math-inline">h\,\psi_i = (\mu - 2i)\,\psi_i</code>, and bracketing with <code class="language-math math-inline">e</code> steps back, <code class="language-math math-inline">e\,\psi_{i+1} = (i+1)(\mu - i)\,\psi_i</code>. These vectors have distinct eigenvalues, so the nonzero ones are linearly independent (nonzero scalars act injectively), and since <code class="language-math math-inline">V</code> is Noetherian it has no infinite independent family, which forces some <code class="language-math math-inline">\psi_{i+1} = 0</code> with <code class="language-math math-inline">\psi_i \ne 0</code>. Then <code class="language-math math-inline">0 = e\,\psi_{i+1} = (i+1)(\mu - i)\,\psi_i</code> gives <code class="language-math math-inline">\mu = i</code>, a natural number <code class="language-math math-inline">n</code>, and the same recursion shows <code class="language-math math-inline">\psi_0, \dots, \psi_n</code> are nonzero while <code class="language-math math-inline">\psi_{n+1} = 0</code>. Their span <code class="language-math math-inline">U</code> is closed under <code class="language-math math-inline">h</code>, <code class="language-math math-inline">e</code> and <code class="language-math math-inline">f</code> by the three formulas, hence under all of <code class="language-math math-inline">L</code>, which these span. Since <code class="language-math math-inline">U</code> contains <code class="language-math math-inline">m \ne 0</code> and <code class="language-math math-inline">V</code> is irreducible, <code class="language-math math-inline">U = V</code>. Each <code class="language-math math-inline">\psi_i</code> is an <code class="language-math math-inline">h</code>-eigenvector of eigenvalue <code class="language-math math-inline">n - 2i</code>, so <code class="language-math math-inline">V</code> is the sum of these eigenspaces, and <code class="language-math math-inline">\lvert n - 2i \rvert \le n</code> for <code class="language-math math-inline">0 \le i \le n</code>. The modules <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code>, <code class="language-math math-inline">C</code> therefore satisfy the hypotheses of item 2 with bounds <code class="language-math math-inline">a</code>, <code class="language-math math-inline">b</code>, <code class="language-math math-inline">c</code>, and with their primitive vectors as the eigenvectors of eigenvalues <code class="language-math math-inline">b</code> and <code class="language-math math-inline">c</code>, which gives <code class="language-math math-inline">\lvert b - c \rvert \le a</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/tensor-operator-triangle-selection-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/tensor-operator-triangle-selection-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:tensor-operator-triangle-selection</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the weight bound for irreducible images of tensor products and of the triangle selection rule</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-tensor-operator-triangle-selection</dd>
+<dt>leanRef</dt><dd>qou:IsSl2Triple.abs_sub_le_of_tensor</dd>
+<dt>text</dt><dd>tensor-operator-triangle-selection-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

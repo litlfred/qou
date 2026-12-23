@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kdt6",
+  "dcterms:title": "Prove knot detection in full, and replace cited steps in four Hecke-algebra proofs (#17987)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T04:26:00Z",
+  "dcterms:modified": "2026-12-23T04:26:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kdt6--knot-detection-in-full-and-four-cited-steps.md"
+  },
+  "dcterms:description": "Issue #17987, branch `claude/knotted-closure-detection`, on top of `claude/fourier-and-pieri` (qou-npf5).\n\n`prop:knot-eigenbasis-detection`: `knot_eigenbasis_detection` covers the whole statement; the closures are shown not to be the unknot by the Jones polynomial at q = 2. Cited steps replaced in the proofs of `thm:jones-markov-trace` (Temperley-Lieb dimension), `thm:hecke-radical-is-tl-kernel`, `prop:knot-factor-spectral-form` (its last claim now names the hypothesis on q), `prop:frobenius-lepton-meson-bridge`.\n\n## Left over\n\n- `thm:murphy-basis`: the narrative proof still cites Mathas for the Garnir relation (Lemmas 3.12, 3.13) and Lemma 3.9; the Lean proves both.\n- `prop:markov-trace-recursive-reducer` and `prop:markov-trace-hecke-functional`: the existence of Ocneanu's trace for every z is cited; the Lean has `ocneanuTraceFamily` and a direct descent.\n\n## Done when\n\nThe pull request is merged (needs the owner's card)."
+}

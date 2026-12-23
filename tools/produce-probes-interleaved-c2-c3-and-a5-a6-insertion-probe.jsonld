@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-interleaved-c2-c3-and-a5-a6-insertion-probe",
       "title": "Produce interleaved-c2-c3-and-a5-a6-insertion-probe.witness.json",
-      "description": "Run the computation `computations/probes/interleaved_c2_c3_and_a5_a6_insertion_probe.py`, which writes `computations/probes/interleaved-c2-c3-and-a5-a6-insertion-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/diagonal-insertion-cycle-factorization-convergence.ts`, `folio/quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/interleaved_c2_c3_and_a5_a6_insertion_probe.py`, which writes `computations/probes/interleaved-c2-c3-and-a5-a6-insertion-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/diagonal-insertion-cycle-factorization-convergence.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/diagonal-insertion-trace-expansion.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

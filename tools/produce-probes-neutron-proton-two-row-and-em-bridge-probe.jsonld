@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-neutron-proton-two-row-and-em-bridge-probe",
       "title": "Produce neutron-proton-two-row-and-em-bridge-probe.witness.json",
-      "description": "Run the computation `computations/probes/neutron_proton_two_row_and_em_bridge_probe.py`, which writes `computations/probes/neutron-proton-two-row-and-em-bridge-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/neutron-proton-cottingham-kms-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/neutron_proton_two_row_and_em_bridge_probe.py`, which writes `computations/probes/neutron-proton-two-row-and-em-bridge-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.ts`, `folio/quantum-observable-universe/observations/neutron-proton-cottingham-kms-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

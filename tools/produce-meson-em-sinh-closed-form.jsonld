@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-meson-em-sinh-closed-form",
       "title": "Produce meson-em-sinh-closed-form.witness.json",
-      "description": "Run the computation `computations/meson_em_sinh_closed_form.py`, which writes `computations/meson-em-sinh-closed-form.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/braids-and-knots/meson-em-sinh-closed-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/meson_em_sinh_closed_form.py`, which writes `computations/meson-em-sinh-closed-form.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/braids-and-knots/meson-em-sinh-closed-form.ts`, `folio/quantum-observable-universe/knots-particles-confinement/meson-em-sinh-ratio-reading.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

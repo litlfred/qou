@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-master-atlas-jacobian-80dps.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-master-atlas-jacobian-80dps",
-      "title": "Produce 4 witnesses",
-      "description": "Run the computation `computations/master_atlas_jacobian_80dps.py`, which writes `computations/codata-masses.witness.json`, `computations/master-atlas-80dps.witness.json`, `computations/per-observable-100x-status.witness.json`, `computations/q-pinning-50-digit.witness.json`. Wired from 10 content block(s): `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-calibration-jacobian.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-decays.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-hadrons.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-molecules.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-nuclides-summary.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-particles.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table-table1-data.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table-table2-data.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table-table3-data.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce master-atlas-80dps.witness.json",
+      "description": "Run the computation `computations/master_atlas_jacobian_80dps.py`, which writes `computations/master-atlas-80dps.witness.json`. Wired from 10 content block(s): `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-calibration-jacobian.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-decays.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-hadrons.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-molecules.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-nuclides-summary.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-particles.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table-table1-data.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table-table2-data.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table-table3-data.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -378,24 +378,9 @@
         "inputs": [],
         "outputs": [
           {
-            "name": "codata-masses",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/codata-masses.witness.json`, a computation-witness node."
-          },
-          {
             "name": "master-atlas-80dps",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/master-atlas-80dps.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "per-observable-100x-status",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/per-observable-100x-status.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "q-pinning-50-digit",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/q-pinning-50-digit.witness.json`, a computation-witness node."
           }
         ]
       },

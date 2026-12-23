@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-markov-markov-substrate-realizer.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-markov-markov-substrate-realizer",
-      "title": "Produce 4 witnesses",
-      "description": "Run the computation `computations/markov/markov_substrate_realizer.py`, which writes `computations/d-from-scratch.witness.json`, `computations/habiro/habiro-interpolate-cross-validation.witness.json`, `computations/markov/markov-substrate-realization.witness.json`, `computations/proton-mass-codata-50dps.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/full-pole-structure-mass-trace.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce markov-substrate-realization.witness.json",
+      "description": "Run the computation `computations/markov/markov_substrate_realizer.py`, which writes `computations/markov/markov-substrate-realization.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/full-pole-structure-mass-trace.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -378,24 +378,9 @@
         "inputs": [],
         "outputs": [
           {
-            "name": "d-from-scratch",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/d-from-scratch.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "habiro-interpolate-cross-validation",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/habiro/habiro-interpolate-cross-validation.witness.json`, a computation-witness node."
-          },
-          {
             "name": "markov-substrate-realization",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/markov/markov-substrate-realization.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "proton-mass-codata-50dps",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/proton-mass-codata-50dps.witness.json`, a computation-witness node."
           }
         ]
       },

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-unified-2548-nuclide-topological-atlas-weld-probe",
       "title": "Produce unified-2548-nuclide-topological-atlas-weld.witness.json",
-      "description": "Run the computation `computations/nuclear/unified_2548_nuclide_topological_atlas_weld_probe.py`, which writes `computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/unified-2548-nuclide-topological-atlas-weld-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/unified_2548_nuclide_topological_atlas_weld_probe.py`, which writes `computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.ts`, `folio/quantum-observable-universe/observations/unified-2548-nuclide-topological-atlas-weld-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

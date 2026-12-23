@@ -644,7 +644,7 @@
 <a href=#642 id=642 data-nosnippet>642</a>            }
 <a href=#643 id=643 data-nosnippet>643</a>
 <a href=#644 id=644 data-nosnippet>644</a>            <span class="kw">let </span>mc = elem.max_coeff_log10();
-<a href=#645 id=645 data-nosnippet>645</a>            <span class="kw">let </span>mb = elem.mem_bytes() <span class="kw">as </span>f64 / <span class="number">1_048_576.0</span>;
+<a href=#645 id=645 data-nosnippet>645</a>            <span class="kw">let </span>mb = (elem.mem_bytes() + <span class="number">524_288</span>) / <span class="number">1_048_576</span>;
 <a href=#646 id=646 data-nosnippet>646</a>            <span class="kw">let </span>elapsed = t0.elapsed().as_secs_f64();
 <a href=#647 id=647 data-nosnippet>647</a>
 <a href=#648 id=648 data-nosnippet>648</a>            <span class="comment">// Always strip at strand boundary for A &gt; 9
@@ -663,10 +663,10 @@
 <a href=#661 id=661 data-nosnippet>661</a>                    }
 <a href=#662 id=662 data-nosnippet>662</a>                }
 <a href=#663 id=663 data-nosnippet>663</a>                <span class="kw">let </span>mc2 = elem.max_coeff_log10();
-<a href=#664 id=664 data-nosnippet>664</a>                <span class="macro">eprintln!</span>(<span class="string">"  strand {}/{}: {} → {} words, coeff~10^{:.0}→{:.0}, {:.0}MB, {:.1}s [{}s]"</span>,
+<a href=#664 id=664 data-nosnippet>664</a>                <span class="macro">eprintln!</span>(<span class="string">"  strand {}/{}: {} → {} words, coeff~10^{:.0}→{:.0}, {}MB, {:.1}s [{}s]"</span>,
 <a href=#665 id=665 data-nosnippet>665</a>                    k, a - <span class="number">1</span>, n_pre, elem.n_terms(), mc, mc2, mb, elapsed, total_mid_strips);
 <a href=#666 id=666 data-nosnippet>666</a>            } <span class="kw">else </span>{
-<a href=#667 id=667 data-nosnippet>667</a>                <span class="macro">eprintln!</span>(<span class="string">"  strand {}/{}: {} words, coeff~10^{:.0}, {:.0}MB, {:.1}s"</span>,
+<a href=#667 id=667 data-nosnippet>667</a>                <span class="macro">eprintln!</span>(<span class="string">"  strand {}/{}: {} words, coeff~10^{:.0}, {}MB, {:.1}s"</span>,
 <a href=#668 id=668 data-nosnippet>668</a>                    k, a - <span class="number">1</span>, elem.n_terms(), mc, mb, elapsed);
 <a href=#669 id=669 data-nosnippet>669</a>            }
 <a href=#670 id=670 data-nosnippet>670</a>        }

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dkt3",
+  "dcterms:title": "Drain the pre-transcription admits of the Drinfeld associator results",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T05:30:00Z",
+  "dcterms:modified": "2026-12-23T05:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-stm0/",
+    "dcterms:identifier": "qou-stm0",
+    "dcterms:title": "Strangulation: exact, constructive, ring-first — every strangler ratchet drains to zero"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dkt3--drain-the-t3-admits-of-the-drinfeld-associator-results.md"
+  },
+  "dcterms:description": "Requested by the thread \"Restate the Drinfeld associator laws\" (beans qou-tnz5, qou-kzjb, qou-3fdg; issue 12853). The 18 files below use modules, linear maps or tensor products, so `scripts/pre-transcription-audit.py` classifies them at T3. The admits are temporary (owner, 2026-12-19) and count only once litlfred approves them on the card.\n\nUnder `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/`:\n\n- `AssociatorLaws/StrandWordsCap.lean`\n- `HAdicDrinfeld/`: `ConjugacyAllLevels`, `FormCasimir`, `FormComparison`, `JimboComparison`, `LieCasimir`, `StrandReverse`, `VectorConjugacy`, `VectorKernel`, `VectorLevelTen`, `VectorLoop`, `VectorSpan`, `VectorWords`, `WeightForm`, `WeightWords`\n- `RationalAssociator/`: `FormalSeries`, `NilAssociator`, `NilOfAssociator`\n\nRoutes, to be tried in this order:\n\n1. `RationalAssociator/*`: replace spans of words by two-sided ideals and their powers, and `F2 ⊗ F2` by a ring with two commuting algebra maps, so that only `[CommRing k] [Ring E] [Algebra k E]` is used.\n2. The conjugacy argument (`VectorConjugacy`, `VectorKernel`, `VectorSpan`, `StrandWordsCap`): state it for two families in a `k`-algebra, and keep the tensor powers for the last step only.\n3. The files about the vector representation itself (`FormCasimir`, `FormComparison`, `LieCasimir`, `JimboComparison`, `WeightForm`, `WeightWords`, `VectorLoop`, `VectorWords`, `StrandReverse`, `ConjugacyAllLevels`, `VectorLevelTen`) speak about representations. If no categorical statement replaces them, ask litlfred whether they are a permanent T3 home, and say so here.\n\n## Done when\n\n`python3 scripts/pre-transcription-audit.py --check` runs with none of these files in `docs/audits/pre-transcription-baseline.json`, or litlfred has ruled which of them stay at T3."
+}

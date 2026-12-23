@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-probes-w6-inhomogeneous-lepton-resolvent-w6-inhomogeneous-lepton-resolvent-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-w6-inhomogeneous-lepton-resolvent-w6-inhomogeneous-lepton-resolvent-probe",
-      "title": "Produce 3 witnesses",
-      "description": "Run the computation `computations/probes/w6_inhomogeneous_lepton_resolvent/w6_inhomogeneous_lepton_resolvent_probe.py`, which writes `computations/per-observable-100x-status.witness.json`, `computations/probes/w10_continuum_ecat_intranuc_em/w10-continuum-ecat-intranuc-em.witness.json`, `computations/probes/w6_inhomogeneous_lepton_resolvent/w6-inhomogeneous-lepton-resolvent.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce w6-inhomogeneous-lepton-resolvent.witness.json",
+      "description": "Run the computation `computations/probes/w6_inhomogeneous_lepton_resolvent/w6_inhomogeneous_lepton_resolvent_probe.py`, which writes `computations/probes/w6_inhomogeneous_lepton_resolvent/w6-inhomogeneous-lepton-resolvent.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,16 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "per-observable-100x-status",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/per-observable-100x-status.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "w10-continuum-ecat-intranuc-em",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/w10_continuum_ecat_intranuc_em/w10-continuum-ecat-intranuc-em.witness.json`, a computation-witness node."
-          },
           {
             "name": "w6-inhomogeneous-lepton-resolvent",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

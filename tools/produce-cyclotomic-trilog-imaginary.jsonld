@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-cyclotomic-trilog-imaginary",
       "title": "Produce cyclotomic-trilog-imaginary.witness.json",
-      "description": "Run the computation `computations/cyclotomic_trilog_imaginary.py`, which writes `computations/cyclotomic-trilog-imaginary.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/cyclotomic-cl3-orbit-sum-general.ts`, `folio/quantum-observable-universe/mass-theory/cyclotomic-trilog-imaginary-closed-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/cyclotomic_trilog_imaginary.py`, which writes `computations/cyclotomic-trilog-imaginary.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-cl3-orbit-sum-general.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-trilog-imaginary-closed-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

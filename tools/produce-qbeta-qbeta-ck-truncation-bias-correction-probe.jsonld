@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-qbeta-ck-truncation-bias-correction-probe",
       "title": "Produce qbeta-ck-truncation-bias-correction-probe.witness.json",
-      "description": "Run the computation `computations/qbeta/qbeta_ck_truncation_bias_correction_probe.py`, which writes `computations/qbeta/qbeta-ck-truncation-bias-correction-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/q-beta-c-k-leading-bias-correction-identity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qbeta/qbeta_ck_truncation_bias_correction_probe.py`, which writes `computations/qbeta/qbeta-ck-truncation-bias-correction-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-k-leading-bias-correction-identity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

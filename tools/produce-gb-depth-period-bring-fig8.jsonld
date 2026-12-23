@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-gb-depth-period-bring-fig8",
       "title": "Produce gb-depth-period-bring-fig8.witness.json",
-      "description": "Run the computation `computations/gb_depth_period_bring_fig8.py`, which writes `computations/gb-depth-period-bring-fig8.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/bring-figure-eight-depth-2-witness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/gb_depth_period_bring_fig8.py`, which writes `computations/gb-depth-period-bring-fig8.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/bring-figure-eight-depth-2-witness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

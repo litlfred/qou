@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-operator-selection-lp-symbolic-qq",
       "title": "Produce operator-selection-lp-symbolic-qq.witness.json",
-      "description": "Run the computation `computations/operator_selection_lp_symbolic_qq.py`, which writes `computations/operator-selection-lp-symbolic-qq.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/operator-selection-lp.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/operator_selection_lp_symbolic_qq.py`, which writes `computations/operator-selection-lp-symbolic-qq.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

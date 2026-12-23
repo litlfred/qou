@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-hecke-hecke-crossed-module-q8",
       "title": "Produce hecke-crossed-module-q8.witness.json",
-      "description": "Run the computation `computations/hecke/hecke_crossed_module_q8.py`, which writes `computations/hecke/hecke-crossed-module-q8.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/crossed-module-euler-characteristic.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/hecke/hecke_crossed_module_q8.py`, which writes `computations/hecke/hecke-crossed-module-q8.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/crossed-module-euler-characteristic.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

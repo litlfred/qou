@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fg385zqd",
+  "dcterms:title": "Prove Fock–Goncharov Proposition 3.8: the quantum cluster space as a functor",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-23T04:12:43Z",
+  "dcterms:modified": "2026-12-23T04:12:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fg385zqd--prove-fockgoncharov-proposition-38-the-quantum-clu.md"
+  },
+  "dcterms:description": "Issue #17984. Fock–Goncharov, arXiv:math/0311245v7, Proposition 3.8: the quantum mutation maps give a functor from the special cluster modular groupoid to skew fields with involution and positive part.\n\nState 2026-12-23: proved in Lean on the local branch lane2-wave9 (bundle /mnt/project-files/lane2-bundle-2026-12-22/next-pr.bundle, files in /mnt/project-files/lane2-fg38-2026-12-23), `MathlibExt.Cluster.QuantumTorusField.quantumSpace`, no sorry, axioms propext, Classical.choice, Quot.sound. Any index set, any skew-symmetrizable matrix, any field with involution, any unit q with q* = q^-1.\n\n## Done when\n- [ ] The statements are read against the paper by another thread\n- [ ] The owner has answered a card\n- [ ] The pull request is merged"
+}

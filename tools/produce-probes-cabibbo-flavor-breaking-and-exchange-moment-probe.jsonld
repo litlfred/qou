@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-cabibbo-flavor-breaking-and-exchange-moment-probe",
       "title": "Produce cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json",
-      "description": "Run the computation `computations/probes/cabibbo_flavor_breaking_and_exchange_moment_probe.py`, which writes `computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment.ts`, `folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/cabibbo_flavor_breaking_and_exchange_moment_probe.py`, which writes `computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment.ts`, `folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-comparison.ts`, `folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

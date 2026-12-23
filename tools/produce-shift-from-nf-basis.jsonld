@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-shift-from-nf-basis",
       "title": "Produce shift-from-nf-basis.witness.json",
-      "description": "Run the computation `computations/shift_from_nf_basis.py`, which writes `computations/shift-from-nf-basis.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/confinement-nf-partial-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/shift_from_nf_basis.py`, which writes `computations/shift-from-nf-basis.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/confinement-nf-partial-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

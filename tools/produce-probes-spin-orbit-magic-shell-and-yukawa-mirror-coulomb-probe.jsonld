@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe",
       "title": "Produce spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json",
-      "description": "Run the computation `computations/probes/spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py`, which writes `computations/probes/spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py`, which writes `computations/probes/spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.ts`, `folio/quantum-observable-universe/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -139,10 +139,16 @@
    {
     "claim": "conway-sloane1997#theorem:2.6",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "2.6",
     "pages": "6-6",
-    "block": "thm-sec-012-01"
+    "block": "thm-sec-012-01",
+    "lean": [
+     {
+      "name": "wellCoordinated_of_finrank_le",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "conway-sloane1997#definition:2.8",
@@ -226,10 +232,52 @@
    {
     "claim": "conway-sloane1997#display:p2374-fcc",
     "kind": "display",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "p2374-fcc",
     "pages": "2374 (journal)",
-    "block": "dis-f12-p2374-fcc"
+    "block": "dis-f12-p2374-fcc",
+    "lean": [
+     {
+      "name": "fcc3G",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "fcc_shell",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "fcc_reciprocity",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "cub_count_all_unconditional",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "cuboctahedronEhrhart_holds",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "mem_ball_iff_mem_dilate",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "three_mul_card_ball_three",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "card_sphere_three",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "wellCoordinated_of_finrank_le",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "coordination_numbers_three",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "conway-sloane1997#equation:3.7",
@@ -259,28 +307,29 @@
   ],
   "tally": {
    "proved": 2,
-   "none": 13
+   "ingest-linked": 2,
+   "none": 11
   },
   "notListed": {
    "remark": 2
   },
   "citedBy": {
-   "files": 4,
+   "files": 6,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/MathlibExt"
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/observations"
     }
    ]
   }

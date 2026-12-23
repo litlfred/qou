@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-h2s-chirality-residue-s3-holonomy.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-h2s-chirality-residue-s3-holonomy",
-      "title": "Produce 3 witnesses",
-      "description": "Run the computation `computations/h2s_chirality_residue_s3_holonomy.py`, which writes `computations/h2s-bring-residual-mixing.witness.json`, `computations/h2s-chiral-residue-bar-antisymmetric.witness.json`, `computations/h2s-chirality-residue-s3-holonomy.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce h2s-chirality-residue-s3-holonomy.witness.json",
+      "description": "Run the computation `computations/h2s_chirality_residue_s3_holonomy.py`, which writes `computations/h2s-chirality-residue-s3-holonomy.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,16 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "h2s-bring-residual-mixing",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/h2s-bring-residual-mixing.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "h2s-chiral-residue-bar-antisymmetric",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/h2s-chiral-residue-bar-antisymmetric.witness.json`, a computation-witness node."
-          },
           {
             "name": "h2s-chirality-residue-s3-holonomy",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

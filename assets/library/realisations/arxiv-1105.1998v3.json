@@ -31,7 +31,7 @@
        "label": "rem:hahn-exton-connection-prior-art",
        "title": "Prior art: a connection formula for the Hahn--Exton $q$-Bessel function",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/hahn-exton-connection-prior-art.ts",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/hahn-exton-connection-prior-art.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#rem:hahn-exton-connection-prior-art"
       }
@@ -75,9 +75,9 @@
    "files": 1,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/mass-theory",
+     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }

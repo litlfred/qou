@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-alpha-alpha-shift-torus",
       "title": "Produce alpha-shift-torus.witness.json",
-      "description": "Run the computation `computations/alpha/alpha_shift_torus.py`, which writes `computations/alpha/alpha-shift-torus.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/alpha-shift-torus-knot.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/alpha/alpha_shift_torus.py`, which writes `computations/alpha/alpha-shift-torus.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/alpha-shift-torus-knot.ts`, `folio/quantum-observable-universe/predicted-spectra/alpha-em-shift-multiplicative-chain.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

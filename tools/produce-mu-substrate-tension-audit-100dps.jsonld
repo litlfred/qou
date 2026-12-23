@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-mu-substrate-tension-audit-100dps.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-mu-substrate-tension-audit-100dps",
-      "title": "Produce 5 witnesses",
-      "description": "Run the computation `computations/mu_substrate_tension_audit_100dps.py`, which writes `computations/deuteron-from-scratch-ledger.witness.json`, `computations/mu-substrate-tension-audit-100dps.witness.json`, `computations/per-observable-100x-status.witness.json`, `computations/probes/keystone-wlambda-vs-ylambda-projected-shift.witness.json`, `computations/q-pinning-50-digit.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts`, `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce mu-substrate-tension-audit-100dps.witness.json",
+      "description": "Run the computation `computations/mu_substrate_tension_audit_100dps.py`, which writes `computations/mu-substrate-tension-audit-100dps.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts`, `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -378,29 +378,9 @@
         "inputs": [],
         "outputs": [
           {
-            "name": "deuteron-from-scratch-ledger",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/deuteron-from-scratch-ledger.witness.json`, a computation-witness node."
-          },
-          {
             "name": "mu-substrate-tension-audit-100dps",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/mu-substrate-tension-audit-100dps.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "per-observable-100x-status",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/per-observable-100x-status.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "keystone-wlambda-vs-ylambda-projected-shift",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/keystone-wlambda-vs-ylambda-projected-shift.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "q-pinning-50-digit",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/q-pinning-50-digit.witness.json`, a computation-witness node."
           }
         ]
       },

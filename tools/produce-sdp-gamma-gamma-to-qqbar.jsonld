@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-sdp-gamma-gamma-to-qqbar",
       "title": "Produce sdp-gamma-gamma-to-qqbar.witness.json",
-      "description": "Run the computation `computations/sdp_gamma_gamma_to_qqbar.py`, which writes `computations/sdp-gamma-gamma-to-qqbar.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/photon-channel-wedderburn-chain.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/sdp_gamma_gamma_to_qqbar.py`, which writes `computations/sdp-gamma-gamma-to-qqbar.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/photon-channel-wedderburn-chain.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

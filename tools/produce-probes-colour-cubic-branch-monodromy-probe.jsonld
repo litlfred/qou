@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-colour-cubic-branch-monodromy-probe",
       "title": "Produce colour-cubic-branch-monodromy.witness.json",
-      "description": "Run the computation `computations/probes/colour_cubic_branch_monodromy_probe.py`, which writes `computations/probes/colour-cubic-branch-monodromy.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/hecke-monodromy-step-two.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/colour_cubic_branch_monodromy_probe.py`, which writes `computations/probes/colour-cubic-branch-monodromy.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/hecke-monodromy-step-two.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

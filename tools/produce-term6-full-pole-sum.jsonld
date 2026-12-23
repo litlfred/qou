@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-term6-full-pole-sum.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-term6-full-pole-sum",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/term6_full_pole_sum.py`, which writes `computations/q-pinning-50-digit.witness.json`, `computations/term6-full-pole-sum.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/gs-archimedean-agreement-residue.ts`, `folio/quantum-observable-universe/mass-theory/gs-residue-at-root-existence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce term6-full-pole-sum.witness.json",
+      "description": "Run the computation `computations/term6_full_pole_sum.py`, which writes `computations/term6-full-pole-sum.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,11 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "q-pinning-50-digit",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/q-pinning-50-digit.witness.json`, a computation-witness node."
-          },
           {
             "name": "term6-full-pole-sum",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-jet-tower-delta-max",
       "title": "Produce jet-tower-delta-max.witness.json",
-      "description": "Run the computation `computations/jet_tower_delta_max.py`, which writes `computations/jet-tower-delta-max.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/jet-tower-uniform-delta-max.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/jet_tower_delta_max.py`, which writes `computations/jet-tower-delta-max.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-uniform-delta-max.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

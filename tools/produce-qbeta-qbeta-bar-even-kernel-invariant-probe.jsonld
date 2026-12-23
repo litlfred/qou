@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-qbeta-bar-even-kernel-invariant-probe",
       "title": "Produce qbeta-bar-even-kernel-invariant-probe.witness.json",
-      "description": "Run the computation `computations/qbeta/qbeta_bar_even_kernel_invariant_probe.py`, which writes `computations/qbeta/qbeta-bar-even-kernel-invariant-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-invariant.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qbeta/qbeta_bar_even_kernel_invariant_probe.py`, which writes `computations/qbeta/qbeta-bar-even-kernel-invariant-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-bar-even-kernel-invariant.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

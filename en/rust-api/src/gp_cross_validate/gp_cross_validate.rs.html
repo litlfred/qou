@@ -157,7 +157,7 @@
 <a href=#155 id=155 data-nosnippet>155</a>    dps: u32,
 <a href=#156 id=156 data-nosnippet>156</a>) -&gt; Vec&lt;MpfrRow&gt; {
 <a href=#157 id=157 data-nosnippet>157</a>    <span class="kw">use </span>rug::Float;
-<a href=#158 id=158 data-nosnippet>158</a>    <span class="kw">let </span>prec = (dps <span class="kw">as </span>f64 * <span class="number">3.322 </span>+ <span class="number">16.0</span>) <span class="kw">as </span>u32;
+<a href=#158 id=158 data-nosnippet>158</a>    <span class="kw">let </span>prec = ((dps <span class="kw">as </span>u64 * <span class="number">3322</span>) / <span class="number">1000 </span>+ <span class="number">16</span>) <span class="kw">as </span>u32;
 <a href=#159 id=159 data-nosnippet>159</a>    <span class="kw">let </span><span class="kw-2">mut </span>rows = Vec::new();
 <a href=#160 id=160 data-nosnippet>160</a>    <span class="kw">for </span>lambda <span class="kw">in </span>partitions_of(n) {
 <a href=#161 id=161 data-nosnippet>161</a>        <span class="kw">let </span>chi_semi_str = chi_lambda_braid_mpfr(<span class="kw-2">&amp;</span>lambda, word, q_str, dps);
@@ -184,7 +184,7 @@
 <a href=#182 id=182 data-nosnippet>182</a>            });
 <a href=#183 id=183 data-nosnippet>183</a>        <span class="kw">let </span>diff = Float::with_val(prec, <span class="kw-2">&amp;</span>chi_semi - <span class="kw-2">&amp;</span>chi_gp);
 <a href=#184 id=184 data-nosnippet>184</a>        <span class="kw">let </span>abs_diff = Float::with_val(prec, diff.abs());
-<a href=#185 id=185 data-nosnippet>185</a>        <span class="kw">let </span>abs_diff_f64: f64 = abs_diff.to_f64();
+<a href=#185 id=185 data-nosnippet>185</a>        <span class="kw">let </span>abs_diff_f64 = abs_diff.to_f64();
 <a href=#186 id=186 data-nosnippet>186</a>        rows.push(MpfrRow {
 <a href=#187 id=187 data-nosnippet>187</a>            n,
 <a href=#188 id=188 data-nosnippet>188</a>            lambda,

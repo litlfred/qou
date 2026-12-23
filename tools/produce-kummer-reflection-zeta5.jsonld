@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-kummer-reflection-zeta5",
       "title": "Produce kummer-reflection-zeta5.witness.json",
-      "description": "Run the computation `computations/kummer_reflection_zeta5.py`, which writes `computations/kummer-reflection-zeta5.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/bring-trilog-imaginary-tate-rational.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/kummer_reflection_zeta5.py`, which writes `computations/kummer-reflection-zeta5.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/bring-trilog-imaginary-tate-rational.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

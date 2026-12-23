@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-sigma-shell-from-beta-chain",
       "title": "Produce sigma-shell-from-beta-chain.witness.json",
-      "description": "Run the computation `computations/sigma_shell_from_beta_chain.py`, which writes `computations/sigma-shell-from-beta-chain.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation-table-data.ts`, `folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/sigma_shell_from_beta_chain.py`, which writes `computations/sigma-shell-from-beta-chain.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

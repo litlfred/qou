@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-probes-h2-gg-electron-h2-gg-electron-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-h2-gg-electron-h2-gg-electron-probe",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/probes/h2_gg_electron/h2_gg_electron_probe.py`, which writes `computations/probes/h2_gg_electron/h2-gg-electron.witness.json`, `computations/probes/h2_ruled_electron/h2-ruled-electron.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/ilp-covalent-bond.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce h2-gg-electron.witness.json",
+      "description": "Run the computation `computations/probes/h2_gg_electron/h2_gg_electron_probe.py`, which writes `computations/probes/h2_gg_electron/h2-gg-electron.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/ilp-covalent-bond.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,11 +381,6 @@
             "name": "h2-gg-electron",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/probes/h2_gg_electron/h2-gg-electron.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "h2-ruled-electron",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/h2_ruled_electron/h2-ruled-electron.witness.json`, a computation-witness node."
           }
         ]
       },

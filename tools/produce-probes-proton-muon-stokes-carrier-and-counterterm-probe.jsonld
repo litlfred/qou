@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-proton-muon-stokes-carrier-and-counterterm-probe",
       "title": "Produce proton-muon-stokes-carrier-and-counterterm-probe.witness.json",
-      "description": "Run the computation `computations/probes/proton_muon_stokes_carrier_and_counterterm_probe.py`, which writes `computations/probes/proton-muon-stokes-carrier-and-counterterm-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/proton_muon_stokes_carrier_and_counterterm_probe.py`, which writes `computations/probes/proton-muon-stokes-carrier-and-counterterm-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/proton-muon-stokes-ahat-and-factor-two-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

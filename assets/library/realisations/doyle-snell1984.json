@@ -8,14 +8,36 @@
    {
     "claim": "doyle-snell1984#theorem:1.4",
     "kind": "theorem",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "1.4",
     "pages": "49-53",
-    "block": "thm-cited-01"
+    "block": "thm-cited-01",
+    "lean": [
+     {
+      "name": "effRes_series",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "effRes_chain",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "effRes_parallel",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "effRes_bundle",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "rayleigh",
+      "status": "unconfirmed"
+     }
+    ]
    }
   ],
   "tally": {
-   "none": 1
+   "ingest-linked": 1
   },
   "notListed": {},
   "citedBy": {
@@ -24,22 +46,22 @@
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/ToricConicOpt"
     },
     {
      "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/mechanics-of-the-aether"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/mechanics-of-the-aether"
     }
    ]
   }

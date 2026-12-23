@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-active-set-lr-profile",
       "title": "Produce active-set-lr-scaling-profile.witness.json",
-      "description": "Run the computation `computations/active_set_lr_profile.py`, which writes `computations/active-set-lr-scaling-profile.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/active-set-trace-concentration.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/active_set_lr_profile.py`, which writes `computations/active-set-lr-scaling-profile.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/active-set-trace-concentration.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

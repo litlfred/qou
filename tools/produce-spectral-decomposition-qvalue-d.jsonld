@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-spectral-decomposition-qvalue-d",
       "title": "Produce spectral-decomposition-qvalue-d.witness.json",
-      "description": "Run the computation `computations/spectral_decomposition_qvalue_d.py`, which writes `computations/spectral-decomposition-qvalue-d.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/spectral_decomposition_qvalue_d.py`, which writes `computations/spectral-decomposition-qvalue-d.witness.json`. Wired from 5 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/spectral-decomposition-qvalue.ts`, `folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-comparison.ts`, `folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-geometric.ts`, `folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-interpretation.ts`, `folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-table1-data.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

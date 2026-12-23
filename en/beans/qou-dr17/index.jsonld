@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dr17",
+  "dcterms:title": "Drain the 130 units of per-theorem strangler debt admitted with PR 17877",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T04:00:00Z",
+  "dcterms:modified": "2026-12-23T04:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tnz0/",
+    "dcterms:identifier": "qou-tnz0",
+    "dcterms:title": "Milestone: tiny Transcendental — one real realisation, isolated bridges, everything else on cuts"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dr17--drain-the-per-theorem-debt-admitted-with-17877.md"
+  },
+  "dcterms:description": "Issue: https://github.com/litlfred/qou/issues/17974. Admits are temporary (owner, 2026-12-19: \"Not permanent admit on strangulations. Need to fix once others land.\").\n\nScope, measured on main ac7da6de73 with `scripts/transcendental-per-theorem-audit.py --check` (all under `QOU/Transcendental/`):\n\n- `Representations/SU2Group.lean` 7, `Representations/SU2Irreducibles.lean` 10 (DR-1851)\n- `Knot/MilnorSmooth/`, 6 files, 43 (DR-1851)\n- `FluidDynamics/Sphere3/`, 3 files, 41 (DR-1852)\n- `FluidDynamics/HyperbolicSpace3/`, 3 files, 29 (DR-1852)\n\nThe 1 unit in `BraidRepBlockCorner.lean` (PR 17703, DR-1912) is in qou-jmb1.\n\nWay: general algebraic lemmas go to `QOU/Core`; an analytic theorem gets its own file with one analytic step.\n\n## Done when\n\n`transcendental-per-theorem-audit.py --check` lists none of these files as grown, with the baseline not raised."
+}

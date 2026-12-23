@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:confinement-level-all-braids</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-confinement-level-all-braids",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:confinement-level-all-braids",
+  "kind": "proof",
+  "title": "Proof that all braids on $n$ strands have the same confinement level",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-level-all-braids",
+    "papers/quantum-observable-universe/blocks/def-confinement-level"
+  ],
+  "text": "confinement-level-all-braids-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-confinement-level-all-braids/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:confinement-level-all-braids</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-confinement-level-all-braids</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:confinement-level-all-braids">en/quantum-observable-universe/#prf:confinement-level-all-braids</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that all braids on <code class="language-math math-inline">n</code> strands have the same confinement level.</strong> A braid can be undone, so it acts invertibly, and an ideal that contains an invertible element is the whole algebra.</p>
+<p>The generators <code class="language-math math-inline">\sigma_i</code> of <code class="language-math math-inline">H_n(R, q)</code> are invertible because <code class="language-math math-inline">q \neq 0</code>, so the image <code class="language-math math-inline">T_w</code> of a braid word is a product of invertible elements and is invertible. The filtration step <code class="language-math math-inline">J^\ell(q)</code> is the sum of the blocks of energy at most <code class="language-math math-inline">E_\ell(q)</code>. In the decomposition of <code class="language-math math-inline">H_n(R, q)</code> into matrix blocks, which holds because <code class="language-math math-inline">q</code> is not a root of unity, it consists of the elements whose component in every block of larger energy is <code class="language-math math-inline">0</code>.</p>
+<p>Suppose <code class="language-math math-inline">T_w \in J^\ell(q)</code> and let <code class="language-math math-inline">\lambda \vdash n</code>. The component of <code class="language-math math-inline">T_w</code> in the block of <code class="language-math math-inline">\lambda</code> is invertible, and the block is not zero, so this component is not <code class="language-math math-inline">0</code>. Hence <code class="language-math math-inline">E(\lambda, q) \leq E_\ell(q)</code>. This holds for every <code class="language-math math-inline">\lambda</code>, so <code class="language-math math-inline">J^\ell(q)</code> contains all blocks and equals <code class="language-math math-inline">H_n(R, q)</code>. Conversely, if <code class="language-math math-inline">E_\ell(q)</code> bounds every block energy then <code class="language-math math-inline">J^\ell(q)</code> is everything and contains <code class="language-math math-inline">T_w</code>.</p>
+<p>The condition that <code class="language-math math-inline">E_\ell(q)</code> bounds every block energy does not mention the braid. So the set of levels that contain <code class="language-math math-inline">T_w</code>, and its least element, are the same for all braids on <code class="language-math math-inline">n</code> strands. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/confinement-level-all-braids-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/confinement-level-all-braids-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:confinement-level-all-braids</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that all braids on $n$ strands have the same confinement level</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-confinement-level-all-braids</li><li>papers/quantum-observable-universe/blocks/def-confinement-level</li></ul></dd>
+<dt>text</dt><dd>confinement-level-all-braids-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

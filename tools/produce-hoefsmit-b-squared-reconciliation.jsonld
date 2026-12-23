@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-hoefsmit-b-squared-reconciliation",
       "title": "Produce hoefsmit-b-squared-reconciliation.witness.json",
-      "description": "Run the computation `computations/hoefsmit_b_squared_reconciliation.py`, which writes `computations/hoefsmit-b-squared-reconciliation.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/hoefsmit-V21-cos-symmetrization.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/hoefsmit_b_squared_reconciliation.py`, which writes `computations/hoefsmit-b-squared-reconciliation.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/hoefsmit-V21-cos-symmetrization.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

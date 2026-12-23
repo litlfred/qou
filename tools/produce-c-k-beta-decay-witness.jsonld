@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-c-k-beta-decay-witness",
       "title": "Produce c-k-beta-decay-bound.witness.json",
-      "description": "Run the computation `computations/c_k_beta_decay_witness.py`, which writes `computations/c-k-beta-decay-bound.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/archimedean-remainder-exponential-decay.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/c_k_beta_decay_witness.py`, which writes `computations/c-k-beta-decay-bound.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-endomorphism/categorical-chain-convergence-mechanisms.ts`, `folio/quantum-observable-universe/nuclear-interactions/archimedean-remainder-exponential-decay.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

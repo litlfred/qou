@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-ch-bond-writhe-lp.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-ch-bond-writhe-lp",
-      "title": "Produce 4 witnesses",
-      "description": "Run the computation `computations/ch-bond-writhe-lp.py`, which writes `computations/ch-bond-writhe-lp.witness.json`, `computations/molecular-frobenius-lp.witness.json`, `computations/molecular-trefoil-scan.witness.json`, `computations/unified-mass-molecular.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/molecular-braid.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce ch-bond-writhe-lp.witness.json",
+      "description": "Run the computation `computations/ch-bond-writhe-lp.py`, which writes `computations/ch-bond-writhe-lp.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/molecular-braid.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,21 +381,6 @@
             "name": "ch-bond-writhe-lp",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/ch-bond-writhe-lp.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "molecular-frobenius-lp",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/molecular-frobenius-lp.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "molecular-trefoil-scan",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/molecular-trefoil-scan.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "unified-mass-molecular",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/unified-mass-molecular.witness.json`, a computation-witness node."
           }
         ]
       },

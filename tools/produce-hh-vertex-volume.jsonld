@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-hh-vertex-volume.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-hh-vertex-volume",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/hh-vertex-volume.py`, which writes `computations/hh-trefoil-corrected.witness.json`, `computations/hh-vertex-volume.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/h2-molecular-braid.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce hh-vertex-volume.witness.json",
+      "description": "Run the computation `computations/hh-vertex-volume.py`, which writes `computations/hh-vertex-volume.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/h2-molecular-braid.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,11 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "hh-trefoil-corrected",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/hh-trefoil-corrected.witness.json`, a computation-witness node."
-          },
           {
             "name": "hh-vertex-volume",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

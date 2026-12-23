@@ -436,7 +436,7 @@
 <a href=#434 id=434 data-nosnippet>434</a>) -&gt; String {
 <a href=#435 id=435 data-nosnippet>435</a>    <span class="kw">use </span>rug::Float;
 <a href=#436 id=436 data-nosnippet>436</a>    <span class="kw">let </span>n_lambda: usize = lambda.iter().sum();
-<a href=#437 id=437 data-nosnippet>437</a>    <span class="kw">let </span>prec = (dps <span class="kw">as </span>f64 * <span class="number">3.322 </span>+ <span class="number">16.0</span>) <span class="kw">as </span>u32;
+<a href=#437 id=437 data-nosnippet>437</a>    <span class="kw">let </span>prec = ((dps <span class="kw">as </span>u64 * <span class="number">3322</span>) / <span class="number">1000 </span>+ <span class="number">16</span>) <span class="kw">as </span>u32;
 <a href=#438 id=438 data-nosnippet>438</a>    <span class="kw">if </span>n_lambda != n {
 <a href=#439 id=439 data-nosnippet>439</a>        <span class="kw">return </span>Float::with_val(prec, <span class="number">0</span>).to_string_radix(<span class="number">10</span>, <span class="prelude-val">Some</span>(dps <span class="kw">as </span>usize));
 <a href=#440 id=440 data-nosnippet>440</a>    }
@@ -531,7 +531,7 @@
 <a href=#529 id=529 data-nosnippet>529</a>    <span class="kw">use </span>rug::Float;
 <a href=#530 id=530 data-nosnippet>530</a>    <span class="kw">use </span>std::collections::HashMap;
 <a href=#531 id=531 data-nosnippet>531</a>
-<a href=#532 id=532 data-nosnippet>532</a>    <span class="kw">let </span>prec = (dps <span class="kw">as </span>f64 * <span class="number">3.322 </span>+ <span class="number">16.0</span>) <span class="kw">as </span>u32;
+<a href=#532 id=532 data-nosnippet>532</a>    <span class="kw">let </span>prec = ((dps <span class="kw">as </span>u64 * <span class="number">3322</span>) / <span class="number">1000 </span>+ <span class="number">16</span>) <span class="kw">as </span>u32;
 <a href=#533 id=533 data-nosnippet>533</a>
 <a href=#534 id=534 data-nosnippet>534</a>    <span class="comment">// 1. Basis expansion runs once for the whole sweep.
 <a href=#535 id=535 data-nosnippet>535</a>    </span><span class="kw">let </span>(basis_expansion, avg_count) = braid_to_hecke_with_avg(n, word);

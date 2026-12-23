@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-huygens-tautochrone-abel-catalan-probe",
       "title": "Produce huygens-tautochrone-abel-catalan-probe.witness.json",
-      "description": "Run the computation `computations/probes/huygens_tautochrone_abel_catalan_probe.py`, which writes `computations/probes/huygens-tautochrone-abel-catalan-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/huygens-abel-catalan-period-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/huygens_tautochrone_abel_catalan_probe.py`, which writes `computations/probes/huygens-tautochrone-abel-catalan-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/huygens-abel-catalan-period-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

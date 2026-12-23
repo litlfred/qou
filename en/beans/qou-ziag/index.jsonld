@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-ziag",
   "dcterms:title": "DESIGN: L1 knowledge-graph citation precision and the ingestion BPMN",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "draft",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-09-15T21:22:33Z",
-  "dcterms:modified": "2026-12-15T13:00:00Z",
+  "dcterms:modified": "2026-12-23T07:14:30Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -27,5 +27,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ziag--design-l1-knowledge-graph-citation-precision-and-t.md"
   },
-  "dcterms:description": "## 2026-12-15 round-2 reconcile (milestone drain, thread \"Drain the stability backlog chores\")\n\nCategory: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv."
+  "dcterms:description": "## 2026-12-15 round-2 reconcile (milestone drain, thread \"Drain the stability backlog chores\")\n\nCategory: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.\n\n## 2026-12-23 — parked until the stability milestone closes\n\nOwner card tap 07:13:41Z 2026-12-23, verbatim option \"Keep them parked\" on \"Keep six paused or design items parked until stabilization ends?\" (thread \"Drain the stability backlog chores\"). Status set to draft, out of the stability count; set it back to todo when qou-5vkl closes."
 }

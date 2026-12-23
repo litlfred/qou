@@ -8,10 +8,24 @@
    {
     "claim": "arxiv-math-9301212v1#theorem:A",
     "kind": "theorem",
-    "status": "paper-cited",
+    "status": "ingest-linked",
     "number": "A",
     "pages": "1-1",
-    "block": "thm-page-001-01"
+    "block": "thm-page-001-01",
+    "lean": [
+     {
+      "name": "MobiusEnergy.IsLoop.four_le_loopEnergy",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "MobiusEnergy.IsLoop.isRoundCircle_of_loopEnergy_eq_four",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "MobiusEnergy.loopEnergy_roundCircle",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-math-9301212v1#theorem:B",
@@ -54,16 +68,22 @@
    }
   ],
   "tally": {
-   "paper-cited": 6
+   "ingest-linked": 1,
+   "paper-cited": 5
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
+   "files": 40,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MobiusEnergy",
+     "files": 39,
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MobiusEnergy"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     }
    ]
   }

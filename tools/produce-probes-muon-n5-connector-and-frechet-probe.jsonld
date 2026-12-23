@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-probes-muon-n5-connector-and-frechet-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-muon-n5-connector-and-frechet-probe",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/probes/muon_n5_connector_and_frechet_probe.py`, which writes `computations/probes/li2q-habiro-miller-speedup-benchmark-probe.witness.json`, `computations/probes/muon-n5-connector-and-frechet-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/muon-n5-connector-and-frechet-comparison.ts`, `folio/quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce muon-n5-connector-and-frechet-probe.witness.json",
+      "description": "Run the computation `computations/probes/muon_n5_connector_and_frechet_probe.py`, which writes `computations/probes/muon-n5-connector-and-frechet-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/muon-n5-connector-and-frechet.ts`, `folio/quantum-observable-universe/observations/muon-n5-connector-and-frechet-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,11 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "li2q-habiro-miller-speedup-benchmark-probe",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/li2q-habiro-miller-speedup-benchmark-probe.witness.json`, a computation-witness node."
-          },
           {
             "name": "muon-n5-connector-and-frechet-probe",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

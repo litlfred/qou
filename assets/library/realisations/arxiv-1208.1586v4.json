@@ -89,7 +89,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.KOQuantumTetrahedron",
      "description": {
       "layer": "L2",
-      "text": "**KO eq. (2.40)**, the tetrahedron equation of the quantum 3D R (2.20), as a named hypothesis\non an abstract family of operators `R` on `V^{⊗6}` presented by slot actions `Rslot p r s`.\nExact polynomial check to total occupation 4: `ko_3d_r_closed_form.py` (C4)."
+      "text": "**KO eq. (2.40)**, the tetrahedron equation of the quantum 3D R (2.20), stated for a family\nof operators `R` on `V^{⊗6}` presented by slot actions `Rslot p r s`. Proved for the operators with\nthe matrix elements (2.20) in `QuantumR.quantumTetrahedron`."
      },
      "usedBy": []
     }
@@ -293,12 +293,12 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
+   "files": 6,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4201d49152e480ca161ad48234b647ec892ae2f8/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/988a5563f9fe8ea51a3c3e93a88ba44f2431d408/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }

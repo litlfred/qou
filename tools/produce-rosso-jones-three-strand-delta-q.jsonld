@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-rosso-jones-three-strand-delta-q",
       "title": "Produce rosso-jones-three-strand-delta-q.witness.json",
-      "description": "Run the computation `computations/rosso_jones_three_strand_delta_q.py`, which writes `computations/rosso-jones-three-strand-delta-q.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/torus-knot-delta-q-writhe.ts`, `folio/quantum-observable-universe/mass-theory/torus-knot-top-channel-decoration.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/rosso_jones_three_strand_delta_q.py`, which writes `computations/rosso-jones-three-strand-delta-q.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/torus-knot-delta-q-writhe.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/torus-knot-top-channel-decoration.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

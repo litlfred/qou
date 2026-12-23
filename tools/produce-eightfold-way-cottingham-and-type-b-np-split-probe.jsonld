@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-cottingham-and-type-b-np-split-probe",
       "title": "Produce cottingham-type-b-np-split.witness.json",
-      "description": "Run the computation `computations/eightfold_way/cottingham_and_type_b_np_split_probe.py`, which writes `computations/eightfold_way/cottingham-type-b-np-split.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/cottingham-np-split-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split.ts`, `folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/cottingham_and_type_b_np_split_probe.py`, which writes `computations/eightfold_way/cottingham-type-b-np-split.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split.ts`, `folio/quantum-observable-universe/observations/cottingham-np-split-comparison.ts`, `folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

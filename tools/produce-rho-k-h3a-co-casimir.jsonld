@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-rho-k-h3a-co-casimir",
       "title": "Produce rho-k-h3a-co-casimir.witness.json",
-      "description": "Run the computation `computations/rho_k_h3a_co_casimir.py`, which writes `computations/rho-k-h3a-co-casimir.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/frobenius-cocasimir-refuted-deuteron.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/rho_k_h3a_co_casimir.py`, which writes `computations/rho-k-h3a-co-casimir.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/frobenius-cocasimir-refuted-deuteron.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

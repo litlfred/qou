@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-q-pochhammer-seed.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-q-pochhammer-seed",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/q_pochhammer_seed.py`, which writes `computations/q-pochhammer-seed.witness.json`, `computations/snappy-cusp-seeding.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce q-pochhammer-seed.witness.json",
+      "description": "Run the computation `computations/q_pochhammer_seed.py`, which writes `computations/q-pochhammer-seed.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,11 +381,6 @@
             "name": "q-pochhammer-seed",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/q-pochhammer-seed.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "snappy-cusp-seeding",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/snappy-cusp-seeding.witness.json`, a computation-witness node."
           }
         ]
       },

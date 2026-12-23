@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-y-lambda-cyclotomic-factorization-probe",
       "title": "Produce y-lambda-cyclotomic-factorization-probe.witness.json",
-      "description": "Run the computation `computations/probes/y_lambda_cyclotomic_factorization_probe.py`, which writes `computations/probes/y-lambda-cyclotomic-factorization-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/y-lambda-cyclotomic-factorization.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/y_lambda_cyclotomic_factorization_probe.py`, which writes `computations/probes/y-lambda-cyclotomic-factorization-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/y-lambda-cyclotomic-factorization.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

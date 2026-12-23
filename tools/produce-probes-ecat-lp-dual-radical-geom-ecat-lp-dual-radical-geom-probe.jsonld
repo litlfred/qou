@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-probes-ecat-lp-dual-radical-geom-ecat-lp-dual-radical-geom-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-ecat-lp-dual-radical-geom-ecat-lp-dual-radical-geom-probe",
-      "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/probes/ecat_lp_dual_radical_geom/ecat_lp_dual_radical_geom_probe.py`, which writes `computations/a-K-via-lp-dual.witness.json`, `computations/probes/ecat_lp_dual_radical_geom/ecat_lp_dual_radical_geom_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/ecat-radical-shadow-price.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce ecat_lp_dual_radical_geom_probe.witness.json",
+      "description": "Run the computation `computations/probes/ecat_lp_dual_radical_geom/ecat_lp_dual_radical_geom_probe.py`, which writes `computations/probes/ecat_lp_dual_radical_geom/ecat_lp_dual_radical_geom_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/ecat-radical-shadow-price.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -377,11 +377,6 @@
       "io": {
         "inputs": [],
         "outputs": [
-          {
-            "name": "a-K-via-lp-dual",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/a-K-via-lp-dual.witness.json`, a computation-witness node."
-          },
           {
             "name": "ecat_lp_dual_radical_geom_probe",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",

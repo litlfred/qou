@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-nucleon-colour-tower-symbolic-recurrence-probe",
       "title": "Produce nucleon-colour-tower-symbolic-recurrence.witness.json",
-      "description": "Run the computation `computations/probes/nucleon_colour_tower_symbolic_recurrence_probe.py`, which writes `computations/probes/nucleon-colour-tower-symbolic-recurrence.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp.ts`, `folio/quantum-observable-universe/mass-theory/rem-mtower-nucleon-colour-symbolic-data.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/nucleon_colour_tower_symbolic_recurrence_probe.py`, which writes `computations/probes/nucleon-colour-tower-symbolic-recurrence.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/mtower-nucleon-colour-recurrence-and-jtp.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/rem-mtower-nucleon-colour-symbolic-data.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

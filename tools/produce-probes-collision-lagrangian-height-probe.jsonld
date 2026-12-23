@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-probes-collision-lagrangian-height-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-collision-lagrangian-height-probe",
-      "title": "Produce 3 witnesses",
-      "description": "Run the computation `computations/probes/collision_lagrangian_height_probe.py`, which writes `computations/probes/collision-lagrangian-height-probe.witness.json`, `computations/probes/collision-tunnelling-landscape-probe.witness.json`, `computations/probes/collision-two-particle-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/collision-lagrangian-height.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce collision-lagrangian-height-probe.witness.json",
+      "description": "Run the computation `computations/probes/collision_lagrangian_height_probe.py`, which writes `computations/probes/collision-lagrangian-height-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/collision-lagrangian-height.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -381,16 +381,6 @@
             "name": "collision-lagrangian-height-probe",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
             "description": "`computations/probes/collision-lagrangian-height-probe.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "collision-tunnelling-landscape-probe",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/collision-tunnelling-landscape-probe.witness.json`, a computation-witness node."
-          },
-          {
-            "name": "collision-two-particle-probe",
-            "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/probes/collision-two-particle-probe.witness.json`, a computation-witness node."
           }
         ]
       },

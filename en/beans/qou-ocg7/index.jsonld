@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ocg7",
+  "dcterms:title": "Prove Ocneanu's trace and the Garnir step in the text, with whole-statement Lean (#17995)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T05:00:00Z",
+  "dcterms:modified": "2026-12-23T05:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ocg7--prove-ocneanus-trace-and-the-garnir-step-in-the-text.md"
+  },
+  "dcterms:description": "Issue #17995, branch `claude/ocneanu-and-garnir`, on top of `claude/knotted-closure-detection` (qou-kdt6). Closes the two leftovers listed on qou-kdt6.\n\n- `prop:markov-trace-recursive-reducer`: existence for every z proved by an explicit trace; the algorithm names a reduced word with the top letter once; Lean `markov_trace_recursive_reducer`.\n- `prop:markov-trace-hecke-functional`: rests on the block above; the knot factor exists, is unique and central, with no splitting; Lean `Canonical.markov_trace_hecke_functional_whole`.\n- `prop:markov-trace-gram-determinant` part (1) rests on the same construction.\n- `thm:murphy-basis`: Garnir relation, rewriting and termination, and the double-coset step written out.\n\n## Done when\n\nThe pull request is merged (needs the owner's card)."
+}
