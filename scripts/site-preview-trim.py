@@ -17,6 +17,9 @@ built from. This step removes a path from the build when
   - the build is a preview (the branch is not main), and
   - the branch changed none of the path's sources since it left main, and
   - the live site has the same file, so the preview still serves one.
+A source marked ~ is a folder of named entries: a change there keeps only the
+files of the entries it touches, instead of the whole path. Last, the
+navigation files (assets/navbar/rail-<hash>.js) that no remaining page names go too.
 The path's own index.html is always kept, so the build's coverage check finds
 every declared page. The main site is never touched. When
 the branch, its merge base or the live file list is unknown, nothing is removed.
@@ -24,6 +27,7 @@ the branch, its merge base or the live file list is unknown, nothing is removed.
 import argparse
 import fnmatch
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -56,6 +60,33 @@ def changed_source(sources, changed):
     return next((c for c in changed for s in sources if fnmatch.fnmatchcase(c, s)), None)
 
 
+def entry_name(glob, path):
+    """The entry of a ~glob source a changed path belongs to: library/<name>/meta.json, references/<name>.json."""
+    head = path[len(glob.split("*", 1)[0]):].split("/", 1)
+    return head[0] if len(head) > 1 else head[0].rsplit(".", 1)[0]
+
+
+def changed_entries(sources, changed):
+    return {entry_name(g, c) for g in (s[1:] for s in sources if s[0] == "~") for c in changed if fnmatch.fnmatchcase(c, g)}
+
+
+def drop_unused_rails(site, live, dry=False, log=print):
+    """Remove navigation files that no remaining page names and the live site lacks; returns the bytes removed."""
+    rails = {f.stem: f for f in (site / "assets/navbar").glob("rail-*.js") if f.relative_to(site).as_posix() not in live}
+    if not rails:
+        return 0
+    name = re.compile(rb"rail-[a-z0-9]+")
+    for page in site.rglob("*.html"):
+        for hit in set(name.findall(page.read_bytes())):
+            rails.pop(hit.decode(), None)
+    size = sum(f.stat().st_size for f in rails.values())
+    if not dry:
+        for f in rails.values():
+            f.unlink()
+    log(f"  removed  assets/navbar: {len(rails)} navigation file(s) no remaining page uses, {size / 1e6:.1f} MB")
+    return size
+
+
 def current_branch():
     return os.environ.get("GITHUB_REF_NAME") or (git("rev-parse", "--abbrev-ref", "HEAD") or "").strip()
 
@@ -64,21 +95,26 @@ def trim(site, rules, changed, live, dry=False, log=print):
     """Remove what `rules` allow from `site`; returns the bytes removed."""
     total = 0
     for pattern, sources in rules:
-        hit = changed_source(sources, changed)
+        hit = changed_source([s for s in sources if s[0] != "~"], changed)
         if hit:
             log(f"  kept     {pattern}: the branch changes {hit}")
             continue
-        n = size = 0
+        entries = changed_entries(sources, changed)
+        n = size = kept = 0
         for top in sorted(site.glob(pattern)):
             for f in [top] if top.is_file() else sorted(top.rglob("*")):
                 if f.is_symlink() or not f.is_file() or f == top / "index.html":
                     continue
                 if f.relative_to(site).as_posix() not in live:
                     continue
+                if entries and entries & {*f.relative_to(top).parts, f.stem}:
+                    kept += 1
+                    continue
                 n, size = n + 1, size + f.stat().st_size
                 if not dry:
                     f.unlink()
-        log(f"  borrowed {pattern}: {n} file(s), {size / 1e6:.1f} MB")
+        log(f"  borrowed {pattern}: {n} file(s), {size / 1e6:.1f} MB"
+            + (f"; {kept} kept for {len(entries)} changed entr{'y' if len(entries) == 1 else 'ies'}" if entries else ""))
         total += size
     return total
 
@@ -98,6 +134,26 @@ def selftest():
         assert got == {"a/index.html", "a/new.json", "b/x.bib", "c/y.json"}, got
         trim(site, rules, [], live, log=lambda _: None)
         assert not (site / "b/x.bib").exists()
+    with tempfile.TemporaryDirectory() as d:
+        site = Path(d)
+        pages = ["r/index.html", "r/k1/index.html", "r/k2/index.html", "r/k3.jsonld", "p/index.html"]
+        for p in pages:
+            (site / p).parent.mkdir(parents=True, exist_ok=True)
+            (site / p).write_text("rail-aa" if p == "r/k1/index.html" else "rail-bb")
+        (site / "assets/navbar").mkdir(parents=True)
+        for r in ("rail-aa", "rail-bb", "rail-cc", "rail-dd"):
+            (site / f"assets/navbar/{r}.js").write_text("x")
+        rules = [("r", ["~refs/*", "~lib/*", "lock.json"])]
+        live = {*pages, "assets/navbar/rail-dd.js"}
+        trim(site, rules, ["lock.json"], live, log=lambda _: None)
+        assert (site / "r/k1/index.html").exists()
+        trim(site, rules, ["refs/k3.json", "lib/k2/meta.json"], live, log=lambda _: None)
+        drop_unused_rails(site, live, log=lambda _: None)
+        got = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
+        # The changed entries k2 and k3 stay, k1 goes and takes its navigation file with it; a file the
+        # live site has is never dropped as unused.
+        assert got == {"r/index.html", "r/k2/index.html", "r/k3.jsonld", "p/index.html",
+                       "assets/navbar/rail-bb.js", "assets/navbar/rail-dd.js"}, got
     read_rules(RULES)
     print("site-preview-trim: selftest ok")
 
@@ -125,7 +181,9 @@ def main():
         print(f"::warning::site-preview-trim: nothing removed: {'no live file list (origin/gh-pages)' if diff is not None else 'no merge base with main'}")
         return 0
     print(f"site-preview-trim: preview of {branch}; the live site serves what is borrowed")
-    total = trim(a.site.resolve(), read_rules(a.rules), diff.splitlines(), set(listing.split("\0")), a.dry_run)
+    site, live = a.site.resolve(), set(listing.split("\0"))
+    total = trim(site, read_rules(a.rules), diff.splitlines(), live, a.dry_run)
+    total += drop_unused_rails(site, live, a.dry_run)
     print(f"site-preview-trim: {total / 1e6:.1f} MB left to the live site")
     return 0
 

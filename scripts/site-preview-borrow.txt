@@ -3,14 +3,24 @@
 # One per line: a path or glob under the site root, then the sources it is built
 # from (fnmatch globs from the repository root, where * also matches /), or `-`
 # when nothing in the branch builds it. A step that builds it is also a source.
+# A source written ~glob holds one entry per name (library/<name>/...,
+# folio/references/<name>.json): the preview then keeps the pages of the entries
+# the branch changed and takes the others from the live site.
 #
 # The work plan lives on its own branch, not on the previewed one.
 en/beans                               -
 todo-items                             -
 # Whole-paper Word and PDF files. The PDF is the one main last published.
 en/*/export                            -
-en/folio-assistant-core/bibliography   folio/references/* library/*
+en/folio-assistant-core/bibliography   ~folio/references/* ~library/*
 en/folio-assistant-core/glossary       glossary/*
 assets/library/realisations            library/* folio/*.lean
 en/rust-api                            crates/* scripts/build-rust-api-site.py tool-defs/crates.json
 en/python-api                          tools/* computations/*.py scripts/site-step.sh
+v0/references                          ~folio/references/* ~library/*
+# The platform's own pages, which change with the platform version qou pins.
+en/cat-harness/bean                    -
+en/cat-harness/library                 ~library/* index.lock.json
+en/cat-harness/software-library        tool-defs/* index.lock.json
+en/cat-harness/tools                   tool-defs/* index.lock.json
+en/cat-harness/translation-status      index.lock.json
