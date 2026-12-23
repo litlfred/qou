@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.Algebra.Group.End
 import Mathlib.Tactic.Group
 import HeckeTemperleyLieb.BraidGroup
+import Mathlib.GroupTheory.PresentedGroup
 
 /-!
 # The Artin representation `B_{n+1} → Aut(F_{n+1})`
@@ -18,7 +19,14 @@ with inverse `xᵢ ↦ xᵢ₊₁`, `xᵢ₊₁ ↦ xᵢ₊₁⁻¹ xᵢ xᵢ₊
 relations (`fwd_braid`, `fwd_far`), so they define `artinRep n : BraidGroup n →* MulAut F`
 (`artinRep_σ`).
 
-Faithfulness (Artin 1925) is bean `qou-ar3f`, and is not proved here.
+**The algebraic link group.** For a braid `β`, `linkGroupAlg β` is the group presented by
+generators `x₀, …, xₙ` and relations `β(xᵢ) = xᵢ`. It is a function of the braid, not of a word for
+it, because `artinRep` is defined on the group. The relations `β(w) = w` for every `w ∈ F` give the
+same normal subgroup (`normalClosure_fixRels`), and conjugate braids give isomorphic groups
+(`linkGroupAlgConj`): this is the algebraic half of the statement that the group of the closure
+of `β` is `⟨x | β(xᵢ) = xᵢ⟩`. The topological half (Wirtinger, van Kampen) is not here.
+
+Faithfulness of `artinRep` (Artin 1925) is bean `qou-ar3f`, and is not proved here.
 
 -- Ref: [artin1925] E. Artin, *Theorie der Zöpfe*, Abh. Math. Sem. Hamburg 4 (1925) 47–72.
 -/
@@ -161,5 +169,62 @@ def artinRep (n : ℕ) : BraidGroup n →* MulAut (F n) :=
 open QOU.MathlibExt.Braid in
 @[simp] theorem artinRep_σ (i : Fin n) : artinRep n (σ i) = aut i :=
   PresentedGroup.toGroup.of _
+
+/-! ## The algebraic link group `⟨x | β(xᵢ) = xᵢ⟩` -/
+
+/-- The relators `φ(xᵢ) xᵢ⁻¹`. -/
+def fixRels (φ : MulAut (F n)) : Set (F n) := Set.range fun i => φ (x i) * (x i)⁻¹
+
+/-- All relators `φ(w) w⁻¹`. -/
+def fixAll (φ : MulAut (F n)) : Set (F n) := Set.range fun w => φ w * w⁻¹
+
+/-- **The generator relations give every relation `φ(w) = w`.** -/
+theorem normalClosure_fixRels (φ : MulAut (F n)) :
+    Subgroup.normalClosure (fixRels φ) = Subgroup.normalClosure (fixAll φ) := by
+  apply le_antisymm
+  · exact Subgroup.normalClosure_mono (by rintro _ ⟨i, rfl⟩; exact ⟨x i, rfl⟩)
+  · refine Subgroup.normalClosure_le_normal ?_
+    rintro _ ⟨w, rfl⟩
+    set N := Subgroup.normalClosure (fixRels φ)
+    have hN : N.Normal := Subgroup.normalClosure_normal
+    induction w using FreeGroup.induction_on with
+    | C1 => simp
+    | of i => exact Subgroup.subset_normalClosure ⟨i, rfl⟩
+    | inv_of i h =>
+      show φ (x i)⁻¹ * ((x i)⁻¹)⁻¹ ∈ N
+      have e : φ (x i)⁻¹ * ((x i)⁻¹)⁻¹ =
+          (φ (x i))⁻¹ * (φ (x i) * (x i)⁻¹)⁻¹ * ((φ (x i))⁻¹)⁻¹ := by
+        rw [_root_.map_inv]; group
+      rw [e]; exact hN.conj_mem _ (N.inv_mem h) _
+    | mul u v hu hv =>
+      show φ (u * v) * (u * v)⁻¹ ∈ N
+      have e : φ (u * v) * (u * v)⁻¹ = (φ u * u⁻¹) * (u * (φ v * v⁻¹) * u⁻¹) := by
+        rw [_root_.map_mul]; group
+      rw [e]; exact N.mul_mem hu (hN.conj_mem _ hv u)
+
+open QOU.MathlibExt.Braid in
+/-- **The algebraic link group** of a braid: `⟨x₀, …, xₙ | β(xᵢ) = xᵢ⟩`. -/
+abbrev linkGroupAlg (β : BraidGroup n) : Type _ := PresentedGroup (fixRels (artinRep n β))
+
+open QOU.MathlibExt.Braid in
+/-- **Conjugate braids have isomorphic algebraic link groups**, via `artinRep γ`. -/
+noncomputable def linkGroupAlgConj (β γ : BraidGroup n) :
+    linkGroupAlg β ≃* linkGroupAlg (γ * β * γ⁻¹) :=
+  QuotientGroup.congr _ _ (artinRep n γ) (by
+    rw [normalClosure_fixRels, normalClosure_fixRels,
+      Subgroup.map_normalClosure _ _ (artinRep n γ).surjective]
+    congr 1
+    ext y
+    constructor
+    · rintro ⟨_, ⟨w, rfl⟩, rfl⟩
+      refine ⟨artinRep n γ w, ?_⟩
+      simp only [_root_.map_mul, _root_.map_inv, MulAut.mul_apply, MulAut.inv_apply,
+        MulEquiv.symm_apply_apply]
+      rfl
+    · rintro ⟨w, rfl⟩
+      refine ⟨_, ⟨(artinRep n γ).symm w, rfl⟩, ?_⟩
+      simp only [_root_.map_mul, _root_.map_inv, MulAut.mul_apply, MulAut.inv_apply]
+      erw [MulEquiv.apply_symm_apply]
+      rfl)
 
 end QOU.BraidsAndKnots.ArtinRepresentation
