@@ -28,8 +28,8 @@ exponential, and states the KZ hypothesis in the per-level form.
    (`RationalAssociator/ExpHalfTrunc.lean`). `KZAssociatorExists K` asks, for every `N ≥ 2`, for
    a group-like `K`-associator for `expHalfTrunc N` modulo `N`; `kzAssociatorExists_iff_tower`:
    this is exactly `GroupLikeKAssociatorTower K expHalfTrunc`. It is what Drinfeld's KZ associator
-   provides over `ℂ` (after rescaling by `2πi`); it is a named hypothesis with content,
-   **not proved here**, and no instance is declared.
+   provides over `ℂ` (after rescaling by `2πi`). It is not proved in this file; the instance
+   for `ℂ` is in `QOU/Transcendental/BraidsAndKnots/NilAssociatorKZ.lean`.
 3. **Low levels, unconditionally** (in `ExpHalfTrunc.lean`). `assocU4_three`, `GL_three`,
    `kzLevel_three`: `1 + [X, Y]/24` at level `3`.
 4. **The descent, conditional.** `rational_associator_of_kz`: under `[KZAssociatorExists K]`,
