@@ -175,9 +175,11 @@
    "block_id": "thm-sec-005-01",
    "block_iri": "library/modularqholonomicmodules/blocks/thm-sec-005-01",
    "claim_id": "modularqholonomicmodules#theorem:1.5",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/Theorem15Holds.lean:gwTheorem15"
+   ],
+   "needs_lean_proof": false
   },
   {
    "kind": "theorem",

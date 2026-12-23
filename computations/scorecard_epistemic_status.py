@@ -530,9 +530,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                          "measured AME2020 endpoint (3.7712e8 s vs 3.8878e8 s, -3.00%); conditional on "
                          "ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass"),
     "t_half_137cs_1u": ("Conditional", FCC_GT_LEAN, "class FccGamowTellerSelectionClass",
-                        "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 2d_{3/2}, "
-                        "proved Mayer-Jensen S_MJ = 1/48, Behrens-Buhring 1u shape factor at ENSDF endpoint: 1.0391e9 s vs "
-                        "9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
+                        "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 1g_{7/2}, "
+                        "proved Mayer-Jensen S_MJ = 1/96, Behrens-Buhring 1u shape factor at ENSDF endpoint: 2.0782e9 s vs "
+                        "9.490e8 s, +118.99%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
                         "and FccGamowTellerSelectionClass"),
     # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
     "bbn_mass5_gap": ("Conditional", COLLISION_NET, "tait_a5_excess == 0",

@@ -1342,6 +1342,36 @@
   "QOU/Core/MatrixPolynomialConj.lean": {
    "stage": 4
   },
+  "QOU/Core/MilnorK/Basic.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/BraidSymbol.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/CentralExtension.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/DegreeFiltration.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/FiniteExtension.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/FunctionRealisation.lean": {
+   "stage": 3
+  },
+  "QOU/Core/MilnorK/PluckerTameSymbol.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/RationalResidue.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/SL2Cocycle.lean": {
+   "stage": 4
+  },
+  "QOU/Core/MilnorK/SymbolTorsion.lean": {
+   "stage": 4
+  },
   "QOU/Core/MobiusDivisionRing.lean": {
    "stage": 4
   },
@@ -2968,14 +2998,95 @@
   "QOU/MathlibExt/Antipode.lean": {
    "stage": 3
   },
+  "QOU/MathlibExt/Bombieri/Bound.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Bombieri/DegreeSum.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Bombieri/FrobSum.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Bombieri/Frobenius.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Bombieri/LSpaces.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Bombieri/Order.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Bombieri/PoleOrders.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Bombieri/StepBound.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Bombieri/Twisted.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/Bombieri/Vanishing.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/Comodule.lean": {
    "stage": 3
   },
   "QOU/MathlibExt/ConformalEOMRank.lean": {
    "stage": 3
   },
+  "QOU/MathlibExt/ConstantField/Constants.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/ConstantField/FunctionField.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/ConstantField/Genus.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/ConstantField/IntegralClosure.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/ConstantField/Main.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/ConstantField/Places.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/ConstantField/PrimeSplitting.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/ConstantField/QuotientTensor.lean": {
+   "stage": 3
+  },
   "QOU/MathlibExt/ConvolutionDual.lean": {
    "stage": 3
+  },
+  "QOU/MathlibExt/CurveZeta/ClassCount.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveZeta/Constants.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveZeta/EffectiveClass.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveZeta/Main.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveZeta/Numerator.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveZeta/Places.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveZeta/RationalityArith.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveZeta/RiemannRochGeneral.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/CurveZeta/Schmidt.lean": {
+   "stage": 4
   },
   "QOU/MathlibExt/EndComodule.lean": {
    "stage": 3
@@ -2994,6 +3105,57 @@
   },
   "QOU/MathlibExt/MolienDiagonal.lean": {
    "stage": 3
+  },
+  "QOU/MathlibExt/RiemannRoch/Abstract.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/Bases.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/CanonicalDivisor.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/ChartIdeal.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/Charts.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/ConstantField.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/DegreeBound.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/DifferentialLine.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/DivisorOrder.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/EulerChar.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/FiniteQuotient.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/InftyRing.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/Main.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/PairDimension.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/PrincipalDivisor.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/Riemann.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannRoch/WeilDifferential.lean": {
+   "stage": 4
   },
   "QOU/MathlibExt/Stepanov/LevelSet.lean": {
    "stage": 4

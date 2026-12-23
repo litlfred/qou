@@ -19,7 +19,7 @@ export default identification({
   uses: [
     "def:borromean-baryon",
     "def:typed-crossing-operator",
-    "conj:graded-hecke-energy-truncation-bound",
+    "thm:graded-hecke-energy-degree-bound",
   ],
   cites: [
     "thurston1978",

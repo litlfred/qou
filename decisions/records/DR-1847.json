@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1847",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open the pull request with twenty more proved results and merge it when checks pass",
+  "decides": "Open and merge the pull request with the next proofs?",
+  "statement": "The pull request for issue #17626 opens with the attached text and is merged once every check passes, without a further card. The knot eigenbasis at a general parameter becomes a proposition; the tensor powers of V and the centre, separability and splitting of the Hecke algebra are new statements.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Open it, ask me before merging",
+      "chosen": false
+    },
+    {
+      "label": "Leave out the knot eigenbasis",
+      "chosen": false
+    },
+    {
+      "label": "Hold the batch",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg5XymsZZhEgoBG3T2Mz6uuw"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#17626",
+      "url": "https://github.com/litlfred/qou/issues/17626"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open the pull request with twenty more proved results and merge it when checks pass",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

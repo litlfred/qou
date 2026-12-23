@@ -113,9 +113,13 @@
    "block_id": "thm-sec-012-01",
    "block_iri": "library/conway-sloane1997/blocks/thm-sec-012-01",
    "claim_id": "conway-sloane1997#theorem:2.6",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/WellCoordinatedLattice.lean:wellCoordinated_of_finrank_le"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every lattice of dimension at most 4 (`wellCoordinated_of_finrank_le`).",
+   "lean_updated": "2026-12-23 qou-lat7 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "remark",
@@ -369,15 +373,17 @@
    "block_id": "the-f12-2-4",
    "block_iri": "library/conway-sloane1997/blocks/the-f12-2-4",
    "claim_id": "conway-sloane1997#theorem:2.4",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity"
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean:ehrhartMacdonaldReciprocity",
+    "folio/quantum-observable-universe/lean/MathlibExt/CrystalBallReciprocity.lean:contactPolytope_reciprocity"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "Proved for the FCC lattice only (`fcc_reciprocity`); the reciprocity for a general lattice has no Lean proof. Earlier note: FCC instance proved; the general statement is Beck-Robins Thm 4.1 (EhrhartMacdonaldReciprocity).",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)",
+   "lean_note": "Proved for every lattice that its minimal vectors span over Q (`contactPolytope_reciprocity`), with the boundary count S'(n) of degree d - 1. Without that condition the statement fails.",
+   "lean_updated": "2026-12-23 qou-lat7 (session_01Qmmkt7PMZNBmBucEeLrTrE)",
    "linked_claims": [
     {
      "claim": "beck-robins2015#theorem:4.1",
@@ -403,19 +409,24 @@
    "block_id": "dis-f12-p2374-fcc",
    "block_iri": "library/conway-sloane1997/blocks/dis-f12-p2374-fcc",
    "claim_id": "conway-sloane1997#display:p2374-fcc",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc3G",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_shell",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cub_count_all_unconditional",
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cuboctahedronEhrhart_holds"
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cuboctahedronEhrhart_holds",
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:mem_ball_iff_mem_dilate",
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:three_mul_card_ball_three",
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:card_sphere_three",
+    "folio/quantum-observable-universe/lean/MathlibExt/WellCoordinatedLattice.lean:wellCoordinated_of_finrank_le",
+    "folio/quantum-observable-universe/lean/MathlibExt/CrystalBallReciprocity.lean:coordination_numbers_three"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "Proved: the polynomial, its shells and reciprocity, and the count of cuboctahedron points G'(n). Not proved: G = G' (the lattice is well-coordinated, Theorem 2.6). Earlier note: Proved unconditionally for every R (direct count); Ehrhart statement for the cuboctahedron discharged.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)",
+   "lean_note": "Proved: the polynomial, its shells and reciprocity, the count of cuboctahedron points G'(n), and G = G' for every lattice of dimension at most 4 (`wellCoordinated_of_finrank_le`), and S(n) = (S(1) - 2) n^2 + 2 for every lattice of dimension 3 that its minimal vectors span over Q (`coordination_numbers_three`).",
+   "lean_updated": "2026-12-23 qou-lat7 (session_01Qmmkt7PMZNBmBucEeLrTrE)",
    "linked_claims": [
     {
      "claim": "F8:f8_fcc_counts.cub",
@@ -441,15 +452,16 @@
    "block_id": "equ-f12-3-7",
    "block_iri": "library/conway-sloane1997/blocks/equ-f12-3-7",
    "claim_id": "conway-sloane1997#equation:3.7",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:a3_coordinator"
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:coordinator",
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:card_sphere"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "Proved for d = 3 only (`a3_coordinator`); general d has no Lean proof. Earlier note: d = 3 proved for every n >= 1; general d not stated.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)",
+   "lean_note": "Proved for every d: the generating function (`coordinator`) and the coordination numbers (`card_sphere`).",
+   "lean_updated": "2026-12-23 qou-lat7 (session_01Qmmkt7PMZNBmBucEeLrTrE)",
    "linked_claims": [
     {
      "claim": "arxiv-0809.5123v1#theorem:13",

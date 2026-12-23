@@ -6,7 +6,6 @@ export default remark({
   title:
     "Crystal-limit observables transport flatly to the generic fibre",
   uses: [
-    "conj:confinement-grading-correspondence",
     "prop:gb-spectral-sequence",
     "def:cemetery-group",
     "def:exceptional-divisor",
