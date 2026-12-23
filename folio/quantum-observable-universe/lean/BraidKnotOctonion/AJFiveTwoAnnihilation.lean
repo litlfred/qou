@@ -199,11 +199,11 @@ theorem colourQ_pow_eq_zero {q : K} (hq : IsUnit q) {M n : ℕ} (hM : 1 ≤ M) (
 noncomputable def coloredJones52 (q : K) (N : ℕ) : K :=
   ∑ n ∈ range N, masbaumH q n * colourQ q (q ^ N) n
 
-/-- The tower with `q⁻¹ ^ N` in place of `(q ^ N)⁻¹`, the form that makes sense over a ring. -/
+/-- The tower with `q⁻¹ ^ N` in place of `(q ^ N)⁻¹`. -/
 theorem coloredJones52_eq_sum (q : K) (N : ℕ) :
     coloredJones52 q N = ∑ n ∈ range N, q ^ n * masbaumU q n
-      * ∏ j ∈ range n, ((1 - q ^ N * q ^ (j + 1)) * (1 - q⁻¹ ^ N * q ^ (j + 1))) := by
-  simp only [coloredJones52, masbaumH, colourQ, inv_pow]
+      * ∏ j ∈ range n, ((1 - q ^ N * q ^ (j + 1)) * (1 - Ring.inverse q ^ N * q ^ (j + 1))) := by
+  simp only [coloredJones52, masbaumH, colourQ, Ring.inverse_pow]
 
 /-! ## The operator -/
 
