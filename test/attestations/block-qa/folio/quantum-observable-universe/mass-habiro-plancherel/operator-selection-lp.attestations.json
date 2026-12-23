@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/operator-selection-lp",
-    "path": "folio/quantum-observable-universe/mass-theory/operator-selection-lp"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp"
   },
   "criteria": {
     "milnor-amalgamated-flow": [

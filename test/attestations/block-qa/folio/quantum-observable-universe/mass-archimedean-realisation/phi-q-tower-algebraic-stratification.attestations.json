@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/phi-q-tower-algebraic-stratification",
-    "path": "folio/quantum-observable-universe/mass-theory/phi-q-tower-algebraic-stratification"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/phi-q-tower-algebraic-stratification",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/phi-q-tower-algebraic-stratification"
   },
   "criteria": {
     "milnor-amalgamated-flow": [

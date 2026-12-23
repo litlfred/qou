@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/gs-spectral-decomposition-existence",
-    "path": "folio/quantum-observable-universe/mass-theory/gs-spectral-decomposition-existence"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/gs-spectral-decomposition-existence",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/gs-spectral-decomposition-existence"
   },
   "criteria": {
     "milnor-amalgamated-flow": [
