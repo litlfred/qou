@@ -1,0 +1,19 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/MassTheory/KohnoIntertwiner/BraidTraceEqKzOfIntertwiner.lean",
+  "verdicts": {
+    "braidTrace_eq_kz_of_intertwiner": {
+      "hash": "8737c32883a1",
+      "pullback": {
+        "result": "no",
+        "evidence": "The right side is a trace of the KZ holonomy, which is defined by transport of a connection; the algebraic side is already separate (siteWeight_trace_kz_eq_jimbo)."
+      },
+      "simpler": {
+        "result": "unsure",
+        "evidence": "KohnoWeighted.braidTrace_eq_kz has the same statement. The docstring presents this as a second proof on purpose, from an intertwiner instead of weight-space traces. Keeping one route would be shorter, but which one is a choice for the owner."
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

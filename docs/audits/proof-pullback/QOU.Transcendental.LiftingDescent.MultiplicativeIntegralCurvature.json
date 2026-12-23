@@ -1,0 +1,39 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/LiftingDescent/MultiplicativeIntegralCurvature.lean",
+  "verdicts": {
+    "bch_first_order_commutator_defect": {
+      "hash": "229db146efdf",
+      "pullback": {
+        "result": "yes",
+        "route": "move to Core as it stands",
+        "evidence": "The statement is over any ring and the proof uses only ring axioms; it sits in Transcendental because its file does. bch in docs/audits/proof-pullback/2026-12-23-checks.lean needs no analysis import.",
+        "checked": "lean",
+        "to": "T2"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "noncomm_ring",
+        "evidence": "bch in docs/audits/proof-pullback/2026-12-23-checks.lean proves the exact statement by noncomm_ring alone, replacing the three rewrites.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    },
+    "phiN_eq_yekutieli_holonomy": {
+      "hash": "8c83e11ebf51",
+      "pullback": {
+        "result": "unsure",
+        "evidence": "partBHolonomy is defined over the reals. The product formula looks valid over any commutative ring with a chosen inverse, but its definition would have to move first; not tried."
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "use partBHolonomy_eq_prod (QOU/MassTheory/DilogNaStokesHolonomyOrdering.lean) directly",
+        "evidence": "The proof is that theorem applied to the same arguments, and the statements are the same text, so this is a second name for it.",
+        "checked": "read"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

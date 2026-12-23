@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/MassTheory/JetOrderColumnExtensionAndAlgDep.lean",
+  "verdicts": {
+    "rational_functions_in_one_param_not_algebraicIndependent": {
+      "hash": "df9d3ef59841",
+      "pullback": {
+        "result": "yes",
+        "route": "rat_dep: over any field F in place of the rationals, for any index type with two elements",
+        "evidence": "No analysis in the statement or proof. rat_dep in docs/audits/proof-pullback/2026-12-23-checks.lean proves it for any field F with K a field. For K a domain, pass to its fraction field first; that last step is not compiled.",
+        "checked": "lean",
+        "to": "T4"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "transcendence degree: all values lie in F(u), whose transcendence degree is at most 1 (Algebra.IsAlgebraic.trdeg_le_cardinalMk)",
+        "evidence": "The present proof counts monomials against degrees in 153 lines. rat_dep with trdeg_le_one in docs/audits/proof-pullback/2026-12-23-checks.lean is about 40 lines and uses standard axioms only (K a field).",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

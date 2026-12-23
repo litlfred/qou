@@ -1,0 +1,79 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2191",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Run an agent QA audit over the Lean proofs that asks whether each one can be pulled back or made simpler",
+  "decides": "Run an agent QA audit over the Lean proofs that asks whether each one can be pulled back or made simpler",
+  "statement": "Run an agent QA audit over the Lean proofs that asks whether each one can be pulled back or made simpler. The audit records proposals with evidence; it changes no proof and blocks no merge.",
+  "topics": [
+    "lean",
+    "strangler",
+    "qa"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgG2Gn8y4Cr9buxH9tvKj8WZ",
+      "quote": "Set up qa agentic audit for proofs if they could be pulled back or simpler"
+    },
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1818"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Run an agent QA audit over the Lean proofs that asks whether each one can be pulled back or made simpler",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1818",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

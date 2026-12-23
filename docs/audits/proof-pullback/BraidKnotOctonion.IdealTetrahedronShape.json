@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "BraidKnotOctonion/IdealTetrahedronShape.lean",
+  "verdicts": {
+    "mobius_im_pos": {
+      "hash": "f94d293291b6",
+      "pullback": {
+        "result": "yes",
+        "route": "b / ((1-a)^2 + b^2) and b / (a^2 + b^2) are positive for b > 0, over any ordered field",
+        "evidence": "Read the statement and proof. Only the real and imaginary parts are used, so the content is two signs in an ordered field; tetK in docs/audits/proof-pullback/2026-12-23-checks.lean proves both by positivity. The complex statement stays as its image through Complex.inv_im.",
+        "checked": "lean",
+        "to": "T4"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "Complex.inv_im with Complex.normSq_pos, in one simpa",
+        "evidence": "The same theorem and proof text stand in QOU/Transcendental/MathlibExt/BlochWignerLobachevsky.lean (tet_im_pos). tet in docs/audits/proof-pullback/2026-12-23-checks.lean proves the exact statement in 4 lines instead of 21; one copy can serve both files.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

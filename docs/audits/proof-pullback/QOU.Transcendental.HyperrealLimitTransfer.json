@@ -1,0 +1,19 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/HyperrealLimitTransfer.lean",
+  "verdicts": {
+    "isClose_iff_isSt": {
+      "hash": "138a654a2946",
+      "pullback": {
+        "result": "no",
+        "evidence": "The statement compares closeness in the hyperreals with the Mathlib standard-part relation; the ultrapower is its content."
+      },
+      "simpler": {
+        "result": "no",
+        "evidence": "The repeated text in QOU/Observations/DyadicBirthdayHyperreal.lean is about a different birthday structure on the hyperreals, chosen by a local instance. Each proof is two lines, so a common lemma would save nothing."
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

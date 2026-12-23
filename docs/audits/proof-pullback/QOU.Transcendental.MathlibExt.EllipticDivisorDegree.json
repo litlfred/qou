@@ -1,0 +1,21 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/MathlibExt/EllipticDivisorDegree.lean",
+  "verdicts": {
+    "meromorphicAt_comp_add_iff": {
+      "hash": "30d64d5b2da9",
+      "pullback": {
+        "result": "no",
+        "evidence": "The statement is about meromorphic germs on the complex plane, so analysis is its content."
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "import QOU/Transcendental/Nuclear/MeromorphicSameOrder.lean, which proves it publicly",
+        "evidence": "This is a private copy, and the file says of the next lemma that it is a local copy. The public file imports only Mathlib, so the import is cheap. Names and import order not compiled.",
+        "checked": "read"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

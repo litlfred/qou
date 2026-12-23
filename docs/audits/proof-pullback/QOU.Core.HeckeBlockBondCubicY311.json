@@ -1,0 +1,21 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Core/HeckeBlockBondCubicY311.lean",
+  "verdicts": {
+    "orth_intertwine_1": {
+      "hash": "96be7f36aa8f",
+      "pullback": {
+        "result": "unsure",
+        "evidence": "The orthogonal form contains square roots, so it needs an ordered field with roots; whether the form with squares only is enough for the trace and cubic results was not checked."
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "one theorem for every shape: a diagonal matrix conjugates between two seminormal data with the same a and with c x * c (-x) equal, over SeminormalData (QOU/BraidsAndKnots/SeminormalGeneral.lean)",
+        "evidence": "Read the 36-case proof: each case is an entry of D * Y = O * D for a diagonal D. The same argument is repeated for every generator of all eight Hecke block files. The general theorem is not written.",
+        "checked": "read"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

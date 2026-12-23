@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/Core/InvSquareSeriesLocatedCut.lean",
+  "verdicts": {
+    "convergesTo_of_rate": {
+      "hash": "c8b2a279d864",
+      "pullback": {
+        "result": "done",
+        "to": "T4",
+        "route": "QOU.Core.CutLimit.convergesTo_of_rate",
+        "evidence": "Core already proves the same statement over an Archimedean ordered field with the same proof; compared both texts.",
+        "checked": "lean"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "delete the copy and use QOU.Core.CutLimit.convergesTo_of_rate",
+        "evidence": "The file imports QOU.Core.CutLimit and opens its namespace. The example in docs/audits/proof-pullback/2026-12-23-checks.lean closes the exact statement with the Core theorem.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/BraidKnotOctonion/CechSphereFine.lean",
+  "verdicts": {
+    "H2.pull_pull'": {
+      "hash": "8fa35c7de019",
+      "pullback": {
+        "result": "yes",
+        "route": "H2.pull_pull for a presheaf of groups on any category, beside H2.pull in MathlibExt/CechColimit.lean",
+        "evidence": "No topology is used. H2.pull is defined for any category; H2.pull_pull in docs/audits/proof-pullback/2026-12-23-checks.lean proves the composite law there without choice, and this is the case of contPresheaf X G.",
+        "checked": "lean",
+        "to": "T0"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "the general H2.pull_pull replaces both copies",
+        "evidence": "CechSphereFine (H2.pull_pull') and CechSubdivCover (H2.pull_pull'') prove the same statement; the second also carries commutativity and discreteness it does not use.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}
