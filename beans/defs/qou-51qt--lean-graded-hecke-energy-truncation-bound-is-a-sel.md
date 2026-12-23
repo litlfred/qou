@@ -2,15 +2,21 @@
 # qou-51qt
 $schema: bean/1.0.0
 title: 'Lean: graded_hecke_energy_truncation_bound is a self-assuming projection'
-status: todo
+status: in-progress
 type: task
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:47Z
-updated_at: 2026-11-29T16:33:47Z
+updated_at: 2026-12-23T01:30:00Z
 parent: qou-uisz
 ---
 
 QOU.BraidsAndKnots.graded_hecke_energy_truncation_bound projects vanishes_above / vanishes_below from the hypothesis class GradedMarkovTraceDescent, i.e. assumes its conclusion. The narrative is now marked conditional on conj:gs-graded-markov-trace-existence. Restructure so the class carries the conjecture's inputs (grade-to-filtration correspondence, termination of J^•) and the bound is derived.
 
 From the narrative-proof owner-items pass, 2026-11-29.
+
+## 2026-12-23, thread "Complete the mass theory results, I–P" (issue #17835)
+
+Proved in Lean on branch claude/project-thread-e5cdx0-klr: H_{n+1}(q) at generic q is the product of the level-one KLR algebras of type A_infinity; every generator of nonzero degree is 0; a graded module has only the degrees of its generators, and one degree if indecomposable; all braids on n strands have the same confinement level. The bound by the confinement level is replaced by a bound by the degrees of generators. Waits for the owner's card on the paper text. Drafts: /mnt/project-files/milestone-drain-2026-12-22/round5/klr-paper-draft/.
+
+Left: after the card, write the blocks, retire the replaced ones, PR. Then state that the generators satisfy the general KLR relations of bean qou-klsh.
