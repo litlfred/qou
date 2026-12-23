@@ -1,6 +1,7 @@
 import BraidKnotOctonion.BMWClosure
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.LinearAlgebra.LinearIndependent.Basic
 
 /-!
 # A self-adjoint BMW representation has the largest kernel
@@ -12,6 +13,10 @@ power.
 
 `PosRep.ker_le`: if `θ` is *any* representation of the same BMW algebra in which `e_0 e_2 ⋯ e_{2k}`
 is torsion-free, then `θ x = 0` implies `ρ x = 0` for every `x` on the first `k + 1` strands.
+
+`PosRep.linearIndependent` is the same for a representation `θ` over a larger ring `L`, free over
+`K`: elements whose images under `ρ` are linearly independent over `K` have images under `θ` that are
+linearly independent over `L`.
 
 The closure `s` of `x x*` (`IsBMWRep.exists_close`) is read off in both representations. If
 `θ x = 0` then `s = 0`. In `ρ` the operator `x x*` is positive, and the closure of a positive
@@ -176,30 +181,23 @@ lemma exists_adj {k : ℕ} {x : BMW m z r r' δ} (hx : x ∈ tower K BMW.T BMW.E
     refine ⟨_, mul_mem hy hx, fun u v => ?_⟩
     simp only [map_mul, Module.End.mul_apply, h _ v, h' u]
 
-/-- **Every representation in which the closing element is torsion-free has its kernel inside that
-of the self-adjoint one.** -/
-theorem ker_le {k : ℕ} (hk : 2 * k + 1 < m) {A : Type*} [Ring A] [Algebra K A]
-    (θ : BMW m z r r' δ →ₐ[K] A) (hθ : ∀ s : K, s • cups (fun i => θ (BMW.E i)) k = 0 → s = 0)
-    {x : BMW m z r r' δ} (hx : x ∈ tower K BMW.T BMW.E k) (h : θ x = 0) :
+/-- `ρ x = 0` as soon as the closure of `x x'` vanishes in the BMW algebra for every `x'` on the
+same strands. -/
+theorem eq_zero_of_forall_close {k : ℕ} (hk : 2 * k + 1 < m) {x : BMW m z r r' δ}
+    (hx : x ∈ tower K BMW.T BMW.E k)
+    (h : ∀ x' ∈ tower K (BMW.T : Fin m → BMW m z r r' δ) BMW.E k,
+      closeL BMW.E k * (x * x') * closeR BMW.E k = 0) :
     BMW.lift H.toIsBMWRep x = 0 := by
   set ρ := BMW.lift H.toIsBMWRep
   obtain ⟨x', hx', hadj⟩ := H.exists_adj hx
   have hadj' : Adj B (ρ x') (ρ x) := fun u v => by rw [H.symm, ← hadj v u, H.symm]
-  have hmem := mul_mem hx hx'
-  obtain ⟨s, hs⟩ := (BMW.isBMWRep (K := K) (m := m) (z := z) (r := r) (r' := r')
-    (δ := δ)).exists_close (by omega : 2 * k < m) hmem
-  have hs0 : s = 0 := by
-    refine hθ s ?_
-    have := congrArg θ hs
-    rw [map_mul, map_mul, map_mul, h, zero_mul, mul_zero, zero_mul, map_smul, map_cups] at this
-    exact this.symm
   have hT : (fun i => ρ (BMW.T i)) = t := funext fun i => BMW.lift_T _ i
   have hE : (fun i => ρ (BMW.E i)) = e := funext fun i => BMW.lift_E _ i
   have hz : closeL e k * ρ (x * x') * closeR e k = 0 := by
-    have := congrArg ρ hs
-    rwa [hs0, zero_smul, map_zero, map_mul, map_mul, map_closeL, map_closeR, hE] at this
+    have := congrArg ρ (h x' hx')
+    rwa [map_zero, map_mul, map_mul, map_closeL, map_closeR, hE] at this
   have hρ : ρ (x * x') ∈ tower K t e k := by
-    have h1 : ρ (x * x') ∈ (tower K BMW.T BMW.E k).map ρ := ⟨_, hmem, rfl⟩
+    have h1 : ρ (x * x') ∈ (tower K BMW.T BMW.E k).map ρ := ⟨_, mul_mem hx hx', rfl⟩
     refine (?_ : (tower K BMW.T BMW.E k).map ρ ≤ tower K t e k) h1
     rw [tower, AlgHom.map_adjoin]
     refine Algebra.adjoin_le ?_
@@ -227,6 +225,70 @@ theorem ker_le {k : ℕ} (hk : 2 * k + 1 < m) {A : Type*} [Ring A] [Algebra K A]
   have := H.pos _ hne
   rw [hadj, h1, LinearMap.zero_apply, map_zero] at this
   exact lt_irrefl _ this
+
+section Compare
+
+variable {k : ℕ} {L A : Type*} [CommRing L] [Algebra K L] [Ring A] [Algebra K A] [Algebra L A]
+  [IsScalarTower K L A]
+
+/-- **Relations with larger coefficients.** Let `L ⊇ K` and let `θ` be a representation of the same
+BMW algebra in an `L`-algebra, in which the closing element is torsion-free over `L`. If
+`Σ_j l_j θ(x_j) = 0` with `l_j ∈ L` linearly independent over `K`, then `ρ x_j = 0` for all `j`. -/
+theorem eq_zero_of_sum (hk : 2 * k + 1 < m) (θ : BMW m z r r' δ →ₐ[K] A)
+    (hθ : ∀ s : L, s • cups (fun i => θ (BMW.E i)) k = 0 → s = 0) {ι : Type*} [Fintype ι]
+    {l : ι → L} (hl : LinearIndependent K l) {x : ι → BMW m z r r' δ}
+    (hx : ∀ j, x j ∈ tower K BMW.T BMW.E k) (h : ∑ j, l j • θ (x j) = 0) (j : ι) :
+    BMW.lift H.toIsBMWRep (x j) = 0 := by
+  refine H.eq_zero_of_forall_close hk (hx j) fun x' hx' => ?_
+  have hc (i : ι) : ∃ s : K, closeL BMW.E k * (x i * x') * closeR BMW.E k = s • cups BMW.E k :=
+    (BMW.isBMWRep (K := K) (m := m) (z := z) (r := r) (r' := r') (δ := δ)).exists_close
+      (by omega) (mul_mem (hx i) hx')
+  choose s hs using hc
+  have hsum : (∑ i, s i • l i) • cups (fun i => θ (BMW.E i)) k = 0 := by
+    calc _ = ∑ i, l i • θ (s i • cups BMW.E k) := by
+          rw [Finset.sum_smul]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [map_smul, map_cups, smul_assoc, smul_comm]
+      _ = θ (closeL BMW.E k) * (∑ i, l i • θ (x i)) * θ (x' * closeR BMW.E k) := by
+          rw [Finset.mul_sum, Finset.sum_mul]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [← hs, mul_smul_comm, smul_mul_assoc, ← map_mul, ← map_mul]
+          simp only [mul_assoc]
+      _ = 0 := by rw [h, mul_zero, zero_mul]
+  rw [hs, Fintype.linearIndependent_iff.mp hl s (hθ _ hsum) j, zero_smul]
+
+/-- **Every representation in which the closing element is torsion-free has its kernel inside that
+of the self-adjoint one.** -/
+theorem ker_le (hk : 2 * k + 1 < m) (θ : BMW m z r r' δ →ₐ[K] A)
+    (hθ : ∀ s : K, s • cups (fun i => θ (BMW.E i)) k = 0 → s = 0)
+    {x : BMW m z r r' δ} (hx : x ∈ tower K BMW.T BMW.E k) (h : θ x = 0) :
+    BMW.lift H.toIsBMWRep x = 0 :=
+  H.eq_zero_of_sum hk θ hθ (ι := Unit) (l := fun _ => (1 : K))
+    (Fintype.linearIndependent_iff.mpr fun g hg i => by simpa using hg) (fun _ => hx)
+    (by simpa using h) ()
+
+/-- **Linear independence passes from `ρ` over `K` to `θ` over `L`**, for `L` free over `K`. -/
+theorem linearIndependent (hk : 2 * k + 1 < m) {κ : Type*} [Fintype κ] (l : Module.Basis κ K L)
+    (θ : BMW m z r r' δ →ₐ[K] A)
+    (hθ : ∀ s : L, s • cups (fun i => θ (BMW.E i)) k = 0 → s = 0) {ι : Type*} [Fintype ι]
+    {w : ι → BMW m z r r' δ} (hw : ∀ i, w i ∈ tower K BMW.T BMW.E k)
+    (h : LinearIndependent K fun i => BMW.lift H.toIsBMWRep (w i)) :
+    LinearIndependent L fun i => θ (w i) := by
+  refine Fintype.linearIndependent_iff.mpr fun c hc i => ?_
+  have key : ∑ j, l j • θ (∑ i, l.repr (c i) j • w i) = 0 := by
+    rw [← hc]
+    simp only [map_sum, map_smul, Finset.smul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    conv_rhs => rw [← l.sum_repr (c i), Finset.sum_smul]
+    exact Finset.sum_congr rfl fun j _ => by rw [smul_assoc, smul_comm]
+  have h0 := H.eq_zero_of_sum hk θ hθ l.linearIndependent
+    (fun j => Subalgebra.sum_mem _ fun i _ => Subalgebra.smul_mem _ (hw i) _) key
+  refine l.repr.map_eq_zero_iff.mp (Finsupp.ext fun j => ?_)
+  refine Fintype.linearIndependent_iff.mp h (fun i => l.repr (c i) j) ?_ i
+  simpa only [map_sum, map_smul] using h0 j
+
+end Compare
 
 end PosRep
 

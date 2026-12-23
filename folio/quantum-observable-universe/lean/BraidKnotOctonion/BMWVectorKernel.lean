@@ -189,6 +189,12 @@ lemma spWeight_mul_rev (s : Kˣ) (hN : Even N) (i : Fin N) :
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+lemma subsingleton_TPow_zero (n : ℕ) : Subsingleton (TPow K (Fin 0 → K) (n + 2)) := by
+  refine subsingleton_of_forall_eq 0 fun u => ?_
+  obtain ⟨g, rfl⟩ := exists_sum_tmul (Pi.basisFun K (Fin 0)) u
+  exact Finset.sum_empty
+
 /-- The kernel statement for `Ř` with weights for which `d_i d_{i'}` does not depend on `i`. -/
 theorem vector_ker_le {q q' r r' : K} (hd : ∀ i, d i * d i.rev = ε)
     (h : IsBMW q q' r r' (rMat q q' d) (cupT d) (capT d)) {n k : ℕ} (hk : 2 * k < n)
@@ -199,14 +205,39 @@ theorem vector_ker_le {q q' r r' : K} (hd : ∀ i, d i * d i.rev = ε)
     (h0 : θ x = 0) : tensorRep h n x = 0 := by
   cases N with
   | zero =>
-    have hV : Subsingleton (TPow K (Fin 0 → K) (n + 2)) := by
-      refine subsingleton_of_forall_eq 0 fun u => ?_
-      obtain ⟨g, rfl⟩ := exists_sum_tmul (Pi.basisFun K (Fin 0)) u
-      exact Finset.sum_empty
+    have := subsingleton_TPow_zero (K := K) n
     exact LinearMap.ext fun _ => Subsingleton.elim _ _
   | succ N =>
     refine tensorRep_ker_le h hasON_stdForm (adj_rMat q q' hd) (adj_capCup hd)
       (e 0 ⊗ₜ e (Fin.rev 0)) ?_ hk θ hθ hx h0
+    rw [capCup_apply, if_pos ⟨rfl, Fin.rev_rev 0⟩]
+    exact Units.ne_zero _
+
+/-- Linear independence passes from the action through `Ř` to every representation `θ` of the same
+BMW algebra in which the closing element is torsion-free, also over a larger ring. -/
+theorem vector_linearIndependent {q q' r r' : K} (hd : ∀ i, d i * d i.rev = ε)
+    (h : IsBMW q q' r r' (rMat q q' d) (cupT d) (capT d)) {n k : ℕ} (hk : 2 * k < n)
+    {L A κ : Type*} [CommRing L] [Algebra K L] [Fintype κ] (l : Module.Basis κ K L) [Ring A]
+    [Algebra K A] [Algebra L A] [IsScalarTower K L A]
+    (θ : BMW (n + 1) (q - q') r r' (capT d (cupT d)) →ₐ[K] A)
+    (hθ : ∀ s : L, s • cups (fun i => θ (BMW.E i)) k = 0 → s = 0) {ι : Type*} [Fintype ι]
+    {w : ι → BMW (n + 1) (q - q') r r' (capT d (cupT d))}
+    (hw : ∀ i, w i ∈ tower K BMW.T BMW.E k)
+    (hi : LinearIndependent K fun i => tensorRep h n (w i)) :
+    LinearIndependent L fun i => θ (w i) := by
+  cases N with
+  | zero =>
+    have := subsingleton_TPow_zero (K := K) n
+    have hι : IsEmpty ι := ⟨fun i =>
+      one_ne_zero (α := K) (by
+        classical
+        have h1 := Fintype.linearIndependent_iff.mp hi (fun _ => 1)
+          (LinearMap.ext fun _ => Subsingleton.elim _ _) i
+        exact h1)⟩
+    exact linearIndependent_empty_type
+  | succ N =>
+    refine tensorRep_linearIndependent h hasON_stdForm (adj_rMat q q' hd) (adj_capCup hd)
+      (e 0 ⊗ₜ e (Fin.rev 0)) ?_ hk l θ hθ hw hi
     rw [capCup_apply, if_pos ⟨rfl, Fin.rev_rev 0⟩]
     exact Units.ne_zero _
 
@@ -227,6 +258,26 @@ theorem sp_ker_le (s : Kˣ) {N : ℕ} (hN : Even N) {n k : ℕ} (hk : 2 * k < n)
     {x : BMW (n + 1) _ _ _ _} (hx : x ∈ tower K BMW.T BMW.E k) (h0 : θ x = 0) :
     spRep s hN n x = 0 :=
   vector_ker_le (spWeight_mul_rev s hN) (sp_isBMW s hN) hk θ hθ hx h0
+
+/-- **`so(N)`, every `N`**: elements on the first `k + 1` strands that act linearly independently
+through the `R`-matrix are linearly independent in `θ`, also over a larger ring `L`. -/
+theorem so_linearIndependent (s : Kˣ) (N : ℕ) {n k : ℕ} (hk : 2 * k < n) {L A κ : Type*}
+    [CommRing L] [Algebra K L] [Fintype κ] (l : Module.Basis κ K L) [Ring A] [Algebra K A]
+    [Algebra L A] [IsScalarTower K L A] (θ : BMW (n + 1) _ _ _ _ →ₐ[K] A)
+    (hθ : ∀ c : L, c • cups (fun i => θ (BMW.E i)) k = 0 → c = 0) {ι : Type*} [Fintype ι]
+    {w : ι → BMW (n + 1) _ _ _ _} (hw : ∀ i, w i ∈ tower K BMW.T BMW.E k)
+    (hi : LinearIndependent K fun i => soRep s N n (w i)) : LinearIndependent L fun i => θ (w i) :=
+  vector_linearIndependent (soWeight_mul_rev s) (so_isBMW s N) hk l θ hθ hw hi
+
+/-- **`sp(N)`, every even `N`**: the same statement. -/
+theorem sp_linearIndependent (s : Kˣ) {N : ℕ} (hN : Even N) {n k : ℕ} (hk : 2 * k < n)
+    {L A κ : Type*} [CommRing L] [Algebra K L] [Fintype κ] (l : Module.Basis κ K L) [Ring A]
+    [Algebra K A] [Algebra L A] [IsScalarTower K L A] (θ : BMW (n + 1) _ _ _ _ →ₐ[K] A)
+    (hθ : ∀ c : L, c • cups (fun i => θ (BMW.E i)) k = 0 → c = 0) {ι : Type*} [Fintype ι]
+    {w : ι → BMW (n + 1) _ _ _ _} (hw : ∀ i, w i ∈ tower K BMW.T BMW.E k)
+    (hi : LinearIndependent K fun i => spRep s hN n (w i)) :
+    LinearIndependent L fun i => θ (w i) :=
+  vector_linearIndependent (spWeight_mul_rev s hN) (sp_isBMW s hN) hk l θ hθ hw hi
 
 end Vector
 

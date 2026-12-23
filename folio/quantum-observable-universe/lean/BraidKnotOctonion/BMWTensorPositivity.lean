@@ -297,6 +297,19 @@ theorem tensorRep_ker_le (h : IsBMW q q' r r' T Ω β) (hB : HasON B) (hT : Adj 
     tensorRep h n x = 0 :=
   (posRep h hB hT hE v hv n).ker_le (by omega) θ hθ hx h0
 
+/-- Linear independence passes from the action on `V^{⊗(n+2)}` to every such representation `θ`,
+also over a larger ring `L`, free over `K`. -/
+theorem tensorRep_linearIndependent (h : IsBMW q q' r r' T Ω β) (hB : HasON B)
+    (hT : Adj (tf B B) T T) (hE : Adj (tf B B) (capCup Ω β) (capCup Ω β)) (v : V ⊗[K] V)
+    (hv : tf B B (capCup Ω β v) v ≠ 0) {n k : ℕ} (hk : 2 * k < n) {L A κ : Type*} [CommRing L]
+    [Algebra K L] [Fintype κ] (l : Module.Basis κ K L) [Ring A] [Algebra K A] [Algebra L A]
+    [IsScalarTower K L A] (θ : BMW (n + 1) (q - q') r r' (β Ω) →ₐ[K] A)
+    (hθ : ∀ s : L, s • cups (fun i => θ (BMW.E i)) k = 0 → s = 0) {ι : Type*} [Fintype ι]
+    {w : ι → BMW (n + 1) (q - q') r r' (β Ω)} (hw : ∀ i, w i ∈ tower K BMW.T BMW.E k)
+    (hi : LinearIndependent K fun i => tensorRep h n (w i)) :
+    LinearIndependent L fun i => θ (w i) :=
+  (posRep h hB hT hE v hv n).linearIndependent (by omega) l θ hθ hw hi
+
 end Powers
 
 end QOU.KohnoBCD.BMWTensor
