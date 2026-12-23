@@ -443,7 +443,7 @@ theorem r2_step [Fintype E] (R : Code E) (J : Multiset (E × E × ℤ)) (i : Fin
         exact ⟨hbd.2.2.1, hbd.2.2.2, hbd.1, hbd.2.1⟩)
     refine (ReidemeisterEquiv.of_move mv).symm.of_eq ?_ ?_
     · refine code_ext ?_ ?_ <;> simp [cd, ofXs, ofJs, bigonPar, lx, ← Multiset.singleton_add] <;> abel
-    · refine code_ext ?_ ?_ <;> simp [cd, ofXs, ofJs, ← Multiset.singleton_add] <;> abel
+    · refine code_ext ?_ ?_ <;> simp [cd, ofXs, ofJs, ← Multiset.singleton_add] <;> try abel
   · have mv := Move.r2par (R + cd 0 J) (T i.castSucc) (B i.castSucc) (T i.succ) (B i.succ)
       (M i.succ) (M i.castSucc) true hM' hM hne.symm (by
         simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq]
@@ -451,7 +451,7 @@ theorem r2_step [Fintype E] (R : Code E) (J : Multiset (E × E × ℤ)) (i : Fin
           ⟨hbd.2.2.2.2, hbd.2.2.2.1⟩⟩)
     refine (ReidemeisterEquiv.of_move mv).symm.of_eq ?_ ?_
     · refine code_ext ?_ ?_ <;> simp [cd, ofXs, ofJs, bigonPar, lx, ← Multiset.singleton_add] <;> abel
-    · refine code_ext ?_ ?_ <;> simp [cd, ofXs, ofJs, ← Multiset.singleton_add] <;> abel
+    · refine code_ext ?_ ?_ <;> simp [cd, ofXs, ofJs, ← Multiset.singleton_add] <;> try abel
 
 omit [DecidableEq E] in
 theorem mem_others {i : Fin m} {p : Fin (m + 1)} : p ∈ others i ↔ p ≠ i.castSucc ∧ p ≠ i.succ := by
@@ -1390,6 +1390,167 @@ theorem cloEq_of_conGen {x y : FreeMonoid (Option (Fin m × Bool))} (h : conGen 
     have h2 := ih' (u ++ b.toList) v
     simp only [FreeMonoid.toList_mul, List.append_assoc] at h1 h2 ⊢
     exact h1.trans h2
+
+/-! ### Rotating a closure -/
+
+/-- **A letter moves from the top of a closure to its bottom**, by a turn slide past its crossing. -/
+theorem cloEq_rotate_some (i : Fin m) (s : Bool) (w : List (Option (Fin m × Bool))) :
+    CloEq (some (i, s) :: w) (w ++ [some (i, s)]) := by
+  set n := w.length with hn
+  set a := i.castSucc
+  set b := i.succ
+  have hab : a ≠ b := fun e => by simp [a, b, Fin.ext_iff] at e
+  let ρ : ℕ → Fin (m + 1) → Fin (n + 1 + 1) × Fin (m + 1) := can (n + 1)
+  let ρ' : ℕ → Fin (m + 1) → Fin (n + 1 + 1) × Fin (m + 1) := fun k p =>
+    if k < n + 1 then ρ (k + 1) p else ρ 0 (Equiv.swap a b p)
+  have hlen : (w ++ [some (i, s)]).length = n + 1 := by simp [hn]
+  have i2 := cc_embed (w ++ [some (i, s)]) ρ' (by
+    intro k k' p p' hk hk' e
+    rw [hlen] at hk hk'
+    simp only [ρ', ρ, can] at e
+    split_ifs at e <;> simp only [Prod.mk.injEq, Fin.mk.injEq] at e
+    · exact ⟨by omega, e.2⟩
+    · omega
+    · omega
+    · exact ⟨by omega, (Equiv.swap a b).injective e.2⟩)
+  refine ReidemeisterEquiv.trans ?_ i2.symm
+  show ReidemeisterEquiv ⟨_, clo (some (i, s) :: w) ρ⟩ ⟨_, clo (w ++ [some (i, s)]) ρ'⟩
+  set T := ρ (n + 1)
+  set Z := ρ 0
+  set Y := ρ 1
+  set Z' : Fin (m + 1) → Fin (n + 1 + 1) × Fin (m + 1) := fun p => Z (Equiv.swap a b p)
+  set W := wc w (sh ρ 1)
+  set O := othersL i
+  have hO : O.Nodup := (List.nodup_finRange _).filter _
+  have hZO : ∀ p ∈ O, Z' p = Z p := fun p hp => by
+    obtain ⟨h1, h2⟩ := mem_othersL.1 hp
+    exact congrArg Z (Equiv.swap_apply_of_ne_of_ne h1 h2)
+  have hZa : Z' a = Z b := by simp [Z']
+  have hZb : Z' b = Z a := by simp [Z']
+  have hZZ : ∀ p q, Z p = Z q → p = q := fun p q e => (Prod.mk.inj e).2
+  have hZT : ∀ p q, Z p ≠ T q := fun p q e => by simp [Z, T, ρ, can, Prod.ext_iff] at e
+  have hZY : ∀ p q, Z p ≠ Y q := fun p q e => by simp [Z, Y, ρ, can, Prod.ext_iff] at e
+  have hZW : ∀ p, ¬ W.Occurs (Z p) := fun p h => by
+    obtain ⟨k, q, hk, e⟩ := occurs_wc h
+    simp [Z, sh, ρ, can, Prod.ext_iff] at e
+  -- both closures as a part with the letter and the joins of the other strands
+  have L0 : clo (some (i, s) :: w) ρ = W + cd {lx i s Z Y} {(T a, Z a, 1), (T b, Z b, 1)} +
+      cd 0 ↑(O.map fun p => (T p, Z p, (1 : ℤ))) + cd 0 ↑(O.map fun p => (Z p, Y p, (0 : ℤ))) := by
+    show lc (some (i, s)) (ρ 0) (ρ 1) + wc w (sh ρ 1) + ic 1 (ρ (n + 1)) (ρ 0) = _
+    refine code_ext ?_ ?_
+    · simp [lc, ic, cd, W, ← Multiset.singleton_add]; abel
+    · simp only [lc, ic, cd, add_js, univ_split i, others_eq, lj_eq, Multiset.map_coe, W, Z, Y, T, O]
+      simp [Multiset.insert_eq_cons, ← Multiset.singleton_add]; abel
+  have ew : wc w ρ' = W := wc_congr w fun k hk => funext fun p => by
+    simp only [ρ', sh, if_pos (show k < n + 1 by omega), Nat.add_comm 1 k]
+  have e1 : ρ' n = T := funext fun p => by simp only [ρ', if_pos (Nat.lt_succ_self n), T]
+  have e2 : ρ' (n + 1) = Z' := funext fun p => by simp only [ρ', if_neg (lt_irrefl _), Z', Z]
+  have e0 : ρ' 0 = Y := funext fun p => by simp only [ρ', if_pos (Nat.succ_pos n), Y, Nat.zero_add]
+  have R0 : clo (w ++ [some (i, s)]) ρ' = W + cd {lx i s T Z'} {(Z' a, Y a, 1), (Z' b, Y b, 1)} +
+      cd 0 ↑(O.map fun p => (T p, Z p, (0 : ℤ))) + cd 0 ↑(O.map fun p => (Z p, Y p, (1 : ℤ))) := by
+    rw [clo, wc_append, hlen, ew]
+    have : wc [some (i, s)] (sh ρ' n) = lc (some (i, s)) (ρ' n) (ρ' (n + 1)) + cd 0 0 := by
+      simp only [wc, sh, Nat.add_zero]
+    rw [this, e1, e2, e0]
+    have m1 : O.map (fun p => (T p, Z' p, (0 : ℤ))) = O.map fun p => (T p, Z p, 0) :=
+      List.map_congr_left fun p hp => by rw [hZO p hp]
+    have m2 : O.map (fun p => (Z' p, Y p, (1 : ℤ))) = O.map fun p => (Z p, Y p, 1) :=
+      List.map_congr_left fun p hp => by rw [hZO p hp]
+    refine code_ext ?_ ?_
+    · simp [lc, ic, cd, ← Multiset.singleton_add]
+    · simp only [lc, ic, cd, add_js, univ_split i, others_eq, lj_eq, Multiset.map_coe]
+      rw [m1, m2]
+      simp [Multiset.insert_eq_cons, ← Multiset.singleton_add, O]; abel
+  rw [L0, R0]
+  have hpa : ∀ p ∈ O, Z p ≠ Z a := fun p hp e => (mem_othersL.1 hp).1 (hZZ _ _ e)
+  have hpb : ∀ p ∈ O, Z p ≠ Z b := fun p hp e => (mem_othersL.1 hp).2 (hZZ _ _ e)
+  have frX : ∀ (X : Crossing (Fin (n + 1 + 1) × Fin (m + 1))) (J : Multiset _),
+      (∀ p ∈ O, ¬ X.Mentions (Z p)) → (∀ p ∈ O, ∀ j ∈ J, j.1 ≠ Z p ∧ j.2.1 ≠ Z p) →
+      ∀ p ∈ O, ¬ (W + cd {X} J).Occurs (Z p) := by
+    intro X J hX hJ p hp h
+    rw [occurs_add] at h
+    rcases h with h | ⟨x, hx, hm⟩ | ⟨j, hj, hm⟩
+    · exact hZW p h
+    · simp only [cd, Multiset.mem_singleton] at hx; subst hx; exact hX p hp hm
+    · rcases hm with hm | hm
+      · exact (hJ p hp j hj).1 hm
+      · exact (hJ p hp j hj).2 hm
+  have mt : ∀ p ∈ O, ∀ (U V : Fin (m + 1) → _), (∀ q, U q ≠ Z p ∨ q ≠ a ∧ q ≠ b) → (∀ q, V q ≠ Z p ∨ q ≠ a ∧ q ≠ b) →
+      ¬ (lx i s U V).Mentions (Z p) := by
+    intro p hp U V hU hV hm
+    have ha := (hU a).resolve_right fun h => h.1 rfl
+    have hb' := (hU b).resolve_right fun h => h.2 rfl
+    have hc := (hV a).resolve_right fun h => h.1 rfl
+    have hd := (hV b).resolve_right fun h => h.2 rfl
+    cases s <;> simp only [lx, Crossing.Mentions, ↓reduceIte, Bool.false_eq_true] at hm <;>
+      rcases hm with hm | hm | hm | hm <;> first | exact ha hm | exact hb' hm | exact hc hm | exact hd hm
+  have m1 := mrgRow (W + cd {lx i s Z Y} {(T a, Z a, 1), (T b, Z b, 1)}) O hO T Z Y 1 0
+    (fun p _ q _ e => hZZ p q e)
+    (frX _ _ (fun p hp => mt p hp Z Y (fun q => by
+        by_cases hq : q = a ∨ q = b
+        · rcases hq with rfl | rfl
+          · exact .inl (hpa p hp).symm
+          · exact .inl (hpb p hp).symm
+        · push_neg at hq; exact .inr hq)
+      (fun q => .inl fun e => hZY p q e.symm))
+      (fun p hp j hj => by
+        simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hj
+        rcases hj with rfl | rfl
+        · exact ⟨fun e => hZT p a e.symm, fun e => hpa p hp e.symm⟩
+        · exact ⟨fun e => hZT p b e.symm, fun e => hpb p hp e.symm⟩))
+    (fun p _ q _ => hZT p q) (fun p _ q _ => hZY p q)
+  have m2 := mrgRow (W + cd {lx i s T Z'} {(Z' a, Y a, 1), (Z' b, Y b, 1)}) O hO T Z Y 0 1
+    (fun p _ q _ e => hZZ p q e)
+    (frX _ _ (fun p hp => mt p hp T Z' (fun q => .inl fun e => hZT p q e.symm) (fun q => by
+        by_cases hq : q = a ∨ q = b
+        · rcases hq with rfl | rfl
+          · rw [hZa]; exact .inl (hpb p hp).symm
+          · rw [hZb]; exact .inl (hpa p hp).symm
+        · push_neg at hq; exact .inr hq))
+      (fun p hp j hj => by
+        simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hj
+        rcases hj with rfl | rfl
+        · exact ⟨by rw [hZa]; exact fun e => hpb p hp e.symm, fun e => hZY p a e.symm⟩
+        · exact ⟨by rw [hZb]; exact fun e => hpa p hp e.symm, fun e => hZY p b e.symm⟩))
+    (fun p _ q _ => hZT p q) (fun p _ q _ => hZY p q)
+  refine m1.trans (ReidemeisterEquiv.trans ?_ m2.symm)
+  set Q0 := W + cd 0 ↑(O.map fun p => (T p, Y p, (1 : ℤ)))
+  have fr0 : ∀ q, ¬ Q0.Occurs (Z q) := fun q h => by
+    rw [occurs_add] at h
+    rcases h with h | ⟨_, h, _⟩ | ⟨j, hj, hm⟩
+    · exact hZW q h
+    · simp [cd] at h
+    · simp only [cd, Multiset.mem_coe, List.mem_map] at hj
+      obtain ⟨r, _, rfl⟩ := hj
+      rcases hm with hm | hm
+      · exact hZT q r hm.symm
+      · exact hZY q r hm.symm
+  have hZab : Z a ≠ Z b := fun e => hab (hZZ _ _ e)
+  have ea : i.castSucc = a := rfl
+  have eb : i.succ = b := rfl
+  have hbd : ∀ x ∈ ({T b, Y a, T a, Y b} : Set _), x ≠ Z b ∧ x ≠ Z a ∧ x ≠ Z a ∧ x ≠ Z b := by
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq]
+    exact ⟨⟨fun e => hZT _ _ e.symm, fun e => hZT _ _ e.symm, fun e => hZT _ _ e.symm, fun e => hZT _ _ e.symm⟩,
+      ⟨fun e => hZY _ _ e.symm, fun e => hZY _ _ e.symm, fun e => hZY _ _ e.symm, fun e => hZY _ _ e.symm⟩,
+      ⟨fun e => hZT _ _ e.symm, fun e => hZT _ _ e.symm, fun e => hZT _ _ e.symm, fun e => hZT _ _ e.symm⟩,
+      ⟨fun e => hZY _ _ e.symm, fun e => hZY _ _ e.symm, fun e => hZY _ _ e.symm, fun e => hZY _ _ e.symm⟩⟩
+  cases s
+  · have sl := ReidemeisterEquiv.slide Q0 (T a) (Y b) (T b) (Y a) (Z a) (Z b) false 1 (fr0 _) (fr0 _) hZab
+      (by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq] at hbd ⊢
+        exact ⟨⟨hbd.2.2.1.2.1, hbd.2.2.1.1⟩, ⟨hbd.2.2.2.2.1, hbd.2.2.2.1⟩, ⟨hbd.1.2.1, hbd.1.1⟩,
+          ⟨hbd.2.1.2.1, hbd.2.1.1⟩⟩)
+    refine sl.of_eq ?_ ?_
+    · refine code_ext ?_ ?_ <;> simp [Q0, lx, cd, ofXs, ofJs, ea, eb, ← Multiset.singleton_add] <;> try abel
+    · refine code_ext ?_ ?_ <;> simp [Q0, lx, cd, ofXs, ofJs, ea, eb, hZa, hZb, ← Multiset.singleton_add] <;> try abel
+  · have sl := ReidemeisterEquiv.slide Q0 (T b) (Y a) (T a) (Y b) (Z b) (Z a) true 1 (fr0 _) (fr0 _) hZab.symm
+      (by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq] at hbd ⊢
+        exact ⟨⟨hbd.1.1, hbd.1.2.1⟩, ⟨hbd.2.1.1, hbd.2.1.2.1⟩, ⟨hbd.2.2.1.1, hbd.2.2.1.2.1⟩,
+          ⟨hbd.2.2.2.1, hbd.2.2.2.2.1⟩⟩)
+    refine sl.of_eq ?_ ?_
+    · refine code_ext ?_ ?_ <;> simp [Q0, lx, cd, ofXs, ofJs, ea, eb, ← Multiset.singleton_add] <;> try abel
+    · refine code_ext ?_ ?_ <;> simp [Q0, lx, cd, ofXs, ofJs, ea, eb, hZa, hZb, ← Multiset.singleton_add] <;> try abel
 
 end Markov
 
