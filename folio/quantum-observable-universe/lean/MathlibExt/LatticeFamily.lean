@@ -1,6 +1,8 @@
 import MathlibExt.DedekindLocalData
 import MathlibExt.LatticeOrbitArgument
 import MathlibExt.HomologicalStability
+import MathlibExt.DedekindApprox
+import MathlibExt.TransvectionDet
 
 /-!
 # Groups of lattice stabilisers over a Dedekind domain
@@ -251,5 +253,49 @@ theorem step_bijective {S : Set (HeightOneSpectrum R)} (hp : p ∉ S) (D : Data 
     exact (bijective_inclusion_congr₂ k (Γ₀_upd hp D _) (Γ₀_upd hp D _) _ _ t).1 (hH l hl t ht)
 
 end Step
+
+/-! ## Transvections are dense at a new prime -/
+
+section Density
+
+variable (S : Set (HeightOneSpectrum R)) (D : Data R N)
+
+/-- **Admissible data**: away from `S`, the lattices of `D v` are fixed by every transvection whose
+entries lie in `O_v`, and in `ϖ_v ^ M · O_v` when `v ∈ T`. -/
+def Admissible (T : Set (HeightOneSpectrum R)) (M : ℕ) : Prop :=
+  ∀ v ∉ S, ∀ L ∈ D v, ∀ (j : Fin N) (w : V) (hw : w j = 0),
+    (∀ i, ∃ o : DedekindLocal.O v, w i = algebraMap _ K o) →
+    (v ∈ T → ∀ i, ∃ o : DedekindLocal.O v, w i = algebraMap _ K (DedekindLocal.ϖ v ^ M * o)) →
+      act (DedekindLocal.O v) (CoordTransvection.τ j w hw) L = L
+
+/-- **Transvections are `p`-adically dense** in `Γ₀ (insert p S) D` for admissible data with
+finite `T`: every transvection is `ϖ_p²`-close to one in the group. -/
+theorem exists_τ_mem {p : HeightOneSpectrum R} {T : Set (HeightOneSpectrum R)} (hT : T.Finite)
+    {M : ℕ} (hD : Admissible (insert p S) D T M) (j : Fin N) (v : V)
+    (hv : v j = 0) : ∃ (v' : V) (hv' : v' j = 0),
+      CoordTransvection.τ j v' hv' ∈ Γ₀ R (insert p S) D ∧
+        ∀ i, ∃ c : DedekindLocal.O p, v' i - v i =
+          algebraMap _ K (DedekindLocal.ϖ p ^ 2 * c) := by
+  have hc := fun i => DedekindLocal.exists_approx p hT.toFinset M (v i)
+  let v' : V := Function.update (fun i => (hc i).choose) j 0
+  have hv' : v' j = 0 := Function.update_self _ _ _
+  refine ⟨v', hv', ⟨⟨1, ?_⟩, fun w hw L hL => hD w hw L hL j v' hv' (fun i => ?_)
+    (fun hwT i => ?_)⟩, fun i => ?_⟩
+  · rw [Units.val_one, map_one, CoordTransvection.det_τ]
+  · by_cases hi : i = j
+    · subst hi; exact ⟨0, by rw [hv', map_zero]⟩
+    · rw [show v' i = (hc i).choose from Function.update_of_ne hi _ _]
+      exact ((hc i).choose_spec.2 w fun h => hw (h ▸ Set.mem_insert _ _)).1
+  · by_cases hi : i = j
+    · subst hi; exact ⟨0, by rw [hv', mul_zero, map_zero]⟩
+    · rw [show v' i = (hc i).choose from Function.update_of_ne hi _ _]
+      exact ((hc i).choose_spec.2 w fun h => hw (h ▸ Set.mem_insert _ _)).2
+        (hT.mem_toFinset.2 hwT)
+  · by_cases hi : i = j
+    · subst hi; exact ⟨0, by rw [hv', hv, sub_zero, mul_zero, map_zero]⟩
+    · rw [show v' i = (hc i).choose from Function.update_of_ne hi _ _]
+      exact (hc i).choose_spec.1
+
+end Density
 
 end LatticeFamily
