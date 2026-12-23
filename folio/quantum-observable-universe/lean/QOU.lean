@@ -778,6 +778,7 @@ import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 import QOU.BraidsAndKnots.CupChangeOfGenerators
+import QOU.BraidsAndKnots.NucleonWeightSpaceEnd
 import QOU.BraidsAndKnots.FigureEightJones
 import QOU.BraidsAndKnots.FigureEightJonesDegree
 import QOU.BraidsAndKnots.FigureEightReduction
