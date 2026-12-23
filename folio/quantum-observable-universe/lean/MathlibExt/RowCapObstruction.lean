@@ -32,8 +32,8 @@ arithmetically.
 * `schur_weyl_cube_split_two_three` — the multiplicities account for all of
   `V^{⊗3}` at the two decisive values, `8 = 2³` and `27 = 3³`, so the `N = 2`
   deficit is located in the vanishing alternating channel and not in some
-  unaccounted-for piece.  (The general identity for all `N` is Worpitzky's,
-  with Eulerian numbers `⟨3,k⟩ = 1, 4, 1`; it is *not* formalised here.)
+  unaccounted-for piece.  The identity for all `N`, Worpitzky's with Eulerian
+  numbers `⟨3,k⟩ = 1, 4, 1`, is `schur_weyl_cube_split`.
 * `eightfold_channels_at_two` / `eightfold_channels_at_three` — the two
   instances: at `N = 2` the split is `4 + 4 + 0 = 8`, at `N = 3` it is
   `10 + 16 + 1 = 27`.

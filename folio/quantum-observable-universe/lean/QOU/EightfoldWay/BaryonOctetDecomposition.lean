@@ -83,6 +83,13 @@ theorem baryon_octet_decomposition :
       let pS := Op2.smul u (op21Sigma0 q qi + Op2.smul qi 1)
       (pL + pS = 1 ∧ pL * pL = pL ∧ pS * pS = pS ∧ pL * pS = 0 ∧ pS * pL = 0 ∧
         pL.trace = 1 ∧ pS.trace = 1) ∧
+      -- the same traces as the projectors on the words of content `uud`, the `(3)` part removed
+      ((pL * op21Sigma0 q qi).trace = -qi ∧ (pS * op21Sigma0 q qi).trace = q ∧
+        (pL * op21Sigma0 q qi).trace = u * (eLambdaCleared q qi * opA1 q qi).trace ∧
+        qInt3 q qi * (pS * op21Sigma0 q qi).trace = u * (eSigma0Cleared q qi * opA1 q qi).trace ∧
+        (pL * op21Sigma1 q qi).trace = u * (eLambdaCleared q qi * opA2 q qi).trace ∧
+        qInt3 q qi * (pS * op21Sigma1 q qi).trace
+          = u * (eSigma0Cleared q qi * opA2 q qi).trace) ∧
       jm2 q qi * jm3 q qi = jm3 q qi * jm2 q qi ∧
       (pS * jm2 q qi).trace = q ^ 2 ∧ (pL * jm2 q qi).trace = qi ^ 2 ∧
       (pS * op21V q qi).trace = q ^ 6 * (pL * op21V q qi).trace ∧
@@ -98,7 +105,7 @@ theorem baryon_octet_decomposition :
   have ml : ∀ X Y : Op2 R, Op2.smul u X * Y = Op2.smul u (X * Y) := fun X Y => by
     ext <;> simp <;> ring
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := projDiquark_complete_orthogonal_idempotents q qi
-  obtain ⟨j1, j2, j3, -⟩ := jm2_jm3_comm_and_diquark_split hq
+  obtain ⟨j1, j2, j3, -, j5, j6⟩ := jm2_jm3_comm_and_diquark_split hq
   obtain ⟨-, -, v1, v2⟩ := trace_projDiquark_V_and_V3_split hq
   have eL : pL = Op2.smul u (projDiquarkLambda q qi) := rfl
   have eS : pS = Op2.smul u (projDiquarkSigma0 q qi) := rfl
@@ -114,8 +121,17 @@ theorem baryon_octet_decomposition :
       ext <;> simp <;> ring
     rw [this, hX]
     ext <;> simp
+  obtain ⟨-, -, -, r4, r5, r6, -⟩ := eLambda_eSigma0_commRing_resolution hq
+  have tL1 : (projDiquarkLambda q qi * op21Sigma0 q qi).trace = -qi * (q + qi) := by
+    rw [projDiquarkLambda_eq]; simp [op21Sigma0, Op2.trace]; ring
+  have tS1 : (projDiquarkSigma0 q qi * op21Sigma0 q qi).trace = q * (q + qi) := by
+    rw [projDiquarkSigma0_eq]; simp [op21Sigma0, Op2.trace]; ring
+  have tL : (eLambdaCleared q qi).trace = q + qi := by
+    simp [eLambdaCleared, opA1, Op3.trace]
+  have tr3 : ∀ (c : R) (X : Op3 R), (Op3.smul c X).trace = c * X.trace := fun c X => by
+    simp only [Op3.trace, Op3.smul]; ring
   rw [eL, eS]
-  refine ⟨⟨?_, sq _ h2, sq _ h3, zr _ _ h4, zr _ _ h5, ?_, ?_⟩, j1, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨?_, sq _ h2, sq _ h3, zr _ _ h4, zr _ _ h5, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, j1, ?_, ?_, ?_, ?_⟩
   · have : Op2.smul u (projDiquarkLambda q qi) + Op2.smul u (projDiquarkSigma0 q qi)
         = Op2.smul u (projDiquarkLambda q qi + projDiquarkSigma0 q qi) := by
       ext <;> simp <;> ring
@@ -123,6 +139,12 @@ theorem baryon_octet_decomposition :
     ext <;> simp [hu]
   · rw [tr, h6, hu]
   · rw [tr, h7, hu]
+  · rw [ml, tr, tL1]; linear_combination -qi * hu
+  · rw [ml, tr, tS1]; linear_combination q * hu
+  · rw [ml, tr, tL1, r5, tr3, tL]
+  · rw [ml, tr, tS1, r6, tr3, r4]; unfold qInt2; ring
+  · rw [ml, tr, j5]
+  · rw [ml, tr, ← j6]; ring
   · rw [ml, tr, j2]; linear_combination q ^ 2 * hu
   · rw [ml, tr, j3]; linear_combination qi ^ 2 * hu
   · rw [ml, ml, tr, tr, v1]; ring

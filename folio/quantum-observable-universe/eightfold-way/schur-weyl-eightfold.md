@@ -99,7 +99,7 @@ at $N = 2$ --- it is structurally unavailable.  This is a structural
 exclusion, and the invariant justifying it is the Schur--Weyl row cap.
 
 **The duality itself is proved for every $N$.**
-Over any field, for $q \neq 0$ not a root of unity, the images of
+Over $\mathbb{C}$, and in the formal proof over any field, for $q \neq 0$ not a root of unity, the images of
 $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ on $V^{\otimes n}$ are each other's commutants
 ([quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)). For $\dim V = 2$ and $q \in \mathbb{C}$ more is known:
 the induced trace is the Markov trace with $z = q^3/(q^2+1)$, the kernel of the action is

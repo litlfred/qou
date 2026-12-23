@@ -3,7 +3,7 @@ export default proposition({
   label: "prop:content-scaling-correspondence",
   title: "Box content is the $q$-Jucys--Murphy eigenvalue exponent",
   lean: { ref: "qou:QOU.SchurWeyl.SeminormalRep.seminormalRep_qJM", validation: "not_checked" },
-  uses: ["prop:knot-eigenbasis-complete", "rem:hecke-algebra-from-braiding"],
+  uses: ["prop:quantum-schur-weyl-duality", "rem:hecke-algebra-from-braiding"],
   proofs: ["prf:content-scaling-correspondence"],
   cites: ["ram1997"],
   authorNotes: [

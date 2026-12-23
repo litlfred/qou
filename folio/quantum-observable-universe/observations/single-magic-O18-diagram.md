@@ -17,7 +17,7 @@ The content sum is $c(\lambda_{Z=8}) = 0$. The Young diagram is symmetric under 
   ■
 ```
 
-The full-twist $\Delta_8^2$ acts on $V_{\lambda_{Z=8}}$ by $q^{c(\lambda_{Z=8})} = q^0 = 1$. The action is trivial, as the saturated-shell conjecture demands.
+The full-twist $\Delta_8^2$ acts on $V_{\lambda_{Z=8}}$ by $q^{2c(\lambda_{Z=8})} = q^0 = 1$. The action is trivial, as the saturated-shell conjecture demands.
 
 **$N$-block (frayed)**
 

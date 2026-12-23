@@ -43,10 +43,10 @@ sense as in the
 [Standard-Model appendix](#app:standard-model):
 *proved* (with a complete proof);
 *derived* (obtained from framework structure without fitted parameters);
-*standard* (a theorem of the ambient mathematics, such as Coxeter theory or
-$\mathrm{SU}(3)$ representation theory, that is cited, or of a general nature such as
-[quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality), which is proved in this
-work, and that carries no QOU content on its own);
+*standard* (a theorem of the ambient mathematics that carries no QOU content on
+its own: either cited, such as Coxeter theory or $\mathrm{SU}(3)$ representation
+theory, or proved in this work, such as
+[quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality));
 *conditional* (a rigorous consequence of a named hypothesis, principally
 $N = 3$); and *open* (a precisely identified missing object).
 

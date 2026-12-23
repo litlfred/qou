@@ -63,10 +63,24 @@ $$
   \operatorname{tr}(P_\Lambda V^3) - \operatorname{tr}(P_{\Sigma^0}V^3)
   = \frac{(q - q^{-1})^3 (q^2 + q^{-2})\,[3]_q}{[2]_q} .
 $$
+The operators $J_2$ and $J_3$ commute because $J_2J_3$ is the full twist, which is
+central, and $J_2$ is invertible.
+
+*The words of content $uud$.* The three words $uud, udu, duu$ span an
+$H_3(q)$-module isomorphic to $S^{(3)} \oplus S^{(2,1)}$. On $S^{(3)}$ every
+$\sigma_i$ is $q$, so $P_\Lambda$ vanishes there; cutting $P_{\Sigma^0}$ down to
+the other summand leaves the two projectors on $S^{(2,1)}$. So the traces are the
+same in both pictures:
+$\operatorname{tr}(P_\Lambda\sigma_1) = -q^{-1}$,
+$\operatorname{tr}(P_{\Sigma^0}\sigma_1) = q$,
+$\operatorname{tr}(P_\Lambda\sigma_2) = q^3/(q^2+1)$ and
+$\operatorname{tr}(P_{\Sigma^0}\sigma_2) = -1/(q(q^2+1))$.
+
 Because $S^{(2,1)}$ is the unique two-dimensional irreducible module of
 $H_3(q)$ at generic $q$, these traces do not depend on the basis. The
-difference vanishes at $q = 1$ to third order in $q - q^{-1}$, so the
-projectors separate $\Lambda$ from $\Sigma^0$ for every generic $q \neq \pm 1$.
+difference vanishes at $q = 1$ to third order in $q - q^{-1}$. At generic
+$q \neq \pm 1$ every factor of the closed form is non-zero, so there the projectors
+separate $\Lambda$ from $\Sigma^0$.
 
 What is not proved: that $\dim V = 3$ is supplied by the framework (at
 $\dim V = 2$ there is no octet, by the row cap in
