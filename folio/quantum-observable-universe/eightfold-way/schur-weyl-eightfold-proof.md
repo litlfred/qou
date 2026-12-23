@@ -1,6 +1,6 @@
 The mechanism is a dictionary between two algebras acting on the
 same space. Schur--Weyl duality says that $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_3(q)$ cut
-$V^{\otimes 3}$ into the same blocks, one for each partition of $3$; in each block
+$V^{\otimes 3}$ into the same blocks, one for each partition of $3$ with at most $N$ rows; in each block
 the flavour group sees an irreducible $V_\lambda$ and the braid algebra sees an
 irreducible $S^\lambda$. So the eightfold-way multiplets are the flavour side of
 blocks that the braid side already labels, and their sizes are determined by $N$
@@ -28,7 +28,7 @@ $$
   \dim V_{(1^3)} = \binom{N}{3}.
 $$
 At $N = 3$ these are $10, 8, 1$, and
-$10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1 = 27 = 3^3$, as it must. The same count closes for every $N$: this is Worpitzky's identity
+$10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1 = 27 = 3^3$, as required. The same count closes for every $N$: this is Worpitzky's identity
 $N^3 = \binom{N+2}{3} + 4\binom{N+1}{3} + \binom{N}{3}$, which also follows by induction on
 $N$ from Pascal's rule, using $N^2 = \binom{N+1}{2} + \binom{N}{2}$. At $N = 2$ they are $4, 2, 0$, and $4 \cdot 1 + 2 \cdot 2 + 0 = 8 =
 2^3$: the alternating channel is the one that vanishes, since

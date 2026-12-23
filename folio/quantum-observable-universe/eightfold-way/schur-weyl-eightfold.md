@@ -84,7 +84,7 @@ invariant that excludes it is the Schur--Weyl row cap. Whether some construction
 Over $\mathbb{C}$, and in the formal proof over any field, for $q \neq 0$ not a root of unity, the images of
 $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ on $V^{\otimes n}$ are each other's commutants
 ([quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)). For $\dim V = 2$ and the same $q$ more is known:
-the quantum trace of the action is the Markov trace with $z = q^3/(q^2+1)$, the kernel of the action is
+the quantum trace of the action, divided by $[2]_q^{\,n}$, is the Markov trace with $z = q^3/(q^2+1)$, the kernel of the action is
 exactly the trace radical, that is, the blocks with three or more rows, and the image has
 dimension the Catalan number ([Jones--Markov trace](#thm:jones-markov-trace)).
 
