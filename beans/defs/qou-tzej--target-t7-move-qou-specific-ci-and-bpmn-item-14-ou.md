@@ -9,7 +9,7 @@ tags:
     - migration
     - target
 created_at: 2026-10-04T16:35:40Z
-updated_at: 2026-12-23T08:09:35Z
+updated_at: 2026-12-23T10:15:34Z
 parent: qou-k3er
 ---
 
@@ -37,3 +37,5 @@ Re-measured: of item 14 only atomic-mass-drift-check.bpmn (with its checklist, p
 litlfred/folio-assistant-sci#340 (diagram out) and litlfred/folio-assistant#3244 (three pyhecke workflows out), checks passed. qou half next: add both sets of files and re-pin; the files are in lane-R5-N4-pending/tzej.
 
 2026-12-23 08:15Z: the owner tapped 'Merge all three' at 08:01Z; cat-harness-tools PRs 2722 and 2705 and folio-assistant-sci PR 340 are merged. The re-pin of qou is ready (issue #18147) and goes up after PR #18096 and the neutron-mass PR (#18133). Close this bean when it merges and folio-assistant PR 3244 has merged too.
+
+2026-12-23: re-pin with the drift-check diagram is PR #18216, in the merge queue.
