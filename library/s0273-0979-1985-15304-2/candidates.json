@@ -296,11 +296,14 @@
    "block_id": "thm-sec-front-matter-09",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-09",
    "claim_id": "s0273-0979-1985-15304-2#theorem:8",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [],
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex.lean:jones_theorem_8",
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesTraceKernel.lean:strands_le_of_mem_ker"
+   ],
    "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_note": "Proved: for k > 3 no braid whose closure is Markov equivalent has fewer strands; also for every positive Markov trace over an ordered ring. Closures are taken up to the Markov moves. Not proved: Markov's theorem, which passes from there to links up to isotopy.",
+   "lean_updated": "2026-12-23 qou-jnk8 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
@@ -325,15 +328,14 @@
    "block_id": "cor-sec-front-matter-10",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/cor-sec-front-matter-10",
    "claim_id": "s0273-0979-1985-15304-2#corollary:9",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Interactions/WedderburnMassFormula.lean:q_int_2_pos",
-    "folio/quantum-observable-universe/lean/QOU/KnotTheory/JonesPolynomial.lean",
-    "folio/quantum-observable-universe/lean/QOU/OneDim/TLIsXXZChain.lean:twoMul_eq",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/TemperleyLiebThresholdBridge.lean:elems_nodup",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/TemperleyLiebNormalFormSpanning.lean:E_fin"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex.lean:jones_corollary_9_word",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex.lean:jones_corollary_9"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved: for a common divisor d other than 1, and for the whole normal closure of the d-th powers. Closures are taken up to the Markov moves. Not proved: Markov's theorem, which passes from there to links up to isotopy.",
+   "lean_updated": "2026-12-23 qou-jnk8 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "theorem",
@@ -356,11 +358,14 @@
    "block_id": "thm-sec-front-matter-11",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/thm-sec-front-matter-11",
    "claim_id": "s0273-0979-1985-15304-2#theorem:10",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesBraidIndex.lean:jones_theorem_10",
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesTraceKernel.lean:traceInvariant_eq_iff"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "r_t is the representation on the Temperley-Lieb algebra modulo the radical of the trace; also for every positive Markov trace over an ordered ring.",
+   "lean_updated": "2026-12-23 qou-jnk8 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
@@ -386,15 +391,14 @@
    "block_id": "cor-sec-front-matter-12",
    "block_iri": "library/s0273-0979-1985-15304-2/blocks/cor-sec-front-matter-12",
    "claim_id": "s0273-0979-1985-15304-2#corollary:11",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Interactions/WedderburnMassFormula.lean:q_int_2_pos",
-    "folio/quantum-observable-universe/lean/QOU/KnotTheory/JonesPolynomial.lean",
-    "folio/quantum-observable-universe/lean/QOU/OneDim/TLIsXXZChain.lean:twoMul_eq",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/TemperleyLiebThresholdBridge.lean:elems_nodup",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/TemperleyLiebNormalFormSpanning.lean:E_fin"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesGenericKernel.lean:jones_corollary_11",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/JonesGenericKernel.lean:jones_corollary_11_ker"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Over every commutative ring in which the loop value is a unit. The kernel is that of the representation in the Temperley-Lieb algebra itself.",
+   "lean_updated": "2026-12-23 qou-jnk8 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "theorem",
