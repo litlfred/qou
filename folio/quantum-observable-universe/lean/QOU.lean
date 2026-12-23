@@ -1890,6 +1890,8 @@ import QOU.Core.TwoBridgeRegions
 import QOU.Core.TwoBridgeKnotGroup
 import QOU.Core.SimplexGluing
 import QOU.Core.SimplexGluingCone
+import QOU.Core.SimplexGluingHolonomy
+import QOU.Core.GroupoidLoops
 import QOU.Core.TetrahedraPotential
 import QOU.Core.TwoBridgeSpaceGlue
 import QOU.Transcendental.MathlibExt.SimplexGluing.Space
@@ -1897,6 +1899,11 @@ import QOU.Transcendental.MathlibExt.SimplexGluing.Hausdorff
 import QOU.Transcendental.MathlibExt.SimplexGluing.Covering
 import QOU.Transcendental.MathlibExt.SimplexGluing.PathGeneration
 import QOU.Transcendental.MathlibExt.SimplexGluing.TwoBridgeCovering
+import QOU.Transcendental.MathlibExt.SimplexGluing.Segments
+import QOU.Transcendental.MathlibExt.SimplexGluing.Transport
+import QOU.Transcendental.MathlibExt.SimplexGluing.Connected
+import QOU.Transcendental.MathlibExt.SimplexGluing.FundamentalGroup
+import QOU.Transcendental.MathlibExt.SimplexGluing.TwoBridgeFundamentalGroup
 import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TwoRoutesProtonMassAlgebra
 import QOU.Core.TwoStageFunctionalAdd

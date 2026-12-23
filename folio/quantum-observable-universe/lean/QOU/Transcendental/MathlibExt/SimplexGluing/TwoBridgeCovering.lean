@@ -12,8 +12,8 @@ acts freely with the fibres as orbits.
   `Word.exists_universal`. The coordinates lie in any densely ordered commutative ring; over `ℝ` this is
   the usual space.
 
-That the covering space is connected and simply connected, so that the fundamental group of the glued
-space is the knot group, is not proved here.
+That the fundamental group of the glued space is the knot group is
+`Word.fundamentalGroup_equiv_dehnGroup`.
 
 Archimedean step: T3 `Word.exists_covering`
 -/

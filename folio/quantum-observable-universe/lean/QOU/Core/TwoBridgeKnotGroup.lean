@@ -19,7 +19,8 @@ vertex whose holonomy is the completeness equation goes to the element of a meri
 (`Word.exists_universal_meridian`).
 
 What is proved is a statement about the triangulation as a gluing of tetrahedra, with loops and
-homotopies in the combinatorial sense (crossing faces, going round edges). Any group; no ring.
+homotopies in the combinatorial sense (crossing faces, going round edges). For the glued topological
+space it is `Word.fundamentalGroup_equiv_dehnGroup`. Any group; no ring.
 -/
 
 set_option autoImplicit false
