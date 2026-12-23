@@ -1,12 +1,12 @@
 import QOU.Transcendental.HyperbolicVolume.CentralIsometry.TorusLinkNotHyperbolic
 
 /-!
-# Groups with a common commuting isometry: `linkVolume_eq_zero`
+# Groups with a common commuting isometry: `isLinkVolume_iff_eq_zero`
 
 One archimedean statement per module (transcendental per-theorem strangler); the overview is in
 `QOU.Transcendental.HyperbolicVolume.CentralIsometry`.
 
-Archimedean step: T3 `linkVolume_eq_zero`
+Archimedean step: T3 `isLinkVolume_iff_eq_zero`
 -/
 
 set_option autoImplicit false
@@ -16,16 +16,16 @@ open QOU.FluidDynamics
 
 namespace QOU.HyperbolicVolume
 
-/-- **The hyperbolic volume of a link**, with the convention that it is `0` when the complement has no complete hyperbolic
-structure of finite volume. It is the least volume of a measurable set of `H³` that covers the complement; without such a
-structure the infimum is `⊤`, whose real value is `0`. -/
-noncomputable def linkVolume (L : Set S3) : ℝ :=
-  (sInf {v | ∃ q : H3 → (Lᶜ : Set S3), IsHyperbolicCover q ∧ ∃ F, MeasurableSet F ∧ q '' F = univ ∧ v = H3.vol F}).toReal
+/-- **`v` is the hyperbolic volume of the link `L`.** If the complement has a complete hyperbolic structure of finite volume,
+`v` is the least volume of a measurable set of `H³` that covers it. If it has none, `v = 0` by convention. -/
+def IsLinkVolume (L : Set S3) (v : ℝ) : Prop :=
+  (IsHyperbolicOfFiniteVolume (Lᶜ : Set S3) → 0 ≤ v ∧ ∃ q : H3 → (Lᶜ : Set S3), IsHyperbolicCover q ∧
+    IsLeast {w | ∃ F, MeasurableSet F ∧ q '' F = univ ∧ w = H3.vol F} (ENNReal.ofReal v)) ∧
+  (¬ IsHyperbolicOfFiniteVolume (Lᶜ : Set S3) → v = 0)
 
-/-- The volume of a link that is not hyperbolic is `0`. -/
-theorem linkVolume_eq_zero {L : Set S3} (h : ¬ IsHyperbolicOfFiniteVolume (Lᶜ : Set S3)) : linkVolume L = 0 := by
-  rw [linkVolume, sInf_eq_top.2, ENNReal.toReal_top]
-  rintro _ ⟨q, hq, F, hF, hFX, rfl⟩
-  exact not_lt_top_iff.1 fun hv => h ⟨q, hq, F, hF, hFX, hv⟩
+/-- `0` is the one volume of a link that is not hyperbolic. -/
+theorem isLinkVolume_iff_eq_zero {L : Set S3} (h : ¬ IsHyperbolicOfFiniteVolume (Lᶜ : Set S3)) {v : ℝ} :
+    IsLinkVolume L v ↔ v = 0 :=
+  ⟨fun hv => hv.2 h, fun hv => ⟨fun h' => absurd h' h, fun _ => hv⟩⟩
 
 end QOU.HyperbolicVolume

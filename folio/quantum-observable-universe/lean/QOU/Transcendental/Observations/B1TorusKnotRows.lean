@@ -7,7 +7,7 @@ import QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolumeTorusLink
 # The torus-knot rows of the depth correspondence
 
 Compiled formalisation of `prop:b1-torus-knot-rows-theorem`. The volume is that of the link
-`z^p = w^q` in `S³`, and it is proved to be `0` (`linkVolume_torusLink`). Two cited theorems enter as named
+`z^p = w^q` in `S³`, and it is proved to be `0` (`isLinkVolume_torusLink`). Two cited theorems enter as named
 hypotheses on the functions `cs` and `kashaev`: the Chern–Simons value on the component of `k` is `csCoeff p q k · π²` modulo `π²ℤ`, and the
 Kashaev invariant of a torus knot has no exponential growth. The placement of the values in the weight filtration is proved.
 
@@ -28,15 +28,16 @@ theorem b1_torus_knot_rows (cs : ℕ → ℕ → ℕ → ℝ)
       ∃ l : ℤ, cs p q k = ((csCoeff p q k + l : ℚ) : ℝ) * Real.pi ^ 2)
     (kashaev_growth : ∀ p q, p.Coprime q → 2 ≤ p → 2 ≤ q →
       Filter.Tendsto (fun N : ℕ => 2 * Real.pi / N * Real.log ‖kashaev p q N‖) Filter.atTop (nhds 0))
-    (p q : ℕ) (hpq : p.Coprime q) (hp : 2 ≤ p) (hq : 2 ≤ q) :
-    (∀ n, (linkVolume (torusLink p q) : ℂ) ∈ periodStep n) ∧
+    (p q : ℕ) (hpq : p.Coprime q) (hp : 2 ≤ p) (hq : 2 ≤ q)
+    {vol : ℝ} (hvol : IsLinkVolume (torusLink p q) vol) :
+    (∀ n, (vol : ℂ) ∈ periodStep n) ∧
     (∀ k < p * q, ¬ p ∣ k → ¬ q ∣ k → ∀ m : ℤ,
       (∃ u ∈ periodStep 1, ∃ v ∈ periodStep 1, ((cs p q k + m * Real.pi ^ 2 : ℝ) : ℂ) = u * v) ∧
       ((cs p q k + m * Real.pi ^ 2 : ℝ) : ℂ) ∈ periodStep 2) ∧
     (∀ m : ℤ, cs p q 1 ≠ m * Real.pi ^ 2) ∧
     Filter.Tendsto (fun N : ℕ => 2 * Real.pi / N * Real.log ‖kashaev p q N‖) Filter.atTop
-      (nhds (linkVolume (torusLink p q))) := by
-  have hv := linkVolume_torusLink (p := p) (q := q) (by omega) (by omega)
+      (nhds vol) := by
+  have hv := (isLinkVolume_torusLink (p := p) (q := q) (by omega) (by omega)).1 hvol
   refine ⟨fun n => ?_, fun k hk hpk hqk m => ?_, fun m h => ?_, ?_⟩
   · rw [hv, ofReal_zero]; exact InWeight.zero n
   · obtain ⟨l, hl⟩ := cs_eq p q k hpq hp hq hk hpk hqk

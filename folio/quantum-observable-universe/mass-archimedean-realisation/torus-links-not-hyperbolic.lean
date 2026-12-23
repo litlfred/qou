@@ -24,7 +24,7 @@ open QOU.HyperbolicVolume
 -- Ref: [leitner2026] prop:torus-links-not-hyperbolic
 theorem torus_links_not_hyperbolic :
     (∀ p q : ℕ, p ≠ 0 → q ≠ 0 → ¬ IsHyperbolicOfFiniteVolume ((torusLink p q)ᶜ : Set S3) ∧
-      linkVolume (torusLink p q) = 0) ∧
+      ∀ v : ℝ, IsLinkVolume (torusLink p q) v ↔ v = 0) ∧
     (∀ (f : ℂ × ℂ → ℂ) (a b d : ℤ), Continuous f → d ≠ 0 →
       (∀ (l : Circle) (z w : ℂ), f ((l ^ a : Circle) * z, (l ^ b : Circle) * w) = (l ^ d : Circle) * f (z, w)) →
       ¬ IsHyperbolicOfFiniteVolume (({x : S3 | f (WithLp.ofLp x.1) = 0})ᶜ : Set S3)) ∧
@@ -32,7 +32,7 @@ theorem torus_links_not_hyperbolic :
       [SimplyConnectedSpace E] [LocPathConnectedSpace E] (P : E → X), IsCoveringMap P → Function.Surjective P →
       (∀ e e', P e = P e' ↔ ∃ g : G, g • e = e') → (∀ (g : G) (e : E), g • e = e → g = 1) →
       (∃ c : G, (∀ g, g * c = c * g) ∧ c ≠ 1) → ¬ IsHyperbolicOfFiniteVolume X) :=
-  ⟨fun _ _ hp hq => ⟨torusLink_not_hyperbolic hp hq, linkVolume_torusLink hp hq⟩, fun _ _ _ _ hf hd hw => not_hyperbolic_of_weighted_homogeneous hf hd hw,
+  ⟨fun _ _ hp hq => ⟨torusLink_not_hyperbolic hp hq, fun _ => isLinkVolume_torusLink hp hq⟩, fun _ _ _ _ hf hd hw => not_hyperbolic_of_weighted_homogeneous hf hd hw,
     fun _ _ _ _ _ _ _ _ _ _ _ hP hPs hfib hfree ⟨_, hc, hc1⟩ => not_hyperbolic_of_central hP hPs hfib hfree hc hc1⟩
 
 end QOU.TorusLinks

@@ -35,6 +35,6 @@ The statements are split one per module, in this order:
 * `not_hyperbolic_of_weighted_homogeneous`
   (QOU.Transcendental.HyperbolicVolume.CentralIsometry.WeightedHomogeneousNotHyperbolic)
 * `torusLink_not_hyperbolic` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.TorusLinkNotHyperbolic)
-* `linkVolume_eq_zero` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolume)
-* `linkVolume_torusLink` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolumeTorusLink)
+* `isLinkVolume_iff_eq_zero` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolume)
+* `isLinkVolume_torusLink` (QOU.Transcendental.HyperbolicVolume.CentralIsometry.LinkVolumeTorusLink)
 -/
