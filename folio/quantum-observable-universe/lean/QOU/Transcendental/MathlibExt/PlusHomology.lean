@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.MappingConeHomology
+import QOU.Transcendental.MathlibExt.DoubleCylinderHomology
 import MathlibExt.NerveChains
 import QOU.Transcendental.MathlibExt.RealizationComparison
 
@@ -137,7 +137,7 @@ variable {P P' : Type u} [Group P] [Group P']
 
 /-- **The plus construction does not change homology.** -/
 instance quasiIso_incl : QuasiIso ((TopCat.chains k).map (incl P)) :=
-  TopCat.mappingCone.quasiIso_incl _ k
+  TopCat.doubleCylinder.quasiIso_incl _ _ k
     (classifyingSpace.quasiIso_of_isAcyclic AcyclicCover.isAcyclic)
 
 variable (k) in

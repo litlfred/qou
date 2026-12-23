@@ -16,7 +16,8 @@ along a cylinder. It is functorial in `P`.
 
 * `HomotopyGroup.map`: the map of homotopy groups of a based map, with `HomotopyGroup.map_mul`.
 * `classifyingSpace`: the realization of the nerve of a group.
-* `TopCat.mappingCone`: the mapping cone, functorial in commutative squares.
+* `TopCat.doubleCylinder`, `TopCat.mappingCone`: the double mapping cylinder and the mapping cone,
+  functorial in commutative squares.
 * `KTheory.range_proj_stableGL`: for `P = GL(R)` the largest perfect subgroup is `E(R)`.
 * `KTheory.bglPlus R`: the space `BGL(R)⁺`, for any ring `R`.
 
@@ -108,13 +109,13 @@ theorem map_comp (g : H →* K) (f : G →* H) : map (g.comp f) = map f ≫ map 
 
 end classifyingSpace
 
-/-! ### The mapping cone -/
+/-! ### The double mapping cylinder and the mapping cone -/
 
 namespace TopCat
 
 open unitInterval
 
-variable {X Y X' Y' X'' Y'' : TopCat.{u}}
+variable {X Y V X' Y' V' X'' Y'' V'' : TopCat.{u}}
 
 /-- The cylinder on `X`. -/
 def cylinder (X : TopCat.{u}) : TopCat.{u} := of (X × I)
@@ -130,41 +131,75 @@ def cylinderMap (f : X ⟶ X') : cylinder X ⟶ cylinder X' :=
 theorem cylinderEnd_map (f : X ⟶ X') (t : I) :
     cylinderEnd X t ≫ cylinderMap f = f ≫ cylinderEnd X' t := rfl
 
-/-- The mapping cone of `f : X ⟶ Y`, glued along a cylinder: the pushout of `Y ⨿ pt` and `X × [0, 1]`
-along the two ends of the cylinder. The end at `0` goes to `Y` by `f`, and the end at `1` goes to
-the cone point. -/
-noncomputable def mappingCone (f : X ⟶ Y) : TopCat.{u} :=
-  pushout (coprod.desc (cylinderEnd X 0) (cylinderEnd X 1))
-    (coprod.map f (terminal.from X))
+/-- The double mapping cylinder of `f : X ⟶ Y` and `g : X ⟶ V`: the pushout of `Y ⨿ V` and
+`X × [0, 1]` along the two ends of the cylinder. The end at `0` goes to `Y` by `f`, and the end at `1`
+goes to `V` by `g`. -/
+noncomputable def doubleCylinder (f : X ⟶ Y) (g : X ⟶ V) : TopCat.{u} :=
+  pushout (coprod.desc (cylinderEnd X 0) (cylinderEnd X 1)) (coprod.map f g)
 
-namespace mappingCone
+namespace doubleCylinder
 
-/-- The inclusion of `Y` in the mapping cone. -/
-noncomputable def incl (f : X ⟶ Y) : Y ⟶ mappingCone f := coprod.inl ≫ pushout.inr _ _
+/-- The inclusion of `Y` in the double mapping cylinder. -/
+noncomputable def incl (f : X ⟶ Y) (g : X ⟶ V) : Y ⟶ doubleCylinder f g :=
+  coprod.inl ≫ pushout.inr _ _
 
-/-- The map of mapping cones of a commutative square. -/
-noncomputable def map {f : X ⟶ Y} {f' : X' ⟶ Y'} (a : X ⟶ X') (b : Y ⟶ Y') (h : a ≫ f' = f ≫ b) :
-    mappingCone f ⟶ mappingCone f' :=
-  pushout.map _ _ _ _ (cylinderMap a) (coprod.map b (𝟙 _)) (coprod.map a a)
+/-- The map of double mapping cylinders of two commutative squares. -/
+noncomputable def map {f : X ⟶ Y} {g : X ⟶ V} {f' : X' ⟶ Y'} {g' : X' ⟶ V'} (a : X ⟶ X')
+    (b : Y ⟶ Y') (c : V ⟶ V') (h : a ≫ f' = f ≫ b) (h' : a ≫ g' = g ≫ c) :
+    doubleCylinder f g ⟶ doubleCylinder f' g' :=
+  pushout.map _ _ _ _ (cylinderMap a) (coprod.map b c) (coprod.map a a)
     (by ext1 <;> simp [cylinderEnd_map])
-    (by ext1 <;> simp [reassoc_of% h])
+    (by ext1 <;> simp [reassoc_of% h, reassoc_of% h'])
 
-theorem incl_map {f : X ⟶ Y} {f' : X' ⟶ Y'} (a : X ⟶ X') (b : Y ⟶ Y') (h : a ≫ f' = f ≫ b) :
-    incl f ≫ map a b h = b ≫ incl f' := by
+theorem incl_map {f : X ⟶ Y} {g : X ⟶ V} {f' : X' ⟶ Y'} {g' : X' ⟶ V'} (a : X ⟶ X')
+    (b : Y ⟶ Y') (c : V ⟶ V') (h : a ≫ f' = f ≫ b) (h' : a ≫ g' = g ≫ c) :
+    incl f g ≫ map a b c h h' = b ≫ incl f' g' := by
   simp [incl, map]
 
-theorem map_id (f : X ⟶ Y) : map (𝟙 X) (𝟙 Y) (by simp) = 𝟙 (mappingCone f) := by
+theorem map_id (f : X ⟶ Y) (g : X ⟶ V) :
+    map (𝟙 X) (𝟙 Y) (𝟙 V) (by simp) (by simp) = 𝟙 (doubleCylinder f g) := by
   apply pushout.hom_ext
   · simp only [map, pushout.map, pushout.inl_desc]; exact Category.id_comp _
   · simp only [map, pushout.map, pushout.inr_desc, coprod.map_id_id]
     exact (Category.id_comp _).trans (Category.comp_id _).symm
 
-theorem map_comp {f : X ⟶ Y} {f' : X' ⟶ Y'} {f'' : X'' ⟶ Y''} (a : X ⟶ X') (b : Y ⟶ Y')
-    (h : a ≫ f' = f ≫ b) (a' : X' ⟶ X'') (b' : Y' ⟶ Y'') (h' : a' ≫ f'' = f' ≫ b') :
-    map (a ≫ a') (b ≫ b') (by simp [h', reassoc_of% h]) = map a b h ≫ map a' b' h' := by
+theorem map_comp {f : X ⟶ Y} {g : X ⟶ V} {f' : X' ⟶ Y'} {g' : X' ⟶ V'} {f'' : X'' ⟶ Y''}
+    {g'' : X'' ⟶ V''} (a : X ⟶ X') (b : Y ⟶ Y') (c : V ⟶ V') (h : a ≫ f' = f ≫ b)
+    (k : a ≫ g' = g ≫ c) (a' : X' ⟶ X'') (b' : Y' ⟶ Y'') (c' : V' ⟶ V'')
+    (h' : a' ≫ f'' = f' ≫ b') (k' : a' ≫ g'' = g' ≫ c') :
+    map (a ≫ a') (b ≫ b') (c ≫ c') (by simp [h', reassoc_of% h]) (by simp [k', reassoc_of% k]) =
+      map a b c h k ≫ map a' b' c' h' k' := by
   apply pushout.hom_ext
   · simp only [map, pushout.map, pushout.inl_desc, pushout.inl_desc_assoc, Category.assoc]; rfl
   · simp [map]
+
+end doubleCylinder
+
+/-- The mapping cone of `f : X ⟶ Y`: the double mapping cylinder of `f` and the map to a point. -/
+noncomputable abbrev mappingCone (f : X ⟶ Y) : TopCat.{u} := doubleCylinder f (terminal.from X)
+
+namespace mappingCone
+
+/-- The inclusion of `Y` in the mapping cone. -/
+noncomputable abbrev incl (f : X ⟶ Y) : Y ⟶ mappingCone f := doubleCylinder.incl f _
+
+/-- The map of mapping cones of a commutative square. -/
+noncomputable def map {f : X ⟶ Y} {f' : X' ⟶ Y'} (a : X ⟶ X') (b : Y ⟶ Y') (h : a ≫ f' = f ≫ b) :
+    mappingCone f ⟶ mappingCone f' :=
+  doubleCylinder.map a b (𝟙 _) h (Subsingleton.elim _ _)
+
+theorem incl_map {f : X ⟶ Y} {f' : X' ⟶ Y'} (a : X ⟶ X') (b : Y ⟶ Y') (h : a ≫ f' = f ≫ b) :
+    incl f ≫ map a b h = b ≫ incl f' := doubleCylinder.incl_map _ _ _ _ _
+
+theorem map_id (f : X ⟶ Y) : map (𝟙 X) (𝟙 Y) (by simp) = 𝟙 (mappingCone f) :=
+  doubleCylinder.map_id _ _
+
+theorem map_comp {f : X ⟶ Y} {f' : X' ⟶ Y'} {f'' : X'' ⟶ Y''} (a : X ⟶ X') (b : Y ⟶ Y')
+    (h : a ≫ f' = f ≫ b) (a' : X' ⟶ X'') (b' : Y' ⟶ Y'') (h' : a' ≫ f'' = f' ≫ b') :
+    map (a ≫ a') (b ≫ b') (by simp [h', reassoc_of% h]) = map a b h ≫ map a' b' h' := by
+  refine Eq.trans ?_ (doubleCylinder.map_comp a b (𝟙 _) h (Subsingleton.elim _ _) a' b' (𝟙 _) h'
+    (Subsingleton.elim _ _))
+  simp only [map, Category.comp_id]
 
 end mappingCone
 
