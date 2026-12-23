@@ -2,14 +2,14 @@
 # qou-qkev
 $schema: bean/1.0.0
 title: 'Prove or refute the LR-weighted peel recursion cv(A+1) = w(A) cv(A) for the atomic-braid character (conj:operator-valued-combiner-convergence)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:36:42Z
-updated_at: 2026-12-22T11:25:00Z
+updated_at: 2026-12-23T00:36:00Z
 parent: b9cj
 ---
 
@@ -45,3 +45,6 @@ After PR #14997 merged, the block was restated with cv(A) := tr_M(beta_atom) and
 
 ## 2026-12-22 — route found: corollary of the atom-trace factorisation
 main proves tr(W_atom) = prod(z + d_k) * P_p^Z * P_n^N on the Hecke colimit (QOU/MassTheory/AtomTraceFactorisation.lean, tr_atomWord_colimit). So cv(A+1) = (z + d_A) * P_nu(z) * cv(A): the weight is the new bond factor times the new nucleon trace, with no LR data. Lean corollary tr_atomWord_succ / tr_atomWord_succ_colimit / tr_atomWord_telescope on branch claude/project-thread-yo4myo-combiner (8b1f048475d), axioms propext, Classical.choice, Quot.sound. Owner card posted on turning the block into a proposition.
+
+## Closed 2026-12-23
+Proved: PR #17735 merged (combiner recursion, operator-valued, Lean, standard axioms).
