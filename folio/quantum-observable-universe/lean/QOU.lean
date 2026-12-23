@@ -7265,6 +7265,9 @@ import QOU.Transcendental.MathlibExt.CompactParameterIntegral
 import QOU.Transcendental.MathlibExt.AveragedConeOp
 import QOU.Transcendental.MathlibExt.ConeIntegralBound
 import QOU.Transcendental.MathlibExt.AveragedDescent
+import QOU.Transcendental.MathlibExt.AveragedIntegralBound
+import QOU.Transcendental.MathlibExt.SmoothVectors
+import QOU.Transcendental.MathlibExt.SmoothVectorsDense
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
