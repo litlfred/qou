@@ -27,7 +27,6 @@
     "papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance",
     "papers/quantum-observable-universe/blocks/prop-vacuum-state",
     "papers/quantum-observable-universe/blocks/lem-descent",
-    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid",
     "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
   ],
   "text": "weak-equiv-invariance-proof.md",
@@ -70,8 +69,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>One step.</em> The restriction <code class="language-math math-inline">a|_n</code> of an observable to level <code class="language-math math-inline">n</code> is obtained from its restriction to level <code class="language-math math-inline">n+1</code> by the <a href="../../../../../en/quantum-observable-universe/#lem:descent">descent</a> homomorphism, <code class="language-math math-inline">a|_n = \mathfrak{d}_{n+1}(a|_{n+1})</code>. Then</p>
 <pre><code class="language-math math-display">  \tau\bigl(\iota_n(a|_n)\bigr) = \tau^{(n)}\bigl(\mathfrak{d}_{n+1}(a|_{n+1})\bigr) = \tau^{(n+1)}(a|_{n+1}) = \tau\bigl(\iota_{n+1}(a|_{n+1})\bigr).</code></pre>
 <p>So the expectation value of <code class="language-math math-inline">a</code> does not change when the level is raised or lowered by one.</p>
-<p><em>A zigzag.</em> In the <a href="../../../../../en/quantum-observable-universe/#conj:cosimplicial-crossed-groupoid">cosimplicial crossed groupoid</a> each coface raises the level by one through jet prolongation, and each codegeneracy lowers it by one through descent. Along a zigzag from level <code class="language-math math-inline">n</code> to level <code class="language-math math-inline">m</code> the expectation value is therefore unchanged at every step by the previous paragraph, and induction on the length of the zigzag gives <code class="language-math math-inline">\tau(\iota_n(a|_n)) = \tau(\iota_m(a|_m))</code>.</p>
-<p>The argument uses the two hypotheses of the statement and nothing more: (H) makes the level functionals descent compatible, and (C) is the step <code class="language-math math-inline">a|_n = \mathfrak{d}_{n+1}(a|_{n+1})</code>. Hypothesis (C) is stated rather than proved because the cosimplicial identities of the crossed groupoid are not verified. <code class="language-math math-inline">\square</code></p>
+<p><em>A zigzag.</em> Each arrow joins adjacent levels, so passing along it in either direction changes the level by one. Along a zigzag from level <code class="language-math math-inline">n</code> to level <code class="language-math math-inline">m</code> the expectation value is therefore unchanged at every step by the previous paragraph, and induction on the length of the zigzag gives <code class="language-math math-inline">\tau(\iota_n(a|_n)) = \tau(\iota_m(a|_m))</code>.</p>
+<p>The argument uses the two hypotheses of the statement and nothing more: (H) makes the level functionals descent compatible, and (C) is the step <code class="language-math math-inline">a|_n = \mathfrak{d}_{n+1}(a|_{n+1})</code>. Hypothesis (C) is stated rather than proved because it is a condition on the observable <code class="language-math math-inline">a</code>: an arbitrary choice of elements of the levels does not satisfy it. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -82,7 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:weak-equiv-invariance</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Weak equivalence invariance of physical states</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance</li><li>papers/quantum-observable-universe/blocks/prop-vacuum-state</li><li>papers/quantum-observable-universe/blocks/lem-descent</li><li>papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid</li><li>papers/quantum-observable-universe/blocks/def-direct-limit-algebra</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance</li><li>papers/quantum-observable-universe/blocks/prop-vacuum-state</li><li>papers/quantum-observable-universe/blocks/lem-descent</li><li>papers/quantum-observable-universe/blocks/def-direct-limit-algebra</li></ul></dd>
 <dt>text</dt><dd>weak-equiv-invariance-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

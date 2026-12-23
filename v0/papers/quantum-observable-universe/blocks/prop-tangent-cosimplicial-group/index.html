@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:tangent-cosimplicial-group</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tangent-cosimplicial-group",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tangent-cosimplicial-group",
+  "kind": "proposition",
+  "title": "The iterated tangent groups form a cosimplicial group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",
+    "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tangent-cosimplicial-group"
+  ],
+  "tags": [
+    "cosimplicial",
+    "tangent-algebra",
+    "comonad",
+    "brane-tower"
+  ],
+  "leanRef": "qou:TangentAlgebra.tangentGroup_cosimplicial",
+  "text": "tangent-cosimplicial-group.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-tangent-cosimplicial-group/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:tangent-cosimplicial-group</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-tangent-cosimplicial-group</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:tangent-cosimplicial-group">en/quantum-observable-universe/#prop:tangent-cosimplicial-group</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.5.60</span> <strong>The iterated tangent groups form a cosimplicial group.</strong> Let <code class="language-math math-inline">A</code> be a commutative Hopf algebra over a commutative ring <code class="language-math math-inline">R</code>, let <code class="language-math math-inline">A_n = T^n(A)</code> be the levels of the <a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a>, and let <code class="language-math math-inline">G = \operatorname{Spec} A</code>, so that <code class="language-math math-inline">A_n = \mathcal{O}(T^n G)</code>. Let <code class="language-math math-inline">r \colon T(B) \to B</code> be the augmentation, with <code class="language-math math-inline">r(\ell b) = b</code> and <code class="language-math math-inline">r(db) = 0</code>, and let <code class="language-math math-inline">\nu \colon T(B) \to T(T(B))</code> be the algebra map with</p>
+<pre><code class="language-math math-display">  \nu(\ell b) = \ell\ell b,
+  \qquad
+  \nu(db) = d(\ell b) + \ell(db).</code></pre>
+<ol>
+<li><em>Structure maps.</em> <code class="language-math math-inline">T</code> is a comonad on commutative Hopf algebras with counit <code class="language-math math-inline">r</code> and comultiplication <code class="language-math math-inline">\nu</code>. Under duality, <code class="language-math math-inline">r</code> is the zero section <code class="language-math math-inline">G \to TG</code>, and <code class="language-math math-inline">\nu</code> is the addition of the two tangent vectors, <code class="language-math math-inline">T^2 G \to TG</code>.</li>
+<li><em>Cosimplicial group.</em> The affine group schemes <code class="language-math math-inline">X^n = T^{n+1} G</code>, with cofaces <code class="language-math math-inline">\delta^i \colon T^{n+1}G \to T^{n+2}G</code> dual to <code class="language-math math-inline">T^i(r)</code> and codegeneracies <code class="language-math math-inline">\sigma^j \colon T^{n+2}G \to T^{n+1}G</code> dual to <code class="language-math math-inline">T^j(\nu)</code>, satisfy the <a href="../../../../../en/quantum-observable-universe/#def:ccg-cosimplicial-identities">cosimplicial identities</a>. The zero section <code class="language-math math-inline">G \to TG</code> is a coaugmentation: its composites with the two cofaces <code class="language-math math-inline">TG \to T^2 G</code> agree.</li>
+<li><em>Prolongation and descent.</em> On the algebras <code class="language-math math-inline">T^n(A)</code>, if the coface is taken to be the prolongation <code class="language-math math-inline">\ell</code> and the codegeneracy the descent <code class="language-math math-inline">r</code>, at every level and for every index, then the mixed identity <code class="language-math math-inline">\sigma^1 \delta^0 = \delta^0 \sigma^0</code> on <code class="language-math math-inline">T(A)</code> holds if and only if <code class="language-math math-inline">\Omega^1_{A/R} = 0</code>.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/tangent-cosimplicial-group.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/tangent-cosimplicial-group.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:tangent-cosimplicial-group</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The iterated tangent groups form a cosimplicial group</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-recursive-brane-tower</li><li>papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities</li><li>papers/quantum-observable-universe/blocks/prop-jet-prolongation</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-tangent-cosimplicial-group</dd>
+<dt>tags</dt><dd><ul><li>cosimplicial</li><li>tangent-algebra</li><li>comonad</li><li>brane-tower</li></ul></dd>
+<dt>leanRef</dt><dd>qou:TangentAlgebra.tangentGroup_cosimplicial</dd>
+<dt>text</dt><dd>tangent-cosimplicial-group.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

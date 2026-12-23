@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-pz4t",
   "dcterms:title": "Witness sweep: the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py fails on main (KeyError 'predicted_bridge_ratio')",
   "schema:additionalType": "bug",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T17:20:00Z",
-  "dcterms:modified": "2026-12-22T18:41:36Z",
+  "dcterms:modified": "2026-12-22T22:12:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5glq/",
     "dcterms:identifier": "qou-5glq",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pz4t--witness-sweep-the-qbeta-bridge-table-and-its-witness-compute-dif.md"
   },
-  "dcterms:description": "Witness sweep shard-02 (main 8e2a805994, `timeout 240 python3 computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py` from the repo root): the producer fails, so its witness cannot be refreshed. Cause: KeyError 'predicted_bridge_ratio' (its input witness changed shape).\n\nLast lines of the run:\n\n```\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/ws02/computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py\", line 189, in main\n    / mp.mpf(data[\"predicted_bridge_ratio\"]))\n             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'predicted_bridge_ratio'\n```\n\n\nDone when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).\n\n_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 1 — branch antigravity/fix-witness-sweep-qbeta-2026-12-22).\n\n_2026-12-22T18:41:36Z_ — READY PR #17544 (issue #17542, head `0c282f7a5fb0`): retired obsolete probe + witness (subject table retired, upstream schema replaced) to fsh-guts (`0f135a98c`) via retire-to-fsh-guts.sh (0 live refs, deletion guard OK). Ready for merge manager."
+  "dcterms:description": "Witness sweep shard-02 (main 8e2a805994, `timeout 240 python3 computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py` from the repo root): the producer fails, so its witness cannot be refreshed. Cause: KeyError 'predicted_bridge_ratio' (its input witness changed shape).\n\nLast lines of the run:\n\n```\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/ws02/computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py\", line 189, in main\n    / mp.mpf(data[\"predicted_bridge_ratio\"]))\n             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'predicted_bridge_ratio'\n```\n\n\nDone when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).\n\n_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 1 — branch antigravity/fix-witness-sweep-qbeta-2026-12-22).\n\n_2026-12-22T18:41:36Z_ — READY PR #17544 (issue #17542, head `0c282f7a5fb0`): retired obsolete probe + witness (subject table retired, upstream schema replaced) to fsh-guts (`0f135a98c`) via retire-to-fsh-guts.sh (0 live refs, deletion guard OK). Ready for merge manager.\n\n- **2026-12-22 (antigravity swarm):** Merged on main 2026-12-22T20:00:55Z via PR #17544 (retired to fsh-guts)."
 }

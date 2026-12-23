@@ -17,14 +17,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 160
+      "line": 371
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",
      "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesProp18",
      "description": {
       "layer": "L2",
-      "text": "**Prop. 18 (named hypothesis).** `H`, standing for the rational Hecke algebra `H_ℚ`, with its\nelements `μ n` and `e γ`, satisfies `HeckeRelations` and is universal: every algebra with\ninvolution carrying elements that satisfy the relations receives exactly one `*`-homomorphism\nfrom `H` matching the generators. The partial result proved in `BostConnesHecke.lean`\n(`rho_mul`, `avgProj_mul_self`) is the multiplicativity of relation (f) on `ℚ[G]`."
+      "text": "**Prop. 18 (named hypothesis).** `H`, standing for the rational Hecke algebra `H_ℚ`, with its\nelements `μ n` and `e γ`, satisfies `HeckeRelations` and is universal: every algebra with\ninvolution carrying elements that satisfy the relations receives exactly one `*`-homomorphism\nfrom `H` matching the generators `μ n`, `n ≥ 1`, and `e γ`. (`μ 0` is a junk value that no relation\nconstrains, so asking `f (μ 0) = μ' 0` would make the statement false for `H_ℚ`.) The partial result proved in `BostConnesHecke.lean`\n(`rho_mul`, `avgProj_mul_self`) is the multiplicativity of relation (f) on `ℚ[G]`."
      },
      "usedBy": []
     }
@@ -40,7 +40,7 @@
    "claim": "bost-connes1995#proposition:8",
    "kind": "proposition",
    "number": "8",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -50,14 +50,33 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 127
+      "line": 315
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",
      "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesProp8",
      "description": {
       "layer": "L2",
-      "text": "**Prop. 8 (a) (named hypothesis).** For an ordered field `K`, `0 < v < 1` (`v = p^{−β}`), and\nan algebra `A` with involution spanned by the linearly independent monomials `S^i S*^j` of an\nisometry `S` (the algebraic Toeplitz algebra), there is exactly one positive KMS functional, and\nit gives `S^j S*^j − S^{j+1} S*^{j+1}` the weight `(1 − v) v^j`. Uniqueness and the weights are\nproved in `toeplitzKMS_monomial` and `toeplitzKMS_weight`; existence and positivity are the\npaper's."
+      "text": "**Prop. 8 (a).** For an ordered commutative ring `K` (for instance an ordered\nfield), a unit `v` with `0 < v < 1` (`v = p^{−β}`), and an algebra `A` with `K`-linear involution, of which the monomials `S^i S*^j`\nof an isometry `S` form a basis (the algebraic Toeplitz algebra), there is exactly one positive\nKMS functional. It gives `S^j S*^j − S^{j+1} S*^{j+1}` the weight `(1 − v) v^j`\n(`toeplitzKMS_weight`). The involution must be `K`-linear: if it conjugated `K = ℚ(√2)`, then\n`a = 1 + √2` would give `φ(star a * a) = −1`. Proved in `bostConnesProp8`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BostConnes.bostConnesProp8",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
+      "line": 330
+     },
+     "package": "qou",
+     "module": "MathlibExt.BostConnesCited",
+     "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.bostConnesProp8",
+     "description": {
+      "layer": "L2",
+      "text": "**Bost–Connes, Prop. 8 (a), algebraic form.** The functional is defined on the monomial\nbasis by `S^i S*^j ↦ v^i` (`i = j`) or `0`; it is KMS (`toeplitzKMS_of_monomial`), positive\nbecause its Gram form is a sum of squares (`toeplitzKMS_nonneg`), and unique because the KMS\ncondition fixes it on the basis (`toeplitzKMS_monomial`)."
      },
      "usedBy": []
     }
@@ -83,7 +102,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
-      "line": 176
+      "line": 387
      },
      "package": "qou",
      "module": "MathlibExt.BostConnesCited",
@@ -108,13 +127,18 @@
    {
     "claim": "bost-connes1995#proposition:8",
     "kind": "proposition",
-    "status": "stated",
+    "status": "proved",
     "number": "8 (a)",
     "lean": [
      {
       "name": "BostConnes.BostConnesProp8",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesProp8"
+     },
+     {
+      "name": "BostConnes.bostConnesProp8",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.bostConnesProp8"
      }
     ]
    },
@@ -152,7 +176,8 @@
    }
   ],
   "tally": {
-   "stated": 3,
+   "proved": 1,
+   "stated": 2,
    "none": 1
   },
   "notListed": {},

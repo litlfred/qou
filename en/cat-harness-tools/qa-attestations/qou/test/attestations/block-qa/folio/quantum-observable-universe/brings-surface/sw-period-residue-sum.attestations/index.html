@@ -549,6 +549,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-18T14:47:27.391Z&quot;,
       &quot;reviewed_sha&quot;: &quot;4ccb14160cb91fb8492453ea1244dac13a01798d&quot;,
       &quot;evidence&quot;: &quot;Statement unchanged; case (c) provedIn forster1981 for the general residue theorem. The updated status note (sw-period-residue-sum.ts:14) is accurate: the 2+4 position (unique real root w0 in (-2,-1); exactly two zeros of Delta on |z|=1, a conjugate pair with z+1/z = w0) is now branch_points_on_unit_circle + cubic_root_unique, compiled with standard axioms; only the residue theorem for a general bounding cycle stays cited.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;80110811b1c8&quot;,
+        &quot;ts&quot;: &quot;b4d42971f17a&quot;,
+        &quot;lean&quot;: &quot;33fa7f3009fd&quot;,
+        &quot;lean_statement&quot;: &quot;29c9de1f70bb&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:residue-review-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T19:32:06.086Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2f56ae3f01ae64c8b26e6f0e94152e8036435959&quot;,
+      &quot;notes&quot;: &quot;Read the statement and the proof against QOU.Transcendental.Brings.SWPeriodResidueSum.sw_period_residue_sum (the library declaration that lean.ref names, not the older sibling file). (1) The displayed formula, for every closed piecewise C1 curve that avoids the poles; &#39;bounds a region containing exactly E&#39; is winding number 1 on E and 0 on the other poles, as the proof says. (2) Residues of a form on P1 sum to zero. (3) Residue zero for a derivative. (4) Palindromic polynomial, six distinct roots, 2+4 position. (5) p(n) &gt; 6 for n &gt;= 5. Not in the Lean, and recorded in the status note: H_1(P1) = 0 and the decimal values 0.943 and 1.060. The proof steps are exists_decomposition, IsClosedCurve.integral_deriv, residue_theorem, sum_residues_eq_zero, isResidue_deriv.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

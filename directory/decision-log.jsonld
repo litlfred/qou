@@ -17,7 +17,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 1887,
+      "fileCount": 1894,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     }
   ]

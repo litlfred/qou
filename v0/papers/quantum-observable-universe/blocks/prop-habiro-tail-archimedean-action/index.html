@@ -31,6 +31,7 @@
     "references/zagier-dilogarithm",
     "references/crew2023",
     "references/garoufalidis-wheeler-modular",
+    "references/andersen-hansen2006",
     "references/lovejoy-osburn"
   ],
   "tags": [
@@ -79,14 +80,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-habiro-tail-archimedean-action</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:habiro-tail-archimedean-action">en/quantum-observable-universe/#prop:habiro-tail-archimedean-action</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition D.61</span> <strong>Archimedean <code class="language-math math-inline">\rho_\infty</code> Habiro-tail action of <code class="language-math math-inline">4_1</code> is <code class="language-math math-inline">\pi^2/5</code> (golden-ratio dilogarithm), distinct from the geometric <code class="language-math math-inline">\mathrm{Vol}</code> face.</strong> <strong>Archimedean specialisation.</strong> <strong>Conditional on the standard dilogarithm functional equations and on the dilogarithm closed form of <code class="language-math math-inline">\int_0^{a}\ln(1-e^{-2s})\,ds</code>.</strong>
-Let <code class="language-math math-inline">S(q) = \sum_{n\ge 0} \prod_{j=1}^{n}(1-q^{j})(1-q^{-j})</code> be the <code class="language-math math-inline">4_1</code>
+<p><span class="fa-block-kind">Proposition D.61</span> <strong>Archimedean <code class="language-math math-inline">\rho_\infty</code> Habiro-tail action of <code class="language-math math-inline">4_1</code> is <code class="language-math math-inline">\pi^2/5</code> (golden-ratio dilogarithm), distinct from the geometric <code class="language-math math-inline">\mathrm{Vol}</code> face.</strong> Let <code class="language-math math-inline">S(q) = \sum_{n\ge 0} \prod_{j=1}^{n}(1-q^{j})(1-q^{-j})</code> be the <code class="language-math math-inline">4_1</code>
 Kashaev–Habiro cyclotomic tail, evaluated at real <code class="language-math math-inline">q = e^{t}</code> (the archimedean
 <code class="language-math math-inline">\rho_\infty</code> face). Then:</p>
 <ol>
-<li><code class="language-math math-inline">S</code> is <strong>bar-even</strong>: <code class="language-math math-inline">S(q) = S(q^{-1})</code>, since each factor
-<code class="language-math math-inline">(1-q^{j})(1-q^{-j})</code> is invariant under <code class="language-math math-inline">q \leftrightarrow q^{-1}</code>.</li>
-<li><code class="language-math math-inline">S</code> is alternating: <code class="language-math math-inline">(1-q^{j})(1-q^{-j}) = -4\sinh^{2}(jt/2)</code>. Its action
+<li><code class="language-math math-inline">S</code> is <strong>bar-even</strong>: <code class="language-math math-inline">S(q) = S(q^{-1})</code> summand by summand, since each factor
+<code class="language-math math-inline">(1-q^{j})(1-q^{-j})</code> is invariant under <code class="language-math math-inline">q \leftrightarrow q^{-1}</code>. (At real
+<code class="language-math math-inline">q \ne 1</code> the series diverges, so this is an identity of formal sums.)</li>
+<li>For <code class="language-math math-inline">t \ne 0</code> the summands of <code class="language-math math-inline">S</code> alternate in sign: <code class="language-math math-inline">(1-q^{j})(1-q^{-j}) = -4\sinh^{2}(jt/2)</code>. Its action
 <pre><code class="language-math math-display">  A_0 \;:=\; -4\int_{0}^{\ln\varphi}\ln\!\bigl(2\sinh s\bigr)\,ds \;=\; \frac{\pi^{2}}{5},</code></pre>
 where <code class="language-math math-inline">\varphi = (1+\sqrt5)/2</code> is the golden ratio.</li>
 </ol>
@@ -94,7 +95,8 @@ where <code class="language-math math-inline">\varphi = (1+\sqrt5)/2</code> is t
 <code class="language-math math-inline">S</code> shrink while <code class="language-math math-inline">2\sinh(nt/2) &#x3C; 1</code>, so the minimal term sits at
 <code class="language-math math-inline">nt/2 \approx \mathrm{arcsinh}(1/2) = \ln\varphi</code> and has size <code class="language-math math-inline">e^{-A_0/t}</code> to leading
 order as <code class="language-math math-inline">t \to 0</code>. The proof explains this reading; the claim of item 2 is the
-value of the integral.</p>
+value of the integral. The remarks below place this value in the literature and are
+not part of the claim.</p>
 <p>The evaluation reduces to the golden-ratio Landen dilogarithm value
 <code class="language-math math-inline">\mathrm{Li}_2(\varphi^{-2}) = \pi^{2}/15 - \ln^{2}\varphi</code>, one of the classical
 closed-form values listed in <span class="cite" data-keys="zagier-dilogarithm">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zagier-dilogarithm/">Zagier 2007</a>, §1]</span>. It follows from
@@ -112,7 +114,7 @@ distinct archimedean evaluations, which do not coincide:</p>
 <th>Face</th>
 <th>Evaluation</th>
 <th>Trace field</th>
-<th>Resurgent action</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody>
@@ -120,7 +122,7 @@ distinct archimedean evaluations, which do not coincide:</p>
 <td>Geometric / state-integral</td>
 <td>Faddeev <code class="language-math math-inline">\Phi_b</code> at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> <code class="language-math math-inline">b</code> (root-of-unity / Kashaev)</td>
 <td><code class="language-math math-inline">\mathbb{Q}(\sqrt{-3})</code></td>
-<td><code class="language-math math-inline">\mathrm{Vol}(4_1)/\pi \approx 0.646</code></td>
+<td><code class="language-math math-inline">\mathrm{Vol}(4_1) \approx 2.030</code></td>
 </tr>
 <tr>
 <td>Archimedean <code class="language-math math-inline">\rho_\infty</code></td>
@@ -130,6 +132,10 @@ distinct archimedean evaluations, which do not coincide:</p>
 </tr>
 </tbody>
 </table>
+<p>Both actions are measured against the same variable <code class="language-math math-inline">t = \ln q</code>. At the root of unity
+<code class="language-math math-inline">t = 2\pi i/N</code>, <code class="language-math math-inline">|t|</code> times the logarithm of the Kashaev invariant of <code class="language-math math-inline">4_1</code> tends to
+<code class="language-math math-inline">\mathrm{Vol}(4_1)</code> as <code class="language-math math-inline">N \to \infty</code> <span class="cite" data-keys="andersen-hansen2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/andersen-hansen2006/">Andersen and Hansen 2006</a>]</span>; at real <code class="language-math math-inline">t</code>, <code class="language-math math-inline">-|t|</code> times
+the logarithm of the minimal term tends to <code class="language-math math-inline">A_0</code> as <code class="language-math math-inline">t \to 0</code>.</p>
 <p>The classical dilogarithm <code class="language-math math-inline">\mathrm{Li}_2</code> is the semiclassical (<code class="language-math math-inline">b\to 0</code>) leading
 term of <code class="language-math math-inline">\Phi_b</code> in both cases, but at different arguments — the geometric shape
 <code class="language-math math-inline">e^{i\pi/3}</code> (giving <code class="language-math math-inline">\mathrm{Vol}</code>, in <code class="language-math math-inline">\mathbb{Q}(\sqrt{-3})</code>) versus the golden
@@ -185,12 +191,13 @@ asymmetric <code class="language-math math-inline">q > 1</code> versus <code cla
 the golden-ratio action <code class="language-math math-inline">\pi^2/5</code> is specific to the <code class="language-math math-inline">m = p = 1</code> base case where
 <code class="language-math math-inline">C_{K(1,-1),n}(q) = 1</code>: on the <code class="language-math math-inline">q > 1</code> ray of <code class="language-math math-inline">K(2,-1) = 6_1^*</code> (equivalently
 <code class="language-math math-inline">q &#x3C; 1</code> of <code class="language-math math-inline">6_1</code>) the <code class="language-math math-inline">q^{n_1^2 + n_1}</code> weight shifts the dilogarithm saddle to
-<code class="language-math math-inline">\mathbb{Q}(\sqrt{2})</code> at <code class="language-math math-inline">e^{u^*} = 1 + 1/\sqrt{2}</code>, giving the exact octagonal
-action <code class="language-math math-inline">\pi^2/8</code>, whereas the <code class="language-math math-inline">q > 1</code> ray of <code class="language-math math-inline">6_1</code> (<code class="language-math math-inline">A_0^+ \approx 1.6433</code>) and
-the amphichiral knot <code class="language-math math-inline">8_3 = K(2,-2)</code> (<code class="language-math math-inline">A_0 \approx 0.9913</code>, distinct from
-<code class="language-math math-inline">\mathrm{Vol}(8_3)/\pi \approx 1.6648</code>) are governed by a quartic inner saddle
-whose optimal-truncation actions are <code class="language-math math-inline">\mathbb{Q}</code>-linearly independent of <code class="language-math math-inline">\pi^2</code>
-up to norm <code class="language-math math-inline">10^4</code>.</p>
+<code class="language-math math-inline">\mathbb{Q}(\sqrt{2})</code> at <code class="language-math math-inline">e^{u^*} = 1 + 1/\sqrt{2}</code>, where the action agrees with
+<code class="language-math math-inline">\pi^2/8</code> to <code class="language-math math-inline">70</code> digits. On the <code class="language-math math-inline">q > 1</code> ray of <code class="language-math math-inline">6_1</code> the inner saddle <code class="language-math math-inline">z</code> solves
+<code class="language-math math-inline">z^2 + (1 - e^{-u})z = 1</code> and the action is <code class="language-math math-inline">A_0^+ \approx 1.5732</code>; for the
+amphichiral knot <code class="language-math math-inline">8_3 = K(2,-2)</code> it is <code class="language-math math-inline">A_0 \approx 0.9677</code>, distinct from
+<code class="language-math math-inline">\mathrm{Vol}(8_3) \approx 5.2387</code>. These values are numerical. A search finds no
+integer relation between either of the last two and <code class="language-math math-inline">\pi^2</code> with coefficients up to
+<code class="language-math math-inline">10^4</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -202,7 +209,7 @@ up to norm <code class="language-math math-inline">10^4</code>.</p>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Archimedean $\rho_\infty$ Habiro-tail action of $4_1$ is $\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\mathrm{Vol}$ face</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation</dd>
-<dt>cites</dt><dd><ul><li>references/hakimoglu-brown2025</li><li>references/zagier-dilogarithm</li><li>references/crew2023</li><li>references/garoufalidis-wheeler-modular</li><li>references/lovejoy-osburn</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/hakimoglu-brown2025</li><li>references/zagier-dilogarithm</li><li>references/crew2023</li><li>references/garoufalidis-wheeler-modular</li><li>references/andersen-hansen2006</li><li>references/lovejoy-osburn</li></ul></dd>
 <dt>tags</dt><dd><ul><li>archimedean-bridge</li><li>resurgence</li><li>habiro-tail</li><li>quantum-dilogarithm</li><li>golden-ratio</li><li>archimedean</li><li>hbar-N-wall</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.QBeta.HabiroTailAction.habiro_tail_archimedean_action</dd>
 <dt>text</dt><dd>habiro-tail-archimedean-action.md</dd>

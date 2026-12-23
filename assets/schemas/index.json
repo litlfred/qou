@@ -3818,6 +3818,21 @@
       "isTest": true
     },
     {
+      "module": "folio-assistant-sci/schemas/literature-verdict.test.ts",
+      "instance": "folio-assistant-sci",
+      "name": "literature-verdict.test",
+      "graphNode": "undeclared",
+      "isTest": true
+    },
+    {
+      "module": "folio-assistant-sci/schemas/literature-verdict.ts",
+      "instance": "folio-assistant-sci",
+      "name": "literature-verdict",
+      "graphNode": "schema",
+      "summary": "`literature-formalisation-verdict/v1`: one node per Lean declaration that",
+      "isTest": false
+    },
+    {
       "module": "folio-assistant-sci/schemas/mathpaper-vocabulary.test.ts",
       "instance": "folio-assistant-sci",
       "name": "mathpaper-vocabulary.test",
@@ -3870,6 +3885,21 @@
       "name": "refactor-strategy",
       "graphNode": "schema",
       "summary": "Lean proof-refactoring strategy database.",
+      "isTest": false
+    },
+    {
+      "module": "folio-assistant-sci/schemas/staged-conjecture-log.test.ts",
+      "instance": "folio-assistant-sci",
+      "name": "staged-conjecture-log.test",
+      "graphNode": "undeclared",
+      "isTest": true
+    },
+    {
+      "module": "folio-assistant-sci/schemas/staged-conjecture-log.ts",
+      "instance": "folio-assistant-sci",
+      "name": "staged-conjecture-log",
+      "graphNode": "schema",
+      "summary": "`staged-conjecture-log/v1`: how far the formalisation of one published result",
       "isTest": false
     },
     {
@@ -120055,6 +120085,253 @@
       "exported": false
     },
     {
+      "id": "folio-assistant-sci/schemas/literature-verdict.ts#LiteratureVerdict",
+      "name": "LiteratureVerdict",
+      "module": "folio-assistant-sci/schemas/literature-verdict.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/literature-verdict.ts#LiteratureVerdictSchema",
+      "name": "LiteratureVerdictSchema",
+      "module": "folio-assistant-sci/schemas/literature-verdict.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "schema",
+          "type": "z.literal(LITERATURE_VERDICT_SCHEMA)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "LITERATURE_VERDICT_SCHEMA"
+        },
+        {
+          "name": "claim",
+          "type": "z.string().regex(/^[^#\\s]+#[a-z-]+:[^\\s]+$/, \"claim is <doc-id>#<kind>:<number>\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The claim node: `<doc-id>#<kind>:<number>`."
+        },
+        {
+          "name": "decl",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The Lean declaration's full name."
+        },
+        {
+          "name": "statementVerdict",
+          "type": "z.enum(VERDICTS)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "resultVerdict",
+          "type": "z.enum(VERDICTS)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "statementNote",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "resultNote",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "reviewer",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "A session id or a person: who adjudicated."
+        },
+        {
+          "name": "at",
+          "type": "z.string().regex(/^\\d{4}-\\d{2}-\\d{2}/, \"at is an ISO date\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "hashes",
+          "type": "z.object({ paperStatement: sha256, signature: sha256, axioms: sha256 }).strict()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "object",
+          "links": {
+            "object": "https://zod.dev/api#objects"
+          }
+        },
+        {
+          "name": "reason",
+          "type": "z.discriminatedUnion(\"kind\", [ z.object({ kind: z.literal(\"author\"), who: z.string().min(1), when: z.string().min(1) })…",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "union",
+          "links": {
+            "union": "https://zod.dev/api#unions"
+          },
+          "doc": "Why it was formalised: the author asked, or a folio conjecture needs it."
+        },
+        {
+          "name": "status",
+          "type": "z .object({ corpus: z.enum([\"none\", \"stated\", \"proved\"]), external: z.array(z.object({ library: z.string().min(1), rev:…",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "z .object({ corpus: enum([\"none\", \"stated\", \"proved\"]), external: array(object({ library: string().min(1), rev:…"
+        },
+        {
+          "name": "attempts",
+          "type": "z.array(z.record(z.string(), z.unknown()))",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "utype": "record[]",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-sci/schemas/literature-verdict.ts#sha256"
+      ],
+      "unresolved": [],
+      "external": [
+        "LITERATURE_VERDICT_SCHEMA",
+        "VERDICTS",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/literature-verdict.ts#sha256",
+      "name": "sha256",
+      "module": "folio-assistant-sci/schemas/literature-verdict.ts",
+      "kind": "zod-scalar",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": false
+    },
+    {
+      "id": "folio-assistant-sci/schemas/literature-verdict.ts#Staleness",
+      "name": "Staleness",
+      "module": "folio-assistant-sci/schemas/literature-verdict.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "stale",
+          "type": "boolean",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "changed",
+          "type": "Array<keyof VerdictHashes>",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "The hashes that no longer match."
+        },
+        {
+          "name": "invalidates",
+          "type": "Array<\"statement\" | \"result\">",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Which verdicts the change invalidates."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-sci/schemas/literature-verdict.ts#VerdictHashes"
+      ],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/literature-verdict.ts#VerdictHashes",
+      "name": "VerdictHashes",
+      "module": "folio-assistant-sci/schemas/literature-verdict.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
       "id": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ConjectureBlock",
       "name": "ConjectureBlock",
       "module": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts",
@@ -121874,6 +122151,239 @@
       "unresolved": [],
       "external": [],
       "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/staged-conjecture-log.ts#ConjectureStage",
+      "name": "ConjectureStage",
+      "module": "folio-assistant-sci/schemas/staged-conjecture-log.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/staged-conjecture-log.ts#StagedAttempt",
+      "name": "StagedAttempt",
+      "module": "folio-assistant-sci/schemas/staged-conjecture-log.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/staged-conjecture-log.ts#StagedAttemptSchema",
+      "name": "StagedAttemptSchema",
+      "module": "folio-assistant-sci/schemas/staged-conjecture-log.ts",
+      "kind": "zod-object",
+      "doc": "One attempt that did not close.",
+      "fields": [
+        {
+          "name": "at",
+          "type": "z.string().regex(/^\\d{4}-\\d{2}-\\d{2}/, \"at is an ISO date\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "by",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "A session id or a person."
+        },
+        {
+          "name": "paperStep",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The step of the paper's proof the attempt was on."
+        },
+        {
+          "name": "tried",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "stoppedAt",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "leanError",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Lean's own message. Absent when the attempt stopped before Lean ran."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/staged-conjecture-log.ts#StagedConjectureLog",
+      "name": "StagedConjectureLog",
+      "module": "folio-assistant-sci/schemas/staged-conjecture-log.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/staged-conjecture-log.ts#StagedConjectureLogSchema",
+      "name": "StagedConjectureLogSchema",
+      "module": "folio-assistant-sci/schemas/staged-conjecture-log.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "schema",
+          "type": "z.literal(STAGED_CONJECTURE_LOG_SCHEMA)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "STAGED_CONJECTURE_LOG_SCHEMA"
+        },
+        {
+          "name": "claim",
+          "type": "z.string().regex(/^[^#\\s]+#[a-z-]+:[^\\s]+$/, \"claim is <doc-id>#<kind>:<number>\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The claim node: `<doc-id>#<kind>:<number>`."
+        },
+        {
+          "name": "decl",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The Lean declaration that states it: a named hypothesis, or the theorem once proved."
+        },
+        {
+          "name": "subject",
+          "type": "z.enum([\"paper-statement\", \"generalisation\"])",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          },
+          "doc": "Whether `decl` states the paper's result or a generalisation of it."
+        },
+        {
+          "name": "stage",
+          "type": "z.enum(CONJECTURE_STAGES)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "attempts",
+          "type": "z.array(StagedAttemptSchema)",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "utype": "StagedAttemptSchema[]"
+        },
+        {
+          "name": "axioms",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "`#print axioms` of `decl`, one name per entry. An empty list means no axioms."
+        },
+        {
+          "name": "refutation",
+          "type": "z .object({ /** What fails, and in which setting. */ reason: z.string().min(1), /** The proved invariant that forbids t…",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "z .object({ /** What fails, and in which setting. */ reason: string().min(1), /** The proved invariant that forbids t…"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-sci/schemas/staged-conjecture-log.ts#StagedAttemptSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "CONJECTURE_STAGES",
+        "STAGED_CONJECTURE_LOG_SCHEMA",
+        "z"
+      ],
+      "source": "zod",
       "exported": true
     },
     {
@@ -163681,6 +164191,22 @@
       "array": false
     },
     {
+      "from": "folio-assistant-sci/schemas/literature-verdict.ts#LiteratureVerdictSchema",
+      "to": "folio-assistant-sci/schemas/literature-verdict.ts#sha256",
+      "via": "hashes",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/literature-verdict.ts#Staleness",
+      "to": "folio-assistant-sci/schemas/literature-verdict.ts#VerdictHashes",
+      "via": "changed",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
       "from": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ConjectureBlock",
       "to": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ConjectureClaimKind",
       "via": "conjectureKind",
@@ -163892,6 +164418,14 @@
       "from": "folio-assistant-sci/schemas/refactor-strategy.ts#RefactorStrategyFile",
       "to": "folio-assistant-sci/schemas/refactor-strategy.ts#RefactorStrategy",
       "via": "strategies",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "folio-assistant-sci/schemas/staged-conjecture-log.ts#StagedConjectureLogSchema",
+      "to": "folio-assistant-sci/schemas/staged-conjecture-log.ts#StagedAttemptSchema",
+      "via": "attempts",
       "kind": "field",
       "optional": false,
       "array": true

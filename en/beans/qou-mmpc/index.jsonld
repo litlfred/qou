@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mmpc",
+  "dcterms:title": "Prove Milnor–Moore and Quillen's plus construction in Lean (part 7 of Borel, qou-g7f9)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-22T23:14:00Z",
+  "dcterms:modified": "2026-12-22T23:14:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-g7f9/",
+    "dcterms:identifier": "qou-g7f9",
+    "dcterms:title": "Formalise Borel's rank theorem in Lean (prop:borel-partial-resolution, provedIn borel1974)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mmpc--milnor-moore-and-the-plus-construction-in-lean.md"
+  },
+  "dcterms:description": "Part 7 of the list on qou-g7f9. Issue #17599.\n\n## Claimed\nSession https://claude.ai/code/session_01Qmmkt8Qr87Pu1VXUdRF7iM, project thread \"Prove Milnor–Moore and the plus construction\", branch `claude/project-thread-zdegiz`. Owner card before any math PR.\n\n## Definition agreed with the lead thread (2026-12-22)\nFor a perfect normal subgroup N of G: an acyclic group A with a homomorphism onto N, and BG⁺ = BG with the cone on BA glued on, along a mapping cylinder. K_n(R) = π_n(BGL(R)⁺) with N = E(R), n ≥ 1, R any ring.\n\n## Slices\n1. The logarithm of a comonoid map is primitive, in any braided preadditive monoidal category, without division. Proved on the branch: `MathlibExt/TruncatedLog.lean`, `MathlibExt/PrimitiveLogarithm.lean`.\n2. The acyclic group A for a perfect group.\n3. The structure theorem: a conilpotent cocommutative Hopf algebra over a ℚ-algebra is the enveloping algebra of its primitives.\n4. The space BG⁺, π_1 = G/N, the homology isomorphism, the universal property; K_1 agrees with KTheory.KOne.\n5. The Künneth isomorphism for group homology, and K_n(R) ⊗ ℚ ≃ KTheory.RationalK R n, natural in R (rational Hurewicz for H-spaces).\n\n## Done when\nK_n(R) is defined as above and the isomorphism of slice 5 is a Lean theorem, with no sorry and no new axioms."
+}

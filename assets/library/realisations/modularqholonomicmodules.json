@@ -90,7 +90,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometric.lean",
-      "line": 57
+      "line": 58
      },
      "package": "qou",
      "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric",
@@ -114,14 +114,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometric.lean",
-      "line": 169
+      "line": 199
      },
      "package": "qou",
      "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric",
      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric/QOU.QCalculus.GaroufalidisWheelerHypergeometric.GWTheorem14",
      "description": {
       "layer": "L2",
-      "text": "**Theorem 1.4** (Garoufalidis–Wheeler): for generic parameters, the monodromy is (18),\nit satisfies the modular law (6) with `κ_U = (0,1,…,1)`, `κ_V = 0` for every `γ ∈ SL(2, ℤ)`, the\ntwo cocycles (4) coincide, and they are modular (Definition 1.1)."
+      "text": "**Theorem 1.4** (Garoufalidis–Wheeler): for generic parameters, the monodromy is (18),\nit satisfies the modular law (6) with `κ_U = (0,1,…,1)`, `κ_V = 0` for every `γ ∈ SL(2, ℤ)`, the\ntwo cocycles (4) coincide, and they are modular away from the resonant `τ`\n(`IsModularOffResonant`, which says why Definition 1.1 cannot hold as printed)."
      },
      "usedBy": [
       {
@@ -159,14 +159,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean",
-      "line": 33
+      "line": 44
      },
      "package": "qou",
      "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal",
      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.OmegaSModular",
      "description": {
       "layer": "L2",
-      "text": "**Modularity of `Ω_S`** (named hypothesis)."
+      "text": "**Modularity of `Ω_S`** (named hypothesis): `Ω_S`, given by (163) for `Im τ > 0`, extends to\n`F(z, τ)` on `ℂ × (ℂ ∖ (−∞, 0])`, analytic in both variables away from the poles\n`z = −m − nτ` (`m ≥ 0`, `n ≥ 1`) and meromorphic in `z` for each `τ`.\n\n*Poles.* The source prints `z ∈ ℤ_{≥0} + ℤ_{≥0}τ` (§4.1, after (164)), which does not fit (163):\nthe denominator `(qe(z); q)_∞` vanishes at `z = m − nτ`, `m ∈ ℤ`, `n ≥ 1`, and the numerator\ncancels exactly those with `m ≥ 1`. For example `z = −τ` is a simple pole.\n*Agreement* with (163) is asked only where the denominator is non-zero, because at a cancelled\nzero such as `z = 1 − τ` the quotient `0/0` is `0` in Lean and not the value of the extension."
      },
      "usedBy": [
       {
@@ -187,7 +187,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean",
-      "line": 42
+      "line": 53
      },
      "package": "qou",
      "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal",
@@ -731,42 +731,42 @@
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/mass-theory"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/stochastic-mechanics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/stochastic-mechanics"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/stochastic-mechanics"
     }
    ]
   }

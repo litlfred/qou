@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-2pzj",
   "dcterms:title": "Witness sweep: qbeta_multiblock_ck_lambda_probe.py fails on main (ZeroDivisionError)",
   "schema:additionalType": "bug",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T17:20:00Z",
-  "dcterms:modified": "2026-12-22T18:41:36Z",
+  "dcterms:modified": "2026-12-22T22:12:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5glq/",
     "dcterms:identifier": "qou-5glq",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2pzj--witness-sweep-qbeta-multiblock-ck-lambda-probe.md"
   },
-  "dcterms:description": "Witness sweep shard-02 (main 8e2a805994, `timeout 240 python3 computations/probes/qbeta_multiblock_ck_lambda_probe.py` from the repo root): the producer fails, so its witness cannot be refreshed. Cause: ZeroDivisionError.\n\nLast lines of the run:\n\n```\n                                                           ~~~~~~~~~~^~~~~~~~~~~~~~\n  File \"/usr/local/lib/python3.13/site-packages/mpmath/ctx_mp_python.py\", line 286, in __truediv__\n    val = mpf_div(sval, oval, prec, rounding)\n  File \"/usr/local/lib/python3.13/site-packages/mpmath/libmp/libmpf.py\", line 844, in mpf_div\n    raise ZeroDivisionError\nZeroDivisionError\n```\n\n\nDone when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).\n\n_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 1 — branch antigravity/fix-witness-sweep-qbeta-2026-12-22).\n\n_2026-12-22T18:41:36Z_ — READY PR #17544 (issue #17542, head `0c282f7a5fb0`): fixed ZeroDivisionError under conv D (`(1,1,1)` zero weight), 80 dps, 0 raw float64 (drained 15 -> 0), q0Anchor=comparison, 4/4 pass, KG-UPDATE PASS. Ready for merge manager."
+  "dcterms:description": "Witness sweep shard-02 (main 8e2a805994, `timeout 240 python3 computations/probes/qbeta_multiblock_ck_lambda_probe.py` from the repo root): the producer fails, so its witness cannot be refreshed. Cause: ZeroDivisionError.\n\nLast lines of the run:\n\n```\n                                                           ~~~~~~~~~~^~~~~~~~~~~~~~\n  File \"/usr/local/lib/python3.13/site-packages/mpmath/ctx_mp_python.py\", line 286, in __truediv__\n    val = mpf_div(sval, oval, prec, rounding)\n  File \"/usr/local/lib/python3.13/site-packages/mpmath/libmp/libmpf.py\", line 844, in mpf_div\n    raise ZeroDivisionError\nZeroDivisionError\n```\n\n\nDone when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).\n\n_2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 1 — branch antigravity/fix-witness-sweep-qbeta-2026-12-22).\n\n_2026-12-22T18:41:36Z_ — READY PR #17544 (issue #17542, head `0c282f7a5fb0`): fixed ZeroDivisionError under conv D (`(1,1,1)` zero weight), 80 dps, 0 raw float64 (drained 15 -> 0), q0Anchor=comparison, 4/4 pass, KG-UPDATE PASS. Ready for merge manager.\n\n- **2026-12-22 (antigravity swarm):** Merged on main 2026-12-22T20:00:55Z via PR #17544."
 }

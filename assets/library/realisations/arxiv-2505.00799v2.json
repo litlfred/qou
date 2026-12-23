@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence.lean",
-      "line": 279
+      "line": 292
      },
      "package": "qou",
      "module": "QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence",
@@ -139,12 +139,12 @@
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9778b47db2a728d9731fabfa90be5d9e5f217493/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/70bd0e450f52b46b5febb88c4236bf5eaeb3cf78/folio/quantum-observable-universe/mass-theory"
     }
    ]
   }

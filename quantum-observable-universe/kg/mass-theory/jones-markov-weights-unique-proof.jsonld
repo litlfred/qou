@@ -19,9 +19,9 @@
   ],
   "cites": [
     "references/geckpfeiffer2000",
-    "references/ram1991",
-    "references/hoefsmit1974"
+    "references/ram1991"
   ],
+  "leanRef": "qou:QOU.SchurWeyl.markov_eq_sum_iff",
   "text": "jones-markov-weights-unique-proof.md",
   "provenance": "authored"
 }

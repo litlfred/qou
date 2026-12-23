@@ -26,7 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists",
-    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid",
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",
     "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
@@ -71,7 +71,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-markov-moves-brane-tower</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:markov-moves-brane-tower">en/quantum-observable-universe/#rem:markov-moves-brane-tower</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Markov moves as horizontal and vertical components.</strong> The two Markov moves that ensure link invariance correspond to the horizontal and vertical directions of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> tower's cosimplicial structure.</p>
+<p><span class="fa-block-kind">Remark</span> <strong>Markov moves as horizontal and vertical components.</strong> The two Markov moves that ensure link invariance correspond to the horizontal and vertical directions of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> tower.</p>
 <p>Conjugation <code class="language-math math-inline">\beta \mapsto \gamma\beta\gamma^{-1}</code> is the horizontal direction. It represents gauge transformations within a single fibre at a fixed level <code class="language-math math-inline">n</code>. The trace property <code class="language-math math-inline">\mathrm{tr}_M(ab) = \mathrm{tr}_M(ba)</code> guarantees invariance under these moves.</p>
 <p>Stabilisation <code class="language-math math-inline">\beta \mapsto \beta \cdot \sigma_n^{\pm 1}</code> is the vertical direction. It represents movement between levels of the tower via jet prolongation <code class="language-math math-inline">A_n \hookrightarrow A_{n+1}</code>. The Markov property — <code class="language-math math-inline">\mathrm{tr}_M(x \sigma_n) = z\,\mathrm{tr}_M(x)</code> for a positive crossing, <code class="language-math math-inline">\mathrm{tr}_M(x \sigma_n^{-1}) = z_{-}\,\mathrm{tr}_M(x)</code> with <code class="language-math math-inline">z_{-} = z - (q - q^{-1})</code> for a negative one (<a href="../../../../../en/quantum-observable-universe/#rem:markov-axioms-primitive">Markov axioms</a>) — correctly scales the trace across these inclusions.</p>
 <p>Thus, the Iwahori--Hecke algebra tower shadows the brane tower. Markov's theorem dictates that horizontal and vertical moves exhaust the gauge freedom. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-direct-limit-algebra">direct limit algebra</a> <code class="language-math math-inline">\mathcal{A}_\infty = \varinjlim\mathrm{End}_{\mathbf{C}}(A_n)</code> provides the receptacle where the Markov trace stabilises to a well-defined link invariant.</p>
@@ -85,7 +85,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:markov-moves-brane-tower</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Markov moves as horizontal and vertical components</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level</li><li>papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists</li><li>papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid</li><li>papers/quantum-observable-universe/blocks/def-direct-limit-algebra</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level</li><li>papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists</li><li>papers/quantum-observable-universe/blocks/def-recursive-brane-tower</li><li>papers/quantum-observable-universe/blocks/def-direct-limit-algebra</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level</dd>
 <dt>tags</dt><dd><ul><li>markov-trace</li><li>brane-tower</li><li>cosimplicial</li><li>weight-decomposition</li></ul></dd>
 <dt>text</dt><dd>markov-moves-brane-tower.md</dd>

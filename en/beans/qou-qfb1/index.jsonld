@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qfb1",
+  "dcterms:title": "GAP: QFactRatioBound and WedderburnWeightPerturbation are false for large k; prove the correct general bounds",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T22:08:00Z",
+  "dcterms:modified": "2026-12-22T22:03:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-a30t/",
+    "dcterms:identifier": "qou-a30t",
+    "dcterms:title": "Self-assuming context classes: one machine-checked criterion for four ledger patterns (46 live genuine entries)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qfb1--gap-the-general-k-q-factorial-and-wedderburn-weight-bounds-are-false-as-classes.md"
+  },
+  "dcterms:description": "`HeckeTemperleyLieb/QHookBound.lean` carries two classes that no instance can supply for every k: `QFactRatioBound` (at fixed q > 1 the left side grows like q^(k^2/2), the right side like k^3) and `WedderburnWeightPerturbation` (cubic in h^2 k on the left, linear on the right).\n\nPlan: prove `[m]_q / m <= 1 / (1 - h^2 (m^2 - 1) / 24)` by comparing recurrences, then the q-factorial bound for every k with h^2 k (k+1) (2k+1) <= 108, and the weight bound for h^2 k <= 4. The classes go; nothing outside the file uses them. No paper text changes.\n\nClaimed by thread \"Prove cited information and knot results in Lean\".\n\nProved with standard axioms: `qFact_ratio_bound_of_small` (every k with h^2 k(k+1)(2k+1) <= 108) and `wedderburn_weight_perturbation` (h^2 k <= 4); both classes removed. Patch in round5/q-factorial-bound; goes on the next card.\n\n2026-12-22 23:45Z: proved in full, on branch claude/project-thread-g0novz (c996d334bf). Waits for the owner card posted 23:4xZ."
+}

@@ -22,22 +22,16 @@
   ],
   "label": "def:ccg-cosimplicial-identities",
   "kind": "definition",
-  "title": "Cosimplicial identities for the jet/descent face and degeneracy maps",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/lem-descent"
-  ],
+  "title": "Cosimplicial identities",
   "tags": [
     "cosimplicial",
     "face",
-    "degeneracy",
-    "ascent",
-    "descent",
-    "retraction"
+    "degeneracy"
   ],
   "defines": [
     "ccg-cosimplicial-identities"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.ccg_cosimplicial_identities",
+  "leanRef": "qou:CosimplicialIdentities",
   "text": "ccg-cosimplicial-identities.md",
   "leanSource": "ccg-cosimplicial-identities.lean",
   "provenance": "authored"
@@ -74,13 +68,19 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:ccg-cosimplicial-identities">en/quantum-observable-universe/#def:ccg-cosimplicial-identities</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.5.59</span> <strong>Cosimplicial identities for the jet/descent face and degeneracy maps.</strong> The coface maps <code class="language-math math-inline">\delta^i</code> (composites of jet prolongation with Čech face maps) and codegeneracy maps <code class="language-math math-inline">\sigma^j</code> (composites of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> with Čech degeneracy maps) satisfy the <dfn class="defterm" id="term-ccg-cosimplicial-identities">cosimplicial identities</dfn>:</p>
+<p><span class="fa-block-kind">Definition I.5.59</span> <strong>Cosimplicial identities.</strong> Let <code class="language-math math-inline">X^0, X^1, X^2, \dots</code> be objects of a category, with <em>coface</em> maps <code class="language-math math-inline">\delta^i \colon X^{n} \to X^{n+1}</code> for <code class="language-math math-inline">0 \le i \le n+1</code> and <em>codegeneracy</em> maps <code class="language-math math-inline">\sigma^j \colon X^{n+1} \to X^{n}</code> for <code class="language-math math-inline">0 \le j \le n</code>. These maps satisfy the <dfn class="defterm" id="term-ccg-cosimplicial-identities">cosimplicial identities</dfn> if</p>
 <pre><code class="language-math math-display">  \delta^j \circ \delta^i = \delta^i \circ \delta^{j-1} \;(i &#x3C; j),
-  \quad
-  \sigma^j \circ \sigma^i = \sigma^i \circ \sigma^{j+1} \;(i \leq j).</code></pre>
-<p>They also satisfy the mixed identities.</p>
+  \qquad
+  \sigma^j \circ \sigma^i = \sigma^i \circ \sigma^{j+1} \;(i \leq j),</code></pre>
+<p>and the <em>mixed identities</em> hold:</p>
+<pre><code class="language-math math-display">  \sigma^j \circ \delta^i =
+  \begin{cases}
+    \delta^i \circ \sigma^{j-1} &#x26; i &#x3C; j, \\
+    \mathrm{id} &#x26; i = j \text{ or } i = j+1, \\
+    \delta^{i-1} \circ \sigma^{j} &#x26; i > j+1.
+  \end{cases}</code></pre>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/ccg-cosimplicial-identities.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/ccg-cosimplicial-identities.md</a>.</p>
@@ -88,11 +88,10 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>def:ccg-cosimplicial-identities</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>Cosimplicial identities for the jet/descent face and degeneracy maps</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-descent</dd>
-<dt>tags</dt><dd><ul><li>cosimplicial</li><li>face</li><li>degeneracy</li><li>ascent</li><li>descent</li><li>retraction</li></ul></dd>
+<dt>title</dt><dd>Cosimplicial identities</dd>
+<dt>tags</dt><dd><ul><li>cosimplicial</li><li>face</li><li>degeneracy</li></ul></dd>
 <dt>defines</dt><dd>ccg-cosimplicial-identities</dd>
-<dt>leanRef</dt><dd>qou:QOU.LiftingDescent.ccg_cosimplicial_identities</dd>
+<dt>leanRef</dt><dd>qou:CosimplicialIdentities</dd>
 <dt>text</dt><dd>ccg-cosimplicial-identities.md</dd>
 <dt>leanSource</dt><dd>ccg-cosimplicial-identities.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

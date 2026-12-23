@@ -22,7 +22,7 @@
     "additionalProperty": {
       "@type": "PropertyValue",
       "name": "pinnedCommit",
-      "value": "1c44c86c9c7e512facd14bc6649be51f848478ab"
+      "value": "2a48a9ce590dce9157b112ca316305d28f0eff51"
     },
     "keywords": [
       "paper"
@@ -41,8 +41,8 @@
   "significantLink": [
     "https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld",
     "https://litlfred.github.io/folio-assistant/folio-assistant-sci/",
-    "https://github.com/litlfred/folio-assistant-sci/tree/1c44c86c9c7e512facd14bc6649be51f848478ab",
-    "https://github.com/litlfred/folio-assistant-sci/blob/1c44c86c9c7e512facd14bc6649be51f848478ab/README.md",
-    "https://github.com/litlfred/folio-assistant-sci/blob/1c44c86c9c7e512facd14bc6649be51f848478ab/AGENTS.md"
+    "https://github.com/litlfred/folio-assistant-sci/tree/2a48a9ce590dce9157b112ca316305d28f0eff51",
+    "https://github.com/litlfred/folio-assistant-sci/blob/2a48a9ce590dce9157b112ca316305d28f0eff51/README.md",
+    "https://github.com/litlfred/folio-assistant-sci/blob/2a48a9ce590dce9157b112ca316305d28f0eff51/AGENTS.md"
   ]
 }
