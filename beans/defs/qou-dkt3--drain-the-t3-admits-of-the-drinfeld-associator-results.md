@@ -30,3 +30,5 @@ Routes, to be tried in this order:
 ## Done when
 
 `python3 scripts/pre-transcription-audit.py --check` runs with none of these files in `docs/audits/pre-transcription-baseline.json`, or litlfred has ruled which of them stay at T3.
+
+**2026-12-23, PR #18138 (issue #18137).** The 18 files that this bean drains are admitted in it (owner card tap 2026-12-23 07:22:39Z, DR-2236). Not yet on main: it merges after the Kohno B, C, D branch `claude/kohno-bcd-7rv0kw`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq

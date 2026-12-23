@@ -37,3 +37,5 @@ Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22
 
 ## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is unchanged from the previous note.
+
+**2026-12-23, PR #18138 (issue #18137).** The lifting statements for `exp(x/2)` at every level, with no hypothesis, are in it (`RationalAssociator/AllLevels.lean`). Not yet on main: it merges after the Kohno B, C, D branch `claude/kohno-bcd-7rv0kw`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
