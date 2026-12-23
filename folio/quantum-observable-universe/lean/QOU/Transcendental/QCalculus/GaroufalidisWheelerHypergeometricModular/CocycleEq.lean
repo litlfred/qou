@@ -27,6 +27,6 @@ theorem cocycles_eq_of_connection {γ : SL(2, ℤ)} {z : ℂ} {p : Param n} {τ 
   have hτ : 0 < τ.im := hL.1.1
   refine cocycles_eq_of_monodromy (fun h => ?_) hL hmono (Mexp_modular γ z p hτ)
   have h1 := hL.2.2.1.1
-  simp [img, actT, h] at h1
+  simp [img, actT, nfac, h] at h1
 
 end QOU.QCalculus.GaroufalidisWheelerHypergeometric
