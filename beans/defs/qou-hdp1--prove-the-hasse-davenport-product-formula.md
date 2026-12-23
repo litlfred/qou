@@ -88,3 +88,5 @@ holds with no hypothesis on F (standard axioms only). Characteristic two: Gauss 
 `claude/hasse-davenport-stickelberger`, bundle in project files `hasse-davenport-lane/`. Waiting on:
 independent review, the open-conjectures Stickelberger PR landing, the owner card for a PR, and
 the owner's word on the content block that still calls this a cited theorem.
+
+- 2026-12-23: per owner rule "If a proof is over a field, reprove COMMRING r", the lane is restated over commutative rings: CyclotomicDegree over any char-0 domain (fraction field), HasseDavenportTwo/Norm/Product over a finite integral domain (field derived). Four base-ring exceptions removed. Strangler clean (14 ratchets), KG PASS, axioms standard. Branch head 856c5dda3c (local; bundle in project files /hasse-davenport-lane/).
