@@ -1739,37 +1739,12 @@
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Ocneanu weights y2 = (q^4+q^2+1)/(q^2+1)^2 and y11 = q^2/(q^2+1)^2 on H2(q) are quotients by (q^2+1)^2, cleared with field_simp. Tried CommRing: 53 errors."
   },
-  "QOU/Observations/QCltMarkovCumulantBound.lean": {
-   "field-class": 3,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
   "QOU/Observations/QCltMarkovCumulantSlopeSharp.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
   },
-  "QOU/Observations/QCltMarkovCumulants.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
   "QOU/Observations/QCltMarkovCumulantsAllOrders.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovCumulantsGeneral.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovFourthMoment.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovGapFactor.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
@@ -1781,11 +1756,6 @@
    "reason": "Ordered-field argument: the AM-GM bound 2 <= q + q^-1 and delta ne 0 for q > 0 divide by q and field_simp over a LinearOrder field K; it feeds the field-bound TL Markov trace (TLSpinChainMarkovTrace). Tried CommRing in place of Field: fails (inverses)."
   },
   "QOU/Observations/QCltMarkovSecondMoment.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovShift.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
