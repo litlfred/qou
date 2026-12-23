@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-12-23T03:09:00Z
+updated_at: 2026-12-23T03:15:00Z
 parent: qou-9nnz
 ---
 
@@ -164,3 +164,4 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 - **2026-12-23 Batch 1 (`#17938`, head `212ce49cb191`, Ready, Refs `#17930`):** Converted 13 pure-scalar `computations/deltalambda/` producers, clearing **13/13 witnesses to `0` raw float64s (`311 -> 0` raw float64 fields drained**, global dirty witnesses `714 -> 701`, 4 witnesses upgraded `15 -> 70 dps`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 234 open PRs). Cumulative `qou-sa14` (Batches 1+2 `#17936`, `#17938`): 28/28 witnesses cleared to `0`, **-485 raw float64 fields drained**.
 - **2026-12-23 Batch 3 (`#17945`, head `1f6f19d74e45`, Ready, Refs `#17930`):** Cleared **18/18 witnesses to `0` raw float64s (`313 -> 0` raw float64 fields drained)**: final 6 fast `computations/qbeta/` (`12 -> 0`, **exhausting 100% of fast runnable dirty `qbeta/` witnesses**, 21/21 at `0` across Batches 2+3) + top 12 ordinary-scalar `computations/probes/[a-l]*` (`301 -> 0`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 225 open PRs). Cumulative `qou-sa14` (Batches 1–3 `#17936`, `#17938`, `#17945`): **46/46 witnesses cleared to `0`, -798 raw float64 fields drained**.
 - **2026-12-23 Batch 4 (`#17951`, head `b03856922421`, Ready, Refs `#17930`):** Cleared **13/13 subfolder witnesses to `0` raw float64s (`545 -> 0` raw float64 fields drained in one PR!)** — full topological R4->R11 Alpha-Cluster/Brunnian/Model-G chain (8 files, `486 -> 0`) + 5 independent scalar producers (`59 -> 0`, incl. `weight_factor_audit.py` `43 -> 0` & `precision: 1 -> 0`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 225 open PRs). Cumulative `qou-sa14` (Batches 1–4 `#17936`, `#17938`, `#17945`, `#17951`): **59/59 witnesses cleared to `0`, -1,343 raw float64 fields drained**.
+- **2026-12-23 Batch 5 (`#17954`, head `1aea85aa6bb7`, Ready, Refs `#17930`):** Cleared **15/15 `computations/probes/[a-l]*` witnesses to `0` raw float64s (`102 -> 0` raw float64 fields drained**, 0 numeric discrepancies; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 227 open PRs). **100% of fast runnable non-`qou-840k` ordinary-scalar `computations/probes/[a-l]*` EXHAUSTED** (27/27 at `0` across Batches 3+5). Cumulative `qou-sa14` (Batches 1–5 `#17936`, `#17938`, `#17945`, `#17951`, `#17954`): **74/74 witnesses cleared to `0`, -1,445 raw float64 fields drained**.
