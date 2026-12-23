@@ -18,9 +18,6 @@ namespace TopCat
 
 variable {k : Type u} [Ring k] {X Y : TopCat.{u}}
 
-/-- The inclusion of a subset. -/
-abbrev subι (U : Set X) : of U ⟶ X := ofHom ⟨Subtype.val, continuous_subtype_val⟩
-
 /-- The inclusion of a subset in another. -/
 abbrev subMap {U V : Set X} (h : U ⊆ V) : of U ⟶ of V :=
   ofHom ⟨Set.inclusion h, continuous_inclusion h⟩
@@ -40,7 +37,7 @@ noncomputable def toSmall {𝒰 : Set (Set X)} {U : Set X} (hU : U ∈ 𝒰) : t
 theorem toSing_injective {n : ℕ} {f : X ⟶ Y} (hf : Function.Injective f) :
     Function.Injective ((toSSet.map f).app (op ⦋n⦌)) := by
   rintro ⟨a⟩ ⟨b⟩ h
-  refine ULift.ext _ _ (TopCat.hom_ext (ContinuousMap.ext fun p => hf ?_))
+  refine ULift.ext _ _ (ConcreteCategory.hom_ext _ _ fun p => hf ?_)
   exact ConcreteCategory.congr_hom (congrArg ULift.down h) p
 
 theorem isGluing_small (U V : Set X) :

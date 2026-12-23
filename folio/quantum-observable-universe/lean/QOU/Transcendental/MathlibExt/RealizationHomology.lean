@@ -154,6 +154,11 @@ noncomputable def cellIso : of (openCell f') ≅ of (openCell f) := by
         exact ⟨_, hx, rfl⟩
       · exact fun ht => ⟨_, ht, map_pointOf q hq t⟩
 
+/-- A continuous map, restricted to subsets of the source and the target. -/
+def _root_.TopCat.mapSub {X Y : TopCat.{u}} (f : X ⟶ Y) {U : Set X} {V : Set Y}
+    (h : Set.MapsTo f U V) : of U ⟶ of V :=
+  ofHom ⟨h.restrict, (f.hom.continuous.comp continuous_subtype_val).subtype_mk _⟩
+
 include h' h w hq in
 theorem relIso_toTop :
     RelIso ((TopCat.chains k).map (toTop.map f')) ((TopCat.chains k).map (toTop.map f))
@@ -177,8 +182,7 @@ theorem relIso_toTop :
       exact hx (congrArg _ (h.eq_of_interior ht e))
   have M := relIso_of_iso (k := k) (toTop.map q) (isOpen_punctured y') h'.isOpen_openCell
     (isOpen_punctured y) h.isOpen_openCell h'.punctured_union h.punctured_union
-    (ofHom ⟨fun x => ⟨toTop.map q x, pp x x.2⟩,
-      ((toTop.map q).hom.continuous.comp continuous_subtype_val).subtype_mk _⟩) rfl
+    (mapSub (toTop.map q) pp) rfl
     (cellIso h' h q hq) rfl (fun x _ hx e => hx (by rw [e, map_pointOf q hq]))
   exact (step h).of_comp_right ((step h').comp M) (by rw [Category.comp_id, Category.id_comp])
 

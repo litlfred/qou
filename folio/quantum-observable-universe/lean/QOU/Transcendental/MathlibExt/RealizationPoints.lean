@@ -61,7 +61,7 @@ theorem toTop_hom_ext {Y : TopCat.{u}} {f g : toTop.obj K ⟶ Y}
     (h : ∀ n (x : K _⦋n⦌) t, f (pointOf x t) = g (pointOf x t)) : f = g := by
   apply (sSetTopAdj.homEquiv K Y).injective
   ext m x
-  refine ULift.ext _ _ (TopCat.hom_ext (ContinuousMap.ext fun t => ?_))
+  refine ULift.ext _ _ (ConcreteCategory.hom_ext _ _ fun t => ?_)
   rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit]
   exact h m.unop.len x t
 

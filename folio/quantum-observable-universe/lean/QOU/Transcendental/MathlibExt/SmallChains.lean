@@ -17,6 +17,9 @@ namespace TopCat
 
 variable {k : Type u} [Ring k] {X : TopCat.{u}}
 
+/-- The inclusion of a subset. -/
+abbrev subι (U : Set X) : of U ⟶ X := ofHom ⟨Subtype.val, continuous_subtype_val⟩
+
 /-- The singular simplices whose image lies in a set of the family. -/
 def small (𝒰 : Set (Set X)) : (toSSet.obj X).Subcomplex where
   obj m := {s | ∃ U ∈ 𝒰, Set.range (toSSetObjEquiv X m s) ⊆ U}
@@ -26,32 +29,39 @@ def small (𝒰 : Set (Set X)) : (toSSet.obj X).Subcomplex where
     rintro _ ⟨p, rfl⟩
     exact h ⟨_, rfl⟩
 
+/-- The straight contraction of the simplex to its first vertex. -/
+noncomputable def contraction (n : ℕ) : C(unitInterval × simplex.{u} n, simplex.{u} n) where
+  toFun := fun p => comb ((simplexHomeo 1).symm (SimplexCategory.toTopObjOneHomeo.symm p.1))
+    ![vertices.{u} n 0, p.2]
+  continuous_toFun := by
+    refine (simplexHomeo n).symm.continuous.comp
+      (Continuous.subtype_mk (continuous_pi fun i => ?_) _)
+    refine continuous_finset_sum _ fun j _ => Continuous.mul ?_ ?_
+    · exact (continuous_apply j).comp (continuous_subtype_val.comp
+        (SimplexCategory.toTopObjOneHomeo.symm.continuous.comp continuous_fst))
+    · have h : Continuous fun y : simplex.{u} n => y.down.1 i :=
+        (continuous_apply i).comp (continuous_subtype_val.comp continuous_uliftDown)
+      fin_cases j
+      · exact continuous_const
+      · exact h.comp continuous_snd
+
+/-- The simplex is contractible. -/
 theorem contractibleSpace_simplex (n : ℕ) : ContractibleSpace (simplex.{u} n) := by
   refine contractible_iff_id_nullhomotopic _ |>.mpr ⟨vertices n 0, ⟨?_⟩⟩
   exact
-    { toFun := fun p => comb ((simplexHomeo 1).symm (SimplexCategory.toTopObjOneHomeo.symm p.1))
-        ![vertices.{u} n 0, p.2]
-      continuous_toFun := by
-        refine (simplexHomeo n).symm.continuous.comp
-          (Continuous.subtype_mk (continuous_pi fun i => ?_) _)
-        refine continuous_finset_sum _ fun j _ => Continuous.mul ?_ ?_
-        · exact (continuous_apply j).comp (continuous_subtype_val.comp
-            (SimplexCategory.toTopObjOneHomeo.symm.continuous.comp continuous_fst))
-        · have h : Continuous fun y : simplex.{u} n => y.down.1 i :=
-            (continuous_apply i).comp (continuous_subtype_val.comp continuous_uliftDown)
-          fin_cases j
-          · exact continuous_const
-          · exact h.comp continuous_snd
+    { toContinuousMap := contraction n
       map_zero_left := fun x => by
         refine hom_ext_coord fun i => ?_
-        rw [comb_apply, Fin.sum_univ_two]
+        refine (comb_apply _ _ _).trans ?_
+        rw [Fin.sum_univ_two]
         change unitInterval.toNNReal 0 * (vertices.{u} n 0).down.1 i +
           unitInterval.toNNReal (unitInterval.symm 0) * x.down.1 i = x.down.1 i
         rw [show unitInterval.toNNReal 0 = 0 from rfl, show unitInterval.symm 0 = 1 by simp,
           show unitInterval.toNNReal 1 = 1 from rfl, zero_mul, one_mul, zero_add]
       map_one_left := fun x => by
         refine hom_ext_coord fun i => ?_
-        rw [comb_apply, Fin.sum_univ_two]
+        refine (comb_apply _ _ _).trans ?_
+        rw [Fin.sum_univ_two]
         change unitInterval.toNNReal 1 * (vertices.{u} n 0).down.1 i +
           unitInterval.toNNReal (unitInterval.symm 1) * x.down.1 i = (vertices.{u} n 0).down.1 i
         rw [show unitInterval.toNNReal 1 = 1 from rfl, show unitInterval.symm 1 = 0 by simp,
@@ -94,9 +104,9 @@ theorem single_mem_smallRange {𝒰 : Set (Set X)} {n : ℕ} (s : (toSSet.obj X)
 /-- Chains of a member of the family are small. -/
 theorem map_mem_smallRange {𝒰 : Set (Set X)} {U : Set X} (hU : U ∈ 𝒰) {n : ℕ}
     (z : ((chains k).obj (of U)).X n) :
-    ((chains k).map (ofHom ⟨Subtype.val, continuous_subtype_val⟩ : of U ⟶ X)).f n z ∈
+    ((chains k).map (subι U)).f n z ∈
       smallRange 𝒰 n := by
-  let f : of U ⟶ X := ofHom ⟨Subtype.val, continuous_subtype_val⟩
+  let f := subι U
   refine SSet.mem_of_single ((smallRange 𝒰 n).comap (((chains k).map f).f n).hom) (fun s => ?_) z
   change ((chains k).map f).f n (SSet.single s) ∈ smallRange 𝒰 n
   have e : ((chains k).map f).f n (SSet.single s) = SSet.single ((toSSet.map f).app _ s) :=
@@ -108,7 +118,7 @@ theorem map_mem_smallRange {𝒰 : Set (Set X)} {U : Set X} (hU : U ∈ 𝒰) {n
 
 /-- A small simplex comes from a member of the family. -/
 theorem exists_lift {U : Set X} {n : ℕ} (f : simplex.{u} n ⟶ X) (h : ∀ t, f t ∈ U) :
-    ∃ g : simplex.{u} n ⟶ of U, g ≫ (ofHom ⟨Subtype.val, continuous_subtype_val⟩ : of U ⟶ X) = f :=
+    ∃ g : simplex.{u} n ⟶ of U, g ≫ (subι U) = f :=
   ⟨ofHom ⟨fun t => ⟨f t, h t⟩, f.hom.continuous.subtype_mk _⟩, rfl⟩
 
 /-- Natural maps keep small chains small. -/
@@ -127,9 +137,9 @@ theorem natTrans_mem_smallRange {n m : ℕ} (T : AcyclicModels.deg (chains.{u} k
   rename_i hf
   subst hf
   obtain ⟨g, rfl⟩ := exists_lift f fun t => hs ⟨t.down, rfl⟩
-  have e := chains_map_toSing (k := k) g (ofHom ⟨Subtype.val, continuous_subtype_val⟩ : of U ⟶ X)
+  have e := chains_map_toSing (k := k) g (subι U)
   have n1 := ConcreteCategory.congr_hom (T.naturality
-    (ofHom ⟨Subtype.val, continuous_subtype_val⟩ : of U ⟶ X)) (SSet.single (toSing g))
+    (subι U)) (SSet.single (toSing g))
   refine (congrArg (T.app X) e.symm : _ = _) ▸ ?_
   exact (n1 : T.app X (((chains k).map _).f n _) = _) ▸ map_mem_smallRange hU _
 

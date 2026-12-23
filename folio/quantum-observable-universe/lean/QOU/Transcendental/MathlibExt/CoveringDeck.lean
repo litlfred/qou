@@ -29,6 +29,10 @@ theorem orbitLoop_homotopic {g : G} (γ γ' : Path e (g • e)) :
     (orbitLoop p orb e γ).Homotopic (orbitLoop p orb e γ') :=
   (SimplyConnectedSpace.paths_homotopic γ γ').map p.hom
 
+/-- A path from `e` to `g • e`, moved by `h`. -/
+def translatePath {g : G} (h : G) (γ : Path e (g • e)) : Path (h • e) ((h * g) • e) :=
+  (γ.map (continuous_const_smul h)).cast rfl (mul_smul h g e)
+
 /-- The class of the image of a path from `e` to `g • e`. -/
 noncomputable def orbitClass (g : G) : KanPi (singVertex (p e)) 0 :=
   KanPi.mk (arc (orbitLoop p orb e (PathConnectedSpace.somePath e (g • e))))
@@ -42,8 +46,7 @@ theorem orbitClass_mul (g h : G) :
     orbitClass p orb e g * orbitClass p orb e h = orbitClass p orb e (h * g) := by
   let γ := PathConnectedSpace.somePath e (g • e)
   let δ := PathConnectedSpace.somePath e (h • e)
-  let γ' : Path (h • e) ((h * g) • e) :=
-    (γ.map (continuous_const_smul h)).cast rfl (mul_smul h g e)
+  let γ' := translatePath e h γ
   rw [orbitClass_eq p orb e (δ.trans γ')]
   refine (KanPi.isProd_iff.mp (arc_trans (orbitLoop p orb e γ) (orbitLoop p orb e δ))).trans ?_
   refine congrArg (fun α => KanPi.mk (arc α)) (Path.ext (funext fun t => ?_))
@@ -69,7 +72,7 @@ theorem eq_one_of_orbitClass {g : G} (h : orbitClass p orb e g = 1) : g = 1 := b
   have h₁ := hp.liftPath_apply_one_eq_of_homotopicRel ⟨H⟩ e (orbitLoop p orb e γ).source rfl
   have h₂ : (γ : C(I, E)) = hp.liftPath (orbitLoop p orb e γ).toContinuousMap e
       (orbitLoop p orb e γ).source := (hp.eq_liftPath_iff' _).2 ⟨rfl, γ.source⟩
-  have h₃ : ContinuousMap.const I e = hp.liftPath (Path.refl (p e)).toContinuousMap e rfl :=
+  have h₃ : (Path.refl e : C(I, E)) = hp.liftPath (Path.refl (p e)).toContinuousMap e rfl :=
     (hp.eq_liftPath_iff' _).2 ⟨rfl, rfl⟩
   rw [← h₂, ← h₃] at h₁
   exact free g e (γ.target.symm.trans h₁)

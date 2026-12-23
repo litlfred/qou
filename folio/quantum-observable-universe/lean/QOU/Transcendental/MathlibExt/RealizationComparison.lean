@@ -20,6 +20,12 @@ theorem quasiIso_compare_closure {T : Set (Σ n, K _⦋n⦌)} (hT : T.Finite) :
   have := finite_closure hT
   quasiIso_compare_of_finite
 
+/-- A map that becomes continuous after an inducing map is continuous. -/
+theorem _root_.Topology.IsInducing.lift_continuous {A B Z : Type*} [TopologicalSpace A]
+    [TopologicalSpace B] [TopologicalSpace Z] {i : A → B} (hi : Topology.IsInducing i) (s : C(Z, B))
+    {g : Z → A} (hg : ∀ t, i (g t) = s t) : Continuous g :=
+  hi.continuous_iff.mpr (s.continuous.congr fun t => (hg t).symm)
+
 /-- A map from a compact space to the realization lifts to the realization of a finite
 subcomplex. -/
 theorem exists_finite_lift {Z : Type*} [TopologicalSpace Z] [CompactSpace Z]
@@ -35,7 +41,7 @@ theorem exists_finite_lift {Z : Type*} [TopologicalSpace Z] [CompactSpace Z]
       hT' ⟨s t, ⟨t, rfl⟩, by rw [← e, cell_pointOf hy hr]⟩
     exact ⟨pointOf ⟨y, mem_closure hm⟩ r, (toTop_map_pointOf _ _ _).trans e⟩
   choose g hg using ran
-  exact ⟨⟨g, em.isInducing.continuous_iff.mpr (s.continuous.congr fun t => (hg t).symm)⟩, hg⟩
+  exact ⟨⟨g, em.isInducing.lift_continuous s hg⟩, hg⟩
 
 /-- A singular simplex of the realization lies in the realization of a finite subcomplex. -/
 theorem exists_finite_singular (s : TopCat.simplex.{u} n ⟶ toTop.obj K) :
@@ -45,7 +51,7 @@ theorem exists_finite_singular (s : TopCat.simplex.{u} n ⟶ toTop.obj K) :
   obtain ⟨T, hT, h⟩ := exists_finite_lift s.hom
   refine ⟨T, hT, fun T' hT' => ?_⟩
   obtain ⟨s', hs'⟩ := h T' hT'
-  exact ⟨TopCat.ofHom s', TopCat.hom_ext (ContinuousMap.ext hs')⟩
+  exact ⟨TopCat.ofHom s', ConcreteCategory.hom_ext _ _ hs'⟩
 
 theorem exists_finite_singularChain (z : ((TopCat.chains k).obj (toTop.obj K)).X n) :
     ∃ T : Set (Σ n, K _⦋n⦌), T.Finite ∧

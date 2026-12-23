@@ -22,8 +22,10 @@ section Topological
 variable {G : Type v} {E B : Type*} [Group G] [TopologicalSpace E] [TopologicalSpace B]
   [MulAction G E] [ContinuousConstSMul G E] {p : E → B}
 
-theorem isOpenMap_of_mulAction (hp : IsQuotientMap p)
-    (orb : ∀ x y, p x = p y ↔ ∃ g : G, g • x = y) : IsOpenMap p := fun V hV => by
+/-- The image of an open set under the quotient by a group action is open. -/
+theorem isOpen_image_of_mulAction (hp : IsQuotientMap p)
+    (orb : ∀ x y, p x = p y ↔ ∃ g : G, g • x = y) {V : Set E} (hV : IsOpen V) :
+    IsOpen (p '' V) := by
   rw [← hp.isOpen_preimage]
   have : p ⁻¹' (p '' V) = ⋃ g : G, (fun x => g • x) ⁻¹' V := by
     ext x
@@ -36,6 +38,11 @@ theorem isOpenMap_of_mulAction (hp : IsQuotientMap p)
       exact ⟨_, hg, ((orb _ _).mpr ⟨g, rfl⟩).symm⟩
   rw [this]
   exact isOpen_iUnion fun g => hV.preimage (continuous_const_smul g)
+
+/-- The quotient by a group action is an open map. -/
+theorem isOpenMap_of_mulAction (hp : IsQuotientMap p)
+    (orb : ∀ x y, p x = p y ↔ ∃ g : G, g • x = y) : IsOpenMap p := fun _ =>
+  isOpen_image_of_mulAction hp orb
 
 /-- A quotient by an action that moves small open sets off themselves is a covering map. -/
 theorem IsCoveringMap.of_mulAction (hp : IsQuotientMap p)
@@ -203,13 +210,20 @@ theorem exists_isOpen_label (l : E ⟶ indiscrete D) (σ : G → D → D)
     exact congrArg _ (hl g)
   exact (ConcreteCategory.congr_hom e b) ▸ hb'
 
+variable (ρ) in
+/-- The group acts on the realization by continuous maps. -/
+theorem continuousConstSMul_realization :
+    letI := realizationAction ρ; ContinuousConstSMul G (toTop.obj E) :=
+  letI := realizationAction ρ
+  ⟨fun g => (toTop.map (ρ g)).hom.continuous⟩
+
 /-- **The realization of a simplicial covering is a covering map.** -/
 theorem isCoveringMap_toTop (surj : ∀ n, Function.Surjective (p.app (op ⦋n⦌)))
     (orb : ∀ n (x y : E _⦋n⦌), p.app _ x = p.app _ y ↔ ∃ g, (ρ g).app _ x = y)
     (l : E ⟶ indiscrete D) (σ : G → D → D) (hσ : ∀ g, g ≠ 1 → ∀ d, σ g d ≠ d)
     (hl : ∀ g, ρ g ≫ l = l ≫ indiscrete.map (σ g)) : IsCoveringMap (toTop.map p) := by
   letI := realizationAction ρ
-  haveI : ContinuousConstSMul G (toTop.obj E) := ⟨fun g => (toTop.map (ρ g)).hom.continuous⟩
+  haveI := continuousConstSMul_realization ρ
   exact IsCoveringMap.of_mulAction (G := G) (isQuotientMap_toTop_map surj)
     (toTop_map_eq_iff surj orb) (exists_isOpen_label l σ hσ hl)
 

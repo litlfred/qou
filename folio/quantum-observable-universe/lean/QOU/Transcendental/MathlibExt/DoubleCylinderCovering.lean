@@ -109,32 +109,38 @@ theorem map_eq_iff (oX : ∀ x y, a x = a y ↔ ∃ s, act (ρX s) x = y)
     · refine Eq.trans ?_ (congrArg (map a b c h h') (map_inr_apply _ _ _ (hf s) (hg s) v)).symm
       rw [map_inr_apply, map_inr_apply, (oV v _).mpr ⟨s, rfl⟩]
 
+/-- A set is open if its preimage under the map of double mapping cylinders is open. -/
+theorem isOpen_of_preimage_map (sa : Function.Surjective a) (qa : IsOpenMap a) (qb : IsQuotientMap b)
+    (qc : IsQuotientMap c) {U : Set (doubleCylinder f' g')} (hU : IsOpen (map a b c h h' ⁻¹' U)) :
+    IsOpen U := by
+  rw [isOpen_iff] at hU ⊢
+  obtain ⟨h₁, h₂, h₃⟩ := hU
+  refine ⟨?_, ?_, ?_⟩
+  · have q : IsQuotientMap (Prod.map a id : X × I → X' × I) :=
+      (qa.prodMap IsOpenMap.id).isQuotientMap (a.hom.continuous.prodMap continuous_id)
+        (sa.prodMap Function.surjective_id)
+    refine q.isOpen_preimage.mp ?_
+    convert h₁ using 1
+    ext ⟨x, t⟩
+    exact iff_of_eq (congrArg (· ∈ U) (map_cyl_apply a b c h h' x t).symm)
+  · refine qb.isOpen_preimage.mp ?_
+    convert h₂ using 1
+    ext y
+    exact iff_of_eq (congrArg (· ∈ U) (map_incl_apply a b c h h' y).symm)
+  · refine qc.isOpen_preimage.mp ?_
+    convert h₃ using 1
+    ext v
+    exact iff_of_eq (congrArg (· ∈ U) (map_inr_apply a b c h h' v).symm)
+
 /-- The map of double mapping cylinders of quotient maps is a quotient map. -/
 theorem isQuotientMap_map (sa : Function.Surjective a) (qa : IsOpenMap a) (qb : IsQuotientMap b)
     (qc : IsQuotientMap c) : IsQuotientMap (map a b c h h') := by
   refine isQuotientMap_iff.mpr ⟨fun p => ?_, fun U =>
-    ⟨fun hU => hU.preimage (map a b c h h').hom.continuous, fun hU => ?_⟩⟩
-  · rcases exists_point f' g' p with ⟨⟨x, t⟩, rfl⟩ | ⟨y, rfl⟩ | ⟨v, rfl⟩
-    · obtain ⟨x, rfl⟩ := sa x; exact ⟨_, map_cyl_apply ..⟩
-    · obtain ⟨y, rfl⟩ := qb.surjective y; exact ⟨_, map_incl_apply ..⟩
-    · obtain ⟨v, rfl⟩ := qc.surjective v; exact ⟨_, map_inr_apply ..⟩
-  · rw [isOpen_iff] at hU ⊢
-    obtain ⟨h₁, h₂, h₃⟩ := hU
-    refine ⟨?_, ?_, ?_⟩
-    · have q : IsQuotientMap (Prod.map a id : X × I → X' × I) :=
-        (qa.prodMap IsOpenMap.id).isQuotientMap (a.hom.continuous.prodMap continuous_id)
-          (sa.prodMap Function.surjective_id)
-      refine q.isOpen_preimage.mp ?_
-      convert h₁ using 1
-      ext ⟨x, t⟩
-      exact iff_of_eq (congrArg (· ∈ U) (map_cyl_apply a b c h h' x t).symm)
-    · refine qb.isOpen_preimage.mp ?_
-      convert h₂ using 1
-      ext y
-      exact iff_of_eq (congrArg (· ∈ U) (map_incl_apply a b c h h' y).symm)
-    · refine qc.isOpen_preimage.mp ?_
-      convert h₃ using 1
-      ext v
-      exact iff_of_eq (congrArg (· ∈ U) (map_inr_apply a b c h h' v).symm)
+    ⟨fun hU => hU.preimage (map a b c h h').hom.continuous,
+      isOpen_of_preimage_map h h' sa qa qb qc⟩⟩
+  rcases exists_point f' g' p with ⟨⟨x, t⟩, rfl⟩ | ⟨y, rfl⟩ | ⟨v, rfl⟩
+  · obtain ⟨x, rfl⟩ := sa x; exact ⟨_, map_cyl_apply ..⟩
+  · obtain ⟨y, rfl⟩ := qb.surjective y; exact ⟨_, map_incl_apply ..⟩
+  · obtain ⟨v, rfl⟩ := qc.surjective v; exact ⟨_, map_inr_apply ..⟩
 
 end TopCat.doubleCylinder

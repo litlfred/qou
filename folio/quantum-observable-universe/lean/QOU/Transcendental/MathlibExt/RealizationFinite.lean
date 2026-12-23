@@ -24,18 +24,24 @@ theorem contractibleSpace_toTop_stdSimplex (m : ℕ) : ContractibleSpace (toTop.
   have := TopCat.contractibleSpace_simplex.{u} m
   (TopCat.homeoOfIso (toTopStdSimplex.{u} m)).contractibleSpace
 
-theorem _root_.TopCat.homotopic_of_contractible {X Y : TopCat.{u}} [ContractibleSpace Y]
-    (f g : X ⟶ Y) : f.hom.Homotopic g.hom := by
+/-- Any two maps to a contractible space are homotopic. -/
+theorem _root_.ContractibleSpace.homotopic {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [ContractibleSpace Y] (f g : C(X, Y)) : ContinuousMap.Homotopic f g := by
   obtain ⟨a, ha⟩ := id_nullhomotopic Y
-  have h (f : X ⟶ Y) : f.hom.Homotopic (ContinuousMap.const X a) :=
-    ha.comp (ContinuousMap.Homotopic.refl f.hom)
+  have h (f : C(X, Y)) : f.Homotopic (ContinuousMap.const X a) :=
+    ha.comp (ContinuousMap.Homotopic.refl f)
   exact (h f).trans (h g).symm
 
+/-- The constant map. -/
+def _root_.TopCat.constHom {X : TopCat.{u}} (Y : TopCat.{u}) (x : X) : Y ⟶ X :=
+  TopCat.ofHom (ContinuousMap.const _ x)
+
+/-- A map between contractible spaces is a quasi-isomorphism on singular chains. -/
 theorem _root_.TopCat.quasiIso_of_contractible {X Y : TopCat.{u}} [ContractibleSpace X]
     [ContractibleSpace Y] (f : X ⟶ Y) : QuasiIso ((TopCat.chains k).map f) := by
   obtain ⟨x⟩ := (inferInstance : Nonempty X)
-  exact TopCat.quasiIso_chains_of_homotopic f (TopCat.ofHom (ContinuousMap.const _ x))
-    (TopCat.homotopic_of_contractible _ _) (TopCat.homotopic_of_contractible _ _)
+  exact TopCat.quasiIso_chains_of_homotopic f (TopCat.constHom _ x)
+    (ContractibleSpace.homotopic _ _) (ContractibleSpace.homotopic _ _)
 
 theorem quasiIso_compare_stdSimplex (m : ℕ) : QuasiIso (compare k (Δ[m] : SSet.{u})) := by
   have c := contractibleSpace_toTop_stdSimplex.{u}

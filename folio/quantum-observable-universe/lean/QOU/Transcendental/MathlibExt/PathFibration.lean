@@ -156,6 +156,25 @@ theorem loopToFibre_bijective (m : ℕ) : Function.Bijective ((loopToFibre Y y).
     refine ⟨mkSing ⟨fun t => ⟨(ofSing z t).1, (ofSing z t).2, e t⟩, ?_⟩, rfl⟩
     exact continuous_induced_rng.mpr (continuous_subtype_val.comp (ofSing z).hom.continuous)
 
+/-- The paths `r ↦ γ (s * r)` for the paths `γ` of a family. -/
+def pathContractionAux {Z : Type u} [TopologicalSpace Z] (a : C(Z, pathSpace Y y)) :
+    C((I × Z) × I, Y) :=
+  ⟨fun w => (a w.1.2).1 (w.1.1 * w.2), ContinuousEval.continuous_eval.comp
+    ((continuous_subtype_val.comp (a.continuous.comp (continuous_snd.comp continuous_fst))).prodMk
+      (Continuous.subtype_mk ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).mul
+        (continuous_subtype_val.comp continuous_snd)) _))⟩
+
+theorem pathContractionAux_zero {Z : Type u} [TopologicalSpace Z] (a : C(Z, pathSpace Y y))
+    (w : I × Z) : (pathContractionAux a).curry w 0 = y := by
+  change (a w.2).1 (w.1 * 0) = y
+  rw [mul_zero]; exact (a w.2).2
+
+/-- The contraction of a family of paths to the constant path. -/
+def pathContraction {Z : Type u} [TopologicalSpace Z] (a : C(Z, pathSpace Y y)) :
+    C(I × Z, pathSpace Y y) :=
+  ⟨fun w => ⟨(pathContractionAux a).curry w, pathContractionAux_zero a w⟩,
+    Continuous.subtype_mk (pathContractionAux a).curry.continuous _⟩
+
 /-- The path space has trivial homotopy groups. -/
 theorem subsingleton_kanPi_pathSpace (n : ℕ) :
     Subsingleton (KanPi (pathVertex (Y := Y) (y := y)) n) := by
@@ -163,24 +182,16 @@ theorem subsingleton_kanPi_pathSpace (n : ℕ) :
   suffices h : ∀ a : KanPi (pathVertex (Y := Y) (y := y)) n, a = 1 from (h a).trans (h b).symm
   intro a
   obtain ⟨a, rfl⟩ := KanPi.mk_surjective a
-  let F₀ : C((I × simplex.{u} (n + 1)) × I, Y) := ⟨fun w => (ofSing a.1 w.1.2).1 (w.1.1 * w.2),
-    ContinuousEval.continuous_eval.comp ((continuous_subtype_val.comp
-      ((ofSing a.1).hom.continuous.comp (continuous_snd.comp continuous_fst))).prodMk
-        (Continuous.subtype_mk ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).mul
-          (continuous_subtype_val.comp continuous_snd)) _))⟩
-  have hF₀ (w) : F₀.curry w 0 = y := by
-    change (ofSing a.1 w.2).1 (w.1 * 0) = y
-    rw [mul_zero]; exact (ofSing a.1 w.2).2
-  let F : C(I × simplex.{u} (n + 1), pathSpace Y y) := ⟨fun w => ⟨F₀.curry w, hF₀ w⟩, Continuous.subtype_mk F₀.curry.continuous _⟩
+  let F := pathContraction (ofSing a.1).hom
   refine Eq.symm ((mk_eq_of_homotopy (a := (1 : Sphere pathVertex n)) (b := a) F
     (fun t => ?_) (fun t => ?_) fun s t i ht => ?_).trans rfl)
-  · refine Subtype.ext (ContinuousMap.ext fun r => ?_)
+  · refine Subtype.ext (DFunLike.ext _ _ fun r => ?_)
     change (ofSing a.1 t).1 (0 * r) = y
     rw [zero_mul]; exact (ofSing a.1 t).2
-  · refine Subtype.ext (ContinuousMap.ext fun r => ?_)
+  · refine Subtype.ext (DFunLike.ext _ _ fun r => ?_)
     change (ofSing a.1 t).1 (1 * r) = _
     rw [one_mul]
-  · refine Subtype.ext (ContinuousMap.ext fun r => ?_)
+  · refine Subtype.ext (DFunLike.ext _ _ fun r => ?_)
     have h := congrArg (fun b => ofSing b (dropCoord i ⟨t, ht⟩)) (a.2 i)
     have h : ofSing a.1 (push (SimplexCategory.δ i) (dropCoord i ⟨t, ht⟩)) = constPath Y y := h
     rw [push_dropCoord] at h

@@ -38,6 +38,16 @@ theorem scale_mem {y : I^N} {i : N} (h : y i = 0) (t : I) : scale y t ∈ bounda
 
 end Cube
 
+/-- The contraction of a cube to a corner, followed by a map. -/
+def Cube.contract (f : C(I^N, X)) : C(I × (I^N), X) :=
+  ⟨fun w => f (fun i => w.1 * w.2 i), f.continuous.comp (continuous_pi fun i =>
+    continuous_unitInterval_mul continuous_fst ((continuous_apply i).comp continuous_snd))⟩
+
+/-- The segment from a point of the cube to the face where the coordinate `j` vanishes. -/
+def Cube.scaleCoord [DecidableEq N] (y : I^N) (j : N) : C(I, I^N) :=
+  ⟨fun t => Function.update y j (t * y j),
+    continuous_const.update j (continuous_unitInterval_mul continuous_id continuous_const)⟩
+
 namespace IsCoveringMap
 
 variable {p : E → X} (cov : IsCoveringMap p) {e : E} {x : X}
@@ -56,9 +66,7 @@ theorem injective_homotopyGroupMap [Nonempty N] (h : p e = x) : Function.Injecti
 /-- A cube in the base lifts. -/
 theorem exists_lift_cube (f : C(I^N, X)) (h : p e = f 0) :
     ∃ F : C(I^N, E), F 0 = e ∧ ∀ y, p (F y) = f y := by
-  let H : C(I × (I^N), X) := ⟨fun w => f (fun i => w.1 * w.2 i),
-    f.continuous.comp (continuous_pi fun i => 
-      continuous_unitInterval_mul continuous_fst ((continuous_apply i).comp continuous_snd))⟩
+  let H : C(I × (I^N), X) := Cube.contract f
   let L := cov.liftHomotopy H (.const _ e) fun y => by
     refine Eq.trans ?_ h.symm
     exact congrArg f (Cube.scale_zero y)
@@ -90,8 +98,7 @@ theorem surjective_homotopyGroupMap [DecidableEq N] [Nontrivial N] (h : p e = x)
   rcases hy with hy | hy
   · exact zero hy
   · obtain ⟨j, hj⟩ := exists_ne i
-    let γ : C(I, I^N) := ⟨fun t => Function.update y j (t * y j),
-      continuous_const.update j (continuous_unitInterval_mul continuous_id continuous_const)⟩
+    let γ : C(I, I^N) := Cube.scaleCoord y j
     have := cov.lift_eq_of_path f F hF γ fun t => ⟨i, Or.inr
       ((Function.update_of_ne hj.symm _ _).trans hy)⟩
     have h₁ : γ 1 = y := (congrArg (Function.update y j) (one_mul _)).trans (Function.update_eq_self _ _)

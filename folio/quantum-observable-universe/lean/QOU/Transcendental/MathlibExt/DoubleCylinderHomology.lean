@@ -209,9 +209,8 @@ theorem isClosedEmbedding_incl : IsClosedEmbedding (incl f g) := by
   · convert isClosed_empty
     exact Set.eq_empty_of_forall_notMem fun v ⟨y, _, e⟩ => incl_ne_inr f g y v e
 
-theorem isClosedEmbedding_inr : IsClosedEmbedding (inr f g) := by
-  refine IsClosedEmbedding.of_continuous_injective_isClosedMap (inr f g).hom.continuous
-    (inr_injective f g) fun C hC => ?_
+/-- The image of a closed set in the end of the cylinder is closed. -/
+theorem isClosed_image_inr {C : Set V} (hC : IsClosed C) : IsClosed (inr f g '' C) := by
   rw [isClosed_iff, Set.preimage_image_eq _ (inr_injective f g)]
   refine ⟨?_, ?_, hC⟩
   · have : cyl f g ⁻¹' (inr f g '' C) =
@@ -229,6 +228,10 @@ theorem isClosedEmbedding_inr : IsClosedEmbedding (inr f g) := by
       (hC.preimage (g.hom.continuous.comp continuous_fst))
   · convert isClosed_empty
     exact Set.eq_empty_of_forall_notMem fun y ⟨v, _, e⟩ => incl_ne_inr f g y v e.symm
+
+theorem isClosedEmbedding_inr : IsClosedEmbedding (inr f g) :=
+  .of_continuous_injective_isClosedMap (inr f g).hom.continuous (inr_injective f g) fun _ =>
+    isClosed_image_inr f g
 
 theorem isOpen_image_cyl {W : Set (X × I)} (hW : IsOpen W) (h : ∀ z ∈ W, z.2 ≠ 0 ∧ z.2 ≠ 1) :
     IsOpen (cyl f g '' W) := by
