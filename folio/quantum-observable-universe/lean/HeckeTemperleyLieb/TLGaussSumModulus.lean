@@ -25,7 +25,7 @@ equation to `ζ` needs an archimedean step (a Mellin transform of `θ`), and no 
 statement constrains where the zeros of `ζ` lie. RH is open. See
 `folio/speculative-open-problems/riemann-hypothesis-framing/`.
 
-No empirical input; no analysis; everything is over an arbitrary commutative domain.
+No empirical input; no analysis; everything is over an arbitrary commutative ring.
 
 -- Ref: [turaev1994] Quantum invariants of knots and 3-manifolds, ch. II.
 -- Ref: [berndtevanswilliams1998] Berndt, Evans & Williams, *Gauss and Jacobi Sums*, Wiley (1998), ch. 1.
@@ -33,19 +33,19 @@ No empirical input; no analysis; everything is over an arbitrary commutative dom
 
 namespace QOU.HeckeTemperleyLieb.TLGaussSumModulus
 
-open Finset MathlibExt
+open Finset
 open QOU.HeckeTemperleyLieb.TLRootOfUnity hiding gaussSum
 
 variable {R : Type*} [CommRing R]
 
 /-- **Character orthogonality on `ℤ/2ℓ`.** With `ζ = ω²` a primitive `2ℓ`-th root of unity and
 `c < 2ℓ`, `Σ_{b<2ℓ} ζ^{bc}` equals `2ℓ` if `c = 0` and `0` otherwise. -/
-theorem sum_char_orth {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * ℓ)) (c : ℕ)
+theorem sum_char_orth {ω : Rˣ} {ℓ : ℕ} (hω : _root_.MathlibExt.RegularRoot ω (4 * ℓ)) (c : ℕ)
     (hc : c < 2 * ℓ) :
     ∑ b ∈ range (2 * ℓ), (((ω ^ 2) ^ ((b : ℤ) * c) : Rˣ) : R) =
       if c = 0 then ((2 * ℓ : ℕ) : R) else 0 := by
-  have hζ : RegularRoot (ω ^ 2) (2 * ℓ) :=
-    RegularRoot.pow two_pos (by omega) (by rwa [← mul_assoc])
+  have hζ : _root_.MathlibExt.RegularRoot (ω ^ 2) (2 * ℓ) :=
+    _root_.MathlibExt.RegularRoot.pow two_pos (by omega) (by rwa [← mul_assoc])
   have h := sum_zpow_mul hζ (c : ℤ)
   simp only [mul_comm (c : ℤ)] at h
   rw [h]
@@ -54,7 +54,7 @@ theorem sum_char_orth {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * ℓ)) (c
 
 /-- **Norm of the Gauss sum.** For `ω` a primitive `4ℓ`-th root of unity,
 `G(ω) · G(ω⁻¹) = 2ℓ` where `G(ω) = Σ_{c<2ℓ} ω^{c²}`. Over `ℂ` this is `|G|² = 2ℓ`. -/
-theorem gaussSum_mul_gaussSum_inv {ω : Rˣ} {ℓ : ℕ} (hω : RegularRoot ω (4 * ℓ)) :
+theorem gaussSum_mul_gaussSum_inv {ω : Rˣ} {ℓ : ℕ} (hω : _root_.MathlibExt.RegularRoot ω (4 * ℓ)) :
     TLRootOfUnity.gaussSum ω (2 * ℓ) * TLRootOfUnity.gaussSum ω⁻¹ (2 * ℓ) = ((2 * ℓ : ℕ) : R) := by
   rcases Nat.eq_zero_or_pos ℓ with rfl | hℓ
   · simp [TLRootOfUnity.gaussSum]
