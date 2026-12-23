@@ -347,6 +347,48 @@ theorem exists_bounded (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
     _ ≤ (M + c * Vs) * Gs := mul_le_mul_of_nonneg_left hGl hM'
     _ = Gs * (M + c * Vs) := mul_comm _ _
 
+/-- Below dimension `N`, some integral vector lies off `W_k`. -/
+theorem exists_not_mem_wspan (xs : ℕ → Fin N → 𝓞 K) {k : ℕ} (hk : k < N) :
+    ∃ y : Fin N → 𝓞 K, kvec y ∉ wspan xs k := by
+  by_contra h
+  push_neg at h
+  have htop : (⊤ : Submodule K (Fin N → K)) ≤ wspan xs k := by
+    rw [← (Pi.basisFun K (Fin N)).span_eq, Submodule.span_le]
+    rintro _ ⟨m, rfl⟩
+    have := h (Pi.single m 1)
+    convert this using 1
+    funext j
+    by_cases hj : j = m <;> simp [kvec, Pi.single_apply, hj]
+  have h1 := Submodule.finrank_mono htop
+  rw [finrank_top, Module.finrank_fin_fun] at h1
+  have h2 := finrank_range_le_card (R := K) fun i : Fin k => kvec (xs i)
+  rw [Fintype.card_fin] at h2
+  exact absurd (h1.trans h2) (not_le.mpr hk)
+
+/-- **A vector of least height.** Off `W_k` the height attains its minimum, at a balanced
+vector. -/
+theorem exists_min (xs : ℕ → Fin N → 𝓞 K) {k : ℕ} (hk : k < N)
+    (hli : LinearIndependent K fun i : Fin k => kvec (xs i)) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hb : UnitBalance K ρ) :
+    ∃ y : Fin N → 𝓞 K, kvec y ∉ wspan xs k ∧ Balanced K ρ (hdot g xs k y) ∧
+      ∀ y' : Fin N → 𝓞 K, kvec y' ∉ wspan xs k → hgt g xs k y ≤ hgt g xs k y' := by
+  obtain ⟨y₁, hy₁⟩ := exists_not_mem_wspan xs hk
+  obtain ⟨r, hr⟩ := exists_bounded g xs hli hρ hb (hgt g xs k y₁)
+  set T := {y : Fin N → 𝓞 K | ∀ l w, normAtPlace w (mixedEmbedding K (y l : K)) ≤ r} ∩
+    {y | kvec y ∉ wspan xs k}
+  have hT : T.Finite := (finite_vec_le N r).subset Set.inter_subset_left
+  obtain ⟨z₁, hz₁W, hz₁h, -, hz₁r⟩ := hr y₁ hy₁ le_rfl
+  obtain ⟨y₀, hy₀T, hy₀⟩ := Set.exists_min_image T (hgt g xs k) hT ⟨z₁, hz₁r, hz₁W⟩
+  have hmin : ∀ y' : Fin N → 𝓞 K, kvec y' ∉ wspan xs k → hgt g xs k y₀ ≤ hgt g xs k y' := by
+    intro y' hy'
+    by_cases hB : hgt g xs k y' ≤ hgt g xs k y₁
+    · obtain ⟨z, hzW, hzh, -, hzr⟩ := hr y' hy' hB
+      exact (hy₀ z ⟨hzr, hzW⟩).trans hzh.le
+    · exact (hy₀ z₁ ⟨hz₁r, hz₁W⟩).trans (hz₁h.le.trans (not_le.mp hB).le)
+  have hB₀ : hgt g xs k y₀ ≤ hgt g xs k y₁ := (hy₀ z₁ ⟨hz₁r, hz₁W⟩).trans hz₁h.le
+  obtain ⟨z₀, hz₀W, hz₀h, hz₀b, -⟩ := hr y₀ hy₀T.2 hB₀
+  exact ⟨z₀, hz₀W, hz₀b, fun y' hy' => hz₀h.le.trans (hmin y' hy')⟩
+
 end Frame
 
 end NumberField.mixedEmbedding
