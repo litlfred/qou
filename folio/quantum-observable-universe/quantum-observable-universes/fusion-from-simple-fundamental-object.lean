@@ -25,7 +25,7 @@ def pairImage {R : Type u} [CommRing R] {C : Type u₁} [Category.{v₁} C] [Mon
 
 /-- **Full quantum symmetry on two strands.** Let `F` be a monoidal functor from a braided category to the modules over a
 commutative ring `R`, let `b` be a basis of `F X` with two elements for which the image of the braiding of `X` is
-`r • braidingEnd b q` for units `q` and `r`, and let `q⁴ - 1` not be a zero divisor.
+`r • braidingEnd b q` for units `q` and `r`, and let `q² - 1` not be a zero divisor.
 
 1. The image of every endomorphism of `X ⊗ X` is `s • 1 + t • cupCapEnd b q⁻¹` for exactly one pair `(s, t)`.
 2. It commutes with the coaction of every algebra `H` over `O_{q⁻¹}(SU(2))`, in particular of `O_{q⁻¹}(SU(2))` itself.
@@ -35,7 +35,7 @@ commutative ring `R`, let `b` be a basis of `F X` with two elements for which th
 theorem fusion_from_simple_fundamental_object {R : Type u} [CommRing R] {C : Type u₁} [Category.{v₁} C]
     [MonoidalCategory C] [BraidedCategory C] (F : C ⥤ ModuleCat.{u} R) [F.Monoidal] (X : C)
     (b : Module.Basis (Fin 2) R (F.obj X)) (q r : Rˣ) (hc : pairImage F X (β_ X X).hom = (r : R) • braidingEnd b q)
-    (h4 : (q : R) ^ 4 - 1 ∈ nonZeroDivisors R) :
+    (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R) :
     (∀ f : X ⊗ X ⟶ X ⊗ X, ∃! x : R × R, pairImage F X f = x.1 • 1 + x.2 • cupCapEnd b ((q⁻¹ : Rˣ) : R)) ∧
     (∀ (f : X ⊗ X ⟶ X ⊗ X) (H : Type u') [Ring H] [Algebra R H] (π : OqSU2 R q⁻¹ →ₐ[R] H) (T : Fin 2 → Fin 2 → H),
       T = mat (π (α q⁻¹)) (π (β q⁻¹)) (π (γ q⁻¹)) (π (δ q⁻¹)) →
@@ -50,11 +50,11 @@ theorem fusion_from_simple_fundamental_object {R : Type u} [CommRing R] {C : Typ
     rfl
   have hc' : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q := by
     rw [← key, hc, endCoeff_smul, endCoeff_braidingEnd]
-  refine ⟨fun f => ?_, fun f H _ _ π T hT => ?_, fun hF d ev coev h => exists_algEquiv_prod hc' h4 hF ev coev h⟩
-  · obtain ⟨s, t, h⟩ := exists_fibreCoeff_eq hc' h4 f
+  refine ⟨fun f => ?_, fun f H _ _ π T hT => ?_, fun hF d ev coev h => exists_algEquiv_prod hc' h2 hF ev coev h⟩
+  · obtain ⟨s, t, h⟩ := exists_fibreCoeff_eq hc' h2 f
     simp only [eq_smul_one_add_iff, key]
     exact ⟨(s, t), h, fun y hy => eq_of_smul_add_smul_cupCap (hy.symm.trans h)⟩
   · rw [commutes_coact₂_iff, key, hT]
-    exact isEnd₂_fibreCoeff hc' h4 f (rel_of_algHom π)
+    exact isEnd₂_fibreCoeff hc' h2 f (rel_of_algHom π)
 
 end QOU.QuantumObservableUniverses

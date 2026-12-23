@@ -10,17 +10,17 @@ $$
 $$
 Let $E = \tau(e)$, the map $x \mapsto \epsilon(x)\,w$. By the [theorem on the Kauffman crossing](#thm:kauffman-crossing), $ab = 1$ and $\delta = -(a^2 + b^2)$, so $\delta^2 - 4 = (a^2 - b^2)^2$.
 
-**Step 1: the equation.** Let $\Phi = \tau(f)$ and $B = \tau(\beta_{V_0,V_0}) = a + bE$. By naturality and the hexagon axiom, $\Phi$ slides past a third strand:
+**Step 1: the equations.** Let $\Phi = \tau(f)$ and $B = \tau(\beta_{V_0,V_0}) = a + bE$. By naturality and the hexagon axiom, $\Phi$ slides past a third strand:
 $$
   (B \otimes \mathrm{id})(\mathrm{id} \otimes B)(\Phi \otimes \mathrm{id}) = (\mathrm{id} \otimes \Phi)(B \otimes \mathrm{id})(\mathrm{id} \otimes B) . \tag{1}
 $$
-This is a system of linear equations for the $16$ entries of $\Phi$, with coefficients in $R$. It keeps its form under every ring homomorphism $R \to L$.
+The inverse of the braiding is natural too, so (1) also holds with $B^{-1}$ in place of $B$. Here $B^{-1} = b + aE$, because $ab = 1$ and $E^2 = \delta E = -(a^2 + b^2)E$. Together these are linear equations for the $16$ entries of $\Phi$, with coefficients in $R$. They keep their form under every ring homomorphism $R \to L$.
 
 **Step 2: a basis of eigenvectors.** Put $u = a^2 D$ and $v = b^2 D$. The formulas for $w$ turn $\delta = -(a^2 + b^2)$ into $u + v = \ell^2 + m^2 - 2pn$, and $uv = D^2$. Consider
 $$
   x_0 = pn - \ell^2 + v, \qquad x_1 = pn - m^2 + v .
 $$
-Suppose that $x_0$, $\delta$ and $a^2 - b^2$ are units. The vectors
+Suppose that $x_0$ and $a^2 - b^2$ are units. The vectors
 $$
   e_0' = x_0\, e_0 + p(\ell - m)\, e_1, \qquad e_1' = n(m - \ell)\, e_0 - x_0\, e_1
 $$
@@ -36,11 +36,7 @@ $$
 $$
 If $x_1$ is a unit instead of $x_0$, the vectors $n(m - \ell)\,e_0 + x_1\,e_1$ and $-x_1\,e_0 + p(\ell - m)\,e_1$ do the same.
 
-**Step 3: the result where these elements are units.** Now (1) is the equation for the standard braiding with $q = a^2$, and
-$$
-  q^4 - 1 = a^4\,(a^2 + b^2)(a^2 - b^2) = -a^4\, \delta\,(a^2 - b^2)
-$$
-is a unit. The [theorem on two fundamental strands](#thm:fusion-from-simple-fundamental-object) says that the solutions of its equation are the combinations of the identity and the cup-cap. So $\Phi = s' + t'E$ for some $s', t'$.
+**Step 3: the result where these elements are units.** Now (1) and its companion are the equations for the standard braiding with $q = a^2$ and for its inverse, and $q^2 - 1 = a^2(a^2 - b^2)$ is a unit. The proof of the [theorem on two fundamental strands](#thm:fusion-from-simple-fundamental-object) shows that their common solutions are the combinations of the identity and the cup-cap. So $\Phi = s' + t'E$ for some $s', t'$.
 
 **Step 4: coefficients over $R$.** Write $\Phi(ij, kl)$ for the coefficient of $e_i \otimes e_j$ in $\Phi(e_k \otimes e_l)$, so that $E(ij, kl) = w_{ij}\,\epsilon_{kl}$. Define
 $$
@@ -48,7 +44,7 @@ $$
 $$
 The expression for $t$ is a linear form in $\Phi$. It is $0$ at the identity, because it uses only entries off the diagonal. At $E$ it is $D^{-2}(n^2p^2 - 2\,mn\,p\ell + \ell^2m^2) = 1$. So if $\Phi = s' + t'E$ in some ring over $R$, then $t' = t$ and $s' = s$ there. In particular the pair in item 1 is unique.
 
-**Step 5: from the localisations to $R$.** Let $\Psi = \Phi - s - tE$, a matrix over $R$. Let $L$ be the localisation of $R$ at $x_0\,\delta(\delta^2 - 4)$. There $x_0$, $\delta$ and $a^2 - b^2$ are units, so $\Psi = 0$ in $L$ by Steps 3 and 4. Hence every entry $\psi$ of $\Psi$ is killed by a power of $x_0\,\delta(\delta^2 - 4)$. Since $\delta(\delta^2 - 4)$ is not a zero divisor, $\psi$ is killed by a power of $x_0$. In the same way it is killed by a power of $x_1$, and so by a power of
+**Step 5: from the localisations to $R$.** Let $\Psi = \Phi - s - tE$, a matrix over $R$. Let $L$ be the localisation of $R$ at $x_0\,(\delta^2 - 4)$. There $x_0$ and $a^2 - b^2$ are units, so $\Psi = 0$ in $L$ by Steps 3 and 4. Hence every entry $\psi$ of $\Psi$ is killed by a power of $x_0\,(\delta^2 - 4)$. Since $\delta^2 - 4$ is not a zero divisor, $\psi$ is killed by a power of $x_0$. In the same way it is killed by a power of $x_1$, and so by a power of
 $$
   x_0 + x_1 = 2pn - \ell^2 - m^2 + 2v = v - u = -(a^2 - b^2)\,D .
 $$
