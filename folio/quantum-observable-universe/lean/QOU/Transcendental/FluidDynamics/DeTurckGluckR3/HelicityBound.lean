@@ -23,7 +23,8 @@ open MeasureTheory Real
 
 /-- **DeTurck–Gluck Thm 7, the helicity bound on `ℝ³`**: `|H(V)| ≤ R |V|²_{L²(Ω)}`.
 
-Cited result: 0406276v1#theorem:7 -/
+Cited result: 0406276v1#theorem:7 (part; missing:
+that S^3 and H^3 satisfy the axioms assumed here) -/
 theorem abs_helicity_le {Ω : Set E3} (hΩ : IsCompact Ω) {R : ℝ} (hR : 0 < R)
     (hvol : volume (Metric.ball (0 : E3) R) = volume Ω) {V : E3 → E3} (hV : ContinuousOn V Ω) :
     |helicity volume Ω (biotSavart Ω V) V| ≤ R * l2sq volume Ω V := by

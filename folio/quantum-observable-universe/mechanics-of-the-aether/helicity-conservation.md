@@ -63,5 +63,3 @@ Then:
    limit \cite{komendarczyk2008}.
 
 4. **:refterm[Classical limit]{#classical-limit-functor}.** As $q \to 1$, the circulations collapse ($[j]_q[j+1]_q \to j(j+1)$), the linking, writhe and twist are unchanged, and $\mathcal{H}_q$ simplifies to classical Moffatt helicity $H = \int v \cdot \omega\,dV$.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

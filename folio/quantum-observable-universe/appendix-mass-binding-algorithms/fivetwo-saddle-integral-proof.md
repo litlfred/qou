@@ -5,7 +5,7 @@ $$
 \prod_{j=1}^{3} (1 - y_j s) = 1 - 2s + 3s^2 - s^3 .
 $$
 
-*It is positive.* The product equals $1 - s(1-s)(2-s)$. On $[0,1]$ we have $s(1-s) \le \tfrac14$ and $2 - s \le 2$, so the product is at least $\tfrac12$. The absolute value can be dropped, and no logarithm of zero occurs: for every $s$ in $[0,1]$
+*It is positive.* The product equals $1 - s(1-s)(2-s)$. The bounds $s(1-s) \le \tfrac14$ and $2 - s \le 2$ hold on $[0,1]$, so the product is at least $\tfrac12$. The absolute value can be dropped, and no logarithm of zero occurs: for every $s$ in $[0,1]$
 $$
 \sum_{j=1}^{3} \mathrm{Re}\,\log(1 - y_j s) = \log\bigl(1 - 2s + 3s^2 - s^3\bigr) .
 $$
