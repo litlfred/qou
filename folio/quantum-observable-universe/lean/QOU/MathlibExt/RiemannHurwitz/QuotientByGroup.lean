@@ -8,6 +8,8 @@ genus `g` over an algebraically closed field of characteristic zero, a number `g
 the fixed field, with
 
 * `2 g - 2 = |H| (2 g' - 2) + Σ (|Stab ν| - 1)`, the sum over the points `ν`;
+* the same formula by branch points, in which `a` occurs as an index as often as `|H| / a` divides
+  the number of points with a stabiliser of order `a`;
 * `g' = ⌊g / |H|⌋` if `H` fixes a point that is not a Weierstrass point;
 * if `|H| = 2` and `g' = 0`, then `H` fixes every Weierstrass point.
 
@@ -29,6 +31,10 @@ structure IsQuotientGenus (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k
     (2 * g - 2 : ℤ) = Nat.card H * (2 * g' - 2) + ∑ ν ∈ T, (Nat.card (stabilizer H ν) - 1 : ℕ)
   eq_div : ∀ ν : curvePoints k E, ν.1 ∉ weierstrassSet k E g → stabilizer H ν = ⊤ →
     g' = g / Nat.card H
+  signature : ∃ l : List ℕ, (∀ a ∈ l, 1 ≤ a) ∧
+    (∀ n, 2 ≤ n → {ν : curvePoints k E | Nat.card (stabilizer H ν) = n}.ncard * n =
+      l.count n * Nat.card H) ∧
+    (2 * g - 2 : ℚ) = Nat.card H * (2 * g' - 2 + (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum)
   double : Nat.card H = 2 → g' = 0 → ∀ ν : curvePoints k E, ν.1 ∈ weierstrassSet k E g →
     stabilizer H ν = ⊤
 
@@ -52,6 +58,68 @@ theorem isWeierstrass_iff_mem (P : Place (chart₁ k E) (chart₂ k E)) :
     (fun P Q h => place_unique fun x _ => congrFun h x)]
   exact ⟨fun h => ⟨pord_mem_curvePoints P, h⟩, fun h => h.2⟩
 
+/-- The number of points with a stabiliser of order `n`, by branch points. -/
+theorem exists_signature {H : Subgroup (E ≃ₐ[k] E)}
+    (hH : ∀ σ : E ≃ₐ[k] E, σ ∈ H ↔ ∀ x : F, σ (algebraMap F E x) = algebraMap F E x) :
+    ∃ l : List ℕ, (∀ a ∈ l, 1 ≤ a) ∧
+      (∀ n, 2 ≤ n → {ν : curvePoints k E | Nat.card (stabilizer H ν) = n}.ncard * n =
+        l.count n * Nat.card H) ∧
+      (2 * genus k E - 2 : ℚ) = Nat.card H * (2 * genus k F - 2 +
+        (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum) := by
+  classical
+  obtain ⟨S, hS, hRH⟩ := exists_riemannHurwitz_finset k F E
+  have hinj := (toPoint_bijective (k := k) (E := E)).1
+  refine ⟨S.toList.map (placeIdx k F E), fun a ha => ?_, fun n hn => ?_, ?_⟩
+  · obtain ⟨w, _, rfl⟩ := List.mem_map.1 ha
+    exact one_le_placeIdx k F E w
+  · have hf : ∀ v, {P : Place (chart₁ k E) (chart₂ k E) | under k F P = v}.Finite := fun v => by
+      refine Set.finite_of_ncard_ne_zero ?_
+      rw [ncard_fibre]
+      intro h
+      have := placeIdx_mul_fibreCard k F E v
+      have : 0 < Module.finrank F E := Module.finrank_pos
+      rw [h, mul_zero] at *
+      omega
+    have h1 : {ν : curvePoints k E | Nat.card (stabilizer H ν) = n} =
+        ((S.filter fun v => placeIdx k F E v = n).biUnion fun v =>
+          (hf v).toFinset.image toPoint : Finset (curvePoints k E)) := by
+      ext ν
+      obtain ⟨P, rfl⟩ := (toPoint_bijective (k := k) (E := E)).2 ν
+      rw [Set.mem_setOf_eq, card_stabilizer hH, Finset.mem_coe, Finset.mem_biUnion]
+      constructor
+      · intro h
+        refine ⟨under k F P, Finset.mem_filter.2 ⟨?_, h⟩, Finset.mem_image_of_mem _
+          ((hf _).mem_toFinset.2 rfl)⟩
+        by_contra h2
+        rw [hS _ h2] at h
+        omega
+      · rintro ⟨v, hv, h⟩
+        obtain ⟨Q, hQ, h⟩ := Finset.mem_image.1 h
+        rw [← hinj h, (hf v).mem_toFinset.1 hQ]
+        exact (Finset.mem_filter.1 hv).2
+    have h2 : (S.toList.map (placeIdx k F E)).count n =
+        (S.filter fun v => placeIdx k F E v = n).card := by
+      rw [← Multiset.coe_count, ← Multiset.map_coe, Finset.coe_toList, Multiset.count_map]
+      simp only [eq_comm]
+      rfl
+    rw [h1, Set.ncard_coe_finset, Finset.card_biUnion, h2, Finset.sum_mul, natCard_eq_finrank hH,
+      Finset.card_eq_sum_ones, Finset.sum_mul]
+    · refine Finset.sum_congr rfl fun v hv => ?_
+      rw [Finset.card_image_of_injective _ hinj, ← Set.ncard_eq_toFinset_card _ (hf v),
+        ncard_fibre, one_mul, ← placeIdx_mul_fibreCard k F E v, (Finset.mem_filter.1 hv).2,
+        mul_comm]
+    · intro v _ w _ hvw
+      rw [Function.onFun, Finset.disjoint_left]
+      intro ν h1 h2
+      obtain ⟨P, hP, rfl⟩ := Finset.mem_image.1 h1
+      obtain ⟨Q, hQ, h⟩ := Finset.mem_image.1 h2
+      have := hinj h
+      subst this
+      exact hvw (((hf v).mem_toFinset.1 hP).symm.trans ((hf w).mem_toFinset.1 hQ))
+  · rw [hRH, natCard_eq_finrank hH, List.map_map]
+    congr 2
+    exact (Finset.sum_map_toList S _).symm
+
 theorem isQuotientGenus_galois {H : Subgroup (E ≃ₐ[k] E)}
     (hH : ∀ σ : E ≃ₐ[k] E, σ ∈ H ↔ ∀ x : F, σ (algebraMap F E x) = algebraMap F E x) :
     IsQuotientGenus k H (genus k E) (genus k F) := by
@@ -69,7 +137,7 @@ theorem isQuotientGenus_galois {H : Subgroup (E ≃ₐ[k] E)}
       obtain ⟨Q, hQ⟩ := (toPoint_bijective (k := k) (E := E)).2 (σ • toPoint P)
       have h1 := h Q ((mem_orbit_iff_under hH P Q).1 (hQ ▸ mem_orbit _ σ))
       rw [mem_stabilizer_iff, ← hQ, h1]
-  refine ⟨riemannHurwitz_stabilizer hH, fun ν hν hs => ?_, fun h2 h0 ν hν => ?_⟩
+  refine ⟨riemannHurwitz_stabilizer hH, fun ν hν hs => ?_, exists_signature hH, fun h2 h0 ν hν => ?_⟩
   · obtain ⟨P, rfl⟩ := (toPoint_bijective (k := k) (E := E)).2 ν
     rw [natCard_eq_finrank hH]
     exact genus_eq_div ((horb P).1 hs) fun h => hν ((isWeierstrass_iff_mem P).1 h)
