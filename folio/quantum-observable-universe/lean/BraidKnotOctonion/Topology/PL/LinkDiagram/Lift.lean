@@ -180,8 +180,9 @@ variable (D) in
 def Top (ε : X → Bool) (v : V) : Prop := ∃ x, (ε x = true ∧ (v = D.a x ∨ v = D.σ (D.a x))) ∨
   (ε x = false ∧ (v = D.c x ∨ v = D.σ (D.c x)))
 
+instance (ε : X → Bool) (v : V) : Decidable (D.Top ε v) := by unfold Top; infer_instance
+
 variable (D) in
-open Classical in
 /-- The height `1` on the strands on top, and `-1` elsewhere. -/
 noncomputable def signHeight (ε : X → Bool) (v : V) : ℝ := if D.Top ε v then 1 else -1
 

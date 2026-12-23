@@ -34,7 +34,7 @@ open QOU.SchurWeyl QOU.SchurWeyl.HomflyDegree QOU.SchurWeyl.HomflyMFW LaurentPol
 lemma qz : ((qPoint : ℚ) - ((qPoint⁻¹ : ℚˣ) : ℚ)) * (2 / 3) = 1 := by rw [qPoint_sub]; norm_num
 
 /-- HOMFLY at `q = -1/2` of a class of links; `0` for the empty link. -/
-noncomputable def classP (c : LinkClass) : ℚ[T;T⁻¹] := open Classical in
+noncomputable def classP (c : LinkClass) : ℚ[T;T⁻¹] :=
   if h : 0 < c.card then homflyClosure (qPoint : ℚ) ((qPoint⁻¹ : ℚˣ) : ℚ) (2 / 3) qPoint.mul_inv qz
     (braidClosureEquiv.symm ⟨c, h⟩) else 0
 

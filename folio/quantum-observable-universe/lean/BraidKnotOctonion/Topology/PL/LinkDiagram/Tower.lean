@@ -101,7 +101,6 @@ lemma le (h : IsTower f k p L) {i : Fin n} {j j' : ℕ} (hj : j ≤ j') (hj' : j
 /-- **Remove the second vertex** of a component with more than three vertices. -/
 theorem drop (h : IsTower f k p L) {i : Fin n} (hi : 3 ≤ k i) : ∃ p' L', DeltaEquiv L L' ∧
     IsTower f (Function.update k i (k i - 1)) p' L' := by
-  classical
   set a := p i 0
   set x := p i 1
   set b := p i 2

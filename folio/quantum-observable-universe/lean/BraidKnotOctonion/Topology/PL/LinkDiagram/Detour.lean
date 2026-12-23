@@ -226,7 +226,6 @@ theorem exists_detour (hx : x ∈ A) (hk : D.Fits (A.erase x) ε k)
     (hq' : side (D.r (D.c x)) (D.r (D.σ (D.c x))) q = 0) (hc : l < k (D.c x)) (hd : l < k (D.σ (D.c x))) :
     ∃ N K : PolygonalLink ℝ (Fin 3 → ℝ), N.dedges = edgeSet (D.detS k (above q l)) (D.detT A x k (above q l)) ∧
       ∃ h, D.Fits A (Function.update ε x false) h ∧ D.IsLift A h K ∧ DeltaEquiv N K := by
-  classical
   have hq1 := openSegment_subset_segment ℝ _ _ hq
   have hna := next_a (D := D) hx
   -- the heights with both ends of the strand at the height `l`

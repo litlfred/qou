@@ -30,7 +30,6 @@ theorem length_le_doublePoints {n : ℕ} (w a : List (Fin n))
     {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : L.IsRegularProj)
     (hw : (⟦L⟧ : LinkClass) = braidLink n (QOU.LinkCarrier.wordBraid (pos w))) :
     L.doublePoints.Finite ∧ w.length ≤ L.doublePoints.ncard := by
-  classical
   refine ⟨hL.finite_doublePoints, ?_⟩
   obtain ⟨M, h1, h2, hM⟩ := hL.exists_fine
   have hd : M.doublePoints = L.doublePoints := by unfold doublePoints; rw [h2]

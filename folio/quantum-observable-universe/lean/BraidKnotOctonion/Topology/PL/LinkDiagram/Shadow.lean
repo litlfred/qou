@@ -364,7 +364,6 @@ lemma meet_imp {p q a b : ℝ × ℝ} (h : Meet p q a b) : ∃ z, z ∈ segment 
 
 /-- **Different components of a diagram cross an even number of times.** -/
 theorem evenCrossings : EvenCrossings D.next D.a D.c := by
-  classical
   intro A x hx hs
   by_contra hne
   push_neg at hne
