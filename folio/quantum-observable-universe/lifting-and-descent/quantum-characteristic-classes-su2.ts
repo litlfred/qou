@@ -7,7 +7,7 @@ export default example({
   tags: ["su2", "obstruction", "cohomology", "chern-class"],
   uses: ["def:quantum-characteristic-classes"],
   authorNotes: [
-    { kind: "status", date: "2026-12-23", body: "DRAFT, not approved (asked on a card 2026-12-23): the computation is unchanged; the band $\\mathcal{O}^{\\times}$ is no longer attributed to the brane tower." },
+    { kind: "status", date: "2026-12-23", body: "Owner, 2026-12-23, card \"Restate the lifting proposition so that every part is proved?\": \"Split it into two theorems\". The computation is unchanged; the band $\\mathcal{O}^{\\times}$ is no longer attributed to the brane tower." },
     {
       kind: "note",
       date: "2026-09-15",

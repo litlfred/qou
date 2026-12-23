@@ -15,7 +15,7 @@ export default remark({
   cites: ["yekutieli2010", "kontsevich-2003", "hkr-1962", "hartshorne-1977"],
   tags: ["yekutieli", "gerbes", "deformation-quantization", "maurer-cartan", "formal-parameter", "smoothness", "hypotheses"],
   authorNotes: [
-    { kind: "status", date: "2026-12-23", body: "DRAFT, not approved (asked on a card 2026-12-23): one sentence follows the new wording of `prop:yekutieli-lifting`." },
+    { kind: "status", date: "2026-12-23", body: "Owner, 2026-12-23, card \"Restate the lifting proposition so that every part is proved?\": \"Split it into two theorems\". One sentence follows the new wording of `prop:yekutieli-lifting`." },
     {
       kind: "status",
       date: "2026-09-15",

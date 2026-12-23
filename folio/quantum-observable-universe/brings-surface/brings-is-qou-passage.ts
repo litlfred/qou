@@ -17,7 +17,7 @@ export default remark({
   ],
   cites: ["woronowicz1987-twisted-su2"],
   authorNotes: [
-    { kind: "status", date: "2026-12-23", body: "DRAFT, not approved (asked on a card 2026-12-23): the gerbe hypothesis is stated for given central extensions, not for the brane tower. The brane tower supplies no central extension: the kernel of $TG \\to G$ is $\\mathrm{Lie}(G)$ with the adjoint action, and the extension splits (`prop:tangent-torsor-lifting`; bean qou-plof)." },
+    { kind: "status", date: "2026-12-23", body: "Owner, 2026-12-23, card \"Restate the lifting proposition so that every part is proved?\": \"Split it into two theorems\". The gerbe hypothesis is stated for given central extensions, not for the brane tower. The brane tower supplies no central extension: the kernel of $TG \\to G$ is $\\mathrm{Lie}(G)$ with the adjoint action, and the extension splits (`prop:tangent-torsor-lifting`; bean qou-plof)." },
     {
       kind: "status",
       date: "2026-12-11",
