@@ -12,7 +12,7 @@ The bond network puts one nucleon on every site. With that premise:
 2. **The pairing strength G is zero, exactly,** for the same reason: scattering a pair from one site to another changes the
    occupation by two.
 3. **What survives is exchange.** Going out and back between two sites gives `N_x − K_xy`, where `K_xy` swaps the
-   spin-isospin labels. This is the only trace of the hop inside a packed network.
+   spin-isospin labels. This is what the hop leaves behind at second order; higher orders give longer exchanges.
 4. **Exchange gives asymmetry and pairing together, at a fixed ratio.** If it is averaged over the network with
    strength κ per pair, the energy for `N ≥ Z` is `κ/8 · (D² + 8D + 6(ε + η))` plus a function of `A`, with
    `D = N − Z` and `ε, η` the parities of `N` and `Z`. So the odd-nucleon step is 6 times the coefficient of `D²`, and the
@@ -24,7 +24,9 @@ The bond network puts one nucleon on every site. With that premise:
 6. **The sign of `Δ_λ` is not a pairing term** (`qou-nvoq`). For `N > Z`, `(−1)^{n(λ)}` of the spin-isospin diagram does not
    depend on the parities of `N` and `Z`; for the conjugate diagram it flips between `N = 2a + 1` and `N = 2a + 3`.
 
-So the missing terms cannot be derived from the present premises. The premise that has to be added is that
+So a kinetic term and a pairing strength cannot be derived from the present premises. This does not exclude a different
+weight for like and unlike bonds, or a staggering that comes from one fixed placement of the protons; those belong to the
+bond-weight work. The premise that has to be added is that
 nucleons spread over several sites. It has two parts: the size of the hop, which carries the length `d` of the network, and
 the cost `U` of two nucleons on one site. With `U` infinite the network is packed and even the exchange vanishes.
 
