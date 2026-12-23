@@ -15,6 +15,6 @@ $$
 q^2\bigl(1 - (1 - q_i)^2\bigr) - (2q - 1) = (2q - q\, q_i - 1)(q\, q_i - 1) = 0,
 $$
 $$
-\bigl(q(q - 1)\bigr)\bigl((1 - q_i) m_p\bigr) - (q - 1)^2 m_p = (q - 1) m_p (q\, q_i - 1) = 0,
+\bigl(q(q - 1)\bigr)\bigl((1 - q_i) m_p\bigr) - (q - 1)^2 m_p = (q - 1) m_p (1 - q\, q_i) = 0,
 $$
 and $(1 - q_i)^3 (q M_1) - (1 + q_i) = q\bigl((1 - q_i)^3 M_1 - q_i(1 + q_i)\bigr) + (1 + q_i)(q\, q_i - 1) = 0$.

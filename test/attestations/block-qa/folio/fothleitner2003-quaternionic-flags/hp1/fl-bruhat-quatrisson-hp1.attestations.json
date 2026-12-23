@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/fothleitner2003-quaternionic-flags/hp1/fl-bruhat-quatrisson-hp1",
+    "path": "folio/fothleitner2003-quaternionic-flags/hp1/fl-bruhat-quatrisson-hp1"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5d93ec89ea05",
+          "ts": "fdac494be6dc",
+          "lean": "89924b6165f5",
+          "lean_statement": "98211802559e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T22:46:43.602Z",
+        "reviewed_sha": "9ca613379100683457e0e617b237a41b05b7e792",
+        "evidence": "Independent reading: E4.3 proof is correct (six factors from four vectors, signs of invariant fields, determinant 1) and matches BruhatQuatrisson.prop_4_1; the text says what is not formalised."
+      }
+    ]
+  }
+}

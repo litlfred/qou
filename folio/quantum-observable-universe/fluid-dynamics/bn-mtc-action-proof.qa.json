@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "587cc2ee8538",
+          "ts": "df5b17c54183",
+          "lean": "825535c55bd5",
+          "lean_statement": "13ad8bb01763"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:24:15.451Z",
+        "reviewed_sha": "78fb2e49a30c1bc95c7d6c223fb6b79f0f8ed6f0",
+        "evidence": "Narrative and Lean follow the same steps: braid relations, cancellation of the outer factors through a retract of the unit, and the retract itself from the zig-zag identity, simplicity of the unit and splitting of monomorphisms (braidAut_factors_iff_of_semisimple)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T19:24:15.451Z"
+}

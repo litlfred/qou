@@ -2,18 +2,13 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:bn-mtc-action",
-  lean: { ref: "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff", validation: "leanok" },
+  lean: { ref: "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff_of_semisimple", validation: "leanok" },
   title: "Braid group action on $\\mathbf{V}^{\\otimes n}$ does not factor through $S_n$",
   tags: ["braid-group", "mtc", "anyons", "fractional-statistics"],
   uses: ["def:observable-mtc"],
   cites: ["kitaev2006", "kassel1995"],
-  tracking: ["qou-d6of"],
-  provedIn: {
-    cite: "kassel1995",
-    locator:
-      "Ch. XIII, §XIII.2, Prop. XIII.2.2 (braid-group representation on V^{⊗n} in a braided monoidal category; factors through S_n iff c_{V,V}² = id)",
-  },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "`lean.ref` is `braidAut_factors_iff_of_semisimple` (`lean/BraidKnotOctonion/BraidActionSemisimple.lean`): in a braided category that is semisimple (monomorphisms split) with simple unit, for a non-zero object with a dual and any number of strands at least two, the braid action factors through the symmetric group if and only if $c_{\\mathbf{V},\\mathbf{V}}^2 = \\mathrm{id}$. The retract hypothesis of the note below is now proved from the zig-zag identity, and `provedIn` and `tracking` are removed. That $\\mathbf{C}_{\\mathrm{any}}(N)$ is a ribbon fusion category is part of its definition. Bean qou-d6of." },
     {
       kind: "status",
       date: "2026-12-22",
