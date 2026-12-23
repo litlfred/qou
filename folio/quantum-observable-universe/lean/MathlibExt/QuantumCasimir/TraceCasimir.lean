@@ -188,7 +188,9 @@ theorem DualBases.tcas_E (i : I) :
   rw [h1, h2, ← finsum_add_distrib (fin sU) sW', finsum_eq_single _ (root a i)]
   · have h3 : W (root a i - root a i) = 0 := Finset.sum_eq_zero fun j _ => by
       have h4 : ρ.nm (root a i - root a i) = ⊥ := by rw [sub_self, ρ.nm_zero hinj]
-      rw [(Submodule.mem_bot A).mp (h4 ▸ D.x_mem (root a i - root a i) j), zero_mul]
+      have h5 := D.x_mem (root a i - root a i) j
+      rw [h4] at h5
+      rw [(Submodule.mem_bot A).mp h5, zero_mul]
     rw [h3, add_zero]
     exact D.shift_root hτ hinj i
   · intro β hβ

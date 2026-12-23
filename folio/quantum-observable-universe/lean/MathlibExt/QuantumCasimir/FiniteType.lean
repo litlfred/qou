@@ -41,6 +41,7 @@ namespace FinType
 variable (h : FinType a d)
 include h
 
+omit [DecidableEq I] in
 lemma eq_zero {n : I → ℤ} (hn : ∀ i, ∑ j, a i j * n j = 0) : n = 0 := by
   by_contra h0
   have h1 := h.pos n h0
