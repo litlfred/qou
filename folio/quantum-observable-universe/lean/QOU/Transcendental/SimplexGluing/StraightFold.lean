@@ -20,7 +20,8 @@ open Point
 
 /-- **The folding of the four triangles is the folding of the strips.** -/
 theorem straight_fold_iff : IsClosed {z : Pillowcase ℝ | z.IsCorner} ∧ ∀ z z' : OpenPillow,
-    Relation.EqvGen (fun z z' : OpenPillow => ∃ s, ∃ a : Point (Fin 3) ℝ 2, z.1 = Pillowcase.mk (straightDraw s a.coord) ∧
+    Relation.EqvGen (fun z z' : OpenPillow => ∃ s, ∃ a : Point (Fin 3) ℝ 2,
+      z.1 = Pillowcase.mk (straightDraw s a.coord) ∧
       z'.1 = Pillowcase.mk (straightDraw (foldφ₁ false s) (a.map (foldτ₁ false s)).coord)) z z' ↔
         isFan_pillow.1.fold z.1 z'.1 := by
   refine ⟨pillow_topology.2.2.2, ?_⟩

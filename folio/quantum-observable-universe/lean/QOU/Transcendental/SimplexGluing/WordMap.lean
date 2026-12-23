@@ -129,7 +129,8 @@ theorem exists_word_map (ℓ : ℕ → Bool) (m : ℕ) (b₀ b₁ : Bool) :
     · change a.coord 1 + a.coord 2 = 1 * (a.coord 2 + a.coord 1) + 0 * a.coord 1 + 2 * 0 ∧
         2 * a.coord 0 + a.coord 2 = -1 * (a.coord 2 + a.coord 1) + -1 * a.coord 1 + 2 * 1
       constructor <;> linarith
-    · change 2 * a.coord 2 + a.coord 0 + a.coord 1 = 1 * (2 * a.coord 2 + a.coord 1 + a.coord 0) + 0 * a.coord 0 + 2 * 0 ∧
+    · change 2 * a.coord 2 + a.coord 0 + a.coord 1 =
+          1 * (2 * a.coord 2 + a.coord 1 + a.coord 0) + 0 * a.coord 0 + 2 * 0 ∧
         a.coord 1 = -1 * (2 * a.coord 2 + a.coord 1 + a.coord 0) + -1 * a.coord 0 + 2 * 1
       constructor <;> linarith
     · change (1 - |a.coord 2 - a.coord 0| + a.coord 1) / 2 =

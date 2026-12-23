@@ -112,7 +112,8 @@ theorem isFan_pillow : IsFan (fun z : Pillowcase ℝ => z.IsCorner) stripE (fun 
       have : u ≠ 1 := fun e => h (.inr ⟨rfl, e⟩)
       have := lt_of_le_of_ne h1 this
       change u < (2 + u) / 3; linarith
-  have wm : ∀ (i : Fin 3 × Bool) u X X', 0 ≤ u → u ≤ 1 → ¬stripDead i u → X < X' → stripW i.1 u X' < stripW i.1 u X := by
+  have wm : ∀ (i : Fin 3 × Bool) u X X', 0 ≤ u → u ≤ 1 → ¬stripDead i u → X < X' →
+      stripW i.1 u X' < stripW i.1 u X := by
     intro i u X X' h0 h1 d h
     have := (gap i u h0 h1).2 d
     unfold stripW
@@ -150,7 +151,8 @@ theorem isFan_pillow : IsFan (fun z : Pillowcase ℝ => z.IsCorner) stripE (fun 
     refine ⟨pm' ?_, pm' ?_⟩
     · rw [w1]; exact h2
     · rw [w0]; exact h3
-  have pq : ∀ (i : Fin 3 × Bool) u, 0 ≤ u → u ≤ 1 → (![0, 0, u] i.1 ≤ stripC i.1 u / 3 ∧ stripC i.1 u / 3 ≤ ![u, 1, 1] i.1) ∧
+  have pq : ∀ (i : Fin 3 × Bool) u, 0 ≤ u → u ≤ 1 →
+      (![0, 0, u] i.1 ≤ stripC i.1 u / 3 ∧ stripC i.1 u / 3 ≤ ![u, 1, 1] i.1) ∧
       (¬stripDead i u → ![0, 0, u] i.1 < stripC i.1 u / 3 ∧ stripC i.1 u / 3 < ![u, 1, 1] i.1) := by
     rintro ⟨j, s⟩ u h0 h1
     rcases three j with rfl | rfl | rfl
@@ -396,7 +398,8 @@ theorem isFan_pillow : IsFan (fun z : Pillowcase ℝ => z.IsCorner) stripE (fun 
       have p0' := lt_of_le_of_ne h0' u0'.symm
       have p1' := lt_of_le_of_ne h1' u1'
       -- An integral place is an end.
-      have e1 : ∀ {j s u X}, 0 < u → u < 1 → 0 ≤ X → X ≤ 1 → ¬stripDead (j, true) u → stripX (j, s) u X = m → X = 1 := by
+      have e1 : ∀ {j s u X}, 0 < u → u < 1 → 0 ≤ X → X ≤ 1 → ¬stripDead (j, true) u →
+          stripX (j, s) u X = m → X = 1 := by
         intro j s u X p0 p1 a b d ex
         obtain ⟨q1, q2⟩ := rx (j, s) u X p0.le p1.le a b
         rw [ex] at q1 q2
@@ -411,7 +414,8 @@ theorem isFan_pillow : IsFan (fun z : Pillowcase ℝ => z.IsCorner) stripE (fun 
       have key : ∀ {p q : ℤ}, (2 * p : ℝ) < stripC j' u' + stripC j u → stripC j' u' + stripC j u < 2 * q →
           p < N ∧ N < q := fun h h' => ⟨cast (by linarith), cast (by linarith)⟩
       rcases three j with rfl | rfl | rfl <;> rcases three j' with rfl | rfl | rfl
-      · have := key (p := 0) (q := 1) (by change _ < u' + u; push_cast; linarith) (by change u' + u < _; push_cast; linarith)
+      · have := key (p := 0) (q := 1) (by change _ < u' + u; push_cast; linarith)
+            (by change u' + u < _; push_cast; linarith)
         omega
       · have := key (p := 0) (q := 2) (by change _ < 2 - u' + u; push_cast; linarith)
           (by change 2 - u' + u < _; push_cast; linarith)

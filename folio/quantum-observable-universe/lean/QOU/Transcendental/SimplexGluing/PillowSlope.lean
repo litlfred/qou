@@ -26,7 +26,8 @@ theorem pillow_slope : IsClosed {z : Pillowcase ℝ | z.IsCorner} ∧
     · refine ⟨_, rfl, ?_⟩
       change _ * _ + _ * (u - _) = u
       push_cast; ring
-    · refine ⟨(-stripX (1, s) u X, 2 - (2 - u - 2 * stripX (1, s) u X)), Pillowcase.mk_eq_iff.2 ⟨0, 1, .inr ⟨?_, ?_⟩⟩, ?_⟩
+    · refine ⟨(-stripX (1, s) u X, 2 - (2 - u - 2 * stripX (1, s) u X)),
+        Pillowcase.mk_eq_iff.2 ⟨0, 1, .inr ⟨?_, ?_⟩⟩, ?_⟩
       · push_cast; ring
       · change _ = -(2 - u - 2 * stripX (1, s) u X) + _; push_cast; ring
       · push_cast; ring

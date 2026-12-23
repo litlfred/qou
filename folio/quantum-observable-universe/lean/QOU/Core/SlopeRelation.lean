@@ -1,5 +1,6 @@
 import QOU.Core.Pillowcase
 import QOU.Core.StrandRelation
+import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -11,6 +12,7 @@ import Mathlib.Tactic.LinearCombination
 * `Bridge.IsLink`: the points on the four strands over the corners. For `m₀ = 1`, `n₀ = -1` this is the description of
   a 2-bridge link by two trivial tangles: the four strands are closed at each end along the curves of its slope.
 * `shearSlope`, `wordSlope`: the slope at the top for a word in the two shears, starting with any slope.
+* `isCoprime_wordSlope`: the two entries of this slope are coprime.
 -/
 
 set_option autoImplicit false
@@ -52,6 +54,18 @@ def shearSlope (b : Bool) (k : ℤ × ℤ) : ℤ × ℤ := if b then (k.1, k.1 +
 def wordSlope (ℓ : ℕ → Bool) : ℕ → ℤ × ℤ → ℤ × ℤ
   | 0, k => k
   | m + 1, k => wordSlope ℓ m (shearSlope (ℓ (m + 1)) k)
+
+/-- The shears keep the two entries coprime. -/
+theorem isCoprime_wordSlope (ℓ : ℕ → Bool) (m : ℕ) {k : ℤ × ℤ} (h : IsCoprime k.1 k.2) :
+    IsCoprime (wordSlope ℓ m k).1 (wordSlope ℓ m k).2 := by
+  induction m generalizing k with
+  | zero => exact h
+  | succ m ih =>
+    refine ih ?_
+    obtain ⟨a, b, e⟩ := h
+    cases ℓ (m + 1)
+    · exact ⟨a, b - a, by change a * (k.1 + k.2) + (b - a) * k.2 = 1; linear_combination e⟩
+    · exact ⟨a - b, b, by change (a - b) * k.1 + b * (k.1 + k.2) = 1; linear_combination e⟩
 
 namespace SimplexGluing
 

@@ -2144,6 +2144,7 @@ import QOU.Core.EndTable
 import QOU.Core.Fan
 import QOU.Core.StrandRelation
 import QOU.Core.SlopeRelation
+import QOU.Core.FourArcs
 import QOU.Core.CrossingMirror
 import QOU.Core.FlipDrawing
 import QOU.Core.Pillowcase
@@ -2212,6 +2213,13 @@ import QOU.Transcendental.SimplexGluing.PillowSlope
 import QOU.Transcendental.SimplexGluing.OffStrands
 import QOU.Transcendental.SimplexGluing.FoldedBridge
 import QOU.Transcendental.SimplexGluing.WordBridge
+import QOU.Transcendental.SimplexGluing.PillowCompact
+import QOU.Transcendental.SimplexGluing.BallMap
+import QOU.Transcendental.SimplexGluing.ConeEnd
+import QOU.Transcendental.SimplexGluing.SuspensionSphere
+import QOU.Transcendental.SimplexGluing.BridgeSphere
+import QOU.Transcendental.SimplexGluing.LinkCircle
+import QOU.Transcendental.SimplexGluing.WordComplement
 import QOU.Transcendental.SimplexGluing.QuotientModel
 import QOU.Transcendental.SimplexGluing.StrandClosed
 import QOU.Transcendental.SimplexGluing.ZipFormula

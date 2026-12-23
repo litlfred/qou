@@ -17,7 +17,8 @@ open Set Topology
 namespace QOU.Core.SimplexGluing
 
 /-- **The quotient of an open union of classes.** -/
-theorem exists_open_quotient {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {ι : X → Y} (hι : IsOpenEmbedding ι)
+theorem exists_open_quotient {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {ι : X → Y}
+    (hι : IsOpenEmbedding ι)
     (s : Setoid Y) (r : X → X → Prop) (hr : ∀ x x', Relation.EqvGen r x x' ↔ s (ι x) (ι x'))
     (sat : ∀ x y, s (ι x) y → ∃ x', ι x' = y) :
     ∃ e : Quot r ≃ {q : Quotient s // ∃ x, Quotient.mk s (ι x) = q}, Continuous e ∧ Continuous e.symm ∧

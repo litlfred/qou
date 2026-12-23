@@ -1,5 +1,6 @@
 import QOU.Transcendental.SimplexGluing.FanZip
 import QOU.Transcendental.SimplexGluing.OffStrands
+import QOU.Transcendental.SimplexGluing.PillowCompact
 import QOU.Transcendental.SimplexGluing.PillowSlope
 
 /-!
@@ -30,15 +31,6 @@ theorem exists_folded_bridge {T₀ T₁ : Pillowcase ℝ ≃ Pillowcase ℝ} (c�
   obtain ⟨hC, agree⟩ := pillow_slope
   obtain ⟨cm, -, t2, -⟩ := pillow_topology
   have cE := isFan_pillow.2.1
-  have comp : CompactSpace (Pillowcase ℝ) := by
-    refine ⟨?_⟩
-    have : (univ : Set (Pillowcase ℝ)) =
-        ⋃ i, (fun p : ℝ × ℝ => stripE i p.1 p.2) '' (Icc 0 1 ×ˢ Icc 0 1) := by
-      refine (eq_univ_of_forall fun z => ?_).symm
-      obtain ⟨i, u, X, a, b, c, d, e⟩ := isFan_pillow.1.surj z
-      exact mem_iUnion.2 ⟨i, (u, X), ⟨⟨a, b⟩, c, d⟩, e⟩
-    rw [this]
-    exact isCompact_iUnion fun i => (isCompact_Icc.prod isCompact_Icc).image (cE i)
   let C : Pillowcase ℝ → Prop := fun z => z.IsCorner
   -- One end.
   have one : ∀ {T : Pillowcase ℝ ≃ Pillowcase ℝ} (cT : Continuous T) (hT : ∀ z, (T z).IsCorner ↔ z.IsCorner)
