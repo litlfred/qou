@@ -1,5 +1,6 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Module.BigOperators
@@ -22,8 +23,6 @@ factor (`IsEnd₂.traceRight`, `IsEnd₂.traceLeft`).
 
 set_option autoImplicit false
 
-open Matrix
-
 namespace MathlibExt.QuantumSL2
 
 variable {R H : Type*} [CommRing R] [Ring H] [Algebra R H]
@@ -38,39 +37,23 @@ structure Rel (q : Rˣ) (a b c d : H) : Prop where
   ad : a * d = 1 + (q : R) • (b * c)
   da : d * a = 1 + ((q⁻¹ : Rˣ) : R) • (b * c)
 
-/-- `f` commutes with the matrix `T` of the coaction on `V`. -/
-def IsEnd (T : Matrix (Fin 2) (Fin 2) H) (f : Matrix (Fin 2) (Fin 2) R) : Prop :=
-  T * f.map (algebraMap R H) = f.map (algebraMap R H) * T
+/-- `f` commutes with the entries `T` of the coaction on `V`. -/
+def IsEnd (T : Fin 2 → Fin 2 → H) (f : Fin 2 → Fin 2 → R) : Prop :=
+  ∀ i j, ∑ m, f m j • T i m = ∑ m, f i m • T m j
 
-/-- The matrix with entries `T i k * T j l`, the coaction on `V ⊗ V`. -/
-def square (T : Matrix (Fin 2) (Fin 2) H) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) H :=
-  fun x y => T x.1 y.1 * T x.2 y.2
+/-- `Φ` commutes with the coaction on `V ⊗ V`, whose entries are `T i k * T j l`. -/
+def IsEnd₂ (T : Fin 2 → Fin 2 → H) (Φ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R) : Prop :=
+  ∀ i j k l, ∑ m, ∑ n, Φ (m, n) (k, l) • (T i m * T j n) = ∑ m, ∑ n, Φ (i, j) (m, n) • (T m k * T n l)
 
-/-- `Φ` commutes with the matrix of the coaction on `V ⊗ V`. -/
-def IsEnd₂ (T : Matrix (Fin 2) (Fin 2) H) (Φ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R) : Prop :=
-  square T * Φ.map (algebraMap R H) = Φ.map (algebraMap R H) * square T
-
-variable {T S : Matrix (Fin 2) (Fin 2) H} {f : Matrix (Fin 2) (Fin 2) R}
-  {Φ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R}
-
-theorem isEnd_iff : IsEnd T f ↔ ∀ i j, ∑ m, f m j • T i m = ∑ m, f i m • T m j := by
-  refine Matrix.ext_iff.symm.trans (forall₂_congr fun i j => ?_)
-  simp only [mul_apply, map_apply, Algebra.smul_def, ← Algebra.commutes]
-
-theorem isEnd₂_iff : IsEnd₂ T Φ ↔ ∀ i j k l, ∑ m, ∑ n, Φ (m, n) (k, l) • (T i m * T j n) =
-    ∑ m, ∑ n, Φ (i, j) (m, n) • (T m k * T n l) := by
-  refine Matrix.ext_iff.symm.trans ⟨fun h i j k l => ?_, fun h x y => ?_⟩
-  · have := h (i, j) (k, l)
-    simpa only [mul_apply, map_apply, Algebra.smul_def, ← Algebra.commutes, Fintype.sum_prod_type, square] using this
-  · have := h x.1 x.2 y.1 y.2
-    simpa only [mul_apply, map_apply, Algebra.smul_def, ← Algebra.commutes, Fintype.sum_prod_type, square] using this
+variable {T S : Fin 2 → Fin 2 → H} {f : Fin 2 → Fin 2 → R}
+  {Φ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R}
 
 /-- The partial trace over the second factor, with weights `g`, is an endomorphism of `V`. -/
 theorem IsEnd₂.traceRight_of (h : IsEnd₂ T Φ) (g : Fin 2 → R) (hTS : ∀ n p, ∑ k, T n k * S k p = if n = p then 1 else 0)
     (hg : ∀ k n, ∑ l, g l • (T l n * S k l) = if k = n then algebraMap R H (g n) else 0) :
     IsEnd T (fun i j => ∑ l, g l * Φ (i, l) (j, l)) := by
-  rw [isEnd₂_iff] at h
-  refine isEnd_iff.2 fun i j => ?_
+  unfold IsEnd₂ at h
+  refine fun i j => ?_
   have key : ∀ l, ∑ m, Φ (i, l) (m, l) • T m j =
       ∑ k, (∑ m, ∑ n, Φ (m, n) (j, k) • (T i m * T l n)) * S k l := fun l => by
     simp only [h, Finset.sum_mul, smul_mul_assoc, mul_assoc]
@@ -100,8 +83,8 @@ theorem IsEnd₂.traceRight_of (h : IsEnd₂ T Φ) (g : Fin 2 → R) (hTS : ∀ 
 theorem IsEnd₂.traceLeft_of (h : IsEnd₂ T Φ) (g : Fin 2 → R) (hST : ∀ n p, ∑ k, S n k * T k p = if n = p then 1 else 0)
     (hg : ∀ k n, ∑ l, g l • (S l n * T k l) = if k = n then algebraMap R H (g n) else 0) :
     IsEnd T (fun i j => ∑ l, g l * Φ (l, i) (l, j)) := by
-  rw [isEnd₂_iff] at h
-  refine isEnd_iff.2 fun i j => ?_
+  unfold IsEnd₂ at h
+  refine fun i j => ?_
   have key : ∀ l, ∑ n, Φ (l, n) (l, j) • T i n =
       ∑ k, S l k * (∑ m, ∑ n, Φ (k, i) (m, n) • (T m l * T n j)) := fun l => by
     have e : ∀ m n, ∑ k, S l k * (Φ (m, n) (l, j) • (T k m * T i n)) = if l = m then Φ (m, n) (l, j) • T i n else 0 :=
@@ -135,10 +118,10 @@ section Quantum
 variable {q : Rˣ} {a b c d : H}
 
 /-- The matrix with rows `(a, b)` and `(c, d)`. -/
-def mat (a b c d : H) : Matrix (Fin 2) (Fin 2) H := !![a, b; c, d]
+def mat (a b c d : H) : Fin 2 → Fin 2 → H := ![![a, b], ![c, d]]
 
 /-- The antipode of the matrix: rows `(d, - q⁻¹ b)` and `(- q c, a)`. -/
-def inv (q : Rˣ) (a b c d : H) : Matrix (Fin 2) (Fin 2) H := !![d, -(((q⁻¹ : Rˣ) : R) • b); -((q : R) • c), a]
+def inv (q : Rˣ) (a b c d : H) : Fin 2 → Fin 2 → H := ![![d, -(((q⁻¹ : Rˣ) : R) • b)], ![-((q : R) • c), a]]
 
 theorem Rel.mat_inv (h : Rel q a b c d) (n p : Fin 2) :
     ∑ k, mat a b c d n k * inv q a b c d k p = if n = p then 1 else 0 := by
@@ -165,13 +148,13 @@ theorem IsEnd₂.traceLeft (h : Rel q a b c d) (hΦ : IsEnd₂ (mat a b c d) Φ)
     simp [mat, inv, h.ab, h.ad, h.da, h.bc, h.cd, smul_smul, pow_two, Algebra.algebraMap_eq_smul_one]
 
 /-- The matrix `T` commutes with `f` if its entries satisfy three relations. -/
-theorem isEnd_of_entries {f : Matrix (Fin 2) (Fin 2) R} (h1 : f 1 0 • b = f 0 1 • c)
+theorem isEnd_of_entries {f : Fin 2 → Fin 2 → R} (h1 : f 1 0 • b = f 0 1 • c)
     (h2 : f 0 1 • (a - d) = (f 0 0 - f 1 1) • b) (h3 : f 1 0 • (a - d) = (f 0 0 - f 1 1) • c) :
     IsEnd (mat a b c d) f := by
-  refine isEnd_iff.2 fun i j => ?_
+  refine fun i j => ?_
   simp only [smul_sub, sub_smul] at h2 h3
-  fin_cases i <;> fin_cases j <;> simp only [mat, Fin.sum_univ_two, of_apply, cons_val', cons_val_zero, cons_val_one,
-    cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
+  fin_cases i <;> fin_cases j <;> simp only [mat, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
   · rw [h1]
   · rw [sub_eq_sub_iff_add_eq_add] at h2; rw [h2, add_comm]
   · rw [sub_eq_sub_iff_add_eq_add] at h3; rw [add_comm (f 1 0 • a), ← h3, add_comm]
@@ -180,8 +163,7 @@ theorem isEnd_of_entries {f : Matrix (Fin 2) (Fin 2) R} (h1 : f 1 0 • b = f 0 
 /-- The contraction with the volume form below, `ε Φ` for `ε = e₀ ⊗ e₁ - q e₁ ⊗ e₀`, seen as an endomorphism of `V`. -/
 theorem IsEnd₂.below (h : Rel q a b c d) (hΦ : IsEnd₂ (mat a b c d) Φ) {v : Fin 2 → Fin 2 → R}
     (hv : ∀ k l, v k l = Φ (0, 1) (k, l) - q * Φ (1, 0) (k, l)) :
-    IsEnd (mat a b c d) !![-v 1 0, -(q * v 1 1); v 0 0, q * v 0 1] := by
-  rw [isEnd₂_iff] at hΦ
+    IsEnd (mat a b c d) ![![-v 1 0, -(q * v 1 1)], ![v 0 0, q * v 0 1]] := by
   have hq : ((q⁻¹ : Rˣ) : R) * q = 1 := q.inv_mul
   have e1 : ∀ k l, v k l • (1 : H) = ∑ m, ∑ n, v m n • (mat a b c d m k * mat a b c d n l) := fun k l => by
     have h01 := hΦ 0 1 k l
@@ -207,10 +189,10 @@ theorem IsEnd₂.below (h : Rel q a b c d) (hΦ : IsEnd₂ (mat a b c d) Φ) {v 
   have s01 := e2 0 1
   have s10 := e2 1 0
   have s11 := e2 1 1
-  simp only [Fin.sum_univ_two, mat, inv, of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one,
+  simp only [Fin.sum_univ_two, mat, inv, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     smul_neg] at s00 s01 s10 s11
   refine isEnd_of_entries ?_ ?_ ?_ <;>
-    simp only [of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   · linear_combination (norm := module) -(q : R) • s01 - v 0 0 • (hq • b)
   · linear_combination (norm := module) -(q : R) • s11 - v 1 0 • (hq • b)
   · linear_combination (norm := module) -s00
@@ -218,8 +200,7 @@ theorem IsEnd₂.below (h : Rel q a b c d) (hΦ : IsEnd₂ (mat a b c d) Φ) {v 
 /-- The contraction with the coform above, `Φ η` for `η = e₀ ⊗ e₁ - q e₁ ⊗ e₀`, seen as an endomorphism of `V`. -/
 theorem IsEnd₂.above (h : Rel q a b c d) (hΦ : IsEnd₂ (mat a b c d) Φ) {v : Fin 2 → Fin 2 → R}
     (hv : ∀ k l, v k l = Φ (k, l) (0, 1) - q * Φ (k, l) (1, 0)) :
-    IsEnd (mat a b c d) !![v 1 0, -(q * v 0 0); v 1 1, -(q * v 0 1)] := by
-  rw [isEnd₂_iff] at hΦ
+    IsEnd (mat a b c d) ![![v 1 0, -(q * v 0 0)], ![v 1 1, -(q * v 0 1)]] := by
   have hq : ((q⁻¹ : Rˣ) : R) * q = 1 := q.inv_mul
   have e1 : ∀ i j, v i j • (1 : H) = ∑ m, ∑ n, v m n • (mat a b c d i m * mat a b c d j n) := fun i j => by
     have h01 := hΦ i j 0 1
@@ -246,10 +227,10 @@ theorem IsEnd₂.above (h : Rel q a b c d) (hΦ : IsEnd₂ (mat a b c d) Φ) {v 
   have s01 := e2 0 1
   have s10 := e2 1 0
   have s11 := e2 1 1
-  simp only [Fin.sum_univ_two, mat, inv, of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one,
+  simp only [Fin.sum_univ_two, mat, inv, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     smul_neg] at s00 s01 s10 s11
   refine isEnd_of_entries ?_ ?_ ?_ <;>
-    simp only [of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   · linear_combination (norm := module) -(q : R) • s01 - v 1 1 • (hq • b)
   · linear_combination (norm := module) (q : R) • s00 + v 1 0 • (hq • b)
   · linear_combination (norm := module) s11

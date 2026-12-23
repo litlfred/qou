@@ -9036,4 +9036,5 @@ import MathlibExt.QuantumSL2.Contraction
 import MathlibExt.QuantumSL2.SquareEnd
 import MathlibExt.QuantumSL2.NaturalEnd
 import MathlibExt.QuantumSL2.BraidedFibre
+import MathlibExt.QuantumSL2.Coaction
 import MathlibExt.QuantumSL2.FusionRule

@@ -22,7 +22,7 @@ export default theorem({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "Proved, from naturality of the braiding; simplicity of V₀ is not needed. Lean: MathlibExt/QuantumSL2/NaturalEnd.lean (matrices that slide past a third strand), BraidedFibre.lean (monoidal functor), FusionRule.lean (algebra R × R). The matrix of c_q is braiding_apply, and E is cupCap q⁻¹. The algebraic lemma for quotients without a braiding is thm:quantum-quotient-fusion.",
+      body: "Proved, from naturality of the braiding; simplicity of V₀ is not needed. Lean: MathlibExt/QuantumSL2/NaturalEnd.lean (coefficients of maps that slide past a third strand), BraidedFibre.lean (monoidal functor), FusionRule.lean (algebra R × R). Coaction.lean defines c_q (braidingEnd b q), E (cupCapEnd b q⁻¹) and the coaction (coact₂) as linear maps. The algebraic lemma for quotients without a braiding is thm:quantum-quotient-fusion.",
     },
   ],
 });

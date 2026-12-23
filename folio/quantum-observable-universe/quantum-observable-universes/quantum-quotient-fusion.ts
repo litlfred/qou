@@ -14,7 +14,7 @@ export default theorem({
     {
       kind: "note",
       date: "2026-12-23",
-      body: "The algebraic lemma of bean qou-6amf (owner card 2026-12-14, 'Algebraic lemma we need'). Lean: MathlibExt/QuantumSL2/Contraction.lean (the four contractions) and SquareEnd.lean. Literature: docs/audits/2026-12-14-algebraic-podles.md.",
+      body: "The algebraic lemma of bean qou-6amf (owner card 2026-12-14, 'Algebraic lemma we need'). Lean: MathlibExt/QuantumSL2/Contraction.lean (the four contractions), SquareEnd.lean (both in coefficients) and Coaction.lean (linear maps that commute with the coaction). Literature: docs/audits/2026-12-14-algebraic-podles.md.",
     },
   ],
 });

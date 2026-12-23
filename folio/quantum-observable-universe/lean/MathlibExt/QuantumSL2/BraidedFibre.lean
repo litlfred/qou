@@ -3,7 +3,6 @@ import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import Mathlib.CategoryTheory.Monoidal.Functor
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Endomorphisms of `X ⊗ X` under a monoidal functor to modules
@@ -11,7 +10,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 Let `F` be a monoidal functor from a braided category to the modules over a commutative ring `R`, and let `F X` have a
 basis with two elements in which the image of the braiding of `X` is a unit multiple of `braiding q`. If `q⁴ - 1` is not
 a zero divisor, the image of every endomorphism of `X ⊗ X` is a combination of the identity and the cup-cap
-(`exists_fibreMatrix_eq`).
+(`exists_fibreCoeff_eq`).
 -/
 
 set_option autoImplicit false
@@ -69,38 +68,38 @@ open TensorProduct
 variable {R : Type u} [CommRing R] {Y : ModuleCat.{u} R} (b : Module.Basis (Fin 2) R Y)
 
 /-- The matrix of an endomorphism of `Y ⊗ Y` in the basis `bᵢ ⊗ bⱼ`. -/
-noncomputable def pairMatrix (g : Y ⊗ Y ⟶ Y ⊗ Y) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R :=
-  LinearMap.toMatrix (b.tensorProduct b) (b.tensorProduct b) g.hom
+noncomputable def pairCoeff (g : Y ⊗ Y ⟶ Y ⊗ Y) : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R :=
+  fun x y => (b.tensorProduct b).repr (g.hom (b.tensorProduct b y)) x
 
 theorem hom_tmul (g : Y ⊗ Y ⟶ Y ⊗ Y) (i j : Fin 2) :
-    g.hom (b i ⊗ₜ[R] b j) = ∑ k, ∑ l, pairMatrix b g (k, l) (i, j) • (b k ⊗ₜ[R] b l) := by
+    g.hom (b i ⊗ₜ[R] b j) = ∑ k, ∑ l, pairCoeff b g (k, l) (i, j) • (b k ⊗ₜ[R] b l) := by
   have h := (b.tensorProduct b).sum_repr (g.hom (b i ⊗ₜ[R] b j))
   rw [← h, Fintype.sum_prod_type]
-  simp only [pairMatrix, LinearMap.toMatrix_apply, Module.Basis.tensorProduct_apply]
-  rfl
+  simp only [pairCoeff, Module.Basis.tensorProduct_apply]
 
-theorem pairMatrix_injective : Function.Injective (pairMatrix b) := fun _ _ h =>
-  ModuleCat.hom_ext ((LinearMap.toMatrix (b.tensorProduct b) (b.tensorProduct b)).injective h)
+theorem pairCoeff_injective : Function.Injective (pairCoeff b) := fun _ _ h =>
+  ModuleCat.hom_ext ((b.tensorProduct b).ext fun y => (b.tensorProduct b).repr.injective
+    (Finsupp.ext fun x => congrFun (congrFun h x) y))
 
 theorem tmul_hom_tmul (g : Y ⊗ Y ⟶ Y ⊗ Y) (x i j : Fin 2) : (Y ◁ g).hom (b x ⊗ₜ[R] (b i ⊗ₜ[R] b j)) =
-    ∑ k, ∑ l, pairMatrix b g (k, l) (i, j) • (b x ⊗ₜ[R] (b k ⊗ₜ[R] b l) : Y ⊗[R] (Y ⊗[R] Y)) :=
+    ∑ k, ∑ l, pairCoeff b g (k, l) (i, j) • (b x ⊗ₜ[R] (b k ⊗ₜ[R] b l) : Y ⊗[R] (Y ⊗[R] Y)) :=
   (congrArg (fun t : Y ⊗[R] Y => (b x ⊗ₜ[R] t : Y ⊗[R] (Y ⊗[R] Y))) (hom_tmul b g i j)).trans (by
     simp only [TensorProduct.tmul_sum, TensorProduct.tmul_smul])
 
 theorem hom_tmul_tmul (g : Y ⊗ Y ⟶ Y ⊗ Y) (i j x : Fin 2) : (g ▷ Y).hom ((b i ⊗ₜ[R] b j) ⊗ₜ[R] b x) =
-    ∑ k, ∑ l, pairMatrix b g (k, l) (i, j) • ((b k ⊗ₜ[R] b l) ⊗ₜ[R] b x : (Y ⊗[R] Y) ⊗[R] Y) :=
+    ∑ k, ∑ l, pairCoeff b g (k, l) (i, j) • ((b k ⊗ₜ[R] b l) ⊗ₜ[R] b x : (Y ⊗[R] Y) ⊗[R] Y) :=
   (congrArg (fun t : Y ⊗[R] Y => (t ⊗ₜ[R] b x : (Y ⊗[R] Y) ⊗[R] Y)) (hom_tmul b g i j)).trans (by
     simp only [TensorProduct.sum_tmul, ← TensorProduct.smul_tmul'])
 
 theorem passThird_tmul (c : Y ⊗ Y ⟶ Y ⊗ Y) (i j k : Fin 2) :
     (passThird Y c).hom ((b i ⊗ₜ[R] b j) ⊗ₜ[R] b k) = ∑ x, ∑ y, ∑ z,
-      (∑ m, pairMatrix b c (x, y) (i, m) * pairMatrix b c (m, z) (j, k)) •
+      (∑ m, pairCoeff b c (x, y) (i, m) * pairCoeff b c (m, z) (j, k)) •
         (b x ⊗ₜ[R] (b y ⊗ₜ[R] b z) : Y ⊗[R] (Y ⊗[R] Y)) := by
   obtain ⟨A, hA⟩ : ∃ A : (Y ⊗[R] Y) ⊗[R] Y →ₗ[R] Y ⊗[R] (Y ⊗[R] Y), A = (α_ Y Y Y).hom.hom := ⟨_, rfl⟩
   obtain ⟨L, hL⟩ : ∃ L : Y ⊗[R] (Y ⊗[R] Y) →ₗ[R] Y ⊗[R] (Y ⊗[R] Y),
       L = ((α_ Y Y Y).inv ≫ c ▷ Y ≫ (α_ Y Y Y).hom).hom := ⟨_, rfl⟩
   have e3 : ∀ m z, L (b i ⊗ₜ[R] (b m ⊗ₜ[R] b z)) =
-      ∑ x, ∑ y, pairMatrix b c (x, y) (i, m) • (b x ⊗ₜ[R] (b y ⊗ₜ[R] b z)) := fun m z => by
+      ∑ x, ∑ y, pairCoeff b c (x, y) (i, m) • (b x ⊗ₜ[R] (b y ⊗ₜ[R] b z)) := fun m z => by
     have e4 : L (b i ⊗ₜ[R] (b m ⊗ₜ[R] b z)) = A ((c ▷ Y).hom ((b i ⊗ₜ[R] b m) ⊗ₜ[R] b z)) := by rw [hL, hA]; rfl
     have e5 : ∀ x y, A ((b x ⊗ₜ[R] b y) ⊗ₜ[R] b z) = b x ⊗ₜ[R] (b y ⊗ₜ[R] b z) := fun _ _ => by rw [hA]; rfl
     rw [e4, hom_tmul_tmul]
@@ -108,7 +107,7 @@ theorem passThird_tmul (c : Y ⊗ Y ⟶ Y ⊗ Y) (i j k : Fin 2) :
   have e1 : (passThird Y c).hom ((b i ⊗ₜ[R] b j) ⊗ₜ[R] b k) = L ((Y ◁ c).hom (b i ⊗ₜ[R] (b j ⊗ₜ[R] b k))) := by
     rw [hL]; rfl
   have e6 : L ((Y ◁ c).hom (b i ⊗ₜ[R] (b j ⊗ₜ[R] b k))) =
-      ∑ m, ∑ z, pairMatrix b c (m, z) (j, k) • L (b i ⊗ₜ[R] (b m ⊗ₜ[R] b z)) := by
+      ∑ m, ∑ z, pairCoeff b c (m, z) (j, k) • L (b i ⊗ₜ[R] (b m ⊗ₜ[R] b z)) := by
     have := congrArg L (tmul_hom_tmul b c i j k)
     refine this.trans ?_
     simp only [map_sum, map_smul]
@@ -117,8 +116,8 @@ theorem passThird_tmul (c : Y ⊗ Y ⟶ Y ⊗ Y) (i j k : Fin 2) :
   module
 
 /-- An endomorphism of `Y ⊗ Y` slides past a third factor for a unit multiple of `braiding q` only if its matrix does. -/
-theorem slides_of_natural {q r : Rˣ} {c g : Y ⊗ Y ⟶ Y ⊗ Y} (hc : pairMatrix b c = (r : R) • braiding q)
-    (h : g ▷ Y ≫ passThird Y c = passThird Y c ≫ Y ◁ g) : Slides q (pairMatrix b g) := by
+theorem slides_of_natural {q r : Rˣ} {c g : Y ⊗ Y ⟶ Y ⊗ Y} (hc : pairCoeff b c = (r : R) • braiding q)
+    (h : g ▷ Y ≫ passThird Y c = passThird Y c ≫ Y ◁ g) : Slides q (pairCoeff b g) := by
   intro x y z i j k
   obtain ⟨P, hP⟩ : ∃ P : (Y ⊗[R] Y) ⊗[R] Y →ₗ[R] Y ⊗[R] (Y ⊗[R] Y), P = (passThird Y c).hom := ⟨_, rfl⟩
   obtain ⟨G, hG⟩ : ∃ G : Y ⊗[R] (Y ⊗[R] Y) →ₗ[R] Y ⊗[R] (Y ⊗[R] Y), G = (Y ◁ g).hom := ⟨_, rfl⟩
@@ -126,9 +125,9 @@ theorem slides_of_natural {q r : Rˣ} {c g : Y ⊗ Y ⟶ Y ⊗ Y} (hc : pairMatr
       (b x ⊗ₜ[R] (b y ⊗ₜ[R] b z)) := fun i j k => by
     rw [hP]
     refine (passThird_tmul b c i j k).trans ?_
-    simp only [hc, Matrix.smul_apply, smul_eq_mul, braidingPair, Finset.mul_sum, mul_mul_mul_comm]
+    simp only [hc, Pi.smul_apply, smul_eq_mul, braidingPair, Finset.mul_sum, mul_mul_mul_comm]
   have g1 : ∀ x i j, G (b x ⊗ₜ[R] (b i ⊗ₜ[R] b j)) =
-      ∑ k, ∑ l, pairMatrix b g (k, l) (i, j) • (b x ⊗ₜ[R] (b k ⊗ₜ[R] b l)) := fun x i j => by
+      ∑ k, ∑ l, pairCoeff b g (k, l) (i, j) • (b x ⊗ₜ[R] (b k ⊗ₜ[R] b l)) := fun x i j => by
     rw [hG]; exact tmul_hom_tmul b g x i j
   have h1 : P ((g ▷ Y).hom ((b i ⊗ₜ[R] b j) ⊗ₜ[R] b k)) = G (P ((b i ⊗ₜ[R] b j) ⊗ₜ[R] b k)) := by
     rw [hP, hG]; exact congrArg (fun t => t.hom ((b i ⊗ₜ[R] b j) ⊗ₜ[R] b k)) h
@@ -152,24 +151,24 @@ variable {R : Type u} [CommRing R] {C : Type u₁} [Category.{v₁} C] [Monoidal
 variable (F : C ⥤ ModuleCat.{u} R) [F.Monoidal] (X : C) (b : Module.Basis (Fin 2) R (F.obj X))
 
 /-- The matrix of the image of an endomorphism of `X ⊗ X`. -/
-noncomputable def fibreMatrix (f : X ⊗ X ⟶ X ⊗ X) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R :=
-  pairMatrix b (fibreEnd F X f)
+noncomputable def fibreCoeff (f : X ⊗ X ⟶ X ⊗ X) : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R :=
+  pairCoeff b (fibreEnd F X f)
 
 variable {F X b} {q r : Rˣ}
 
 /-- If the braiding of `X` has the matrix `r • braiding q` and `q⁴ - 1` is not a zero divisor, the image of every
 endomorphism of `X ⊗ X` is a combination of the identity and the cup-cap. -/
-theorem exists_fibreMatrix_eq (hc : fibreMatrix F X b (β_ X X).hom = (r : R) • braiding q)
+theorem exists_fibreCoeff_eq (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q)
     (h4 : (q : R) ^ 4 - 1 ∈ nonZeroDivisors R) (f : X ⊗ X ⟶ X ⊗ X) :
-    ∃ s t : R, fibreMatrix F X b f = s • 1 + t • cupCap q⁻¹ :=
+    ∃ s t : R, fibreCoeff F X b f = s • idEntry + t • cupCap q⁻¹ :=
   (slides_iff_exists h4).1 (slides_of_natural b hc (fibreEnd_natural F X f))
 
 /-- The image of every endomorphism of `X ⊗ X` commutes with the coaction of every algebra with four elements that
 satisfy the relations of quantum `SL₂` with parameter `q⁻¹`. -/
-theorem isEnd₂_fibreMatrix (hc : fibreMatrix F X b (β_ X X).hom = (r : R) • braiding q)
+theorem isEnd₂_fibreCoeff (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q)
     (h4 : (q : R) ^ 4 - 1 ∈ nonZeroDivisors R) (f : X ⊗ X ⟶ X ⊗ X) {H : Type*} [Ring H] [Algebra R H]
-    {x y z w : H} (h : Rel q⁻¹ x y z w) : IsEnd₂ (mat x y z w) (fibreMatrix F X b f) := by
-  obtain ⟨s, t, e⟩ := exists_fibreMatrix_eq hc h4 f
+    {x y z w : H} (h : Rel q⁻¹ x y z w) : IsEnd₂ (mat x y z w) (fibreCoeff F X b f) := by
+  obtain ⟨s, t, e⟩ := exists_fibreCoeff_eq hc h4 f
   rw [e]
   exact ((isEnd₂_one _).smul s).add ((isEnd₂_cupCap h).smul t)
 

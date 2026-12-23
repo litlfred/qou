@@ -13,17 +13,18 @@ The algebra `H` may be a proper quotient of quantum `SL₂`, and no antipode or 
 
 set_option autoImplicit false
 
-open Matrix
-
 namespace MathlibExt.QuantumSL2
 
 variable {R H : Type*} [CommRing R] [Ring H] [Algebra R H] {q : Rˣ} {a b c d : H}
 
 /-- The volume form `ε = e₀ ⊗ e₁ - q e₁ ⊗ e₀`, as a function on the basis of `V ⊗ V`. -/
-def vol (q : Rˣ) (x : Fin 2 × Fin 2) : R := !![0, 1; -(q : R), 0] x.1 x.2
+def vol (q : Rˣ) (x : Fin 2 × Fin 2) : R := ![![0, 1], ![-(q : R), 0]] x.1 x.2
+
+/-- The entries of the identity of `V ⊗ V`. -/
+def idEntry : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R := fun x y => if x = y then 1 else 0
 
 /-- The cup-cap `e = η ε`, the product of the coform and the volume form. -/
-def cupCap (q : Rˣ) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R := fun x y => vol q x * vol q y
+def cupCap (q : Rˣ) : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R := fun x y => vol q x * vol q y
 
 theorem Rel.swap (h : Rel q a b c d) : Rel q a c b d where
   ab := h.ac
@@ -38,7 +39,7 @@ theorem isEnd₂_cupCap (h : Rel q a b c d) : IsEnd₂ (mat a b c d) (cupCap q) 
   have hq : ((q⁻¹ : Rˣ) : R) * q = 1 := q.inv_mul
   have hl : ∀ i j, ∑ m, ∑ n, vol q (m, n) • (mat a b c d i m * mat a b c d j n) = vol q (i, j) • (1 : H) := fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp only [vol, mat, Fin.sum_univ_two, of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one,
+      simp only [vol, mat, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
         Fin.zero_eta, Fin.mk_one, Fin.isValue, h.ab, h.cd, h.ad, h.da, ← h.bc]
     · module
     · module
@@ -46,13 +47,13 @@ theorem isEnd₂_cupCap (h : Rel q a b c d) : IsEnd₂ (mat a b c d) (cupCap q) 
     · module
   have hr : ∀ k l, ∑ m, ∑ n, vol q (m, n) • (mat a b c d m k * mat a b c d n l) = vol q (k, l) • (1 : H) := fun k l => by
     fin_cases k <;> fin_cases l <;>
-      simp only [vol, mat, Fin.sum_univ_two, of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one,
+      simp only [vol, mat, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
         Fin.zero_eta, Fin.mk_one, Fin.isValue, h.ac, h.bd, h.ad, h.da, ← h.bc]
     · module
     · module
     · linear_combination (norm := module) -(hq • (b * c))
     · module
-  refine isEnd₂_iff.2 fun i j k l => ?_
+  refine fun i j k l => ?_
   calc ∑ m, ∑ n, cupCap q (m, n) (k, l) • (mat a b c d i m * mat a b c d j n)
       = vol q (k, l) • ∑ m, ∑ n, vol q (m, n) • (mat a b c d i m * mat a b c d j n) := by
         simp only [cupCap, Finset.smul_sum, smul_smul, mul_comm (vol q (k, l))]
@@ -60,20 +61,18 @@ theorem isEnd₂_cupCap (h : Rel q a b c d) : IsEnd₂ (mat a b c d) (cupCap q) 
         rw [hl, hr, smul_smul, smul_smul, mul_comm]
     _ = _ := by simp only [cupCap, Finset.smul_sum, smul_smul]
 
-theorem isEnd₂_one (T : Matrix (Fin 2) (Fin 2) H) : IsEnd₂ T (1 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R) := by
-  simp only [IsEnd₂, Matrix.map_one _ (map_zero _) (map_one _), mul_one, one_mul]
+theorem isEnd₂_one (T : Fin 2 → Fin 2 → H) : IsEnd₂ T (idEntry : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R) := fun i j k l => by
+  simp [idEntry, Prod.ext_iff, ite_and]
 
-theorem IsEnd₂.add {T : Matrix (Fin 2) (Fin 2) H} {Φ Ψ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R}
+theorem IsEnd₂.add {T : Fin 2 → Fin 2 → H} {Φ Ψ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R}
     (hΦ : IsEnd₂ T Φ) (hΨ : IsEnd₂ T Ψ) : IsEnd₂ T (Φ + Ψ) := by
-  rw [isEnd₂_iff] at *
   intro i j k l
-  simp only [Matrix.add_apply, add_smul, Finset.sum_add_distrib, hΦ i j k l, hΨ i j k l]
+  simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib, hΦ i j k l, hΨ i j k l]
 
-theorem IsEnd₂.smul {T : Matrix (Fin 2) (Fin 2) H} {Φ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R}
+theorem IsEnd₂.smul {T : Fin 2 → Fin 2 → H} {Φ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R}
     (hΦ : IsEnd₂ T Φ) (r : R) : IsEnd₂ T (r • Φ) := by
-  rw [isEnd₂_iff] at *
   intro i j k l
-  simp only [Matrix.smul_apply, smul_eq_mul, ← smul_smul, ← Finset.smul_sum, hΦ i j k l]
+  simp only [Pi.smul_apply, smul_eq_mul, ← smul_smul, ← Finset.smul_sum, hΦ i j k l]
 
 /-- A scalar that kills `b d` and `b a`, and does not distinguish `a²` from `d²`, kills `b` and `c`. -/
 theorem Rel.smul_eq_zero (h : Rel q a b c d) (h4 : IsUnit ((q : R) ^ 4 - 1)) {r : R} (h1 : r • (b * d) = 0)
@@ -114,22 +113,21 @@ theorem Rel.smul_eq_zero (h : Rel q a b c d) (h4 : IsUnit ((q : R) ^ 4 - 1)) {r 
 
 /-- If the endomorphisms of `V` are the scalars, a scalar as in `Rel.smul_eq_zero` is zero. -/
 theorem eq_zero_of_smul_eq_zero
-    (hV : ∀ f : Matrix (Fin 2) (Fin 2) R, IsEnd (mat a b c d) f → ∃ r : R, f = r • 1) {r : R}
+    (hV : ∀ f : Fin 2 → Fin 2 → R, IsEnd (mat a b c d) f → ∃ r : R, ∀ i j, f i j = if i = j then r else 0) {r : R}
     (hb : r • b = 0) (hc : r • c = 0) : r = 0 := by
-  obtain ⟨t, ht⟩ := hV !![r, 0; 0, 0] (isEnd_of_entries (by simp) (by simp [hb]) (by simp [hc]))
-  have h0 := congrFun (congrFun ht 0) 0
-  have h1 := congrFun (congrFun ht 1) 1
+  obtain ⟨t, ht⟩ := hV ![![r, 0], ![0, 0]] (isEnd_of_entries (by simp) (by simp [hb]) (by simp [hc]))
+  have h0 := ht 0 0
+  have h1 := ht 1 1
   simp at h0 h1
   rw [h0, ← h1]
 
 /-- If every endomorphism of `V` is a scalar, then an endomorphism of `V ⊗ V` whose only possibly nonzero entries are the
 two that exchange `e₀ ⊗ e₀` and `e₁ ⊗ e₁` is zero. -/
 theorem IsEnd₂.corner_eq_zero (h : Rel q a b c d) (h4 : IsUnit ((q : R) ^ 4 - 1))
-    (hV : ∀ f : Matrix (Fin 2) (Fin 2) R, IsEnd (mat a b c d) f → ∃ r : R, f = r • 1)
-    {Ψ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R} (hΨ : IsEnd₂ (mat a b c d) Ψ)
+    (hV : ∀ f : Fin 2 → Fin 2 → R, IsEnd (mat a b c d) f → ∃ r : R, ∀ i j, f i j = if i = j then r else 0)
+    {Ψ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R} (hΨ : IsEnd₂ (mat a b c d) Ψ)
     (h0 : ∀ x y, (x, y) ≠ ((1, 1), (0, 0)) → (x, y) ≠ ((0, 0), (1, 1)) → Ψ x y = 0) :
     Ψ (1, 1) (0, 0) = 0 ∧ Ψ (0, 0) (1, 1) = 0 := by
-  rw [isEnd₂_iff] at hΨ
   have z : ∀ i j k l : Fin 2, ((i, j), (k, l)) ≠ (((1, 1), (0, 0)) : (Fin 2 × Fin 2) × (Fin 2 × Fin 2)) →
       ((i, j), (k, l)) ≠ (((0, 0), (1, 1)) : (Fin 2 × Fin 2) × (Fin 2 × Fin 2)) → Ψ (i, j) (k, l) = 0 :=
     fun i j k l => h0 (i, j) (k, l)
@@ -154,25 +152,25 @@ theorem IsEnd₂.corner_eq_zero (h : Rel q a b c d) (h4 : IsUnit ((q : R) ^ 4 - 
 /-- If `q⁴ - 1` and `q⁶ - 1` are units and every endomorphism of `V` is a scalar, then the endomorphisms of `V ⊗ V` are
 the combinations of the identity and the cup-cap. -/
 theorem isEnd₂_iff_exists (h : Rel q a b c d) (h4 : IsUnit ((q : R) ^ 4 - 1)) (h6 : IsUnit ((q : R) ^ 6 - 1))
-    (hV : ∀ f : Matrix (Fin 2) (Fin 2) R, IsEnd (mat a b c d) f → ∃ r : R, f = r • 1)
-    {Φ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R} :
-    IsEnd₂ (mat a b c d) Φ ↔ ∃ α β : R, Φ = α • 1 + β • cupCap q := by
+    (hV : ∀ f : Fin 2 → Fin 2 → R, IsEnd (mat a b c d) f → ∃ r : R, ∀ i j, f i j = if i = j then r else 0)
+    {Φ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R} :
+    IsEnd₂ (mat a b c d) Φ ↔ ∃ α β : R, Φ = α • idEntry + β • cupCap q := by
   refine ⟨fun hΦ => ?_, ?_⟩
   swap
   · rintro ⟨α, β, rfl⟩
     exact ((isEnd₂_one _).smul α).add ((isEnd₂_cupCap h).smul β)
   have hq : ((q⁻¹ : Rˣ) : R) * q = 1 := q.inv_mul
-  have hS : ∀ f : Matrix (Fin 2) (Fin 2) R, IsEnd (mat a b c d) f → f 0 1 = 0 ∧ f 1 0 = 0 ∧ f 0 0 = f 1 1 := by
+  have hS : ∀ f : Fin 2 → Fin 2 → R, IsEnd (mat a b c d) f → f 0 1 = 0 ∧ f 1 0 = 0 ∧ f 0 0 = f 1 1 := by
     intro f hf
-    obtain ⟨r, rfl⟩ := hV f hf
-    simp
+    obtain ⟨r, hr⟩ := hV f hf
+    simp [hr]
   have c4 : ∀ x : R, ((q : R) ^ 4 - 1) * x = 0 → x = 0 := fun x hx => h4.mul_right_eq_zero.1 hx
   have c6 : ∀ x : R, ((q : R) ^ 6 - 1) * x = 0 → x = 0 := fun x hx => h6.mul_right_eq_zero.1 hx
   obtain ⟨v1, v2, v3⟩ := hS _ (hΦ.below h (v := fun k l => Φ (0, 1) (k, l) - q * Φ (1, 0) (k, l)) fun _ _ => rfl)
   obtain ⟨w1, w2, w3⟩ := hS _ (hΦ.above h (v := fun k l => Φ (k, l) (0, 1) - q * Φ (k, l) (1, 0)) fun _ _ => rfl)
   obtain ⟨r1, r2, r3⟩ := hS _ (hΦ.traceRight h)
   obtain ⟨l1, l2, l3⟩ := hS _ (hΦ.traceLeft h)
-  simp only [of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one, Fin.sum_univ_two, neg_eq_zero,
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.sum_univ_two, neg_eq_zero,
     Units.mul_right_eq_zero, one_mul] at v1 v2 v3 w1 w2 w3 r1 r2 r3 l1 l2 l3
   have x1 : Φ (1, 0) (0, 0) = 0 := c6 _ (by linear_combination (q : R) ^ 3 * (l2 - (q : R) ^ 2 * v2) - r2 + (q : R) ^ 2 * w2)
   have x2 : Φ (0, 1) (0, 0) = 0 := by linear_combination v2 + (q : R) * x1
@@ -194,13 +192,13 @@ theorem isEnd₂_iff_exists (h : Rel q a b c d) (h4 : IsUnit ((q : R) ^ 4 - 1)) 
   have hB : Φ (0, 1) (0, 1) - Φ (0, 0) (0, 0) - β = 0 := c4 _ (by
     linear_combination (1 + (q : R) ^ 2) * (r3 - (q : R) ^ 2 * hAD + hZ))
   have hC : Φ (1, 0) (1, 0) = Φ (0, 0) (0, 0) + (q : R) ^ 2 * β := by linear_combination hZ + hB
-  obtain ⟨Ψ, hΨ⟩ : ∃ Ψ, Ψ = Φ + (-Φ (0, 0) (0, 0)) • 1 + (-β) • cupCap q := ⟨_, rfl⟩
+  obtain ⟨Ψ, hΨ⟩ : ∃ Ψ, Ψ = Φ + (-Φ (0, 0) (0, 0)) • idEntry + (-β) • cupCap q := ⟨_, rfl⟩
   have hE : IsEnd₂ (mat a b c d) Ψ := hΨ ▸ (hΦ.add ((isEnd₂_one _).smul _)).add ((isEnd₂_cupCap h).smul _)
   have h0 : ∀ x y, (x, y) ≠ ((1, 1), (0, 0)) → (x, y) ≠ ((0, 0), (1, 1)) → Ψ x y = 0 := by
     rintro ⟨i, j⟩ ⟨k, l⟩ hx hy
     subst hΨ
     fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-      simp [cupCap, vol, x1, x2, x3, x4, y1, y2, y3, y4, hu, hv, hC] at hx hy ⊢
+      simp [idEntry, cupCap, vol, x1, x2, x3, x4, y1, y2, y3, y4, hu, hv, hC] at hx hy ⊢
     · linear_combination hB
     · ring
     · ring
@@ -221,17 +219,17 @@ theorem isEnd₂_iff_exists (h : Rel q a b c d) (h4 : IsUnit ((q : R) ^ 4 - 1)) 
 
 /-- The coefficients of the identity and the cup-cap are determined by the matrix. -/
 theorem eq_of_smul_add_smul_cupCap {x y : R × R}
-    (h : x.1 • (1 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R) + x.2 • cupCap q = y.1 • 1 + y.2 • cupCap q) : x = y := by
+    (h : x.1 • idEntry + x.2 • cupCap q = y.1 • idEntry + y.2 • cupCap q) : x = y := by
   have h0 := congrFun (congrFun h (0, 0)) (0, 0)
   have h1 := congrFun (congrFun h (0, 1)) (0, 1)
-  simp [cupCap, vol] at h0 h1
+  simp [idEntry, cupCap, vol] at h0 h1
   exact Prod.ext h0 (by simpa [h0] using h1)
 
 /-- An endomorphism of `V ⊗ V` is a combination of the identity and the cup-cap in exactly one way. -/
 theorem existsUnique_of_isEnd₂ (h : Rel q a b c d) (h4 : IsUnit ((q : R) ^ 4 - 1)) (h6 : IsUnit ((q : R) ^ 6 - 1))
-    (hV : ∀ f : Matrix (Fin 2) (Fin 2) R, IsEnd (mat a b c d) f → ∃ r : R, f = r • 1)
-    {Φ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R} (hΦ : IsEnd₂ (mat a b c d) Φ) :
-    ∃! x : R × R, Φ = x.1 • 1 + x.2 • cupCap q := by
+    (hV : ∀ f : Fin 2 → Fin 2 → R, IsEnd (mat a b c d) f → ∃ r : R, ∀ i j, f i j = if i = j then r else 0)
+    {Φ : Fin 2 × Fin 2 → Fin 2 × Fin 2 → R} (hΦ : IsEnd₂ (mat a b c d) Φ) :
+    ∃! x : R × R, Φ = x.1 • idEntry + x.2 • cupCap q := by
   obtain ⟨α, β, e⟩ := (isEnd₂_iff_exists h h4 h6 hV).1 hΦ
   exact ⟨(α, β), e, fun y hy => eq_of_smul_add_smul_cupCap (hy.symm.trans e)⟩
 

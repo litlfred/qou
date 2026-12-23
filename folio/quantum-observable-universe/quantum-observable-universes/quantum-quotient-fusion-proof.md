@@ -4,7 +4,7 @@ Write $a, b, c, d$ for the entries of $T$, with rows $(a, b)$ and $(c, d)$. They
 $$
   S = \begin{pmatrix} d & -q^{-1}b \\ -q\,c & a \end{pmatrix}.
 $$
-Let $\Phi$ be an endomorphism of $V \otimes V$ for $H$, and write $\Phi(ij, kl)$ for its entry in row $ij$ and column $kl$. The map $E$ is $v$ times the row $\epsilon = (0, 1, -q, 0)$. The relations say that $v$ is fixed by the coaction and that $\epsilon$ is invariant, so $s \cdot \mathrm{id} + tE$ is always an endomorphism. We prove the converse.
+A linear map $f$ on $V$ commutes with the coaction exactly when its matrix satisfies $Tf = fT$. Let $\Phi$ be an endomorphism of $V \otimes V$ for $H$, and write $\Phi(ij, kl)$ for its entry in row $ij$ and column $kl$. The map $E$ is $v$ times the row $\epsilon = (0, 1, -q, 0)$. The relations say that $v$ is fixed by the coaction and that $\epsilon$ is invariant, so $s \cdot \mathrm{id} + tE$ is always an endomorphism. We prove the converse.
 
 **Step 1: four contractions.** The following matrices commute with $T$:
 $$
@@ -16,7 +16,7 @@ $$
 $$
 For the first, $x$ is invariant because $\epsilon$ is: $x_{kl} = \sum_{m,n} x_{mn}T_{mk}T_{nl}$. Multiply on the right by $S_{lp}$ and sum over $l$. This moves one factor to the other side, $\sum_l x_{kl}S_{lp} = \sum_m x_{mp}T_{mk}$, and these four equations say that the matrix commutes with $T$. The second is the same with $S$ on the left. The third is the closure of the second strand. Multiply the equation for $\Phi$ by $S$ in the second strand and use
 $$
-  \sum_l g_l\,T_{nl}S_{kl} = \delta_{nk}\,g_n , \qquad g = (1, q^2),
+  \sum_l g_l\,T_{ln}S_{kl} = \delta_{nk}\,g_n , \qquad g = (1, q^2),
 $$
 which follows from the relations. The weights $g$ repair the order of the two factors; they are the weights of the quantum trace. The fourth is the closure of the first strand. There $S$ stands on the left, the weights are $g = (q^2, 1)$, and the identity is $\sum_l g_l\,S_{lk}T_{nl} = \delta_{nk}\,g_n$.
 

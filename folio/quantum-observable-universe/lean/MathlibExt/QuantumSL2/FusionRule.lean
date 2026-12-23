@@ -56,43 +56,43 @@ universe v₁ u₁ u
 variable {R : Type u} [CommRing R] {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 variable {F : C ⥤ ModuleCat.{u} R} [F.Monoidal] {X : C} {b : Module.Basis (Fin 2) R (F.obj X)}
 
-theorem fibreMatrix_one : fibreMatrix F X b (𝟙 (X ⊗ X)) = 1 := by
+theorem fibreCoeff_one : fibreCoeff F X b (𝟙 (X ⊗ X)) = idEntry := by
   have : fibreEnd F X (𝟙 (X ⊗ X)) = 𝟙 _ := by simp [fibreEnd]
-  rw [fibreMatrix, this, pairMatrix, ModuleCat.hom_id]
-  exact LinearMap.toMatrix_id _
+  rw [fibreCoeff, this]
+  funext x y
+  rw [pairCoeff, ModuleCat.hom_id]
+  simp [idEntry, Finsupp.single_apply, eq_comm]
 
-theorem fibreMatrix_comp (f g : X ⊗ X ⟶ X ⊗ X) :
-    fibreMatrix F X b (f ≫ g) = fibreMatrix F X b g * fibreMatrix F X b f := by
-  have : fibreEnd F X (f ≫ g) = fibreEnd F X f ≫ fibreEnd F X g := by simp [fibreEnd]
-  rw [fibreMatrix, this, pairMatrix, ModuleCat.hom_comp]
-  exact LinearMap.toMatrix_comp _ _ _ _ _
-
-theorem fibreMatrix_injective (hF : ∀ f g : X ⊗ X ⟶ X ⊗ X, F.map f = F.map g → f = g) :
-    Function.Injective (fibreMatrix F X b) := fun f g h => by
+theorem fibreCoeff_injective (hF : ∀ f g : X ⊗ X ⟶ X ⊗ X, F.map f = F.map g → f = g) :
+    Function.Injective (fibreCoeff F X b) := fun f g h => by
   refine hF f g ?_
-  have h1 := pairMatrix_injective b h
+  have h1 := pairCoeff_injective b h
   have h2 := congrArg (fun k => δ F X X ≫ k ≫ μ F X X) h1
   simpa [fibreEnd] using h2
 
 variable [Preadditive C]
 
-theorem fibreMatrix_add [F.Additive] (f g : X ⊗ X ⟶ X ⊗ X) :
-    fibreMatrix F X b (f + g) = fibreMatrix F X b f + fibreMatrix F X b g := by
+theorem fibreCoeff_add [F.Additive] (f g : X ⊗ X ⟶ X ⊗ X) :
+    fibreCoeff F X b (f + g) = fibreCoeff F X b f + fibreCoeff F X b g := by
   have : fibreEnd F X (f + g) = fibreEnd F X f + fibreEnd F X g := by simp [fibreEnd]
-  rw [fibreMatrix, this, pairMatrix, ModuleCat.hom_add]
-  exact map_add _ _ _
+  rw [fibreCoeff, this]
+  funext x y
+  rw [pairCoeff, ModuleCat.hom_add]
+  simp [fibreCoeff, pairCoeff]
 
 variable [Linear R C] [F.Linear R]
 
-theorem fibreMatrix_smul (r : R) (f : X ⊗ X ⟶ X ⊗ X) : fibreMatrix F X b (r • f) = r • fibreMatrix F X b f := by
+theorem fibreCoeff_smul (r : R) (f : X ⊗ X ⟶ X ⊗ X) : fibreCoeff F X b (r • f) = r • fibreCoeff F X b f := by
   have : fibreEnd F X (r • f) = r • fibreEnd F X f := by simp [fibreEnd, F.map_smul]
-  rw [fibreMatrix, this, pairMatrix, ModuleCat.hom_smul]
-  exact map_smul _ _ _
+  rw [fibreCoeff, this]
+  funext x y
+  rw [pairCoeff, ModuleCat.hom_smul]
+  simp [fibreCoeff, pairCoeff]
 
 /-- The matrix of the image of `ev ≫ coev` is a product of a column and a row, and the row times the column is the loop
 value. -/
 theorem exists_column_row {d : R} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶ X ⊗ X) (h : coev ≫ ev = d • 𝟙 (𝟙_ C)) :
-    ∃ v w : Fin 2 × Fin 2 → R, (∀ x y, fibreMatrix F X b (ev ≫ coev) x y = v x * w y) ∧ ∑ x, w x * v x = d := by
+    ∃ v w : Fin 2 × Fin 2 → R, (∀ x y, fibreCoeff F X b (ev ≫ coev) x y = v x * w y) ∧ ∑ x, w x * v x = d := by
   obtain ⟨A, hA⟩ : ∃ A : F.obj X ⊗ F.obj X ⟶ 𝟙_ (ModuleCat.{u} R), A = μ F X X ≫ F.map ev ≫ η F := ⟨_, rfl⟩
   obtain ⟨B, hB⟩ : ∃ B : 𝟙_ (ModuleCat.{u} R) ⟶ F.obj X ⊗ F.obj X, B = ε F ≫ F.map coev ≫ δ F X X := ⟨_, rfl⟩
   have h1 : fibreEnd F X (ev ≫ coev) = A ≫ B := by simp [fibreEnd, hA, hB]
@@ -110,7 +110,7 @@ theorem exists_column_row {d : R} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶
   refine ⟨fun x => (b.tensorProduct b).repr (B' 1) x, fun y => A' (b.tensorProduct b y), fun x y => ?_, ?_⟩
   · have h6 : (fibreEnd F X (ev ≫ coev)).hom (b.tensorProduct b y) = B' (A' (b.tensorProduct b y)) := by
       rw [h1, hA', hB']; rfl
-    rw [fibreMatrix, pairMatrix, LinearMap.toMatrix_apply]
+    rw [fibreCoeff, pairCoeff]
     refine (congrArg (fun t => (b.tensorProduct b).repr t x) (h6.trans (h4 _))).trans ?_
     rw [map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
   · rw [← h5]
@@ -121,16 +121,16 @@ theorem exists_column_row {d : R} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶
 `d` is a unit and `F` is injective on the endomorphisms of `X ⊗ X`, then these form the algebra `R × R`, in which the
 cup-cap is `(d, 0)`. -/
 theorem exists_algEquiv_prod [BraidedCategory C] [F.Additive] {q r : Rˣ}
-    (hc : fibreMatrix F X b (β_ X X).hom = (r : R) • braiding q) (h4 : (q : R) ^ 4 - 1 ∈ nonZeroDivisors R)
+    (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q) (h4 : (q : R) ^ 4 - 1 ∈ nonZeroDivisors R)
     (hF : ∀ f g : X ⊗ X ⟶ X ⊗ X, F.map f = F.map g → f = g) {d : Rˣ} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶ X ⊗ X)
     (h : coev ≫ ev = (d : R) • 𝟙 (𝟙_ C)) :
     ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (ev ≫ coev : X ⊗ X ⟶ X ⊗ X) = ((d : R), 0) := by
   obtain ⟨v, w, hvw, htr⟩ := exists_column_row (F := F) (b := b) ev coev h
-  obtain ⟨s, t, hst⟩ := exists_fibreMatrix_eq hc h4 (ev ≫ coev)
+  obtain ⟨s, t, hst⟩ := exists_fibreCoeff_eq hc h4 (ev ≫ coev)
   have he : (ev ≫ coev) ≫ ev ≫ coev = (d : R) • (ev ≫ coev) := by
     rw [Category.assoc, ← Category.assoc coev, h, Linear.smul_comp, Category.id_comp, Linear.comp_smul]
   have m1 : ∀ x y, v x * w y = s * (if x = y then 1 else 0) + t * (vol q⁻¹ x * vol q⁻¹ y) := fun x y => by
-    rw [← hvw, hst]; simp [Matrix.one_apply, cupCap]
+    rw [← hvw, hst]; simp [idEntry, cupCap]
   have hs2 : s * s = 0 := by
     have a1 := m1 (0, 0) (0, 0)
     have a2 := m1 (1, 1) (1, 1)
@@ -161,21 +161,21 @@ theorem exists_algEquiv_prod [BraidedCategory C] [F.Additive] {q r : Rˣ}
   rw [hs0, mul_zero, zero_add] at htr'
   obtain ⟨t', ht'⟩ : ∃ t' : R, t' * t = 1 :=
     ⟨((d⁻¹ : Rˣ) : R) * (1 + ((q⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R)), by linear_combination hd - ((d⁻¹ : Rˣ) : R) * htr'⟩
-  have hM : ∀ x y : R, fibreMatrix F X b (x • 𝟙 (X ⊗ X) + y • (ev ≫ coev)) = x • 1 + (y * t) • cupCap q⁻¹ := fun x y => by
-    rw [fibreMatrix_add, fibreMatrix_smul, fibreMatrix_smul, fibreMatrix_one, hst, smul_smul]
+  have hM : ∀ x y : R, fibreCoeff F X b (x • 𝟙 (X ⊗ X) + y • (ev ≫ coev)) = x • idEntry + (y * t) • cupCap q⁻¹ := fun x y => by
+    rw [fibreCoeff_add, fibreCoeff_smul, fibreCoeff_smul, fibreCoeff_one, hst, smul_smul]
   refine exists_algEquiv_prod_of_span (A := End (X ⊗ X)) (e := (ev ≫ coev : X ⊗ X ⟶ X ⊗ X)) he (fun f => ?_)
     fun x y hxy => ?_
-  · obtain ⟨x, y, hxy⟩ := exists_fibreMatrix_eq hc h4 f
-    refine ⟨x, y * t', fibreMatrix_injective (b := b) hF ?_⟩
+  · obtain ⟨x, y, hxy⟩ := exists_fibreCoeff_eq hc h4 f
+    refine ⟨x, y * t', fibreCoeff_injective (b := b) hF ?_⟩
     refine hxy.trans (Eq.trans ?_ (hM x (y * t')).symm)
     rw [mul_assoc, ht', mul_one]
-  · have h0 : x • (1 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R) + (y * t) • cupCap q⁻¹ = 0 := by
-      refine (hM x y).symm.trans ((congrArg (fibreMatrix F X b) hxy).trans ?_)
-      have := fibreMatrix_smul (F := F) (b := b) (0 : R) (𝟙 (X ⊗ X))
+  · have h0 : x • idEntry + (y * t) • cupCap q⁻¹ = 0 := by
+      refine (hM x y).symm.trans ((congrArg (fibreCoeff F X b) hxy).trans ?_)
+      have := fibreCoeff_smul (F := F) (b := b) (0 : R) (𝟙 (X ⊗ X))
       rwa [zero_smul, zero_smul] at this
     have c1 := congrFun (congrFun h0 (0, 0)) (0, 0)
     have c2 := congrFun (congrFun h0 (0, 1)) (0, 1)
-    simp [cupCap, vol] at c1 c2
+    simp [idEntry, cupCap, vol] at c1 c2
     rw [c1, zero_add] at c2
     exact ⟨c1, by linear_combination t' * c2 - y * ht'⟩
 
