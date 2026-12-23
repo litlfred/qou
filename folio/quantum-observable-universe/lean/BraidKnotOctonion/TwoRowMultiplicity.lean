@@ -844,6 +844,288 @@ theorem E_fVec_succ (h : SeparatedUpTo (R := R) q (m + 1))
         rw [e1, e2, e3, e4, e5]; ring
       _ = _ := by ring
 
+/-! ## The basis `v, F v, …, F^d v` -/
+
+theorem apply_mem_ideal {n : ℕ} (I : Ideal R) (Y : Module.End R (Tensor R 2 n)) {x : Tensor R 2 n}
+    (hx : ∀ w, x w ∈ I) (w : Fin n → Fin 2) : Y x w ∈ I := by
+  rw [LinearMap.pi_apply_eq_sum_univ Y x, Finset.sum_apply]
+  exact I.sum_mem fun u _ => I.mul_mem_right _ (hx u)
+
+theorem fVec_stdWord_of_ne (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1)
+    {k j : ℕ} (hj : j ≤ d) (hkj : k ≠ j) : fVec q m l k (stdWord m l j) = (0 : R) :=
+  coord_of_weight hc (P_fVec h2 hc k) hj (by simp only [wtv]; omega)
+
+/-- The coordinate of `F^k v` at the standard word `k` is a unit. -/
+theorem isUnit_fVec (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) : ∀ k, k ≤ d →
+    IsUnit (fVec q m l k (stdWord m l k) : R) := by
+  have hl : 2 * l ≤ m + 1 := by omega
+  intro k
+  induction k with
+  | zero => intro _; rw [fVec_zero, hwVec_zero hl]; exact isUnit_one
+  | succ k ih =>
+    intro hk
+    set r : R := fVec q m l (k + 1) (stdWord m l (k + 1))
+    have h3 : ∀ w, fVec q m l (k + 1) w ∈ Ideal.span {r} := fun w =>
+      coord_mem h2 hl _ (fVec_mem hl (k + 1)) (fun j hj => by
+        rcases eq_or_ne (k + 1) j with rfl | hne
+        · exact Ideal.mem_span_singleton_self _
+        · rw [fVec_stdWord_of_ne h2 hc (by omega) hne]; exact Ideal.zero_mem _) w
+    have h4 := apply_mem_ideal _ ((tens 1 q (m + 1)).E 0) h3 (stdWord m l k)
+    rw [E_fVec_succ h h2 hc k (by omega), Pi.smul_apply, smul_eq_mul,
+      Ideal.mem_span_singleton] at h4
+    exact isUnit_of_dvd_unit h4 (((isUnit_qInt h (by omega) (by omega)).mul
+      (isUnit_qInt h (by omega) (by omega))).mul (ih (by omega)))
+
+/-- `F^k v` as an element of `cupSpace`. -/
+def fSub (hl : 2 * l ≤ m + 1) (k : ℕ) : cupSpace (R := R) q m l := ⟨fVec q m l k, fVec_mem hl k⟩
+
+theorem linearIndependent_fSub (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) (hl : 2 * l ≤ m + 1) :
+    LinearIndependent R (fun k : Fin (d + 1) => fSub (R := R) (q := q) hl k) := by
+  rw [Fintype.linearIndependent_iff]
+  intro g hg k
+  have e := congrFun (congrArg Subtype.val hg) (stdWord m l k)
+  simp only [AddSubmonoidClass.coe_finset_sum, Submodule.coe_smul, Finset.sum_apply,
+    Pi.smul_apply, smul_eq_mul, Submodule.coe_zero, Pi.zero_apply, fSub] at e
+  rw [Finset.sum_eq_single k (fun j _ hj => by
+    rw [fVec_stdWord_of_ne h2 hc (by omega) (fun e => hj (Fin.ext e)), mul_zero])
+    (fun hn => absurd (Finset.mem_univ _) hn)] at e
+  exact (isUnit_fVec h h2 hc k (by omega)).mul_left_eq_zero.1 e
+
+theorem span_fSub (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) (hl : 2 * l ≤ m + 1) :
+    ⊤ ≤ Submodule.span R (Set.range fun k : Fin (d + 1) => fSub (R := R) (q := q) hl k) := by
+  intro x _
+  have hx : x = ∑ k : Fin (d + 1), (x.1 (stdWord m l k) *
+      Ring.inverse (fVec q m l k (stdWord m l k))) • fSub (R := R) (q := q) hl k := by
+    rw [← sub_eq_zero]
+    refine Subtype.ext (funext fun w => ?_)
+    refine coord_mem h2 hl ⊥ (Subtype.property _) (fun k hk => ?_) w
+    have hkd : k < d + 1 := by omega
+    rw [Ideal.mem_bot]
+    simp only [Submodule.coe_sub, AddSubmonoidClass.coe_finset_sum, Submodule.coe_smul,
+      Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, fSub]
+    rw [Finset.sum_eq_single ⟨k, hkd⟩ (fun j _ hj => by
+      rw [fVec_stdWord_of_ne h2 hc (by omega) (fun e => hj (Fin.ext e)), mul_zero])
+      (fun hn => absurd (Finset.mem_univ _) hn)]
+    simp only
+    rw [mul_assoc, Ring.inverse_mul_cancel _ (isUnit_fVec h h2 hc k (by omega)), mul_one,
+      sub_self]
+  rw [hx]
+  exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨k, rfl⟩)
+
+/-- **`cupSpace` is free with basis `v, F v, …, F^d v`.** -/
+def cupBasis (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) (hl : 2 * l ≤ m + 1) :
+    Module.Basis (Fin (d + 1)) R (cupSpace (R := R) q m l) :=
+  Module.Basis.mk (linearIndependent_fSub h h2 hc hl) (span_fSub h h2 hc hl)
+
+theorem cupBasis_apply (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) (hl : 2 * l ≤ m + 1)
+    (k : Fin (d + 1)) :
+    (cupBasis h h2 hc hl k : Tensor R 2 (m + 1)) = fVec q m l k := by
+  rw [cupBasis, Module.Basis.mk_apply]; rfl
+
+/-- Two operators that agree on `v, F v, …, F^d v` agree on `cupSpace`. -/
+theorem eq_on_cupSpace (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1)
+    {Y Z : Module.End R (Tensor R 2 (m + 1))}
+    (hYZ : ∀ k, k ≤ d → Y (fVec q m l k) = Z (fVec q m l k)) {x : Tensor R 2 (m + 1)}
+    (hx : x ∈ cupSpace q m l) : Y x = Z x := by
+  have hl : 2 * l ≤ m + 1 := by omega
+  have := (cupBasis h h2 hc hl).sum_repr ⟨x, hx⟩
+  have e := congrArg Subtype.val this
+  simp only [AddSubmonoidClass.coe_finset_sum, Submodule.coe_smul, cupBasis_apply] at e
+  rw [← e]
+  simp only [map_sum, map_smul]
+  exact Finset.sum_congr rfl fun k _ => by rw [hYZ k (by omega)]
+
+/-! ## The operators of `U_q(sl₂)` -/
+
+/-- The algebra generated by `E`, `F` and the weight projections. -/
+def opAlg (q : Rˣ) (m : ℕ) : Subalgebra R (Module.End R (Tensor R 2 (m + 1))) :=
+  Algebra.adjoin R ({(tens 1 q (m + 1)).E 0, (tens 1 q (m + 1)).F 0} ∪
+    Set.range (tens 1 q (m + 1)).P)
+
+theorem E_mem : (tens 1 q (m + 1)).E 0 ∈ opAlg (R := R) q m :=
+  Algebra.subset_adjoin (Or.inl (Or.inl rfl))
+
+theorem F_mem : (tens 1 q (m + 1)).F 0 ∈ opAlg (R := R) q m :=
+  Algebra.subset_adjoin (Or.inl (Or.inr rfl))
+
+theorem P_mem (ν : Fin 1 → ℤ) : (tens 1 q (m + 1)).P ν ∈ opAlg (R := R) q m :=
+  Algebra.subset_adjoin (Or.inr ⟨ν, rfl⟩)
+
+/-- `F E` acts on `F^k v` by `[k][d - k + 1]`. -/
+theorem FE_fVec (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) {k : ℕ} (hk : k ≤ d) :
+    (tens 1 q (m + 1)).F 0 ((tens 1 q (m + 1)).E 0 (fVec q m l k))
+      = (UqSl2Mod.qInt q k * UqSl2Mod.qInt q (d - k + 1) : R) • fVec q m l k := by
+  cases k with
+  | zero => rw [fVec_zero, E_hwVec h2 hc, map_zero]; simp
+  | succ k =>
+    rw [E_fVec_succ h h2 hc k (by omega), map_smul, ← fVec_succ,
+      show d - (k + 1) + 1 = d - k by omega]
+
+/-- The product of `1 - F E / ([i][d + i + 1])` for `i = 1, …, j`. -/
+def topProd (q : Rˣ) (m d : ℕ) : ℕ → Module.End R (Tensor R 2 (m + 1))
+  | 0 => 1
+  | j + 1 => (1 - Ring.inverse (UqSl2Mod.qInt q (j + 1) * UqSl2Mod.qInt q (d + (j + 1) + 1) : R) •
+      ((tens 1 q (m + 1)).F 0 * (tens 1 q (m + 1)).E 0)) * topProd q m d j
+
+theorem topProd_mem (d : ℕ) : ∀ j, topProd q m d j ∈ opAlg (R := R) q m
+  | 0 => one_mem _
+  | j + 1 => mul_mem (sub_mem (one_mem _) (Subalgebra.smul_mem _ (mul_mem F_mem E_mem) _))
+      (topProd_mem d j)
+
+theorem topProd_hwVec (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1)
+    (d' : ℕ) : ∀ j, topProd q m d' j (hwVec q m l) = (hwVec q m l : Tensor R 2 (m + 1))
+  | 0 => rfl
+  | j + 1 => by
+    rw [topProd, Module.End.mul_apply, topProd_hwVec h2 hc d' j]
+    simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply,
+      Module.End.one_apply]
+    rw [E_hwVec h2 hc, map_zero, smul_zero, sub_zero]
+
+/-- `topProd` kills the vectors of weight `d` in the other multiplicity spaces. -/
+theorem topProd_fVec (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) {i : ℕ} (hi : 0 < i)
+    (hc : 2 * l + (d + 2 * i) = m + 1) : ∀ j,
+    ∃ c : R, topProd q m d j (fVec q m l i) = c • fVec q m l i ∧ (i ≤ j → c = 0)
+  | 0 => ⟨1, by simp [topProd], fun h => by omega⟩
+  | j + 1 => by
+    obtain ⟨c, hc1, hc2⟩ := topProd_fVec h h2 hi hc j
+    have hFE := FE_fVec h h2 hc (k := i) (by omega)
+    rw [show d + 2 * i - i + 1 = d + i + 1 by omega] at hFE
+    refine ⟨c * (1 - Ring.inverse (UqSl2Mod.qInt q (j + 1) * UqSl2Mod.qInt q (d + (j + 1) + 1) : R)
+      * (UqSl2Mod.qInt q i * UqSl2Mod.qInt q (d + i + 1))), ?_, fun hij => ?_⟩
+    · rw [topProd, Module.End.mul_apply, hc1, map_smul]
+      simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply,
+        Module.End.one_apply]
+      rw [hFE]; module
+    · rcases Nat.lt_or_ge j i with h3 | h3
+      · obtain rfl : i = j + 1 := by omega
+        rw [Ring.inverse_mul_cancel _ ((isUnit_qInt h (by omega) (by omega)).mul
+          (isUnit_qInt h (by omega) (by omega))), sub_self, mul_zero]
+      · rw [hc2 h3, zero_mul]
+
+/-- The projection to the highest-weight line of `M_λ`, `λ = (l + d, l)`. -/
+def topProj (q : Rˣ) (m l d : ℕ) : Module.End R (Tensor R 2 (m + 1)) :=
+  topProd q m d l * (tens 1 q (m + 1)).P (wtv d 0)
+
+theorem topProj_mem (l d : ℕ) : topProj q m l d ∈ opAlg (R := R) q m :=
+  mul_mem (topProd_mem d l) (P_mem _)
+
+theorem topProj_fVec (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) {l' d' : ℕ}
+    (hc' : 2 * l' + d' = m + 1) (k : ℕ) (hk : k ≤ d') :
+    topProj q m l d (fVec q m l' k)
+      = if l' = l ∧ k = 0 then (fVec q m l' k : Tensor R 2 (m + 1)) else 0 := by
+  rw [topProj, Module.End.mul_apply, P_self (P_fVec h2 hc' k)]
+  by_cases h3 : wtv d 0 = wtv d' k
+  · have h4 : (d : ℤ) = d' - 2 * k := by simpa [wtv] using congrFun h3 0
+    rw [if_pos h3]
+    rcases Nat.eq_zero_or_pos k with rfl | hk0
+    · obtain rfl : l' = l := by omega
+      rw [if_pos ⟨rfl, rfl⟩, fVec_zero, topProd_hwVec h2 hc']
+    · rw [if_neg (by omega)]
+      obtain rfl : d' = d + 2 * k := by omega
+      obtain ⟨c, h5, h6⟩ := topProd_fVec h h2 hk0 hc' l
+      rw [h5, h6 (by omega), zero_smul]
+  · rw [if_neg h3, map_zero, if_neg]
+    rintro ⟨rfl, rfl⟩
+    exact h3 (by rw [show d' = d by omega])
+
+/-- `E^k F^k v` is a unit times `v`. -/
+theorem E_pow_fVec (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1) : ∀ k, k ≤ d →
+    ∃ c : R, IsUnit c ∧ ((tens 1 q (m + 1)).E 0 ^ k) (fVec q m l k) = c • hwVec q m l
+  | 0, _ => ⟨1, isUnit_one, by simp [fVec_zero]⟩
+  | k + 1, hk => by
+    obtain ⟨c, hc1, hc2⟩ := E_pow_fVec h h2 hc k (by omega)
+    refine ⟨_, ((isUnit_qInt h (n := k + 1) (by omega) (by omega)).mul
+      (isUnit_qInt h (n := d - k) (by omega) (by omega))).mul hc1, ?_⟩
+    rw [pow_succ, Module.End.mul_apply, E_fVec_succ h h2 hc k (by omega), map_smul, hc2, smul_smul]
+
+theorem F_pow_fVec (j : ℕ) : ((tens 1 q (m + 1)).F 0 ^ j) (hwVec q m l)
+    = (fVec q m l j : Tensor R 2 (m + 1)) := by
+  induction j with
+  | zero => rfl
+  | succ j ih => rw [pow_succ', Module.End.mul_apply, ih, fVec_succ]
+
+/-- **`U_q(sl₂)` acts on `M_λ` by all endomorphisms**, and the other multiplicity spaces can be killed
+at the same time. -/
+theorem exists_act (h : SeparatedUpTo (R := R) q (m + 1))
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R))) (hc : 2 * l + d = m + 1)
+    (f : Module.End R (cupSpace (R := R) q m l)) :
+    ∃ u ∈ opAlg (R := R) q m, (∀ x : cupSpace (R := R) q m l, u x = f x) ∧
+      ∀ l', 2 * l' ≤ m + 1 → l' ≠ l → ∀ x ∈ cupSpace (R := R) q m l', u x = 0 := by
+  have hl : 2 * l ≤ m + 1 := by omega
+  have htop : ∀ l', 2 * l' ≤ m + 1 → l' ≠ l → ∀ x ∈ cupSpace (R := R) q m l',
+      topProj q m l d x = 0 := fun l' hl' hne x hx => by
+    have hc' : 2 * l' + (m + 1 - 2 * l') = m + 1 := by omega
+    refine (eq_on_cupSpace h h2 hc' (Z := 0) (fun k hk => ?_) hx).trans rfl
+    rw [topProj_fVec h h2 hc hc' k hk, if_neg (fun e => hne e.1)]; rfl
+  have hEpow : ∀ l' k, ∀ x ∈ cupSpace (R := R) q m l',
+      ((tens 1 q (m + 1)).E 0 ^ k) x ∈ cupSpace (R := R) q m l' := by
+    intro l' k
+    induction k with
+    | zero => exact fun x hx => hx
+    | succ k ih =>
+      intro x hx
+      rw [pow_succ', Module.End.mul_apply]
+      exact mem_cupSpace_of_commute comm_E (ih x hx)
+  have hunit : ∀ k : Fin (d + 1), ∃ e ∈ opAlg (R := R) q m,
+      (∀ i, i ≤ d → e (fVec q m l i) = if i = k then hwVec q m l else (0 : Tensor R 2 (m + 1))) ∧
+      ∀ l', 2 * l' ≤ m + 1 → l' ≠ l → ∀ x ∈ cupSpace (R := R) q m l', e x = 0 := by
+    intro k
+    obtain ⟨c, hu, hcE⟩ := E_pow_fVec h h2 hc k (by omega)
+    refine ⟨Ring.inverse c • (topProj q m l d * ((tens 1 q (m + 1)).E 0 ^ (k : ℕ) *
+        (tens 1 q (m + 1)).P (wtv d k))),
+      Subalgebra.smul_mem _ (mul_mem (topProj_mem l d) (mul_mem (pow_mem E_mem _) (P_mem _))) _,
+      fun i hi => ?_, fun l' hl' hne x hx => ?_⟩
+    · simp only [LinearMap.smul_apply, Module.End.mul_apply]
+      rw [P_self (P_fVec h2 hc i)]
+      by_cases hik : i = k
+      · subst hik
+        have h3 := topProj_fVec h h2 hc hc 0 (Nat.zero_le d)
+        rw [if_pos ⟨rfl, rfl⟩, fVec_zero] at h3
+        rw [if_pos rfl, if_pos rfl, hcE, map_smul, h3, smul_smul, Ring.inverse_mul_cancel _ hu,
+          one_smul]
+      · rw [if_neg hik, if_neg, map_zero, map_zero, smul_zero]
+        intro e
+        have : (d : ℤ) - 2 * ((k : ℕ) : ℤ) = d - 2 * i := congrFun e 0
+        omega
+    · simp only [LinearMap.smul_apply, Module.End.mul_apply]
+      rw [htop l' hl' hne _ (hEpow l' _ _ (mem_cupSpace_of_commute (comm_P _) hx)), smul_zero]
+  choose e he1 he2 he3 using hunit
+  let B := cupBasis h h2 hc hl
+  refine ⟨∑ k, (∑ j, B.repr (f (B k)) j • (tens 1 q (m + 1)).F 0 ^ (j : ℕ)) * e k,
+    sum_mem fun k _ => mul_mem (sum_mem fun j _ => Subalgebra.smul_mem _ (pow_mem F_mem _) _)
+      (he1 k), fun x => ?_, fun l' hl' hne x hx => ?_⟩
+  · have hB : ∀ i : Fin (d + 1), (∑ k, (∑ j, B.repr (f (B k)) j •
+        (tens 1 q (m + 1)).F 0 ^ (j : ℕ)) * e k) (B i : Tensor R 2 (m + 1)) = f (B i) := by
+      intro i
+      rw [LinearMap.sum_apply, Finset.sum_eq_single i]
+      · rw [Module.End.mul_apply, cupBasis_apply, he2 i i (by omega), if_pos rfl,
+          LinearMap.sum_apply]
+        conv_rhs => rw [← B.sum_repr (f (B i))]
+        simp only [AddSubmonoidClass.coe_finset_sum, Submodule.coe_smul, LinearMap.smul_apply,
+          F_pow_fVec]
+        exact Finset.sum_congr rfl fun j _ => by rw [cupBasis_apply]
+      · intro k _ hk
+        rw [Module.End.mul_apply, cupBasis_apply, he2 k i (by omega),
+          if_neg (fun e => hk (Fin.ext e.symm)), map_zero]
+      · exact fun hn => absurd (Finset.mem_univ _) hn
+    conv_lhs => rw [← B.sum_repr x]
+    conv_rhs => rw [← B.sum_repr x]
+    simp only [AddSubmonoidClass.coe_finset_sum, Submodule.coe_smul, map_sum, map_smul]
+    exact Finset.sum_congr rfl fun i _ => by rw [hB i]
+  · rw [LinearMap.sum_apply]
+    exact Finset.sum_eq_zero fun k _ => by
+      rw [Module.End.mul_apply, he3 k l' hl' hne x hx, map_zero]
+
 end
 
 end QOU.SchurWeyl.TwoRow
