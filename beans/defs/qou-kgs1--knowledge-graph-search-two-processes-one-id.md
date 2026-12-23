@@ -2,13 +2,13 @@
 # qou-kgs1
 $schema: bean/1.0.0
 title: Knowledge-graph search is not published because two processes share one id
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:
     - site
 created_at: 2026-12-22T22:24:10Z
-updated_at: 2026-12-22T23:19:49Z
+updated_at: 2026-12-23T01:56:16Z
 parent: qou-ufju
 ---
 
@@ -20,3 +20,6 @@ Upstream follow-up (cat-harness-tools): the kg slice should name the clashing no
 
 ## 2026-12-22 — PR #17675 merged (1f70d40258)
 Left: confirm that a site build of main with this commit logs the kg slice instead of "was not built".
+
+## 2026-12-23 — live
+Main run 51195706811 (a50fc9dc1a) built the kg slice (4576 nodes) and published; gh-pages has slices/search.html and assets/slices/kg.sqlite3.json. The upstream follow-up (name the clashing nodes) is with the thread "Catch unresolved value tokens in rendering", handed over by the coordinator.
