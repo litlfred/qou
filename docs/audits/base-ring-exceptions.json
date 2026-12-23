@@ -1778,6 +1778,11 @@
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
    "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statements are about a number field K, its ring of integers, its infinite places and the mixed space K tensor R (mixedEmbedding, normAtPlace, K-linear independence of integral vectors); a number field is a field by definition, so there is no ring to restate it over. The Gram-Schmidt algebra itself is over any star ring, in StarGramSchmidt.lean."
   },
+  "MathlibExt/NumberFieldSiegelFinite.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The finiteness property of Siegel sets is about a number field K, its ring of integers (norms of nonzero integers at least one, fractions of integers), its infinite places and the mixed space K tensor R; a number field is a field by definition, so there is no ring to restate it over."
+  },
   "MathlibExt/SiegelSetGL.lean": {
    "field-class": 1,
    "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
