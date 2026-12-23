@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["main","validate","validate_mpfr","word_str"],"struct":["MpfrRow","Row","SparsityRow"]};
+window.SIDEBAR_ITEMS = {"fn":["main","validate_mpfr","word_str"],"struct":["MpfrRow","SparsityRow"]};

@@ -6881,8 +6881,8 @@
    "provenance": {
     "file": "computations/vdw-pskew-sinh-probe.witness.json",
     "path": "data.cosh_2lambda",
-    "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
-    "scriptHash": "f5870801683b"
+    "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
+    "scriptHash": "22d2467d794e"
    }
   },
   {
@@ -6897,8 +6897,8 @@
    "provenance": {
     "file": "computations/vdw-pskew-sinh-probe.witness.json",
     "path": "data.vdw_bar_odd_residual",
-    "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
-    "scriptHash": "f5870801683b"
+    "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
+    "scriptHash": "22d2467d794e"
    }
   }
  ]

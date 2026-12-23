@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["PREC"],"fn":["fi","fparse","fpow10","fpowi","fstr","print_nf_sorted","rational_to_mpfr","run","word_label"],"struct":["HeckeElement","HeckeEngine","PriWord"],"type":["Word"]};

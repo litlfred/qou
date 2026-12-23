@@ -1,11 +1,11 @@
 {
   "$schema": "folio-slice-sqlite/v1",
   "slice": "kg",
-  "file": "kg.c3584cbb454306eb84458d4515287322b65fd5f401446d714eba9d38a5e6f2ea.sqlite3",
+  "file": "kg.18b3a6b17801648db21de8f3dc1cdaf4340c63a6ea06e27d89c107203fd9cf72.sqlite3",
   "schemaVersion": 2,
-  "sha256": "c3584cbb454306eb84458d4515287322b65fd5f401446d714eba9d38a5e6f2ea",
+  "sha256": "18b3a6b17801648db21de8f3dc1cdaf4340c63a6ea06e27d89c107203fd9cf72",
   "bytes": 4427776,
-  "contentDigest": "f09610c95836edb95dffc1568b6b5515d8a741bd1eeff674d5a0b254c3ea4ba0",
+  "contentDigest": "3cc28ef55beee3a7a827eca21f8cc1b9625f66e42c708c7f34b5bcfc1ab3eb85",
   "sqliteVersion": "3.53.4",
   "pageSize": 4096,
   "fts5": {
@@ -24,7 +24,7 @@
   "payloads": {
     "mode": "published",
     "count": 409,
-    "bytes": 4481482
+    "bytes": 4482176
   },
   "rows": {
     "nodes": 4625,

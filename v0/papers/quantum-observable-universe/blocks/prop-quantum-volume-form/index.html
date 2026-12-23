@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:quantum-volume-form</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quantum-volume-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-volume-form",
+  "kind": "proposition",
+  "title": "The quantum determinant and the invariant volume form of $\\mathcal{O}_q(\\mathrm{SL}_n)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-4"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quantum-volume-form"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "volume-constraint",
+    "quantum-determinant",
+    "exterior-power",
+    "hopf-algebra"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqMat.quantum_volume_form",
+  "text": "quantum-volume-form.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-quantum-volume-form/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:quantum-volume-form</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-quantum-volume-form</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:quantum-volume-form">en/quantum-observable-universe/#prop:quantum-volume-form</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.3.98</span> <strong>The quantum determinant and the invariant volume form of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}_n)</code>.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R</code> a unit and <code class="language-math math-inline">n \geq 0</code>. Let <code class="language-math math-inline">\mathcal{O}_q(M_n)</code> be the <code class="language-math math-inline">R</code>-algebra on generators <code class="language-math math-inline">x_{ij}</code>, <code class="language-math math-inline">0 \leq i, j &#x3C; n</code>, with the relations, for <code class="language-math math-inline">i &#x3C; k</code> and <code class="language-math math-inline">j &#x3C; l</code>,</em></p>
+<pre><code class="language-math math-display">x_{ij} x_{il} = q\, x_{il} x_{ij}, \quad
+x_{ij} x_{kj} = q\, x_{kj} x_{ij}, \quad
+x_{il} x_{kj} = x_{kj} x_{il}, \quad
+x_{ij} x_{kl} - x_{kl} x_{ij} = (q - q^{-1})\, x_{il} x_{kj} .</code></pre>
+<p><em>Let <code class="language-math math-inline">\Lambda</code> be the <code class="language-math math-inline">R</code>-algebra on <code class="language-math math-inline">\xi_0, \ldots, \xi_{n-1}</code> with <code class="language-math math-inline">\xi_i^2 = 0</code> and <code class="language-math math-inline">\xi_k \xi_i = -q\, \xi_i \xi_k</code> for <code class="language-math math-inline">i &#x3C; k</code>, and put <code class="language-math math-inline">\omega = \xi_0 \xi_1 \cdots \xi_{n-1}</code>. Write <code class="language-math math-inline">\ell(f)</code> for the number of inversions of a map <code class="language-math math-inline">f \colon \{0, \ldots, n-1\} \to \{0, \ldots, n-1\}</code>.</em></p>
+<ol>
+<li><em><strong>(Quantum determinant.)</strong></em> <em>The element</em></li>
+</ol>
+<pre><code class="language-math math-display">\det\nolimits_q = \sum_{\sigma \in S_n} (-q)^{\ell(\sigma)}\, x_{0,\sigma(0)}\, x_{1,\sigma(1)} \cdots x_{n-1,\sigma(n-1)}</code></pre>
+<p><em>is central in <code class="language-math math-inline">\mathcal{O}_q(M_n)</code>, and <code class="language-math math-inline">\Delta(\det_q) = \det_q \otimes \det_q</code> for the coproduct <code class="language-math math-inline">\Delta(x_{ij}) = \sum_k x_{ik} \otimes x_{kj}</code>.</em></p>
+<ol start="2">
+<li>
+<p><em><strong>(Hopf algebra and coaction.)</strong></em> <em>The quotient <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}_n) = \mathcal{O}_q(M_n)/(\det_q - 1)</code> is a Hopf algebra, whose antipode sends <code class="language-math math-inline">x_{ij}</code> to <code class="language-math math-inline">(-q)^{i-j}</code> times the quantum minor without row <code class="language-math math-inline">j</code> and column <code class="language-math math-inline">i</code>. The algebra map <code class="language-math math-inline">\delta \colon \Lambda \to \mathcal{O}_q(\mathrm{SL}_n) \otimes \Lambda</code> with <code class="language-math math-inline">\delta(\xi_i) = \sum_j x_{ij} \otimes \xi_j</code> is a coaction.</em></p>
+</li>
+<li>
+<p><em><strong>(Top degree.)</strong></em> <em><code class="language-math math-inline">\Lambda</code> is free over <code class="language-math math-inline">R</code> on the increasing products of the <code class="language-math math-inline">\xi_i</code>. For every <code class="language-math math-inline">f</code> the product <code class="language-math math-inline">\xi_{f(0)} \cdots \xi_{f(n-1)}</code> is <code class="language-math math-inline">(-q)^{\ell(f)}\, \omega</code> if <code class="language-math math-inline">f</code> is a permutation, and <code class="language-math math-inline">0</code> if not. So the top degree is <code class="language-math math-inline">R\,\omega</code>, free of rank one.</em></p>
+</li>
+<li>
+<p><em><strong>(Invariance.)</strong></em> <em><code class="language-math math-inline">\delta(\omega) = 1 \otimes \omega</code>. The top degree is the trivial comodule, and <code class="language-math math-inline">\omega \mapsto 1</code> is an isomorphism of it with <code class="language-math math-inline">\mathbf{1}</code>.</em></p>
+</li>
+</ol>
+<p>For <code class="language-math math-inline">n = 2</code> the determinant is <code class="language-math math-inline">x_{00} x_{11} - q\, x_{01} x_{10}</code>, and <code class="language-math math-inline">\omega \mapsto 1</code> is the <code class="language-math math-inline">q</code>-form of the <a href="../../../../../en/quantum-observable-universe/#lem:qou-exists-axiom-4">determinant form</a>: the isomorphism <code class="language-math math-inline">\Lambda_q^2 V \cong \mathbf{1}</code> of condition (5) for the standard comodule <code class="language-math math-inline">V</code> of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}_2)</code>. The determinant form itself is the case <code class="language-math math-inline">q = 1</code>. The results are classical over a field (Kassel <span class="cite" data-keys="kassel1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span> for <code class="language-math math-inline">n = 2</code>, Klimyk–Schmüdgen <span class="cite" data-keys="klimyk-schmudgen1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/klimyk-schmudgen1997/">Klimyk and Schmüdgen 1997</a>]</span> for every <code class="language-math math-inline">n</code>); here <code class="language-math math-inline">R</code> is any commutative ring and <code class="language-math math-inline">q</code> any unit, roots of unity included.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/quantum-volume-form.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/quantum-volume-form.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:quantum-volume-form</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The quantum determinant and the invariant volume form of $\mathcal{O}_q(\mathrm{SL}_n)$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-4</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-quantum-volume-form</dd>
+<dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/klimyk-schmudgen1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>volume-constraint</li><li>quantum-determinant</li><li>exterior-power</li><li>hopf-algebra</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.OqMat.quantum_volume_form</dd>
+<dt>text</dt><dd>quantum-volume-form.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

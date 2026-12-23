@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quantum-volume-form</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-quantum-volume-form",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-volume-form",
+  "kind": "proof",
+  "title": "Proof of the invariance of the quantum volume form",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-volume-form"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqMat.quantum_volume_form",
+  "leanVerified": true,
+  "text": "quantum-volume-form-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-quantum-volume-form/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quantum-volume-form</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-quantum-volume-form</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:quantum-volume-form">en/quantum-observable-universe/#prf:quantum-volume-form</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof of the invariance of the quantum volume form.</strong> The idea is to define the quantum minors as the matrix coefficients of a coaction on <code class="language-math math-inline">\Lambda</code>, not by a sum over permutations. Then the rules for determinants become statements about an algebra map, and only one computation with the relations is needed.</p>
+<p><em>The algebra <code class="language-math math-inline">\Lambda</code>.</em> For subsets <code class="language-math math-inline">S, T</code> of <code class="language-math math-inline">\{0, \ldots, n-1\}</code> let <code class="language-math math-inline">\mathrm{inv}(S, T)</code> be the number of pairs <code class="language-math math-inline">s \in S</code>, <code class="language-math math-inline">t \in T</code> with <code class="language-math math-inline">t &#x3C; s</code>. On the free module with basis <code class="language-math math-inline">\xi_S</code>, put <code class="language-math math-inline">\xi_S\, \xi_T = (-q)^{\mathrm{inv}(S,T)}\, \xi_{S \cup T}</code> if <code class="language-math math-inline">S</code> and <code class="language-math math-inline">T</code> are disjoint, and <code class="language-math math-inline">0</code> if not. The number <code class="language-math math-inline">\mathrm{inv}</code> is additive in each variable over disjoint unions, and that is associativity. This algebra satisfies the relations of <code class="language-math math-inline">\Lambda</code>, and moving factors into increasing order shows that any elements <code class="language-math math-inline">\eta_i</code> of an algebra with <code class="language-math math-inline">\eta_i^2 = 0</code> and <code class="language-math math-inline">\eta_k \eta_i = -q\, \eta_i \eta_k</code> define a unique algebra map from it with <code class="language-math math-inline">\xi_i \mapsto \eta_i</code>. So it is <code class="language-math math-inline">\Lambda</code>, and <code class="language-math math-inline">\Lambda</code> is free on the <code class="language-math math-inline">\xi_S</code>. Multiplying the <code class="language-math math-inline">\xi_{f(k)}</code> one at a time gives item 3: each new factor brings one <code class="language-math math-inline">-q</code> for each smaller index that follows it, and a repeated index gives <code class="language-math math-inline">0</code>.</p>
+<p><em>The relations as one equation.</em> The four relations of <code class="language-math math-inline">\mathcal{O}_q(M_n)</code> say that the matrix of the braiding commutes with <code class="language-math math-inline">x \otimes x</code>. In this form it is clear that if two arrays <code class="language-math math-inline">y</code>, <code class="language-math math-inline">z</code> satisfy the relations and their entries commute with each other, then the matrix product <code class="language-math math-inline">yz</code> satisfies them. Taking <code class="language-math math-inline">y = x \otimes 1</code> and <code class="language-math math-inline">z = 1 \otimes x</code> gives the coproduct <code class="language-math math-inline">\Delta</code>; the identity matrix gives the counit; and coassociativity is checked on generators.</p>
+<p><em>Minors.</em> Let <code class="language-math math-inline">y</code> be an array in an algebra <code class="language-math math-inline">B</code> that satisfies the relations. The elements <code class="language-math math-inline">\eta_i = \sum_j y_{ij} \otimes \xi_j</code> of <code class="language-math math-inline">B \otimes \Lambda</code> satisfy the relations of <code class="language-math math-inline">\Lambda</code>: in <code class="language-math math-inline">\eta_i^2</code> the row relation cancels the terms <code class="language-math math-inline">(j, l)</code> and <code class="language-math math-inline">(l, j)</code>, and in <code class="language-math math-inline">\eta_k \eta_i + q\, \eta_i \eta_k</code> the other three relations do. This is the one computation. So there is an algebra map <code class="language-math math-inline">\delta_y</code> with <code class="language-math math-inline">\xi_i \mapsto \eta_i</code>, and the minors <code class="language-math math-inline">[I, J]</code> of <code class="language-math math-inline">y</code> are defined by</p>
+<pre><code class="language-math math-display">\delta_y(\xi_I) = \sum_J [I, J] \otimes \xi_J .</code></pre>
+<p>Since <code class="language-math math-inline">\delta_y</code> preserves degree, <code class="language-math math-inline">[I, J] = 0</code> unless <code class="language-math math-inline">|I| = |J|</code>. Put <code class="language-math math-inline">\det_q = [\{0, \ldots, n-1\}, \{0, \ldots, n-1\}]</code> for <code class="language-math math-inline">y = x</code>. The top degree has the one basis element <code class="language-math math-inline">\omega</code>, so <code class="language-math math-inline">\delta_x(\omega) = \det_q \otimes\, \omega</code>. Expanding <code class="language-math math-inline">\eta_0 \eta_1 \cdots \eta_{n-1}</code> with item 3 gives the sum over permutations in item 1.</p>
+<p><em>Coproduct of a minor.</em> For the product array <code class="language-math math-inline">yz</code> the map <code class="language-math math-inline">\delta_{yz}</code> is <code class="language-math math-inline">\delta_y</code> followed by <code class="language-math math-inline">\delta_z</code> on the factor <code class="language-math math-inline">\Lambda</code>, because both agree on the <code class="language-math math-inline">\xi_i</code>. Comparing coefficients gives <code class="language-math math-inline">\Delta[I, J] = \sum_K [I, K] \otimes [K, J]</code>. For the top minor only <code class="language-math math-inline">K = \{0, \ldots, n-1\}</code> contributes, so <code class="language-math math-inline">\Delta(\det_q) = \det_q \otimes \det_q</code>.</p>
+<p><em>Laplace expansion and transposition.</em> Comparing the coefficients of <code class="language-math math-inline">\delta_y(\xi_I\, \xi_{I'}) = \delta_y(\xi_I)\, \delta_y(\xi_{I'})</code> gives the expansion of a minor along any set of rows. For one row this reads <code class="language-math math-inline">\sum_j y_{ij}\, c_{jk} = \delta_{ik} \det_q</code>, where <code class="language-math math-inline">c_{jk} = (-q)^{j-k}\, [\,\{k\}^c, \{j\}^c\,]</code> is the cofactor. The relations do not change when rows and columns are exchanged, so the transposed array has minors too. They are the same minors: by induction on the size, expand <code class="language-math math-inline">[I, J]</code> along the first row and then the first column, and compare with the expansion in the other order. So expansion along a column holds as well, and <code class="language-math math-inline">\sum_j c_{ij}\, y_{jk} = \delta_{ik} \det_q</code>.</p>
+<p><em>The determinant is central.</em> Compute the triple product <code class="language-math math-inline">y\, c\, y</code> in two ways. Since <code class="language-math math-inline">y c = \det_q \cdot 1</code> and <code class="language-math math-inline">c y = \det_q \cdot 1</code>, associativity gives <code class="language-math math-inline">\det_q\, y_{ij} = y_{ij}\, \det_q</code> for each generator. This completes item 1.</p>
+<p><em>The antipode.</em> In <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}_n)</code> the element <code class="language-math math-inline">\det_q</code> is <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">c</code> is a two-sided inverse of <code class="language-math math-inline">x</code>. Multiply the braiding equation for <code class="language-math math-inline">x \otimes x</code> on both sides by the inverse matrices: the result says that <code class="language-math math-inline">c</code> satisfies the relations in the opposite algebra. So <code class="language-math math-inline">x_{ij} \mapsto c_{ij}</code> extends to an anti-homomorphism <code class="language-math math-inline">S</code> from <code class="language-math math-inline">\mathcal{O}_q(M_n)</code> to <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}_n)</code>. The antipode identities <code class="language-math math-inline">\sum S(a_{(1)})\, a_{(2)} = \varepsilon(a) = \sum a_{(1)}\, S(a_{(2)})</code> hold on the generators, and if they hold for <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> they hold for <code class="language-math math-inline">ab</code>, so they hold everywhere. For <code class="language-math math-inline">a = \det_q</code>, with <code class="language-math math-inline">\Delta(\det_q) = \det_q \otimes \det_q</code> and <code class="language-math math-inline">\det_q = 1</code> in the quotient, they say <code class="language-math math-inline">S(\det_q) = 1</code>. So <code class="language-math math-inline">S</code> is defined on <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}_n)</code>, and it is the antipode. The coaction <code class="language-math math-inline">\delta</code> is <code class="language-math math-inline">\delta_x</code> with <code class="language-math math-inline">x</code> read in <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}_n)</code>, and its two axioms are equalities of algebra maps that hold on the <code class="language-math math-inline">\xi_i</code>. This is item 2.</p>
+<p><em>Invariance.</em> <code class="language-math math-inline">\delta(\omega) = \det_q \otimes\, \omega = 1 \otimes \omega</code>, which is item 4. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/quantum-volume-form-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/quantum-volume-form-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quantum-volume-form</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the invariance of the quantum volume form</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-quantum-volume-form</dd>
+<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.OqMat.quantum_volume_form</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>quantum-volume-form-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

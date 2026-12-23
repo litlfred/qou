@@ -131,6 +131,85 @@
    }
   },
   {
+   "claim": "s0273-0979-1985-15304-2#theorem:14",
+   "kind": "theorem",
+   "number": "14",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.sign_genPerm",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinkCarrierConway.lean",
+      "line": 39
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.LinkCarrierConway",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-15",
+   "excerpt": {
+    "text": "If K is a knot then VK{e27Tl/s) = 1.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s0273-0979-1985-15304-2#theorem:15",
+   "kind": "theorem",
+   "number": "15",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceAtOne.lean",
+      "line": 44
+     },
+     "package": "qou",
+     "module": "HeckeTemperleyLieb.MarkovTraceAtOne",
+     "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LinkCarrier.permHom",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinkCarrierComponents.lean",
+      "line": 31
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.LinkCarrierComponents",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.permHom",
+     "usedBy": []
+    }
+   ],
+   "pages": "1-7",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "block": "thm-sec-front-matter-16",
+   "excerpt": {
+    "text": "VL(1) = (-2) p _ 1, where p is the number of components ofL. A more subtle analysis at t = 1 via the Temperley-Lieb-Pimsner-Popa representation gives the next result.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "s0273-0979-1985-15304-2#theorem:7",
    "kind": "theorem",
    "number": "7",
@@ -408,18 +487,37 @@
    {
     "claim": "s0273-0979-1985-15304-2#theorem:14",
     "kind": "theorem",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "14",
     "pages": "1-7",
-    "block": "thm-sec-front-matter-15"
+    "block": "thm-sec-front-matter-15",
+    "lean": [
+     {
+      "name": "QOU.LinkCarrier.sign_genPerm",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierConway/QOU.LinkCarrier.sign_genPerm"
+     }
+    ]
    },
    {
     "claim": "s0273-0979-1985-15304-2#theorem:15",
     "kind": "theorem",
-    "status": "paper-cited",
+    "status": "stated",
     "number": "15",
     "pages": "1-7",
-    "block": "thm-sec-front-matter-16"
+    "block": "thm-sec-front-matter-16",
+    "lean": [
+     {
+      "name": "QOU.SchurWeyl.MarkovTraceAtOne.genPerm",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/HeckeTemperleyLieb.MarkovTraceAtOne/QOU.SchurWeyl.MarkovTraceAtOne.genPerm"
+     },
+     {
+      "name": "QOU.LinkCarrier.permHom",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.LinkCarrierComponents/QOU.LinkCarrier.permHom"
+     }
+    ]
    },
    {
     "claim": "s0273-0979-1985-15304-2#theorem:16",
@@ -495,8 +593,9 @@
    }
   ],
   "tally": {
-   "proved": 5,
-   "paper-cited": 16,
+   "proved": 6,
+   "stated": 1,
+   "paper-cited": 14,
    "none": 4
   },
   "notListed": {},
@@ -506,82 +605,82 @@
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/nuclear-interactions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/observations"
     },
     {
      "path": "folio/quantum-observable-universe/particles-defined",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/particles-defined"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/particles-defined"
     },
     {
      "path": "folio/quantum-observable-universe/stochastic-mechanics",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/stochastic-mechanics"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/stochastic-mechanics"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/appendix-formalisation-notes"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/appendix-formalisation-notes"
     },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/knots-particles-confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/knots-particles-confinement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/QOU/Confinement"
     },
     {
      "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8369309e9b1bc089f56b39c4a82ec4d85345cd7c/folio/quantum-observable-universe/mechanics-of-the-aether"
+     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/mechanics-of-the-aether"
     }
    ]
   }

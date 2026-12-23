@@ -2105,10 +2105,32 @@
    {
     "claim": "cox-little-schenck2011#proposition:4.3.3",
     "kind": "proposition",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "4.3.3",
     "pages": "204-204",
-    "block": "prop-sec-x-81"
+    "block": "prop-sec-x-81",
+    "lean": [
+     {
+      "name": "relativeSectionsBasis",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "finrank_relativeSections_dilate",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "isGlobalSection_iff",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "globalSectionsBasis",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "finrank_globalSections_dilate",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "cox-little-schenck2011#example:",
@@ -3721,7 +3743,8 @@
    }
   ],
   "tally": {
-   "none": 466
+   "ingest-linked": 1,
+   "none": 465
   },
   "notListed": {},
   "citedBy": {

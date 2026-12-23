@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:twist-symmetric-power</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twist-symmetric-power",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twist-symmetric-power",
+  "kind": "proof",
+  "title": "Proof of the twist of a symmetric power",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twist-symmetric-power"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2TwistTensorPower.twist_symmetric_power",
+  "leanVerified": true,
+  "text": "twist-symmetric-power-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-twist-symmetric-power/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:twist-symmetric-power</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-twist-symmetric-power</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:twist-symmetric-power">en/quantum-observable-universe/#prf:twist-symmetric-power</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof of the twist of a symmetric power.</strong> The twist of a tensor power is a braid: up to the twists of the factors it is one full turn of all the strands. A full turn is a product of crossings, so on an object where every crossing acts by <code class="language-math math-inline">u</code> it only remains to count them.</p>
+<p><em>The twist of a tensor power.</em> Let <code class="language-math math-inline">\Delta^2_1 = \mathrm{id}_V</code>, and let <code class="language-math math-inline">\Delta^2_{a+1}</code> be <code class="language-math math-inline">\Delta^2_a \otimes \mathrm{id}_V</code> followed by the monodromy of <code class="language-math math-inline">V^{\otimes a}</code> with <code class="language-math math-inline">V</code>. The balancing axiom <code class="language-math math-inline">\theta_{X \otimes Y} = M_{X,Y} \circ (\theta_X \otimes \theta_Y)</code>, with the monodromy <code class="language-math math-inline">M_{X,Y} = \beta_{Y,X} \circ \beta_{X,Y}</code>, applied to <code class="language-math math-inline">X = V^{\otimes a}</code> and <code class="language-math math-inline">Y = V</code>, gives by induction</p>
+<pre><code class="language-math math-display">\theta_{V^{\otimes a}} = c^{\,a}\, \Delta^2_a .</code></pre>
+<p><em>Counting crossings.</em> The monodromy of <code class="language-math math-inline">V^{\otimes a}</code> with <code class="language-math math-inline">V</code> is the last strand running once around the <code class="language-math math-inline">a</code> others. The hexagon axioms write it as the crossing of the last two strands, then the monodromy of <code class="language-math math-inline">V^{\otimes (a-1)}</code> with <code class="language-math math-inline">V</code> on the remaining ones, then the same crossing again. So it is a product of <code class="language-math math-inline">2a</code> crossings of neighbouring strands, and <code class="language-math math-inline">\Delta^2_a</code> is a product of <code class="language-math math-inline">2\,(1 + 2 + \cdots + (a-1)) = a(a-1)</code> of them.</p>
+<p><em>Item 1.</em> By hypothesis each crossing multiplies <code class="language-math math-inline">\iota</code> by <code class="language-math math-inline">u</code>, so <code class="language-math math-inline">\Delta^2_a \circ \iota = u^{a(a-1)}\, \iota</code>. The twist is natural, so</p>
+<pre><code class="language-math math-display">\iota \circ \theta_Z = \theta_{V^{\otimes a}} \circ \iota = c^{\,a}\, u^{a(a-1)}\, \iota ,</code></pre>
+<p>and <code class="language-math math-inline">\iota</code> can be cancelled because it is a monomorphism.</p>
+<p><em>Item 2.</em> The twist of the unit object is the identity: the monodromy of <code class="language-math math-inline">\mathbf{1}</code> with itself is trivial, so balancing and naturality give <code class="language-math math-inline">\theta_{\mathbf{1}} \circ \theta_{\mathbf{1}} = \theta_{\mathbf{1}}</code>, and <code class="language-math math-inline">\theta_{\mathbf{1}}</code> is invertible. By naturality <code class="language-math math-inline">\eta = \eta \circ \theta_{\mathbf{1}} = \theta_{V \otimes V} \circ \eta</code>, and <code class="language-math math-inline">\theta_{V \otimes V} = c^2 \beta_{V,V}^2</code> gives <code class="language-math math-inline">\eta = c^2 v^2\, \eta</code>. For the Kauffman form,</p>
+<pre><code class="language-math math-display">\beta_{V,V} \circ \eta = u\, \eta - u^{-1}(u^2 + u^{-2})\, \eta = -u^{-3}\, \eta ,</code></pre>
+<p>so <code class="language-math math-inline">c^2 u^{-6}\, \eta = \eta</code>.</p>
+<p><em>Items 3 and 4.</em> These are item 1 with <code class="language-math math-inline">3a + a(a-1) = a(a+2)</code>, and with <code class="language-math math-inline">8a + 2a(a-1) = 2a(a+3)</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/twist-symmetric-power-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/twist-symmetric-power-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:twist-symmetric-power</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the twist of a symmetric power</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-twist-symmetric-power</dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.T2TwistTensorPower.twist_symmetric_power</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>twist-symmetric-power-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

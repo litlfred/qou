@@ -725,7 +725,7 @@
 <a href=#723 id=723 data-nosnippet>723</a>        <span class="comment">// Trivial rep V_(n): dim 1, all sigma act as q.  So
 <a href=#724 id=724 data-nosnippet>724</a>        // chi_(n)(σ_1) = q, chi_(n)(σ_1²) = q², chi_(n)(σ_1⁻¹) = 1/q
 <a href=#725 id=725 data-nosnippet>725</a>        // (since σ·σ⁻¹ = 1 and σ acts as q on the trivial rep).
-<a href=#726 id=726 data-nosnippet>726</a>        </span><span class="kw">let </span>q = <span class="number">1.10998</span>;
+<a href=#726 id=726 data-nosnippet>726</a>        </span><span class="kw">let </span>q = <span class="kw">crate</span>::gram::Q_0;
 <a href=#727 id=727 data-nosnippet>727</a>        <span class="kw">let </span>chi_pos = chi_lambda_braid(<span class="kw-2">&amp;</span>[<span class="number">3</span>], <span class="kw-2">&amp;</span>[(<span class="number">1</span>, <span class="number">1</span>)], q);
 <a href=#728 id=728 data-nosnippet>728</a>        <span class="macro">assert!</span>((chi_pos - q).abs() &lt; <span class="number">1e-10</span>, <span class="string">"chi_(3)(σ₁) = q = {q}; got {chi_pos}"</span>);
 <a href=#729 id=729 data-nosnippet>729</a>        <span class="kw">let </span>chi_neg = chi_lambda_braid(<span class="kw-2">&amp;</span>[<span class="number">3</span>], <span class="kw-2">&amp;</span>[(-<span class="number">1</span>, <span class="number">1</span>)], q);

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["compute_q0","main","vol_figure_eight"],"static":["MASS_RATIO_MU_E","M_E_MEV","M_N_MEV","M_P_MEV"]};
+window.SIDEBAR_ITEMS = {"fn":["main"],"mod":["imp"]};

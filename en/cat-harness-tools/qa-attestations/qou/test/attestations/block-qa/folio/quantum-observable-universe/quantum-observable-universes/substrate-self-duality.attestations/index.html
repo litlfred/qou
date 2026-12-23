@@ -299,6 +299,22 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;substrate-self-duality.lean: theorem selfDual_bimodule ... : selfDual lam h (x * a * y) b = selfDual lam h a (y * b * x); module doc: &#39;The identification of A^* with the rigid dualizing complex is cited&#39;; md: &#39;A → ω_A• quasi-isomorphism in D(A) ... implies a Serre-type duality&#39;.&quot;,
       &quot;notes&quot;: &quot;md headline is the quasi-isomorphism A ≃ ω_A• in D(A), plus Serre-type duality and uniqueness of φ up to central units. Lean ref QOU.FrobeniusSelfDuality.selfDual_bimodule proves only Step 2: a ↦ λ(a·-) (selfDual, a linear iso A ≃ A* from nondegeneracy) satisfies φ(x a y)(b) = φ(a)(y b x) under symmetry; selfDual_nakayama covers the twisted case. Step 1 (A* is the rigid dualizing complex), Serre duality and central-unit uniqueness are cited/unformalised. Proposed fix: point lean.ref at a bundled statement (selfDual as an A-bimodule iso A ≃ A*) and narrow the formal claim in the md to &#39;A ≅ A* as bimodules; A* ≅ ω_A cited [yekutieli-zhang1999]&#39;, or add provedIn for Step 1.&quot;
+    },
+    {
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-23&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-23T03:23:52.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cca3d7650f6ea5d6d462d22b275b0f43fa757066&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a671f1225c42&quot;,
+        &quot;ts&quot;: &quot;7ac3c1b585f7&quot;,
+        &quot;proof_md&quot;: &quot;05ac5ad0fea2&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Pass, by reading; I did not compile it or print axioms (a text search of the two theorem files and MathlibExt/RigidDual at cca3d7650f found no sorry, axiom or native_decide). The five items of aether_self_duality are the five items of the statement, in order, with the same hypotheses (A finite and projective over R, IsFrobenius lam). Omega carries (x f y)(b) = f(y b x), and IsFrobenius is bijectivity of a -&gt; lam(a -) onto it, as the text says. Recomputed: both bimodule identities, multiplicativity of nu, uv = vu = 1 in item 3, centrality in item 4, symmetry of theta(1) in item 5. Remark, not a defect: in Lean the &#39;exactly one&#39; of item 2 is for the conjunction of lam(ab) = lam(b nu a) and the existence of psi. The text claims it for the first condition alone; the proof term shows that (existsUnique_nakayama uses only the first), and it follows because the second is implied by the first.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

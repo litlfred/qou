@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T16:30:00Z",
-  "dcterms:modified": "2026-12-23T11:10:00Z",
+  "dcterms:modified": "2026-12-23T11:32:31Z",
   "dcterms:isPartOf": {
     "@id": "../qou-nt07/",
     "dcterms:identifier": "qou-nt07",
@@ -27,5 +27,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq28--n28-coframe-soldering-of-the-gravity-summand-mathr.md"
   },
-  "dcterms:description": "Open question DR-1109 in the decision log (decisions/records/DR-1109.json): can named choice N28 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Gravity\"). Rests on: N46. Changing or retiring the choice needs the owner's card.\n\n## Status 2026-12-23 (PR #18232, issue #18231, draft)\n\nProved in Lean over any commutative ring, `q` generic (`CompactQuantumMetrics/FourDCalculus/`): the metric and the lift are unique, no strict connection exists, and Heckenberger–Schmüdgen's and Bhowmick–Mukhopadhyay's connections are each unique among all bicovariant left connections (`colin_iff`, `hs_left_existsUnique`, `bm_left_existsUnique`). Row wording for the left-connection part: owner card open.\n\nStill chosen: Heckenberger–Schmüdgen's condition over Bhowmick–Mukhopadhyay's, and the soldering of the curvature in `R_∫`. Still a computation, not a proof: the match with Heckenberger and Schmüdgen's coordinates. Audit: `docs/audits/2026-12-23-n28-levi-civita-formalised.md`."
+  "dcterms:description": "Open question DR-1109 in the decision log (decisions/records/DR-1109.json): can named choice N28 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Gravity\"). Rests on: N46. Changing or retiring the choice needs the owner's card.\n\n## Status 2026-12-23 (PR #18232, issue #18231, draft)\n\nProved in Lean over any commutative ring, `q` generic (`CompactQuantumMetrics/FourDCalculus/`): the metric and the lift are unique, no strict connection exists, and Heckenberger–Schmüdgen's and Bhowmick–Mukhopadhyay's connections are each unique among all bicovariant left connections (`colin_iff`, `hs_left_existsUnique`, `bm_left_existsUnique`). Row updated (owner card 11:31Z).\n\nStill chosen: Heckenberger–Schmüdgen's condition over Bhowmick–Mukhopadhyay's, and the soldering of the curvature in `R_∫`. Still a computation, not a proof: the match with Heckenberger and Schmüdgen's coordinates. Audit: `docs/audits/2026-12-23-n28-levi-civita-formalised.md`."
 }

@@ -22,17 +22,14 @@
   ],
   "label": "ex:rigid-dualizing-brings",
   "kind": "example",
-  "title": "Constructive rigid dualizing complex for Bring's coordinate ring",
+  "title": "The rigid dualizing complex of $\\mathcal{O}_q(\\mathrm{SU}(2))$ in small cases",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
-    "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring"
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2",
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
-  "cites": [
-    "references/woronowicz1988"
-  ],
   "tags": [
-    "brings-surface",
     "dualizing-complex",
     "constructive",
     "hochschild"
@@ -72,22 +69,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-rigid-dualizing-brings</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:rigid-dualizing-brings">en/quantum-observable-universe/#ex:rigid-dualizing-brings</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Example I.3.218</span> <strong>Constructive rigid dualizing complex for Bring's coordinate ring.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-rigid-dualizing-complex">rigid dualizing complex</a> <code class="language-math math-inline">\omega_A^\bullet</code> for Bring's coordinate ring is constructed explicitly as follows.</p>
-<p><strong>Step 1: Identify the algebra.</strong> Set <code class="language-math math-inline">A = \mathcal{O}_q(\mathrm{SU}(2))</code>. As a <code class="language-math math-inline">q</code>-deformation of a <code class="language-math math-inline">3</code>-dimensional Lie group, <code class="language-math math-inline">A</code> is an Artin–Schelter regular algebra of global dimension <code class="language-math math-inline">d = 3</code>.</p>
-<p><strong>Step 2: Compute the dualizing complex.</strong> For Artin–Schelter regular algebras of dimension <code class="language-math math-inline">d</code>, the rigid dualizing complex is a shift of <code class="language-math math-inline">A</code> itself: <code class="language-math math-inline">\omega_A^\bullet \cong A_\sigma[-3]</code>, where <code class="language-math math-inline">A_\sigma</code> denotes <code class="language-math math-inline">A</code> with bimodule structure twisted by the Nakayama automorphism <code class="language-math math-inline">\sigma</code>.</p>
-<p><strong>Step 3: Compute the Nakayama automorphism.</strong> The Nakayama automorphism is determined by the modular element of the Haar state. On the generators:</p>
-<pre><code class="language-math math-display">  \sigma(\alpha) = q^{-2}\alpha, \quad
-  \sigma(\beta) = q^{2}\beta, \quad
-  \sigma(\bar\alpha) = q^{2}\bar\alpha, \quad
-  \sigma(\bar\beta) = q^{-2}\bar\beta.</code></pre>
-<p><strong>Step 4: Verify the rigidifying isomorphism.</strong> The rigid dualizing complex must satisfy <code class="language-math math-inline">\omega_A^\bullet \simeq R\mathrm{Hom}_{A^e}(A, A^e)</code> in <code class="language-math math-inline">D(A^e)</code>. By Van den Bergh's theorem:</p>
-<pre><code class="language-math math-display">  \mathrm{Ext}^i_{A^e}(A, A^e)
-  = \begin{cases}
-    A_\sigma &#x26; \text{if } i = 3, \\
-    0 &#x26; \text{otherwise}.
-  \end{cases}</code></pre>
-<p><strong>Step 5: Van den Bergh duality.</strong> For any finitely generated <code class="language-math math-inline">A</code>-bimodule <code class="language-math math-inline">M</code>, <code class="language-math math-inline">\mathrm{Ext}^i_A(M, \omega_A^\bullet) \cong \mathrm{Tor}_{3-i}^A(M, A_\sigma)^\vee</code>.</p>
-<p>On Bring's <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a>, the dualizing complex encodes the Serre duality of the genus-<code class="language-math math-inline">4</code> curve. The Nakayama automorphism at <code class="language-math math-inline">q = q_{\mathrm{Bring}}</code> acts on the <code class="language-math math-inline">8</code> differentials by scaling with <code class="language-math math-inline">q^{\pm 2}</code>, reflecting the <code class="language-math math-inline">q</code>-deformed Hodge structure. The rigidity condition ensures this complex is intrinsic to Bring's curve.</p>
+<p><span class="fa-block-kind">Example I.3.223</span> <strong>The rigid dualizing complex of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> in small cases.</strong> Let <code class="language-math math-inline">k</code> be a field, <code class="language-math math-inline">q \in k^\times</code> and <code class="language-math math-inline">A = \mathcal{O}_q(\mathrm{SU}(2))</code>. Let <code class="language-math math-inline">\nu</code> be the automorphism <code class="language-math math-inline">(\alpha, \beta, \gamma, \delta) \mapsto (q^2\alpha, \beta, \gamma, q^{-2}\delta)</code>, and let <code class="language-math math-inline">\omega</code> be the bimodule <code class="language-math math-inline">A</code> with right action twisted by <code class="language-math math-inline">\nu^{-1}</code>. The complex <code class="language-math math-inline">\omega[3]</code>, which is <code class="language-math math-inline">\omega</code> in degree <code class="language-math math-inline">-3</code>, is a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-rigid-dualizing-complex">rigid dualizing complex</a> for <code class="language-math math-inline">A</code> by <a href="../../../../../en/quantum-observable-universe/#thm:rigid-dualizing-examples">this theorem</a>. We look at what <a href="../../../../../en/quantum-observable-universe/#thm:rigid-dualizing-oq-su2">the theorem on <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code></a> says in small cases.</p>
+<p><strong>The top group for <code class="language-math math-inline">N = A</code>.</strong> Item 4 of that theorem gives</p>
+<pre><code class="language-math math-display">\mathrm{Ext}^3_{A^e}(A, A) \cong A \big/ \langle\, u\,x - x\,\nu(u) \,\rangle .</code></pre>
+<p>For <code class="language-math math-inline">x = 1</code> and <code class="language-math math-inline">u = \alpha</code> the relation is <code class="language-math math-inline">(1 - q^2)\alpha = 0</code>. So if <code class="language-math math-inline">q^2 \neq 1</code>, the class of <code class="language-math math-inline">\alpha</code> is zero, and the class of <code class="language-math math-inline">\delta</code> is zero for the same reason. For <code class="language-math math-inline">u = \beta</code> and <code class="language-math math-inline">x = \alpha</code> the relation is <code class="language-math math-inline">(1 - q)\beta\alpha = 0</code>, so for <code class="language-math math-inline">q \neq 1</code> the class of <code class="language-math math-inline">\beta\alpha</code> is zero too.</p>
+<p><strong>The commutative case.</strong> For <code class="language-math math-inline">q = 1</code> the algebra is the coordinate ring of <code class="language-math math-inline">\mathrm{SL}_2</code> and <code class="language-math math-inline">\nu</code> is the identity. Then <code class="language-math math-inline">\omega = A</code> with its usual bimodule structure and <code class="language-math math-inline">\omega[3] = A[3]</code>. This agrees with geometry: <code class="language-math math-inline">\mathrm{SL}_2</code> is a smooth variety of dimension <code class="language-math math-inline">3</code>, and a left-invariant volume form trivializes its canonical bundle. In this case <code class="language-math math-inline">\mathrm{Ext}^3_{A^e}(A, A) = A</code>.</p>
+<p><strong>Twist and inverse.</strong> The bimodule in item 3 of that theorem is <code class="language-math math-inline">\mathrm{Ext}^3_{A^e}(A, A^e) = A</code> with the action <code class="language-math math-inline">v \cdot x \cdot u = v\,x\,\nu(u)</code>. It is twisted by <code class="language-math math-inline">\nu</code>, and <code class="language-math math-inline">\omega</code> is twisted by <code class="language-math math-inline">\nu^{-1}</code>. So <code class="language-math math-inline">R\mathrm{Hom}_{A^e}(A, A^e)</code> is the inverse of <code class="language-math math-inline">\omega[3]</code> for the tensor product over <code class="language-math math-inline">A</code>, and the bimodules of the two are isomorphic only when <code class="language-math math-inline">\nu^2</code> is an inner automorphism.</p>
 </div>
 <div class="fa-block fa-block-example" markdown="1">
 
@@ -97,11 +84,10 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>ex:rigid-dualizing-brings</dd>
 <dt>kind</dt><dd>example</dd>
-<dt>title</dt><dd>Constructive rigid dualizing complex for Bring's coordinate ring</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex</li><li>papers/quantum-observable-universe/blocks/def-brings-coordinate-ring</li></ul></dd>
+<dt>title</dt><dd>The rigid dualizing complex of $\mathcal{O}_q(\mathrm{SU}(2))$ in small cases</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex</li><li>papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2</li><li>papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex</dd>
-<dt>cites</dt><dd>references/woronowicz1988</dd>
-<dt>tags</dt><dd><ul><li>brings-surface</li><li>dualizing-complex</li><li>constructive</li><li>hochschild</li></ul></dd>
+<dt>tags</dt><dd><ul><li>dualizing-complex</li><li>constructive</li><li>hochschild</li></ul></dd>
 <dt>text</dt><dd>rigid-dualizing-brings.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

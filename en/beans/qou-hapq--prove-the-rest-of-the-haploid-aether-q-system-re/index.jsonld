@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-hapq--prove-the-rest-of-the-haploid-aether-q-system-re",
   "dcterms:title": "Prove the rest of the haploid aether Q-system result (prop:haploid-aether-q-system)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-22T23:55:00Z",
-  "dcterms:modified": "2026-12-22T23:55:00Z",
+  "dcterms:modified": "2026-12-23T11:47:25Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hapq--prove-the-rest-of-the-haploid-aether-q-system-re.md"
   },
-  "dcterms:description": "qou-t3wz was closed while part of the result stayed cited. This bean holds that part.\n\nOwner direction, 2026-12-22 22:52Z, verbatim: \"There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories\"; and 21:59Z: \"No exceptions. Do everything as general as possible\".\n\n## Missing\nMissing: the converse of Carpi-Gaudio-Giorgetti-Hillier Theorem 3.2, standardness, and Rep SU_q(2) as an instance.\n\n## Done when\nThe block's statement is a Lean theorem with no cited step, no named hypothesis for it and standard axioms only, stated as generally as it holds.\n\nAssigned: Fix the unit behind the linear spectral measure.\n\nRegister: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread \"Prove all temporarily approved results\", session_01Qmmkt7CddvgCYLFbNcztr4."
+  "dcterms:description": "qou-t3wz was closed while part of the result stayed cited. This bean holds that part.\n\nOwner direction, 2026-12-22 22:52Z, verbatim: \"There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories\"; and 21:59Z: \"No exceptions. Do everything as general as possible\".\n\n## Missing\nMissing: the converse of Carpi-Gaudio-Giorgetti-Hillier Theorem 3.2, standardness, and Rep SU_q(2) as an instance.\n\n## Done when\nThe block's statement is a Lean theorem with no cited step, no named hypothesis for it and standard axioms only, stated as generally as it holds.\n\nAssigned: Fix the unit behind the linear spectral measure.\n\nRegister: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread \"Prove all temporarily approved results\", session_01Qmmkt7CddvgCYLFbNcztr4.\n\n## 2026-12-23 nothing left to prove; close when PR #18208 merges\nChecked on main at 1fbf694220 by thread \"Clear stalled milestone items, part 1\", with the holder's answer: the converse of Carpi-Gaudio-Giorgetti-Hillier Theorem 3.2 is on main (haploid_isFrobenius_iff_isQSystem, QOU/Transcendental/OperatorAlgebra/HaploidQSystemIff.lean, both directions). Holder reports standardness merged in #18109 and the Rep SU_q(2) instance in #18108. The block is marked proved in #18208, which the owner approved and which is open with the merge steward.\n\n2026-12-23: PR #18208 merged to main; nothing is left here. Closed by thread \"Clear stalled milestone items, part 1\", https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE"
 }

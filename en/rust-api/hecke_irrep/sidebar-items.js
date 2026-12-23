@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["apply_crossing_to_vec","apply_knot_to_vec","compute_q0","garside_crossings","garside_trace","garside_trace_pair","garside_vec_action","generate_syt","knot_braid","knot_eigenvector_min","main","seminormal_entry","syt_content","syt_swap","vol_figure_eight"],"static":["MASS_RATIO_MU_E","M_E_MEV"]};
+window.SIDEBAR_ITEMS = {"fn":["main"],"mod":["imp"]};
