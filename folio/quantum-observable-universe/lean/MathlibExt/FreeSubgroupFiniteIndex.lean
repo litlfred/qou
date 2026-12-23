@@ -17,10 +17,10 @@ universe u
 /-- The free group on one generator is `ℤ`. -/
 def FreeGroup.punitMulEquiv : FreeGroup PUnit.{u + 1} ≃* Multiplicative ℤ :=
   MonoidHom.toMulEquiv (FreeGroup.lift fun _ => Multiplicative.ofAdd 1)
-    (zpowersHom _ (FreeGroup.of PUnit.unit))
+    (zpowersHom (FreeGroup PUnit.{u + 1}) (FreeGroup.of PUnit.unit))
     (FreeGroup.ext_hom _ _ fun _ => by
       rw [MonoidHom.comp_apply, FreeGroup.lift_apply_of]
-      exact zpow_one _)
+      exact zpow_one (FreeGroup.of PUnit.unit))
     (MonoidHom.ext_mint (by
       rw [MonoidHom.comp_apply, zpowersHom_apply, toAdd_ofAdd, zpow_one, FreeGroup.lift_apply_of]
       rfl))
@@ -48,8 +48,9 @@ theorem exists_free_finiteIndex (B : Type u) [CommGroup B] [Group.FG B] :
       exact congrArg Prod.snd (e.apply_symm_apply (Multiplicative.toAdd (v x), 0))
     · refine ⟨v.symm (Multiplicative.ofAdd (e (Additive.ofMul b)).1), ?_⟩
       refine (congrArg i₁ (v.apply_symm_apply _)).trans ?_
-      refine (congrArg e.symm (Prod.ext rfl ?_)).trans (e.symm_apply_apply (Additive.ofMul b))
-      exact (show (e (Additive.ofMul b)).2 = 0 from hb).symm
+      have h : ((e (Additive.ofMul b)).1, (0 : D)) = e (Additive.ofMul b) :=
+        Prod.ext rfl (show (e (Additive.ofMul b)).2 = 0 from hb).symm
+      exact (congrArg e.symm h).trans (e.symm_apply_apply (Additive.ofMul b))
   refine ⟨r, i₁.comp v.toMonoidHom, hi.comp v.injective, hr ▸ ?_⟩
   exact inferInstanceAs q.ker.FiniteIndex
 

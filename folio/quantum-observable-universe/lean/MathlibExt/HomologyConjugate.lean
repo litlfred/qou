@@ -1,4 +1,5 @@
 import MathlibExt.GroupHomologyNormal
+import MathlibExt.HomologicalStability
 import MathlibExt.PrimitiveHomologyUnion
 
 /-!
@@ -8,6 +9,10 @@ import MathlibExt.PrimitiveHomologyUnion
 `G` there is `h ∈ H` with `F'(s) = h F(s) h⁻¹` for all `s ∈ S`. Then `F` and `F'` induce the same map on
 `H_n(-; k)`, for every commutative ring `k` and every `n`. For every class comes from a finitely generated
 subgroup, and conjugation acts trivially on homology.
+
+`KTheory.homologyMap_subtype_bijective`: let `S` be a normal subgroup of finite index in `G`, invertible in `k`,
+such that conjugation by an element of `G` agrees on every finite subset of `S` with conjugation by an element
+of `S`. Then `S` and `G` have the same homology.
 -/
 
 set_option autoImplicit false
@@ -51,5 +56,18 @@ theorem homologyMap_eq_of_conj (F F' : G →* H)
       ((MulAut.conj h).toMonoidHom.comp F).comp (Subgroup.closure S.1).subtype :=
     MonoidHom.ext fun g => MonoidHom.eqOn_closure (f := F') (g := (MulAut.conj h).toMonoidHom.comp F) H g.2
   rw [← homologyMap_comp, e, homologyMap_comp, homologyMap_comp, homologyMap_conj]
+
+/-- **A normal subgroup of finite index on which `G` acts by locally inner automorphisms.** -/
+theorem homologyMap_subtype_bijective (S : Subgroup G) [S.Normal] [S.FiniteIndex] (h : IsUnit (S.index : k))
+    (hS : ∀ (g : G) (T : Set S), T.Finite → ∃ s : S, ∀ t ∈ T, g * t * g⁻¹ = (s * t * s⁻¹ : S)) (n : ℕ) :
+    Function.Bijective (homologyMap k S.subtype n) := by
+  have : DecidableEq G := Classical.decEq G
+  refine ⟨LinearMap.ker_eq_bot.mp ?_, groupHomology.corestrict_surjective S (Rep.trivial k G k) h n⟩
+  refine (groupHomology.ker_corestrict S (Rep.trivial k G k) h n).trans ?_
+  refine (Submodule.span_eq_bot).mpr ?_
+  rintro _ ⟨g, y, rfl⟩
+  have e := homologyMap_eq_of_conj k (MonoidHom.id S) (MulAut.conjNormal g : MulAut S).toMonoidHom
+    (fun T hT => (hS g T hT).imp fun s hs t ht => Subtype.ext (hs t ht)) n
+  exact sub_eq_zero.mpr ((LinearMap.congr_fun e y).trans (homologyMap_id k n y))
 
 end KTheory

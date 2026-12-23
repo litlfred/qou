@@ -1,5 +1,6 @@
-import MathlibExt.AlgebraicKOne
+import MathlibExt.AlgebraicKOneLocal
 import Mathlib.Data.Fintype.Prod
+import Mathlib.GroupTheory.NoncommPiCoprod
 
 /-!
 # Matrices in a block of indices
@@ -297,5 +298,125 @@ theorem exists_elementary_conj {ι : Type*} [Finite ι] {e e' : ι → ℕ → �
   have h₂ := (H (i, ⟨a, Finset.mem_range.mp ha⟩) (e i b) (c a b)).1
   have h₃ := (H (i, ⟨b, Finset.mem_range.mp hb⟩) (e' i a) (c a b)).2
   exact (congrArg (· * _) h₂).trans h₃
+
+/-! ## Block sums in `GL(R)` -/
+
+/-- A finite set in `GL(R)` lies in some `GL_N(R)`. -/
+theorem exists_levelGL_of_finite {T : Set (stableGL R)} (hT : T.Finite) :
+    ∃ N, ∀ t ∈ T, (t : (StableEnd R)ˣ) ∈ levelGL R N := by
+  induction T, hT using Set.Finite.induction_on with
+  | empty => exact ⟨0, fun _ h => h.elim⟩
+  | @insert t T _ _ ih =>
+    obtain ⟨N, hN⟩ := ih
+    obtain ⟨M, hM⟩ := mem_stableGL.mp t.2
+    refine ⟨max M N, ?_⟩
+    rintro s (rfl | hs)
+    · exact levelGL_mono R (le_max_left _ _) hM
+    · exact levelGL_mono R (le_max_right _ _) (hN s hs)
+
+/-- `GL(R) → GL(R)`: a matrix in the block `e`. -/
+noncomputable def pushGL {e : ℕ → ℕ} (he : Function.Injective e) : stableGL R →* stableGL R :=
+  ((pushUnits he).comp (stableGL R).subtype).codRestrict _ fun g => pushUnits_mem_stableGL he g.2
+
+theorem pushGL_id (g : stableGL R) : pushGL Function.injective_id g = g :=
+  Subtype.ext (Units.ext (by
+    change push Function.injective_id ((g : (StableEnd R)ˣ) : StableEnd R) = _
+    have h₁ : blockIn R id = 1 := LinearMap.ext fun v => Finsupp.mapDomain_id
+    have h₂ : blockOut R id Function.injective_id = 1 := LinearMap.ext fun v => Finsupp.ext fun i => rfl
+    rw [push_apply, h₁, h₂, one_mul, mul_one, add_sub_cancel]))
+
+section BlockSum
+
+variable {ι : Type*} [Fintype ι] {e : ι → ℕ → ℕ} (he : Function.Injective fun x : ι × ℕ => e x.1 x.2)
+
+include he in
+omit [Fintype ι] in
+theorem injective_block (i : ι) : Function.Injective (e i) := fun a b h =>
+  congrArg (fun x : ι × ℕ => x.2) (@he (i, a) (i, b) h)
+
+include he in
+omit [Fintype ι] in
+theorem commute_block {i j : ι} (hij : i ≠ j) (x y : stableGL R) :
+    Commute (pushGL (injective_block he i) x) (pushGL (injective_block he j) y) :=
+  Subtype.ext (Units.ext (push_commute (injective_block he i) (injective_block he j)
+    (fun a b h => hij (congrArg (fun x : ι × ℕ => x.1) (@he (i, a) (j, b) h))) _ _))
+
+variable (R) in
+/-- **The block sum** of a finite family of matrices: the matrix `g i` in the block `e (i, ·)`. -/
+noncomputable def blockSum : (ι → stableGL R) →* stableGL R :=
+  MonoidHom.noncommPiCoprod (fun i => pushGL (injective_block he i)) fun _ _ hij => commute_block he hij
+
+theorem blockSum_mulSingle [DecidableEq ι] (i : ι) (g : stableGL R) :
+    blockSum R he (Pi.mulSingle i g) = pushGL (injective_block he i) g :=
+  MonoidHom.noncommPiCoprod_mulSingle (fun i => pushGL (injective_block he i))
+    (hcomm := fun _ _ hij => commute_block he hij) i g
+
+/-- **Two block sums are conjugate on every finite set, by an elementary matrix.** -/
+theorem exists_blockSum_conj {e' : ι → ℕ → ℕ} (he' : Function.Injective fun x : ι × ℕ => e' x.1 x.2)
+    {T : Set (ι → stableGL R)} (hT : T.Finite) :
+    ∃ h ∈ (elementary R).subgroupOf (stableGL R), ∀ t ∈ T, blockSum R he' t = h * blockSum R he t * h⁻¹ := by
+  have : DecidableEq ι := Classical.decEq ι
+  obtain ⟨N, hN⟩ := exists_levelGL_of_finite (R := R)
+    (Set.finite_iUnion fun i : ι => hT.image fun t => t i)
+  obtain ⟨h, h₁, H⟩ := exists_elementary_conj (R := R) (e := e) (e' := e') he he' (injective_block he)
+    (injective_block he') N
+  let h' : stableGL R := ⟨h, elementary_le_stableGL h₁⟩
+  refine ⟨h', h₁, fun t ht => ?_⟩
+  have key : ∀ i, pushGL (injective_block he' i) (t i) =
+      (MulAut.conj h').toMonoidHom (pushGL (injective_block he i) (t i)) := fun i =>
+    Subtype.ext (H i _ (hN (t i) (Set.mem_iUnion.mpr ⟨i, t, ht, rfl⟩))).symm
+  exact (Finset.noncommProd_congr rfl (fun i _ => key i)
+    (fun _ _ _ _ hij => commute_block he' hij _ _)).trans
+    (Finset.map_noncommProd Finset.univ (fun i => pushGL (injective_block he i) (t i))
+      (fun _ _ _ _ hij => commute_block he hij _ _) (MulAut.conj h').toMonoidHom).symm
+
+end BlockSum
+
+/-- A matrix in the block `e` is conjugate to the matrix, uniformly on every finite set, by an elementary
+matrix. -/
+theorem exists_pushGL_conj {e : ℕ → ℕ} (he : Function.Injective e) {T : Set (stableGL R)} (hT : T.Finite) :
+    ∃ h ∈ (elementary R).subgroupOf (stableGL R), ∀ t ∈ T, t = h * pushGL he t * h⁻¹ := by
+  obtain ⟨N, hN⟩ := exists_levelGL_of_finite hT
+  obtain ⟨h, h₁, H⟩ := exists_elementary_conj (R := R) (ι := Unit) (e := fun _ => e) (e' := fun _ => id)
+    (fun x y h => Prod.ext rfl (he h)) (fun x y h => Prod.ext rfl h) (fun _ => he)
+    (fun _ => Function.injective_id) N
+  refine ⟨⟨h, elementary_le_stableGL h₁⟩, h₁, fun t ht => ?_⟩
+  exact (pushGL_id t).symm.trans (Subtype.ext (H () _ (hN t ht)).symm)
+
+/-- Moving a matrix to a block does not change its class in `K₁(R)`. -/
+theorem kOneMk_pushGL {e : ℕ → ℕ} (he : Function.Injective e) (g : stableGL R) :
+    kOneMk (pushGL he g) = kOneMk g := by
+  obtain ⟨h, hh, H⟩ := exists_pushGL_conj he (Set.finite_singleton g)
+  have e₁ : kOneMk (R := R) h = 1 := kOneMk_eq_one.mpr hh
+  refine Eq.trans ?_ (congrArg (kOneMk (R := R)) (H g rfl)).symm
+  rw [map_mul, map_mul, map_inv, e₁, one_mul, inv_one, mul_one]
+
+/-- **Conjugation by an element of `GL(R)` agrees on every finite set with conjugation by an elementary
+matrix.** -/
+theorem exists_elementary_conj_eq (g : stableGL R) {T : Set (stableGL R)} (hT : T.Finite) :
+    ∃ s ∈ (elementary R).subgroupOf (stableGL R), (∀ t ∈ T, g * t * g⁻¹ = s * t * s⁻¹) := by
+  have h₀ : Function.Injective fun a : ℕ => 2 * a := fun a b h => by
+    have h : 2 * a = 2 * b := h
+    omega
+  have h₁ : Function.Injective fun a : ℕ => 2 * a + 1 := fun a b h => by
+    have h : 2 * a + 1 = 2 * b + 1 := h
+    omega
+  obtain ⟨h, hh, H⟩ := exists_pushGL_conj h₀ hT
+  let u : stableGL R := h * pushGL h₁ g * h⁻¹
+  have hu : g * u⁻¹ ∈ (elementary R).subgroupOf (stableGL R) := by
+    refine Subgroup.mem_subgroupOf.mpr ((kOneMk_eq_one (R := R)).mp ?_)
+    have e₁ : kOneMk (R := R) h = 1 := kOneMk_eq_one.mpr hh
+    have e₂ := kOneMk_pushGL h₁ g
+    rw [map_mul, map_inv, map_mul, map_mul, map_inv, e₁, e₂, one_mul, inv_one, mul_one, mul_inv_cancel]
+  refine ⟨g * u⁻¹, hu, fun t ht => ?_⟩
+  have c : Commute u t := by
+    rw [H t ht]
+    refine Commute.map (f := (MulAut.conj h).toMonoidHom) (?_ : Commute (pushGL h₁ g) (pushGL h₀ t))
+    exact Subtype.ext (Units.ext (push_commute h₁ h₀ (fun a b h => by
+      have h : 2 * a + 1 = 2 * b := h
+      omega) _ _))
+  have c' : u⁻¹ * t * u = t := by rw [c.inv_left.eq, inv_mul_cancel_right]
+  calc g * t * g⁻¹ = g * (u⁻¹ * t * u) * g⁻¹ := by rw [c']
+    _ = g * u⁻¹ * t * (g * u⁻¹)⁻¹ := by simp only [mul_inv_rev, inv_inv, mul_assoc]
 
 end KTheory

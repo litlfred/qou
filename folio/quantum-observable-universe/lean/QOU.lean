@@ -904,6 +904,15 @@ import MathlibExt.KanComplex.PrincipalComparison
 import MathlibExt.KanComplex.PrincipalHomology
 import MathlibExt.KanComplex.Prism
 import MathlibExt.KanComplex.RationalWhitehead
+import MathlibExt.SimplicialModuleHomology
+import MathlibExt.KanComplex.GroupExtension
+import MathlibExt.HomologyConjugate
+import MathlibExt.GroupExtensionHomology
+import MathlibExt.BlockEmbedding
+import MathlibExt.PrimitiveProduct
+import MathlibExt.PrimitiveExtension
+import MathlibExt.FreeSubgroupFiniteIndex
+import MathlibExt.PrimitiveElementary
 import MathlibExt.KanComplex.SimplicialGroup
 import MathlibExt.PairPartitionWeight
 import MathlibExt.PairPatternWords
