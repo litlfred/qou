@@ -2,14 +2,14 @@
 # qou-a3l1
 $schema: bean/1.0.0
 title: '[TOOLS T5] Wrap the 170 content-wired producers as Tool nodes (downstream = witness)'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:42Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-23T03:45:45Z
 parent: qou-k3er
 ---
 
@@ -101,3 +101,6 @@ Correction: only the regeneration landed. The coverage check (every content-wire
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-23 — claimed (thread "Clear the stabilization platform chores")
+Stale again on main. Doing the qou side: refresh, coverage check, producer-to-witness edge check.
