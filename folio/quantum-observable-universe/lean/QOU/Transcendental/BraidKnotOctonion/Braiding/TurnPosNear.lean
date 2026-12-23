@@ -36,7 +36,7 @@ variable {σ : Shape}
 
 /-- **Positive turns persist** under small moves of the vertices. -/
 theorem eventually_turn_pos (W : σ.Slot → Fin 3 → ℝ) :
-    ∀ᶠ W' in 𝓝 W, ∀ e, 0 < turn (W e) (W (nx e)) → 0 < turn (W' e) (W' (nx e)) := by
+    ∀ᶠ W' in nhds W, ∀ e, 0 < turn (W e) (W (nx e)) → 0 < turn (W' e) (W' (nx e)) := by
   refine eventually_all.2 fun e => ?_
   by_cases h : 0 < turn (W e) (W (nx e))
   · have hc : Continuous fun W' : σ.Slot → Fin 3 → ℝ => turn (W' e) (W' (nx e)) := by

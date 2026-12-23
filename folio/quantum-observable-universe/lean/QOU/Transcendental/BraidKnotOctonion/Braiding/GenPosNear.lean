@@ -42,7 +42,7 @@ variable {σ : Shape} {W : σ.Slot → R3}
 
 /-- **General position nearby, with no edge of turn zero.** -/
 theorem exists_genPos_near (hW : Simple ℝ W) :
-    ∀ U ∈ 𝓝 W, ∃ W' ∈ U, ∃ h' : Simple ℝ W', DeltaEquiv (link ℝ W hW) (link ℝ W' h') ∧
+    ∀ U ∈ nhds W, ∃ W' ∈ U, ∃ h' : Simple ℝ W', DeltaEquiv (link ℝ W hW) (link ℝ W' h') ∧
       GenPos W' univ ∧ ∀ e, turn (W' e) (W' (nx e)) ≠ 0 := by
   intro U hU
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hU
