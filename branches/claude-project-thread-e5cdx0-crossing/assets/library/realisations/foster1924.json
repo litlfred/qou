@@ -1,0 +1,91 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "foster1924",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "foster1924#theorem:1",
+   "kind": "theorem",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Transcendental.Electrical.foster_reactance",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical/FosterReactance.lean",
+      "line": 45
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.Electrical.FosterReactance",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Electrical.FosterReactance/QOU.Transcendental.Electrical.foster_reactance",
+     "description": {
+      "layer": "L2",
+      "text": "**Foster's reactance theorem.** Let a finite network of capacitances `Cap.c` and reciprocal\ninductances `Ind.c` be connected, and let `a ≠ b`. There is a reactance function `D`, that is\n`D.X ω = A ω - B/ω + ∑_{p ∈ P} ρ_p ω/(p² - ω²)` with `A, B ≥ 0` and `ρ_p > 0`, such that:\n\n1. for `ω ≠ 0`, a unit current from `a` to `b` can be driven exactly when `ω` is not a pole, and the\n   voltage is then `i · D.X ω`, so the impedance is purely reactive;\n2. `D.X` has a positive derivative at every `ω` that is not a pole, so its zeros are simple;\n3. at every pole `p`, `(ω - p) D.X ω` has a negative limit, so the poles are simple;\n4. between two consecutive poles in `ω ≥ 0` there is exactly one zero;\n5. between two zeros there is a pole;\n6. `0` is a pole or a zero."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Foster's Reactance Theorem (interlaced resonance poles/zeros and dX/domega > 0)",
+   "pages": "259-261",
+   "section": "Foster's Reactance Theorem (interlaced resonance poles/zeros and dX/domega > 0)",
+   "block": "thm-cited-01",
+   "excerpt": {
+    "text": "The driving-point impedance of any finite lossless network of inductances and capacitances is purely reactive Z = i X(omega) with rational X(omega) having simple, strictly alternating zeros and poles along omega >= 0 and strict positive slope dX/domega > 0 at every non-singular frequency.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "foster1924#theorem:1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1",
+    "pages": "259-261",
+    "block": "thm-cited-01",
+    "lean": [
+     {
+      "name": "QOU.Transcendental.Electrical.foster_reactance",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.Electrical.FosterReactance/QOU.Transcendental.Electrical.foster_reactance"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7ecb0a2c69bb9228f59b629dbf7e6c09f82b354b/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7ecb0a2c69bb9228f59b629dbf7e6c09f82b354b/folio/quantum-observable-universe/lean/ToricConicOpt"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "A reactance theorem",
+  "reference": "foster1924",
+  "authors": [
+   "Ronald M. Foster"
+  ],
+  "issued": "1924",
+  "container": "Bell System Technical Journal",
+  "url": "https://archive.org/details/bstj3-2-259"
+ }
+}
