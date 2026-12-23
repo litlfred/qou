@@ -99,13 +99,12 @@ from codata_2022_source import (  # noqa: E402
     M_E_MEV, Q_BETA_MEV_AME, Q_BETA_MEV_AME_ERR,
 )
 
-set_compute_dps(60)
-
 _ORD = os.path.join(ROOT, "computations", "qbeta",
                     "qbeta_option_e_order_dof_range_probe.py")
 _spec = importlib.util.spec_from_file_location("_ord", _ORD)
 _ord = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_ord)
+set_compute_dps(max(70, mp.mp.dps))
 
 Q0 = _ord.Q0
 H0 = _ord.H0

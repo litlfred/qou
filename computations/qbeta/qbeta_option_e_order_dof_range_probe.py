@@ -104,13 +104,12 @@ from codata_2022_source import (  # noqa: E402
     M_E_MEV, Q_BETA_MEV_AME, Q_BETA_MEV_AME_ERR as Q_BETA_ERR,
 )
 
-set_compute_dps(60)
-
 _CEN = os.path.join(ROOT, "computations", "qbeta",
                     "qbeta_delta_candidate_census_probe.py")
 _spec = importlib.util.spec_from_file_location("_census", _CEN)
 _census = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_census)
+set_compute_dps(max(70, mp.mp.dps))
 
 Q0 = Q_MP
 H0 = Q0 - 1 / Q0
