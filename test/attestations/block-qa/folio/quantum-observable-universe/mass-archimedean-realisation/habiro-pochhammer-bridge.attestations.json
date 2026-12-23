@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/habiro-pochhammer-bridge",
-    "path": "folio/quantum-observable-universe/mass-theory/habiro-pochhammer-bridge"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/habiro-pochhammer-bridge",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/habiro-pochhammer-bridge"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
