@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-23T09:06:00Z
+updated_at: 2026-12-23T10:00:00Z
 parent: qou-xip2
 ---
 
@@ -64,3 +64,5 @@ Four GitHub issues on precision gates and the CODATA-2022 pin; overlaps the prot
 - **2026-12-23T08:23:00Z (antigravity swarm):** Gate-Greening Batch 3 Ready PR **`#18153`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-green-q0-anchor-and-never-raises-2026-12-23`, head `3224073fc8e5`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 202 open PRs): turned **`never_raises_dps_audit.py --strict` EXIT 0 GREEN** (`1 -> 0` NEW via `gram_h3_det_factorization.py`), confirmed **`mpf_import_time_dps_audit.py --strict` EXIT 0 GREEN**, and drained **`q0_anchor_ratchet.py --strict` `26 -> 20` NEW** (`19` once `#18091` merges) across 6 fast producers (with `#18023` already MERGED onto `origin/main`!).
 
 - **2026-12-23T09:06:00Z (antigravity swarm):** Gate-Greening Batch 4 Ready PR **`#18167`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-q0-anchor-certifiers-batch4-2026-12-23`, head `7b96af3edce9`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 166 open PRs): stamped `q0Anchor = "independent"` across 3 exact-rational certifiers (`r1_dirac_coulomb.py` sped up `>180s -> 96s` via exact geometric-sum closed form + rational `poly_x`, `hecke_mirror_probe.py`, `certify_c1.py`), 3/3 100% bit-for-bit identical, driving `q0_anchor_ratchet` NEW to `16` combined with `#18091` + `#18153`.
+
+- **2026-12-23T10:00:00Z (antigravity swarm):** Gate-Greening Batch 5 Ready PR **`#18215`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-q0-anchor-certifiers-batch5-2026-12-23`, head `c0b28a5d0af1`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 182 open PRs): **15-20x exact speedup on `certified_logint.py`** (100% bit-for-bit identical `2^-400` outward rounding) unlocking `certify_c5_darwin.py` (`>20m -> 262s`) & `certify_c5_expect.py` (`>40m -> 167s`) both stamped `q0Anchor = "independent"` (bit-for-bit identical), driving `q0_anchor_ratchet` NEW to `14` combined with `#18091`, `#18153`, `#18167`.

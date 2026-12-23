@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-12-23T09:59:00Z
+updated_at: 2026-12-23T10:00:00Z
 parent: qou-9nnz
 ---
 
@@ -178,3 +178,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 - **2026-12-23T09:00:00Z (antigravity swarm):** Batch 13 Ready PR **`#18165`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch13-mz-subfolders-2026-12-23`, head `ce3256687`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 166 open PRs): **12/12 ordinary-scalar witnesses cleared to `0` raw float64 fields (`-59` fields)**, exhausting 100% of fast/moderate (`<=45s`) clean `f64_into_mpmath_audit`-free open-PR-free scalar producers across `probes/[m-z]*`, root `[m-z]*.py`, and non-`qbeta`/non-`probes` subfolders.
 
 - **2026-12-23T09:59:00Z (antigravity swarm):** Batch 15 Ready PR **`#18214`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch15-moderate-mz-2026-12-23`, head `e7e6538d5`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 181 open PRs): **7/7 moderate/unblocked `[m-z]` & subfolder scalar witnesses cleared to `0` raw float64 fields (`-68` fields)** (`wlambda_covariance_epic_phase3` `25->0`, `whitehead_saddle` `16->0`, `xq_habiro_element_search_probe` `7->0`, `meson_em_residual_alpha_em` `6->0` removing catastrophic f64 cancellation, `quintic_zeta5_monodromy_phase` `6->0`, `bring_polarized_epstein_determinant_probe` `6->0`, `alpha_em_b3_conformal_inheritance_probe` `2->0`). Exhausts all `<=120s` clean scalar producers in `[m-z]`/subfolders.
+
+- **2026-12-23T10:00:00Z (antigravity swarm):** Batch 14 Ready PR **`#18213`** (`Refs #17930`, branch `antigravity/sa14-raw-float64-payload-batch14-moderate-al-qbeta-2026-12-23`, head `d0fa157bce7b`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 182 open PRs): **11/11 moderate `[a-l]` & `qbeta/` scalar witnesses cleared to `0` raw float64 fields (`-163` fields)** (`clambda-shape-invariant-probe` `55->0`, `charge-symmetry-bond-probe` `23->0`, `qbeta-ck-truncation-order-analysis` `16->0`, `binding-log-scale-investigation` `14->0`, `qbeta-ohtsuki-kappa-tower-kashaev-cumulant-validation` `13->0`, `h2s-bring-residual-mixing` `12->0`, `binding-log-free-energy` `8->0`, `h2s-bring-zeta5-chiral-residue` `8->0`, `lever1-saddle-action-jet-residue` `6->0`, `bring-trefoil-cinquefoil-channel` `6->0`, `qbeta-eigenphase-taylor-in-u` `2->0`).
