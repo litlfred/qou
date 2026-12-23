@@ -2,7 +2,7 @@
 # qou-w8mt
 $schema: bean/1.0.0
 title: 'Prove the Markov-trace weight results instead of citing them'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -18,3 +18,7 @@ Blocks: prop:y-lambda-closed-form-wenzl-bridge, prop:macdonald-hook-telescope, p
 
 ## Done when
 The four blocks on main have lean.ref at the general theorems and their written proofs cite nothing that is proved.
+
+## 2026-12-23, done
+
+Merged in https://github.com/litlfred/qou/pull/18057 (decision DR-2093). The commutative-ring version of the pole order is https://github.com/litlfred/qou/pull/18102.
