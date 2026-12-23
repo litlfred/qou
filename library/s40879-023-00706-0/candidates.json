@@ -836,15 +836,15 @@
    "block_id": "prop-sec-019-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-019-01",
    "claim_id": "s40879-023-00706-0#proposition:5.6",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentOrbits.lean:tritangent_planes",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentPlanes.lean:isTritangent_planeOne",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentPlanes.lean:isTritangent_planeTwo"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved: both families of planes are tritangent, with their points of contact; all three are Weierstrass points for the first family and exactly one for the second; there are 60 planes in each family, all different. Not proved: that there are no other tritangent planes.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
@@ -867,15 +867,13 @@
    "block_id": "cor-sec-019-02",
    "block_iri": "library/s40879-023-00706-0/blocks/cor-sec-019-02",
    "claim_id": "s40879-023-00706-0#corollary:5.7",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentOrbits.lean:tritangent_planes"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved: S5 has orbits of 20, 20, 20 and 60 elements on the 120 tritangent planes of Proposition 5.6. Not proved: that the odd theta characteristics correspond to these planes.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",
