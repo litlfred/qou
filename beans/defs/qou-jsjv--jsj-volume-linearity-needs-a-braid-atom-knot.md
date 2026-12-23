@@ -32,3 +32,8 @@ What the branch-link wording adds (def:atom-word already defines branch links):
 So the headline equation holds for the uniform mean over branches (in simplicial volume, which equals hyperbolic volume when the summands are hyperbolic). It holds for a single branch only when branch choices are uniform per species. The wording "decomposes into exactly Z proton and N neutron hyperbolic pieces" is not literally right: there are also Z+N−1 composing spaces of volume 0, and a block closure need not be hyperbolic.
 
 Owner card (CKM thread): restate the volume claim as a proposition about the branch mean (cited Gromov/Soma, with a short Lean lemma for the mean), or keep it open. No content changed yet.
+
+
+## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
+The Lean lemma for the branch mean is written (`BranchMeanAdditive.branch_mean_two_species`). Additivity of the volume over blocks is its hypothesis (Gromov, Soma, cited). The restatement of the claim is still the owner's decision.
+Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (no PR yet: needs the owner's OK). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.
