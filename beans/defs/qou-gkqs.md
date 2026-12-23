@@ -1,7 +1,7 @@
 ---
 $schema: bean/1.0.0
 title: 'Goncharov-Kenyon 2013, Prop. 4.9: the quantum spider move preserves the quantum Hamiltonians and Casimirs'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-23T02:45:00Z
@@ -18,3 +18,6 @@ This bean closes when the PR merges (same PR as qou-klsh).
 
 ## In the merge queue (2026-12-23)
 Owner card answered 07:14:18Z, "Open it, merge when checks pass". Issue #18086, PR #18087, head 56bd5336d9, with the merge steward.
+
+## Merged (2026-12-23)
+PR #18087 merged 08:52Z.
