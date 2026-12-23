@@ -27,3 +27,5 @@ Claimed. Finding: the printed hypotheses (a strongly filtered bi-derivation of t
 2026-12-22 20:50Z: PR https://github.com/litlfred/qou/pull/17623 is open and ready, handed to the merge steward. The approvals are recorded as DR-1902 and DR-1903 (renumbered). Close when it merges.
 
 2026-12-22 23:35Z: completed. PR https://github.com/litlfred/qou/pull/17623 merged (91fbfa542918). The owner had the block restated on letters for one-dimensional subgroups (DR-1903); that statement is proved in Lean (`DistIntegration.integration`) and linked. The printed theorem's subgroups of dimension above one are outside the restated block and are not proved.
+
+2026-12-23: PR https://github.com/litlfred/qou/pull/18178 merged; the restated proposition is now proved over commutative rings (issue #18144).
