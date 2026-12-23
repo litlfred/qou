@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:20Z
-updated_at: 2026-12-23T17:36:19Z
+updated_at: 2026-12-23T22:34:11Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +29,7 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 
 ## lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23: read, blocked on a definition
 McSpiritRolenCor16 is stated relative to an abstract ResurgenceTheory R, because the paper never defines "modular resurgent" (it is Fantini–Rella's notion). With only the pinned properties (Gevrey-1, linear median resummation), the corollary cannot be proved for every R. It needs a concrete definition (Fantini–Rella), which is an owner decision on which definition to adopt. Also: clause (b) is vacuous on SL₂(ℤ) (no Maass cusp form with λ = 1/4), and clause (c) rests on an unconfirmed reading of the singular part (erratum list in the file).
+
+
+## 2026-12-23 lane 3: owner adopted Fantini-Rella's definition (owner-rulings row); reading it
+Fantini-Rella (arXiv 2404.11550v3, ingested as library/arxiv-2404.11550v3) Def 3.2 needs the Stokes constants to be the coefficients of L-functions, and their Def 3.1 makes an L-series a Dirichlet series with an Euler product (multiplicative coefficients). McSpirit-Rolen sec 3.1 (Type 4) give the Stokes constant at the rational point -d/c (N | c) as C * a_m * zeta_c^(a m), poles only at m >= 1. For Tunnell's weight-3/2 cusp form eta(8z)eta(16z)theta(2z) on Gamma0(128): a(3)=2, a(11)=-2, a(33)=4 (a(3)a(11) = -4), and a(5)=a(7)=0, a(35)=-4. So under the literal definition clause (a) of Cor 1.6 fails; it holds only if 'L-function' is read without the Euler product. Asked the owner which reading to formalise.
