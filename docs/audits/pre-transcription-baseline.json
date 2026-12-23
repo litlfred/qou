@@ -19,6 +19,9 @@
   "QOU/BraidsAndKnots/AppliedDeuteronRealSDP.lean": {
    "stage": 4
   },
+  "QOU/BraidsAndKnots/AssociatorLaws/StrandWordsCap.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/BlockResiduesAlgebra.lean": {
    "stage": 4
   },
@@ -136,6 +139,9 @@
   "QOU/BraidsAndKnots/HAdicDrinfeld/CasimirData.lean": {
    "stage": 3
   },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/ConjugacyAllLevels.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/HAdicDrinfeld/DrinfeldKohnoThree.lean": {
    "stage": 4
   },
@@ -145,6 +151,12 @@
   "QOU/BraidsAndKnots/HAdicDrinfeld/ExpTrunc.lean": {
    "stage": 3
   },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/FormCasimir.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/FormComparison.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/HAdicDrinfeld/FormalBridgeA.lean": {
    "stage": 4
   },
@@ -152,6 +164,12 @@
    "stage": 4
   },
   "QOU/BraidsAndKnots/HAdicDrinfeld/Hexagon.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/JimboComparison.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/LieCasimir.lean": {
    "stage": 3
   },
   "QOU/BraidsAndKnots/HAdicDrinfeld/ModuleAssociator.lean": {
@@ -189,6 +207,33 @@
   },
   "QOU/BraidsAndKnots/HAdicDrinfeld/Sl2HeckeAndMassTrace.lean": {
    "stage": 4
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/StrandReverse.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/VectorConjugacy.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/VectorKernel.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/VectorLevelTen.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/VectorLoop.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/VectorSpan.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/VectorWords.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/WeightForm.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/WeightWords.lean": {
+   "stage": 3
   },
   "QOU/BraidsAndKnots/HabiroJetGsFiltrationBridge.lean": {
    "stage": 3
@@ -418,6 +463,9 @@
   "QOU/BraidsAndKnots/RationalAssociator/ExplicitLevelFour.lean": {
    "stage": 3
   },
+  "QOU/BraidsAndKnots/RationalAssociator/FormalSeries.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/RationalAssociator/Friedrichs.lean": {
    "stage": 3
   },
@@ -473,6 +521,12 @@
    "stage": 4
   },
   "QOU/BraidsAndKnots/RationalAssociator/NaturalDenominatorsLink.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/NilAssociator.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/NilOfAssociator.lean": {
    "stage": 3
   },
   "QOU/BraidsAndKnots/RationalAssociator/NilpotentUnits.lean": {

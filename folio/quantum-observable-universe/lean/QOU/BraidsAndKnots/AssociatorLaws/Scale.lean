@@ -24,7 +24,7 @@ section Algebraic
 
 open Polynomial Algebra.IsAlgebraic QOU.KZ.FuchsianFormal
 
-variable {K : Type*} {F : Type*} [CommRing K] [IsDomain K] [CharZero K] [CommRing F] [Algebra K F]
+variable {K : Type*} {F : Type*} [CommRing K] [CharZero K] [CommRing F] [Algebra K F]
   {c : F} {A B D : Type*} [Ring A] [Algebra F A] [Ring B] [Algebra F B] [Ring D] [Algebra F D]
 
 /-- A generic multiple of an algebraic element is non-resonant. Generic means that `q(c)` is a unit
@@ -38,6 +38,12 @@ theorem nonResonant_smul_pair (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)
     {a : A} {b : B} {p q : K[X]} (hp : p ≠ 0) (hq : q ≠ 0)
     (h : aeval a (p.map (algebraMap K F)) = 0) (h' : aeval b (q.map (algebraMap K F)) = 0) :
     NonResonant (c • a, c • b) ∧ NonResonant (φ (c • a, c • b)) := by
+  rcases subsingleton_or_nontrivial F with hF | hF
+  · haveI := Module.subsingleton F (A × B)
+    haveI := Module.subsingleton F D
+    exact ⟨fun _ _ => ⟨fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨y, Subsingleton.elim _ _⟩⟩,
+      fun _ _ => ⟨fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨y, Subsingleton.elim _ _⟩⟩⟩
+  haveI := isDomain_of_isUnit_aeval hc
   have h0 := aeval_prodMk h h'
   have h1 := nonResonant_smul hc (mul_ne_zero hp hq) h0
   have h2 := nonResonant_smul hc (mul_ne_zero hp hq) (aeval_pair φ h h')

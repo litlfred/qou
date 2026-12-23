@@ -40,9 +40,14 @@ structure AlgebraicFamily (K : Type w) [CommRing K] [Algebra K ℂ] (I : InfBrai
 variable [∀ X Y : C, Module.Finite ℂ (X ⟶ Y)] (Ψ : Associator finiteClass.{v})
 
 /-- **The admissible family of `c t` at a transcendental scale `c`.** -/
-noncomputable def transcendentalFamily {K : Type w} [CommRing K] [IsDomain K] [CharZero K]
-    [Algebra K ℂ] {I : InfBraiding C} (F : AlgebraicFamily K I) (c : ℂ) (hc : Transcendental K c) :
+noncomputable def transcendentalFamily {K : Type w} [CommRing K] [Algebra K ℂ]
+    {I : InfBraiding C} (F : AlgebraicFamily K I) (c : ℂ) (hc : Transcendental K c) :
     AdmFamily (ofFinite C Ψ) (I.scale c) :=
+  -- `K` embeds in `ℂ`, because a constant in the kernel would be an equation for `c`
+  have hinj : Function.Injective (algebraMap K ℂ) := (injective_iff_map_eq_zero _).2 fun x hx =>
+    by_contra fun h0 => hc ⟨Polynomial.C x, C_ne_zero.2 h0, by simpa using hx⟩
+  haveI : CharZero K := ⟨fun m n h => Nat.cast_injective (R := ℂ) (by
+    simpa using congrArg (algebraMap K ℂ) h)⟩
   have hu : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q) := fun q hq =>
     isUnit_iff_ne_zero.2 fun h => hc ⟨q, hq, h⟩
   have adm : ∀ {X : C} {A : End X}, A ∈ F.S X → (ofFinite C Ψ).Adm (X := X) (c • A) := by
@@ -61,8 +66,8 @@ noncomputable def transcendentalFamily {K : Type w} [CommRing K] [IsDomain K] [C
   AdmFamily.ofScale F.toTensorFamily c adm joint
 
 /-- **The braided monoidal category at a transcendental scale.** -/
-noncomputable example {K : Type w} [CommRing K] [IsDomain K] [CharZero K]
-    [Algebra K ℂ] {I : InfBraiding C} (F : AlgebraicFamily K I) (c : ℂ) (hc : Transcendental K c) :
+noncomputable example {K : Type w} [CommRing K] [Algebra K ℂ]
+    {I : InfBraiding C} (F : AlgebraicFamily K I) (c : ℂ) (hc : Transcendental K c) :
     BraidedCategory (Deformed (transcendentalFamily C Ψ F c hc)) := inferInstance
 
 end QOU.KZ.AssociatorLaws

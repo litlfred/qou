@@ -8,9 +8,10 @@ import Mathlib.RingTheory.Polynomial.ScaleRoots
 /-!
 # The operator `k − ad(c a)` for `a` algebraic and `c` generic
 
-Let `K → F` be commutative rings, `K` a domain of characteristic zero. Call `c ∈ F` *generic* over `K`
+Let `K → F` be commutative rings, `K` of characteristic zero. Call `c ∈ F` *generic* over `K`
 when `q(c)` is a unit for every nonzero polynomial `q` over `K`. If `F` is a field, this says that `c`
-is transcendental over `K`.
+is transcendental over `K`. If `F ≠ 0` and there is a generic element, then `K` is a domain, because its
+nonzero elements become units in `F` (`isDomain_of_isUnit_aeval`). So this is not a hypothesis.
 
 Let `a` be an element of an `F`-algebra `A` killed by a nonzero polynomial over `K`, and `c` generic.
 Then for every integer `k ≥ 1` the map `x ↦ k x − (c a x − x c a)` is bijective
@@ -19,7 +20,8 @@ operators, so a nonzero polynomial `T` over `K` kills it. The homogenised polyno
 `P = Σ tᵢ c^{n-i} Xⁱ` kills `c · ad a`, and `P(k)` is a nonzero polynomial over `K` in `c`, hence a unit.
 Then `k − c · ad a` divides `P(k)`.
 
-An example is an integer matrix `a`, with `K = ℚ` and `F = ℂ`.
+An example is an integer matrix `a`, with `K = ℚ` and `F = ℂ`. Characteristic zero is needed: for `K = 𝔽_p`,
+`F = 𝔽_p(c)` and `k = p` the map kills `1`.
 -/
 
 universe u v w
@@ -73,10 +75,24 @@ theorem isUnit_algebraMap_sub {T : A} {p : F[X]} (hp : aeval T p = 0) {t : F}
     rw [← neg_sub T, neg_mul, ← h, neg_neg]
   exact (hc.isUnit_mul_iff.1 (e ▸ ht.map (algebraMap F A))).1
 
+/-- A ring with a generic element over it, in a nonzero algebra, is a domain. -/
+theorem isDomain_of_isUnit_aeval [Nontrivial K] [Nontrivial F] {c : F}
+    (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)) : IsDomain K := by
+  have hu : ∀ x : K, x ≠ 0 → IsUnit (algebraMap K F x) := fun x hx => by
+    simpa using hc (C x) (C_ne_zero.2 hx)
+  haveI : NoZeroDivisors K := ⟨fun {x y} h => by
+    by_contra hxy
+    push_neg at hxy
+    have h1 := (hu x hxy.1).mul (hu y hxy.2)
+    rw [← map_mul, h, map_zero] at h1
+    exact not_isUnit_zero h1⟩
+  exact NoZeroDivisors.to_isDomain K
+
 /-- The homogenised value `Σ tᵢ kⁱ c^{n-i}` of a nonzero polynomial is a unit for `c` generic. -/
-theorem isUnit_eval_scaleRoots [IsDomain K] [CharZero K] [Nontrivial F] {c : F}
+theorem isUnit_eval_scaleRoots [CharZero K] [Nontrivial F] {c : F}
     (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)) {p : K[X]} (hp : p ≠ 0) {k : ℕ} (hk : 0 < k) :
     IsUnit (((p.map (algebraMap K F)).scaleRoots c).eval (k : F)) := by
+  haveI := isDomain_of_isUnit_aeval hc
   have hl : p.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 hp
   have h1 : (algebraMap K F) p.leadingCoeff ≠ 0 := by
     simpa using (hc (C p.leadingCoeff) (C_ne_zero.2 hl)).ne_zero
@@ -115,13 +131,14 @@ theorem isUnit_eval_scaleRoots [IsDomain K] [CharZero K] [Nontrivial F] {c : F}
   simp [scaleRoots_zero, hl, hk.ne'] at h7
 
 /-- **`k − ad(c a)` is bijective** for `a` killed by a nonzero polynomial over `K` and `c` generic. -/
-theorem bijective_natCast_sub_ad_smul [IsDomain K] [CharZero K] {c : F}
+theorem bijective_natCast_sub_ad_smul [CharZero K] {c : F}
     (hc : ∀ q : K[X], q ≠ 0 → IsUnit (aeval c q)) {a : A}
     {p : K[X]} (hp : p ≠ 0) (h : aeval a (p.map (algebraMap K F)) = 0) {k : ℕ} (hk : 0 < k) :
     Function.Bijective fun x : A => (k : A) * x - (c • a * x - x * c • a) := by
   rcases subsingleton_or_nontrivial F with hF | hF
   · haveI := Module.subsingleton F A
     exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨y, Subsingleton.elim _ _⟩⟩
+  haveI := isDomain_of_isUnit_aeval hc
   letI : Algebra K A := Algebra.compHom A (algebraMap K F)
   haveI : IsScalarTower K F A := IsScalarTower.of_algebraMap_eq fun _ => rfl
   rw [aeval_map_algebraMap] at h
