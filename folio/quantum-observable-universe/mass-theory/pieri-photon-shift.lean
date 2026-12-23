@@ -19,7 +19,9 @@ specialisation `φ₀₁ = 0` on one strand pair (photon-usage audit 2026-11-17,
 Step 1 of the narrative proof, for the four-term photon, is
 `commute_photon_of_commute` below: anything commuting with `σ₀` and `σ₁`
 (e.g. a central idempotent `e_λ`) commutes with the whole photon, including
-its vertex term `σ₀σ₁⁻¹`. * `pieri_one_box_shift`: a product with an element of the next level has support in the partitions
+its vertex term `σ₀σ₁⁻¹`.
+
+* `pieri_one_box_shift`: a product with an element of the next level has support in the partitions
   that contain `λ`, over any commutative ring in which the seminormal form exists.
 * `tensor_support`: on `V^{⊗(n+1)}`, `V = ℂ²`, only those with at most two rows are left.
 * `pieri_photon_shift`: the proposition, for the photon itself.

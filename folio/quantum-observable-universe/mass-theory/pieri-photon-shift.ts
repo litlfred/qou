@@ -14,7 +14,7 @@ export default proposition({
       kind: "status",
       date: "2026-12-23",
       body:
-        "`lean.ref` is `pieri_photon_shift`, one theorem for the whole statement over $\\mathbb{C}$, $q$ not a root of unity: both cases for the photon itself, and the two-row conclusion on $V_\\square^{\\otimes(n+1)}$ (`tensor_support`, through quantum Schur–Weyl duality). `pieri_one_box_shift` is now over any commutative ring in which the seminormal form exists. The support is defined by central idempotents. This supersedes the scope in the note below.",
+        "`lean.ref` is `pieri_photon_shift`, one theorem for the whole statement over $\\mathbb{C}$, $q$ not a root of unity: both cases for the photon itself, and the two-row conclusion on $V_\\square^{\\otimes(n+1)}$ (`tensor_support`, through quantum Schur–Weyl duality). `pieri_one_box_shift` is now over any commutative ring in which the seminormal form exists. The statement defines the support by central idempotents; Lean uses the equivalent condition that the seminormal matrix of the block is nonzero. This supersedes the scope in the note below.",
     },
     {
       kind: "note",

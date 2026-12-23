@@ -10,16 +10,13 @@ $$
   e_\mu\, x\, \beta_m \;=\; x\, e_\mu\, e_\lambda\, \beta_m ,
 $$
 
-since $e_\mu$ is central. So $e_\mu \gamma \beta_m = 0$ unless $\mu \supset \lambda$. The partitions $\mu \vdash n + 1$ with $\mu \supset \lambda$ are $(\lambda_1 + 1, \lambda_2)$, $(\lambda_1, \lambda_2 + 1)$ when $\lambda_2 < \lambda_1$, and $(\lambda_1, \lambda_2, 1)$. By [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) with $N = 2$, the blocks of $H_{n+1}(q)$ with more than two rows act by zero on $V_\square^{\otimes(n+1)}$, so the three-row component is zero there. This gives the stated containment.
+since $e_\mu$ is central. So $e_\mu \gamma \beta_m = 0$ unless $\mu \supset \lambda$. The partitions $\mu \vdash n + 1$ with $\mu \supset \lambda$ are $(\lambda_1 + 1, \lambda_2)$, $(\lambda_1, \lambda_2 + 1)$ when $\lambda_2 < \lambda_1$, and $(\lambda_1, \lambda_2, 1)$ when $\lambda_2 \geq 1$. By [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) with $N = 2$, the blocks of $H_{n+1}(q)$ with more than two rows act by zero on $V_\square^{\otimes(n+1)}$, so the three-row component is zero there. This gives the stated containment.
 
 **Scope.**
 The proposition gives a *containment* of supports, not equality. The
-actual coefficients are dictated by the weights $\varphi$ and the Hecke-algebra
-6j-symbols (matrix elements of the basis change between the
-seminormal basis and the inclusion basis); they are not computed
-here. For the purposes of the QOU mass-formula pipeline, only the
-support statement is used: it bounds the spectral spread induced by a
-single photon coupling to one box.
+components of $\gamma\beta_m$ in the allowed blocks depend on the weights
+$\varphi$ and on $\beta_m$, and some of them can vanish. They are not
+computed here.
 
 **Relation to the volume vanishing.** The
 [degree-one volume lemma](#lem:degree-one-braid-trivial-volume) says

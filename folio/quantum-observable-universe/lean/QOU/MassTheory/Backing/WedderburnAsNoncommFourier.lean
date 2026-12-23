@@ -22,7 +22,7 @@ blocks separate. The isomorphism onto the matrix blocks is
   `P_λ = τ(e_λ)` satisfy `d_λ · p_λ = P_λ` (so `p_λ = P_λ/d_λ` when `d_λ` is
   invertible) and `Σ_λ P_λ = τ(1)`, and the weights `p_λ` are unique
   (`trace_inverse_fourier`);
-* Step 5: the two-point case `span{1, σ}`, with `[2]_q = q + q⁻¹` a unit (inverse `s`):
+* Example: the two-point case `span{1, σ}`, with `[2]_q = q + q⁻¹` a unit (inverse `s`):
   with
   `P₊ = (z + q⁻¹) s`, `P₋ = (q − z) s`,
   `P₊ + P₋ = 1`, `q P₊ − q⁻¹ P₋ = z` and
@@ -139,7 +139,7 @@ theorem trace_inverse_fourier (τ : FourierSide (K := K) d →ₗ[K] K)
 
 end Spectrum
 
-/-- Step 5: the two-point inverse Fourier sum on `span{1, σ}` reproduces the
+/-- Example: the two-point inverse Fourier sum on `span{1, σ}` reproduces the
 vertex factor `z a + b`; `s` is the inverse of `[2]_q = q + qi`. The identities hold for
 every `qi` with `q + qi` a unit; the block's case is `qi = q⁻¹`. -/
 theorem two_point_inverse_fourier (q qi s z a b : K)

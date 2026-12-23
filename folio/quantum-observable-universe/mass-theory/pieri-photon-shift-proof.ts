@@ -10,5 +10,6 @@ export default proof({
     "prop:pieri-photon-shift",
     "prop:hecke-semisimple-criterion",
     "prop:quantum-schur-weyl-duality",
+    "lem:degree-one-braid-trivial-volume",
   ],
 });

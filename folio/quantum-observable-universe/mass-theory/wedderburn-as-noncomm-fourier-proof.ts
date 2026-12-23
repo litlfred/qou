@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:wedderburn-as-noncomm-fourier",
-  title: "Proof that the Wedderburn–Artin mass sum is the inverse non-commutative Fourier transform",
+  title: "Proof that the Markov trace is an inverse non-commutative Fourier transform",
   uses: [
     "prop:wedderburn-as-noncomm-fourier",
     "prop:hecke-semisimple-criterion",
