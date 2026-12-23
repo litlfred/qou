@@ -3505,9 +3505,13 @@ import QOU.BraidsAndKnots.GenBraid.BraidLink
 import BraidKnotOctonion.Topology.PL.ConnectedSum.DirectedEdges
 import BraidKnotOctonion.Topology.PL.Markov.Apex
 import BraidKnotOctonion.Topology.PL.Markov.Cut
+import BraidKnotOctonion.Topology.PL.Markov.Exist
+import BraidKnotOctonion.Topology.PL.Markov.Fan
 import BraidKnotOctonion.Topology.PL.Markov.Induction
 import BraidKnotOctonion.Topology.PL.Markov.Moves
 import BraidKnotOctonion.Topology.PL.Markov.Small
+import BraidKnotOctonion.Topology.PL.Markov.Throw
+import BraidKnotOctonion.Topology.PL.Markov.Wing
 import BraidKnotOctonion.Topology.PL.ConnectedSum.EdgeSystem
 import BraidKnotOctonion.Topology.PL.ConnectedSum.StripArcs
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Basic
