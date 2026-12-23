@@ -24,7 +24,6 @@
   "kind": "definition",
   "title": "Quantum Characteristic Classes",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",
     "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition"
   ],
   "examples": [
@@ -36,8 +35,7 @@
   "tags": [
     "yekutieli",
     "obstruction",
-    "cohomology",
-    "brane-tower"
+    "cohomology"
   ],
   "defines": [
     "quantum-characteristic-classes"
@@ -79,14 +77,15 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:quantum-characteristic-classes">en/quantum-observable-universe/#def:quantum-characteristic-classes</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.5.11</span> <strong>Quantum Characteristic Classes.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a>. Let <code class="language-math math-inline">\{A_n\}_{n \geq 0}</code> be its <a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a>. Each transition <code class="language-math math-inline">A_n \hookrightarrow A_{n+1}</code> in <code class="language-math math-inline">\mathbf{C}</code> defines a central extension of gerbes on the underlying site. The Frobenius–Hopf object <code class="language-math math-inline">A_n</code> is an object in a gerbe <code class="language-math math-inline">\mathfrak{G}_n</code> banded by the sheaf of units <code class="language-math math-inline">\mathcal{B}</code>. The <a href="../../../../../en/quantum-observable-universe/#prop:jet-prolongation">jet prolongation</a> produces a central extension:</p>
-<pre><code class="language-math math-display">  1  \longrightarrow  \mathcal{B}
-   \longrightarrow  \mathfrak{G}_{n+1}
+<p><span class="fa-block-kind">Definition I.5.11</span> <strong>Quantum Characteristic Classes.</strong> For every <code class="language-math math-inline">n \ge 0</code> let</p>
+<pre><code class="language-math math-display">  1  \longrightarrow  \mathcal{B}_n
+   \longrightarrow  \mathfrak{G}'_n
    \longrightarrow  \mathfrak{G}_n
-   \longrightarrow  1.</code></pre>
-<p>The <strong><dfn class="defterm" id="term-quantum-characteristic-classes">quantum characteristic classes</dfn></strong> are the cohomology classes</p>
-<pre><code class="language-math math-display">  \kappa_n  \in  H^2(\mathcal{S}, \mathcal{B})</code></pre>
-<p>that obstruct the lifting of objects from <code class="language-math math-inline">\mathfrak{G}_n</code> to <code class="language-math math-inline">\mathfrak{G}_{n+1}</code>.</p>
+   \longrightarrow  1</code></pre>
+<p>be a central extension of gerbes on a site <code class="language-math math-inline">\mathcal{S}</code>, banded by a sheaf of abelian groups <code class="language-math math-inline">\mathcal{B}_n</code>, and let <code class="language-math math-inline">x_n</code> be an object of <code class="language-math math-inline">\mathfrak{G}_n</code>. The <strong><dfn class="defterm" id="term-quantum-characteristic-classes">quantum characteristic classes</dfn></strong> are the cohomology classes</p>
+<pre><code class="language-math math-display">  \kappa_n  =  \kappa(x_n)  \in  H^2(\mathcal{S}, \mathcal{B}_n)</code></pre>
+<p>that obstruct the lifting of <code class="language-math math-inline">x_n</code> from <code class="language-math math-inline">\mathfrak{G}_n</code> to <code class="language-math math-inline">\mathfrak{G}'_n</code>. When all the bands are the same sheaf <code class="language-math math-inline">\mathcal{B}</code>, one writes <code class="language-math math-inline">\kappa_n \in H^2(\mathcal{S}, \mathcal{B})</code>.</p>
+<p>The extensions are data. The <a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a> does not supply them: its level transitions are split extensions, along which <a href="../../../../../en/quantum-observable-universe/#prop:tangent-torsor-lifting">every torsor lifts</a>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -97,10 +96,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:quantum-characteristic-classes</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Quantum Characteristic Classes</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-recursive-brane-tower</li><li>papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition</li></ul></dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition</dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-quantum-characteristic-classes-su2</dd>
 <dt>cites</dt><dd>references/yekutieli2010</dd>
-<dt>tags</dt><dd><ul><li>yekutieli</li><li>obstruction</li><li>cohomology</li><li>brane-tower</li></ul></dd>
+<dt>tags</dt><dd><ul><li>yekutieli</li><li>obstruction</li><li>cohomology</li></ul></dd>
 <dt>defines</dt><dd>quantum-characteristic-classes</dd>
 <dt>leanRef</dt><dd>qou:QOU.QuantumCharacteristicClass</dd>
 <dt>text</dt><dd>quantum-characteristic-classes.md</dd>

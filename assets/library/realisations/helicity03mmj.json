@@ -209,6 +209,14 @@
      },
      "usedBy": [
       {
+       "label": "rem:helicity-asymptotic-linking-scope",
+       "title": "What the asymptotic linking theorem does not say",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-asymptotic-linking-scope.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-asymptotic-linking-scope"
+      },
+      {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
        "document": "quantum-observable-universe",
@@ -388,17 +396,17 @@
    "remark": 15
   },
   "citedBy": {
-   "files": 2,
+   "files": 3,
    "places": [
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/fluid-dynamics"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/fluid-dynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

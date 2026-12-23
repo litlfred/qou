@@ -709,27 +709,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/CompactQuantumMetrics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/CompactQuantumMetrics"
+     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/CompactQuantumMetrics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3a1c65bd4a61a0a0fda6bc9d457c102fcf573d25/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/b0517bfcdaeb5670f72084457cea5148fa59cd60/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

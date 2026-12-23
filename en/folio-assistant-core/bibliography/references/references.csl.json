@@ -58496,6 +58496,25 @@
     "URL": "https://doi.org/10.1103/PhysRevLett.49.1691"
   },
   {
+    "id": "perelman2003",
+    "type": "article",
+    "title": "Finite extinction time for the solutions to the Ricci flow on certain three-manifolds",
+    "author": [
+      {
+        "family": "Perelman",
+        "given": "Grisha"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/math/0307245"
+  },
+  {
     "id": "perez-marco2020-definition-euler-gamma",
     "type": "article-journal",
     "title": "On the definition of Euler Gamma function",

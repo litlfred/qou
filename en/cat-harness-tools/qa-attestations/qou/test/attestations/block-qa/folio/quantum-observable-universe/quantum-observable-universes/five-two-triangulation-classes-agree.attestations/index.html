@@ -217,6 +217,21 @@
       &quot;reviewed_sha&quot;: &quot;74dfd6741f3e64c8a9aa5c304de902fe397efb60&quot;,
       &quot;evidence&quot;: &quot;Statement (F a nontrivial commutative ring, y a root of y^3-2y^2+3y-1, eps = y^2-y+1, theta = -(eps+eps^2); in P(F), 3(3[y]) = 3(2[theta]+2[eps]); so the two classes differ by an element of order dividing 3) matches QOU.Archimedean.FiveTwoShapeBloch.three_smul_fiveTwoClass_eq: [CommRing F] [Nontrivial F] [DecidableEq F] (formal artefact), hy, conclusion (3:Z) • fiveTwoClass y = (3:Z) • layeredClass (y^2-y+1), with fiveTwoClass y = shapeClass ![y,y,y] = 3[y] and layeredClass eps = shapeClass ![theta,theta,eps,eps] = 2[theta]+2[eps]. The \&quot;order 3\&quot; sentence is the same fact restated. Proof route matches: six_smul_cls_cube_eq_theta (6[eps^3] = 6[theta]) from seven rel_of instances, plus cls_eps_cube_eq_two_smul ([y] = 2[eps]). Reviewer rebuilt the cone: lean exit 0, sorry-free, axioms propext, Classical.choice, Quot.sound; regulator_layeredClass (Layered.lean, D(2[theta]+2[eps]) = VOL_5_2) also exit 0, sorry-free.&quot;,
       &quot;notes&quot;: &quot;Non-blocking: the remark&#39;s claims about [z] = [1 - 1/z] (up to 6-torsion over a general field, exactly over an algebraically closed one, citing dupont-sah1982) are outside the proved statement and were not checked here.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;99059971991a&quot;,
+        &quot;ts&quot;: &quot;5a9020e585e1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:author-review-18240&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;480d01249944b9cec0968ea13f4f8fc04c129ecd&quot;,
+      &quot;evidence&quot;: &quot;Items 1, 2 and 3 are the three conjuncts of QOU.Archimedean.FiveTwoTriangulationDifference.five_two_comparison_statement, for a nontrivial commutative ring and a root y (DecidableEq is a formal artefact); layeredClass and fiveTwoClass are 2[theta]+2[eps] and 3[y]. The C sentence is item 2 at a root of x^2-x+1. Proof route is that of the Lean: reflSum_eq, invSum_mul, two_smul_invSum_of_aux; layeredClass_eq_add; six_smul_cls_cube_eq_theta; layeredClass_eq_fiveTwoClass; modFive, exists_hom_of_place, shapeResidue_eq_zero_iff, exists_traceField_place. Lean exit 0, axioms propext, Classical.choice, Quot.sound.&quot;,
+      &quot;notes&quot;: &quot;Read by the author of the change, not by an independent reviewer.&quot;
     }
   ]
 }</pre></dd>

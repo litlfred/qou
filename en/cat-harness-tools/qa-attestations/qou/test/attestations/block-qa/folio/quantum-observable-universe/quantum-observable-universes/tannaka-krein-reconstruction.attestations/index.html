@@ -459,6 +459,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-14T21:13:48.809Z&quot;,
       &quot;reviewed_sha&quot;: &quot;30ba64612d15b4ff3b78a873ef6e4ec4b06780f2&quot;,
       &quot;notes&quot;: &quot;PR #14399 changed only the &#39;Remark (not part of the proved statement)&#39; at .md:10: &#39;this is formalised separately&#39; became &#39;this identification is a separate result, not part of the proposition&#39;, and &#39;cited, its Lean statement pending&#39; became &#39;cited and used as an input, not reproved&#39;; old wording kept verbatim as a .ts authorNote. Both scope limits (the O_q(SU(2)) identification and the general Deligne reconstruction theorem are outside the proposition) are still stated in words. Statement, prf:tannaka-krein-reconstruction, lean.ref and tannaka-krein-reconstruction.lean are unchanged; agreement carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;82632d13716e&quot;,
+        &quot;ts&quot;: &quot;273b82d7435a&quot;,
+        &quot;lean&quot;: &quot;c62d175664f8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:cited-results-in-lean&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-23T09:00:52.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;eae31ed1fec9673acd66b7351fc9ec7b6d10eaf0&quot;,
+      &quot;evidence&quot;: &quot;Compared the changed remark and the changed Lean file with the statement and the proof.&quot;,
+      &quot;notes&quot;: &quot;Statement, narrative proof and the theorem tannaka_krein_reconstruction are unchanged. The remark after the statement now links prop:tannaka-krein-equivalence, which proves what the remark cited before. The Lean file lost the unused structure TannakaKreinReconstruction and gained nothing.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

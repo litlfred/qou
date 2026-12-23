@@ -28,9 +28,9 @@
     "c-star-frobenius",
     "q-system",
     "wenzl-positivity",
-    "yang-mills",
-    "cited"
+    "yang-mills"
   ],
+  "leanRef": "qou:QOU.OperatorAlgebra.haploid_exists_isStandardQSystem_uqRep",
   "text": "wenzl-positivity-implies-substrate-positivity.md",
   "leanSource": "wenzl-positivity-implies-substrate-positivity.lean",
   "provenance": "authored"

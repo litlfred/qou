@@ -15512,6 +15512,17 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "consumers",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
         }
       ],
       "extendsNames": [],
@@ -96834,6 +96845,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Python package dependencies (e.g. [\"snappy>=3.3\", \"mpmath\"])."
+        },
+        {
+          "name": "consumers",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Scripts that read this computation's witness, relative to the repo root,"
         }
       ],
       "extendsNames": [],

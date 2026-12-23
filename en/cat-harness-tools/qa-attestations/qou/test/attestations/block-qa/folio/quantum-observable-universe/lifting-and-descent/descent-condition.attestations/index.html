@@ -406,6 +406,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T00:06:42.133Z&quot;,
       &quot;reviewed_sha&quot;: &quot;57e6581303dbe0058fbddc7315963de74147d313&quot;,
       &quot;evidence&quot;: &quot;Read statement, prf:descent-condition and descent-condition.lean. descent_condition_of_lifts proves, for lifts xi of a cocycle g through pi with central kernel: deviation in the kernel and a Cech 2-cocycle (item 1), twisting by kernel-valued alpha multiplies the deviation by delta alpha (item 2), corrections b exist iff the deviation is a coboundary (item 3). The identification of the class with kappa_n is by definition (def:quantum-characteristic-classes), as the proof says.&quot;
+    },
+    {
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-23&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-23&quot;,
+      &quot;reviewed_sha&quot;: &quot;cfa4e780807e41d636d825ecfb5611047ed71501&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bf3269982bfa&quot;,
+        &quot;ts&quot;: &quot;b9e70e740257&quot;,
+        &quot;proof_md&quot;: &quot;abea76735b4c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;QOU.Torsion.descent_condition_of_sections has one central extension, one cocycle gamma, lifts xi n with xi (n+1) = a n * xi n, sections over overlaps; its conjuncts are items 1 (cocycle, independence of the lifts), 2 and 3 of the statement. Reading kappa_n on the cover, and the closing sentence on acyclic covers, are correct. The proof establishes each item; the patching formula is now A_j = g_ij^-1 A_i g_ij + g_ij^-1 dg_ij, consistent with g_ij g_jk = g_ik, and item 3 says that the corrected functions define a torsor for the sheaf E. Only the proof text changed since af8fda85060c, where the Lean was recompiled with axioms propext, Classical.choice, Quot.sound. Limitation: MathlibExt/PresheafLiftTwist.lean, on which the theorem rests, was written by this reviewer; its independent reading is the authoring thread&#39;s.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

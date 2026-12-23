@@ -2363,7 +2363,7 @@
      "strings": "qou/stochastic-mechanics.json"
     }
    ],
-   "templatesOnly": 0
+   "templatesOnly": 1
   },
   {
    "name": "folio-assistant-core",
@@ -3435,7 +3435,7 @@
      "strings": "folio-assistant-sci/block-kinds.json"
     }
    ],
-   "templatesOnly": 10
+   "templatesOnly": 9
   }
  ]
 }

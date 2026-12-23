@@ -20908,54 +20908,6 @@
         ]
       }
     },
-    "/tools/produce-lr-fusion-self-conj-test": {
-      "post": {
-        "operationId": "produce-lr-fusion-self-conj-test",
-        "summary": "Produce lr-fusion-self-conj-test.witness.json",
-        "description": "Run the computation `computations/lr_fusion_self_conj_test.py`, which writes `computations/lr-fusion-self-conj-test.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/diagrammatic-double-magic-lr-fusion.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "qou/produce-lr-fusion-self-conj-test/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "lr-fusion-self-conj-test": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/lr-fusion-self-conj-test.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-lr-fusion-self-conj-test.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/lr_fusion_self_conj_test.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
     "/tools/produce-m-p-borromean-verification-50dps": {
       "post": {
         "operationId": "produce-m-p-borromean-verification-50dps",

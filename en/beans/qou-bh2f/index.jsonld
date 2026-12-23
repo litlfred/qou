@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bh2f",
+  "dcterms:title": "Lean: H¹ of Bring's {5,4} map over a ring with 2 = 0, and its cup form, is the theta model V₄ × V₄",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T13:40:00Z",
+  "dcterms:modified": "2026-12-23T13:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-brw5/",
+    "dcterms:identifier": "qou-brw5",
+    "dcterms:title": "Prove the cited Bring-curve results of Riera-Rodriguez and Braden-Disney-Hogg in Lean"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bh2f--bring-h1-mod-two-and-intersection-form.md"
+  },
+  "dcterms:description": "The theta-characteristic results (Braden–Disney-Hogg 5.6, 5.7, 5.9; `BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean`) are proved on the model H8 = V₄ × V₄ with ω and Φ; the missing step is \"the module is the first homology of the curve\". Main has H¹ of the map over rings with 30 a unit (`QOU/BringsSurface/BringH1Standard.lean`), which excludes 𝔽₂.\n\nComputed 2026-12-23 (scripts in /mnt/project-files/bring-homology/): over 𝔽₂ the cellular H₁ of the map (24 pentagons, 60 edges, 30 vertices, rotation group S₅) has dimension 8 and is V₀ ⊕ V₀ as an 𝔽₂S₅-module (End has dimension 4). S₅ alone leaves a 3-dimensional space of invariant alternating forms, so the form must come from the surface: the cup product on the barycentric subdivision (114 vertices, 360 edges, 240 triangles) is nondegenerate, S₅-invariant, and gives theta orbits even [1,5,5,5,10,10,10,30,30,30], odd [20,20,20,60], the paper's. All 6 equivariant isomorphisms H¹ → H8 carry the cup form to ω.\n\nSplit with the lane 1 thread (qou-gu23): that thread does compact Riemann surface ≅ map (triangulation, cellular = singular homology).\n\n## Done when\n\n1. Lean, over any commutative ring with (2 : R) = 0, reusing BringH1Standard's C0/C1/C2/H1 and h1Rep: an S₅-equivariant isomorphism H¹ ≅ V₄ × V₄ (Φ).\n2. Lean: the cup form on the subdivision, transported to H¹, is ω.\n3. The `Cited result:` lines of 5.7 and 5.9 then say only: missing the map ≅ curve and quadratic refinements ↔ theta characteristics."
+}

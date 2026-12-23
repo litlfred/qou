@@ -38,7 +38,7 @@
     "castelnuovo-severi",
     "riemann-hypothesis-finite-field"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.hasse_weil_bound",
+  "leanRef": "qou:RiemannRoch.IsBring.hasse_weil_bound",
   "text": "hasse-weil-bound.md",
   "leanSource": "hasse-weil-bound.lean",
   "provenance": "authored"
@@ -75,21 +75,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-hasse-weil-bound</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:hasse-weil-bound">en/quantum-observable-universe/#thm:hasse-weil-bound</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Theorem</span> <strong>Hasse--Weil bound for the fundamental eigenvalues.</strong> <strong>Conditional on the Weil datum.</strong> Let <code class="language-math math-inline">Z</code> be the
-local <code class="language-math math-inline">q</code>-zeta function of a smooth projective geometrically irreducible curve
-over <code class="language-math math-inline">\mathbb{F}_q</code> --- concretely, assume the functional equation pairs each
-Frobenius eigenvalue <code class="language-math math-inline">\alpha_i</code> with <code class="language-math math-inline">q/\alpha_i</code>, and that the
-Castelnuovo--Severi inequality on <code class="language-math math-inline">\mathcal{B} \times \mathcal{B}</code> gives
-<code class="language-math math-inline">|\alpha_i|^2 \le q</code>. Then the eight fundamental eigenvalues of the Frobenius
-endomorphism satisfy</p>
+<p><span class="fa-block-kind">Theorem</span> <strong>Hasse--Weil bound for the fundamental eigenvalues.</strong> Let <code class="language-math math-inline">q</code> be a prime power prime to <code class="language-math math-inline">10</code>, and let <code class="language-math math-inline">Z</code> be the
+<a href="../../../../../en/quantum-observable-universe/#def:local-q-zeta-function">local <code class="language-math math-inline">q</code>-zeta function</a> of Bring's curve
+<code class="language-math math-inline">\mathcal{B}</code> over <code class="language-math math-inline">\mathbb{F}_q</code>. Then the eight fundamental eigenvalues of
+the Frobenius endomorphism satisfy</p>
 <pre><code class="language-math math-display">|\alpha_i|^2 = q \qquad \text{for all } i = 1, \ldots, 8.</code></pre>
-<p>The two hypotheses are the classical theorems of Weil; what is derived here is
-that together they force equality rather than the inequality <code class="language-math math-inline">|\alpha_i|^2 \le
-q</code> alone. They are hypotheses rather than properties of the zeta datum as such:
-<a href="../../../../../en/quantum-observable-universe/#def:local-q-zeta-function">the local <code class="language-math math-inline">q</code>-zeta function</a> records the shape of a
-zeta function --- a field size, eight nonvanishing eigenvalues, and a degree-<code class="language-math math-inline">8</code>
-characteristic polynomial factoring over them --- and that shape alone does not
-determine that the data arise from a curve.</p>
+<p>This is Weil's Riemann hypothesis for curves over a finite field, for
+<code class="language-math math-inline">\mathcal{B}</code>, which has genus <code class="language-math math-inline">4</code> when <code class="language-math math-inline">q</code> is prime to <code class="language-math math-inline">10</code>. Its two classical
+inputs hold for every function field over a finite field: the functional
+equation pairs each <code class="language-math math-inline">\alpha_i</code> with <code class="language-math math-inline">q/\alpha_i</code> (from Riemann--Roch), and
+<code class="language-math math-inline">|\alpha_i|^2 \le q</code> follows from counting rational points: Bombieri's argument
+bounds <code class="language-math math-inline">N_{2r}</code> from below by <code class="language-math math-inline">q^{2r} - C\,q^{r}</code> over a suitable constant field
+extension, and power sums <code class="language-math math-inline">\sum_i \alpha_i^{2r}</code> that grow no faster than
+<code class="language-math math-inline">q^{r}</code> force every <code class="language-math math-inline">|\alpha_i|^2 \le q</code>. Together the two inputs force
+equality.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -103,7 +102,7 @@ determine that the data arise from a curve.</p>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-local-q-zeta-function</dd>
 <dt>cites</dt><dd><ul><li>references/weil1948</li><li>references/rosen2002</li><li>references/milne2013</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hasse-weil</li><li>eigenvalue-bound</li><li>frobenius</li><li>castelnuovo-severi</li><li>riemann-hypothesis-finite-field</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.hasse_weil_bound</dd>
+<dt>leanRef</dt><dd>qou:RiemannRoch.IsBring.hasse_weil_bound</dd>
 <dt>text</dt><dd>hasse-weil-bound.md</dd>
 <dt>leanSource</dt><dd>hasse-weil-bound.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
