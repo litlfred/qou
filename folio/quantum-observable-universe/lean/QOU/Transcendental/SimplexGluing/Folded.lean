@@ -53,7 +53,7 @@ theorem exists_folded {T : Type*} {S : Type} [Finite S] [DecidableEq S] {G : Glu
         ∃ (M : ℕ → S → Point (Fin 3) ℝ 2 → Glue.Space (E 0) ℝ 2)
           (q : ℕ → Point (Fin 4) ℝ 2 → Glue.Space (E 0) ℝ 2), M 0 = Glue.pt (E 0) ∧ M N = μ ∧
             (∀ i < N, FlipMaps (f i) (g i) (q i) (fun s a => M i s (a.map (ρ i s))) (M (i + 1))) ∧
-            ∀ i < N, ∀ p, thick p ≤ h (q i p) := by
+            ∀ i < N, ∀ p, thick p ≤ h (q i p) ∧ ∀ p', foot p = foot p' → q i p = q i p' := by
   have ind : IsInducing (coord : Point (Fin 4) ℝ 2 → Fin 4 → ℝ) := ⟨rfl⟩
   have hmap : ∀ σ : Equiv.Perm (Fin 4), Continuous fun p : Point (Fin 4) ℝ 2 => p.map σ := fun σ =>
     ind.continuous_iff.2 (continuous_pi fun i => (continuous_apply (σ.symm i)).comp ind.continuous)

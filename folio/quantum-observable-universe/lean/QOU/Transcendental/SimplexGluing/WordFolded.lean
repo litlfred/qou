@@ -46,7 +46,8 @@ theorem exists_folded [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)] (
           (q : ℕ → Point (Fin 4) ℝ 2 → Glue.Space (Glue.rowE w.ell 2) ℝ 2),
           M 2 = Glue.pt (Glue.rowE w.ell 2) ∧ M (3 * (p.val - 1) + 1) = μ ∧
           ∀ k, 2 ≤ k → k ≤ 3 * (p.val - 1) → FlipMaps (Glue.rowF w.ell k) (Glue.rowG w.ell k) (q k)
-            (fun s a => M k s (a.map (Glue.rowρ w.ell k s))) (M (k + 1)) ∧ ∀ x, thick x ≤ H (q k x) := by
+            (fun s a => M k s (a.map (Glue.rowρ w.ell k s))) (M (k + 1)) ∧
+              ∀ x, thick x ≤ H (q k x) ∧ ∀ x', foot x = foot x' → q k x = q k x' := by
   have ho := h.one_val
   have hop := Fin.lt_def.1 h.one_lt
   have hpn := h.p_val

@@ -34,7 +34,7 @@ theorem exists_ends [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)] (h 
       (e : Glue.Space w.tetGlue ℝ 2 ≃ Folded (fun _ => (1 : ℝ)) r₀ r₁),
       Continuous e ∧ Continuous e.symm ∧ M 2 = Glue.pt (Glue.rowE w.ell 2) ∧
         (∀ k, 2 ≤ k → k ≤ 3 * (p.val - 1) → FlipMaps (Glue.rowF w.ell k) (Glue.rowG w.ell k) (q k)
-          (rowNu w.ell M k) (M (k + 1))) ∧
+          (rowNu w.ell M k) (M (k + 1)) ∧ ∀ x x', foot x = foot x' → q k x = q k x') ∧
         (r₀ = foldOf (M 2) (foldφ₀ (w.letter one)) fun s a => a.map (foldτ₀ (w.letter one) s)) ∧
         (r₁ = foldOf (M (3 * (p.val - 1) + 1)) (foldφ₁ (w.letter p)) fun s a => a.map (foldτ₁ (w.letter p) s)) ∧
         ∀ r, r = r₀ ∨ r = r₁ → ∃ f : Glue.Space (Glue.rowE w.ell 2) ℝ 2 ≃ EndCyl, Continuous f ∧ Continuous f.symm ∧

@@ -47,7 +47,8 @@ theorem exists_layered {X S : Type*} [TopologicalSpace X] [Finite S] [DecidableE
       IsMarked (fun s a => (L N s a).1) ∧ Respects ℝ (E N) (fun s a => (L N s a).1) ∧
       (∀ s, IsProperMap fun a => (L N s a).1) ∧
       (∀ i < N, ∀ p, Φ (J i p) = u i p) ∧ (∀ s a, Φ (L 0 s a) = W 0 s a) ∧
-      (∀ s a, Φ (L N s a) = W N s a) ∧ ∀ i < N, ∀ p, thick p ≤ h (J i p).1 := by
+      (∀ s a, Φ (L N s a) = W N s a) ∧ ∀ i < N, ∀ p, thick p ≤ h (J i p).1 ∧
+        ∀ p', foot p = foot p' → (J i p).1 = (J i p').1 := by
   -- Every surface is closed.
   have hE : ∀ i ≤ N, (E i).IsSurf := by
     intro i
@@ -277,7 +278,8 @@ theorem exists_layered {X S : Type*} [TopologicalSpace X] [Finite S] [DecidableE
     rw [show (∑ j ∈ Finset.range 0, H j (μ 0 s a)) = 0 from Finset.sum_range_zero _, p3]
     exact hV 0 _ N.zero_le s a rfl
   · exact (p4 _).trans (hV N _ le_rfl s a rfl)
-  · rw [← (hQ i hi).2.2.1 p]
+  · refine ⟨?_, (hQ i hi).2.2.2.2.2.1 p⟩
+    rw [← (hQ i hi).2.2.1 p]
     exact Finset.single_le_sum (f := fun j => H j (q i p)) (fun j hj => H0 j (Finset.mem_range.1 hj) _)
       (Finset.mem_range.2 hi)
 

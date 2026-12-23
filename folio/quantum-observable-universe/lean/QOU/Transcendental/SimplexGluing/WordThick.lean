@@ -36,7 +36,7 @@ theorem exists_thick [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)] (h
         Respects ℝ (Glue.rowE w.ell (3 * (p.val - 1) + 1)) (M (3 * (p.val - 1) + 1)) ∧
         (∀ s, IsProperMap (M (3 * (p.val - 1) + 1) s)) ∧
         ∀ k, 2 ≤ k → k ≤ 3 * (p.val - 1) → FlipMaps (Glue.rowF w.ell k) (Glue.rowG w.ell k) (q k)
-          (rowNu w.ell M k) (M (k + 1)) := by
+          (rowNu w.ell M k) (M (k + 1)) ∧ ∀ x x', foot x = foot x' → q k x = q k x' := by
   obtain ⟨H, μ, e, cH, H0, hμ, rμ, pμ, ce, ce', M, q, M2, rfl, hq⟩ := exists_folded h
   have hop := Fin.lt_def.1 h.one_lt
   have ho := h.one_val
@@ -60,7 +60,7 @@ theorem exists_thick [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)] (h
     exact isProperMap_iff_isClosedMap_and_compact_fibers.2 ⟨h1, h2, fun y => (h3 y).isCompact⟩
   rw [← M2] at m2 r2 p2
   have key := exists_row_thick (ℓ := w.ell) (P := p.val) (by omega) hmix cH H0
-    (fun k a b => (hq k a b).1) (fun k a b => (hq k a b).2) m2 r2 p2 hμ rμ pμ
+    (fun k a b => (hq k a b).1) (fun k a b x => ((hq k a b).2 x).1) m2 r2 p2 hμ rμ pμ
   rw [e1, ep, M2] at key
   obtain ⟨e', c1, c1'⟩ := key
   -- The two descriptions of the foldings.
@@ -89,7 +89,8 @@ theorem exists_thick [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)] (h
   refine ⟨M, q, (e.trans ⟨Quot.map id fun x y => (rel x y).1, Quot.map id fun x y => (rel x y).2,
     by rintro ⟨x⟩; rfl, by rintro ⟨x⟩; rfl⟩).trans e',
     c1.comp ((continuous_quot_lift _ continuous_quot_mk).comp ce),
-    ce'.comp ((continuous_quot_lift _ continuous_quot_mk).comp c1'), M2, hμ, rμ, pμ, fun k a b => (hq k a b).1⟩
+    ce'.comp ((continuous_quot_lift _ continuous_quot_mk).comp c1'), M2, hμ, rμ, pμ, fun k a b =>
+      ⟨(hq k a b).1, fun x => ((hq k a b).2 x).2⟩⟩
 
 end Word
 
