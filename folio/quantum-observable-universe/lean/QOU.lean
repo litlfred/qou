@@ -3542,6 +3542,7 @@ import QOU.BraidsAndKnots.GenBraid.WordPic
 import QOU.BraidsAndKnots.GenBraid.WordStep
 import QOU.BraidsAndKnots.GenBraid.WordCross
 import QOU.BraidsAndKnots.GenBraid.WordPiece
+import QOU.BraidsAndKnots.Braiding.WordAlexander
 import QOU.BraidsAndKnots.ConnectedSum.OneCrossing
 import QOU.BraidsAndKnots.ConnectedSum.ClosedBraid
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
