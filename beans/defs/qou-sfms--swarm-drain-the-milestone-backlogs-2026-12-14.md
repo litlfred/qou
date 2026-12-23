@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T01:14:00Z
+updated_at: 2026-12-23T01:50:34Z
 parent: qou-swrm
 ---
 
@@ -704,3 +704,7 @@ PR 17838 merged. qou-07pq proved for every finite type, card posted. Claimed nex
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PR #17840 merged. Two owner cards open: #17815 with #17828, and #17865 with #17866 and #17873. All five are proved and saved as patches in the project folder.
+
+## 2026-12-23T01:50Z thread "Drain the exposition backlog lane"
+
+PR 17774 (five corrections, #17773) merged on 23 December 2026.

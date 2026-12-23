@@ -18,6 +18,8 @@ Lean: `BraidKnotOctonion/HeckeSemisimpleCriterion.lean`, `isSemisimpleRing_hecke
 
 - the pull request is merged and the two citing blocks link to the new proposition.
 
+Related: qou-otbb (completed) and PR 17274 cover generic q only. New here: the converse, roots of unity of large order, positive characteristic, and commutative base rings.
+
 ## Left over, for whoever is next
 
 - `SchurElementCriterion` (`X` arbitrary) carries no content as stated; see `WenzlSchurElementInstances.lean`.
