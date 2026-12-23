@@ -284,7 +284,7 @@ def _y_lambda_at_convention_C_HISTORICAL(
 
     NO SIDE EFFECT on global `mp.dps` (since 2026-10-13)
     ---------------------------------------------------
-    Until 2026-10-13 the FIRST call ASSIGNED global `mp.dps = 50`, through
+    Until 2026-10-13 the FIRST call ASSIGNED global working precision to 50 dps, through
     the lazy import of `y_lambda_su_n`, whose module scope ran
     `set_compute_dps(50)` so its registry `mpf()` literals were not parsed at
     15 dps.  That silently LOWERED every caller running at 60/70 (measured:

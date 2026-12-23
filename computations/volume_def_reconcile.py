@@ -53,16 +53,15 @@ from codata_constants import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = COMPUTE_DPS
-
 HERE = Path(__file__).resolve().parent
 WITNESS = HERE / "volume-def-reconcile.witness.json"
 
 # CODATA reference masses (MeV) — for raw m_p readings only, NEVER for fitting.
 # Imported from the central registry (P31: no hardcoded CODATA literals).
-M_E = mp.mpf(M_E_MEV)                              # electron mass (CAL-1)
-M_AVG_CODATA = (mp.mpf(M_P_MEV_VALIDATION)
-                + mp.mpf(M_N_MEV_VALIDATION)) / 2  # (m_p+m_n)/2
+with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+    M_E = mp.mpf(M_E_MEV)                              # electron mass (CAL-1)
+    M_AVG_CODATA = (mp.mpf(M_P_MEV_VALIDATION)
+                    + mp.mpf(M_N_MEV_VALIDATION)) / 2  # (m_p+m_n)/2
 
 
 def borromean_trM_normalized(q: mp.mpf, qi: mp.mpf) -> mp.mpf:
@@ -78,6 +77,11 @@ def borromean_trM_normalized(q: mp.mpf, qi: mp.mpf) -> mp.mpf:
 
 
 def main() -> None:
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     q, qi, _z = load_q_50dps()
     hbar_q = 1 - qi  # ℏ_q = 1 − q⁻¹
     start = time.monotonic()

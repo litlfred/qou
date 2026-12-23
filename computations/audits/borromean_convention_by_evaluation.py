@@ -119,7 +119,8 @@ out = {"file": rel, "symbol": sym}
 try:
     from mpmath import mp
     from qou_substrate.constants import Q_50_DIGIT_STR
-    mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(60)
     q0 = mp.mpf(Q_50_DIGIT_STR)
     import importlib.util
     p = Path(root) / rel
@@ -163,9 +164,9 @@ def main() -> int:
     reg = json.loads(REGISTRY.read_text())
     ref = {c["id"]: c.get("value_at_beta_bor") for c in reg["conventions"]}
     from mpmath import mp
-    mp.dps = 60
-    refC, refD = mp.mpf(ref["C"]), mp.mpf(ref["D"])
-    tol = mp.mpf("1e-12")
+    with mp.workdps(max(60, mp.dps)):
+        refC, refD = mp.mpf(ref["C"]), mp.mpf(ref["D"])
+        tol = mp.mpf("1e-12")
 
     worker = Path(ROOT / "computations/audits/_borromean_conv_worker.py")
     worker.write_text(WORKER)

@@ -60,20 +60,20 @@ VERSIONS = ("1.3.0", "1.4.1")
 #: evaluated at 60 dps, compared at 55 significant digits
 SNIPPET = r"""
 import mpmath as mp, json
-mp.mp.dps = 60
-V = 2*mp.clsin(2, mp.pi/3)
-R = mp.mpf("206.7682827")
-out = {
- "_version": mp.__version__,
- "Vol_4_1_eq_2_Cl2_pi_over_3": mp.nstr(V, 55),
- "Lambda_pi_over_3":           mp.nstr(mp.clsin(2, 2*mp.pi/3)/2, 55),
- "q0_muon_solve":              mp.nstr(mp.findroot(lambda q: (1-1/q)**2 - V/R,
-                                                   mp.mpf("1.11")), 55),
- "e":                          mp.nstr(mp.e, 55),
- "zeta_3":                     mp.nstr(mp.zeta(3), 55),
- "besselj_0_1":                mp.nstr(mp.besselj(0, 1), 55),
- "hyp2f1_1_2_3_half":          mp.nstr(mp.hyp2f1(1, 2, 3, mp.mpf(1)/2), 55),
- "polylog_2_half":             mp.nstr(mp.polylog(2, mp.mpf(1)/2), 55),
+with mp.workdps(60):
+ V = 2*mp.clsin(2, mp.pi/3)
+ R = mp.mpf("206.7682827")
+ out = {
+  "_version": mp.__version__,
+  "Vol_4_1_eq_2_Cl2_pi_over_3": mp.nstr(V, 55),
+  "Lambda_pi_over_3":           mp.nstr(mp.clsin(2, 2*mp.pi/3)/2, 55),
+  "q0_muon_solve":              mp.nstr(mp.findroot(lambda q: (1-1/q)**2 - V/R,
+                                                    mp.mpf("1.11")), 55),
+  "e":                          mp.nstr(mp.e, 55),
+  "zeta_3":                     mp.nstr(mp.zeta(3), 55),
+  "besselj_0_1":                mp.nstr(mp.besselj(0, 1), 55),
+  "hyp2f1_1_2_3_half":          mp.nstr(mp.hyp2f1(1, 2, 3, mp.mpf(1)/2), 55),
+  "polylog_2_half":             mp.nstr(mp.polylog(2, mp.mpf(1)/2), 55),
  "gamma_one_third":            mp.nstr(mp.gamma(mp.mpf(1)/3), 55),
  "sqrt_2":                     mp.nstr(mp.sqrt(2), 55),
 }
@@ -135,6 +135,12 @@ def run_under(tree: Path) -> dict:
 
 
 def main() -> int:
+    import mpmath as _mp
+    with _mp.workdps(max(70, _mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("mpmath-version-staleness", engine="mpmath")
     w.set_description(
         "A/B of the framework's load-bearing mpmath primitives under mpmath "

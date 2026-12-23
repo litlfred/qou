@@ -71,7 +71,6 @@ sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 60
 
 q = sp.Symbol("q", positive=True)
 npos, nneg = sp.symbols("n_plus n_minus", integer=True, nonnegative=True)
@@ -226,18 +225,19 @@ hdr("[5] The number, and the gap (mpmath, 60 dps -- no float64)")
 
 from qou_substrate.constants import q_at  # noqa: E402
 
-q0 = q_at(dps=60)
-delta_cp = (q0 - 1 / q0) / (q0 + 1 / q0)
-eta_obs = mp.mpf("6.1e-10")          # PDG 2024 baryon-to-photon ratio, order only
+with mp.workdps(max(60, mp.mp.dps)):
+    q0 = q_at(dps=60)
+    delta_cp = (q0 - 1 / q0) / (q0 + 1 / q0)
+    eta_obs = mp.mpf("6.1e-10")          # PDG 2024 baryon-to-photon ratio, order only
 
-print(f"  q0                          = {mp.nstr(q0, 30)}")
-print(f"  delta_CP = tanh(ln q0)      = {mp.nstr(delta_cp, 30)}")
-print(f"  tanh(log(q0)) cross-check   = {mp.nstr(mp.tanh(mp.log(q0)), 30)}")
-assert abs(delta_cp - mp.tanh(mp.log(q0))) < mp.mpf("1e-55")
-print()
-print(f"  observed eta (PDG, order)   = {mp.nstr(eta_obs, 3)}")
-print(f"  delta_CP / eta              = {mp.nstr(delta_cp / eta_obs, 6)}")
-print(f"  log10 of that ratio         = {mp.nstr(mp.log10(delta_cp / eta_obs), 6)}")
+    print(f"  q0                          = {mp.nstr(q0, 30)}")
+    print(f"  delta_CP = tanh(ln q0)      = {mp.nstr(delta_cp, 30)}")
+    print(f"  tanh(log(q0)) cross-check   = {mp.nstr(mp.tanh(mp.log(q0)), 30)}")
+    assert abs(delta_cp - mp.tanh(mp.log(q0))) < mp.mpf("1e-55")
+    print()
+    print(f"  observed eta (PDG, order)   = {mp.nstr(eta_obs, 3)}")
+    print(f"  delta_CP / eta              = {mp.nstr(delta_cp / eta_obs, 6)}")
+    print(f"  log10 of that ratio         = {mp.nstr(mp.log10(delta_cp / eta_obs), 6)}")
 print("""
   Eight and a half orders of magnitude.  qou-fi93 already rules that this is a
   DISCONNECTION, not a suppression to be found -- and section 1 says why in

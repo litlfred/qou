@@ -100,7 +100,11 @@ def fmt(x: mpf) -> str:
 
 
 def main() -> int:
-    mp.mp.dps = 80
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
 
     # ---- Part 1: exact identities -------------------------------------
     u, q = sp.symbols("u q", positive=True)

@@ -68,7 +68,6 @@ sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 60
 
 q = sp.Symbol("q", positive=True)
 t = sp.Symbol("t")          # stands for q + q^-1
@@ -240,19 +239,20 @@ hdr("[5] Numerical tie at the proton pin (mpmath, 60 dps -- no float64)")
 
 from qou_substrate.constants import q_at  # noqa: E402
 
-q0 = q_at(dps=60)
-skein0 = q0 - 1 / q0
-even0 = q0 + 1 / q0
-ratio = skein0 / even0
-tanh_lnq = mp.tanh(mp.log(q0))
+with mp.workdps(max(60, mp.mp.dps)):
+    q0 = q_at(dps=60)
+    skein0 = q0 - 1 / q0
+    even0 = q0 + 1 / q0
+    ratio = skein0 / even0
+    tanh_lnq = mp.tanh(mp.log(q0))
 
-print(f"  q0                       = {mp.nstr(q0, 30)}   (proton pin)")
-print(f"  generator  q0 - 1/q0     = {mp.nstr(skein0, 30)}")
-print(f"  bar-even   q0 + 1/q0     = {mp.nstr(even0, 30)}")
-print(f"  odd/even ratio           = {mp.nstr(ratio, 30)}")
-print(f"  tanh(ln q0)              = {mp.nstr(tanh_lnq, 30)}")
-print(f"  difference               = {mp.nstr(abs(ratio - tanh_lnq), 5)}")
-assert abs(ratio - tanh_lnq) < mp.mpf("1e-55")
+    print(f"  q0                       = {mp.nstr(q0, 30)}   (proton pin)")
+    print(f"  generator  q0 - 1/q0     = {mp.nstr(skein0, 30)}")
+    print(f"  bar-even   q0 + 1/q0     = {mp.nstr(even0, 30)}")
+    print(f"  odd/even ratio           = {mp.nstr(ratio, 30)}")
+    print(f"  tanh(ln q0)              = {mp.nstr(tanh_lnq, 30)}")
+    print(f"  difference               = {mp.nstr(abs(ratio - tanh_lnq), 5)}")
+    assert abs(ratio - tanh_lnq) < mp.mpf("1e-55")
 print()
 print("  This is qou-hjs8's delta_CP, and the identification is now explained")
 print("  rather than observed: delta_CP is the generator over the bar-even")

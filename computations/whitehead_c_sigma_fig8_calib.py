@@ -79,8 +79,7 @@ def neville_1overN(Ns, vals):
     return T[m - 1][0]
 
 
-if __name__ == "__main__":
-    mp.mp.dps = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+def _run_main() -> None:
     VOL41 = 2 * mp.im(mp.polylog(2, mp.exp(mp.pi * 1j / 3)))   # Vol(4_1)=2·Im Li₂(e^{iπ/3})
     A = VOL41 / (2 * mp.pi)
     print(f"figure-eight c_σ calibration — mpmath dps={mp.mp.dps}")
@@ -133,3 +132,9 @@ if __name__ == "__main__":
         wit, script_path=__file__, engine=None, q0_anchor=False)
     atomic_write_json(out, wit, indent=2, ensure_ascii=True)
     print(f"\n  Witness: {out}")
+
+
+if __name__ == "__main__":
+    _dps = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+    with mp.workdps(max(_dps, mp.mp.dps)):
+        _run_main()

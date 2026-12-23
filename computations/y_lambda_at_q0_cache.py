@@ -33,12 +33,13 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-mp.mp.dps = 60   # eval headroom; we serialise the leading 50 dps
+_WORK_DPS = 70   # eval headroom; we serialise the leading 50 dps
 
 from q_parameter import Q_MP  # noqa: E402
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
 
-Q_MP_STR = str(Q_MP)
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q_MP_STR = str(Q_MP)
 
 
 def _eval_one(args: tuple) -> dict:
@@ -73,17 +74,21 @@ def _eval_one(args: tuple) -> dict:
     D exists to produce, against C's 0.0227449425773...).
     """
     n, partition = args
-    mp.mp.dps = 60
-    q0 = mp.mpf(Q_MP_STR)
-    with mp.workdps(60):
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        q0 = mp.mpf(Q_MP_STR)
         val = y_lambda_wenzl_bridge_numeric(list(partition), q0, dps=50)
-    # Per Copilot PR #619 review: trim to exactly 50 dps so the field
-    # name ("y_at_q0_50dps") matches the stored precision (was ~60 dps).
-    s = mp.nstr(val, 50, strip_zeros=False)
+        # Per Copilot PR #619 review: trim to exactly 50 dps so the field
+        # name ("y_at_q0_50dps") matches the stored precision (was ~60 dps).
+        s = mp.nstr(val, 50, strip_zeros=False)
     return {"n": n, "partition": list(partition), "y_at_q0_50dps": s}
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     # Construct WitnessBuilder up front to capture full durationMs
     # (Copilot PR #619 review).
     from witness_base import WitnessBuilder
@@ -191,7 +196,7 @@ def main() -> int:
                 "cached_y_at_q0": str(cached_val),
                 "rel_err": str(rel_err),
                 # Compared in mpmath, not float64. `rel_err` is computed at
-                # mp.dps = 50 and the bar sits at 1e-15; round-tripping it
+                # 50 dps and the bar sits at 1e-15; round-tripping it
                 # through binary64 to make the comparison narrows a 50-digit
                 # quantity to ~16 digits for no reason (bean qou-srvu, riding
                 # on the assertion drain). The emitted boolean is unchanged.
@@ -242,7 +247,7 @@ def main() -> int:
             expected="0",
             tolerance="1e-15",
             source="largest per-atom relative error across `sanity_check`; "
-                   "computed at mp.dps = 50, so the 1e-15 bar is well above "
+                   "computed at 50 dps, so the 1e-15 bar is well above "
                    "the arithmetic floor rather than at it",
         )
     out = w.save()
