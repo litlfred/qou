@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-12-23T08:23:00Z
+updated_at: 2026-12-23T09:06:00Z
 parent: qou-cdx1
 ---
 
@@ -396,3 +396,5 @@ _2026-12-22T19:28:14Z_ — Batch 2 READY PR #17573 (Refs #17155, head `f9cbeffda
 - Remaining 31 triaged: 2 slow raw-float64 h2plus (`certify_hpos_large` ~20m, `certify_hpos_small` ~40-75m), 17 slow/heavy >3m runs, 7 value-moving on re-run (including `beta-asymmetry-shape`), 5 failing/missing container dep (`highspy`/`msolve`/assertion).
 
 - **2026-12-23T08:23:00Z (antigravity swarm):** Gate-Greening Batch 3 Ready PR **`#18153`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-green-q0-anchor-and-never-raises-2026-12-23`, head `3224073fc8e5`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 202 open PRs): turned **`never_raises_dps_audit.py --strict` EXIT 0 GREEN** (`1 -> 0` NEW via `gram_h3_det_factorization.py`), confirmed **`mpf_import_time_dps_audit.py --strict` EXIT 0 GREEN**, and drained **`q0_anchor_ratchet.py --strict` `26 -> 20` NEW** (`19` once `#18091` merges) across 6 fast producers (with `#18023` already MERGED onto `origin/main`!).
+
+- **2026-12-23T09:06:00Z (antigravity swarm):** Gate-Greening Batch 4 Ready PR **`#18167`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-q0-anchor-certifiers-batch4-2026-12-23`, head `7b96af3edce9`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, 0 overlaps across 166 open PRs): stamped `q0Anchor = "independent"` across 3 exact-rational certifiers (`r1_dirac_coulomb.py` sped up `>180s -> 96s` via exact geometric-sum closed form + rational `poly_x`, `hecke_mirror_probe.py`, `certify_c1.py`), 3/3 100% bit-for-bit identical, driving `q0_anchor_ratchet` NEW to `16` combined with `#18091` + `#18153`.
