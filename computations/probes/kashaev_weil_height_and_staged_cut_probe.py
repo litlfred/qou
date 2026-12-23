@@ -60,8 +60,7 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 WORK_DPS = 360
 FAST_DPS = 120
 OUT_DPS = 80
-set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
+set_compute_dps(max(WORK_DPS, mp.mp.dps))
 
 
 def fmt80(val: mp.mpf) -> str:
@@ -119,9 +118,7 @@ def symbolic_kashaev_norm(n: int) -> int:
 
 def eval_kashaev_conjugates(n: int, dps: int) -> list[tuple[int, mp.mpf]]:
     """Evaluate sigma_r(J_n(4_1)) for 1 <= r < n/2 with gcd(r, n) = 1 at precision `dps`."""
-    old_dps = mp.mp.dps
-    mp.mp.dps = dps
-    try:
+    with mp.workdps(dps):
         pi_val = mp.pi
         out: list[tuple[int, mp.mpf]] = []
         for r in range(1, (n + 1) // 2):
@@ -137,12 +134,10 @@ def eval_kashaev_conjugates(n: int, dps: int) -> list[tuple[int, mp.mpf]]:
                 total += prod
             out.append((r, total))
         return out
-    finally:
-        mp.mp.dps = old_dps
 
 
 def measure_kashaev_four_scale_hierarchy() -> tuple[mp.mpf, dict[str, object]]:
-    mp.mp.dps = WORK_DPS
+    set_compute_dps(max(WORK_DPS, mp.mp.dps))
     omega = mp.exp(mp.mpc(0, 1) * mp.pi / 3)
     vol_41 = 2 * mp.im(mp.polylog(2, omega))
     vol_over_2pi = vol_41 / (2 * mp.pi)
@@ -286,7 +281,7 @@ def measure_kashaev_four_scale_hierarchy() -> tuple[mp.mpf, dict[str, object]]:
     one_loop_p397 = mp.mpf(0)
     for p in (139, 199, 397):
         conjs = eval_kashaev_conjugates(p, FAST_DPS)
-        mp.mp.dps = WORK_DPS
+        set_compute_dps(max(WORK_DPS, mp.mp.dps))
         d_p = len(conjs)
         log_vals = [mp.log(val) for _, val in conjs]
         ln_house = log_vals[0]
@@ -383,7 +378,7 @@ def measure_surreal_laurent_and_staged_cuts() -> dict[str, object]:
             }
         )
 
-    mp.mp.dps = WORK_DPS
+    set_compute_dps(max(WORK_DPS, mp.mp.dps))
     staged_rows: list[dict[str, object]] = []
     for n in (5, 10, 20, 40, 60):
         q = mp.exp(2 * mp.mpc(0, 1) * mp.pi / n)
@@ -427,7 +422,7 @@ def measure_surreal_laurent_and_staged_cuts() -> dict[str, object]:
 
 def main() -> None:
     q0 = q_at(WORK_DPS)
-    mp.mp.dps = WORK_DPS
+    set_compute_dps(max(WORK_DPS, mp.mp.dps))
     hbar_q0 = mp.log(q0)
 
     vol_41, sec1 = measure_kashaev_four_scale_hierarchy()

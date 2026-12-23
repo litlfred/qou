@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-07T13:39:32.931743+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "computedAt": "2026-12-22T23:28:25.737526+00:00",
+  "commitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
   "assertions": [
     {
       "name": "refinement_options_ordered_a_gt_b_gt_c",
@@ -13,24 +13,30 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 17,
   "computation": "lambda-scale-refinements-composed-predictions",
   "scriptFile": "lambda_scale_refinements_composed_predictions.py",
-  "scriptHash": "0cf110f553a7",
-  "scriptCommitSha": "60e8cafa0252189b203c9c8b21cebb5f8c6f5d28",
+  "scriptHash": "c469869ca3ac",
+  "scriptCommitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/lambda_scale_refinements_composed_predictions.py"
+    ],
+    "reproduce": "python3 -u computations/lambda_scale_refinements_composed_predictions.py"
   },
   "description": "Composed framework m_p, m_n predictions: three scale-factor options (canonical alone / canonical + Yekutieli additive / Bring color-tube Φ_q pentagon) × proved flavor-split (PR #942). Per user 2026-05-23 directives. Best framework m_p prediction currently option (c) Bring color-tube at ~700 ppm; option (b) Yekutieli additive at ~1.3 %; option (a) canonical alone at ~3 %. Layer-2 flavor split matches Δm to 0.03 % (PROVED). Production today is option (a).",
   "contentBlock": "ident:borromean-baryon-mass-formula",
@@ -46,9 +52,9 @@
         "m_avg_MeV": "966.049824466597536",
         "m_p_pred_MeV": "965.384675510658027",
         "m_n_pred_MeV": "966.714973422537044",
-        "rel_m_avg_vs_codata_pct": "2.88960786",
-        "rel_m_p_vs_codata_pct": "2.889629532",
-        "rel_m_n_vs_codata_pct": "2.889586218"
+        "rel_m_avg_vs_codata_pct": "2.889607713",
+        "rel_m_p_vs_codata_pct": "2.889629393",
+        "rel_m_n_vs_codata_pct": "2.889586063"
       },
       {
         "option": "b",
@@ -57,9 +63,9 @@
         "m_avg_MeV": "950.780338713711655",
         "m_p_pred_MeV": "950.125703172555771",
         "m_n_pred_MeV": "951.434974254867539",
-        "rel_m_avg_vs_codata_pct": "1.263323831",
-        "rel_m_p_vs_codata_pct": "1.26334516",
-        "rel_m_n_vs_codata_pct": "1.263302531"
+        "rel_m_avg_vs_codata_pct": "1.263323686",
+        "rel_m_p_vs_codata_pct": "1.263345023",
+        "rel_m_n_vs_codata_pct": "1.263302378"
       },
       {
         "option": "c",
@@ -68,15 +74,15 @@
         "m_avg_MeV": "938.28969083431341",
         "m_p_pred_MeV": "937.643655410030978",
         "m_n_pred_MeV": "938.935726258595843",
-        "rel_m_avg_vs_codata_pct": "-0.06699871557",
-        "rel_m_p_vs_codata_pct": "-0.06697766649",
-        "rel_m_n_vs_codata_pct": "-0.06701973568"
+        "rel_m_avg_vs_codata_pct": "-0.06699885873",
+        "rel_m_p_vs_codata_pct": "-0.06697780175",
+        "rel_m_n_vs_codata_pct": "-0.06701988672"
       }
     ],
     "delta_m_over_M_N_substrate": "0.00137704896599255450539757",
-    "delta_m_over_M_N_codata": "0.00137746993978103053256773",
-    "delta_m_rel_diff_pct": "-0.0305613775167353",
-    "M_P_CODATA_ref": "938.27208816",
-    "M_N_CODATA_ref": "939.56542052"
+    "delta_m_over_M_N_codata": "0.001377470097566038057432631",
+    "delta_m_rel_diff_pct": "-0.0305728287116855",
+    "M_P_CODATA_ref": "938.27208943",
+    "M_N_CODATA_ref": "939.56542194"
   }
 }

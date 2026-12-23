@@ -34,10 +34,12 @@ from q_parameter import Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 from exact_algebraic import schwinger_branch  # noqa: E402
 
-mp.mp.dps = 60
-
-
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP  # proton pin
     qi = 1 / q
     h = q - qi

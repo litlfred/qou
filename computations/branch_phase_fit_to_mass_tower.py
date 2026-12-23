@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
+import mpmath as mp
 import sys
 from itertools import product
 from pathlib import Path
@@ -126,15 +127,30 @@ def main() -> None:
         "A=2 -> A=3 not derived from first principles."
     )
 
-    # Add per-atom assertions for fit-quality tracking
-    for atom, fit in fits.items():
-        w.add_assertion(
-            name=f"{atom}_branch_phase_fit",
-            computed=float(fit["predicted"]),
-            expected=float(fit["observed"]),
-            tolerance=0.05,  # 5% — fit is suggestive, not exact
-            source="approach_1_multi_brane (tr-m-plus-tower-and-log)",
-        )
+    # Add per-atom assertions for fit-quality tracking (mpmath high-precision)
+    with mp.workdps(max(70, mp.mp.dps)):
+        _sin72_mp = 2 * mp.fabs(mp.sin(2 * mp.pi / 5))
+        _sin144_mp = 2 * mp.fabs(mp.sin(4 * mp.pi / 5))
+        _phi_mp = (1 + mp.sqrt(5)) / 2
+        _cand_mp = {
+            "sum_all_distinct (sin72+sin144)": _sin72_mp + _sin144_mp,
+            "2*sin72":                          2 * _sin72_mp,
+            "2*sin144":                         2 * _sin144_mp,
+            "sin72 + 2*sin144":                 _sin72_mp + 2 * _sin144_mp,
+            "2*sin72 + sin144":                 2 * _sin72_mp + _sin144_mp,
+            "(sin72+sin144) * phi/2":           (_sin72_mp + _sin144_mp) * _phi_mp / 2,
+            "avg of 3.078 and 3.804":           (_sin72_mp + _sin144_mp + 2 * _sin72_mp) / 2,
+        }
+        for atom, fit in fits.items():
+            _pred_mp = _cand_mp[fit["best_candidate"]]
+            _obs_str = str(fit["observed"])
+            w.add_assertion(
+                name=f"{atom}_branch_phase_fit",
+                computed=mp.nstr(_pred_mp, 50),
+                expected=_obs_str,
+                tolerance=0.05,  # 5% — fit is suggestive, not exact
+                source="approach_1_multi_brane (tr-m-plus-tower-and-log)",
+            )
 
     out = w.save()
     print(f"Witness: {out}")

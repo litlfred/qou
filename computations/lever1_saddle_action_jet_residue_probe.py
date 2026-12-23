@@ -46,6 +46,7 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
+from certified_roots import poly_roots  # noqa: E402
 
 set_compute_dps()
 Xs, zs = sp.symbols('X z')
@@ -53,8 +54,7 @@ PXZ = Xs ** 3 + (zs + 1) * Xs ** 2 + (zs ** 2 + zs + 1) * Xs + (zs ** 3 + zs ** 
 
 
 def cubic_roots(z):
-    return mp.polyroots([1, z + 1, z ** 2 + z + 1, z ** 3 + z ** 2 + z + 1],
-                        maxsteps=120, extraprec=60)
+    return poly_roots([1, z + 1, z ** 2 + z + 1, z ** 3 + z ** 2 + z + 1])
 
 
 def branch_points():
@@ -63,8 +63,8 @@ def branch_points():
     The discriminant 18bcd - 4b^3 d + b^2 c^2 - 4c^3 - 27d^2 (b, c, d the
     coefficients of PXZ) is an explicit Z-polynomial in z, expanded exactly here
     (was a 7-node float interpolation); its roots are exact CRootOf cuts with
-    rational isolating rectangles (exact_algebraic, bean qou-y3xi; was
-    mp.polyroots). Listed as reciprocal pairs (z, 1/z): z the root inside the
+    rational isolating rectangles (exact_algebraic, bean qou-y3xi; replaces
+    iterative root-finding). Listed as reciprocal pairs (z, 1/z): z the root inside the
     unit circle (on it, the one with Im > 0), pairs by (Re z, Im z)."""
     from exact_algebraic import all_roots_mp
     b, c, d = zs + 1, zs ** 2 + zs + 1, zs ** 3 + zs ** 2 + zs + 1

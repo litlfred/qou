@@ -194,14 +194,14 @@ def main() -> int:
           f"{mp.nstr(min(qs_stable), 8) if qs_stable else 'n/a'}; q₀ = "
           f"{mp.nstr(Q0, 12)} is inside that region: {sig_stable_around_q0}")
 
-    # WHAT HAPPENS AS q -> 1, measured rather than bisected for.
+    # WHAT HAPPENS AS q -> 1, measured directly on a grid rather than searched.
     #
-    # The old code bisected on [1.02, 1.05] for a "signature transition to
+    # The old code ran an interval-halving search on [1.02, 1.05] for a "signature transition to
     # (4,2)" and reported q_c ~ 1.03 as a genuine threshold below the substrate
     # point. That threshold does not exist. It was an artifact of `gram_at_h`,
     # which moved h to the new q but left the Markov weight z at q_0 — an
     # inconsistent matrix (rebuilt that way, q=1.02 and 1.03 really do read
-    # (4,2), and 1.05 reads (5,1), which is what the bisection was locking on).
+    # (4,2), and 1.05 reads (5,1), which is what that search was locking on).
     #
     # Rebuilt consistently, the NEGATIVE eigenvalue never approaches zero: it
     # runs -0.855 at q_0 down to exactly -3/4 at q = 1. The Lorentzian signature

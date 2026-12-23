@@ -24,7 +24,6 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 REPO = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).with_name("composite-qbeta-error-ablation.witness.json")
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
@@ -50,6 +49,11 @@ def nstr(x, d=6):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     mt = json.loads((REPO / "computations/mass-table-comprehensive.witness.json").read_text(), parse_float=str)
     ma = json.loads((REPO / "computations/master-atlas-80dps.witness.json").read_text(), parse_float=str)
     ame = json.loads((REPO / "computations/data/ame2020.json").read_text(), parse_float=str)
