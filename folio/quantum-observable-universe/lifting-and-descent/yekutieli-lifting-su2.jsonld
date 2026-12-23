@@ -12,9 +12,10 @@
   ],
   "label": "ex:yekutieli-lifting-su2",
   "kind": "example",
-  "title": "Categorical lifting for $\\mathrm{SU}(2)$: the band $\\mathcal{O}^{\\times}$ gives no obstruction",
+  "title": "Lifting for $\\mathrm{SU}(2)$: the brane tower and the band $\\mathcal{O}^{\\times}$ give no obstruction",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
+    "papers/quantum-observable-universe/blocks/prop-tangent-torsor-lifting",
     "papers/quantum-observable-universe/blocks/ex-quantum-characteristic-classes-su2"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",

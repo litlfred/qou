@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
     "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
+    "papers/quantum-observable-universe/blocks/prop-tangent-torsor-lifting",
     "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
