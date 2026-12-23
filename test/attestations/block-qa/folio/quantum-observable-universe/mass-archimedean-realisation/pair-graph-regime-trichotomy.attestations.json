@@ -59,6 +59,22 @@
         "reviewed_at": "2026-11-21T08:17:12.291Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-18 review: the paragraph on regime-switching selection was relocated verbatim from the prose to a .ts authorNote (the selection-against-target caveat survives there); statement and Lean untouched. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Statement now says natural number A, matching A : N."
+      },
+      {
+        "field_hash": {
+          "md": "b1bb7d4ce314",
+          "ts": "6a9c27fa98a2",
+          "lean": "7d8213b75bc5",
+          "lean_statement": "d725e2b7b731"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ]
   }

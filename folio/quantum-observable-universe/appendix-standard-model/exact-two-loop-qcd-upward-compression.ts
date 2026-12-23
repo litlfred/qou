@@ -41,6 +41,7 @@ export default proposition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-12-23", body: "RT-3 pass 32 (owner card 2026-12-23, \"Fix all 43, one PR\"): the two-loop upward step is corrected to $-11$ (RunDec hep-ph/0004189 eqs. 19-20: $\\alpha_s^{(N_f-1)} = \\alpha_s^{(N_f)}(1 + \\tfrac{11}{72}(\\alpha_s/\\pi)^2)$) in the statement, the proof and the Lean. The producer `computations/standard_model/strong_coupling_upward_rg_probe.py` still applies the decoupling factor upward with the old sign (2-loop and 3-loop terms), so the empirical numbers in this block were computed with the wrong sign. With the sign corrected, the producer's dressed $\\alpha_s(M_Z)$ is $0.11707$, which fails the producer's own 1σ assertion against $0.1180 \\pm 0.0009$; the producer fix is held for an owner decision and the numbers are not yet updated." },
     {
       kind: "status",
       date: "2026-12-09",

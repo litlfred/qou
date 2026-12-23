@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T20:33:08.190865+00:00",
-  "commitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
+  "computedAt": "2026-12-23T08:17:55.424395+00:00",
+  "commitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "assertions": [
     {
       "name": "the_lattice_window_is_converged",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 134,
+  "durationMs": 275,
   "computation": "qbeta-bring-ohara-bridge",
   "scriptFile": "qbeta_bring_ohara_bridge_probe.py",
-  "scriptHash": "4c277c76e716",
-  "scriptCommitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
+  "scriptHash": "5333d3a781ae",
+  "scriptCommitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,
