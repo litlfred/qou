@@ -478,7 +478,9 @@ import MathlibExt.InverseCosetFunction
 import MathlibExt.TraceDeterminant
 import MathlibExt.UnitModulus
 import MathlibExt.AlternatingInsertion
+import MathlibExt.AlternatingMapShift
 import MathlibExt.AlternatingPairing
+import MathlibExt.AveragingCocycle
 import MathlibExt.MultilinearValues
 import MathlibExt.RingInverseSupport
 import MathlibExt.GroupCohomologyDuality
@@ -6186,6 +6188,7 @@ import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
 import QOU.Transcendental.MathlibExt.ClausenSeries
 import QOU.Transcendental.MathlibExt.CompactExtends
 import QOU.Transcendental.MathlibExt.CompactGood
+import QOU.Transcendental.MathlibExt.CocycleForm
 import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation
 import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation.NormTsumSubFinsetSumLe
 import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation.NormCpowHalfSq
@@ -6651,6 +6654,7 @@ import QOU.Transcendental.MathlibExt.Polylog.FiveTerm.RogersLFiveTermAdd
 import QOU.Transcendental.MathlibExt.PolylogarithmReal
 import QOU.Transcendental.MathlibExt.PositiveFormBasis
 import QOU.Transcendental.MathlibExt.PrincipalBundle
+import QOU.Transcendental.MathlibExt.PullbackGrowth
 import QOU.Transcendental.MathlibExt.PrincipalBundle.Hemispheres
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SphereGroup
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SquareLift
@@ -6729,6 +6733,7 @@ import QOU.Transcendental.MathlibExt.VitaliPorter.EventuallyLePow
 import QOU.Transcendental.MathlibExt.VitaliPorter.TendstoCenter
 import QOU.Transcendental.MathlibExt.VitaliPorter.TendstoOnBall
 import QOU.Transcendental.MathlibExt.QGevreyOrder
+import QOU.Transcendental.MathlibExt.QuotientMeasure
 import QOU.Transcendental.MathlibExt.QGevreyOrder.BarNegates
 import QOU.Transcendental.MathlibExt.QGevreyOrder.C1InfCoeffOrderTwo
 import QOU.Transcendental.MathlibExt.QGevreyOrder.CauchyMulBound
@@ -6780,6 +6785,7 @@ import QOU.Transcendental.MathlibExt.InjectionStrongLaw
 import QOU.Transcendental.MathlibExt.MobiusEnergy
 import QOU.Transcendental.MathlibExt.RamanujanMaster.GrowthConditionSharp
 import QOU.Transcendental.MathlibExt.RatioEntireOfSameDivisor
+import QOU.Transcendental.MathlibExt.ReductionComparison
 import QOU.Transcendental.MathlibExt.RigidityReductionScope
 import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
 import QOU.Transcendental.MathlibExt.RothAuxiliary
@@ -6807,6 +6813,7 @@ import QOU.Transcendental.MathlibExt.RothSiegelBound.SiegelHeightLeBase
 import QOU.Transcendental.MathlibExt.RothSiegelBound.SiegelHeightLePow
 import QOU.Transcendental.MathlibExt.RpowAlgebra
 import QOU.Transcendental.MathlibExt.SaddleExpansion
+import QOU.Transcendental.MathlibExt.ScaledGroup
 import QOU.Transcendental.MathlibExt.SaddleExpansion.Coordinate
 import QOU.Transcendental.MathlibExt.SaddleExpansion.ExpLeInvPow
 import QOU.Transcendental.MathlibExt.SaddleExpansion.Moment
@@ -6820,6 +6827,7 @@ import QOU.Transcendental.MathlibExt.SphereMapExtension
 import QOU.Transcendental.MathlibExt.SquareIntegrableBound
 import QOU.Transcendental.MathlibExt.SquareIntegrableClass
 import QOU.Transcendental.MathlibExt.SquareIntegrableComparison
+import QOU.Transcendental.MathlibExt.SquareIntegrableGrowth
 import QOU.Transcendental.MathlibExt.StarDecomposition
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MathlibExt.SinCubeBounds
@@ -7814,6 +7822,7 @@ import QOU.Transcendental.MathlibExt.PullbackSmooth
 import QOU.Transcendental.MathlibExt.SmoothForms
 import QOU.Transcendental.MathlibExt.SmoothFormsAcyclic
 import QOU.Transcendental.MathlibExt.CutoffExistence
+import QOU.Transcendental.MathlibExt.DeterminantNormalisation
 import QOU.Transcendental.MathlibExt.InvariantFormsComparison
 import QOU.Transcendental.MathlibExt.HomogeneousForms
 import QOU.Transcendental.MathlibExt.HermitianSquares
@@ -7854,6 +7863,7 @@ import QOU.Transcendental.MathlibExt.AveragedConeOp
 import QOU.Transcendental.MathlibExt.ConeIntegralBound
 import QOU.Transcendental.MathlibExt.AveragedDescent
 import QOU.Transcendental.MathlibExt.AveragedIntegralBound
+import QOU.Transcendental.MathlibExt.BasicForms
 import QOU.Transcendental.MathlibExt.SmoothVectors
 import QOU.Transcendental.MathlibExt.SmoothVectorsDense
 import QOU.Transcendental.MathlibExt.SmoothVectorsQuadratic
@@ -7862,6 +7872,8 @@ import QOU.Transcendental.MathlibExt.InvariantDerivative
 import QOU.Transcendental.MathlibExt.HermitianTranslates
 import QOU.Transcendental.MathlibExt.SmoothingAdjoint
 import QOU.Transcendental.MathlibExt.EquivariantForms
+import QOU.Transcendental.MathlibExt.ExactFormGrowth
+import QOU.Transcendental.MathlibExt.ExactInvariantForm
 import QOU.Transcendental.MathlibExt.EquivariantDecomposition
 import QOU.Transcendental.MathlibExt.InvariantWeights
 import QOU.Transcendental.MathlibExt.HaarUnits
@@ -7869,6 +7881,7 @@ import QOU.Transcendental.MathlibExt.SmoothingDerivative
 import QOU.Transcendental.MathlibExt.SmoothRepresentatives
 import QOU.Transcendental.MathlibExt.FormsFromFunctions
 import QOU.Transcendental.MathlibExt.ConeMeasure
+import QOU.Transcendental.MathlibExt.ConeNormalisation
 import QOU.Transcendental.MathlibExt.ConeTransitive
 import QOU.Transcendental.MathlibExt.InfinitesimalEquivariance
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
