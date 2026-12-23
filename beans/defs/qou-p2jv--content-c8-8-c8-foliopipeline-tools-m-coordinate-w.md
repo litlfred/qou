@@ -2,14 +2,14 @@
 # qou-p2jv
 $schema: bean/1.0.0
 title: '[CONTENT C8] folio/pipeline → Tools'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - migration
     - content
 created_at: 2026-10-04T16:35:57Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-23T07:40:42Z
 parent: qou-k3er
 ---
 
@@ -29,3 +29,8 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-23 claimed (thread "Clear the stabilization platform chores"; owner approved the platform items by card, 07:07Z)
+Re-measured: the three forks are upstream already (qou-aq9i); folio/pipeline/qa-agent-entry.ts is a wrapper. Written, waiting for a free branch: 24 Tool nodes (tool-defs/index.ts, content-audits.test.ts), and four scripts whose default folder was the old content/ (they scanned 0 files): braid-word-closure-check, fence-close-check, glued-macro-scan, prefixless-ref-audit.
+With the folder fixed, braid-word-closure-check reports 5 rows. Three are stabilised three-strand words for torus links in knot-particle-dictionary-table1-data.md (not errors). Two files are reported as mixing 0-based and 1-based generators and need a reading: particle-knot-catalogue.md, fundamental-knots-operator-basis.md.
+Patch: /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/.

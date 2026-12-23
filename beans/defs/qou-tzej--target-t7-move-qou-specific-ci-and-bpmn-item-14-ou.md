@@ -9,7 +9,7 @@ tags:
     - migration
     - target
 created_at: 2026-10-04T16:35:40Z
-updated_at: 2026-12-23T07:16:07Z
+updated_at: 2026-12-23T07:40:42Z
 parent: qou-k3er
 ---
 
@@ -32,3 +32,6 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 
 ## 2026-12-23 claimed (thread "Clear the stabilization platform chores"; owner approved the platform items by card, 07:07Z)
 Re-measured: of item 14 only atomic-mass-drift-check.bpmn (with its checklist, picture and translation templates) is still in folio-assistant-sci, and pyhecke.yml, pyhecke-pypi-publish.yml, pyhecke-native-wheels.yml in folio-assistant. Plan: sci PR removes, one qou PR adds and re-pins.
+
+## 2026-12-23 PRs open
+litlfred/folio-assistant-sci#340 (diagram out) and litlfred/folio-assistant#3244 (three pyhecke workflows out), checks passed. qou half next: add both sets of files and re-pin; the files are in lane-R5-N4-pending/tzej.
