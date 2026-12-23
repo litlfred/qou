@@ -86,6 +86,16 @@ theorem reidx_tsl (e : L ≃ L') (S T : Finset L) :
     reidx e * tsl S T = tsl (S.map e.toEmbedding) (T.map e.toEmbedding) * reidx e :=
   intertwine_tsl _ (fun a _ => reidx_blk e S a) (fun a _ => reidx_blk e T a)
 
+/-- Relabelling carries `tsl S T` to `tsl S' T'`, for blocks that correspond leg by leg. -/
+theorem reidx_tsl_of_mem (e : L ≃ L') {S T : Finset L} {S' T' : Finset L'}
+    (hS : ∀ k, k ∈ S ↔ e k ∈ S') (hT : ∀ k, k ∈ T ↔ e k ∈ T') :
+    reidx e * tsl S T = tsl S' T' * reidx e := by
+  have key : ∀ {P : Finset L} {P' : Finset L'}, (∀ k, k ∈ P ↔ e k ∈ P') →
+      P.map e.toEmbedding = P' := fun {P P'} hP => by
+    ext k
+    rw [Finset.mem_map_equiv, hP, Equiv.apply_symm_apply]
+  rw [reidx_tsl, key hS, key hT]
+
 theorem kron_tsl_one (S T : Finset L) :
     kron (tsl S T) (1 : EndL L') =
       tsl (S.map Function.Embedding.inl) (T.map Function.Embedding.inl) := by

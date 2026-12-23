@@ -584,6 +584,7 @@ import MathlibExt.SpinLabelsClassification
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.SymmetricGroupPoincare
 import MathlibExt.TauRhoHodgeLiftInterface
+import MathlibExt.TranscendentalAdjoint
 import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UqSl2Classification
 import MathlibExt.UqSl2Modules
@@ -753,6 +754,7 @@ import QOU.BraidsAndKnots.AssociatorLaws.FourStrand
 import QOU.BraidsAndKnots.AssociatorLaws.Hexagon
 import QOU.BraidsAndKnots.AssociatorLaws.InfinitesimalBraiding
 import QOU.BraidsAndKnots.AssociatorLaws.Nilpotent
+import QOU.BraidsAndKnots.AssociatorLaws.Scale
 import QOU.BraidsAndKnots.AssociatorLaws.Twist
 import QOU.BraidsAndKnots.KZResidues
 import QOU.BraidsAndKnots.KZShiftFormal
@@ -3968,6 +3970,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Assoc
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braided
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.BraidingVV
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Deformation
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Duals
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HAdicComparison
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands
@@ -3981,6 +3984,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Hexagon
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Plain
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteCategory
@@ -3990,6 +3994,7 @@ import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteNorm
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FinitePhi
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.MapEPi
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.NormedClass
+import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.TranscendentalScale
 import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator.KzPhi
 import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator.KzPhiN
 import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator

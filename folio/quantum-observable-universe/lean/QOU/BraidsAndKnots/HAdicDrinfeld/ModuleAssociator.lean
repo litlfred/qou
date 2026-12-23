@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleCategory
 import QOU.BraidsAndKnots.HAdicDrinfeld.QuasiBialgebra
+import Mathlib.Algebra.Algebra.Hom.Rat
 import Mathlib.CategoryTheory.Iso
 
 /-!
@@ -182,6 +183,25 @@ theorem associatorHom_naturality {X X' Y Y' Z Z' : Rep.{u, w, v} D} (φ : X ⟶ 
       (TensorProduct.assoc k X.V Y.V Z.V).toLinearMap ∘ₗ action3 X Y Z (D.assoc3 c hc Φ)
   rw [LinearMap.comp_assoc, ← map_comm_action3, ← LinearMap.comp_assoc,
     ← TensorProduct.map_map_comp_assoc_eq, LinearMap.comp_assoc]
+
+/-! ### Evaluation of noncommutative polynomials on morphisms -/
+
+noncomputable instance : Linear ℚ (Rep.{u, w, v} D) where
+  homModule X Y := Module.compHom (X ⟶ Y) (algebraMap ℚ k)
+  smul_comp _ _ _ r f g := Linear.smul_comp _ _ _ (algebraMap ℚ k r) f g
+  comp_smul _ _ _ f r g := Linear.comp_smul _ _ _ f (algebraMap ℚ k r) g
+
+/-- Evaluation in `End X` and in the algebra acting on `X` agree. -/
+theorem eval_f {T : Type*} [Ring T] [Algebra ℚ T] (X : Rep.{u, w, v} D)
+    (act : T →+* Module.End k X.V) (a b : T) (φ ψ : End X) (ha : Hom.f φ = act a)
+    (hb : Hom.f ψ = act b) (p : FreeAlgebra ℚ (Fin 2)) :
+    Hom.f (eval φ ψ p) = act (eval a b p) := by
+  letI : Algebra ℚ (Module.End k X.V) := Algebra.compHom _ (algebraMap ℚ k)
+  have h1 := map_eval (endRingHom X).toRatAlgHom φ ψ p
+  have h2 := map_eval act.toRatAlgHom a b p
+  change Hom.f (eval φ ψ p) = eval (Hom.f φ) (Hom.f ψ) p at h1
+  change act (eval a b p) = eval (act a) (act b) p at h2
+  rw [h1, h2, ha, hb]
 
 end Rep
 

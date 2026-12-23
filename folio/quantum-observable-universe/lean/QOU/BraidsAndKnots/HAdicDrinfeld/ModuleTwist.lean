@@ -310,6 +310,42 @@ noncomputable def balanced :
         map_mul, map_mul, Module.End.mul_eq_comp, Module.End.mul_eq_comp,
         LinearMap.comp_assoc] }
 
+/-! ### The Casimir element as an endomorphism -/
+
+section Central
+
+variable {D : CasimirData k A} {U : CounitData D}
+
+/-- The action of the central element `C`. -/
+def centralHom (T : TwistData D U) (X : Rep.{u, w, u} D) : X ⟶ X :=
+  ⟨X.ρ T.C, fun a => by
+    rw [← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ← map_mul X.ρ, ← map_mul X.ρ,
+      (T.central a).eq]⟩
+
+/-- `C_{X ⊗ Y} = C_X ⊗ 1 + 1 ⊗ C_Y + 2 t_{X,Y}`. -/
+theorem centralHom_tensor (T : TwistData D U) (X Y : Plain D U) :
+    (show X ⊗ Y ⟶ X ⊗ Y from centralHom T (tensorObj X Y)) =
+      (show X ⟶ X from centralHom T X) ▷ Y + X ◁ (show Y ⟶ Y from centralHom T Y) +
+        ((show X ⊗ Y ⟶ X ⊗ Y from casimirHom X Y) +
+          (show X ⊗ Y ⟶ X ⊗ Y from casimirHom X Y)) := by
+  refine hom_ext ?_
+  change pairAction X Y (D.Δ T.C) = _
+  rw [T.coprod, two_smul, map_add, map_add, map_add, pairAction_tmul, pairAction_tmul,
+    map_one, map_one]
+  rfl
+
+/-- The twist of the h-adic Drinfeld category as the value of `E` on `c C`. -/
+theorem twist_of_plain {P : BraidData D} (M : ℕ) (hEM : P.E = expHalfTrunc M)
+    (T : TwistData D P.U) (X : Rep.{u, w, u} D) (φ : End X) (ha : φ = P.c • centralHom T X) :
+    eval φ 0 P.E = twistHom P M T X := by
+  refine hom_ext ?_
+  have ha' : Hom.f φ = X.ρ (P.c • T.C) := by rw [ha, map_smul]; rfl
+  have hb : Hom.f (0 : End X) = X.ρ 0 := (map_zero X.ρ).symm
+  refine (eval_f X X.ρ.toRingHom _ _ _ _ ha' hb P.E).trans ?_
+  rw [hEM]; rfl
+
+end Central
+
 end Rep
 
 end QOU.BraidsAndKnots.HAdicDrinfeld

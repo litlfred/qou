@@ -239,6 +239,11 @@ theorem hexagon_reverse :
 
 end AdmFamily
 
+/-- A monoidal structure is determined by its operations. -/
+theorem monoidalCategory_eq {C : Type*} [Category C] {M M' : MonoidalCategory C}
+    (h : M.toMonoidalCategoryStruct = M'.toMonoidalCategoryStruct) : M = M' := by
+  cases M; cases M'; cases h; rfl
+
 /-- The category `C` with the deformed tensor structure. -/
 def Deformed {Ψ : CatAssociator C} {I : InfBraiding C} (_F : AdmFamily Ψ I) : Type u := C
 
