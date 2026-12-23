@@ -1496,7 +1496,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     gt_thalf_137cs_pred_s: Object.freeze({
       name: "gt_thalf_137cs_pred_s",
-      description: "Conditional predicted half-life of 137Cs -> 137Ba* (1u, S_MJ = 1/48, 85-dps).",
+      description: "Conditional predicted half-life of 137Cs -> 137Ba* (1u, S_MJ = 1/96, 85-dps).",
       symbol: "t_{1/2}({}^{137}\\mathrm{Cs})",
       witnessFile: "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json",
       witnessPath: "data.nuclide_halflives.137Cs.t_half_pred_s",
