@@ -88,18 +88,22 @@ theorem layeredClass_eq_iff :
     layeredClass (y ^ 2 - y + 1) = fiveTwoClass y ↔ (2 : ℕ) • reflSum y = 0 := by
   rw [layeredClass_eq_add hy, add_eq_left]
 
+omit [Nontrivial F] [DecidableEq F] in
+/-- `y − ζ` is a unit for every root `ζ` of `x² − x + 1`, since `(y − ζ)(y − ζ⁻¹) = ε`. -/
+theorem admissible_phi6 {ζ : F} (hζ : ζ ^ 2 - ζ + 1 = 0) : Admissible y ζ := by
+  obtain ⟨h0, h1, he⟩ := isUnit_shape hy
+  have hz : ζ * (1 - ζ) = 1 := by linear_combination -hζ
+  refine ⟨h0, h1, isUnit_of_mul_eq_one _ _ hz,
+    isUnit_of_mul_eq_one _ _ ((mul_comm _ _).trans hz),
+    isUnit_of_mul_isUnit_left (y := y - 1 + ζ) ?_⟩
+  rwa [show (y - ζ) * (y - 1 + ζ) = y ^ 2 - y + 1 by linear_combination -hζ]
+
 /-- **The two `5₂` classes are equal** over every commutative ring with a root of
 `x² − x + 1`. -/
 theorem layeredClass_eq_fiveTwoClass {ζ : F} (hζ : ζ ^ 2 - ζ + 1 = 0) :
     layeredClass (y ^ 2 - y + 1) = fiveTwoClass y := by
   obtain ⟨h0, h1, he⟩ := isUnit_shape hy
-  have hz : ζ * (1 - ζ) = 1 := by linear_combination -hζ
-  have hadm : Admissible y ζ := by
-    refine ⟨h0, h1, isUnit_of_mul_eq_one _ _ hz,
-      isUnit_of_mul_eq_one _ _ ((mul_comm _ _).trans hz),
-      isUnit_of_mul_isUnit_left (y := y - 1 + ζ) ?_⟩
-    rwa [show (y - ζ) * (y - 1 + ζ) = y ^ 2 - y + 1 by linear_combination -hζ]
-  rw [layeredClass_eq_iff hy, reflSum_eq hadm]
+  rw [layeredClass_eq_iff hy, reflSum_eq (admissible_phi6 hy hζ)]
   refine two_smul_reflSum_of_phi6 hζ h0 h1 (isUnit_of_mul_isUnit_left (y := 1 - y * (1 - ζ)) ?_)
   rwa [show (1 - y * ζ) * (1 - y * (1 - ζ)) = y ^ 2 - y + 1 by linear_combination (-y ^ 2) * hζ]
 
