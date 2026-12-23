@@ -103,6 +103,7 @@ import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWClassicalGenerators
 import BraidKnotOctonion.LevelLocalPathSumSupport
+import BraidKnotOctonion.LevelTraceFactors
 import BraidKnotOctonion.MarkovClosure
 import BraidKnotOctonion.MarkovGramDegenerate
 import BraidKnotOctonion.MilnorIndeterminacyGate
@@ -182,6 +183,7 @@ import BraidKnotOctonion.KLRInductionCharacter
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
 import BraidKnotOctonion.TemperleyLiebCommutantSL2
+import BraidKnotOctonion.TemperleyLiebXXZChain
 import BraidKnotOctonion.RibbonFramedTrace
 import BraidKnotOctonion.SchurWeylLetterSwap
 import BraidKnotOctonion.TensorTowerDecomposition
