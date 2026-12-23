@@ -9220,6 +9220,17 @@ import MathlibExt.LinkDiagram.CycleParity
 import MathlibExt.LinkDiagram.PlaneParity
 import MathlibExt.LinkDiagram.CycleRank
 import HeckeTemperleyLieb.DiagramDegreeBounds
+import HeckeTemperleyLieb.HabiroBorromean
+import HeckeTemperleyLieb.RingAroundStrands
+import HeckeTemperleyLieb.RingSpectrum
+import HeckeTemperleyLieb.BorromeanMoves
+import HeckeTemperleyLieb.BorromeanVanishing
+import HeckeTemperleyLieb.ClosureTrace
+import HeckeTemperleyLieb.RingTrace
+import HeckeTemperleyLieb.ClaspEntry
+import HeckeTemperleyLieb.CableDual
+import HeckeTemperleyLieb.CableEntries
+import HeckeTemperleyLieb.HabiroProp71
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Shadow
 import QOU.Transcendental.BraidKnotOctonion.LinkDiagram.LiftCont
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Lift
