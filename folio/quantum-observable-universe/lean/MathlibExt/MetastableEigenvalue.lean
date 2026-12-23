@@ -21,14 +21,18 @@ square roots are needed.
   summed over the time before `J`, from `x`, and let `W` bound the mean time to reach `x` or `J`.
   Then some eigenvalue `ev` has `(ev T - 1)² ≤ (W / T)² + β`, where `β` bounds
   `(∑ μ h)² / (μ j ∑ μ h²)` for `j ∈ J`.
+* `eigenvector_near`: under the same hypotheses `f`, the function with `T = f x`, is a multiple of
+  one eigenvector up to a small error in mean square, when the other eigenvalues are not close to
+  `1 / T`.
 * `low_spectrum`: if the times `T` of the points of `M` are separated, then these eigenvalues and
   `0` are all the eigenvalues smaller than `1 / W`, and each is simple.
 
-This is the eigenvalue part of the theorem on metastable chains, with explicit errors.
+These are the eigenvalue and eigenvector parts of the theorem on metastable chains, with explicit
+errors.
 
 -- Ref: [bovier-eckhoff-gayrard-klein2002] A. Bovier, M. Eckhoff, V. Gayrard, M. Klein,
 --      Metastability and low lying spectra in reversible Markov chains, Commun. Math. Phys. 228
---      (2002), 219–255, Theorem 1.3 (ii).
+--      (2002), 219–255, Theorem 1.3 (ii), (iii).
 -/
 
 set_option autoImplicit false
@@ -416,16 +420,18 @@ theorem mul_potentialTime (hμ : IsReversible P μ) {x : Γ} {J : Finset Γ} {h 
     · rw [hh.sub_step (by simp [hyx, hy])]; ring
   · exact fun h => absurd (mem_univ x) h
 
-/-- **The eigenvalue of a metastable point.** Let `h` be the potential of `x` against `J`, let `f`
-be the mean of `h` summed over the time before `J`, and let `W` bound the mean time to reach `x` or
-`J`. Then an eigenvalue is close to `1 / f x`. -/
-theorem IsEigenbasis.exists_eigenvalue_near [IsArtinianRing R] (hP : IsChain P)
-    (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev ν) {x : Γ} {J : Finset Γ} (hJ : J.Nonempty)
+/-- **The approximate eigenvector of a metastable point.** Let `h` be the potential of `x` against
+`J`, let `f` be the mean of `h` summed over the time before `J`, and let `W` bound the mean time to
+reach `x` or `J`. Then `f x * L f` is close to `f` in mean square, relative to the size of `f`. -/
+theorem residual_le [IsArtinianRing R] (hP : IsChain P) (hμ : IsReversible P μ)
+    {x : Γ} {J : Finset Γ} (hJ : J.Nonempty)
     {h f v : Γ → R} (hh : IsPotential P {x} J h) (hf0 : ∀ y ∈ J, f y = 0)
     (hf : ∀ y, y ∉ J → f y - step P f y = h y) (hv : IsMeanTime P (insert x J) v) {W β : R}
     (hW : ∀ y, v y ≤ W)
     (hβ : ∀ j ∈ J, (∑ y, μ y * h y) ^ 2 ≤ β * (μ j * ∑ y, μ y * h y ^ 2)) :
-    ∃ i, (ev i * f x - 1) ^ 2 * f x ^ 2 ≤ W ^ 2 + β * f x ^ 2 := by
+    f ≠ 0 ∧ 0 < ∑ y, μ y * h y ^ 2 ∧ f x ^ 2 * ∑ y, μ y * h y ^ 2 ≤ ∑ y, μ y * f y ^ 2 ∧
+      ∑ y, μ y * (f x * (f y - step P f y) - f y) ^ 2 ≤
+        (W ^ 2 + β * f x ^ 2) * ∑ y, μ y * h y ^ 2 := by
   have hne : ({x} ∪ J : Finset Γ).Nonempty := ⟨x, by simp⟩
   have hh0 := hh.nonneg hP hne
   set T := f x with hT
@@ -511,14 +517,69 @@ theorem IsEigenbasis.exists_eigenvalue_near [IsArtinianRing R] (hP : IsChain P)
     have h1 : ∑ j ∈ J, μ j * step P f j = 0 := by
       rw [h0]; exact sum_eq_zero fun j _ => by simp [step]
     exact hS0.ne' (hSJ.symm.trans h1)
-  obtain ⟨i, hi⟩ := hφ.exists_near hμ hfne T
+  refine ⟨hfne, hN0, hfN, ?_⟩
+  rw [hres]
+  linarith [mul_le_mul_of_nonneg_left hJ2 (sq_nonneg T)]
+
+/-- **The eigenvalue of a metastable point.** With `h`, `f` and `W` as in `residual_le`, an
+eigenvalue is close to `1 / f x`. -/
+theorem IsEigenbasis.exists_eigenvalue_near [IsArtinianRing R] (hP : IsChain P)
+    (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev ν) {x : Γ} {J : Finset Γ} (hJ : J.Nonempty)
+    {h f v : Γ → R} (hh : IsPotential P {x} J h) (hf0 : ∀ y ∈ J, f y = 0)
+    (hf : ∀ y, y ∉ J → f y - step P f y = h y) (hv : IsMeanTime P (insert x J) v) {W β : R}
+    (hW : ∀ y, v y ≤ W)
+    (hβ : ∀ j ∈ J, (∑ y, μ y * h y) ^ 2 ≤ β * (μ j * ∑ y, μ y * h y ^ 2)) :
+    ∃ i, (ev i * f x - 1) ^ 2 * f x ^ 2 ≤ W ^ 2 + β * f x ^ 2 := by
+  obtain ⟨hfne, hN0, hfN, hres⟩ := residual_le hP hμ hJ hh hf0 hf hv hW hβ
+  obtain ⟨i, hi⟩ := hφ.exists_near hμ hfne (f x)
   refine ⟨i, le_of_mul_le_mul_right ?_ hN0⟩
-  rw [hres] at hi
-  have h1 := mul_le_mul_of_nonneg_left hfN (sq_nonneg (ev i * T - 1))
-  have h2 := mul_le_mul_of_nonneg_left hJ2 (sq_nonneg T)
-  calc (ev i * T - 1) ^ 2 * T ^ 2 * N = (ev i * T - 1) ^ 2 * (T ^ 2 * N) := by ring
-    _ ≤ W ^ 2 * N + T ^ 2 * (β * N) := by linarith
-    _ = _ := by ring
+  rw [mul_assoc]
+  exact (mul_le_mul_of_nonneg_left hfN (sq_nonneg _)).trans (hi.trans hres)
+
+/-- **The eigenvector of a metastable point.** With `h`, `f` and `W` as in `residual_le`, suppose
+that every eigenvalue but `ev i` keeps the distance `(ev j * f x - 1) ^ 2 ≥ γ`. Then `f` is a
+multiple of `φ i` up to a small error in mean square. The size of `f` is at least
+`f x ^ 2 * ∑ μ h ^ 2`. -/
+theorem IsEigenbasis.eigenvector_near [IsArtinianRing R] (hP : IsChain P)
+    (hμ : IsReversible P μ) (hφ : IsEigenbasis P μ φ ev ν) {x : Γ} {J : Finset Γ} (hJ : J.Nonempty)
+    {h f v : Γ → R} (hh : IsPotential P {x} J h) (hf0 : ∀ y ∈ J, f y = 0)
+    (hf : ∀ y, y ∉ J → f y - step P f y = h y) (hv : IsMeanTime P (insert x J) v) {W β : R}
+    (hW : ∀ y, v y ≤ W)
+    (hβ : ∀ j ∈ J, (∑ y, μ y * h y) ^ 2 ≤ β * (μ j * ∑ y, μ y * h y ^ 2))
+    {i : Γ} {γ : R} (hγ : ∀ j, j ≠ i → γ ≤ (ev j * f x - 1) ^ 2) :
+    ∃ c, γ * ∑ y, μ y * (f y - c * φ i y) ^ 2 ≤
+      (W ^ 2 + β * f x ^ 2) * ∑ y, μ y * h y ^ 2 := by
+  obtain ⟨-, -, -, hres⟩ := residual_le hP hμ hJ hh hf0 hf hv hW hβ
+  refine ⟨ν i * ∑ x, μ x * (φ i x * f x), le_trans ?_ hres⟩
+  set c := ν i * ∑ x, μ x * (φ i x * f x) with hc
+  rw [← hφ.parseval, ← hφ.parseval, mul_sum]
+  refine sum_le_sum fun j _ => ?_
+  have h1 : ν j * ∑ y, μ y * (φ j y * (f y - c * φ i y)) =
+      ν j * ∑ y, μ y * (φ j y * f y) - c * (ν j * ∑ y, μ y * (φ j y * φ i y)) := by
+    simp only [mul_sum, ← sum_sub_distrib]
+    exact sum_congr rfl fun y _ => by ring
+  rw [hφ.orthogonal] at h1
+  have h2 : ∑ y, μ y * (φ j y * (f x * (f y - step P f y) - f y)) =
+      (ev j * f x - 1) * ∑ y, μ y * (φ j y * f y) := by
+    have h3 := hφ.coeff_sub_step hμ f j
+    have h4 : ∑ y, μ y * (φ j y * (f x * (f y - step P f y) - f y)) =
+        f x * ∑ y, μ y * (φ j y * (f y - step P f y)) - ∑ y, μ y * (φ j y * f y) := by
+      rw [mul_sum, ← sum_sub_distrib]
+      exact sum_congr rfl fun y _ => by ring
+    rw [h4, h3]; ring
+  have hν := hφ.norm_nonneg hμ j
+  have hs : ∀ a : R, ν j * a ^ 2 = ν j * a * a := fun a => by ring
+  by_cases hji : j = i
+  · rw [if_pos hji, mul_one, hji, ← hc, sub_self] at h1
+    rw [hs, hji, h1, zero_mul, mul_zero]
+    exact mul_nonneg (hji ▸ hν) (sq_nonneg _)
+  · rw [if_neg hji, mul_zero, sub_zero] at h1
+    have hν0 : ν j ≠ 0 := fun h0 => by
+      have := hφ.orthogonal j j
+      rw [h0, zero_mul, if_pos rfl] at this
+      exact zero_ne_one this
+    rw [mul_left_cancel₀ hν0 h1, h2, mul_pow, mul_left_comm (ν j)]
+    exact mul_le_mul_of_nonneg_right (hγ j hji) (mul_nonneg hν (sq_nonneg _))
 
 /-- **The low spectrum.** Let `W` bound the mean time to reach `M`, and suppose that every `m ∈ M`
 other than `z` has an eigenvalue close to `1 / T m`, with relative error `η`, as in
