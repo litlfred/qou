@@ -10,6 +10,6 @@ $$
 $$
   32\,N_{\mathrm{even}}\,E = 8zA\,\Sigma\,N_{\mathrm{even}} + zA\,\Delta\,\bigl(4S(S+1) - 4T(T+1)\bigr).
 $$
-4. *With $2\kappa_W = z\Delta$ and the channel split $12\Delta = 16(w_{pn} - w_{\mathrm{like}})$: $24\,\kappa_W = 16\,z\,(w_{pn} - w_{\mathrm{like}})$.*
+4. *With $3\kappa_W = 2z\Delta$ and the channel split $12\Delta = 16(w_{pn} - w_{\mathrm{like}})$: $36\,\kappa_W = 32\,z\,(w_{pn} - w_{\mathrm{like}})$.*
 
-Since $N_{\mathrm{even}} = A^2/4 + O(A)$, item 3 gives the isospin-dependent part of the contact energy as $-\kappa_W\,T(T+1)/A$ to leading order, with $\kappa_W = z\Delta/2$. At the coordination $z = 12$ this is $\kappa_W = 8\,(w_{pn} - w_{\mathrm{like}})$. Under contact counting, the SU(4) strength $\Sigma$ adds only a constant, because every contact pair is even. The isospin shape is then $T(T+1)$, not the supermultiplet Casimir $T(T+4)$ [@wigner1937].
+The shape $\lambda$ has at most four rows, so $c(\lambda) \ge A^2/8 - O(A)$, and item 1 gives $N_{\mathrm{even}} \le 3A^2/16 + O(A)$, with equality to leading order on the balanced shape of four rows of length $A/4$. On that shape item 3 gives the isospin-dependent part of the contact energy as $-\kappa_W\,T(T+1)/A$ to leading order, with $\kappa_W = 2z\Delta/3$. At the coordination $z = 12$ this is $\kappa_W = \tfrac{32}{3}\,(w_{pn} - w_{\mathrm{like}})$. Under contact counting, the SU(4) strength $\Sigma$ adds only a constant, because every contact pair is even. The isospin shape is then $T(T+1)$, not the supermultiplet Casimir $T(T+4)$ [@wigner1937].
