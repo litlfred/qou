@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-power-sum-hooks-2026-12-23",
+  "branch": "claude/power-sum-hooks-2026-12-23",
+  "pr": 18287,
+  "prClosedAt": "2026-12-23T13:55:56Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T13:08:34Z",
+    "commit": "7119c441f0afca3d60ab7ee3275afc93f319bb45",
+    "base": "b0517bfcdaeb5670f72084457cea5148fa59cd60",
+    "builder": "agent"
+  }
+}

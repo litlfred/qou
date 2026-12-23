@@ -22,22 +22,6 @@
       "title": "Full proof: braid words that use each generator at most once have non-hyperbolic closures"
     },
     {
-      "@id": "./claude-power-sum-hooks-2026-12-23/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-power-sum-hooks-2026-12-23/_build-record.json"
-      },
-      "slug": "claude-power-sum-hooks-2026-12-23",
-      "branch": "claude/power-sum-hooks-2026-12-23",
-      "commit": "7119c441f0afca3d60ab7ee3275afc93f319bb45",
-      "builtAt": "2026-12-23T13:08:34Z",
-      "pr": 18287,
-      "title": "Full proof: the hook signs in the Rosso\u2013Jones block, over every commutative ring"
-    },
-    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
