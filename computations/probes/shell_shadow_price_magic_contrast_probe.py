@@ -73,8 +73,9 @@ from sigma_shell_characterization import (                    # noqa: E402
     shell_shadow_price, shadow_price_at_partition)
 from sympy.utilities.iterables import partitions as _sym_parts  # noqa: E402
 from qou_substrate.witness import WitnessBuilder              # noqa: E402
+from _precision import set_compute_dps                        # noqa: E402
 
-mp.dps = 40
+set_compute_dps()
 MAGIC = {2, 8, 20, 28, 50, 82, 126}
 A_MAX = 30
 A_MAX_EXHAUSTIVE = 10   # p(60)=966,467 and p(84)~1e9 put magic 20+ out of reach

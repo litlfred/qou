@@ -91,7 +91,6 @@ START = time.monotonic()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, COMPUTE_DPS  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402  (proton-pinned, single source)
 from q_parameter import Q_MP as Q0_MP  # noqa: E402
 
 # Reuse the validated crystal-basis primitives (Kashiwara f_i/e_i via the

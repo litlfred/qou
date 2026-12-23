@@ -48,8 +48,8 @@ for q in (sp.Rational(3,2), sp.Integer(2)):
     gens = [b[1], b[2], tau]
     Fs = [prod(I, w) for w in words(gens, 3)]
     def holds(rel): return all(T(iota, F*rel) == 0 for F in Fs)
-    quad = {i: (b[i] - I*q**2)*(b[i] + I*(1/q**2)) for i in (1, 2)}
-    c1 = all(holds(quad[i]) for i in (1, 2))
+    quad_rel = {i: (b[i] - I*q**2)*(b[i] + I*(1/q**2)) for i in (1, 2)}
+    c1 = all(holds(quad_rel[i]) for i in (1, 2))
     br = b[1]*b[2]*b[1] - b[2]*b[1]*b[2]
     brB = tau*b[1]*tau*b[1] - b[1]*tau*b[1]*tau
     c2 = holds(br) and holds(brB) and ((tau - I*q)*(tau + I*(1/q))).to_Matrix().is_zero_matrix
@@ -59,5 +59,5 @@ for q in (sp.Rational(3,2), sp.Integer(2)):
     c3_fail = not all(all(T(iota, F*quad_u[i]) == 0 for F in Fu) for i in (1, 2))
     print(f"q={q}: 0 iota-equivariant: {c0}; 1 folded quadratic under T: {c1}; 2 type-B braid under T: {c2}; 3 ungraded fails quadratic: {c3_fail}")
     if not c1:
-        bad = [(i, k) for i in (1, 2) for k, F in enumerate(Fs) if T(iota, F*quad[i]) != 0]
+        bad = [(i, k) for i in (1, 2) for k, F in enumerate(Fs) if T(iota, F*quad_rel[i]) != 0]
         print("   first failures (letter, word index):", bad[:5], "of", len(bad))

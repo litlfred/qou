@@ -1,28 +1,28 @@
 {
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "compute": "rt_binomial_trace_evaluation_probe",
-  "computedAt": "2026-12-22T16:25:22.000036+00:00",
+  "computedAt": "2026-12-23T03:15:43.227009+00:00",
   "cross_particle_ratios": {
     "W/H": {
-      "SM": 0.6425179856115107,
-      "deviation_pct": 20.26292640234814,
-      "predicted": 0.772710932157821
+      "SM": "0.64251798561151079136690647482",
+      "deviation_pct": "20.2629264023481462562055967704",
+      "predicted": "0.77271093215782107497422459334999294113183538404304"
     },
     "W/Z": {
-      "SM": 0.8814685330022942,
-      "deviation_pct": 1.0626739121551547,
-      "predicted": 0.8908356691463662
+      "SM": "0.881468533002294171575959889283",
+      "deviation_pct": "1.06267391215515694103662458043",
+      "predicted": "0.8908356691463663217108009035384993561436352101436"
     },
     "Z/H": {
-      "SM": 0.7289176658673061,
-      "deviation_pct": 18.99836185502282,
-      "predicted": 0.8674000816539632
+      "SM": "0.728917665867306155075939248601",
+      "deviation_pct": "18.998361855022825212884962886",
+      "predicted": "0.86740008165396317956694395217162306349538891828436"
     }
   },
   "description": "Cherry-picks the unified binomial pattern from sibling PR #1125 (c_{2j}(T(2,2m)) = C(m+j, 2j)/2, sympy-proved) and evaluates the trace polynomial P_m(h_0) for W=T(2,4), Z=T(2,6), H=T(2,8). Reports cross-particle ratios + structural-limitation analysis. Honest follow-up to PR #1126's retraction of the W = \u221a[2]_q substrate-point fit.",
   "durationMs": 0,
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "honest_limits": [
     "Trace polynomial values P_m(h_0) are in [0.5, 0.75] range; actual masses span [80, 125] GeV",
     "Mass-to-trace ratio varies per particle (no clean single normalization)",
@@ -40,14 +40,14 @@
   },
   "per_particle_results": {
     "H": {
-      "P_m_at_h0": 0.7331518237342866,
-      "actual_mass_GeV": 125.1,
+      "P_m_at_h0": "0.73315182373428660659499890523301556325725129696635",
+      "actual_mass_GeV": "125.1",
       "c_2j_coefficients": [
-        0.5,
-        5.0,
-        7.5,
-        3.5,
-        0.5
+        "0.5",
+        "5.0",
+        "7.5",
+        "3.5",
+        "0.5"
       ],
       "charge": 0,
       "m": 4,
@@ -55,12 +55,12 @@
       "spin": 0
     },
     "W\u00b1": {
-      "P_m_at_h0": 0.5665144291309271,
-      "actual_mass_GeV": 80.379,
+      "P_m_at_h0": "0.56651442913092713307819729081956241584801019039809",
+      "actual_mass_GeV": "80.379",
       "c_2j_coefficients": [
-        0.5,
-        1.5,
-        0.5
+        "0.5",
+        "1.5",
+        "0.5"
       ],
       "charge": 1,
       "m": 2,
@@ -68,13 +68,13 @@
       "spin": 1
     },
     "Z": {
-      "P_m_at_h0": 0.6359359517718722,
-      "actual_mass_GeV": 91.1876,
+      "P_m_at_h0": "0.63593595177187222279229489762976648165145058954028",
+      "actual_mass_GeV": "91.1876",
       "c_2j_coefficients": [
-        0.5,
-        3.0,
-        2.5,
-        0.5
+        "0.5",
+        "3.0",
+        "2.5",
+        "0.5"
       ],
       "charge": 0,
       "m": 3,
@@ -84,9 +84,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "scriptFile": "rt_binomial_trace_evaluation_probe.py",
-  "scriptHash": "5db89dbd6cd5",
+  "scriptHash": "dbf74d488c50",
   "status": "exploratory",
   "tags": [
     "rt-route",

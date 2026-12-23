@@ -87,12 +87,22 @@ def main() -> int:
     c = [mp.mpc(0)] + b
     p, qq = mp.pade(c, 2, 2)
 
-    def B(xi):
-        return mp.polyval(p[::-1], xi) / mp.polyval(qq[::-1], xi)
+    # Exact partial-fraction decomposition of [2/2] Padé B(xi) = P(xi)/Q(xi):
+    #   B(xi) = C + r_1 / (xi - w_1) + r_2 / (xi - w_2)
+    # where w_1, w_2 are the exact roots of Q(xi) = qq[0] + qq[1]*xi + qq[2]*xi^2.
+    # For any ray xdir not passing through w_i, the exact infinite Laplace integral is:
+    #   int_0^inf e^{-s} B(xdir * s) ds = C + sum_i (r_i / xdir) * exp(-w_i / xdir) * E_1(-w_i / xdir).
+    _disc = mp.sqrt(qq[1] ** 2 - 4 * qq[2] * qq[0])
+    _w1 = (-qq[1] + _disc) / (2 * qq[2])
+    _w2 = (-qq[1] - _disc) / (2 * qq[2])
+    _c_inf = p[2] / qq[2]
+    _r1 = mp.polyval(p[::-1], _w1) / (qq[1] + 2 * qq[2] * _w1)
+    _r2 = mp.polyval(p[::-1], _w2) / (qq[1] + 2 * qq[2] * _w2)
 
     def laplace(xdir):
-        # ∫_0^∞ e^{-s} B(xdir · s) ds along the ray x = xdir
-        return mp.quad(lambda s: mp.e ** (-s) * B(xdir * s), [0, 5, 20, 60])
+        z1 = -_w1 / xdir
+        z2 = -_w2 / xdir
+        return _c_inf + (_r1 / xdir) * mp.exp(z1) * mp.e1(z1) + (_r2 / xdir) * mp.exp(z2) * mp.e1(z2)
 
     print("=" * 78)
     print(" Deformed median / lateral-Borel discontinuity — DIRECT test (try-1)")

@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T16:20:35.930188+00:00",
-  "commitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T21:16:40.376365+00:00",
+  "commitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
   "assertions": [
     {
       "name": "anchor_kappaD_reproduced",
-      "computed": "29.0753769711671342166609324029573728549335246006242810763135",
+      "computed": "29.0753769711671342166609324029573728549335246006243158303987",
       "expected": "29.075377",
       "passed": true,
       "tolerance": "0.01",
@@ -14,7 +14,7 @@
     },
     {
       "name": "anchor_kappa4He_reproduced",
-      "computed": "702.409002172966654741224527325656534447877320506672024373743",
+      "computed": "702.409002172966654741224527325656534447877320506672233332579",
       "expected": "702.409",
       "passed": true,
       "tolerance": "0.1",
@@ -54,27 +54,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 34,
   "computation": "li6-h18-amplification-discriminator",
   "scriptFile": "li6_h18_amplification_discriminator_probe.py",
-  "scriptHash": "369ec1170a04",
-  "scriptCommitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
+  "scriptHash": "1139df2744cc",
+  "scriptCommitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -92,9 +89,9 @@
     },
     "provenance": {
       "li6_atom_chi": "chi-lithium-6-h18-at-q0-50dps-matrix-m.witness.json (cached canonical, producer rust-chi-q-via-gp-lossless, 1382 s original wall; sign-only convention, ≤4.4e-6 rel vs the anchors' color-weighted convention where both exist)",
-      "li6_free_chi": "chi_free_via_frobenius.chi_free_frobenius(3,3) — Frobenius characteristic map (power-sum expansion + Murnaghan–Nakayama; forms no LR coefficient). Agrees with the LR route to 1.3e-67 on all 385 blocks (chi-free-via-frobenius.witness.json), 0.06 s wall",
+      "li6_free_chi": "chi_free_via_frobenius.chi_free_frobenius(3,3) — Frobenius characteristic map (power-sum expansion + Murnaghan–Nakayama; forms no LR coefficient). Agrees with the LR route to 1.3e-67 on all 385 blocks (chi-free-via-frobenius.witness.json), 0.15 s wall",
       "li5_atom_chi": "chi-lithium-5-h15-at-q0-50dps-matrix-m.witness.json (cached canonical, producer rust-chi-q-via-gp-lossless, 67 s original wall) — SECONDARY out-of-sample point at A=5",
-      "li5_free_chi": "chi_free_via_frobenius.chi_free_frobenius(3,2), 0.02 s wall",
+      "li5_free_chi": "chi_free_via_frobenius.chi_free_frobenius(3,2), 0.12 s wall",
       "anchors": "binding-reeb-phase-decomposition.witness.json θ vectors + chi-*-h*-at-q0-50dps y_λ (80 dps on proton pin)",
       "B_AME_role": "numerator of the MEASURED diagnostic 𝒜 only — never an input to a wired formula"
     },
@@ -102,7 +99,7 @@
       "5Li": {
         "n_partitions": 176,
         "tr_M_consistency_rel": "6.8793e-52",
-        "free_chi_wall_sec": "0.02",
+        "free_chi_wall_sec": "0.12",
         "channel_stats": {
           "rotation_free": 175,
           "rotation_atom": 172,
@@ -114,7 +111,7 @@
       "6Li": {
         "n_partitions": 385,
         "tr_M_consistency_rel": "5.10484e-51",
-        "free_chi_wall_sec": "0.06",
+        "free_chi_wall_sec": "0.15",
         "channel_stats": {
           "rotation_free": 384,
           "rotation_atom": 380,
@@ -208,7 +205,7 @@
       }
     },
     "li6_amplification_measured": {
-      "value": "164.352983006293592331312890099908325913683372220789817097759",
+      "value": "164.352983006293592331312890099908325913683372220789707810445",
       "meaning": "MEASURED diagnostic 𝒜(⁶Li) under w = y·dim",
       "has_independent_expected_value": false
     },

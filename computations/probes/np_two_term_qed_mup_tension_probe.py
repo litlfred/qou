@@ -53,7 +53,6 @@ from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 
 # Ensure 50-dps working precision (+30 guard digits during internal solves)
 DPS = 50
-mp.mp.dps = DPS + 30
 
 
 # =============================================================================
@@ -605,6 +604,11 @@ def solve_q_for_mp_target(target_mp_over_me: mp.mpf, vol: mp.mpf) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS + 30, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     # 1. Run exact SymPy verification first
     sym_res = run_symbolic_charge_operator_checks()
 
@@ -984,7 +988,6 @@ def main() -> int:
         })
 
     # Print comprehensive report
-    mp.mp.dps = DPS
     print("=" * 88)
     print("PRE-REGISTERED 50-DPS PROBE: TWO-TERM QED SPLITTING & 211 PPB MU-P TENSION (qou-eas4)")
     print("=" * 88)

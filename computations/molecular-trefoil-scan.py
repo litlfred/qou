@@ -19,24 +19,29 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math, sys
+import sys
+from decimal import Decimal
 from pathlib import Path
 from mpmath import mp
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as q0, Q_INV as qi0, HA as h, q_int
-from witness_base import WitnessBuilder
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
+
+from q_parameter import Q_MP as q0, Q_INV_MP as qi0, HA_MP as h  # noqa: E402
+from pyhecke.constants import e_hartree_ev_mp  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
 
 z = q0**3 / (q0**2 + 1)
 
 def qint(k): return (q0**k - qi0**k) / h
 nf3 = qint(1)*qint(2)*qint(3)
 dim_std = qint(2)
-w_sym_raw = 1.0/nf3; w_std_raw = dim_std**2/nf3; w_alt_raw = 1.0/nf3
+w_sym_raw = mp.mpf(1)/nf3; w_std_raw = dim_std**2/nf3; w_alt_raw = mp.mpf(1)/nf3
 w_total = w_sym_raw + w_std_raw + w_alt_raw
 w_sym = w_sym_raw/w_total; w_std = w_std_raw/w_total; w_alt = w_alt_raw/w_total
 
 TWO_Q = q0 + qi0
-from hecke_core import alpha_em, E_MOL as E_mol
+E_mol = e_hartree_ev_mp(mp.dps) / TWO_Q**2
 
 # Crossing lists per nucleon type
 PROTON_GEN0 = [(1,0)]*3 + [(1,0)] + [(1,0)]*2 + [(1,-h/2)]
@@ -52,8 +57,8 @@ BOND_GEN1 = [(1,-h)]          # inverse trefoil: 1 σ₁⁻¹
 
 
 def vertex_volume(crossings):
-    a, b = 0.0, 1.0
-    sp_val, ap_val = 1.0, 1.0
+    a, b = mp.mpf(0), mp.mpf(1)
+    sp_val, ap_val = mp.mpf(1), mp.mpf(1)
     for c, d in crossings:
         a, b = a*c*h + a*d + b*c, a*c + b*d
         sp_val *= c*q0 + d
@@ -63,7 +68,7 @@ def vertex_volume(crossings):
 
 
 def Phi1(vols):
-    return sum(mp.log(abs(v)) for v in vols if abs(v) > 1e-300)
+    return sum((mp.log(abs(v)) for v in vols if abs(v) > mp.mpf("1e-300")), mp.mpf(0))
 
 
 def atom_gens(Z, N):
@@ -87,6 +92,7 @@ def atom_gens(Z, N):
 
 def scan_trefoils(Z_A, N_A, Z_B, N_B, label, obs, max_k=30):
     """Scan k = 0, 1, 2, ... inverse trefoils between atoms A and B."""
+    obs_mp = mp.mpf(str(obs))
     g0_A, g1_A = atom_gens(Z_A, N_A)
     g0_B, g1_B = atom_gens(Z_B, N_B)
 
@@ -95,12 +101,12 @@ def scan_trefoils(Z_A, N_A, Z_B, N_B, label, obs, max_k=30):
     V1_ub = vertex_volume(g1_A + g1_B)
     Phi_ub = Phi1([V0_ub, V1_ub])
 
-    print("  {:>12s}: unbonded Phi_1 = {:.4f}".format(label, float(Phi_ub)))
+    print("  {:>12s}: unbonded Phi_1 = {}".format(label, mp.nstr(Phi_ub, 6)))
     print("  {:>4s} {:>12s} {:>12s} {:>10s} {:>10s} {:>10s}".format(
         "k", "Phi_bond", "binding", "E(eV)", "marginal", "total_E"))
     print("  " + "-" * 62)
 
-    prev_E = 0
+    prev_E = mp.mpf(0)
     results = []
     for k in range(0, max_k + 1):
         bond_g0 = BOND_GEN0 * k
@@ -117,23 +123,24 @@ def scan_trefoils(Z_A, N_A, Z_B, N_B, label, obs, max_k=30):
                         'E': E, 'marginal': marginal})
 
         marker = ""
-        if abs(E - obs) < obs * 0.05:
+        if abs(E - obs_mp) < obs_mp * mp.mpf("0.05"):
             marker = " ← within 5%"
-        elif marginal < 0.01 and k > 0:
+        elif marginal < mp.mpf("0.01") and k > 0:
             marker = " ← exhausted"
 
-        print("  {:>4d} {:>12.4f} {:>12.6f} {:>10.4f} {:>10.4f} {:>10.4f}{}".format(
-            k, float(Phi_bond), float(bind), float(E), float(marginal), float(E), marker))
+        print("  {:>4d} {:>12s} {:>12s} {:>10s} {:>10s} {:>10s}{}".format(
+            k, mp.nstr(Phi_bond, 6), mp.nstr(bind, 7), mp.nstr(E, 6),
+            mp.nstr(marginal, 6), mp.nstr(E, 6), marker))
 
         prev_E = E
 
         # Stop if marginal gain is negligible
-        if k > 0 and abs(marginal) < 0.01:
+        if k > 0 and abs(marginal) < mp.mpf("0.01"):
             print("  ... marginal < 0.01 eV, stopping")
             break
 
     # Find k closest to observed
-    closest = min(results, key=lambda r: abs(r['E'] - obs))
+    closest = min(results, key=lambda r: abs(r['E'] - obs_mp))
     return results, closest
 
 
@@ -141,7 +148,7 @@ print("=" * 70)
 print("INTEGER LP: SCAN TREFOIL COUNT PER BOND")
 print("=" * 70)
 print("  Bond = T(2,3)⁻¹ per unit")
-print("  E_mol = {:.4f} eV".format(E_mol))
+print("  E_mol = {} eV".format(mp.nstr(E_mol, 6)))
 print()
 
 bond_types = [
@@ -156,8 +163,10 @@ bond_results = {}
 for bname, ZA, NA, ZB, NB, obs in bond_types:
     print()
     results, closest = scan_trefoils(ZA, NA, ZB, NB, bname, obs)
-    print("  → Closest to {:.2f} eV: k={}, E={:.4f} eV (err {:+.1f}%)".format(
-        obs, closest['k'], float(closest['E']), float((closest['E']/obs - 1)*100)))
+    obs_mp = mp.mpf(str(obs))
+    print("  → Closest to {:.2f} eV: k={}, E={} eV (err {}%)".format(
+        obs, closest['k'], mp.nstr(closest['E'], 6),
+        mp.nstr((closest['E']/obs_mp - 1)*100, 4)))
     bond_results[bname] = closest
     print()
 
@@ -169,7 +178,7 @@ print("MOLECULES WITH LP-SELECTED TREFOIL COUNT PER BOND TYPE")
 print("=" * 70)
 print()
 for bname, data in bond_results.items():
-    print("  {}: k = {} trefoils/bond → {:.4f} eV".format(bname, data['k'], float(data['E'])))
+    print("  {}: k = {} trefoils/bond → {} eV".format(bname, data['k'], mp.nstr(data['E'], 6)))
 print()
 
 hh_k = bond_results['H-H']['k']
@@ -236,32 +245,31 @@ molecules = [
 print("  {:>8s} {:>10s} {:>10s} {:>8s}".format("Mol", "Predicted", "Observed", "Error"))
 print("  " + "-" * 40)
 for name, pred, obs in molecules:
-    err = (pred/obs - 1)*100 if pred > 0 else float('nan')
-    print("  {:>8s} {:>8.2f} eV {:>8.2f} eV {:>+7.1f}%".format(name, float(pred), obs, float(err)))
+    obs_mp = mp.mpf(str(obs))
+    err = (pred/obs_mp - 1)*100 if pred > 0 else mp.nan
+    print("  {:>8s} {:>8s} eV {:>8.2f} eV {:>7s}%".format(
+        name, mp.nstr(pred, 5), obs, mp.nstr(err, 4)))
 
 # Witness
-w = WitnessBuilder("molecular-trefoil-scan", engine="python")
+w = WitnessBuilder("molecular-trefoil-scan", engine="python+mpmath")
 w.set_description(
     "Integer LP: scan inverse trefoil count per bond until marginal "
     "gain exhausts. Uses 3-channel vertex volumes."
 )
 w.set_content_block("def:molecular-braid")
-w.add_parameter("q", q0)
-w.add_parameter("E_mol_eV", E_mol)
+w.add_parameter("q", mp.nstr(q0, 50))
+w.add_parameter("E_mol_eV", mp.nstr(E_mol, 25))
 for bname, data in bond_results.items():
     w.add_data("bond_" + bname.replace("-",""), {
-        "k_trefoils": data['k'], "E_eV": float(data['E']),
+        "k_trefoils": data['k'], "E_eV": mp.nstr(data['E'], 25),
     })
-# pred is float64: serialize at its true precision (shortest repr), not as a
-# 50-digit expansion of the binary value (float64-padding ratchet, qou-rlqb).
-w.add_data("molecules", [{"name": n, "pred_eV": repr(float(p)), "obs_eV": o}
+w.add_data("molecules", [{"name": n, "pred_eV": mp.nstr(p, 25), "obs_eV": str(o)}
                           for n, p, o in molecules])
 # Tolerance 30% of the observed value, carried as an exact decimal string
 # (obs is a short decimal literal, so Decimal(repr(obs)) * 0.3 is exact;
 # obs*0.3 in float64 printed as e.g. 4.967999999999999, qou-hytc).
-from decimal import Decimal
 for name, pred, obs in molecules:
-    w.add_assertion(name, computed=format(pred, ".1f"), expected=obs,
+    w.add_assertion(name, computed=f"{Decimal(mp.nstr(pred, 15)):.1f}", expected=str(obs),
                     tolerance=str(Decimal(repr(obs)) * Decimal("0.3")), unit="eV")
 w.save()
 print("\nDone.")

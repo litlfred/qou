@@ -54,7 +54,7 @@ import mpmath as mp  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 600
+_WORK_DPS = 600
 NS = (100, 200, 400)
 
 
@@ -105,51 +105,52 @@ def S_q(qv, n):
 
 
 def main() -> int:
-    print("=== lever-1 W5: alien datum at ω₀ = 1/√2 — closed forms verified ===\n")
-    I = involution_numbers(NS[-1])
-    SQRT2 = mp.sqrt(2)
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        print("=== lever-1 W5: alien datum at ω₀ = 1/√2 — closed forms verified ===\n")
+        I = involution_numbers(NS[-1])
+        SQRT2 = mp.sqrt(2)
 
-    b = {}
-    for n in NS:
-        b[n] = mp.mpf(I[n]) / n / mp.gamma(mp.mpf(n) / 2 + 1)
+        b = {}
+        for n in NS:
+            b[n] = mp.mpf(I[n]) / n / mp.gamma(mp.mpf(n) / 2 + 1)
 
-    # 1. coefficient constant K_c = e^{-1/4}/√(2π)
-    Kc_pred = mp.e ** (mp.mpf(-1) / 4) / mp.sqrt(2 * mp.pi)
-    Kc_vals = [b[n] * SQRT2 ** (-n) * mp.e ** (-mp.sqrt(n)) * n ** mp.mpf('1.5') for n in NS]
-    Kc = extrap3(Kc_vals)
-    e1 = abs(Kc / Kc_pred - 1)
-    print(f"1. K_c: measured→ {float(Kc):.6f}  predicted e^(-1/4)/√(2π) = "
-          f"{float(Kc_pred):.6f}  (rel err {float(e1):.4f})")
+        # 1. coefficient constant K_c = e^{-1/4}/√(2π)
+        Kc_pred = mp.e ** (mp.mpf(-1) / 4) / mp.sqrt(2 * mp.pi)
+        Kc_vals = [b[n] * SQRT2 ** (-n) * mp.e ** (-mp.sqrt(n)) * n ** mp.mpf('1.5') for n in NS]
+        Kc = extrap3(Kc_vals)
+        e1 = abs(Kc / Kc_pred - 1)
+        print(f"1. K_c: measured→ {float(Kc):.6f}  predicted e^(-1/4)/√(2π) = "
+              f"{float(Kc_pred):.6f}  (rel err {float(e1):.4f})")
 
-    # 2. second-level action A₂ = 1/4 (√n-coefficient → 1)
-    a2_vals = [mp.log(b[n] * SQRT2 ** (-n) * n ** mp.mpf('1.5')) / mp.sqrt(n) for n in NS]
-    a2 = extrap3(a2_vals)
-    e2 = abs(a2 - 1)
-    print(f"2. √n-coefficient: measured→ {float(a2):.5f}  predicted 1  "
-          f"(⇒ A₂ = coeff²/4 = {float(a2**2/4):.5f} vs 1/4; err {float(e2):.4f})")
+        # 2. second-level action A₂ = 1/4 (√n-coefficient → 1)
+        a2_vals = [mp.log(b[n] * SQRT2 ** (-n) * n ** mp.mpf('1.5')) / mp.sqrt(n) for n in NS]
+        a2 = extrap3(a2_vals)
+        e2 = abs(a2 - 1)
+        print(f"2. √n-coefficient: measured→ {float(a2):.5f}  predicted 1  "
+              f"(⇒ A₂ = coeff²/4 = {float(a2**2/4):.5f} vs 1/4; err {float(e2):.4f})")
 
-    # 3. branch exponent γ = 3/2 (power → −3/2) — constant-cancelling two-point
-    # log-slopes (ln v(2n) − ln v(n))/ln 2, Richardson in 1/√n
-    v = {n: mp.log(b[n] * SQRT2 ** (-n) * mp.e ** (-mp.sqrt(n))) for n in NS}
-    s12 = (v[200] - v[100]) / mp.log(2)
-    s23 = (v[400] - v[200]) / mp.log(2)
-    # slope(n) = −3/2 + c/√n: eliminate c with the 1/√100, 1/√200 pair
-    x1, x2 = 1 / mp.sqrt(100), 1 / mp.sqrt(200)
-    gpow = s23 + (s23 - s12) * x2 / (x1 - x2)
-    e3 = abs(gpow + mp.mpf('1.5'))
-    print(f"3. n-power (two-point log-slope, Richardson): measured→ {float(gpow):.4f}  "
-          f"predicted −3/2  (err {float(e3):.4f})")
+        # 3. branch exponent γ = 3/2 (power → −3/2) — constant-cancelling two-point
+        # log-slopes (ln v(2n) − ln v(n))/ln 2, Richardson in 1/√n
+        v = {n: mp.log(b[n] * SQRT2 ** (-n) * mp.e ** (-mp.sqrt(n))) for n in NS}
+        s12 = (v[200] - v[100]) / mp.log(2)
+        s23 = (v[400] - v[200]) / mp.log(2)
+        # slope(n) = −3/2 + c/√n: eliminate c with the 1/√100, 1/√200 pair
+        x1, x2 = 1 / mp.sqrt(100), 1 / mp.sqrt(200)
+        gpow = s23 + (s23 - s12) * x2 / (x1 - x2)
+        e3 = abs(gpow + mp.mpf('1.5'))
+        print(f"3. n-power (two-point log-slope, Richardson): measured→ {float(gpow):.4f}  "
+              f"predicted −3/2  (err {float(e3):.4f})")
 
-    # 4. Stokes constant A_ω = 4√2·e^{−3/8} via the exact Laguerre local model
-    Aw_pred = 4 * SQRT2 * mp.e ** (mp.mpf(-3) / 8)
-    Aw_vals = [b[n] * SQRT2 ** (-n)
-               / (mp.e ** (mp.mpf(1) / 4) * mp.laguerre(n, mp.mpf('-2.5'), mp.mpf('-0.25')))
-               for n in NS]
-    Aw = extrap3(Aw_vals)
-    e4 = abs(Aw / Aw_pred - 1)
-    print(f"4. Stokes constant A_ω: measured→ {float(Aw):.5f}  predicted 4√2·e^(-3/8) = "
-          f"{float(Aw_pred):.5f}  (rel err {float(e4):.4f})")
-    print(f"   local model: B̂(ξ) ≈ A_ω·(1−√2ξ)^(3/2)·exp(1/(4(1−√2ξ)))  near ξ = 1/√2")
+        # 4. Stokes constant A_ω = 4√2·e^{−3/8} via the exact Laguerre local model
+        Aw_pred = 4 * SQRT2 * mp.e ** (mp.mpf(-3) / 8)
+        Aw_vals = [b[n] * SQRT2 ** (-n)
+                   / (mp.e ** (mp.mpf(1) / 4) * mp.laguerre(n, mp.mpf('-2.5'), mp.mpf('-0.25')))
+                   for n in NS]
+        Aw = extrap3(Aw_vals)
+        e4 = abs(Aw / Aw_pred - 1)
+        print(f"4. Stokes constant A_ω: measured→ {float(Aw):.5f}  predicted 4√2·e^(-3/8) = "
+              f"{float(Aw_pred):.5f}  (rel err {float(e4):.4f})")
+        print(f"   local model: B̂(ξ) ≈ A_ω·(1−√2ξ)^(3/2)·exp(1/(4(1−√2ξ)))  near ξ = 1/√2")
 
     # 5. q-rigidity: alien datum stationary at q=1 (deformation even + O(ε²))
     set_compute_dps()
