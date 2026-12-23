@@ -13,6 +13,7 @@ export default conjecture({
   uses: ["conj:one-sided-vertex-normalisation"],
   tracking: ["qou-gvs1"],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The bar-even correction is exact: $4[3] = 3[2]^2 + h^2$ and $h/[2] = \\tanh\\ln q$. Lean: `singletCorrection_exact` in `QOU/Core/ExactJetRemainders.lean`, over a commutative ring and cleared of denominators." },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"The Lean class `FlatDoubletPremise` carries this input (no instance); it forces fibre dimension two.\"" },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"Proved identities: `QOU/Nuclear/GibbsVertexState.lean`. Audit: `docs/audits/2026-12-06-gibbs-state-as-vertex-state.md`.\"" },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Symmetric-block variant: Lean class `SymmetricBlockVertex`, no instance." },
