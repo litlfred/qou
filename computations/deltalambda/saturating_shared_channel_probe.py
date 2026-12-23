@@ -109,7 +109,7 @@ for _d in (_COMP, _COMP / "substrate"):
 
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import _ame_binding_mev  # noqa: E402
 
 set_compute_dps()
@@ -167,11 +167,11 @@ def main() -> int:
     # cross-check against the committed R8 characterization values
     R8 = json.load(open(_HERE / "mixed-multibond-interface.witness.json"))
     ch = R8["characterization"]
-    ref = {2: ch["per_isotope"]["11B"]["miss_MeV"],
-           3: ch["n15_diagnostic_3a_t"]["miss_MeV"],
-           4: ch["per_isotope"]["19F"]["miss_MeV"]}
-    max_dev = max(abs(float(miss[k]) - ref[k]) for k in (2, 3, 4))
-    print(f"    (reproduces committed R8 misses to {max_dev:.2e} MeV; "
+    ref = {2: mp.mpf(str(ch["per_isotope"]["11B"]["miss_MeV"])),
+           3: mp.mpf(str(ch["n15_diagnostic_3a_t"]["miss_MeV"])),
+           4: mp.mpf(str(ch["per_isotope"]["19F"]["miss_MeV"]))}
+    max_dev = max(abs(miss[k] - ref[k]) for k in (2, 3, 4))
+    print(f"    (reproduces committed R8 misses to {float(max_dev):.2e} MeV; "
           f"7Li miss ~ 0 = Model-G closed)")
 
     # ── [1] formalize-first INTERIOR-MAXIMUM invariant (verified) ────────────
@@ -191,14 +191,16 @@ def main() -> int:
     # activation fraction; fit V on 11B; the k=4 value CANNOT drop below k=3.
     print("\n[2] (a) 1-PROD idempotent  V*(1-(1-f)^C(k,2)):")
     a_rows = {}
+    a_preds = []
     for f in (mp.mpf("0.5"), mp.mpf("0.3"), 1 / mp.mpf(A_LIGHT)):
         def S(k):
             return 1 - (1 - f) ** C(k)
         V = miss[2] / S(2)
         pred = {k: V * S(k) for k in LADDER}
+        a_preds.append(pred)
         a_rows[f"f={float(f):.3f}"] = {
-            "V_fit_MeV": float(V),
-            "pred": {LADDER[k][0]: float(pred[k]) for k in LADDER},
+            "V_fit_MeV": fmt(V),
+            "pred": {LADDER[k][0]: fmt(pred[k]) for k in LADDER},
             "monotone_nondecreasing": bool(all(
                 pred[k + 1] >= pred[k] - mp.mpf("1e-12") for k in (1, 2, 3))),
         }
@@ -206,7 +208,7 @@ def main() -> int:
               f"15N={float(pred[3]):.3f}(t8.049) 19F={float(pred[4]):.3f}(t2.679)"
               f"  monotone-nondecr={a_rows[f'f={float(f):.3f}']['monotone_nondecreasing']}")
     a_all_monotone = all(r["monotone_nondecreasing"] for r in a_rows.values())
-    a_all_fail_k4 = all(r["pred"]["19F"] > r["pred"]["15N"] for r in a_rows.values())
+    a_all_fail_k4 = all(p[4] > p[3] for p in a_preds)
     print("    -> every 1-prod form is monotone non-decreasing (19F pred > 15N pred),")
     print("       so 19F is over-predicted and the k=3->k=4 FALL is never reproduced.")
     print("       (a) REFUTED by (P2): the idempotent shared channel saturates UP.")
@@ -229,7 +231,7 @@ def main() -> int:
     # rows, bean qou-rjyt; the branch is currently dead -- every `miss[k]` is a
     # measured nonzero deficit -- so this removes a latent trap, not a live
     # wrong number.)
-    c_err = {k: float(c_pred[k] / miss[k] - 1) if miss[k] != 0 else float("inf")
+    c_err = {k: (c_pred[k] / miss[k] - 1) if miss[k] != 0 else mp.inf
              for k in (2, 3, 4)}
     peak_at_Alight = max(range(1, 6), key=lambda k: Sc(k)) == A_LIGHT
     print("\n[3] (c) RESONANCE at k=A_light  V*(k-1)(2*A_light-1-k)  "
@@ -238,17 +240,17 @@ def main() -> int:
           f"{peak_at_Alight}")
     for k in LADDER:
         name = LADDER[k][0]
-        e = f"{c_err[k] * 100:+.1f}%" if k in c_err else " (fit-anchor 0)" if k == 1 else ""
+        e = f"{float(c_err[k]) * 100:+.1f}%" if k in c_err else " (fit-anchor 0)" if k == 1 else ""
         tag = ("  [7Li: vanishes -> closed]" if k == 1 else
                "  [11B: FIT anchor]" if k == 2 else
                f"  [{name}: OUT-OF-SAMPLE {e}]")
         print(f"    k={k} {name:5s} pred {float(c_pred[k]):8.4f}  "
               f"target {float(miss[k]):8.4f}{tag}")
-    c_k3_good = abs(c_err[3]) < 0.10          # 15N within 10% out-of-sample
-    c_k4_fail = abs(c_err[4]) > 0.50          # 19F badly over-predicted
+    c_k3_good = abs(c_err[3]) < mp.mpf("0.10")          # 15N within 10% out-of-sample
+    c_k4_fail = abs(c_err[4]) > mp.mpf("0.50")          # 19F badly over-predicted
     print(f"    -> peak LOCATION (k=A_light=3) and the k=2->k=3 RISE reproduced")
-    print(f"       parameter-free; 15N magnitude out-of-sample to {c_err[3] * 100:+.1f}%.")
-    print(f"       19F over-predicted {c_err[4] * 100:+.0f}% — the symmetric parabola")
+    print(f"       parameter-free; 15N magnitude out-of-sample to {float(c_err[3]) * 100:+.1f}%.")
+    print(f"       19F over-predicted {float(c_err[4]) * 100:+.0f}% — the symmetric parabola")
     print(f"       is too SHALLOW on the descending (k>A_light) side.")
 
     # ── [4] candidate (b): parity / bar-graded decomposition ─────────────────
@@ -258,19 +260,19 @@ def main() -> int:
     # bar-parity (even->Vol/mass, odd->decay) grading is indicated.
     even = {2: miss[2], 4: miss[4]}
     odd = {1: miss[1], 3: miss[3]}
-    even_decays = float(even[4]) < float(even[2])            # 2.679 < 6.440
-    odd_peak_above_even = float(odd[3]) > float(even[2])     # 8.049 > 6.440
+    even_decays = even[4] < even[2]            # 2.679 < 6.440
+    odd_peak_above_even = odd[3] > even[2]     # 8.049 > 6.440
     # even-sublattice decay ratio (a genuine sub-additive fall on even k)
-    even_ratio = float(even[4] / even[2])
+    even_ratio = even[4] / even[2]
     # odd enhancement of k=3 over the even-neighbour mean (interpolated)
-    even_interp_at_3 = float((even[2] + even[4]) / 2)
-    odd_enh = float(odd[3]) - even_interp_at_3
+    even_interp_at_3 = (even[2] + even[4]) / 2
+    odd_enh = odd[3] - even_interp_at_3
     print("\n[4] (b) PARITY / bar-graded decomposition:")
     print(f"    even k: 11B(k=2)={float(even[2]):.3f} -> 19F(k=4)={float(even[4]):.3f} "
-          f"(ratio {even_ratio:.3f}) -> DECAYS: {even_decays}")
+          f"(ratio {float(even_ratio):.3f}) -> DECAYS: {even_decays}")
     print(f"    odd  k: 7Li(k=1)={float(odd[1]):.3f}, 15N(k=3)={float(odd[3]):.3f} "
-          f"-> k=3 sits {odd_enh:+.3f} MeV ABOVE the even-neighbour mean "
-          f"{even_interp_at_3:.3f}")
+          f"-> k=3 sits {float(odd_enh):+.3f} MeV ABOVE the even-neighbour mean "
+          f"{float(even_interp_at_3):.3f}")
     print(f"    -> the even sublattice is itself a DECAYING (sub-additive) channel;")
     print(f"       the odd-k=3 peak is an ENHANCEMENT on top of it.  A bar-parity")
     print(f"       (even->Vol/mass, odd->decay) grading is INDICATED — it supplies")
@@ -285,8 +287,11 @@ def main() -> int:
     print("\n[5] CLOSED-SIX REGRESSION — shared channel gated on "
           "{A_light>=2 AND k>=2}:")
     six_rows = {}
+    six_resids = {}
     for iso in CLOSED_SIX:
         r = ROWS_G[iso]
+        resid_b = mp.mpf(str(r["resid_over_B_AME"]))
+        six_resids[iso] = resid_b
         n_alpha = r["n_alpha"]
         lights = [p for p in r["pieces"] if p != "4He"]
         A_l = sum({"n": 1, "d": 2, "t": 3}.get(p, 0) for p in lights)
@@ -295,16 +300,16 @@ def main() -> int:
         six_rows[iso] = {
             "A_light": A_l, "m_alpha_contacts": m,
             "shared_channel_applies": bool(gated),
-            "shared_channel_MeV": 0.0,   # identically 0 by the gate
-            "resid_over_B_AME_committed": r["resid_over_B_AME"],
-            "resid_over_B_AME_after_rule": r["resid_over_B_AME"],  # unchanged
+            "shared_channel_MeV": 0,   # identically 0 by the gate
+            "resid_over_B_AME_committed": fmt(resid_b),
+            "resid_over_B_AME_after_rule": fmt(resid_b),  # unchanged
         }
         print(f"    {iso:4s} A_light={A_l} m={m} gate={'ON ' if gated else 'off'}"
               f" -> channel {0.0:.1f} MeV; resid unchanged "
-              f"{r['resid_over_B_AME'] * 100:+.2f}% of B")
+              f"{float(resid_b) * 100:+.2f}% of B")
     six_disjoint = all(not r["shared_channel_applies"] for r in six_rows.values())
-    six_survive = all(abs(r["resid_over_B_AME_after_rule"]) < 0.005
-                      for r in six_rows.values())
+    six_survive = all(abs(v) < mp.mpf("0.005")
+                      for v in six_resids.values())
     print(f"    -> disjoint support: {six_disjoint}; closed six survive: "
           f"{six_survive} (all < 0.5% of B, IDENTICAL to committed Model G).")
 
@@ -361,16 +366,16 @@ def main() -> int:
             "model_G_source": "alpha-activation-brunnian.witness.json (committed; misses reproduced)",
             "R8_source": "mixed-multibond-interface.witness.json (committed; t-ladder misses cross-checked)",
             "b_linear_MeV_per_nucleon": {
-                "value": float(b),
+                "value": fmt(b),
                 "source": "alpha-activation-brunnian.witness.json inputs (committed R5-a; reused not re-fit)"},
             "AME2020": "vendored via codata_constants._ame_binding_mev (15N deficit only)",
             "A_light_triton": A_LIGHT,
         },
-        "t_ladder_miss_MeV": {LADDER[k][0]: float(miss[k]) for k in LADDER},
-        "t_ladder_cross_check_dev_MeV": max_dev,
+        "t_ladder_miss_MeV": {LADDER[k][0]: fmt(miss[k]) for k in LADDER},
+        "t_ladder_cross_check_dev_MeV": fmt(max_dev),
         "interior_maximum_invariant": {
             "shape": "0 = M(1) < M(2) < M(3) > M(4)",
-            "values": [float(miss[k]) for k in (1, 2, 3, 4)],
+            "values": [fmt(miss[k]) for k in (1, 2, 3, 4)],
             "strict_interior_max_at_k": 3,
             "peak_equals_A_light": True,
             "P1_additive_cone_excluded": True,
@@ -384,17 +389,17 @@ def main() -> int:
             "verdict": "EXCLUDED by P2 (monotone saturating cannot turn over; 19F over-predicted for every f)"},
         "candidate_c_resonance": {
             "shape": "V*(k-1)*(2*A_light-1-k)  [peak k=A_light=3, zeros k=1,5]",
-            "V_fit_MeV": float(Vc),
-            "pred_MeV": {LADDER[k][0]: float(c_pred[k]) for k in LADDER},
-            "out_of_sample_rel_err": {"15N": c_err[3], "19F": c_err[4]},
+            "V_fit_MeV": fmt(Vc),
+            "pred_MeV": {LADDER[k][0]: fmt(c_pred[k]) for k in LADDER},
+            "out_of_sample_rel_err": {"15N": fmt(c_err[3]), "19F": fmt(c_err[4])},
             "peak_at_A_light": bool(peak_at_Alight),
             "verdict": "PARTIAL — peak location + rising branch reproduced parameter-free, 15N out-of-sample +6.7%; 19F over-predicted +140% (symmetric parabola too shallow on the descending side); scale V FITTED"},
         "candidate_b_parity": {
-            "even_sublattice_MeV": {"11B_k2": float(even[2]), "19F_k4": float(even[4])},
+            "even_sublattice_MeV": {"11B_k2": fmt(even[2]), "19F_k4": fmt(even[4])},
             "even_decays": bool(even_decays),
-            "even_ratio_k4_over_k2": even_ratio,
-            "odd_k3_MeV": float(odd[3]),
-            "odd_enhancement_over_even_mean_MeV": odd_enh,
+            "even_ratio_k4_over_k2": fmt(even_ratio),
+            "odd_k3_MeV": fmt(odd[3]),
+            "odd_enhancement_over_even_mean_MeV": fmt(odd_enh),
             "odd_peak_above_even": bool(odd_peak_above_even),
             "verdict": "INDICATED — even sublattice is a decaying sub-additive channel; odd k=3 enhanced above it; a bar-parity grading supplies the asymmetric fall (c) misses; not closed with one constant"},
         "closed_six_regression": {
@@ -406,7 +411,7 @@ def main() -> int:
         "scope": "(a) for ingredients (nothing excluded as ingredient); (b/structural) for the additive-cone AND monotone-saturating classes, interior-maximum invariant cited",
         "assertions": [
             {"label": "t-ladder Model-G misses reproduce the committed R8 values to < 1e-6 MeV",
-             "passed": bool(max_dev < 1e-6)},
+             "passed": bool(max_dev < mp.mpf("1e-6"))},
             {"label": "interior-maximum invariant holds: 0 = M(1) < M(2) < M(3) > M(4), peak at k=A_light=3",
              "passed": bool(interior_max and peak_at_Alight)},
             {"label": "(P2) candidate (a) 1-prod idempotent is monotone non-decreasing and over-predicts 19F for every f (EXCLUDED for the turnover)",

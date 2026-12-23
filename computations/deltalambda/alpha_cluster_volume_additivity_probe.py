@@ -94,7 +94,7 @@ for _d in (_COMP, _COMP / "substrate"):
 
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV, _ame_binding_mev  # noqa: E402
 
 set_compute_dps()
@@ -151,7 +151,7 @@ def main() -> int:
     # ── 1. exact Vol₄ re-back-out (guarded AME-implied input) ────────────────
     B_23_4he = M_E * (2 * VOL_L6A4 + 2 * VOL_8_11)
     vol4_implied = (B["4He"] - B_23_4he) / (3 * M_E)
-    backout_ok = abs(float(vol4_implied - PRE_REGISTERED_VOL4)) < 0.01
+    backout_ok = abs(vol4_implied - PRE_REGISTERED_VOL4) < mp.mpf("0.01")
     print(f"\n[1] AME-implied Vol4 (guarded input) = {mp.nstr(vol4_implied, 8)}"
           f"   (pre-registered 8.048, delta {float(vol4_implied - PRE_REGISTERED_VOL4):+.5f})")
     print("    GUARD: AME-implied, not derived — every use below is conditional.")
@@ -162,12 +162,14 @@ def main() -> int:
     print("    avg per-cluster volume avg_vol(A) = B_AME/(m_e·C(A+1,3)):")
     ISO_A = {"t": 3, "4He": 4, "6Li": 6, "7Li": 7, "12C": 12, "16O": 16}
     avg_rows = {}
+    avg_vals = {}
     for name, A in ISO_A.items():
         cm = cluster_measure(A)
-        av = float(B[name] / (M_E * cm))
-        avg_rows[name] = {"A": A, "cluster_measure": cm, "avg_vol_required": av}
-        print(f"      {name:4s} A={A:2d}  C(A+1,3)={cm:5d}  avg_vol = {av:7.3f}")
-    seq = [avg_rows[k]["avg_vol_required"] for k in ("4He", "6Li", "7Li", "12C", "16O")]
+        av = B[name] / (M_E * cm)
+        avg_vals[name] = av
+        avg_rows[name] = {"A": A, "cluster_measure": cm, "avg_vol_required": fmt(av)}
+        print(f"      {name:4s} A={A:2d}  C(A+1,3)={cm:5d}  avg_vol = {float(av):7.3f}")
+    seq = [avg_vals[k] for k in ("4He", "6Li", "7Li", "12C", "16O")]
     collapse = all(a > b for a, b in zip(seq, seq[1:]))
     print("    => strictly decreasing from A=4 on; at A=6 already 1.79 — a rule")
     print("       keeping O(8) volumes at every level is excluded by arithmetic.")
@@ -181,10 +183,10 @@ def main() -> int:
     brackets = {}
     for name, n3 in (("6Li", 4), ("7Li", 5)):     # A−2 consecutive 3-chains
         blo, bhi = M_E * 2 * n3 * lo, M_E * 2 * n3 * hi
-        inside = float(blo) <= float(B[name]) <= float(bhi)
-        brackets[name] = {"n3_clusters": n3, "B_n3_lo": float(blo),
-                          "B_n3_hi": float(bhi), "B_AME": float(B[name]),
-                          "AME_inside_bracket": inside}
+        inside = blo <= B[name] <= bhi
+        brackets[name] = {"n3_clusters": n3, "B_n3_lo": fmt(blo),
+                          "B_n3_hi": fmt(bhi), "B_AME": fmt(B[name]),
+                          "AME_inside_bracket": bool(inside)}
         print(f"      {name}: n<=3 partial sum in [{float(blo):6.2f}, {float(bhi):6.2f}] MeV"
               f"  vs AME {float(B[name]):6.2f}  ({'BRACKETS AME' if inside else 'outside'})")
     print("    => at A=6,7 the n<=3 layer ALONE spans AME; the n>=4 terms must be")
@@ -198,51 +200,54 @@ def main() -> int:
     print(f"    {'iso':5s} {'decomposition':16s} {'B_add':>9s} {'B_AME':>9s} "
           f"{'err%':>7s} {'deficit':>8s} {'impl.Vol/bond':>13s}")
     add_rows = {}
+    add_num = {}
     for name, pieces in DECOMP.items():
         b_add = mp.mpf(0)
         for p in pieces:
             b_add += B[p] if p in B else mp.mpf(0)   # free "n" binds 0
         deficit = B[name] - b_add                     # = cluster separation energy
-        err = float((b_add - B[name]) / B[name])
+        err = (b_add - B[name]) / B[name]
         nbond = len(pieces) - 1
-        impl_vol = float(deficit / (M_E * nbond)) if nbond else 0.0
+        impl_vol = deficit / (M_E * nbond) if nbond else mp.mpf(0)
+        add_num[name] = {"rel_err": err, "deficit_MeV": deficit,
+                         "implied_vol_per_bond_GUARDED": impl_vol}
         add_rows[name] = {
-            "pieces": pieces, "B_add_MeV": float(b_add), "B_AME_MeV": float(B[name]),
-            "rel_err": err, "deficit_MeV": float(deficit),
+            "pieces": pieces, "B_add_MeV": fmt(b_add), "B_AME_MeV": fmt(B[name]),
+            "rel_err": fmt(err), "deficit_MeV": fmt(deficit),
             "n_intercluster_bonds": nbond,
-            "implied_vol_per_bond_GUARDED": impl_vol,
+            "implied_vol_per_bond_GUARDED": fmt(impl_vol),
         }
         print(f"    {name:5s} {'+'.join(pieces):16s} {float(b_add):9.3f} "
-              f"{float(B[name]):9.3f} {err * 100:+7.2f} {float(deficit):+8.3f} "
-              f"{impl_vol:13.3f}")
+              f"{float(B[name]):9.3f} {float(err) * 100:+7.2f} {float(deficit):+8.3f} "
+              f"{float(impl_vol):13.3f}")
     print("    (implied Vol/bond column is GUARDED, non-evidential — matching a")
     print("     link volume to it post hoc would be a CAL-4 fit.)")
 
-    anchor_ok = abs(add_rows["8Be"]["rel_err"]) < 0.005        # 2α threshold
-    li6_err, li7_err = add_rows["6Li"]["rel_err"], add_rows["7Li"]["rel_err"]
-    onebond_ok = abs(li6_err) < 0.10 and abs(li7_err) < 0.10
+    anchor_ok = abs(add_num["8Be"]["rel_err"]) < mp.mpf("0.005")        # 2α threshold
+    li6_err, li7_err = add_num["6Li"]["rel_err"], add_num["7Li"]["rel_err"]
+    onebond_ok = abs(li6_err) < mp.mpf("0.10") and abs(li7_err) < mp.mpf("0.10")
     # additivity is a lower bound (deficit >= 0) except the unbound 8Be
-    lower_bound_ok = all(r["deficit_MeV"] > 0 for k, r in add_rows.items() if k != "8Be") \
-        and -0.2 < add_rows["8Be"]["deficit_MeV"] < 0
-    impl_vols = [add_rows[k]["implied_vol_per_bond_GUARDED"] for k in
+    lower_bound_ok = all(r["deficit_MeV"] > 0 for k, r in add_num.items() if k != "8Be") \
+        and mp.mpf("-0.2") < add_num["8Be"]["deficit_MeV"] < 0
+    impl_vols = [add_num[k]["implied_vol_per_bond_GUARDED"] for k in
                  ("6Li", "7Li", "9Be", "11B", "12C", "14N", "16O", "19F")]
-    non_universal = (max(impl_vols) - min(impl_vols)) > 2.0    # spread >> any tolerance
+    non_universal = (max(impl_vols) - min(impl_vols)) > mp.mpf(2)    # spread >> any tolerance
 
     # ── 5. tower-level variant (CONDITIONAL — labeled) ───────────────────────
     print("\n[5] Tower-level cluster values (CONDITIONAL: alpha uses the AME-implied")
     print("    Vol4, hence B_tower(4He) = B_AME(4He) tautologically; d = 0 via Hopf;")
     print("    t = m_e·2·Vol(8_11) = derived, -0.16%):")
     b_t_tower = M_E * 2 * VOL_8_11
-    tower_rows = {
-        "6Li": {"B_pred_MeV": float(B["4He"] + 0),
-                "note": "alpha(conditional) + d(Hopf, Vol=0)"},
-        "7Li": {"B_pred_MeV": float(B["4He"] + b_t_tower),
-                "note": "alpha(conditional) + t(m_e·2·Vol(8_11))"},
+    tower_spec = {
+        "6Li": (B["4He"] + 0, "alpha(conditional) + d(Hopf, Vol=0)"),
+        "7Li": (B["4He"] + b_t_tower, "alpha(conditional) + t(m_e·2·Vol(8_11))"),
     }
-    for name, row in tower_rows.items():
-        row["rel_err"] = float((mp.mpf(str(row["B_pred_MeV"])) - B[name]) / B[name])
-        print(f"      {name}: B_pred = {row['B_pred_MeV']:7.3f} vs AME "
-              f"{float(B[name]):7.3f}  ({row['rel_err'] * 100:+.2f}%)  [{row['note']}]")
+    tower_rows = {}
+    for name, (b_pred, note) in tower_spec.items():
+        rel_err = (b_pred - B[name]) / B[name]
+        tower_rows[name] = {"B_pred_MeV": fmt(b_pred), "note": note, "rel_err": fmt(rel_err)}
+        print(f"      {name}: B_pred = {float(b_pred):7.3f} vs AME "
+              f"{float(B[name]):7.3f}  ({float(rel_err) * 100:+.2f}%)  [{note}]")
     print("    => the Hopf-zero deuteron cluster costs 6Li ~7% extra undershoot;")
     print("       the derived Borromean-route deuteron (+0.19%) restores the AME-")
     print("       level -4.6% (its value is numerically B_AME(d) to 0.19%).")
@@ -258,12 +263,12 @@ def main() -> int:
         "at A>=5 — the rule is underdetermined even at n=3 — though the "
         "bracketed n<=3 layer alone spans AME at A=6,7. "
         "(3) ALPHA-CLUSTER ADDITIVITY (zero fit, AME-level clusters): the 2-alpha "
-        f"anchor 8Be reproduces AME to {add_rows['8Be']['rel_err'] * 100:+.2f}%; "
-        f"one-bond composites undershoot mildly (6Li {li6_err * 100:+.2f}%, "
-        f"7Li {li7_err * 100:+.2f}%, 9Be {add_rows['9Be']['rel_err'] * 100:+.2f}%); "
-        f"multi-bond composites degrade (11B {add_rows['11B']['rel_err'] * 100:+.1f}%, "
-        f"14N {add_rows['14N']['rel_err'] * 100:+.1f}%, "
-        f"19F {add_rows['19F']['rel_err'] * 100:+.1f}%). Additivity is a "
+        f"anchor 8Be reproduces AME to {float(add_num['8Be']['rel_err']) * 100:+.2f}%; "
+        f"one-bond composites undershoot mildly (6Li {float(li6_err) * 100:+.2f}%, "
+        f"7Li {float(li7_err) * 100:+.2f}%, 9Be {float(add_num['9Be']['rel_err']) * 100:+.2f}%); "
+        f"multi-bond composites degrade (11B {float(add_num['11B']['rel_err']) * 100:+.1f}%, "
+        f"14N {float(add_num['14N']['rel_err']) * 100:+.1f}%, "
+        f"19F {float(add_num['19F']['rel_err']) * 100:+.1f}%). Additivity is a "
         "consistent LOWER BOUND (all deficits > 0 except the famously 2alpha-"
         "unbound 8Be) whose deficit is the inter-cluster bond term; the implied "
         "per-bond volumes (2.9 -> 12.8, guarded) are NON-CONSTANT, so the missing "
@@ -292,13 +297,13 @@ def main() -> int:
         "computedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "engine": "mpmath (symbolic-exact arithmetic; no census scan)",
         "inputs": {
-            "m_e_MeV": {"value": float(M_E), "source": "codata_constants.M_E_MEV (CODATA 2022, CAL-1)"},
+            "m_e_MeV": {"value": fmt(M_E), "source": "codata_constants.M_E_MEV (CODATA 2022, CAL-1)"},
             "AME2020": {"source": "qou-mass/src/qou_mass/data/ame2020.json via _ame_binding_mev (validation-only)",
-                        "binding_MeV": {k: float(v) for k, v in B.items()}},
-            "Vol_L6a4_ppn": {"value": float(VOL_L6A4), "source": "binding-link-volumes.witness.json (deprecated volume-search ID)"},
-            "Vol_8_11_pnn": {"value": float(VOL_8_11), "source": "binding-link-volumes.witness.json (deprecated volume-search ID)"},
-            "Vol_2body": {"value": 0.0, "source": "Hopf link non-hyperbolic (KMM convention)"},
-            "Vol4_AME_implied_GUARDED": {"value": float(vol4_implied),
+                        "binding_MeV": {k: fmt(v) for k, v in B.items()}},
+            "Vol_L6a4_ppn": {"value": fmt(VOL_L6A4), "source": "binding-link-volumes.witness.json (deprecated volume-search ID)"},
+            "Vol_8_11_pnn": {"value": fmt(VOL_8_11), "source": "binding-link-volumes.witness.json (deprecated volume-search ID)"},
+            "Vol_2body": {"value": 0, "source": "Hopf link non-hyperbolic (KMM convention)"},
+            "Vol4_AME_implied_GUARDED": {"value": fmt(vol4_implied),
                                          "guard": "AME-implied, not derived; conditional everywhere used"},
         },
         "supra_linearity": {

@@ -31,13 +31,13 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import mpmath as mp
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps()
 HALF = mp.mpf(1) / 2
 
 
 def gamma_constant_mag(nu, mu):
-    with mp.workdps(60):
+    with mp.workdps(max(60, mp.mp.dps)):
         c = +mp.sqrt(2 / mp.pi)
     return abs(c / mp.gamma(nu + mu + HALF))  # |e^{-i pi nu}| = 1
 
@@ -63,9 +63,9 @@ try:
     def walk(o):
         if isinstance(o, dict):
             if "B_even_cosh_MeV" in o and "B_odd_sinh_MeV" in o:
-                ev = float(o["B_even_cosh_MeV"])
-                od = float(o["B_odd_sinh_MeV"])
-                ame = float(o.get("B_AME_MeV", "nan"))
+                ev = mp.mpf(str(o["B_even_cosh_MeV"]))
+                od = mp.mpf(str(o["B_odd_sinh_MeV"]))
+                ame = mp.mpf(str(o["B_AME_MeV"])) if "B_AME_MeV" in o else mp.nan
                 yield (ev, od, ame)
             for v in o.values():
                 yield from walk(v)
@@ -75,18 +75,21 @@ try:
 
     rows = list(walk(beo))
     # first row is the deuteron (A=2, B_AME ~ 2.22)
+    h2_ref = mp.mpf(str(_NI.AME2020_B_H2_MEV))
     for ev, od, ame in rows:
-        if abs(ame - _NI.AME2020_B_H2_MEV) < 1e-3:
+        if abs(ame - h2_ref) < mp.mpf("1e-3"):
             observed["2"] = {"B_even": ev, "B_odd": od, "B_AME": ame}
             break
     # all labelled isotopes, for the factor-2 generalization falsification below
     _labels = {
-        _NI.AME2020_B_H2_MEV: ("2H", 2), _NI.AME2020_B_H3_MEV: ("3H", 3),
-        _NI.AME2020_B_He3_MEV: ("3He", 3), _NI.AME2020_B_He4_MEV: ("4He", 4),
+        mp.mpf(str(_NI.AME2020_B_H2_MEV)): ("2H", 2),
+        mp.mpf(str(_NI.AME2020_B_H3_MEV)): ("3H", 3),
+        mp.mpf(str(_NI.AME2020_B_He3_MEV)): ("3He", 3),
+        mp.mpf(str(_NI.AME2020_B_He4_MEV)): ("4He", 4),
     }
     for ev, od, ame in rows:
         for key, (iso, A) in _labels.items():
-            if abs(ame - key) < 1e-2:
+            if abs(ame - key) < mp.mpf("1e-2"):
                 observed.setdefault("_isotopes", {})[iso] = {
                     "A": A, "B_even": ev, "B_odd": od, "B_AME": ame,
                 }
@@ -109,13 +112,13 @@ for d in (2, 3, 4):
     if str(d) in observed:
         o = observed[str(d)]
         obs_ratio = o["B_even"] / o["B_odd"]
-        row["observed_B_even_over_B_odd"] = mp.nstr(mp.mpf(obs_ratio), 8)
+        row["observed_B_even_over_B_odd"] = mp.nstr(obs_ratio, 8)
         # parameter-free candidate matches (no tuning): C, 1/C, amp, 1/amp
         cands = {
-            "C": float(Cmag),
-            "1/C": float(1 / Cmag),
-            "amp": float(amp),
-            "1/amp": float(1 / amp),
+            "C": Cmag,
+            "1/C": 1 / Cmag,
+            "amp": amp,
+            "1/amp": 1 / amp,
         }
         best_k, best_rel = None, None
         for k, val in cands.items():
@@ -123,9 +126,9 @@ for d in (2, 3, 4):
             if best_rel is None or rel < best_rel:
                 best_k, best_rel = k, rel
         row["best_parameterfree_match"] = best_k
-        row["best_rel_err"] = f"{best_rel:.4f}"
-        row["is_match_within_5pct"] = bool(best_rel < 0.05)
-        match_found = match_found or bool(best_rel < 0.05)
+        row["best_rel_err"] = f"{float(best_rel):.4f}"
+        row["is_match_within_5pct"] = bool(best_rel < mp.mpf("0.05"))
+        match_found = match_found or bool(best_rel < mp.mpf("0.05"))
     per_d[str(d)] = row
 
 # Factor-2 generalization falsification: the deuteron's 2/|C| ≈ observed ratio
@@ -137,14 +140,14 @@ _iso = observed.get("_isotopes", {})
 for iso, o in _iso.items():
     A = o["A"]
     obs_ratio = o["B_even"] / o["B_odd"]
-    A_over_C = A / float(gamma_constant_mag(mp.mpf(A) - HALF, HALF))
+    A_over_C = mp.mpf(A) / gamma_constant_mag(mp.mpf(A) - HALF, HALF)
     rel = abs(A_over_C - obs_ratio) / abs(obs_ratio)
     factor2_generalization[iso] = {
         "A": A,
-        "observed_B_even_over_B_odd": f"{obs_ratio:.4f}",
-        "A_over_C_d_eq_A": f"{A_over_C:.3f}",
-        "rel_err": f"{rel:.4f}",
-        "matches_within_5pct": bool(rel < 0.05),
+        "observed_B_even_over_B_odd": f"{float(obs_ratio):.4f}",
+        "A_over_C_d_eq_A": f"{float(A_over_C):.3f}",
+        "rel_err": f"{float(rel):.4f}",
+        "matches_within_5pct": bool(rel < mp.mpf("0.05")),
     }
 factor2_is_derived = all(
     v["matches_within_5pct"] for v in factor2_generalization.values()
@@ -196,7 +199,10 @@ witness = {
     "auditOnly": True,
     "results": {
         "per_d": per_d,
-        "observed": {k: v for k, v in observed.items() if not k.startswith("_")},
+        "observed": {
+            k: {fk: fmt(fv) for fk, fv in v.items()}
+            for k, v in observed.items() if not k.startswith("_")
+        },
         "factor2_generalization_falsification": factor2_generalization,
         "factor2_finding": (
             "The deuteron 2/|C(d=2)| = 3.33 ≈ observed 3.373 (1.2%) is a "

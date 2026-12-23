@@ -62,13 +62,15 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
+from fractions import Fraction  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from hoefsmit_symbolic import dim_q  # noqa: E402
 
 from qou_substrate.witness import _tolerance_literal  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()
 Q_MP = Q_MP
 
 #: Declared threshold for check C1. Carried NUMERICALLY here because the
@@ -135,10 +137,10 @@ def evaluate_at_q0(expr) -> mp.mpf:
     import sympy as sp
     free = expr.free_symbols
     if not free:
-        return mp.mpf(str(expr.evalf(60)))
+        return mp.mpf(str(expr.evalf(70)))
     qsym = next(iter(free))
-    val = expr.subs(qsym, sp.Float(Q_50_DIGIT_STR, 60))
-    return mp.mpf(str(val.evalf(60)))
+    val = expr.subs(qsym, sp.Float(Q_50_DIGIT_STR, 70))
+    return mp.mpf(str(val.evalf(70)))
 
 
 # ── Check C1: Σ_λ w_λ = 1 (classical Plancherel) ─────────────────
@@ -147,15 +149,15 @@ def check_C1(n: int) -> dict:
     fac = math.factorial(n)
     parts = partitions_of(n)
     s = sum(syt_count(lam) ** 2 for lam in parts)
-    ratio = s / fac
+    ratio = Fraction(s, fac)
     return {
         "check": "C1",
         "name": "classical Plancherel sums to 1",
         "n": n,
-        "computed": ratio,
-        "expected": 1.0,
+        "computed": int(ratio) if ratio.denominator == 1 else str(ratio),
+        "expected": 1,
         "tolerance": C1_TOL_LITERAL,
-        "passed": abs(ratio - 1.0) < C1_TOL,
+        "passed": abs(ratio - 1) < Fraction(1, 10**12),
     }
 
 
@@ -178,10 +180,10 @@ def check_C4(n: int) -> dict:
         "check": "C4",
         "name": "tilde-Wedderburn sum (NOT a probability measure at q != 1)",
         "n": n,
-        "computed": float(s),
-        "expected_at_n12": 1.51,
-        "tolerance_at_n12": 0.05,
-        "passed_at_n12": (n != 12) or abs(float(s) - 1.51) < 0.05,
+        "computed": fmt(s),
+        "expected_at_n12": "1.51",
+        "tolerance_at_n12": "0.05",
+        "passed_at_n12": (n != 12) or abs(s - mp.mpf("1.51")) < mp.mpf("0.05"),
     }
 
 
@@ -200,9 +202,9 @@ def check_C5(n: int) -> dict:
         "check": "C5",
         "name": "Σ_λ 1/dim_q(λ) = τ(C_dim_q^{H_n}) (Frobenius co-Casimir)",
         "n": n,
-        "computed": float(s),
-        "well_defined_positive": s > 0,
-        "passed": s > 0,
+        "computed": fmt(s),
+        "well_defined_positive": bool(s > 0),
+        "passed": bool(s > 0),
     }
 
 
@@ -244,11 +246,11 @@ def check_C8() -> dict:
         "computed_z": str(z),
         "classical_limit_distance": str(abs(z - classical_limit)),
         "expected": str(expected),
-        "well_defined_positive": z > 0 and z < 1,
+        "well_defined_positive": bool(z > 0 and z < 1),
         # Pass iff z is finite, in (0, 1), and distinct from the
         # classical-limit shortcut 0.5 (q_0 deviation visible at any
         # precision).
-        "passed": z > 0 and z < 1 and abs(z - classical_limit) > mp.mpf("0.0001"),
+        "passed": bool(z > 0 and z < 1 and abs(z - classical_limit) > mp.mpf("0.0001")),
     }
 
 
@@ -273,14 +275,14 @@ def main(argv: list[str] | None = None) -> int:
     for n in range(2, args.n_max + 1):
         r = check_C1(n)
         rows.append(r)
-        print(f"  n={n:>2}: Σ = {r['computed']:.15f}  {'PASS' if r['passed'] else 'FAIL'}")
+        print(f"  n={n:>2}: Σ = {float(r['computed']):.15f}  {'PASS' if r['passed'] else 'FAIL'}")
 
     # C4: tilde-Wedderburn at q_0
     print("\n[C4] tilde-Wedderburn Σ_λ w̃_λ at q_0")
     for n in range(2, args.n_max + 1):
         r = check_C4(n)
         rows.append(r)
-        print(f"  n={n:>2}: Σ = {r['computed']:.10f}", end="")
+        print(f"  n={n:>2}: Σ = {float(r['computed']):.10f}", end="")
         if n == 12:
             print(f"  (expected ≈ 1.51)  {'PASS' if r['passed_at_n12'] else 'FAIL'}")
         else:
@@ -291,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
     for n in range(2, args.n_max + 1):
         r = check_C5(n)
         rows.append(r)
-        print(f"  n={n:>2}: Σ = {r['computed']:.15f}  {'PASS' if r['passed'] else 'FAIL'}")
+        print(f"  n={n:>2}: Σ = {float(r['computed']):.15f}  {'PASS' if r['passed'] else 'FAIL'}")
 
     # C8: z at q_0
     print("\n[C8] Markov parameter z at q_0")

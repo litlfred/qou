@@ -51,9 +51,13 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.getcwd(), "tools", "qou-substrate", "python"))
+import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
+set_compute_dps()
 q, y = sp.symbols("q y")
 
 WIT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -106,6 +110,7 @@ for m in sorted(R):
     on_circle_roots = 2 * on_pairs
     off_circle_roots = poly_deg = sp.Poly(poly, q).degree()
     off_circle_roots = poly_deg - on_circle_roots
+    frac_on = mp.mpf(int(on_circle_roots)) / mp.mpf(int(poly_deg))
     dist[m] = {
         "deg": int(poly_deg),
         "y_degree_n": int(n),
@@ -113,13 +118,13 @@ for m in sorted(R):
         "on_circle_roots": int(on_circle_roots),
         "off_circle_roots": int(off_circle_roots),
         "all_on_circle": bool(off_circle_roots == 0),
-        "fraction_on_circle": float(sp.Rational(on_circle_roots, poly_deg)),
+        "fraction_on_circle": fmt(frac_on),
         "Q_at_y2_is_zero": bool(endpoint_y2),
         "Q_at_ym2_is_zero": bool(endpoint_ym2),
         "R_at_minus1": str(at_minus1),
     }
     print(f"    R({m}) deg {poly_deg}: on-circle {on_circle_roots}, off-circle {off_circle_roots} "
-          f"({100*dist[m]['fraction_on_circle']:.0f}% on)", flush=True)
+          f"({100*float(frac_on):.0f}% on)", flush=True)
 
 print("[3/3] Factoring R_m(1) values ...", flush=True)
 at1_fac = {}

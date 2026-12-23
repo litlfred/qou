@@ -87,7 +87,7 @@ for _d in (_COMP, _COMP / "substrate"):
 
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION, _ame_binding_mev  # noqa: E402
 from experimental_constants import ALPHA_EM_INV  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
@@ -129,7 +129,7 @@ def main() -> int:
     W_ADD = json.load(open(_HERE / "alpha-cluster-volume-additivity.witness.json"))
     W_BOND = json.load(open(_HERE / "inter-cluster-bond-term.witness.json"))
     ADD = W_ADD["alpha_cluster_additivity_AME_level"]
-    max_dev = 0.0
+    max_dev = mp.mpf(0)
     for iso, row in ADD.items():
         Z, A = ISO_ZA[iso]
         b_ame = _ame_binding_mev(Z, A)
@@ -137,12 +137,14 @@ def main() -> int:
             (_ame_binding_mev(*{"4He": (2, 4), "d": (1, 2), "t": (1, 3)}[p])
              if p != "n" else mp.mpf(0))
             for p in row["pieces"])
-        max_dev = max(max_dev, abs(float(b_ame - b_add) - row["deficit_MeV"]))
-    witness_consistent = max_dev < 1e-9
+        dev = abs((b_ame - b_add) - mp.mpf(str(row["deficit_MeV"])))
+        if dev > max_dev:
+            max_dev = dev
+    witness_consistent = max_dev < mp.mpf("1e-9")
     B_LIN = mp.mpf(str(
         W_BOND["characterization"]["linear_in_A_light_mean_MeV_per_nucleon"]))
     print(f"\n[0] committed deficits reproduce from vendored AME2020 to "
-          f"{max_dev:.2e} MeV;\n    b = {mp.nstr(B_LIN, 6)} MeV/nucleon "
+          f"{float(max_dev):.2e} MeV;\n    b = {mp.nstr(B_LIN, 6)} MeV/nucleon "
           f"(R5-a committed characterization, GUARDED 3-point mean — reused,"
           f" not re-fit).")
 
@@ -177,17 +179,17 @@ def main() -> int:
           "(12C k=3, 16O k=4):")
     flat = {}
     for name, (u12, u16) in per.items():
-        r = float(u12 / u16)
+        r = u12 / u16
         flat[name] = r
         print(f"    {name:34s} 12C {float(u12):6.3f}  16O {float(u16):6.3f} "
-              f" MeV/unit   ratio {r:5.2f}")
+              f" MeV/unit   ratio {float(r):5.2f}")
     ca_ratio = flat["C-a triple-sum C(k,3)"]
     cb_ratio = flat["C-b spectator-additive 3*C(k,3)"]
     cc_ratio = flat["C-c Boolean-gated pairs C(k,2)"]
-    counting_verdict = (abs(cc_ratio - 1) < 0.02
-                        and ca_ratio > 1.9 and cb_ratio > 1.9)
+    counting_verdict = (abs(cc_ratio - 1) < mp.mpf("0.02")
+                        and ca_ratio > mp.mpf("1.9") and cb_ratio > mp.mpf("1.9"))
     print("    -> C-a and C-b are ~2x NON-flat (refuted); C-c is flat to "
-          f"{abs(cc_ratio - 1) * 100:.1f}%.")
+          f"{float(abs(cc_ratio - 1)) * 100:.1f}%.")
     print("    The gate SATURATES: value independent of spectator count.")
     print("    Consistent with coupling through |mu_bar| (mu_bar^2 in {0,1},")
     print("    idempotent; Lean D2 sign-rep obstruction,")
@@ -196,11 +198,11 @@ def main() -> int:
 
     # 8Be structural zero (I1)
     aa_flat = (d12 / 3 + d16 / 6) / 2          # 2.4155 — the k>=3 per-pair value
-    disc_8be = float(aa_flat / abs(d8))
+    disc_8be = aa_flat / abs(d8)
     print(f"\n    8Be (k=2): deficit {float(d8):+.3f} MeV vs structural-zero "
           f"prediction 0 —\n    |residual| = 0.16% of B_AME; a universal pair "
           f"quantum would predict {float(aa_flat):.3f}\n    (discrimination "
-          f"factor x{disc_8be:.0f}). The small NEGATIVE (2-alpha threshold,")
+          f"factor x{float(disc_8be):.0f}). The small NEGATIVE (2-alpha threshold,")
     print("    -92 keV unbound) is NOT derived — the mechanism gives 0, not")
     print("    the sign of the residual (Coulomb-scale physics, open).")
 
@@ -208,7 +210,7 @@ def main() -> int:
     d9 = mp.mpf(str(ADD["9Be"]["deficit_MeV"]))
     gate_any_alpha_n = (d9 - 3 * B_LIN) / 2   # forced alpha.n term if n gates
     gate_alpha_only_pred = 2 * B_LIN          # alpha.alpha off; 2 alpha.n pairs
-    r9 = float(gate_alpha_only_pred / d9 - 1)
+    r9 = gate_alpha_only_pred / d9 - 1
     print("\n[3] 9Be (alpha+alpha+n) GATE adjudication:")
     print(f"    gate=any (n activates): alpha.alpha = 3b = "
           f"{float(3 * B_LIN):.3f} -> forced alpha.n = "
@@ -216,16 +218,16 @@ def main() -> int:
           f"inconsistent. REFUTED.")
     print(f"    gate=alpha-only (I3): alpha.alpha = 0; pred = 2b = "
           f"{float(gate_alpha_only_pred):.3f} vs deficit {float(d9):.3f} "
-          f"({r9 * 100:+.2f}%).")
+          f"({float(r9) * 100:+.2f}%).")
     print("    -> the Milnor-indeterminacy gate PREDICTED the alpha-only rule")
     print("    (I3, stated before the check); 9Be passes at -0.6%.")
 
     # ── [4] unification check: is the flat per-pair value 3*b? ───────────────
     three_b = 3 * B_LIN
-    uni_dev = float(three_b / aa_flat - 1)
+    uni_dev = three_b / aa_flat - 1
     print(f"\n[4] UNIFICATION: flat per-pair value {float(aa_flat):.4f} MeV vs "
           f"3*b = {float(three_b):.4f} MeV")
-    print(f"    deviation {uni_dev * 100:+.2f}% (one-bond family scatter about "
+    print(f"    deviation {float(uni_dev) * 100:+.2f}% (one-bond family scatter about "
           f"b: max 5.8%); ratio\n    per-pair/b = {float(aa_flat / B_LIN):.3f} "
           f"vs 3 ({(float(aa_flat / B_LIN) / 3 - 1) * 100:+.1f}%). "
           f"CONSISTENT within scatter.")
@@ -243,11 +245,13 @@ def main() -> int:
           f"{'deficit':>8s} {'resid':>7s} {'def-lvl':>8s} {'B-lvl':>7s} "
           f"{'add B-lvl':>9s}")
     rows = {}
+    rows_num = {}
     closed, not_closed = [], []
     for iso, row in ADD.items():
         pieces = row["pieces"]
         deficit = mp.mpf(str(row["deficit_MeV"]))
         b_ame = mp.mpf(str(row["B_AME_MeV"]))
+        add_rel_err = mp.mpf(str(row["rel_err"]))
         n_alpha = sum(1 for p in pieces if p == "4He")
         lights = [p for p in pieces if p != "4He"]
         # alpha.alpha pairs: gated
@@ -255,30 +259,31 @@ def main() -> int:
         aa_val = (3 * B_LIN) if n_alpha >= 3 else mp.mpf(0)
         # alpha.X pairs: complete graph -> each light pairs with every alpha
         ax_terms = [(x, A_OF[x] * B_LIN) for x in lights for _ in range(n_alpha)]
-        pred = n_aa * aa_val + sum(v for _, v in ax_terms)
+        pred = n_aa * aa_val + sum((v for _, v in ax_terms), mp.mpf(0))
         # chain-variant sensitivity: each light attaches to ONE alpha
-        pred_chain = n_aa * aa_val + sum(A_OF[x] * B_LIN for x in lights)
+        pred_chain = n_aa * aa_val + sum((A_OF[x] * B_LIN for x in lights), mp.mpf(0))
         resid = pred - deficit
-        def_lvl = float(resid / deficit) if abs(float(deficit)) > 1e-12 else float("inf")
-        b_lvl = float(resid / b_ame)
+        def_lvl = resid / deficit if abs(deficit) > mp.mpf("1e-12") else mp.inf
+        b_lvl = resid / b_ame
         lab = (f"{n_aa}aa[{'on' if aa_val > 0 else 'off'}]"
                + (f"+{len(ax_terms)}ax" if ax_terms else ""))
+        rows_num[iso] = {"resid_over_deficit": def_lvl, "resid_over_B_AME": b_lvl}
         rows[iso] = {
             "pieces": pieces, "n_alpha": n_alpha,
             "n_alpha_alpha_pairs": n_aa,
             "gate_on": bool(aa_val > 0),
-            "pred_deficit_MeV": float(pred),
-            "pred_deficit_chain_variant_MeV": float(pred_chain),
-            "deficit_MeV": float(deficit),
-            "resid_MeV": float(resid),
-            "resid_over_deficit": def_lvl,
-            "resid_over_B_AME": b_lvl,
-            "additivity_rel_err": row["rel_err"],
+            "pred_deficit_MeV": fmt(pred),
+            "pred_deficit_chain_variant_MeV": fmt(pred_chain),
+            "deficit_MeV": fmt(deficit),
+            "resid_MeV": fmt(resid),
+            "resid_over_deficit": fmt(def_lvl),
+            "resid_over_B_AME": fmt(b_lvl),
+            "additivity_rel_err": fmt(add_rel_err),
         }
-        (closed if abs(b_lvl) < 0.005 else not_closed).append(iso)
+        (closed if abs(b_lvl) < mp.mpf("0.005") else not_closed).append(iso)
         print(f"    {iso:5s} {lab:28s} {float(pred):>7.3f} {float(deficit):>+8.3f} "
-              f"{float(resid):>+7.3f} {def_lvl * 100:>+7.1f}% {b_lvl * 100:>+6.2f}% "
-              f"{row['rel_err'] * 100:>+8.2f}%")
+              f"{float(resid):>+7.3f} {float(def_lvl) * 100:>+7.1f}% {float(b_lvl) * 100:>+6.2f}% "
+              f"{float(add_rel_err) * 100:>+8.2f}%")
     print(f"\n    closed to < 0.5% of B: {', '.join(closed)}")
     print(f"    NOT closed:            {', '.join(not_closed)}")
     print("    In-sample caveat: 6Li/7Li/9Be calibrate b (their residuals are")
@@ -306,11 +311,13 @@ def main() -> int:
     print("\n[6] magnitude candidates vs the flat per-pair value "
           f"{float(aa_flat):.4f} MeV (pre-registered):")
     cand_rows = {}
+    cand_devs = {}
     for name, v in cands.items():
-        dev = float(v / aa_flat - 1)
-        cand_rows[name] = {"value_MeV": float(v), "dev": dev}
-        print(f"    {name:34s} {float(v):7.4f}  ({dev * 100:+6.1f}%)")
-    others_far = all(abs(r["dev"]) > 0.05 for n, r in cand_rows.items()
+        dev = v / aa_flat - 1
+        cand_devs[name] = dev
+        cand_rows[name] = {"value_MeV": fmt(v), "dev": fmt(dev)}
+        print(f"    {name:34s} {float(v):7.4f}  ({float(dev) * 100:+6.1f}%)")
+    others_far = all(abs(d) > mp.mpf("0.05") for n, d in cand_devs.items()
                      if not n.startswith("3*b"))
     print("    -> only 3*b lands within 5%; every other candidate deviates")
     print("       > 5% (B_D -7.9% and rotor -16% were already quarantined in")
@@ -369,14 +376,14 @@ def main() -> int:
         "inputs": {
             "deficit_source": "alpha-cluster-volume-additivity.witness.json (committed; consistency-checked to 1e-9 MeV)",
             "b_linear_MeV_per_nucleon": {
-                "value": float(B_LIN),
+                "value": fmt(B_LIN),
                 "source": "inter-cluster-bond-term.witness.json characterization.linear_in_A_light_mean_MeV_per_nucleon (committed R5-a; GUARDED 3-point mean, reused not re-fit)"},
             "milnor_machinery": "binding_mn_milnor_linking.py (validated integer Magnus, imported)",
-            "m_e_MeV": {"value": float(M_E), "source": "codata_constants.M_E_MEV (CODATA 2022, CAL-1)"},
+            "m_e_MeV": {"value": fmt(M_E), "source": "codata_constants.M_E_MEV (CODATA 2022, CAL-1)"},
             "q0": {"value": Q_50_DIGIT_STR[:20] + "...", "source": "q_parameter.Q_50_DIGIT_STR"},
-            "m_pi_MeV": {"value": float(M_PI), "source": "codata_constants.M_PI_PM_MEV_VALIDATION (CAL-3)"},
-            "volumes": {"L6a4": float(VOL_L6A4), "8_11": float(VOL_811),
-                        "4_1": float(VOL_41),
+            "m_pi_MeV": {"value": fmt(M_PI), "source": "codata_constants.M_PI_PM_MEV_VALIDATION (CAL-3)"},
+            "volumes": {"L6a4": fmt(VOL_L6A4), "8_11": fmt(VOL_811),
+                        "4_1": fmt(VOL_41),
                         "source": "additivity witness inputs (deprecated volume-search IDs, stated as such) + Vol(4_1) = 2*Lobachevsky(pi/3)"},
         },
         "milnor_anchors": {
@@ -385,27 +392,27 @@ def main() -> int:
             "indeterminacy_gate": "mu_bar(ijs) well-defined mod gcd(pairwise lk) [Milnor 1954]; Hopf-linked light spectator -> gcd 1 -> no triple content; alpha spectator (all pairwise lk 0) -> gcd 0 -> mu_bar in Z",
         },
         "counting_rule_adjudication": {
-            "per_unit_12C_over_16O_ratio": {k: v for k, v in flat.items()},
+            "per_unit_12C_over_16O_ratio": {k: fmt(v) for k, v in flat.items()},
             "verdict": "C-a (triple-sum) and C-b (spectator-additive) ~2x non-flat: REFUTED; C-c (Boolean-gated pairs) flat to 0.8%: SELECTED (saturation data-selected, not derived; |mu_bar| idempotency is a consistent reading per Lean QOU.Mass.MilnorSignRepObstruction)",
         },
         "structural_zero_8Be": {
-            "deficit_MeV": float(d8), "prediction_MeV": 0.0,
-            "universal_pair_quantum_would_give_MeV": float(aa_flat),
-            "discrimination_factor": disc_8be,
+            "deficit_MeV": fmt(d8), "prediction_MeV": 0,
+            "universal_pair_quantum_would_give_MeV": fmt(aa_flat),
+            "discrimination_factor": fmt(disc_8be),
             "note": "sign of the -92 keV threshold residual NOT derived",
         },
         "gate_adjudication_9Be": {
-            "gate_any_forced_alpha_n_MeV": float(gate_any_alpha_n),
+            "gate_any_forced_alpha_n_MeV": fmt(gate_any_alpha_n),
             "gate_any_verdict": "REFUTED (negative alpha.n, sign-inconsistent)",
-            "gate_alpha_only_pred_MeV": float(gate_alpha_only_pred),
-            "gate_alpha_only_resid": r9,
+            "gate_alpha_only_pred_MeV": fmt(gate_alpha_only_pred),
+            "gate_alpha_only_resid": fmt(r9),
             "note": "I3 predicted alpha-only BEFORE the check (Milnor indeterminacy)",
         },
         "unification_3b": {
-            "flat_per_pair_MeV": float(aa_flat), "three_b_MeV": float(three_b),
-            "deviation": uni_dev,
-            "per_pair_over_b": float(aa_flat / B_LIN),
-            "one_bond_scatter_band": 0.058,
+            "flat_per_pair_MeV": fmt(aa_flat), "three_b_MeV": fmt(three_b),
+            "deviation": fmt(uni_dev),
+            "per_pair_over_b": fmt(aa_flat / B_LIN),
+            "one_bond_scatter_band": "0.058",
             "guard": "channel count '3' post-hoc (one per cluster of the mediating triple is a reading, not a derivation); b in-sample for 6Li/7Li/9Be, out-of-sample for 8Be/12C/16O",
         },
         "model_G_per_isotope": rows,
@@ -422,19 +429,19 @@ def main() -> int:
             {"label": "counting: Boolean-gated C(k,2) flat to <2% while C(k,3) and spectator-additive are >1.9x non-flat (12C vs 16O)",
              "passed": bool(counting_verdict)},
             {"label": "8Be structural zero: |deficit| < 0.1 MeV, i.e. x20+ below the universal-pair value (I1 passes)",
-             "passed": bool(abs(float(d8)) < 0.1 and disc_8be > 20)},
+             "passed": bool(abs(d8) < mp.mpf("0.1") and disc_8be > 20)},
             {"label": "9Be gate=any forces alpha.n < -0.3 MeV (refuted); gate=alpha-only closes to |resid| < 1%",
-             "passed": bool(float(gate_any_alpha_n) < -0.3 and abs(r9) < 0.01)},
+             "passed": bool(gate_any_alpha_n < mp.mpf("-0.3") and abs(r9) < mp.mpf("0.01"))},
             {"label": "unification: |3b/flat-per-pair - 1| < 5% (inside the 5.8% one-bond scatter)",
-             "passed": bool(abs(uni_dev) < 0.05)},
+             "passed": bool(abs(uni_dev) < mp.mpf("0.05"))},
             {"label": "out-of-sample closures: 12C and 16O deficit predictions within 5% (B-level < 0.5%)",
-             "passed": bool(abs(rows["12C"]["resid_over_deficit"]) < 0.05
-                            and abs(rows["16O"]["resid_over_deficit"]) < 0.05
-                            and abs(rows["12C"]["resid_over_B_AME"]) < 0.005
-                            and abs(rows["16O"]["resid_over_B_AME"]) < 0.005)},
+             "passed": bool(abs(rows_num["12C"]["resid_over_deficit"]) < mp.mpf("0.05")
+                            and abs(rows_num["16O"]["resid_over_deficit"]) < mp.mpf("0.05")
+                            and abs(rows_num["12C"]["resid_over_B_AME"]) < mp.mpf("0.005")
+                            and abs(rows_num["16O"]["resid_over_B_AME"]) < mp.mpf("0.005"))},
             {"label": "honest negative: mixed multi-bond 11B and 14N NOT closed (deficit-level residual > 25%)",
-             "passed": bool(abs(rows["11B"]["resid_over_deficit"]) > 0.25
-                            and abs(rows["14N"]["resid_over_deficit"]) > 0.25)},
+             "passed": bool(abs(rows_num["11B"]["resid_over_deficit"]) > mp.mpf("0.25")
+                            and abs(rows_num["14N"]["resid_over_deficit"]) > mp.mpf("0.25"))},
             {"label": "no non-3b magnitude candidate within 5% of the flat per-pair value",
              "passed": bool(others_far)},
         ],
