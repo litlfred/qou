@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-23T04:38:21Z
+updated_at: 2026-12-23T06:00:37Z
 parent: qou-trd0
 ---
 
@@ -146,3 +146,6 @@ one-valence-second-order drained: its producer crashed on Fraction / mpf in the 
 
 ## 2026-12-23 — sodium-like-second-order: 9 of 20 parts saved
 Parts are in /mnt/project-files/milestone-drain-2026-12-22/sodium-parts/. To finish: copy them to /tmp/sodium_like_second_order_cache, then run the producer with --write; it skips saved parts. The settings N=12, L=6 need about 3 to 4 GB per worker, so four workers run out of memory on a 15 GB machine; use two. About two more hours, and it needs a machine that stays up that long.
+
+## 2026-12-23 — codata-masses witness is out of date on main
+computations/codata-masses.witness.json still stores the neutron mass 939.56542179 (AME-derived); its producer on main gives 939.56542194 (CODATA 2022) since a3db1b01f2 (#17730). Found while merging main into #17641, which carries the same old value. Prepared merges for the 14 conflicting Antigravity PRs are in /mnt/project-files/milestone-drain-2026-12-22/antigravity-merges/ (prep.bundle, branches prep/<PR>).
