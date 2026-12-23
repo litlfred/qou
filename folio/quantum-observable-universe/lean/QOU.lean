@@ -731,6 +731,7 @@ import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.CemeteryGroupInduction
 import QOU.BraidsAndKnots.PureBraidThreeGenerators
+import QOU.BraidsAndKnots.PureBraidNormalClosure
 import QOU.BraidsAndKnots.HeckeH4LawPureBraid
 import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
 import QOU.BraidsAndKnots.HeckeTraceCommutator
