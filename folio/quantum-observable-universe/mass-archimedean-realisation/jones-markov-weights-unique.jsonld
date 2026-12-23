@@ -15,15 +15,15 @@
   "title": "The Jones--Markov weights $y_\\lambda$ are unique at generic $q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-jones-markov-weights-unique"
   ],
   "cites": [
     "references/geckpfeiffer2000",
-    "references/ram1991",
-    "references/dipper-james1987"
+    "references/ram1991"
   ],
   "tags": [
     "jones-markov",

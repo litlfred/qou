@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/lem-ugb-adic-topological-basis",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:ugb-adic-topological-basis",
+  "kind": "lemma",
+  "title": "Lemma (lifting a basis to a topological basis)",
+  "proofs": [
+    "papers/unital-groebner-bases/blocks/prf-ugb-adic-topological-basis"
+  ],
+  "tags": [
+    "h-adic",
+    "completion",
+    "topological-basis"
+  ],
+  "leanRef": "ugb:AdicCompletion.equivOfForallBijective",
+  "text": "hadic-topological-basis.md",
+  "meta": {
+    "formalStatus": "proved"
+  },
+  "provenance": "authored"
+}
