@@ -119,8 +119,8 @@ theorem not_injective_to_trace {n : ℕ} {i j : Fin n} (h : (i : ℕ) + 1 = j) {
 
 /-- **The normal form of a trace**, and why positive braids are not traces.
 
-1. Over any alphabet, every trace is the product of exactly one list of nonempty steps in which every
-   letter of a step depends on some letter of the step before it.
+1. Over any alphabet, every trace is the product of exactly one list of nonempty steps in which
+   every letter of a step depends on some letter of the step before it.
 2. Two traces that satisfy the braid relation are equal.
 3. The trace monoid of far commutation maps onto the positive braids.
 4. With two or more generators, no homomorphism from positive braids to a trace monoid is
