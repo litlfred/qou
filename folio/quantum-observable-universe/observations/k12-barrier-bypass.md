@@ -7,7 +7,7 @@ The homological formulation analytically bypasses this barrier. The homological-
 The matrix-evaluation programme produces, for each $n \leq 10$ and each $\lambda \vdash n$:
 
 * The seminormal-form matrices for $\sigma_1, \dots, \sigma_{n-1}$ acting on $V_\lambda$.
-* The full-twist eigenvalue $q^{c(\lambda)}$ via direct multiplication.
+* The full-twist eigenvalue $q^{2c(\lambda)}$ via direct multiplication.
 * The BB-stratified spectral-sequence entries $E_\infty^{p, q}(n)$ by computing the :refterm[descent]{#descent}-graded jet algebra at level $n$ and reading off cohomology.
 
 At $n \in \{2, 8\}$ (and partial coverage of $n = 20$ via branching-rule extrapolation from $n = 10$) the matrix-evaluation results agree with the predictions of the homological framework. $E_\infty^{p, q}(n) = 0$ for $q > 0$. The LR fusion at double-magic $(Z = 8, N = 8)$ collapses to a single $\nu$, and the full-twist acts as the identity on the saturated $\Phi_n$. Empirical computational verification holds at the small magic numbers.

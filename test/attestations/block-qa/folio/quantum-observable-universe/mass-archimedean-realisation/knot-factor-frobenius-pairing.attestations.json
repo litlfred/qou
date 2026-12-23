@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/knot-factor-frobenius-pairing",
-    "path": "folio/quantum-observable-universe/mass-theory/knot-factor-frobenius-pairing"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/knot-factor-frobenius-pairing",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/knot-factor-frobenius-pairing"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

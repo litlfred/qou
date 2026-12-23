@@ -120,7 +120,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "substrate")]
 
-mp.mp.dps = 50
 Q0_STR = "1.1099785827513808075916690956107688798744991218736"
 
 CORPUS_CITATIONS = [
@@ -135,6 +134,11 @@ CORPUS_CITATIONS = [
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" Candidate (i): is `arg q` the chirality coordinate?  (conj:im-q-physical-role)")
     print("=" * 78)

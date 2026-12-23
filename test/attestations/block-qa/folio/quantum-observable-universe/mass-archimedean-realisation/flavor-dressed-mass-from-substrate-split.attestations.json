@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/flavor-dressed-mass-from-substrate-split",
-    "path": "folio/quantum-observable-universe/mass-theory/flavor-dressed-mass-from-substrate-split"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

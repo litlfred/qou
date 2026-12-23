@@ -66,8 +66,9 @@ def main():
     print()
     print(f"  α_EM⁻¹ = q·[9]_q·[10]_q = {float(alpha_em_inv):.4f}")
     print(f"  α_EM    = {float(alpha_em):.6e}")
-    print(f"  CODATA α_EM⁻¹ ≈ 137.036; framework miss = "
-          f"{abs(float(alpha_em_inv)-137.036)/137.036*100:.2f}%")
+    alpha_em_inv_codata = _NI.ALPHA_EM_INV_CODATA2022
+    print(f"  CODATA α_EM⁻¹ = {alpha_em_inv_codata}; framework miss = "
+          f"{abs(float(alpha_em_inv)-alpha_em_inv_codata)/alpha_em_inv_codata*100:.2f}%")
     print()
 
     # ---------------------------------------------------------------
@@ -227,8 +228,8 @@ def main():
     )
     w.set_audit_only("docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md")
     w.add_data("alpha_em_inv_framework", float(alpha_em_inv))
-    w.add_data("alpha_em_inv_codata", 137.036)
-    w.add_data("framework_alpha_miss_pct", abs(float(alpha_em_inv)-137.036)/137.036*100)
+    w.add_data("alpha_em_inv_codata", alpha_em_inv_codata)
+    w.add_data("framework_alpha_miss_pct", abs(float(alpha_em_inv)-alpha_em_inv_codata)/alpha_em_inv_codata*100)
     w.add_data("residual_MeV2", float(resid_MeV2))
     w.add_data("residual_over_pi_em_splitting", float(resid_MeV2)/em_pi_meas)
     w.add_data("closest_em_candidate", best[0])
