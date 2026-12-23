@@ -19,9 +19,6 @@
     "papers/quantum-observable-universe/blocks/def-localized-knot",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
-  "cites": [
-    "references/jones1987"
-  ],
   "tags": [
     "knot",
     "particle",
