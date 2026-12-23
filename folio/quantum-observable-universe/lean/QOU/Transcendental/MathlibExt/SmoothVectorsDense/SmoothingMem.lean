@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.SmoothVectorsDense.IntegrableSmulApply
 
 /-!
-# The smooth vectors of a representation are dense, step 7 of 8: `smoothing_mem`
+# The smooth vectors of a representation are dense, step 5 of 6: `smoothing_mem`
 
 The overview is in `QOU.Transcendental.MathlibExt.SmoothVectorsDense`.
 
@@ -10,7 +10,7 @@ Archimedean step: T3 `SmoothVectors.smoothing_mem`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory
+open Set Function MeasureTheory UnitsMeasurable
 open scoped ContDiff Topology Convolution
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]

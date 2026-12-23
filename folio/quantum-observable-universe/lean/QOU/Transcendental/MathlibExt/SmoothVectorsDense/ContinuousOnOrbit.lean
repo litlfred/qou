@@ -1,7 +1,12 @@
-import QOU.Transcendental.MathlibExt.SmoothVectorsDense.MeasurableEmbeddingVal
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.Analysis.Convolution
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Measure.Haar.Basic
+import MathlibExt.UnitsMeasurable
+import QOU.Transcendental.MathlibExt.SmoothVectors
 
 /-!
-# The smooth vectors of a representation are dense, step 3 of 8: `continuousOn_orbit`
+# The smooth vectors of a representation are dense, step 1 of 6: `continuousOn_orbit`
 
 The overview is in `QOU.Transcendental.MathlibExt.SmoothVectorsDense`.
 
@@ -10,7 +15,7 @@ Archimedean step: T3 `SmoothVectors.continuousOn_orbit`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory
+open Set Function MeasureTheory UnitsMeasurable
 open scoped ContDiff Topology Convolution
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]

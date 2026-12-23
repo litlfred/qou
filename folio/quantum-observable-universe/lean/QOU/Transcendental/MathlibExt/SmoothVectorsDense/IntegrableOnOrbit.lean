@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.SmoothVectorsDense.ContinuousOnOrbit
 
 /-!
-# The smooth vectors of a representation are dense, step 4 of 8: `integrableOn_orbit`
+# The smooth vectors of a representation are dense, step 2 of 6: `integrableOn_orbit`
 
 The overview is in `QOU.Transcendental.MathlibExt.SmoothVectorsDense`.
 
@@ -10,7 +10,7 @@ Archimedean step: T3 `SmoothVectors.integrableOn_orbit`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory
+open Set Function MeasureTheory UnitsMeasurable
 open scoped ContDiff Topology Convolution
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]
