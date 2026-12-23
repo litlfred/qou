@@ -198,7 +198,7 @@
     },
     "V1V0V1V0|mean8": {
       "A_E0_MeV": "-0.291561199985",
-      "abs_vs_Q_beta_pct": "-62.7318"
+      "abs_vs_Q_beta_pct": "-62.7319"
     }
   },
   "word_independent_standard": false,
@@ -270,8 +270,8 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-22T18:59:56.704335+00:00",
+  "computedAt": "2026-12-22T23:32:36.175861+00:00",
   "scriptFile": "qbeta_gb_ordering_reversal_probe.py",
   "scriptHash": "39b08a466358",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "commitSha": "4c0b58c112431cc3ca9d6798797dc129b98b0956"
 }

@@ -41,9 +41,9 @@
   },
   "by_lean_status": {
    "doc-cited-in-lean-unlinked-claim": 31,
-   "proved-here": 1
+   "stated": 1
   },
-  "needs_lean_proof": 31
+  "needs_lean_proof": 32
  },
  "candidates": [
   {
@@ -94,11 +94,14 @@
    "block_id": "prop-sec-005-01",
    "block_iri": "library/afst-2007-6-16-3-665-0/blocks/prop-sec-005-01",
    "claim_id": "afst-2007-6-16-3-665-0#proposition:1.3",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Mass/BindingScalarKernelParityExclusion.lean:riccati_top_degrees_ne"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean:Prop1_3_part2",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean:Prop1_3_part3"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Parts (2) and (3) are stated as named hypotheses, not proved. Earlier link withdrawn, not this result: `riccati_top_degrees_ne`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "corollary",
