@@ -46,7 +46,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean:chapoton"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every lattice polytope and every positive generic form (`chapoton`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -67,7 +74,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/LatticePolytopeQReciprocity.lean:chapoton_reciprocity"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "This entry cites Chapoton's reciprocity theorem, proved as `chapoton_reciprocity`.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "conjecture",
@@ -83,7 +97,15 @@
       "formalization_candidate": false,
       "formalization_note": null,
       "route_to": null,
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/ChapotonNewtonConjecture.lean:chapoton_conjecture",
+        "folio/quantum-observable-universe/lean/MathlibExt/ChapotonNewtonConjecture.lean:exists_reduced"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every finite poset with any labelling, for the numerator in lowest terms (`chapoton_conjecture`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "lemma",
@@ -104,7 +126,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/PPartitionLinearExtension.lean:factorial_mul_sum_partitions"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved with the q-factorial multiplied out, for a unit q of any commutative ring.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -120,7 +149,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQEhrhart.lean:kimSong",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQEhrhart.lean:existsUnique_ratFunc"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every naturally labelled poset (`kimSong`); over Q(q) the polynomial is unique (`existsUnique_ratFunc`).",
+      "lean_updated": "2026-12-23 qou-lpq1 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -168,7 +205,16 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeNewtonPolygon.lean:newton_numerator",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeNewtonPolygon.lean:lead_low",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeNewtonPolygon.lean:lead_high"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every naturally labelled poset (`newton_numerator`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "lemma",

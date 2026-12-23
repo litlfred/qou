@@ -14,9 +14,9 @@ integral linear form that takes different values at the two ends of every edge o
 `q` of infinite order in a commutative domain put `W(t) = Σ q^ℓ(x)`, over the lattice points `x`
 of `t P`.
 
-* `exists_denominator_at`, `exists_denominator`: the integer-point transform of the vertex cone `Kᵢ` at `sᵢ` is rational, with
-  denominator `∏ (1 - z^(sₖ - sᵢ))` over the edges `sᵢsₖ`; genericity makes its value `ρᵢ` at
-  `z^x = q^ℓ(x)` meaningful.
+* `exists_denominator_at`, `exists_denominator`: the integer-point transform of the vertex cone `Kᵢ`
+  at `sᵢ` is rational, with denominator `∏ (1 - z^(sₖ - sᵢ))` over the edges `sᵢsₖ`; genericity
+  makes its value `ρᵢ` at `z^x = q^ℓ(x)` meaningful.
 * `vertex_formula`: `W(t) = Σᵢ ρᵢ q^(t ℓ(sᵢ))` for every `t ≥ 0`. This is Beck and Kunze,
   arXiv 2505.22900, Theorem 2: since `(q - 1)[t] + 1 = q^t`, the right side is
   `Σᵢ ρᵢ ((q - 1)[t] + 1)^ℓ(sᵢ)`.
@@ -345,7 +345,8 @@ theorem vertex_formula [IsDomain R] (hn : 0 < n) {s : Fin n → Fin d → ℤ} (
       exact eq_single hs.inj hs.2 h0 h2 h1
     · exact t.cast_nonneg
   have hval : HasValue (wt q ℓ)
-      (fun x : Fin d → ℤ => ind (InCone (vec s)) (pt x t) - ∑ i, ind (VertexCone (vec s) i) (pt x t))
+      (fun x : Fin d → ℤ =>
+        ind (InCone (vec s)) (pt x t) - ∑ i, ind (VertexCone (vec s) i) (pt x t))
       (weight s ℓ q t + -∑ i, wt q ℓ (mon (t • s i)) * ρ i) := by
     have h1 := (hasValue_weight hn s ℓ q t).add _
       ((hasValue_sum (wt q ℓ) univ _ _ fun i _ => (hρ i).shift _ (t • s i)).neg _)

@@ -116,7 +116,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean:chapoton"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every lattice polytope and every form that is positive and generic for it (`chapoton`). The printed bound on the poles, order less than m, is corrected to at most m: the paper's second example has a pole of order m.",
+      "lean_updated": "2026-12-23 qou-lpq1 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -137,7 +144,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/LatticePolytopeQReciprocity.lean:chapoton_reciprocity"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every lattice polytope and every positive generic form (`chapoton_reciprocity`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "lemma",
@@ -249,7 +263,15 @@
       "formalization_candidate": false,
       "formalization_note": null,
       "route_to": null,
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/ChapotonNewtonConjecture.lean:chapoton_conjecture",
+        "folio/quantum-observable-universe/lean/MathlibExt/ChapotonNewtonConjecture.lean:exists_reduced"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every finite poset (`chapoton_conjecture`). The top and bottom edges have length equal to the number of elements, and h is given for a natural labelling by `chapoton_conjecture_natural`.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",

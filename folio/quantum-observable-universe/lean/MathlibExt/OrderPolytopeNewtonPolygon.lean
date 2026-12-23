@@ -11,8 +11,8 @@ import MathlibExt.OrderPolytopeQEhrhart
 
 Let `P` be a naturally labelled poset on `m` elements and
 `F(q, x) = Σ_π q^(maj π) ∏ᵢ ([i - des π] + q^(i - des π) x)`, over the linear extensions `π` of `P`,
-with `i` from `1` to `m`. This is `[m]!` times the `q`-Ehrhart polynomial of the order polytope of the
-dual poset. Let `b₁ ≤ ⋯ ≤ b_m` be the depths of the elements of `P` in increasing order.
+with `i` from `1` to `m`. This is `[m]!` times the `q`-Ehrhart polynomial of the order polytope of
+the dual poset. Let `b₁ ≤ ⋯ ≤ b_m` be the depths of the elements of `P` in increasing order.
 
 * `lead_low`, `lead_high`: for `k ≤ m` the coefficient of `x^k` in `F` has lowest exponent
   `b₁ + ⋯ + b_k` and highest exponent `m (m - 1) / 2 + k`, both with positive coefficients (Kim and
@@ -526,7 +526,8 @@ theorem lead_low (hr : ∀ x y, r x y → x ≤ y) {k : ℕ} (hk : k ≤ m) :
 /-- **Kim and Song, Proposition 4.1.** For `k ≤ m` the coefficient of `x^k` ends at the exponent
 `m (m - 1) / 2 + k`, with a positive coefficient. -/
 theorem lead_high (hr : ∀ x y, r x y → x ≤ y) {k : ℕ} (hk : k ≤ m) :
-    ∃ c, 0 < c ∧ Lead (-1) ((∑ π ∈ linearExtensions r, term π).coeff k) ((m.choose 2 : ℕ) + k) c := by
+    ∃ c, 0 < c ∧
+      Lead (-1) ((∑ π ∈ linearExtensions r, term π).coeff k) ((m.choose 2 : ℕ) + k) c := by
   rw [finset_sum_coeff]
   refine ⟨_, ?_, lead_sum _ _ _ _ fun π _ => term_high π k⟩
   refine sum_pos' (fun _ _ => by split_ifs <;> simp) ⟨_, refl_mem hr, ?_⟩
@@ -543,14 +544,27 @@ theorem coeff_eq_zero (π : Equiv.Perm (Fin m)) {k : ℕ} (hk : m < k) : (term �
 
 /-! ### Newton polygons -/
 
-/-- The convex hull of `(0, 0)`, the points `(b i, i)` for `1 ≤ i ≤ m`, `(h, m)` and `(h - m, 0)`. For
-`b i = a₁ + ⋯ + a_i` this is the polygon `C(a₁, …, a_m; h)` of Kim and Song. -/
+/-- The convex hull of `(0, 0)`, the points `(b i, i)` for `1 ≤ i ≤ m`, `(h, m)` and `(h - m, 0)`.
+For `b i = a₁ + ⋯ + a_i` this is the polygon `C(a₁, …, a_m; h)` of Kim and Song. -/
 def polygon (m : ℕ) (b : ℕ → ℤ) (h : ℤ) : Set (ℚ × ℚ) :=
   convexHull ℚ ({(0, 0)} ∪ {p | ∃ i : ℕ, 1 ≤ i ∧ i ≤ m ∧ p = ((b i : ℚ), (i : ℚ))} ∪
     {((h : ℚ), (m : ℚ)), ((h : ℚ) - m, 0)})
 
-/-- A set of exponents bounded in every row by `b` and by the line from `(h - m, 0)` to `(h, m)`, and
-containing these bounds, spans the polygon. -/
+/-- A convex set that contains two points of a line contains the points between them. -/
+theorem line_mem {S : Set (ℚ × ℚ)} (hS : Convex ℚ S) {u v w e a b t : ℚ}
+    (ha : (u + a * v, w + a * e) ∈ S) (hb : (u + b * v, w + b * e) ∈ S) (h1 : a ≤ t) (h2 : t ≤ b) :
+    (u + t * v, w + t * e) ∈ S := by
+  have h : Convex ℚ {t : ℚ | (u + t * v, w + t * e) ∈ S} := fun x hx y hy c d hc hd hcd => by
+    have h3 := hS hx hy hc hd hcd
+    show _ ∈ S
+    convert h3 using 1
+    ext
+    · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]; linear_combination (-u) * hcd
+    · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]; linear_combination (-w) * hcd
+  exact h.ordConnected.out ha hb ⟨h1, h2⟩
+
+/-- A set of exponents bounded in every row by `b` and by the line from `(h - m, 0)` to `(h, m)`,
+and containing these bounds, spans the polygon. -/
 theorem hull_eq_polygon {S : Set (ℤ × ℕ)} {b : ℕ → ℤ} {h : ℤ} (h0 : b 0 = 0)
     (hS : ∀ p ∈ S, p.2 ≤ m ∧ b p.2 ≤ p.1 ∧ p.1 ≤ h - m + p.2)
     (hlow : ∀ k ≤ m, (b k, k) ∈ S) (hhigh : ∀ k ≤ m, (h - m + k, k) ∈ S) :
@@ -571,28 +585,14 @@ theorem hull_eq_polygon {S : Set (ℤ × ℕ)} {b : ℕ → ℤ} {h : ℤ} (h0 :
       rcases Nat.eq_zero_or_pos m with rfl | hm
       · obtain rfl := Nat.le_zero.1 hk
         exact hin _ (.inr (.inl (by simp)))
-      · have hm : (0 : ℚ) < m := by exact_mod_cast hm
-        have hk : (k : ℚ) ≤ m := by exact_mod_cast hk
-        have h3 := hconv (hin _ (.inr (.inl rfl))) (hin _ (.inr (.inr rfl)))
-          (a := k / m) (b := 1 - k / m) (by positivity)
-          (sub_nonneg.2 ((div_le_one hm).2 hk)) (by ring)
-        convert h3 using 1
-        ext
-        · simp; field_simp; ring
-        · simp; field_simp
+      · have h3 := line_mem hconv (u := h - m) (v := 1) (w := 0) (e := 1) (a := 0) (b := m) (t := k)
+          (by simpa using hin _ (.inr (.inr rfl))) (by simpa using hin _ (.inr (.inl rfl)))
+          (Nat.cast_nonneg k) (by exact_mod_cast hk)
+        simpa using h3
     have h1 : (b k : ℚ) ≤ i := by exact_mod_cast h1
     have h2 : (i : ℚ) ≤ h - m + k := by exact_mod_cast h2
-    rcases h1.eq_or_lt with h3 | h3
-    · show ((i : ℚ), (k : ℚ)) ∈ _
-      rw [← h3]; exact hleft
-    · have hd : (0 : ℚ) < h - m + k - b k := by linarith
-      have h4 := hconv hleft hright (a := (h - m + k - i) / (h - m + k - b k))
-        (b := (i - b k) / (h - m + k - b k)) (div_nonneg (by linarith) hd.le)
-        (div_nonneg (by linarith) hd.le) (by rw [← add_div]; exact (div_eq_one_iff_eq hd.ne').2 (by ring))
-      convert h4 using 1
-      ext
-      · simp; field_simp; ring
-      · simp; field_simp; ring
+    simpa using line_mem hconv (u := 0) (v := 1) (w := k) (e := 0) (by simpa using hleft)
+      (by simpa using hright) h1 h2
   · rintro p ((hp | ⟨i, -, hi, rfl⟩) | hp | hp)
     · exact ⟨_, hlow 0 (Nat.zero_le _), by rw [hp, h0]; simp⟩
     · exact ⟨_, hlow i hi, rfl⟩

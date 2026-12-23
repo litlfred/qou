@@ -10,8 +10,8 @@ import MathlibExt.BrionVertexCones
 Let `g₁, …, g_m` be lattice vectors and `K` the cone they span. The product `∏ₖ (1 - z^gₖ)` applied
 to the indicator function of the lattice points of `K` is finitely supported (`exists_numerator`).
 So the integer-point transform of `K` is a rational function with this denominator, also when the
-cone is not simplicial and when it is not pointed. The lattice may be placed by an affine map `p`, so
-the same holds for a cone with a rational apex.
+cone is not simplicial and when it is not pointed. The lattice may be placed by an affine map `p`,
+so the same holds for a cone with a rational apex.
 
 In a half-open simplicial cone each factor cuts one coordinate down to an interval of length one.
 -/

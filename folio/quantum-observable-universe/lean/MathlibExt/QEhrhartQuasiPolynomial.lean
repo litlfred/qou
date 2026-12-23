@@ -9,21 +9,22 @@ import MathlibExt.LatticePolytopeQReciprocity
 
 Let `P` be a lattice polytope of dimension `D` with vertices `sᵢ`, and let `ℓ` be an integral linear
 form that is non-negative at the vertices, with largest value `m`, and takes different values at the
-ends of every edge. For a rational number `T` put `W(T) = Σ q^ℓ(x)`, over the lattice points of `T P`.
-A rational polytope `Q` with denominator `p` is `P / p`, and `W(k + r / p)` is the weighted count of
-`(k p + r) Q`. So the statements below, for a fixed rational `u ≥ 0`, are the statements about
-rational polytopes in Beck and Kunze, arXiv 2505.22900; the case `u = 0` is that of lattice polytopes.
+ends of every edge. For a rational number `T` put `W(T) = Σ q^ℓ(x)`, over the lattice points of
+`T P`. A rational polytope `Q` with denominator `p` is `P / p`, and `W(k + r / p)` is the weighted
+count of `(k p + r) Q`. So the statements below, for a fixed rational `u ≥ 0`, are the statements
+about rational polytopes in Beck and Kunze, arXiv 2505.22900; the case `u = 0` is that of lattice
+polytopes.
 
 * `quasiPolynomial` (Theorems 1, 9 and 12): there is exactly one polynomial `L` over `ℚ(q)` with
   `L([k]) = W(u + k)` for all `k ≥ 0`, and `L([-k]) = (-1)^D W°(k - u, q⁻¹)` for `k > u`. If the
   affine hull of `u P` contains a lattice point, then `L` has degree `m`; if not, then `L = 0`. This
   condition is missing in the printed Theorem 9. It holds when `u` is an integer or `D = d`.
-* `exists_poly_mul_at` (Theorem 3): if `gₖ` is a lattice vector along the edge from `sᵢ` to `sₖ`, then
-  the denominator of the value `ρᵢ` divides `∏ₖ (1 - q^|ℓ(gₖ)|)`. The sharpest choice is the
+* `exists_poly_mul_at` (Theorem 3): if `gₖ` is a lattice vector along the edge from `sᵢ` to `sₖ`,
+  then the denominator of the value `ρᵢ` divides `∏ₖ (1 - q^|ℓ(gₖ)|)`. The sharpest choice is the
   primitive vector, which exists by `exists_primitive_directions`.
 * `coeff_vertexPoly`, `coeff_top` (Corollaries 4 and 5): the coefficients.
-* `eval_limit` (Corollaries 6 and 10): `L(1 / (1 - q))` is `ρᵢ` if `ℓ(sᵢ) = 0`, and `0` if `ℓ` has no
-  zero among the vertices. The printed statement asks instead whether the origin is a vertex.
+* `eval_limit` (Corollaries 6 and 10): `L(1 / (1 - q))` is `ρᵢ` if `ℓ(sᵢ) = 0`, and `0` if `ℓ` has
+  no zero among the vertices. The printed statement asks instead whether the origin is a vertex.
   `limit_ne_zero` shows that it fails for every lattice polytope with a vertex `sᵢ ≠ 0` at which
   `ℓ` vanishes.
 * `coeff_zero_eq` (Corollaries 7 and 11): the constant term is `W(u)`, which is `1` for `u = 0`.
@@ -385,15 +386,15 @@ theorem ratQ_ne_one : (ratQ : RatFunc ℚ) ≠ 1 := fun h =>
   ratQ_zpow_ne_one 1 one_ne_zero (by rw [zpow_one]; exact Units.ext h)
 
 /-- **The `q`-Ehrhart quasi-polynomial** (Beck and Kunze, Theorems 1, 3, 9 and 12). Let `s` list the
-vertices of a lattice polytope `P` of dimension `D`, let the integral form `ℓ` be non-negative at the
-vertices, with largest value `m`, and take different values at the ends of every edge, and let
+vertices of a lattice polytope `P` of dimension `D`, let the integral form `ℓ` be non-negative at
+the vertices, with largest value `m`, and take different values at the ends of every edge, and let
 `u ≥ 0` be rational. There is a polynomial `L` over `ℚ(q)` such that
 
 * `L([k])` is the sum of `q^ℓ(x)` over the lattice points `x` of `(u + k) P`, for every `k ≥ 0`, and
   `L` is the only polynomial with this property;
 * `L` has degree `m` if the affine hull of `u P` contains a lattice point, and `L = 0` if not;
-* `L([-k])` is `(-1)^D` times the sum of `q^(-ℓ(x))` over the lattice points of the relative interior
-  of `(k - u) P`, for every `k > u`;
+* `L([-k])` is `(-1)^D` times the sum of `q^(-ℓ(x))` over the lattice points of the relative
+  interior of `(k - u) P`, for every `k > u`;
 * `∏ (1 - q^|ℓ(g)|)` clears the denominators of the coefficients, where the product runs over all
   edges at all vertices and `g` is any chosen lattice vector along the edge;
 * the constant term is the sum of `q^ℓ(x)` over the lattice points of `u P`. -/
@@ -428,7 +429,8 @@ theorem quasiPolynomial {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ
     fun k => by
       have h := vertex_formula_at i.pos hs hρ (k := k) (by positivity)
       rw [hev, ← h, Int.cast_natCast]
-  refine ⟨_, hL, fun L' hL' => ?_, fun hne => ?_, fun hne => ?_, fun k hk => ?_, fun g hg c => ?_, ?_⟩
+  refine ⟨_, hL, fun L' hL' => ?_, fun hne => ?_, fun hne => ?_, fun k hk => ?_,
+    fun g hg c => ?_, ?_⟩
   · refine eq_of_infinite_eval_eq _ _ ((Set.infinite_range_of_injective qz_ratQ_injective).mono ?_)
     rintro _ ⟨t, rfl⟩
     exact (hL' t).trans (hL t).symm

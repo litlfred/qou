@@ -9,10 +9,10 @@ import MathlibExt.QEhrhartPolynomial
 /-!
 # Chapoton's conjecture on the Newton polygon of an order polytope
 
-Let `P` be a finite poset with `m` elements and `E(x)`, over `ℚ(q)`, the `q`-Ehrhart polynomial of its
-order polytope. Write `E = N / D` with `N ∈ ℤ[q, x]` and `D ∈ ℤ[q]` without a common factor. Let
+Let `P` be a finite poset with `m` elements and `E(x)`, over `ℚ(q)`, the `q`-Ehrhart polynomial of
+its order polytope. Write `E = N / D` with `N ∈ ℤ[q, x]` and `D ∈ ℤ[q]` without a common factor. Let
 `a₁ ≤ ⋯ ≤ a_m` be the largest sizes of the chains that start at the elements of `P`, in increasing
-order. Chapoton conjectured (arXiv 1301.1844, Conjecture 5.3) that the Newton polygon of `N` is
+order. Chapoton conjectured (arXiv 1301.1844, Conjecture 4.3) that the Newton polygon of `N` is
 `C(a₁, …, a_m; h)` for some `h ≥ a₁ + ⋯ + a_m`: the convex hull of `(0, 0)`, the points
 `(a₁ + ⋯ + a_i, i)`, `(h, m)` and `(h - m, 0)`. Kim and Song proved it (arXiv 1704.05621).
 
@@ -42,7 +42,8 @@ section Map
 
 variable {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (q : Rˣ)
 
-theorem map_zpow_val (k : ℤ) : f ((q ^ k : Rˣ) : R) = ((Units.map (f : R →* S) q ^ k : Sˣ) : S) := by
+theorem map_zpow_val (k : ℤ) :
+    f ((q ^ k : Rˣ) : R) = ((Units.map (f : R →* S) q ^ k : Sˣ) : S) := by
   rw [← map_zpow]; rfl
 
 theorem map_qz (k : ℤ) : f (qz q k) = qz (Units.map (f : R →* S) q) k := by
@@ -164,8 +165,8 @@ theorem map_ev {r : Fin m → Fin m → Prop} [DecidableRel r] {F : ℤ[X][X]}
 
 /-! ### The reduced numerator -/
 
-/-- The Newton polygon of a polynomial in `q` and `x`: the convex hull of the exponents `(i, k)` of its
-monomials `q^i x^k`. -/
+/-- The Newton polygon of a polynomial in `q` and `x`: the convex hull of the exponents `(i, k)` of
+its monomials `q^i x^k`. -/
 def newtonPolygon (N : ℤ[X][X]) : Set (ℚ × ℚ) :=
   convexHull ℚ {p | ∃ i k : ℕ, (N.coeff k).coeff i ≠ 0 ∧ p = ((i : ℚ), (k : ℚ))}
 
@@ -327,17 +328,17 @@ theorem exists_relabel {r : Fin m → Fin m → Prop} [DecidableRel r]
   have h1 := hf _ _ h ((Tuple.sort f).injective.ne hij.ne)
   exact absurd (Tuple.monotone_sort f hij.le) (not_le.2 h1)
 
-/-- **Chapoton's conjecture** (Conjecture 5.3 of arXiv 1301.1844; Kim and Song, Conjecture 1.2). Let
+/-- **Chapoton's conjecture** (Conjecture 4.3 of arXiv 1301.1844; Kim and Song, Conjecture 1.2). Let
 `r` be a partial order on `m` elements, `E` the `q`-Ehrhart polynomial of its order polytope and
 `E = N / D` in lowest terms, with `N ∈ ℤ[q, x]` and `D ∈ ℤ[q]`. Let `a₁ ≤ ⋯ ≤ a_m` be the largest
 sizes of the chains that start at the elements, in increasing order. Then the Newton polygon of `N`
 is `C(a₁, …, a_m; h)` for some integer `h ≥ a₁ + ⋯ + a_m`. -/
-theorem chapoton_conjecture {r : Fin m → Fin m → Prop} (hrefl : ∀ x, r x x)
+theorem chapoton_conjecture {r : Fin m → Fin m → Prop} [DecidableRel r]
+    (hrefl : ∀ x, r x x)
     (htrans : ∀ x y z, r x y → r y z → r x z) (hanti : ∀ x y, r x y → r y x → x = y)
     {E : (RatFunc ℚ)[X]} (hE : IsQEhrhart r E) {N : ℤ[X][X]} {D : ℤ[X]} (h : IsReduced E N D) :
     ∃ H : ℤ, (smallSum (chainsFrom r) m : ℤ) ≤ H ∧
       newtonPolygon N = polygon m (fun k => smallSum (chainsFrom r) k) H := by
-  haveI : DecidableRel r := Classical.decRel r
   obtain ⟨σ, hσ⟩ := exists_relabel htrans hanti hrefl
   have hE' : IsQEhrhart (fun i j => r (σ i) (σ j)) E := fun n => by rw [hE n, weight_relabel]
   obtain ⟨φ, -, h1, h2⟩ := chapoton_conjecture_natural hσ hE' h
@@ -350,10 +351,10 @@ theorem chapoton_conjecture {r : Fin m → Fin m → Prop} (hrefl : ∀ x, r x x
   exact ⟨_, by omega, h2⟩
 
 /-- Every partial order has a `q`-Ehrhart polynomial, and it is a reduced fraction. -/
-theorem exists_reduced {r : Fin m → Fin m → Prop} (hrefl : ∀ x, r x x)
+theorem exists_reduced {r : Fin m → Fin m → Prop} [DecidableRel r]
+    (hrefl : ∀ x, r x x)
     (htrans : ∀ x y z, r x y → r y z → r x z) (hanti : ∀ x y, r x y → r y x → x = y) :
     ∃ E N D, IsQEhrhart r E ∧ IsReduced E N D := by
-  haveI : DecidableRel r := Classical.decRel r
   obtain ⟨σ, hσ⟩ := exists_relabel htrans hanti hrefl
   obtain ⟨F, hF, -⟩ := exists_integral (fun i j => r (σ j) (σ i)) fun x y h => hσ y x h
   have hE := (existsUnique_ratFunc (fun i j => r (σ i) (σ j)) hσ).1

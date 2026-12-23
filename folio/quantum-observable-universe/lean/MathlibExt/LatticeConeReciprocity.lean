@@ -417,8 +417,8 @@ theorem value_mul_eq {f : A → ℤ} {ρ : R} (h : HasValue φ f ρ) {D N : AddM
 
 include hg in
 /-- **Stanley's reciprocity theorem for values.** Let `φ` not kill the denominator. If the transform
-of the lattice points of the cone has the value `ρ` at `φ`, then that of the negatives of the lattice
-points of the relative interior has the value `(-1)^D ρ`. -/
+of the lattice points of the cone has the value `ρ` at `φ`, then that of the negatives of the
+lattice points of the relative interior has the value `(-1)^D ρ`. -/
 theorem stanley_value (hfin : {x | InZonotope w univ (p x)}.Finite)
     (hφ : φ (∏ k, (1 - mon (g k))) ≠ 0) {ρ : R}
     (hρ : HasValue φ (fun x => ind (InCone w) (p x)) ρ) :

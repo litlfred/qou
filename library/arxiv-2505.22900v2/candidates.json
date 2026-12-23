@@ -44,7 +44,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean:chapoton"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every lattice polytope (`chapoton`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -60,7 +67,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean:beckKunze"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every lattice polytope (`beckKunze`).",
+      "lean_updated": "2026-12-23 qou-lpq1 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -76,7 +90,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean:beckKunze",
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:exists_poly_mul_at"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "This entry is a sentence of the paper that cites Theorem 2. Theorem 3, which has no entry of its own, is `exists_poly_mul_at`, for every rational dilate and for any lattice vectors along the edges; `exists_primitive_directions` gives the primitive ones.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "corollary",
@@ -92,7 +114,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:coeff_vertexPoly"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every rational dilate (`coeff_vertexPoly`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "corollary",
@@ -108,7 +137,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:coeff_top"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every rational dilate (`coeff_top`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "corollary",
@@ -124,7 +160,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:eval_limit",
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:limit_ne_zero"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "The printed case distinction is corrected: the value is the contribution of the vertex where the form vanishes, and 0 if there is none (`eval_limit`). `limit_ne_zero` shows that the printed statement fails for every lattice polytope with a vertex other than the origin at which the form vanishes.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "corollary",
@@ -140,7 +184,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:coeff_zero_eq"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "The constant term is the weighted count of the dilate at 0, which is 1 (`coeff_zero_eq`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -156,7 +207,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean:beckKunze",
+        "folio/quantum-observable-universe/lean/MathlibExt/LatticePolytopeQReciprocity.lean:chapoton_reciprocity"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "This entry is a sentence of the paper that cites Theorem 2. Theorem 8 (Chapoton's reciprocity), which has no entry of its own, is `chapoton_reciprocity`.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -172,7 +231,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:quasiPolynomial",
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:exists_poly_mul_at"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved with existence, uniqueness, degree and poles (`quasiPolynomial`). The printed degree is corrected: it is the largest value of the form at the vertices of pP when the affine hull of rP contains a lattice point, and otherwise the polynomial is 0. For P = {1/2}, p = 2, r = 1 there is no lattice point in any dilate.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "corollary",
@@ -188,7 +255,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:eval_limit",
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:limit_ne_zero"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "The printed case distinction is corrected: the value is the contribution of the vertex where the form vanishes, and 0 if there is none (`eval_limit`). `limit_ne_zero` shows that the printed statement fails for every lattice polytope with a vertex other than the origin at which the form vanishes.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "corollary",
@@ -204,7 +279,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:coeff_zero_eq"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every rational dilate (`coeff_zero_eq`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -220,7 +302,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartQuasiPolynomial.lean:quasiPolynomial",
+        "folio/quantum-observable-universe/lean/MathlibExt/LatticePolytopeQReciprocity.lean:vertex_reciprocity_at"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every rational dilate (`quasiPolynomial`).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -236,7 +326,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean:beckKunze"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "This entry is a sentence of the paper that cites Theorem 2.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -252,7 +349,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/LatticePolytopeQReciprocity.lean:brion",
+        "folio/quantum-observable-universe/lean/MathlibExt/LatticePolytopeQReciprocity.lean:brion_interior"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every rational polytope, with the variant for the relative interior.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -273,7 +378,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/LatticeConeReciprocity.lean:stanley",
+        "folio/quantum-observable-universe/lean/MathlibExt/LatticeConeReciprocity.lean:stanley_value"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Proved for every rational cone, with a rational apex allowed; cones that contain a line are included.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     }
   ]
 }

@@ -8,14 +8,15 @@ import MathlibExt.QEhrhartPolynomial
 /-!
 # Brion's formula and reciprocity for rational dilates of a polytope
 
-Let `P` be a lattice polytope of dimension `D` in `ℤᵈ`, with vertices `sᵢ`, and let `T` be a rational
-number. The dilates `T P` with `T ≥ 0` are the rational polytopes. Let `Kᵢ` be the cone at `sᵢ`.
+Let `P` be a lattice polytope of dimension `D` in `ℤᵈ`, with vertices `sᵢ`, and let `T` be a
+rational number. The dilates `T P` with `T ≥ 0` are the rational polytopes. Let `Kᵢ` be the cone at
+`sᵢ`.
 
 * `brion`: for `T ≥ 0` the lattice points of `T P` have the transform `Σᵢ σ(T sᵢ + Kᵢ)` (Beck and
-  Kunze, arXiv 2505.22900, Theorem 13). Values are taken at any ring homomorphism from the group ring
-  to a domain that makes sense of the summands.
-* `brion_interior`: for `T > 0` the sum `Σᵢ σ(-T sᵢ + Kᵢ)` is `(-1)^D` times the transform at `1/z` of
-  the lattice points of the relative interior of `T P`.
+  Kunze, arXiv 2505.22900, Theorem 13). Values are taken at any ring homomorphism from the group
+  ring to a domain that makes sense of the summands.
+* `brion_interior`: for `T > 0` the sum `Σᵢ σ(-T sᵢ + Kᵢ)` is `(-1)^D` times the transform at `1/z`
+  of the lattice points of the relative interior of `T P`.
 * `vertex_reciprocity`, `chapoton_reciprocity`: with weights `q^ℓ(x)` and integral `T`, the
   polynomial `L` with `L([t]) = Σ q^ℓ(x)`, over the lattice points of `t P` for `t ≥ 0`, has
   `L([-t]) = (-1)^D Σ q^(-ℓ(x))`, over the lattice points of the relative interior of `t P`, for
@@ -188,8 +189,8 @@ theorem vec_eq_single {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) (i : F
   rw [comb_ratPts] at ha
   exact eq_single hs.inj hs.2 h0 (congrArg Prod.snd ha) (congrArg Prod.fst ha)
 
-/-- **Brion's formula** for a rational polytope. The sum of `z^x` over the lattice points of `T P` is
-the sum of the transforms of the vertex cones `T sᵢ + Kᵢ`. -/
+/-- **Brion's formula** for a rational polytope. The sum of `z^x` over the lattice points of `T P`
+is the sum of the transforms of the vertex cones `T sᵢ + Kᵢ`. -/
 theorem brion [IsDomain R] (hn : 0 < n) {s : Fin n → Fin d → ℤ} (hs : IsVertexList s)
     {φ : AddMonoidAlgebra ℤ (Fin d → ℤ) →+* R} {T : ℚ} (hT : 0 ≤ T) {ρ : Fin n → R}
     (hρ : ∀ i, HasValue φ (ind (· ∈ coneAt s i T)) (ρ i)) :
@@ -260,8 +261,8 @@ theorem total_wt_neg (s : Fin n → Fin d → ℤ) (ℓ : (Fin d → ℤ) →+ �
     ⟨-x, by simpa using hx, neg_neg x⟩⟩ fun x _ => ?_
   rw [map_neg, inv_zpow, zpow_neg, inv_inv]
 
-/-- **The vertex formula for rational dilates.** For `u + k ≥ 0` the weighted count of `(u + k) P` is
-`Σᵢ ρᵢ q^(k ℓ(sᵢ))`, where `ρᵢ` is the value of the cone `u sᵢ + Kᵢ`. -/
+/-- **The vertex formula for rational dilates.** For `u + k ≥ 0` the weighted count of `(u + k) P`
+is `Σᵢ ρᵢ q^(k ℓ(sᵢ))`, where `ρᵢ` is the value of the cone `u sᵢ + Kᵢ`. -/
 theorem vertex_formula_at [IsDomain R] (hn : 0 < n) {s : Fin n → Fin d → ℤ} (hs : IsVertexList s)
     {ℓ : (Fin d → ℤ) →+ ℤ} {q : Rˣ} {u : ℚ} {ρ : Fin n → R}
     (hρ : ∀ i, HasValue (wt q ℓ) (ind (· ∈ coneAt s i u)) (ρ i)) {k : ℤ} (hk : 0 ≤ u + k) :
@@ -270,8 +271,8 @@ theorem vertex_formula_at [IsDomain R] (hn : 0 < n) {s : Fin n → Fin d → ℤ
   refine sum_congr rfl fun i _ => ?_
   rw [wt_mon, map_zsmul, smul_eq_mul, mul_comm]
 
-/-- **Reciprocity for rational dilates.** For `u + k < 0` the same sum is `(-1)^D` times the count of
-the relative interior of `-(u + k) P`, with weights `q^(-ℓ(x))`. -/
+/-- **Reciprocity for rational dilates.** For `u + k < 0` the same sum is `(-1)^D` times the count
+of the relative interior of `-(u + k) P`, with weights `q^(-ℓ(x))`. -/
 theorem vertex_reciprocity_at [IsDomain R] (hn : 0 < n) {s : Fin n → Fin d → ℤ}
     (hs : IsVertexList s) {ℓ : (Fin d → ℤ) →+ ℤ} {q : Rˣ} {u : ℚ} {ρ : Fin n → R}
     (hρ : ∀ i, HasValue (wt q ℓ) (ind (· ∈ coneAt s i u)) (ρ i)) {k : ℤ} (hk : u + k < 0) :

@@ -19,11 +19,11 @@ for every linear extension `π` and every `k ≤ m`, and that some `π` gives eq
 * `sum_sort_le`: the inequality.
 * `exists_eq`: equality occurs, for a linear extension with at most `k` descents.
 
-Cut `π` into its decreasing blocks. A chain meets each block at most once, because the labels increase
-along a chain. So the depth of the `j`-th entry of `π` is at most the number of its block, and the
-left side is at least the sum of the block numbers of the first `k` entries. For equality, list `k`
-elements of least depth first, by increasing depth and with decreasing labels in each depth, and then
-the others with increasing labels.
+Cut `π` into its decreasing blocks. A chain meets each block at most once, because the labels
+increase along a chain. So the depth of the `j`-th entry of `π` is at most the number of its block,
+and the left side is at least the sum of the block numbers of the first `k` entries. For equality,
+list `k` elements of least depth first, by increasing depth and with decreasing labels in each
+depth, and then the others with increasing labels.
 -/
 
 set_option autoImplicit false
