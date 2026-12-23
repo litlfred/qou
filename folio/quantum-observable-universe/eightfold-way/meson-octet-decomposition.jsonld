@@ -19,7 +19,7 @@
   "cites": [
     "references/fulton-harris1991"
   ],
-  "leanRef": "qou:QOU.Eightfold.MesonOctet.meson_octet_splitting",
+  "leanRef": "qou:QOU.Eightfold.MesonOctet.meson_octet_decomposition",
   "text": "meson-octet-decomposition.md",
   "leanSource": "meson-octet-decomposition.lean",
   "provenance": "authored"
