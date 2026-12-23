@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-23T09:27:37Z
+updated_at: 2026-12-23T11:01:25Z
 parent: qou-tnz0
 ---
 
@@ -45,3 +45,5 @@ PR 17629 is on main. The third batch, PR 17663, is with the merge steward.
 2026-12-22: third batch, PR #17663, is on main. Left: PLListPolygon, PLCollinear, PLMoveVertex and PLC1Bridge are still over the reals.
 
 2026-12-23: PR 18175 (edge systems and connected sums over ordered commutative rings; owner tap 09:08Z, merge when checks pass) is with the merge steward; it merges after PR 18180, with four one-line fixes `EdgeSystem` -> `EdgeSystem ℝ` in PL/Markov. Still over ℝ: rest of PLListPolygon, PLCollinear, PLMoveVertex, PLC1Bridge.
+
+2026-12-23: next batch over linearly ordered commutative rings, branch `claude/pl-list-polygon-ring-2026-12-23` (local, on top of PRs 18180, 18229 and 18175): PLListPolygon, PLCollinear, PLMoveVertex, PLSubdivide, PLAffineEquivariance, Topology/PL/InsertAll, MoveVertexAt, GenBraid/Refine, and the general lemmas of FanDrop and GenBraid/LiftedWindow. All dependent modules compile. Inserting a point strictly inside an edge asks `NoZeroSMulDivisors`. The pull request waits for litlfred's card. Candidates after it: ConnectedSum/Tangle, ConnectedSum/TriangleHost, Markov/Cut (no division in them). ConnectedSum/Triangle, ConnectedSum/Loosen and Markov/Induction divide.
