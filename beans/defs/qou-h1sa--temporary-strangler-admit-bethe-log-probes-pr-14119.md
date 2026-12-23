@@ -2,12 +2,12 @@
 # qou-h1sa
 $schema: bean/1.0.0
 title: 'Temporary strangler admit: 4 Bethe-log probes (PR 14119), make exact once qou-sdx0 lands'
-status: todo
+status: in-progress
 type: task
 priority: normal
 parent: qou-sdx0
 created_at: 2026-12-19T13:45:00Z
-updated_at: 2026-12-19T13:45:00Z
+updated_at: 2026-12-23T01:48:00Z
 ---
 
 PR litlfred/qou#14119 admits four probes under the nonexact-compute ratchet:
@@ -29,3 +29,5 @@ Card tap 13:36:44Z (cmsg_011bkBLBMGfXd4kzKFRJBWKuRSXPoehZZjvNUtGCnBMVoS): "Resta
 - `python3 scripts/strangler-ratchet-diff.py --base origin/main` shows no nonexact-compute line for
   these four files; the `Strangler-admit:` lines in PR 14119's body are struck.
 - Build on top of the exact-compute infrastructure from milestone qou-sdx0 once it lands.
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) to make the 4 Bethe-log probes in `computations/probes/hydrogen_spectral_algebra/` exact using closed-form series terms and certified remainder bounds.
