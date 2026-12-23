@@ -1,14 +1,13 @@
 ---
 # qou-evb4
-$schema: bean/1.0.0
 title: State Proposition 2.5 of futer-gueritaud-angled in Lean as a cited result
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:43:31Z
+updated_at: 2026-12-23T17:58:46Z
 parent: qou-5vkl
 ---
 
@@ -31,3 +30,7 @@ Places that cite it:
 - **Before any proof starts, an agent other than the one who wrote the Lean statement reads it against the source and signs off here, by name and date.**
 - `python3 scripts/library-claim-citation-audit.py` shows the result as stated, partial or proved.
 - A Lean pull request has litlfred's yes on a card first.
+
+
+
+2026-12-23 17:59Z: claimed by thread "Prove volume additivity over blocks" (recorded by the swarm manager, since that thread cannot push to beans). Statement written in /mnt/project-files/cited-hyperbolic-2026-12-23/; second reader: lane 3.

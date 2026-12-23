@@ -27,3 +27,5 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 2026-12-23 17:40Z: claimed by the thread "Prove hydrogen spectrum is complete" (branch claude/project-thread-5b6um8).
 
 2026-12-23: Proved on a closed 3-manifold with a given map to S^3 (MathlibExt.ArnoldSphere.arnold_closed_manifold). KhesinTheorem25 as stated leaves the linking number free and is false for some choice (not_forall_setup). Open: manifolds with boundary. Pull request waits on the owner's card. Files: /mnt/project-files/cited-geometry-2026-12-23/.
+
+2026-12-23: statement to correct. A corrected statement with every quantity defined is drafted in /mnt/project-files/cited-geometry-2026-12-23/corrected-statements/ and needs a second reader before a proof starts. The proofs so far are in https://github.com/litlfred/qou/pull/18486 (issue 18485).
