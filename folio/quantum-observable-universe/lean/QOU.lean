@@ -6665,7 +6665,6 @@ import QOU.Transcendental.MassTheory.IdealGluingDeveloped.ExistsDevSecEq
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.Atlas
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.DevAtlasIsHyperbolic
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.DevAtlasTet
-import QOU.Transcendental.MassTheory.IdealGluingDeveloped.SlActMul
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.VtxNeZero
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.DevDevAct
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.EdgeMem

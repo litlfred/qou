@@ -3,7 +3,6 @@ import QOU.Transcendental.MassTheory.IdealGluingDeveloped.EdgeMem
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.ExistsSheet
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.DevIsLocalHomeomorph
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.DevDevAct
-import QOU.Transcendental.MassTheory.IdealGluingDeveloped.SlActMul
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.VtxNeZero
 
 /-!
@@ -34,6 +33,8 @@ theorem not_norm_lt_one {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : D.E
     (ht : CuspReach D.toGluing D.pair c₀ c₀ t) {κ : ℂ} (hκ : linSL t (D.vtx c₀) = κ • D.vtx c₀) :
     ¬ ‖κ‖ < 1 := by
   intro h1
+  have hmul : ∀ (g h : SL2C) (y : ↥(upperHalf : Set (Fin 3 → ℝ))),
+      slAct (g * h) y = slAct g (slAct h y) := fun g h y => Subtype.ext (poincareExt_mul_SL g h y.2)
   obtain ⟨h₀, hr₀⟩ := hC.connected c₀.1
   have hv : D.vtx c₀ ≠ 0 := vtx_ne_zero D hC c₀
   have hu : linSL h₀ (D.vtx c₀) ≠ 0 := linSL_ne_zero h₀ hv
@@ -87,7 +88,7 @@ theorem not_norm_lt_one {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : D.E
       intro s hs
       have h3 := mem_devTile_of_closedTet D hr₀ ⟨slAct Q (pt a s hs), edge_mem_closedTet D hC hQ1 hν hs⟩
       have e1 : slAct h₀ (slAct Q (pt a s hs)) = slAct P (pt a s hs) := by
-        rw [← slAct_mul, mul_inv_cancel_left]
+        rw [← hmul, mul_inv_cancel_left]
       have e2 : j 0 = ⟨(c₀.1, h₀), hr₀⟩ := Subtype.ext (Prod.ext rfl (by simp [j]))
       rw [e2, pow_zero, one_mul, ← e1]
       exact h3
@@ -97,7 +98,7 @@ theorem not_norm_lt_one {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : D.E
       have h3 := (devTile_devRel_smul D hC hγ _ (j m) (j m)).1.2 (ih _ (div_pos hs hn))
       have e1 : slAct γ (slAct P (pt ((κ ^ 2) ^ m * a) _ (div_pos hs hn))) =
           slAct P (pt ((κ ^ 2) ^ (m + 1) * a) s hs) := by
-        rw [← slAct_mul, hγP, slAct_mul]
+        rw [← hmul, hγP, hmul]
         refine congrArg _ (Subtype.ext ?_)
         refine (poincareExt_diagSL hκ0 _ _).trans ?_
         rw [mul_div_cancel₀ s hn.ne', ← mul_assoc, ← pow_succ']

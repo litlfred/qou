@@ -61,7 +61,6 @@ The statements are split one per module, in this order:
 * definitions (Atlas)
 * `isHyperbolicAtlas_devAtlas` (DevAtlasIsHyperbolic)
 * `devAtlas_isometry` (DevAtlasTet)
-* `slAct_mul` (SlActMul)
 * `vtx_ne_zero` (VtxNeZero)
 * `dev_devAct` (DevDevAct)
 * `edge_mem_closedTet` (EdgeMem)

@@ -1,7 +1,6 @@
 import QOU.Core.CuspScaling
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.DevActFree
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.DevDevAct
-import QOU.Transcendental.MassTheory.IdealGluingDeveloped.SlActMul
 import QOU.Transcendental.MassTheory.IdealGluingDeveloped.VtxNeZero
 
 /-!
@@ -30,6 +29,8 @@ theorem sq_eq_one_of_norm_eq_one {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} 
     (hb : Function.Bijective (dev D)) {c₀ : Fin n × Fin 4} {t : SL2C}
     (ht : CuspReach D.toGluing D.pair c₀ c₀ t) {κ : ℂ} (hκ : linSL t (D.vtx c₀) = κ • D.vtx c₀)
     (h1 : ‖κ‖ = 1) : κ ^ 2 = 1 := by
+  have hmul : ∀ (g h : SL2C) (y : ↥(upperHalf : Set (Fin 3 → ℝ))),
+      slAct (g * h) y = slAct g (slAct h y) := fun g h y => Subtype.ext (poincareExt_mul_SL g h y.2)
   obtain ⟨h₀, hr₀⟩ := hC.connected c₀.1
   have hv : D.vtx c₀ ≠ 0 := vtx_ne_zero D hC c₀
   have hu : linSL h₀ (D.vtx c₀) ≠ 0 := linSL_ne_zero h₀ hv
@@ -51,7 +52,7 @@ theorem sq_eq_one_of_norm_eq_one {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} 
     rw [Complex.normSq_eq_norm_sq, h1, mul_zero, one_pow, one_mul] at h3
     exact h3
   have hfix : slAct (h₀ * t * h₀⁻¹) (slAct P o) = slAct P o := by
-    rw [← slAct_mul, hγP, slAct_mul, ho]
+    rw [← hmul, hγP, hmul, ho]
   obtain ⟨x, hx⟩ := hb.2 (slAct P o)
   have := eq_one_of_devAct_eq hC hγ (hb.1 ((dev_devAct hC hγ x).trans (by rw [hx, hfix])))
   rw [this, linSL_one] at hγu
