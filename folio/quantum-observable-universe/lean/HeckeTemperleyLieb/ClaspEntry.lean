@@ -44,9 +44,12 @@ theorem rForm_gamma_right : (rForm s).flip (γ (s ^ 2)) = 0 := by
   | hb => simp
   | hg => simp [Lγ]
   | hd => simp [Lδ]
-  | hscal c => simp [Matrix.algebraMap_matrix_apply]
-  | hadd y z hy hz => rw [map_add, Matrix.add_apply, hy, hz, add_zero]
-  | hmul y z hy hz => rw [map_mul, Matrix.mul_apply, Fin.sum_univ_two, hy, hz]; simp
+  | hscal c => rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one]; simp
+  | hadd y z hy hz => rw [map_add]; exact (congrArg₂ (· + ·) hy hz).trans (add_zero (0 : K))
+  | hmul y z hy hz =>
+    rw [map_mul]
+    change ∑ j, lam s y 1 j * lam s z j 0 = 0
+    rw [Fin.sum_univ_two, hy, hz, zero_mul, mul_zero, add_zero]
 
 theorem Xop_gamma : Xop s 0 0 (γ (s ^ 2)) = (s : K) • γ (s ^ 2) ∧
     Xop s 0 1 (γ (s ^ 2)) = ((s : K) - ((s⁻¹ : Kˣ) : K) ^ 3) • δ (s ^ 2) ∧
