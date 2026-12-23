@@ -44,7 +44,6 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
-mp.mp.dps = 60
 
 
 def V(z):
@@ -52,6 +51,11 @@ def V(z):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=== SELF-REVIEW: is #3854's A₁ the 4₁ Ohtsuki 2-loop κ₁? ===\n")
     z = mp.exp(1j * mp.pi / 3)
     V2, V3, V4 = mp.diff(V, z, 2), mp.diff(V, z, 3), mp.diff(V, z, 4)

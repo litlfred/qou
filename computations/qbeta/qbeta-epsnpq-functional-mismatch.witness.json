@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-10-10T13:07:30.419221+00:00",
-  "commitSha": "76bb7f47850dc6f559a347a7a049e5b9921b5bd2",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T04:30:18.872433+00:00",
+  "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
   "assertions": [
     {
       "name": "epsNPq_is_the_coordinate_sum_of_the_NF_vector",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 136,
+  "durationMs": 370,
   "computation": "qbeta-epsnpq-functional-mismatch",
   "scriptFile": "qbeta_epsnpq_functional_mismatch_probe.py",
-  "scriptHash": "83e588f8b0ff",
-  "scriptCommitSha": "aa914b606a6de5e4f447e3746adaa687a9f608c6",
+  "scriptHash": "176fd8468b93",
+  "scriptCommitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -67,11 +67,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -81,9 +82,9 @@
   },
   "description": "qou-99qc: the fork's premise fails. avt6's exclusion is about the multiplicative augmentation sigma -> q; epsNPq is a value of the NON-multiplicative coordinate sum sigma -> 1, which is not an algebra map unless h = 0. So the exclusion does not constrain epsNPq and no choice between the two branches is forced. This does NOT show epsNPq is right: the stated NF vector still is not the exhibited nucleon-word difference (CHECK 5).",
   "data": {
-    "chi3_exhibited": "-0.260387641790120802073285342788008683395823953848006260161245",
-    "coordinate_sum_epsNPq": "-0.187207194529378320729836545290980788975650514906269924640890",
-    "augmentation_on_same_vector": "-0.210199349900502936568794845696942029965574442560244721602157",
-    "gap_coordinate_sum_minus_augmentation": "0.0229921553711246158389583004059612409899239276539747969612668"
+    "chi3_exhibited": "-0.260387641790120802073285342788008683395823953848009312039676",
+    "coordinate_sum_epsNPq": "-0.187207194529378320729836545290980788975650514906271500863721",
+    "augmentation_on_same_vector": "-0.210199349900502936568794845696942029965574442560246746965312",
+    "gap_coordinate_sum_minus_augmentation": "0.0229921553711246158389583004059612409899239276539752461015909"
   }
 }

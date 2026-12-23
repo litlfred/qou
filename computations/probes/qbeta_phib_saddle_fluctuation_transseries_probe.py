@@ -149,8 +149,8 @@ def wick_fluctuation_series(S, insertions, eps_order):
                     A += c * v ** m * eps ** deg
     A = sp.expand(A)
 
-    # exp(A) truncated at eps^eps_order by iterated truncated multiplication.
-    def trunc(e):
+    # exp(A) in exact polynomial quotient ring mod eps^(eps_order+1).
+    def mod_eps_order(e):
         e = sp.expand(e)
         out = sp.S.Zero
         for term in sp.Add.make_args(e):
@@ -162,7 +162,7 @@ def wick_fluctuation_series(S, insertions, eps_order):
     term = sp.S.One
     kmax = eps_order  # A has min eps-degree 1
     for i in range(1, kmax + 1):
-        term = trunc(term * A) / i
+        term = mod_eps_order(term * A) / i
         if term == 0:
             break
         F = F + term

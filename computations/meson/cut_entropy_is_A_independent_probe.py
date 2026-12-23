@@ -92,7 +92,6 @@ from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 60)
 
 HERE = pathlib.Path(__file__).resolve().parent
 BRANCH = HERE.parent / "sublemma-2-1-deuteron-branching.witness.json"
