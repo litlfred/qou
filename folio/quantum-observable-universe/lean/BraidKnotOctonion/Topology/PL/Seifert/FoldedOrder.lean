@@ -20,7 +20,6 @@ No `sorry`, no axiom, no empirical input.
 namespace QOU.MathlibExt.PL
 
 open Set MathlibExt.LinkDiagram
-open scoped Topology
 
 namespace SeifertSurface
 
@@ -82,10 +81,9 @@ lemma ed_subset {T : S.T} {k : Fin 3} : S.ed T k ⊆ S.Rc T := fun x hx => by
 lemma ed_notMem {T : S.T} {k : Fin 3} {x : ℝ × ℝ} (hx : x ∈ S.ed T k) : x ∉ S.Rg T := fun h => (h (k + 2)).ne' (hS.ed_coord hx).2.2
 
 /-- Near an edge the triangle is one side. -/
-lemma near_edge {T : S.T} {k : Fin 3} {x : ℝ × ℝ} (hx : x ∈ S.ed T k) : ∀ᶠ y in 𝓝 x, (y ∈ S.Rg T ↔ 0 < S.bary T (k + 2) y) := by
+lemma near_edge {T : S.T} {k : Fin 3} {x : ℝ × ℝ} (hx : x ∈ S.ed T k) : Around x {y | (y ∈ S.Rg T ↔ 0 < S.bary T (k + 2) y)} := by
   obtain ⟨h1, h2, -⟩ := hS.ed_coord hx
-  filter_upwards [(continuous_bary T k).continuousAt.eventually (lt_mem_nhds h1), (continuous_bary T (k + 1)).continuousAt.eventually (lt_mem_nhds h2)]
-    with y a b
+  refine ((around_of_isOpen (isOpen_bary T k) h1).inter (around_of_isOpen (isOpen_bary T (k + 1)) h2)).mono fun y ⟨a, b⟩ => ?_
   exact (forall_fin k (p := fun j => 0 < S.bary T j y)).trans ⟨fun h => h.2.2, fun h => ⟨a, b, h⟩⟩
 
 lemma ht_edge {T : S.T} {k : Fin 3} {s t : ℝ} (h : s + t = 1) :
@@ -102,7 +100,7 @@ lemma ht_opp {T T' : S.T} {k l : Fin 3} (h : S.Opp T T' k l) {x : ℝ × ℝ} (h
   rw [hS.ht_edge hst, h2]; ring
 
 /-- **A point on at most one segment**: it is inside of a triangle, or away from it, or on one edge. -/
-lemma trichotomy (T : S.T) {x : ℝ × ℝ} (hx : x ∉ S.Zs) : x ∈ S.Rg T ∨ (∀ᶠ y in 𝓝 x, y ∉ S.Rg T) ∨ ∃ k, x ∈ S.ed T k := by
+lemma trichotomy (T : S.T) {x : ℝ × ℝ} (hx : x ∉ S.Zs) : x ∈ S.Rg T ∨ (Around x {y | y ∉ S.Rg T}) ∨ ∃ k, x ∈ S.ed T k := by
   by_cases h : x ∈ S.Rc T
   · by_cases h' : x ∈ S.Rg T
     · exact Or.inl h'
@@ -115,7 +113,7 @@ lemma trichotomy (T : S.T) {x : ℝ × ℝ} (hx : x ∉ S.Zs) : x ∈ S.Rg T ∨
       refine ⟨k + 1, _, _, lt_of_le_of_ne (h (k + 1)) fun h0 => ?_, lt_of_le_of_ne (h (k + 2)) fun h0 => ?_, e2, by rw [← e]; exact e1.symm⟩
       · rw [← h0, zero_add] at e2; rw [← h0, e2, zero_smul, one_smul, zero_add] at e1; exact hne _ e1
       · rw [← h0, add_zero] at e2; rw [← h0, e2, zero_smul, one_smul, add_zero] at e1; exact hne _ e1
-  · exact Or.inr (Or.inl ((isClosed_Rc T).isOpen_compl.eventually_mem h |>.mono fun y hy h => hy (Rg_subset T h)))
+  · exact Or.inr (Or.inl ((around_of_isOpen (isClosed_Rc T).isOpen_compl h).mono fun y hy h => hy (Rg_subset T h)))
 
 /-- A point of the closed triangle has inner points nearby. -/
 lemma Rc_subset_closure (T : S.T) : S.Rc T ⊆ closure (S.Rg T) := fun x h => by
@@ -127,14 +125,14 @@ lemma Rc_subset_closure (T : S.T) : S.Rc T ⊆ closure (S.Rg T) := fun x h => by
       fin_cases k <;> simp only [Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk, zero_add, Fin.isValue, Fin.reduceAdd, hb, ar, side, Prod.fst_add,
         Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] <;> ring
     rw [this]; norm_num
-  have hc : Filter.Tendsto (fun t : ℝ => (1 - t) • x + t • b) (𝓝[>] 0) (𝓝 x) := by
-    have : Continuous fun t : ℝ => (1 - t) • x + t • b := by fun_prop
-    have h := this.tendsto 0
-    simp only [sub_zero, one_smul, zero_smul, add_zero] at h
-    exact h.mono_left nhdsWithin_le_nhds
-  refine mem_closure_of_tendsto hc ?_
-  filter_upwards [Ioo_mem_nhdsGT (zero_lt_one' ℝ)] with t ht
-  exact mem_Rg_of_mix h hbm (by linarith [ht.2]) ht.1 (by ring)
+  refine Metric.mem_closure_iff.2 fun ε hε => ?_
+  obtain ⟨r, hr, hb'⟩ := (Around.ball x hε).exists_smul (b - x)
+  have h0 : 0 < min r 1 := lt_min hr one_pos
+  have h1 := min_le_left r 1
+  have h2 := min_le_right r 1
+  refine ⟨_, ?_, Metric.mem_ball'.1 (hb' (min r 1 / 2) (by rw [abs_of_pos (by linarith)]; linarith))⟩
+  rw [show x + (min r 1 / 2) • (b - x) = (1 - min r 1 / 2) • x + (min r 1 / 2) • b by module]
+  exact mem_Rg_of_mix h hbm (by linarith) (by linarith) (by ring)
 
 /-- **Where two triangles have the same height, they have a common edge.** -/
 theorem common_edge {T T' : S.T} (hT : T ≠ T') {x : ℝ × ℝ} (hx : x ∉ S.Zs) (h : x ∈ S.Rc T) (h' : x ∈ S.Rc T') (e : S.ht T x = S.ht T' x) :
@@ -142,7 +140,8 @@ theorem common_edge {T T' : S.T} (hT : T ≠ T') {x : ℝ × ℝ} (hx : x ∉ S.
   rcases hS.trichotomy T hx with h1 | h1 | ⟨k, hk⟩
   · exact absurd e.symm (hS.ht_ne hT.symm h' h1)
   · exfalso
-    exact (mem_closure_iff_frequently.1 (hS.Rc_subset_closure T h)) h1
+    obtain ⟨y, h2, h3⟩ := Around.meets (hS.Rc_subset_closure T h) h1
+    exact h2 h3
   · obtain ⟨c1, c2, -⟩ := hS.ed_coord hk
     obtain ⟨i, hi⟩ := hS.mem_of_bary_ne h h' e c1.ne'
     obtain ⟨j, hj⟩ := hS.mem_of_bary_ne h h' e c2.ne'
@@ -189,20 +188,20 @@ lemma order_opp {T T' : S.T} (hT : T ≠ T') {k l : Fin 3} (h : S.Opp T T' k l) 
   · exact Or.inr fun y hy _ => by have := key y; have := mul_pos (hy (k + 2)) h0; linarith
 
 omit hS in
-lemma ht_lt_near {T T' : S.T} {x : ℝ × ℝ} (h : S.ht T x < S.ht T' x) : ∀ᶠ y in 𝓝 x, S.ht T y < S.ht T' y :=
-  (isOpen_lt (continuous_ht T) (continuous_ht T')).mem_nhds h
+lemma ht_lt_near {T T' : S.T} {x : ℝ × ℝ} (h : S.ht T x < S.ht T' x) : Around x {y | S.ht T y < S.ht T' y} :=
+  around_of_isOpen (isOpen_ht_lt T T') h
 
 /-- **Two triangles keep their order near a point on at most one segment.** -/
 theorem order {T T' : S.T} (hT : T ≠ T') {x : ℝ × ℝ} (hx : x ∉ S.Zs) :
-    (∀ᶠ y in 𝓝 x, y ∈ S.Rg T → y ∈ S.Rg T' → S.ht T y < S.ht T' y) ∨ ∀ᶠ y in 𝓝 x, y ∈ S.Rg T → y ∈ S.Rg T' → S.ht T' y < S.ht T y := by
-  have away : ∀ T : S.T, x ∉ S.Rc T → ∀ᶠ y in 𝓝 x, y ∉ S.Rg T := fun T h =>
-    (isClosed_Rc T).isOpen_compl.eventually_mem h |>.mono fun y hy h => hy (Rg_subset T h)
+    (Around x {y | y ∈ S.Rg T → y ∈ S.Rg T' → S.ht T y < S.ht T' y}) ∨ Around x {y | y ∈ S.Rg T → y ∈ S.Rg T' → S.ht T' y < S.ht T y} := by
+  have away : ∀ T : S.T, x ∉ S.Rc T → Around x {y | y ∉ S.Rg T} := fun T h =>
+    (around_of_isOpen (isClosed_Rc T).isOpen_compl h).mono fun y hy h => hy (Rg_subset T h)
   by_cases h : x ∈ S.Rc T
   · by_cases h' : x ∈ S.Rc T'
     · rcases lt_trichotomy (S.ht T x) (S.ht T' x) with e | e | e
       · exact Or.inl ((ht_lt_near e).mono fun y h _ _ => h)
       · obtain ⟨k, l, -, ho⟩ := hS.common_edge hT hx h h' e
-        exact (hS.order_opp hT ho).imp (fun h => Filter.Eventually.of_forall h) fun h => Filter.Eventually.of_forall h
+        exact (hS.order_opp hT ho).imp (fun h => Around.univ.mono fun y _ => h y) fun h => Around.univ.mono fun y _ => h y
       · exact Or.inr ((ht_lt_near e).mono fun y h _ _ => h)
     · exact Or.inl ((away T' h').mono fun y h _ h' => absurd h' h)
   · exact Or.inl ((away T h).mono fun y h h' => absurd h' h)

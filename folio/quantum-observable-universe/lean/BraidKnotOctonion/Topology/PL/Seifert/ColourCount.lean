@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import Mathlib.Algebra.Module.Projective
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import BraidKnotOctonion.Topology.PL.Seifert.EdgeJump
@@ -12,12 +13,12 @@ set_option linter.unusedSectionVars false
 /-!
 # At most `1 - χ` independent colourings
 
-Let a link bound a connected surface in general position over the plane, and let `K` be a field. If the space of all colourings with
-functions `ℤ → K` that vanish on one strand is finite-dimensional, then its dimension plus the numbers of triangles and of interior
+Let a link bound a connected surface in general position over the plane, and let `K` be a commutative domain. If the space of all colourings with
+functions `ℤ → K` that vanish on one strand is a finite module, then its rank plus the numbers of triangles and of interior
 vertices is at most the number of interior edges plus one (`Star.finrank_le`). For a surface with boundary this is `1 - χ`.
 
 The reason: the differences at the interior edges have sum zero around each interior vertex, and a colouring for which they are a difference
-of constants has a potential, so it agrees far to the right with a colouring that vanishes far to the left. A finite-dimensional space
+of constants has a potential, so it agrees far to the right with a colouring that vanishes far to the left. A finite module
 that is invariant under the shift contains no one-sided function apart from zero (`eq_zero_of_oneSided`).
 
 No `sorry`, no axiom, no empirical input.
@@ -31,7 +32,7 @@ open Set MathlibExt.LinkDiagram Sheets Strands
 
 section Shift
 
-variable {K V : Type*} [Field K]
+variable {K V : Type*} [CommRing K]
 
 /-- The shift by `n`. -/
 def shiftBy (n : ℤ) : (V → ℤ → K) →ₗ[K] (V → ℤ → K) where
@@ -39,42 +40,55 @@ def shiftBy (n : ℤ) : (V → ℤ → K) →ₗ[K] (V → ℤ → K) where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- **A finite-dimensional shift-invariant space contains no one-sided function** apart from zero. -/
-theorem eq_zero_of_oneSided (C : Submodule K (V → ℤ → K)) [FiniteDimensional K C] (hC : ∀ n : ℤ, ∀ y ∈ C, shiftBy n y ∈ C) {s : ℤ}
-    (hs : s = 1 ∨ s = -1) {M : ℤ} {y : V → ℤ → K} (hy : y ∈ C) (h : ∀ v k, s * k < -M → y v k = 0) : y = 0 := by
-  let U : Submodule K (V → ℤ → K) :=
-    { carrier := {z | z ∈ C ∧ ∀ v k, s * k < -M → z v k = 0}
-      add_mem' := fun {z z'} h h' => ⟨C.add_mem h.1 h'.1, fun v k hk => by
-        rw [Pi.add_apply, Pi.add_apply, h.2 v k hk, h'.2 v k hk, add_zero]⟩
-      zero_mem' := ⟨C.zero_mem, fun _ _ _ => rfl⟩
-      smul_mem' := fun a z h => ⟨C.smul_mem a h.1, fun v k hk => by rw [Pi.smul_apply, Pi.smul_apply, h.2 v k hk, smul_zero]⟩ }
-  have hUC : U ≤ C := fun z hz => hz.1
-  have hfin : FiniteDimensional K U := Submodule.finiteDimensional_of_le hUC
+/-- **A finite shift-invariant module of functions over a domain contains no one-sided function** apart from zero. The translates of a
+one-sided function `y ≠ 0` are linearly independent, as one sees at the first place where a translate is not `0`. -/
+theorem eq_zero_of_oneSided [IsDomain K] (C : Submodule K (V → ℤ → K)) [Module.Finite K C] (hC : ∀ n : ℤ, ∀ y ∈ C, shiftBy n y ∈ C)
+    {s : ℤ} (hs : s = 1 ∨ s = -1) {M : ℤ} {y : V → ℤ → K} (hy : y ∈ C) (h : ∀ v k, s * k < -M → y v k = 0) : y = 0 := by
   have hs2 : s * s = 1 := by rcases hs with rfl | rfl <;> norm_num
-  have hmap : ∀ z ∈ U, shiftBy (-s) z ∈ U := fun z hz =>
-    ⟨hC _ _ hz.1, fun v k hk => hz.2 v (k + -s) (by rw [mul_add, mul_neg, hs2]; linarith)⟩
-  let φ : U →ₗ[K] U := (shiftBy (-s)).restrict hmap
-  have hinj : Function.Injective φ := fun z z' h => by
-    apply Subtype.ext; funext v k
-    have := congrFun (congrFun (congrArg Subtype.val h) v) (k + s)
-    change z.1 v (k + s + -s) = z'.1 v (k + s + -s) at this
-    rwa [add_neg_cancel_right] at this
-  have hsurj : Function.Surjective φ := LinearMap.surjective_of_injective hinj
-  have key : ∀ n : ℕ, ∀ z : U, ∀ v k, s * k < -M + n → z.1 v k = 0 := by
-    intro n
-    induction n with
-    | zero => intro z v k hk; exact z.2.2 v k (by simpa using hk)
-    | succ n ih =>
-      intro z v k hk
-      obtain ⟨w, rfl⟩ := hsurj z
-      refine ih w v (k + -s) ?_
-      rw [mul_add, mul_neg, hs2]; push_cast at hk; linarith
-  funext v k
-  exact key ((s * k + M).toNat + 1) ⟨y, hy, h⟩ v k (by push_cast; have := Int.self_le_toNat (s * k + M); linarith)
+  by_contra hne
+  -- the first place where `y` is not zero
+  obtain ⟨m, ⟨v, k, hk, hv⟩, hm⟩ : ∃ m : ℤ, (∃ v k, s * k = m ∧ y v k ≠ 0) ∧ ∀ v k, s * k < m → y v k = 0 := by
+    have hex : ∃ n : ℕ, ∃ v k, s * k = -M + n ∧ y v k ≠ 0 := by
+      by_contra hno
+      push_neg at hno
+      refine hne (funext fun v => funext fun k => ?_)
+      rcases lt_or_ge (s * k) (-M) with hk | hk
+      · exact h v k hk
+      · exact hno (s * k + M).toNat v k (by rw [Int.toNat_of_nonneg (by linarith)]; ring)
+    obtain ⟨n, hn, hmin⟩ := wellFounded_lt.has_min {n : ℕ | ∃ v k, s * k = -M + n ∧ y v k ≠ 0} hex
+    refine ⟨-M + n, hn, fun v k hk => ?_⟩
+    rcases lt_or_ge (s * k) (-M) with h' | h'
+    · exact h v k h'
+    · by_contra hc
+      have e : ((s * k + M).toNat : ℤ) = s * k + M := Int.toNat_of_nonneg (by linarith)
+      exact hmin (s * k + M).toNat ⟨v, k, by rw [e]; ring, hc⟩ (by zify; linarith)
+  let f : ℕ → C := fun i => ⟨shiftBy (-(s * i)) y, hC _ _ hy⟩
+  have hf : LinearIndependent K f := by
+    rw [linearIndependent_iff']
+    intro t g hg
+    by_contra hno
+    push_neg at hno
+    obtain ⟨i, ⟨hi, hgi⟩, hmin⟩ := wellFounded_lt.has_min {i : ℕ | i ∈ t ∧ g i ≠ 0} hno
+    have h0 : ∑ j ∈ t, g j * y v (k + s * i + -(s * j)) = 0 := by
+      have h1 := congrArg (fun z : C => z.1 v (k + s * i)) hg
+      simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul] at h1
+      exact h1
+    rw [Finset.sum_eq_single i] at h0
+    · rw [add_neg_cancel_right] at h0
+      exact mul_ne_zero hgi hv h0
+    · intro j hj hji
+      rcases lt_or_gt_of_ne hji with hlt | hgt
+      · rw [not_not.1 fun hgj => hmin j ⟨hj, hgj⟩ hlt, zero_mul]
+      · have hlt : (i : ℤ) < j := by exact_mod_cast hgt
+        rw [hm v _ (by rw [show s * (k + s * i + -(s * j)) = s * k + s * s * (i - j) by ring, hs2]; linarith), mul_zero]
+    · exact fun hn => absurd hi hn
+  obtain ⟨w, hw⟩ := Module.Finite.fg_top (R := K) (M := C)
+  haveI : Finite ℕ := hf.finite_of_le_span_finite _ (w : Set C) (by rw [hw]; exact le_top)
+  exact not_finite ℕ
 
 end Shift
 
-variable {τ V X E Vi K : Type*} [Field K] {S : Sheets τ (V × Bool)} {σ : Equiv.Perm V} {a c : X → V} {ε : X → Bool}
+variable {τ V X E Vi K : Type*} [CommRing K] {S : Sheets τ (V × Bool)} {σ : Equiv.Perm V} {a c : X → V} {ε : X → Bool}
 
 /-- **The interior vertices** of the surface over the plane, with their incidence numbers. -/
 structure Star (D : EdgeData S E) (Vi : Type*) [Fintype E] [DecidableEq τ] where
@@ -87,7 +101,7 @@ structure Star (D : EdgeData S E) (Vi : Type*) [Fintype E] [DecidableEq τ] wher
   bal : ∀ v T, ∑ e, inc v e * ((if D.l e = T then 1 else 0) - if D.r e = T then 1 else 0) = 0
 
 /-- The colourings that vanish on the strand `v₀`. -/
-def Col (K : Type*) [Field K] (σ : Equiv.Perm V) (a c : X → V) (ε : X → Bool) (v₀ : V) : Submodule K (V → ℤ → K) where
+def Col (K : Type*) [CommRing K] (σ : Equiv.Perm V) (a c : X → V) (ε : X → Bool) (v₀ : V) : Submodule K (V → ℤ → K) where
   carrier := {y | IsCol σ a c ε y ∧ y v₀ = 0}
   zero_mem' := ⟨⟨fun _ _ => rfl, fun _ => rfl, fun _ _ _ => rfl, fun _ _ _ => rfl⟩, rfl⟩
   add_mem' := by
@@ -128,7 +142,7 @@ lemma IsCol.shift {y : V → ℤ → K} (h : IsCol σ a c ε y) (n : ℤ) : IsCo
     rw [this, add_right_comm]
 
 /-- **A colouring that agrees far to the right with a one-sided colouring is zero.** -/
-lemma eq_zero_of_agree {v₀ : V} [FiniteDimensional K (Col K σ a c ε v₀)] {y y' : V → ℤ → K} (hy : y ∈ Col K σ a c ε v₀)
+lemma eq_zero_of_agree [IsDomain K] {v₀ : V} [Module.Finite K (Col K σ a c ε v₀)] {y y' : V → ℤ → K} (hy : y ∈ Col K σ a c ε v₀)
     (hy' : IsCol σ a c ε y') {M : ℤ} (h : ∀ v k, (k < -M → y' v k = 0) ∧ (M < k → y' v k = y v k)) : y = 0 := by
   have hC : ∀ n : ℤ, ∀ y ∈ Col K σ a c ε v₀, shiftBy n y ∈ Col K σ a c ε v₀ := fun n y hy =>
     ⟨hy.1.shift n, by funext k; exact congrFun hy.2 (k + n)⟩
@@ -175,10 +189,10 @@ variable {b : τ → ℝ × ℝ}
 /-- **Around an interior vertex the differences have sum zero.** -/
 lemma sum_kappa (hb : ∀ T, b T ∈ S.R T) {y : V → ℤ → K} (hy : IsCol σ a c ε y) {k : E → K}
     (hk : ∀ e, ∃ x ∈ openSegment ℝ (D.u e) (D.w e), x ∉ S.Z ∧ D.Val H b y e x (k e)) (v : Vi) : ∑ e, (P.inc v e : K) * k e = 0 := by
-  obtain ⟨δ, hδ, hm⟩ := exists_margin (t := S.t) (h := S.h) univ (isCompact_singleton (x := P.pt v))
-    fun g _ => Set.disjoint_singleton_left.2 (P.off v g)
+  obtain ⟨δ, hδ, hm⟩ := exists_margin_point (t := S.t) (h := S.h) univ (x := P.pt v)
+    fun g _ => P.off v g
   have hfree : ∀ T, ∀ p ∈ Metric.ball (P.pt v) δ, ∀ q ∈ Metric.ball (P.pt v) δ, Free S.t S.h (Above S T) p q := fun T p hp q hq g _ =>
-    Set.disjoint_left.2 fun w hw hw' => hm _ rfl w ((convex_ball _ _).segment_subset hp hq hw) g (mem_univ _) hw'
+    Set.disjoint_left.2 fun w hw hw' => hm w ((convex_ball _ _).segment_subset hp hq hw) g (mem_univ _) hw'
   -- the value of each triangle near the vertex
   have ex : ∀ T, ∃ g : K, ∀ p ∈ Metric.ball (P.pt v) δ, p ∈ S.R T → H.omega T y (b T) p = g := fun T => by
     by_cases h : ∃ p ∈ Metric.ball (P.pt v) δ, p ∈ S.R T
@@ -197,21 +211,21 @@ lemma sum_kappa (hb : ∀ T, b T ∈ S.R T) {y : V → ℤ → K} (hy : IsCol σ
       rw [closure_openSegment]
       rcases P.ends v e h0 with h | h <;> rw [h]
       exacts [left_mem_segment ℝ _ _, right_mem_segment ℝ _ _]
-    obtain ⟨z, hz, hze⟩ := mem_closure_iff_nhds.1 hcl _ (Metric.ball_mem_nhds _ hδ)
-    obtain ⟨x, h1, -, -, h2, -, h3, -⟩ := D.exists_near e hze (Metric.isOpen_ball.mem_nhds hz)
+    obtain ⟨z, hz, hze⟩ := Around.meets hcl (Around.ball _ hδ)
+    obtain ⟨x, h1, -, -, h2, -, h3, -⟩ := D.exists_near e hze (around_of_isOpen Metric.isOpen_ball hz)
     exact ⟨x, h1, h2, h3⟩
   obtain ⟨x', hx', hxZ', hv⟩ := hk e
   obtain ⟨O, hO, hv⟩ := D.val_const H hy hb e hx' hxe hxZ' hxZ hv
   obtain ⟨c0, c1⟩ := D.mem_closure e x hxe
-  have hO' := Filter.inter_mem hO (Metric.isOpen_ball.mem_nhds hx)
-  obtain ⟨p, hp, hpR⟩ := mem_closure_iff_nhds.1 c0 _ hO'
-  obtain ⟨q, hq, hqR⟩ := mem_closure_iff_nhds.1 c1 _ hO'
+  have hO' := Around.inter hO (around_of_isOpen Metric.isOpen_ball hx)
+  obtain ⟨p, hp, hpR⟩ := Around.meets c0 hO'
+  obtain ⟨q, hq, hqR⟩ := Around.meets c1 hO'
   rw [← hv p hp.1 q hq.1 hpR hqR, EdgeData.diff, hg _ p hp.2 hpR, hg _ q hq.2 hqR]
 
 include H in
 /-- **At most `1 - χ` independent colourings.** -/
-theorem finrank_le [Fintype Vi] [DecidableEq Vi] [DecidableEq E] (hb : ∀ T, b T ∈ S.R T) {v₀ : V} [FiniteDimensional K (Col K σ a c ε v₀)]
-    (hinj : ∀ u : Vi → K, (∀ e, ∑ v, (P.inc v e : K) * u v = 0) → u = 0)
+theorem finrank_le [IsDomain K] [Fintype Vi] [DecidableEq Vi] [DecidableEq E] (hb : ∀ T, b T ∈ S.R T) {v₀ : V} [Module.Finite K (Col K σ a c ε v₀)]
+    (hsurj : ∀ g : Vi → K, ∃ k : E → K, ∀ v, ∑ e, (P.inc v e : K) * k e = g v)
     (hconn : ∀ h : τ → K, (∀ e, h (D.l e) = h (D.r e)) → ∀ T T', h T = h T') :
     Module.finrank K (Col K σ a c ε v₀) + Fintype.card τ + Fintype.card Vi ≤ Fintype.card E + 1 := by
   choose x hx hxZ p p' hval using fun e => D.exists_kappa (F := K) H hb e
@@ -266,22 +280,25 @@ theorem finrank_le [Fintype Vi] [DecidableEq Vi] [DecidableEq E] (hb : ∀ T, b 
       · refine Submodule.mem_span_singleton.2 ⟨0, Prod.ext (by simp) (funext fun T' => absurd ⟨T'⟩ hτ)⟩
     exact (Submodule.finrank_mono hk).trans ((finrank_span_le_card _).trans (by simp))
   -- the incidence map is onto
-  have h3 : LinearMap.range δ = ⊤ := by
-    by_contra hne
-    obtain ⟨f, hf, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hne)
-    have hu : (fun v => f fun j => if v = j then 1 else 0) = 0 := hinj _ fun e => by
-      have h0 : f (δ fun j => if e = j then 1 else 0) = 0 := LinearMap.mem_ker.1 (hle ⟨_, rfl⟩)
-      rw [LinearMap.pi_apply_eq_sum_univ] at h0
-      refine Eq.trans (Finset.sum_congr rfl fun v _ => ?_) h0
-      rw [hδ, smul_eq_mul]; simp
-    exact hf (LinearMap.ext fun k => by
-      rw [LinearMap.pi_apply_eq_sum_univ, LinearMap.zero_apply]
-      exact Finset.sum_eq_zero fun v _ => by rw [congrFun hu v, Pi.zero_apply, smul_zero])
-  have h4 := LinearMap.finrank_range_add_finrank_ker Φ
-  have h5 := LinearMap.finrank_range_add_finrank_ker δ
+  have h3 : LinearMap.range δ = ⊤ := LinearMap.range_eq_top.2 fun g => (hsurj g).imp fun k hk => funext fun v => (hδ k v).trans (hk v)
+  have h4 := Submodule.finrank_quotient_add_finrank (LinearMap.ker Φ)
+  have h5 := Submodule.finrank_quotient_add_finrank (LinearMap.ker δ)
+  rw [Φ.quotKerEquivRange.finrank_eq] at h4
+  rw [δ.quotKerEquivRange.finrank_eq] at h5
+  haveI : Module.Finite K (LinearMap.ker δ) := by
+    obtain ⟨s, hs⟩ := Module.projective_lifting_property δ LinearMap.id (LinearMap.range_eq_top.1 h3)
+    have hs' : ∀ g, δ (s g) = g := fun g => LinearMap.congr_fun hs g
+    refine Module.Finite.of_surjective ((LinearMap.id - s ∘ₗ δ).codRestrict (LinearMap.ker δ) fun k => ?_) fun k => ⟨k.1, Subtype.ext ?_⟩
+    · change k.1 - s (δ k.1) = k.1
+      rw [LinearMap.mem_ker.1 k.2, map_zero, sub_zero]
+    · change δ (k - s (δ k)) = 0
+      rw [map_sub, hs', sub_self]
   have h6 := Submodule.finrank_mono h1
   rw [h3, finrank_top] at h5
-  simp only [Module.finrank_prod, Module.finrank_fintype_fun_eq_card] at h4 h5
+  have h7 := Submodule.finrank_quotient_add_finrank (LinearMap.ker (LinearMap.fst K (Col K σ a c ε v₀) (τ → K)))
+  rw [((LinearMap.fst K (Col K σ a c ε v₀) (τ → K)).quotKerEquivOfSurjective LinearMap.fst_surjective).finrank_eq, LinearMap.ker_fst,
+    ← (LinearEquiv.ofInjective _ (LinearMap.inr_injective (R := K) (M := Col K σ a c ε v₀) (M₂ := τ → K))).finrank_eq] at h7
+  simp only [Module.finrank_fintype_fun_eq_card] at h5 h7
   omega
 
 end Star

@@ -116,8 +116,8 @@ lemma shift_top (hy : ∀ x, y (σ (ovr a c ε x)) = y (ovr a c ε x)) (hP : S.P
   obtain ⟨C, O, hO, hC⟩ := H.cut x
   set o := ovr a c ε x with ho
   set c₀ := H.m o with hc₀
-  have hZ : (S.Z \ {c₀})ᶜ ∈ nhds c₀ := (S.hZ.subset diff_subset).isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl
-  obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem hO hZ)
+  have hZ : Around c₀ (S.Z \ {c₀})ᶜ := around_of_isOpen (S.hZ.subset diff_subset).isClosed.isOpen_compl fun h => h.2 rfl
+  obtain ⟨r, hr, hb⟩ := Around.inter hO hZ
   have hne : H.r o - H.m o ≠ 0 := sub_ne_zero.2 (H.ne o)
   obtain ⟨ρ, hρ, hside⟩ := H.side_half o
   -- on each side of the strand the sheets above are constant
@@ -144,10 +144,10 @@ lemma shift_top (hy : ∀ x, y (σ (ovr a c ε x)) = y (ovr a c ε x)) (hP : S.P
       Beside S.t S.h univ univ 1 (o, i) p ∧ Beside S.t S.h univ univ (-1) (o, i) q ∧
       S.shift g (y o) Finset.univ p q = S.shift g (y o) C p q := by
     rintro i ⟨α, hα, s, hR⟩
-    obtain ⟨z, hz, hzf, hzZ, hzc⟩ := exists_inner hR hα (Metric.ball_mem_nhds c₀ hr)
+    obtain ⟨z, hz, hzf, hzZ, hzc⟩ := exists_inner hR hα (Around.ball c₀ hr)
     obtain ⟨T₀, h0, hB, hT⟩ := (hC z (hb hz).1 hzc).1 i hzf
     obtain ⟨O', hO', h⟩ := shift_eq hP (H.pic z hzZ).1 hzZ hB h0 hT
-    obtain ⟨p, hp, q, hq, hpW, hqW, h1, h2⟩ := H.exists_beside hzf (Filter.inter_mem hO' (Metric.isOpen_ball.mem_nhds hz))
+    obtain ⟨p, hp, q, hq, hpW, hqW, h1, h2⟩ := H.exists_beside hzf (Around.inter hO' (around_of_isOpen Metric.isOpen_ball hz))
     refine ⟨p, hp.2, q, hq.2, hpW, hqW, h1, h2, ?_⟩
     have hu : half σ y (o, i) = y o := by cases i <;> simp [half, ho, hy]
     rw [← hu]
@@ -217,7 +217,7 @@ theorem exists_oneSided (hy : IsCol σ a c ε y) (hP : S.Potential (half σ y) g
   have half0 : ∀ v, half σ y (v, false) = y v := fun v => rfl
   have half1 : ∀ v, half σ y (v, true) = y (σ v) := fun v => rfl
   have next : ∀ v, Y (v, true) = Y (σ v, false) := fun v => by
-    obtain ⟨p, q, h1, h2, h3, h4⟩ := H.corner_r v Filter.univ_mem
+    obtain ⟨p, q, h1, h2, h3, h4⟩ := H.corner_r v Around.univ
     rw [hY _ p q h1 h3, hY _ p q h2 h4, half0, half1]
   have top : ∀ x, Y (ovr a c ε x, true) = Y (ovr a c ε x, false) := fun x => by
     obtain ⟨p, q, p', q', w1, w2, w3, w4, h1, h2, h3, h4, e⟩ := H.shift_top hy.top hP x
@@ -228,7 +228,7 @@ theorem exists_oneSided (hy : IsCol σ a c ε y) (hP : S.Potential (half σ y) g
       (ε x = false → ∀ k, Y (und a c ε x, false) k - Y (ovr a c ε x, false) k =
       Y (und a c ε x, true) (k + 1) - Y (ovr a c ε x, false) (k + 1)) := by
     intro x
-    obtain ⟨δ, p₁, p₂, p₃, p₄, hδ, hδ0, a1, b1, a2, b2, a3, b3, a4, b4⟩ := H.corners x Filter.univ_mem
+    obtain ⟨δ, p₁, p₂, p₃, p₄, hδ, hδ0, a1, b1, a2, b2, a3, b3, a4, b4⟩ := H.corners x Around.univ
     have hor := H.eq_or x
     set o := ovr a c ε x with ho
     set w := und a c ε x with hw
@@ -265,7 +265,7 @@ theorem exists_oneSided (hy : IsCol σ a c ε y) (hP : S.Potential (half σ y) g
   refine ⟨fun v => Y (v, false), ⟨fun v hv => ?_, fun x => ?_, fun x he k => ?_, fun x he k => ?_⟩, Fintype.card τ + 2, fun v k => ?_⟩
   · obtain ⟨p, q, h1, h2, h3, h4⟩ := H.corner_m v (Ab := univ) (U := univ) (fun k _ hk => by
       rcases H.at_m v k hk with h | ⟨x, ⟨h, -⟩ | ⟨h, -⟩⟩
-      exacts [h, ((hv x).1 h).elim, ((hv x).2 h).elim]) Filter.univ_mem
+      exacts [h, ((hv x).1 h).elim, ((hv x).2 h).elim]) Around.univ
     rw [← next, hY _ p q h1 h3, hY _ p q h2 h4, half0, half1, hy.off v hv]
   · change Y (σ _, false) = Y (_, false); rw [← next, top]
   · have := (rel x).1 he k

@@ -62,7 +62,7 @@ variable {τ Φ : Type*} (S : Sheets τ Φ)
 instance (T : τ) (p : ℝ × ℝ) : Decidable (p ∈ S.R T) := S.dec T p
 
 /-- `P` holds at all points of `W` near `x`. -/
-def Ev (x : ℝ × ℝ) (P : ℝ × ℝ → Prop) : Prop := ∀ᶠ y in nhds x, y ∈ S.W → P y
+def Ev (x : ℝ × ℝ) (P : ℝ × ℝ → Prop) : Prop := Around x {y | y ∈ S.W → P y}
 
 /-- The region `R T` contains `x`, or no point near `x`. -/
 def Stable (x : ℝ × ℝ) (T : τ) : Prop := x ∈ S.R T ∨ S.Ev x fun y => y ∉ S.R T
@@ -97,19 +97,18 @@ structure Boundary (x : ℝ × ℝ) (T₀ : τ) (f : Φ) : Prop where
 variable {S}
 
 lemma Ev.and {x : ℝ × ℝ} {P Q : ℝ × ℝ → Prop} (h : S.Ev x P) (h' : S.Ev x Q) : S.Ev x fun y => P y ∧ Q y := by
-  filter_upwards [h, h'] with y h1 h2 hy using ⟨h1 hy, h2 hy⟩
+  exact Around.mono (Around.inter h h') fun y ⟨h1, h2⟩ hy => ⟨h1 hy, h2 hy⟩
 
 lemma Ev.mono {x : ℝ × ℝ} {P Q : ℝ × ℝ → Prop} (h : S.Ev x P) (h' : ∀ y, P y → Q y) : S.Ev x Q := by
-  filter_upwards [h] with y h1 hy using h' y (h1 hy)
+  exact Around.mono h fun y h1 hy => h' y (h1 hy)
 
-lemma Ev.of_forall {x : ℝ × ℝ} {P : ℝ × ℝ → Prop} (h : ∀ y, P y) : S.Ev x P := Filter.Eventually.of_forall fun y _ => h y
+lemma Ev.of_forall {x : ℝ × ℝ} {P : ℝ × ℝ → Prop} (h : ∀ y, P y) : S.Ev x P := Around.univ.mono fun y _ _ => h y
 
 lemma Stable.ev {x : ℝ × ℝ} {T : τ} (h : S.Stable x T) : S.Ev x (fun y => y ∈ S.R T) ∨ S.Ev x fun y => y ∉ S.R T :=
-  h.imp_left fun h => Filter.mem_of_superset ((S.isOpen T).mem_nhds h) fun _ hy _ => hy
+  h.imp_left fun h => (around_of_isOpen (S.isOpen T) h).mono fun _ hy _ => hy
 
 lemma ev_all [Finite τ] {x : ℝ × ℝ} {P : τ → ℝ × ℝ → Prop} (h : ∀ T, S.Ev x (P T)) : S.Ev x fun y => ∀ T, P T y := by
-  have := Filter.eventually_all.2 h
-  filter_upwards [this] with y h1 hy T using h1 T hy
+  exact Around.mono (Around.all h) fun y h1 hy T => h1 T hy
 
 variable (S) [Fintype τ] [DecidableEq τ]
 
@@ -309,8 +308,9 @@ lemma Boundary.ite {T₀ : τ} {f : Φ} (hB : S.Boundary x T₀ f) :
     · rw [if_pos h', if_pos (hy.1 h'), h, zero_add]
     · rw [if_neg h', if_neg fun h1 => h' (hy.2 h1), zero_add]
   · refine ⟨-1, ?_⟩
-    filter_upwards [hB.near] with y hy hW
+    refine Around.mono hB.near fun y hy hW => ?_
     have hy := hy hW
+    beta_reduce
     have h0 := S.side_ne y hW f
     rw [h] at hy
     by_cases h' : y ∈ S.R T₀
@@ -437,7 +437,7 @@ noncomputable def shift (S : Sheets τ Φ) [Fintype τ] (g : τ → ℝ × ℝ �
 /-- **Sheets below the strand do not matter.** -/
 theorem shift_eq (hP : S.Potential u g X) (ho : S.Ordered x) (hx : x ∈ X) {T₀ : τ} {f : Φ} (hB : S.Boundary x T₀ f) {C : Finset τ}
     (h0 : T₀ ∈ C) (hC : ∀ T, T ∉ C → S.Ev x (fun y => y ∉ S.R T) ∨ (S.abv f T = true ∧ ∀ T' ∈ C, S.Lt x T T')) :
-    ∃ O ∈ nhds x, ∀ p ∈ O, ∀ q ∈ O, p ∈ S.W → q ∈ S.W → 0 < side (S.t f) (S.h f) p → side (S.t f) (S.h f) q < 0 →
+    ∃ O, Around x O ∧ ∀ p ∈ O, ∀ q ∈ O, p ∈ S.W → q ∈ S.W → 0 < side (S.t f) (S.h f) p → side (S.t f) (S.h f) q < 0 →
       S.shift g (u f) Finset.univ p q = S.shift g (u f) C p q := by
   have hne : ∀ T, T ∉ C → T ≠ T₀ := fun T hT e => hT (e ▸ h0)
   have a1 : ∀ T, ∃ c m, S.Ev x fun y => T ∉ C → y ∈ S.R T → S.lvl T y = m + (if 0 < side (S.t f) (S.h f) y then 1 else 0) ∧

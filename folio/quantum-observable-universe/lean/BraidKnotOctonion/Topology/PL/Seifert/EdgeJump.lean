@@ -39,7 +39,7 @@ structure EdgeData {τ V : Type*} (S : Sheets τ (V × Bool)) (E : Type*) where
   node : ∀ e, ∀ x ∈ openSegment ℝ (u e) (w e), ∀ f, x ∈ segment ℝ (S.t f) (S.h f) →
     x ∈ openSegment ℝ (S.t f) (S.h f) ∧ side (S.t f) (S.h f) (u e) ≠ 0
   abv_eq : ∀ e, ∀ x ∈ openSegment ℝ (u e) (w e), ∀ f, x ∈ segment ℝ (S.t f) (S.h f) → S.abv f (l e) = S.abv f (r e)
-  pass : ∀ e, ∀ x ∈ openSegment ℝ (u e) (w e), ∀ f, x ∈ segment ℝ (S.t f) (S.h f) → S.abv f (l e) = true → ∀ O ∈ nhds x,
+  pass : ∀ e, ∀ x ∈ openSegment ℝ (u e) (w e), ∀ f, x ∈ segment ℝ (S.t f) (S.h f) → S.abv f (l e) = true → ∀ O, Around x O →
     (∃ z ∈ O, z ∈ openSegment ℝ (S.t f) (S.h f) ∧ z ∈ S.R (l e)) ∧ ∃ z ∈ O, z ∈ openSegment ℝ (S.t f) (S.h f) ∧ z ∈ S.R (r e)
 
 namespace EdgeData
@@ -47,7 +47,7 @@ namespace EdgeData
 variable {τ V X F E : Type*} {S : Sheets τ (V × Bool)} {σ : Equiv.Perm V} {a c : X → V} {ε : X → Bool} (D : EdgeData S E)
 
 /-- Near each point of the edge there are points of it off the exceptional points, on each side of a strand. -/
-lemma exists_near (e : E) {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ (D.u e) (D.w e)) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds x) :
+lemma exists_near (e : E) {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ (D.u e) (D.w e)) {O : Set (ℝ × ℝ)} (hO : Around x O) :
     ∃ y ∈ O, ∃ y' ∈ O, y ∈ openSegment ℝ (D.u e) (D.w e) ∧ y' ∈ openSegment ℝ (D.u e) (D.w e) ∧ y ∉ S.Z ∧ y' ∉ S.Z ∧
       ∀ a b : ℝ × ℝ, side a b x = 0 → side a b (D.u e) ≠ 0 → 0 < side a b (D.u e) * side a b y ∧ side a b (D.u e) * side a b y' < 0 := by
   obtain ⟨s, t, hs, ht, hst, hxe⟩ := hx
@@ -55,8 +55,8 @@ lemma exists_near (e : E) {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ (D.u e) (
   set α := D.u e - D.w e with hα
   have hα0 : α ≠ 0 := sub_ne_zero.2 (D.ne e)
   have hx' : x = D.w e + (1 - t) • α := by rw [← hxe, hα]; module
-  have hZ : (S.Z \ {x})ᶜ ∈ nhds x := (S.hZ.subset diff_subset).isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl
-  obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem hO hZ)
+  have hZ : Around x (S.Z \ {x})ᶜ := around_of_isOpen (S.hZ.subset diff_subset).isClosed.isOpen_compl fun h => h.2 rfl
+  obtain ⟨r, hr, hb⟩ := Around.inter hO hZ
   have hα' : 0 < ‖α‖ := norm_pos_iff.2 hα0
   set b := min (min (t / 2) ((1 - t) / 2)) (r / (2 * ‖α‖)) with hbd
   have hb0 : 0 < b := lt_min (lt_min (by linarith) (by linarith)) (by positivity)
@@ -95,8 +95,8 @@ include D in
 lemma lvlAt_eq (e : E) {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ (D.u e) (D.w e)) {f : V × Bool} (hf : x ∈ segment ℝ (S.t f) (S.h f))
     (ha : S.abv f (D.l e) = true) : H.lvlAt (D.l e) f = H.lvlAt (D.r e) f := by
   obtain ⟨hf', hne⟩ := D.node e x hx f hf
-  obtain ⟨ρ, hρ, -, ht, hh, hg⟩ := H.exists_ball hf' Filter.univ_mem
-  have hball := Metric.ball_mem_nhds x hρ
+  obtain ⟨ρ, hρ, -, ht, hh, hg⟩ := H.exists_ball hf' Around.univ
+  have hball := Around.ball x hρ
   -- a point of the edge on the left of the strand
   obtain ⟨p, hp, hpe, hpZ, hps⟩ : ∃ p ∈ Metric.ball x ρ, p ∈ openSegment ℝ (D.u e) (D.w e) ∧ p ∉ S.Z ∧ 0 < side (S.t f) (S.h f) p := by
     obtain ⟨p, h1, p', h2, h3, h4, h5, h6, h7⟩ := D.exists_near e hx hball
@@ -111,11 +111,12 @@ lemma lvlAt_eq (e : E) {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ (D.u e) (D.w
   have near : ∀ T, p ∈ closure (S.R T) → (S.Ev p fun y => y ∈ S.R T → S.lvl T y = m) →
       (∃ z ∈ Metric.ball x ρ, z ∈ openSegment ℝ (S.t f) (S.h f) ∧ z ∈ S.R T) → S.abv f T = true → H.lvlAt T f = m := by
     intro T hc hm hz hT
-    obtain ⟨O, hO1, hO2, hO3⟩ := eventually_nhds_iff.1 hm
-    obtain ⟨q, hq, hqR⟩ := mem_closure_iff_nhds.1 hc _ (((Metric.isOpen_ball.inter hopen).inter hO2).mem_nhds ⟨⟨hp, hps⟩, hO3⟩)
-    obtain ⟨q', hq', hqW⟩ := S.hW.exists_near ((((Metric.isOpen_ball.inter hopen).inter hO2).inter (S.isOpen T)).mem_nhds ⟨hq, hqR⟩)
+    obtain ⟨O, hO1, hO2, hO3⟩ : ∃ O, (∀ y ∈ O, y ∈ S.W → y ∈ S.R T → S.lvl T y = m) ∧ IsOpen O ∧ p ∈ O :=
+      let ⟨r, hr, h⟩ := hm; ⟨_, fun y hy => h hy, Metric.isOpen_ball, Metric.mem_ball_self hr⟩
+    obtain ⟨q, hq, hqR⟩ := Around.meets hc (around_of_isOpen ((Metric.isOpen_ball.inter hopen).inter hO2) ⟨⟨hp, hps⟩, hO3⟩)
+    obtain ⟨q', hq', hqW⟩ := S.hW.exists_near (around_of_isOpen (((Metric.isOpen_ball.inter hopen).inter hO2).inter (S.isOpen T)) ⟨hq, hqR⟩)
     obtain ⟨z, hz1, hz2, hz3⟩ := hz
-    obtain ⟨b, hb, -, -, -, -, h1, -⟩ := H.exists_beside' hz2 ((Metric.isOpen_ball.inter (S.isOpen T)).mem_nhds ⟨hz1, hz3⟩)
+    obtain ⟨b, hb, -, -, -, -, h1, -⟩ := H.exists_beside' hz2 (around_of_isOpen (Metric.isOpen_ball.inter (S.isOpen T)) ⟨hz1, hz3⟩)
     have h2 : Beside S.t S.h (Above S T) (S.R T) 1 f b := h1.mono inter_subset_right (subset_univ _)
     rw [← H.lvlAt_eq h2, ← hO1 _ hq'.1.2 hqW hq'.2, ← H.lev_eq hq'.2 hqW]
     exact H.lev_free hb.2 hq'.2 (H.free_ball hg hb.1 hq'.1.1.1 h1.2.1 (by rw [one_mul]; exact hq'.1.1.2) _)
@@ -128,7 +129,7 @@ noncomputable def diff (b : τ → ℝ × ℝ) (y : V → ℤ → F) (e : E) (p 
 
 /-- The difference has the value `d` near the point `x`. -/
 def Val (b : τ → ℝ × ℝ) (y : V → ℤ → F) (e : E) (x : ℝ × ℝ) (d : F) : Prop :=
-  ∃ O ∈ nhds x, ∀ p ∈ O, ∀ p' ∈ O, p ∈ S.R (D.l e) → p' ∈ S.R (D.r e) → D.diff H b y e p p' = d
+  ∃ O, Around x O ∧ ∀ p ∈ O, ∀ p' ∈ O, p ∈ S.R (D.l e) → p' ∈ S.R (D.r e) → D.diff H b y e p p' = d
 
 variable {b : τ → ℝ × ℝ}
 
@@ -137,19 +138,19 @@ lemma Val.unique {e : E} {x : ℝ × ℝ} (hx : x ∈ openSegment ℝ (D.u e) (D
   obtain ⟨O, hO, h⟩ := h
   obtain ⟨O', hO', h'⟩ := h'
   obtain ⟨c0, c1⟩ := D.mem_closure e x hx
-  obtain ⟨p, hp, hpR⟩ := mem_closure_iff_nhds.1 c0 _ (Filter.inter_mem hO hO')
-  obtain ⟨q, hq, hqR⟩ := mem_closure_iff_nhds.1 c1 _ (Filter.inter_mem hO hO')
+  obtain ⟨p, hp, hpR⟩ := Around.meets c0 (Around.inter hO hO')
+  obtain ⟨q, hq, hqR⟩ := Around.meets c1 (Around.inter hO hO')
   exact (h p hp.1 q hq.1 hpR hqR).symm.trans (h' p hp.2 q hq.2 hpR hqR)
 
 /-- **The difference is constant along the edge near each of its points.** -/
 lemma val_near (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (e : E) {z : ℝ × ℝ} (hz : z ∈ openSegment ℝ (D.u e) (D.w e)) :
-    ∃ O ∈ nhds z, IsOpen O ∧ ∃ d, ∀ x ∈ O, x ∈ openSegment ℝ (D.u e) (D.w e) → x ∉ S.Z → D.Val H b y e x d := by
+    ∃ O, Around z O ∧ IsOpen O ∧ ∃ d, ∀ x ∈ O, x ∈ openSegment ℝ (D.u e) (D.w e) → x ∉ S.Z → D.Val H b y e x d := by
   obtain ⟨c0, c1⟩ := D.mem_closure e z hz
   by_cases hs : ∃ f, z ∈ segment ℝ (S.t f) (S.h f) ∧ S.abv f (D.l e) = true
   · obtain ⟨f, hf, ha⟩ := hs
     obtain ⟨hf', hne⟩ := D.node e z hz f hf
-    obtain ⟨ρ, hρ, -, ht, hh, hg⟩ := H.exists_ball hf' Filter.univ_mem
-    have hball := Metric.ball_mem_nhds z hρ
+    obtain ⟨ρ, hρ, -, ht, hh, hg⟩ := H.exists_ball hf' Around.univ
+    have hball := Around.ball z hρ
     have hl := D.lvlAt_eq H e hz hf ha
     have ha' : S.abv f (D.r e) = true := (D.abv_eq e z hz f hf).symm.trans ha
     have hval : H.val (D.l e) y f = H.val (D.r e) y f := by unfold val; rw [if_pos ha, if_pos ha', hl]
@@ -163,8 +164,8 @@ lemma val_near (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (e : E) {z :
       · exact ⟨p', h2, h4, by nlinarith⟩
       · exact ⟨p, h1, h3, by nlinarith⟩
     obtain ⟨k0, k1⟩ := D.mem_closure e p hpe
-    obtain ⟨p₀, hp₀, hp₀R⟩ := mem_closure_iff_nhds.1 k0 _ ((Metric.isOpen_ball.inter (o1 1)).mem_nhds ⟨hp, hps⟩)
-    obtain ⟨p₁, hp₁, hp₁R⟩ := mem_closure_iff_nhds.1 k1 _ ((Metric.isOpen_ball.inter (o1 1)).mem_nhds ⟨hp, hps⟩)
+    obtain ⟨p₀, hp₀, hp₀R⟩ := Around.meets k0 (around_of_isOpen (Metric.isOpen_ball.inter (o1 1)) ⟨hp, hps⟩)
+    obtain ⟨p₁, hp₁, hp₁R⟩ := Around.meets k1 (around_of_isOpen (Metric.isOpen_ball.inter (o1 1)) ⟨hp, hps⟩)
     refine ⟨_, hball, Metric.isOpen_ball, D.diff H b y e p₀ p₁, fun x hx hxe hxZ => ?_⟩
     have hxs : side (S.t f) (S.h f) x ≠ 0 := fun h => by
       -- the edge meets the line of the strand only once
@@ -185,7 +186,7 @@ lemma val_near (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (e : E) {z :
       rw [← hx'] at hxZ
       exact (D.interior e z ⟨s, t, hs, ht, hst, hz'⟩ hxZ).off f hf
     rcases lt_or_gt_of_ne hxs with h | h
-    · refine ⟨_, (Metric.isOpen_ball.inter (o1 (-1))).mem_nhds ⟨hx, by simp only [mem_setOf_eq]; linarith⟩, fun q hq q' hq' hqR hqR' => ?_⟩
+    · refine ⟨_, around_of_isOpen (Metric.isOpen_ball.inter (o1 (-1))) ⟨hx, by simp only [mem_setOf_eq]; linarith⟩, fun q hq q' hq' hqR hqR' => ?_⟩
       have h1 : side (S.t f) (S.h f) q < 0 := by have := hq.2; simp only [mem_setOf_eq] at this; linarith
       have h2 : side (S.t f) (S.h f) q' < 0 := by have := hq'.2; simp only [mem_setOf_eq] at this; linarith
       have h3 : 0 < side (S.t f) (S.h f) p₀ := by have := hp₀.2; simp only [mem_setOf_eq] at this; linarith
@@ -194,18 +195,18 @@ lemma val_near (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (e : E) {z :
       rw [H.omega_add hy (hb _) hp₀R hqR, H.omega_add hy (hb _) hp₁R hqR', H.omega_ball hf' ht hh hg _ hp₀.1 hq.1 h3 h1,
         H.omega_ball hf' ht hh hg _ hp₁.1 hq'.1 h4 h2, hval]
       abel
-    · refine ⟨_, (Metric.isOpen_ball.inter (o1 1)).mem_nhds ⟨hx, by simp only [mem_setOf_eq]; linarith⟩, fun q hq q' hq' hqR hqR' => ?_⟩
+    · refine ⟨_, around_of_isOpen (Metric.isOpen_ball.inter (o1 1)) ⟨hx, by simp only [mem_setOf_eq]; linarith⟩, fun q hq q' hq' hqR hqR' => ?_⟩
       unfold diff
       rw [H.omega_add hy (hb _) hp₀R hqR, H.omega_add hy (hb _) hp₁R hqR', H.omega_free (H.free_ball hg hp₀.1 hq.1 hp₀.2 hq.2 _),
         H.omega_free (H.free_ball hg hp₁.1 hq'.1 hp₁.2 hq'.2 _), add_zero, add_zero]
   · have h0 : ∀ f ∈ Above S (D.l e), z ∉ segment ℝ (S.t f) (S.h f) := fun f hf h => hs ⟨f, h, hf⟩
     have h1 : ∀ f ∈ Above S (D.r e), z ∉ segment ℝ (S.t f) (S.h f) := fun f hf h => hs ⟨f, h, (D.abv_eq e z hz f h).trans hf⟩
-    obtain ⟨ρ, hρ, -, f0⟩ := H.exists_free h0 Filter.univ_mem
-    obtain ⟨ρ', hρ', hsub, f1⟩ := H.exists_free h1 (Metric.ball_mem_nhds z hρ)
-    have hball := Metric.ball_mem_nhds z hρ'
-    obtain ⟨p₀, hp₀, hp₀R⟩ := mem_closure_iff_nhds.1 c0 _ hball
-    obtain ⟨p₁, hp₁, hp₁R⟩ := mem_closure_iff_nhds.1 c1 _ hball
-    refine ⟨_, hball, Metric.isOpen_ball, D.diff H b y e p₀ p₁, fun x hx _ _ => ⟨_, Metric.isOpen_ball.mem_nhds hx, fun q hq q' hq' hqR hqR' => ?_⟩⟩
+    obtain ⟨ρ, hρ, -, f0⟩ := H.exists_free h0 Around.univ
+    obtain ⟨ρ', hρ', hsub, f1⟩ := H.exists_free h1 (Around.ball z hρ)
+    have hball := Around.ball z hρ'
+    obtain ⟨p₀, hp₀, hp₀R⟩ := Around.meets c0 hball
+    obtain ⟨p₁, hp₁, hp₁R⟩ := Around.meets c1 hball
+    refine ⟨_, hball, Metric.isOpen_ball, D.diff H b y e p₀ p₁, fun x hx _ _ => ⟨_, around_of_isOpen Metric.isOpen_ball hx, fun q hq q' hq' hqR hqR' => ?_⟩⟩
     unfold diff
     rw [H.omega_add hy (hb _) hp₀R hqR, H.omega_add hy (hb _) hp₁R hqR', H.omega_free (f0 _ (hsub hp₀) _ (hsub hq)),
       H.omega_free (f1 _ hp₁ _ hq'), add_zero, add_zero]
@@ -213,9 +214,9 @@ lemma val_near (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (e : E) {z :
 /-- **The difference has one value along the edge.** -/
 lemma val_const (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (e : E) {x x' : ℝ × ℝ} (hx : x ∈ openSegment ℝ (D.u e) (D.w e))
     (hx' : x' ∈ openSegment ℝ (D.u e) (D.w e)) (hxZ : x ∉ S.Z) (hxZ' : x' ∉ S.Z) {d : F} (h : D.Val H b y e x d) : D.Val H b y e x' d := by
-  let P : F → ℝ × ℝ → Prop := fun d z => ∃ O ∈ nhds z, IsOpen O ∧ ∀ x ∈ O, x ∈ openSegment ℝ (D.u e) (D.w e) → x ∉ S.Z → D.Val H b y e x d
-  have op : ∀ d, IsOpen {z | P d z} := fun d => isOpen_iff_mem_nhds.2 fun z ⟨O, h1, h2, h3⟩ =>
-    Filter.mem_of_superset h1 fun z' hz' => ⟨O, h2.mem_nhds hz', h2, h3⟩
+  let P : F → ℝ × ℝ → Prop := fun d z => ∃ O, Around z O ∧ IsOpen O ∧ ∀ x ∈ O, x ∈ openSegment ℝ (D.u e) (D.w e) → x ∉ S.Z → D.Val H b y e x d
+  have op : ∀ d, IsOpen {z | P d z} := fun d => Metric.isOpen_iff.2 fun z ⟨O, h1, h2, h3⟩ =>
+    h1.mono fun z' hz' => ⟨O, around_of_isOpen h2 hz', h2, h3⟩
   have o2 : IsOpen {z | ∃ d', d' ≠ d ∧ P d' z} := by
     have : {z | ∃ d', d' ≠ d ∧ P d' z} = ⋃ d', ⋃ _ : d' ≠ d, {z | P d' z} := by ext z; simp
     rw [this]; exact isOpen_iUnion fun d => isOpen_iUnion fun _ => op d
@@ -223,7 +224,7 @@ lemma val_const (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (e : E) {x 
     obtain ⟨O, h1, h2, d, h3⟩ := D.val_near H hy hb e hz
     exact ⟨d, O, h1, h2, h3⟩
   have loc : ∀ {z d}, z ∉ S.Z → z ∈ openSegment ℝ (D.u e) (D.w e) → P d z → D.Val H b y e z d := fun hZ hz ⟨O, h1, _, h3⟩ =>
-    h3 _ (mem_of_mem_nhds h1) hz hZ
+    h3 _ (h1.mem) hz hZ
   obtain ⟨d₀, hd₀⟩ := ex x hx
   obtain rfl : d = d₀ := h.unique D H hx (loc hxZ hx hd₀)
   obtain ⟨d', hd'⟩ := ex x' hx'
@@ -235,21 +236,21 @@ lemma val_const (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (e : E) {x 
       by_cases h : d₁ = d
       · exact Or.inl (h ▸ h₁)
       · exact Or.inr ⟨d₁, h, h₁⟩) ⟨x, hx, hd₀⟩ ⟨x', hx', d', hdd, hd'⟩
-  obtain ⟨p, hp, -, -, hpe, -, hpZ, -⟩ := D.exists_near e hz (Filter.inter_mem h1 h1')
+  obtain ⟨p, hp, -, -, hpe, -, hpZ, -⟩ := D.exists_near e hz (Around.inter h1 h1')
   exact absurd ((h3 p hp.1 hpe hpZ).unique D H hpe (h3' p hp.2 hpe hpZ)).symm hne
 
 /-- The difference near one point of the edge, read off at two points that do not depend on the colouring. -/
 lemma exists_kappa (hb : ∀ T, b T ∈ S.R T) (e : E) : ∃ x ∈ openSegment ℝ (D.u e) (D.w e), x ∉ S.Z ∧ ∃ p p' : ℝ × ℝ,
     ∀ y : V → ℤ → F, IsCol σ a c ε y → D.Val H b y e x (D.diff H b y e p p') := by
   obtain ⟨z, hz⟩ : (openSegment ℝ (D.u e) (D.w e)).Nonempty := ⟨(1 / 2 : ℝ) • D.u e + (1 / 2 : ℝ) • D.w e, 1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, rfl⟩
-  obtain ⟨x, -, -, -, hx, -, hxZ, -⟩ := D.exists_near e hz Filter.univ_mem
+  obtain ⟨x, -, -, -, hx, -, hxZ, -⟩ := D.exists_near e hz Around.univ
   have hoff := (D.interior e x hx hxZ).off
   obtain ⟨c0, c1⟩ := D.mem_closure e x hx
-  obtain ⟨ρ, hρ, -, f0⟩ := H.exists_free (T := D.l e) (fun f _ => hoff f) (Filter.univ_mem (f := nhds x))
-  obtain ⟨ρ', hρ', hsub, f1⟩ := H.exists_free (T := D.r e) (fun f _ => hoff f) (Metric.ball_mem_nhds x hρ)
-  have hball := Metric.ball_mem_nhds x hρ'
-  obtain ⟨p₀, hp₀, hp₀R⟩ := mem_closure_iff_nhds.1 c0 _ hball
-  obtain ⟨p₁, hp₁, hp₁R⟩ := mem_closure_iff_nhds.1 c1 _ hball
+  obtain ⟨ρ, hρ, -, f0⟩ := H.exists_free (T := D.l e) (fun f _ => hoff f) (Around.univ (x := x))
+  obtain ⟨ρ', hρ', hsub, f1⟩ := H.exists_free (T := D.r e) (fun f _ => hoff f) (Around.ball x hρ)
+  have hball := Around.ball x hρ'
+  obtain ⟨p₀, hp₀, hp₀R⟩ := Around.meets c0 hball
+  obtain ⟨p₁, hp₁, hp₁R⟩ := Around.meets c1 hball
   refine ⟨x, hx, hxZ, p₀, p₁, fun y hy => ⟨_, hball, fun q hq q' hq' hqR hqR' => ?_⟩⟩
   unfold diff
   rw [H.omega_add hy (hb _) hp₀R hqR, H.omega_add hy (hb _) hp₁R hqR', H.omega_free (f0 _ (hsub hp₀) _ (hsub hq)),
@@ -262,15 +263,15 @@ noncomputable def pot (b : τ → ℝ × ℝ) (y : V → ℤ → F) (h : τ → 
 omit D in
 lemma pot_const (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (h : τ → F) (T : τ) {x : ℝ × ℝ}
     (hx : ∀ f ∈ Above S T, x ∉ segment ℝ (S.t f) (S.h f)) : ∃ c, S.Ev x fun p => p ∈ S.R T → pot H b y h T p = c := by
-  obtain ⟨ρ, hρ, -, hf⟩ := H.exists_free hx Filter.univ_mem
+  obtain ⟨ρ, hρ, -, hf⟩ := H.exists_free hx Around.univ
   by_cases hp : ∃ p ∈ Metric.ball x ρ, p ∈ S.R T
   · obtain ⟨p, hp, hpR⟩ := hp
     refine ⟨pot H b y h T p, ?_⟩
-    filter_upwards [Metric.ball_mem_nhds x hρ] with q hq _ hqR
+    refine Around.mono (Around.ball x hρ) fun q hq _ hqR => ?_
     unfold pot
     rw [H.omega_add hy (hb T) hpR hqR, H.omega_free (hf p hp q hq), add_zero]
   · refine ⟨0, ?_⟩
-    filter_upwards [Metric.ball_mem_nhds x hρ] with q hq _ hqR
+    refine Around.mono (Around.ball x hρ) fun q hq _ hqR => ?_
     exact absurd ⟨q, hq, hqR⟩ hp
 
 /-- **The values on the triangles form a potential** if the constants cancel the differences at the interior edges. -/
@@ -284,8 +285,8 @@ theorem potential (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (h : τ �
     obtain ⟨x', hx', hxZ', hv⟩ := hk e
     obtain ⟨O, hO, hv⟩ := D.val_const H hy hb e hx' hx hxZ' hxZ hv
     obtain ⟨c0, c1⟩ := D.mem_closure e x hx
-    obtain ⟨p₀, hp₀, hp₀R⟩ := mem_closure_iff_nhds.1 c0 _ hO
-    obtain ⟨p₁, hp₁, hp₁R⟩ := mem_closure_iff_nhds.1 c1 _ hO
+    obtain ⟨p₀, hp₀, hp₀R⟩ := Around.meets c0 hO
+    obtain ⟨p₁, hp₁, hp₁R⟩ := Around.meets c1 hO
     have key : ∀ p ∈ O, ∀ p' ∈ O, p ∈ S.R (D.l e) → p' ∈ S.R (D.r e) → pot H b y h (D.l e) p = pot H b y h (D.r e) p' :=
       fun p hp p' hp' hR hR' => by
         have := hv p hp p' hp' hR hR'
@@ -294,9 +295,9 @@ theorem potential (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (h : τ �
         rw [sub_eq_sub_iff_add_eq_add] at this
         rw [this, add_comm]
     refine ⟨pot H b y h (D.l e) p₀, ?_, ?_⟩
-    · filter_upwards [hO] with q hq _ hqR
+    · refine Around.mono hO fun q hq _ hqR => ?_
       rw [key q hq p₁ hp₁ hqR hp₁R, key p₀ hp₀ p₁ hp₁ hp₀R hp₁R]
-    · filter_upwards [hO] with q hq _ hqR
+    · refine Around.mono hO fun q hq _ hqR => ?_
       exact (key p₀ hp₀ q hq hp₀R hqR).symm
   boundary x _ T₀ f hB T hT := by
     refine pot_const H hy hb h T fun g hg hx => ?_
@@ -312,14 +313,14 @@ theorem potential (hy : IsCol σ a c ε y) (hb : ∀ T, b T ∈ S.R T) (h : τ �
   jump x hxZ T₀ f hB T hT ha := by
     rcases hB.stable T hT with hx | hx
     · obtain ⟨m, hm⟩ := lvl_boundary (H.pic x hxZ).1 hB hT ha
-      obtain ⟨ρ, hρ, hsub, ht, hh, hg⟩ := H.exists_ball hB.mem (Filter.inter_mem hm ((S.isOpen T).mem_nhds hx))
-      obtain ⟨p, hp, -, -, hpW, -, h1, -⟩ := H.exists_beside' hB.mem (Metric.ball_mem_nhds x hρ)
+      obtain ⟨ρ, hρ, hsub, ht, hh, hg⟩ := H.exists_ball hB.mem (Around.inter hm (around_of_isOpen (S.isOpen T) hx))
+      obtain ⟨p, hp, -, -, hpW, -, h1, -⟩ := H.exists_beside' hB.mem (Around.ball x hρ)
       have h2 : Beside S.t S.h (Above S T) (S.R T) 1 f p := h1.mono (fun q hq => (hsub hq).2) (subset_univ _)
       have hps : 0 < side (S.t f) (S.h f) p := by simpa using h1.2.1
       have hl : H.lvlAt T f = m + 1 := by
         rw [← H.lvlAt_eq h2, H.lev_eq (hsub hp).2 hpW, (hsub hp).1 hpW (hsub hp).2, if_pos hps]
       refine ⟨pot H b y h T p, m, ?_⟩
-      filter_upwards [Metric.ball_mem_nhds x hρ] with q hq hqW hqR
+      refine Around.mono (Around.ball x hρ) fun q hq hqW hqR => ?_
       refine ⟨(hsub hq).1 hqW hqR, ?_⟩
       unfold pot
       rw [H.omega_add hy (hb T) (hsub hp).2 hqR]

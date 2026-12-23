@@ -21,7 +21,6 @@ No `sorry`, no axiom, no empirical input.
 namespace QOU.MathlibExt.PL
 
 open Set MathlibExt.LinkDiagram
-open scoped Topology
 
 namespace SeifertSurface
 
@@ -245,9 +244,9 @@ variable {C}
 lemma sheets_Z {x : ℝ × ℝ} (hx : x ∉ (C.sheets hS).Z) : x ∉ S.Zs ∧ (∀ f, x ≠ C.t f) ∧ ∀ f, x ≠ C.h f :=
   ⟨fun h => hx (Or.inl h), fun f h => hx (Or.inr (Or.inl ⟨f, h.symm⟩)), fun f h => hx (Or.inr (Or.inr ⟨f, h.symm⟩))⟩
 
-lemma ev_of {x : ℝ × ℝ} {P : ℝ × ℝ → Prop} (h : ∀ᶠ y in 𝓝 x, P y) : (C.sheets hS).Ev x P := h.mono fun _ h _ => h
+lemma ev_of {x : ℝ × ℝ} {P : ℝ × ℝ → Prop} (h : Around x {y | P y}) : (C.sheets hS).Ev x P := h.mono fun _ h _ => h
 
-lemma lt_of_away {x : ℝ × ℝ} {T T' : S.T} (h : ∀ᶠ y in 𝓝 x, y ∉ S.Rg T) : (C.sheets hS).Lt x T T' ∧ (C.sheets hS).Lt x T' T :=
+lemma lt_of_away {x : ℝ × ℝ} {T T' : S.T} (h : Around x {y | y ∉ S.Rg T}) : (C.sheets hS).Lt x T T' ∧ (C.sheets hS).Lt x T' T :=
   ⟨ev_of hS (h.mono fun _ h h1 _ => absurd h1 h), ev_of hS (h.mono fun _ h _ h1 => absurd h1 h)⟩
 
 lemma lt_of_ht {x : ℝ × ℝ} {T T' : S.T} (h : S.ht T x < S.ht T' x) : (C.sheets hS).Lt x T T' :=
@@ -256,7 +255,7 @@ lemma lt_of_ht {x : ℝ × ℝ} {T T' : S.T} (h : S.ht T x < S.ht T' x) : (C.she
 theorem ordered {x : ℝ × ℝ} (hx : x ∉ S.Zs) : (C.sheets hS).Ordered x := fun _ _ hT =>
   (hS.order hT hx).imp (fun h => ev_of hS h) fun h => ev_of hS (h.mono fun _ h a b => h b a)
 
-lemma stable_of {x : ℝ × ℝ} (hx : x ∉ S.Zs) {T : S.T} (h : ∀ k, x ∉ S.ed T k) : x ∈ S.Rg T ∨ ∀ᶠ y in 𝓝 x, y ∉ S.Rg T :=
+lemma stable_of {x : ℝ × ℝ} (hx : x ∉ S.Zs) {T : S.T} (h : ∀ k, x ∉ S.ed T k) : x ∈ S.Rg T ∨ Around x {y | y ∉ S.Rg T} :=
   (hS.trichotomy T hx).imp_right fun h' => h'.resolve_right fun ⟨k, hk⟩ => h k hk
 
 lemma stable_of' {x : ℝ × ℝ} (hx : x ∉ S.Zs) {T : S.T} (h : ∀ k, x ∉ S.ed T k) : (C.sheets hS).Stable x T :=
@@ -297,7 +296,8 @@ theorem interior {T T' : S.T} {k l : Fin 3} (h : S.Opp T T' k l) {x : ℝ × ℝ
     rcases lt_or_gt_of_ne a1 with b1 | b1 <;> rcases lt_or_gt_of_ne a2 with b2 | b2 <;>
       simp only [b1, b2, not_lt.2 b1.le, not_lt.2 b2.le, if_true, if_false]
     · refine Or.inl ⟨trivial, ?_⟩
-      filter_upwards [n1, n2] with y h1 h2 hy
+      refine Around.mono (Around.inter n1 n2) fun y ⟨h1, h2⟩ hy => ?_
+      rw [mem_setOf_eq] at h1 h2
       change y ∈ S.Rg T ↔ y ∉ S.Rg T'
       rw [h1, h2, bary_eq_side, bary_eq_side, hs, div_pos_of_neg_iff b1, div_pos_of_neg_iff b2]
       have := hW y hy
@@ -305,17 +305,20 @@ theorem interior {T T' : S.T} {k l : Fin 3} (h : S.Opp T T' k l) {x : ℝ × ℝ
       · intro h; linarith
       · intro h; exact lt_of_le_of_ne (by linarith) this
     · refine Or.inr ⟨by norm_num, ?_⟩
-      filter_upwards [n1, n2] with y h1 h2 hy
+      refine Around.mono (Around.inter n1 n2) fun y ⟨h1, h2⟩ hy => ?_
+      rw [mem_setOf_eq] at h1 h2
       change y ∈ S.Rg T ↔ y ∈ S.Rg T'
       rw [h1, h2, bary_eq_side, bary_eq_side, hs, div_pos_of_neg_iff b1, div_pos_iff_of_pos_right b2]
       constructor <;> intro h <;> linarith
     · refine Or.inr ⟨by norm_num, ?_⟩
-      filter_upwards [n1, n2] with y h1 h2 hy
+      refine Around.mono (Around.inter n1 n2) fun y ⟨h1, h2⟩ hy => ?_
+      rw [mem_setOf_eq] at h1 h2
       change y ∈ S.Rg T ↔ y ∈ S.Rg T'
       rw [h1, h2, bary_eq_side, bary_eq_side, hs, div_pos_iff_of_pos_right b1, div_pos_of_neg_iff b2]
       constructor <;> intro h <;> linarith
     · refine Or.inl ⟨trivial, ?_⟩
-      filter_upwards [n1, n2] with y h1 h2 hy
+      refine Around.mono (Around.inter n1 n2) fun y ⟨h1, h2⟩ hy => ?_
+      rw [mem_setOf_eq] at h1 h2
       change y ∈ S.Rg T ↔ y ∉ S.Rg T'
       rw [h1, h2, bary_eq_side, bary_eq_side, hs, div_pos_iff_of_pos_right b1, div_pos_iff_of_pos_right b2]
       have := hW y hy
@@ -332,7 +335,8 @@ theorem boundary {f : Φ} {x : ℝ × ℝ} (hx : x ∉ S.Zs) (hxf : x ∈ openSe
     rcases hS.ed_pair hx hxe hj with ⟨e, -⟩ | h3
     exacts [hT e, C.bd f _ _ h3]
   refine ⟨hxf, fun T hT => stable_of' hS hx (off T hT), ?_, ?_, fun T hT => ?_⟩
-  · filter_upwards [hS.near_edge hxe] with y h1 hy
+  · refine Around.mono (hS.near_edge hxe) fun y h1 hy => ?_
+    rw [mem_setOf_eq] at h1
     change y ∈ S.Rg _ ↔ 0 < (((if 0 < S.ar (C.tr f) then 1 else -1 : ℤ)) : ℝ) * side (C.t f) (C.h f) y
     unfold t h
     rw [h1, bary_eq_side, side_ln]

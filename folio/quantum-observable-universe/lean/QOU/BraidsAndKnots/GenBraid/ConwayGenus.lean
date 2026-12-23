@@ -29,7 +29,7 @@ open LaurentPolynomial GeomBraid
 
 section Degree
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [IsDomain K] [CharZero K]
 
 /-- The two extreme coefficients of `P(q - q⁻¹)`. -/
 lemma coeff_eval_sub (P : Polynomial ℤ) (hP : P ≠ 0) :
@@ -117,7 +117,7 @@ theorem exists_conway.{u} (hc : S.Connected) (hL : L.dedges.Nonempty) :
   rw [hLM, ← hχ]
   refine ⟨P, h0, hu, fun i hi => ?_⟩
   have hP : P ≠ 0 := fun h => hi (by rw [h, Polynomial.coeff_zero])
-  obtain ⟨m, hm⟩ := colourDet_eq_eval (K := ℚ) hv hf hl h0
+  obtain ⟨m, hm⟩ := colourDet_eq_eval (R := ℚ) hv hf hl h0
   obtain ⟨c1, c2⟩ := coeff_eval_sub (K := ℚ) P hP
   rw [← T_mul_apply_add _ m, ← hm] at c1 c2
   have h1 := Shadow.sub_le_two_mul_finrank (K := ℚ) hn c2 c1

@@ -29,14 +29,14 @@ open QOU.LinkCarrier QOU.Knot.BraidClosure MathlibExt.PositiveBraidWord LaurentP
 
 /-- **A link has at most one Conway polynomial.** -/
 theorem HasConway.unique {c : LinkClass} {P P' : Polynomial ℤ} (h : HasConway.{0} c P) (h' : HasConway.{0} c P') : P = P' := by
-  obtain ⟨E, _, φ, s, F, hinj, hF, s1, s2, -⟩ := exists_isConway_laurent ℚ
+  obtain ⟨E, _, φ, s, F, hinj, hF, s1, s2, -⟩ := exists_isConway_laurent
   by_contra hne
   have e := (h E s F hF).symm.trans (h' E s F hF)
   rw [s1, s2, ← map_sub] at e
-  have h5 : ∀ P : Polynomial ℤ, P.eval₂ (Int.castRingHom E) (φ (T 1 - T (-1))) = φ (P.eval₂ (Int.castRingHom ℚ[T;T⁻¹]) (T 1 - T (-1))) :=
+  have h5 : ∀ P : Polynomial ℤ, P.eval₂ (Int.castRingHom E) (φ (T 1 - T (-1))) = φ (P.eval₂ (Int.castRingHom ℤ[T;T⁻¹]) (T 1 - T (-1))) :=
     fun P => by rw [Polynomial.hom_eval₂]; congr 1; exact RingHom.ext_int _ _
   rw [h5, h5] at e
-  have h6 := (coeff_eval_sub (K := ℚ) (P - P') (sub_ne_zero.2 hne)).1
+  have h6 := (coeff_eval_sub (K := ℤ) (P - P') (sub_ne_zero.2 hne)).1
   rw [Polynomial.eval₂_sub, hinj e, sub_self] at h6
   exact h6 rfl
 

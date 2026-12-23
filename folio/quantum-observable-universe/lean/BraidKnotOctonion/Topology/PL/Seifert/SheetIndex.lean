@@ -85,12 +85,12 @@ theorem exists_index : ∃ n : V → ℤ, IsIndex σ a c n := by
       rw [show δ * side (S.t f) (S.h f) p = (-δ) * (-1 * side (S.t f) (S.h f) p) by ring] at this
       exact (mul_pos_iff_of_pos_left (by linarith)).1 this, h.2.2⟩ (hP2 f)]
   have next : ∀ v, Q (P (v, true)) = Q (P (σ v, false)) := fun v => by
-    obtain ⟨p, q, h1, h2, -, -⟩ := H.corner_r v Filter.univ_mem
+    obtain ⟨p, q, h1, h2, -, -⟩ := H.corner_r v Around.univ
     rw [← L one_pos h1, ← L one_pos h2]
   have key : ∀ x, Q (P (a x, false)) = Q (P (c x, false)) + 1 ∧ Q (P (a x, true)) = Q (P (c x, false)) ∧
       Q (P (c x, true)) = Q (P (c x, false)) + 1 := by
     intro x
-    obtain ⟨δ, p₁, p₂, p₃, p₄, hδ, hδ0, a1, b1, a2, b2, a3, b3, a4, b4⟩ := H.corners x Filter.univ_mem
+    obtain ⟨δ, p₁, p₂, p₃, p₄, hδ, hδ0, a1, b1, a2, b2, a3, b3, a4, b4⟩ := H.corners x Around.univ
     rcases H.eq_or x with ⟨e1, e2, e3⟩ | ⟨e1, e2, e3⟩ <;> rw [e1] at a1 a2 a3 a4 <;> rw [e2] at b1 b2 b3 b4
     · have hp := hδ.2 e3
       have hn : -δ < 0 := by linarith
@@ -103,7 +103,7 @@ theorem exists_index : ∃ n : V → ℤ, IsIndex σ a c n := by
   refine ⟨fun v => Q (P (v, false)), fun v hv => ?_, fun x => (key x).1, fun x => ?_, fun x => ?_⟩
   · obtain ⟨p, q, h1, h2, -, -⟩ := H.corner_m v (Ab := univ) (U := univ) (fun k _ hk => by
       rcases H.at_m v k hk with h | ⟨x, ⟨h, -⟩ | ⟨h, -⟩⟩
-      exacts [h, ((hv x).1 h).elim, ((hv x).2 h).elim]) Filter.univ_mem
+      exacts [h, ((hv x).1 h).elim, ((hv x).2 h).elim]) Around.univ
     rw [← next, ← L one_pos h1, ← L one_pos h2]
   · change Q (P (σ _, false)) = _
     rw [← next]; exact (key x).2.1

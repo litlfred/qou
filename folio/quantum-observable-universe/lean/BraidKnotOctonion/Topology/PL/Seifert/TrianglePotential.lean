@@ -36,7 +36,7 @@ include H
 /-- The region under a triangle contains no point of its own boundary strands. -/
 lemma ne_of_mem {x : ℝ × ℝ} {T T₀ : τ} {f : V × Bool} (hB : S.Boundary x T₀ f) (hx : x ∈ S.R T) : T ≠ T₀ := by
   rintro rfl
-  obtain ⟨p, hp, q, hq, hpW, hqW, h1, h2⟩ := H.exists_beside hB.mem (Filter.inter_mem hB.near ((S.isOpen T).mem_nhds hx))
+  obtain ⟨p, hp, q, hq, hpW, hqW, h1, h2⟩ := H.exists_beside hB.mem (Around.inter hB.near (around_of_isOpen (S.isOpen T) hx))
   have k1 := (hp.1 hpW).1 hp.2
   have k2 := (hq.1 hqW).1 hq.2
   have k3 := h1.2.1
@@ -50,7 +50,7 @@ lemma exists_lev (T : τ) : ∃ L : ℝ × ℝ → ℤ, (∀ p ∈ S.R T, p ∈ 
       have key : (∃ m, S.Ev x fun y => y ∈ S.R T → S.lvl T y = m) → ∃ m, Near (S.lvl T) S.W x m := by
         rintro ⟨m, hm⟩
         refine ⟨m, ?_⟩
-        filter_upwards [hm, (S.isOpen T).mem_nhds hx] with y h1 h2 h3 using h1 h3 h2
+        exact Around.mono (Around.inter hm (around_of_isOpen (S.isOpen T) hx)) fun y ⟨h1, h2⟩ h3 => h1 h3 h2
       obtain ⟨ho, h⟩ := H.pic x hxZ
       rcases h with h | h | ⟨T₀, f, h⟩
       · exact key (lvl_const ho (Or.inl h) T)
@@ -88,10 +88,10 @@ lemma lvlAt_eq {T : τ} {f : V × Bool} {p : ℝ × ℝ} (h : Beside S.t S.h (Ab
 lemma lev_right {T : τ} {f : V × Bool} (hf : S.abv f T = true) {q : ℝ × ℝ}
     (hq : Beside S.t S.h (Above S T) (S.R T) (-1) f q) : H.lev T q + 1 = H.lvlAt T f := by
   obtain ⟨-, -, z, hz, hzR, -⟩ := id hq
-  obtain ⟨x, hxR, hx, hxZ⟩ := H.exists_inner_near hz ((S.isOpen T).mem_nhds hzR)
+  obtain ⟨x, hxR, hx, hxZ⟩ := H.exists_inner_near hz (around_of_isOpen (S.isOpen T) hzR)
   obtain ⟨T₀, hB⟩ := H.boundary hxZ hx
   obtain ⟨m, hm⟩ := lvl_boundary (H.pic x hxZ).1 hB (H.ne_of_mem hB hxR) hf
-  obtain ⟨p, hp, q', hq', hpW, hqW, h1, h2⟩ := H.exists_beside' hx (Filter.inter_mem hm ((S.isOpen T).mem_nhds hxR))
+  obtain ⟨p, hp, q', hq', hpW, hqW, h1, h2⟩ := H.exists_beside' hx (Around.inter hm (around_of_isOpen (S.isOpen T) hxR))
   have h1 := h1.mono (Ab' := Above S T) inter_subset_right (subset_univ _)
   have h2 := h2.mono (Ab' := Above S T) inter_subset_right (subset_univ _)
   have e : H.lev T q = H.lev T q' := eq_of_beside (H.lev T) (S.convex T) (fun p hp q hq h => H.lev_free hp hq h)
@@ -112,7 +112,7 @@ lemma val_r (v : V) {T : τ} (hv : H.r (σ v) ∈ S.R T) : H.val T y (v, true) =
   unfold val
   rw [H.abv_r v T hv]
   by_cases h : S.abv (σ v, false) T = true
-  · obtain ⟨p, -, h1, h2, -⟩ := H.corner_r v ((S.isOpen T).mem_nhds hv)
+  · obtain ⟨p, -, h1, h2, -⟩ := H.corner_r v (around_of_isOpen (S.isOpen T) hv)
     rw [if_pos h, if_pos h, ← H.lvlAt_eq (h1.mono subset_rfl (subset_univ _)), ← H.lvlAt_eq (h2.mono subset_rfl (subset_univ _))]; rfl
   · rw [if_neg h, if_neg h]
 
@@ -122,7 +122,7 @@ lemma val_m (v : V) {T : τ} (hv : H.m v ∈ S.R T) (ho : ∀ k ∈ Above S T, H
   unfold val
   rw [H.abv_m v T hv]
   by_cases h : S.abv (v, true) T = true
-  · obtain ⟨p, -, h1, h2, -⟩ := H.corner_m v ho ((S.isOpen T).mem_nhds hv)
+  · obtain ⟨p, -, h1, h2, -⟩ := H.corner_m v ho (around_of_isOpen (S.isOpen T) hv)
     rw [if_pos h, if_pos h, ← H.lvlAt_eq h1, ← H.lvlAt_eq h2]
     simp only [half, if_true, Bool.false_eq_true, if_false]
     rw [hy ((H.abv_m v T hv).trans h)]
@@ -132,7 +132,7 @@ lemma val_m (v : V) {T : τ} (hv : H.m v ∈ S.R T) (ho : ∀ k ∈ Above S T, H
 lemma val_cross (hy : IsCol σ a c ε y) (x : X) {T : τ} (hx : H.m (ovr a c ε x) ∈ S.R T) (h : S.abv (und a c ε x, false) T = true) :
     (H.val T y (ovr a c ε x, true) - H.val T y (ovr a c ε x, false)) +
       (H.val T y (und a c ε x, true) - H.val T y (und a c ε x, false)) = 0 := by
-  obtain ⟨δ, p₁, p₂, p₃, p₄, hδ, hδ0, a1, b1, a2, b2, a3, b3, a4, b4⟩ := H.corners x ((S.isOpen T).mem_nhds hx)
+  obtain ⟨δ, p₁, p₂, p₃, p₄, hδ, hδ0, a1, b1, a2, b2, a3, b3, a4, b4⟩ := H.corners x (around_of_isOpen (S.isOpen T) hx)
   have o0 := H.abv_x x T hx h
   have o1 := (H.abv_m _ T hx).symm.trans o0
   have w1 := (H.abv_m _ T (by rw [H.m_und]; exact hx)).symm.trans h
@@ -332,16 +332,16 @@ lemma on_line {a b w : ℝ × ℝ} (hab : a ≠ b) (hw : side a b w = 0) : ∃ �
   · linear_combination (b.1 - a.1) * hw
 
 /-- A ball around an inner point of the strand `f` which meets no other strand and contains no end of `f`. -/
-lemma exists_ball {f : V × Bool} {z : ℝ × ℝ} (hz : z ∈ openSegment ℝ (S.t f) (S.h f)) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds z) :
+lemma exists_ball {f : V × Bool} {z : ℝ × ℝ} (hz : z ∈ openSegment ℝ (S.t f) (S.h f)) {O : Set (ℝ × ℝ)} (hO : Around z O) :
     ∃ r > 0, Metric.ball z r ⊆ O ∧ S.t f ∉ Metric.ball z r ∧ S.h f ∉ Metric.ball z r ∧
       ∀ g, g ≠ f → ∀ w ∈ Metric.ball z r, w ∉ segment ℝ (S.t g) (S.h g) := by
-  obtain ⟨δ, hδ, hm⟩ := exists_margin (t := S.t) (h := S.h) {g | g ≠ f} (isCompact_singleton (x := z))
-    fun g hg => Set.disjoint_singleton_left.2 (Set.disjoint_left.1 (H.disj f g (Ne.symm hg)) hz)
+  obtain ⟨δ, hδ, hm⟩ := exists_margin_point (t := S.t) (h := S.h) {g | g ≠ f} (x := z)
+    fun g hg => Set.disjoint_left.1 (H.disj f g (Ne.symm hg)) hz
   have ht : S.t f ≠ z := fun e => by rw [← e] at hz; exact H.nondeg f (left_mem_openSegment_iff.1 hz)
   have hh : S.h f ≠ z := fun e => by rw [← e] at hz; exact H.nondeg f (right_mem_openSegment_iff.1 hz)
-  obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem (Filter.inter_mem hO (Metric.ball_mem_nhds z hδ))
-    (Filter.inter_mem (isOpen_compl_singleton.mem_nhds ht.symm) (isOpen_compl_singleton.mem_nhds hh.symm)))
-  exact ⟨r, hr, fun w hw => (hb hw).1.1, fun h => (hb h).2.1 rfl, fun h => (hb h).2.2 rfl, fun g hg w hw => hm z rfl w (hb hw).1.2 g hg⟩
+  obtain ⟨r, hr, hb⟩ := Around.inter (Around.inter hO (Around.ball z hδ))
+    (Around.inter (around_of_isOpen isOpen_compl_singleton ht.symm) (around_of_isOpen isOpen_compl_singleton hh.symm))
+  exact ⟨r, hr, fun w hw => (hb hw).1.1, fun h => (hb h).2.1 rfl, fun h => (hb h).2.2 rfl, fun g hg w hw => hm w (hb hw).1.2 g hg⟩
 
 /-- **A short path across the strand `f`, from left to right, collects its colour.** -/
 lemma omega_ball [Fintype V] {f : V × Bool} {z : ℝ × ℝ} (hz : z ∈ openSegment ℝ (S.t f) (S.h f)) {r : ℝ} (ht : S.t f ∉ Metric.ball z r)
@@ -421,13 +421,13 @@ lemma free_ball {f : V × Bool} {z : ℝ × ℝ} {r : ℝ} (hg : ∀ g, g ≠ f 
   · exact hg g hgf w ((convex_ball z r).segment_subset hp hq hw) hw'
 
 /-- Near a point under no strand above `T`, the paths meet no strand above `T`. -/
-lemma exists_free {T : τ} {x : ℝ × ℝ} (hx : ∀ f ∈ Above S T, x ∉ segment ℝ (S.t f) (S.h f)) {O : Set (ℝ × ℝ)} (hO : O ∈ nhds x) :
+lemma exists_free {T : τ} {x : ℝ × ℝ} (hx : ∀ f ∈ Above S T, x ∉ segment ℝ (S.t f) (S.h f)) {O : Set (ℝ × ℝ)} (hO : Around x O) :
     ∃ r > 0, Metric.ball x r ⊆ O ∧ ∀ p ∈ Metric.ball x r, ∀ q ∈ Metric.ball x r, Free S.t S.h (Above S T) p q := by
-  obtain ⟨δ, hδ, hm⟩ := exists_margin (t := S.t) (h := S.h) (Above S T) (isCompact_singleton (x := x))
-    fun g hg => Set.disjoint_singleton_left.2 (hx g hg)
-  obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem hO (Metric.ball_mem_nhds x hδ))
+  obtain ⟨δ, hδ, hm⟩ := exists_margin_point (t := S.t) (h := S.h) (Above S T) (x := x)
+    fun g hg => hx g hg
+  obtain ⟨r, hr, hb⟩ := Around.inter hO (Around.ball x hδ)
   refine ⟨r, hr, fun w hw => (hb hw).1, fun p hp q hq g hg => Set.disjoint_left.2 fun w hw hw' => ?_⟩
-  exact hm x rfl w (hb ((convex_ball x r).segment_subset hp hq hw)).2 g hg hw'
+  exact hm w (hb ((convex_ball x r).segment_subset hp hq hw)).2 g hg hw'
 
 end Strands
 

@@ -108,10 +108,10 @@ section Laurent
 
 open LaurentPolynomial _root_.MathlibExt.LaurentSystem
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The variable `q` of the Laurent polynomials, as a unit. -/
-noncomputable def qUnit (K : Type*) [Field K] : K[T;T⁻¹]ˣ := ⟨T 1, T (-1), by rw [← T_add]; exact T_zero, by rw [← T_add]; exact T_zero⟩
+noncomputable def qUnit (K : Type*) [CommRing K] : K[T;T⁻¹]ˣ := ⟨T 1, T (-1), by rw [← T_add]; exact T_zero, by rw [← T_add]; exact T_zero⟩
 
 lemma qUnit_zpow (n : ℤ) : ((qUnit K ^ n : K[T;T⁻¹]ˣ) : K[T;T⁻¹]) = T n := by
   have h : ∀ k : ℕ, ((qUnit K ^ k : K[T;T⁻¹]ˣ) : K[T;T⁻¹]) = T k := fun k => by
@@ -124,7 +124,7 @@ lemma qUnit_zpow (n : ℤ) : ((qUnit K ^ n : K[T;T⁻¹]ˣ) : K[T;T⁻¹]) = T n
 
 variable (D ε v₀) in
 /-- The rows of the colouring equations over the Laurent polynomials. -/
-noncomputable def lrow (K : Type*) [Field K] : V → V → K[T;T⁻¹] := D.row (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε
+noncomputable def lrow (K : Type*) [CommRing K] : V → V → K[T;T⁻¹] := D.row (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε
 
 lemma pair_ed (y : V → ℤ → K) (n : ℤ) (v : V) : pair y ((T n : K[T;T⁻¹]) • ed K[T;T⁻¹] v) = y v (-n) := by
   have : ((T n : K[T;T⁻¹]) • ed K[T;T⁻¹] v) = Pi.single v (T n) := by
@@ -255,6 +255,11 @@ lemma sol_of_isCol {n : V → ℤ} (hn : IsIndex D.σ D.a D.c n) {y : V → ℤ 
   · push_neg at hv
     rw [pair_out_other _ _ hv, h.off v hv]
 
+section Field
+
+/- A field is needed from here: over `ℤ` the determinant can have a large span while the only colouring is `0`. -/
+variable {K : Type*} [Field K]
+
 /-- If the determinant is not `0`, the space of colourings has finite dimension. -/
 theorem finite_col {n : V → ℤ} (hn : IsIndex D.σ D.a D.c n) (hD : D.colourDet (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε ≠ 0) :
     FiniteDimensional K (Col K D.σ D.a D.c ε v₀) := by
@@ -291,6 +296,8 @@ theorem sub_le_two_mul_finrank {n : V → ℤ} (hn : IsIndex D.σ D.a D.c n) {i 
   have := LinearMap.finrank_le_finrank_of_injective hf
   rw [Module.finrank_prod] at this
   push_cast [two_mul]; exact_mod_cast this
+
+end Field
 
 end Laurent
 

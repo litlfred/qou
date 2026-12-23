@@ -32,8 +32,8 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 def Diffs (A B : Finset V) : Set (V → ℝ) :=
   {w | ∑ v, w v = 0 ∧ ∑ v, |w v| = 2 ∧ (∀ v, v ∉ B → 0 ≤ w v) ∧ ∀ v, v ∉ A → w v ≤ 0}
 
-lemma isCompact_diffs (A B : Finset V) : IsCompact (Diffs A B) := by
-  refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
+lemma isClosed_isBounded_diffs (A B : Finset V) : IsClosed (Diffs A B) ∧ Bornology.IsBounded (Diffs A B) := by
+  constructor
   · have e : Diffs A B = ({w | ∑ v, w v = 0} ∩ {w | ∑ v, |w v| = 2}) ∩
         ((⋂ v, ⋂ _ : v ∉ B, {w : V → ℝ | 0 ≤ w v}) ∩ ⋂ v, ⋂ _ : v ∉ A, {w : V → ℝ | w v ≤ 0}) := by
       ext w; simp only [Diffs, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, and_assoc]
@@ -98,8 +98,8 @@ theorem MeetsProperly.exists_near {f : V → E} {A B : Finset V} (h : MeetsPrope
     ∃ δ > 0, ∀ g : V → E, (∀ v, ‖g v - f v‖ ≤ δ) → MeetsProperly g A B := by
   rcases (Diffs A B).eq_empty_or_nonempty with h0 | h0
   · exact ⟨1, one_pos, fun g _ => meetsProperly_iff.2 fun w hw => by rw [h0] at hw; exact hw.elim⟩
-  obtain ⟨w₀, hw₀, hmin⟩ := (isCompact_diffs A B).exists_isMinOn h0 (f := fun w => ‖∑ v, w v • f v‖)
-    (Continuous.continuousOn (continuous_finset_sum _ fun v _ => (continuous_apply v).smul continuous_const).norm)
+  obtain ⟨w₀, hw₀, hmin⟩ := (Metric.isCompact_of_isClosed_isBounded (isClosed_isBounded_diffs A B).1 (isClosed_isBounded_diffs A B).2).exists_isMinOn h0 (f := fun w => ‖∑ v, w v • f v‖)
+    (by fun_prop)
   have hm : 0 < ‖∑ v, w₀ v • f v‖ := norm_pos_iff.2 (meetsProperly_iff.1 h w₀ hw₀)
   refine ⟨‖∑ v, w₀ v • f v‖ / 4, by positivity, fun g hg => meetsProperly_iff.2 fun w hw e => ?_⟩
   have h1 : ‖∑ v, w₀ v • f v‖ ≤ ‖∑ v, w v • f v‖ := hmin hw

@@ -80,18 +80,23 @@ lemma sum_wt {F : Type*} [AddCommGroup F] [Module ℝ F] (T : S.T) (p : ℝ × �
   simp only [ite_smul, zero_smul]
   rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ _)]
 
-lemma continuous_side (a b : ℝ × ℝ) : Continuous (side a b) := by unfold side; fun_prop
+lemma isOpen_bary (T : S.T) (k : Fin 3) : IsOpen {p | 0 < S.bary T k p} := by
+  unfold bary side; exact isOpen_lt (by fun_prop) (by fun_prop)
 
-lemma continuous_bary (T : S.T) (k : Fin 3) : Continuous (S.bary T k) := (continuous_side _ _).div_const _
+lemma isOpen_ht_lt (T T' : S.T) : IsOpen {p | S.ht T p < S.ht T' p} := by
+  unfold ht bary side; exact isOpen_lt (by fun_prop) (by fun_prop)
 
-lemma continuous_ht (T : S.T) : Continuous (S.ht T) :=
-  continuous_finset_sum _ fun k _ => (continuous_bary T k).mul continuous_const
+lemma isOpen_ht_gt (T : S.T) (z : ℝ) : IsOpen {p | z < S.ht T p} := by
+  unfold ht bary side; exact isOpen_lt (by fun_prop) (by fun_prop)
+
+lemma isOpen_ht_lt' (T : S.T) (z : ℝ) : IsOpen {p | S.ht T p < z} := by
+  unfold ht bary side; exact isOpen_lt (by fun_prop) (by fun_prop)
 
 lemma isOpen_Rg (T : S.T) : IsOpen (S.Rg T) := by
-  rw [Rg, setOf_forall]; exact isOpen_iInter_of_finite fun k => isOpen_lt continuous_const (continuous_bary T k)
+  rw [Rg, setOf_forall]; exact isOpen_iInter_of_finite (isOpen_bary T)
 
 lemma isClosed_Rc (T : S.T) : IsClosed (S.Rc T) := by
-  rw [Rc, setOf_forall]; exact isClosed_iInter fun k => isClosed_le continuous_const (continuous_bary T k)
+  rw [Rc, setOf_forall]; unfold bary side; exact isClosed_iInter fun k => isClosed_le (by fun_prop) (by fun_prop)
 
 lemma bary_affine (T : S.T) (k : Fin 3) (p q : ℝ × ℝ) {s t : ℝ} (h : s + t = 1) :
     S.bary T k (s • p + t • q) = s * S.bary T k p + t * S.bary T k q := by

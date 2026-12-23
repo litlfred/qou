@@ -21,7 +21,7 @@ namespace MathlibExt.LaurentSystem
 
 open LaurentPolynomial Module
 
-variable {K : Type*} [Field K] {ι : Type*} [Fintype ι]
+variable {K : Type*} [CommRing K] {ι : Type*} [Fintype ι]
 
 /-- The value at `0` of a row applied to the functions `y`. -/
 noncomputable def pair : (ι → ℤ → K) →ₗ[K] Dual K (ι → K[T;T⁻¹]) where
@@ -104,6 +104,11 @@ noncomputable def solEquiv (r : ι → ι → K[T;T⁻¹]) :
     ((Submodule.dualQuotEquivDualAnnihilator _).symm.trans
       (Submodule.Quotient.restrictScalarsEquiv K (Submodule.span K[T;T⁻¹] (Set.range r))).symm.dualMap)
 
+section Field
+
+/- A field is needed from here: over `ℤ` the determinant `2 * T 1 - 1` has span `1`, and `2 * y (k + 1) = y k` has only the solution `0`. -/
+variable {K : Type*} [Field K]
+
 /-- The solutions have finite dimension if the determinant is not `0`. -/
 theorem finite (r : ι → ι → K[T;T⁻¹]) (hD : (Pi.basisFun K[T;T⁻¹] ι).det r ≠ 0) : Module.Finite K (sol r) := by
   haveI := (LaurentCokernel.finrank_quotient r hD).1
@@ -115,5 +120,7 @@ theorem sub_le_finrank (r : ι → ι → K[T;T⁻¹]) {m n : ℤ} (hm : (Pi.bas
   haveI := (LaurentCokernel.finrank_quotient r fun h => hm (by rw [h]; rfl)).1
   rw [(solEquiv r).finrank_eq, Subspace.dual_finrank_eq]
   exact LaurentCokernel.le_finrank_quotient r hm hn
+
+end Field
 
 end MathlibExt.LaurentSystem

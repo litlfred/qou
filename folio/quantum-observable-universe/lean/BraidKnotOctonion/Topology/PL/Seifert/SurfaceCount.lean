@@ -12,8 +12,8 @@ set_option linter.unusedSectionVars false
 # A Seifert surface bounds the number of colourings of its boundary
 
 Let a connected Seifert surface be in general position over the plane, with a boundary cut into the halves of the edges of a link diagram. Then the
-colourings of the diagram with functions on `ℤ` with values in a field, that vanish on one edge, form a space of dimension at most `1 - χ` for the
-Euler characteristic `χ` of the surface, if this space is finite-dimensional (`Cut.On.finrank_le`).
+colourings of the diagram with functions on `ℤ` with values in a commutative domain, that vanish on one edge, form a module of rank at most `1 - χ` for the
+Euler characteristic `χ` of the surface, if this module is finite (`Cut.On.finrank_le`).
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -115,9 +115,9 @@ noncomputable def star (hn : ∀ (e : S.IE) f, C.t f ∉ S.ed e.1.1 e.1.2 ∧ C.
 
 include hS in
 /-- **At most `1 - χ` independent colourings.** -/
-theorem On.finrank_le [Fintype W] {K : Type*} [Field K] {D : Shadow W X} {m : W → ℝ × ℝ} {ε : X → Bool} (H : C.On D m ε)
+theorem On.finrank_le [Fintype W] {K : Type*} [CommRing K] [IsDomain K] {D : Shadow W X} {m : W → ℝ × ℝ} {ε : X → Bool} (H : C.On D m ε)
     (hn : ∀ (e : S.IE) f, C.t f ∉ S.ed e.1.1 e.1.2 ∧ C.h f ∉ S.ed e.1.1 e.1.2) (hc : S.Connected) (hL : L.dedges.Nonempty) (v₀ : W)
-    [FiniteDimensional K (Col K D.σ D.a D.c ε v₀)] : (Module.finrank K (Col K D.σ D.a D.c ε v₀) : ℤ) ≤ 1 - S.euler := by
+    [Module.Finite K (Col K D.σ D.a D.c ε v₀)] : (Module.finrank K (Col K D.σ D.a D.c ε v₀) : ℤ) ≤ 1 - S.euler := by
   have hb : ∀ T, ∃ b, b ∈ S.Rg T := fun T => by
     have h1 : S.P (S.tri T 0) ∈ S.Rc T := by
       have := hS.bary_edge T 0 1 0 (by norm_num)
@@ -126,27 +126,36 @@ theorem On.finrank_le [Fintype W] {K : Type*} [Field K] {D : Shadow W X} {m : W 
         ⟨this.1 ▸ zero_le_one, this.2.1.ge, this.2.2.ge⟩
     exact closure_nonempty_iff.1 ⟨_, hS.Rc_subset_closure T h1⟩
   choose b hb using hb
-  have h := Star.finrank_le (K := K) (H.strands hS) (star hS hn) (b := b) hb (v₀ := v₀) (fun u hu => ?_)
+  have h := Star.finrank_le (K := K) (H.strands hS) (star hS hn) (b := b) hb (v₀ := v₀) ?_
     (fun h hh T T' => hc.const_of_IE (h := h) hh T T')
   · rw [euler_eq]; push_cast at h ⊢; omega
-  · -- extend by zero to the boundary
-    set U : S.V → K := fun w => ∑ v : S.IV, if w = v.1 then u v else 0 with hU
+  · -- the images of the basis functions in the cokernel of the incidence map, extended by zero to the boundary, agree along each edge
+    let δ : (S.IE → K) →ₗ[K] (S.IV → K) := LinearMap.pi fun v => ∑ e : S.IE, ((incn v.1 e.1 : ℤ) : K) • LinearMap.proj e
+    have hδ : ∀ k v, δ k v = ∑ e : S.IE, ((incn v.1 e.1 : ℤ) : K) * k e := fun k v => by simp [δ]
+    let π := (LinearMap.range δ).mkQ
+    let u : S.IV → (S.IV → K) ⧸ LinearMap.range δ := fun v => π fun w => if v = w then 1 else 0
+    set U : S.V → (S.IV → K) ⧸ LinearMap.range δ := fun w => ∑ v : S.IV, if w = v.1 then u v else 0 with hU
     have hUv : ∀ v : S.IV, U v.1 = u v := fun v => by
       rw [hU]; dsimp only
       rw [Finset.sum_eq_single v (fun v' _ h => if_neg fun e => h (Subtype.ext e.symm)) (fun h => absurd (Finset.mem_univ _) h), if_pos rfl]
+    have hπ : ∀ g : S.IV → K, π g = ∑ v, g v • u v := fun g => LinearMap.pi_apply_eq_sum_univ π g
     have h0 : ∀ w, U w = 0 := hc.zero_of_IE hL (fun q hq => Finset.sum_eq_zero fun v _ => if_neg (v.ne_left hq)) fun e => by
-      have h1 := hu e
-      change ∑ v : S.IV, ((incn v.1 e.1 : ℤ) : K) * u v = 0 at h1
+      have h1 : π (δ fun j => if j = e then 1 else 0) = 0 := (Submodule.Quotient.mk_eq_zero _).2 ⟨_, rfl⟩
+      rw [hπ] at h1
       rw [← sub_eq_zero, ← h1, hU]
       dsimp only
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun v _ => ?_
+      rw [hδ, Finset.sum_eq_single e (fun j _ hj => by rw [if_neg hj, mul_zero]) (fun h => absurd (Finset.mem_univ _) h), if_pos rfl, mul_one]
       unfold incn
       push_cast
-      rw [sub_mul, ite_mul, ite_mul, one_mul, zero_mul]
+      rw [sub_smul, ite_smul, ite_smul, one_smul, zero_smul]
       simp only [eq_comm]
-    funext v
-    rw [← hUv, h0]; rfl
+    intro g
+    have h2 : π g = 0 := by
+      rw [hπ]; exact Finset.sum_eq_zero fun v _ => by rw [← hUv, h0, smul_zero]
+    obtain ⟨k, hk⟩ := (Submodule.Quotient.mk_eq_zero _).1 h2
+    exact ⟨k, fun v => (hδ k v).symm.trans (congrFun hk v)⟩
 
 end Cut
 

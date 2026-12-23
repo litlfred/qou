@@ -188,24 +188,24 @@ theorem exists_hasConway.{u} [Nonempty V] {ε : X → Bool} {h : V → ℝ} (hf 
 
 open LaurentPolynomial
 
-/-- The Laurent polynomials in `q` over a field embed in a ring with a function that has the Conway skein relation for `z = q - q⁻¹`. -/
-theorem exists_isConway_laurent (K : Type) [Field K] : ∃ (E : Type) (_ : CommRing E) (φ : K[T;T⁻¹] →+* E) (s : Eˣ) (F : BraidClosure → E),
+/-- The Laurent polynomials in `q` over `ℤ` embed in a ring with a function that has the Conway skein relation for `z = q - q⁻¹`. -/
+theorem exists_isConway_laurent : ∃ (E : Type) (_ : CommRing E) (φ : ℤ[T;T⁻¹] →+* E) (s : Eˣ) (F : BraidClosure → E),
     Function.Injective φ ∧ IsConway s F ∧ (s : E) = φ (T 1) ∧ ((s⁻¹ : Eˣ) : E) = φ (T (-1)) ∧ ∀ n : ℤ, ((s ^ n : Eˣ) : E) = φ (T n) := by
-  set E := FractionRing K[T;T⁻¹]
-  set φ : K[T;T⁻¹] →+* E := algebraMap _ _ with hφ
+  set E := FractionRing ℤ[T;T⁻¹]
+  set φ : ℤ[T;T⁻¹] →+* E := algebraMap _ _ with hφ
   have hinj : Function.Injective φ := IsFractionRing.injective _ _
-  let q : K[T;T⁻¹]ˣ := ⟨T 1, T (-1), by rw [← T_add]; exact T_zero, by rw [← T_add]; exact T_zero⟩
-  have hq : ∀ n : ℤ, ((q ^ n : K[T;T⁻¹]ˣ) : K[T;T⁻¹]) = T n := by
-    have h1 : ∀ k : ℕ, ((q ^ k : K[T;T⁻¹]ˣ) : K[T;T⁻¹]) = T k := fun k => by
+  let q : ℤ[T;T⁻¹]ˣ := ⟨T 1, T (-1), by rw [← T_add]; exact T_zero, by rw [← T_add]; exact T_zero⟩
+  have hq : ∀ n : ℤ, ((q ^ n : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) = T n := by
+    have h1 : ∀ k : ℕ, ((q ^ k : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) = T k := fun k => by
       rw [Units.val_pow_eq_pow_val]; change (T 1) ^ k = _; rw [T_pow, mul_one]
-    have h2 : ∀ k : ℕ, ((q⁻¹ ^ k : K[T;T⁻¹]ˣ) : K[T;T⁻¹]) = T (-k) := fun k => by
+    have h2 : ∀ k : ℕ, ((q⁻¹ ^ k : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) = T (-k) := fun k => by
       rw [Units.val_pow_eq_pow_val]; change (T (-1)) ^ k = _; rw [T_pow, mul_neg_one]
     intro n
     obtain ⟨k, rfl | rfl⟩ := n.eq_nat_or_neg
     · rw [zpow_natCast, h1]
     · rw [zpow_neg, zpow_natCast, ← inv_pow, h2]
-  have hz : (T 1 - T (-1) : K[T;T⁻¹]) ≠ 0 := fun h0 => by
-    have h1 : (T 1 : K[T;T⁻¹]) 1 - (T (-1) : K[T;T⁻¹]) 1 = 0 := congrArg (fun f : ℤ →₀ K => f 1) h0
+  have hz : (T 1 - T (-1) : ℤ[T;T⁻¹]) ≠ 0 := fun h0 => by
+    have h1 : (T 1 : ℤ[T;T⁻¹]) 1 - (T (-1) : ℤ[T;T⁻¹]) 1 = 0 := congrArg (fun f : ℤ →₀ ℤ => f 1) h0
     rw [T_apply, T_apply, if_pos rfl, if_neg (by norm_num), sub_zero] at h1
     exact one_ne_zero h1
   set s : Eˣ := Units.map φ.toMonoidHom q with hs
@@ -216,24 +216,34 @@ theorem exists_isConway_laurent (K : Type) [Field K] : ∃ (E : Type) (_ : CommR
     rw [s1, s2, ← map_sub]; exact (map_ne_zero_iff φ hinj).2 hz
   exact ⟨E, inferInstance, φ, s, _, hinj, isConway_conway _ hzs, s1, s2, fun n => by rw [hs, ← map_zpow, ← hq]; rfl⟩
 
-/-- **The determinant of the colouring equations is the Conway polynomial**, up to a power of `q`. -/
-theorem colourDet_eq_eval {K : Type} [Field K] {v₀ : V} (h₀ : ∀ x, D.r v₀ ∉ D.hull x) {ε : X → Bool} {h : V → ℝ}
+/-- **The determinant of the colouring equations is the Conway polynomial**, up to a power of `q`, over every commutative ring. -/
+theorem colourDet_eq_eval {R : Type*} [CommRing R] {v₀ : V} (h₀ : ∀ x, D.r v₀ ∉ D.hull x) {ε : X → Bool} {h : V → ℝ}
     (hf : D.Fits Finset.univ ε h) {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : D.IsLift Finset.univ h L) {P : Polynomial ℤ}
-    (hP : HasConway.{0} ⟦L⟧ P) : ∃ m : ℤ, D.colourDet (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε =
-      T m * P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1)) := by
+    (hP : HasConway.{0} ⟦L⟧ P) : ∃ m : ℤ, D.colourDet (T 1 : R[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε =
+      T m * P.eval₂ (Int.castRingHom R[T;T⁻¹]) (T 1 - T (-1)) := by
   haveI : Nonempty V := ⟨v₀⟩
-  obtain ⟨E, _, φ, s, F, hinj, hF, s1, s2, h2⟩ := exists_isConway_laurent K
+  suffices h : ∃ m : ℤ, D.colourDet (T 1 : ℤ[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε =
+      T m * P.eval₂ (Int.castRingHom ℤ[T;T⁻¹]) (T 1 - T (-1)) by
+    obtain ⟨m, h⟩ := h
+    let ψ : ℤ[T;T⁻¹] →+* R[T;T⁻¹] := AddMonoidAlgebra.mapRangeRingHom ℤ (Int.castRingHom R)
+    have hT : ∀ n : ℤ, ψ (T n) = T n := fun n =>
+      (AddMonoidAlgebra.mapRangeRingHom_single _ n 1).trans (by rw [map_one]; rfl)
+    refine ⟨m, ?_⟩
+    have h1 := congrArg ψ h
+    rw [colourDet_map, map_mul, hT, hT, hT, Polynomial.hom_eval₂, map_sub, hT, hT] at h1
+    rw [h1]; congr 2; exact RingHom.ext_int _ _
+  obtain ⟨E, _, φ, s, F, hinj, hF, s1, s2, h2⟩ := exists_isConway_laurent
   have h1 := colourDet_eq (D := D) (isConwayState hF) h₀ Finset.univ ε
   simp only at h1
   rw [stateLink_type hf hL, hP E s _ hF, s1, s2, ← colourDet_map, ← map_sub] at h1
-  have h5 : P.eval₂ (Int.castRingHom E) (φ (T 1 - T (-1))) = φ (P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1))) := by
+  have h5 : P.eval₂ (Int.castRingHom E) (φ (T 1 - T (-1))) = φ (P.eval₂ (Int.castRingHom ℤ[T;T⁻¹]) (T 1 - T (-1))) := by
     rw [Polynomial.hom_eval₂]; congr 1; exact RingHom.ext_int _ _
   rw [h2, h2, h5, ← map_mul, ← map_mul] at h1
   have h3 := hinj h1
   refine ⟨D.descWrithe v₀ - stateWrithe Finset.univ ε, ?_⟩
-  have h4 : (T (-stateWrithe Finset.univ ε) : K[T;T⁻¹]) * T (stateWrithe Finset.univ ε) = 1 := by
+  have h4 : (T (-stateWrithe Finset.univ ε) : ℤ[T;T⁻¹]) * T (stateWrithe Finset.univ ε) = 1 := by
     rw [← T_add, neg_add_cancel, T_zero]
   rw [sub_eq_add_neg, T_add]
-  linear_combination (T (-stateWrithe Finset.univ ε) : K[T;T⁻¹]) * h3 - D.colourDet (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε * h4
+  linear_combination (T (-stateWrithe Finset.univ ε) : ℤ[T;T⁻¹]) * h3 - D.colourDet (T 1 : ℤ[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε * h4
 
 end QOU.MathlibExt.PL.GeomBraid

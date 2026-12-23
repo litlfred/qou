@@ -21,7 +21,6 @@ No `sorry`, no axiom, no empirical input.
 namespace QOU.MathlibExt.PL
 
 open Set MathlibExt.LinkDiagram
-open scoped Topology
 
 namespace SeifertSurface
 
@@ -94,7 +93,7 @@ include hS
 
 /-- **A strand crosses an interior edge**: near the crossing it has points inside of the triangle. -/
 lemma cross_enter {T T' : S.T} {k l : Fin 3} (h : S.Opp T T' k l) {f : Φ} {x : ℝ × ℝ} (hx : x ∈ S.ed T k)
-    (hf : x ∈ openSegment ℝ (C.t f) (C.h f)) {O : Set (ℝ × ℝ)} (hO : O ∈ 𝓝 x) :
+    (hf : x ∈ openSegment ℝ (C.t f) (C.h f)) {O : Set (ℝ × ℝ)} (hO : Around x O) :
     ∃ z ∈ O, z ∈ openSegment ℝ (C.t f) (C.h f) ∧ z ∈ S.Rg T := by
   have hxf := C.mem_ed_of_open hf
   have hne := C.ne_pair h f
@@ -136,32 +135,23 @@ lemma cross_enter {T T' : S.T} {k l : Fin 3} (h : S.Opp T T' k l) {f : Φ} {x : 
     have h3 : (s - C.β f) * a = 0 := by linear_combination C.β f * (-hx0) + s * e2
     exact (mul_eq_zero.1 h3).resolve_left (sub_ne_zero.2 hs)
   -- move along the strand
-  have hc : ∀ c : ℝ, Filter.Tendsto (fun s : ℝ => x + (s * c) • (C.h f - x)) (𝓝[>] 0) (𝓝 x) := fun c => by
-    have : Continuous fun s : ℝ => x + (s * c) • (C.h f - x) := by fun_prop
-    have h := this.tendsto 0
-    simp only [zero_mul, zero_smul, add_zero] at h
-    exact h.mono_left nhdsWithin_le_nhds
-  have hon : ∀ c : ℝ, ∀ᶠ s : ℝ in 𝓝[>] 0, x + (s * c) • (C.h f - x) ∈ openSegment ℝ (C.t f) (C.h f) := fun c => by
+  have hon : ∃ r > (0 : ℝ), ∀ s : ℝ, |s| < r → x + s • (C.h f - x) ∈ openSegment ℝ (C.t f) (C.h f) := by
     obtain ⟨a, b, ha, hb, hab, rfl⟩ := hf
-    have h1 : Filter.Tendsto (fun s : ℝ => s * c) (𝓝[>] 0) (𝓝 0) := by
-      have : Continuous fun s : ℝ => s * c := by fun_prop
-      have h := this.tendsto 0
-      rw [zero_mul] at h; exact h.mono_left nhdsWithin_le_nhds
-    have hb1 : b < 1 := by linarith
-    have hU : {r : ℝ | 0 < (1 - r) * a ∧ 0 < (1 - r) * b + r} ∈ 𝓝 (0 : ℝ) := by
-      refine IsOpen.mem_nhds ?_ ⟨by simpa using ha, by simpa using hb⟩
-      have o1 : IsOpen {r : ℝ | 0 < (1 - r) * a} := isOpen_lt continuous_const (by fun_prop)
-      have o2 : IsOpen {r : ℝ | 0 < (1 - r) * b + r} := isOpen_lt continuous_const (by fun_prop)
-      exact o1.inter o2
-    filter_upwards [h1.eventually hU] with s hs
-    exact ⟨_, _, hs.1, hs.2, by linear_combination (1 - s * c) * hab, by module⟩
-  have fin : ∀ c : ℝ, 0 < c * S.bary T (k + 2) (C.h f) → ∃ z ∈ O, z ∈ openSegment ℝ (C.t f) (C.h f) ∧ z ∈ S.Rg T := fun c hc0 => by
-    obtain ⟨s, h1, h2, h3, h4⟩ := (((hc c).eventually hO).and ((hon c).and (((hc c).eventually (hS.near_edge hx)).and self_mem_nhdsWithin))).exists
-    refine ⟨_, h1, h2, h3.2 ?_⟩
-    rw [hlin, mul_assoc]; exact mul_pos h4 hc0
+    refine ⟨b, hb, fun s hs => ?_⟩
+    obtain ⟨h1, h2⟩ := abs_lt.1 hs
+    exact ⟨(1 - s) * a, (1 - s) * b + s, mul_pos (by linarith) ha, by nlinarith, by linear_combination (1 - s) * hab, by module⟩
+  have fin : ∀ c : ℝ, |c| = 1 → 0 < c * S.bary T (k + 2) (C.h f) → ∃ z ∈ O, z ∈ openSegment ℝ (C.t f) (C.h f) ∧ z ∈ S.Rg T := by
+    intro c hc1 hc0
+    obtain ⟨r, hr, h1⟩ := (hO.inter (hS.near_edge hx)).exists_smul (C.h f - x)
+    obtain ⟨r', hr', h2⟩ := hon
+    have hm : 0 < min r r' := lt_min hr hr'
+    have hs : |min r r' / 2 * c| < min r r' := by rw [abs_mul, hc1, mul_one, abs_of_pos (by linarith)]; linarith
+    obtain ⟨h3, h4⟩ := h1 _ (hs.trans_le (min_le_left _ _))
+    refine ⟨_, h3, h2 _ (hs.trans_le (min_le_right _ _)), h4.2 ?_⟩
+    rw [hlin, mul_assoc]; exact mul_pos (by linarith) hc0
   rcases lt_or_gt_of_ne hd with h1 | h1
-  · exact fin (-1) (by linarith)
-  · exact fin 1 (by linarith)
+  · exact fin (-1) (by norm_num) (by linarith)
+  · exact fin 1 (by norm_num) (by linarith)
 
 /-- At an interior edge the strand is above the triangle if it is above the edge. -/
 lemma abv_cross {T T' : S.T} {k l : Fin 3} (h : S.Opp T T' k l) {f : Φ} {x : ℝ × ℝ} (hx : x ∈ S.ed T k)
@@ -239,7 +229,7 @@ lemma mid_und (x : X) : m (und D.a D.c ε x) = m (ovr D.a D.c ε x) := by
   exacts [H.mid.cross x, (H.mid.cross x).symm]
 
 /-- **Near a crossing** the triangles above a height between the two strands are quiet apart from the strand above. -/
-theorem cut (x : X) : ∃ (B : Finset S.T), ∃ O ∈ 𝓝 (m (ovr D.a D.c ε x)), ∀ p ∈ O, p ≠ m (ovr D.a D.c ε x) →
+theorem cut (x : X) : ∃ (B : Finset S.T), ∃ O, Around (m (ovr D.a D.c ε x)) O ∧ ∀ p ∈ O, p ≠ m (ovr D.a D.c ε x) →
     (∀ i, p ∈ openSegment ℝ (C.t (ovr D.a D.c ε x, i)) (C.h (ovr D.a D.c ε x, i)) → ∃ T₀ ∈ B, (C.sheets hS).Boundary p T₀ (ovr D.a D.c ε x, i) ∧
       ∀ T, T ∉ B → (C.sheets hS).Ev p (fun y => y ∉ S.Rg T) ∨ (C.abv (ovr D.a D.c ε x, i) T = true ∧ ∀ T' ∈ B, (C.sheets hS).Lt p T T')) ∧
     ((∀ i, p ∉ segment ℝ (C.t (ovr D.a D.c ε x, i)) (C.h (ovr D.a D.c ε x, i))) → (C.sheets hS).Quiet B p) := by
@@ -283,25 +273,25 @@ theorem cut (x : X) : ∃ (B : Finset S.T), ∃ O ∈ 𝓝 (m (ovr D.a D.c ε x)
       (openSegment_subset_segment ℝ _ _ hum) with h1 | h1 | h1
     exacts [C.ne_pair ho _ h1, C.ne_pair ho _ h1, hne h1]
   -- the neighbourhood
-  have N1 : ∀ᶠ p in 𝓝 c, ∀ f : W × Bool, c ∉ segment ℝ (C.t f) (C.h f) → p ∉ segment ℝ (C.t f) (C.h f) :=
-    Filter.eventually_all.2 fun f => by
+  have N1 : Around c {p | ∀ f : W × Bool, c ∉ segment ℝ (C.t f) (C.h f) → p ∉ segment ℝ (C.t f) (C.h f)} :=
+    Around.all fun f => by
       by_cases h : c ∈ segment ℝ (C.t f) (C.h f)
-      · exact Filter.Eventually.of_forall fun _ h' => absurd h h'
-      · exact ((isClosed_seg₂ _ _).isOpen_compl.eventually_mem h).mono fun _ h _ => h
-  have N2 : ∀ᶠ p in 𝓝 c, ∀ q : S.T × Fin 3, c ∉ segment ℝ (S.P (S.tri q.1 q.2)) (S.P (S.tri q.1 (q.2 + 1))) →
-      p ∉ segment ℝ (S.P (S.tri q.1 q.2)) (S.P (S.tri q.1 (q.2 + 1))) :=
-    Filter.eventually_all.2 fun q => by
+      · exact Around.univ.mono fun _ _ h' => absurd h h'
+      · exact (around_of_isOpen (isClosed_seg₂ _ _).isOpen_compl h).mono fun _ h _ => h
+  have N2 : Around c {p | ∀ q : S.T × Fin 3, c ∉ segment ℝ (S.P (S.tri q.1 q.2)) (S.P (S.tri q.1 (q.2 + 1))) →
+      p ∉ segment ℝ (S.P (S.tri q.1 q.2)) (S.P (S.tri q.1 (q.2 + 1)))} :=
+    Around.all fun q => by
       by_cases h : c ∈ segment ℝ (S.P (S.tri q.1 q.2)) (S.P (S.tri q.1 (q.2 + 1)))
-      · exact Filter.Eventually.of_forall fun _ h' => absurd h h'
-      · exact ((isClosed_seg₂ _ _).isOpen_compl.eventually_mem h).mono fun _ h _ => h
-  have N3 : ∀ᶠ p in 𝓝 c, p ≠ c → p ∉ (C.sheets hS).Z := by
-    have : ((C.sheets hS).Z \ {c})ᶜ ∈ 𝓝 c := ((C.sheets hS).hZ.subset diff_subset).isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl
-    filter_upwards [this] with p hp h1 h2 using hp ⟨h2, h1⟩
-  have N4 : ∀ᶠ p in 𝓝 c, ∀ T, (z₀ < S.ht T c → z₀ < S.ht T p) ∧ (S.ht T c < z₀ → S.ht T p < z₀) := Filter.eventually_all.2 fun T => by
+      · exact Around.univ.mono fun _ _ h' => absurd h h'
+      · exact (around_of_isOpen (isClosed_seg₂ _ _).isOpen_compl h).mono fun _ h _ => h
+  have N3 : Around c {p | p ≠ c → p ∉ (C.sheets hS).Z} := by
+    exact (around_of_isOpen ((C.sheets hS).hZ.subset (diff_subset (t := {c}))).isClosed.isOpen_compl fun h => h.2 rfl).mono
+      fun p hp h1 h2 => hp ⟨h2, h1⟩
+  have N4 : Around c {p | ∀ T, (z₀ < S.ht T c → z₀ < S.ht T p) ∧ (S.ht T c < z₀ → S.ht T p < z₀)} := Around.all fun T => by
     rcases lt_or_gt_of_ne (hz2 T) with h | h
-    · filter_upwards [(isOpen_lt (continuous_ht T) continuous_const).mem_nhds h] with p hp using ⟨fun h' => absurd h' h.not_gt, fun _ => hp⟩
-    · filter_upwards [(isOpen_lt continuous_const (continuous_ht T)).mem_nhds h] with p hp using ⟨fun _ => hp, fun h' => absurd h' h.not_gt⟩
-  refine ⟨Finset.univ.filter fun T => z₀ < S.ht T c, _, (N1.and (N2.and (N3.and N4))), ?_⟩
+    · exact (around_of_isOpen (isOpen_ht_lt' T z₀) h).mono fun p hp => ⟨fun h' => absurd h' h.not_gt, fun _ => hp⟩
+    · exact (around_of_isOpen (isOpen_ht_gt T z₀) h).mono fun p hp => ⟨fun _ => hp, fun h' => absurd h' h.not_gt⟩
+  refine ⟨Finset.univ.filter fun T => z₀ < S.ht T c, _, N1.inter (N2.inter (N3.inter N4)), ?_⟩
   rintro p ⟨n1, n2, n3, n4⟩ hpc
   have hpZ := n3 hpc
   have hpz := (sheets_Z hS hpZ).1

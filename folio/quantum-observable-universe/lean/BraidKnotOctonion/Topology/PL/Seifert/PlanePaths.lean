@@ -41,6 +41,49 @@ def Beside (σ : ℝ) (f : Φ) (p : ℝ × ℝ) : Prop := p ∈ U ∧ 0 < σ * s
 
 variable {t h Ab U}
 
+/-- `O` contains a disc about `x`. -/
+abbrev Around (x : ℝ × ℝ) (O : Set (ℝ × ℝ)) : Prop := ∃ r > (0 : ℝ), Metric.ball x r ⊆ O
+
+section Around
+
+variable {x : ℝ × ℝ} {O O' : Set (ℝ × ℝ)}
+
+omit [Finite Φ]
+
+lemma Around.univ : Around x Set.univ := ⟨1, one_pos, subset_univ _⟩
+
+lemma Around.ball (x : ℝ × ℝ) {r : ℝ} (hr : 0 < r) : Around x (Metric.ball x r) := ⟨r, hr, subset_rfl⟩
+
+lemma Around.mem (h : Around x O) : x ∈ O := let ⟨_, hr, h⟩ := h; h (Metric.mem_ball_self hr)
+
+lemma Around.mono (h : Around x O) (h' : ∀ y ∈ O, y ∈ O') : Around x O' := let ⟨r, hr, h⟩ := h; ⟨r, hr, fun y hy => h' y (h hy)⟩
+
+lemma Around.inter (h : Around x O) (h' : Around x O') : Around x (O ∩ O') := by
+  obtain ⟨r, hr, h⟩ := h
+  obtain ⟨r', hr', h'⟩ := h'
+  exact ⟨min r r', lt_min hr hr', fun y hy =>
+    ⟨h (Metric.ball_subset_ball (min_le_left _ _) hy), h' (Metric.ball_subset_ball (min_le_right _ _) hy)⟩⟩
+
+lemma Around.all {τ : Type*} [Finite τ] {O : τ → Set (ℝ × ℝ)} (h : ∀ T, Around x (O T)) : Around x {y | ∀ T, y ∈ O T} :=
+  Metric.mem_nhds_iff.1 (Filter.eventually_all.2 fun T => Metric.mem_nhds_iff.2 (h T))
+
+/-- Small steps in one direction stay in the set. -/
+lemma Around.exists_smul (h : Around x O) (v : ℝ × ℝ) : ∃ r > (0 : ℝ), ∀ s : ℝ, |s| < r → x + s • v ∈ O := by
+  obtain ⟨r, hr, h⟩ := h
+  have hv : 0 < ‖v‖ + 1 := by positivity
+  refine ⟨r / (‖v‖ + 1), div_pos hr hv, fun s hs => h ?_⟩
+  rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs]
+  have h1 := (lt_div_iff₀ hv).1 hs
+  nlinarith [abs_nonneg s]
+
+lemma around_of_isOpen (h : IsOpen O) (hx : x ∈ O) : Around x O := Metric.isOpen_iff.1 h x hx
+
+/-- Each disc about a point of the closure meets the set. -/
+lemma Around.meets {s : Set (ℝ × ℝ)} (hx : x ∈ closure s) (h : Around x O) : (O ∩ s).Nonempty :=
+  mem_closure_iff_nhds.1 hx _ (Metric.mem_nhds_iff.2 h)
+
+end Around
+
 omit [Finite Φ] in
 lemma Beside.mono {σ : ℝ} {f : Φ} {p : ℝ × ℝ} (H : Beside t h Ab U σ f p) {Ab' : Set Φ} {U' : Set (ℝ × ℝ)} (hU : U ⊆ U') (hA : Ab' ⊆ Ab) :
     Beside t h Ab' U' σ f p := by
@@ -54,19 +97,23 @@ lemma side_smul_add (a b x v : ℝ × ℝ) (r : ℝ) :
 lemma isClosed_seg₂ (a b : ℝ × ℝ) : IsClosed (segment ℝ a b) := by
   rw [segment_eq_image]; exact (isCompact_Icc.image (by fun_prop)).isClosed
 
-lemma isCompact_seg₂ (a b : ℝ × ℝ) : IsCompact (segment ℝ a b) := by
-  rw [segment_eq_image]; exact isCompact_Icc.image (by fun_prop)
-
-/-- A compact set away from the other edges has a margin. -/
-lemma exists_margin (Ab' : Set Φ) {C : Set (ℝ × ℝ)} (hC : IsCompact C) (hd : ∀ g ∈ Ab', Disjoint C (segment ℝ (t g) (h g))) :
-    ∃ δ > 0, ∀ x ∈ C, ∀ y, dist y x < δ → ∀ g ∈ Ab', y ∉ segment ℝ (t g) (h g) := by
+/-- A segment away from the other edges has a margin. -/
+lemma exists_margin (Ab' : Set Φ) (a b : ℝ × ℝ) (hd : ∀ g ∈ Ab', Disjoint (segment ℝ a b) (segment ℝ (t g) (h g))) :
+    ∃ δ > 0, ∀ x ∈ segment ℝ a b, ∀ y, dist y x < δ → ∀ g ∈ Ab', y ∉ segment ℝ (t g) (h g) := by
   have hcl : IsClosed (⋃ g ∈ Ab', segment ℝ (t g) (h g)) := (toFinite Ab').isClosed_biUnion fun g _ => isClosed_seg₂ _ _
-  have hdis : Disjoint C (⋃ g ∈ Ab', segment ℝ (t g) (h g)) := by
+  have hdis : Disjoint (segment ℝ a b) (⋃ g ∈ Ab', segment ℝ (t g) (h g)) := by
     rw [disjoint_iUnion₂_right]; exact hd
-  obtain ⟨δ, hδ, hth⟩ := hdis.exists_thickenings hC hcl
+  obtain ⟨δ, hδ, hth⟩ := hdis.exists_thickenings (by rw [segment_eq_image]; exact isCompact_Icc.image (by fun_prop)) hcl
   refine ⟨δ, hδ, fun x hx y hy g hg hmem => ?_⟩
   exact Set.disjoint_left.1 hth (Metric.mem_thickening_iff.2 ⟨x, hx, hy⟩)
     (Metric.self_subset_thickening hδ _ (mem_iUnion₂.2 ⟨g, hg, hmem⟩))
+
+/-- A point away from the other edges has a margin. -/
+lemma exists_margin_point (Ab' : Set Φ) {x : ℝ × ℝ} (hd : ∀ g ∈ Ab', x ∉ segment ℝ (t g) (h g)) :
+    ∃ δ > 0, ∀ y, dist y x < δ → ∀ g ∈ Ab', y ∉ segment ℝ (t g) (h g) := by
+  obtain ⟨δ, h1, h2⟩ := exists_margin (t := t) (h := h) Ab' x x fun g hg => by
+    rw [segment_same]; exact Set.disjoint_singleton_left.2 (hd g hg)
+  exact ⟨δ, h1, h2 x (left_mem_segment ℝ _ _)⟩
 
 lemma side_pos_of_segment {σ : ℝ} {a b x y z : ℝ × ℝ} (hx : 0 < σ * side a b x) (hy : 0 < σ * side a b y)
     (h : z ∈ segment ℝ x y) : 0 < σ * side a b z := by
@@ -88,7 +135,7 @@ theorem eq_of_beside {M : Type*} (Q : ℝ × ℝ → M) (hU : Convex ℝ U)
   obtain ⟨hpU, hps, z, hz, hzU, hzp⟩ := hp
   obtain ⟨hpU', hps', z', hz', hzU', hzp'⟩ := hp'
   have hsub : segment ℝ z z' ⊆ openSegment ℝ (t f) (h f) := (convex_openSegment _ _).segment_subset hz hz'
-  obtain ⟨δ, hδ, hmar⟩ := exists_margin (t := t) (h := h) (Ab ∩ {g | g ≠ f}) (isCompact_seg₂ z z')
+  obtain ⟨δ, hδ, hmar⟩ := exists_margin (t := t) (h := h) (Ab ∩ {g | g ≠ f}) z z'
     fun g hg => (hf g hg.1 hg.2).mono_left hsub
   set B := ‖p - z‖ + ‖p' - z'‖ + 1 with hB
   have hB0 : 0 < B := by positivity
@@ -141,15 +188,15 @@ theorem eq_of_beside {M : Type*} (Q : ℝ × ℝ → M) (hU : Convex ℝ U)
         nlinarith
 
 /-- **The point `c + e • α + e • β`** lies beside an edge from which the direction `α` runs, for all small `e`. -/
-lemma beside_of_small {f : Φ} {c α β : ℝ × ℝ} {σ : ℝ} (hU : U ∈ nhds c) (hσ : 0 < σ * (side (t f) (h f) (c + β) - side (t f) (h f) c))
+lemma beside_of_small {f : Φ} {c α β : ℝ × ℝ} {σ : ℝ} (hU : Around c U) (hσ : 0 < σ * (side (t f) (h f) (c + β) - side (t f) (h f) c))
     (hα : ∃ e₀ > (0 : ℝ), ∀ e : ℝ, 0 < e → e < e₀ → c + e • α ∈ openSegment ℝ (t f) (h f))
     (hg : ∀ g ∈ Ab, g ≠ f → c ∉ segment ℝ (t g) (h g) ∨
       ∀ e > (0 : ℝ), ∀ s ∈ Icc (0 : ℝ) 1, c + e • α + (s * e) • β ∉ segment ℝ (t g) (h g)) :
     ∃ e₀ > (0 : ℝ), ∀ e : ℝ, 0 < e → e < e₀ → Beside t h Ab U σ f (c + e • α + e • β) := by
   obtain ⟨e₁, h1, hin⟩ := hα
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.1 hU
-  obtain ⟨δ, hδ, hmar⟩ := exists_margin (t := t) (h := h) (Ab ∩ {g | c ∉ segment ℝ (t g) (h g)}) (isCompact_singleton (x := c))
-    fun g hg => Set.disjoint_singleton_left.2 hg.2
+  obtain ⟨r, hr, hball⟩ := hU
+  obtain ⟨δ, hδ, hmar⟩ := exists_margin_point (t := t) (h := h) (Ab ∩ {g | c ∉ segment ℝ (t g) (h g)})
+    fun g hg => hg.2
   set B := ‖α‖ + ‖β‖ + 1 with hB
   have hB0 : 0 < B := by positivity
   refine ⟨min e₁ (min r δ / B), lt_min h1 (div_pos (lt_min hr hδ) hB0), fun e he0 he => ?_⟩
@@ -182,7 +229,7 @@ lemma beside_of_small {f : Φ} {c α β : ℝ × ℝ} {σ : ℝ} (hU : U ∈ nhd
     rw [ex] at hx'
     by_cases hc : c ∈ segment ℝ (t g) (h g)
     · exact ((hg g hg' hgf).resolve_left (not_not.2 hc)) e he0 s hsI hx'
-    · exact hmar c rfl _ ((near s hsI).trans_le (min_le_right _ _)) g ⟨hg', hc⟩ hx'
+    · exact hmar _ ((near s hsI).trans_le (min_le_right _ _)) g ⟨hg', hc⟩ hx'
 
 /-! ## Corners and crossings -/
 
@@ -236,7 +283,7 @@ private lemma det2_self (u : ℝ × ℝ) : det2 u u = 0 := by unfold det2; ring
 private lemma det2_swap (u v : ℝ × ℝ) : det2 u v = -det2 v u := by unfold det2; ring
 
 /-- One of the two halves of the statement about corners. -/
-lemma beside_corner_half {f g : Φ} {c α γ n : ℝ × ℝ} {s s' σ : ℝ} (hf : Ray t h f c α s) (hg : Ray t h g c γ s') (hU : U ∈ nhds c)
+lemma beside_corner_half {f g : Φ} {c α γ n : ℝ × ℝ} {s s' σ : ℝ} (hf : Ray t h f c α s) (hg : Ray t h g c γ s') (hU : Around c U)
     (h1 : 0 < σ * (s * det2 α n)) (h2 : 0 < σ * (-s * det2 γ n))
     (ho : ∀ k ∈ Ab, k ≠ f → k ≠ g → c ∉ segment ℝ (t k) (h k)) :
     ∃ e₀ > (0 : ℝ), ∀ e : ℝ, 0 < e → e < e₀ → Beside t h Ab U σ f (c + e • n) := by
@@ -269,7 +316,7 @@ lemma beside_corner_half {f g : Φ} {c α γ n : ℝ × ℝ} {s s' σ : ℝ} (hf
     · exact Or.inl (ho k hk hkf hkg)
 
 /-- **Two points beside both edges at a corner**, where `f` arrives and `g` leaves. -/
-theorem exists_beside_corner {f g : Φ} {c α γ : ℝ × ℝ} (hf : Ray t h f c α (-1)) (hg : Ray t h g c γ 1) (hU : U ∈ nhds c)
+theorem exists_beside_corner {f g : Φ} {c α γ : ℝ × ℝ} (hf : Ray t h f c α (-1)) (hg : Ray t h g c γ 1) (hU : Around c U)
     (hne : α ≠ 0) (hαγ : ∀ l : ℝ, 0 ≤ l → γ ≠ l • α)
     (ho : ∀ k ∈ Ab, k ≠ f → k ≠ g → c ∉ segment ℝ (t k) (h k)) :
     ∃ p q, Beside t h Ab U 1 f p ∧ Beside t h Ab U 1 g p ∧ Beside t h Ab U (-1) f q ∧ Beside t h Ab U (-1) g q := by
@@ -319,7 +366,7 @@ theorem exists_beside_corner {f g : Φ} {c α γ : ℝ × ℝ} (hf : Ray t h f c
     A' e he0 (h4.trans_le (min_le_left _ _)), B' e he0 (h4.trans_le (min_le_right _ _))⟩
 
 /-- **The corner between two rays at a crossing** lies beside both. -/
-theorem beside_cross {f : Φ} {c α γ : ℝ × ℝ} {s : ℝ} (hf : Ray t h f c α s) (hU : U ∈ nhds c)
+theorem beside_cross {f : Φ} {c α γ : ℝ × ℝ} {s : ℝ} (hf : Ray t h f c α s) (hU : Around c U)
     (hαγ : det2 α γ ≠ 0) (hs : s = 1 ∨ s = -1) {σ : ℝ} (hσ : σ = s * det2 α γ)
     (ho : ∀ k ∈ Ab, k ≠ f → c ∈ segment ℝ (t k) (h k) → ∃ s₁, Ray t h k c (-α) s₁ ∨ Ray t h k c γ s₁ ∨ Ray t h k c (-γ) s₁) :
     ∃ e₀ > (0 : ℝ), ∀ e : ℝ, 0 < e → e < e₀ → Beside t h Ab U σ f (c + e • (α + γ)) := by
@@ -359,7 +406,7 @@ theorem beside_cross {f : Φ} {c α γ : ℝ × ℝ} {s : ℝ} (hf : Ray t h f c
 /-! ## Functions that are constant near almost every point -/
 
 /-- `Q` has the value `m` at the points of `W` near `x`. -/
-def Near {M : Type*} (Q : ℝ × ℝ → M) (W : Set (ℝ × ℝ)) (x : ℝ × ℝ) (m : M) : Prop := ∀ᶠ y in nhds x, y ∈ W → Q y = m
+def Near {M : Type*} (Q : ℝ × ℝ → M) (W : Set (ℝ × ℝ)) (x : ℝ × ℝ) (m : M) : Prop := Around x {y | y ∈ W → Q y = m}
 
 /-- `W` contains the complement of finitely many lines. -/
 def OffLines (W : Set (ℝ × ℝ)) : Prop :=
@@ -401,25 +448,34 @@ section Near
 variable {M : Type*} {Q : ℝ × ℝ → M} {W : Set (ℝ × ℝ)}
 
 lemma OffLines.exists_mem (hW : OffLines W) {s : Set ((ℝ × ℝ) × (ℝ × ℝ))} (hs : s.Finite) (h : ∀ l ∈ s, l.1 ≠ l.2)
-    {x : ℝ × ℝ} {O : Set (ℝ × ℝ)} (hO : O ∈ nhds x) : ∃ p ∈ O, p ∈ W ∧ ∀ l ∈ s, side l.1 l.2 p ≠ 0 := by
+    {x : ℝ × ℝ} {O : Set (ℝ × ℝ)} (hO : Around x O) : ∃ p ∈ O, p ∈ W ∧ ∀ l ∈ s, side l.1 l.2 p ≠ 0 := by
   obtain ⟨s', h1, h2, h3⟩ := hW
-  obtain ⟨O', k1, k2, k3⟩ := mem_nhds_iff.1 hO
+  obtain ⟨O', k1, k2, k3⟩ := mem_nhds_iff.1 (Metric.mem_nhds_iff.2 hO)
   obtain ⟨p, hp, hp'⟩ := exists_off (hs.union h1) (by rintro l (hl | hl); exacts [h l hl, h2 l hl]) k2 ⟨x, k3⟩
   exact ⟨p, k1 hp, h3 p fun l hl => hp' l (Or.inr hl), fun l hl => hp' l (Or.inl hl)⟩
 
-lemma OffLines.exists_near (hW : OffLines W) {x : ℝ × ℝ} {O : Set (ℝ × ℝ)} (hO : O ∈ nhds x) : ∃ p ∈ O, p ∈ W := by
+lemma OffLines.exists_near (hW : OffLines W) {x : ℝ × ℝ} {O : Set (ℝ × ℝ)} (hO : Around x O) : ∃ p ∈ O, p ∈ W := by
   obtain ⟨p, h1, h2, -⟩ := hW.exists_mem finite_empty (fun l hl => hl.elim) hO
   exact ⟨p, h1, h2⟩
 
+lemma isOpen_near (n : M) : IsOpen {z | Near Q W z n} := by
+  have e : {z | Near Q W z n} = interior {y | y ∈ W → Q y = n} := by
+    ext z; exact Metric.mem_nhds_iff.symm.trans mem_interior_iff_mem_nhds.symm
+  rw [e]; exact isOpen_interior
+
+lemma Near.self {x : ℝ × ℝ} {m : M} (h : Near Q W x m) (hx : x ∈ W) : Q x = m := by
+  obtain ⟨r, hr, h⟩ := h
+  exact h (Metric.mem_ball_self hr) hx
+
 lemma Near.unique (hW : OffLines W) {x : ℝ × ℝ} {m m' : M} (h : Near Q W x m) (h' : Near Q W x m') : m = m' := by
-  obtain ⟨p, h1, h2⟩ := hW.exists_near (h.and h')
+  obtain ⟨p, h1, h2⟩ := hW.exists_near (h.inter h')
   exact (h1.1 h2).symm.trans (h1.2 h2)
 
 /-- On a connected set there is only one value. -/
 lemma Near.eq_of_isPreconnected (hW : OffLines W) {s : Set (ℝ × ℝ)} (hs : IsPreconnected s) (h : ∀ x ∈ s, ∃ m, Near Q W x m)
     {x y : ℝ × ℝ} (hx : x ∈ s) (hy : y ∈ s) {m m' : M} (h1 : Near Q W x m) (h2 : Near Q W y m') : m = m' := by
   by_contra hne
-  have o1 : ∀ n, IsOpen {z | Near Q W z n} := fun n => isOpen_setOf_eventually_nhds
+  have o1 : ∀ n, IsOpen {z | Near Q W z n} := isOpen_near
   have o2 : IsOpen {z | ∃ n, n ≠ m ∧ Near Q W z n} := by
     have : {z | ∃ n, n ≠ m ∧ Near Q W z n} = ⋃ n, ⋃ _ : n ≠ m, {z | Near Q W z n} := by ext z; simp
     rw [this]; exact isOpen_iUnion fun n => isOpen_iUnion fun _ => o1 n
@@ -441,11 +497,11 @@ theorem near_const (hW : OffLines W) {Z : Set (ℝ × ℝ)} (hZ : Z.Finite) (hZW
     Q p = Q q := by
   obtain ⟨m, hm⟩ := h p hp fun hz => hZW p hz hpW
   obtain ⟨m', hm'⟩ := h q hq fun hz => hZW q hz hqW
-  have e1 : Q p = m := (Filter.Eventually.self_of_nhds hm) hpW
-  have e2 : Q q = m' := (Filter.Eventually.self_of_nhds hm') hqW
-  have o1 : IsOpen {z | Near Q W z m} := isOpen_setOf_eventually_nhds
+  have e1 : Q p = m := hm.self hpW
+  have e2 : Q q = m' := hm'.self hqW
+  have o1 : IsOpen {z | Near Q W z m} := isOpen_near m
   obtain ⟨p', ⟨k1, k2⟩, -, k4⟩ := hW.exists_mem (hZ.image fun z => (q, z))
-    (by rintro _ ⟨z, hz, rfl⟩ (e : q = z); exact hZW z hz (e ▸ hqW)) (Filter.inter_mem (o1.mem_nhds hm) (hO.mem_nhds hp))
+    (by rintro _ ⟨z, hz, rfl⟩ (e : q = z); exact hZW z hz (e ▸ hqW)) (Metric.isOpen_iff.1 (o1.inter hO) p ⟨hm, hp⟩)
   rw [e1, e2]
   refine Near.eq_of_isPreconnected hW (convex_segment p' q).isPreconnected (fun x hx => h x (hU.segment_subset k2 hq hx) fun hz =>
     k4 _ ⟨x, hz, rfl⟩ (mem_line hx)) (left_mem_segment ℝ _ _) (right_mem_segment ℝ _ _) k1 hm'
@@ -460,13 +516,13 @@ theorem exists_extension [Nonempty M] (hW : OffLines W) {Z : Set (ℝ × ℝ)} (
   have key : ∀ p, p ∈ U → (∀ g ∈ Ab, p ∉ segment ℝ (t g) (h g)) → ∃ m, Near Q W p m := by
     intro p hp hg
     obtain ⟨r, hr, hb⟩ := Metric.isOpen_iff.1 (hO.sdiff hcl) p ⟨hp, by simpa using hg⟩
-    obtain ⟨p', h1, h2⟩ := hW.exists_near (Metric.ball_mem_nhds p hr)
-    refine ⟨Q p', Filter.mem_of_superset (Metric.ball_mem_nhds p hr) fun y hy hyW => ?_⟩
+    obtain ⟨p', h1, h2⟩ := hW.exists_near ⟨r, hr, subset_rfl⟩
+    refine ⟨Q p', r, hr, fun y hy hyW => ?_⟩
     refine near_const hW hZ hZW (convex_ball p r) (fun x hx hxZ => H x (hb hx).1 hxZ fun g hg hgx => (hb hx).2 ?_)
       Metric.isOpen_ball hy h1 hyW h2
     exact mem_iUnion₂.2 ⟨g, hg, hgx⟩
   choose! R hR using key
-  refine ⟨R, fun p hp hpW hg => ((Filter.Eventually.self_of_nhds (hR p hp hg)) hpW).symm, hR, fun p hp q hq hf => ?_⟩
+  refine ⟨R, fun p hp hpW hg => ((hR p hp hg).self hpW).symm, hR, fun p hp q hq hf => ?_⟩
   have hx : ∀ x ∈ segment ℝ p q, Near Q W x (R x) := fun x hx =>
     hR x (hU.segment_subset hp hq hx) fun g hg => Set.disjoint_left.1 (hf g hg) hx
   exact Near.eq_of_isPreconnected hW (convex_segment p q).isPreconnected (fun x h' => ⟨_, hx x h'⟩) (left_mem_segment ℝ _ _)
