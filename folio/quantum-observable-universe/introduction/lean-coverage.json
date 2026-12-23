@@ -1,12 +1,12 @@
 {
   "paper": "quantum-observable-universe",
-  "total_blocks": 5223,
+  "total_blocks": 5224,
   "by_kind": {
     "prose": 640,
-    "proof": 973,
-    "proposition": 873,
+    "proof": 974,
+    "proposition": 874,
     "remark": 1648,
-    "conjecture": 361,
+    "conjecture": 360,
     "theorem": 142,
     "example": 113,
     "definition": 355,
@@ -16,23 +16,23 @@
     "diagram": 10
   },
   "provable": {
-    "total": 1100,
-    "with_lean_field": 1095,
-    "with_lean_file": 1085,
-    "sorry_free": 1085,
+    "total": 1101,
+    "with_lean_field": 1096,
+    "with_lean_file": 1086,
+    "sorry_free": 1086,
     "percent_sorry_free": 98.6
   },
   "conjectures": {
-    "total": 361,
+    "total": 360,
     "external": 9,
-    "qou_original": 352,
-    "primary": 192,
+    "qou_original": 351,
+    "primary": 191,
     "dependent": 160,
-    "primary_class_axiomatized": 112,
-    "percent_primary_class_axiomatized": 58.3,
-    "class_axiomatized": 233,
-    "percent_class_axiomatized": 64.5,
-    "with_lean_file": 309
+    "primary_class_axiomatized": 111,
+    "percent_primary_class_axiomatized": 58.1,
+    "class_axiomatized": 232,
+    "percent_class_axiomatized": 64.4,
+    "with_lean_file": 308
   },
   "definitions": {
     "total": 355,
