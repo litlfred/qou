@@ -25,8 +25,6 @@ Everything is over a commutative ring `K` with a unit `A`. The source takes `K =
 fraction and so makes sense over every `K`. (The extracted text reads `R'_n = R_n/[n]!`. With that reading the
 formula fails at `n = 1`, and so does Proposition 6.2 of the source; the power of `a - a⁻¹` belongs to `R'_n`.)
 
-Cited result: 1172-3#proposition:7.1
-
 -- Ref: [habiro2000] K. Habiro, On the colored Jones polynomials of some simple links, RIMS Kôkyûroku 1172
 --   (2000) 34–43, §§2, 4, 5 and Prop. 7.1 (p. 41).
 -/
