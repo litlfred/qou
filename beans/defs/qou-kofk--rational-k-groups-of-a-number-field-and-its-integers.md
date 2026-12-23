@@ -62,3 +62,7 @@ On `claude/project-thread-7txkb2` (head after merge of main bd42d0a383; no PR ye
 - General form, `LatticeFamily.rationalK_bijective_of_commensurable` (MathlibExt/LatticeCongruence.lean): any Dedekind domain with finite residue fields and its fraction ring.
 - Route as proved: induction over primes inside the groups Γ₀(S, D) of lattice data (LatticeFamily*, the orbit argument at one prime), the directed union over finite S (`LatticeFamily.bijective_univ`), the determinant step h ↦ diag(h, det h⁻¹) on primitive classes (GLTower, AbelianPrimitives), GL_N(R) as the lattice-preserving group (DedekindGL), commensurability of the groups of standard data with GL_N(R) through congruence subgroups (LatticeCongruence), transport FractionRing (𝓞 F) ≅ F (RationalKNumberField).
 - Remaining for "Done when": the de Rham theorem on main, then discharge the hypothesis.
+
+## 2026-12-23 update: general form, all merge checks clean
+
+Moved the corollary to `MathlibExt/RationalKFractionField.lean` (namespace `FractionFieldK`), head ef5e7d6c3f38: for a Dedekind domain R that is a finite free ℤ-module and any fraction field K of R, `nonempty_rationalK_equiv : Nonempty (RationalK K m ≃ₗ[ℚ] RationalK R m)` for m ≥ 2, from `ArithmeticStability R K` alone. Number fields: R := 𝓞 F, K := F (instances resolve). Strangler ratchet clean (the Transcendental crossing is gone). Remaining: discharge `ArithmeticStability` from the de Rham thread's theorem once its files reach main; owner card for the PR.
