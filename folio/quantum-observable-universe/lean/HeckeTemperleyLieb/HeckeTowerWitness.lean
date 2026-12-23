@@ -56,7 +56,7 @@ quadratic that `HeckeRankTwoMarkov.ocneanuTrace_mul_defect` identifies. For
 
 🛑 **This trace is NOT the Ocneanu trace of `H_∞(q)`, and is not faithful.** It
 factors through a rank-2 commutative quotient, so it cannot separate elements of
-the tower. Non-faithfulness is a theorem, not prose: at `h = q - q⁻¹`, generic
+the tower. Non-faithfulness is a theorem, not prose: at `h = q - q⁻¹`, any
 `q`, `HeckeTowerNotFaithful.not_isFaithful_heckeTowerMarkovTrace` (witness
 `σ₀ - σ₁`, every admissible `z`). There is no faithful Markov trace on `H_∞(q)`
 at convention D to aim for either: the genuine Ocneanu trace on the colimit has

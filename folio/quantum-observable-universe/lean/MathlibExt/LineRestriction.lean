@@ -141,7 +141,7 @@ Note the quantifiers: the *direction* `c` is arbitrary — only the base point h
 chosen.  That is because the constant term of the restriction is `P(a)`, so any `a` off the
 zero set of `P` already works, and `MvPolynomial.funext` supplies one over an infinite
 field. -/
-theorem exists_lineRestrict_ne_zero {K : Type*} [Field K] [Infinite K]
+theorem exists_lineRestrict_ne_zero {K : Type*} [CommRing K] [IsDomain K] [Infinite K]
     {P : MvPolynomial σ K} (hP : P ≠ 0) (c : σ → K) :
     ∃ a : σ → K, lineRestrict a c P ≠ 0 := by
   by_contra hcon

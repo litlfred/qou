@@ -118,7 +118,7 @@ open QOU.BraidKnot.MuPCarrierOrderWindow
 /-- On `1 < q` the substrate is positive: `ℏ_q = 1 − q⁻¹ > 0`. -/
 theorem hbarGen_pos (q : ℝ) (hq : 1 < q) : (0 : ℝ) < MuPCarrier.hbarQ q := by
   have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  unfold MuPCarrier.hbarQ
+  rw [MuPCarrier.hbarQ, Ring.inverse_eq_inv']
   linarith
 
 /-- **Selection rule, both halves.** Over `ℝ` with `1 < q`, the monomial
@@ -136,7 +136,7 @@ theorem bar_even_monomial_iff (q : ℝ) (hq : 1 < q) (k m : ℕ) :
   have hh : (0 : ℝ) < MuPCarrier.hbarQ q := hbarGen_pos q hq
   constructor
   · intro h
-    rw [hbarGen_bar q hq0, mul_pow] at h
+    rw [← Ring.inverse_eq_inv', hbarGen_bar q hq0.isUnit, mul_pow, Ring.inverse_eq_inv'] at h
     -- `h : (-q) ^ k * hbarGen q ^ k * q⁻¹ ^ m = hbarGen q ^ k * q ^ m`
     have h2 : (-q) ^ k * q⁻¹ ^ m * MuPCarrier.hbarQ q ^ k = q ^ m * MuPCarrier.hbarQ q ^ k := by
       linear_combination h
@@ -154,7 +154,7 @@ theorem bar_even_monomial_iff (q : ℝ) (hq : 1 < q) (k m : ℕ) :
       exact h6
     exact pow_right_injective₀ hpos hq.ne' h5
   · rintro rfl
-    exact hbarGen_monomial_bar_even q hq0 m
+    simpa only [Ring.inverse_eq_inv'] using hbarGen_monomial_bar_even q hq0.isUnit m
 
 /-! ## 2. `w` on the pin window, in exact rationals
 
@@ -171,7 +171,7 @@ theorem wGen_lower_bound (q : ℝ)
   have hinv : (100 : ℝ) / 111 ≤ q⁻¹ := by
     rw [inv_eq_one_div, le_div_iff₀ hqpos]
     linarith
-  unfold wGen
+  rw [wGen, Ring.inverse_eq_inv']
   linarith
 
 /-- `w ≤ 0.011` on the window: `q ≤ 1.11` and `q⁻¹ ≤ 10000/11099` give
@@ -183,7 +183,7 @@ theorem wGen_upper_bound (q : ℝ)
   have hinv : q⁻¹ ≤ (10000 : ℝ) / 11099 := by
     rw [inv_eq_one_div, div_le_iff₀ hqpos]
     linarith
-  unfold wGen
+  rw [wGen, Ring.inverse_eq_inv']
   linarith
 
 /-! ## 3. The `w`-tower admits no order with a small-height coefficient -/
@@ -248,7 +248,7 @@ theorem no_bar_even_small_height_monomial (q c t : ℝ) (k m : ℕ)
     exact this.ne'
   have hk : k = 2 * m := (bar_even_monomial_iff q hq k m).mp hbar
   subst hk
-  rw [hbarGen_pow_two_mul_eq_wGen_pow q hq0' m]
+  rw [hbarGen_pow_two_mul_eq_wGen_pow q hq0'.isUnit m]
   exact no_small_height_w_monomial q c t m hq0 hq1 hc0 hc1 htlo hthi
 
 /-- The capstone against the **production** substrate `hbarQ` (from
