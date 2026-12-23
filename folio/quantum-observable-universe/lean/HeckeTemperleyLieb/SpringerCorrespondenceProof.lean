@@ -30,7 +30,8 @@ strict partial flags. Neither mentions a Specht module, a dominance order, irred
   counts; the other properties of `SpringerData` are not used;
 * `springerThm21_of_pointCounts`: all four clauses of Springer's theorem;
 * `dim_eq_nStat`: `d_x = n(μ)` for `x ∈ O_μ`;
-* `exists_pointCounts`: such data exist, so the theorem is not vacuous.
+* `exists_topCounts`, `exists_pointCounts` (`SpringerDataExists`): such data exist, over every such
+  coefficient ring, so the theorems are not vacuous.
 
 -- Ref: [borho1983partial] W. Borho, R. MacPherson, *Partial resolutions of nilpotent varieties*.
 -/

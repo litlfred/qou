@@ -632,6 +632,15 @@ theorem iso_specht_of_signVec_ring (hR : IsUnit (n.factorial : R))
 instance spechtSubmodule_free (μ : YoungDiagram) : Module.Free R (SpechtSubmodule (k := R) μ) :=
   Module.Free.of_basis SpechtCharFreeStandardBasis.standardBasis_charFree
 
+/-- The order of the column stabiliser divides `n!`. -/
+lemma isUnit_card_colStab (hR : IsUnit (n.factorial : R)) {μ : YoungDiagram} (hμ : nOf μ = n)
+    (t : Tableau μ) : IsUnit (Fintype.card (colStab t) : R) := by
+  refine isUnit_of_dvd_unit (Nat.cast_dvd_cast ?_) hR
+  have := Subgroup.card_subgroup_dvd_card (colStab t)
+  rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_perm,
+    Fintype.card_fin] at this
+  exact this.trans (dvd_of_eq (congrArg Nat.factorial hμ))
+
 /-- An equivariant isomorphism `S^μ ≅ S^ν` forces `μ ⊵ ν`. -/
 lemma dom_of_iso [Nontrivial R] (hR : IsUnit (n.factorial : R)) {μ ν : YoungDiagram}
     (hμ : nOf μ = n) (hν : nOf ν = n)
@@ -639,12 +648,7 @@ lemma dom_of_iso [Nontrivial R] (hR : IsUnit (n.factorial : R)) {μ ν : YoungDi
     (he : ∀ g v, e (spechtRepAt hμ g v) = spechtRepAt hν g (e v)) : partitionDom μ ν := by
   obtain ⟨t, _⟩ := exists_tableau hμ
   refine dom_of_signVec hμ hν t (map_signVec e.toLinearMap he (poly_mem (R := R) hμ t)) fun h => ?_
-  have hu : IsUnit (Fintype.card (colStab t) : R) := by
-    refine isUnit_of_dvd_unit (Nat.cast_dvd_cast ?_) hR
-    have := Subgroup.card_subgroup_dvd_card (colStab t)
-    rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_perm,
-      Fintype.card_fin] at this
-    exact this.trans (dvd_of_eq (congrArg Nat.factorial hμ))
+  have hu := isUnit_card_colStab hR hμ t
   rw [← Nat.cast_smul_eq_nsmul R, hu.smul_eq_zero] at h
   have h0 := congrArg (coef R t) (e.map_eq_zero_iff.1 h)
   rw [coef_poly, map_zero] at h0

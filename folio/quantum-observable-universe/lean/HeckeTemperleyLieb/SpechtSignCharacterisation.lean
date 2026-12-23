@@ -277,14 +277,21 @@ lemma smul_polytabloid_eq_zero {ν : YoungDiagram} (t : Tableau ν) {a : k}
     mul_one] at this
 
 /-- **The sign vectors of `S^ν` for the columns of `ν` form a free line.** -/
-theorem finrank_signVec_specht_self [Nontrivial k] {ν : YoungDiagram} (hν : nOf ν = n)
-    (t : Tableau ν) (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
-    Module.finrank k (signVec (spechtRepAt (k := k) hν) (colFn hν t)) = 1 := by
+theorem signVec_specht_self_free {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν)
+    (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
+    Nonempty (signVec (spechtRepAt (k := k) hν) (colFn hν t) ≃ₗ[k] k) := by
   rw [signVec_specht_self hν t hc]
   let e := LinearEquiv.ofInjective (LinearMap.toSpanSingleton k (SpechtSubmodule (k := k) ν)
     ⟨polytabloid t, polytabloid_mem_specht t⟩) ((injective_iff_map_eq_zero _).2 fun a ha =>
       smul_polytabloid_eq_zero t (congrArg Subtype.val ha))
-  rw [← LinearMap.range_toSpanSingleton, ← e.finrank_eq, Module.finrank_self]
+  rw [← LinearMap.range_toSpanSingleton]
+  exact ⟨e.symm⟩
+
+theorem finrank_signVec_specht_self [Nontrivial k] {ν : YoungDiagram} (hν : nOf ν = n)
+    (t : Tableau ν) (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
+    Module.finrank k (signVec (spechtRepAt (k := k) hν) (colFn hν t)) = 1 := by
+  obtain ⟨e⟩ := signVec_specht_self_free hν t hc
+  rw [e.finrank_eq, Module.finrank_self]
 
 end Ring
 
