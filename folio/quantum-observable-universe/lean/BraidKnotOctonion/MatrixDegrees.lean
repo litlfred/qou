@@ -140,9 +140,8 @@ def mulD {W : Type*} (f : W → R) : Module.End R (W → R) where
   map_smul' _ _ := funext fun _ => mul_left_comm _ _ _
 
 /-- An operator that commutes with multiplication by an integer function `c` commutes with every function of `c`. -/
-theorem commute_mulD [Algebra ℚ R] {W : Type*} [Finite W] {X : Module.End R (W → R)} {c : W → ℕ}
+theorem commute_mulD [Algebra ℚ R] {W : Type*} [Finite W] [DecidableEq W] {X : Module.End R (W → R)} {c : W → ℕ}
     (h : Commute X (mulD fun w => (c w : R))) (g : ℕ → R) : Commute X (mulD fun w => g (c w)) := by
-  classical
   have he : ∀ (f : W → R) w, mulD f (Pi.single w 1) = f w • (Pi.single w 1 : W → R) := fun f w => funext fun w' => by
     change f w' * (Pi.single w 1 : W → R) w' = f w * (Pi.single w 1 : W → R) w'
     by_cases e : w' = w
@@ -172,6 +171,8 @@ theorem commute_degS_of [Algebra ℚ R] (mon : Num n N D) {X : Module.End R (Ten
   rw [degS_eq]
   exact commute_mulD (c := fun w => degs mon w a) h g
 
+instance (ν : Fin (n + 1) → ℕ) (M : Exps m n) : Decidable (M ∈ rowSet m ν) := decidable_of_iff (∀ p, ∑ a, M a p = ν p) Iff.rfl
+
 /-- **Operators on `rows ν` from operators on tensors.** If `Φ` commutes with the total exponent of each `x_l`, it carries the image of
 `rows ν` to itself. -/
 theorem exists_rows_unit [Algebra ℚ R] (mon : Num n N D) {ν : Fin (n + 1) → ℕ} (hν : ∑ l, ν l ≤ N)
@@ -179,7 +180,6 @@ theorem exists_rows_unit [Algebra ℚ R] (mon : Num n N D) {ν : Fin (n + 1) →
     (h : ∀ l, Commute (Φ : Module.End R (Tensor R D (m + 1))) (∑ a : Fin (m + 1), siteEnd (one a) (numP R mon l))) :
     ∃ u : (Module.End R (rows R m ν))ˣ, (colL R m mon ∘ₗ (rows R m ν).subtype) ∘ₗ (u : Module.End R (rows R m ν)) =
       (Φ : Module.End R (Tensor R D (m + 1))) ∘ₗ (colL R m mon ∘ₗ (rows R m ν).subtype) := by
-  classical
   have hdeg : ∀ {M : Exps m n}, M ∈ rowSet m ν → ∀ a, ∑ l, M a l ≤ N := fun hM a =>
     (Finset.sum_le_sum fun l _ => (Finset.single_le_sum (f := fun a => _) (fun _ _ => Nat.zero_le _) (Finset.mem_univ a)).trans_eq (hM l)).trans hν
   let word : rowSet m ν → Fin (m + 1) → Fin D := fun M a => mon.symm ⟨M.1 a, hdeg M.2 a⟩

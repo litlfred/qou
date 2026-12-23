@@ -35,7 +35,7 @@ theorem ExpAt.restrict [Algebra ℚ R] {V : Type*} [AddCommGroup V] [Module R V]
     | zero => exact fun _ => rfl
     | succ r ih => intro v; rw [pow_succ, pow_succ, Module.End.mul_apply, Module.End.mul_apply, ih]; rfl
   have he : ∀ K, (expSum (x.restrict hS) K ⟨f, hf⟩ : V) = expSum x K f := fun K => by
-    rw [expSum, expSum, LinearMap.sum_apply, LinearMap.sum_apply, AddSubmonoidClass.coe_finset_sum]
+    rw [expSum_eq, expSum_eq, LinearMap.sum_apply, LinearMap.sum_apply, AddSubmonoidClass.coe_finset_sum]
     exact Finset.sum_congr rfl fun r _ => by
       rw [LinearMap.smul_apply, LinearMap.smul_apply, Submodule.coe_smul, hp]
   exact ⟨by rw [← h N le_rfl, ← he]; exact Subtype.property _, N, fun K hK => Subtype.ext ((he K).trans (h K hK))⟩

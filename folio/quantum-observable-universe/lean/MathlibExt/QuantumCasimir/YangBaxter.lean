@@ -64,7 +64,7 @@ namespace QWt
 variable {𝓔₁ 𝓔₂ 𝓔₃ : Type*} [Ring 𝓔₁] [Algebra A 𝓔₁] [Ring 𝓔₂] [Algebra A 𝓔₂] [Ring 𝓔₃] [Algebra A 𝓔₃]
 
 /-- The tensor product of two weight modules, in the tensor product of the algebras. -/
-def tens (ρ : QWt q a d 𝓔₁) (σ : QWt q a d 𝓔₂) (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i)
+def tensR (ρ : QWt q a d 𝓔₁) (σ : QWt q a d 𝓔₂) (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i)
     (hT : TensorSerre ρ σ) : QWt q a d (𝓔₁ ⊗[A] 𝓔₂) :=
   { ρ.tensorPre σ hs with
     serre_E := fun i j hij => (hT i j hij).1
@@ -101,8 +101,8 @@ variable (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i) (hT : TensorSerre ρ 
 
 /-- **`Δ(F_x)` on a weight space is given by the coproduct of `x`.** -/
 theorem tens_fw (μ ν : I → ℤ) (x : List I →₀ A) :
-    (ρ.tens σ hs hT).fw x * (ρ.P μ ⊗ₜ σ.P ν) = tFF ρ σ μ ν (cp (bichar q a d) x) := by
-  suffices h : LinearMap.mulRight A (ρ.P μ ⊗ₜ[A] σ.P ν) ∘ₗ (ρ.tens σ hs hT).toPre.fw =
+    (ρ.tensR σ hs hT).fw x * (ρ.P μ ⊗ₜ σ.P ν) = tFF ρ σ μ ν (cp (bichar q a d) x) := by
+  suffices h : LinearMap.mulRight A (ρ.P μ ⊗ₜ[A] σ.P ν) ∘ₗ (ρ.tensR σ hs hT).toPre.fw =
       tFF ρ σ μ ν ∘ₗ cp (bichar q a d) from LinearMap.congr_fun h x
   refine hom_ext fun w => ?_
   rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.mulRight_apply]
@@ -184,17 +184,17 @@ lemma rmat_apply (μ ν : I → ℤ) : rmat ρ σ D κ N * (ρ.P μ ⊗ₜ σ.P 
   rw [thetaL, Finset.sum_mul]
   exact Finset.sum_congr rfl fun w _ => by rw [smul_mul_assoc, Algebra.TensorProduct.tmul_mul_tmul]
 
-lemma tens_P_mul (μ ν : I → ℤ) : (ρ.tens σ hs hT).P (μ + ν) * (ρ.P μ ⊗ₜ σ.P ν) = ρ.P μ ⊗ₜ σ.P ν :=
+lemma tensR_P_mul (μ ν : I → ℤ) : (ρ.tensR σ hs hT).P (μ + ν) * (ρ.P μ ⊗ₜ σ.P ν) = ρ.P μ ⊗ₜ σ.P ν :=
   (tP_mul' ρ σ (μ + ν) μ ν).trans (if_pos rfl)
 
 include hρ hσ hτ in
 /-- `R_{ρ⊗σ,τ}` on a weight space. -/
-lemma rmat_tens_apply (μ ν l : I → ℤ) : rmat (ρ.tens σ hs hT) τ D κ N * ((ρ.P μ ⊗ₜ σ.P ν) ⊗ₜ τ.P l) = (((κ.κ (μ + ν) l)⁻¹ : Aˣ) : A) •
+lemma rmat_tens_apply (μ ν l : I → ℤ) : rmat (ρ.tensR σ hs hT) τ D κ N * ((ρ.P μ ⊗ₜ σ.P ν) ⊗ₜ τ.P l) = (((κ.κ (μ + ν) l)⁻¹ : Aˣ) : A) •
     ∑ k ∈ Finset.range N, ∑ m ∈ Finset.range N, ∑ u ∈ words I k, ∑ v ∈ words I m,
       (tw q d u * tw q d v) • (tFF ρ σ μ ν (wd A u ⊗ₜ wd A v) ⊗ₜ[A] (τ.eu (D.b u) * τ.eu (D.b v) * τ.P l)) := by
-  have e1 : (ρ.P μ ⊗ₜ[A] σ.P ν) ⊗ₜ[A] τ.P l = ((ρ.tens σ hs hT).P (μ + ν) ⊗ₜ τ.P l) *
+  have e1 : (ρ.P μ ⊗ₜ[A] σ.P ν) ⊗ₜ[A] τ.P l = ((ρ.tensR σ hs hT).P (μ + ν) ⊗ₜ τ.P l) *
       ((ρ.P μ ⊗ₜ σ.P ν) ⊗ₜ 1) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, tens_P_mul, mul_one]
+    rw [Algebra.TensorProduct.tmul_mul_tmul, tensR_P_mul, mul_one]
   rw [e1, ← mul_assoc, rmat_apply, smul_mul_assoc]
   refine congrArg _ ?_
   let γ : (List I →₀ A) ⊗[A] (List I →₀ A) →ₗ[A] (List I →₀ A) →ₗ[A] (𝓔₁ ⊗[A] 𝓔₂) ⊗[A] 𝓔₃ :=
@@ -214,13 +214,13 @@ lemma rmat_tens_apply (μ ν l : I → ℤ) : rmat (ρ.tens σ hs hT) τ D κ N 
       have h0 : τ.eu (diag (tw q d) z) = 0 :=
         hτ.rad _ fun y => by rw [form_diag _ (fun u w h => tw_perm h), hz]
       rw [hγ, h0, zero_mul, tmul_zero]) n
-  have e2 : ∀ n, (∑ w ∈ words I n, tw q d w • (((ρ.tens σ hs hT).fw (wd A w) * (ρ.tens σ hs hT).P (μ + ν)) ⊗ₜ[A]
+  have e2 : ∀ n, (∑ w ∈ words I n, tw q d w • (((ρ.tensR σ hs hT).fw (wd A w) * (ρ.tensR σ hs hT).P (μ + ν)) ⊗ₜ[A]
       (τ.eu (D.b w) * τ.P l))) * ((ρ.P μ ⊗ₜ σ.P ν) ⊗ₜ 1) =
         ∑ p ∈ Finset.antidiagonal n, ∑ u ∈ words I p.1, ∑ v ∈ words I p.2, (tw q d u * tw q d v) •
           (tFF ρ σ μ ν (wd A u ⊗ₜ wd A v) ⊗ₜ[A] (τ.eu (D.b u) * τ.eu (D.b v) * τ.P l)) := fun n => by
     rw [Finset.sum_mul]
     refine Eq.trans (Finset.sum_congr rfl fun w _ => ?_) ((key n).trans ?_)
-    · rw [smul_mul_assoc, Algebra.TensorProduct.tmul_mul_tmul, mul_one, mul_assoc, tens_P_mul, tens_fw,
+    · rw [smul_mul_assoc, Algebra.TensorProduct.tmul_mul_tmul, mul_one, mul_assoc, tensR_P_mul, tens_fw,
         hγb _ w _ (D.mem w)]
     · refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
       rw [hγb _ (u ++ v) _ (cat_mem (D.mem u) (D.mem v)), tw_append]
@@ -274,7 +274,7 @@ lemma e13_rmat_apply (μ ν l : I → ℤ) (v : List I) : e13 (𝓔₂ := 𝓔�
 
 include hρ hσ hτ in
 /-- **`R_{ρ⊗σ,τ} = R₁₃ R₂₃`.** -/
-theorem rmat_tensor_left : rmat (ρ.tens σ hs hT) τ D κ N =
+theorem rmat_tensor_left : rmat (ρ.tensR σ hs hT) τ D κ N =
     e13 (rmat ρ τ D κ N) * e23 (rmat σ τ D κ N) := by
   refine ext_three (ρ := ρ) (σ := σ) (τ := τ) fun μ ν l => ?_
   rw [rmat_tens_apply D κ hs hT hρ hσ hτ, mul_assoc, e23_rmat_apply, mul_smul_comm, Finset.mul_sum, κ.add_left, mul_inv, Units.val_mul, mul_smul, smul_comm]
@@ -320,14 +320,14 @@ variable (hσ' : σ.toPre.flip.Kills N) (ha : ∀ i, a i i = 2)
 
 include hρ hσ' hs ha hδ in
 /-- `R` turns `Δ(F_x)` into `Δ^op(F_x)`. -/
-lemma rmat_fw (x : List I →₀ A) : rmat ρ σ D κ N * (ρ.tens σ hs hT).fw x =
-    Algebra.TensorProduct.comm A 𝓔₂ 𝓔₁ ((σ.tens ρ hs hT').fw x) * rmat ρ σ D κ N := by
-  suffices h : LinearMap.mulLeft A (rmat ρ σ D κ N) ∘ₗ (ρ.tens σ hs hT).toPre.fw =
+lemma rmat_fw (x : List I →₀ A) : rmat ρ σ D κ N * (ρ.tensR σ hs hT).fw x =
+    Algebra.TensorProduct.comm A 𝓔₂ 𝓔₁ ((σ.tensR ρ hs hT').fw x) * rmat ρ σ D κ N := by
+  suffices h : LinearMap.mulLeft A (rmat ρ σ D κ N) ∘ₗ (ρ.tensR σ hs hT).toPre.fw =
       LinearMap.mulRight A (rmat ρ σ D κ N) ∘ₗ (Algebra.TensorProduct.comm A 𝓔₂ 𝓔₁).toLinearMap ∘ₗ
-        (σ.tens ρ hs hT').toPre.fw from LinearMap.congr_fun h x
+        (σ.tensR ρ hs hT').toPre.fw from LinearMap.congr_fun h x
   refine hom_ext fun w => ?_
-  change rmat ρ σ D κ N * (ρ.tens σ hs hT).toPre.fw (wd A w) =
-    Algebra.TensorProduct.comm A 𝓔₂ 𝓔₁ ((σ.tens ρ hs hT').toPre.fw (wd A w)) * rmat ρ σ D κ N
+  change rmat ρ σ D κ N * (ρ.tensR σ hs hT).toPre.fw (wd A w) =
+    Algebra.TensorProduct.comm A 𝓔₂ 𝓔₁ ((σ.tensR ρ hs hT').toPre.fw (wd A w)) * rmat ρ σ D κ N
   induction w with
   | nil => simp [QPre.fw_wd]
   | cons j w ih =>
@@ -335,15 +335,15 @@ lemma rmat_fw (x : List I →₀ A) : rmat ρ σ D κ N * (ρ.tens σ hs hT).fw 
     change rmat ρ σ D κ N * tF ρ σ j * _ = Algebra.TensorProduct.comm A 𝓔₂ 𝓔₁ (tF σ ρ j * _) * _
     rw [rmat_F D κ hρ hσ' hs ha hδ, mul_assoc, ih, map_mul, mul_assoc]
 
-lemma kap_tens_apply (μ ν l : I → ℤ) : kap (ρ.tens σ hs hT) τ κ * ((ρ.P μ ⊗ₜ σ.P ν) ⊗ₜ τ.P l) =
+lemma kap_tens_apply (μ ν l : I → ℤ) : kap (ρ.tensR σ hs hT) τ κ * ((ρ.P μ ⊗ₜ σ.P ν) ⊗ₜ τ.P l) =
     (((κ.κ (μ + ν) l)⁻¹ : Aˣ) : A) • ((ρ.P μ ⊗ₜ σ.P ν) ⊗ₜ[A] τ.P l) := by
-  have e1 : (ρ.P μ ⊗ₜ[A] σ.P ν) ⊗ₜ[A] τ.P l = ((ρ.tens σ hs hT).P (μ + ν) ⊗ₜ τ.P l) *
+  have e1 : (ρ.P μ ⊗ₜ[A] σ.P ν) ⊗ₜ[A] τ.P l = ((ρ.tensR σ hs hT).P (μ + ν) ⊗ₜ τ.P l) *
       ((ρ.P μ ⊗ₜ σ.P ν) ⊗ₜ 1) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, tens_P_mul, mul_one]
+    rw [Algebra.TensorProduct.tmul_mul_tmul, tensR_P_mul, mul_one]
   rw [e1, ← mul_assoc, kap_P, smul_mul_assoc]
 
 /-- `κ⁻¹` on `(M ⊗ N) ⊗ L` does not depend on the order of `M` and `N`. -/
-lemma sw12_kap : sw12 (kap (σ.tens ρ hs hT') τ κ) = kap (ρ.tens σ hs hT) τ κ := by
+lemma sw12_kap : sw12 (kap (σ.tensR ρ hs hT') τ κ) = kap (ρ.tensR σ hs hT) τ κ := by
   refine ext_three (ρ := ρ) (σ := σ) (τ := τ) fun μ ν l => ?_
   have h1 := congrArg sw12 (kap_tens_apply (ρ := σ) (σ := ρ) (τ := τ) κ hs hT' ν μ l)
   rw [map_mul, map_smul, sw12_tmul, Algebra.TensorProduct.comm_tmul] at h1
@@ -356,31 +356,31 @@ lemma mul_e12 (x y : 𝓔₁ ⊗[A] 𝓔₂) (z : 𝓔₃) : (y ⊗ₜ[A] z) * e
   (Algebra.TensorProduct.tmul_mul_tmul y x z 1).trans (by rw [mul_one])
 
 include hρ hσ' hs ha hδ in
-lemma e12_thetaL (n : ℕ) : e12 (rmat ρ σ D κ N) * thetaL (ρ.tens σ hs hT) τ D n =
-    sw12 (thetaL (σ.tens ρ hs hT') τ D n) * e12 (rmat ρ σ D κ N) := by
+lemma e12_thetaL (n : ℕ) : e12 (rmat ρ σ D κ N) * thetaL (ρ.tensR σ hs hT) τ D n =
+    sw12 (thetaL (σ.tensR ρ hs hT') τ D n) * e12 (rmat ρ σ D κ N) := by
   rw [thetaL, thetaL, map_sum, Finset.mul_sum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun w _ => ?_
   rw [map_smul, mul_smul_comm, smul_mul_assoc, sw12_tmul, e12_mul, mul_e12,
     rmat_fw D κ hs hT hρ hσ' ha hδ hT']
 
-lemma e12_kap : Commute (e12 (rmat ρ σ D κ N)) (kap (ρ.tens σ hs hT) τ κ) :=
+lemma e12_kap : Commute (e12 (rmat ρ σ D κ N)) (kap (ρ.tensR σ hs hT) τ κ) :=
   Commute.sum_right _ _ _ fun μ _ => Commute.sum_right _ _ _ fun ν _ => by
     refine Commute.smul_right ?_ _
-    have h : rmat ρ σ D κ N * (ρ.tens σ hs hT).P μ = (ρ.tens σ hs hT).P μ * rmat ρ σ D κ N :=
+    have h : rmat ρ σ D κ N * (ρ.tensR σ hs hT).P μ = (ρ.tensR σ hs hT).P μ * rmat ρ σ D κ N :=
       (rmat_P D κ N μ).eq.symm
     rw [Commute, SemiconjBy, e12_mul, mul_e12, h]
 
 include hρ hσ' hs ha hδ in
 /-- `R₁₂ R_{ρ⊗σ,τ} = R^{op}_{σ⊗ρ,τ} R₁₂`. -/
-lemma e12_rmat_tens : e12 (rmat ρ σ D κ N) * rmat (ρ.tens σ hs hT) τ D κ N =
-    sw12 (rmat (σ.tens ρ hs hT') τ D κ N) * e12 (rmat ρ σ D κ N) := by
-  have h1 : e12 (rmat ρ σ D κ N) * theta (ρ.tens σ hs hT) τ D N =
-      sw12 (theta (σ.tens ρ hs hT') τ D N) * e12 (rmat ρ σ D κ N) := by
+lemma e12_rmat_tens : e12 (rmat ρ σ D κ N) * rmat (ρ.tensR σ hs hT) τ D κ N =
+    sw12 (rmat (σ.tensR ρ hs hT') τ D κ N) * e12 (rmat ρ σ D κ N) := by
+  have h1 : e12 (rmat ρ σ D κ N) * theta (ρ.tensR σ hs hT) τ D N =
+      sw12 (theta (σ.tensR ρ hs hT') τ D N) * e12 (rmat ρ σ D κ N) := by
     rw [theta, theta, map_sum, Finset.mul_sum, Finset.sum_mul]
     exact Finset.sum_congr rfl fun n _ => e12_thetaL D κ hs hT hρ hσ' ha hδ hT' n
   have h2 := e12_kap (τ := τ) (N := N) (ρ := ρ) (σ := σ) D κ hs hT
-  rw [show rmat (ρ.tens σ hs hT) τ D κ N = theta _ τ D N * kap _ τ κ from rfl,
-    show rmat (σ.tens ρ hs hT') τ D κ N = theta _ τ D N * kap _ τ κ from rfl, ← mul_assoc, h1, mul_assoc,
+  rw [show rmat (ρ.tensR σ hs hT) τ D κ N = theta _ τ D N * kap _ τ κ from rfl,
+    show rmat (σ.tensR ρ hs hT') τ D κ N = theta _ τ D N * kap _ τ κ from rfl, ← mul_assoc, h1, mul_assoc,
     h2.eq, ← mul_assoc, map_mul, sw12_kap (hT := hT)]
 
 include hρ hσ hτ hσ' hs ha hδ hT hT' in

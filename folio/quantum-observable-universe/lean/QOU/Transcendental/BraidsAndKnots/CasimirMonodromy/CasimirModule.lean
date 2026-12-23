@@ -9,7 +9,7 @@ import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.GenFundOfMem
 Let `𝔤𝔩_{m+1}` act on a finite-dimensional complex vector space `V`, by operators `x_{ab}`. `casimirRep hx κ` is the monodromy
 representation of the braid group `B_{m+1}` on `V`, for the connection
 
-  `d − κ Σ_{a ≠ b} (x_{ab} x_{ba} + x_{ba} x_{ab}) dz_a / (z_a − z_b)`,
+  `d − κ Σ_{a ≠ b} (x_{ab} x_{ba} + x_{ba} x_{ab}) d(z_a − z_b) / (z_a − z_b)`,
 
 with the Tits lifts `exp(x_{j,j+1}) exp(−x_{j+1,j}) exp(x_{j,j+1})` of the transpositions. All norms on `End V` are equivalent, so
 no norm occurs in the statement.

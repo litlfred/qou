@@ -147,11 +147,11 @@ lemma TensorSerre_flip (hT : TensorSerre σ τ) : TensorSerre τ.flip σ.flip :=
 /-- **`R_{ρ,σ⊗τ} = R₁₃ R₁₂`.** -/
 theorem rmat_tensor_right (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i) (hT : TensorSerre σ τ)
     (hρ : ρ.toPre.Kills N) (hσ : σ.toPre.flip.Kills N) (hτ : τ.toPre.flip.Kills N)
-    (hστ : (σ.tens τ hs hT).toPre.flip.Kills N) :
-    rmat ρ (σ.tens τ hs hT) D κ N = f13 (rmat ρ τ D κ N) * f12 (rmat ρ σ D κ N) := by
+    (hστ : (σ.tensR τ hs hT).toPre.flip.Kills N) :
+    rmat ρ (σ.tensR τ hs hT) D κ N = f13 (rmat ρ τ D κ N) * f12 (rmat ρ σ D κ N) := by
   have h1 := rmat_tensor_left (ρ := τ.flip) (σ := σ.flip) (τ := ρ.flip) D κ.swap hs (TensorSerre_flip hT) hτ hσ
     ⟨hρ.rad, hρ.nil⟩
-  have h2 := rmat_map (ρ := τ.flip.tens σ.flip hs (TensorSerre_flip hT)) (ρ' := (σ.tens τ hs hT).flip)
+  have h2 := rmat_map (ρ := τ.flip.tensR σ.flip hs (TensorSerre_flip hT)) (ρ' := (σ.tensR τ hs hT).flip)
     (Algebra.TensorProduct.comm A 𝓔₃ 𝓔₂).toAlgHom (fun i => ?_) (fun μ => ?_) ρ.flip D κ.swap N
   · have h3 := congrArg rev3 h1
     rw [map_mul, rev3_e13, rev3_e23, rmat_flip D κ hρ hτ hs, rmat_flip D κ hρ hσ hs] at h3

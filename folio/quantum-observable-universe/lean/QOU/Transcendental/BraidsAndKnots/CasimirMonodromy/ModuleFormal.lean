@@ -1,3 +1,4 @@
+import MathlibExt.IdempotentRank
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.PolynomialFormal
 import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.CoeffIntertwine
 import BraidKnotOctonion.RowsComparison

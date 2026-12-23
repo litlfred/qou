@@ -1,7 +1,8 @@
 import BraidKnotOctonion.MatrixDominance
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.LinearAlgebra.StdBasis
 
 /-!
 # The highest-weight vectors given by minors
@@ -66,24 +67,36 @@ theorem derivation_prod {A ι : Type*} [CommRing A] [Algebra R A] (D : Derivatio
     D (∏ i ∈ s, f i) = 0 :=
   Finset.prod_induction f (fun x => D x = 0) (fun x y (hx : D x = 0) (hy : D y = 0) => by change D (x * y) = 0; rw [D.leibniz, hx, hy, smul_zero, smul_zero, add_zero]) D.map_one_eq_zero h
 
+/-- The determinant of the vectors `Y · j`, as an alternating function. -/
+noncomputable def dt {A ι : Type*} [CommRing A] [Fintype ι] [DecidableEq ι] (Y : ι → ι → A) : A := (Pi.basisFun A ι).det fun j i => Y i j
+
+theorem dt_apply {A ι : Type*} [CommRing A] [Fintype ι] [DecidableEq ι] (Y : ι → ι → A) :
+    dt Y = ∑ σ : Equiv.Perm ι, Equiv.Perm.sign σ • ∏ i, Y (σ i) i := ((Pi.basisFun A ι).toMatrix fun j i => Y i j).det_apply
+
+theorem dt_one {A ι : Type*} [CommRing A] [Fintype ι] [DecidableEq ι] : dt (fun i j : ι => if i = j then (1 : A) else 0) = 1 := by
+  refine Eq.trans (congrArg _ (funext fun j => funext fun i => ?_)) (Pi.basisFun A ι).det_self
+  rw [Pi.basisFun_apply, Pi.single_apply]
+
 /-- A derivation that changes one column into another column kills the determinant. -/
 theorem derivation_det {A ι : Type*} [CommRing A] [Algebra R A] [Fintype ι] [DecidableEq ι] (D : Derivation R A A) (Y : ι → ι → A) (b : ι)
-    (h1 : ∀ i j, j ≠ b → D (Y i j) = 0) (h2 : (∃ a, a ≠ b ∧ ∀ i, D (Y i b) = Y i a) ∨ ∀ i, D (Y i b) = 0) : D (Matrix.det Y) = 0 := by
+    (h1 : ∀ i j, j ≠ b → D (Y i j) = 0) (h2 : (∃ a, a ≠ b ∧ ∀ i, D (Y i b) = Y i a) ∨ ∀ i, D (Y i b) = 0) : D (dt Y) = 0 := by
   have h3 : ∀ σ : Equiv.Perm ι, D (∏ i, Y (σ i) i) = ∏ i, (Function.update (fun j i => Y i j) b fun i => D (Y i b)) i (σ i) := fun σ => by
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ b), D.leibniz, derivation_prod D _ _ fun i hi => h1 _ _ (Finset.ne_of_mem_erase hi),
       smul_zero, zero_add, ← Finset.mul_prod_erase _ _ (Finset.mem_univ b), Function.update_self, smul_eq_mul, mul_comm]
     exact congrArg _ (Finset.prod_congr rfl fun i hi => by rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)])
-  have h4 : D (Matrix.det Y) = Matrix.det (fun i j => (Function.update (fun j i => Y i j) b fun i => D (Y i b)) j i) := by
-    rw [Matrix.det_apply, Matrix.det_apply, map_sum]
+  have h4 : D (dt Y) = dt (fun i j => (Function.update (fun j i => Y i j) b fun i => D (Y i b)) j i) := by
+    rw [dt_apply, dt_apply, map_sum]
     refine Finset.sum_congr rfl fun σ _ => ?_
     rw [Units.smul_def, Units.smul_def, map_zsmul]
     exact congrArg _ (h3 σ)
   rw [h4]
   rcases h2 with ⟨a, ha, h⟩ | h
-  · refine Matrix.det_zero_of_column_eq ha fun i => ?_
+  · refine (Pi.basisFun A ι).det.map_eq_zero_of_eq _ (funext fun i => ?_) ha
+    beta_reduce
     rw [Function.update_of_ne ha, Function.update_self, h]
-  · refine Matrix.det_eq_zero_of_column_eq_zero b fun i => ?_
-    rw [Function.update_self, h]
+  · refine (Pi.basisFun A ι).det.map_coord_zero b (funext fun i => ?_)
+    beta_reduce
+    rw [Function.update_self, h]; rfl
 
 /-- Polynomials with given degrees of the rows and of the columns. -/
 def bi (R : Type*) [CommRing R] (ν : Fin (n + 1) → ℕ) (c : Fin (m + 1) → ℕ) : Submodule R (MPoly R m n) :=
@@ -142,7 +155,7 @@ noncomputable def corner (R : Type*) [CommRing R] (m : ℕ) (p i j : Fin (m + 1)
   if i ≤ p ∧ j ≤ p then xe R m m i j else if i = j then 1 else 0
 
 /-- The minor `Δ_p`. -/
-noncomputable def minor (R : Type*) [CommRing R] (m : ℕ) (p : Fin (m + 1)) : MPoly R m m := Matrix.det (corner R m p)
+noncomputable def minor (R : Type*) [CommRing R] (m : ℕ) (p : Fin (m + 1)) : MPoly R m m := dt (corner R m p)
 
 theorem dE_minor {a b : Fin (m + 1)} (hab : a < b) (p : Fin (m + 1)) : dE R m m a b (minor R m p) = 0 := by
   have h0 : ∀ i j : Fin (m + 1), dE R m m a b (if i = j then 1 else 0) = 0 := fun i j => by
@@ -183,7 +196,7 @@ theorem minor_mem (p : Fin (m + 1)) : minor R m p ∈ bi R (ini p) (ini p) := by
     · split_ifs
       · exact Pi.single_eq_of_ne (Ne.symm hi) _
       · rfl
-  rw [minor, Matrix.det_apply]
+  rw [minor, dt_apply]
   refine Submodule.sum_mem _ fun σ _ => ?_
   have h3 := bi_prod Finset.univ fun i _ => h1 (σ i) i
   rw [h2, Equiv.sum_comp σ fun i => (if i ≤ p then Pi.single i 1 else 0 : Fin (m + 1) → ℕ), h2] at h3
@@ -209,12 +222,13 @@ theorem atOne_xe (i j : Fin (m + 1)) : atOne R m (xe R m m i j) = if i = j then 
   · rw [show inc i j (0 : Exps m m) a p = 0 from if_neg fun h => ha h.1, pow_zero]
 
 theorem atOne_minor (p : Fin (m + 1)) : atOne R m (minor R m p) = 1 := by
-  rw [minor, AlgHom.map_det]
-  refine Eq.trans (congrArg Matrix.det ?_) Matrix.det_one
-  refine Matrix.ext fun i j => ?_
-  change atOne R m (corner R m p i j) = _
-  rw [Matrix.one_apply, corner]
-  split_ifs with h1 h2 h2 <;> first | rw [atOne_xe, if_pos h2] | rw [atOne_xe, if_neg h2] | exact map_one _ | exact map_zero _
+  have h : ∀ i j, atOne R m (corner R m p i j) = if i = j then 1 else 0 := fun i j => by
+    rw [corner]
+    split_ifs with h1 h2 h2 <;> first | rw [atOne_xe, if_pos h2] | rw [atOne_xe, if_neg h2] | exact map_one _ | exact map_zero _
+  rw [minor, dt_apply, map_sum, ← dt_one (A := R) (ι := Fin (m + 1)), dt_apply]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [Units.smul_def, Units.smul_def, map_zsmul, map_prod]
+  exact congrArg _ (Finset.prod_congr rfl fun i _ => h _ _)
 
 /-- **The highest-weight vector `∏_p Δ_p^{λ_p}`.** -/
 theorem exists_highest [Nontrivial R] (lam : Fin (m + 1) → ℕ) : ∃ f : MFock R m m, f ≠ 0 ∧

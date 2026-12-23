@@ -28,9 +28,9 @@ theorem exp_apply_of_expAt {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDi
   have h1 := (hasSum_exp_form F x).tendsto_sum_nat
   have h2 : (fun K => ∑ r ∈ Finset.range K, F ((r.factorial : ℂ)⁻¹ • x ^ r)) =ᶠ[Filter.atTop] fun _ => φ g := by
     filter_upwards [Filter.eventually_ge_atTop N] with K hK
-    rw [← map_sum, ← h K hK, expSum]
-    change φ _ = φ _
-    simp
+    rw [← map_sum, ← h K hK, expSum_eq]
+    refine congrArg F (Finset.sum_congr rfl fun r _ => congrArg (· • _) ?_)
+    exact inv_eq_of_mul_eq_one_right (TruncExpLog.factorial_mul_dpOne r)
   have h3 := tendsto_nhds_unique h1 (tendsto_const_nhds.congr' h2.symm)
   rw [map_sub, sub_eq_zero]
   exact h3

@@ -9,7 +9,9 @@ Let `M` be a finite free module over a principal ideal domain `R` of characteris
 
 * `trace_eq_finrank`: the trace of an idempotent is the rank of its image.
 * `finrank_eq_sum`: if idempotents have the sum `1`, the ranks of their images have the sum `rank M`.
-* `finrank_reduction`: in coordinates, the rank does not change under a homomorphism from `R` to a field of characteristic `0`.
+* `finrank_range_eq`: an idempotent matrix over a commutative ring has the same rank after all homomorphisms to principal ideal domains of characteristic `0`,
+  if one of the homomorphisms is injective.
+* `finrank_reduction`: in coordinates, the rank does not change under a homomorphism from `R` to a principal ideal domain of characteristic `0`.
 
 Base ring: a principal ideal domain of characteristic `0`.
 -/
@@ -29,7 +31,22 @@ theorem finrank_eq_sum [CharZero R] {I : Type*} (S : Finset I) (P : I → Module
   rw [map_sum, LinearMap.trace_one, Finset.sum_congr rfl fun i _ => trace_eq_finrank (hP i)] at h
   exact_mod_cast h.symm
 
-theorem finrank_reduction {F ι : Type*} [Field F] [CharZero F] [Fintype ι] [DecidableEq ι] (c : Module.Basis ι R M) (π : R →+* F) {e : Module.End R M} (h : e * e = e) :
+theorem cast_finrank {R F ι : Type*} [CommRing R] [CommRing F] [IsDomain F] [IsPrincipalIdealRing F] [Fintype ι] [DecidableEq ι] (φ : R →+* F) {T : Module.End R (ι → R)}
+    (h : T * T = T) : φ (∑ a, ent T a a) = (Module.finrank F (LinearMap.range (mapEnd φ T)) : F) := by
+  rw [← trace_eq_finrank (e := mapEnd φ T) (by rw [← map_mul, h]), trace_ent, map_sum]
+  exact Finset.sum_congr rfl fun a _ => (ent_mapEnd φ T a a).symm
+
+theorem finrank_range_eq {R F F' ι : Type*} [CommRing R] [CommRing F] [IsDomain F] [IsPrincipalIdealRing F] [CharZero F]
+    [CommRing F'] [IsDomain F'] [IsPrincipalIdealRing F'] [CharZero F'] [Fintype ι] [DecidableEq ι] {φ : R →+* F} (hφ : Function.Injective φ) (π : R →+* F')
+    {T : Module.End R (ι → R)} (h : T * T = T) :
+    Module.finrank F (LinearMap.range (mapEnd φ T)) = Module.finrank F' (LinearMap.range (mapEnd π T)) := by
+  have h1 := cast_finrank φ h
+  have h2 : ∑ a, ent T a a = (Module.finrank F (LinearMap.range (mapEnd φ T)) : R) := hφ (by rw [h1, map_natCast])
+  have h4 := cast_finrank π h
+  rw [h2, map_natCast] at h4
+  exact_mod_cast h4
+
+theorem finrank_reduction {F ι : Type*} [CommRing F] [IsDomain F] [IsPrincipalIdealRing F] [CharZero F] [Fintype ι] [DecidableEq ι] (c : Module.Basis ι R M) (π : R →+* F) {e : Module.End R M} (h : e * e = e) :
     Module.finrank F (LinearMap.range (mapEnd π (c.equivFun.algConj R e))) = Module.finrank R (LinearMap.range e) := by
   have h1 : c.equivFun.algConj R e * c.equivFun.algConj R e = c.equivFun.algConj R e := by rw [← map_mul, h]
   have h2 := cast_finrank π h1

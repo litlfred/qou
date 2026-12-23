@@ -33,7 +33,7 @@ theorem aeval_mul_eigen {H y : 𝓔} {c : K} (h : H * y = c • y) (F : K[X]) : 
   | monomial n a => rw [aeval_monomial, eval_monomial, mul_assoc, hp, ← Algebra.smul_def, smul_smul]
 
 /-- The polynomial with the simple roots `w ∈ Z`. -/
-noncomputable def nod (K : Type*) [Field K] (Z : Finset ℤ) : K[X] := ∏ w ∈ Z, (X - C (w : K))
+noncomputable def nod (K : Type*) [CommRing K] (Z : Finset ℤ) : K[X] := ∏ w ∈ Z, (X - C (w : K))
 
 /-- The Lagrange polynomial. -/
 noncomputable def lag (K : Type*) [Field K] (Z : Finset ℤ) (z : ℤ) : K[X] := Lagrange.basis Z (fun w : ℤ => (w : K)) z

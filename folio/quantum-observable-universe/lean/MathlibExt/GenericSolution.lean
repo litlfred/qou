@@ -26,17 +26,7 @@ namespace GenericSolution
 
 open MvPolynomial
 
-/-- A linear map of vector spaces has a generalised inverse. -/
-theorem exists_pseudoinverse {Q V W : Type*} [Field Q] [AddCommGroup V] [Module Q V] [AddCommGroup W] [Module Q W] (M : V →ₗ[Q] W) :
-    ∃ G : W →ₗ[Q] V, ∀ v, M (G (M v)) = M v := by
-  obtain ⟨g, hg⟩ := LinearMap.exists_rightInverse_of_surjective M.rangeRestrict M.range_rangeRestrict
-  obtain ⟨G, hG⟩ := g.exists_extend
-  refine ⟨G, fun v => ?_⟩
-  have h1 : G (M v) = g (M.rangeRestrict v) := LinearMap.congr_fun hG (M.rangeRestrict v)
-  rw [h1]
-  exact congrArg Subtype.val (LinearMap.congr_fun hg (M.rangeRestrict v))
-
-variable {R k Z N N' : Type*} [CommRing R] [IsDomain R] [Infinite R] [Field k] [Fintype N] [DecidableEq N] [Fintype N'] [DecidableEq N']
+variable {R k Z N N' : Type*} [CommRing R] [IsDomain R] [Infinite R] [CommRing k] [Fintype N] [DecidableEq N] [Fintype N'] [DecidableEq N']
 
 /-- The system with the coefficients `M`. -/
 def sys {A : Type*} [CommRing A] (M : N' → N → A) (x : N → A) (i : N') : A := ∑ j, M i j * x j
@@ -55,7 +45,11 @@ theorem exists_integral (M : N' → N → R) : ∃ (δ : R) (G : N → N' → R)
   let L : (N → Q) →ₗ[Q] N' → Q := LinearMap.pi fun i => ∑ j, φ (M i j) • LinearMap.proj j
   have hL : ∀ x i, L x i = sys (fun i j => φ (M i j)) x i := fun x i => by
     simp [L, sys]
-  obtain ⟨G, hG⟩ := exists_pseudoinverse L
+  -- a generalised inverse of `L`
+  obtain ⟨G, hG⟩ : ∃ G : (N' → Q) →ₗ[Q] N → Q, ∀ v, L (G (L v)) = L v := by
+    obtain ⟨g, hg⟩ := LinearMap.exists_rightInverse_of_surjective L.rangeRestrict L.range_rangeRestrict
+    obtain ⟨G, hG⟩ := g.exists_extend
+    exact ⟨G, fun v => (congrArg L (LinearMap.congr_fun hG (L.rangeRestrict v))).trans (congrArg Subtype.val (LinearMap.congr_fun hg (L.rangeRestrict v)))⟩
   obtain ⟨δ, hδ⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors R) fun p : N × N' => G (Pi.single p.2 1) p.1
   choose G' hG' using fun p => hδ p
   have hGG : ∀ (y : N' → Q) j, φ δ * G y j = sys (fun j i => φ (G' (j, i))) y j := fun y j => by

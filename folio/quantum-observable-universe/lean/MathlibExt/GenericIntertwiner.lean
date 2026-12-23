@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Determinant
 /-!
 # Invertible intertwiners at many points give one over the ring
 
-`exists_intertwiner`: let `R` be an infinite domain with homomorphisms `ev z : R → k` to a field that separate the elements of `R` from `0`. Let `A_j`, `B_j` be
+`exists_intertwiner`: let `R` be an infinite domain with homomorphisms `ev z : R → k` to a domain that separate the elements of `R` from `0`. Let `A_j`, `B_j` be
 finitely many endomorphisms of `R^ι`. If at each `z` an invertible operator carries the values of the `A_j` to those of the `B_j`, then there is `X` over `R` with
 `X A_j = B_j X` and `det X ≠ 0`.
 
@@ -118,7 +118,7 @@ theorem sys_comm {R S J : Type*} [CommRing R] [CommRing S] (A B : J → Module.E
     rw [Finset.sum_eq_single b (fun d _ hd => if_neg hd) fun h => absurd (Finset.mem_univ _) h, if_pos rfl]
 
 /-- **Invertible intertwiners at many points give one over the ring.** -/
-theorem exists_intertwiner {R k Z J : Type*} [CommRing R] [IsDomain R] [Infinite R] [Field k] [Fintype J] [DecidableEq J] (ev : Z → R →+* k)
+theorem exists_intertwiner {R k Z J : Type*} [CommRing R] [IsDomain R] [Infinite R] [CommRing k] [IsDomain k] [Fintype J] [DecidableEq J] (ev : Z → R →+* k)
     (hev : ∀ f : R, f ≠ 0 → ∃ z, ev z f ≠ 0) (A B : J → Module.End R (ι → R))
     (h : ∀ z, ∃ X : Module.End k (ι → k), LinearMap.det X ≠ 0 ∧ ∀ j, X * mapEnd (ev z) (A j) = mapEnd (ev z) (B j) * X) :
     ∃ X : Module.End R (ι → R), LinearMap.det X ≠ 0 ∧ ∀ j, X * A j = B j * X := by

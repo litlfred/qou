@@ -59,7 +59,7 @@ theorem titsEnd_rows_four (ν : Fin (n + 1) → ℕ) (j : Fin m) (f : rows ℂ m
 theorem expEnd_eq_expSum {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] {x : Module.End ℂ V} {N : ℕ} (h : x ^ N = 0) : expEnd x = expSum x N :=
   LinearMap.ext fun v => exp_apply_of_expAt ⟨N, fun K hK => by
     refine congrArg (fun T : Module.End ℂ V => T v) ?_
-    rw [expSum, expSum]
+    rw [expSum_eq, expSum_eq]
     refine (Finset.sum_subset (Finset.range_subset_range.2 hK) fun r _ hr => ?_).symm
     rw [pow_eq_zero_of_le (not_lt.1 fun h' => hr (Finset.mem_range.2 h')) h, smul_zero]⟩
 

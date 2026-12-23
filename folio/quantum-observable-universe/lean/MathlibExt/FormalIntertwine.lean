@@ -10,8 +10,6 @@ import Mathlib.LinearAlgebra.Trace
 `formal_intertwine`: let `x_i`, `A_n` be operators on `k^ι` and `y_i`, `B_n` operators on `k^{ι'}`, such that every map with `G x_i = y_i G` for all `i` satisfies
 `G A_n = B_n G` for all `n`. Then every map over the field of fractions of `k⟦X⟧` with `G x_i = y_i G` satisfies `G (Σ A_n Xⁿ) = (Σ B_n Xⁿ) G`.
 
-`finrank_range_eq`: an idempotent matrix over a commutative ring has the same rank after all homomorphisms to fields of characteristic zero, if one of them is injective.
-
 Base ring: any commutative ring `k`.
 -/
 
@@ -88,25 +86,7 @@ theorem formal_intertwine {k K : Type*} [CommRing k] [CommRing K] [Algebra k⟦X
 theorem trace_ent {A : Type*} [CommRing A] (T : Module.End A (ι → A)) : LinearMap.trace A (ι → A) T = ∑ a, ent T a a := by
   rw [LinearMap.trace_eq_matrix_trace A (Pi.basisFun A ι)]
   refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Matrix.diag_apply, LinearMap.toMatrix_apply, Pi.basisFun_apply, Pi.basisFun_repr]; rfl
-
-omit [DecidableEq ι] in
-theorem trace_idempotent {F : Type*} [Field F] {T : Module.End F (ι → F)} (h : T * T = T) :
-    LinearMap.trace F (ι → F) T = Module.finrank F (LinearMap.range T) :=
-  LinearMap.IsProj.trace (p := LinearMap.range T) (f := T) ⟨fun v => ⟨v, rfl⟩, by rintro _ ⟨v, rfl⟩; exact LinearMap.congr_fun h v⟩
-
-theorem cast_finrank {R F : Type*} [CommRing R] [Field F] (φ : R →+* F) {T : Module.End R (ι → R)} (h : T * T = T) :
-    φ (∑ a, ent T a a) = (Module.finrank F (LinearMap.range (mapEnd φ T)) : F) := by
-  rw [← trace_idempotent (T := mapEnd φ T) (by rw [← map_mul, h]), trace_ent, map_sum]
-  exact Finset.sum_congr rfl fun a _ => (ent_mapEnd φ T a a).symm
-
-theorem finrank_range_eq {R F F' : Type*} [CommRing R] [Field F] [CharZero F] [Field F'] [CharZero F'] {φ : R →+* F} (hφ : Function.Injective φ) (π : R →+* F')
-    {T : Module.End R (ι → R)} (h : T * T = T) :
-    Module.finrank F (LinearMap.range (mapEnd φ T)) = Module.finrank F' (LinearMap.range (mapEnd π T)) := by
-  have h1 := cast_finrank φ h
-  have h2 : ∑ a, ent T a a = (Module.finrank F (LinearMap.range (mapEnd φ T)) : R) := hφ (by rw [h1, map_natCast])
-  have h4 := cast_finrank π h
-  rw [h2, map_natCast] at h4
-  exact_mod_cast h4
+  change LinearMap.toMatrix _ _ _ _ _ = _
+  rw [LinearMap.toMatrix_apply, Pi.basisFun_apply, Pi.basisFun_repr]; rfl
 
 end GenericSolution

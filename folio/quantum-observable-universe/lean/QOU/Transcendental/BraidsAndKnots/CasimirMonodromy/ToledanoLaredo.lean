@@ -9,7 +9,7 @@ import MathlibExt.QuantumCasimir.Deformation
 `U_q(𝔰𝔩_{m+1})`, `q = e^{4πih}`, free of finite rank over `ℂ⟦h⟧`, with the weight multiplicities of `V`. For every such `W` the quantum Weyl group action of the braid
 group `B_{m+1}` on `W` is isomorphic to the formal monodromy on `V⟦h⟧` of the Casimir connection
 
-  `d − h Σ_{a ≠ b} (x_{ab} x_{ba} + x_{ba} x_{ab}) dz_a / (z_a − z_b)`, `x_{ab} = φ(E_{ab} − δ_{ab}/(m+1))`.
+  `d − h Σ_{a ≠ b} (x_{ab} x_{ba} + x_{ba} x_{ab}) d(z_a − z_b) / (z_a − z_b)`, `x_{ab} = φ(E_{ab} − δ_{ab}/(m+1))`.
 
 *Proof.* The operators `x_{ab}` satisfy the relations of `𝔤𝔩_{m+1}` (`glRelations_of_rep`). The module `W` exists by `exists_deformation`. The isomorphism is
 `casimir_quantumWeyl_braid`. ∎

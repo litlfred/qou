@@ -44,39 +44,39 @@ variable {𝓔₁ 𝓔₂ 𝓔₃ : Type*} [Ring 𝓔₁] [Algebra A 𝓔₁] [R
   (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i) (hT : TensorSerre ρ σ) (hT' : TensorSerre σ τ)
 
 /-- `K_i^z` acts on the tensor product by `K_i^z ⊗ K_i^z`. -/
-lemma tens_Kz (i : I) (z : ℤ) : (ρ.tens σ hs hT).Kz i z = ρ.Kz i z ⊗ₜ σ.Kz i z :=
+lemma tensR_Kz (i : I) (z : ℤ) : (ρ.tensR σ hs hT).Kz i z = ρ.Kz i z ⊗ₜ σ.Kz i z :=
   ext_tP ρ σ fun μ ν => by
-    rw [← tens_P_mul hs hT, ← mul_assoc, Kz_P, smul_mul_assoc, tens_P_mul, Algebra.TensorProduct.tmul_mul_tmul,
+    rw [← tensR_P_mul hs hT, ← mul_assoc, Kz_P, smul_mul_assoc, tensR_P_mul, Algebra.TensorProduct.tmul_mul_tmul,
       Kz_P, Kz_P, smul_tmul_smul, ← Units.val_mul, ← zpow_add, Pi.add_apply, mul_add]
 
 /-- The change of brackets. -/
 noncomputable abbrev assoc₃ : (𝓔₁ ⊗[A] 𝓔₂) ⊗[A] 𝓔₃ ≃ₐ[A] 𝓔₁ ⊗[A] (𝓔₂ ⊗[A] 𝓔₃) :=
   Algebra.TensorProduct.assoc A A 𝓔₁ 𝓔₂ 𝓔₃
 
-lemma assoc_tE (i : I) : assoc₃ (tE (ρ.tens σ hs hT) τ i) = tE ρ (σ.tens τ hs hT') i := by
-  rw [tE, tE, tens_Kz]
+lemma assoc_tE (i : I) : assoc₃ (tE (ρ.tensR σ hs hT) τ i) = tE ρ (σ.tensR τ hs hT') i := by
+  rw [tE, tE, tensR_Kz]
   change assoc₃ (tE ρ σ i ⊗ₜ τ.Kz i 1 + _) = _ + 1 ⊗ₜ tE σ τ i
   rw [tE, tE, add_tmul, tmul_add, map_add, map_add, add_assoc]; rfl
 
-lemma assoc_tF (i : I) : assoc₃ (tF (ρ.tens σ hs hT) τ i) = tF ρ (σ.tens τ hs hT') i := by
-  rw [tF, tF, tens_Kz]
+lemma assoc_tF (i : I) : assoc₃ (tF (ρ.tensR σ hs hT) τ i) = tF ρ (σ.tensR τ hs hT') i := by
+  rw [tF, tF, tensR_Kz]
   change assoc₃ (tF ρ σ i ⊗ₜ 1 + _) = _ + _ ⊗ₜ tF σ τ i
   rw [tF, tF, add_tmul, tmul_add, map_add, map_add, add_assoc]; rfl
 
-lemma assoc_tP (μ : I → ℤ) : assoc₃ (tP (ρ.tens σ hs hT) τ μ) = tP ρ (σ.tens τ hs hT') μ := by
+lemma assoc_tP (μ : I → ℤ) : assoc₃ (tP (ρ.tensR σ hs hT) τ μ) = tP ρ (σ.tensR τ hs hT') μ := by
   rw [← AlgEquiv.eq_symm_apply]
   refine ext_three (ρ := ρ) (σ := σ) (τ := τ) fun ν κ l => ?_
-  have e1 : (ρ.P ν ⊗ₜ[A] σ.P κ) ⊗ₜ[A] τ.P l = ((ρ.tens σ hs hT).P (ν + κ) ⊗ₜ τ.P l) *
+  have e1 : (ρ.P ν ⊗ₜ[A] σ.P κ) ⊗ₜ[A] τ.P l = ((ρ.tensR σ hs hT).P (ν + κ) ⊗ₜ τ.P l) *
       ((ρ.P ν ⊗ₜ σ.P κ) ⊗ₜ 1) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, tens_P_mul, mul_one]
-  have e2 : ρ.P ν ⊗ₜ[A] (σ.P κ ⊗ₜ[A] τ.P l) = (ρ.P ν ⊗ₜ (σ.tens τ hs hT').P (κ + l)) *
+    rw [Algebra.TensorProduct.tmul_mul_tmul, tensR_P_mul, mul_one]
+  have e2 : ρ.P ν ⊗ₜ[A] (σ.P κ ⊗ₜ[A] τ.P l) = (ρ.P ν ⊗ₜ (σ.tensR τ hs hT').P (κ + l)) *
       (1 ⊗ₜ (σ.P κ ⊗ₜ τ.P l)) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, tens_P_mul, mul_one]
+    rw [Algebra.TensorProduct.tmul_mul_tmul, tensR_P_mul, mul_one]
   have e3 : (ρ.P ν ⊗ₜ[A] σ.P κ) ⊗ₜ[A] τ.P l = assoc₃.symm (ρ.P ν ⊗ₜ[A] (σ.P κ ⊗ₜ[A] τ.P l)) := rfl
-  have h1 : tP (ρ.tens σ hs hT) τ μ * ((ρ.P ν ⊗ₜ σ.P κ) ⊗ₜ τ.P l) =
+  have h1 : tP (ρ.tensR σ hs hT) τ μ * ((ρ.P ν ⊗ₜ σ.P κ) ⊗ₜ τ.P l) =
       if μ = ν + κ + l then (ρ.P ν ⊗ₜ σ.P κ) ⊗ₜ τ.P l else 0 := by
     rw [e1, ← mul_assoc, tP_mul', ite_mul, zero_mul]
-  have h2 : tP ρ (σ.tens τ hs hT') μ * (ρ.P ν ⊗ₜ (σ.P κ ⊗ₜ τ.P l)) =
+  have h2 : tP ρ (σ.tensR τ hs hT') μ * (ρ.P ν ⊗ₜ (σ.P κ ⊗ₜ τ.P l)) =
       if μ = ν + (κ + l) then ρ.P ν ⊗ₜ (σ.P κ ⊗ₜ τ.P l) else 0 := by
     rw [e2, ← mul_assoc, tP_mul', ite_mul, zero_mul]
   rw [h1, e3, ← map_mul, h2, add_assoc]
@@ -97,14 +97,14 @@ structure Comm (x : 𝓔₂) : Prop where
 
 variable {σ} (hT₂ : TensorSerre ρ σ) in
 /-- `1 ⊗ x` commutes with the action on `ρ ⊗ σ`. -/
-lemma Comm.right {x : 𝓔₂} (h : σ.Comm x) : (ρ.tens σ hs hT₂).Comm (1 ⊗ₜ x) where
+lemma Comm.right {x : 𝓔₂} (h : σ.Comm x) : (ρ.tensR σ hs hT₂).Comm (1 ⊗ₜ x) where
   E i := ((Commute.one_left _).tmul (commute_Kz h.P i 1)).add_right ((Commute.one_left _).tmul (h.E i))
   F i := ((Commute.one_left _).tmul (Commute.one_right _)).add_right ((Commute.one_left _).tmul (h.F i))
   P _ := Commute.sum_right _ _ _ fun _ _ => (Commute.one_left _).tmul (h.P _)
 
 variable {ρ} (hT₂ : TensorSerre ρ σ) in
 /-- `x ⊗ 1` commutes with the action on `ρ ⊗ σ`. -/
-lemma Comm.left {x : 𝓔₁} (h : ρ.Comm x) : (ρ.tens σ hs hT₂).Comm (x ⊗ₜ 1) where
+lemma Comm.left {x : 𝓔₁} (h : ρ.Comm x) : (ρ.tensR σ hs hT₂).Comm (x ⊗ₜ 1) where
   E i := ((h.E i).tmul (Commute.one_left _)).add_right ((Commute.one_right _).tmul (Commute.one_left _))
   F i := ((h.F i).tmul (Commute.one_left _)).add_right ((commute_Kz h.P i (-1)).tmul (Commute.one_left _))
   P _ := Commute.sum_right _ _ _ fun _ _ => (h.P _).tmul (Commute.one_left _)
@@ -159,24 +159,24 @@ theorem intertwines_assocOf (ρ : QWt q a d (Module.End A M)) (σ : QWt q a d (M
     (hT' : TensorSerre σ τ) (hT₃ : TensorSerre (ρ.tensorOf σ hs hT) τ) (hT₄ : TensorSerre ρ (σ.tensorOf τ hs hT')) :
     Intertwines ((ρ.tensorOf σ hs hT).tensorOf τ hs hT₃) (ρ.tensorOf (σ.tensorOf τ hs hT') hs hT₄)
       (TensorProduct.assoc A M N Q).toLinearMap := by
-  have hl := map_tE (ρ := ρ.tens σ hs hT) (ρ' := ρ.tensorOf σ hs hT) (σ := τ) (σ' := τ) (φ := eT M N)
+  have hl := map_tE (ρ := ρ.tensR σ hs hT) (ρ' := ρ.tensorOf σ hs hT) (σ := τ) (σ' := τ) (φ := eT M N)
     (ψ := AlgHom.id A _) ⟨rfl, fun _ => rfl⟩ ⟨rfl, fun _ => rfl⟩
-  have hr := map_tE (ρ := ρ) (ρ' := ρ) (σ := σ.tens τ hs hT') (σ' := σ.tensorOf τ hs hT') (φ := AlgHom.id A _)
+  have hr := map_tE (ρ := ρ) (ρ' := ρ) (σ := σ.tensR τ hs hT') (σ' := σ.tensorOf τ hs hT') (φ := AlgHom.id A _)
     (ψ := eT N Q) ⟨rfl, fun _ => rfl⟩ ⟨rfl, fun _ => rfl⟩
   refine ⟨fun i x => ?_, fun i x => ?_, fun μ x => ?_⟩
-  · have h := assoc_eT (tE (ρ.tens σ hs hT) τ i) x
+  · have h := assoc_eT (tE (ρ.tensR σ hs hT) τ i) x
     rw [assoc_tE ρ σ τ hs hT hT', hl.1 i rfl rfl, hr.1 i rfl rfl] at h
     exact h
-  · have h := assoc_eT (tF (ρ.tens σ hs hT) τ i) x
+  · have h := assoc_eT (tF (ρ.tensR σ hs hT) τ i) x
     rw [assoc_tF ρ σ τ hs hT hT', hl.2.1 i rfl rfl, hr.2.1 i rfl rfl] at h
     exact h
-  · have h := assoc_eT (tP (ρ.tens σ hs hT) τ μ) x
+  · have h := assoc_eT (tP (ρ.tensR σ hs hT) τ μ) x
     rw [assoc_tP ρ σ τ hs hT hT', hl.2.2, hr.2.2] at h
     exact h
 
 /-- Commuting with the action, for the tensor product in the endomorphisms of `M ⊗ N`. -/
 lemma Comm.eT {ρ : QWt q a d (Module.End A M)} {σ : QWt q a d (Module.End A N)} {hs} {hT : TensorSerre ρ σ}
-    {x : Module.End A M ⊗[A] Module.End A N} (h : (ρ.tens σ hs hT).Comm x) :
+    {x : Module.End A M ⊗[A] Module.End A N} (h : (ρ.tensR σ hs hT).Comm x) :
     (ρ.tensorOf σ hs hT).Comm (QWt.eT M N x) :=
   ⟨fun i => (h.E i).map (QWt.eT M N), fun i => (h.F i).map (QWt.eT M N), fun μ => (h.P μ).map (QWt.eT M N)⟩
 

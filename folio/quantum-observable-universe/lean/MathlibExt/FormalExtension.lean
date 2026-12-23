@@ -87,15 +87,15 @@ include b in
 theorem coeffT_ext {z w : k⟦X⟧ ⊗[k] V} (h : ∀ n, coeffT n z = coeffT n w) : z = w :=
   (coordT b).injective (funext fun i => PowerSeries.ext fun n => by rw [coordT_coeff, coordT_coeff, h])
 
-section Field
+section Coordinates
 
-variable {F V : Type*} [Field F] [AddCommGroup V] [Module F V] [FiniteDimensional F V]
+variable {F V : Type*} [CommRing F] [Nontrivial F] [AddCommGroup V] [Module F V] [Module.Free F V] [Module.Finite F V]
 
 /-- **The action of `(End V)⟦X⟧` on `F⟦X⟧ ⊗ V`.** -/
 noncomputable def formalAct : (Module.End F V)⟦X⟧ →+* Module.End F⟦X⟧ (F⟦X⟧ ⊗[F] V) := actB (Module.finBasis F V)
 
 theorem coeffT_formalAct (f : (Module.End F V)⟦X⟧) (n : ℕ) (v : V) : coeffT n (formalAct f (1 ⊗ₜ[F] v)) = coeff n f v := coeffT_actB _ f n v
 
-end Field
+end Coordinates
 
 end GenericSolution

@@ -1,8 +1,6 @@
 import BraidKnotOctonion.MatrixFock
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Data.Nat.Factorial.Basic
+import MathlibExt.TruncatedExpLog
 import Mathlib.LinearAlgebra.Pi
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # The Tits lift of a transposition on polynomials in a matrix
@@ -30,9 +28,10 @@ section Exp
 
 variable {R V : Type*} [CommRing R] [Algebra ℚ R] [AddCommGroup V] [Module R V]
 
-/-- `Σ_{r < N} x^r / r!`. -/
-noncomputable def expSum (x : Module.End R V) (N : ℕ) : Module.End R V :=
-  ∑ r ∈ range N, algebraMap ℚ R (r.factorial : ℚ)⁻¹ • x ^ r
+/-- The first `N` terms of the exponential series. -/
+noncomputable abbrev expSum (x : Module.End R V) (N : ℕ) : Module.End R V := TruncExpLog.expSum R N x
+
+theorem expSum_eq (x : Module.End R V) (N : ℕ) : expSum x N = ∑ r ∈ range N, TruncExpLog.dpOne R r • x ^ r := rfl
 
 /-- The series `exp(x) f` is a finite sum with value `g`. -/
 def ExpAt (x : Module.End R V) (f g : V) : Prop := ∃ N₀, ∀ N, N₀ ≤ N → expSum x N f = g
@@ -47,7 +46,7 @@ theorem ExpAt.smul {x : Module.End R V} {f g : V} (h : ExpAt x f g) (c : R) : Ex
   exact ⟨N, fun K hK => by rw [map_smul, h K hK]⟩
 
 theorem ExpAt.of_eq_zero {x : Module.End R V} {f : V} (h : x f = 0) : ExpAt x f f := ⟨1, fun N hN => by
-  rw [expSum, LinearMap.sum_apply, sum_eq_single_of_mem 0 (mem_range.2 (by omega))]
+  rw [expSum_eq, LinearMap.sum_apply, sum_eq_single_of_mem 0 (mem_range.2 (by omega))]
   · simp
   · intro r _ hr
     obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hr
@@ -64,18 +63,13 @@ theorem pow_mul_of_bracket {x X Y : Module.End R V} (h1 : x * X = X * x + Y) (h2
 
 theorem expSum_mul {x X Y : Module.End R V} (h1 : x * X = X * x + Y) (h2 : x * Y = Y * x) (N : ℕ) :
     expSum x (N + 1) * X = X * expSum x (N + 1) + Y * expSum x N := by
-  rw [expSum, sum_range_succ', expSum, add_mul, sum_mul, mul_add, mul_sum, mul_sum,
+  rw [expSum_eq, sum_range_succ', expSum_eq, add_mul, sum_mul, mul_add, mul_sum, mul_sum,
     add_right_comm, ← sum_add_distrib]
   congr 1
   · refine sum_congr rfl fun r _ => ?_
     rw [smul_mul_assoc, pow_mul_of_bracket h1 h2, smul_add, mul_smul_comm, mul_smul_comm, smul_smul]
     congr 2
-    rw [← map_natCast (algebraMap ℚ R), ← map_mul, Nat.factorial_succ]
-    congr 1
-    have h3 : ((r + 1 : ℕ) : ℚ) ≠ 0 := by exact_mod_cast r.succ_ne_zero
-    have h4 : (r.factorial : ℚ) ≠ 0 := by exact_mod_cast r.factorial_ne_zero
-    push_cast at h3 ⊢
-    field_simp
+    rw [mul_comm]; push_cast; exact TruncExpLog.succ_mul_dpOne r
   · rw [pow_zero, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
 
 /-- `exp(x) X f = (X + Y) exp(x) f`, if `[x, X] = Y` commutes with `x`. -/

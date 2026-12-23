@@ -1,3 +1,4 @@
+import MathlibExt.TruncatedExpLog
 import BraidKnotOctonion.InitialWords
 import BraidKnotOctonion.FlipAlgebra
 
@@ -59,20 +60,17 @@ variable [CharZero K] {d n N r k D : ℕ}
 
 variable (K d) in
 /-- The symmetriser of `(K^d)^{⊗r}`. -/
-noncomputable def symP (r : ℕ) : Module.End K (Tensor K d r) := (r.factorial : K)⁻¹ • ∑ π : Equiv.Perm (Fin r), permE K d π
+noncomputable def symP (r : ℕ) : Module.End K (Tensor K d r) := TruncExpLog.dpOne K r • ∑ π : Equiv.Perm (Fin r), permE K d π
 
 theorem symP_fix {φ : Tensor K d r} (h : ∀ π, permE K d π φ = φ) : symP K d r φ = φ := by
   rw [symP, LinearMap.smul_apply, LinearMap.sum_apply, Finset.sum_congr rfl fun π _ => h π, Finset.sum_const, Finset.card_univ,
-    Fintype.card_perm, Fintype.card_fin, ← Nat.cast_smul_eq_nsmul K, smul_smul, inv_mul_cancel₀, one_smul]
-  exact_mod_cast r.factorial_ne_zero
+    Fintype.card_perm, Fintype.card_fin, ← Nat.cast_smul_eq_nsmul K, smul_smul, mul_comm, TruncExpLog.factorial_mul_dpOne, one_smul]
 
-omit [CharZero K] in
 theorem permE_symP (τ : Equiv.Perm (Fin r)) (φ : Tensor K d r) : permE K d τ (symP K d r φ) = symP K d r φ := by
   rw [symP, LinearMap.smul_apply, map_smul, LinearMap.sum_apply, map_sum]
   refine congrArg _ (Fintype.sum_equiv (Equiv.mulLeft τ) _ _ fun π => funext fun c => ?_)
   rfl
 
-omit [CharZero K] in
 theorem symP_mem_flipAlg : ∃ x ∈ flipAlg K d r, endOf K d (r + 1) x = symP K d (r + 1) :=
   exists_flip (Submodule.smul_mem _ _ (Submodule.sum_mem _ fun π _ => Submodule.subset_span ⟨π, rfl⟩))
 

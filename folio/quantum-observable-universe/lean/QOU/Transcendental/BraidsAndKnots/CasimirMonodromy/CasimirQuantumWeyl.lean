@@ -8,7 +8,7 @@ import MathlibExt.IdempotentRank
 
 Let `𝔤𝔩_{m+1}` act on a finite-dimensional complex vector space `V`, by operators `x_{ab}`. The formal monodromy of the Casimir connection
 
-  `d − h Σ_{a ≠ b} (x_{ab} x_{ba} + x_{ba} x_{ab}) dz_a / (z_a − z_b)`
+  `d − h Σ_{a ≠ b} (x_{ab} x_{ba} + x_{ba} x_{ab}) d(z_a − z_b) / (z_a − z_b)`
 
 is a representation of the braid group `B_{m+1}` on `V⟦h⟧ = ℂ⟦h⟧ ⊗ V`. Let `W` be a module of `U_q(𝔰𝔩_{m+1})`, `q = e^{4πih}`, free of finite rank over `ℂ⟦h⟧`, with the same weight
 multiplicities as `V`.
