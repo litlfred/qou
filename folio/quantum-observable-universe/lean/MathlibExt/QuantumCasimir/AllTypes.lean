@@ -110,7 +110,7 @@ lemma exists_of_generic {B : Type u} [CommRing B] [Nontrivial B] [Algebra ℚ B]
     [AddCommGroup V] [Module (FractionRing R) V] {ρ : QWt TK a d (Module.End (FractionRing R) V)}
     {v : V} (hv : ρ.IsHighest lam v) (hv0 : v ≠ 0) :
     ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module B W) (σ : QWt q a d (Module.End B W)) (w : W),
-      w ≠ 0 ∧ σ.IsHighest lam w ∧ Module.Finite B W ∧
+      w ≠ 0 ∧ σ.IsHighest lam w ∧ Module.Free B W ∧ Module.Finite B W ∧
       ∀ μ, Module.finrank B (LinearMap.range (σ.P μ)) =
         Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ)) := by
   obtain ⟨ht, hht⟩ := h.exists_ht
@@ -144,28 +144,37 @@ lemma exists_of_generic {B : Type u} [CommRing B] [Nontrivial B] [Algebra ℚ B]
       (∀ μ, Module.finrank B (LinearMap.range (τ'.P μ))
         = Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ))) →
       ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module B W) (σ : QWt q a d (Module.End B W))
-        (w : W), w ≠ 0 ∧ σ.IsHighest lam w ∧ Module.Finite B W ∧
+        (w : W), w ≠ 0 ∧ σ.IsHighest lam w ∧ Module.Free B W ∧ Module.Finite B W ∧
         ∀ μ, Module.finrank B (LinearMap.range (σ.P μ))
           = Module.finrank (FractionRing R) (LinearMap.range (ρ.P μ)) := by
     rintro _ rfl τ' h3 h4
-    exact ⟨_, _, _, τ', _, hx0, h3, inferInstance, h4⟩
+    exact ⟨_, _, _, τ', _, hx0, h3, inferInstance, inferInstance, h4⟩
   exact aux _ (evq_T q) _ h1 h2
 
 include hoff
 
 /-- **Specialisation at `q`.** For every dominant `λ` and every unit `q` of a commutative
-`ℚ`-algebra, roots of unity and `1` included, there is a highest-weight module of highest weight `λ` whose weight multiplicities do
+`ℚ`-algebra, roots of unity and `1` included, there is a highest-weight module of highest weight `λ`, free of finite rank, whose weight multiplicities do
 not depend on `q`. -/
+theorem exists_free_specialisation {B : Type u} [CommRing B] [Nontrivial B] [Algebra ℚ B] (q : Bˣ) {lam : I → ℤ}
+    (hlam : ∀ i, 0 ≤ lam i) :
+    ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module B V) (ρ : QWt q a d (Module.End B V)) (v : V),
+      v ≠ 0 ∧ ρ.IsHighest lam v ∧ Module.Free B V ∧ Module.Finite B V ∧
+      ∀ μ, Module.finrank B (LinearMap.range (ρ.P μ)) = genMult a d lam μ := by
+  have hU := fun i => (qInt_ne_zero_of_not_root (d := d) TK_pow_ne_one h.pos_d i)
+  obtain ⟨ρ, v, hv0, hv, hP⟩ := exists_verma_quotient (q := TK) (lam := lam) h hoff (fun i => (hU i).1.isUnit)
+    (fun i m hm => ((hU i).2 m hm).isUnit) hlam
+  obtain ⟨V, i1, i2, σ, w, hw0, hw, i3, i4, hm⟩ := exists_of_generic h q hv hv0
+  exact ⟨V, i1, i2, σ, w, hw0, hw, i3, i4, fun μ => by rw [hm, hP, genMult]⟩
+
+/-- `exists_free_specialisation` without the statement that the module is free. -/
 theorem exists_specialisation {B : Type u} [CommRing B] [Nontrivial B] [Algebra ℚ B] (q : Bˣ) {lam : I → ℤ}
     (hlam : ∀ i, 0 ≤ lam i) :
     ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module B V) (ρ : QWt q a d (Module.End B V)) (v : V),
       v ≠ 0 ∧ ρ.IsHighest lam v ∧ Module.Finite B V ∧
       ∀ μ, Module.finrank B (LinearMap.range (ρ.P μ)) = genMult a d lam μ := by
-  have hU := fun i => (qInt_ne_zero_of_not_root (d := d) TK_pow_ne_one h.pos_d i)
-  obtain ⟨ρ, v, hv0, hv, hP⟩ := exists_verma_quotient (q := TK) (lam := lam) h hoff (fun i => (hU i).1.isUnit)
-    (fun i m hm => ((hU i).2 m hm).isUnit) hlam
-  obtain ⟨V, i1, i2, σ, w, hw0, hw, i3, hm⟩ := exists_of_generic h q hv hv0
-  exact ⟨V, i1, i2, σ, w, hw0, hw, i3, fun μ => by rw [hm, hP, genMult]⟩
+  obtain ⟨V, i1, i2, σ, w, hw0, hw, -, i4, hm⟩ := exists_free_specialisation h hoff q hlam
+  exact ⟨V, i1, i2, σ, w, hw0, hw, i4, hm⟩
 
 end Specialise
 
