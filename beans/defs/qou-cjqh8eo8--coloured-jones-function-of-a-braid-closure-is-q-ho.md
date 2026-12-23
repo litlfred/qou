@@ -1,5 +1,6 @@
 ---
 # qou-cjqh8eo8
+$schema: bean/1.0.0
 title: Coloured Jones function of a braid closure is q-holonomic (Garoufalidis-Le Thm 1)
 status: in-progress
 type: task

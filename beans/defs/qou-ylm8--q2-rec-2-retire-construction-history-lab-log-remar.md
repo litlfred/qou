@@ -2,11 +2,11 @@
 # qou-ylm8
 $schema: bean/1.0.0
 title: 'Q2-Rec-2: Retire construction-history & lab-log remarks to fsh-guts across 1,541 remark blocks (2026-12-07 one-voice rule)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-09T16:44:57Z
-updated_at: 2026-12-22T22:43:09Z
+updated_at: 2026-12-23T00:01:14Z
 parent: qou-aajn
 ---
 
@@ -27,3 +27,7 @@ All 1,603 remark blocks were scanned, paragraph by paragraph, for construction-h
 ## 2026-12-22 — the sweep is done
 
 The remark sweep is done (measurement above). The only change left is dropping the work-item pointer from the status line of proton-muon-subtraction-offset-twelve-instance, which is on an owner card. Close this item once that card is answered.
+
+## 2026-12-23 — done
+
+The remark sweep is complete. The one leftover pointer was removed in PR #17746 (issue #17745), merged 2026-12-22T23:53:38Z, merge commit 0bbfcb936b5b5f738e2a10909254ea45bb1ca4f1. The owner approved it on a card on 2026-12-22. Across all 1,603 remarks, no other construction-history paragraph remains (measurement above).
