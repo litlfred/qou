@@ -13,7 +13,7 @@ Owner request 2026-12-23, verbatim: "Go through and review all results in which 
 
 ## Done on the branch
 
-Thirteen O(.) terms in closed form, three explicit two-sided bounds, the isospin reading of prop:wigner-coefficient-from-channel-split corrected. Opening the pull request waits on the owner's card.
+Thirteen O(.) terms in closed form, three explicit two-sided bounds, the isospin reading of prop:wigner-coefficient-from-channel-split corrected. Pull request 18365, approved on the owner's card 2026-12-23 13:56Z.
 
 ## Remaining (audit section E)
 
