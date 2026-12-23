@@ -21,10 +21,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- **The Green function solves the discrete Poisson equation.** -/
 theorem green_poisson (hι : 3 ≤ Fintype.card ι) {S : Finset (ι → ℤ)}
-    {w : (ι → ℤ) → ℝ} (hw : ∀ e ∈ S, 0 ≤ w e) {A : Matrix ι ι ℤ} (hA : A.det ≠ 0)
-    (hAS : ∀ i, A i ∈ S ∧ 0 < w (A i)) (hS : ∀ e ∈ S, -e ∈ S ∧ w (-e) = w e) (v : ι → ℤ) :
+    {w : (ι → ℤ) → ℝ} (hw : ∀ e ∈ S, 0 ≤ w e) {a : ι → ι → ℤ} (ha : LinearIndependent ℤ a)
+    (haS : ∀ i, a i ∈ S ∧ 0 < w (a i)) (hS : ∀ e ∈ S, -e ∈ S ∧ w (-e) = w e) (v : ι → ℤ) :
     ∑ e ∈ S, w e * (green S w v - green S w (v + e)) = if v = 0 then 1 else 0 := by
-  have hint := integrable_green hι hw hA hAS
+  have hint := integrable_green hι hw ha haS
   have hre : (if v = 0 then 1 else 0 : ℝ) = ∫ x : UnitAddTorus ι, (mFourier v x).re := by
     have h : Integrable (mFourier v) := (map_continuous _).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
@@ -36,7 +36,7 @@ theorem green_poisson (hι : 3 ≤ Fintype.card ι) {S : Finset (ι → ℤ)}
   rw [← integral_finset_sum S (f := fun e x => w e * ((mFourier v x).re * (symbol S w x)⁻¹
     - (mFourier (v + e) x).re * (symbol S w x)⁻¹)) fun e _ => ((hint v).sub (hint (v + e))).const_mul _]
   refine integral_congr_ae ?_
-  filter_upwards [(ae_symbol_pos_and_integrable hι hw hA hAS).1] with x hx
+  filter_upwards [(ae_symbol_pos_and_integrable hι hw ha haS).1] with x hx
   have him : ∑ e ∈ S, w e * (mFourier e x).im = 0 := by
     have : ∑ e ∈ S, w e * (mFourier e x).im = ∑ e ∈ S, -(w e * (mFourier e x).im) := by
       refine Finset.sum_nbij' (fun e => -e) (fun e => -e) (fun e he => (hS e he).1)

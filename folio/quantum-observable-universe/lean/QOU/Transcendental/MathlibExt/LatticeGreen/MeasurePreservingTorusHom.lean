@@ -3,7 +3,7 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
-# Endomorphisms of nonzero determinant preserve the measure
+# Surjective endomorphisms of the torus preserve the measure
 
 A continuous surjection of compact groups preserves Haar measure.
 
@@ -20,13 +20,13 @@ open MeasureTheory UnitAddTorus Set Filter Topology
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A matrix of nonzero determinant gives a measure-preserving map. -/
-theorem measurePreserving_torusHom {A : Matrix ι ι ℤ} (hA : A.det ≠ 0) :
-    MeasureTheory.MeasurePreserving (torusHom A) volume volume := by
+/-- A linearly independent family gives a measure-preserving map. -/
+theorem measurePreserving_torusHom {a : ι → ι → ℤ} (ha : LinearIndependent ℤ a) :
+    MeasureTheory.MeasurePreserving (torusHom a) volume volume := by
   haveI : (volume : Measure (UnitAddTorus ι)).IsAddHaarMeasure :=
     inferInstanceAs (Measure.pi fun _ : ι => (volume : Measure UnitAddCircle)).IsAddHaarMeasure
-  have hcont : Continuous (torusHom A) :=
+  have hcont : Continuous (torusHom a) :=
     continuous_pi fun _ => continuous_finset_sum _ fun j _ => (continuous_apply j).zsmul _
-  exact AddMonoidHom.measurePreserving hcont (surjective_torusHom hA) rfl
+  exact AddMonoidHom.measurePreserving hcont (surjective_torusHom ha) rfl
 
 end LatticeGreen

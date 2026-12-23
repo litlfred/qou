@@ -18,10 +18,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The integrand of the Green function is integrable. -/
 theorem integrable_green (hι : 3 ≤ Fintype.card ι) {S : Finset (ι → ℤ)}
-    {w : (ι → ℤ) → ℝ} (hw : ∀ e ∈ S, 0 ≤ w e) {A : Matrix ι ι ℤ} (hA : A.det ≠ 0)
-    (hAS : ∀ i, A i ∈ S ∧ 0 < w (A i)) (v : ι → ℤ) :
+    {w : (ι → ℤ) → ℝ} (hw : ∀ e ∈ S, 0 ≤ w e) {a : ι → ι → ℤ} (ha : LinearIndependent ℤ a)
+    (haS : ∀ i, a i ∈ S ∧ 0 < w (a i)) (v : ι → ℤ) :
     MeasureTheory.Integrable fun x : UnitAddTorus ι => (mFourier v x).re * (symbol S w x)⁻¹ := by
-  refine (ae_symbol_pos_and_integrable hι hw hA hAS).2.bdd_mul
+  refine (ae_symbol_pos_and_integrable hι hw ha haS).2.bdd_mul
     (Continuous.aestronglyMeasurable (by fun_prop)) ⟨1, fun x => ?_⟩
   exact (Complex.abs_re_le_norm _).trans (((mFourier v).norm_coe_le_norm x).trans mFourier_norm.le)
 

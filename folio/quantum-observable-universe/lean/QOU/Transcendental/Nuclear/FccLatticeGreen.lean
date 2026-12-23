@@ -25,12 +25,12 @@ noncomputable instance fccLatticeGreen : FccLatticeGreen
     (fun v => 4 * LatticeGreen.green fccNearestNeighbors (fun _ => 1) v) where
   watson_comb_four_norm _ := rfl
   fcc_oh_nn_symm e he := by
-    obtain ⟨h1, h2, h3⟩ := fccRot_spec e he
-    conv_lhs => rw [← h2]
-    exact LatticeGreen.green_vecMul h1 (fun e' he' => ⟨h3 e' he', rfl⟩) _
+    obtain ⟨h1, h2⟩ := fccMove_spec e he
+    conv_lhs => rw [← h1]
+    exact LatticeGreen.green_map (fccMove_injective he) (fun e' he' => ⟨h2 e' he', rfl⟩) _
   fcc_origin_poisson := by
     have h := LatticeGreen.green_poisson (S := fccNearestNeighbors) (w := fun _ => 1) (by simp)
-      (fun _ _ => zero_le_one) fcc_basis.1 (fun i => ⟨fcc_basis.2 i, one_pos⟩)
+      (fun _ _ => zero_le_one) fccFrame_linearIndependent (fun i => ⟨fccFrame_mem i, one_pos⟩)
       (fun e he => ⟨fcc_neg e he, rfl⟩) 0
     simpa [Finset.sum_sub_distrib, fccNearestNeighbors_card] using h
 
