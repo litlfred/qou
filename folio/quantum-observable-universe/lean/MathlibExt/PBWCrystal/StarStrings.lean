@@ -30,13 +30,12 @@ variable {V : Type*} [AddCommGroup V] [Module K V] {q : Kˣ} {F E : Module.End K
   (comm : ∀ x, E (F x) = x + ((q⁻¹ : Kˣ) : K) ^ 2 • F (E x))
 include hu comm
 
-theorem E_pow_dp (k : ℕ) : ∃ c : Kˣ, ∀ u, E u = 0 → (E ^ k) (dp q F k u) = (c : K) • u := by
+/-- `E^k F^{(k)} u = p^{-k(k-1)/2} u` for `E u = 0`. -/
+theorem E_pow_dp (k : ℕ) {u : V} (h : E u = 0) : (E ^ k) (dp q F k u) = ((∏ i ∈ Finset.range k, q⁻¹ ^ i : Kˣ) : K) • u := by
   induction k with
-  | zero => exact ⟨1, fun u _ => by simp⟩
+  | zero => simp
   | succ k ih =>
-    obtain ⟨c, hc⟩ := ih
-    refine ⟨q⁻¹ ^ k * c, fun u h => ?_⟩
-    rw [pow_succ, Module.End.mul_apply, E_dp_aux hu comm, h, map_zero, smul_zero, add_zero, map_smul, hc u h, smul_smul]
+    rw [pow_succ, Module.End.mul_apply, E_dp_aux hu comm, h, map_zero, smul_zero, add_zero, map_smul, ih, smul_smul, Finset.prod_range_succ, mul_comm]
     simp
 
 theorem E_pow_dp_lt (k : ℕ) {u : V} (h : E u = 0) : (E ^ (k + 1)) (dp q F k u) = 0 := by
@@ -67,9 +66,8 @@ theorem exists_strings_of_nil (nil : ∀ x, ∃ n, (E ^ n) x = 0) : ∃ f e, Str
       obtain rfl : k = n := by omega
       have h1 := congrArg (E ^ k) (hsum (k + 1) g hg)
       rw [h0, map_zero, map_sum, Finset.sum_range_succ, Finset.sum_eq_zero, zero_add] at h1
-      · obtain ⟨c, hc⟩ := E_pow_dp hu comm k
-        rw [hc _ (LinearMap.mem_ker.1 (g k).2)] at h1
-        exact Subtype.ext (c.isUnit.smul_eq_zero.1 h1.symm)
+      · rw [E_pow_dp hu comm k (LinearMap.mem_ker.1 (g k).2)] at h1
+        exact Subtype.ext ((Units.isUnit _).smul_eq_zero.1 h1.symm)
       · intro i hi
         obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_lt (Finset.mem_range.1 hi)
         rw [show k = m + (i + 1) by omega, pow_add, Module.End.mul_apply, E_pow_dp_lt hu comm i (LinearMap.mem_ker.1 (g i).2), map_zero]
@@ -79,10 +77,10 @@ theorem exists_strings_of_nil (nil : ∀ x, ∃ n, (E ^ n) x = 0) : ∃ f e, Str
     | zero => intro x hx; exact ⟨0, by rw [map_zero]; simpa using hx.symm⟩
     | succ n ih =>
       intro x hx
-      obtain ⟨c, hc⟩ := E_pow_dp hu comm n
+      let c : Kˣ := ∏ i ∈ Finset.range n, q⁻¹ ^ i
       have h1 : E (((c⁻¹ : Kˣ) : K) • (E ^ n) x) = 0 := by rw [map_smul, ← Module.End.mul_apply, ← pow_succ', hx, smul_zero]
       obtain ⟨g, hg⟩ := ih (x - dp q F n (((c⁻¹ : Kˣ) : K) • (E ^ n) x)) (by
-        rw [map_sub, hc _ h1, smul_smul, Units.mul_inv, one_smul, sub_self])
+        rw [map_sub, E_pow_dp hu comm n h1, smul_smul, Units.mul_inv, one_smul, sub_self])
       exact ⟨g + Finsupp.single n ⟨_, h1⟩, by rw [map_add, hg, hΘ, sub_add_cancel]⟩
   let L : (ℕ →₀ W) ≃ₗ[K] V := LinearEquiv.ofBijective Θ
     ⟨(injective_iff_map_eq_zero Θ).2 fun g hg => hinj (g.support.sup id + 1) g (fun k hk => by
@@ -134,6 +132,59 @@ theorem Strings.intertwine {V V' : Type*} [AddCommGroup V] [Module K V] [AddComm
       cases k with
       | zero => simp [H.e_zero _ h, H'.e_zero _ (h0 u h)]
       | succ k => rw [H.e_dp _ _ h, map_dp hF, map_dp hF, H'.e_dp _ _ (h0 u h)]
+
+/-- `E^M y = p^{-M(M-1)/2} ẽ^M y` if `E^{M+1} y = 0`. -/
+theorem Strings.E_pow_top {V : Type*} [AddCommGroup V] [Module K V] {q : Kˣ} {F E f e : Module.End K V} (H : Strings q F E f e)
+    (hu : ∀ n, IsUnit (qInt q (n + 1))) (M : ℕ) {y : V} (hy : (E ^ (M + 1)) y = 0) :
+    (E ^ M) y = ((∏ i ∈ Finset.range M, q⁻¹ ^ i : Kˣ) : K) • (e ^ M) y := by
+  let c : Kˣ := ∏ i ∈ Finset.range M, q⁻¹ ^ i
+  obtain ⟨n, hn⟩ := H.sum_Pr y
+  have h1 : ∑ k ∈ Finset.range (M + 1), Pr f e k y = y := by
+    conv_rhs => rw [← hn (n + (M + 1)) (by omega)]
+    refine Finset.sum_subset (Finset.range_subset_range.2 (by omega)) fun k _ hk => H.Pr_eq_zero hu hy (by simpa using hk)
+  have h2 : ∀ k ≤ M, ∀ x, (E ^ M) (Pr f e k x) = (c : K) • (e ^ M) (Pr f e k x) := fun k hk =>
+    H.ext (g := E ^ M * Pr f e k) (h := (c : K) • (e ^ M * Pr f e k)) fun j u h => by
+      rw [LinearMap.smul_apply, Module.End.mul_apply, Module.End.mul_apply, H.Pr_dp _ _ h]
+      split_ifs with hj
+      · subst hj
+        rcases Nat.lt_or_ge j M with h3 | h3
+        · rw [H.e_pow_lt _ _ h h3, smul_zero]
+          obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt h3
+          rw [show j + m + 1 = m + (j + 1) by omega, pow_add, Module.End.mul_apply, E_pow_dp_lt hu H.comm j h, map_zero]
+        · obtain rfl : j = M := by omega
+          have h4 := H.e_pow j 0 h
+          rw [zero_add, dp_zero, Module.End.one_apply] at h4
+          rw [h4, E_pow_dp hu H.comm j h]
+      · simp
+  conv_lhs => rw [← h1]
+  conv_rhs => rw [← h1]
+  rw [map_sum, map_sum, Finset.smul_sum]
+  exact Finset.sum_congr rfl fun k hk => h2 k (by have := Finset.mem_range.1 hk; omega) y
+
+/-- `ẽ b_y` is homogeneous. -/
+theorem StringData.e_wt {V J W : Type*} [DecidableEq J] [Add W] [AddCommGroup V] [Module K V] {b : Module.Basis J K V} {N : J → K} {S : Subring K}
+    {q : Kˣ} {F E f e : Module.End K V} {ε : J → ℕ} {R : J → J} {wt : J → W} {s : W} {ht : W → ℕ} (D : StringData S q b N F E ε R wt s ht)
+    (H : Strings q F E f e) (hS : AtZero S q) {y d : J} (h : b.repr (e (b y)) d ≠ 0) : wt y = wt d + s := by
+  by_contra h1
+  refine h ?_
+  obtain ⟨m, hm⟩ := H.sum_Pr (b y)
+  have h0 : e (Pr f e 0 (b y)) = 0 :=
+    H.ext (g := e * Pr f e 0) (h := 0) (fun k u h => by
+      rw [Module.End.mul_apply, H.Pr_dp _ _ h]
+      split_ifs with hk
+      · subst hk; simpa using H.e_zero _ h
+      · simp) (b y)
+  rw [← hm (m + 1) (by omega), Finset.sum_range_succ', map_add, h0, add_zero, map_sum, map_sum, Finsupp.finset_sum_apply]
+  refine Finset.sum_eq_zero fun k _ => ?_
+  by_cases hy : ht (wt y) = 0
+  · have h2 : E (b y) = 0 := b.repr.injective (Finsupp.ext fun d => by
+      by_contra h; have := D.deg_E y d (by simpa using h); omega)
+    have h3 := H.Pr_dp (k + 1) 0 h2
+    rw [dp_zero, Module.End.one_apply, if_neg (by omega)] at h3
+    simp [h3]
+  · obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero hy
+    by_contra h2
+    exact h1 ((D.e_coord H hS (fun z _ => D.good H hS z) k y hn d).2 h2)
 
 /-! ### The module `V h` -/
 
@@ -473,6 +524,13 @@ theorem data {S : Subring K} (hS : AtZero S p) :
         rw [mul_zero]
         exact ⟨fun h5 => by omega, S.zero_mem, fun _ _ => Sm.zero⟩
     exact ⟨fun d => (key d).2.1, fun d hd hd' => (key d).2.2 hd hd', (key _).1 rfl⟩
+
+/-- Kashiwara's operators exist on `V h`. -/
+theorem strings {S : Subring K} (hS : AtZero S p) : ∃ f e, Strings p (G p h) (Es p h) f e := by
+  refine exists_strings_of_nil (isUnit_qInt hS) comm fun x => ⟨((b h).repr x).support.sup (fun y => y.1.1 + y.1.2) + 1, ?_⟩
+  refine (data hS).E_nil _ x fun c hc => ?_
+  have := Finset.le_sup (f := fun y : J h => y.1.1 + y.1.2) (Finsupp.mem_support_iff.2 hc)
+  simp only at this; omega
 
 end Two
 
