@@ -577,6 +577,11 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is about points of the projective line P^1(K) and which of them the sixty maps identify. The proof reads one zero factor off a product of sixty, and item 4 solves an equation of degree sixty over an algebraically closed field. A domain embeds in its fraction field, so nothing is lost there; with zero divisors item 2 fails."
   },
+  "folio/quantum-observable-universe/brings-surface/type-d-algebra-level-k.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the block states the algebra over any commutative ring in which 2 is invertible, and the Temperley–Lieb case over a commutative ring. The field is kept only for the abstract fusion category of the first part, where the objects are simple and the fusion rules are read off from dimensions of morphism spaces."
+  },
   "folio/quantum-observable-universe/dynamics-of-the-vacuum/braiding-eigenvalue-extraction.md": {
    "field_on_ring_algebra": 3,
    "pr": "qou-aq30 second half",
