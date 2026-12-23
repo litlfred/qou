@@ -1,5 +1,6 @@
 ---
 # qou-bcdrlsnx
+$schema: bean/1.0.0
 title: Drain the analysis counters added by the Bost-Connes and type III_1 proofs
 status: in-progress
 type: task
