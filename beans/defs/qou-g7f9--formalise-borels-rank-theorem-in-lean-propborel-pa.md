@@ -145,3 +145,9 @@ Side task: PR #17812 (quasi-zeros) is held. An independent review found that UGB
 - `KTheory.borelRankTheorem_field F : HasBorelRanks F r1 r2`, `KTheory.subsingleton_kGroup_field_even`, `KTheory.finrank_kGroup_field_odd`, for every number field F. Compiled with all threads' files in one tree (641 repository files); axioms propext, Classical.choice, Quot.sound.
 - `borel-assembled.bundle` (same folder) now has head 324dfd4214: 456 new files, 6 changed. Two clashes between branches were fixed there: `DedekindGL.lean` uses `mapStableGL`, and `homologyMap_prodMap_bijective` is stated once.
 - Not done: the K-groups and de Rham threads are splitting files to pass the strangler ratchet; then a last joint compile, ratchet, KG check and preflight; pull requests need the owner's yes (card open in the thread); the narrative blocks still cite the theorem.
+
+**2026-12-23, 07:35Z. The theorem is restated and proved over a commutative ring; pull requests are approved and opening.**
+
+- Owner, 07:17Z: "If a proof is over a field, reprove COMMRING r". `KTheory.borelRankTheorem R` now holds for every commutative domain R of characteristic zero that is finite over Z (`IsNumberOrder R`, integrally closed or not), `borelRankTheorem_fraction R K` for any ring of fractions K of R, and `quillenRankTheorem`, `quillenRankTheorem_fraction` for K_i = pi_i(BGL+). r1 and r2 count the homomorphisms R -> C. These replace the names in the 06:10Z and 07:00Z notes. No field binder, and no merge exception in these files.
+- Owner, 07:23Z: "Open all, merge when green" for all parts of the proof. Each thread opens its own part; the joining files (`/mnt/project-files/borel-rank-lean/assembly/`, bundle branch `borel-assembled`) go last.
+- Follow-up: the files that still bind a number field (reduction theory, de Rham) are restated in later pull requests, which remove their base-ring entries.
