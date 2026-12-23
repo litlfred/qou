@@ -36,11 +36,11 @@ The second law was recorded in `QOU/Nuclear/DFrameClosedFormExponents.lean` as
 here for every `Z, N ≥ 1`.
 
 Base ring: generic `[CommRing K]` with `q` a unit; no field, no division in the
-cleared identity. The link to the Markov trace (`atomTrace_cleared_tr`) works in a
+cleared identity. The link to the Markov trace (`tr_atomWord_cleared`) works in a
 field only because `NucleonWordTraceClosedForm` states `P_p`, `P_n` with division.
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
--- Ref: [leitner2026] prop:per-nucleon-shift-additive-linearity; work item qou-vfy1.
+-- Ref: [leitner2026] prop:per-nucleon-shift-additive-linearity; work items qou-vfy1, qou-p0l3.
 -/
 
 namespace QOU.Mass.AtomTracePoleOrderCleared
