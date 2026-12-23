@@ -54,4 +54,10 @@ $$
 
 This is the signed sum over hooks. The hook $(r-j, 1^j)$ has $2c_\lambda = r(r-1-2j)$, so $\theta_\lambda^{s/r} = q^{s(r-1-2j)}$ has an integer exponent. By part (i) only the hooks with at most two rows have $d_\lambda \neq 0$. For $j = 0$ the partition $(r)$ has $d = [r+1]_q$ and exponent $s(r-1)$. For $j = 1$ the partition $(r-1, 1)$ has $d = [r-1]_q$, sign $-1$ and exponent $s(r-3)$. These are the two terms above. In this form the result is the theorem of Rosso and Jones \cite{rosso-jones1993}, whose signs come from the $r$-th Adams operation on the fundamental representation.
 
+The signs can be seen on characters. Let $s_\lambda$ be the Schur function of $\lambda$ in $N$ variables, the character of the irreducible representation $\lambda$ of $\mathrm{GL}_N$. The Adams operation $\psi^r$ replaces each variable by its $r$-th power, so it takes the fundamental character $x_1 + \dots + x_N$ to $x_1^r + \dots + x_N^r$, and
+$$
+  x_1^r + \dots + x_N^r = \sum_{j=0}^{r-1} (-1)^j\, s_{(r-j,1^j)}(x_1, \dots, x_N).
+$$
+To prove this, multiply the left side by the alternant $a_\delta = \det(x_i^{N-k})_{i,k}$. Each power $x_i^r$ raises the exponent of $x_i$ by $r$, so the product is the sum of the alternants in which one exponent of $\delta = (N-1, \dots, 1, 0)$ is raised by $r$. If the raised exponent equals another one, two columns agree and the alternant is $0$. Otherwise it has moved past $j$ others, and sorting the columns gives the sign $(-1)^j$. The sorted exponents are $\delta + (r-j, 1^j)$, so the alternant is $(-1)^j a_\delta\, s_{(r-j,1^j)}$, and $a_\delta$ cancels. The hooks are therefore the only partitions that occur, each with coefficient $\pm 1$.
+
 Multiplying by the unknot and framing normalisation $[2]_q^{-1}\,q^{-2s(r-1)}$ gives $t^{(r-1)(s-1)/2}\,(1 - t^{r+1} - t^{s+1} + t^{r+s})/(1 - t^2)$ at $t = q^{-2}$, which is the Jones polynomial of $\tau(r, s)$ \cite{jones1987}. As a check, $r = 2$, $s = 3$ gives the trefoil polynomial $t + t^3 - t^4$. $\square$
