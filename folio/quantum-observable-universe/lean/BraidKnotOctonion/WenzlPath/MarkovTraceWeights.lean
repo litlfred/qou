@@ -26,6 +26,14 @@ open QOU.SchurWeyl.WenzlRingTransfer
 open QOU.Mathlib (StandardYoungTableau partitionShape)
 open MathlibExt.SymmetricCasimir (elem elem_apply)
 
+/-- The trace of an endomorphism of `ι → R` is the sum of its diagonal entries. -/
+theorem trace_eq_sum_apply {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+    (f : Module.End R (ι → R)) : LinearMap.trace R (ι → R) f = ∑ i, f (Pi.single i 1) i := by
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R ι)]
+  exact sum_congr rfl fun i _ => by
+    change LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) f i i = _
+    rw [LinearMap.toMatrix_apply, Pi.basisFun_apply, Pi.basisFun_repr]
+
 variable {n : ℕ} {R : Type*} [CommRing R] {q qi : R}
 
 section
@@ -69,7 +77,7 @@ theorem exists_trace (hN : Regular q (n + 1)) (W : YoungDiagram → R) :
     rw [map_mul, map_mul, Pi.mul_apply, Pi.mul_apply, LinearMap.trace_mul_comm]
   · rw [hφ, sum_eq_single T.1]
     · rw [apply_pathIdem e he hqi hN, Pi.single_eq_same,
-        LinearMap.trace_eq_matrix_trace R (Pi.basisFun R _), Matrix.trace, sum_eq_single T.2]
+        trace_eq_sum_apply, sum_eq_single T.2]
       · simp [elem_apply]
       · intro U _ hU
         simp [elem_apply, Ne.symm hU, hU]
