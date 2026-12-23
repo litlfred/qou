@@ -5666,6 +5666,9 @@ import QOU.Transcendental.MathlibExt.LinearSimplexContinuity
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.SimplicialComplexEuler
 import QOU.Transcendental.MathlibExt.SimplicialPieceEuler
+import QOU.Transcendental.MathlibExt.SimplicialPieceContractible
+import QOU.Transcendental.MathlibExt.FibreRestrictTrivial
+import QOU.Transcendental.MathlibExt.FibreEulerTriangulated
 import QOU.Transcendental.MathlibExt.SingularAffine
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import QOU.Transcendental.MathlibExt.SingularLebesgue
