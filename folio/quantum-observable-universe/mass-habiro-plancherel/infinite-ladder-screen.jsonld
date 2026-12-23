@@ -21,7 +21,7 @@
     "infinite-product",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.InfiniteLadderScreen.infinite_ladder_screen",
+  "leanRef": "qou:MathlibExt.InfiniteLadderScreen.infinite_ladder_screen",
   "text": "infinite-ladder-screen.md",
   "provenance": "authored"
 }
