@@ -17,6 +17,8 @@ The Khovanov–Lauda grading has `deg e(i) = 0`, `deg y_r = 2` and
 * `IsGradedModule.eq_of_generated`: a module generated in one degree lives in that degree;
 * `IsGradedModule.exists_degree_of_indecomposable`: so does a module that is not a sum of two
   submodules in direct sum, in particular a simple one;
+* `IsGradedModule.hom_degrees_bound`: the same bounds for the degrees of homomorphisms from a fixed
+  module;
 * `copies_ne_bot_iff`: with several generators nothing more can be said, since every finite set of
   degrees occurs.
 -/
@@ -182,6 +184,30 @@ theorem hom_eq_zero {P : Type*} [AddCommGroup P] [Module (LevelOneKLRAlgebra k �
     (hspan : Submodule.span (LevelOneKLRAlgebra k α) S = ⊤) {d : ℤ} (hd : 𝒜 d = ⊥)
     (f : P →ₗ[LevelOneKLRAlgebra k α] M) (hf : ∀ s ∈ S, f s ∈ 𝒜 d) : f = 0 :=
   LinearMap.ext_on hspan fun s hs => by simpa [hd] using hf s hs
+
+/-- **The truncation bound.** Let `P` be a module with generators `S`, and count the degrees `d` for
+which there is a nonzero homomorphism `P → M` that sends `S` to degree `d` (a homomorphism of degree
+`0` from the shift `P⟨d⟩`, when `P` is generated in degree `0`). There are at most as many as there
+are degrees of generators of `M`, and at most one when `M` is indecomposable. -/
+theorem hom_degrees_bound {P : Type*} [AddCommGroup P] [Module (LevelOneKLRAlgebra k α) P]
+    {S : Set P} (hspan : Submodule.span (LevelOneKLRAlgebra k α) S = ⊤) :
+    (∀ (G : Set M) (D : Finset ℤ), (∀ s ∈ G, ∃ c ∈ D, s ∈ 𝒜 c) →
+      Submodule.span (LevelOneKLRAlgebra k α) G = ⊤ →
+      Set.ncard {d | ∃ f : P →ₗ[LevelOneKLRAlgebra k α] M, f ≠ 0 ∧ ∀ s ∈ S, f s ∈ 𝒜 d} ≤ D.card) ∧
+    ((∀ N N' : Submodule (LevelOneKLRAlgebra k α) M, IsCompl N N' → N = ⊥ ∨ N' = ⊥) →
+      Set.ncard {d | ∃ f : P →ₗ[LevelOneKLRAlgebra k α] M, f ≠ 0 ∧ ∀ s ∈ S, f s ∈ 𝒜 d} ≤ 1) := by
+  have hsub : ∀ d, (∃ f : P →ₗ[LevelOneKLRAlgebra k α] M, f ≠ 0 ∧ ∀ s ∈ S, f s ∈ 𝒜 d) → 𝒜 d ≠ ⊥ :=
+    fun d ⟨f, hf, hfs⟩ hd => hf (hom_eq_zero hspan hd f hfs)
+  constructor
+  · intro G D hG hGspan
+    rw [← Set.ncard_coe_finset]
+    exact Set.ncard_le_ncard
+      (fun d hd => h.mem_of_generated (D := D) hG hGspan (hsub d hd)) D.finite_toSet
+  · intro hM
+    have hone : Set.Subsingleton
+        {d | ∃ f : P →ₗ[LevelOneKLRAlgebra k α] M, f ≠ 0 ∧ ∀ s ∈ S, f s ∈ 𝒜 d} :=
+      fun c hc d hd => h.exists_degree_of_indecomposable hM (hsub c hc) (hsub d hd)
+    exact (Set.ncard_le_one hone.finite).2 fun _ hc _ hd => hone hc hd
 
 end IsGradedModule
 
