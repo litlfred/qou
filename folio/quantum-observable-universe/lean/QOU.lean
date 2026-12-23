@@ -3619,7 +3619,9 @@ import BraidKnotOctonion.Topology.PL.ConnectedSum.Slide
 import BraidKnotOctonion.Topology.PL.ConnectedSum.SumUnique
 import BraidKnotOctonion.Topology.PL.ConnectedSum.StripArcs
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Basic
+import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.DetPosOfPath
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.EdgeSystemFamily
+import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.UniformBall
 import QOU.BraidsAndKnots.ConnectedSum.SideClosure
 import QOU.BraidsAndKnots.ConnectedSum.SideMark
 import QOU.BraidsAndKnots.ConnectedSum.PlaneSplit

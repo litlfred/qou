@@ -166,9 +166,9 @@ theorem juxt_jointBraid : Juxt (jointBraid w₁ w₂) (padBraid w₁ (2 * w₁.l
 /-- **A plane splits the closure of `w₁ w₂` into the closures of `w₁` and `w₂`**, and the edges
 that close the two sides correspond to the closing arcs of the last strand of `w₁` and of the first
 strand of `w₂`. -/
-theorem exists_splitAt_splitWord :
-    ∃ (L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)) (φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (c : ℝ) (p q : Fin 3 → ℝ),
-      DeltaEquiv (closureLink (splitWord w₁ w₂)) L ∧ SplitAt φ c p q L L₁ L₂ ∧
+theorem exists_splitAlong_splitWord :
+    ∃ (L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)) (p q : Fin 3 → ℝ),
+      DeltaEquiv (closureLink (splitWord w₁ w₂)) L ∧ SplitAlong p q L L₁ L₂ ∧
       DeltaEquiv (closureLink w₁) L₁ ∧ DeltaEquiv (closureLink w₂) L₂ ∧
       HostEquiv ((padBraid w₁ (2 * w₁.length + 1) (by omega)).genClosure (padBraid_distinct _ _ _))
         ((padBraid w₁ (2 * w₁.length + 1) (by omega)).closeS (Fin.last k))
@@ -176,10 +176,10 @@ theorem exists_splitAt_splitWord :
       HostEquiv ((padBraid w₂ (2 * w₂.length + 1) (by omega)).genClosure (padBraid_distinct _ _ _))
         ((padBraid w₂ (2 * w₂.length + 1) (by omega)).closeS 0)
         ((padBraid w₂ (2 * w₂.length + 1) (by omega)).closeT 0) L₂ p q := by
-  obtain ⟨L, L₁, L₂, φ, c, p, q, e, hs, e₁, e₂, H₁, H₂⟩ :=
-    (juxt_jointBraid w₁ w₂).exists_splitAt (by omega) (by omega) (jointBraid_distinct w₁ w₂)
+  obtain ⟨L, L₁, L₂, p, q, e, hs, e₁, e₂, H₁, H₂⟩ :=
+    (juxt_jointBraid w₁ w₂).exists_splitAlong (by omega) (by omega) (jointBraid_distinct w₁ w₂)
       (padBraid_distinct _ _ _) (padBraid_distinct _ _ _)
-  exact ⟨L, L₁, L₂, φ, c, p, q, Relation.EqvGen.trans _ _ _ (deltaEquiv_jointBraid w₁ w₂) e, hs,
+  exact ⟨L, L₁, L₂, p, q, Relation.EqvGen.trans _ _ _ (deltaEquiv_jointBraid w₁ w₂) e, hs,
     Relation.EqvGen.trans _ _ _ (deltaEquiv_padBraid w₁ _ _) e₁,
     Relation.EqvGen.trans _ _ _ (deltaEquiv_padBraid w₂ _ _) e₂, H₁, H₂⟩
 
@@ -188,8 +188,8 @@ theorem exists_splitAt_splitWord :
 connected sum of the closures of `w₁` and `w₂`. -/
 theorem isConnectedSum_closureLink :
     IsConnectedSum (closureLink (splitWord w₁ w₂)) (closureLink w₁) (closureLink w₂) := by
-  obtain ⟨L, L₁, L₂, φ, c, p, q, e, hs, e₁, e₂, -, -⟩ := exists_splitAt_splitWord w₁ w₂
-  exact ⟨L, L₁, L₂, e, e₁, e₂, planeSplit_iff.2 ⟨φ, c, p, q, hs⟩⟩
+  obtain ⟨L, L₁, L₂, p, q, e, hs, e₁, e₂, -, -⟩ := exists_splitAlong_splitWord w₁ w₂
+  exact ⟨L, L₁, L₂, e, e₁, e₂, hs.planeSplit⟩
 
 /-- **The closure of a braid word is a connected sum of itself and the closure of the trivial braid
 on one strand.** -/

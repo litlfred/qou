@@ -20,7 +20,7 @@ Let a plane split `M` into `M₁` and `M₂`, and let the closed braids of `w₁
 (`exists_marked_arc`), and we may choose `w₁` so that this is the arc of its last strand
 (`exists_word_last`); likewise for `M₂` and the first strand of `w₂`. The closure of
 `splitWord w₁ w₂` is split by a plane into the same two links with the same marked edges, and a
-connected sum depends only on its two marked summands (`SplitAt.unique`).
+connected sum depends only on its two marked summands (`SplitAlong.unique`).
 
 That every link is a closed braid is Alexander's theorem. It is a hypothesis on the two summands
 here, not an assumption of the file.
@@ -36,8 +36,8 @@ open QOU.BraidKnot QOU.Knot.BraidClosure GenBraid PolygonalLink
 
 /-- **A split link with marked summands `w₁` and `w₂` is the closure of the split word.** -/
 theorem deltaEquiv_splitWord {k b : ℕ} (w₁ : BraidWord (k + 1)) (w₂ : BraidWord (b + 1))
-    {M M₁ M₂ : PolygonalLink ℝ (Fin 3 → ℝ)} {φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} {c : ℝ} {p q : Fin 3 → ℝ}
-    (h : SplitAt φ c p q M M₁ M₂)
+    {M M₁ M₂ : PolygonalLink ℝ (Fin 3 → ℝ)} {p q : Fin 3 → ℝ}
+    (h : SplitAlong p q M M₁ M₂)
     (H₁ : HostEquiv M₁ q p
       ((padBraid w₁ (2 * w₁.length + 1) (by omega)).genClosure (padBraid_distinct _ _ _))
         ((padBraid w₁ (2 * w₁.length + 1) (by omega)).closeS (Fin.last k))
@@ -47,7 +47,7 @@ theorem deltaEquiv_splitWord {k b : ℕ} (w₁ : BraidWord (k + 1)) (w₂ : Brai
         ((padBraid w₂ (2 * w₂.length + 1) (by omega)).closeS 0)
         ((padBraid w₂ (2 * w₂.length + 1) (by omega)).closeT 0)) :
     DeltaEquiv M (closureLink (splitWord w₁ w₂)) := by
-  obtain ⟨L, L₁, L₂, φ', c', p', q', e, hs, -, -, K₁, K₂⟩ := exists_splitAt_splitWord w₁ w₂
+  obtain ⟨L, L₁, L₂, p', q', e, hs, -, -, K₁, K₂⟩ := exists_splitAlong_splitWord w₁ w₂
   exact Relation.EqvGen.trans _ _ _
     (h.unique (by simp) hs (H₁.trans K₁) (H₂.trans K₂)) (Relation.EqvGen.symm _ _ e)
 
@@ -100,7 +100,7 @@ theorem exists_splitWord_of_isConnectedSum {n₁ n₂ : ℕ} {L L₁ L₂ : Poly
   obtain ⟨b, w₂, a₂, H₂⟩ := exists_marked_first
     (Relation.EqvGen.trans _ _ _ (Relation.EqvGen.symm _ _ e₂) h₂) hs.mem₂
   exact ⟨k, b, w₁, w₂, Relation.EqvGen.trans _ _ _ e₁ a₁, Relation.EqvGen.trans _ _ _ e₂ a₂,
-    Relation.EqvGen.trans _ _ _ e (deltaEquiv_splitWord w₁ w₂ hs H₁ H₂)⟩
+    Relation.EqvGen.trans _ _ _ e (deltaEquiv_splitWord w₁ w₂ ⟨φ, c, hs⟩ H₁ H₂)⟩
 
 end GeomBraid
 

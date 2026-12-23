@@ -173,6 +173,12 @@ def SplitAt (φ : E →ₗ[ℝ] ℝ) (c : ℝ) (p q : E) (M M₁ M₂ : Polygona
 theorem planeSplit_iff {M M₁ M₂ : PolygonalLink ℝ E} :
     PlaneSplit M M₁ M₂ ↔ ∃ φ c p q, SplitAt φ c p q M M₁ M₂ := Iff.rfl
 
+/-- **A plane through `p` and `q` splits `M` into `M₁` and `M₂`.** -/
+def SplitAlong (p q : E) (M M₁ M₂ : PolygonalLink ℝ E) : Prop := ∃ φ c, SplitAt φ c p q M M₁ M₂
+
+theorem SplitAlong.planeSplit {p q : E} {M M₁ M₂ : PolygonalLink ℝ E} :
+    SplitAlong p q M M₁ M₂ → PlaneSplit M M₁ M₂ := fun ⟨φ, c, h⟩ => ⟨φ, c, p, q, h⟩
+
 namespace SplitAt
 
 variable {φ φ' : E →ₗ[ℝ] ℝ} {c c' : ℝ} {p q p' q' : E} {M M₁ M₂ M' M₁' M₂' : PolygonalLink ℝ E}
@@ -397,6 +403,15 @@ theorem unique (hE : finrank ℝ E = 3) (h : SplitAt φ c p q M M₁ M₂)
   · exact hX.flip.unique_of_left hE h'.flip ((HostEquiv.map hE h.mem₁ dg e₁).symm.trans H₁)
 
 end SplitAt
+
+/-- **The connected sum depends only on the two marked summands**, whatever the planes. -/
+theorem SplitAlong.unique [FiniteDimensional ℝ E] (hE : finrank ℝ E = 3) {p q p' q' : E}
+    {M M₁ M₂ M' M₁' M₂' : PolygonalLink ℝ E} (h : SplitAlong p q M M₁ M₂)
+    (h' : SplitAlong p' q' M' M₁' M₂') (H₁ : HostEquiv M₁ q p M₁' q' p')
+    (H₂ : HostEquiv M₂ p q M₂' p' q') : DeltaEquiv M M' :=
+  let ⟨_, _, h⟩ := h
+  let ⟨_, _, h'⟩ := h'
+  h.unique hE h' H₁ H₂
 
 /-! ## Every edge has a partner -/
 

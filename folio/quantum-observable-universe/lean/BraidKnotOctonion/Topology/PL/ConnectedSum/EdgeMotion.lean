@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.ConnectedSum.SumUnique
+import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.UniformBall
 
 set_option autoImplicit false
 
@@ -48,26 +49,6 @@ lemma exists_dual {d w : E} (h : ∀ θ ∈ Icc (0 : ℝ) 1, d + θ • w ≠ 0)
       rw [sub_smul, one_smul, ← e]; abel
     rw [sub_zero] at h1 h2
     exact ⟨f, h1, by rw [map_add, h1] at h2; linarith⟩
-
-/-- Points of a moving segment stay away from a moving point that never lies on it. -/
-lemma exists_uniform_ball {z s t : unitInterval → E} (hz : Continuous z) (hs : Continuous s)
-    (ht : Continuous t) (h : ∀ θ, z θ ∉ segment ℝ (s θ) (t θ)) :
-    ∃ δ > 0, ∀ θ, Disjoint (ball (z θ) δ) (segment ℝ (s θ) (t θ)) := by
-  let f : unitInterval × unitInterval → ℝ := fun x =>
-    dist ((1 - x.2.1) • s x.1 + x.2.1 • t x.1) (z x.1)
-  have hf : Continuous f := by fun_prop
-  obtain ⟨x, -, hx⟩ := isCompact_univ.exists_isMinOn univ_nonempty hf.continuousOn
-  have mem : ∀ (θ u : unitInterval), (1 - u.1) • s θ + u.1 • t θ ∈ segment ℝ (s θ) (t θ) :=
-    fun θ u => ⟨1 - u.1, u.1, by linarith [u.2.2], u.2.1, by ring, rfl⟩
-  refine ⟨f x, dist_pos.2 fun e => h x.1 (e ▸ mem x.1 x.2), fun θ => ?_⟩
-  rw [Set.disjoint_left]
-  rintro y hy ⟨u, v, hu, hv, huv, rfl⟩
-  obtain rfl : u = 1 - v := by linarith
-  have h1 : f x ≤ f (θ, (⟨v, hv, by linarith⟩ : unitInterval)) := hx (mem_univ _)
-  exact h1.not_gt (mem_ball.1 hy)
-
-lemma Straight.continuous {f : unitInterval → E} (hf : Straight f) : Continuous f := by
-  obtain ⟨a, v, e⟩ := hf; rw [funext e]; fun_prop
 
 /-- **Every edge is followed along a straight motion.** -/
 theorem EdgeSystem.hostEquiv_of_straight {I : Type*} [Finite I] (s t : unitInterval → I → E)
@@ -135,16 +116,21 @@ theorem EdgeSystem.hostEquiv_of_straight {I : Type*} [Finite I] (s t : unitInter
         exact ⟨⟨j, rfl⟩, fun e => j.2 ((h θ).start_injective (congrArg Prod.fst e))⟩
     have sys : ∀ θ, EdgeSystem ℝ (fun o : Option J => o.elim (s θ i) fun j => s θ j)
         (fun o => o.elim (t θ i) fun j => t θ j) := fun θ => by
-      classical
-      have := (h θ).comp_equiv (Equiv.optionSubtypeNe i)
-      convert this using 1 <;> funext o <;> cases o <;> simp
+      let f : Option J → I := fun o => o.elim i Subtype.val
+      have hf : Function.Bijective f := by
+        constructor
+        · rintro (_ | x) (_ | y) e
+          exacts [rfl, (y.2 e.symm).elim, (x.2 e).elim, congrArg some (Subtype.ext e)]
+        · intro j
+          by_cases hj : j = i
+          exacts [⟨none, hj.symm⟩, ⟨some ⟨j, hj⟩, rfl⟩]
+      convert (h θ).comp_equiv (Equiv.ofBijective f hf) using 1 <;> funext o <;> cases o <;> rfl
     -- the moving point stays away from the other edges
-    have cz : Continuous zz := by
-      have h1 := (hs i).continuous
-      have h2 := (ht i).continuous
-      simp only [zz, lineMap_apply_module']; fun_prop
+    have cz : Straight zz := by
+      refine ⟨lineMap a b (1 / 2 : ℝ), lineMap v v' (1 / 2 : ℝ), fun θ => ?_⟩
+      simp only [zz, ha, hb, lineMap_apply_module]; module
     have far : ∀ j : J, ∃ δ > 0, ∀ θ, Disjoint (ball (zz θ) δ) (segment ℝ (s θ j) (t θ j)) :=
-      fun j => exists_uniform_ball cz (hs j).continuous (ht j).continuous fun θ hθ => by
+      fun j => exists_uniform_ball cz (hs j) (ht j) fun θ hθ => by
         have hm : zz θ ∈ openSegment ℝ (s θ i) (t θ i) := HostEquiv.mid _ _
         obtain ⟨n1, n2, -⟩ := openSegment_facts ((h θ).ne i) hm
         rcases (h θ).meet (fun e => j.2 e.symm) (openSegment_subset_segment ℝ _ _ hm) hθ with g | g

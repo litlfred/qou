@@ -27,18 +27,17 @@ theorem PolygonalLink.exists_split (L : PolygonalLink ℝ E) (m : E × E → E) 
     ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
       (∀ x, x ∈ L'.dedges ↔ (x ∈ L.dedges ∧ x ∉ F) ∨ ∃ e ∈ F, x = (e.1, m e) ∨ x = (m e, e.2)) ∧
       ∀ a b, (a, b) ∈ L.dedges → (a, b) ∉ F → HostEquiv L a b L' a b := by
-  classical
-  induction F using Finset.induction_on with
+  induction F using Finset.cons_induction with
   | empty => exact ⟨L, Relation.EqvGen.refl _, by simp, fun a b h _ => .refl h⟩
-  | insert f F hf ih =>
-    obtain ⟨L₁, h1, h2, h3⟩ := ih fun e he => hF e (Finset.mem_insert_of_mem he)
-    obtain ⟨hfL, hfm⟩ := hF f (Finset.mem_insert_self f F)
+  | cons f F hf ih =>
+    obtain ⟨L₁, h1, h2, h3⟩ := ih fun e he => hF e (Finset.mem_cons_of_mem he)
+    obtain ⟨hfL, hfm⟩ := hF f (Finset.mem_cons_self f F)
     have hf1 : (f.1, f.2) ∈ L₁.dedges := (h2 _).2 (Or.inl ⟨hfL, hf⟩)
     obtain ⟨L₂, hL₂⟩ := exists_isDelta_insert hf1 hfm
     -- the edge `f` is not one of the new edges
     have new : ∀ e ∈ F, ((e.1, m e) : E × E) ≠ f ∧ ((m e, e.2) : E × E) ≠ f := by
       intro e he
-      obtain ⟨heL, hem⟩ := hF e (Finset.mem_insert_of_mem he)
+      obtain ⟨heL, hem⟩ := hF e (Finset.mem_cons_of_mem he)
       obtain ⟨n1, n2, -⟩ := openSegment_facts (dedges_ne (a := e.1) (b := e.2) heL) hem
       constructor
       · intro h
@@ -49,7 +48,7 @@ theorem PolygonalLink.exists_split (L : PolygonalLink ℝ E) (m : E × E → E) 
         exact n1 (dedges_snd_unique this heL)
     refine ⟨L₂, Relation.EqvGen.trans _ _ _ h1 hL₂.deltaEquiv, fun x => ?_, fun a b hab hn => ?_⟩
     · rw [hL₂.eq]
-      simp only [mem_union, mem_diff, mem_singleton_iff, mem_insert_iff, h2, Finset.mem_insert,
+      simp only [mem_union, mem_diff, mem_singleton_iff, mem_insert_iff, h2, Finset.mem_cons,
         exists_eq_or_imp]
       constructor
       · rintro (⟨⟨h, h'⟩ | ⟨e, he, h⟩, hne⟩ | h)
@@ -63,7 +62,7 @@ theorem PolygonalLink.exists_split (L : PolygonalLink ℝ E) (m : E × E → E) 
         · refine Or.inl ⟨Or.inr ⟨e, he, h⟩, ?_⟩
           rcases h with rfl | rfl
           exacts [(new e he).1, (new e he).2]
-    · rw [Finset.mem_insert, not_or] at hn
+    · rw [Finset.mem_cons, not_or] at hn
       exact (h3 a b hab hn.2).trans (.delta hL₂ ((h2 _).2 (Or.inl ⟨hab, hn.2⟩)) hn.1)
 
 end QOU.MathlibExt.PL

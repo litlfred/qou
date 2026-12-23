@@ -45,41 +45,56 @@ lemma exists_not_mem_span_pair (hE : finrank ℝ E = 3) (v w : E) :
   by_contra h
   push_neg at h
   have h1 : Submodule.span ℝ ({v, w} : Set E) = ⊤ := (Submodule.eq_top_iff').2 h
-  have h2 := finrank_range_le_card (R := ℝ) ![v, w]
-  rw [Matrix.range_cons, Matrix.range_cons, Matrix.range_empty, union_empty, singleton_union,
-    Set.finrank, h1, finrank_top, hE] at h2
-  simp at h2
+  have h2 := Submodule.finrank_add_le_finrank_add_finrank (Submodule.span ℝ {v})
+    (Submodule.span ℝ ({w} : Set E))
+  have h3 : ∀ x : E, finrank ℝ (Submodule.span ℝ ({x} : Set E)) ≤ 1 := fun x => by
+    simpa using finrank_span_le_card (R := ℝ) ({x} : Set E)
+  rw [← Submodule.span_insert, h1, finrank_top, hE] at h2
+  have := h3 v
+  have := h3 w
+  omega
 
-/-- A map of positive determinant that takes `v` to `w` and fixes some vector. -/
+/-- A shear has positive determinant. -/
+lemma det_shear_pos {f : E →ₗ[ℝ] ℝ} {d : E} (h : f d = 0) :
+    0 < LinearMap.det (LinearMap.id + f.smulRight d) := by
+  have := det_pos_of_path (E := E)
+    (g := fun θ => (LinearMap.id + θ.1 • f.smulRight d).toAffineMap) (fun x => by simp)
+    (fun x => ⟨x, f x • d, fun θ => by simp⟩) (fun θ => by
+      show Function.Injective (LinearMap.id + θ.1 • f.smulRight d : E →ₗ[ℝ] E)
+      rw [injective_iff_map_eq_zero]
+      intro x hx
+      have e : x + θ.1 • f x • d = 0 := hx
+      have e' := congrArg f e
+      rw [map_add, map_smul, map_smul, h, smul_zero, smul_zero, add_zero, map_zero] at e'
+      rwa [e', zero_smul, smul_zero, add_zero] at e) 1
+  simpa using this
+
+/-- A map of positive determinant that takes `v` to `w` and fixes some vector: the product of two
+shears, by way of a vector `x` outside the plane of `v` and `w`. -/
 lemma exists_det_pos_fix (hE : finrank ℝ E = 3) {v w : E} (hv : v ≠ 0) (hw : w ≠ 0) :
     ∃ (R : E →ₗ[ℝ] E) (u : E), 0 < LinearMap.det R ∧ R v = w ∧ u ≠ 0 ∧ R u = u := by
-  by_cases h : ∃ c : ℝ, w = c • v
-  · obtain ⟨c, rfl⟩ := h
-    obtain ⟨b, rfl⟩ := exists_basis_last hE hv
-    have hc : c ≠ 0 := fun e => hw (by rw [e, zero_smul])
-    let B : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, c, 0; 0, 0, c]
-    refine ⟨Matrix.toLin b b B, b 0, ?_, ?_, b.ne_zero 0, ?_⟩
-    · rw [LinearMap.det_toLin, Matrix.det_fin_three]; simp [B]
-      exact hc
-    · rw [Matrix.toLin_self, Fin.sum_univ_three]; simp [B]
-    · rw [Matrix.toLin_self, Fin.sum_univ_three]; simp [B]
-  · push_neg at h
-    have h2 : LinearIndependent ℝ ![w, v] := by
-      rw [LinearIndependent.pair_iff' hw]
-      intro c e
-      have hc : c ≠ 0 := by rintro rfl; rw [zero_smul] at e; exact hv e.symm
-      exact h c⁻¹ (by rw [← e, smul_smul, inv_mul_cancel₀ hc, one_smul])
-    obtain ⟨y, h3⟩ := exists_linearIndependent_cons_of_lt_finrank h2 (by omega)
-    let b := basisOfLinearIndependentOfCardEqFinrank h3 (by simp [hE])
-    have hb : ∀ i, b i = (Fin.cons y ![w, v] : Fin 3 → E) i := fun i => by
-      rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-    have b1 : b 1 = w := hb 1
-    have b2 : b 2 = v := hb 2
-    let B : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 0, 1; 0, -1, 0]
-    refine ⟨Matrix.toLin b b B, b 0, ?_, ?_, b.ne_zero 0, ?_⟩
-    · rw [LinearMap.det_toLin, Matrix.det_fin_three]; simp [B]
-    · rw [← b2, Matrix.toLin_self, Fin.sum_univ_three]; simp [B, b1]
-    · rw [Matrix.toLin_self, Fin.sum_univ_three]; simp [B]
+  obtain ⟨x, hx⟩ := exists_not_mem_span_pair hE v w
+  have form : ∀ y ∈ ({v, w} : Set E), y ≠ 0 → ∃ f : E →ₗ[ℝ] ℝ, f y = 1 ∧ f x = 1 := by
+    intro y hy hy0
+    obtain ⟨f, h1, h2⟩ := exists_lam (a := (0 : E)) (b := y) (c := x) hy0.symm fun τ e => by
+      refine hx ?_
+      rw [e, lineMap_apply_module', sub_zero, add_zero]
+      exact Submodule.smul_mem _ _ (Submodule.subset_span hy)
+    rw [sub_zero] at h1 h2
+    exact ⟨f, h1, h2⟩
+  obtain ⟨f, f1, f2⟩ := form v (by simp) hv
+  obtain ⟨f', f1', f2'⟩ := form w (by simp) hw
+  obtain ⟨u, hu, hu0⟩ := (Submodule.ne_bot_iff _).1
+    (LinearMap.ker_ne_bot_of_finrank_lt (f := f.prod f') (by simp [hE]))
+  have hu1 : f u = 0 := congrArg Prod.fst (LinearMap.mem_ker.1 hu)
+  have hu2 : f' u = 0 := congrArg Prod.snd (LinearMap.mem_ker.1 hu)
+  refine ⟨(LinearMap.id + f'.smulRight (w - x)) ∘ₗ (LinearMap.id + f.smulRight (x - v)), u,
+    ?_, ?_, hu0, ?_⟩
+  · rw [LinearMap.det_comp]
+    exact mul_pos (det_shear_pos (by rw [map_sub, f1', f2', sub_self]))
+      (det_shear_pos (by rw [map_sub, f1, f2, sub_self]))
+  · simp [f1, f2']
+  · simp [hu1, hu2]
 
 /-- **Induction along segments of injective maps.** -/
 theorem affine_induction (hE : finrank ℝ E = 3) {Q : (E →ᵃ[ℝ] E) → Prop}
@@ -270,19 +285,25 @@ theorem exists_affine_match (hE : finrank ℝ E = 3) {φ φ' : E →ₗ[ℝ] ℝ
     have hG₁ : ∀ i, G₁ (b i) = b' i := fun i => by simp [G₁]
     have hne : LinearMap.det (G₁ : E →ₗ[ℝ] E) ≠ 0 := (LinearEquiv.isUnit_det' G₁).ne_zero
     rcases hne.lt_or_gt with hlt | hgt
-    · let B : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, -1, 0; 0, 0, 1]
-      have hB : ∀ i, Matrix.toLin b b B (b i) = B i i • b i := fun i => by
-        rw [Matrix.toLin_self, Fin.sum_univ_three]
-        fin_cases i <;> simp [B]
-      refine ⟨G₁ ∘ₗ Matrix.toLin b b B, ?_, ?_, b.ext fun i => ?_⟩
-      · rw [LinearMap.det_comp, LinearMap.det_toLin, Matrix.det_fin_three]
-        simp [B]; exact hlt
-      · rw [LinearMap.comp_apply, hB]; simp [B, hG₁]
-      · rw [LinearMap.comp_apply, LinearMap.comp_apply, hB, LinearEquiv.coe_coe, map_smul, hG₁]
+    · -- turn the middle vector around
+      let d : Fin 3 → E := Function.update b' 1 (-b' 1)
+      let G : E →ₗ[ℝ] E := b.constr ℝ d
+      have hG : ∀ i, G (b i) = d i := fun i => b.constr_basis ℝ d i
+      have e1 : LinearMap.det G = b.det d := by
+        have := b.det_comp G b
+        rw [b.det_self, mul_one] at this
+        rw [← this]; congr 1; exact funext hG
+      have e2 : LinearMap.det (G₁ : E →ₗ[ℝ] E) = b.det b' := by
+        have := b.det_comp (G₁ : E →ₗ[ℝ] E) b
+        rw [b.det_self, mul_one] at this
+        rw [← this]; congr 1; exact funext fun i => hG₁ i
+      refine ⟨G, ?_, by rw [hG]; simp [d], b.ext fun i => ?_⟩
+      · rw [e1, AlternatingMap.map_update_neg, Function.update_eq_self, ← e2]; linarith
+      · rw [LinearMap.comp_apply, hG]
         fin_cases i
-        · simp [B, b0, b0']
-        · simp [B, b1, b1']
-        · simp [B, b2, b2', h, h']
+        · simp [d, b0, b0']
+        · simp [d, b1, b1']
+        · simp [d, b2, b2', h, h']
     · refine ⟨G₁, hgt, hG₁ 2, b.ext fun i => ?_⟩
       rw [LinearMap.comp_apply, LinearEquiv.coe_coe, hG₁]
       fin_cases i
