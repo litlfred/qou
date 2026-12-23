@@ -10,7 +10,7 @@ $\mathcal{G}$. Then:
    free $R$-modules.
 2. $A = I \oplus \tilde{O}(\mathcal{G})$.
 
-The source states the theorem for an arbitrary $R$-algebra that is free as an $R$-module and without quasi-zeros; that generality is not proved here.
+The source states the theorem for an arbitrary $R$-algebra that is free as an $R$-module and without quasi-zeros; that generality is proved in Lean, and the hypothesis on quasi-zeros is not needed.
 
 *Editorial notes.* (a) The source has "a $k$-module isomorphism" in (1); no $k$
 is in scope and the isomorphism is one of free $R$-modules, so $R$ is written.
