@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T23:10:33Z
+updated_at: 2026-12-23T00:11:25Z
 parent: qou-swrm
 ---
 
@@ -689,3 +688,7 @@ Findings of the independent readers of 2026-12-22 (PRs #17660, #17697), older th
 - Stale links or notes: `mobius-energy-proof.ts`, `skein-crossing-asymmetry-prop-proof.ts`, `level-sufficiency.ts`, `skein-finiteness-bound.ts`, `trace-ratio-observable.ts`, `lusztig-canonical-basis-q-eq-1.md` line 23, `jones-markov-weights-unique` ("cited, not formalised" may be out of date).
 
 2026-12-22 23:15Z (thread "Clear stalled milestone items, part 1"): PRs 17570 and 17649 merged. Closed 4f8t, ty63. Slices merged and claims released: srvu, sdx5, 6irj.
+
+
+
+2026-12-23 00:12Z heartbeat: 1,640 open; stabilization tree 131; cited-result Lean beans 27; the beans CLI runs. The other swarm has 53 ready PRs, 32 of them new; the new ones were sent to the steward. Dry lanes take from temporary-results/ALLOCATION.md first.
