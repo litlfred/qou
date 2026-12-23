@@ -10,6 +10,7 @@ import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2
 * `lieMatrix ξ`: the derivatives of the matrix entries of `u ∈ SU(2)` at `1` along `ξ`, an element of
   `𝔰𝔩₂(ℂ)`. The map is injective, and its image is `𝔰𝔲(2)`: the matrices `a H + b E₊ − b̄ E₋` with
   `a` purely imaginary (`lieMatrix_injective`, `mem_range_lieMatrix_iff`);
+* `lieMatrix_Ad`, `lieMatrix_divRight`: in matrices `Ad_g ξ = g ξ g⁻¹`, and `ζ · g⁻¹` is the product;
 * `connection_split`: a connection on a trivialised `SU(2)`-bundle is one `𝔰𝔲(2)`-valued `1`-form,
   another trivialisation changes it by a gauge transformation, and its values split uniquely as
   `A⁰ H + A⁺ E₊ + A⁻ E₋`, with `A⁰` purely imaginary and `A⁻ = −(A⁺)̄`.
@@ -156,6 +157,109 @@ theorem mem_range_lieMatrix_iff (x : LieAlgebra.SpecialLinear.sl (Fin 2) ℂ) :
     refine ⟨ξ, ?_⟩
     rw [lieMatrix_eq, hξ]; rfl
 
+/-! ### The adjoint action and `ζ · g⁻¹` on matrices -/
+
+/-- The entries of `u`, as real-linear functions of its first row. -/
+noncomputable def entryMap (i j : Fin 2) : ℂ² →L[ℝ] ℂ :=
+  let p : Fin 2 → ℂ² →L[ℝ] ℂ := fun i => (EuclideanSpace.proj (𝕜 := ℂ) i).restrictScalars ℝ
+  let c : ℂ →L[ℝ] ℂ := Complex.conjCLE
+  if i = 0 then p j else if j = 0 then -(c.comp (p 1)) else c.comp (p 0)
+
+theorem entry_eq (u : SU₂) (i j : Fin 2) : u.1 i j = entryMap i j (homeo u : ℂ²) := by
+  fin_cases i <;> fin_cases j
+  · rfl
+  · rfl
+  · exact (toSL2_mem u).2
+  · exact (toSL2_mem u).1
+
+/-- The derivative at `u` of the matrix entry `(i, j)`, along `ζ`. -/
+noncomputable def dEntry (u : SU₂) (ζ : TangentSpace (𝓡 3) u) (i j : Fin 2) : ℂ :=
+  mfderiv (𝓡 3) 𝓘(ℝ, ℂ) (fun h : SU₂ => h.1 i j) u ζ
+
+theorem mfderiv_clm_row (L : ℂ² →L[ℝ] ℂ) (u : SU₂) (ζ : TangentSpace (𝓡 3) u) :
+    mfderiv (𝓡 3) 𝓘(ℝ, ℂ) (fun h : SU₂ => L (homeo h)) u ζ =
+      L (mfderiv (𝓡 3) 𝓘(ℝ, ℂ²) (fun h : SU₂ => (homeo h : ℂ²)) u ζ) := by
+  refine (mfderiv_comp_apply (g := L) (f := fun u : SU₂ => (homeo u : ℂ²)) u
+    L.mdifferentiableAt (mdiff_row u) ζ).trans ?_
+  rw [L.mfderiv_eq]; rfl
+
+theorem dEntry_eq (u : SU₂) (ζ : TangentSpace (𝓡 3) u) (i j : Fin 2) :
+    dEntry u ζ i j =
+      entryMap i j (mfderiv (𝓡 3) 𝓘(ℝ, ℂ²) (fun h : SU₂ => (homeo h : ℂ²)) u ζ) := by
+  rw [dEntry, funext fun h : SU₂ => entry_eq h i j]
+  exact mfderiv_clm_row _ u ζ
+
+theorem mdiff_entry (i j : Fin 2) :
+    MDifferentiable (𝓡 3) 𝓘(ℝ, ℂ) fun h : SU₂ => h.1 i j := fun u => by
+  rw [funext fun h : SU₂ => entry_eq h i j]
+  exact (entryMap i j).mdifferentiableAt.comp u (mdiff_row u)
+
+/-- The entries of `lieMatrix ξ` are the entries of `u`, differentiated at `1` along `ξ`. -/
+theorem lieMatrix_entry (ξ : 𝔤) (i j : Fin 2) : (lieMatrix ξ).1 i j = dEntry 1 ξ i j := by
+  obtain ⟨e0, e1, e2, e3⟩ := UqSl2Mod.slMk_entries (lieDeriv (fun u => (toSL2 u).a) ξ)
+    (lieDeriv (fun u => (toSL2 u).b) ξ) (lieDeriv (fun u => (toSL2 u).c) ξ)
+  fin_cases i <;> fin_cases j
+  · exact e0
+  · exact e1
+  · exact e2
+  · exact e3.trans (lieDeriv_d ξ).symm
+
+/-- The derivative of `h ↦ g h k`, on matrix entries. -/
+theorem mfderiv_entry_mul (g k u : SU₂) (ζ : TangentSpace (𝓡 3) u) (i j : Fin 2) :
+    mfderiv (𝓡 3) 𝓘(ℝ, ℂ) (fun h : SU₂ => (g * h * k).1 i j) u ζ =
+      ∑ q, (∑ p, g.1 i p * dEntry u ζ p q) * k.1 q j := by
+  let L : ℂ² →L[ℝ] ℂ := ∑ q, ∑ p, (g.1 i p * k.1 q j) • entryMap p q
+  have hL : ∀ z, L z = ∑ q, (∑ p, g.1 i p * entryMap p q z) * k.1 q j := fun z => by
+    simp only [L, Fin.sum_univ_two, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+      smul_eq_mul]
+    ring
+  have e : (fun h : SU₂ => (g * h * k).1 i j) = fun h => L (homeo h) := funext fun h => by
+    rw [hL]
+    simp only [← entry_eq]
+    rfl
+  rw [e]
+  refine ((mfderiv_clm_row L u ζ).trans (hL _)).trans ?_
+  simp only [dEntry_eq]
+
+/-- **`Ad_g ξ = g ξ g⁻¹`** in matrices. -/
+theorem lieMatrix_Ad (g : SU₂) (ξ : 𝔤) (i j : Fin 2) :
+    (lieMatrix (Ad (𝓡 3) g ξ)).1 i j =
+      ∑ q, (∑ p, g.1 i p * (lieMatrix ξ).1 p q) * (g⁻¹).1 q j := by
+  haveI h1 : LieGroup (𝓡 3) ((⊤ : ℕ∞) : WithTop ℕ∞) SU₂ := lieGroup
+  have d : MDifferentiableAt (𝓡 3) (𝓡 3) (fun h : SU₂ => g * h * g⁻¹) 1 :=
+    (((contMDiff_mul_right (I := 𝓡 3) (n := ((⊤ : ℕ∞) : WithTop ℕ∞)) (a := g⁻¹)).comp
+      contMDiff_mul_left).mdifferentiable (mod_cast le_top)) 1
+  simp only [lieMatrix_entry]
+  rw [← mfderiv_entry_mul]
+  exact (mfderiv_comp_apply_of_eq (g := fun h : SU₂ => h.1 i j)
+    (f := fun h : SU₂ => g * h * g⁻¹) (1 : SU₂) (mdiff_entry i j 1) d (by simp) ξ).symm
+
+/-- **`ζ · g⁻¹`** in matrices. -/
+theorem lieMatrix_divRight (g : SU₂) (ζ : TangentSpace (𝓡 3) g) (i j : Fin 2) :
+    (lieMatrix (divRight (𝓡 3) g ζ)).1 i j = ∑ q, dEntry g ζ i q * (g⁻¹).1 q j := by
+  haveI h1 : LieGroup (𝓡 3) ((⊤ : ℕ∞) : WithTop ℕ∞) SU₂ := lieGroup
+  have d : MDifferentiableAt (𝓡 3) (𝓡 3) (fun h : SU₂ => h * g⁻¹) g :=
+    (contMDiff_mul_right (I := 𝓡 3) (n := ((⊤ : ℕ∞) : WithTop ℕ∞)) (a := g⁻¹)).mdifferentiable
+      (mod_cast le_top) g
+  have e : (fun h : SU₂ => (1 * h * g⁻¹).1 i j) = fun h : SU₂ => (h * g⁻¹).1 i j :=
+    funext fun h => by rw [one_mul]
+  have h2 := mfderiv_entry_mul 1 g⁻¹ g ζ i j
+  rw [e] at h2
+  rw [lieMatrix_entry]
+  refine (mfderiv_comp_apply_of_eq (g := fun h : SU₂ => h.1 i j)
+    (f := fun h : SU₂ => h * g⁻¹) g (mdiff_entry i j 1) d (mul_inv_cancel g) ζ).symm.trans
+      (h2.trans ?_)
+  have h3 : ∀ a : Fin 2 → ℂ, ∑ p, (1 : SU₂).1 i p * a p = a i := fun a => by
+    have : ∀ p, (1 : SU₂).1 i p = if i = p then 1 else 0 := fun p => rfl
+    simp [this]
+  simp only [h3]
+
+/-- The derivative at `x` of the entry `(i, j)` of a map `g : M → SU(2)`, along `v`. -/
+noncomputable def dEntryAlong {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
+    [TopologicalSpace HM] (IM : ModelWithCorners ℝ EM HM) [TopologicalSpace M] [ChartedSpace HM M]
+    (g : M → SU₂) (x : M) (v : TangentSpace IM x) (i j : Fin 2) : ℂ :=
+  mfderiv IM 𝓘(ℝ, ℂ) (fun y => (g y).1 i j) x v
+
 /-- The weight split of an `𝔰𝔲(2)`-valued linear form. -/
 theorem existsUnique_split {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (A : V →L[ℝ] 𝔤) :
     ∃! B : (V →L[ℝ] ℂ) × (V →L[ℝ] ℂ) × (V →L[ℝ] ℂ),
@@ -201,6 +305,7 @@ theorem isCkForm_split {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace �
 1. `π` has a `C^n` section. For a `C^n` section `s`, `ω ↦ s^* ω` is a bijection from the connections
    on `P` to the `1`-forms on `M` with values in the Lie algebra of `SU(2)`; `ω` is of class `C^m`,
    `m + 1 ≤ n`, if and only if `s^* ω` is; and `(g • s)^* ω = Ad_g (s^* ω) + dg · g⁻¹`.
+   In matrices `Ad_g ξ = g ξ g⁻¹`, and `dg · g⁻¹` is the product of the matrices.
 2. The Lie algebra of `SU(2)` is `𝔰𝔲(2)`, and an `𝔰𝔲(2)`-valued form on a tangent space is
    `A⁰ H + A⁺ E₊ + A⁻ E₋` for unique complex-valued forms, with `A⁰` purely imaginary and
    `A⁻ = −(A⁺)̄`. If the form is of class `C^m`, so are `A⁰`, `A⁺` and `A⁻`. -/
@@ -224,6 +329,11 @@ theorem connection_split {EM HM M EP HP P : Type*} [NormedAddCommGroup EM] [Norm
             pull IM w (fun y => g y • s y) x v =
               Ad (𝓡 3) (g x) (pull IM w s x v) +
                 divRight (𝓡 3) (g x) (mfderiv IM (𝓡 3) g x v)) ∧
+    (∀ (g : SU₂) (ξ : 𝔤) (i j : Fin 2), (lieMatrix (Ad (𝓡 3) g ξ)).1 i j =
+      ∑ q, (∑ p, g.1 i p * (lieMatrix ξ).1 p q) * (g⁻¹).1 q j) ∧
+    (∀ g : M → SU₂, MDifferentiable IM (𝓡 3) g → ∀ (x : M) (v : TangentSpace IM x) (i j : Fin 2),
+      (lieMatrix (divRight (𝓡 3) (g x) (mfderiv IM (𝓡 3) g x v))).1 i j =
+        ∑ q, dEntryAlong IM g x v i q * ((g x)⁻¹).1 q j) ∧
     Function.Injective lieMatrix ∧
     (∀ x : LieAlgebra.SpecialLinear.sl (Fin 2) ℂ, x ∈ range lieMatrix ↔
       ∃ a b : ℂ, a.re = 0 ∧ x = UqSl2Mod.slMk a b (-star b)) ∧
@@ -245,6 +355,9 @@ theorem connection_split {EM HM M EP HP P : Type*} [NormedAddCommGroup EM] [Norm
   exact ⟨⟨⟨s, hs, hs'⟩, fun s hs hs' => ⟨hπ.existsUnique_connection hn hs hs',
     fun w hw => ⟨fun _ hm => hπ.isCkForm_iff_pull hm hs hs' hw,
       fun g hg => hπ.pull_gauge hn hw (hs.mdifferentiable (mod_cast hn)) hg⟩⟩⟩,
+    lieMatrix_Ad, fun g hg x v i j => (lieMatrix_divRight _ _ i j).trans
+      (Finset.sum_congr rfl fun q _ => congrArg (fun z : ℂ => z * _) (mfderiv_comp_apply
+        (g := fun h : SU₂ => h.1 i q) (f := g) x (mdiff_entry i q _) (hg x) v).symm),
     lieMatrix_injective, mem_range_lieMatrix_iff, fun _ A => existsUnique_split (V := EM) A,
     fun _ _ hA _ _ _ h => isCkForm_split hA h⟩
 
