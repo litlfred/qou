@@ -3,6 +3,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Abel
+import QOU.Core.ExactJetRemainders
 
 /-!
 # The three calibration lengths (audit 2026-12-14, issue #14248)
@@ -111,7 +112,8 @@ theorem hecke_sign_swaps_h {A : Type*} [Ring A] [Algebra R A] (s : A) (h h' : R)
 /-- **Statement of `prop:calibration-lengths`.** With `h q = q² − 1`, `z(q²+1) = q³`
 (convention D), `t = 4 tr_M^z(Δ)` for the full-twist nucleon difference, and `f` the CAL-2 length
 ratio at `q`: (o) two masses give one length family; (i) the trace identity; (ii) `5f − 4` has
-the factor `q − 1`; (iii) `f · t = −4q(q − 1)` up to the nonvanishing factor. -/
+the factor `q − 1`; (iii) `f · t = −4q(q − 1)` up to the nonvanishing factor; (iv) the remainder of
+`f` after `4/5 − (66/25)(q − 1)` is `(q − 1)²` times an explicit quotient. -/
 theorem calibration_lengths_statement (q h z t f : R)
     (hh : h * q = q ^ 2 - 1) (hz : z * (q ^ 2 + 1) = q ^ 3)
     (ht : t = h * (2 * h ^ 4 + h ^ 2 - 2 + (h ^ 5 - 5 * h ^ 3 - 10 * h) * z
@@ -121,11 +123,14 @@ theorem calibration_lengths_statement (q h z t f : R)
         (a = 1 ∧ b = -1 ∧ d + e = -1)) ∧
     q ^ 7 * (q ^ 2 + 1) ^ 2 * t = -(q ^ 2 * (q ^ 2 - 1) * (q^16 + 2*q^14 + 6*q^10 - 3*q^8 + 6*q^6 - 4*q^4 + 4*q^2 - 2)) ∧
       (5 * f - 4) * ((q + 1) * (q^16 + 2*q^14 + 6*q^10 - 3*q^8 + 6*q^6 - 4*q^4 + 4*q^2 - 2)) = (q - 1) * (-4*q^16 - 8*q^15 - 16*q^14 - 24*q^13 - 24*q^12 - 24*q^11 - 48*q^10 - 52*q^9 - 40*q^8 + 12*q^7 - 12*q^6 - 16*q^5 + 16*q^3 - 16*q - 8) ∧
-      q ^ 7 * (q ^ 2 + 1) ^ 2 * ((q + 1) * (q^16 + 2*q^14 + 6*q^10 - 3*q^8 + 6*q^6 - 4*q^4 + 4*q^2 - 2)) * (f * t + 4 * q * (q - 1)) = 0 := by
+      q ^ 7 * (q ^ 2 + 1) ^ 2 * ((q + 1) * (q^16 + 2*q^14 + 6*q^10 - 3*q^8 + 6*q^6 - 4*q^4 + 4*q^2 - 2)) * (f * t + 4 * q * (q - 1)) = 0 ∧
+      (25 * f - (20 - 66 * (q - 1))) * ((q + 1) * (q^16 + 2*q^14 + 6*q^10 - 3*q^8 + 6*q^6 - 4*q^4 + 4*q^2 - 2)) =
+        2 * (q - 1) ^ 2 * (33*(q - 1)^16 + 584*(q - 1)^15 + 4902*(q - 1)^14 + 25916*(q - 1)^13 + 96554*(q - 1)^12 + 268520*(q - 1)^11 + 575864*(q - 1)^10 + 970608*(q - 1)^9 + 1299673*(q - 1)^8 + 1389428*(q - 1)^7 + 1184958*(q - 1)^6 + 799592*(q - 1)^5 + 419156*(q - 1)^4 + 165260*(q - 1)^3 + 46368*(q - 1)^2 + 8532*(q - 1) + 1018) := by
   have htr : q ^ 7 * (q ^ 2 + 1) ^ 2 * t = -(q ^ 2 * (q ^ 2 - 1) * (q^16 + 2*q^14 + 6*q^10 - 3*q^8 + 6*q^6 - 4*q^4 + 4*q^2 - 2)) := by
     rw [ht]; exact trace_zD_delta q h z hh hz
   exact ⟨length_exponents_two_masses, htr, calTwo_sub_four_fifths q f hf,
-    calTwo_mul_trace q f t hf htr⟩
+    calTwo_mul_trace q f t hf htr,
+    QOU.Core.ExactJetRemainders.widthLength_jet (q - 1) q f (by ring) hf⟩
 
 /-! ## Thermal time and the Reeb pressure
 
