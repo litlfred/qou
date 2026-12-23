@@ -158,6 +158,7 @@ theorem exists_generator_of_retract {κ P : Type*} [AddCommGroup P] [Module K P]
   · apply E.injective
     rw [map_smul, map_zero, ← hw, ← map_smul, hc, map_zero]
 
+omit [Fintype ι] [DecidableEq ι] h in
 /-- **A stably free module of rank `t ≤ 1` is free.** -/
 theorem nonempty_equiv_fin {P κ : Type*} [Fintype κ] [AddCommGroup P] [Module K P] {m t : ℕ}
     (e : (P × (Fin m → K)) ≃ₗ[K] (κ → K)) (ht : t ≤ 1)
@@ -165,10 +166,13 @@ theorem nonempty_equiv_fin {P κ : Type*} [Fintype κ] [AddCommGroup P] [Module 
   rcases subsingleton_or_nontrivial K with hK | hK
   · haveI := Module.subsingleton K P
     exact ⟨LinearEquiv.ofSubsingleton _ _⟩
-  have hP : Projective K P := Projective.of_split (e.toLinearMap ∘ₗ LinearMap.inl K P (Fin m → K))
-    (LinearMap.fst K P (Fin m → K) ∘ₗ e.symm.toLinearMap) (by ext x; simp)
-  have hF : Module.Finite K P := Module.Finite.of_surjective
-    (LinearMap.fst K P (Fin m → K) ∘ₗ e.symm.toLinearMap) (LinearMap.fst_surjective.comp e.symm.surjective)
+  let i : P →ₗ[K] (κ → K) := e.toLinearMap ∘ₗ LinearMap.inl K P (Fin m → K)
+  let q : (κ → K) →ₗ[K] P := LinearMap.fst K P (Fin m → K) ∘ₗ e.symm.toLinearMap
+  let j : (Fin m → K) →ₗ[K] (κ → K) := e.toLinearMap ∘ₗ LinearMap.inr K P (Fin m → K)
+  let s : (κ → K) →ₗ[K] (Fin m → K) := LinearMap.snd K P (Fin m → K) ∘ₗ e.symm.toLinearMap
+  have hq : ∀ x, q (i x) = x := fun x => by simp [q, i]
+  have hP : Projective K P := Projective.of_split i q (LinearMap.ext hq)
+  have hF : Module.Finite K P := Module.Finite.of_surjective q fun x => ⟨i x, hq x⟩
   obtain ⟨p⟩ : Nonempty (PrimeSpectrum K) := inferInstance
   have hc : t + m = Fintype.card κ := by
     have h1 := congrFun (rankAtStalk_eq_of_equiv e) p
@@ -180,15 +184,14 @@ theorem nonempty_equiv_fin {P κ : Type*} [Fintype κ] [AddCommGroup P] [Module 
     exact ⟨LinearEquiv.ofSubsingleton _ _⟩
   · have ek : κ ≃ Option (Fin m) := (Fintype.equivFinOfCardEq (by omega : _ = m + 1)).trans
       (finSuccEquiv m)
-    obtain ⟨u, h1, h2⟩ := exists_generator_of_retract ek
-      (e.toLinearMap ∘ₗ LinearMap.inl K P (Fin m → K)) (LinearMap.fst K P (Fin m → K) ∘ₗ e.symm.toLinearMap)
-      (e.toLinearMap ∘ₗ LinearMap.inr K P (Fin m → K)) (LinearMap.snd K P (Fin m → K) ∘ₗ e.symm.toLinearMap)
-      (fun x => by simp) (fun c => by simp) (fun x => by simp) (fun y => by
+    obtain ⟨u, h1, h2⟩ := exists_generator_of_retract ek i q j s hq (fun c => by simp [s, j])
+      (fun x => by simp [s, i]) (fun y => by
         have : ((e.symm y).1, (0 : Fin m → K)) + (0, (e.symm y).2) = e.symm y := by ext <;> simp
-        simp only [LinearMap.comp_apply, LinearMap.inl_apply, LinearMap.inr_apply,
-          LinearMap.fst_apply, LinearMap.snd_apply, LinearEquiv.coe_coe]
-        rw [← map_add, this, e.apply_symm_apply])
-    refine ⟨(LinearEquiv.ofBijective (LinearMap.toSpanSingleton K P u) ⟨?_, fun x => ?_⟩).symm ≪≫ₗ
+        show e _ + e _ = y
+        rw [← map_add]
+        exact (congrArg e this).trans (e.apply_symm_apply y))
+    let f := LinearMap.toSpanSingleton K P u
+    refine ⟨(LinearEquiv.ofBijective f ⟨?_, fun x => ?_⟩).symm ≪≫ₗ
       (LinearEquiv.funUnique (Fin 1) K K).symm⟩
     · exact (injective_iff_map_eq_zero _).2 fun c hc => h2 c hc
     · obtain ⟨c, hc⟩ := h1 x; exact ⟨c, hc.symm⟩

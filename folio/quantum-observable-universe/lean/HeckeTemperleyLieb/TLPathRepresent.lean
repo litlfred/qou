@@ -69,7 +69,7 @@ theorem exists_isSumOf_le {C : Type*} [Category C] [Preadditive C] [IsIdempotent
   refine ⟨Y, fun l a => i' l a ≫ q, fun l a => s ≫ r' l a, fun l a b => ?_, ?_⟩
   · rw [Category.assoc, ← Category.assoc q, ← Category.assoc, hq, hir']
   · have h1 : s ≫ p ≫ q = 𝟙 Y := by
-      rw [← hqs, Category.assoc, ← Category.assoc, hsq, Category.id_comp, hsq]
+      rw [← hqs, Category.assoc, ← Category.assoc, hsq, Category.id_comp]
     rw [← h1]
     simp only [p, Preadditive.comp_sum, Preadditive.sum_comp, Category.assoc]
 
@@ -103,9 +103,9 @@ theorem rep {μ : V → Kˣ} (hμ : ∀ a x, A a x → w a x = ((μ x * (μ a)�
   have hb := (pathLin H hε v).bijective_of_family (fun l => (hM.simple l).2)
     (fun l m hlm f => hM.hom_eq_zero hlm f) i r hir hs e fun l =>
       ⟨fun x => ⟨(hfree l).some x, by rw [hsum, LinearEquiv.symm_apply_apply]⟩,
-        fun c hc => by rwa [hsum, LinearEquiv.map_eq_zero_iff] at hc⟩
+        fun c hc => (hfree l).some.symm.map_eq_zero_iff.1 ((hsum l c).symm.trans hc)⟩
   refine ⟨⟨(pathLin H hε v).univ r e, fun X => ?_⟩⟩
-  obtain ⟨J, _, u, x, hux⟩ := exists_sum_of_mem_factoring (hM.dominates X)
+  obtain ⟨J, _, u, x, hux⟩ := IsModularFamily.exists_sum_of_mem_factoring (hM.dominates X)
   exact (pathLin H hε v).bijective_of_dominated ((pathLin H hε v).univ r e)
     (J := Fin (k + 1) × J) (W := fun j => obj T hε hU j.1 (by omega)) (fun j => hb j.1)
     (fun j => x j.1 j.2) (fun j => u j.1 j.2) (by rw [Fintype.sum_prod_type]; exact hux.symm)
@@ -124,14 +124,77 @@ theorem exists_monObj {μ : V → Kˣ} (hμ : ∀ a x, A a x → w a x = ((μ x 
   have hM := isModularFamily (T := T) (hε := hε) hU hq hδ hι h0 hz hℓ
   obtain ⟨m, hm⟩ := hk
   have hS := isSumOf_obj_tensor (T := T) (hε := hε) hU hq hδ hι h0 hz hℓ ⟨m, by omega⟩ ⟨m, by omega⟩
-  obtain ⟨B, hB⟩ := exists_isSumOf_le hS (n' := fun l => t l)
+  obtain ⟨B, hB⟩ := exists_isSumOf_le hS (n' := fun l : Fin (k + 1) => t l)
     (fun l m hlm f => hM.hom_eq_zero hlm f) fun l => by
       by_cases h : (l : ℕ) % 2 = 1
-      · rw [he l (by omega) h]; exact Nat.zero_le _
+      · show t l ≤ _
+        rw [he l (by omega) h]; exact Nat.zero_le _
       · refine (ht l (by omega)).trans ?_
         have := l.2
         unfold fusionN
         rw [if_pos (by dsimp only; omega)]
   exact ⟨B, hB, rep H hε v hU hq hδ hι h0 hz hℓ hμ t ht0 ht hr hB⟩
+
+/-! ### The exceptional diagrams -/
+
+/-- The Temperley–Lieb category at level `10` acts on the paths of `E₆`. -/
+theorem actionSix (T : MarkovTower δ ε) (hε : δ * ε = 1)
+    (hg : ∀ j ≤ 10, IsUnit (qint δ (j + 1))) (h0 : qint δ 12 = 0) :
+    GraphAction T (Adj (m := 6) edgesSix) (weightSix hg) where
+  symm := adj_symm _
+  inv := (weight_of_eigenvector _ (eigen_six hg h0)).1
+  sum := (weight_of_eigenvector _ (eigen_six hg h0)).2
+  negl := act_eq_zero_of_negl _ _ _ T hε (k := 10)
+    (fun m hm => jw_spec_of_isUnit δ m fun j hj => hg j (by omega)) (isUnit_tau T hε hg)
+    (jw_six hg h0)
+
+/-- The Temperley–Lieb category at level `28` acts on the paths of `E₈`. -/
+theorem actionEight (T : MarkovTower δ ε) (hε : δ * ε = 1)
+    (hg : ∀ j ≤ 28, IsUnit (qint δ (j + 1))) (h0 : qint δ 30 = 0) :
+    GraphAction T (Adj (m := 8) edgesEight) (weightEight hg) where
+  symm := adj_symm _
+  inv := (weight_of_eigenvector _ (eigen_eight hg h0)).1
+  sum := (weight_of_eigenvector _ (eigen_eight hg h0)).2
+  negl := act_eq_zero_of_negl _ _ _ T hε (k := 28)
+    (fun m hm => jw_spec_of_isUnit δ m fun j hj => hg j (by omega)) (isUnit_tau T hε hg)
+    (jw_eight hg h0)
+
+/-- **The algebra of type `E₆`**: at level `10`, over any commutative ring with the hypotheses of
+the modular category, `V_0 ⊕ V_6` exists and is an algebra. -/
+theorem algebra_six (T : MarkovTower δ ε) (hε : δ * ε = 1)
+    (hg : ∀ j ≤ 10, IsUnit (qint δ (j + 1))) {q ι : K} (hq : IsUnit q)
+    (hδ : δ = q ^ 2 + Ring.inverse q ^ 2) (hι : ι ^ 2 = -1) (h0 : qint δ (10 + 2) = 0)
+    (hz : (-q ^ 2) ^ (10 + 2) = -1) (hℓ : IsUnit (2 * (((10 : ℕ) : K) + 2))) :
+    ∃ (B : TLMonObj T hε) (_ : MonObj B), IsSumOf (fun l : Fin (10 + 1) =>
+      obj T hε hg l (by omega)) B fun l => if (l : ℕ) = 0 ∨ (l : ℕ) = 6 then 1 else 0 := by
+  obtain ⟨B, hB, ⟨R⟩⟩ := exists_monObj (actionSix T hε hg h0) hε 0 hg hq hδ hι h0 hz hℓ
+    (μ := vecSix hg) (fun _ _ _ => rfl) (fun i => if i = 0 ∨ i = 6 then 1 else 0) rfl
+    (fun i _ => by dsimp only; split_ifs <;> omega)
+    (fun i _ hi => if_neg (by omega)) (by decide) fun n hn => by
+      refine (rk_end_six hg h0 n (by omega) 0).trans ?_
+      funext _
+      rw [ends_six n (by omega)]
+      exact if_congr (by omega) rfl rfl
+  exact ⟨B, R.monObj, hB⟩
+
+/-- **The algebra of type `E₈`**: at level `28`, over any commutative ring with the hypotheses of
+the modular category, `V_0 ⊕ V_10 ⊕ V_18 ⊕ V_28` exists and is an algebra. -/
+theorem algebra_eight (T : MarkovTower δ ε) (hε : δ * ε = 1)
+    (hg : ∀ j ≤ 28, IsUnit (qint δ (j + 1))) {q ι : K} (hq : IsUnit q)
+    (hδ : δ = q ^ 2 + Ring.inverse q ^ 2) (hι : ι ^ 2 = -1) (h0 : qint δ (28 + 2) = 0)
+    (hz : (-q ^ 2) ^ (28 + 2) = -1) (hℓ : IsUnit (2 * (((28 : ℕ) : K) + 2))) :
+    ∃ (B : TLMonObj T hε) (_ : MonObj B), IsSumOf (fun l : Fin (28 + 1) =>
+      obj T hε hg l (by omega)) B
+        fun l => if (l : ℕ) = 0 ∨ (l : ℕ) = 10 ∨ (l : ℕ) = 18 ∨ (l : ℕ) = 28 then 1 else 0 := by
+  obtain ⟨B, hB, ⟨R⟩⟩ := exists_monObj (actionEight T hε hg h0) hε 0 hg hq hδ hι h0 hz hℓ
+    (μ := vecEight hg) (fun _ _ _ => rfl)
+    (fun i => if i = 0 ∨ i = 10 ∨ i = 18 ∨ i = 28 then 1 else 0) rfl
+    (fun i _ => by dsimp only; split_ifs <;> omega)
+    (fun i _ hi => if_neg (by omega)) (by decide) fun n hn => by
+      refine (rk_end_eight hg h0 n (by omega) 0).trans ?_
+      funext _
+      rw [ends_eight n (by omega)]
+      exact if_congr (by omega) rfl rfl
+  exact ⟨B, R.monObj, hB⟩
 
 end QOU.HeckeTemperleyLieb.TLPathPresheaf
