@@ -73,7 +73,8 @@ _spec = importlib.util.spec_from_file_location(
 _mb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mb)
 
-mp.mp.dps = 60
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 
 # committed reference values (scope-(a) comparison rows)
 D_ODD = mp.mpf("-0.007579403739")   # median-normalized, scheme-robust (5e-16; dodd_median_crosschecks)
@@ -106,7 +107,7 @@ def main() -> int:
     P = load_phi_basis()
     OMAX = max(P)
 
-    def phi_trunc(x):
+    def phi_partial(x):
         return sum(P[k] * x ** k for k in range(OMAX + 1))
 
     b = [P[k] / mp.factorial(k) for k in range(OMAX + 1)]
@@ -128,7 +129,7 @@ def main() -> int:
             for pole, res in zip(_poles, _residues)
         )
 
-    pt = phi_trunc(x_sub)
+    pt = phi_partial(x_sub)
     pr = phi_res(x_sub)
     O_t = mp.im(pt)
     O_r = mp.im(pr)
