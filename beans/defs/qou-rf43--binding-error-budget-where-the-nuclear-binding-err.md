@@ -2,13 +2,13 @@
 # qou-rf43
 $schema: bean/1.0.0
 title: 'Binding error budget: where the nuclear binding errors come from (2H-4He, 6Li/7Li vs AME2020)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-25T16:29:06Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-23T08:45:00Z
 parent: qou-s028
 ---
 
@@ -24,3 +24,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-23 — claimed by thread "Restate five open investigations in Lean"
+Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ9m), option verbatim *"Restate as Lean statements"*: each open question becomes a precise Lean statement, plainly labelled open; parts that cannot be stated go to fsh-guts. Branch claude/project-thread-qwibc2. No PR without the owner's OK.

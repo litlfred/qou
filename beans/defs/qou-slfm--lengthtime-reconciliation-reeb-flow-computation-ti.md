@@ -2,13 +2,13 @@
 # qou-slfm
 $schema: bean/1.0.0
 title: Length/Time Reconciliation (Reeb Flow, Computation Time, E = m c_q^2, L_cal) & Bekenstein-Hawking Entropy via Light-Cone (LCQ) Approach
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - needs-owner-ok
 created_at: 2026-11-23T21:31:08Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-23T08:45:00Z
 parent: qou-s028
 ---
 
@@ -53,3 +53,6 @@ Not new math. Bridge to this bean from the length series (PRs 13879, 15795 and t
 
 ## 2026-12-19 16:10Z overlap check (coordinator ask)
 PR 13817 (SM-36 operator audit) is a labelling audit, scope (a), no length content: no overlap. Its reported spectral gap 2 ln q is dimensionless; turning it into a length needs the energy unit (L_cal), which agrees with the length-series result that no ε, pressure, vertex or q-root supplies a unit. Backup qou-ar1m not yet started.
+
+## 2026-12-23 — claimed by thread "Restate five open investigations in Lean"
+Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ9m), option verbatim *"Restate as Lean statements"*: each open question becomes a precise Lean statement, plainly labelled open; parts that cannot be stated go to fsh-guts. Branch claude/project-thread-qwibc2. No PR without the owner's OK.

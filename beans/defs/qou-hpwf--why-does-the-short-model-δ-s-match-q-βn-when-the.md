@@ -2,11 +2,11 @@
 # qou-hpwf
 $schema: bean/1.0.0
 title: Why does the short-model Δ_S match Q_β(n) when the 11-crossing production Δ misses by 21.5%?
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T15:49:26Z
+updated_at: 2026-12-23T08:45:00Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -125,3 +125,6 @@ All three predictions pass (PR #17329, witness computations/probes/gluon-full-tw
 
 
 2026-12-22 15:49Z: PR #17272 merged (structural consumers on the full twist). Remaining: production gluon re-derivation on qou-yrxx; probe PR #17329 open.
+
+## 2026-12-23 — claimed by thread "Restate five open investigations in Lean"
+Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ9m), option verbatim *"Restate as Lean statements"*: each open question becomes a precise Lean statement, plainly labelled open; parts that cannot be stated go to fsh-guts. Branch claude/project-thread-qwibc2. No PR without the owner's OK.

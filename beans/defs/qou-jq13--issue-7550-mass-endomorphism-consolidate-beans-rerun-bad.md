@@ -2,14 +2,14 @@
 # qou-jq13
 $schema: bean/1.0.0
 title: 'Issue #7550: Mass endomorphism: consolidate beans, rerun bad-data results, attack "mass = fibre trace"'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T04:20:00Z
+updated_at: 2026-12-23T08:45:00Z
 parent: qou-5vkl
 ---
 
@@ -46,3 +46,6 @@ Session: https://claude.ai/code/session_01ST9RpvTF7JHNdUNafrjf9J
 
 ## 2026-12-15 — re-checked against merged PRs (milestone drain, batch D)
 The issue was already checked against its merged PRs in the 2026-12-05 triage (comment on the issue), and its open items still stand. No PR merged since then settles them. Stays todo; the issue stays open.
+
+## 2026-12-23 — claimed by thread "Restate five open investigations in Lean"
+Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ9m), option verbatim *"Restate as Lean statements"*: each open question becomes a precise Lean statement, plainly labelled open; parts that cannot be stated go to fsh-guts. Branch claude/project-thread-qwibc2. No PR without the owner's OK.
