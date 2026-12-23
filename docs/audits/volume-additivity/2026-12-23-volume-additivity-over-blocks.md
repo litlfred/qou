@@ -24,7 +24,7 @@ from the volume chain by relations and boundaries.
 | Joined by one crossing of either sign: representatives `a`, `b` give one of norm ≤ `l1 a + l1 b` | `LinkVolumeClass.exists_rep_join` |
 | Each representative `c` for the joined word splits into `a`, `b` with `l1 a + l1 b ≤ l1 c` | `LinkVolumeClass.exists_rep_split` |
 | `linkVol (B join B') = linkVol B + linkVol B'`, and `linkVol = 0` for the closed strand | `LinkVolume.linkVol_join` |
-| `linkVol B` is the unique point of a located cut whose probes are bounds on representatives, over any ordered commutative ring | `LinkVolume.volCut_located_contains` |
+| Over the reals, `linkVol B` is the point of a located cut; the cut is defined over any ordered commutative ring by bounds on representatives | `LinkVolume.volCut_located_contains` |
 | The branch mean is `Z v̄_p + N v̄_n`, with no additivity assumed | `BranchMeanVolume.branch_mean_linkVol` |
 
 The two statements on representatives hold over every linearly ordered commutative ring. The real
