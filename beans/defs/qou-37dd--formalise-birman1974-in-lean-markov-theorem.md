@@ -36,3 +36,7 @@ qou-b44n was a duplicate and is scrapped; the work continues here. Its acceptanc
 
 - 2026-12-22 claimed by thread "Build knot-theory Lean layer" (round 5, knot-layer cited).
 - 2026-12-22 sizing (thread "Build knot-theory Lean layer", main 25651c4f38): the repo has a braid carrier (`QOU/BraidsAndKnots/LinkCarrier.lean`: Braid, MarkovEquiv, BraidClosure, statements `AlexanderTheorem`/`MarkovTheorem` as Props over an abstract `LinkModel`) and a combinatorial diagram layer (`MathlibExt/LinkDiagramCode.lean`, Reidemeister moves; `HeckeTemperleyLieb/LinkDiagramMarkov.lean`). Mathlib has no PL topology, no isotopy of links, no Seifert surfaces. Markov hard direction on a diagram model: Traczyk's or Morton's threading proof, after Alexander/Vogel. Size: larger than Alexander, multi-month; not started. Kept in-progress for the owner card.
+
+## 2026-12-23, hard direction in progress
+
+Threads "Complete the mass theory results, I–P" (branch `claude/project-thread-e5cdx0-markov`), T3 braid thread and lane 3. Proved, standard axioms only: the geometric half, stabilisation adds one letter, the one-corner move, independence of the cutting (`QOU.MathlibExt.PL.independent`), and `library_markov_of_isotopyInvariant` (`QOU/BraidsAndKnots/GenBraid/MarkovHard.lean`), which is the theorem for the library's Artin braid groups with one hypothesis. The hypothesis follows from `DeltaTransport`, which lane 3 is proving. No PR yet; an owner card comes first.
