@@ -1,4 +1,5 @@
 import BraidKnotOctonion.RossoJonesTorusLink
+import MathlibExt.InjectiveSquareRegular
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Projection
@@ -10,7 +11,7 @@ Everything here is over a generic field `R`. Throughout, `r = n + 1`, `V = R²`,
 span of the basis states with `m` ones. `E = Em` is the `U_q(sl₂)` raising operator of
 `QOU.Archimedean.RossoJonesMiddle`.
 
-The hypothesis replacing "`q` is not a root of unity" is `QIntNonzero q r`, which says
+The hypothesis replacing "`q` is not a root of unity" is `QIntRegular q r`, which says
 `[k]_q ≠ 0` for `1 ≤ k ≤ r`, where `[k] = q^{k−1} + q^{k−3} + ⋯ + q^{1−k}` (`qn`). It is
 weaker than the usual condition. It holds at `q = 1` in characteristic 0, where `[k] = k`.
 
@@ -133,50 +134,55 @@ theorem trace_eq_trace_ker_add {K V V' : Type*} [Field K] [AddCommGroup V] [Modu
 
 /-! ## 2. Quantum integers -/
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The quantum integer `[k] = q^{k−1} + q^{k−3} + ⋯ + q^{1−k}`, by `[k+1] = q^k + q⁻¹[k]`. -/
-def qn (q : R) : ℕ → R
+noncomputable def qn (q : R) : ℕ → R
   | 0 => 0
-  | k + 1 => q ^ k + q⁻¹ * qn q k
+  | k + 1 => q ^ k + Ring.inverse q * qn q k
 
 @[simp] theorem qn_zero (q : R) : qn q 0 = 0 := rfl
 
-theorem qn_succ (q : R) (k : ℕ) : qn q (k + 1) = q ^ k + q⁻¹ * qn q k := rfl
+theorem qn_succ (q : R) (k : ℕ) : qn q (k + 1) = q ^ k + Ring.inverse q * qn q k := rfl
 
 theorem qn_one (q : R) : qn q 1 = 1 := by simp [qn_succ]
 
 /-- The other recursion, `[k+1] = q[k] + q^{−k}`. -/
-theorem qn_succ' {q : R} (_hq : q ≠ 0) (k : ℕ) : qn q (k + 1) = q * qn q k + q⁻¹ ^ k := by
+theorem qn_succ' {q : R} (_hq : IsUnit q) (k : ℕ) : qn q (k + 1) = q * qn q k + Ring.inverse q ^ k := by
   induction k with
   | zero => simp [qn_succ]
   | succ k ih =>
     conv_lhs => rw [qn_succ, ih]
     conv_rhs => rw [qn_succ]
-    simp only [inv_pow, pow_succ]
+    simp only [pow_succ]
     ring
 
+/-- Inverting a unit twice returns it. -/
+theorem inverse_inverse {q : R} (hq : IsUnit q) : Ring.inverse (Ring.inverse q) = q := by
+  obtain ⟨u, rfl⟩ := hq
+  rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+
 /-- `[k]` is invariant under `q ↦ q⁻¹`. -/
-theorem qn_inv {q : R} (hq : q ≠ 0) (k : ℕ) : qn q⁻¹ k = qn q k := by
+theorem qn_inv {q : R} (hq : IsUnit q) (k : ℕ) : qn (Ring.inverse q) k = qn q k := by
   induction k with
   | zero => rfl
-  | succ k ih => rw [qn_succ, ih, inv_inv, qn_succ' hq, inv_pow]; ring
+  | succ k ih => rw [qn_succ, ih, inverse_inverse hq, qn_succ' hq]; ring
 
 /-- `[a+1][b+1] = [a][b] + [a+b+1]`. -/
-theorem qn_mul {q : R} (hq : q ≠ 0) (a b : ℕ) :
+theorem qn_mul {q : R} (hq : IsUnit q) (a b : ℕ) :
     qn q (a + 1) * qn q (b + 1) = qn q a * qn q b + qn q (a + b + 1) := by
   induction a with
   | zero => simp [qn_succ]
   | succ a ih =>
     have hb : q ^ (a + 1) * qn q (b + 1) = q ^ a * qn q b + q ^ (a + b + 1) := by
       rw [qn_succ, mul_add, ← pow_add, show a + 1 + b = a + b + 1 by ring, pow_succ]
-      linear_combination q ^ a * qn q b * mul_inv_cancel₀ hq
+      linear_combination q ^ a * qn q b * Ring.mul_inverse_cancel q hq
     rw [qn_succ q (a + 1), add_mul, hb, mul_assoc, ih, qn_succ q a,
       show a + 1 + b + 1 = (a + b + 1) + 1 by ring, qn_succ q (a + b + 1)]
     ring
 
 /-- `Σ_{i<j} [D + 2i] = [j][D + j − 1]` for `D ≥ 1`. -/
-theorem sum_qn (q : R) (hq : q ≠ 0) (D : ℕ) (hD : 1 ≤ D) :
+theorem sum_qn (q : R) (hq : IsUnit q) (D : ℕ) (hD : 1 ≤ D) :
     ∀ j, ∑ i ∈ Finset.range j, qn q (D + 2 * i) = qn q j * qn q (D + j - 1) := by
   intro j
   induction j with
@@ -188,61 +194,54 @@ theorem sum_qn (q : R) (hq : q ≠ 0) (D : ℕ) (hD : 1 ≤ D) :
       show 1 + E + j - 1 = E + j by omega, show j + (E + j) + 1 = 1 + E + 2 * j by ring]
 
 /-- The signed quantum integer `[o − z]`, written with two naturals. -/
-def sq (q : R) (o z : ℕ) : R := if z ≤ o then qn q (o - z) else -qn q (z - o)
+noncomputable def sq (q : R) (o z : ℕ) : R := if z ≤ o then qn q (o - z) else -qn q (z - o)
 
-theorem sq_succ_left {q : R} (hq : q ≠ 0) (o z : ℕ) :
-    sq q (o + 1) z = q * sq q o z + q ^ z * q⁻¹ ^ o := by
+theorem sq_succ_left {q : R} (hq : IsUnit q) (o z : ℕ) :
+    sq q (o + 1) z = q * sq q o z + q ^ z * Ring.inverse q ^ o := by
   unfold sq
   rcases Nat.lt_trichotomy z (o + 1) with h | h | h
   · rw [if_pos (by omega), if_pos (by omega), show o + 1 - z = (o - z) + 1 by omega, qn_succ' hq]
     obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (show z ≤ o by omega)
-    rw [show z + t - z = t by omega, pow_add, inv_pow, inv_pow]
-    try simp only [inv_pow]
-    linear_combination (-q⁻¹ ^ t) * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ z * q⁻¹ ^ z = 1)
+    rw [show z + t - z = t by omega, pow_add]
+    linear_combination (-Ring.inverse q ^ t) * (by rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow] : q ^ z * Ring.inverse q ^ z = 1)
   · subst h
     rw [if_pos le_rfl, if_neg (by omega), Nat.sub_self, show o + 1 - o = 1 by omega, qn_one,
       qn_zero, pow_succ]
-    try simp only [inv_pow]
-    linear_combination (-q) * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ o * q⁻¹ ^ o = 1)
+    linear_combination (-q) * (by rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow] : q ^ o * Ring.inverse q ^ o = 1)
   · rw [if_neg (by omega), if_neg (by omega)]
     obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (show o + 1 ≤ z by omega)
     rw [show o + 1 + t - (o + 1) = t by omega, show o + 1 + t - o = t + 1 by omega, qn_succ,
       pow_add, pow_add]
-    try simp only [inv_pow]
-    linear_combination qn q t * mul_inv_cancel₀ hq - q * q ^ t * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ o * q⁻¹ ^ o = 1)
+    linear_combination qn q t * Ring.mul_inverse_cancel q hq - q * q ^ t * (by rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow] : q ^ o * Ring.inverse q ^ o = 1)
 
-theorem sq_succ_right {q : R} (hq : q ≠ 0) (o z : ℕ) :
-    sq q o (z + 1) = q⁻¹ * sq q o z - q ^ z * q⁻¹ ^ o := by
+theorem sq_succ_right {q : R} (hq : IsUnit q) (o z : ℕ) :
+    sq q o (z + 1) = Ring.inverse q * sq q o z - q ^ z * Ring.inverse q ^ o := by
   unfold sq
   rcases Nat.lt_trichotomy (z + 1) o with h | h | h
   · rw [if_pos (by omega), if_pos (by omega)]
     obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (show z + 1 ≤ o by omega)
     rw [show z + 1 + t - (z + 1) = t by omega, show z + 1 + t - z = t + 1 by omega, qn_succ' hq,
       pow_add, pow_add]
-    try simp only [inv_pow]
-    linear_combination -qn q t * mul_inv_cancel₀ hq + q⁻¹ * q⁻¹ ^ t * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ z * q⁻¹ ^ z = 1)
+    linear_combination -qn q t * Ring.mul_inverse_cancel q hq + Ring.inverse q * Ring.inverse q ^ t * (by rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow] : q ^ z * Ring.inverse q ^ z = 1)
   · subst h
     rw [if_pos le_rfl, if_pos (by omega), Nat.sub_self, show z + 1 - z = 1 by omega, qn_one,
       qn_zero, pow_succ]
-    try simp only [inv_pow]
-    linear_combination q⁻¹ * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ z * q⁻¹ ^ z = 1)
+    linear_combination (Ring.inverse q) * (by rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow] : q ^ z * Ring.inverse q ^ z = 1)
   · rcases Nat.eq_or_lt_of_le (show o ≤ z by omega) with h' | h'
     · subst h'
       rw [if_neg (by omega), if_pos le_rfl, Nat.sub_self, show o + 1 - o = 1 by omega, qn_one,
         qn_zero]
-      simp only [inv_pow]
-      linear_combination (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ o * q⁻¹ ^ o = 1)
+      linear_combination (by rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow] : q ^ o * Ring.inverse q ^ o = 1)
     · rw [if_neg (by omega), if_neg (by omega), show z + 1 - o = (z - o) + 1 by omega, qn_succ]
       obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (show o ≤ z by omega)
       rw [show o + t - o = t by omega, pow_add]
-      simp only [inv_pow]
-      linear_combination q ^ t * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ o * q⁻¹ ^ o = 1)
+      linear_combination q ^ t * (by rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow] : q ^ o * Ring.inverse q ^ o = 1)
 
 
 /-! ### Signed quantum integers on `ℤ` -/
 
 /-- The signed quantum integer `[N]`, `N ∈ ℤ`: `[−k] = −[k]`. -/
-def qZ (q : R) : ℤ → R
+noncomputable def qZ (q : R) : ℤ → R
   | Int.ofNat k => qn q k
   | Int.negSucc k => -qn q (k + 1)
 
@@ -254,17 +253,21 @@ theorem qZ_neg_nat (q : R) (k : ℕ) : qZ q (-(k : ℤ)) = -qn q k := by
     simp only [Nat.cast_zero, neg_zero, qn_zero]; rfl
   · rfl
 
-theorem qZ_succ {q : R} (hq : q ≠ 0) (N : ℤ) : qZ q (N + 1) = q * qZ q N + q ^ (-N) := by
+theorem unit_inv {q : R} (hq : IsUnit q) : ((hq.unit⁻¹ : Rˣ) : R) = Ring.inverse q := by
+  rw [← Ring.inverse_unit, IsUnit.unit_spec]
+
+/-- `[N+1] = q[N] + q^{−N}` for `N ∈ ℤ`. -/
+theorem qZ_succ {q : R} (hq : IsUnit q) (N : ℤ) : qZ q (N + 1) = q * qZ q N + ((hq.unit ^ (-N) : Rˣ) : R) := by
   obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg N
   · rw [show (k : ℤ) + 1 = ((k + 1 : ℕ) : ℤ) by push_cast; ring, qZ_nat, qZ_nat, qn_succ' hq,
-      zpow_neg, zpow_natCast, inv_pow]
+      zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val, unit_inv hq]
   · rcases k with _ | j
-    · simp only [Nat.cast_zero, neg_zero, zero_add, zpow_zero]
+    · simp only [Nat.cast_zero, neg_zero, zero_add, zpow_zero, Units.val_one]
       change qn q 1 = q * qn q 0 + 1
       rw [qn_one, qn_zero]; ring
     · rw [show -((j + 1 : ℕ) : ℤ) + 1 = -(j : ℤ) by push_cast; ring, qZ_neg_nat, qZ_neg_nat,
-        neg_neg, zpow_natCast, qn_succ]
-      linear_combination qn q j * mul_inv_cancel₀ hq
+        neg_neg, zpow_natCast, qn_succ, Units.val_pow_eq_pow_val, IsUnit.unit_spec]
+      linear_combination qn q j * Ring.mul_inverse_cancel q hq
 
 theorem sq_eq_qZ (q : R) (o z : ℕ) : sq q o z = qZ q ((o : ℤ) - z) := by
   unfold sq
@@ -273,7 +276,7 @@ theorem sq_eq_qZ (q : R) (o z : ℕ) : sq q o z = qZ q ((o : ℤ) - z) := by
   · rw [show (o : ℤ) - z = -((z - o : ℕ) : ℤ) by omega, qZ_neg_nat]
 
 /-- `[k+1][b+1] = [k][b] + [b+k+1]` for every `b ∈ ℤ`. -/
-theorem qZ_mul {q : R} (hq : q ≠ 0) (k : ℕ) (b : ℤ) :
+theorem qZ_mul {q : R} (hq : IsUnit q) (k : ℕ) (b : ℤ) :
     qn q (k + 1) * qZ q (b + 1) = qn q k * qZ q b + qZ q (b + k + 1) := by
   set G : ℤ → R := fun b => qn q (k + 1) * qZ q (b + 1) - (qn q k * qZ q b + qZ q (b + k + 1))
     with hG
@@ -282,11 +285,13 @@ theorem qZ_mul {q : R} (hq : q ≠ 0) (k : ℕ) (b : ℤ) :
     simp only [hG]
     rw [qZ_succ hq (b + 1), qZ_succ hq b, show b + 1 + k + 1 = (b + k + 1) + 1 by ring,
       qZ_succ hq (b + k + 1)]
-    have e1 : q ^ (-b) = q ^ (-(b + 1)) * q := by
-      rw [← zpow_add_one₀ hq]; ring_nf
-    have e2 : q ^ (-(b + k + 1)) = q ^ (-(b + 1)) * (q ^ k)⁻¹ := by
-      rw [← zpow_natCast, ← zpow_neg, ← zpow_add₀ hq]; ring_nf
-    rw [e1, e2, qn_succ' hq k, inv_pow]
+    have e1 : ((hq.unit ^ (-b) : Rˣ) : R) = ((hq.unit ^ (-(b + 1)) : Rˣ) : R) * q := by
+      rw [show -b = -(b + 1) + 1 by ring, zpow_add_one, Units.val_mul, IsUnit.unit_spec]
+    have e2 : ((hq.unit ^ (-(b + k + 1)) : Rˣ) : R)
+        = ((hq.unit ^ (-(b + 1)) : Rˣ) : R) * Ring.inverse q ^ k := by
+      rw [show -(b + k + 1) = -(b + 1) + -(k : ℤ) by ring, zpow_add, zpow_neg _ (k : ℤ),
+        zpow_natCast, ← inv_pow, Units.val_mul, Units.val_pow_eq_pow_val, unit_inv hq]
+    rw [e1, e2, qn_succ' hq k]
     ring
   have h0 : G 0 = 0 := by
     have e1 : qZ q ((0 : ℤ) + 1) = 1 := by change qn q 1 = 1; exact qn_one q
@@ -301,12 +306,12 @@ theorem qZ_mul {q : R} (hq : q ≠ 0) (k : ℕ) (b : ℤ) :
     | pred i ih =>
       have := hstep (-(i : ℤ) - 1)
       rw [show -(i : ℤ) - 1 + 1 = -(i : ℤ) by ring, ih] at this
-      exact (mul_eq_zero.mp this.symm).resolve_left hq
+      exact hq.mul_right_eq_zero.mp this.symm
   simp only [hG, sub_eq_zero] at hall
   exact hall
 
 /-- `Σ_{i<k} [a + 2i] = [k][a + k − 1]` for `a ∈ ℤ`. -/
-theorem sum_qZ {q : R} (hq : q ≠ 0) (a : ℤ) :
+theorem sum_qZ {q : R} (hq : IsUnit q) (a : ℤ) :
     ∀ k : ℕ, ∑ i ∈ Finset.range k, qZ q (a + 2 * i) = qn q k * qZ q (a + k - 1)
   | 0 => by simp
   | k + 1 => by
@@ -323,10 +328,10 @@ variable {q : R}
 open QOU.IwahoriHecke.TensorMarkovModel
 
 /-- `K⁻¹` on one site: `q` on a zero, `q⁻¹` on a one. -/
-def kin (q : R) (x : Fin 2) : R := if x = 0 then q else q⁻¹
+noncomputable def kin (q : R) (x : Fin 2) : R := if x = 0 then q else Ring.inverse q
 
 /-- The `K⁻¹`-string to the left of site `k`. -/
-def psi (q : R) {N : ℕ} (k : Fin N) (b : Fin N → Fin 2) : R :=
+noncomputable def psi (q : R) {N : ℕ} (k : Fin N) (b : Fin N → Fin 2) : R :=
   ∏ l, if l < k then kin q (b l) else 1
 
 /-- The `K`-string to the right of site `k` (the `phi` of `RossoJonesMiddle`, any length). -/
@@ -338,7 +343,7 @@ theorem phi_eq_phiN (q : R) {n : ℕ} (k : Fin (n + 1)) (b : Fin (n + 1) → Fin
 
 /-- **The lowering operator** `F = Σ_k K⁻¹ ⊗ ⋯ ⊗ K⁻¹ ⊗ f_k` of `U_q(sl₂)` on `V^{⊗(n+1)}`,
 `f : 1 ↦ 0`. -/
-def Fm (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+noncomputable def Fm (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   Matrix.of fun a b => ∑ k, if b k = 1 then
     (if a = Function.update b k 0 then psi q k b else 0) else 0
 
@@ -384,7 +389,7 @@ theorem phiN_update_self (q : R) {N : ℕ} (k : Fin N) (b : Fin N → Fin 2) (y 
   simpa [phiN] using h
 
 /-- The off-diagonal weights of `EF` and `FE` agree. -/
-theorem weight_swap {q : R} (hq : q ≠ 0) {N : ℕ} (b : Fin N → Fin 2) (k l : Fin N) (hkl : k ≠ l)
+theorem weight_swap {q : R} (hq : IsUnit q) {N : ℕ} (b : Fin N → Fin 2) (k l : Fin N) (hkl : k ≠ l)
     (hk : b k = 1) (hl : b l = 0) :
     phiN q l (Function.update b k 0) * psi q k b
       = psi q k (Function.update b l 1) * phiN q l b := by
@@ -403,10 +408,10 @@ theorem weight_swap {q : R} (hq : q ≠ 0) {N : ℕ} (b : Fin N → Fin 2) (k l 
     change phiN q l (Function.update b k 0) * ki q 1 = phiN q l b * ki q 0 at h1
     change psi q k (Function.update b l 1) * kin q 0 = psi q k b * kin q 1 at h2
     simp only [ki, kin, if_true, show (1 : Fin 2) ≠ 0 by decide, if_false] at h1 h2
-    have e1 : phiN q l (Function.update b k 0) = phiN q l b * q⁻¹ * q⁻¹ := by
-      linear_combination q⁻¹ * h1 - phiN q l (Function.update b k 0) * mul_inv_cancel₀ hq
-    have e2 : psi q k (Function.update b l 1) = psi q k b * q⁻¹ * q⁻¹ := by
-      linear_combination q⁻¹ * h2 - psi q k (Function.update b l 1) * mul_inv_cancel₀ hq
+    have e1 : phiN q l (Function.update b k 0) = phiN q l b * Ring.inverse q * Ring.inverse q := by
+      linear_combination (Ring.inverse q) * h1 - phiN q l (Function.update b k 0) * Ring.mul_inverse_cancel q hq
+    have e2 : psi q k (Function.update b l 1) = psi q k b * Ring.inverse q * Ring.inverse q := by
+      linear_combination (Ring.inverse q) * h2 - psi q k (Function.update b l 1) * Ring.mul_inverse_cancel q hq
     rw [e1, e2]; ring
 
 theorem Em_apply' (q : R) {n : ℕ} (a w : Fin (n + 1) → Fin 2) :
@@ -418,7 +423,7 @@ theorem Fm_apply (q : R) {n : ℕ} (a w : Fin (n + 1) → Fin 2) :
       else 0 := rfl
 
 /-- **`[E, F]` is diagonal**, with entries `Dg`. -/
-theorem Em_Fm_comm (hq : q ≠ 0) (n : ℕ) :
+theorem Em_Fm_comm (hq : IsUnit q) (n : ℕ) :
     Em q n * Fm q n - Fm q n * Em q n = Matrix.diagonal (Dg q) := by
   ext a b
   rw [Matrix.sub_apply, mul_Fm_apply, mul_Em_apply, Matrix.diagonal_apply]
@@ -532,8 +537,8 @@ theorem Dg_snoc (q : R) {N : ℕ} (c : Fin N → Fin 2) (x : Fin 2) :
   · ring
 
 theorem prod_kin (q : R) {N : ℕ} (c : Fin N → Fin 2) :
-    (∏ l, kin q (c l)) = q ^ (N - ones c) * q⁻¹ ^ ones c := by
-  have h : ∀ x : Fin 2, kin q x = if x = 1 then q⁻¹ else q := by
+    (∏ l, kin q (c l)) = q ^ (N - ones c) * Ring.inverse q ^ ones c := by
+  have h : ∀ x : Fin 2, kin q x = if x = 1 then Ring.inverse q else q := by
     intro x; rcases Fin.exists_fin_two.mp ⟨x, rfl⟩ with h | h <;> simp [h, kin]
   simp only [h]
   rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const, mul_comm]
@@ -542,7 +547,7 @@ theorem prod_kin (q : R) {N : ℕ} (c : Fin N → Fin 2) :
   · omega
 
 /-- **The diagonal of `[E, F]`**: on a state with `o` ones and `z` zeros it is `[o − z]`. -/
-theorem Dg_eq (hq : q ≠ 0) : ∀ (N : ℕ) (b : Fin N → Fin 2), Dg q b = sq q (ones b) (N - ones b)
+theorem Dg_eq (hq : IsUnit q) : ∀ (N : ℕ) (b : Fin N → Fin 2), Dg q b = sq q (ones b) (N - ones b)
   | 0, b => by simp [Dg, sq, ones]
   | N + 1, b => by
     have hb := Fin.snoc_init_self b
@@ -612,7 +617,7 @@ theorem Fm_supp_zero {n : ℕ} (q : R) {v : (Fin (n + 1) → Fin 2) → R} (hv :
   · have := Fm_weight q a b h
     rw [hv b (by omega), mul_zero]
 
-theorem Dg_mulVec (hq : q ≠ 0) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) :
+theorem Dg_mulVec (hq : IsUnit q) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) :
     Matrix.diagonal (Dg q) *ᵥ v = sq q m (n + 1 - m) • v := by
   funext b
   rw [Matrix.mulVec_diagonal, Pi.smul_apply, smul_eq_mul]
@@ -620,17 +625,29 @@ theorem Dg_mulVec (hq : q ≠ 0) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R}
   · rw [Dg_eq hq, hb]
   · rw [hv b hb, mul_zero, mul_zero]
 
-theorem Em_Fm_mulVec (hq : q ≠ 0) {n : ℕ} (v : (Fin (n + 1) → Fin 2) → R) :
+theorem Em_Fm_mulVec (hq : IsUnit q) {n : ℕ} (v : (Fin (n + 1) → Fin 2) → R) :
     Em q n *ᵥ (Fm q n *ᵥ v) = Fm q n *ᵥ (Em q n *ᵥ v) + Matrix.diagonal (Dg q) *ᵥ v := by
   rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← Matrix.add_mulVec, ← Em_Fm_comm hq n]
   abel_nf
 
-/-- The hypothesis replacing "`q` is not a root of unity": `[k] ≠ 0` for `1 ≤ k ≤ r`. -/
-def QIntNonzero (q : R) (r : ℕ) : Prop := ∀ k, 1 ≤ k → k ≤ r → qn q k ≠ 0
+/-- The hypothesis replacing "`q` is not a root of unity": `[k]` is not a zero divisor for
+`1 ≤ k ≤ r`. Over a field this says `[k] ≠ 0` (`qIntRegular_iff`). -/
+def QIntRegular (q : R) (r : ℕ) : Prop := ∀ k, 1 ≤ k → k ≤ r → qn q k ∈ nonZeroDivisors R
+
+theorem qIntRegular_iff [Nontrivial R] [NoZeroDivisors R] {q : R} {r : ℕ} :
+    QIntRegular q r ↔ ∀ k, 1 ≤ k → k ≤ r → qn q k ≠ 0 := by
+  simp only [QIntRegular, mem_nonZeroDivisors_iff_ne_zero]
+
+theorem neg_mem_regular {c : R} (hc : c ∈ nonZeroDivisors R) : -c ∈ nonZeroDivisors R := by
+  rw [← neg_one_mul]; exact mul_mem isUnit_one.neg.mem_nonZeroDivisors hc
+
+theorem eq_zero_of_smul {ι : Type*} {c : R} (hc : c ∈ nonZeroDivisors R) {v : ι → R}
+    (h : c • v = 0) : v = 0 :=
+  funext fun i => (mul_left_mem_nonZeroDivisors_eq_zero_iff hc).mp (congrFun h i)
 
 /-- **`E` is injective on the lower half**: a weight-`m` vector with `2m < r` killed by `E`
-is zero (`r = n + 1`, `[k] ≠ 0` for `k ≤ r`). -/
-theorem Em_inj (hq : q ≠ 0) {n m : ℕ} (hqn : QIntNonzero q (n + 1)) (hm : 2 * m < n + 1)
+is zero (`r = n + 1`, `[k]` not a zero divisor for `k ≤ r`). -/
+theorem Em_inj (hq : IsUnit q) {n m : ℕ} (hqn : QIntRegular q (n + 1)) (hm : 2 * m < n + 1)
     {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) (hE : Em q n *ᵥ v = 0) : v = 0 := by
   set w : ℕ → (Fin (n + 1) → Fin 2) → R := fun j => (fun u => Fm q n *ᵥ u)^[j] v with hw
   have wsucc : ∀ j, w (j + 1) = Fm q n *ᵥ w j := fun j => Function.iterate_succ_apply' _ _ _
@@ -666,10 +683,10 @@ theorem Em_inj (hq : q ≠ 0) {n m : ℕ} (hqn : QIntNonzero q (n + 1)) (hm : 2 
       simp only [sq]
       rw [if_neg (by omega), show n + 1 - (m - (j + 1)) - (m - (j + 1)) = D + 2 * (j + 1) by omega]
       ring
-  have hcne : ∀ j, j ≤ m → (-∑ i ∈ Finset.range (j + 1), qn q (D + 2 * i)) ≠ 0 := by
+  have hcne : ∀ j, j ≤ m → (-∑ i ∈ Finset.range (j + 1), qn q (D + 2 * i)) ∈ nonZeroDivisors R := by
     intro j hj
-    rw [neg_ne_zero, sum_qn q hq D (by omega) (j + 1)]
-    exact mul_ne_zero (hqn _ (by omega) (by omega)) (hqn _ (by omega) (by omega))
+    rw [sum_qn q hq D (by omega) (j + 1)]
+    exact neg_mem_regular (mul_mem (hqn _ (by omega) (by omega)) (hqn _ (by omega) (by omega)))
   have htop : w (m + 1) = 0 := by
     rw [wsucc]
     have := hsupp m le_rfl
@@ -685,7 +702,7 @@ theorem Em_inj (hq : q ≠ 0) {n m : ℕ} (hqn : QIntNonzero q (n + 1)) (hm : 2 
       have hz : w (m - t + 1) = 0 := by
         rw [show m - t + 1 = m + 1 - t by omega]; exact ih (by omega)
       rw [hz, Matrix.mulVec_zero] at h1
-      have h2 := (smul_eq_zero.mp h1.symm).resolve_left (hcne (m - t) (by omega))
+      have h2 := eq_zero_of_smul (hcne (m - t) (by omega)) h1.symm
       rwa [show m + 1 - (t + 1) = m - t by omega]
   have := hdown (m + 1) le_rfl
   rwa [Nat.sub_self] at this
@@ -723,18 +740,18 @@ theorem ones_cmp {N : ℕ} (b : Fin N → Fin 2) : ones (cmp b) + ones b = N := 
     rcases Fin.exists_fin_two.mp ⟨b i, rfl⟩ with h | h <;> simp [h]
   omega
 
-theorem ki_inv_fl (q : R) (x : Fin 2) : ki q⁻¹ (fl x) = ki q x := by
-  rcases Fin.exists_fin_two.mp ⟨x, rfl⟩ with h | h <;> subst h <;> simp [ki, fl, inv_inv]
+theorem ki_inv_fl {q : R} (hq : IsUnit q) (x : Fin 2) : ki (Ring.inverse q) (fl x) = ki q x := by
+  rcases Fin.exists_fin_two.mp ⟨x, rfl⟩ with h | h <;> subst h <;> simp [ki, fl, inverse_inverse hq]
 
-theorem phiN_inv_cmp (q : R) {N : ℕ} (k : Fin N) (b : Fin N → Fin 2) :
-    phiN q⁻¹ k (cmp b) = phiN q k b := by
+theorem phiN_inv_cmp {q : R} (hq : IsUnit q) {N : ℕ} (k : Fin N) (b : Fin N → Fin 2) :
+    phiN (Ring.inverse q) k (cmp b) = phiN q k b := by
   unfold phiN cmp
   refine Finset.prod_congr rfl fun l _ => ?_
-  split_ifs <;> simp [ki_inv_fl]
+  split_ifs <;> simp [ki_inv_fl hq]
 
 /-- **`Eᵀ` at `q` is `E` at `q⁻¹` on complemented states.** -/
-theorem Em_transpose (q : R) {n : ℕ} (a b : Fin (n + 1) → Fin 2) :
-    Em q n b a = Em q⁻¹ n (cmp a) (cmp b) := by
+theorem Em_transpose {q : R} (hq : IsUnit q) {n : ℕ} (a b : Fin (n + 1) → Fin 2) :
+    Em q n b a = Em (Ring.inverse q) n (cmp a) (cmp b) := by
   rw [Em_apply', Em_apply']
   refine Finset.sum_congr rfl fun k _ => ?_
   -- `a k = 0 ∧ b = a[k ↦ 1]`  iff  `b k = 1 ∧ a = b[k ↦ 0]`
@@ -748,7 +765,7 @@ theorem Em_transpose (q : R) {n : ℕ} (a b : Fin (n + 1) → Fin 2) :
         funext i; by_cases h : i = k
         · subst h; simp [cmp, fl, hak]
         · simp [Function.update_of_ne h]
-      rw [if_pos rfl, if_pos h1, if_pos h2, ← phiN_inv_cmp q]
+      rw [if_pos rfl, if_pos h1, if_pos h2, ← phiN_inv_cmp hq]
       unfold phiN
       refine Finset.prod_congr rfl fun l _ => ?_
       split_ifs with hl
@@ -782,7 +799,7 @@ theorem Em_transpose (q : R) {n : ℕ} (a b : Fin (n + 1) → Fin 2) :
 abbrev St (n m : ℕ) := {b : Fin (n + 1) → Fin 2 // ones b = m}
 
 /-- The block of `M` from weight `m` to weight `m'`. -/
-def blk {n : ℕ} (M : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) (m m' : ℕ) :
+noncomputable def blk {n : ℕ} (M : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) (m m' : ℕ) :
     Matrix (St n m') (St n m) R := Matrix.of fun a b => M a.1 b.1
 
 /-- `M` preserves the weight (the number of ones). -/
@@ -826,7 +843,7 @@ theorem blk_mul {n : ℕ} {X Y : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) →
   · exact absurd (by rw [hY v b.1 h, b.2]) hv
 
 /-- The weight-`m` block of `X`, as a linear map. -/
-def Xl {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) (m : ℕ) :
+noncomputable def Xl {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) (m : ℕ) :
     (St n m → R) →ₗ[R] (St n m → R) := (blk X m m).mulVecLin
 
 /-- `E` from weight `m` to weight `m + 1`, as a linear map. -/
@@ -860,7 +877,7 @@ theorem ones_le' {n : ℕ} (b : Fin (n + 1) → Fin 2) : ones b ≤ n + 1 := one
 
 /-- **`E` is surjective on the upper half**: from weight `m` onto weight `m + 1` when
 `r ≤ 2m + 1`. -/
-theorem El_surj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ)
+theorem El_surj {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ)
     (hm : n + 1 ≤ 2 * m + 1) : Function.Surjective (El q n m) := by
   by_cases hmn : n + 1 < m + 1
   · intro y
@@ -880,7 +897,7 @@ theorem El_surj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ)
       have := ones_cmp c
       simp only [hv]
       rw [dif_neg (by omega)]
-    have hEv : Em q⁻¹ n *ᵥ v = 0 := by
+    have hEv : Em (Ring.inverse q) n *ᵥ v = 0 := by
       funext a
       by_cases ha : ones a = n - m + 1
       · have hx : ones (cmp a) = m := by have := ones_cmp a; omega
@@ -889,10 +906,10 @@ theorem El_surj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ)
           Matrix.of_apply, Pi.zero_apply] at h0 ⊢
         rw [← h0, ← cmp_cmp a]
         rw [cmp_cmp]
-        have e : ∀ c, Em q⁻¹ n a c * v c
+        have e : ∀ c, Em (Ring.inverse q) n a c * v c
             = (fun y => Em q n y (cmp a) * (if h : ones y = m + 1 then u ⟨y, h⟩ else 0)) (cmp c) := by
           intro c
-          simp only [hv, Em_transpose q (cmp a) (cmp c), cmp_cmp]
+          simp only [hv, Em_transpose hq (cmp a) (cmp c), cmp_cmp]
         rw [Finset.sum_congr rfl fun c _ => e c,
           Fintype.sum_equiv (Function.Involutive.toPerm cmp cmp_cmp)
             (fun c => (fun y => Em q n y (cmp a) *
@@ -902,9 +919,9 @@ theorem El_surj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ)
         rw [sum_over_weight _ (m + 1) (fun y hy => by simp [hy])]
         refine Finset.sum_congr rfl fun y _ => ?_
         rw [dif_pos y.2]
-      · exact supp_Em q⁻¹ hsv a ha
-    have hqn' : QIntNonzero q⁻¹ (n + 1) := fun k h1 h2 => by rw [qn_inv hq]; exact hqn k h1 h2
-    have hv0 := Em_inj (inv_ne_zero hq) hqn' (by omega) hsv hEv
+      · exact supp_Em (Ring.inverse q) hsv a ha
+    have hqn' : QIntRegular (Ring.inverse q) (n + 1) := fun k h1 h2 => by rw [qn_inv hq]; exact hqn k h1 h2
+    have hv0 := Em_inj hq.ringInverse hqn' (by omega) hsv hEv
     funext y
     have := congrFun hv0 (cmp y.1)
     simp only [hv, cmp_cmp, y.2, dif_pos, Pi.zero_apply] at this
@@ -919,7 +936,7 @@ theorem El_surj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ)
 
 /-- **One step of the split**: on the upper half, the weight-`m` trace is the trace on the
 kernel of `E` plus the weight-`(m+1)` trace. -/
-theorem trace_step (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
+theorem trace_step {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
     {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
     (hc : X * Em q n = Em q n * X) (m : ℕ) (hm : n + 1 ≤ 2 * m + 1) :
     (blk X m m).trace = trK q X hX hc m + (blk X (m + 1) (m + 1)).trace := by
@@ -936,7 +953,7 @@ theorem trace_blk_empty {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 
 
 /-- **The split on the upper half.** For `s ≤ r` with `r ≤ 2(r − s) + 1`,
 `T_{r−s}(X) = Σ_{j ≤ s} tr(X | ker E at weight r − j)`. -/
-theorem trace_upper (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
+theorem trace_upper {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
     {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
     (hc : X * Em q n = Em q n * X) :
     ∀ s, s ≤ n + 1 → n + 1 ≤ 2 * (n + 1 - s) + 1 →
@@ -957,7 +974,7 @@ theorem trace_upper (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
     ring
 
 /-- `E` is injective from weight `m` when `2m < r`. -/
-theorem El_inj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ) (hm : 2 * m < n + 1) :
+theorem El_inj (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ) (hm : 2 * m < n + 1) :
     Function.Injective (El q n m) := by
   rw [← LinearMap.ker_eq_bot, eq_bot_iff]
   intro u hu
@@ -1008,7 +1025,7 @@ theorem supp_Epow (q : R) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : 
   | 0 => hv
   | k + 1 => by rw [Epow_succ]; exact supp_Em q (supp_Epow q hv k)
 
-theorem Dg_mulVec' (hq : q ≠ 0) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) :
+theorem Dg_mulVec' (hq : IsUnit q) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) :
     Matrix.diagonal (Dg q) *ᵥ v = qZ q (2 * (m : ℤ) - ((n : ℤ) + 1)) • v := by
   by_cases hm : m ≤ n + 1
   · rw [Dg_mulVec hq hv, sq_eq_qZ]
@@ -1018,7 +1035,7 @@ theorem Dg_mulVec' (hq : q ≠ 0) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R
     subst this; simp
 
 /-- `E^{j+1} F v = F E^{j+1} v + (Σ_{i ≤ j} [2(m+i) − r]) E^j v` for `v` of weight `m`. -/
-theorem Epow_Fm (hq : q ≠ 0) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) :
+theorem Epow_Fm (hq : IsUnit q) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) :
     ∀ j, Epow q n (j + 1) (Fm q n *ᵥ v)
       = Fm q n *ᵥ Epow q n (j + 1) v
         + (∑ i ∈ Finset.range (j + 1), qZ q (2 * (m : ℤ) - ((n : ℤ) + 1) + 2 * i)) • Epow q n j v
@@ -1034,7 +1051,7 @@ theorem Epow_Fm (hq : q ≠ 0) {n m : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (
     push_cast; ring_nf
 
 /-- **`E^k` is injective on `V_m` when `2m + k ≤ r`.** -/
-theorem Epow_inj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) :
+theorem Epow_inj (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) :
     ∀ m k, 2 * m + k ≤ n + 1 → ∀ v : (Fin (n + 1) → Fin 2) → R, Supp m v →
       Epow q n k v = 0 → v = 0 := by
   intro m
@@ -1053,12 +1070,14 @@ theorem Epow_inj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) :
         | zero => rfl
         | succ t iht => rw [Epow_succ, iht, Matrix.mulVec_zero]
       rw [hE] at this
-      have hc : qn q (k + 1) * qZ q (2 * ((0 : ℕ) : ℤ) - ((n : ℤ) + 1) + ((k + 1 : ℕ) : ℤ) - 1) ≠ 0 := by
+      have hc : qn q (k + 1) * qZ q (2 * ((0 : ℕ) : ℤ) - ((n : ℤ) + 1) + ((k + 1 : ℕ) : ℤ) - 1) ∈
+          nonZeroDivisors R := by
         rw [show 2 * ((0 : ℕ) : ℤ) - ((n : ℤ) + 1) + ((k + 1 : ℕ) : ℤ) - 1
           = -((n + 1 - k : ℕ) : ℤ) by push_cast [Nat.cast_sub (show k ≤ n + 1 by omega)]; ring,
           qZ_neg_nat]
-        exact mul_ne_zero (hqn _ (by omega) (by omega)) (neg_ne_zero.mpr (hqn _ (by omega) (by omega)))
-      exact ihk (by omega) v hv ((smul_eq_zero.mp this.symm).resolve_left hc)
+        exact mul_mem (hqn _ (by omega) (by omega))
+          (neg_mem_regular (hqn _ (by omega) (by omega)))
+      exact ihk (by omega) v hv (eq_zero_of_smul hc this.symm)
   | succ m ihm =>
     intro k
     induction k with
@@ -1077,14 +1096,15 @@ theorem Epow_inj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) :
         | succ t iht => rw [Epow_succ, iht, Matrix.mulVec_zero]
       rw [hF, h, Matrix.mulVec_zero, zero_add, sum_qZ hq, hE] at this
       have hc : qn q (k + 1) * qZ q (2 * ((m + 1 : ℕ) : ℤ) - ((n : ℤ) + 1) + ((k + 1 : ℕ) : ℤ) - 1)
-          ≠ 0 := by
+          ∈ nonZeroDivisors R := by
         rw [show 2 * ((m + 1 : ℕ) : ℤ) - ((n : ℤ) + 1) + ((k + 1 : ℕ) : ℤ) - 1
           = -((n + 1 - 2 * (m + 1) - k : ℕ) : ℤ) by
             push_cast [Nat.cast_sub (show k ≤ n + 1 - 2 * (m + 1) by omega),
               Nat.cast_sub (show 2 * (m + 1) ≤ n + 1 by omega)]; ring,
           qZ_neg_nat]
-        exact mul_ne_zero (hqn _ (by omega) (by omega)) (neg_ne_zero.mpr (hqn _ (by omega) (by omega)))
-      exact ihk (by omega) v hv ((smul_eq_zero.mp this.symm).resolve_left hc)
+        exact mul_mem (hqn _ (by omega) (by omega))
+          (neg_mem_regular (hqn _ (by omega) (by omega)))
+      exact ihk (by omega) v hv (eq_zero_of_smul hc this.symm)
 
 /-- Extension by zero of a weight-`m` vector. -/
 def ext0 {n : ℕ} (m : ℕ) (u : St n m → R) : (Fin (n + 1) → Fin 2) → R :=
@@ -1120,7 +1140,7 @@ theorem ext0_Ec (q : R) {n m : ℕ} (u : St n m → R) :
     show ext0 (m + k + 1) (El q n (m + k) (Ec q n m k u)) = _
     rw [ext0_El, ext0_Ec q u k, ← Epow_succ]
 
-theorem Ec_inj (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m k : ℕ)
+theorem Ec_inj (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m k : ℕ)
     (h : 2 * m + k ≤ n + 1) : Function.Injective (Ec q n m k) := by
   rw [← LinearMap.ker_eq_bot, eq_bot_iff]
   intro u hu
@@ -1135,7 +1155,7 @@ theorem card_St (n m : ℕ) : Fintype.card (St n m) = (n + 1).choose m := by
   rw [Fintype.card_subtype, card_ones_eq]
 
 /-- `E^{r−2m} : V_m → V_{r−m}` is bijective for `2m ≤ r`. -/
-theorem Ec_bij (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ) (hm : 2 * m ≤ n + 1) :
+theorem Ec_bij {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ) (hm : 2 * m ≤ n + 1) :
     Function.Bijective (Ec q n m (n + 1 - 2 * m)) := by
   have hinj := Ec_inj hq hqn m (n + 1 - 2 * m) (by omega)
   have hdim : Module.finrank R (St n m → R)
@@ -1145,7 +1165,7 @@ theorem Ec_bij (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ) 
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj⟩
 
 /-- **The lower half is isomorphic to the upper half**: `T_m(X) = T_{r−m}(X)` for `2m < r`. -/
-theorem trace_lower (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
+theorem trace_lower {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
     {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
     (hc : X * Em q n = Em q n * X) (m : ℕ) (hm : 2 * m < n + 1) :
     (blk X m m).trace = (blk X (n + 1 - m) (n + 1 - m)).trace := by
@@ -1167,7 +1187,7 @@ theorem trace_lower (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
 /-- **The Schur–Weyl trace split** (`r = n + 1`, `[k]_q ≠ 0` for `1 ≤ k ≤ r`). For every
 weight-preserving `X` commuting with `E`,
 `tr(X | V_m) = Σ_{j ≤ min(m, r − m)} tr(X | W_{r,j})`, `W_{r,j} = ker E ∩ V_{r−j}`. -/
-theorem trace_split (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
+theorem trace_split {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
     {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R} (hX : WP X)
     (hc : X * Em q n = Em q n * X) (m : ℕ) (hm : m ≤ n + 1) :
     (blk X m m).trace = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1), trK q X hX hc (n + 1 - j) := by
@@ -1234,26 +1254,26 @@ theorem WP_gam (q : R) (n : ℕ) : WP (gam q n) := by
     · exact absurd rfl hj
 
 /-- **`γ` commutes with `E`.** -/
-theorem gam_comm_Em (hq : q ≠ 0) (n : ℕ) : gam q n * Em q n = Em q n * gam q n := by
+theorem gam_comm_Em (hq : IsUnit q) (n : ℕ) : gam q n * Em q n = Em q n * gam q n := by
   calc gam q n * Em q n = rho q n * Em q n + Em q n * (Km q n * Em q n) := by
         rw [gam_eq_rho_add hq n, add_mul, mul_assoc]
     _ = Em q n * rho' q n + Em q n * (gam q n - rho' q n) := by
         rw [rho_mul_Em hq n, Km_mul_Em hq n]
     _ = Em q n * gam q n := by noncomm_ring
 
-theorem gam_pow_comm_Em (hq : q ≠ 0) (n p : ℕ) :
+theorem gam_pow_comm_Em (hq : IsUnit q) (n p : ℕ) :
     gam q n ^ p * Em q n = Em q n * gam q n ^ p :=
   ((Commute.pow_left (gam_comm_Em hq n) p)).eq
 
 /-- **`γ^p` on the standard module `W_{r,j}`** (`r = n + 1`): the restriction of the weight-
 `(r − j)` block of `γ^p` to `ker E`. -/
-noncomputable def gamW (hq : q ≠ 0) (n p j : ℕ) : Module.End R (Wmod q n j) :=
+noncomputable def gamW (hq : IsUnit q) (n p j : ℕ) : Module.End R (Wmod q n j) :=
   (Xl (gam q n ^ p) (n + 1 - j)).restrict
     (ker_El_inv q (WP_pow (WP_gam q n) p) (gam_pow_comm_Em hq n p) (n + 1 - j))
 
 /-- **Schur–Weyl for the torus braid.** Each weight-space trace of `γ^p` is the sum of the
 traces of `γ^p` on the standard modules `W_{r,j}` with `j ≤ min(m, r − m)`. -/
-theorem T_gam_pow_split (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (p m : ℕ)
+theorem T_gam_pow_split {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p m : ℕ)
     (hm : m ≤ n + 1) :
     T (gam q n ^ p) m = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1),
       LinearMap.trace R (Wmod q n j) (gamW hq n p j) := by
@@ -1262,7 +1282,7 @@ theorem T_gam_pow_split (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (
 
 /-- **The quantum trace of `γ^p` over the standard modules**:
 `tr(W γ^p) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · tr(γ^p | W_{r,j})`. -/
-theorem trace_W_gam_pow_split (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (p : ℕ) :
+theorem trace_W_gam_pow_split {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p : ℕ) :
     Matrix.trace (W q (n + 1) * gam q n ^ p)
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
           (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
@@ -1279,8 +1299,8 @@ theorem trace_W_gam_pow_split (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n +
 
 /-- The scalar of the full twist on `W_{r,j}`: `q^{(r−1−j)(r−j)} (q^{j−1} q^{−2})^j`,
 i.e. `q^{r(r−1) − 2j(r−j+1)}`. -/
-def twistScalar (q : R) (n j : ℕ) : R :=
-  (q ^ (n - j)) ^ (n + 1 - j) * (q ^ (j - 1) * q⁻¹ ^ 2) ^ j
+noncomputable def twistScalar (q : R) (n j : ℕ) : R :=
+  (q ^ (n - j)) ^ (n + 1 - j) * (q ^ (j - 1) * Ring.inverse q ^ 2) ^ j
 
 theorem rot_iterate_self {n : ℕ} (b : Fin (n + 1) → Fin 2) : rot^[n + 1] b = b := by
   rw [rot_iterate]; funext i; rw [nsmul_one_self, sub_zero]
@@ -1294,7 +1314,7 @@ theorem rho_pow_mulVec (q : R) {n j : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (
     zero_mul]
   rw [Finset.sum_ite_eq Finset.univ a, if_pos (Finset.mem_univ _)]
   by_cases ha : ones a = j
-  · have hP := prod_wRot_weights (fun j => q ^ (n - j)) (fun j => q ^ (j - 1) * q⁻¹ ^ 2) (n + 1) a
+  · have hP := prod_wRot_weights (fun j => q ^ (n - j)) (fun j => q ^ (j - 1) * Ring.inverse q ^ 2) (n + 1) a
     simp only at hP
     rw [hP]
     have hS : lastOnes (n + 1) a = ones a := by
@@ -1386,15 +1406,16 @@ theorem Epow_comm {n : ℕ} (q : R) {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n 
   | zero => rfl
   | succ k ih => rw [Epow_succ, Epow_succ, ih, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hc]
 
-/-- **The full twist on highest-weight vectors.** If `w` has weight `r − j` (`2j ≤ r`) and
-`E w = 0`, then `γ^r w = twistScalar · w`. -/
-theorem fullTwist_mulVec (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (j : ℕ)
+/-- The full twist on highest-weight vectors that are in the image of `E^{r−2j}`. -/
+theorem fullTwist_mulVec_of_range (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (j : ℕ)
     (hj : 2 * j ≤ n + 1) {w : (Fin (n + 1) → Fin 2) → R} (hw : Supp (n + 1 - j) w)
-    (hE : Em q n *ᵥ w = 0) : gam q n ^ (n + 1) *ᵥ w = twistScalar q n j • w := by
+    (hE : Em q n *ᵥ w = 0)
+    (hr : ∃ u, Ec q n j (n + 1 - 2 * j) u = fun y : St n (j + (n + 1 - 2 * j)) => w y.1) :
+    gam q n ^ (n + 1) *ᵥ w = twistScalar q n j • w := by
   set k := n + 1 - 2 * j with hk
   -- write `w = E^k v` with `v` of weight `j`
   have hwk : Supp (j + k) w := by rwa [show j + k = n + 1 - j by omega]
-  obtain ⟨u, hu⟩ := (Ec_bij hq hqn j hj).2 (fun y : St n (j + k) => w y.1)
+  obtain ⟨u, hu⟩ := hr
   set v := ext0 j u with hvdef
   have hsv : Supp j v := supp_ext0 u
   have hvw : Epow q n k v = w := by
@@ -1439,7 +1460,23 @@ theorem fullTwist_mulVec (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) 
       exact Epow_inj hq hqn i (k + 2) (by omega) y (hyS i hi) h2
   rw [h1, hy, Epow_zero_vec, add_zero]
 
-theorem fullTwist_pow_mulVec (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (j : ℕ)
+/-- **The full twist on highest-weight vectors.** If `w` has weight `r − j` (`2j ≤ r`) and
+`E w = 0`, then `γ^r w = twistScalar · w`. Over a ring `E^{r−2j}` need not be onto, but some
+multiple `c w`, with `c` not a zero divisor, is in its image, and `c` cancels. -/
+theorem fullTwist_mulVec (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (j : ℕ)
+    (hj : 2 * j ≤ n + 1) {w : (Fin (n + 1) → Fin 2) → R} (hw : Supp (n + 1 - j) w)
+    (hE : Em q n *ᵥ w = 0) : gam q n ^ (n + 1) *ᵥ w = twistScalar q n j • w := by
+  obtain ⟨c, hc, hr⟩ := MathlibExt.exists_regular_smul_mem_range
+    (by rw [card_St, card_St, show j + (n + 1 - 2 * j) = n + 1 - j by omega,
+      Nat.choose_symm (by omega)])
+    (Ec q n j (n + 1 - 2 * j)) (Ec_inj hq hqn j _ (by omega))
+  have h := fullTwist_mulVec_of_range hq hqn j hj (w := c • w)
+    (fun b hb => by rw [Pi.smul_apply, hw b hb, smul_zero])
+    (by rw [Matrix.mulVec_smul, hE, smul_zero]) (hr fun y => w y.1)
+  rw [Matrix.mulVec_smul, smul_comm, ← sub_eq_zero, ← smul_sub] at h
+  exact sub_eq_zero.mp (eq_zero_of_smul hc h)
+
+theorem fullTwist_pow_mulVec (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (j : ℕ)
     (hj : 2 * j ≤ n + 1) {w : (Fin (n + 1) → Fin 2) → R} (hw : Supp (n + 1 - j) w)
     (hE : Em q n *ᵥ w = 0) :
     ∀ t, gam q n ^ ((n + 1) * t) *ᵥ w = twistScalar q n j ^ t • w
@@ -1472,7 +1509,7 @@ theorem ext0_inj {n m : ℕ} {x y : St n m → R} (h : ext0 m x = ext0 m y) : x 
 
 /-- **The full twist on the standard module `W_{r,j}`** (`2j ≤ r`): `γ^{rt}` acts on `W_{r,j}`
 as the scalar `(q^{r(r−1) − 2j(r−j+1)})^t` (`twistScalar`). -/
-theorem gamW_fullTwist (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (j t : ℕ)
+theorem gamW_fullTwist (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (j t : ℕ)
     (hj : 2 * j ≤ n + 1) :
     gamW hq n ((n + 1) * t) j = twistScalar q n j ^ t • LinearMap.id := by
   apply LinearMap.ext
@@ -1495,7 +1532,7 @@ theorem blk_one {n : ℕ} (m : ℕ) :
   ext a b
   simp only [blk, Matrix.of_apply, Matrix.one_apply, Subtype.ext_iff]
 
-theorem trK_one (q : R) {n : ℕ} (m : ℕ) (hX : WP (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R))
+theorem trK_one {R : Type*} [Field R] (q : R) {n : ℕ} (m : ℕ) (hX : WP (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R))
     (hc : (1 : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R) * Em q n = Em q n * 1) :
     trK q 1 hX hc m = Module.finrank R (LinearMap.ker (El q n m)) := by
   rw [trK]
@@ -1508,7 +1545,7 @@ theorem trK_one (q : R) {n : ℕ} (m : ℕ) (hX : WP (1 : Matrix (Fin (n + 1) �
   rw [this, LinearMap.trace_id]
 
 /-- `C(r, m) = Σ_{j ≤ min(m, r−m)} dim W_{r,j}`. -/
-theorem choose_eq_sum_dim (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (m : ℕ)
+theorem choose_eq_sum_dim {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ)
     (hm : m ≤ n + 1) :
     ((n + 1).choose m : R) = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1),
       (Module.finrank R (Wmod q n j) : R) := by
@@ -1523,7 +1560,7 @@ theorem choose_eq_sum_dim (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
 
 /-- **The dimension of the standard module**: `dim W_{r,j} = C(r, j) − C(r, j − 1)` for
 `2j ≤ r` (`C(r, −1) = 0`). -/
-theorem finrank_Wmod (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) [CharZero R] (j : ℕ)
+theorem finrank_Wmod {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) [CharZero R] (j : ℕ)
     (hj : 2 * j ≤ n + 1) :
     Module.finrank R (Wmod q n j) + (if j = 0 then 0 else (n + 1).choose (j - 1))
       = (n + 1).choose j := by
@@ -1543,7 +1580,7 @@ theorem finrank_Wmod (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) [Cha
 
 /-- **Rosso–Jones per standard module, for the full twists `γ^{rt}`.**
 `tr(W γ^{rt}) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · (q^{r(r−1)−2j(r−j+1)})^t · dim W_{r,j}`. -/
-theorem trace_W_fullTwist (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (t : ℕ) :
+theorem trace_W_fullTwist {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (t : ℕ) :
     Matrix.trace (W q (n + 1) * gam q n ^ ((n + 1) * t))
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
           (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
@@ -1557,10 +1594,10 @@ theorem trace_W_fullTwist (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1))
 /-- **The same for every Markov trace with `z_D`**: on any Hecke family, `n ≤ N`,
 `(q² + 1)^r t(Δ^{2t}) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · s_j^t · dim W_{r,j}`,
 `Δ² = (s₀ ⋯ s_{n−1})^{n+1}` the full twist. -/
-theorem markov_fullTwist (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) {n : ℕ}
-    (hqn : QIntNonzero q (n + 1))
+theorem markov_fullTwist {R : Type*} [Field R] {q : R} (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) {n : ℕ}
+    (hqn : QIntRegular q (n + 1))
     {B : Type*} [Ring B] [Algebra R B] {N : ℕ} {s : ℕ → B}
-    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - q⁻¹) 1 s) (tr : B →ₗ[R] R)
+    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - Ring.inverse q) 1 s) (tr : B →ₗ[R] R)
     (ht1 : tr 1 = 1) (hcyc : ∀ x y : B, tr (x * y) = tr (y * x))
     (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), tr (x * s k) = zD q * tr x)
     (hn : n ≤ N) (t : ℕ) :
@@ -1570,15 +1607,14 @@ theorem markov_fullTwist (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) {n : ℕ}
             (twistScalar q n j ^ t * (Module.finrank R (Wmod q n j) : R)) := by
   rw [markov_cox_eq_quantumTrace' hq hq1 hs tr ht1 hcyc hmark hn, ← gam,
     ← trace_W_fullTwist hq hqn t]
-  have h1 : (q ^ 2 + 1) ^ (n + 1) ≠ 0 := pow_ne_zero _ hq1
-  exact mul_inv_cancel_left₀ h1 _
+  exact Ring.mul_inverse_cancel_left _ _ (hq1.pow _)
 
 /-! ## 12. The trace of `γ^p` on each standard module, for every `p` -/
 
 /-- **`tr(γ^p | W_{r,j})` for every `p`** (`2j ≤ r`): `q^{np}` on `W_{r,0}`, and
 `T_j(ρ^p) − T_{j−1}(ρ'^p)` on `W_{r,j}`, `j ≥ 1`, with the periodic-state closed forms `rhoTr`,
 `rho'Tr` of `RossoJonesTorusLink`. No coprimality. -/
-theorem trace_gamW (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (p j : ℕ)
+theorem trace_gamW {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p j : ℕ)
     (hj : 2 * j ≤ n + 1) :
     LinearMap.trace R (Wmod q n j) (gamW hq n p j)
       = if j = 0 then q ^ (n * p) else rhoTr q n p j - rho'Tr q n p (j - 1) := by
@@ -1600,7 +1636,7 @@ theorem trace_gamW (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (p j :
 /-- **Rosso–Jones per standard module, for every torus link `T(r, p)`**:
 `tr(W γ^p) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · tr(γ^p | W_{r,j})`, with `tr(γ^p | W_{r,j})`
 given by `trace_gamW`. -/
-theorem trace_W_gam_pow_explicit (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) (p : ℕ) :
+theorem trace_W_gam_pow_explicit {R : Type*} [Field R] {q : R} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (p : ℕ) :
     Matrix.trace (W q (n + 1) * gam q n ^ p)
       = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
           (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
@@ -1611,10 +1647,10 @@ theorem trace_W_gam_pow_explicit (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (
   rw [trace_gamW hq hqn p j hj']
 
 /-- The same for every Markov trace with `z_D`, on any Hecke family. -/
-theorem markov_gam_pow_explicit (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) {n : ℕ}
-    (hqn : QIntNonzero q (n + 1))
+theorem markov_gam_pow_explicit {R : Type*} [Field R] {q : R} (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) {n : ℕ}
+    (hqn : QIntRegular q (n + 1))
     {B : Type*} [Ring B] [Algebra R B] {N : ℕ} {s : ℕ → B}
-    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - q⁻¹) 1 s) (tr : B →ₗ[R] R)
+    (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N (q - Ring.inverse q) 1 s) (tr : B →ₗ[R] R)
     (ht1 : tr 1 = 1) (hcyc : ∀ x y : B, tr (x * y) = tr (y * x))
     (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), tr (x * s k) = zD q * tr x)
     (hn : n ≤ N) (p : ℕ) :
@@ -1624,8 +1660,7 @@ theorem markov_gam_pow_explicit (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) {n : ℕ}
             (if j = 0 then q ^ (n * p) else rhoTr q n p j - rho'Tr q n p (j - 1)) := by
   rw [markov_cox_eq_quantumTrace' hq hq1 hs tr ht1 hcyc hmark hn, ← gam,
     ← trace_W_gam_pow_explicit hq hqn p]
-  have h1 : (q ^ 2 + 1) ^ (n + 1) ≠ 0 := pow_ne_zero _ hq1
-  exact mul_inv_cancel_left₀ h1 _
+  exact Ring.mul_inverse_cancel_left _ _ (hq1.pow _)
 
 end QOU.Archimedean.SchurWeylTrace
 

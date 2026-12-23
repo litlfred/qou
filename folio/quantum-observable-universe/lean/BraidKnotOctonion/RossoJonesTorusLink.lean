@@ -37,8 +37,8 @@ Both are checked exactly, together with the Lean forms `rhoTr`/`rho'Tr` (truncat
 arithmetic), in `computations/probes/rj_torus_link_periodic_probe.py`. That probe covers
 `2 ≤ r ≤ 6` and `1 ≤ p ≤ 2r + 2` and makes 1350 exact checks, all passing.
 
-Everything here is sorry-free, over a generic field `R`, assuming only `q ≠ 0` (and also
-`q² + 1 ≠ 0` for the Markov form).
+Everything here is sorry-free, over any commutative ring `R`, assuming only that `q` is a unit (and
+also `q² + 1` for the Markov form).
 
 -- Ref: [rosso-jones1993] Rosso–Jones, *J. Knot Theory Ramifications* 2 (1993)
 -/
@@ -49,13 +49,13 @@ open QOU.IwahoriHecke.TensorMarkovModel QOU.IwahoriHecke.JonesNormalForm
 open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix QOU.IwahoriHecke.QuantumTrace
 open QOU.IwahoriHecke.MarkovPeel
 
-variable {R : Type*} [Field R] {q : R}
+variable {R : Type*} [CommRing R] {q : R}
 
 /-! ## Step 1. The telescoping, summed (no coprimality) -/
 
 /-- **The weight-space traces of `γ^p` from those of the two weighted rotations**, for every
 `p`: `T_m(γ^p) = Σ_{j ≤ m} T_j(ρ^p) − Σ_{j < m} T_j(ρ'^p)`. -/
-theorem T_gam_eq_sum (hq : q ≠ 0) (n p : ℕ) : ∀ m,
+theorem T_gam_eq_sum (hq : IsUnit q) (n p : ℕ) : ∀ m,
     T (gam q n ^ p) m = ∑ j ∈ Finset.range (m + 1), T (rho q n ^ p) j
       - ∑ j ∈ Finset.range m, T (rho' q n ^ p) j
   | 0 => by
@@ -125,7 +125,7 @@ noncomputable def wRot {n : ℕ} (α β : ℕ → R) : Matrix (Fin (n + 1) → F
   rotMat fun b => if b (Fin.last n) = 0 then α (ones b) else β (ones b)
 
 theorem rho_eq_wRot (q : R) (n : ℕ) :
-    rho q n = wRot (n := n) (fun j => q ^ (n - j)) (fun j => q ^ (j - 1) * q⁻¹ ^ 2) := by
+    rho q n = wRot (n := n) (fun j => q ^ (n - j)) (fun j => q ^ (j - 1) * Ring.inverse q ^ 2) := by
   unfold rho wRot
   congr 1
   funext b
@@ -133,7 +133,7 @@ theorem rho_eq_wRot (q : R) (n : ℕ) :
   rcases Fin.exists_fin_two.mp ⟨b (Fin.last n), rfl⟩ with h | h <;> simp [h]
 
 theorem rho'_eq_wRot (q : R) (n : ℕ) :
-    rho' q n = wRot (n := n) (fun j => q ^ (n - j) * q⁻¹ ^ 2) (fun j => q ^ (j - 1)) := by
+    rho' q n = wRot (n := n) (fun j => q ^ (n - j) * Ring.inverse q ^ 2) (fun j => q ^ (j - 1)) := by
   unfold rho' wRot
   congr 1
   funext b
@@ -432,12 +432,12 @@ theorem card_fixSet (n p j : ℕ) : (fixSet n p j).card = fixCount n p j := by
 /-- `T_j(ρ^p)`, closed form. -/
 noncomputable def rhoTr (q : R) (n p j : ℕ) : R :=
   (fixCount n p j : R) *
-    ((q ^ (n - j)) ^ (p - p * j / (n + 1)) * (q ^ (j - 1) * q⁻¹ ^ 2) ^ (p * j / (n + 1)))
+    ((q ^ (n - j)) ^ (p - p * j / (n + 1)) * (q ^ (j - 1) * Ring.inverse q ^ 2) ^ (p * j / (n + 1)))
 
 /-- `T_j(ρ'^p)`, closed form. -/
 noncomputable def rho'Tr (q : R) (n p j : ℕ) : R :=
   (fixCount n p j : R) *
-    ((q ^ (n - j) * q⁻¹ ^ 2) ^ (p - p * j / (n + 1)) * (q ^ (j - 1)) ^ (p * j / (n + 1)))
+    ((q ^ (n - j) * Ring.inverse q ^ 2) ^ (p - p * j / (n + 1)) * (q ^ (j - 1)) ^ (p * j / (n + 1)))
 
 theorem T_rho_pow (q : R) (n p j : ℕ) : T (rho q n ^ p) j = rhoTr q n p j := by
   rw [rho_eq_wRot, T_wRot_pow, card_fixSet, rhoTr]
@@ -446,7 +446,7 @@ theorem T_rho'_pow (q : R) (n p j : ℕ) : T (rho' q n ^ p) j = rho'Tr q n p j :
   rw [rho'_eq_wRot, T_wRot_pow, card_fixSet, rho'Tr]
 
 /-- **Every weight-space trace of `γ^p`, for every `(n + 1, p)`.** -/
-theorem T_gam_pow (hq : q ≠ 0) (n p m : ℕ) :
+theorem T_gam_pow (hq : IsUnit q) (n p m : ℕ) :
     T (gam q n ^ p) m = ∑ j ∈ Finset.range (m + 1), rhoTr q n p j
       - ∑ j ∈ Finset.range m, rho'Tr q n p j := by
   rw [T_gam_eq_sum hq]
@@ -454,7 +454,7 @@ theorem T_gam_pow (hq : q ≠ 0) (n p m : ℕ) :
 
 /-- **Rosso–Jones on `V^{⊗(n+1)}` for the torus link `T(n + 1, p)`, every `p`** (no coprimality):
 the weighted trace of `γ^p` as an explicit finite sum. -/
-theorem rossoJones_torusLink (hq : q ≠ 0) (n p : ℕ) :
+theorem rossoJones_torusLink (hq : IsUnit q) (n p : ℕ) :
     Matrix.trace (W q (n + 1) * gam q n ^ p)
       = ∑ m ∈ Finset.range (n + 2), (q ^ 2) ^ m *
           (∑ j ∈ Finset.range (m + 1), rhoTr q n p j - ∑ j ∈ Finset.range m, rho'Tr q n p j) := by
@@ -463,9 +463,9 @@ theorem rossoJones_torusLink (hq : q ≠ 0) (n p : ℕ) :
 
 /-- **Rosso–Jones for every Markov trace with `z_D` and every torus link `T(r, s)`**
 (`r = n + 1`, `s = p`; `gcd(r, s)` arbitrary). -/
-theorem markov_rossoJones_torusLink (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
+theorem markov_rossoJones_torusLink (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1))
     {B : Type*} [Ring B] [Algebra R B] {N : ℕ} {s : ℕ → B}
-    (hs : HeckeFamily N (q - q⁻¹) 1 s) (t : B →ₗ[R] R) (ht1 : t 1 = 1)
+    (hs : HeckeFamily N (q - Ring.inverse q) 1 s) (t : B →ₗ[R] R) (ht1 : t 1 = 1)
     (hcyc : ∀ x y : B, t (x * y) = t (y * x))
     (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), t (x * s k) = zD q * t x)
     {n : ℕ} (hn : n ≤ N) (p : ℕ) :
@@ -474,7 +474,7 @@ theorem markov_rossoJones_torusLink (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
           (∑ j ∈ Finset.range (m + 1), rhoTr q n p j - ∑ j ∈ Finset.range m, rho'Tr q n p j) := by
   rw [markov_cox_eq_quantumTrace' hq hq1 hs t ht1 hcyc hmark hn p, ← gam,
     ← rossoJones_torusLink hq n p]
-  have h1 : (q ^ 2 + 1) ^ (n + 1) ≠ 0 := pow_ne_zero _ hq1
-  field_simp
+  linear_combination Matrix.trace (W q (n + 1) * gam q n ^ p) *
+    Ring.mul_inverse_cancel _ (hq1.pow (n + 1))
 
 end QOU.Archimedean.RossoJonesGeneral
