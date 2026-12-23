@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/chapter-analysis.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-ulzdgk",
+    "sha": "1cd75e8c1d4c4f3f2c0f1283bda644a9cb9b795d",
+    "pr": "claude/project-thread-ulzdgk",
+    "run": "51381249911"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/chapter-analysis",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "chapter-analysis",
+      "title": "Chapter Analysis & Formalization (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `chapter-analysis` skill: analyse one chapter and formalise it in Lean 4. Holds only qou's glossary and Lean paths, its Lean rules and the shape of its q-deformed operators.",
+      "instructionsPath": "skills/local/chapter-analysis.md",
+      "instructionLines": 53,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

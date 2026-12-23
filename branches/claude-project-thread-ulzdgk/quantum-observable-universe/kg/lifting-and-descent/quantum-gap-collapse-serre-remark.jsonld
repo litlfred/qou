@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-quantum-gap-collapse-serre-duality",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quantum-gap-collapse-serre-duality",
+  "kind": "remark",
+  "title": "The canonical ring of Bring's curve and its Gorenstein duality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse",
+    "papers/quantum-observable-universe/blocks/prop-aether-classical-limit-canonical-ring"
+  ],
+  "cites": [
+    "references/edge1978",
+    "references/hartshorne-1977",
+    "references/goto-watanabe-1978"
+  ],
+  "tags": [
+    "classical-limit",
+    "serre-duality",
+    "bring-curve",
+    "canonical-ring",
+    "gorenstein"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.bring_canonical_ring_hilbert_function",
+  "text": "quantum-gap-collapse-serre-remark.md",
+  "leanSource": "quantum-gap-collapse-serre-remark.lean",
+  "provenance": "authored"
+}
