@@ -1827,9 +1827,13 @@
    "block_id": "thm-sec-053-01",
    "block_iri": "library/arxiv-math-9804005v3/blocks/thm-sec-053-01",
    "claim_id": "arxiv-math-9804005v3#theorem:6.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Core/YekutieliZhangReesDualizing.lean:YekutieliZhangThm62"
+   ],
+   "needs_lean_proof": true,
+   "lean_note": "Named hypothesis; no Lean proof.",
+   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "lemma",

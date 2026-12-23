@@ -17,7 +17,7 @@ error terms the Lean proof bounds separately is inside its own bound.
 Run:  python3 computations/probes/kashaev_assembly_bound_probe.py
 """
 
-from mpmath import mp, mpf, sin, cos, log, pi, factorial, clsin, quad
+from mpmath import mp, mpf, sin, cos, log, pi, factorial, clsin
 
 mp.dps = 60
 
@@ -34,6 +34,11 @@ def L(N, k):
 
 def logSinc(x):
     return log(sin(x)) - log(x)
+
+
+def int_logSinc(x):
+    """Exact antiderivative int_0^x log(sin t / t) dt = -Lob(x) - x(log(2x) - 1) (qou-sdx9)."""
+    return -Lob(x) - x * (log(2 * x) - 1)
 
 
 def target(N, k):
@@ -108,7 +113,7 @@ for N in (16, 64, 256):
     t4 = -(h / 12) * (cos(h) / sin(h) - 1 / h)
     # E_em: the Euler-Maclaurin remainder
     S = sum(logSinc(mpf(j) * h) for j in range(1, k + 1))
-    integral = quad(logSinc, [h, th])
+    integral = int_logSinc(th) - int_logSinc(h)
     g1 = lambda x: cos(x) / sin(x) - 1 / x
     E = S - ((1 / h) * integral + (logSinc(h) + logSinc(th)) / 2
              + (h / 12) * (g1(th) - g1(h)))

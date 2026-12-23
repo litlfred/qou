@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/delta-q-decoration",
-    "path": "folio/quantum-observable-universe/mass-theory/delta-q-decoration"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/delta-q-decoration",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/delta-q-decoration"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

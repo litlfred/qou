@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.KzBraidRepOfMap
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.KzBraidRepMap
 
 /-!
 # The KZ monodromy lies in every closed algebra that contains the residues

@@ -2,24 +2,18 @@ import Mathlib.Topology.Algebra.Group.Basic
 import HeckeTemperleyLieb.BraidGroup
 
 /-!
-# `prop:flw-jones-wenzl-density` — the commutant obstruction, and the cited density as a premise
+# `prop:flw-jones-wenzl-density` — the density predicate, and two strands
 
-Content block `prop:flw-jones-wenzl-density` (`mechanics-of-the-aether/flw-jones-wenzl-density.md`)
-has three items. This file proves the obstruction behind item 1 for two strands, and states
-item 2 as a schematic named premise. Item 3 (circuit compilation) is not formalised.
+Content block `prop:flw-jones-wenzl-density` (`mechanics-of-the-aether/flw-jones-wenzl-density.md`).
+The block is proved in full in `QOU.Transcendental.InformationTheory.BraidDensity.Density`
+(`flw_jones_wenzl_density`). This file contains the two parts that need no operators.
 
-* **Item 1, two strands (proved).** `B_2` is infinite cyclic, so it is commutative
-  (`braidGroup_one_comm`). The closure of a commutative subgroup of a Hausdorff topological
-  group is commutative, so the image of `B_2` under any representation is never dense in a
-  subgroup with two non-commuting elements, such as `SU(4)` (`not_braidDense_two_strands`).
-* **Item 2 (cited premise).** `BraidDense ρ H` says that the closure of the braid image contains
-  the subgroup `H`. It is schematic: `ρ` and `H` are arbitrary, and the projectivisation of the
-block (the image in the unitary quotient, up to scalars) is not modelled. Freedman–Larsen–Wang (2002, Thm 0.1) prove it for the unitary Jones
-  representation at `q² = e^{2πi/r}` with `H = Π_λ SU(W_λ)` (`r ≥ 5`, `r ≠ 6, 10`, `n ≥ 3`, or
-  `r = 10`, `n ≥ 5`). The unitary Jones representation and the summands `W_λ` are not built in
-  Lean here, so the theorem stays a cited premise (bean `qou-pddf`: published results are cited,
-  not assumed proved). `not_braidDense_two_strands` shows the premise has teeth: it fails on
-  two strands.
+* `BraidDense ρ H` says that the closure of the image of the braid group under `ρ` contains the
+  subgroup `H`. For the unitary Jones representation at `q² = e^{±2πi/r}` and the product `H` of the
+  groups `SU(W_c)` it is the theorem `QOU.PathTower.jones_dense` (Freedman–Larsen–Wang 2002, Thm 0.1).
+* On two strands the braid group is infinite cyclic, so its image is never dense in a subgroup with
+  two non-commuting elements (`not_braidDense_two_strands`). The obstruction on the full tensor power
+  for every number of strands is `QOU.PathTower.tensor_not_dense`.
 
 -- Ref: [freedman-larsen-wang2002] Freedman, Larsen, Wang, Comm. Math. Phys. 228 (2002), Thm 0.1.
 -/
@@ -30,8 +24,8 @@ namespace QOU.FLWJonesWenzlDensity
 
 open QOU.MathlibExt.Braid
 
-/-- **Density premise.** The closure of the image of the braid representation `ρ` contains the
-subgroup `H` (for FLW, `H = Π_λ SU(W_λ)`). -/
+/-- **Density.** The closure of the image of the braid representation `ρ` contains the
+subgroup `H` (for the Jones representation, `H = Π_c SU(W_c)`). -/
 def BraidDense {m : ℕ} {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (ρ : BraidGroup m →* G)
     (H : Subgroup G) : Prop :=
