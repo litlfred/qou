@@ -1495,6 +1495,7 @@ import QOU.LiftingDescent.TangentTorsors
 import QOU.Core.Cech.SimplexPieces
 import QOU.Core.Cech.EdgeSubdivMaps
 import QOU.Core.Cech.SquaredLength
+import QOU.Core.SpectralResolution
 import QOU.Core.TwistCharacterSign
 import QOU.Core.Cech.BringTriSurface
 import QOU.Core.Cech.Genus4TriSurface
@@ -3343,6 +3344,8 @@ import QOU.Observations.ClassicalLimitStpart
 import QOU.Observations.ColouredLadderTwist
 import QOU.Observations.ConditionalRowConjectures
 import QOU.Observations.ConfinementLayerMullikenStoichiometry
+import QOU.Observations.CoulombSturmian
+import QOU.Observations.CoulombSturmianMatrix
 import QOU.Observations.CrossingChainTangentNumbers
 import QOU.Observations.CrossingEnergyBarSplit
 import QOU.Observations.DiophantineBirthday
@@ -7422,10 +7425,17 @@ import QOU.Transcendental.Observations.ConnectorVol41ChainReal.SixLobPiDivThree
 import QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004RegIsMax
 import QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004MaxValue
 import QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004MaxEqVOL41
+import QOU.Transcendental.Observations.CoulombFormDomain
+import QOU.Transcendental.Observations.CoulombGap
+import QOU.Transcendental.Observations.CoulombLaplace
+import QOU.Transcendental.Observations.CoulombLevels
+import QOU.Transcendental.Observations.CoulombSpectrum
 import QOU.Transcendental.Observations.CrossingDiscriminantThetaFree
 import QOU.Transcendental.Observations.DeBroglieBoostedReebPhase
 import QOU.Transcendental.Observations.DiophantineBirthdayReal
 import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
+import QOU.Transcendental.Observations.DipoleStates
+import QOU.Transcendental.Observations.DipoleWeakResolvent
 import QOU.Transcendental.Observations.E0PlanckReading
 import QOU.Transcendental.Observations.E0ScaleChart
 import QOU.Transcendental.Observations.E0ScaleChart.FramedTraceContinuousAt
@@ -7451,11 +7461,14 @@ import QOU.Transcendental.Observations.EnergyScaleMap.TraceRatioTendsto
 import QOU.Transcendental.Observations.EnergyScaleMap.MuonCarrierNotTraceRatio
 import QOU.Transcendental.Observations.EnergyScaleMap.E0NotTraceRatio
 import QOU.Transcendental.Observations.EnergyScaleMap.ElectronWeightVanishes
+import QOU.Transcendental.Observations.FormResolution
 import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
 import QOU.Transcendental.Observations.LambPrefactorFromLadder
 import QOU.Transcendental.Observations.LayeredRLComplete
 import QOU.Transcendental.Observations.LayeredRLSliceMax
+import QOU.Transcendental.Observations.LogMomentIntegrable
 import QOU.Transcendental.Observations.MappingTorusHomeomorph
+import QOU.Transcendental.Observations.MomentDeterminacy
 import QOU.Transcendental.Observations.PeriodWeight
 import QOU.Transcendental.Observations.PeriodWeight.StepZero
 import QOU.Transcendental.Observations.QCltEsseenSharpMarkov
@@ -7463,6 +7476,7 @@ import QOU.Transcendental.Observations.QCltFMN
 import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
 import QOU.Transcendental.Observations.QVolumeCarrier
 import QOU.Transcendental.Observations.QVolumeCarrier.SumFamilyForcesC
+import QOU.Transcendental.Observations.SpectralMeasure
 import QOU.Transcendental.Observations.collatz_three_forms
 import QOU.Transcendental.Observations.collatz_three_forms.ContactThresholdLtTwo
 import QOU.Transcendental.Observations.collatz_three_forms.ContactThresholdMemIoo
