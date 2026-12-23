@@ -75,6 +75,7 @@ export default chapter({
             "vacuum-ring-sqrt-q-criterion",
             "vacuum-ring-sqrt-q-criterion-proof",
             "vacuum-ring-sqrt-q",
+            "vacuum-ring-sqrt-q-proof",
           ],
         }),
         section({

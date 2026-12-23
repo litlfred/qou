@@ -1,13 +1,21 @@
-import { conjecture } from "../../schema/builders";
+import { theorem } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:vacuum-ring-sqrt-q",
-  title: "Ribbon half-twist square root of $q$ over the aether ring",
-  lean: { ref: "qou:QOU.Observations.VacuumRingSqrtQCriterion.VacuumRingLoopSquare" },
-  tracking: ["qou-6fmd"],
-  uses: ["cor:vacuum-ring", "def:aether-parameter", "prop:vacuum-ring-sqrt-q-criterion"],
-  tags: ["vacuum-ring", "aether-ring", "conjecture", "inertia", "ribbon"],
+export default theorem({
+  label: "thm:vacuum-ring-sqrt-q",
+  title: "The braiding of a model gives a square root of its parameter $q$",
+  proofs: ["prf:vacuum-ring-sqrt-q"],
+  lean: { ref: "qou:QOU.QuantumObservableUniverses.vacuum_ring_sqrt_q",
+    validation: "not_checked",
+  },
+  uses: ["def:snake-identity", "def:aether-parameter", "prop:vacuum-ring-sqrt-q-criterion"],
+  tags: ["vacuum-ring", "aether-ring", "braiding", "inertia", "ribbon"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "Proved, with the hypothesis made explicit that the braiding of the fundamental object is r c_q in a basis. Lean: MathlibExt/QuantumSL2/HalfTwist.lean (the cup slides past a third strand), and VacuumRingSqrtQCriterion.loopSquare_of_sqrt for item 3. The conjecture asked for t^2 = delta + 2 epsilon with delta the loop value. For a pair that satisfies the snake identity the loop value is -(q + q^-1), so the condition holds for d = -delta; for +delta it fails for the pair (Q, -17/4), where q = 4.",
+    },
     {
       kind: "status",
       date: "2026-12-22",
