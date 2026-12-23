@@ -131,4 +131,19 @@ theorem jm_esymm_central_and_spectrum (q qi : R) (hqi : q * qi = 1)
   rw [smul_eq_mul, mul_ite, mul_one, mul_zero]
   rfl
 
+/-- **The whole statement of `prop:jucys-murphy-central-elements-qou`**: the elements `J_1, …, J_n`
+commute with each other, their elementary symmetric polynomials are central, and on the block of
+shape `μ` these are the scalars `e_ℓ({q^{2 c(x)} : x ∈ μ})`. -/
+theorem jm_commute_central_spectrum (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) :
+    (∀ j k : Fin (n + 1),
+      heckeJMFin R q qi n j * heckeJMFin R q qi n k
+        = heckeJMFin R q qi n k * heckeJMFin R q qi n j) ∧
+    ∀ d : ℕ, (∀ x : Hecke R q qi n,
+        heckeJMElemSymm R q qi n d * x = x * heckeJMElemSymm R q qi n d) ∧
+      ∀ {μ : YoungDiagram} (hN : μ.cells.card = n + 1),
+        seminormalRepOf q qi hqi hq2 n hN (heckeJMElemSymm R q qi n d)
+          = (contentMultiset q μ).esymm d • 1 :=
+  ⟨fun j k => heckeJM_comm R q qi n j k, jm_esymm_central_and_spectrum q qi hqi hq2 n⟩
+
 end QOU.SchurWeyl.JucysMurphySpectrum

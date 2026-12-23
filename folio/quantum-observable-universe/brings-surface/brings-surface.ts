@@ -174,6 +174,7 @@ export default chapter({
         "descartes-knot-eigenbasis",
         "descartes-knot-eigenbasis-proof",
         "descartes-knot-eigenbasis-general-q",
+        "descartes-knot-eigenbasis-general-q-proof",
         "brings-curve",
       ],
     }),
@@ -208,6 +209,7 @@ export default chapter({
         "bring-orbifold-signatures",
         "bring-orbifold-signatures-proof",
         "bring-orbifold-reflection-quotients",
+        "bring-orbifold-reflection-quotients-proof",
       ],
     }),
     section({

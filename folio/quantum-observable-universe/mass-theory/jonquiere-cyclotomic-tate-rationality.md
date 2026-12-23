@@ -1,4 +1,4 @@
-*For every depth $n \geq 2$, the wrong-parity part of $\mathrm{Li}_n(\zeta_K)$ obeys a uniform Bernoulli-polynomial closed form:*
+*Let $K \geq 2$ and $\zeta_K = e^{2\pi i/K}$. For every depth $n \geq 2$, the wrong-parity part of $\mathrm{Li}_n(\zeta_K)$ obeys a uniform Bernoulli-polynomial closed form:*
 
 $$
   \mathrm{Li}_n(\zeta_K) - (-1)^{n - 1}\,\mathrm{Li}_n(\zeta_K^{-1})

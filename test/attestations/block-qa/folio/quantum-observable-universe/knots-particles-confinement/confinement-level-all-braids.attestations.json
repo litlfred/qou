@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/confinement-level-all-braids",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/confinement-level-all-braids"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ed0ee8371028",
+          "ts": "6c722aaac3ac",
+          "lean": "0e2bbaf93536",
+          "lean_statement": "d1a124e7f752"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:02:28.276Z",
+        "reviewed_sha": "d53faa4eba5af0849fc8b3da9625bee47a850894",
+        "evidence": "Read statement, narrative proof and ConfinementLevelOfBraids.lean side by side.",
+        "notes": "braid_mem_iff: the image of a braid word lies in the ideal of a level iff that level bounds every block energy; the Lean is stated for any nonzero central idempotent family and linear order, of which the paper's Wedderburn blocks at q not a root of unity are the case used. Same argument: invertible elements have a nonzero component in every block."
+      }
+    ]
+  }
+}

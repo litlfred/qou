@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cdd6c2a990fd",
+          "ts": "a80a9d3ca55b",
+          "lean": "98c3af434d8f",
+          "lean_statement": "c1c4704ef6e3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reader-spectral-unit-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:50:01.252Z",
+        "reviewed_sha": "222cd1d1124324d5e7f145070f3ea89bc8db6275",
+        "notes": "Independent reading of the narrative statement and proof against the Lean source, 2026-12-22: they agree."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T23:50:01.252Z"
+}

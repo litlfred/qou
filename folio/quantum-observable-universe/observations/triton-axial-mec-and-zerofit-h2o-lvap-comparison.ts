@@ -28,6 +28,7 @@ export default remark({
     "ame2020",
     "codata2022",
     "pdg2024",
+    "ramirez-jimenez-etal2026",
   ],
   computation: {
     engine: "mpmath",

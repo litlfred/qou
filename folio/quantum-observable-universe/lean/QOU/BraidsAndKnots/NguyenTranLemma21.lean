@@ -19,7 +19,8 @@ with `σ`-fixed part `𝒜^σ_K`. `A′_K` is the A-polynomial with its `L - 1` 
 `𝔭_K ⊂ √ε(𝒜^σ_K)`.
 
 The source proves it from two lemmas of Tran (arXiv:1404.0331), which are stated here as named
-hypotheses:
+hypotheses (`NguyenTranTorus.lean` proves both, and the lemma without hypotheses, in the quantum
+torus itself):
 
 * **[Tr4, Lemma 3.3]** (`Tran33`): if `h ∈ ℛ[M^{±1}]`, some `σ`-fixed `R ∈ ℛ[L^{±1}]` with
   `ε(R) = (L + L⁻¹ - 2)^r`, `r ≥ 1`, annihilates `h`.

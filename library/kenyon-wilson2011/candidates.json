@@ -14,7 +14,7 @@
   "arxiv": "math/0608422v4",
   "doi": "10.1090/S0002-9947-2010-04964-5"
  },
- "disposition": "fair-use directly cited results \u2014 full PDF stored in litlfred/qou-private",
+ "disposition": "fair-use directly cited results — full PDF stored in litlfred/qou-private",
  "summary": {
   "candidates": 1,
   "by_kind": {
@@ -34,7 +34,7 @@
    "pages": "3-4, 41",
    "evidence_location": "in-paper",
    "external_refs": [],
-   "proof_excerpt": "Uses planar duality Pr(sigma) = Pr(sigma*) and bilinear grove-pairing transformations governed by the meander matrix M_q (\u00a72.4, \u00a75).",
+   "proof_excerpt": "Uses planar duality Pr(sigma) = Pr(sigma*) and bilinear grove-pairing transformations governed by the meander matrix M_q (§2.4, §5).",
    "formalization_candidate": true,
    "formalization_note": "Directly cited fair-use result; cropped PDF snapshot around this theorem is stored at folio/bib-qa-images/kenyon-wilson2011.png.",
    "route_to": "formalizer",
@@ -42,11 +42,16 @@
    "block_id": "thm-cited-01",
    "block_iri": "library/kenyon-wilson2011/blocks/thm-cited-01",
    "claim_id": "kenyon-wilson2011#theorem:1.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier link named a whole module, not a declaration: `ToricConicOpt.ElectricalCollisionSaddle`, `QOU.MassTheory.MTower.KenyonChainKron`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/KenyonWilson.lean:kenyon_wilson_response",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/KenyonWilson.lean:kenyon_wilson_resistance",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/KenyonWilson.lean:grove_response",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/KenyonWilson.lean:grove_resistance"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Both halves, for connected networks over an ordered field and, in terms of potentials, over a commutative ring. Planarity enters as the property that paths between interlaced pairs of nodes meet. The proof is not the one of the source.",
+   "lean_updated": "2026-12-22 qou-eln4 (session_01Qmmkt4y4ks9fy9jda4aR4p)"
   }
  ]
 }

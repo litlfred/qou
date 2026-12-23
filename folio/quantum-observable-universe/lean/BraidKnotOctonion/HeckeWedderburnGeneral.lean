@@ -79,15 +79,11 @@ section RingForm
 
 variable {R : Type*} [CommRing R]
 
-/-- **The Wedderburn split of `H_{n+1}(q)` over a commutative ring.**  Needs only the unit
-hypotheses of `heckeProductOf_surjective`: `q * qi = 1`, `GenericUnits q`, and block separation
-by unit differences of the content power sums. -/
-theorem heckeProductOf_bijective (q qi : R) (hqi : q * qi = 1)
+/-- **A surjective product map is bijective**, over any commutative ring. -/
+theorem heckeProductOf_bijective_of_surjective (q qi : R) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
-    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
-      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
+    (hsurj : Function.Surjective (heckeProductOf q qi hqi hq2 n)) :
     Function.Bijective (heckeProductOf q qi hqi hq2 n) := by
-  have hsurj := heckeProductOf_surjective q qi hqi hq2 n hsep
   refine ⟨?_, hsurj⟩
   rcases subsingleton_or_nontrivial R with hR | hR
   · haveI := Module.subsingleton R (Hecke R q qi n)
@@ -117,6 +113,17 @@ theorem heckeProductOf_bijective (q qi : R) (hqi : q * qi = 1)
   have : g a = g b := by
     simp only [hg, LinearMap.coe_comp, Function.comp_apply, hΦ, AlgHom.toLinearMap_apply, hxy]
   rw [hgi this]
+
+/-- **The Wedderburn split of `H_{n+1}(q)` over a commutative ring.**  Needs only the unit
+hypotheses of `heckeProductOf_surjective`: `q * qi = 1`, `GenericUnits q`, and block separation
+by unit differences of the content power sums. -/
+theorem heckeProductOf_bijective (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
+    Function.Bijective (heckeProductOf q qi hqi hq2 n) :=
+  heckeProductOf_bijective_of_surjective q qi hqi hq2 n
+    (heckeProductOf_surjective q qi hqi hq2 n hsep)
 
 /-- The ring Wedderburn isomorphism. -/
 noncomputable def heckeWedderburnOf (q qi : R) (hqi : q * qi = 1)
