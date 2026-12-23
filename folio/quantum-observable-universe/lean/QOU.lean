@@ -4156,6 +4156,7 @@ import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation.HoefsmitBS
 import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation.DWeightsAtOne
 import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation.HoefsmitBSqEqBracketThreeDivBracketTwoSq
 import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation.N2FactorEqBracketRatio
+import QOU.Transcendental.BraidsAndKnots.ClassicalMobiusEnergyOfCurve
 import QOU.Transcendental.BraidsAndKnots.MobiusEnergyClassicalLimit
 import QOU.Transcendental.BraidsAndKnots.MobiusFrobeniusKernelReal
 import QOU.Transcendental.BraidsAndKnots.MuonKashaevReading
@@ -6045,6 +6046,7 @@ import QOU.Transcendental.MathlibExt.QGevreyOrder.TermCoeffLe
 import QOU.Transcendental.MathlibExt.QGevreyOrder.ThetaEqHalfGsBridge
 import QOU.Transcendental.MathlibExt.FaddeevIntegral
 import QOU.Transcendental.MathlibExt.InjectionStrongLaw
+import QOU.Transcendental.MathlibExt.MobiusEnergy
 import QOU.Transcendental.MathlibExt.RamanujanMaster.GrowthConditionSharp
 import QOU.Transcendental.MathlibExt.RatioEntireOfSameDivisor
 import QOU.Transcendental.MathlibExt.RigidityReductionScope
