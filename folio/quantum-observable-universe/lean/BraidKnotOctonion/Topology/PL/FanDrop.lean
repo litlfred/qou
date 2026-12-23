@@ -209,4 +209,30 @@ theorem reaches_dropFan {H D a M : ℝ} (hD : 0 < D) (hHD : H = D ∨ H = -D) (x
 
 end PolygonalLink
 
+section Lists
+
+variable {α : Type*}
+
+/-- A rotated list, cut at two places. -/
+lemma rotate_split (l : List α) {T R : ℕ} (hTR : T < R) (hR : R < l.length) :
+    l.rotate R = l[R] :: ((l.drop (R + 1) ++ l.take T) ++
+      l[T] :: (l.take R).drop (T + 1)) := by
+  have hT : T < (l.take R).length := by simp; omega
+  have e1 : l.take R = l.take T ++ (l.take R).drop T := by
+    conv_lhs => rw [← List.take_append_drop T (l.take R)]
+    rw [List.take_take, min_eq_left hTR.le]
+  have e2 : (l.take R).drop T = l[T] :: (l.take R).drop (T + 1) := by
+    rw [List.drop_eq_getElem_cons hT, List.getElem_take]
+  have e3 : l.drop R = l[R] :: l.drop (R + 1) := List.drop_eq_getElem_cons hR
+  rw [List.rotate_eq_drop_append_take hR.le]
+  conv_lhs => rw [e1, e2]
+  rw [e3]
+  simp only [List.cons_append, List.append_assoc]
+
+lemma take_cons_append_cons (x y : α) (t hs : List α) :
+    (x :: (t ++ y :: hs)).take (t.length + 2) = x :: (t ++ [y]) := by
+  simp [List.take_append]
+
+end Lists
+
 end QOU.MathlibExt.PL

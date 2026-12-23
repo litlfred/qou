@@ -137,4 +137,35 @@ lemma pt_arc_two (p : Fin n) {k : ℕ} (h : ¬ k < K) (u : ℝ) : B.pt p k u 2 =
 
 end GenBraidZ
 
+namespace GenBraid
+
+variable {n : ℕ}
+
+/-- **Every strand lies in the cycle of some representative.** -/
+theorem exists_rep (σ : Equiv.Perm (Fin n)) (x : Fin n) :
+    ∃ a : Fin (reps σ).card, σ.SameCycle (repOf σ a) x := by
+  classical
+  set S := Finset.univ.filter (fun y => σ.SameCycle y x) with hSdef
+  have hS : S.Nonempty := ⟨x, by simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]; exact Equiv.Perm.SameCycle.refl _ _⟩
+  have hrS : S.min' hS ∈ S := S.min'_mem hS
+  have hrx : σ.SameCycle (S.min' hS) x := by simpa [S] using hrS
+  have hr : S.min' hS ∈ reps σ := by
+    simp only [reps, Finset.mem_filter, Finset.mem_univ, true_and]
+    intro s hs
+    exact S.min'_le s (by simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]; exact hs.symm.trans hrx)
+  refine ⟨((reps σ).orderIsoOfFin rfl).symm ⟨S.min' hS, hr⟩, ?_⟩
+  have : repOf σ (((reps σ).orderIsoOfFin rfl).symm ⟨S.min' hS, hr⟩) = S.min' hS := by
+    simp only [repOf, ← Finset.coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
+  rw [this]; exact hrx
+
+/-- **Representatives in one cycle are one representative.** -/
+theorem rep_eq_of_sameCycle (σ : Equiv.Perm (Fin n)) {a b : Fin (reps σ).card}
+    (h : σ.SameCycle (repOf σ a) (repOf σ b)) : a = b := by
+  have ha := repOf_mem σ a
+  have hb := repOf_mem σ b
+  simp only [reps, Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
+  exact ((reps σ).orderEmbOfFin rfl).injective (le_antisymm (ha _ h) (hb _ h.symm))
+
+end GenBraid
+
 end QOU.MathlibExt.PL

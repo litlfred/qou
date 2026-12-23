@@ -292,6 +292,141 @@ lemma apex_vert :
 
 end Verts
 
+/-! ## The fan -/
+
+section FanStep
+
+open GenBraid (period period_pos pow_eq_of_period pow_period vertN_add reps repOf repOf_mem
+  exists_rep rep_eq_of_sameCycle)
+open PolygonalLink
+
+/-- The lifted closure. -/
+noncomputable abbrev LS : PolygonalLink ℝ (Fin 3 → ℝ) :=
+  (B1 w b).genClosure (stabBraid_distinct w b one_mem_Icc)
+
+/-- The component through the crossing. -/
+noncomputable def mS : Fin (reps (B1 w b).perm).card := (exists_rep (B1 w b).perm nLo).choose
+
+lemma mS_spec : (B1 w b).perm.SameCycle (repOf (B1 w b).perm (mS w b)) nLo :=
+  (exists_rep (B1 w b).perm nLo).choose_spec
+
+lemma lN_get_of_eq {i q r : ℕ} (hi : i = q * (KS w b + 5) + r) (hr : r < KS w b + 5)
+    (h : i < (lN w b).length) :
+    (lN w b)[i] = (B1 w b).pt (((B1 w b).perm ^ q) nLo) r 0 := by
+  subst hi; exact lN_get w b hr h
+
+/-- **The other strands of the link are not those of the kink.** -/
+lemma rest_strand_ne {a : Fin (reps (B1 w b).perm).card} (ha : a ≠ mS w b) (q : ℕ) :
+    ((B1 w b).perm ^ q) (repOf (B1 w b).perm a) ≠ nN ∧
+      ((B1 w b).perm ^ q) (repOf (B1 w b).perm a) ≠ qS w := by
+  have h0 : (B1 w b).perm.SameCycle (repOf (B1 w b).perm a) (((B1 w b).perm ^ q) (repOf (B1 w b).perm a)) :=
+    Equiv.Perm.sameCycle_pow_right.2 (Equiv.Perm.SameCycle.refl _ _)
+  have hN : (B1 w b).perm.SameCycle nN nLo := by
+    have := (Equiv.Perm.sameCycle_apply_right (f := (B1 w b).perm) (x := nN) (y := nN)).2
+      (Equiv.Perm.SameCycle.refl _ _)
+    rwa [B1_perm_nN] at this
+  have hQ : (B1 w b).perm.SameCycle (qS w) nN := by
+    have := (Equiv.Perm.sameCycle_apply_right (f := (B1 w b).perm) (x := qS w) (y := qS w)).2
+      (Equiv.Perm.SameCycle.refl _ _)
+    rwa [B1_perm_qS] at this
+  have key : (B1 w b).perm.SameCycle (repOf (B1 w b).perm a) nLo → False := fun h =>
+    ha (rep_eq_of_sameCycle (B1 w b).perm (h.trans (mS_spec w b).symm))
+  constructor
+  · intro e; rw [e] at h0; exact key (h0.trans hN)
+  · intro e; rw [e] at h0; exact key ((h0.trans hQ).trans hN)
+
+/-- **The rest of the link lies in the four sets.** -/
+lemma rest_subset : (LS w b).rest (mS w b) ⊆ fS w b := by
+  intro z hz
+  simp only [rest, mem_iUnion, exists_prop] at hz
+  obtain ⟨a, ha, hz⟩ := hz
+  change z ∈ ((B1 w b).comp (B1 w b).perm (repOf (B1 w b).perm a)).carrier at hz
+  obtain ⟨e, he⟩ := mem_iUnion.1 hz
+  obtain ⟨u, hu, rfl⟩ := GenBraidZ.edge_comp_subset _ _ e he
+  obtain ⟨h1, h2⟩ := rest_strand_ne w b ha (e.val / (KS w b + 5))
+  exact piece_mem_fanSets w b _ (Nat.mod_lt _ (by omega)) hu (Or.inl h1) (Or.inl h2)
+
+/-- **The run of the kink**: the arc of `Q` and the strip of `N`. -/
+lemma run_vert {T R : ℕ}
+    (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5))
+    {i : ℕ} (hi : i < (lN w b).length) (h1 : T ≤ i) (h2 : i < R) :
+    (lN w b)[i] 2 = hgt w b ∧ -((k : ℝ) + 2) ≤ (lN w b)[i] 1 ∧
+      (w.length : ℝ) + 1 - DS w < (lN w b)[i] 0 := by
+  have hP := two_le_period w b
+  obtain ⟨j, rfl⟩ : ∃ j, i = T + j := ⟨i - T, by omega⟩
+  rcases lt_or_ge j 5 with hj | hj
+  · rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 2) (r := KS w b + j) (by rw [hT]; ring_nf)
+      (by omega), pow_period_sub_two]
+    exact arcQ_vert w b hj
+  · rw [lN_get_of_eq w b (q := period (B1 w b).perm nLo - 1) (r := j - 5)
+      (by
+        have e : period (B1 w b).perm nLo - 1 = (period (B1 w b).perm nLo - 2) + 1 := by omega
+        rw [hT, e]; zify [hj]; ring_nf)
+      (by omega), pow_period_sub_one]
+    exact stripN_vert w b (by omega)
+
+lemma divmod_of_eq {i q r M : ℕ} (h : i = q * M + r) (hr : r < M) : i / M = q ∧ i % M = r := by
+  subst h
+  have hM : 0 < M := by omega
+  rw [show q * M + r = r + q * M by ring, Nat.add_mul_div_right _ _ hM, Nat.add_mul_mod_self_right,
+    Nat.div_eq_of_lt hr, Nat.mod_eq_of_lt hr, zero_add]
+  exact ⟨rfl, rfl⟩
+
+/-- **The path left after the run lies in the four sets.** -/
+lemma path_subset {T R : ℕ}
+    (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5)) :
+    pathCarrier (((lN w b).rotate R).take (T + 6)) ⊆ fS w b := by
+  have hP := two_le_period w b
+  intro z hz
+  have hz' := Polygon.pathCarrier_rotate_take ((B1 w b).comp (B1 w b).perm nLo) R (T + 6) hz
+  obtain ⟨j, ⟨hj1, hjN⟩, hze⟩ := mem_iUnion₂.1 hz'
+  obtain ⟨u, hu, rfl⟩ := GenBraidZ.edge_comp_subset _ _ _ hze
+  have hN : ((B1 w b).comp (B1 w b).perm nLo).n + 1 =
+      (period (B1 w b).perm nLo - 2) * (KS w b + 5) + 2 * (KS w b + 5) := by
+    rw [GenBraidZ.comp_N]
+    have e : period (B1 w b).perm nLo = (period (B1 w b).perm nLo - 2) + 2 := by omega
+    conv_lhs => rw [e]
+    ring
+  show (B1 w b).pt (((B1 w b).perm ^ (((j + R) % (((B1 w b).comp (B1 w b).perm nLo).n + 1)) /
+    (KS w b + 5))) nLo) (((j + R) % (((B1 w b).comp (B1 w b).perm nLo).n + 1)) % (KS w b + 5)) u ∈
+    fS w b
+  rw [hN]
+  set X := (period (B1 w b).perm nLo - 2) * (KS w b + 5) with hX
+  rcases lt_or_ge j 5 with hj | hj
+  · -- the arc of `N`
+    have hi : (j + R) % (X + 2 * (KS w b + 5)) = j + R := Nat.mod_eq_of_lt (by omega)
+    obtain ⟨hq, hr⟩ := divmod_of_eq (i := j + R) (q := period (B1 w b).perm nLo - 1)
+      (r := KS w b + j) (M := KS w b + 5)
+      (by
+        have e : period (B1 w b).perm nLo - 1 = (period (B1 w b).perm nLo - 2) + 1 := by omega
+        rw [e, add_mul, one_mul, ← hX, hR, hT]; ring) (by omega)
+    rw [hi, hq, hr, pow_period_sub_one]
+    exact piece_mem_fanSets w b nN (by simp only [KS]; omega) hu (Or.inr (by simp only [KS]; omega))
+      (Or.inl (qS_ne_nN w).symm)
+  · -- the passes before `N`
+    have hi : (j + R) % (X + 2 * (KS w b + 5)) = j - 5 := by
+      rw [show j + R = (j - 5) + (X + 2 * (KS w b + 5)) by omega, Nat.add_mod_right,
+        Nat.mod_eq_of_lt (by omega)]
+    rw [hi]
+    set i := j - 5 with hidef
+    have hiT : i < T := by omega
+    have hdm := Nat.div_add_mod' i (KS w b + 5)
+    have hql : i / (KS w b + 5) ≤ period (B1 w b).perm nLo - 2 := by
+      by_contra hc
+      have : (period (B1 w b).perm nLo - 2 + 1) * (KS w b + 5) ≤ i / (KS w b + 5) * (KS w b + 5) :=
+        Nat.mul_le_mul_right _ (by omega)
+      rw [add_mul, one_mul, ← hX] at this
+      omega
+    have hr := Nat.mod_lt i (show 0 < KS w b + 5 by omega)
+    rcases lt_or_eq_of_le hql with hlt | heq
+    · obtain ⟨h1, h2⟩ := pow_ne_of_lt w b hlt
+      exact piece_mem_fanSets w b _ hr hu (Or.inl h1) (Or.inl h2)
+    · rw [heq, pow_period_sub_two]
+      rw [heq, ← hX] at hdm
+      exact piece_mem_fanSets w b _ hr hu (Or.inl (qS_ne_nN w)) (Or.inr (by simp only [KS] at *; omega))
+
+end FanStep
+
 end GenBraid
 
 end QOU.MathlibExt.PL
