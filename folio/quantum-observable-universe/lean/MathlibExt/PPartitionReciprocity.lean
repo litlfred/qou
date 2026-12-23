@@ -227,7 +227,8 @@ theorem eval_numerator_neg (r : Fin m → Fin m → Prop) [DecidableRel r] (hr :
       ((q ^ (∑ i ∈ range m, (i : ℤ)) : Rˣ) : R) * (((q⁻¹ : Rˣ) : R) ^ m *
         (((q⁻¹ : Rˣ) : R) ^ maj (descent (flip π)) m *
         ((q ^ (∑ i ∈ range m, (1 - ((N : ℤ) - des (descent (flip π)) m + i))) : Rˣ) : R))) := by
-    have h5 : ((maj (descent (flip π)) m : ℕ) : ℤ) + maj (descent π) m = ∑ i ∈ range m, (i : ℤ) := by
+    have h5 : ((maj (descent (flip π)) m : ℕ) : ℤ) + maj (descent π) m =
+        ∑ i ∈ range m, (i : ℤ) := by
       rw [← Nat.cast_add, maj_flip, Nat.cast_sum]
     simp only [← Units.val_pow_eq_pow_val, ← Units.val_mul]
     simp only [← zpow_natCast, ← zpow_neg_one, ← zpow_mul, ← zpow_add]
@@ -289,7 +290,8 @@ theorem exists_unique_degree {r : Fin m → Fin m → Prop} [DecidableRel r]
   obtain ⟨σ, hσ⟩ := exists_relabel htrans hanti hrefl
   have hw : ∀ n, weight (fun i j => r (σ i) (σ j)) ratQ n = weight r ratQ n := weight_relabel r σ
   obtain ⟨h1, h2⟩ := existsUnique_ratFunc (fun i j => r (σ i) (σ j)) hσ
-  refine ⟨_, fun n => (h1 n).trans (hw n), ?_, fun E' hE' => h2 E' fun n => (hE' n).trans (hw n).symm⟩
+  refine ⟨_, fun n => (h1 n).trans (hw n), ?_,
+    fun E' hE' => h2 E' fun n => (hE' n).trans (hw n).symm⟩
   rw [natDegree_C_mul (inv_ne_zero (qfact_ratQ_ne_zero m))]
   exact natDegree_numerator _ hσ
 

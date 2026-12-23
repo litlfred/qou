@@ -16,8 +16,8 @@ of exponents. Then `L([n]) = Σⱼ cⱼ q^(j n)` for every integer `n`, and the 
 * `eval_den_eq_zero`: if `cⱼ ≠ 0`, then `1 - qʲ t` divides every denominator of `F`.
 * `two_sided` (Lemma 2.6): `Σ_{n < 0} L([n]) tⁿ` is the rational function `-F`.
 * `eval_one_numerator` (Proposition 4.5): the value of `(1 - t) F` at `t = 1` is `L(1 / (1 - q))`.
-* `leading_coeff` (the main step of Proposition 4.9): `[d]!` times the coefficient of `x^d` in `L` is
-  `q^(d (d + 1) / 2) N(q^(-d))`, for `J = {0, …, d}`.
+* `leading_coeff` (the main step of Proposition 4.9): `[d]!` times the coefficient of `x^d` in `L`
+  is `q^(d (d + 1) / 2) N(q^(-d))`, for `J = {0, …, d}`.
 * `shift` (Lemma 4.8): the polynomial `L(1 + q x)` has the values `L([n + 1])`.
 -/
 
@@ -196,8 +196,8 @@ theorem two_sided (q : Rˣ) (J : Finset ℕ) (c : ℕ → R) (n : ℤ) :
 /-! ### Two special values -/
 
 /-- **The value at infinity** (Chapoton, Proposition 4.5). If `y (1 - q) = 1`, the numerator of the
-series with denominator `∏_{j ≤ d} (1 - qʲ t)` has the value `L(y) ∏_{1 ≤ j ≤ d} (1 - qʲ)` at `t = 1`.
-So `(1 - t) F` has the value `L(1 / (1 - q))` there. -/
+series with denominator `∏_{j ≤ d} (1 - qʲ t)` has the value `L(y) ∏_{1 ≤ j ≤ d} (1 - qʲ)` at
+`t = 1`. So `(1 - t) F` has the value `L(1 / (1 - q))` there. -/
 theorem eval_one_numerator (q : Rˣ) (d : ℕ) (c : ℕ → R) {y : R} (hy : y * (1 - q) = 1) :
     (num q (range (d + 1)) c).eval 1 =
       (expPoly q (range (d + 1)) c).eval y * ∏ i ∈ range d, (1 - (q : R) ^ (i + 1)) := by

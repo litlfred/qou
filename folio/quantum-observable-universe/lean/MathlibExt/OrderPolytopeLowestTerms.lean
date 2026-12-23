@@ -8,9 +8,9 @@ import MathlibExt.OrderPolytopeNewtonPolygon
 /-!
 # The lowest exponents from the linear extensions with a descent
 
-Let `P` be a naturally labelled poset on `m` elements. The numerator of its `q`-Ehrhart polynomial is
-a sum over the linear extensions `π`, and the coefficient of `x^k` in the term of `π` starts at the
-exponent `e(π) = maj π - k des π + k (k + 1) / 2` when `des π ≤ k`
+Let `P` be a naturally labelled poset on `m` elements. The numerator of its `q`-Ehrhart polynomial
+is a sum over the linear extensions `π`, and the coefficient of `x^k` in the term of `π` starts at
+the exponent `e(π) = maj π - k des π + k (k + 1) / 2` when `des π ≤ k`
 (`OrderPolytopeNewtonPolygon.term_lowest`; Kim and Song, arXiv 1704.05621, Lemma 4.3).
 
 * `exists_fewer`: a linear extension with more than `k` descents can be replaced by one with `k`

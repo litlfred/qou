@@ -443,7 +443,8 @@ theorem exists_eq_with_descent_iff (hr : ∀ x y, r x y → x ≤ y) {k : ℕ} (
     rw [hi1] at h3
     have h4 := depth_le_block hπ ⟨i + 1, him⟩
     have h5 : block (descent π) i ≤ i + 1 := by
-      have : (0 : ℤ) ≤ ∑ i ∈ range i, (descent π i : ℤ) := sum_nonneg fun _ _ => Int.natCast_nonneg _
+      have : (0 : ℤ) ≤ ∑ i ∈ range i, (descent π i : ℤ) :=
+        sum_nonneg fun _ _ => Int.natCast_nonneg _
       rw [block]; omega
     refine ⟨π ⟨i, by omega⟩, π ⟨i + 1, him⟩, π.injective.ne (by simp), ?_, ?_⟩
     · rcases Nat.lt_or_ge (i + 1) k with h6 | h6

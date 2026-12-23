@@ -16,8 +16,8 @@ unity are simple.
 
 The proof needs only the values of `L`. If `(1 + q x) G` has values in `ℤ[q]` at every `[n]` and
 `d > deg G`, then the coefficients `Qᵢ` of `∏_{j < d} (y - qʲ)` give `Σᵢ Qᵢ G([i - 1]) = 0`, and
-`[i] G([i - 1]) ∈ ℤ[q]`. As `[i]` divides `∏_{2 ≤ k ≤ d} Φ_k` for `i ≤ d`, this product and a power of
-`q` clear the denominator of `G([-1])` (`clear_denominator`).
+`[i] G([i - 1]) ∈ ℤ[q]`. As `[i]` divides `∏_{2 ≤ k ≤ d} Φ_k` for `i ≤ d`, this product and a power
+of `q` clear the denominator of `G([-1])` (`clear_denominator`).
 -/
 
 set_option autoImplicit false
@@ -146,9 +146,9 @@ theorem not_sq_dvd {k : ℕ} (hk : 0 < k) (N d : ℕ) : ¬ cyclotomic k ℤ ^ 2 
 variable {n d : ℕ}
 
 /-- **Chapoton, Proposition 5.1.** The `q`-Ehrhart polynomial `L` of an empty lattice polytope is
-`(1 + q x) G`, and in lowest terms the denominator `B` of the special value `G(-1/q)` divides a power
-of `q` times `∏_{2 ≤ k ≤ d} Φ_k`, for some `d`. So no square of a cyclotomic polynomial divides it:
-the poles at roots of unity are simple. -/
+`(1 + q x) G`, and in lowest terms the denominator `B` of the special value `G(-1/q)` divides a
+power of `q` times `∏_{2 ≤ k ≤ d} Φ_k`, for some `d`. So no square of a cyclotomic polynomial
+divides it: the poles at roots of unity are simple. -/
 theorem special_value {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) (hn : 0 < n)
     {ℓ : (Fin d → ℤ) →+ ℤ} (hℓ : IsGeneric s ℓ) (hpos : ∀ i, 0 ≤ ℓ (s i)) {L : (RatFunc ℚ)[X]}
     (hL : ∀ t : ℕ, L.eval (qz ratQ t) = weight s ℓ ratQ t) (hempty : interiorPts s 1 = ∅) :

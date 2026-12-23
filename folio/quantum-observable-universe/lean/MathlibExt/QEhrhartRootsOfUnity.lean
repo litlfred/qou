@@ -8,10 +8,11 @@ import MathlibExt.QEhrhartSeries
 /-!
 # The `q`-Ehrhart polynomial at a root of unity
 
-Let `L` be the `q`-Ehrhart polynomial over `ℚ(q)` of a lattice polytope and a form with largest value
-`m`. Its coefficients have poles only at roots of unity of order at most `m`. So `L` has a value at
-every unit `ξ` of a commutative domain with `ξʲ ≠ 1` for `1 ≤ j ≤ m`. To avoid fractions, the value
-is written with a common denominator: `L = P / D` with `P ∈ ℤ[q][x]`, `D ∈ ℤ[q]` and `D(ξ) ≠ 0`.
+Let `L` be the `q`-Ehrhart polynomial over `ℚ(q)` of a lattice polytope and a form with largest
+value `m`. Its coefficients have poles only at roots of unity of order at most `m`. So `L` has a
+value at every unit `ξ` of a commutative domain with `ξʲ ≠ 1` for `1 ≤ j ≤ m`. To avoid fractions,
+the value is written with a common denominator: `L = P / D` with `P ∈ ℤ[q][x]`, `D ∈ ℤ[q]` and
+`D(ξ) ≠ 0`.
 
 * `ratQ_injective`: an identity between Laurent polynomials holds if it holds in `ℚ(q)`.
 * `exists_specialization`: the values of `P` at the integers `[n]_ξ` are `D(ξ)` times the weighted

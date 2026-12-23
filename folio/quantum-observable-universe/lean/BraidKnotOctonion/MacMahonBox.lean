@@ -8,8 +8,8 @@ import MathlibExt.PPartitionReciprocity
 /-!
 # MacMahon's box formula and the `q`-Ehrhart polynomial of a product of two chains
 
-Let `A_a × A_b` be the product of two chains with `a` and `b` elements. An increasing colouring of it
-with values in `{0, …, k}` is a plane partition in a box of size `a × b × k`.
+Let `A_a × A_b` be the product of two chains with `a` and `b` elements. An increasing colouring of
+it with values in `{0, …, k}` is a plane partition in a box of size `a × b × k`.
 
 * `macMahon`: over every commutative ring and for every `q` in it,
   `∏ [i + j - 1] · Σ q^|σ| = ∏ [i + j - 1 + k]`, over `1 ≤ i ≤ a` and `1 ≤ j ≤ b`.
@@ -226,7 +226,8 @@ theorem macMahon (q : R) (a b k : ℕ) :
       ((colLen_rect_le 0).trans (Nat.le_add_left a k))
     rw [← sum_partitions_eq_bsum, sum_row, eExp_rect, mul_left_comm] at h
     have h := mul_left_cancel₀ (pow_ne_zero _ X_ne_zero) h
-    have hhook : ∏ c ∈ (rect a b).cells, ((1 : ℤ[X]) - X ^ QOU.QBeta.WenzlWeight.hook (rect a b) c) =
+    have hhook : ∏ c ∈ (rect a b).cells,
+        ((1 : ℤ[X]) - X ^ QOU.QBeta.WenzlWeight.hook (rect a b) c) =
         ∏ i ∈ range a, ∏ j ∈ range b, (1 - X ^ (i + j + 1)) := by
       rw [show (rect a b).cells = range a ×ˢ range b from rfl, prod_product, ← prod_range_reflect]
       refine prod_congr rfl fun i hi => ?_
@@ -266,8 +267,8 @@ noncomputable def gridPoly (a b : ℕ) : (RatFunc ℚ)[X] :=
   ∏ i ∈ range a, ∏ j ∈ range b, C (qz ratQ ((i + j + 1 : ℕ) : ℤ))⁻¹ *
     (C (qz ratQ ((i + j + 1 : ℕ) : ℤ)) + C ((ratQ : RatFunc ℚ) ^ (i + j + 1)) * X)
 
-/-- **Chapoton, Proposition 4.12.** The product is the `q`-Ehrhart polynomial of `A_a × A_b`, and the
-only one. -/
+/-- **Chapoton, Proposition 4.12.** The product is the `q`-Ehrhart polynomial of `A_a × A_b`, and
+the only one. -/
 theorem qEhrhart_grid (a b : ℕ) : IsQEhrhart (grid a b) (gridPoly a b) ∧
     ∀ E, IsQEhrhart (grid a b) E → E = gridPoly a b := by
   have h1 : IsQEhrhart (grid a b) (gridPoly a b) := fun k => by

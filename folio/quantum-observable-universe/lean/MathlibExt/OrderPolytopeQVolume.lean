@@ -219,7 +219,8 @@ theorem eval_binomial (q : Rˣ) (d : ℕ) (n : ℤ) :
       qrise q (n + 1) d := by
   rw [eval_prod, qrise]
   refine prod_congr rfl fun j _ => ?_
-  rw [eval_add, eval_mul, eval_C, eval_C, eval_X, show n + 1 + j = j + 1 + n by ring, qz_add q (j + 1),
+  rw [eval_add, eval_mul, eval_C, eval_C, eval_X, show n + 1 + j = j + 1 + n by ring,
+    qz_add q (j + 1),
     ← Units.val_pow_eq_pow_val, ← zpow_natCast]
   push_cast; rfl
 
@@ -346,8 +347,8 @@ theorem den_inv (q : Rˣ) (d : ℕ) : den q⁻¹ (range (d + 1)) =
   rw [h1, C_mul, mul_assoc]
 
 /-- **Chapoton, Proposition 4.9.** Let `E` be the `q`-Ehrhart polynomial of the order polytope of a
-partial order on `m` elements. The `q`-Ehrhart series of the opposite poset, with `1 / q` for `q`, is
-`N / ∏_{j ≤ m} (1 - q⁻ʲ t)`, and the `q`-volume, `[m]!` times the leading coefficient of `E`, is
+partial order on `m` elements. The `q`-Ehrhart series of the opposite poset, with `1 / q` for `q`,
+is `N / ∏_{j ≤ m} (1 - q⁻ʲ t)`, and the `q`-volume, `[m]!` times the leading coefficient of `E`, is
 `q^(m (m + 1) / 2) N(1)`. -/
 theorem volume {r : Fin m → Fin m → Prop} [DecidableRel r]
     (htrans : ∀ x y z, r x y → r y z → r x z) (hanti : ∀ x y, r x y → r y x → x = y)

@@ -14,8 +14,8 @@ series is `F(t) = Σ_{n ≥ 0} W(n) tⁿ`, where `W(n) = Σ q^ℓ(x)` over the l
 statements are those of Chapoton, arXiv 1301.1844.
 
 * `exists_numerator` (Proposition 1.1): `F ∏ⱼ (1 - qʲ t)` is a polynomial in `t` and `q` with
-  integer coefficients, where `j` runs once over each value of `ℓ` at a vertex, and its degree in `t`
-  is smaller than the number of factors.
+  integer coefficients, where `j` runs once over each value of `ℓ` at a vertex, and its degree in
+  `t` is smaller than the number of factors.
 * `extreme_poles` (Proposition 1.4): the factors for the least and the largest value of `ℓ` divide
   every denominator of `F`.
 * `weight_reversal`, `series_reversal` (Proposition 3.2): the polytope `sᵢ - P`.
@@ -109,7 +109,8 @@ theorem exists_numerator (hn : 0 < n) {s : Fin n → Fin d → ℤ} (hs : IsVert
     · rw [ehr, PowerSeries.coeff_mk]; exact weight_integral hn hpos _ _
     · rw [Polynomial.coeff_coe, h2, coeff_map]; exact ⟨_, rfl⟩
   obtain ⟨N, hN, hdeg⟩ := mem_lifts_and_degree_eq h3
-  exact ⟨N, by rw [natDegree_eq_of_degree_eq hdeg]; exact natDegree_num_lt _ hJ _, by rw [hN]; exact h1⟩
+  exact ⟨N, by rw [natDegree_eq_of_degree_eq hdeg]; exact natDegree_num_lt _ hJ _,
+    by rw [hN]; exact h1⟩
 
 /-! ### The extreme values -/
 
@@ -208,7 +209,8 @@ theorem weight_reversal (s : Fin n → Fin d → ℤ) (ℓ : (Fin d → ℤ) →
   rw [← Units.val_mul, inv_zpow, ← zpow_neg, ← zpow_add, map_sub, map_nsmul, nsmul_eq_mul,
     sub_eq_add_neg, mul_comm (ℓ (s i))]
 
-/-- **Chapoton, Proposition 3.2.** The series of `sᵢ - P` is `F(q^m t, 1 / q)`, where `m = ℓ(sᵢ)`. -/
+/-- **Chapoton, Proposition 3.2.** The series of `sᵢ - P` is `F(q^m t, 1 / q)`, where
+`m = ℓ(sᵢ)`. -/
 theorem series_reversal (s : Fin n → Fin d → ℤ) (ℓ : (Fin d → ℤ) →+ ℤ) (q : Rˣ) (i : Fin n) :
     ehr (reversal s i) ℓ q = PowerSeries.rescale ((q ^ ℓ (s i) : Rˣ) : R) (ehr s ℓ q⁻¹) := by
   ext t
@@ -306,7 +308,8 @@ theorem series_pyramid (hn : 0 < n) (s : Fin n → Fin d → ℤ) (ℓ : (Fin d 
     simp
   | succ t =>
     rw [PowerSeries.coeff_succ_mul_X, ehr, ehr, PowerSeries.coeff_mk, PowerSeries.coeff_mk,
-      PowerSeries.coeff_mk, weight_pyramid hn, weight_pyramid hn, sum_range_succ' _ (t + 1), mul_sum]
+      PowerSeries.coeff_mk, weight_pyramid hn, weight_pyramid hn, sum_range_succ' _ (t + 1),
+      mul_sum]
     have h : ∀ i ∈ range (t + 1), ((q ^ (m * ((i + 1 : ℕ) : ℤ)) : Rˣ) : R) *
         weight s ℓ q (t + 1 - (i + 1)) =
         ((q ^ m : Rˣ) : R) * (((q ^ (m * i) : Rˣ) : R) * weight s ℓ q (t - i)) := fun i _ => by

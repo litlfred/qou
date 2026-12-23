@@ -47,7 +47,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartSeries.lean:exists_numerator"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Rational function with one factor 1 - q^j t for each value j of the form at a vertex, and a numerator with integer coefficients.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -63,7 +70,17 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/MinimalVertexTriangulation.lean:existsUnique_triangulation",
+        "folio/quantum-observable-universe/lean/MathlibExt/MinimalVertexTriangulation.lean:unique_min_of_edges",
+        "folio/quantum-observable-universe/lean/MathlibExt/MinimalVertexTriangulation.lean:value_ne",
+        "folio/quantum-observable-universe/lean/MathlibExt/MinimalVertexTriangulation.lean:printed_condition_fails"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Existence and uniqueness for every finite set of extreme points over Q. The condition is for the maximal simplices in a face: as printed, for every simplex in a face, it fails for a vertex (printed_condition_fails).",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -84,7 +101,16 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/SimplexQEhrhartSeries.lean:series_mul_prod",
+        "folio/quantum-observable-universe/lean/MathlibExt/SimplexQEhrhartSeries.lean:simplex_poles",
+        "folio/quantum-observable-universe/lean/MathlibExt/SimplexQEhrhartSeries.lean:prod_dvd"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "The product of the factors is a denominator, and it divides every denominator.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -100,7 +126,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartSeries.lean:extreme_poles"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Both extreme factors occur in every denominator.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "theorem",
@@ -167,7 +200,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QPolynomialSeries.lean:two_sided",
+        "folio/quantum-observable-universe/lean/MathlibExt/QPolynomialSeries.lean:exists_expansion"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Over every commutative ring, for combinations of powers of (q - 1) x + 1; over Q(q) every polynomial is one.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -183,7 +224,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartSeries.lean:weight_reversal",
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartSeries.lean:series_reversal"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Over every commutative ring.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -199,7 +248,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartSeries.lean:weight_pyramid",
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartSeries.lean:series_pyramid"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Over every commutative ring.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -215,7 +272,16 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartRootsOfUnity.lean:periodic",
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartRootsOfUnity.lean:exists_specialization",
+        "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartRootsOfUnity.lean:weight_eq_zero"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "For primitive roots of unity of order larger than the maximum of the form.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -231,7 +297,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/PPartitionReciprocity.lean:exists_unique_degree"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Every finite partial order; existence, uniqueness and degree.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -247,7 +320,16 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/PPartitionReciprocity.lean:reciprocity",
+        "folio/quantum-observable-universe/lean/MathlibExt/PPartitionReciprocity.lean:eval_numerator_neg",
+        "folio/quantum-observable-universe/lean/MathlibExt/PPartitionReciprocity.lean:printed_weight_fails"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "The weight is q^(-sum of the colours). The printed weight q^(sum) is wrong for one element and n = 2 (printed_weight_fails); the reciprocity theorem that the proof uses has 1/q.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "conjecture",
@@ -287,7 +369,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQVolume.lean:value_at_infinity",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQVolume.lean:exists_denominator"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "For every polynomial with the given values at the q-integers.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "lemma",
@@ -303,7 +393,17 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQVolume.lean:binomial_series",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQVolume.lean:qfact_mul_qrise",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQVolume.lean:eval_binomial",
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQVolume.lean:binomial_series_ratFunc"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Over every commutative ring without division, and over Q(q) as printed.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "lemma",
@@ -328,7 +428,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/QPolynomialSeries.lean:shift"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Over every commutative ring.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -344,7 +451,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQVolume.lean:volume",
+        "folio/quantum-observable-universe/lean/MathlibExt/QPolynomialSeries.lean:leading_coeff"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Every finite partial order.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -360,7 +475,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQVolume.lean:series_addMin"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Over every commutative ring, for every relation.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -376,7 +498,14 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQVolume.lean:series_addMax"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "Over every commutative ring, for every relation.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -392,7 +521,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/BraidKnotOctonion/MacMahonBox.lean:macMahon",
+        "folio/quantum-observable-universe/lean/BraidKnotOctonion/MacMahonBox.lean:qEhrhart_grid"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "MacMahon's box formula over every commutative ring, and the q-Ehrhart polynomial with its uniqueness.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     },
     {
       "kind": "proposition",
@@ -408,7 +545,15 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "index only: no text kept (not a formalisation target)",
+      "lean_status": "proved-here",
+      "lean_decls": [
+        "folio/quantum-observable-universe/lean/MathlibExt/EmptyPolytopeSpecialValue.lean:special_value",
+        "folio/quantum-observable-universe/lean/MathlibExt/EmptyPolytopeSpecialValue.lean:clear_denominator"
+      ],
+      "needs_lean_proof": false,
+      "lean_note": "No square of a cyclotomic polynomial divides the reduced denominator.",
+      "lean_updated": "2026-12-23 qou-qerc (session_01Qmmkt7PMZNBmBucEeLrTrE)"
     }
   ]
 }
