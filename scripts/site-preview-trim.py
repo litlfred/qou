@@ -20,7 +20,7 @@ built from. This step removes a path from the build when
 A source marked ~ is a folder of named entries: a change there keeps only the
 files of the entries it touches, instead of the whole path. Last, the
 navigation files (assets/navbar/rail-<hash>.js) that no remaining page names go too.
-The path's own index.html is always kept, so the build's coverage check finds
+The path's own index.html is always kept (with a /* path, every folder's own), so the build's coverage check finds
 every declared page. The main site is never touched. When
 the branch, its merge base or the live file list is unknown, nothing is removed.
 """
@@ -103,7 +103,7 @@ def trim(site, rules, changed, live, dry=False, log=print):
         n = size = kept = 0
         for top in sorted(site.glob(pattern)):
             for f in [top] if top.is_file() else sorted(top.rglob("*")):
-                if f.is_symlink() or not f.is_file() or f == top / "index.html":
+                if f.is_symlink() or not f.is_file() or f in (top / "index.html", top.parent / "index.html"):
                     continue
                 if f.relative_to(site).as_posix() not in live:
                     continue
@@ -134,6 +134,13 @@ def selftest():
         assert got == {"a/index.html", "a/new.json", "b/x.bib", "c/y.json"}, got
         trim(site, rules, [], live, log=lambda _: None)
         assert not (site / "b/x.bib").exists()
+        # A /* path keeps its own index page and that of each folder below it.
+        for p in ("t/index.html", "t/q/index.html", "t/q/one/index.html", "t/q/index.json"):
+            (site / p).parent.mkdir(parents=True, exist_ok=True)
+            (site / p).write_text("x")
+        trim(site, [("t/*", [])], [], {"t/index.html", "t/q/index.html", "t/q/one/index.html", "t/q/index.json"}, log=lambda _: None)
+        got = {p.relative_to(site).as_posix() for p in (site / "t").rglob("*") if p.is_file()}
+        assert got == {"t/index.html", "t/q/index.html"}, got
     with tempfile.TemporaryDirectory() as d:
         site = Path(d)
         pages = ["r/index.html", "r/k1/index.html", "r/k2/index.html", "r/k3.jsonld", "p/index.html"]

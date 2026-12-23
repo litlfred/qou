@@ -18,9 +18,10 @@ assets/library/realisations            library/* folio/*.lean
 en/rust-api                            crates/* scripts/build-rust-api-site.py tool-defs/crates.json
 en/python-api                          tools/* computations/*.py scripts/site-step.sh
 v0/references                          ~folio/references/* ~library/*
-# The platform's own pages, which change with the platform version qou pins.
-en/cat-harness/bean                    -
-en/cat-harness/library                 ~library/* index.lock.json
-en/cat-harness/software-library        tool-defs/* index.lock.json
-en/cat-harness/tools                   tool-defs/* index.lock.json
-en/cat-harness/translation-status      index.lock.json
+# The platform's own pages, which change with the platform version qou pins. One
+# folder per layer below each; /* keeps the index page of every one of them.
+en/cat-harness/bean/*                  -
+en/cat-harness/library/*               ~library/* index.lock.json
+en/cat-harness/software-library/*      tool-defs/* index.lock.json
+en/cat-harness/tools/*                 tool-defs/* index.lock.json
+en/cat-harness/translation-status/*    index.lock.json
