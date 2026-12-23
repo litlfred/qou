@@ -16,7 +16,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-23",
-      body: "Lean, no hypothesis left: local step `QOU.Core.EdgeLoopFree.eq_of_activeRel` (any group), cocycle step `MathlibExt` `exists_label_of_cocycle`, item 1 `placed_presentation` and `placed_presentation_injective`, items 2 and 3 `rileyHolonomy₄₁_injective`, `rileyHolonomy₅₂_injective` on the words of `QOU.Core.RileyGluingPresentation`. Tracking: bean qou-idglpres.",
+      body: "Lean, no hypothesis left: local step `QOU.Core.EdgeLoopFree.eq_of_activeRel` (any group), cocycle step `MathlibExt` `exists_label_of_cocycle`, item 1 `placed_presentation` and `placed_presentation_injective`, items 2 and 3 `rileyHolonomy₄₁_injective`, `rileyHolonomy₅₂_injective` on the words of `QOU.Core.RileyGluingPresentation`. Tracking: bean qou-idglpres0z2l.",
     },
   ],
 });
