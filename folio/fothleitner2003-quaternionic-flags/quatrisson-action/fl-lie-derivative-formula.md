@@ -24,4 +24,4 @@ $$
 (d_e\mu)(X)=\frac{d}{dt}\Big|_{t=0}\,(\tau_{h(t)})_*\,\mu(h(t)),\qquad h(t)=\exp(tX),
 $$
 
-where $\tau_h\colon H\to H$ is translation by $h^{-1}$, on the left for a left action and on the right for a right action. It moves $\mu(h)$ to the fixed vector space $\bigwedge\mathfrak{h}$.
+where $\tau_h\colon H\to H$ is translation by $h^{-1}$, on the left for a left action and on the right for a right action. It moves $\mu(h)$ to the fixed vector space $\bigwedge\mathfrak{h}$. Since $\mu$ is multiplicative, $\mu(e)=0$, and the derivative at $e$ of a section that vanishes there does not depend on how the fibres are identified. So this is the intrinsic derivative above, for either side.
