@@ -7,3 +7,6 @@ import FothLeitner2003.Cited
 import FothLeitner2003.HP1
 import FothLeitner2003.KappaMultiplicative
 import FothLeitner2003.LeavesErratum
+import FothLeitner2003.SchoutenLie
+import FothLeitner2003.BruhatQuatrisson
+import FothLeitner2003.BruhatQuatrissonBlocks

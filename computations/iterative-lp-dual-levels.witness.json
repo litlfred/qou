@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T01:00:08.395276+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "computedAt": "2026-12-22T22:12:40.475237+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "u_levels_computed_for_proton",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 9,
   "computation": "iterative-lp-dual-levels",
   "scriptFile": "iterative_lp_dual_levels.py",
   "scriptHash": "358c9333bbdf",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -30,7 +30,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -38,7 +38,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -51,7 +51,7 @@
   "parameters": {
     "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
     "M_p_codata": "938.272089430000000000000000000000000000000000000000000000000",
-    "M_n_codata": "939.565421790000000000000000000000000000000000000000000000000",
+    "M_n_codata": "939.565421940000000000000000000000000000000000000000000000000",
     "M_e_codata": "0.510998950690000000000000000000000000000000000000000000000000",
     "hecke_level_n": 3
   },
