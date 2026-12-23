@@ -1,6 +1,5 @@
 ---
 # qou-hd05
-$schema: bean/1.0.0
 title: 'Handoff: QOU swarm state (2026-12-05; one note per thread)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-05T09:20:00Z
-updated_at: 2026-12-05T09:20:00Z
+updated_at: 2026-12-23T17:26:24Z
 parent: qou-s028
 ---
 
@@ -24,3 +23,7 @@ User (Carl), 2026-12-05 09:03Z, verbatim: "prepare handover among you and siblig
 **Standing rules.** No empirical values in formal proofs; no fitting; never choose between alternatives by their miss. Axiom, core-definition and master-parameter changes (q₀, core axioms, Coulomb c) need Carl's own tap; never claim a tap without its message id. Only the merge thread merges qou. Dec 5 09:02Z: merge all ready even if CI red, fix forward.
 
 **Status.** 43 threads have notes; the rest are listed in the index as "not yet written" and are added in follow-up commits as siblings answer.
+
+
+## 2026-12-23 note (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW, for qou-bstl)
+A dated 2026-12-05 swarm handover, written and merged in #11750. It may be finished as a record, but whether follow-up notes were still expected is unclear, so it is left open for its owner to close.

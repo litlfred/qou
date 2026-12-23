@@ -1,6 +1,5 @@
 ---
 # qou-akdup
-$schema: bean/1.0.0
 title: alpha-k witnesses duplicated at root and alpha/, in DIFFERENT conventions
 status: in-progress
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T20:30:00Z
-updated_at: 2026-12-22T17:03:11Z
+updated_at: 2026-12-23T17:26:24Z
 parent: qou-5vkl
 ---
 
@@ -158,3 +157,7 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 ## 2026-12-22: root h4 copy retired (PR #17401)
 It had the same payload as the alpha/ copy. h4_markov_weights_closed_form.py reads alpha/ now and its stale notes are corrected. Still open: alpha-k-h3-{0..3}.derivation.json.
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+
+## 2026-12-23 re-measure (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW, for qou-bstl)
+On origin/main 25f7442672: both root copies are gone; only computations/alpha/alpha-k-jones-markov-h{3,4,12} remain; codata_reconciliation.py and h4_markov_weights_closed_form.py read alpha/. Still open, unchanged: computations/alpha-k-h3-{0..3}.derivation.json keep C-frame leaves (alpha-k-h3-2 target_value 0.24932079597942414) and cite the bare h3 witness name. Not closed.

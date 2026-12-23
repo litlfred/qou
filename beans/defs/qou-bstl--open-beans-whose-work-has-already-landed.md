@@ -1,13 +1,13 @@
 ---
 # qou-bstl
 title: Open beans whose work has already landed — measured, and it cost this session three times
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-12-23T17:14:59Z
+updated_at: 2026-12-23T17:27:35Z
 parent: qou-5vkl
 ---
 
@@ -382,3 +382,10 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 ## 2026-12-23 claim (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 
 Claimed 17:15Z for the stabilization drain (owner: "Try all that you can").
+
+
+## 2026-12-23 sweep of the qou-5vkl tree (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW, for qou-bstl)
+Measured on origin/main 25f7442672 with the beans mount of 17:15Z. The tree holds 650 beans: 116 open (61 todo, 49 in-progress, 6 draft), of which 16 are epics.
+1. bun cat-harness-tools/scripts/beans-landed.ts --all --days 120 (shallow clone, 4,558 merges seen): 27 open beans corpus-wide are named by a merged PR title. Three are in this tree: qou-6irj, qou-vn63, qou-s12u. All three are still partly open by their own bodies (s12u: stop creating the folio-assistant/ link; 6irj/vn63: witnesses whose values move on re-run, waiting on owner acceptance).
+2. GitHub search for each of the 100 non-epic open beans' ids in merged PRs: 16 are named by a PR merged after the bean's last update (list: /mnt/project-files/milestone-drain-2026-12-22/round5/lane3-bookkeeping/bstl-merged-pr-search.jsonl). I read each one against the bean's own remaining items: qou-1bug, qou-1qsw, qou-26f2, qou-5glq, qou-9f1c, qou-agvb, qou-akdup, qou-gjkv, qou-k54t, qou-nuw5, qou-po7i, qou-pt02, qou-rlqb and qou-vewd each still have a stated remainder after those PRs. qou-hd05 is unclear (note appended). One hit is an id that does not resolve (dgpd).
+Result: no bean in the tree is closed, because none has all of its work landed. Notes were appended to qou-akdup and qou-hd05 (qou-1bug had the same re-measure from the lane 1 thread at 17:15Z). The finding that this bean records still stands as a method, so it stays open.
