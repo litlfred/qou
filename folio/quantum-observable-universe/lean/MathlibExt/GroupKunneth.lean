@@ -198,4 +198,53 @@ theorem kunneth_naturality (f : G →* G') (g : H →* H') (n : ℕ)
       HomologicalComplex.homologyMap (chainsMap (f.prodMap g) (trivialMap k (f.prodMap g))) n).hom _)
   rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp, Φ_naturality]
 
+/-! ## The cross product of two classes -/
+
+variable (k) in
+/-- **The cross product** `H_p(G; k) ⊗ H_q(H; k) → H_{p + q}(G × H; k)`. -/
+noncomputable def cross {p q n : ℕ} (h : p + q = n) :
+    groupHomology (Rep.trivial k G k) p ⊗[k] groupHomology (Rep.trivial k H k) q →ₗ[k]
+      groupHomology (Rep.trivial k (G × H) k) n :=
+  (HomologicalComplex.homologyMap (Φ k G H) n).hom ∘ₗ ChainTensor.cross h ∘ₗ
+    TensorProduct.map (HomologicalComplex.homologyMap (nerveIso k G).inv p).hom
+      (HomologicalComplex.homologyMap (nerveIso k H).inv q).hom
+
+/-- The Künneth map is the sum of the cross products. -/
+theorem kunneth_apply (n : ℕ) (x : ∀ pq : ChainTensor.Pair n,
+    groupHomology (Rep.trivial k G k) pq.1.1 ⊗[k] groupHomology (Rep.trivial k H k) pq.1.2) :
+    kunneth k G H n x = ∑ pq : ChainTensor.Pair n, cross k (ChainTensor.sum_eq pq) (x pq) := by
+  simp only [kunneth, ChainTensor.kunneth, LinearMap.comp_apply]
+  erw [LinearMap.sum_apply, map_sum]
+  rfl
+
+theorem map_tensor_map {A B C D E F : ModuleCat.{u} k} (a : A ⟶ B) (b : B ⟶ C) (c : D ⟶ E)
+    (d : E ⟶ F) (t : A ⊗[k] D) :
+    TensorProduct.map b.hom d.hom (TensorProduct.map a.hom c.hom t) =
+      TensorProduct.map (a ≫ b).hom (c ≫ d).hom t := by
+  rw [ModuleCat.hom_comp, ModuleCat.hom_comp, TensorProduct.map_comp, LinearMap.comp_apply]
+
+/-- **Naturality of the cross product** in both groups. -/
+theorem cross_naturality (f : G →* G') (g : H →* H') {p q n : ℕ} (h : p + q = n)
+    (t : groupHomology (Rep.trivial k G k) p ⊗[k] groupHomology (Rep.trivial k H k) q) :
+    cross k h (TensorProduct.map (map f (trivialMap k f) p).hom (map g (trivialMap k g) q).hom t) =
+      map (f.prodMap g) (trivialMap k (f.prodMap g)) n (cross k h t) := by
+  change (HomologicalComplex.homologyMap (Φ k G' H') n).hom (ChainTensor.cross h
+      (TensorProduct.map (HomologicalComplex.homologyMap (nerveIso k G').inv p).hom
+        (HomologicalComplex.homologyMap (nerveIso k H').inv q).hom
+        (TensorProduct.map (HomologicalComplex.homologyMap (chainsMap f (trivialMap k f)) p).hom
+          (HomologicalComplex.homologyMap (chainsMap g (trivialMap k g)) q).hom t))) =
+    (map (f.prodMap g) (trivialMap k (f.prodMap g)) n).hom
+      ((HomologicalComplex.homologyMap (Φ k G H) n).hom (ChainTensor.cross h
+        (TensorProduct.map (HomologicalComplex.homologyMap (nerveIso k G).inv p).hom
+          (HomologicalComplex.homologyMap (nerveIso k H).inv q).hom t)))
+  rw [map_tensor_map, ← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp,
+    nerveIso_inv_naturality, nerveIso_inv_naturality, HomologicalComplex.homologyMap_comp,
+    HomologicalComplex.homologyMap_comp, ← map_tensor_map, ChainTensor.cross_naturality]
+  change ((HomologicalComplex.homologyMap ((SSet.EZ.tensorChains k).map
+      ((nmap f, nmap g) : (N G, N H) ⟶ (N G', N H'))) n ≫
+      HomologicalComplex.homologyMap (Φ k G' H') n).hom _) =
+    ((HomologicalComplex.homologyMap (Φ k G H) n ≫
+      HomologicalComplex.homologyMap (chainsMap (f.prodMap g) (trivialMap k (f.prodMap g))) n).hom _)
+  rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp, Φ_naturality]
+
 end groupHomology
