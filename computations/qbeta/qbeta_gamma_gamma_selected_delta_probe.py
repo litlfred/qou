@@ -72,7 +72,6 @@ from codata_2022_source import (  # noqa: E402
 )
 
 set_compute_dps(60)
-mp.mp.dps = 60
 
 _ORD = os.path.join(ROOT, "computations", "qbeta",
                     "qbeta_option_e_order_dof_range_probe.py")

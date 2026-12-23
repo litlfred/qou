@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-10T13:07:32.973912+00:00",
-  "commitSha": "76bb7f47850dc6f559a347a7a049e5b9921b5bd2",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:37:56.251632+00:00",
+  "commitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
   "assertions": [
     {
       "name": "chain_structure_invariant_under_substitution",
@@ -71,15 +71,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "worst |Delta| = 1.5193264e-46 at 50 dps"
+      "source": "worst |Delta| = 1.5193169e-46 at 50 dps"
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 38,
   "computation": "qbeta-chi-block-symbolic-closure",
   "scriptFile": "qbeta_chi_block_symbolic_closure_probe.py",
-  "scriptHash": "ffa5694222f9",
-  "scriptCommitSha": "aa914b606a6de5e4f447e3746adaa687a9f608c6",
+  "scriptHash": "db6d817dda81",
+  "scriptCommitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -87,11 +87,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
