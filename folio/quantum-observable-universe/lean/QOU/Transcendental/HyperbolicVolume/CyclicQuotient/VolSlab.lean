@@ -27,7 +27,8 @@ theorem vol_slab {A : Set ℂ} (hA : MeasurableSet A) (hA' : volume A = ⊤) {a 
     · rintro ⟨p, hp, rfl⟩; exact hp
     · rintro ⟨h2, h3⟩; exact ⟨⟨x.1, x.2, ha.trans_le h3.1⟩, ⟨h2, h3⟩, rfl⟩
   have hm : MeasurableSet (A ×ˢ Ico a b) := hA.prod measurableSet_Ico
-  rw [H3.vol, H3.measurableEmbedding_coords.comap_apply, h1, H3.coordVol, withDensity_apply _ hm, ← top_le_iff]
+  rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply,
+    h1, H3.coordVol, withDensity_apply _ hm, ← top_le_iff]
   calc (⊤ : ENNReal) = ENNReal.ofReal ((b ^ 3)⁻¹) * (volume.prod volume) (A ×ˢ Ico a b) := by
         rw [Measure.prod_prod, hA', Real.volume_Ico, ENNReal.top_mul, ENNReal.mul_top]
         · exact (ENNReal.ofReal_pos.2 (by positivity)).ne'

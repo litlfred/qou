@@ -39,7 +39,7 @@ lemma Clean.insert {e : (Fin 3 → ℝ) × (Fin 3 → ℝ)}
   · exact h' f hf
 
 /-- The triangle is not degenerate, or `x` is a point inside of the edge. -/
-def Sharp (a b x : Fin 3 → ℝ) : Prop := Frame a b x ∨ x ∈ openSegment ℝ a b
+def Sharp (a b x : Fin 3 → ℝ) : Prop := Frame ℝ a b x ∨ x ∈ openSegment ℝ a b
 
 lemma mid_ne {a b : Fin 3 → ℝ} (h : a ≠ b) : ∃ z ∈ segment ℝ a b, z ≠ a ∧ z ≠ b := by
   refine ⟨(1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b, ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, rfl⟩,
@@ -303,7 +303,7 @@ lemma Mir.isDelta (h : Mir L K) (h' : Mir L' K') (hd : IsDelta L L' a b x) :
 /-- **The mirror image of an isotopy.** -/
 theorem Mir.good (h : Mir L K) (h' : Mir L' K') (hg : GoodEquiv L L') : GoodEquiv K K' := by
   obtain ⟨h1, h2, e⟩ := hg
-  have key : ∀ A B : ClosedBraidLink, Relation.EqvGen (fun B B' => GoodStep B.1 B'.1) A B →
+  have key : ∀ A B : ClosedBraidLink ℝ, Relation.EqvGen (fun B B' => GoodStep B.1 B'.1) A B →
       ∀ K K', Mir A.1 K → Mir B.1 K' → GoodEquiv K K' := by
     intro A B hAB
     induction hAB with
