@@ -386,7 +386,7 @@ lemma divmod_of_eq {i q r M : ℕ} (h : i = q * M + r) (hr : r < M) : i / M = q 
 /-- **The path left after the run lies in the four sets.** -/
 lemma path_subsetW {T R : ℕ}
     (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5)) :
-    pathCarrier (((lN w b).rotate R).take (T + 6)) ⊆ WS w b := by
+    pathCarrier ℝ (((lN w b).rotate R).take (T + 6)) ⊆ WS w b := by
   have hP := two_le_period w b
   intro z hz
   have hz' := Polygon.pathCarrier_rotate_take ((B1 w b).comp (B1 w b).perm nLo) R (T + 6) hz
@@ -438,7 +438,7 @@ lemma path_subsetW {T R : ℕ}
 
 lemma path_subset {T R : ℕ}
     (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5)) :
-    pathCarrier (((lN w b).rotate R).take (T + 6)) ⊆ fS w b :=
+    pathCarrier ℝ (((lN w b).rotate R).take (T + 6)) ⊆ fS w b :=
   (path_subsetW w b hT hR).trans (WS_subset_fS w b)
 
 /-- **The fan.** The lifted closure reaches the component through the crossing with the arc of
@@ -447,7 +447,7 @@ of the arc of `Q`. -/
 theorem reaches_fan {T R : ℕ}
     (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5))
     (hRl5 : R + 5 = (lN w b).length) :
-    (LS w b).Reaches (mS w b) (Polygon.ofList ((lN w b)[R] :: (((lN w b).drop (R + 1) ++
+    (LS w b).Reaches (mS w b) (Polygon.ofList ℝ ((lN w b)[R] :: (((lN w b).drop (R + 1) ++
       (lN w b).take T) ++ [(lN w b)[T]'(by omega)]))
       (by simp only [List.length_cons, List.length_append, List.length_drop, List.length_take, List.length_singleton]; omega)) := by
   have hP := two_le_period w b
@@ -457,7 +457,7 @@ theorem reaches_fan {T R : ℕ}
   have hlen := lN_length w b
   -- re-index the component to start at the pass of `nLo`
   obtain ⟨s0, -, hs0⟩ := (mS_spec w b).exists_pow_eq'
-  have hm0 : (LS w b).comp (mS w b) = Polygon.ofList
+  have hm0 : (LS w b).comp (mS w b) = Polygon.ofList ℝ
       (List.ofFn ((B1 w b).verts (B1 w b).perm (repOf (B1 w b).perm (mS w b)))) (by simp) :=
     polyOf_eq_ofList _
   have r1 := (reaches_rotate (LS w b) (mS w b) _ _ hm0 (s0 * (KS w b + 5))).congr
@@ -805,7 +805,7 @@ edge from there to the start of the arc of `N`. -/
 theorem reaches_cut {T R : ℕ}
     (hT : T = (period (B1 w b).perm nLo - 2) * (KS w b + 5) + KS w b) (hR : R = T + (KS w b + 5))
     (hRl5 : R + 5 = (lN w b).length) :
-    (LS w b).Reaches (mS w b) (Polygon.ofList ((lN w b)[R] :: (((lN w b).drop (R + 1) ++
+    (LS w b).Reaches (mS w b) (Polygon.ofList ℝ ((lN w b)[R] :: (((lN w b).drop (R + 1) ++
       (lN w b).take (T - 2)) ++ [(lN w b)[T - 2]'(by omega),
         midS ((lN w b)[T - 2]'(by omega)) ((lN w b)[R]'(by omega))]))
       (by simp only [List.length_cons, List.length_append, List.length_drop, List.length_take,
@@ -846,7 +846,7 @@ theorem reaches_cut {T R : ℕ}
     have := congrArg List.length h
     simp only [t', List.length_append, List.length_drop, List.length_nil] at this; omega
   -- the path after the fan lies in the pieces
-  have hfan : pathCarrier (x :: (((lN w b).drop (R + 1) ++ (lN w b).take T) ++ [c])) ⊆ WS w b := by
+  have hfan : pathCarrier ℝ (x :: (((lN w b).drop (R + 1) ++ (lN w b).take T) ++ [c])) ⊆ WS w b := by
     have hl : ((lN w b).drop (R + 1) ++ (lN w b).take T).length = T + 4 := by
       simp only [List.length_append, List.length_drop, List.length_take]
       omega
@@ -856,7 +856,7 @@ theorem reaches_cut {T R : ℕ}
   have r0 := (reaches_fan w b hT hR hRl5).congr e0
   refine r0.trans' fun L1 m1 h1 e1 => ?_
   -- drop the start of the arc of `Q`
-  have hT1 : convexHull ℝ {y1, x, c} ∩ (pathCarrier (x :: ((t' ++ [y2]) ++ [y1, c])) ∪
+  have hT1 : convexHull ℝ {y1, x, c} ∩ (pathCarrier ℝ (x :: ((t' ++ [y2]) ++ [y1, c])) ∪
       L1.rest m1) ⊆ segment ℝ y1 c ∪ segment ℝ c x := by
     have := tri1_subset w b (union_subset hfan (e1 ▸ rest_subsetW w b))
     rwa [← hy1, ← hx, ← hc] at this
@@ -864,13 +864,14 @@ theorem reaches_cut {T R : ℕ}
     (show x :: ((t' ++ [y2]) ++ [y1]) = x :: (t' ++ [y2, y1]) by simp)
   refine r1.trans' fun L2 m2 h2 e2 => ?_
   -- drop vertex `2L + 1` of `Q`
-  have hsub : pathCarrier (x :: (t' ++ [y2, y1])) ⊆ pathCarrier (x :: ((t' ++ [y2]) ++ [y1, c])) := by
-    have e := pathCarrier_append_cons (x :: (t' ++ [y2])) [c] y1
+  have hsub : pathCarrier ℝ (x :: (t' ++ [y2, y1])) ⊆
+      pathCarrier ℝ (x :: ((t' ++ [y2]) ++ [y1, c])) := by
+    have e := pathCarrier_append_cons (𝕜 := ℝ) (x :: (t' ++ [y2])) [c] y1
     have l1 : x :: ((t' ++ [y2]) ++ [y1, c]) = (x :: (t' ++ [y2])) ++ y1 :: [c] := by simp
     have l2 : x :: (t' ++ [y2, y1]) = (x :: (t' ++ [y2])) ++ [y1] := by simp
     rw [l1, l2, e]
     exact subset_union_left
-  have hT2' : convexHull ℝ {y2, x, y1} ∩ (pathCarrier (x :: (t' ++ [y2, y1])) ∪ L2.rest m2) ⊆
+  have hT2' : convexHull ℝ {y2, x, y1} ∩ (pathCarrier ℝ (x :: (t' ++ [y2, y1])) ∪ L2.rest m2) ⊆
       segment ℝ y2 y1 ∪ segment ℝ y1 x := by
     have := tri2_subset w b (union_subset (hsub.trans hfan) ((e2.trans e1) ▸ rest_subsetW w b))
     rwa [← hy1, ← hx, ← hy2] at this
