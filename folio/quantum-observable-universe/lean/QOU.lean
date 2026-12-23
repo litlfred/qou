@@ -1719,6 +1719,7 @@ import QOU.Core.TwoBridgeEdgeCount
 import QOU.Core.TwoBridgeEdgeGlue
 import QOU.Core.TwoBridgeEdges
 import QOU.Core.TwoBridgeSegments
+import QOU.Core.TwoBridgeGluingEquations
 import QOU.Core.TwoBridgeTable
 import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TwoRoutesProtonMassAlgebra
