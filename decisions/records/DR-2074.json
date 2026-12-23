@@ -55,7 +55,7 @@
       "note": "from owner-rulings.md line 1880"
     }
   ],
-  "summary": "Add the coloured Jones polynomial of every twist knot (Masbaum 2003, Theorem 5.1), proved from the diagram over any commutative ring, with its text in the mass-habiro-plancherel chapter, and merge when the checks pass",
+  "summary": "Add the coloured Jones polynomial of every twist knot, proved over any commutative ring",
   "createdAt": "2026-12-23",
   "priority": "medium",
   "origin": "human",
