@@ -4,4 +4,4 @@ $$
   bac = 0 \qquad \text{for all } b, c \in A \text{ not both } 1.
 $$
 
-The algebra $A$ is :defterm[without quasi-zeros]{#no-quasi-zeros} if no such element exists. Assume that $R$ has no quasi-zeros. This ensures that leading-term decompositions are well-defined and the division algorithm terminates correctly. It guarantees that $R$-linear hom-spaces have no phantom morphisms annihilated by all compositions, making the :refterm[Frobenius pairing]{#frobenius-pairing} non-degenerate.
+The algebra $A$ is :defterm[without quasi-zeros]{#no-quasi-zeros} if no nonzero such element exists. The only ring with $1$ that has a quasi-zero is the field with two elements.
