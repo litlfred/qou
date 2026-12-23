@@ -3545,6 +3545,7 @@ import QOU.BraidsAndKnots.GenBraid.MarkovHard
 import QOU.BraidsAndKnots.GenBraid.LinkTypes
 import QOU.BraidsAndKnots.GenBraid.SkeinBackward
 import QOU.BraidsAndKnots.GenBraid.SkeinForward
+import QOU.BraidsAndKnots.GenBraid.SkeinModule
 import QOU.BraidsAndKnots.GenBraid.Linear
 import QOU.BraidsAndKnots.GenBraid.Subdivide
 import QOU.BraidsAndKnots.GenBraid.Slab
