@@ -116,14 +116,15 @@ theorem expand_traceless (X : Matrix (Fin 3) (Fin 3) K) (htr : trace X = 0) :
     (f := fun (e : Fin 8) (b : Fin 3) => X a b * (gellMann i r e b a * gellMann i r e c d'))]
   simp_rw [← Finset.mul_sum, fierz i r hi h2 hr]
   have e2 := Ring.mul_inverse_cancel (2 : K) h2
-  have e3 : 3 * Ring.inverse (3 : K) = 1 :=
-    Ring.mul_inverse_cancel _ (isUnit_of_mul_eq_one _ _ hr)
   generalize Ring.inverse (2 : K) = h at e2 ⊢
-  generalize Ring.inverse (3 : K) = t at e3 ⊢
-  have hu : IsUnit (3 : K) := isUnit_of_mul_eq_one _ _ hr
+  generalize Ring.inverse (3 : K) = t
   have htr' : X 0 0 + X 1 1 + X 2 2 = 0 := by simpa [trace, Fin.sum_univ_three] using htr
   fin_cases c <;> fin_cases d' <;> simp [Fin.sum_univ_three] <;>
-    refine hu.mul_left_cancel ?_ <;> grind
+    first
+    | linear_combination (2 * h * t) * htr' - X 0 0 * e2
+    | linear_combination (2 * h * t) * htr' - X 1 1 * e2
+    | linear_combination (2 * h * t) * htr' - X 2 2 * e2
+    | rw [mul_left_comm, e2, mul_one]
 
 /-- **Commutator expansion** `[T^a, T^b] = i Σ_e f^{abe} T^e`. -/
 theorem comm_gellMann_expand (a b : Fin 8) :
