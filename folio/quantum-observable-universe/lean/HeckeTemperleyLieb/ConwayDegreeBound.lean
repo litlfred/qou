@@ -200,11 +200,11 @@ noncomputable def conwayTrace :
 /-! ## The degree bound -/
 
 /-- A signed braid word on `m + 1` strands, as a braid. -/
-def wordBraid {m : ℕ} (ω : List (Fin m × Bool)) : Braid m :=
+def signedWordBraid {m : ℕ} (ω : List (Fin m × Bool)) : Braid m :=
   (ω.map fun l => if l.2 then σ l.1 else (σ l.1)⁻¹).prod
 
 theorem ofLim_heckeRep_word {m : ℕ} (ω : List (Fin m × Bool)) :
-    ofLimₐ K q qi m (heckeRep q qi hqi m (wordBraid ω))
+    ofLimₐ K q qi m (heckeRep q qi hqi m (signedWordBraid ω))
       = wordElem (limTower q qi hqi) (ω.map fun l => ((l.1 : ℕ), l.2)) := by
   have hl : ∀ l : Fin m × Bool,
       ofLimₐ K q qi m (heckeRep q qi hqi m (if l.2 then σ l.1 else (σ l.1)⁻¹))
@@ -224,14 +224,14 @@ theorem ofLim_heckeRep_word {m : ℕ} (ω : List (Fin m × Bool)) :
       rfl
   have hfold : ∀ (ω : List (Fin m × Bool)) (x : HeckeLim K q qi),
       (ω.map fun l => ((l.1 : ℕ), l.2)).foldl (fun x l => x * letter (limTower q qi hqi) l) x
-        = x * ofLimₐ K q qi m (heckeRep q qi hqi m (wordBraid ω)) := by
+        = x * ofLimₐ K q qi m (heckeRep q qi hqi m (signedWordBraid ω)) := by
     intro ω
     induction ω with
-    | nil => intro x; simp [wordBraid]
+    | nil => intro x; simp [signedWordBraid]
     | cons l ω ih =>
       intro x
-      have hc : wordBraid (l :: ω) = (if l.2 then σ l.1 else (σ l.1)⁻¹) * wordBraid ω := by
-        simp [wordBraid]
+      have hc : signedWordBraid (l :: ω) = (if l.2 then σ l.1 else (σ l.1)⁻¹) * signedWordBraid ω := by
+        simp [signedWordBraid]
       rw [List.map_cons, List.foldl_cons, ih, hc, _root_.map_mul, Units.val_mul, map_mul, hl,
         mul_assoc]
   rw [wordElem, hfold, one_mul]
@@ -241,15 +241,15 @@ Conway polynomial of the closure has `z`-degree at most `k − m`, that is `1 �
 `m + 1` discs and `k` bands. `F` is any filtration of the ring by `z`-degree. -/
 theorem conway_word_mem (F : ZFiltration K) (hz : q - qi ∈ F.D 1) {m : ℕ}
     (ω : List (Fin m × Bool)) :
-    conwayClosure q qi hqi (close ⟨m, wordBraid ω⟩) ∈ F.D (ω.length - m) := by
+    conwayClosure q qi hqi (close ⟨m, signedWordBraid ω⟩) ∈ F.D (ω.length - m) := by
   have h := trace_word_mem (F := F) (conwayTrace q qi hqi) hz F.one_mem (F.zero_mem _)
     (m := m) (ω.map fun l => ((l.1 : ℕ), l.2)) (by
       intro l hl
       obtain ⟨l', _, rfl⟩ := List.mem_map.1 hl
       exact l'.1.2)
   rw [← ofLim_heckeRep_word, List.length_map] at h
-  have e : (conwayTrace q qi hqi).G m (ofLimₐ K q qi m (heckeRep q qi hqi m (wordBraid ω)))
-      = conwayClosure q qi hqi (close ⟨m, wordBraid ω⟩) := by
+  have e : (conwayTrace q qi hqi).G m (ofLimₐ K q qi m (heckeRep q qi hqi m (signedWordBraid ω)))
+      = conwayClosure q qi hqi (close ⟨m, signedWordBraid ω⟩) := by
     show (ptrLim q qi _).coeff m = _
     rw [ptrLim_ofLim]; rfl
   rwa [e] at h
@@ -291,7 +291,7 @@ noncomputable def conwayLaurent : BraidClosure → S[T;T⁻¹] :=
 /-- **The width of the Conway polynomial.** For a word with `k` letters on `m + 1` strands, every
 exponent of `q` in the Conway polynomial of the closure lies in `[−(k − m), k − m]`. -/
 theorem conway_window {m : ℕ} (ω : List (Fin m × Bool)) (i : ℤ)
-    (h : conwayLaurent S (close ⟨m, wordBraid ω⟩) i ≠ 0) :
+    (h : conwayLaurent S (close ⟨m, signedWordBraid ω⟩) i ≠ 0) :
     -((ω.length : ℤ) - m) ≤ i ∧ i ≤ (ω.length : ℤ) - m := by
   refine conway_word_mem (T 1 : S[T;T⁻¹]) (T (-1)) (T_mul_T_neg S) (windowFiltration S) ?_ ω i h
   intro i hi
@@ -301,13 +301,13 @@ theorem conway_window {m : ℕ} (ω : List (Fin m × Bool)) (i : ℤ)
 
 /-- **The bound holds for every braid presentation of the link.** -/
 theorem conway_window_of_closure (c : BraidClosure) {m : ℕ} (ω : List (Fin m × Bool))
-    (hc : close ⟨m, wordBraid ω⟩ = c) (i : ℤ) (h : conwayLaurent S c i ≠ 0) :
+    (hc : close ⟨m, signedWordBraid ω⟩ = c) (i : ℤ) (h : conwayLaurent S c i ≠ 0) :
     -((ω.length : ℤ) - m) ≤ i ∧ i ≤ (ω.length : ℤ) - m := by
   subst hc; exact conway_window S ω i h
 
 /-- A word with fewer than `m` letters on `m + 1` strands has zero Conway polynomial. -/
 theorem conway_eq_zero_of_short {m : ℕ} (ω : List (Fin m × Bool)) (hω : ω.length < m) :
-    conwayLaurent S (close ⟨m, wordBraid ω⟩) = 0 := by
+    conwayLaurent S (close ⟨m, signedWordBraid ω⟩) = 0 := by
   ext i
   by_contra h
   have := conway_window S ω i h
