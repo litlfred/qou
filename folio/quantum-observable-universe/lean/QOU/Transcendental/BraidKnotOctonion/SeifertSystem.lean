@@ -253,7 +253,7 @@ theorem genus_bound_algebraic {g : ℕ} (S : SeifertSystem (2 * g))
       (seifertAlex S.seifertMatrix).natTrailingDegree = 0 ∧
       (seifertAlex S.seifertMatrix).leadingCoeff = S.seifertMatrix.det ∧
       (seifertAlex S.seifertMatrix).trailingCoeff = S.seifertMatrix.det) :=
-  seifert_genus_bound_algebraic g S.seifertMatrix hJ
+  seifert_genus_bound_algebraic g S.seifertMatrix (by rcases hJ with h | h <;> rw [h] <;> decide)
 
 end SeifertSystem
 
