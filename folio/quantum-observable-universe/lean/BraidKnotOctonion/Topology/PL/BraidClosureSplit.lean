@@ -154,14 +154,11 @@ theorem sideHeight_ne_zero (h : ∀ c ∈ w, c.gen ≠ j) {x : Fin 3 → ℝ} (h
 /-- Every strand lies in the same cycle as a strand whose starting point is on the closure. -/
 theorem exists_start_mem (p : Fin n) :
     ∃ q, (endPerm w).SameCycle p q ∧ pt w q 0 0 ∈ (closureLink w).carrier := by
-  classical
-  obtain ⟨q, hq, hmin⟩ := Finset.exists_min_image (Finset.univ.filter ((endPerm w).SameCycle p)) id
-    ⟨p, by simpa using Equiv.Perm.SameCycle.refl _ _⟩
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and, id] at hq hmin
+  obtain ⟨q, hq, hmin⟩ := wellFounded_lt.has_min {s | (endPerm w).SameCycle p s} ⟨p, Equiv.Perm.SameCycle.refl _ _⟩
   refine ⟨q, hq, ?_⟩
   have hr : q ∈ reps w := by
     simp only [reps, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact fun s hs => hmin s (hq.trans hs)
+    exact fun s hs => not_lt.1 (hmin s (hq.trans hs))
   obtain ⟨a, ha⟩ : q ∈ range ((reps w).orderEmbOfFin rfl) := by
     rw [Finset.range_orderEmbOfFin]; exact hr
   refine mem_iUnion.2 ⟨a, mem_iUnion.2 ⟨⟨0, Nat.succ_pos _⟩, ?_⟩⟩

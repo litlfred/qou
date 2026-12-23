@@ -570,6 +570,7 @@ import QOU.Transcendental.HyperbolicVolume.Unknot.IsUnknotNotHyperbolic
 import QOU.Transcendental.HyperbolicVolume.Unknot.NotHyperbolicOfSplit
 import QOU.Transcendental.HyperbolicVolume.Unknot
 import QOU.BraidsAndKnots.ConnectedSum.EachGeneratorOnce
+import QOU.BraidsAndKnots.ConnectedSum.OneCrossingUnlink
 import BraidKnotOctonion.Topology.PL.BraidClosureSplit
 import QOU.Transcendental.MathlibExt.SphereChart.DenPos
 import QOU.Transcendental.MathlibExt.SphereChart.CoordSq
