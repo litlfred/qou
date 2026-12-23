@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wz34",
+  "dcterms:title": "Wenzl 1988, Proposition 3.3(a), Lemma 3.4 and the weights of Theorem 3.6(a) over commutative rings",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-23T21:20:00Z",
+  "dcterms:modified": "2026-12-23T21:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wz34--wenzl-1988-markov-weights.md"
+  },
+  "dcterms:description": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nWhat main already has: `ocneanuWeight`, its corner identity over a ring (`ocneanuWeight_markov_corner_ring`), and uniqueness of the Markov trace at every z over a field.\n\n## Done when\n- [ ] Proposition 3.3(a): a trace is a Markov trace with tr(e_n) = eta if and only if its weights satisfy the sum over the extensions of each tableau.\n- [ ] Lemma 3.4 for the two-parameter weights s(a, b, q), with its claim id.\n- [ ] Theorem 3.6(a), first statement: a trace is Markov with parameter eta if and only if its weights are s(eta, q).\n- [ ] The positivity statements of Theorem 3.6 and the root-of-unity case are proved or listed as open here."
+}

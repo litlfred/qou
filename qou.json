@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/58b9cfab9dc6d162419d679d52a4044913d70d08",
-  "sourceCommitSha": "58b9cfab9dc6d162419d679d52a4044913d70d08",
-  "sourceTree": "ad3f9e4196fd21254f7133aec0d822b4a7654564",
-  "sourceCommitAt": "2026-12-23T14:07:25-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/eb95b7524054456ad5c638e127b8e890c63b27d6",
+  "sourceCommitSha": "eb95b7524054456ad5c638e127b8e890c63b27d6",
+  "sourceTree": "abfa819c725337193219248dc0b7845d0cec0d97",
+  "sourceCommitAt": "2026-12-23T15:06:54-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -48455,7 +48455,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 42882,
+      "fileCount": 43096,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -48634,7 +48634,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 1979,
+      "fileCount": 1981,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
@@ -48843,7 +48843,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 19363,
+      "fileCount": 19577,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

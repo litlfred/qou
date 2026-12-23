@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-kl89",
   "dcterms:title": "Kirillov, Dilogarithm identities: prove Lemmas 8 and 9",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-23T19:00:00Z",
-  "dcterms:modified": "2026-12-23T19:00:00Z",
+  "dcterms:modified": "2026-12-23T20:42:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kl89--kirillov-dilogarithm-lemmas-8-and-9.md"
   },
-  "dcterms:description": "Rows `arxiv-hep-th-9408113v2#lemma:8` and `#lemma:9` of cited-120-unstated.tsv. Lemma 9 over any commutative ring where every 1 - q^n is a unit; Lemma 8 over a Q-algebra, because its logarithm series has coefficients 1/n.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Done when\n- [ ] Both lemmas are theorems with no sorry, tagged, and the audit reports them as proved."
+  "dcterms:description": "Rows `arxiv-hep-th-9408113v2#lemma:8` and `#lemma:9` of cited-120-unstated.tsv. Lemma 9 over any commutative ring where every 1 - q^n is a unit; Lemma 8 over a Q-algebra, because its logarithm series has coefficients 1/n.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Done when\n- [x] Both lemmas are theorems with no sorry, tagged, and the audit reports them as proved.\n\n## Closed 2026-12-23\n\nPR #18500 merged into main as 4002648c82 at 20:31 UTC. hep-th/9408113: Lemmas 8 and 9 (`MathlibExt/QuantumDilogLemmas.lean`). On main 7abd37c7ec the cited-result audit reports these claims as proved. The theorems use only the axioms propext, Classical.choice and Quot.sound."
 }

@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-bw35",
   "dcterms:title": "Barrett-Westbury, Spherical categories: prove Example 3.5, the Borel Hopf algebra whose two traces differ",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-23T19:00:00Z",
-  "dcterms:modified": "2026-12-23T19:00:00Z",
+  "dcterms:modified": "2026-12-23T20:42:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bw35--barrett-westbury-example-3-5-borel.md"
   },
-  "dcterms:description": "Row `arxiv-hep-th-9310164v2#example:3.5` of cited-120-unstated.tsv. Over a commutative ring F, with s a root of the cyclotomic polynomial of index 2r, and 4r nonzero in F for the failure of the trace condition.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Done when\n- [ ] The Hopf algebra, the four conditions on w = K^2 and the failure of the trace condition are proved with no sorry, tagged, and the audit reports the row as proved."
+  "dcterms:description": "Row `arxiv-hep-th-9310164v2#example:3.5` of cited-120-unstated.tsv. Over a commutative ring F, with s a root of the cyclotomic polynomial of index 2r, and 4r nonzero in F for the failure of the trace condition.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Done when\n- [x] The Hopf algebra, the four conditions on w = K^2 and the failure of the trace condition are proved with no sorry, tagged, and the audit reports the row as proved.\n\n## Closed 2026-12-23\n\nPR #18500 merged into main as 4002648c82 at 20:31 UTC. hep-th/9310164: Example 3.5 (`BraidKnotOctonion/BarrettWestburyBorel.lean`). On main 7abd37c7ec the cited-result audit reports these claims as proved. The theorems use only the axioms propext, Classical.choice and Quot.sound."
 }

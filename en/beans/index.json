@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1658,
+      "count": 1649,
       "unit": "open beans"
     }
   },
@@ -12747,7 +12747,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T06:45:00Z",
-      "updatedAt": "2026-12-23T15:10:30Z",
+      "updatedAt": "2026-12-23T21:20:25Z",
       "preview": "library/arxiv-2411.03801v2#theorem:1.1 (lean_status doc-cited-in-lean-unlinked-claim). GY prove\ntau(T_D) = +-omega(D) (their Thm 4.1) for an open diagram D of a hyperbolic 2-bridge knot with twist\nregions, and combine it with Ohtsuki-Takata 2015 Thm 1.1 (omega^2(D) = +-T(K)/(2 sqrt(-1)), T the\nadjoint twisted Reidemeister torsion; folio/references/ohtsuki-takata-2015.json). Both are needed,\nso not",
       "file": "beans/defs/qou-1lt2--prove-1-loop-equals-torsion-for-two-bridge-knots.md",
       "page": "qou-1lt2/"
@@ -15180,7 +15180,7 @@
     {
       "id": "qou-2pdh",
       "title": "Prove cited result s0273-0979-1985-15304-2#corollary:24 (no reference key) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
@@ -29618,14 +29618,14 @@
     {
       "id": "qou-80x0",
       "title": "S1: stopping depth L(n) — exact generic L(4), L(5); Lean lower bound abstract + model checks",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-y2o9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T15:36:29Z",
-      "updatedAt": "2026-12-15T13:47:15Z",
+      "updatedAt": "2026-12-23T20:55:52Z",
       "preview": "2026-11-25: done in PR #9430 (audit §14); see table sent to coordinator.\n\n\nHANDOVER 2026-11-25 (session_01EucfRopy82qV7K5FpozNB9).\nDONE: L(3)=2 proved in the concrete model (PhotonStoppingDepthThree, HeckeH3Model). L(4)=4 exact for all q; L(5)=6 exact at two q (modular rank, photon_stopping_depth_probe.py). Abstract lower bound ceil(N/2) <= L(n) and staircase count sum ceil(r/2) = floor(n^2/4) pro",
       "file": "beans/defs/qou-80x0--s1-stopping-depth-ln-exact-generic-l4-l5-lean-lowe.md",
       "page": "qou-80x0/"
@@ -38254,14 +38254,14 @@
     {
       "id": "qou-ar3f",
       "title": "Faithfulness of the Artin representation B_n -> Aut(F_n)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T00:30:00Z",
-      "updatedAt": "2026-12-23T13:51:32Z",
+      "updatedAt": "2026-12-23T20:55:52Z",
       "preview": "Needed by the drum thread (Borromean 8G result, identifying the closure of (s1 s2^-1)^3).\nQueued after qou-ar3n by the thread \"Prove the Wulff stiffness limit\".\n\n2026-12-23: claimed by the thread \"Prove the Wulff stiffness limit\" (session_01Qmmkt8B5tfg6onU4LmB8aA).\nRoute (Birman 1974, Thm 1.9 / Artin combing): U_n = <A_{i,n}> is normal in P_n, P_n = U_n P_{n-1},\nU_n acts freely on the last generat",
       "file": "beans/defs/qou-ar3f--faithfulness-of-artin-representation.md",
       "page": "qou-ar3f/"
@@ -41524,14 +41524,14 @@
     {
       "id": "qou-blv1",
       "title": "Blitvic 2012: prove Theorems 1 and 3 (non-commutative central limit theorems); link the growth series of the lattice A_n",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T19:25:00Z",
-      "updatedAt": "2026-12-23T19:25:00Z",
+      "updatedAt": "2026-12-23T20:42:00Z",
       "preview": "Rows `arxiv-1205.4003v1#theorem:1`, `#theorem:3` and `arxiv-0809.5123v1#theorem:13` of cited-120-unstated.tsv.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Plan\n1. Theorem 2 is on main. Its algebra and counting steps give Theorem 3 (deterministic coefficients) and Theorem 1 (random signs).\n2. Theorem 13 of arXiv:",
       "file": "beans/defs/qou-blv1--blitvic-theorems-1-and-3-lattice-an-link.md",
       "page": "qou-blv1/"
@@ -42469,15 +42469,15 @@
     {
       "id": "qou-bw35",
       "title": "Barrett-Westbury, Spherical categories: prove Example 3.5, the Borel Hopf algebra whose two traces differ",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T19:00:00Z",
-      "updatedAt": "2026-12-23T19:00:00Z",
-      "preview": "Row `arxiv-hep-th-9310164v2#example:3.5` of cited-120-unstated.tsv. Over a commutative ring F, with s a root of the cyclotomic polynomial of index 2r, and 4r nonzero in F for the failure of the trace condition.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Done when\n- [ ] The Hopf algebra, the four conditions on w",
+      "updatedAt": "2026-12-23T20:42:00Z",
+      "preview": "Row `arxiv-hep-th-9310164v2#example:3.5` of cited-120-unstated.tsv. Over a commutative ring F, with s a root of the cyclotomic polynomial of index 2r, and 4r nonzero in F for the failure of the trace condition.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Done when\n- [x] The Hopf algebra, the four conditions on w",
       "file": "beans/defs/qou-bw35--barrett-westbury-example-3-5-borel.md",
       "page": "qou-bw35/"
     },
@@ -43577,6 +43577,21 @@
       "preview": "## What\n\n`computations/substrate/witness_constant_staleness.py` is the q₀-constant\nstaleness detector, run `--strict` as a **blocking** gate by\n`scripts/staleness-gates.sh`. Its docstring describes a corpus-wide detector:\n\n> \"…leaving **~390 witnesses** carrying the pre-re-pin q₀ that\n> `run_pipeline.py` happily reports as 'fresh'.\" / \"Wire it into the\n> witness-pipeline so any future constant re-",
       "file": "beans/defs/qou-ca7s--q0-staleness-gate-scans-55-of-2848-witnesses-3-sta.md",
       "page": "qou-ca7s/"
+    },
+    {
+      "id": "qou-cauc--prove-the-cauchy-decomposition",
+      "title": "Prove the Cauchy decomposition of three-quark spin and flavour",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T20:28:22Z",
+      "updatedAt": "2026-12-23T20:28:22Z",
+      "preview": "Issue #18512. Item 7 of eightfold-open-problems cites the Cauchy decomposition. PROVED in Lean for every n and all modules over a commutative ring with n! a unit (BraidKnotOctonion/TensorPowerCauchy.lean), with ranks (WeylModuleSeparatedRing.lean) and the splitting of H_n(q) for every unit q with [2],...,[n] units (HeckeSemisimpleCriterion.lean, condition on q^2-1 dropped). On branch local/cauchy,",
+      "file": "beans/defs/qou-cauc--prove-the-cauchy-decomposition.md",
+      "page": "qou-cauc--prove-the-cauchy-decomposition/"
     },
     {
       "id": "qou-cauj",
@@ -44856,6 +44871,21 @@
       "preview": "Blocks: alpha-em-categorical-trace-ratio alpha-em-shift-multiplicative-chain alpha-em-specht-exclusion-and-two-loop-monotone antiparticle-crossing-reversal bar-apply-transfer categorical-neutron-unique categorical-proton-unique em-coupling-bring-zero-mode em-coupling-fixed-point em-coupling-projection force-carrier-bring-uniqueness gamma-gamma-generates-particles golden-quartet-galois golden-skew-",
       "file": "beans/defs/qou-ckhd--predicted-spectra-independent-agreement-review-of.md",
       "page": "qou-ckhd/"
+    },
+    {
+      "id": "qou-ckm4",
+      "title": "Cautis-Kamnitzer-Morrison Theorem 4.2.2: quantum skew Howe duality (four parts)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T20:03:51Z",
+      "updatedAt": "2026-12-23T20:03:51Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1210.6437v4#theorem:4.2.2, about the quotient algebra on z_ij with the relations printed before the theorem.\n\nWhat main already has: `QOU.SkewHowe.quantum_skew_howe_duality` (the decomposition of the q-exterior states, equivariant for all maps that commute with the braids), `quantum_schur_weyl_d",
+      "file": "beans/defs/qou-ckm4--cautis-kamnitzer-morrison-theorem-4-2-2-skew-howe.md",
+      "page": "qou-ckm4/"
     },
     {
       "id": "qou-ckwt",
@@ -51671,7 +51701,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T19:26:29Z",
+      "updatedAt": "2026-12-23T21:14:56Z",
       "preview": "**1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `conj:shared-denominator-cusp-holonomy`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `angled-survey#prop",
       "file": "beans/defs/qou-evb4--state-proposition-2-5-of-futer-gueritaud-angled-in.md",
       "page": "qou-evb4/"
@@ -56577,15 +56607,15 @@
     {
       "id": "qou-gk48",
       "title": "Goncharov-Kenyon Lemma 4.8, with the pairings (32) derived from the ribbon graph",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T19:40:00Z",
-      "updatedAt": "2026-12-23T19:40:00Z",
-      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1107.5588v2#lemma:4.8. `faceMutation_of_isMutX` takes the four pairings (32) as hypotheses; derive them from the intersection form of the conjugate surface, and prove the converse.",
+      "updatedAt": "2026-12-23T21:45:00Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1107.5588v2#lemma:4.8. `faceMutation_of_isMutX` takes the four pairings (32) as hypotheses; derive them from the intersection form of the conjugate surface, and prove the converse.\n\n## Closed\nMerged in PR #18515 on 2026-12-23 at 21:22Z (merge commit 2fbe4deda1). Evidence: `MathlibExt/Cluster/Spi",
       "file": "beans/defs/qou-gk48--goncharov-kenyon-lemma-4-8-from-the-surface-form.md",
       "page": "qou-gk48/"
     },
@@ -57147,14 +57177,14 @@
     {
       "id": "qou-gp7t",
       "title": "Prove in Lean: Geer, Patureau-Mirand and Turaev, modified quantum dimensions (Lemmas 1, 2, 11, 16, Theorem 3, Corollary 17)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T18:35:00Z",
-      "updatedAt": "2026-12-23T18:35:00Z",
+      "updatedAt": "2026-12-23T20:42:00Z",
       "preview": "Twelve rows of cited-120-unstated.tsv: `arxiv-0711.4229v2` and `modified-quantum-dimensions-and-re-normalized-link-invariant`, the same six results. Cited by `QOU/BraidsAndKnots/NucleonIdempotentModifiedTrace.lean`, no Lean statement on main at 3d8b16f51a.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Plan\n1. Part",
       "file": "beans/defs/qou-gp7t--prove-geer-patureau-turaev-modified-dimensions.md",
       "page": "qou-gp7t/"
@@ -57205,6 +57235,21 @@
       "preview": "",
       "file": "beans/defs/qou-gpf1--commit-push-pr-subscribe.md",
       "page": "qou-gpf1/"
+    },
+    {
+      "id": "qou-gpm3",
+      "title": "Prove Geer–Patureau-Mirand–Turaev 2009, Theorem 3 with Lemmas 1, 2, 11, 16 and Corollary 17 in Lean (re-normalized link invariants)",
+      "status": "scrapped",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T20:26:36Z",
+      "updatedAt": "2026-12-23T20:26:36Z",
+      "preview": "Claims: `arxiv-0711.4229v2` lemma 1, lemma 2, theorem 3, lemma 11, lemma 16, corollary 17 (cited in `lean/QOU/BraidsAndKnots/NucleonIdempotentModifiedTrace.lean`). The citation audit counts them as not stated.\n\n2026-12-23, claimed by \"Prove cited information and knot results in Lean\" (lane R5-N7, https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).\n\nPlan: work in a ribbon category enriched ov",
+      "file": "beans/defs/qou-gpm3--geer-patureau-turaev-modified-invariants.md",
+      "page": "qou-gpm3/"
     },
     {
       "id": "qou-gpwk",
@@ -59059,15 +59104,15 @@
     {
       "id": "qou-hdm3",
       "title": "Hadji-Morton 2009, Corollary 1.3: the idempotent of the single row",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T19:38:17Z",
-      "updatedAt": "2026-12-23T19:38:17Z",
-      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-math-0408078v2#corollary:1.3. `corollary_1_3` in `BraidKnotOctonion/HadjiMortonIdempotent.lean`. Theorems 3.1, 3.4, 3.5 of the same paper need the Homfly skein of the annulus, which Lean does not have yet; not claimed.",
+      "updatedAt": "2026-12-23T21:45:00Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-math-0408078v2#corollary:1.3. `corollary_1_3` in `BraidKnotOctonion/HadjiMortonIdempotent.lean`. Theorems 3.1, 3.4, 3.5 of the same paper need the Homfly skein of the annulus, which Lean does not have yet; not claimed.\n\n## Closed\nMerged in PR #18515 on 2026-12-23 at 21:22Z (merge commit 2fbe4ded",
       "file": "beans/defs/qou-hdm3--hadji-morton-2009-corollary-1-3.md",
       "page": "qou-hdm3/"
     },
@@ -62348,14 +62393,14 @@
     {
       "id": "qou-idglpres0z2l",
       "title": "Presentation part of Poincaré's theorem for ideal gluings; Borromean, 4_1 and 5_2 representations are injective",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T14:19:43Z",
-      "updatedAt": "2026-12-23T14:19:43Z",
+      "updatedAt": "2026-12-23T20:55:52Z",
       "preview": "Issue #18369. The presentation part of Poincaré's polyhedron theorem for ideal gluings, and injectivity of the holonomy of the Borromean rings, 4_1 and 5_2.\n\nLean (branch lane2-uqcentre, bundle in /mnt/project-files/lane2-bundle-2026-12-22/uqcentre.bundle): ideal_gluing_presentation, placed_presentation, placed_presentation_injective, rileyHolonomy₄₁_injective, rileyHolonomy₅₂_injective, borromean",
       "file": "beans/defs/qou-idglpres0z2l--presentation-part-of-poincarés-theorem-for-ideal.md",
       "page": "qou-idglpres0z2l/"
@@ -63265,14 +63310,14 @@
     {
       "id": "qou-injdrain3w6a",
       "title": "Split BorromeanFaithful, FigureEightFaithful, FiveTwoFaithful: drain 9 of per-theorem debt",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T15:59:01Z",
-      "updatedAt": "2026-12-23T16:51:00Z",
+      "updatedAt": "2026-12-23T20:55:53Z",
       "preview": "Owner card 2026-12-23 15:57:54Z (\"Add both, merge with the fifteen\", DR-1857) admits a growth of 9 on the ratchet\ntranscendental-per-theorem for three files of the injectivity set (issue #18369): BorromeanFaithful, FigureEightFaithful,\nFiveTwoFaithful. Temporary: owner ruling 2026-12-19, \"Not permanent admit on strangulations. Need to fix once others land.\"\n\n## Done when\n- each of the three files ",
       "file": "beans/defs/qou-injdrain3w6a--split-borromeanfaithful-figureeightfaithful-fivetw.md",
       "page": "qou-injdrain3w6a/"
@@ -69021,15 +69066,15 @@
     {
       "id": "qou-kl89",
       "title": "Kirillov, Dilogarithm identities: prove Lemmas 8 and 9",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T19:00:00Z",
-      "updatedAt": "2026-12-23T19:00:00Z",
-      "preview": "Rows `arxiv-hep-th-9408113v2#lemma:8` and `#lemma:9` of cited-120-unstated.tsv. Lemma 9 over any commutative ring where every 1 - q^n is a unit; Lemma 8 over a Q-algebra, because its logarithm series has coefficients 1/n.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Done when\n- [ ] Both lemmas are theorems with n",
+      "updatedAt": "2026-12-23T20:42:00Z",
+      "preview": "Rows `arxiv-hep-th-9408113v2#lemma:8` and `#lemma:9` of cited-120-unstated.tsv. Lemma 9 over any commutative ring where every 1 - q^n is a unit; Lemma 8 over a Q-algebra, because its logarithm series has coefficients 1/n.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Done when\n- [x] Both lemmas are theorems with n",
       "file": "beans/defs/qou-kl89--kirillov-dilogarithm-lemmas-8-and-9.md",
       "page": "qou-kl89/"
     },
@@ -69302,6 +69347,21 @@
       "preview": "CLOSED 2026-08-26, sorry-free, and my own difficulty estimate was wrong.\n\nI recorded this as needing a Whitney-move coherence proof \"of the same shape as\ncoevaluation_evaluation_braided'\". It does not. That assessment came from a probe\nin which I ran simp [drinfeldIso, rightDualIso, rightAdjointMate] and read the\nresulting ~20-term goal as the difficulty. The error was attacking the DEFINITION\nof ",
       "file": "beans/defs/qou-knsx--front-1-naturality-of-drinfeldiso-in-a-braided-rig.md",
       "page": "qou-knsx/"
+    },
+    {
+      "id": "qou-ko23",
+      "title": "Kuniba-Okado 2012, Theorem 2.3: the 3D R is the unique intertwiner of A_q(SL3)",
+      "status": "completed",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T19:53:53Z",
+      "updatedAt": "2026-12-23T21:45:00Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1208.1586v4#theorem:2.3. `theorem_2_3` in `MathlibExt/Tetrahedron/QuantumRIntertwiner.lean`, with A_q(SL3) in `QuantumSL3.lean`. Existence over every commutative ring with a unit q; uniqueness when no q^n - 1 (n >= 1) is a zero divisor.\n\n## Closed\nMerged in PR #18515 on 2026-12-23 at 21:22Z (mer",
+      "file": "beans/defs/qou-ko23--kuniba-okado-2012-theorem-2-3-3d-r-intertwiner.md",
+      "page": "qou-ko23/"
     },
     {
       "id": "qou-ko4g",
@@ -73259,7 +73319,7 @@
     {
       "id": "qou-lzis",
       "title": "State Proposition 7.1 of habiro2000 in Lean as a cited result",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
@@ -74888,14 +74948,14 @@
     {
       "id": "qou-mh9c",
       "title": "Mathas 1999, nine cited results: prove Theorem 1.11, Propositions 2.7, 2.9, 3.3 and Corollary 3.4 in full, link 3.7, 3.8, 3.9, 3.14",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T18:55:00Z",
-      "updatedAt": "2026-12-23T18:55:00Z",
+      "updatedAt": "2026-12-23T20:42:00Z",
       "preview": "Nine rows `hecke-alg#...` of cited-120-unstated.tsv (theorem 1.11, propositions 2.7, 2.9, 3.3, 3.7, corollaries 3.4, 3.8, lemmas 3.9, 3.14). Lemma 3.12 (qou-i94k) and Proposition 3.20 (qou-z4dt) belong to lane 3, pull request 18488.\n\nClaimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk).\n\n## Plan\n1. 3.7, 3.8, 3.9, 3.14 were pro",
       "file": "beans/defs/qou-mh9c--link-and-prove-mathas-nine-cited-results.md",
       "page": "qou-mh9c/"
@@ -75248,7 +75308,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:28Z",
+      "updatedAt": "2026-12-23T21:05:56Z",
       "preview": "**79 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 4 are in the companion papers.\n\nBlocks that cite it: `conj:cosimplicial-crossed-groupoid`, `def:ccg-cosimplicial-identities`, `def:yekutieli-triple`, `lem:ccg-crossed-mo",
       "file": "beans/defs/qou-ml82--link-remark-1-3-of-yekutieli2014-descent-to-the-le.md",
       "page": "qou-ml82/"
@@ -75967,6 +76027,21 @@
       "preview": "Tracking bean for the conjecture block conj:closed-edge-carries-turnback in the observations chapter of the QOU paper (block status on main 2026-12-22: -). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose \"File all of them\". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or reduce it ",
       "file": "beans/defs/qou-mrm0--settle-conjclosed-edge-carries-turnback-a-closed-e.md",
       "page": "qou-mrm0/"
+    },
+    {
+      "id": "qou-mrph",
+      "title": "Prove Morton 2001 (Skein theory and the Murphy operators), Theorems 3.9 and 4.1, in Lean",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T20:29:10Z",
+      "updatedAt": "2026-12-23T21:06:08Z",
+      "preview": "Claims: `arxiv-math-0102098v1#theorem:3.9` and `#theorem:4.1`, cited in `lean/QOU/BraidsAndKnots/NucleonIdempotentModifiedTrace.lean`. No bean named them, and the citation audit counts them as not stated.\n\n2026-12-23, claimed by \"Prove cited information and knot results in Lean\" (lane R5-N7, https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).\n\nTheorem 3.9: psi_n(P_m) - psi_0(P_m) = (s^m - s^",
+      "file": "beans/defs/qou-mrph--prove-morton-2001-theorem-3-9-murphy-power-sums.md",
+      "page": "qou-mrph/"
     },
     {
       "id": "qou-mrsc",
@@ -81569,7 +81644,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T18:19:36Z",
+      "updatedAt": "2026-12-23T21:14:56Z",
       "preview": "**17 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `rem:vol41-from-connector`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `angled-survey#theorem:1.2` in ",
       "file": "beans/defs/qou-ofs4--state-theorem-1-2-of-futer-gueritaud-angled-in-lea.md",
       "page": "qou-ofs4/"
@@ -84058,15 +84133,15 @@
     {
       "id": "qou-pap5",
       "title": "Papi: reduced words of the longest element and convex orders",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T19:40:00Z",
-      "updatedAt": "2026-12-23T19:40:00Z",
-      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1606.01978v2#theorem:2.5 (Papi 1994). Plan: a bijection for every finite reduced crystallographic root pairing of Mathlib with a base, over a commutative domain of characteristic zero.",
+      "updatedAt": "2026-12-23T21:45:00Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1606.01978v2#theorem:2.5 (Papi 1994). Plan: a bijection for every finite reduced crystallographic root pairing of Mathlib with a base, over a commutative domain of characteristic zero.\n\n## Closed\nMerged in PR #18515 on 2026-12-23 at 21:22Z (merge commit 2fbe4deda1). Evidence: `MathlibExt/RootSys",
       "file": "beans/defs/qou-pap5--papi-theorem-reduced-words-and-convex-orders.md",
       "page": "qou-pap5/"
     },
@@ -92242,15 +92317,15 @@
     {
       "id": "qou-rm91",
       "title": "Ram 1991: Theorems 3.8 and 4.14 (Frobenius formula for Hecke characters)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T19:38:17Z",
-      "updatedAt": "2026-12-23T19:38:17Z",
-      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited results: ram1991-frobenius-formula#theorem:3.8 and #theorem:4.14. 4.14 is `frobenius_formula_blocks` (link added). 3.8 is new: `trace_diag_eq` in `BraidKnotOctonion/HeckeTensorFrobenius.lean`.",
+      "updatedAt": "2026-12-23T21:45:00Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited results: ram1991-frobenius-formula#theorem:3.8 and #theorem:4.14. 4.14 is `frobenius_formula_blocks` (link added). 3.8 is new: `trace_diag_eq` in `BraidKnotOctonion/HeckeTensorFrobenius.lean`.\n\n## Closed\nMerged in PR #18515 on 2026-12-23 at 21:22Z (merge commit 2fbe4deda1). Evidence: `BraidKnotOctonion/HeckeT",
       "file": "beans/defs/qou-rm91--ram-1991-frobenius-formula-theorems-3-8-and-4-14.md",
       "page": "qou-rm91/"
     },
@@ -99182,6 +99257,21 @@
       "preview": "Open conjecture in this corpus (literature: Jones 1983; Goodman–de la Harpe–Jones; Wenzl 1988). Rule 13a: do not close on partial progress.\n\n**Proved so far:**\n- generic q (NotRootOfUnity, CharZero): `TLKernelEquality.mem_tlKernelPulled_iff` (#9488);\n- n = 2 exactly: `TLKernelThresholdThree.rad_eq_tlKernel_iff` (#9535), with failures at [3] = 0 and [4] = 0 and the witness [3]·JW₃.\n\n**Needed for ge",
       "file": "beans/defs/qou-tlgn--hecke-radical-tl-kernel-threshold-general-n.md",
       "page": "qou-tlgn/"
+    },
+    {
+      "id": "qou-tlrt--fusion-category-at-every-root-of-unity",
+      "title": "Prove the fusion category of U_q(sl_2) at every root of unity",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T19:58:00Z",
+      "updatedAt": "2026-12-23T20:05:00Z",
+      "preview": "Issue #18506. conj:root-of-unity-mtc-truncation item 2 cites the category at roots of unity other than e^{i pi/l}. PROVED in Lean over any commutative ring with [1],...,[k+1] units and [k+2] = 0 (HeckeTemperleyLieb/TLGluedFusionRoot.lean). Lean files go as a Lean-only PR after 18491; text (prop:truncated-category-every-root, prop:restricted-partitions-crystal) waits for the owner's card of 2026-12",
+      "file": "beans/defs/qou-tlrt--fusion-category-at-every-root-of-unity.md",
+      "page": "qou-tlrt--fusion-category-at-every-root-of-unity/"
     },
     {
       "id": "qou-tlru",
@@ -109964,6 +110054,36 @@
       "preview": "## Body added 2026-10-10 — bean was TITLE-ONLY since 2026-08-02\n\n**Task (reconstructed from the title):** the G1-opt3 route — build the flavour\n`SU(3)`/`SU(4)` eightfold-way weight lattice from the flavour Cartan.\n\n**It is downstream, not a front.** The weight lattice follows the fundamental's\ndimension. The framework gives `N = 2`, and\n`QOU/Eightfold/RowCapObstruction.lean` proves sorry-free that",
       "file": "beans/defs/qou-wyy9--g1-opt3-flavour-cartan-flavour-su3su4-eightfold-wa.md",
       "page": "qou-wyy9/"
+    },
+    {
+      "id": "qou-wz23",
+      "title": "Wenzl 1988, Corollary 2.3 and Theorem 2.2: path idempotents of the Hecke algebra",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T21:05:00Z",
+      "updatedAt": "2026-12-23T21:05:00Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited results: wenzl1988#corollary:2.3 (parts a to e) and wenzl1988#theorem:2.2.\n\nWhat main already has: `HeckeSplit.exists_split_quantum_integers` (the splitting when [1], ..., [n+1] are units, which is Wenzl's \"n-regular\") and `SkewHowe.tabIdem` (the idempotents when every 1 - q^m is a unit).\n\n## Done when\n- [x] ",
+      "file": "beans/defs/qou-wz23--wenzl-1988-corollary-2-3-path-idempotents.md",
+      "page": "qou-wz23/"
+    },
+    {
+      "id": "qou-wz34",
+      "title": "Wenzl 1988, Proposition 3.3(a), Lemma 3.4 and the weights of Theorem 3.6(a) over commutative rings",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T21:20:00Z",
+      "updatedAt": "2026-12-23T21:20:00Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nWhat main already has: `ocneanuWeight`, its corner identity over a ring (`ocneanuWeight_markov_corner_ring`), and uniqueness of the Markov trace at every z over a field.\n\n## Done when\n- [ ] Proposition 3.3(a): a trace is a Markov trace with tr(e_n) = eta if and only if its weights satisfy the sum over the extension",
+      "file": "beans/defs/qou-wz34--wenzl-1988-markov-weights.md",
+      "page": "qou-wz34/"
     },
     {
       "id": "qou-wzgm",
@@ -125299,14 +125419,14 @@
         "file": "beans/defs/qou-rtxm--lean-mathlib-foundations.md",
         "status": "in-progress",
         "epics": 28,
-        "total": 848,
+        "total": 850,
         "closed": 687,
-        "open": 161,
-        "inProgress": 62,
+        "open": 163,
+        "inProgress": 64,
         "todo": 98,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.8101415094339622,
+        "share": 0.808235294117647,
         "page": "qou-rtxm/"
       },
       {
@@ -125332,13 +125452,13 @@
         "status": "in-progress",
         "epics": 32,
         "total": 541,
-        "closed": 341,
-        "open": 200,
+        "closed": 342,
+        "open": 199,
         "inProgress": 34,
-        "todo": 166,
+        "todo": 165,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6303142329020333,
+        "share": 0.6321626617375231,
         "page": "qou-0uga/"
       },
       {
@@ -125347,14 +125467,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 19,
-        "total": 719,
-        "closed": 544,
-        "open": 175,
-        "inProgress": 101,
+        "total": 725,
+        "closed": 557,
+        "open": 168,
+        "inProgress": 94,
         "todo": 68,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.7566063977746871,
+        "share": 0.7682758620689655,
         "page": "qou-5vkl/"
       },
       {
@@ -125374,9 +125494,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 13,
-    "openTotal": 1658,
-    "coveredOpen": 1638,
+    "orphanOpen": 10,
+    "openTotal": 1649,
+    "coveredOpen": 1632,
     "duplicateIds": 1
   }
 }

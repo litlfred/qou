@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-gk48",
   "dcterms:title": "Goncharov-Kenyon Lemma 4.8, with the pairings (32) derived from the ribbon graph",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-23T19:40:00Z",
-  "dcterms:modified": "2026-12-23T19:40:00Z",
+  "dcterms:modified": "2026-12-23T21:45:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gk48--goncharov-kenyon-lemma-4-8-from-the-surface-form.md"
   },
-  "dcterms:description": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1107.5588v2#lemma:4.8. `faceMutation_of_isMutX` takes the four pairings (32) as hypotheses; derive them from the intersection form of the conjugate surface, and prove the converse."
+  "dcterms:description": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nCited result: arxiv-1107.5588v2#lemma:4.8. `faceMutation_of_isMutX` takes the four pairings (32) as hypotheses; derive them from the intersection form of the conjugate surface, and prove the converse.\n\n## Closed\nMerged in PR #18515 on 2026-12-23 at 21:22Z (merge commit 2fbe4deda1). Evidence: `MathlibExt/Cluster/SpiderMoveSeed.lean` (Goncharov-Kenyon, Lemma 4.8); the theorem carries its claim id, compiles without `sorry`, and uses only propext, Classical.choice and Quot.sound."
 }
