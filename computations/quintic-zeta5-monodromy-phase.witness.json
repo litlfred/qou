@@ -1,8 +1,8 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T22:19:20.008744+00:00",
-  "commitSha": "2b525e523ebc9085a54af89efdef4111cec989fa",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T09:40:19.598006+00:00",
+  "commitSha": "e85fc55916d19fd2e3de52ed86794a2265898660",
   "assertions": [
     {
       "name": "monodromy_trace_yields_sqrt5",
@@ -20,18 +20,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24,
+  "durationMs": 78,
   "computation": "quintic-zeta5-monodromy-phase",
   "scriptFile": "quintic_zeta5_monodromy_phase.py",
-  "scriptHash": "edf74260445f",
-  "scriptCommitSha": "2b525e523ebc9085a54af89efdef4111cec989fa",
+  "scriptHash": "80fd6c024616",
+  "scriptCommitSha": "e85fc55916d19fd2e3de52ed86794a2265898660",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.12.16",
@@ -49,11 +47,11 @@
   },
   "description": "Evaluates the open Picard-Lefschetz monodromy of the H₂S chiral residue over the embedded hyperelliptic quintic 𝒳₅: y² = x⁵ − 1. The contour integral around the 5 singular branch points analytically inherits the quadratic Gauss sum, bounding the monodromy normalisation to exactly √5. Projecting this onto the archimedean phase yields the Bring scaling factor 1/√5. Applied to the size-scaled (n=3) sp³ geometric opening, this definitively returns the +2.17° H₂S residual phase angle, completely closing the conj:h2s-angle-s3-braid-holonomy monodromy compute.",
   "data": {
-    "zeta5_singularity_real": 0.30901699437494745,
-    "zeta5_singularity_imag": 0.9510565162951535,
-    "picard_lefschetz_trace_abs": 2.23606797749979,
-    "bring_scaling_factor": 0.4472135954999579,
-    "h2s_phase_delta_theta": 2.1769486471808888,
-    "predicted_h2s_angle": 92.1769486471809
+    "zeta5_singularity_real": "0.30901699437494742410229341718281905886015458990288",
+    "zeta5_singularity_imag": "0.95105651629515357211643933337938214340569863412575",
+    "picard_lefschetz_trace_abs": "2.2360679774997896964091736687312762354406183596115",
+    "bring_scaling_factor": "0.44721359549995793928183473374625524708812367192231",
+    "h2s_phase_delta_theta": "2.1769486471808886062494701147704552811781577089042",
+    "predicted_h2s_angle": "92.176948647180888606249470114770455281178157708904"
   }
 }
