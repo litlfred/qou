@@ -1144,7 +1144,7 @@ theorem towerTr_free_crossRatio (m : ℕ) {X₁ X₂ : HeckeTower R h}
 /-- **The sign-mixed pattern is excluded by a cross-ratio identity**: if
     `μ₁₁ μ₂₂ = μ₁₂ μ₂₁`, `1 < μ₁₁`, `1 < μ₂₂` and `μ₁₂ ≥ 0`, then not both
     `μ₁₂ < 1` and `μ₂₁ < 1`. -/
-theorem not_both_lt_one_of_crossRatio {K : Type*} [Field K] [LinearOrder K]
+theorem not_both_lt_one_of_crossRatio {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] {a b c d : K} (hx : a * d = b * c) (ha : 1 < a) (hd : 1 < d)
     (hb : 0 ≤ b) : ¬ (b < 1 ∧ c < 1) := by
   rintro ⟨hb1, hc1⟩
@@ -1335,7 +1335,7 @@ Nothing here is about measured binding energies.  The absolute values `|tr|` of 
 block are not linear; R1 and R2 are statements about the signed traces.  The comparison
 against AME2020 is still the open part of the conjecture.
 
-Generic over `[Field K]` / `[Ring A]`; no ordering, no archimedean structure (§7c).
+Generic over `[CommRing K]` / `[Ring A]`; no ordering, no archimedean structure (§7c).
 
 ## References
 
@@ -1349,7 +1349,7 @@ open QOU.Hecke.KnotFactor
 
 section General
 
-variable {K : Type*} [Field K] {A : Type*} [Ring A] [Algebra K A]
+variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
 
 /-- **R1.** The difference of two pairings with one knot factor is the pairing of the
     difference. -/
@@ -1511,7 +1511,7 @@ them. `towerTr_singleGapBond` covers bonds with one interface letter. This file 
   satisfy `T₁₁ T₂₂ = T₁₂ T₂₁`; with `not_both_lt_one_of_crossRatio` this excludes
   "pn and np bind, pp and nn do not" whenever the μ are positive.
 
-* `not_pattern_of_affine_rankOne` — if `μᵢⱼ = c + aᵢ bⱼ` with `c ≤ 1/2`, the pattern
+* `not_pattern_of_affine_rankOne` — if `μᵢⱼ = c + aᵢ bⱼ` with `2c ≤ 1`, the pattern
   (with all four `μ > 0`) is impossible. A rank-2 bond form whose span contains the free trace
   in both arguments has this shape, `μ(x, y) = c + ℓ'(x) r'(y)`, on the whole cluster algebra.
 
@@ -1926,11 +1926,11 @@ theorem towerTr_twoGap_outerRight_crossRatio (n : ℕ) {X₁ X₂ A₁ A₃ a₀
   ring
 
 /-- **A rank-one perturbation of a constant cannot carry the pattern when the constant is at
-    most `1/2`.** If `μᵢⱼ = c + aᵢ bⱼ` with `c ≤ 1/2`, then not (`μ₁₁ > 1`, `μ₂₂ > 1` and
+    most `1/2`.** If `μᵢⱼ = c + aᵢ bⱼ` with `2c ≤ 1`, then not (`μ₁₁ > 1`, `μ₂₂ > 1` and
     `0 < μ₁₂, μ₂₁ < 1`). This is the shape of a rank-2 bond form whose span contains the free
     trace in both arguments: `μ(x, y) = c + ℓ'(x) r'(y)`. -/
-theorem not_pattern_of_affine_rankOne {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {c a₁ a₂ b₁ b₂ : K} (hc : c ≤ 1 / 2) :
+theorem not_pattern_of_affine_rankOne {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {c a₁ a₂ b₁ b₂ : K} (hc : 2 * c ≤ 1) :
     ¬ (1 < c + a₁ * b₁ ∧ 1 < c + a₂ * b₂ ∧ 0 < c + a₁ * b₂ ∧ c + a₁ * b₂ < 1 ∧
         0 < c + a₂ * b₁ ∧ c + a₂ * b₁ < 1) := by
   rintro ⟨h11, h22, l12, u12, l21, u21⟩
@@ -2535,7 +2535,7 @@ section KnotFactorC
 
 open QOU.Hecke.KnotFactor
 
-variable {K : Type*} [Field K] {q qi : K} {n : ℕ}
+variable {K : Type*} [CommRing K] {q qi : K} {n : ℕ}
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 
@@ -2561,12 +2561,10 @@ theorem tauC_mul_comm (hqi : q * qi = 1) (x y : QOU.SchurWeyl.Hecke K q qi n) :
 rest of the section. -/
 variable (E : QOU.SchurWeyl.Hecke K q qi n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K) (a : ∀ i, J i)
 
-theorem traceWeight_tauC_ne_zero (hqi : q * qi = 1) (i : ι) :
-    _root_.MathlibExt.traceWeight E (tauC hqi n) a i ≠ 0 := by
-  have hq : q * q ≠ 0 := by
-    have : q ≠ 0 := left_ne_zero_of_mul_eq_one hqi
-    exact mul_ne_zero this this
-  have h := QOU.Hecke.TwBasis.traceWeight_tau_ne_zero hq ((toIwahoriQ hqi n).symm.trans E) a i
+theorem isUnit_traceWeight_tauC (hqi : q * qi = 1) (i : ι) :
+    IsUnit (_root_.MathlibExt.traceWeight E (tauC hqi n) a i) := by
+  have hq : IsUnit q := isUnit_of_mul_eq_one _ _ hqi
+  have h := QOU.Hecke.TwBasis.isUnit_traceWeight_tau (hq.mul hq) ((toIwahoriQ hqi n).symm.trans E) a i
   simpa [_root_.MathlibExt.traceWeight, tauC_apply] using h
 
 /-- **The Markov instance of the knot-factor pairing on C**: for `q · qi = 1` and every
@@ -2579,7 +2577,7 @@ noncomputable def markovKnotFactorC (z : K) (hqi : q * qi = 1) :
   knotFactor := knotFactor E (markovTraceC z hqi n) (tauC hqi n) a
   knotFactor_central := knotFactor_comm E _ _ a
   factorisation_holds := trace_eq_mul_knotFactor E _ _ (markovTraceC_mul_comm z hqi)
-    (tauC_mul_comm hqi) a (traceWeight_tauC_ne_zero E a hqi)
+    (tauC_mul_comm hqi) a (isUnit_traceWeight_tauC E a hqi)
 
 theorem markovTraceC_eq_tau_mul_knotFactor (z : K) (hqi : q * qi = 1)
     (x : QOU.SchurWeyl.Hecke K q qi n) :
@@ -2590,7 +2588,7 @@ theorem markovTraceC_eq_tau_mul_knotFactor (z : K) (hqi : q * qi = 1)
 include E a in
 /-- **`prop:markov-trace-hecke-functional` on the canonical presentation C.**
 
-Let `K` be a field, `q, qi ∈ K` with `q · qi = 1`, and `z ∈ K`. C is the proposition's `H_n`
+Let `K` be a commutative ring, `q, qi ∈ K` with `q · qi = 1`, and `z ∈ K`. C is the proposition's `H_n`
 (`toIwahoriQ`: C is the T-form at `q · q`, `σ_i ↦ qi · T_i`), and its generators go
 to the tower generators at `h = q − qi` with no rescaling.
 

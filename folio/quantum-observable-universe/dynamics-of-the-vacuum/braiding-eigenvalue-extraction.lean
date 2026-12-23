@@ -103,10 +103,9 @@ the braiding on V_1 ⊗ V_1 has eigenvalues q (on V_2 ≅ S²V_1)
 and -q⁻¹ (on V_0 ≅ Λ²V_1 ≅ 𝟙). -/
 
 /-- **The spectral step, with the braiding in it.** Let `A = End(V ⊗ V)` be
-    2-dimensional over a field `R` (as when `V ⊗ V = S²V ⊕ Λ²V` with non-zero summands,
+    free of rank 2 over a commutative ring `R` (as when `V ⊗ V = S²V ⊕ Λ²V` with non-zero summands,
     scalar endomorphisms and no morphisms between them; Kassel 1995 Ch. VIII), and let the
-    braiding `β = c_{V,V} ∈ A` be not a scalar.
-    Then `β` satisfies
+    braiding be `β = c_{V,V} ∈ A`.  Then `β` satisfies (by Cayley–Hamilton for multiplication by `β`)
     a monic quadratic `β² = a·β + b`, so it acts on each summand by a root of
     `X² − aX − b`; two distinct eigenvalues have product `−b`
     (`QOU.Core.BraidingQuadratic.prod_eigen_eq_neg_one_iff`), and the Hecke value
@@ -118,10 +117,10 @@ and -q⁻¹ (on V_0 ≅ Λ²V_1 ≅ 𝟙). -/
     Semisimplicity and `finrank = 2` are hypotheses here, not consequences. -/
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2  §VIII.3
 theorem spectral_decomposition_of_braiding
-    {R A : Type*} [Field R] [Ring A] [Algebra R A] [FiniteDimensional R A]
-    (h2 : Module.finrank R A = 2) (β : A) (hβ : β ∉ Set.range (algebraMap R A)) :
+    {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Module.Free R A] [Module.Finite R A]
+    (h2 : Module.finrank R A = 2) (β : A) :
     ∃ a b : R, β ^ 2 = a • β + algebraMap R A b :=
-  QOU.Core.BraidingQuadratic.exists_quadratic_of_finrank_eq_two h2 β hβ
+  QOU.Core.BraidingQuadratic.exists_quadratic_of_finrank_eq_two h2 β
 
 /-! ## Part 3: Pure algebra (no sorry, no axiom)
 
@@ -342,7 +341,7 @@ theorem braiding_hecke_extraction {R A : Type*} [Field R] [Ring A] [Algebra R A]
     (q : R) (hq : q ∈ spectrum R β) :
     ∃ qinv : R, q * qinv = 1 ∧ β ^ 2 = (q - qinv) • β + 1 ∧ spectrum R β = {q, -qinv}
       ∧ (β - algebraMap R A q) * (β + algebraMap R A qinv) = 0 := by
-  obtain ⟨a, b, hab⟩ := spectral_decomposition_of_braiding h2 β hns
+  obtain ⟨a, b, hab⟩ := spectral_decomposition_of_braiding h2 β
   have hb : b = 1 := hnorm a b hab
   have hβ : β ^ 2 = a • β + 1 := by rw [hab, hb, map_one]
   have root_of_mem : ∀ l ∈ spectrum R β, l ^ 2 = a * l + 1 := by
