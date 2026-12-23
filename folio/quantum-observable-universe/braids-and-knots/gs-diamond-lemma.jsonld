@@ -26,7 +26,7 @@
     "normal-form",
     "rewriting"
   ],
-  "leanRef": "ugb:UGB.GrobnerShirshov.Diamond.reductionUnique",
+  "leanRef": "ugb:UGB.GrobnerShirshov.Diamond.diamond_lemma",
   "text": "gs-diamond-lemma.md",
   "provenance": "authored"
 }

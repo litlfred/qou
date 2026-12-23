@@ -9,7 +9,7 @@ output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/fin
 
 # /language-trap-agent-audit — per-block agentic trap audit
 
-The mechanical scanner (`folio/pipeline/language-trap-audit.ts`)
+The mechanical scanner (`folio-assistant-sci/pipeline/language-trap-audit.ts`)
 emits high-recall *candidates*. This skill is the required second
 layer: an agent reads **each block in full** and adjudicates **all
 ten categories in context** — including traps the regexes cannot see
