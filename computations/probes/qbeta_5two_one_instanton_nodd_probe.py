@@ -121,13 +121,55 @@ def main() -> int:
     # Honest comparisons (a coincidental A′·u³ "amplitude match" was retracted after a
     # critical-distance re-check): the ROBUST quantity is the slope at the zero vs A′;
     # the lever 1/u³ CANCELS in the S-slope ratio, so it does NOT rescue the gap.
-    def phase_minus_k(q, k):
-        return phase(q) - k * mp.pi
+    from fractions import Fraction
+    from flint import acb, arb, fmpq
+    from certified_roots import bracket_real_root
+
+    def _phase_arb(q_a: arb) -> arb:
+        u_a = 2 * q_a.log()
+        x_a = q_a * q_a
+        xc = acb(x_a)
+        B = -(xc * xc + 1) / xc
+        C = (xc * xc + xc + 1) / xc
+        D = acb(-1)
+        third = acb(fmpq(1, 3))
+        p_c = C - B * B * third
+        q_c = (2 * B * B * B) / 27 - (B * C) * third + D
+        hq, tp = q_c / 2, p_c * third
+        s = (hq * hq + tp * tp * tp).sqrt()
+        cp, cm = -hq + s, -hq - s
+        W = cp if abs(cp).mid() >= abs(cm).mid() else cm
+        u_c = W ** third
+        v_c = -tp / u_c
+        om = acb(arb(fmpq(-1, 2)), arb(3).sqrt() / 2)
+        om2 = om.conjugate()
+        sh = -B * third
+        raw = [sh + u_c + v_c, sh + om * u_c + om2 * v_c, sh + om2 * u_c + om * v_c]
+        y1 = max(raw, key=lambda r: r.imag.mid())
+        uc = acb(u_a)
+        pi_a = arb.pi()
+        two_pi_i = acb(0, 2 * pi_a)
+        best_k, best_abs = 0, None
+        for kk in range(-3, 4):
+            vk = (-y1).log() + two_pi_i * kk
+            res = (2 * vk - (1 + vk.exp()).log()
+                   - (1 + (uc + vk).exp()).log() - (1 + (-uc + vk).exp()).log())
+            av = float(abs(res).mid())
+            if best_abs is None or av < best_abs:
+                best_abs = av
+                best_k = kk
+        v1 = (-y1).log() + two_pi_i * best_k
+        V1 = y1.polylog(2) + (xc * y1).polylog(2) + (y1 / xc).polylog(2) + v1 * v1
+        return V1.imag / (pi_a * q_a.log())
+
     k0 = int(mp.nint(phase(Q0) / mp.pi))
     q_z = None
     for k in (k0 - 1, k0, k0 + 1):
         try:
-            qz = mp.findroot(lambda q: phase_minus_k(q, k), Q0)
+            qz = bracket_real_root(
+                lambda q_a, _k=k: _phase_arb(q_a) - _k * arb.pi(),
+                Fraction(101, 100), Fraction(149, 100),
+            )
             if mp.im(qz) == 0 and mp.mpf("1.0") < qz < mp.mpf("1.5"):
                 if q_z is None or abs(qz - Q0) < abs(q_z - Q0):
                     q_z = qz

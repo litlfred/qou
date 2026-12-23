@@ -366,7 +366,24 @@ def _envelope_action_80dps(mode: str) -> tuple[mp.mpf, mp.mpf]:
         pb, dpb = phi_b(u)
         return fb + pa + pb, dfb + dpa + dpb
 
-    u_opt = mp.findroot(lambda u: total(u)[1], (mp.mpf("0.1"), mp.mpf("1.5")), solver="anderson")
+    # Exact algebraic saddle equations in x = e^{-u} (eliminating y = e^{-v} and
+    # z = e^{-w} from the inner quadratic saddle equations x*y^2 + (1-x)*y - x = 0
+    # and z^2 + (1-x)*z - 1 = 0):
+    #   "11": x^2 - 3x + 1 = 0                          (4_1, x = (3 - sqrt(5))/2)
+    #   "12": x^3 - 2x^2 + 3x - 1 = 0                   (5_2 shape cubic)
+    #   "21": x^2 - 4x + 2 = 0                          (x = 2 - sqrt(2))
+    #   "22": palindromic degree-12 Z-polynomial in x
+    from exact_algebraic import real_root_in  # noqa: E402
+
+    _POLY_AND_BRACKET = {
+        "11": ([1, -3, 1], "0", "1"),
+        "12": ([1, -2, 3, -1], "0", "1"),
+        "21": ([1, -4, 2], "0", "1"),
+        "22": ([4, -38, 177, -530, 1115, -1720, 1985, -1720, 1115, -530, 177, -38, 4], "1/2", "3/4"),
+    }
+    coeffs, lo, hi = _POLY_AND_BRACKET[mode]
+    x_opt = real_root_in(coeffs, lo, hi).approx()
+    u_opt = -mp.log(x_opt)
     return u_opt, -total(u_opt)[0]
 
 

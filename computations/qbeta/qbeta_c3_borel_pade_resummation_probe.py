@@ -89,7 +89,7 @@ KAP = [
 
 def _poly_roots_nearest(q_coeffs: list, target: mp.mpc) -> mp.mpc:
     """Return root of sum_{k=0}^M q_coeffs[k] * z^k nearest to `target`."""
-    # mp.polyroots expects descending coefficients [q_M, ..., q_0]
+    # certified_roots.poly_roots expects descending coefficients [q_M, ..., q_0]
     desc = list(reversed(q_coeffs))
     while len(desc) > 1 and abs(desc[0]) == 0:
         desc.pop(0)
