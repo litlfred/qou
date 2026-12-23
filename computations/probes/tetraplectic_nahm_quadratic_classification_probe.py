@@ -87,6 +87,7 @@ for _p in (
 
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
+from exact_algebraic import all_roots_mp, roots as exact_roots  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 import qou_substrate.precision as _qsp  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -208,11 +209,11 @@ def classify_ra_quadratic_forms(a_min: int, a_max: int) -> list[RowDict]:
         v_prev = sp.Matrix(v_prev_vec(a))
         col_last_ok = (sb * v_last) == (a - 2) * sa[:, a]
         col_prev_ok = (sb * v_prev) == (a - 2) * sa[:, a - 1]
-        # Exact rational LDL / Sylvester signature of N_a via characteristic polynomial roots
-        eigs = [mp.re(ev) for ev in mp.polyroots([mp.mpf(int(c)) for c in nahm_q.charpoly().all_coeffs()])]
-        thresh = mp.mpf(10) ** (-50)
-        n_pos = sum(1 for ev in eigs if ev > thresh)
-        n_neg = sum(1 for ev in eigs if ev < -thresh)
+        # Exact Sylvester signature of N_a via exact algebraic roots of charpoly over Q (sdx8);
+        # pass exact rational coefficients directly (avoids truncating non-integral charpoly terms).
+        char_roots = exact_roots(nahm_q.charpoly().all_coeffs(), multiplicity=True)
+        n_pos = sum(1 for ev in char_roots if ev.is_real and ev.root > 0)
+        n_neg = sum(1 for ev in char_roots if ev.is_real and ev.root < 0)
         n_zero = (a + 1) - n_pos - n_neg
         rows.append(
             {
@@ -341,7 +342,8 @@ def verify_exact_algebraic_models() -> dict[str, RowDict]:
     )
     # Find the unique root of s^4 - 4*s^3 + 9*s^2 - 9*s + 4 = 0 with Im(s) > 0 and Im(x(s)) > 0
     r3l_coeffs = [Fraction(1), Fraction(-4), Fraction(9), Fraction(-9), Fraction(4)]
-    cand_roots = mp.polyroots([mp.mpf(c.numerator) for c in r3l_coeffs])
+    # Exact algebraic roots over Q (exact_algebraic, sdx8)
+    cand_roots = all_roots_mp(r3l_coeffs)
     s_r3l_root = mp.mpc(0)
     x_r3l_root = mp.mpc(0)
     for cr in cand_roots:
