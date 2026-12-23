@@ -1520,6 +1520,7 @@ import QOU.Core.PLParamGeneric
 import QOU.Core.PLSampleGeneric
 import QOU.Core.PLSampleTimes
 import QOU.Core.PL.CrossingNumber
+import BraidKnotOctonion.Topology.PL.ChordDiagram
 import QOU.Core.PadicNatDensity
 import QOU.Core.PeriodConjectureCuts
 import QOU.Core.PeriodPhaseAlgebra
