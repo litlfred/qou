@@ -191,14 +191,20 @@ def _main() -> int:
     })
 
     # Numerical verification at q_0
-    Q0 = float(Q_NUM)
-    tau_num = float(tau_M.subs(Q, Q0))
+    from _precision import fmt
+    Q0_sp = sp.Float(Q_50_DIGIT_STR, 60)
+    tau_num = mp.mpf(str(tau_M.subs(Q, Q0_sp).evalf(60)))
+    h2_num = (
+        mp.mpf(str(h2_coeff.subs(Q, Q0_sp).evalf(60)))
+        if h2_coeff.free_symbols
+        else mp.mpf(str(sp.N(h2_coeff, 60)))
+    )
     print(f"\nAt q_0 (numerical):")
-    print(f"  τ_M(β_Bor)|_{{q_0}} = {tau_num:.10f}")
+    print(f"  τ_M(β_Bor)|_{{q_0}} = {float(tau_num):.10f}")
     print(f"  λ_p_target          = {float(LAM_P_TARGET):.10f}")
-    print(f"  difference          = {tau_num - float(LAM_P_TARGET):.6f}")
-    w.add_data("tau_M_at_q0_numeric", tau_num)
-    w.add_data("lambda_p_target_numeric", float(LAM_P_TARGET))
+    print(f"  difference          = {float(tau_num - LAM_P_TARGET):.6f}")
+    w.add_data("tau_M_at_q0_numeric", fmt(tau_num))
+    w.add_data("lambda_p_target_numeric", fmt(LAM_P_TARGET))
 
     # ── Final analysis ────────────────────────────────────────
     # The FULL Markov trace τ_M(β_Bor) at q=1 gives 5/3, not 5/2.
@@ -210,7 +216,7 @@ def _main() -> int:
         "expected_5_2": "5/2",
         "tau_M_h2_coeff": str(h2_coeff),
         "expected_h2_coeff_neg_G": "-G (Catalan)",
-        "h2_coeff_at_q0_numeric": float(h2_coeff.subs(Q, Q0)) if h2_coeff.free_symbols else float(h2_coeff),
+        "h2_coeff_at_q0_numeric": fmt(h2_num),
         "interpretation": (
             "The canonical Markov trace τ_M(β_Bor) does NOT equal "
             "the conjecture's λ_scale at the Borromean braid. "

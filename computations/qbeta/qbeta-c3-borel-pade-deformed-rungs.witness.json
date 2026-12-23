@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T17:39:51.027101+00:00",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "computedAt": "2026-12-23T08:42:43.734438+00:00",
+  "commitSha": "68ce63c9cd86e35e3c2b571521789a7d8ee32f17",
   "assertions": [
     {
       "name": "meridian_corrected_imV_stable_vs_truncation",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 119,
   "computation": "qbeta-c3-borel-pade-deformed-rungs",
   "scriptFile": "qbeta_c3_borel_pade_deformed_rungs_probe.py",
-  "scriptHash": "50933c81a357",
-  "scriptCommitSha": "38fcbd84759dcf4764112b9cb1a6996fb334e783",
+  "scriptHash": "2a3fbb3e4eb2",
+  "scriptCommitSha": "68ce63c9cd86e35e3c2b571521789a7d8ee32f17",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,8 +34,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
