@@ -1,4 +1,5 @@
-import QOU.Transcendental.BraidKnotOctonion.LocalMonodromyOf.CountableResonantSpectral
+import QOU.Transcendental.BraidKnotOctonion.LocalMonodromyOf.U2EqSpecSol
+import BraidKnotOctonion.NonResonantSpectral
 import BraidKnotOctonion.BrauerTwoStrandSpectral
 
 /-!
@@ -16,7 +17,7 @@ Here `q^{ε−N}` is `e^{πiκ(ε−N)}`.
 
 Two inputs: the two-point monodromy is `P U(1) = q e_S − q⁻¹ e_A + ε q^{ε−N} e₀`
 (`U2_eq_specSol`, `BrauerSpectral.P_mul_fam`), and the resonant couplings of a spectral residue
-are countable (`countable_resonant_spectral`).
+are countable (via `FuchsianFormal.nonResonant_spectral`).
 
 Archimedean step: T2 kzBraidRepOf_brauer_cubic
 -/
@@ -49,8 +50,28 @@ theorem kzBraidRepOf_brauer_cubic {P : Equiv.Perm (Fin (m + 2)) →* A} (hΩ : G
     rootDefect (fun i => bmwRoots ε nN i κ) ((kzBraidRepOf hΩ κ hP (σ j) : Aˣ) : A) = 0 := by
   have hspec : Ω 0 1 = ∑ l, lamF ε nN i2 l • fam (P (Equiv.swap 0 1)) K₀₁ ε i2 iN l :=
     h01.trans (half_sub_eq h)
+  have hres : {κ : ℂ | ¬ NonResonant (Mc Ω κ 0)}.Countable := by
+    refine (Set.countable_range
+      (fun p : ℕ × Fin 3 × Fin 3 =>
+        (p.1 : ℂ) / (2 * (lamF ε nN i2 p.2.1 - lamF ε nN i2 p.2.2)))).mono ?_
+    intro κ hκ
+    by_contra hne
+    apply hκ
+    have hM : Mc Ω κ 0 = ∑ j, (2 * κ * lamF ε nN i2 j) • fam (P (Equiv.swap 0 1)) K₀₁ ε i2 iN j := by
+      simp only [Mc, McGenOf, hspec, Finset.smul_sum, smul_smul]
+    rw [hM]
+    refine nonResonant_spectral _ fam_sum (fam_mul h) fun k hk i j =>
+      isUnit_iff_ne_zero.2 fun hk0 => hne ?_
+    have hd : lamF ε nN i2 i - lamF ε nN i2 j ≠ 0 := by
+      intro h0
+      have : (k : ℂ) = 0 := by linear_combination hk0 + 2 * κ * h0
+      exact hk.ne' (by exact_mod_cast this)
+    refine ⟨(k, i, j), ?_⟩
+    simp only
+    rw [div_eq_iff (mul_ne_zero two_ne_zero hd)]
+    linear_combination hk0
   refine kzBraidRepOf_rootDefect_eq_zero Ω κ hΩ hP (bmwRoots ε nN) (fun i => ?_) (fun κ => ?_)
-    (countable_resonant_spectral Ω (lamF ε nN i2) fam_sum (fam_mul h) hspec) j
+    hres j
   · fin_cases i <;> simp only [bmwRoots, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
       Matrix.tail_cons] <;> fun_prop
