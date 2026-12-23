@@ -1,10 +1,10 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:00:59.389815+00:00",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T21:35:24.878545+00:00",
   "computation": "qbeta-sdeformed-leading-bound",
   "scriptFile": "qbeta_sdeformed_leading_bound_probe.py",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "commitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
   "contentBlock": "conj:binding-qbeta-complex-volume",
   "discipline": "scope-(a) magnitude insufficiency of the LEADING NZ form (invariant Im\u00b2u\u22650, \u03ba>0); NOT a scope-(b) exclusion of the channel identity S=Im \ud835\udd19_q (the full quantum complex volume carries the O(u\u2074) tail dropped here). Not a derivation of S = Q_\u03b2/E\u2080 (CAL-2 input; Subgoal-2 open). Anti-fit: \u03ba=\u221a3/4 and Re u=ln q\u2080 derived (A-poly cusp modulus; meridian-holonomy boost); S_\u03bc, S_p cited measurements; no coefficient tuned; no keystone instance fabricated; S not axiomatized; no c_k wired.",
   "description": "Leading-form magnitude bound Im \ud835\udd19\u2084\u2081 \u2264 \u03ba\u00b7Re\u00b2u decouples the open u(q\u2080) into two orthogonal sub-obstructions: muon magnitude (unreachable by leading form + real spin, needs O(u\u2074) tail/enlarged Re u) and proton sign flip (a spin datum). Companion Lean FigureEightComplexVolume.imV\u2084\u2081_le_cuspModulus_reSq / _leading_unreachable_of_lt.",
@@ -70,9 +70,9 @@
     }
   ],
   "allPassed": true,
-  "durationSeconds": 0.000365,
-  "scriptHash": "d467b55a8236",
-  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
+  "durationSeconds": 0.004691,
+  "scriptHash": "097fa8b7cad9",
+  "scriptCommitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

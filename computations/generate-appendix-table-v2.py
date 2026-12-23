@@ -34,7 +34,22 @@ def S(a, b):
 
 m_p = float(S(mu_u, mu_u) + 2 * S(mu_u, mu_d))
 m_n = float(2 * S(mu_u, mu_d) + S(mu_d, mu_d))
-m_e = M_E_MEV
+m_e = float(M_E_MEV)
+
+from decimal import Decimal as _Decimal  # noqa: E402
+from qou_substrate.codata import codata as _codata  # noqa: E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402
+
+_U_MEV = _Decimal(str(_codata("atomic mass constant energy equivalent in MeV").value))
+
+
+def _ame2020_ba(sym: str, a: int) -> float:
+    return float(_Decimal(_nuclide(f"{sym}{a}").ame2020("binding_energy_per_A_keV")) / 1000)
+
+
+def _ame2020_mass_mev(sym: str, a: int) -> float:
+    return float(_Decimal(_nuclide(f"{sym}{a}").ame2020("atomic_mass_micro_u")) * _Decimal("1e-6") * _U_MEV)
+
 
 # (Z, A, sym, name, B/A MeV, observed atomic mass MeV)
 # Observed = nuclear mass (AME2020) + Z*m_e
@@ -53,11 +68,11 @@ elements = [
     (10,  20, "Ne",  "Neon",          _NI.AME2020_BA_Ne20_MEV,  _NI.AME2020_ATOMIC_MASS_Ne20_MEV),
     (11,  23, "Na",  "Sodium",        _NI.AME2020_BA_Na23_MEV,  _NI.AME2020_ATOMIC_MASS_Na23_MEV),
     (12,  24, "Mg",  "Magnesium",     _NI.AME2020_BA_Mg24_MEV,  _NI.AME2020_ATOMIC_MASS_Mg24_MEV),
-    (13,  27, "Al",  "Aluminium",     _NI.AME2020_BA_Al27_MEV,  25132.892),
+    (13,  27, "Al",  "Aluminium",     _NI.AME2020_BA_Al27_MEV,  _ame2020_mass_mev("Al", 27)),
     (14,  28, "Si",  "Silicon",       _NI.AME2020_BA_Si28_MEV,  _NI.AME2020_ATOMIC_MASS_Si28_MEV),
     (15,  31, "P",   "Phosphorus",    _NI.AME2020_BA_P31_MEV,  _NI.AME2020_ATOMIC_MASS_P31_MEV),
-    (16,  32, "S",   "Sulfur",        _NI.AME2020_BA_S32_MEV,  29789.154),
-    (17,  35, "Cl",  "Chlorine",      _NI.AME2020_BA_Cl35_MEV,  32573.454),
+    (16,  32, "S",   "Sulfur",        _NI.AME2020_BA_S32_MEV,  _ame2020_mass_mev("S", 32)),
+    (17,  35, "Cl",  "Chlorine",      _NI.AME2020_BA_Cl35_MEV,  _ame2020_mass_mev("Cl", 35)),
     (18,  40, "Ar",  "Argon",         _NI.AME2020_BA_Ar40_MEV,  _NI.AME2020_ATOMIC_MASS_Ar40_MEV),
     (19,  39, "K",   "Potassium",     _NI.AME2020_BA_K39_MEV,  _NI.AME2020_ATOMIC_MASS_K39_MEV),
     (20,  40, "Ca",  "Calcium",       _NI.AME2020_BA_Ca40_MEV,  _NI.AME2020_ATOMIC_MASS_Ca40_MEV),
@@ -75,7 +90,7 @@ elements = [
     (32,  74, "Ge",  "Germanium",     _NI.AME2020_BA_Ge74_MEV,  _NI.AME2020_ATOMIC_MASS_Ge74_MEV),
     (33,  75, "As",  "Arsenic",       _NI.AME2020_BA_As75_MEV,  _NI.AME2020_ATOMIC_MASS_As75_MEV),
     (34,  80, "Se",  "Selenium",      _NI.AME2020_BA_Se80_MEV,  _NI.AME2020_ATOMIC_MASS_Se80_MEV),
-    (35,  79, "Br",  "Bromine",       8.6961,  73511.439),
+    (35,  79, "Br",  "Bromine",       _ame2020_ba("Br", 79),   _ame2020_mass_mev("Br", 79)),
     (36,  84, "Kr",  "Krypton",       _NI.AME2020_BA_Kr84_MEV,  _NI.AME2020_ATOMIC_MASS_Kr84_MEV),
     (37,  85, "Rb",  "Rubidium",      _NI.AME2020_BA_Rb85_MEV,  _NI.AME2020_ATOMIC_MASS_Rb85_MEV),
     (38,  88, "Sr",  "Strontium",     _NI.AME2020_BA_Sr88_MEV,  _NI.AME2020_ATOMIC_MASS_Sr88_MEV),
@@ -83,19 +98,19 @@ elements = [
     (40,  90, "Zr",  "Zirconium",     _NI.AME2020_BA_Zr90_MEV,  _NI.AME2020_ATOMIC_MASS_Zr90_MEV),
     (41,  93, "Nb",  "Niobium",       _NI.AME2020_BA_Nb93_MEV,  _NI.AME2020_ATOMIC_MASS_Nb93_MEV),
     (42,  98, "Mo",  "Molybdenum",    _NI.AME2020_BA_Mo98_MEV,  _NI.AME2020_ATOMIC_MASS_Mo98_MEV),
-    (43,  98, "Tc",  "Technetium",    8.5937,  91201.690),
+    (43,  98, "Tc",  "Technetium",    _ame2020_ba("Tc", 98),   _ame2020_mass_mev("Tc", 98)),
     (44, 102, "Ru",  "Ruthenium",     _NI.AME2020_BA_Ru102_MEV,  _NI.AME2020_ATOMIC_MASS_Ru102_MEV),
     (45, 103, "Rh",  "Rhodium",       _NI.AME2020_BA_Rh103_MEV,  _NI.AME2020_ATOMIC_MASS_Rh103_MEV),
-    (46, 106, "Pd",  "Palladium",     8.5670,  98650.068),
+    (46, 106, "Pd",  "Palladium",     _ame2020_ba("Pd", 106),  _ame2020_mass_mev("Pd", 106)),
     (47, 107, "Ag",  "Silver",        _NI.AME2020_BA_Ag107_MEV,  _NI.AME2020_ATOMIC_MASS_Ag107_MEV),
-    (48, 114, "Cd",  "Cadmium",       8.5398, 106099.565),
+    (48, 114, "Cd",  "Cadmium",       _ame2020_ba("Cd", 114),  _ame2020_mass_mev("Cd", 114)),
     (49, 115, "In",  "Indium",        _NI.AME2020_BA_In115_MEV, _NI.AME2020_ATOMIC_MASS_In115_MEV),
     (50, 120, "Sn",  "Tin",           _NI.AME2020_BA_Sn120_MEV, _NI.AME2020_ATOMIC_MASS_Sn120_MEV),
     (51, 121, "Sb",  "Antimony",      _NI.AME2020_BA_Sb121_MEV, _NI.AME2020_ATOMIC_MASS_Sb121_MEV),
-    (52, 130, "Te",  "Tellurium",     8.4390, 121006.014),
+    (52, 130, "Te",  "Tellurium",     _ame2020_ba("Te", 130),  _ame2020_mass_mev("Te", 130)),
     (53, 127, "I",   "Iodine",        _NI.AME2020_BA_I127_MEV, _NI.AME2020_ATOMIC_MASS_I127_MEV),
     (54, 132, "Xe",  "Xenon",         _NI.AME2020_BA_Xe132_MEV, _NI.AME2020_ATOMIC_MASS_Xe132_MEV),
-    (55, 133, "Cs",  "Caesium",       8.4100, _NI.AME2020_ATOMIC_MASS_Cs133_MEV),
+    (55, 133, "Cs",  "Caesium",       _ame2020_ba("Cs", 133),  _NI.AME2020_ATOMIC_MASS_Cs133_MEV),
     (56, 138, "Ba",  "Barium",        _NI.AME2020_BA_Ba138_MEV, _NI.AME2020_ATOMIC_MASS_Ba138_MEV),
     (57, 139, "La",  "Lanthanum",     _NI.AME2020_BA_La139_MEV, _NI.AME2020_ATOMIC_MASS_La139_MEV),
     (58, 140, "Ce",  "Cerium",        _NI.AME2020_BA_Ce140_MEV, _NI.AME2020_ATOMIC_MASS_Ce140_MEV),
@@ -104,34 +119,34 @@ elements = [
     (61, 145, "Pm",  "Promethium",    _NI.AME2020_BA_Pm145_MEV, _NI.AME2020_ATOMIC_MASS_Pm145_MEV),
     (62, 152, "Sm",  "Samarium",      _NI.AME2020_BA_Sm152_MEV, _NI.AME2020_ATOMIC_MASS_Sm152_MEV),
     (63, 153, "Eu",  "Europium",      _NI.AME2020_BA_Eu153_MEV, _NI.AME2020_ATOMIC_MASS_Eu153_MEV),
-    (64, 158, "Gd",  "Gadolinium",    8.2140, 147103.801),
-    (65, 159, "Tb",  "Terbium",       8.1990, 148036.810),
-    (66, 164, "Dy",  "Dysprosium",    8.1865, 152694.974),
-    (67, 165, "Ho",  "Holmium",       8.1710, 153628.020),
-    (68, 166, "Er",  "Erbium",        8.1690, 154559.051),
-    (69, 169, "Tm",  "Thulium",       8.1460, 157356.374),
-    (70, 174, "Yb",  "Ytterbium",     8.1280, 162015.811),
-    (71, 175, "Lu",  "Lutetium",      8.1165, 162948.512),
-    (72, 180, "Hf",  "Hafnium",       8.0985, 167608.184),
-    (73, 181, "Ta",  "Tantalum",      8.0870, 168540.893),
-    (74, 184, "W",   "Tungsten",      8.0639, 171338.789),
-    (75, 187, "Re",  "Rhenium",       8.0390, 174137.224),
-    (76, 192, "Os",  "Osmium",        8.0194, 178797.845),
-    (77, 193, "Ir",  "Iridium",       8.0060, 179731.221),
-    (78, 195, "Pt",  "Platinum",      7.9930, 181596.049),
-    (79, 197, "Au",  "Gold",          7.9759, 183461.707),
-    (80, 202, "Hg",  "Mercury",       7.9530, 188123.533),
-    (81, 205, "Tl",  "Thallium",      7.9370, 190920.960),
+    (64, 158, "Gd",  "Gadolinium",    _ame2020_ba("Gd", 158),  _ame2020_mass_mev("Gd", 158)),
+    (65, 159, "Tb",  "Terbium",       _ame2020_ba("Tb", 159),  _ame2020_mass_mev("Tb", 159)),
+    (66, 164, "Dy",  "Dysprosium",    _ame2020_ba("Dy", 164),  _ame2020_mass_mev("Dy", 164)),
+    (67, 165, "Ho",  "Holmium",       _ame2020_ba("Ho", 165),  _ame2020_mass_mev("Ho", 165)),
+    (68, 166, "Er",  "Erbium",        _ame2020_ba("Er", 166),  _ame2020_mass_mev("Er", 166)),
+    (69, 169, "Tm",  "Thulium",       _ame2020_ba("Tm", 169),  _ame2020_mass_mev("Tm", 169)),
+    (70, 174, "Yb",  "Ytterbium",     _ame2020_ba("Yb", 174),  _ame2020_mass_mev("Yb", 174)),
+    (71, 175, "Lu",  "Lutetium",      _ame2020_ba("Lu", 175),  _ame2020_mass_mev("Lu", 175)),
+    (72, 180, "Hf",  "Hafnium",       _ame2020_ba("Hf", 180),  _ame2020_mass_mev("Hf", 180)),
+    (73, 181, "Ta",  "Tantalum",      _ame2020_ba("Ta", 181),  _ame2020_mass_mev("Ta", 181)),
+    (74, 184, "W",   "Tungsten",      _ame2020_ba("W", 184),   _ame2020_mass_mev("W", 184)),
+    (75, 187, "Re",  "Rhenium",       _ame2020_ba("Re", 187),  _ame2020_mass_mev("Re", 187)),
+    (76, 192, "Os",  "Osmium",        _ame2020_ba("Os", 192),  _ame2020_mass_mev("Os", 192)),
+    (77, 193, "Ir",  "Iridium",       _ame2020_ba("Ir", 193),  _ame2020_mass_mev("Ir", 193)),
+    (78, 195, "Pt",  "Platinum",      _ame2020_ba("Pt", 195),  _ame2020_mass_mev("Pt", 195)),
+    (79, 197, "Au",  "Gold",          _ame2020_ba("Au", 197),  _ame2020_mass_mev("Au", 197)),
+    (80, 202, "Hg",  "Mercury",       _ame2020_ba("Hg", 202),  _ame2020_mass_mev("Hg", 202)),
+    (81, 205, "Tl",  "Thallium",      _ame2020_ba("Tl", 205),  _ame2020_mass_mev("Tl", 205)),
     (82, 208, "Pb",  "Lead",          _NI.AME2020_BA_Pb208_MEV, _NI.AME2020_ATOMIC_MASS_Pb208_MEV),
     (83, 209, "Bi",  "Bismuth",       _NI.AME2020_BA_Bi209_MEV, _NI.AME2020_ATOMIC_MASS_Bi209_MEV),
     (84, 209, "Po",  "Polonium",      _NI.AME2020_BA_Po209_MEV, _NI.AME2020_ATOMIC_MASS_Po209_MEV),
-    (85, 210, "At",  "Astatine",      7.8147, _NI.AME2020_ATOMIC_MASS_At210_MEV),
-    (86, 222, "Rn",  "Radon",         7.7227, 206802.402),
-    (87, 223, "Fr",  "Francium",      7.7095, 207736.395),
+    (85, 210, "At",  "Astatine",      _ame2020_ba("At", 210),  _NI.AME2020_ATOMIC_MASS_At210_MEV),
+    (86, 222, "Rn",  "Radon",         _ame2020_ba("Rn", 222),  _ame2020_mass_mev("Rn", 222)),
+    (87, 223, "Fr",  "Francium",      _ame2020_ba("Fr", 223),  _ame2020_mass_mev("Fr", 223)),
     (88, 226, "Ra",  "Radium",        _NI.AME2020_BA_Ra226_MEV, _NI.AME2020_ATOMIC_MASS_Ra226_MEV),
     (89, 227, "Ac",  "Actinium",      _NI.AME2020_BA_Ac227_MEV, _NI.AME2020_ATOMIC_MASS_Ac227_MEV),
     (90, 232, "Th",  "Thorium",       _NI.AME2020_BA_Th232_MEV, _NI.AME2020_ATOMIC_MASS_Th232_MEV),
-    (91, 231, "Pa",  "Protactinium",  7.6138, 215210.173),
+    (91, 231, "Pa",  "Protactinium",  _ame2020_ba("Pa", 231),  _ame2020_mass_mev("Pa", 231)),
     (92, 238, "U",   "Uranium",       _NI.AME2020_BA_U238_MEV, _NI.AME2020_ATOMIC_MASS_U238_MEV),
 ]
 

@@ -140,7 +140,7 @@ def main():
             if rel is None:
                 print(f"  no relation  ({dt:.2f}s)")
                 relations.append({"tol_dps": tol_dps, "relation": None,
-                                  "walltime_s": dt})
+                                  "walltime_s": f"{dt:.6f}"})
                 continue
             terms = [(int(c), lab) for c, lab in zip(rel, labels) if c != 0]
             check = sum(c * v for c, v in zip(rel, values))
@@ -162,7 +162,7 @@ def main():
                 "relation":      terms,
                 "max_abs_coef":  max(abs(c) for c, _ in terms),
                 "residual":      mp.nstr(abs(check), 12),
-                "walltime_s":    dt,
+                "walltime_s":    f"{dt:.6f}",
             })
         except Exception as e:
             print(f"  EXCEPTION: {e}")

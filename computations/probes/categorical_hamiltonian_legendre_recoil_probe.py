@@ -49,7 +49,7 @@ from qou_substrate.witness import WitnessBuilder, q0_comparison  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 80
-mp.dps = WORK_DPS
+set_compute_dps(max(WORK_DPS, mp.dps))
 
 
 def fmt80(val: mp.mpf) -> str:
@@ -264,7 +264,7 @@ def evaluate_recoil_at_pin(q_val: mp.mpf, m_e: mp.mpf, m_p: mp.mpf, m_n: mp.mpf,
 
 
 def main() -> int:
-    mp.dps = WORK_DPS
+    set_compute_dps(max(WORK_DPS, mp.dps))
     q_p = q_at(WORK_DPS)
     q_mu = q_muon_at(WORK_DPS)
     m_e = mp.mpf(M_E_MEV_STR)
