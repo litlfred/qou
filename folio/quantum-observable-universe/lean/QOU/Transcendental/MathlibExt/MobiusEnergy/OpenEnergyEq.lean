@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -16,7 +17,6 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcLengthPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcIntegralSub
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurvePeriodicDeriv
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveContDiffSpeed
@@ -65,6 +65,6 @@ theorem openEnergy_eq (h : IsClosedCurve p γ) (hη : IsOpenCurve η t (t + p))
   rw [e1, e2, intervalIntegral.integral_sub h.intervalIntegrable_inner (hc.intervalIntegrable _ _),
     intervalIntegral.integral_const_mul]
   change energy p γ - 4 / arcLength γ p * arcLength γ p = _
-  rw [div_mul_cancel₀ _ h.arc.length_pos.ne']
+  rw [div_mul_cancel₀ _ ((strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).pos_of_map_add h.arc.per h.arc.pos).ne']
 
 end MobiusEnergy

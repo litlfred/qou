@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -22,7 +23,6 @@ import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcTendstoRight
 import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcTendstoLeft
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveHasDerivAt
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveArc
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveIntervalIntegrableIntegrand
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IntegralOfNonnegDeriv
 import QOU.Transcendental.MathlibExt.MobiusEnergy.HasDerivAtView
@@ -62,7 +62,7 @@ theorem integral_integrand (t : ℝ) : IntervalIntegrable (defect γ t) volume t
     intervalIntegral.continuous_primitive (fun a b => hi a b) t
   have hd (s : ℝ) (hs : s ∈ Ioo t (t + p)) : HasDerivAt (fun s => (∫ x in t..s, integrand p γ t x)
       + (⟪view γ t s, deriv γ t⟫ + ‖deriv γ t‖ * prim ℓ (S s - S t))) (defect γ t s) s := by
-    have hne := h.ne_of_mem_Ioo hs
+    have hne := h.periodic.ne_of_mem_Ioo h.pos h.injOn hs
     have h1 : HasDerivAt (fun s => ∫ x in t..s, integrand p γ t x) (integrand p γ t s) s :=
       intervalIntegral.integral_hasDerivAt_right (hi t s)
         (h.continuousOn_integrand t |>.stronglyMeasurableAtFilter isOpen_Ioo s hs)

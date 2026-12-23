@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -17,10 +18,8 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.NormCoeEqMin
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcMem
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveContDiffSpeed
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveArc
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveContinuousArcLength
 
 /-!
@@ -48,11 +47,11 @@ theorem continuousOn_integrand (t : ℝ) : ContinuousOn (integrand p γ t) (Ioo 
   have hv := h.contDiff_speed.continuous
   refine ContinuousOn.mul (ContinuousOn.sub ?_ ?_) (hv.mul continuous_const).continuousOn
   · exact continuousOn_const.div (by fun_prop) fun s hs =>
-      pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (h.ne_of_mem_Ioo hs)))
+      pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (h.periodic.ne_of_mem_Ioo h.pos h.injOn hs)))
   · have hq : Continuous fun s : ℝ => ((arcLength γ s - arcLength γ t : ℝ) : AddCircle (arcLength γ p)) :=
       (AddCircle.continuous_mk' _).comp (by fun_prop)
     refine continuousOn_const.div (hq.norm.pow 2).continuousOn fun s hs => ?_
-    have := h.arc.mem hs
+    have := (strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).sub_mem_Ioo_of_map_add h.arc.per hs
     rw [norm_coe_eq_min this.1.le this.2.le]
     exact pow_ne_zero 2 (lt_min this.1 (sub_pos.2 this.2)).ne'
 

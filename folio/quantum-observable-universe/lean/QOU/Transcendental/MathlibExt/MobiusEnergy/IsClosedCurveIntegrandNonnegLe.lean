@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -17,7 +18,6 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.NormCoeEqMin
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcLengthPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveArc
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveChordLe
 
@@ -57,7 +57,7 @@ theorem integrand_nonneg_le {M m V t s : ℝ} (hM : 0 < M) (hm : 0 < m) (hts : t
       (fun x _ => (h.arc.hasDeriv x).differentiableAt.differentiableWithinAt)
       (fun x _ => by rw [(h.arc.hasDeriv x).deriv]; exact hV x) t (mem_univ _) s (mem_univ _) hts.le
   have hφ0 : 0 < φ := (mul_pos hm hd).trans_le hφ1
-  have hl := h.arc.length_pos
+  have hl := ((strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).pos_of_map_add h.arc.per h.arc.pos)
   rw [integrand, norm_coe_eq_min hφ0.le (by linarith), min_eq_left (by linarith)]
   have hc := h.chord_le hts.le
   rw [← hφ] at hc

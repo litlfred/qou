@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -16,7 +17,6 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcLengthPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcIntegralSub
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveHasDerivAt
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveContDiffSpeed
@@ -72,6 +72,8 @@ theorem energy_eq_of_chordRelated {p : ℝ} {γ : ℝ → E} {η : ℝ → F} {r
       ((continuous_const.mul h.contDiff_speed.continuous).intervalIntegrable _ _),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
   change 4 / arcLength η p * arcLength η p - 4 / arcLength γ p * arcLength γ p = 0
-  rw [div_mul_cancel₀ _ h.arc.length_pos.ne', div_mul_cancel₀ _ h'.arc.length_pos.ne', sub_self]
+  have hl := (strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).pos_of_map_add h.arc.per h.arc.pos
+  have hl' := (strictMono_of_hasDerivAt_pos h'.arc.hasDeriv h'.arc.speed).pos_of_map_add h'.arc.per h'.arc.pos
+  rw [div_mul_cancel₀ _ hl.ne', div_mul_cancel₀ _ hl'.ne', sub_self]
 
 end MobiusEnergy

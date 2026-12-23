@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -17,8 +18,6 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.TendstoInvPrimitive
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcStrictMono
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcLengthPos
 
 /-!
 # The Möbius energy of a closed curve: `tendsto_left`
@@ -50,12 +49,12 @@ theorem tendsto_left (t : ℝ) : Tendsto (fun s => v t * prim ℓ (S s - S t) + 
       exact show s - p < t by linarith
   have h2 : ∀ᶠ s in 𝓝[<] (t + p), ℓ / 2 < S s - S t := by
     have : ContinuousAt (fun s => S s - S t) (t + p) := (h.hasDeriv _).continuousAt.sub continuousAt_const
-    have h3 := this.eventually (Ioi_mem_nhds (show ℓ / 2 < S (t + p) - S t by rw [h.per]; linarith [h.length_pos]))
+    have h3 := this.eventually (Ioi_mem_nhds (show ℓ / 2 < S (t + p) - S t by rw [h.per]; linarith [((strictMono_of_hasDerivAt_pos h.hasDeriv h.speed).pos_of_map_add h.per h.pos)]))
     exact h3.filter_mono nhdsWithin_le_nhds
   refine (((h1.comp ht).neg.sub_const (2 * v t / ℓ)).congr' ?_).trans_eq ?_
   · filter_upwards [h2, self_mem_nhdsWithin] with s hs hs'
     have hp : S s = S (s - p) + ℓ := by rw [← h.per, sub_add_cancel]
-    have hlt : S (s - p) - S t < 0 := sub_neg.2 (h.strictMono (by have : s < t + p := hs'; linarith))
+    have hlt : S (s - p) - S t < 0 := sub_neg.2 ((strictMono_of_hasDerivAt_pos h.hasDeriv h.speed) (by have : s < t + p := hs'; linarith))
     rw [prim, if_neg (not_le.2 hs)]
     simp only [Function.comp]
     rw [show ℓ - (S s - S t) = -(S (s - p) - S t) by rw [hp]; ring, show s - p - t = s - (t + p) by ring]

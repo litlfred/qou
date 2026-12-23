@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -17,7 +18,6 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveContDiffDeriv
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 
 /-!
 # The Möbius energy of a closed curve: `continuousOn_defect`
@@ -42,7 +42,7 @@ theorem continuousOn_defect (t : ℝ) : ContinuousOn (defect γ t) (Ioo t (t + p
   have hγ := h.smooth.continuous
   have hd := h.contDiff_deriv.continuous
   have hne (s : ℝ) (hs : s ∈ Ioo t (t + p)) : ‖γ s - γ t‖ ≠ 0 :=
-    norm_ne_zero_iff.2 (sub_ne_zero.2 (h.ne_of_mem_Ioo hs))
+    norm_ne_zero_iff.2 (sub_ne_zero.2 (h.periodic.ne_of_mem_Ioo h.pos h.injOn hs))
   refine ContinuousOn.sub (ContinuousOn.div ?_ (by fun_prop) fun s hs => pow_ne_zero 2 (hne s hs))
     (ContinuousOn.div ?_ (by fun_prop) fun s hs => pow_ne_zero 4 (hne s hs))
   · exact ((hd.norm.mul continuous_const).add (hd.inner continuous_const)).continuousOn

@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -18,14 +19,12 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.TendstoInvPrimitive
 import QOU.Transcendental.MathlibExt.MobiusEnergy.HasDerivAtPrim
-import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcMem
 import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcHasDerivAtPrim
 import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcTendstoRight
 import QOU.Transcendental.MathlibExt.MobiusEnergy.ArcTendstoLeft
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveHasDerivAt
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurvePeriodicDeriv
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveArc
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurvePeriodicIntegrand
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveContinuousArcLength
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveMeasurableIntegrand
@@ -70,9 +69,9 @@ theorem integral_openIntegrand (h : IsClosedCurve p γ) (hη : IsOpenCurve η t 
     intervalIntegral.continuous_primitive (fun a b => hi a b) x
   have hne {s : ℝ} (hs : s ∈ Ioo t (t + p)) (h0 : s ≠ x) : γ s ≠ γ x := by
     rcases h0.lt_or_gt with h1 | h1
-    · have := h.ne_of_mem_Ioo (t := x) (s := s + p) ⟨by linarith [hs.1, hx.2], by linarith⟩
+    · have := h.periodic.ne_of_mem_Ioo h.pos h.injOn (t := x) (s := s + p) ⟨by linarith [hs.1, hx.2], by linarith⟩
       rwa [h.periodic] at this
-    · exact h.ne_of_mem_Ioo ⟨h1, by linarith [hs.2, hx.1]⟩
+    · exact h.periodic.ne_of_mem_Ioo h.pos h.injOn ⟨h1, by linarith [hs.2, hx.1]⟩
   have hnn {s : ℝ} (hs : s ∈ Ioo t (t + p)) (h0 : s ≠ x) : 0 ≤ openIntegrand η x s := by
     refine hη.openIntegrand_nonneg hx hs fun e => ?_
     have := hr.chord s hs x hx
@@ -107,7 +106,7 @@ theorem integral_openIntegrand (h : IsClosedCurve p γ) (hη : IsOpenCurve η t 
   have hPx := (hcp.tendsto x)
   rw [intervalIntegral.integral_same] at hPx
   have hend : ContinuousAt (prim ℓ) (S (t + p) - S x) := by
-    have := h.arc.mem (t := x) (s := t + p) ⟨hx.2, by linarith [hx.1]⟩
+    have := (strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).sub_mem_Ioo_of_map_add h.arc.per (t := x) (s := t + p) ⟨hx.2, by linarith [hx.1]⟩
     exact (hasDerivAt_prim this.1 this.2).continuousAt
   have hSc := h.continuous_arcLength
   -- the part after `x`

@@ -1,3 +1,4 @@
+import MathlibExt.Order.PeriodicArc
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -18,7 +19,6 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveHasDerivAt
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveSpeedPos
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.HasDerivAtView
 import QOU.Transcendental.MathlibExt.MobiusEnergy.NormDerivView
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveTendstoInnerViewRight
@@ -87,7 +87,7 @@ theorem defect_eq_zero_of_isRoundCircle (hC : IsRoundCircle (range γ)) {t s : �
   -- the velocity of the inverted curve is orthogonal to the radius too
   have hYM (x : ℝ) (hx : x ∈ Ioo t (t + p)) : ⟪view γ t x, γ t - c⟫ = -1 / 2 := by
     obtain ⟨a, b, e1, e2⟩ := hin x
-    have h0 : ‖γ x - γ t‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (h.ne_of_mem_Ioo hx)))
+    have h0 : ‖γ x - γ t‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (h.periodic.ne_of_mem_Ioo h.pos h.injOn hx)))
     have h3 : γ x - γ t = (a - m₁) • e + (b - m₂) • f := by
       rw [show γ x - γ t = (γ x - c) - (γ t - c) by abel, e2, hM, sub_smul, sub_smul]; abel
     rw [view, inner_smul_left, conj_trivial, inv_mul_eq_iff_eq_mul₀ h0, h3, cN, hM, cI]
@@ -98,7 +98,7 @@ theorem defect_eq_zero_of_isRoundCircle (hC : IsRoundCircle (range γ)) {t s : �
       obtain ⟨a', b', e3⟩ := hT x
       have h3 : γ x - γ t = (a - m₁) • e + (b - m₂) • f := by
         rw [show γ x - γ t = (γ x - c) - (γ t - c) by abel, e2, hM, sub_smul, sub_smul]; abel
-      rw [(hasDerivAt_view (h.hasDerivAt x) (h.ne_of_mem_Ioo hx)).deriv, e3, h3]
+      rw [(hasDerivAt_view (h.hasDerivAt x) (h.periodic.ne_of_mem_Ioo h.pos h.injOn hx)).deriv, e3, h3]
       set r := (‖(a - m₁) • e + (b - m₂) • f‖ ^ 2)⁻¹
       set q := 2 * ⟪a' • e + b' • f, (a - m₁) • e + (b - m₂) • f⟫ / ‖(a - m₁) • e + (b - m₂) • f‖ ^ 4
       exact ⟨r * a' - q * (a - m₁), r * b' - q * (b - m₂), by module⟩
@@ -127,9 +127,9 @@ theorem defect_eq_zero_of_isRoundCircle (hC : IsRoundCircle (range γ)) {t s : �
     intro h0
     have h1 := hpar x hx
     rw [h0, abs_zero, mul_eq_zero, or_iff_right (h.speed_pos t).ne',
-      (hasDerivAt_view (h.hasDerivAt x) (h.ne_of_mem_Ioo hx)).deriv,
-      norm_deriv_view (sub_ne_zero.2 (h.ne_of_mem_Ioo hx))] at h1
-    have : 0 < ‖γ x - γ t‖ := norm_pos_iff.2 (sub_ne_zero.2 (h.ne_of_mem_Ioo hx))
+      (hasDerivAt_view (h.hasDerivAt x) (h.periodic.ne_of_mem_Ioo h.pos h.injOn hx)).deriv,
+      norm_deriv_view (sub_ne_zero.2 (h.periodic.ne_of_mem_Ioo h.pos h.injOn hx))] at h1
+    have : 0 < ‖γ x - γ t‖ := norm_pos_iff.2 (sub_ne_zero.2 (h.periodic.ne_of_mem_Ioo h.pos h.injOn hx))
     exact (div_pos (h.speed_pos x) (pow_pos this 2)).ne' h1
   have hd (x : ℝ) (hx : x ∈ Ioo t (t + p)) :
       HasDerivAt (fun y => ⟪view γ t y, deriv γ t⟫) ⟪deriv (view γ t) x, deriv γ t⟫ x := by

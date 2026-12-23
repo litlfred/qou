@@ -1,8 +1,8 @@
+import MathlibExt.Order.PeriodicArc
 import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import QOU.Transcendental.MathlibExt.MobiusEnergy.LoopDefs
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveNeOfMemIoo
 import QOU.Transcendental.MathlibExt.MobiusEnergy.IsClosedCurveIntegrableIntegrand
 import QOU.Transcendental.MathlibExt.MobiusEnergy.ChordRelatedSpeed
 import QOU.Transcendental.MathlibExt.MobiusEnergy.DistCircle
@@ -36,7 +36,7 @@ theorem IsClosedCurve.loopEnergy_eq {p : ℝ} {γ : ℝ → E} (h : IsClosedCurv
     have key : s = t ∨ 0 < ‖γ s - γ t‖ ∧ ‖γ s - γ t‖ ≤ ‖((s - t : ℝ) : AddCircle p)‖ := by
       have aux {t s : ℝ} (hts : t < s) (hs : s < t + p) :
           0 < ‖γ s - γ t‖ ∧ ‖γ s - γ t‖ ≤ ‖((s - t : ℝ) : AddCircle p)‖ := by
-        refine ⟨norm_pos_iff.2 (sub_ne_zero.2 (h.ne_of_mem_Ioo ⟨hts, hs⟩)), ?_⟩
+        refine ⟨norm_pos_iff.2 (sub_ne_zero.2 (h.periodic.ne_of_mem_Ioo h.pos h.injOn ⟨hts, hs⟩)), ?_⟩
         rw [dist_circle ⟨hts.le, hs.le⟩]
         have a1 := hlip.dist_le_mul s t
         have a2 := hlip.dist_le_mul s (t + p)
