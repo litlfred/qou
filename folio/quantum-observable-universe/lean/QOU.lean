@@ -75,6 +75,7 @@ import BraidKnotOctonion.HeckeMurnaghanNakayama
 import BraidKnotOctonion.BrokenRimHook
 import BraidKnotOctonion.RationalSchur
 import BraidKnotOctonion.BrokenRimTableaux
+import BraidKnotOctonion.PowerSumHooks
 import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeSemisimpleCriterion
 import BraidKnotOctonion.HeckeSemisimpleGeneral
