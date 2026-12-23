@@ -2284,6 +2284,360 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
    "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+  },
+  "MathlibExt/BringTritangentOrbits.lean": {
+   "field-class": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: planes and points of contact are projective, a point is a scalar multiple of a listed one and the scalar is a quotient of coordinates, which need not exist over a domain. Probe over [CommRing] [IsDomain]: 57 errors, first: failed to synthesize HDiv K K ?m.202."
+  },
+  "MathlibExt/BringTritangentPlanes.lean": {
+   "field-class": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: planes and points of contact are projective, a point is a scalar multiple of a listed one and the scalar is a quotient of coordinates, which need not exist over a domain. Probe over [CommRing] [IsDomain]: 4 errors, first: failed to synthesize HDiv K K ?m.7467."
+  },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroup.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 3 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroupAnyField.lean": {
+   "field-class": 7,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 11 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/Automorphisms.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 38 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/BaseChangeDegree.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/BringGenus/CanonicalMap.lean": {
+   "field-class": 3,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 62 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/EqualCoordinates.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 5 errors, first: failed to synthesize Inv k."
+  },
+  "QOU/MathlibExt/BringGenus/FourierPoint.lean": {
+   "field-class": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 3 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/LocalContact.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/LowDegree.lean": {
+   "field-class": 10,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 78 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/LowDegreeModel.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperelliptic.lean": {
+   "field-class": 10,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 22 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperellipticAnyField.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 10 errors, first: failed to synthesize DivisionRing K."
+  },
+  "QOU/MathlibExt/BringGenus/PermutationAutomorphisms.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 78 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/PlaceOrders.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/PlacesOfPoints.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 59 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/PointsAtPlaces.lean": {
+   "field-class": 9,
+   "field-tactic": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 44 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/PoleDegree.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 71 errors, first: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached."
+  },
+  "QOU/MathlibExt/BringGenus/SectionDegree.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassCanonical.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 33 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassLocal.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 40 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassPoints.lean": {
+   "field-class": 8,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 45 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean": {
+   "field-class": 7,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 9 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassValues.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Adapted.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/Plucker/Different.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 7 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/Plucker/DivDx.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Extend.lean": {
+   "field-class": 3,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize DivisionRing K."
+  },
+  "QOU/MathlibExt/Plucker/Local.lean": {
+   "field-class": 4,
+   "field-tactic": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/Plucker/Main.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 26 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Places.lean": {
+   "field-class": 6,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 52 errors, first: Type mismatch (algebraMap k[X] (RatFunc k)) (derivative p)."
+  },
+  "QOU/MathlibExt/Plucker/RatFuncDeriv.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 6 errors, first: Type mismatch quotDeriv p q."
+  },
+  "QOU/MathlibExt/Plucker/Weight.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 89 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Wronskian.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 8 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
+   "field-class": 2,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 76 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 74 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringRulings.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTheta.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCover.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 97 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCoverOrders.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field E."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicStabilizer.lean": {
+   "field-class": 4,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 18 errors, first: failed to synthesize Field E."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/DoubleCover.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 80 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPointCounts.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 39 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPoints.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointCover.lean": {
+   "field-class": 2,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointSymmetry.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourMaximal.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 53 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder120.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 89 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 82 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Differential.lean": {
+   "field-class": 7,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 80 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Hurwitz.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 20 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60PowerSums.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
+   "field-class": 8,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 61 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 69 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PlaceOrbits.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 39 errors, first: failed to synthesize DivisionRing K."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointDivisors.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointValues.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 19 errors, first: failed to synthesize Field E."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuadraticOverLine.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 25 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuotientByGroup.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/RamifiedOrders.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field L."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Signature.lean": {
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: no field binder; the counts are field_simp in the Hurwitz bound 1 - sum 1/a_i >= 1/42, proved in the ordered field Q with linarith, an order construct the base-ring rule exempts. Restating it over N with denominators cleared is tracked in the bean."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 79 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCurves.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveOrders.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 33 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveSignature.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 55 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveWeierstrass.lean": {
+   "field-class": 15,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 17 errors, first: failed to synthesize Field k."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
