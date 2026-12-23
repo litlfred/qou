@@ -41,8 +41,8 @@ ordered-commutative-ring formalization (`0 ℝ/ℂ`, `0 [Field]`, `0 field_simp`
      cleared `B_eff = 1 + 3 g_A^{(0)}(q)²` (`mirrorHalf_su4_casimir_three`) over every `[CommRing R]`.
    - Formalizes the Mayer–Jensen open-subshell single-particle degeneracy product
      `mayerJensenDegProd(2 j_n, 2 j_p) = (2 j_n + 1)(2 j_p + 1)` and pair factor
-     `S_MJ(j_n, j_p) = 1 / ((2 j_n + 1)(2 j_p + 1))` (`1/48` on `¹³⁷Cs`, `1/12` on `⁹⁰Sr`,
-     `1/32` on `⁶⁰Co`, `1/100` on `²¹⁰Bi`).
+     `S_MJ(j_n, j_p) = 1 / ((2 j_n + 1)(2 j_p + 1))` (`1/96` on `¹³⁷Cs`, `1/12` on `⁹⁰Sr`,
+     `1/48` on `⁶⁰Co`, `1/100` on `²¹⁰Bi`).
 
 4. **§4 — `§3b-cond` Hypothesis Classes (`0` Global Instances + Constructive `trivialModel`s):**
    - `BetaTransferMatrixPerQuarkScaleClass`: formalizes over any strict linearly ordered
@@ -154,7 +154,10 @@ inductive BetaSelectionSector : Type
   | firstForbiddenNonUnique : BetaSelectionSector
   deriving DecidableEq, Repr
 
-/-- Classifies a `β⁻` transition `(Z, N) → (Z + 1, N - 1)` by its `Λ_FCC` shell and belt jumps. -/
+/-- Classifies a `β⁻` transition `(Z, N) → (Z + 1, N - 1)` by its `Λ_FCC` shell and belt jumps.
+The only inputs are the counts `(Z, N)`, with shells filled in order, so the grade describes the
+transition of the last neutron to the first open proton shell. A decay that fills a higher proton
+shell, or converts a neutron from a lower shell, is outside its scope. -/
 def classifyBetaTransition (Z N : ℕ) : BetaSelectionGrade :=
   let dn := deltaNOsc Z N
   let db := deltaBelt Z N
@@ -456,18 +459,18 @@ def mayerJensenPairFactorQ (twoJn twoJp : ℕ) : ℚ :=
 1. Over any strict linearly ordered `[CommRing K]`, any element `sMJ : K` clearing the degeneracy
    product `((2 j_n + 1)(2 j_p + 1) : K) * sMJ = 1` satisfies `0 < sMJ ∧ sMJ ≤ 1`;
 2. Over `ℚ`:
-   - `¹³⁷Cs (1h_{11/2} → 2d_{3/2})`: `S_MJ(11/2, 3/2) = 1 / 48`,
+   - `¹³⁷Cs (1h_{11/2} → 1g_{7/2})`: `S_MJ(11/2, 7/2) = 1 / 96`,
    - `⁹⁰Sr (2d_{5/2} → 2p_{1/2})`: `S_MJ(5/2, 1/2) = 1 / 12`,
-   - `⁶⁰Co (1f_{7/2} → 2p_{3/2})`: `S_MJ(7/2, 3/2) = 1 / 32`,
+   - `⁶⁰Co (1f_{5/2} → 1f_{7/2})`: `S_MJ(5/2, 7/2) = 1 / 48`,
    - `²¹⁰Bi (2g_{9/2} → 1h_{9/2})`: `S_MJ(9/2, 9/2) = 1 / 100`. -/
 theorem mayerJensenPairFactor_bounds_and_benchmarks :
     (∀ {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
       (twoJn twoJp : ℕ) (sMJ : K),
       ((mayerJensenDegProd twoJn twoJp : ℕ) : K) * sMJ = 1 →
       0 < sMJ ∧ sMJ ≤ 1) ∧
-    mayerJensenPairFactorQ 11 3 = 1 / 48 ∧
+    mayerJensenPairFactorQ 11 7 = 1 / 96 ∧
     mayerJensenPairFactorQ 5 1 = 1 / 12 ∧
-    mayerJensenPairFactorQ 7 3 = 1 / 32 ∧
+    mayerJensenPairFactorQ 5 7 = 1 / 48 ∧
     mayerJensenPairFactorQ 9 9 = 1 / 100 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro K _ _ _ twoJn twoJp sMJ hs
@@ -566,9 +569,9 @@ theorem fcc_gamow_teller_selection_package :
         (twoJn twoJp : ℕ) (sMJ : K),
         ((mayerJensenDegProd twoJn twoJp : ℕ) : K) * sMJ = 1 →
         0 < sMJ ∧ sMJ ≤ 1) ∧
-      mayerJensenPairFactorQ 11 3 = 1 / 48 ∧
+      mayerJensenPairFactorQ 11 7 = 1 / 96 ∧
       mayerJensenPairFactorQ 5 1 = 1 / 12 ∧
-      mayerJensenPairFactorQ 7 3 = 1 / 32 ∧
+      mayerJensenPairFactorQ 5 7 = 1 / 48 ∧
       mayerJensenPairFactorQ 9 9 = 1 / 100) := by
   refine ⟨⟨fccBeltMagicClosure_table, fccShellParity_selection_rule,
       mirror_doublet_is_superallowed, table34a_benchmarks_selection_grades⟩,

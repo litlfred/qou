@@ -84,15 +84,15 @@ from substrate.codata_constants import M_E_MEV  # noqa: E402
 from substrate.codata_constants import ame_binding_mev as B  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 50
+with mp.workdps(max(70, mp.mp.dps)):
 
-# volumes exactly as computations/binding_link_volumes.py records them
-VOL = {
-    "2H": (mp.mpf(0), "Hopf L2a1, Seifert-fibred, Vol = 0"),
-    "3H": (mp.mpf("8.286316817806593"), "8_11 knot"),
-    "3He": (mp.mpf("7.327724753417752"), "L6a4 = Borromean"),
-    "4He": (mp.mpf("7.327724753417752"), "L6a4 base"),
-}
+    # volumes exactly as computations/binding_link_volumes.py records them
+    VOL = {
+        "2H": (mp.mpf(0), "Hopf L2a1, Seifert-fibred, Vol = 0"),
+        "3H": (mp.mpf("8.286316817806593"), "8_11 knot"),
+        "3He": (mp.mpf("7.327724753417752"), "L6a4 = Borromean"),
+        "4He": (mp.mpf("7.327724753417752"), "L6a4 base"),
+    }
 ROWS = [("2H", 1, 2), ("3H", 1, 3), ("3He", 2, 3), ("4He", 2, 4)]
 
 
@@ -101,109 +101,110 @@ def fmt(x):
 
 
 def main():
-    wb = WitnessBuilder("jet-filtration-forward-run", engine="mpmath")
-    wb.set_description(
-        "Runs the jet filtration forward with the corpus's own M_n = z = A-1 "
-        "and Vol_A. It reproduces the A=3 pair it was read off from (0.16% and "
-        "3.0%), supplies only 39.7% of 4He (the rest is the 2.51889 magic-shell "
-        "factor), is degenerate at A=2 (Vol(Hopf) = 0 exactly), and CANNOT RUN "
-        "at A>=5 because binding_link_volumes assigns links only up to 4He and "
-        "no nucleus->knot accessor covers A>=5. Every point where it runs was "
-        "used to set it: ZERO out-of-sample support, a worse shape than "
-        "qou-ebs6's one-parameter-two-points. Scope-(a): nothing refuted; the "
-        "route is untestable until Vol_A extends past A=4."
-    )
+    with mp.workdps(max(70, mp.mp.dps)):
+        wb = WitnessBuilder("jet-filtration-forward-run", engine="mpmath")
+        wb.set_description(
+            "Runs the jet filtration forward with the corpus's own M_n = z = A-1 "
+            "and Vol_A. It reproduces the A=3 pair it was read off from (0.16% and "
+            "3.0%), supplies only 39.7% of 4He (the rest is the 2.51889 magic-shell "
+            "factor), is degenerate at A=2 (Vol(Hopf) = 0 exactly), and CANNOT RUN "
+            "at A>=5 because binding_link_volumes assigns links only up to 4He and "
+            "no nucleus->knot accessor covers A>=5. Every point where it runs was "
+            "used to set it: ZERO out-of-sample support, a worse shape than "
+            "qou-ebs6's one-parameter-two-points. Scope-(a): nothing refuted; the "
+            "route is untestable until Vol_A extends past A=4."
+        )
 
-    me = mp.mpf(str(M_E_MEV))
-    ok = True
-    data = {}
+        me = mp.mpf(str(M_E_MEV))
+        ok = True
+        data = {}
 
-    print(f"{'iso':>5s}{'A':>3s}{'Vol_A':>12s}{'z':>4s}{'B_pred':>11s}"
-          f"{'B_AME':>11s}{'pred/AME':>10s}{'M_need':>9s}{'M_need/z':>10s}")
-    for lbl, Z, A in ROWS:
-        V, note = VOL[lbl]
-        z = A - 1
-        pred = me * z * V
-        ame = B(Z, A)
-        ratio = pred / ame
-        if V > 0:
-            mneed = ame / (me * V)
-            menz = mneed / z
-        else:
-            mneed = menz = None
-        data[lbl] = {"A": A, "Vol": fmt(V), "vol_note": note, "z": z,
-                     "B_pred": fmt(pred), "B_AME": fmt(ame),
-                     "pred_over_AME": fmt(ratio),
-                     "M_need": fmt(mneed) if mneed is not None else "undefined (Vol=0)",
-                     "M_need_over_z": fmt(menz) if menz is not None else "undefined"}
-        print(f"{lbl:>5s}{A:>3d}{mp.nstr(V,8):>12s}{z:>4d}{mp.nstr(pred,7):>11s}"
-              f"{mp.nstr(ame,7):>11s}{mp.nstr(ratio,5):>10s}"
-              f"{mp.nstr(mneed,6) if mneed is not None else 'n/a':>9s}"
-              f"{mp.nstr(menz,6) if menz is not None else '--':>10s}")
-    wb.add_data("forward_run", data)
+        print(f"{'iso':>5s}{'A':>3s}{'Vol_A':>12s}{'z':>4s}{'B_pred':>11s}"
+              f"{'B_AME':>11s}{'pred/AME':>10s}{'M_need':>9s}{'M_need/z':>10s}")
+        for lbl, Z, A in ROWS:
+            V, note = VOL[lbl]
+            z = A - 1
+            pred = me * z * V
+            ame = B(Z, A)
+            ratio = pred / ame
+            if V > 0:
+                mneed = ame / (me * V)
+                menz = mneed / z
+            else:
+                mneed = menz = None
+            data[lbl] = {"A": A, "Vol": fmt(V), "vol_note": note, "z": z,
+                         "B_pred": fmt(pred), "B_AME": fmt(ame),
+                         "pred_over_AME": fmt(ratio),
+                         "M_need": fmt(mneed) if mneed is not None else "undefined (Vol=0)",
+                         "M_need_over_z": fmt(menz) if menz is not None else "undefined"}
+            print(f"{lbl:>5s}{A:>3d}{mp.nstr(V,8):>12s}{z:>4d}{mp.nstr(pred,7):>11s}"
+                  f"{mp.nstr(ame,7):>11s}{mp.nstr(ratio,5):>10s}"
+                  f"{mp.nstr(mneed,6) if mneed is not None else 'n/a':>9s}"
+                  f"{mp.nstr(menz,6) if menz is not None else '--':>10s}")
+        wb.add_data("forward_run", data)
 
-    # 1. the A=3 pair reproduces itself -- calibration, not prediction
-    r3h = mp.mpf(data["3H"]["pred_over_AME"])
-    r3he = mp.mpf(data["3He"]["pred_over_AME"])
-    wb.add_assertion(
-        name="A3_pair_reproduces_the_points_it_was_read_off",
-        computed=fmt(max(abs(1 - r3h), abs(1 - r3he))),
-        expected="0.0297", tolerance="0.001",
-        unit="worst relative miss on the A=3 pair",
-        source=("3H 0.16%, 3He 3.0%; these are the calibration points, so "
-                "agreement here is not a prediction"))
-    if abs(max(abs(1 - r3h), abs(1 - r3he)) - mp.mpf("0.0297")) > mp.mpf("0.001"):
-        ok = False
-        print("   FAIL: A=3 miss moved")
+        # 1. the A=3 pair reproduces itself -- calibration, not prediction
+        r3h = mp.mpf(data["3H"]["pred_over_AME"])
+        r3he = mp.mpf(data["3He"]["pred_over_AME"])
+        wb.add_assertion(
+            name="A3_pair_reproduces_the_points_it_was_read_off",
+            computed=fmt(max(abs(1 - r3h), abs(1 - r3he))),
+            expected="0.0297", tolerance="0.001",
+            unit="worst relative miss on the A=3 pair",
+            source=("3H 0.16%, 3He 3.0%; these are the calibration points, so "
+                    "agreement here is not a prediction"))
+        if abs(max(abs(1 - r3h), abs(1 - r3he)) - mp.mpf("0.0297")) > mp.mpf("0.001"):
+            ok = False
+            print("   FAIL: A=3 miss moved")
 
-    # 2. A=4 needs the whole enhancement
-    r4 = mp.mpf(data["4He"]["pred_over_AME"])
-    wb.add_assertion(
-        name="A4_supplied_fraction_before_enhancement",
-        computed=fmt(r4), expected="0.397", tolerance="0.001",
-        unit="fraction of B(4He) the construction supplies",
-        source="the remaining factor is M_need/z = 2.51889, the magic-shell term")
-    if abs(r4 - mp.mpf("0.397")) > mp.mpf("0.001"):
-        ok = False
-        print("   FAIL: A=4 fraction moved")
+        # 2. A=4 needs the whole enhancement
+        r4 = mp.mpf(data["4He"]["pred_over_AME"])
+        wb.add_assertion(
+            name="A4_supplied_fraction_before_enhancement",
+            computed=fmt(r4), expected="0.397", tolerance="0.001",
+            unit="fraction of B(4He) the construction supplies",
+            source="the remaining factor is M_need/z = 2.51889, the magic-shell term")
+        if abs(r4 - mp.mpf("0.397")) > mp.mpf("0.001"):
+            ok = False
+            print("   FAIL: A=4 fraction moved")
 
-    # 3. A=2 is degenerate, structurally
-    wb.add_assertion(
-        name="A2_volume_carrier_vanishes_exactly",
-        computed=fmt(VOL["2H"][0]), expected="0", tolerance="0",
-        unit="Vol(Hopf)",
-        source=("Seifert-fibred, so B_pred = 0 against 2.2246 MeV. Excluded as "
-                "a test of this form, not counted as a failure -- the block "
-                "offers the coordination count as the replacement there"))
-    if VOL["2H"][0] != 0:
-        ok = False
-        print("   FAIL: Vol(Hopf) is not exactly 0")
+        # 3. A=2 is degenerate, structurally
+        wb.add_assertion(
+            name="A2_volume_carrier_vanishes_exactly",
+            computed=fmt(VOL["2H"][0]), expected="0", tolerance="0",
+            unit="Vol(Hopf)",
+            source=("Seifert-fibred, so B_pred = 0 against 2.2246 MeV. Excluded as "
+                    "a test of this form, not counted as a failure -- the block "
+                    "offers the coordination count as the replacement there"))
+        if VOL["2H"][0] != 0:
+            ok = False
+            print("   FAIL: Vol(Hopf) is not exactly 0")
 
-    wb.add_data("why_A5_and_beyond_cannot_run", {
-        "requirement": "Vol_A needs a per-nucleus link assignment",
-        "what_exists": ("binding_link_volumes.py: 2H Hopf (Vol=0), 3H 8_11, "
-                        "3He L6a4, 4He 'L6a4 base'. Nothing above A=4."),
-        "what_does_not": ("no nucleus->knot accessor for A>=5 found; the "
-                          "knot-periodic-table appendix is KNOT-indexed, not "
-                          "nucleus-indexed, so it does not supply one"),
-    })
-    wb.add_data("out_of_sample_support", {
-        "independent_points_where_it_runs": 3,
-        "used_for_calibration": ("2 at A=3 fix the multiplicity; 1 at A=4 fixes "
-                                 "the 2.51889 enhancement"),
-        "degenerate": "A=2, Vol = 0 exactly",
-        "out_of_sample": 0,
-        "comparison": ("strictly worse than bean qou-ebs6's recorded 'one "
-                       "parameter, two points, zero out-of-sample support' -- "
-                       "here 2.52 is one parameter against ONE point"),
-        "prerequisite": ("extending the per-nucleus link assignment past A=4 is "
-                         "the prerequisite for DECIDING any route here, not a "
-                         "side quest"),
-    })
+        wb.add_data("why_A5_and_beyond_cannot_run", {
+            "requirement": "Vol_A needs a per-nucleus link assignment",
+            "what_exists": ("binding_link_volumes.py: 2H Hopf (Vol=0), 3H 8_11, "
+                            "3He L6a4, 4He 'L6a4 base'. Nothing above A=4."),
+            "what_does_not": ("no nucleus->knot accessor for A>=5 found; the "
+                              "knot-periodic-table appendix is KNOT-indexed, not "
+                              "nucleus-indexed, so it does not supply one"),
+        })
+        wb.add_data("out_of_sample_support", {
+            "independent_points_where_it_runs": 3,
+            "used_for_calibration": ("2 at A=3 fix the multiplicity; 1 at A=4 fixes "
+                                     "the 2.51889 enhancement"),
+            "degenerate": "A=2, Vol = 0 exactly",
+            "out_of_sample": 0,
+            "comparison": ("strictly worse than bean qou-ebs6's recorded 'one "
+                           "parameter, two points, zero out-of-sample support' -- "
+                           "here 2.52 is one parameter against ONE point"),
+            "prerequisite": ("extending the per-nucleus link assignment past A=4 is "
+                             "the prerequisite for DECIDING any route here, not a "
+                             "side quest"),
+        })
 
-    print("\n" + ("  OK" if ok else "  FAILURES"))
-    wb.save()
-    return 0 if ok else 1
+        print("\n" + ("  OK" if ok else "  FAILURES"))
+        wb.save()
+        return 0 if ok else 1
 
 
 if __name__ == "__main__":

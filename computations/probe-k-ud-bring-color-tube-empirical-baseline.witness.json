@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:54:26.214054+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:45:13.668805+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "scan_produced_results",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 18,
   "computation": "probe-k-ud-bring-color-tube-empirical-baseline",
   "scriptFile": "probe_k_ud_bring_color_tube_empirical_baseline.py",
-  "scriptHash": "465f5739eb43",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "2508933a0920",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -54,48 +51,48 @@
         "k": -3,
         "avg_weight": "1.31779544405377",
         "implied_md_mu": "0.9048256853",
-        "pdg_residual_pct": -58.10992197504269
+        "pdg_residual_pct": "-58.10992197504269103756499"
       },
       {
         "k": -2,
         "avg_weight": "1.33829712997495",
         "implied_md_mu": "0.9313486187",
-        "pdg_residual_pct": -56.88200839333521
+        "pdg_residual_pct": "-56.88200839333521368980709"
       },
       {
         "k": -1,
         "avg_weight": "1.36250836556653",
         "implied_md_mu": "0.9626705788",
-        "pdg_residual_pct": -55.4319176482561
+        "pdg_residual_pct": "-55.43191764825610641879345"
       },
       {
         "k": 0,
         "avg_weight": "1.39136324592916",
         "implied_md_mu": "1.0",
-        "pdg_residual_pct": -53.7037037037037
+        "pdg_residual_pct": "-53.7037037037037037037037"
       },
       {
         "k": 1,
         "avg_weight": "1.42612991692197",
         "implied_md_mu": "1.044977477",
-        "pdg_residual_pct": -51.62141312199456
+        "pdg_residual_pct": "-51.62141312199456020329385"
       },
       {
         "k": 2,
         "avg_weight": "1.46857489420186",
         "implied_md_mu": "1.099888341",
-        "pdg_residual_pct": -49.079243454699125
+        "pdg_residual_pct": "-49.07924345469912766885531"
       },
       {
         "k": 3,
         "avg_weight": "1.5212350605536",
         "implied_md_mu": "1.168014548",
-        "pdg_residual_pct": -45.92525242552819
+        "pdg_residual_pct": "-45.9252524255281927666979"
       }
     ],
     "best_integer_k_ud": 3,
-    "best_pdg_residual_pct": -45.92525242552819,
-    "best_pdg_residual_pct_abs": 45.92525242552819
+    "best_pdg_residual_pct": "-45.9252524255281927666979",
+    "best_pdg_residual_pct_abs": "45.9252524255281927666979"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

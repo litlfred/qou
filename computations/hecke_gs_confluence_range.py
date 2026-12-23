@@ -99,8 +99,8 @@ def corner_chain(i: int, a: int, b: int):
          for w, c in eng.context_mul(d1, eng.REL[n2], ()).items()},
         -1)
     nf, chain = eng.reduce_to_normal_form(dict(eng.clean(s)))
-    quad = sum(1 for step in chain if step[1][0] == "Q")
-    return len(chain), quad, not eng.clean(nf)
+    quad_steps = sum(1 for step in chain if step[1][0] == "Q")
+    return len(chain), quad_steps, not eng.clean(nf)
 
 
 def corner_predicted(a: int, b: int) -> tuple:
@@ -211,11 +211,11 @@ def run() -> dict:
         for i in range(3, n):
             for a in range(2, i + 1):
                 for b in range(2, i + 1):
-                    steps, quad, ok = corner_chain(i, a, b)
+                    steps, quad_steps, ok = corner_chain(i, a, b)
                     p_steps, p_quad = corner_predicted(a, b)
                     corner.append({
                         "n": n, "i": i, "a": a, "b": b,
-                        "steps": steps, "quadratic_steps": quad,
+                        "steps": steps, "quadratic_steps": quad_steps,
                         "predicted_steps": p_steps, "predicted_quadratic": p_quad,
                         "reduces_to_zero": ok,
                     })
