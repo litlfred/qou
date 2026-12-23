@@ -298,6 +298,92 @@ theorem closeCup_insertCup (z : Z ⟶ V ⊗ V) (ι : V ⟶ V' ⊗ J) (P : V' ⊗
     between_both, sub_smul, two_mul, add_smul]
   abel
 
+omit [BraidedCategory C] in
+/-- The two halves compose to a scalar, one step up the tower. -/
+theorem cupHalf_capHalf (ι : V ⟶ V' ⊗ J) (P : V' ⊗ J ⟶ V) (hι : ι ≫ P = 𝟙 V) (ι₁ : W ⟶ V ⊗ J)
+    (P₁ : V ⊗ J ⟶ W) {a δ : K} (h : P₁ ≫ ι₁ = 𝟙 _ - a • (capHalf ι ≫ cupHalf P))
+    (hδ : η_ J J ≫ ε_ J J = δ • 𝟙 (𝟙_ C)) :
+    cupHalf P₁ ≫ capHalf ι₁ = (δ - a) • 𝟙 V := by
+  have h1 : 𝟙 _ ⊗≫ V ◁ (η_ J J ≫ ε_ J J) ⊗≫ 𝟙 _ = δ • 𝟙 V := by
+    rw [hδ]
+    simp only [monoidalComp, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    congr 1
+    monoidal
+  have h2 : 𝟙 _ ⊗≫ V ◁ η_ J J ⊗≫ (capHalf ι ≫ cupHalf P) ▷ J ⊗≫ V ◁ ε_ J J ⊗≫ 𝟙 _ = 𝟙 V := by
+    calc _ = 𝟙 _ ⊗≫ (V ◁ η_ J J ⊗≫ capHalf ι ▷ J) ⊗≫ (cupHalf P ▷ J ⊗≫ V ◁ ε_ J J) ⊗≫
+          𝟙 _ := by monoidal
+      _ = 𝟙 _ ⊗≫ (ι ≫ P) ⊗≫ 𝟙 _ := by rw [cup_capHalf, cupHalf_cap]; monoidal
+      _ = _ := by rw [hι]; monoidal
+  calc _ = 𝟙 _ ⊗≫ V ◁ η_ J J ⊗≫ (P₁ ≫ ι₁) ▷ J ⊗≫ V ◁ ε_ J J ⊗≫ 𝟙 _ := by
+        unfold cupHalf capHalf; monoidal
+    _ = 𝟙 _ ⊗≫ V ◁ (η_ J J ≫ ε_ J J) ⊗≫ 𝟙 _ - a • (𝟙 _ ⊗≫ V ◁ η_ J J ⊗≫
+          (capHalf ι ≫ cupHalf P) ▷ J ⊗≫ V ◁ ε_ J J ⊗≫ 𝟙 _) := by
+        rw [h, sub_eq_add_neg, ← neg_smul, sub_eq_add_neg, ← neg_smul]
+        simp only [monoidalComp, MonoidalPreadditive.add_whiskerRight, Preadditive.comp_add,
+          Preadditive.add_comp, MonoidalLinear.smul_whiskerRight, Linear.smul_comp,
+          Linear.comp_smul]
+        congr 1
+        monoidal
+    _ = _ := by rw [h1, h2, sub_smul]
+
+omit [BraidedCategory C] [MonoidalPreadditive C] [MonoidalLinear K C] in
+/-- **The recursion of the tower.** Let `V ⊗ J` be the direct sum of `W` and `V'`, without
+morphisms between `W` and `V'` and with scalar endomorphisms of `V'`. If the two halves on `V'`
+compose to the unit `t`, the idempotent of `W` is `1 - t⁻¹ e`. -/
+theorem idem_eq (ι : V ⟶ V' ⊗ J) (P : V' ⊗ J ⟶ V) (ι₁ : W ⟶ V ⊗ J) (P₁ : V ⊗ J ⟶ W)
+    (i₂ : V' ⟶ V ⊗ J) (r₂ : V ⊗ J ⟶ V') (h2 : i₂ ≫ r₂ = 𝟙 V') (hs : P₁ ≫ ι₁ + r₂ ≫ i₂ = 𝟙 _)
+    (hz : ∀ f : W ⟶ V', f = 0) (hz' : ∀ f : V' ⟶ W, f = 0)
+    (he : ∀ f : V' ⟶ V', ∃ c : K, f = c • 𝟙 V')
+    (hi : Function.Injective fun c : K => c • 𝟙 V') {a t : K} (hat : a * t = 1)
+    (ht : cupHalf P ≫ capHalf ι = t • 𝟙 V') :
+    P₁ ≫ ι₁ = 𝟙 _ - a • (capHalf ι ≫ cupHalf P) := by
+  obtain ⟨x, hx⟩ := he (i₂ ≫ capHalf ι)
+  obtain ⟨y, hy⟩ := he (cupHalf P ≫ r₂)
+  have h3 : capHalf ι = x • r₂ := by
+    rw [← Category.id_comp (capHalf ι), ← hs, Preadditive.add_comp, Category.assoc, hz (ι₁ ≫ _),
+      Limits.comp_zero, zero_add, Category.assoc, hx, Linear.comp_smul, Category.comp_id]
+  have h4 : cupHalf P = y • i₂ := by
+    rw [← Category.comp_id (cupHalf P), ← hs, Preadditive.comp_add, ← Category.assoc,
+      hz' (_ ≫ P₁), Limits.zero_comp, zero_add, ← Category.assoc, hy, Linear.smul_comp,
+      Category.id_comp]
+  have h5 : x * y = t := hi (by
+    show (x * y) • 𝟙 V' = t • 𝟙 V'
+    rw [← ht, h3, h4, Linear.smul_comp, Linear.comp_smul, h2, smul_smul, mul_comm])
+  rw [h3, h4, Linear.smul_comp, Linear.comp_smul, smul_smul, smul_smul, mul_assoc, h5, hat,
+    one_smul, ← hs]
+  abel
+
+omit [BraidedCategory C] [MonoidalPreadditive C] [MonoidalLinear K C] in
+/-- At the bottom of the tower the two halves are the cup and the cap. -/
+theorem cupHalf_capHalf_unit {δ : K} (hδ : η_ J J ≫ ε_ J J = δ • 𝟙 (𝟙_ C)) :
+    cupHalf (λ_ J).hom ≫ capHalf (λ_ J).inv = δ • 𝟙 (𝟙_ C) := by
+  calc _ = 𝟙 _ ⊗≫ (η_ J J ≫ ε_ J J) ⊗≫ 𝟙 _ := by unfold cupHalf capHalf; monoidal
+    _ = _ := by
+        rw [hδ]
+        simp only [monoidalComp, Linear.smul_comp, Linear.comp_smul]
+        congr 1
+        monoidal
+
+/-- Closing a cup inserted in the vertex of the unit object. -/
+theorem closeCup_insertCup_unit (z : Z ⟶ 𝟙_ C ⊗ 𝟙_ C) {δ : K}
+    (hδ : η_ J J ≫ ε_ J J = δ • 𝟙 (𝟙_ C)) :
+    closeCup (λ_ J).inv (insertCup z (η_ J J) (λ_ J).hom) = δ • z := by
+  rw [← between_one_one z hδ]
+  unfold closeCup insertCup between
+  have h : ((β_ J (𝟙_ C)).hom ≫ (λ_ J).hom) ≫ (λ_ J).inv ≫ (β_ J (𝟙_ C)).inv = 𝟙 _ := by simp
+  rw [← h, ← (λ_ J).hom_inv_id, ← tensorHom_comp_tensorHom]
+  monoidal
+
+omit [MonoidalPreadditive C] [MonoidalLinear K C] in
+theorem closeCup_smul (ι : W ⟶ V ⊗ J) (c : K) (y : Z ⟶ W ⊗ W) :
+    closeCup ι (c • y) = c • closeCup ι y := by
+  simp only [closeCup, monoidalComp, Linear.smul_comp]
+
+omit [ExactPairing J J] [MonoidalPreadditive C] [MonoidalLinear K C] in
+theorem insertCup_smul (N : 𝟙_ C ⟶ J ⊗ J) (P : V ⊗ J ⟶ W) (c : K) (z : Z ⟶ V ⊗ V) :
+    insertCup (c • z) N P = c • insertCup z N P := by
+  simp only [insertCup, Linear.smul_comp]
+
 end Close
 
 end CategoryTheory.BraidedVertex
