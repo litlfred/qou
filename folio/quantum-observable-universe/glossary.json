@@ -2556,7 +2556,7 @@
       "section": "The unit particle as a cohomological defect",
       "block": "def:local-cohomology-group",
       "kind": "definition",
-      "lean": "qou:QOU.AlgebraicSubstrate.LocalCohomologyGroup"
+      "lean": "qou:LocalCohomologyPrincipal.H1"
     },
     {
       "slug": "local-q-zeta-function",
@@ -2700,7 +2700,7 @@
       "section": "The unit particle as a cohomological defect",
       "block": "def:maximal-ideal-defect",
       "kind": "definition",
-      "lean": "qou:QOU.AlgebraicSubstrate.MaximalIdealDefect"
+      "lean": "qou:LocalCohomologyPrincipal.ker_evalOne"
     },
     {
       "slug": "maximal-torus",
