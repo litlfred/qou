@@ -6166,11 +6166,14 @@ import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm.RogersLFiveTermAdd
 import QOU.Transcendental.MathlibExt.PolylogarithmReal
 import QOU.Transcendental.MathlibExt.PrincipalBundle
+import QOU.Transcendental.MathlibExt.PrincipalBundle.Connection
+import QOU.Transcendental.MathlibExt.PrincipalBundle.ConnectionSmooth
 import QOU.Transcendental.MathlibExt.PrincipalBundle.Hemispheres
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SphereGroup
 import QOU.Transcendental.MathlibExt.PrincipalBundle.Smoothing
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SmoothSection
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2
+import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2Connection
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SquareLift
 import QOU.Transcendental.MathlibExt.QEulerSeries
 import QOU.Transcendental.MathlibExt.QEulerSeries.Defs
