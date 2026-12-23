@@ -17,3 +17,4 @@ parent: qou-sdx0
 
 ## 2026-12-22 17:40Z carved into 8 slices (lattice-stiffness thread)
 Measured on main 63191e01e9: 381 python files, rootfind 479, fit 165, identify 108. The slices are child beans of this one and are listed in /mnt/project-files/milestone-drain-2026-12-22/round5/SELF-SERVE-POOL.txt. The lattice-stiffness thread claimed slice 1.
+- **2026-12-23 (Batch 63, PR #18323, Ready):** Drained 5 `identify` sites across `qbeta_ohtsuki_kappa1_extract.py`, `qbeta_ohtsuki_higher_rungs.py`, and `qbeta_ohtsuki_kappa5_exact.py` via exact Legendre CF (`Fraction.limit_denominator`) + certified `flint.arb`/`acb` evaluators (`KG-UPDATE: PASS`).
