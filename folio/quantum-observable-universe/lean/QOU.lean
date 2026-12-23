@@ -1916,6 +1916,8 @@ import QOU.Transcendental.SimplexGluing.Proper
 import QOU.Transcendental.SimplexGluing.Restrict
 import QOU.Transcendental.SimplexGluing.Flip
 import QOU.Transcendental.SimplexGluing.FlipSpace
+import QOU.Transcendental.SimplexGluing.Start
+import QOU.Transcendental.SimplexGluing.Isotopy
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.Transport
