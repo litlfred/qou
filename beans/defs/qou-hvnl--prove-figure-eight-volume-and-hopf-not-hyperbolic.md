@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T11:47:36Z
-updated_at: 2026-12-23T11:53:57Z
+updated_at: 2026-12-23T11:56:51Z
 parent: qou-pcit
 ---
 The lemma that the hyperbolic volume of closures is not linear on H_n(q) was split from lem:degree-one-braid-trivial-volume, whose other clauses are proved in Lean (qou-unlk). It still cites two facts.
@@ -20,3 +20,5 @@ The block's statement is a Lean theorem with no cited step and standard axioms o
 Filed by thread "Clear stalled milestone items, part 1", https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-23: taken by thread "Clear stalled milestone items, part 1". The Hopf link comes first.
+
+2026-12-23: the Hopf link is no longer needed. sigma_1 sigma_2 sigma_1 is conjugate to sigma_1^2 sigma_2, which the quadratic relation puts into the span of words with volume 0 (QOU.Photon.eq_zero_of_conj_invariant, any commutative ring; branch claude/unknot-not-hyperbolic-2026-12-23). What is left: one hyperbolic closure of a three-strand braid, such as the figure-eight knot, has a complete hyperbolic structure of finite volume. Coordinate with the thread that builds the gluing for two-bridge knots (qou-1lt2, branch claude/one-loop-torsion-two-bridge) and with #18224.
