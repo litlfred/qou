@@ -7,7 +7,8 @@ $b\,w$ with $b$ upper triangular without zeros on the diagonal: those with $T \i
 minor at a time. Spanning is harder: a relation that holds for all matrices expresses $p_T$ by products that need not be standard below $w$. The proof starts from the case where the cells of all permutations are
 allowed and cuts down to $w$ one column length at a time; independence is what makes each cut exact.
 
-For subsets of equal size write $D \preceq C$ if the $i$-th smallest element of $D$ is at most that of $C$ for all $i$. Two facts are used throughout.
+For subsets $D$, $C$ of $\{1, \dots, n\}$ write $D \preceq C$ if, for every $m$, $D$ has at least as many elements below $m$ as $C$. For sets of equal size this means that the $i$-th smallest
+element of $D$ is at most that of $C$ for all $i$. Two facts are used throughout.
 
 - *(a)* On the cell of $\tau$ let $C = \tau(\{1, \dots, k\})$. Then $p_C$ has no zero there, and a minor $p_D$ with $\lvert D \rvert = k$ that is not zero there has
   $D \preceq C$. Indeed, a nonzero term of the determinant matches each element of $D$ to an element of $C$ that is at least as large.
@@ -15,9 +16,11 @@ For subsets of equal size write $D \preceq C$ if the $i$-th smallest element of 
 
 **Step 1: smaller cells.** *Over an infinite domain, let $F$ be a combination of products $p_T$ of the given sizes. If $F$ is zero on the cell of $w$, it is zero on the cell of every
 $u \leq w$.* The products $p_T$ change by one common factor when a multiple of an earlier column is added to a scaled later one. Use induction along $w = s_i u > u$. The columns
-$b e_i$ and $b e_{i+1}$ stand in this order in $b\,u$. Replace $b e_i$ by $b e_i + t\, b e_{i+1}$. For $t \neq 0$ a column operation takes the result to a point of the cell of $w$, so $F$ is zero
+$b e_i$ and $b e_{i+1}$ stand in this order in $b\,u$. Replace $b e_i$ by $b e_i + t\, b e_{i+1}$. For $t \neq 0$ subtract this new column from $t$ times the later column $b e_{i+1}$, which leaves $-b e_i$ in
+the later place. This is a column operation of the allowed kind, and the result is a point of the cell of $w$, so $F$ is zero
 at it. As $F$ is a polynomial in $t$, it is zero at $t = 0$ too. So $F$ is zero on the cell of $u$. The same column operation shows that for each upper triangular $b$ the function $g \mapsto F(b\, s_i\, g)$ is zero on the
-cell of $u$. By induction both functions are zero on the cells below $u$, and a permutation below $w$ is either below $u$ or $s_i$ times one below $u$.
+cell of $u$. This function is again a combination of products $p_T$ of the given sizes, because by the Cauchy–Binet formula a minor $p_C(a g)$ is a combination of the minors $p_D(g)$ with $\lvert D \rvert = \lvert C \rvert$.
+By induction both functions are zero on the cells below $u$. By the lifting property of the Bruhat order, a permutation below $w$ is either below $u$ or $s_i$ times one below $u$.
 
 **Step 2: independence.** *Let $Z \subseteq S_n$. Over an infinite domain, the $p_T$ with $T \in \bigcup_{\tau \in Z} B_\tau$ are linearly independent on the cells of $Z$.* Take a relation and, among the
 sequences with a nonzero coefficient, one whose first set $C$ is lowest. By Step 1 the relation holds on the cells of the $\tau$ that lie below an element of $Z$ and have
@@ -28,7 +31,8 @@ its coefficients are zero by induction, a contradiction.
 decrease. If $C_j \not\preceq C_{j+1}$ for neighbours, there is an $m$ such that $C_{j+1}$ has more elements below $m$ than $C_j$. Choose the rows of $C_j$ that are at least $m$ and the rows of $C_{j+1}$
 below $m$. These are more than $\lvert C_j \rvert$ rows. The alternating sum of $p_{C_j}\, p_{C_{j+1}}$ over all permutations of the chosen rows is an alternating form in more than $\lvert C_j \rvert$ vectors of
 length $\lvert C_j \rvert$, so it is zero \cite[§8.1]{fulton1997}. The permutations that keep both sets of rows give a positive multiple of $p_{C_j}\, p_{C_{j+1}}$. In all other terms $C_j$ loses an element
-$\geq m$ and gains only elements $< m$, so the binary number $\sum_{c \in C_j} 2^c$ drops. By induction a multiple of $p_T$ is a combination of products $p_S$ with $C_1 \preceq C_2 \preceq \cdots$. These $S$ are the
+$\geq m$ and gains only elements $< m$, so the binary number $\lvert C_j \rvert_2 = \sum_{c \in C_j} 2^c$ drops, and $C_1, \dots, C_{j-1}$ do not change. So the sequence $(\lvert C_1 \rvert_2, \lvert C_2 \rvert_2, \dots)$ drops in the
+lexicographic order, which has no infinite descent here. By induction a multiple of $p_T$ is a combination of products $p_S$ with $C_1 \preceq C_2 \preceq \cdots$. These $S$ are the
 semistandard tableaux of the shape, and by [the count at $x = 1$](#prop:demazure-standard-columns) there are $\lvert B_{w_0} \rvert$ of them, a number that does not depend on the order of the sizes. Now take the
 $\lvert B_{w_0} \rvert$ products from $B_{w_0}$, together with $p_T$. These are $\lvert B_{w_0} \rvert + 1$ elements of a space spanned, up to multiples, by $\lvert B_{w_0} \rvert$ elements, so they satisfy a relation. By
 Step 2 the coefficient of $p_T$ in it is not zero.

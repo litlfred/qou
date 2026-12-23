@@ -16,7 +16,7 @@ does not decrease when $w$ grows in the Bruhat order.
 $\lvert B_w \rvert$ is the rank of the Demazure module $V_w(\lambda)$. For $w = w_0$ it is the number of semistandard tableaux of shape $\lambda$ with entries in $\{1, \dots, n\}$.
 
 So for $w < w_0$ the functional gives the structural resonance width: the
-$q$-weighted share of the weights of $V_{w_0}(\lambda)$ that lie in $V_w(\lambda)$,
+$q$-weighted rank of $V_w(\lambda)$ relative to that of $V_{w_0}(\lambda)$,
 which at $q = 1$ is $\operatorname{rank} V_w(\lambda)/\operatorname{rank} V_{w_0}(\lambda)$.
 
 *Intended use.* The functional is meant to replace heuristic cutoffs in the LP/SDP
