@@ -2,13 +2,13 @@
 # qou-ca27
 $schema: bean/1.0.0
 title: cable-cut-rank producer times out at 600 s
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - stabilization
 created_at: 2026-12-22T21:40:00Z
-updated_at: 2026-12-23T01:45:00Z
+updated_at: 2026-12-23T06:53:00Z
 parent: qou-agvb
 ---
 
@@ -24,3 +24,5 @@ A full run (no timeout) reached A=6 at 2774 s and then the container restarted. 
 
 ## 2026-12-23 01:45Z full run reproduces the witness
 A detached full run from main dff1746b247 finished in 3690 s (about 62 minutes). All 33 rows match the committed witness exactly, ignoring elapsed_seconds; the checks block is identical. So the witness is current: the only problem is the 600 s budget. The time is in the four A=6 sequential-capture cases (over/under × p:pin/p:rand), 684–825 s each; the A=6 gg chains take about 120 s each and everything at A ≤ 5 is under 40 s. Remaining fix: write each row as it completes and resume from the rows already written, so a sweep with a 600 s budget can finish it in several passes. Claim released; free to take.
+
+- **2026-12-23T06:53:00Z (antigravity swarm):** Claimed (`todo -> in-progress`) by Worker 2 (branch `antigravity/ca27-cable-cut-rank-resumable-2026-12-23`): add per-row checkpointing/resumable execution (and safe algorithmic speedup if exact-identical) to `computations/probes/cable_cut_rank/cable_cut_rank_probe.py` so it completes cleanly within a 600s sweep budget without altering witness outputs.
