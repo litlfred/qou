@@ -8,9 +8,10 @@ import QOU.Core.Cech.OrientedTriangulationFaceCount
 characteristic
 
 For every closed connected oriented triangulated surface `T` (`OrientedTriangulation nV nF`)
-and singular homology over a field `k` (any ring simple as a module over itself), the realised
+and singular homology over a commutative Artinian ring `k` (for instance a field), the realised
 surface has finite homology, and the degree of the Čech first Chern class of its tangent circle
-cocycle equals the singular Euler characteristic of the surface (`euler_number_singular`). This
+cocycle, times the length `ℓ(k)` of `k`, equals the singular Euler characteristic of the surface
+(`euler_number_singular`); over a field `ℓ(k) = 1`. This
 is the surface case of Milnor–Stasheff Cor. 11.12, for triangulated surfaces.
 
 **Why.** The degree is `V − E + F`
@@ -36,10 +37,10 @@ variable (k : Type) [CommRing k] {nV nF : ℕ} [NeZero nF] (T : OrientedTriangul
 local notation "χ" => EulerCharExactSequence.eulerChar
 
 /-- **Euler number = singular Euler characteristic for a triangulated surface.** -/
-theorem euler_number_singular [IsSimpleModule k k] :
+theorem euler_number_singular [IsArtinianRing k] :
     FinLen (fullCpx k (singular T.toTriSurface.Surf)) ∧ ∃ M,
       Bdd (fullCpx k (singular T.toTriSurface.Surf)) M ∧ ∀ M', M ≤ M' →
-        Multiplicative.toAdd (T.toTriSurface.cechEquiv
+        EulerCharExactSequence.len (k := k) k * Multiplicative.toAdd (T.toTriSurface.cechEquiv
           (cechClass (Cov := SupForm.IsOpenCover (X := T.toTriSurface.Surf)) T.toTriSurface.cover
             T.toTriSurface.cover_isOpenCover (chernTwoCocycle T.toTriSurface.tangentCocycle
               T.toTriSurface.tangentRealLift T.toTriSurface.isRealLift_tangent))) =
@@ -48,7 +49,7 @@ theorem euler_number_singular [IsSimpleModule k k] :
     MathlibExt.SimplicialComplexEuler.euler_simplicial k (Finset.univ.image T.toTriSurface.face)
   refine ⟨f, M, b, fun M' hM' => ?_⟩
   rw [h M' hM', MathlibExt.FaceCount.sum_subfaces, T.euler_number_tangent]
-  exact T.face_count.symm
+  exact congrArg (_ * ·) T.face_count.symm
 
 end MathlibExt.SurfaceEulerNumber
 
