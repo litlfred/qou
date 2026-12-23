@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-eqj6vt/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-eqj6vt/_build-record.json"
+      },
+      "slug": "claude-project-thread-eqj6vt",
+      "branch": "claude/project-thread-eqj6vt",
+      "commit": "f9c4329e8aeba8700995a568b5c996ef6e8ecdf0",
+      "builtAt": "2026-12-23T18:17:37Z",
+      "pr": 18384,
+      "title": "Beta decay inputs: what is proved about the step scale, the volume ratio and the \u00b3H/\u00b3He lattice step"
+    },
+    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
@@ -20,22 +36,6 @@
       "builtAt": "2026-12-23T17:27:52Z",
       "pr": 18366,
       "title": "Ten sets of cited results proved in Lean: Kesten\u2013Banica amenability, Axiom 2, the centre of U_q(sl2), Morton's formula and others"
-    },
-    {
-      "@id": "./claude-project-thread-eqj6vt/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-eqj6vt/_build-record.json"
-      },
-      "slug": "claude-project-thread-eqj6vt",
-      "branch": "claude/project-thread-eqj6vt",
-      "commit": "779d5c1a70f5d868736ec2e863b5a43fa98de613",
-      "builtAt": "2026-12-23T16:25:04Z",
-      "pr": 18384,
-      "title": "Beta decay inputs: what is proved about the step scale, the volume ratio and the \u00b3H/\u00b3He lattice step"
     },
     {
       "@id": "./claude-homological-shell-evidence/",
