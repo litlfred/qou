@@ -2,7 +2,7 @@
   "computation": "free-neutron-decay",
   "auditOnly": "docs/audits/categorical-vs-fitted-q-decay-ba.md",
   "description": "Free neutron decay n → p + e⁻ + ν̄ₑ with B₃ Borromean binding. All Gröbner--Shirshov relations traced verbosely.",
-  "timestamp": "2026-12-23T03:12:06.718623+00:00",
+  "timestamp": "2026-12-23T08:17:59.268211+00:00",
   "commit_sha": "unknown",
   "q0": "1.1099785827513808075916690956107688798744991218736",
   "relations": {
@@ -205,11 +205,11 @@
     "error_reduction_pct": "0.0"
   },
   "scriptFile": "free-neutron-decay.py",
-  "scriptHash": "9dfe7cc716f1",
-  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
-  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "scriptHash": "4aaea5892954",
+  "scriptCommitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
+  "commitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "engine": "python",
-  "computedAt": "2026-12-23T03:12:07.820915+00:00",
+  "computedAt": "2026-12-23T08:18:01.718259+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -129,8 +129,9 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "computations"))
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 
+from _precision import set_compute_dps  # noqa: E402
 DPS = 40
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 Q0S = "1.1099785827513808075916690956107688798744991218736"
 Q0 = mp.mpf(Q0S)
 
