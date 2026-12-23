@@ -78,6 +78,22 @@
         },
         "reviewed_tree": "6de035f10f24497cd2f8a809b6836ee0b20af276",
         "evidence": "Same argument: edge rows by going round the edges (flatGluing_rows), flat shapes and zero volume (trefoil_flat_solution), pairings as isometries (exists_pairing) that generate the deck group (deck_mem_of_lift), a b a = b a b at the midpoint of edge 01, centre or trivial group (flatGluing_not_hyperbolic)."
+      },
+      {
+        "field_hash": {
+          "md": "778144c3699d",
+          "ts": "8b5318789ceb",
+          "lean": "8526ccf7aca0",
+          "lean_statement": "2acc275ec44f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ede4270b7b3bfd01e14a2f5eb1d9c4ec1cacc3a",
+        "evidence": "Same argument: edge rows by going round the edges (flatGluing_rows), flat shapes and zero volume (trefoil_flat_solution), pairings as isometries (exists_pairing) that generate the deck group (deck_mem_of_lift), aba=bab at the midpoint of edge 01, finite order via the square (exists_fixed_sq_of_pow), centre or trivial group (flatGluing_not_hyperbolic)."
       }
     ],
     "trap-negation-contrast": [

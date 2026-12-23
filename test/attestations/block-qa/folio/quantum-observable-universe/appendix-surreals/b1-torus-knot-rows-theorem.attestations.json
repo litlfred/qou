@@ -73,6 +73,22 @@
         },
         "reviewed_tree": "6de035f10f24497cd2f8a809b6836ee0b20af276",
         "evidence": "Same argument: the volume of the torus link is 0 because the complement is not hyperbolic (linkVolume_torusLink); the Chern-Simons value is a rational multiple of pi^2, a product of two weight-1 periods; the Kashaev growth is the cited hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "962e7409e184",
+          "ts": "4ecd10b58126",
+          "lean": "cb8ad6f556a2",
+          "lean_statement": "b90a2fba38d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ede4270b7b3bfd01e14a2f5eb1d9c4ec1cacc3a",
+        "evidence": "Same argument: volume 0 because the complement is not hyperbolic (isLinkVolume_torusLink); the Chern-Simons value is a rational multiple of pi^2, a product of two weight-1 periods; the Kashaev growth is the cited hypothesis."
       }
     ],
     "proof-statement-integrity": [

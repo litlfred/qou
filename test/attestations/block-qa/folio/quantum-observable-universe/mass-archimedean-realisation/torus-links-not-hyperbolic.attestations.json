@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "6de035f10f24497cd2f8a809b6836ee0b20af276",
         "evidence": "Same argument: the lifted motion ends in a deck isometry T that commutes with the deck group (exists_central_deck); T^2 is a translation or dilation in normal form (exists_conj_similarity); cylinder resp. slab disjoint from its translates (vol_eq_top_of_translation, vol_eq_top_of_dilation); torus links by weighted homogeneity (torusLink_not_hyperbolic)."
+      },
+      {
+        "field_hash": {
+          "md": "8abb10f0a68e",
+          "ts": "2ff0d70739ba",
+          "lean": "2d0c5c2ced42",
+          "lean_statement": "859b22d179af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ede4270b7b3bfd01e14a2f5eb1d9c4ec1cacc3a",
+        "evidence": "Same argument: central deck isometry T (exists_central_deck), square in normal form (exists_conj_similarity), cylinder or slab disjoint from its translates (vol_eq_top_of_translation, vol_eq_top_of_dilation), countable deck group (vol_le_of_disjoint); volume 0 by the convention in IsLinkVolume."
       }
     ]
   }
