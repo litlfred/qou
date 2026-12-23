@@ -39,3 +39,5 @@ Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22
 PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is unchanged from the previous note.
 
 **2026-12-23, PR #18138 (issue #18137).** The lifting statements for `exp(x/2)` at every level, with no hypothesis, are in it (`RationalAssociator/AllLevels.lean`). Not yet on main: it merges after the Kohno B, C, D branch `claude/kohno-bcd-7rv0kw`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
+
+**2026-12-23, PR #18138 merged** (12:19Z, merge commit `5844ef16e2`). On main now. The lifting step at degrees d >= 10 for `exp(x/2)`, listed as missing on 2026-12-22, is covered by the theorem in `AllLevels.lean`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq

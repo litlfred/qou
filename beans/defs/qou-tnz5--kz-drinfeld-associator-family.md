@@ -39,3 +39,5 @@ Final form: laws over every algebra finitely generated as a module over a CommRi
 The finite-dimensional draft was replaced: laws over an arbitrary class of rings (`QOU/BraidsAndKnots/AssociatorLaws.lean`), with normed and finite-dimensional instances proved. All strangler ratchets clean, no admits. The ruling (21:59Z) overrides the "Move as matrices, with exception" tap: slices 2-4 go matrix-free, through `HAdicDrinfeld/Module*.lean` (`Rep D`), not by moving the 41 files. Plan in the design note.
 
 **2026-12-23, PR #18138 (issue #18137).** Result 1 (the deformed category is braided, with duals, over any commutative ℚ-algebra) and the existence of a rational associator are in it. Not yet on main: it merges after the Kohno B, C, D branch `claude/kohno-bcd-7rv0kw`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
+
+**2026-12-23, PR #18138 merged** (12:19Z, merge commit `5844ef16e2`). On main now. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
