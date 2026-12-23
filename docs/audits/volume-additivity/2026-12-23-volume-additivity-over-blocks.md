@@ -72,6 +72,9 @@ at most 24 cosets in `PSL₂(ℤ[i])` (`exists_borGroup_mul_rep`), its three cus
   hypotheses are open here: the representation is injective, and the action on `ℍ³` is free. Both are
   proved on other branches (issue #18369 and pull request #18313), for the representation from the two
   ideal octahedra; `injective_of_holonomy` carries the first over to the representation used here.
+  So the exact value `linkVol = 8 G / v₃` for the nucleon block is not proved on this branch; the bound
+  `8 G ≤ v₃ · linkVol` is. The step from those theorems to the exact value is checked outside the
+  repository, with the three theorems as hypotheses.
 * That the signed ideal volume of the crossings is the hyperbolic volume of the complement (Inoue and
   Kabaya, arXiv:1012.2923, Theorem 7.5). For the nucleon block both numbers are `8 G`, the second one
   cited.

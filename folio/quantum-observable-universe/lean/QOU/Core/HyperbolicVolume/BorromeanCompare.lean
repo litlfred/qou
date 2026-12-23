@@ -90,11 +90,15 @@ def octMeridian : Fin 3 → SLtwo GaussianInt :=
 theorem mat_ext {A B : Mat2 GaussianInt} (H : e00 A = e00 B ∧ e01 A = e01 B ∧ e10 A = e10 B ∧
     e11 A = e11 B) : A = B := Mat2.ext H.1 H.2.1 H.2.2.1 H.2.2.2
 
-/-- **The colouring representation is injective if the holonomy of the two octahedra is.** -/
-theorem injective_of_holonomy {h : BorromeanGroup →* SLtwo GaussianInt}
-    (hh : ∀ i, h (PresentedGroup.of i) = octMeridian i) (hinj : Function.Injective h)
+/-- The matrix, of determinant `2`, that compares the two representations. -/
+def octMat : Mat2 GaussianInt := ofE ⟨3, 1⟩ ⟨0, 1⟩ ⟨1, -1⟩ 1
+
+/-- **The two representations are conjugate** by `octMat`, after a surjection of the groups. -/
+theorem exists_intertwine {h : BorromeanGroup →* SLtwo GaussianInt}
+    (hh : ∀ i, h (PresentedGroup.of i) = octMeridian i)
     {ρ : LinkGroup 2 borWord →* SLtwo GaussianInt} (hx : ∀ k, ρ (x 2 borWord k) = par (borVec k)) :
-    Function.Injective ρ := by
+    ∃ φ : BorromeanGroup →* LinkGroup 2 borWord, Function.Surjective φ ∧
+      ∀ b, ent (h b) * octMat = octMat * ent (ρ (φ b)) := by
   let X : Fin 3 → LinkGroup 2 borWord := artinStep (0, false) fun i : Fin 3 => x 2 borWord i
   let φ : BorromeanGroup →* LinkGroup 2 borWord :=
     PresentedGroup.toGroup (lift_closureRelators (artin_fixed link_fixed))
@@ -118,7 +122,7 @@ theorem injective_of_holonomy {h : BorromeanGroup →* SLtwo GaussianInt}
     · exact ⟨_, e0.trans (e 1).symm⟩
     · exact ⟨_, e2.trans (e 2).symm⟩
   -- the intertwining matrix
-  let g : Mat2 GaussianInt := ofE ⟨3, 1⟩ ⟨0, 1⟩ ⟨1, -1⟩ 1
+  let g := octMat
   let S : Subgroup BorromeanGroup :=
     { carrier := {b | ent (h b) * g = g * ent (ρ (φ b))}
       one_mem' := by
@@ -151,10 +155,17 @@ theorem injective_of_holonomy {h : BorromeanGroup →* SLtwo GaussianInt}
     · rw [show φ (PresentedGroup.of ((fun i => i) ⟨1, by decide⟩)) = _ from e1, map_mul, map_mul, map_inv,
         hx, hx]; decide +kernel
     · rw [show φ (PresentedGroup.of ((fun i => i) ⟨2, by decide⟩)) = _ from e2, hx]; decide +kernel
+  exact ⟨φ, hsurj, fun b => (hS ▸ Subgroup.mem_top b : b ∈ S)⟩
+
+/-- **The colouring representation is injective if the holonomy of the two octahedra is.** -/
+theorem injective_of_holonomy {h : BorromeanGroup →* SLtwo GaussianInt}
+    (hh : ∀ i, h (PresentedGroup.of i) = octMeridian i) (hinj : Function.Injective h)
+    {ρ : LinkGroup 2 borWord →* SLtwo GaussianInt} (hx : ∀ k, ρ (x 2 borWord k) = par (borVec k)) :
+    Function.Injective ρ := by
+  obtain ⟨φ, hsurj, hφ⟩ := exists_intertwine hh hx
   refine (injective_iff_map_eq_one ρ).2 fun a ha => ?_
   obtain ⟨b, rfl⟩ := hsurj a
-  have hb : ent (h b) * g = g * ent (ρ (φ b)) :=
-    (hS ▸ Subgroup.mem_top b : b ∈ S)
+  have hb := hφ b
   rw [ha, ent_one, mul_one] at hb
   suffices h1 : h b = 1 by rw [hinj (h1.trans (map_one _).symm), map_one]
   set M := ent (h b)
@@ -162,7 +173,7 @@ theorem injective_of_holonomy {h : BorromeanGroup →* SLtwo GaussianInt}
   have c2 := congrArg e01 hb
   have c3 := congrArg e10 hb
   have c4 := congrArg e11 hb
-  simp only [g, e00_mul, e01_mul, e10_mul, e11_mul, e00_ofE, e01_ofE, e10_ofE, e11_ofE] at c1 c2 c3 c4
+  simp only [octMat, e00_mul, e01_mul, e10_mul, e11_mul, e00_ofE, e01_ofE, e10_ofE, e11_ofE] at c1 c2 c3 c4
   have two : ∀ z w : GaussianInt, 2 * z = 2 * w → z = w := fun z w h =>
     mul_left_cancel₀ (by decide) h
   have k : (⟨3, 1⟩ : GaussianInt) - ⟨0, 1⟩ * ⟨1, -1⟩ = 2 := by decide
