@@ -92,21 +92,30 @@ theorem birthday_ofReal_irrational {r : ℝ} (h : Irrational r) :
    arises from exactly one ordinal and one sequence, and the ordinal is its birthday.
 2. For a finite word the value is the rational number computed by Gonshor's walk, and the walk is a
    bijection from the finite words to the dyadic rationals.
-3. A real number which is not a dyadic rational is born on day `ω`.
+3. The cut of the dyadic rationals below and above `r` embeds the ordered field `ℝ`, and a real
+   number which is not a dyadic rational is born on day `ω`.
 4. The surreal numbers of finite birthday are the dyadic rationals.
 5. The birthday of a sum is at most the natural sum of the birthdays, and the birthday of the
    midpoint of two numbers with finite birthdays is at most one more.
-6. `ω / 2` is born on day `ω · 2`. -/
+6. `ω / 2` is the cut of the natural numbers and the numbers `ω - n`, and is born on day `ω · 2`. -/
 theorem conway_gonshor_sign_expansion :
-    (Function.Bijective (SurrealNumbers.signExpansionEquiv.{u}) ∧
+    ((∀ p : Σ o : Ordinal.{u}, (Set.Iio o → Bool), SurrealNumbers.signExpansionEquiv p =
+        SurrealNumbers.value (SurrealNumbers.extend p.1 p.2) p.1) ∧
+      Function.Bijective (SurrealNumbers.signExpansionEquiv.{u}) ∧
       ∀ p, SurrealNumbers.birthday (SurrealNumbers.signExpansionEquiv.{u} p) = p.1) ∧
     (∀ w : List Sign, (gonshor w : Surreal.{u}) =
         SurrealNumbers.value (wordSign w) (w.length : Ordinal.{u}) ∧
       SurrealNumbers.birthday (gonshor w : Surreal.{u}) = (w.length : Ordinal.{u})) ∧
     (Function.Injective gonshor ∧
       ∀ q : ℚ, (∃ w, gonshor w = q) ↔ ∃ (m : ℤ) (k : ℕ), q = m / 2 ^ k) ∧
-    (∀ r : ℝ, (¬ ∃ (m : ℤ) (k : ℕ), r = m / 2 ^ k) →
-      SurrealNumbers.birthday (SurrealNumbers.ofReal.{u} r) = ω) ∧
+    (StrictMono SurrealNumbers.ofReal.{u} ∧
+      (∀ r : ℝ, SurrealNumbers.IsCut (SurrealNumbers.ofReal.{u} r)
+        (fun p : SurrealNumbers.Below.{u} r =>
+          ((p.down.1.1 / 2 ^ p.down.1.2 : ℚ) : Surreal.{u}))
+        (fun p : SurrealNumbers.Above.{u} r =>
+          ((p.down.1.1 / 2 ^ p.down.1.2 : ℚ) : Surreal.{u}))) ∧
+      ∀ r : ℝ, (¬ ∃ (m : ℤ) (k : ℕ), r = m / 2 ^ k) →
+        SurrealNumbers.birthday (SurrealNumbers.ofReal.{u} r) = ω) ∧
     (∀ x : Surreal.{u}, SurrealNumbers.birthday x < ω ↔
       ∃ (m : ℤ) (k : ℕ), x = (m : Surreal.{u}) / 2 ^ k) ∧
     (∀ x y : Surreal.{u}, SurrealNumbers.birthday (x + y) ≤
@@ -114,13 +123,16 @@ theorem conway_gonshor_sign_expansion :
       (SurrealNumbers.birthday x < ω → SurrealNumbers.birthday y < ω →
         SurrealNumbers.birthday ((x + y) / 2) ≤
           Ordinal.nadd (SurrealNumbers.birthday x) (SurrealNumbers.birthday y) + 1)) ∧
-    SurrealNumbers.birthday (SurrealNumbers.omega.{u} / 2) = ω * 2 := by
-  refine ⟨⟨Equiv.bijective _, SurrealNumbers.birthday_signExpansionEquiv⟩,
+    (SurrealNumbers.IsCut (SurrealNumbers.omega.{u} / 2) SurrealNumbers.natOpt
+        (fun j : ULift.{u} ℕ => SurrealNumbers.omega - (j.down : Surreal.{u})) ∧
+      SurrealNumbers.birthday (SurrealNumbers.omega.{u} / 2) = ω * 2) := by
+  refine ⟨⟨fun _ => rfl, Equiv.bijective _, SurrealNumbers.birthday_signExpansionEquiv⟩,
     fun w => ⟨gonshor_eq_value w, birthday_gonshor w⟩,
     ⟨fun _ _ => gonshor_inj, fun q => ⟨fun ⟨w, h⟩ => h ▸ gonshor_dyadic w, fun h => ?_⟩⟩,
-    fun r => birthday_ofReal_eq_omega0, fun x => ⟨fun h => ?_, ?_⟩,
+    ⟨SurrealNumbers.ofReal_strictMono, SurrealNumbers.isCut_realCut,
+      fun r => birthday_ofReal_eq_omega0⟩, fun x => ⟨fun h => ?_, ?_⟩,
     fun x y => ⟨SurrealNumbers.birthday_add_le x y, birthday_half_add_le⟩,
-    SurrealNumbers.birthday_omega_half⟩
+    SurrealNumbers.isCut_omega_half, SurrealNumbers.birthday_omega_half⟩
   · obtain ⟨w, hw⟩ := gonshor_bijective_dyadic.2 ⟨q, h⟩
     exact ⟨w, Subtype.ext_iff.1 hw⟩
   · obtain ⟨w, rfl⟩ := exists_gonshor_eq h

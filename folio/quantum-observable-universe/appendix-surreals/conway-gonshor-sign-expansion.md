@@ -9,7 +9,7 @@ The number $v_s(\alpha)$ is the **value** of $s$. For a finite word $w$ let $g(w
 1. The map $(\alpha, s) \mapsto v_s(\alpha)$ is a bijection from the pairs of an ordinal $\alpha$ and a sequence of signs of length $\alpha$ to $\mathbf{No}$, and $b(v_s(\alpha)) = \alpha$.
 2. For a finite word $w$ the value in $\mathbf{No}$ is $g(w)$. So $b(g(w)) = |w|$.
 3. The map $g$ is injective, and its image is the set of dyadic rationals $m/2^k$, $m \in \mathbb{Z}$, $k \in \mathbb{N}$.
-4. A real number that is not a dyadic rational has birthday $\omega$.
+4. The map that sends a real number $r$ to the cut of the dyadic rationals below $r$ and those above $r$ is an embedding of the ordered field $\mathbb{R}$ into $\mathbf{No}$. A real number that is not a dyadic rational has birthday $\omega$ in $\mathbf{No}$.
 5. A surreal number has a finite birthday if and only if it is a dyadic rational.
 
-The first item is due to Gonshor \cite{gonshor1986} and the others to Conway \cite{conway1976}. By item 4 the numbers $\sqrt{2}$ and $\pi$ have the same birthday. Birthdays of sums satisfy $b(x + y) \le b(x) \oplus b(y)$ with the natural sum of ordinals, and midpoints of numbers with finite birthdays satisfy $b\bigl(\tfrac{x+y}{2}\bigr) \le b(x) \oplus b(y) + 1$. The second bound does not hold in general: $\omega/2 = \{0, 1, 2, \dots \mid \omega, \omega - 1, \omega - 2, \dots\}$ is born on day $\omega \cdot 2$.
+The first item is due to Gonshor \cite{gonshor1986} and the others to Conway \cite{conway1976}. The numbers $\sqrt{2}$ and $\pi$ are not dyadic rationals, so by item 4 they have the same birthday. Birthdays of sums satisfy $b(x + y) \le b(x) \oplus b(y)$ with the natural sum of ordinals, and midpoints of numbers with finite birthdays satisfy $b\bigl(\tfrac{x+y}{2}\bigr) \le b(x) \oplus b(y) + 1$. The second bound does not hold in general: $\omega/2 = \{0, 1, 2, \dots \mid \omega, \omega - 1, \omega - 2, \dots\}$ is born on day $\omega \cdot 2$.
