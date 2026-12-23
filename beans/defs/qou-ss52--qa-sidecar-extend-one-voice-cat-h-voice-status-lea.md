@@ -22,4 +22,8 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 
 2026-12-23: PR 18472 adds the advisory finding `commentary-derivation-status` to paper-commentary-audit.ts (44 passages on main). "Is pending" is left out by the owner ruling of 2026-12-20. Judging the 44 passages is the follow-up.
 
-2026-12-23: PR #18472 merged. The voice audit now has the advisory check `commentary-derivation-status` (44 passages reported when it was written) and fails on "deferred via sorry". Left: read the 44 passages and fix the ones that are status notes.
+2026-12-23: PR #18472 merged. The voice audit now has the advisory check `commentary-derivation-status` (44 passages reported when it was written) and fails on "deferred via sorry". The 44 passages are read: most are ordinary statements and stay ("near-match" as a comparison; "on hold" for the muon pin is the owner's wording). Five status notes are reworded and the q* pages refreshed to the CODATA-2022 value in PR #18494 (issue #18493, draft, waits for the owner's card).
+
+Left, found on the way:
+- `QBetaQStarClosedFormExclusion.lean`: the theorems assume `StrictMonoOn Φ I`, but the actual Φ has derivative about -3.63 at q*, so it is strictly decreasing and the hypothesis fails. The docstring says that a larger ratio gives a larger q*, which is the wrong direction. It needs `StrictAntiOn` and a corrected docstring.
+- `computations/qbeta/qstar_anchor_interval_convention_probe.py` still compares against the old q* and fails 3 assertions on main.
