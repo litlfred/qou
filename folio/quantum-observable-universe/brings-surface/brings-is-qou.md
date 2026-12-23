@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring with $30 \in R^{\times}$, and let $q \in R^{\times}$ be an invertible parameter with $[2]_q = q + q^{-1} \in R^{\times}$ ($q = 1$ qualifies). Bring's surface $\Sigma_4$ ([Bring's surface](#def:brings-surface)), with $\mathcal{O}_q(\mathrm{SU}(2))$ and its representation category, supplies the following data for [the passage to a quantum observable universe](#thm:qu-to-qou).
+Let $R$ be a commutative ring with $30 \in R^{\times}$, and let $q \in R^{\times}$ be an invertible parameter with $[2]_q = q + q^{-1} \in R^{\times}$ ($q = 1$ qualifies). Bring's surface $\Sigma_4$ ([Bring's surface](#def:brings-surface)), with $\mathcal{O}_q(\mathrm{SU}(2))$ and its representation category, supplies the following data for the [structural properties of a quantum observable universe](#thm:qu-to-qou).
 
 1. *Arithmetic.* $2$, $3$, $5$, $6$ and $120 = |S_5|$ are units of $R$.
 2. *Observability.* Every $R$-linear map from the spin-$0$ representation to the adjoint spin-$1$ representation that intertwines the quantum Casimir is zero, so $\mathrm{Hom}(\mathbf{1}, V_1) = 0$.
@@ -6,4 +6,4 @@ Let $R$ be a commutative ring with $30 \in R^{\times}$, and let $q \in R^{\times
 4. *Descent.* The degree-$4$ cover $\Sigma_4 \to \mathbb{P}^1$ has total ramification $14$.
 5. *Lifting levels.* When the level-$n$ lifting step is read as an $n$-th root of the Reeb circle bundle, with band $\mu_n$, so that its obstruction vanishes exactly when $n$ divides $\chi(\Sigma_4)$, the obstruction vanishes exactly for $n \in \{1, 2, 3, 6\}$.
 
-How these data make $\Sigma_4$ a :refterm[quantum observable universe]{#quantum-observable-universe}, under the further hypotheses that passage needs, is [the passage on Bring's surface](#rem:brings-is-qou-passage).
+The further hypotheses under which these are data of a :refterm[quantum observable universe]{#quantum-observable-universe} over $\Sigma_4$ are in the [remark on Bring's surface](#rem:brings-is-qou-passage).
