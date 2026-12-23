@@ -1,8 +1,7 @@
 import MathlibExt.BlockHomology
 import MathlibExt.HigherKGroup
 import MathlibExt.RationalHurewicz
-import QOU.Transcendental.MathlibExt.PlusCovering
-import QOU.Transcendental.MathlibExt.SingularPi
+import QOU.Transcendental.MathlibExt.PlusFundamentalGroup
 
 /-!
 # The rational K-groups of a ring are primitive homology
@@ -136,21 +135,6 @@ theorem nerveTo_proj : nerveTo a h ≫ toSSet.map (proj a h) = nmap π.ker.subty
   simp only [Category.assoc, ← Functor.map_comp]
   rw [e₁, reassoc_of% e₂, Functor.map_comp, ← Category.assoc, ← Category.assoc]
   exact congrArg (· ≫ toSSet.map (mappingCone.incl (classifyingSpace.map a))) e₃.symm
-
-/-- The base point is in the image of the covering. -/
-theorem exists_proj_eq : ∃ e, proj a h e = mappingCone.incl (classifyingSpace.map a)
-    (classifyingSpace.pt P) := by
-  have e₁ : incl a h ≫ proj a h =
-      toTop.map (nerveCover.proj π) ≫ mappingCone.incl (classifyingSpace.map a) :=
-    doubleCylinder.incl_map ..
-  have e₂ : toTop.map (nerveCover.ofKer π) ≫ toTop.map (nerveCover.proj π) =
-      classifyingSpace.map π.ker.subtype := (toTop.map_comp _ _).symm
-  have e₃ : (toTop.map (nerveCover.ofKer π) ≫ incl a h) ≫ proj a h =
-      classifyingSpace.map π.ker.subtype ≫ mappingCone.incl (classifyingSpace.map a) := by
-    rw [Category.assoc, e₁, reassoc_of% e₂]
-  refine ⟨(toTop.map (nerveCover.ofKer π) ≫ incl a h) (classifyingSpace.pt π.ker), ?_⟩
-  exact (ConcreteCategory.congr_hom e₃ (classifyingSpace.pt π.ker)).trans
-    (congrArg (mappingCone.incl (classifyingSpace.map a)) (classifyingSpace.map_pt _))
 
 end TopCat.coneCover
 
@@ -391,7 +375,7 @@ include hk in
 theorem bijOn_kHurewicz (n : ℕ) :
     Set.BijOn (kHurewicz R k n) Set.univ (primitiveHomology k (stableGL R) (n + 2)) := by
   obtain ⟨e, he⟩ : ∃ e, plusSpace.coverProj (stableGL R) e = plusSpace.pt (stableGL R) :=
-    coneCover.exists_proj_eq (AcyclicCover.proj (stableGL R)) (AcyclicCover.mk_proj _)
+    ⟨_, coneCover.proj_basePt (AcyclicCover.proj (stableGL R)) (AcyclicCover.mk_proj _)⟩
   obtain ⟨h₁, h₂, h₃⟩ := exists_unique_cover R k hk e n
   have hq := piTensor_coverProj_bijective R k he n
   have hS := bijOn_primitiveHomology_elementary R k (n := n + 2) (by omega)
