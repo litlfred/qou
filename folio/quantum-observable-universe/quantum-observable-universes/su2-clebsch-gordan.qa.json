@@ -35,8 +35,25 @@
         "reviewed_at": "2026-12-22T20:27:35.875Z",
         "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
         "evidence": "Reduction from SU(2) to sl2 stated and cited; the sl2 decomposition and symmetry sign are su2_clebsch_gordan."
+      },
+      {
+        "field_hash": {
+          "md": "78ebd5444327",
+          "ts": "79f4d627a1a6",
+          "lean": "85a49c50b52f",
+          "lean_statement": "7db340f0b11b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reader-spectral-unit-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:50:11.224Z",
+        "reviewed_sha": "222cd1d1124324d5e7f145070f3ea89bc8db6275",
+        "notes": "Independent reading of the narrative statement and proof against the Lean source, 2026-12-22: they agree."
       }
     ]
   },
-  "updated_at": "2026-12-22T20:27:35.875Z"
+  "updated_at": "2026-12-22T23:50:11.224Z"
 }

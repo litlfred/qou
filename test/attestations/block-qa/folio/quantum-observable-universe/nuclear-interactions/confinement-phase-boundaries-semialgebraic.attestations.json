@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/confinement-phase-boundaries-semialgebraic",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/confinement-phase-boundaries-semialgebraic"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b08031cfa39e",
+          "ts": "1638c6e68ad2",
+          "lean": "4110de9b04ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane-r5-f5",
+          "version": "claude-opus-5-5"
+        },
+        "reviewed_at": "2026-12-22T23:54:59.000Z",
+        "reviewed_sha": "e82df02b4221813e228a42a8b87ffee919c1fea4",
+        "evidence": "Read the statement, prf:confinement-phase-boundaries-semialgebraic and QOU.Confinement.confinement_phases side by side. Item 1: part (1) finite_frontier_strictlyFeasible (finitely many boundary points of the strictly feasible set in the open locus G, entries N/d with d nonzero on G, via the Tarski-Seidenberg theorem QOU.RealAlgebraic) and part (2) isOpen_strictlyFeasible (open when the equations have q-independent coefficients, as the normalisation tr = n_target does, and entries are continuous on G, which N/d are) give a finite union of open intervals. Item 2: part (3) analyticOnNhd_of_nondegenerate in any finite-dimensional normed star algebra with a positive faithful trace, existence (not uniqueness) of a non-degenerate strictly complementary optimal pair, matching the statement; part (4) isPositiveTrace_piTrace of isPositiveTrace_opTrace shows the operator-block algebra of the program is such an algebra. Non-vacuous: all four parts quantify over arbitrary data; no hypothesis is the conclusion. Axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

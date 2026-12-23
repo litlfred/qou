@@ -81,7 +81,13 @@
    "pages": "3-5",
    "formalization_candidate": true,
    "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
-   "route_to": "formalizer"
+   "route_to": "formalizer",
+   "claim_id": "arxiv-1205.4003v1#theorem:2",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis/BlitvicTwoParameterClt/Theorem2.lean:blitvic_theorem_2"
+   ],
+   "needs_lean_proof": false
   },
   {
    "kind": "lemma",
