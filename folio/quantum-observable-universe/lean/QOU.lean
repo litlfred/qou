@@ -565,7 +565,7 @@ import MathlibExt.Electrical.ForestExpansion
 import MathlibExt.Electrical.NetworkVector
 import MathlibExt.Electrical.OrbitDensity
 import QOU.Transcendental.MathlibExt.PlanarPairing
-import QOU.MathlibExt.PlanarDensity
+import QOU.Transcendental.MathlibExt.PlanarDensity
 import QOU.Transcendental.MathlibExt.OrbitClosure
 import MathlibExt.Electrical.PositiveForm
 import MathlibExt.Electrical.ElectricalLieSimplyLaced

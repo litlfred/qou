@@ -1,4 +1,4 @@
-import QOU.MathlibExt.PlanarDensity
+import QOU.Transcendental.MathlibExt.PlanarDensity
 
 /-!
 # Density of the orbit of the empty network, over the real numbers

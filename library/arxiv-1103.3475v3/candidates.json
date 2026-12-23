@@ -409,7 +409,7 @@
    "claim_id": "arxiv-1103.3475v3#corollary:4.7",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/PlanarDensity.lean:corollary_4_7",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PlanarDensity.lean:corollary_4_7",
     "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/OrbitClosure.lean:planarResponse_subset_closure",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/OrbitDensity.lean:exists_word_of_network",
     "folio/quantum-observable-universe/lean/MathlibExt/Electrical/OrbitDensity.lean:exists_near_orbit",
