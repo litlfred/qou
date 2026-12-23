@@ -1898,6 +1898,7 @@ import QOU.Core.SimplexGluingFlip
 import QOU.Core.GroupoidLoops
 import QOU.Core.TetrahedraPotential
 import QOU.Core.TwoBridgeSpaceGlue
+import QOU.Core.WordRow
 import QOU.Core.FigureEightTable
 import QOU.Core.TetrahedronLayer
 import QOU.Core.TriangleFlip
@@ -1906,6 +1907,7 @@ import QOU.Core.SurfaceBlock
 import QOU.Core.RowNames
 import QOU.Core.RowFlips
 import QOU.Core.RowTable
+import QOU.Core.RowRespects
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Hausdorff
 import QOU.Transcendental.SimplexGluing.Covering
@@ -1928,6 +1930,7 @@ import QOU.Transcendental.SimplexGluing.SurfaceFlip
 import QOU.Transcendental.SimplexGluing.Stack
 import QOU.Transcendental.SimplexGluing.Layered
 import QOU.Transcendental.SimplexGluing.Folded
+import QOU.Transcendental.SimplexGluing.WordFolded
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.Transport
