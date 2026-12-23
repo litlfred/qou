@@ -1,6 +1,6 @@
 import HeckeTemperleyLieb.TwGram
 import HeckeTemperleyLieb.TwGramRankOne
-import MathlibExt.RegTraceGramNondegenerate
+import MathlibExt.RegTraceMatrix
 import HeckeTemperleyLieb.HeckeCarrierEquiv
 import BraidKnotOctonion.HeckeWedderburnGeneral
 

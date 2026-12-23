@@ -601,14 +601,14 @@ section KnotFactor
 
 open QOU.Hecke.KnotFactor
 
-variable {K : Type*} [Field K] {q : K} {n : ℕ}
+variable {K : Type*} [CommRing K] {q : K} {n : ℕ}
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
-variable (hq : q ≠ 0) (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
+variable (hq : IsUnit q) (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
   (a : ∀ i, J i)
 include hq
 
-/-- **The Markov instance of the braid-level knot-factor identity**: for every `q ≠ 0`
+/-- **The Markov instance of the braid-level knot-factor identity**: for every unit `q`
     and every splitting `E`, the Markov trace is the `τ`-pairing with its central knot
     factor, `tr_M x = τ(x κ)`. -/
 noncomputable def markovKnotFactor (s h z : K) (hs : s * s = q) (hh : s * h = q - 1) :
@@ -1413,13 +1413,13 @@ section Hecke
 
 open QOU.Hecke.TwBasis
 
-variable {K : Type*} [Field K] {q : K} {n : ℕ}
+variable {K : Type*} [CommRing K] {q : K} {n : ℕ}
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 
-/-- **R3 in `H_n(q)`.**  For any trace `t`, `q ≠ 0` and any splitting, the bond-convolved
+/-- **R3 in `H_n(q)`.**  For any trace `t`, `q` a unit and any splitting, the bond-convolved
     functional `x ↦ t(x b)` is a trace iff `b κ` is central, `κ` the knot factor of `t`. -/
-theorem hecke_convolve_isTrace_iff (hq : q ≠ 0)
+theorem hecke_convolve_isTrace_iff (hq : IsUnit q)
     (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i) (t : QOU.Hecke.IwahoriHecke K q n →ₗ[K] K)
     (ht : ∀ x y, t (x * y) = t (y * x)) (b : QOU.Hecke.IwahoriHecke K q n) :
@@ -1436,7 +1436,7 @@ section Markov
 
 open QOU.Hecke QOU.Hecke.TwBasis QOU.BraidKnot.HeckeFunctional
 
-variable {K : Type*} [Field K] {q : K}
+variable {K : Type*} [CommRing K] {q : K}
 variable {ι₁ ι₂ ι₃ : Type*} [Fintype ι₁] [DecidableEq ι₁] [Fintype ι₂] [DecidableEq ι₂]
   [Fintype ι₃] [DecidableEq ι₃]
 variable {J₁ : ι₁ → Type*} [∀ i, Fintype (J₁ i)] [∀ i, DecidableEq (J₁ i)]
@@ -1446,7 +1446,7 @@ variable {J₃ : ι₃ → Type*} [∀ i, Fintype (J₃ i)] [∀ i, DecidableEq 
 /-- **R2.** On a free (split) word `incl x · shift_m y`, the pairing with the atom-level
     Markov knot factor `κ_n` is the product of the constituents' pairings with their own
     knot factors `κ_m`, `κ_p`. -/
-theorem markov_free_pairing (hq : q ≠ 0) (s h z : K) (hs : s * s = q) (hh : s * h = q - 1)
+theorem markov_free_pairing (hq : IsUnit q) (s h z : K) (hs : s * s = q) (hh : s * h = q - 1)
     {m p n : ℕ} (hmn : m ≤ n) (hpn : p + m ≤ n)
     (Em : IwahoriHecke K q m ≃ₐ[K] ∀ i, Matrix (J₁ i) (J₁ i) K) (am : ∀ i, J₁ i)
     (Ep : IwahoriHecke K q p ≃ₐ[K] ∀ i, Matrix (J₂ i) (J₂ i) K) (ap : ∀ i, J₂ i)
@@ -1462,7 +1462,7 @@ theorem markov_free_pairing (hq : q ≠ 0) (s h z : K) (hs : s * s = q) (hh : s 
 /-- **R2, the binding.**  With the free word `incl x · shift_m y` and any atom word `W` in
     `H_n`, "free trace minus atom trace", the free trace taken as the product of the
     constituent pairings, is the pairing of `free − W` with the single knot factor `κ_n`. -/
-theorem markov_binding_eq_free_minus_atom_pair (hq : q ≠ 0) (s h z : K) (hs : s * s = q)
+theorem markov_binding_eq_free_minus_atom_pair (hq : IsUnit q) (s h z : K) (hs : s * s = q)
     (hh : s * h = q - 1) {m p n : ℕ} (hmn : m ≤ n) (hpn : p + m ≤ n)
     (Em : IwahoriHecke K q m ≃ₐ[K] ∀ i, Matrix (J₁ i) (J₁ i) K) (am : ∀ i, J₁ i)
     (Ep : IwahoriHecke K q p ≃ₐ[K] ∀ i, Matrix (J₂ i) (J₂ i) K) (ap : ∀ i, J₂ i)
@@ -2318,15 +2318,15 @@ theorem markov_trace_hecke_functional {R : Type*} [CommRing R] (z h : R) :
     fun m _ hX Y a b => towerTr_interface z h m hX Y a b⟩
 
 /-- **`prop:markov-trace-hecke-functional`, the statement on `H_n(q)`.** Let `q, s, h, z` lie
-in a field `K` with `s² = q`, `s h = q - 1` and `q ≠ 0`.  The rescaling `σ_i ↦ s σ_i` is an
+in a commutative ring `K` with `s² = q`, `s h = q - 1` and `q` a unit.  The rescaling `σ_i ↦ s σ_i` is an
 algebra map `H_n(q) → H_∞` (`toTower`), and the composite trace `heckeMarkovTrace` is linear,
 normalised, cyclic, takes the value `s z` on every generator, and, for every splitting `E` of
 `H_n(q)` into matrix blocks, equals `x ↦ τ(x κ)` for an element `κ` that commutes with
 everything, `τ` the canonical symmetrizing trace. -/
-theorem markov_trace_hecke_functional_finite {K : Type*} [Field K] {q : K} {n : ℕ}
+theorem markov_trace_hecke_functional_finite {K : Type*} [CommRing K] {q : K} {n : ℕ}
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
-    (hq : q ≠ 0) (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
+    (hq : IsUnit q) (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i) (s h z : K) (hs : s * s = q) (hh : s * h = q - 1) :
     (∀ i : Fin n, toTower s h hs hh (QOU.Hecke.IwahoriHecke.σ K q n i) = s • twGen h (i : ℕ)) ∧
     heckeMarkovTrace s h z hs hh (1 : QOU.Hecke.IwahoriHecke K q n) = 1 ∧
