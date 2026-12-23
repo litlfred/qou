@@ -638,7 +638,7 @@ theorem exists_fine {a b : X} (γ : Path a b) : ∃ N, 0 < N ∧ ∃ c, Fine (C 
       refine ⟨c, fun _ r hr => hc ?_⟩
       rw [Metric.mem_ball, Real.dist_eq, abs_lt]
       have hw : u (n + 1) (i + 1) - u (n + 1) i = 1 / ((n : ℝ) + 1) := by
-        unfold u; push_cast; field_simp; ring
+        unfold u; push_cast; rw [← sub_div]; congr 1; ring
       constructor <;> linarith [hr.1, hr.2]
     · exact ⟨true, fun h => absurd h hi⟩
   choose c hc using key
@@ -912,7 +912,7 @@ theorem u_mem (N i : ℕ) (hi : i ≤ N) : u N i ∈ Set.Icc (0 : ℝ) 1 := by
   · rw [div_le_one (by exact_mod_cast hN)]; exact_mod_cast hi
 
 theorem u_succ_sub (n i : ℕ) : u (n + 1) (i + 1) - u (n + 1) i = 1 / ((n : ℝ) + 1) := by
-  unfold u; push_cast; field_simp; ring
+  unfold u; push_cast; rw [← sub_div]; congr 1; ring
 
 omit [DecidablePred (· ∈ C.U)] [DecidablePred (· ∈ C.V)] in
 /-- **A Lebesgue number gives a fine grid.** (Tags chosen with the axiom of choice, through the
@@ -987,21 +987,19 @@ theorem seg_real (P Q : ℝ) (t : I) : Path.segment P Q t = P + t * (Q - P) := b
   simp only [Path.segment_apply, AffineMap.lineMap_apply, smul_eq_mul, vsub_eq_sub, vadd_eq_add]
   ring
 
-theorem u_double (N i : ℕ) (hN : 0 < N) : 2 * u (N + N) i = u N i := by
+theorem u_double (N i : ℕ) (_hN : 0 < N) : 2 * u (N + N) i = u N i := by
   unfold u
   have : ((N + N : ℕ) : ℝ) = 2 * N := by push_cast; ring
   rw [this]
-  have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
-  field_simp
+  rw [mul_div_assoc', mul_div_mul_left _ _ two_ne_zero]
 
 theorem u_double_shift (N i : ℕ) (hN : 0 < N) : 2 * u (N + N) (N + i) - 1 = u N i := by
   unfold u
   have : ((N + N : ℕ) : ℝ) = 2 * N := by push_cast; ring
   rw [this]
   have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
-  field_simp
-  push_cast
-  ring
+  rw [mul_div_assoc', mul_div_mul_left _ _ two_ne_zero, Nat.cast_add, add_div, div_self hN',
+    add_sub_cancel_left]
 
 /-- The tags of a concatenation. -/
 def catTags (N : ℕ) (c d : ℕ → Bool) (i : ℕ) : Bool := if i < N then c i else d (i - N)
