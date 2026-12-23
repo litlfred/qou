@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-ulzdgk/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
-      },
-      "slug": "claude-project-thread-ulzdgk",
-      "branch": "claude/project-thread-ulzdgk",
-      "commit": "488333659bde75584bfff6f86ab8312be204fa93",
-      "builtAt": "2026-12-23T00:44:18Z",
-      "pr": 17838,
-      "title": "Lean: quantum sl(n) for every q that is not a root of unity, and Kohno\u2013Drinfeld for cabled points"
-    },
-    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
