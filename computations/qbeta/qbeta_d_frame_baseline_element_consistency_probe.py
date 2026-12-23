@@ -87,7 +87,12 @@ from chi_general_word import chi_all_lambda_any as chi_all_lambda  # noqa: E402
 from hecke_core import (  # noqa: E402
     _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1,
 )
-from qou_substrate.constants import Q_NEUTRON_MEV, M_E_MEV  # noqa: E402
+from qou_substrate.constants import M_E_MEV  # noqa: E402
+# This probe reproduces figures recorded against the AME-2020-derived decay
+# energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
+# 2022 since the owner ruling of 2026-12-22.
+from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
+Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
 
 # the element machinery, reused rather than re-derived
 from qbeta_delta_element_fork_pricing_probe import (  # noqa: E402

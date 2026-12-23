@@ -1,7 +1,7 @@
 {
   "computation": "nf-qvalues",
   "description": "NF-based Q-value computation (corrected Hecke \u03c3\u207b\u00b9 = \u03c3\u2212h). Stage 1: free neutron quark-level calibration of E_q. Stage 2: nucleon-level NF for \u03b2\u207b decay isotopes.",
-  "timestamp": "2026-12-06T14:43:15.614159+00:00",
+  "timestamp": "2026-12-22T22:12:53.784882+00:00",
   "q0": 1.1099785827513808,
   "HA": 0.20906029879563937,
   "crossing_convention": {
@@ -12,8 +12,8 @@
   },
   "free_neutron": {
     "codata_source": {
-      "Q_NEUTRON_MEV": "0.78233340931",
-      "Q_NEUTRON_MEV_ERR": "6.66408302469289e-7",
+      "Q_NEUTRON_MEV": "0.78233355931",
+      "Q_NEUTRON_MEV_ERR": "5.60803018536812e-7",
       "url": "https://physics.nist.gov/cgi-bin/cuu/Value?mnmpm",
       "citation": "CODATA 2022, NIST Physics Laboratory, Gaithersburg MD 20899 USA. Q = m_n - m_p - m_e derived from individual mass-energy equivalents; cross-checked against direct CODATA entry m_n-m_p = 1.2933321 MeV."
     },
@@ -23,10 +23,10 @@
     "net_neutron": 0.8108345227471176,
     "net_proton": 0.9991251242185005,
     "delta_q": -0.18829060147138288,
-    "E_q_MeV": "-4.15492543545198",
-    "E_q_over_me": "-8.13098623752866",
-    "Q_pred_MeV": "0.78233340931",
-    "Q_obs_MeV": "0.78233340931",
+    "E_q_MeV": "-4.15492623209291",
+    "E_q_over_me": "-8.13098779651607",
+    "Q_pred_MeV": "0.78233355931",
+    "Q_obs_MeV": "0.78233355931",
     "status": "exact by construction (E_q is calibrated from this)",
     "neutron_nf_terms": {
       "1": 1.0089954472120495,
@@ -53,10 +53,10 @@
       "net_daughter": 0.9890734478668695,
       "delta_A": -0.18949150278313664,
       "r_suppression": 1.0063779142579046,
-      "Q_pred_MeV": "0.787323064715673",
+      "Q_pred_MeV": "0.787323215672361",
       "Q_exp_MeV": "0.01861",
       "Q_exp_err_MeV": "1.0e-5",
-      "error_pct": "4130.64516236256"
+      "error_pct": "4130.64597352155"
     },
     {
       "name": "\u00b9\u2074C\u2192\u00b9\u2074N",
@@ -67,10 +67,10 @@
       "net_daughter": 0.6167858885988227,
       "delta_A": -0.4905363203937328,
       "r_suppression": 2.605208738834935,
-      "Q_pred_MeV": "2.03814183461694",
+      "Q_pred_MeV": "2.03814222539825",
       "Q_exp_MeV": "0.15648",
       "Q_exp_err_MeV": "4.0e-5",
-      "error_pct": "1202.49350371737"
+      "error_pct": "1202.4937534498"
     }
   ],
   "diagnosis": {
@@ -80,10 +80,10 @@
   },
   "scriptFile": "nf-qvalues.py",
   "scriptHash": "5d9db265c0f1",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "engine": "python",
-  "computedAt": "2026-12-06T14:43:15.642566+00:00",
+  "computedAt": "2026-12-22T22:12:54.032676+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

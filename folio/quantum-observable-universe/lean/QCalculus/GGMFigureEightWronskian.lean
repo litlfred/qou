@@ -32,6 +32,8 @@ topology, **zero** `HasSum` / `tsum`, and **zero** `Ring.inverse`:
   `formalSum_shift_zero`.
 * Specialisations to `S = PowerSeries ℤ` preserve all original Theorem 9 signatures.
 
+All integer indices `m, ℓ` and the symmetry (53) are in `QCalculus.GGMFigureEightAllIndices`.
+
 -- Ref: [garoufalidis-gu-marino2023peacock] Theorem 9, eqs. (49)–(55), §3.1, pp. 14–15
 -/
 

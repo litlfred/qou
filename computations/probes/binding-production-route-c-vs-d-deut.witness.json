@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T06:55:19.013892+00:00",
-  "commitSha": "522eed2946be976120ffb558c95ae4e02eac5f86",
+  "computedAt": "2026-12-22T22:13:45.399636+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "deuteron_delta_tr_changes_under_D",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 20,
   "computation": "binding-production-route-c-vs-d-deut",
   "scriptFile": "binding_production_route_C_vs_D_probe.py",
   "scriptHash": "37081d30767a",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -61,7 +61,7 @@
       "n_zeroed_under_D": 7,
       "two_row_only": false,
       "C_values_are_two_row_partial": false,
-      "E_0_MeV": "0.78233340931",
+      "E_0_MeV": "0.78233355931",
       "tr_M_atom_C": "0.06443107536669534230198536",
       "tr_M_free_C": "0.1631736182925059541493193",
       "tr_M_atom_D": "0.1519683392042316075926657",
@@ -69,11 +69,11 @@
       "delta_tr_C": "0.09874254292581061184733397",
       "delta_tr_D": "0.1470466779804084691094947",
       "delta_tr_D_over_C": "1.48919273925",
-      "B_MeV_C": "0.0772495902510884",
-      "B_MeV_D": "0.115039528912123",
+      "B_MeV_C": "0.0772496050624699",
+      "B_MeV_D": "0.115039550969124",
       "B_AME2020_MeV": "2.2245662",
-      "rel_err_C": "-0.9652743127",
-      "rel_err_D": "-0.9482867586",
+      "rel_err_C": "-0.965274306",
+      "rel_err_D": "-0.9482867487",
       "two_row_share_of_delta_tr_C": "1.17116573809"
     }
   },
