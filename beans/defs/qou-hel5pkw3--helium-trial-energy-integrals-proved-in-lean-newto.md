@@ -1,5 +1,6 @@
 ---
 # qou-hel5pkw3
+$schema: bean/1.0.0
 title: 'Helium trial energy: integrals proved in Lean (Newton''s shell theorem, repulsion 5/8)'
 status: completed
 type: task

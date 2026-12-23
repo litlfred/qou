@@ -1,5 +1,6 @@
 ---
 # qou-idglpres0z2l
+$schema: bean/1.0.0
 title: Presentation part of Poincaré's theorem for ideal gluings; Borromean, 4_1 and 5_2 representations are injective
 status: in-progress
 type: task
