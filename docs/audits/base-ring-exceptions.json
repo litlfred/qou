@@ -607,6 +607,11 @@
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
    "reason": "Hand-reviewed 2026-12-11: the distribution relation sums ζ^a/(1 − ζ^a) over a primitive N-th root ζ in K, and twistLi uses the power-series inverse (1 − z·e^{−h})⁻¹; over a commutative ring 1 − ζ^a need not be a unit (in ℤ[ζ_p], 1 − ζ generates the prime over p), so these statements need a field (char 0 for the e^{−h} and Bernoulli coefficients). Its four field_simp calls were replaced by unit certificates."
   },
+  "MathlibExt/NormBound.lean": {
+   "field-class": 1,
+   "pr": "qou-hdp1 (Jakubec route, norm step)",
+   "reason": "The statement is about a number field K and its norm N_{K/Q}, whose product over the embeddings into C (Algebra.norm_eq_prod_embeddings) needs a separable field extension; there is no ring version of the conjugate product."
+  },
   "MathlibExt/QuantumClassification.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
