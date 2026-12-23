@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:54:30Z
-updated_at: 2026-12-23T07:52:00Z
+updated_at: 2026-12-23T11:02:00Z
 parent: qou-9nnz
 ---
 
@@ -1618,3 +1618,5 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 - **2026-12-23 Batch 9 FINAL FAST `F64_IMPORT` SWEEP (`#17998`, head `83fb1213b11d`, Ready, Refs `#11337`):** Drained 19 standalone fast scripts (9 direct `F64_IMPORT` eliminations `131 -> 122` + 10 non-mpmath AST `q_parameter` F64-import scripts; **-69 `float()` casts**, **49 -> 0 raw float64 witness fields** across 11/11 clean witnesses; repaired 3 pre-existing `mpf.__format__` crashes, 5 16-to-50-digit laundering bugs, and the `confinement_b3` float64 tie-cluster split; 9/9 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 236 open PRs). **100% of remaining fast runnable standalone `F64_IMPORT` scripts repo-wide EXHAUSTED!** Cumulative `qou-840k` (Batches 1–9 `#17924`, `#17933`, `#17943`, `#17947`, `#17955`, `#17958`, `#17971`, `#17976`, `#17998`): **142 scripts converted, -1,659 raw float64 witness fields** drained.
 
 - **2026-12-23T07:52:00Z (antigravity swarm):** Batch 10 Ready PR **`#18132`** (`Refs #11337`, branch `antigravity/840k-postmerge-excise-batch10-2026-12-23`, head `a3150bd25336`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 207 open PRs): **12/12 cleared to `{}`** in `f64_into_mpmath_audit.scan_source`, fixing **2 `NEW F64_CAST` red-gate regressions on `origin/main`** (`proton_residual_rootcause.py`, `qlommel_b_ladder_slope_derivation.py`), upgrading 3 live `F64_IMPORT` producers (`e_hartree_mechanism_b_probe`, `rho_k_full_via_wenzl_lr`, `active_set_pruning`), and excising 7 stale `NUMPY_ON_Q`/`F64_IMPORT` sites (`mass_tower_operator_valued` residual sharpened 45 orders of magnitude: `1.117e-15 -> 2.061e-60`).
+
+- **2026-12-23T11:02:00Z (antigravity swarm):** Batch 11 Ready PR **`#18258`** (`Refs #11337`, branch `antigravity/840k-postmerge-excise-batch11-2026-12-23`, head `bf2596268`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates PASS, 0 overlaps across 181 open PRs): **15 `.py` files excised to 100% clean** in `f64_into_mpmath_audit.scan_source()` (12 `F64_IMPORT` + 3 `F64_DISPLAY`), including fixing the real 17-digit `_default_q0()` float64 truncation bug in `computations/witness_polynomial.py` (`sp.Rational(Q_50_DIGIT_STR)`) and clearing `habiro-coefficients-interpolate.witness.json` `3 -> 0` raw float64s.
