@@ -36,6 +36,7 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
+from exact_algebraic import schwinger_branch  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
@@ -132,10 +133,36 @@ def ainv_formB(q):  # alpha_em_schwinger_ladder_probe.py form B
     h2 = (q - 1 / q) ** 2
     T = q * qb(9, q) * qb(10, q) + mf(8) / (12 * mp.pi)
     H = qb(2, q) / (8 * mp.pi)
-    roots = mp.polyroots([-H * h2, H, T, -1], maxsteps=200, extraprec=200)
-    a = min([mp.re(r) for r in roots if abs(mp.im(r)) < mf(10) ** -60 and mp.re(r) > 0],
-            key=lambda r: abs(r - mf("0.0073")))
+    # Perturbative root of 1/a = T + a*H*(1 - h2*a) (exact_algebraic, sdx8)
+    a = schwinger_branch(T, H, h2, s=1)
     return 1 / a
+
+
+def _bracketed_root(fn, lo: Fr, hi: Fr):
+    """Unique root of monotone fn in the rational bracket [lo, hi] with proved sign change (sdx8)."""
+    dps = mp.mp.dps
+    with mp.workdps(dps + 15):
+        x0 = mf(lo.numerator) / lo.denominator
+        x1 = mf(hi.numerator) / hi.denominator
+        f0, f1 = fn(x0), fn(x1)
+        if not ((f0 < 0 < f1) or (f1 < 0 < f0)):
+            raise ValueError(f"no proved sign change on [{lo}, {hi}]")
+        up = f0 < 0
+        tol = mf(10) ** -(dps + 2)
+        while x1 - x0 > tol:
+            m = (x0 + x1) / 2
+            if m == x0 or m == x1:
+                break
+            fm = fn(m)
+            if fm == 0:
+                x0 = x1 = m
+                break
+            if (fm > 0) == up:
+                x1 = m
+            else:
+                x0 = m
+        r = (x0 + x1) / 2
+    return +r
 
 
 def qbeta_dln_dlnq(q):  # per_observable_100x_status._qbeta_dln_dlnq (Form-A base, closed form)
@@ -198,9 +225,11 @@ def main() -> int:
                          "is 0 in this class. Controls (Hopf, sigma1^3) are nonzero.")
     wb.add_data("u1_coloured_invariant_exact", data_c)
 
-    q_p = mp.findroot(lambda q: mp_ratio(q) - R_PE, mf(Q_50_DIGIT_STR))
-    q_mu = mp.findroot(lambda q: mu_ratio(q) - R_MUE, q_p)
-    q_al = mp.findroot(lambda q: ainv_formB(q) - AINV, q_p)
+    # Bracketed solves in the exact rational interval [11/10, 112/100] with proved sign change (sdx8)
+    q_lo, q_hi = Fr(11, 10), Fr(112, 100)
+    q_p = _bracketed_root(lambda q: mp_ratio(q) - R_PE, q_lo, q_hi)
+    q_mu = _bracketed_root(lambda q: mu_ratio(q) - R_MUE, q_lo, q_hi)
+    q_al = _bracketed_root(lambda q: ainv_formB(q) - AINV, q_lo, q_hi)
     pins = {"proton_identity": q_p, "muon_identity": q_mu, "alpha_em_formB": q_al}
     rows = {}
     for name, q in pins.items():
