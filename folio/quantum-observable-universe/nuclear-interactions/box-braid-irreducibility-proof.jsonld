@@ -12,10 +12,15 @@
   ],
   "label": "prf:box-braid-irreducibility",
   "kind": "proof",
-  "title": "Proof that the $T_{3,5}$ box braid is minimal",
+  "title": "Proof that positive closed braids with a full twist are minimal",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-box-braid-irreducibility",
     "papers/quantum-observable-universe/blocks/rem-unmapped-torus-knots"
+  ],
+  "cites": [
+    "references/franks1987",
+    "references/morton1986",
+    "references/murasugi1996"
   ],
   "text": "box-braid-irreducibility-proof.md",
   "provenance": "authored"

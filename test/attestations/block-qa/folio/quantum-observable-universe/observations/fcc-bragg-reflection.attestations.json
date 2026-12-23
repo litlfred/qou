@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/fcc-bragg-reflection",
+    "path": "folio/quantum-observable-universe/observations/fcc-bragg-reflection"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e9e89049a9d9",
+          "ts": "ebccafc23018"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T13:03:49.000Z",
+        "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
+        "evidence": "Read statement, narrative proof and QOU/Core/FccBragg.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. fcc_bragg_reflection: part 2 over any commutative ring under LaueRoot (omega^N = -1, omega^(2j) - 1 regular for 0 < j < N), LaueRoot.of_isPrimitiveRoot for a domain; the other parts as before."
+      }
+    ]
+  }
+}
