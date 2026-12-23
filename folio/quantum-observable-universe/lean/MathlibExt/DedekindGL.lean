@@ -1,12 +1,12 @@
 import MathlibExt.LatticeFamilyUnion
 import MathlibExt.GLTower
+import MathlibExt.StableGLFunctor
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 
 /-!
 # `GL_N` of a Dedekind domain inside `GL_N` of its fraction field
 
-* `KTheory.stableGLMap`: a ring homomorphism `R → S` induces `GL(R) → GL(S)`.
 * `KTheory.rationalKMap`: the induced map `K_m(R)_ℚ → K_m(S)_ℚ`.
 * `LatticeFamily.exists_eq_algebraMap`: an element of `K` that is integral at every prime is in
   `R` (Mathlib's `IsDedekindDomain.HeightOneSpectrum.iInf_localization_eq_bot`).
@@ -29,57 +29,26 @@ section StableMap
 
 variable {R S : Type*} [Ring R] [Ring S] (φ : R →+* S)
 
-/-- **The homomorphism `GL(R) → GL(S)` induced by `φ : R → S`.** -/
-noncomputable def stableGLMap : stableGL R →* stableGL S :=
-  ((Units.map (stableEndMap φ).toMonoidHom).comp (stableGL R).subtype).codRestrict _ fun g => by
-    obtain ⟨N, hN⟩ := (mem_stableGL (R := R)).1 g.2
-    exact (le_iSup (levelGL S) N) (levelGLMap φ N ⟨g, hN⟩).2
-
-theorem stableGLMap_le (N : ℕ) : levelInStable R N ≤ (levelInStable S N).comap (stableGLMap φ) :=
+theorem mapStableGL_le (N : ℕ) : levelInStable R N ≤ (levelInStable S N).comap (mapStableGL φ) :=
   fun g hg => (levelGLMap φ N ⟨g, hg⟩).2
-
-theorem stableGLMap_apply (g : stableGL R) (v : ℕ →₀ R) :
-    ((stableGLMap φ g : (StableEnd S)ˣ) : StableEnd S) (coeffMap φ v) =
-      coeffMap φ (((g : (StableEnd R)ˣ) : StableEnd R) v) :=
-  stableEndMap_coeffMap φ _ v
-
-theorem coeffMap_comp {T : Type*} [Ring T] (ψ : S →+* T) (v : ℕ →₀ R) :
-    coeffMap (ψ.comp φ) v = coeffMap ψ (coeffMap φ v) := Finsupp.ext fun _ => rfl
-
-theorem stableGLMap_comp {T : Type*} [Ring T] (ψ : S →+* T) :
-    stableGLMap (ψ.comp φ) = (stableGLMap ψ).comp (stableGLMap φ) :=
-  MonoidHom.ext fun g => Subtype.ext (Units.ext (stableEnd_ext (ψ.comp φ) fun v => by
-    change stableEndMap (ψ.comp φ) _ _ = stableEndMap ψ (stableEndMap φ _) _
-    rw [stableEndMap_coeffMap]
-    simp only [coeffMap_comp, stableEndMap_coeffMap]))
-
-omit [Ring S] in
-theorem coeffMap_id (v : ℕ →₀ R) : coeffMap (RingHom.id R) v = v := Finsupp.ext fun _ => rfl
-
-omit [Ring S] in
-theorem stableGLMap_id : stableGLMap (RingHom.id R) = MonoidHom.id _ :=
-  MonoidHom.ext fun g => Subtype.ext (Units.ext (stableEnd_ext (RingHom.id R) fun v => by
-    change stableEndMap (RingHom.id R) _ _ = _
-    rw [stableEndMap_coeffMap, coeffMap_id, coeffMap_id]
-    rfl))
 
 /-- **The map `K_m(R)_ℚ → K_m(S)_ℚ`** induced by a ring homomorphism. -/
 noncomputable def rationalKMap {R S : Type} [Ring R] [Ring S] (φ : R →+* S) (m : ℕ) :
     RationalK R m →ₗ[ℚ] RationalK S m :=
-  (homologyMap ℚ (stableGLMap φ) m).restrict fun _ hx => map_mem_primitiveHomology ℚ _ hx
+  (homologyMap ℚ (mapStableGL φ) m).restrict fun _ hx => map_mem_primitiveHomology ℚ _ hx
 
 theorem rationalKMap_comp {R S T : Type} [Ring R] [Ring S] [Ring T] (φ : R →+* S) (ψ : S →+* T)
     (m : ℕ) : rationalKMap (ψ.comp φ) m = (rationalKMap ψ m).comp (rationalKMap φ m) :=
   LinearMap.ext fun x => Subtype.ext (by
-    change homologyMap ℚ (stableGLMap (ψ.comp φ)) m x.1 =
-      homologyMap ℚ (stableGLMap ψ) m (homologyMap ℚ (stableGLMap φ) m x.1)
-    rw [stableGLMap_comp, homologyMap_comp])
+    change homologyMap ℚ (mapStableGL (ψ.comp φ)) m x.1 =
+      homologyMap ℚ (mapStableGL ψ) m (homologyMap ℚ (mapStableGL φ) m x.1)
+    rw [mapStableGL_comp, homologyMap_comp])
 
 theorem rationalKMap_id {R : Type} [Ring R] (m : ℕ) :
     rationalKMap (RingHom.id R) m = LinearMap.id :=
   LinearMap.ext fun x => Subtype.ext (by
-    change homologyMap ℚ (stableGLMap (RingHom.id R)) m x.1 = x.1
-    rw [stableGLMap_id, homologyMap_id])
+    change homologyMap ℚ (mapStableGL (RingHom.id R)) m x.1 = x.1
+    rw [mapStableGL_id, homologyMap_id])
 
 /-- A ring isomorphism induces an isomorphism of rational K-groups. -/
 theorem rationalKMap_bijective_of_ringEquiv {R S : Type} [Ring R] [Ring S] (e : R ≃+* S)
@@ -149,15 +118,15 @@ theorem incl_single (j : Fin N) : incl R N (Pi.single j 1) = Pi.single j 1 := by
 
 omit [IsDomain R] [IsDedekindDomain R] in
 theorem levelIncl_incl (w : Fin N → R) :
-    levelIncl K N (incl R N w) = coeffMap (algebraMap R K) (levelIncl R N w) := by
+    levelIncl K N (incl R N w) = mapVec (algebraMap R K) (levelIncl R N w) := by
   rw [levelIncl_apply, levelIncl_apply, map_sum]
-  simp only [coeffMap_single, incl_apply]
+  simp only [mapVec_single, incl_apply]
 
 variable (R N) in
 /-- **`GL_N(R) → GL_N(K)`**, with values in the automorphisms of `K^N`. -/
 noncomputable def baseLvl : levelInStable R N →* (V ≃ₗ[K] V) :=
   (lvl K N).symm.toMonoidHom.comp
-    (towerRes (stableGLMap (algebraMap R K)) (stableGLMap_le (algebraMap R K)) N)
+    (towerRes (mapStableGL (algebraMap R K)) (mapStableGL_le (algebraMap R K)) N)
 
 /-- An element of `GL_N(R)` as an automorphism of `R^N`. -/
 noncomputable def toGL (a : levelInStable R N) : LinearMap.GeneralLinearGroup R (Fin N → R) :=
@@ -167,10 +136,10 @@ omit [IsDomain R] [IsDedekindDomain R] in
 theorem baseLvl_incl (a : levelInStable R N) (w : Fin N → R) :
     baseLvl R N a (incl R N w) = incl R N ((toGL a : Module.End R (Fin N → R)) w) := by
   refine funext fun i => ?_
-  change (stableEndMap (algebraMap R K) (((a : stableGL R) : (StableEnd R)ˣ) : StableEnd R))
+  change (mapEnd (algebraMap R K) (((a : stableGL R) : (StableEnd R)ˣ) : StableEnd R))
       (levelIncl K N (incl R N w)) i =
     algebraMap R K ((((a : stableGL R) : (StableEnd R)ˣ) : StableEnd R) (levelIncl R N w) i)
-  rw [levelIncl_incl, stableEndMap_coeffMap, coeffMap_apply]
+  rw [levelIncl_incl, mapEnd_mapVec, mapVec_apply]
 
 omit [IsDomain R] [IsDedekindDomain R] in
 /-- **`det` commutes with base change**: `det (a ⊗ K) = det a`. -/
@@ -328,7 +297,7 @@ theorem rationalK_bijective {m : ℕ} (hm : 2 ≤ m) {N₀ : ℕ}
       ((Subgroup.inclusion (Γ₀_mono (Set.empty_subset Set.univ) (def0 (R := R) N))).comp
         (baseΓ R N))
   have hια : ∀ N, (towerι U N).comp (α N) =
-      towerRes (stableGLMap (algebraMap R K)) (stableGLMap_le _) N :=
+      towerRes (mapStableGL (algebraMap R K)) (mapStableGL_le _) N :=
     fun N => MonoidHom.ext fun a => (lvl K N).apply_symm_apply _
   have hα : ∀ N, max N₀ 1 ≤ N → ∀ t ≤ m, Function.Bijective (homologyMap ℚ (α N) t) := by
     intro N hN t ht
@@ -344,8 +313,8 @@ theorem rationalK_bijective {m : ℕ} (hm : 2 ≤ m) {N₀ : ℕ}
     exact (_root_.homologyMap_equiv_bijective ℚ _ t).comp
       ((bijective_univ (fun M _ _ => inferInstance) (lt_of_lt_of_le one_pos (le_of_max_le_right hN))
         (h0 N (le_of_max_le_left hN)) ht).comp (_root_.homologyMap_equiv_bijective ℚ _ t))
-  obtain ⟨hinj, hsurj⟩ := primitive_bijective_GL U (stableGLMap (algebraMap R K))
-    (stableGLMap_le _) (levelInStable_mono R) (iSup_levelInStable R) α hια hm hα
+  obtain ⟨hinj, hsurj⟩ := primitive_bijective_GL U (mapStableGL (algebraMap R K))
+    (mapStableGL_le _) (levelInStable_mono R) (iSup_levelInStable R) α hια hm hα
   refine ⟨(injective_iff_map_eq_zero _).2 fun x hx => Subtype.ext (hinj x.1 x.2
     (congrArg Subtype.val hx)), fun y => ?_⟩
   obtain ⟨x, hx, e⟩ := hsurj y.1 y.2
