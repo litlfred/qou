@@ -510,6 +510,7 @@ import MathlibExt.RelativeChains
 import MathlibExt.TripleChains
 import MathlibExt.StereographicCaps
 import MathlibExt.SingularSphere
+import MathlibExt.LocalHomology
 import MathlibExt.SingularSphereBase
 import MathlibExt.SingularPairs
 import MathlibExt.SingularNaturality
