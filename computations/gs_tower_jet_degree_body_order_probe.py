@@ -11,7 +11,7 @@ the pairwise level; this one asks what the rest of the tower is indexed BY.
 
 ## The claim under test, and where it lives
 
-`content/.../mass-theory/bond-order-eq-jet-degree-proof.md` (label
+`content/.../mass-habiro-plancherel/bond-order-eq-jet-degree-proof.md` (label
 `conj:bond-order-eq-jet-degree`) states, as Step 1 of its proof, that the GS /
 jet-prefix filtration "places the n-nucleon cluster sub-word at jet vertical
 degree n", and concludes
