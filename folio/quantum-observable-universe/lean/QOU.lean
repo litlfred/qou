@@ -1952,6 +1952,7 @@ import QOU.Transcendental.SimplexGluing.ClosedPieces
 import QOU.Transcendental.SimplexGluing.InequalityPieces
 import QOU.Transcendental.SimplexGluing.Merge
 import QOU.Transcendental.SimplexGluing.MergeModel
+import QOU.Transcendental.SimplexGluing.TriangleCharts
 import QOU.Transcendental.SimplexGluing.Zip
 import QOU.Transcendental.SimplexGluing.ZipModel
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
