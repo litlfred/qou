@@ -41,8 +41,8 @@ coefficient ([the Jones–Markov trace theorem](#thm:jones-markov-trace),
 [the linear-system procedure for $y_\lambda$ and $\alpha_k$](#conj:alpha-k-derivation-procedure))
 and $\chi_\lambda$ is the $q$-Murnaghan–Nakayama character.
 
-**The categorical mass invariant.** Setting
-$M(\mathfrak{H}) := \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) = \nu_{\mathrm{SDP}} \cdot \sum_\lambda y_\lambda(q) \chi_\lambda(T_w)$
+**The trace term of the mass invariant.** Setting
+$M_0(\mathfrak{H}) := \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) = \nu_{\mathrm{SDP}} \cdot \sum_\lambda y_\lambda(q) \chi_\lambda(T_w)$
 gives an element of $\mathbb{Q}(q)$. Every quantity is finite-sum and
 exact, because the trace is a finite sum over the Wedderburn
 blocks, so no higher analytic content (asymptotic at roots of unity, volume conjecture,
@@ -58,46 +58,30 @@ irrep $\rho_\lambda$).
 The Archimedean realization functor
 ([archimedean realization functor $\mathcal{R}_{\mathrm{top}}$](#def:archimedean-realization-functor))
 sends $\mathbb{Q}(q) \to \mathbb{R}$ by evaluating at $q_0$ and fixes
-the dimensional bridge so that $m_e \cdot M(\mathfrak{H})|_{q = q_0}$
+the dimensional bridge so that $m_e \cdot M_0(\mathfrak{H})|_{q = q_0}$
 has units of MeV:
 
 $$
-B(\mathfrak{H}) \;:=\; m_e \cdot M(\mathfrak{H}) \big|_{q = q_0} \;=\; m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0} \;\in\; \mathbb{R}.
+B_0(\mathfrak{H}) \;:=\; m_e \cdot M_0(\mathfrak{H}) \big|_{q = q_0} \;=\; m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0} \;\in\; \mathbb{R}.
 $$
 
-This is the binding-energy prediction.
+This is the trace term of the binding energy.
 
-**Post-Archimedean naming (borrowed, not part of derivation)**
+**Relation to hyperbolic volume**
 
-When $T_w$ is the image of a single braid whose closure $K = \widehat{T_w}$ is hyperbolic, by the volume conjecture
-\cite{kashaev1997,murakami-murakami2001} the asymptotic
-$2\pi \lim_{N \to \infty} (1/N) \log |J_K(\zeta_N)|$ at roots of unity
-$\zeta_N = e^{2\pi i / N}$ equals $\mathrm{Vol}_{\mathrm{hyp}}(K)$,
-where $J_K(q) = \mathrm{tr}_M(T_w)$ is the Jones polynomial. Combined
-with Mostow rigidity \cite{mostow1968} and Gromov's norm theorem
-\cite{gromov1982,thurston1978}, the post-Archimedean number admits
-the conventional 3-manifold-theory name $\mathrm{Vol}_{\mathrm{hyp}}(K)$.
-An :refterm[atom word]{#atom-word} with averaged letters is not such an image: it is
-the mean of its :refterm[branch links]{#branch-link}, $\mathrm{tr}_M(T_w)$ is the
-mean of their Jones polynomials, and the volume name applies only branch by branch.
+When $T_w$ is the image of a single braid whose closure $K$ is hyperbolic, the volume conjecture \cite{kashaev1997,murakami-murakami2001}, which is open, says that the coloured Jones polynomials $J_N(K; q)$, normalised to $1$ on the unknot, satisfy
+$2\pi \lim_{N \to \infty} \tfrac1N \log \lvert J_N(K; e^{2\pi i/N})\rvert = \mathrm{Vol}(K)$. This is a statement about all colours $N$ at roots of unity. The number $\mathrm{tr}_M(T_w)$ at $q = q_0$ involves one colour at one real value of $q$, and the conjecture gives no equality between it and $\mathrm{Vol}(K)$. The mass identity does not use the volume.
+An :refterm[atom word]{#atom-word} with averaged letters is not the image of a braid: it is the mean of its :refterm[branch links]{#branch-link}, and $\mathrm{tr}_M(T_w)$ is the mean of their traces, so a volume can be named only branch by branch.
 
-This is **borrowed, conventional, and used only as naming**. The QOU
-mass identity above does not depend on the volume conjecture in any
-way: it is a finite-sum categorical statement, terminated by the
-Archimedean realisation.
+**What the argument gives**
 
-**Concluding identity**
-
-Combining the categorical leg and the Archimedean realisation,
+Combining the categorical leg and the Archimedean realisation gives the trace term of the conjecture,
 
 $$
-B(\mathfrak{H}) \;=\; m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0}.
+m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w) \big|_{q = q_0}.
 $$
 
-When $T_w$ is the image of a single braid with hyperbolic closure $K = \widehat{T_w}$, this number coincides with
-$\nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}_{\mathrm{hyp}}(K)$ via the volume
-conjecture, which is the conventional way of writing the same
-identity. $\square$
+The conjectured invariant has two more terms, $\mathrm{tower}(T_w)$ and $\mathrm{tr}_M(C_{\dim_q})$. The argument does not derive them, and it does not show that they are absent. $\square$
 
 **Methodological preconditions**
 
@@ -109,10 +93,9 @@ place (step 1 of the algorithm). Within the present implementation:
  $H_2$, proton/neutron $(\sigma_1 \sigma_2^{-1})^3$ in $B_3$); steps
  2–6 of the algorithm run end-to-end. $\nu_{\mathrm{SDP}} = 1$ by definition.
 - For `manual-historical` entries (${}^2$H, ${}^{3}$H, ${}^{3}$He) step 1 is pending;
- the post-Archimedean naming (volume from SnapPy) is substituted
- for the categorical Markov trace, justified by the volume
- conjecture. Re-running step 1 with the joint-tower SDP would
- replace this substitution with a principled derivation.
+ the evaluation puts a hyperbolic volume (from SnapPy) in place of the
+ Markov trace. Nothing justifies that substitution, so these entries
+ are not derived.
 - For `recursive-on-⁴He` (${}^{8}$Be–${}^{40}$Ca) the recursion factors through
  the ${}^{4}$He magic-A formula and inherits its methodology.
 - A volume-match search that runs *backwards* from step 6 to a
@@ -120,10 +103,5 @@ place (step 1 of the algorithm). Within the present implementation:
  reverse-engineers the knot from the AME \cite{ame2020} target rather than deriving
  it from the categorical pipeline.
 
-The collapsing-spectral-sequence framing
-([the Hochschild length-filtration spectral sequence](#prop:gb-spectral-sequence),
-[collapse of the Gröbner–Shirshov spectral sequence](#prop:spectral-sequence-collapse))
-is what allows step 2 (Markov trace) to be a *finite* sum: $E_\infty$-page
-identifications recover Wedderburn after one nontrivial differential,
-so no infinite-page resolution is needed and no asymptotic content
-enters the categorical leg.
+The trace in the categorical leg is a *finite* sum because $H_n(q)$ is a
+finite-dimensional semisimple algebra. No spectral sequence is used.
