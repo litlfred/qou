@@ -35,7 +35,8 @@ theorem exists_folded_end {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ ×
       (s, d) = (s', d') ∨ EndGlue (s, d) (s', d') ∨ EndGlue (s', d') (s, d)) {r₀ : Z → Z → Prop}
     (hr₀ : ∀ z z', r₀ z z' ↔ ∃ s d, EndTile s d ∧ G s d = z ∧ G (s + 2) d = z') :
     ∃ f : Z ≃ {c : AddCircle (1 : ℝ) × ℝ // (-1 < c.2 ∧ c.2 < 1) ∧
-        c ≠ (((9 / 32 : ℝ) : AddCircle (1 : ℝ)), 9 / 32) ∧ c ≠ (((-(1 / 16) : ℝ) : AddCircle (1 : ℝ)), -(1 / 16))}, Continuous f ∧ Continuous f.symm ∧ ∀ r₁ : Z → Z → Prop,
+        c ≠ (((9 / 32 : ℝ) : AddCircle (1 : ℝ)), 9 / 32) ∧ c ≠ (((-(1 / 16) : ℝ) : AddCircle (1 : ℝ)), -(1 / 16))},
+      Continuous f ∧ Continuous f.symm ∧ ∀ r₁ : Z → Z → Prop,
       ∃ e : Folded (fun _ => (1 : ℝ)) r₀ r₁ ≃
         Quot fun x y : {x : (AddCircle (1 : ℝ) × ℝ) × ℝ // (0 ≤ x.2 ∧ x.2 ≤ 1) ∧ (-1 < x.1.2 ∧ x.1.2 < 1) ∧
             x.1 ≠ (((9 * x.2 / 32 : ℝ) : AddCircle (1 : ℝ)), 9 * x.2 / 32) ∧
@@ -166,8 +167,8 @@ theorem exists_folded_end {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ ×
       · exact (Quot.sound (p13 (t13.2 hd) hy hx)).symm
     · dsimp only at h h1 h2
       subst h1 h2
-      exact Quot.sound (.inr ⟨⟨f x, f y, by rw [f.symm_apply_apply, f.symm_apply_apply]; exact h, gtop _ rfl, gtop _ rfl⟩,
-        g'2 _, g'2 _⟩)
+      exact Quot.sound (.inr ⟨⟨f x, f y, by rw [f.symm_apply_apply, f.symm_apply_apply]; exact h, gtop _ rfl,
+        gtop _ rfl⟩, g'2 _, g'2 _⟩)
   -- The reflection comes from the folding.
   have bwd : ∀ x y : X, R' (g' x) (g' y) → Quot.mk R x = Quot.mk R y := by
     rintro ⟨⟨x, l⟩, hx⟩ ⟨⟨y, l'⟩, hy⟩ (⟨h, h1, h2⟩ | ⟨⟨z, z', h, e1, e2⟩, h1, h2⟩)

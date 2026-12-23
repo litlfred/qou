@@ -106,7 +106,8 @@ theorem exists_end_rects {Z : Type*} [TopologicalSpace Z] {ν : Fin 4 → Point 
     rw [abs_of_nonneg (by linarith)] at a1
     refine ⟨mul_right_cancel₀ (by linarith : 2 - x ≠ 0) ?_, by linarith, by linarith⟩
     linarith
-  have evB : ∀ {s : Fin 4} {x y : ℝ} (hs : s = 0 ∨ s = 2) (h : EndTile s (x, y)), (c s ⟨(x, y), h⟩).coord 1 = 0 → y = 0 := by
+  have evB : ∀ {s : Fin 4} {x y : ℝ} (hs : s = 0 ∨ s = 2) (h : EndTile s (x, y)), (c s ⟨(x, y), h⟩).coord 1 = 0 →
+      y = 0 := by
     intro s x y hs h h0
     obtain ⟨a1, -⟩ := ce s hs ⟨_, h⟩
     obtain ⟨x1, x2⟩ := ((endTile_even hs).1 h).1
