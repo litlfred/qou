@@ -89,21 +89,21 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..',
                                 'tools', 'qou-substrate', 'python'))
 from qou_substrate import constants as C  # noqa: E402
 
-mp.mp.dps = 40
-q0 = C.q_at(40)
-me = mp.mpf(C.M_E_MEV_STR)
-hq = 1 - 1 / q0
-cq = 1 / (q0 - 1)
-E0 = me * cq ** 2 * hq
-L = mp.log(q0)
-cellE = 2 * E0 * L
-cellM = cellE / cq ** 2
-print('  q0 =', mp.nstr(q0, 15), ' E0 =', mp.nstr(E0, 10), 'MeV  c_q^2 =', mp.nstr(cq ** 2, 10))
-print('  energy reading 2 E0 log q      =', mp.nstr(cellE, 10), 'MeV  (/m_e =', mp.nstr(cellE / me, 10), ')')
-print('  mass reading 2 m_e hbar_q log q =', mp.nstr(cellM, 10), 'MeV  (/m_e =', mp.nstr(cellM / me, 10), ')')
-dnp = mp.mpf(C.M_N_MEV_STR) - mp.mpf(C.M_P_MEV_STR)
-print('  comparison only: CODATA m_n - m_p =', mp.nstr(dnp, 10), 'MeV;',
-      'energy reading', mp.nstr(100 * (cellE / dnp - 1), 6), '%;',
-      'mass reading', mp.nstr(100 * (cellM / dnp - 1), 6), '%')
-print('\nALL CHECKS PASS' if ok else '\nCHECK FAILED')
-sys.exit(0 if ok else 1)
+with mp.workdps(max(40, mp.mp.dps)):
+    q0 = C.q_at(40)
+    me = mp.mpf(C.M_E_MEV_STR)
+    hq = 1 - 1 / q0
+    cq = 1 / (q0 - 1)
+    E0 = me * cq ** 2 * hq
+    L = mp.log(q0)
+    cellE = 2 * E0 * L
+    cellM = cellE / cq ** 2
+    print('  q0 =', mp.nstr(q0, 15), ' E0 =', mp.nstr(E0, 10), 'MeV  c_q^2 =', mp.nstr(cq ** 2, 10))
+    print('  energy reading 2 E0 log q      =', mp.nstr(cellE, 10), 'MeV  (/m_e =', mp.nstr(cellE / me, 10), ')')
+    print('  mass reading 2 m_e hbar_q log q =', mp.nstr(cellM, 10), 'MeV  (/m_e =', mp.nstr(cellM / me, 10), ')')
+    dnp = mp.mpf(C.M_N_MEV_STR) - mp.mpf(C.M_P_MEV_STR)
+    print('  comparison only: CODATA m_n - m_p =', mp.nstr(dnp, 10), 'MeV;',
+          'energy reading', mp.nstr(100 * (cellE / dnp - 1), 6), '%;',
+          'mass reading', mp.nstr(100 * (cellM / dnp - 1), 6), '%')
+    print('\nALL CHECKS PASS' if ok else '\nCHECK FAILED')
+    sys.exit(0 if ok else 1)

@@ -114,185 +114,185 @@ def compact_half_product(z, b, kmax):
 
 
 def main() -> int:
-    mp.mp.dps = 40
-    from qou_substrate.constants import q_at, q_muon_at
-    from qbeta_utils import substrate_ladder_quantities
+    with mp.workdps(max(40, mp.mp.dps)):
+        from qou_substrate.constants import q_at, q_muon_at
+        from qbeta_utils import substrate_ladder_quantities
 
-    q_p = q_at(40)
-    q_m = q_muon_at(40)
-    t_p = mp.log(q_p)
-    # |q| at b_+ is 1/q₀ ≈ 0.90; k terms give |q|^k — size kmax for dps+guard.
-    KMAX = int((mp.mp.dps + 10) * mp.log(10) / t_p) + 50
+        q_p = q_at(40)
+        q_m = q_muon_at(40)
+        t_p = mp.log(q_p)
+        # |q| at b_+ is 1/q₀ ≈ 0.90; k terms give |q|^k — size kmax for dps+guard.
+        KMAX = int((mp.mp.dps + 10) * mp.log(10) / t_p) + 50
 
-    assertions = []
+        assertions = []
 
-    def check(name, passed, detail=""):
-        assertions.append({"name": name, "passed": bool(passed), "detail": detail})
-        print(f"  [{'PASS' if passed else 'FAIL'}] {name}  {detail}")
+        def check(name, passed, detail=""):
+            assertions.append({"name": name, "passed": bool(passed), "detail": detail})
+            print(f"  [{'PASS' if passed else 'FAIL'}] {name}  {detail}")
 
-    print("=" * 78)
-    print(" Faddeev Φ_b — substrate-regime battery (real q₀ > 1, b = √(t/2π)e^{±iπ/4})")
-    print("=" * 78)
-    print(f"  q_proton = {mp.nstr(q_p, 20)}   q_muon = {mp.nstr(q_m, 20)}")
+        print("=" * 78)
+        print(" Faddeev Φ_b — substrate-regime battery (real q₀ > 1, b = √(t/2π)e^{±iπ/4})")
+        print("=" * 78)
+        print(f"  q_proton = {mp.nstr(q_p, 20)}   q_muon = {mp.nstr(q_m, 20)}")
 
-    bp = b_substrate(q_p, +1)
-    bm = b_substrate(q_p, -1)
-    two_pi_i = 2 * mp.pi * mp.mpc(0, 1)
-    qq_p = mp.e ** (two_pi_i * bp ** 2)
-    qt_p = mp.e ** (-two_pi_i / bp ** 2)
-    print(f"  b_+ = {mp.nstr(bp, 10)}   |q| = {mp.nstr(mp.fabs(qq_p), 10)}"
-          f"   |q̃| = {mp.nstr(mp.fabs(qt_p), 4)}")
-    check("bmap_q_is_inverse_q0", _relerr(mp.fabs(qq_p), 1 / q_p) < 1e-35,
-          f"|e^(2pi i b_+^2)| = 1/q0  (rel {_relerr(mp.fabs(qq_p), 1 / q_p):.1e})")
-    dual_log10 = float(mp.log10(mp.fabs(qt_p)))
-    check("dual_suppression_scale", -170 < dual_log10 < -155,
-          f"log10|q~| = {dual_log10:.1f} (expected ~ -164 = -4*pi^2/(t*ln10))")
+        bp = b_substrate(q_p, +1)
+        bm = b_substrate(q_p, -1)
+        two_pi_i = 2 * mp.pi * mp.mpc(0, 1)
+        qq_p = mp.e ** (two_pi_i * bp ** 2)
+        qt_p = mp.e ** (-two_pi_i / bp ** 2)
+        print(f"  b_+ = {mp.nstr(bp, 10)}   |q| = {mp.nstr(mp.fabs(qq_p), 10)}"
+              f"   |q̃| = {mp.nstr(mp.fabs(qt_p), 4)}")
+        check("bmap_q_is_inverse_q0", _relerr(mp.fabs(qq_p), 1 / q_p) < 1e-35,
+              f"|e^(2pi i b_+^2)| = 1/q0  (rel {_relerr(mp.fabs(qq_p), 1 / q_p):.1e})")
+        dual_log10 = float(mp.log10(mp.fabs(qt_p)))
+        check("dual_suppression_scale", -170 < dual_log10 < -155,
+              f"log10|q~| = {dual_log10:.1f} (expected ~ -164 = -4*pi^2/(t*ln10))")
 
-    # ---- S1: Φ_b(0) vs closed form (measured V4 constant at z = 0) ----
-    cb = mp.mpc(0, 1) * (bp + 1 / bp) / 2
-    phi0_sq_closed = mp.e ** (-mp.mpc(0, 1) * mp.pi * (1 + 2 * cb ** 2) / 6)
-    L0 = log_phi_b(mp.mpf(0), bp)
-    e_s1 = _relerr(mp.e ** (2 * L0), phi0_sq_closed)
-    check("S1_phi0_closed_form", e_s1 < 1e-25,
-          f"phi(0)^2 vs e^(-i pi (1+2c_b^2)/6): rel {e_s1:.1e}")
+        # ---- S1: Φ_b(0) vs closed form (measured V4 constant at z = 0) ----
+        cb = mp.mpc(0, 1) * (bp + 1 / bp) / 2
+        phi0_sq_closed = mp.e ** (-mp.mpc(0, 1) * mp.pi * (1 + 2 * cb ** 2) / 6)
+        L0 = log_phi_b(mp.mpf(0), bp)
+        e_s1 = _relerr(mp.e ** (2 * L0), phi0_sq_closed)
+        check("S1_phi0_closed_form", e_s1 < 1e-25,
+              f"phi(0)^2 vs e^(-i pi (1+2c_b^2)/6): rel {e_s1:.1e}")
 
-    # ---- S1b: branch relation  log Φ_{b_−}(z) = −conj(log Φ_{b_+}(z)) ----
-    zt = mp.mpf("0.008")
-    e_s1b = max(
-        float(mp.fabs(log_phi_b(z, bm) + mp.conj(log_phi_b(z, bp))))
-        for z in (mp.mpf(0), zt))
-    check("S1b_branch_relation_neg_conj", e_s1b < 1e-30,
-          f"log Phi_(b_-)(z) = -conj(log Phi_(b_+)(z)) at z in {{0, {float(zt)}}}: "
-          f"abs resid {e_s1b:.1e} (same phase, inverted modulus)")
+        # ---- S1b: branch relation  log Φ_{b_−}(z) = −conj(log Φ_{b_+}(z)) ----
+        zt = mp.mpf("0.008")
+        e_s1b = max(
+            float(mp.fabs(log_phi_b(z, bm) + mp.conj(log_phi_b(z, bp))))
+            for z in (mp.mpf(0), zt))
+        check("S1b_branch_relation_neg_conj", e_s1b < 1e-30,
+              f"log Phi_(b_-)(z) = -conj(log Phi_(b_+)(z)) at z in {{0, {float(zt)}}}: "
+              f"abs resid {e_s1b:.1e} (same phase, inverted modulus)")
 
-    # ---- S2: shift equation in b at substrate-scale real z ----
-    sub_p = substrate_ladder_quantities(q_p)
-    u_p = sub_p["u"]
-    lhs = phi_b(u_p - mp.mpc(0, 1) * bp / 2, bp) / phi_b(u_p + mp.mpc(0, 1) * bp / 2, bp)
-    tgt = 1 + mp.e ** (2 * mp.pi * bp * u_p)
-    e_s2 = _relerr(lhs, tgt)
-    check("S2_shift_in_b", e_s2 < 1e-20,
-          f"Phi(u-ib/2)/Phi(u+ib/2) = 1+e^(2 pi b u): rel {e_s2:.1e}")
+        # ---- S2: shift equation in b at substrate-scale real z ----
+        sub_p = substrate_ladder_quantities(q_p)
+        u_p = sub_p["u"]
+        lhs = phi_b(u_p - mp.mpc(0, 1) * bp / 2, bp) / phi_b(u_p + mp.mpc(0, 1) * bp / 2, bp)
+        tgt = 1 + mp.e ** (2 * mp.pi * bp * u_p)
+        e_s2 = _relerr(lhs, tgt)
+        check("S2_shift_in_b", e_s2 < 1e-20,
+              f"Phi(u-ib/2)/Phi(u+ib/2) = 1+e^(2 pi b u): rel {e_s2:.1e}")
 
-    # ---- S5 first (product == contour), since S3 leans on the product ----
-    e_s5 = []
-    for tag, q0 in (("proton", q_p), ("muon", q_m)):
-        b0 = b_substrate(q0, +1)
-        z0 = substrate_ladder_quantities(q0)["u"]
-        P = phi_b_double_product(z0, b0, kmax=KMAX)
-        F = phi_b(z0, b0)
-        e = _relerr(P, F)
-        e_s5.append(e)
-        print(f"       double product vs contour @ {tag}: rel {e:.1e}")
-    check("S5_double_product_equals_contour", max(e_s5) < 1e-25,
-          f"P/Phi = 1 at both anchors (worst rel {max(e_s5):.1e}, kmax={KMAX})")
+        # ---- S5 first (product == contour), since S3 leans on the product ----
+        e_s5 = []
+        for tag, q0 in (("proton", q_p), ("muon", q_m)):
+            b0 = b_substrate(q0, +1)
+            z0 = substrate_ladder_quantities(q0)["u"]
+            P = phi_b_double_product(z0, b0, kmax=KMAX)
+            F = phi_b(z0, b0)
+            e = _relerr(P, F)
+            e_s5.append(e)
+            print(f"       double product vs contour @ {tag}: rel {e:.1e}")
+        check("S5_double_product_equals_contour", max(e_s5) < 1e-25,
+              f"P/Phi = 1 at both anchors (worst rel {max(e_s5):.1e}, kmax={KMAX})")
 
-    # ---- S3: shift in 1/b via the (now-validated) product form ----
-    zq = mp.mpf("0.02")
-    sh = mp.mpc(0, 1) / (2 * bp)
-    Pm = phi_b_double_product(zq - sh, bp, kmax=KMAX)
-    Pp = phi_b_double_product(zq + sh, bp, kmax=KMAX)
-    tgt3 = 1 + mp.e ** (2 * mp.pi * zq / bp)
-    e_s3 = _relerr(Pm / Pp, tgt3)
-    check("S3_shift_in_inv_b_via_product", e_s3 < 1e-25,
-          f"P(z-i/(2b))/P(z+i/(2b)) = 1+e^(2 pi z / b): rel {e_s3:.1e}")
+        # ---- S3: shift in 1/b via the (now-validated) product form ----
+        zq = mp.mpf("0.02")
+        sh = mp.mpc(0, 1) / (2 * bp)
+        Pm = phi_b_double_product(zq - sh, bp, kmax=KMAX)
+        Pp = phi_b_double_product(zq + sh, bp, kmax=KMAX)
+        tgt3 = 1 + mp.e ** (2 * mp.pi * zq / bp)
+        e_s3 = _relerr(Pm / Pp, tgt3)
+        check("S3_shift_in_inv_b_via_product", e_s3 < 1e-25,
+              f"P(z-i/(2b))/P(z+i/(2b)) = 1+e^(2 pi z / b): rel {e_s3:.1e}")
 
-    # ---- S4: modular invariance b ↔ 1/b (contour) ----
-    e_s4 = _relerr(phi_b(zq, 1 / bp), phi_b(zq, bp))
-    check("S4_modular_invariance", e_s4 < 1e-25, f"Phi_b = Phi_(1/b): rel {e_s4:.1e}")
+        # ---- S4: modular invariance b ↔ 1/b (contour) ----
+        e_s4 = _relerr(phi_b(zq, 1 / bp), phi_b(zq, bp))
+        check("S4_modular_invariance", e_s4 < 1e-25, f"Phi_b = Phi_(1/b): rel {e_s4:.1e}")
 
-    # ---- S6: dual-face suppression at real substrate-scale z ----
-    Pc = compact_half_product(u_p, bp, kmax=KMAX)
-    e_s6 = _relerr(Pc, phi_b(u_p, bp))
-    # |q̃|^(1/2) ≈ 1e-82 is the leading dropped term; the residual must sit at
-    # (numerical zero given dps=40) — i.e. the compact half IS Φ_b to 40 dps.
-    check("S6_dual_face_suppressed_at_real_z", e_s6 < 1e-35,
-          f"compact half-product vs Phi_b at z=u: rel {e_s6:.1e} "
-          f"(dual half ~ |q~|^(1/2) ~ 1e{int(dual_log10 // 2)})")
+        # ---- S6: dual-face suppression at real substrate-scale z ----
+        Pc = compact_half_product(u_p, bp, kmax=KMAX)
+        e_s6 = _relerr(Pc, phi_b(u_p, bp))
+        # |q̃|^(1/2) ≈ 1e-82 is the leading dropped term; the residual must sit at
+        # (numerical zero given dps=40) — i.e. the compact half IS Φ_b to 40 dps.
+        check("S6_dual_face_suppressed_at_real_z", e_s6 < 1e-35,
+              f"compact half-product vs Phi_b at z=u: rel {e_s6:.1e} "
+              f"(dual half ~ |q~|^(1/2) ~ 1e{int(dual_log10 // 2)})")
 
-    # ---- S7: anchor measurement at z = u (for the argument-scan probe) ----
-    s7 = {}
-    for tag, q0 in (("proton", q_p), ("muon", q_m)):
-        b0 = b_substrate(q0, +1)
-        z0 = substrate_ladder_quantities(q0)["u"]
-        L = log_phi_b(z0, b0)
-        s7[tag] = {"z_u": mp.nstr(z0, 30),
-                   "re_log_phi": mp.nstr(mp.re(L), 30),
-                   "im_log_phi": mp.nstr(mp.im(L), 30)}
-        print(f"  S7 measurement @ {tag}: log Phi_b(u) = {mp.nstr(L, 20)}")
+        # ---- S7: anchor measurement at z = u (for the argument-scan probe) ----
+        s7 = {}
+        for tag, q0 in (("proton", q_p), ("muon", q_m)):
+            b0 = b_substrate(q0, +1)
+            z0 = substrate_ladder_quantities(q0)["u"]
+            L = log_phi_b(z0, b0)
+            s7[tag] = {"z_u": mp.nstr(z0, 30),
+                       "re_log_phi": mp.nstr(mp.re(L), 30),
+                       "im_log_phi": mp.nstr(mp.im(L), 30)}
+            print(f"  S7 measurement @ {tag}: log Phi_b(u) = {mp.nstr(L, 20)}")
 
-    all_passed = all(a["passed"] for a in assertions)
-    verdict = (
-        "SUBSTRATE REGIME PINNED + VALIDATED: at real q0 > 1 the Faddeev b-map is "
-        "b = sqrt(ln q0 / 2pi) * e^(+i pi/4) (q = 1/q0, dual q~ = e^(-4pi^2/ln q0) "
-        "~ 1e-164; the previously-documented arg b = -pi/4 branch is the "
-        "inverse-conjugate object log Phi_(b-) = -conj(log Phi_(b+)) -- same "
-        "phase, inverted modulus -- and does not support the product form). "
-        "Contour evaluator, "
-        "modular-double product, both shift equations, modular invariance, and the "
-        "Phi(0) closed form all agree at both anchors. Dual face is ~1e-82-"
-        "suppressed at real substrate-scale arguments (S6) => the c3 S-leak "
-        "CANNOT be a real substrate-scale-argument dual-face readout (scope-(a)); "
-        "the argument search must probe the c_b lattice / complex arguments or "
-        "compact-face differences. NO c_k derived; NO wiring."
-        if all_passed else
-        "INCONCLUSIVE -- an assertion failed; do not build the argument scan on this."
-    )
+        all_passed = all(a["passed"] for a in assertions)
+        verdict = (
+            "SUBSTRATE REGIME PINNED + VALIDATED: at real q0 > 1 the Faddeev b-map is "
+            "b = sqrt(ln q0 / 2pi) * e^(+i pi/4) (q = 1/q0, dual q~ = e^(-4pi^2/ln q0) "
+            "~ 1e-164; the previously-documented arg b = -pi/4 branch is the "
+            "inverse-conjugate object log Phi_(b-) = -conj(log Phi_(b+)) -- same "
+            "phase, inverted modulus -- and does not support the product form). "
+            "Contour evaluator, "
+            "modular-double product, both shift equations, modular invariance, and the "
+            "Phi(0) closed form all agree at both anchors. Dual face is ~1e-82-"
+            "suppressed at real substrate-scale arguments (S6) => the c3 S-leak "
+            "CANNOT be a real substrate-scale-argument dual-face readout (scope-(a)); "
+            "the argument search must probe the c_b lattice / complex arguments or "
+            "compact-face differences. NO c_k derived; NO wiring."
+            if all_passed else
+            "INCONCLUSIVE -- an assertion failed; do not build the argument scan on this."
+        )
 
-    now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    src = open(__file__, "rb").read()
-    witness = {
-        "computation": "phi-b-substrate-regime",
-        "description": "Pin + validate the Faddeev Phi_b substrate-regime b-map "
-                       "(b = sqrt(t/2pi) e^(i pi/4), q = 1/q0) at both anchors: "
-                       "contour vs modular-double product, shift equations, "
-                       "Phi(0) closed form, dual-face suppression quantified.",
-        "auditOnly": True,
-        "tier": "infrastructure-validation (no c_k, no wiring, no fits)",
-        "computedAt": now,
-        "commitSha": _repo_head_sha(),
-        "engine": "mpmath",
-        "engineVersion": mp.__version__,
-        "scriptFile": os.path.basename(__file__),
-        "scriptHash": hashlib.sha256(src).hexdigest()[:12],
-        "precision_dps": mp.mp.dps,
-        "assertions": assertions,
-        "allPassed": all_passed,
-        "result": {
-            "b_map": "b = sqrt(ln q0 / (2*pi)) * exp(+i*pi/4); q = exp(2*pi*i*b^2) = 1/q0",
-            "b_plus_proton": mp.nstr(bp, 30),
-            "abs_q_proton": mp.nstr(mp.fabs(qq_p), 30),
-            "log10_abs_dual_qtilde": dual_log10,
-            "anchor_log_phi_at_u": s7,
-            "verdict": verdict,
-        },
-        "context": {
-            "evaluator": "computations/qbeta/phi_b_evaluator.py (native-regime battery V1-V6)",
-            "s_leak_target": "docs/audits/2026-07-11-qbeta-c3-barodd-sleak-phib-target.md",
-            "dual_missing_probe": "computations/qbeta/qbeta_fmap_modular_dual_missing_probe.py",
-        },
-    }
-    out = os.path.join(_HERE, "phi-b-substrate-regime.witness.json")
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-    from qou_substrate.witness import WitnessBuilder as _WB
-    import os as _os  # noqa: E402 -- provenance stamp
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=None)
-    from qou_substrate.witness import atomic_write_json as _atomic_write_json
-    _atomic_write_json(
-        out,
-        witness,
-        indent=2,
-        ensure_ascii=True,
-    )
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        src = open(__file__, "rb").read()
+        witness = {
+            "computation": "phi-b-substrate-regime",
+            "description": "Pin + validate the Faddeev Phi_b substrate-regime b-map "
+                           "(b = sqrt(t/2pi) e^(i pi/4), q = 1/q0) at both anchors: "
+                           "contour vs modular-double product, shift equations, "
+                           "Phi(0) closed form, dual-face suppression quantified.",
+            "auditOnly": True,
+            "tier": "infrastructure-validation (no c_k, no wiring, no fits)",
+            "computedAt": now,
+            "commitSha": _repo_head_sha(),
+            "engine": "mpmath",
+            "engineVersion": mp.__version__,
+            "scriptFile": os.path.basename(__file__),
+            "scriptHash": hashlib.sha256(src).hexdigest()[:12],
+            "precision_dps": mp.mp.dps,
+            "assertions": assertions,
+            "allPassed": all_passed,
+            "result": {
+                "b_map": "b = sqrt(ln q0 / (2*pi)) * exp(+i*pi/4); q = exp(2*pi*i*b^2) = 1/q0",
+                "b_plus_proton": mp.nstr(bp, 30),
+                "abs_q_proton": mp.nstr(mp.fabs(qq_p), 30),
+                "log10_abs_dual_qtilde": dual_log10,
+                "anchor_log_phi_at_u": s7,
+                "verdict": verdict,
+            },
+            "context": {
+                "evaluator": "computations/qbeta/phi_b_evaluator.py (native-regime battery V1-V6)",
+                "s_leak_target": "docs/audits/2026-07-11-qbeta-c3-barodd-sleak-phib-target.md",
+                "dual_missing_probe": "computations/qbeta/qbeta_fmap_modular_dual_missing_probe.py",
+            },
+        }
+        out = os.path.join(_HERE, "phi-b-substrate-regime.witness.json")
+        # Provenance stamp (bean qou-4un2): this producer writes its
+        # witness directly, so nothing else records which script made
+        # it -- and a re-run of an unstamped producer DELETES the
+        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+        from qou_substrate.witness import WitnessBuilder as _WB
+        import os as _os  # noqa: E402 -- provenance stamp
+        witness.setdefault("scriptFile", _os.path.basename(__file__))
+        _WB.stamp_staleness_metadata(
+            witness, script_path=__file__, engine=None, q0_anchor=None)
+        from qou_substrate.witness import atomic_write_json as _atomic_write_json
+        _atomic_write_json(
+            out,
+            witness,
+            indent=2,
+            ensure_ascii=True,
+        )
 
-    print("\nVERDICT:", verdict)
-    print("witness ->", out)
-    return 0 if all_passed else 1
+        print("\nVERDICT:", verdict)
+        print("witness ->", out)
+        return 0 if all_passed else 1
 
 
 if __name__ == "__main__":

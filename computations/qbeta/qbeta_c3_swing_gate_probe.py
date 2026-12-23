@@ -51,7 +51,7 @@ from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-set_compute_dps()  # mp.mp.dps = COMPUTE_DPS (70)
+set_compute_dps()  # raises mpmath precision to COMPUTE_DPS (70)
 
 ME = mp.mpf(str(C.M_E_MEV))
 QCOD = mp.mpf(str(C.Q_BETA_MEV))
@@ -66,7 +66,7 @@ KAPPA = mp.sqrt(3) / 4
 
 def S_of(q, qbeta):
     """S_leak(q) = c₃(q) + Vol(4₁); Vol(4₁) cancels in differences."""
-    with mp.workdps(70):
+    with mp.workdps(max(70, mp.mp.dps)):
         vol41 = +(2 * mp.clsin(2, mp.pi / 3))
     return c3_target_at(q, qbeta, ME) + vol41
 

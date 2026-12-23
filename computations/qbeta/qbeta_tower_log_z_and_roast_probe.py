@@ -163,19 +163,19 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 30
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E = +_CODATA_M_E
-E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)
-EPS = Q0 - 1
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    M_E = +_CODATA_M_E
+    E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)
+    EPS = Q0 - 1
 
-Z_M = Q0**3 / (Q0**2 + 1)                       # the Markov parameter z
-B_PP = Z_M
-B_NN = 1 / (Q0**3 + Q0)
-B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
-         + Q0**2 - 2*Q0 + 1) / (12*Q0**5*(Q0**2 + 1)))
-E_PP, E_PN, E_NN = -mp.log(B_PP), -mp.log(B_PN), -mp.log(B_NN)
+    Z_M = Q0**3 / (Q0**2 + 1)                       # the Markov parameter z
+    B_PP = Z_M
+    B_NN = 1 / (Q0**3 + Q0)
+    B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
+             + Q0**2 - 2*Q0 + 1) / (12*Q0**5*(Q0**2 + 1)))
+    E_PP, E_PN, E_NN = -mp.log(B_PP), -mp.log(B_PN), -mp.log(B_NN)
 
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
 
@@ -244,217 +244,218 @@ def _corr(xs, ys):
 
 
 def main() -> int:
-    t0 = time.monotonic()
-    a = []
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        t0 = time.monotonic()
+        a = []
 
-    def chk(name, computed, expected, note=""):
-        ok = computed == expected
-        a.append({"name": name, "computed": computed, "expected": expected,
-                  "passed": bool(ok), **({"note": note} if note else {})})
-        print(f"  [{'PASS' if ok else 'FAIL'}] {name}: {computed!r}")
-        return ok
+        def chk(name, computed, expected, note=""):
+            ok = computed == expected
+            a.append({"name": name, "computed": computed, "expected": expected,
+                      "passed": bool(ok), **({"note": note} if note else {})})
+            print(f"  [{'PASS' if ok else 'FAIL'}] {name}: {computed!r}")
+            return ok
 
-    ok = True
-    q, F = _sym_factors()
+        ok = True
+        q, F = _sym_factors()
 
-    print("=" * 78)
-    print("1. THE TOWER OBJECT — nu(x) = log_z tr_M(x), the Markov weight")
-    print("=" * 78)
-    lz = mp.log(Z_M)
-    for nm, b in (("b_pp", B_PP), ("b_pn", B_PN), ("b_nn", B_NN)):
-        print(f"    {nm}:  -ln b = {mp.nstr(-mp.log(b), 10):>13}   "
-              f"nu = log_z b = {mp.nstr(mp.log(b)/lz, 10)}")
-    print(f"    E_0.|ln z| = {mp.nstr(E0*abs(lz), 10)} MeV     "
-          f"z = {mp.nstr(Z_M, 10)}")
-    ok &= chk("a_proton_proton_bond_is_exactly_one_markov_reduction",
-              abs(mp.log(B_PP)/lz - 1) < mp.mpf("1e-25"), True,
-              "b_pp = z is a derived identity, so log_z b_pp = 1 on the nose. "
-              "The tower's own structure map counts p-p bonds exactly")
+        print("=" * 78)
+        print("1. THE TOWER OBJECT — nu(x) = log_z tr_M(x), the Markov weight")
+        print("=" * 78)
+        lz = mp.log(Z_M)
+        for nm, b in (("b_pp", B_PP), ("b_pn", B_PN), ("b_nn", B_NN)):
+            print(f"    {nm}:  -ln b = {mp.nstr(-mp.log(b), 10):>13}   "
+                  f"nu = log_z b = {mp.nstr(mp.log(b)/lz, 10)}")
+        print(f"    E_0.|ln z| = {mp.nstr(E0*abs(lz), 10)} MeV     "
+              f"z = {mp.nstr(Z_M, 10)}")
+        ok &= chk("a_proton_proton_bond_is_exactly_one_markov_reduction",
+                  abs(mp.log(B_PP)/lz - 1) < mp.mpf("1e-25"), True,
+                  "b_pp = z is a derived identity, so log_z b_pp = 1 on the nose. "
+                  "The tower's own structure map counts p-p bonds exactly")
 
-    print("\n" + "=" * 78)
-    print("2. ORDER 0 IS q -> 1, AND EVERY FACTOR COLLAPSES TO z = 1/2")
-    print("=" * 78)
-    at_one = {k: sp.nsimplify(sp.simplify(v.subs(q, 1))) for k, v in F.items()}
-    for k, v in at_one.items():
-        print(f"    {k:>5}(1) = {v}")
-    ok &= chk("all_five_factors_equal_z_exactly_at_q_equals_one",
-              all(v == sp.Rational(1, 2) for v in at_one.values()), True,
-              "the Hecke algebra degenerates to C[S_n] and z(1) = 1/2, so nu "
-              "becomes an exact integer bond count -- verified symbolically, "
-              "not numerically")
+        print("\n" + "=" * 78)
+        print("2. ORDER 0 IS q -> 1, AND EVERY FACTOR COLLAPSES TO z = 1/2")
+        print("=" * 78)
+        at_one = {k: sp.nsimplify(sp.simplify(v.subs(q, 1))) for k, v in F.items()}
+        for k, v in at_one.items():
+            print(f"    {k:>5}(1) = {v}")
+        ok &= chk("all_five_factors_equal_z_exactly_at_q_equals_one",
+                  all(v == sp.Rational(1, 2) for v in at_one.values()), True,
+                  "the Hecke algebra degenerates to C[S_n] and z(1) = 1/2, so nu "
+                  "becomes an exact integer bond count -- verified symbolically, "
+                  "not numerically")
 
-    ee = sp.symbols("e")
-    order1 = {}
-    for k in ("b_pp", "b_pn", "b_nn"):
-        ser = sp.series(F[k].subs(q, 1 + ee), ee, 0, 2).removeO().expand()
-        order1[k] = sp.nsimplify(ser.coeff(ee, 1))
-        print(f"    {k:>5} = 1/2 + ({order1[k]})e + O(e^2)")
-    ok &= chk("the_pn_interface_has_no_first_order_term",
-              order1["b_pn"] == 0, True,
-              "and b_pp, b_nn split symmetrically at +1 and -1 -- the whole "
-              "isospin structure is one sign, at first order in q-1")
-    ok &= chk("like_species_bonds_split_symmetrically_about_z",
-              order1["b_pp"] == -order1["b_nn"] == 1, True)
+        ee = sp.symbols("e")
+        order1 = {}
+        for k in ("b_pp", "b_pn", "b_nn"):
+            ser = sp.series(F[k].subs(q, 1 + ee), ee, 0, 2).removeO().expand()
+            order1[k] = sp.nsimplify(ser.coeff(ee, 1))
+            print(f"    {k:>5} = 1/2 + ({order1[k]})e + O(e^2)")
+        ok &= chk("the_pn_interface_has_no_first_order_term",
+                  order1["b_pn"] == 0, True,
+                  "and b_pp, b_nn split symmetrically at +1 and -1 -- the whole "
+                  "isospin structure is one sign, at first order in q-1")
+        ok &= chk("like_species_bonds_split_symmetrically_about_z",
+                  order1["b_pp"] == -order1["b_nn"] == 1, True)
 
-    print(f"\n    => B = E_0.[ ln2.(A-1) + 2(q0-1).(N-Z) ] + O(e^2)")
-    print(f"       ln2 = {mp.nstr(mp.log(2), 10)}   "
-          f"2(q0-1) = {mp.nstr(2*EPS, 10)}")
-    fo = []
-    for nm, b, s in (("b_pp", B_PP, -1), ("b_pn", B_PN, 0), ("b_nn", B_NN, 1)):
-        pred, act = mp.log(2) + s*2*EPS, -mp.log(b)
-        fo.append(abs(pred/act - 1))
-        print(f"       {nm}: 1st-order {mp.nstr(pred, 8):>11}  exact "
-              f"{mp.nstr(act, 8):>11}  err {mp.nstr(100*(pred-act)/act, 4)}%")
-    ok &= chk("first_order_expansion_is_good_to_four_percent",
-              max(fo) < mp.mpf("0.04"), True,
-              "so the order-0 + order-1 picture is the whole law to 4 %")
+        print(f"\n    => B = E_0.[ ln2.(A-1) + 2(q0-1).(N-Z) ] + O(e^2)")
+        print(f"       ln2 = {mp.nstr(mp.log(2), 10)}   "
+              f"2(q0-1) = {mp.nstr(2*EPS, 10)}")
+        fo = []
+        for nm, b, s in (("b_pp", B_PP, -1), ("b_pn", B_PN, 0), ("b_nn", B_NN, 1)):
+            pred, act = mp.log(2) + s*2*EPS, -mp.log(b)
+            fo.append(abs(pred/act - 1))
+            print(f"       {nm}: 1st-order {mp.nstr(pred, 8):>11}  exact "
+                  f"{mp.nstr(act, 8):>11}  err {mp.nstr(100*(pred-act)/act, 4)}%")
+        ok &= chk("first_order_expansion_is_good_to_four_percent",
+                  max(fo) < mp.mpf("0.04"), True,
+                  "so the order-0 + order-1 picture is the whole law to 4 %")
 
-    # ---- the table ---------------------------------------------------------
-    rows = []
-    for ent in json.loads(AME.read_text())["entries"]:
-        Z, N, A = ent["Z"], ent["N"], ent["A"]
-        bpa = ent.get("binding_energy_per_A_keV")
-        if Z < 1 or N < 1 or not bpa or ent.get("binding_energy_per_A_estimated"):
-            continue
-        B = mp.mpf(str(bpa))*A/1000
-        if B > 0:
-            rows.append((A, Z, N, B))
+        # ---- the table ---------------------------------------------------------
+        rows = []
+        for ent in json.loads(AME.read_text())["entries"]:
+            Z, N, A = ent["Z"], ent["N"], ent["A"]
+            bpa = ent.get("binding_energy_per_A_keV")
+            if Z < 1 or N < 1 or not bpa or ent.get("binding_energy_per_A_estimated"):
+                continue
+            B = mp.mpf(str(bpa))*A/1000
+            if B > 0:
+                rows.append((A, Z, N, B))
 
-    def spread(pred):
-        v = [B/pred(A, Z, N) for (A, Z, N, B) in rows]
-        return (_pct(v, 50), _pct(v, 75)/_pct(v, 25),
-                _pct(v, 95)/_pct(v, 5), max(v)/min(v))
+        def spread(pred):
+            v = [B/pred(A, Z, N) for (A, Z, N, B) in rows]
+            return (_pct(v, 50), _pct(v, 75)/_pct(v, 25),
+                    _pct(v, 95)/_pct(v, 5), max(v)/min(v))
 
-    print("\n" + "=" * 78)
-    print(f"3. THE ROAST — {len(rows)} measured nuclides, scale-free comparators")
-    print("=" * 78)
-    laws = {}
-    print(f"    {'law':<38}{'p25-p75':>10}{'p5-p95':>10}{'full':>10}")
-    for nm, f in (
-        ("segregated p..p n..n (canonical)", lambda A, Z, N: bond_sum(bonds_segregated, Z, N)),
-        ("alternating p n p n .. (nf builder)", lambda A, Z, N: bond_sum(bonds_alternating, Z, N)),
-        ("all-pairs, renormalised to A-1", lambda A, Z, N: bond_sum(bonds_allpairs, Z, N)),
-        ("bond COUNT only (layout-free)", lambda A, Z, N: mp.log(2)*(A - 1)),
-    ):
-        med, iqr, p595, full = spread(f)
-        laws[nm] = {"median": mp.nstr(med, 8), "p25_p75": mp.nstr(iqr, 8),
-                    "p5_p95": mp.nstr(p595, 8), "full": mp.nstr(full, 8)}
-        print(f"    {nm:<38}{mp.nstr(iqr,6):>10}{mp.nstr(p595,6):>10}{mp.nstr(full,6):>10}")
-    iso = [mp.mpf(laws[k]["p5_p95"]) for k in laws if "COUNT" not in k]
-    cnt = mp.mpf(laws["bond COUNT only (layout-free)"]["p5_p95"])
-    ok &= chk("layout_free_bond_counting_beats_every_isospin_resolved_variant",
-              cnt < min(iso), True,
-              f"{mp.nstr(cnt,6)} vs best isospin-resolved {mp.nstr(min(iso),6)} "
-              "-- the q-deformation's contribution to the binding law is "
-              "net-NEGATIVE")
-    ok &= chk("the_three_edge_sets_agree_to_within_one_percent",
-              max(iso)/min(iso) < mp.mpf("1.01"), True,
-              "so the nucleon-ordering gap (qou-48is), real for tr_M at "
-              "20-36 %, barely touches B")
+        print("\n" + "=" * 78)
+        print(f"3. THE ROAST — {len(rows)} measured nuclides, scale-free comparators")
+        print("=" * 78)
+        laws = {}
+        print(f"    {'law':<38}{'p25-p75':>10}{'p5-p95':>10}{'full':>10}")
+        for nm, f in (
+            ("segregated p..p n..n (canonical)", lambda A, Z, N: bond_sum(bonds_segregated, Z, N)),
+            ("alternating p n p n .. (nf builder)", lambda A, Z, N: bond_sum(bonds_alternating, Z, N)),
+            ("all-pairs, renormalised to A-1", lambda A, Z, N: bond_sum(bonds_allpairs, Z, N)),
+            ("bond COUNT only (layout-free)", lambda A, Z, N: mp.log(2)*(A - 1)),
+        ):
+            med, iqr, p595, full = spread(f)
+            laws[nm] = {"median": mp.nstr(med, 8), "p25_p75": mp.nstr(iqr, 8),
+                        "p5_p95": mp.nstr(p595, 8), "full": mp.nstr(full, 8)}
+            print(f"    {nm:<38}{mp.nstr(iqr,6):>10}{mp.nstr(p595,6):>10}{mp.nstr(full,6):>10}")
+        iso = [mp.mpf(laws[k]["p5_p95"]) for k in laws if "COUNT" not in k]
+        cnt = mp.mpf(laws["bond COUNT only (layout-free)"]["p5_p95"])
+        ok &= chk("layout_free_bond_counting_beats_every_isospin_resolved_variant",
+                  cnt < min(iso), True,
+                  f"{mp.nstr(cnt,6)} vs best isospin-resolved {mp.nstr(min(iso),6)} "
+                  "-- the q-deformation's contribution to the binding law is "
+                  "net-NEGATIVE")
+        ok &= chk("the_three_edge_sets_agree_to_within_one_percent",
+                  max(iso)/min(iso) < mp.mpf("1.01"), True,
+                  "so the nucleon-ordering gap (qou-48is), real for tr_M at "
+                  "20-36 %, barely touches B")
 
-    print("\n    kappa scan in  B ~ ln2.(A-1) + kappa.(N-Z)   [diagnostic, to refute]")
-    scan, best = [], None
-    for k100 in range(-40, 41, 5):
-        k = mp.mpf(k100)/100
-        v = [B/(mp.log(2)*(A - 1) + k*(N - Z)) for (A, Z, N, B) in rows
-             if mp.log(2)*(A - 1) + k*(N - Z) > 0]
-        p = _pct(v, 95)/_pct(v, 5)
-        scan.append({"kappa": mp.nstr(k, 4), "p5_p95": mp.nstr(p, 8)})
-        if best is None or p < best[1]:
-            best = (k, p)
-        if k100 % 10 == 0:
-            print(f"      kappa = {mp.nstr(k,4):>7}   p5-p95 {mp.nstr(p,7)}")
-    print(f"      optimum near kappa = {mp.nstr(best[0],4)}   "
-          f"DERIVED value = +{mp.nstr(2*EPS, 6)}")
-    ok &= chk("the_derived_asymmetry_has_the_wrong_sign",
-              best[0] < 0 < 2*EPS, True,
-              "derived +0.2200, data wants ~-0.15. My earlier reading of "
-              "b_pp > b_nn as 'the sign Coulomb would give' is correct as "
-              "ALGEBRA and wrong as EVIDENCE. RETRACTED")
+        print("\n    kappa scan in  B ~ ln2.(A-1) + kappa.(N-Z)   [diagnostic, to refute]")
+        scan, best = [], None
+        for k100 in range(-40, 41, 5):
+            k = mp.mpf(k100)/100
+            v = [B/(mp.log(2)*(A - 1) + k*(N - Z)) for (A, Z, N, B) in rows
+                 if mp.log(2)*(A - 1) + k*(N - Z) > 0]
+            p = _pct(v, 95)/_pct(v, 5)
+            scan.append({"kappa": mp.nstr(k, 4), "p5_p95": mp.nstr(p, 8)})
+            if best is None or p < best[1]:
+                best = (k, p)
+            if k100 % 10 == 0:
+                print(f"      kappa = {mp.nstr(k,4):>7}   p5-p95 {mp.nstr(p,7)}")
+        print(f"      optimum near kappa = {mp.nstr(best[0],4)}   "
+              f"DERIVED value = +{mp.nstr(2*EPS, 6)}")
+        ok &= chk("the_derived_asymmetry_has_the_wrong_sign",
+                  best[0] < 0 < 2*EPS, True,
+                  "derived +0.2200, data wants ~-0.15. My earlier reading of "
+                  "b_pp > b_nn as 'the sign Coulomb would give' is correct as "
+                  "ALGEBRA and wrong as EVIDENCE. RETRACTED")
 
-    print("\n    residual B/(E_0.S) against the three SEMF shapes:")
-    ys = [B/(E0*bond_sum(bonds_segregated, Z, N)) for (A, Z, N, B) in rows]
-    shapes = {
-        "(N-Z)^2/A^2  [asymmetry]": [(mp.mpf(N - Z)/A)**2 for (A, Z, N, B) in rows],
-        "A^(-1/3)     [surface]  ": [mp.mpf(A)**(-mp.mpf(1)/3) for (A, Z, N, B) in rows],
-        "Z^2/A^(4/3)  [Coulomb]  ": [mp.mpf(Z*Z)/mp.mpf(A)**(mp.mpf(4)/3) for (A, Z, N, B) in rows],
-    }
-    corrs = {}
-    for nm, xs in shapes.items():
-        c = _corr(xs, ys)
-        corrs[nm.strip()] = mp.nstr(c, 8)
-        print(f"      corr(residual, {nm}) = {mp.nstr(c, 6):>10}")
-    ca = abs(mp.mpf(corrs["(N-Z)^2/A^2  [asymmetry]"]))
-    cs = abs(mp.mpf(corrs["A^(-1/3)     [surface]"]))
-    ok &= chk("the_missing_term_is_the_symmetry_energy_not_the_surface_term",
-              ca > 4*cs, True,
-              f"|corr| {mp.nstr(ca,4)} vs {mp.nstr(cs,4)} -- the decision frame "
-              "named the surface term / edge set as the strongest lead. Wrong "
-              "by 4x in correlation. But the isospin/SU(4) route (qou-ubsl) is "
-              "a COMPLETED bean, closed by this arc's own row cap -- so this is "
-              "a named gap with NO route, not a lead. Corrected same day")
+        print("\n    residual B/(E_0.S) against the three SEMF shapes:")
+        ys = [B/(E0*bond_sum(bonds_segregated, Z, N)) for (A, Z, N, B) in rows]
+        shapes = {
+            "(N-Z)^2/A^2  [asymmetry]": [(mp.mpf(N - Z)/A)**2 for (A, Z, N, B) in rows],
+            "A^(-1/3)     [surface]  ": [mp.mpf(A)**(-mp.mpf(1)/3) for (A, Z, N, B) in rows],
+            "Z^2/A^(4/3)  [Coulomb]  ": [mp.mpf(Z*Z)/mp.mpf(A)**(mp.mpf(4)/3) for (A, Z, N, B) in rows],
+        }
+        corrs = {}
+        for nm, xs in shapes.items():
+            c = _corr(xs, ys)
+            corrs[nm.strip()] = mp.nstr(c, 8)
+            print(f"      corr(residual, {nm}) = {mp.nstr(c, 6):>10}")
+        ca = abs(mp.mpf(corrs["(N-Z)^2/A^2  [asymmetry]"]))
+        cs = abs(mp.mpf(corrs["A^(-1/3)     [surface]"]))
+        ok &= chk("the_missing_term_is_the_symmetry_energy_not_the_surface_term",
+                  ca > 4*cs, True,
+                  f"|corr| {mp.nstr(ca,4)} vs {mp.nstr(cs,4)} -- the decision frame "
+                  "named the surface term / edge set as the strongest lead. Wrong "
+                  "by 4x in correlation. But the isospin/SU(4) route (qou-ubsl) is "
+                  "a COMPLETED bean, closed by this arc's own row cap -- so this is "
+                  "a named gap with NO route, not a lead. Corrected same day")
 
-    print("\n" + "=" * 78)
-    print("4. WHY OPTION A FAILS — Delta_tr/tr_free = 1 - exp(-S) SATURATES")
-    print("=" * 78)
-    sat = []
-    for A in (2, 4, 8, 11, 20, 40, 100):
-        Zc = A//2
-        S = bond_sum(bonds_segregated, Zc, A - Zc)
-        gap = mp.exp(-S)
-        sat.append({"A": A, "S": mp.nstr(S, 8), "one_minus": mp.nstr(gap, 6)})
-        print(f"    A={A:>3}:  S = {mp.nstr(S,7):>9}   "
-              f"1 - (Delta_tr/tr_free) = {mp.nstr(gap, 6)}")
-    a11 = mp.exp(-bond_sum(bonds_segregated, 5, 6))
-    ok &= chk("binding_information_is_gone_from_Delta_tr_by_mass_eleven",
-              a11 < mp.mpf("1e-3"), True,
-              "above A ~ 11 Delta_tr does not merely MIS-SCALE the binding "
-              "energy, it does not CONTAIN it -- what is left is t_p^Z t_n^N. "
-              "That is why no scale works")
+        print("\n" + "=" * 78)
+        print("4. WHY OPTION A FAILS — Delta_tr/tr_free = 1 - exp(-S) SATURATES")
+        print("=" * 78)
+        sat = []
+        for A in (2, 4, 8, 11, 20, 40, 100):
+            Zc = A//2
+            S = bond_sum(bonds_segregated, Zc, A - Zc)
+            gap = mp.exp(-S)
+            sat.append({"A": A, "S": mp.nstr(S, 8), "one_minus": mp.nstr(gap, 6)})
+            print(f"    A={A:>3}:  S = {mp.nstr(S,7):>9}   "
+                  f"1 - (Delta_tr/tr_free) = {mp.nstr(gap, 6)}")
+        a11 = mp.exp(-bond_sum(bonds_segregated, 5, 6))
+        ok &= chk("binding_information_is_gone_from_Delta_tr_by_mass_eleven",
+                  a11 < mp.mpf("1e-3"), True,
+                  "above A ~ 11 Delta_tr does not merely MIS-SCALE the binding "
+                  "energy, it does not CONTAIN it -- what is left is t_p^Z t_n^N. "
+                  "That is why no scale works")
 
-    print("\n  ✅ log_z is the tower's own additive counter, and Option B is its")
-    print("     archimedean realization at q0. Order 0 = bond counting.")
-    print("  🛑 And every deformation correction measured here is net-negative.")
+        print("\n  ✅ log_z is the tower's own additive counter, and Option B is its")
+        print("     archimedean realization at q0. Order 0 = bond counting.")
+        print("  🛑 And every deformation correction measured here is net-negative.")
 
-    print("\n" + ("ALL PASSED" if ok else "SOME FAILED"))
+        print("\n" + ("ALL PASSED" if ok else "SOME FAILED"))
 
-    witness = {
-        "computation": "qbeta-tower-log-z-and-roast",
-        "q0Anchor": "proton",
-        "assertions": a,
-        "allPassed": bool(ok),
-        "parameters": {"q0": mp.nstr(Q0, 30), "dps": DPS,
-                       "E_0_MeV": mp.nstr(E0, 20),
-                       "E_0_times_abs_ln_z_MeV": mp.nstr(E0*abs(lz), 20),
-                       "z": mp.nstr(Z_M, 20),
-                       "source": "qou-mass/src/qou_mass/data/ame2020.json"},
-        "data": {
-            "n_measured": len(rows),
-            "markov_weights_log_z": {"b_pp": mp.nstr(mp.log(B_PP)/lz, 15),
-                                     "b_pn": mp.nstr(mp.log(B_PN)/lz, 15),
-                                     "b_nn": mp.nstr(mp.log(B_NN)/lz, 15)},
-            "value_at_q_equals_one": {k: str(v) for k, v in at_one.items()},
-            "first_order_coefficients_in_q_minus_1": {k: str(v) for k, v in order1.items()},
-            "laws": laws,
-            "kappa_scan": scan,
-            "kappa_optimum": mp.nstr(best[0], 6),
-            "kappa_derived": mp.nstr(2*EPS, 15),
-            "residual_correlations": corrs,
-            "delta_tr_saturation": sat,
-        },
-        "provenance": {"headSha": _head_sha(),
-                       "producer": "computations/qbeta/qbeta_tower_log_z_and_roast_probe.py",
-                       # `elapsed_sec`, not `elapsed_s` — the ratchet's
-                       # wall-clock carve-out matches field names exactly and
-                       # does not carry the `_s` spelling. Key only; no value
-                       # changes. See the sibling note in
-                       # qbeta_binding_law_options_probe.py.
-                       "elapsed_sec": round(time.monotonic() - t0, 3)},
-    }
-    out = HERE / "qbeta-tower-log-z-and-roast.witness.json"
-    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
-    print(f"\nwitness -> {out.relative_to(ROOT)}")
-    return 0 if ok else 1
+        witness = {
+            "computation": "qbeta-tower-log-z-and-roast",
+            "q0Anchor": "proton",
+            "assertions": a,
+            "allPassed": bool(ok),
+            "parameters": {"q0": mp.nstr(Q0, 30), "dps": DPS,
+                           "E_0_MeV": mp.nstr(E0, 20),
+                           "E_0_times_abs_ln_z_MeV": mp.nstr(E0*abs(lz), 20),
+                           "z": mp.nstr(Z_M, 20),
+                           "source": "qou-mass/src/qou_mass/data/ame2020.json"},
+            "data": {
+                "n_measured": len(rows),
+                "markov_weights_log_z": {"b_pp": mp.nstr(mp.log(B_PP)/lz, 15),
+                                         "b_pn": mp.nstr(mp.log(B_PN)/lz, 15),
+                                         "b_nn": mp.nstr(mp.log(B_NN)/lz, 15)},
+                "value_at_q_equals_one": {k: str(v) for k, v in at_one.items()},
+                "first_order_coefficients_in_q_minus_1": {k: str(v) for k, v in order1.items()},
+                "laws": laws,
+                "kappa_scan": scan,
+                "kappa_optimum": mp.nstr(best[0], 6),
+                "kappa_derived": mp.nstr(2*EPS, 15),
+                "residual_correlations": corrs,
+                "delta_tr_saturation": sat,
+            },
+            "provenance": {"headSha": _head_sha(),
+                           "producer": "computations/qbeta/qbeta_tower_log_z_and_roast_probe.py",
+                           # `elapsed_sec`, not `elapsed_s` — the ratchet's
+                           # wall-clock carve-out matches field names exactly and
+                           # does not carry the `_s` spelling. Key only; no value
+                           # changes. See the sibling note in
+                           # qbeta_binding_law_options_probe.py.
+                           "elapsed_sec": round(time.monotonic() - t0, 3)},
+        }
+        out = HERE / "qbeta-tower-log-z-and-roast.witness.json"
+        atomic_write_json(out, witness, indent=2, ensure_ascii=False)
+        print(f"\nwitness -> {out.relative_to(ROOT)}")
+        return 0 if ok else 1
 
 
 if __name__ == "__main__":
