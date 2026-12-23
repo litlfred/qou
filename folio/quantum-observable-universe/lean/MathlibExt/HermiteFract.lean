@@ -3,7 +3,6 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.Rat.Floor
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Hermite's identity
@@ -31,7 +30,8 @@ theorem floor_add_div_of_lt {n : ℕ} (hn : 0 < n) {f : ℚ} (hf0 : 0 ≤ f) (hf
   have hcast : ((⌊(n : ℚ) * f⌋.toNat : ℕ) : ℚ) = ⌊(n : ℚ) * f⌋ := by
     rw [← Int.cast_natCast, Int.toNat_of_nonneg hm0]
   have hjn : (j : ℚ) < n := by exact_mod_cast hj
-  have key : f + j / n = ((n : ℚ) * f + j) / n := by field_simp
+  have key : f + j / n = ((n : ℚ) * f + j) / n := by
+    rw [add_div, mul_div_cancel_left₀ _ hnq.ne']
   have hfn : (n : ℚ) * f < n := by nlinarith
   rw [key]
   split_ifs with h
@@ -86,7 +86,7 @@ theorem sum_fract_add_div {n : ℕ} (hn : 0 < n) (y : ℚ) :
     have h2 := Finset.sum_range_id_mul_two n
     have h2' : ((∑ i ∈ range n, i : ℕ) : ℚ) * 2 = n * ((n : ℚ) - 1) := by
       rw [← Nat.cast_ofNat, ← Nat.cast_mul, h2, Nat.cast_mul, Nat.cast_sub hn, Nat.cast_one]
-    field_simp
+    rw [div_eq_div_iff hnq two_ne_zero]
     linarith
   have hfl := congrArg (Int.cast : ℤ → ℚ) (sum_floor_add_div hn y)
   rw [Int.cast_sum] at hfl
