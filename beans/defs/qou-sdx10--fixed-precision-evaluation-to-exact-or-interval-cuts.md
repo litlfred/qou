@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T05:59:00Z
+updated_at: 2026-12-23T06:17:00Z
 parent: qou-sdx0
 ---
 
@@ -65,3 +65,4 @@ _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a34081
 - **2026-12-23 Batch 40 (`#17928`, head `a6231f730c4c`, Ready):** Drained 25 pure-`precision` `computations/deltalambda/[a-o]*` scripts (`33 -> 0`, 3/3 witnesses 0 physics diffs + 22/22 bit-for-bit identical stdout; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 229 open PRs). **0 default-arg <=45s `deltalambda/[a-o]*` witness producers remain!** **MILESTONE — Cumulative `qou-sdx10`: 880 scripts, 1,016 `precision` sites drained across 40 Ready PRs!**
 - **2026-12-23 Batch 41 (`#18010`, head `202a46b6f9f0`, Ready):** Drained 16 moderate-runtime pure-`precision` `computations/probes/[a-l]*` scripts (`19 -> 0`, 11 witnesses restamped, sharpening `collision-two-particle-probe` LP dual certificate `2.078e-16 -> 2.6137e-59`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 226 open PRs). Cumulative `qou-sdx10`: 896 scripts, 1,035 `precision` sites drained across 41 Ready PRs.
 - **2026-12-23 Batch 42 (`#18016`, head `4cf70bfa0ea7`, Ready):** Drained 12 moderate-runtime pure-`precision` scripts (`8` `computations/qbeta/` + `4` `computations/probes/[m-z]*`, `14 -> 0` sites; 11 witnesses restamped, fixing 2 bogus `60 -> 40` downgrades tightening identity residuals by 20 orders of magnitude `~1e-40 -> ~8e-61`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 211 open PRs). Cumulative `qou-sdx10`: **908 scripts, 1,049 `precision` sites drained across 42 Ready PRs!**
+- **2026-12-23 Batch 43 (`#18020`, head `8c706b413ff1`, Ready):** Drained 13 pure-`precision` scripts (`14 -> 0` sites: 7 fast `--A 2` Magnus probes + 3 moderate `wlambda_covariance` probes in `computations/deltalambda/` + 3 root witness producers; 4/4 witnesses 100% data-identical; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 192 open PRs). Cumulative `qou-sdx10`: **921 scripts, 1,063 `precision` sites drained across 43 Ready PRs!**
