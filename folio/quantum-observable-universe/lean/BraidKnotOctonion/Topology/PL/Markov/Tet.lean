@@ -170,28 +170,28 @@ lemma Tet.exists_axis (h : Tet S a b u v) : ∃ H : Fin 4 → ℝ, Bary H ∧ (�
     unfold turn; ring
 
 /-- The coordinates of a point after shrinking by `ρ` towards the point with coordinates `H`. -/
-def sc (H : Fin 4 → ℝ) (ρ : ℝ) (w : Fin 4 → ℝ) : Fin 4 → ℝ := fun i => (1 - ρ) * H i + ρ * w i
+def mixBary (H : Fin 4 → ℝ) (ρ : ℝ) (w : Fin 4 → ℝ) : Fin 4 → ℝ := fun i => (1 - ρ) * H i + ρ * w i
 
 lemma sc_bary {H w : Fin 4 → ℝ} {ρ : ℝ} (hH : Bary H) (hw : Bary w) (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) :
-    Bary (sc H ρ w) :=
+    Bary (mixBary H ρ w) :=
   ⟨fun i => add_nonneg (mul_nonneg (by linarith) (hH.nonneg i)) (mul_nonneg h0 (hw.nonneg i)), by
-    unfold sc; linear_combination (1 - ρ) * hH.sum + ρ * hw.sum⟩
+    unfold mixBary; linear_combination (1 - ρ) * hH.sum + ρ * hw.sum⟩
 
 lemma bc_sc (H w : Fin 4 → ℝ) (ρ : ℝ) :
-    bc a b u v (sc H ρ w) = (1 - ρ) • bc a b u v H + ρ • bc a b u v w := by
-  unfold bc sc; module
+    bc a b u v (mixBary H ρ w) = (1 - ρ) • bc a b u v H + ρ • bc a b u v w := by
+  unfold bc mixBary; module
 
 section turns
 variable {H w : Fin 4 → ℝ} {ρ : ℝ} (h0 : bc a b u v H 0 = 0) (h1 : bc a b u v H 1 = 0)
 include h0 h1
 
 lemma turn_sc_left (z : Fin 3 → ℝ) :
-    turn (bc a b u v (sc H ρ w)) z = ρ * turn (bc a b u v w) z := by
+    turn (bc a b u v (mixBary H ρ w)) z = ρ * turn (bc a b u v w) z := by
   rw [bc_sc]
   simp only [turn, Pi.add_apply, Pi.smul_apply, smul_eq_mul, h0, h1]; ring
 
 lemma turn_sc_right (z : Fin 3 → ℝ) :
-    turn z (bc a b u v (sc H ρ w)) = ρ * turn z (bc a b u v w) := by
+    turn z (bc a b u v (mixBary H ρ w)) = ρ * turn z (bc a b u v w) := by
   rw [bc_sc]
   simp only [turn, Pi.add_apply, Pi.smul_apply, smul_eq_mul, h0, h1]; ring
 
