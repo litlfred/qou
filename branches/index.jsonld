@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-ulzdgk/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
+      },
+      "slug": "claude-project-thread-ulzdgk",
+      "branch": "claude/project-thread-ulzdgk",
+      "commit": "d9d24fb77c64d29383cd1e47dd32b3d5dcda3ce2",
+      "builtAt": "2026-12-23T10:18:33Z",
+      "pr": 18094,
+      "title": "Prove Drinfeld\u2013Kohno for every sl\u2082-module, quantum weight multiplicities and the R-matrix of every type"
+    },
+    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
@@ -36,22 +52,6 @@
       "builtAt": "2026-12-23T09:07:58Z",
       "pr": 18084,
       "title": "Box braid: least strands and crossings proved for closed braids"
-    },
-    {
-      "@id": "./claude-project-thread-ulzdgk/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
-      },
-      "slug": "claude-project-thread-ulzdgk",
-      "branch": "claude/project-thread-ulzdgk",
-      "commit": "b5b91d46d08a16a8b74bc895d3677863a260ce92",
-      "builtAt": "2026-12-23T08:29:02Z",
-      "pr": 18094,
-      "title": "Prove Drinfeld\u2013Kohno for every sl\u2082-module, quantum weight multiplicities and the R-matrix of every type"
     },
     {
       "@id": "./claude-project-thread-6o5ijh/",
