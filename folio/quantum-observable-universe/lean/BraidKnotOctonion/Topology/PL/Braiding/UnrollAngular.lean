@@ -68,13 +68,20 @@ lemma eq_zero_of_det2 {a b : ℝ × ℝ} (h : det2 a b ≠ 0) {s t : ℝ}
     exact (mul_eq_zero.1 this).resolve_right h
 
 section
-variable (M : ℕ) (σ : Equiv.Perm (Fin n)) (d : ℕ → ℝ × ℝ) (D : Fin n → ℕ → ℝ × ℝ)
+variable (M : ℕ) (σ : Equiv.Perm (Fin n))
+
+section data
+variable {𝕜 : Type*} (d : ℕ → 𝕜 × 𝕜) (D : Fin n → ℕ → 𝕜 × 𝕜)
 
 /-- The direction of the half-plane after the `k`-th one. -/
-def angDirNext (k : ℕ) : ℝ × ℝ := if k + 1 < M then d (k + 1) else d 0
+def angDirNext (k : ℕ) : 𝕜 × 𝕜 := if k + 1 < M then d (k + 1) else d 0
 
 /-- The data of strand `p` on the half-plane after the `k`-th one. -/
-def angDataNext (p : Fin n) (k : ℕ) : ℝ × ℝ := if k + 1 < M then D p (k + 1) else D (σ p) 0
+def angDataNext (p : Fin n) (k : ℕ) : 𝕜 × 𝕜 := if k + 1 < M then D p (k + 1) else D (σ p) 0
+
+end data
+
+variable (d : ℕ → ℝ × ℝ) (D : Fin n → ℕ → ℝ × ℝ)
 
 /-- **The vertex** of strand `p` on the `k`-th half-plane: `Y⁻¹ • (d k, Z)` for
 `(Y, Z) = D p k`. -/
