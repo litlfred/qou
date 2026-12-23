@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T08:25:00Z
+updated_at: 2026-12-23T10:05:00Z
 parent: qou-sdx0
 ---
 
@@ -69,3 +69,5 @@ _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a34081
 - **2026-12-23 Batch 44 (`#18024`, head `cbac94197e63`, Ready):** Drained 12 moderate-runtime pure-`precision` scripts in `computations/probes/[h-l]*` + `gg_twist_reading3/` (`18 -> 0` sites, incl. `kashaev_weil_height_and_staged_cut_probe.py` `7 -> 0`; 9 witnesses restamped; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 195 open PRs). **100% of `<95s` runnable zero-overlap `[h-l]*` + `gg_twist_reading3/` probes EXHAUSTED!** Cumulative `qou-sdx10`: **933 scripts, 1,081 `precision` sites drained across 44 Ready PRs!**
 
 - **2026-12-23T08:25:00Z (antigravity swarm):** Batch 45 Ready PR **`#18157`** (`Refs #17642`, branch `antigravity/sdx10-precision-batch45-postmerge-2026-12-23`, head `0720e8953`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 200 open PRs): drained **19 scripts / 22 `precision` sites -> 0** (11 `qbeta/` + 8 root `*.py`; 12/12 regenerated witnesses bit-for-bit metadata-stripped value-identical).
+
+- **2026-12-23T10:05:00Z (antigravity swarm):** Batch 48 Ready PR **`#18225`** (`Refs #17642`, branch `antigravity/sdx10-precision-batch48-fast-ag-qbeta-2026-12-23`, head `752c1e738119`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 183 open PRs): drained **12 scripts / 14 `precision` sites -> 0** (9/9 witnesses bit-for-bit identical; fixed mpmath 1.3 `mpf.__format__` display crashes), exhausting 100% of fast (`<=22s`) clean zero-raw-f64 `[a-g]` + `qbeta/` pure-`precision` scripts.

@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-23T09:01:00Z
+updated_at: 2026-12-23T10:05:00Z
 parent: qou-sdx8
 ---
 
@@ -88,3 +88,5 @@ _2026-12-22T19:17:47Z_ — Batch 4 READY PR #17566 (Refs #17527, head `cdd412473
 - Remaining 15 files triaged: 5 slow 10–21m ladders (`qbeta_ohtsuki_{kappa1_extract,higher_rungs,kappa5_exact,deformed_meridian_rungs}`, `wlambda_covariance_qinv_series_coefficients`), 8 genuine multi-term PSLQ/study files needing `exclusions.json`, 2 superseded/pre-existing conv-D (`A_operator_extract_at_level`, `alpha_em_period_qdeformation_probe`).
 
 - **2026-12-23T09:01:00Z (antigravity swarm):** All 4 `qou-o3rw` (`sdx8` slice 8) PRs (`#17528`, `#17543`, `#17557`, `#17566`) are now **MERGED** onto `origin/main`! Releasing claim (`in-progress -> todo`) for any remaining slow/blocked slice-8 tail.
+
+- **2026-12-23T10:05:00Z (antigravity swarm):** Post-merge Ready PR **`#18230`** (`Refs #17527`, branch `antigravity/sdx8-rootfind-identify-postmerge-2026-12-23`, head `ad9be74134a9`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 163 open PRs): drained **6 probes / 18 non-exact sites** (`4 rootfind + 5 fit + 7 identify + 2 precision`; exact `CRootOf` via `exact_algebraic`, `certified_poly_roots`, Legendre CF certification, 5 proved Bernoulli B_3 & Dirichlet L(3, chi_5) identities; 3/3 witnesses value-identical).
