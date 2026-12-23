@@ -208,9 +208,15 @@ structure Geom.Marks (g : Geom (m + 1) Y) (p : C(Y, M)) (y : M) (τ : C(Δ (m + 
     Prop where
   straight : g.FaceStraight τ
   map_eq : p x = y
-  inj : InjOn p (g.hull (vts τ))
+  nbhd : ∃ U : Set Y, IsOpen U ∧ InjOn p U ∧ range τ ⊆ U ∧ g.hull (vts τ) ⊆ U
   off : ∀ j : Fin (m + 2), x ∉ g.hull (vts τ ∘ j.succAbove)
   pos : g.dg (vts τ) x = 1
+
+omit [MeasurableSpace Y] [BorelSpace Y] [MeasurableSpace M] [BorelSpace M] in
+theorem Geom.Marks.inj {y : M} {τ : C(Δ (m + 1), Y)} {x : Y} (H : g.Marks p y τ x) :
+    InjOn p (g.hull (vts τ)) := by
+  obtain ⟨U, _, hU, _, h⟩ := H.nbhd
+  exact hU.mono h
 
 omit [MeasurableSpace Y] [BorelSpace Y] in
 theorem Geom.hull_face (v : Fin (m + 2) → Y) (j : Fin (m + 2)) :
