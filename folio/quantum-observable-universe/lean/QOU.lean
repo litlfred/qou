@@ -70,6 +70,8 @@ import BraidKnotOctonion.HeckeFrobeniusFormula
 import BraidKnotOctonion.HeckeJucysMurphySymmetricCenter
 import BraidKnotOctonion.HeckeMapFaceSize
 import BraidKnotOctonion.HeckeMurnaghanNakayama
+import BraidKnotOctonion.BrokenRimHook
+import BraidKnotOctonion.RationalSchur
 import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeSemisimpleCriterion
 import BraidKnotOctonion.HeckeSemisimpleGeneral
