@@ -1910,6 +1910,7 @@ import QOU.Core.RowTable
 import QOU.Core.RowRespects
 import QOU.Core.RowEdges
 import QOU.Core.Band
+import QOU.Core.EndTiles
 import QOU.Core.FoldedProduct
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Hausdorff
@@ -1953,6 +1954,7 @@ import QOU.Transcendental.SimplexGluing.InequalityPieces
 import QOU.Transcendental.SimplexGluing.Merge
 import QOU.Transcendental.SimplexGluing.MergeModel
 import QOU.Transcendental.SimplexGluing.TriangleCharts
+import QOU.Transcendental.SimplexGluing.EndTiling
 import QOU.Transcendental.SimplexGluing.Zip
 import QOU.Transcendental.SimplexGluing.ZipModel
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
