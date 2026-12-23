@@ -223,6 +223,39 @@ def highLast (b : Bool) : (Fin 4 × Fin 3) × (Fin 4 × Fin 3) :=
 def midLast (b : Bool) : (Fin 4 × Fin 3) × (Fin 4 × Fin 3) :=
   if b then ((1, 1), (2, 0)) else ((0, 0), (2, 0))
 
+/-- What `exists_open_pair` and `exists_open_fixed` need: a folding `φ`, `τ` of the surface `E` exchanges the edges
+`low` and `high`, with their triangles, and fixes the edge `mid`. -/
+def FoldEdges (E : Glue (Fin 4) (Fin 3)) (φ : Fin 4 → Fin 4) (τ : Fin 4 → Equiv.Perm (Fin 3))
+    (low high mid : (Fin 4 × Fin 3) × (Fin 4 × Fin 3)) : Prop :=
+  (∀ s, φ (φ s) = s ∧ τ (φ s) = (τ s)⁻¹) ∧
+  (∃ s₀ k₀ s₁ σ, low = ((s₀, k₀), (s₁, σ k₀)) ∧ s₀ ≠ s₁ ∧ E s₀ k₀ s₁ σ ∧
+    (∀ s, (φ s = s₀ ∨ φ s = s₁) ↔ ¬(s = s₀ ∨ s = s₁)) ∧
+    E (φ s₀) (τ s₀ k₀) (φ s₁) (τ s₁ * σ * (τ s₀)⁻¹) ∧
+    (high.1 = (φ s₀, τ s₀ k₀) ∨ high.2 = (φ s₀, τ s₀ k₀))) ∧
+  ∃ s₀ k₀, mid = ((s₀, k₀), (φ s₀, τ s₀ k₀)) ∧ s₀ ≠ φ s₀ ∧ E s₀ k₀ (φ s₀) (τ s₀)
+
+theorem foldEdges_first (b : Bool) : FoldEdges (Glue.ofFun (Glue.block₂ b)) (foldφ₀ b) (foldτ₀ b) (lowFirst b)
+    (highFirst b) (midFirst b) := by
+  cases b
+  · exact ⟨by decide, ⟨0, 1, 1, (finRotate 3)⁻¹, by decide, by decide, by decide, by decide, by decide, by decide⟩,
+      0, 2, by decide, by decide, by decide⟩
+  · exact ⟨by decide, ⟨2, 1, 3, (finRotate 3)⁻¹, by decide, by decide, by decide, by decide, by decide, by decide⟩,
+      1, 2, by decide, by decide, by decide⟩
+
+theorem foldEdges_last (b : Bool) : FoldEdges (Glue.ofFun (Glue.block₁ b)) (foldφ₁ b) (foldτ₁ b) (lowLast b)
+    (highLast b) (midLast b) := by
+  cases b
+  · exact ⟨by decide, ⟨0, 1, 1, 1, by decide, by decide, by decide, by decide, by decide, by decide⟩,
+      0, 0, by decide, by decide, by decide⟩
+  · exact ⟨by decide, ⟨2, 1, 3, 1, by decide, by decide, by decide, by decide, by decide, by decide⟩,
+      1, 1, by decide, by decide, by decide⟩
+
+omit [IsStrictOrderedRing R] in
+/-- The two sides of an edge. -/
+theorem edgeIn_glue {E : Glue (Fin 4) (Fin 3)} (hE : Respects R E ν) {s k s' σ} (e : E s k s' σ) :
+    EdgeIn L ν (s, k) ↔ EdgeIn L ν (s', σ k) :=
+  edgeIn_iff (e := (s, k)) (e' := (s', σ k)) σ rfl fun a ha => hE _ _ _ _ e a ha
+
 section Row
 
 variable (hF : ∀ k, 2 ≤ k → k ≤ 3 * (P - 1) →
