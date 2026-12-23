@@ -1,4 +1,4 @@
-import MathlibExt.Subdivision
+import QOU.Transcendental.MathlibExt.Subdivision
 import Mathlib.AlgebraicTopology.SimplicialSet.Degenerate
 import Mathlib.Topology.Category.TopCat.Adjunctions
 

@@ -1,5 +1,5 @@
-import MathlibExt.RealizationNormalForm
-import MathlibExt.SubdivisionMesh
+import QOU.Transcendental.MathlibExt.RealizationNormalForm
+import QOU.Transcendental.MathlibExt.SubdivisionMesh
 
 /-!
 # Topology of the realization

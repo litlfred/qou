@@ -1,5 +1,5 @@
 import MathlibExt.PlusConstruction
-import MathlibExt.RealizationFinite
+import QOU.Transcendental.MathlibExt.RealizationFinite
 
 /-!
 # Homology of a mapping cone of an acyclic space
@@ -163,7 +163,6 @@ theorem isClosed_iff (C : Set (mappingCone f)) :
 /-! ### The points of the mapping cone -/
 
 theorem incl_injective : Function.Injective (incl f) := by
-  classical
   let g := descFun f (S := Option Y) (fun z => if z.2 = 0 then some (f z.1) else none) some none
     (by simp) (by simp)
   intro y y' h
@@ -171,7 +170,6 @@ theorem incl_injective : Function.Injective (incl f) := by
   exact Option.some.inj (((descFun_incl f ..).symm.trans this).trans (descFun_incl f ..))
 
 theorem cyl_eq_incl {x : X} {t : I} {y : Y} (h : cyl f (x, t) = incl f y) : t = 0 ∧ f x = y := by
-  classical
   let g := descFun f (S := Option Y) (fun z => if z.2 = 0 then some (f z.1) else none) some none
     (by simp) (by simp)
   have e : (if t = 0 then some (f x) else none) = some y :=
@@ -181,7 +179,6 @@ theorem cyl_eq_incl {x : X} {t : I} {y : Y} (h : cyl f (x, t) = incl f y) : t = 
 
 theorem cyl_injOn {z z' : X × I} (h₀ : z.2 ≠ 0) (h₁ : z.2 ≠ 1) (h : cyl f z' = cyl f z) :
     z' = z := by
-  classical
   let g := descFun f (S := Option (X × I)) (fun z => if z.2 = 0 ∨ z.2 = 1 then none else some z)
     (fun _ => none) none (by simp) (by simp)
   have e : (if z'.2 = 0 ∨ z'.2 = 1 then none else some z') = if z.2 = 0 ∨ z.2 = 1 then none else

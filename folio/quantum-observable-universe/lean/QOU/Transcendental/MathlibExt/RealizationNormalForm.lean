@@ -1,4 +1,4 @@
-import MathlibExt.RealizationPoints
+import QOU.Transcendental.MathlibExt.RealizationPoints
 import Mathlib.Data.Finset.Sort
 
 /-!
@@ -29,7 +29,6 @@ theorem push_comp (θ : ⦋m⦌ ⟶ ⦋n⦌) (η : ⦋l⦌ ⟶ ⦋m⦌) (t : sim
 theorem push_apply (θ : ⦋m⦌ ⟶ ⦋n⦌) (t : simplex.{u} m)
     (i : Fin (n + 1)) : (push θ t).down.1 i =
       ∑ j ∈ Finset.univ.filter (fun j : Fin (m + 1) => θ.toOrderHom j = i), t.down.1 j := by
-  classical
   refine (SimplexCategory.coe_toTopMap θ t.down i).trans ?_
   refine Finset.sum_congr ?_ fun _ _ => rfl
   ext j
@@ -38,13 +37,11 @@ theorem push_apply (θ : ⦋m⦌ ⟶ ⦋n⦌) (t : simplex.{u} m)
 
 theorem push_ne_zero_iff (θ : ⦋m⦌ ⟶ ⦋n⦌) (t : simplex.{u} m) (i : Fin (n + 1)) :
     (push θ t).down.1 i ≠ 0 ↔ ∃ j : Fin (m + 1), θ.toOrderHom j = i ∧ t.down.1 j ≠ 0 := by
-  classical
   rw [push_apply, Ne, Finset.sum_eq_zero_iff]
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_forall, exists_prop]
 
 theorem push_mono_apply (θ : ⦋m⦌ ⟶ ⦋n⦌) (h : Function.Injective θ.toOrderHom) (t : simplex.{u} m)
     (j : Fin (m + 1)) : (push θ t).down.1 (θ.toOrderHom j) = t.down.1 j := by
-  classical
   rw [push_apply, Finset.sum_eq_single j]
   · intro b hb hbj
     exact absurd (h (Finset.mem_filter.mp hb).2) hbj
@@ -62,7 +59,6 @@ theorem Interior.push {t : simplex.{u} m} (ht : Interior t) (θ : ⦋m⦌ ⟶ �
 /-- Every point of the simplex lies in the interior of a face. -/
 theorem exists_face (t : simplex.{u} n) : ∃ (m : ℕ) (θ : ⦋m⦌ ⟶ ⦋n⦌) (s : simplex.{u} m),
     Function.Injective θ.toOrderHom ∧ Interior s ∧ push θ s = t := by
-  classical
   let S : Finset (Fin (n + 1)) := Finset.univ.filter fun i => t.down.1 i ≠ 0
   have sum : ∑ i ∈ S, t.down.1 i = 1 := by
     refine Eq.trans ?_ t.down.2
@@ -95,7 +91,6 @@ theorem face_unique {m₁ m₂ : ℕ} (θ₁ : ⦋m₁⦌ ⟶ ⦋n⦌) (θ₂ : 
     (s₂ : simplex.{u} m₂) (h₁ : Function.Injective θ₁.toOrderHom)
     (h₂ : Function.Injective θ₂.toOrderHom) (i₁ : Interior s₁) (i₂ : Interior s₂)
     (h : push θ₁ s₁ = push θ₂ s₂) : ∃ e : m₁ = m₂, by subst e; exact θ₁ = θ₂ ∧ s₁ = s₂ := by
-  classical
   have r (i : Fin (n + 1)) : (∃ j : Fin (m₁ + 1), θ₁.toOrderHom j = i) ↔
       ∃ j : Fin (m₂ + 1), θ₂.toOrderHom j = i := by
     have a := push_ne_zero_iff θ₁ s₁ i

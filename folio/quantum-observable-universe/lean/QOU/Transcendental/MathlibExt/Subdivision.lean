@@ -183,7 +183,6 @@ theorem comb_vertices (t : simplex.{u} n) : comb t (vertices n) = t := by
 
 theorem comb_toTopMap (θ : ⦋l⦌ ⟶ ⦋m⦌) (t : simplex.{u} l) (v : Fin (m + 1) → simplex.{u} n) :
     comb ⟨SimplexCategory.toTopMap θ t.down⟩ v = comb t (v ∘ θ.toOrderHom) := by
-  classical
   refine hom_ext_coord fun i => ?_
   rw [comb_apply, comb_apply]
   simp only [SimplexCategory.coe_toTopMap, Finset.sum_mul]

@@ -44,7 +44,6 @@ theorem param_map {m m' : SimplexCategoryᵒᵖ} (θ : m ⟶ m') (a : (Δ[1] : S
 
 theorem param_const (e : Fin 2) (m : SimplexCategoryᵒᵖ) (p : m.unop.toTopObj) :
     param (SSet.stdSimplex.const 1 e m : (Δ[1] : SSet.{u}).obj m) p = if e = 0 then 1 else 0 := by
-  classical
   refine Subtype.ext ?_
   change ((SimplexCategory.toTopMap _ p 0 : NNReal) : ℝ) = _
   rw [SimplexCategory.coe_toTopMap]
