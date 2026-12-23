@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.SimplexGluing.Space
+import QOU.Transcendental.SimplexGluing.Space
 import Mathlib.Topology.Separation.Hausdorff
 
 /-!

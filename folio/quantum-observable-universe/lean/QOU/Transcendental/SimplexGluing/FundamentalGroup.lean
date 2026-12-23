@@ -1,7 +1,7 @@
-import QOU.Transcendental.MathlibExt.SimplexGluing.Hausdorff
-import QOU.Transcendental.MathlibExt.SimplexGluing.PathGeneration
-import QOU.Transcendental.MathlibExt.SimplexGluing.Segments
-import QOU.Transcendental.MathlibExt.SimplexGluing.Transport
+import QOU.Transcendental.SimplexGluing.Hausdorff
+import QOU.Transcendental.SimplexGluing.PathGeneration
+import QOU.Transcendental.SimplexGluing.Segments
+import QOU.Transcendental.SimplexGluing.Transport
 import QOU.MathlibExt.PathClass.PathClassMapEq
 import QOU.Core.GroupoidLoops
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup

@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.SimplexGluing.Covering
+import QOU.Transcendental.SimplexGluing.Covering
 import QOU.MathlibExt.PathClass.PathClassEqIff
 import Mathlib.Topology.Homotopy.Lifting
 

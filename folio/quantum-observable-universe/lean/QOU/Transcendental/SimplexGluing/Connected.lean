@@ -1,11 +1,11 @@
-import QOU.Transcendental.MathlibExt.SimplexGluing.Hausdorff
-import QOU.Transcendental.MathlibExt.SimplexGluing.Segments
+import QOU.Transcendental.SimplexGluing.Hausdorff
+import QOU.Transcendental.SimplexGluing.Segments
 
 /-!
 # SimplexGluing: a connected gluing has a path connected space
 
-* `Glue.pathConnectedSpace`: if any two simplices are joined by a chain of glued faces, the glued space is
-  path connected.
+* `Glue.pathConnectedSpace`: if any two simplices are joined by a chain of glued faces, the glued space,
+  with every simplex mapping into it continuously, is path connected.
 
 Archimedean step: T3 `Glue.pathConnectedSpace`
 -/
@@ -23,7 +23,7 @@ variable {T V : Type*} [Fintype V] [DecidableEq V] {c : ℕ} {G : Glue T V}
 /-- **A connected gluing has a path connected space.** -/
 theorem pathConnectedSpace (hc : 1 ≤ c) (hV : c < Fintype.card V) (t₀ : T)
     (h : ∀ t, Relation.EqvGen (fun t t' => ∃ k ρ, G t k t' ρ) t₀ t) :
-    PathConnectedSpace (Space G ℝ c) := by
+    (∀ t, Continuous (pt G t : Point V ℝ c → Space G ℝ c)) ∧ PathConnectedSpace (Space G ℝ c) := by
   have hpt : ∀ t, Continuous (pt G t : Point V ℝ c → Space G ℝ c) := t2Space.2
   let B : Centres V ℝ c := centres hc hV.le
   have hin : ∀ t (p q : Point V ℝ c), Joined (pt G t p) (pt G t q) := fun t p q => by
@@ -48,7 +48,7 @@ theorem pathConnectedSpace (hc : 1 ≤ c) (hV : c < Fintype.card V) (t₀ : T)
     | refl t => exact hin t
     | symm _ _ _ ih => exact fun p q => (ih q p).symm
     | trans _ _ _ _ _ ih ih' => exact fun p q => (ih p (B.m Finset.univ)).trans (ih' _ q)
-  refine ⟨⟨pt G t₀ (B.m Finset.univ)⟩, ?_⟩
+  refine ⟨hpt, ⟨pt G t₀ (B.m Finset.univ)⟩, ?_⟩
   rintro ⟨⟨t, p⟩⟩ ⟨⟨t', q⟩⟩
   exact hall t t' (((h t).symm _ _).trans _ _ _ (h t')) p q
 

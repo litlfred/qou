@@ -1,5 +1,5 @@
-import QOU.Transcendental.MathlibExt.SimplexGluing.Connected
-import QOU.Transcendental.MathlibExt.SimplexGluing.FundamentalGroup
+import QOU.Transcendental.SimplexGluing.Connected
+import QOU.Transcendental.SimplexGluing.FundamentalGroup
 import QOU.Core.TwoBridgeSpaceGlue
 
 /-!
@@ -8,8 +8,9 @@ import QOU.Core.TwoBridgeSpaceGlue
 Let `X` be the space glued from the tetrahedra of the collapsed triangulation of a 2-bridge word, with
 the vertices removed.
 
-* `Word.fundamentalGroup_equiv_dehnGroup`: `X` is a path connected Hausdorff space and its fundamental
-  group is isomorphic to the group of the diagram in Dehn's presentation.
+* `Word.fundamentalGroup_equiv_dehnGroup`: the tetrahedra map continuously to `X`, `X` is a path connected
+  Hausdorff space, and its fundamental group is isomorphic to the group of the diagram in Dehn's
+  presentation.
 
 Both groups carry the universal flat cocycle on the triangulation (`Word.exists_universal`,
 `Glue.exists_universal_cocycle`), so they are isomorphic. That `X` is homeomorphic to the complement of
@@ -31,15 +32,16 @@ variable {n : ℕ} {w : Word n} {one p : Fin (n + 1)}
 /-- **The fundamental group of the glued tetrahedra is the knot group.** -/
 theorem fundamentalGroup_equiv_dehnGroup [∀ x a b, Decidable (w.diagram.CrushedEdge cut x a b)]
     (h : w.Mixed one p) :
-    T2Space (Space w.tetGlue ℝ 2) ∧ PathConnectedSpace (Space w.tetGlue ℝ 2) ∧
+    (∀ t, Continuous (pt w.tetGlue t : Point (Fin 4) ℝ 2 → Space w.tetGlue ℝ 2)) ∧
+      T2Space (Space w.tetGlue ℝ 2) ∧ PathConnectedSpace (Space w.tetGlue ℝ 2) ∧
       ∀ b : Space w.tetGlue ℝ 2, Nonempty
         (FundamentalGroup (Space w.tetGlue ℝ 2) b ≃* w.diagram.DehnGroup (w.O one)) := by
   have hS : ¬ w.Removed (w.S one) :=
     (isTet_iff h _).1 (.inr (.inl ⟨one, le_rfl, h.one_lt, rfl⟩))
   let t₀ : {x : Fin (n + 1) × Fin 4 // ¬ w.Removed x} := ⟨w.S one, hS⟩
-  have hconn : PathConnectedSpace (Space w.tetGlue ℝ 2) :=
+  obtain ⟨hpt, hconn⟩ : _ ∧ PathConnectedSpace (Space w.tetGlue ℝ 2) :=
     pathConnectedSpace (by norm_num) (by simp) t₀ fun t => eqvGen_linked h hS t
-  refine ⟨t2Space.1, hconn, fun b' => ?_⟩
+  refine ⟨hpt, t2Space.1, hconn, fun b' => ?_⟩
   obtain ⟨b, κ, ⟨κpot, hκpot⟩, hκ⟩ := exists_universal_cocycle (G := w.tetGlue) (c := 2) (by norm_num)
     (by simp) (fun t k t' t'' σ τ h1 h2 => tetGlue_unique h t k t' t'' σ τ h1 h2) t₀
   obtain ⟨c, hc, -⟩ := exists_universal.{_, 0} h

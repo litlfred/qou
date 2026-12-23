@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.SimplexGluing.Covering
+import QOU.Transcendental.SimplexGluing.Covering
 import QOU.Core.TwoBridgeSpaceGlue
 
 /-!

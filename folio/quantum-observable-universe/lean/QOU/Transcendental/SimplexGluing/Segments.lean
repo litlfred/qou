@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.SimplexGluing.Space
+import QOU.Transcendental.SimplexGluing.Space
 import QOU.Core.SimplexGluingCone
 import QOU.Core.SimplexGluingHolonomy
 import Mathlib.Topology.Homotopy.Contractible
