@@ -33,20 +33,21 @@ theorem exists_folded_end {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ ×
     (hglue : ∀ s d s' d', EndTile s d → EndTile s' d' → EndGlue (s, d) (s', d') → G s d = G s' d')
     (hinj : ∀ s d s' d', EndTile s d → EndTile s' d' → G s d = G s' d' →
       (s, d) = (s', d') ∨ EndGlue (s, d) (s', d') ∨ EndGlue (s', d') (s, d)) {r₀ : Z → Z → Prop}
-    (hr₀ : ∀ z z', r₀ z z' ↔ ∃ s d, EndTile s d ∧ G s d = z ∧ G (s + 2) d = z') (r₁ : Z → Z → Prop) :
-    ∃ (f : Z ≃ {c : AddCircle (1 : ℝ) × ℝ // (-1 < c.2 ∧ c.2 < 1) ∧
-        c ≠ (((9 / 32 : ℝ) : AddCircle (1 : ℝ)), 9 / 32) ∧ c ≠ (((-(1 / 16) : ℝ) : AddCircle (1 : ℝ)), -(1 / 16))})
-      (e : Folded (fun _ => (1 : ℝ)) r₀ r₁ ≃
+    (hr₀ : ∀ z z', r₀ z z' ↔ ∃ s d, EndTile s d ∧ G s d = z ∧ G (s + 2) d = z') :
+    ∃ f : Z ≃ {c : AddCircle (1 : ℝ) × ℝ // (-1 < c.2 ∧ c.2 < 1) ∧
+        c ≠ (((9 / 32 : ℝ) : AddCircle (1 : ℝ)), 9 / 32) ∧ c ≠ (((-(1 / 16) : ℝ) : AddCircle (1 : ℝ)), -(1 / 16))}, Continuous f ∧ Continuous f.symm ∧ ∀ r₁ : Z → Z → Prop,
+      ∃ e : Folded (fun _ => (1 : ℝ)) r₀ r₁ ≃
         Quot fun x y : {x : (AddCircle (1 : ℝ) × ℝ) × ℝ // (0 ≤ x.2 ∧ x.2 ≤ 1) ∧ (-1 < x.1.2 ∧ x.1.2 < 1) ∧
             x.1 ≠ (((9 * x.2 / 32 : ℝ) : AddCircle (1 : ℝ)), 9 * x.2 / 32) ∧
             x.1 ≠ (((-(x.2 / 16) : ℝ) : AddCircle (1 : ℝ)), -(x.2 / 16))} =>
           (y.1.1 = (x.1.1.1, -x.1.1.2) ∧ x.1.2 = 0 ∧ y.1.2 = 0) ∨
-          ((∃ z z', r₁ z z' ∧ x.1.1 = (f z).1 ∧ y.1.1 = (f z').1) ∧ x.1.2 = 1 ∧ y.1.2 = 1)),
-      Continuous f ∧ Continuous f.symm ∧ Continuous e ∧ Continuous e.symm ∧
-        ∀ z h h', e (Quot.mk _ ⟨(z, 1), h⟩) = Quot.mk _ ⟨((f z).1, 1), h'⟩ := by
+          ((∃ c c', r₁ (f.symm c) (f.symm c') ∧ x.1.1 = c.1 ∧ y.1.1 = c'.1) ∧ x.1.2 = 1 ∧ y.1.2 = 1),
+        Continuous e ∧ Continuous e.symm ∧
+          ∀ z h h', e (Quot.mk _ ⟨(z, 1), h⟩) = Quot.mk _ ⟨((f z).1, 1), h'⟩ := by
   obtain ⟨T, f, g, T1, T3, T0, T2, cf, cf', cg, cg', g2, gtop, gbot⟩ := exists_end_surface cG hG hcov hglue hinj
   obtain ⟨κ, C, k, hκ, hC, hCc, hCκ, kC, kκ, hr, hr', arcs, even, odd⟩ :=
     exists_end_band cG hG hcov hglue hinj T1 T3 T0 T2
+  refine ⟨f, cf, cf', fun r₁ => ?_⟩
   have cδ : Continuous fun j : {m : ℝ // 0 < m ∧ m < 2} => |j.1 - 1| :=
     continuous_abs.comp (continuous_subtype_val.sub continuous_const)
   obtain ⟨e₁, ce, ce', etop⟩ := exists_zip_band cδ (fun j => ⟨abs_nonneg _, abs_le.2 ⟨by linarith [j.2.1],
@@ -111,7 +112,7 @@ theorem exists_folded_end {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ ×
   let R := fun x y : X => ((∃ z z', r₀ z z' ∧ (∀ y, κ y = z → 1 ≤ |y.1.1|) ∧ (∀ y, κ y = z' → 1 ≤ |y.1.1|) ∧
     x.1.1 = k z ∧ y.1.1 = k z') ∧ x.1.2 = 0 ∧ y.1.2 = 0) ∨ (r₁ x.1.1 y.1.1 ∧ x.1.2 = 1 ∧ y.1.2 = 1)
   let R' := fun x y : N => (y.1.1 = (x.1.1.1, -x.1.1.2) ∧ x.1.2 = 0 ∧ y.1.2 = 0) ∨
-    ((∃ z z', r₁ z z' ∧ x.1.1 = (f z).1 ∧ y.1.1 = (f z').1) ∧ x.1.2 = 1 ∧ y.1.2 = 1)
+    ((∃ c c', r₁ (f.symm c) (f.symm c') ∧ x.1.1 = c.1 ∧ y.1.1 = c'.1) ∧ x.1.2 = 1 ∧ y.1.2 = 1)
   -- The folding goes to the reflection.
   have fwd : ∀ x y : X, R x y → Quot.mk R' (g' x) = Quot.mk R' (g' y) := by
     rintro ⟨⟨x, l⟩, hx⟩ ⟨⟨y, l'⟩, hy⟩ (⟨⟨z, z', h, o, o', e1, e2⟩, h1, h2⟩ | ⟨h, h1, h2⟩)
@@ -165,7 +166,8 @@ theorem exists_folded_end {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ ×
       · exact (Quot.sound (p13 (t13.2 hd) hy hx)).symm
     · dsimp only at h h1 h2
       subst h1 h2
-      exact Quot.sound (.inr ⟨⟨x, y, h, gtop _ rfl, gtop _ rfl⟩, g'2 _, g'2 _⟩)
+      exact Quot.sound (.inr ⟨⟨f x, f y, by rw [f.symm_apply_apply, f.symm_apply_apply]; exact h, gtop _ rfl, gtop _ rfl⟩,
+        g'2 _, g'2 _⟩)
   -- The reflection comes from the folding.
   have bwd : ∀ x y : X, R' (g' x) (g' y) → Quot.mk R x = Quot.mk R y := by
     rintro ⟨⟨x, l⟩, hx⟩ ⟨⟨y, l'⟩, hy⟩ (⟨h, h1, h2⟩ | ⟨⟨z, z', h, e1, e2⟩, h1, h2⟩)
@@ -202,8 +204,8 @@ theorem exists_folded_end {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ ×
     · rw [g'2] at h1 h2
       dsimp only at h1 h2
       subst h1 h2
-      have x1 : x = z := f.injective (Subtype.ext ((gtop _ rfl).symm.trans e1))
-      have y1 : y = z' := f.injective (Subtype.ext ((gtop _ rfl).symm.trans e2))
+      have x1 : x = f.symm z := f.eq_symm_apply.2 (Subtype.ext ((gtop _ rfl).symm.trans e1))
+      have y1 : y = f.symm z' := f.eq_symm_apply.2 (Subtype.ext ((gtop _ rfl).symm.trans e2))
       exact Quot.sound (.inr ⟨by dsimp only; rw [x1, y1]; exact h, rfl, rfl⟩)
   let e₂ : Quot R ≃ Quot R' :=
     ⟨Quot.lift (fun x => Quot.mk R' (g' x)) fwd, Quot.lift (fun x => Quot.mk R (g'.symm x)) fun x y h =>
@@ -212,7 +214,7 @@ theorem exists_folded_end {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ ×
       by rintro ⟨x⟩; exact congrArg (Quot.mk R') (g'.apply_symm_apply x)⟩
   have ce₂ : Continuous e₂ := continuous_quot_lift _ (continuous_quot_mk.comp cg₁)
   have ce₂' : Continuous e₂.symm := continuous_quot_lift _ (continuous_quot_mk.comp cg₁')
-  refine ⟨f, e₁.trans e₂, cf, cf', ce₂.comp ce, ce'.comp ce₂', fun z h h' => ?_⟩
+  refine ⟨e₁.trans e₂, ce₂.comp ce, ce'.comp ce₂', fun z h h' => ?_⟩
   have hz : ((0 : ℝ) ≤ 1 ∧ (1 : ℝ) ≤ 1) ∧ ((1 : ℝ) = 0 → ∀ y, κ y = z → |y.1.2.1 - 1| ≠ 0) :=
     ⟨h, fun e => absurd e one_ne_zero⟩
   change e₂ (e₁ (Quot.mk _ ⟨(z, 1), h⟩)) = _

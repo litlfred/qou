@@ -1911,6 +1911,7 @@ import QOU.Core.RowRespects
 import QOU.Core.RowEdges
 import QOU.Core.Band
 import QOU.Core.EndStrip
+import QOU.Core.EndTable
 import QOU.Core.EndTiles
 import QOU.Core.FoldedProduct
 import QOU.Transcendental.SimplexGluing.Space
@@ -1948,6 +1949,7 @@ import QOU.Transcendental.SimplexGluing.OpenPair
 import QOU.Transcendental.SimplexGluing.OpenFixed
 import QOU.Transcendental.SimplexGluing.OpenEnd
 import QOU.Transcendental.SimplexGluing.RowThick
+import QOU.Transcendental.SimplexGluing.WordEnds
 import QOU.Transcendental.SimplexGluing.WordThick
 import QOU.Transcendental.SimplexGluing.BandMap
 import QOU.Transcendental.SimplexGluing.ClosedPieces
@@ -1959,9 +1961,11 @@ import QOU.Transcendental.SimplexGluing.EndTiling
 import QOU.Transcendental.SimplexGluing.ConeChart
 import QOU.Transcendental.SimplexGluing.CylinderChart
 import QOU.Transcendental.SimplexGluing.EndFold
+import QOU.Transcendental.SimplexGluing.EndRects
 import QOU.Transcendental.SimplexGluing.EndSurface
 import QOU.Transcendental.SimplexGluing.PasteMap
 import QOU.Transcendental.SimplexGluing.Paste
+import QOU.Transcendental.SimplexGluing.EndBall
 import QOU.Transcendental.SimplexGluing.EndBand
 import QOU.Transcendental.SimplexGluing.EndCylinder
 import QOU.Transcendental.SimplexGluing.SigmaPieces
