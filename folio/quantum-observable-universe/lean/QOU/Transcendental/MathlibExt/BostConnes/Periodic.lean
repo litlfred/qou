@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Complex.Order
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Ring.Periodic
+import MathlibExt.BostConnes.PeriodicFunctions
 
 /-!
 # Periodic functions on the integers, and their states
@@ -22,70 +22,26 @@ namespace BostConnes
 open scoped ComplexOrder
 
 /-- The periodic functions `ℤ → ℂ`. -/
-def Per : Subalgebra ℂ (ℤ → ℂ) where
-  carrier := {h | ∃ N : ℕ, 0 < N ∧ Function.Periodic h (N : ℤ)}
-  mul_mem' := by
-    rintro f g ⟨N, hN, hf⟩ ⟨M, hM, hg⟩
-    refine ⟨N * M, Nat.mul_pos hN hM, fun x => ?_⟩
-    have h1 : f (x + (M : ℤ) * N) = f x := hf.int_mul M x
-    have h2 : g (x + (N : ℤ) * M) = g x := hg.int_mul N x
-    simp only [Pi.mul_apply, Nat.cast_mul]
-    rw [mul_comm (N : ℤ), h1, mul_comm (M : ℤ), h2]
-  add_mem' := by
-    rintro f g ⟨N, hN, hf⟩ ⟨M, hM, hg⟩
-    refine ⟨N * M, Nat.mul_pos hN hM, fun x => ?_⟩
-    have h1 : f (x + (M : ℤ) * N) = f x := hf.int_mul M x
-    have h2 : g (x + (N : ℤ) * M) = g x := hg.int_mul N x
-    simp only [Pi.add_apply, Nat.cast_mul]
-    rw [mul_comm (N : ℤ), h1, mul_comm (M : ℤ), h2]
-  algebraMap_mem' c := ⟨1, one_pos, fun _ => rfl⟩
+abbrev Per : Type := PerR ℂ
 
 namespace Per
 
-instance : CoeFun Per fun _ => ℤ → ℂ := ⟨Subtype.val⟩
+export PerR (ext' add_apply sub_apply neg_apply mul_apply smul_apply one_apply zero_apply ev_apply sum_apply
+  prod_apply comp comp_apply ofResidue ofResidue_apply exists_eq_ofResidue shift_apply shift_mul_apply
+  shift_of_not_dvd dil_apply ind_apply ind_mul mult_apply cop_apply dil_cop smul_mul_eq)
 
-@[ext] theorem ext' {h k : Per} (H : ∀ x, h x = k x) : h = k := Subtype.ext (funext H)
+/-- `PerR.ev`, `PerR.shift`, `PerR.dil`, `PerR.ind`, `PerR.mult` and `PerR.cop` over `ℂ`. -/
+abbrev ev (x : ℤ) : Per →ₐ[ℂ] ℂ := PerR.ev ℂ x
+@[inherit_doc ev] noncomputable abbrev shift (n : ℕ) (hn : 0 < n) : Per →ₗ[ℂ] Per := PerR.shift ℂ n hn
+@[inherit_doc ev] abbrev dil (n : ℕ) : Per →ₐ[ℂ] Per := PerR.dil ℂ n
+@[inherit_doc ev] noncomputable abbrev ind (n : ℕ) (hn : 0 < n) : Per := PerR.ind ℂ n hn
+@[inherit_doc ev] noncomputable abbrev mult (p : ℕ) : Per := PerR.mult ℂ p
+@[inherit_doc ev] noncomputable abbrev cop (S : Finset ℕ) : Per := PerR.cop ℂ S
 
-@[simp] theorem add_apply (h k : Per) (x : ℤ) : (h + k) x = h x + k x := rfl
-@[simp] theorem sub_apply (h k : Per) (x : ℤ) : (h - k) x = h x - k x := rfl
-@[simp] theorem neg_apply (h : Per) (x : ℤ) : (-h) x = -h x := rfl
-@[simp] theorem mul_apply (h k : Per) (x : ℤ) : (h * k) x = h x * k x := rfl
-@[simp] theorem smul_apply (c : ℂ) (h : Per) (x : ℤ) : (c • h) x = c * h x := rfl
-@[simp] theorem one_apply (x : ℤ) : (1 : Per) x = 1 := rfl
-@[simp] theorem zero_apply (x : ℤ) : (0 : Per) x = 0 := rfl
+@[simp] theorem cop_empty : cop ∅ = 1 := PerR.cop_empty
 
-/-- Evaluation at an integer. -/
-def ev (x : ℤ) : Per →ₐ[ℂ] ℂ := (Pi.evalAlgHom ℂ (fun _ : ℤ => ℂ) x).comp Per.val
-
-@[simp] theorem ev_apply (x : ℤ) (h : Per) : ev x h = h x := rfl
-
-@[simp] theorem sum_apply {ι : Type*} (s : Finset ι) (f : ι → Per) (x : ℤ) :
-    (∑ i ∈ s, f i) x = ∑ i ∈ s, f i x := map_sum (ev x) f s
-
-@[simp] theorem prod_apply {ι : Type*} (s : Finset ι) (f : ι → Per) (x : ℤ) :
-    (∏ i ∈ s, f i) x = ∏ i ∈ s, f i x := map_prod (ev x) f s
-
-/-- A function of a periodic function. -/
-def comp (g : ℂ → ℂ) (h : Per) : Per :=
-  ⟨fun x => g (h x), by obtain ⟨N, hN, H⟩ := h.2; exact ⟨N, hN, fun x => congrArg g (H x)⟩⟩
-
-@[simp] theorem comp_apply (g : ℂ → ℂ) (h : Per) (x : ℤ) : comp g h x = g (h x) := rfl
-
-/-- A function of the residue modulo `N`. -/
-def ofResidue (N : ℕ) (hN : 0 < N) (g : ZMod N → ℂ) : Per :=
-  ⟨fun x => g x, N, hN, fun x => by simp⟩
-
-@[simp] theorem ofResidue_apply (N : ℕ) (hN : 0 < N) (g : ZMod N → ℂ) (x : ℤ) :
-    ofResidue N hN g x = g x := rfl
-
-/-- Every periodic function is a function of a residue. -/
-theorem exists_eq_ofResidue (h : Per) : ∃ (N : ℕ) (hN : 0 < N) (g : ZMod N → ℂ),
-    h = ofResidue N hN g := by
-  obtain ⟨N, hN, H⟩ := h.2
-  haveI : NeZero N := ⟨hN.ne'⟩
-  refine ⟨N, hN, fun z => h (z.val : ℤ), ext' fun x => ?_⟩
-  rw [ofResidue_apply, ZMod.val_intCast, Int.emod_def, mul_comm]
-  exact (H.sub_int_mul_eq (x / N)).symm
+theorem cop_insert {S : Finset ℕ} {p : ℕ} (hp : p ∉ S) : cop (insert p S) = (1 - mult p) * cop S :=
+  PerR.cop_insert hp
 
 /-- A periodic function is bounded. -/
 theorem exists_bound (h : Per) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x, ‖h x‖ ≤ C := by
@@ -93,67 +49,6 @@ theorem exists_bound (h : Per) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x, ‖h x‖ ≤ C
   haveI : NeZero N := ⟨hN.ne'⟩
   exact ⟨∑ z, ‖g z‖, Finset.sum_nonneg fun _ _ => norm_nonneg _, fun x =>
     Finset.single_le_sum (f := fun z => ‖g z‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ _)⟩
-
-/-- `shift n h` is `h (x / n)` on the multiples of `n` and `0` elsewhere: `μ_n h μ_n*`. -/
-noncomputable def shift (n : ℕ) (hn : 0 < n) : Per →ₗ[ℂ] Per where
-  toFun h := ⟨fun x => if (n : ℤ) ∣ x then h (x / n) else 0, by
-    obtain ⟨N, hN, H⟩ := h.2
-    refine ⟨n * N, Nat.mul_pos hn hN, fun x => ?_⟩
-    have hn' : (n : ℤ) ≠ 0 := by exact_mod_cast hn.ne'
-    have : (n : ℤ) ∣ x + (n * N : ℕ) ↔ (n : ℤ) ∣ x := by
-      rw [Nat.cast_mul]; exact (dvd_add_left (dvd_mul_right _ _))
-    simp only [this]
-    split_ifs with hx
-    · obtain ⟨y, rfl⟩ := hx
-      rw [Nat.cast_mul, ← mul_add, Int.mul_ediv_cancel_left _ hn', Int.mul_ediv_cancel_left _ hn', H]
-    · rfl⟩
-  map_add' h k := ext' fun x => by
-    show (if (n : ℤ) ∣ x then (h + k) (x / n) else 0) =
-      (if (n : ℤ) ∣ x then h (x / n) else 0) + (if (n : ℤ) ∣ x then k (x / n) else 0)
-    split_ifs <;> simp
-  map_smul' c h := ext' fun x => by
-    show (if (n : ℤ) ∣ x then (c • h) (x / n) else 0) =
-      c * (if (n : ℤ) ∣ x then h (x / n) else 0)
-    split_ifs <;> simp
-
-theorem shift_apply {n : ℕ} (hn : 0 < n) (h : Per) (x : ℤ) :
-    shift n hn h x = if (n : ℤ) ∣ x then h (x / n) else 0 := rfl
-
-theorem shift_mul_apply {n : ℕ} (hn : 0 < n) (h : Per) (y : ℤ) : shift n hn h (n * y) = h y := by
-  rw [shift_apply, if_pos (dvd_mul_right _ _),
-    Int.mul_ediv_cancel_left _ (by exact_mod_cast hn.ne')]
-
-theorem shift_of_not_dvd {n : ℕ} (hn : 0 < n) (h : Per) {x : ℤ} (hx : ¬ (n : ℤ) ∣ x) :
-    shift n hn h x = 0 := if_neg hx
-
-/-- `h (n x)`: this is `μ_n* h μ_n`. -/
-def dil (n : ℕ) : Per →ₐ[ℂ] Per where
-  toFun h := ⟨fun x => h (n * x), by
-    obtain ⟨N, hN, H⟩ := h.2
-    refine ⟨N, hN, fun x => ?_⟩
-    have := H.int_mul n (n * x)
-    simpa only [mul_add] using this⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-  commutes' _ := rfl
-
-@[simp] theorem dil_apply (n : ℕ) (h : Per) (x : ℤ) : dil n h x = h (n * x) := rfl
-
-/-- The indicator of the multiples of `n`. -/
-noncomputable def ind (n : ℕ) (hn : 0 < n) : Per := shift n hn 1
-
-theorem ind_apply {n : ℕ} (hn : 0 < n) (x : ℤ) : ind n hn x = if (n : ℤ) ∣ x then 1 else 0 := rfl
-
-/-- `1_{n | x} h(x) = 1_{n | x} k(x / n)`, `k(y) = h(n y)`. -/
-theorem ind_mul {n : ℕ} (hn : 0 < n) (h : Per) : ind n hn * h = shift n hn (dil n h) := by
-  ext x
-  rw [mul_apply, ind_apply]
-  by_cases hx : (n : ℤ) ∣ x
-  · obtain ⟨y, rfl⟩ := hx
-    rw [shift_mul_apply, if_pos (dvd_mul_right _ _), one_mul, dil_apply]
-  · rw [shift_of_not_dvd hn _ hx, if_neg hx, zero_mul]
 
 end Per
 

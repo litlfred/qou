@@ -7,143 +7,6 @@
     "path": "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete"
   },
   "criteria": {
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
-        "reviewed_at": "2026-07-08T00:54:12.000Z",
-        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "7a3f1d79d0b5",
-          "ts": "805f33892b54",
-          "lean": "cedf7819b8d4",
-          "lean_statement": "14f73ba2fdb4"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T21:27:33.693Z",
-        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "severity": "major",
-        "evidence": "knot-eigenbasis-complete.lean:379 knot_eigenbasis_complete obtains its conclusion from kec.decomp.complete and kec.summands_detected, which are fields of the hypothesis KnotEigenbasisData (self-assuming projection). Semisimplicity, Alexander surjectivity and the spanning of the direct limit are assumed, not proved."
-      },
-      {
-        "field_hash": {
-          "md": "408eddc51c2f",
-          "ts": "802b411b60aa",
-          "lean": "cedf7819b8d4",
-          "lean_statement": "14f73ba2fdb4"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T22:57:23.587Z",
-        "reviewed_sha": "f84776ece33e7b2ccfa5cfa386fc4c0238ec4a2d",
-        "severity": "major",
-        "evidence": "Re-review after 83d5ee4bf. knot-eigenbasis-complete.lean:382 (unchanged) obtains the result from kec.decomp.complete and other KnotEigenbasisData fields: the structure carries the conclusion and the theorem projects it (self-assuming). The new TL-quotient and nonzero-inclusion content of the statement is not encoded."
-      },
-      {
-        "field_hash": {
-          "md": "c2933aedfbbf",
-          "ts": "3c8b42b476a7",
-          "lean": "cedf7819b8d4",
-          "lean_statement": "14f73ba2fdb4"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T23:30:07.134Z",
-        "reviewed_sha": "c87aa9c757e841db81341bde59da76b34fd2ece6",
-        "severity": "major",
-        "evidence": "Re-review after #8075 (summands now labelled by partitions; knot-type reading moved to a remark). knot-eigenbasis-complete.lean:382 is unchanged and still projects KnotEigenbasisData fields (decomp.complete etc.), so the conclusion is assumed rather than derived."
-      },
-      {
-        "field_hash": {
-          "md": "09230a25f3eb",
-          "ts": "d1caff1ad3ab",
-          "lean": "db5fee60613e",
-          "lean_statement": "08dc3fa71ec3"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T23:52:08.607Z",
-        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
-        "evidence": "QOU.Braiding.knot_eigenbasis_complete (braids-and-knots/knot-eigenbasis-complete.lean:353) takes 'kec : KnotEigenbasisData q qi n' whose fields are the conclusions: SchurWeylDecomposition.complete ': forall v : tensorPower, exists mu ... summand_embed mu h w s = v' (tensorPower, V_irrep, S_irrep are arbitrary Type* fields, not V^{\\otimes n} or Hecke modules), AlexanderSurjectivity.surjective over arbitrary Link/Braid types, and 'summands_detected : forall mu in decomp.partitions, exists beta, trBlock mu (braid_rep beta) != 0'. The theorem just composes complete with summands_detected. Semisimplicity, q-Schur-Weyl / TL factorisation, the two-row restriction, Alexander's theorem, nonvanishing of y_lambda and the direct-limit spanning (items 1-3) are all assumed, not proved. Hypotheses assume the conclusion: vacuous. (two_strand_decomposition / two_strand_blocks_detected at n=2 over R are genuine but are a special case.)",
-        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
-      },
-      {
-        "field_hash": {
-          "md": "0e59d92a2f9e",
-          "ts": "6462c20ab232",
-          "lean": "8dd9ee73f38f",
-          "lean_statement": "08dc3fa71ec3"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:lane2-2026-12-22",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-22T18:43:10.342Z",
-        "reviewed_sha": "cc478eeb670e18967e1bc68e9dab81e7ed06931f",
-        "evidence": "Every clause of the statement is a clause of the lean.ref theorem; char 0, q not a root of unity in both."
-      },
-      {
-        "field_hash": {
-          "md": "8ef708aecb0e",
-          "ts": "6462c20ab232",
-          "lean": "8dd9ee73f38f",
-          "lean_statement": "08dc3fa71ec3"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:lane2-2026-12-22",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-22T20:27:06.736Z",
-        "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
-        "evidence": "Field of characteristic 0 named; Lean tensor_tower_decomposition has the same hypotheses and conclusion."
-      },
-      {
-        "field_hash": {
-          "md": "41632c80a3a6",
-          "ts": "efb56bed6c0b",
-          "lean": "6e515236c6a7",
-          "lean_statement": "08dc3fa71ec3"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:session",
-          "version": "v1"
-        },
-        "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
-        "notes": "Read against tensor_tower_complete: the ring half (matrix units, multiplicity spaces, vanishing for more than two rows by the sorted-word argument) and the field half (simplicity, commutant, spins) match the steps of the narrative."
-      }
-    ],
     "voice-branch-jargon": [
       {
         "result": "pass",
@@ -351,6 +214,110 @@
         "reviewed_at": "2026-07-07T14:26:55.335472Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Proof machinery matches the statement regime."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7a3f1d79d0b5",
+          "ts": "805f33892b54",
+          "lean": "cedf7819b8d4",
+          "lean_statement": "14f73ba2fdb4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:27:33.693Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "knot-eigenbasis-complete.lean:379 knot_eigenbasis_complete obtains its conclusion from kec.decomp.complete and kec.summands_detected, which are fields of the hypothesis KnotEigenbasisData (self-assuming projection). Semisimplicity, Alexander surjectivity and the spanning of the direct limit are assumed, not proved."
+      },
+      {
+        "field_hash": {
+          "md": "408eddc51c2f",
+          "ts": "802b411b60aa",
+          "lean": "cedf7819b8d4",
+          "lean_statement": "14f73ba2fdb4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:57:23.587Z",
+        "reviewed_sha": "f84776ece33e7b2ccfa5cfa386fc4c0238ec4a2d",
+        "severity": "major",
+        "evidence": "Re-review after 83d5ee4bf. knot-eigenbasis-complete.lean:382 (unchanged) obtains the result from kec.decomp.complete and other KnotEigenbasisData fields: the structure carries the conclusion and the theorem projects it (self-assuming). The new TL-quotient and nonzero-inclusion content of the statement is not encoded."
+      },
+      {
+        "field_hash": {
+          "md": "c2933aedfbbf",
+          "ts": "3c8b42b476a7",
+          "lean": "cedf7819b8d4",
+          "lean_statement": "14f73ba2fdb4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T23:30:07.134Z",
+        "reviewed_sha": "c87aa9c757e841db81341bde59da76b34fd2ece6",
+        "severity": "major",
+        "evidence": "Re-review after #8075 (summands now labelled by partitions; knot-type reading moved to a remark). knot-eigenbasis-complete.lean:382 is unchanged and still projects KnotEigenbasisData fields (decomp.complete etc.), so the conclusion is assumed rather than derived."
+      },
+      {
+        "field_hash": {
+          "md": "09230a25f3eb",
+          "ts": "d1caff1ad3ab",
+          "lean": "db5fee60613e",
+          "lean_statement": "08dc3fa71ec3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:08.607Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.Braiding.knot_eigenbasis_complete (braids-and-knots/knot-eigenbasis-complete.lean:353) takes 'kec : KnotEigenbasisData q qi n' whose fields are the conclusions: SchurWeylDecomposition.complete ': forall v : tensorPower, exists mu ... summand_embed mu h w s = v' (tensorPower, V_irrep, S_irrep are arbitrary Type* fields, not V^{\\otimes n} or Hecke modules), AlexanderSurjectivity.surjective over arbitrary Link/Braid types, and 'summands_detected : forall mu in decomp.partitions, exists beta, trBlock mu (braid_rep beta) != 0'. The theorem just composes complete with summands_detected. Semisimplicity, q-Schur-Weyl / TL factorisation, the two-row restriction, Alexander's theorem, nonvanishing of y_lambda and the direct-limit spanning (items 1-3) are all assumed, not proved. Hypotheses assume the conclusion: vacuous. (two_strand_decomposition / two_strand_blocks_detected at n=2 over R are genuine but are a special case.)",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "d752de933455",
+          "ts": "64e832ff18d3",
+          "lean": "be745fb1b39f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T14:59:44.000Z",
+        "reviewed_sha": "90f5ac42b8ee2bd29b99be91212a5b15c0e6347c",
+        "evidence": "Read statement, narrative proof and BraidKnotOctonion/TwoRowMultiplicity.lean, TensorTowerRing.lean, TemperleyLiebFaithfulRing.lean, TensorTowerComplete.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. TwoRow.tensor_tower_decomposition: commutative ring, q and q^(2k) - 1 units for 1 <= k <= max(n, 2). Item 1 repAll_bijective; item 2 heckeToTL_surjective, tlEquivCommutant, tlAct_heckeToTL, heckeToTL_sigma; item 3 exists_isotypic, mult_eq_bot, cupSpace; item 4 exists_weight_basis; item 5 exists_act_mult, mult_simple, mult_hom_eq_zero, seminormal_simple, seminormal_hom_eq_zero. Proof text follows range_E_cupTab, coord_mem, E_fVec_succ, isUnit_fVec, topProj_fVec, exists_coeff, tlAct_injective. The closing field paragraph is the case of ideals 0 and R (isSemisimpleRing_of_separated)."
       }
     ],
     "proof-rater-strategy-clarity": [

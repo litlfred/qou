@@ -20,8 +20,8 @@ irreducible summand.
 
 LaTeX label: `prop:knot-eigenbasis-complete`
 
-The proposition itself is proved, for every `n`, by `tensor_tower_complete` in
-`BraidKnotOctonion.TensorTowerDecompositionRing`. This file keeps the data bundle for the reading by
+The proposition itself is proved, for every `n`, over a commutative ring, by
+`TwoRow.tensor_tower_decomposition` in `BraidKnotOctonion.TensorTowerComplete`. This file keeps the data bundle for the reading by
 knot types and the case `n = 2` worked out by hand.
 
 ## 2026-09-03 — the detection claim bound `μ` and never used it

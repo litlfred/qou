@@ -2162,21 +2162,6 @@
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
    "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
   },
-  "MathlibExt/Cluster/QuantumSeedMaps.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-7qhxct (issue #17984, bean qou-fg385zqd)",
-   "reason": "Hand-reviewed 2026-12-23: the scalars are an arbitrary integral domain; the binder is DivisionRing for the noncommutative skew field of fractions of the quantum torus, which is the object of Fock-Goncharov Prop. 3.8. The seed maps go between these skew fields and invert 1 + q^k X_k, which is not a unit of the torus, so no ring statement carries the mutation."
-  },
-  "MathlibExt/Cluster/QuantumSeedStar.lean": {
-   "field-class": 3,
-   "pr": "branch claude/project-thread-7qhxct (issue #17984, bean qou-fg385zqd)",
-   "reason": "Hand-reviewed 2026-12-23: the scalars are an arbitrary integral domain; the binder is DivisionRing for the noncommutative skew field of fractions of the quantum torus, which is the object of Fock-Goncharov Prop. 3.8. The *-structure is the anti-automorphism of the skew field; the binders give the opposite skew field its structure and take a target skew field. The inverse of 1 + q^k X_k must be carried along."
-  },
-  "MathlibExt/Cluster/QuantumTorusField.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-7qhxct (issue #17984, bean qou-fg385zqd)",
-   "reason": "Hand-reviewed 2026-12-23: the scalars are an arbitrary integral domain; the binder is DivisionRing for the noncommutative skew field of fractions of the quantum torus, which is the object of Fock-Goncharov Prop. 3.8. The file builds the skew field by Ore localization and extends maps from the torus to it, which needs a target where nonzero elements are invertible."
-  },
   "BraidKnotOctonion/KohnoBCDCasimir.lean": {
    "field-class": 1,
    "pr": "branch claude/kohno-bcd-7rv0kw",
@@ -2776,11 +2761,6 @@
    "field-class": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23: one section has a field binder: the identity over the fraction field of the universal ring Z[t^±1, [k]^-1], where the seminormal characters are defined. The results of the file, char_parabolic and char_pair, are over a commutative ring and follow by base change."
-  },
-  "BraidKnotOctonion/TensorTowerDecompositionRing.lean": {
-   "field-class": 1,
-   "pr": "qou-aq30 second half",
-   "reason": "Hand-reviewed 2026-12-23: tensor_tower_split is over a commutative ring. The field binder is in the second half of tensor_tower_complete, which says that modules are simple, semisimple and pairwise non-isomorphic; simplicity is false over a ring with a proper nonzero ideal."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",

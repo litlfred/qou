@@ -507,6 +507,11 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the item is stated for units 4 and 3u of a commutative ring; the field of characteristic 0 is an example."
   },
+  "folio/quantum-observable-universe/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring. The remark needs a basis vector fixed by the reflection. Over a ring with 2 a unit the fixed submodule is only projective of rank one, and it need not be free, so the conjugacy is false in general."
+  },
   "folio/quantum-observable-universe/appendix-standard-model/sm-colour-homfly-level-three.md": {
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
@@ -538,14 +543,24 @@
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): items 1 and 2 are over a commutative ring. Item 3 says that modules are simple and pairwise non-isomorphic, which is false over a ring with a proper nonzero ideal."
   },
   "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete.md": {
-   "field_on_ring_algebra": 2,
+   "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
-   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the splitting is stated and proved over a commutative ring (tensor_tower_split). The field is kept only for irreducibility, semisimplicity and the commutant, and irreducibility is false over a ring with a proper nonzero ideal."
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): stated and proved over a commutative ring. One sentence translates the unit hypothesis to a field; the last sentence reads off irreducibility, which is false over a ring with a proper nonzero ideal and is replaced there by item 5."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-detection.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): stated and proved over a nonzero commutative ring; the sentence translates the unit hypothesis to a field."
   },
   "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-spanning.md": {
-   "field_on_ring_algebra": 3,
+   "field_on_ring_algebra": 2,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where q is not a root of unity and v_0 ≠ 0."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/q-casimir-normalisation.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring; the sentence says what the cited book proves."
   },
   "folio/quantum-observable-universe/braids-and-knots/why-b3.md": {
    "overbundled_qou_axiom": 1,
@@ -737,6 +752,11 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the word is the magnetic field, not a field of scalars."
   },
+  "folio/quantum-observable-universe/quantum-networks-and-entanglement/rank-two-fibre-jimbo-braiding.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement and proof are over a commutative ring; the sentence says what the cited book treats."
+  },
   "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-intro.md": {
    "overbundled_qou_axiom": 1,
    "pr": "qou-aq30 second half",
@@ -781,6 +801,11 @@
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are over a commutative ring; the sentence translates the trivial radical to a field, where a finite-dimensional pairing is then perfect."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): part 4 is over a commutative ring; one sentence translates its unit hypothesis to a field, and the remark compares it with the classification over a field."
   },
   "folio/quantum-observable-universe/quantum-observable-universes/quantum-volume-form.md": {
    "field_on_ring_algebra": 1,
