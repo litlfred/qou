@@ -63,8 +63,8 @@ noncomputable def liePoints : Cᵒᵖ ⥤ GrpCat.{w} where
   obj V := GrpCat.of (Multiplicative (HopfPoint.lie R A (𝒪.obj V)))
   map f := GrpCat.ofHom (AddMonoidHom.toMultiplicative
     { toFun := TangentGroup.lieMap (𝒪.map f).hom
-      map_zero' := Subtype.ext (LinearMap.ext fun a => map_zero (𝒪.map f).hom)
-      map_add' := fun v v' => Subtype.ext (LinearMap.ext fun a => map_add (𝒪.map f).hom _ _) })
+      map_zero' := TangentGroup.lie_ext fun _ => map_zero (𝒪.map f).hom
+      map_add' := fun v v' => TangentGroup.lie_ext fun _ => map_add (𝒪.map f).hom _ _ })
   map_id V := GrpCat.hom_ext <| MonoidHom.ext fun (x : Multiplicative (HopfPoint.lie R A (𝒪.obj V))) => by
     change Multiplicative.ofAdd (TangentGroup.lieMap (𝒪.map (𝟙 V)).hom x.toAdd) = x
     rw [𝒪.map_id]; rfl
@@ -138,11 +138,11 @@ noncomputable def LinearContraction.lie (K : LinearContraction 𝒪 U) :
   P T f := Multiplicative.ofAdd (TangentGroup.average
     (fun i => (𝒪.map (homOfLE (inf_le_left : T ⊓ U i ≤ T)).op).hom) (K.P T) (K.map_mul T)
       fun i => (f i).toAdd)
-  map_mul T f g := congrArg Multiplicative.ofAdd <| Subtype.ext <| LinearMap.ext fun a =>
+  map_mul T f g := congrArg Multiplicative.ofAdd <| TangentGroup.lie_ext fun a =>
     map_add (K.P T) (fun i => (f i).toAdd.1 a) fun i => (g i).toAdd.1 a
-  naturality φ f := congrArg Multiplicative.ofAdd <| Subtype.ext <| LinearMap.ext fun a =>
+  naturality φ f := congrArg Multiplicative.ofAdd <| TangentGroup.lie_ext fun a =>
     K.naturality φ fun i => (f i).toAdd.1 a
-  restrict T v := congrArg Multiplicative.ofAdd <| Subtype.ext <| LinearMap.ext fun a =>
+  restrict T v := congrArg Multiplicative.ofAdd <| TangentGroup.lie_ext fun a =>
     K.restrict T (v.toAdd.1 a)
 
 theorem LinearContraction.lie_equivariant (K : LinearContraction 𝒪 U) :

@@ -62,6 +62,9 @@ universe u v w
 variable {R : Type u} {A : Type v} {B : Type w} [CommRing R] [CommRing A] [CommRing B]
   [HopfAlgebra R A] [Algebra R B]
 
+theorem lie_ext {v w : lie R A B} (h : ∀ a, v.1 a = w.1 a) : v = w :=
+  Subtype.ext (LinearMap.ext h)
+
 theorem comap_inclHom_comap_retrHom (g : Pts R A B) :
     Pts.comap (inclHom R A) (Pts.comap (retrHom R A) g) = g :=
   AlgHom.ext fun a => congrArg g.toAlgHom (retr_incl R a)

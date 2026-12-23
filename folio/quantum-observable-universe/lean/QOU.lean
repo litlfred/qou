@@ -1104,6 +1104,7 @@ import QOU.Core.Cech.Genus4GaussBonnet
 import QOU.Core.Cech.TriSurface
 import QOU.Core.Cech.OrientedTriangulation
 import QOU.Core.Cech.Contraction
+import QOU.Core.Cech.SplitExtension
 import QOU.Core.Cech.TwistedGluing
 import QOU.LiftingDescent.TwistedDeformation
 import QOU.LiftingDescent.GluedDeformation
