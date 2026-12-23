@@ -227,6 +227,7 @@ import BraidKnotOctonion.ThreeRowSignCrossing
 import BraidKnotOctonion.ThreeStrandCharacters
 import BraidKnotOctonion.Topology.PL.BraidClosureUnknot
 import BraidKnotOctonion.Topology.PL.BraidClosureComponents
+import BraidKnotOctonion.Topology.PL.Braided
 import BraidKnotOctonion.Topology.PL.CornerAlgebra
 import BraidKnotOctonion.Topology.PL.CornerPolygon
 import BraidKnotOctonion.Topology.PL.GeneralPosition
@@ -3336,6 +3337,9 @@ import QOU.BraidsAndKnots.GenBraid.Slab
 import QOU.BraidsAndKnots.GenBraid.WordSlab
 import QOU.BraidsAndKnots.GenBraid.MoveStates
 import QOU.BraidsAndKnots.GenBraid.Moves
+import QOU.BraidsAndKnots.GenBraid.TripStates
+import QOU.BraidsAndKnots.GenBraid.BraidRelation
+import QOU.BraidsAndKnots.GenBraid.BraidLink
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.CanonicalMuLtMirror
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy.ChiralSignCanonical
