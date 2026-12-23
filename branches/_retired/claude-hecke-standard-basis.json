@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-hecke-standard-basis",
+  "branch": "claude/hecke-standard-basis",
+  "pr": 18064,
+  "prClosedAt": "2026-12-23T08:52:12Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T08:24:25Z",
+    "commit": "1a2ec92f9e8fae87d063d66edae447253aa9a031",
+    "base": "2428b6d877e11adea3ed1536485846796f7a35e9",
+    "builder": "agent"
+  }
+}

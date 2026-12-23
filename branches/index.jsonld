@@ -38,22 +38,6 @@
       "title": "Prove Drinfeld\u2013Kohno for every sl\u2082-module, quantum weight multiplicities and the R-matrix of every type"
     },
     {
-      "@id": "./claude-hecke-standard-basis/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-hecke-standard-basis/_build-record.json"
-      },
-      "slug": "claude-hecke-standard-basis",
-      "branch": "claude/hecke-standard-basis",
-      "commit": "1a2ec92f9e8fae87d063d66edae447253aa9a031",
-      "builtAt": "2026-12-23T08:24:25Z",
-      "pr": 18064,
-      "title": "Prove the cited Hecke-algebra and Markov-trace results"
-    },
-    {
       "@id": "./claude-project-thread-6o5ijh/",
       "@type": [
         "prov:Entity",
