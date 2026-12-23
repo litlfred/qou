@@ -592,6 +592,9 @@ import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
 import MathlibExt.JetProlongationTheorem
 import MathlibExt.LinearAlgebra.TwistedInvariants
+import MathlibExt.LinearAlgebra.PlaneTriples
+import MathlibExt.LinearAlgebra.SignEquations
+import MathlibExt.SignedMatching
 import MathlibExt.LaurentReciprocalQuadratic
 import MathlibExt.ShiftRecurrence
 import MathlibExt.EulerCharExactSequence
@@ -1980,6 +1983,11 @@ import QOU.Core.AngledGluingPotential
 import QOU.Core.AngledGluingScaling
 import QOU.Core.AngledGluingCorner
 import QOU.Core.LinkFrame
+import QOU.Core.GluingLanes
+import QOU.Core.GluingParity
+import QOU.Core.GluingPieces
+import QOU.Core.GluingSigns
+import QOU.Core.GluingSpin
 import QOU.Core.GluingGauge
 import QOU.Core.IdealGluingCycles
 import QOU.Core.IdealGluingFree
@@ -9552,6 +9560,12 @@ import QOU.Transcendental.HyperbolicVolume.Angled.SinAngle
 import QOU.Transcendental.HyperbolicVolume.Angled.Direction
 import QOU.Transcendental.HyperbolicVolume.Angled.Holonomy
 import QOU.Transcendental.HyperbolicVolume.Angled.TriangleCloses
+import QOU.Transcendental.HyperbolicVolume.Angled.CriticalComplete
+import QOU.Transcendental.HyperbolicVolume.Angled.EdgeOfComplete
+import QOU.Transcendental.HyperbolicVolume.Angled.FacePairing
+import QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations
+import QOU.Transcendental.HyperbolicVolume.Angled.PairingOfEquations
+import QOU.Transcendental.HyperbolicVolume.Angled.ShapeRoot
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Defs
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement
 import QOU.Transcendental.BringsSurface.TriangleSurface.Statement
