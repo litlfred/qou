@@ -66,6 +66,8 @@ import BraidKnotOctonion.HeckeIntertwiner
 import BraidKnotOctonion.SiteReversal
 import MathlibExt.Polylog.DepthTwo
 import MathlibExt.SymmetricCasimir
+import MathlibExt.StereographicAlgebra
+import MathlibExt.MonopoleAlgebra
 import BraidKnotOctonion.HeckeCharacterTable
 import HeckeTemperleyLieb.HeckeCocenterCycleTypes
 import BraidKnotOctonion.FullTwistScalar
