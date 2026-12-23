@@ -29,7 +29,8 @@ For a perfect normal subgroup N of G: an acyclic group A with a homomorphism ont
 
 ## State 2026-12-23
 - Slice 3 proved, on the branch `claude/project-thread-zdegiz` at d53a35c942 (main merged in, #17747 is merged): `MathlibExt/TruncatedExpLog.lean`, `ConvolutionAlgebra.lean`, `ColorBialgebra.lean`, `MilnorMoore.lean`. Any commutative ring containing ℚ, any commutation factor; corollaries `Bialgebra.lift_primitiveLie_bijective` and `GradedBialgebra.fromEnveloping_bijective`. No PBW, no flatness. No sorry; axioms propext, Classical.choice, Quot.sound.
-- Owner card asks about one PR for slices 1 to 3.
+- PR #17867 (slices 1 to 3), owner's card answered "Open it, merge when green"; handed to the merge steward at d53a35c942.
+- The Hilbert series of the enveloping algebra is taken by the relative Lie algebra cohomology thread (form agreed: `IsFreeSeries`).
 - Slice 4a, definitions only, not pushed to the branch: `MathlibExt/PlusConstruction.lean` (BG, mapping cone, plusSpace, functoriality in the group, range of the acyclic cover of GL(R) is E(R), `KTheory.KGroupSucc`). Git bundle at /mnt/project-files/milnor-moore/slice4a.bundle, on top of d53a35c942.
 - Not proved: π_1 = G/N, the homology isomorphism, the universal property, K_1 agreement, functoriality in R, Künneth, the rational Hurewicz theorem for H-spaces.
 - Slice 4 needs van Kampen for the glued space and π_1(BG) = G; neither was found in the pinned Mathlib. An alternative to weigh with the lead thread: a simplicial-group model, where homotopy groups are homology of the Moore complex. It would change the agreed definition.
