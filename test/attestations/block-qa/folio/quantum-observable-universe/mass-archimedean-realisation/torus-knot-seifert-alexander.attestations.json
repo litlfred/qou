@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/torus-knot-seifert-alexander",
-    "path": "folio/quantum-observable-universe/mass-theory/torus-knot-seifert-alexander"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-seifert-alexander",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-seifert-alexander"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -58,6 +58,13 @@
       "passed": true
     }
   ],
-  "durationMs": 334607,
-  "allPassed": true
+  "durationMs": 1603780,
+  "allPassed": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: exact rational H2+ C5.1 residual bound in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-23T06:13:10.955782+00:00",
+  "scriptFile": "certify_c5_residual.py",
+  "scriptHash": "7ae045e9feda",
+  "commitSha": "079c0ccf1f0e778e9c03d204fa3a4337cee6ca83"
 }

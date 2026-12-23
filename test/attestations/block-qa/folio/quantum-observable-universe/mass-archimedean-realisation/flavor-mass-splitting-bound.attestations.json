@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/flavor-mass-splitting-bound",
-    "path": "folio/quantum-observable-universe/mass-theory/flavor-mass-splitting-bound"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-mass-splitting-bound",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-mass-splitting-bound"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
