@@ -55,14 +55,15 @@ theorem summable_teleTerm (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) (k : ℕ) (x : 
   simpa only [mul_zero, Function.comp_def] using
     ((tendsto_coeffBound hp2).comp (tendsto_index a k)).const_mul ((p : ℝ) ^ (2 * k + 2))
 
-/-- The difference of the two series at level `k`. -/
-noncomputable def tele (p : ℕ) [Fact p.Prime] (a k : ℕ) (t : ℤ_[p]) : ℚ_[p] :=
-  p * ∑' j, teleTerm p a k (t + 1) j - ∑' j, teleTerm p a k t j
+/-- The difference `p S(k, t + 1) - S(k, t)` of the two series at level `k`, for a family of sums
+`S`; it is used with `S(k, x) = Σ_j teleTerm p a k x j`. -/
+noncomputable def tele (p : ℕ) [Fact p.Prime] (S : ℕ → ℤ_[p] → ℚ_[p]) (k : ℕ) (t : ℤ_[p]) : ℚ_[p] :=
+  p * S k (t + 1) - S k t
 
 /-- One step of the telescoping. -/
 theorem tele_succ (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) (k : ℕ) {t : ℤ_[p]}
     (ht : ((p - 1 : ℕ) : ℤ_[p]) * t = a) :
-    tele p a k t + (p : ℚ_[p]) ^ k * rising k t * (dworkCoeff p (a + p * k) : ℚ) = tele p a (k + 1) t := by
+    tele p (fun k x => ∑' j, teleTerm p a k x j) k t + (p : ℚ_[p]) ^ k * rising k t * (dworkCoeff p (a + p * k) : ℚ) = tele p (fun k x => ∑' j, teleTerm p a k x j) (k + 1) t := by
   have h1 := summable_teleTerm hp2 ha k (t + 1)
   have h2 := summable_teleTerm hp2 ha k t
   have h3 := summable_teleTerm hp2 ha (k + 1) (t + 1)
@@ -70,7 +71,8 @@ theorem tele_succ (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) (k : ℕ) {t : ℤ_[p]}
   have h5 := (summable_nat_add_iff 1).mpr h2
   have h0 : teleTerm p a k t 0 = (p : ℚ_[p]) ^ k * rising k t * (dworkCoeff p (a + p * k) : ℚ) := by
     simp [teleTerm]
-  rw [tele, tele, h2.tsum_eq_zero_add, h0, ← tsum_mul_left, ← tsum_mul_left]
+  dsimp only [tele]
+  rw [h2.tsum_eq_zero_add, h0, ← tsum_mul_left, ← tsum_mul_left]
   have ht' : ((p : ℚ_[p]) - 1) * t = a := by
     have := congrArg ((↑) : ℤ_[p] → ℚ_[p]) ht
     rw [Nat.cast_sub hp.out.one_lt.le] at this
@@ -103,7 +105,7 @@ theorem tele_succ (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) (k : ℕ) {t : ℤ_[p]}
 
 theorem tele_eq_sum (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) {t : ℤ_[p]}
     (ht : ((p - 1 : ℕ) : ℤ_[p]) * t = a) (K : ℕ) :
-    tele p a K t = tele p a 0 t
+    tele p (fun k x => ∑' j, teleTerm p a k x j) K t = tele p (fun k x => ∑' j, teleTerm p a k x j) 0 t
       + ∑ k ∈ range K, (p : ℚ_[p]) ^ k * rising k t * (dworkCoeff p (a + p * k) : ℚ) := by
   induction K with
   | zero => rw [sum_range_zero, add_zero]
@@ -144,7 +146,7 @@ theorem norm_teleTerm_pow_le (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) (e : ℕ) (x
     (norm_nonneg _)
 
 theorem tendsto_tele (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) (t : ℤ_[p]) :
-    Tendsto (fun e => tele p a (p ^ e) t) atTop (𝓝 0) := by
+    Tendsto (fun e => tele p (fun k x => ∑' j, teleTerm p a k x j) (p ^ e) t) atTop (𝓝 0) := by
   have h : ∀ x : ℤ_[p], Tendsto (fun e => ∑' j, teleTerm p a (p ^ e) x j) atTop (𝓝 0) := fun x => by
     rw [Metric.tendsto_atTop]
     intro ε hε
@@ -174,15 +176,15 @@ theorem sum_dworkCoeff_eq_gammaZp (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) {t : �
   have h0 : ∀ x, teleTerm p a 0 x = fun j => (-(p : ℚ_[p])) ^ j * (dworkCoeff p (a + (p - 1) * j) : ℚ) :=
     fun x => by ext j; simp [teleTerm, rising_zero]
   refine ⟨h0 t ▸ summable_teleTerm hp2 ha 0 t, ?_⟩
-  have h1 : tele p a 0 t = ((p : ℚ_[p]) - 1) *
+  have h1 : tele p (fun k x => ∑' j, teleTerm p a k x j) 0 t = ((p : ℚ_[p]) - 1) *
       ∑' j, (-(p : ℚ_[p])) ^ j * (dworkCoeff p (a + (p - 1) * j) : ℚ) := by
-    rw [tele, h0, h0]; ring
+    dsimp only [tele]; rw [h0, h0]; ring
   have hpt : (p : ℤ_[p]) * t - a = t := by
     rw [← ht, Nat.cast_sub hp.out.one_lt.le, Nat.cast_one]; ring
   have h2 := (hasSum_rising hp2 ha t).tendsto_sum_nat.comp
     (Nat.tendsto_pow_atTop_atTop_of_one_lt hp.out.one_lt)
   rw [hpt] at h2
-  have h3 := h2.const_add (tele p a 0 t)
+  have h3 := h2.const_add (tele p (fun k x => ∑' j, teleTerm p a k x j) 0 t)
   have h4 := tendsto_nhds_unique (h3.congr fun e => (tele_eq_sum hp2 ha ht (p ^ e)).symm)
     (tendsto_tele hp2 ha t)
   rw [← h1]; exact eq_neg_of_add_eq_zero_left h4
