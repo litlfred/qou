@@ -4,11 +4,11 @@ Let $(\mathbf{C}, A, \tau)$ be the Descartes :refterm[quantum universe]{#quantum
 
 **Remark (topology of the Reeb bundle).** The theorem is the arithmetic half of the following facts about $\xi$, whose topological half rests on the first Chern class of a circle bundle over a surface and is a cited input.
 
-1. $e(\xi) = c_1(\xi) = -6 \in H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$. In particular $\xi$ has no nowhere-vanishing section.
+1. $e(\xi) = c_1(\xi) = -6 \in H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$. In particular $\xi$ has no section; equivalently, $\mathcal{S}$ carries no nowhere-vanishing vector field.
 2. For $n \geq 1$, $\xi$ has an $n$-th root if and only if $n \in \{1, 2, 3, 6\}$. For every other $n$ the obstruction $-6 \bmod n \in H^2(\mathcal{S}, \mu_n) \cong \mathbb{Z}/n$ is non-zero.
 3. For any one-dimensional locus $\Sigma \subset \mathcal{S}$, the restriction of each of these classes to $\Sigma$ is zero, since $H^2(\Sigma, \cdot) = 0$.
 
-Item 1: by [QU-to-QOU](#thm:qu-to-qou), item 2, $e(\xi) = c_1(\xi) = \chi(\mathcal{S}) = -6$ for the unit tangent bundle. A nowhere-vanishing section would trivialise $\xi$ and force $e(\xi) = 0$.
+Item 1: by [QU-to-QOU](#thm:qu-to-qou), item 2, $e(\xi) = c_1(\xi) = \chi(\mathcal{S}) = -6$ for the unit tangent bundle. A section would trivialise $\xi$ and force $e(\xi) = 0$.
 
 Item 2: by [QU-to-QOU](#thm:qu-to-qou), item 3, $\xi$ has an $n$-th root if and only if $n \mid \chi(\mathcal{S}) = -6$, with obstruction $-6 \bmod n$; see also the [Kummer specialisation](#conj:ns-kummer-specialisation). The theorem above then lists the levels.
 
