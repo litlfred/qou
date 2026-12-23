@@ -1896,11 +1896,14 @@ import QOU.Core.GroupoidLoops
 import QOU.Core.TetrahedraPotential
 import QOU.Core.TwoBridgeSpaceGlue
 import QOU.Core.FigureEightTable
+import QOU.Core.TetrahedronLayer
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Hausdorff
 import QOU.Transcendental.SimplexGluing.Covering
 import QOU.Transcendental.SimplexGluing.PathGeneration
 import QOU.Transcendental.SimplexGluing.Relabel
+import QOU.Transcendental.SimplexGluing.Rescale
+import QOU.Transcendental.SimplexGluing.Collar
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.Transport
