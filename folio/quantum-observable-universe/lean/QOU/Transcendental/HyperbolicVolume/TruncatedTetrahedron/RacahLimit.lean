@@ -204,10 +204,10 @@ theorem eventually_exists_index (hθ : IsHyperbolicType θ)
 /-- **The sum in the `6j`-symbol grows at the rate given by the maximum of the phase
 function.** -/
 theorem tendsto_log_racah (hθ : IsHyperbolicType θ) (hc : ∀ n i, Admissible (c n ∘ triple i))
-    (h : ∀ i, Tendsto (fun n : ℕ => (c n i : ℝ) / 2 / n) atTop (𝓝 (θ i))) :
+    (h : ∀ i, Tendsto (fun n : ℕ => (c n i : ℝ) / 2 / n) atTop (𝓝 (θ i))) {x₀ : ℝ}
+    (hx₀ : x₀ ∈ racahInterval θ) (hmax : IsMaxOn (phase θ) (racahInterval θ) x₀) :
     Tendsto (fun n : ℕ => π / n * log (∑ z ∈ racahRange (c n), absTerm n (c n) z)) atTop
-      (𝓝 (sSup (phase θ '' racahInterval θ))) := by
-  have hM := isGreatest_phase hθ
+      (𝓝 (phase θ x₀)) := by
   have e1 : ∀ (n : ℕ) (x : ℝ), 0 < n → (n : ℝ) / π * (π / n * x) = x := fun n x hn => by
     have : (0 : ℝ) < n := by exact_mod_cast hn
     field_simp
@@ -224,19 +224,18 @@ theorem tendsto_log_racah (hθ : IsHyperbolicType θ) (hc : ∀ n i, Admissible 
     rcases lt_or_ge (z + 1) (2 * n) with hz2 | hz2
     · obtain ⟨x, hx, hzx⟩ := H' z hz hz2
       have b := abs_le.1 (H z hz hz2 x hx hzx)
-      have m := hM.2 ⟨x, hx, rfl⟩
+      have m : phase θ x ≤ phase θ x₀ := hmax hx
       rw [← log_le_iff_le_exp (absTerm_pos_and_log h2 hz hz2).1, ← e1 n (log _) (by omega)]
       gcongr
       linarith [b.2]
     · rw [absTerm, regFact_eq_zero (by omega) hz2, zero_div]
       exact (exp_pos _).le
   · obtain ⟨ε, hε, H⟩ := exists_close hθ hc h hδ
-    obtain ⟨x, hx, hxM⟩ := hM.1
-    filter_upwards [H, eventually_exists_index hθ hc h hε hx, eventually_ranges hθ hc h]
+    filter_upwards [H, eventually_exists_index hθ hc h hε hx₀, eventually_ranges hθ hc h]
       with n H ⟨z, hz, hz2, hzx⟩ ⟨hn, _, _, h2, _⟩
     refine ⟨z, hz, ?_⟩
-    have b := abs_le.1 (H z hz hz2 x hx hzx)
-    rw [← le_log_iff_exp_le (absTerm_pos_and_log h2 hz hz2).1, ← e1 n (log _) (by omega), ← hxM]
+    have b := abs_le.1 (H z hz hz2 x₀ hx₀ hzx)
+    rw [← le_log_iff_exp_le (absTerm_pos_and_log h2 hz hz2).1, ← e1 n (log _) (by omega)]
     gcongr
     linarith [b.1]
 

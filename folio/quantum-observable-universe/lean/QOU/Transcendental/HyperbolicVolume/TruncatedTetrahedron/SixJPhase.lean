@@ -8,7 +8,7 @@ The terms of the sum in the `6j`-symbol grow like `exp((n/π) phase θ (z/n))`, 
 of eight Lobachevsky functions, and the largest one lies near a maximum of `phase θ` on the interval
 `racahInterval θ`.
 
-Archimedean step: T3 isGreatest_phase
+Archimedean step: T3 exists_isMaxOn_phase
 
 -- Ref: [costantino2007] F. Costantino, 6j-symbols, hyperbolic structures and the volume
 --   conjecture, the proof of Theorem 3.9.
@@ -62,13 +62,12 @@ theorem exists_racahInterval_eq {θ : Fin 6 → ℝ} (h : IsHyperbolicType θ) :
   exact ⟨fun ⟨a, b, c⟩ => ⟨a i, b j, c⟩, fun ⟨a, b, c⟩ =>
     ⟨fun k => (hi k).trans a, fun k => b.trans (hj k), c⟩⟩
 
-/-- The phase function attains its supremum on the interval. -/
-theorem isGreatest_phase {θ : Fin 6 → ℝ} (h : IsHyperbolicType θ) :
-    IsGreatest (phase θ '' racahInterval θ) (sSup (phase θ '' racahInterval θ)) := by
+/-- The phase function attains its maximum on the interval. -/
+theorem exists_isMaxOn_phase {θ : Fin 6 → ℝ} (h : IsHyperbolicType θ) :
+    ∃ x ∈ racahInterval θ, IsMaxOn (phase θ) (racahInterval θ) x := by
   obtain ⟨i, j, e, hij⟩ := exists_racahInterval_eq h
   rw [e]
-  exact (isCompact_Icc.image (continuous_phase θ)).isGreatest_sSup
-    ((Set.nonempty_Icc.2 hij.le).image _)
+  exact isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.2 hij.le) (continuous_phase θ).continuousOn
 
 section Sequence
 

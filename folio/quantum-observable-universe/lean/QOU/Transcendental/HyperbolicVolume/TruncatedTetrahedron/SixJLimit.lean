@@ -4,9 +4,10 @@ import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.RacahLimit
 # The growth of the 6j-symbols, and what remains of Costantino's theorem
 
 For `θ` of hyperbolic type and `bⁿ/n → θ`, the growth of the `6j`-symbols of `bⁿ` at `exp(2πi/n)`
-converges to an explicit sum of Lobachevsky functions, `sixJRate θ`. So Theorem 1.2 of the source is
+converges to an explicit sum of Lobachevsky functions, `sixJRate θ x`, where `x` is the point at which
+the phase function is largest. So Theorem 1.2 of the source is
 equivalent to a statement of hyperbolic geometry alone: the truncated tetrahedron with the angles
-`|2π(θᵢ - 1/2)|` exists and has volume `sixJRate θ / 2`. This is the volume formula of Murakami and
+`|2π(θᵢ - 1/2)|` exists and has volume `sixJRate θ x / 2`. This is the volume formula of Murakami and
 Yano and of Ushijima, which the source cites and which is not proved here.
 
 Archimedean step: T3 tendsto_growth
@@ -24,10 +25,10 @@ open Filter Topology Real BlochWignerLobachevsky QOU.FluidDynamics
 variable {θ : Fin 6 → ℝ} {c : ℕ → Fin 6 → ℕ}
 
 /-- **The growth rate of the `6j`-symbols**: the contribution of the four triangle coefficients and
-twice the maximum of the phase function. -/
-noncomputable def sixJRate (θ : Fin 6 → ℝ) : ℝ :=
+twice the phase function at the point `x`, which is where that function is largest. -/
+noncomputable def sixJRate (θ : Fin 6 → ℝ) (x : ℝ) : ℝ :=
   ∑ i, (Lob (π * triSum θ i) - ∑ j, Lob (π * (triSum θ i - 2 * θ (triple i j)))) +
-    2 * sSup (phase θ '' racahInterval θ)
+    2 * phase θ x
 
 theorem log_absSixJ {n : ℕ} (hn : 3 ≤ n) {c : Fin 6 → ℕ}
     (h1' : ∀ i, halfSum (c ∘ triple i) + 1 < 2 * n)
@@ -60,12 +61,14 @@ theorem log_absSixJ {n : ℕ} (hn : 3 ≤ n) {c : Fin 6 → ℕ}
   push_cast
   ring
 
-/-- **The growth of the `6j`-symbols** of hyperbolic type at `exp(2πi/n)` is `sixJRate θ`.
+/-- **The growth of the `6j`-symbols** of hyperbolic type at `exp(2πi/n)` is `sixJRate θ x`, where
+`x` is the point of `racahInterval θ` at which the phase function is largest.
 Cited result: arxiv-math-0611399v4#theorem:1.2 (part; missing: the volume formula for truncated
 tetrahedra) -/
 theorem tendsto_growth (hθ : IsHyperbolicType θ) (hc : ∀ n i, Admissible (c n ∘ triple i))
-    (h : ∀ i, Tendsto (fun n : ℕ => (c n i : ℝ) / 2 / n) atTop (𝓝 (θ i))) :
-    Tendsto (fun n => growth n (c n)) atTop (𝓝 (sixJRate θ)) := by
+    (h : ∀ i, Tendsto (fun n : ℕ => (c n i : ℝ) / 2 / n) atTop (𝓝 (θ i))) {x : ℝ}
+    (hx : x ∈ racahInterval θ) (hmax : IsMaxOn (phase θ) (racahInterval θ) x) :
+    Tendsto (fun n => growth n (c n)) atTop (𝓝 (sixJRate θ x)) := by
   have hr := eventually_ranges hθ hc h
   have hone : Tendsto (fun n : ℕ => (1 : ℝ) / n) atTop (𝓝 0) :=
     tendsto_one_div_atTop_nhds_zero_nat
@@ -86,14 +89,13 @@ theorem tendsto_growth (hθ : IsHyperbolicType θ) (hc : ∀ n i, Admissible (c 
       tendsto_natCast_atTop_atTop).const_mul π
   have hlim := (((l0.const_mul 2).add (tendsto_finset_sum Finset.univ fun i _ =>
     (tendsto_finset_sum Finset.univ fun j _ => l1 i j).sub (l2 i))).add
-      ((tendsto_log_racah hθ hc h).const_mul 2)).sub (l3.const_mul 2)
+      ((tendsto_log_racah hθ hc h hx hmax).const_mul 2)).sub (l3.const_mul 2)
   have e : 2 * 0 + ∑ i, (∑ j, -Lob (π * (triSum θ i - 2 * θ (triple i j))) -
-      -Lob (π * triSum θ i)) + 2 * sSup (phase θ '' racahInterval θ) - 2 * 0 = sixJRate θ := by
+      -Lob (π * triSum θ i)) + 2 * phase θ x - 2 * 0 = sixJRate θ x := by
     rw [sixJRate, mul_zero, zero_add, sub_zero]
     congr 1
     exact Finset.sum_congr rfl fun i _ => by rw [Finset.sum_neg_distrib]; ring
   rw [e] at hlim
-  obtain ⟨x, hx, -⟩ := (isGreatest_phase hθ).1
   refine hlim.congr' ?_
   filter_upwards [hr, eventually_exists_index hθ hc h one_pos hx]
     with n ⟨hn, h1, h1', h2, h3⟩ ⟨z, hz, hz2, _⟩
@@ -133,16 +135,18 @@ theorem exists_admissible (hθ : IsHyperbolicType θ) : ∃ c : ℕ → Fin 6 �
 
 /-- **What remains of Costantino's Theorem 1.2** is a volume formula: the statement `SixJVolume`
 holds if and only if, for every `θ` of hyperbolic type, truncated tetrahedra with the angles
-`|2π(θᵢ - 1/2)|` exist and each has volume `sixJRate θ / 2`. -/
+`|2π(θᵢ - 1/2)|` exist and each has volume `sixJRate θ x / 2`. -/
 theorem sixJVolume_iff : SixJVolume ↔ ∀ θ : Fin 6 → ℝ, IsHyperbolicType θ →
+    ∀ x ∈ racahInterval θ, IsMaxOn (phase θ) (racahInterval θ) x →
     (∃ S, IsTruncated (fun i => |2 * π * (θ i - 1 / 2)|) S) ∧
       ∀ S, IsTruncated (fun i => |2 * π * (θ i - 1 / 2)|) S →
-        2 * (H3.vol S).toReal = sixJRate θ := by
-  refine forall₂_congr fun θ hθ => and_congr_right fun _ => forall₂_congr fun S _ =>
-    ⟨fun H => ?_, fun H c hc h => ?_⟩
+        2 * (H3.vol S).toReal = sixJRate θ x := by
+  refine forall₂_congr fun θ hθ => ⟨fun ⟨hS, H⟩ x hx hmax => ⟨hS, fun S hT => ?_⟩, fun H => ?_⟩
   · obtain ⟨c, hc, h⟩ := exists_admissible hθ
-    exact tendsto_nhds_unique (H c hc h) (tendsto_growth hθ hc h)
-  · rw [H]
-    exact tendsto_growth hθ hc h
+    exact tendsto_nhds_unique (H S hT c hc h) (tendsto_growth hθ hc h hx hmax)
+  · obtain ⟨x, hx, hmax⟩ := exists_isMaxOn_phase hθ
+    refine ⟨(H x hx hmax).1, fun S hT c hc h => ?_⟩
+    rw [(H x hx hmax).2 S hT]
+    exact tendsto_growth hθ hc h hx hmax
 
 end QOU.HyperbolicVolume.TruncatedTetrahedron
