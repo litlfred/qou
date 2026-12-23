@@ -1,4 +1,4 @@
-import MathlibExt.NestedSums
+import QOU.SpecialFunctions.QPolylogTerm
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 /-!
@@ -7,6 +7,8 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 The series are sums in a commutative topological ring; an inverse of a non-unit is `0`.
 
 -- Ref: [schlesinger2001] https://arxiv.org/abs/math/0111022 (§2, the definition)
+
+Archimedean step: T3 `hasQLi_iff`
 -/
 
 set_option autoImplicit false
@@ -27,19 +29,6 @@ def HasQLi {A : Type*} [CommRing A] [TopologicalSpace A] (q : A) {m : ℕ}
     (n : Fin m → ℕ) (z : Fin m → A) (s : A) : Prop :=
   HasSum (fun k : {k : Fin m → ℕ // StrictMono k ∧ ∀ i, 0 < k i} =>
     ∏ i, z i ^ k.1 i * Ring.inverse (1 - q ^ k.1 i) ^ n i) s
-
-/-- The summand of depth one, extended by `0` to the index `0`. -/
-noncomputable def qTerm {A : Type*} [CommRing A] (q : A) (n : ℕ) (z : A) (k : ℕ) : A :=
-  if k = 0 then 0 else z ^ k * Ring.inverse (1 - q ^ k) ^ n
-
-/-- The product of two summands is a summand: the exponents add and the arguments multiply. -/
-theorem qTerm_mul {A : Type*} [CommRing A] (q : A) (n n' : ℕ) (z z' : A) :
-    qTerm q n z * qTerm q n' z' = qTerm q (n + n') (z * z') := by
-  funext k
-  simp only [Pi.mul_apply, qTerm]
-  split_ifs
-  · simp
-  · ring
 
 /-- The multiple polylogarithm is the nested sum of its depth-one summands. -/
 theorem hasQLi_iff {A : Type*} [CommRing A] [TopologicalSpace A] (q : A) {m : ℕ}
