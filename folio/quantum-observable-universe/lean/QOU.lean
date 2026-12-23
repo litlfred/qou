@@ -9175,6 +9175,7 @@ import MathlibExt.LinkDiagram.PlaneIndex
 import MathlibExt.PositiveBraidWord
 import QOU.BraidsAndKnots.GenBraid.ConwayGenus
 import QOU.BraidsAndKnots.GenBraid.DiagramConway
+import QOU.BraidsAndKnots.GenBraid.GenusFormula
 import QOU.BraidsAndKnots.GenBraid.PositiveGenus
 import QOU.BraidsAndKnots.BraidClosureSurface
 import QOU.BringsSurface.EmbeddabilityClosure
