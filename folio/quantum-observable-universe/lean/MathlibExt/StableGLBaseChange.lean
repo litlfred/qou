@@ -1,4 +1,4 @@
-import MathlibExt.AlgebraicKOne
+import MathlibExt.AlgebraicKOneLocal
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Finsupp.Fintype
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
@@ -12,9 +12,8 @@ import Mathlib.LinearAlgebra.Pi
 
 * `KTheory.levelGLEquiv`: the isomorphism of `levelGL R N` with the general linear group of
   `Fin N → R`.
-* `KTheory.stableEndMap`: a ring homomorphism `φ : R → S` induces a ring homomorphism
-  `End(ℕ →₀ R) → End(ℕ →₀ S)`, by applying `φ` to all coefficients.
-* `KTheory.levelGLMap`: the induced homomorphism `GL_N(R) → GL_N(S)`.
+* `KTheory.levelGLMap`: the homomorphism `GL_N(R) → GL_N(S)` induced by a ring homomorphism
+  `φ : R → S`, restricted from `KTheory.mapUnits φ` (in `MathlibExt.AlgebraicKOneLocal`).
 -/
 
 namespace KTheory
@@ -178,69 +177,14 @@ section BaseChange
 
 variable {R S : Type*} [Ring R] [Ring S] (φ : R →+* S)
 
-/-- Apply `φ` to the coefficients of a vector. -/
-noncomputable def coeffMap : (ℕ →₀ R) →+ (ℕ →₀ S) := Finsupp.mapRange.addMonoidHom φ.toAddMonoidHom
-
-@[simp] theorem coeffMap_apply (v : ℕ →₀ R) (i : ℕ) : coeffMap φ v i = φ (v i) := rfl
-
-@[simp] theorem coeffMap_single (i : ℕ) (r : R) :
-    coeffMap φ (Finsupp.single i r) = Finsupp.single i (φ r) :=
-  Finsupp.mapRange_single (hf := map_zero φ)
-
-theorem coeffMap_smul (r : R) (v : ℕ →₀ R) : coeffMap φ (r • v) = φ r • coeffMap φ v :=
-  Finsupp.ext fun i => by simp
-
-/-- Apply `φ` to the coefficients of an endomorphism, as a linear map. -/
-noncomputable def stableEndMapFun (f : StableEnd R) : StableEnd S :=
-  Finsupp.linearCombination S fun j => coeffMap φ (f (Finsupp.single j 1))
-
-theorem stableEndMapFun_coeffMap (f : StableEnd R) (v : ℕ →₀ R) :
-    stableEndMapFun φ f (coeffMap φ v) = coeffMap φ (f v) := by
-  induction v using Finsupp.induction_linear with
-  | zero => simp
-  | add v w hv hw => rw [map_add, map_add, map_add, map_add, hv, hw]
-  | single i r =>
-    rw [coeffMap_single, stableEndMapFun, Finsupp.linearCombination_single, ← coeffMap_smul,
-      ← map_smul, Finsupp.smul_single, smul_eq_mul, mul_one]
-
-/-- `stableEndMapFun φ f` is the only linear map compatible with `f`. -/
-theorem stableEnd_ext {f g : StableEnd S} (h : ∀ v : ℕ →₀ R, f (coeffMap φ v) = g (coeffMap φ v)) :
-    f = g :=
-  Finsupp.lhom_ext' fun i => LinearMap.ext_ring (by
-    simpa using h (Finsupp.single i 1))
-
-/-- A ring homomorphism `φ : R → S` induces one between the rings of endomorphisms of
-`ℕ →₀ R` and `ℕ →₀ S`. -/
-noncomputable def stableEndMap : StableEnd R →+* StableEnd S where
-  toFun := stableEndMapFun φ
-  map_one' := stableEnd_ext φ fun v => stableEndMapFun_coeffMap φ 1 v
-  map_mul' f g := stableEnd_ext φ fun v => by
-    rw [Module.End.mul_apply]; simp only [stableEndMapFun_coeffMap, Module.End.mul_apply]
-  map_zero' := stableEnd_ext φ fun v => by
-    rw [stableEndMapFun_coeffMap]; simp
-  map_add' f g := stableEnd_ext φ fun v => by
-    rw [LinearMap.add_apply]; simp only [stableEndMapFun_coeffMap, LinearMap.add_apply, map_add]
-
-theorem stableEndMap_coeffMap (f : StableEnd R) (v : ℕ →₀ R) :
-    stableEndMap φ f (coeffMap φ v) = coeffMap φ (f v) := stableEndMapFun_coeffMap φ f v
-
-theorem stableEndMap_proj (A : Finset ℕ) : stableEndMap φ (proj A) = proj A := by
-  refine stableEnd_ext φ fun v => ?_
-  rw [stableEndMap_coeffMap, proj, proj, LinearMap.sum_apply, LinearMap.sum_apply, map_sum]
-  simp
-
-/-- The homomorphism `GL_N(R) → GL_N(S)` induced by `φ : R → S`. -/
+/-- The homomorphism `GL_N(R) → GL_N(S)` induced by `φ : R → S`: the restriction of
+`mapUnits φ` (extension of scalars on the units of `End(ℕ →₀ R)`) to `GL_N`. -/
 noncomputable def levelGLMap (N : ℕ) : levelGL R N →* levelGL S N :=
-  ((Units.map (stableEndMap φ).toMonoidHom).comp (levelGL R N).subtype).codRestrict _ (by
-    rintro ⟨g, h1, h2⟩
-    have k1 := congrArg (stableEndMap φ) h1
-    have k2 := congrArg (stableEndMap φ) h2
-    rw [map_mul, map_sub, map_one, stableEndMap_proj] at k1 k2
-    exact ⟨k1, k2⟩)
+  ((mapUnits φ).comp (levelGL R N).subtype).codRestrict _ fun g => mapUnits_mem_levelGL φ g.2
 
 theorem levelGLMap_apply (N : ℕ) (g : levelGL R N) (v : ℕ →₀ R) :
-    ((levelGLMap φ N g : (StableEnd S)ˣ) : StableEnd S) (coeffMap φ v) =
-      coeffMap φ (((g : (StableEnd R)ˣ) : StableEnd R) v) := stableEndMap_coeffMap φ _ v
+    ((levelGLMap φ N g : (StableEnd S)ˣ) : StableEnd S) (mapVec φ v) =
+      mapVec φ (((g : (StableEnd R)ˣ) : StableEnd R) v) := mapEnd_mapVec φ _ v
 
 end BaseChange
 
