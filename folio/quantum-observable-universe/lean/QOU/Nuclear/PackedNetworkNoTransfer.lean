@@ -1,7 +1,5 @@
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
-import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+import MathlibExt.CanonicalAnticommutation
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Abel
@@ -27,15 +25,15 @@ occupation operator of one site and `P` a projection onto states where `N` has o
   (`exch_apply`).  So a packed network can carry an exchange term, not a kinetic term.
 
 The relations hold in the exterior algebra for any set of sites and labels, over any commutative
-ring (`fockCAR`), and there a state with one nucleon on each of two sites exists and is not zero
-(`number_two_site_left`, `number_two_site_right`, `two_site_ne_zero`).
+ring (`MathlibExt/CanonicalAnticommutation.lean`), and there the hypotheses are met by a projection
+that is not zero (`packedPair_spec`).
 
 Not proved here: that nucleons do sit one to a site.  That is the premise of the network.
 -/
 
 namespace QOU.Nuclear.PackedNetwork
 
-open Finset
+open Finset ExteriorAlgebra
 
 /-! ### Operators that change an occupation -/
 
@@ -61,12 +59,6 @@ end Compression
 
 /-! ### Hops and pairs from the anticommutation relations -/
 
-/-- Canonical anticommutation relations for annihilators `a` and creators `c`. -/
-structure CAR {ι E : Type*} [DecidableEq ι] [Ring E] (a c : ι → E) : Prop where
-  aa : ∀ i j, a i * a j = -(a j * a i)
-  cc : ∀ i j, c i * c j = -(c j * c i)
-  ac : ∀ i j, a i * c j = (if i = j then 1 else 0) - c j * a i
-
 section Hops
 
 variable {V S E : Type*} [DecidableEq V] [DecidableEq S] [Fintype S] [Ring E]
@@ -81,26 +73,11 @@ def hop (a c : V × S → E) (x y : V) : E := ∑ s, c (x, s) * a (y, s)
 def exch (a c : V × S → E) (x y : V) : E :=
   ∑ s, ∑ t, c (x, s) * a (x, t) * (c (y, t) * a (y, s))
 
-namespace CAR
-
-theorem bilinear {ι : Type*} [DecidableEq ι] {a c : ι → E} (h : CAR a c) (i j k l : ι) :
-    c i * a j * (c k * a l) - c k * a l * (c i * a j)
-      = (if j = k then c i * a l else 0) - (if l = i then c k * a j else 0) := by
-  have e1 : c i * a j * (c k * a l)
-      = (if j = k then c i * a l else 0) - c i * c k * (a j * a l) := by
-    rw [show c i * a j * (c k * a l) = c i * (a j * c k) * a l by noncomm_ring, h.ac j k]
-    split_ifs <;> noncomm_ring
-  have e2 : c k * a l * (c i * a j)
-      = (if l = i then c k * a j else 0) - c i * c k * (a j * a l) := by
-    rw [show c k * a l * (c i * a j) = c k * (a l * c i) * a j by noncomm_ring, h.ac l i,
-      h.aa j l, h.cc i k]
-    split_ifs <;> noncomm_ring
-  rw [e1, e2]; abel
 
 variable {a c : V × S → E}
 
 /-- A bilinear raises the occupation of its target site and lowers that of its source. -/
-theorem number_bilinear (h : CAR a c) (x y z : V) (s t : S) :
+theorem _root_.CAR.number_bilinear (h : CAR a c) (x y z : V) (s t : S) :
     number a c x * (c (y, s) * a (z, t)) - c (y, s) * a (z, t) * number a c x
       = ((if x = y then 1 else 0) - (if x = z then 1 else 0) : ℤ) • (c (y, s) * a (z, t)) := by
   rw [number, sum_mul, mul_sum, ← sum_sub_distrib]
@@ -121,7 +98,7 @@ theorem number_bilinear (h : CAR a c) (x y z : V) (s t : S) :
 
 /-- **No kinetic term.** A hop between different sites, with any labels, has no component between
 states in which site `x` holds a fixed number `n` of nucleons. -/
-theorem hop_compression (h : CAR a c) {x y : V} (hxy : x ≠ y) (s t : S) (P : E) (n : ℤ)
+theorem _root_.CAR.hop_compression (h : CAR a c) {x y : V} (hxy : x ≠ y) (s t : S) (P : E) (n : ℤ)
     (hNP : number a c x * P = n • P) (hPN : P * number a c x = n • P) :
     P * (c (x, s) * a (y, t)) * P = 0 := by
   have := compression_eq_zero (R := ℤ) P (number a c x) (c (x, s) * a (y, t)) n 1 hNP hPN
@@ -130,7 +107,7 @@ theorem hop_compression (h : CAR a c) {x y : V} (hxy : x ≠ y) (s t : S) (P : E
 
 /-- **No pair scattering.** Moving a pair with any labels from the site `y` to the site `x` has no
 component between such states, up to the factor `2` by which it changes the occupation. -/
-theorem pairTransfer_compression (h : CAR a c) {x y : V} (hxy : x ≠ y) (s t u v : S) (P : E)
+theorem _root_.CAR.pairTransfer_compression (h : CAR a c) {x y : V} (hxy : x ≠ y) (s t u v : S) (P : E)
     (n : ℤ) (hNP : number a c x * P = n • P) (hPN : P * number a c x = n • P) :
     (2 : ℤ) • (P * (c (x, s) * c (x, t) * (a (y, u) * a (y, v))) * P) = 0 := by
   have hk : ∀ s t, number a c x * (c (x, s) * a (y, t)) - c (x, s) * a (y, t) * number a c x
@@ -149,7 +126,7 @@ theorem pairTransfer_compression (h : CAR a c) {x y : V} (hxy : x ≠ y) (s t u 
 
 /-- **What survives at second order.** Out and back between two sites is the occupation minus the
 exchange of labels. -/
-theorem hop_mul_hop (h : CAR a c) {x y : V} (hxy : x ≠ y) :
+theorem _root_.CAR.hop_mul_hop (h : CAR a c) {x y : V} (hxy : x ≠ y) :
     hop a c x y * hop a c y x = number a c x - exch a c x y := by
   have key : ∀ s t, c (x, s) * a (y, s) * (c (y, t) * a (x, t))
       = (if s = t then c (x, s) * a (x, t) else 0)
@@ -169,133 +146,124 @@ theorem hop_mul_hop (h : CAR a c) {x y : V} (hxy : x ≠ y) :
   unfold hop number exch
   simp only [sum_mul_sum, key, sum_sub_distrib, sum_ite_eq, mem_univ, if_true]
 
-end CAR
-
 end Hops
 
-/-! ### The relations on states -/
+/-! ### The relations on states
+
+A state is an element `w` of the algebra, acted on from the left. -/
 
 section States
 
-variable {R V S M : Type*} [CommRing R] [DecidableEq V] [DecidableEq S] [Fintype S]
-  [AddCommGroup M] [Module R M] {a c : V × S → Module.End R M}
+variable {V S E : Type*} [DecidableEq V] [DecidableEq S] [Fintype S] [Ring E] {a c : V × S → E}
 
 omit [Fintype S] in
-theorem CAR.ac_apply (h : CAR a c) (i j : V × S) (w : M) :
-    a i (c j w) = (if i = j then w else 0) - c j (a i w) := by
-  have := congrArg (fun f : Module.End R M => f w) (h.ac i j)
-  simp only [Module.End.mul_apply, LinearMap.sub_apply] at this
-  rw [this]; split_ifs <;> simp
+theorem _root_.CAR.ac_mul (h : CAR a c) (i j : V × S) (w : E) :
+    a i * (c j * w) = (if i = j then w else 0) - c j * (a i * w) := by
+  rw [← mul_assoc, h.ac, sub_mul, mul_assoc]; split_ifs <;> simp
 
 /-- `K_xy` exchanges the labels: on a state with label `u` at `x` and `v` at `y` it gives the state
 with `v` at `x` and `u` at `y`. -/
-theorem CAR.exch_apply (h : CAR a c) {x y : V} (hxy : x ≠ y) (u v : S) (w : M)
-    (hx : ∀ s, a (x, s) w = 0) (hy : ∀ s, a (y, s) w = 0) :
-    exch a c x y (c (x, u) (c (y, v) w)) = c (x, v) (c (y, u) w) := by
-  have h1 : ∀ s, a (y, s) (c (x, u) (c (y, v) w)) = -(if s = v then c (x, u) w else 0) := by
+theorem _root_.CAR.exch_apply (h : CAR a c) {x y : V} (hxy : x ≠ y) (u v : S) (w : E)
+    (hx : ∀ s, a (x, s) * w = 0) (hy : ∀ s, a (y, s) * w = 0) :
+    exch a c x y * (c (x, u) * (c (y, v) * w)) = c (x, v) * (c (y, u) * w) := by
+  have h1 : ∀ s, a (y, s) * (c (x, u) * (c (y, v) * w))
+      = -(if s = v then c (x, u) * w else 0) := by
     intro s
-    rw [h.ac_apply, h.ac_apply, hy]
-    simp only [Prod.mk.injEq, Ne.symm hxy, false_and, true_and, if_false, map_zero]
+    rw [h.ac_mul, h.ac_mul, hy]
+    simp only [Prod.mk.injEq, Ne.symm hxy, false_and, true_and, if_false, mul_zero]
     split_ifs <;> simp
-  have h2 : ∀ s t, a (x, t) (c (y, s) (c (x, u) w)) = -(if t = u then c (y, s) w else 0) := by
+  have h2 : ∀ s t, a (x, t) * (c (y, s) * (c (x, u) * w))
+      = -(if t = u then c (y, s) * w else 0) := by
     intro s t
-    rw [h.ac_apply, h.ac_apply, hx]
-    simp only [Prod.mk.injEq, hxy, false_and, true_and, if_false, map_zero]
+    rw [h.ac_mul, h.ac_mul, hx]
+    simp only [Prod.mk.injEq, hxy, false_and, true_and, if_false, mul_zero]
     split_ifs <;> simp
-  have e : ∀ s t, (c (x, s) * a (x, t) * (c (y, t) * a (y, s))) (c (x, u) (c (y, v) w))
-      = if s = v then (if t = u then c (x, s) (c (y, t) w) else 0) else 0 := by
+  have e : ∀ s t, c (x, s) * a (x, t) * (c (y, t) * a (y, s)) * (c (x, u) * (c (y, v) * w))
+      = if s = v then (if t = u then c (x, s) * (c (y, t) * w) else 0) else 0 := by
     intro s t
-    simp only [Module.End.mul_apply, h1]
+    rw [mul_assoc, mul_assoc (c (y, t)), h1, mul_assoc]
     by_cases hs : s = v
-    · simp only [hs, if_true, map_neg, h2]
+    · simp only [hs, if_true, mul_neg, h2]
       split_ifs <;> simp
     · simp [hs]
-  simp only [exch, LinearMap.sum_apply, e]
+  simp only [exch, sum_mul, e]
   rw [Finset.sum_eq_single v (fun s _ hs => by simp [hs]) (by simp),
     Finset.sum_eq_single u (fun t _ ht => by simp [ht]) (by simp)]
   simp
 
-theorem CAR.number_apply_create (h : CAR a c) (x : V) (s : S) (w : M)
-    (hw : ∀ t, a (x, t) w = 0) : number a c x (c (x, s) w) = c (x, s) w := by
-  simp only [number, LinearMap.sum_apply, Module.End.mul_apply, h.ac_apply, hw, Prod.mk.injEq,
-    true_and, map_zero, sub_zero]
+/-- One nucleon at `x`, from the left. -/
+theorem _root_.CAR.number_mul_create (h : CAR a c) (x : V) (s : S) (w : E)
+    (hw : ∀ t, a (x, t) * w = 0) : number a c x * (c (x, s) * w) = c (x, s) * w := by
+  simp only [number, sum_mul, mul_assoc, h.ac_mul, hw, Prod.mk.injEq, true_and, mul_zero, sub_zero]
   rw [Finset.sum_eq_single s (fun t _ ht => by simp [ht]) (by simp)]
   simp
 
+omit [Fintype S] in
+theorem _root_.CAR.mul_annih_mul_create (h : CAR a c) {i j : V × S} (hij : i ≠ j) (w : E)
+    (hw : w * c j = 0) : w * a i * c j = 0 := by
+  rw [mul_assoc, h.ac, if_neg hij, zero_sub, mul_neg, ← mul_assoc, hw, zero_mul, neg_zero]
+
+/-- One nucleon at `x`, from the right. -/
+theorem _root_.CAR.annih_mul_number (h : CAR a c) (x : V) (s : S) (w : E)
+    (hw : ∀ t, w * c (x, t) = 0) : w * a (x, s) * number a c x = w * a (x, s) := by
+  have e : ∀ t, w * a (x, s) * (c (x, t) * a (x, t)) = if s = t then w * a (x, t) else 0 := by
+    intro t
+    rw [show w * a (x, s) * (c (x, t) * a (x, t)) = w * (a (x, s) * c (x, t)) * a (x, t) by
+      noncomm_ring, h.ac, mul_sub, ← mul_assoc, hw]
+    simp only [Prod.mk.injEq, true_and]
+    split_ifs <;> simp
+  simp [number, mul_sum, e]
+
 end States
 
-/-! ### Non-vacuity: the exterior algebra -/
+/-! ### Non-vacuity -/
 
-section Fock
+section NonVacuity
 
-variable {R ι : Type*} [CommRing R] [DecidableEq ι]
+variable {R V S : Type*} [CommRing R] [DecidableEq V] [DecidableEq S] [Fintype S]
 
-/-- Creation: exterior multiplication by the basis vector `i`. -/
-noncomputable def create (i : ι) : Module.End R (ExteriorAlgebra R (ι →₀ R)) :=
-  LinearMap.mulLeft R (ExteriorAlgebra.ι R (Finsupp.single i 1))
+/-- The projection onto one nucleon at `x` with label `s` and one at `y` with label `t`. -/
+noncomputable def packedPair (R : Type*) [CommRing R] (x y : V) (s t : S) : FockEnd R (V × S) :=
+  create (x, s) * (create (y, t) * vac) * (vac * annih (y, t) * annih (x, s))
 
-/-- Annihilation: contraction with the coordinate `i`. -/
-noncomputable def annih (i : ι) : Module.End R (ExteriorAlgebra R (ι →₀ R)) :=
-  CliffordAlgebra.contractLeft (Q := (0 : QuadraticForm R (ι →₀ R))) (Finsupp.lapply i)
+/-- The hypotheses of `CAR.hop_compression` and `CAR.pairTransfer_compression` hold in the
+exterior algebra, with `n = 1` and a projection that is not zero. -/
+theorem packedPair_spec [Nontrivial R] {x y : V} (hxy : x ≠ y) (s t : S) :
+    number annih create x * packedPair R x y s t = packedPair R x y s t ∧
+      packedPair R x y s t * number annih create x = packedPair R x y s t ∧
+      packedPair R x y s t * packedPair R x y s t = packedPair R x y s t ∧
+      packedPair R x y s t ≠ 0 := by
+  have h := fockCAR (R := R) (ι := V × S)
+  have hL : annih (R := R) (y, t) * (annih (x, s) * (create (x, s) * (create (y, t) * vac)))
+      = vac := by
+    rw [h.ac_mul (x, s) (x, s), h.ac_mul (x, s) (y, t), annih_mul_vac]
+    simp only [Prod.mk.injEq, hxy, false_and, if_true, if_false, mul_zero, sub_zero]
+    rw [h.ac_mul, annih_mul_vac]; simp
+  have hP : packedPair R x y s t * packedPair R x y s t = packedPair R x y s t := by
+    unfold packedPair
+    calc _ = create (x, s) * (create (y, t) * vac) * (vac * (annih (y, t) * (annih (x, s)
+          * (create (x, s) * (create (y, t) * vac))))) * (vac * annih (y, t) * annih (x, s)) := by
+            simp only [mul_assoc]
+      _ = _ := by rw [hL, vac_mul_vac]; simp only [mul_assoc]; rw [← mul_assoc vac vac, vac_mul_vac,
+                    ← mul_assoc vac vac, vac_mul_vac]
+  refine ⟨?_, ?_, hP, fun h0 => ?_⟩
+  · unfold packedPair
+    rw [← mul_assoc, h.number_mul_create]
+    intro u
+    rw [h.ac_mul, annih_mul_vac]; simp [hxy]
+  · unfold packedPair
+    rw [mul_assoc, h.annih_mul_number]
+    exact fun u => h.mul_annih_mul_create (by simp [Ne.symm hxy]) _ (vac_mul_create _)
+  · have h1 : annih (R := R) (y, t) * (annih (x, s) * packedPair R x y s t
+        * (create (x, s) * (create (y, t) * vac))) = vac := by
+      unfold packedPair
+      calc _ = (annih (y, t) * (annih (x, s) * (create (x, s) * (create (y, t) * vac))))
+            * (vac * (annih (y, t) * (annih (x, s) * (create (x, s) * (create (y, t) * vac))))) := by
+              simp only [mul_assoc]
+        _ = _ := by rw [hL, vac_mul_vac, vac_mul_vac]
+    rw [h0] at h1
+    exact vac_ne_zero (R := R) (ι := V × S) (by rw [← h1]; simp)
 
-theorem fockCAR : CAR (annih (R := R) (ι := ι)) create where
-  aa i j := LinearMap.ext fun w => by
-    simpa [annih] using CliffordAlgebra.contractLeft_comm
-      (Q := (0 : QuadraticForm R (ι →₀ R))) (d := Finsupp.lapply i) (d' := Finsupp.lapply j) w
-  cc i j := LinearMap.ext fun w => by
-    have := ExteriorAlgebra.ι_add_mul_swap (R := R)
-      (Finsupp.single i (1 : R)) (Finsupp.single j 1)
-    simp only [create, Module.End.mul_apply, LinearMap.neg_apply, LinearMap.mulLeft_apply,
-      ← mul_assoc]
-    rw [eq_neg_of_add_eq_zero_left this]
-    exact neg_mul _ _
-  ac i j := LinearMap.ext fun w => by
-    have := CliffordAlgebra.contractLeft_ι_mul (Q := (0 : QuadraticForm R (ι →₀ R)))
-      (d := Finsupp.lapply i) (Finsupp.single j 1) w
-    simp only [create, annih, Module.End.mul_apply, LinearMap.sub_apply,
-      LinearMap.mulLeft_apply]
-    refine Eq.trans this ?_
-    simp only [Finsupp.lapply_apply, Finsupp.single_apply, @eq_comm _ j i]
-    split_ifs <;> simp
-
-omit [DecidableEq ι] in
-theorem annih_one (i : ι) : annih (R := R) i 1 = 0 :=
-  CliffordAlgebra.contractLeft_one (Q := (0 : QuadraticForm R (ι →₀ R))) (Finsupp.lapply i)
-
-variable {V S : Type*} [DecidableEq V] [DecidableEq S] [Fintype S]
-
-/-- One nucleon with label `s` at `x` and one with label `t` at `y`. -/
-noncomputable def twoSite (R : Type*) [CommRing R] (x y : V) (s t : S) :
-    ExteriorAlgebra R (V × S →₀ R) :=
-  create (R := R) (x, s) (create (R := R) (y, t) 1)
-
-theorem number_two_site_left {x y : V} (hxy : x ≠ y) (s t : S) :
-    number (annih (R := R)) create x (twoSite R x y s t) = twoSite R x y s t :=
-  fockCAR.number_apply_create x s _ fun u => by
-    rw [fockCAR.ac_apply, annih_one]; simp [hxy]
-
-theorem number_two_site_right {x y : V} (hxy : x ≠ y) (s t : S) :
-    number (annih (R := R)) create y (twoSite R x y s t) = twoSite R x y s t := by
-  have e : twoSite R x y s t = -(create (R := R) (y, t) (create (R := R) (x, s) 1)) := by
-    have := congrArg (fun f : Module.End R _ => f 1) ((fockCAR (R := R)).cc (x, s) (y, t))
-    simpa using this
-  rw [e, map_neg]
-  congr 1
-  exact fockCAR.number_apply_create y t _ fun u => by
-    rw [fockCAR.ac_apply, annih_one]; simp [Ne.symm hxy]
-
-omit [Fintype S] in
-theorem two_site_ne_zero [Nontrivial R] {x y : V} (hxy : x ≠ y) (s t : S) :
-    twoSite R x y s t ≠ 0 := by
-  intro h0
-  have h1 : annih (R := R) (y, t) (annih (x, s) (twoSite R x y s t)) = 1 := by
-    unfold twoSite
-    rw [fockCAR.ac_apply, fockCAR.ac_apply (x, s) (y, t), annih_one]
-    simp only [Prod.mk.injEq, hxy, false_and, if_true, if_false, map_zero, sub_zero, map_zero]
-    rw [fockCAR.ac_apply, annih_one]; simp
-  rw [h0, map_zero, map_zero] at h1
-  exact zero_ne_one h1
-
-end Fock
+end NonVacuity
 
 end QOU.Nuclear.PackedNetwork

@@ -63,11 +63,7 @@ theorem content_eight (a b ε η N Z : R) (hε : ε ^ 2 = ε) (hη : η ^ 2 = η
     4 * content2 (rows a b ε η)
       = (N + Z) ^ 2 - 16 * (N + Z) + (N - Z) ^ 2 + 8 * (N - Z) + 6 * (ε + η) := by
   subst hN; subst hZ
-  simp only [content2, rows, Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
-    Fin.val_zero, Fin.val_one, Fin.val_two]
-  simp only [show ((3 : Fin 4) : ℕ) = 3 from rfl]
-  push_cast
+  simp [content2, rows, Fin.sum_univ_four]
   linear_combination 2 * hε + 2 * hη
 
 /-- Even-even nuclei of the same mass: asymmetry `D²` with a linear term `8 D`. -/
@@ -90,11 +86,7 @@ theorem pairing_step (a b ε η N Z : R) (hε : ε ^ 2 = ε) (hη : η ^ 2 = η)
 theorem odd_odd_symmetric (a A : R) (hA : A = 2 * (2 * a + 1)) :
     4 * content2 ![a + 1, a + 1, a, a] - (A ^ 2 - 16 * A) = 20 := by
   subst hA
-  simp only [content2, Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
-    Fin.val_zero, Fin.val_one, Fin.val_two]
-  simp only [show ((3 : Fin 4) : ℕ) = 3 from rfl]
-  push_cast
+  simp [content2, Fin.sum_univ_four]
   ring
 
 /-! ### The sign `(−1)^{n(λ)}` is not a pairing term (bean `qou-nvoq`) -/
@@ -106,10 +98,7 @@ def nStat4 (r : Fin 4 → ℕ) : ℕ := ∑ i : Fin 4, (i : ℕ) * r i
 theorem sign_ignores_parity (a b ε η : ℕ) :
     (-1 : R) ^ nStat4 ![a + ε, a, b + η, b] = (-1) ^ (a + b) := by
   have h : nStat4 ![a + ε, a, b + η, b] = (a + b) + 2 * (2 * b + η) := by
-    simp only [nStat4, Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
-      Fin.val_zero, Fin.val_one, Fin.val_two]
-    simp only [show ((3 : Fin 4) : ℕ) = 3 from rfl]
+    simp [nStat4, Fin.sum_univ_four]
     ring
   rw [h, pow_add, pow_mul]; simp
 

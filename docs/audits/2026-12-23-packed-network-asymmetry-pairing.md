@@ -34,7 +34,8 @@ the cost `U` of two nucleons on one site. With `U` infinite the network is packe
 
 | File in `QOU/Nuclear/` | Statements |
 |---|---|
-| `PackedNetworkNoTransfer.lean` | `compression_eq_zero`, `CAR.hop_compression` (1), `CAR.pairTransfer_compression` (2, up to a factor 2), `CAR.hop_mul_hop` and `CAR.exch_apply` (3), `fockCAR` and `two_site_ne_zero` (the relations hold in the exterior algebra, with non-zero states) |
+| `PackedNetworkNoTransfer.lean` | `compression_eq_zero`, `CAR.hop_compression` (1), `CAR.pairTransfer_compression` (2, up to a factor 2), `CAR.hop_mul_hop` and `CAR.exch_apply` (3), `packedPair_spec` (the hypotheses are met by a non-zero projection) |
+| `../../MathlibExt/CanonicalAnticommutation.lean` | `CAR.bilinear`, `ExteriorAlgebra.fockCAR`: the anticommutation relations and their exterior-algebra model |
 | `ExchangeAsymmetryPairingRatio.lean` | `content_eight`, `pairing_step`, `odd_odd_symmetric` (4), `contacts_average` (the `1/A`), `sign_ignores_parity`, `conjugate_sign_alternates` (6) |
 | `LevelFillingAnySpectrum.lean` | `sym_eq_sum`, `sym_nonneg` (needs an ordered ring), `filter_even`, `filter_odd` (5), `no_parity_of_poly` (a polynomial in `Z` has no odd-even term) |
 
