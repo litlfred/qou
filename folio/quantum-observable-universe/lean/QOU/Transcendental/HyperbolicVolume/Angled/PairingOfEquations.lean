@@ -21,7 +21,7 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Angled
 
 open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Archimedean.IdealPoincare
-open QOU.Core.QuaternionPoincare MathlibExt.Plane
+open QOU.Core.QuaternionPoincare QOU.Core.MobiusDivisionRing
 
 /-- **The edge and completeness equations give face pairings with trivial edge holonomy.** -/
 theorem exists_isPairing {n : ℕ} {G : Gluing n} (h : G.WellFormed) (hr : NoReversedEdge G)

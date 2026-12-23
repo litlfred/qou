@@ -1,4 +1,4 @@
-import MathlibExt.LinearAlgebra.PlaneTriples
+import QOU.Core.MobiusDivisionRing
 import QOU.Core.GluingSpin
 
 /-!
@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 namespace QOU.Core.AngledGluing
 
-open QOU.Core.IdealGluingCombinatorics QOU.Core.IdealGluingCycles MathlibExt.Plane
+open QOU.Core.IdealGluingCombinatorics QOU.Core.IdealGluingCycles QOU.Core.MobiusDivisionRing
 
 variable {n : ℕ} {G : Gluing n} {R : Type*} [CommRing R]
 

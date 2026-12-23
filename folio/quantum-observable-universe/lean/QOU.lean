@@ -592,7 +592,6 @@ import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
 import MathlibExt.JetProlongationTheorem
 import MathlibExt.LinearAlgebra.TwistedInvariants
-import MathlibExt.LinearAlgebra.PlaneTriples
 import MathlibExt.LinearAlgebra.SignEquations
 import MathlibExt.SignedMatching
 import MathlibExt.LaurentReciprocalQuadratic

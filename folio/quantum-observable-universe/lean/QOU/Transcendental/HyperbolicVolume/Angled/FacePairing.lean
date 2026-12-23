@@ -1,4 +1,4 @@
-import MathlibExt.LinearAlgebra.PlaneTriples
+import QOU.Core.MobiusDivisionRing
 import QOU.Core.GluingSigns
 import QOU.Transcendental.HyperbolicVolume.Angled.VertexBracket
 
@@ -17,7 +17,7 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Angled
 
 open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Archimedean.IdealPoincare
-open QOU.Core.QuaternionPoincare
+open QOU.Core.QuaternionPoincare QOU.Core.MobiusDivisionRing
 
 /-- **Face pairings that match the ideal vertices.** -/
 theorem exists_facePairing {n : ℕ} {G : Gluing n} (h : G.WellFormed) {p : Fin n × Fin 3 → ℝ}
@@ -45,7 +45,7 @@ theorem exists_facePairing {n : ℕ} {G : Gluing n} (h : G.WellFormed) {p : Fin 
         bracket a b * bracket a c * bracket b' c' := by
       rw [hα]
       field_simp
-    obtain ⟨g, g1, g2, g3⟩ := MathlibExt.Plane.exists_sl_triple (a := a) (b := b)
+    obtain ⟨g, g1, g2, g3⟩ := exists_sl_triple (a := a) (b := b)
       (c := c) (a' := a') (b' := b') (c' := c') (α := α) (β := bracket a b / (α * bracket a' b'))
       (γ := bracket a c / (α * bracket a' c')) (u := (bracket a b)⁻¹) (inv_mul_cancel₀ h1)
       (by change α * _ * bracket a' b' = bracket a b; field_simp)
@@ -89,6 +89,6 @@ theorem exists_facePairing {n : ℕ} {G : Gluing n} (h : G.WellFormed) {p : Fin 
         exact (perm_injective h i k).ne hm
       obtain ⟨c, c0, hc⟩ := hN (G.partner i k).1 (G.partner i k).2 (G.perm i k m) hm'
       rw [h.2.2.2.1, h.2.1] at hc
-      exact ⟨c⁻¹, inv_ne_zero c0, MathlibExt.Plane.inv_mulVec (inv_mul_cancel₀ c0) hc⟩
+      exact ⟨c⁻¹, inv_ne_zero c0, inv_mulVec (inv_mul_cancel₀ c0) hc⟩
 
 end QOU.HyperbolicVolume.Angled
