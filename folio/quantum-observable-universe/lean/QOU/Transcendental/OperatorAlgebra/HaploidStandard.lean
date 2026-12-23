@@ -10,6 +10,9 @@ In a C*-tensor category the **intrinsic dimension** of an object `X` is the leas
 `r = r̄ = η μ*` attains it, that is `‖η μ*‖² = d(X)` (S. Carpi, T. Gaudio, L. Giorgetti and
 R. Hillier, arXiv:2211.12790, Definition 2.17).
 
+The intrinsic dimension is stated as a least element (`IsLeast (conjNorms X) d`), which says both
+that the minimum is attained and what it is; `IsLeast.csInf_eq` turns it into `sInf`.
+
 `IsQSystem.isStandard`: a haploid Q-system with `μ μ* = γ` and isometric unit is standard, and
 `d(X) = ‖η μ*‖² = |γ|` (*ibid.*, Remark 2.18, citing Longo–Roberts Section 6). No rigidity, direct
 sums or subobjects of the category are assumed: the minimum is taken over the solutions that exist.
@@ -42,9 +45,6 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 def conjNorms (X : C) : Set ℝ :=
   {t | ∃ (Y : C) (r : 𝟙_ C ⟶ Y ⊗ X) (rb : 𝟙_ C ⟶ X ⊗ Y), IsConjSol r rb ∧
     t = CStarCategory.norm r * CStarCategory.norm rb}
-
-/-- The intrinsic dimension of `X`: the infimum of `‖r‖ ‖r̄‖` over the solutions. -/
-noncomputable def intrinsicDim (X : C) : ℝ := sInf (conjNorms X)
 
 /-- A Q-system is standard when its solution `r = r̄ = η μ*` attains the intrinsic dimension. -/
 def IsStandardQSystem (X : C) [MonObj X] (γ : ℂ) : Prop :=
