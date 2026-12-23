@@ -125,6 +125,7 @@ sys.path.insert(0, str(HERE.parent / "probes"))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 
 import mpmath as mp  # noqa: E402
+from _precision import fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 # Reuse BOTH probes' own machinery, imported not reimplemented.
@@ -472,10 +473,10 @@ def main() -> int:
         rho_r = 1 / tail if tail > 0 else None
         ok, rel = pb.gate(rho_p, spread, rho_r)
         c4b[p] = {"s_star": mp.nstr(s_par, 6) if s_par is not None else None,
-                  "raw_rho_pade_w": float(rho_p) if rho_p else None,
-                  "rho_root_w": float(rho_r) if rho_r else None,
-                  "raw_gap": float(rel) if rel is not None else None,
-                  "spread": float(spread) if spread is not None else None,
+                  "raw_rho_pade_w": fmt(rho_p) if rho_p else None,
+                  "rho_root_w": fmt(rho_r) if rho_r else None,
+                  "raw_gap": fmt(rel) if rel is not None else None,
+                  "spread": fmt(spread) if spread is not None else None,
                   "raw_gate_pass": ok}
         print(f"  {p:4s}: at s*={mp.nstr(s_par,4)} RAW dlog-Padé rho_pade(w)="
               f"{rho_p and mp.nstr(rho_p,5)} rho_root(w)={rho_r and mp.nstr(rho_r,5)} "
@@ -491,6 +492,8 @@ def main() -> int:
     for p, coefs, cfg in (("odd", oA, CFG_ODD), ("even", eA, CFG_EVEN)):
         c = list(coefs)
         best = None
+        best_sv = None
+        best_gap = None
         n_pass = 0
         for sv in grid:
             if p == "odd":
@@ -514,11 +517,14 @@ def main() -> int:
                 gap = abs(rho / rho_rt_w - 1)
                 if gap < GATE_TOL:
                     n_pass += 1
-                    if best is None or gap < best[1]:
-                        best = (float(sv), float(gap), mp.nstr(mp.sqrt(rho), 8))
+                    if best_gap is None or gap < best_gap:
+                        best_sv = sv
+                        best_gap = gap
+                        best = (fmt(sv), fmt(gap), mp.nstr(mp.sqrt(rho), 8))
         c4c[p] = {"n_gate_pass_on_shared_grid": n_pass, "best": best}
         print(f"  {p:4s}: conformal gate on shared grid passes {n_pass}/{len(grid)}"
-              + (f"  best s={best[0]} gap={best[1]:.3f} rho_zeta={best[2]}" if best else ""),
+              + (f"  best s={mp.nstr(best_sv, 4)} gap={mp.nstr(best_gap, 4)} rho_zeta={best[2]}"
+                 if best else ""),
               flush=True)
     results["C4c_conformal_on_shared_grid"] = c4c
 
@@ -628,10 +634,10 @@ def main() -> int:
         "questions / undecidable-at-k21. Scope-(a): nothing wired, no fit, no tier "
         "change; both probes' machinery imported not reimplemented.")
     wb.add_parameter("KMAX", KMAX)
-    wb.add_parameter("gate_tolerance", float(GATE_TOL))
-    wb.add_parameter("spurious_split_tol_C1", float(SPLIT_TOL))
-    wb.add_parameter("stability_tol_C3", float(STABLE_TOL))
-    wb.add_parameter("seed_sensitivity_tol_C4a", float(SEED_TOL))
+    wb.add_parameter("gate_tolerance", fmt(GATE_TOL))
+    wb.add_parameter("spurious_split_tol_C1", fmt(SPLIT_TOL))
+    wb.add_parameter("stability_tol_C3", fmt(STABLE_TOL))
+    wb.add_parameter("seed_sensitivity_tol_C4a", fmt(SEED_TOL))
     wb.add_data("verdict_key", verdict_key)
     wb.add_data("verdict", verdict_text)
     wb.add_data("decision_flags", flags)

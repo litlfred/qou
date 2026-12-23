@@ -22,9 +22,8 @@ the geometric closure of a word representing it:
 
 A free-group word, a list of letters `(i, b)` with `i : Fin m`, is read as the braid word on
 `m + 1` strands with crossings `σᵢ^±` (`toBraidWord`). Its link is the closure of that braid word
-followed by the padding `pad m = [σ₀, σ₀⁻¹]` (empty when `m = 0`). With the padding every word
-move happens next to a nonempty word, which the second Reidemeister move needs
-(`closureLink_rII`).
+followed by the padding `pad m = [σ₀, σ₀⁻¹]` (empty when `m = 0`), which the second
+Reidemeister move (`closureLink_rII`) removes again.
 
 1. A free reduction step `L₁ ++ (x, b) :: (x, !b) :: L₂ → L₁ ++ L₂` is the second Reidemeister move
    on the braid word, so the class is constant on free-group elements (`linkOfFree`).
@@ -32,19 +31,14 @@ move happens next to a nonempty word, which the second Reidemeister move needs
    subgroup (`fixers`). Each relator lies in it: `σᵢ σⱼ σᵢ = σⱼ σᵢ σⱼ` by the braid relation
    (`closureLink_braid_uniform`), `σᵢ σⱼ = σⱼ σᵢ` by far commutation (`closureLink_far`). So the
    normal closure of the relators lies in it, and the class descends to `Braid m`.
-3. For a nonempty word the padding can be removed, again by the second Reidemeister move
-   (`braidLink_mk`). Every braid on at least two strands has a nonempty word (`exists_ne_nil_mk`),
-   so `braidLink` is the closure of the braid.
-   For the empty word the padding is removed when the closures of `[c, c⁻¹]` and `[]` are
-   Δ-equivalent (`braidLink_mk_of_rIIempty`).
+3. The padding is removed by the second Reidemeister move, for every word, the empty word
+   included (`braidLink_mk`). So `braidLink` is the closure of the braid.
 
 ## Main results
 
 * `GeomBraid.braidLink` — **the closure of an abstract braid, a Δ-class of polygonal links.**
-* `GeomBraid.braidLink_mk` — **for every nonempty word `L`, `braidLink (mk L)` is the class of
+* `GeomBraid.braidLink_mk` — **for every word `L`, `braidLink (mk L)` is the class of
   `closureLink (toBraidWord L)`.**
-* `GeomBraid.braidLink_mk_of_rIIempty` — the same for every word, given that the closures of
-  `[c, c⁻¹]` and of the empty word are Δ-equivalent.
 * `GeomBraid.exists_ne_nil_mk` — every braid on `m + 1 ≥ 2` strands is the class of a nonempty word.
 
 No `sorry`, no axiom, no empirical input.
@@ -179,17 +173,16 @@ noncomputable def braidLink (m : ℕ) : QOU.LinkCarrier.Braid m → LinkClass :=
 lemma braidLink_mk_eq (L : List (Fin m × Bool)) :
     braidLink m (QuotientGroup.mk (mk L)) = ⟦closureLink (toBraidWord L ++ pad m)⟧ := rfl
 
-/-- **For a nonempty word `L`, `braidLink (mk L)` is the Δ-class of `closureLink (toBraidWord L)`.** -/
-theorem braidLink_mk (L : List (Fin m × Bool)) (hL : L ≠ []) :
+/-- **For every word `L`, `braidLink (mk L)` is the Δ-class of `closureLink (toBraidWord L)`.** -/
+theorem braidLink_mk (L : List (Fin m × Bool)) :
     braidLink m (QuotientGroup.mk (mk L)) = ⟦closureLink (toBraidWord L)⟧ := by
   rw [braidLink_mk_eq]
-  obtain ⟨x, L', rfl⟩ := List.exists_cons_of_ne_nil hL
   cases m with
-  | zero => exact x.1.elim0
+  | zero => simp [pad]
   | succ k =>
     apply Quotient.sound
     show DeltaEquiv _ _
-    have h := closureLink_rII (toBraidWord (x :: L')) [] ⟨⟨0, by omega⟩, true⟩
+    have h := closureLink_rII (toBraidWord L) [] ⟨⟨0, by omega⟩, true⟩
     simpa [pad] using h
 
 /-- Every braid is the class of a nonempty word. -/
@@ -201,21 +194,6 @@ theorem exists_ne_nil_mk (b : QOU.LinkCarrier.Braid m) (hm : 0 < m) :
     rw [← mul_inv_cancel (of (⟨0, hm⟩ : Fin m))]; simp [of, inv_mk, invRev, mul_mk]
   congr 1
   rw [← mul_mk, mk_toWord, h1, mul_one]
-
-/-- Given that the closures of `[c, c⁻¹]` and of the empty word are Δ-equivalent, `braidLink (mk L)`
-is the Δ-class of `closureLink (toBraidWord L)` for every word `L`. -/
-theorem braidLink_mk_of_rIIempty
-    (hRIIempty : ∀ c : BraidCrossing (m + 1),
-      DeltaEquiv (closureLink [c, flip c]) (closureLink ([] : BraidWord (m + 1))))
-    (L : List (Fin m × Bool)) :
-    braidLink m (QuotientGroup.mk (mk L)) = ⟦closureLink (toBraidWord L)⟧ := by
-  by_cases hL : L = []
-  · subst hL
-    rw [braidLink_mk_eq]
-    cases m with
-    | zero => rfl
-    | succ k => exact Quotient.sound (hRIIempty _)
-  · exact braidLink_mk L hL
 
 end GeomBraid
 

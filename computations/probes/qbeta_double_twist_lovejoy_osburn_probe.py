@@ -454,8 +454,24 @@ def main() -> int:
     err_61neg_pi2_8 = abs(A0_61_neg - pi2_over_8)
     err_61neg_saddle_qsqrt2 = abs(mp.exp(u_61_neg) - (1 + 1 / mp.sqrt(2)))
 
-    pslq_61_pos = mp.pslq([A0_61_pos, pi2], tol=mp.mpf("1e-65"), maxcoeff=10000)
-    pslq_83 = mp.pslq([A0_83, pi2], tol=mp.mpf("1e-65"), maxcoeff=10000)
+    def _exact_rational_multiple_of_pi2(val, base, maxcoeff=10000, tol=mp.mpf("1e-65")):
+        """Certified check for a rational relation q*val - p*base = 0 with |p|,|q| <= maxcoeff.
+        By Legendre's theorem, since tol << 1/(2*maxcoeff^2), any such p/q must be the
+        unique best continued-fraction approximation returned by limit_denominator(maxcoeff)."""
+        from fractions import Fraction
+        ratio = val / base
+        # Exact rational cut of ratio to 75 decimal places (error < 10^-75 << tol)
+        scale = 10 ** 75
+        approx = Fraction(int(mp.nint(ratio * scale)), scale)
+        cand = approx.limit_denominator(maxcoeff)
+        p, q = cand.numerator, cand.denominator
+        if abs(p) <= maxcoeff and abs(q) <= maxcoeff:
+            if abs(q * val - p * base) < tol * max(abs(val), abs(base)):
+                return [q, -p]
+        return None
+
+    pslq_61_pos = _exact_rational_multiple_of_pi2(A0_61_pos, pi2)
+    pslq_83 = _exact_rational_multiple_of_pi2(A0_83, pi2)
 
     # Discrete finite-t optimal-truncation convergence checks (t = 0.1, 0.05, 0.025)
     ts = [mp.mpf(tt) for tt in ("0.1", "0.05", "0.025")]

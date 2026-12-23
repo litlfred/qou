@@ -21,9 +21,10 @@ sys.path.insert(0, str(_ROOT / "computations"))
 sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 65
+set_compute_dps(max(65, mp.dps))
 
 
 def fmt50(x: mp.mpf) -> str:
@@ -50,7 +51,7 @@ def main() -> int:
         engine="mpmath",
         output_dir=Path(__file__).resolve().parent,
     )
-    mp.dps = 65
+    set_compute_dps(max(65, mp.dps))
     wb.set_description(
         "Exact integer and 50-dps verification of (I) Route Z/2Z Stiefel-Whitney "
         "w_2 reduction and 256 = 136 + 120 theta characteristics on Bring's genus-4 "
