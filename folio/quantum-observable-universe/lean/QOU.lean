@@ -3346,6 +3346,11 @@ import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowFar
 import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowNear
 import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowLink
 import QOU.BraidsAndKnots.Braiding.Chain
+import BraidKnotOctonion.Topology.PL.Braiding.Pieces
+import QOU.Transcendental.BraidKnotOctonion.Braiding.GenPosStep
+import QOU.Transcendental.BraidKnotOctonion.Braiding.GenPosNear
+import QOU.Transcendental.BraidKnotOctonion.Braiding.TurnPosNear
+import QOU.BraidsAndKnots.Braiding.ExistsBraided
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollPassClosure
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollAngular
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollCones
