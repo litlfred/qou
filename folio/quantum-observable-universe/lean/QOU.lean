@@ -1892,6 +1892,7 @@ import QOU.Core.SimplexGluing
 import QOU.Core.SimplexGluingCone
 import QOU.Core.SimplexGluingHolonomy
 import QOU.Core.SimplexGluingRelabel
+import QOU.Core.SimplexGluingSupport
 import QOU.Core.GroupoidLoops
 import QOU.Core.TetrahedraPotential
 import QOU.Core.TwoBridgeSpaceGlue
@@ -1909,6 +1910,7 @@ import QOU.Transcendental.SimplexGluing.Attach
 import QOU.Transcendental.SimplexGluing.AttachCell
 import QOU.Transcendental.SimplexGluing.TetrahedronCell
 import QOU.Transcendental.SimplexGluing.AttachTetrahedron
+import QOU.Transcendental.SimplexGluing.Proper
 import QOU.Transcendental.SimplexGluing.TwoBridgeCovering
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.Transport
