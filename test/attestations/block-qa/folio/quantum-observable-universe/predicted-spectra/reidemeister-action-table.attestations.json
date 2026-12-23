@@ -195,6 +195,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Library ref `QOU/Archimedean/reidemeister_action_table.lean:164` returns seven `claim_*` fields of `ReidemeisterActionTableContext` (self-assuming). The sibling `.lean:107` (different) proves T² − T·(q−q⁻¹) = 1 from the hypothesis T² = (q−q⁻¹)T + 1 (tautology), and encodes the table's preserved/changes columns as `def … : Prop` by cases (`True`/`False` carriers, claimed values as definitions). Table content has errors I checked: the Markov II row says tr × z for β ↦ βσₙ^{±1}, but tr(xσₙ⁻¹) = tr(x(σₙ − h)) = (z−h)·tr(x), and under convention D z − h = 1/(q(q²+1)) ≠ z; the R1 row and the Markov II row carry the same algebra (σᵢ ↦ σᵢσₙ) yet opposite Vol entries (\"changes\" vs \"preserved\"), and R1 cannot change a knot invariant such as volume; the \"R2 (q-deformed)\" row is the Hecke quadratic relation, which is a skein relation, not an isotopy move. Gauge weight q⁻¹ for a negative crossing (md:13) conflicts with ε ∈ {q, −q⁻¹} in `prop:antiparticle-crossing-reversal`"
+      },
+      {
+        "field_hash": {
+          "md": "1d109b97d4dc",
+          "ts": "89a6ae0215f3",
+          "lean": "fbccd8d3511e",
+          "lean_statement": "2992dcefe59e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:07:18.575Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "evidence": "Trace column only: the conjuncts of QOU.MassTheory.Backing.BraidMoveTraces.reidemeister_trace_column are existence and uniqueness of the Ocneanu trace at each z; R2, R3 and far commutation; the Hecke relation and the crossing change; Markov I; Markov II with z and z - (q - 1/q). The sector columns are bookkeeping and the volume column is topology; neither is in Lean, as the text says of the first. The skein row in the crossing-energy normalisation is not in Lean. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The reviewer also wrote the change."
       }
     ],
     "proof-rater-strategy-clarity": [
