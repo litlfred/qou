@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:45:58Z
+updated_at: 2026-12-23T17:49:12Z
 parent: qou-5vkl
 ---
 
@@ -35,3 +35,5 @@ Places that cite it:
 - A Lean pull request has litlfred's yes on a card first.
 
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
+
+Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Matches: isQHolonomic_reduced (ColouredJonesStateSumHolonomic.lean) proves q-holonomicity of the normalised coloured Jones function of every link diagram code, over any field K with s not a root of unity (this includes Q(s)). Note it is over a Field, a candidate for the CommRing ruling. Tagged on branch claude/lane3-cited-links-1798047062 @9ce955d557 (PR pending owner tap).

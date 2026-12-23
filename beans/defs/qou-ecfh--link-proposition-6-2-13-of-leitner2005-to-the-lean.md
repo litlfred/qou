@@ -7,7 +7,7 @@ priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:45:58Z
+updated_at: 2026-12-23T17:49:11Z
 parent: qou-5vkl
 ---
 
@@ -37,3 +37,5 @@ Places that cite it:
 - A Lean pull request has litlfred's yes on a card first.
 
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
+
+Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Partial. integration (LazardTheorem.lean) holds for one-dimensional H_i over a ring with no nilpotent torsion (fields included), so it is more general in the base. But it gives D ≅ Dist(G) for a formal group law G one-geometric over H, and the weak-integration commutator formula; it does not state D ≅ Dist(H) as k-modules directly. Tagged as (part) on branch claude/lane3-cited-links-1798047062 @9ce955d557 (PR pending owner tap).

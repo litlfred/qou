@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:45:58Z
+updated_at: 2026-12-23T17:49:12Z
 parent: qou-5vkl
 ---
 
@@ -37,3 +37,5 @@ Places that cite it:
 - A Lean pull request has litlfred's yes on a card first.
 
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
+
+Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Does not match, not tagged. Remark 1.3 is explanatory (a crossed groupoid with one object is a crossed module; formalization_candidate false). CosimplicialCrossedGroupoid.lean defines CrossedModule directly and has no crossed-groupoid structure, so the remark has nothing to be stated against. Suggest: close as not a formal claim, or define the crossed groupoid and prove the one-object equivalence.

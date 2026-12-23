@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:45:59Z
+updated_at: 2026-12-23T17:49:13Z
 parent: qou-5vkl
 ---
 
@@ -43,3 +43,5 @@ Places that cite it:
 - A Lean pull request has litlfred's yes on a card first.
 
 Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
+
+Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Does not match, not tagged. Theorem 7.1 of Toledano Laredo 2002 is Kohno–Drinfeld: the KZ monodromy on V^⊗n[[h]] is equivalent to the R-matrix action of B_n. casimir_quantumWeyl proves the paper's own Casimir-connection / quantum Weyl group theorem, a different result. The Kohno–Drinfeld theorem is not in the Lean.
