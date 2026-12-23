@@ -2916,6 +2916,7 @@ import QOU.Nuclear.WindingLatticeNormForm
 import QOU.Nuclear.WritheNormalisation
 import QOU.Nuclear.YekutieliTrefoilDiscretization
 import QOU.Nuclear.Zeta4DescentCarrier
+import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
 import QOU.Observations.AppendixSurreals
 import QOU.Observations.AxisConvolutionOperator
@@ -7127,6 +7128,7 @@ import ToricConicOpt.FusionResonance
 import ToricConicOpt.L6a4AngleStructure
 import ToricConicOpt.M004AngleStructure
 import ToricConicOpt.OperatorSelectionStrongDuality
+import ToricConicOpt.OrderedRingFarkas
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
 import TwistedFrobeniusHopf.HopfCubicOddCarrier

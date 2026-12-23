@@ -56,8 +56,9 @@ extracted below, not an axiom: the necessity lemma
 * `not_exists_angleStructure_of_expansion` : the expansion count "every nonempty
   vertex set `W` meets more than `2 * |W|` edges" does not give an angle
   structure. The counterexample `nestedStars` has one vertex star inside
-  another. Rivin's existence theorem uses the angle-weighted cutset
-  inequalities instead; it is not formalised here.
+  another. The exact condition for an angle structure is in `AngleStructureExistence`. That
+  suitable angles come from an ideal polyhedron is Rivin's theorem, which uses the
+  angle-weighted cutset inequalities and is not formalised here.
 
 The base ring is a generic ordered commutative ring `{R : Type*}` with
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (per the §7c
