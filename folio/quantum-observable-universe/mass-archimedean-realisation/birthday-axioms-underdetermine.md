@@ -1,6 +1,6 @@
 **An axiom set that admits a model it was not meant to admit**
 
-The surreal-field axiom system used in this corpus asks for more than an ordered field. It also demands Conway's birthday — a map $\mathrm{birthday} : K \to \mathrm{Ordinal}$ — constrained by six axioms: its values at $0$ and $1$, its invariance under negation, a bound for sums, a bound for averages, and a bound of $\omega$ on the birthdays of real numbers.
+The surreal-field axiom system used in this corpus asks for more than an ordered field. It also demands Conway's birthday — a map $\mathrm{birthday} : K \to \mathrm{Ordinal}$ — constrained by six axioms: its values at $0$ and $1$, its invariance under negation, a bound for sums, a bound for averages of numbers with finite birthdays, and a bound of $\omega$ on the birthdays of real numbers.
 
 Those six do not pin down the intended object.
 
@@ -15,11 +15,9 @@ $$
 
 A function taking only the values $0$ and $1$ is visibly not Conway's birthday, under which $\omega$ is born at stage $\omega$ and the dyadic rationals are spread across every finite stage. Yet it satisfies the axioms in full.
 
-**The axiom with the most design commentary is the one satisfied with the least effort**
+**The average bound is satisfied with the least effort**
 
-The average bound is documented in the corpus as "exactly Conway's $\{L \mid R\}$ recipe" and as "genuinely independent" of the sum bound. Under $\beta$ it holds for a reason that has nothing to do with either: the right-hand side is at least $0 + 1 = 1$ whatever $x$ and $y$ are, and the left-hand side is at most $1$ because $\beta$ is bounded by $1$. The inequality is satisfied by slack alone. Under a bounded birthday the axiom constrains nothing.
-
-That is the sharpest form of the defect. The axiom carrying the most design commentary is the one the unintended model satisfies by default, and no amount of reading the commentary would reveal that — only exhibiting the model does.
+The axiom asks for the average bound only when $x$ and $y$ have finite birthdays, because Conway's birthday violates it at $x = 0$, $y = \omega$: the number $\omega/2$ is born on day $\omega \cdot 2$ ([sign expansions](#thm:conway-gonshor-sign-expansion)). The function $\beta$ satisfies it for all $x$ and $y$, and for a reason that has nothing to do with averages: the right-hand side is at least $0 + 1 = 1$ whatever $x$ and $y$ are, and the left-hand side is at most $1$ because $\beta$ is bounded by $1$. The inequality is satisfied by slack alone. Under a bounded birthday the axiom constrains nothing.
 
 **What follows, and what does not**
 
