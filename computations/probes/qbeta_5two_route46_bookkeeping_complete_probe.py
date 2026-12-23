@@ -58,7 +58,11 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import arg, fabs, im, log, mp, mpf, nstr, pi, polylog, polyroots
+from mpmath import arg, fabs, im, log, mp, mpf, nstr, pi, polylog
+
+if str(pathlib.Path(__file__).resolve().parent.parent) not in _qou_sys.path:
+    _qou_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 Y_CUBIC = [1, -2, 3, -1]
 C_CUBIC = [1, 1, 0, -1]
@@ -74,7 +78,8 @@ def pentagon(x, y):
 
 
 def raw_total(coeffs):
-    rs = polyroots(coeffs, maxsteps=900, extraprec=3500)
+    # Exact algebraic roots over Q (exact_algebraic, sdx8)
+    rs = all_roots_mp(coeffs)
     return sum(sum(rogersL(a) for a in pentagon(z, z)) for z in rs), rs
 
 
@@ -104,7 +109,8 @@ def windings(z0, z1, N=20000):
 
 def derived_total(coeffs):
     """Pentagon Galois sum with the correction READ OFF the winding numbers."""
-    rs = polyroots(coeffs, maxsteps=900, extraprec=3500)
+    # Exact algebraic roots over Q (exact_algebraic, sdx8)
+    rs = all_roots_mp(coeffs)
     r3 = [r for r in rs if fabs(im(r)) < mpf(10) ** -30][0].real
     tot = 0
     detail = []
@@ -172,7 +178,7 @@ def main() -> int:
     })
 
     # ---- G4: correcting Route 45's stated reason ---------------------------
-    rs = polyroots(Y_CUBIC, maxsteps=900, extraprec=3500)
+    rs = all_roots_mp(Y_CUBIC)
     over = 0
     for z in rs:
         A = pentagon(z, z)

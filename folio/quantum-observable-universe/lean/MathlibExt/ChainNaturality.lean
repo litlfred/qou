@@ -1,6 +1,6 @@
 import MathlibExt.AffineSimplicialEmbedding
 import MathlibExt.AffineSimplicialSSet
-import MathlibExt.RelativeChains
+import MathlibExt.AffineRelativeChains
 
 /-!
 # Chain maps between affine simplicial sets

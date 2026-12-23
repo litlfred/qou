@@ -15,11 +15,14 @@
   "title": "Proof that the volume of a closed hyperbolic 3-manifold is its simplicial volume times the regular ideal tetrahedron",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-straight-volume-fundamental-cycle",
-    "papers/quantum-observable-universe/blocks/prop-smearing-simplicial-volume"
+    "papers/quantum-observable-universe/blocks/prop-smearing-simplicial-volume",
+    "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron",
+    "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
   ],
   "cites": [
     "references/thurston1978",
-    "references/gromov1982"
+    "references/gromov1982",
+    "references/milnor1982"
   ],
   "leanRef": "qou:QOU.HyperbolicVolume.exists_volume_eq_mul_simplicialVolume",
   "text": "gromov-thurston-volume-proof.md",
