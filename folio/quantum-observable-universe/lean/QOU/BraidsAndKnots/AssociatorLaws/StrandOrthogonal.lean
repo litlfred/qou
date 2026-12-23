@@ -271,6 +271,46 @@ theorem drinfeld_skein (hη : η_ X X ≫ (β_ X X).hom = s • η_ X X)
   rw [mul_smul, drinfeld_braid, hinv]
   exact key
 
+/-- The relations of `isBMWRep_drinfeld` for the self-duality `dualPairing` of `X`. -/
+theorem isBMWRep_dualPairing (hs : s * s = 1) (hη : η_ X X ≫ (β_ X X).hom = s • η_ X X)
+    (hδ : η_ X X ≫ ε_ X X = δ₀ • 𝟙 (𝟙_ C)) (hu : IsUnit δ₀) (hu' : IsUnit (1 + δ₀))
+    (hK : ∀ f : 𝟙_ C ⟶ 𝟙_ C, ∃ c : K, f = c • 𝟙 _)
+    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = l • ((β_ X X).hom - s • (ε_ X X ≫ η_ X X))) :
+    ∃ (r : Kˣ) (δ : K),
+      (r : K) = s * eval (h * (l * (s * (1 - δ₀)))) 0 E ∧ δ - δ₀ ∈ multiples K h ∧
+      ∀ n : ℕ, IsBMWRep (K := K)
+        (A := End (strandPow (C := Deformed (drinfeld hE hΦ I hN)) X (n + 1)))
+        n (eval (h * l) 0 E - eval (-(h * l)) 0 E) r ((r⁻¹ : Kˣ) : K) δ
+        (crossing (C := Deformed (drinfeld hE hΦ I hN)) X n)
+        (@capCupAt (Deformed (drinfeld hE hΦ I hN)) _ _ X
+          (dualPairing (drinfeld hE hΦ I hN) (drinfeld_unipotent hE hΦ I hN) X X) n) := by
+  set J := NilIdeal.ofNilpotent C h ⟨N, hN⟩
+  set F := drinfeld hE hΦ I hN with hF
+  let su : Kˣ := ⟨s, s, hs, hs⟩
+  have hε : (β_ X X).hom ≫ ε_ X X = s • ε_ X X := braiding_cap X (r := su) hη
+  let P : ExactPairing (C := Deformed F) X X := dualPairing F (drinfeld_unipotent hE hΦ I hN) X X
+  let r : Kˣ := su * expUnit hE hΦ hN (l * (s * (1 - δ₀)))
+  have hP2 : (show X ⊗ X ⟶ 𝟙_ C from P.evaluation') - ε_ X X ∈ J.J _ _ :=
+    dualPairing_evaluation_sub_mem F (drinfeld_unipotent hE hΦ I hN) X X
+  obtain ⟨g, hg⟩ := hP2
+  obtain ⟨c, hc⟩ := hK (η_ X X ≫ g)
+  have hloop : η_ X X ≫ (show X ⊗ X ⟶ 𝟙_ C from P.evaluation') = (δ₀ + h * c) • 𝟙 (𝟙_ C) := by
+    rw [sub_eq_iff_eq_add.1 hg, Preadditive.comp_add, hδ, add_smul, mul_smul, ← hc,
+      Linear.comp_smul, add_comm]
+  have hr : η_ X X ≫ (F.braid X X).hom = (r : K) • η_ X X := drinfeld_cup hE hΦ I hN hη hδ ht
+  obtain ⟨a, ha⟩ := drinfeld_skein hE hΦ I hN hη hε hδ hu ht
+  have hu1 : IsUnit (1 + (δ₀ + h * c)) := by
+    obtain ⟨w, hw⟩ := hu'
+    have h1 : IsUnit (1 + (w⁻¹ : Kˣ) * (h * c)) := by
+      refine isUnit_one_add_of_mem_multiples (A := K) (h := h) ⟨N, hN⟩ ⟨(w⁻¹ : Kˣ) * c, ?_⟩
+      rw [smul_eq_mul]; ring
+    have h2 : 1 + (δ₀ + h * c) = w * (1 + (w⁻¹ : Kˣ) * (h * c)) := by
+      rw [mul_add, ← mul_assoc (w : K), Units.mul_inv, hw]; ring
+    rw [h2]; exact w.isUnit.mul h1
+  refine ⟨r, δ₀ + h * c, rfl, ⟨c, by rw [smul_eq_mul]; ring⟩, fun n => ?_⟩
+  exact @isBMWRep_strand K _ (Deformed F) _ _ _ _ _ _ X P _ r _ _ hr hloop
+    (@skein_of_cap K _ (Deformed F) _ _ _ _ _ _ X P _ r hr _ _ a hloop hu1 (ε_ X X) ha) n
+
 /-- **Drinfeld's braids satisfy the relations of the Birman–Murakami–Wenzl algebra**, for every
 formal associator and every number of strands. The cups are those of `C`, the caps `ε'` are corrected so
 that the zigzags hold in the deformed category, and the crossings are those of the deformed category.
@@ -289,33 +329,9 @@ theorem isBMWRep_drinfeld (hs : s * s = 1) (hη : η_ X X ≫ (β_ X X).hom = s 
         n (eval (h * l) 0 E - eval (-(h * l)) 0 E) r ((r⁻¹ : Kˣ) : K) δ
         (crossing (C := Deformed (drinfeld hE hΦ I hN)) X n)
         (@capCupAt (Deformed (drinfeld hE hΦ I hN)) _ _ X P n) := by
-  set J := NilIdeal.ofNilpotent C h ⟨N, hN⟩
-  set F := drinfeld hE hΦ I hN with hF
-  let su : Kˣ := ⟨s, s, hs, hs⟩
-  have hε : (β_ X X).hom ≫ ε_ X X = s • ε_ X X := braiding_cap X (r := su) hη
-  let P : ExactPairing (C := Deformed F) X X := dualPairing F (drinfeld_unipotent hE hΦ I hN) X X
-  let r : Kˣ := su * expUnit hE hΦ hN (l * (s * (1 - δ₀)))
-  have hP1 : (show 𝟙_ C ⟶ X ⊗ X from P.coevaluation') = η_ X X := rfl
-  have hP2 : (show X ⊗ X ⟶ 𝟙_ C from P.evaluation') - ε_ X X ∈ J.J _ _ :=
-    dualPairing_evaluation_sub_mem F (drinfeld_unipotent hE hΦ I hN) X X
-  obtain ⟨g, hg⟩ := hP2
-  obtain ⟨c, hc⟩ := hK (η_ X X ≫ g)
-  have hloop : η_ X X ≫ (show X ⊗ X ⟶ 𝟙_ C from P.evaluation') = (δ₀ + h * c) • 𝟙 (𝟙_ C) := by
-    rw [sub_eq_iff_eq_add.1 hg, Preadditive.comp_add, hδ, add_smul, mul_smul, ← hc,
-      Linear.comp_smul, add_comm]
-  have hr : η_ X X ≫ (F.braid X X).hom = (r : K) • η_ X X := drinfeld_cup hE hΦ I hN hη hδ ht
-  obtain ⟨a, ha⟩ := drinfeld_skein hE hΦ I hN hη hε hδ hu ht
-  have hu1 : IsUnit (1 + (δ₀ + h * c)) := by
-    obtain ⟨w, hw⟩ := hu'
-    have h1 : IsUnit (1 + (w⁻¹ : Kˣ) * (h * c)) := by
-      refine isUnit_one_add_of_mem_multiples (A := K) (h := h) ⟨N, hN⟩ ⟨(w⁻¹ : Kˣ) * c, ?_⟩
-      rw [smul_eq_mul]; ring
-    have h2 : 1 + (δ₀ + h * c) = w * (1 + (w⁻¹ : Kˣ) * (h * c)) := by
-      rw [mul_add, ← mul_assoc (w : K), Units.mul_inv, hw]; ring
-    rw [h2]; exact w.isUnit.mul h1
-  refine ⟨P, r, δ₀ + h * c, rfl, ⟨c, by rw [smul_eq_mul]; ring⟩, hP1, ⟨g, hg⟩, fun n => ?_⟩
-  exact @isBMWRep_strand K _ (Deformed F) _ _ _ _ _ _ X P _ r _ _ hr hloop
-    (@skein_of_cap K _ (Deformed F) _ _ _ _ _ _ X P _ r hr _ _ a hloop hu1 (ε_ X X) ha) n
+  obtain ⟨r, δ, hr, hδ', h'⟩ := isBMWRep_dualPairing hE hΦ I hN hs hη hδ hu hu' hK ht
+  exact ⟨dualPairing (drinfeld hE hΦ I hN) (drinfeld_unipotent hE hΦ I hN) X X, r, δ, hr, hδ', rfl,
+    dualPairing_evaluation_sub_mem _ (drinfeld_unipotent hE hΦ I hN) X X, h'⟩
 
 end Formal
 
