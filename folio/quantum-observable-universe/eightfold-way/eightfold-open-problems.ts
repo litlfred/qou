@@ -30,6 +30,7 @@ export default remark({
     "rem:flavor-charge-assignments",
     "prop:quantum-weight-multiplicities",
     "prop:quantum-schur-weyl-duality",
+    "prop:weyl-module-dimension",
     "conj:fibre-polynomial-growth",
   ],
   authorNotes: [

@@ -1,16 +1,13 @@
-*The eightfold-way multiplets --- decuplet ($\mathbf{10}$), octet
-($\mathbf{8}$), and singlet ($\mathbf{1}$) --- are the quantum
-Schur--Weyl partners of the Hecke algebra $H_3(q)$ acting on
-$V^{\otimes 3}$, by [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality),
-conditional on $\dim V = 3$ and on the hook-content dimension formula
-\cite{fulton1997}, which is cited.  What is proved here is the row-cap arithmetic:
-the alternating channel $\dim V_{(1^3)} = \binom{N}{3}$ vanishes if and
-only if $N < 3$, and the channel sum
-$N^3 = \binom{N+2}{3} + 2 \cdot 2\binom{N+1}{3} + \binom{N}{3}$ closes for every $N$.
-The duality is used for $q$ not a root of unity.*
+*Let $V$ be the $N$-dimensional vector representation of $\mathcal{U}_q(\mathfrak{gl}_N)$, $q$ not a root of unity. In the decomposition of $V^{\otimes 3}$ by
+[quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality) with $H_3(q)$, the modules labelled by
+$(3)$, $(2,1)$ and $(1^3)$ have dimensions $\binom{N+2}{3}$, $2\binom{N+1}{3}$ and $\binom{N}{3}$ and
+occur with multiplicities $1$, $2$ and $1$, so that
+$N^3 = \binom{N+2}{3} + 2 \cdot 2\binom{N+1}{3} + \binom{N}{3}$. The alternating module
+$V_{(1^3)}$ is zero if and only if $N < 3$. For $N = 3$ the three modules are the eightfold-way multiplets
+--- decuplet ($\mathbf{10}$), octet ($\mathbf{8}$) and singlet ($\mathbf{1}$); and $N = 3$ is the only
+$N$ for which $\dim V_{(3)} = 10$, and the only one for which $\dim V_{(1^3)} = 1$.*
 
-By [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)
-\cite{jimbo1986}, $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ are mutual
+By [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality), $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ are mutual
 centralizers on $V^{\otimes n}$, which splits over the partitions of $n$
 with at most $N$ rows.
 At $n = 3$ (three-strand braiding) and $N = 3$ (three-dimensional
@@ -78,25 +75,12 @@ The following are proved:
   chapter are $8 = 4 + 4 + 0$ at $N = 2$ and $27 = 10 + 16 + 1$ at $N = 3$, so the $N = 2$ deficit sits precisely in the
   vanishing alternating channel and not in some unaccounted-for piece.
 
-**Pending** (see [the open problems of this chapter](#rem:eightfold-open-problems)).
-The same caveat applies here as to the
-[$q$-deformation of the weight lattice](#rem:q-deformation-weight-lattice) above, and here it matters
-because $N = 3$ is the chapter's central open problem.  What is
-proved is the *arithmetic* of the row cap on the channel
-dimensions: $\dim V_{(1^3)}^{\mathfrak{gl}_N}$ is *taken* to be
-$\binom{N}{3}$ and the reasoning is about $\binom{N}{3}$ alone, every step
-an elementary binomial identity, a finite check, or linear integer
-arithmetic.  That the hook-content
-formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited; the
-Schur--Weyl row cap $\ell(\lambda) \leq N$ is part of
-[quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality).  So the tier is *standard mathematics, with a
-proved arithmetic instance* --- not *proved* in the sense the other
-proved rows of this chapter use.
-
-The conclusion is nonetheless correct, because the one cited input, the
-hook-content formula, is textbook.  The eightfold-way classification is not "approximately available"
-at $N = 2$ --- it is structurally unavailable.  This is a structural
-exclusion, and the invariant justifying it is the Schur--Weyl row cap.
+These dimensions are those of the modules themselves: they are the
+[dimension formula](#prop:weyl-module-dimension) at $n = 3$, and the row cap $\ell(\lambda) \leq N$
+is part of [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality). So the eightfold-way
+classification is not "approximately available" at $N = 2$ --- it is structurally unavailable, and the
+invariant that excludes it is the Schur--Weyl row cap. That a construction supplies $N = 3$ is
+[open](#rem:eightfold-open-problems).
 
 **The duality itself is proved for every $N$.**
 Over $\mathbb{C}$, and in the formal proof over any field, for $q \neq 0$ not a root of unity, the images of

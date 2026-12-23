@@ -15,7 +15,8 @@ Quantum Schur–Weyl duality at `n = 3` decomposes `V^{⊗3}` over
     V^{⊗3}  =  ⊕_{λ ⊢ 3, ℓ(λ) ≤ N}  S^λ ⊗ V_λ
 
 with Specht multiplicities `dim S^{(3)} = 1`, `dim S^{(2,1)} = 2`,
-`dim S^{(1³)} = 1`, and Weyl-module dimensions (hook-content formula)
+`dim S^{(1³)} = 1`, and Weyl-module dimensions, proved for the actual modules in
+`BraidKnotOctonion.QuantumGLNotRootOfUnity` (`weyl_module_dimension`, `eightfold_channels`),
 
     dim V_{(3)}   = C(N+2, 3)          symmetric   → decuplet at N = 3
     dim V_{(2,1)} = 2·C(N+1, 3)        mixed       → octet     at N = 3
@@ -165,7 +166,7 @@ theorem schur_weyl_cube_split (N : ℕ) :
     rw [show n + 1 + 2 = n + 2 + 1 by ring, h1, h3, show n + 1 + 1 = n + 2 by ring] at *
     nlinarith
 
-/-- **The row-cap arithmetic (`prop:schur-weyl-eightfold`)**: the alternating channel is empty
+/-- **The row-cap arithmetic**: the alternating channel is empty
 exactly when `N < 3`; the three channels account for all of `V^{⊗3}` for every `N`; and at `N = 2`
 and `N = 3` the dimensions are `4, 2, 0` and `10, 8, 1`. -/
 theorem row_cap_arithmetic (N : ℕ) :

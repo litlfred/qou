@@ -115,6 +115,8 @@ export default chapter({
         "vectors-hadrons-intro",
         "quantum-schur-weyl-duality",
         "quantum-schur-weyl-duality-proof",
+        "weyl-module-dimension",
+        "weyl-module-dimension-proof",
         "adjoint-trace",
         "pawlowski-leitner-basis",
         "pawlowski-leitner-basis-proof",
