@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Markov.Apex
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import QOU.Transcendental.BraidKnotOctonion.Markov.SeparateAxis
 
 set_option autoImplicit false
 
@@ -28,27 +28,7 @@ variable {p : Fin 3 → ℝ} {K : Set (Fin 3 → ℝ)}
 theorem convex_free (hK : Convex ℝ K) (hc : IsCompact K) (hp : p ∉ K) :
     (∃ d₀ : ℝ, ∀ d, d₀ < d → Disjoint (segment ℝ p (axisPt d)) K) ∨
       ∃ d₀ : ℝ, ∀ d, d < d₀ → Disjoint (segment ℝ p (axisPt d)) K := by
-  obtain ⟨f, r, hf, hr⟩ := geometric_hahn_banach_point_closed hK hc.isClosed hp
-  -- tilt the functional so that it changes along the axis
-  obtain ⟨C, hC⟩ := hc.isBounded.exists_norm_le
-  obtain ⟨g, r', hg, hr', hne⟩ : ∃ (g : (Fin 3 → ℝ) →L[ℝ] ℝ) (r' : ℝ), g p < r' ∧
-      (∀ z ∈ K, r' < g z) ∧ g (axisPt 1) ≠ 0 := by
-    by_cases h0 : f (axisPt 1) = 0
-    · set e : (Fin 3 → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj 2
-      set δ := (r - f p) / (2 * (|C| + |p 2| + 1)) with hδ
-      have hq : 0 < 2 * (|C| + |p 2| + 1) := by positivity
-      have hδ0 : 0 < δ := div_pos (by linarith) hq
-      have hδe : δ * (|C| + |p 2| + 1) = (r - f p) / 2 := by
-        rw [hδ, div_mul_eq_mul_div, div_eq_div_iff hq.ne' two_ne_zero]; ring
-      refine ⟨f + δ • e, r - δ * |C|, ?_, fun z hz => ?_, ?_⟩
-      · show f p + δ * p 2 < _
-        nlinarith [le_abs_self (p 2), abs_nonneg C, abs_nonneg (p 2)]
-      · show _ < f z + δ * z 2
-        have h1 : |z 2| ≤ |C| := ((norm_le_pi_norm z 2).trans (hC z hz)).trans (le_abs_self C)
-        nlinarith [neg_abs_le (z 2), hr z hz]
-      · show f (axisPt 1) + δ * (axisPt 1) 2 ≠ 0
-        rw [h0]; simp [axisPt, hδ0.ne']
-    · exact ⟨f, r, hf, hr, h0⟩
+  obtain ⟨g, r', hg, hr', hne⟩ := separate_axis hK hc hp
   have hax : ∀ d, g (axisPt d) = d * g (axisPt 1) := fun d => by
     rw [show axisPt d = d • axisPt 1 by ext i; fin_cases i <;> simp [axisPt], map_smul, smul_eq_mul]
   have free : ∀ d, g (axisPt d) < r' → Disjoint (segment ℝ p (axisPt d)) K := by

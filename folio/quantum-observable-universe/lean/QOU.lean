@@ -5897,6 +5897,7 @@ import QOU.Transcendental.MathlibExt.StdSimplexCompact
 import QOU.Transcendental.MathlibExt.WatsonFCC
 import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
 import QOU.Transcendental.BraidKnotOctonion.Markov.ContinuousDataOf
+import QOU.Transcendental.BraidKnotOctonion.Markov.SeparateAxis
 import QOU.Transcendental.BraidKnotOctonion.Markov.ConvexFree
 import QOU.Transcendental.BraidKnotOctonion.Markov.DeltaInductionSmall
 import QOU.Transcendental.BraidKnotOctonion.Markov.ContinuousDataNext
@@ -5911,6 +5912,7 @@ import QOU.BraidsAndKnots.GenBraid.PathMove
 import BraidKnotOctonion.Topology.PL.Markov.PathSame
 import BraidKnotOctonion.Topology.PL.Markov.PathWord
 import BraidKnotOctonion.Topology.PL.Skein.Affine
+import BraidKnotOctonion.Topology.PL.Skein.Corner
 import BraidKnotOctonion.Topology.PL.Skein.Triple
 import QOU.Transcendental.BraidKnotOctonion.Markov.GoodInductionSmall
 import QOU.Transcendental.BraidKnotOctonion.Markov.GoodStepInduction
