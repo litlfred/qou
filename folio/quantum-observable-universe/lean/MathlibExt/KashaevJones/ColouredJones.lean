@@ -139,18 +139,21 @@ theorem smul_one_injective {J : Type*} [Nonempty J] {R : Type*} [CommRing R] {a 
   have := congrArg (fun v : J →₀ R => v j) (LinearMap.congr_fun h (single j 1))
   simpa using this
 
+omit [NeZero N] in
+/-- `tr μ_J = ∑_i s^{2i-N+1}`. -/
+theorem tr_jonesMu : tr (tens (jonesMu tU N) 1) = ∑ i : Fin N, zp tU (2 * (2 * i - N + 1)) := by
+  rw [tens_one, tr_apply]
+  refine (Fintype.sum_prod_type (fun p : Strand (Fin N) 0 × Fin N => _)).trans ?_
+  refine (Fintype.sum_unique (ι := PUnit) _).trans (sum_congr rfl fun i _ => ?_)
+  have h2 := ampR_single (J := Strand (Fin N) 0) (jonesMu tU N) PUnit.unit i
+  refine (congrArg (fun v : Strand (Fin N) 0 × Fin N →₀ ℤ[T;T⁻¹] => v (PUnit.unit, i)) h2).trans ?_
+  dsimp only
+  rw [jonesMu, linearCombination_single, one_smul, Finsupp.mapDomain_single, Finsupp.single_eq_same]
+
 /-- `tr μ_J ≠ 0` over `ℤ[T, T⁻¹]`: at `T = 1` it is `N`. -/
 theorem qdim_ne_zero : tr (tens (jonesMu tU N) 1) ≠ 0 := by
   intro h
-  have h1 : tr (tens (jonesMu tU N) 1) = ∑ i : Fin N, zp tU (2 * (2 * i - N + 1)) := by
-    rw [tens_one, tr_apply]
-    refine (Fintype.sum_prod_type (fun p : Strand (Fin N) 0 × Fin N => _)).trans ?_
-    refine (Fintype.sum_unique (ι := PUnit) _).trans (sum_congr rfl fun i _ => ?_)
-    have h2 := ampR_single (J := Strand (Fin N) 0) (jonesMu tU N) PUnit.unit i
-    refine (congrArg (fun v : Strand (Fin N) 0 × Fin N →₀ ℤ[T;T⁻¹] => v (PUnit.unit, i)) h2).trans ?_
-    dsimp only
-    rw [jonesMu, linearCombination_single, one_smul, Finsupp.mapDomain_single, Finsupp.single_eq_same]
-  rw [h1] at h
+  rw [tr_jonesMu] at h
   have h3 := congrArg (LaurentPolynomial.eval₂ (Int.castRingHom ℤ) 1) h
   rw [map_sum, map_zero] at h3
   simp only [tU_zpow, LaurentPolynomial.eval₂_T, one_zpow, Units.val_one, sum_const, card_univ, Fintype.card_fin,

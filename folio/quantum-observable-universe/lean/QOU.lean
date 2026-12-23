@@ -749,6 +749,7 @@ import MathlibExt.KashaevJones.KashaevInvariant
 import MathlibExt.KashaevJones.KashaevMixed
 import MathlibExt.KashaevJones.KashaevSums
 import MathlibExt.KashaevJones.KashaevTwist
+import MathlibExt.KashaevJones.LHopital
 import MathlibExt.KashaevJones.Matrices
 import MathlibExt.KashaevJones.OpenInvariant
 import MathlibExt.KashaevJones.QBinomialSums

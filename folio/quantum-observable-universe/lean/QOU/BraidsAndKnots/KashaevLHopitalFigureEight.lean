@@ -30,8 +30,11 @@ vanishes there too, and the normalised value `J` is a `0/0` quotient.
    `⟨4₁⟩_N = Σ_{k<N} Π_{j=1}^{k} |1 − ω^j|²` (`one_sub_mul_one_sub_inv_eq_normSq` on the unit
    circle).
 
-Not proved: that the cyclotomic sum is the coloured Jones polynomial of `4₁` (the cited input),
-and the Murakami–Murakami theorem for general knots. No measured value appears.
+Not proved here: that the cyclotomic sum is the coloured Jones polynomial of `4₁` (the cited
+input). The Murakami–Murakami theorem is proved for every braid in
+`MathlibExt/KashaevJones/KashaevInvariant.lean` (`openInv_kashaev_eq_jones`), and the quotient of
+derivatives for every braid in `MathlibExt/KashaevJones/LHopital.lean` (`kashaev_lhopital`). No
+measured value appears.
 -/
 
 set_option autoImplicit false
