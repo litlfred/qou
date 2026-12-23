@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
+  "kind": "theorem",
+  "title": "Negative rational $j$-invariants of Klein and Bring elliptic quotients, ordered-ring disjointness from real split-nome Tate and colour spectral curves across locally varying $q(x) > 1$ patches, quadratic aether extension $k_{q(x)}$, and rank-$3$ companion $q$-difference $(-r, 0, +r)$ slope splitting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
+    "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations",
+    "papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes"
+  ],
+  "cites": [
+    "references/bring1786",
+    "references/klein1884ikosaeder",
+    "references/riera-rodriguez-1992",
+    "references/tate1974",
+    "references/ramis-sauloy-zhang2013",
+    "references/garoufalidis-le-2005"
+  ],
+  "tags": [
+    "eightfold-way",
+    "brings-surface",
+    "klein-quartic",
+    "elliptic-curves",
+    "q-difference",
+    "newton-polygon"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement",
+  "text": "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes">en/quantum-observable-universe/#thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.8.38</span> <strong>Negative rational <code class="language-math math-inline">j</code>-invariants of Klein and Bring elliptic quotients, ordered-ring disjointness from real split-nome Tate and colour spectral curves across locally varying <code class="language-math math-inline">q(x) > 1</code> patches, quadratic aether extension <code class="language-math math-inline">k_{q(x)}</code>, and rank-<code class="language-math math-inline">3</code> companion <code class="language-math math-inline">q</code>-difference <code class="language-math math-inline">(-r, 0, +r)</code> slope splitting.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. For any Weierstrass elliptic model <code class="language-math math-inline">W = (a_1, a_2, a_3, a_4, a_6)</code> over <code class="language-math math-inline">R</code>, the Tate invariants <code class="language-math math-inline">(c_4, c_6, \Delta)</code> satisfy the universal syzygy <code class="language-math math-inline">c_4^3 - c_6^2 = 1728\,\Delta</code> <span class="cite" data-keys="tate1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/tate1974/">Tate 1974</a>]</span>:</p>
+<ol>
+<li><em>Exact negative rational <code class="language-math math-inline">j</code>-invariants of Klein and Bring elliptic quotients.</em> Over <code class="language-math math-inline">R</code>, the conductor-<code class="language-math math-inline">49</code> elliptic factor <code class="language-math math-inline">E_{\mathrm{Klein}} \colon y^2 + xy = x^3 - x^2 - 2x - 1</code> of Klein's genus-<code class="language-math math-inline">3</code> quartic (<code class="language-math math-inline">\mathrm{Jac}(\Sigma_3) \sim E_{\mathrm{Klein}}^3</code>) <span class="cite" data-keys="klein1884ikosaeder">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/klein1884ikosaeder/">Klein 1884</a>]</span> and the three canonical conductor-<code class="language-math math-inline">50</code> elliptic quotients of Bring's genus-<code class="language-math math-inline">4</code> curve (<code class="language-math math-inline">\mathrm{Jac}(\Sigma_4) \sim E_{50a}^3 \times E_{50b}</code>) <span class="cite" data-keys="bring1786 riera-rodriguez-1992">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bring1786/">Bring 1786</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/riera-rodriguez-1992/">Riera and Rodríguez 1992</a>]</span> have strictly negative discriminants and negative rational <code class="language-math math-inline">j</code>-invariants <code class="language-math math-inline">j = c_4^3 / \Delta \in \mathbb{Q}_{&#x3C; 0}</code>:</li>
+</ol>
+<pre><code class="language-math math-display">  (c_4, \Delta, j)\bigl(E_{\mathrm{Klein}}\bigr) = (105, -343, -3375),
+  \qquad
+  (c_4, \Delta, j)\bigl(E_{50a,1}\bigr) = \bigl(25, -1250, -\tfrac{25}{2}\bigr),</code></pre>
+<pre><code class="language-math math-display">  (c_4, \Delta, j)\bigl(E_{50b}\bigr) = \bigl(16, -1600, -\tfrac{64}{25}\bigr),
+  \qquad
+  (c_4, \Delta, j)\bigl(E_{50a,3}\bigr) = \bigl(145, -800, -\tfrac{121945}{32}\bigr).</code></pre>
+<ol start="2">
+<li><em>Ordered-ring disjointness from real split-nome Tate and colour spectral curves, and quadratic aether extension <code class="language-math math-inline">k_{q(x)}</code>.</em> Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring. Every Weierstrass or real split-nome Tate curve <code class="language-math math-inline">E_{q_T}</code> (<code class="language-math math-inline">0 &#x3C; q_T &#x3C; 1</code>) with <code class="language-math math-inline">\Delta > 0</code> satisfies <code class="language-math math-inline">c_4^3 = 1728\Delta + c_6^2 \ge 1728\Delta > 0</code>, while the colour spectral quartic invariant <code class="language-math math-inline">P_4(s)</code> (with <code class="language-math math-inline">q = s^2</code>) satisfies the sum-of-squares bound</li>
+</ol>
+<pre><code class="language-math math-display">  32\,P_4(s) \;=\; (8s^2 + 2s - 5)^2 + 3(2s - 1)^2 + 36 \;\ge\; 36 \;>\; 0</code></pre>
+<p>alongside positive degree-<code class="language-math math-inline">12</code> discriminant <code class="language-math math-inline">N_{12}(s) > 0</code>, where</p>
+<pre><code class="language-math math-display">  N_{12}(s) \;=\; 16s^{12} + 24s^{11} - 61s^{10} - 70s^9 + 135s^8 + 114s^7 - 164s^6 - 114s^5 + 135s^4 + 70s^3 - 61s^2 - 24s + 16 .</code></pre>
+<p>Consequently, cross-cleared equality against any negative rational <code class="language-math math-inline">j_\Sigma = N_\Sigma / D_\Sigma &#x3C; 0</code> (<code class="language-math math-inline">N_\Sigma &#x3C; 0 &#x3C; D_\Sigma</code>) is impossible over <code class="language-math math-inline">R</code> for every local patch value <code class="language-math math-inline">q(x) > 1</code>. Moreover, a constant rational invariant <code class="language-math math-inline">j_\Sigma \in \mathbb{Q}</code> can satisfy the cleared first-order Laurent modular equation on at most two values of <code class="language-math math-inline">q</code> (failing on at least one of any three distinct patches <code class="language-math math-inline">q_1 &#x3C; q_2 &#x3C; q_3</code>), whereas for every patch <code class="language-math math-inline">q(x) > 1</code> with trace <code class="language-math math-inline">\delta(x) := q(x) + q(x)^{-1}</code>, the quadratic <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> extension <code class="language-math math-inline">k_{q(x)} := R[X]/(X^2 - \delta(x)X + 1)</code> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>) factors <code class="language-math math-inline">(X - q(x))(X - q(x)^{-1}) = X^2 - \delta(x)X + 1</code> with positive hyperbolic discriminant <code class="language-math math-inline">\delta(x)^2 - 4 = (q(x) - q(x)^{-1})^2 > 0</code>.</p>
+<ol start="3">
+<li><em>Rank-<code class="language-math math-inline">3</code> companion <code class="language-math math-inline">q</code>-difference Cayley--Hamilton law, symmetric <code class="language-math math-inline">(-r, 0, +r)</code> Newton-polygon slope splitting, and unipotent Stokes dichotomy.</em> Over <code class="language-math math-inline">R</code>, the companion endomorphism <code class="language-math math-inline">C(a_2, a_1, a_0) \in \mathrm{End}_R(R^3)</code> of the order-<code class="language-math math-inline">3</code> <code class="language-math math-inline">q</code>-difference recurrence <code class="language-math math-inline">\psi_{n+3} + a_2\psi_{n+2} + a_1\psi_{n+1} + a_0\psi_n = 0</code> satisfies <code class="language-math math-inline">\det(\lambda I_3 - C) = \lambda^3 + a_2\lambda^2 + a_1\lambda + a_0</code> and <code class="language-math math-inline">C^3 + a_2 C^2 + a_1 C + a_0 I_3 = 0</code>. For coefficient valuations <code class="language-math math-inline">(v_0, v_1, v_2, v_3) \in \mathbb{Z}^4</code> with consecutive Ramis--Sauloy--Zhang slopes <code class="language-math math-inline">s_k := v_k - v_{k-1}</code> (<code class="language-math math-inline">k = 1, 2, 3</code>) <span class="cite" data-keys="ramis-sauloy-zhang2013">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ramis-sauloy-zhang2013/">Ramis et al. 2013</a>]</span>:
+<ul>
+<li><code class="language-math math-inline">s_1 + s_2 + s_3 = v_3 - v_0</code>, and the scalar cube <code class="language-math math-inline">(\sigma_q - \alpha)^3</code> has zero slope splitting (<code class="language-math math-inline">s_1 = s_2 = s_3 = -v(\alpha)</code>);</li>
+<li>every palindromic unimodular rank-<code class="language-math math-inline">3</code> companion system with valuations <code class="language-math math-inline">(0, -r, -r, 0)</code> (<code class="language-math math-inline">r \ge 1</code>) splits into three distinct symmetric slopes</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-math math-display">  (s_1, s_2, s_3) \;=\; (-r,\; 0,\; +r),
+  \qquad
+  -r \;&#x3C;\; 0 \;&#x3C;\; +r,
+  \qquad
+  s_1 + s_2 + s_3 \;=\; 0,</code></pre>
+<p>realized at <code class="language-math math-inline">r = 1</code> by the unknot colour-shift cubic <code class="language-math math-inline">(X - 1)\bigl(X^2 - (q + q^{-1})X + 1\bigr)</code>, the recurrence <code class="language-math math-inline">J_{k+2} - (q + q^{-1})J_{k+1} + J_k = 0</code> of the unknot coloured Jones function <code class="language-math math-inline">J_k = [k+1]</code> with the constant solution adjoined <span class="cite" data-keys="garoufalidis-le-2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-le-2005/">Garoufalidis and Lê 2005</a>]</span>, at <code class="language-math math-inline">r = 2</code> by the three-strand gluon-unit cubic <code class="language-math math-inline">(X - 1)\bigl(X^2 - uX + 1\bigr)</code> and at <code class="language-math math-inline">r = 4</code> by the figure-eight <code class="language-math math-inline">g^2</code> cubic <code class="language-math math-inline">(X - 1)\bigl(X^2 - (u^2 - 2)X + 1\bigr)</code>, <code class="language-math math-inline">u := 1 - q^2 - q^{-2}</code>, whose coefficients in the Laurent ring <code class="language-math math-inline">R[q, q^{-1}]</code> have lowest <code class="language-math math-inline">q</code>-orders <code class="language-math math-inline">(0, -1, -1, 0)</code>, <code class="language-math math-inline">(0, -2, -2, 0)</code> and <code class="language-math math-inline">(0, -4, -4, 0)</code> respectively; and over strict linearly ordered <code class="language-math math-inline">R</code> with <code class="language-math math-inline">q > 1</code>, an upper-triangular unipotent Stokes operator <code class="language-math math-inline">U(\alpha, \beta, \gamma)</code> commutes with the graded diagonal model <code class="language-math math-inline">\mathrm{diag}(q^{-r}, 1, q^r)</code> if and only if <code class="language-math math-inline">\alpha = \beta = \gamma = 0</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Negative rational $j$-invariants of Klein and Bring elliptic quotients, ordered-ring disjointness from real split-nome Tate and colour spectral curves across locally varying $q(x) &gt; 1$ patches, quadratic aether extension $k_{q(x)}$, and rank-$3$ companion $q$-difference $(-r, 0, +r)$ slope splitting</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-color-su3-from-g2</li><li>papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations</li><li>papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes</dd>
+<dt>cites</dt><dd><ul><li>references/bring1786</li><li>references/klein1884ikosaeder</li><li>references/riera-rodriguez-1992</li><li>references/tate1974</li><li>references/ramis-sauloy-zhang2013</li><li>references/garoufalidis-le-2005</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>brings-surface</li><li>klein-quartic</li><li>elliptic-curves</li><li>q-difference</li><li>newton-polygon</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement</dd>
+<dt>text</dt><dd>klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

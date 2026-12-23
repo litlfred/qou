@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:rigid-dualizing-examples</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-rigid-dualizing-examples",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:rigid-dualizing-examples",
+  "kind": "proof",
+  "title": "Proof that the two complexes are rigid dualizing complexes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples",
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2",
+    "papers/quantum-observable-universe/blocks/thm-dual-rigid-bimodule"
+  ],
+  "text": "rigid-dualizing-examples-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-rigid-dualizing-examples/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:rigid-dualizing-examples</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-rigid-dualizing-examples</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:rigid-dualizing-examples">en/quantum-observable-universe/#prf:rigid-dualizing-examples</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the two complexes are rigid dualizing complexes.</strong> In both cases the complex has one nonzero term. So each condition of the definition can be read on groups <code class="language-math math-inline">\mathrm{Ext}^i</code> of bimodules or modules. Over <code class="language-math math-inline">k</code> every module is projective, hence <code class="language-math math-inline">W \otimes_k W</code> is also the derived tensor product, and the two theorems used below apply to all modules.</p>
+<p><strong>How the conditions read for <code class="language-math math-inline">W[d]</code>.</strong> Let <code class="language-math math-inline">W</code> be a bimodule and <code class="language-math math-inline">W[d]</code> the complex with <code class="language-math math-inline">W</code> in degree <code class="language-math math-inline">-d</code>.</p>
+<ul>
+<li>The complex <code class="language-math math-inline">W[d] \otimes_k W[d]</code> is <code class="language-math math-inline">W \otimes_k W</code> in degree <code class="language-math math-inline">-2d</code>, so <code class="language-math math-inline">R\mathrm{Hom}_{A^e}(A, W[d] \otimes_k W[d])</code> has cohomology <code class="language-math math-inline">\mathrm{Ext}^i_{A^e}(A, W \otimes_k W)</code> in degree <code class="language-math math-inline">i - 2d</code>. A complex with cohomology in one degree is isomorphic to that cohomology in the derived category. Therefore condition 2 holds if these groups are zero for <code class="language-math math-inline">i \neq d</code> and the group for <code class="language-math math-inline">i = d</code> is <code class="language-math math-inline">W</code> as a bimodule.</li>
+<li>The shifts cancel in <code class="language-math math-inline">R\mathrm{Hom}_A(W[d], W[d])</code>, whose cohomology is <code class="language-math math-inline">\mathrm{Ext}^i_A(W, W)</code> in degree <code class="language-math math-inline">i</code>. So the first half of condition 3 says that <code class="language-math math-inline">\mathrm{Ext}^i_A(W, W) = 0</code> for <code class="language-math math-inline">i > 0</code> and that every endomorphism of the left module <code class="language-math math-inline">W</code> is right multiplication by exactly one element of <code class="language-math math-inline">A</code>. The second half is the same statement for right modules and left multiplication.</li>
+</ul>
+<p><strong>The quantum group.</strong> Let <code class="language-math math-inline">W = \omega</code> and <code class="language-math math-inline">d = 3</code>.</p>
+<p><em>Condition 1.</em> By <a href="../../../../../en/quantum-observable-universe/#thm:rigid-dualizing-oq-su2">the theorem on <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code></a>, item 1, all left and all right <code class="language-math math-inline">A</code>-modules have projective dimension at most <code class="language-math math-inline">3</code>. So <code class="language-math math-inline">\mathrm{Ext}^i_A(M, \omega) = 0</code> for every <code class="language-math math-inline">M</code> and every <code class="language-math math-inline">i \geq 4</code>, which means that <code class="language-math math-inline">\omega</code> has injective dimension at most <code class="language-math math-inline">3</code>. The same holds on the right.</p>
+<p><em>Condition 2</em> is item 5 of that theorem.</p>
+<p><em>Condition 3.</em> As a left module <code class="language-math math-inline">\omega</code> is <code class="language-math math-inline">A</code>. As a right module it is free of rank one too: <code class="language-math math-inline">x \mapsto \nu^{-1}(x)</code> is an isomorphism from the right module <code class="language-math math-inline">A</code> to <code class="language-math math-inline">\omega</code>, because <code class="language-math math-inline">\nu^{-1}(x)\,\nu^{-1}(y) = \nu^{-1}(xy)</code>. Free modules are projective, so the higher groups <code class="language-math math-inline">\mathrm{Ext}^i(\omega, \omega)</code> are zero on both sides. An endomorphism <code class="language-math math-inline">f</code> of the left module satisfies <code class="language-math math-inline">f(w) = w\,f(1)</code>, and <code class="language-math math-inline">w\,f(1) = w \cdot \nu(f(1))</code>, so it is right multiplication by <code class="language-math math-inline">\nu(f(1))</code>, and by no other element, as one sees at <code class="language-math math-inline">w = 1</code>. An endomorphism <code class="language-math math-inline">f</code> of the right module satisfies <code class="language-math math-inline">f(w) = f(1 \cdot \nu(w)) = f(1)\,w</code>, so it is left multiplication by <code class="language-math math-inline">f(1)</code> and by no other element.</p>
+<p><strong>The finite-dimensional algebra.</strong> Let <code class="language-math math-inline">W = B^*</code> and <code class="language-math math-inline">d = 0</code>. We use <a href="../../../../../en/quantum-observable-universe/#thm:dual-rigid-bimodule">the theorem on the dual of a finite algebra</a> for <code class="language-math math-inline">B</code> and for <code class="language-math math-inline">B^{\mathrm{op}}</code>. The dual of <code class="language-math math-inline">B^{\mathrm{op}}</code> is the same space <code class="language-math math-inline">B^*</code> with left and right exchanged, so what the theorem says about the left module <code class="language-math math-inline">B^*</code> holds for the right module too.</p>
+<p><em>Condition 1.</em> By item 1 of that theorem, <code class="language-math math-inline">\mathrm{Ext}^i_B(M, B^*) = 0</code> for all <code class="language-math math-inline">M</code> and all <code class="language-math math-inline">i > 0</code>. So <code class="language-math math-inline">B^*</code> is injective, on the left and on the right.</p>
+<p><em>Condition 2.</em> By item 2, the groups <code class="language-math math-inline">\mathrm{Ext}^i_{B^e}(B, B^* \otimes_k B^*)</code> are zero for <code class="language-math math-inline">i > 0</code>, and the map <code class="language-math math-inline">\rho_0</code> is an isomorphism of bimodules from <code class="language-math math-inline">B^*</code> to the group for <code class="language-math math-inline">i = 0</code>, which is <code class="language-math math-inline">\mathrm{Hom}_{B^e}(B, B^* \otimes_k B^*)</code>.</p>
+<p><em>Condition 3.</em> Since <code class="language-math math-inline">B^*</code> is injective on both sides, <code class="language-math math-inline">\mathrm{Ext}^i(B^*, B^*) = 0</code> for <code class="language-math math-inline">i > 0</code> on both sides. By item 1 the bimodule <code class="language-math math-inline">B^*</code> is balanced: every endomorphism of the left module is right multiplication by exactly one element of <code class="language-math math-inline">B</code>. For <code class="language-math math-inline">B^{\mathrm{op}}</code> this is the statement for right modules. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-examples-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-examples-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:rigid-dualizing-examples</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the two complexes are rigid dualizing complexes</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples</li><li>papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2</li><li>papers/quantum-observable-universe/blocks/thm-dual-rigid-bimodule</li></ul></dd>
+<dt>text</dt><dd>rigid-dualizing-examples-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
