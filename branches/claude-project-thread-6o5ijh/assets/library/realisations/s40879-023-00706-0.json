@@ -1,0 +1,1173 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "s40879-023-00706-0",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "s40879-023-00706-0#corollary:5.10",
+   "kind": "corollary",
+   "number": "5.10",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.IsBring.unique_theta",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean",
+      "line": 406
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.BringTheta",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringTheta/RiemannRoch.IsBring.unique_theta",
+     "description": {
+      "layer": "L2",
+      "text": "**The unique invariant theta characteristic.** On Bring's curve there is a divisor class `Θ` with\n`2 Θ` canonical that all automorphisms leave invariant. For each subgroup `H` of index at most 2 in\nthe automorphism group, every theta characteristic that `H` leaves invariant is equivalent to `Θ`.\nThe automorphism group is `S₅`, so `H` is the whole group or `A₅`.\n\nProved in part. Missing: that the meromorphic functions on the Riemann surface of Bring's curve are this function field."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean",
+      "line": 1196
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.BringThetaCharacteristicsSymplectic",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic",
+     "description": {
+      "layer": "L2",
+      "text": "**Braden–Disney-Hogg (2024), Corollary 5.10, on the model `H = V₀ ⊕ V₀*`.**\nBring's curve has a unique theta characteristic invariant under its automorphism group `S₅`,\nand it is even: among all quadratic refinements `q` of `ω`, `q` is `S₅`-invariant exactly when\n`q = q₀`, and `q₀` has Arf parameter `q₀(0) = 0`. The source attributes existence to its refs\n[8], [11]; this proof is self-contained on the model (already under the 5-cycle alone,\n`unique_fiveCycle_invariant_quadRefinement`). The identification of the model with\n`H₁(Bring; 𝔽₂)` and of theta characteristics with quadratic refinements is the source's;\nsee the scope note of §6.\n\nProved in part. Missing: that the module is the first homology of the curve."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "40-43",
+   "section": "Even characteristics",
+   "sectionFile": "sections/sec-020-53-even-characteristics.md",
+   "block": "cor-sec-020-02",
+   "excerpt": {
+    "text": "Bring’s curve has a unique theta characteristic invariant under the action of the automorphism group, which is also the theta characteristic invariant under the A5 subgroup found in [11]. The existence of the unique invariant theta characteristic was known in [8], but it had not been identiﬁed. This we rectify with the following result.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#corollary:5.7",
+   "kind": "corollary",
+   "number": "5.7",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BringsSurface.ThetaSymplectic.bdh_odd_theta_orbit_decomposition",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean",
+      "line": 1131
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.BringThetaCharacteristicsSymplectic",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_odd_theta_orbit_decomposition",
+     "description": {
+      "layer": "L2",
+      "text": "**Braden–Disney-Hogg (2024), Corollary 5.7, on the model `H = V₀ ⊕ V₀*`.**\nThe `S₅`-orbits of the odd theta characteristics of Bring's curve have sizes\n`20, 20, 20, 60` (sum `120`).\n\nOn the model, a theta characteristic is `q_c = q₀ + ω(c, ·)` (`existsUnique_char_of_isQuadRefinement`),\nit is odd exactly when `q₀(c) = 1`, and `S₅` moves it by moving `c` under `Φ` (`qc_comp_Phi`).\nSo the statement is: the four orbits `S₅ · c_i` of the seeds have the listed sizes, are pairwise\ndisjoint, and together are the `120` points with `q₀ = 1`. The identification of the model with\n`H₁(Bring; 𝔽₂)` is the source's (§2.2–2.3, §5.3); see the scope note of §6.\n\nProved in part. Missing: that the module is the first homology of the curve."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringTritangentPlanes.tritangent_planes",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentOrbits.lean",
+      "line": 420
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringTritangentOrbits",
+     "href": "en/lean/qou/#/m/MathlibExt.BringTritangentOrbits/BringTritangentPlanes.tritangent_planes",
+     "description": {
+      "layer": "L2",
+      "text": "**120 tritangent planes of Bring's curve.** With `α`, `β`, `γ` the roots of\n`X³ + 2X² + 3X + 4`, all planes `β xᵢ = γ xⱼ`, `γ xᵢ = α xⱼ`, `α xᵢ = β xⱼ` are tritangent and\ntheir three points of contact are Weierstrass points; all planes\n`h(α) xᵢ + h(β) xⱼ + h(γ) xₖ = 0` with `h(X) = (X - 1)(X + 4)` are tritangent and exactly one of\ntheir points of contact is a Weierstrass point. These are orbits of `S₅` with 20, 20, 20 and 60\nelements, which are disjoint, so there are 120 planes.\n\nProved in part. Missing: that the odd theta characteristics correspond to these planes."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "39-40",
+   "section": "Tritangent planes and odd characteristics",
+   "sectionFile": "sections/sec-019-52-tritangent-planes-and-odd-characteristics.md",
+   "block": "cor-sec-019-02",
+   "excerpt": {
+    "text": "The orbit decomposition of odd theta characteristics on Bring’s curve is 120 = 20 + 20 + 20 + 60. (20) Proof The characteristics coming from the tritangent planes are T (1) α jk = \u0002 i=1 i̸= j,k Wi jk, T (2) i jk = Wi jk + O+ i jk + O− i jk.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:2.11",
+   "kind": "proposition",
+   "number": "2.11",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.card_le_of_genus_four",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourMaximal.lean",
+      "line": 244
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.GenusFourMaximal",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.GenusFourMaximal/RiemannRoch.card_le_of_genus_four",
+     "description": {
+      "layer": "L2",
+      "text": "**At most 120 automorphisms in genus 4.** Let `E` be the function field of a curve of genus 4\nover an algebraically closed field of characteristic 0. A finite group of automorphisms has at most\n120 elements, and if it has 120 elements, the curve is Bring's curve.\n\nProved in part. Missing: that the automorphism group of each curve of genus 4 is finite, and the link from Riemann surfaces to function fields; that the automorphism group of Bring's curve is `S₅` is `autEquivPerm'`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[67]",
+   "pages": "14-17",
+   "section": "The automorphism group",
+   "sectionFile": "sections/sec-006-23-the-automorphism-group.md",
+   "block": "prop-sec-006-01",
+   "excerpt": {
+    "text": "Aut(B) = S5. This is the maximal possible automorphism group for a genus 4 surface, and Bring’s curve is the only curve to achieve it. Wiman’s proof was enumerative and produced equations for the curves with a given automorphism group. He had previously dealt with the hyperelliptic curves and their automorphism groups and for non-hyperelliptic curves C of genus 4 he began with the canonical embedd",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:2.13",
+   "kind": "proposition",
+   "number": "2.13",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringPlaneSextic.quarter_turn",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringQuarterTurn.lean",
+      "line": 176
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringQuarterTurn",
+     "href": "en/lean/qou/#/m/MathlibExt.BringQuarterTurn/BringPlaneSextic.quarter_turn",
+     "description": {
+      "layer": "L2",
+      "text": "**The plane sextic has an explicit automorphism `U` of order four, and `U` with the\ncollineations `R` and `S` generates `S₅`.** `U` maps the sextic to itself, induces the 4-cycle\n`turnPerm` of the coordinates of Bring's curve, and its square is `[X : Y : Z] ↦ [X : Z : Y]`. The\ntwo collineations induce `flipPerm` and `finRotate 5`, and the three permutations generate `S₅`.\nThat `S₅` is the whole automorphism group is `Hyperelliptic.IsBring.autEquivPerm'`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "14-17",
+   "section": "The automorphism group",
+   "sectionFile": "sections/sec-006-23-the-automorphism-group.md",
+   "block": "prop-sec-006-03",
+   "excerpt": {
+    "text": "The map U : (x, y) → \u0019 −y5 + x3y −3xy2 + 1 (y −x2)(y3 −x) , −y2x −1 y3 −x \u001a is an automorphism of the HC-model, and together with R and S generates the entire automorphism group S5. 11 A variation on this pencil has been used to explain why Bring’s curve is uniquely deﬁned as an A5- invariantcurveofgenus4,butthereisa1-parameterfamilyofdimension4 A5-invariantprincipallypolarised abelian varieties, ",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:2.8",
+   "kind": "proposition",
+   "number": "2.8",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.IsBring.theta",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean",
+      "line": 251
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.BringTheta",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringTheta/RiemannRoch.IsBring.theta",
+     "description": {
+      "layer": "L2",
+      "text": "**The canonical class and the invariant theta characteristic of Bring's curve.** There are three\npoints `a`, `b`, `c`, the poles of two functions `t` and `w` of degree 3, and an automorphism `σ` of\norder 5 such that:\n\n* `a + 2b + 3c` is a canonical divisor, and it is equivalent to `L + L'`, with `L' = 2b + c` the\n  poles of `t` and `L = a + 2c` the poles of `w`;\n* `5 (L' - L)` is the divisor of a function;\n* `Θ = 3a + b - c` is a theta characteristic, equivalent to `3 (L' - L) + L`, and every\n  automorphism leaves its class invariant;\n* a theta characteristic with a class that `σ` leaves invariant is equivalent to `Θ`.\n\nProved in part. Missing: that `a`, `b`, `c` are the points with these names in the source, and that the meromorphic functions on the Riemann surface of Bring's curve are this function field."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[8]",
+   "pages": "4-11",
+   "section": "Basic properties",
+   "sectionFile": "sections/sec-004-21-basic-properties.md",
+   "block": "prop-sec-004-03",
+   "excerpt": {
+    "text": "The canonical divisor class on Bring’s curve B is [KB] = [a + 2b + 3c]. Proof This may be shown analytically or (as given in the accompanying note- book) entirely using computer algebra. To show this analytically we use div(dx) = −2(4c + d) + RF.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:2.9",
+   "kind": "proposition",
+   "number": "2.9",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringPlaneSextic.plane_model",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean",
+      "line": 613
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringPlaneSextic",
+     "href": "en/lean/qou/#/m/MathlibExt.BringPlaneSextic/BringPlaneSextic.plane_model",
+     "description": {
+      "layer": "L2",
+      "text": "**The plane sextic is a model of Bring's curve.** `toBring` maps the plane to the surface\n`Σ xₖ = Σ xₖ³ = 0`, and the sextic is the preimage of Bring's curve. `toPlane` maps Bring's curve\nto the sextic. Both composites are the identity up to a scalar, which vanishes only at the finitely\nmany points of `sextic_exceptional` and `bring_exceptional`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "4-11",
+   "section": "Basic properties",
+   "sectionFile": "sections/sec-004-21-basic-properties.md",
+   "block": "prop-sec-004-04",
+   "excerpt": {
+    "text": "The HC-model (2) is a model of Bring’s curve (1). Proof We will prove this by explicitly constructing the birational transform. To do so we make use of the proof of [22, Theorem 3], where the author considers a particular Clebsch hexagon,3 constructs a pencil of plane sextics from this, and ﬁnds Bring’s 3 For the purposes of this deﬁnition a hexagon is a set of six points in P2 no three of which a",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:3.1",
+   "kind": "proposition",
+   "number": "3.1",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.IsBring.orbits",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean",
+      "line": 136
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.BringOrbits",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringOrbits/RiemannRoch.IsBring.orbits",
+     "description": {
+      "layer": "L2",
+      "text": "**The short orbits of Bring's curve.** The automorphism group has order 120, and it has\nexactly three orbits of fewer than 120 points. They have 24, 30 and 60 points.\n\nProved in part. Missing: that the meromorphic functions on the Riemann surface of Bring's curve are this function field."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[67]",
+   "pages": "17-19",
+   "section": "Geometric points",
+   "sectionFile": "sections/sec-007-3-geometric-points.md",
+   "block": "prop-sec-007-01",
+   "excerpt": {
+    "text": "There are only three orbits orbits of points of size less than 120 on B and these have sizes 24, 30, and 60 respectively. Proof By [27, III.7.7] we know the stabilizer of a point must be a cyclic group. The cyclic subgroups of S5 are C2, C3, C4, C5, C6; the corresponding orbits would thus be of (respective) sizes 60, 40, 30, 24 or 20. To obtain Wiman’s result we must show that C3 does not ﬁx a poi",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:3.3",
+   "kind": "proposition",
+   "number": "3.3",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.IsBring.weierstrass_transitive",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean",
+      "line": 63
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.BringGenus.WeierstrassTransitive",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.BringGenus.WeierstrassTransitive/RiemannRoch.IsBring.weierstrass_transitive",
+     "description": {
+      "layer": "L2",
+      "text": "**Bring's curve has exactly 60 Weierstrass points, and its automorphisms permute them\ntransitively** (Braden and Disney-Hogg, Proposition 3.3). The points are listed in\n`IsBring.weierstrass_points`, and the automorphism group is `S₅` by `IsBring.autEquivPerm`.\n\nProved in part. Missing: that the meromorphic functions on the Riemann surface of Bring's curve are this function field."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[24]",
+   "pages": "19-22",
+   "section": "Weierstrass points",
+   "sectionFile": "sections/sec-008-31-weierstrass-points.md",
+   "block": "prop-sec-008-01",
+   "excerpt": {
+    "text": "Bring’s curve has 60 Weierstrass points, on which Aut(B) acts transitively. Letting {α, β, γ } be the roots of the cubic x3 + 2x2 + 3x + 4, these are given in the P4-model by Wi jk where, for example, W345 = [1 : 1 : α : β : γ ]. Proof Edge, working in the P4-model, identiﬁes the Weierstrass points with the 60 intersections of the curve with the ten planes i j = {xi = x j}. To do this, Edge quotes",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:3.8",
+   "kind": "proposition",
+   "number": "3.8",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringCyclicFixedPoints.fixed_order_five_iff",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringCyclicFixedPoints.lean",
+      "line": 178
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringCyclicFixedPoints",
+     "href": "en/lean/qou/#/m/MathlibExt.BringCyclicFixedPoints/BringCyclicFixedPoints.fixed_order_five_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**The points of Bring's curve fixed by an automorphism of order 5** are the permutations of\n`[1 : ζ : ζ² : ζ³ : ζ⁴]`.\n\nEvery automorphism of the function field of the curve is a permutation of the coordinates\n(`RiemannRoch.IsBring.automorphism` in `QOU.MathlibExt.BringGenus`).\n\nProved in part. Missing: that these points are the face centres of the tessellation, and their coordinates in the plane model."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "22-23",
+   "section": "Vertices and face-centres",
+   "sectionFile": "sections/sec-009-32-vertices-and-face-centres.md",
+   "block": "prop-sec-009-01",
+   "excerpt": {
+    "text": "The face-centres are exactly the points ﬁxed by an order-5 auto- morphism of the curve. They are given in the P4-model by the permutations of [1 : ζ : ζ 2 : ζ 3 : ζ 4]. The corresponding points in the normalisation B of the HC-model are the desingularizations of Vk, together with a, b, c, d, and • [−2ζ 3 −2ζ 2 : ζ 3 + ζ 2 −1 : 1] = [ √ 5 + 1 : − √ 5/2 −3/2 : 1] = [2 j : j′ −2 : 1], • [−2ζ 3 −2 : −",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:3.9",
+   "kind": "proposition",
+   "number": "3.9",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringCyclicFixedPoints.fixed_order_four_iff",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringCyclicFixedPoints.lean",
+      "line": 109
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringCyclicFixedPoints",
+     "href": "en/lean/qou/#/m/MathlibExt.BringCyclicFixedPoints/BringCyclicFixedPoints.fixed_order_four_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**The points of Bring's curve fixed by an automorphism of order 4** are the permutations of\n`[1 : i : -1 : -i : 0]`.\n\nEvery automorphism of the function field of the curve is a permutation of the coordinates\n(`RiemannRoch.IsBring.automorphism` in `QOU.MathlibExt.BringGenus`).\n\nProved in part. Missing: that these points are the vertices of the tessellation."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "22-23",
+   "section": "Vertices and face-centres",
+   "sectionFile": "sections/sec-009-32-vertices-and-face-centres.md",
+   "block": "prop-sec-009-02",
+   "excerpt": {
+    "text": "The vertices are exactly the points ﬁxed by an order-4 auto- mor- phism of the curve. They are given in the P4-model by the permutations of [1 : i : −1 : −i : 0]. We could use our birational map as above to give the vertices in HC coordinates, but these are not very illuminating. For example, that vertex [1 : i : −1 : −i : 0] maps to [X : Y : Z] = \u000e (3ζ 3 −ζ 2 + 2ζ + 1)i + 3ζ 3 + 3ζ 2 + 5 : (2ζ 3 ",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:4.1",
+   "kind": "proposition",
+   "number": "4.1",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.IsBring.quotient_table",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean",
+      "line": 288
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.BringQuotients",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringQuotients/RiemannRoch.IsBring.quotient_table",
+     "description": {
+      "layer": "L2",
+      "text": "**Quotients of Bring's curve by cyclic groups.** For a permutation `π` of the coordinates of\nthe given cycle type, `φ π` fixes `n` points and the quotient by its group has genus `g'`:\n(12): 6, 1; (123): 0, 2; (12)(34): 2, 2; (1234): 2, 1; (123)(45): 0, 1; (12345): 4, 0.\n\nProved in part. Missing: the column of the normalisers, and that the meromorphic functions on the Riemann surface of Bring's curve are this function field; the genus for the type of order 6 is 1 here and 0 in the source."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "24-25",
+   "section": "Genera of quotients",
+   "sectionFile": "sections/sec-011-41-genera-of-quotients.md",
+   "block": "prop-sec-011-01",
+   "excerpt": {
+    "text": "The data of the quotients of B by subgroups ⟨σ⟩⩽S5 is summarised by the following table: σ",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:4.6",
+   "kind": "proposition",
+   "number": "4.6",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringJacobianProduct.bring_jacobian_product",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringJacobianProduct.lean",
+      "line": 140
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringJacobianProduct",
+     "href": "en/lean/qou/#/m/MathlibExt.BringJacobianProduct/BringJacobianProduct.bring_jacobian_product",
+     "description": {
+      "layer": "L2",
+      "text": "**`Jac ≅ E₂³ × E₁`** (Braden–Disney-Hogg, Proposition 4.6), for the quotient by the period\nlattice: `E₂` has periods `1, 5τ` and `E₁` has periods `1, τ`. The isomorphism sends the class of\n`v` to the class of `U v`, with `U` linear over `K` and invertible.\n\nProved in part. Missing: that the Jacobian of Bring's curve is the quotient by the lattice of the period matrix `τ P`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[29]",
+   "pages": "35-38",
+   "section": "Summarising",
+   "sectionFile": "sections/sec-016-46-summarising.md",
+   "block": "prop-sec-016-02",
+   "excerpt": {
+    "text": "The Jacobian of Bring’s curve is isomorphic as a complex torus to E3 2 ×E1. Proof The proof in [29] is very general, considering Jacobians whose period matrix is invariant under Sn for any n. The isomorphism from the period matrix given in [54] is C #1 τ M$ \u0019D 0 0 E \u001a = #1, τ diag(5, 5, 5, 1)$ 27 The isogeny classes 450b and 50b merge over Q[ √ −15].",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:5.12",
+   "kind": "proposition",
+   "number": "5.12",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.IsBring.theta",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean",
+      "line": 251
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.BringTheta",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringTheta/RiemannRoch.IsBring.theta",
+     "description": {
+      "layer": "L2",
+      "text": "**The canonical class and the invariant theta characteristic of Bring's curve.** There are three\npoints `a`, `b`, `c`, the poles of two functions `t` and `w` of degree 3, and an automorphism `σ` of\norder 5 such that:\n\n* `a + 2b + 3c` is a canonical divisor, and it is equivalent to `L + L'`, with `L' = 2b + c` the\n  poles of `t` and `L = a + 2c` the poles of `w`;\n* `5 (L' - L)` is the divisor of a function;\n* `Θ = 3a + b - c` is a theta characteristic, equivalent to `3 (L' - L) + L`, and every\n  automorphism leaves its class invariant;\n* a theta characteristic with a class that `σ` leaves invariant is equivalent to `Θ`.\n\nProved in part. Missing: the same two statements, and that `2d + b`, which is `L` in the source, is equivalent to `a + 2c`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "40-43",
+   "section": "Even characteristics",
+   "sectionFile": "sections/sec-020-53-even-characteristics.md",
+   "block": "prop-sec-020-04",
+   "excerpt": {
+    "text": "The divisors L, L′ satisfy the properties described in [11], namely \u001b ∼3(L′ −L) + L, KB ∼L + L′, 0 ∼5(L′ −L). Proof This is straightforward veriﬁcation from the deﬁnitions. 29 Under the action of S, the orbit decompositions are 120 = 24×5 and 136 = 1 + 27×5. 30 The ﬁnal part of the proof in that paper, showing invariance under the order-2 generator of PSL2(F7), is in our opinion incomplete; Kallel",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#proposition:5.6",
+   "kind": "proposition",
+   "number": "5.6",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringTritangentPlanes.tritangent_planes",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentOrbits.lean",
+      "line": 420
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringTritangentOrbits",
+     "href": "en/lean/qou/#/m/MathlibExt.BringTritangentOrbits/BringTritangentPlanes.tritangent_planes",
+     "description": {
+      "layer": "L2",
+      "text": "**120 tritangent planes of Bring's curve.** With `α`, `β`, `γ` the roots of\n`X³ + 2X² + 3X + 4`, all planes `β xᵢ = γ xⱼ`, `γ xᵢ = α xⱼ`, `α xᵢ = β xⱼ` are tritangent and\ntheir three points of contact are Weierstrass points; all planes\n`h(α) xᵢ + h(β) xⱼ + h(γ) xₖ = 0` with `h(X) = (X - 1)(X + 4)` are tritangent and exactly one of\ntheir points of contact is a Weierstrass point. These are orbits of `S₅` with 20, 20, 20 and 60\nelements, which are disjoint, so there are 120 planes.\n\nProved in part. Missing: that there are no other tritangent planes."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[25]",
+   "pages": "39-40",
+   "section": "Tritangent planes and odd characteristics",
+   "sectionFile": "sections/sec-019-52-tritangent-planes-and-odd-characteristics.md",
+   "block": "prop-sec-019-01",
+   "excerpt": {
+    "text": "The 120 tritangent planes on Bring’s curve split into two classes, 60 in each class; (i) those where all three contact points are Weierstrass points, and (ii) those where only one contact points is a Weierstrass point. Planes in the ﬁrst and second class respectively have equations (recalling notation from Sect. 3.1) (1) α jk ..= \u001bx j β −xk γ = 0",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#theorem:2.12",
+   "kind": "theorem",
+   "number": "2.12",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BringPlaneSextic.exists_collineations",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean",
+      "line": 488
+     },
+     "package": "qou",
+     "module": "MathlibExt.BringPlaneSextic",
+     "href": "en/lean/qou/#/m/MathlibExt.BringPlaneSextic/BringPlaneSextic.exists_collineations",
+     "description": {
+      "layer": "L2",
+      "text": "**`A₅` acts on the plane model of Bring's curve by collineations.** There is a homomorphism `ρ`\nfrom `A₅` to `GL₃(K)` that preserves the sextic, induces the permutation of the coordinates of\nBring's curve, and stays injective in `PGL₃(K)`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[22]",
+   "pages": "14-17",
+   "section": "The automorphism group",
+   "sectionFile": "sections/sec-006-23-the-automorphism-group.md",
+   "block": "thm-sec-006-02",
+   "excerpt": {
+    "text": "The A5 subgroup of Aut(B) can be realised as a group of collineations in the HC-model, that is, can be realised as a subgroup of PGL3(C).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#theorem:3.4",
+   "kind": "theorem",
+   "number": "3.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.transitive_aut",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean",
+      "line": 169
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.FiniteAutomorphisms",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.FiniteAutomorphisms/RiemannRoch.transitive_aut",
+     "description": {
+      "layer": "L2",
+      "text": "**Curves whose automorphism group is transitive on `g³ - g` Weierstrass points.**\n\nProved in part. Missing: that the meromorphic functions on a compact Riemann surface form such a function field."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.Order60.exists_isBring",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean",
+      "line": 252
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring/RiemannRoch.Order60.exists_isBring",
+     "description": {
+      "layer": "L2",
+      "text": "**Bring's curve from its group.** A curve of genus 4 over an algebraically closed field of\ncharacteristic zero with a group `G` of 60 automorphisms whose stabilisers have orders 1, 2 or 5,\n30 points having a stabiliser of order 2, is Bring's curve: there are `z₀, …, z₄` in its function\nfield satisfying Bring's equations whose ratios generate it and are not all constant."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "[44, Theorem 15]",
+   "pages": "19-22",
+   "section": "Weierstrass points",
+   "sectionFile": "sections/sec-008-31-weierstrass-points.md",
+   "block": "thm-sec-008-02",
+   "excerpt": {
+    "text": "If X is a Riemann surface of genus g > 2 with g3−g Weierstrass points on which Aut(X) acts transitively then either • g = 4 and X is Bring’s curve, or • g = 3 and X is Klein’s curve, or • g = 3 and Aut(X) ∼= S4.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#theorem:5.11",
+   "kind": "theorem",
+   "number": "5.11",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "RiemannRoch.IsBring.theta",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean",
+      "line": 251
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.RiemannHurwitz.BringTheta",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringTheta/RiemannRoch.IsBring.theta",
+     "description": {
+      "layer": "L2",
+      "text": "**The canonical class and the invariant theta characteristic of Bring's curve.** There are three\npoints `a`, `b`, `c`, the poles of two functions `t` and `w` of degree 3, and an automorphism `σ` of\norder 5 such that:\n\n* `a + 2b + 3c` is a canonical divisor, and it is equivalent to `L + L'`, with `L' = 2b + c` the\n  poles of `t` and `L = a + 2c` the poles of `w`;\n* `5 (L' - L)` is the divisor of a function;\n* `Θ = 3a + b - c` is a theta characteristic, equivalent to `3 (L' - L) + L`, and every\n  automorphism leaves its class invariant;\n* a theta characteristic with a class that `σ` leaves invariant is equivalent to `Θ`.\n\nProved in part. Missing: the same two statements."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "40-43",
+   "section": "Even characteristics",
+   "sectionFile": "sections/sec-020-53-even-characteristics.md",
+   "block": "thm-sec-020-03",
+   "excerpt": {
+    "text": "Thethetacharacteristic\u001b(deﬁnedinExample5.3)istheuniqueinvari- ant theta characteristic in on Bring’s curve. Proof We ﬁrst consider the action of S on a, b, c, d. We have a ..= [0 : 0 : 1] ≃[2t3 : t : 1] S−→[2t3 : ζt : ζ −1] = [2ζt3 : ζ 2t : 1] = [2(ζ 2t)3 : ζ 2t : 1] = [2ϵ3 : ϵ : 1], b ..= [0 : 1 : 0] ≃[2t2 : 1/t : 1] S−→[2t2 : ζ/t : ζ −1] = [2ζt2 : ζ 2/t : 1] Page 42 of 46 H.W. Braden, L. Disney-",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "s40879-023-00706-0#theorem:5.9",
+   "kind": "theorem",
+   "number": "5.9",
+   "rung": "partial",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BringsSurface.ThetaSymplectic.bdh_even_theta_orbit_decomposition",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean",
+      "line": 1060
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.BringThetaCharacteristicsSymplectic",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_even_theta_orbit_decomposition",
+     "description": {
+      "layer": "L2",
+      "text": "**Braden–Disney-Hogg (2024), Theorem 5.9, on the model `H = V₀ ⊕ V₀*`.**\nThe `S₅`-orbits of the even theta characteristics of Bring's curve have sizes\n`1, 5, 5, 5, 10, 10, 10, 30, 30, 30` (sum `136`).\n\nOn the model, a theta characteristic is `q_c = q₀ + ω(c, ·)` (`existsUnique_char_of_isQuadRefinement`),\nit is even exactly when `q₀(c) = 0`, and `S₅` moves it by moving `c` under `Φ` (`qc_comp_Phi`).\nSo the statement is: the ten orbits `S₅ · c_i` of the seeds have the listed sizes, are pairwise\ndisjoint, and together are the `136` points with `q₀ = 0`. The identification of the model with\n`H₁(Bring; 𝔽₂)` is the source's (§2.2–2.3, §5.3); see the scope note of §6.\n\nProved in part. Missing: that the module is the first homology of the curve."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "40-43",
+   "section": "Even characteristics",
+   "sectionFile": "sections/sec-020-53-even-characteristics.md",
+   "block": "thm-sec-020-01",
+   "excerpt": {
+    "text": "The orbit decomposition of even theta characteristics on Bring’s curve is 136 = 1 + 5 + 5 + 5 + 10 + 10 + 10 + 30 + 30 + 30. (21)",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "s40879-023-00706-0#lemma:2.6",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.6",
+    "pages": "4-11",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:2.8",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "2.8",
+    "pages": "4-11",
+    "block": "prop-sec-004-03",
+    "lean": [
+     {
+      "name": "RiemannRoch.IsBring.theta",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringTheta/RiemannRoch.IsBring.theta"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:2.9",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "2.9",
+    "pages": "4-11",
+    "block": "prop-sec-004-04",
+    "lean": [
+     {
+      "name": "BringPlaneSextic.plane_model",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.BringPlaneSextic/BringPlaneSextic.plane_model"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#theorem:2.10",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.10",
+    "pages": "11-14",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:2.11",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "2.11",
+    "pages": "14-17",
+    "block": "prop-sec-006-01",
+    "lean": [
+     {
+      "name": "RiemannRoch.card_le_of_genus_four",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.GenusFourMaximal/RiemannRoch.card_le_of_genus_four"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#theorem:2.12",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2.12",
+    "pages": "14-17",
+    "block": "thm-sec-006-02",
+    "lean": [
+     {
+      "name": "BringPlaneSextic.exists_collineations",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.BringPlaneSextic/BringPlaneSextic.exists_collineations"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:2.13",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "2.13",
+    "pages": "14-17",
+    "block": "prop-sec-006-03",
+    "lean": [
+     {
+      "name": "BringPlaneSextic.quarter_turn",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.BringQuarterTurn/BringPlaneSextic.quarter_turn"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:3.1",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "3.1",
+    "pages": "17-19",
+    "block": "prop-sec-007-01",
+    "lean": [
+     {
+      "name": "RiemannRoch.IsBring.orbits",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringOrbits/RiemannRoch.IsBring.orbits"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:3.3",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "3.3",
+    "pages": "19-22",
+    "block": "prop-sec-008-01",
+    "lean": [
+     {
+      "name": "RiemannRoch.IsBring.weierstrass_transitive",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.BringGenus.WeierstrassTransitive/RiemannRoch.IsBring.weierstrass_transitive"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#theorem:3.4",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "3.4",
+    "pages": "19-22",
+    "block": "thm-sec-008-02",
+    "lean": [
+     {
+      "name": "RiemannRoch.transitive_aut",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.FiniteAutomorphisms/RiemannRoch.transitive_aut"
+     },
+     {
+      "name": "RiemannRoch.Order60.exists_isBring",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring/RiemannRoch.Order60.exists_isBring"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:3.6",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.6",
+    "pages": "19-22",
+    "block": "prop-sec-008-04"
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:3.8",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "3.8",
+    "pages": "22-23",
+    "block": "prop-sec-009-01",
+    "lean": [
+     {
+      "name": "BringCyclicFixedPoints.fixed_order_five_iff",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.BringCyclicFixedPoints/BringCyclicFixedPoints.fixed_order_five_iff"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:3.9",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "3.9",
+    "pages": "22-23",
+    "block": "prop-sec-009-02",
+    "lean": [
+     {
+      "name": "BringCyclicFixedPoints.fixed_order_four_iff",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.BringCyclicFixedPoints/BringCyclicFixedPoints.fixed_order_four_iff"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:4.1",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "4.1",
+    "pages": "24-25",
+    "block": "prop-sec-011-01",
+    "lean": [
+     {
+      "name": "RiemannRoch.IsBring.quotient_table",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringQuotients/RiemannRoch.IsBring.quotient_table"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:4.4",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.4",
+    "pages": "35-38",
+    "block": "prop-sec-016-01"
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:4.6",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "4.6",
+    "pages": "35-38",
+    "block": "prop-sec-016-02",
+    "lean": [
+     {
+      "name": "BringJacobianProduct.bring_jacobian_product",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.BringJacobianProduct/BringJacobianProduct.bring_jacobian_product"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#lemma:5.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.2",
+    "pages": "38-38",
+    "block": "lem-sec-017-01"
+   },
+   {
+    "claim": "s40879-023-00706-0#example:5.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.3",
+    "pages": "38-38",
+    "block": "ex-sec-017-02"
+   },
+   {
+    "claim": "s40879-023-00706-0#theorem:5.5",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.5",
+    "pages": "38-39",
+    "block": "thm-sec-018-01"
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:5.6",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "5.6",
+    "pages": "39-40",
+    "block": "prop-sec-019-01",
+    "lean": [
+     {
+      "name": "BringTritangentPlanes.tritangent_planes",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.BringTritangentOrbits/BringTritangentPlanes.tritangent_planes"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#corollary:5.7",
+    "kind": "corollary",
+    "status": "stated",
+    "number": "5.7",
+    "pages": "39-40",
+    "block": "cor-sec-019-02",
+    "lean": [
+     {
+      "name": "QOU.BringsSurface.ThetaSymplectic.bdh_odd_theta_orbit_decomposition",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_odd_theta_orbit_decomposition"
+     },
+     {
+      "name": "BringTritangentPlanes.tritangent_planes",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.BringTritangentOrbits/BringTritangentPlanes.tritangent_planes"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#theorem:5.9",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "5.9",
+    "pages": "40-43",
+    "block": "thm-sec-020-01",
+    "lean": [
+     {
+      "name": "QOU.BringsSurface.ThetaSymplectic.bdh_even_theta_orbit_decomposition",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_even_theta_orbit_decomposition"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#corollary:5.10",
+    "kind": "corollary",
+    "status": "stated",
+    "number": "5.10",
+    "pages": "40-43",
+    "block": "cor-sec-020-02",
+    "lean": [
+     {
+      "name": "RiemannRoch.IsBring.unique_theta",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringTheta/RiemannRoch.IsBring.unique_theta"
+     },
+     {
+      "name": "QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.BringThetaCharacteristicsSymplectic/QOU.BringsSurface.ThetaSymplectic.bdh_unique_invariant_theta_characteristic"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#theorem:5.11",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "5.11",
+    "pages": "40-43",
+    "block": "thm-sec-020-03",
+    "lean": [
+     {
+      "name": "RiemannRoch.IsBring.theta",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringTheta/RiemannRoch.IsBring.theta"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:5.12",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "5.12",
+    "pages": "40-43",
+    "block": "prop-sec-020-04",
+    "lean": [
+     {
+      "name": "RiemannRoch.IsBring.theta",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.RiemannHurwitz.BringTheta/RiemannRoch.IsBring.theta"
+     }
+    ]
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:5.13",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "5.13",
+    "pages": "40-43",
+    "block": "prop-sec-020-05"
+   },
+   {
+    "claim": "s40879-023-00706-0#proposition:2.9",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "2.9",
+    "pages": "43-44",
+    "block": "prop-sec-021-01",
+    "lean": [
+     {
+      "name": "BringPlaneSextic.plane_model",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.BringPlaneSextic/BringPlaneSextic.plane_model"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 5,
+   "stated": 14,
+   "paper-cited": 7,
+   "none": 1
+  },
+  "notListed": {
+   "remark": 7
+  },
+  "citedBy": {
+   "files": 59,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 18,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 14,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz",
+     "files": 10,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/appendix-standard-model"
+    },
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    },
+    {
+     "path": "folio/speculative-open-problems/riemann-hypothesis-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/74814ae2ba8debf6b279d1943707ee82ac10c7c4/folio/speculative-open-problems/riemann-hypothesis-framing"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Bring's curve: old and new",
+  "reference": "braden-disney-hogg-2022",
+  "authors": [
+   "Harry W. Braden",
+   "Linden Disney-Hogg"
+  ],
+  "issued": "2024",
+  "container": "European Journal of Mathematics",
+  "url": "https://arxiv.org/abs/2208.13692"
+ }
+}

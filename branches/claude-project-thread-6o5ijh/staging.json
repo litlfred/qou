@@ -1,0 +1,22 @@
+{
+  "branch": "claude/project-thread-6o5ijh",
+  "sha": "74814ae",
+  "built": "2026-12-23T16:48:54Z (built locally by an agent)",
+  "pr": "18385",
+  "prUrl": "https://github.com/litlfred/qou/pull/18385",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/project-thread-6o5ijh",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/74814ae2ba8debf6b279d1943707ee82ac10c7c4",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/coloured-jones-twist-knots.html",
+    "en/beans/qou-kos1--prove-the-kirillov-ostrik-list-of-algebras-at-every-level/index.html",
+    "en/beans/qou-rdxr/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/coloured-jones-twist-knots.attestations/index.html",
+    "v0/papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots/index.html"
+  ]
+}
