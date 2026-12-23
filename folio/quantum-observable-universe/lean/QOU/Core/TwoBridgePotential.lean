@@ -2,7 +2,7 @@ import QOU.Core.TwoBridgeArcEquations
 import MathlibExt.OneLoopTorsion.Incidence
 
 /-!
-# QOU.Core.TwoBridgePotential — the determinant of the arc equations is the Hessian
+# QOU.Core.TwoBridgePotential — the arc equations and the Yokota potential
 
 For a mixed 2-bridge word, the Yokota potential in the segment variables `x_i` is the signed sum
 of dilogarithms `Li₂(m)` over the corners that stay, with
@@ -10,17 +10,16 @@ of dilogarithms `Li₂(m)` over the corners that stay, with
 * `m = x_{i-1}⁻¹` at `N_i` and `m = x_i` at `S_i`, with the sign `-ε`,
 * `m = x_i / x_{i-1}` at `I_i`, with the sign `ε`,
 
-where `ε = 1` for the letter `true` and `ε = -1` for `false`. As in `Hessian.lean` no
-dilogarithm is needed: the critical point functions are
-`E_i = ∏ (1 - m)^{-s a_i}`. We prove, over any commutative ring:
+where `ε = 1` for the letter `true` and `ε = -1` for `false`. No dilogarithm is needed: the critical
+point functions are `E_i = ∏ (1 - m)^{-s a_i}`, with the signs `s` and the exponents `a_i` of `x_i` in
+`m`. We prove:
 
 * `Word.crit_eq_seg`: `E_i` is the segment equation `seg i` of `TwoBridgeArcEquations`;
-* `Word.exists_det_arc_eq_hessian`: if the graph with the arcs as vertices and the segments as
-  edges is connected, then the logarithmic Jacobian of the arc equations, with one of them left out,
-  has the determinant of the Hessian `(x_j ∂_j (x_i ∂_i V))`, up to sign.
+* `Word.edgeProd_U_inc`: the arc equations are quotients of the `E_i` along the graph with
+  the arcs as vertices and the segments as edges;
+* `Word.val_eq`: for shape parameters in a commutative ring, the units that enter are `1 - m`.
 
-The second statement is Garoufalidis–Yoon (arXiv 2411.03801), Lemma 4.8, in logarithmic
-form and in the segment variables.
+These enter the proof of Garoufalidis–Yoon (arXiv 2411.03801), Lemma 4.8.
 -/
 
 set_option autoImplicit false
@@ -205,7 +204,7 @@ end Group
 
 section Ring
 
-variable {k A : Type*} [CommRing k] [CommRing A] [Algebra k A]
+variable {A : Type*} [CommRing A]
 
 /-- **Shape parameters** `z, z' = (1 - z)⁻¹, z'' = 1 - z⁻¹` in a commutative ring. -/
 structure IsShape (t : Fin 3 → Aˣ) : Prop where
@@ -269,49 +268,6 @@ theorem val_eq {s : Fin (n + 1) × Fin 4 → Fin 3 → Aˣ} {x : Fin (n + 1) →
     · refine Eq.trans ?_ (ht.two.trans (by rw [hz]; simp [pw]))
       exact congrArg Units.val (inv_inv _)
     · exact ht.one.trans (by rw [hz]; rfl)
-
-/-- **The Hessian** `x_j ∂_j (x_i ∂_i V)` of the potential, as a linear map. -/
-def hessian (w : Word n) (s : Fin (n + 1) × Fin 4 → Fin 3 → Aˣ) (x : Fin (n + 1) → Aˣ) :
-    (Seg one p → A) →ₗ[A] Seg one p → A :=
-  LinearMap.pi fun i => ∑ j, (∑ c : Corner one p, (sgn w c : A) * expo c i * expo c j *
-    monomial (fun l : Seg one p => x l.1) (expo c) * ↑(val w s c)⁻¹) • LinearMap.proj j
-
-/-- **Garoufalidis–Yoon, Lemma 4.8**, in logarithmic form and in the segment variables. Let the
-tetrahedra have shape parameters given by the segment variables `x`. If the arc graph is
-connected, the logarithmic Jacobian of the arc equations, without the one of the arc `r`, has the
-determinant of the Hessian of the potential, up to sign. -/
-theorem exists_det_arc_eq_hessian [DecidablePred w.Removed] (h : w.Mixed one p)
-    {s : Fin (n + 1) × Fin 4 → Fin 3 → Aˣ} {x : Fin (n + 1) → Aˣ}
-    (hs : ∀ y, ¬ w.Removed y → IsShape (s y)) (hx : w.Param one p (fun y => s y 0) x)
-    (d : Seg one p → Derivation k A A)
-    (hd : ∀ j l : Seg one p, d j (x l.1) = if j = l then 1 else 0)
-    {r : Arc p} (e : Seg one p ≃ {a : Arc p // a ≠ r})
-    (hconn : ∀ a, Relation.EqvGen (fun a b => ∃ j, src h j = a ∧ tgt h j = b) r a) :
-    ∃ ε : ℤˣ, LinearMap.det (logJac (fun j : Seg one p => (x j.1 : A) • d j)
-        fun i => w.edgeProd one p s (U (e i).1.1)) =
-      ((ε : ℤ) : A) * LinearMap.det (hessian (one := one) (p := p) w s x) := by
-  have hc : (-1 : Aˣ) * -1 = 1 := by rw [neg_mul_neg, one_mul]
-  obtain ⟨ε, hε⟩ := exists_det_logJac_incidence (src h) (tgt h) e hconn
-    (fun j : Seg one p => (x j.1 : A) • d j) (fun i => w.seg s i.1)
-    (fun a => w.edgeProd one p s (U a.1))
-    (fun a => ∏ j ∈ Icc one p, (if w.underAt p j = a.1 then -1 else 1) *
-      (if w.overAt j = a.1 then -1 else 1))
-    (fun i a => by
-      have key : ∀ D : Derivation k A A, ∀ u v : Aˣ, D u = 0 → D v = 0 → D ↑(u * v) = 0 :=
-        fun D u v hu hv => by rw [Units.val_mul, Derivation.leibniz, hu, hv]; simp
-      have h1 : ∀ D : Derivation k A A, D ((1 : Aˣ) : A) = 0 := fun D => D.map_one_eq_zero
-      have h2 : ∀ D : Derivation k A A, D ((-1 : Aˣ) : A) = 0 := fun D => by
-        rw [Units.val_neg, map_neg, h1, neg_zero]
-      refine prod_induction _ (fun u : Aˣ => ((x i.1 : A) • d i) (u : A) = 0) (key _) (h1 _)
-        fun j _ => key _ _ _ ?_ ?_ <;> split_ifs <;> first | exact h1 _ | exact h2 _)
-    (edgeProd_U_inc h hc (fun y hy => (hs y hy).prod) hx.reduced)
-  refine ⟨ε, hε.trans (congrArg _ (congrArg _ ?_))⟩
-  refine LinearMap.ext fun v => funext fun i => ?_
-  rw [logJac_apply, hessian, LinearMap.pi_apply, LinearMap.sum_apply]
-  refine sum_congr rfl fun j _ => ?_
-  rw [LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul, logD_smul, ← crit_eq_seg h s i]
-  exact congrArg (· * v j) (logJac_critical_eq_hessian d (fun l : Seg one p => x l.1) hd expo
-    (sgn w) (val w s) (val_eq h hs hx) i j)
 
 end Ring
 

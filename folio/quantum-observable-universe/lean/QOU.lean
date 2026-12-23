@@ -1720,6 +1720,7 @@ import QOU.Core.TwoBridgeEdgeCount
 import QOU.Core.TwoBridgeEdgeGlue
 import QOU.Core.TwoBridgeEdges
 import QOU.Core.TwoBridgeGluingEquations
+import QOU.Core.TwoBridgeFlattening
 import QOU.Core.TwoBridgeKnot
 import QOU.Core.TwoBridgePotential
 import QOU.Core.TwoBridgeSegmentVariables
@@ -4140,6 +4141,10 @@ import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal.Cycl
 import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal.Term2EqOfConjReal
 import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal.Term6EqOfConjReal
 import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal.NotConjOfDivergentReal
+import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.ArcHessian
+import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.GluingJacobian
+import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.OneLoopInvariant
+import QOU.Transcendental.BraidsAndKnots.OneLoopTorsion.Pivot
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.IsKZSolG
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.IsKZSolGX
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.MulConst

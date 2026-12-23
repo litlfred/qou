@@ -360,19 +360,18 @@ theorem Mixed.exists_first (h : w.Mixed one p) : ∃ t, w.First one t ∧ t ≤ 
 
 variable [DecidablePred w.Removed]
 
-/-- The parameters at the region beside the crossing `1`. -/
-theorem prod_region_zero (h : w.Mixed one p) {s : Fin (n + 1) × Fin 4 → Fin 3 → M}
-    (hz : w.Reduced one p fun x => s x 0) :
+/-- The corners at the region beside the crossing `1`. -/
+theorem prod_region_zero_eq (h : w.Mixed one p) (s : Fin (n + 1) × Fin 4 → Fin 3 → M)
+    {t : Fin (n + 1)} (ht : w.First one t) (htp : t ≤ p) :
     (∏ k, if w.before (w.letter k) k = 0 then w.ext s (w.N k) 0 else 1) *
-      ∏ k, (if w.before (!w.letter k) k = 0 then w.ext s (w.I k) 0 else 1) = s (w.S one) 0 := by
-  obtain ⟨t, ht, htp⟩ := h.exists_first
+      ∏ k, (if w.before (!w.letter k) k = 0 then w.ext s (w.I k) 0 else 1) =
+      s (w.N t) 0 * ∏ k ∈ Ioo one t, s (w.I k) 0 := by
   have hbt : w.before (w.letter t) t = 0 := w.before_eq_zero fun m a b e => by
     have hm : one ≤ m := Fin.le_def.2 (by
       have := Fin.lt_def.1 a; rw [Fin.val_zero] at this; rw [h.one_val]; exact this)
     rcases hm.eq_or_lt with rfl | hm
     · exact ht.2.1 e.symm
     · exact absurd (ht.2.2 m hm fun e' => ht.2.1 (e.symm.trans e')) (not_le.2 b)
-  rw [← hz.meridian t ht htp]
   congr 1
   · rw [prod_eq_single t]
     · rw [if_pos hbt, ext_of_not ((isTet_iff h _).1 (isTet_N ht.1 htp))]
@@ -392,14 +391,21 @@ theorem prod_region_zero (h : w.Mixed one p) {s : Fin (n + 1) × Fin 4 → Fin 3
       · exact ext_of_removed (removed_I h fun hc => hk (mem_Ioo.2 hc)) 0
       · rfl
 
-/-- The parameters at the region beside the crossing `p`. -/
-theorem prod_region_turn (h : w.Mixed one p) {s : Fin (n + 1) × Fin 4 → Fin 3 → M}
+/-- The parameters at the region beside the crossing `1`, for a solution. -/
+theorem prod_region_zero (h : w.Mixed one p) {s : Fin (n + 1) × Fin 4 → Fin 3 → M}
     (hz : w.Reduced one p fun x => s x 0) :
+    (∏ k, if w.before (w.letter k) k = 0 then w.ext s (w.N k) 0 else 1) *
+      ∏ k, (if w.before (!w.letter k) k = 0 then w.ext s (w.I k) 0 else 1) = s (w.S one) 0 := by
+  obtain ⟨t, ht, htp⟩ := h.exists_first
+  rw [prod_region_zero_eq h s ht htp]
+  exact hz.meridian t ht htp
+
+/-- The corners at the region beside the crossing `p`. -/
+theorem prod_region_turn_eq (h : w.Mixed one p) (s : Fin (n + 1) × Fin 4 → Fin 3 → M) :
     (∏ k, if w.before (w.letter k) k = w.turn p then w.ext s (w.N k) 0 else 1) *
       (w.ext s (w.S (w.turn p)) 0 *
       ∏ k, if w.before (!w.letter k) k = w.turn p then w.ext s (w.I k) 0 else 1) =
-      s (w.N p) 0 := by
-  obtain ⟨x, hx⟩ := hz.exists_segments h
+      s (w.S (w.turn p)) 0 * ∏ k ∈ Ioo (w.turn p) p, s (w.I k) 0 := by
   obtain ⟨a, b, c⟩ := h.turn_spec
   have h0 := h.turn_pos
   have hlast : ∀ m, w.turn p < m → m ≤ p → w.letter m = w.letter p := fun m d e => by
@@ -443,14 +449,29 @@ theorem prod_region_turn (h : w.Mixed one p) {s : Fin (n + 1) × Fin 4 → Fin 3
     · split_ifs
       · exact ext_of_removed (removed_I h fun hc => hk (mem_Ioo.2 hc)) 0
       · rfl
+  rw [hN, hI, one_mul, ext_of_not ((isTet_iff h _).1 (isTet_S c a))]
+
+/-- The parameters at the region beside the crossing `p`, for a solution. -/
+theorem prod_region_turn (h : w.Mixed one p) {s : Fin (n + 1) × Fin 4 → Fin 3 → M}
+    (hz : w.Reduced one p fun x => s x 0) :
+    (∏ k, if w.before (w.letter k) k = w.turn p then w.ext s (w.N k) 0 else 1) *
+      (w.ext s (w.S (w.turn p)) 0 *
+      ∏ k, if w.before (!w.letter k) k = w.turn p then w.ext s (w.I k) 0 else 1) =
+      s (w.N p) 0 := by
+  obtain ⟨x, hx⟩ := hz.exists_segments h
+  obtain ⟨a, b, c⟩ := h.turn_spec
+  have hlast : ∀ m, w.turn p < m → m < p → w.letter m = w.letter p := fun m d e => by
+    rcases w.before_cases (!w.letter p) p with ⟨h1, -⟩ | ⟨-, -, -, h4⟩
+    · exact absurd h1 h.turn_pos.ne'
+    · have := h4 m d e
+      revert this; cases w.letter m <;> cases w.letter p <;> decide
   have eS : s (w.S (w.turn p)) 0 = pw (w.letter (w.turn p)) (x (w.turn p))⁻¹ := hx.south _ c a
   have eN : s (w.N p) 0 = pw (w.letter p) (x (pr p)) := hx.north p h.one_lt le_rfl
-  rw [hN, hI, one_mul, ext_of_not ((isTet_iff h _).1 (isTet_S c a)),
+  rw [prod_region_turn_eq h s,
     prod_inner (z := fun x => s x 0) (b := w.letter p) a fun k hk =>
       (hx.inner k (c.trans_lt (mem_Ioo.1 hk).1) (mem_Ioo.1 hk).2).trans (by
-        rw [hlast k (mem_Ioo.1 hk).1 (mem_Ioo.1 hk).2.le]),
-    eS, eN, b, pw_not, ← pw_inv, inv_inv, ← pw_mul,
-    mul_div_cancel]
+        rw [hlast k (mem_Ioo.1 hk).1 (mem_Ioo.1 hk).2]),
+    eS, eN, b, pw_not, ← pw_inv, inv_inv, ← pw_mul, mul_div_cancel]
 
 /-- **The arc equations are quotients of the segment equations.** Up to the constant `c` with
 `c² = 1`, the product of the parameters around the edge `U i` is the product of `seg (j - 1)` over

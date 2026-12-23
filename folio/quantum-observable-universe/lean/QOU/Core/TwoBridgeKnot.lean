@@ -5,7 +5,7 @@ import Mathlib.Algebra.Group.Indicator
 /-!
 # QOU.Core.TwoBridgeKnot — for a knot, the arc graph is connected
 
-`Word.exists_det_arc_eq_hessian` needs that the graph with the arcs as vertices and the middle
+The proof of Garoufalidis–Yoon (arXiv 2411.03801), Lemma 4.8, needs that the graph with the arcs as vertices and the middle
 segments as edges is connected. We prove this when the closure of the word is a **knot**, that is,
 when one strand runs through all half-edges of the diagram (`Diagram.IsKnot`).
 
@@ -64,7 +64,34 @@ def Diagram.StrandStep {N : ℕ} (D : Diagram N) (x y : Fin N × Fin 4) : Prop :
 def Diagram.IsKnot {N : ℕ} (D : Diagram N) : Prop :=
   ∀ x y, Relation.EqvGen D.StrandStep x y
 
+/-- To be a knot it is enough that the walk along the strand from one half-edge meets every
+segment. -/
+theorem Diagram.isKnot_of_walk {N : ℕ} (D : Diagram N) (x : Fin N × Fin 4) (m : ℕ)
+    (h : ∀ y, ∃ k < m, (fun z => ((D.opp z).1, (D.opp z).2 + 2))^[k] x = y ∨
+      D.opp ((fun z => ((D.opp z).1, (D.opp z).2 + 2))^[k] x) = y) : D.IsKnot := by
+  have hwalk : ∀ k, Relation.EqvGen D.StrandStep x
+      ((fun z => ((D.opp z).1, (D.opp z).2 + 2))^[k] x) := fun k => by
+    induction k with
+    | zero => exact .refl _
+    | succ k ih =>
+      rw [Function.iterate_succ_apply']
+      exact (ih.trans _ _ _ (.rel _ _ (Or.inl rfl))).trans _ _ _ (.rel _ _ (Or.inr rfl))
+  have hall : ∀ y, Relation.EqvGen D.StrandStep x y := fun y => by
+    obtain ⟨k, -, hk | hk⟩ := h y
+    · exact hk ▸ hwalk k
+    · exact hk ▸ (hwalk k).trans _ _ _ (.rel _ _ (Or.inl rfl))
+  exact fun y z => (hall y).symm.trans _ _ _ (hall z)
+
 namespace Word
+
+/-- A word with five crossings whose closure is a knot. -/
+def fiveTwo : Word 4 := ⟨![false, false, false, true, true], rfl, ⟨3, rfl⟩⟩
+
+theorem fiveTwo_mixed : fiveTwo.Mixed 1 3 := ⟨rfl, rfl, 3, by decide, by decide, by decide⟩
+
+/-- The condition of being a knot is met by examples. -/
+theorem fiveTwo_isKnot : fiveTwo.diagram.IsKnot :=
+  Diagram.isKnot_of_walk _ (0, 1) 10 (by decide)
 
 variable {n : ℕ} {w : Word n} {one p : Fin (n + 1)}
 
@@ -118,22 +145,21 @@ theorem next_of_overAt {v j : Fin (n + 1)} (h0 : 0 < v) (hj : w.overAt j = v) : 
     exact ⟨h2, h3.symm, fun m a b => not_lt.1 fun hc => h4 m a hc (b.trans h3)⟩
 
 /-- **Every arc has two ends**: counted over the crossings `1, …, p`, as under- and over-arc. -/
-theorem even_arc {v : Fin (n + 1)} (hv : v < p) :
+theorem arc_ends {v : Fin (n + 1)} (hv : v < p) :
     ((∑ j ∈ Icc one p, if w.overAt j = v then 1 else 0) +
-      ∑ j ∈ Icc one p, if w.underAt p j = v then 1 else 0 : ZMod 2) = 0 := by
-  have two : ((1 : ZMod 2) + 1) = 0 := by decide
+      ∑ j ∈ Icc one p, if w.underAt p j = v then 1 else 0 : ℕ) = 2 := by
   have h01 := h.zero_lt_one
   have hp1 := h.one_lt
   obtain ⟨a, b, c⟩ := h.turn_spec
   have ht0 := h.turn_pos
   have single : ∀ (P : Fin (n + 1) → Prop) [DecidablePred P] (r : Fin (n + 1)), r ∈ Icc one p →
-      (∀ j ∈ Icc one p, P j ↔ j = r) → (∑ j ∈ Icc one p, if P j then 1 else 0 : ZMod 2) = 1 :=
+      (∀ j ∈ Icc one p, P j ↔ j = r) → (∑ j ∈ Icc one p, if P j then 1 else 0 : ℕ) = 1 :=
     fun P _ r hr hP => by
       rw [sum_congr rfl fun j hj => if_congr (hP j hj) rfl rfl, sum_ite_eq', if_pos hr]
   have pair : ∀ (P : Fin (n + 1) → Prop) [DecidablePred P] (r r' : Fin (n + 1)), r ∈ Icc one p →
       r' ∈ Icc one p → r ≠ r' → (∀ j ∈ Icc one p, P j ↔ j = r ∨ j = r') →
-      (∑ j ∈ Icc one p, if P j then 1 else 0 : ZMod 2) = 0 := fun P _ r r' hr hr' hne hP => by
-    have e : ∀ j ∈ Icc one p, (if P j then 1 else 0 : ZMod 2) =
+      (∑ j ∈ Icc one p, if P j then 1 else 0 : ℕ) = 2 := fun P _ r r' hr hr' hne hP => by
+    have e : ∀ j ∈ Icc one p, (if P j then 1 else 0 : ℕ) =
         (if j = r then 1 else 0) + if j = r' then 1 else 0 := fun j hj => by
       rw [if_congr (hP j hj) rfl rfl]
       by_cases h1 : j = r
@@ -141,9 +167,9 @@ theorem even_arc {v : Fin (n + 1)} (hv : v < p) :
       · by_cases h2 : j = r'
         · rw [if_pos (Or.inr h2), if_neg h1, if_pos h2, zero_add]
         · rw [if_neg (not_or.2 ⟨h1, h2⟩), if_neg h1, if_neg h2, add_zero]
-    rw [sum_congr rfl e, sum_add_distrib, sum_ite_eq', sum_ite_eq', if_pos hr, if_pos hr', two]
+    rw [sum_congr rfl e, sum_add_distrib, sum_ite_eq', sum_ite_eq', if_pos hr, if_pos hr']
   have none : ∀ (P : Fin (n + 1) → Prop) [DecidablePred P], (∀ j ∈ Icc one p, ¬ P j) →
-      (∑ j ∈ Icc one p, if P j then 1 else 0 : ZMod 2) = 0 := fun P _ hP =>
+      (∑ j ∈ Icc one p, if P j then 1 else 0 : ℕ) = 0 := fun P _ hP =>
     sum_eq_zero fun j hj => if_neg (hP j hj)
   have hun : ∀ j, w.underAt p j = v ↔ (j = p ∧ w.turn p = v) ∨ (j ≠ p ∧ j = v) := fun j => by
     unfold underAt; split_ifs with hj <;> simp [hj]
@@ -178,7 +204,7 @@ theorem even_arc {v : Fin (n + 1)} (hv : v < p) :
     by_cases ht : v = w.turn p
     · rw [none (fun j => w.overAt j = v) fun j hj e => ?_,
         pair (fun j => w.underAt p j = v) v p (mem_Icc.2 ⟨hv1, hv.le⟩)
-          (mem_Icc.2 ⟨hp1.le, le_rfl⟩) hv.ne fun j _ => ?_, add_zero]
+          (mem_Icc.2 ⟨hp1.le, le_rfl⟩) hv.ne fun j _ => ?_, zero_add]
       · refine (hun _).trans ?_
         constructor
         · rintro (⟨e, -⟩ | ⟨-, e⟩)
@@ -193,7 +219,7 @@ theorem even_arc {v : Fin (n + 1)} (hv : v < p) :
         revert this; cases w.letter p <;> decide
     · obtain ⟨j, hj, hjp⟩ := exists_next h hv ht
       rw [single (fun j => w.overAt j = v) j (mem_Icc.2 ⟨hv1.trans hj.1.le, hjp⟩) fun i _ => ?_,
-        single (fun j => w.underAt p j = v) v (mem_Icc.2 ⟨hv1, hv.le⟩) fun i _ => ?_, two]
+        single (fun j => w.underAt p j = v) v (mem_Icc.2 ⟨hv1, hv.le⟩) fun i _ => ?_]
       · refine (hun _).trans ?_
         constructor
         · rintro (⟨-, e⟩ | ⟨-, e⟩)
@@ -205,6 +231,14 @@ theorem even_arc {v : Fin (n + 1)} (hv : v < p) :
           have hi := next_of_overAt hv0 e
           exact le_antisymm (hi.2.2 j hj.1 hj.2.1) (hj.2.2 i hi.1 hi.2.1)
         · rintro rfl; exact overAt_next hv0 hj
+
+/-- The same count modulo two. -/
+theorem even_arc {v : Fin (n + 1)} (hv : v < p) :
+    ((∑ j ∈ Icc one p, if w.overAt j = v then 1 else 0) +
+      ∑ j ∈ Icc one p, if w.underAt p j = v then 1 else 0 : ZMod 2) = 0 := by
+  have := congrArg (Nat.cast (R := ZMod 2)) (arc_ends h hv)
+  push_cast at this
+  exact this.trans (by decide)
 
 end Ends
 
@@ -567,21 +601,6 @@ theorem arc_connected (hk : w.diagram.IsKnot) (r a : Arc p) :
   rwa [hlab, hlab] at this
 
 end Walk
-
-/-- **Garoufalidis–Yoon, Lemma 4.8, for 2-bridge knots.** The logarithmic Jacobian of the arc
-equations, with any one of them left out, has the determinant of the Hessian of the potential, up
-to sign. -/
-theorem exists_det_arc_eq_hessian_of_isKnot {k A : Type*} [CommRing k] [CommRing A] [Algebra k A]
-    [DecidablePred w.Removed] (h : w.Mixed one p) (hk : w.diagram.IsKnot)
-    {s : Fin (n + 1) × Fin 4 → Fin 3 → Aˣ} {x : Fin (n + 1) → Aˣ}
-    (hs : ∀ y, ¬ w.Removed y → IsShape (s y)) (hx : w.Param one p (fun y => s y 0) x)
-    (d : Seg one p → Derivation k A A)
-    (hd : ∀ j l : Seg one p, d j (x l.1) = if j = l then 1 else 0)
-    {r : Arc p} (e : Seg one p ≃ {a : Arc p // a ≠ r}) :
-    ∃ ε : ℤˣ, LinearMap.det (OneLoopTorsion.logJac (fun j : Seg one p => (x j.1 : A) • d j)
-        fun i => w.edgeProd one p s (EdgeName.U (e i).1.1)) =
-      ((ε : ℤ) : A) * LinearMap.det (hessian (one := one) (p := p) w s x) :=
-  exists_det_arc_eq_hessian h hs hx d hd e (arc_connected h hk r)
 
 end Word
 

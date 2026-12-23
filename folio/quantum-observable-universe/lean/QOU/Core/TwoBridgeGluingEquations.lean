@@ -104,18 +104,11 @@ theorem prod_six_eq (w : Word n) (one p : Fin (n + 1)) (s : Fin (n + 1) × Fin 4
   simp only [ax, e0a, e0b, e1a, e1b, eab, hname]
   cases b <;> rfl
 
-/-- **The gluing equations, crossing by crossing.** -/
-theorem edgeProd_eq [DecidablePred w.Removed] (h : w.Mixed one p)
-    (s : Fin (n + 1) × Fin 4 → Fin 3 → M) (l : EdgeName n) :
-    w.edgeProd one p s l =
-      (∏ i ∈ Ioc one p, corner (w.letter i) (s (w.N i)) l (w.axis p one i) (w.underArc p i)
-        (w.overArc (pr i)) (w.overArc i) (w.overArc i)
-        (w.region p one (w.before (w.letter i) i))) *
-      ((∏ i ∈ Ico one p, corner (w.letter i) (s (w.S i)) l (w.axis p one i) (w.underArc p i)
-        (w.underArc p i) (w.underArc p (su i)) (w.overArc i) (w.region p one i)) *
-      ∏ i ∈ Ioo one p, corner (w.letter i) (s (w.I i)) l (w.axis p one i) (w.overArc (pr i))
-        (w.underArc p i) (w.overArc i) (w.underArc p (su i))
-        (w.region p one (w.before (!w.letter i) i))) := by
+/-- A product over the tetrahedra, by the type of the corner. -/
+theorem prod_tet [DecidablePred w.Removed] (h : w.Mixed one p) (f : Fin (n + 1) × Fin 4 → M) :
+    ∏ x ∈ univ.filter (fun x => ¬ w.Removed x), f x =
+      (∏ i ∈ Ioc one p, f (w.N i)) * ((∏ i ∈ Ico one p, f (w.S i)) *
+        ∏ i ∈ Ioo one p, f (w.I i)) := by
   have hv : ∀ b : Bool, north b ≠ south b ∧ north b ≠ inner b ∧ south b ≠ inner b := by decide
   have hN : Function.Injective w.N := fun i j e => congrArg Prod.fst e
   have hS : Function.Injective w.S := fun i j e => congrArg Prod.fst e
@@ -139,8 +132,22 @@ theorem edgeProd_eq [DecidablePred w.Removed] (h : w.Mixed one p)
       obtain rfl : j = i := congrArg Prod.fst e
     · exact (hv _).1 (congrArg Prod.snd e).symm
     · exact (hv _).2.1 (congrArg Prod.snd e).symm
-  rw [edgeProd, hset, prod_union hd2, prod_union hd1, prod_image hN.injOn, prod_image hS.injOn,
+  rw [hset, prod_union hd2, prod_union hd1, prod_image hN.injOn, prod_image hS.injOn,
     prod_image hI.injOn]
+
+/-- **The gluing equations, crossing by crossing.** -/
+theorem edgeProd_eq [DecidablePred w.Removed] (h : w.Mixed one p)
+    (s : Fin (n + 1) × Fin 4 → Fin 3 → M) (l : EdgeName n) :
+    w.edgeProd one p s l =
+      (∏ i ∈ Ioc one p, corner (w.letter i) (s (w.N i)) l (w.axis p one i) (w.underArc p i)
+        (w.overArc (pr i)) (w.overArc i) (w.overArc i)
+        (w.region p one (w.before (w.letter i) i))) *
+      ((∏ i ∈ Ico one p, corner (w.letter i) (s (w.S i)) l (w.axis p one i) (w.underArc p i)
+        (w.underArc p i) (w.underArc p (su i)) (w.overArc i) (w.region p one i)) *
+      ∏ i ∈ Ioo one p, corner (w.letter i) (s (w.I i)) l (w.axis p one i) (w.overArc (pr i))
+        (w.underArc p i) (w.overArc i) (w.underArc p (su i))
+        (w.region p one (w.before (!w.letter i) i))) := by
+  rw [edgeProd, prod_tet h]
   refine congrArg₂ _ (prod_congr rfl fun i _ => ?_) (congrArg₂ _ (prod_congr rfl fun i _ => ?_)
     (prod_congr rfl fun i _ => ?_))
   · exact prod_six_eq w one p s l _ _ (w.edgeLab_N one p i)
