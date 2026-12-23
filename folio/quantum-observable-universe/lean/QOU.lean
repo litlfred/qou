@@ -1303,6 +1303,11 @@ import MathlibExt.ModifiedTrace.Isotopy
 import MathlibExt.ModifiedTrace.ClosedGraph
 import MathlibExt.ModifiedTrace.Renormalized
 import MathlibExt.ModifiedTrace.GeerPatureauTuraev
+import MathlibExt.CellularAlgebra
+import BraidKnotOctonion.MathasPermutationModule
+import BraidKnotOctonion.CompositionCorollary38
+import BraidKnotOctonion.MurphyLemma39
+import BraidKnotOctonion.MurphyLemma314
 import MathlibExt.HomogeneousRegular
 import MathlibExt.HomologyConjugate
 import MathlibExt.HomologyOfCycles
