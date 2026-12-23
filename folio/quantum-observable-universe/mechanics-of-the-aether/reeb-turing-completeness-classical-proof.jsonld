@@ -12,13 +12,12 @@
   ],
   "label": "prf:reeb-turing-completeness-classical",
   "kind": "proof",
-  "title": "Proof of classical Reeb Turing completeness (cited)",
+  "title": "Proof that Reeb flows are Turing complete",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical"
   ],
   "cites": [
-    "references/cardona2021",
-    "references/cardona2023"
+    "references/bennett1973"
   ],
   "text": "reeb-turing-completeness-classical-proof.md",
   "provenance": "authored"
