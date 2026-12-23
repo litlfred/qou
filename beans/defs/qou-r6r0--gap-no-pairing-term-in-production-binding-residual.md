@@ -5,7 +5,7 @@ title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-23T13:10:00Z
+updated_at: 2026-12-23T14:10:00Z
 parent: qou-v2om
 ---
 
@@ -44,3 +44,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-23 claimed (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
 Question taken: can the packed one-nucleon-per-site network give the missing symmetry energy or any pairing strength? Lean first, over commutative rings; no measured value enters. Not taken: qou-qve5 and qou-8d6i (other threads), the bond weight, the shell term.
+
+## 2026-12-23 result (thread "Derive the asymmetry and pairing energy")
+Pair scattering between two sites also has zero compression to the packed states, up to a factor 2 (`CAR.pairTransfer_compression`), so G is 0 in the network as it stands. Exchange averaged over the contacts gives kappa/8 (D^2 + 8D + 6(eps+eta)) for N >= Z (`ExchangeAsymmetryPairingRatio`): the odd-nucleon step is 6 times the D^2 coefficient and falls as 1/A. The measured fall is about A^(-0.22) (comparison only), so exchange is not the whole pairing term. Still open: G once nucleons can spread.
+On branch claude/project-thread-tlhozq, 802a3f71d1; audit docs/audits/2026-12-23-packed-network-asymmetry-pairing.md. Owner card pending on the PR.

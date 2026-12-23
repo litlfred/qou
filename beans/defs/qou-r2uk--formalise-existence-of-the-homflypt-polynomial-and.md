@@ -33,3 +33,6 @@ qou-ynv6 was a duplicate and is scrapped; the work continues here. Its acceptanc
 
 - 2026-12-22 18:1xZ: freeness half proved on the braid-closure model by thread "Prove cited information and knot results in Lean", agreed with the claiming thread: `QOU.LinkCarrier.skein_module_free_on_unknot` (and `_Qaq` for Q(a,q)), standard axioms, 14 ratchets clean. No Alexander or Markov theorem is needed for freeness on closed braids; only the identification with links in the three-sphere uses them (qou-1js9, qou-37dd). Patch on 80204f383a: /mnt/project-files/milestone-drain-2026-12-22/round5/r2uk-skein-free/. Goes on the HOMFLY owner card of thread "Build knot-theory Lean layer".
 - 2026-12-22 closed: both halves on main e924f18331 via #17421: existence (`homflyClosure`, LinkCarrierHomfly) and freeness (`skein_module_free_on_unknot`, SkeinModuleFree, by the cited-knot thread); prop:skein-generation lean.ref moved, owner card 20:11Z. Closed braids = links stays cited (qou-1js9, qou-37dd).
+
+
+2026-12-23: PR #18229 merged 13:47Z (closes #18206, DR-2097). The skein module of polygonal links in space is proved free on the unknot, over any commutative ring in which a, q and q - 1/q are invertible.

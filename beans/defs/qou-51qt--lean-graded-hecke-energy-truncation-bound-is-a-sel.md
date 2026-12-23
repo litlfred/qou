@@ -2,7 +2,7 @@
 # qou-51qt
 $schema: bean/1.0.0
 title: 'Lean: graded_hecke_energy_truncation_bound is a self-assuming projection'
-status: in-progress
+status: completed
 type: task
 tags:
     - narrative-proof
@@ -23,3 +23,6 @@ Left: after the card, write the blocks, retire the replaced ones, PR. Then state
 
 ## 2026-12-23, merged
 PR #17927 is merged: the new blocks are on main and the replaced ones are in the bin. Left: add `MathlibExt/KLR/LevelOneRelations.lean` (the generators satisfy the general KLR relations of qou-klsh; written, in /mnt/project-files/milestone-drain-2026-12-22/round5/klr-level-one-bridge/) once the general KLR files, branch claude/project-thread-u2h2qw, are on main.
+
+## Summary of Changes
+PR #18183 merged 2026-12-23 13:49Z (closes #18182, DR-2096): the generators satisfy the general KLR relations at level one. With PR #17927 nothing is left here.

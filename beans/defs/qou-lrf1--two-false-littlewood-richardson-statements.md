@@ -23,3 +23,5 @@ Left over from qou-hcl7.
 ## Done when
 
 The statements are corrected on main (needs the owner's card).
+
+2026-12-23 13:41Z: PRs 18195 and 18233 merged. Left: the unproved equivalence on the homological page.

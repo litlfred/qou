@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:37:42Z
-updated_at: 2026-12-23T13:10:00Z
+updated_at: 2026-12-23T14:10:00Z
 parent: qou-v2om
 ---
 
@@ -30,3 +30,7 @@ Cross-reference, route untested. The pairing thread (PR #11746, bean qou-r6r0) f
 
 ## 2026-12-23 claimed (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
 Question taken: can the packed one-nucleon-per-site network give the missing symmetry energy or any pairing strength? Lean first, over commutative rings; no measured value enters. Not taken: qou-qve5 and qou-8d6i (other threads), the bond weight, the shell term.
+
+## 2026-12-23 result (thread "Derive the asymmetry and pairing energy")
+Settled in Lean, negative: for N > Z the sign (-1)^n(lambda) of the spin-isospin diagram does not depend on the parities of N and Z (`sign_ignores_parity`), and for the conjugate diagram it flips between N = 2a+1 and 2a+3 (`conjugate_sign_alternates`). It is not a pairing term, with or without an A-parity factor. Close when the PR merges.
+On branch claude/project-thread-tlhozq, 802a3f71d1; audit docs/audits/2026-12-23-packed-network-asymmetry-pairing.md. Owner card pending on the PR.

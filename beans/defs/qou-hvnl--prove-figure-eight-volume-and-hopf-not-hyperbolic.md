@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T11:47:36Z
-updated_at: 2026-12-23T11:59:01Z
+updated_at: 2026-12-23T13:09:28Z
 parent: qou-pcit
 ---
 The lemma that the hyperbolic volume of closures is not linear on H_n(q) was split from lem:degree-one-braid-trivial-volume, whose other clauses are proved in Lean (qou-unlk). It still cites two facts.
@@ -24,3 +24,5 @@ Filed by thread "Clear stalled milestone items, part 1", https://claude.ai/code/
 2026-12-23: the Hopf link is no longer needed. sigma_1 sigma_2 sigma_1 is conjugate to sigma_1^2 sigma_2, which the quadratic relation puts into the span of words with volume 0 (QOU.Photon.eq_zero_of_conj_invariant, any commutative ring; branch claude/unknot-not-hyperbolic-2026-12-23). What is left: one hyperbolic closure of a three-strand braid, such as the figure-eight knot, has a complete hyperbolic structure of finite volume. Coordinate with the thread that builds the gluing for two-bridge knots (qou-1lt2, branch claude/one-loop-torsion-two-bridge) and with #18224.
 
 2026-12-23: open, not finished. Likely route: the glued two-bridge triangulations and their complements in PR #18275 (thread "Complete the surreals appendix results"). The gluing is not to be built twice.
+
+2026-12-23: the geometric half is proved in Lean. PR 18313 (with the merge steward): the space glued from the ideal tetrahedra is complete hyperbolic of finite volume, for every placed gluing that satisfies its conditions; applied to 4_1, 5_2 and the Borromean rings. Issue 18315, branch claude/ideal-tetrahedra-simplices-2026-12-23: that space is homeomorphic to Glue.Space (Glue.ofGluing D.toGluing) R 2 of PR 18275 (gluedTets_homeomorph), and the space collapsed from the figure-eight diagram is complete hyperbolic of finite volume (figureEightDiagram_isHyperbolic). Still open, so this bean stays open: the homeomorphism of that space with the knot complement (PR 18275's thread); IsHyperbolicOfFiniteVolume.of_homeomorph then gives the theorem. The collapse of the 5_2 diagram is not matched with the 3-tetrahedron gluing here. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
