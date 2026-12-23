@@ -14,7 +14,8 @@ On three strands the scalars are `q^6`, `1`, `q^{-6}` for `(3)`, `(2,1)`, `(1,1,
 
 LaTeX label: `prop:twist-block-constraints`
 
--- Ref: [wenzl1988] §2; [ram1997-seminormal-representations] (3.20), Theorem 3.22
+-- Ref: [wenzl1988] §2
+-- Ref: [ram1997-seminormal-representations] (3.20), Theorem 3.22
 -/
 
 set_option autoImplicit false
