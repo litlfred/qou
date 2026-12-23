@@ -16,6 +16,11 @@ export default proposition({
   tags: ["fusion", "temperley-lieb", "semisimple", "conditional"],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Now over every commutative ring, where it was over an integral domain (owner 2026-12-23: 'If a proof is over a field, reprove COMMRING r'). The faithfulness of the Temperley–Lieb action on tensor powers (RTL.Inj.rho_linearIndependent, TLRectFibre.rhoM_injective, rhoF_faithful) needs only q to be a unit; the converse (BridgeAFusionSemisimple.isUnit_of_fusion) needs no hypothesis on the ring; 'the cup-cap is not a scalar' is replaced by 'no nonzero idempotent multiple of it is a scalar' (cupCap_not_scalar), which the monoidal fibre gives.",
+    },
+    {
       kind: "note",
       date: "2026-12-14",
       body: "Lean: fusion_of_monoidal_fibre (HeckeTemperleyLieb/TLRectFibreFusion.lean) with the algebra part in QOU/MassTheory/BridgeAFusionSemisimple.lean and BridgeAFusionFreeness.lean; sorry-free, axioms propext/Classical.choice/Quot.sound. The statement assumes, as the Lean does, that the transcribed endomorphisms are comodule maps for the coend Hopf algebra (owner card 2026-12-14, 'Split: proved prop + tracked conjecture'; owner 'fix 14406'). The step from N68 to that hypothesis is conj:fusion-from-simple-fundamental-object, bean qou-6amf.",

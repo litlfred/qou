@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:quantum-observable-universe) over an integral domain $R$, with distinguished [fundamental object](#def:fundamental-object) $V_0 \in \mathbf{C}$ and transcribed image $V = \tau(V_0)$, volume form $\epsilon$ and coform $\eta$. Write $\delta = \epsilon \circ \eta \in \operatorname{End}(\mathbf 1) = R$ for the loop value and
+Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:quantum-observable-universe) over a commutative ring $R$, with distinguished [fundamental object](#def:fundamental-object) $V_0 \in \mathbf{C}$ and transcribed image $V = \tau(V_0)$, volume form $\epsilon$ and coform $\eta$. Write $\delta = \epsilon \circ \eta \in \operatorname{End}(\mathbf 1) = R$ for the loop value and
 $$
   e = \eta \circ \epsilon \in \operatorname{End}_{\mathbf C}(V_0 \otimes V_0)
 $$
