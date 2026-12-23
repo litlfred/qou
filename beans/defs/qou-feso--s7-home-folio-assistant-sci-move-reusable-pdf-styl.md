@@ -2,13 +2,13 @@
 # qou-feso
 $schema: bean/1.0.0
 title: 'S7 (home: folio-assistant-sci) Move PDF generation tooling and reusable styling to sci'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-22T20:19:17Z
+updated_at: 2026-12-23T12:56:58Z
 parent: qou-n4r9
 ---
 
@@ -68,3 +68,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 — left with the cross-repository items
 P2 and P5 change folio-assistant-sci and the platform; Q2 waits on P5; Q4 needs the owner (D4). Nothing here can be done from qou alone.
+
+P2, first piece (R5-N4): registerLatexRenderTools moves from folio-assistant-core to folio-assistant-sci adapters/paper/tools/render.ts, byte-identical. folio-assistant-sci #352 (issue #351) open; the core PR that drops the old copy is written and follows it. Owner merge card open. Left in P2: RENDER_TARGETS.paper, the TeX tool entries in audit.ts/qa.ts, build.ts reached by path, a tools/ declaration in sci.
