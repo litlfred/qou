@@ -28,5 +28,7 @@ Claimed 2026-12-22 by thread "Prove cited descent and Bring results in Lean", se
 - Proposition 3.9 (and 3.8 in the canonical model): all fixed points of permutations of order 4 and 5. Missing: Aut = S5, and the identification with the vertices and face centres of the tessellation.
 - Proposition 3.3: the points where a plane has contact of order 4 are exactly 60, one S5-orbit. Missing: that the differentials are the linear forms, and Aut = S5.
 - Theorem 3: for the q-expansions, the Schottky relation is a polynomial in the one-variable theta constants at 5 tau and tau, and begins with -65536 q^20, so it is not trivial. Missing: convergence, the one zero modulo N.
-- Open: Theorem 2 of Riera-Rodriguez, Theorem 3.4.
+- Theorem 2, algebraic part: the quotients by a cyclic group of order 4 and a Klein four-group are elliptic curves with j = -25/2 and -5 29^3/2^5; explicit 5-isogeny. Missing: the link of these j-values to tau_0 and 5 tau_0, and uniqueness modulo Gamma_0(5).
+- Theorem 3.4 is not started and cannot be stated yet: Mathlib has no compact Riemann surfaces with genus, Weierstrass points or Riemann-Hurwitz. Its proof needs all three.
+Patch: /mnt/project-files/milestone-drain-2026-12-22/round5/bring-curve/bring.patch
 Library entries updated on the branch. KG check passes.
