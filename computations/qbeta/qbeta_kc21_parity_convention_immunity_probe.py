@@ -98,23 +98,23 @@ from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 from qbeta_utils import c3_target_at  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 
-mp.mp.dps = 60
 
 # Same source the ladder producer uses (qbeta_ck_cache.py:69,78) -- NOT
 # qou_substrate.constants, which carries no Q_beta.
-ME = mp.mpf(str(M_E_MEV))
-QCOD = mp.mpf(str(Q_BETA_MEV))
-C2 = mp.mpf("-1")  # Lean-proved Taylor-exact rung (C-frame object, PR #5107)
+with mp.workdps(max(60, mp.mp.dps)):
+    ME = mp.mpf(str(M_E_MEV))
+    QCOD = mp.mpf(str(Q_BETA_MEV))
+    C2 = mp.mpf("-1")  # Lean-proved Taylor-exact rung (C-frame object, PR #5107)
 
-# Committed corpus value for the C-frame extraction at the proton pin
-# (registry section 9f window endpoint; qbeta-c3-barodd-sleak.witness.json).
-CORPUS_C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
+    # Committed corpus value for the C-frame extraction at the proton pin
+    # (registry section 9f window endpoint; qbeta-c3-barodd-sleak.witness.json).
+    CORPUS_C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
 
-# eps ladder: six decades, so a parity that held only at linear order in eps
-# would be caught at the large end.
-EPS_LADDER = ["1e-30", "1e-24", "1e-18", "1e-12", "1e-8", "1e-5", "1e-3", "1e-2"]
+    # eps ladder: six decades, so a parity that held only at linear order in eps
+    # would be caught at the large end.
+    EPS_LADDER = ["1e-30", "1e-24", "1e-18", "1e-12", "1e-8", "1e-5", "1e-3", "1e-2"]
 
-PARITY_TOL = mp.mpf("1e-45")  # relative; 60 dps working precision
+    PARITY_TOL = mp.mpf("1e-45")  # relative; 60 dps working precision
 
 
 def _head_sha() -> str:
@@ -228,6 +228,11 @@ def reflection_relerr(fn, q0) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     q0 = mp.mpf(str(q_at()))  # proton pin (2026-08-07 experimental-anchor directive)
 

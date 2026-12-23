@@ -121,7 +121,7 @@ def main() -> int:
     for n in range(1, 6):
         aK = mp.arg(kap[n])
         law = -n * arctan_tp
-        argsK.append(float(aK))
+        argsK.append(aK)
         # term-by-term match to the b-tower law? (within a tight tol)
         if abs(aK - law) > mp.mpf("0.005"):
             matches_law = False
@@ -197,7 +197,7 @@ def main() -> int:
             "t_ln_q0": mp.nstr(t, 10),
             "arctan_t_over_pi": mp.nstr(arctan_tp, 10),
             "kashaev_saddle": mp.nstr(sstar, 8),
-            "arg_kappa_kashaev": [round(a, 8) for a in argsK],
+            "arg_kappa_kashaev": [mp.nstr(a, 30) for a in argsK],
             "btower_law_predicts": [mp.nstr(-n * arctan_tp, 6) for n in range(1, 6)],
             "verdict": verdict,
         },

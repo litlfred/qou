@@ -118,7 +118,7 @@ def conjugate_orbit(rep: sp.Poly, p: int) -> list[dict[str, Any]]:
 
 
 def analyse(coeffs: list[dict], p: int) -> dict[str, Any]:
-    rep, truncates_at = frobenius_rep(coeffs, p)
+    rep, terminates_at = frobenius_rep(coeffs, p)
     if rep is None:
         return {"prime": p, "exact": False,
                 "coefficients_needed": 2 * p + 1, "coefficients_available": len(coeffs)}
@@ -162,7 +162,7 @@ def analyse(coeffs: list[dict], p: int) -> dict[str, Any]:
     return {
         "prime": p,
         "exact": True,
-        "truncates_at_m": truncates_at,
+        "truncates_at_m": terminates_at,
         "orbit_size": len(orbit),
         "conjugate_orbit": orbit,
         "representative_is_rational_integer": rep_const,

@@ -1,7 +1,7 @@
 {
   "computation": "brane-tower-two-avenues-probe",
   "description": "Concrete numerical exploration of two avenues for restoring Markov-invariance to T2/T3.  Avenue 2 (Frobenius-antipode T2_sym = (T2(beta) + T2(S(beta)))/2) and Avenue 1 (Kahler derivative of global tr_M(beta)).",
-  "computedAt": "2026-12-15T15:51:30.328881+00:00",
+  "computedAt": "2026-12-23T02:36:23.793657+00:00",
   "avenue_2_T2_sym": [
     {
       "iso": "p",
@@ -118,9 +118,9 @@
   ],
   "codata_T_minus_3He_MeV": 0.019,
   "scriptFile": "brane_tower_two_avenues_probe.py",
-  "scriptHash": "996d5403c724",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
-  "commitSha": "3e70e67889d89cbbc3826aea6f7b5fa68817477e",
+  "scriptHash": "a1d31729be5d",
+  "scriptCommitSha": "ce96c1700b4753407d9294921da0340161caace7",
+  "commitSha": "ce96c1700b4753407d9294921da0340161caace7",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",

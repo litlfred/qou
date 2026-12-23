@@ -34,14 +34,13 @@ for _p in ("computations", "computations/substrate", "tools/qou-substrate/python
 
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(80)
 
 import sympy as sp  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 from qou_substrate.constants import Q_MP, q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 80
 
 
 def fmt50(x: mpf) -> str:
@@ -118,7 +117,6 @@ def build_octonion_table() -> list[list[tuple[int, int]]]:
 
 def main() -> int:
     with mp.workdps(80):
-        mp.dps = 80
         q0 = q_at(80)
         qi0 = mpf(1) / q0
         zD = (q0 ** 3) / (q0 ** 2 + mpf(1))

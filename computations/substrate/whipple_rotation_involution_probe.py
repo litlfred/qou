@@ -81,7 +81,7 @@ quarter_period_shift = sp.simplify(
     sp.expand_complex(sp.cosh(t_s + sp.I * sp.pi / 2)) - sp.I * sp.sinh(t_s)) == 0
 
 # ----------------------------------------------------- (4) Whipple numerics
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps()
 
 
@@ -140,7 +140,7 @@ def best_match(r, cands):
     hits = [(k, abs(r - v) / abs(r)) for k, v in cands.items()]
     hits.sort(key=lambda kv: kv[1])
     k, err = hits[0]
-    return (k, float(err)) if err < mp.mpf("1e-30") else (None, float(err))
+    return (k, err) if err < mp.mpf("1e-30") else (None, err)
 
 
 mu_law, mu_err = best_match(r_mu, candidates_mu)
@@ -189,8 +189,8 @@ witness = {
         "alpha_spread_point1": mp.nstr(spread, 5),
         "alpha_spread_point2": mp.nstr(spread2, 5),
         "whipple_constant_point1": mp.nstr(c_base, 30),
-        "gamma_ratio_mu": {"value": mp.nstr(r_mu, 30), "matched_law": mu_law, "rel_err": mu_err},
-        "gamma_ratio_nu": {"value": mp.nstr(r_nu, 30), "matched_law": nu_law, "rel_err": nu_err},
+        "gamma_ratio_mu": {"value": mp.nstr(r_mu, 30), "matched_law": mu_law, "rel_err": fmt(mu_err)},
+        "gamma_ratio_nu": {"value": mp.nstr(r_nu, 30), "matched_law": nu_law, "rel_err": fmt(nu_err)},
         "lean_cert_quarter_period": "QOU/Mass/ComplexVolumeZeta4Partner (corpus, sorry-free)",
         "lean_cert_ladder_locus": "QOU.BraidsAndKnots.toroidal_locus_forced (this PR, sorry-free)",
     },
@@ -209,6 +209,6 @@ atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 for k, v in assertions.items():
     print(f"  {k}: {'PASS' if v else 'FAIL'}")
 print(f"\nallPassed: {witness['allPassed']}")
-print(f"gamma laws: mu -> {mu_law} (err {mu_err:.2e}), nu -> {nu_law} (err {nu_err:.2e})")
+print(f"gamma laws: mu -> {mu_law} (err {float(mu_err):.2e}), nu -> {nu_law} (err {float(nu_err):.2e})")
 print(f"\nVERDICT: {verdict}")
 print(f"\nwitness -> {out}")
