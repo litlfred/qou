@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-23T13:57:12Z
+updated_at: 2026-12-23T14:44:45Z
 parent: qou-n4r9
 ---
 
@@ -72,3 +72,5 @@ P2 and P5 change folio-assistant-sci and the platform; Q2 waits on P5; Q4 needs 
 P2, first piece (R5-N4): registerLatexRenderTools moves from folio-assistant-core to folio-assistant-sci adapters/paper/tools/render.ts, byte-identical. folio-assistant-sci #352 (issue #351) open; the core PR that drops the old copy is written and follows it. Owner merge card open. Left in P2: RENDER_TARGETS.paper, the TeX tool entries in audit.ts/qa.ts, build.ts reached by path, a tools/ declaration in sci.
 
 P2 first piece done: folio-assistant-sci #352 and folio-assistant-core #1007 merged (owner card 2026-12-23 13:52Z "Merge both in order").
+
+P2, audit and QA tools: folio-assistant-core #1009, folio-assistant-sci #354, folio-assistant-core #1011 merged (owner card 2026-12-23 14:22Z "Merge all three in order"): the 12 paper-only tools live in folio-assistant-sci, and addPipelineDir lets them find the 10 scripts that had moved there. Follow-up open: cat-harness-tools #2732, folio-assistant-core #1013, folio-assistant-sci #356 (merge in that order; owner card open). Left in P2: RENDER_TARGETS.paper, content_build in core validate.ts, build.ts reached by path, a tools/ declaration in sci; then P5, Q2, Q4 (owner D4).
