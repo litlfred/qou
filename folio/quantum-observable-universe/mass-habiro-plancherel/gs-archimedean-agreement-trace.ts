@@ -10,7 +10,6 @@ export default conjecture({
     validation: "leanok",
   },
   uses: [
-    "prop:habiro-residue-sum-equivalence",
     "def:archimedean-realization-functor",
     "conj:gs-spectral-decomposition-existence",
   ],

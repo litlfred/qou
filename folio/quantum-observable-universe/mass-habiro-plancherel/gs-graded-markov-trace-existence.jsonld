@@ -15,7 +15,6 @@
   "title": "Existence of the graded Markov trace on the GS filtration (categorical existence)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
-    "papers/quantum-observable-universe/blocks/prop-graded-markov-trace-from-gs-filtration",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "tags": [

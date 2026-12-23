@@ -2255,6 +2255,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Khesin — geometry of higher helicities (survey) ───────────
   { id: "khesin2003" },
 
+  // ── Perelman — the Poincaré conjecture ────────────────────────
+  { id: "perelman2003" },
+
   // ── Hornig–Mayer — third-order topological invariant ──────────
   { id: "hornig-mayer2002" },
 

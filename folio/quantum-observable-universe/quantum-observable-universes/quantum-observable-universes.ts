@@ -177,6 +177,8 @@ export default chapter({
         "quantum-su2",
         "tannaka-krein-reconstruction",
         "tannaka-krein-reconstruction-proof",
+        "tannaka-krein-equivalence",
+        "tannaka-krein-equivalence-proof",
         "hilbert-series-vertex-weight",
         "fundamental-object-simple",
         "q-chiral-root-of-vacuum-loop",
