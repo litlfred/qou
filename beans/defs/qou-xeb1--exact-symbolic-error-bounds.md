@@ -15,14 +15,13 @@ Owner request 2026-12-23, verbatim: "Go through and review all results in which 
 
 Thirteen O(.) terms in closed form, three explicit two-sided bounds, the isospin reading of prop:wigner-coefficient-from-channel-split corrected. Pull request 18365, merged 2026-12-23 15:12Z. Second batch started the same day.
 
-## Remaining (audit section E)
+## Second batch (branch `claude/project-thread-6brteg`, waits on the owner's card)
 
-- [ ] fcc-site-sum-ball-limit: explicit K (see qou-ver3, qou-5m3c)
-- [ ] virtual-subword-remark: two-sided bound after -(3/4) log^4 t
-- [ ] strange-fusion-pair-selection-and-dashen-shift: write out three O(h^4) remainders
-- [ ] kashaev-surreal: order of r_N
-- [ ] volume-conjecture-figure-eight-borromean: constant in O(log N)
-- [ ] archimedean-remainder-exponential-decay: C(K), c(K)
+- [x] q-cell-fcc-deficit-closed-form, fcc-site-sum-ball-limit, virtual-subword-remark (corrected), strange-fusion remainders, volume-conjecture bounds, kashaev-surreal 1/N term
+
+## Remaining (audit section E2)
+
+- [ ] kashaev-surreal: prove the 1/N error is o(1/N) along a choice of cut points (Lean start: abs_kashaev_sub_oneOverN_cut, window kashaevWindow)
 - [ ] hoefsmit-scattering-pipeline: C_0 is never fixed and the induction is a sketch
 - [ ] jet-convergence-classical-limit: O(1/sqrt k) is stronger than the proved q = 1 rate it cites
 - [ ] fcc-missing-bond-quadrupole-stiffness: constants in the cited expansion
