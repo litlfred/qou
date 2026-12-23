@@ -85,7 +85,11 @@ per [`vol-usage-audit`](audits/2026-06-02-vol-usage-audit-uniform-vs-per-knot.md
 > 1.135 > q₀` exceeds the Li₂^q radius and the tower **diverges for Z ≥ 2** (the
 > same divergence class as the superseded per-generator form — formalize-first
 > *refuted* the standing `|tr_M(ξ)| < q` premise, counterexample exact at ⁴He
-> H₁₂). The **Borromean** nucleon `τ = |tr_M(β_Bor)| = (4+h²−3h⁴−h⁶)/(h²+4) =
+> H₁₂). *Correction (bean `qou-cw27`): only the power series of `Li₂^q` leaves its
+> disc there. The function is finite: the tower uses `−Li₂^q(−x) = h Σ_{m≥0}
+> ln(1 + x q^{−1−2m})`, real and convergent for every `x > 0`
+> (`li_2_q_negative_continuation`). So divergence is not a reason to prefer one
+> nucleon form over the other.* The **Borromean** nucleon `τ = |tr_M(β_Bor)| = (4+h²−3h⁴−h⁶)/(h²+4) =
 > 0.9986 < 1` (Lean `BorromeanMarkovTrace`) makes every free pair `< q₀` ⇒
 > **converges ∀Z**. This is the *single pipeline* (no special-casing): nucleon
 > mass (`F_Bor`, bean `ovud`) and per-isotope binding both flow from the one `τ`
