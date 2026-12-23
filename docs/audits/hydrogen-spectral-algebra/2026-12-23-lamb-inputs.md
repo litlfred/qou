@@ -15,6 +15,7 @@ out of the paper (owner ruling 2026-12-14).
 | Two polarisations | Proved from a massless gauge field in 3+1 dimensions. That the photon is such a field is a modelling choice. |
 | Bethe logarithm, 1s | Proved as an exact series, from the radial Coulomb equation alone. |
 | Bethe logarithm, 2s | Proved the same way: 10/3 plus one exact series (section 2a). |
+| Bethe logarithm, 2p | Proved: `256 ln 2/2187 − 2992/25515` plus one exact series (section 2b). |
 | Joining the low and high sums | Proved that the cutoff cancels and which constant is left (section 5). That the bound-state sum splits into these two sums is not proved. |
 | Constant 5/6 of the low/high split | Proved, given the sum over the three polarisations of a massive mode. |
 | Constant −1/5 (vacuum polarisation) | The integral is proved. The dispersion relation that leads to it is cited. |
@@ -87,7 +88,27 @@ A numerical evaluation of the right side, outside Lean, gives 2.8117698931205635
 
 The 1s lemmas were restated at an independent coupling for this, and the 1s results are now special cases (`resC_ode`, `matC_hasSum`,
 `pairing_power`, `energy_cov`, `cutoff_limit`). For `nS` with `n ≥ 3` the integral needs principal values at the lower levels, and is not done.
-Neither are the P states.
+
+## 2b. The Bethe logarithm of 2p
+
+The gradient of `u = r² e^{−pr}` has an S part `(3r − pr²) e^{−pr}` and a D part `−pr² e^{−pr}`, with angular weights 1/3 and 2/3.
+
+1. **One ladder step.** `lift_ode`: with `A† = −d/dr + g`, if `y` solves the equation with potential `g² + g′ + c` and source `φ`, then `A†y` solves
+   the one with `g² − g′ + c` and source `A†φ`. With `g = 2p − 1/r` it goes from the P wave to the S wave, and with `g = 2/r − p` to the D wave. So both
+   resolvents come from the P wave solution of section 2a (`resPS_ode`, `resPD_ode`).
+2. **Uniqueness.** `resPD_unique` for every `κ > p`. `resPS_unique` for every `κ > p` except `κ = 2p`, the 1s level.
+3. **Matrix elements.** With `k = κ² − p²` and `M` the P wave matrix element,
+   `‖v‖² − k M_S = (3/p − 4p²kM)/(3p² − k)` (`matPS_eq`) and `‖v‖² − k M_D = 16p²M − 3/(pk)` (`matPD_eq`).
+4. **The 1s level** lies below 2p, so the integral over `k` has a pole at `k = 3p²`. Its weight is `512/(729p³)`
+   (`twoP_oneS_overlap`). It is taken out and put back as `ln(K − 3p²) − ln(3p²)`, the principal value.
+5. `bethe_log_twoP`: with the 2s normaliser, the limit as `K → ∞` is
+
+   `256 ln 2/2187 − 2992/25515 + (1/9) Σ_{k ≥ 3} ∫₀¹ 192 z³ (3 − 11z²) q^{k−2} / ((1 + z)⁸ (k − 2z)) dz`.
+
+   There is no logarithm of `K`, because the S and D parts cancel at large `k`.
+
+A numerical evaluation outside Lean gives −0.0300167086302129. The value quoted in the literature is `ln k₀(2P) = −0.030 016 708 630 …`
+(from memory, not re-read).
 
 ## 3. The constants of the bracket
 
@@ -136,8 +157,22 @@ the high-energy sum of section 4, with electron mass 1, `p = Zα` and `k = 2K`. 
 
 No particular dependence of `K` on `Zα` is assumed, and the logarithms of `K` cancel exactly, before any limit. This is the 1s case.
 
-What it does not prove is that the full sum over the states of a bound electron equals low plus high up to terms that vanish. That
-needs bounds on the binding above `K`, and on recoil and the photon's wavelength below `K`.
+### What is missing
+
+What it does not prove is that the full sum over the states of a bound electron equals low plus high up to terms that vanish. In units `m = 1`, and
+after the factor `α(Zα)⁴` is taken out, two estimates are needed, for one family `K` with `(Zα)² ≪ K ≪ 1`:
+
+* **Below `K`:** the full second-order sum for the Dirac electron in the Coulomb field, less its free-electron part, differs from the dipole sum of section 2
+  by a term that tends to 0. This covers the photon's wavelength, recoil, spin and the negative-energy states.
+* **Above `K`:** the same sum differs from the free scattering sum of section 4, taken at first order in the Coulomb field, by a term that tends to 0. This covers
+  the higher orders of the binding.
+
+Given both, `cutoff_join` gives the whole result at once, so nothing else is missing for 1s.
+
+Hainzl and Seiringer ([math-ph/0205044](https://arxiv.org/pdf/math-ph/0205044)) prove a theorem of this kind for the nonrelativistic electron (the Pauli–Fierz model):
+to leading order in `α` the shift is finite once the mass is renormalised, and for small `Zα` it agrees with Bethe's formula. They do not use the dipole approximation.
+Their model has no positrons, so it gives neither 5/6 nor 19/30. A search on 2026-12-23 found no proof of the relativistic statement. It was a short search,
+so this is not evidence that none exists.
 
 ## What is chosen, and what is open
 
@@ -156,7 +191,7 @@ Open or cited:
    bracket no longer uses it. It is used only to split 5/6 into the magnetic part and −3/8.
 2. That the sum over the states of a bound electron splits at `K`, with `(Zα)² m ≪ K ≪ m`, into the low-energy sum of section 2 and the
    high-energy sum of section 4 is the standard argument, and is not proved. Given the two sums, their joining is proved (section 5).
-3. Excited states other than 2s. (The measure `μ` of section 2 is on the branch named there, not yet on main.)
+3. Excited states other than 2s and 2p. (The measure `μ` of section 2 is on the branch named there, not yet on main.)
 
 ## Literature
 
