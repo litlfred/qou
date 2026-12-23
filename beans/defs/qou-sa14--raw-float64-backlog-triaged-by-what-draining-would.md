@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T13:19:30Z
-updated_at: 2026-12-23T02:15:00Z
+updated_at: 2026-12-23T02:39:00Z
 parent: qou-9nnz
 ---
 
@@ -160,3 +160,4 @@ screenable entries are **#7 `all-nuclides-sdp-admissibility` (336)** and **#8
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched producer-level drain of ordinary scalar raw-float64 witness payloads (mpmath/exact source computation + `mp.nstr`/string serialization; zero float64 stringification; zero baseline/exclusions JSON edits in parallel PRs).
+- **2026-12-23 Batch 2 (`#17936`, head `16983964f207`, Ready, Refs `#17930`):** Converted 15 live ordinary-scalar producers in `computations/qbeta/`, clearing **15/15 witnesses to `0` raw float64s (`174 -> 0` raw float64 fields drained**, global dirty witnesses `714 -> 699`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 234 open PRs). Only 6 fast runnable dirty `qbeta/` witnesses (12 fields) remain — queued in Batch 3.
