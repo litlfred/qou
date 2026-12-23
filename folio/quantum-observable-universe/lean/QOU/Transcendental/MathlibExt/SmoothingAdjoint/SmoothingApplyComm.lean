@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.SmoothingAdjoint.ApplyEqOfLieHomEqZero
 
 /-!
-# The adjoint of a smoothing operator, and vectors that the Lie algebra annihilates, step 6 of 8: `smoothing_apply_comm`
+# The adjoint of a smoothing operator, and vectors that the Lie algebra annihilates, step 4 of 6: `smoothing_apply_comm`
 
 The overview is in `QOU.Transcendental.MathlibExt.SmoothingAdjoint`.
 
@@ -10,7 +10,7 @@ Archimedean step: T3 `SmoothVectors.smoothing_apply_comm`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable
+open Set Function MeasureTheory UnitsMeasurable RingInverseSupport
 open scoped ContDiff Topology InnerProductSpace
 
 section

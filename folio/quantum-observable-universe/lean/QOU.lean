@@ -463,6 +463,7 @@ import MathlibExt.CobdDuality
 import MathlibExt.UnitsMeasurable
 import MathlibExt.AlternatingInsertion
 import MathlibExt.MultilinearValues
+import MathlibExt.RingInverseSupport
 import MathlibExt.GroupCohomologyDuality
 import MathlibExt.GroupCohomologyResolution
 import MathlibExt.HermitianPart
@@ -7278,6 +7279,7 @@ import QOU.Transcendental.MathlibExt.HermitianTranslates
 import QOU.Transcendental.MathlibExt.SmoothingAdjoint
 import QOU.Transcendental.MathlibExt.EquivariantForms
 import QOU.Transcendental.MathlibExt.EquivariantDecomposition
+import QOU.Transcendental.MathlibExt.InvariantWeights
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite

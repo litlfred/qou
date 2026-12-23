@@ -1,8 +1,9 @@
+import MathlibExt.RingInverseSupport
 import Mathlib.Topology.LocallyConstant.Basic
 import QOU.Transcendental.MathlibExt.SmoothVectorsQuadratic
 
 /-!
-# The adjoint of a smoothing operator, and vectors that the Lie algebra annihilates, step 1 of 8: `isCompact_inverse`
+# The adjoint of a smoothing operator, and vectors that the Lie algebra annihilates, step 1 of 6: `isCompact_inverse`
 
 The overview is in `QOU.Transcendental.MathlibExt.SmoothingAdjoint`.
 
@@ -11,7 +12,7 @@ Archimedean step: T3 `SmoothVectors.isCompact_inverse`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable
+open Set Function MeasureTheory UnitsMeasurable RingInverseSupport
 open scoped ContDiff Topology InnerProductSpace
 
 section

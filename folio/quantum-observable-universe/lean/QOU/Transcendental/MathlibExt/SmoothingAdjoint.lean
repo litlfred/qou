@@ -20,7 +20,7 @@ Archimedean step: T3 `SmoothVectors.apply_eq_of_lieHom_eq_zero`
 
 namespace MathlibExt.SmoothVectors
 
-open Set Function MeasureTheory UnitsMeasurable
+open Set Function MeasureTheory UnitsMeasurable RingInverseSupport
 open scoped ContDiff Topology InnerProductSpace
 
 variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]
