@@ -56,6 +56,9 @@ structure Strands {τ V X : Type*} (S : Sheets τ (V × Bool)) (σ : Equiv.Perm 
   cross : ∀ x, m (a x) = m (c x)
   dir : ∀ x, 0 < det2 (r (a x) - m (a x)) (r (c x) - m (c x))
   pic : ∀ p, p ∉ S.Z → S.Ordered p ∧ (S.Regular p ∨ (∃ T₀ T₁, S.Interior p T₀ T₁) ∨ ∃ T₀ f, S.Boundary p T₀ f)
+  abv_r : ∀ v T, r (σ v) ∈ S.R T → S.abv (v, true) T = S.abv (σ v, false) T
+  abv_m : ∀ v T, m v ∈ S.R T → S.abv (v, false) T = S.abv (v, true) T
+  abv_x : ∀ x T, m (ovr a c ε x) ∈ S.R T → S.abv (und a c ε x, false) T = true → S.abv (ovr a c ε x, false) T = true
   cut : ∀ x, ∃ (C : Finset τ), ∃ O ∈ nhds (m (ovr a c ε x)), ∀ p ∈ O, p ≠ m (ovr a c ε x) →
     (∀ i, p ∈ openSegment ℝ (S.t (ovr a c ε x, i)) (S.h (ovr a c ε x, i)) → ∃ T₀ ∈ C, S.Boundary p T₀ (ovr a c ε x, i) ∧
       ∀ T, T ∉ C → S.Ev p (fun y => y ∉ S.R T) ∨ (S.abv (ovr a c ε x, i) T = true ∧ ∀ T' ∈ C, S.Lt p T T')) ∧
