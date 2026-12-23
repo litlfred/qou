@@ -66,7 +66,9 @@ _spec = importlib.util.spec_from_file_location(
 _mb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mb)
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(60)
 
 ORD_Q = 34                  # q-series truncation for the exact solves
 F_CONV_REF = mp.mpf("0.9861565521")

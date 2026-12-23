@@ -19,13 +19,14 @@ the factor `(1+3ρ⁴)/(1+ρ²)³` is the ratio `ℵ/χ`, not `g`. Read against 
 
 namespace FothLeitner2003.HP1
 
-/-- The two displays of Proposition 4.2 agree, over any field where `ρ ≠ 0` and
-`1 + ρ² ≠ 0`. -/
-theorem aleph_eq_ratio_mul_chi {K : Type*} [Field K] (ρ : K) (hρ : ρ ≠ 0)
-    (h1 : 1 + ρ ^ 2 ≠ 0) :
-    (1 + ρ ^ 2) * (1 + 3 * ρ ^ 4) / ρ ^ 3 =
-      (1 + 3 * ρ ^ 4) / (1 + ρ ^ 2) ^ 3 * ((1 + ρ ^ 2) ^ 4 / ρ ^ 3) := by
-  field_simp
+/-- The two displays of Proposition 4.2 agree, over any commutative ring where `1 + ρ²` is a
+unit; `a` stands for the common factor `1/ρ³`. -/
+theorem aleph_eq_ratio_mul_chi {K : Type*} [CommRing K] (ρ a : K) [Invertible (1 + ρ ^ 2)] :
+    (1 + ρ ^ 2) * (1 + 3 * ρ ^ 4) * a =
+      (1 + 3 * ρ ^ 4) * ⅟(1 + ρ ^ 2) ^ 3 * ((1 + ρ ^ 2) ^ 4 * a) := by
+  have h : ⅟(1 + ρ ^ 2) * (1 + ρ ^ 2) = 1 := invOf_mul_self _
+  have h3 : (⅟(1 + ρ ^ 2) * (1 + ρ ^ 2)) ^ 3 = 1 := by rw [h, one_pow]
+  linear_combination (-(1 + ρ ^ 2) * (1 + 3 * ρ ^ 4) * a) * h3
 
 /-- The printed `g(ρ) = (1+3ρ⁴)/(1+ρ²)³` is not the coefficient Proposition 4.2 gives,
 `(1+ρ²)(1+3ρ⁴)`, at any real `ρ ≠ 0`. -/

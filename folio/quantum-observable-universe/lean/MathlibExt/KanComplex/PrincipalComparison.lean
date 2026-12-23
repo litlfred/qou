@@ -5,7 +5,7 @@ import MathlibExt.ProductHomology
 /-!
 # Comparison of free quotients by simplicial groups
 
-Let `k` be a commutative semisimple ring and `G` a simplicial group.
+Let `k` be a commutative ring over which chains split and `G` a simplicial group.
 
 * If `G` has the homology of a point, then it is acyclic in the sense of `SSet.IsAcyclicFactor`, so a
   free quotient `X ⟶ X/G` is an isomorphism on homology (`SSet.isAcyclicFactor_of_homology`).
@@ -36,7 +36,7 @@ theorem tensorHomologyMap_bijective {K K' L L' : SSet.{u}} (f : K ⟶ K') (g : L
   ChainTensor.kunnethSrcMap_bijective _ _ hf hg n
 
 /-- A product of two maps that are bijective on homology is bijective on homology. -/
-theorem homologyMap_tensorHom_bijective [IsSemisimpleRing k] {K K' L L' : SSet.{u}} (f : K ⟶ K')
+theorem homologyMap_tensorHom_bijective [SSet.SplitChains k] {K K' L L' : SSet.{u}} (f : K ⟶ K')
     (g : L ⟶ L') (hf : ∀ n, Function.Bijective (hm ((chains k).map f) n))
     (hg : ∀ n, Function.Bijective (hm ((chains k).map g) n)) (n : ℕ) :
     Function.Bijective (hm ((chains k).map (f ⊗ₘ g)) n) := by
@@ -59,7 +59,7 @@ theorem fst_point_bijective (Z : SSet.{u}) (n : ℕ) :
   exact Prod.ext hab (stdSimplex.objEquiv.injective (SimplexCategory.isTerminalZero.hom_ext _ _))
 
 /-- **A simplicial set with the homology of a point does not change the homology of a product.** -/
-theorem isAcyclicFactor_of_homology [IsSemisimpleRing k] {G : SSet.{u}}
+theorem isAcyclicFactor_of_homology [SSet.SplitChains k] {G : SSet.{u}}
     (h : ∀ m, Function.Bijective (hm ((chains k).map (toPt G)) m)) : IsAcyclicFactor k G := fun Z m => by
   have e : ⇑(hm ((chains k).map (CartesianMonoidalCategory.fst Z G)) m) =
       ⇑(hm ((chains k).map (CartesianMonoidalCategory.fst Z Δ[0])) m) ∘
@@ -206,9 +206,9 @@ theorem hm_shearMap_naturality (q n : ℕ) (b : ((chains k).obj (fibrePower p q 
   rw [← hm_comp, ← hm_comp, ← hm_comp, ← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp,
     shearMap_naturality φ ψ hφ θ hp hp' hG]
 
-variable [IsSemisimpleRing k]
+variable [SSet.SplitChains k]
 
-omit [IsSemisimpleRing k] in
+omit [SSet.SplitChains k] in
 /-- The first fibre power is the total space. -/
 theorem hm_diagonal_bijective {X Y : SSet.{u}} (p : X ⟶ Y) (n : ℕ) :
     Function.Bijective (hm ((chains k).map (diagonal p 0)) n) :=
@@ -216,7 +216,7 @@ theorem hm_diagonal_bijective {X Y : SSet.{u}} (p : X ⟶ Y) (n : ℕ) :
     ⟨fun a b h => congrFun (congrArg Subtype.val h) 0, fun (z : (fibrePower p 0).obj Δ) => ⟨z.1 0,
       Subtype.ext (funext fun i => by rw [Fin.fin_one_eq_zero i]; rfl)⟩⟩) n
 
-omit [IsSemisimpleRing k] in
+omit [SSet.SplitChains k] in
 theorem hm_diagonal_naturality (n : ℕ) :
     ⇑(hm ((chains k).map (diagonal p' 0)) n) ∘ ⇑(hm ((chains k).map φ) n) =
       ⇑(hm ((chains k).map (powerMap φ ψ hφ 0)) n) ∘ ⇑(hm ((chains k).map (diagonal p 0)) n) :=

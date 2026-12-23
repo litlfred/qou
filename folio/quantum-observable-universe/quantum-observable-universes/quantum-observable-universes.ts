@@ -149,6 +149,8 @@ export default chapter({
         "differential-structures-fiber-adjoint-intro",
         "fibre-functor-atlas",
         "fibre-functor-atlas-proof",
+        "two-fibre-functors",
+        "two-fibre-functors-proof",
         "fibre-functor-gerbe",
         "fibre-functor-gerbe-proof",
         "fiber-adjoint-involution",

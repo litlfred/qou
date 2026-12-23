@@ -101,9 +101,11 @@ variable [IsDomain K]
 /-- **The points of Bring's curve fixed by an automorphism of order 4** are the permutations of
 `[1 : i : -1 : -i : 0]`.
 
-Cited result: s40879-023-00706-0#proposition:3.9 (part; missing: that every automorphism of the
-curve is a permutation of the coordinates, and that these points are the vertices of the
-tessellation) -/
+Every automorphism of the function field of the curve is a permutation of the coordinates
+(`RiemannRoch.IsBring.automorphism` in `QOU.MathlibExt.BringGenus`).
+
+Cited result: s40879-023-00706-0#proposition:3.9 (part; missing: that these points are the
+vertices of the tessellation) -/
 theorem fixed_order_four_iff (h10 : (10 : K) ≠ 0) {x : Fin 5 → K} (hx : x ≠ 0) :
     (OnBring x ∧ ∃ σ : Perm (Fin 5), orderOf σ = 4 ∧ FixesPoint σ x) ↔
       ∃ (i a : K) (τ : Perm (Fin 5)), i ^ 2 = -1 ∧ a ≠ 0 ∧ ∀ k, x (τ k) = a * vertex i k := by
@@ -168,9 +170,11 @@ theorem fixed_order_four_iff (h10 : (10 : K) ≠ 0) {x : Fin 5 → K} (hx : x �
 /-- **The points of Bring's curve fixed by an automorphism of order 5** are the permutations of
 `[1 : ζ : ζ² : ζ³ : ζ⁴]`.
 
-Cited result: s40879-023-00706-0#proposition:3.8 (part; missing: that every automorphism of the
-curve is a permutation of the coordinates, that these points are the face centres of the
-tessellation, and their coordinates in the plane model) -/
+Every automorphism of the function field of the curve is a permutation of the coordinates
+(`RiemannRoch.IsBring.automorphism` in `QOU.MathlibExt.BringGenus`).
+
+Cited result: s40879-023-00706-0#proposition:3.8 (part; missing: that these points are the face
+centres of the tessellation, and their coordinates in the plane model) -/
 theorem fixed_order_five_iff {x : Fin 5 → K} (hx : x ≠ 0) :
     (OnBring x ∧ ∃ σ : Perm (Fin 5), orderOf σ = 5 ∧ FixesPoint σ x) ↔
       ∃ (z a : K) (τ : Perm (Fin 5)), z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0 ∧ a ≠ 0 ∧

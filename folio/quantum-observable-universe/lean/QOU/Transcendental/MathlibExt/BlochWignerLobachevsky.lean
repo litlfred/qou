@@ -1,3 +1,4 @@
+import BraidKnotOctonion.IdealTetrahedronShape
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.RegularTetAnglesSum
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.LobPi
 import QOU.Core.FiveTwoSaddleCubic
@@ -138,26 +139,8 @@ noncomputable def tetAngle₃ (z : ℂ) : ℝ := (1 - 1 / z).arg
 /-- The three Möbius images have **positive imaginary part** whenever `z` does:
 the upper half plane is preserved. This is what makes them genuine angles. -/
 theorem tet_im_pos (z : ℂ) (hz : 0 < z.im) :
-    0 < (1 / (1 - z)).im ∧ 0 < (1 - 1 / z).im := by
-  have hz0 : z ≠ 0 := by
-    intro h; rw [h] at hz; simp at hz
-  have h1z : (1 : ℂ) - z ≠ 0 := by
-    intro h
-    have h' : ((1 : ℂ) - z).im = 0 := by rw [h]; simp
-    simp only [Complex.sub_im, Complex.one_im, zero_sub, neg_eq_zero] at h'
-    exact absurd h' (ne_of_gt hz)
-  have hnz : 0 < Complex.normSq z := Complex.normSq_pos.mpr hz0
-  have hn1z : 0 < Complex.normSq (1 - z) := Complex.normSq_pos.mpr h1z
-  constructor
-  · rw [one_div, Complex.inv_im]
-    have him : ((1 : ℂ) - z).im = -z.im := by simp
-    rw [him, show - -z.im / Complex.normSq (1 - z)
-        = z.im / Complex.normSq (1 - z) by ring]
-    exact div_pos hz hn1z
-  · have him : ((1 : ℂ) - 1 / z).im = -(1 / z).im := by simp
-    rw [him, one_div, Complex.inv_im,
-      show -(-z.im / Complex.normSq z) = z.im / Complex.normSq z by ring]
-    exact div_pos hz hnz
+    0 < (1 / (1 - z)).im ∧ 0 < (1 - 1 / z).im :=
+  QOU.MathlibExt.mobius_im_pos z hz
 
 /-! **The three angles multiply their shapes to `−1`:**
 `z · (1/(1−z)) · (1 − 1/z) = −1`. Pure algebra, and the source of the `π`; it is

@@ -334,6 +334,60 @@ lemma tF_P (i : I) (ν κ : I → ℤ) : tF ρ σ i * (ρ.P ν ⊗ₜ σ.P κ)
     ρ.F_P, σ.F_P, ← smul_tmul']
   simp only [one_mul, mul_one]
 
+lemma tP_mul_tP (μ μ' : I → ℤ) : tP ρ σ μ * tP ρ σ μ' = if μ = μ' then tP ρ σ μ else 0 :=
+  ext_tP ρ σ fun ν κ => by
+  rw [mul_assoc, tP_mul', ite_mul, tP_mul', zero_mul]
+  by_cases h2 : μ' = ν + κ
+  · rw [if_pos h2, tP_mul']
+    by_cases h1 : μ = ν + κ
+    · rw [if_pos h1, if_pos (h1.trans h2.symm)]
+    · rw [if_neg h1, if_neg fun h => h1 (h.trans h2)]
+  · rw [if_neg h2, mul_zero]
+    by_cases h1 : μ = μ'
+    · rw [if_pos h1, if_neg fun h => h2 (h1 ▸ h)]
+    · rw [if_neg h1]
+
+lemma sum_tP : ∑ μ ∈ (ρ.S ×ˢ σ.S).image fun p => p.1 + p.2, tP ρ σ μ = 1 :=
+  ext_tP ρ σ fun ν κ => by
+  rw [one_mul, Finset.sum_mul, Finset.sum_congr rfl fun μ _ => tP_mul' ρ σ μ ν κ,
+    Finset.sum_ite_eq']
+  split_ifs with h
+  · rfl
+  · by_cases h1 : ν ∈ ρ.S
+    · have h2 : κ ∉ σ.S := fun h2 =>
+        h (Finset.mem_image.mpr ⟨(ν, κ), Finset.mem_product.mpr ⟨h1, h2⟩, rfl⟩)
+      have : σ.P κ = 0 := by
+        rw [← mul_one (σ.P κ), ← σ.P_sum, Finset.mul_sum]
+        exact Finset.sum_eq_zero fun ν' hν => by
+          rw [σ.P_mul, if_neg (by rintro rfl; exact h2 hν)]
+      rw [this, tmul_zero]
+    · have : ρ.P ν = 0 := by
+        rw [← mul_one (ρ.P ν), ← ρ.P_sum, Finset.mul_sum]
+        exact Finset.sum_eq_zero fun ν' hν => by
+          rw [ρ.P_mul, if_neg (by rintro rfl; exact h1 hν)]
+      rw [this, zero_tmul]
+
+lemma tE_tP (i : I) (μ : I → ℤ) : tE ρ σ i * tP ρ σ μ = tP ρ σ (μ + root a i) * tE ρ σ i :=
+  ext_tP ρ σ fun ν κ => by
+  rw [mul_assoc, mul_assoc, tP_mul', mul_ite, mul_zero, tE_P, mul_add, mul_smul_comm, tP_mul,
+    tP_mul]
+  by_cases h : μ = ν + κ
+  · rw [if_pos h, if_pos (by rw [h]; abel), if_pos (by rw [h]; abel)]
+  · rw [if_neg h, if_neg fun h' => h (add_right_cancel (b := root a i) (by rw [h']; abel)),
+      if_neg fun h' => h (add_right_cancel (b := root a i) (by rw [h']; abel)), smul_zero,
+      add_zero]
+
+lemma tF_tP (i : I) (μ : I → ℤ) : tF ρ σ i * tP ρ σ μ = tP ρ σ (μ - root a i) * tF ρ σ i :=
+  ext_tP ρ σ fun ν κ => by
+  rw [mul_assoc, mul_assoc, tP_mul', mul_ite, mul_zero, tF_P, mul_add, mul_smul_comm, tP_mul,
+    tP_mul]
+  by_cases h : μ = ν + κ
+  · rw [if_pos h, if_pos (by rw [h]; abel), if_pos (by rw [h]; abel)]
+  · rw [if_neg h, if_neg fun h' => h (sub_left_injective (b := root a i) (by
+        dsimp only; rw [h']; abel)),
+      if_neg fun h' => h (sub_left_injective (b := root a i) (by dsimp only; rw [h']; abel)),
+      smul_zero, add_zero]
+
 variable (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i)
 include hs
 
@@ -355,6 +409,22 @@ lemma tE_tF (i j : I) : tE ρ σ i * tF ρ σ j - tF ρ σ j * tE ρ σ i
   simp only [add_mul, mul_add, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
   rw [h, TensorProduct.sub_tmul, TensorProduct.tmul_sub]
   abel
+
+lemma tE_tF_tP (i j : I) (μ : I → ℤ) : (tE ρ σ i * tF ρ σ j - tF ρ σ j * tE ρ σ i) * tP ρ σ μ =
+    if i = j then qIntZ (q ^ d i) (μ i) • tP ρ σ μ else 0 :=
+  ext_tP ρ σ fun ν κ => by
+  rw [mul_assoc, tP_mul', mul_ite, mul_zero, tE_tF ρ σ hs, add_mul,
+    Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, ρ.EF, σ.EF, Kz_P,
+    Kz_P]
+  by_cases hij : i = j
+  · subst hij
+    rw [if_pos rfl, if_pos rfl, if_pos rfl, smul_mul_assoc, tP_mul']
+    by_cases h : μ = ν + κ
+    · rw [if_pos h, if_pos h, tmul_smul, ← smul_tmul', ← smul_tmul', tmul_smul, smul_smul,
+        smul_smul, ← add_smul, one_mul, neg_one_mul, qIntZ_add, h]
+      rfl
+    · rw [if_neg h, if_neg h, smul_zero]
+  · rw [if_neg hij, if_neg hij, if_neg hij, zero_tmul, tmul_zero, add_zero, zero_mul, ite_self]
 
 variable (hd : ∀ i, a i i = 2) (hl : ∀ i j, i ≠ j → a i j = 0 ∨ a i j = -1)
 include hd hl
@@ -421,67 +491,13 @@ def tensorAlg : QWt q a d (𝓔₁ ⊗[A] 𝓔₂) where
   F := tF ρ σ
   S := (ρ.S ×ˢ σ.S).image fun p => p.1 + p.2
   P := tP ρ σ
-  P_mul μ μ' := ext_tP ρ σ fun ν κ => by
-    rw [mul_assoc, tP_mul', ite_mul, tP_mul', zero_mul]
-    by_cases h2 : μ' = ν + κ
-    · rw [if_pos h2, tP_mul']
-      by_cases h1 : μ = ν + κ
-      · rw [if_pos h1, if_pos (h1.trans h2.symm)]
-      · rw [if_neg h1, if_neg fun h => h1 (h.trans h2)]
-    · rw [if_neg h2, mul_zero]
-      by_cases h1 : μ = μ'
-      · rw [if_pos h1, if_neg fun h => h2 (h1 ▸ h)]
-      · rw [if_neg h1]
-  P_sum := ext_tP ρ σ fun ν κ => by
-    rw [one_mul, Finset.sum_mul, Finset.sum_congr rfl fun μ _ => tP_mul' ρ σ μ ν κ,
-      Finset.sum_ite_eq']
-    split_ifs with h
-    · rfl
-    · by_cases h1 : ν ∈ ρ.S
-      · have h2 : κ ∉ σ.S := fun h2 =>
-          h (Finset.mem_image.mpr ⟨(ν, κ), Finset.mem_product.mpr ⟨h1, h2⟩, rfl⟩)
-        have : σ.P κ = 0 := by
-          rw [← mul_one (σ.P κ), ← σ.P_sum, Finset.mul_sum]
-          exact Finset.sum_eq_zero fun ν' hν => by
-            rw [σ.P_mul, if_neg (by rintro rfl; exact h2 hν)]
-        rw [this, tmul_zero]
-      · have : ρ.P ν = 0 := by
-          rw [← mul_one (ρ.P ν), ← ρ.P_sum, Finset.mul_sum]
-          exact Finset.sum_eq_zero fun ν' hν => by
-            rw [ρ.P_mul, if_neg (by rintro rfl; exact h1 hν)]
-        rw [this, zero_tmul]
-  E_P i μ := ext_tP ρ σ fun ν κ => by
-    rw [mul_assoc, mul_assoc, tP_mul', mul_ite, mul_zero, tE_P, mul_add, mul_smul_comm, tP_mul,
-      tP_mul]
-    by_cases h : μ = ν + κ
-    · rw [if_pos h, if_pos (by rw [h]; abel), if_pos (by rw [h]; abel)]
-    · rw [if_neg h, if_neg fun h' => h (add_right_cancel (b := root a i) (by rw [h']; abel)),
-        if_neg fun h' => h (add_right_cancel (b := root a i) (by rw [h']; abel)), smul_zero,
-        add_zero]
-  F_P i μ := ext_tP ρ σ fun ν κ => by
-    rw [mul_assoc, mul_assoc, tP_mul', mul_ite, mul_zero, tF_P, mul_add, mul_smul_comm, tP_mul,
-      tP_mul]
-    by_cases h : μ = ν + κ
-    · rw [if_pos h, if_pos (by rw [h]; abel), if_pos (by rw [h]; abel)]
-    · rw [if_neg h, if_neg fun h' => h (sub_left_injective (b := root a i) (by
-          dsimp only; rw [h']; abel)),
-        if_neg fun h' => h (sub_left_injective (b := root a i) (by dsimp only; rw [h']; abel)),
-        smul_zero, add_zero]
-  EF i j μ := ext_tP ρ σ fun ν κ => by
-    rw [mul_assoc, tP_mul', mul_ite, mul_zero, tE_tF ρ σ hs, add_mul,
-      Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, ρ.EF, σ.EF, Kz_P,
-      Kz_P]
-    by_cases hij : i = j
-    · subst hij
-      rw [if_pos rfl, if_pos rfl, if_pos rfl, smul_mul_assoc, tP_mul']
-      by_cases h : μ = ν + κ
-      · rw [if_pos h, if_pos h, tmul_smul, ← smul_tmul', ← smul_tmul', tmul_smul, smul_smul,
-          smul_smul, ← add_smul, one_mul, neg_one_mul, qIntZ_add, h]
-        rfl
-      · rw [if_neg h, if_neg h, smul_zero]
-    · rw [if_neg hij, if_neg hij, if_neg hij, zero_tmul, tmul_zero, add_zero, zero_mul, ite_self]
-  serre_E i j hij := tE_serre ρ σ hs hd hl hij
-  serre_F i j hij := tF_serre ρ σ hs hd hl hij
+  P_mul := tP_mul_tP ρ σ
+  P_sum := sum_tP ρ σ
+  E_P := tE_tP ρ σ
+  F_P := tF_tP ρ σ
+  EF := tE_tF_tP ρ σ hs
+  serre_E _ _ hij := tE_serre ρ σ hs hd hl hij
+  serre_F _ _ hij := tF_serre ρ σ hs hd hl hij
 
 end Tensor
 
