@@ -56,7 +56,7 @@ export default remark({
   lean: { ref: "qou:QOU.LiftingDescent.neutron_proton_splitting", validation: "not_checked" },
   computation: {
     engine: "python",
-    script: "computations/markov_free_energy_qvalues.py",
+    script: "computations/markov-free-energy-qvalues.py",
     witness: "computations/markov-free-energy-qvalues.witness.json",
     status: "verified",
   },
