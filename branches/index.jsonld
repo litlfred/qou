@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-ulzdgk/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
-      },
-      "slug": "claude-project-thread-ulzdgk",
-      "branch": "claude/project-thread-ulzdgk",
-      "commit": "6312926b675cedb87ee652c752e586856c3b21b8",
-      "builtAt": "2026-12-23T16:18:13Z",
-      "pr": 18374,
-      "title": "Prove seven cited quantum-group results in Lean, and correct two false statements"
-    },
-    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
