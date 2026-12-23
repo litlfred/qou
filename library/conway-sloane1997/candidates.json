@@ -369,15 +369,16 @@
    "block_id": "the-f12-2-4",
    "block_iri": "library/conway-sloane1997/blocks/the-f12-2-4",
    "claim_id": "conway-sloane1997#theorem:2.4",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity"
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean:ehrhartMacdonaldReciprocity"
    ],
-   "needs_lean_proof": false,
+   "needs_lean_proof": true,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "FCC instance proved; the general statement is Beck-Robins Thm 4.1 (EhrhartMacdonaldReciprocity).",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "lean_note": "Proved: the polynomials and (2.7) for every full-dimensional polytope with vertices in Z^d (`ehrhartMacdonaldReciprocity`), and the FCC lattice in full (`fcc_reciprocity`). Not stated in Lean: the transfer to the contact polytope of a general lattice through a basis, and the clause on S'(n).",
+   "lean_updated": "2026-12-23 qou-lat7 (session_01Qmmkt7PMZNBmBucEeLrTrE)",
    "linked_claims": [
     {
      "claim": "beck-robins2015#theorem:4.1",
@@ -403,19 +404,22 @@
    "block_id": "dis-f12-p2374-fcc",
    "block_iri": "library/conway-sloane1997/blocks/dis-f12-p2374-fcc",
    "claim_id": "conway-sloane1997#display:p2374-fcc",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc3G",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_shell",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cub_count_all_unconditional",
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cuboctahedronEhrhart_holds"
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cuboctahedronEhrhart_holds",
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:mem_ball_iff_mem_dilate",
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:three_mul_card_ball_three",
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:card_sphere_three"
    ],
-   "needs_lean_proof": false,
+   "needs_lean_proof": true,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "Proved unconditionally for every R (direct count); Ehrhart statement for the cuboctahedron discharged.",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "lean_note": "Proved: everything about the FCC lattice, including G = G' (`mem_ball_iff_mem_dilate`: the ball of radius r is the set of lattice points of the r-fold contact polytope, for A_n and every n). Not proved: Theorem 2.6, that every lattice of dimension at most 4 is well-coordinated.",
+   "lean_updated": "2026-12-23 qou-lat7 (session_01Qmmkt7PMZNBmBucEeLrTrE)",
    "linked_claims": [
     {
      "claim": "F8:f8_fcc_counts.cub",
@@ -443,13 +447,14 @@
    "claim_id": "conway-sloane1997#equation:3.7",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:a3_coordinator"
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:coordinator",
+    "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean:card_sphere"
    ],
    "needs_lean_proof": false,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "d = 3 proved for every n >= 1; general d not stated.",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "lean_note": "Proved for every d: the generating function (`coordinator`) and the coordination numbers (`card_sphere`).",
+   "lean_updated": "2026-12-23 qou-lat7 (session_01Qmmkt7PMZNBmBucEeLrTrE)",
    "linked_claims": [
     {
      "claim": "arxiv-0809.5123v1#theorem:13",

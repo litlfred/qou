@@ -38,8 +38,9 @@ on the binary sextic
   at `∞`. `moebius_id_of_three_fixed_of_eigenlines` re-derives the affine statement by
   setting `w = 1`.
 
-What stays prose, as in the corpus: that an automorphism of the colour curve covering
-a base map permutes `B` (the covering step).
+The covering step, that an automorphism of the colour curve covering a base map permutes
+`B`, is `BranchLocus.mem_branchLocus_iff` in `MathlibExt.BranchLocusSymmetry`, for any map
+of topological spaces.
 -/
 
 namespace QOU.Mass.BranchLocusStabiliser

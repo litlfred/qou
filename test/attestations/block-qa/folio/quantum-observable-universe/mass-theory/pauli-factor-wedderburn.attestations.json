@@ -90,6 +90,23 @@
         "reviewed_at": "2026-12-08T00:19:04.663Z",
         "reviewed_sha": "9cfcc8c27571d2e89e9d48f516584d081ec1d6b5",
         "evidence": "Compared the statement with PauliFactorWedderburn.pauli_factor_wedderburn and its sibling lemmas (CommRing, sorry-free): the cross-multiplied block-integral identity with factor (-1)^(p+m) q'^(2p) q^(2m) = (-1)^w q^(-2w), the character relation sign_eq_pauli_mul_triv, unit-ness (pauliFactor_mul_inv, triv_mul_inv) and writhe-only dependence (pauliFactor_eq_of_writhe) cover every italic claim. The narrative explains why: idempotents of 1-dim blocks absorb a braid as its character value, and 1-dim characters multiply letter scalars q / -q^-1. Gaps: the headline declaration states only the cross identity (the rest is in sibling lemmas), and the stale stub mass-theory/pauli-factor-wedderburn.lean (QOU.BraidKnot, a div_mul_cancel on opaque reals) should be retired."
+      },
+      {
+        "field_hash": {
+          "md": "c9301f0c7ab7",
+          "ts": "9f2af230cd18",
+          "lean": "32b868b77c7a"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.Backing.PauliFactorWedderburn.pauli_factor_wedderburn proves the cross-multiplied block-integral identity for every braid word; sign_eq_pauli_mul_triv, triv_mul_inv, pauliFactor_mul_inv and pauliFactor_eq_of_writhe in the same file give the character ratio, the units and dependence on writhe only. The narrative derives the same facts from the one-dimensional characters q and -q^{-1}.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -724,6 +741,25 @@
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
         "evidence": "Short sentences; speakable.",
         "notes": "RIGOR. (1) SWEEP DAMAGE, and it is corpus-wide rather than local to this block. The 'Archimedean specialisation' wall notice appears in 132 content .md files in at least EIGHT divergent wordings. The canonical form (23 occurrences) is one sentence with a colon and a dash carrying the enumeration: '... it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0. Any generic categorical / q-deformation identities ...'. THIS block carries a four-sentence chopped variant (4 occurrences) that has LOST the enumeration entirely and split the remainder into four short declaratives; a sibling variant (9 occurrences) has additionally lost 'or complex-' and 'it draws on'. The sibling block prop:nuclear-knot-classification, in this same batch, carries the canonical form — so the divergence is visible inside one chapter. This is the sentence-splitting/de-hedging sweep signature, not authorial variation, and the content lost (which archimedean constructs trigger the wall) is exactly what makes the notice useful. Proposed: normalise all 132 to the 23-occurrence canonical wording, ideally by generating the notice rather than storing it per block. (2) MINOR, type: the display asserts F_Pauli ... 'in R', but F_Pauli is a QUOTIENT of two elements of the coefficient ring; it lies in Frac(R) (or in R only when the denominator is a unit). (3) MINOR, and the general fact is stronger than the block's: 'It is a unit when beta saturates the alternating block (fully fermionic)' is under-specified — if 'saturates' means the symmetric character vanishes, the ratio is undefined, not a unit. Related: the sibling proof block notes 'Both extremal q-dimensions equal 1' only for H_3, but this holds for EVERY n, since (n) and (1^n) are conjugate and hence have identical multisets of hook lengths, giving dim_q = [n]_q!/prod[h]_q = 1 in both cases. So the dim_q factors in the boxed formula are identically 1 and the general statement reduces to the character ratio."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c9301f0c7ab7",
+          "ts": "9f2af230cd18",
+          "lean": "32b868b77c7a"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.Backing.PauliFactorWedderburn.pauli_factor_wedderburn proves the cross-multiplied block-integral identity for every braid word; sign_eq_pauli_mul_triv, triv_mul_inv, pauliFactor_mul_inv and pauliFactor_eq_of_writhe in the same file give the character ratio, the units and dependence on writhe only. The narrative derives the same facts from the one-dimensional characters q and -q^{-1}.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
