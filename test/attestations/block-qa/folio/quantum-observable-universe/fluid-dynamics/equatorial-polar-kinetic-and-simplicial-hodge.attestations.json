@@ -71,6 +71,23 @@
         "reviewed_at": "2026-12-18T17:18:34.269669Z",
         "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
         "evidence": "EquatorialPolarKineticAndSimplicialHodge.lean:295-302 and :546-552 docstrings now state only the linear face-count identities and defer the Tr(Delta2^filled) reading to rem:equatorial-polar-simplicial-hodge-trace-reading (exists, fluid-dynamics/equatorial-polar-simplicial-hodge-trace-reading.ts); no other Tr(Delta claim left. Compiled in overlay; package and simplicial_hodge2_glued_tetrahedral_trace standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "6652ea0b18fc",
+          "ts": "c6fbd1045ef9",
+          "lean": "f182d3828f1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T12:57:28.000Z",
+        "reviewed_sha": "9fa1ca8b119d3f6eda2ed1e91acb99e49a966cdb",
+        "evidence": "Read statement, narrative proof and QOU/FluidDynamics/EquatorialPolarKineticAndSimplicialHodge.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. pionSphere_vs_fccPauli_kinetic_cube_ratio: 2, 3, m_p, m_pi regular, as in the text; the other items are unchanged."
       }
     ]
   }

@@ -202,8 +202,8 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T12:50:12.000Z",
-        "reviewed_sha": "c56311add817ab65fc593699a6ea796e60ab01ee",
+        "reviewed_at": "2026-12-23T12:57:28.000Z",
+        "reviewed_sha": "9fa1ca8b119d3f6eda2ed1e91acb99e49a966cdb",
         "evidence": "Read statement, narrative proof and QOU/MassTheory/yekutieli_leading_coefficient.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. yekutieli_leading_coefficient_of_stokes: any commutative ring; non-vanishing under 1 - q and the weight regular (kappaRaw_ne_zero_of_regular). The Stokes expansion stays an assumption of the statement."
       }

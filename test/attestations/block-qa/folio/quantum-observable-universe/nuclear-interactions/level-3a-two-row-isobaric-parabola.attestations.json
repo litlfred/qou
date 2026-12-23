@@ -23,6 +23,23 @@
         "reviewed_at": "2026-12-08T19:46:28.398Z",
         "reviewed_sha": "a09c7defabdaf2930719bbcc4d5e70b0b474038f",
         "notes": "Verified 1-to-1 equivalence between prop:level-3a-two-row-isobaric-parabola (Items 1-4) and QOU.Nuclear.Level3ATwoRowIsobaricParabola.level_3a_two_row_isobaric_parabola_package (+ twoRowContentTwo_eq_cellContent_sum, fermionicContent_diff_even_singlet, fermionicContent_diff_odd_doublet, sum_spinMult_mul_twoRowDim_eq_two_pow, writhe_scaled_casimir_diff_cancel_two, writhe_scaled_casimir_diff_units, level3A_writhe_regime_bounds, casimir_two_over_3A_eq_multiplicity_add_cusp_cleared, fccModTwoCoset_mem_fourCosets, fccPauliKineticSym_cube_cleared, fccSaturationDensityQ_enclosures) over [CommRing R] / ordered domains with 0 sorry, 0 [Field] binders, and 0 Real imports."
+      },
+      {
+        "field_hash": {
+          "md": "fe46081a76f1",
+          "ts": "c88349d47dbf",
+          "lean": "7850590971b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T12:57:28.000Z",
+        "reviewed_sha": "9fa1ca8b119d3f6eda2ed1e91acb99e49a966cdb",
+        "evidence": "Read statement, narrative proof and QOU/Nuclear/Level3ATwoRowIsobaricParabola.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. writhe_scaled_casimir_diff_cancel_two and _units need 2 regular, fccPauliKineticSym_cube_cleared needs 3 regular, as in the text; the other items are unchanged."
       }
     ]
   }

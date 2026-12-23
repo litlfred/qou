@@ -385,19 +385,18 @@ theorem T_esymm_mul (i : Fin m) (k : ℕ) (f : P) :
 coordinate ring of every cone cut out by symmetric equations. -/
 theorem T_symmIdeal (i : Fin m) {S : Set P} (hS : ∀ g ∈ S, g.IsSymmetric) {f : P}
     (hf : f ∈ Ideal.span S) : T Q i f ∈ Ideal.span S := by
-  suffices h : ∀ a, T Q i (a * f) ∈ Ideal.span S by simpa using h 1
-  induction hf using Submodule.span_induction with
-  | mem g hg =>
-    intro a
+  let J : Ideal P :=
+    { carrier := {f | ∀ a, T Q i (a * f) ∈ Ideal.span S}
+      zero_mem' := fun a => by
+        have h := T_add Q i 0 0
+        rw [add_zero, left_eq_add] at h
+        rw [mul_zero, h]; exact Ideal.zero_mem _
+      add_mem' := fun hf hg a => by rw [mul_add, T_add]; exact Ideal.add_mem _ (hf a) (hg a)
+      smul_mem' := fun b g hg a => by rw [smul_eq_mul, ← mul_assoc]; exact hg _ }
+  have hJ : Ideal.span S ≤ J := Ideal.span_le.2 fun g hg a => by
     rw [mul_comm, T_symm_mul Q i (hS g hg)]
     exact Ideal.mul_mem_right _ _ (Ideal.subset_span hg)
-  | zero =>
-    intro a
-    have h := T_add Q i 0 0
-    rw [add_zero, left_eq_add] at h
-    rw [mul_zero, h]; exact Ideal.zero_mem _
-  | add f g _ _ hf hg => intro a; rw [mul_add, T_add]; exact Ideal.add_mem _ (hf a) (hg a)
-  | smul b g _ hg => intro a; rw [smul_eq_mul, ← mul_assoc]; exact hg _
+  simpa using hJ hf 1
 
 /-- At `Q = 1` the operator is the transposition `s_i`: the classical `S₅` action. -/
 theorem T_classical (i : Fin m) (f : P) : T 1 i f = rename (sTr i) f := by
