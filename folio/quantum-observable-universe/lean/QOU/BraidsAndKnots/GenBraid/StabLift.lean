@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.BraidsAndKnots.GenBraid.StabFamily
+import QOU.Transcendental.BraidKnotOctonion.GenBraid.StabLiftCont
 import QOU.Transcendental.BraidKnotOctonion.GenBraid.LiftedIsotopy
 
 set_option autoImplicit false
@@ -40,14 +41,9 @@ theorem closureLink_stab_lift :
       ((stabBraid w b 1 ⟨zero_le_one, le_rfl⟩).genClosure (stabBraid_distinct w b _)) := by
   let B : unitInterval → GenBraidZ (k + 2) (2 * (stabW w b).length) :=
     fun t => stabBraid w b t.1 t.2
-  have h := GenBraidZ.deltaEquiv_of_isotopyZ B (fun _ => continuous_const)
-    (fun p j => by
-      show Continuous fun t : unitInterval => stabPos w b t.1 p j.val
-      unfold stabPos; fun_prop)
-    (fun r => by
-      show Continuous fun t : unitInterval => if r = nN then t.1 * hgt w b else 0
-      split_ifs <;> fun_prop)
-    (fun _ => rfl) (fun t => stabBraid_distinct w b t.2)
+  obtain ⟨hx, hpos, hζ⟩ := stabBraid_continuous w b
+  have h := GenBraidZ.deltaEquiv_of_isotopyZ B hx hpos hζ (fun _ => rfl)
+    (fun t => stabBraid_distinct w b t.2)
   rw [closureLink_eq_genClosure, ← genClosure_toZ _ (geomBraid_distinct _)]
   have e0 : (B 0).genClosure (stabBraid_distinct w b _) =
       (geomBraid (stabW w b)).toZ.genClosure (distinct_toZ _ (geomBraid_distinct _)) :=

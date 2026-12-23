@@ -17,6 +17,7 @@ Bookkeeping for Δ-moves on one component of `GenBraidZ.genClosure`.
 * `GenBraidZ.edge_comp_subset` — an edge of a component is a piece of a pass.
 * `GenBraidZ.ofFn_verts_rotate` — re-indexing by whole passes moves the component to start at a
   later strand of the same cycle.
+* `GenBraidZ.pt_strip_zero`, …, `GenBraidZ.pt_arc_two` — the three coordinates of a piece.
 
 Finite index arithmetic and segments; no limit.
 
@@ -114,6 +115,25 @@ theorem ofFn_verts_rotate (σ : Equiv.Perm (Fin n)) (r : Fin n) (s : ℕ) :
     have e2 : (i + s * (K + 5)) % (period σ r * (K + 5)) % (K + 5) = i % (K + 5) := by
       rw [Nat.mod_mul_left_mod, Nat.add_mul_mod_self_right]
     rw [e1, e2]
+
+/-! ## Coordinates of a piece -/
+
+lemma pt_strip_zero (p : Fin n) {k : ℕ} (h : k < K) (u : ℝ) : B.pt p k u 0 = B.xlerp ⟨k, h⟩ u := by
+  rw [B.pt_strip p h]; rfl
+lemma pt_strip_one (p : Fin n) {k : ℕ} (h : k < K) (u : ℝ) :
+    B.pt p k u 1 = (B.lerpYZ p ⟨k, h⟩ u).1 := by
+  rw [B.pt_strip p h]; rfl
+lemma pt_strip_two (p : Fin n) {k : ℕ} (h : k < K) (u : ℝ) :
+    B.pt p k u 2 = (B.lerpYZ p ⟨k, h⟩ u).2 := by
+  rw [B.pt_strip p h]; rfl
+lemma pt_arc_zero (p : Fin n) {k : ℕ} (h : ¬ k < K) (u : ℝ) :
+    B.pt p k u 0 = (GeomBraid.closureRect (B.x (Fin.last K)) (GeomBraid.lvl (B.perm p)) (k - K) u).1 := by
+  rw [B.pt_arc p h]; rfl
+lemma pt_arc_one (p : Fin n) {k : ℕ} (h : ¬ k < K) (u : ℝ) :
+    B.pt p k u 1 = (GeomBraid.closureRect (B.x (Fin.last K)) (GeomBraid.lvl (B.perm p)) (k - K) u).2 := by
+  rw [B.pt_arc p h]; rfl
+lemma pt_arc_two (p : Fin n) {k : ℕ} (h : ¬ k < K) (u : ℝ) : B.pt p k u 2 = B.ζ (B.perm p) := by
+  rw [B.pt_arc p h]; rfl
 
 end GenBraidZ
 
