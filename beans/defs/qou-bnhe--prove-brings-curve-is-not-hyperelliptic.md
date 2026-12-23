@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-23T01:30:00Z
-updated_at: 2026-12-23T01:30:00Z
+updated_at: 2026-12-23T02:05:00Z
 parent: qou-pcit
 ---
 
