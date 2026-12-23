@@ -262,6 +262,7 @@ export default chapter({
       blocks: [
         "phi-q-lepton-mass-tower-intro",
         "koide-fibre-generation-weight",
+        "lepton-equipartition",
         "lepton-mass-tower-canonical",
         "h3-character-sum-of-sigma-power",
         "h3-character-sum-of-sigma-power-proof",

@@ -1,8 +1,8 @@
 # The tau mass rule: equipartition is independent, and no rational mass rule gives it (2026-12-23)
 
 Scope: premise K-b of the `m_tau_over_m_e` row. It is the last premise of that row in
-`docs/audits/2026-12-13-muon-and-koide-premises-definition-or-choice.md`. Nothing here changes a number,
-a label or paper text. No measured value is used.
+`docs/audits/2026-12-13-muon-and-koide-premises-definition-or-choice.md`. No number and no status label
+changes. No measured value is used.
 
 ## Statement
 
@@ -76,7 +76,7 @@ irrational in `q` and the volume, so it has to be a condition on the vector `u` 
 centre), not a further mass formula of the present kind. By 7 it must also say why `u` is weighed by the trace of
 `V^{⊗3}`. Maximal entropy is such a condition, but it is equivalent to K-b, so assuming it derives nothing.
 
-## Draft conjecture (not in the paper; needs the owner's yes)
+## The conjecture block (`conj:lepton-equipartition`, owner card 2026-12-23)
 
 > **Conjecture (lepton equipartition).** The charged-lepton root-mass vector `u = (√m_e, √m_μ, √m_τ)` has equal
 > norm in the singlet and the doublet of the three-generation space: `‖P₁u‖² = ‖P_std u‖²`.
