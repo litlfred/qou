@@ -16,6 +16,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
+    "prop:ideal-gluing-presentation",
     "thm:kummer-bloch-wigner-identity",
     "prop:figure-eight-kashaev-habiro-reading",
   ],

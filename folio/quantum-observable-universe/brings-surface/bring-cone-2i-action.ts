@@ -15,7 +15,7 @@ export default proposition({
     "prop:braid-chirality-blind-to-hypercharge-sign",
   ],
   lean: {
-    ref: "qou:QOU.Tetraplectic.c_ne_star_type",
+    ref: "qou:QOU.Tetraplectic.bring_cone_twoI_action",
   },
   tags: ["brings-surface", "quaternions", "chirality", "icosahedral"],
   authorNotes: [
@@ -28,6 +28,20 @@ export default proposition({
         "central, the chirality grading cannot see c. A cone on which c acts non-centrally is " +
         "not excluded. Cited, not formalised: the lift A5 -> 2I over Q(sqrt 5) and the real " +
         "parts of its elements (Conway-Smith, On Quaternions and Octonions, ch. 3). Bean qou-h0zz.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "The lift is no longer cited (owner request 2026-12-22: results proved in Lean, as general " +
+        "as possible). MathlibExt/BinaryIcosahedral.lean, over any nontrivial commutative ring " +
+        "with one half and a golden ratio: card_twoI, toAlternating_surjective, mem_ker_iff, " +
+        "re_of_order, four_mul_re_mul_re; the finite list is in BinaryIcosahedralTable.lean. " +
+        "bring_cone_twoI_action bundles the three parts; the real parts by order are re_of_order " +
+        "and the values on the classes are char_identity, char_order_two, char_order_three, " +
+        "char_order_five. A ring without the endomorphism sigma is covered by R x R with the swap. " +
+        "The isomorphism with SL(2, F_5) is Golden.twoIEquiv (independence of the ring) and " +
+        "BinaryIcosahedral.twoIEquivSL. Issue #18329.",
     },
   ],
 });

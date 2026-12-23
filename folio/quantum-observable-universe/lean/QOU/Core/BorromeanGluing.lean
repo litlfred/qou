@@ -149,16 +149,23 @@ def bGluing : Gluing 8 where
     ![![1, 3, 0, 2], ![0, 1, 3, 2], ![0, 1, 3, 2], ![0, 1, 3, 2]],
     ![![0, 1, 3, 2], ![2, 0, 3, 1], ![0, 1, 3, 2], ![0, 1, 3, 2]]]
 
+/-- The face-pairing elements, as words in three elements `a, b, c` of a group. -/
+def bWord {H : Type*} [Group H] (a b c : H) : Fin 8 → Fin 4 → H :=
+  ![![a⁻¹ * c * a, b, 1, 1],
+    ![b⁻¹, c, 1, 1],
+    ![c * b * c⁻¹ * b⁻¹, a⁻¹, 1, 1],
+    ![a, 1, 1, 1],
+    ![c * b⁻¹ * c⁻¹, c⁻¹, 1, 1],
+    ![a⁻¹ * c⁻¹ * a, c * b * c⁻¹, 1, 1],
+    ![a, 1, 1, 1],
+    ![b * c * b⁻¹ * c⁻¹, a⁻¹, 1, 1]]
+
+theorem bWord_map {H K : Type*} [Group H] [Group K] (f : H →* K) (a b c : H) (i : Fin 8)
+    (k : Fin 4) : bWord (f a) (f b) (f c) i k = f (bWord a b c i k) := by
+  fin_cases i <;> fin_cases k <;> simp [bWord]
+
 /-- The face-pairing elements, as words in the meridians. -/
-def bPair : Fin 8 → Fin 4 → SLGauss :=
-  ![![bA⁻¹ * bC * bA, bB, 1, 1],
-    ![bB⁻¹, bC, 1, 1],
-    ![bC * bB * bC⁻¹ * bB⁻¹, bA⁻¹, 1, 1],
-    ![bA, 1, 1, 1],
-    ![bC * bB⁻¹ * bC⁻¹, bC⁻¹, 1, 1],
-    ![bA⁻¹ * bC⁻¹ * bA, bC * bB * bC⁻¹, 1, 1],
-    ![bA, 1, 1, 1],
-    ![bB * bC * bB⁻¹ * bC⁻¹, bA⁻¹, 1, 1]]
+def bPair : Fin 8 → Fin 4 → SLGauss := bWord bA bB bC
 
 /-- The ideal vertices, as column vectors over `ℤ[i]`; `(1, 1 − i)` is the point `(1 + i)/2`. -/
 def bV : Fin 8 → Fin 4 → Fin 2 → GaussianInt :=
@@ -280,29 +287,30 @@ theorem bPairGroup : Subgroup.closure (Set.range fun x : Fin 8 × Fin 4 => bPair
     · exact Subgroup.subset_closure ⟨(1, 1), rfl⟩
 
 /-- Every tetrahedron is reached from tetrahedron `0` across faces with trivial pairing. -/
-theorem bReach_from_zero (i : Fin 8) : Reach bGluing bPair 0 i 1 := by
-  have h1 : Reach bGluing bPair 0 1 1 := Reach.step_one (i := 0) (k := 2) rfl .base
-  have h2 : Reach bGluing bPair 0 2 1 := Reach.step_one (i := 1) (k := 2) rfl h1
-  have h3 : Reach bGluing bPair 0 3 1 := Reach.step_one (i := 2) (k := 2) rfl h2
-  have h6 : Reach bGluing bPair 0 6 1 := Reach.step_one (i := 3) (k := 1) rfl h3
-  have h7 : Reach bGluing bPair 0 7 1 := Reach.step_one (i := 6) (k := 2) rfl h6
-  have h4 : Reach bGluing bPair 0 4 1 := Reach.step_one (i := 7) (k := 2) rfl h7
-  have h5 : Reach bGluing bPair 0 5 1 := Reach.step_one (i := 4) (k := 2) rfl h4
+theorem bReach_from_zero {H : Type*} [Group H] (a b c : H) (i : Fin 8) :
+    Reach bGluing (bWord a b c) 0 i 1 := by
+  have h1 : Reach bGluing (bWord a b c) 0 1 1 := Reach.step_one (i := 0) (k := 2) rfl .base
+  have h2 : Reach bGluing (bWord a b c) 0 2 1 := Reach.step_one (i := 1) (k := 2) rfl h1
+  have h3 : Reach bGluing (bWord a b c) 0 3 1 := Reach.step_one (i := 2) (k := 2) rfl h2
+  have h6 : Reach bGluing (bWord a b c) 0 6 1 := Reach.step_one (i := 3) (k := 1) rfl h3
+  have h7 : Reach bGluing (bWord a b c) 0 7 1 := Reach.step_one (i := 6) (k := 2) rfl h6
+  have h4 : Reach bGluing (bWord a b c) 0 4 1 := Reach.step_one (i := 7) (k := 2) rfl h7
+  have h5 : Reach bGluing (bWord a b c) 0 5 1 := Reach.step_one (i := 4) (k := 2) rfl h4
   fin_cases i
   exacts [.base, h1, h2, h3, h4, h5, h6, h7]
 
 /-- Tetrahedron `0` is reached back from every tetrahedron across faces with trivial pairing. -/
-theorem bReach_to_zero (j : Fin 8) (h : SLGauss) (hr : Reach bGluing bPair 0 j h) :
-    Reach bGluing bPair 0 0 h := by
-  have t3 : Reach bGluing bPair 0 3 h → Reach bGluing bPair 0 0 h :=
+theorem bReach_to_zero {H : Type*} [Group H] (a b c : H) (j : Fin 8) (h : H)
+    (hr : Reach bGluing (bWord a b c) 0 j h) : Reach bGluing (bWord a b c) 0 0 h := by
+  have t3 : Reach bGluing (bWord a b c) 0 3 h → Reach bGluing (bWord a b c) 0 0 h :=
     fun q => Reach.step_one (i := 3) (k := 2) rfl q
-  have t2 : Reach bGluing bPair 0 2 h → Reach bGluing bPair 0 0 h :=
+  have t2 : Reach bGluing (bWord a b c) 0 2 h → Reach bGluing (bWord a b c) 0 0 h :=
     fun q => t3 (Reach.step_one (i := 2) (k := 2) rfl q)
-  have t6 : Reach bGluing bPair 0 6 h → Reach bGluing bPair 0 0 h :=
+  have t6 : Reach bGluing (bWord a b c) 0 6 h → Reach bGluing (bWord a b c) 0 0 h :=
     fun q => t3 (Reach.step_one (i := 6) (k := 1) rfl q)
-  have t5 : Reach bGluing bPair 0 5 h → Reach bGluing bPair 0 0 h :=
+  have t5 : Reach bGluing (bWord a b c) 0 5 h → Reach bGluing (bWord a b c) 0 0 h :=
     fun q => t6 (Reach.step_one (i := 5) (k := 2) rfl q)
-  have t4 : Reach bGluing bPair 0 4 h → Reach bGluing bPair 0 0 h :=
+  have t4 : Reach bGluing (bWord a b c) 0 4 h → Reach bGluing (bWord a b c) 0 0 h :=
     fun q => t5 (Reach.step_one (i := 4) (k := 2) rfl q)
   fin_cases j
   exacts [hr, t2 (Reach.step_one (i := 1) (k := 2) rfl hr), t2 hr, t3 hr, t4 hr, t5 hr, t6 hr,
@@ -311,7 +319,7 @@ theorem bReach_to_zero (j : Fin 8) (h : SLGauss) (hr : Reach bGluing bPair 0 j h
 /-- **Every pairing is a closed-path holonomy at tetrahedron `0`.** -/
 theorem bPair_mem_reach (i : Fin 8) (k : Fin 4) :
     bPair i k ∈ Subgroup.closure {h | Reach bGluing bPair 0 0 h} := by
-  have hr := bReach_to_zero _ _ (Reach.step k (bReach_from_zero i))
+  have hr := bReach_to_zero _ _ _ _ _ (Reach.step k (bReach_from_zero bA bB bC i))
   simpa using Subgroup.inv_mem _ (Subgroup.subset_closure hr)
 
 /-! ## §5 — over a ring containing `i` -/

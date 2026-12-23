@@ -279,40 +279,40 @@ theorem pre_succ (i : Fin m) : (pre i.succ : Vec m →+ ZMod 2) = pre i.castSucc
   · rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), add_zero]
 
 /-- Left multiplication by `eⱼ`. -/
-def gen (R : Type*) [CommRing R] (j : Fin (m + 1)) : Op R (Vec m) := weyl R (unitVec j) (pre j)
+def weylGen (R : Type*) [CommRing R] (j : Fin (m + 1)) : Op R (Vec m) := weyl R (unitVec j) (pre j)
 
 theorem genPerm_apply (i : Fin m) (j : Fin (m + 1)) :
     (genPerm i) j = if j = i.castSucc then i.succ else if j = i.succ then i.castSucc else j := swap_apply_def _ _ _
 
-theorem cliff_gen_σ (i : Fin m) (j : Fin (m + 1)) : ∃ x : ZMod 2,
-    (cliff hs m (σ i) : Op R (Vec m)) * gen R j = sgn R x • (gen R (genPerm i j) * cliff hs m (σ i)) := by
+theorem cliff_weylGen_σ (i : Fin m) (j : Fin (m + 1)) : ∃ x : ZMod 2,
+    (cliff hs m (σ i) : Op R (Vec m)) * weylGen R j = sgn R x • (weylGen R (genPerm i j) * cliff hs m (σ i)) := by
   have c2 : ∀ l : Vec m →+ ZMod 2, l + l = 0 := fun l => by ext S; exact CharTwo.add_self_eq_zero _
   have hl : i.castSucc < i.succ := Fin.castSucc_lt_succ i
   rw [cliff_σ, genPerm_apply]
   by_cases h1 : j = i.castSucc
   · subst h1
     refine ⟨1, ?_⟩
-    have e1 : omega R i * gen R i.castSucc = -gen R i.succ := by
-      rw [omega, gen, weyl_mul_weyl, coord_unitVec, if_pos rfl, sgn_one, neg_one_smul, gen, pre_succ, add_comm (coord _),
+    have e1 : omega R i * weylGen R i.castSucc = -weylGen R i.succ := by
+      rw [omega, weylGen, weyl_mul_weyl, coord_unitVec, if_pos rfl, sgn_one, neg_one_smul, weylGen, pre_succ, add_comm (coord _),
         add_right_comm, vec_add_self, zero_add]
-    have e2 : gen R i.succ * omega R i = -gen R i.castSucc := by
-      rw [omega, gen, weyl_mul_weyl, map_add, pre_unitVec, pre_unitVec, if_pos hl, if_neg (lt_irrefl _), add_zero, sgn_one, neg_one_smul,
-        gen, pre_succ, add_assoc (pre _), c2, add_zero, add_comm (unitVec i.castSucc), ← add_assoc, vec_add_self, zero_add]
+    have e2 : weylGen R i.succ * omega R i = -weylGen R i.castSucc := by
+      rw [omega, weylGen, weyl_mul_weyl, map_add, pre_unitVec, pre_unitVec, if_pos hl, if_neg (lt_irrefl _), add_zero, sgn_one, neg_one_smul,
+        weylGen, pre_succ, add_assoc (pre _), c2, add_zero, add_comm (unitVec i.castSucc), ← add_assoc, vec_add_self, zero_add]
     rw [if_pos rfl, sgn_one, neg_one_smul, smul_mul_assoc, mul_smul_comm, add_mul, mul_add, e1, e2, one_mul, mul_one, ← smul_neg]
     congr 1; abel
   · by_cases h2 : j = i.succ
     · subst h2
       refine ⟨0, ?_⟩
-      have e1 : omega R i * gen R i.succ = gen R i.castSucc := by
-        rw [omega, gen, weyl_mul_weyl, coord_unitVec, if_neg hl.ne, sgn_zero, one_smul, gen, pre_succ, add_comm (pre _), ← add_assoc, c2,
+      have e1 : omega R i * weylGen R i.succ = weylGen R i.castSucc := by
+        rw [omega, weylGen, weyl_mul_weyl, coord_unitVec, if_neg hl.ne, sgn_zero, one_smul, weylGen, pre_succ, add_comm (pre _), ← add_assoc, c2,
           zero_add, add_assoc, vec_add_self, add_zero]
-      have e2 : gen R i.castSucc * omega R i = gen R i.succ := by
-        rw [omega, gen, weyl_mul_weyl, map_add, pre_unitVec, pre_unitVec, if_neg (lt_irrefl _), if_neg hl.not_gt, add_zero, sgn_zero, one_smul,
-          gen, pre_succ, ← add_assoc, vec_add_self, zero_add]
+      have e2 : weylGen R i.castSucc * omega R i = weylGen R i.succ := by
+        rw [omega, weylGen, weyl_mul_weyl, map_add, pre_unitVec, pre_unitVec, if_neg (lt_irrefl _), if_neg hl.not_gt, add_zero, sgn_zero, one_smul,
+          weylGen, pre_succ, ← add_assoc, vec_add_self, zero_add]
       rw [if_neg h1, if_pos rfl, sgn_zero, one_smul, smul_mul_assoc, mul_smul_comm, add_mul, mul_add, e1, e2, one_mul, mul_one]
       congr 1; abel
     · refine ⟨0, ?_⟩
-      have e : omega R i * gen R j = gen R j * omega R i := weyl_comm (by
+      have e : omega R i * weylGen R j = weylGen R j * omega R i := weyl_comm (by
         rw [coord_unitVec, if_neg (Ne.symm h1), map_add, pre_unitVec, pre_unitVec]
         have h1' : (j : ℕ) ≠ i := fun h => h1 (Fin.ext h)
         have h2' : (j : ℕ) ≠ i + 1 := fun h => h2 (Fin.ext h)
@@ -324,9 +324,9 @@ theorem cliff_gen_σ (i : Fin m) (j : Fin (m + 1)) : ∃ x : ZMod 2,
 
 /-- `b eⱼ = ± e_{π(j)} b`, with `π` the permutation of the braid. -/
 theorem cliff_gen (b : Braid m) : ∀ j : Fin (m + 1), ∃ x : ZMod 2,
-    (cliff hs m b : Op R (Vec m)) * gen R j = sgn R x • (gen R (permHom m b j) * cliff hs m b) := by
+    (cliff hs m b : Op R (Vec m)) * weylGen R j = sgn R x • (weylGen R (permHom m b j) * cliff hs m b) := by
   induction b using braid_induction with
-  | hσ i => intro j; rw [permHom_σ]; exact cliff_gen_σ hs i j
+  | hσ i => intro j; rw [permHom_σ]; exact cliff_weylGen_σ hs i j
   | h1 => intro j; exact ⟨0, by rw [_root_.map_one, _root_.map_one, Units.val_one, sgn_zero, one_smul, one_mul, mul_one]; rfl⟩
   | hmul x y hx hy =>
     intro j
@@ -344,11 +344,11 @@ theorem cliff_gen (b : Braid m) : ∀ j : Fin (m + 1), ∃ x : ZMod 2,
       rw [← cliff_mul, mul_inv_cancel, _root_.map_one, Units.val_one]
     have h2 : (cliff hs m x⁻¹ : Op R (Vec m)) * cliff hs m x = 1 := by
       rw [← cliff_mul, inv_mul_cancel, _root_.map_one, Units.val_one]
-    have h3 : gen R j * (cliff hs m x : Op R (Vec m)) = sgn R a • (cliff hs m x * gen R ((permHom m x)⁻¹ j)) := by
+    have h3 : weylGen R j * (cliff hs m x : Op R (Vec m)) = sgn R a • (cliff hs m x * weylGen R ((permHom m x)⁻¹ j)) := by
       rw [ha, smul_smul, sgn_sq, one_smul]
     rw [_root_.map_inv (permHom m)]
-    calc (cliff hs m x⁻¹ : Op R (Vec m)) * gen R j
-        = cliff hs m x⁻¹ * (gen R j * cliff hs m x) * cliff hs m x⁻¹ := by rw [mul_assoc, mul_assoc, h1, mul_one]
+    calc (cliff hs m x⁻¹ : Op R (Vec m)) * weylGen R j
+        = cliff hs m x⁻¹ * (weylGen R j * cliff hs m x) * cliff hs m x⁻¹ := by rw [mul_assoc, mul_assoc, h1, mul_one]
       _ = _ := by rw [h3, mul_smul_comm, smul_mul_assoc, ← mul_assoc, h2, one_mul]
 
 /-! ## The coefficients -/
@@ -571,7 +571,7 @@ theorem two_pow_mul_sq {b : Braid m} (hb : components (close ⟨m, b⟩) = 1) :
   have h1 : ∀ S j, v (S + unitVec (permHom m b j)) = v (S + unitVec j) := fun S j => by
     obtain ⟨x, hx⟩ := cliff_gen hs b j
     have h2 := ent_congr hx S 0
-    rw [gen, mul_weyl, zero_add, map_zero, sgn_zero, mul_one, cliff_col, ent_smul, gen, weyl_mul] at h2
+    rw [weylGen, mul_weyl, zero_add, map_zero, sgn_zero, mul_one, cliff_col, ent_smul, weylGen, weyl_mul] at h2
     have h3 := congrArg (· ^ 2) h2
     simp only [mul_pow, hsg, one_mul] at h3
     exact h3.symm

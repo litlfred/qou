@@ -1,5 +1,5 @@
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.BraidsAndKnots.CSMarginCorrelationConstant — the exact (CS) correlation `ρ_P = 2√6/5`
@@ -20,14 +20,14 @@ The remarkable fact is that **π cancels entirely in the square**:
 a purely *rational* value, whence `ρ_P = √(24/25) = 2√6/5`.
 
 This file formalizes both halves:
-* `csMargin_rhoSq_eq` — the rational identity `Â₃²/(3 V_A) = 24/25`, a sorry-free `field_simp; ring`
-  fact over any characteristic-zero field with the scale `p := π ≠ 0`. **The π-cancellation is the
+* `csMargin_rhoSq_eq` — the identity `25 Â₃² = 24 · (3 V_A)`, that is `Â₃²/(3 V_A) = 24/25`, over any
+  commutative ring in which the scale `p := π` is a unit. **The π-cancellation is the
   content** — the statement is false if either constant is perturbed, so it is genuinely falsifiable,
   not a tautology.
 * `csMargin_rho_eq` (in the Transcendental companion `CSMarginCorrelationConstantReal`) — the real specialization `Â₃/√(3 V_A) = 2√6/5`, proved from the rational square
   plus nonnegativity.
 
-Scope (§7c): the square is generic-field algebra (no `ℝ`); the `√` step is archimedean and lives over
+Scope (§7c): the square is algebra over a commutative ring (no `ℝ`); the `√` step is archimedean and lives over
 `ℝ`. Nothing here is fitted — the constants are derived closed forms; only the cited IO CLT is assumed.
 -/
 
@@ -36,16 +36,15 @@ namespace QOU.BraidsAndKnots.CSMarginCorrelationConstant
 /-- **The (CS) correlation squared is rational: `Â₃²/(3 V_A) = 24/25` (sorry-free).**
 
 With the de-poissonized leading constants `Â₃ = 8/(5p)` and `V_A = 8/(9p²)` (`p := π`), the ratio
-`Â₃²/(3 V_A)` is `24/25` — the factors of `p` cancel exactly. Stated over any characteristic-zero
-field with `p ≠ 0` (§7c: purely algebraic; `CharZero` supplies `5,8,9,25 ≠ 0`). Perturbing either
+`Â₃²/(3 V_A)` is `24/25` — the factors of `p` cancel exactly. Without fractions: if `5pA = 8` and
+`9p²V = 8` with `p` a unit of a commutative ring, then `25A² = 24·(3V)`. Perturbing either
 constant breaks the equality, so this is a falsifiable identity. -/
-theorem csMargin_rhoSq_eq {K : Type*} [Field K] [CharZero K] (p : K) (hp : p ≠ 0) :
-    (8 / (5 * p)) ^ 2 / (3 * (8 / (9 * p ^ 2))) = 24 / 25 := by
-  field_simp
-  ring
+theorem csMargin_rhoSq_eq {R : Type*} [CommRing R] {p A V : R} (hp : IsUnit p)
+    (hA : 5 * p * A = 8) (hV : 9 * p ^ 2 * V = 8) : 25 * A ^ 2 = 24 * (3 * V) :=
+  (hp.pow 2).mul_left_cancel (by linear_combination (5 * p * A + 8) * hA - 8 * hV)
 
 /-! The `Real.sqrt` form `csMargin_rho_eq` (`ρ = 2√6/5`) is in
 `QOU.Transcendental.BraidKnotOctonion.CSMarginCorrelationConstantReal`; this module keeps
-the `ρ² = 24/25` identity over any characteristic-zero field (bean `qou-dk7p`). -/
+the `ρ² = 24/25` identity over any commutative ring (bean `qou-dk7p`). -/
 
 end QOU.BraidsAndKnots.CSMarginCorrelationConstant

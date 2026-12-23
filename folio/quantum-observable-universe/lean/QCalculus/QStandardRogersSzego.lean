@@ -77,7 +77,7 @@ theorem qBinomial_pascal {q : ℝ} (hq : 1 < q) (k m : ℕ) :
     rw [show k + m + 2 = (k + 1) + (m + 1) from by omega, pow_add]; ring
   -- Align `k+1+m` with `k+m+1`.
   have idx : k + 1 + m = k + m + 1 := by omega
-  unfold qBinomial
+  simp only [qBinomial, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   rw [s1, s2, s3, idx, e_top, e_k1, e_m1, e_add]
   field_simp
 

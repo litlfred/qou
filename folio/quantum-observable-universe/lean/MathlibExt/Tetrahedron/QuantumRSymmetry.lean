@@ -545,7 +545,9 @@ variable {q} in
 positive part of quantum `sl₃` (`y = e₁`, `x = e₂`). The two PBW bases of divided powers are
 `x^{(i)} (y x - q x y)^{(j)} y^{(k)}` and `y^{(a)} (x y - q y x)^{(b)} x^{(c)}`. If `γ` is the matrix
 of the change of basis, the second expressed in the first, then `γ^{abc}_{ijk} = R^{abc}_{kji}`, the
-matrix (2.20) of `Φ`. There is such a `γ` by `exists_gamma`. -/
+matrix (2.20) of `Φ`. There is such a `γ` by `exists_gamma`.
+
+Cited result: arxiv-1302.6298v3#theorem:5 -/
 theorem koy_gamma_eq_phi (hq : ∀ n : ℕ, IsUnit (br q (n + 1) : K)) (γ : ℕ × ℕ × ℕ → F3 K)
     (hγ : ∀ a b c, dmon q (gen q 2) (gen q 0 * gen q 2 - pw q 1 • (gen q 2 * gen q 0)) (gen q 0)
         a b c

@@ -103,7 +103,8 @@ variable [Invertible q]
 /-- **Mathas' Lemma 3.9.** Let `c` be a composition of `n + 1` and `λ` the partition obtained
 by reordering its parts. Then every `X · x_c · Y`, and in particular every
 `m_{st} = T_{d(s)}^* x_c T_{d(t)}` for row-standard `c`-tableaux `s`, `t`, is an
-`R`-combination of the `m_{uv}` with `u`, `v` row-standard `λ`-tableaux. -/
+`R`-combination of the `m_{uv}` with `u`, `v` row-standard `λ`-tableaux.
+Cited result: hecke-alg#lemma:3.9 -/
 -- Ref: [mathas1999] Lemma 3.9.
 theorem lemma_3_9 (c : Composition (n + 1)) [DecidablePred (· ∈ youngOfComp c)]
     (X Y : QOU.Hecke.IwahoriHecke K q n) :
