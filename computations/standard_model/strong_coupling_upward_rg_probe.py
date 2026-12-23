@@ -227,11 +227,14 @@ def _inv_phi_2loop_lambertw(target_c: mp.mpf, nf: int) -> mp.mpf:
 
 def _cks_2loop_upward_match_u(u_lo: mp.mpf) -> mp.mpf:
     """Chetyrkin-Kniehl-Steinhauser 2-loop upward MS-bar threshold step at `mu = m_Q(m_Q)`
-    (1-loop jump vanishes identically; `alpha_s^(N_f) = alpha_s^(N_f-1) * (1 + (11/72) (alpha_s/pi)^2)`)."""
+    (1-loop jump vanishes identically). The decoupling relation is
+    `alpha_s^(N_f-1) = alpha_s^(N_f) * (1 + (11/72) (alpha_s/pi)^2 + O(alpha_s^3))` (RunDec,
+    hep-ph/0004189, eqs. 19-20), so the upward step is
+    `alpha_s^(N_f) = alpha_s^(N_f-1) * (1 - (11/72) (alpha_s/pi)^2)` at this order."""
     one = mp.mpf(1)
     as_lo = one / u_lo
     a_lo = as_lo / mp.pi
-    as_hi = as_lo * (one + (mp.mpf(11) / mp.mpf(72)) * (a_lo ** 2))
+    as_hi = as_lo * (one - (mp.mpf(11) / mp.mpf(72)) * (a_lo ** 2))
     return one / as_hi
 
 
@@ -428,7 +431,7 @@ def _evaluate_upward_flow_arms(
     u_mz_nf5_1a = _inv_phi_2loop_lambertw(c_mz_1a, 5)
     res_mz_1a = mp.fabs(_phi_2loop(u_mz_nf5_1a, 5) - c_mz_1a)
 
-    # 1b: With CKS 2-loop +11/72 upward MS-bar threshold jump
+    # 1b: With the CKS 2-loop upward MS-bar threshold step (-11/72; the inverse of decoupling)
     u_mc_nf4_1b = _cks_2loop_upward_match_u(u_mc_nf3_1)
     u_tau_nf4_1b = _inv_phi_2loop_lambertw(
         _phi_2loop(u_mc_nf4_1b, 4) + two * _b0_pdg(4) * mp.log(mtau_mev / mc_mev), 4
@@ -467,7 +470,7 @@ def _evaluate_upward_flow_arms(
         - mp.mpf(2633) / mp.mpf(31104) * mp.mpf(3)
     )
     as4_mc_4l = as3_mc_4l * (
-        one + (mp.mpf(11) / mp.mpf(72)) * (a3_mc ** 2) + d3_up_nf3 * (a3_mc ** 3)
+        one - (mp.mpf(11) / mp.mpf(72)) * (a3_mc ** 2) - d3_up_nf3 * (a3_mc ** 3)
     )
     lam4_mev = mc_mev * mp.exp(-_rundec_closed_ln_mu2_over_lam2(as4_mc_4l, 4) / two)
     as3_tau_4l = _pdg_alpha_s_of_scale(mtau_mev, lam3_mev, 3, loops=4)
@@ -481,7 +484,7 @@ def _evaluate_upward_flow_arms(
         - mp.mpf(2633) / mp.mpf(31104) * mp.mpf(4)
     )
     as5_mb_4l = as4_mb_4l * (
-        one + (mp.mpf(11) / mp.mpf(72)) * (a4_mb ** 2) + d3_up_nf4 * (a4_mb ** 3)
+        one - (mp.mpf(11) / mp.mpf(72)) * (a4_mb ** 2) - d3_up_nf4 * (a4_mb ** 3)
     )
     lam5_mev = mb_mev * mp.exp(-_rundec_closed_ln_mu2_over_lam2(as5_mb_4l, 5) / two)
     as5_mz_4l = _pdg_alpha_s_of_scale(mz_mev, lam5_mev, 5, loops=4)
@@ -696,18 +699,23 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "passed": mp.mpf(4) < chord_compression_2l < mp.mpf(6),
             "source": "Full 3-threshold Nf=3->4->5 2-loop IR->UV chord compression factor",
         },
-        {
-            "name": "type_b_dressed_alpha_s_MZ_within_1sigma_pdg",
-            "computed": fmt(as_mz_dres_2l, 20),
-            "expected": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"],
-            "tolerance": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"],
-            "passed": mp.fabs(
-                as_mz_dres_2l - mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"])
-            )
-            < mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"]),
-            "source": "PDG 2024 world average alpha_s(M_Z) = 0.1180 +- 0.0009",
-        },
     ]
+    # Comparison with the measured world average: REPORTED, not asserted. With the
+    # corrected (negative) upward threshold step the derived value lies about one
+    # standard deviation from PDG 2024; the derived route stands either way (owner card
+    # 2026-12-23, "Fix both, report the miss").
+    pdg_as_mz = mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"])
+    pdg_as_mz_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"])
+    pdg_pull_dres_2l = (as_mz_dres_2l - pdg_as_mz) / pdg_as_mz_unc
+    pdg_comparison = {
+        "quantity": "type-B dressed alpha_s(M_Z), 2-loop CKS",
+        "computed": fmt(as_mz_dres_2l, 20),
+        "pdg2024": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"],
+        "pdg2024_unc": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"],
+        "pull_sigma": fmt(pdg_pull_dres_2l, 20),
+        "within_1sigma": bool(mp.fabs(pdg_pull_dres_2l) < 1),
+        "source": "PDG 2024 world average alpha_s(M_Z) = 0.1180 +- 0.0009",
+    }
 
     data: dict[str, Any] = {
         "anti_fit_declaration": {
@@ -762,6 +770,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 ]["cks_3loop_matching_at_MZ"]["alpha_s_MZ"],
             },
         },
+        "comparison_with_pdg_reported_not_asserted": pdg_comparison,
         "comparison_boundary": COMPARISON_BOUNDARY,
     }
     return data, assertions

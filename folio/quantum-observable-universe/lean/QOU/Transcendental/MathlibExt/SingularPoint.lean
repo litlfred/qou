@@ -1,13 +1,16 @@
 import MathlibExt.EulerCharFinite
 import QOU.Transcendental.MathlibExt.SingularChainsBridge
 import Mathlib.RingTheory.FiniteLength
+import Mathlib.RingTheory.HopkinsLevitzki
 
 /-!
 # The singular homology of a point
 
-With coefficients in a ring `k` that is simple as a module over itself (a field, when `k` is
-commutative), the singular homology of a point is `k` in degree `0` and `0` above, so it is
-finite, bounded by `0`, and its Euler characteristic is `1` (`point`). The computation is
+With coefficients in a commutative Artinian ring `k`, the singular homology of a point is `k` in
+degree `0` and `0` above, so it is finite, bounded by `0`, and its Euler characteristic is the
+length `ℓ(k)` of `k` as a module over itself (`point`); for a field `ℓ(k) = 1`. Artinian is the
+weakest hypothesis under which the point has finite length at all: over `ℤ` its `H₀ = ℤ` does
+not. The computation is
 Mathlib's, for totally disconnected spaces
 (`AlgebraicTopology.singularChainComplexFunctorIsoOfTotallyDisconnectedSpace`), read through
 `MathlibExt.SingularChainsBridge.chainsIso`.
@@ -42,13 +45,13 @@ def homologyZero :
       haveI : Unique (TopCat.of PUnit.{u + 1}) := inferInstanceAs (Unique PUnit)
       coproductUniqueIso _
 
-/-- **A point has finite homology, bounded by `0`, with Euler characteristic `1`.** -/
-theorem point [IsSimpleModule k k] :
+/-- **A point has finite homology, bounded by `0`, with Euler characteristic the length of
+`k`.** -/
+theorem point [IsArtinianRing k] :
     FinLen (fullCpx k (singular PUnit.{u + 1})) ∧ Bdd (fullCpx k (singular PUnit.{u + 1})) 0 ∧
-      eulerChar (fullCpx k (singular PUnit.{u + 1})) 0 = 1 := by
-  have hk : Module.length k k = 1 := Module.length_eq_one k k
-  have hfin : IsFiniteLength k k := Module.length_ne_top_iff.1 (by rw [hk]; exact ENat.one_ne_top)
-  obtain ⟨hN, hA⟩ := isFiniteLength_iff_isNoetherian_isArtinian.1 hfin
+      eulerChar (fullCpx k (singular PUnit.{u + 1})) 0 = len (k := k) k := by
+  haveI hN : IsNoetherian k k := inferInstance
+  haveI hA : IsArtinian k k := inferInstance
   have h0 := (homologyZero k).toLinearEquiv
   have hz : ∀ n, n ≠ 0 → Subsingleton ((fullCpx k (singular PUnit.{u + 1})).homology n) :=
     fun n hn => (ModuleCat.isZero_iff_subsingleton).1
@@ -61,8 +64,7 @@ theorem point [IsSimpleModule k k] :
   · haveI := hz n (by omega)
     simp [len, Module.length_eq_zero]
   · simp only [eulerChar, zero_add, Finset.range_one, Finset.sum_singleton, pow_zero, one_mul,
-      len, h0.length_eq, hk]
-    rfl
+      len, h0.length_eq]
 
 end MathlibExt.SingularPoint
 
