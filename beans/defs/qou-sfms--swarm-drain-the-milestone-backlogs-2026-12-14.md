@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T17:43:31Z
+updated_at: 2026-12-23T18:20:46Z
 parent: qou-swrm
 ---
 
@@ -760,3 +759,7 @@ Head 54f7447887f, checks pass, with the merge steward (qou-86jb, qou-07pq close 
 Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 and the re-pin after it are held by the merge queue under the owner's accuracy limit; no value changes in it.
 
 2026-12-23 17:43Z (thread "Clear the stabilization platform chores"): merged tools #2647, core #1020 to #1022, science #368 and #369; version update for qou handed to the merge steward as #18478. The 120 cited results without a Lean statement are ranked in round5/cited-120-ranked.tsv: 25 are used by the paper (one bean each, tag cited-result), 38 only by the companion papers, 57 by no block.
+
+
+
+2026-12-23 18:22Z heartbeat: 1,653 open; stabilization tree 173 (up from 116, because 59 cited-result beans were filed: the 34 stated without proof and the 25 used but unstated); 66 open beans tagged cited-result. The other swarm has 43 ready PRs; 15 new ones sent to the steward.
