@@ -54,7 +54,12 @@ theorem HasPoint.comp {k F : Type*} [Field k] [Field F] [Algebra k F] {ν : F �
   · exact .inl ((map_eq_zero σ).1 (e.trans h0))
   · exact .inr (by change 1 ≤ ν (σ _); rw [e]; exact h0)
 
-/-- **Transitivity on the Weierstrass points.** -/
+/-- **Bring's curve has exactly 60 Weierstrass points, and its automorphisms permute them
+transitively** (Braden and Disney-Hogg, Proposition 3.3). The points are listed in
+`IsBring.weierstrass_points`, and the automorphism group is `S₅` by `IsBring.autEquivPerm`.
+
+Cited result: s40879-023-00706-0#proposition:3.3 (part; missing: that the meromorphic functions on
+the Riemann surface of Bring's curve are this function field) -/
 theorem IsBring.weierstrass_transitive {k : Type*} [Field k] [IsAlgClosed k] {F : Type*} [Field F]
     [Algebra k F] {z : Fin 5 → F} (h : IsBring k z) (h30 : (30 : k) ≠ 0) {α β γ : k}
     (hR : IsRoots 1 α β γ) {ν ν' : F → ℤ} (hν : ν ∈ curvePoints k F) (hν' : ν' ∈ curvePoints k F)

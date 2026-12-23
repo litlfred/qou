@@ -201,7 +201,11 @@ theorem branch_bounds (l : List ℕ) (hl : ∀ a ∈ l, 2 ≤ a) :
     constructor <;> linarith
 
 /-- **The solutions of the Riemann–Hurwitz equation for a transitive action on `g³ - g` Weierstrass
-points**, with the branch indices in increasing order. -/
+points**, with the branch indices in increasing order.
+
+Cited result: s40879-023-00706-0#theorem:3.4 (part; missing: the Riemann–Hurwitz formula for the
+quotient by a group, and which of the 14 cases come from a curve other than the cases with a group
+of order 60 and signature 2, 3, 15, of order 72 and of order 420) -/
 theorem signature_table {g e h : ℕ} (hg : 3 ≤ g) (he : 1 ≤ e) {l : List ℕ}
     (hs : l.Sorted (· ≤ ·)) (hl : ∀ a ∈ l, 2 ≤ a) (hmem : e = 1 ∨ e ∈ l)
     (hRH : 2 * (h : ℚ) - 2 + (l.map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum =
