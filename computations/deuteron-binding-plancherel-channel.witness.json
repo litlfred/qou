@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T06:34:17.577159+00:00",
-  "commitSha": "945cfb2cf3d0fb3af8db9e571fb3b416d6450c74",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:11:30.301432+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "deuteron_scan_completed",
@@ -14,26 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 3,
   "computation": "deuteron-binding-plancherel-channel",
   "scriptFile": "deuteron_binding_plancherel_channel.py",
-  "scriptHash": "7ef3d9d5475e",
-  "scriptCommitSha": "592fe76b52d8ec3f79c8f3fc50f4f93be1277551",
+  "scriptHash": "10b77b134d4e",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -47,14 +48,14 @@
     "mp_dps_runtime": "80"
   },
   "data": {
-    "target_Bd_over_Md": "0.00118604759363078502839864",
+    "target_Bd_over_Md": "0.001186047673604641281679787",
     "best_candidate": "(h) ℏ_q · (q-1)² · 1/2",
-    "best_rel_pct": "-49.4783361428",
+    "best_rel_pct": "-49.4783395495",
     "verdict": "NULL — Plancherel-channel template at H_2 does NOT close the deuteron binding ratio. Confirms (yet again) that the Δ_λ binding closure requires deeper structure than H_2 classical Plancherel — multi-session open work.",
     "lean_uniqueness_ref": {
       "nucleus": "deuteron (²H)",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },

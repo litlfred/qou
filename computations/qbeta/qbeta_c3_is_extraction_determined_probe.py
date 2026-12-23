@@ -83,7 +83,12 @@ import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
-from qou_substrate.constants import Q_NEUTRON_MEV, M_E_MEV  # noqa: E402
+from qou_substrate.constants import M_E_MEV  # noqa: E402
+# This probe reproduces figures recorded against the AME-2020-derived decay
+# energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
+# 2022 since the owner ruling of 2026-12-22.
+from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
+Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
 from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 
 set_compute_dps()
@@ -214,7 +219,7 @@ def main() -> int:
     # derived", and qou_substrate's line carries the comment "AME-derived, NOT
     # CODATA". So the two values are alternatives, not a contradiction.
     # What IS worth recording is how much the CHOICE moves the fitted constant.
-    from qou_substrate.constants import M_N_MEV
+    from codata_2022_source import M_N_MEV_AME_DERIVED as M_N_MEV
     mn_codata = mp.mpf(str(M_N_MEV_VALIDATION))
     mn_ame = mp.mpf(str(M_N_MEV))
     check("choice_of_neutron_mass_dwarfs_the_near_match_gap",
