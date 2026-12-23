@@ -1456,7 +1456,6 @@ import MathlibExt.CuspChains.Simplices
 import MathlibExt.CuspChains.Smear
 import MathlibExt.CuspChains.SmearPairing
 import MathlibExt.CuspChains.StraightPrism
-import MathlibExt.OrbitChains
 import MathlibExt.StraightDegree.Cover
 import MathlibExt.StraightDegree.DegreeGerm
 import MathlibExt.StraightDegree.Geometry
@@ -9255,7 +9254,6 @@ import QOU.Core.HyperbolicVolume.ParabolicColours
 import QOU.Core.HyperbolicVolume.Coordinates
 import QOU.Core.HyperbolicVolume.Det4Perm
 import QOU.Core.HyperbolicVolume.HermAct
-import QOU.Core.HyperbolicVolume.Det4Perm
 import QOU.Core.HyperbolicVolume.HoroForm
 import QOU.Core.HyperbolicVolume.LorentzForm
 import QOU.Core.HyperbolicVolume.NullVec
@@ -9562,8 +9560,6 @@ import QOU.Transcendental.MathlibExt.CuspSmearing.Packing
 import QOU.Transcendental.HyperbolicVolume.Cusped.SmulBNone
 import QOU.Transcendental.HyperbolicVolume.Cusped.TransAtInfinity
 import QOU.Transcendental.HyperbolicVolume.Cusped.VolCylinder
-import QOU.Transcendental.HyperbolicVolume.Ideal.IVolSymmetry
-import QOU.Transcendental.HyperbolicVolume.Ideal.SumIVolFaces
 import QOU.Transcendental.HyperbolicVolume.Straightening
 import QOU.Transcendental.HyperbolicVolume.Straightening.CausalComb
 import QOU.Transcendental.HyperbolicVolume.Straightening.CausalGeodV
