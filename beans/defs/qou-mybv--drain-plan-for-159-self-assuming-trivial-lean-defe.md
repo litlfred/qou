@@ -2,13 +2,13 @@
 # qou-mybv
 $schema: bean/1.0.0
 title: Drain plan for 159 self-assuming / trivial Lean defects (3 batches)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:24Z
-updated_at: 2026-12-15T12:45:03Z
+updated_at: 2026-12-23T01:10:00Z
 parent: qou-6qbv
 ---
 
@@ -76,3 +76,8 @@ cmsg_01H9cBvdoT3vcjHkS7QAyTqg3W1ZaqBCCLE4wNq7sKASkb.
 
 ### 2026-12-22, second tap (22:18:43Z, "Merge, retire old files")
 Both batches are now in PR #17668 (DR-1962, DR-1963), stacked on PR #17515 (DR-1961). Close this bean when #17668 merges.
+
+### 2026-12-23: closed
+PR #17668 merged 01:03:13Z (merge commit 1cb698e650), PR #17515 before it. Correction to the second batch above:
+`graded_hecke_energy_work_bound` was NOT proved there. The hypothesis class `GradedMarkovTraceDescent` has no
+instance, so that version was vacuous and was taken out before the merge. The real proof is bean qou-51qt (issue #17835).
