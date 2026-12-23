@@ -37,7 +37,7 @@ sys.path.insert(0, os.path.dirname(_HERE))  # computations/
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 140  # pin explicitly (do not rely on an imported side effect)
+_WORK_DPS = 140  # pin explicitly (do not rely on an imported side effect)
 
 import he4_magnus_omega2_sign_sparse_probe as base  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
@@ -130,6 +130,11 @@ def analyze(A, max_dim=None, min_b=None):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--A", type=int, nargs="+", default=[2, 3])
     ap.add_argument("--min-b", type=int, default=None,

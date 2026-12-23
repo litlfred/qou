@@ -156,91 +156,91 @@ def main():
     args = ap.parse_args()
     global _WANT_DPS
     _WANT_DPS = args.dps
-    mp.mp.dps = args.dps
+    with mp.workdps(args.dps):
 
-    q = base.Q0
-    A = args.A
-    n = 3 * A
-    Z, N = A // 2, A - A // 2
-    gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
-    ngen = max(gens) + 1
+        q = base.Q0
+        A = args.A
+        n = 3 * A
+        Z, N = A // 2, A - A // 2
+        gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
+        ngen = max(gens) + 1
 
-    print(f"[comm] n={n}: the SIGN-KEEPING bound from trace_mul_commutator_eq (#6534, Lean-proved)")
-    print(f"[comm]   tr_λ(ρΩ₂^P) = c·Σ_a tr_λ([ρ,σ_a]·σ_(a+1))          (C)")
-    print(f"[comm]   |tr_λ(ρΩ₂^P)| ≤ c·Σ_a ‖[ρ,σ_a]‖_F·‖σ_(a+1)‖_F      (NEW)")
-    print(f"[comm] vs the old link 1  |tr| ≤ √(dim·‖ρΩ₂^P‖_F²)   (mp.dps = {args.dps})\n")
-    print("     b   λ                    dim    |tr|         OLD bound      NEW bound     "
-          "NEW/OLD   NEW slack   (C) |Δ_rel|")
+        print(f"[comm] n={n}: the SIGN-KEEPING bound from trace_mul_commutator_eq (#6534, Lean-proved)")
+        print(f"[comm]   tr_λ(ρΩ₂^P) = c·Σ_a tr_λ([ρ,σ_a]·σ_(a+1))          (C)")
+        print(f"[comm]   |tr_λ(ρΩ₂^P)| ≤ c·Σ_a ‖[ρ,σ_a]‖_F·‖σ_(a+1)‖_F      (NEW)")
+        print(f"[comm] vs the old link 1  |tr| ≤ √(dim·‖ρΩ₂^P‖_F²)   (dps={args.dps})\n")
+        print("     b   λ                    dim    |tr|         OLD bound      NEW bound     "
+              "NEW/OLD   NEW slack   (C) |Δ_rel|")
 
-    rows, skipped = [], []
-    worst_id = mp.mpf(0)
-    for lam in base.partitions(n):
-        lam = tuple(lam)
-        _pg, d = base.block_structure(lam)
-        if d > args.max_dim:
-            skipped.append((lam, d))
-            continue
-        m = measure(lam, gens, q, ngen)
-        dim, tr, cc = m["dim"], m["tr"], m["c"]
-        if dim == 1:
-            continue                                  # exact-zero endpoints
-        old = mp.sqrt(dim * m["frob_X"])
-        new = cc * sum(mp.sqrt(m["frob_comm"][a]) * mp.sqrt(m["frob_sig"][a + 1])
-                       for a in range(ngen - 1))
-        idc = cc * sum(m["rhs_C"])
-        den = abs(tr) if abs(tr) > mp.mpf(10) ** -40 else mp.mpf(1)
-        rel = abs(idc - tr) / den
-        worst_id = max(worst_id, rel)
-        b = sum(lam) - lam[0]
-        rows.append((b, lam, dim, abs(tr), old, new, m))
-        print(f"    {b:>2}   {str(lam):<20} {dim:>4}  {mp.nstr(abs(tr),7):>11}  "
-              f"{mp.nstr(old,7):>12}  {mp.nstr(new,7):>12}  {mp.nstr(new/old,4):>8}  "
-              f"{mp.nstr(new/den,5):>9}   {mp.nstr(rel,3):>9}")
+        rows, skipped = [], []
+        worst_id = mp.mpf(0)
+        for lam in base.partitions(n):
+            lam = tuple(lam)
+            _pg, d = base.block_structure(lam)
+            if d > args.max_dim:
+                skipped.append((lam, d))
+                continue
+            m = measure(lam, gens, q, ngen)
+            dim, tr, cc = m["dim"], m["tr"], m["c"]
+            if dim == 1:
+                continue                                  # exact-zero endpoints
+            old = mp.sqrt(dim * m["frob_X"])
+            new = cc * sum(mp.sqrt(m["frob_comm"][a]) * mp.sqrt(m["frob_sig"][a + 1])
+                           for a in range(ngen - 1))
+            idc = cc * sum(m["rhs_C"])
+            den = abs(tr) if abs(tr) > mp.mpf(10) ** -40 else mp.mpf(1)
+            rel = abs(idc - tr) / den
+            worst_id = max(worst_id, rel)
+            b = sum(lam) - lam[0]
+            rows.append((b, lam, dim, abs(tr), old, new, m))
+            print(f"    {b:>2}   {str(lam):<20} {dim:>4}  {mp.nstr(abs(tr),7):>11}  "
+                  f"{mp.nstr(old,7):>12}  {mp.nstr(new,7):>12}  {mp.nstr(new/old,4):>8}  "
+                  f"{mp.nstr(new/den,5):>9}   {mp.nstr(rel,3):>9}")
 
-    print()
-    idok = worst_id < mp.mpf(10) ** -(args.dps // 2)
-    print(f"  identity (C) reproduces the direct trace on every shape?  {'YES ✓' if idok else 'NO ✗'}"
-          f"  (worst |Δ_rel| = {mp.nstr(worst_id,3)})")
-    if not idok:
-        print("  ⇒ (C) is a THEOREM (trace_mul_commutator_eq), so a mismatch is an ARITHMETIC")
-        print("    defect in this probe, not a refutation. Stopping rather than reporting bounds.")
-        return
+        print()
+        idok = worst_id < mp.mpf(10) ** -(args.dps // 2)
+        print(f"  identity (C) reproduces the direct trace on every shape?  {'YES ✓' if idok else 'NO ✗'}"
+              f"  (worst |Δ_rel| = {mp.nstr(worst_id,3)})")
+        if not idok:
+            print("  ⇒ (C) is a THEOREM (trace_mul_commutator_eq), so a mismatch is an ARITHMETIC")
+            print("    defect in this probe, not a refutation. Stopping rather than reporting bounds.")
+            return
 
-    holds = all(t <= nb * (1 + mp.mpf(10) ** -40) for _b, _l, _d, t, _o, nb, _m in rows)
-    print(f"  (NEW) bounds |tr| on every shape?  {'YES ✓' if holds else 'NO ✗'}")
+        holds = all(t <= nb * (1 + mp.mpf(10) ** -40) for _b, _l, _d, t, _o, nb, _m in rows)
+        print(f"  (NEW) bounds |tr| on every shape?  {'YES ✓' if holds else 'NO ✗'}")
 
-    ratios = [nb / o for _b, _l, _d, _t, o, nb, _m in rows]
-    slacks = [nb / t for _b, _l, _d, t, _o, nb, _m in rows if t > 0]
-    print(f"\n  NEW/OLD ratio: {mp.nstr(min(ratios),4)} … {mp.nstr(max(ratios),4)}   "
-          f"(<1 means the new bound is tighter)")
-    print(f"  NEW slack over the true |tr|: {mp.nstr(min(slacks),4)}× … {mp.nstr(max(slacks),4)}×"
-          f"   [old was 2.041× … 550.2×, #6754]")
+        ratios = [nb / o for _b, _l, _d, _t, o, nb, _m in rows]
+        slacks = [nb / t for _b, _l, _d, t, _o, nb, _m in rows if t > 0]
+        print(f"\n  NEW/OLD ratio: {mp.nstr(min(ratios),4)} … {mp.nstr(max(ratios),4)}   "
+              f"(<1 means the new bound is tighter)")
+        print(f"  NEW slack over the true |tr|: {mp.nstr(min(slacks),4)}× … {mp.nstr(max(slacks),4)}×"
+              f"   [old was 2.041× … 550.2×, #6754]")
 
-    # SPLIT THE TWO GAINS. Without this a √dim win is indistinguishable from a cancellation win.
-    print(f"\n  WHERE THE GAIN COMES FROM — √dim vs the commutator, separated:")
-    for _b, lam, dim, _t, _o, _nb, m in rows[:1] + rows[len(rows) // 2:len(rows) // 2 + 1] + rows[-1:]:
-        naive = m["c"] * sum(mp.sqrt(m["frob_rho"]) * mp.sqrt(m["frob_sig"][a + 1])
-                             for a in range(ngen - 1))
-        gain_comm = naive / (m["c"] * sum(mp.sqrt(m["frob_comm"][a]) * mp.sqrt(m["frob_sig"][a + 1])
-                                          for a in range(ngen - 1)))
-        print(f"    {str(lam):<20} dim {dim:>4}  √dim = {mp.nstr(mp.sqrt(dim),5):>7}   "
-              f"commutator gain (‖ρ‖ vs ‖[ρ,σ]‖) = {mp.nstr(gain_comm,5)}×")
+        # SPLIT THE TWO GAINS. Without this a √dim win is indistinguishable from a cancellation win.
+        print(f"\n  WHERE THE GAIN COMES FROM — √dim vs the commutator, separated:")
+        for _b, lam, dim, _t, _o, _nb, m in rows[:1] + rows[len(rows) // 2:len(rows) // 2 + 1] + rows[-1:]:
+            naive = m["c"] * sum(mp.sqrt(m["frob_rho"]) * mp.sqrt(m["frob_sig"][a + 1])
+                                 for a in range(ngen - 1))
+            gain_comm = naive / (m["c"] * sum(mp.sqrt(m["frob_comm"][a]) * mp.sqrt(m["frob_sig"][a + 1])
+                                              for a in range(ngen - 1)))
+            print(f"    {str(lam):<20} dim {dim:>4}  √dim = {mp.nstr(mp.sqrt(dim),5):>7}   "
+                  f"commutator gain (‖ρ‖ vs ‖[ρ,σ]‖) = {mp.nstr(gain_comm,5)}×")
 
-    # DECAY — a tighter bound that stops decaying is useless for this bean, and is called out.
-    env = {}
-    for b, _l, dim, _t, _o, nb, _m in rows:
-        env[b] = max(env.get(b, mp.mpf(0)), nb / dim)
-    bs = sorted(env)
-    mono = all(env[bs[i + 1]] < env[bs[i]] for i in range(len(bs) - 1))
-    print(f"\n  does (NEW)/dim still DECAY with b?  {'YES ✓' if mono else 'NO — see below'}")
-    print("      " + " > ".join(f"b={b}:{mp.nstr(env[b],6)}" for b in bs))
-    if not mono:
-        print("  ⇒ TIGHTER BUT NOT DECAYING is a FAILURE for this bean, not progress: the whole")
-        print("    point of the bound is that it falls with b. Report it as such.")
-    if skipped:
-        print(f"\n  SKIPPED {len(skipped)} shape(s) over --max-dim (NOT evidence — just not run): "
-              + ", ".join(f"{l}({d})" for l, d in skipped[:6])
-              + (" …" if len(skipped) > 6 else ""))
+        # DECAY — a tighter bound that stops decaying is useless for this bean, and is called out.
+        env = {}
+        for b, _l, dim, _t, _o, nb, _m in rows:
+            env[b] = max(env.get(b, mp.mpf(0)), nb / dim)
+        bs = sorted(env)
+        mono = all(env[bs[i + 1]] < env[bs[i]] for i in range(len(bs) - 1))
+        print(f"\n  does (NEW)/dim still DECAY with b?  {'YES ✓' if mono else 'NO — see below'}")
+        print("      " + " > ".join(f"b={b}:{mp.nstr(env[b],6)}" for b in bs))
+        if not mono:
+            print("  ⇒ TIGHTER BUT NOT DECAYING is a FAILURE for this bean, not progress: the whole")
+            print("    point of the bound is that it falls with b. Report it as such.")
+        if skipped:
+            print(f"\n  SKIPPED {len(skipped)} shape(s) over --max-dim (NOT evidence — just not run): "
+                  + ", ".join(f"{l}({d})" for l, d in skipped[:6])
+                  + (" …" if len(skipped) > 6 else ""))
 
 
 if __name__ == "__main__":

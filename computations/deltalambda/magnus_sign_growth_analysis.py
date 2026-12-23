@@ -90,68 +90,68 @@ def dimf(sh):
 
 
 def analyze_levels():
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
 
-    def load(path):
-        p = os.path.join(_HERE, path)
-        if not os.path.exists(p):
-            return None
-        if path.endswith("witness.json"):
-            return json.load(open(p))["results"]["per_partition"]
-        return [json.loads(l) for l in open(p) if l.strip()]
+        def load(path):
+            p = os.path.join(_HERE, path)
+            if not os.path.exists(p):
+                return None
+            if path.endswith("witness.json"):
+                return json.load(open(p))["results"]["per_partition"]
+            return [json.loads(l) for l in open(p) if l.strip()]
 
-    for path, n, label in [
-        ("deuteron-magnus-omega2-sign.witness.json", 6, "A=2"),
-        ("triton-magnus-omega2-sign.witness.json", 9, "A=3"),
-        ("he4-magnus-omega2-sign.checkpoint.jsonl", 12, "A=4(partial)"),
-    ]:
-        rows = load(path)
-        if not rows:
-            continue
-        byb = defaultdict(lambda: mp.mpf(0))
-        tot = mp.mpf(0)
-        for r in rows:
-            b = n - r["lambda"][0]
-            c = abs(mp.mpf(r["y_lambda"]) * mp.mpf(r["tr_rho_Omega2"]))
-            byb[b] += c
-            tot += c
-        print(f"\n{label} (n={n}) — |c_λ| by b=n-λ₁:")
-        prev = None
-        for b in sorted(byb):
-            ratio = (byb[b] / prev) if prev and prev > 0 else float("nan")
-            print(f"  b={b:>2}  Σ|c|={mp.nstr(byb[b],5):>13} {mp.nstr(byb[b]/tot*100,4):>7}%"
-                  f"   ratio={mp.nstr(mp.mpf(ratio),4)}")
-            prev = byb[b]
+        for path, n, label in [
+            ("deuteron-magnus-omega2-sign.witness.json", 6, "A=2"),
+            ("triton-magnus-omega2-sign.witness.json", 9, "A=3"),
+            ("he4-magnus-omega2-sign.checkpoint.jsonl", 12, "A=4(partial)"),
+        ]:
+            rows = load(path)
+            if not rows:
+                continue
+            byb = defaultdict(lambda: mp.mpf(0))
+            tot = mp.mpf(0)
+            for r in rows:
+                b = n - r["lambda"][0]
+                c = abs(mp.mpf(r["y_lambda"]) * mp.mpf(r["tr_rho_Omega2"]))
+                byb[b] += c
+                tot += c
+            print(f"\n{label} (n={n}) — |c_λ| by b=n-λ₁:")
+            prev = None
+            for b in sorted(byb):
+                ratio = (byb[b] / prev) if prev and prev > 0 else float("nan")
+                print(f"  b={b:>2}  Σ|c|={mp.nstr(byb[b],5):>13} {mp.nstr(byb[b]/tot*100,4):>7}%"
+                      f"   ratio={mp.nstr(mp.mpf(ratio),4)}")
+                prev = byb[b]
 
 
 def analyze_weightbound():
-    mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
-    Q0 = Q_MP
-    def qint(k):
-        return (Q0 ** k - Q0 ** (-k)) / (Q0 - 1 / Q0)
+    with mp.workdps(max(70, mp.mp.dps)):
+        Q0 = Q_MP
+        def qint(k):
+            return (Q0 ** k - Q0 ** (-k)) / (Q0 - 1 / Q0)
 
-    def ylam(sh):
-        n = sum(sh)
-        dq = prod(qint(h) for h in _hooks(sh))
-        nf = prod(qint(k) for k in range(1, n + 1))
-        return (dq * dq) / nf
+        def ylam(sh):
+            n = sum(sh)
+            dq = prod(qint(h) for h in _hooks(sh))
+            nf = prod(qint(k) for k in range(1, n + 1))
+            return (dq * dq) / nf
 
-    print("\nWEIGHT BOUND Σ_λ y_λ·dim_λ by b-level (worst case |tr|≈dim; hook formulas only):")
-    print(f"  {'A':>2} {'b=1 %':>8} {'tail b>1':>9} {'tail b>2':>9} {'tail b>3':>9} {'tail b>5':>9}")
-    for A in (3, 4, 5, 6, 7, 8):
-        n = 3 * A
-        byb = defaultdict(lambda: mp.mpf(0))
-        tot = mp.mpf(0)
-        for sh in parts(n):
-            v = ylam(sh) * dimf(sh)
-            byb[n - sh[0]] += v
-            tot += v
+        print("\nWEIGHT BOUND Σ_λ y_λ·dim_λ by b-level (worst case |tr|≈dim; hook formulas only):")
+        print(f"  {'A':>2} {'b=1 %':>8} {'tail b>1':>9} {'tail b>2':>9} {'tail b>3':>9} {'tail b>5':>9}")
+        for A in (3, 4, 5, 6, 7, 8):
+            n = 3 * A
+            byb = defaultdict(lambda: mp.mpf(0))
+            tot = mp.mpf(0)
+            for sh in parts(n):
+                v = ylam(sh) * dimf(sh)
+                byb[n - sh[0]] += v
+                tot += v
 
-        def tail(K):
-            return sum(byb[b] for b in byb if b > K) / tot
-        print(f"  {A:>2} {mp.nstr(byb[1]/tot*100,4):>7}% {mp.nstr(tail(1),4):>9} "
-              f"{mp.nstr(tail(2),4):>9} {mp.nstr(tail(3),4):>9} {mp.nstr(tail(5),4):>9}")
-    print("  => the bound tail PLATEAUS at ~0.5: concentration is a tr property, not a weight one.")
+            def tail(K):
+                return sum(byb[b] for b in byb if b > K) / tot
+            print(f"  {A:>2} {mp.nstr(byb[1]/tot*100,4):>7}% {mp.nstr(tail(1),4):>9} "
+                  f"{mp.nstr(tail(2),4):>9} {mp.nstr(tail(3),4):>9} {mp.nstr(tail(5),4):>9}")
+        print("  => the bound tail PLATEAUS at ~0.5: concentration is a tr property, not a weight one.")
 
 
 def analyze_reflection(Amax=13):

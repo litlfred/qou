@@ -97,75 +97,75 @@ def main():
     args = ap.parse_args()
     global _WANT_DPS
     _WANT_DPS = args.dps
-    mp.mp.dps = args.dps
+    with mp.workdps(args.dps):
 
-    q = base.Q0
-    A = args.A
-    n = 3 * A
-    Z, N = A // 2, A - A // 2
-    gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
-    ngen = max(gens) + 1
+        q = base.Q0
+        A = args.A
+        n = 3 * A
+        Z, N = A // 2, A - A // 2
+        gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
+        ngen = max(gens) + 1
 
-    print(f"[chain] n={n}: |tr_λ(ρΩ₂^P)| ≤ √(dim_λ·tr_λ(X*X)) ≤ dim_λ·√(E(b)) on the COMPLETE census")
-    print(f"[chain] E(b) is RECOMPUTED here, not quoted from #6729 — a chain check that quotes its")
-    print(f"[chain] own inputs is checking arithmetic it already did.  (mp.dps = {args.dps})\n")
+        print(f"[chain] n={n}: |tr_λ(ρΩ₂^P)| ≤ √(dim_λ·tr_λ(X*X)) ≤ dim_λ·√(E(b)) on the COMPLETE census")
+        print(f"[chain] E(b) is RECOMPUTED here, not quoted from #6729 — a chain check that quotes its")
+        print(f"[chain] own inputs is checking arithmetic it already did.  (dps={args.dps})\n")
 
-    data = {}
-    for lam in base.partitions(n):
-        lam = tuple(lam)
-        tr, frob, dim = trace_and_frob(lam, gens, q, ngen)
-        data[lam] = (mp.re(tr), frob, dim)
+        data = {}
+        for lam in base.partitions(n):
+            lam = tuple(lam)
+            tr, frob, dim = trace_and_frob(lam, gens, q, ngen)
+            data[lam] = (mp.re(tr), frob, dim)
 
-    # E(b) from this run's own numbers
-    E = {}
-    for lam, (_tr, frob, dim) in data.items():
-        b = sum(lam) - lam[0]
-        E[b] = max(E.get(b, mp.mpf(0)), frob / dim)
+        # E(b) from this run's own numbers
+        E = {}
+        for lam, (_tr, frob, dim) in data.items():
+            b = sum(lam) - lam[0]
+            E[b] = max(E.get(b, mp.mpf(0)), frob / dim)
 
-    print("     b   λ                        dim    |tr|/dim      link1 √(F/dim)   "
-          "link2 √(E(b))    slack1   slack2")
-    ok1 = ok2 = True
-    worst1 = worst2 = mp.mpf(0)
-    best1 = best2 = mp.mpf("inf")
-    for lam in sorted(data, key=lambda l: (sum(l) - l[0], -data[l][1] / data[l][2])):
-        tr, frob, dim = data[lam]
-        b = sum(lam) - lam[0]
-        lhs = abs(tr) / dim
-        l1 = mp.sqrt(frob / dim)          # √(dim·F)/dim
-        l2 = mp.sqrt(E[b])
-        tol = 1 + mp.mpf(10) ** -40
-        h1 = lhs <= l1 * tol
-        h2 = l1 <= l2 * tol
-        ok1, ok2 = ok1 and h1, ok2 and h2
-        if lhs > 0:
-            worst1 = max(worst1, l1 / lhs)
-            best1 = min(best1, l1 / lhs)
-        if l1 > 0:
-            worst2 = max(worst2, l2 / l1)
-            best2 = min(best2, l2 / l1)
-        s1 = (l1 / lhs) if lhs > 0 else mp.mpf("inf")
-        s2 = (l2 / l1) if l1 > 0 else mp.mpf("inf")
-        print(f"    {b:>2}   {str(lam):<24} {dim:>4}  {mp.nstr(lhs,7):>11}  "
-              f"{mp.nstr(l1,7):>14}  {mp.nstr(l2,7):>14}  {mp.nstr(s1,4):>7}  {mp.nstr(s2,4):>7}")
+        print("     b   λ                        dim    |tr|/dim      link1 √(F/dim)   "
+              "link2 √(E(b))    slack1   slack2")
+        ok1 = ok2 = True
+        worst1 = worst2 = mp.mpf(0)
+        best1 = best2 = mp.mpf("inf")
+        for lam in sorted(data, key=lambda l: (sum(l) - l[0], -data[l][1] / data[l][2])):
+            tr, frob, dim = data[lam]
+            b = sum(lam) - lam[0]
+            lhs = abs(tr) / dim
+            l1 = mp.sqrt(frob / dim)          # √(dim·F)/dim
+            l2 = mp.sqrt(E[b])
+            tol = 1 + mp.mpf(10) ** -40
+            h1 = lhs <= l1 * tol
+            h2 = l1 <= l2 * tol
+            ok1, ok2 = ok1 and h1, ok2 and h2
+            if lhs > 0:
+                worst1 = max(worst1, l1 / lhs)
+                best1 = min(best1, l1 / lhs)
+            if l1 > 0:
+                worst2 = max(worst2, l2 / l1)
+                best2 = min(best2, l2 / l1)
+            s1 = (l1 / lhs) if lhs > 0 else mp.mpf("inf")
+            s2 = (l2 / l1) if l1 > 0 else mp.mpf("inf")
+            print(f"    {b:>2}   {str(lam):<24} {dim:>4}  {mp.nstr(lhs,7):>11}  "
+                  f"{mp.nstr(l1,7):>14}  {mp.nstr(l2,7):>14}  {mp.nstr(s1,4):>7}  {mp.nstr(s2,4):>7}")
 
-    print(f"\n  link 1  |tr|/dim ≤ √(tr(X*X)/dim)  holds on every shape?  {'YES ✓' if ok1 else 'NO ✗'}")
-    print(f"  link 2  √(tr(X*X)/dim) ≤ √(E(b))    holds on every shape?  {'YES ✓' if ok2 else 'NO ✗'}")
-    if not (ok1 and ok2):
-        print("\n  ⇒ A LINK FAILED. These are theorems, so a failure means the KERNEL or the")
-        print("    recomputed envelope is wrong — not Cauchy–Schwarz. Report it as an arithmetic")
-        print("    defect and do not adjust the bound.")
-        return
+        print(f"\n  link 1  |tr|/dim ≤ √(tr(X*X)/dim)  holds on every shape?  {'YES ✓' if ok1 else 'NO ✗'}")
+        print(f"  link 2  √(tr(X*X)/dim) ≤ √(E(b))    holds on every shape?  {'YES ✓' if ok2 else 'NO ✗'}")
+        if not (ok1 and ok2):
+            print("\n  ⇒ A LINK FAILED. These are theorems, so a failure means the KERNEL or the")
+            print("    recomputed envelope is wrong — not Cauchy–Schwarz. Report it as an arithmetic")
+            print("    defect and do not adjust the bound.")
+            return
 
-    env = [(b, mp.sqrt(E[b])) for b in sorted(E) if E[b] > 0]
-    mono = all(env[i + 1][1] < env[i][1] for i in range(len(env) - 1))
-    print(f"\n  COMPOSED BOUND  |tr_λ(ρΩ₂^P)|/dim_λ ≤ √(E(b(λ))), strictly decreasing in b?  "
-          f"{'YES ✓' if mono else 'NO'}")
-    print("      " + " > ".join(f"b={b}:{mp.nstr(v,6)}" for b, v in env))
-    print(f"\n  TIGHTNESS — the part a reader needs to judge whether the chain is worth anything:")
-    print(f"    link 1 (spectrum → Frobenius) gives away  {mp.nstr(best1,4)}×  to  {mp.nstr(worst1,4)}×")
-    print(f"    link 2 (shape → level envelope) gives away {mp.nstr(best2,4)}×  to  {mp.nstr(worst2,4)}×")
-    print("    A bound that holds by a factor of 500 is a true statement and a useless one; these")
-    print("    figures are what decide which this is, not the ✓ marks above.")
+        env = [(b, mp.sqrt(E[b])) for b in sorted(E) if E[b] > 0]
+        mono = all(env[i + 1][1] < env[i][1] for i in range(len(env) - 1))
+        print(f"\n  COMPOSED BOUND  |tr_λ(ρΩ₂^P)|/dim_λ ≤ √(E(b(λ))), strictly decreasing in b?  "
+              f"{'YES ✓' if mono else 'NO'}")
+        print("      " + " > ".join(f"b={b}:{mp.nstr(v,6)}" for b, v in env))
+        print(f"\n  TIGHTNESS — the part a reader needs to judge whether the chain is worth anything:")
+        print(f"    link 1 (spectrum → Frobenius) gives away  {mp.nstr(best1,4)}×  to  {mp.nstr(worst1,4)}×")
+        print(f"    link 2 (shape → level envelope) gives away {mp.nstr(best2,4)}×  to  {mp.nstr(worst2,4)}×")
+        print("    A bound that holds by a factor of 500 is a true statement and a useless one; these")
+        print("    figures are what decide which this is, not the ✓ marks above.")
 
 
 if __name__ == "__main__":

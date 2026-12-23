@@ -124,7 +124,11 @@ def d2(f: dict, n: int):
 
 
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = Q_MP
     lnq = mp.log(q0)
 

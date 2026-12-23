@@ -80,50 +80,50 @@ def main():
     ap.add_argument("--A", type=int, default=3)
     ap.add_argument("--dps", type=int, default=65)
     args = ap.parse_args()
-    mp.mp.dps = args.dps            # AFTER imports (#6710 trap)
-    CE._WANT_DPS = args.dps
+    with mp.workdps(args.dps):
+        CE._WANT_DPS = args.dps
 
-    q = base.Q0
-    n = 3 * args.A
-    Z, N = args.A // 2, args.A - args.A // 2
-    gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
-    ngen = max(gens) + 1
+        q = base.Q0
+        n = 3 * args.A
+        Z, N = args.A // 2, args.A - args.A // 2
+        gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
+        ngen = max(gens) + 1
 
-    print(f"[fsprune] n={n}: FS Theorem 1 bounds |χ̂_λ(π)| by [a·max(r/n, c/n, |π|/n)]^|π|.")
-    print(f"[fsprune] At a FIXED element its only λ-dependence is max(r(λ), c(λ)), which is")
-    print(f"[fsprune] TRANSPOSE-INVARIANT. The measured quantity is not. Verifying both halves.\n")
+        print(f"[fsprune] n={n}: FS Theorem 1 bounds |χ̂_λ(π)| by [a·max(r/n, c/n, |π|/n)]^|π|.")
+        print(f"[fsprune] At a FIXED element its only λ-dependence is max(r(λ), c(λ)), which is")
+        print(f"[fsprune] TRANSPOSE-INVARIANT. The measured quantity is not. Verifying both halves.\n")
 
-    vals = {}
-    for lam in base.partitions(n):
-        lam = tuple(lam)
-        tr, _frob, dim = CE.trace_and_frob(lam, gens, q, ngen)
-        vals[lam] = (dim, abs(tr) / dim)
+        vals = {}
+        for lam in base.partitions(n):
+            lam = tuple(lam)
+            tr, _frob, dim = CE.trace_and_frob(lam, gens, q, ngen)
+            vals[lam] = (dim, abs(tr) / dim)
 
-    print(f"  {'λ':<22}{'max(r,c)':>9}{'|tr|/dim':>12}   {'λ′':<22}{'max(r,c)':>9}"
-          f"{'|tr|/dim':>12}{'ratio':>9}")
-    seen, worst, inv_ok = set(), mp.mpf(0), True
-    for lam in sorted(vals, key=lambda l: -vals[l][1]):
-        c = conj(lam)
-        if lam in seen or c == lam or c not in vals:
-            continue
-        seen.add(lam); seen.add(c)
-        a, b = vals[lam][1], vals[c][1]
-        inv_ok = inv_ok and (max_rc(lam) == max_rc(c))
-        if min(a, b) > 0:
-            r = max(a, b) / min(a, b)
-            worst = max(worst, r)
-            print(f"  {str(lam):<22}{max_rc(lam):>9}{mp.nstr(a,6):>12}   {str(c):<22}"
-                  f"{max_rc(c):>9}{mp.nstr(b,6):>12}{mp.nstr(r,5):>9}")
+        print(f"  {'λ':<22}{'max(r,c)':>9}{'|tr|/dim':>12}   {'λ′':<22}{'max(r,c)':>9}"
+              f"{'|tr|/dim':>12}{'ratio':>9}")
+        seen, worst, inv_ok = set(), mp.mpf(0), True
+        for lam in sorted(vals, key=lambda l: -vals[l][1]):
+            c = conj(lam)
+            if lam in seen or c == lam or c not in vals:
+                continue
+            seen.add(lam); seen.add(c)
+            a, b = vals[lam][1], vals[c][1]
+            inv_ok = inv_ok and (max_rc(lam) == max_rc(c))
+            if min(a, b) > 0:
+                r = max(a, b) / min(a, b)
+                worst = max(worst, r)
+                print(f"  {str(lam):<22}{max_rc(lam):>9}{mp.nstr(a,6):>12}   {str(c):<22}"
+                      f"{max_rc(c):>9}{mp.nstr(b,6):>12}{mp.nstr(r,5):>9}")
 
-    print(f"\n  (1) max(r,c) equal across EVERY conjugate pair?  {'YES ✓' if inv_ok else 'NO ✗'}")
-    print(f"  (2) worst measured conjugate-pair ratio in |tr|/dim:  {mp.nstr(worst,6)}×")
-    print(f"\n  ⇒ PRUNED, scope-(b): the FS bound AS STATED is transpose-invariant, so it is loose")
-    print(f"    by ≥ {mp.nstr(worst,5)}× on one member of that pair, before any constant is fitted.")
-    print("    The existing chain's slack is 2.04–550× (#6754), so FS's structural floor is not")
-    print("    better than what the arc already has.")
-    print("\n    NOT excluded: a q-deformation of FS carrying a transpose-ASYMMETRIC shape")
-    print("    parameter. That stays open, and is exactly what such a deformation must supply.")
-    print("    This is no criticism of FS — a true theorem about q=1 and a single permutation.")
+        print(f"\n  (1) max(r,c) equal across EVERY conjugate pair?  {'YES ✓' if inv_ok else 'NO ✗'}")
+        print(f"  (2) worst measured conjugate-pair ratio in |tr|/dim:  {mp.nstr(worst,6)}×")
+        print(f"\n  ⇒ PRUNED, scope-(b): the FS bound AS STATED is transpose-invariant, so it is loose")
+        print(f"    by ≥ {mp.nstr(worst,5)}× on one member of that pair, before any constant is fitted.")
+        print("    The existing chain's slack is 2.04–550× (#6754), so FS's structural floor is not")
+        print("    better than what the arc already has.")
+        print("\n    NOT excluded: a q-deformation of FS carrying a transpose-ASYMMETRIC shape")
+        print("    parameter. That stays open, and is exactly what such a deformation must supply.")
+        print("    This is no criticism of FS — a true theorem about q=1 and a single permutation.")
 
 
 if __name__ == "__main__":

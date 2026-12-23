@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(_HERE))  # computations/
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 140  # pin explicitly (do not rely on an imported side effect)
+_WORK_DPS = 140  # pin explicitly (do not rely on an imported side effect)
 
 import he4_magnus_omega2_sign_sparse_probe as base  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
@@ -47,8 +47,9 @@ from magnus_gauge_invariant_curvature_probe import projector_curvature_trace  # 
 from magnus_gauge_hook_closed_form_probe import reflection_generators, hook_closed_form  # noqa: E402
 from magnus_hook_exterior_power_probe import elem_sym_from_eigs  # noqa: E402
 
-ABS_ZERO_TOL = mp.mpf(10) ** -100   # endpoint absolute tolerance (exact zeros)
-REL_TOL = mp.mpf(10) ** -100        # interior relative tolerance
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    ABS_ZERO_TOL = mp.mpf(10) ** -100   # endpoint absolute tolerance (exact zeros)
+    REL_TOL = mp.mpf(10) ** -100        # interior relative tolerance
 
 
 def moduli(M):
@@ -146,6 +147,11 @@ def analyze(A):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--A", type=int, nargs="+", default=[2, 3])
     args = ap.parse_args()

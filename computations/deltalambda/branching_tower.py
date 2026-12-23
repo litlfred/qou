@@ -40,7 +40,7 @@ import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = 80
+_WORK_DPS = 80
 
 from hecke_characters import (  # noqa: E402
     build_seminormal_matrices_mp,
@@ -48,7 +48,8 @@ from hecke_characters import (  # noqa: E402
 )
 from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402
 
-Q0 = mp.mpf(_Q0_RESOLVED)
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q0 = mp.mpf(_Q0_RESOLVED)
 
 
 def partitions(n, maxpart=None):
@@ -313,6 +314,11 @@ def measure_tower_bond(As=(2, 3, 4, 5, 6, 8)):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--validate", action="store_true", help="validate the branching restriction")
     ap.add_argument("--measure-bond", action="store_true",
