@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T22:39:37Z
+updated_at: 2026-12-23T09:27:37Z
 parent: qou-tnz0
 ---
 
@@ -43,3 +43,5 @@ PR 17663 (issue 17662), stacked on PR 17629; owner tap 21:24Z, merge when checks
 PR 17629 is on main. The third batch, PR 17663, is with the merge steward.
 
 2026-12-22: third batch, PR #17663, is on main. Left: PLListPolygon, PLCollinear, PLMoveVertex and PLC1Bridge are still over the reals.
+
+2026-12-23: PR 18175 (edge systems and connected sums over ordered commutative rings; owner tap 09:08Z, merge when checks pass) is with the merge steward; it merges after PR 18180, with four one-line fixes `EdgeSystem` -> `EdgeSystem ℝ` in PL/Markov. Still over ℝ: rest of PLListPolygon, PLCollinear, PLMoveVertex, PLC1Bridge.
