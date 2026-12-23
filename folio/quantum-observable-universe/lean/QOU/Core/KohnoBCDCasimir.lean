@@ -342,6 +342,98 @@ theorem casimirOp_of_contraction_eq_zero (h2 : (2 : K) ≠ 0) {r : ℕ}
   rw [casimirOp_eq B hB hsym h2 X Y hY hspan hdual]
   simp only [LinearMap.smul_apply, LinearMap.sub_apply, LinearEquiv.coe_coe, ht, sub_zero]
 
+/-! ## The spectral decomposition of `W ⊗ W`
+
+With `N = dim W ≠ 0` in `K`: `e₀ = K/N` projects onto the invariant line, and
+`e_S = (1 + P)/2 − (1 + ε)/2 · e₀`, `e_A = (1 − P)/2 − (1 − ε)/2 · e₀` onto the rest of the
+symmetric and antisymmetric parts. They are orthogonal idempotents summing to `1`, and
+`Ω = e_S/2 − e_A/2 + ((ε − N)/2) e₀`. -/
+
+omit hsym in
+/-- The flip `P` as an operator. -/
+noncomputable abbrev flipOp : Module.End K (W ⊗[K] W) := (TensorProduct.comm K W W).toLinearMap
+
+omit [FiniteDimensional K W] hsym in
+theorem flipOp_sq : flipOp (K := K) (W := W) * flipOp = 1 :=
+  TensorProduct.ext' fun v u => by simp [Module.End.mul_apply]
+
+omit hsym in
+/-- `e₀ = K / dim W`. -/
+noncomputable def e0 : Module.End K (W ⊗[K] W) :=
+  (Module.finrank K W : K)⁻¹ • contraction B hB
+
+omit hsym in
+/-- `e_S`. -/
+noncomputable def eS (ε : K) : Module.End K (W ⊗[K] W) :=
+  (2 : K)⁻¹ • (1 + flipOp) - ((2 : K)⁻¹ * (1 + ε)) • e0 B hB
+
+omit hsym in
+/-- `e_A`. -/
+noncomputable def eA (ε : K) : Module.End K (W ⊗[K] W) :=
+  (2 : K)⁻¹ • (1 - flipOp) - ((2 : K)⁻¹ * (1 - ε)) • e0 B hB
+
+omit hsym in
+theorem e0_mul_e0 (hN : (Module.finrank K W : K) ≠ 0) : e0 B hB * e0 B hB = e0 B hB := by
+  rw [e0, smul_mul_smul_comm, Module.End.mul_eq_comp, contraction_sq, smul_smul,
+    mul_assoc, inv_mul_cancel₀ hN, mul_one]
+
+theorem flipOp_mul_e0 : flipOp * e0 B hB = ε • e0 B hB := by
+  rw [e0, mul_smul_comm, Module.End.mul_eq_comp, comm_comp_contraction B hB hsym, smul_comm]
+
+theorem e0_mul_flipOp : e0 B hB * flipOp = ε • e0 B hB := by
+  rw [e0, smul_mul_assoc, Module.End.mul_eq_comp, contraction_comp_comm B hB hsym, smul_comm]
+
+omit hsym in
+theorem eS_add_eA_add_e0 (h2 : (2 : K) ≠ 0) : eS B hB ε + eA B hB ε + e0 B hB = 1 := by
+  rw [eS, eA]
+  have : (2 : K)⁻¹ * (1 + ε) + (2 : K)⁻¹ * (1 - ε) = 1 := by
+    rw [← mul_add]; field_simp; ring
+  calc (2 : K)⁻¹ • (1 + flipOp) - ((2 : K)⁻¹ * (1 + ε)) • e0 B hB
+        + ((2 : K)⁻¹ • (1 - flipOp) - ((2 : K)⁻¹ * (1 - ε)) • e0 B hB) + e0 B hB
+      = ((2 : K)⁻¹ + (2 : K)⁻¹) • (1 : Module.End K (W ⊗[K] W))
+        + (1 - ((2 : K)⁻¹ * (1 + ε) + (2 : K)⁻¹ * (1 - ε))) • e0 B hB := by
+        module
+    _ = 1 := by
+        rw [this, sub_self, zero_smul, add_zero, ← two_mul, mul_inv_cancel₀ h2, one_smul]
+
+theorem flipOp_mul_eS (h2 : (2 : K) ≠ 0) : flipOp * eS B hB ε = eS B hB ε + ((2 : K)⁻¹ * (1 + ε) * (1 - ε)) • e0 B hB := by
+  rw [eS]
+  simp only [mul_sub, mul_smul_comm, mul_add, mul_one, flipOp_sq, flipOp_mul_e0 B hB hsym,
+    smul_smul]
+  match_scalars <;> field_simp <;> ring
+
+theorem flipOp_mul_eA (h2 : (2 : K) ≠ 0) : flipOp * eA B hB ε = -eA B hB ε - ((2 : K)⁻¹ * (1 + ε) * (1 - ε)) • e0 B hB := by
+  rw [eA]
+  simp only [mul_sub, mul_smul_comm, mul_one, flipOp_sq, flipOp_mul_e0 B hB hsym, smul_smul]
+  match_scalars <;> field_simp <;> ring
+
+theorem e0_mul_eS (h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K) ≠ 0) :
+    e0 B hB * eS B hB ε = 0 := by
+  rw [eS]
+  simp only [mul_sub, mul_smul_comm, mul_add, mul_one, e0_mul_flipOp B hB hsym,
+    e0_mul_e0 B hB hN]
+  match_scalars <;> field_simp <;> ring
+
+theorem e0_mul_eA (h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K) ≠ 0) :
+    e0 B hB * eA B hB ε = 0 := by
+  rw [eA]
+  simp only [mul_sub, mul_smul_comm, mul_one, e0_mul_flipOp B hB hsym, e0_mul_e0 B hB hN]
+  match_scalars <;> field_simp <;> ring
+
+/-- **`Ω` in the spectral idempotents.** -/
+theorem casimirOp_eq_spectral (h2 : (2 : K) ≠ 0) (hN : (Module.finrank K W : K) ≠ 0) {r : ℕ}
+    (X Y : Fin r → Module.End K W)
+    (hY : ∀ a, Y a ∈ skewSub B hB) (hspan : skewSub B hB ≤ Submodule.span K (Set.range X))
+    (hdual : ∀ a b, LinearMap.trace K W (X a * Y b) = if a = b then 1 else 0) :
+    casimirOp X Y = (2 : K)⁻¹ • eS B hB ε - (2 : K)⁻¹ • eA B hB ε
+      + ((2 : K)⁻¹ * (ε - Module.finrank K W)) • e0 B hB := by
+  rw [casimirOp_eq B hB hsym h2 X Y hY hspan hdual, eS, eA]
+  have hK : contraction B hB = (Module.finrank K W : K) • e0 B hB := by
+    rw [e0, smul_smul, mul_inv_cancel₀ hN, one_smul]
+  rw [hK]
+  unfold flipOp
+  match_scalars <;> field_simp <;> ring
+
 end Form
 
 end QOU.Core.KohnoBCD
