@@ -969,6 +969,12 @@ import MathlibExt.QPairWord
 import MathlibExt.SignedMonomialBasis
 import MathlibExt.SignedMonomialSeries
 import MathlibExt.SymplecticLefschetz
+import MathlibExt.RigidDual.Omega
+import MathlibExt.RigidDual.Unique
+import MathlibExt.RigidDual.Dualizing
+import MathlibExt.RigidDual.Frobenius
+import MathlibExt.RigidDual.Enveloping
+import MathlibExt.RigidDual.ExtVanishing
 import MathlibExt.AdaptedMetric
 import MathlibExt.BoxIsotopy
 import MathlibExt.LipschitzFlow
