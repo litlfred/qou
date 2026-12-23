@@ -57,5 +57,12 @@
    "N_fails_as_predicted": true
   }
  ],
- "all_expectations_met": true
+ "all_expectations_met": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: exact finite-field Hecke algebra mirror-trace verification",
+ "engine": "python",
+ "computedAt": "2026-12-23T08:48:38.198016+00:00",
+ "scriptFile": "hecke_mirror_probe.py",
+ "scriptHash": "eb4fdfc29399",
+ "commitSha": "ec3132db3eed6f56281a3f7f951e50cbec8b7f46"
 }

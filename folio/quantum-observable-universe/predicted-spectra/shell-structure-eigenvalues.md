@@ -57,7 +57,7 @@ $$
 
 **Shell $n$ from the $n$-th power**
 
-Shell $n$ of an atom is the $n$-th power of the transfer matrix at the electron-nucleus junction. Each power corresponds to one **R-I move** (Reidemeister I). This adds one curl to the diagram of the electron's closure, increasing the writhe by $1$ without altering the link type. (In the two-strand torus-knot model the closure is the trefoil; for the three-strand [electron](#def:electron-knot) $\sigma_0\sigma_1\sigma_0$ it is the Hopf link.)
+Shell $n$ of an atom is the $n$-th power of the transfer matrix at the electron-nucleus junction. Each further power multiplies in one more junction matrix, which is the matrix of one more crossing in the braid word, so it changes the closure: for two strands the closures $T(2, n)$ run through the unknot, the Hopf link, the trefoil and so on. It is not a Reidemeister I move, which adds a curl without changing the link and contributes only a framing scalar, not a factor of the transfer matrix. (In the two-strand torus-knot model the closure is the trefoil; for the three-strand [electron](#def:electron-knot) $\sigma_0\sigma_1\sigma_0$ it is the Hopf link.)
 
 Diagonalize $T_{\gamma e} = S \Lambda S^{-1}$:
 

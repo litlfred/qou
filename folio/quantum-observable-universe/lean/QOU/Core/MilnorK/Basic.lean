@@ -3,7 +3,6 @@ import Mathlib.GroupTheory.FreeAbelianGroup
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
@@ -155,30 +154,48 @@ theorem lift3_sym3 {A : Type*} [AddCommGroup A] (f : Rˣ → Rˣ → Rˣ → A) 
 
 end Defs
 
-section Field
-variable {k : Type*} [Field k]
+section NegSelf
+variable {R : Type*} [CommRing R]
 
-theorem sym2_neg_self (a : kˣ) : sym2 a (-a) = 0 := by
-  by_cases h : a = 1
-  · rw [h, sym2_one_left]
-  have h1 : (1 : k) - a ≠ 0 := fun e => h (Units.ext (sub_eq_zero.1 e).symm)
-  have h2 : (1 : k) - ((a⁻¹ : kˣ) : k) ≠ 0 := fun e => h (inv_eq_one.1 (Units.ext (sub_eq_zero.1 e).symm))
-  have e : -a = Units.mk0 _ h1 * (Units.mk0 _ h2)⁻¹ := by
-    rw [eq_mul_inv_iff_mul_eq]; refine Units.ext ?_
-    simp only [Units.val_mul, Units.val_neg, Units.val_mk0]
-    rw [mul_sub, neg_mul, neg_mul, Units.mul_inv]; ring
-  have h3 : sym2 a⁻¹ (Units.mk0 _ h2) = 0 := sym2_steinberg (by simp)
-  rw [sym2_inv_left, neg_eq_zero] at h3
-  rw [e, sym2_mul_right, sym2_inv_right, h3, neg_zero, add_zero]
-  exact sym2_steinberg (by simp)
+/-- **`{a, -a} = 0` when `1 - a` is a unit**, over any commutative ring: `-a = (1 - a)/(1 - a⁻¹)` and
+both factors give Steinberg relations. -/
+theorem sym2_neg_self_of_isUnit {a : Rˣ} (h : IsUnit ((1 : R) - a)) : sym2 a (-a) = 0 := by
+  set u : Rˣ := h.unit with hu
+  have hu' : (u : R) = 1 - a := h.unit_spec
+  set w : Rˣ := -(a⁻¹ * u) with hw
+  have e : -a = u * w⁻¹ := by
+    rw [hw, inv_neg, mul_inv, inv_inv, mul_neg, mul_left_comm, mul_inv_cancel, mul_one]
+  have h1 : sym2 a u = 0 := sym2_steinberg (by rw [hu']; ring)
+  have h2 : sym2 a⁻¹ w = 0 := sym2_steinberg (by
+    rw [hw, Units.val_neg, Units.val_mul, hu', mul_sub, Units.inv_mul, mul_one]; ring)
+  rw [sym2_inv_left, neg_eq_zero] at h2
+  rw [e, sym2_mul_right, sym2_inv_right, h1, h2, neg_zero, add_zero]
 
-theorem sym2_self (a : kˣ) : sym2 a a = sym2 a (-1) := by
+variable (R) in
+/-- **`{a, -a} = 0` for every unit**: the one relation beyond Steinberg's that skew-symmetry needs.
+It holds over a field (`instNegSelfField`) and, by `sym2_neg_self_of_isUnit`, over any commutative
+ring in which `1 - a` is a unit for every unit `a ≠ 1`; it can fail in a ring with few units. -/
+class NegSelf : Prop where
+  neg_self : ∀ a : Rˣ, sym2 a (-a) = 0
+
+/-- Over a field `1 - a` is a unit for every `a ≠ 1`. -/
+instance instNegSelfField (k : Type*) [Field k] : NegSelf k where
+  neg_self a := by
+    by_cases h : a = 1
+    · rw [h, sym2_one_left]
+    · exact sym2_neg_self_of_isUnit (isUnit_iff_ne_zero.2 fun e => h (Units.ext (sub_eq_zero.1 e).symm))
+
+variable [NegSelf R]
+
+theorem sym2_neg_self (a : Rˣ) : sym2 a (-a) = 0 := NegSelf.neg_self a
+
+theorem sym2_self (a : Rˣ) : sym2 a a = sym2 a (-1) := by
   have := sym2_neg_self a
   rw [← neg_one_mul, sym2_mul_right] at this
   have h2 : sym2 a (-1) + sym2 a (-1) = 0 := by rw [← sym2_mul_right, neg_one_mul, neg_neg, sym2_one_right]
   exact add_left_cancel (this.trans h2.symm)
 
-theorem sym2_skew (a b : kˣ) : sym2 a b = -sym2 b a := by
+theorem sym2_skew (a b : Rˣ) : sym2 a b = -sym2 b a := by
   have h := sym2_neg_self (a * b)
   have ha := sym2_neg_self a; have hb := sym2_neg_self b
   have h1 : sym2 a (-(a * b)) = sym2 a (-a) + sym2 a b := by rw [← sym2_mul_right, neg_mul]
@@ -186,33 +203,39 @@ theorem sym2_skew (a b : kˣ) : sym2 a b = -sym2 b a := by
   rw [sym2_mul_left, h1, h2, ha, hb, zero_add, zero_add] at h
   exact eq_neg_of_add_eq_zero_left h
 
-theorem sym2_neg_one_two (a : kˣ) : sym2 (-1) a + sym2 (-1) a = 0 := by
+omit [NegSelf R] in
+theorem sym2_neg_one_two (a : Rˣ) : sym2 (-1) a + sym2 (-1) a = 0 := by
   rw [← sym2_mul_left, neg_one_mul, neg_neg, sym2_one_left]
 
-theorem sym2_neg_one_comm (a : kˣ) : sym2 a (-1) = sym2 (-1) a := by
+theorem sym2_neg_one_comm (a : Rˣ) : sym2 a (-1) = sym2 (-1) a := by
   rw [sym2_skew]; exact neg_eq_of_add_eq_zero_left (sym2_neg_one_two a)
 
-theorem sym2_neg_one_even {n : ℤ} (hn : Even n) (a : kˣ) : n • sym2 (-1) a = 0 := by
+omit [NegSelf R] in
+theorem sym2_neg_one_even {n : ℤ} (hn : Even n) (a : Rˣ) : n • sym2 (-1) a = 0 := by
   obtain ⟨m, rfl⟩ := hn; rw [← two_mul, mul_comm, mul_smul, two_smul, sym2_neg_one_two, smul_zero]
 
-theorem sym3_inv_left (a b c : kˣ) : sym3 a⁻¹ b c = -sym3 a b c := by
+omit [NegSelf R] in
+theorem sym3_inv_left (a b c : Rˣ) : sym3 a⁻¹ b c = -sym3 a b c := by
   change mulR c _ = _; rw [sym2_inv_left, map_neg]; rfl
-theorem sym3_swap_right (a b c : kˣ) : sym3 a b c = -sym3 a c b := by
+theorem sym3_swap_right (a b c : Rˣ) : sym3 a b c = -sym3 a c b := by
   rw [← mulL_sym2, sym2_skew, map_neg]; rfl
-theorem sym3_swap_left (a b c : kˣ) : sym3 a b c = -sym3 b a c := by
+theorem sym3_swap_left (a b c : Rˣ) : sym3 a b c = -sym3 b a c := by
   change mulR c _ = _; rw [sym2_skew, map_neg]; rfl
 
-/-! ### Residues -/
+/-! ### Residues
+
+A discrete valuation of `E` with values of units in `k`. Neither needs to be a field: the residue
+map only uses the units of `E`, and skew-symmetry in `K₂(k)` (`NegSelf k`). -/
 
 /-- a discrete valuation `v` with its unit part `u` for a fixed uniformiser, as homomorphisms on units; `cases` lists
 what `a + b = 1` leaves -/
-structure Residue (E k : Type*) [Field E] [Field k] where
+structure Residue (E k : Type*) [CommRing E] [CommRing k] where
   v : Eˣ →* Multiplicative ℤ
   u : Eˣ →* kˣ
   cases : ∀ a b : Eˣ, (a : E) + b = 1 → (v b = 1 ∧ u b = 1) ∨ (v a = 1 ∧ u a = 1) ∨ (v a = 1 ∧ v b = 1 ∧ (u a : k) + u b = 1) ∨
     (v a = v b ∧ u b = -u a)
 
-variable {E : Type*} [Field E] (D : Residue E k)
+variable {k : Type*} [CommRing k] [NegSelf k] {E : Type*} [CommRing E] (D : Residue E k)
 
 /-- the value of the residue on `{a, b, c}` -/
 def Residue.val (a b c : Eˣ) : MilnorK2 k :=
@@ -268,5 +291,5 @@ theorem Residue.hom_unif {a b c : Eˣ} {n : ℤ} (ha : D.v a = Multiplicative.of
     D.hom (sym3 a b c) = n • sym2 (D.u b) (D.u c) := by
   rw [Residue.hom_sym3]
   simp only [Residue.val, ha, hb, hc, h1, toAdd_one, toAdd_ofAdd]; simp
-end Field
+end NegSelf
 end QOU.Core.MilnorK

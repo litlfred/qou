@@ -37,47 +37,13 @@
 //! §C "Geck-Pfeiffer factorization (already scaffolded — biggest potential)".
 
 use hecke_engine::geck_pfeiffer::{
-    braid_to_hecke, chi_lambda_via_gp_hoefsmit, chi_lambda_via_gp_hoefsmit_all_partitions_mpfr,
+    braid_to_hecke, chi_lambda_via_gp_hoefsmit_all_partitions_mpfr,
     chi_lambda_via_gp_hoefsmit_mpfr,
 };
-use hecke_engine::seminormal::{chi_lambda_braid, partitions_of};
+use hecke_engine::seminormal::partitions_of;
 use hecke_engine::seminormal_mpfr::chi_lambda_braid_mpfr;
-
-/// f64 representation of the substrate parameter `q_0` (calibrated
-/// per `prop:three-calibration-inputs`).  The canonical 50-dps
-/// decimal lives in
-/// `computations/q_parameter.py::Q_50_DIGIT_STR`; this
-/// literal is the f64 truncation (Python `float(Q_50_DIGIT_STR)`).
-///
-/// **Bug fix (2026-05-18, PR #725 Copilot review)**: the original
-/// literal `1.10977…` was a typo (transposed digits, wrong suffix).
-/// Cross-validation tautologically passed at the wrong q because both
-/// seminormal and GP used the same wrong literal. Corrected to match
-/// the f64 cast of Q_50_DIGIT_STR:
-/// - Canonical 50-dps: `1.10997859555418057528159407960950937799328227995870`
-/// - f64 cast:         `1.1099785955541805`
-///
-/// **Drift discipline**: if Q_50_DIGIT_STR's leading f64-representable
-/// digits drift, update this literal in lock-step. There is no
-/// shared Rust constant module for substrate parameters yet (flagged
-/// as future C-full follow-up).
-// Was a local literal with a "drift discipline" note saying there is no
-// shared Rust constant module for substrate parameters. There is:
-// `gram::Q_0`, now the PROTON pin (2026-08-15). Aliased rather than
-// re-declared so the drift the note warned about is impossible.
-use hecke_engine::gram::Q_0 as Q0_F64;
-
-#[derive(serde::Serialize)]
-struct Row {
-    n: usize,
-    lambda: Vec<usize>,
-    word_str: String,
-    word_len: usize,
-    chi_via_seminormal: f64,
-    chi_via_gp: f64,
-    abs_diff: f64,
-    rel_diff: f64,
-}
+use rug::ops::Pow;
+use rug::Float;
 
 /// MPFR cross-validation row (C-full Step 2): compares GP and
 /// seminormal at MPFR precision via decimal-string output.
@@ -86,12 +52,13 @@ struct MpfrRow {
     n: usize,
     lambda: Vec<usize>,
     word_str: String,
+    word_len: usize,
     chi_via_seminormal_mpfr: String,
     chi_via_gp_mpfr: String,
     /// abs diff at MPFR precision, as decimal string.
     abs_diff_mpfr: String,
-    /// abs diff cast to f64 for quick numeric comparison.
-    abs_diff_f64: f64,
+    /// rel diff at MPFR precision, as decimal string.
+    rel_diff_mpfr: String,
 }
 
 #[derive(serde::Serialize, Clone)]
@@ -104,8 +71,8 @@ struct SparsityRow {
     basis_size: usize,
     /// n! = upper bound on basis size.
     n_factorial: usize,
-    /// Sparsity factor = n! / basis_size; higher = better GP win.
-    sparsity_factor: f64,
+    /// Sparsity factor = n! / basis_size as decimal string; higher = better GP win.
+    sparsity_factor: String,
 }
 
 fn word_str(word: &[(i32, u32)]) -> String {
@@ -123,28 +90,6 @@ fn word_str(word: &[(i32, u32)]) -> String {
     parts.join(" ")
 }
 
-fn validate(n: usize, word: &[(i32, u32)], q: f64) -> Vec<Row> {
-    let mut rows = Vec::new();
-    for lambda in partitions_of(n) {
-        let chi_semi = chi_lambda_braid(&lambda, word, q);
-        let chi_gp = chi_lambda_via_gp_hoefsmit(&lambda, n, word, q);
-        let abs_diff = (chi_semi - chi_gp).abs();
-        let denom = chi_semi.abs().max(1.0);
-        let rel_diff = abs_diff / denom;
-        rows.push(Row {
-            n,
-            lambda,
-            word_str: word_str(word),
-            word_len: word.len(),
-            chi_via_seminormal: chi_semi,
-            chi_via_gp: chi_gp,
-            abs_diff,
-            rel_diff,
-        });
-    }
-    rows
-}
-
 /// MPFR cross-validation: compares the MPFR GP path
 /// (`chi_lambda_via_gp_hoefsmit_mpfr`) against the MPFR Hoefsmit
 /// seminormal path (`chi_lambda_braid_mpfr`) at the same dps.
@@ -153,9 +98,9 @@ fn validate_mpfr(
     word: &[(i32, u32)],
     q_str: &str,
     dps: u32,
-) -> Vec<MpfrRow> {
-    use rug::Float;
+) -> Vec<(MpfrRow, Float, Float)> {
     let prec = ((dps as u64 * 3322) / 1000 + 16) as u32;
+    let one = Float::with_val(prec, 1);
     let mut rows = Vec::new();
     for lambda in partitions_of(n) {
         let chi_semi_str = chi_lambda_braid_mpfr(&lambda, word, q_str, dps);
@@ -182,25 +127,25 @@ fn validate_mpfr(
             });
         let diff = Float::with_val(prec, &chi_semi - &chi_gp);
         let abs_diff = Float::with_val(prec, diff.abs());
-        let abs_diff_f64 = abs_diff.to_f64();
-        rows.push(MpfrRow {
+        let semi_abs = Float::with_val(prec, chi_semi.abs());
+        let denom = if semi_abs > one { semi_abs } else { one.clone() };
+        let rel_diff = Float::with_val(prec, &abs_diff / &denom);
+        let row = MpfrRow {
             n,
             lambda,
             word_str: word_str(word),
+            word_len: word.len(),
             chi_via_seminormal_mpfr: chi_semi_str,
             chi_via_gp_mpfr: chi_gp_str,
             abs_diff_mpfr: abs_diff.to_string_radix(10, Some(dps as usize)),
-            abs_diff_f64,
-        });
+            rel_diff_mpfr: rel_diff.to_string_radix(10, Some(dps as usize)),
+        };
+        rows.push((row, abs_diff, rel_diff));
     }
     rows
 }
 
 fn main() {
-    // Substrate q_0 — see Q0_F64 module-level const above for
-    // provenance and drift discipline.
-    let q0: f64 = Q0_F64;
-
     // Test cases — covers positive, mixed σ-σ⁻¹, and (after C-full
     // Step 1) averaged crossings via `hecke_mul_ts_averaged_right`.
     let cases: Vec<(usize, Vec<(i32, u32)>, &str)> = vec![
@@ -237,33 +182,22 @@ fn main() {
         ),
     ];
 
-    let mut all_rows = Vec::new();
     let mut sparsity_rows = Vec::new();
     let mut mpfr_rows = Vec::new();
-    let tolerance = 1.0e-12_f64;
+    let mpfr_dps = 50_u32;
+    let prec = ((mpfr_dps as u64 * 3322) / 1000 + 16) as u32;
     // C-full Step 2: MPFR cross-validation tolerance.  At dps=50 the
     // round-off floor is ~10⁻⁵⁰; we use 10⁻⁴⁵ to allow for accumulated
     // error across the per-T_w sum + 2^k normalisation.
-    let mpfr_tolerance = 1.0e-45_f64;
-    let mpfr_dps = 50_u32;
-    // Canonical 50-dps substrate q_0 from
-    // computations/q_parameter.py::Q_50_DIGIT_STR
-    // (fixed in PR #725 per Copilot review: prior `1.10977…` literal
-    // was a typo, making cross-validation tautologically agree at
-    // the wrong q.)
-    // Now SOLVED (issue #11247): the CODATA-2018 muon derivation. The typed
-    // literal it replaces ended "...995870"; the true 51st digit is 9
-    // (value ...9958686...), so this is a last-digit precision fix, nothing more.
-    // Still the 2018 muon pin, not the 2022 one or the proton production default;
-    // moving it is a separate decision.
+    let mpfr_tolerance = Float::with_val(prec, Float::with_val(prec, 10).pow(-45i32));
+    // Now SOLVED (issue #11247): the CODATA-2018 muon derivation.
     let q_str_owned = qou_constants::q0::decimal(
         &qou_constants::q0::muon_with(320, qou_constants::codata2018::MMU_OVER_ME.value),
         51,
     );
     let q_str_50dps = q_str_owned.as_str();
-    let mut worst: f64 = 0.0;
-    let mut worst_mpfr: f64 = 0.0;
-    let mut failures = 0_usize;
+    let mut worst_abs_mpfr = Float::with_val(prec, 0);
+    let mut worst_rel_mpfr = Float::with_val(prec, 0);
     let mut mpfr_failures = 0_usize;
 
     fn n_factorial(n: usize) -> usize {
@@ -272,38 +206,26 @@ fn main() {
 
     for (n, word, label) in &cases {
         eprintln!("→ validating: {}", label);
-        let rows = validate(*n, word, q0);
-        for r in &rows {
-            if r.rel_diff > worst {
-                worst = r.rel_diff;
-            }
-            if r.rel_diff > tolerance {
-                failures += 1;
-                eprintln!(
-                    "  FAIL λ={:?}: chi_semi={:.6e}  chi_gp={:.6e}  rel_diff={:.3e}",
-                    r.lambda, r.chi_via_seminormal, r.chi_via_gp, r.rel_diff
-                );
-            }
-        }
         // Sparsity probe: how many basis elements in the T_β expansion?
         // This is the key cost driver for GP (vs n! upper bound).
         let basis = braid_to_hecke(*n, word);
         let basis_size = basis.len();
         let nf = n_factorial(*n);
-        let sparsity = nf as f64 / basis_size.max(1) as f64;
+        let sparsity = Float::with_val(prec, nf as u64)
+            / Float::with_val(prec, basis_size.max(1) as u64);
+        let sparsity_str = sparsity.to_string_radix(10, Some(6));
         sparsity_rows.push(SparsityRow {
             n: *n,
             word_str: word_str(word),
             word_len: word.len(),
             basis_size,
             n_factorial: nf,
-            sparsity_factor: sparsity,
+            sparsity_factor: sparsity_str.clone(),
         });
         eprintln!(
-            "  sparsity: |T_β basis| = {}  vs  n! = {}  →  factor {:.2}×",
-            basis_size, nf, sparsity
+            "  sparsity: |T_β basis| = {}  vs  n! = {}  →  factor {}×",
+            basis_size, nf, sparsity_str
         );
-        all_rows.extend(rows);
 
         // C-full Step 3: also cross-validate the all-partitions
         // GP path against per-partition GP MPFR.  This confirms the
@@ -325,71 +247,61 @@ fn main() {
             }
         }
 
-        // C-full Step 2: also cross-validate at MPFR precision.
+        // C-full Step 2: cross-validate at MPFR precision.
         // This exercises chi_lambda_via_gp_hoefsmit_mpfr against
         // chi_lambda_braid_mpfr (both at dps=50).
         let mpfr_case = validate_mpfr(*n, word, q_str_50dps, mpfr_dps);
-        for r in &mpfr_case {
-            if r.abs_diff_f64 > worst_mpfr {
-                worst_mpfr = r.abs_diff_f64;
+        for (r, abs_diff, rel_diff) in mpfr_case {
+            if abs_diff > worst_abs_mpfr {
+                worst_abs_mpfr = abs_diff.clone();
             }
-            if r.abs_diff_f64 > mpfr_tolerance {
+            if rel_diff > worst_rel_mpfr {
+                worst_rel_mpfr = rel_diff;
+            }
+            if abs_diff > mpfr_tolerance {
                 mpfr_failures += 1;
                 eprintln!(
-                    "  MPFR FAIL λ={:?}: abs_diff_f64 = {:.3e}",
-                    r.lambda, r.abs_diff_f64
+                    "  MPFR FAIL λ={:?}: abs_diff = {}",
+                    r.lambda,
+                    abs_diff.to_string_radix(10, Some(6))
                 );
             }
+            mpfr_rows.push(r);
         }
-        mpfr_rows.extend(mpfr_case);
     }
 
     let summary = serde_json::json!({
         "binary": "gp-cross-validate",
-        "purpose": "C-gate + C-full Step 2: cross-validate Geck-Pfeiffer χ^λ against Hoefsmit seminormal (f64 + MPFR-50dps)",
-        "tolerance_rel_diff": tolerance,
-        "worst_rel_diff": worst,
+        "purpose": "C-gate + C-full Step 2: cross-validate Geck-Pfeiffer χ^λ against Hoefsmit seminormal (MPFR-50dps)",
         "n_cases": cases.len(),
-        "n_partition_rows": all_rows.len(),
-        "n_failures": failures,
+        "n_partition_rows": mpfr_rows.len(),
         "mpfr_dps": mpfr_dps,
-        "mpfr_tolerance_abs": mpfr_tolerance,
-        "mpfr_worst_abs": worst_mpfr,
+        "mpfr_tolerance_abs": "1e-45",
+        "mpfr_worst_abs": worst_abs_mpfr.to_string_radix(10, Some(12)),
+        "mpfr_worst_rel": worst_rel_mpfr.to_string_radix(10, Some(12)),
         "mpfr_n_failures": mpfr_failures,
         "mpfr_q_str": q_str_50dps,
-        "q": q0,
-        "rows": all_rows,
         "mpfr_rows": mpfr_rows,
         "sparsity_rows": sparsity_rows,
     });
 
     println!("{}", serde_json::to_string_pretty(&summary).unwrap());
 
-    if failures > 0 || mpfr_failures > 0 {
+    if mpfr_failures > 0 {
         eprintln!(
-            "✗ f64: {} failures / {} rows (worst rel_diff = {:.3e}); \
-             MPFR: {} failures / {} rows (worst abs_diff = {:.3e})",
-            failures,
-            all_rows.len(),
-            worst,
+            "✗ MPFR: {} failures / {} rows (worst abs_diff = {})",
             mpfr_failures,
             mpfr_rows.len(),
-            worst_mpfr,
+            worst_abs_mpfr.to_string_radix(10, Some(6)),
         );
         std::process::exit(1);
     } else {
         eprintln!(
-            "✓ f64: all {} rows ≤ {:.0e} rel (worst {:.3e})",
-            all_rows.len(),
-            tolerance,
-            worst
-        );
-        eprintln!(
-            "✓ MPFR-{}dps: all {} rows ≤ {:.0e} abs (worst {:.3e})",
+            "✓ MPFR-{}dps: all {} rows ≤ 1e-45 abs (worst abs {}, worst rel {})",
             mpfr_dps,
             mpfr_rows.len(),
-            mpfr_tolerance,
-            worst_mpfr
+            worst_abs_mpfr.to_string_radix(10, Some(6)),
+            worst_rel_mpfr.to_string_radix(10, Some(6)),
         );
     }
 }

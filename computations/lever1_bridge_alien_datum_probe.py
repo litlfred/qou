@@ -52,7 +52,7 @@ for p in (str(HERE / "substrate"), str(HERE)):
 
 import mpmath as mp  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
 _WORK_DPS = 600
 NS = (100, 200, 400)
@@ -191,14 +191,14 @@ def main() -> int:
             "dialog's '(q-1)^2 in A_omega(q)' claim. Co-equational scope: the q=1 EGF is entire, "
             "so the resurgence is coefficient-plane; the literal ODE Bridge form does not apply "
             "verbatim. No fit; no wiring; binding only. Scope-(a) with derived-exact leading forms.")
-        wb.add_data("omega0", float(1 / SQRT2))
-        wb.add_data("Kc_measured_vs_pred", [float(Kc), float(Kc_pred)])
-        wb.add_data("sqrtn_coeff_measured", float(a2))
-        wb.add_data("A2_derived", 0.25)
-        wb.add_data("npower_measured", float(gpow))
-        wb.add_data("gamma_derived", 1.5)
-        wb.add_data("A_omega_measured_vs_pred", [float(Aw), float(Aw_pred)])
-        wb.add_data("q_rigidity_scaling_exponent", float(slope))
+        wb.add_data("omega0", fmt(1 / SQRT2))
+        wb.add_data("Kc_measured_vs_pred", [fmt(Kc), fmt(Kc_pred)])
+        wb.add_data("sqrtn_coeff_measured", fmt(a2))
+        wb.add_data("A2_derived", "0.25")
+        wb.add_data("npower_measured", fmt(gpow))
+        wb.add_data("gamma_derived", "1.5")
+        wb.add_data("A_omega_measured_vs_pred", [fmt(Aw), fmt(Aw_pred)])
+        wb.add_data("q_rigidity_scaling_exponent", fmt(slope))
         wb.add_data("q_rigidity_bar_even_exact", bool(bar_even_ok))
         wb.add_assertion(
             name="alien_datum_closed_form_verified_and_q_stationary",
