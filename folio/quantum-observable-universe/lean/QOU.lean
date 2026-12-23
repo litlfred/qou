@@ -452,7 +452,9 @@ import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
+import MathlibExt.EulerCharExactSequence
 import MathlibExt.LinearSimplices
+import MathlibExt.MayerVietorisChains
 import MathlibExt.SimplicialHomotopyChain
 import MathlibExt.SingularHomotopyInvariance
 import MathlibExt.SingularSubdivision

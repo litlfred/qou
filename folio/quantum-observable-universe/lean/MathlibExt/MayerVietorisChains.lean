@@ -1,4 +1,5 @@
 import MathlibExt.SmallChainsRetraction
+import Mathlib.Algebra.Homology.QuasiIso
 import Mathlib.Algebra.Homology.HomologySequence
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
@@ -28,6 +29,7 @@ noncomputable section
 namespace MathlibExt.MayerVietorisChains
 
 open CategoryTheory Finsupp Set MathlibExt.SingularSubdivision MathlibExt.SmallSingularChains
+  MathlibExt.SmallChainsRetraction
 
 universe u
 
@@ -188,6 +190,74 @@ theorem mv_shortExact (A B : Set X) : (mvSC k A B).ShortExact := by
     exact mv_exact_middle A B n y hy
   · exact (ModuleCat.mono_iff_injective _).2 (mvF_injective A B n)
   · exact (ModuleCat.epi_iff_surjective _).2 (mvG_surjective A B n)
+
+section retraction
+
+variable (k X) in
+/-- The singular chain complex `C(X)` with coefficients in `k`. -/
+def fullCpx : ChainComplex (ModuleCat.{u} k) ℕ :=
+  ChainComplex.of (fun n => ModuleCat.of k (SC k X n)) (fun n => ModuleCat.ofHom (sbd n))
+    (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => sbd_sbd n y))
+
+theorem fullCpx_d (n : ℕ) : (fullCpx k X).d (n + 1) n = ModuleCat.ofHom (sbd n) :=
+  ChainComplex.of_d _ _ _ n
+
+variable (k) in
+/-- The inclusion of a subcomplex. -/
+def SubCpx.incl (P : SubCpx k X) : P.cpx ⟶ fullCpx k X :=
+  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (P.N n).subtype)
+    (fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
+
+variable {ι : Type*} {U : ι → Set X} (hU : ∀ x, ∃ α, U α ∈ nhds x)
+
+variable (k U) in
+/-- The `U`-small chains. -/
+def smallU : SubCpx k X := ⟨fun n => Csm U k n, fun _ _ h => sbd_mem_Csm h⟩
+
+include hU in
+/-- The retraction `ρ` as a chain map onto the small chains. -/
+def ρHom : fullCpx k X ⟶ (smallU k U).cpx :=
+  ChainComplex.ofHom _ _ _ _ _ _
+    (fun n => ModuleCat.ofHom ((ρ U n).codRestrict _ (ρ_mem hU n)))
+    (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => Subtype.ext (sbd_ρ n y)))
+
+/-- `D` as data for a null-homotopic map. -/
+def Dhom : ∀ i j, (ComplexShape.down ℕ).Rel j i → ((fullCpx k X).X i ⟶ (fullCpx k X).X j) :=
+  fun n m h => ModuleCat.ofHom (D U n) ≫ eqToHom (by
+    have : n + 1 = m := h
+    subst this; rfl)
+
+theorem Dhom_eq (n : ℕ) : Dhom (k := k) (X := X) (U := U) n (n + 1) rfl = ModuleCat.ofHom (D U n) := by
+  simp [Dhom]
+
+include hU in
+theorem id_sub_eq_nullHomotopic :
+    𝟙 (fullCpx k X) - ρHom hU ≫ (smallU k U).incl k = Homotopy.nullHomotopicMap' (Dhom (U := U)) := by
+  ext n : 1
+  rcases n with _ | m
+  · rw [Homotopy.nullHomotopicMap'_f_of_not_rel_left (k₁ := 0 + 1) rfl (fun l hl => by
+      simp only [ComplexShape.down_Rel] at hl; omega), Dhom_eq]
+    refine ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
+    exact sub_ρ_zero y
+  · rw [Homotopy.nullHomotopicMap'_f (k₂ := m + 1 + 1) (k₀ := m) rfl rfl, Dhom_eq, Dhom_eq,
+      fullCpx_d, fullCpx_d]
+    refine ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
+    exact (sub_ρ m y).trans (add_comm _ _)
+
+include hU in
+/-- The inclusion of the `U`-small chains is a homotopy equivalence. -/
+def smallHomotopyEquiv : HomotopyEquiv (smallU k U).cpx (fullCpx k X) where
+  hom := (smallU k U).incl k
+  inv := ρHom hU
+  homotopyHomInvId := Homotopy.ofEq (by
+    ext n : 1
+    refine ModuleCat.hom_ext (LinearMap.ext fun y => Subtype.ext ?_)
+    exact ρ_of_mem y.2)
+  homotopyInvHomId := (Homotopy.equivSubZero.symm
+    ((Homotopy.ofEq (id_sub_eq_nullHomotopic hU)).trans
+      (Homotopy.nullHomotopy' _))).symm
+
+end retraction
 
 end MathlibExt.MayerVietorisChains
 
