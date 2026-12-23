@@ -2537,6 +2537,7 @@ import QOU.MathlibExt.Plucker.Different
 import QOU.MathlibExt.Plucker.DivDx
 import QOU.MathlibExt.Plucker.Main
 import QOU.MathlibExt.RiemannHurwitz.Signature
+import QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Differential
 import QOU.MathlibExt.RiemannHurwitz.TransitiveSignature
 import QOU.MathlibExt.RiemannHurwitz.PlaceOrbits
 import QOU.MathlibExt.RiemannHurwitz.TransitiveWeierstrass
