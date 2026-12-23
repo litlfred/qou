@@ -18,7 +18,7 @@ along a cylinder. It is functorial in `P`.
 * `classifyingSpace`: the realization of the nerve of a group.
 * `TopCat.mappingCone`: the mapping cone, functorial in commutative squares.
 * `KTheory.range_proj_stableGL`: for `P = GL(R)` the largest perfect subgroup is `E(R)`.
-* `KTheory.KGroupSucc R n`: the group `π_(n + 1) (BGL(R)⁺)`, for any ring `R`.
+* `KTheory.bglPlus R`: the space `BGL(R)⁺`, for any ring `R`.
 
 This file contains definitions and their functoriality. It does not compute the fundamental group or
 the homology of `plusSpace P`.
@@ -236,9 +236,5 @@ theorem range_proj_stableGL (R : Type u) [Ring R] :
 
 /-- The space `BGL(R)⁺`. -/
 noncomputable abbrev bglPlus (R : Type u) [Ring R] : TopCat.{u} := plusSpace (stableGL R)
-
-/-- Quillen's K-groups: `K (n + 1) R` is the homotopy group of `BGL(R)⁺` in degree `n + 1`. -/
-abbrev KGroupSucc (R : Type u) [Ring R] (n : ℕ) : Type u :=
-  HomotopyGroup.Pi (n + 1) (bglPlus R) (plusSpace.pt (stableGL R))
 
 end KTheory
