@@ -45,7 +45,7 @@ lemma edgeSet_others (N : PolygonalLink ℝ E) (a b : E) : N.dedges \ {(a, b)} =
 
 /-- **A link as a host**: the edge `(a, b)` first, then the others. -/
 theorem hostSystem (hab : (a, b) ∈ N.dedges) :
-    EdgeSystem (fun o : Option (Others N a b) => o.elim a fun e => e.1.1)
+    EdgeSystem ℝ (fun o : Option (Others N a b) => o.elim a fun e => e.1.1)
       (fun o => o.elim b fun e => e.1.2) := by
   refine EdgeSystem.of_closed ?_ ?_ ?_ ?_
   · rintro (_ | e)
