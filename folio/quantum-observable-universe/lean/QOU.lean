@@ -803,6 +803,7 @@ import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import MathlibExt.CupEigenspace
 import MathlibExt.SymplecticLefschetz
 import MathlibExt.TensorEigenvalueSum
+import MathlibExt.Sl2WeightBound
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision

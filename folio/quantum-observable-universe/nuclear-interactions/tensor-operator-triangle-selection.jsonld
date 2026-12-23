@@ -16,9 +16,6 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-tensor-operator-triangle-selection"
   ],
-  "cites": [
-    "references/fulton-harris1991"
-  ],
   "tags": [
     "selection-rules",
     "tensor-operators",
@@ -26,7 +23,7 @@
     "beta-decay",
     "gamow-teller"
   ],
-  "leanRef": "qou:LieModule.abs_sub_le_of_isIrreducible",
+  "leanRef": "qou:IsSl2Triple.abs_sub_le_of_tensor",
   "text": "tensor-operator-triangle-selection.md",
   "provenance": "authored"
 }

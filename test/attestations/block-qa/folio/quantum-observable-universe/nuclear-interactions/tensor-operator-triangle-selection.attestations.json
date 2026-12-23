@@ -10,9 +10,9 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "c7e7f9662fae",
-          "ts": "b880315b78a3",
-          "lean": "b936d43bf9f7"
+          "md": "58018b138974",
+          "ts": "9e50ed4119e4",
+          "lean": "27ca25ea7e80"
         },
         "result": "pass",
         "reviewer": {
@@ -20,9 +20,9 @@
           "id": "agent:lane-r5-f5",
           "version": "claude-opus-5-5"
         },
-        "reviewed_at": "2026-12-23T00:47:17.000Z",
-        "reviewed_sha": "0b10f5d84e17837961ba0ea2ac5246ed1bcd0ca8",
-        "evidence": "Read the statement, prf:tensor-operator-triangle-selection and MathlibExt/TensorEigenvalueSum.lean side by side. Item 1: Module.End.exists_eq_add_of_mem_range (an eigenvector of k in the range of a Leibniz-compatible map from M tensor N has eigenvalue s + t, using that M and N are sums of eigenspaces for finite S and T and NoZeroSMulDivisors on W), specialised by LieModule.exists_eq_add_of_isIrreducible (a nonzero Lie module map onto an irreducible W is surjective), with the bound in LieModule.le_add_of_isIrreducible. Item 2: LieModule.abs_sub_le_of_isIrreducible applies le_add_of_isIrreducible to the map A tensor B to C and to A tensor C to B and combines c <= a + b with b <= a + c. Hypotheses match the statement: commutative ring with a compatible total order, any Lie algebra, x diagonalisable with finite eigenvalue sets, B and C irreducible and torsion-free. Non-vacuous: no hypothesis is the conclusion. The sl2 paragraph is an application using the weights of V_j, cited, not part of the Lean. Axioms: propext, Classical.choice, Quot.sound."
+        "reviewed_at": "2026-12-23T01:07:30.000Z",
+        "reviewed_sha": "d96f70a288605bfc89e31a1e143390cd7dbc7cac",
+        "evidence": "Read the statement, prf:tensor-operator-triangle-selection and MathlibExt/TensorEigenvalueSum.lean side by side. Item 1: Module.End.exists_eq_add_of_mem_range (an eigenvector of k in the range of a Leibniz-compatible map from M tensor N has eigenvalue s + t, using that M and N are sums of eigenspaces for finite S and T and NoZeroSMulDivisors on W), specialised by LieModule.exists_eq_add_of_isIrreducible (a nonzero Lie module map onto an irreducible W is surjective), with the bound in LieModule.le_add_of_isIrreducible. Item 2: LieModule.abs_sub_le_of_isIrreducible applies le_add_of_isIrreducible to the map A tensor B to C and to A tensor C to B and combines c <= a + b with b <= a + c. Hypotheses match the statement: commutative ring with a compatible total order, any Lie algebra, x diagonalisable with finite eigenvalue sets, B and C irreducible and torsion-free. Non-vacuous: no hypothesis is the conclusion. Item 3: IsSl2Triple.HasPrimitiveVectorWith.weights (Mathlib exists_nat makes the weight a natural n; the span of f^i m, i <= n, is closed under h, e, f by lie_h_pow_toEnd_f, lie_e_pow_succ_toEnd_f, lie_f_pow_toEnd_f and pow_toEnd_f_eq_zero_of_eq_nat, hence a nonzero Lie submodule, hence everything; each f^i m has eigenvalue n - 2i, bounded by n in abs_le_of_mem_weightSet), and IsSl2Triple.abs_sub_le_of_tensor feeds these into abs_sub_le_of_isIrreducible. Base: any commutative ring with a compatible total order; L spanned by the triple; modules Noetherian, torsion-free and irreducible with primitive vectors, matching the statement. No citation is used. Axioms: propext, Classical.choice, Quot.sound."
       }
     ]
   }

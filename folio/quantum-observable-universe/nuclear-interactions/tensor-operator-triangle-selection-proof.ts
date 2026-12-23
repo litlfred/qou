@@ -6,6 +6,6 @@ export default proof({
   title: "Proof of the weight bound for irreducible images of tensor products and of the triangle selection rule",
   uses: ["prop:tensor-operator-triangle-selection"],
   lean: {
-    ref: "qou:LieModule.abs_sub_le_of_isIrreducible",
+    ref: "qou:IsSl2Triple.abs_sub_le_of_tensor",
   },
 });

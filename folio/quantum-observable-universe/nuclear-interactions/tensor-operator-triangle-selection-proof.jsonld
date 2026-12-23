@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tensor-operator-triangle-selection"
   ],
-  "leanRef": "qou:LieModule.abs_sub_le_of_isIrreducible",
+  "leanRef": "qou:IsSl2Triple.abs_sub_le_of_tensor",
   "text": "tensor-operator-triangle-selection-proof.md",
   "provenance": "authored"
 }
