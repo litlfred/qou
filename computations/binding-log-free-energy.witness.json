@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:34:02.165229+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2026-12-22T22:19:13.710336+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "logfree_binding_on_scale_all_atoms",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 2735,
+  "durationMs": 6868,
   "computation": "binding-log-free-energy",
   "scriptFile": "binding_log_free_energy.py",
   "scriptHash": "afd7084a4542",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -35,14 +35,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -69,8 +69,8 @@
         "tr_M_atom": "0.1519683392",
         "B_logfree_MeV": "3.0761756",
         "ratio_logfree": 1.3828204508402435,
-        "B_linear_MeV": "0.11503953",
-        "ratio_linear": 0.0517132414005583
+        "B_linear_MeV": "0.11503955",
+        "ratio_linear": 0.05171325131575062
       },
       {
         "atom": "tritium",
@@ -82,8 +82,8 @@
         "tr_M_atom": "0.02914404236",
         "B_logfree_MeV": "7.1997115",
         "ratio_logfree": 0.8488427781685163,
-        "B_linear_MeV": "0.088347359",
-        "ratio_linear": 0.01041611428256023
+        "B_linear_MeV": "0.088347375",
+        "ratio_linear": 0.010416116279684633
       },
       {
         "atom": "he3",
@@ -95,8 +95,8 @@
         "tr_M_atom": "0.05859625365",
         "B_logfree_MeV": "5.3027839",
         "ratio_logfree": 0.6870634242677215,
-        "B_linear_MeV": "0.10137663",
-        "ratio_linear": 0.013135020692380883
+        "B_linear_MeV": "0.10137665",
+        "ratio_linear": 0.013135023210812386
       },
       {
         "atom": "he4",
@@ -108,8 +108,8 @@
         "tr_M_atom": "0.01123741766",
         "B_logfree_MeV": "9.4263197",
         "ratio_logfree": 0.3331365627481533,
-        "B_linear_MeV": "0.061157008",
-        "ratio_linear": 0.0021613562792157765
+        "B_linear_MeV": "0.061157019",
+        "ratio_linear": 0.002161356693621499
       }
     ],
     "headline": {

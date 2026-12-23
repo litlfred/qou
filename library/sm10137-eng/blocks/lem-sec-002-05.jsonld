@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "Stated in sections/sec-002-3-structure-of-the-paper.md (p. 5-6)",
     "claim_id": "sm10137-eng#lemma:3",
-    "lean_status": "proved-here"
+    "lean_status": "doc-cited-in-lean-unlinked-claim"
   }
 }

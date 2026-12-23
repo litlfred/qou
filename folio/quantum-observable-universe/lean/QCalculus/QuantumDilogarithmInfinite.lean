@@ -25,6 +25,12 @@ and prove the defining functional equation
 `Φ_q(q²x)^{-1} = (1 + q x)·Φ_q(x)^{-1}` coefficient-wise
 ([`qDilogInv_functional`](#QOU.MathlibExt.QuantumDilogarithmInfinite.qDilogInv_functional)).
 
+**Which side is the product.** The solution of `f(q²x) = (1 + qx) f(x)` with `f(0) = 1` is the
+*inverse* `∏ (1 + q^{2n+1} x)⁻¹`, because the product `P(x) = ∏ (1 + q^{2n+1} x)` satisfies
+`P(x) = (1 + qx) P(q²x)`. So `qDilogInv`, which is defined by the recurrence, is `P(x)⁻¹` and not
+`P(x)`, and its coefficients are not the `e_k(q, q³, …)` described above, which are those of `P(x)`.
+Proved in `QCalculus.QExponential`: `qDilogInv_eq_psi` and `coeff_prod_eq`.
+
 TODO upstream: `Mathlib.RingTheory.PowerSeries` — the `q`-Pochhammer /
 `q`-exponential as a `PowerSeries` with its `q`-difference equation.
 -- Ref: [faddeev1994] https://doi.org/10.1007/BF02101594 — Faddeev, the quantum dilogarithm.

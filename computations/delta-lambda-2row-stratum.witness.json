@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:36.946721+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 22,
+  "computedAt": "2026-12-22T22:11:26.169002+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "durationMs": 31,
   "computation": "delta-lambda-2row-stratum",
   "scriptFile": "delta_lambda_2row_stratum_analysis.py",
   "scriptHash": "89841cc9c315",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -15,7 +15,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -23,7 +23,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -37,7 +37,7 @@
     "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181798971311666607799",
     "m_e_MeV": "0.51099895069",
     "m_p_MeV": "938.27208943",
-    "m_n_MeV": "939.5654217899999999999999999999999999999999999999999999999999999999999999999999996234"
+    "m_n_MeV": "939.5654219400000000000000000000000000000000000000000000000000000000000000000000000899"
   },
   "data": {
     "per_atom": {

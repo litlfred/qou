@@ -472,10 +472,17 @@ def main() -> int:
     # layer to declare. `independent` is the producer-declared token for exactly
     # that state -- see computations/audits/q0_anchor_consistency_audit.py
     # (AGENTS.md q0-anchor convention rule 4, "say which pin you used").
-    out = WitnessBuilder.wrap_legacy(
+    wb = WitnessBuilder.wrap_legacy(
         "weierstrass-transitivity-narrowing", witness,
         script_path=__file__, engine="python", start_time=t0,
-    ).save({
+    )
+    # Lines recorded with a literal True are remarks, not tests: leave them out.
+    remarks = {"T1_simplicity_is_max_point_count", "T2_simple_is_one_config_among_several",
+               "T5_failing_members_are_the_most_symmetric", "T8_genus_two_not_settled_here"}
+    for name, ok, _ in checks:
+        if name not in remarks:
+            wb.add_assertion(name, ok, True)
+    out = wb.save({
         "q0Anchor": "independent",
         "q0AnchorReason": (
             "q0-free: the probe is exact integer combinatorics (Weierstrass "

@@ -1,25 +1,79 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-03T16:51:35.159573+00:00",
-  "commitSha": "244c80a65ba9d06c9131bed6d9b857ce2e5d5f8a",
-  "assertions": [],
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T17:35:52.415477+00:00",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "assertions": [
+    {
+      "name": "E0_link_module_eq_full_space_n2",
+      "computed": "-2.010896866707122299752491978091862815889",
+      "expected": "-2.010896866707122299752491978091862815889",
+      "passed": true,
+      "tolerance": "1e-25"
+    },
+    {
+      "name": "E0_link_module_eq_full_space_n3",
+      "computed": "-3.010896866707122299752491978091862815889",
+      "expected": "-3.010896866707122299752491978091862815889",
+      "passed": true,
+      "tolerance": "1e-25"
+    },
+    {
+      "name": "E0_link_module_eq_full_space_n4",
+      "computed": "-4.751547464689672868338014411156542461601",
+      "expected": "-4.751547464689672868338014411156542461601",
+      "passed": true,
+      "tolerance": "1e-25"
+    },
+    {
+      "name": "E0_link_module_eq_full_space_n5",
+      "computed": "-5.876335672575268062863886658426425140254",
+      "expected": "-5.876335672575268062863886658426425140255",
+      "passed": true,
+      "tolerance": "1e-25"
+    },
+    {
+      "name": "E0_link_module_eq_full_space_n6",
+      "computed": "-7.515291229342411959313914656611314328456",
+      "expected": "-7.515291229342411959313914656611314328456",
+      "passed": true,
+      "tolerance": "1e-25"
+    },
+    {
+      "name": "E0_link_module_eq_full_space_n7",
+      "computed": "-8.702291727900724447190810181322751458803",
+      "expected": "-8.702291727900724447190810181322751458802",
+      "passed": true,
+      "tolerance": "1e-25"
+    },
+    {
+      "name": "E0_link_module_eq_full_space_n8",
+      "computed": "-10.28665573255894622372353972485290408366",
+      "expected": "-10.28665573255894622372353972485290408366",
+      "passed": true,
+      "tolerance": "1e-25"
+    }
+  ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 4,
   "computation": "xxz-open-chain-bulk-surface",
   "scriptFile": "xxz_open_chain_bulk_surface_probe.py",
-  "scriptHash": "60eceadda22c",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "27123102f4e4",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "mpmath": "1.4.1",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

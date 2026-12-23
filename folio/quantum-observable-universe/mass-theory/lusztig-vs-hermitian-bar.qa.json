@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "280ced592bf7",
+          "ts": "4d80857da44a",
+          "lean": "45bb630e5649",
+          "lean_statement": "0cdfdb166818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:45.836Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Both maps as defined (sigma_i -> sigma_i^-1) are ring involutions; term corrected, Lean unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:13:45.836Z"
+}

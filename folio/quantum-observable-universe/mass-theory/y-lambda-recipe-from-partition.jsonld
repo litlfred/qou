@@ -33,7 +33,7 @@
     "closed-form",
     "principal-specialization"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.yLambdaRecipe_eq_ocneanuWeight",
+  "leanRef": "qou:QOU.SchurWeyl.MarkovWeights.y_lambda_recipe",
   "text": "y-lambda-recipe-from-partition.md",
   "leanSource": "y-lambda-recipe-from-partition.lean",
   "provenance": "authored"
