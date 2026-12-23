@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-23T12:56:58Z
+updated_at: 2026-12-23T13:57:12Z
 parent: qou-n4r9
 ---
 
@@ -70,3 +70,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 P2 and P5 change folio-assistant-sci and the platform; Q2 waits on P5; Q4 needs the owner (D4). Nothing here can be done from qou alone.
 
 P2, first piece (R5-N4): registerLatexRenderTools moves from folio-assistant-core to folio-assistant-sci adapters/paper/tools/render.ts, byte-identical. folio-assistant-sci #352 (issue #351) open; the core PR that drops the old copy is written and follows it. Owner merge card open. Left in P2: RENDER_TARGETS.paper, the TeX tool entries in audit.ts/qa.ts, build.ts reached by path, a tools/ declaration in sci.
+
+P2 first piece done: folio-assistant-sci #352 and folio-assistant-core #1007 merged (owner card 2026-12-23 13:52Z "Merge both in order").
