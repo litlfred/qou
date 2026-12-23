@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Homological framework analytically bypasses the $k \\geq 12$ matrix-evaluation barrier",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion"
+    "papers/quantum-observable-universe/blocks/conj-homological-shell-condensation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-magic-numbers-from-q",
   "tags": [

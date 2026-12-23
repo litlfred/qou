@@ -1,6 +1,5 @@
-**Conjecture (conditional on [magic numbers as Bring period sub-lattice ranks](../observations/magic-numbers-bring.md),
-[Catalan's $G$ as the universal-residue prefactor of the unified mass formula](../information-theory/gravity-spectral-prefactor.md),
-and [Conjecture (diagrammatic double-magic): LR-fusion rigidity at $Z, N \in \mathfrak{M}$](../observations/diagrammatic-double-magic-lr-fusion.md)).**
+**Conjecture (conditional on [magic numbers as Bring period sub-lattice ranks](../observations/magic-numbers-bring.md)
+and [Catalan's $G$ as the universal-residue prefactor of the unified mass formula](../information-theory/gravity-spectral-prefactor.md)).**
 *For a light :refterm[nucleus]{#stable-nucleus} $^A_Z\mathfrak{X}$ that is doubly magic
 (both $Z \in \mathfrak{M}$ and $N \in \mathfrak{M}$, with
 $\mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}$), the binding energy
