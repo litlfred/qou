@@ -4,6 +4,7 @@ import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Algebra.Star.BigOperators
+import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
@@ -206,5 +207,36 @@ theorem dot_proj_proj_succ {k : ℕ} (hu : ∀ i < k + 1, IsUnit (dot (gs v i) (
   rw [hp, dot_add_left, dot_add_right, dot_add_right, dot_smul_left, dot_smul_left,
     dot_smul_right, dot_smul_right, h0, h0']
   ring
+
+/-- `gs v j` differs from `v j` by a combination of the earlier `v i`. -/
+theorem gs_sub_mem (j : ℕ) : gs v j - v j ∈ Submodule.span A (v '' Set.Iio j) := by
+  induction j using Nat.strong_induction_on with
+  | _ j ih =>
+    rw [gs_eq_proj, proj, sub_sub_cancel_left]
+    refine Submodule.neg_mem _ (Submodule.sum_mem _ fun i hi => Submodule.smul_mem _ _ ?_)
+    have hi := Finset.mem_range.mp hi
+    have hmono : Submodule.span A (v '' Set.Iio i) ≤ Submodule.span A (v '' Set.Iio j) :=
+      Submodule.span_mono (Set.image_mono fun l hl => lt_trans hl hi)
+    have hv : v i ∈ Submodule.span A (v '' Set.Iio j) :=
+      Submodule.subset_span ⟨i, hi, rfl⟩
+    rw [← sub_add_cancel (gs v i) (v i)]
+    exact Submodule.add_mem _ (hmono (ih i hi)) hv
+
+/-- **The squared lengths are units.** Over a ring whose form is definite and whose non-units are
+zero divisors (such as `ℝ^α × ℂ^β`), the squared length of `gs v j` is a unit as soon as no
+nonzero multiple of `v j` is a combination of the earlier `v i`. -/
+theorem isUnit_dot_gs (hpos : ∀ y : n → A, dot y y = 0 → y = 0)
+    (hreg : ∀ e : A, ¬IsUnit e → ∃ f, f ≠ 0 ∧ f * e = 0) {j : ℕ}
+    (hind : ∀ a : A, a • v j ∈ Submodule.span A (v '' Set.Iio j) → a = 0) :
+    IsUnit (dot (gs v j) (gs v j)) := by
+  by_contra h
+  obtain ⟨f, hf, hfe⟩ := hreg _ h
+  have h0 : f • gs v j = 0 := by
+    refine hpos _ ?_
+    rw [dot_smul_left, dot_smul_right, hfe, mul_zero]
+  refine hf (hind f ?_)
+  have : f • v j = -(f • (gs v j - v j)) := by rw [smul_sub, h0]; abel
+  rw [this]
+  exact Submodule.neg_mem _ (Submodule.smul_mem _ _ (gs_sub_mem v j))
 
 end StarDot
