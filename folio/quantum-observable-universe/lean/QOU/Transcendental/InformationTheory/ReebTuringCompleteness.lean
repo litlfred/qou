@@ -24,14 +24,16 @@ noncomputable section
 namespace QOU.InformationTheory
 
 open Nat.Partrec (Code)
-open MathlibExt.ReebSphere MathlibExt.SliceFlow MathlibExt.ReversibleTape MathlibExt.TapeBlocks
+open MathlibExt.ReebSphere MathlibExt.SliceFlow MathlibExt.LipschitzFlow MathlibExt.ReversibleTape
+  MathlibExt.TapeBlocks
 open ManifoldForms ManifoldForms.ManifoldForm
 
 universe u v
 
 /-- **Reeb flows are Turing complete.** The manifold in the first two items is any smooth 3-manifold without
 boundary; σ-compact and Hausdorff are needed for the second item only. The contact forms of the last two are
-on the unit sphere of `ℂ²`. -/
+on the unit sphere of `ℂ²`. In both, every point has exactly one orbit, defined for all times, and orbits that
+start on the sphere stay on it. -/
 theorem reeb_turing_completeness {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ V H}
     [I.Boundaryless] {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -48,6 +50,8 @@ theorem reeb_turing_completeness {V : Type*} [NormedAddCommGroup V] [NormedSpace
       ∃ (α : E → E →L[ℝ] ℝ) (R : E → E) (U : Set E) (place : Conf Γ Λ → E),
         ContDiff ℝ ∞ α ∧ IsContact α ∧ ContDiff ℝ ∞ R ∧ IsReeb α R ∧ IsOpen U ∧
         Function.Injective place ∧ (∀ x, place x ∈ disc) ∧
+        (∀ p, ∃! φ : ℝ → E, φ 0 = p ∧ ∀ t, HasDerivAt φ (R (φ t)) t) ∧
+        (∀ φ : ℝ → E, φ 0 ∈ sphere → (∀ t, HasDerivAt φ (R (φ t)) t) → ∀ t, φ t ∈ sphere) ∧
         (∀ (x : Conf Γ Λ) (φ : ℝ → E), φ 0 = place x → (∀ t, HasDerivAt φ (R (φ t)) t) →
           ∀ x', step T x = some x' → ∃ s, 0 < s ∧ φ s = place x' ∧ ∀ t ∈ Ioo 0 s, φ t ∉ disc) ∧
         ∀ (l : List Γ) (φ : ℝ → E), φ 0 = place (start l) → (∀ t, HasDerivAt φ (R (φ t)) t) →
@@ -64,7 +68,12 @@ theorem reeb_turing_completeness {V : Type*} [NormedAddCommGroup V] [NormedSpace
   refine ⟨fun g μ X f α hg h => ⟨h.isContactForm hV hg, h.reeb_eq hV hg⟩,
     fun _ _ α hα hs => exists_beltrami_of_contact hV hs hα, fun Γ Λ _ _ _ _ T => ?_,
     exists_reeb_reachability_not_computable⟩
-  obtain ⟨α, R, U, place, hα, hc, hR, -, -, hreeb, hU, hinj, hdisc, hret, H, -⟩ := exists_reeb_simulation T
-  exact ⟨α, R, U, place, hα, hc, hR, hreeb, hU, hinj, hdisc, fun x φ h0 hφ => (hret x φ h0 hφ).1, H⟩
+  obtain ⟨α, R, U, place, hα, hc, hR, hRs, hRt, hreeb, hU, hinj, hdisc, hret, H, -⟩ :=
+    exists_reeb_simulation T
+  obtain ⟨C, hC⟩ := exists_lipschitz hR hRs
+  refine ⟨α, R, U, place, hα, hc, hR, hreeb, hU, hinj, hdisc, fun p => ?_,
+    fun φ h0 hφ => mem_sphere_of_tangent hRt hφ h0, fun x φ h0 hφ => (hret x φ h0 hφ).1, H⟩
+  obtain ⟨φ, h0, hφ⟩ := exists_integralCurve hR hRs p
+  exact ⟨φ, ⟨h0, hφ⟩, fun ψ hψ => integralCurve_unique hC hψ.2 hφ (hψ.1.trans h0.symm)⟩
 
 end QOU.InformationTheory
