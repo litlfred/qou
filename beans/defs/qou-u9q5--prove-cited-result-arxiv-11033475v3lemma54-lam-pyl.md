@@ -1,7 +1,7 @@
 ---
 # qou-u9q5
 title: Prove cited result arxiv-1103.3475v3#lemma:5.4 (lam-pylyavskyy2015) in Lean
-status: todo
+status: in-progress
 type: task
 tags:
     - cited-result
@@ -23,3 +23,6 @@ Statement as extracted (may be garbled by PDF extraction): The Lie algebras eb2 
 - [ ] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+## 2026-12-23 claimed
+Thread "Complete the mass theory results, I–P", https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p . First reading: the linked declaration is a definition by data (an isomorphism or a homomorphism) with a complete construction, so the audit reads it as unproved. The work is a theorem that states the result, and the weakest condition on 2.
