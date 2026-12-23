@@ -8,12 +8,11 @@ Bean `qou-x5zq`. The conjecture gives a nucleus the Coulomb energy `(3/5)·Z(Z�
 `4π·R³·√2 = 3·A·d³`. No measured value appears. `p` stands for `π` and `s` for `√2`; only the bounds
 that are used are assumed.
 
-* `carrier_empty`: the Lean class `UniformSphereFccCharge` has no instance over any integral domain of
-  characteristic zero, because its law is also asked at `A = 0`, where the radius is zero. So the
-  results stated from it were vacuous. The paper's statement is about nuclei, `A ≥ 1`.
-* `repaired_inhabited`: with the law asked for `A ≥ 1` only, the premises can always be met by
-  defining the energy by the law. So the repaired list of premises makes no claim about the model's
-  own Coulomb energy; that energy has to be a parameter.
+* `no_law_at_zero`: over an integral domain of characteristic zero no radius and energy satisfy the
+  two laws of `UniformSphereFccCharge` at `A = 0`, where the radius is zero. So the class asks them for
+  `A ≥ 1`.
+* `exists_energy`: some energy always satisfies the class, namely the one defined by the law. So the
+  class says something only about a given energy, and the energy is its parameter.
 * `sphere_gt_sites`: for `2 ≤ Z` and `A ≤ 10` the sphere energy is strictly larger than the energy of
   **any** placement of `Z` charges on sites at least `d` apart, for every pair potential that is at most
   the point value `1/r`. So the uniform sphere is not the energy of charge on packed sites there.
@@ -31,31 +30,24 @@ open Finset QOU.Nuclear.NuclearBindingConjectures
 
 section Carrier
 
-/-- **The class has no instance** over an integral domain of characteristic zero. -/
-theorem carrier_empty (K : Type*) [CommRing K] [IsDomain K] [CharZero K] :
-    IsEmpty (UniformSphereFccCharge K) := by
-  refine ⟨fun h => ?_⟩
-  have h0 : h.R 0 = 0 := by
-    have := h.radius_cube 0
-    rw [Nat.cast_zero, mul_zero] at this
-    exact pow_eq_zero_iff (three_ne_zero) |>.mp this
-  have h1 := h.coulomb_eq 2 0
+/-- **The laws have no solution at `A = 0`** over an integral domain of characteristic zero. -/
+theorem no_law_at_zero {K : Type*} [CommRing K] [IsDomain K] [CharZero K] (r0 : K) (R : ℕ → K)
+    (E : ℕ → ℕ → K) (hR : R 0 ^ 3 = r0 ^ 3 * ((0 : ℕ) : K)) :
+    ¬ ∀ Z : ℕ, 5 * (E Z 0 * R 0) = 3 * ((Z : K) * ((Z : K) - 1)) := by
+  intro h
+  have h0 : R 0 = 0 := by
+    rw [Nat.cast_zero, mul_zero] at hR
+    exact (pow_eq_zero_iff three_ne_zero).mp hR
+  have h1 := h 2
   rw [h0] at h1
   norm_num at h1
 
-/-- The premises of the conjecture, with every quantity a parameter and the laws asked for `A ≥ 1`. -/
-structure SphereLaw {K : Type*} [CommRing K] (κ ℓ r0 s : K) (R : ℕ → K) (E : ℕ → ℕ → K) : Prop where
-  sqrt2_sq : s * s = 2
-  fcc_cell : κ * r0 ^ 3 * s = ℓ ^ 3
-  radius_cube : ∀ A : ℕ, 1 ≤ A → R A ^ 3 = r0 ^ 3 * A
-  coulomb_eq : ∀ Z A : ℕ, 1 ≤ A → 5 * (E Z A * R A) = 3 * ((Z : K) * ((Z : K) - 1))
-
 /-- Wherever the cell radius, the cube roots and the inverses `u A` of `5·r0·A^{1/3}` exist, some energy
-satisfies the repaired premises. -/
-theorem repaired_inhabited {K : Type*} [CommRing K] (κ ℓ r0 s : K) (root u : ℕ → K)
+satisfies the class. -/
+theorem exists_energy {K : Type*} [CommRing K] (κ ℓ r0 s : K) (root u : ℕ → K)
     (hs : s * s = 2) (hcell : κ * r0 ^ 3 * s = ℓ ^ 3) (hroot : ∀ A : ℕ, root A ^ 3 = A)
     (hu : ∀ A : ℕ, 1 ≤ A → 5 * (r0 * root A) * u A = 1) :
-    ∃ E : ℕ → ℕ → K, SphereLaw κ ℓ r0 s (fun A => r0 * root A) E := by
+    ∃ E : ℕ → ℕ → K, UniformSphereFccCharge K κ ℓ r0 s (fun A => r0 * root A) E := by
   refine ⟨fun Z A => 3 * ((Z : K) * (Z - 1)) * u A, hs, hcell, ?_, ?_⟩
   · intro A _
     rw [mul_pow, hroot]
