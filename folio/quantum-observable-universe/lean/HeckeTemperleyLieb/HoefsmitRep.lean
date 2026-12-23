@@ -319,7 +319,7 @@ theorem S1_ne_scalar {R : Type*} [CommRing R] [Nontrivial R] (q qi s : R) :
     S1 q qi ≠ s • (1 : Matrix (Fin 2) (Fin 2) R) := by
   intro h
   have h01 := congrFun (congrFun h 0) 1
-  simp [S1, Matrix.smul_apply] at h01
+  simp [S1] at h01
 
 /-! ## The shape `λ = (2,2)`, `d_λ = 2` seminormal representation over `R` (sorry-free)
 
