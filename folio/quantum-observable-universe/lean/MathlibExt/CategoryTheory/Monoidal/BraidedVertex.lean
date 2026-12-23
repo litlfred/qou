@@ -1,5 +1,6 @@
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import Mathlib.CategoryTheory.Monoidal.Linear
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-!
@@ -50,6 +51,8 @@ def insertCup (z : Z ⟶ M ⊗ M) (N : 𝟙_ C ⟶ J ⊗ J) (P : M ⊗ J ⟶ I) 
   z ≫ M ◁ (λ_ M).inv ≫ M ◁ N ▷ M ≫ M ◁ (α_ J J M).hom ≫ (α_ M J (J ⊗ M)).inv ≫
     (P ⊗ₘ ((β_ J M).hom ≫ P))
 
+section Linear
+
 variable {K : Type*} [CommRing K] [Preadditive C] [Linear K C] [MonoidalPreadditive C]
   [MonoidalLinear K C]
 
@@ -96,5 +99,205 @@ theorem insertCup_braiding {z : Z ⟶ M ⊗ M} {N : 𝟙_ C ⟶ J ⊗ J} {P : M 
         simp only [Linear.smul_comp, smul_smul, mul_comm r s]
         congr 2
         monoidal
+
+end Linear
+
+/-! ### Closing the inserted cup again -/
+
+section Close
+
+variable {V V' W : C} [ExactPairing J J]
+
+/-- Split off the two middle strands and close them. -/
+def closeCup (ι : W ⟶ V ⊗ J) (y : Z ⟶ W ⊗ W) : Z ⟶ V ⊗ V :=
+  y ≫ (ι ⊗ₘ (ι ≫ (β_ J V).inv)) ⊗≫ V ◁ ε_ J J ▷ V ⊗≫ 𝟙 _
+
+/-- The two halves of the idempotent of the cup: the cap half. -/
+def capHalf (ι : V ⟶ V' ⊗ J) : V ⊗ J ⟶ V' := ι ▷ J ⊗≫ V' ◁ ε_ J J ⊗≫ 𝟙 _
+
+/-- The cup half. -/
+def cupHalf (P : V' ⊗ J ⟶ V) : V' ⟶ V ⊗ J := 𝟙 _ ⊗≫ V' ◁ η_ J J ⊗≫ P ▷ J
+
+/-- The mirror of the cap half. -/
+def capHalf' (ι : V ⟶ V' ⊗ J) : J ⊗ V ⟶ V' :=
+  J ◁ (ι ≫ (β_ J V').inv) ⊗≫ ε_ J J ▷ V' ⊗≫ 𝟙 _
+
+/-- The mirror of the cup half. -/
+def cupHalf' (P : V' ⊗ J ⟶ V) : V' ⟶ J ⊗ V :=
+  𝟙 _ ⊗≫ η_ J J ▷ V' ⊗≫ J ◁ ((β_ J V').hom ≫ P)
+
+omit [BraidedCategory C] in
+theorem cup_capHalf (ι : V ⟶ V' ⊗ J) :
+    V ◁ η_ J J ⊗≫ capHalf ι ▷ J = 𝟙 _ ⊗≫ ι := by
+  unfold capHalf
+  calc _ = 𝟙 _ ⊗≫ (V ◁ η_ J J ≫ ι ▷ (J ⊗ J)) ⊗≫ V' ◁ ε_ J J ▷ J ⊗≫ 𝟙 _ := by monoidal
+    _ = 𝟙 _ ⊗≫ ι ⊗≫ V' ◁ (J ◁ η_ J J ⊗≫ ε_ J J ▷ J) ⊗≫ 𝟙 _ := by
+        rw [whisker_exchange]; monoidal
+    _ = _ := by rw [ExactPairing.coevaluation_evaluation'']; monoidal
+
+theorem cup_capHalf' (ι : V ⟶ V' ⊗ J) :
+    η_ J J ▷ V ⊗≫ J ◁ capHalf' ι = 𝟙 _ ⊗≫ (ι ≫ (β_ J V').inv) := by
+  unfold capHalf'
+  generalize ι ≫ (β_ J V').inv = ι'
+  calc _ = 𝟙 _ ⊗≫ (η_ J J ▷ V ≫ (J ⊗ J) ◁ ι') ⊗≫ J ◁ ε_ J J ▷ V' ⊗≫ 𝟙 _ := by monoidal
+    _ = 𝟙 _ ⊗≫ ι' ⊗≫ (η_ J J ▷ J ⊗≫ J ◁ ε_ J J) ▷ V' ⊗≫ 𝟙 _ := by
+        rw [← whisker_exchange]; monoidal
+    _ = _ := by rw [ExactPairing.evaluation_coevaluation'']; monoidal
+
+omit [BraidedCategory C] in
+theorem cupHalf_cap (P : V' ⊗ J ⟶ V) :
+    cupHalf P ▷ J ⊗≫ V ◁ ε_ J J = P ⊗≫ 𝟙 _ := by
+  unfold cupHalf
+  calc _ = 𝟙 _ ⊗≫ V' ◁ η_ J J ▷ J ⊗≫ (P ▷ (J ⊗ J) ≫ V ◁ ε_ J J) ⊗≫ 𝟙 _ := by monoidal
+    _ = 𝟙 _ ⊗≫ V' ◁ (η_ J J ▷ J ⊗≫ J ◁ ε_ J J) ⊗≫ P ⊗≫ 𝟙 _ := by
+        rw [← whisker_exchange]; monoidal
+    _ = _ := by rw [ExactPairing.evaluation_coevaluation'']; monoidal
+
+theorem cupHalf_cap' (P : V' ⊗ J ⟶ V) :
+    J ◁ cupHalf' P ⊗≫ ε_ J J ▷ V = ((β_ J V').hom ≫ P) ⊗≫ 𝟙 _ := by
+  unfold cupHalf'
+  generalize (β_ J V').hom ≫ P = P'
+  calc _ = 𝟙 _ ⊗≫ J ◁ η_ J J ▷ V' ⊗≫ ((J ⊗ J) ◁ P' ≫ ε_ J J ▷ V) ⊗≫ 𝟙 _ := by monoidal
+    _ = 𝟙 _ ⊗≫ (J ◁ η_ J J ⊗≫ ε_ J J ▷ J) ▷ V' ⊗≫ P' ⊗≫ 𝟙 _ := by
+        rw [whisker_exchange]; monoidal
+    _ = _ := by rw [ExactPairing.coevaluation_evaluation'']; monoidal
+
+/-- Insert the cup, apply `f` and `g` to the two halves, and close the cup. -/
+def between (z : Z ⟶ V ⊗ V) (f : V ⊗ J ⟶ V ⊗ J) (g : J ⊗ V ⟶ J ⊗ V) : Z ⟶ V ⊗ V :=
+  z ⊗≫ V ◁ η_ J J ▷ V ⊗≫ (f ⊗ₘ g) ⊗≫ V ◁ ε_ J J ▷ V ⊗≫ 𝟙 _
+
+omit [BraidedCategory C] in
+theorem between_left (z : Z ⟶ V ⊗ V) (ι : V ⟶ V' ⊗ J) (P : V' ⊗ J ⟶ V) (hι : ι ≫ P = 𝟙 V) :
+    between z (capHalf ι ≫ cupHalf P) (𝟙 _) = z := by
+  unfold between
+  calc _ = z ⊗≫ (V ◁ η_ J J ⊗≫ capHalf ι ▷ J) ▷ V ⊗≫
+        (cupHalf P ▷ J ⊗≫ V ◁ ε_ J J) ▷ V ⊗≫ 𝟙 _ := by rw [tensorHom_id]; monoidal
+    _ = z ≫ (ι ≫ P) ▷ V := by rw [cup_capHalf, cupHalf_cap]; monoidal
+    _ = _ := by rw [hι]; simp
+
+theorem between_right (z : Z ⟶ V ⊗ V) (ι : V ⟶ V' ⊗ J) (P : V' ⊗ J ⟶ V) (hι : ι ≫ P = 𝟙 V) :
+    between z (𝟙 _) (capHalf' ι ≫ cupHalf' P) = z := by
+  unfold between
+  calc _ = z ⊗≫ V ◁ (η_ J J ▷ V ⊗≫ J ◁ capHalf' ι) ⊗≫
+        V ◁ (J ◁ cupHalf' P ⊗≫ ε_ J J ▷ V) ⊗≫ 𝟙 _ := by rw [id_tensorHom]; monoidal
+    _ = z ≫ V ◁ (ι ≫ (β_ J V').inv ≫ (β_ J V').hom ≫ P) := by
+        rw [cup_capHalf', cupHalf_cap']; monoidal
+    _ = _ := by rw [Iso.inv_hom_id_assoc, hι]; simp
+
+theorem between_both (z : Z ⟶ V ⊗ V) (ι : V ⟶ V' ⊗ J) (P : V' ⊗ J ⟶ V) :
+    between z (capHalf ι ≫ cupHalf P) (capHalf' ι ≫ cupHalf' P) =
+      insertCup (closeCup ι z) (η_ J J) P := by
+  have h1 : V ◁ η_ J J ▷ V ⊗≫ (capHalf ι ⊗ₘ capHalf' ι) =
+      𝟙 _ ⊗≫ (ι ⊗ₘ (ι ≫ (β_ J V').inv)) ⊗≫ V' ◁ ε_ J J ▷ V' ⊗≫ 𝟙 _ := by
+    calc _ = 𝟙 _ ⊗≫ (V ◁ η_ J J ⊗≫ capHalf ι ▷ J) ▷ V ⊗≫ V' ◁ capHalf' ι := by
+          rw [tensorHom_def]; monoidal
+      _ = _ := by rw [cup_capHalf, capHalf', tensorHom_def]; monoidal
+  have h2 : (cupHalf P ⊗ₘ cupHalf' P) ⊗≫ V ◁ ε_ J J ▷ V =
+      𝟙 _ ⊗≫ V' ◁ η_ J J ▷ V' ⊗≫ (P ⊗ₘ ((β_ J V').hom ≫ P)) ⊗≫ 𝟙 _ := by
+    calc _ = V' ◁ cupHalf' P ⊗≫ (cupHalf P ▷ J ⊗≫ V ◁ ε_ J J) ▷ V ⊗≫ 𝟙 _ := by
+          rw [tensorHom_def']; monoidal
+      _ = _ := by rw [cupHalf_cap, cupHalf', tensorHom_def']; monoidal
+  unfold between
+  rw [← tensorHom_comp_tensorHom]
+  calc _ = z ⊗≫ (V ◁ η_ J J ▷ V ⊗≫ (capHalf ι ⊗ₘ capHalf' ι)) ≫
+        ((cupHalf P ⊗ₘ cupHalf' P) ⊗≫ V ◁ ε_ J J ▷ V) ⊗≫ 𝟙 _ := by monoidal
+    _ = _ := by rw [h1, h2, insertCup, closeCup]; monoidal
+
+variable {K : Type*} [CommRing K] [Preadditive C] [Linear K C] [MonoidalPreadditive C]
+  [MonoidalLinear K C]
+
+/-- Under the braiding the cap half goes to its mirror, up to the eigenvalue of the cap. -/
+theorem braiding_capHalf (ι : V ⟶ V' ⊗ J) {r : K} (hE : (β_ J J).hom ≫ ε_ J J = r • ε_ J J) :
+    (β_ J V).hom ≫ capHalf ι = r • capHalf' ι := by
+  obtain ⟨ι', rfl⟩ : ∃ ι', ι = ι' ≫ (β_ J V').hom := ⟨ι ≫ (β_ J V').inv, by simp⟩
+  have h : (β_ (J ⊗ J) V').hom ≫ V' ◁ ε_ J J = ε_ J J ▷ V' ≫ (β_ (𝟙_ C) V').hom :=
+    (braiding_naturality_left _ _).symm
+  rw [braiding_tensorUnit_left] at h
+  unfold capHalf capHalf'
+  calc _ = ((β_ J V).hom ≫ (ι' ≫ (β_ J V').hom) ▷ J) ⊗≫ V' ◁ ε_ J J ⊗≫ 𝟙 _ := by monoidal
+    _ = J ◁ (ι' ≫ (β_ J V').hom) ⊗≫ (β_ J V').hom ▷ J ⊗≫ V' ◁ ((β_ J J).hom ≫ ε_ J J) ⊗≫
+          𝟙 _ := by
+        rw [← braiding_naturality_right, braiding_tensor_right_hom]; monoidal
+    _ = r • (J ◁ (ι' ≫ (β_ J V').hom) ⊗≫ (β_ J V').hom ▷ J ⊗≫ V' ◁ ε_ J J ⊗≫ 𝟙 _) := by
+        rw [hE]
+        simp only [monoidalComp, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp,
+          Linear.comp_smul]
+    _ = r • (J ◁ ι' ⊗≫ ((β_ (J ⊗ J) V').hom ≫ V' ◁ ε_ J J) ⊗≫ 𝟙 _) := by
+        rw [braiding_tensor_left_hom]; congr 1; monoidal
+    _ = _ := by rw [h, Category.assoc, Iso.hom_inv_id, Category.comp_id]; congr 1; monoidal
+
+/-- Under the inverse braiding the cup half goes to its mirror. -/
+theorem cupHalf_braiding (P : V' ⊗ J ⟶ V) {r : K} (hN : η_ J J ≫ (β_ J J).hom = r • η_ J J) :
+    cupHalf' P ≫ (β_ J V).hom = r • cupHalf P := by
+  have h : η_ J J ▷ V' ≫ (β_ (J ⊗ J) V').hom = (β_ (𝟙_ C) V').hom ≫ V' ◁ η_ J J :=
+    braiding_naturality_left _ _
+  rw [braiding_tensorUnit_left] at h
+  unfold cupHalf cupHalf'
+  calc _ = 𝟙 _ ⊗≫ η_ J J ▷ V' ⊗≫ J ◁ (β_ J V').hom ⊗≫ (J ◁ P ≫ (β_ J V).hom) := by monoidal
+    _ = 𝟙 _ ⊗≫ (η_ J J ▷ V' ≫ (β_ (J ⊗ J) V').hom) ⊗≫ V' ◁ (β_ J J).hom ⊗≫ P ▷ J := by
+        rw [braiding_naturality_right, braiding_tensor_right_hom, braiding_tensor_left_hom]
+        monoidal
+    _ = 𝟙 _ ⊗≫ V' ◁ (η_ J J ≫ (β_ J J).hom) ⊗≫ P ▷ J := by rw [h]; monoidal
+    _ = _ := by
+        rw [hN]
+        simp only [monoidalComp, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp,
+          Linear.comp_smul]
+
+omit [BraidedCategory C] in
+theorem between_sub (z : Z ⟶ V ⊗ V) (f : V ⊗ J ⟶ V ⊗ J) (g : J ⊗ V ⟶ J ⊗ V) (a : K) :
+    between z (𝟙 (V ⊗ J) - a • f) (𝟙 (J ⊗ V) - a • g) =
+      between z (𝟙 (V ⊗ J)) (𝟙 (J ⊗ V)) - a • between z f (𝟙 (J ⊗ V)) -
+        a • between z (𝟙 (V ⊗ J)) g + a ^ 2 • between z f g := by
+  unfold between
+  simp only [sub_eq_add_neg, ← neg_smul, monoidalComp, tensorHom_def,
+    MonoidalPreadditive.whiskerLeft_add, MonoidalPreadditive.add_whiskerRight,
+    Preadditive.comp_add, Preadditive.add_comp, MonoidalLinear.whiskerLeft_smul,
+    MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul, smul_add, smul_smul,
+    pow_two, neg_mul_neg]
+  abel
+
+omit [BraidedCategory C] in
+theorem between_one_one (z : Z ⟶ V ⊗ V) {δ : K} (hδ : η_ J J ≫ ε_ J J = δ • 𝟙 (𝟙_ C)) :
+    between z (𝟙 (V ⊗ J)) (𝟙 (J ⊗ V)) = δ • z := by
+  unfold between
+  calc _ = z ⊗≫ V ◁ (η_ J J ≫ ε_ J J) ▷ V ⊗≫ 𝟙 _ := by
+        rw [id_tensorHom_id]; monoidal
+    _ = _ := by
+        rw [hδ]
+        simp only [monoidalComp, MonoidalLinear.whiskerLeft_smul, MonoidalLinear.smul_whiskerRight,
+          Linear.smul_comp, Linear.comp_smul]
+        congr 1
+        monoidal
+
+/-- **Closing the inserted cup.** If `V'`, `V`, `W` are three consecutive objects of the tower,
+the idempotent of `W` in `V ⊗ J` being `1 - a • e`, then closing the cup that was inserted in `z`
+gives `(δ - 2 a) z` and `a ^ 2` times the vertex that is obtained one step lower. -/
+theorem closeCup_insertCup (z : Z ⟶ V ⊗ V) (ι : V ⟶ V' ⊗ J) (P : V' ⊗ J ⟶ V)
+    (hι : ι ≫ P = 𝟙 V) (ι₁ : W ⟶ V ⊗ J) (P₁ : V ⊗ J ⟶ W) {a δ r : K}
+    (h : P₁ ≫ ι₁ = 𝟙 _ - a • (capHalf ι ≫ cupHalf P))
+    (hδ : η_ J J ≫ ε_ J J = δ • 𝟙 (𝟙_ C)) (hE : (β_ J J).hom ≫ ε_ J J = r • ε_ J J)
+    (hN : η_ J J ≫ (β_ J J).hom = r • η_ J J) :
+    closeCup ι₁ (insertCup z (η_ J J) P₁) =
+      (δ - 2 * a) • z + a ^ 2 • insertCup (closeCup ι z) (η_ J J) P := by
+  have h' : ((β_ J V).hom ≫ P₁) ≫ ι₁ ≫ (β_ J V).inv =
+      𝟙 _ - a • (capHalf' ι ≫ cupHalf' P) := by
+    have h3 : r • (cupHalf P ≫ (β_ J V).inv) = cupHalf' P := by
+      rw [← Linear.smul_comp, ← cupHalf_braiding P hN]; simp
+    calc _ = (β_ J V).hom ≫ (P₁ ≫ ι₁) ≫ (β_ J V).inv := by simp
+      _ = 𝟙 _ - a • (((β_ J V).hom ≫ capHalf ι) ≫ cupHalf P ≫ (β_ J V).inv) := by
+          rw [h]
+          simp only [Preadditive.sub_comp, Preadditive.comp_sub, Linear.smul_comp,
+            Linear.comp_smul, Category.id_comp, Iso.hom_inv_id, Category.assoc]
+      _ = _ := by rw [braiding_capHalf ι hE, Linear.smul_comp, ← Linear.comp_smul, h3]
+  have h1 : closeCup ι₁ (insertCup z (η_ J J) P₁) =
+      between z (P₁ ≫ ι₁) (((β_ J V).hom ≫ P₁) ≫ ι₁ ≫ (β_ J V).inv) := by
+    unfold closeCup insertCup between
+    rw [← tensorHom_comp_tensorHom]
+    monoidal
+  rw [h1, h, h', between_sub, between_one_one z hδ, between_left z ι P hι, between_right z ι P hι,
+    between_both, sub_smul, two_mul, add_smul]
+  abel
+
+end Close
 
 end CategoryTheory.BraidedVertex
