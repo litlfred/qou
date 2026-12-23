@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge",
-    "path": "folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/type-b-muon-equipartition-discharge",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/type-b-muon-equipartition-discharge"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

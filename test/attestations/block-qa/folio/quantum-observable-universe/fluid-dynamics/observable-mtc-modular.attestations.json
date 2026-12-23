@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/observable-mtc-modular",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/observable-mtc-modular"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8b30841b0fa6",
+          "ts": "71b6a3283296",
+          "lean": "1b4258083d31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T06:54:18.000Z",
+        "reviewed_sha": "054fdf6e0e3494d3c92ae763033561f1d9968c45",
+        "evidence": "Read statement, narrative proof, TLGluedModular.lean, TLGluedModularRoot.lean, TLGluedSMatrix.lean, RibbonModular.lean and RibbonPartialTrace.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. k = N - 2, q = -A^2 of order 2N. Item 1: simple, hom_eq_zero. Item 2: nonempty_dual, dimR_obj. Item 3: id_mem_factoring_all. Item 4: sR_obj, sum_S; [n] in A^2 = -q is (-1)^(n-1) [n]_q, which turns (-1)^(ij) into (-1)^(i+j), and (A^2 - A^-2)^2 = (q - q^-1)^2. Item 5: braiding_sq_ne, k >= 1. Commutative rings: isModularFamily; the Markov trace it takes exists over every commutative ring (aetherMarkovTower) and over a field (spinMarkovTower), so the hypotheses are satisfiable; exists_isModularCategory gives an example for every N >= 3. The paragraphs of the proof follow the Lean modules: objects, domination, one circle from the twists, all circles by the recursion, S squared, sliding, duals."
+      }
+    ]
+  }
+}

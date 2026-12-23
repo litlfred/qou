@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/gluing-equations-do-not-detect-hyperbolicity",
-    "path": "folio/quantum-observable-universe/mass-theory/gluing-equations-do-not-detect-hyperbolicity"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/gluing-equations-do-not-detect-hyperbolicity",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/gluing-equations-do-not-detect-hyperbolicity"
   },
   "criteria": {
     "trap-negation-contrast": [
