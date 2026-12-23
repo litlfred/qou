@@ -1562,6 +1562,8 @@ import QOU.Core.OddPowerStep
 import QOU.Core.OhtsukiKappaDependence
 import QOU.Core.OneHandedVertexRate
 import QOU.Core.ModularSlotWeight
+import QOU.Core.OctahedralEdges
+import QOU.Core.OctahedralGluing
 import QOU.Core.OntologicalTranscriptionAndCountingTower
 import QOU.Core.OpenProblemChecks
 import QOU.Core.OpenProblemQSeries
