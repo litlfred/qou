@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.Basic
+import BraidKnotOctonion.Topology.PL.GenBraid.Basic
 import BraidKnotOctonion.Topology.PL.CornerPolygon
 
 set_option autoImplicit false
@@ -70,7 +70,6 @@ lemma pow_period (σ : Equiv.Perm (Fin n)) (r : Fin n) : (σ ^ period σ r) r = 
   rw [Equiv.Perm.iterate_eq_pow] at this
   exact this
 
-open Classical in
 /-- Cycle representatives: the least element of each cycle of `σ`. -/
 noncomputable def reps (σ : Equiv.Perm (Fin n)) : Finset (Fin n) :=
   Finset.univ.filter fun r => ∀ s, σ.SameCycle r s → r ≤ s

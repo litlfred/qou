@@ -2,9 +2,9 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.WordBridge
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.Slab
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.Subdivide
+import BraidKnotOctonion.Topology.PL.GenBraid.WordBridge
+import QOU.BraidsAndKnots.GenBraid.Slab
+import QOU.BraidsAndKnots.GenBraid.Subdivide
 
 set_option autoImplicit false
 

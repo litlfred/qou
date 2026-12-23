@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.Closure
+import BraidKnotOctonion.Topology.PL.GenBraid.Closure
 import BraidKnotOctonion.PLListPolygon
 
 set_option autoImplicit false

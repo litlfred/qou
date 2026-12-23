@@ -2,8 +2,8 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.MoveStates
-import QOU.Transcendental.BraidKnotOctonion.GenBraid.WordSlab
+import QOU.BraidsAndKnots.GenBraid.MoveStates
+import QOU.BraidsAndKnots.GenBraid.WordSlab
 
 set_option autoImplicit false
 
