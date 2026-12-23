@@ -652,10 +652,10 @@
    "pr": "#11573",
    "reason": "Gauss and Jacobi sums over a finite field: Mathlib's gaussSum and jacobiSum take a multiplicative character of a finite field F (the field structure supplies F^× as a cyclic group and the character orthogonality), so the binder is the hypothesis of the Mathlib API, not a division in this file."
   },
-  "MathlibExt/HasseDavenportTwo.lean": {
+  "MathlibExt/HasseDavenportNorm.lean": {
    "field-class": 1,
-   "pr": "#11573",
-   "reason": "Hasse-Davenport for a character of order two over a finite field: Mathlib's gaussSum, jacobiSum and quadraticChar take a finite field F (cyclic F^×, the square-root count and the substitution x = (1+y)/2 need 2 invertible in F). The coefficient ring R stays a commutative domain."
+   "pr": "qou-hdp1 slice C (Hasse-Davenport absolute values)",
+   "reason": "Only exists_pow_eq_one_of_lhs_eq_mul_rhs keeps [Field K] [NumberField K]: it is Kronecker's theorem (NumberField.Embeddings.pow_eq_one_of_norm_eq_one), which needs every conjugate of R, and the conjugates are the images under the embeddings K -> C only for a finite extension of Q. The finite field F is a finite integral domain (field structure derived), and every other value ring is a commutative domain."
   },
   "MathlibExt/KZHolonomy/AlgebraicCurvatureAndBraidPerm.lean": {
    "field-class": 1,
@@ -677,6 +677,11 @@
    "field-class": 1,
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
    "reason": "Hand-reviewed 2026-12-11: the distribution relation sums ζ^a/(1 − ζ^a) over a primitive N-th root ζ in K, and twistLi uses the power-series inverse (1 − z·e^{−h})⁻¹; over a commutative ring 1 − ζ^a need not be a unit (in ℤ[ζ_p], 1 − ζ generates the prime over p), so these statements need a field (char 0 for the e^{−h} and Bernoulli coefficients). Its four field_simp calls were replaced by unit certificates."
+  },
+  "MathlibExt/NormBound.lean": {
+   "field-class": 1,
+   "pr": "qou-hdp1 (Jakubec route, norm step)",
+   "reason": "The statement is about a number field K and its norm N_{K/Q}, whose product over the embeddings into C (Algebra.norm_eq_prod_embeddings) needs a separable field extension; there is no ring version of the conjugate product."
   },
   "MathlibExt/QuantumClassification.lean": {
    "field-class": 1,
@@ -997,11 +1002,6 @@
    "field-class": 8,
    "pr": "#11549",
    "reason": "bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity are a GL₂ normal form over an ordered field: they divide by arbitrary nonzero entries (α, Δ, b − c, q + 1, det E) and build an explicit inverse; a ring version would need every pivot a unit. The rest of the file is already CommRing."
-  },
-  "QOU/Core/HasseDavenportProduct.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: F is the finite field of the Gauss sums (MulChar F C, AddChar F C, Fintype F); Hasse-Davenport is a statement about finite fields. The four binders are folded into one section variable."
   },
   "QOU/Core/HeckeBlockBondCubicY2111.lean": {
    "field-class": 1,
