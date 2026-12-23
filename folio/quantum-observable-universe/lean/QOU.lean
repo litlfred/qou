@@ -5274,6 +5274,7 @@ import QOU.Transcendental.MassTheory.KohnoThm128.StdEltAnalytic
 import QOU.Transcendental.MassTheory.KohnoThm128.ConjugatorAnalytic
 import QOU.Transcendental.MassTheory.KohnoThm128.ConjugatorZero
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAAll
+import QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAFull
 import QOU.Transcendental.MassTheory.KZPullbackGeneratorsKZ
 import QOU.Transcendental.MassTheory.KZUnitModulusPrune
 import QOU.Transcendental.MassTheory.KappaWritheAsymptote
