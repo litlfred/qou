@@ -2,7 +2,7 @@
 # qou-tnz8
 $schema: bean/1.0.0
 title: 'Dilog / polylog / Clausen family'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T22:34:07Z
+updated_at: 2026-12-23T00:05:55Z
 parent: qou-tnz0
 ---
 
@@ -26,3 +26,6 @@ Slice 1 done locally (commit 8f82dcbeb1, patch in /mnt/project-files/milestone-d
 
 ## 2026-12-22T22:34:07Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Slices 1-2 in draft PR #17722 (issue #17721, branch claude/tnz8-dilog-strangler-1797978019, head 9f24a9693c): debt 2054 -> 2012. Next slices: ComplexDilogarithm coeff lemmas, DilogarithmArchimedeanLimit (mixed chain), BlochWignerSymmetry (existing chain, many importers). ClausenPiThird is in Bridges (not in the per-theorem baseline), skip.
+
+## 2026-12-23T00:05:55Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+PR #17722 merged 2026-12-22 23:52Z (slices 1-2, debt 2054 -> 2012). Remaining slices free for the next claimant; see earlier note for candidates.
