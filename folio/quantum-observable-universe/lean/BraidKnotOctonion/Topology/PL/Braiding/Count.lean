@@ -4,7 +4,6 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Braided
 import BraidKnotOctonion.PLVertexSlide
-import QOU.Core.PL.LinkPositions
 
 set_option autoImplicit false
 
@@ -30,8 +29,7 @@ count changes under the moves the argument uses.
 * `PolygonalLink.carrier_deltaMove_subset` — after a Δ-move the link lies in the old link and the
   two new edges.
 * `PolygonalLink.isBraided_of_badCount_eq_zero` — a link with no such edge is braided.
-* `Shape.badCount_link_le` — moving the vertices so that every positive turn stays positive does
-  not raise the count.
+* `Polygon.rotateBy_v_val` — the vertices of the polygon re-indexed by `r`.
 
 Ring arithmetic and the order only. No `sorry`, no axiom, no empirical input.
 -/
@@ -63,6 +61,50 @@ theorem badCount_rotateBy (P : Polygon 𝕜 (Fin 3 → 𝕜)) (r : ℕ) :
   induction r with
   | zero => rfl
   | succ r ih => rw [rotateBy, badCount_rotate, ih]
+
+section rotate
+
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
+
+lemma rotateBy_n' (P : Polygon 𝕜 E) (r : ℕ) : (P.rotateBy r).n = P.n := by
+  induction r with
+  | zero => rfl
+  | succ r ih => exact ih
+
+/-- **The vertices after re-indexing by `r`**: vertex `j` is the old vertex `j + r`, mod the
+number of vertices. -/
+lemma rotateBy_v_val (P : Polygon 𝕜 E) (r : ℕ) (j : Fin ((P.rotateBy r).n + 1)) :
+    (P.rotateBy r).v j = P.v ⟨(j.val + r) % (P.n + 1), Nat.mod_lt _ (Nat.succ_pos _)⟩ := by
+  induction r with
+  | zero =>
+    show P.v j = _
+    congr 1
+    ext
+    simp only [Nat.add_zero]
+    exact (Nat.mod_eq_of_lt j.isLt).symm
+  | succ r ih =>
+    show (P.rotateBy r).v (finRotate _ j) = _
+    rw [ih]
+    congr 1
+    ext
+    simp only
+    have hn : (P.rotateBy r).n = P.n := rotateBy_n' P r
+    have hj : (finRotate ((P.rotateBy r).n + 1) j).val = (j.val + 1) % (P.n + 1) := by
+      rw [finRotate_succ_apply, Fin.val_add_one]
+      split_ifs with h
+      · have : j.val = (P.rotateBy r).n := by rw [h]; rfl
+        rw [this, hn, Nat.mod_self]
+      · have hlt : j.val + 1 < P.n + 1 := by
+          have h1 := j.isLt
+          have hne : j.val ≠ (P.rotateBy r).n := fun e => h (Fin.ext (by rw [Fin.val_last]; exact e))
+          have hn1 : (P.rotateBy (r + 1)).n = P.n := rotateBy_n' P (r + 1)
+          omega
+        rw [Nat.mod_eq_of_lt hlt]
+    rw [hj, Nat.mod_add_mod]
+    congr 1
+    omega
+
+end rotate
 
 /-- **Inserting a vertex on the closing edge.** The contribution of the closing edge `[a, b]` is
 replaced by those of `[a, c]` and `[c, b]`. -/
@@ -145,21 +187,5 @@ theorem isBraided_of_badCount_eq_zero (h : L.badCount = 0) : L.IsBraided := by
   exact lt_of_not_ge (hi (Finset.mem_univ j))
 
 end PolygonalLink
-
-namespace Shape
-
-variable {σ : Shape}
-
-/-- **Keeping positive turns positive does not raise the count.** -/
-theorem badCount_link_le {W W' : σ.Slot → Fin 3 → 𝕜} (hW : Simple 𝕜 W) (hW' : Simple 𝕜 W')
-    (h : ∀ e, 0 < turn (W e) (W (nx e)) → 0 < turn (W' e) (W' (nx e))) :
-    (link 𝕜 W' hW').badCount ≤ (link 𝕜 W hW).badCount := by
-  refine Finset.sum_le_sum fun i _ => Finset.card_le_card fun j => ?_
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  intro hj
-  by_contra hc
-  exact (not_lt.mpr hj) (h ⟨i, j⟩ (lt_of_not_ge hc))
-
-end Shape
 
 end QOU.MathlibExt.PL

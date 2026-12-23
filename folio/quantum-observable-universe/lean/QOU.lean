@@ -228,6 +228,8 @@ import BraidKnotOctonion.ThreeStrandCharacters
 import BraidKnotOctonion.Topology.PL.BraidClosureUnknot
 import BraidKnotOctonion.Topology.PL.BraidClosureComponents
 import BraidKnotOctonion.Topology.PL.Braided
+import BraidKnotOctonion.Topology.PL.Braiding.Count
+import BraidKnotOctonion.Topology.PL.Braiding.ThrowAlgebra
 import BraidKnotOctonion.Topology.PL.CornerAlgebra
 import BraidKnotOctonion.Topology.PL.CornerPolygon
 import BraidKnotOctonion.Topology.PL.GeneralPosition
@@ -3340,6 +3342,10 @@ import QOU.BraidsAndKnots.GenBraid.Moves
 import QOU.BraidsAndKnots.GenBraid.TripStates
 import QOU.BraidsAndKnots.GenBraid.BraidRelation
 import QOU.BraidsAndKnots.GenBraid.BraidLink
+import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowFar
+import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowNear
+import QOU.Transcendental.BraidKnotOctonion.Braiding.ThrowLink
+import QOU.BraidsAndKnots.Braiding.Chain
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollPassClosure
 import BraidKnotOctonion.Topology.PL.Braiding.UnrollAngular
 import QOU.Transcendental.BraidKnotOctonion.Braiding.UnrollPassIsotopy
