@@ -4975,6 +4975,7 @@ import QOU.Transcendental.FluidDynamics.Sphere3.Metric.DistLePi
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.InstDist
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.InstMetricSpace
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.IsClosedEmbeddingToSphere
+import QOU.Transcendental.FluidDynamics.Sphere3.Metric.IsEmbeddingV
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.MemBallIff
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.NormSubLeDist
 import QOU.Transcendental.FluidDynamics.Sphere3.Metric.NormSubSq
