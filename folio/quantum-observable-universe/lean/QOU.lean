@@ -766,6 +766,7 @@ import QOU.BraidsAndKnots.LongestWordNotTwoPhoton
 import QOU.BraidsAndKnots.LongestWordNotTwoPhotonHecke
 import QOU.BraidsAndKnots.MagicShellCouplingKappa
 import QOU.BraidsAndKnots.MarkovMirrorRefutation
+import QOU.BraidsAndKnots.MarkovTraceKMS
 import QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46
 import QOU.BraidsAndKnots.MesonFusionIndexSelection
 import QOU.BraidsAndKnots.MuPGZDescendantConditional
