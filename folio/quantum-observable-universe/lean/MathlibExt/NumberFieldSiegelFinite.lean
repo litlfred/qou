@@ -364,6 +364,59 @@ theorem SiegelFrame.norm_le_of_dot_ne (h : SiegelFrame N ρ t c v) (h' : SiegelF
         mul_le_mul_of_nonneg_left (h1.trans h2) hT
     _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h3 (by positivity)) hT
 
+/-- **Pairings of two Siegel frames.** At every place, `⟪gs'_k, gs_j⟫` is at most a constant
+times `|d_j|_w`. -/
+theorem SiegelFrame.nap_dot_gs_le (h : SiegelFrame N ρ t c v) (h' : SiegelFrame N ρ t c v')
+    (hρ : 0 < ρ) (ht : 0 ≤ t) (hc : 0 ≤ c) (z : ℕ → ℕ → 𝓞 K)
+    (hz : ∀ p < N, v p = ∑ l ∈ range N, mixedEmbedding K (z l p : K) • v' l) {k j : ℕ}
+    (hk : k < N) (hj : j < N) (w : InfinitePlace K) :
+    normAtPlace w (dot (gs v' k) (gs v j)) ≤
+      max 1 (ρ ^ 2 * (max t 1 ^ N * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
+        Module.finrank ℚ K * max t 1 ^ N))) * normAtPlace w (dot (gs v j) (gs v j)) := by
+  set C := max t 1 ^ N * ((N * ((1 + c ^ 2) * max 1 (ρ ^ 2 * t) ^ N)) ^
+    Module.finrank ℚ K * max t 1 ^ N)
+  set C' := max 1 (ρ ^ 2 * C)
+  have hC' : 1 ≤ C' := le_max_left _ _
+  have hdj := normAtPlace_nonneg w (dot (gs v j) (gs v j))
+  by_cases hne : dot (gs v' k) (gs v j) = 0
+  · rw [hne, map_zero]
+    positivity
+  set d := Module.finrank ℚ K
+  have hd : d ≠ 0 := Module.finrank_pos.ne'
+  have hN := h.norm_le_of_dot_ne h' hρ ht hc z hz hk hj hne
+  have hN' : mixedEmbedding.norm (dot (gs v' k) (gs v' k)) ≤
+      C * mixedEmbedding.norm (dot (gs v j) (gs v j)) := by
+    refine hN.trans (le_of_eq ?_)
+    simp only [C]
+    ring
+  -- `|d'_k|_w ≤ C' |d_j|_w`
+  have hplace : normAtPlace w (dot (gs v' k) (gs v' k)) ≤ C' * normAtPlace w (dot (gs v j) (gs v j)) := by
+    rw [← pow_le_pow_iff_left₀ (normAtPlace_nonneg _ _) (by positivity) hd, mul_pow]
+    have h1 := ((h'.1 k hk).2 w).1
+    have h3 := ((h.1 j hj).2 w).2
+    have hC0 : 0 ≤ C := by simp only [C]; positivity
+    have hCd : ρ ^ 2 * C ≤ C' ^ d := (le_max_right _ _).trans (le_self_pow₀ hC' hd)
+    calc normAtPlace w (dot (gs v' k) (gs v' k)) ^ d
+        ≤ ρ * mixedEmbedding.norm (dot (gs v' k) (gs v' k)) := h1
+      _ ≤ ρ * (C * mixedEmbedding.norm (dot (gs v j) (gs v j))) :=
+          mul_le_mul_of_nonneg_left hN' hρ.le
+      _ ≤ ρ * (C * (ρ * normAtPlace w (dot (gs v j) (gs v j)) ^ d)) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h3 hC0) hρ.le
+      _ = (ρ ^ 2 * C) * normAtPlace w (dot (gs v j) (gs v j)) ^ d := by ring
+      _ ≤ C' ^ d * normAtPlace w (dot (gs v j) (gs v j)) ^ d :=
+          mul_le_mul_of_nonneg_right hCd (by positivity)
+  -- Cauchy–Schwarz
+  rw [← pow_le_pow_iff_left₀ (normAtPlace_nonneg _ _) (by positivity) two_ne_zero]
+  calc normAtPlace w (dot (gs v' k) (gs v j)) ^ 2
+      ≤ normAtPlace w (dot (gs v' k) (gs v' k)) * normAtPlace w (dot (gs v j) (gs v j)) :=
+        normAtPlace_dot_sq_le w _ _
+    _ ≤ (C' * normAtPlace w (dot (gs v j) (gs v j))) * normAtPlace w (dot (gs v j) (gs v j)) :=
+        mul_le_mul_of_nonneg_right hplace hdj
+    _ ≤ (C' * normAtPlace w (dot (gs v j) (gs v j))) ^ 2 := by
+        have := mul_nonneg (mul_nonneg (zero_le_one.trans hC') (mul_nonneg hdj hdj))
+          (sub_nonneg.mpr hC')
+        nlinarith
+
 end Two
 
 end NumberField.mixedEmbedding
