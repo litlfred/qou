@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T18:29:13Z
+updated_at: 2026-12-23T19:33:17Z
 parent: qou-5vkl
 ---
 
@@ -39,3 +39,5 @@ Checked: the frames, `cov`, `div`, `curl` (a left-invariant field has curl V = -
 Correction (1), finite energy: confirmed. In the upper half-space with y to the ideal point at infinity, BS(V)(y) = (1/(2 pi T)) (integral of t V) x e + O(T^-2) at height T. The integral of t V_i is the pairing of V with grad x_i. It is not zero for a bump of constant direction, and |BS|^2 times the area element then does not decay; it is zero if div V = 0, by integration by parts.
 Correction (2), uniqueness: confirmed. V -> (integral of div V . h) W vanishes on compactly supported gradients and on divergence-free fields, and keeps all four properties.
 Requests: put the `Cited result: 0406276v1#theorem:2` line on the proof, with the two corrections named; and since the file says that the source is wrong at two places, prove at least the counterexample to (1) or say that it is not proved in Lean.
+
+Statement DeTurckGluck.BiotSavartIntegrals (branch claude/deturck-gluck-biot-savart-2026-12-23, 87b91e20a0) read and confirmed by the second reader, with two corrections on hyperbolic space: finite energy only for fields without divergence, and uniqueness only for these. Proof in progress; the counterexample to finite energy is to be proved too.

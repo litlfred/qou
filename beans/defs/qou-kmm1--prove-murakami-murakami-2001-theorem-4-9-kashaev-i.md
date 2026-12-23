@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T19:35:00Z
-updated_at: 2026-12-23T19:35:00Z
+updated_at: 2026-12-23T19:33:17Z
 parent: qou-5vkl
 ---
 
@@ -26,3 +26,5 @@ Misprint found in the source: Lemma 4.5 and the quadruple S_J give the constant 
 
 - The Lean statement carries `Cited result: arxiv-math-9905075v2#theorem:4.9` and an agent other than its writer has read it against the source and signed here.
 - The proof is complete (no sorry, standard axioms), and `python3 scripts/library-claim-citation-audit.py` shows the result as proved.
+
+Second reading (2026-12-23, https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): the four statements in Statement.lean match arxiv-math-9905075v2 §§1, 3, 4. Independent numerical check for N = 2..5: Yang-Baxter, commutation with mu, both partial traces for S_J (constant s^((N^2-1)/2), the printed s^(N^2-1) is a misprint) and S_K (constant -s); equal open traces for the trefoil and the figure eight (5, 13, 27, 50.472).
