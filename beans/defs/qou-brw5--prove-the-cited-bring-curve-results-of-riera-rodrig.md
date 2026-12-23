@@ -32,3 +32,8 @@ Claimed 2026-12-22 by thread "Prove cited descent and Bring results in Lean", se
 - Theorem 3.4 is not started and cannot be stated yet: Mathlib has no compact Riemann surfaces with genus, Weierstrass points or Riemann-Hurwitz. Its proof needs all three.
 Patch: /mnt/project-files/milestone-drain-2026-12-22/round5/bring-curve/bring.patch
 Library entries updated on the branch. KG check passes.
+
+2026-12-23: the first seven proofs are PR 17837 (with the merge steward). Missing steps now proved, not yet in qou (files Y1-Y12, /mnt/project-files/weil-riemann-roch/Y-README.md; axioms propext, Classical.choice, Quot.sound):
+- the coordinates are the canonical map of the function field (`model_canonical`), and every automorphism of the function field permutes them (`IsBring.automorphism`);
+- exactly 60 Weierstrass points, defined by pole orders at the valuations, equal to the 60 explicit points (`IsBring.weierstrass_points`; k algebraically closed, 30 != 0).
+Still missing: the converse (each permutation is an automorphism, Aut = S5), asked of the Bring lower-bound thread; the link with Riemann surfaces; Theorem 3.4 (classification for every genus, needs Riemann-Hurwitz, qou-vfmg). The second PR waits for K4-K9 and V6 in qou main and for the owner's card.
