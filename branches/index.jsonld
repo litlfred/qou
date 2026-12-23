@@ -6,6 +6,54 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-7qhxct/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-7qhxct/_build-record.json"
+      },
+      "slug": "claude-project-thread-7qhxct",
+      "branch": "claude/project-thread-7qhxct",
+      "commit": "5199a75e75dfe8659e42bce9d267d970195ca362",
+      "builtAt": "2026-12-23T08:34:02Z",
+      "pr": 18038,
+      "title": "Six sets of cited results proved in Lean: Bost\u2013Connes, Kohno type A, Fock\u2013Goncharov, surreals, helium, trace monoids"
+    },
+    {
+      "@id": "./claude-project-thread-ulzdgk/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-ulzdgk/_build-record.json"
+      },
+      "slug": "claude-project-thread-ulzdgk",
+      "branch": "claude/project-thread-ulzdgk",
+      "commit": "b5b91d46d08a16a8b74bc895d3677863a260ce92",
+      "builtAt": "2026-12-23T08:29:02Z",
+      "pr": 18094,
+      "title": "Prove Drinfeld\u2013Kohno for every sl\u2082-module, quantum weight multiplicities and the R-matrix of every type"
+    },
+    {
+      "@id": "./claude-hecke-standard-basis/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-hecke-standard-basis/_build-record.json"
+      },
+      "slug": "claude-hecke-standard-basis",
+      "branch": "claude/hecke-standard-basis",
+      "commit": "1a2ec92f9e8fae87d063d66edae447253aa9a031",
+      "builtAt": "2026-12-23T08:24:25Z",
+      "pr": 18064,
+      "title": "Prove the cited Hecke-algebra and Markov-trace results"
+    },
+    {
       "@id": "./claude-project-thread-6o5ijh/",
       "@type": [
         "prov:Entity",
