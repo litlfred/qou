@@ -41,3 +41,19 @@ with strength a*u and a twist on L with strength -b*u, so C = a*u and D = (a - b
   none with a <= 2, and only (3, 2) at a = 3.
 - T7. With the unit u = ln q (one log-twist), q >= 43/39: none for any integers. Prediction holds.
 These are exact statements about the chamber. No unit is proposed or searched for.
+
+## Addendum 1 (after the first run; exploratory)
+
+First run: T1 and T4 infeasible, T2 FEASIBLE (prediction wrong: a filling that is not
+Mayer-Jensen), T3 and T5 INFEASIBLE (both predictions wrong). T6 and T7 as predicted.
+Before trusting T3 and T5, controls: (c1) the checker must accept a point inside the proved
+chamber with centroid; (c2) minimal unsat cores of T3 and T5, to be turned into hand proofs.
+
+## Addendum 2 (written before its run)
+
+Family: any shell energy w(N), pure orbit-spin double braiding, e = w(N) - c (2 l.s), no l(l+1)
+term (D = 0). In ribbon language, twist on J with strength c and on L with strength -c.
+- T8. Does some increasing w and c > 0 give the ladder (Mayer-Jensen filling)? No prediction.
+- T9. With an added -D l(l+1), D/c = r: which r in [0, 1) are feasible for some w? r = 1 is the
+  total-spin case, already infeasible. Report the end points.
+Nothing is evaluated at q0.
