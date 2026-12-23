@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:rees-rigid-dual</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-rees-rigid-dual",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:rees-rigid-dual",
+  "kind": "theorem",
+  "title": "The rigid dual of the Rees algebra of a filtered algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
+    "papers/quantum-observable-universe/blocks/thm-dual-rigid-bimodule",
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-rees-rigid-dual"
+  ],
+  "cites": [
+    "references/yekutieli-zhang1999-auslander-dualizing"
+  ],
+  "tags": [
+    "dualizing-complex",
+    "rees-algebra",
+    "filtration"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.rees_rigid_dual",
+  "text": "rees-rigid-dual.md",
+  "leanSource": "rees-rigid-dual.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-rees-rigid-dual/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:rees-rigid-dual</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-rees-rigid-dual</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:rees-rigid-dual">en/quantum-observable-universe/#thm:rees-rigid-dual</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem I.3.113</span> <strong>The rigid dual of the Rees algebra of a filtered algebra.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra that is finitely generated as an <code class="language-math math-inline">R</code>-module. Let <code class="language-math math-inline">F_0 \subseteq F_1 \subseteq \cdots</code> be submodules of <code class="language-math math-inline">A</code> with union <code class="language-math math-inline">A</code>, with <code class="language-math math-inline">1 \in F_0</code> and <code class="language-math math-inline">F_m F_n \subseteq F_{m+n}</code>, such that every quotient <code class="language-math math-inline">F_n / F_{n-1}</code> is projective over <code class="language-math math-inline">R</code>, where <code class="language-math math-inline">F_{-1} = 0</code>; over a field this last condition always holds. Let</p>
+<pre><code class="language-math math-display">\tilde A = \bigoplus_{n \ge 0} F_n\, t^n \subseteq A[t], \qquad \mathrm{gr}\,A = \bigoplus_{n \ge 0} F_n / F_{n-1}</code></pre>
+<p>be the <em>Rees algebra</em>, an algebra over <code class="language-math math-inline">R[t]</code>, and the associated graded algebra. Let <code class="language-math math-inline">\tilde\omega = \mathrm{Hom}_{R[t]}(\tilde A, R[t])</code>, and let <code class="language-math math-inline">A^*</code> and <code class="language-math math-inline">(\mathrm{gr}\,A)^*</code> be the duals over <code class="language-math math-inline">R</code>, with the bimodule structures and the rigidifying isomorphisms <code class="language-math math-inline">\rho_0</code> of <a href="../../../../../en/quantum-observable-universe/#thm:dual-rigid-bimodule">the theorem on the dual</a>.</p>
+<ol>
+<li>The algebras <code class="language-math math-inline">A</code> and <code class="language-math math-inline">\mathrm{gr}\,A</code> are finitely generated and projective over <code class="language-math math-inline">R</code>, and <code class="language-math math-inline">\tilde A</code> is finitely generated and projective over <code class="language-math math-inline">R[t]</code>. For every unit <code class="language-math math-inline">u</code> of <code class="language-math math-inline">R</code>, the evaluation <code class="language-math math-inline">\sum a_n t^n \mapsto \sum u^n a_n</code> gives an isomorphism <code class="language-math math-inline">\tilde A / (t - u)\tilde A \cong A</code>, and <code class="language-math math-inline">\tilde A / t \tilde A \cong \mathrm{gr}\,A</code>.</li>
+<li>Restriction of forms to these quotients gives isomorphisms of bimodules</li>
+</ol>
+<pre><code class="language-math math-display">\tilde\omega / (t - u)\,\tilde\omega \;\cong\; A^*, \qquad \tilde\omega / t\,\tilde\omega \;\cong\; (\mathrm{gr}\,A)^*,</code></pre>
+<p>and they carry the isomorphism <code class="language-math math-inline">\rho_0</code> of <code class="language-math math-inline">\tilde\omega</code> over <code class="language-math math-inline">R[t]</code> to the isomorphisms <code class="language-math math-inline">\rho_0</code> of <code class="language-math math-inline">A^*</code> and <code class="language-math math-inline">(\mathrm{gr}\,A)^*</code> over <code class="language-math math-inline">R</code>.
+3. Let <code class="language-math math-inline">\tilde A^e = \tilde A \otimes_R \tilde A^{\mathrm{op}}</code>. For the outer action on <code class="language-math math-inline">\tilde\omega \otimes_R \tilde\omega</code>, the group <code class="language-math math-inline">\mathrm{Ext}^i_{\tilde A^e}(\tilde A, \tilde\omega \otimes_R \tilde\omega)</code> is zero for <code class="language-math math-inline">i \neq 1</code>, and for <code class="language-math math-inline">i = 1</code> it is isomorphic to <code class="language-math math-inline">\tilde\omega</code> as a bimodule for the inner action. If <code class="language-math math-inline">M</code> is a left <code class="language-math math-inline">\tilde A</code>-module that is projective over <code class="language-math math-inline">R</code>, then <code class="language-math math-inline">\mathrm{Ext}^i_{\tilde A}(M, \tilde\omega) = 0</code> for <code class="language-math math-inline">i \ge 2</code>.
+4. The complex <code class="language-math math-inline">\tilde\omega[1]</code>, that is <code class="language-math math-inline">\tilde\omega</code> in degree <code class="language-math math-inline">-1</code>, satisfies the conditions of a <a href="../../../../../en/quantum-observable-universe/#def:rigid-dualizing-complex">rigid dualizing complex</a> for the <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">\tilde A</code> if and only if <code class="language-math math-inline">\tilde\omega</code> has finite injective dimension as an <code class="language-math math-inline">R</code>-module. This is so if <code class="language-math math-inline">R</code> has finite global dimension, for example if <code class="language-math math-inline">R</code> is a field or <code class="language-math math-inline">R = \mathbb{Z}</code>. When it is so, <code class="language-math math-inline">A^*</code> and <code class="language-math math-inline">(\mathrm{gr}\,A)^*</code> in degree <code class="language-math math-inline">0</code> satisfy the conditions for <code class="language-math math-inline">A</code> and <code class="language-math math-inline">\mathrm{gr}\,A</code>.</p>
+<p>So the rigid dualizing complex of <code class="language-math math-inline">A</code> is obtained from that of <code class="language-math math-inline">\tilde A</code> by the shift <code class="language-math math-inline">[-1]</code> and setting <code class="language-math math-inline">t = 1</code>. For an algebra over a field with a noetherian connected filtration, which need not be finitely generated as a module, if the Rees algebra has a balanced dualizing complex, then the same shift and <code class="language-math math-inline">t = 1</code> give the rigid dualizing complex of <code class="language-math math-inline">A</code> <span class="cite" data-keys="yekutieli-zhang1999-auslander-dualizing">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli-zhang1999-auslander-dualizing/">Yekutieli and Zhang 1999</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/rees-rigid-dual.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/rees-rigid-dual.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:rees-rigid-dual</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The rigid dual of the Rees algebra of a filtered algebra</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex</li><li>papers/quantum-observable-universe/blocks/thm-dual-rigid-bimodule</li><li>papers/quantum-observable-universe/blocks/thm-rigid-dualizing-examples</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-rees-rigid-dual</dd>
+<dt>cites</dt><dd>references/yekutieli-zhang1999-auslander-dualizing</dd>
+<dt>tags</dt><dd><ul><li>dualizing-complex</li><li>rees-algebra</li><li>filtration</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverses.rees_rigid_dual</dd>
+<dt>text</dt><dd>rees-rigid-dual.md</dd>
+<dt>leanSource</dt><dd>rees-rigid-dual.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

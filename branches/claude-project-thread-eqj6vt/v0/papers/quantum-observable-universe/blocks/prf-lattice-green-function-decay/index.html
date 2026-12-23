@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:lattice-green-function-decay</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-lattice-green-function-decay",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lattice-green-function-decay",
+  "kind": "proof",
+  "title": "Proof of the decay of the lattice Green function",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lattice-green-function-decay"
+  ],
+  "text": "lattice-green-function-decay-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-lattice-green-function-decay/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:lattice-green-function-decay</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-lattice-green-function-decay</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:lattice-green-function-decay">en/quantum-observable-universe/#prf:lattice-green-function-decay</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the decay of the lattice Green function.</strong> The idea is to write <code class="language-math math-inline">G</code> as the total time that a heat flow spends at <code class="language-math math-inline">x</code>. After the time and the lattice are rescaled by <code class="language-math math-inline">|x|_w</code>, the heat flow becomes a Gaussian, and the integral over time gives the power and the constant.</p>
+<p><em>The symbol.</em> On the zone <code class="language-math math-inline">Z = [-\pi,\pi]^d</code> the function <code class="language-math math-inline">\psi</code> vanishes only at <code class="language-math math-inline">0</code>: if <code class="language-math math-inline">\cos(y\cdot\theta) = 1</code> for all <code class="language-math math-inline">y</code> in the support, then <code class="language-math math-inline">y\cdot\theta \in 2\pi\mathbb{Z}</code> for every lattice vector <code class="language-math math-inline">y</code>, and taking unit vectors gives <code class="language-math math-inline">\theta = 0</code>, since <code class="language-math math-inline">|\theta_i| = 2\pi</code> is too large. For the same reason <code class="language-math math-inline">\mathcal{Q}(\theta) > 0</code> for <code class="language-math math-inline">\theta \neq 0</code>. Near <code class="language-math math-inline">0</code> the bound <code class="language-math math-inline">1 - \cos u \geq 2u^2/\pi^2</code> for <code class="language-math math-inline">|u| \leq \pi</code> compares <code class="language-math math-inline">\psi</code> with <code class="language-math math-inline">\mathcal{Q}</code>, and away from <code class="language-math math-inline">0</code> compactness gives a positive minimum. So <code class="language-math math-inline">\psi(\theta) \geq c\,|\theta|^2</code> on <code class="language-math math-inline">Z</code> for some <code class="language-math math-inline">c > 0</code>.</p>
+<p><em>The heat kernel.</em> For <code class="language-math math-inline">t \geq 0</code> let <code class="language-math math-inline">p_t(x) = (2\pi)^{-d}\int_Z e^{-t\psi(\theta)}\cos(x\cdot\theta)\,d\theta</code>. The lower bound for <code class="language-math math-inline">\psi</code> gives <code class="language-math math-inline">p_t(0) \leq C\,t^{-d/2}</code>, and always <code class="language-math math-inline">p_t(0) \leq 1</code>. Since <code class="language-math math-inline">d \geq 3</code> this is integrable in <code class="language-math math-inline">t</code>, so the integrals over <code class="language-math math-inline">t</code> and <code class="language-math math-inline">\theta</code> may be exchanged, and <code class="language-math math-inline">G(x) = \int_0^\infty p_t(x)\,dt</code>. In particular <code class="language-math math-inline">1/\psi</code> is integrable on <code class="language-math math-inline">Z</code>.</p>
+<p><em>Large <code class="language-math math-inline">x</code>.</em> For a Laurent polynomial <code class="language-math math-inline">f = \sum f_y z^y</code>, the coefficient <code class="language-math math-inline">f_x</code> is the mean over the torus <code class="language-math math-inline">|z_i| = e^{l_i}</code> of <code class="language-math math-inline">f(z)\,z^{-x}</code>, for every <code class="language-math math-inline">l \in \mathbb{R}^d</code>. By expanding the exponential the same holds for <code class="language-math math-inline">e^f</code>. Apply this to <code class="language-math math-inline">f = t\sum_y w(y)(z^y - 1)</code>, whose coefficients of the exponential are <code class="language-math math-inline">p_t(x)</code>. On the torus with <code class="language-math math-inline">l</code> the real part of <code class="language-math math-inline">f</code> is <code class="language-math math-inline">t\sum_y w(y)\bigl(\cosh(y\cdot l)\cos(y\cdot\theta) - 1\bigr)</code>, because <code class="language-math math-inline">w</code> is even. This is at most <code class="language-math math-inline">t\,\mathcal{Q}(l) - t\,\psi(\theta)</code> as long as <code class="language-math math-inline">|y\cdot l| \leq 1</code> on the support, since <code class="language-math math-inline">\cosh u - 1 \leq u^2</code> for <code class="language-math math-inline">|u| \leq 1</code>. Hence</p>
+<pre><code class="language-math math-display">|p_t(x)| \leq e^{t\,\mathcal{Q}(l) - x\cdot l}\;p_t(0).</code></pre>
+<p>Choose <code class="language-math math-inline">l</code> in the direction dual to <code class="language-math math-inline">x</code>, that is <code class="language-math math-inline">l = a\,A^{-1}(A^{\mathsf T})^{-1}x</code>, so that <code class="language-math math-inline">x\cdot l = a\,|x|_w^2</code> and <code class="language-math math-inline">\mathcal{Q}(l) = a^2|x|_w^2</code>, with <code class="language-math math-inline">a = \varepsilon/\max(t, |x|_w)</code>. For a small <code class="language-math math-inline">\varepsilon</code>, depending only on <code class="language-math math-inline">w</code>, this gives</p>
+<pre><code class="language-math math-display">|p_t(x)| \leq \exp\!\left(-\frac{\varepsilon\,|x|_w^2}{2\max(t, |x|_w)}\right) p_t(0).</code></pre>
+<p><em>The Gaussian limit.</em> Let <code class="language-math math-inline">r = |x|_w</code> and <code class="language-math math-inline">t = s\,r^2</code> with <code class="language-math math-inline">s > 0</code> fixed. Substituting <code class="language-math math-inline">\theta = u/r</code>,</p>
+<pre><code class="language-math math-display">r^d\,p_{sr^2}(x) = \frac{1}{(2\pi)^d}\int_{rZ} e^{-s\,r^2\psi(u/r)}\cos\!\left(\tfrac{x}{r}\cdot u\right)du.</code></pre>
+<p>As <code class="language-math math-inline">r \to \infty</code>, <code class="language-math math-inline">r^2\psi(u/r) \to \tfrac12\mathcal{Q}(u)</code>, and the integrand is bounded by <code class="language-math math-inline">e^{-sc|u|^2}</code>. So the exponentials converge in <code class="language-math math-inline">L^1</code>, and the cosine is bounded by <code class="language-math math-inline">1</code>, so the convergence is uniform in the direction of <code class="language-math math-inline">x</code>. The limit is the Fourier transform of a Gaussian. After the substitution <code class="language-math math-inline">v = Au</code> it is</p>
+<pre><code class="language-math math-display">g(s) = \frac{1}{|\det A|}\,(2\pi s)^{-d/2}\,e^{-1/(2s)},</code></pre>
+<p>because <code class="language-math math-inline">x/r</code> has length <code class="language-math math-inline">1</code>. It no longer depends on <code class="language-math math-inline">x</code>.</p>
+<p><em>The integral over time.</em> Split <code class="language-math math-inline">r^{d-2}G(x) = r^{d-2}\int_0^\infty p_t(x)\,dt</code> at <code class="language-math math-inline">t = r</code>. For <code class="language-math math-inline">t \leq r</code> the integrand is at most <code class="language-math math-inline">e^{-\varepsilon r/2}</code>, so this part is at most <code class="language-math math-inline">r^{d-1}e^{-\varepsilon r/2}</code> and tends to <code class="language-math math-inline">0</code>. For <code class="language-math math-inline">t > r</code> put <code class="language-math math-inline">t = s\,r^2</code>. This part is <code class="language-math math-inline">\int_{1/r}^\infty r^d\,p_{sr^2}(x)\,ds</code>, and its integrand is at most <code class="language-math math-inline">C\,s^{-d/2}e^{-\varepsilon/(2s)}</code>, which is integrable on <code class="language-math math-inline">(0,\infty)</code> for <code class="language-math math-inline">d \geq 3</code>. By dominated convergence it tends to <code class="language-math math-inline">\int_0^\infty g(s)\,ds</code>. With <code class="language-math math-inline">v = 1/s</code>,</p>
+<pre><code class="language-math math-display">\int_0^\infty g(s)\,ds = \frac{(2\pi)^{-d/2}}{|\det A|}\int_0^\infty v^{d/2-2}e^{-v/2}\,dv = \frac{\Gamma(\tfrac d2 - 1)}{2\,\pi^{d/2}\,|\det A|}.</code></pre>
+<p>This proves (2), and in particular <code class="language-math math-inline">G(x) \to 0</code>.</p>
+<p><em>(1).</em> The odd part of <code class="language-math math-inline">w(y)\sin(y\cdot\theta)</code> cancels in the sum over <code class="language-math math-inline">y</code>, so <code class="language-math math-inline">\sum_y w(y)\bigl(\cos(x\cdot\theta) - \cos((x+y)\cdot\theta)\bigr) = \psi(\theta)\cos(x\cdot\theta)</code>. Dividing by <code class="language-math math-inline">\psi</code> and integrating gives <code class="language-math math-inline">(LG)(x) = (2\pi)^{-d}\int_Z\cos(x\cdot\theta)\,d\theta = \delta_0(x)</code>. For uniqueness let <code class="language-math math-inline">f</code> be the difference of two solutions, so <code class="language-math math-inline">Lf = 0</code> and <code class="language-math math-inline">f \to 0</code> at infinity. If <code class="language-math math-inline">f</code> is positive somewhere, it has a maximum <code class="language-math math-inline">m > 0</code>. At a point where <code class="language-math math-inline">f = m</code> every term of <code class="language-math math-inline">(Lf)(x)</code> is non-negative, so <code class="language-math math-inline">f = m</code> at all <code class="language-math math-inline">x + y</code> with <code class="language-math math-inline">y</code> in the support. The support generates <code class="language-math math-inline">\mathbb{Z}^d</code>, so <code class="language-math math-inline">f = m</code> everywhere, which contradicts <code class="language-math math-inline">f \to 0</code>. So <code class="language-math math-inline">f \leq 0</code>, and by symmetry <code class="language-math math-inline">f = 0</code>.</p>
+<p><em>(3).</em> Here <code class="language-math math-inline">A = \sqrt c</code>, so <code class="language-math math-inline">|x|_w = |x|/\sqrt c</code> and <code class="language-math math-inline">\det A = c^{d/2}</code>. For the steps <code class="language-math math-inline">\pm e_i</code> one has <code class="language-math math-inline">\mathcal{Q}(\theta) = 2|\theta|^2</code>.</p>
+<p><em>(4).</em> Take the basis <code class="language-math math-inline">b_1 = (0,1,1)</code>, <code class="language-math math-inline">b_2 = (1,0,1)</code>, <code class="language-math math-inline">b_3 = (1,1,0)</code> of the lattice. The twelve neighbours are <code class="language-math math-inline">\pm b_i</code> and <code class="language-math math-inline">b_i - b_j</code>. If <code class="language-math math-inline">\theta_i = k\cdot b_i</code>, then <code class="language-math math-inline">\mathcal{Q}(\theta)</code> is the sum of <code class="language-math math-inline">(k\cdot v)^2</code> over the twelve neighbours <code class="language-math math-inline">v</code>, which is <code class="language-math math-inline">8|k|^2</code>. So <code class="language-math math-inline">A\theta = \sqrt8\,k</code>, the length is <code class="language-math math-inline">|X|/\sqrt8</code>, and <code class="language-math math-inline">\det A = 8^{3/2}/2</code>, because the lattice has index <code class="language-math math-inline">2</code> in <code class="language-math math-inline">\mathbb{Z}^3</code>. With <code class="language-math math-inline">\Gamma(\tfrac12) = \sqrt\pi</code>, (2) gives <code class="language-math math-inline">|X|\,G \to \sqrt8\cdot\sqrt\pi/(2\pi^{3/2}\cdot 8\sqrt2) = 1/(8\pi)</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/lattice-green-function-decay-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/lattice-green-function-decay-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:lattice-green-function-decay</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the decay of the lattice Green function</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-lattice-green-function-decay</dd>
+<dt>text</dt><dd>lattice-green-function-decay-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-eqj6vt",
-    "sha": "f9c4329e8aeba8700995a568b5c996ef6e8ecdf0",
+    "sha": "e5e3afcaa38b55e3f5c9e0d9b283d3f3dc279e1a",
     "pr": "claude/project-thread-eqj6vt",
-    "run": "51386771627"
+    "run": "51410338368"
   },
   "@graph": [
     {

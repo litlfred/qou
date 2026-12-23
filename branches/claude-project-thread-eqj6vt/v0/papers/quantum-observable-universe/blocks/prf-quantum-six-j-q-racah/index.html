@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quantum-six-j-q-racah</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-quantum-six-j-q-racah",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-six-j-q-racah",
+  "kind": "proof",
+  "title": "Proof that the quantum $6j$ symbols are $q$-Racah polynomials",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-six-j-q-racah",
+    "papers/quantum-observable-universe/blocks/prop-quantum-six-j-identities"
+  ],
+  "text": "quantum-six-j-q-racah-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-quantum-six-j-q-racah/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quantum-six-j-q-racah</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-quantum-six-j-q-racah</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:quantum-six-j-q-racah">en/quantum-observable-universe/#prf:quantum-six-j-q-racah</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the quantum <code class="language-math math-inline">6j</code> symbols are <code class="language-math math-inline">q</code>-Racah polynomials.</strong> Both sides of item 1 are sums over the same range, and the proof shows that they agree term by term. The point is that a symbol <code class="language-math math-inline">(p^m;p)_k</code> is a ratio of two quantum factorials, up to a power of <code class="language-math math-inline">q</code> and a power of <code class="language-math math-inline">q - q^{-1}</code>. These extra powers cancel for exactly one reason: <code class="language-math math-inline">\sum a_i = \sum b_j</code>.</p>
+<p><em>From symbols to factorials.</em> For every integer <code class="language-math math-inline">m</code>,</p>
+<pre><code class="language-math math-display">1 - p^{m} = -(q-q^{-1})\,q^{m}\,[m] .</code></pre>
+<p>Put <code class="language-math math-inline">w_m = \prod_{i=0}^{k-1}\bigl(-(q-q^{-1})\,q^{m+i}\bigr)</code>. For natural numbers <code class="language-math math-inline">d</code> and <code class="language-math math-inline">N \ge k</code> this gives</p>
+<pre><code class="language-math math-display">(p^{d+1};p)_k\,[d]! = w_{d+1}\,[d+k]!, \qquad (p^{-N};p)_k\,[N-k]! = (-1)^k\, w_{-N}\,[N]! .</code></pre>
+<p>If <code class="language-math math-inline">k > N</code>, then <code class="language-math math-inline">(p^{-N};p)_k = 0</code>, because the factor <code class="language-math math-inline">1 - p^0</code> occurs.</p>
+<p><em>One term.</em> Start the Racah sum at its lowest index and write <code class="language-math math-inline">s = a_0 + k</code>. Its summand is <code class="language-math math-inline">(-1)^{a_0+k}</code> times</p>
+<pre><code class="language-math math-display">\frac{[a_0+k+1]!}{[k]!\,\prod_{i=1}^{3}[a_0-a_i+k]!\,\prod_{j}[b_j-a_0-k]!} .</code></pre>
+<p>The factorial in the numerator gives <code class="language-math math-inline">(p^{a_0+2};p)_k</code>. The four factorials that grow with <code class="language-math math-inline">k</code> in the denominator give the four lower symbols, and the three that shrink give <code class="language-math math-inline">(p^{-n};p)_k</code>, <code class="language-math math-inline">(p^{-x};p)_k</code> and <code class="language-math math-inline">(p^{-y};p)_k</code>. The three signs <code class="language-math math-inline">(-1)^k</code> from the shrinking factorials, together with the sign of the summand, multiply to <code class="language-math math-inline">1</code>. What is left is the comparison of the weights,</p>
+<pre><code class="language-math math-display">w_{-n}\,w_{a_0+2}\,w_{-x}\,w_{-y}\;p^k = w_1\,w_{a_0-a_1+1}\,w_{a_0-a_2+1}\,w_{a_0-a_3+1} .</code></pre>
+<p>Each side contains <code class="language-math math-inline">(q-q^{-1})^{4k}</code>. The powers of <code class="language-math math-inline">q</code> agree if the four upper exponents plus <code class="language-math math-inline">2</code> add up to the sum of the four lower exponents:</p>
+<pre><code class="language-math math-display">\bigl(4a_0 + 2 - \textstyle\sum_j b_j\bigr) + 2 = 4 + \bigl(4a_0 - \textstyle\sum_i a_i\bigr) .</code></pre>
+<p>This is the relation <code class="language-math math-inline">\sum a_i = \sum b_j</code>. It says that the hypergeometric series is balanced.</p>
+<p><em>Items 1 and 2.</em> No division was needed above. So the comparison of terms, multiplied by the lower symbols, holds over every commutative ring that contains the unit <code class="language-math math-inline">q</code>, and also at a root of unity or at <code class="language-math math-inline">q = 1</code>. The Racah sum stops at <code class="language-math math-inline">s = \min b_j</code>. The terms of the series with <code class="language-math math-inline">a_0 + k > \min b_j</code> are zero, because one of the upper symbols vanishes. Adding the terms gives item 2. The factors of the lower symbols with <code class="language-math math-inline">k \le n</code> are <code class="language-math math-inline">1 - p^m</code> with <code class="language-math math-inline">1 \le m \le b_0</code>, so under the hypothesis of item 1 one may divide by them. The four upper parameters are <code class="language-math math-inline">p^{-n}</code>, <code class="language-math math-inline">\alpha\beta p^{n+1}</code>, <code class="language-math math-inline">p^{-x}</code>, <code class="language-math math-inline">\gamma\kappa p^{x+1}</code> and the lower ones are <code class="language-math math-inline">\alpha p</code>, <code class="language-math math-inline">\beta\kappa p</code>, <code class="language-math math-inline">\gamma p</code>, for the stated <code class="language-math math-inline">\alpha, \beta, \gamma, \kappa</code>; the condition on <code class="language-math math-inline">\beta\kappa</code> is again <code class="language-math math-inline">\sum a_i = \sum b_j</code>. These are the parameters of <code class="language-math math-inline">R_n</code>.</p>
+<p><em>Item 3.</em> The three sums in item 3 are linked by two more sums, in which <code class="language-math math-inline">C</code> and <code class="language-math math-inline">T</code> are lowered by one. Write <code class="language-math math-inline">S_{+}, S_0, S_{-}</code> for the three sums at the colours <code class="language-math math-inline">E+2</code>, <code class="language-math math-inline">E</code>, <code class="language-math math-inline">E-2</code>, and <code class="language-math math-inline">S_0', S_{-}'</code> for <code class="language-math math-inline">S_0</code> and <code class="language-math math-inline">S_{-}</code> with <code class="language-math math-inline">C</code> and <code class="language-math math-inline">T</code> lowered by one. The contiguous relations from the proof of <a href="../../../../../en/quantum-observable-universe/#prop:quantum-six-j-identities">the pentagon identity</a> give</p>
+<pre><code class="language-math math-display">\begin{aligned}
+[T-F][E+1]\,S_0 &#x26;= [P-C+1][Q-C+1]\,S_0' - [A+1][B+1]\,S_{-}',\\
+[C+1][E+2]\,S_0' &#x26;= [T-A][T-B]\,S_0 - [P-F+1][Q-F+1]\,S_{+},\\
+[C+1][E]\,S_{-}' &#x26;= [T-A+1][T-B+1]\,S_{-} - [P-F][Q-F]\,S_0 .
+\end{aligned}</code></pre>
+<p>Multiply the first by <code class="language-math math-inline">[C+1][E][E+2]</code> and insert the other two. This gives item 3 with the stated coefficient <code class="language-math math-inline">K</code>. Nothing is cancelled in this step.</p>
+<p>The contiguous relations were proved in the field of fractions of <code class="language-math math-inline">\mathbb{Z}[X]</code> at <code class="language-math math-inline">\delta = X</code>. Item 3 is an identity between polynomials in <code class="language-math math-inline">X</code> with integer coefficients, since every Racah sum is such a polynomial. Substituting <code class="language-math math-inline">X = \delta</code> gives it in <code class="language-math math-inline">R</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quantum-six-j-q-racah</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the quantum $6j$ symbols are $q$-Racah polynomials</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-quantum-six-j-q-racah</li><li>papers/quantum-observable-universe/blocks/prop-quantum-six-j-identities</li></ul></dd>
+<dt>text</dt><dd>quantum-six-j-q-racah-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

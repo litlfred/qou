@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ml82",
+  "dcterms:title": "Link Remark 1.3 of yekutieli2014-descent to the Lean that carries it, after a second reader compares them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T17:43:31Z",
+  "dcterms:modified": "2026-12-23T17:49:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ml82--link-remark-1-3-of-yekutieli2014-descent-to-the-le.md"
+  },
+  "dcterms:description": "**79 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 4 are in the companion papers.\n\nBlocks that cite it: `conj:cosimplicial-crossed-groupoid`, `def:ccg-cosimplicial-identities`, `def:yekutieli-triple`, `lem:ccg-crossed-module-structure`, `prf:ccg-crossed-module-structure`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `arxiv-1109.1919v3#remark:1.3` in `library/arxiv-1109.1919v3/candidates.json`.\n\nLean that cites it and looks like it: `CrossedModule` in `folio/quantum-observable-universe/lean/QOU/LiftingDescent/CosimplicialCrossedGroupoid.lean`. This was matched by name and reference only. It has no `Cited result: arxiv-1109.1919v3#remark:1.3` line, so the audit counts the result as not stated.\n\nPlaces that cite it:\n- `folio/quantum-observable-universe/lean/QOU/LiftingDescent/CosimplicialCrossedGroupoid.lean:65`\n- `folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure-proof.md:3`\n- `folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure.lean:41`\n- `folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure.lean:80`\n- `folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure.md:1`\n- `folio/quantum-observable-universe/lifting-and-descent/cosimplicial-crossed-groupoid.lean:88`\n\n## Done when\n\n- The Lean declaration is compared with the source, and carries the line `Cited result: <claim id>` for `arxiv-1109.1919v3#remark:1.3`, marked `(part; missing: ...)` if it covers less than the source.\n- **Before any proof starts, an agent other than the one who wrote the Lean statement reads it against the source and signs off here, by name and date.**\n- `python3 scripts/library-claim-citation-audit.py` shows the result as stated, partial or proved.\n- A Lean pull request has litlfred's yes on a card first.\n\nClaimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.\n\nSecond reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Does not match, not tagged. Remark 1.3 is explanatory (a crossed groupoid with one object is a crossed module; formalization_candidate false). CosimplicialCrossedGroupoid.lean defines CrossedModule directly and has no crossed-groupoid structure, so the remark has nothing to be stated against. Suggest: close as not a formal claim, or define the crossed groupoid and prove the one-object equivalence.\n\n2026-12-23T19:12Z, claimed by \"Prove cited information and knot results in Lean\" (lane R5-N7, https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H). Plan: define crossed groupoids, their morphisms and cosimplicial objects as in Definitions 1.2 to 1.8, prove Remark 1.3 (one object = crossed module), Lemma 2.5 and Theorem 2.4. Only 3-truncated semi-cosimplicial objects are needed, as the source remarks."
+}
