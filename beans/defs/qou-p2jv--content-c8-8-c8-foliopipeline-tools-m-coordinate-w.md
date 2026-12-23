@@ -9,7 +9,7 @@ tags:
     - migration
     - content
 created_at: 2026-10-04T16:35:57Z
-updated_at: 2026-12-23T08:16:25Z
+updated_at: 2026-12-23T09:29:49Z
 parent: qou-k3er
 ---
 
@@ -36,3 +36,5 @@ With the folder fixed, braid-word-closure-check reports 5 rows. Three are stabil
 Patch: /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/.
 
 2026-12-23: 24 Tool nodes, the coverage test and the folder fix in four checks are committed (issue #18152, patch lane-R5-N4-pending/p2jv.patch); opens as a PR after #18096. The braid-word check's five reports: three stabilised torus words in knot-particle-dictionary-table1 (correct as written), and two tables that mix 0-based and 1-based generators (fundamental-knots-operator-basis, particle-knot-catalogue), now on an owner card.
+
+2026-12-23: two tests in folio/pipeline fail on main bc793d5bc0 as well as with this change, so they are not from it: ega-sga-remarks-audit.test.ts (sec:mass-complements-habiro has 38 blocks, limit 35; needs a sub-split) and lean-vacuity-ledger-foreign-entries.test.ts (a fixed entry is no longer retired from the ledger, line 143). The two mixed knot tables are fixed under issue #18174.
