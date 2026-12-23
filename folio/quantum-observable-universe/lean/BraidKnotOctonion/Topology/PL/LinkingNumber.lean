@@ -10,21 +10,24 @@ set_option autoImplicit false
 /-!
 # The PL linking number, computed through a cone
 
-For closed polygons `P` and `Q` in `ℝ³` and a point `o`, the cone over `P` from `o` is the union
-of the triangles `o P.v i P.v (i+1)`. Its signed intersection with `Q` is
+Let `𝕜` be a linearly ordered commutative ring. For closed polygons `P` and `Q` in `𝕜³` and a point
+`o`, the cone over `P` from `o` is the union of the triangles `o P.v i P.v (i+1)`. Its signed
+intersection with `Q` is
 
     lk_o(P, Q) = ∑ⱼ ∑ᵢ ι(Q.v j Q.v (j+1), o P.v i P.v (i+1)).
 
 This file proves that `lk_o(P, Q)`, under explicit general-position hypotheses,
 
 * does not depend on the cone point `o` (`lkCone_indep`);
-* is unchanged by a Δ-move of `P` whose triangle misses `Q` (`lkCone_delta_left`);
-* is unchanged by a Δ-move of `Q` whose triangle misses `P` (`lkCone_delta_right`).
+* is unchanged by a Δ-move of `P` whose triangle `Q` does not cross (`lkCone_delta_left`);
+* is unchanged by a Δ-move of `Q` whose triangle `P` does not cross (`lkCone_delta_right`).
 
 Each proof is a double telescoping sum. The cone-point step and the left Δ-move use the
 tetrahedron identity `tetra_identity`; the right Δ-move uses the two-triangle identity
-`iotaBoundary_symm`. A crossing with a triangle that misses the other polygon is zero by
-`iota_ne_zero_meets`.
+`iotaBoundary_symm`. The signed intersection with a triangle that the other polygon does not
+cross (`Crosses`) is zero by `iota_ne_zero_crosses`. When positive scalars are invertible, as over
+an ordered field, an edge that misses a triangle does not cross it (`not_crosses_of_disjoint`).
+Over `ℤ` that fails: a segment has no points but its two ends.
 
 ## What is not here
 
@@ -36,15 +39,15 @@ namespace QOU.MathlibExt.PL
 
 open Finset Polygon
 
-local notation "E3" => Fin 3 → ℝ
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 /-! ## Telescoping around a polygon -/
 
-lemma sum_next {M : Type*} [AddCommMonoid M] (P : Polygon ℝ E3) (g : Fin (P.n + 1) → M) :
+lemma sum_next {M : Type*} [AddCommMonoid M] (P : Polygon 𝕜 (Fin 3 → 𝕜)) (g : Fin (P.n + 1) → M) :
     ∑ i, g (P.next i) = ∑ i, g i :=
   Equiv.sum_comp (finRotate (P.n + 1)) g
 
-lemma telescope (P : Polygon ℝ E3) (g : Fin (P.n + 1) → ℤ) :
+lemma telescope (P : Polygon 𝕜 (Fin 3 → 𝕜)) (g : Fin (P.n + 1) → ℤ) :
     ∑ i, (g (P.next i) - g i) = 0 := by
   rw [Finset.sum_sub_distrib, sum_next, sub_self]
 
@@ -54,17 +57,17 @@ lemma sI_mul_self (b : Bool) : sI b * sI b = 1 := by cases b <;> rfl
 
 lemma sI_not (b : Bool) : sI (!b) = - sI b := by cases b <;> rfl
 
-lemma det4_swap01 (a b c d : E3) : det4 b a c d = - det4 a b c d := by
+lemma det4_swap01 (a b c d : Fin 3 → 𝕜) : det4 b a c d = - det4 a b c d := by
   simp only [det4]; ring
 
-lemma det4_swap23 (a b c d : E3) : det4 a b d c = - det4 a b c d := by
+lemma det4_swap23 (a b c d : Fin 3 → 𝕜) : det4 a b d c = - det4 a b c d := by
   simp only [det4]; ring
 
-lemma det4_swap12 (a b c d : E3) : det4 a c b d = - det4 a b c d := by
+lemma det4_swap12 (a b c d : Fin 3 → 𝕜) : det4 a c b d = - det4 a b c d := by
   simp only [det4]; ring
 
 /-- Reversing the segment negates the crossing. -/
-lemma iota_swap {p q a b c : E3}
+lemma iota_swap {p q a b c : Fin 3 → 𝕜}
     (h3 : det4 p q a b ≠ 0) (h4 : det4 p q b c ≠ 0) (h5 : det4 p q c a ≠ 0) :
     iota q p a b c = - iota p q a b c := by
   unfold iota
@@ -77,20 +80,24 @@ lemma iota_swap {p q a b c : E3}
   generalize posB (det4 p q c a) = x5
   cases x1 <;> cases x2 <;> cases x3 <;> cases x4 <;> cases x5 <;> decide
 
-/-- A nonzero crossing puts a point of the segment in the triangle. -/
-lemma iota_eq_zero_of_disjoint {p q a b c : E3}
-    (h : Disjoint (segment ℝ p q) (convexHull ℝ {a, b, c})) : iota p q a b c = 0 := by
-  by_contra hne
-  obtain ⟨x, hx1, hx2⟩ := iota_ne_zero_meets hne
-  exact Set.disjoint_left.mp h hx1 hx2
+/-- A segment that does not cross a triangle has signed intersection `0` with it. -/
+lemma iota_eq_zero {p q a b c : Fin 3 → 𝕜} (h : ¬ Crosses p q a b c) : iota p q a b c = 0 :=
+  not_not.1 fun hne => h (iota_ne_zero_crosses hne)
 
+/-- When positive scalars are invertible, a segment that misses a triangle has signed intersection
+`0` with it. -/
+lemma iota_eq_zero_of_disjoint (hu : ∀ x : 𝕜, 0 < x → IsUnit x) {p q a b c : Fin 3 → 𝕜}
+    (h : Disjoint (segment 𝕜 p q) (convexHull 𝕜 {a, b, c})) : iota p q a b c = 0 :=
+  iota_eq_zero (not_crosses_of_disjoint hu h)
 
 /-! ## Edge sums and subdivision -/
 
 /-- The sum of `F` over the oriented edges of a polygon. -/
-def edgeSum (P : Polygon ℝ E3) (F : E3 → E3 → ℤ) : ℤ := ∑ i, F (P.v i) (P.v (P.next i))
+def edgeSum (P : Polygon 𝕜 (Fin 3 → 𝕜))
+    (F : (Fin 3 → 𝕜) → (Fin 3 → 𝕜) → ℤ) : ℤ := ∑ i, F (P.v i) (P.v (P.next i))
 
-lemma edgeSum_subdivideLast (P : Polygon ℝ E3) (c : E3) (F : E3 → E3 → ℤ) :
+lemma edgeSum_subdivideLast (P : Polygon 𝕜 (Fin 3 → 𝕜)) (c : Fin 3 → 𝕜)
+    (F : (Fin 3 → 𝕜) → (Fin 3 → 𝕜) → ℤ) :
     edgeSum (P.subdivideLast c) F =
       edgeSum P F - F (P.v (Fin.last _)) (P.v 0) + F (P.v (Fin.last _)) c + F c (P.v 0) := by
   have h0 : (0 : Fin (P.n + 2)) = (0 : Fin (P.n + 1)).castSucc := rfl
@@ -113,11 +120,11 @@ lemma edgeSum_subdivideLast (P : Polygon ℝ E3) (c : E3) (F : E3 → E3 → ℤ
 /-! ## The cone count -/
 
 /-- The signed intersection of `Q` with the cone over `P` from `o`. -/
-noncomputable def lkCone (o : E3) (P Q : Polygon ℝ E3) : ℤ :=
+noncomputable def lkCone (o : Fin 3 → 𝕜) (P Q : Polygon 𝕜 (Fin 3 → 𝕜)) : ℤ :=
   ∑ j, ∑ i, iota (Q.v j) (Q.v (Q.next j)) o (P.v i) (P.v (P.next i))
 
 /-- **The cone count does not depend on the cone point** (general position). -/
-theorem lkCone_indep (o o' : E3) (P Q : Polygon ℝ E3)
+theorem lkCone_indep (o o' : Fin 3 → 𝕜) (P Q : Polygon 𝕜 (Fin 3 → 𝕜))
     (hgen : ∀ i j, GenPos6 (Q.v j) (Q.v (Q.next j)) o o' (P.v i) (P.v (P.next i))) :
     lkCone o P Q = lkCone o' P Q := by
   -- the tetrahedron identity on `o o' a b`, rearranged
@@ -159,12 +166,11 @@ theorem lkCone_indep (o o' : E3) (P Q : Polygon ℝ E3)
     simp [hspoke, hin]
   linarith
 
-/-- **A Δ-move of `P` does not change the cone count**, when its triangle misses `Q`
+/-- **A Δ-move of `P` does not change the cone count**, when `Q` does not cross its triangle
 (general position). -/
-theorem lkCone_delta_left (o c : E3) (P Q : Polygon ℝ E3)
+theorem lkCone_delta_left (o c : Fin 3 → 𝕜) (P Q : Polygon 𝕜 (Fin 3 → 𝕜))
     (hgen : ∀ j, GenPos6 (Q.v j) (Q.v (Q.next j)) o (P.v (Fin.last _)) c (P.v 0))
-    (hdisj : ∀ j, Disjoint (segment ℝ (Q.v j) (Q.v (Q.next j)))
-      (convexHull ℝ {P.v (Fin.last _), c, P.v 0})) :
+    (hc : ∀ j, ¬ Crosses (Q.v j) (Q.v (Q.next j)) (P.v (Fin.last _)) c (P.v 0)) :
     lkCone o (P.subdivideLast c) Q = lkCone o P Q := by
   set a := P.v (Fin.last P.n)
   set b := P.v 0
@@ -179,7 +185,7 @@ theorem lkCone_delta_left (o c : E3) (P Q : Polygon ℝ E3)
     have h := tetra_identity (hgen j)
     have h2 := congrArg (sI (posB (det4 o a c b)) * ·) h
     simp only [← mul_assoc, sI_mul_self, one_mul] at h2
-    rw [← h2, iota_eq_zero_of_disjoint (hdisj j)]; ring
+    rw [← h2, iota_eq_zero (hc j)]; ring
   rw [hL, hR]
   simp_rw [edgeSum_subdivideLast]
   rw [← sub_eq_zero, ← Finset.sum_sub_distrib]
@@ -193,12 +199,11 @@ theorem lkCone_delta_left (o c : E3) (P Q : Polygon ℝ E3)
   rw [Finset.sum_congr rfl (fun j _ => this j), ← Finset.mul_sum,
     telescope Q (fun j => inside (Q.v j) o a c b), mul_zero]
 
-/-- **A Δ-move of `Q` does not change the cone count**, when its triangle misses `P`
+/-- **A Δ-move of `Q` does not change the cone count**, when `P` does not cross its triangle
 (general position). -/
-theorem lkCone_delta_right (o z : E3) (P Q : Polygon ℝ E3)
+theorem lkCone_delta_right (o z : Fin 3 → 𝕜) (P Q : Polygon 𝕜 (Fin 3 → 𝕜))
     (hgen : ∀ i, GenPos6 (Q.v (Fin.last _)) z (Q.v 0) o (P.v i) (P.v (P.next i)))
-    (hdisj : ∀ i, Disjoint (segment ℝ (P.v i) (P.v (P.next i)))
-      (convexHull ℝ {Q.v (Fin.last _), z, Q.v 0})) :
+    (hc : ∀ i, ¬ Crosses (P.v i) (P.v (P.next i)) (Q.v (Fin.last _)) z (Q.v 0)) :
     lkCone o P (Q.subdivideLast z) = lkCone o P Q := by
   set x := Q.v (Fin.last Q.n)
   set y := Q.v 0
@@ -216,7 +221,7 @@ theorem lkCone_delta_right (o z : E3) (P Q : Polygon ℝ E3)
       iota_swap (p := o) (q := P.v (P.next i)) (a := x) (b := z) (c := y)
         (by rw [det4_p2301 x z o]; exact h4) (by rw [det4_p2301 z y o]; exact h11)
         (by rw [det4_p2310 x y o]; simpa using h7),
-      iota_eq_zero_of_disjoint (hdisj i)] at hs
+      iota_eq_zero (hc i)] at hs
     linarith
   rw [hL, hR, edgeSum_subdivideLast]
   have : (∑ i, iota x z o (P.v i) (P.v (P.next i))) + (∑ i, iota z y o (P.v i) (P.v (P.next i))) -
@@ -229,7 +234,7 @@ theorem lkCone_delta_right (o z : E3) (P Q : Polygon ℝ E3)
 
 /-- **The cone count is symmetric** (general position): counting `Q` against the cone over `P`
 from `o` gives the same as counting `P` against the cone over `Q` from `o'`. -/
-theorem lkCone_symm (o o' : E3) (P Q : Polygon ℝ E3)
+theorem lkCone_symm (o o' : Fin 3 → 𝕜) (P Q : Polygon 𝕜 (Fin 3 → 𝕜))
     (hgen : ∀ i j, GenPos6 o' (Q.v j) (Q.v (Q.next j)) o (P.v i) (P.v (P.next i))) :
     lkCone o P Q = lkCone o' Q P := by
   have key : ∀ i j, iota (Q.v j) (Q.v (Q.next j)) o (P.v i) (P.v (P.next i)) -

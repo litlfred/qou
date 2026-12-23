@@ -295,7 +295,7 @@ lemma det_zero {u v w : Fin 3 → ℝ} (hu : u ≠ 0) (h : det₃ u v w = 0) :
 /-- **A triangle that touches `[a, b]` only in its corner `p₀`** is touched by the thrown triangles
 only there, for all high axis points or for all deep ones. -/
 theorem triangle_touch (hab : turn a b ≠ 0) {p₀ u₁ u₂ : Fin 3 → ℝ} (hp : p₀ ∈ segment ℝ a b)
-    (hF : Frame p₀ u₁ u₂) (hK : convexHull ℝ {p₀, u₁, u₂} ∩ segment ℝ a b ⊆ {p₀}) :
+    (hF : Frame ℝ p₀ u₁ u₂) (hK : convexHull ℝ {p₀, u₁, u₂} ∩ segment ℝ a b ⊆ {p₀}) :
     (∃ d₀ : ℝ, ∀ d, d₀ < d → ∀ s ∈ segment ℝ a b, ∀ t ∈ segment ℝ a b, ∀ m ∈ segment ℝ a b, ∀ η > 0,
       convexHull ℝ {s, t, beyond d m η} ∩ convexHull ℝ {p₀, u₁, u₂} ⊆ {p₀}) ∨
     ∃ d₀ : ℝ, ∀ d, d < d₀ → ∀ s ∈ segment ℝ a b, ∀ t ∈ segment ℝ a b, ∀ m ∈ segment ℝ a b, ∀ η > 0,
