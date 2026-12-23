@@ -396,4 +396,28 @@ theorem IsBring.theta (hz : IsBring k z) :
       convert this using 1
       module
 
+/-- **The unique invariant theta characteristic.** On Bring's curve there is a divisor class `Θ` with
+`2 Θ` canonical that all automorphisms leave invariant. For each subgroup `H` of index at most 2 in
+the automorphism group, every theta characteristic that `H` leaves invariant is equivalent to `Θ`.
+The automorphism group is `S₅`, so `H` is the whole group or `A₅`.
+
+Cited result: s40879-023-00706-0#corollary:5.10 (part; missing: that the meromorphic functions on
+the Riemann surface of Bring's curve are this function field) -/
+theorem IsBring.unique_theta (hz : IsBring k z) :
+    ∃ K Θ : curvePoints k E →₀ ℤ, IsCanonicalDivisor k 4 K ∧ (2 : ℤ) • Θ - K ∈ principal k E ∧
+      (∀ τ : E ≃ₐ[k] E, move τ Θ - Θ ∈ principal k E) ∧
+      ∀ H : Subgroup (E ≃ₐ[k] E), H = ⊤ ∨ H.index = 2 → ∀ D : curvePoints k E →₀ ℤ,
+        (2 : ℤ) • D - K ∈ principal k E → (∀ τ ∈ H, move τ D - D ∈ principal k E) →
+          D - Θ ∈ principal k E := by
+  obtain ⟨σ, _, _, _, _, _, _, _, _, _, _, K, Θ, hσ, -, -, -, -, -, -, -, -, -, -, -, -, -, hK, -, -,
+    -, h2, hinv, huniq⟩ := hz.theta
+  refine ⟨K, Θ, hK, h2, hinv, fun H hH D hD hτ => huniq D hD (hτ σ ?_)⟩
+  rcases hH with rfl | hH
+  · exact Subgroup.mem_top σ
+  · have h1 : σ = (σ ^ 2) ^ 3 := by
+      have h5 : σ ^ 5 = 1 := hσ ▸ pow_orderOf_eq_one σ
+      rw [← pow_mul, show 2 * 3 = 5 + 1 from rfl, pow_succ, h5, one_mul]
+    rw [h1]
+    exact H.pow_mem (Subgroup.sq_mem_of_index_two hH σ) 3
+
 end RiemannRoch

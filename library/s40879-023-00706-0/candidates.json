@@ -951,15 +951,13 @@
    "block_id": "cor-sec-020-02",
    "block_iri": "library/s40879-023-00706-0/blocks/cor-sec-020-02",
    "claim_id": "s40879-023-00706-0#corollary:5.10",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/VertexLocalTauModel.lean:hecke_relation_at_i",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/TauFunctorReduction.lean:observationFrame_cyclic",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/PeriodMapWeightReduction.lean:equal_split",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LiftFromReality.lean:swap_conj_blocks",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/BringTheta.lean:IsBring.unique_theta"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved for the function field of Bring's curve: exactly one class of theta characteristics is invariant under all automorphisms, and it is also the only one invariant under a subgroup of index 2, which is A5. Not proved: that the meromorphic functions on the Riemann surface are this function field.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
