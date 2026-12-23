@@ -33,6 +33,7 @@ import BraidKnotOctonion.CoveringDegreeRamification
 import BraidKnotOctonion.CuspShapeBarParity
 import BraidKnotOctonion.DeltaLambdaL1Ceiling
 import BraidKnotOctonion.DepthOneHookClassification
+import BraidKnotOctonion.EfficientPermCatalan
 import BraidKnotOctonion.ExplicitCentralIdempotentGeneral
 import BraidKnotOctonion.FigureEightDeformedMeridianWinding
 import BraidKnotOctonion.FourOneQZeilbergerBarParity
@@ -516,6 +517,15 @@ import MathlibExt.Electrical.KronGroebnerElimination
 import MathlibExt.Electrical.ElectricalLieTwo
 import MathlibExt.Electrical.ElectricalLieC3
 import MathlibExt.Electrical.ElectricalLieStabilizer
+import MathlibExt.Electrical.ElectricalWords
+import MathlibExt.Electrical.ElectricalCells
+import MathlibExt.Electrical.ElectricalCellHomeo
+import MathlibExt.Electrical.ElectricalRepresentation
+import MathlibExt.Electrical.ElectricalResponse
+import MathlibExt.Electrical.ElectricalPlanar
+import MathlibExt.Electrical.EfficientPerm
+import MathlibExt.Electrical.ElectricalEfficient
+import MathlibExt.Electrical.ElectricalOrbit
 import QOU.Transcendental.Electrical.ElectricalExpTypeB
 import MathlibExt.Electrical.KenyonWilson
 import MathlibExt.Electrical.SeriesParallel

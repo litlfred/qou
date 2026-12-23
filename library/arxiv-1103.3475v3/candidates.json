@@ -188,17 +188,16 @@
    "block_id": "thm-sec-006-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/thm-sec-006-01",
    "claim_id": "arxiv-1103.3475v3#theorem:4.1",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/NonabelianKron.lean:electrical_braid",
-    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:electrical_braid_kks"
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalSymplectic.lean:symplectic_theorem_4_1"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "extracted_statement": "The elements ui(a) satisfy the relations",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F8, F10, F7",
-   "lean_note": "Relation (3) is proved in the nilpotent realisation (e^2 = f^2 = 0, efe = e, fef = f). Relations (1), (2) and the general group EL_{2n} have no Lean proof. Earlier note: Item (3) proved in the nilpotent realisation (corpus); items (1)-(2) are immediate there.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)",
+   "lean_note": "All three relations are proved over every commutative ring, for the symplectic group with a path of vectors; in (3) the hypothesis is that a+c+abc is invertible.",
+   "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)",
    "linked_claims": [
     {
      "claim": "arxiv-solv-int-9801015v1#equation:7",
@@ -249,9 +248,17 @@
    "block_id": "prop-sec-007-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/prop-sec-007-01",
    "claim_id": "arxiv-1103.3475v3#proposition:4.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean:proposition_4_2",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean:evalWord_injective",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean:eq_of_evalWord_eq",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCellHomeo.lean:proposition_4_2_symplectic",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCellHomeo.lean:isEmbedding_evalWord"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved over every ordered commutative ring in which positive elements are units, with a topology in which addition, multiplication and inversion of units are continuous (the paper has the real numbers). Disjointness and injectivity need no order: the parameters may be any elements that are not zero divisors, in any commutative ring.",
+   "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "theorem",
@@ -272,9 +279,22 @@
    "block_id": "thm-sec-008-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/thm-sec-008-01",
    "claim_id": "arxiv-1103.3475v3#theorem:4.3",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalPlanar.lean:theorem_4_3",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalPlanar.lean:planarResponse_vOp",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalResponse.lean:graph_spike",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalResponse.lean:graph_edge",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalResponse.lean:spikeResponse_entry",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalResponse.lean:edgeResponse_entry",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalResponse.lean:behaviour_spike",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalResponse.lean:behaviour_edge",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalResponse.lean:exists_hasResponse",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalRepresentation.lean:exists_unique_hom"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved over every ordered commutative ring in which positive elements are units, for networks drawn in the closed half plane with loops and parallel edges allowed. Formula (1) is spikeResponse_entry and edgeResponse_entry. The action comes from a representation of the whole electrical group on boundary voltages and currents, so the proof does not use Proposition 4.2.",
+   "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "example",
@@ -318,9 +338,16 @@
    "block_id": "thm-sec-008-02",
    "block_iri": "library/arxiv-1103.3475v3/blocks/thm-sec-008-02",
    "claim_id": "arxiv-1103.3475v3#theorem:4.5",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalOrbit.lean:theorem_4_5",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalOrbit.lean:graph_zero_series",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalEfficient.lean:map_evalWord_injective",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalEfficient.lean:eq_of_map_evalWord_eq"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved over every ordered commutative ring in which positive elements are units. Injectivity and disjointness are proved in any commutative ring for parameters that are not zero divisors, without the results of Curtis-Ingerman-Morrow and de Verdiere-Gitler-Vertigan that the paper cites. The formula u_{i+-1}(a) u_i(b) L_0 = u_i(1/a + b) L_0 in the proof has a misprint: the parameter is 1/(a + 1/b) (graph_zero_series).",
+   "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
@@ -341,9 +368,14 @@
    "block_id": "cor-sec-008-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/cor-sec-008-01",
    "claim_id": "arxiv-1103.3475v3#corollary:4.6",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/EfficientPermCatalan.lean:card_efficient",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/EfficientPermCatalan.lean:efficientToSYT_bijective"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved with the bijection to standard Young tableaux of shape (n+1, n).",
+   "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
@@ -387,9 +419,13 @@
    "block_id": "lem-sec-009-01",
    "block_iri": "library/arxiv-1103.3475v3/blocks/lem-sec-009-01",
    "claim_id": "arxiv-1103.3475v3#lemma:4.8",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalOrbit.lean:lemma_4_8"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved over every ordered commutative ring, for any number of generators up to 2n+1.",
+   "lean_updated": "2026-12-23 qou-elie (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
