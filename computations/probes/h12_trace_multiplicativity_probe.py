@@ -83,7 +83,6 @@ import mpmath as mp  # noqa: E402
 from _precision import fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 40
 WITNESS = "computations/deltalambda/helium4-mu4-cluster-moment.witness.json"
 
 
@@ -94,70 +93,71 @@ def load_committed():
 
 
 def main() -> int:
-    t0 = time.monotonic()
-    m = load_committed()
-    mu2 = {k: mp.mpf(str(v)) for k, v in m["mu2_per_bond"].items()}
-    mu3 = {k: mp.mpf(str(v)) for k, v in m["mu3_per_triangle"].items()}
+    with mp.workdps(max(70, mp.mp.dps)):
+        t0 = time.monotonic()
+        m = load_committed()
+        mu2 = {k: mp.mpf(str(v)) for k, v in m["mu2_per_bond"].items()}
+        mu3 = {k: mp.mpf(str(v)) for k, v in m["mu3_per_triangle"].items()}
 
-    rows = []
-    upper, lower = [], []
-    for t, v3 in mu3.items():
-        idx = tuple(int(c) for c in t if c.isdigit())
-        bonds = [str(tuple(sorted(p))) for p in itertools.combinations(idx, 2)]
-        b = [mu2[x] for x in bonds]
-        S2 = b[0] * b[1] + b[0] * b[2] + b[1] * b[2]
-        P = b[0] * b[1] * b[2]
-        disc = S2 ** 2 + 4 * v3 * P
-        if disc < 0:
-            rows.append({"triangle": t, "real_roots": False})
-            continue
-        r1 = (S2 + mp.sqrt(disc)) / (2 * v3)
-        r2 = (S2 - mp.sqrt(disc)) / (2 * v3)
-        upper.append(r1)
-        lower.append(r2)
-        rows.append({"triangle": t, "bonds": bonds,
-                     "g0_root_upper": fmt(r1), "g0_root_lower": fmt(r2)})
+        rows = []
+        upper, lower = [], []
+        for t, v3 in mu3.items():
+            idx = tuple(int(c) for c in t if c.isdigit())
+            bonds = [str(tuple(sorted(p))) for p in itertools.combinations(idx, 2)]
+            b = [mu2[x] for x in bonds]
+            S2 = b[0] * b[1] + b[0] * b[2] + b[1] * b[2]
+            P = b[0] * b[1] * b[2]
+            disc = S2 ** 2 + 4 * v3 * P
+            if disc < 0:
+                rows.append({"triangle": t, "real_roots": False})
+                continue
+            r1 = (S2 + mp.sqrt(disc)) / (2 * v3)
+            r2 = (S2 - mp.sqrt(disc)) / (2 * v3)
+            upper.append(r1)
+            lower.append(r2)
+            rows.append({"triangle": t, "bonds": bonds,
+                         "g0_root_upper": fmt(r1), "g0_root_lower": fmt(r2)})
 
-    def spread(vals):
-        return (max(vals) - min(vals)) / abs(sum(vals) / len(vals))
+        def spread(vals):
+            return (max(vals) - min(vals)) / abs(sum(vals) / len(vals))
 
-    sp_u, sp_l = spread(upper), spread(lower)
-    # A common g0 would need BOTH branches consistent to numerical noise.
-    TOL = mp.mpf("1e-9")
-    multiplicative = (sp_u < TOL) or (sp_l < TOL)
+        sp_u, sp_l = spread(upper), spread(lower)
+        # A common g0 would need BOTH branches consistent to numerical noise.
+        TOL = mp.mpf("1e-9")
+        multiplicative = (sp_u < TOL) or (sp_l < TOL)
 
-    print("If g were multiplicative, one g0 must solve all four triangles.")
-    for r in rows:
-        print(f"  {r['triangle']}: upper={r.get('g0_root_upper')}  "
-              f"lower={r.get('g0_root_lower')}")
-    print()
-    print(f"  upper-branch relative spread = {mp.nstr(sp_u, 6)}")
-    print(f"  lower-branch relative spread = {mp.nstr(sp_l, 6)}")
-    print(f"  multiplicative (tol {mp.nstr(TOL,3)})? {multiplicative}")
+        print("If g were multiplicative, one g0 must solve all four triangles.")
+        for r in rows:
+            print(f"  {r['triangle']}: upper={r.get('g0_root_upper')}  "
+                  f"lower={r.get('g0_root_lower')}")
+        print()
+        print(f"  upper-branch relative spread = {mp.nstr(sp_u, 6)}")
+        print(f"  lower-branch relative spread = {mp.nstr(sp_l, 6)}")
+        print(f"  multiplicative (tol {mp.nstr(TOL,3)})? {multiplicative}")
 
-    w = WitnessBuilder("h12-trace-multiplicativity", start_time=t0)
-    w.set_description(
-        "Is the H12 subset-trace multiplicative over bond subsets? Reconciles "
-        "#6152's n=4 identity failure with the committed He4 witness's "
-        "'alternation REPRODUCED'. Consistency test across the four He4 "
-        "triangles for a single g0; uses only committed data, no new H12 "
-        "evaluation.")
-    w.add_data("source_witness", WITNESS)
-    w.add_data("per_triangle", rows)
-    w.add_data("upper_branch_relative_spread", fmt(sp_u))
-    w.add_data("lower_branch_relative_spread", fmt(sp_l))
-    w.add_data("multiplicative", multiplicative)
-    w.add_data("reading", (
-        "No single g0 solves all four triangles, so the H12 subset-trace is "
-        "NOT a multiplicative Mayer weight. A Mayer/Ursell identity should "
-        "therefore not be expected to hold of it at ANY order; #6152's n=3 "
-        "match is the coincidence to explain, not its n=4 miss. This says "
-        "nothing against the alternation, which the committed He4 witness "
-        "reproduces."))
-    w.add_assertion("multiplicativity_refuted", multiplicative, False)
-    w.save()
-    print(f"\nwall {time.monotonic()-t0:.1f}s")
-    return 0
+        w = WitnessBuilder("h12-trace-multiplicativity", start_time=t0)
+        w.set_description(
+            "Is the H12 subset-trace multiplicative over bond subsets? Reconciles "
+            "#6152's n=4 identity failure with the committed He4 witness's "
+            "'alternation REPRODUCED'. Consistency test across the four He4 "
+            "triangles for a single g0; uses only committed data, no new H12 "
+            "evaluation.")
+        w.add_data("source_witness", WITNESS)
+        w.add_data("per_triangle", rows)
+        w.add_data("upper_branch_relative_spread", fmt(sp_u))
+        w.add_data("lower_branch_relative_spread", fmt(sp_l))
+        w.add_data("multiplicative", multiplicative)
+        w.add_data("reading", (
+            "No single g0 solves all four triangles, so the H12 subset-trace is "
+            "NOT a multiplicative Mayer weight. A Mayer/Ursell identity should "
+            "therefore not be expected to hold of it at ANY order; #6152's n=3 "
+            "match is the coincidence to explain, not its n=4 miss. This says "
+            "nothing against the alternation, which the committed He4 witness "
+            "reproduces."))
+        w.add_assertion("multiplicativity_refuted", multiplicative, False)
+        w.save()
+        print(f"\nwall {time.monotonic()-t0:.1f}s")
+        return 0
 
 
 if __name__ == "__main__":

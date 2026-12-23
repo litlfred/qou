@@ -208,7 +208,7 @@ def main() -> int:
             "arithmetic floor and are therefore a statement about "
             "the working precision, not about the mathematics: see "
             "max_centrality_residue / max_closed_form_residue, "
-            f"measured at the live compute precision (mp.dps = "
+            f"measured at the live compute precision (dps = "
             f"{mp.dps}). The previous wording, '~1e-50 (mpmath "
             "50 dps)', was written when the default was 50 dps and "
             "was stale by 20 orders once the floor moved to 70."

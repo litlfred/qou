@@ -59,7 +59,6 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 DPS = 80
 set_compute_dps(DPS)
-mp.mp.dps = DPS
 
 VAR_NAMES = ["x_p", "x_n", "x_d", "x_t", "x_h", "x_alpha"]
 A0 = sp.Matrix(
@@ -311,7 +310,6 @@ def reduce_monomial(
 def main() -> int:
     t0 = time.monotonic()
     set_compute_dps(DPS)
-    mp.mp.dps = DPS
 
     with mp.workdps(DPS + 10):
         q0 = +q_at(DPS + 10)

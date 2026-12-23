@@ -53,7 +53,6 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 DPS = 80
 set_compute_dps(DPS)
-mp.mp.dps = DPS
 
 # Convert centralized PDG 4-decimal validation numbers via exact string formatting (zero float math)
 PDG_GA_STR = f"{G_A_PDG:.4f}"
@@ -402,7 +401,6 @@ def run_test2_discrete_strata(q0: mpf) -> dict[str, object]:
 def main() -> int:
     t0 = time.monotonic()
     set_compute_dps(DPS)
-    mp.mp.dps = DPS
 
     with mp.workdps(DPS + 10):
         q0 = +q_at(DPS + 10)

@@ -131,29 +131,29 @@ def wedderburn_sum_norm(n: int, q) -> "mp.mpf":
 
 def fit_h0_h2(n: int, sample_q_strs: list[str], dps: int = 50) -> dict:
     """Fit `(1/n) · Σ dim_q V_λ` ≈ a_0 + a_2·h² (truncated, mpf solve)."""
-    mp.mp.dps = max(mp.mp.dps, dps)
-    n_samples = len(sample_q_strs)
-    if n_samples < 2:
-        raise ValueError("need ≥ 2 samples")
-    # Take 5 samples, fit a 5-coefficient polynomial in h² to be safe
-    # (h⁰, h², h⁴, h⁶, h⁸), then report only a_0 and a_2.
-    used = sample_q_strs[:5]
-    if len(used) < 5:
-        raise ValueError("need ≥ 5 samples for 5-coef fit")
-    even_orders = [0, 2, 4, 6, 8]
-    h_vals = []
-    y_vals = []
-    for q_str in used:
-        q = mp.mpf(q_str)
-        h = q - 1 / q
-        h_vals.append(h)
-        y_vals.append(wedderburn_sum_norm(n, q))
-    V = mp.matrix(5, 5)
-    for i in range(5):
-        for j, ord_j in enumerate(even_orders):
-            V[i, j] = h_vals[i] ** ord_j
-    a = mp.lu_solve(V, mp.matrix(y_vals))
-    return {even_orders[j]: a[j] for j in range(5)}
+    with mp.workdps(max(dps, mp.mp.dps)):
+        n_samples = len(sample_q_strs)
+        if n_samples < 2:
+            raise ValueError("need ≥ 2 samples")
+        # Take 5 samples, fit a 5-coefficient polynomial in h² to be safe
+        # (h⁰, h², h⁴, h⁶, h⁸), then report only a_0 and a_2.
+        used = sample_q_strs[:5]
+        if len(used) < 5:
+            raise ValueError("need ≥ 5 samples for 5-coef fit")
+        even_orders = [0, 2, 4, 6, 8]
+        h_vals = []
+        y_vals = []
+        for q_str in used:
+            q = mp.mpf(q_str)
+            h = q - 1 / q
+            h_vals.append(h)
+            y_vals.append(wedderburn_sum_norm(n, q))
+        V = mp.matrix(5, 5)
+        for i in range(5):
+            for j, ord_j in enumerate(even_orders):
+                V[i, j] = h_vals[i] ** ord_j
+        a = mp.lu_solve(V, mp.matrix(y_vals))
+        return {even_orders[j]: a[j] for j in range(5)}
 
 
 def main() -> int:
