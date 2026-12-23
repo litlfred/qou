@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:discrete-energy-circulation-interpretation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-discrete-energy-circulation-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:discrete-energy-circulation-interpretation",
+  "kind": "remark",
+  "title": "The finite complex as a model of the $q$-Navier--Stokes system",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-energy-circulation",
+    "papers/quantum-observable-universe/blocks/def-q-navier-stokes",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
+    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared"
+  ],
+  "cites": [
+    "references/mohamed-hirani-samtaney2016"
+  ],
+  "tags": [
+    "navier-stokes",
+    "discrete-exterior-calculus",
+    "kelvin-circulation"
+  ],
+  "text": "discrete-energy-circulation-interpretation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-discrete-energy-circulation-interpretation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:discrete-energy-circulation-interpretation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-discrete-energy-circulation-interpretation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:discrete-energy-circulation-interpretation">en/quantum-observable-universe/#rem:discrete-energy-circulation-interpretation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark I.11.25</span> <strong>The finite complex as a model of the <code class="language-math math-inline">q</code>-Navier--Stokes system.</strong> The equation of the <a href="../../../../../en/quantum-observable-universe/#prop:discrete-energy-circulation">discrete identities</a> is a finite form of the <a href="../../../../../en/quantum-observable-universe/#def:q-navier-stokes"><code class="language-math math-inline">q</code>-Navier--Stokes system</a> at constant density, with <code class="language-math math-inline">p</code> standing for <code class="language-math math-inline">p/\rho</code> and without the quantum potential and the extra stress. There <code class="language-math math-inline">d_0</code> and <code class="language-math math-inline">d_1</code> play the part of <code class="language-math math-inline">d_q</code> and <code class="language-math math-inline">-d_k^{\mathsf T}</code> that of the divergence <code class="language-math math-inline">\delta_q</code>, so that <code class="language-math math-inline">-\Delta_1</code> is <code class="language-math math-inline">\Delta_q</code> on velocities and <code class="language-math math-inline">-\nu\Delta_1 v</code> is the viscous term <code class="language-math math-inline">+\nu_q\Delta_q v</code>. Since <code class="language-math math-inline">\langle v, \dot v\rangle</code> is the rate of change of the energy <code class="language-math math-inline">\tfrac12\langle v, v\rangle</code>, that term removes energy when <code class="language-math math-inline">\nu \ge 0</code> over an ordered ring. Where <code class="language-math math-inline">\delta_q</code> denotes the adjoint itself, as for the <a href="../../../../../en/quantum-observable-universe/#def:categorical-q-ext-deriv"><code class="language-math math-inline">q</code>-exterior derivative</a>, <code class="language-math math-inline">\Delta_q</code> has the opposite sign.</p>
+<p>The Hodge orthogonality uses <code class="language-math math-inline">d_1 d_0 = 0</code>, and for <code class="language-math math-inline">q \ne 1</code> the vanishing of <code class="language-math math-inline">d_q^2</code> is proved <a href="../../../../../en/quantum-observable-universe/#prop:categorical-dq-squared">only under a condition</a>. The other parts use only the transposes, so they do not need it. The setting is the discrete exterior calculus of <span class="cite" data-keys="mohamed-hirani-samtaney2016">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mohamed-hirani-samtaney2016/">Mohamed et al. 2016</a>]</span>, here with unit Hodge stars.</p>
+<p>The hypothesis on the advection is met when the scheme uses the rotational form of the convective term, absorbs its gradient part into <code class="language-math math-inline">p</code>, and discretises the rest as <code class="language-math math-inline">B = (T - T^{\mathsf T})v</code> for a matrix <code class="language-math math-inline">T</code> that may depend on <code class="language-math math-inline">v</code>: then <code class="language-math math-inline">\langle v, B\rangle = \langle v, Tv\rangle - \langle Tv, v\rangle = 0</code>. It is a property of the scheme and has to be checked for each one.</p>
+<p>The third part is the discrete trace of Kelvin's theorem on a fixed complex. The full theorem follows a loop carried by the flow, which a fixed complex does not have. On a connected closed oriented surface of genus <code class="language-math math-inline">g</code> the harmonic velocities form a space of dimension <code class="language-math math-inline">2g</code> over a field of characteristic zero, one circulation for each loop in a basis of the first homology.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/discrete-energy-circulation-interpretation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/discrete-energy-circulation-interpretation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:discrete-energy-circulation-interpretation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The finite complex as a model of the $q$-Navier--Stokes system</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-discrete-energy-circulation</li><li>papers/quantum-observable-universe/blocks/def-q-navier-stokes</li><li>papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv</li><li>papers/quantum-observable-universe/blocks/prop-categorical-dq-squared</li></ul></dd>
+<dt>cites</dt><dd>references/mohamed-hirani-samtaney2016</dd>
+<dt>tags</dt><dd><ul><li>navier-stokes</li><li>discrete-exterior-calculus</li><li>kelvin-circulation</li></ul></dd>
+<dt>text</dt><dd>discrete-energy-circulation-interpretation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

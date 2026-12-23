@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-subagents.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/rt3-pass23-26-fixes-2026-12-22",
+    "sha": "bba7d6a18c8d783166b2d91de0fc032bd6593aed",
+    "pr": "claude/rt3-pass23-26-fixes-2026-12-22",
+    "run": "51189947542"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-subagents",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-subagents",
+      "title": "QOU subagents with persistent memory",
+      "description": "\"The five subagents under .claude/agents/ with project memory, what each remembers, and how a session hands them context.\"",
+      "instructionsPath": "skills/local/qou-subagents.md",
+      "instructionLines": 148,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

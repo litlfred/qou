@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/dictionary-flavor-layer.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/rt3-pass23-26-fixes-2026-12-22",
+    "sha": "bba7d6a18c8d783166b2d91de0fc032bd6593aed",
+    "pr": "claude/rt3-pass23-26-fixes-2026-12-22",
+    "run": "51189947542"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/dictionary-flavor-layer",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/dictionary-flavor-layer",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/dictionary-flavor-layer (folio/quantum-observable-universe/eightfold-way/dictionary-flavor-layer), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/dictionary-flavor-layer.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

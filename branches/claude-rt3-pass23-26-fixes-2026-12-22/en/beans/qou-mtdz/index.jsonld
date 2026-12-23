@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mtdz",
+  "dcterms:title": "Exact Markov parameters where the Ocneanu trace on H_n(q) is degenerate",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T23:40:00Z",
+  "dcterms:modified": "2026-12-22T23:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-unqc/",
+    "dcterms:identifier": "qou-unqc",
+    "dcterms:title": "GAP: name the dynamics that makes the Markov trace a FINITE-temperature Gibbs state"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mtdz--exact-markov-parameters-where-the-ocneanu-trace-is.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove the Wulff stiffness limit\" (session_01Qmmkt8B5tfg6onU4LmB8aA).\n\nAlready on main: faithful iff every weight of size n+1 is nonzero\n(OcneanuTraceFaithful.ocneanuTrace_faithful_iff); finite bad set; the level-2\ntrace is degenerate from H_3 on and nondegenerate on H_n/rad\n(TraceQuotFrobeniusGram.quot_pairing_nondegenerate_left).\n\nThis bean: name the bad set. Lean file\nBraidKnotOctonion/OcneanuTraceDegenerateParameters.lean, branch\nclaude/markov-trace-degenerate-z-2026-12-22:\nocneanuTrace_faithful_iff_params -- faithful iff for every 1 <= m <= n,\nq(q^{2m}-1)z != q^{2m}(q^2-1) and q(q^{2m}-1)z != -(q^2-1).\n\n## Done when\n- the Lean-only PR is merged (owner card first)."
+}

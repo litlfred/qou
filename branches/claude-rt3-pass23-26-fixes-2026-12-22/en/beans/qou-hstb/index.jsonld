@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hstb",
+  "dcterms:title": "Homological stability for GL_N(R) in Lean, any coefficients, fields and rings of integers included",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-22T23:11:06Z",
+  "dcterms:modified": "2026-12-22T23:48:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-g7f9/",
+    "dcterms:identifier": "qou-g7f9",
+    "dcterms:title": "Formalise Borel's rank theorem in Lean (prop:borel-partial-resolution, provedIn borel1974)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hstb--homological-stability-for-gl-n-in-lean.md"
+  },
+  "dcterms:description": "Item 2 of qou-g7f9 (issue #17599). Interface agreed with the lead thread: for each n an explicit N(n) such that `KTheory.homologyMap k` of the inclusion `levelGL R N ≤ levelGL R (N+1)` is bijective in degree n for all N ≥ N(n), for any commutative coefficient ring k. Stay on `levelGL` (no Matrix).\n\n## Claimed\nSession https://claude.ai/code/session_01Qmmkt7AzQgyMqDFTWau7EB, project thread \"Prove homological stability for GL_N\", branch `claude/project-thread-7txkb2`. No PR before an owner card.\n\n## Route (on paper; nothing here is proved until a slice below says so)\nlevelGL R N acts on sequences of pairs (v_i, φ_i) with φ_i(v_j) = δ_ij. Stabilisers are the smaller levelGL. Long exact sequences replace the spectral sequence. First ring condition: every linear form on R^(s+1) kills a unimodular vector (s = 1: fields, PIDs; s = 2: Dedekind domains). Target range N(n) = 2s(n+1).\n\n## Slices\n1. acyclicity of the complex of split frames in a range\n2. transitivity and stabilisers\n3. group homology: Shapiro for a transitive G-set, conjugation acts trivially, the long-exact-sequence argument\n4. the theorem, instances for fields and Euclidean domains / PIDs\n5. Dedekind domains, so rings of integers\n6. finite stable rank (van der Kallen 1980), and sharper ranges\n\n## Status\nSlices 1 to 5 compile on branch `claude/project-thread-7txkb2` (commit 1ba40d77c9), no sorry, axioms propext / Classical.choice / Quot.sound only. Not on main, no PR yet; stacked on #17775.\n- `KTheory.homologyMap_levelGL_bijective`: any ring with `KillsUnimodular s R`, s ≥ 1, range n ≥ 2s(q+1).\n- `killsUnimodular_of_chain`, `killsUnimodular_bezout`: s = 1. `killsUnimodular_dedekind`: s = 2, range n ≥ 4(q+1).\n- `KTheory.homologyMap_levelGL_stableGL_bijective`, `..._stableGL_dedekind_bijective`: GL_n → GL.\nSlice 6 is open. The present proof cannot give it: over k[x_1, .., x_m] localised at the origin the stable rank is 1, but the form (x_1, .., x_m) kills no unimodular vector. The step that restricts to the kernel of an arbitrary form has to be replaced.\n\n## Done when\nSlices 1 to 6 are on main with no sorry and no new axioms. A slice on its own does not finish this bean."
+}

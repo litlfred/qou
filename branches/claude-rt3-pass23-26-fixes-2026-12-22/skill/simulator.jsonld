@@ -1,0 +1,26 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/simulator.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/rt3-pass23-26-fixes-2026-12-22",
+    "sha": "bba7d6a18c8d783166b2d91de0fc032bd6593aed",
+    "pr": "claude/rt3-pass23-26-fixes-2026-12-22",
+    "run": "51189947542"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/simulator",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "simulator",
+      "title": "Simulator Skill",
+      "instructionsPath": "skills/local/simulator.md",
+      "instructionLines": 233,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
