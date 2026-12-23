@@ -1958,6 +1958,7 @@ import QOU.Transcendental.SimplexGluing.TriangleCharts
 import QOU.Transcendental.SimplexGluing.EndTiling
 import QOU.Transcendental.SimplexGluing.ConeChart
 import QOU.Transcendental.SimplexGluing.CylinderChart
+import QOU.Transcendental.SimplexGluing.EndFold
 import QOU.Transcendental.SimplexGluing.EndSurface
 import QOU.Transcendental.SimplexGluing.PasteMap
 import QOU.Transcendental.SimplexGluing.Paste

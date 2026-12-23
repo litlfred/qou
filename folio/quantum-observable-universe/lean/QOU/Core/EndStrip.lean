@@ -154,7 +154,8 @@ theorem EndStrip.unique {X m X' m' : R} (hm : 0 < m ∧ m < 2) (hX : -2 ≤ X �
     have h8 := min_le_right t (1 - t)
     rcases h6 with h6 | h6 <;> linarith
   have le1 : ∀ {x y : R}, x ≤ 1 → 0 ≤ y → x * y ≤ y := fun h h' => mul_le_of_le_one_left h' h
-  rcases h with ⟨rfl, h1, h2, h3⟩ | ⟨rfl, h1, h2, h3⟩ | ⟨rfl, h1, h2, h3⟩ | ⟨rfl, h1, h2, h3, h4⟩ | ⟨rfl, h1, h2, h3, h4⟩
+  rcases h with ⟨rfl, h1, h2, h3⟩ | ⟨rfl, h1, h2, h3⟩ | ⟨rfl, h1, h2, h3⟩ | ⟨rfl, h1, h2, h3, h4⟩ |
+    ⟨rfl, h1, h2, h3, h4⟩
   · rcases h' with ⟨-, k1, k2, k3⟩ | ⟨k, -⟩ | ⟨k, -⟩ | ⟨k, -⟩ | ⟨k, -⟩
     all_goals first | exact absurd k (by decide) | skip
     exact ⟨by linarith, by linarith⟩

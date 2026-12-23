@@ -36,7 +36,7 @@ theorem exists_zip_band {Z J : Type*} [TopologicalSpace Z] [TopologicalSpace J] 
       Quot fun x y : {x : Z × ℝ // (0 ≤ x.2 ∧ x.2 ≤ 1) ∧ (x.2 = 0 → ∀ y, κ y = x.1 → δ y.1.2 ≠ 0)} =>
         ((∃ z z', r₀ z z' ∧ (∀ y, κ y = z → 1 ≤ |y.1.1|) ∧ (∀ y, κ y = z' → 1 ≤ |y.1.1|) ∧
           x.1.1 = k z ∧ y.1.1 = k z') ∧ x.1.2 = 0 ∧ y.1.2 = 0) ∨ (r₁ x.1.1 y.1.1 ∧ x.1.2 = 1 ∧ y.1.2 = 1),
-      Continuous e ∧ Continuous e.symm := by
+      Continuous e ∧ Continuous e.symm ∧ ∀ z h h', e (Quot.mk _ ⟨(z, 1), h⟩) = Quot.mk _ ⟨(z, 1), h'⟩ := by
   obtain ⟨F, G, cF, cG, FG⟩ := exists_zip
   let T : Set (Z × ℝ) := {x | (0 ≤ x.2 ∧ x.2 ≤ 1) ∧ (x.2 = 0 → ∀ y, κ y = x.1 → δ y.1.2 ≠ 0)}
   let D : Set (Z × ℝ) := {x | 0 ≤ x.2 ∧ x.2 ≤ 1}
@@ -239,7 +239,8 @@ theorem exists_zip_band {Z J : Type*} [TopologicalSpace Z] [TopologicalSpace J] 
       rw [e', Φb ε he |t| j 0 (abs_nonneg t) h1 h2, h0, mul_zero]
     intro y y' h h' e1 e2 h3
     rw [one y h h3, one y' h' (by rw [e2, abs_neg]; exact h3), e1, e2, abs_neg]
-  refine ⟨⟨Quot.lift (fun x => Quot.mk _ ⟨Φ x, ΦT x⟩) ?_, Quot.lift Ψ ?_, ?_, ?_⟩, ?_, ?_⟩
+  refine ⟨⟨Quot.lift (fun x => Quot.mk _ ⟨Φ x, ΦT x⟩) ?_, Quot.lift Ψ ?_, ?_, ?_⟩, ?_, ?_,
+    fun z h h' => congrArg (Quot.mk _) (Subtype.ext (top z h))⟩
   · rintro ⟨⟨z, s⟩, hx⟩ ⟨⟨z', s'⟩, hx'⟩ (⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩)
     · dsimp only at h1 h2 h3
       subst h2 h3

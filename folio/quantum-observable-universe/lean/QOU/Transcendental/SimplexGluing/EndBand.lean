@@ -53,6 +53,7 @@ theorem exists_end_band {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ × �
         ((∀ y, κ y = z → 1 ≤ |y.1.1|) ∧ ∀ y, κ y = z' → 1 ≤ |y.1.1|) ∨
         ∃ y y', y'.1.2 = y.1.2 ∧ y'.1.1 = -y.1.1 ∧ |y.1.1| ≤ 1 ∧ κ y = z ∧ κ y' = z') ∧
       (∀ z, (∀ y, κ y = z → |y.1.2.1 - 1| ≠ 0) ↔ ∀ s d, s = 0 ∨ s = 2 → EndTile s d → d.1 = 1 → G s d ≠ z) ∧
+      (∀ s d, s = 0 ∨ s = 2 → EndTile s d → (∀ y, κ y = G s d → 1 ≤ |y.1.1|) → d.2 = 1) ∧
       ∀ s d, s = 1 ∨ s = 3 → EndTile s d → (∀ y, κ y = G s d → 1 ≤ |y.1.1|) ∧
         ∃ s' d', EndTile s' d' ∧ (s' = 0 ∨ s' = 2 → d'.1 ≠ 1) ∧ k (G s d) = G s' d' ∧
           (T s' d').2 = (if s = 1 then d.2 else -d.2) ∧ ∃ n : ℤ, (T s' d').1 = d.1 + n := by
@@ -122,16 +123,19 @@ theorem exists_end_band {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ × �
     have h6 := le1 h4 h5.le
     have h7 := mul_nonneg h3 h5.le
     have h8 := half (y.1.2.1 - 1)
-    exact (endTile_odd hs).2 ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, fun _ => ⟨by linarith, by linarith⟩⟩
+    exact (endTile_odd hs).2 ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩,
+      fun _ => ⟨by linarith, by linarith⟩⟩
   have q3 : ∀ y : Band δ, y.1.1 ≤ -1 → 1 ≤ y.1.2.1 →
       EndTile 1 (y.1.2.1 - 1, (-y.1.1 - 1) * min (y.1.2.1 - 1) (1 - (y.1.2.1 - 1)) / 4) ∧
-      EndStrip y.1.1 y.1.2.1 1 (y.1.2.1 - 1) ((-y.1.1 - 1) * min (y.1.2.1 - 1) (1 - (y.1.2.1 - 1)) / 4) := fun y h h' => by
+      EndStrip y.1.1 y.1.2.1 1 (y.1.2.1 - 1)
+        ((-y.1.1 - 1) * min (y.1.2.1 - 1) (1 - (y.1.2.1 - 1)) / 4) := fun y h h' => by
     have h1 : y.1.2.1 ≠ 1 := fun e => by linarith [(b1 y e).1]
     exact ⟨q4 y 1 _ (.inl rfl) h' h1 (by linarith) (by linarith [(bX y).1]),
       .inr (.inr (.inr (.inl ⟨rfl, lt_of_le_of_ne h' h1.symm, rfl, h, by ring⟩)))⟩
   have q3' : ∀ y : Band δ, 1 ≤ y.1.1 → 1 ≤ y.1.2.1 →
       EndTile 3 (y.1.2.1 - 1, (y.1.1 - 1) * min (y.1.2.1 - 1) (1 - (y.1.2.1 - 1)) / 4) ∧
-      EndStrip y.1.1 y.1.2.1 3 (y.1.2.1 - 1) ((y.1.1 - 1) * min (y.1.2.1 - 1) (1 - (y.1.2.1 - 1)) / 4) := fun y h h' => by
+      EndStrip y.1.1 y.1.2.1 3 (y.1.2.1 - 1)
+        ((y.1.1 - 1) * min (y.1.2.1 - 1) (1 - (y.1.2.1 - 1)) / 4) := fun y h h' => by
     have h1 : y.1.2.1 ≠ 1 := fun e => by linarith [(b1 y e).2]
     exact ⟨q4 y 3 _ (.inr rfl) h' h1 (by linarith) (by linarith [(bX y).2]),
       .inr (.inr (.inr (.inr ⟨rfl, lt_of_le_of_ne h' h1.symm, rfl, h, by ring⟩)))⟩
@@ -236,7 +240,8 @@ theorem exists_end_band {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ × �
     refine closedZ _ fun s => ?_
     -- The low collars, in the rectangles 1 and 3.
     have lowc : ∀ (s : Fin 4) (ε : ℝ), s = 1 ∨ s = 3 → IsClosed ({d : {d : ℝ × ℝ // EndTile s d} |
-        4 * d.1.2 ≤ min d.1.1 (1 - d.1.1)} ∩ (fun d => (ε * (1 + 4 * d.1.2 / min d.1.1 (1 - d.1.1)), 1 + d.1.1)) ⁻¹' V) ∧
+        4 * d.1.2 ≤ min d.1.1 (1 - d.1.1)} ∩
+          (fun d => (ε * (1 + 4 * d.1.2 / min d.1.1 (1 - d.1.1)), 1 + d.1.1)) ⁻¹' V) ∧
         ∀ d : {d : ℝ × ℝ // EndTile s d}, 4 * d.1.2 ≤ min d.1.1 (1 - d.1.1) → 0 < d.1.1 ∧ d.1.1 < 1 := by
       intro s ε hs
       have h0 : ∀ d : {d : ℝ × ℝ // EndTile s d}, 4 * d.1.2 ≤ min d.1.1 (1 - d.1.1) → 0 < d.1.1 ∧ d.1.1 < 1 := by
@@ -304,8 +309,8 @@ theorem exists_end_band {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ × �
         have hp := pos a0 a1
         have e1 : 0 ≤ 4 * b / min a (1 - a) := by positivity
         have e2 : 4 * b / min a (1 - a) ≤ 1 := (div_le_one hp).2 h
-        refine back hd (.inr (.inr (.inr (.inl ⟨rfl, by linarith, by ring, by linarith, ?_⟩)))) ⟨by linarith, by linarith⟩
-          ⟨by linarith, by linarith⟩
+        refine back hd (.inr (.inr (.inr (.inl ⟨rfl, by linarith, by ring, by linarith, ?_⟩))))
+          ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
         rw [show -(-1 * (1 + 4 * b / min a (1 - a))) - 1 = 4 * b / min a (1 - a) by ring, div_mul_cancel₀ _ hp.ne']
       constructor
       · intro h
@@ -342,8 +347,8 @@ theorem exists_end_band {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ × �
         have hp := pos a0 a1
         have e1 : 0 ≤ 4 * b / min a (1 - a) := by positivity
         have e2 : 4 * b / min a (1 - a) ≤ 1 := (div_le_one hp).2 h
-        refine back hd (.inr (.inr (.inr (.inr ⟨rfl, by linarith, by ring, by linarith, ?_⟩)))) ⟨by linarith, by linarith⟩
-          ⟨by linarith, by linarith⟩
+        refine back hd (.inr (.inr (.inr (.inr ⟨rfl, by linarith, by ring, by linarith, ?_⟩))))
+          ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
         rw [show 1 * (1 + 4 * b / min a (1 - a)) - 1 = 4 * b / min a (1 - a) by ring, div_mul_cancel₀ _ hp.ne']
       constructor
       · intro h
@@ -593,7 +598,7 @@ theorem exists_end_band {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ × �
     · rw [abs_of_nonpos (by linarith)]; linarith
     · rw [abs_of_nonneg (by linarith)]; linarith
   refine ⟨κ, C, k, .of_continuous_injective_isClosedMap cκ iκ kκ, hC, hCc, hCκ, k1,
-    fun y y' h1 h2 h3 => k2 _ y y' rfl h1 h2 h3, ?_, ?_, ?_, ?_⟩
+    fun y y' h1 h2 h3 => k2 _ y y' rfl h1 h2 h3, ?_, ?_, ?_, ?_, ?_⟩
   · intro y y' h1 h2 h3
     obtain ⟨h4, h5⟩ := abs_le.1 h3
     rcases le_total y.1.1 0 with h | h
@@ -640,6 +645,16 @@ theorem exists_end_band {Z : Type*} [TopologicalSpace Z] {G : Fin 4 → ℝ × �
         exact h 0 _ (.inl rfl) t h1 (κG t e).symm
       · obtain ⟨t, e⟩ := q2 y ⟨h', (b1 y h1).2.le⟩
         exact h 2 _ (.inr rfl) t h1 (κG t e).symm
+  · rintro s ⟨a, b⟩ hs hd h
+    obtain ⟨-, ⟨h1, h2⟩, -⟩ := (endTile_even hs).1 hd
+    refine le_antisymm h2 ?_
+    rcases hs with rfl | rfl
+    · obtain ⟨y, h3, -, h5⟩ := par₀ hd
+      have := h y h5
+      rwa [h3, abs_neg, abs_of_nonneg h1] at this
+    · obtain ⟨y, h3, -, h5⟩ := par₂ hd
+      have := h y h5
+      rwa [h3, abs_of_nonneg h1] at this
   · rintro s ⟨a, b⟩ hs hd
     refine ⟨fun y h => collar hs (Gκ hd h), ?_⟩
     have ne1 : ∀ {y : Band δ}, 1 ≤ |y.1.1| → y.1.2.1 ≠ 1 := fun {y} h e =>
