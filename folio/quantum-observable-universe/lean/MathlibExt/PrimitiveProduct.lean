@@ -1,3 +1,4 @@
+import MathlibExt.PrimitiveTransfer
 import MathlibExt.FreeGroupHomology
 import MathlibExt.GroupKunneth
 import MathlibExt.HomologicalStability
@@ -79,21 +80,11 @@ theorem primitiveHomology_free_pi (r n : ℕ) :
     rw [eq_add_of_diag k hμ hx, h₁, h₂, homologyMap_eq_zero_of_free, homologyMap_comp k p₂ j₂, h₃, map_zero,
       add_zero]
 
-/-- The product of two homomorphisms that are isomorphisms on homology is one. -/
-theorem homologyMap_prodMap_bijective [SSet.SplitChains k] {G' H' : Type u} [Group G'] [Group H'] (f : G →* G')
-    (g : H →* H') (hf : ∀ n, Function.Bijective (homologyMap k f n))
-    (hg : ∀ n, Function.Bijective (homologyMap k g n)) (n : ℕ) :
-    Function.Bijective (homologyMap k (f.prodMap g) n) := by
-  refine (Function.Bijective.of_comp_iff _ (groupHomology.kunneth_bijective (k := k) (G := G) (H := H) n)).mp ?_
-  refine (congrArg Function.Bijective (funext fun x =>
-    groupHomology.kunneth_naturality (k := k) f g n x)).mp ?_
-  exact (groupHomology.kunneth_bijective n).comp (ChainTensor.kunnethSrcMap_bijective _ _ hf hg n)
-
 /-- **Primitive classes are detected by an isomorphism on homology.** -/
 theorem mem_primitiveHomology_iff [SSet.SplitChains k] (f : G →* H)
     (hf : ∀ n, Function.Bijective (homologyMap k f n)) {n : ℕ} {x : groupHomology (Rep.trivial k G k) n} :
     homologyMap k f n x ∈ primitiveHomology k H n ↔ x ∈ primitiveHomology k G n := by
-  refine ⟨fun h => (homologyMap_prodMap_bijective k f f hf hf n).1 ?_, map_mem_primitiveHomology k f⟩
+  refine ⟨fun h => (homologyMap_prodMap_bijective f f (fun p _ => hf p) fun p _ => hf p).1 ?_, map_mem_primitiveHomology k f⟩
   rw [homologyMap_prodMap_diag, LinearMap.add_apply, map_add, homologyMap_prodMap_inl, homologyMap_prodMap_inr]
   exact h
 

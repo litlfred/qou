@@ -14,11 +14,12 @@ lattice.
   sequences of integers with spread at most `N`: every chain is a translate of exactly one chain
   of standard lattices;
 * `LatticeOrbitArgument.homologyMap_bijective`: if `H_t(B; k) → H_t(H; k)` is bijective for
-  `t ≤ n` and every `H ≥ B` fixing some standard lattice, and the groups `H_t(B; k)` are flat,
-  then `H_q(B; k) → H_q(G; k)` is bijective for `q ≤ n`.
+  `t ≤ n` and every stabiliser `H = stdStab l` of a nonempty chain of standard lattices, and the
+  groups `H_t(B; k)` are flat, then `H_q(B; k) → H_q(G; k)` is bijective for `q ≤ n`.
 
-For `O` the localisation of a Dedekind domain at a prime, the stabilisers of the standard
-lattices are commensurable with the integral group, and the hypothesis on `H` is Borel's theorem.
+For `O` the localisation of a Dedekind domain at a prime, the stabilisers of standard chains are
+again groups of lattice stabilisers at one more prime, so the hypothesis on `H` can be proved by
+induction over the primes, starting from Borel's theorem for arithmetic groups.
 -/
 
 namespace LatticeOrbitArgument
@@ -150,9 +151,34 @@ def fixStd (G : Subgroup ((Fin N → K) ≃ₗ[K] (Fin N → K))) : Subgroup G w
     conv_lhs => rw [← hg a]
     exact act_inv_act _ _
 
+variable (K N) in
+/-- The elements of `G` fixing the standard lattices with indices in `l`: the stabiliser of a
+standard chain. -/
+def stdStab (G : Subgroup ((Fin N → K) ≃ₗ[K] (Fin N → K))) (l : List ℤ) : Subgroup G where
+  carrier := {g | ∀ a ∈ l,
+    act O (g : (Fin N → K) ≃ₗ[K] (Fin N → K)) (std K N ϖ a) = std K N ϖ a}
+  mul_mem' {g h} hg hh a ha := by
+    change act O (g.1 * h.1) _ = _
+    rw [act_mul, hh a ha, hg a ha]
+  one_mem' _ _ := act_one _
+  inv_mem' {g} hg a ha := by
+    change act O (g.1⁻¹) _ = _
+    conv_lhs => rw [← hg a ha]
+    exact act_inv_act _ _
+
+omit [IsLocalRing O] in
+theorem fixStd_le_stdStab (G : Subgroup ((Fin N → K) ≃ₗ[K] (Fin N → K))) (l : List ℤ) :
+    fixStd K N ϖ G ≤ stdStab K N ϖ G l := fun _ hg a _ => hg a
+
+theorem bijective_inclusion_congr {G : Type} [Group G] (k : Type) [CommRing k]
+    {B H H' : Subgroup G} (e : H = H') (hBH : B ≤ H) (hBH' : B ≤ H') (t : ℕ) :
+    Function.Bijective (homologyMap k (Subgroup.inclusion hBH) t) ↔
+      Function.Bijective (homologyMap k (Subgroup.inclusion hBH') t) := by
+  subst e; rfl
+
 /-- **The orbit argument for lattices.**  Let `B` be the subgroup fixing every standard lattice.
-If `H_t(B; k) → H_t(H; k)` is bijective for `t ≤ n` and every `H ≥ B` fixing some standard
-lattice, and the groups `H_t(B; k)` are flat, then `H_q(B; k) → H_q(G; k)` is bijective for
+If `H_t(B; k) → H_t(H; k)` is bijective for `t ≤ n` and every stabiliser `H` of a nonempty chain
+of standard lattices, and the groups `H_t(B; k)` are flat, then `H_q(B; k) → H_q(G; k)` is bijective for
 `q ≤ n`. -/
 theorem homologyMap_bijective (hϖ : ¬IsUnit ϖ) (hinj : Function.Injective (algebraMap O K))
     (hmax : 𝔪 = Ideal.span {ϖ}) (hN : 0 < N) (G : Subgroup ((Fin N → K) ≃ₗ[K] (Fin N → K)))
@@ -162,25 +188,29 @@ theorem homologyMap_bijective (hϖ : ¬IsUnit ϖ) (hinj : Function.Injective (al
       τ j v' hv' ∈ G ∧ ∀ i, ∃ c : O, v' i - v i = algebraMap O K (ϖ ^ 2 * c))
     (k : Type) [CommRing k] [DecidableEq G]
     (hflat : ∀ t, Module.Flat k (groupHomology (Rep.trivial k (fixStd K N ϖ G) k) t)) {n : ℕ}
-    (hH : ∀ (H : Subgroup G) (hBH : fixStd K N ϖ G ≤ H),
-      (∃ a, ∀ h ∈ H, act O ((h : G) : (Fin N → K) ≃ₗ[K] (Fin N → K)) (std K N ϖ a) =
-        std K N ϖ a) →
-      ∀ t ≤ n, Function.Bijective (homologyMap k (Subgroup.inclusion hBH) t))
+    (hH : ∀ l : List ℤ, l ≠ [] → ∀ t ≤ n,
+      Function.Bijective (homologyMap k (Subgroup.inclusion (fixStd_le_stdStab ϖ G l)) t))
     {q : ℕ} (hq : q ≤ n) :
     Function.Bijective (homologyMap k (fixStd K N ϖ G).subtype q) := by
   let S := stdSimplices ϖ hϖ hinj hmax hN G hdet hG
   have hB : ∀ w, ∀ b ∈ fixStd K N ϖ G, b • std K N ϖ w = std K N ϖ w := fun w b hb => hb w
   refine S.homologyMap_bijective k (fixStd K N ϖ G) hB (fun l => LatticeComplex.acyclic k l)
     (fun l _ => IntervalComplex.acyclic k hN l) 0 hflat (fun l t hl ht τ => ?_) hq
-  refine hH _ _ ?_ t ht
   obtain ⟨τl, hτmem, hτpw, hτlen⟩ := τ
-  match τl, hτlen with
-  | [], h => exact absurd h (by simp; omega)
-  | a :: rest, _ =>
-    refine ⟨a, fun h hh => ?_⟩
-    have := congrArg Subtype.val (MulAction.mem_stabilizer_iff.1 hh)
-    change ((a :: rest).map (std K N ϖ)).map (h • ·) = (a :: rest).map (std K N ϖ) at this
-    simp only [List.map_cons, List.cons.injEq] at this
-    exact this.1
+  refine (bijective_inclusion_congr k ?_ _ (fixStd_le_stdStab ϖ G τl) t).2
+    (hH τl (by rintro rfl; simp at hτlen; omega) t ht)
+  ext h
+  rw [MulAction.mem_stabilizer_iff]
+  constructor
+  · intro hh a ha
+    have := congrArg Subtype.val hh
+    change (τl.map (std K N ϖ)).map (h • ·) = τl.map (std K N ϖ) at this
+    rw [List.map_map] at this
+    exact List.map_eq_map_iff.1 this a ha
+  · intro hh
+    refine Subtype.ext ?_
+    change (τl.map (std K N ϖ)).map (h • ·) = τl.map (std K N ϖ)
+    rw [List.map_map]
+    exact List.map_congr_left fun a ha => hh a ha
 
 end LatticeOrbitArgument
