@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:25:00Z
-updated_at: 2026-12-23T01:10:00Z
+updated_at: 2026-12-23T01:25:00Z
 parent: qou-g7f9
 ---
 
@@ -53,4 +53,17 @@ Final statements, in `QOU/Transcendental/MathlibExt/LieCohomologyPlaces/`, for f
 
 Both also give finite dimension. The algebra behind them is in `MathlibExt/LieCohomology/`: `Kunneth`, `KunnethInvariants`, `PairCount`, `ProductPair`, `UnimodularPair` (splitting off a trace form, any commutative ring), `PairDimension`, `PartitionSeries`, `PlaceCount`, `TraceForm`; stability in `Stability`. Axioms: propext, Classical.choice, Quot.sound. Lint and KG check pass.
 
-What is left: the pull request, which waits for the owner's card.
+## 2026-12-23 — slices 11 to 13 (head 77d08bf1a2), asked for by the lead
+
+- `MathlibExt/FreeGradedCommutative.lean`: `isFreeSeries`, the Hilbert series of a free graded-commutative algebra, over any commutative ring with 2 invertible (monomial basis in `SignedMonomialBasis.lean`, counting in `SignedMonomialSeries.lean`).
+- `MathlibExt/LieCohomology/BorelCount.lean`: `finrank_eq_stableDim`, Borel's ranks of the generators when the graded ranks are the coefficients of normOneSeries.
+- `QOU/Transcendental/MathlibExt/UnitaryFormCount.lean` and its folder: `finrank_invAlt_places`, `finrank_basicAlt_places`, the real dimensions of the unitary-invariant forms on the self-adjoint elements of prod End(V i), and of those that vanish on the real scalars.
+
+Axioms: propext, Classical.choice, Quot.sound. Lint and KG check pass.
+
+What is left:
+
+- [ ] The pull request, which waits for the owner's card.
+- [ ] `IsFreeOn` for the homology algebra, from the Milnor-Moore theorem (branch `claude/project-thread-zdegiz`, #17867), once that is on main.
+- [ ] The step to `HermitianSquares.unitaryInvariants` (branch `claude/project-thread-4oksij`, #17858), once that is on main. It compiles against copies of those definitions with `sum_update_commutator_eq_zero` assumed.
+- [ ] Matsushima's constant: waits for the exact statement.
