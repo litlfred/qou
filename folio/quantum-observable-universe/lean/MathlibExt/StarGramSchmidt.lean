@@ -302,4 +302,23 @@ theorem coef_gs_v_self {i : ℕ} (hu : ∀ m < i + 1, IsUnit (dot (gs v m) (gs v
       rw [dot_smul_right, h0 m (Finset.mem_range.mp hm), mul_zero], add_zero,
     Ring.inverse_mul_cancel _ (hu i (Nat.lt_succ_self i))]
 
+theorem proj_zero (k : ℕ) : proj v k 0 = 0 := by
+  simp [proj, coef, dot]
+
+theorem proj_sub (k : ℕ) (y z : n → A) : proj v k (y - z) = proj v k y - proj v k z := by
+  rw [sub_eq_add_neg, proj_add, ← neg_one_smul A z, proj_smul, neg_one_smul, ← sub_eq_add_neg]
+
+theorem proj_sum {ι' : Type*} (k : ℕ) (s : Finset ι') (f : ι' → n → A) :
+    proj v k (∑ j ∈ s, f j) = ∑ j ∈ s, proj v k (f j) := by
+  induction s using Finset.cons_induction with
+  | empty => simp [proj_zero]
+  | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, proj_add, ih]
+
+/-- The projection below `k` kills every combination of the vectors below `k`. -/
+theorem proj_sum_smul_v {k : ℕ} (hu : ∀ i < k, IsUnit (dot (gs v i) (gs v i))) (c : ℕ → A) :
+    proj v k (∑ i ∈ Finset.range k, c i • v i) = 0 := by
+  rw [proj_sum]
+  exact Finset.sum_eq_zero fun i hi => by
+    rw [proj_smul, proj_v v hu (Finset.mem_range.mp hi), smul_zero]
+
 end StarDot

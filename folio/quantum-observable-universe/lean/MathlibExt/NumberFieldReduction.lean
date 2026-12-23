@@ -103,6 +103,50 @@ theorem isUnit_dot_gs_frame {xs : ℕ → Fin N → 𝓞 K} {k : ℕ}
   have := congrArg Fin.val (Set.mem_singleton_iff.mp h)
   exact absurd this (ne_of_lt (Set.mem_Iio.mp hi))
 
+theorem ivec_comb (a : 𝓞 K) (y : Fin N → 𝓞 K) (s : Finset ℕ) (cs : ℕ → 𝓞 K)
+    (xs : ℕ → Fin N → 𝓞 K) :
+    ivec (a • y - ∑ i ∈ s, cs i • xs i) =
+      mixedEmbedding K (a : K) • ivec y - ∑ i ∈ s, mixedEmbedding K (cs i : K) • ivec (xs i) := by
+  funext l
+  simp [ivec, Finset.sum_apply, map_sum]
+
+theorem kvec_comb (a : 𝓞 K) (y : Fin N → 𝓞 K) (s : Finset ℕ) (cs : ℕ → 𝓞 K)
+    (xs : ℕ → Fin N → 𝓞 K) :
+    kvec (a • y - ∑ i ∈ s, cs i • xs i) = (a : K) • kvec y - ∑ i ∈ s, (cs i : K) • kvec (xs i) := by
+  funext l
+  simp [kvec, Finset.sum_apply, Algebra.smul_def]
+
+/-- The span `W_k` of the first `k` vectors, in `K^N`. -/
+def wspan (xs : ℕ → Fin N → 𝓞 K) (k : ℕ) : Submodule K (Fin N → K) :=
+  Submodule.span K (Set.range fun i : Fin k => kvec (xs i))
+
+theorem kvec_mem_wspan (xs : ℕ → Fin N → 𝓞 K) {k i : ℕ} (hi : i < k) : kvec (xs i) ∈ wspan xs k :=
+  Submodule.subset_span ⟨⟨i, hi⟩, rfl⟩
+
+/-- Changing `y` to `a y` minus integral multiples of the first `k` vectors, with `a ≠ 0`, does
+not change whether `y` lies in `W_k`. -/
+theorem comb_mem_wspan_iff (xs : ℕ → Fin N → 𝓞 K) (k : ℕ) {a : 𝓞 K} (ha : a ≠ 0)
+    (y : Fin N → 𝓞 K) (cs : ℕ → 𝓞 K) :
+    kvec (a • y - ∑ i ∈ Finset.range k, cs i • xs i) ∈ wspan xs k ↔ kvec y ∈ wspan xs k := by
+  have hs : ∑ i ∈ Finset.range k, (cs i : K) • kvec (xs i) ∈ wspan xs k :=
+    Submodule.sum_mem _ fun i hi => Submodule.smul_mem _ _
+      (kvec_mem_wspan xs (Finset.mem_range.mp hi))
+  have ha' : (a : K) ≠ 0 := by exact_mod_cast ha
+  rw [kvec_comb, Submodule.sub_mem_iff_left _ hs, Submodule.smul_mem_iff _ ha']
+
+/-- The projection below `k` of the frame vector of `a y` minus integral multiples of the first
+`k` vectors is `a` times that of `y`. -/
+theorem proj_frame_comb (xs : ℕ → Fin N → 𝓞 K) {k : ℕ}
+    (hu : ∀ i < k, IsUnit (dot (gs (frame g xs) i) (gs (frame g xs) i))) (a : 𝓞 K)
+    (y : Fin N → 𝓞 K) (cs : ℕ → 𝓞 K) :
+    proj (frame g xs) k (g (ivec (a • y - ∑ i ∈ Finset.range k, cs i • xs i))) =
+      mixedEmbedding K (a : K) • proj (frame g xs) k (g (ivec y)) := by
+  rw [ivec_comb, map_sub, map_smul, map_sum, proj_sub, proj_smul]
+  have : ∑ i ∈ Finset.range k, g (mixedEmbedding K (cs i : K) • ivec (xs i)) =
+      ∑ i ∈ Finset.range k, mixedEmbedding K (cs i : K) • frame g xs i :=
+    Finset.sum_congr rfl fun i _ => map_smul g _ _
+  rw [this, proj_sum_smul_v _ hu, sub_zero]
+
 end Frame
 
 end NumberField.mixedEmbedding
