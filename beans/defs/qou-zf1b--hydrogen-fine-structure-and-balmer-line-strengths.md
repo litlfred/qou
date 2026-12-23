@@ -46,4 +46,4 @@ Branch claude/project-thread-g6o3hm. Target: replace the assumed Coulomb ladder 
 
 ## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
 Hypothesis H2 (the ladder E alpha = p N) is now proved from the radial Dirac pair, with explicit states (`DiracCoulombStates`), and the three fine-structure terms are evaluated and agree with the exact levels at order alpha^4 (`CoulombFineStructure`, `DiracCoulombExpansion`). Input left: the Coulomb potential in the Dirac operator.
-Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (no PR yet: needs the owner's OK). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.
+Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.

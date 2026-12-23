@@ -36,4 +36,4 @@ Owner card (CKM thread): restate the volume claim as a proposition about the bra
 
 ## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
 The Lean lemma for the branch mean is written (`BranchMeanAdditive.branch_mean_two_species`). Additivity of the volume over blocks is its hypothesis (Gromov, Soma, cited). The restatement of the claim is still the owner's decision.
-Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (no PR yet: needs the owner's OK). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.
+Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.

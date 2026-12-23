@@ -30,11 +30,11 @@ Owner card tap 07:13:53Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9UWaMwftwoz9JT4EaQuQ
 
 ## 2026-12-23 — result, thread "Restate five open investigations in Lean"
 Lean `QOU/MassTheory/VertexPowerChainSign.lean`, sorry-free. For the bare vertex V = σ₀σ₁⁻¹ and every pair of powers, the chain b₃ ≤ 0 when h² ≤ 1; when h² > 1 it is positive for one odd and one even positive power. For vertices between nucleons, the change of any functional of V^k is reduced to two ring elements (`dressed_difference`, `dressed_mixed_one_two`); their signs are NOT proved, so all-pairs for nucleons is still open. Transported (non-neighbour) bonds are not covered.
-Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
+Branch claude/project-thread-qwibc2, commit c534adc1dd (PR #18304, issue #18302). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
 
 2026-12-23 11:36Z: merged as PR #18223 (issue #18222). Claim released (in-progress → todo); the open parts are in the result note above.
 
 
 ## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
 For h^2 >= 1 the sign for all mixed pairs of vertex powers between nucleons is decided by one inequality, f(V^2) >= f(1) (`DressedVertexSign.mixed_all_iff`). Its value for the nucleon functional is not computed; h^2 < 1 is not covered.
-Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (no PR yet: needs the owner's OK). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.
+Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.

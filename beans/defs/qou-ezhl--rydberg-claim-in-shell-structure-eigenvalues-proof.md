@@ -50,4 +50,4 @@ Branch claude/project-thread-g6o3hm. Target: replace the assumed Coulomb ladder 
 
 ## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
 The levels follow from the Coulomb equation in space with no scale balance (`CoulombRadialLadder`, `CoulombLaplacian.coulomb_eigenstate`). Left open: that the potential is the aether Green function, and its size (qou-okca). Paper wording for items 1 and 2 is proposed, not applied.
-Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (no PR yet: needs the owner's OK). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.
+Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.
