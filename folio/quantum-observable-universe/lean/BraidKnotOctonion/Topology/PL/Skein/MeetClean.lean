@@ -129,7 +129,7 @@ end Corner
 /-- **The vertical segment through the crossing meets no other piece.** -/
 theorem Meets.vertical (A : AngData M σ d D) (hX : Meets M σ D s t)
     (hi : ∀ p q, (D p 0).1 = (D q 0).1 → p = q ∨ (p = s ∨ p = t) ∧ (q = s ∨ q = t))
-    {p : Fin (n + 1)} {k : ℕ} (hk : k < M) (hn : ¬ Near M σ s t p k) :
+    {p : Fin (n + 1)} {k : ℕ} (hk : k < M) (hn : ¬ NearPass M σ s t p k) :
     Disjoint (segment ℝ (angVert d D s 0) (apexPt (angVert d D s 0) (angVert d D t 0)))
       (segment ℝ (angVert d D p k) (passNext M σ (angVert d D) p k)) := by
   have hM := A.three

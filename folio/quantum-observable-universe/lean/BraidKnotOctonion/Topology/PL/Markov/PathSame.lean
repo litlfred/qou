@@ -186,7 +186,7 @@ variable {m M : ℕ} (σ : Equiv.Perm (Fin (m + 1))) (hM : 3 ≤ M)
 def sC (p : Fin (m + 1)) (k : Fin M) (b : Bool) : Coord m M := ((p, k), b)
 
 /-- The coordinate of strand `p` on the half-plane after `k`. -/
-def nC (p : Fin (m + 1)) (k : Fin M) (b : Bool) : Coord m M := (nx M σ (by omega) p k, b)
+def nC (p : Fin (m + 1)) (k : Fin M) (b : Bool) : Coord m M := (nextPos M σ (by omega) p k, b)
 
 /-- The polynomial of the first condition of general position. -/
 noncomputable def gp₁ (i : Fin M × Fin (m + 1) × Fin (m + 1)) : MvPolynomial (Coord m M) ℝ :=
