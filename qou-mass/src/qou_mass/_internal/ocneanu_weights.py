@@ -527,7 +527,8 @@ def canonical_markov_trace_via_ocneanu(elem, n: int, *, q_val=None,
 if __name__ == "__main__":
     import time as _time
     from hecke_characters import partitions_of
-    mp.dps = COMPUTE_DPS
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(COMPUTE_DPS)
     print("=" * 80)
     print("OCNEANU WEIGHTS ω_λ(q, z) — symmetric Hecke convention (mpf)")
     # Convention-D banner (bean qou-pc7l): z_num has always been q³/(q²+1).
