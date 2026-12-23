@@ -26,9 +26,17 @@ Exact rationals. Notation as in certify_hpos_large.py; R_op = (H - E)^-1 Q on th
 from __future__ import annotations
 
 import json
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
 from pathlib import Path
+
+import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import q0_stamped
+
+set_compute_dps()
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -43,6 +51,10 @@ MU = C3.MU
 LIMIT = MU / 2
 WIT = HERE / "h2plus-hpos-small.witness.json"
 SS = [F(k, 20) for k in range(1, 20)]
+
+
+def _dec(x: F, digits: int = 20) -> str:
+    return mp.nstr(mp.mpf(x.numerator) / x.denominator, digits)
 
 
 def e_hi_trial(R):
@@ -88,44 +100,103 @@ def bounds(R0, R1, beta, E_lo, E_hi):
     return T, g, w_par, w_perp
 
 
-def run():
-    gw = json.loads((HERE / "h2plus-gap-small.witness.json").read_text())
-    c2 = {R: (hlo / (R * R), hhi / (R * R)) for R, (hlo, hhi) in ENV.load()}
-    rows, worst_par, worst_perp = [], F(0), F(0)
+def _load_c2():
+    return {R: (hlo / (R * R), hhi / (R * R)) for R, (hlo, hhi) in ENV.load()}
+
+
+def _eval_united_atom():
     # R in (0, 1/50]: united-atom gap, E in [-2, E_hi(1/50)]
     R_b = F(1, 50)
     E_hi = e_hi_trial(R_b)
     beta = GS.united_atom_level(R_b)
     T, g, wp, wq = bounds(F(0), R_b, beta, F(-2), E_hi)
-    rows.append({"R": ["0", str(R_b)], "beta": float(beta), "g": float(g), "T": float(T), "W_par": float(wp), "W_perp_R2": float(wq)})
-    worst_par, worst_perp = max(worst_par, wp), max(worst_perp, wq)
-    for cell in gw["cells"]:
-        R0, R1 = F(cell["R"][0]), F(cell["R"][1])
-        beta = F(cell["beta"])
-        E_hi = c2[R1][1] if R1 in c2 else e_hi_trial(R1)
-        if R0 in c2:
-            E_lo = c2[R0][0]
-        else:
-            E_lo = ES.e_lower(R0, e_hi_trial(R0), F(1, 1000))
-            assert E_lo is not None, ("no E_lo", R0)
-            E_lo = max(E_lo, F(-2))  # E(R) >= E(0) = -2 (He+), monotonicity
-        T, g, wp, wq = bounds(R0, R1, beta, E_lo, E_hi)
-        rows.append({"R": [str(R0), str(R1)], "beta": float(beta), "g": float(g), "T": float(T),
-                     "W_par": float(wp), "W_perp_R2": float(wq)})
+    row = {"R": ["0", str(R_b)], "beta": _dec(beta), "g": _dec(g), "T": _dec(T),
+           "W_par": _dec(wp), "W_perp_R2": _dec(wq)}
+    return row, wp, wq
+
+
+def _eval_cell(args):
+    cell, c2 = args
+    R0, R1 = F(cell["R"][0]), F(cell["R"][1])
+    beta = F(cell["beta"])
+    E_hi = c2[R1][1] if R1 in c2 else e_hi_trial(R1)
+    if R0 in c2:
+        E_lo = c2[R0][0]
+    else:
+        E_lo = ES.e_lower(R0, e_hi_trial(R0), F(1, 1000))
+        assert E_lo is not None, ("no E_lo", R0)
+        E_lo = max(E_lo, F(-2))  # E(R) >= E(0) = -2 (He+), monotonicity
+    T, g, wp, wq = bounds(R0, R1, beta, E_lo, E_hi)
+    row = {"R": [str(R0), str(R1)], "beta": _dec(beta), "g": _dec(g), "T": _dec(T),
+           "W_par": _dec(wp), "W_perp_R2": _dec(wq)}
+    return row, wp, wq
+
+
+def run():
+    gw = json.loads((HERE / "h2plus-gap-small.witness.json").read_text())
+    c2 = _load_c2()
+    row0, worst_par, worst_perp = _eval_united_atom()
+    rows = [row0]
+    tasks = [(cell, c2) for cell in gw["cells"]]
+    n_workers = min(os.cpu_count() or 1, len(tasks))
+    if n_workers > 1:
+        with ProcessPoolExecutor(max_workers=n_workers) as ex:
+            results = list(ex.map(_eval_cell, tasks))
+    else:
+        results = [_eval_cell(t) for t in tasks]
+    for row, wp, wq in results:
+        rows.append(row)
         worst_par, worst_perp = max(worst_par, wp), max(worst_perp, wq)
     return rows, worst_par, worst_perp
 
 
-if __name__ == "__main__":
-    rows, wp, wq = run()
+def _write_witness(rows, wp, wq):
     ok = wp <= LIMIT and wq <= LIMIT
     out = {"computation": "h2plus-hpos-small", "issue": 16411, "arithmetic": "exact rationals",
-           "range": "0 < R <= 3/5", "limit_mu_over_2": float(LIMIT), "W_par_max": float(wp),
-           "W_perp_R2_max": float(wq), "cells": rows,
+           "range": "0 < R <= 3/5", "limit_mu_over_2": _dec(LIMIT), "W_par_max": _dec(wp),
+           "W_perp_R2_max": _dec(wq), "cells": rows,
            "theorem": "for every 0 < R <= 3/5: W_par <= mu/2 and W_perp/R^2 <= mu/2 (so c >= 0, c_perp >= 0)",
            "assertions": [{"name": "W_par_below_mu_over_2", "passed": wp <= LIMIT},
                           {"name": "W_perp_R2_below_mu_over_2", "passed": wq <= LIMIT}]}
     out["allPassed"] = ok
-    WIT.write_text(json.dumps(out, indent=1) + "\n")
+    WIT.write_text(json.dumps(q0_stamped(out, "independent",
+        reason="reads no value of q0: exact rational H2+ H_pos bound on 0 < R <= 3/5 in atomic units"), indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("W_par_max", "W_perp_R2_max", "allPassed")}))
-    sys.exit(0 if ok else 1)
+    return ok
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 5 and sys.argv[1] == "--chunk":
+        start, end = int(sys.argv[2]), int(sys.argv[3])
+        cache_path = Path(sys.argv[4])
+        gw = json.loads((HERE / "h2plus-gap-small.witness.json").read_text())
+        c2 = _load_c2()
+        cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+        if "united" not in cache:
+            row0, wp0, wq0 = _eval_united_atom()
+            cache["united"] = {"row": row0, "wp": f"{wp0.numerator}/{wp0.denominator}",
+                               "wq": f"{wq0.numerator}/{wq0.denominator}"}
+        for idx in range(start, min(end, len(gw["cells"]))):
+            row, wp, wq = _eval_cell((gw["cells"][idx], c2))
+            cache[str(idx)] = {"row": row, "wp": f"{wp.numerator}/{wp.denominator}",
+                               "wq": f"{wq.numerator}/{wq.denominator}"}
+            cache_path.write_text(json.dumps(cache, indent=1) + "\n")
+        print(f"chunk {start}..{min(end, len(gw['cells']))} done")
+        sys.exit(0)
+    elif len(sys.argv) == 3 and sys.argv[1] == "--assemble":
+        gw = json.loads((HERE / "h2plus-gap-small.witness.json").read_text())
+        cache = json.loads(Path(sys.argv[2]).read_text())
+        u = cache["united"]
+        rows = [u["row"]]
+        worst_par, worst_perp = F(u["wp"]), F(u["wq"])
+        for idx in range(len(gw["cells"])):
+            rec = cache[str(idx)]
+            rows.append(rec["row"])
+            worst_par = max(worst_par, F(rec["wp"]))
+            worst_perp = max(worst_perp, F(rec["wq"]))
+        ok = _write_witness(rows, worst_par, worst_perp)
+        sys.exit(0 if ok else 1)
+    else:
+        rows, wp, wq = run()
+        ok = _write_witness(rows, wp, wq)
+        sys.exit(0 if ok else 1)
