@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T00:01:12.305509+00:00",
-  "commitSha": "d9c8edf977904308880ffb71c59bf09e16e2628a",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T01:44:51.287185+00:00",
+  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "assertions": [
     {
       "name": "mu_d_minus_mu_u_identity_form",
-      "computed": "1.2709442382553382767359663443896747841520153349322",
-      "expected": "1.2709442382553382767359663443896747841520153349322",
+      "computed": "1.27094423825533827673596634438967478415201533493221140599187",
+      "expected": "1.27094423825533827673596634438967478415201533493220873322715",
       "passed": true,
       "tolerance": "1e-40",
       "unit": "MeV",
@@ -15,16 +15,16 @@
     },
     {
       "name": "substrate_identity_holds",
-      "computed": "0.001375710807027096008551109274106550622225476011937",
-      "expected": "0.001375710807027096008551109274106550622225476011937",
+      "computed": "0.00137571080702709600855110927410655062222547601193704230932101",
+      "expected": "0.00137571080702709600855110927410655062222547601193703969919923",
       "passed": true,
       "tolerance": "1e-40",
       "source": "(q−1)²(1−q⁻⁴)/3 = (1/3)·ℏ_q²·h_q·[2]_q (algebraic identity, prop statement)"
     },
     {
       "name": "substrate_bound_MeV",
-      "computed": "3.8750420373488644152835129181117583009822193279042",
-      "expected": 3.88,
+      "computed": "3.87504203734886441528351291811175830098221932790422569497744",
+      "expected": "3.88",
       "passed": true,
       "tolerance": "0.01",
       "unit": "MeV",
@@ -32,8 +32,8 @@
     },
     {
       "name": "slack_ratio_one_third_times_skein",
-      "computed": "0.32798205180887874068969100634208472917007493687364",
-      "expected": "0.32798205180887874068969100634208472917007493687364",
+      "computed": "0.327982051808878740689691006342084729170074936873638820214955",
+      "expected": "0.327982051808878740689691006342084729170074936873638152023777",
       "passed": true,
       "tolerance": "1e-40",
       "source": "slack ratio = (μ_d−μ_u)/(M_N·ℏ²·h·[2]) = (1/3)·(q^½+q^−½)/(q+q⁻¹) (slack-ratio identity)"
@@ -48,23 +48,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 16,
   "computation": "flavor-dressed-mass-from-substrate-split",
   "scriptFile": "probe_flavor_dressed_mass_from_substrate_split.py",
-  "scriptHash": "1db218182b04",
-  "scriptCommitSha": "4f7006f59413e931ae7cfa5960e0c94d16b994fd",
+  "scriptHash": "d8834ec47159",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -78,8 +80,8 @@
   "parameters": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",
     "M_N_MeV": "938.918755685",
-    "m_p_MeV_codata": "938.27208943",
-    "m_n_MeV_codata": "939.56542194",
+    "m_p_MeV_codata": "938.272089430000000000000000000000000000000000000000000000000",
+    "m_n_MeV_codata": "939.565421940000000000000000000000000000000000000000000000000",
     "dps": 50
   },
   "data": {

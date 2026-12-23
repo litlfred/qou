@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T22:18:56.575293+00:00",
-  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T01:44:57.348490+00:00",
+  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "assertions": [
     {
       "name": "h4_coefficient_of_tr_M_equals_minus_three_quarters",
       "computed": "-0.75",
-      "expected": -0.75,
+      "expected": "-0.75",
       "passed": true,
       "tolerance": "1e-15",
       "source": "Borromean Markov trace tr_M(β_Bor) = (4 + h² − 3h⁴ − h⁶) / (h² + 4) Taylor-expands to 1 + 0·h² − (3/4)·h⁴ − (1/16)·h⁶ + ...  The h⁴ coefficient extracted numerically from the closed form equals exactly −3/4."
@@ -15,7 +15,7 @@
     {
       "name": "wenzl_weight_y_2_1_at_q_one_equals_quarter",
       "computed": "0.25",
-      "expected": 0.25,
+      "expected": "0.25",
       "passed": true,
       "tolerance": "1e-15",
       "source": "From the Frobenius expansion: h⁴-coeff(tr_M) = −3·y_{(2,1)}(0) since χ^{(2,1)}(β_Bor) at h⁴ is −3 (per T15) and the (3), (1³) contributions have no h⁴ correction (χ^{(3)}=χ^{(1³)}=1 exactly).  Solving −3·y_{(2,1)}(0) = −3/4 gives y_{(2,1)}(0) = 1/4."
@@ -23,7 +23,7 @@
     {
       "name": "wenzl_weight_equals_inverse_q_2_squared_at_q_one",
       "computed": "0.25",
-      "expected": 0.25,
+      "expected": "0.25",
       "passed": true,
       "tolerance": "1e-15",
       "source": "1/[2]_q²|_{q=1} = 1/(q + q⁻¹)²|_{q=1} = 1/4 = Markov normalization factor for 3-component link closure. The (h² + 4) denominator in tr_M(β_Bor) IS [2]_q² in h-coordinates."
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 32,
   "computation": "gap-a4-T18-markov-normalization-probe",
   "scriptFile": "gap_a4_T18_markov_normalization_probe.py",
-  "scriptHash": "84a211e1664d",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "501f02a3bb6e",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,15 +58,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
