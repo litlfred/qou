@@ -33,10 +33,10 @@ $$
 The factor $\tfrac{1}{2}$ is a convention, the same pn doubling
 as in $\beta_2$, and is not derived: each $\mathfrak{p}\mathfrak{n}$
 crossing uses $c = 2$ in the hook channel, and $\beta_4$
-compensates.  The sign is negative because the hook character
-$\chi_{[2,2]}(\sigma_i)$ has trace $\mathrm{tr} = [2]_q - 2$
-on a single generator — the $-2$ subtracts the symmetric and
-alternating eigenvalues already counted in the extremal channels.
+compensates.  The negative sign is
+part of the same convention. On a single generator the character of
+$[2,2]$ is $\chi_{[2,2]}(\sigma_i) = q - q^{-1}$, one eigenvalue $q$ and
+one eigenvalue $-q^{-1}$, which does not by itself fix a sign for $\beta_4$.
 
 At $q_0 \approx 1.110$:
 $\beta_4 \approx -0.083$, giving a hook correction scale of

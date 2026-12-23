@@ -89,8 +89,8 @@ The proof above presumes the joint-tower SDP is constructively in
 place (step 1 of the algorithm). Within the present implementation:
 
 - For `principled-derivation` entries (electron, proton, neutron)
- the explicit $\sigma$-words are direct (electron $\sigma_1^3$ in
- $H_2$, proton/neutron $(\sigma_1 \sigma_2^{-1})^3$ in $B_3$); steps
+ the explicit $\sigma$-words are direct (electron $\sigma_0\sigma_1\sigma_0$ in
+ $B_3$, proton/neutron $(\sigma_1 \sigma_2^{-1})^3$ in $B_3$); steps
  2–6 of the algorithm run end-to-end. $\nu_{\mathrm{SDP}} = 1$ by definition.
 - For `manual-historical` entries (${}^2$H, ${}^{3}$H, ${}^{3}$He) step 1 is pending;
  the evaluation puts a hyperbolic volume (from SnapPy) in place of the
