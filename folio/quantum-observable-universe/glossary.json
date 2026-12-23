@@ -5400,7 +5400,7 @@
       "section": "The unit particle as a cohomological defect",
       "block": "def:unit-particle-state",
       "kind": "definition",
-      "lean": "qou:QOU.AlgebraicSubstrate.UnitParticleState"
+      "lean": "qou:UnitParticlePrincipalPart.unitForm"
     },
     {
       "slug": "unstable-atom",
