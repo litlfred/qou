@@ -29,7 +29,8 @@ theorem eventually_isBMWRep {l n : ℕ} (hL : l + 1 = len (n + 1) 2) (hn : 1 ≤
     (h : IsBMWRep (l + 1) 0 ε ε δ t e) (hP : ∀ j, P (adjSwap j) = t j) (he : e 0 ≠ 0)
     (hadm : Admissible (t 0) (ε • e 0) ε (ε * δ)) (f : A →A[ℂ] B) (hf : Function.Injective f)
     {P₁ : Perm (Fin (n + 2)) →* A} {E₁ : A} (h₁ : IsBrauer P₁ E₁ ε (ε * δ))
-    (hfP : ∀ π, f (P₁ π) = P (extPerm (Nat.succ_le_succ (Nat.succ_le_succ hnl)) π)) (hfE : f E₁ = ε • e 0) :
+    (hfP : ∀ π, f (P₁ π) = P (extPerm (Nat.succ_le_succ (Nat.succ_le_succ hnl)) π))
+    (hfE : f E₁ = ε • e 0) :
     ∀ᶠ κ in 𝓝[≠] (0 : ℂ), ∀ θ : Fin (n + 1) → A,
       (∀ j, θ j = kzBraidRepOf (h₁.brauerRes_fourT (2 : ℂ)⁻¹) κ (h₁.brauerRes_equivariant _)
         (σ j)) →

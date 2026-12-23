@@ -5,8 +5,9 @@ import BraidKnotOctonion.BrauerRestrict
 /-!
 # The first tensor factors among more factors
 
-* `exists_incl`: operators on `V^{⊗(n+2)}` act on the first factors of `V^{⊗(m+2)}`, `m ≥ n`. This is
-  injective if some linear form takes the value `1`, and it carries strand operators and permutations to the same ones.
+* `exists_incl`: operators on `V^{⊗(n+2)}` act on the first factors of `V^{⊗(m+2)}`, `m ≥ n`. This
+  is injective if some linear form takes the value `1`, and it carries strand operators to strand
+  operators.
 * `cups_strand_ne_zero`: for an operator `c` on `V ⊗ V` such that a linear form takes the value `1`
   on the image of `c`, the product `c_{01} c_{23} ⋯` on disjoint pairs of factors is not zero.
 -/

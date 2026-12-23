@@ -6,8 +6,8 @@ import Mathlib.Logic.Equiv.Fin.Basic
 # Permutations of the tensor factors
 
 The symmetric group acts on `(K^N)^{⊗n}` by permuting the factors (`permOp`), on basis vectors by
-`e_f ↦ e_{f ∘ π⁻¹}` for `f : Fin n → Fin N`. The transposition of the factors `i`, `i + 1` is the flip
-on these factors (`permOp_adjSwap`).
+`e_f ↦ e_{f ∘ π⁻¹}` for `f : Fin n → Fin N`. The transposition of the factors `i`, `i + 1` is the
+flip on these factors (`permOp_adjSwap`).
 -/
 
 set_option autoImplicit false

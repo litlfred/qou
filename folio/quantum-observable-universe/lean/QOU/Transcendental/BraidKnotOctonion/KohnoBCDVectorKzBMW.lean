@@ -23,7 +23,8 @@ theorem eventually_isBMWRep_kzVec {N : ℕ} {ε : ℤˣ} {d : ℂˣ → Fin (N +
       IsBMWRep (n + 1) (zPar κ) (rPar (sgn ℂ ε : ℂ) (N + 1 : ℕ) κ)
         (rPar (sgn ℂ ε : ℂ) (N + 1 : ℕ) κ)⁻¹ (loopPar (sgn ℂ ε : ℂ) (N + 1 : ℕ) κ)
         (fun j => (kzVec h n κ (σ j) : Op (N + 1) n)) fun j =>
-          tangle (zPar κ) (rPar (sgn ℂ ε : ℂ) (N + 1 : ℕ) κ) (kzVec h n κ (σ j) : Op (N + 1) n) := by
+          tangle (zPar κ) (rPar (sgn ℂ ε : ℂ) (N + 1 : ℕ) κ)
+            (kzVec h n κ (σ j) : Op (N + 1) n) := by
   obtain ⟨l, hl⟩ : ∃ l, l = 3 * n + 4 := ⟨_, rfl⟩
   have hnl : n ≤ l := by omega
   obtain ⟨G, hG, hGs, hGp⟩ := exists_incl_op N hnl

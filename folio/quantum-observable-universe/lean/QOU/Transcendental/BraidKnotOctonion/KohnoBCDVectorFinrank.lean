@@ -22,7 +22,7 @@ theorem eventually_finrank_le {N : ℕ} {ε : ℤˣ} {d : ℂˣ → Fin N → �
     {dR : ℝˣ → Fin N → ℝˣ} (hR : IsVectorFamily ε dR)
     (hd : ∀ s i, d (Units.map (algebraMap ℝ ℂ).toMonoidHom s) i =
       Units.map (algebraMap ℝ ℂ).toMonoidHom (dR s i)) (n : ℕ) :
-    ∀ᶠ κ in 𝓝 (0 : ℂ), finrank ℂ (LinearMap.range (vecRep (sPar κ ^ 2 : ℂˣ).1
+    ∀ᶠ κ in nhds (0 : ℂ), finrank ℂ (LinearMap.range (vecRep (sPar κ ^ 2 : ℂˣ).1
         ((sPar κ ^ 2)⁻¹ : ℂˣ).1 (d (sPar κ)) n).toLinearMap) ≤
       finrank ℂ (LinearMap.range (vecRep 1 1 (d 1) n).toLinearMap) := by
   have key := eventually_conj_kzFam h hR hd n

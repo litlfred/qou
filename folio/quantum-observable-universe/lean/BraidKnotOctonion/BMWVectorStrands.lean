@@ -118,7 +118,8 @@ theorem exists_incl_perm {n m : ℕ} (h : n ≤ m) :
   obtain ⟨f, hf, hs⟩ := exists_incl (K := K) (V := Fin (N + 1) → K) (LinearMap.proj 0) (v := 1)
     rfl h
   refine ⟨f, hf, hs, fun π => ?_⟩
-  refine DFunLike.congr_fun (monoidHom_ext_adjSwap (P := (MonoidHomClass.toMonoidHom f).comp (permOp (n + 2)))
+  refine DFunLike.congr_fun (monoidHom_ext_adjSwap
+    (P := (MonoidHomClass.toMonoidHom f).comp (permOp (n + 2)))
     (Q := (permOp (m + 2)).comp (extPerm (Nat.succ_le_succ (Nat.succ_le_succ h)))) fun j => ?_) π
   refine (congrArg f (permOp_adjSwap n j)).trans ((hs _ _ (Nat.lt_succ_iff.1 j.isLt)).trans ?_)
   rw [MonoidHom.comp_apply, extPerm_adjSwap (Nat.succ_le_succ h), permOp_adjSwap]

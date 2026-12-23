@@ -5568,6 +5568,9 @@ import QOU.Transcendental.MathlibExt.BesselAiryReal.OneLeGammaOfTwoLe
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.WatsonFCC
 import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
+import QOU.Transcendental.BraidKnotOctonion.KohnoBCDVectorFinrank
+import QOU.Transcendental.BraidKnotOctonion.KohnoSoKzConj
+import QOU.Transcendental.BraidKnotOctonion.KohnoSpKzConj
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.BorelCaratheodory.NormLeOfReLe
 import QOU.Transcendental.MathlibExt.BorelLaplace
