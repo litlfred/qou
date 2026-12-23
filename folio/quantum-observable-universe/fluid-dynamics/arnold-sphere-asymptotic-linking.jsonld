@@ -28,7 +28,7 @@
     "ergodic-theorem",
     "3-sphere"
   ],
-  "leanRef": "qou:MathlibExt.ArnoldSphere.arnold_sphere",
+  "leanRef": "qou:MathlibExt.ArnoldSphere.arnold_sphere_paths",
   "text": "arnold-sphere-asymptotic-linking.md",
   "provenance": "authored"
 }
