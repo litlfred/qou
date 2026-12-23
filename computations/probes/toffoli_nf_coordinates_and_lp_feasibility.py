@@ -71,8 +71,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent
 import mpmath as mp                                        # noqa: E402
 import sympy as sp                                         # noqa: E402
 
-mp.mp.dps = 50
-
 q = sp.Symbol("q", positive=True)
 ha = q - 1 / q                       # the Hecke parameter q - q^{-1}
 
@@ -162,6 +160,11 @@ def decode(k):
 
 
 def main():
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     from pyhecke.gram import NF_BASIS, gram_matrix_mp
     assert list(NF_BASIS) == NF, f"NF basis drift: {NF_BASIS} vs {NF}"
     # Q_50_DIGIT_STR, not Q: the module constant Q is float64, and the

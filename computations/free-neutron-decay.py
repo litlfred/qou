@@ -62,8 +62,7 @@ s_skein = q_half - q_half_inv        # q^½ − q^{-½}
 # are unchanged by this correction.
 z_markov = q**3 / (q**2 + 1)          # convention D: q^3/(q^2+1)
 
-from q_parameter import (Q as q0, Q_INV as qi0, E_CROSS,
-                         Q_MP as q0_mp, Q_50_DIGIT_STR)
+from q_parameter import Q_MP as q0_mp, Q_50_DIGIT_STR
 from experimental_constants import M_E_MEV, KAPPA
 
 # ── Exact evaluation ─────────────────────────────────────────
@@ -75,6 +74,7 @@ from experimental_constants import M_E_MEV, KAPPA
 import mpmath as _mp
 _mp.mp.dps = 60          # 50-digit serialization needs headroom
 _Q_EXACT = sp.Rational(Q_50_DIGIT_STR)
+q0 = q0_mp
 
 def _num(c):
     """Exact 50-dps value of a sympy coefficient at q0.  Returns mpf."""
@@ -300,7 +300,7 @@ def crossing(type_i, type_j, gen):
 print("=" * 80)
 print("FREE NEUTRON DECAY  n → p + e⁻ + ν̄ₑ  — VERBOSE RELATION TRACE")
 print(f"All Gröbner--Shirshov relations shown for every reduction step.")
-print(f"Commit: {SHA[:8]}  |  q₀ = {q0:.10f}")
+print(f"Commit: {SHA[:8]}  |  q₀ = {float(q0):.10f}")
 print("=" * 80)
 
 print(f"""
@@ -314,9 +314,9 @@ CROSSING TYPES:
   d-d:  q²·σ_i − q·s·𝟏             [same-flavor down: Skein mixing]
   u-d:  ½(1+q²)·σ_i − ½q·s·𝟏      [mixed: averaged]
 
-HECKE CONSTANTS at q₀ = {q0:.10f}:
-  HA = q − q⁻¹ = {q0 - 1/q0:.10f}
-  s  = q^½ − q^{{-½}} = {q0**0.5 - q0**(-0.5):.10f}
+HECKE CONSTANTS at q₀ = {float(q0):.10f}:
+  HA = q − q⁻¹ = {float(q0 - 1/q0):.10f}
+  s  = q^½ − q^{{-½}} = {float(_mp.sqrt(q0) - 1/_mp.sqrt(q0)):.10f}
   z  = q³/(q²+1) [conv D] = {float(q0**3/(q0**2+1)):.10f}
 """)
 
@@ -327,7 +327,7 @@ print("─" * 80)
 print(f"  From σ² = (q−q⁻¹)σ + 1, multiply both sides by σ⁻¹:")
 print(f"    σ = (q−q⁻¹) + σ⁻¹")
 print(f"    σ⁻¹ = σ − (q−q⁻¹)")
-print(f"  So: σ₁⁻¹ = σ₁ − HA = σ₁ − ({q0 - 1/q0:.10f})")
+print(f"  So: σ₁⁻¹ = σ₁ − HA = σ₁ − ({float(q0 - 1/q0):.10f})")
 print()
 
 sig1_inv = {(1,): sp.Integer(1), (): -HA}
@@ -472,17 +472,17 @@ print(f"  Δ(n − p):       {float(net_n - net_p):+.10f}")
 print()
 
 # ν and e⁻ sector deltas
-n_nu = float(elem_n.get((), sp.Integer(0)).subs(q, q0)) if () in elem_n else 0
-p_nu = float(elem_p.get((), sp.Integer(0)).subs(q, q0)) if () in elem_p else 0
-n_e = float(elem_n.get((0,1,0), sp.Integer(0)).subs(q, q0)) if (0,1,0) in elem_n else 0
-p_e = float(elem_p.get((0,1,0), sp.Integer(0)).subs(q, q0)) if (0,1,0) in elem_p else 0
+n_nu = _num(elem_n.get((), sp.Integer(0))) if () in elem_n else _mp.mpf(0)
+p_nu = _num(elem_p.get((), sp.Integer(0))) if () in elem_p else _mp.mpf(0)
+n_e = _num(elem_n.get((0,1,0), sp.Integer(0))) if (0,1,0) in elem_n else _mp.mpf(0)
+p_e = _num(elem_p.get((0,1,0), sp.Integer(0))) if (0,1,0) in elem_p else _mp.mpf(0)
 
-print(f"  ν sector:   Δν  = ν(n) − ν(p) = {n_nu - p_nu:+.10f}")
-print(f"  e⁻ sector:  Δe⁻ = e⁻(n) − e⁻(p) = {n_e - p_e:+.10f}")
+print(f"  ν sector:   Δν  = ν(n) − ν(p) = {float(n_nu - p_nu):+.10f}")
+print(f"  e⁻ sector:  Δe⁻ = e⁻(n) − e⁻(p) = {float(n_e - p_e):+.10f}")
 print()
 print(f"  Physical interpretation:")
-print(f"    The neutron NF has MORE ν content than proton ({n_nu:+.6f} vs {p_nu:+.6f})")
-print(f"    The neutron NF has MORE e⁻ content ({n_e:+.6f} vs {p_e:+.6f})")
+print(f"    The neutron NF has MORE ν content than proton ({float(n_nu):+.6f} vs {float(p_nu):+.6f})")
+print(f"    The neutron NF has MORE e⁻ content ({float(n_e):+.6f} vs {float(p_e):+.6f})")
 print(f"    → Decay releases these sectors as free particles: e⁻ + ν̄ₑ")
 print()
 
@@ -495,13 +495,13 @@ print(f"    τ = 878.4 ± 0.5 s")
 def terms_to_list(terms):
     result = []
     for w, c in sorted(terms.items(), key=lambda x: (len(x[0]), x[0])):
-        v = float(c.subs(q, q0))
+        v = _num(c)
         v_polynomial_q = expose_polynomial(c, q)
         result.append({
             "word": list(w), "word_str": ws(w), "particle": pn(w),
             "knot": knot_name(w),
             "coefficient_symbolic": str(c),
-            "coefficient_numeric": v,
+            "coefficient_numeric": _mp.nstr(v, 20),
         })
     return result
 
@@ -515,7 +515,7 @@ witness = {
                    "All Gröbner--Shirshov relations traced verbosely.",
     "timestamp": datetime.now(timezone.utc).isoformat(),
     "commit_sha": SHA,
-    "q0": q0,
+    "q0": Q_50_DIGIT_STR,
     "relations": {
         "R1_Hecke": "σ_i² = (q − q⁻¹)·σ_i + 1",
         "R2_far_comm": "σ_i·σ_j = σ_j·σ_i for |i−j| ≥ 2",
@@ -540,7 +540,7 @@ witness = {
         "composition": "[u, d, d]",
         "nf_terms": terms_to_list(elem_n),
         "n_terms": len(elem_n),
-        "net_coefficient": float(net_n),
+        "net_coefficient": _mp.nstr(net_n, 20),
         "net_coefficient_exact": str(net_n),
         "reduction_steps": total_steps_n,
     },
@@ -548,17 +548,17 @@ witness = {
         "composition": "[u, u, d]",
         "nf_terms": terms_to_list(elem_p),
         "n_terms": len(elem_p),
-        "net_coefficient": float(net_p),
+        "net_coefficient": _mp.nstr(net_p, 20),
         "net_coefficient_exact": str(net_p),
         "reduction_steps": total_steps_p,
     },
     "transition": {
         # exact 50-dps strings; float64 would truncate at digit 17
         "delta_net": str(net_n - net_p),
-        "delta_net_float": float(net_n - net_p),  # legacy consumers
-        "delta_nu": n_nu - p_nu,
-        "delta_e": n_e - p_e,
-        "Q_observed_MeV": _NI.Q_BETA_MEV_AME,  # noqa: P31 — comparison-only snapshot in JSON output; live value from experimental_constants.Q_BETA_MEV
+        "delta_net_float": _mp.nstr(net_n - net_p, 20),  # legacy consumers
+        "delta_nu": _mp.nstr(n_nu - p_nu, 20),
+        "delta_e": _mp.nstr(n_e - p_e, 20),
+        "Q_observed_MeV": str(_NI.Q_BETA_MEV_AME),  # noqa: P31 — comparison-only snapshot in JSON output; live value from experimental_constants.Q_BETA_MEV
     },
 }
 

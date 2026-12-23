@@ -5,12 +5,12 @@
   "tier": "exact identity + numerical confirmation (no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-12-22T17:22:21.789094+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2026-12-22T23:05:49.509901+00:00",
+  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_modular_double_reciprocity.py",
-  "scriptHash": "f1b8f3ac4cb3",
+  "scriptHash": "8a3bdc4edbb1",
   "assertions": [
     {
       "name": "b_squared_is_purely_imaginary",
@@ -82,6 +82,6 @@
     "closes": "front (a) as stated \u2014 build the GZ pair at the substrate. The pair exists in phi_b_evaluator but its second entry is 1e-165 there.",
     "scope": "Scope-(b), invariant named (the reciprocity, identical in y). Does NOT exclude the state integral at other q, and does not bear on (H1) c_3^even = -Vol(4_1)."
   },
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "durationMs": 0
 }
