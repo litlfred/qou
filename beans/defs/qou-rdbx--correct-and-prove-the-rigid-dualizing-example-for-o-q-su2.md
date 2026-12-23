@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Correct, then prove, the rigid dualizing complex of O_q(SU(2)) (ex:rigid-dualizing-brings)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T03:30:00Z
-updated_at: 2026-12-23T03:30:00Z
+updated_at: 2026-12-23T09:28:00Z
 parent: qou-pcit
 ---
 
@@ -26,3 +26,5 @@ Claimed 2026-12-23 by thread "Complete the universe chapter, blocks A–M", http
 Proved as one theorem, `QOU.QuantumObservableUniverses.rigid_dualizing_oqSU2`, over any commutative ring and for any unit `q`, on the branch `claude/rigid-dualizing-quantum-sl2` (13b8cb0c55, contains the branch of qou-rdcx). Text, explanatory proof and corrected example are on the branch. KG check passes. Open: agreement reading, paper preflight, owner card, pull request after the one of qou-rdcx.
 
 Later on 2026-12-23: agreement reading passed (9b27bc7563), all 14 ratchets clean, preflight passes at 23ae45e124, owner card posted. Waits for the tap, and for qou-rdcx to merge first.
+
+2026-12-23 09:28Z: completed. PR https://github.com/litlfred/qou/pull/18073 is merged.

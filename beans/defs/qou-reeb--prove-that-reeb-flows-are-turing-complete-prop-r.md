@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove that Reeb flows are Turing complete (prop:reeb-turing-completeness-classical)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-23T02:53:11Z
+updated_at: 2026-12-23T09:28:00Z
 parent: qou-pcit
 ---
 qou-oudp was closed while part of the result stayed cited. This bean holds that part.
@@ -29,3 +29,5 @@ Proved 2026-12-23, branch claude/reeb-turing-complete, head 22a854b13d: `QOU.Inf
 2026-12-23: independent reading passed at 0153cb30a2 and is recorded; branch head 6b1ba0d341 has current main and 9 Lean style repairs from the ratchets. The second full ratchet run is under way; then the card.
 
 2026-12-23 03:31Z: all 14 ratchets clean at 6b1ba0d341, KG check passes; litlfred's card to open and merge is out.
+
+2026-12-23 09:28Z: completed. PR https://github.com/litlfred/qou/pull/18066 is merged.
