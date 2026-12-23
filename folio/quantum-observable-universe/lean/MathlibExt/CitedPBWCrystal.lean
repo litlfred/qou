@@ -8,9 +8,9 @@ on certain PBW bases* (arXiv:1606.01978, library `arxiv-1606.01978v2`), stated a
 they are statements about integers.
 
 Lusztig data are tuples of natural numbers indexed by the positive roots in the convex order of a
-reduced word for `w₀`.  The quantum group `U_q(𝔤)`, the crystal `B(∞)` and PBW bases are not in
-Mathlib, so the parts of the paper that speak about them are recorded here only through their
-integer shadows: the rank-2 transition maps and the rank-2 bracketing rules.  Those are exactly the
+reduced word for `w₀`.  This file does not use the quantum group `U_q(𝔤)`, the crystal `B(∞)` or PBW
+bases; for rank two they are in `MathlibExt/PBWCrystal/`.  The parts of the paper that speak about
+them are recorded here only through their integer shadows: the rank-2 transition maps and the rank-2 bracketing rules.  Those are exactly the
 inputs that SST's Theorem 4.5 glues together, and they are what `computations/pbw_crystal_bracketing.py`
 runs.
 
@@ -18,8 +18,8 @@ runs.
 
 | claim node | statement | status |
 |---|---|---|
-| `arxiv-1606.01978v2#lemma:2.16` (Lusztig), type `A₂` | the transition map between the two `A₂` words is `(a,b,c) ↦ (b+c−m, m, a+b−m)`, `m = min(a,c)` | involution proved (`moveA2_involutive`); weight preserved (`moveA2_weight`) |
-| `arxiv-1606.01978v2#lemma:2.17` (Berenstein–Zelevinsky), type `B₂` | the transition map between the two `B₂` words | weight preserved (`moveB2_weight`) |
+| `arxiv-1606.01978v2#lemma:2.16` (Lusztig), type `A₂` | the transition map between the two `A₂` words is `(a,b,c) ↦ (b+c−m, m, a+b−m)`, `m = min(a,c)` | **proved in rank two**, for `sl₂ × sl₂` and `sl₃` (`QuantumWeight.PBWCrystal.lemma_2_16_1`, `lemma_2_16_2` in `MathlibExt/PBWCrystal/RankTwo.lean`); a braid move inside a longer word: `PBWCrystal/BraidMove.lean`, for any algebra with Lusztig's automorphisms, and `PBWCrystal/LusztigAction.lean`, which constructs these in simply laced types (types B, C, F open). Here: involution (`moveA2_involutive`), weight (`moveA2_weight`) |
+| `arxiv-1606.01978v2#lemma:2.17` (Berenstein–Zelevinsky), type `B₂` | the transition map between the two `B₂` words | **proved in rank two** (`QuantumWeight.PBWCrystal.lemma_2_17`, same file); a braid move inside a longer word: `PBWCrystal/BraidMove.lean`, for any algebra with Lusztig's automorphisms, and `PBWCrystal/LusztigAction.lean`, which constructs these in simply laced types (types B, C, F open). Here: weight (`moveB2_weight`) |
 | `arxiv-1606.01978v2#lemma:4.19` | `A₂`, word `(1,2,1)`: `f₂` by the bracketing `)^{c₁₂} (^{c₁} )^{c₂}` | **proved** (`lemma_4_19`) |
 | `arxiv-1606.01978v2#lemma:4.20` | `B₂`, word `(1,2,1,2)`, `α₂` short: `f₂` by the bracketing `)^{c₁₂} (^{2c₁} )^{2c₁₂₂} (^{c₁₂} )^{c₂}` | **proved** (`lemma_4_20`) |
 | `arxiv-1606.01978v2#theorem:4.5` | simply braided words: `fᵢ` is a bracketing rule glued from rank-2 pieces | rank-2 cases are `lemma_4_19`, `lemma_4_20`; ranks ≥ 3 checked exactly by computation (types `A₂–A₄`, `B₂–B₄`), not stated in Lean (no `B(∞)` in Mathlib) |
