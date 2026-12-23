@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-10-12T21:02:03.497165+00:00",
-  "commitSha": "4d6330eebb47f85e3ec69e7ee14a3ad4de8188f1",
+  "computedAt": "2026-12-23T00:12:45.207158+00:00",
+  "commitSha": "6d1672e05f7f3b3bdce008789a4f5bacd3f30422",
   "assertions": [
     {
       "name": "group_law_and_six_pairs_eq_negative_full_twist_all_H3_blocks",
@@ -55,24 +55,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 16,
   "computation": "fractional-twist-consistency",
   "scriptFile": "fractional_twist_consistency_probe.py",
-  "scriptHash": "3df2cded0483",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "9bb5c2808e77",
+  "scriptCommitSha": "6d1672e05f7f3b3bdce008789a4f5bacd3f30422",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "cd378682bfd642d0"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -133,5 +133,6 @@
   "turning_angle_split": {
     "residue_part_deg": "60.0",
     "t_star_part_deg": "3.9229894574"
-  }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
