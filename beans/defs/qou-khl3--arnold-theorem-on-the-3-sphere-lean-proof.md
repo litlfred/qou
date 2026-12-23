@@ -14,7 +14,9 @@ parent: qou-khl1
 
 Depends on qou-khl1 and qou-khl2 (their Lean files).
 
-Open: orbits closed by other short paths than chords of a stereographic chart, in particular the shortest geodesics of a Riemannian metric (Khesin 2003, Section 3.4). Perelman's theorem, which identifies closed simply connected 3-manifolds with S^3, is cited.
+2026-12-23 04:25Z: also for every measurable system of short paths with bounded lengths on S^3 and bounded absolute Gauss integrals of two paths, with one limit for all systems (`arnold_sphere_paths`).
+
+Open: that the shortest geodesics of a Riemannian metric (Khesin 2003, Section 3.4) are such a system, already for the round metric. The area formula of the crossing-number thread (`MathlibExt.lintegral_toSphere_encard_eq_lintegral_abs_det`) bounds the Gauss integral of two arcs by the number of directions, which would settle the round metric. Perelman's theorem is cited.
 
 ## Done when
 
