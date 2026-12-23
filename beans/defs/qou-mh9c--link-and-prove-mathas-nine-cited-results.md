@@ -1,13 +1,13 @@
 ---
 # qou-mh9c
 title: 'Mathas 1999, nine cited results: prove Theorem 1.11, Propositions 2.7, 2.9, 3.3 and Corollary 3.4 in full, link 3.7, 3.8, 3.9, 3.14'
-status: in-progress
+status: completed
 type: task
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T18:55:00Z
-updated_at: 2026-12-23T18:55:00Z
+updated_at: 2026-12-23T20:42:00Z
 parent: qou-5vkl
 ---
 
@@ -21,4 +21,8 @@ Claimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiuso
 3. 2.7 and 2.9 are about every cellular algebra; main has them only for the Hecke algebra. Prove them for a general cellular basis over a commutative ring, 2.9 with the hypothesis its generality needs, and the field case as printed.
 
 ## Done when
-- [ ] The nine results are theorems with no sorry, tagged, and the audit reports them as proved.
+- [x] The nine results are theorems with no sorry, tagged, and the audit reports them as proved.
+
+## Closed 2026-12-23
+
+PR #18500 merged into main as 4002648c82 at 20:31 UTC. Mathas: Theorem 1.11, Corollary 2.3, Propositions 2.7, 2.9, 3.3, 3.7, Corollaries 3.4, 3.8, Lemmas 3.9, 3.14 (`BraidKnotOctonion/MathasPermutationModule.lean`, `MathlibExt/CellularAlgebra.lean` and four linked files). On main 7abd37c7ec the cited-result audit reports these claims as proved. The theorems use only the axioms propext, Classical.choice and Quot.sound.
