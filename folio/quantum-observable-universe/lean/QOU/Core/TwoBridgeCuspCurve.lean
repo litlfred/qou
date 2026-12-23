@@ -17,6 +17,10 @@ collapse, with parameters in any commutative group.
 holonomy is the quotient of the two sides of the equation `Word.Reduced.meridian`. Hence that
 equation says exactly that this curve has trivial holonomy (`Word.meridian_iff_holonomy`).
 
+A curve also collects the elements of the faces it crosses, for any choice of an element of a group
+for each face; for a flat cocycle this is the element of the curve in the fundamental group. See
+`TwoBridgeMeridian` for the element of the closed curve above in the knot group.
+
 That the curve is isotopic to a meridian of the knot is a statement about the glued space and is
 not claimed here.
 -/
@@ -30,6 +34,7 @@ open QOU.Core.IdealGluingCombinatorics QOU.Core.CrushedGluing Diagram Finset
 namespace Word
 
 variable {n : ℕ} {w : Word n} {one p : Fin (n + 1)} {M : Type*} [CommGroup M]
+  {Γ : Type*} [Group Γ]
 
 /-- The vertex of a tetrahedron different from the distinct vertices `v`, `a`, `b`. -/
 def fourth (v a b : Fin 4) : Fin 4 := 2 - v - a - b
@@ -54,23 +59,26 @@ def turnFactor (s : Fin (n + 1) × Fin 4 → Fin 3 → M) (x : Fin (n + 1) × Fi
 which the curve has entered. -/
 abbrev CuspPlace (n : ℕ) := (Fin (n + 1) × Fin 4) × Fin 4 × Fin 4
 
-/-- **Curves in the link of the ideal vertex** of the collapse, with their holonomy. -/
-inductive CuspPath (w : Word n) (s : Fin (n + 1) × Fin 4 → Fin 3 → M) (P : CuspPlace n) :
-    CuspPlace n → M → Prop
-  | refl : CuspPath w s P P 1
+/-- **Curves in the link of the ideal vertex** of the collapse, with their holonomy `m` and the
+product `g` of the elements `el` of the faces they cross. -/
+inductive CuspPath (w : Word n) (s : Fin (n + 1) × Fin 4 → Fin 3 → M)
+    (el : Fin (n + 1) × Fin 4 → Fin 4 → Γ) (P : CuspPlace n) : CuspPlace n → M → Γ → Prop
+  | refl : CuspPath w s el P P 1 1
   | step {x y : Fin (n + 1) × Fin 4} {v a b g : Fin 4} {σ : Fin 4 → Fin 4} {m : M}
-      (h : CuspPath w s P (x, v, a) m) (hx : ¬ w.Removed x) (hy : ¬ w.Removed y)
+      {u : Γ} (h : CuspPath w s el P (x, v, a) m u) (hx : ¬ w.Removed x) (hy : ¬ w.Removed y)
       (hva : v ≠ a) (hvb : v ≠ b) (hab : a ≠ b)
       (ht : w.diagram.Through cut (x, b) (y, g) σ) :
-      CuspPath w s P (y, σ v, g) (m * turnFactor s x v a b)
+      CuspPath w s el P (y, σ v, g) (m * turnFactor s x v a b) (u * el x b)
 
 /-- One step, with the values named. -/
-theorem CuspPath.next {s : Fin (n + 1) × Fin 4 → Fin 3 → M} {P : CuspPlace n}
-    {x y : Fin (n + 1) × Fin 4} {v v' a b g : Fin 4} {σ : Fin 4 → Fin 4} {m m' : M}
-    (h : w.CuspPath s P (x, v, a) m) (hx : ¬ w.Removed x) (hy : ¬ w.Removed y)
+theorem CuspPath.next {s : Fin (n + 1) × Fin 4 → Fin 3 → M}
+    {el : Fin (n + 1) × Fin 4 → Fin 4 → Γ} {P : CuspPlace n}
+    {x y : Fin (n + 1) × Fin 4} {v v' a b g : Fin 4} {σ : Fin 4 → Fin 4} {m m' : M} {u u' : Γ}
+    (h : w.CuspPath s el P (x, v, a) m u) (hx : ¬ w.Removed x) (hy : ¬ w.Removed y)
     (hv : v ≠ a ∧ v ≠ b ∧ a ≠ b) (ht : w.diagram.Through cut (x, b) (y, g) σ) (hσ : σ v = v')
-    (hm : m * turnFactor s x v a b = m') : w.CuspPath s P (y, v', g) m' := by
-  subst hσ hm
+    (hm : m * turnFactor s x v a b = m') (hu : u * el x b = u') :
+    w.CuspPath s el P (y, v', g) m' u' := by
+  subst hσ hm hu
   exact h.step hx hy hv.1 hv.2.1 hv.2.2 ht
 
 /-- The vertex that the curve follows in the middle column. -/
@@ -91,12 +99,14 @@ theorem turnFactor_middle (s : Fin (n + 1) × Fin 4 → Fin 3 → M) (x : Fin (n
 
 /-- The curve from `S_1` down the middle column to the crossing `j`, where it enters `I_j`, or `N_j`
 at the first change of letter. -/
-theorem cuspPath_down (h : w.Mixed one p) (s : Fin (n + 1) × Fin 4 → Fin 3 → M) :
+theorem cuspPath_down (h : w.Mixed one p) (s : Fin (n + 1) × Fin 4 → Fin 3 → M)
+    (el : Fin (n + 1) × Fin 4 → Fin 4 → Γ) :
     ∀ (d : ℕ) (j : Fin (n + 1)), j.val = d + 2 → j ≤ p →
-      (∀ m, one < m → m < j → w.letter m = w.letter one) →
-      w.CuspPath s (w.S one, 0, fa (w.letter one))
+      (∀ m, one < m → m < j → w.letter m = w.letter one ∧ el (w.I m) 0 = 1) →
+      w.CuspPath s el (w.S one, 0, fa (w.letter one))
         (if w.letter j = w.letter one then w.I j else w.N j, cuspVertex (w.letter one), 1)
-        (pw (w.letter one) (s (w.S one) 0 * (∏ k ∈ Ioo one j, s (w.I k) 0)⁻¹)) := by
+        (pw (w.letter one) (s (w.S one) 0 * (∏ k ∈ Ioo one j, s (w.I k) 0)⁻¹))
+        (el (w.S one) (fb (w.letter one))) := by
   have h1 := h.one_val
   have hv : ∀ b, (0 : Fin 4) ≠ fa b ∧ (0 : Fin 4) ≠ fb b ∧ fa b ≠ fb b := by decide
   have hc : ∀ b, cuspVertex b ≠ 1 ∧ cuspVertex b ≠ 0 ∧ (1 : Fin 4) ≠ 0 := by decide
@@ -115,16 +125,16 @@ theorem cuspPath_down (h : w.Mixed one p) (s : Fin (n + 1) × Fin 4 → Fin 3 �
     split_ifs with hl
     · have r := hr.1 hl
       exact CuspPath.refl.next hS ((isTet_iff h _).1 r.2.1) (hv _) r.2.2.1 (hf _)
-        (by rw [one_mul, turnFactor_south])
+        (by rw [one_mul, turnFactor_south]) (one_mul _)
     · have r := hr.2 hl
       exact CuspPath.refl.next hS ((isTet_iff h _).1 r.2.1) (hv _) r.2.2.1 (hf _)
-        (by rw [one_mul, turnFactor_south])
+        (by rw [one_mul, turnFactor_south]) (one_mul _)
   | succ d ih =>
     intro j hj hjp hall
     have hij : (pr j).val + 1 = j.val := by change j.val - 1 + 1 = _; omega
     have hlt : pr j < j := Fin.lt_def.2 (by omega)
     have ho : one < pr j := Fin.lt_def.2 (by omega)
-    have hli := hall _ ho hlt
+    obtain ⟨hli, hel⟩ := hall _ ho hlt
     have q := ih (pr j) (by omega) (hlt.le.trans hjp) fun m a b => hall m a (b.trans hlt)
     rw [if_pos hli] at q
     have hI := (isTet_iff h _).1 (isTet_I (w := w) ho (hlt.trans_le hjp))
@@ -145,30 +155,33 @@ theorem cuspPath_down (h : w.Mixed one p) (s : Fin (n + 1) × Fin 4 → Fin 3 �
         obtain ⟨i, a, b, c⟩ := h.exists_ne
         rcases b.eq_or_lt with rfl | b
         · exact c hl
-        · exact c (hall i a b))
+        · exact c (hall i a b).1)
       have r := row_middle_II hij ho hjp' (hl.trans hli.symm)
-      exact q.next hI ((isTet_iff h _).1 r.2.1) (hc _) r.2.2.1 (hm _) hfac
+      exact q.next hI ((isTet_iff h _).1 r.2.1) (hc _) r.2.2.1 (hm _) hfac (by rw [hel, mul_one])
     · have r := row_middle_IN hij ho hjp fun e => hl (e.trans hli)
-      exact q.next hI ((isTet_iff h _).1 r.2.1) (hc _) r.2.2.1 (hm _) hfac
+      exact q.next hI ((isTet_iff h _).1 r.2.1) (hc _) r.2.2.1 (hm _) hfac (by rw [hel, mul_one])
 
-/-- **The closed curve** through `S_1, I_2, …, I_{t-1}, N_t` and its holonomy. -/
+/-- **The closed curve** through `S_1, I_2, …, I_{t-1}, N_t` and its holonomy. If the elements of the
+faces down the middle column are `1`, the curve has the element of its two other faces. -/
 theorem cuspPath_meridian (h : w.Mixed one p) (s : Fin (n + 1) × Fin 4 → Fin 3 → M)
-    {t : Fin (n + 1)} (ht : w.First one t) (htp : t ≤ p) :
-    w.CuspPath s (w.S one, 0, fa (w.letter one)) (w.S one, 0, fa (w.letter one))
+    (el : Fin (n + 1) × Fin 4 → Fin 4 → Γ) {t : Fin (n + 1)} (ht : w.First one t) (htp : t ≤ p)
+    (hel : ∀ m, one < m → m < t → el (w.I m) 0 = 1) :
+    w.CuspPath s el (w.S one, 0, fa (w.letter one)) (w.S one, 0, fa (w.letter one))
       (pw (w.letter one)
-        (s (w.S one) 0 * (s (w.N t) 0 * ∏ k ∈ Ioo one t, s (w.I k) 0)⁻¹)) := by
+        (s (w.S one) 0 * (s (w.N t) 0 * ∏ k ∈ Ioo one t, s (w.I k) 0)⁻¹))
+      (el (w.S one) (fb (w.letter one)) * el (w.N t) 0) := by
   have h1 := h.one_val
   have h2 := Fin.lt_def.1 ht.1
   have hall : ∀ m, one < m → m < t → w.letter m = w.letter one := fun m a b => by
     by_contra e; exact absurd (ht.2.2 m a e) (not_le.2 b)
-  have q := cuspPath_down h s (t.val - 2) t (by omega) htp hall
+  have q := cuspPath_down h s el (t.val - 2) t (by omega) htp fun m a b => ⟨hall m a b, hel m a b⟩
   rw [if_neg ht.2.1] at q
   have r := row_first_outer h ht.1 ht.2.1 ht.2.2
   obtain ⟨τ, r1, r2⟩ := r.2.2.1.symm
   have hc : ∀ b, cuspVertex b ≠ 1 ∧ cuspVertex b ≠ 0 ∧ (1 : Fin 4) ≠ 0 := by decide
   have ho : ∀ b, permFirstOuter b 0 = cuspVertex b := by decide
   refine q.next ((isTet_iff h _).1 r.2.1) ((isTet_iff h _).1 r.1) (hc _) r1
-    (by rw [← ho, r2]) ?_
+    (by rw [← ho, r2]) ?_ rfl
   rw [turnFactor_middle, ← pw_inv, ← pw_mul, mul_inv, mul_assoc, mul_comm (s (w.N t) 0)⁻¹]
 
 theorem pw_eq_one (b : Bool) (g : M) : pw b g = 1 ↔ g = 1 := by
