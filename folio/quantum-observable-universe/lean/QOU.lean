@@ -476,6 +476,7 @@ import MathlibExt.AffineSimplicialSSet
 import MathlibExt.AdicDeformation
 import MathlibExt.AdicDeformationGauge
 import MathlibExt.AdicDeformationOneParameter
+import MathlibExt.PresheafLiftTwist
 import MathlibExt.FlatOfRegularComplete
 import MathlibExt.AcyclicResolution
 import MathlibExt.SetAction
@@ -1491,6 +1492,7 @@ import QOU.Core.Cech.TriSurface
 import QOU.Core.Cech.OrientedTriangulation
 import QOU.Core.Cech.OrientedTriangulationFaceCount
 import QOU.Core.Cech.Contraction
+import QOU.Core.Cech.SplitExtension
 import QOU.Core.Cech.TwistedGluing
 import QOU.LiftingDescent.TwistedDeformation
 import QOU.LiftingDescent.GluedDeformation
@@ -1499,6 +1501,7 @@ import QOU.LiftingDescent.DeformationClasses
 import QOU.LiftingDescent.FineLayers
 import QOU.LiftingDescent.OneParameter
 import QOU.LiftingDescent.SmoothAlgebra
+import QOU.LiftingDescent.TangentTorsors
 import QOU.Core.Cech.SimplexPieces
 import QOU.Core.Cech.EdgeSubdivMaps
 import QOU.Core.Cech.SquaredLength
@@ -2517,6 +2520,7 @@ import QOU.MassTheory.FiveTwoOffset.Bounds
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Perturb
 import QOU.MassTheory.FiveTwoOffset.Signs
+import QOU.MassTheory.FiveTwoTriangulationDifference
 import QOU.MassTheory.FlipSymmetryFirstOrder
 import QOU.MassTheory.FlipSymmetryGenInverse
 import QOU.MassTheory.FormCTwoLoopChannelShare
@@ -2700,6 +2704,10 @@ import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.MappingTorusLetterPowers
 import QOU.MassTheory.MarkovTraceClosedForm
 import QOU.MassTheory.HadronTetrahedronVacuum
+import QOU.MassTheory.PreBlochPlace
+import QOU.MassTheory.PreBlochPrincipalPlace
+import QOU.MassTheory.PreBlochSymmetry
+import QOU.MassTheory.PretzelFiveTwoComparison
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveOrigin
 import QOU.MassTheory.ProtonTwelveYukawaTraceless
@@ -6252,6 +6260,7 @@ import QOU.Transcendental.MathlibExt.ChartCellEquiv
 import QOU.Transcendental.MathlibExt.ChartCellCover
 import QOU.Transcendental.MathlibExt.ChartCellNhds
 import QOU.Transcendental.LiftingDescent.SmoothGluing
+import QOU.Transcendental.LiftingDescent.SmoothTangentTorsors
 import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
 import QOU.Transcendental.MathlibExt.ClausenSeries
 import QOU.Transcendental.MathlibExt.CompactExtends
