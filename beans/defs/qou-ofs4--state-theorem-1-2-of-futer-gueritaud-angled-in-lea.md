@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T18:19:36Z
+updated_at: 2026-12-23T21:14:56Z
 parent: qou-5vkl
 ---
 
@@ -38,3 +38,7 @@ Places that cite it:
 
 
 2026-12-23 18:20Z: PROVED in Lean (volumeMaximization; standard axioms only). Statement read by lane 3 before the proof. Files in /mnt/project-files/cited-hyperbolic-2026-12-23/angled/; the commit is local, and a PR waits for a second branch (card to litlfred). The step from the gluing equations to a complete metric is qou-evb4.
+
+
+
+2026-12-23 21:15Z: in PR 18518 (with the steward): evb4 is proved in both directions; ofs4 is stated with complete metrics (gluingEquations, isCritical_iff_complete). Gap against the source: "complete metric" means the hypotheses of Poincaré's theorem, not the quotient manifold, and the incomplete metrics are not constructed.

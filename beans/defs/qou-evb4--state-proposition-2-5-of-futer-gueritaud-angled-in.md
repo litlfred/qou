@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T19:26:29Z
+updated_at: 2026-12-23T21:14:56Z
 parent: qou-5vkl
 ---
 
@@ -38,3 +38,7 @@ Places that cite it:
 
 
 2026-12-23 19:26Z: one direction PROVED (completenessEquations_of_conditions: a complete metric solves the completeness equations). The converse needs the signs of the SL(2,C) face pairings; the plan is in /mnt/project-files/cited-hyperbolic-2026-12-23/prop-2-5-converse-plan.md. Not pushed; the branch and PR wait on a card to litlfred.
+
+
+
+2026-12-23 21:15Z: in PR 18518 (with the steward): evb4 is proved in both directions; ofs4 is stated with complete metrics (gluingEquations, isCritical_iff_complete). Gap against the source: "complete metric" means the hypotheses of Poincaré's theorem, not the quotient manifold, and the incomplete metrics are not constructed.
