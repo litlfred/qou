@@ -15,10 +15,12 @@ coordinates at most `M`, and `γ μ` differs from an integer `α` by a point who
 less than `1/M`. The bounds at the places follow from the triangle inequality, with `c` one more
 than the sum over all places and all basis vectors of `|bᵢ|_w`.
 
-In reduction theory over `K` this bounds the denominators of the coefficients of a lattice vector
-along a reduced frame, and it bounds the ratio of successive diagonal entries of a Siegel set.
+With `M = 1` and no `γ`, the same coordinates give rounding: every `μ` lies within `c` of an
+integer at all places at once.
 
-Archimedean step: T3 exists_approx
+In reduction theory over `K` rounding size-reduces a frame modulo `𝓞 K`, and the approximation
+bounds the denominators of the coefficients of a lattice vector along a reduced frame and the
+ratio of successive diagonal entries of a Siegel set.
 -/
 
 namespace NumberField.mixedEmbedding
@@ -30,10 +32,13 @@ variable (K : Type*) [Field K] [NumberField K]
 /-- The index type of an integral basis of `K`. -/
 local notation "ι" => Free.ChooseBasisIndex ℤ (𝓞 K)
 
-/-- **Dirichlet approximation in the mixed space.** There is a constant `c > 0` such that for
-every `μ` and every positive integer `M` some nonzero integer `γ` and some integer `α` have
-`|γ|_w ≤ M c` and `|γ μ - α|_w ≤ c / M` at every infinite place `w`. -/
-theorem exists_approx : ∃ c : ℝ, 0 < c ∧ ∀ M : ℕ, 0 < M → ∀ μ : mixedSpace K,
+/-- **Rounding and Dirichlet approximation in the mixed space.** There is a constant `c > 0`
+such that every `μ` lies within `c` of an integer at every infinite place, and for every `μ` and
+every positive integer `M` some nonzero integer `γ` and some integer `α` have `|γ|_w ≤ M c` and
+`|γ μ - α|_w ≤ c / M` at every infinite place `w`. -/
+theorem exists_approx : ∃ c : ℝ, 0 < c ∧
+    (∀ μ : mixedSpace K, ∃ α : 𝓞 K, ∀ w : InfinitePlace K,
+      normAtPlace w (μ - mixedEmbedding K (α : K)) ≤ c) ∧ ∀ M : ℕ, 0 < M → ∀ μ : mixedSpace K,
     ∃ γ α : 𝓞 K, γ ≠ 0 ∧ ∀ w : InfinitePlace K,
       normAtPlace w (mixedEmbedding K (γ : K)) ≤ M * c ∧
       normAtPlace w (mixedEmbedding K (γ : K) * μ - mixedEmbedding K (α : K)) ≤ c / M := by
@@ -64,7 +69,20 @@ theorem exists_approx : ∃ c : ℝ, 0 < c ∧ ∀ M : ℕ, 0 < M → ∀ μ : m
     have : 0 ≤ ∑ w, ∑ i, normAtPlace w (B i) :=
       Finset.sum_nonneg fun w _ => Finset.sum_nonneg fun i _ => normAtPlace_nonneg w _
     linarith
-  refine ⟨c, hc, fun M hM μ => ?_⟩
+  refine ⟨c, hc, fun μ => ?_, fun M hM μ => ?_⟩
+  · -- rounding: subtract the integer parts of the coordinates
+    refine ⟨∑ i, ⌊B.repr μ i⌋ • b i, fun w => ?_⟩
+    have he : μ - mixedEmbedding K ((∑ i, ⌊B.repr μ i⌋ • b i : 𝓞 K) : K) =
+        ∑ i, Int.fract (B.repr μ i) • B i := by
+      change μ - emb _ = _
+      rw [hemb, ← B.sum_repr μ, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [← sub_smul, B.sum_repr μ]
+      rfl
+    rw [he]
+    refine (htri w _).trans ((Finset.sum_le_sum fun i _ => ?_).trans (hS w))
+    rw [abs_of_nonneg (Int.fract_nonneg _)]
+    exact mul_le_of_le_one_left (normAtPlace_nonneg w _) (Int.fract_lt_one _).le
   have hM' : (0 : ℝ) < M := by exact_mod_cast hM
   -- the fractional coordinates of `β μ`
   set r : (ι → ℤ) → ι → ℝ := fun n i => B.repr (emb (∑ j, n j • b j) * μ) i

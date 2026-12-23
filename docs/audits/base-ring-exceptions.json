@@ -1763,6 +1763,11 @@
    "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
    "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
   },
+  "MathlibExt/DirichletApprox.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. The statement is about a number field K, its ring of integers and its infinite places (mixedEmbedding, normAtPlace, the integral basis); a number field is a field by definition, so there is no ring to restate it over. The pigeonhole itself is in the integer coordinates of the integral basis."
+  },
   "MathlibExt/SiegelSetGL.lean": {
    "field-class": 1,
    "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
