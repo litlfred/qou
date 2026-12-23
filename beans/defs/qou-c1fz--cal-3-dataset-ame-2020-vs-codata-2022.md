@@ -2,14 +2,14 @@
 # qou-c1fz
 $schema: bean/1.0.0
 title: 'CAL-3 dataset: AME-2020 vs CODATA-2022'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-10-04T15:10:19Z
-updated_at: 2026-12-23T07:03:32Z
+updated_at: 2026-12-23T07:54:02Z
 parent: qou-2002
 ---
 
@@ -45,3 +45,5 @@ Owner tap 22:06Z: switch the default neutron mass to CODATA 2022 too, replacing 
 2026-12-22: PR #17731 head 0e39a8f3fc is ready and with the merge steward. After it merges: regenerate delta-lambda-imme-triplet, delta-lambda-imme-quartet and qbeta-interface-w-deciding-test (each runs for more than 25 minutes), then complete this bean and qou-cgbd.
 
 2026-12-23: the last three witnesses that needed long runs are refreshed in PR #18034 (issue #18033). With it every witness that depends on the default neutron mass uses CODATA 2022 (owner tap 2026-12-22 21:25Z). Complete when the PR merges.
+
+2026-12-23: PR #18034 merged. CODATA 2022 is the default neutron mass (owner tap 2026-12-22 21:25Z, #17730) and the last three witnesses follow it. Done.

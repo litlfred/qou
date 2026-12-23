@@ -2,13 +2,13 @@
 # qou-cgbd
 $schema: bean/1.0.0
 title: 'CONSISTENCY: pick CODATA-2022 or AME per quantity in compute and stop mixing'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T06:53:56Z
-updated_at: 2026-12-23T07:03:32Z
+updated_at: 2026-12-23T07:54:02Z
 parent: qou-2002
 ---
 
@@ -75,3 +75,5 @@ Searched computations/ and tools/ for both m_n literals and for variables named 
 2026-12-22: PR #17731 (issue #17730) switches the default. Six stored results were already out of date on main before it, for other reasons: delta-lambda-energy-scale-extensivity and qbeta-delta-element-fork-pricing (now fail their own assertion when re-run), derive-binding-bond-type, markov-free-energy-qvalues, probe-9b-gate-interface-algebra, vol-density-per-block-wiring.
 
 2026-12-23: PR #18034 refreshes the triplet, quartet and Q_beta interface witnesses to CODATA 2022. Complete when the PR merges. Note from the runs: the predicted bindings are almost log-linear in T3, so the quadratic and cubic IMME terms come mainly from the measured energies and do not test the model.
+
+2026-12-23: PR #18034 merged. One dataset, CODATA 2022, is used for the default neutron mass and Q_beta, and no witness from the older default is left among the long runs. Done.
