@@ -5609,6 +5609,9 @@ import QOU.Transcendental.MathlibExt.GaussMapAreaFormula
 import QOU.Transcendental.MathlibExt.VolumeBilinearZero
 import QOU.Transcendental.MathlibExt.TripleChordNull
 import QOU.Transcendental.MathlibExt.PointLineDirNull
+import QOU.Transcendental.MathlibExt.TaylorLipschitz
+import QOU.Transcendental.MathlibExt.InterpSlope
+import QOU.Transcendental.MathlibExt.TripleProductChordBound
 import QOU.Transcendental.MathlibExt.AbsExpSecondOrderLe
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
@@ -5649,6 +5652,7 @@ import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopWindow
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopFar
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopKnotType
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopInscribed
+import QOU.Transcendental.BraidKnotOctonion.CurveKnot.RegularLoopChordArc
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.DeltaEquivMapOfPath
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.CrossingNumberLeChords
 import QOU.Transcendental.BraidKnotOctonion.CurveKnot.CrossingNumberLeGauss
