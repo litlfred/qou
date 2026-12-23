@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-ulzdgk",
+    "sha": "488333659bde75584bfff6f86ab8312be204fa93",
+    "pr": "claude/project-thread-ulzdgk",
+    "run": "51174403714"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger",
+      "description": "The block-qa judgements recorded for block folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger (folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

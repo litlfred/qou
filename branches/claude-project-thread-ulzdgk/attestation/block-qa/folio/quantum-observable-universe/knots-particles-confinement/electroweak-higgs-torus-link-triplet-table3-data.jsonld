@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table3-data.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-ulzdgk",
+    "sha": "488333659bde75584bfff6f86ab8312be204fa93",
+    "pr": "claude/project-thread-ulzdgk",
+    "run": "51174403714"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table3-data",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table3-data",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table3-data (folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table3-data), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table3-data.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

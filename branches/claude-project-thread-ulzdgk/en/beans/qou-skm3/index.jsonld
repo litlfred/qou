@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-skm3",
+  "dcterms:title": "Prove that the symmetrized Skein polynomial does not depend on the order of the nucleons",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T20:57:48Z",
+  "dcterms:modified": "2026-12-22T21:02:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-a30t/",
+    "dcterms:identifier": "qou-a30t",
+    "dcterms:title": "Self-assuming context classes: one machine-checked criterion for four ledger patterns (46 live genuine entries)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-skm3--symmetrized-skein-polynomial-does-not-depend-on-the-ordering.md"
+  },
+  "dcterms:description": "`QOU.Archimedean.SkeinMultisetInvariant` assumes, one pair of configurations at a time, that the symmetrized Skein polynomial depends only on the numbers of protons and neutrons. The polynomial is a product over all pairs of a symmetric function of the two types, so this holds for every pair.\n\n## Done when\n\nThe invariance is a theorem for all configurations with equal counts, and the class is removed.\n\nClaimed 2026-12-22 by thread \"Prove cited information and knot results in Lean\" (lane R5-N7).\n\nProved: `skeinPolynomialSym_eq_of_count` (standard axioms); class removed. Patch in round5/skein-ordering; card follows once PR 17613 is merged."
+}

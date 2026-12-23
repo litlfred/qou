@@ -1,0 +1,132 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "1-s20-0040938387900097-main",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "1-s20-0040938387900097-main#lemma:2.4",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.4",
+    "pages": "4-4",
+    "block": "lem-page-004-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#theorem:2.6",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.6",
+    "pages": "5-5",
+    "block": "thm-page-005-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#theorem:2.8",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.8",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#proposition:2.9",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.9",
+    "pages": "6-6",
+    "block": "prop-page-006-03"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#theorem:2.10",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.10",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#theorem:3.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.1",
+    "pages": "9-9",
+    "block": "thm-page-009-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#conj-page-011-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "11-11",
+    "block": "conj-page-011-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 6,
+   "none": 1
+  },
+  "notListed": {
+   "remark": 5
+  },
+  "citedBy": {
+   "files": 19,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/488333659bde75584bfff6f86ab8312be204fa93/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/488333659bde75584bfff6f86ab8312be204fa93/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/488333659bde75584bfff6f86ab8312be204fa93/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/488333659bde75584bfff6f86ab8312be204fa93/folio/quantum-observable-universe/quantum-observable-universes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/488333659bde75584bfff6f86ab8312be204fa93/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/488333659bde75584bfff6f86ab8312be204fa93/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/488333659bde75584bfff6f86ab8312be204fa93/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/488333659bde75584bfff6f86ab8312be204fa93/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/488333659bde75584bfff6f86ab8312be204fa93/folio/quantum-observable-universe/lean/QOU/Core"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "State models and the Jones polynomial",
+  "reference": "kauffman1987",
+  "authors": [
+   "Louis H. Kauffman"
+  ],
+  "issued": "1987",
+  "container": "Topology",
+  "url": "https://doi.org/10.1016/0040-9383(87)90009-7"
+ }
+}

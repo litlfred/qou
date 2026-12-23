@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-five-two-branch-data-reflection-sum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:five-two-branch-data-reflection-sum",
+  "kind": "proposition",
+  "title": "Branch data of the $5_2$ cubic, and the reflection sum over its three roots",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-rogers-dilogarithm-reflection"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock"
+  ],
+  "tags": [
+    "five-two",
+    "dilogarithm",
+    "reflection",
+    "branch-data",
+    "saddle"
+  ],
+  "leanRef": "qou:FiveTwo.sum_reflection_of_branch",
+  "text": "five-two-branch-data-reflection-sum.md",
+  "provenance": "authored"
+}

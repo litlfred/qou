@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:jones-markov-weights-unique</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jones-markov-weights-unique",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-markov-weights-unique",
+  "kind": "proposition",
+  "title": "The Jones--Markov weights $y_\\lambda$ are unique at generic $q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-markov-weights-unique"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/ram1991",
+    "references/dipper-james1987"
+  ],
+  "tags": [
+    "jones-markov",
+    "character-table",
+    "linear-system",
+    "wedderburn",
+    "hecke"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.HeckeCharacterTableDet",
+  "text": "jones-markov-weights-unique.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-jones-markov-weights-unique/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:jones-markov-weights-unique</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-jones-markov-weights-unique</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:jones-markov-weights-unique">en/quantum-observable-universe/#prop:jones-markov-weights-unique</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.9.432</span> <strong>The Jones--Markov weights <code class="language-math math-inline">y_\lambda</code> are unique at generic <code class="language-math math-inline">q</code>.</strong> For <code class="language-math math-inline">\mu \vdash n</code> let <code class="language-math math-inline">w_\mu</code> be the cycle-type word (<code class="language-math math-inline">\sigma_1 \cdots \sigma_{\mu_1 - 1}</code>, then the same word on the next <code class="language-math math-inline">\mu_2</code> strands, and so on), and let <code class="language-math math-inline">A_{\mu\lambda} = \chi_\lambda(w_\mu)</code> be the character table of <code class="language-math math-inline">H_n(q)</code>, with <code class="language-math math-inline">(\sigma - q)(\sigma + q^{-1}) = 0</code>, on these words. Write <code class="language-math math-inline">Q = q^2</code> and <code class="language-math math-inline">[k]_Q = 1 + Q + \cdots + Q^{k-1}</code>. For <code class="language-math math-inline">n = 3</code>, <code class="language-math math-inline">\det A = -[2]_q[3]_q</code> with <code class="language-math math-inline">[k]_q</code> the symmetric <code class="language-math math-inline">q</code>-integers. For <code class="language-math math-inline">n = 4, 5</code> there is a table <code class="language-math math-inline">N</code> of integer polynomials in <code class="language-math math-inline">Q</code> with</p>
+<pre><code class="language-math math-display">N\,B \;=\; B\,N \;=\; \pm\,[2]_Q [3]_Q \cdots [n]_Q \cdot \mathrm{id},</code></pre>
+<p>where <code class="language-math math-inline">B</code> is <code class="language-math math-inline">A</code> with row <code class="language-math math-inline">\mu</code> multiplied by <code class="language-math math-inline">q^{\,n - \mathrm{len}\,\mu}</code>. So <code class="language-math math-inline">A</code> is invertible whenever <code class="language-math math-inline">[k]_Q \neq 0</code> for <code class="language-math math-inline">2 \le k \le n</code>, the condition for <code class="language-math math-inline">H_n(q)</code> to be semisimple <span class="cite" data-keys="dipper-james1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dipper-james1987/">Dipper and James 1987</a>]</span>. For every <code class="language-math math-inline">n</code>, <code class="language-math math-inline">A</code> is invertible at generic <code class="language-math math-inline">q</code>; this general case is cited <span class="cite" data-keys="geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>, not formalised. Consequently the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov</a> linear system</p>
+<pre><code class="language-math math-display">\sum_{\lambda \vdash n} \chi_\lambda(w_\mu)\, y_\lambda \;=\; z^{\,n - \mathrm{len}(\mu)}, \qquad \mu \vdash n,</code></pre>
+<p>has exactly one solution <code class="language-math math-inline">(y_\lambda)</code>, so <code class="language-math math-inline">\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda</code> has unique weights.</p>
+<p><em>Remark.</em> Exact computation for <code class="language-math math-inline">n \le 5</code> gives <code class="language-math math-inline">\det A = \pm\, q^{-\sum_\mu (n - \mathrm{len}\,\mu)} \prod_{\mu \vdash n} \prod_i [\mu_i]_Q</code>, so the condition above is also necessary there. At <code class="language-math math-inline">Q = 1</code> the product is <code class="language-math math-inline">\prod_\mu \prod_i \mu_i</code>, which is <code class="language-math math-inline">|\det|</code> of the character table of <code class="language-math math-inline">S_n</code> (<code class="language-math math-inline">6</code>, <code class="language-math math-inline">96</code>, <code class="language-math math-inline">2880</code> for <code class="language-math math-inline">n = 3, 4, 5</code>). This determinant is not part of the proof.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/jones-markov-weights-unique.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/jones-markov-weights-unique.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:jones-markov-weights-unique</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Jones--Markov weights $y_\lambda$ are unique at generic $q$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-jones-markov-weights-unique</dd>
+<dt>cites</dt><dd><ul><li>references/geckpfeiffer2000</li><li>references/ram1991</li><li>references/dipper-james1987</li></ul></dd>
+<dt>tags</dt><dd><ul><li>jones-markov</li><li>character-table</li><li>linear-system</li><li>wedderburn</li><li>hecke</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.HeckeCharacterTableDet</dd>
+<dt>text</dt><dd>jones-markov-weights-unique.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
