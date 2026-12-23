@@ -70,13 +70,11 @@
    "block_id": "prop-sec-001-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-001-01",
    "claim_id": "arxiv-math-9802116v1#proposition:2.2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
-   ],
-   "needs_lean_proof": true
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this for a general dual quasi-Hopf algebra H. The case of a group algebra H = kG acting on kG is Corollary 2.4. Earlier links withdrawn, not this result.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
@@ -99,13 +97,15 @@
    "block_id": "cor-sec-001-02",
    "block_iri": "library/arxiv-math-9802116v1/blocks/cor-sec-001-02",
    "claim_id": "arxiv-math-9802116v1#corollary:2.4",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:mul_assoc_of_homogeneous",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:IsHomogeneous.mul",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:assoc_cocycle"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every monoid G and every normalised cochain with values in the units of a commutative ring.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -128,13 +128,16 @@
    "block_id": "prop-sec-001-03",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-001-03",
    "claim_id": "arxiv-math-9802116v1#proposition:2.5",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:mul_comm_of_homogeneous",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:braid_mul_braid",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:braid_mul_left",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean:braid_mul_right"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved, for every commutative monoid G over any commutative ring: braided commutativity on homogeneous elements, R(x,y)R(y,x) = 1 and both hexagon identities (10). Not proved: the statement that G-graded modules form a symmetric monoidal category with these factors.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -157,13 +160,15 @@
    "block_id": "prop-sec-002-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-002-01",
    "claim_id": "arxiv-math-9802116v1#proposition:3.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:sq_eq_coboundary_of_quadraticCharacter",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:quadraticCharacter_one",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:sq_eq_one_of_euclidean"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every group and every commutative ring, for a multiplicative function q with q(ra) = r^2 q(a) and q(1) = 1; over a domain q(1) = 1 follows from q nonzero.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -186,13 +191,15 @@
    "block_id": "prop-sec-002-02",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-002-02",
    "claim_id": "arxiv-math-9802116v1#proposition:3.3",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Alternative.lean:alternative_iff_of_two",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Alternative.lean:alternative_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Alternative.lean:assoc_eq_one_of_alternative"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every commutative monoid G and commutative ring in which 2 is not a zero divisor; alternative_iff gives the criterion with no condition on 2.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "lemma",
@@ -215,13 +222,15 @@
    "block_id": "lem-sec-002-03",
    "block_iri": "library/arxiv-math-9802116v1/blocks/lem-sec-002-03",
    "claim_id": "arxiv-math-9802116v1#lemma:3.4",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean:exists_diag_involution_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean:braid_symm_of_coboundary",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean:assoc_eq_inv_of_coboundary"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every commutative monoid G over any commutative ring.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -244,13 +253,14 @@
    "block_id": "prop-sec-002-04",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-002-04",
    "claim_id": "arxiv-math-9802116v1#proposition:3.5",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean:isStrongInvolution_diag_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/ElementaryTwoGroup.lean:exists_mulEquiv_of_isStrongInvolution"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved over every nonzero commutative ring and for every commutative group, finite or not.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -273,13 +283,14 @@
    "block_id": "prop-sec-002-05",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-002-05",
    "claim_id": "arxiv-math-9802116v1#proposition:3.6",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Simple.lean:isSimpleRing_of_isStrongInvolution",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Simple.lean:idealEquivOfAltercommutative"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for any diagonal strong involution and finite or infinite G. Over a commutative ring in which 2 and |G| - 2 are units, the two-sided ideals are the ideals of the base ring.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -302,13 +313,16 @@
    "block_id": "prop-sec-002-06",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-002-06",
    "claim_id": "arxiv-math-9802116v1#proposition:3.7",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:euclidean_mul_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:alternative_of_euclidean",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:isSimpleRing_of_euclidean",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:normForm_mul_iff"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every group of exponent 2 over a commutative ring in which 2 is not a zero divisor; normForm_mul_iff is the criterion for an arbitrary group and an arbitrary diagonal form.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
@@ -331,13 +345,13 @@
    "block_id": "cor-sec-002-07",
    "block_iri": "library/arxiv-math-9802116v1/blocks/cor-sec-002-07",
    "claim_id": "arxiv-math-9802116v1#corollary:3.8",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:alternative_iff_euclidean"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved over every nonzero commutative ring in which 2 is not a zero divisor.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -360,13 +374,14 @@
    "block_id": "prop-sec-003-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-003-01",
    "claim_id": "arxiv-math-9802116v1#proposition:3.9",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:mul_diag_mul_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean:mul_diag_eq_normForm"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved over every nonzero commutative ring in which 2 is not a zero divisor.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -389,13 +404,15 @@
    "block_id": "prop-sec-003-02",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-003-02",
    "claim_id": "arxiv-math-9802116v1#proposition:4.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean:twistedDoubleEquiv",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean:twistedDoubleEquiv_diag",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean:twistedDoubleEquiv_smul"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every commutative monoid G over any commutative ring; only s(1) = 1 is needed, not that sigma is an involution. The general process and its strong involution are CayleyDickson.isInvolution_conj, trace_conj and mul_conj.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -418,13 +435,13 @@
    "block_id": "prop-sec-003-03",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-003-03",
    "claim_id": "arxiv-math-9802116v1#proposition:4.2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonCochain.lean:double_standard"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved over any commutative ring.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
@@ -447,13 +464,13 @@
    "block_id": "cor-sec-003-04",
    "block_iri": "library/arxiv-math-9802116v1/blocks/cor-sec-003-04",
    "claim_id": "arxiv-math-9802116v1#corollary:4.3",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Onions.lean:signCochain_double"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every additive group in place of (Z/2)^n.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -476,13 +493,19 @@
    "block_id": "prop-sec-003-05",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-003-05",
    "claim_id": "arxiv-math-9802116v1#proposition:4.4",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Onions.lean:onionEquiv",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Onions.lean:onionExp_one",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Onions.lean:onionExp_two",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Onions.lean:onionExp_three",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Onions.lean:onionExp_four",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Onions.lean:onionExp_four_printed_ne",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean:onionTwoEquivQuaternion"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved over any commutative ring, with one misprint corrected: in the formula for the 16-onions the quartic sum over distinct i, j, k, l is of x_i x_j x_k y_l, not x_i x_j y_k y_l. The sums are over unordered index sets.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -505,13 +528,13 @@
    "block_id": "prop-sec-005-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-005-01",
    "claim_id": "arxiv-math-9802116v1#proposition:4.5",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonCochain.lean:assoc_double"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "All eight values proved for every commutative monoid G over any commutative ring.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "corollary",
@@ -534,13 +557,14 @@
    "block_id": "cor-sec-005-02",
    "block_iri": "library/arxiv-math-9802116v1/blocks/cor-sec-005-02",
    "claim_id": "arxiv-math-9802116v1#corollary:4.6",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean:double_assoc_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonCochain.lean:assoc_double_eq_one_iff"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every commutative monoid G over any commutative ring.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -563,13 +587,14 @@
    "block_id": "prop-sec-006-01",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-006-01",
    "claim_id": "arxiv-math-9802116v1#proposition:5.1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean:hadamardFour",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Examples.lean:not_isSimpleRing_of_coboundary"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved over every nonzero commutative ring; the cochain is a coboundary.",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
@@ -592,13 +617,17 @@
    "block_id": "prop-sec-006-02",
    "block_iri": "library/arxiv-math-9802116v1/blocks/prop-sec-006-02",
    "claim_id": "arxiv-math-9802116v1#proposition:5.3",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/OctonionCocycle.lean:det3_is_3cocycle",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivationsBound.lean:projDer_octDer",
-    "folio/quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean:mem_Der"
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_isSimpleRing",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_not_assoc",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_comm",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_altercommutative",
+    "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OrderThree.lean:orderThree_exception"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for six of the eight Hadamard matrices of order 2. As printed, for all of them, it is false: for (1,-1;-1,-1) and (-1,-1;-1,1) the algebra is associative and not simple (orderThree_exception).",
+   "lean_updated": "2026-12-23 qou-tgal (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",
