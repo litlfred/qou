@@ -20,6 +20,10 @@ points of fractional height less than `r`, and that the number `S'(r)` of points
 exactly `r` is a polynomial of degree `d - 1`. `contactPolytope_reciprocity` is the case of the
 minimal vectors of a lattice they span ([conway-sloane1997], Theorem 2.4).
 
+In dimension at most four heights are whole numbers (`inOpenDilate_succ_iff`), so `coordination_numbers`
+gives the number of points at distance `r` from the origin as an even or odd polynomial, and in
+dimension three it is `(S 1 - 2) r ^ 2 + 2` (`coordination_numbers_three`).
+
 The first two parts are `LatticeConeCount.exists_poly` for the cone over `S`. The degree of `S'` is
 seen on a facet: some linear form is at most one on `S` and equal to one on `d` independent steps,
 and the combinations of these with natural coefficients of sum `r` all have height `r`.
@@ -675,9 +679,9 @@ theorem contactPolytope_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d
   rwa [hfin.coe_toFinset] at h
 
 /-- **Coordination numbers in low dimension** ([conway-sloane1997], after Theorem 2.6): for a
-lattice of dimension `d + 1 ≤ 4` spanned by its minimal vectors, the number of points within `r` steps of
-the origin is a polynomial of degree `d + 1` in `r ≥ 1`, and the reciprocity of Theorem 2.4 holds
-for it. -/
+lattice of dimension `d + 1 ≤ 4` spanned by its minimal vectors, the number of points within `r`
+steps of the origin is a polynomial of degree `d + 1` in `r ≥ 1`, and the reciprocity of Theorem 2.4
+holds for it. -/
 theorem coordination_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
     (hd : Module.finrank ℤ M = d + 1) (hd4 : d + 1 ≤ 4) (hB : ∀ x y, B x y = B y x)
     (hpos : ∀ x, x ≠ 0 → 0 < B x x)
@@ -692,6 +696,142 @@ theorem coordination_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d : 
   congr 2
   ext u
   exact (wellCoordinated_of_finrank_le hB hpos (hd.trans_le hd4)).symm
+
+/-- In dimension at most four, the interior of the `r`-fold dilate is the ball of radius `r - 1`. -/
+theorem inOpenDilate_succ_iff [Module.Finite ℤ M] (hd : Module.finrank ℤ M ≤ 4)
+    (hB : ∀ x y, B x y = B y x) (hpos : ∀ x, x ≠ 0 → 0 < B x x) {r : ℕ} {u : M} :
+    InOpenDilate {v | IsMinimal B v} (r + 1) u ↔ InBall {v | IsMinimal B v} r u := by
+  constructor
+  · rintro ⟨s, c, N, hN, hs, hu, hr⟩
+    obtain ⟨k, hk, hb⟩ := exists_inBall_of_lt hB hpos (card_le_four hd) hN hs hu hr
+    exact hb.mono (Nat.le_of_lt_succ hk)
+  · intro h
+    obtain ⟨s, c, N, hN, hs, hu, hr⟩ := h.inDilate
+    refine ⟨s, c, N, hN, hs, hu, hr.trans_lt (mul_lt_mul_of_pos_left ?_ hN)⟩
+    exact_mod_cast Nat.lt_succ_self r
+
+/-- Polynomials that agree at the positive integers are equal. -/
+theorem eq_of_eval_nat {f g : ℚ[X]} (h : ∀ r : ℕ, 1 ≤ r → f.eval (r : ℚ) = g.eval (r : ℚ)) :
+    f = g := by
+  refine Polynomial.eq_of_infinite_eval_eq f g (Set.Infinite.mono (s := Set.range fun r : ℕ =>
+    ((r + 1 : ℕ) : ℚ)) ?_ (Set.infinite_range_of_injective fun a b hab => ?_))
+  · rintro _ ⟨r, rfl⟩
+    exact h (r + 1) (Nat.le_add_left 1 r)
+  · have : a + 1 = b + 1 := by exact_mod_cast hab
+    omega
+
+/-- **Coordination numbers** ([conway-sloane1997], after Theorem 2.6): for a lattice of dimension
+`d + 1 ≤ 4` spanned over `ℚ` by its minimal vectors, the number of points at distance `r ≥ 1` from
+the origin is a polynomial of degree `d` in `r` that is even or odd, with the parity of `d`, and
+whose value at zero is `1 + (-1) ^ d`. -/
+theorem coordination_numbers [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
+    (hd : Module.finrank ℤ M = d + 1) (hd4 : d + 1 ≤ 4) (hB : ∀ x y, B x y = B y x)
+    (hpos : ∀ x, x ≠ 0 → 0 < B x x)
+    (hround : ∀ u : M, ∃ N : ℤ, N ≠ 0 ∧ N • u ∈ AddSubgroup.closure {v | IsMinimal B v}) :
+    ∃ σ : ℚ[X], σ.natDegree = d ∧ (∀ x, σ.eval (-x) = (-1) ^ d * σ.eval x) ∧
+      σ.eval 0 = 1 + (-1) ^ d ∧ ∀ r : ℕ, 1 ≤ r → ({u | InBall {v | IsMinimal B v} r u ∧
+        ¬ InBall {v | IsMinimal B v} (r - 1) u}.ncard : ℚ) = σ.eval (r : ℚ) := by
+  obtain ⟨g, σ, hg, hσ, h⟩ := contactPolytope_reciprocity hd hB hpos hround
+  have hd4' := hd.trans_le hd4
+  have hball : ∀ r u, InDilate {v | IsMinimal B v} r u ↔ InBall {v | IsMinimal B v} r u :=
+    fun r u => wellCoordinated_of_finrank_le hB hpos hd4'
+  have hopen : ∀ r u, InOpenDilate {v | IsMinimal B v} (r + 1) u ↔
+      InBall {v | IsMinimal B v} r u := fun r u => inOpenDilate_succ_iff hd4' hB hpos
+  simp only [hball] at h
+  have hsign : ((-1 : ℚ) ^ (d + 1)) * (-1) ^ (d + 1) = 1 := by
+    rw [← mul_pow]; norm_num
+  -- the reciprocity between consecutive balls
+  have hrec : g.comp (-X) = C ((-1) ^ (d + 1)) * g.comp (X - 1) := by
+    have h1 : (g.comp (-X)).comp (X + 1) = (C ((-1) ^ (d + 1)) * g.comp (X - 1)).comp (X + 1) := by
+      refine eq_of_eval_nat fun r hr => ?_
+      have h2 := (h (r + 1) (Nat.le_add_left 1 r)).2.1
+      simp only [hopen, (h r hr).1] at h2
+      push_cast at h2
+      simpa using h2
+    have h3 := congrArg (fun f : ℚ[X] => f.comp (X - 1)) h1
+    have h4 : (-1 + (1 - X) : ℚ[X]) = -X := by ring
+    simpa [Polynomial.comp_assoc, h4] using h3
+  have hrec' : ∀ x, g.eval (-x) = (-1) ^ (d + 1) * g.eval (x - 1) := fun x => by
+    simpa using congrArg (fun f : ℚ[X] => f.eval x) hrec
+  have hzero : {u : M | InBall {v | IsMinimal B v} 0 u} = {0} := by
+    ext u
+    constructor
+    · rintro ⟨l, hl, -, rfl⟩
+      rw [List.length_eq_zero_iff.1 (Nat.le_zero.1 hl)]; rfl
+    · rintro rfl; exact ⟨[], by simp⟩
+  have hg1 : g.eval (-1) = (-1) ^ (d + 1) := by
+    have h2 := (h 1 le_rfl).2.1
+    simp only [hopen 0, hzero, Set.ncard_singleton] at h2
+    simpa using h2
+  have hg0 : g.eval 0 = 1 := by
+    have h2 := hrec' 1
+    rw [hg1, sub_self] at h2
+    calc g.eval 0 = (-1) ^ (d + 1) * (-1) ^ (d + 1) * g.eval 0 := by rw [hsign, one_mul]
+      _ = 1 := by rw [mul_assoc, ← h2, hsign]
+  -- the shells are the differences of the balls
+  have hcount : ∀ r : ℕ, 1 ≤ r → ({u | InBall {v | IsMinimal B v} r u ∧
+      ¬ InBall {v | IsMinimal B v} (r - 1) u}.ncard : ℚ) = σ.eval (r : ℚ) := fun r hr => by
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hr
+    have h2 := (h (k + 1) hr).2.2
+    simpa only [hopen] using h2
+  have hfin : ∀ r : ℕ, 1 ≤ r → {u | InBall {v | IsMinimal B v} r u}.Finite := fun r _ => by
+    let e : M ≃+ (Fin (d + 1) → ℤ) := (Module.finBasisOfFinrankEq ℤ M hd).equivFun.toAddEquiv
+    have h0 := finite_isMinimal e hB hpos
+    refine (finite_htLE (e := e) (S := h0.toFinset) r).subset fun u hu => ?_
+    refine (inDilate_iff (e := e)).1 ?_
+    rw [h0.coe_toFinset]
+    exact (hball r u).2 hu
+  have hdiff : σ = g - g.comp (X - 1) := by
+    have h1 : σ.comp (X + 1) = (g - g.comp (X - 1)).comp (X + 1) := by
+      refine eq_of_eval_nat fun r hr => ?_
+      have hsub : {u | InBall {v | IsMinimal B v} r u} ⊆
+          {u | InBall {v | IsMinimal B v} (r + 1) u} := fun u hu => hu.mono (Nat.le_succ r)
+      have h2 := Set.ncard_diff_add_ncard_of_subset hsub (hfin (r + 1) (Nat.le_add_left 1 r))
+      have h3 := hcount (r + 1) (Nat.le_add_left 1 r)
+      have h4 : (({u | InBall {v | IsMinimal B v} (r + 1) u} \
+          {u | InBall {v | IsMinimal B v} r u}).ncard : ℚ) = σ.eval ((r + 1 : ℕ) : ℚ) := h3
+      have h5 : (({u | InBall {v | IsMinimal B v} (r + 1) u} \
+          {u | InBall {v | IsMinimal B v} r u}).ncard : ℚ) +
+          ({u | InBall {v | IsMinimal B v} r u}.ncard : ℚ) =
+          ({u | InBall {v | IsMinimal B v} (r + 1) u}.ncard : ℚ) := by exact_mod_cast h2
+      rw [h4, (h r hr).1, (h (r + 1) (Nat.le_add_left 1 r)).1] at h5
+      push_cast at h5
+      simp only [eval_comp, eval_sub, eval_add, eval_X, eval_one, add_sub_cancel_right]
+      linarith
+    have h3 := congrArg (fun f : ℚ[X] => f.comp (X - 1)) h1
+    simpa [Polynomial.comp_assoc] using h3
+  have hev : ∀ x, σ.eval x = g.eval x - g.eval (x - 1) := fun x => by
+    rw [hdiff]; simp
+  refine ⟨σ, hσ, fun x => ?_, ?_, hcount⟩
+  · have h1 := hrec' x
+    have h2 := hrec' (x + 1)
+    rw [add_sub_cancel_right, neg_add] at h2
+    rw [hev, hev, h1, sub_eq_add_neg (-x), h2]
+    ring
+  · rw [hev, hg0, zero_sub, hg1]; ring
+
+/-- **Conway–Sloane, dimension three**: when the minimal vectors span the lattice over `ℚ`, the
+number of points at distance `r ≥ 1` from the origin is `(S 1 - 2) r ^ 2 + 2`. -/
+theorem coordination_numbers_three [Module.Free ℤ M] [Module.Finite ℤ M]
+    (hd : Module.finrank ℤ M = 3) (hB : ∀ x y, B x y = B y x)
+    (hpos : ∀ x, x ≠ 0 → 0 < B x x)
+    (hround : ∀ u : M, ∃ N : ℤ, N ≠ 0 ∧ N • u ∈ AddSubgroup.closure {v | IsMinimal B v}) (r : ℕ)
+    (hr : 1 ≤ r) : ({u | InBall {v | IsMinimal B v} r u ∧
+        ¬ InBall {v | IsMinimal B v} (r - 1) u}.ncard : ℚ) =
+      (({u | InBall {v | IsMinimal B v} 1 u ∧ ¬ InBall {v | IsMinimal B v} 0 u}.ncard : ℚ) - 2) *
+        (r : ℚ) ^ 2 + 2 := by
+  obtain ⟨σ, hσ, hs, h0, h⟩ := coordination_numbers (d := 2) hd (by norm_num) hB hpos hround
+  have hex : ∀ x, σ.eval x = σ.coeff 0 + σ.coeff 1 * x + σ.coeff 2 * x ^ 2 := fun x => by
+    rw [Polynomial.eval_eq_sum_range, hσ]; simp [sum_range_succ]
+  have h1 := h 1 le_rfl
+  have h2 := hs 1
+  rw [Nat.sub_self] at h1
+  rw [h r hr, h1]
+  rw [hex] at h0
+  simp only [hex] at h2 ⊢
+  norm_num at h0 h2 ⊢
+  have h3 : σ.coeff 1 = 0 := by linarith
+  rw [h0, h3]; ring
 
 end Contact
 

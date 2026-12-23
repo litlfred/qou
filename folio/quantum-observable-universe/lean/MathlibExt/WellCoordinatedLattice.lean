@@ -257,13 +257,16 @@ theorem sum_four_le (hB : ∀ x y, B x y = B y x) {m : R} (v : Fin 4 → M)
 
 /-! ### The theorem -/
 
-/-- **Conway–Sloane, Theorem 2.6.** When at most four vectors are independent, the lattice points of
-the `r`-fold dilate of the contact polytope are the points within `r` steps of the origin. -/
-theorem wellCoordinated [DecidableEq M] (hB : ∀ x y, B x y = B y x) (hpos : ∀ x, x ≠ 0 → 0 < B x x)
+/-- **Heights are whole numbers.** When at most four vectors are independent, a combination of
+independent minimal vectors with coefficients `c v / N ≥ 0` lies in a ball of radius at most the sum
+of the coefficients. -/
+theorem exists_inBall_of_independent [DecidableEq M] (hB : ∀ x y, B x y = B y x)
+    (hpos : ∀ x, x ≠ 0 → 0 < B x x)
     (hdim : ∀ s : Finset M, (∀ g : M → ℤ, ∑ v ∈ s, g v • v = 0 → ∀ v ∈ s, g v = 0) → s.card ≤ 4)
-    {r : ℕ} {u : M} : InDilate {v | IsMinimal B v} r u ↔ InBall {v | IsMinimal B v} r u := by
-  refine ⟨fun h => ?_, InBall.inDilate⟩
-  obtain ⟨s, c, N, hN, hs, hu, hr, hi⟩ := h.exists_independent
+    {s : Finset M} {c : M → ℤ} {N : ℤ} {u : M} (hN : 0 < N)
+    (hs : ∀ v ∈ s, v ∈ {v | IsMinimal B v} ∧ 0 ≤ c v) (hu : N • u = ∑ v ∈ s, c v • v)
+    (hi : ∀ g : M → ℤ, ∑ v ∈ s, g v • v = 0 → ∀ v ∈ s, g v = 0) :
+    ∃ r : ℕ, N * r ≤ ∑ v ∈ s, c v ∧ InBall {v | IsMinimal B v} r u := by
   have h4 := hdim s hi
   have hcast : ∀ (k : ℤ) (x : M), B (k • x) (k • x) = (k : R) ^ 2 * B x x := fun k x => by
     simp only [map_zsmul, LinearMap.smul_apply, zsmul_eq_mul]; ring
@@ -288,17 +291,17 @@ theorem wellCoordinated [DecidableEq M] (hB : ∀ x y, B x y = B y x) (hpos : �
       exact sum_congr rfl fun v _ => by rw [← mul_smul, ← add_smul, ← hca]
     rw [hw, smul_add] at h1
     exact add_left_cancel h1
-  have hwt : N * ∑ v ∈ s, n v + ∑ v ∈ s, a v ≤ N * r := by
+  have hwt : N * ∑ v ∈ s, n v + ∑ v ∈ s, a v = ∑ v ∈ s, c v := by
     rw [mul_sum, ← sum_add_distrib]
-    exact (sum_congr rfl fun v _ => (hca v).symm).trans_le hr
+    exact sum_congr rfl fun v _ => (hca v).symm
   have hsum0 : 0 ≤ ∑ v ∈ s, n v := sum_nonneg hn0
   by_cases hall : ∀ v ∈ s, a v = 0
   · have hw0 : w = 0 := htor N w hN.ne' <| by
       rw [hNw]; exact sum_eq_zero fun v hv => by rw [hall v hv, zero_smul]
     rw [sum_eq_zero hall, add_zero] at hwt
-    have h1 := le_of_mul_le_mul_left hwt hN
+    refine ⟨(∑ v ∈ s, n v).toNat, by rw [Int.toNat_of_nonneg hsum0, hwt], ?_⟩
     rw [hw, hw0, add_zero]
-    exact (inBall_sum s n hn).mono (by omega)
+    exact inBall_sum s n hn
   -- every translate of `w` by the chosen vectors is nonzero, so the mean must be attained
   push_neg at hall
   obtain ⟨v₀, hv₀, hav₀⟩ := hall
@@ -382,27 +385,64 @@ theorem wellCoordinated [DecidableEq M] (hB : ∀ x y, B x y = B y x) (hpos : �
     linarith
   have hsa : 2 * ∑ v ∈ s, a v = 4 * N := by
     rw [mul_sum, sum_congr rfl hhalf, sum_const, hcard]; simp
-  have hlen : ∑ v ∈ s, n v + 2 ≤ r := by
-    refine le_of_mul_le_mul_left (a := N) ?_ hN
+  refine ⟨(∑ v ∈ s, n v).toNat + 1, ?_, ?_⟩
+  · push_cast
+    rw [Int.toNat_of_nonneg hsum0]
     linarith
-  rw [hw]
-  have h1 := inBall_nsmul (S := {v | IsMinimal B v}) hwmin 1
-  rw [one_smul] at h1
-  exact ((inBall_sum s n hn).add h1).mono (by omega)
+  · rw [hw]
+    have h1 := inBall_nsmul (S := {v | IsMinimal B v}) hwmin 1
+    rw [one_smul] at h1
+    exact (inBall_sum s n hn).add h1
+
+/-- **Conway–Sloane, Theorem 2.6.** When at most four vectors are independent, the lattice points of
+the `r`-fold dilate of the contact polytope are the points within `r` steps of the origin. -/
+theorem wellCoordinated [DecidableEq M] (hB : ∀ x y, B x y = B y x) (hpos : ∀ x, x ≠ 0 → 0 < B x x)
+    (hdim : ∀ s : Finset M, (∀ g : M → ℤ, ∑ v ∈ s, g v • v = 0 → ∀ v ∈ s, g v = 0) → s.card ≤ 4)
+    {r : ℕ} {u : M} : InDilate {v | IsMinimal B v} r u ↔ InBall {v | IsMinimal B v} r u := by
+  refine ⟨fun h => ?_, InBall.inDilate⟩
+  obtain ⟨s, c, N, hN, hs, hu, hr, hi⟩ := h.exists_independent
+  obtain ⟨k, hk, hb⟩ := exists_inBall_of_independent hB hpos hdim hN hs hu hi
+  exact hb.mono (by exact_mod_cast le_of_mul_le_mul_left (hk.trans hr) hN)
+
+/-- **The interior of the dilate**: a combination of minimal vectors with coefficients `c v / N ≥ 0`
+of sum less than `r` lies within `r - 1` steps of the origin. -/
+theorem exists_inBall_of_lt [DecidableEq M] (hB : ∀ x y, B x y = B y x)
+    (hpos : ∀ x, x ≠ 0 → 0 < B x x)
+    (hdim : ∀ s : Finset M, (∀ g : M → ℤ, ∑ v ∈ s, g v • v = 0 → ∀ v ∈ s, g v = 0) → s.card ≤ 4)
+    {s : Finset M} {c : M → ℤ} {N : ℤ} {r : ℕ} {u : M} (hN : 0 < N)
+    (hs : ∀ v ∈ s, v ∈ {v | IsMinimal B v} ∧ 0 ≤ c v) (hu : N • u = ∑ v ∈ s, c v • v)
+    (hr : ∑ v ∈ s, c v < N * r) : ∃ k < r, InBall {v | IsMinimal B v} k u := by
+  have h0 : 0 ≤ ∑ v ∈ s, c v := sum_nonneg fun v hv => (hs v hv).2
+  have h1 : InDilate {v | IsMinimal B v} (∑ v ∈ s, c v).toNat (N • u) :=
+    ⟨s, c, 1, one_pos, hs, by rw [one_smul, hu], by rw [Int.toNat_of_nonneg h0, one_mul]⟩
+  obtain ⟨t, a, K, hK, ht, hu', ha, hi⟩ := h1.exists_independent
+  rw [Int.toNat_of_nonneg h0] at ha
+  obtain ⟨k, hk, hb⟩ := exists_inBall_of_independent hB hpos hdim (mul_pos hK hN) ht
+    (by rw [mul_smul, hu']) hi
+  refine ⟨k, ?_, hb⟩
+  have h2 : K * N * k < K * N * r := by
+    calc K * N * k ≤ K * ∑ v ∈ s, c v := hk.trans ha
+      _ < K * (N * r) := mul_lt_mul_of_pos_left hr hK
+      _ = K * N * r := (mul_assoc _ _ _).symm
+  exact_mod_cast lt_of_mul_lt_mul_left h2 (mul_pos hK hN).le
+
+/-- In a lattice of dimension at most four at most four vectors are independent. -/
+theorem card_le_four [DecidableEq M] [Module.Finite ℤ M] (hd : Module.finrank ℤ M ≤ 4) (s : Finset M)
+    (hs : ∀ g : M → ℤ, ∑ v ∈ s, g v • v = 0 → ∀ v ∈ s, g v = 0) : s.card ≤ 4 := by
+  have h : LinearIndependent ℤ fun v : s => (v : M) :=
+    linearIndependent_iff'.2 fun t g hg v hv => by
+      have h1 := hs (fun x => if h : x ∈ s then if ⟨x, h⟩ ∈ t then g ⟨x, h⟩ else 0 else 0) (by
+        rw [← sum_coe_sort s, ← hg, ← sum_subset (subset_univ t) fun x _ hx => by simp [hx]]
+        exact sum_congr rfl fun x hx => by simp [hx]) v v.2
+      simpa [hv] using h1
+  exact h.finset_card_le_finrank.trans hd
 
 /-- **Conway–Sloane, Theorem 2.6**, by the dimension: every lattice of dimension at most four is
 well-coordinated. -/
 theorem wellCoordinated_of_finrank_le [DecidableEq M] [Module.Finite ℤ M]
     (hB : ∀ x y, B x y = B y x) (hpos : ∀ x, x ≠ 0 → 0 < B x x) (hd : Module.finrank ℤ M ≤ 4)
     {r : ℕ} {u : M} : InDilate {v | IsMinimal B v} r u ↔ InBall {v | IsMinimal B v} r u :=
-  wellCoordinated hB hpos fun s hs => by
-    have h : LinearIndependent ℤ fun v : s => (v : M) :=
-      linearIndependent_iff'.2 fun t g hg v hv => by
-      have h1 := hs (fun x => if h : x ∈ s then if ⟨x, h⟩ ∈ t then g ⟨x, h⟩ else 0 else 0) (by
-        rw [← sum_coe_sort s, ← hg, ← sum_subset (subset_univ t) fun x _ hx => by simp [hx]]
-        exact sum_congr rfl fun x hx => by simp [hx]) v v.2
-      simpa [hv] using h1
-    exact h.finset_card_le_finrank.trans hd
+  wellCoordinated hB hpos (card_le_four hd)
 
 /-- A well-rounded lattice of dimension at most four is generated by its minimal vectors. -/
 theorem closure_isMinimal_eq_top [DecidableEq M] [Module.Finite ℤ M]
