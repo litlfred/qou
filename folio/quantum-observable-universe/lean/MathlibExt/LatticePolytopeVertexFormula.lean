@@ -14,7 +14,7 @@ integral linear form that takes different values at the two ends of every edge o
 `q` of infinite order in a commutative domain put `W(t) = Σ q^ℓ(x)`, over the lattice points `x`
 of `t P`.
 
-* `exists_denominator`: the integer-point transform of the vertex cone `Kᵢ` at `sᵢ` is rational, with
+* `exists_denominator_at`, `exists_denominator`: the integer-point transform of the vertex cone `Kᵢ` at `sᵢ` is rational, with
   denominator `∏ (1 - z^(sₖ - sᵢ))` over the edges `sᵢsₖ`; genericity makes its value `ρᵢ` at
   `z^x = q^ℓ(x)` meaningful.
 * `vertex_formula`: `W(t) = Σᵢ ρᵢ q^(t ℓ(sᵢ))` for every `t ≥ 0`. This is Beck and Kunze,
@@ -208,22 +208,40 @@ noncomputable def nbrs (s : Fin n → Fin d → ℤ) (i : Fin n) : Finset (Fin n
 theorem mem_nbrs {s : Fin n → Fin d → ℤ} {i k : Fin n} :
     k ∈ nbrs s i ↔ IsEdge (ratPts s) i k := by simp [nbrs]
 
-/-- **The denominator of a vertex cone** is the product over the edges at the vertex. The numerator
-is supported in the zonotope of the edges. -/
-theorem exists_denominator {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) (i : Fin n) :
+/-- The lattice points of the translate by `u sᵢ` of the cone at the vertex `sᵢ`. -/
+def coneAt (s : Fin n → Fin d → ℤ) (i : Fin n) (u : ℚ) : Set (Fin d → ℤ) :=
+  {x | InCone (diff (ratPts s) i) (rat x - u • ratPts s i)}
+
+theorem coneAt_zero (s : Fin n → Fin d → ℤ) (i : Fin n) : coneAt s i 0 = vertexCone s i := by
+  ext x; simp [coneAt, vertexCone]
+
+/-- Lattice vectors `gₖ` that point along the edges at `sᵢ`: `sₖ - sᵢ` is a positive multiple
+of `gₖ`. -/
+def IsEdgeDirection (s : Fin n → Fin d → ℤ) (i : Fin n) (g : Fin n → Fin d → ℤ) : Prop :=
+  ∀ k ∈ nbrs s i, ∃ c : ℕ, 0 < c ∧ s k - s i = c • g k
+
+theorem isEdgeDirection_sub (s : Fin n → Fin d → ℤ) (i : Fin n) :
+    IsEdgeDirection s i fun k => s k - s i := fun _ _ => ⟨1, one_pos, (one_smul _ _).symm⟩
+
+/-- **The denominator of a vertex cone with a rational apex** is the product over the edges at the
+vertex, for any choice of lattice vectors along the edges. The numerator is supported in the
+zonotope of these vectors, translated to the apex. -/
+theorem exists_denominator_at {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {i : Fin n}
+    {g : Fin n → Fin d → ℤ} (hg : IsEdgeDirection s i g) (u : ℚ) :
     ∃ N : AddMonoidAlgebra ℤ (Fin d → ℤ),
-      act (∏ k ∈ nbrs s i, (1 - mon (s k - s i))) (ind (· ∈ vertexCone s i)) = (fun x => N x) ∧
-        ∀ x, N x ≠ 0 → InZonotope (diff (ratPts s) i) (nbrs s i) (rat x) := by
+      act (∏ k ∈ nbrs s i, (1 - mon (g k))) (ind (· ∈ coneAt s i u)) = (fun x => N x) ∧
+        ∀ x, N x ≠ 0 → InZonotope (fun k => rat (g k)) (nbrs s i) (rat x - u • ratPts s i) := by
   let E := nbrs s i
   let ε : Fin E.card ≃ E := E.equivFin.symm
-  let w : Fin E.card → Fin d → ℚ := fun l => diff (ratPts s) i (ε l)
-  have hw : ∀ l, rat (s (ε l) - s i) = w l := fun l => map_sub _ _ _
+  let w : Fin E.card → Fin d → ℚ := fun l => rat (g (ε l))
+  choose! c hc hcg using hg
+  have hdiff : ∀ k ∈ E, diff (ratPts s) i k = (c k : ℚ) • rat (g k) := fun k hk => by
+    rw [diff, ratPts, ratPts, ← map_sub, hcg k hk, map_nsmul, Nat.cast_smul_eq_nsmul]
   -- combinations of the edges and combinations supported in `E`
   have hsumE : ∀ (a : Fin n → ℚ), SuppIn E a →
-      comb w (fun l => a (ε l)) = comb (diff (ratPts s) i) a := fun a ha => by
-    show ∑ l, a (ε l) • diff (ratPts s) i (ε l) = _
-    rw [Equiv.sum_comp ε fun k : E => a k • diff (ratPts s) i k,
-      sum_coe_sort E fun k => a k • diff (ratPts s) i k]
+      comb w (fun l => a (ε l)) = comb (fun k => rat (g k)) a := fun a ha => by
+    show ∑ l, a (ε l) • rat (g (ε l)) = _
+    rw [Equiv.sum_comp ε fun k : E => a k • rat (g k), sum_coe_sort E fun k => a k • rat (g k)]
     exact sum_subset (subset_univ E) fun k _ hk => by rw [ha k hk, zero_smul]
   have hback : ∀ b : Fin E.card → ℚ, ∃ a, SuppIn E a ∧ (fun l => a (ε l)) = b := fun b =>
     ⟨fun k => if h : k ∈ E then b (ε.symm ⟨k, h⟩) else 0, fun k hk => dif_neg hk,
@@ -232,21 +250,54 @@ theorem exists_denominator {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) (
     constructor
     · rintro ⟨b, hb, rfl⟩
       obtain ⟨a, ha, rfl⟩ := hback b
-      refine ⟨a, fun k => ?_, (hsumE a ha).symm⟩
-      by_cases hk : k ∈ E
-      · simpa using hb (ε.symm ⟨k, hk⟩)
-      · rw [ha k hk]
+      refine ⟨fun k => a k / c k, fun k => ?_, ?_⟩
+      · by_cases hk : k ∈ E
+        · exact div_nonneg (by simpa using hb (ε.symm ⟨k, hk⟩)) (Nat.cast_nonneg _)
+        · simp [ha k hk]
+      · rw [hsumE a ha]
+        refine sum_congr rfl fun k _ => ?_
+        by_cases hk : k ∈ E
+        · have h1 : (c k : ℚ) ≠ 0 := by exact_mod_cast (hc k hk).ne'
+          rw [hdiff k hk, smul_smul, div_mul_cancel₀ _ h1]
+        · simp [ha k hk]
     · intro hy
       obtain ⟨a, h0, h1, rfl⟩ := exists_edge_comb hs.inj hs.2 i hy
       have ha : SuppIn E a := fun k hk => h1 k (mt mem_nbrs.2 hk)
-      exact ⟨fun l => a (ε l), fun l => h0 _, hsumE a ha⟩
-  obtain ⟨N, hN, hsupp⟩ := exists_numerator rat hw
-    ((finite_of_bounded w 1).subset fun x ⟨a, _, ha, hax⟩ => ⟨a, ha, hax⟩)
+      refine ⟨fun l => a (ε l) * c (ε l), fun l => mul_nonneg (h0 _) (Nat.cast_nonneg _), ?_⟩
+      rw [hsumE (fun k => a k * c k) fun k hk => by simp [ha k hk]]
+      refine sum_congr rfl fun k _ => ?_
+      by_cases hk : k ∈ E
+      · rw [hdiff k hk, smul_smul]
+      · simp [ha k hk]
+  have hfin : {x : Fin d → ℤ | InZonotope w univ (rat x - u • ratPts s i)}.Finite := by
+    let w' : Fin (E.card + 1 + 1) → Fin d → ℚ :=
+      Fin.cons (ratPts s i) (Fin.cons (-ratPts s i) w)
+    refine (finite_of_bounded w' (1 + |u|)).subset fun x ⟨a, _, ha, hax⟩ => ?_
+    refine ⟨Fin.cons (max u 0) (Fin.cons (max (-u) 0) a), ?_, ?_⟩
+    · have h1 := le_abs_self u
+      have h2 := neg_abs_le u
+      have h3 := abs_nonneg u
+      refine Fin.cases ⟨le_max_right _ _, max_le (by linarith) (by positivity)⟩ fun k => ?_
+      refine Fin.cases ⟨le_max_right _ _, max_le (by linarith) (by positivity)⟩ (fun l => ?_) k
+      exact ⟨(ha l).1, by simpa using (ha l).2.trans (by linarith)⟩
+    · have h1 : max u 0 - max (-u) 0 = u := by
+        rcases le_total u 0 with h | h
+        · rw [max_eq_right h, max_eq_left (by linarith)]; ring
+        · rw [max_eq_left h, max_eq_right (by linarith)]; ring
+      rw [comb, Fin.sum_univ_succ, Fin.sum_univ_succ]
+      simp only [w', Fin.cons_zero, Fin.cons_succ]
+      have h2 : ∑ l, a l • w l = rat x - u • ratPts s i := hax
+      rw [h2, smul_neg, ← add_assoc, ← sub_eq_add_neg, ← sub_smul, h1, add_sub_cancel]
+  obtain ⟨N, hN, hsupp⟩ := exists_numerator (g := fun l => g (ε l))
+    (fun x : Fin d → ℤ => rat x - u • ratPts s i) (w := w)
+    (fun x l => by
+      show rat (x - g (ε l)) - _ = _
+      rw [map_sub, sub_right_comm]) hfin
   refine ⟨N, ?_, fun x hx => ?_⟩
   · rw [← hN]
-    have h1 : ∏ l, (1 - mon (s (ε l) - s i)) = ∏ k ∈ nbrs s i, (1 - mon (s k - s i)) := by
-      rw [Equiv.prod_comp ε fun k : E => (1 - mon (s k - s i) : AddMonoidAlgebra ℤ (Fin d → ℤ)),
-        prod_coe_sort E fun k => (1 - mon (s k - s i) : AddMonoidAlgebra ℤ (Fin d → ℤ))]
+    have h1 : ∏ l, (1 - mon (g (ε l))) = ∏ k ∈ nbrs s i, (1 - mon (g k)) := by
+      rw [Equiv.prod_comp ε fun k : E => (1 - mon (g k) : AddMonoidAlgebra ℤ (Fin d → ℤ)),
+        prod_coe_sort E fun k => (1 - mon (g k) : AddMonoidAlgebra ℤ (Fin d → ℤ))]
     rw [h1]
     exact congrArg _ (funext fun x => ind_congr (hcone _).symm)
   · obtain ⟨b, -, hb, hbx⟩ := hsupp x hx
@@ -255,6 +306,16 @@ theorem exists_denominator {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) (
     by_cases hk : k ∈ E
     · simpa using hb (ε.symm ⟨k, hk⟩)
     · rw [ha k hk]; simp
+
+/-- **The denominator of a vertex cone** is the product over the edges at the vertex. The numerator
+is supported in the zonotope of the edges. -/
+theorem exists_denominator {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) (i : Fin n) :
+    ∃ N : AddMonoidAlgebra ℤ (Fin d → ℤ),
+      act (∏ k ∈ nbrs s i, (1 - mon (s k - s i))) (ind (· ∈ vertexCone s i)) = (fun x => N x) ∧
+        ∀ x, N x ≠ 0 → InZonotope (diff (ratPts s) i) (nbrs s i) (rat x) := by
+  have h := exists_denominator_at hs (isEdgeDirection_sub s i) 0
+  have h1 : (fun k => rat (s k - s i)) = diff (ratPts s) i := funext fun k => map_sub _ _ _
+  simpa only [coneAt_zero, zero_smul, sub_zero, h1] using h
 
 /-- The denominator does not vanish at `q^ℓ`, for a generic `ℓ`. -/
 theorem wt_denominator [IsDomain R] {s : Fin n → Fin d → ℤ} {ℓ : (Fin d → ℤ) →+ ℤ}

@@ -10,7 +10,8 @@ import MathlibExt.BrionVertexCones
 Let `g₁, …, g_m` be lattice vectors and `K` the cone they span. The product `∏ₖ (1 - z^gₖ)` applied
 to the indicator function of the lattice points of `K` is finitely supported (`exists_numerator`).
 So the integer-point transform of `K` is a rational function with this denominator, also when the
-cone is not simplicial and when it is not pointed.
+cone is not simplicial and when it is not pointed. The lattice may be placed by an affine map `p`, so
+the same holds for a cone with a rational apex.
 
 In a half-open simplicial cone each factor cuts one coordinate down to an interval of length one.
 -/
@@ -84,10 +85,10 @@ theorem box_step {w : Fin m → W} {e : Fin m → ℚ} {F J : Finset (Fin m)} (h
       · have : k ≠ j := by rintro rfl; exact hjJ hkJ
         simpa [this] using h' k hkJ
 
-variable {g : Fin m → A} (p : A →+ W)
+variable {g : Fin m → A} (p : A → W)
 
 /-- The product over a good set cuts the cone down to a box. -/
-theorem act_prod_box {w : Fin m → W} (hg : ∀ k, p (g k) = w k) {e : Fin m → ℚ}
+theorem act_prod_box {w : Fin m → W} (hg : ∀ x k, p (x - g k) = p x - w k) {e : Fin m → ℚ}
     {F : Finset (Fin m)} (hF : Good w F) (J : Finset (Fin m)) (hJ : J ⊆ F) :
     act (∏ k ∈ J, (1 - mon (g k))) (fun x => ind (Box w e F ∅) (p x)) =
       fun x => ind (Box w e F J) (p x) := by
@@ -96,7 +97,7 @@ theorem act_prod_box {w : Fin m → W} (hg : ∀ k, p (g k) = w k) {e : Fin m �
   | insert j J hj ih =>
     rw [prod_insert hj, act_mul, ih ((subset_insert _ _).trans hJ)]
     funext x
-    rw [act_one_sub_mon, map_sub, hg]
+    rw [act_one_sub_mon, hg]
     exact box_step hF (hJ (mem_insert_self _ _)) hj _
 
 omit [AddCommGroup A] in
@@ -110,7 +111,7 @@ def InZonotope (w : Fin m → W) (J : Finset (Fin m)) (y : W) : Prop :=
   ∃ a : Fin m → ℚ, SuppIn J a ∧ (∀ k, 0 ≤ a k ∧ a k ≤ 1) ∧ comb w a = y
 
 /-- Each further factor enlarges the support by one segment. -/
-theorem inZonotope_of_act {w : Fin m → W} (hg : ∀ k, p (g k) = w k) {F : Finset (Fin m)}
+theorem inZonotope_of_act {w : Fin m → W} (hg : ∀ x k, p (x - g k) = p x - w k) {F : Finset (Fin m)}
     {f : A → ℤ} (hf : ∀ x, f x ≠ 0 → InZonotope w F (p x)) (J : Finset (Fin m))
     (hJ : Disjoint J F) (x : A) (hx : act (∏ k ∈ J, (1 - mon (g k))) f x ≠ 0) :
     InZonotope w (J ∪ F) (p x) := by
@@ -133,13 +134,13 @@ theorem inZonotope_of_act {w : Fin m → W} (hg : ∀ k, p (g k) = w k) {F : Fin
       · by_cases hkj : k = j
         · subst hkj; simp [ha k hjF]
         · simpa [hkj] using ha1 k
-      · rw [comb_add, hax, map_sub, hg]; simp [comb, Pi.single_apply]
+      · rw [comb_add, hax, hg]; simp [comb, Pi.single_apply]
     · obtain ⟨a, ha, h⟩ := ih hJ' x h0
       exact ⟨a, fun k hk => ha k fun h => hk (mem_insert_of_mem h), h⟩
 
 /-- **The transform of a rational cone.** The product `∏ₖ (1 - z^gₖ)` makes the indicator function
 of the lattice points of the cone finitely supported, with support in the zonotope of the `gₖ`. -/
-theorem exists_numerator {w : Fin m → W} (hg : ∀ k, p (g k) = w k)
+theorem exists_numerator {w : Fin m → W} (hg : ∀ x k, p (x - g k) = p x - w k)
     (hfin : {x | InZonotope w univ (p x)}.Finite) :
     ∃ N : AddMonoidAlgebra ℤ A,
       act (∏ k, (1 - mon (g k))) (fun x => ind (InCone w) (p x)) = (fun x => N x) ∧
