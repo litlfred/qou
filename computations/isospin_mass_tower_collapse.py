@@ -136,11 +136,19 @@ def main() -> None:
         "derivation."
     )
 
-    # Assertion: T and Coulomb-corrected 3He coincide under isospin
+    # Assertion: T and Coulomb-corrected 3He coincide under isospin (mpmath)
+    with mp.workdps(max(70, mp.dps)):
+        _alpha_mp = _M_E_MEV_MP * mp.mpf(str(VOL_BORROMEAN))
+        _m_t_mp = mp.mpf(str(m_cat["T"]))
+        _m_he3_mp = mp.mpf(str(m_cat["3He"]))
+        _raw_t_mp = _alpha_mp * _m_t_mp / AME_B_TRITIUM_MEV_VALIDATION
+        _corr_he3_mp = _alpha_mp * _m_he3_mp / (AME_B_HE3_MEV_VALIDATION + mp.mpf(str(E_COULOMB_3HE_MEV)))
+        _raw_t_str = mp.nstr(_raw_t_mp, 50)
+        _corr_he3_str = mp.nstr(_corr_he3_mp, 50)
     w.add_assertion(
         name="T_eq_3He_corrected_under_isospin",
-        computed=corrected_3He,
-        expected=raw["T"],
+        computed=_corr_he3_str,
+        expected=_raw_t_str,
         tolerance=0.01,   # 1% — observed match is 0.014%
         unit="dimensionless ratio",
         source="approach_1_multi_brane (tr-m-plus-tower-and-log) "

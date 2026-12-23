@@ -1,7 +1,7 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13",
-  "computedAt": "2026-12-20T21:53:59.365290+00:00",
+  "engineVersion": "python 3.12",
+  "computedAt": "2026-12-22T23:47:45.397330+00:00",
   "computation": "option-e-v8-hecke-involution-isospin-mirror",
   "description": "Option E v8: isospin-mirror identity test \u03c7_\u03bb(\u03b2_T) vs \u03c7_\u03bb\u1d40(\u03b2_\u00b3He) + cross-isotope bar-(anti)symmetric combinations. Probes whether Z\u2194N + \u03bb\u2194\u03bb\u1d40 together produce the canonical isospin-mirror residual.",
   "scriptFile": "option_e_v8_hecke_involution_isospin_mirror.py",
@@ -209,9 +209,9 @@
   ],
   "best_mirror_formula": "m_\u03c0 \u00b7 \u03a3 y M_sym atom",
   "best_mirror_err": -36.79982066728776,
-  "scriptHash": "50d2add22880",
-  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "scriptHash": "14fda56d4127",
+  "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

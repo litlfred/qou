@@ -46,7 +46,6 @@ from exact_algebraic import certified_real_root  # noqa: E402
 WORK_DPS = 95
 OUT_DPS = 80
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 
 def fmt80(val: mp.mpf) -> str:

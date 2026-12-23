@@ -155,16 +155,16 @@ def main() -> int:
         A = (n / mp.mpf(2)) * mp.log(n) - n / mp.mpf(2) + mp.sqrt(n) - mp.mpf('0.25') - mp.log(2) / 2
         err = mp.log(I[n]) - A
         b1 = (aD / mp.mpf(fact[n])) ** (mp.mpf(1) / n)
-        slope[n], asym_err[n], level1[n] = float(s), float(err), float(b1)
+        slope[n], asym_err[n], level1[n] = s, err, b1
         print(f"  {n:>3} {float(s):>20.5f} {float(err):>17.5f} {float(b1):>14.6f}")
-    gevrey_half = abs(asym_err[60]) < 0.05 and 0.35 < slope[60] < 0.5
+    gevrey_half = abs(asym_err[60]) < mp.mpf("0.05") and mp.mpf("0.35") < slope[60] < mp.mpf("0.5")
     # (a_D/n!)^(1/n) for a Gevrey-1/2 sequence decays like √(e/n) → 0; assert the scaling.
     lvl1_scaled = {n: level1[n] * mp.sqrt(n / mp.e) for n in level1}
     level1_entire = (level1[60] < level1[30] < level1[10]
-                     and 0.8 < float(lvl1_scaled[60]) < 1.2)
+                     and mp.mpf("0.8") < lvl1_scaled[60] < mp.mpf("1.2"))
     print(f"\n  ln I(n) matches the (n/e)^(n/2)·e^(√n−1/4)/√2 asymptote to "
-          f"{asym_err[60]:+.4f} at n=60 ⇒ order 1/2 (slope s_60={slope[60]:.4f}, → 1/2 like 1/ln n)")
-    print(f"  level-1 Borel coeff (a_D/n!)^(1/n) ↓ {level1[10]:.4f} → {level1[60]:.6f}, matching "
+          f"{float(asym_err[60]):+.4f} at n=60 ⇒ order 1/2 (slope s_60={float(slope[60]):.4f}, → 1/2 like 1/ln n)")
+    print(f"  level-1 Borel coeff (a_D/n!)^(1/n) ↓ {float(level1[10]):.4f} → {float(level1[60]):.6f}, matching "
           f"√(e/n) (scaled: {float(lvl1_scaled[60]):.3f} ≈ 1) ⇒ B₁ ENTIRE "
           f"(no finite singularity, no Δ_ω in the level-1 plane)")
 
@@ -178,15 +178,15 @@ def main() -> int:
         Sq = S_q(n)
         d = mp.log(Sq / I[n]) / n
         g = mp.log(Sq / I[n]) / ((n ** 2 / mp.mpf(2)) * lnq)
-        dress[n], qgev[n] = float(d), float(g)
+        dress[n], qgev[n] = d, g
         # exact q-Gevrey envelope: S_q ≤ p(n)·q^{n(n−1)/2} (dim_q ≤ [n]_q!)
         if mp.log(Sq) > (n * (n - 1) / mp.mpf(2)) * lnq + n:
             envelope_ok = False
         print(f"  {n:>3} {float(Sq):>14.5g} {float(d):>12.5f} {float(g):>18.4f}")
     dressing_grows = dress[NMAX_Q] > dress[14] > dress[7]
-    print(f"\n  dressing ln(S_q/I)/n GROWS {dress[7]:.3f} → {dress[NMAX_Q]:.3f} (not exponential-"
+    print(f"\n  dressing ln(S_q/I)/n GROWS {float(dress[7]):.3f} → {float(dress[NMAX_Q]):.3f} (not exponential-"
           f"class); exponent ratio vs the q-Gevrey envelope q^(n²/2) rises "
-          f"{qgev[7]:.3f} → {qgev[NMAX_Q]:.3f} (n^(-1/2)-class corrections; asymptote not "
+          f"{float(qgev[7]):.3f} → {float(qgev[NMAX_Q]):.3f} (n^(-1/2)-class corrections; asymptote not "
           f"reached at n≤{NMAX_Q}).")
     print(f"  Exact bound dim_q ≤ [n]_q! ⇒ S_q ≤ p(n)·q^(n(n−1)/2): "
           f"{'HOLDS' if envelope_ok else 'VIOLATED'} ⇒ the q₀ class is q-GEVREY "
@@ -215,12 +215,12 @@ def main() -> int:
             "an Écalle acceleration chain, not one Borel plane. Anti-fit: exact integers + "
             "categorical q-hook dim_q; nothing tuned; no wiring.")
         wb.add_data("sandwich_holds_to_n", NMAX)
-        wb.add_data("gevrey_slope_s_n", slope)
-        wb.add_data("asymptote_residual_ln", asym_err)
-        wb.add_data("level1_borel_root_test", level1)
-        wb.add_data("level1_root_test_scaled_sqrt_n_over_e", {k: float(v) for k, v in lvl1_scaled.items()})
-        wb.add_data("q0_dressing_ln_ratio_per_n", dress)
-        wb.add_data("q0_exponent_ratio_vs_qgevrey_envelope", qgev)
+        wb.add_data("gevrey_slope_s_n", {k: mp.nstr(v, 30) for k, v in slope.items()})
+        wb.add_data("asymptote_residual_ln", {k: mp.nstr(v, 30) for k, v in asym_err.items()})
+        wb.add_data("level1_borel_root_test", {k: mp.nstr(v, 30) for k, v in level1.items()})
+        wb.add_data("level1_root_test_scaled_sqrt_n_over_e", {k: mp.nstr(v, 30) for k, v in lvl1_scaled.items()})
+        wb.add_data("q0_dressing_ln_ratio_per_n", {k: mp.nstr(v, 30) for k, v in dress.items()})
+        wb.add_data("q0_exponent_ratio_vs_qgevrey_envelope", {k: mp.nstr(v, 30) for k, v in qgev.items()})
         wb.add_assertion(
             name="binding_period_gevrey_half_at_q1_qgevrey_deformed_at_q0",
             computed=str(int(ok)), expected="1", tolerance=0,
@@ -229,7 +229,7 @@ def main() -> int:
                     "test decays as sqrt(e/n) (scaled %.3f≈1 ⇒ B1 entire, level-1 plane "
                     "singularity-free); q0 dressing grows %.3f→%.3f under the exact q^(n(n−1)/2) "
                     "envelope ⇒ class deforms toward q-Gevrey at q0."
-                    % (asym_err[60], float(lvl1_scaled[60]), dress[7], dress[NMAX_Q])))
+                    % (float(asym_err[60]), float(lvl1_scaled[60]), float(dress[7]), float(dress[NMAX_Q]))))
         out = wb.save()
         print(f"\nWitness: {out}")
     except Exception as e:

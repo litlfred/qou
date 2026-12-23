@@ -7,7 +7,7 @@ equation) satisfied by the Hahn–Exton q-Bessel generating function, and show i
 is the function-level companion of the first-order coefficient recurrence (★)
 proved in PR #2279 (`QOU/QBeta/QBesselContiguityRecurrence.lean`). This grounds
 the equation cited in the c_k ↔ q-heat-kernel ↔ q-Bessel linkage
-(`mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md`).
+(`mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md`).
 
 ## Setup
 
@@ -157,7 +157,7 @@ witness = {
         "generating function, its equivalence to the PR #2279 coefficient "
         "recurrence (★), and the q→1 contraction to the ordinary Bessel "
         "recurrence. Grounds the c_k ↔ q-heat-kernel ↔ q-Bessel linkage "
-        "(mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md)."
+        "(mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md)."
     ),
     "discipline": "no fit; derive-or-verify; TIERED; c_k cal-anchored; nothing wired",
     "precision_dps": mp.dps,

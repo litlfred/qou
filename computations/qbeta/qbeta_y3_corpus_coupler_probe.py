@@ -34,22 +34,23 @@ K["K3 nuc11 p"]=nuc("p"); K["K3 nuc11 n"]=nuc("n")
 import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
 _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-mp.mp.dps=40; qq=mp.mpf(str(q_at())); me=+_CODATA_M_E; Qc=mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
-pref=(qq-1/qq)*(qq+1/qq)/2; E00=me/(qq*(qq-1)); E0t=E00/(1-(1-1/qq)**2)
-checks = []
-def check(name, ok):
-    checks.append(bool(ok)); print(("PASS " if ok else "FAIL ") + name)
-Y = {n: sp.simplify(tau(mul(dS, C), yD)/tau(C, yD)/(-h*b2/2)) for n, C in K.items()}
-check("K1 photon at phi = 0 gives the Markov value y_D", sp.simplify(Y["K1 photon"].subs({f0: 0, f1: 0, f01: 0}) - yD[0]) == 0)
-check("K2 electron closed form", sp.simplify(Y["K2 electron"] - (q**6 + q**4 + q**2 - 1)/((q**2 + 1)*(q**4 + 1))) == 0)
-check("K4 V closed form (q^4+1)/q^2", sp.simplify(Y["K4 V"] - (q**4 + 1)/q**2) == 0)
-check("K1 photon depends on phi0, phi1 only through phi0 + phi1", sp.simplify(Y["K1 photon"].subs(f1, 0).subs(f0, f0 + f1) - Y["K1 photon"]) == 0)
-print("\nK1 photon y3_eff(phi) at q0:", sp.simplify(Y["K1 photon"].subs(q, sp.Float(str(qq), 40))))
-print("  free phi: any phi that reaches 0.889 is selection against the target, not a derivation.")
-for n, y in Y.items():
-    if y.free_symbols - {q}:
-        continue
-    v = sp.lambdify(q, y, "mpmath")(qq)
-    print("%-14s y3_eff = %s   Q_b %s %% / %s %%" % (n, mp.nstr(v, 12), mp.nstr((pref*v*E00/Qc - 1)*100, 6), mp.nstr((pref*v*E0t/Qc - 1)*100, 6)))
-print("\n%d/%d checks" % (sum(checks), len(checks)))
-raise SystemExit(0 if all(checks) else 1)
+with mp.workdps(max(40, mp.mp.dps)):
+    qq=mp.mpf(str(q_at())); me=+_CODATA_M_E; Qc=mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
+    pref=(qq-1/qq)*(qq+1/qq)/2; E00=me/(qq*(qq-1)); E0t=E00/(1-(1-1/qq)**2)
+    checks = []
+    def check(name, ok):
+        checks.append(bool(ok)); print(("PASS " if ok else "FAIL ") + name)
+    Y = {n: sp.simplify(tau(mul(dS, C), yD)/tau(C, yD)/(-h*b2/2)) for n, C in K.items()}
+    check("K1 photon at phi = 0 gives the Markov value y_D", sp.simplify(Y["K1 photon"].subs({f0: 0, f1: 0, f01: 0}) - yD[0]) == 0)
+    check("K2 electron closed form", sp.simplify(Y["K2 electron"] - (q**6 + q**4 + q**2 - 1)/((q**2 + 1)*(q**4 + 1))) == 0)
+    check("K4 V closed form (q^4+1)/q^2", sp.simplify(Y["K4 V"] - (q**4 + 1)/q**2) == 0)
+    check("K1 photon depends on phi0, phi1 only through phi0 + phi1", sp.simplify(Y["K1 photon"].subs(f1, 0).subs(f0, f0 + f1) - Y["K1 photon"]) == 0)
+    print("\nK1 photon y3_eff(phi) at q0:", sp.simplify(Y["K1 photon"].subs(q, sp.Float(str(qq), 40))))
+    print("  free phi: any phi that reaches 0.889 is selection against the target, not a derivation.")
+    for n, y in Y.items():
+        if y.free_symbols - {q}:
+            continue
+        v = sp.lambdify(q, y, "mpmath")(qq)
+        print("%-14s y3_eff = %s   Q_b %s %% / %s %%" % (n, mp.nstr(v, 12), mp.nstr((pref*v*E00/Qc - 1)*100, 6), mp.nstr((pref*v*E0t/Qc - 1)*100, 6)))
+    print("\n%d/%d checks" % (sum(checks), len(checks)))
+    raise SystemExit(0 if all(checks) else 1)
