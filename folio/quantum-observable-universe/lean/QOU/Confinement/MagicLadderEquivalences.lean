@@ -14,7 +14,7 @@ magic ladder `{2, 8, 20, 28, 50, 82, 126}`:
        (E_∞^{p, q>0} = 0) ([conj:homological-shell-condensation]).
   (F) `BringShellBindingConjecture` — Bring six-torus-knot
        cumulative shell binding ([rem:torus-knot-shell-binding]).
-  (G) `DeltaIBoundConjecture` — Δi ≤ 1 LR-fusion compatibility
+  (G) `DeltaIBoundConjecture` — Δi ≤ 1 for doubly magic pairs
        ([conj:double-magic-delta-i-bound]).
 
 This module records the structural fact that any two of A, C
