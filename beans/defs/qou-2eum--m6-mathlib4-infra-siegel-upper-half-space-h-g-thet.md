@@ -11,7 +11,7 @@ tags:
     - siegel-modular
     - brings-curve
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T23:10:33Z
+updated_at: 2026-12-23T00:24:26Z
 parent: qou-dxbw
 ---
 
@@ -107,3 +107,5 @@ What this says about the paper (nothing changed yet):
 - Its remark says the q → 1 limit is the dilogarithm Li₂. The equation becomes d Li = dz/log z, whose solution is the logarithmic integral li(z).
 
 2026-12-22: PR #17649 merged (Jacobian of Bring's curve maps onto E^4 with kernel (Z/5)^3). PR #17753 approved by the owner and with the merge steward: MaximalIdealDefect and LocalCohomologyGroup replaced by LocalCohomologyPrincipal. Still weak: UnitParticleState (its Subsingleton field forces the generator to be 0 in an additive category and contradicts the corrected text), DescartesSchurWeyl, DescartesBraidRep, BriggsKleinChart, TorusKnotRep.
+
+2026-12-23, thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): PR #17753 merged (local cohomology at z = 1, two placeholder carriers retired). PR #17804 is with the merge steward: it replaces the UnitParticleState carrier by the proved principal part of 1/log_q z. Weak carriers that remain: DescartesSchurWeyl, DescartesBraidRep, BriggsKleinChart, TorusKnotRep.
