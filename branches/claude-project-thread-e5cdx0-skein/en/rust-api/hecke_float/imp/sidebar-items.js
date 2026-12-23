@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["GENS_PER_CHUNK","MAX_CHUNKS","MAX_WORD_LEN","PREC"],"fn":["fi","fpow10","fpowi","fstr","is_palindromic","nucleus_name","run"],"struct":["Engine","HeckeElem","PauliAcc","TreeWord"]};
