@@ -1,6 +1,5 @@
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.TwoSIntegrand
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.TwoSInterchange
-import QOU.Transcendental.Observations.CoulombDipoleResolvent.TwoSIntegrable
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.RatTwoIntegral
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.EnergyChange
 import QOU.Transcendental.Observations.CoulombDipoleResolvent.CutoffLimit
@@ -25,8 +24,8 @@ theorem bethe_log_twoS {p : ℝ} (hp : 0 < p) :
     Tendsto (fun K : ℝ => log (K / (4 * p ^ 2))
         - p / 2 * ∫ k in (0:ℝ)..K, (1 / (4 * p ^ 3) - k * matTwo p (√(p ^ 2 + k)))) atTop
       (𝓝 (10 / 3 + ∑' n : ℕ, ∫ z in (0:ℝ)..1, gTwo n z)) := by
-  have hI := gTwo_tsum_integrable
-  rw [integral_gTwo.tsum_eq]
+  obtain ⟨hI, hS⟩ := integral_gTwo
+  rw [hS.tsum_eq]
   set A : ℝ → ℝ := fun ε => -2 * log 2 - 2 / 3 - (2 * log ε - 2 * log (1 + ε) + 2 / (1 + ε)
       - 18 / (1 + ε) ^ 2 + 80 / 3 / (1 + ε) ^ 3 - 8 / (1 + ε) ^ 4) with hA
   have hII : IntervalIntegrable (fun z => ∑' n, gTwo n z) volume 0 1 :=
