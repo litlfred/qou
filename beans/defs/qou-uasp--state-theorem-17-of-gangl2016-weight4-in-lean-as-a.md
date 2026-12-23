@@ -1,14 +1,13 @@
 ---
 # qou-uasp
-$schema: bean/1.0.0
 title: State Theorem 17 of gangl2016-weight4 in Lean as a cited result
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:43:31Z
+updated_at: 2026-12-23T17:46:00Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +28,5 @@ Places that cite it:
 - **Before any proof starts, an agent other than the one who wrote the Lean statement reads it against the source and signs off here, by name and date.**
 - `python3 scripts/library-claim-citation-audit.py` shows the result as stated, partial or proved.
 - A Lean pull request has litlfred's yes on a card first.
+
+Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:46Z.
