@@ -1931,11 +1931,6 @@
    "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
    "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of the finiteness of Siegel sets for a lattice ring: finite_siegel_equiv and finite_siegel_equiv_denom apply PlaceNorm.finite_siegel_coords and PlaceNorm.finite_siegel_equiv_denom (PlaceSiegelFinite.lean, over a commutative star ring). The statements name K, O_K and GL_N(O_K), so there is no ring to restate them over."
   },
-  "MathlibExt/StarGramSchmidtOrth.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
-   "reason": "Hand-reviewed 2026-12-23: one file-level binder. It identifies StarDot Gram-Schmidt with LatticeReduction.orth, which is defined over a field (it divides by the torus coordinates, with x / 0 = 0); over a ring Ring.inverse and division differ, so the identification is a statement about fields. The ring-level Gram-Schmidt is in StarGramSchmidt.lean."
-  },
   "MathlibExt/SiegelSetGL.lean": {
    "field-class": 1,
    "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
