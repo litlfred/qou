@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T21:57:30Z
+updated_at: 2026-12-23T00:58:03Z
 parent: qou-pcit
 ---
 
@@ -89,3 +89,14 @@ With this the whole statement of prop:quantum-weight-multiplicities is proved fo
 
 ### Still open
 The other simple types: (1) existence of the simple modules and complete reducibility of L (x) L' at q for types D, E; (2) types that are not simply laced (the coproduct on `QWt` is written for a_ij in {0,-1}). The block stays cited (`provedIn` chari1994guide).
+
+## 2026-12-23 - proved for every semisimple type (not merged yet)
+`QuantumWeight.quantum_weight_multiplicities` (MathlibExt/QuantumCasimir/WeylInvariance.lean): for a Cartan matrix of finite type and q in a field of characteristic 0 that is not a root of unity (algebraic q included): a simple module for every dominant weight, uniqueness, classification of the simple modules, complete reducibility, the weight multiplicities of the Lie algebra over any field of characteristic 0, invariance under simple reflections, and the tensor product rule. Axioms: propext, Classical.choice, Quot.sound. No hypothesis is left beyond `FinType a d` and a_ij <= 0; `finType_G2` shows that G2 qualifies.
+Size of each layer (19 files, about 4,700 lines, in MathlibExt/QuantumCasimir/):
+- Lusztig's form on words, dual bases, quantum Casimir, simplicity: WordForm, CanonicalElement, PreModule, Casimir, SlTwo, LoweringVanish, RadicalVanish, Simplicity.
+- simplicity at q = 1 by the trace-form Casimir: RootSpaces, TraceCasimir, FiniteType, ClassicalSimplicity.
+- existence: SerreRadical, VermaForm, SimpleQuotient, Existence.
+- the theorem: Tensor, AllTypes, WeylInvariance.
+Strangler debt: no new admit; the ratchets are being run on the final head.
+Simplification: the general theorem contains the type A results for q not a root of unity (BraidKnotOctonion/QuantumWeightNotRootOfUnity, QuantumTensorRuleNotRoot, QuantumReducibleNotRoot) and those for transcendental q (MathlibExt/QuantumGenericTypeA). They could be retired to fsh-guts with the owner's consent; nothing was moved.
+Next: the owner's card for the PR, after PR 17838 merges (same branch).
