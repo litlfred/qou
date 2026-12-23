@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove that unlinks and the unknot are not hyperbolic (lem:degree-one-braid-trivial-volume)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-22T23:55:00Z
+updated_at: 2026-12-23T10:46:33Z
 parent: qou-pcit
 ---
 qou-xes2 (scrapped) was closed while part of the result stayed cited. This bean holds that part.
@@ -21,3 +21,5 @@ The block's statement is a Lean theorem with no cited step, no named hypothesis 
 Assigned: Update the shape-of-a-drum work for the vacuum ring.
 
 Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread "Prove all temporarily approved results", session_01Qmmkt7CddvgCYLFbNcztr4.
+
+2026-12-23 10:47Z: taken over by thread "Clear stalled milestone items, part 1" (session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE); the previous holder had not started and released it. Plan: (1) two or more components: a sphere separating two components is essential in the complement, while a map from a sphere to a space with contractible universal cover is null-homotopic; (2) the unknot: a complete quotient of H^3 by an infinite cyclic group has infinite volume.
