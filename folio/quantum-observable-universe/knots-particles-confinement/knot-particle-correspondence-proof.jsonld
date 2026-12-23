@@ -15,7 +15,8 @@
   "title": "Proof of the knot--particle correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-particle-correspondence",
-    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "text": "knot-particle-correspondence-proof.md",
   "provenance": "authored"

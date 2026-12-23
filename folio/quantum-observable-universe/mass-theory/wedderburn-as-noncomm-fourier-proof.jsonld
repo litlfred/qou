@@ -21,9 +21,7 @@
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
   ],
   "cites": [
-    "references/jones1987",
-    "references/geck2000",
-    "references/kassel1995"
+    "references/jones1987"
   ],
   "text": "wedderburn-as-noncomm-fourier-proof.md",
   "provenance": "authored"
