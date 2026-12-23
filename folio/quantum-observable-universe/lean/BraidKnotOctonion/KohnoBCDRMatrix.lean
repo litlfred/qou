@@ -8,6 +8,8 @@ import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.LinearAlgebra.TensorProduct.Basis
+import Mathlib.LinearAlgebra.StdBasis
 
 /-!
 # Jimbo's R-matrix for so(N) and sp(N): Hecke part, inverse, skein relation
@@ -19,6 +21,7 @@ Stage 1b of Kohno's Theorem 1.2.8 in types B, C, D.
 namespace QOU.KohnoBCD.RMatrix
 
 open Finset
+open scoped TensorProduct
 
 section AntiBlock
 
@@ -511,5 +514,141 @@ theorem eOp_sq (hι : ∀ a, ι (ι a) = a) :
 
 end Full
 
+
+section Basis
+
+variable {K I : Type*} [CommRing K] [LinearOrder I] [Fintype I]
+variable (ι : I → I) (q qi : K) (d : I → Kˣ)
+
+/-- The basis vector `v_a ⊗ v_b` of `I × I → K`. -/
+def ev (p : I × I) : I × I → K := Pi.single p 1
+
+omit [Fintype I] in
+lemma ev_apply (p x : I × I) : ev (K := K) p x = if x = p then 1 else 0 := by
+  unfold ev; rw [Pi.single_apply]
+
+/-- **`Ř` on basis vectors**, the coefficient form: the coefficient of `v_x ⊗ v_y` in
+`Ř (v_a ⊗ v_b)`. -/
+theorem rCheck_single_apply (a b x y : I) :
+    rCheck ι q qi d (ev (a, b)) (x, y) =
+      (if x = y then (if ι x = x then (if x = a ∧ x = b then 1 else 0)
+          else q * (if x = a ∧ x = b then 1 else 0))
+        else (if y = ι x then qi else 1) * (if y = a ∧ x = b then 1 else 0)
+          + (if x < y then (q - qi) * (if x = a ∧ y = b then 1 else 0) else 0))
+      - (if y = ι x ∧ a < y ∧ ι a = b then (q - qi) * ((d y : K) * ((d a)⁻¹ : Kˣ)) else 0) := by
+  show rCheckFun ι q qi d _ (x, y) = _
+  unfold rCheckFun
+  have hL : (∑ a', if a' < y then (d y : K) * ((d a')⁻¹ : Kˣ) * ev (a, b) (a', ι a') else 0) =
+      if a < y ∧ ι a = b then (d y : K) * ((d a)⁻¹ : Kˣ) else 0 := by
+    rw [Finset.sum_eq_single a]
+    · by_cases h1 : a < y <;> by_cases h2 : ι a = b <;> simp [h1, h2, ev_apply]
+    · intro c _ hc; simp [hc, ev_apply]
+    · simp
+  simp only [ev_apply, Prod.mk.injEq] at hL ⊢
+  rw [hL]
+  by_cases h : y = ι x
+  · simp only [h, true_and, if_true]
+    split_ifs <;> ring
+  · simp only [h, false_and, if_false]
+
+/-- The tensor basis `v_a ⊗ v_b` of `V ⊗ V`, `V = I → K`. -/
+noncomputable def tBasis : Module.Basis (I × I) K ((I → K) ⊗[K] (I → K)) :=
+  (Pi.basisFun K I).tensorProduct (Pi.basisFun K I)
+
+/-- Coordinates `I × I → K` as vectors of `V ⊗ V`. -/
+noncomputable def tEquiv : (I × I → K) ≃ₗ[K] (I → K) ⊗[K] (I → K) :=
+  (tBasis (K := K) (I := I)).equivFun.symm
+
+/-- **Jimbo's `Ř` as an endomorphism of `V ⊗ V`.** -/
+noncomputable def rCheckT : Module.End K ((I → K) ⊗[K] (I → K)) :=
+  (tEquiv (K := K) (I := I)).conj (rCheck ι q qi d)
+
+/-- **The rank-one `E` as an endomorphism of `V ⊗ V`.** -/
+noncomputable def eT : Module.End K ((I → K) ⊗[K] (I → K)) :=
+  (tEquiv (K := K) (I := I)).conj (eOp ι d)
+
+lemma tEquiv_symm_tmul (a b : I) :
+    (tEquiv (K := K) (I := I)).symm (Pi.single a 1 ⊗ₜ Pi.single b 1) = ev (a, b) := by
+  unfold tEquiv ev
+  rw [LinearEquiv.symm_symm, ← Pi.basisFun_apply, ← Pi.basisFun_apply,
+    ← Module.Basis.tensorProduct_apply]
+  funext p
+  have := Module.Basis.equivFun_self (tBasis (K := K) (I := I)) (a, b) p
+  rw [Pi.single_apply]
+  unfold tBasis at this ⊢
+  rw [this]
+  exact if_congr eq_comm rfl rfl
+
+/-- **`Ř` on the basis vector `v_a ⊗ v_b` of `V ⊗ V`**, with the coefficients of
+`rCheck_single_apply`. -/
+theorem rCheckT_tmul (a b : I) :
+    rCheckT ι q qi d (Pi.single a 1 ⊗ₜ Pi.single b 1) =
+      ∑ p : I × I, rCheck ι q qi d (ev (a, b)) p • (Pi.single p.1 1 ⊗ₜ Pi.single p.2 1) := by
+  unfold rCheckT
+  rw [LinearEquiv.conj_apply_apply, tEquiv_symm_tmul]
+  unfold tEquiv
+  rw [Module.Basis.equivFun_symm_apply]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  unfold tBasis
+  rw [Module.Basis.tensorProduct_apply, Pi.basisFun_apply, Pi.basisFun_apply]
+
+lemma conj_mul {M N : Type*} [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
+    (e : M ≃ₗ[K] N) (f g : Module.End K M) : e.conj (f * g) = e.conj f * e.conj g :=
+  e.conj_comp g f
+
+lemma conj_one {M N : Type*} [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
+    (e : M ≃ₗ[K] N) : e.conj (1 : Module.End K M) = 1 :=
+  e.conj_id
+
+section DerivedT
+
+variable {ι q qi d}
+variable (hι : ∀ a, ι (ι a) = a) (hlt : ∀ a b, a < b → ι b < ι a) (hq : q * qi = 1) (z : K)
+  (hG : ∀ x, (q - qi) * sfx (rW ι d) x - qi * rW ι d x = betaC ι q qi (ι x) - z)
+include hι hlt hq hG
+
+/-- **`Ř² = 1 + (q − q⁻¹) Ř − (q − q⁻¹) z E` on `V ⊗ V`.** -/
+theorem rCheckT_sq : rCheckT ι q qi d * rCheckT ι q qi d =
+    1 + (q - qi) • rCheckT ι q qi d - ((q - qi) * z) • eT ι d := by
+  unfold rCheckT eT
+  rw [← conj_mul, rCheck_sq' q qi d hι hlt hq z hG, map_sub, map_add, map_smul, map_smul,
+    conj_one]
+
+omit hq in
+/-- **`ŘE = zE` on `V ⊗ V`.** -/
+theorem rCheckT_mul_eT : rCheckT ι q qi d * eT ι d = z • eT ι d := by
+  unfold rCheckT eT
+  rw [← conj_mul, rCheck_mul_eOp q qi d hι hlt z hG, map_smul]
+
+omit hq in
+/-- **`EŘ = zE` on `V ⊗ V`.** -/
+theorem eT_mul_rCheckT : eT ι d * rCheckT ι q qi d = z • eT ι d := by
+  unfold rCheckT eT
+  rw [← conj_mul, eOp_mul_rCheck q qi d hι hlt z hG, map_smul]
+
+/-- **`Ř` is invertible on `V ⊗ V`**, with inverse `Ř − (q − q⁻¹) + (q − q⁻¹) E`. -/
+theorem rCheckT_mul_inv : rCheckT ι q qi d *
+    (rCheckT ι q qi d - (q - qi) • (1 : Module.End K ((I → K) ⊗[K] (I → K))) + (q - qi) • eT ι d) = 1 := by
+  have := congrArg (tEquiv (K := K) (I := I)).conj (rCheck_mul_rInv q qi d hι hlt hq z hG)
+  unfold rInv at this
+  rwa [conj_mul, conj_one, map_add, map_sub, map_smul, map_smul, conj_one] at this
+
+theorem inv_mul_rCheckT : (rCheckT ι q qi d - (q - qi) • (1 : Module.End K ((I → K) ⊗[K] (I → K))) + (q - qi) • eT ι d) *
+    rCheckT ι q qi d = 1 := by
+  have := congrArg (tEquiv (K := K) (I := I)).conj (rInv_mul_rCheck q qi d hι hlt hq z hG)
+  unfold rInv at this
+  rwa [conj_mul, conj_one, map_add, map_sub, map_smul, map_smul, conj_one] at this
+
+/-- **The cubic relation on `V ⊗ V`**: `(Ř − q)(Ř + q⁻¹)(Ř − z) = 0`. -/
+theorem rCheckT_cubic : (rCheckT ι q qi d - q • (1 : Module.End K ((I → K) ⊗[K] (I → K)))) *
+    (rCheckT ι q qi d + qi • (1 : Module.End K ((I → K) ⊗[K] (I → K)))) *
+    (rCheckT ι q qi d - z • (1 : Module.End K ((I → K) ⊗[K] (I → K)))) = 0 := by
+  have := congrArg (tEquiv (K := K) (I := I)).conj (cubic q qi d hι hlt hq z hG)
+  rwa [conj_mul, conj_mul, map_sub, map_add, map_sub, map_smul, map_smul, map_smul, conj_one,
+    map_zero] at this
+
+end DerivedT
+
+end Basis
 
 end QOU.KohnoBCD.RMatrix
