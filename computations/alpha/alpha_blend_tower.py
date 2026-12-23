@@ -107,7 +107,7 @@ from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps(_DPS)
 
 from hecke_core import (_PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1)  # noqa: E402
-from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP, Q_INV_MP  # noqa: E402
 from experimental_constants import M_P_MEV, M_N_MEV, M_E_MEV  # noqa: E402
 
 # ── Substrate parameter and Markov parameter (AGENTS.md notation) ──
@@ -382,7 +382,7 @@ def main() -> int:
     print("=" * 100)
     print("3-TERM WEDDERBURN TOWER — canonical mass formula (no mixing-parameter fit)")
     print("=" * 100)
-    print(f"  q_0 = {Q0_FLOAT}")
+    print(f"  q_0 = {Q_50_DIGIT_STR}")
     print(f"  Wedderburn weights at n=3:")
     print(f"    w_sym = {float(W_SYM):.12f}  (trv channel)")
     print(f"    w_std = {float(W_STD):.12f}  (std channel)")
@@ -421,13 +421,15 @@ def main() -> int:
     # Do the division and multiplication at 50 dps so the scale carries
     # the full mpmath precision; only cast to float at the print boundary.
     with mp.workdps(_DPS):
-        E0 = mp.mpf(str(M_P_MEV)) / mp_v
-        mp_pred_MeV = float(mp_v * E0)  # exactly M_P_MEV by construction
-        mn_pred_MeV = float(mn_v * E0)
-    err_p_pct = (mp_pred_MeV - M_P_MEV) / M_P_MEV * 100
-    err_neutron_pct = (mn_pred_MeV - M_N_MEV) / M_N_MEV * 100
-    err_p_ppb = err_p_pct * 1e7
-    err_neutron_ppb = err_neutron_pct * 1e7
+        mp_codata = mp.mpf(str(M_P_MEV))
+        mn_codata = mp.mpf(str(M_N_MEV))
+        E0 = mp_codata / mp_v
+        mp_pred_MeV = mp_v * E0  # exactly M_P_MEV by construction
+        mn_pred_MeV = mn_v * E0
+        err_p_pct = (mp_pred_MeV - mp_codata) / mp_codata * 100
+        err_neutron_pct = (mn_pred_MeV - mn_codata) / mn_codata * 100
+        err_p_ppb = err_p_pct * mp.mpf("1e7")
+        err_neutron_ppb = err_neutron_pct * mp.mpf("1e7")
 
     print("  Per-particle predictions vs CODATA:")
     print(f"    {'particle':<10} {'V_3term':>22} {'pred [MeV]':>14} {'CODATA [MeV]':>14} {'err [%]':>10} {'err [ppb]':>14}")
@@ -464,32 +466,32 @@ def main() -> int:
             'docs/canonicalization-review.md §3.1.'
         ),
         'computedAt': datetime.now(timezone.utc).isoformat(),
-        'q_0': Q0_FLOAT,
+        'q_0': Q_50_DIGIT_STR,
         'precision_dps': 50,
         'wedderburn_weights': {
-            'w_sym': float(W_SYM),
-            'w_std': float(W_STD),
-            'w_alt': float(W_ALT),
-            'D': float(D),
+            'w_sym': mp.nstr(W_SYM, 30),
+            'w_std': mp.nstr(W_STD, 30),
+            'w_alt': mp.nstr(W_ALT, 30),
+            'D': mp.nstr(D, 30),
         },
         'particles': {
             'proton': {
-                'V_3term': float(mp_v),
-                'pred_MeV': mp_pred_MeV,
-                'codata_MeV': M_P_MEV,
-                'err_pct': err_p_pct,
-                'err_ppb': err_p_ppb,
-                'channel_decomposition_g0': {k: float(v) for k, v in p_g0.items()},
-                'channel_decomposition_g1': {k: float(v) for k, v in p_g1.items()},
+                'V_3term': mp.nstr(mp_v, 30),
+                'pred_MeV': mp.nstr(mp_pred_MeV, 30),
+                'codata_MeV': str(M_P_MEV),
+                'err_pct': mp.nstr(err_p_pct, 30),
+                'err_ppb': mp.nstr(err_p_ppb, 30),
+                'channel_decomposition_g0': {k: mp.nstr(v, 30) for k, v in p_g0.items()},
+                'channel_decomposition_g1': {k: mp.nstr(v, 30) for k, v in p_g1.items()},
             },
             'neutron': {
-                'V_3term': float(mn_v),
-                'pred_MeV': mn_pred_MeV,
-                'codata_MeV': M_N_MEV,
-                'err_pct': err_neutron_pct,
-                'err_ppb': err_neutron_ppb,
-                'channel_decomposition_g0': {k: float(v) for k, v in n_g0.items()},
-                'channel_decomposition_g1': {k: float(v) for k, v in n_g1.items()},
+                'V_3term': mp.nstr(mn_v, 30),
+                'pred_MeV': mp.nstr(mn_pred_MeV, 30),
+                'codata_MeV': str(M_N_MEV),
+                'err_pct': mp.nstr(err_neutron_pct, 30),
+                'err_ppb': mp.nstr(err_neutron_ppb, 30),
+                'channel_decomposition_g0': {k: mp.nstr(v, 30) for k, v in n_g0.items()},
+                'channel_decomposition_g1': {k: mp.nstr(v, 30) for k, v in n_g1.items()},
             },
         },
         'attestation': {
