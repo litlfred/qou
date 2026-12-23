@@ -39,7 +39,7 @@ strictly at pre-transcription Stage `T2` (`[CommRing R]`, `0` `sorry`, `0` custo
      `[3]_q² Λ_MSbar^(3) = (q² + 2) m_p`.
 5. **Cleared Chetyrkin–Kniehl–Steinhauser 2-Loop `MS-bar` Threshold Matching:**
    - `cks_two_loop_upward_matching_diff`: at `μ = m_Q(m_Q)` the 1-loop threshold jump vanishes and
-     `72 π² (α_s^(N_f) − α_s^(N_f−1)) = 11 (α_s^(N_f−1))³`.
+     `72 π² (α_s^(N_f) − α_s^(N_f−1)) = −11 (α_s^(N_f−1))³`.
 
 -- Ref: [caswell1974] W. E. Caswell, Phys. Rev. Lett. 33 (1974), 244–246
 -- Ref: [chetyrkin-kniehl-steinhauser1997] K. G. Chetyrkin, B. A. Kniehl & M. Steinhauser, Phys. Rev. Lett. 79 (1997), 2184
@@ -145,12 +145,12 @@ theorem baryon_color_cell_and_typeB_reflection_identities {R : Type*} [CommRing 
 
 /-- **Cleared Chetyrkin–Kniehl–Steinhauser 2-Loop `MS-bar` Upward Threshold Jump (`[CommRing R]`):**
 At `μ = m_Q(m_Q)`, the 1-loop flavor-threshold jump vanishes identically and the cleared 2-loop
-upward shift `72 π² α_s^(N_f) = 72 π² α_s^(N_f−1) + 11 (α_s^(N_f−1))³` satisfies
-`72 π² (α_s^(N_f) − α_s^(N_f−1)) = 11 (α_s^(N_f−1))³`. -/
+upward shift `72 π² α_s^(N_f) = 72 π² α_s^(N_f−1) − 11 (α_s^(N_f−1))³` satisfies
+`72 π² (α_s^(N_f) − α_s^(N_f−1)) = −11 (α_s^(N_f−1))³`. -/
 theorem cks_two_loop_upward_matching_diff {R : Type*} [CommRing R]
     (as_lo as_hi pi_sq : R)
-    (hmatch : 72 * pi_sq * as_hi = 72 * pi_sq * as_lo + 11 * as_lo ^ 3) :
-    72 * pi_sq * (as_hi - as_lo) = 11 * as_lo ^ 3 := by
+    (hmatch : 72 * pi_sq * as_hi = 72 * pi_sq * as_lo - 11 * as_lo ^ 3) :
+    72 * pi_sq * (as_hi - as_lo) = -(11 * as_lo ^ 3) := by
   linear_combination hmatch
 
 /-- **Cleared Reflection-Dressed Three-Flavour Scale (`[CommRing R]`):**
@@ -183,7 +183,7 @@ theorem strong_coupling_beta_cascade_master
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi mp mu Lam L_IR L_c L_b L_Z u1 dL du Nf as_lo as_hi pi_sq : R)
     (hq : q * qi = 1) (hdL : 0 < dL) (hdu : 0 < du)
-    (hmatch : 72 * pi_sq * as_hi = 72 * pi_sq * as_lo + 11 * as_lo ^ 3)
+    (hmatch : 72 * pi_sq * as_hi = 72 * pi_sq * as_lo - 11 * as_lo ^ 3)
     (hmu : mu * qDim3 q qi = mp)
     (hLam : Lam * qDim3 q qi = mu * (qDim3 q qi + (1 - qi ^ 2))) :
     (((qcdBeta0Cleared 3 = 27 ∧ qcdBeta1Cleared 3 = 96) ∧
@@ -196,7 +196,7 @@ theorem strong_coupling_beta_cascade_master
       qcdBeta0ClearedRing (4 : R) * (L_b - L_c) +
       qcdBeta0ClearedRing (5 : R) * (L_Z - L_b) =
       23 * (L_Z - L_IR) + 2 * (L_c - L_IR) + 2 * (L_b - L_IR)) ∧
-      72 * pi_sq * (as_hi - as_lo) = 11 * as_lo ^ 3) ∧
+      72 * pi_sq * (as_hi - as_lo) = -(11 * as_lo ^ 3)) ∧
     (du * u1 < du * (u1 + dL) ∧ (0 < u1 → du * u1 ^ 2 < du * (u1 + dL) ^ 2)) ∧
     (1 - qi ^ 2 = qi * (q - qi) ∧
       qDim3 q qi + (1 - qi ^ 2) = q ^ 2 + 2 ∧

@@ -120,6 +120,22 @@
         "reviewed_at": "2026-12-22T19:20:10.133Z",
         "reviewed_sha": "02a5b1b65ab55c1e315aa8fee729b7a055b90f5d",
         "notes": "Read the statement and the proof against QOU.BraidsAndKnots.UnknottingByCrossingChanges.isKnot_iff_reachable (the library declaration that lean.ref names, not the older sibling file). The Lean says that a Markov class of braids has one component exactly when a finite sequence of crossing changes leads to it from the closure of one strand; the direction from left to right is the block's claim, and the unknot is the generator T_{1,0}. The passage from Markov classes to links up to isotopy is Alexander's and Markov's theorems, which the proof cites and links. The steps match: crossings_of_perm_eq, OneComponent.crossings_conj, close_staircase, LinkCrossing.symm, oneComponent_of_crossings."
+      },
+      {
+        "field_hash": {
+          "md": "3e312e7b9dce",
+          "ts": "dcac8999fd7f",
+          "lean": "8805243360d2",
+          "lean_statement": "73f0a069587b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ],
     "milnor-amalgamated-flow": [
