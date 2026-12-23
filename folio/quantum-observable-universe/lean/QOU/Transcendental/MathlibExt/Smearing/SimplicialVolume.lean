@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.StraightDegree.VolumeCount
 import QOU.Transcendental.MathlibExt.StraightDegree.VolumeCochain
 import QOU.Transcendental.MathlibExt.StraightDegree.SymSignedVolume
 import QOU.Transcendental.MathlibExt.StraightDegree.VolumeCocycle
-import QOU.Transcendental.MathlibExt.StraightDegree.MarkedFundamental
+import MathlibExt.StraightDegree.MarkedFundamental
 
 /-!
 # `V · ‖M‖ ≤ Vol(M)` for quotients of a geometry
