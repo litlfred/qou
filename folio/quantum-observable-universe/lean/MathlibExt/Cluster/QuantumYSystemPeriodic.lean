@@ -3,7 +3,21 @@ import MathlibExt.Cluster.QuantumYSystemRays
 /-!
 # Every product of mutation factors of a finite type Y-system is periodic
 
-work in progress
+A Y-system of finite type has `r` alternating between `1` and `c`, `c ≤ 3` (or `0` and `0`), and
+`h + 2 = 4, 5, 6, 8` for `c = 0, 1, 2, 3`.
+
+* `Tropical.periodic`, `YSystem.periodic`: the tropical solutions and the Y-system have period
+  `h + 2`.
+* `Tropical.ray_induction`: every tropical solution is a sum, without cancellation of signs, of
+  solutions that start with `-1, 0`.
+* `closed_of_tropical`: hence the product of the mutation factors over one period is `1`, for every
+  tropical solution; the rays are the identities of `QuantumYSystemRays`.
+* `bump_periodic`: the changes of a further entry of the exchange matrix add up to `0`.
+
+## References
+
+* V. V. Fock, A. B. Goncharov, *Cluster ensembles, quantization and the dilogarithm*, Ann. Sci.
+  Éc. Norm. Supér. 42 (2009), 865–930, section 3. [fock-goncharov2009]
 -/
 
 set_option autoImplicit false

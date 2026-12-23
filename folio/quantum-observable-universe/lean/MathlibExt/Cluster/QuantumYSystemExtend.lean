@@ -3,7 +3,15 @@ import MathlibExt.Cluster.QuantumYSystemPeriodic
 /-!
 # A Y-system of finite type is determined by one period
 
-work in progress
+Mutations of a seed give units with the exchange relations for `h + 2` consecutive indices only.
+`window_wrap` proves the two relations across the ends of such a window, so that it extends to a
+Y-system on `ℤ` (`exists_ySystem`). `window_periodic` is the resulting statement about products of
+mutation factors for a window.
+
+## References
+
+* V. V. Fock, A. B. Goncharov, *Cluster ensembles, quantization and the dilogarithm*, Ann. Sci.
+  Éc. Norm. Supér. 42 (2009), 865–930, section 3. [fock-goncharov2009]
 -/
 
 set_option autoImplicit false
@@ -300,7 +308,8 @@ theorem window_wrap {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) {s : ℤ} {
     have R1 : r (s + 1) = 0 := h1
     have R2 : r (s + 2) = 0 := by rw [show s + 2 = s + 0 + 2 by ring, hrr, R0]
     have R3 : r (s + 3) = 0 := by rw [show s + 3 = s + 1 + 2 by ring, hrr, R1]
-    change z (s + 3) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧ z (s + 2) * z (s + 0) = shift (u (s + 3)) (r (s + 3))
+    change z (s + 3) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧
+      z (s + 2) * z (s + 0) = shift (u (s + 3)) (r (s + 3))
     have H1 := Rel 1 0 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     have H2 := Rel 2 1 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     rw [R1, shift_zero, ← Units.val_mul] at H1
@@ -315,23 +324,34 @@ theorem window_wrap {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) {s : ℤ} {
     have R2 : r (s + 2) = 1 := by rw [show s + 2 = s + 0 + 2 by ring, hrr, R0]
     have R3 : r (s + 3) = 1 := by rw [show s + 3 = s + 1 + 2 by ring, hrr, R1]
     have R4 : r (s + 4) = 1 := by rw [show s + 4 = s + 2 + 2 by ring, hrr, R2]
-    change z (s + 4) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧ z (s + 3) * z (s + 0) = shift (u (s + 4)) (r (s + 4))
+    change z (s + 4) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧
+      z (s + 3) * z (s + 0) = shift (u (s + 4)) (r (s + 4))
     have hκ : κ = Q (s + 0) ^ 1 := by rw [← hp.pow (s + 0), R0]; rfl
     have hK : (Q (s + 0) : R) * (((Q (s + 0))⁻¹ : Rˣ) : R) = 1 := Units.mul_inv _
     have hκ' : (κ : R) = (Q (s + 0) : R) ^ 1 := by rw [hκ]; rfl
-    have F0 := val_r_one (κ := κ) (by have := U 0 (by norm_num) (by norm_num); rwa [show Q (s + 0) = κ by rw [← hp.pow (s + 0), R0, zpow_one]] at this)
+    have F0 := val_r_one (κ := κ) (by
+      have := U 0 (by norm_num) (by norm_num)
+      rwa [show Q (s + 0) = κ by rw [← hp.pow (s + 0), R0, zpow_one]] at this)
     rw [hκ'] at F0
     rw [pow_one] at F0
-    have F1 := val_r_one (κ := κ) (by have := U 1 (by norm_num) (by norm_num); rwa [show Q (s + 1) = κ by rw [← hp.pow (s + 1), R1, zpow_one]] at this)
+    have F1 := val_r_one (κ := κ) (by
+      have := U 1 (by norm_num) (by norm_num)
+      rwa [show Q (s + 1) = κ by rw [← hp.pow (s + 1), R1, zpow_one]] at this)
     rw [hκ'] at F1
     rw [pow_one] at F1
-    have F2 := val_r_one (κ := κ) (by have := U 2 (by norm_num) (by norm_num); rwa [show Q (s + 2) = κ by rw [← hp.pow (s + 2), R2, zpow_one]] at this)
+    have F2 := val_r_one (κ := κ) (by
+      have := U 2 (by norm_num) (by norm_num)
+      rwa [show Q (s + 2) = κ by rw [← hp.pow (s + 2), R2, zpow_one]] at this)
     rw [hκ'] at F2
     rw [pow_one] at F2
-    have F3 := val_r_one (κ := κ) (by have := U 3 (by norm_num) (by norm_num); rwa [show Q (s + 3) = κ by rw [← hp.pow (s + 3), R3, zpow_one]] at this)
+    have F3 := val_r_one (κ := κ) (by
+      have := U 3 (by norm_num) (by norm_num)
+      rwa [show Q (s + 3) = κ by rw [← hp.pow (s + 3), R3, zpow_one]] at this)
     rw [hκ'] at F3
     rw [pow_one] at F3
-    have F4 := val_r_one (κ := κ) (by have := U 4 (by norm_num) (by norm_num); rwa [show Q (s + 4) = κ by rw [← hp.pow (s + 4), R4, zpow_one]] at this)
+    have F4 := val_r_one (κ := κ) (by
+      have := U 4 (by norm_num) (by norm_num)
+      rwa [show Q (s + 4) = κ by rw [← hp.pow (s + 4), R4, zpow_one]] at this)
     rw [hκ'] at F4
     rw [pow_one] at F4
     have H1 := Rel 1 0 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -354,19 +374,30 @@ theorem window_wrap {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) {s : ℤ} {
     have R3 : r (s + 3) = 2 := by rw [show s + 3 = s + 1 + 2 by ring, hrr, R1]
     have R4 : r (s + 4) = 1 := by rw [show s + 4 = s + 2 + 2 by ring, hrr, R2]
     have R5 : r (s + 5) = 2 := by rw [show s + 5 = s + 3 + 2 by ring, hrr, R3]
-    change z (s + 5) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧ z (s + 4) * z (s + 0) = shift (u (s + 5)) (r (s + 5))
+    change z (s + 5) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧
+      z (s + 4) * z (s + 0) = shift (u (s + 5)) (r (s + 5))
     have hκ : κ = Q (s + 1) ^ 2 := by rw [← hp.pow (s + 1), R1]; rfl
     have hK : (Q (s + 1) : R) * (((Q (s + 1))⁻¹ : Rˣ) : R) = 1 := Units.mul_inv _
     have hκ' : (κ : R) = (Q (s + 1) : R) ^ 2 := by rw [hκ]; rfl
-    have F0 := val_r_one (κ := κ) (by have := U 0 (by norm_num) (by norm_num); rwa [show Q (s + 0) = κ by rw [← hp.pow (s + 0), R0, zpow_one]] at this)
+    have F0 := val_r_one (κ := κ) (by
+      have := U 0 (by norm_num) (by norm_num)
+      rwa [show Q (s + 0) = κ by rw [← hp.pow (s + 0), R0, zpow_one]] at this)
     rw [hκ'] at F0
     have F1 := val_r_two (U 1 (by norm_num) (by norm_num))
-    have F2 := val_r_one (κ := κ) (by have := U 2 (by norm_num) (by norm_num); rwa [show Q (s + 2) = κ by rw [← hp.pow (s + 2), R2, zpow_one]] at this)
+    have F2 := val_r_one (κ := κ) (by
+      have := U 2 (by norm_num) (by norm_num)
+      rwa [show Q (s + 2) = κ by rw [← hp.pow (s + 2), R2, zpow_one]] at this)
     rw [hκ'] at F2
-    have F3 := val_r_two (q := Q (s + 1)) (by have := U 3 (by norm_num) (by norm_num); rwa [show Q (s + 3) = Q (s + 1) by rw [← hp.Q_add (s + 1) 1]; congr 1; ring] at this)
-    have F4 := val_r_one (κ := κ) (by have := U 4 (by norm_num) (by norm_num); rwa [show Q (s + 4) = κ by rw [← hp.pow (s + 4), R4, zpow_one]] at this)
+    have F3 := val_r_two (q := Q (s + 1)) (by
+      have := U 3 (by norm_num) (by norm_num)
+      rwa [show Q (s + 3) = Q (s + 1) by rw [← hp.Q_add (s + 1) 1]; congr 1; ring] at this)
+    have F4 := val_r_one (κ := κ) (by
+      have := U 4 (by norm_num) (by norm_num)
+      rwa [show Q (s + 4) = κ by rw [← hp.pow (s + 4), R4, zpow_one]] at this)
     rw [hκ'] at F4
-    have F5 := val_r_two (q := Q (s + 1)) (by have := U 5 (by norm_num) (by norm_num); rwa [show Q (s + 5) = Q (s + 1) by rw [← hp.Q_add (s + 1) 2]; congr 1; ring] at this)
+    have F5 := val_r_two (q := Q (s + 1)) (by
+      have := U 5 (by norm_num) (by norm_num)
+      rwa [show Q (s + 5) = Q (s + 1) by rw [← hp.Q_add (s + 1) 2]; congr 1; ring] at this)
     have H1 := Rel 1 0 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     rw [R1] at H1
     have H2 := Rel 2 1 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -391,22 +422,37 @@ theorem window_wrap {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) {s : ℤ} {
     have R5 : r (s + 5) = 3 := by rw [show s + 5 = s + 3 + 2 by ring, hrr, R3]
     have R6 : r (s + 6) = 1 := by rw [show s + 6 = s + 4 + 2 by ring, hrr, R4]
     have R7 : r (s + 7) = 3 := by rw [show s + 7 = s + 5 + 2 by ring, hrr, R5]
-    change z (s + 7) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧ z (s + 6) * z (s + 0) = shift (u (s + 7)) (r (s + 7))
+    change z (s + 7) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧
+      z (s + 6) * z (s + 0) = shift (u (s + 7)) (r (s + 7))
     have hκ : κ = Q (s + 1) ^ 3 := by rw [← hp.pow (s + 1), R1]; rfl
     have hK : (Q (s + 1) : R) * (((Q (s + 1))⁻¹ : Rˣ) : R) = 1 := Units.mul_inv _
     have hκ' : (κ : R) = (Q (s + 1) : R) ^ 3 := by rw [hκ]; rfl
-    have F0 := val_r_one (κ := κ) (by have := U 0 (by norm_num) (by norm_num); rwa [show Q (s + 0) = κ by rw [← hp.pow (s + 0), R0, zpow_one]] at this)
+    have F0 := val_r_one (κ := κ) (by
+      have := U 0 (by norm_num) (by norm_num)
+      rwa [show Q (s + 0) = κ by rw [← hp.pow (s + 0), R0, zpow_one]] at this)
     rw [hκ'] at F0
     have F1 := val_r_three (U 1 (by norm_num) (by norm_num))
-    have F2 := val_r_one (κ := κ) (by have := U 2 (by norm_num) (by norm_num); rwa [show Q (s + 2) = κ by rw [← hp.pow (s + 2), R2, zpow_one]] at this)
+    have F2 := val_r_one (κ := κ) (by
+      have := U 2 (by norm_num) (by norm_num)
+      rwa [show Q (s + 2) = κ by rw [← hp.pow (s + 2), R2, zpow_one]] at this)
     rw [hκ'] at F2
-    have F3 := val_r_three (q := Q (s + 1)) (by have := U 3 (by norm_num) (by norm_num); rwa [show Q (s + 3) = Q (s + 1) by rw [← hp.Q_add (s + 1) 1]; congr 1; ring] at this)
-    have F4 := val_r_one (κ := κ) (by have := U 4 (by norm_num) (by norm_num); rwa [show Q (s + 4) = κ by rw [← hp.pow (s + 4), R4, zpow_one]] at this)
+    have F3 := val_r_three (q := Q (s + 1)) (by
+      have := U 3 (by norm_num) (by norm_num)
+      rwa [show Q (s + 3) = Q (s + 1) by rw [← hp.Q_add (s + 1) 1]; congr 1; ring] at this)
+    have F4 := val_r_one (κ := κ) (by
+      have := U 4 (by norm_num) (by norm_num)
+      rwa [show Q (s + 4) = κ by rw [← hp.pow (s + 4), R4, zpow_one]] at this)
     rw [hκ'] at F4
-    have F5 := val_r_three (q := Q (s + 1)) (by have := U 5 (by norm_num) (by norm_num); rwa [show Q (s + 5) = Q (s + 1) by rw [← hp.Q_add (s + 1) 2]; congr 1; ring] at this)
-    have F6 := val_r_one (κ := κ) (by have := U 6 (by norm_num) (by norm_num); rwa [show Q (s + 6) = κ by rw [← hp.pow (s + 6), R6, zpow_one]] at this)
+    have F5 := val_r_three (q := Q (s + 1)) (by
+      have := U 5 (by norm_num) (by norm_num)
+      rwa [show Q (s + 5) = Q (s + 1) by rw [← hp.Q_add (s + 1) 2]; congr 1; ring] at this)
+    have F6 := val_r_one (κ := κ) (by
+      have := U 6 (by norm_num) (by norm_num)
+      rwa [show Q (s + 6) = κ by rw [← hp.pow (s + 6), R6, zpow_one]] at this)
     rw [hκ'] at F6
-    have F7 := val_r_three (q := Q (s + 1)) (by have := U 7 (by norm_num) (by norm_num); rwa [show Q (s + 7) = Q (s + 1) by rw [← hp.Q_add (s + 1) 3]; congr 1; ring] at this)
+    have F7 := val_r_three (q := Q (s + 1)) (by
+      have := U 7 (by norm_num) (by norm_num)
+      rwa [show Q (s + 7) = Q (s + 1) by rw [← hp.Q_add (s + 1) 3]; congr 1; ring] at this)
     have H1 := Rel 1 0 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     rw [R1] at H1
     have H2 := Rel 2 1 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -431,7 +477,8 @@ theorem window_wrap {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) {s : ℤ} {
     have R1 : r (s + 1) = 0 := h1
     have R2 : r (s + 2) = 0 := by rw [show s + 2 = s + 0 + 2 by ring, hrr, R0]
     have R3 : r (s + 3) = 0 := by rw [show s + 3 = s + 1 + 2 by ring, hrr, R1]
-    change z (s + 3) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧ z (s + 2) * z (s + 0) = shift (u (s + 3)) (r (s + 3))
+    change z (s + 3) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧
+      z (s + 2) * z (s + 0) = shift (u (s + 3)) (r (s + 3))
     have H1 := Rel 1 0 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     have H2 := Rel 2 1 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     rw [R1, shift_zero, ← Units.val_mul] at H1
@@ -446,23 +493,34 @@ theorem window_wrap {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) {s : ℤ} {
     have R2 : r (s + 2) = 1 := by rw [show s + 2 = s + 0 + 2 by ring, hrr, R0]
     have R3 : r (s + 3) = 1 := by rw [show s + 3 = s + 1 + 2 by ring, hrr, R1]
     have R4 : r (s + 4) = 1 := by rw [show s + 4 = s + 2 + 2 by ring, hrr, R2]
-    change z (s + 4) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧ z (s + 3) * z (s + 0) = shift (u (s + 4)) (r (s + 4))
+    change z (s + 4) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧
+      z (s + 3) * z (s + 0) = shift (u (s + 4)) (r (s + 4))
     have hκ : κ = Q (s + 0) ^ 1 := by rw [← hp.pow (s + 0), R0]; rfl
     have hK : (Q (s + 0) : R) * (((Q (s + 0))⁻¹ : Rˣ) : R) = 1 := Units.mul_inv _
     have hκ' : (κ : R) = (Q (s + 0) : R) ^ 1 := by rw [hκ]; rfl
-    have F0 := val_r_one (κ := κ) (by have := U 0 (by norm_num) (by norm_num); rwa [show Q (s + 0) = κ by rw [← hp.pow (s + 0), R0, zpow_one]] at this)
+    have F0 := val_r_one (κ := κ) (by
+      have := U 0 (by norm_num) (by norm_num)
+      rwa [show Q (s + 0) = κ by rw [← hp.pow (s + 0), R0, zpow_one]] at this)
     rw [hκ'] at F0
     rw [pow_one] at F0
-    have F1 := val_r_one (κ := κ) (by have := U 1 (by norm_num) (by norm_num); rwa [show Q (s + 1) = κ by rw [← hp.pow (s + 1), R1, zpow_one]] at this)
+    have F1 := val_r_one (κ := κ) (by
+      have := U 1 (by norm_num) (by norm_num)
+      rwa [show Q (s + 1) = κ by rw [← hp.pow (s + 1), R1, zpow_one]] at this)
     rw [hκ'] at F1
     rw [pow_one] at F1
-    have F2 := val_r_one (κ := κ) (by have := U 2 (by norm_num) (by norm_num); rwa [show Q (s + 2) = κ by rw [← hp.pow (s + 2), R2, zpow_one]] at this)
+    have F2 := val_r_one (κ := κ) (by
+      have := U 2 (by norm_num) (by norm_num)
+      rwa [show Q (s + 2) = κ by rw [← hp.pow (s + 2), R2, zpow_one]] at this)
     rw [hκ'] at F2
     rw [pow_one] at F2
-    have F3 := val_r_one (κ := κ) (by have := U 3 (by norm_num) (by norm_num); rwa [show Q (s + 3) = κ by rw [← hp.pow (s + 3), R3, zpow_one]] at this)
+    have F3 := val_r_one (κ := κ) (by
+      have := U 3 (by norm_num) (by norm_num)
+      rwa [show Q (s + 3) = κ by rw [← hp.pow (s + 3), R3, zpow_one]] at this)
     rw [hκ'] at F3
     rw [pow_one] at F3
-    have F4 := val_r_one (κ := κ) (by have := U 4 (by norm_num) (by norm_num); rwa [show Q (s + 4) = κ by rw [← hp.pow (s + 4), R4, zpow_one]] at this)
+    have F4 := val_r_one (κ := κ) (by
+      have := U 4 (by norm_num) (by norm_num)
+      rwa [show Q (s + 4) = κ by rw [← hp.pow (s + 4), R4, zpow_one]] at this)
     rw [hκ'] at F4
     rw [pow_one] at F4
     have H1 := Rel 1 0 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -485,18 +543,29 @@ theorem window_wrap {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) {s : ℤ} {
     have R3 : r (s + 3) = 1 := by rw [show s + 3 = s + 1 + 2 by ring, hrr, R1]
     have R4 : r (s + 4) = 2 := by rw [show s + 4 = s + 2 + 2 by ring, hrr, R2]
     have R5 : r (s + 5) = 1 := by rw [show s + 5 = s + 3 + 2 by ring, hrr, R3]
-    change z (s + 5) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧ z (s + 4) * z (s + 0) = shift (u (s + 5)) (r (s + 5))
+    change z (s + 5) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧
+      z (s + 4) * z (s + 0) = shift (u (s + 5)) (r (s + 5))
     have hκ : κ = Q (s + 0) ^ 2 := by rw [← hp.pow (s + 0), R0]; rfl
     have hK : (Q (s + 0) : R) * (((Q (s + 0))⁻¹ : Rˣ) : R) = 1 := Units.mul_inv _
     have hκ' : (κ : R) = (Q (s + 0) : R) ^ 2 := by rw [hκ]; rfl
     have F0 := val_r_two (U 0 (by norm_num) (by norm_num))
-    have F1 := val_r_one (κ := κ) (by have := U 1 (by norm_num) (by norm_num); rwa [show Q (s + 1) = κ by rw [← hp.pow (s + 1), R1, zpow_one]] at this)
+    have F1 := val_r_one (κ := κ) (by
+      have := U 1 (by norm_num) (by norm_num)
+      rwa [show Q (s + 1) = κ by rw [← hp.pow (s + 1), R1, zpow_one]] at this)
     rw [hκ'] at F1
-    have F2 := val_r_two (q := Q (s + 0)) (by have := U 2 (by norm_num) (by norm_num); rwa [show Q (s + 2) = Q (s + 0) by rw [← hp.Q_add (s + 0) 1]; congr 1; ring] at this)
-    have F3 := val_r_one (κ := κ) (by have := U 3 (by norm_num) (by norm_num); rwa [show Q (s + 3) = κ by rw [← hp.pow (s + 3), R3, zpow_one]] at this)
+    have F2 := val_r_two (q := Q (s + 0)) (by
+      have := U 2 (by norm_num) (by norm_num)
+      rwa [show Q (s + 2) = Q (s + 0) by rw [← hp.Q_add (s + 0) 1]; congr 1; ring] at this)
+    have F3 := val_r_one (κ := κ) (by
+      have := U 3 (by norm_num) (by norm_num)
+      rwa [show Q (s + 3) = κ by rw [← hp.pow (s + 3), R3, zpow_one]] at this)
     rw [hκ'] at F3
-    have F4 := val_r_two (q := Q (s + 0)) (by have := U 4 (by norm_num) (by norm_num); rwa [show Q (s + 4) = Q (s + 0) by rw [← hp.Q_add (s + 0) 2]; congr 1; ring] at this)
-    have F5 := val_r_one (κ := κ) (by have := U 5 (by norm_num) (by norm_num); rwa [show Q (s + 5) = κ by rw [← hp.pow (s + 5), R5, zpow_one]] at this)
+    have F4 := val_r_two (q := Q (s + 0)) (by
+      have := U 4 (by norm_num) (by norm_num)
+      rwa [show Q (s + 4) = Q (s + 0) by rw [← hp.Q_add (s + 0) 2]; congr 1; ring] at this)
+    have F5 := val_r_one (κ := κ) (by
+      have := U 5 (by norm_num) (by norm_num)
+      rwa [show Q (s + 5) = κ by rw [← hp.pow (s + 5), R5, zpow_one]] at this)
     rw [hκ'] at F5
     have H1 := Rel 1 0 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     rw [R1] at H1
@@ -522,21 +591,36 @@ theorem window_wrap {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) {s : ℤ} {
     have R5 : r (s + 5) = 1 := by rw [show s + 5 = s + 3 + 2 by ring, hrr, R3]
     have R6 : r (s + 6) = 3 := by rw [show s + 6 = s + 4 + 2 by ring, hrr, R4]
     have R7 : r (s + 7) = 1 := by rw [show s + 7 = s + 5 + 2 by ring, hrr, R5]
-    change z (s + 7) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧ z (s + 6) * z (s + 0) = shift (u (s + 7)) (r (s + 7))
+    change z (s + 7) * z (s + 1) = shift (u (s + 0)) (r (s + 0)) ∧
+      z (s + 6) * z (s + 0) = shift (u (s + 7)) (r (s + 7))
     have hκ : κ = Q (s + 0) ^ 3 := by rw [← hp.pow (s + 0), R0]; rfl
     have hK : (Q (s + 0) : R) * (((Q (s + 0))⁻¹ : Rˣ) : R) = 1 := Units.mul_inv _
     have hκ' : (κ : R) = (Q (s + 0) : R) ^ 3 := by rw [hκ]; rfl
     have F0 := val_r_three (U 0 (by norm_num) (by norm_num))
-    have F1 := val_r_one (κ := κ) (by have := U 1 (by norm_num) (by norm_num); rwa [show Q (s + 1) = κ by rw [← hp.pow (s + 1), R1, zpow_one]] at this)
+    have F1 := val_r_one (κ := κ) (by
+      have := U 1 (by norm_num) (by norm_num)
+      rwa [show Q (s + 1) = κ by rw [← hp.pow (s + 1), R1, zpow_one]] at this)
     rw [hκ'] at F1
-    have F2 := val_r_three (q := Q (s + 0)) (by have := U 2 (by norm_num) (by norm_num); rwa [show Q (s + 2) = Q (s + 0) by rw [← hp.Q_add (s + 0) 1]; congr 1; ring] at this)
-    have F3 := val_r_one (κ := κ) (by have := U 3 (by norm_num) (by norm_num); rwa [show Q (s + 3) = κ by rw [← hp.pow (s + 3), R3, zpow_one]] at this)
+    have F2 := val_r_three (q := Q (s + 0)) (by
+      have := U 2 (by norm_num) (by norm_num)
+      rwa [show Q (s + 2) = Q (s + 0) by rw [← hp.Q_add (s + 0) 1]; congr 1; ring] at this)
+    have F3 := val_r_one (κ := κ) (by
+      have := U 3 (by norm_num) (by norm_num)
+      rwa [show Q (s + 3) = κ by rw [← hp.pow (s + 3), R3, zpow_one]] at this)
     rw [hκ'] at F3
-    have F4 := val_r_three (q := Q (s + 0)) (by have := U 4 (by norm_num) (by norm_num); rwa [show Q (s + 4) = Q (s + 0) by rw [← hp.Q_add (s + 0) 2]; congr 1; ring] at this)
-    have F5 := val_r_one (κ := κ) (by have := U 5 (by norm_num) (by norm_num); rwa [show Q (s + 5) = κ by rw [← hp.pow (s + 5), R5, zpow_one]] at this)
+    have F4 := val_r_three (q := Q (s + 0)) (by
+      have := U 4 (by norm_num) (by norm_num)
+      rwa [show Q (s + 4) = Q (s + 0) by rw [← hp.Q_add (s + 0) 2]; congr 1; ring] at this)
+    have F5 := val_r_one (κ := κ) (by
+      have := U 5 (by norm_num) (by norm_num)
+      rwa [show Q (s + 5) = κ by rw [← hp.pow (s + 5), R5, zpow_one]] at this)
     rw [hκ'] at F5
-    have F6 := val_r_three (q := Q (s + 0)) (by have := U 6 (by norm_num) (by norm_num); rwa [show Q (s + 6) = Q (s + 0) by rw [← hp.Q_add (s + 0) 3]; congr 1; ring] at this)
-    have F7 := val_r_one (κ := κ) (by have := U 7 (by norm_num) (by norm_num); rwa [show Q (s + 7) = κ by rw [← hp.pow (s + 7), R7, zpow_one]] at this)
+    have F6 := val_r_three (q := Q (s + 0)) (by
+      have := U 6 (by norm_num) (by norm_num)
+      rwa [show Q (s + 6) = Q (s + 0) by rw [← hp.Q_add (s + 0) 3]; congr 1; ring] at this)
+    have F7 := val_r_one (κ := κ) (by
+      have := U 7 (by norm_num) (by norm_num)
+      rwa [show Q (s + 7) = κ by rw [← hp.pow (s + 7), R7, zpow_one]] at this)
     rw [hκ'] at F7
     have H1 := Rel 1 0 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     rw [R1] at H1

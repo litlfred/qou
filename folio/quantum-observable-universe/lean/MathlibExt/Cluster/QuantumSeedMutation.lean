@@ -4,7 +4,22 @@ import MathlibExt.Cluster.SeedMutation
 /-!
 # Quantum mutations of seeds, in cluster coordinates
 
-work in progress
+A seed has an exchange matrix `ε` and positive multipliers `m` with `ε i j * m j = -(ε j i * m i)`.
+Its cluster coordinates `x i` satisfy `x i * x j = q ^ (2 ε i j m j) * x j * x i`. In the notation of
+the source `q_i = q ^ m i`; so `q` here is a root of the source's `q` when the `d_i` are not `1`.
+
+* `IsQMut` is the quantum mutation in coordinates, Lemma 3.5: `x' k = (x k)⁻¹` and
+  `x' l = x l * factor (ε l k)`. `factor_eq_oddFactor` and `inv_factor_eq_oddFactor` write the factor
+  as the product in formula (56), for both signs.
+* `IsCoord.mutate`: the new coordinates satisfy the relations of the mutated seed.
+* `IsQMut.symm`: a quantum mutation is an involution, Lemma 3.7.
+
+The coordinates are units of any algebra in which the binomials `1 + q_k ^ (2 i + 1) x_k` are units.
+
+## References
+
+* V. V. Fock, A. B. Goncharov, *Cluster ensembles, quantization and the dilogarithm*, Ann. Sci.
+  Éc. Norm. Supér. 42 (2009), 865–930, section 3. [fock-goncharov2009]
 -/
 
 set_option autoImplicit false

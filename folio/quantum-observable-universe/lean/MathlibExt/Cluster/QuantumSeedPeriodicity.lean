@@ -3,7 +3,20 @@ import MathlibExt.Cluster.QuantumSeedMutation
 /-!
 # Alternating mutations of a quantum seed are periodic
 
-work in progress
+If `ε i j * ε j i = -c` with `c ≤ 3`, then `h + 2 = 4, 5, 6, 8` mutations at `i, j, i, j, …` give
+back the seed, up to exchanging `i` and `j` when `c = 1`:
+
+* `matSeq_closing` for the exchange matrix;
+* `quantum_seed_periodic` for all the coordinates.
+
+The coordinates at which one mutates form a quantum Y-system, and the exponents of any other
+coordinate solve its tropical recursion. This is proved for `0 ≤ ε i j`; for the other sign the
+sequence of mutations is read backwards.
+
+## References
+
+* V. V. Fock, A. B. Goncharov, *Cluster ensembles, quantization and the dilogarithm*, Ann. Sci.
+  Éc. Norm. Supér. 42 (2009), 865–930, formula (16) and Proposition 3.8. [fock-goncharov2009]
 -/
 
 set_option autoImplicit false
@@ -383,6 +396,7 @@ theorem closing_closing (i j : I) (c : ℕ) (l : I) : closing i j c (closing i j
   · exact Equiv.swap_apply_self i j l
   · rfl
 
+omit [DecidableEq I] in
 /-- The numbers `r` for two entries of the matrix. -/
 theorem exists_ofType (hε : IsSkew m ε) (hc : c ≤ 3) (h : ε i j * ε j i = -c) (h0 : 0 ≤ ε i j) :
     ∃ r s, OfType c r ∧ r s = -ε j i ∧ r (s + 1) = ε i j ∧ ∀ t, 0 ≤ r t := by
@@ -436,28 +450,15 @@ theorem exists_ofType (hε : IsSkew m ε) (hc : c ≤ 3) (h : ε i j * ε j i = 
   · exact ⟨r, 0, hr, by rw [e1]; exact hr.even 0, by rw [e2]; exact hr.odd 0, hp⟩
   · exact ⟨r, 1, hr, by rw [e1]; exact hr.odd 0, by rw [e2]; exact hr.even 1, hp⟩
 
-/-- **Fock and Goncharov, the relations of Proposition 3.8.** Let `ε i j * ε j i = -c` with
-`c ≤ 3`, and mutate a quantum seed alternately at `i` and `j`, `h + 2 = 4, 5, 6, 8` times. The
-exchange matrix and all the coordinates return, up to exchanging `i` and `j` for `c = 1`. -/
-theorem quantum_seed_periodic (hε : IsSkew m ε) (hij : i ≠ j) (hc : c ≤ 3)
-    (hcε : ε i j * ε j i = -c) (hx : IsCoord q m ε (x 0))
-    (h : ∀ n, n < coxeterNumber c + 2 →
-      IsQMut q m (matSeq ε i j n) (alt i j n) (u n) (x n) (x (n + 1))) :
-    (∀ a b, matSeq ε i j (coxeterNumber c + 2) (closing i j c a) (closing i j c b) = ε a b) ∧
-      ∀ l, x (coxeterNumber c + 2) (closing i j c l) = x 0 l := by
-  rcases le_total 0 (ε i j) with h0 | h0
-  · obtain ⟨r, s, hr, r0, r1, hp⟩ := exists_ofType hε hc hcε h0
-    obtain ⟨σi, σj, σl⟩ := closing_spec i j hc
-    exact ⟨matSeq_periodic hε hr hij r0 r1 hp σi σj σl,
-      coord_periodic_of_nonneg hε hr hij r0 r1 hp hx h σi σj σl⟩
-  -- the other sign: read the sequence backwards
-  generalize hT : coxeterNumber c + 2 = T at h ⊢
-  have hT2 : 2 ≤ T := by omega
+/-- The two entries at the end of the sequence, for `ε i j ≤ 0`: read backwards, the sequence
+starts with a nonnegative entry. -/
+theorem reverse_entries (hε : IsSkew m ε) (hcε : ε i j * ε j i = -c) (h0 : ε i j ≤ 0) (T : ℕ) :
+    matSeq ε i j T (alt i j (T + 1)) (alt i j T) * matSeq ε i j T (alt i j T) (alt i j (T + 1))
+      = -c ∧ 0 ≤ matSeq ε i j T (alt i j (T + 1)) (alt i j T) := by
   let r : ℤ → ℤ := fun t => if Even t then -ε j i else ε i j
   have r2 : ∀ t, r (t + 2) = r t := fun t => by simp [r, Int.even_add]
   have P := matSeq_pair (ε := ε) (i := i) (j := j) (s := 0) r2 (if_pos Even.zero)
     (if_neg (by decide)) T
-  have hε' := hε.matSeq i j T
   have hji : 0 ≤ ε j i := by
     have e := hε.skew i j
     have := mul_nonneg_of_nonpos_of_nonpos h0 (neg_nonpos.2 (hε.pos j).le)
@@ -470,18 +471,55 @@ theorem quantum_seed_periodic (hε : IsSkew m ε) (hij : i ≠ j) (hc : c ≤ 3)
     split
     all_goals simp_all
     all_goals linarith
-  have hc' : matSeq ε i j T (alt i j (T + 1)) (alt i j T)
-      * matSeq ε i j T (alt i j T) (alt i j (T + 1)) = -c := by
-    rw [P.1, P.2]; have := (hrr (0 + T)).1; linarith
-  have h0' : 0 ≤ matSeq ε i j T (alt i j (T + 1)) (alt i j T) := by
-    rw [P.2]; have := (hrr (0 + T)).2; linarith
+  rw [P.1, P.2]
+  have := hrr (0 + T)
+  exact ⟨by linarith [this.1], by linarith [this.2]⟩
+
+theorem closing_reverse (i j : I) (c T : ℕ) :
+    closing (alt i j (T + 1)) (alt i j T) c = closing i j c := by
+  rcases alt_cases i j T with ⟨e, e'⟩ | ⟨e, e'⟩ <;> rw [e, e']
+  exact closing_symm i j c
+
+/-- **The exchange matrix returns** after `h + 2` alternating mutations, up to exchanging `i` and
+`j` for `c = 1`. -/
+theorem matSeq_closing (hε : IsSkew m ε) (hij : i ≠ j) (hc : c ≤ 3) (hcε : ε i j * ε j i = -c)
+    (a b : I) :
+    matSeq ε i j (coxeterNumber c + 2) (closing i j c a) (closing i j c b) = ε a b := by
+  rcases le_total 0 (ε i j) with h0 | h0
+  · obtain ⟨r, s, hr, r0, r1, hp⟩ := exists_ofType hε hc hcε h0
+    obtain ⟨σi, σj, σl⟩ := closing_spec i j hc
+    exact matSeq_periodic hε hr hij r0 r1 hp σi σj σl a b
+  obtain ⟨hc', h0'⟩ := reverse_entries hε hcε h0 (coxeterNumber c + 2)
+  have hε' := hε.matSeq i j (coxeterNumber c + 2)
+  obtain ⟨r', s, hr, r0, r1, hp⟩ := exists_ofType hε' hc hc' h0'
+  obtain ⟨σi, σj, σl⟩ := closing_spec (alt i j (coxeterNumber c + 2 + 1))
+    (alt i j (coxeterNumber c + 2)) hc
+  have M := matSeq_periodic hε' hr (alt_ne hij _) r0 r1 hp σi σj σl
+  rw [closing_reverse, matSeq_reverse ε i j _ le_rfl, Nat.sub_self] at M
+  have := M (closing i j c a) (closing i j c b)
+  rw [closing_closing, closing_closing] at this
+  exact this.symm
+
+/-- **Fock and Goncharov, the relations of Proposition 3.8.** Let `ε i j * ε j i = -c` with
+`c ≤ 3`, and mutate a quantum seed alternately at `i` and `j`, `h + 2 = 4, 5, 6, 8` times. All the
+coordinates return, up to exchanging `i` and `j` for `c = 1`. For the exchange matrix see
+`matSeq_closing`. -/
+theorem quantum_seed_periodic (hε : IsSkew m ε) (hij : i ≠ j) (hc : c ≤ 3)
+    (hcε : ε i j * ε j i = -c) (hx : IsCoord q m ε (x 0))
+    (h : ∀ n, n < coxeterNumber c + 2 →
+      IsQMut q m (matSeq ε i j n) (alt i j n) (u n) (x n) (x (n + 1))) (l : I) :
+    x (coxeterNumber c + 2) (closing i j c l) = x 0 l := by
+  rcases le_total 0 (ε i j) with h0 | h0
+  · obtain ⟨r, s, hr, r0, r1, hp⟩ := exists_ofType hε hc hcε h0
+    obtain ⟨σi, σj, σl⟩ := closing_spec i j hc
+    exact coord_periodic_of_nonneg hε hr hij r0 r1 hp hx h σi σj σl l
+  -- the other sign: read the sequence backwards
+  generalize hT : coxeterNumber c + 2 = T at h ⊢
+  obtain ⟨hc', h0'⟩ := reverse_entries hε hcε h0 T
+  have hε' := hε.matSeq i j T
   have key := isCoord_seq hε hx h T le_rfl
   obtain ⟨r', s, hr, r0, r1, hp⟩ := exists_ofType hε' hc hc' h0'
   obtain ⟨σi, σj, σl⟩ := closing_spec (alt i j (T + 1)) (alt i j T) hc
-  have hσ : closing (alt i j (T + 1)) (alt i j T) c = closing i j c := by
-    rcases alt_cases i j T with ⟨e, e'⟩ | ⟨e, e'⟩ <;> rw [e, e']
-    exact closing_symm i j c
-  have M := matSeq_periodic hε' hr (alt_ne hij T) r0 r1 hp σi σj σl
   have X := coord_periodic_of_nonneg (q := q) (x := fun n => x (T - n))
     (u := fun n => invFactors (q ^ m (alt i j (T - (n + 1)))) (x (T - (n + 1)) (alt i j (T - (n + 1))))
       (u (T - (n + 1)))) hε' hr (alt_ne hij T) r0 r1 hp key (fun n hn => by
@@ -492,16 +530,11 @@ theorem quantum_seed_periodic (hε : IsSkew m ε) (hij : i ≠ j) (hc : c ≤ 3)
         dsimp only
         rw [hk, show T + 1 - n = k + 2 by omega, show T - (n + 1) = k by omega, alt_add_two]
         exact this) σi σj σl
-  rw [hσ, hT] at M X
-  rw [matSeq_reverse ε i j T le_rfl, Nat.sub_self] at M
+  rw [closing_reverse, hT] at X
   simp only [Nat.sub_self, Nat.sub_zero] at X
-  refine ⟨fun a b => ?_, fun l => ?_⟩
-  · have := M (closing i j c a) (closing i j c b)
-    rw [closing_closing, closing_closing] at this
-    exact this.symm
-  · have := X (closing i j c l)
-    rw [closing_closing] at this
-    exact this.symm
+  have := X (closing i j c l)
+  rw [closing_closing] at this
+  exact this.symm
 
 end Coordinates
 
