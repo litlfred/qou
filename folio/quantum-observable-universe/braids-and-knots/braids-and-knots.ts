@@ -128,6 +128,8 @@ export default chapter({
             "polygonal-link-type",
             "alexander-theorem",
             "markov-theorem",
+            "milnor-triple-number",
+            "milnor-triple-number-proof",
             "closure-unseen-subword",
             "substrate-massive-regime",
             "substrate-massive-regime-proof",
