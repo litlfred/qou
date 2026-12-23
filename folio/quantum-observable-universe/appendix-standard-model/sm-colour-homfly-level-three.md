@@ -54,14 +54,25 @@ $\mu$ has more than $N$ rows.
 
 Items (1) and (2), and the identification $z_{N+1} = q^{2N+1}/[N+1]_Q$ of the parameter $Q^{N+1}/(q[N+1]_Q)$, hold over a generic commutative ring.
 
-**Scope.** The weight family is the Markov trace on the Hecke tower at Markov parameter $z$; over a field with $q$ generic it
-is a Markov trace at every $z$. In HOMFLY variables, level $N$ is the point
-$a = q^N$. Two cited facts identify it as the trace that factors through the image of $H_n(q)$ in
-$\mathrm{End}\bigl((K^N)^{\otimes n}\bigr)$, the $U_q(\mathfrak{gl}_N)$ commutant: Wenzl's weight
-formula \cite{wenzl1988}, as restated by Orellana \cite{orellana1998}, and the quantum Schur–Weyl
-decomposition
-$(K^N)^{\otimes n} = \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N} L^N_\lambda \otimes V_\lambda$
-\cite{crampe-poulain-dandecy2020}. That identification is cited from the literature and used here as an input. At $N = 3$
+**The trace at level $N$ is the trace of the colour representation.** The weight family is the Markov
+trace on the Hecke tower at Markov parameter $z$; over a field with $q$ generic it
+is a Markov trace at every $z$. In HOMFLY variables, level $N$ is the point $a = q^N$.
+Let $H_n(q)$ act on $(K^N)^{\otimes n}$ through the Jimbo braiding, for a commutative ring $K$ in which $q$ and
+$[N]_Q$ are units. *Every Markov trace with parameter $z_N$ is the normalised weighted trace of this action, with weight
+$q^{2b}$ on the colour $b = 0, \dots, N-1$. So an element of $H_n(q)$ that acts as zero lies in the radical of
+the trace.*
+
+The reason is uniqueness. The weighted trace is invariant under conjugation, since the braiding commutes with the
+diagonal weight. Closing the last strand multiplies it by $\sum_b q^{2b} = [N]_Q$ when the strand is free, and by
+$q^{2N-1}$ when it carries the last generator, because the curl sum over $b$ telescopes to a value that does not depend
+on the colour of the remaining strand. After dividing by $[N]_Q^n$ these are the rules of a Markov trace with
+parameter $q^{2N-1}/[N]_Q = z_N$. The rules determine the trace of every word by induction on the number of strands, so there is
+only one such trace.
+
+Over a field, with $q$ not a root of unity, this trace has Wenzl's weights \cite{wenzl1988, orellana1998}, and
+the image of $H_n(q)$ in $\mathrm{End}\bigl((K^N)^{\otimes n}\bigr)$ is the $U_q(\mathfrak{gl}_N)$ commutant, with
+$(K^N)^{\otimes n} = \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N} L^N_\lambda \otimes V_\lambda$ by
+[quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) \cite{crampe-poulain-dandecy2020}. At $N = 3$
 the surviving shapes at $n = 3$ are $(3)$, $(2,1)$ and $(1,1,1)$, matching
 $(K^3)^{\otimes 3} = \mathrm{Sym}^3 \oplus 2\cdot\mathrm{ad} \oplus \Lambda^3$ of
 [the three-strand commutant](#prop:sm-colour-schur-weyl-commutant). The colour singlet $\Lambda^3$
