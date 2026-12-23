@@ -7271,7 +7271,6 @@ import QOU.Transcendental.MathlibExt.HilbertSchmidt.FredholmDetMul
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.FredholmDetLipschitz
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.FredholmDetZero
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.TracePositive
-import QOU.Transcendental.MathlibExt.HilbertSchmidt.TraceNorm
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
