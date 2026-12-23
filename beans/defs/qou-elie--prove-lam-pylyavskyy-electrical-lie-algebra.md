@@ -1,0 +1,26 @@
+---
+# qou-elie
+$schema: bean/1.0.0
+title: 'Lam-Pylyavskyy, Electrical networks and Lie theory: prove the electrical Lie algebra results'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean-formalisation
+    - cited-result
+created_at: 2026-12-23T06:36:06Z
+updated_at: 2026-12-23T06:36:06Z
+parent: qou-fpjy
+---
+
+arXiv:1103.3475 is cited for the star-triangle move. Theorem 3.1, Lemma 3.2 and the Section 5 examples had no Lean proof.
+
+## Done when
+Theorem 3.1, Lemma 3.2 and the Section 5 results are proved in Lean in the generality in which they hold, and the
+library rows say so.
+
+2026-12-23: branch `claude/electrical-lie-algebra-2026-12-23` (thread "Clear stalled milestone items, part 1",
+https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE).
+- Theorem 3.1 and Lemma 3.2 proved over every commutative ring in which 2 is invertible; rank m(m+1)/2 for every m.
+- For n at least 2 the isomorphism with sp_2n fails when 2 is not invertible (proved).
+- Open: Lemmas 5.4, 5.5, 5.6, Proposition 5.7, Section 4.3.
