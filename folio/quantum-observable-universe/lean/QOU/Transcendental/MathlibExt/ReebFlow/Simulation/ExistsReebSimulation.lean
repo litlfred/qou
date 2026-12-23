@@ -43,7 +43,6 @@ theorem exists_reeb_simulation [Finite Γ] [Finite Λ] (M : TM0.Machine Γ Λ) :
         ((∃ t, 0 ≤ t ∧ φ t ∈ U) ↔ (TM0.eval M l).Dom)) ∧
       ∃ (N κ₀ m : ℕ) (d : Cell Γ Λ → ℕ) (c : ℚ), 0 < N ∧ 0 < m ∧
         ∀ l, place (start l) = over (num κ₀ d m l / den N d m l) c := by
-  classical
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin (Cell Γ Λ)
   haveI : Finite (Control Γ Λ) := by
     cases nonempty_fintype Γ; cases nonempty_fintype Λ; infer_instance
@@ -58,8 +57,8 @@ theorem exists_reeb_simulation [Finite Γ] [Finite Λ] (M : TM0.Machine Γ Λ) :
   have hd : ∀ a, d a < n := fun a => Fin.isLt _
   have h0 : d (filler Γ Λ) = 0 := by simp [d, z]
   obtain ⟨N, K, U, hN, hU, hdisc, H⟩ := exists_reeb_machine hκ hdi hd (rule_separated M)
-  refine ⟨K.α, K.R, U, fun x => base N (pt κ d n x), contDiff_form K.contDiff_m, K.isContact, K.contDiff_R,
-    K.hasCompactSupport_R, K.tangent_R, K.isReeb, hU, fun x y h => ?_, hdisc, H, fun l φ h1 h2 => ?_,
+  refine ⟨K.α, K.R, U, fun x => base N (pt κ d n x), contDiff_form K.contDiff_m, K.isContact.2, K.contDiff_R,
+    K.hasCompactSupport_R, K.tangent_R, K.isReeb.2, hU, fun x y h => ?_, hdisc, H, fun l φ h1 h2 => ?_,
     N, κ (.main default .stay), n, d, 2 * d (default, none, false) / (2 * n - 1) / N, hN, hn, fun l => ?_⟩
   · simp only [base_eq] at h
     obtain ⟨h1, h2⟩ := over_injective h

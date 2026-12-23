@@ -1,5 +1,6 @@
 import QOU.Core.CutLimit
 import QOU.Transcendental.MathlibExt.ReebFlow.TapeBlocks.CodeSucc
+import QOU.Transcendental.MathlibExt.ReebFlow.TapeBlocks.HasSumGeom
 
 /-!
 # TapeBlocks, step 5 of 8: `code_convergesTo`

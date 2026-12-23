@@ -38,7 +38,9 @@ theorem exists_curve (L : List (ℝ × ℝ → ℝ)) (hL : ∀ f ∈ L, Good f) 
     · rw [show L.getD j 0 = L[j] by simp [List.getD, hj]]; exact hL _ (List.getElem_mem hj)
     · rw [show L.getD j 0 = 0 by simp [List.getD, not_lt.1 hj]]
       exact ⟨contDiff_const, HasCompactSupport.zero⟩
-  obtain ⟨N₁, hN₁, H⟩ := exists_perturbation (n := L.length) hg
+  obtain ⟨N₁, hN₁, H⟩ : ∃ N₁ : ℕ, 0 < N₁ ∧ ∀ N, N₁ ≤ N → ∃ K : Perturbation, K.κ = ham L.length (fun j => L.getD j 0) N := by
+    obtain ⟨N₁, H⟩ := Filter.eventually_atTop.1 (exists_perturbation (n := L.length) hg)
+    exact ⟨N₁ + 1, N₁.succ_pos, fun N hN => H N (by omega)⟩
   obtain ⟨N₂, hN₂⟩ := exists_nat_ge (4 * M)
   refine ⟨max N₁ N₂, lt_max_of_lt_left hN₁, fun N hN => ?_⟩
   obtain ⟨K, hK⟩ := H N ((le_max_left _ _).trans hN)

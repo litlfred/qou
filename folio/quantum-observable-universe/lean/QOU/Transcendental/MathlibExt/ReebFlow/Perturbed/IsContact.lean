@@ -22,9 +22,9 @@ namespace Perturbation
 
 variable (K : Perturbation)
 
-/-- **The perturbed form is a contact form on the sphere.** -/
-theorem isContact : IsContact K.α := by
-  intro p hp
+/-- **The perturbed form is a contact form on the sphere**: it is differentiable and nondegenerate. -/
+theorem isContact : Differentiable ℝ K.α ∧ IsContact K.α := by
+  refine ⟨(contDiff_form K.contDiff_m).differentiable (by simp), fun p hp => ?_⟩
   by_cases h : p.2 = 0
   · have h1 : normSq p.1 = 1 := by have := hp; simp only [sphere, mem_setOf_eq, h] at this; simpa using this
     refine ⟨⟨(I * p.1, 0), ?_, ?_⟩, fun u hu hu0 H => ?_⟩

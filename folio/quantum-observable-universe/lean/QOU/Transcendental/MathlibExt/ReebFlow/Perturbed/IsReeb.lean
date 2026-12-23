@@ -22,9 +22,9 @@ namespace Perturbation
 
 variable (K : Perturbation)
 
-/-- **`R` is the Reeb field of the perturbed form.** -/
-theorem isReeb : IsReeb K.α K.R := by
-  intro p hp
+/-- **`R` is the Reeb field of the perturbed form**, and it is differentiable. -/
+theorem isReeb : Differentiable ℝ K.R ∧ IsReeb K.α K.R := by
+  refine ⟨K.contDiff_R.differentiable (by simp), fun p hp => ?_⟩
   have h0 := K.half_le_α_V hp
   refine ⟨K.tangent_R p, ?_, fun v hv => ?_⟩
   · rw [K.R_eq hp, map_smul, smul_eq_mul, inv_mul_cancel₀ (by linarith)]

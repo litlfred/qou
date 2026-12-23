@@ -22,12 +22,13 @@ theorem dom_or {σ : Type*} (f : σ → Option σ) (x : σ) :
     (∃ (P : ℕ → σ) (n : ℕ), P 0 = x ∧ (∀ k < n, f (P k) = some (P (k + 1))) ∧ f (P n) = none ∧
       (Turing.eval f x).Dom) ∨
     ∃ P : ℕ → σ, P 0 = x ∧ (∀ k, f (P k) = some (P (k + 1))) ∧ ¬ (Turing.eval f x).Dom := by
-  classical
   let P : ℕ → σ := fun k => (fun y => (f y).getD y)^[k] x
   have hs : ∀ k, f (P k) ≠ none → f (P k) = some (P (k + 1)) := fun k hk => by
     obtain ⟨y, hy⟩ := Option.ne_none_iff_exists'.1 hk
     simp only [P, Function.iterate_succ_apply'] at hy ⊢
     simp [hy]
+  haveI : DecidablePred fun n => f (P n) = none := fun n =>
+    decidable_of_iff ((f (P n)).isNone = true) Option.isNone_iff_eq_none
   by_cases h : ∃ n, f (P n) = none
   · have hn : ∀ k < Nat.find h, f (P k) = some (P (k + 1)) := fun k hk => hs k (Nat.find_min h hk)
     refine Or.inl ⟨P, Nat.find h, rfl, hn, Nat.find_spec h, ?_⟩

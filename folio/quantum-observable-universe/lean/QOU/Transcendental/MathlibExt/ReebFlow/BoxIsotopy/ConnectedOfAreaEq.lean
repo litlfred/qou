@@ -27,8 +27,8 @@ theorem connected_of_area_eq [Finite ι] {b b' : ι → Box}
     (hd : Pairwise fun i j => Disjoint (b i).set (b j).set)
     (hd' : Pairwise fun i j => Disjoint (b' i).set (b' j).set)
     (ha : ∀ i, (b i).w * (b i).h = (b' i).w * (b' i).h) : Conn b b' := by
-  classical
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
+  haveI : DecidableEq ι := e.decidableEq
   have he : Function.Injective fun i => (e i : ℕ) := Fin.val_injective.comp e.injective
   have bound : ∀ f : ι → ℝ, ∃ C : ℝ, ∀ i, f i < C := fun f => by
     obtain ⟨C, hC⟩ := (Set.finite_range f).bddAbove

@@ -33,8 +33,8 @@ variable (n : ℕ) (h : ℕ → ℝ × ℝ → ℝ)
 variable {n h}
 
 /-- **For every large scale the Hamiltonian is a perturbation.** -/
-theorem exists_perturbation (hg : ∀ j, Good (h j)) : ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →
-    ∃ K : Perturbation, K.κ = ham n h N := by
+theorem exists_perturbation (hg : ∀ j, Good (h j)) :
+    ∀ᶠ N : ℕ in Filter.atTop, ∃ K : Perturbation, K.κ = ham n h N := by
   have exists_bound : ∀ {f : ℝ × ℝ → ℝ}, Good f → ∃ C, ∀ w, |g f w| ≤ C := fun {f} hf => by
     have hd : ∀ v, Continuous fun w => fderiv ℝ f w v := fun v =>
       (hf.1.continuous_fderiv (by simp)).clm_apply continuous_const
@@ -56,7 +56,7 @@ theorem exists_perturbation (hg : ∀ j, Good (h j)) : ∃ N₀ : ℕ, 0 < N₀ 
   obtain ⟨N₀, hN₀⟩ := exists_nat_ge (max 1 (max (8 * ∑ j ∈ Finset.range n, B j * C j)
     (4 * ∑ j ∈ Finset.range n, |r j|)))
   have h1 : (1 : ℝ) ≤ N₀ := (le_max_left _ _).trans hN₀
-  refine ⟨N₀, by exact_mod_cast h1, fun N hN => ?_⟩
+  refine Filter.eventually_atTop.2 ⟨N₀, fun N hN => ?_⟩
   have hN' : (N₀ : ℝ) ≤ N := by exact_mod_cast hN
   have hN1 : (1 : ℝ) ≤ N := h1.trans hN'
   have hC' : 8 * ∑ j ∈ Finset.range n, B j * C j ≤ N :=

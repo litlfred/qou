@@ -35,7 +35,6 @@ def curve (n : ℕ) (P : ℕ → ℝ × ℝ) (γ : ℕ → ℝ → ℝ × ℝ) (
 theorem norm_curve_le (hP : ∀ j, ‖P j‖ ≤ M) (h0 : ∀ j < n, γ j 0 = P j)
     (h1 : ∀ j < n, γ j 1 = P (j + 1)) (hγ : ∀ j < n, ∀ t ∈ Icc (0 : ℝ) 1, ‖γ j t‖ ≤ M) {θ : ℝ}
     (hθ : 0 ≤ θ) (hθ' : θ ≤ 2 * Real.pi) : ‖curve n P γ θ‖ ≤ M := by
-  classical
   by_cases h : ∃ i, i < n ∧ σ n i θ ≠ 1
   · have hs := Nat.find_spec h
     rw [curve, sum_pieces_eq h0 h1 hs.1 (fun i hi => by

@@ -34,7 +34,6 @@ theorem exists_metric (a : ∀ x, V x →L[ℝ] ℝ) (R : ∀ x, V x) (haR : ∀
       (fun y => (trivializationAt F V x₀).continuousLinearMapAt ℝ y (R y))
       (trivializationAt F V x₀).baseSet) :
     ∃ g : ContMDiffRiemannianMetric I ∞ F V, ∀ x v, g.inner x (R x) v = a x v := by
-  classical
   let b := Module.finBasis ℝ F
   let t : ∀ x, Set (V x →L[ℝ] V x →L[ℝ] ℝ) := fun x =>
     {B | (∀ v w, B v w = B w v) ∧ (∀ v, v ≠ 0 → 0 < B v v) ∧ ∀ v, B (R x) v = a x v}
