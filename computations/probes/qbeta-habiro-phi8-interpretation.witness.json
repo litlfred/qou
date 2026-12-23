@@ -1,7 +1,7 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:26:40.967157+00:00",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T00:45:34.558679+00:00",
   "computation": "qbeta-habiro-phi8-interpretation",
   "scriptFile": "qbeta_habiro_phi8_interpretation_probe.py",
   "description": "Categorical interpretation of Phi_8 = u^4+1 (squared) in the (D-n) Habiro element factorization. Tests 8 hypotheses; reports best match.",
@@ -129,10 +129,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 610,
-  "scriptHash": "c33e668cdf3e",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "durationMs": 1662,
+  "scriptHash": "e4b61dfe4420",
+  "scriptCommitSha": "682fb420169f2cefd87a7d1216767731278df208",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

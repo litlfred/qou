@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-04T19:45:37.284813+00:00",
-  "commitSha": "93a6b5f12cbc156fedb98c9fb7f13eae8ecc781f",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T00:45:12.771118+00:00",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208",
   "assertions": [
     {
       "name": "exact_root_solves_the_corpus_saddle_at_m_1",
@@ -42,27 +42,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 123,
   "computation": "qbeta-5two-trace-field-disc23-not-qsqrt7",
   "scriptFile": "qbeta_5two_trace_field_disc23_not_qsqrt7.py",
-  "scriptHash": "490daa62b55e",
-  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "scriptHash": "d369c3b71fcf",
+  "scriptCommitSha": "682fb420169f2cefd87a7d1216767731278df208",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

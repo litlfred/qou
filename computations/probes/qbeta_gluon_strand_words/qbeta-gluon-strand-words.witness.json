@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-22T19:49:19.444341+00:00",
-  "commitSha": "e1bbc9d1326b7cd2e204996aa27b71078ce0d860",
+  "computedAt": "2026-12-23T00:45:33.064097+00:00",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208",
   "assertions": [
     {
       "name": "W1_ruled_cell",
@@ -38,24 +38,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 53,
   "computation": "qbeta-gluon-strand-words",
   "scriptFile": "qbeta_gluon_strand_words_probe.py",
-  "scriptHash": "a9d1e66303f1",
-  "scriptCommitSha": "1a191ecb0c5f91aa6be818420055532412a19617",
+  "scriptHash": "5bc8fe53c8f2",
+  "scriptCommitSha": "682fb420169f2cefd87a7d1216767731278df208",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

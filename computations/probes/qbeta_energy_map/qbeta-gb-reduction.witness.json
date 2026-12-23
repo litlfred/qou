@@ -169,8 +169,8 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-22T23:32:29.297140+00:00",
+  "computedAt": "2026-12-23T00:45:16.775678+00:00",
   "scriptFile": "qbeta_gb_reduction_probe.py",
-  "scriptHash": "3c80731507fa",
-  "commitSha": "4c0b58c112431cc3ca9d6798797dc129b98b0956"
+  "scriptHash": "26fb4d21c9ba",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208"
 }
