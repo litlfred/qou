@@ -236,7 +236,7 @@ theorem tot_ind (j : ℕ) : tot n 1 0 (ind R n j) = ((j + 1 : ℕ) : R) • ind 
   rw [tot, LinearMap.sum_apply, Finset.sum_apply]
   have e : ∀ x, mv x 1 0 (ind R n j) c = if c x = 0 then (if zc c = j + 1 then 1 else 0) else 0 := fun x => by
     rw [mv_apply]
-    split_ifs with h _ h1
+    split_ifs with h
     · exact if_pos (by have := zc_update h; omega)
     · exact if_neg (by have := zc_update h; omega)
     · rfl
@@ -257,8 +257,9 @@ section Char0
 
 variable {K : Type*} [Field K] [CharZero K]
 
+variable (K) in
 /-- The symmetriser. -/
-noncomputable def symm (K : Type*) [Field K] (n : ℕ) : Module.End K (Tensor K 2 n) :=
+noncomputable def symm (n : ℕ) : Module.End K (Tensor K 2 n) :=
   ((n.factorial : ℕ) : K)⁻¹ • ∑ π : Equiv.Perm (Fin n), permE K 2 π
 
 omit [CharZero K] in
@@ -343,13 +344,15 @@ theorem model_symm (n : ℕ) : Model n n (symm K n) where
 
 /-! ### Highest weight `0`: the antisymmetriser -/
 
+variable (K) in
 /-- The antisymmetriser of two factors. -/
-noncomputable def alt (K : Type*) [Field K] : Module.End K (Tensor K 2 2) :=
+noncomputable def alt : Module.End K (Tensor K 2 2) :=
   (2 : K)⁻¹ • (permE K 2 1 - permE K 2 (Equiv.swap 0 1))
 
 /-- `e₁ ⊗ e₀ − e₀ ⊗ e₁`. -/
-def altv (K : Type*) [Field K] : Tensor K 2 2 := fun c => if c 0 = c 1 then 0 else if c 0 = 1 then 1 else -1
+def altv (K : Type*) [CommRing K] : Tensor K 2 2 := fun c => if c 0 = c 1 then 0 else if c 0 = 1 then 1 else -1
 
+omit [CharZero K] in
 theorem alt_apply (ψ : Tensor K 2 2) : alt K ψ = (2⁻¹ * (ψ ![1, 0] - ψ ![0, 1])) • altv K := funext fun c => by
   have h : ∃ u v, c = ![u, v] := ⟨c 0, c 1, funext fun i => by fin_cases i <;> rfl⟩
   obtain ⟨u, v, rfl⟩ := h

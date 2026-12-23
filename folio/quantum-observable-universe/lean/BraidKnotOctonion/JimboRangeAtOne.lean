@@ -52,8 +52,8 @@ theorem finrank_adjoin_braid_eq (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.N
   exact Finset.sum_congr rfl fun μ _ => by rw [Module.finrank_linearMap, sq]
 
 omit [NeZero d] in
-/-- The variable stays transcendental in every field that contains the polynomials. -/
-theorem transcendental_of_injective {L : Type*} [Field L] [CharZero L] (f : Polynomial ℚ →+* L)
+/-- The variable stays transcendental in every ring that contains the polynomials. -/
+theorem transcendental_of_injective {L : Type*} [CommRing L] [Algebra ℚ L] (f : Polynomial ℚ →+* L)
     (hf : Function.Injective f) : Transcendental ℚ (f Polynomial.X) := by
   rintro ⟨p, hp0, hp⟩
   refine hp0 (hf ?_)
