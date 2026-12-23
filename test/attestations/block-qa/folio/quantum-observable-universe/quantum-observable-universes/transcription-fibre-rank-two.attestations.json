@@ -76,8 +76,8 @@
       },
       {
         "field_hash": {
-          "md": "cd5a0ebbabb5",
-          "ts": "40a694b794f3"
+          "md": "ae3a684a4c7b",
+          "ts": "b477541799e4"
         },
         "result": "pass",
         "reviewer": {
@@ -85,10 +85,10 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T15:58:32.000Z",
-        "reviewed_sha": "e41ec6e7381a984096d77350b3cd5dc68edddcdd",
-        "evidence": "Read statement, proof block, MathlibExt/RankTwoPairing.lean and MathlibExt/TranscriptionFibreRankTwo.lean side by side.",
-        "notes": "Reviewed by the agent that edited the block. transcription_fibre_rank_two bundles the three items. Item 2: sq_sub, sq_add, det_line, isCompl_line, exists_std_iff, exists_std_of_isLocalRing, exists_std_of_pid, gram_pos. Items 1 and 3 unchanged. Stated as hypotheses: the base change of item 1, the Clebsch-Gordan rule and growth bound of item 3. The Noetherian route in item 3 is stated as resting on cited steps."
+        "reviewed_at": "2026-12-23T16:45:33.000Z",
+        "reviewed_sha": "6d214469023bcb18c309c20637e75009fdf18eed",
+        "evidence": "Read statement, proof block, MathlibExt/RankTwoPairing.lean, CupAlgebraNoetherian.lean, VacuumAlgebraNoetherianIff.lean and MathlibExt/TranscriptionFibreRankTwo.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. transcription_fibre_rank_two bundles the three items. Item 2: sq_sub, sq_add, det_line, isCompl_line, exists_std_iff, exists_std_of_isLocalRing, exists_std_of_pid, gram_pos. Item 3: rank_two_of_noetherian, isNoetherianAlg_iff, isNoetherianRing_two, isNoetherianRing_op_two, not_isNoetherianRing_of_three_le. Item 1 unchanged. Stated as hypotheses: the base change of item 1, the Clebsch-Gordan rule and growth bound or Noetherian condition of item 3."
       }
     ]
   }
