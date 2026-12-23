@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/rees-rigid-dual",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/rees-rigid-dual"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_sha": "ec12626123da482eb9f93d2995a67af185413ffa",
+        "field_hash": {
+          "md": "5842553491ca",
+          "ts": "9ebf24d992c6",
+          "proof_md": "1b8939b2a10d"
+        },
+        "result": "pass",
+        "evidence": "Third reading, after item 4 was generalised to commutative rings of finite global dimension. The Lean hypothesis (one n with HasProjectiveDimensionLT Y n for all R-modules Y) is finite global dimension, and item 4 of the text is item 4 of QOU.QuantumObservableUniverses.rees_rigid_dual. The new proof of item 4 is correct: the induction on the projective dimension m over R uses Ext^i(M,W) = Ext^{i-1}(K,W), valid since i >= c+m >= 2; free modules over the algebra are projective over R; the assumption holds with c = 2 for the Rees algebra by item 3 and with c = 1 for A and gr A by the theorem on the dual; the opposite algebras give the right side. Rigidity and the dualizing property use only projectivity over R and R[t]. It is the argument of ext_eq_zero_of_projectiveDimension and injectiveDimension_of_groundDimension. Items 1-3 and their proofs are unchanged from the first two readings. The last sentence, both author notes and the 'Proved case' note are accurate. Compiled here at this sha with default options: FiniteDimension, GroundRing, LineRigid and the block; axioms propext, Classical.choice, Quot.sound. The other imports are unchanged since they were compiled at b18b8cf258."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_sha": "1372012b830289398b1a1cacc15092c0a26142f9",
+        "field_hash": {
+          "md": "c6d04a049338",
+          "ts": "c2ff47fb4cad",
+          "proof_md": "ac1e763b244c"
+        },
+        "result": "pass",
+        "evidence": "Fourth reading, after item 4 became an equivalence over every commutative ring. Its three sentences are the three clauses of item 4 of QOU.QuantumObservableUniverses.rees_rigid_dual: the equivalence with finite injective dimension of omega over R, the case of finite global dimension, and the passage to A and gr A. Proof checked. From the Rees algebra to R: step 1 of thm:rigid-dualizing-examples, for an algebra flat over R. Back: R to R[t] by the exact sequence of item 3, which exists for every R[t]-module and raises the bound by one, then R[t] to the Rees algebra by step 5 of the same proof with R[t] as base ring. The right side follows from the opposite algebra. Rigidity and the dualizing property use no hypothesis on R. Fibres: 0 -> omega -> omega -> B* -> 0 is exact by item 2 and because t - s is monic, so B* has finite injective dimension over R and item 2 of thm:rigid-dualizing-examples applies. This is the argument of LineDimension.lean. No circular use: thm:rigid-dualizing-examples does not use this theorem. The author notes are accurate. Items 1-3 and their proofs are unchanged from the earlier readings. Compiled here at this sha with default options, whole import closure and the block; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

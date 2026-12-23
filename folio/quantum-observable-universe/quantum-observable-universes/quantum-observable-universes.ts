@@ -345,6 +345,8 @@ export default chapter({
         "rigid-dualizing-oq-su2-proof",
         "rigid-dualizing-examples",
         "rigid-dualizing-examples-proof",
+        "rees-rigid-dual",
+        "rees-rigid-dual-proof",
         "van-den-bergh-duality-oq-su2",
         "van-den-bergh-duality-oq-su2-proof",
         "reeb-epsilon",
