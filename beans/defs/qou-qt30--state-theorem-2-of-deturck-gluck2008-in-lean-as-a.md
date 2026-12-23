@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T18:28:35Z
+updated_at: 2026-12-23T18:29:13Z
 parent: qou-5vkl
 ---
 
@@ -29,5 +29,7 @@ Places that cite it:
 - **Before any proof starts, an agent other than the one who wrote the Lean statement reads it against the source and signs off here, by name and date.**
 - `python3 scripts/library-claim-citation-audit.py` shows the result as stated, partial or proved.
 - A Lean pull request has litlfred's yes on a card first.
+
+2026-12-23: claimed together with qou-wvf3 by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE).
 
 2026-12-23: claimed together with qou-wvf3 by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE).
