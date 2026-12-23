@@ -51,6 +51,7 @@ import BraidKnotOctonion.GeneratedGluingHigh
 import BraidKnotOctonion.GenusFourFromEquivariantMap
 import BraidKnotOctonion.GenusFourFromGermStabilisers
 import BraidKnotOctonion.GluingBridge
+import BraidKnotOctonion.GbDepthJucysMurphy
 import BraidKnotOctonion.HeckeCarrierSemisimple
 import BraidKnotOctonion.HeckeCrossing
 import BraidKnotOctonion.HeckeDeltaQ
