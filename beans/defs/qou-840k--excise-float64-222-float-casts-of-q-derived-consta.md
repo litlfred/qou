@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:54:30Z
-updated_at: 2026-12-23T03:19:00Z
+updated_at: 2026-12-23T03:23:00Z
 parent: qou-9nnz
 ---
 
@@ -1612,3 +1612,4 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 - **2026-12-23 Batch 3 (`#17943`, head `a6a56c23748b`, Ready, Refs `#11337`):** Excised 21 bare float64 imports (`F64_IMPORT` corpus total `131 -> 116`) across 15 `[a-l]*` scripts + eliminated `binding_depth_stratified.py` half-fix warning + drained **-59 raw float64 witness fields** (`delta-lambda-two-factor-phase2` `58 -> 0`; 15 witnesses restamped, 9/9 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 237 open PRs). Cumulative `qou-840k` (Batches 1–3 `#17924`, `#17933`, `#17943`): 45 scripts, **-357 raw float64 witness fields** drained.
 - **2026-12-23 Batch 4 (`#17947`, head `2708a461f17f`, Ready, Refs `#11337`):** Excised **195 `float()` casts + 1 `F64_IMPORT` (`nf-qvalues.py`) + 2 `numpy`-on-`q` kernels** across 12 `[m-z]*` scripts (highlight: exact 70-dps H_3 Hoefsmit rep in `meson_symmetry_and_bar_involution.py` with `1.36e-71` braid relation), clearing **10/10 witnesses to `0` (`447 -> 0` raw float64 witness fields drained in one PR!)**; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 233 open PRs. Cumulative `qou-840k` (Batches 1–4 `#17924`, `#17933`, `#17943`, `#17947`): **57 scripts, -804 raw float64 witness fields** drained.
 - **2026-12-23 Batch 5 (`#17955`, head `5336f8f32ff6`, Ready, Refs `#11337`):** Drained all 6 remaining fast standalone `[a-l]*` `F64_IMPORT` scripts (`116 -> 110` cumulative with Batch 3) + 9 top-level `[a-l]*` `float()` cast scripts (**144 compute/witness `float()` casts excised**, **-255 raw float64 witness fields drained** with 12 entire witnesses cleared to `0`; 9/9 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 226 open PRs). Cumulative `qou-840k` (Batches 1–5 `#17924`, `#17933`, `#17943`, `#17947`, `#17955`): **72 scripts, -1,059 raw float64 witness fields** drained.
+- **2026-12-23 Batch 6 (`#17958`, head `3db7fae98f11`, Ready, Refs `#11337`):** Excised **126 `float()` casts (`126 -> 0`)** across 16 pure-`mpmath` `[m-z]*` probes (fixing `mpf(str(float(...)))` roundtrip & bisection laundering bugs), clearing **16/16 witnesses to `0` (`358 -> 0` raw float64 witness fields drained!)**; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 230 open PRs. Cumulative `qou-840k` (Batches 1–6 `#17924`, `#17933`, `#17943`, `#17947`, `#17955`, `#17958`): **88 scripts, -1,417 raw float64 witness fields** drained.
