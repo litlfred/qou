@@ -738,3 +738,5 @@ qou-a3l1 closed (PR #17990). 13 conflicting Antigravity PRs merged with main loc
 ## 2026-12-23 — quantum-group lane: PR #18094 re-merged with main
 
 Head 54f7447887f, checks pass, with the merge steward (qou-86jb, qou-07pq close after it lands). qou-t3cm: proof complete and checked on a local branch, waits for that merge and then the owner's card.
+
+2026-12-23 (10:55Z), lane R5-N1: qou-et5f is proved on the branch (`KZHolonomy.colour_tube_monodromy`, `colour_tube_monodromy_formal`); PR 18094 (qou-07pq, qou-86jb) is with the merge steward. Next: one owner card for qou-t3cm and qou-et5f once the branch is free.
