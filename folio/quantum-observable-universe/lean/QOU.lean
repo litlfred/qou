@@ -59,6 +59,8 @@ import BraidKnotOctonion.HeckeLimitTraceUnique
 import BraidKnotOctonion.HeckeSchurInRam
 import BraidKnotOctonion.HeckeSpecialization
 import BraidKnotOctonion.HeckeSeparable
+import BraidKnotOctonion.HeckeCharacterPairQuantumIntegers
+import BraidKnotOctonion.MarkovWeightsQuantumIntegers
 import BraidKnotOctonion.HeckeSplitQuantumIntegers
 import BraidKnotOctonion.MarkovTraceJucysMurphy
 import BraidKnotOctonion.MarkovTraceGramDeterminant
@@ -195,6 +197,7 @@ import BraidKnotOctonion.TemperleyLiebXXZChain
 import BraidKnotOctonion.RibbonFramedTrace
 import BraidKnotOctonion.SchurWeylLetterSwap
 import BraidKnotOctonion.TensorTowerDecomposition
+import BraidKnotOctonion.TensorTowerDecompositionRing
 import BraidKnotOctonion.TensorTowerDetection
 import BraidKnotOctonion.RSKSubstrateInstances
 import BraidKnotOctonion.RademacherReversible
