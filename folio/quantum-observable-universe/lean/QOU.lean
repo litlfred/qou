@@ -1706,6 +1706,7 @@ import QOU.Core.PadicNatDensity
 import QOU.Core.PeriodConjectureCuts
 import QOU.Core.PeriodPhaseAlgebra
 import QOU.Core.PeriodTranscendenceCuts
+import QOU.Core.PeriodicCount
 import QOU.Core.PhiQConvergenceAlgebra
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.PhotonDiscussionChecks

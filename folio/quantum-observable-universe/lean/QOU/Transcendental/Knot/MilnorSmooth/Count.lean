@@ -1,5 +1,5 @@
 import QOU.Transcendental.Knot.MilnorSmooth.LowerBound
-import Mathlib.Algebra.Order.ToIntervalMod
+import QOU.Core.PeriodicCount
 
 /-!
 # As many maxima as minima
@@ -21,50 +21,16 @@ namespace QOU.Transcendental.Knot.MilnorSmooth
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 local notation "⟪" x ", " y "⟫" => inner ℝ x y
 
-/-- The points of a period may be counted from any starting point. -/
-lemma ncard_period_le {P : ℝ → Prop} (hP : ∀ t, P (t + 1) ↔ P t) (a b : ℝ)
-    (hfin : {t | t ∈ Ico b (b + 1) ∧ P t}.Finite) :
-    {t | t ∈ Ico a (a + 1) ∧ P t}.ncard ≤ {t | t ∈ Ico b (b + 1) ∧ P t}.ncard := by
-  have hPz : ∀ (n : ℤ) t, P (t + n) ↔ P t := by
-    have hPn : ∀ (n : ℕ) t, P (t + n) ↔ P t := by
-      intro n
-      induction n with
-      | zero => intro t; simp
-      | succ n ih => intro t; rw [Nat.cast_succ, ← add_assoc, hP, ih]
-    intro n t
-    rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
-    · exact_mod_cast hPn m t
-    · rw [← hPn m (t + _)]; push_cast; rw [neg_add_cancel_right]
-  have hmod : ∀ t, ∃ n : ℤ, toIcoMod one_pos b t = t + n := fun t =>
-    ⟨-toIcoDiv one_pos b t, by rw [toIcoMod]; push_cast; rw [zsmul_eq_mul, mul_one, sub_eq_add_neg]⟩
-  refine Set.ncard_le_ncard_of_injOn (toIcoMod one_pos b) (fun t ht => ?_) (fun s hs t ht h => ?_) hfin
-  · obtain ⟨n, hn⟩ := hmod t
-    exact ⟨toIcoMod_mem_Ico one_pos b t, by rw [hn, hPz]; exact ht.2⟩
-  · obtain ⟨n, hn⟩ := hmod s
-    obtain ⟨m, hm⟩ := hmod t
-    rw [hn, hm] at h
-    have h1 : ((n - m : ℤ) : ℝ) < 1 := by push_cast; linarith [hs.1.1, ht.1.2]
-    have h2 : (-1 : ℝ) < ((n - m : ℤ) : ℝ) := by push_cast; linarith [hs.1.2, ht.1.1]
-    have h3 : n - m < 1 := by exact_mod_cast h1
-    have h4 : -1 < n - m := by exact_mod_cast h2
-    have h5 : n = m := by omega
-    rw [h5] at h; linarith
-
 /-- The critical points of the height `u` in the period that starts at `a`. -/
 def critSet (v : ℝ → V) (u : V) (a : ℝ) : Set ℝ := {t | t ∈ Ico a (a + 1) ∧ ⟪u, v t⟫ = 0}
 
 variable {v : ℝ → V} {u : V}
 
-lemma maxNum_eq (hv : ContDiff ℝ 1 v) (hper : Function.Periodic v 1) (hu : Morse v u) (a : ℝ) :
+lemma maxNum_eq (hper : Function.Periodic v 1) (a : ℝ) :
     maxNum v u = {t | t ∈ Ico a (a + 1) ∧ ⟪u, v t⟫ = 0 ∧ ⟪u, deriv v t⟫ < 0}.ncard := by
-  have hP : ∀ t, (⟪u, v (t + 1)⟫ = 0 ∧ ⟪u, deriv v (t + 1)⟫ < 0) ↔
-      (⟪u, v t⟫ = 0 ∧ ⟪u, deriv v t⟫ < 0) := fun t => by rw [hper t, periodic_deriv hper t]
-  have hfin : ∀ b, {t | t ∈ Ico b (b + 1) ∧ ⟪u, v t⟫ = 0 ∧ ⟪u, deriv v t⟫ < 0}.Finite := fun b =>
-    (finite_crit hv hu b (b + 1)).subset fun _ ht => ⟨⟨ht.1.1, ht.1.2.le⟩, ht.2.1⟩
-  have e : maxNum v u = {t | t ∈ Ico (0 : ℝ) (0 + 1) ∧ ⟪u, v t⟫ = 0 ∧ ⟪u, deriv v t⟫ < 0}.ncard := by
-    rw [maxNum, maxSet, zero_add]
-  rw [e]
-  exact le_antisymm (ncard_period_le hP 0 a (hfin a)) (ncard_period_le hP a 0 (hfin 0))
+  have hP : Function.Periodic (fun t => ⟪u, v t⟫ = 0 ∧ ⟪u, deriv v t⟫ < 0) 1 := fun t => by
+    simp only [hper t, periodic_deriv hper t]
+  rw [← hP.ncard_Ico one_pos 0 a, maxNum, maxSet, zero_add]
 
 lemma continuous_height (hv : ContDiff ℝ 1 v) (u : V) : Continuous fun s => ⟪u, v s⟫ :=
   continuous_const.inner hv.continuous
@@ -149,7 +115,7 @@ theorem critNum_le (hv : ContDiff ℝ 1 v) (hper : Function.Periodic v 1) (hu : 
     calc (critSet v u a).ncard ≤ (A ∪ B).ncard := Set.ncard_le_ncard hsub (hAfin.union hBfin)
       _ ≤ A.ncard + B.ncard := Set.ncard_union_le _ _
       _ ≤ 2 * maxNum v u := by
-        have e : maxNum v u = B.ncard := maxNum_eq hv hper hu a
+        have e : maxNum v u = B.ncard := maxNum_eq hper a
         rw [e]; omega
   · push_neg at hneg
     have hno : ∀ t, ⟪u, v t⟫ ≠ 0 := by
