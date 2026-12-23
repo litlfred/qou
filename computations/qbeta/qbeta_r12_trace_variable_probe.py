@@ -117,9 +117,9 @@ def main() -> int:
     rational_root = any(Cpoly.eval(r) == 0
                         for r in (1, -1, 2, -2))
     disc = sp.discriminant(Cpoly, y)
-    roots = sp.nroots(Cpoly.as_expr())
-    n_real = sum(1 for r in roots if abs(sp.im(r)) < 1e-30)
-    real_y0 = [complex(r).real for r in roots if abs(sp.im(r)) < 1e-30]
+    real_roots = sp.real_roots(Cpoly)
+    n_real = len(real_roots)
+    real_y0 = [str(r.evalf(50)) for r in real_roots]
     print(f"  C(y): degree {cubic_deg}, rational root: {rational_root}, "
           f"discriminant {disc}, real roots {n_real} (y₀≈{real_y0})")
 
@@ -132,7 +132,7 @@ def main() -> int:
     w.add_parameter("trace_variable", "y = q^2 + q^-2 = 2*cosh(2*lambda)")
     w.add_data("C_of_y", str(Cy))
     w.add_data("C_discriminant", str(disc))
-    w.add_data("C_real_roots", [float(v) for v in real_y0])
+    w.add_data("C_real_roots", real_y0)
     w.add_data("verdict",
                "R_12 is NOT cyclotomic (Phi_4 refutation stands) but reduces "
                "exactly to a degree-3 polynomial C(y)=y^3-4y^2+3y-2 in the "
@@ -141,20 +141,20 @@ def main() -> int:
                "The odd carrier's non-cyclotomic content lives in Q[y], deg 3.")
     w.add_assertion(
         name="R12_even_palindromic",
-        computed=0.0 if (is_even and is_palindrome) else 1.0,
-        expected=0.0, tolerance=0.0,
+        computed=0 if (is_even and is_palindrome) else 1,
+        expected=0, tolerance=0,
         unit="bool (0 = R12 even in q AND palindromic)",
         source="direct coefficient check.")
     w.add_assertion(
         name="R12_reduces_to_cubic_in_y",
-        computed=0.0 if (reduction_exact and cubic_deg == 3) else 1.0,
-        expected=0.0, tolerance=0.0,
+        computed=0 if (reduction_exact and cubic_deg == 3) else 1,
+        expected=0, tolerance=0,
         unit="bool (0 = C(q^2+q^-2)*q^6 == R12 exactly, deg C = 3)",
         source="exact power-sum → Chebyshev reduction in y = q^2+q^-2.")
     w.add_assertion(
         name="C_irreducible_over_Q",
-        computed=0.0 if not rational_root else 1.0,
-        expected=0.0, tolerance=0.0,
+        computed=0 if not rational_root else 1,
+        expected=0, tolerance=0,
         unit="bool (0 = no rational root ⇒ irreducible cubic over Q)",
         source="rational root test on C(y).")
     w.set_audit_only("docs/audits/2026-07-04-zeta4-fibre-cyclotomic-refutation.md")

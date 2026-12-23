@@ -160,28 +160,31 @@ def main():
     print()
     print(f"  {'candidate':45s} {'value':>14s} {'ratio':>10s} {'log10|ratio−1|':>16s}")
     results = {}
+    ratios = {}
     for name, val in candidates.items():
         ratio = val / TARGET
         from mpmath import log10
-        log_dev = log10(abs(ratio - 1)) if abs(ratio - 1) > 1e-50 else mpf(-50)
+        log_dev = log10(abs(ratio - 1)) if abs(ratio - 1) > mpf("1e-50") else mpf(-50)
+        ratios[name] = ratio
         results[name] = {
             "value": mp.nstr(val, 14),
-            "ratio_to_target": float(ratio),
-            "log10_abs_dev": float(log_dev),
+            "ratio_to_target": mp.nstr(ratio, 30),
+            "log10_abs_dev": mp.nstr(log_dev, 30),
         }
         print(f"  {name:45s} {float(val):>14.6e} {float(ratio):>10.4f} {float(log_dev):>16.3f}")
 
     # ─── Honest read ────────────────────────────────────────────────────
-    best = min(results, key=lambda k: abs(results[k]["ratio_to_target"] - 1))
-    best_ratio = results[best]["ratio_to_target"]
+    best = min(ratios, key=lambda k: abs(ratios[k] - 1))
+    best_ratio = ratios[best]
+    best_dev_pct = (best_ratio - 1) * 100
     print()
     print(f"Best candidate: {best}")
-    print(f"  ratio = {best_ratio:.6f}  (1 ⇒ exact match)")
-    print(f"  deviation = {(best_ratio - 1) * 100:+.2f}%")
+    print(f"  ratio = {float(best_ratio):.6f}  (1 ⇒ exact match)")
+    print(f"  deviation = {float(best_dev_pct):+.2f}%")
     print()
-    if abs(best_ratio - 1) < 0.001:
+    if abs(best_ratio - 1) < mpf("0.001"):
         print("✓ DERIVED: best candidate matches within 0.1%. Pin this form.")
-    elif abs(best_ratio - 1) < 0.05:
+    elif abs(best_ratio - 1) < mpf("0.05"):
         print("~ NEAR-MATCH: best candidate within 5%. Investigate q-corrections.")
     else:
         print("✗ REFUTED so far: no candidate within 5%. The derived form is OPEN.")
@@ -208,10 +211,10 @@ def main():
     wb.add_data("candidates_vs_target", results)
     wb.add_data("best", {
         "candidate": best,
-        "ratio": float(best_ratio),
-        "deviation_percent": float((best_ratio - 1) * 100),
-        "verdict": ("DERIVED" if abs(best_ratio - 1) < 0.001
-                    else "NEAR-MATCH" if abs(best_ratio - 1) < 0.05
+        "ratio": mp.nstr(best_ratio, 30),
+        "deviation_percent": mp.nstr(best_dev_pct, 30),
+        "verdict": ("DERIVED" if abs(best_ratio - 1) < mpf("0.001")
+                    else "NEAR-MATCH" if abs(best_ratio - 1) < mpf("0.05")
                     else "REFUTED"),
     })
     wb.add_assertion(
