@@ -122,8 +122,14 @@
    "block_iri": "library/1-s2-0-0097316595900136-main/blocks/thm-sec-000-03",
    "claim_id": "1-s2-0-0097316595900136-main#theorem:3.5",
    "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BrokenRimTableaux.lean:eq_sum_tableaux",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BrokenRimTableaux.lean:prod_power_eq_sum",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BrokenRimTableaux.lean:linearIndependent_ratSchur"
+   ],
+   "needs_lean_proof": true,
+   "lean_note": "Proved here over every commutative ring: the product of the functions p_k for a sequence of integers is the sum over broken rim hook tableaux, the rational Schur functions are linearly independent, and so every family of coefficients that satisfies the Frobenius formula (2.6) is given by the tableaux (eq_sum_tableaux). Missing: the formula (2.6) for the irreducible characters of H^r_{m,n}(q), which the source takes from its reference [Ha].",
+   "lean_updated": "2026-12-23 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "remark",
