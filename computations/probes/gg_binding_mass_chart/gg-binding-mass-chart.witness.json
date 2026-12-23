@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:48:38.097359+00:00",
-  "commitSha": "62020a2a904abd345d55c91a6246e858908ab141",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:34:27.191163+00:00",
+  "commitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
   "assertions": [
     {
       "name": "2H_R_at_q1_is_1",
@@ -97,11 +97,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 54,
   "computation": "gg-binding-mass-chart",
   "scriptFile": "gg_binding_mass_chart_probe.py",
-  "scriptHash": "b14b02031bdf",
-  "scriptCommitSha": "2679dcaf4cc78c8f5b253cf52ba741fae42550e5",
+  "scriptHash": "3eedf3800cc5",
+  "scriptCommitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -109,8 +109,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

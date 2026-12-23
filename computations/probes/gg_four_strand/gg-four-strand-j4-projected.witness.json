@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T02:43:18.067018+00:00",
-  "commitSha": "a54f10137f1f634267f007fd9a7b6d94f57e02ee",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T00:34:30.627475+00:00",
+  "commitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
   "assertions": [
     {
       "name": "T1_trace_matches_chi31",
@@ -13,27 +13,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 25,
   "computation": "gg-four-strand-j4-projected",
   "scriptFile": "gg_four_strand_j4_projected_probe.py",
-  "scriptHash": "4e9829808856",
-  "scriptCommitSha": "a54f10137f1f634267f007fd9a7b6d94f57e02ee",
+  "scriptHash": "22a244131f13",
+  "scriptCommitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
   "precisionMetadata": {
     "compute_dps": 40,
-    "output_dps": 60,
-    "guard_digits": -20,
-    "truncation_bound": "1e-60"
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -42,6 +41,7 @@
     "reproduce": "python3 -u computations/probes/gg_four_strand/gg_four_strand_j4_projected_probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "via h2_gg_atom (base.Q, proton pin)",
   "description": "PROBE (beans qou-a1hh/qou-wkcd, hypothesis): J4-projected reading 3 on m=6 passing gg words containing a site-1 vertex, in the explicit (3,1) rep of PR #7957. Pre-registered (amendment 2).",
   "weight_family": "markov_y_lambda_convention_D",
@@ -3680,6 +3680,5 @@
       "chi31": "2.97677705669",
       "projected_pass": true
     }
-  },
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  }
 }

@@ -41,5 +41,9 @@
       "name": "phi_123 != 0 at q0 under both t readings (three-party entanglement detected)",
       "pass": true
     }
-  ]
+  ],
+  "engine": "python",
+  "computedAt": "2026-12-23T00:34:28.908534+00:00",
+  "scriptHash": "284c671bb5f5",
+  "commitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada"
 }

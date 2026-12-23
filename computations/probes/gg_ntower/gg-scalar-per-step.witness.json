@@ -179,13 +179,13 @@
    "reading_3_is_magnitude_blind": "Measured three independent ways: admissible at every c = 1..8 here while tr_M grows without bound; 10 of 12 configurations admissible across a 7.6x magnitude range in the sibling pair-creation construction; and the composed tower 'rejects nothing and admits everything H_3 rejected'."
   }
  },
- "wall_seconds": 1,
- "scriptHash": "536e95a690d4",
- "scriptCommitSha": "8568225553bb6bdd5309c1781c32020f7271143b",
- "commitSha": "6a67f93efe28be77d2d22a980d44af3da324f130",
+ "wall_seconds": 3,
+ "scriptHash": "5e62e99eb654",
+ "scriptCommitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
+ "commitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
  "engine": "mpmath",
- "computedAt": "2026-11-28T11:23:56.393633+00:00",
+ "computedAt": "2026-12-23T00:34:32.039128+00:00",
  "durationMs": 0,
- "engineVersion": "mpmath 1.4.1",
+ "engineVersion": "mpmath 1.3.0",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
