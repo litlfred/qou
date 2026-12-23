@@ -14,14 +14,15 @@ open Finset PadicInt Filter Topology fwdDiff DworkExp
 namespace MoritaGamma
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- The difference of the two series at level `k`. -/
-noncomputable def tele (p : ℕ) [Fact p.Prime] (a k : ℕ) (t : ℤ_[p]) : ℚ_[p] :=
-  p * ∑' j, teleTerm p a k (t + 1) j - ∑' j, teleTerm p a k t j
+/-- The difference `p·S(k, t+1) − S(k, t)` of two values of a function
+`S`; it is used with `S(k, x) = Σ_j teleTerm p a k x j`. -/
+noncomputable def tele (p : ℕ) [Fact p.Prime] (S : ℕ → ℤ_[p] → ℚ_[p]) (k : ℕ) (t : ℤ_[p]) : ℚ_[p] :=
+  p * S k (t + 1) - S k t
 
 /-- One step of the telescoping. -/
 theorem tele_succ (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) (k : ℕ) {t : ℤ_[p]}
     (ht : ((p - 1 : ℕ) : ℤ_[p]) * t = a) :
-    tele p a k t + (p : ℚ_[p]) ^ k * rising k t * (dworkCoeff p (a + p * k) : ℚ) = tele p a (k + 1) t := by
+    tele p (fun k x => ∑' j, teleTerm p a k x j) k t + (p : ℚ_[p]) ^ k * rising k t * (dworkCoeff p (a + p * k) : ℚ) = tele p (fun k x => ∑' j, teleTerm p a k x j) (k + 1) t := by
   have h1 := summable_teleTerm hp2 ha k (t + 1)
   have h2 := summable_teleTerm hp2 ha k t
   have h3 := summable_teleTerm hp2 ha (k + 1) (t + 1)
@@ -29,7 +30,8 @@ theorem tele_succ (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) (k : ℕ) {t : ℤ_[p]}
   have h5 := (summable_nat_add_iff 1).mpr h2
   have h0 : teleTerm p a k t 0 = (p : ℚ_[p]) ^ k * rising k t * (dworkCoeff p (a + p * k) : ℚ) := by
     simp [teleTerm]
-  rw [tele, tele, h2.tsum_eq_zero_add, h0, ← tsum_mul_left, ← tsum_mul_left]
+  dsimp only [tele]
+  rw [h2.tsum_eq_zero_add, h0, ← tsum_mul_left, ← tsum_mul_left]
   have ht' : ((p : ℚ_[p]) - 1) * t = a := by
     have := congrArg ((↑) : ℤ_[p] → ℚ_[p]) ht
     rw [Nat.cast_sub hp.out.one_lt.le] at this

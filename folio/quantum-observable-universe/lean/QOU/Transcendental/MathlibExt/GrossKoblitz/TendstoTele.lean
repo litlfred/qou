@@ -15,7 +15,7 @@ namespace MoritaGamma
 variable {p : ℕ} [hp : Fact p.Prime]
 
 theorem tendsto_tele (hp2 : p ≠ 2) {a : ℕ} (ha : a < p) (t : ℤ_[p]) :
-    Tendsto (fun e => tele p a (p ^ e) t) atTop (𝓝 0) := by
+    Tendsto (fun e => tele p (fun k x => ∑' j, teleTerm p a k x j) (p ^ e) t) atTop (𝓝 0) := by
   have h : ∀ x : ℤ_[p], Tendsto (fun e => ∑' j, teleTerm p a (p ^ e) x j) atTop (𝓝 0) := fun x => by
     rw [Metric.tendsto_atTop]
     intro ε hε
