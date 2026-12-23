@@ -1,8 +1,8 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.11",
-  "computedAt": "2026-12-22T16:36:48.693257+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T02:51:31.453528+00:00",
+  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "assertions": [
     {
       "name": "level7_gives_six_distinct_points_exceeding_degree",
@@ -17,13 +17,14 @@
   "durationMs": 0,
   "computation": "bwsc-level7-wrt-targets",
   "scriptFile": "computations/probes/bwsc_level7_wrt_targets.py",
-  "scriptHash": "fd1a04a10a4a",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "96de1dd92728",
+  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "precisionMetadata": {
-    "note": "float64 sampling of the value-map polynomials at 2cos(kπ/N)"
+    "compute_dps": 70,
+    "note": "arbitrary-precision mpmath evaluation of the value-map polynomials at 2cos(kπ/N)"
   },
   "environment": {
-    "python": "3.11"
+    "mpmath": "1.3.0"
   },
   "description": "The concrete bwsc targets for closing bwS0_eq_hecke via level 7: the value map d_q(λ)=[mark]_q evaluated at the six level-7 fibre roots 2cos(kπ/7). These are the numbers a colored WRT(Σ(2,3,7)) / Jones-at-ζ₇ computation must reproduce; 6 distinct points > degree 4 ⇒ agreement there pins the value map (eq_of_root_family_agreement, N=7). The #4365 Σ(2,3,5) slice (2 points) is bracketed as insufficient by two_roots_insufficient. Scope-(a); this probe does NOT perform the WRT computation; no fit; nothing wired.",
   "data": {
@@ -31,54 +32,54 @@
     "max_block_degree": 4,
     "level7_targets": {
       "(5)   [1]": {
-        "t_1=2cos(1pi/7)": 1.0,
-        "t_2=2cos(2pi/7)": 1.0,
-        "t_3=2cos(3pi/7)": 1.0,
-        "t_4=2cos(4pi/7)": 1.0,
-        "t_5=2cos(5pi/7)": 1.0,
-        "t_6=2cos(6pi/7)": 1.0
+        "t_1=2cos(1pi/7)": "1.0",
+        "t_2=2cos(2pi/7)": "1.0",
+        "t_3=2cos(3pi/7)": "1.0",
+        "t_4=2cos(4pi/7)": "1.0",
+        "t_5=2cos(5pi/7)": "1.0",
+        "t_6=2cos(6pi/7)": "1.0"
       },
       "(4,1) [4]": {
-        "t_1=2cos(1pi/7)": 2.2469796037,
-        "t_2=2cos(2pi/7)": -0.5549581321,
-        "t_3=2cos(3pi/7)": -0.8019377358,
-        "t_4=2cos(4pi/7)": 0.8019377358,
-        "t_5=2cos(5pi/7)": 0.5549581321,
-        "t_6=2cos(6pi/7)": -2.2469796037
+        "t_1=2cos(1pi/7)": "2.24697960371746706105000976801",
+        "t_2=2cos(2pi/7)": "-0.554958132087371191422194871006",
+        "t_3=2cos(3pi/7)": "-0.801937735804838252472204639015",
+        "t_4=2cos(4pi/7)": "0.801937735804838252472204639015",
+        "t_5=2cos(5pi/7)": "0.554958132087371191422194871006",
+        "t_6=2cos(6pi/7)": "-2.24697960371746706105000976801"
       },
       "(3,2) [5] (muon)": {
-        "t_1=2cos(1pi/7)": 1.8019377358,
-        "t_2=2cos(2pi/7)": -1.2469796037,
-        "t_3=2cos(3pi/7)": 0.4450418679,
-        "t_4=2cos(4pi/7)": 0.4450418679,
-        "t_5=2cos(5pi/7)": -1.2469796037,
-        "t_6=2cos(6pi/7)": 1.8019377358
+        "t_1=2cos(1pi/7)": "1.80193773580483825247220463901",
+        "t_2=2cos(2pi/7)": "-1.24697960371746706105000976801",
+        "t_3=2cos(3pi/7)": "0.445041867912628808577805128994",
+        "t_4=2cos(4pi/7)": "0.445041867912628808577805128994",
+        "t_5=2cos(5pi/7)": "-1.24697960371746706105000976801",
+        "t_6=2cos(6pi/7)": "1.80193773580483825247220463901"
       },
       "(3,1,1) [5]+1 (electron)": {
-        "t_1=2cos(1pi/7)": 2.8019377358,
-        "t_2=2cos(2pi/7)": -0.2469796037,
-        "t_3=2cos(3pi/7)": 1.4450418679,
-        "t_4=2cos(4pi/7)": 1.4450418679,
-        "t_5=2cos(5pi/7)": -0.2469796037,
-        "t_6=2cos(6pi/7)": 2.8019377358
+        "t_1=2cos(1pi/7)": "2.80193773580483825247220463901",
+        "t_2=2cos(2pi/7)": "-0.246979603717467061050009768008",
+        "t_3=2cos(3pi/7)": "1.44504186791262880857780512899",
+        "t_4=2cos(4pi/7)": "1.44504186791262880857780512899",
+        "t_5=2cos(5pi/7)": "-0.246979603717467061050009768008",
+        "t_6=2cos(6pi/7)": "2.80193773580483825247220463901"
       }
     },
     "sigma235_slice_for_reference": {
       "(5)   [1]": {
-        "t_1=2cos(1pi/5)": 1.0,
-        "t_2=2cos(2pi/5)": 1.0
+        "t_1=2cos(1pi/5)": "1.0",
+        "t_2=2cos(2pi/5)": "1.0"
       },
       "(4,1) [4]": {
-        "t_1=2cos(1pi/5)": 1.0,
-        "t_2=2cos(2pi/5)": -1.0
+        "t_1=2cos(1pi/5)": "1.0",
+        "t_2=2cos(2pi/5)": "-1.0"
       },
       "(3,2) [5] (muon)": {
-        "t_1=2cos(1pi/5)": 0.0,
-        "t_2=2cos(2pi/5)": -0.0
+        "t_1=2cos(1pi/5)": "0.0",
+        "t_2=2cos(2pi/5)": "-5.88619140123736303888092753908e-71"
       },
       "(3,1,1) [5]+1 (electron)": {
-        "t_1=2cos(1pi/5)": 1.0,
-        "t_2=2cos(2pi/5)": 1.0
+        "t_1=2cos(1pi/5)": "1.0",
+        "t_2=2cos(2pi/5)": "1.0"
       }
     }
   },

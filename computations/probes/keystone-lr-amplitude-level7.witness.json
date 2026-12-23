@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:23:47.641650+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T02:51:26.658535+00:00",
+  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "assertions": [
     {
       "name": "amplitude_character_reproduces_value_map_targets_level7",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 16,
   "computation": "keystone-lr-amplitude-level7",
   "scriptFile": "keystone_lr_amplitude_level7.py",
-  "scriptHash": "f28a2a6c5c1d",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "6e8e057a6d06",
+  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -67,34 +65,34 @@
         "lambda": "(5)",
         "targets": {
           "k=1 (t=+1.801938)": {
-            "d_char_sin_ratio": 1.0,
-            "d_poly_target": 1.0,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "1.0",
+            "d_poly_target": "1.0",
+            "abs_err": "0.0"
           },
           "k=2 (t=+1.246980)": {
-            "d_char_sin_ratio": 1.0,
-            "d_poly_target": 1.0,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "1.0",
+            "d_poly_target": "1.0",
+            "abs_err": "0.0"
           },
           "k=3 (t=+0.445042)": {
-            "d_char_sin_ratio": 1.0,
-            "d_poly_target": 1.0,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "1.0",
+            "d_poly_target": "1.0",
+            "abs_err": "0.0"
           },
           "k=4 (t=-0.445042)": {
-            "d_char_sin_ratio": 1.0,
-            "d_poly_target": 1.0,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "1.0",
+            "d_poly_target": "1.0",
+            "abs_err": "0.0"
           },
           "k=5 (t=-1.246980)": {
-            "d_char_sin_ratio": 1.0,
-            "d_poly_target": 1.0,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "1.0",
+            "d_poly_target": "1.0",
+            "abs_err": "0.0"
           },
           "k=6 (t=-1.801938)": {
-            "d_char_sin_ratio": 1.0,
-            "d_poly_target": 1.0,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "1.0",
+            "d_poly_target": "1.0",
+            "abs_err": "0.0"
           }
         }
       },
@@ -102,34 +100,34 @@
         "lambda": "(4,1)",
         "targets": {
           "k=1 (t=+1.801938)": {
-            "d_char_sin_ratio": 2.246979603717467,
-            "d_poly_target": 2.246979603717467,
-            "abs_err": 7.24454326306137e-71
+            "d_char_sin_ratio": "2.24697960371746706105000976801",
+            "d_poly_target": "2.24697960371746706105000976801",
+            "abs_err": "7.24454326306136989400729543271e-71"
           },
           "k=2 (t=+1.246980)": {
-            "d_char_sin_ratio": -0.5549581320873712,
-            "d_poly_target": -0.5549581320873712,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "-0.554958132087371191422194871006",
+            "d_poly_target": "-0.554958132087371191422194871006",
+            "abs_err": "0.0"
           },
           "k=3 (t=+0.445042)": {
-            "d_char_sin_ratio": -0.8019377358048383,
-            "d_poly_target": -0.8019377358048383,
-            "abs_err": 9.055679078826712e-72
+            "d_char_sin_ratio": "-0.801937735804838252472204639015",
+            "d_poly_target": "-0.801937735804838252472204639015",
+            "abs_err": "9.05567907882671236750911929089e-72"
           },
           "k=4 (t=-0.445042)": {
-            "d_char_sin_ratio": 0.8019377358048383,
-            "d_poly_target": 0.8019377358048383,
-            "abs_err": 9.055679078826712e-72
+            "d_char_sin_ratio": "0.801937735804838252472204639015",
+            "d_poly_target": "0.801937735804838252472204639015",
+            "abs_err": "9.05567907882671236750911929089e-72"
           },
           "k=5 (t=-1.246980)": {
-            "d_char_sin_ratio": 0.5549581320873712,
-            "d_poly_target": 0.5549581320873712,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "0.554958132087371191422194871006",
+            "d_poly_target": "0.554958132087371191422194871006",
+            "abs_err": "0.0"
           },
           "k=6 (t=-1.801938)": {
-            "d_char_sin_ratio": -2.246979603717467,
-            "d_poly_target": -2.246979603717467,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "-2.24697960371746706105000976801",
+            "d_poly_target": "-2.24697960371746706105000976801",
+            "abs_err": "0.0"
           }
         }
       },
@@ -137,34 +135,34 @@
         "lambda": "(3,2) muon",
         "targets": {
           "k=1 (t=+1.801938)": {
-            "d_char_sin_ratio": 1.8019377358048383,
-            "d_poly_target": 1.8019377358048383,
-            "abs_err": 1.8111358157653425e-71
+            "d_char_sin_ratio": "1.80193773580483825247220463901",
+            "d_poly_target": "1.80193773580483825247220463901",
+            "abs_err": "1.81113581576534247350182385818e-71"
           },
           "k=2 (t=+1.246980)": {
-            "d_char_sin_ratio": -1.246979603717467,
-            "d_poly_target": -1.246979603717467,
-            "abs_err": 3.622271631530685e-71
+            "d_char_sin_ratio": "-1.24697960371746706105000976801",
+            "d_poly_target": "-1.24697960371746706105000976801",
+            "abs_err": "3.62227163153068494700364771636e-71"
           },
           "k=3 (t=+0.445042)": {
-            "d_char_sin_ratio": 0.4450418679126288,
-            "d_poly_target": 0.4450418679126288,
-            "abs_err": 2.7167037236480137e-71
+            "d_char_sin_ratio": "0.445041867912628808577805128994",
+            "d_poly_target": "0.445041867912628808577805128994",
+            "abs_err": "2.71670372364801371025273578727e-71"
           },
           "k=4 (t=-0.445042)": {
-            "d_char_sin_ratio": 0.4450418679126288,
-            "d_poly_target": 0.4450418679126288,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "0.445041867912628808577805128994",
+            "d_poly_target": "0.445041867912628808577805128994",
+            "abs_err": "0.0"
           },
           "k=5 (t=-1.246980)": {
-            "d_char_sin_ratio": -1.246979603717467,
-            "d_poly_target": -1.246979603717467,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "-1.24697960371746706105000976801",
+            "d_poly_target": "-1.24697960371746706105000976801",
+            "abs_err": "0.0"
           },
           "k=6 (t=-1.801938)": {
-            "d_char_sin_ratio": 1.8019377358048383,
-            "d_poly_target": 1.8019377358048383,
-            "abs_err": 1.8111358157653425e-71
+            "d_char_sin_ratio": "1.80193773580483825247220463901",
+            "d_poly_target": "1.80193773580483825247220463901",
+            "abs_err": "1.81113581576534247350182385818e-71"
           }
         }
       },
@@ -172,43 +170,43 @@
         "lambda": "(3,1,1) electron",
         "targets": {
           "k=1 (t=+1.801938)": {
-            "d_char_sin_ratio": 2.801937735804838,
-            "d_poly_target": 2.801937735804838,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "2.80193773580483825247220463901",
+            "d_poly_target": "2.80193773580483825247220463901",
+            "abs_err": "0.0"
           },
           "k=2 (t=+1.246980)": {
-            "d_char_sin_ratio": -0.24697960371746705,
-            "d_poly_target": -0.24697960371746705,
-            "abs_err": 3.622271631530685e-71
+            "d_char_sin_ratio": "-0.246979603717467061050009768008",
+            "d_poly_target": "-0.246979603717467061050009768008",
+            "abs_err": "3.62227163153068494700364771636e-71"
           },
           "k=3 (t=+0.445042)": {
-            "d_char_sin_ratio": 1.445041867912629,
-            "d_poly_target": 1.445041867912629,
-            "abs_err": 1.8111358157653425e-71
+            "d_char_sin_ratio": "1.44504186791262880857780512899",
+            "d_poly_target": "1.44504186791262880857780512899",
+            "abs_err": "1.81113581576534247350182385818e-71"
           },
           "k=4 (t=-0.445042)": {
-            "d_char_sin_ratio": 1.445041867912629,
-            "d_poly_target": 1.445041867912629,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "1.44504186791262880857780512899",
+            "d_poly_target": "1.44504186791262880857780512899",
+            "abs_err": "0.0"
           },
           "k=5 (t=-1.246980)": {
-            "d_char_sin_ratio": -0.24697960371746705,
-            "d_poly_target": -0.24697960371746705,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "-0.246979603717467061050009768008",
+            "d_poly_target": "-0.246979603717467061050009768008",
+            "abs_err": "0.0"
           },
           "k=6 (t=-1.801938)": {
-            "d_char_sin_ratio": 2.801937735804838,
-            "d_poly_target": 2.801937735804838,
-            "abs_err": 0.0
+            "d_char_sin_ratio": "2.80193773580483825247220463901",
+            "d_poly_target": "2.80193773580483825247220463901",
+            "abs_err": "0.0"
           }
         }
       }
     ],
-    "max_char_vs_poly_err": 7.24454326306137e-71,
+    "max_char_vs_poly_err": "7.24454326306136989400729543271e-71",
     "amplitude_identity_checks": 36,
-    "max_amplitude_identity_err": 2.897817305224548e-70,
-    "level5_anchor_first_err": 4.527839539413356e-72,
-    "level5_anchor_second_err": 0.0,
+    "max_amplitude_identity_err": "2.89781730522454795760291817308e-70",
+    "level5_anchor_first_err": "4.52783953941335618375455964544e-72",
+    "level5_anchor_second_err": "0.0",
     "verdict": "PASS (scope-(a) corroboration). The level-7 LR amplitude character reproduces the value-map targets at all six level-7 roots and the #4365 amplitude identity extends to N=7, so bwS0=d_zeta/D is corroborated at the finite slice that pins the n=5 value map. Does NOT close bwsc: by the Verlinde S_{0lambda}=d/D structural identity the row equals d/D at every root once the BW-localization=Hecke-MTC identification (bwse) is granted; the per-level agreement corroborates that single owner-gated identification. The genuine wall is bwse (RT=WRT), not a number-crunch."
   }
 }

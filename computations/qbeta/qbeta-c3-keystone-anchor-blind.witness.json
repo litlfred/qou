@@ -3,12 +3,12 @@
   "description": "Re-scope: c_3 = -Vol(4_1)+u-(10/3)u^2 is a muon-anchor near-match (0.07% muon / 2.3% proton), anchor-blind vs a 2.4%-swinging c_3; fails the section-8 cross-anchor guard. Structural pieces (-Vol(4_1), 10/3 writhe ratio) kept; the 'exact/PROVEN' tier is corrected.",
   "auditOnly": true,
   "tier": "measurement-exact (high-precision anchor comparison; measures an existing fit)",
-  "computedAt": "2026-12-22T16:46:16.653570+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2026-12-23T02:51:17.914279+00:00",
+  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "engine": "mpmath+sympy",
-  "engineVersion": "1.4.1",
+  "engineVersion": "1.3.0",
   "scriptFile": "qbeta_c3_keystone_anchor_blind_probe.py",
-  "scriptHash": "813a2dc7ab07",
+  "scriptHash": "0e0d06afd963",
   "assertions": [
     {
       "name": "writhe_ratio_10_3_is_exact_identity",
@@ -47,9 +47,9 @@
     "claim_muon": "-2.02160778752",
     "c3_proton": "-1.76045485833",
     "c3_muon": "-1.71097277973",
-    "miss_proton_pct": 14.83440087364828,
-    "miss_muon_pct": 18.155461703714128,
-    "c3_swing_pct": 2.892043589860117,
+    "miss_proton_pct": "14.8344008736482787213746558179",
+    "miss_muon_pct": "18.1554617037141259451390199445",
+    "c3_swing_pct": "2.89204358986011700680154491815",
     "Vol_4_1": "2.02988321282",
     "verdict": "RE-SCOPE (scope-(a)): c_3 = -Vol(4_1) + u - (10/3)u^2 is a MUON-anchor near-match (muon 18.155%, proton 14.834%), NOT an exact derivation of c_3. The formula is anchor-blind (~-2.021608 at both anchors) while the actual c_3 SWINGS 2.89% (proton -1.760455 vs muon -1.710973). It fails the registry section-8 cross-anchor guard (2.3% > 1%) and contradicts the live registry section 3 (c_3 EMPIRICAL, REFUTED as real-q). Structural pieces are REAL and kept: -Vol(4_1) is the solved bar-even part (#3474/#3487); 10/3 = lim [10]_q/[3]_q is an exact writhe-ratio identity. What is over-claimed is the TIER: the anchor-swinging part (CAL-2 S-leak) is Subgoal-2, not captured by an anchor-blind real formula. Corrects docs/audits/2026-07-08-qbeta-keystone-derivation.md ('PROVEN/exact theorem'). No c_k wired; nothing changed in production."
   },
@@ -59,7 +59,7 @@
     "c3_not_exact_verdict": "docs/audits/2026-07-06-c3-not-exact-cross-anchor-verdict.md",
     "even_part_solved": "docs/audits/2026-07-07-parity-chirality-dictionary-closed.md (#3487); #3474"
   },
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
