@@ -303,7 +303,7 @@
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
 \author{Philip Foth, Frederick Leitner}
-\date{2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/47959c8311793459bc106a3e062f5eb646dc5a33}{\texttt{47959c831}})}
+\date{2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/a5a7e02eb9dce8ad5730cd6736ecc26c3b9d4c9a}{\texttt{a5a7e02eb}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -322,7 +322,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
 {\large Philip Foth, Frederick Leitner}\\[0.4em]
-{\large 2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/47959c8311793459bc106a3e062f5eb646dc5a33}{\texttt{47959c831}})}
+{\large 2026-12-23 (commit \href{https://github.com/litlfred/qou/commit/a5a7e02eb9dce8ad5730cd6736ecc26c3b9d4c9a}{\texttt{a5a7e02eb}})}
 \end{center}
 
 \vspace{0.8em}
@@ -396,7 +396,7 @@ Here all the matrices are uniquely determined: the matrix $D=\mathrm{diag}(d_1,\
 
 \textbf{Corrected sentence (this edition, erratum E2.1).} This decomposition allows us to define the Dieudonné determinant \cite{dieudonne1943} as the residue of $\mathrm{sgn}(w)\cdot\prod d_i$ in $\mathbb{H}^*/[\mathbb{H}^*,\mathbb{H}^*]\cong\allowbreak{}\mathbb{R}_+\allowbreak{}$.
 
-The existence and uniqueness of the normal form are cited, not proved, in the paper. In Lean both are proved. Existence (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}bruhat\_\allowbreak{}normal\_\allowbreak{}form\_\allowbreak{}exists}) is by row elimination from the bottom row, using only row operations that add a lower row to a higher one, so the left factor is unitriangular. Uniqueness (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}bruhat\_\allowbreak{}normal\_\allowbreak{}form\_\allowbreak{}unique}) is by downward induction on the rows: two such forms agree row by row, because a combination of lower rows cannot cancel the entry in the pivot column of the lowest row involved, and the leading column of a row recovers $w$, $D$ and $V$.
+The existence and uniqueness of the normal form are cited, not proved, in the paper. In Lean both are proved. Existence (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}bruhat\_\allowbreak{}normal\_\allowbreak{}form\_\allowbreak{}exists}) is by row elimination from the bottom row, using only row operations that add a lower row to a higher one, so the left factor is unitriangular. Uniqueness (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}bruhat\_\allowbreak{}normal\_\allowbreak{}form\_\allowbreak{}unique}) is by downward induction on the rows: two such forms agree row by row, because a combination of lower rows cannot cancel the entry in the pivot column of the lowest row involved, and the leading column of a row recovers $w$, $D$ and $V$. The uniqueness holds over every non-zero ring. The existence needs a division ring: if the matrix with rows $(1,0)$ and $(a,1)$ has a normal form, then $a$ is $0$ or a unit (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}is\allowbreak{}Unit\_\allowbreak{}of\_\allowbreak{}bruhat\_\allowbreak{}exists}).
 
 \phantomsection\label{fl-bruhat-decomposition}
 Moreover, by means of the strict Bruhat normal form, we obtain the Bruhat decomposition:
@@ -624,14 +624,16 @@ If $\xi$ is a non-degenerate vector field on $M$, then $\xi$ induces a surjectio
   \label{prop:fl-rank-corrected}
   \blockannot[compiled]{prop:fl-rank-corrected}{FothLeitner2003.RankClassification.lemma_3_6_corrected}{fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected.md}
   \uses{rank-of-quatrisson}
-\textbf{Lemma 3.6, corrected (this edition, erratum E3.1).} \emph{Let $V$ be a finite-dimensional vector space over a field $K$, let $\xi\in\bigwedge^4V$ be nonzero, and let $r$ be the rank of $\xi$, the dimension of the image $W$ of contraction $\bigwedge^3V^*\to V$. Then $W$ is the smallest subspace $U$ of $V$ with $\xi\in\bigwedge^4U$, and}
+\textbf{Lemma 3.6, corrected (this edition, erratum E3.1).} \emph{Let $K$ be an integral domain, for instance a field, let $V$ be a projective $K$-module, for instance a vector space, and let $\xi\in\bigwedge^4V$ be nonzero. Let $W$ be the image of contraction $\bigwedge^3V^*\to V$, and let the rank $r$ of $\xi$ be the rank of $W$. Then $W$ lies in every submodule $U$ of $V$ with $\xi\in\bigwedge^4U$, a nonzero multiple of $\xi$ lies in $\bigwedge^4W$, and}
 
 \begin{enumerate}
-  \item \emph{$r=4$ if and only if $\xi$ is decomposable, $\xi=\allowbreak{}v_1\wedge v_2\wedge v_3\wedge v_4$;}
+  \item \emph{$r=4$ if and only if some nonzero multiple of $\xi$ is decomposable, $a\,\xi=\allowbreak{}v_1\wedge v_2\wedge v_3\wedge v_4$ with $a\in K$, $a\ne0$;}
   \item \emph{otherwise $r\ge 6$.}
 \end{enumerate}
 
-\emph{In particular $r$ is never $1$, $2$, $3$ or $5$.}
+\emph{In particular $r$ is never $1$, $2$, $3$ or $5$. If $K$ is a field, the multiples can be dropped: $W$ is the smallest subspace $U$ with $\xi\in\bigwedge^4U$, and $r=4$ if and only if $\xi$ is decomposable.}
+
+Over a ring the multiples are needed. For $\xi=\allowbreak{}2\,e_0\wedge e_1\wedge e_2\wedge e_3$ on $\mathbb{Z}^4$ the image is $W=2\mathbb{Z}^4$, and $\bigwedge^4W$ is generated by $16\,e_0\wedge e_1\wedge e_2\wedge e_3$. So is the assumption that $K$ has no zero divisors: over $k[\varepsilon]$ with $\varepsilon^2=0$ the 4-vector $\varepsilon\,e_0\wedge e_1\wedge e_2\wedge e_3$ is not zero, and its image $W=\varepsilon K^4$ has rank $0$.
 
 Applied at each point of a quatrisson manifold $(M,\xi)$, this says that the rank of $\xi$ at $x$ is $0$, $4$ or at least $6$, and that it is $4$ exactly where $\xi_x$ is nonzero and decomposable. \hyperref[prop:fl-rank-examples]{Proposition} shows that the ranks $4$, $6$ and $7$ all occur, so nothing finer, such as divisibility by $4$ or parity, holds in general.
 \end{proposition}
@@ -640,7 +642,7 @@ Applied at each point of a quatrisson manifold $(M,\xi)$, this says that the ran
   \label{prf:fl-rank-corrected}
   \blockannot[drafted]{prf:fl-rank-corrected}{}{fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected-proof.md}
   \uses{prop:fl-rank-corrected, rank-of-quatrisson}
-Everything rests on one identity. If $a\in V$ and $d\in V^*$ satisfy $d(a)=1$, then for every multivector $x$
+We first take $K$ to be a field and $V$ of finite dimension, and reduce the general case to this one at the end. Everything rests on one identity. If $a\in V$ and $d\in V^*$ satisfy $d(a)=1$, then for every multivector $x$
 $x=\allowbreak{}a\wedge(d\lrcorner x)+\allowbreak{}d\lrcorner(a\wedge x),$
 because contraction by $d$ is an antiderivation with $d\lrcorner a=1$. The first term is the part of $x$ that contains the direction $a$, the second the part that does not. So contractions alone can detect which directions a multivector uses, and no basis of $\bigwedge^4V$ is needed.
 
@@ -656,14 +658,16 @@ because contraction by $d$ is an antiderivation with $d\lrcorner a=1$. The first
 
 \emph{Rank $5$ does not occur.} Suppose $r=5$, with basis $w_1,\dots,w_5$ of $W$. For $w\in W$, $w\wedge\xi$ is a sum of products of five vectors of $W$, hence a multiple of $w_1\wedge\dots\wedge w_5$. So the linear map $w\mapsto w\wedge\xi$ on $W$ has rank at most $1$, and its kernel contains independent $u_1,\dots,u_4$. Take covectors $f_i$ with $f_i(u_j)=\delta_{ij}$. Since $u_1\wedge\xi=0$, the identity gives $\xi=u_1\wedge(f_1\lrcorner\xi)$. Contraction by $f_1$ keeps $u_j\wedge(\cdot)=0$ for $j\ne1$, because $f_1(u_j)=0$, so the same step applies to $f_1\lrcorner\xi$ with $u_2$, and so on. After four steps $\xi=\allowbreak{}u_1\wedge u_2\wedge u_3\wedge u_4\wedge s$, where $s=\allowbreak{}f_4\lrcorner f_3\lrcorner f_2\lrcorner f_1\lrcorner\xi$ is a scalar. So $\xi$ is decomposable, and the previous step gives $r=4$, a contradiction.
 
-So for $\xi\ne0$ the rank is at least $4$, equals $4$ exactly when $\xi$ is decomposable, and is never $5$; otherwise it is at least $6$. $\square$
+So for $\xi\ne0$ the rank is at least $4$, equals $4$ exactly when $\xi$ is decomposable, and is never $5$; otherwise it is at least $6$.
+
+\emph{Integral domains.} Let $K$ be an integral domain with field of fractions $F$. The 4-vector $\xi$ involves finitely many vectors, and $V$ is a direct summand of a free module, so $\xi$ lies in a finite free direct summand of such a free module. Linear forms extend from a direct summand, so passing to it changes neither $W$ nor the question of decomposability, and we may take $V=K^m$. Now $\bigwedge K^m\subset\bigwedge F^m$, and contraction commutes with this inclusion. The coordinate forms span the dual on both sides, so the image over $F$ is the $F$-span of $W$, and the ranks agree. By the field case $\xi\in\bigwedge^4(FW)$, and clearing denominators puts a nonzero multiple of $\xi$ in $\bigwedge^4W$. In the same way $\xi$ is decomposable over $F$ exactly when a nonzero multiple of it is decomposable over $K$. Finally, if $\xi$ is a sum of products of vectors of a submodule $U$, every contraction of $\xi$ is a combination of these vectors, so $W\subseteq U$. $\square$
 \end{proof}
 
 \begin{proposition}[{Ranks 4, 6 and 7 occur}]
   \label{prop:fl-rank-examples}
   \blockannot[compiled]{prop:fl-rank-examples}{FothLeitner2003.RankCorrected.ranks_four_six_seven_occur}{fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-examples.md}
   \uses{rank-of-quatrisson, prop:fl-rank-corrected, rem:rank-divisible-by-four-withdrawn}
-\emph{Let $K$ be a field and $e_0,\dots,e_7$ the standard basis of $K^8$. The 4-vectors $e_{0123}$, $e_{0123}+e_{2345}$ and $e_{0123}+e_{3456}$ have ranks $4$, $6$ and $7$ respectively.}
+\emph{Let $K$ be a non-zero commutative ring, for instance a field, and $e_0,\dots,e_7$ the standard basis of $K^8$. The 4-vectors $e_{0123}$, $e_{0123}+e_{2345}$ and $e_{0123}+e_{3456}$ have ranks $4$, $6$ and $7$ respectively.}
 
 So the rank of a 4-vector is neither always divisible by $4$ nor always even. Each of the three, as a constant 4-vector field on $\mathbb{R}^8$, is quatrisson, since its coefficients are constant; the \hyperref[prop:fl-rank-corrected]{corrected Lemma 3.6} says which ranks are possible at all, and these examples show that no finer condition holds.
 \end{proposition}
@@ -674,11 +678,11 @@ So the rank of a 4-vector is neither always divisible by $4$ nor always even. Ea
   \uses{prop:fl-rank-examples, prop:fl-rank-corrected, rank-of-quatrisson}
 In each case the rank is found by exhibiting a subspace that holds every contraction and is spanned by contractions. Write $e^i$ for the dual basis and $e^{ijk}$ for contraction by $e^i$, $e^j$, $e^k$. Contracting a basis 4-vector $e_{abcd}$ by $e^{ijk}$ gives $0$ unless $\{i,j,k\}\subset\{a,b,c,d\}$, and then $\pm$ the remaining basis vector.
 
-\emph{Rank $4$.} Every contraction of $e_{0123}$ lies in $\langle e_0,\dots,e_3\rangle$, and $e^{123}$, $e^{023}$, $e^{013}$, $e^{012}$ give $\pm e_0,\dots,\pm e_3$. So the image is that 4-dimensional span.
+\emph{Rank $4$.} Every contraction of $e_{0123}$ lies in $\langle e_0,\dots,e_3\rangle$, and $e^{123}$, $e^{023}$, $e^{013}$, $e^{012}$ give $\pm e_0,\dots,\pm e_3$. So the image is that span, which is free of rank $4$.
 
 \emph{Rank $6$.} This is the counterexample of \hyperref[rem:rank-divisible-by-four-withdrawn]{erratum E3.1}: every contraction of $e_{0123}+e_{2345}$ lies in $\langle e_0,\dots,e_5\rangle$, and each of $e_0,\dots,e_5$ is reached up to sign.
 
-\emph{Rank $7$.} Every contraction of $e_{0123}+e_{3456}$ lies in $\langle e_0,\dots,e_6\rangle$. The covectors $e^{123}$, $e^{023}$, $e^{013}$, $e^{012}$ meet only the first term and give $\pm e_0,\dots,\pm e_3$; the covectors $e^{356}$, $e^{346}$, $e^{345}$ meet only the second and give $\pm e_4$, $\pm e_5$, $\pm e_6$. So the image is 7-dimensional.
+\emph{Rank $7$.} Every contraction of $e_{0123}+e_{3456}$ lies in $\langle e_0,\dots,e_6\rangle$. The covectors $e^{123}$, $e^{023}$, $e^{013}$, $e^{012}$ meet only the first term and give $\pm e_0,\dots,\pm e_3$; the covectors $e^{356}$, $e^{346}$, $e^{345}$ meet only the second and give $\pm e_4$, $\pm e_5$, $\pm e_6$. So the image is free of rank $7$. All coefficients are $0$ or $\pm1$, so this holds over every commutative ring.
 
 The Lean proof follows the same pattern: one lemma reduces the rank to these two facts, containment and reaching each basis vector, and each case is a finite computation. $\square$
 \end{proof}
@@ -835,7 +839,7 @@ Write $v=\rho w$ with $\vert w\vert =1$, and $u=wy$. Then $\bar vu\bar v+\allowb
 
 At the South pole $v=0$ it is $-2$. Dividing by this value gives $\aleph/\chi=\allowbreak{}\frac{1+3\rho^{4}}{(1+\rho^{2})^{3}}$, as in Proposition 4.2. $\square$
 
-Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}2} proves this for every $v\in\mathbb{H}$, and \texttt{aleph\allowbreak{}R\_\allowbreak{}kv} gives the coefficient. The formula for $\chi$ in the coordinates $\rho,\theta_1,\theta_2,\theta_3$ is not in Lean.
+Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}2} proves this for every $v\in\mathbb{H}$, and over any commutative ring $K$ in place of $\mathbb{R}$, for $v$ in the quaternions over $K$ with $r\in K$ such that $r^2(1+\vert v\vert ^2)=1$; and \texttt{aleph\allowbreak{}R\_\allowbreak{}kv} gives the coefficient. The formula for $\chi$ in the coordinates $\rho,\theta_1,\theta_2,\theta_3$ is not in Lean.
 
 \phantomsection\label{fl-hp1-rank}
 One can easily see that $\aleph$ has rank four everywhere except for at the North pole, where it vanishes. Thus the two cells are characterized by the rank of $\aleph$.
@@ -1155,7 +1159,7 @@ On $S$ the length is constant, because the rank is $4\,\mathrm{len}$. Hence each
 
 Constant rank cannot be left out: in $F_2=\mathbb{HP}^1$ take the coordinate $h\in\mathbb{H}$ in which the point cell is $h=0$. The curve $h=t^2$ has its velocity in the image of $\aleph^+$ at every time, and it passes through both cells.
 
-In Lean, for every $n$, every point and all positive weights: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Field.\allowbreak{}leaves\_\allowbreak{}are\_\allowbreak{}cells}. Its parts are \texttt{contr\allowbreak{}Span\_\allowbreak{}aleph\allowbreak{}U} (the image is the tangent space of the $\mathcal{U}$-orbit; the claim is \texttt{core}, the summation over units is \texttt{sum\_\allowbreak{}units}), \texttt{rank\_\allowbreak{}aleph\allowbreak{}U} (the rank), \texttt{cell\_\allowbreak{}eq\_\allowbreak{}range} (the cell is the orbit), \texttt{is\allowbreak{}Connected\_\allowbreak{}cell}, \texttt{eq\_\allowbreak{}of\_\allowbreak{}corner\_\allowbreak{}le} (the comparison of permutations) and \texttt{subset\_\allowbreak{}cell}. \texttt{aleph\allowbreak{}U\_\allowbreak{}mul} shows that the field is well defined on $F_n$.
+In Lean, for every $n$, every point and all positive weights: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Field.\allowbreak{}leaves\_\allowbreak{}are\_\allowbreak{}cells}. Its parts are \texttt{contr\allowbreak{}Span\_\allowbreak{}aleph\allowbreak{}U} (the image is the tangent space of the $\mathcal{U}$-orbit; the claim is \texttt{core}, the summation over units is \texttt{sum\_\allowbreak{}units}), \texttt{rank\_\allowbreak{}aleph\allowbreak{}U} (the rank), \texttt{cell\_\allowbreak{}eq\_\allowbreak{}range} (the cell is the orbit), \texttt{is\allowbreak{}Connected\_\allowbreak{}cell}, \texttt{eq\_\allowbreak{}of\_\allowbreak{}corner\_\allowbreak{}le} (the comparison of permutations) and \texttt{subset\_\allowbreak{}cell}. \texttt{aleph\allowbreak{}U\_\allowbreak{}mul} shows that the field is well defined on $F_n$. The algebra needs only an ordered commutative ring in place of $\mathbb{R}$: at every point with a Bruhat normal form the rank is $4\,\mathrm{len}(w)$ (\texttt{rank\_\allowbreak{}aleph\allowbreak{}U}), and the image contains a nonzero multiple of each tangent vector of the cell (\texttt{exists\_\allowbreak{}smul\_\allowbreak{}mem\_\allowbreak{}contr\allowbreak{}Span\_\allowbreak{}aleph\allowbreak{}U}).
 \end{proof}
 
 \phantomsection\label{rem:fl-leaves-are-cells-corrected-scope}%
