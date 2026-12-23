@@ -83,9 +83,10 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "substrate"))
 
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 
-mp.mp.dps = 50
+from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 Q0 = Q_MP
 TOL = mp.mpf("1e-40")

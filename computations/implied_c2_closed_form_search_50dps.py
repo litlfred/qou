@@ -60,19 +60,19 @@ M_P_MEV = str(M_P_MEV_VALIDATION)  # codata_constants registry (type+value prese
 
 def compute_implied_c2(dps: int = 50) -> "mp.mpf":
     """Recompute c_implied at the target precision."""
-    mp.mp.dps = dps
-    q = mp.mpf(Q_50_DIGIT_STR)
-    qi = 1 / q
-    h = q - qi
-    h2 = h * h
-    G = mp.catalan
-    m_e = mp.mpf(M_E_MEV)
-    m_p = mp.mpf(M_P_MEV)
-    hbar_q = 1 - qi
-    vol_b3 = 8 * G
-    geom_leading = vol_b3 / hbar_q ** 2
-    target_lw = m_p / (m_e * geom_leading)
-    return (target_lw - mp.mpf("2.5")) / h2
+    with mp.workdps(max(dps, mp.mp.dps)):
+        q = mp.mpf(Q_50_DIGIT_STR)
+        qi = 1 / q
+        h = q - qi
+        h2 = h * h
+        G = mp.catalan
+        m_e = mp.mpf(M_E_MEV)
+        m_p = mp.mpf(M_P_MEV)
+        hbar_q = 1 - qi
+        vol_b3 = 8 * G
+        geom_leading = vol_b3 / hbar_q ** 2
+        target_lw = m_p / (m_e * geom_leading)
+        return (target_lw - mp.mpf("2.5")) / h2
 
 
 def dirichlet_L_at_2(chi_period: int, chi_values: dict[int, int]) -> "mp.mpf":

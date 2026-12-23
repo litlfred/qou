@@ -107,9 +107,23 @@ impl LPoly {
         LPoly { terms: result }
     }
 
-    /// Evaluate at t = q^{1/2} (f64).
-    fn eval(&self, t: f64) -> f64 {
-        self.terms.iter().map(|(&k, &v)| (v as f64) * t.powi(k)).sum()
+    /// Evaluate at t = q^{1/2} using arbitrary-precision MPFR.
+    #[cfg(feature = "mpfr")]
+    fn eval_mpfr(&self, t: &rug::Float, prec: u32) -> rug::Float {
+        use rug::ops::Pow;
+        let mut sum = rug::Float::with_val(prec, 0u32);
+        let inv_t = rug::Float::with_val(prec, 1u32) / t;
+        for (&k, &v) in &self.terms {
+            if v == 0 { continue; }
+            let c = rug::Float::with_val(prec, v);
+            let tk = if k >= 0 {
+                rug::Float::with_val(prec, t.clone().pow(k as u32))
+            } else {
+                rug::Float::with_val(prec, inv_t.clone().pow((-k) as u32))
+            };
+            sum += c * tk;
+        }
+        sum
     }
 
     /// Number of nonzero terms.
@@ -427,18 +441,23 @@ impl SymEngine {
                     return elem;
                 }
             }
-            let elapsed = t_start.elapsed().as_secs_f64();
+            let elapsed_ms = t_start.elapsed().as_millis();
             let strand_ms = t_strand.elapsed().as_millis();
             let poly_terms = elem.total_poly_terms();
-            let mem_mb = elem.mem_bytes() as f64 / 1_048_576.0;
+            let mb_bytes = elem.mem_bytes();
             let avg_poly = if elem.n_terms() > 0 { poly_terms / elem.n_terms() } else { 0 };
-            eprintln!("  strand {}/{}: {} words, {} poly terms (avg {}/word), max_coeff ~10^{:.0}, {:.1}MB, {:.1}s (strand {}ms)",
+            eprintln!("  strand {}/{}: {} words, {} poly terms (avg {}/word), max_coeff ~10^{}, {}.{}MB, {}.{}s (strand {}ms)",
                 k, a-1, elem.n_terms(), poly_terms, avg_poly,
-                if max_coeff > 0 { (max_coeff as f64).log10() } else { 0.0 },
-                mem_mb, elapsed, strand_ms);
+                digits_i128(max_coeff),
+                mb_bytes / 1_048_576, (mb_bytes % 1_048_576) * 10 / 1_048_576,
+                elapsed_ms / 1000, (elapsed_ms % 1000) / 100, strand_ms);
         }
         elem
     }
+}
+
+fn digits_i128(v: i128) -> usize {
+    if v == 0 { 0 } else { v.unsigned_abs().to_string().len().saturating_sub(1) }
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -489,7 +508,7 @@ fn main() {
 
     if elem.has_overflow() {
         println!("  OVERFLOW detected — symbolic result unreliable.");
-        println!("  Use v6 (float) for this A.");
+        println!("  Use v6 (MPFR) for this A.");
         return;
     }
 
@@ -501,24 +520,42 @@ fn main() {
     println!("  RESULT: {}{} (Z={}, N={}, A={})", a, sym, z, n, a);
     println!("  {} words, {} total poly terms", elem.n_terms(), elem.total_poly_terms());
     println!("  pn_count = {} (denominator = 2^{})", elem.pn_count, elem.pn_count);
-    println!("  {:.1}s", ms as f64 / 1000.0);
+    println!("  {}.{}s", ms / 1000, (ms % 1000) / 100);
     println!();
     println!("  tr_alt(t) = {}", tr_alt.display());
     println!("  net(t)    = {}", net_poly.display());
     println!();
 
-    // Evaluate at q₀ = 1.10998 → t₀ = √q₀
-    let q0 = 1.10998_f64;
-    let t0_val = q0.sqrt();
-    let denom = 2.0_f64.powi(elem.pn_count as i32);
-    let tr_alt_val = tr_alt.eval(t0_val) / denom;
-    let net_val = net_poly.eval(t0_val) / denom;
-    let f = if net_val.abs() > 1e-30 { tr_alt_val.abs() / net_val.abs() } else { 0.0 };
+    #[cfg(feature = "mpfr")]
+    {
+        use rug::ops::Pow;
+        const PREC: u32 = 192;
+        let q0 = qou_constants::q0::proton(PREC);
+        let t0_val = rug::Float::with_val(PREC, q0.sqrt_ref());
+        let denom = rug::Float::with_val(PREC, rug::Float::with_val(PREC, 2u32).pow(elem.pn_count));
+        let tr_raw = tr_alt.eval_mpfr(&t0_val, PREC);
+        let net_raw = net_poly.eval_mpfr(&t0_val, PREC);
+        let tr_alt_val = rug::Float::with_val(PREC, &tr_raw / &denom);
+        let net_val = rug::Float::with_val(PREC, &net_raw / &denom);
+        let zero = rug::Float::with_val(PREC, 0u32);
+        let f = if net_val != zero {
+            rug::Float::with_val(PREC, &tr_alt_val / &net_val).abs()
+        } else {
+            zero
+        };
 
-    println!("  At q₀ = {} (t₀ = {:.6}):", q0, t0_val);
-    println!("  tr_alt(q₀) = {:+.10e} / 2^{} = {:+.10e}", tr_alt.eval(t0_val), elem.pn_count, tr_alt_val);
-    println!("  net(q₀)    = {:+.10e} / 2^{} = {:+.10e}", net_poly.eval(t0_val), elem.pn_count, net_val);
-    println!("  F_Pauli    = {:.10}", f);
+        println!("  At q₀ = {} (t₀ = {}, 192-bit MPFR):",
+            qou_constants::q0::decimal(&q0, 20), t0_val.to_string_radix(10, Some(12)));
+        println!("  tr_alt(q₀) = {} / 2^{} = {}",
+            tr_raw.to_string_radix(10, Some(12)), elem.pn_count, tr_alt_val.to_string_radix(10, Some(12)));
+        println!("  net(q₀)    = {} / 2^{} = {}",
+            net_raw.to_string_radix(10, Some(12)), elem.pn_count, net_val.to_string_radix(10, Some(12)));
+        println!("  F_Pauli    = {}", f.to_string_radix(10, Some(16)));
+    }
+    #[cfg(not(feature = "mpfr"))]
+    {
+        println!("  (Compile with `mpfr` feature to evaluate at q₀.)");
+    }
     println!("════════════════════════════════════════════════════════");
 
     // Lean witness

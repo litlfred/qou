@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T22:34:55.032659+00:00",
-  "commitSha": "d42b05da1eea7f2e746a98ff1e29384da4e0cb3c",
+  "computedAt": "2026-12-23T08:09:25.278985+00:00",
+  "commitSha": "1d08cf5f40525ccfa9e3c04dd3d16c3c73474f32",
   "assertions": [
     {
       "name": "row_cleared_det_equals_minus_num_times_u8",
@@ -38,18 +38,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28900,
+  "durationMs": 81610,
   "computation": "gram-h3-det-factorization",
   "scriptFile": "gram_h3_det_factorization.py",
-  "scriptHash": "e149066b81e1",
-  "scriptCommitSha": "d42b05da1eea7f2e746a98ff1e29384da4e0cb3c",
+  "scriptHash": "31c1eb1799ca",
+  "scriptCommitSha": "1d08cf5f40525ccfa9e3c04dd3d16c3c73474f32",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.12.16",
@@ -69,7 +67,7 @@
   "auditOnly": "docs/audits/2026-05-25-gram-h3-det-second-root-correctness-finding.md",
   "data": {
     "factorization": {
-      "compute_time_s": 0.6108474731445312,
+      "compute_time_s": 1.4708542823791504,
       "det_full": "(-u**44 - 5*u**43 - 16*u**42 - 39*u**41 - 71*u**40 - 112*u**39 - 146*u**38 - 166*u**37 - 183*u**36 - 162*u**35 - 166*u**34 - 120*u**33 - 55*u**32 - 13*u**31 + 194*u**30 + 199*u**29 + 415*u**28 + 410*u**27 + 302*u**26 + 424*u**25 - 104*u**24 + 180*u**23 - 338*u**22 - 180*u**21 - 104*u**20 - 424*u**19 + 302*u**18 - 410*u**17 + 415*u**16 - 199*u**15 + 194*u**14 + 13*u**13 - 55*u**12 + 120*u**11 - 166*u**10 + 162*u**9 - 183*u**8 + 166*u**7 - 146*u**6 + 112*u**5 - 71*u**4 + 39*u**3 - 16*u**2 + 5*u - 1)/(u**34 + 12*u**32 + 66*u**30 + 220*u**28 + 495*u**26 + 792*u**24 + 924*u**22 + 792*u**20 + 495*u**18 + 220*u**16 + 66*u**14 + 12*u**12 + u**10)",
       "numerator_factored": "-(u - 1)*(u + 1)*(u**3 + u - 1)**5*(u**3 + u**2 + 1)**5*(u**6 - u**5 + u**4 - u**3 + 2*u**2 - u + 1)*(u**6 + u**5 + 2*u**4 + u**3 + u**2 + u + 1)",
       "denominator_factored": "u**10*(u**2 + 1)**12",
