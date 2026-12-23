@@ -42,13 +42,21 @@
    "block_id": "thm-cited-01",
    "block_iri": "library/bovier-eckhoff-gayrard-klein2002/blocks/thm-cited-01",
    "claim_id": "bovier-eckhoff-gayrard-klein2002#theorem:1.2",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/ToricConicOpt/BovierKramersResistanceAndCanonicalPenalty.lean:tropical_q_power_effective_resistance_sandwich"
+    "folio/quantum-observable-universe/lean/ToricConicOpt/BovierKramersResistanceAndCanonicalPenalty.lean:tropical_q_power_effective_resistance_sandwich",
+    "folio/quantum-observable-universe/lean/MathlibExt/MetastableExitTime.lean:mean_exit_time",
+    "folio/quantum-observable-universe/lean/MathlibExt/MetastableEigenvalue.lean:IsEigenbasis.low_spectrum",
+    "folio/quantum-observable-universe/lean/MathlibExt/MetastableEigenvalue.lean:IsEigenbasis.exists_eigenvalue_near",
+    "folio/quantum-observable-universe/lean/MathlibExt/MetastableEigenvalue.lean:IsEigenbasis.eigenvector_near",
+    "folio/quantum-observable-universe/lean/MathlibExt/MetastableExponentialLaw.lean:exponential_law",
+    "folio/quantum-observable-universe/lean/MathlibExt/MetastableSaddle.lean:exists_saddle",
+    "folio/quantum-observable-universe/lean/MathlibExt/MetastableSaddle.lean:saddle_mean_time",
+    "folio/quantum-observable-universe/lean/MathlibExt/MetastableExitCounterexample.lean:ten_mul_escape_mul_meanTime"
    ],
-   "needs_lean_proof": true,
-   "lean_note": "Proved: a finite bound for disjoint parallel channels with resistances q^(n h(e)), which gives the exponential rate. Not proved: the capacity and exit-time asymptotics of the theorem. Earlier link named a whole module, not a declaration: `ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "needs_lean_proof": false,
+   "lean_note": "The theorem is false as printed (Theorem 1.3 in the journal): a chain with three states meets every hypothesis, but the mean time times the escape probability is 11/10 and no eigenvalue is the inverse of the mean time (`MetastableExitCounterexample`). Proved in corrected form, with the hypothesis of Theorem 3.5 and explicit error bounds: the mean exit time (`mean_exit_time`), all the small eigenvalues (`exists_eigenvalue_near`, `low_spectrum`), the eigenvectors in mean square (`eigenvector_near`) and the exponential law (`exponential_law`). For every finite reversible chain the capacity is the saddle value up to a factor that depends only on the number of states (`exists_saddle`, `saddle_mean_time`).",
+   "lean_updated": "2026-12-23 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   }
  ]
 }
