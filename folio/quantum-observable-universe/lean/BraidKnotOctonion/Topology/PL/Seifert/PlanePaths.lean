@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.MetricSpace.Thickening
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Shadow
+import QOU.Core.PL.PlaneCollinear
 
 set_option autoImplicit false
 
@@ -185,9 +186,6 @@ lemma beside_of_small {f : Φ} {c α β : ℝ × ℝ} {σ : ℝ} (hU : U ∈ nhd
 
 /-! ## Corners and crossings -/
 
-/-- The determinant of two vectors in the plane. -/
-def det2 (u v : ℝ × ℝ) : ℝ := u.1 * v.2 - u.2 * v.1
-
 /-- The edge `f` runs from `c` in the direction `α`, or arrives at `c` from there. `s` is `1` in the first case, `-1` in the second. -/
 def Ray (t h : Φ → ℝ × ℝ) (f : Φ) (c α : ℝ × ℝ) (s : ℝ) : Prop :=
   ∃ r > (0 : ℝ), (s = 1 ∧ t f = c ∧ h f = c + r • α) ∨ (s = -1 ∧ h f = c ∧ t f = c + r • α)
@@ -227,15 +225,15 @@ lemma Ray.exists_smul {f : Φ} {c α x : ℝ × ℝ} {s : ℝ} (H : Ray t h f c 
     have : c + x = c + (a * r) • α := by rw [← e]; module
     exact add_left_cancel this
 
-lemma det2_add_smul (u v w : ℝ × ℝ) (a b : ℝ) : det2 (a • u + b • v) w = a * det2 u w + b * det2 v w := by
+private lemma det2_add_smul (u v w : ℝ × ℝ) (a b : ℝ) : det2 (a • u + b • v) w = a * det2 u w + b * det2 v w := by
   simp only [det2, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
 
-lemma det2_smul (u w : ℝ × ℝ) (a : ℝ) : det2 (a • u) w = a * det2 u w := by
+private lemma det2_smul (u w : ℝ × ℝ) (a : ℝ) : det2 (a • u) w = a * det2 u w := by
   simp only [det2, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
 
-lemma det2_self (u : ℝ × ℝ) : det2 u u = 0 := by unfold det2; ring
+private lemma det2_self (u : ℝ × ℝ) : det2 u u = 0 := by unfold det2; ring
 
-lemma det2_swap (u v : ℝ × ℝ) : det2 u v = -det2 v u := by unfold det2; ring
+private lemma det2_swap (u v : ℝ × ℝ) : det2 u v = -det2 v u := by unfold det2; ring
 
 /-- One of the two halves of the statement about corners. -/
 lemma beside_corner_half {f g : Φ} {c α γ n : ℝ × ℝ} {s s' σ : ℝ} (hf : Ray t h f c α s) (hg : Ray t h g c γ s') (hU : U ∈ nhds c)

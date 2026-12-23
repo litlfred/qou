@@ -267,7 +267,7 @@ lemma corners (x : X) {U : Set (ℝ × ℝ)} (hU : U ∈ nhds (H.m (ovr a c ε x
   have o1 : Ray S.t S.h (o, true) p (-α) 1 := H.ray1 o
   have w0 : Ray S.t S.h (w, false) p γ (-1) := by have := H.ray0 w; rwa [hmw] at this
   have w1 : Ray S.t S.h (w, true) p (-γ) 1 := by have := H.ray1 w; rwa [hmw] at this
-  have hsw : ∀ u v : ℝ × ℝ, det2 u v = -det2 v u := det2_swap
+  have hsw : ∀ u v : ℝ × ℝ, det2 u v = -det2 v u := fun u v => by unfold det2; ring
   have hδ : (0 < det2 α γ ↔ ε x = true) ∧ det2 α γ ≠ 0 := by
     have hd := H.dir x
     rcases H.eq_or x with ⟨e1, e2, e3⟩ | ⟨e1, e2, e3⟩
