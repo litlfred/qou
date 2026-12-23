@@ -5383,7 +5383,7 @@
       "prefLabel": "unit particle state",
       "definition": "The **unit particle state** $\\mathrm{Li}_q(z)$ is the fundamental generator of $H^1_{\\mathfrak{m}_1}(A)$. It uniquely satisfies the $q$-differential equation: $$ d_q \\mathrm{Li}_q(z) = \\frac{1}{\\log_q z} dz $$ where $\\log_q z = (z^{\\hbar_q} - 1)/\\hbar_q$.",
       "notation": "unit-particle-state",
-      "scopeNote": "Defined at def:unit-particle-state (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:QOU.AlgebraicSubstrate.UnitParticleState.",
+      "scopeNote": "Defined at def:unit-particle-state (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:UnitParticlePrincipalPart.unitForm.",
       "source": "folio/quantum-observable-universe/brings-surface/unit-particle-state.md#def:unit-particle-state",
       "status": "authored"
     },
