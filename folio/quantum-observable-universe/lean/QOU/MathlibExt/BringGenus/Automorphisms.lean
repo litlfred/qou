@@ -119,10 +119,10 @@ variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X]
   [IsScalarTower k (RatFunc k) F]
 
 /-- The point of the curve in Fourier coordinates. -/
-def pt {F : Type*} [Field F] (x t : F) : Fin 4 → F := tens 1 (-(x * t ^ 2)) 1 t
+def fourierPt {F : Type*} [Field F] (x t : F) : Fin 4 → F := tens 1 (-(x * t ^ 2)) 1 t
 
-theorem cu_pt {x t : F} (hm : IsBringModel k x t) : cu (pt x t) = 0 := by
-  rw [pt, cu_tens]
+theorem cu_fourierPt {x t : F} (hm : IsBringModel k x t) : cu (fourierPt x t) = 0 := by
+  rw [fourierPt, cu_tens]
   linear_combination -t ^ 2 * hm.rel
 
 omit [Algebra k[X] F] [Algebra (RatFunc k) F] in
@@ -142,7 +142,7 @@ theorem poly4 {a b c d e : k}
 /-- A quadratic form over `k` that vanishes on the curve is a multiple of the quadric. -/
 theorem quadric_form {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t) (h2 : (2 : k) ≠ 0)
     (a b c d ab ac ad bc bd cd : k)
-    (h : ∀ l, l = pt (algebraMap k[X] F X) t →
+    (h : ∀ l, l = fourierPt (algebraMap k[X] F X) t →
       algebraMap k F a * l 0 ^ 2 + algebraMap k F b * l 1 ^ 2 + algebraMap k F c * l 2 ^ 2 +
         algebraMap k F d * l 3 ^ 2 + algebraMap k F ab * (l 0 * l 1) +
         algebraMap k F ac * (l 0 * l 2) + algebraMap k F ad * (l 0 * l 3) +
@@ -155,7 +155,7 @@ theorem quadric_form {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t) (h2 :
     ![C a * (X - 1) + C bd * (X + 1), C ac * (X - 1) - C b * (X + 1),
       C c * (X - 1) + C ad * (X * (X - 1)), C (cd - ab) * (X * (X - 1)),
       C d * (X ^ 2 * (X - 1)) - C bc * (X * (X - 1))] (by
-    simp [Fin.sum_univ_succ, pt, tens, const_eq] at h0 ⊢
+    simp [Fin.sum_univ_succ, fourierPt, tens, const_eq] at h0 ⊢
     generalize algebraMap k[X] F X = x at *
     linear_combination (x - 1) * h0 +
       (algebraMap k[X] F (C bd) - algebraMap k[X] F (C b) * t) * hr)
@@ -277,11 +277,11 @@ theorem T_expand {R : Type*} [CommRing R] (M : (Fin 4 → R) →ₗ[R] Fin 4 →
   conv_lhs => rw [e]
   simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
 
-/-- The eigen-coordinates `pt` go to combinations of themselves. -/
+/-- The eigen-coordinates `fourierPt` go to combinations of themselves. -/
 theorem aut_pt {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t) {ζ : k}
     (hζ : IsPrimitiveRoot ζ 5) (h2 : (2 : k) ≠ 0) (h5 : (5 : k) ≠ 0) (σ : F ≃ₐ[k] F) :
-    ∃ (f : F) (A : Fin 4 → Fin 4 → k), f ≠ 0 ∧ ∀ i, f * σ (pt (algebraMap k[X] F X) t i) =
-      app (fun i j => algebraMap k F (A i j)) (pt (algebraMap k[X] F X) t) i := by
+    ∃ (f : F) (A : Fin 4 → Fin 4 → k), f ≠ 0 ∧ ∀ i, f * σ (fourierPt (algebraMap k[X] F X) t i) =
+      app (fun i j => algebraMap k F (A i j)) (fourierPt (algebraMap k[X] F X) t) i := by
   obtain ⟨f, A, hf, hA⟩ := aut_span hm hζ h2 h5 σ
   refine ⟨f, ![![A 0 0, -A 0 3, A 0 1, A 0 2], ![-A 3 0, A 3 3, -A 3 1, -A 3 2],
     ![A 1 0, -A 1 3, A 1 1, A 1 2], ![A 2 0, -A 2 3, A 2 1, A 2 2]], hf, fun i => ?_⟩
@@ -291,17 +291,17 @@ theorem aut_pt {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t) {ζ : k}
   have h3 := hA 3
   simp only [eig, Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
     map_mul, map_pow, map_one] at h0 h1 h2 h3
-  fin_cases i <;> simp [app, pt, tens, Fin.sum_univ_four]
+  fin_cases i <;> simp [app, fourierPt, tens, Fin.sum_univ_four]
   · linear_combination h0
   · linear_combination -h3
   · linear_combination h1
   · linear_combination h2
 
 theorem pt_independent {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t) (c : Fin 4 → k)
-    (h : ∑ i, algebraMap k F (c i) * pt (algebraMap k[X] F X) t i = 0) : c = 0 := by
+    (h : ∑ i, algebraMap k F (c i) * fourierPt (algebraMap k[X] F X) t i = 0) : c = 0 := by
   have h1 := Fintype.linearIndependent_iff.1 (eig_independent hm) ![c 0, c 2, c 3, -c 1] (by
     rw [← h]
-    simp [Fin.sum_univ_four, eig, pt, tens, Algebra.smul_def]
+    simp [Fin.sum_univ_four, eig, fourierPt, tens, Algebra.smul_def]
     ring)
   have e0 := h1 0
   have e1 := h1 1
@@ -315,16 +315,17 @@ theorem pt_independent {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t) (c 
 themselves. -/
 theorem forms_of_aut {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
     (σ : F ≃ₐ[k] F) {f : F} {A : Fin 4 → Fin 4 → k} (h2 : (2 : k) ≠ 0)
-    (hA : ∀ i, f * σ (pt (algebraMap k[X] F X) t i) =
-      app (fun i j => algebraMap k F (A i j)) (pt (algebraMap k[X] F X) t) i) :
+    (hA : ∀ i, f * σ (fourierPt (algebraMap k[X] F X) t i) =
+      app (fun i j => algebraMap k F (A i j)) (fourierPt (algebraMap k[X] F X) t) i) :
     (∀ l, qd (appL A l) = quadCoeff A 2 3 * qd l) ∧
       ∃ μ : k, ∀ l, qd l = 0 → cu (appL A l) = μ * cu l := by
   set x := algebraMap k[X] F X with hx
-  have hA' : app (fun i j => algebraMap k F (A i j)) (pt x t) = fun i => f * σ (pt x t i) :=
+  have hA' : app (fun i j => algebraMap k F (A i j)) (fourierPt x t) =
+      fun i => f * σ (fourierPt x t i) :=
     funext fun i => (hA i).symm
   -- the quadric goes to a multiple of itself
-  have hq0 : qd (app (fun i j => algebraMap k F (A i j)) (pt x t)) = 0 := by
-    have e : qd (pt x t) = 0 := qd_tens _ _ _ _
+  have hq0 : qd (app (fun i j => algebraMap k F (A i j)) (fourierPt x t)) = 0 := by
+    have e : qd (fourierPt x t) = 0 := qd_tens _ _ _ _
     have e' := congrArg σ e
     rw [hA']
     simp only [qd, map_add, map_mul, map_zero] at e' ⊢
@@ -343,13 +344,13 @@ theorem forms_of_aut {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
     rw [qd_app, q1, q2, q3, q4, q5, q6, q7, q8, q9, qd]
     ring
   -- the cubic goes to a multiple of itself on the quadric
-  have hc0 : cu (app (fun i j => algebraMap k F (A i j)) (pt x t)) = 0 := by
-    have e' := congrArg σ (cu_pt hm)
+  have hc0 : cu (app (fun i j => algebraMap k F (A i j)) (fourierPt x t)) = 0 := by
+    have e' := congrArg σ (cu_fourierPt hm)
     rw [hA']
     simp only [cu, map_add, map_sub, map_mul, map_pow, map_zero] at e' ⊢
     linear_combination f ^ 3 * e'
   obtain ⟨μ, hμ⟩ := cubic_form hm h2 (cubicCoeff A) (by
-    rw [← hc0, pt, cu_app_tens]
+    rw [← hc0, fourierPt, cu_app_tens]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     rw [cubicCoeff_map (algebraMap k F) A])
   have hK : ∀ y : k, y ≠ 0 → IsUnit y := fun y hy => hy.isUnit
@@ -361,8 +362,8 @@ theorem forms_of_aut {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
 /-- The linear map of an automorphism is onto. -/
 theorem surjective_of_aut {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
     (σ : F ≃ₐ[k] F) {f : F} {A : Fin 4 → Fin 4 → k} (hf : f ≠ 0)
-    (hA : ∀ i, f * σ (pt (algebraMap k[X] F X) t i) =
-      app (fun i j => algebraMap k F (A i j)) (pt (algebraMap k[X] F X) t) i) :
+    (hA : ∀ i, f * σ (fourierPt (algebraMap k[X] F X) t i) =
+      app (fun i j => algebraMap k F (A i j)) (fourierPt (algebraMap k[X] F X) t) i) :
     Function.Surjective (appL A) := by
   set x := algebraMap k[X] F X with hx
   rw [← LinearMap.range_eq_top]
@@ -381,9 +382,9 @@ theorem surjective_of_aut {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
     refine Finset.sum_congr rfl fun i _ => ?_
     simp [appL, app, Pi.single_apply]
   have h0 := pt_independent hm (fun i => φ (Pi.single i 1)) (by
-    have e1 : f * σ (∑ i, algebraMap k F (φ (Pi.single i 1)) * pt x t i) = 0 := by
-      have : f * σ (∑ i, algebraMap k F (φ (Pi.single i 1)) * pt x t i) =
-          ∑ i, algebraMap k F (φ (Pi.single i 1)) * (f * σ (pt x t i)) := by
+    have e1 : f * σ (∑ i, algebraMap k F (φ (Pi.single i 1)) * fourierPt x t i) = 0 := by
+      have : f * σ (∑ i, algebraMap k F (φ (Pi.single i 1)) * fourierPt x t i) =
+          ∑ i, algebraMap k F (φ (Pi.single i 1)) * (f * σ (fourierPt x t i)) := by
         rw [map_sum, Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => by rw [map_mul, σ.commutes]; ring
       rw [this]
@@ -392,7 +393,7 @@ theorem surjective_of_aut {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
       refine Finset.sum_eq_zero fun j _ => ?_
       have h2 := congrArg (algebraMap k F) (hcol j)
       rw [map_sum, map_zero] at h2
-      rw [← zero_mul (pt x t j), ← h2, Finset.sum_mul]
+      rw [← zero_mul (fourierPt x t j), ← h2, Finset.sum_mul]
       exact Finset.sum_congr rfl fun i _ => by rw [map_mul]; ring
     have e2 := (mul_eq_zero.1 e1).resolve_left hf
     exact (map_eq_zero_iff σ σ.injective).1 e2)
@@ -406,15 +407,16 @@ theorem surjective_of_aut {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
 /-- A linear map that is a permutation in Fourier coordinates permutes the coordinates. -/
 theorem lift_perm {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
     (σ : F ≃ₐ[k] F) {f : F} {A : Fin 4 → Fin 4 → k} (hf : f ≠ 0)
-    (hA : ∀ i, f * σ (pt (algebraMap k[X] F X) t i) =
-      app (fun i j => algebraMap k F (A i j)) (pt (algebraMap k[X] F X) t) i)
+    (hA : ∀ i, f * σ (fourierPt (algebraMap k[X] F X) t i) =
+      app (fun i j => algebraMap k F (A i j)) (fourierPt (algebraMap k[X] F X) t) i)
     {ζ : k} (hz : ζ ^ 4 + ζ ^ 3 + ζ ^ 2 + ζ + 1 = 0) (hu : (5 : k) * 5⁻¹ = 1) {c : k}
     (hc : c ≠ 0) {π : Equiv.Perm (Fin 5)} (hπ : ∀ l, appL A l = c • T ζ 5⁻¹ π l) :
     ∃ (f : F) (π : Equiv.Perm (Fin 5)), f ≠ 0 ∧ ∀ i,
       f * σ (bringLin (algebraMap k F ζ) (algebraMap k[X] F X) t i) =
         bringLin (algebraMap k F ζ) (algebraMap k[X] F X) t (π i) := by
   set x := algebraMap k[X] F X with hx
-  have hA' : app (fun i j => algebraMap k F (A i j)) (pt x t) = fun i => f * σ (pt x t i) :=
+  have hA' : app (fun i j => algebraMap k F (A i j)) (fourierPt x t) =
+      fun i => f * σ (fourierPt x t i) :=
     funext fun i => (hA i).symm
   -- lift to the function field
   set s := algebraMap k F ζ with hs
@@ -425,8 +427,8 @@ theorem lift_perm {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
   have huF : (5 : F) * u = 1 := by
     have := congrArg (algebraMap k F) hu
     simpa only [map_mul, map_one, map_ofNat] using this
-  have hF : app (fun i j => algebraMap k F (A i j)) (pt x t) =
-      algebraMap k F c • T s u π (pt x t) := by
+  have hF : app (fun i j => algebraMap k F (A i j)) (fourierPt x t) =
+      algebraMap k F c • T s u π (fourierPt x t) := by
     funext i
     rw [Pi.smul_apply, smul_eq_mul, T_expand, app, Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -443,13 +445,13 @@ theorem lift_perm {t : F} (hm : IsBringModel k (algebraMap k[X] F X) t)
       · simp [Pi.single_eq_of_ne h]
     rw [h1, map_mul, h2, T_map]
     ring
-  have hlin : ∀ i, bringLin s x t i = toX s (pt x t) i := fun i => by
-    simp [bringLin, toX, ofCubics, pt, tens]; ring
+  have hlin : ∀ i, bringLin s x t i = toX s (fourierPt x t) i := fun i => by
+    simp [bringLin, toX, ofCubics, fourierPt, tens]; ring
   have hcF : algebraMap k F c ≠ 0 := (_root_.map_ne_zero _).2 hc
   refine ⟨(algebraMap k F c)⁻¹ * f, π, mul_ne_zero (inv_ne_zero hcF) hf, fun i => ?_⟩
   have e1 := congrFun (congrArg (toX s) (hA'.symm.trans hF)) i
   rw [map_smul, toX_T hzF huF] at e1
-  have e2 : toX s (fun i => f * σ (pt x t i)) i = f * σ (toX s (pt x t) i) := by
+  have e2 : toX s (fun i => f * σ (fourierPt x t i)) i = f * σ (toX s (fourierPt x t) i) := by
     have hss : σ s = s := σ.commutes ζ
     simp only [toX, LinearMap.coe_mk, AddHom.coe_mk, ofCubics, map_add, map_sub, map_mul, map_pow,
       hss]

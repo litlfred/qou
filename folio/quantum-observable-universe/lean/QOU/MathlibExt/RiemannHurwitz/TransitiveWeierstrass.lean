@@ -37,13 +37,14 @@ theorem comp_mem_curvePoints {k E E' : Type*} [Field k] [Field E] [Algebra k E] 
   obtain ⟨h1, h2, h3⟩ := h
   refine ⟨⟨fun x y hx hy => ?_, fun x y hx hy hxy => ?_, ?_⟩, ?_, fun c hc => ?_⟩
   · beta_reduce
-    rw [map_mul, h1.mul _ _ ((map_ne_zero σ).2 hx) ((map_ne_zero σ).2 hy)]
-  · have := h1.add _ _ ((map_ne_zero σ).2 hx) ((map_ne_zero σ).2 hy)
-      (by rw [← map_add]; exact (map_ne_zero σ).2 hxy)
+    rw [map_mul, h1.mul _ _ ((_root_.map_ne_zero σ).2 hx) ((_root_.map_ne_zero σ).2 hy)]
+  · have := h1.add _ _ ((_root_.map_ne_zero σ).2 hx) ((_root_.map_ne_zero σ).2 hy)
+      (by rw [← map_add]; exact (_root_.map_ne_zero σ).2 hxy)
     rw [← map_add] at this
     exact this
   · obtain ⟨x, hx, hx1⟩ := h1.surj
-    exact ⟨σ.symm x, (map_ne_zero σ.symm).2 hx, by beta_reduce; rw [σ.apply_symm_apply]; exact hx1⟩
+    exact ⟨σ.symm x, (_root_.map_ne_zero σ.symm).2 hx, by
+      rw [σ.apply_symm_apply]; exact hx1⟩
   · beta_reduce; rw [map_zero]; exact h2
   · beta_reduce; rw [σ.commutes]; exact h3 c hc
 
@@ -59,6 +60,7 @@ theorem comp_mem_weierstrassSet {k E E' : Type*} [Field k] [Field E] [Algebra k 
   · refine h3 _ (comp_mem_curvePoints hν' σ.symm) fun e => hne ?_
     rw [← e]
     funext x
+    beta_reduce
     rw [σ.symm_apply_apply]
 
 section galois
@@ -187,10 +189,15 @@ instance (F : IntermediateField k E) (x : F) [Fact (Transcendental k x)]
 field of a curve of genus `g ≥ 3` over an algebraically closed field of characteristic zero, with
 exactly `g³ - g` Weierstrass points. If a finite group `G` of automorphisms permutes them
 transitively, then `|G| = e (g³ - g)`, where `g = 3` and `e = 1`, or `(g, e)` and the ramification
-indices `a, b, c` of the quotient are one of the 13 cases of `triangleCases`. -/
+indices `a, b, c` of the quotient are one of the 13 cases of `triangleCases`.
+
+Cited result: s40879-023-00706-0#theorem:3.4 (part; missing: which of the 14 cases come from a
+curve, that this curve is Bring's or Klein's or has automorphism group `S₄`, and that the
+meromorphic functions on a compact Riemann surface are such a function field) -/
 theorem transitive_weierstrass [IsAlgClosed k] [CharZero k] [Algebra k[X] E]
     [Algebra (RatFunc k) E] [IsScalarTower k[X] (RatFunc k) E] [IsScalarTower k k[X] E]
-    [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E] (hg : 3 ≤ genus k E)
+    [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E]
+    [Algebra.IsSeparable (RatFunc k) E] (hg : 3 ≤ genus k E)
     (hcard : (weierstrassSet k E (genus k E)).ncard = genus k E ^ 3 - genus k E)
     (G : Subgroup (E ≃ₐ[k] E)) [Finite G]
     (htrans : ∀ ν ∈ weierstrassSet k E (genus k E), ∀ ν' ∈ weierstrassSet k E (genus k E),

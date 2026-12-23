@@ -68,17 +68,18 @@ theorem exists_comp_of_below_eq [IsGalois K L] {P P' : HeightOneSpectrum B}
   refine ⟨σ, ?_⟩
   have hν : IsNormVal fun x => ord L P (σ x) :=
     { mul := fun x y hx hy => by
-        beta_reduce
-        rw [map_mul, (isNormVal_ord P).mul _ _ ((map_ne_zero σ).2 hx) ((map_ne_zero σ).2 hy)]
+        rw [map_mul,
+          (isNormVal_ord P).mul _ _ ((_root_.map_ne_zero σ).2 hx) ((_root_.map_ne_zero σ).2 hy)]
       add := fun x y hx hy hxy => by
-        have := (isNormVal_ord (K := L) P).add _ _ ((map_ne_zero σ).2 hx) ((map_ne_zero σ).2 hy)
-          (by rw [← map_add]; exact (map_ne_zero σ).2 hxy)
+        have := (isNormVal_ord (K := L) P).add _ _ ((_root_.map_ne_zero σ).2 hx)
+          ((_root_.map_ne_zero σ).2 hy)
+          (by rw [← map_add]; exact (_root_.map_ne_zero σ).2 hxy)
         rw [← map_add] at this
         exact this
       surj := by
         obtain ⟨x, hx, h1⟩ := (isNormVal_ord (K := L) P).surj
-        exact ⟨σ.symm x, (map_ne_zero σ.symm).2 hx, by
-          beta_reduce; rw [σ.apply_symm_apply]; exact h1⟩ }
+        exact ⟨σ.symm x, (_root_.map_ne_zero σ.symm).2 hx, by
+          rw [σ.apply_symm_apply]; exact h1⟩ }
   obtain ⟨Q, hQ⟩ := exists_ord_eq (R := B) hν fun b => by
     by_cases hb : b = 0
     · exact .inl (by rw [hb, map_zero])
@@ -131,7 +132,7 @@ variable [Algebra F E] [IsScalarTower k F E] [IsScalarTower k[X] F E]
   [IsScalarTower (RatFunc k) F E] [FiniteDimensional F E] [Algebra.IsSeparable F E]
 
 /-- The place of `F` below a place of `E`. -/
-def under (P : Place (chart₁ k E) (chart₂ k E)) : Place (chart₁ k F) (chart₂ k F) :=
+noncomputable def under (P : Place (chart₁ k E) (chart₂ k E)) : Place (chart₁ k F) (chart₂ k F) :=
   Sum.map (below (chart₁ k F)) (below (chart₂ k F)) P
 
 variable {k F}

@@ -105,7 +105,8 @@ theorem finrank_quotient_map_of_residue {k R S K L : Type*} [Field k] [CommRing 
     IsScalarTower.of_algebraMap_eq fun c => by
       change Ideal.Quotient.mk _ (algebraMap k S c) = Ideal.Quotient.mk _ (algebraMap R S _)
       rw [← IsScalarTower.algebraMap_apply k R S]
-  rw [← Ideal.finrank_quotient_map (S := S) p K L, ← Module.finrank_mul_finrank k (R ⧸ p), h1, one_mul]
+  rw [← Ideal.finrank_quotient_map (S := S) p K L, ← Module.finrank_mul_finrank k (R ⧸ p), h1,
+    one_mul]
 
 /-- `[R₂ / 𝔪R₂ : k] = [F : k(x)]`. -/
 theorem finrank_quotient_map_inftyUnif :

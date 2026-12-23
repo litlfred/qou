@@ -1,4 +1,5 @@
 import QOU.MathlibExt.RiemannHurwitz.FunctionField
+import QOU.MathlibExt.FunctionFieldGenus.Valuations
 import MathlibExt.TransitiveWeierstrassSignatures
 
 /-!
@@ -45,6 +46,7 @@ variable [∀ v : HeightOneSpectrum A, FiniteDimensional k (A ⧸ v.asIdeal)]
   [∀ P : HeightOneSpectrum B, FiniteDimensional k (B ⧸ P.asIdeal)]
 
 variable (k) in
+include k in
 /-- **The size of a fibre.** `e_v` times the number of primes over `v` is the degree. -/
 theorem card_primesOver_mul [IsGalois K L] (v : HeightOneSpectrum A) :
     ramificationIdxIn v.asIdeal B * (primesOverFinset v.asIdeal B).card = Module.finrank K L := by
@@ -59,6 +61,7 @@ theorem card_primesOver_mul [IsGalois K L] (v : HeightOneSpectrum A) :
 variable [CharZero k]
 
 variable (k) in
+include k in
 /-- Only finitely many primes of `A` are ramified in `B`. -/
 theorem exists_ramified_finset [IsGalois K L] : ∃ S : Finset (HeightOneSpectrum A),
     ∀ P : HeightOneSpectrum B, below A P ∉ S →
@@ -88,11 +91,41 @@ theorem exists_ramified_finset [IsGalois K L] : ∃ S : Finset (HeightOneSpectru
     exact ramificationIdxIn_ne_zero (K := K) (L := L) w.ne_bot
   have he : ((ramificationIdx (algebraMap A B) w.asIdeal P.asIdeal : ℕ) : A ⧸ w.asIdeal) ≠ 0 := by
     rw [← map_natCast (algebraMap k (A ⧸ w.asIdeal))]
-    exact (map_ne_zero _).2 (Nat.cast_ne_zero.2 hne)
+    exact (_root_.map_ne_zero _).2 (Nat.cast_ne_zero.2 hne)
   rw [divOfIdeal_differentIdeal_of_tame w P he] at h0
   omega
 
+variable (k) in
+include k in
+/-- The same with one index for each prime of `A`. -/
+theorem ramificationIdxIn_eq_one [IsGalois K L] {S : Finset (HeightOneSpectrum A)}
+    (hS : ∀ P : HeightOneSpectrum B, below A P ∉ S →
+      ramificationIdx (algebraMap A B) (below A P).asIdeal P.asIdeal = 1)
+    {w : HeightOneSpectrum A} (hw : w ∉ S) : ramificationIdxIn w.asIdeal B = 1 := by
+  haveI := w.isMaximal
+  have hpos : (primesOverFinset w.asIdeal B).card ≠ 0 := fun h0 => by
+    have := card_primesOver_mul k K L (B := B) w
+    rw [h0, mul_zero] at this
+    exact Module.finrank_pos.ne this
+  obtain ⟨P, hP⟩ := Finset.card_pos.1 (Nat.pos_of_ne_zero hpos)
+  have hb := (mem_primesOverFinset_iff w (factorPrime w ⟨P, hP⟩)).1 hP
+  have h1 := hS (factorPrime w ⟨P, hP⟩) (by rw [hb]; exact hw)
+  rwa [← ramificationIdxIn_eq_ramificationIdx (below A _).asIdeal _ K L, hb] at h1
+
+/-- In characteristic zero every ramification index is nonzero in `k`. -/
+theorem ramificationIdx_cast_ne_zero [IsGalois K L] (P : HeightOneSpectrum B) :
+    ((ramificationIdx (algebraMap A B) (below A P).asIdeal P.asIdeal : ℕ) : k) ≠ 0 := by
+  haveI := (below A P).isMaximal
+  rw [← ramificationIdxIn_eq_ramificationIdx (below A P).asIdeal P.asIdeal K L]
+  exact Nat.cast_ne_zero.2 (ramificationIdxIn_ne_zero (K := K) (L := L) (below A P).ne_bot)
+
 end chart
+
+/-- Over an algebraically closed field the algebraic elements are the constants. -/
+theorem mem_range_of_isAlgClosed {k M : Type*} [Field k] [IsAlgClosed k] [Field M] [Algebra k M]
+    (f : M) (hf : IsAlgebraic k f) : f ∈ Set.range (algebraMap k M) :=
+  minpoly.mem_range_of_degree_eq_one k f
+    (IsAlgClosed.degree_eq_one_of_irreducible k (minpoly.irreducible hf.isIntegral))
 
 /-- The list of the indices different from 1 is a solution in `signature_table`. -/
 theorem signature_of_list {g h n e : ℕ} (hg : 3 ≤ g) (hn : n = e * (g ^ 3 - g)) (he : 1 ≤ e)
@@ -176,6 +209,24 @@ theorem one_le_placeIdx (v : Place (chart₁ k F) (chart₂ k F)) : 1 ≤ placeI
   rcases v with v | v <;>
     exact Nat.one_le_iff_ne_zero.2 (ramificationIdxIn_ne_zero (K := F) (L := E) v.ne_bot)
 
+/-- The Riemann–Hurwitz formula as a sum over a finite set of places of `F`. -/
+theorem exists_riemannHurwitz_finset [CharZero k] :
+    ∃ S : Finset (Place (chart₁ k F) (chart₂ k F)), (∀ w ∉ S, placeIdx k F E w = 1) ∧
+      (2 * genus k E - 2 : ℚ) = Module.finrank F E * (2 * genus k F - 2 +
+        ∑ w ∈ S, (1 - (placeIdx k F E w : ℚ)⁻¹)) := by
+  obtain ⟨S₁, hS₁⟩ := exists_ramified_finset (A := chart₁ k F) (B := chart₁ k E) k F E
+  obtain ⟨S₂, hS₂⟩ := exists_ramified_finset (A := chart₂ k F) (B := chart₂ k E) k F E
+  refine ⟨S₁.disjSum S₂, ?_, ?_⟩
+  · rintro (w | w) hw
+    · exact ramificationIdxIn_eq_one k F E hS₁ fun h => hw (Finset.inl_mem_disjSum.2 h)
+    · exact ramificationIdxIn_eq_one k F E hS₂ fun h => hw (Finset.inr_mem_disjSum.2 h)
+  · have hRH := riemannHurwitz_functionField_galois k F E mem_range_of_isAlgClosed
+      mem_range_of_isAlgClosed (ramificationIdx_cast_ne_zero F E)
+      (ramificationIdx_cast_ne_zero F E) S₁ hS₁ S₂ hS₂
+    simp only [primeDeg_eq_one, Nat.cast_one, mul_one, one_div] at hRH
+    rw [hRH, Finset.sum_disjSum, add_assoc]
+    rfl
+
 /-- **The signature of a Galois extension with a fibre of `g³ - g` places.** Then `F` has genus 0,
 and the ramification indices different from 1 are one of the 14 cases of
 `WeierstrassSignature.signature_table`; `e` is the index of the place under the fibre. -/
@@ -187,58 +238,10 @@ theorem signature_of_card [CharZero k] (hg : 3 ≤ genus k E)
       ((genus k E = 3 ∧ placeIdx k F E v = 1 ∧ m = [2, 2, 2, 3]) ∨
         ∃ a b c, m = [a, b, c] ∧
           (genus k E, placeIdx k F E v, a, b, c) ∈ WeierstrassSignature.triangleCases) := by
-  have closed : ∀ (M : Type _) [Field M] [Algebra k M] (f : M), IsAlgebraic k f →
-      f ∈ Set.range (algebraMap k M) := fun M _ _ f hf =>
-    minpoly.mem_range_of_degree_eq_one k f
-      (IsAlgClosed.degree_eq_one_of_irreducible k (minpoly.irreducible hf.isIntegral))
-  have closed' : ∀ (M : Type _) [Field M] [Algebra k M] (f : M), IsAlgebraic k f →
-      f ∈ Set.range (algebraMap k M) := fun M _ _ f hf =>
-    minpoly.mem_range_of_degree_eq_one k f
-      (IsAlgClosed.degree_eq_one_of_irreducible k (minpoly.irreducible hf.isIntegral))
-  obtain ⟨S₁, hS₁⟩ := exists_ramified_finset (B := chart₁ k E) k F E
-  obtain ⟨S₂, hS₂⟩ := exists_ramified_finset (B := chart₂ k E) k F E
-  have tame₁ : ∀ P : HeightOneSpectrum (chart₁ k E),
-      ((ramificationIdx (algebraMap (chart₁ k F) (chart₁ k E)) (below (chart₁ k F) P).asIdeal
-        P.asIdeal : ℕ) : k) ≠ 0 := fun P => by
-    haveI := (below (chart₁ k F) P).isMaximal
-    rw [← ramificationIdxIn_eq_ramificationIdx (below (chart₁ k F) P).asIdeal P.asIdeal F E]
-    exact Nat.cast_ne_zero.2 (ramificationIdxIn_ne_zero (K := F) (L := E) (below _ P).ne_bot)
-  have tame₂ : ∀ P : HeightOneSpectrum (chart₂ k E),
-      ((ramificationIdx (algebraMap (chart₂ k F) (chart₂ k E)) (below (chart₂ k F) P).asIdeal
-        P.asIdeal : ℕ) : k) ≠ 0 := fun P => by
-    haveI := (below (chart₂ k F) P).isMaximal
-    rw [← ramificationIdxIn_eq_ramificationIdx (below (chart₂ k F) P).asIdeal P.asIdeal F E]
-    exact Nat.cast_ne_zero.2 (ramificationIdxIn_ne_zero (K := F) (L := E) (below _ P).ne_bot)
-  have hRH := riemannHurwitz_functionField_galois k F E (closed F) (closed' E) tame₁ tame₂
-    S₁ hS₁ S₂ hS₂
-  simp only [primeDeg_eq_one, Nat.cast_one, mul_one, one_div] at hRH
-  let S : Finset (Place (chart₁ k F) (chart₂ k F)) := S₁.disjSum S₂
-  -- outside `S` the index is 1
-  have hS : ∀ w ∉ S, placeIdx k F E w = 1 := by
-    intro w hw
-    have hpos : fibreCard k F E w ≠ 0 := fun h0 => by
-      have := placeIdx_mul_fibreCard k F E w
-      rw [h0, mul_zero] at this
-      exact Module.finrank_pos.ne this
-    rcases w with w | w
-    · obtain ⟨P, hP⟩ := Finset.card_pos.1 (Nat.pos_of_ne_zero hpos)
-      haveI := w.isMaximal
-      have hb := (mem_primesOverFinset_iff w (factorPrime w ⟨P, hP⟩)).1 hP
-      have h1 := hS₁ (factorPrime w ⟨P, hP⟩) (by
-        rw [hb]; exact fun h => hw (Finset.inl_mem_disjSum.2 h))
-      rw [← ramificationIdxIn_eq_ramificationIdx (below (chart₁ k F) _).asIdeal _ F E, hb] at h1
-      exact h1
-    · obtain ⟨P, hP⟩ := Finset.card_pos.1 (Nat.pos_of_ne_zero hpos)
-      haveI := w.isMaximal
-      have hb := (mem_primesOverFinset_iff w (factorPrime w ⟨P, hP⟩)).1 hP
-      have h1 := hS₂ (factorPrime w ⟨P, hP⟩) (by
-        rw [hb]; exact fun h => hw (Finset.inr_mem_disjSum.2 h))
-      rw [← ramificationIdxIn_eq_ramificationIdx (below (chart₂ k F) _).asIdeal _ F E, hb] at h1
-      exact h1
+  obtain ⟨S, hS, hRH⟩ := exists_riemannHurwitz_finset k F E
   have hsum : ((S.toList.map (placeIdx k F E)).map fun a : ℕ => 1 - (a : ℚ)⁻¹).sum =
-      ∑ w ∈ S₁, (1 - (ramificationIdxIn w.asIdeal (chart₁ k E) : ℚ)⁻¹) +
-        ∑ w ∈ S₂, (1 - (ramificationIdxIn w.asIdeal (chart₂ k E) : ℚ)⁻¹) := by
-    rw [List.map_map, Finset.sum_map_toList, Finset.sum_disjSum]
+      ∑ w ∈ S, (1 - (placeIdx k F E w : ℚ)⁻¹) := by
+    rw [List.map_map, Finset.sum_map_toList]
     rfl
   obtain ⟨h1, m, h2, h3⟩ := signature_of_list (h := genus k F) (n := Module.finrank F E) hg
     (by rw [← hv, placeIdx_mul_fibreCard]) (one_le_placeIdx k F E v)
@@ -250,7 +253,7 @@ theorem signature_of_card [CharZero k] (hg : 3 ≤ genus k E)
       by_cases hvS : v ∈ S
       · exact .inr (List.mem_map.2 ⟨v, Finset.mem_toList.2 hvS, rfl⟩)
       · exact .inl (hS v hvS))
-    (by rw [hsum, hRH]; ring)
+    (by rw [hsum]; exact hRH)
   exact ⟨h1, S, m, hS, h2, h3⟩
 
 end functionField
