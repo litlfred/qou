@@ -130,7 +130,8 @@ def solve_h3_delta(Da):
 deut_witness_path = _pb.witness_path("rho-k-h3a-lp-dual.witness.json", HERE)
 if deut_witness_path.exists():
     deut_w = json.load(open(deut_witness_path))
-    deut_target = float(deut_w['data']['target_yc_delta_sum'])
+    deut_target_str = str(deut_w['data']['target_yc_delta_sum'])
+    deut_target = float(deut_target_str)
     deut_per_lambda = deut_w['data']['per_lambda']
     deut_yc = {}
     for entry in deut_per_lambda:
@@ -226,7 +227,7 @@ witness = {
     ),
     "parameters": {
         "q0": str(q0), "m_e": str(m_e),
-        "deut_target": deut_target,
+        "deut_target": deut_target_str,
         "lr_table_size": f"{len(LR)} pairs → {len(PARTS_6)} H_6 partitions",
     },
     "data": {

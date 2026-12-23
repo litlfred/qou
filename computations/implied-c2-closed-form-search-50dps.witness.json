@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T20:55:41.818004+00:00",
-  "commitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
+  "computedAt": "2026-12-23T08:17:55.194960+00:00",
+  "commitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "assertions": [
     {
       "name": "c_implied_agrees_across_two_algebraic_routes",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1070,
+  "durationMs": 2431,
   "computation": "implied-c2-closed-form-search-50dps",
   "scriptFile": "implied_c2_closed_form_search_50dps.py",
-  "scriptHash": "98191864389e",
-  "scriptCommitSha": "fa63c76b47c5745c3bd2c34598da7c760a2a8c8c",
+  "scriptHash": "3f704b6e3332",
+  "scriptCommitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,

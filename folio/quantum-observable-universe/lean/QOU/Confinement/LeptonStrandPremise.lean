@@ -133,9 +133,19 @@ theorem entry_eq_zero_of_commute_diagonal [NoZeroDivisors K] {n : Type*} [Fintyp
   · exact absurd (sub_eq_zero.mp h3).symm hij
 
 /-- For `1 < q`, distinct integer weights give distinct eigenvalues `q^a`. -/
-theorem zpow_ne_of_ne {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {q : L}
-    (hq : 1 < q) {a b : ℤ} (hab : a ≠ b) : q ^ a ≠ q ^ b :=
-  fun h => hab ((zpow_right_strictMono₀ hq).injective h)
+theorem zpow_ne_of_ne {L : Type*} [CommRing L] [LinearOrder L] [IsStrictOrderedRing L] {q : Lˣ}
+    (hq : 1 < (q : L)) {a b : ℤ} (hab : a ≠ b) : q ^ a ≠ q ^ b := by
+  have key : ∀ n : ℕ, q ^ ((n : ℤ) + 1) ≠ 1 := fun n h => by
+    have e := congrArg Units.val h
+    rw [show (n : ℤ) + 1 = ((n + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast,
+      Units.val_pow_eq_pow_val, Units.val_one] at e
+    exact (one_lt_pow₀ hq (Nat.succ_ne_zero n)).ne' e
+  intro h
+  rcases lt_or_gt_of_ne hab with h' | h'
+  · obtain ⟨n, hn⟩ : ∃ n : ℕ, b - a = n + 1 := ⟨(b - a - 1).toNat, by omega⟩
+    exact key n (by rw [← hn, zpow_sub, h, mul_inv_cancel])
+  · obtain ⟨n, hn⟩ : ∃ n : ℕ, a - b = n + 1 := ⟨(a - b - 1).toNat, by omega⟩
+    exact key n (by rw [← hn, zpow_sub, h, mul_inv_cancel])
 
 /-- Jimbo `Ř` on `V ⊗ V`, basis `uu, ud, du, dd` (as in `ChargedCurrentW`, #8638). -/
 noncomputable def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=

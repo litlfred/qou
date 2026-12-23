@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/quantum-volume-form",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/quantum-volume-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "270c196d47ce",
+          "ts": "c78e624158bc",
+          "lean": "4f583a7ac7d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T07:34:09.000Z",
+        "reviewed_sha": "da38ad52336499754acae69ba6bcec0b48578393",
+        "evidence": "Read statement, narrative proof, QuantumVolumeForm.lean, QuantumExterior.lean, OqMatDefs.lean, OqMatBialgebra.lean, OqMatMinors.lean, OqMatCofactor.lean, OqMatLeibniz.lean and OqSL.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. quantum_volume_form: conjunct 1 is item 1 (sum formula, comul, central); conjunct 2 is item 2 (antipode is the cofactor (-q)^(i-j) minor of the complements, coassociativity, counit; the Hopf algebra is the instance instHopfAlgebraSL, delta on generators is slCoaction_gen); conjunct 3 is item 3 (freeness is QExterior.basis, for all maps f); conjunct 4 is item 4. No hypothesis beyond CommRing and a unit q, so nothing can be vacuous: the algebras are constructed. The proof paragraphs follow the modules: exterior algebra by its cocycle, relations as one braiding equation (isFRT_iff, IsFRT.mul), minors as coefficients (coact), coproduct of a minor (minor_tmul), Laplace and minor_transpose, det_mul_comm, isFRT_op_of_inverse and HopfAlgebra.ofAdjoin."
+      }
+    ]
+  }
+}

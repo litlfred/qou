@@ -6,7 +6,7 @@ import mpmath as mp
 import qou_substrate.precision as _P
 _P.set_compute_dps()
 import composite_beta_error_split_probe as P
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
 ame = json.load(open(os.path.join(COMPD, "data/ame2020.json")), parse_float=str)
@@ -66,4 +66,4 @@ out["C3_holds"] = bool(abs(mpf(out["median_signed_e_rest"])) < abs(mpf(out["medi
 out["C4_holds"] = bool(c4 is not None and c4 < mpf("1.3")) if c4 is not None else None
 print(json.dumps(out, indent=1))
 atomic_write_json(os.path.join(HERE, "beta-scope-drip-line.witness.json"),
-    dict(description="Diagnostic: AME-flag and drip-line scope sets for the beta table; nothing wired.", allPassed=True, checks=dict(n=n == 1009), data=out))
+    q0_stamped(dict(description="Diagnostic: AME-flag and drip-line scope sets for the beta table; nothing wired.", allPassed=True, checks=dict(n=n == 1009), data=out), "proton"))

@@ -1,24 +1,24 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:15:33.339481+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T09:40:14.906026+00:00",
+  "commitSha": "e85fc55916d19fd2e3de52ed86794a2265898660",
   "assertions": [
     {
       "name": "habiro_cross_anchor_evaluated",
       "computed": 7,
       "expected": 7,
       "passed": true,
-      "tolerance": 0.0,
+      "tolerance": 0,
       "source": "Cross-anchor Habiro enumeration"
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 99,
   "computation": "xq-habiro-element-search-probe",
   "scriptFile": "xq_habiro_element_search_probe.py",
-  "scriptHash": "a8cca0b2ebcb",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "dba82e9ef295",
+  "scriptCommitSha": "e85fc55916d19fd2e3de52ed86794a2265898660",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -59,7 +56,7 @@
         "alpha_star_from_q_proton": "0.0292595258892863539608538350832888401787088854501404424459933",
         "H_at_q_muon": "1.00127882322580125900385962404208264500970970214244323258412",
         "required_f_at_q_muon": "1.00127849839971827088586221263535844177021125363381729605502",
-        "residual_ppb_at_q_muon": 324.41132363000656,
+        "residual_ppb_at_q_muon": "324.411323630006547962669476807327073321823770268677357191805",
         "tier": "TIER 2 (near-match)"
       },
       {
@@ -68,7 +65,7 @@
         "alpha_star_from_q_proton": "0.0145504855936243629937482194545304577214070899009842078482779",
         "H_at_q_muon": "1.00127882322734536242250749487326479249878718626064280703334",
         "required_f_at_q_muon": "1.00127849839971827088586221263535844177021125363381729605502",
-        "residual_ppb_at_q_muon": 324.41286576181216,
+        "residual_ppb_at_q_muon": "324.412865761812150216371691754958597171010577844495904510391",
         "tier": "TIER 2 (near-match)"
       },
       {
@@ -77,7 +74,7 @@
         "alpha_star_from_q_proton": "0.00551092185028498901641940795061405667455935240301103171251760",
         "H_at_q_muon": "1.00127882309779288762171329864661106267992366741836920672966",
         "required_f_at_q_muon": "1.00127849839971827088586221263535844177021125363381729605502",
-        "residual_ppb_at_q_muon": 324.2834787081524,
+        "residual_ppb_at_q_muon": "324.283478708152404267385215258377434712344161635304702486497",
         "tier": "TIER 2 (near-match)"
       },
       {
@@ -86,7 +83,7 @@
         "alpha_star_from_q_proton": "0.00678974479036486430971676768640013287499976956612193735568648",
         "H_at_q_muon": "1.00127882306808823088859569280437750070363076820359461733144",
         "required_f_at_q_muon": "1.00127849839971827088586221263535844177021125363381729605502",
-        "residual_ppb_at_q_muon": 324.2538119802834,
+        "residual_ppb_at_q_muon": "324.253811980283392071064596190152501669333730361002353248136",
         "tier": "TIER 2 (near-match)"
       },
       {
@@ -95,7 +92,7 @@
         "alpha_star_from_q_proton": "0.0292221559259296840118371816514749100967247246034391198909009",
         "H_at_q_muon": "1.00127882322616664614556116349449645524721159997570834813243",
         "required_f_at_q_muon": "1.00127849839971827088586221263535844177021125363381729605502",
-        "residual_ppb_at_q_muon": 324.41168855059783,
+        "residual_ppb_at_q_muon": "324.411688550597857488647777521936528381360799090345094667634",
         "tier": "TIER 2 (near-match)"
       },
       {
@@ -104,7 +101,7 @@
         "alpha_star_from_q_proton": "0.00678974479036486430971676768640013287499976956612193735568648",
         "H_at_q_muon": "1.00127882306808823088859569280437750070363076820359461733144",
         "required_f_at_q_muon": "1.00127849839971827088586221263535844177021125363381729605502",
-        "residual_ppb_at_q_muon": 324.2538119802834,
+        "residual_ppb_at_q_muon": "324.253811980283392071064596190152501669333730361002353248136",
         "tier": "TIER 2 (near-match)"
       },
       {
@@ -113,7 +110,7 @@
         "alpha_star_from_q_proton": "2.98043905202032268884579305587596034005564201057865661393280",
         "H_at_q_muon": "1.00127882349589622389904843229393728538531297643072452893056",
         "required_f_at_q_muon": "1.00127849839971827088586221263535844177021125363381729605502",
-        "residual_ppb_at_q_muon": 324.68107371984354,
+        "residual_ppb_at_q_muon": "324.681073719843556295960280856906714603947529434442765264244",
         "tier": "TIER 2 (near-match)"
       }
     ],

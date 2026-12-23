@@ -16,8 +16,7 @@ Lean proofs of the **lepton-tower closure structural identities**
 Equivalent fundamental identity:
   [4]_q = (2 + h²) · [2]_q
 
-Numerically at q₀ ≈ 1.110, this factor = 1.4893; closes T6 to
-0.034 % of CODATA m_μ/m_e.
+Numerically at q₀ ≈ 1.110, this factor = 1.4893.
 
 ## Tau (PR #1253 amphichiral probe — candidate 10_43 closure)
 
