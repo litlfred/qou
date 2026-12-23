@@ -3,16 +3,16 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/markov-chain-fluctuations",
-    "path": "folio/quantum-observable-universe/mass-theory/markov-chain-fluctuations"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/wigner-2-coefficient-interpretation",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/wigner-2-coefficient-interpretation"
   },
   "criteria": {
     "fit-section-chapter": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -38,8 +38,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -53,8 +53,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -68,8 +68,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -83,8 +83,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -98,8 +98,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -113,8 +113,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -128,8 +128,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -143,8 +143,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -158,8 +158,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -173,8 +173,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -188,8 +188,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -203,8 +203,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -218,8 +218,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -248,8 +248,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
-        "reviewed_at": "2026-07-08T15:03:06.000Z",
-        "reviewed_sha": "1c6455f6478e04e67cd1721ea04041462240e10a",
+        "reviewed_at": "2026-07-08T18:06:12.000Z",
+        "reviewed_sha": "7fd8d7733955eac4b301850b7def7f7d9e40c3e7",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -262,8 +262,8 @@
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -279,8 +279,8 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -308,175 +308,171 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.400Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Three-layer remark read in full. Content checks out: the Feray-Meliot q-Plancherel CLT rate O(k^-1/2) is the standard CLT rate, and the Bozejko-Speicher q-Gaussian genuinely requires |q| < 1, so it does fail at a substrate q_0 > 1 as claimed. Eight of ten categories clean."
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.479Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Three-layer remark read in full. Content checks out: the Feray-Meliot q-Plancherel CLT rate O(k^-1/2) is the standard CLT rate, and the Bozejko-Speicher q-Gaussian genuinely requires |q| < 1, so it does fail at a substrate q_0 > 1 as claimed. Eight of ten categories clean."
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.538Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Three-layer remark read in full. Content checks out: the Feray-Meliot q-Plancherel CLT rate O(k^-1/2) is the standard CLT rate, and the Bozejko-Speicher q-Gaussian genuinely requires |q| < 1, so it does fail at a substrate q_0 > 1 as claimed. Eight of ten categories clean."
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.590Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Three-layer remark read in full. Content checks out: the Feray-Meliot q-Plancherel CLT rate O(k^-1/2) is the standard CLT rate, and the Bozejko-Speicher q-Gaussian genuinely requires |q| < 1, so it does fail at a substrate q_0 > 1 as claimed. Eight of ten categories clean."
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.640Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Three-layer remark read in full. Content checks out: the Feray-Meliot q-Plancherel CLT rate O(k^-1/2) is the standard CLT rate, and the Bozejko-Speicher q-Gaussian genuinely requires |q| < 1, so it does fail at a substrate q_0 > 1 as claimed. Eight of ten categories clean."
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.693Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Three-layer remark read in full. Content checks out: the Feray-Meliot q-Plancherel CLT rate O(k^-1/2) is the standard CLT rate, and the Bozejko-Speicher q-Gaussian genuinely requires |q| < 1, so it does fail at a substrate q_0 > 1 as claimed. Eight of ten categories clean."
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
-        "result": "fail",
+        "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.743Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "severity": "minor",
-        "evidence": "The block's final two sentences restate the 'Inner chain' paragraph in fresh wording and add nothing: that paragraph already says 'The Bozejko-Speicher noncommutative $q$-Gaussian fails at the substrate value $q_0 \\approx 1.11 > 1$. The required substitute is the Perron-Frobenius dominant eigenvalue proxy'; the closer says 'Invoking a \"$q$-Gaussian limit\" at the physical substrate is incorrect. The Perron-Frobenius estimate is the required inner-chain convergence mechanism.'",
-        "notes": "proposed: delete both closing sentences \u2014 the caveat is fully stated where it belongs, under 'Inner chain'. Flagged rather than deleted because the block is tagged 'caveat' and the closer is where a reader skimming for the caveat will look; moving versus deleting is an author call."
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ],
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.797Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Three-layer remark read in full. Content checks out: the Feray-Meliot q-Plancherel CLT rate O(k^-1/2) is the standard CLT rate, and the Bozejko-Speicher q-Gaussian genuinely requires |q| < 1, so it does fail at a substrate q_0 > 1 as claimed. Eight of ten categories clean."
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ],
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
-        "result": "fail",
+        "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.845Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "severity": "minor",
-        "evidence": "The opening line 'The two-chain decomposition exhibits PRECISE error bounds' claims precision the block does not deliver: the outer bound is an asymptotic rate O(k^-1/2), the inner one is an unquantified 'proxy', and the operational rate $C \\cdot r^{-(k-3)}$ names neither $C$ nor $r$.",
-        "notes": "proposed: 'The two-chain decomposition has a separate error bound on each chain.'"
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "12af45830e9b",
-          "ts": "80d1da077524"
+          "md": "4f36f64728c6",
+          "ts": "0ef099d3f0c9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:pq_08",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:20:07.904Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Three-layer remark read in full. Content checks out: the Feray-Meliot q-Plancherel CLT rate O(k^-1/2) is the standard CLT rate, and the Bozejko-Speicher q-Gaussian genuinely requires |q| < 1, so it does fail at a substrate q_0 > 1 as claimed. Eight of ten categories clean."
+        "reviewed_at": "2026-08-22T06:38:29.756Z",
+        "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
+        "evidence": "Full read (2 paragraphs). \"occupy the exact isospin midpoint\" and \"cancels exactly\" are precise, not inflated - $h/2$ is exactly the mean of the eigenvalues $q$ and $-q^{-1}$. No trap constructions."
       }
     ]
   }

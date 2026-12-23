@@ -6207,7 +6207,7 @@
   "QOUBlocks:MassHabiroPlancherel.PropRigidMonoidalStructuralGapInvariance": {
    "library": "QOUBlocks",
    "module": "MassHabiroPlancherel.PropRigidMonoidalStructuralGapInvariance",
-   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/prop-rigid-monoidal-structural-gap-invariance.lean",
+   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/prop-rigid-monoidal-structural-gap-invariance.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6933,7 +6933,7 @@
   "QOUBlocks:MassArchimedeanRealisation.WedderburnAsNoncommFourier": {
    "library": "QOUBlocks",
    "module": "MassArchimedeanRealisation.WedderburnAsNoncommFourier",
-   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/wedderburn-as-noncomm-fourier.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/wedderburn-as-noncomm-fourier.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -6966,7 +6966,7 @@
   "QOUBlocks:MassArchimedeanRealisation.WedderburnWeightCanonical": {
    "library": "QOUBlocks",
    "module": "MassArchimedeanRealisation.WedderburnWeightCanonical",
-   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/wedderburn-weight-canonical.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8846,7 +8846,7 @@
   "QOUBlocks:PredictedSpectra.ShellClosureNormalForm": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.ShellClosureNormalForm",
-   "source": "folio/quantum-observable-universe/mass-archimedean-realisation/shell-closure-normal-form.lean",
+   "source": "folio/quantum-observable-universe/mass-habiro-plancherel/shell-closure-normal-form.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
