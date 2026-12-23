@@ -1,4 +1,4 @@
-import Mathlib.Analysis.InnerProductSpace.Convex
+import QOU.Transcendental.MathlibExt.SplitSphereCut
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Topology.Homotopy.Contractible
 
@@ -14,7 +14,7 @@ sides of the equator `e = 0`. If the inclusion of the equator in a subset of `S`
 line meets `S` only in `p` and `p'`, so the projection has no zero on the subset
 (`eq_or_eq_of_proj_eq_zero`) and can be normalised to a map to the equator. On the equator the
 projection is the translation by `-c`, where `c` is the point in which the line meets the
-hyperplane. The line passes the inside of the ball there, `‖c‖ < 1` (`norm_cut_lt`), so moving `c`
+hyperplane. This point is inside the ball (`norm_cut_lt`), so moving `c`
 to `0` deforms the normalised translation to the identity. So the identity of the equator is
 null-homotopic when the inclusion is.
 -/
@@ -27,9 +27,6 @@ open Metric Set
 open scoped unitInterval
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-
-/-- A point of the line through `p` and `p'` in the hyperplane `e = 0`. -/
-noncomputable def cut (e p p' : V) : V := p - (inner ℝ p e / inner ℝ (p - p') e) • (p - p')
 
 /-- The projection along the line through `p` and `p'` to the hyperplane `e = 0`. -/
 noncomputable def proj (e p p' x : V) : V := x - p - (inner ℝ (x - p) e / inner ℝ (p - p') e) • (p - p')
@@ -65,19 +62,6 @@ theorem eq_or_eq_of_proj_eq_zero {e p p' x : V} (hp : ‖p‖ = 1) (hp' : ‖p'�
     have h7 : p - p' = 0 := norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h6)
     rw [h1, h7, smul_zero, add_zero]
 
-/-- The line meets the hyperplane inside the ball. -/
-theorem norm_cut_lt {e p p' : V} (hp : ‖p‖ = 1) (hp' : ‖p'‖ = 1) (h : 0 < inner ℝ p e)
-    (h' : inner ℝ p' e < 0) : ‖cut e p p'‖ < 1 := by
-  set c := inner ℝ p e / inner ℝ (p - p') e with hc
-  have h1 : inner ℝ (p - p') e = inner ℝ p e - inner ℝ p' e := inner_sub_left _ _ _
-  have h2 : 0 < c := by rw [hc, h1]; exact div_pos h (by linarith)
-  have h3 : c < 1 := by rw [hc, h1, div_lt_one (by linarith)]; linarith
-  have h4 : cut e p p' = (1 - c) • p + c • p' := by
-    rw [cut, ← hc, sub_smul, one_smul, smul_sub]; abel
-  have hne : p ≠ p' := fun h5 => by rw [h5] at h; linarith
-  rw [h4]
-  exact norm_combo_lt_of_ne hp.le hp'.le hne (by linarith) h2 (by ring)
-
 /-- **A sphere between two points of a sphere is essential in the complement of these points.** If the inclusion of
 the equator `e = 0` of the unit sphere in a set that misses a point on each side is null-homotopic,
 then the equator is contractible. -/
@@ -105,12 +89,13 @@ theorem contractible_of_nullhomotopic {e p p' : V} (hp : ‖p‖ = 1) (hp' : ‖
     simp only [conj_trivial]
     rw [div_mul_cancel₀ _ hd, sub_self]
   let c : (ℝ ∙ e)ᗮ := ⟨cut e p p', hcut⟩
-  have hc : ‖c‖ < 1 := norm_cut_lt hp hp' h h'
+  have hc := norm_cut_lt hp hp' h h'
   let F : C(I × sphere (0 : (ℝ ∙ e)ᗮ) 1, {w : (ℝ ∙ e)ᗮ // w ≠ 0}) :=
     ⟨fun z => ⟨(z.2 : (ℝ ∙ e)ᗮ) - (z.1 : ℝ) • c, fun h1 => by
       have h2 : ‖(z.2 : (ℝ ∙ e)ᗮ)‖ = 1 := mem_sphere_zero_iff_norm.mp z.2.2
       rw [sub_eq_zero.mp h1, norm_smul, Real.norm_of_nonneg z.1.2.1] at h2
-      nlinarith [z.1.2.1, z.1.2.2, norm_nonneg c]⟩, by fun_prop⟩
+      change (z.1 : ℝ) * ‖cut e p p'‖ = 1 at h2
+      nlinarith [z.1.2.1, z.1.2.2, norm_nonneg (cut e p p')]⟩, by fun_prop⟩
   have hid : (ContinuousMap.id (sphere (0 : (ℝ ∙ e)ᗮ) 1)).Homotopic (nrm.comp (r.comp i)) := by
     refine ⟨⟨nrm.comp F, fun x => ?_, fun x => ?_⟩⟩
     · refine Subtype.ext ?_

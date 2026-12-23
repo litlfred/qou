@@ -1,6 +1,6 @@
 import MathlibExt.SingularSphere
-import MathlibExt.SphereCoveringLift
 import MathlibExt.SplitSphereEssential
+import QOU.Transcendental.MathlibExt.SphereCoveringLift
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.NormedSpace.Connected
 
@@ -82,17 +82,18 @@ theorem no_contractible_cover {n : ℕ} (hV : finrank ℝ V = n + 4) {e p p' : V
   let i : C(sphere (0 : (ℝ ∙ e)ᗮ) 1, X) :=
     ⟨fun x => ⟨((x : (ℝ ∙ e)ᗮ) : V), heq _ (mem_sphere_zero_iff_norm.mp x.2)
       (Submodule.mem_orthogonal_singleton_iff_inner_left.mp (x : (ℝ ∙ e)ᗮ).2)⟩, by fun_prop⟩
-  obtain ⟨g, hg⟩ := exists_lift hq hs hu (isPreconnected_sphere h3 0 1) (NormedSpace.sphere_nonempty.mpr zero_le_one)
+  obtain ⟨g₀, hg₀, hg⟩ := exists_lift hq hs hu
+    (isPreconnected_sphere h3 0 1) (NormedSpace.sphere_nonempty.mpr zero_le_one)
     ((ψ.symm : C(X, Z)).comp i)
+  let g : C(sphere (0 : (ℝ ∙ e)ᗮ) 1, Y) := ⟨g₀, hg₀⟩
   obtain ⟨y, hy⟩ := id_nullhomotopic Y
   let Q : C(Y, X) := (ψ : C(Z, X)).comp ⟨q, hq.continuous⟩
   have hn : i.Nullhomotopic := by
     refine ⟨ψ (q y), ?_⟩
     have h4 : (Q.comp ((ContinuousMap.id Y).comp g)).Homotopic (Q.comp ((ContinuousMap.const Y y).comp g)) :=
       (ContinuousMap.Homotopic.refl Q).comp (hy.comp (ContinuousMap.Homotopic.refl g))
-    have h5 : Q.comp ((ContinuousMap.id Y).comp g) = i := ContinuousMap.ext fun x => by
-      change ψ (q (g x)) = i x
-      rw [hg]; exact ψ.apply_symm_apply _
+    have h5 : Q.comp ((ContinuousMap.id Y).comp g) = i := ContinuousMap.ext fun x =>
+      (congrArg ψ (hg x)).trans (ψ.apply_symm_apply _)
     rw [h5] at h4
     exact h4
   exact not_contractible_sphere (n := n + 2) h1 (contractible_of_nullhomotopic hp hp' h h' hX i (fun _ => rfl) hn)

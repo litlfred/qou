@@ -4,6 +4,8 @@ import Mathlib.Topology.Homotopy.Lifting
 /-!
 # Maps from a sphere lift to a covering
 
+Archimedean step: T3 `MathlibExt.SplitSphere.exists_lift`
+
 Let `S` be the unit sphere of a real inner product space `W` and `u` a unit vector, and suppose that
 the equator of `u` is connected and compact. Every continuous map from `S` to a space lifts to each
 covering of that space (`MathlibExt.SplitSphere.exists_lift`).
@@ -27,24 +29,24 @@ variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 /-- The point of the unit sphere at the height `s` over the point `a` of the equator of `u`. -/
 noncomputable def polar (u a : W) (s : ℝ) : W := √(1 - s ^ 2) • a + s • u
 
-theorem norm_polar {u a : W} (hu : ‖u‖ = 1) (ha : ‖a‖ = 1) (h : inner ℝ a u = 0) {s : ℝ}
-    (hs : s ^ 2 ≤ 1) :
-    ‖polar u a s‖ = 1 := by
-  have h1 : ‖polar u a s‖ ^ 2 = 1 := by
-    rw [polar, norm_add_sq_real, norm_smul, norm_smul, inner_smul_left, inner_smul_right, h, hu, ha, mul_one,
-      mul_one, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs, Real.sq_sqrt (by linarith)]
-    simp
-  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h1
-
-theorem inner_polar {u a : W} (hu : ‖u‖ = 1) (h : inner ℝ a u = 0) (s : ℝ) : inner ℝ (polar u a s) u = s := by
-  rw [polar, inner_add_left, inner_smul_left, inner_smul_left, h, real_inner_self_eq_norm_sq, hu]
-  simp
-
 /-- **Maps from a sphere lift to a covering**, for a sphere whose equator is connected. -/
 theorem exists_lift {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p : Y → X} (hp : IsCoveringMap p)
     (hsurj : Function.Surjective p) {u : W} (hu : ‖u‖ = 1) (hc : IsPreconnected (sphere (0 : (ℝ ∙ u)ᗮ) 1))
     (hne : (sphere (0 : (ℝ ∙ u)ᗮ) 1).Nonempty) [CompactSpace (sphere (0 : (ℝ ∙ u)ᗮ) 1)]
-    (f : C(sphere (0 : W) 1, X)) : ∃ g : C(sphere (0 : W) 1, Y), ∀ x, p (g x) = f x := by
+    (f : C(sphere (0 : W) 1, X)) :
+    ∃ g : sphere (0 : W) 1 → Y, Continuous g ∧ ∀ x, p (g x) = f x := by
+  have norm_polar : ∀ {a : W}, ‖a‖ = 1 → inner ℝ a u = 0 → ∀ {s : ℝ}, s ^ 2 ≤ 1 →
+      ‖polar u a s‖ = 1 := by
+    intro a ha h s hs
+    have h1 : ‖polar u a s‖ ^ 2 = 1 := by
+      rw [polar, norm_add_sq_real, norm_smul, norm_smul, inner_smul_left, inner_smul_right, h, hu, ha, mul_one,
+        mul_one, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs, Real.sq_sqrt (by linarith)]
+      simp
+    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h1
+  have inner_polar : ∀ {a : W}, inner ℝ a u = 0 → ∀ s : ℝ, inner ℝ (polar u a s) u = s := by
+    intro a h s
+    rw [polar, inner_add_left, inner_smul_left, inner_smul_left, h, real_inner_self_eq_norm_sq, hu]
+    simp
   let A := sphere (0 : (ℝ ∙ u)ᗮ) 1
   haveI : PreconnectedSpace A := Subtype.preconnectedSpace hc
   haveI : Nonempty A := hne.to_subtype
@@ -54,7 +56,7 @@ theorem exists_lift {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p :
   have hI : ∀ t : I, (2 * (t : ℝ) - 1) ^ 2 ≤ 1 := fun t => by nlinarith [t.2.1, t.2.2]
   let Q : C(I × A, sphere (0 : W) 1) :=
     ⟨fun z => ⟨polar u (z.2 : (ℝ ∙ u)ᗮ) (2 * (z.1 : ℝ) - 1),
-      mem_sphere_zero_iff_norm.mpr (norm_polar hu (hA z.2) (hAu z.2) (hI z.1))⟩, by unfold polar; fun_prop⟩
+      mem_sphere_zero_iff_norm.mpr (norm_polar (hA z.2) (hAu z.2) (hI z.1))⟩, by unfold polar; fun_prop⟩
   have hQ : ∀ z, ((Q z : sphere (0 : W) 1) : W) = polar u (z.2 : (ℝ ∙ u)ᗮ) (2 * (z.1 : ℝ) - 1) := fun _ => rfl
   have h0 : ∀ a a' : A, Q (0, a) = Q (0, a') := fun a a' => Subtype.ext (by
     rw [hQ, hQ, polar, polar]; norm_num)
@@ -82,7 +84,7 @@ theorem exists_lift {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p :
     rw [hQ, hQ] at h2
     have h3 : (t : ℝ) = t' := by
       have := congrArg (fun w => inner ℝ w u) h2
-      simp only [inner_polar hu (hAu _)] at this
+      simp only [inner_polar (hAu _)] at this
       linarith
     obtain rfl : t = t' := Subtype.ext h3
     by_cases ht0 : t = 0
@@ -131,7 +133,7 @@ theorem exists_lift {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p :
       change √(1 - s ^ 2) • ((√(1 - s ^ 2))⁻¹ • ((x : W) - s • u)) + s • u = x
       rw [smul_smul, mul_inv_cancel₀ h3, one_smul, sub_add_cancel]
   have hq : Topology.IsQuotientMap Q := Q.continuous.isClosedMap.isQuotientMap Q.continuous hQs
-  refine ⟨hq.lift G hfib, fun x => ?_⟩
+  refine ⟨hq.lift G hfib, (hq.lift G hfib).continuous, fun x => ?_⟩
   obtain ⟨z, rfl⟩ := hQs x
   rw [← hG z]
   exact congrArg p (congrFun (congrArg DFunLike.coe (hq.lift_comp G hfib)) z)
