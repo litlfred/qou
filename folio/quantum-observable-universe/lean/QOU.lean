@@ -1111,6 +1111,7 @@ import QOU.LiftingDescent.TwistedEquivalence
 import QOU.LiftingDescent.DeformationClasses
 import QOU.LiftingDescent.FineLayers
 import QOU.LiftingDescent.OneParameter
+import QOU.LiftingDescent.SmoothAlgebra
 import QOU.Core.Cech.SimplexPieces
 import QOU.Core.Cech.EdgeSubdivMaps
 import QOU.Core.Cech.SquaredLength
