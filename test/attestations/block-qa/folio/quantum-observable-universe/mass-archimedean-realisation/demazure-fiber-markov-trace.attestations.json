@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace",
-    "path": "folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/demazure-fiber-markov-trace",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/demazure-fiber-markov-trace"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

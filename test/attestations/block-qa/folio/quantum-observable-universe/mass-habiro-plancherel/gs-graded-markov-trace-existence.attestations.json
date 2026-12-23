@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/gs-graded-markov-trace-existence",
-    "path": "folio/quantum-observable-universe/mass-theory/gs-graded-markov-trace-existence"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/gs-graded-markov-trace-existence",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/gs-graded-markov-trace-existence"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
