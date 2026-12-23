@@ -1,5 +1,6 @@
 ---
 # qou-klt2
+$schema: bean/1.0.0
 title: Prove the link-type count and the Markov weights instead of citing them (#17965)
 status: in-progress
 type: task
