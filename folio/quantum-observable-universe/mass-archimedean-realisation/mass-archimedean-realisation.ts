@@ -101,6 +101,8 @@ export default chapter({
       label: "sec:mass-geometric-face",
       blocks: [
         "mass-geometric-face-intro",
+        "torus-links-not-hyperbolic",
+        "torus-links-not-hyperbolic-proof",
         "thurston-volume-additivity",
         "archimedean-realisation-volume-compatibility",
         "flat-tetrahedron-zero-volume",
