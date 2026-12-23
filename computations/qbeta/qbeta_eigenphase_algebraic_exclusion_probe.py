@@ -51,11 +51,16 @@ at C in the same breath as this probe excludes it.
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 import sympy as sp
 from mpmath import mp
 
-mp.dps = 60
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(60)
 
 s = sp.symbols("s", positive=True)
 T = sp.symbols("T")
