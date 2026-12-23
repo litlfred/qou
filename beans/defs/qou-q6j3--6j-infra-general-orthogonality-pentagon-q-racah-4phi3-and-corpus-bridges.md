@@ -33,3 +33,5 @@ Items 1 and 2. Plan: symmetric form of Biedenharn-Elliott in the Racah sums, sum
 - 2026-12-23 16:10Z: OWNER APPROVED the 6j PR (tap 15:57:32Z, DR-2436): open it once PR 18374 has merged. Old bytes of the certificate and of the four files built on it are in fsh-guts (retired-blocks/2026-12-23-racah-certificate, 20da5f3caa). Item 5 (root of unity) DONE locally, branch sixjroot, bundle in the project files: `MathlibExt.QuantumSixJ.quantum_sixJ_identities_root`, pentagon and orthogonality with sums over colours <= r-2 for [r]=0 and [1..r-1] units, every commutative ring; one induction for this and the generic case (r=0). New proposition prop:quantum-six-j-root-of-unity. Not covered by the approval; own card.
 
 - 2026-12-23 16:45Z: PR #18457 opened (head 00e20cc8ce) and handed to the merge steward: items 1-4. Root-of-unity case (item 5) on local branch sixjroot, own card open.
+
+- 2026-12-23: PR #18457 merged 17:55:46Z as a225642d3c (items 1-4). Item 5 (root of unity) waits for the owner's card.

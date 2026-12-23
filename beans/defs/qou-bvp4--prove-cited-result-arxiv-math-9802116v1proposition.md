@@ -26,3 +26,5 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 
 ## Claim 2026-12-23T17:41:14Z
 Claimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk, after PR 18457). The linked declaration is a `def` that carries its proof (no sorry), so the audit reads it as stated. Plan: one theorem per proposition that states all its clauses, over a commutative ring, in a new Lean file.
+
+- 2026-12-23: theorem written and proved, audit rung 'proved', PR #18489 (head 555103f6b8). Close when it merges.
