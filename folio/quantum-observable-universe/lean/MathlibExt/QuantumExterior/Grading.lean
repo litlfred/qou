@@ -110,6 +110,16 @@ theorem comp_of_mem [DecidableEq G] {d : Fin m → G} {g : G} {a : QExt q n m}
   change (degHom d a : G →₀ QExt q n m) g' = _
   rw [mem_part.1 ha, Finsupp.single_apply]
 
+theorem comp_mem [DecidableEq G] (d : Fin m → G) (g : G) (a : QExt q n m) : comp d g a ∈ part q n d g := by
+  have ha : a ∈ Submodule.span R {a : QExt q n m | ∃ (K : ℕ) (g : Fin K → _), a = letters q g} := by
+    rw [span_letters]; trivial
+  refine Submodule.span_le (p := (part q n d g).comap (comp d g)).2 ?_ ha
+  rintro _ ⟨K, w, rfl⟩
+  rw [SetLike.mem_coe, Submodule.mem_comap, comp_of_mem (letters_mem d w)]
+  split_ifs with h
+  · rw [← h]; exact letters_mem d w
+  · exact Submodule.zero_mem _
+
 variable (q n) in
 /-- **The algebra is the direct sum of its homogeneous parts.** -/
 theorem isInternal_part [DecidableEq G] (d : Fin m → G) :
