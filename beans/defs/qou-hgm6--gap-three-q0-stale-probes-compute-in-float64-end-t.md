@@ -2,14 +2,14 @@
 # qou-hgm6
 $schema: bean/1.0.0
 title: 'GAP: three q0-stale probes compute in float64 end-to-end — the literal cannot be drained without fixing that first'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-04T02:45:28Z
-updated_at: 2026-11-29T10:26:39Z
+updated_at: 2026-12-23T03:50:00Z
 parent: qou-2002
 ---
 
@@ -100,3 +100,5 @@ On main 34df18fb90d two of the three float64 producers are already fixed: `probe
 ## 2026-12-22 one of three done (thread "Prove the 3D binding network conjectures")
 
 `computations/a3_magnitude_berezinian_crossterm_probe.py` now uses exact rational arithmetic (PR #17247, issue #17246); same verdict. The other two probes are untouched; claim released.
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) to upgrade the 3 end-to-end float64 q0-stale probes (`rho_binding_constancy_probe.py`, `a3_magnitude_berezinian_crossterm_probe.py`, `saddle_offset_zero_location_probe.py`) to full arbitrary-precision `mpmath`/exact arithmetic with canonical `q0` provenance.

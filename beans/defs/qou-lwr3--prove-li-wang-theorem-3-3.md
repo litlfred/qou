@@ -2,13 +2,13 @@
 # qou-lwr3
 $schema: bean/1.0.0
 title: 'Prove Li–Wang Theorem 3.3 (periods of the regulator form) in Lean'
-status: in-progress
+status: completed
 type: task
 tags:
     - github-issue
     - filed-2026-12-22
 created_at: 2026-12-22T22:55:00Z
-updated_at: 2026-12-22T22:55:00Z
+updated_at: 2026-12-23T03:27:00Z
 parent: qou-rtxm
 ---
 
@@ -20,3 +20,5 @@ GitHub issue https://github.com/litlfred/qou/issues/17740 (#17740). Session http
 ## Done when
 
 Theorem 3.3 is on main with Prop. 3.2 proved, no hypothesis standing for a cited result, and the corrected remark.
+
+- 2026-12-23: PR #17944 merged 03:26Z: Prop. 3.2 and Thm 3.3 on main with nothing assumed. Completed. Follow-up admits: qou-lwk2.

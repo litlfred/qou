@@ -2,13 +2,13 @@
 # qou-y7o7
 $schema: bean/1.0.0
 title: Discharge NT-T4 TransferLemmas → UNCONDITIONAL strong-AJ (provide the class instance)
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-20T04:47:59Z
-updated_at: 2026-12-22T23:59:05Z
+updated_at: 2026-12-23T03:55:00Z
 parent: c7vs
 ---
 
@@ -40,3 +40,5 @@ Defect found: `NoLowOrderHomogAnnihilator` in AJMinimality.lean quantifies over 
 ## 2026-12-23 00:25Z proved, waiting for the owner's card
 Nguyen–Tran, Theorem 1 (`strong_AJ_figure_eight`) and minimality of the recurrence (`eq_zero_of_order_two`) are proved in Lean with standard axioms only, in `QOU/BraidsAndKnots/StrongAJFigureEightTheorem.lean` and six supporting files. Patch 0003 in `/mnt/project-files/milestone-drain-2026-12-22/round5/blitvic/`. Not pushed: it goes in the next batch after PR 17803 merges and the owner taps.
 Inputs that stay definitions: Habiro's formula for the coloured Jones function and the A-polynomial. `TransferLemmas` (the principal-ideal claim) is a different, stronger statement than the source's theorem and stays conditional.
+
+## 2026-12-23 Done: the source's theorem is on main, PR 17912 (merge fae96273e0), after the owner's card. `TransferLemmas` (principal ideal) is stronger than the source and stays conditional; it is not part of this result.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T03:43:44Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-23T03:52:37Z
 parent: qou-5vkl
 ---
 
@@ -502,3 +502,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-23 — re-measured on main (thread "Drain the stability backlog chores")
+
+`bun folio/pipeline/witness-substitution-audit.ts` on origin/main: 4872 blocks scanned, 453 quote high-precision literals, **358 failing** (was 217 of 2705 on 2026-08-10): unsourced-literal 79 blocks (9841 literals), no-witness-declared 279 blocks, externally-attributed 42 (reported, not failing). The 2026-08-16 conclusion stands: number matching cannot close this; the general fix is provenance at the source (a substitution mechanism that renders a quoted value from a named witness field, or producers declaring consuming blocks). That is a platform design change, so it is not drained block by block here.

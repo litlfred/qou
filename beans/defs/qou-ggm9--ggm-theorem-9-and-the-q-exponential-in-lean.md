@@ -24,3 +24,5 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 - [ ] After PR #17736 (library entries) and this one are merged: set the three claims to proved, linked to the theorems above.
 
 2026-12-23: PR #17789 merged. Theorem 9 is now also proved for numerical q with |q| != 1 in any complete normed field (`QOU/Transcendental/QCalculus/GGMFigureEightNumeric/`, `fundamental_matrix`), reviewed. Library rows of the quantum dilogarithm: PR #17860. Branch `claude/library-three-published-theorems` carries Theorem 9, Goncharov-Kenyon 4.7 (`MathlibExt/DimerSpiderMove.lean`) and Dipper-James for compositions (`HeckeTemperleyLieb/CompositionDominance.lean`); it waits for a reading, the full ratchet run and litlfred's card.
+
+2026-12-23: PR #17860 (library rows of the quantum dilogarithm) merged. The numerical-q extension waits for litlfred's card.

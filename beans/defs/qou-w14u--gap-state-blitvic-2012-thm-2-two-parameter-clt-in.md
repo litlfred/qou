@@ -2,10 +2,10 @@
 # qou-w14u
 $schema: bean/1.0.0
 title: 'GAP: state Blitvic 2012 Thm 2 (two-parameter CLT) in Lean; fix hecke-satisfies-blitvic-hypothesis misreading'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-12-22T23:59:05Z
+updated_at: 2026-12-23T03:55:00Z
 parent: qou-5tog
 ---
 
@@ -30,3 +30,5 @@ Owner 2026-12-22 22:52Z: approved results "really need to be fully lien proved a
 Plan: (A) reordering a word gives a product of commutation coefficients times the block moments; (B) words that are not pair partitions contribute O(N^(-1/2)); (C) almost-sure law for sums over injections of products of i.i.d. edge weights with a first moment only: truncate, second moments plus Borel-Cantelli for the bounded part, and a maximal inequality for averages over injections (exchangeability) for the tail. The statement on main assumes only E mu^2 finite, which is enough for (C).
 
 2026-12-22 23:59Z: Theorem 2 PROVED, standard axioms: `blitvic_theorem_2` in QOU/Transcendental/Analysis/BlitvicTwoParameterClt/Theorem2.lean. Patch in /mnt/project-files/milestone-drain-2026-12-22/round5/blitvic; owner card pending. The old `Statement` lacked `StarModule C A` (star conjugate-linear).
+
+## 2026-12-23 Done: on main, PR 17912 (merge fae96273e0), after the owner's card.

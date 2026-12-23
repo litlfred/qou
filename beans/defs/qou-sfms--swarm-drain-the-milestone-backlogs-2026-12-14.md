@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-23T01:58:45Z
+updated_at: 2026-12-23T03:24:00Z
 parent: qou-swrm
 ---
 
@@ -711,3 +711,7 @@ PR 17774 (five corrections, #17773) merged on 23 December 2026.
 
 ## 2026-12-23 (01:55Z) - lane R5-N1
 R-matrix of U_q(g) for every finite type PROVED (standard axioms, no admit); on one owner card with qou-07pq, branch claude/project-thread-ulzdgk f357984bc69.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+2026-12-23 (lane: open conjectures). Three more cited classes are now proved in Lean, saved on local branches and offered to the owner on one card with Haberland (#17888): Koblitz–Ogus criterion (#17914, class DeligneKoblitzOgus removed); Gauss-sum criterion (#17932): the class StickelbergerTateType was FALSE (F_16, N = 5, m = [1/5] − 3[2/5]) and is replaced by a proved criterion over integral domains; Gross–Koblitz formula (#17959, class GrossKoblitz removed, MoritaGamma.gaussSum_eq in QOU/Transcendental/MathlibExt/GrossKoblitz/). Patch: /mnt/project-files/open-conjectures-lane/koblitz-ogus-stickelberger-grosskoblitz.patch. Standard axioms only.

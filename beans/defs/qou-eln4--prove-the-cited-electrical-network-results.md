@@ -2,13 +2,13 @@
 # qou-eln4
 $schema: bean/1.0.0
 title: 'Prove the cited electrical-network results in Lean'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-citations
 created_at: 2026-12-22T23:35:00Z
-updated_at: 2026-12-22T23:35:00Z
+updated_at: 2026-12-23T03:30:00Z
 parent: b9cj
 ---
 
@@ -18,3 +18,6 @@ Doyle–Snell Theorem 1.4 (series, parallel), Foster 1924 Theorem 1 (reactance t
 
 ## Done when
 The proofs are on main and the four library entries point at them.
+
+## 2026-12-23
+Done: PR #17915 is merged and the four library entries point at the proofs on main.

@@ -22,3 +22,5 @@ Owner direction, 2026-12-22 22:52Z, verbatim: "There have been several PRS that 
 Every sentence of the remark is a Lean theorem or is reworded to what is proved.
 
 Claimed 2026-12-23 by thread "Complete the universe chapter, blocks A–M", https://claude.ai/code/session_01Qmmkt4rWNKiWgFepCMM6CW. Relation: qou-cxac (evaluation Geom(K)) uses the dualizing complex of def:rigid-dualizing-complex.
+
+2026-12-23: proved in Lean over any commutative ring, standard axioms only, branch `claude/rigid-dual-finite-algebra`: `QOU.QuantumObservableUniverses.aether_self_duality` (Nakayama automorphism, twisted isomorphism, Frobenius forms up to units, symmetric forms) and `dual_rigid_bimodule` (rigidity, Hom and Ext over the enveloping algebra, uniqueness among dualizing bimodules, vanishing of higher Ext). Uniqueness among all complexes in the derived category is not claimed in the new text. Next: KG nodes, ratchets, independent reading, card.

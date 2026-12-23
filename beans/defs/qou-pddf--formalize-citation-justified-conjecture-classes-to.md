@@ -9,7 +9,7 @@ tags:
     - formalization
     - conjecture-discipline
 created_at: 2026-08-01T19:00:16Z
-updated_at: 2026-12-23T01:14:00Z
+updated_at: 2026-12-23T03:24:00Z
 parent: b9cj
 ---
 
@@ -31,3 +31,7 @@ Two more citation-only classes proved. `LittlewoodMertens`: for every Dirichlet 
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 `LittlewoodMertens` is on main (PR #17840, merged 2026-12-23 01:01 UTC). Two more classes are proved and removed: `WeilCriterion` (Weil positivity implies RH, so `rh_iff_weilPositivity` is unconditional; issue #17865) and `SeminormalEigenvalue` (the largest hook length counts the distinct Jucys-Murphy eigenvalues; issue #17873). Both wait on one owner card. Citation-only classes left in this list: `HaberlandFormula`, `InghamLI`, `GrossKoblitz`, `StickelbergerTateType`, `WeilKloostermanBound`, `DeligneKoblitzOgus`.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+2026-12-23 (lane: open conjectures). Three more cited classes are now proved in Lean, saved on local branches and offered to the owner on one card with Haberland (#17888): Koblitz–Ogus criterion (#17914, class DeligneKoblitzOgus removed); Gauss-sum criterion (#17932): the class StickelbergerTateType was FALSE (F_16, N = 5, m = [1/5] − 3[2/5]) and is replaced by a proved criterion over integral domains; Gross–Koblitz formula (#17959, class GrossKoblitz removed, MoritaGamma.gaussSum_eq in QOU/Transcendental/MathlibExt/GrossKoblitz/). Patch: /mnt/project-files/open-conjectures-lane/koblitz-ogus-stickelberger-grosskoblitz.patch. Standard axioms only.

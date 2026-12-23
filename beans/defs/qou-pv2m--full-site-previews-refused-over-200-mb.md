@@ -9,7 +9,7 @@ tags:
     - site
     - previews
 created_at: 2026-12-22T20:25:00Z
-updated_at: 2026-12-23T01:45:17Z
+updated_at: 2026-12-23T03:33:09Z
 parent: qou-ufju
 ---
 
@@ -34,3 +34,6 @@ Run 51161128633 published branches/claude-project-thread-8unp5j at 147.6 MB (the
 
 ## 2026-12-23 — over the limit again (issue #17890, PR #17891)
 Branches containing 1f70d40258 (#17675) store about 362 MB: the kg search index builds now, so en/cat-harness (124 MB) and assets/navbar (33 MB) differ from the live site until main publishes. Without it previews were already at 182 to 207 MB. PR #17891 trims the platform pages and v0/references, trims the bibliography per entry, and drops unused navigation files. Its own preview is the test.
+
+## 2026-12-23 — first preview with the new rules
+Run 51221332215 published at 175.9 MB (old rules just before: 191.8 MB). It lost the qou index page under en/cat-harness library, tools and translation-status; fixed in 252ec6f51f. PR #17891 is with the merge steward. Complete this once a preview at that head publishes with coverage clean.
