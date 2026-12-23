@@ -3,6 +3,7 @@ import Mathlib.CategoryTheory.Category.Basic
 import Mathlib.CategoryTheory.Monoidal.Types.Basic
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Algebra.Algebra.Bilinear
+import MathlibExt.RigidDual.Frobenius
 
 /-!
 # QOU.AlgebraicSubstrate.substrate_self_duality
@@ -13,8 +14,9 @@ comultiplication and a Frobenius form, and shows it need not be an
 isomorphism without the Frobenius (snake) laws. The second part,
 `QOU.FrobeniusSelfDuality`, proves that a non-degenerate Frobenius form on a
 finite-dimensional algebra gives `A ≃ A^*`, a bimodule map when the form is
-symmetric. The identification of `A^*` with the dualizing complex `ω_A•` is
-cited, not proved here.
+symmetric. The third part is the theorem of the content block,
+`QOU.QuantumObservableUniverses.aether_self_duality`, over a commutative ring.
+That `A^*` is rigid is `dual_rigid_bimodule` in `dual-rigid-bimodule.lean`.
 
 LaTeX label: `thm:aether-self-duality`
 -/
@@ -88,8 +90,7 @@ Content block `thm:aether-self-duality` (and step (1) of
 field `K` with a Frobenius form `λ` (the pairing `⟨a, b⟩ = λ(ab)` is
 non-degenerate), `a ↦ λ(a · −)` is a linear isomorphism `A ≃ A^*`. When `λ` is
 symmetric, this isomorphism is a map of `A`-bimodules for the bimodule
-structure `(x · f · y)(b) = f(y b x)` on `A^*`. The identification of `A^*`
-with the rigid dualizing complex is cited [yekutieli-zhang1999-auslander-dualizing].
+structure `(x · f · y)(b) = f(y b x)` on `A^*`.
 -/
 
 namespace QOU.FrobeniusSelfDuality
@@ -132,3 +133,51 @@ theorem selfDual_nakayama [FiniteDimensional K A] (lam : A →ₗ[K] K) (h : (pa
   rw [selfDual_apply, selfDual_apply, mul_assoc, hν x, mul_assoc]
 
 end QOU.FrobeniusSelfDuality
+
+/-!
+# Self-duality over a commutative ring
+
+`A` is an algebra over a commutative ring `R`, finite and projective as a module, and `Omega R A` is its dual
+with the actions `(x f y)(b) = f (y b x)`.
+-/
+
+section RigidDual
+
+open MulOpposite MathlibExt.RigidDual
+
+namespace QOU.QuantumObservableUniverses
+
+/-- **Self-duality of the algebraic layer.** For a Frobenius form `lam` on `A`:
+
+1. `a ↦ lam (a · -)` is an isomorphism `φ` onto the dual, and one of bimodules when `lam` is symmetric;
+2. there is exactly one automorphism `ν` with `lam (a b) = lam (b (ν a))`, and `ψ a = lam (- · a)` is an
+   isomorphism onto the dual with `ψ (x a (ν y)) = x (ψ a) y`;
+3. the Frobenius forms on `A` are the `lam (u · -)` for the units `u`, each for one `u`;
+4. if `lam` is symmetric, `lam (u · -)` is symmetric exactly for central `u`;
+5. `A` and its dual are isomorphic as bimodules exactly when `A` has a symmetric Frobenius form. -/
+theorem aether_self_duality {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Module.Finite R A]
+    [Module.Projective R A] {lam : A →ₗ[R] R} (h : IsFrobenius lam) :
+    (∃ φ : A ≃ₗ[R] Omega R A, (∀ a b, φ a b = lam (a * b)) ∧
+      ((∀ a b, lam (a * b) = lam (b * a)) → ∀ x a y : A, φ (x * a * y) = x • op y • φ a)) ∧
+    (∃! ν : A ≃ₐ[R] A, ∀ a b, lam (a * b) = lam (b * ν a)) ∧
+    (∀ ν : A ≃ₐ[R] A, (∀ a b, lam (a * b) = lam (b * ν a)) →
+      ∃ ψ : A ≃ₗ[R] Omega R A, (∀ a b, ψ a b = lam (b * a)) ∧ ∀ x a y : A, ψ (x * a * ν y) = x • op y • ψ a) ∧
+    (∀ lam' : A →ₗ[R] R, IsFrobenius lam' ↔ ∃! u : Aˣ, ∀ b, lam' b = lam (u * b)) ∧
+    ((∀ a b, lam (a * b) = lam (b * a)) → ∀ u : A,
+      (∀ a b, lam (u * (a * b)) = lam (u * (b * a))) ↔ u ∈ Set.center A) ∧
+    ((∃ e : A ≃ₗ[R] Omega R A, ∀ x a y : A, e (x * a * y) = x • op y • e a) ↔
+      ∃ lam' : A →ₗ[R] R, IsFrobenius lam' ∧ ∀ a b, lam' (a * b) = lam' (b * a)) := by
+  refine ⟨?_, h.existsUnique_nakayama, fun _ => h.exists_twisted_iso, h.iff_unit, h.symm_iff_central,
+    exists_bimodule_iso_iff⟩
+  let φ : A ≃ₗ[R] Omega R A := LinearEquiv.ofBijective
+    { toFun := fun a => (show Omega R A from lam ∘ₗ LinearMap.mulLeft R a)
+      map_add' := fun a a' => Omega.ext fun b => (congrArg lam (add_mul a a' b)).trans (map_add lam _ _)
+      map_smul' := fun r a => Omega.ext fun b => (congrArg lam (smul_mul_assoc r a b)).trans (map_smul lam _ _) } h
+  refine ⟨φ, fun _ _ => rfl, fun hs x a y => Omega.ext fun b => ?_⟩
+  change lam (x * a * y * b) = lam (a * (y * (b * x)))
+  rw [mul_assoc, mul_assoc, hs]
+  simp only [mul_assoc]
+
+end QOU.QuantumObservableUniverses
+
+end RigidDual

@@ -3122,8 +3122,6 @@ import QOU.QuantumGroup.PodlesStrongGrading
 import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneCoactionSpectrum
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
-import QOU.QuantumObservableUniverses.AetherSelfDuality
-import QOU.QuantumObservableUniverses.DualRigidBimodule
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
 import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
 import QOU.QuantumObservableUniverses.HqMarkovTowerPremises
