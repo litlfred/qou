@@ -732,5 +732,7 @@
    ],
    "N_with_negative_conjugate": []
   }
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "root-of-unity Kashaev Galois conjugate positivity; no real substrate q_0"
 }
