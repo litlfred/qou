@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T05:38:49Z
-updated_at: 2026-12-23T05:38:49Z
+updated_at: 2026-12-23T06:03:05Z
 ---
 
 The class `SurrealField` (lean/QOU/Observations/Basic.lean) has no model: `isEmpty_surrealField` (Lean, axioms propext, Classical.choice, Quot.sound). So every theorem that assumes `[SurrealField K]` is empty.
@@ -23,3 +23,8 @@ Two of its axioms are false for Conway's surreal numbers, independently of each 
 - [ ] The surreal numbers of Mathlib are an instance: field (Conway's inverse), embedding of ℝ, ω, birthday, simplicity.
 - [ ] Conway–Gonshor: the value of a finite sign word is a dyadic rational born on day equal to its length, each dyadic arises once, and every other real is born on day ω.
 - [ ] The surreals appendix states this and no longer takes Gonshor's theorem as an input (owner card for the text).
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+Issue #18015. Lean: conway_gonshor_sign_expansion proved (standard axioms only), axioms repaired, instance surrealFieldConway. Branch lane2-surreal (local, awaiting owner card). Independent reading 2026-12-23: mathematics right, six small defects, being fixed.
