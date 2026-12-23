@@ -37,10 +37,11 @@ open Set
 
 section Paths
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
 lemma pathCarrier_append_cons (l r : List E) (y : E) :
-    pathCarrier (l ++ y :: r) = pathCarrier (l ++ [y]) ∪ pathCarrier (y :: r) := by
+    pathCarrier 𝕜 (l ++ y :: r) = pathCarrier 𝕜 (l ++ [y]) ∪ pathCarrier 𝕜 (y :: r) := by
   induction l with
   | nil => simp
   | cons a l ih =>
@@ -53,8 +54,8 @@ lemma pathCarrier_append_cons (l r : List E) (y : E) :
       simp only [List.cons_append, pathCarrier_cons_cons] at ih ⊢
       rw [ih, union_assoc]
 
-lemma pathCarrier_subset_of_convex {C : Set E} (hC : Convex ℝ C) :
-    ∀ l : List E, (∀ p ∈ l, p ∈ C) → pathCarrier l ⊆ C
+lemma pathCarrier_subset_of_convex {C : Set E} (hC : Convex 𝕜 C) :
+    ∀ l : List E, (∀ p ∈ l, p ∈ C) → pathCarrier 𝕜 l ⊆ C
   | [], _ => by simp
   | [_], _ => by simp
   | x :: y :: t, h => by
@@ -153,10 +154,10 @@ theorem reaches_dropFan {H D a M : ℝ} (hD : 0 < D) (hHD : H = D ∨ H = -D) (x
     (t : List E3) (ht : t ≠ []) (hx : x 2 = 0) (hx0 : x 0 = M) (hxa : -a < x 1) :
     ∀ (hs : List E3) (L : PolygonalLink ℝ E3) (m : Fin L.k)
       (h : 3 ≤ (x :: (t ++ y₀ :: hs)).length),
-      L.comp m = Polygon.ofList (x :: (t ++ y₀ :: hs)) h →
+      L.comp m = Polygon.ofList ℝ (x :: (t ++ y₀ :: hs)) h →
       (∀ p ∈ y₀ :: hs, p 2 = H ∧ -a ≤ p 1 ∧ M - D < p 0) →
-      pathCarrier (x :: (t ++ [y₀])) ∪ L.rest m ⊆ fanSets H a M →
-      L.Reaches m (Polygon.ofList (x :: (t ++ [y₀]))
+      pathCarrier ℝ (x :: (t ++ [y₀])) ∪ L.rest m ⊆ fanSets H a M →
+      L.Reaches m (Polygon.ofList ℝ (x :: (t ++ [y₀]))
         (by have := List.length_pos_of_ne_nil ht; simp; omega)) := by
   intro hs
   induction hs using List.reverseRecOn with
@@ -172,7 +173,7 @@ theorem reaches_dropFan {H D a M : ℝ} (hD : 0 < D) (hHD : H = D ∨ H = -D) (x
         (List.dropLast_append_getLast (by simp)).symm⟩
     have e : x :: (t ++ y₀ :: (hs' ++ [c])) = x :: ((t ++ init) ++ [y, c]) := by
       rw [show y₀ :: (hs' ++ [c]) = (y₀ :: hs') ++ [c] from rfl, hiy]; simp
-    have hm' : L.comp m = Polygon.ofList (x :: ((t ++ init) ++ [y, c])) (e ▸ h) := by
+    have hm' : L.comp m = Polygon.ofList ℝ (x :: ((t ++ init) ++ [y, c])) (e ▸ h) := by
       rw [hm]; exact Polygon.ofList_congr _ e
     have hyl : y ∈ y₀ :: hs' := by rw [hiy]; simp
     have hyH := hall y (List.mem_cons.mpr (by
@@ -180,11 +181,11 @@ theorem reaches_dropFan {H D a M : ℝ} (hD : 0 < D) (hHD : H = D ∨ H = -D) (x
       · exact Or.inl h
       · exact Or.inr (List.mem_append_left _ h)))
     have hcH := hall c (by simp)
-    have hT : convexHull ℝ {y, x, c} ∩ (pathCarrier (x :: ((t ++ init) ++ [y, c])) ∪ L.rest m) ⊆
+    have hT : convexHull ℝ {y, x, c} ∩ (pathCarrier ℝ (x :: ((t ++ init) ++ [y, c])) ∪ L.rest m) ⊆
         segment ℝ y c ∪ segment ℝ c x := by
       refine fan_hull_subset hD hHD hyH.1 hcH.1 hx hx0 hyH.2.1 hcH.2.1 hxa hyH.2.2 hcH.2.2 ?_
       rw [← e, ← List.cons_append, pathCarrier_append_cons]
-      have hZ : pathCarrier (y₀ :: (hs' ++ [c])) ⊆ {p : E3 | p 2 = H} :=
+      have hZ : pathCarrier ℝ (y₀ :: (hs' ++ [c])) ⊆ {p : E3 | p 2 = H} :=
         pathCarrier_subset_of_convex (fun p hp q hq α β _ _ hab => by
           have hp' : p 2 = H := hp
           have hq' : q 2 = H := hq

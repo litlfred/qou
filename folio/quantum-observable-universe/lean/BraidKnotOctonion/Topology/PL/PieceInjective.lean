@@ -65,6 +65,7 @@ def PieceInjective : Prop :=
   ∀ (i j : Fin (P.n + 1)) (u u' : 𝕜), u ∈ Ico (0 : 𝕜) 1 → u' ∈ Ico (0 : 𝕜) 1 →
     P.seg i u = P.seg j u' → i = j ∧ u = u'
 
+omit [NoZeroSMulDivisors 𝕜 E] in
 lemma next_val (i : Fin (P.n + 1)) :
     (P.next i).val = if i.val = P.n then 0 else i.val + 1 := by
   simp only [next, coe_finRotate, Fin.ext_iff, Fin.val_last]
