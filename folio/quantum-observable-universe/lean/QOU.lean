@@ -2955,6 +2955,7 @@ import QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade
 import QOU.Nuclear.ConfinementBlockDecomposition
 import QOU.Nuclear.ContactDependentBudgetConjecture
 import QOU.Nuclear.CoshHolonomyAndGPMTBaseBridge
+import QOU.Nuclear.CoulombBarrierArc
 import QOU.Nuclear.CoulombBlockSize
 import QOU.Nuclear.CoulombCellFibreSteps
 import QOU.Nuclear.CoulombCellPionEigenvalue
@@ -3283,6 +3284,7 @@ import QOU.Nuclear.ThomaeJacksonCoulombAndAlphaTunneling
 import QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation
 import QOU.Nuclear.ToddDilogExpansion
 import QOU.Nuclear.ToroidalHarmonicsBasis
+import QOU.Nuclear.TouchingRadius
 import QOU.Nuclear.TowerFactorStructure
 import QOU.Nuclear.TowerGeneratorUniqueness
 import QOU.Nuclear.TraceBlindSector
@@ -7047,6 +7049,7 @@ import QOU.Transcendental.Nuclear.CharacterDoubling
 import QOU.Transcendental.Nuclear.CosineParametrisationUnfalsifiable
 import QOU.Transcendental.Nuclear.CosineParametrisationUnfalsifiable.CkResidualDominatesCosDeparture
 import QOU.Transcendental.Nuclear.CosineParametrisationUnfalsifiable.CosParametrisationNotInjective
+import QOU.Transcendental.Nuclear.CoulombBarrierReal
 import QOU.Transcendental.Nuclear.CrossNucleonPairWedderburnZRemoval
 import QOU.Transcendental.Nuclear.DEigenphaseCosBarOddCircle
 import QOU.Transcendental.Nuclear.DEigenphaseImaginaryCosh
