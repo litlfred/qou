@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T01:10:28Z
-updated_at: 2026-12-23T02:16:44Z
+updated_at: 2026-12-23T02:50:21Z
 ---
 
 `bost-connes1995#theorem:5` was a named hypothesis (`BostConnes.BostConnesThm5`) with the set of extreme states and the Galois action as parameters. No block of the paper cites it.
@@ -27,3 +27,8 @@ Proved now for the C*-dynamical system: `bostConnesThm5_cstar` (local branch, `T
 ## 2026-12-23, backlog lane 2 (evening)
 
 The factors for beta > 1 are proved to be of type I_infinity: `bostConnesThm5_typeOne` (GNS representation on l2(N*; l2(N*)), bicommutant = B(l2(N*)) on every summand). An independent reader checked the C*-version and found no gap; their three wording points are applied. STILL OPEN: type III_1 of the factor for beta <= 1 (modular theory is not in Mathlib); agreement of the universal C*-algebra used here with the reduced one of the paper (Laca-Raeburn).
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+2026-12-23 lane 2: the paper's algebra is now treated. BostConnes.bostConnes_reduced (BostConnes/Reduced.lean): CHecke is isometrically isomorphic to the closure of the span of the convolution operators on l2 of the cosets P_Q+/P_Z+. Proof: the state with value 1 at the unit and 0 at the other reduced monomials is faithful (Faithful.lean, eq_zero_of_state). Axioms propext, Classical.choice, Quot.sound. On local branch lane2-wave9, for the PR after 17877. Open: the factor for beta <= 1 is of type III_1.
