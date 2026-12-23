@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import QOU.Transcendental.MathlibExt.EquivariantDecomposition
 
 /-!
-# An approximate identity that is invariant under conjugation, step 1 of 3: `exists_weight`
+# An approximate identity that is invariant under conjugation, step 1 of 4: `exists_weight`
 
 The overview is in `QOU.Transcendental.MathlibExt.InvariantWeights`.
 

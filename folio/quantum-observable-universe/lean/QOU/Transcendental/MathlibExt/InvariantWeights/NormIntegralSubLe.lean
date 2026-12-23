@@ -1,7 +1,7 @@
-import QOU.Transcendental.MathlibExt.InvariantWeights.ExistsWeight
+import QOU.Transcendental.MathlibExt.InvariantWeights.IntegrableSmul
 
 /-!
-# An approximate identity that is invariant under conjugation, step 2 of 3: `norm_integral_sub_le`
+# An approximate identity that is invariant under conjugation, step 3 of 4: `norm_integral_sub_le`
 
 The overview is in `QOU.Transcendental.MathlibExt.InvariantWeights`.
 
@@ -19,19 +19,10 @@ variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
   [IsFiniteMeasureOnCompacts l]
 
 omit [FiniteDimensional ℝ A] in
-/-- The product of a weight and a continuous function is integrable. -/
-theorem integrable_smul (w : Weight U) {h : Aˣ → H} (hh : Continuous h) :
-    Integrable (fun g : Aˣ => w.f (g : A) • h g) l := by
-  refine Continuous.integrable_of_hasCompactSupport
-    ((w.contDiff.continuous.comp Units.continuous_val).smul hh) ?_
-  refine HasCompactSupport.intro ((Units.isOpenEmbedding_val (R := A)).isInducing.isCompact_preimage'
-    w.isCompact fun x hx => w.subset hx) fun g hg => ?_
-  rw [w.eq_zero _ hg, zero_smul]
-
-omit [FiniteDimensional ℝ A] in
 /-- The mean of a function for a weight of total mass `1` with small support is near its value at
 `1`. -/
-theorem norm_integral_sub_le [CompleteSpace H] (w : Weight U) (hw : ∀ x, 0 ≤ w.f x) (hw₁ : ∫ g : Aˣ, w.f g ∂l = 1)
+theorem norm_integral_sub_le [CompleteSpace H] (w : Weight U) (hw : ∀ x, 0 ≤ w.f x)
+    (hw₁ : ∫ g : Aˣ, w.f g ∂l = 1)
     {h : Aˣ → H} (hh : Continuous h) {ε : ℝ} (hv : ∀ g : Aˣ, (g : A) ∈ w.K → ‖h g - h 1‖ ≤ ε) :
     ‖∫ g : Aˣ, w.f (g : A) • h g ∂l - h 1‖ ≤ ε := by
   have hi : Integrable (fun g : Aˣ => w.f (g : A)) l := by

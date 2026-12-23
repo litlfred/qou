@@ -461,10 +461,10 @@ import MathlibExt.AveragingZigzag
 import MathlibExt.HomotopyDescent
 import MathlibExt.CobdDuality
 import MathlibExt.InvariantTensor
-import MathlibExt.PositiveFormBasis
 import MathlibExt.TraceDeterminant
 import MathlibExt.UnitModulus
 import MathlibExt.AlternatingInsertion
+import MathlibExt.AlternatingPairing
 import MathlibExt.MultilinearValues
 import MathlibExt.RingInverseSupport
 import MathlibExt.GroupCohomologyDuality
@@ -574,6 +574,7 @@ import MathlibExt.MvPolynomialHeight
 import MathlibExt.MirrorComplex
 import MathlibExt.NegligibleMorphisms
 import MathlibExt.OfModuleAsModule
+import MathlibExt.OrthonormalExpansion
 import MathlibExt.OverlapCount
 import MathlibExt.PermutationLengthOverlap
 import MathlibExt.PhiQPiece
@@ -6113,6 +6114,7 @@ import QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwoPrime
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm.RogersLFiveTermAdd
 import QOU.Transcendental.MathlibExt.PolylogarithmReal
+import QOU.Transcendental.MathlibExt.PositiveFormBasis
 import QOU.Transcendental.MathlibExt.PrincipalBundle
 import QOU.Transcendental.MathlibExt.PrincipalBundle.Hemispheres
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SphereGroup
@@ -7287,6 +7289,7 @@ import QOU.Transcendental.MathlibExt.HaarUnits
 import QOU.Transcendental.MathlibExt.SmoothingDerivative
 import QOU.Transcendental.MathlibExt.FormsFromFunctions
 import QOU.Transcendental.MathlibExt.ConeMeasure
+import QOU.Transcendental.MathlibExt.ConeTransitive
 import QOU.Transcendental.MathlibExt.InfinitesimalEquivariance
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT

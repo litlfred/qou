@@ -9,7 +9,8 @@ orthonormal basis.  This version does not need a norm on the space, so it can be
 has a different norm.
 
 * `PositiveFormBasis.exists_basis`: the statement.
-* `PositiveFormBasis.sum_smul_eq`: the expansion of a vector.
+
+Archimedean step: T2 `PositiveFormBasis.exists_basis`
 -/
 
 namespace MathlibExt.PositiveFormBasis
@@ -31,15 +32,5 @@ theorem exists_basis [FiniteDimensional ℝ V] (hB : ∀ x y, B x y = B y x)
     rw [← mul_assoc, ← mul_inv, Real.mul_self_sqrt (hpos _ (v.ne_zero i)).le,
       inv_mul_cancel₀ (hpos _ (v.ne_zero i)).ne']
   · rw [show B (v i) (v j) = 0 from hv h, mul_zero, mul_zero]
-
-/-- The expansion of a vector in an orthonormal basis. -/
-theorem sum_smul_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {b : Module.Basis ι ℝ V}
-    (hb : ∀ i j, B (b i) (b j) = if i = j then 1 else 0) (x : V) : ∑ i, B x (b i) • b i = x := by
-  have h (i : ι) : B x (b i) = b.repr x i := by
-    conv_lhs => rw [← b.sum_repr x]
-    rw [map_sum, LinearMap.sum_apply]
-    simp only [map_smul, LinearMap.smul_apply, hb, smul_eq_mul, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  simp only [h, b.sum_repr]
 
 end MathlibExt.PositiveFormBasis

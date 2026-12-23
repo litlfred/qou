@@ -20,7 +20,7 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Module.Free R A] [Mo
 /-- A map and its transpose have the same determinant. -/
 theorem det_dualMap {M : Type*} [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
     (f : M →ₗ[R] M) : LinearMap.det f.dualMap = LinearMap.det f := by
-  have : DecidableEq (Module.Free.ChooseBasisIndex R M) := Classical.decEq _
+  have : DecidableEq (Module.Free.ChooseBasisIndex R M) := (Fintype.equivFin _).decidableEq
   let b := Module.Free.chooseBasis R M
   rw [← LinearMap.det_toMatrix b, ← LinearMap.det_toMatrix b.dualBasis,
     ← (LinearMap.toMatrix b.dualBasis b.dualBasis f.dualMap).det_transpose]
