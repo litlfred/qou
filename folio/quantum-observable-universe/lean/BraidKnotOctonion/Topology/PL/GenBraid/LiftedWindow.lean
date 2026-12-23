@@ -30,10 +30,11 @@ open Set
 
 namespace Polygon
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
 /-- The cyclic successor in index form. -/
-lemma next_val_mod (P : Polygon ℝ E) (i : ℕ) (hi : i % (P.n + 1) < P.n + 1) :
+lemma next_val_mod (P : Polygon 𝕜 E) (i : ℕ) (hi : i % (P.n + 1) < P.n + 1) :
     (P.next ⟨i % (P.n + 1), hi⟩).val = (i + 1) % (P.n + 1) := by
   rw [P.next_val]
   have h1 : (i + 1) % (P.n + 1) = (i % (P.n + 1) + 1) % (P.n + 1) := by
@@ -46,8 +47,8 @@ lemma next_val_mod (P : Polygon ℝ E) (i : ℕ) (hi : i % (P.n + 1) < P.n + 1) 
   · rw [Nat.mod_eq_of_lt (a := i % (P.n + 1) + 1) (by omega)]
 
 /-- **A window of a re-indexed polygon is a union of its edges.** -/
-theorem pathCarrier_rotate_take (P : Polygon ℝ E) (R c : ℕ) :
-    pathCarrier (((List.ofFn P.v).rotate R).take c) ⊆
+theorem pathCarrier_rotate_take (P : Polygon 𝕜 E) (R c : ℕ) :
+    pathCarrier 𝕜 (((List.ofFn P.v).rotate R).take c) ⊆
       ⋃ (j : ℕ) (_ : j + 1 < c ∧ j < P.n + 1),
         P.edge ⟨(j + R) % (P.n + 1), Nat.mod_lt _ (Nat.succ_pos _)⟩ := by
   intro z hz

@@ -38,8 +38,8 @@ relations at loop `δ` to the relations at loop `d` (`tl_sign_twist`).
   `δ` to be a non-zero-divisor, so it is done once over `ℤ[T, T⁻¹]` with
   `q = T` and transported to `K` by `LaurentPolynomial.eval₂`.
 * `rhoF` — the functor; `rhoF_map_dg`, and instances `Additive`, `Linear K`.
-* `rhoM_injective`, `rhoF_faithful` — faithful on every `Hom(n, m)` when `K`
-  is a domain: the square case is the corpus `RTL.Inj.rho_linearIndependent`;
+* `rhoM_injective`, `rhoF_faithful` — faithful on every `Hom(n, m)`, over any
+  commutative ring `K`: the square case is the corpus `RTL.Inj.rho_linearIndependent`;
   a rectangular hom is bent to a square one by a `Cap`/`Cup`, which is
   injective on the diagram basis (`capD_injective`, `cupD_injective`).
 * `rho_addD`, `rhoM_addStrand` — `ρ(f ⊔ |) = ρ(f) ⊗ 1`, where `addR F` is `F ⊗ 1` on
@@ -1318,12 +1318,12 @@ theorem comp_cup_coeff {δ : K} {n m : ℕ} (f : obj δ n ⟶ obj δ m) (D : TLD
   rw [Finset.sum_ite_eq Finset.univ D, if_pos (Finset.mem_univ _)]
 
 section Faithful
-variable [IsDomain K] {q δ : K} (hq : IsUnit q) (hδ : δ = -(q + Ring.inverse q))
+variable {q δ : K} (hq : IsUnit q) (hδ : δ = -(q + Ring.inverse q))
 include hq hδ
 
 omit hδ in
 /-- **Faithful on `Hom(n, n)`**: the corpus theorem `RTL.Inj.rho_linearIndependent` (the
-weight families `ρ q d`, `d : n → n`, are linearly independent over a domain), read on the
+weight families `ρ q d`, `d : n → n`, are linearly independent over any commutative ring), read on the
 coefficients of `rhoM`. -/
 theorem rhoM_injective_square (n : ℕ) {f g : obj δ n ⟶ obj δ n} (h : rhoM q f = rhoM q g) :
     f = g := by
@@ -1363,7 +1363,7 @@ theorem rhoM_injective_aux : ∀ (k n m : ℕ), (m - n) + (n - m) = k → ∀ {f
       have hc := ih _ (by omega) n (m + 2) rfl h'
       exact hom_ext_dg fun D => by rw [← comp_cup_coeff f D, ← comp_cup_coeff g D, hc]
 
-/-- **M7: ρ is injective on every `Hom(n, m)`** (over a domain, `q` a unit). -/
+/-- **M7: ρ is injective on every `Hom(n, m)`** (`K` any commutative ring, `q` a unit). -/
 theorem rhoM_injective (n m : ℕ) :
     Function.Injective (fun f : obj δ n ⟶ obj δ m => rhoM q f) :=
   fun _ _ h => rhoM_injective_aux hq hδ _ n m rfl h

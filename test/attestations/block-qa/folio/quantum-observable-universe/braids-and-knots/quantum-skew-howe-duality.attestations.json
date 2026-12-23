@@ -1,0 +1,26 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/quantum-skew-howe-duality",
+    "path": "folio/quantum-observable-universe/braids-and-knots/quantum-skew-howe-duality"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5d90a31581ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "notes": "The narrative proof follows the Lean route of QOU.SkewHowe.quantum_skew_howe_duality: the Lagrange products are the coordinate projections (heckeProductEndOf_tabIdem), so the Hecke algebra is a product of endomorphism algebras (heckeBlocks); the anti-automorphism sigma -> -sigma^{-1} turns the exterior condition into a balanced one (exteriorStates_eq_balanced) and sends pi_T to pi_{T'} (twist_tabIdem); balanced tensors of a split algebra decompose (balancedEquiv); equivariance (skewHowe_map). Lean writes n+1 strands for the paper's n >= 1.",
+        "reviewed_tree": "67c40341f70d5685ee71a4e61a6fcd530e6bd01c"
+      }
+    ]
+  }
+}
