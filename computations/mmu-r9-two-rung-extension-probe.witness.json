@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:37:58.989794+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:15:25.074047+00:00",
+  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "assertions": [
     {
       "name": "two_rung_at_least_one_meets_100x_l2",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 25,
   "computation": "mmu-r9-two-rung-extension-probe",
   "scriptFile": "mmu_r9_two_rung_extension_probe.py",
-  "scriptHash": "d7a61e71c32b",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "2e4bdf1961b7",
+  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -42,8 +40,8 @@
   },
   "data": {
     "q_substrate": "1.10997858275138080759166909561",
-    "r9_baseline_miss_factor": 5.159247210440005,
-    "target_100x_ppb": 0.2176826956799085,
+    "r9_baseline_miss_factor": "5.15924721044000513291560753534",
+    "target_100x_ppb": "0.21768269567990849906640860667",
     "candidates_tested": [
       "T1.  +hbar_q^8",
       "T2.  +hbar_q^8 * b",
@@ -58,72 +56,72 @@
     ],
     "per_candidate_results": {
       "r9_baseline": {
-        "err_ppb": 1.1230788404476284,
-        "miss_factor": 5.159247210440005
+        "err_ppb": "1.12307884044762848030972209404",
+        "miss_factor": "5.15924721044000513291560753534"
       },
       "T1.  +hbar_q^8": {
         "delta_2": "0.00000000928855501860686013126586238011",
-        "err_ppb": -8.165478139576157,
-        "miss_factor": 37.510919800364306,
+        "err_ppb": "-8.16547813957615668778882150228",
+        "miss_factor": "37.5109198003643032245751116083",
         "passed_100x_l2": false
       },
       "T2.  +hbar_q^8 * b": {
         "delta_2": "0.00000000805860233927343383421661118747",
-        "err_ppb": -6.935525200519878,
-        "miss_factor": 31.86070982288009,
+        "err_ppb": "-6.93552520051987819183934003023",
+        "miss_factor": "31.8607098228800906612009575907",
         "passed_100x_l2": false
       },
       "T3.  -hbar_q^8 / q": {
         "delta_2": "-0.00000000836822904779178291498241580747",
-        "err_ppb": 9.491309655315781,
-        "miss_factor": 43.60158084991871,
+        "err_ppb": "9.4913096553157816212226875053",
+        "miss_factor": "43.6015808499187141570063254589",
         "passed_100x_l2": false
       },
       "T4.  +hbar_q^8 * q": {
         "delta_2": "0.0000000103100971353614681952152893182",
-        "err_ppb": -9.187020472044619,
-        "miss_factor": 42.20372429397729,
+        "err_ppb": "-9.18702047204461835186043764997",
+        "miss_factor": "42.2037242939772842858722280354",
         "passed_100x_l2": false
       },
       "T5.  +hbar_q^8 / [2]_q": {
         "delta_2": "0.00000000461911059308428203889448385902",
-        "err_ppb": -3.4960327280307464,
-        "miss_factor": 16.06022342341574,
+        "err_ppb": "-3.49603272803074636886704062911",
+        "miss_factor": "16.0602234234157380603050125376",
         "passed_100x_l2": false
       },
       "T6.  +hbar_q^8 * q^2 / 5  (R9-parallel)": {
         "delta_2": "0.00000000228879740126751872733592401583",
-        "err_ppb": -1.1657190441335974,
-        "miss_factor": 5.355129586633422,
+        "err_ppb": "-1.16571904413359747419767043341",
+        "miss_factor": "5.35512958663342235194039234254",
         "passed_100x_l2": false
       },
       "T7.  +hbar_q^8 / [3]_q": {
         "delta_2": "0.00000000305172522649129128514968416608",
-        "err_ppb": -1.9286470304609589,
-        "miss_factor": 8.85990052832191,
+        "err_ppb": "-1.92864703046095890862551530963",
+        "miss_factor": "8.85990052832191019380977762894",
         "passed_100x_l2": false
       },
       "T8.  -hbar_q^7 * (q-1)": {
         "delta_2": "-0.0000000103100971353614681952152893182",
-        "err_ppb": 11.433178152939876,
-        "miss_factor": 52.522218714857296,
+        "err_ppb": "11.4331781529398753124798818381",
+        "miss_factor": "52.5222187148572945517034431061",
         "passed_100x_l2": false
       },
       "T9.  +hbar_q^6 * hbar^2 * q / 25  (R9 * hbar^2)": {
         "delta_2": "4.12403885414458727808611572729e-10",
-        "err_ppb": 0.7106748679479387,
-        "miss_factor": 3.2647283502633138,
+        "err_ppb": "0.71067486794793860702291570428",
+        "miss_factor": "3.2647283502633135561640941125",
         "passed_100x_l2": false
       },
       "T10. +hbar_q^8 * (q + q^-1) / 10": {
         "delta_2": "0.00000000186783261831532511101977051257",
-        "err_ppb": -0.7447541722884116,
-        "miss_factor": 3.421283303949595,
+        "err_ppb": "-0.744754172288411516998590421488",
+        "miss_factor": "3.4212833039495947113722478141",
         "passed_100x_l2": false
       }
     },
     "best_candidate_name": "T9.  +hbar_q^6 * hbar^2 * q / 25  (R9 * hbar^2)",
-    "best_miss_factor": 3.2647283502633138,
+    "best_miss_factor": "3.2647283502633135561640941125",
     "any_meets_100x_l2": false
   },
   "q0Anchor": "proton",

@@ -3,12 +3,12 @@
   "description": "C2 (Borel/alien-calculus audit): re-run of the refuted \u211a(\u221a\u22123) saddle-coefficient PSLQ on Borel-transformed b_m = c_m/m! (bounded, PSLQ-tractable) with per-coefficient entropy budgets and second-extraction cross-checks.",
   "auditOnly": true,
   "tier": "numerical (hypothesis-class test; no value fit)",
-  "computedAt": "2026-12-22T16:27:36.134409+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "computedAt": "2026-12-23T03:15:42.821613+00:00",
+  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_qsqrt3_borel_pslq_probe.py",
-  "scriptHash": "70b3617425ec",
+  "scriptHash": "d0df873c2fd3",
   "durationMs": 0,
   "precisionMetadata": {
     "extraction_dps": 220,
@@ -46,7 +46,7 @@
     {
       "name": "borel_bm_bounded_ratio_test",
       "passed": true,
-      "detail": "max |b_m/b_(m-1)| (m=2..8) = 1.364 (expected \u2192 1/A \u2248 1.44; factorial growth removed)"
+      "detail": "max |b_m/b_(m-1)| (m=2..8) = 1.3636 (expected \u2192 1/A \u2248 1.44; factorial growth removed)"
     },
     {
       "name": "entropy_budget_arithmetic_spot_check",
@@ -89,26 +89,26 @@
       "3.33073200123556"
     ],
     "c_ratios": {
-      "2": 1.319,
-      "3": 3.631,
-      "4": 4.933,
-      "5": 6.464,
-      "6": 7.997,
-      "7": 9.545,
-      "8": 10.528,
-      "9": 17.769
+      "2": "1.31912681035168",
+      "3": "3.63095761662426",
+      "4": "4.93299724395253",
+      "5": "6.46382421156338",
+      "6": "7.99698811906876",
+      "7": "9.54515559971716",
+      "8": "10.5280558116553",
+      "9": "17.7687760856079"
     },
     "b_ratios": {
-      "2": 0.6596,
-      "3": 1.2103,
-      "4": 1.2332,
-      "5": 1.2928,
-      "6": 1.3328,
-      "7": 1.3636,
-      "8": 1.316,
-      "9": 1.9743
+      "2": "0.659563405175838",
+      "3": "1.21031920554142",
+      "4": "1.23324931098813",
+      "5": "1.29276484231268",
+      "6": "1.33283135317813",
+      "7": "1.36359365710245",
+      "8": "1.31600697645692",
+      "9": "1.97430845395644"
     },
-    "borel_radius_ratio_estimate_A": 0.7477,
+    "borel_radius_ratio_estimate_A": "0.747676224772422",
     "trusted_digits": {
       "1": 15,
       "2": 12,
@@ -210,7 +210,7 @@
         "reason": "entropy budget: 0 trusted digits admit height \u2264 0 < floor 10 \u2014 refusing to over-ask (order logged, not silently capped)"
       }
     ],
-    "verdict": "C2 RESULT (Borel-transformed \u211a(\u221a\u22123) PSLQ, scope-(a) wording): the Borel transform b_m = c_m/m! is numerically bounded (max ratio 1.36, \u2192 1/A), removing the predecessor's stated entropy blocker. Under per-coefficient entropy budgets: 2 known-answer control(s) re-derived (m \u2264 4 exact rungs), 0 CANDIDATE(s) (reproduced at a second extraction; NOT identified), 0 entropy false positive(s) rejected, 2 NEGATIVE (no relation within budget \u2014 those b_m stay empirical at this extraction precision; scope-(a), not a structural exclusion), 5 SKIPPED (budget below floor, logged). No fit; no c_k value; no wiring; no tier change. The exact route past the frontier remains the Ohtsuki state-integral saddle recursion / bridge equation (audit \u00a72.G2), not deeper PSLQ."
+    "verdict": "C2 RESULT (Borel-transformed \u211a(\u221a\u22123) PSLQ, scope-(a) wording): the Borel transform b_m = c_m/m! is numerically bounded (max ratio 1.364, \u2192 1/A), removing the predecessor's stated entropy blocker. Under per-coefficient entropy budgets: 2 known-answer control(s) re-derived (m \u2264 4 exact rungs), 0 CANDIDATE(s) (reproduced at a second extraction; NOT identified), 0 entropy false positive(s) rejected, 2 NEGATIVE (no relation within budget \u2014 those b_m stay empirical at this extraction precision; scope-(a), not a structural exclusion), 5 SKIPPED (budget below floor, logged). No fit; no c_k value; no wiring; no tier change. The exact route past the frontier remains the Ohtsuki state-integral saddle recursion / bridge equation (audit \u00a72.G2), not deeper PSLQ."
   },
   "scope_classification": {
     "negatives": "scope-(a) \u2014 no relation within the entropy budget at this extraction precision; ingredient NOT structurally excluded",
@@ -223,7 +223,7 @@
     "predecessor": "docs/audits/scripts/qbeta_action_qsqrt3_saddle_probe.py (REFUTED scope-(a): m!-rescale entropy blocked)",
     "exact_rungs": "\u03ba\u2081=(11/108)\u221a3\u03c0, \u03ba\u2082=(2/27)\u03c0\u00b2, \u03ba\u2083=(1081/21870)\u221a3\u03c0\u00b3, \u03ba\u2084=(98/729)\u03c0\u2074 (#3606/#3628, main)"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
