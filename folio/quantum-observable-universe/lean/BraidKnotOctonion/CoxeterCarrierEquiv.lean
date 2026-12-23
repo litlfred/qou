@@ -287,7 +287,7 @@ on the right is the one `QOU/IwahoriHecke/` is built on. -/
 /-- **`H^skein_n(q) ≃ₐ HeckeAlgebra K q² (Aₙ n)`** over a field, for `q ≠ 0`. -/
 noncomputable def skeinCoxeterEquiv {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ) :
     QOU.SchurWeyl.Hecke K q q⁻¹ n ≃ₐ[K] HeckeAlgebra K (q ^ 2) (AMat n) :=
-  (QOU.SchurWeyl.skeinIwahoriEquiv q hq n).trans (coxeterCarrierEquiv K (q ^ 2) n)
+  (QOU.SchurWeyl.skeinIwahoriEquiv (mul_inv_cancel₀ hq) n).trans (coxeterCarrierEquiv K (q ^ 2) n)
 
 /-- **The target is *literally* `Balanced.BalancedHecke`**, not merely isomorphic to it.
 

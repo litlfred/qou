@@ -65,7 +65,7 @@ theorem twGram_det_ne_zero {K : Type*} [Field K] [CharZero K] (q : K)
   haveI : FiniteDimensional K (QOU.Hecke.IwahoriHecke K (q ^ 2) n) :=
     FiniteDimensional.of_fintype_basis (basisTwOfField K (q ^ 2) n)
   exact regTraceGram_det_ne_zero_of_algEquiv_pi_matrix
-    ((skeinIwahoriEquiv q hq0 n).symm.trans (heckeWedderburn q hq0 hq2 n))
+    ((skeinIwahoriEquiv (mul_inv_cancel₀ hq0) n).symm.trans (heckeWedderburn q hq0 hq2 n))
     (basisTwOfField K (q ^ 2) n)
 
 /-- **The same at an Iwahori parameter `Q` given as a square.**  The shape a caller holding
