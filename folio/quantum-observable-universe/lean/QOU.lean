@@ -4572,6 +4572,10 @@ import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Volume
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Transport
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.DeTurckGluck
+import QOU.Transcendental.FluidDynamics.Sphere3.Metric
+import QOU.Transcendental.FluidDynamics.Sphere3.Volume
+import QOU.Transcendental.FluidDynamics.Sphere3.Transport
+import QOU.Transcendental.FluidDynamics.Sphere3.DeTurckGluck
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain.LogFDefectMemPeriod
 import QOU.Transcendental.FormalGroups.MultiplicativeFormalGroupRealPlace

@@ -54,7 +54,8 @@ the clause for it. The kernels and `N(R)` are explicit.
 
 **Vacuity.** The foundation fields are free data; a degenerate parallelisation (e.g. transport
 the identity on a space that is not `S³`) is excluded only as far as the ball-volume pin goes. The
-Prop is meaningful at the actual `S³`, `H³`.
+actual `S³` and `H³`, with their distance, volume, parallel transport and gradient of the distance, are
+`sphereSpace` (`Sphere3/DeTurckGluck.lean`) and `hyperbolicSpace` (`HyperbolicSpace3/DeTurckGluck.lean`).
 
 **Source note.** The report says the constants should be checked against the journal version;
 the `S³` and `H³` arguments are sketched only. No error found in the `ℝ³` constant `N(R) = R`.
