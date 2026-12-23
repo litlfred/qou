@@ -201,6 +201,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "bond-order-eq-jet-degree-proof.md:5 'raising the Gröbner--Shirshov normal-form length by a fixed increment' then :9 'places the n-nucleon cluster sub-word at jet vertical degree n' (non sequitur)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "e3dcf01f53c1",
+          "ts": "74c59ae9a846"
+        },
+        "result": "fail",
+        "notes": "[qsb4 triage] The statement grades by block idempotents and the argument by word length; nothing connects the two filtrations.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        },
+        "severity": "major",
+        "evidence": "The statement grades by block idempotents and the argument by word length; nothing connects the two filtrations."
       }
     ],
     "da-lean-narrative-divergence": [
