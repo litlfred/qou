@@ -2,7 +2,7 @@
 # qou-0png
 $schema: bean/1.0.0
 title: 'sdx8 slice 7/8: exact roots, fits and identifications in computations/qbeta (56 files)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:40:00Z
+updated_at: 2026-12-23T01:29:00Z
 parent: qou-sdx8
 ---
 
@@ -98,3 +98,5 @@ For each producer you change, re-run it from the repo root on your branch and co
   - **Found, not caused:** on main, `qbeta_bring_elliptic_generator_probe` and `qbeta_bring_tau0_and_jet_tower_closure_probe` crash (findroot steps to complex y; the Arb bracket fixes both); `kc21_kc22...check`, `qbeta_ck_recurrence_first_cut`, `qbeta_stokes3_largeorder_amplitude_probe` exit 1 on main and on the branch alike. Committed `qbeta-d-eigenphase-four-strand` witness is stale vs main's code (F_required 2.40397 → 2.23601, a_needed 1.52390 → 1.44361 when re-run unchanged); not refreshed here.
   - **Left counted (2):** `qbeta_c3_phib_quantum_saddle_probe` and `qbeta_eta_singularity_probe` (one findroot each): complex saddles of the Faddeev quantum dilogarithm / a log-ratio, not certifiable with Arb without porting those functions.
 - 2026-12-22 19:36Z: PR #17548 merged. Not closed: two files are still counted (`qbeta_c3_phib_quantum_saddle_probe`, `qbeta_eta_singularity_probe`, one complex findroot each). Claim released for whoever ports those functions to Arb.
+
+- **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched exact root/fit/identify drain across `computations/qbeta/` (zero overlap with open PRs; never editing `nonexact-compute-baseline.json` or `nonexact-compute-exclusions.json` in parallel PRs).
