@@ -16,7 +16,7 @@ Globally, $\Phi_n$ is identified as the global section of the mass functor over 
 
 **Operator-level support**
 
-The claim that $\Phi_n$ receives support on self-conjugate partitions applies at the operator level. The categorical mass operator $\Phi_n$ exhibits zero matrix entries on every non-self-conjugate isotypical component in $H_n(q) = \bigoplus_\lambda \mathrm{End}(V_\lambda)$.
+The assumption that $\Phi_n$ is supported on self-conjugate partitions is about the operator: it says that $\Phi_n$ is zero on every other isotypical component of $H_n(q) = \bigoplus_\lambda \mathrm{End}(V_\lambda)$. For $n \leq 14$ it follows from the trivial action of the full twist.
 
 This does not imply the Plancherel-weighted character sum:
 

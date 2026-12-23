@@ -6,11 +6,11 @@ export default proof({
   uses: [
     "prop:he4-two-row-dominance",
     "def:two-row-stratum",
-    "prop:y-lambda-closed-form-wenzl-bridge",
+    "thm:jones-markov-trace",
     "prop:convention-d-kills-antisymmetriser",
   ],
   cites: ["wenzl1988"],
   authorNotes: [
-    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal status of the cited input: \"which is cited; its Lean statement is pending.\"" },
+    { kind: "note", date: "2026-12-14", body: "(Superseded 2026-12-23: the weights are proved in `thm:jones-markov-trace`.) Relocated from prose (jargon/one-voice drain, group A, #14394): formal status of the cited input: \"which is cited; its Lean statement is pending.\"" },
   ],
 });

@@ -1,12 +1,12 @@
-**Scope.** This proof shows that the two-row share of $\mathrm{tr}_M(\beta_{{}^4\mathrm{He}})$ is exactly $1$, and so in particular at least $0.80$. It holds at every $q$ with $Q = q^2$ not a root of unity at which the trace is nonzero. The argument rests on [the closed form of the Markov weights](#prop:y-lambda-closed-form-wenzl-bridge) as principal specialisations of Schur functions, due to Wenzl \cite{wenzl1988}. It does not prove that $\mathrm{tr}_M(\beta_{{}^4\mathrm{He}})$ is nonzero at the aether parameter. That fact, and the ordering of the individual blocks $c_\lambda$ inside the stratum, come only from the numerical evaluation recorded with the statement. If the trace vanished, the ratio would be undefined.
+**Scope.** This proof shows that the two-row share of $\mathrm{tr}_M(\beta_{{}^4\mathrm{He}})$ is exactly $1$, and so in particular at least $0.80$. It holds at every $q$ with $Q = q^2$ not a root of unity at which the trace is nonzero. The argument rests on the values of the Markov weights, which are Schur polynomials in two letters ([Jones–Markov trace](#thm:jones-markov-trace)); Wenzl found them \cite{wenzl1988}. It does not prove that $\mathrm{tr}_M(\beta_{{}^4\mathrm{He}})$ is nonzero at the aether parameter. That fact, and the ordering of the individual blocks $c_\lambda$ inside the stratum, come only from the numerical evaluation recorded with the statement. If the trace vanished, the ratio would be undefined.
 
 The idea is that nothing about $^4\mathrm{He}$ or its braid word is used. The trace is a weighted sum $\sum_\lambda y_\lambda\,\chi^\lambda_q(\beta)$, and at the canonical Markov parameter every weight $y_\lambda$ with three or more rows is exactly zero. The characters $\chi^\lambda_q(\beta)$ can be anything. Each block outside $\Lambda^2(12)$ is $0 \cdot \chi^\lambda_q(\beta) = 0$, so the trace is the sum over the stratum alone. The proof only has to say why those weights vanish.
 
-**Step 1: the weights as Schur specialisations.** By [the Wenzl bridge](#prop:y-lambda-closed-form-wenzl-bridge), $y_\lambda$ is proportional to $s_\lambda(1, Q, \dots, Q^{r-1})$, with a common normalising denominator. Here $Q = q^2$ and the level $r$ solves $q z = Q^r(1-Q)/(1-Q^r)$. For the canonical parameter $z = q^3/(q^2+1)$, take $r = 2$. Then
+**Step 1: the weights as Schur polynomials.** The weights of the Markov trace at $z = q^3/(q^2+1)$ are $y_\lambda = s_\lambda(q, q^{-1})/[2]_q^{\,n}$ ([Jones–Markov trace](#thm:jones-markov-trace)). The polynomial $s_\lambda$ is symmetric and homogeneous of degree $n$, so with $Q = q^2$
 $$
-\frac{Q^2(1-Q)}{1-Q^2} = \frac{Q^2}{1+Q} = \frac{q^4}{1+q^2} = q\cdot\frac{q^3}{q^2+1},
+y_\lambda = \frac{s_\lambda(q^{-1}, q)}{[2]_q^{\,n}} = \frac{s_\lambda(1, Q)}{(1 + Q)^{n}} .
 $$
-so the canonical trace sits at level $2$, the $\mathrm{SU}(2)$ level.
+This is the principal specialisation $s_\lambda(1, Q, \dots, Q^{r-1})$ at $r = 2$, the $\mathrm{SU}(2)$ level.
 
 **Step 2: vanishing exactly off the stratum.** Write the specialisation in hook–content form:
 $$

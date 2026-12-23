@@ -24,7 +24,7 @@ with `h = q − qi`; when `q·qi = 1` this is `σ_i ↦ −σ_i⁻¹`.
 * `fixed_iff_coeff_symm`: if an algebra map permutes a linearly independent family by an
   involution `τ`, then `Σ x_λ e_λ` is fixed iff `x_λ = x_{τ λ}`;
 * `hash_centralIdem`: `#e_λ = e_{λ*}` for the central idempotents at generic `q`, from
-  `CentralIdempotentInvolution.hashMap_centralIdem`;
+  `CentralIdempotentInvolution.IsHash.map_centralIdem`;
 * `shell_schur_weyl_self_duality`: the statement of the block. Nothing is assumed.
 -- Ref: [mathas1999] Iwahori–Hecke algebras and Schur algebras, Ch. 3
 -- Ref: [dipper-james1986]
@@ -165,7 +165,6 @@ theorem conjPart_conjPart (lam : Nat.Partition (n + 1)) : conjPart n (conjPart n
 include hq0 hq2 in
 /-- The central idempotents `e_λ` are linearly independent. -/
 theorem linearIndependent_centralIdem : LinearIndependent K (centralIdem q n) := by
-  classical
   refine linearIndependent_of_orthogonal_idempotents _ (fun lam mu => ?_)
     (fun lam => centralIdem_ne_zero q hq0 hq2 n lam)
   split_ifs with h

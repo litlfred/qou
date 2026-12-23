@@ -10,13 +10,16 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Algebra.Bilinear
+import Mathlib.LinearAlgebra.Trace
+import BraidKnotOctonion.HeckeSemisimpleCriterion
+import HeckeTemperleyLieb.HeckeInclusion
 
 set_option autoImplicit false
 
 /-!
 # QOU.MassCore.CentreCocentre — the provable core of `conj:mass-categorical-descent`
 
-Standalone file (not wired into the QOU library).  Everything is over a
+Not wired into the QOU library.  Everything is over a
 generic commutative ring `K` and a `K`-algebra `A`; no `ℝ`, no analysis,
 no physical constants.
 
@@ -57,6 +60,13 @@ For the Hecke tower, `ℓ : H_2 ↪ H_3` sends `g_1 ↦ g_1`, and `g_1` is not
 central in `H_3(q)` over any nontrivial commutative ring: an explicit
 2-dimensional representation (`G1`, `G2`) satisfies the Hecke quadratic and
 braid relations but `G1 * G2 ≠ G2 * G1` (`hecke_g1_not_central`).
+
+## Part III — endomorphism algebras, `H_n(q)`, and the whole statement
+
+* `split_desc` : item 6 for every algebra isomorphic to `∏_λ End(M_λ)`, `M_λ` free of rank `d_λ`;
+* `hecke_desc` : item 6 for `H_n(q)`, through `SemisimpleCriterion.heckeSplitting`;
+* `descent_image_not_central` : item 7 for every `n ≥ 2`, by the standard basis `T_w`;
+* `centre_cocentre_descent` : the seven items together.
 -/
 
 namespace QOU.MassCore.CentreCocentre
@@ -92,7 +102,7 @@ lemma trace_vanish_commSpan {M : Type*} [AddCommGroup M] [Module K M]
 
 /-- Non-vacuity of the hypothesis: every commutative algebra satisfies it
     (`Z(A) = A`, `[A,A] = 0`).  The split-semisimple instance
-    (`⊕_λ M_{d_λ}(K)`, `d_λ` invertible) is classical and not formalised here. -/
+    (`⊕_λ M_{d_λ}(K)`, `d_λ` invertible) is `isCompl_pi_matrix`. -/
 theorem isCompl_of_comm {C : Type*} [CommRing C] [Algebra K C] :
     IsCompl (centreSub K C) (commSpan K C) := by
   have h1 : centreSub K C = ⊤ := by
@@ -725,5 +735,260 @@ theorem hecke_g1_not_central [Nontrivial R] {H : Type*} [Ring H] [Algebra R H]
 
 end Negative
 
-end QOU.MassCore.CentreCocentre
+/-! ## Part III — the splitting on endomorphism algebras and on `H_n(q)` -/
 
+section Transport
+
+variable {K A B : Type*} [CommRing K] [Ring A] [Algebra K A] [Ring B] [Algebra K B]
+
+theorem map_centreSub (e : A ≃ₐ[K] B) :
+    (centreSub K A).map e.toLinearEquiv.toLinearMap = centreSub K B := by
+  ext y
+  rw [Submodule.mem_map]
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    rw [mem_centreSub_iff] at hx ⊢
+    intro b
+    have := congrArg e (hx (e.symm b))
+    simpa using this
+  · intro hy
+    refine ⟨e.symm y, ?_, by simp⟩
+    rw [mem_centreSub_iff] at hy ⊢
+    intro b
+    apply e.injective
+    simpa using hy (e b)
+
+theorem map_commSpan (e : A ≃ₐ[K] B) :
+    (commSpan K A).map e.toLinearEquiv.toLinearMap = commSpan K B := by
+  unfold commSpan
+  rw [Submodule.map_span]
+  congr 1
+  ext y
+  constructor
+  · rintro ⟨_, ⟨a, b, rfl⟩, rfl⟩
+    exact ⟨e a, e b, by simp⟩
+  · rintro ⟨a, b, rfl⟩
+    exact ⟨_, ⟨e.symm a, e.symm b, rfl⟩, by simp⟩
+
+/-- A centre–cocentre splitting is carried along an algebra isomorphism. -/
+theorem isCompl_of_algEquiv (e : A ≃ₐ[K] B) (h : IsCompl (centreSub K B) (commSpan K B)) :
+    IsCompl (centreSub K A) (commSpan K A) := by
+  have := (Submodule.orderIsoMapComap e.toLinearEquiv).isCompl_iff
+    (x := centreSub K A) (y := commSpan K A)
+  refine this.mpr ?_
+  have h1 : (Submodule.orderIsoMapComap e.toLinearEquiv) (centreSub K A) = centreSub K B :=
+    map_centreSub e
+  have h2 : (Submodule.orderIsoMapComap e.toLinearEquiv) (commSpan K A) = commSpan K B :=
+    map_commSpan e
+  rw [h1, h2]
+  exact h
+
+/-- The central projection is carried along an algebra isomorphism. -/
+theorem map_desc (e : A ≃ₐ[K] B) (hA : IsCompl (centreSub K A) (commSpan K A))
+    (hB : IsCompl (centreSub K B) (commSpan K B)) (x : A) :
+    e (desc hA x) = desc hB (e x) := by
+  refine ((decomp_unique hB (z := e (desc hA x)) (c := e (trans hA x)) ?_ ?_ ?_).1).symm
+  · rw [← map_centreSub e]; exact ⟨_, desc_mem_centreSub hA x, rfl⟩
+  · rw [← map_commSpan e]; exact ⟨_, trans_mem_commSpan hA x, rfl⟩
+  · rw [← map_add, ← decomp hA x]
+
+/-- **Item 6 on a split algebra.**  Let `A ≅ ∏_i End(M_i)` with `M_i` free of rank `d_i`, and let
+every `d_i` be invertible in `K`.  Then `A = Z(A) ⊕ [A,A]`, and the central projection is
+`x ↦ ∑_i d_i⁻¹ tr(x | M_i) e_i`, where `e_i` is the central idempotent of the block. -/
+theorem split_desc {ι : Type*} [Fintype ι] [DecidableEq ι] {M : ι → Type*}
+    [∀ i, AddCommGroup (M i)] [∀ i, Module K (M i)] {d : ι → ℕ}
+    (b : ∀ i, Module.Basis (Fin (d i)) K (M i)) (hd : ∀ i, IsUnit (d i : K))
+    (e : A ≃ₐ[K] ∀ i, Module.End K (M i)) :
+    ∃ h : IsCompl (centreSub K A) (commSpan K A), ∀ x : A,
+      desc h x = ∑ i, (LinearMap.trace K (M i) (e x i) * ↑(hd i).unit⁻¹) •
+        e.symm (Pi.single i 1) := by
+  let E := e.trans (AlgEquiv.piCongrRight fun i => LinearMap.toMatrixAlgEquiv (b i))
+  have h := isCompl_of_algEquiv E (isCompl_pi_matrix hd)
+  refine ⟨h, fun x => E.injective ?_⟩
+  rw [map_desc E h (isCompl_pi_matrix hd), desc_pi_matrix_eq, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_smul]
+  congr 1
+  · rw [LinearMap.trace_eq_matrix_trace K (b i)]
+    rfl
+  · funext j
+    simp only [E, AlgEquiv.trans_apply, AlgEquiv.apply_symm_apply, blockIdempotent,
+      AlgEquiv.piCongrRight_apply]
+    by_cases hj : j = i
+    · subst hj
+      rw [blockEmbed_apply_same, Pi.single_eq_same, map_one]
+    · rw [blockEmbed_apply_ne hj, Pi.single_eq_of_ne hj, map_zero]
+
+/-- The endomorphism algebra of a free module of rank `d`: its centre is the scalars and its
+commutator span is the kernel of the trace, over any commutative ring. -/
+theorem centre_and_comm_end {M : Type*} [AddCommGroup M] [Module K M] {d : ℕ}
+    (b : Module.Basis (Fin d) K M) :
+    centreSub K (Module.End K M) = Submodule.span K {1} ∧
+      commSpan K (Module.End K M) = LinearMap.ker (LinearMap.trace K M) := by
+  let E := LinearMap.toMatrixAlgEquiv b
+  constructor
+  · ext x
+    have h1 : x ∈ centreSub K (Module.End K M) ↔ E x ∈ (centreSub K _) := by
+      rw [← map_centreSub E, Submodule.mem_map]
+      exact ⟨fun h => ⟨x, h, rfl⟩, fun ⟨y, hy, h⟩ => E.injective h ▸ hy⟩
+    rw [h1, centreSub_matrix_eq_span_one, Submodule.mem_span_singleton,
+      Submodule.mem_span_singleton]
+    refine exists_congr fun a => ?_
+    rw [← E.injective.eq_iff, map_smul, map_one]
+  · ext x
+    have h1 : x ∈ commSpan K (Module.End K M) ↔ E x ∈ (commSpan K _) := by
+      rw [← map_commSpan E, Submodule.mem_map]
+      exact ⟨fun h => ⟨x, h, rfl⟩, fun ⟨y, hy, h⟩ => E.injective h ▸ hy⟩
+    rw [h1, mem_commSpan_matrix_iff_trace_eq_zero, LinearMap.mem_ker,
+      LinearMap.trace_eq_matrix_trace K b]
+    rfl
+
+end Transport
+
+section HeckeAlgebra
+
+open QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion QOU.Hecke.TwBasis
+open QOU.SchurWeyl.SemisimpleCriterion
+
+variable {K : Type*} [CommRing K]
+
+/-- **Item 6 on `H_n(q)`**, `n = m + 1`: when `q^{2k} - 1` is a unit for `1 ≤ k ≤ n` and the numbers
+`f^λ` of standard tableaux are invertible in `K`. -/
+theorem hecke_desc (q : Kˣ) (m : ℕ) (hq : SeparatedUpTo q (m + 1))
+    (hd : ∀ lam : Nat.Partition (m + 1), IsUnit (dLambda lam : K)) :
+    ∃ h : IsCompl (centreSub K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m))
+        (commSpan K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m)),
+      ∀ x, desc h x = ∑ lam, (LinearMap.trace K _ (heckeSplitting hq x lam) * ↑(hd lam).unit⁻¹) •
+        (heckeSplitting hq).symm (Pi.single lam 1) :=
+  split_desc (fun lam => (Pi.basisFun K _).reindex
+    ((SeminormalBridge.sytEquivFilling (partitionShape_card_succ lam)).symm.trans
+      (Fintype.equivFin (SYT lam)))) hd (heckeSplitting hq)
+
+/-- Over a field, `q^{2x} - 1` is non-zero for `0 < |x| ≤ n` as soon as `q^{2k} ≠ 1` for
+`1 ≤ k ≤ n`. -/
+theorem separatedUpTo_of_isField (hK : IsField K) (q : Kˣ) (n : ℕ)
+    (h : ∀ k : ℕ, 1 ≤ k → k ≤ n → (q : K) ^ (2 * k) ≠ 1) : SeparatedUpTo q n := by
+  letI := hK.toField
+  intro x hx hb
+  rw [isUnit_iff_ne_zero, sub_ne_zero]
+  intro he
+  have hz : (q ^ (2 * x) : Kˣ) = 1 := Units.ext (by simpa [QOU.BraidKnot.SeminormalGeneral.qpow2] using he)
+  have hn : (q ^ (2 * x.natAbs) : Kˣ) = 1 := by
+    rcases Int.natAbs_eq x with e | e
+    · rw [e] at hz
+      exact_mod_cast hz
+    · rw [e, mul_neg, zpow_neg, inv_eq_one] at hz
+      exact_mod_cast hz
+  exact h x.natAbs (by omega) hb (by rw [← Units.val_pow_eq_pow_val, hn, Units.val_one])
+
+theorem dLambda_ne_zero {n : ℕ} (lam : Nat.Partition n) : dLambda lam ≠ 0 := by
+  haveI : Nonempty (SYT lam) := inferInstanceAs (Nonempty (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam)))
+  exact Fintype.card_ne_zero
+
+/-- Two neighbouring generators do not commute, in `H_{k+3}` over any nontrivial ring: the two
+products are the basis elements of two different permutations. -/
+theorem iwahori_σ_not_comm [Nontrivial K] (Q : K) (k : ℕ) :
+    QOU.Hecke.IwahoriHecke.σ K Q (k + 2) 1 * QOU.Hecke.IwahoriHecke.σ K Q (k + 2) 0
+      ≠ QOU.Hecke.IwahoriHecke.σ K Q (k + 2) 0 * QOU.Hecke.IwahoriHecke.σ K Q (k + 2) 1 := by
+  have e : ∀ i : Fin (k + 2), Tw K Q (k + 2) (Equiv.swap i.castSucc i.succ)
+      = QOU.Hecke.IwahoriHecke.σ K Q (k + 2) i := fun i => by
+    have h := σ_mul_Tw_of_lt K Q (k + 2) i 1 (by simp)
+    simpa using h.symm
+  have hm : 2 % (k + 2 + 1) = 2 := Nat.mod_eq_of_lt (by omega)
+  intro hc
+  rw [← e 1, ← e 0] at hc
+  nth_rw 1 [e 1] at hc
+  nth_rw 2 [e 0] at hc
+  rw [σ_mul_Tw_of_lt K Q (k + 2) 1 _ (by
+      simp only [Equiv.swap_apply_def, Fin.lt_def, Fin.ext_iff]; simp [hm]),
+    σ_mul_Tw_of_lt K Q (k + 2) 0 _ (by
+      simp only [Equiv.swap_apply_def, Fin.lt_def, Fin.ext_iff]; simp [hm])] at hc
+  have h2 := (linearIndependent_Tw K Q (k + 2)).injective hc
+  have h3 := congrArg (fun w => ((w 0 : Fin (k + 3)) : ℕ)) h2
+  simp [Equiv.swap_apply_def, Fin.ext_iff, hm] at h3
+
+/-- **Item 7.**  Let `n = k + 2 ≥ 2`, let `ℓ : H_n(q) → H_{n+1}(q)` be the standard inclusion and
+`𝔡` any linear left inverse of it.  The image of `ℓ ∘ 𝔡` contains the first generator, which is
+not central. -/
+theorem descent_image_not_central [Nontrivial K] (q : Kˣ) (k : ℕ)
+    (𝔡 : Hecke K (q : K) ((q⁻¹ : Kˣ) : K) (k + 2) →ₗ[K] Hecke K (q : K) ((q⁻¹ : Kˣ) : K) (k + 1))
+    (hret : ∀ x, 𝔡 (heckeIncl K (q : K) ((q⁻¹ : Kˣ) : K) (k + 1) x) = x) :
+    ∃ x, heckeIncl K (q : K) ((q⁻¹ : Kˣ) : K) (k + 1) (𝔡 x)
+      ∉ Subalgebra.center K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) (k + 2)) := by
+  refine ⟨Hecke.σ K _ _ (k + 2) 0, fun hc => ?_⟩
+  have h0 : heckeIncl K (q : K) ((q⁻¹ : Kˣ) : K) (k + 1) (Hecke.σ K _ _ (k + 1) 0)
+      = Hecke.σ K _ _ (k + 2) 0 := heckeIncl_σ K _ _ (k + 1) 0
+  rw [← h0, hret, h0, Subalgebra.mem_center_iff] at hc
+  have h1 := congrArg (toIwahoriEquiv (k + 2) q) (hc (Hecke.σ K _ _ (k + 2) 1))
+  have hσ : ∀ i, toIwahoriEquiv (k + 2) q (Hecke.σ K _ _ (k + 2) i)
+      = ((q⁻¹ : Kˣ) : K) • QOU.Hecke.IwahoriHecke.σ K ((q : K) ^ 2) (k + 2) i := fun i => by
+    simp only [toIwahoriEquiv, carrierEquiv, AlgEquiv.ofAlgHom_apply, toIwahori]
+    exact Hecke.lift_σ K _ _ (k + 2) _ _ _ _ i
+  rw [map_mul, map_mul, hσ, hσ, smul_mul_smul_comm, smul_mul_smul_comm] at h1
+  have hu : IsUnit (((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) := (Units.isUnit _).mul (Units.isUnit _)
+  exact iwahori_σ_not_comm ((q : K) ^ 2) k (hu.smul_left_cancel.mp h1)
+
+/-- **Centre–cocentre splitting (`thm:centre-cocentre-descent`).**  The seven items of the
+statement, in order.  `desc h`, `trans h` and `refl h` are `π_Z`, `id - π_Z` and `2π_Z - id`. -/
+theorem centre_cocentre_descent :
+    (∀ {A : Type*} [Ring A] [Algebra K A] (h : IsCompl (centreSub K A) (commSpan K A)),
+      -- 1. existence and uniqueness of the decomposition
+      (∀ x, x = desc h x + trans h x ∧ desc h x ∈ centreSub K A ∧ trans h x ∈ commSpan K A ∧
+        ∀ z ∈ centreSub K A, ∀ c ∈ commSpan K A, x = z + c → desc h x = z ∧ trans h x = c) ∧
+      -- 2. idempotent and linear over the centre
+      (∀ x, desc h (desc h x) = desc h x) ∧
+      (∀ z ∈ centreSub K A, ∀ x, desc h (z * x) = z * desc h x) ∧
+      -- 3. traces
+      (∀ {M : Type*} [AddCommGroup M] [Module K M] (τ : A →ₗ[K] M),
+        (∀ a b, τ (a * b) = τ (b * a)) → ∀ x, τ x = τ (desc h x) ∧ τ (trans h x) = 0) ∧
+      -- 4. automorphisms and anti-automorphisms
+      (∀ (θ : A ≃ₐ[K] A) x, desc h (θ x) = θ (desc h x)) ∧
+      (∀ θ : A ≃ₗ[K] A, (∀ a b, θ (a * b) = θ b * θ a) → ∀ x, desc h (θ x) = θ (desc h x)) ∧
+      -- 5. the reflection
+      (∀ x, refl h (refl h x) = x) ∧
+      (∀ z ∈ centreSub K A, refl h z = z) ∧ (∀ c ∈ commSpan K A, refl h c = -c)) ∧
+    -- 6. one block, a finite product of blocks, and the Hecke algebra
+    (∀ {M : Type*} [AddCommGroup M] [Module K M] {d : ℕ}, Module.Basis (Fin d) K M →
+      centreSub K (Module.End K M) = Submodule.span K {1} ∧
+        commSpan K (Module.End K M) = LinearMap.ker (LinearMap.trace K M)) ∧
+    (∀ {A ι : Type*} [Ring A] [Algebra K A] [Fintype ι] [DecidableEq ι] {M : ι → Type*}
+      [∀ i, AddCommGroup (M i)] [∀ i, Module K (M i)] {d : ι → ℕ},
+      (∀ i, Module.Basis (Fin (d i)) K (M i)) → ∀ (hd : ∀ i, IsUnit (d i : K))
+        (e : A ≃ₐ[K] ∀ i, Module.End K (M i)),
+      ∃ h : IsCompl (centreSub K A) (commSpan K A), ∀ x, desc h x =
+        ∑ i, (LinearMap.trace K (M i) (e x i) * ↑(hd i).unit⁻¹) • e.symm (Pi.single i 1)) ∧
+    (IsField K → CharZero K → ∀ (q : Kˣ) (m : ℕ),
+      (∀ k : ℕ, 1 ≤ k → k ≤ m + 1 → (q : K) ^ (2 * k) ≠ 1) →
+      ∃ (hq : SeparatedUpTo q (m + 1)) (hd : ∀ lam : Nat.Partition (m + 1), IsUnit (dLambda lam : K))
+        (h : IsCompl (centreSub K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m))
+          (commSpan K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) m))),
+        ∀ x, desc h x = ∑ lam,
+          (LinearMap.trace K _ (heckeSplitting hq x lam) * ↑(hd lam).unit⁻¹) •
+            (heckeSplitting hq).symm (Pi.single lam 1)) ∧
+    -- 7. the image of the descent idempotent is not central
+    (Nontrivial K → ∀ (q : Kˣ) (k : ℕ)
+      (𝔡 : Hecke K (q : K) ((q⁻¹ : Kˣ) : K) (k + 2) →ₗ[K]
+        Hecke K (q : K) ((q⁻¹ : Kˣ) : K) (k + 1)),
+      (∀ x, 𝔡 (heckeIncl K (q : K) ((q⁻¹ : Kˣ) : K) (k + 1) x) = x) →
+      ∃ x, heckeIncl K (q : K) ((q⁻¹ : Kˣ) : K) (k + 1) (𝔡 x)
+        ∉ Subalgebra.center K (Hecke K (q : K) ((q⁻¹ : Kˣ) : K) (k + 2))) := by
+  refine ⟨fun h => ⟨fun x => ⟨decomp h x, desc_mem_centreSub h x, trans_mem_commSpan h x,
+      fun z hz c hc hx => decomp_unique h hz hc hx⟩, desc_idem h,
+      fun z hz x => desc_mul_central h hz x,
+      fun τ hτ x => ⟨trace_eq_trace_desc h τ hτ x,
+        trace_vanish_commSpan τ hτ (trans_mem_commSpan h x)⟩,
+      desc_map_auto h, desc_map_anti h, refl_involutive h, fun z hz => ?_, fun c hc => ?_⟩,
+    centre_and_comm_end, fun b hd e => split_desc b hd e, fun hK _ q m hq => ?_,
+    fun _ q k 𝔡 hret => descent_image_not_central q k 𝔡 hret⟩
+  · simp [refl, desc_of_centre h hz]
+  · simp [refl, desc_of_comm h hc]
+  · have hd : ∀ lam : Nat.Partition (m + 1), IsUnit (dLambda lam : K) := fun lam => by
+      letI := hK.toField
+      exact isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr (dLambda_ne_zero lam))
+    have hs := separatedUpTo_of_isField hK q (m + 1) hq
+    obtain ⟨h, hx⟩ := hecke_desc q m hs hd
+    exact ⟨hs, hd, h, hx⟩
+
+end HeckeAlgebra
+
+end QOU.MassCore.CentreCocentre

@@ -31,7 +31,9 @@ $$
 $$
 At $N = 3$ these are $10, 8, 1$, and
 $10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1 = 27 = 3^3$ confirms that no summand is
-missing. At $N = 2$ they are $4, 2, 0$, and $4 \cdot 1 + 2 \cdot 2 + 0 = 8 =
+missing. The same count closes for every $N$: this is Worpitzky's identity
+$N^3 = \binom{N+2}{3} + 4\binom{N+1}{3} + \binom{N}{3}$, which follows by induction on
+$N$ from Pascal's rule, using $N^2 = \binom{N+1}{2} + \binom{N}{2}$. At $N = 2$ they are $4, 2, 0$, and $4 \cdot 1 + 2 \cdot 2 + 0 = 8 =
 2^3$: the alternating channel is the one that vanishes, since
 $\binom{N}{3} = 0$ exactly when $N < 3$. Conversely $\binom{N+2}{3} = 10$
 has the unique positive solution $N = 3$, and so does $\binom{N}{3} = 1$.

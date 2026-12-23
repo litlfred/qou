@@ -11,7 +11,7 @@ export default conjecture({
     "thm:ew-triplet-charge-spin-from-involution",
     "prop:weak-spectral-completeness",
     "def:frobenius-hopf-aether",
-    "prop:quantum-schur-weyl-duality",
+    "prop:knot-eigenbasis-complete",
     "rem:hecke-algebra-from-braiding",
     "prop:higgs-vacuum-residual-idempotent",
     "ident:electroweak-higgs-torus-link-triplet",

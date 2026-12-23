@@ -128,14 +128,52 @@ so nothing is missing from the three channels, and the `N = 2` deficit is
 located precisely in the vanishing alternating channel rather than in some
 unaccounted-for piece.
 
-The general identity `N³ = C(N+2,3) + 4·C(N+1,3) + C(N,3)` for all `N` is
-Worpitzky's identity with Eulerian numbers `⟨3,k⟩ = 1, 4, 1`; it is **not**
-formalised here (it is standard, and the chapter compares only `N = 2` against
-`N = 3`). -/
+The general identity `N³ = C(N+2,3) + 4·C(N+1,3) + C(N,3)` for all `N`,
+Worpitzky's identity with Eulerian numbers `⟨3,k⟩ = 1, 4, 1`, is
+`schur_weyl_cube_split` below. -/
 theorem schur_weyl_cube_split_two_three :
     2 ^ 3 = weylDimSym 2 + 2 * weylDimMixed 2 + weylDimAlt 2
       ∧ 3 ^ 3 = weylDimSym 3 + 2 * weylDimMixed 3 + weylDimAlt 3 :=
   ⟨by decide, by decide⟩
+
+/-- `N² = C(N+1,2) + C(N,2)`: the symmetric and the alternating square. -/
+theorem sq_eq_choose_add_choose (N : ℕ) : N ^ 2 = (N + 1).choose 2 + N.choose 2 := by
+  induction N with
+  | zero => decide
+  | succ n ih =>
+    have h1 := Nat.choose_succ_succ' (n + 1) 1
+    have h2 := Nat.choose_succ_succ' n 1
+    simp only [Nat.choose_one_right, Nat.reduceAdd] at h1 h2
+    rw [h1, h2]
+    nlinarith
+
+/-- **The channels account for all of `V^{⊗3}`, for every `N`**:
+`N³ = C(N+2,3) + 2·2C(N+1,3) + C(N,3)`, Worpitzky's identity in degree three. -/
+theorem schur_weyl_cube_split (N : ℕ) :
+    N ^ 3 = weylDimSym N + 2 * weylDimMixed N + weylDimAlt N := by
+  unfold weylDimSym weylDimMixed weylDimAlt
+  induction N with
+  | zero => decide
+  | succ n ih =>
+    have h1 := Nat.choose_succ_succ' (n + 2) 2
+    have h2 := Nat.choose_succ_succ' (n + 1) 2
+    have h3 := Nat.choose_succ_succ' n 2
+    have h4 := Nat.choose_succ_succ' (n + 1) 1
+    have h5 := Nat.choose_succ_succ' n 1
+    simp only [Nat.choose_one_right, Nat.reduceAdd] at h1 h2 h3 h4 h5
+    have hs := sq_eq_choose_add_choose n
+    rw [show n + 1 + 2 = n + 2 + 1 by ring, h1, h3, show n + 1 + 1 = n + 2 by ring] at *
+    nlinarith
+
+/-- **The row-cap arithmetic (`prop:schur-weyl-eightfold`)**: the alternating channel is empty
+exactly when `N < 3`; the three channels account for all of `V^{⊗3}` for every `N`; and at `N = 2`
+and `N = 3` the dimensions are `4, 2, 0` and `10, 8, 1`. -/
+theorem row_cap_arithmetic (N : ℕ) :
+    (weylDimAlt N = 0 ↔ N < 3) ∧
+      N ^ 3 = weylDimSym N + 2 * weylDimMixed N + weylDimAlt N ∧
+      (weylDimSym 2 = 4 ∧ weylDimMixed 2 = 2 ∧ weylDimAlt 2 = 0) ∧
+      (weylDimSym 3 = 10 ∧ weylDimMixed 3 = 8 ∧ weylDimAlt 3 = 1) :=
+  ⟨weyl_dim_alt_eq_zero_iff N, schur_weyl_cube_split N, by decide, by decide⟩
 
 /-! ## 4. The two instances that decide the chapter -/
 

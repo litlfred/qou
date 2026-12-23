@@ -5,7 +5,9 @@ $V^{\otimes 3}$, by [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duali
 conditional on $\dim V = 3$ and on the hook-content dimension formula
 \cite{fulton1997}, which is cited.  What is proved here is the row-cap arithmetic:
 the alternating channel $\dim V_{(1^3)} = \binom{N}{3}$ vanishes if and
-only if $N < 3$, and the channel sums close at $N = 2$ and $N = 3$.*
+only if $N < 3$, and the channel sum
+$N^3 = \binom{N+2}{3} + 2 \cdot 2\binom{N+1}{3} + \binom{N}{3}$ closes for every $N$.
+The duality is used for $q$ not a root of unity.*
 
 By [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)
 \cite{jimbo1986}, $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ are mutual
@@ -71,9 +73,9 @@ The following are proved:
   dimension to the flavour dimension, in that direction.
 - A one-dimensional alternating
   channel likewise pins $N = 3$.
-- The channel
-  arithmetic closes at both values ($8 = 4 + 4 + 0$ at $N = 2$;
-  $27 = 10 + 16 + 1$ at $N = 3$), so the $N = 2$ deficit sits precisely in the
+- The channel arithmetic closes for every $N$: by Worpitzky's identity
+  $N^3 = \binom{N+2}{3} + 4\binom{N+1}{3} + \binom{N}{3}$. The two cases of this
+  chapter are $8 = 4 + 4 + 0$ at $N = 2$ and $27 = 10 + 16 + 1$ at $N = 3$, so the $N = 2$ deficit sits precisely in the
   vanishing alternating channel and not in some unaccounted-for piece.
 
 **Pending** (see [the open problems of this chapter](#rem:eightfold-open-problems)).
@@ -85,22 +87,21 @@ dimensions: $\dim V_{(1^3)}^{\mathfrak{gl}_N}$ is *taken* to be
 $\binom{N}{3}$ and the reasoning is about $\binom{N}{3}$ alone, every step
 an elementary binomial identity, a finite check, or linear integer
 arithmetic.  That the hook-content
-formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited,
-as is Worpitzky's identity; the
+formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited; the
 Schur--Weyl row cap $\ell(\lambda) \leq N$ is part of
 [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality).  So the tier is *standard mathematics, with a
 proved arithmetic instance* --- not *proved* in the sense the other
 proved rows of this chapter use.
 
-The conclusion is nonetheless correct, because the two cited inputs are
-textbook.  The eightfold-way classification is not "approximately available"
+The conclusion is nonetheless correct, because the one cited input, the
+hook-content formula, is textbook.  The eightfold-way classification is not "approximately available"
 at $N = 2$ --- it is structurally unavailable.  This is a structural
 exclusion, and the invariant justifying it is the Schur--Weyl row cap.
 
 **The duality itself is proved for every $N$.**
 Over any field, for $q \neq 0$ not a root of unity, the images of
 $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ on $V^{\otimes n}$ are each other's commutants
-([quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)). For $\dim V = 2$ more is known:
+([quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)). For $\dim V = 2$ and $q \in \mathbb{C}$ more is known:
 the induced trace is the Markov trace with $z = q^3/(q^2+1)$, the kernel of the action is
 exactly the trace radical, that is, the blocks with three or more rows, and the image has
 dimension the Catalan number ([Jones--Markov trace](#thm:jones-markov-trace)).
