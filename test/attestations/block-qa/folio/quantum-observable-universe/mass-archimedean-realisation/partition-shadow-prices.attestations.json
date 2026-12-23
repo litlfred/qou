@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/partition-shadow-prices",
-    "path": "folio/quantum-observable-universe/mass-theory/partition-shadow-prices"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/partition-shadow-prices",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/partition-shadow-prices"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
