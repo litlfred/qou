@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-07-11T17:51:34.151323+00:00",
-  "commitSha": "a3bdb1701e0ead60d1a74d5a76ef20dd1e581a98",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:44:18.735041+00:00",
+  "commitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
   "assertions": [
     {
       "name": "contact_maximisation_selects_geometry_except_ne20",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 39,
   "computation": "bk-alpha-geometry-selection",
   "scriptFile": "bk_alpha_geometry_selection.py",
-  "scriptHash": "08792e655679",
-  "scriptCommitSha": "a3c1f16b12d642076b139da6a059edcf2f2aed60",
+  "scriptHash": "4a4608bda65a",
+  "scriptCommitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,74 +26,84 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1"
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/bk_alpha_geometry_selection.py"
+    ],
+    "reproduce": "python3 -u computations/bk_alpha_geometry_selection.py"
   },
   "description": "Tests whether the α-cluster contact geometry is selected by contact-maximisation. N_need=(B_AME−n_α·B(⁴He))/b_αα matches the maximal-contact hard-sphere cluster C_max for ¹²C/¹⁶O/²⁴Mg (exact deltahedra) and ⁴⁰Ca (|Δ|<0.6), but ²⁰Ne binds as ~8 contacts not the maximal 9 (its prolate α+¹⁶O structure). Caveats merged PR #3551's hand-assigned ²⁰Ne geometry (one-bond DOF). Scope-(a); b_αα empirical.",
   "data": {
-    "b_alpha_alpha_MeV": 2.415513466666667,
+    "b_alpha_alpha_MeV": "2.41551346666666666666666666667",
     "geometry_selection": {
       "12C": {
         "n_alpha": 3,
-        "N_need": 3.0116776827739757,
+        "N_need": "3.01167768277397584094059559787",
         "C_max": 3,
-        "delta": -0.01167768277397574,
+        "delta": "-0.0116776827739758409405955978663",
         "cmax_geometry": "triangle",
         "cmax_exact": true
       },
       "16O": {
         "n_alpha": 4,
-        "N_need": 5.9766446344520485,
+        "N_need": "5.97664463445204831811880880427",
         "C_max": 6,
-        "delta": 0.02335536554795148,
+        "delta": "0.0233553655479516818811911957325",
         "cmax_geometry": "tetrahedron",
         "cmax_exact": true
       },
       "20Ne": {
         "n_alpha": 5,
-        "N_need": 7.93475683927741,
+        "N_need": "7.93475683927740194479561585001",
         "C_max": 9,
-        "delta": 1.0652431607225896,
+        "delta": "1.06524316072259805520438414999",
         "cmax_geometry": "triangular bipyramid",
         "cmax_exact": true
       },
       "24Mg": {
         "n_alpha": 6,
-        "N_need": 11.791725938628602,
+        "N_need": "11.7917259386285902718488949568",
         "C_max": 12,
-        "delta": 0.20827406137139803,
+        "delta": "0.208274061371409728151105043173",
         "cmax_geometry": "octahedron",
         "cmax_exact": true
       },
       "28Si": {
         "n_alpha": 7,
-        "N_need": 15.925065097270425,
+        "N_need": "15.9250650972704161009024389073",
         "C_max": 16,
-        "delta": 0.07493490272957537,
+        "delta": "0.0749349027295838990975610927388",
         "cmax_geometry": "pentagonal bipyramid+",
         "cmax_exact": false
       },
       "32S": {
         "n_alpha": 8,
-        "N_need": 18.801329252231866,
+        "N_need": "18.8013292522318650152009088364",
         "C_max": 18,
-        "delta": -0.8013292522318665,
+        "delta": "-0.801329252231865015200908836443",
         "cmax_geometry": "",
         "cmax_exact": false
       },
       "36Ar": {
         "n_alpha": 9,
-        "N_need": 21.550608066712773,
+        "N_need": "21.5506080667127723458217386051",
         "C_max": 21,
-        "delta": -0.5506080667127726,
+        "delta": "-0.550608066712772345821738605087",
         "cmax_geometry": "",
         "cmax_exact": false
       },
       "40Ca": {
         "n_alpha": 10,
-        "N_need": 24.46500953751669,
+        "N_need": "24.4650095375166886532503151435",
         "C_max": 25,
-        "delta": 0.5349904624833108,
+        "delta": "0.534990462483311346749684856514",
         "cmax_geometry": "tricapped trigonal prism+",
         "cmax_exact": false
       }
