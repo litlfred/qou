@@ -247,15 +247,15 @@ def main() -> int:
     try:
         from mpmath import mp, mpf
         from qou_substrate.constants import Q_50_DIGIT_STR
-        mp.dps = 60
-        q0 = mpf(Q_50_DIGIT_STR)
-        f_num = sp.lambdify(q, f_bor, modules="mpmath")
-        results["numeric_at_proton_pin"] = {
-            "q0": mp.nstr(q0, 30),
-            "F_Bor": mp.nstr(f_num(q0), 30),
-            "q0_pow_minus_3": mp.nstr(q0 ** -3, 30),
-            "note": "mpmath end-to-end; no float64 anywhere in this probe",
-        }
+        with mp.workdps(max(60, mp.dps)):
+            q0 = mpf(Q_50_DIGIT_STR)
+            f_num = sp.lambdify(q, f_bor, modules="mpmath")
+            results["numeric_at_proton_pin"] = {
+                "q0": mp.nstr(q0, 30),
+                "F_Bor": mp.nstr(f_num(q0), 30),
+                "q0_pow_minus_3": mp.nstr(q0 ** -3, 30),
+                "note": "mpmath end-to-end; no float64 anywhere in this probe",
+            }
     except Exception as exc:                      # pragma: no cover
         results["numeric_at_proton_pin"] = {"skipped": repr(exc)}
 

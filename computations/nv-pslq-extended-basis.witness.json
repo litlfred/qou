@@ -1,7 +1,7 @@
 {
   "computation": "nv-pslq-extended-basis",
   "description": "PSLQ on the EXTENDED basis for N_v that adds the Plancherel-weighted Hecke factors [2k]_q^2/[2]_q (k=2,3,4) and the conjectured product [4]_q[6]_q[8]_q/[2]_q^3 from conj:weak-spectral-completeness.  log-basis form: integer coefficients encode multiplicative product structure.",
-  "timestamp_utc": "2026-12-22T22:11:54.214979+00:00",
+  "timestamp_utc": "2026-12-23T04:38:42.414209+00:00",
   "precision_dps": 1100,
   "inputs": {
     "q_50dp": "1.1099785827513808075916690956107688798744991218736",
@@ -46,17 +46,17 @@
     {
       "tol_dps": 100,
       "relation": null,
-      "walltime_s": 0.8434360027313232
+      "walltime_s": "1.477983"
     },
     {
       "tol_dps": 50,
       "relation": null,
-      "walltime_s": 0.6940455436706543
+      "walltime_s": "1.472464"
     },
     {
       "tol_dps": 12,
       "relation": null,
-      "walltime_s": 0.7905862331390381
+      "walltime_s": "1.520801"
     },
     {
       "tol_dps": 7,
@@ -111,7 +111,7 @@
       ],
       "max_abs_coef": 6,
       "residual": "7.36004209951e-7",
-      "walltime_s": 0.5287344455718994
+      "walltime_s": "0.905614"
     }
   ],
   "summary": {
@@ -122,11 +122,11 @@
     "verdict": "Extended basis does NOT close NV-1: no log(N_v) relation at any tested tolerance.  Consistent with the conjectured form iff N_sym(q) is transcendental in the basis \u2014 N_sym must be authored explicitly before PSLQ can verify."
   },
   "scriptFile": "nv_pslq_extended_basis.py",
-  "scriptHash": "ba804cca80cc",
-  "scriptCommitSha": "ae47d76d377cef4eb1e2cd6abcaa9d1355a1a285",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "scriptHash": "472cc4a34e4d",
+  "scriptCommitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
+  "commitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
   "engine": "python",
-  "computedAt": "2026-12-22T22:11:54.426130+00:00",
+  "computedAt": "2026-12-23T04:38:42.431069+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

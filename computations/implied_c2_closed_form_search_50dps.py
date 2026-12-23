@@ -39,6 +39,7 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 import sys
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -48,6 +49,7 @@ sys.path.insert(0, str(HERE))
 import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
+from closed_form_cuts import lobachevsky as lobachevsky_cut  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -73,38 +75,25 @@ def compute_implied_c2(dps: int = 50) -> "mp.mpf":
     return (target_lw - mp.mpf("2.5")) / h2
 
 
-# Series cut for the L- and Λ-value catalog entries.  Hoisted from the two
-# literal `5001`s below so the truncation-error bound asserted at the end
-# tracks the cut actually used, instead of restating a number.
-N_SERIES_TRUNC = 5000
-
-
 def dirichlet_L_at_2(chi_period: int, chi_values: dict[int, int]) -> "mp.mpf":
-    """L(2, χ) = Σ_{n=1}^∞ χ(n) / n² for a Dirichlet character χ.
+    """L(2, χ) = Σ_{n=1}^∞ χ(n) / n² via the exact Hurwitz zeta decomposition:
 
-    chi_values maps n mod chi_period to χ(n) ∈ {-1, 0, +1}.
+      L(2, χ) = d^{-2} Σ_{r=1}^{d-1} χ(r) ζ(2, r/d)
+
+    (exact closed form to full working precision; replaces the N=5000 cut, qou-sdx9).
     """
+    d = mp.mpf(chi_period)
     total = mp.mpf(0)
-    for n in range(1, N_SERIES_TRUNC + 1):  # truncate; converges quickly
-        residue = n % chi_period
-        chi_n = chi_values.get(residue, 0)
-        if chi_n != 0:
-            total += mp.mpf(chi_n) / (n * n)
-    return total
+    for r, chi_r in sorted(chi_values.items()):
+        if chi_r != 0:
+            total += mp.mpf(chi_r) * mp.zeta(2, mp.mpf(r) / d)
+    return total / (d * d)
 
 
-def lobachevsky(angle: "mp.mpf") -> "mp.mpf":
-    """Lobachevsky function Λ(θ) = -∫_0^θ log|2 sin(t)| dt.
-
-    Implemented via series:
-      Λ(θ) = (1/2) Σ_{k=1}^∞ sin(2kθ) / k².
-
-    Converges for any real θ.
-    """
-    total = mp.mpf(0)
-    for k in range(1, 5001):
-        total += mp.sin(2 * k * angle) / (k * k)
-    return total / 2
+def lobachevsky_rational_pi(p: int, q: int) -> "mp.mpf":
+    """Lobachevsky function Λ(π p/q) = Cl_2(2π p/q) / 2 via the proved Clausen
+    Bernoulli cut `closed_form_cuts.lobachevsky` (interval width < 2^-prec, qou-sdx9)."""
+    return lobachevsky_cut(Fraction(p, q)).mid
 
 
 def build_candidates() -> list[tuple[str, "mp.mpf"]]:
@@ -138,8 +127,7 @@ def build_candidates() -> list[tuple[str, "mp.mpf"]]:
     # --- Lobachevsky function values ---
     for p, q in [(1, 4), (1, 3), (1, 6), (2, 3), (1, 2), (3, 8),
                  (1, 5), (2, 5), (3, 10), (1, 12)]:
-        angle = pi * mp.mpf(p) / q
-        val = lobachevsky(angle)
+        val = lobachevsky_rational_pi(p, q)
         candidates.append((f"Λ(π·{p}/{q})", val))
         candidates.append((f"-Λ(π·{p}/{q})", -val))
         candidates.append((f"-Λ(π·{p}/{q})·2", -val * 2))
@@ -362,23 +350,19 @@ def main() -> int:
 
     # (2) The catalog's own L-value machinery, checked against a classical
     # identity it does not otherwise use: Catalan's constant IS L(2, χ_4).
-    # mp.catalan is exact to working precision, the catalog entry is the
-    # series cut at N, so the gap must BE the tail — which for the χ_4 pairs
-    # (4k+1, 4k+3) sums to 1/(2N²).  Asserting the size, not an inequality,
-    # so a changed cut is visible rather than silently absorbed.
+    # Both mp.catalan and the Hurwitz-zeta closed form for L(2, χ_4) are exact
+    # to working precision (50 dps), so the gap vanishes to < 1e-45 (qou-sdx9).
     l_chi4 = dirichlet_L_at_2(4, {1: 1, 3: -1})
     l_chi4_gap = abs(l_chi4 - mp.catalan)
-    l_chi4_tail_bound = mp.mpf(1) / (2 * mp.mpf(N_SERIES_TRUNC) ** 2)
     w.add_assertion(
-        name="dirichlet_L_chi4_equals_catalan_at_truncation_tail",
+        name="dirichlet_L_chi4_equals_catalan_exact",
         computed=mp.nstr(l_chi4_gap, 12),
-        expected=mp.nstr(l_chi4_tail_bound, 12),
-        tolerance="1e-9",
-        source=f"|L(2,χ_4) − G| = {mp.nstr(l_chi4_gap, 6)} against the tail "
-               f"1/(2N²) = {mp.nstr(l_chi4_tail_bound, 6)} for N = "
-               f"{N_SERIES_TRUNC}; validates dirichlet_L_at_2 against the "
-               "classical identity G = L(2,χ_4) and pins how accurate every "
-               "series-built catalog entry actually is",
+        expected="0",
+        tolerance="1e-45",
+        source=f"|L(2,χ_4) − G| = {mp.nstr(l_chi4_gap, 6)} via the exact Hurwitz-zeta "
+               "decomposition L(2,χ) = d^{-2} Σ χ(r) ζ(2, r/d); validates "
+               "dirichlet_L_at_2 against the classical identity G = L(2,χ_4) to "
+               "full 50-dps working precision (replacing the N=5000 cut)",
     )
 
     # (3) The search's actual finding, which nothing asserted.

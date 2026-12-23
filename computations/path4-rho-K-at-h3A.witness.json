@@ -1,22 +1,22 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:21:00.428078+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:45:08.973499+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "max_dim_q_closes_rho_K_for_any_atom",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": 0,
+      "expected": 0,
       "passed": true
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 16,
   "computation": "path4-rho-K-at-h3A",
   "scriptFile": "path4_rho_K_at_h3A.py",
-  "scriptHash": "7f9042d34e94",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "821b3f00db85",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -24,15 +24,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -53,8 +50,8 @@
           1
         ],
         "max_dim_q_value": "2.010896866707122299752491978091862815889240748484132916763932425904622",
-        "rho_K_CODATA": 1723.6,
-        "ratio": "857.1299844046324"
+        "rho_K_CODATA": "1723.6",
+        "ratio": "857.1299844046324523144285"
       },
       {
         "atom": "neutron",
@@ -65,8 +62,8 @@
           1
         ],
         "max_dim_q_value": "2.010896866707122299752491978091862815889240748484132916763932425904622",
-        "rho_K_CODATA": 1991.6,
-        "ratio": "990.4038506267498"
+        "rho_K_CODATA": "1991.6",
+        "ratio": "990.4038506267498213213134"
       },
       {
         "atom": "D",
@@ -78,8 +75,8 @@
           1
         ],
         "max_dim_q_value": "17.34467327674696545443439371658203548654080299894688176294398450207928",
-        "rho_K_CODATA": 9453.0,
-        "ratio": "545.008824851899"
+        "rho_K_CODATA": "9453.0",
+        "ratio": "545.008824851898999557364"
       },
       {
         "atom": "T",
@@ -92,8 +89,8 @@
           1
         ],
         "max_dim_q_value": "294.5113396898543560378751574114008693197596647674178865929127117819289",
-        "rho_K_CODATA": 52828.5,
-        "ratio": "179.3767943048744"
+        "rho_K_CODATA": "52828.5",
+        "ratio": "179.3767943048744112248679"
       },
       {
         "atom": "³He",
@@ -106,8 +103,8 @@
           1
         ],
         "max_dim_q_value": "294.5113396898543560378751574114008693197596647674178865929127117819289",
-        "rho_K_CODATA": 26609.2,
-        "ratio": "90.35034110408708"
+        "rho_K_CODATA": "26609.2",
+        "ratio": "90.35034110408707767899438"
       }
     ],
     "paper_reference": "atomic-mass-gb-nf.md line 131-142 (binding operator K in H_{3A})"

@@ -10,7 +10,7 @@ The **Macdonald hook telescope** is
 with `f_λ` the number of standard Young tableaux of shape `λ` and `s_λ` the
 Wenzl Schur element (`WenzlSchurElement.schurElement`). It is the identity the
 `y_λ` closed form reduces to, and it is currently carried in the corpus as an
-`axiom` (`mass-theory/macdonald-hook-telescope.lean`).
+`axiom` (`mass-archimedean-realisation/macdonald-hook-telescope.lean`).
 
 ## Why it is true, and why the general case is not proved here
 

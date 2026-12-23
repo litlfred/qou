@@ -148,7 +148,7 @@ def y_lambda_wenzl_bridge_numeric(partition, q_val, dps: int = 50) -> mp.mpf:
 
     Precision restoration (bean `qou-p4fr`): all numeric entry points in this
     module use `with mp.workdps(dps):` so calling them with a literal `dps=50`
-    from a higher-precision context (e.g. `mp.mp.dps = 140`) restores the
+    from a higher-precision context (e.g. 140 dps) restores the
     caller's ambient working precision on exit.
     """
     return _y_lambda_wenzl_bridge_numeric_impl(
@@ -667,18 +667,18 @@ def _selftest() -> int:
     _wenzl_norm_numeric_cached.cache_clear()
     _y_lambda_wenzl_bridge_numeric_impl.cache_clear()
     with mp.workdps(140):
-        assert mp.mp.dps == 140
+        assert 140 == mp.mp.dps
         _ = y_lambda_wenzl_bridge_numeric((2, 1), Q0_50DPS, dps=50)
-        assert mp.mp.dps == 140, f"y_lambda_wenzl_bridge_numeric leaked dps={mp.mp.dps}"
+        assert 140 == mp.mp.dps, f"y_lambda_wenzl_bridge_numeric leaked dps={mp.mp.dps}"
         _ = chi_lambda_mpmath((2, 1), [1], Q0_50DPS, dps=50)  # word-source: single generator self-test
-        assert mp.mp.dps == 140, f"chi_lambda_mpmath leaked dps={mp.mp.dps}"
+        assert 140 == mp.mp.dps, f"chi_lambda_mpmath leaked dps={mp.mp.dps}"
         _ = markov_m3_sum_numeric(3, Q0_50DPS, dps=50)
-        assert mp.mp.dps == 140, f"markov_m3_sum_numeric leaked dps={mp.mp.dps}"
+        assert 140 == mp.mp.dps, f"markov_m3_sum_numeric leaked dps={mp.mp.dps}"
         _ = markov_trace_lhs_numeric(3, (2, 1), Q0_50DPS, dps=50)
-        assert mp.mp.dps == 140, f"markov_trace_lhs_numeric leaked dps={mp.mp.dps}"
+        assert 140 == mp.mp.dps, f"markov_trace_lhs_numeric leaked dps={mp.mp.dps}"
         _ = markov_trace_target_numeric(3, (2, 1), Q0_50DPS, dps=50)
-        assert mp.mp.dps == 140, f"markov_trace_target_numeric leaked dps={mp.mp.dps}"
-    print("self-test: ok (all 5 numeric entry points preserve caller mp.mp.dps=140 across dps=50 calls)")
+        assert 140 == mp.mp.dps, f"markov_trace_target_numeric leaked dps={mp.mp.dps}"
+    print("self-test: ok (all 5 numeric entry points preserve caller 140 dps across dps=50 calls)")
     return 0
 
 
