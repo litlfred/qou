@@ -204,14 +204,14 @@ theorem padicNorm_two : padicNorm 2 (2 : ℚ) = 1 / 2 := by
   simpa using this
 
 /-- `q = -1/2`. -/
-def qHalf : ℚˣ := ⟨-1 / 2, -2, by norm_num, by norm_num⟩
+def qPoint : ℚˣ := ⟨-1 / 2, -2, by norm_num, by norm_num⟩
 
-theorem qHalf_mem : (qHalf : ℚ) ∈ twoAdic.F 1 := by
+theorem qPoint_mem : (qPoint : ℚ) ∈ twoAdic.F 1 := by
   rw [mem_twoAdic]
   change padicNorm 2 (-1 / 2) ≤ _
   rw [neg_div, padicNorm.neg, padicNorm.div, padicNorm_two, padicNorm.one]; norm_num
 
-theorem qHalf_inv_mem : ((qHalf⁻¹ : ℚˣ) : ℚ) ∈ twoAdic.F (-1) := by
+theorem qPoint_inv_mem : ((qPoint⁻¹ : ℚˣ) : ℚ) ∈ twoAdic.F (-1) := by
   rw [mem_twoAdic]
   change padicNorm 2 (-2) ≤ _
   rw [padicNorm.neg, padicNorm_two]; norm_num
@@ -225,38 +225,38 @@ theorem two_thirds_mem : (2 / 3 : ℚ) ∈ twoAdic.F (-1) := by
 theorem one_not_mem : (1 : ℚ) ∉ twoAdic.F (-1) := by
   rw [mem_twoAdic, padicNorm.one]; norm_num
 
-theorem qHalf_sub : ((qHalf : ℚ) - ((qHalf⁻¹ : ℚˣ) : ℚ)) = 3 / 2 := by
+theorem qPoint_sub : ((qPoint : ℚ) - ((qPoint⁻¹ : ℚˣ) : ℚ)) = 3 / 2 := by
   change (-1 / 2 - -2 : ℚ) = _; norm_num
 
 /-! ## Least strands and least crossings -/
 
 /-- `P` at `q = -1/2`. -/
 noncomputable abbrev P (n : ℕ) (w : List (Letter n)) : LaurentPolynomial ℚ :=
-  homfly (2 / 3 : ℚ) (qHalf : ℚ) ((qHalf⁻¹ : ℚˣ) : ℚ) n w
+  homfly (2 / 3 : ℚ) (qPoint : ℚ) ((qPoint⁻¹ : ℚˣ) : ℚ) n w
 
 theorem P_eq_of_close {n n' : ℕ} {w : List (Letter n)} {w' : List (Letter n')}
     (h : close ⟨n, wordBraid w⟩ = close ⟨n', wordBraid w'⟩) : P n w = P n' w' := by
-  have := homflyBraid_eq_of_markovEquiv (qHalf : ℚ) ((qHalf⁻¹ : ℚˣ) : ℚ) (2 / 3) qHalf.mul_inv
-    (by rw [qHalf_sub]; norm_num) ((close_eq_iff _ _).mp h)
+  have := homflyBraid_eq_of_markovEquiv (qPoint : ℚ) ((qPoint⁻¹ : ℚˣ) : ℚ) (2 / 3) qPoint.mul_inv
+    (by rw [qPoint_sub]; norm_num) ((close_eq_iff _ _).mp h)
   rwa [homflyBraid_wordBraid, homflyBraid_wordBraid] at this
 
 /-- A positive braid `α Δ²` attains the upper end of the Morton–Franks–Williams window. -/
 theorem P_top_ne_zero {n : ℕ} (w a : List (Fin n))
     (h : wordBraid (pos w) = wordBraid (pos a) * braidFullTwist n) :
     P n (pos w) (expSum (pos w) + n) ≠ 0 := by
-  have hz : (0 : ℚ) < (qHalf : ℚ) - ((qHalf⁻¹ : ℚˣ) : ℚ) := by rw [qHalf_sub]; norm_num
-  have e : wordImage (qHalf : ℚ) ((qHalf⁻¹ : ℚˣ) : ℚ) n (pos w)
+  have hz : (0 : ℚ) < (qPoint : ℚ) - ((qPoint⁻¹ : ℚˣ) : ℚ) := by rw [qPoint_sub]; norm_num
+  have e : wordImage (qPoint : ℚ) ((qPoint⁻¹ : ℚˣ) : ℚ) n (pos w)
       = posWord _ _ n a * stdElt n (top n) * stdElt n (top n) := by
-    rw [← heckeRep_wordBraid _ _ qHalf.mul_inv, h, braidFullTwist, map_mul, map_mul, Units.val_mul,
+    rw [← heckeRep_wordBraid _ _ qPoint.mul_inv, h, braidFullTwist, map_mul, map_mul, Units.val_mul,
       Units.val_mul, heckeRep_halfTwist, heckeRep_wordBraid, wordImage_pos, mul_assoc]
   rw [homfly_top, e]
-  exact mul_ne_zero (pow_ne_zero _ (by norm_num)) (symTrace_pos qHalf.mul_inv hz n a).ne'
+  exact mul_ne_zero (pow_ne_zero _ (by norm_num)) (symTrace_pos qPoint.mul_inv hz n a).ne'
 
 /-- The lower end of the window is attained by every positive braid. -/
 theorem P_bottom_not_mem {n : ℕ} (w : List (Fin n)) :
     P n (pos w) ((w.length : ℤ) - n) ∉ twoAdic.F ((w.length : ℤ) - n - 1) := by
-  have := bottom_not_mem (Φ := twoAdic) (zinv := 2 / 3) qHalf qHalf_mem qHalf_inv_mem
-    (by rw [qHalf_sub]; norm_num) two_thirds_mem one_not_mem (pos_true w)
+  have := bottom_not_mem (Φ := twoAdic) (zinv := 2 / 3) qPoint qPoint_mem qPoint_inv_mem
+    (by rw [qPoint_sub]; norm_num) two_thirds_mem one_not_mem (pos_true w)
   rwa [pos_length] at this
 
 /-- **Least number of strands.**  If a positive braid contains the full twist, then every braid with
@@ -279,8 +279,8 @@ theorem strands_le {n n' : ℕ} (w a : List (Fin n))
 theorem crossings_sub_strands_le {n n' : ℕ} (w : List (Fin n)) (w' : List (Letter n'))
     (hb : close ⟨n', wordBraid w'⟩ = close ⟨n, wordBraid (pos w)⟩) :
     (w.length : ℤ) - n ≤ w'.length - n' := by
-  have := length_sub_le (Φ := twoAdic) (zinv := 2 / 3) qHalf qHalf_mem qHalf_inv_mem
-    (by rw [qHalf_sub]; norm_num) two_thirds_mem one_not_mem (pos_true w) (P_eq_of_close hb)
+  have := length_sub_le (Φ := twoAdic) (zinv := 2 / 3) qPoint qPoint_mem qPoint_inv_mem
+    (by rw [qPoint_sub]; norm_num) two_thirds_mem one_not_mem (pos_true w) (P_eq_of_close hb)
   rwa [pos_length] at this
 
 /-- **Least number of crossings.**  If a positive braid contains the full twist, then every braid word
