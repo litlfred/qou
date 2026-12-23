@@ -1,4 +1,4 @@
-import MathlibExt.QuantumCasimir.Tensor
+import MathlibExt.QuantumCasimir.RMatrixFiniteType
 import MathlibExt.QuantumCasimir.ClassicalSimplicity
 import MathlibExt.QuantumWeightIntertwiner
 import Mathlib.Algebra.Algebra.Rat
@@ -22,6 +22,7 @@ direct sums of finitely many weight spaces.
 3. (`finrank_all`) The weight multiplicities of `L_q(λ)` are those of the simple `𝔤`-module `L(λ)`, over any field
    of characteristic `0`.
 4. (`tensor_rule_all`) `L_q(ν)` occurs in `L_q(λ) ⊗ L_q(λ')` as often as `L(ν)` in `L(λ) ⊗ L(λ')`.
+5. (`exists_rmatrix`) If `q` is not a root of unity, the R-matrix of `QuantumCasimir/RMatrix.lean` exists.
 
 *Proof.* Let `R = ℚ[t, t⁻¹]`, a principal ideal domain, with field of fractions `ℚ(t)`. A highest-weight module over
 `ℚ(t)` exists for every dominant `λ` (`exists_verma_quotient`). Its `R`-lattice is free. For `t ↦ q` and for `t ↦ 1` it gives
@@ -269,6 +270,16 @@ theorem tensorSerre_all (hq : Regular q) {𝓔₁ 𝓔₂ : Type*} [Ring 𝓔₁
   · exact tensorSerre_one ρ σ
   · have hU := fun i => qInt_ne_zero_of_not_root (d := d) hq h.pos_d i
     exact tensorSerre_quantum ρ σ h hoff (fun i => (hU i).1.isUnit) fun i m hm => ((hU i).2 m hm).isUnit
+
+omit [CharZero L] in
+/-- **The R-matrix exists**: if `q` is not a root of unity, the hypotheses of `yang_baxter`, `rmat_tensor_left`,
+`rmat_tensor_right` and `isUnit_rmat` hold, and a root of `q` gives the pairing on weights. -/
+theorem exists_rmatrix (hq : ∀ n : ℕ, 0 < n → (q : L) ^ n ≠ 1) : Good L q a d ∧
+    Nonempty (WordForm.DualSystem (bichar q a d)) ∧
+    ∃ b : ℕ, 0 < b ∧ ∀ s : Lˣ, s ^ b = q → Nonempty (WeightPairing q a d) := by
+  have hU := fun i => qInt_ne_zero_of_not_root (d := d) hq h.pos_d i
+  exact ⟨⟨h, hoff, fun i => (hU i).1.isUnit, fun i m hm => ((hU i).2 m hm).isUnit⟩,
+    WordForm.exists_dualSystem _, exists_weightPairing h⟩
 
 /-- **The tensor product rule**: the vectors of weight `ν` killed by all `E_i` have the same dimension in
 `V₁ ⊗ V₂` as in `N₁ ⊗ N₂`. -/

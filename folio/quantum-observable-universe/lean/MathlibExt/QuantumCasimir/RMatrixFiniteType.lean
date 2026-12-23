@@ -7,7 +7,7 @@ import MathlibExt.QuantumCasimir.FiniteType
 * `rmat_map`, `rmat_flip`: the R-matrix commutes with maps of algebras, and with the exchange of `E` and `F` and of
   the two factors;
 * `rmat_tensor_right`: `R_{ρ,σ⊗τ} = R₁₃ R₁₂`;
-* `exists_kills`: for a Cartan matrix of finite type the radical of the form and long words act by `0` on every weight
+* `Good.exists_kills`: for a Cartan matrix of finite type the radical of the form and long words act by `0` on every weight
   module;
 * `exists_weightPairing`: for a Cartan matrix of finite type there is `b > 0` such that a `b`-th root of `q` gives a
   pairing on weights.
@@ -172,18 +172,28 @@ theorem rmat_tensor_right (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i) (hT 
 
 /-! ### Finite type -/
 
+variable (A q a d) in
+/-- The hypotheses: finite type, and `q_i − q_i⁻¹` and `[m]_{q_i}`, `m ≠ 0`, are units. -/
+structure Good : Prop where
+  fin : FinType a d
+  off : ∀ i j, i ≠ j → a i j ≤ 0
+  del : ∀ i, IsUnit (dl (A := A) q d i)
+  int : ∀ i (m : ℤ), m ≠ 0 → IsUnit (qIntZ (A := A) (q ^ d i) m)
+
+lemma Good.serre (h : Good A q a d) (ρ : QWt q a d 𝓔₁) (σ : QWt q a d 𝓔₂) : TensorSerre ρ σ :=
+  tensorSerre_quantum ρ σ h.fin h.off h.del h.int
+
 /-- For finite type the radical and long words act by `0`. -/
-theorem exists_kills (h : FinType a d) (hδ : ∀ i, IsUnit (dl (A := A) q d i))
-    (hU : ∀ i (m : ℤ), m ≠ 0 → IsUnit (qIntZ (A := A) (q ^ d i) m)) (ρ : QWt q a d 𝓔₁) :
+theorem Good.exists_kills (h : Good A q a d) (ρ : QWt q a d 𝓔₁) :
     ∃ N, ∀ n, N ≤ n → ρ.toPre.Kills n ∧ ρ.toPre.flip.Kills n := by
-  obtain ⟨ht, hht⟩ := h.exists_ht
+  obtain ⟨ht, hht⟩ := h.fin.exists_ht
   obtain ⟨N, hN⟩ := ρ.toPre.exists_bound hht
   obtain ⟨N', hN'⟩ := ρ.toPre.flip.exists_bound hht
   refine ⟨max N N', fun n hn => ⟨⟨?_, fun m hm x hx => (hN m (by omega) x hx).1⟩,
     ⟨?_, fun m hm x hx => (hN' m (by omega) x hx).1⟩⟩⟩
-  · exact ρ.toPre.fw_eq_zero h.symm h.diag hU hδ h.exists_pos (N := N)
+  · exact ρ.toPre.fw_eq_zero h.fin.symm h.fin.diag h.int h.del h.fin.exists_pos (N := N)
       (fun n hn x hx => (hN n hn x hx).2) fun n hn x hx => (hN n hn x hx).1
-  · exact ρ.toPre.flip.fw_eq_zero h.symm h.diag hU hδ h.exists_pos (N := N')
+  · exact ρ.toPre.flip.fw_eq_zero h.fin.symm h.fin.diag h.int h.del h.fin.exists_pos (N := N')
       (fun n hn x hx => (hN' n hn x hx).2) fun n hn x hx => (hN' n hn x hx).1
 
 end QWt
