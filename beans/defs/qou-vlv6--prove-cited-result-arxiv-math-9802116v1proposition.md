@@ -1,13 +1,13 @@
 ---
 # qou-vlv6
 title: Prove cited result arxiv-math-9802116v1#proposition:6.2 (no reference key) in Lean
-status: todo
+status: in-progress
 type: task
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:34Z
-updated_at: 2026-12-23T17:29:34Z
+updated_at: 2026-12-23T17:41:14Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +23,6 @@ Statement as extracted (may be garbled by PDF extraction):
 - [ ] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
+
+## Claim 2026-12-23T17:41:14Z
+Claimed by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ (branch claude/project-thread-ulzdgk, after PR 18457). The linked declaration is a `def` that carries its proof (no sorry), so the audit reads it as stated. Plan: one theorem per proposition that states all its clauses, over a commutative ring, in a new Lean file.
