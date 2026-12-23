@@ -122,7 +122,9 @@ theorem exists_isJones_laurent : ∃ V : BraidClosure → ℤ[T;T⁻¹], IsJones
   · rw [hV, hJ.unknot, map_one]
 
 /-- **Existence and uniqueness of the Jones polynomial of closed braids**, over every commutative ring and at every
-unit `√t`. -/
+unit `√t`.
+
+Cited result: s0273-0979-1985-15304-2#theorem:12 -/
 theorem existsUnique_isJones {R : Type*} [CommRing R] (s : Rˣ) : ∃! V : BraidClosure → R, IsJones s V := by
   obtain ⟨V, hV⟩ := exists_isJones_laurent
   have hs : Units.map (eval₂ (Int.castRingHom R) s).toMonoidHom sqrtT = s := by

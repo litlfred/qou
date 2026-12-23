@@ -18,6 +18,9 @@ see the direction of the edges, so reversing all edges of a system gives a syste
 * `Move.dedges` : what a move does to the directed edges.
 * `PolygonalLink.exists_reverse`, `DeltaEquiv.reverse` : the reverse of a link, up to Δ-equivalence.
 
+Scalars: as in `EdgeSystem`, any ordered commutative ring with a number strictly between `0`
+and `1`.
+
 No `sorry`, no axiom, no empirical input.
 -/
 
@@ -25,7 +28,9 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [DenselyOrdered 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [NoZeroSMulDivisors 𝕜 E]
 
 /-! ## Closed edges -/
 
@@ -35,13 +40,13 @@ variable {I : Type*} {s t : I → E}
 
 /-- **An edge system from its closed edges.** -/
 theorem of_closed (ne : ∀ i, s i ≠ t i)
-    (meet : ∀ i j, i ≠ j → ∀ x ∈ segment ℝ (s i) (t i), x ∈ segment ℝ (s j) (t j) →
+    (meet : ∀ i j, i ≠ j → ∀ x ∈ segment 𝕜 (s i) (t i), x ∈ segment 𝕜 (s j) (t j) →
       (x = t i ∧ x = s j) ∨ (x = s i ∧ x = t j))
-    (ends : ∀ i, ∃ j, s j = t i) (starts : ∀ i, ∃ j, t j = s i) : EdgeSystem s t where
+    (ends : ∀ i, ∃ j, s j = t i) (starts : ∀ i, ∃ j, t j = s i) : EdgeSystem 𝕜 s t where
   inj i j u v hu hv h := by
-    have seg : ∀ (a b : E) {u : ℝ}, u ∈ Ico (0 : ℝ) 1 → (1 - u) • a + u • b ∈ segment ℝ a b :=
+    have seg : ∀ (a b : E) {u : 𝕜}, u ∈ Ico (0 : 𝕜) 1 → (1 - u) • a + u • b ∈ segment 𝕜 a b :=
       fun a b u hu => ⟨1 - u, u, by linarith [hu.2], hu.1, by ring, rfl⟩
-    have last : ∀ i {u : ℝ}, u ∈ Ico (0 : ℝ) 1 → (1 - u) • s i + u • t i ≠ t i := by
+    have last : ∀ i {u : 𝕜}, u ∈ Ico (0 : 𝕜) 1 → (1 - u) • s i + u • t i ≠ t i := by
       intro i u hu h
       have h1 : (1 - u) • (s i - t i) = 0 := by rw [← sub_eq_zero.2 h]; module
       rcases smul_eq_zero.1 h1 with h2 | h2
@@ -60,21 +65,15 @@ theorem of_closed (ne : ∀ i, s i ≠ t i)
   ends := ends
   starts := starts
 
-lemma ne (h : EdgeSystem s t) (i : I) : s i ≠ t i := by
-  intro e
-  have := (h.inj i i 0 (1 / 2) ⟨le_rfl, one_pos⟩ (by constructor <;> norm_num)
-    (by rw [e]; module)).2
-  norm_num at this
-
-lemma end_injective (h : EdgeSystem s t) [Finite I] : Function.Injective t := by
+lemma end_injective (h : EdgeSystem 𝕜 s t) [Finite I] : Function.Injective t := by
   obtain ⟨σ, hσ⟩ := h.exists_perm
   intro i j e
   rw [hσ, hσ] at e
   exact σ.injective (h.start_injective e)
 
 /-- A point of a closed edge is its end, or the edge starts there, or it is inside. -/
-lemma mem_cases {a b x : E} (hx : x ∈ segment ℝ a b) :
-    x = b ∨ ∃ u ∈ Ico (0 : ℝ) 1, (1 - u) • a + u • b = x := by
+lemma mem_cases {a b x : E} (hx : x ∈ segment 𝕜 a b) :
+    x = b ∨ ∃ u ∈ Ico (0 : 𝕜) 1, (1 - u) • a + u • b = x := by
   obtain ⟨p, q, hp, hq, hpq, rfl⟩ := hx
   obtain rfl : p = 1 - q := by linarith
   rcases eq_or_lt_of_le hp with h | h
@@ -84,11 +83,11 @@ lemma mem_cases {a b x : E} (hx : x ∈ segment ℝ a b) :
   · exact Or.inr ⟨q, ⟨hq, by linarith⟩, rfl⟩
 
 /-- **Two closed edges of a system meet only where one ends and the other starts.** -/
-theorem meet (h : EdgeSystem s t) [Finite I] {i j : I} (hij : i ≠ j) {x : E}
-    (hx : x ∈ segment ℝ (s i) (t i)) (hx' : x ∈ segment ℝ (s j) (t j)) :
+theorem meet (h : EdgeSystem 𝕜 s t) [Finite I] {i j : I} (hij : i ≠ j) {x : E}
+    (hx : x ∈ segment 𝕜 (s i) (t i)) (hx' : x ∈ segment 𝕜 (s j) (t j)) :
     (x = t i ∧ x = s j) ∨ (x = s i ∧ x = t j) := by
-  have h01 : (0 : ℝ) ∈ Ico (0 : ℝ) 1 := ⟨le_rfl, one_pos⟩
-  have key : ∀ {i j : I}, x = t i → i ≠ j → x ∈ segment ℝ (s j) (t j) → x = s j := by
+  have h01 : (0 : 𝕜) ∈ Ico (0 : 𝕜) 1 := ⟨le_rfl, one_pos⟩
+  have key : ∀ {i j : I}, x = t i → i ≠ j → x ∈ segment 𝕜 (s j) (t j) → x = s j := by
     intro i j e hij hx'
     rcases mem_cases hx' with e' | ⟨u, hu, e'⟩
     · exact absurd (h.end_injective (e.symm.trans e')) hij
@@ -102,7 +101,7 @@ theorem meet (h : EdgeSystem s t) [Finite I] {i j : I} (hij : i ≠ j) {x : E}
     · exact absurd (h.inj i j u v hu hv (e.trans e'.symm)).1 hij
 
 /-- **The reversed edges of a system are a system.** -/
-theorem swap (h : EdgeSystem s t) [Finite I] : EdgeSystem t s :=
+theorem swap (h : EdgeSystem 𝕜 s t) [Finite I] : EdgeSystem 𝕜 t s :=
   of_closed (fun i => (h.ne i).symm)
     (fun i j hij x hx hx' => by
       rw [segment_symm] at hx hx'
@@ -117,11 +116,11 @@ end EdgeSystem
 
 namespace PolygonalLink
 
-variable {L L' : PolygonalLink ℝ E}
+variable {L L' : PolygonalLink 𝕜 E}
 
 /-- **The directed edges of a link are an edge system.** -/
-theorem edgeSystem (L : PolygonalLink ℝ E) :
-    EdgeSystem (fun e : L.dedges => e.1.1) (fun e : L.dedges => e.1.2) := by
+theorem edgeSystem (L : PolygonalLink 𝕜 E) :
+    EdgeSystem 𝕜 (fun e : L.dedges => e.1.1) (fun e : L.dedges => e.1.2) := by
   refine EdgeSystem.of_closed (fun e => dedges_ne (a := e.1.1) (b := e.1.2) e.2) ?_ ?_ ?_
   · rintro ⟨_, i, j, rfl⟩ ⟨_, i', j', rfl⟩ hne x hx hx'
     simp only at hx hx' ⊢
@@ -143,16 +142,16 @@ theorem edgeSystem (L : PolygonalLink ℝ E) :
     obtain ⟨j, rfl⟩ := (L.comp i).next_surjective j
     exact ⟨⟨_, i, j, rfl⟩, rfl⟩
 
-lemma edgeSet_dedges (L : PolygonalLink ℝ E) :
+lemma edgeSet_dedges (L : PolygonalLink 𝕜 E) :
     edgeSet (fun e : L.dedges => e.1.1) (fun e : L.dedges => e.1.2) = L.dedges := by
   ext e
   exact ⟨fun ⟨x, hx⟩ => hx ▸ x.2, fun h => ⟨⟨e, h⟩, rfl⟩⟩
 
-instance (L : PolygonalLink ℝ E) : Finite L.dedges := L.dedges_finite
+instance (L : PolygonalLink 𝕜 E) : Finite L.dedges := L.dedges_finite
 
 /-- Two different edges of a link meet only where one ends and the other starts. -/
 theorem dedges_meet {e f : E × E} (he : e ∈ L.dedges) (hf : f ∈ L.dedges) (hef : e ≠ f) {x : E}
-    (hx : x ∈ segment ℝ e.1 e.2) (hx' : x ∈ segment ℝ f.1 f.2) :
+    (hx : x ∈ segment 𝕜 e.1 e.2) (hx' : x ∈ segment 𝕜 f.1 f.2) :
     (x = e.2 ∧ x = f.1) ∨ (x = e.1 ∧ x = f.2) :=
   L.edgeSystem.meet (i := ⟨e, he⟩) (j := ⟨f, hf⟩) (fun h => hef (congrArg Subtype.val h)) hx hx'
 
@@ -164,9 +163,9 @@ theorem dedges_snd_unique {a a' b : E} (h : (a, b) ∈ L.dedges) (h' : (a', b) �
 
 /-- `L'` is `L` with the edge `(a, b)` replaced by `(a, c), (c, b)` across a triangle that meets
 `L` only in `[a, b]`. -/
-structure IsDelta (L L' : PolygonalLink ℝ E) (a b c : E) : Prop where
+structure IsDelta (L L' : PolygonalLink 𝕜 E) (a b c : E) : Prop where
   mem : (a, b) ∈ L.dedges
-  tri : ∀ e ∈ L.dedges, convexHull ℝ {a, b, c} ∩ segment ℝ e.1 e.2 ⊆ segment ℝ a b
+  tri : ∀ e ∈ L.dedges, convexHull 𝕜 {a, b, c} ∩ segment 𝕜 e.1 e.2 ⊆ segment 𝕜 a b
   eq : L'.dedges = (L.dedges \ {(a, b)}) ∪ {(a, c), (c, b)}
 
 namespace IsDelta
@@ -183,7 +182,7 @@ lemma cb_ne (h : IsDelta L L' a b c) : c ≠ b := dedges_ne h.cb
 
 lemma ab (h : IsDelta L L' a b c) : a ≠ b := dedges_ne h.mem
 
-lemma seg (h : IsDelta L L' a b c) : segment ℝ a c ∩ segment ℝ c b ⊆ {c} := by
+lemma seg (h : IsDelta L L' a b c) : segment 𝕜 a c ∩ segment 𝕜 c b ⊆ {c} := by
   rintro x ⟨hx, hx'⟩
   rcases dedges_meet h.ac h.cb (fun e => h.ca (congrArg Prod.fst e).symm) hx hx' with h1 | h1
   · exact h1.1
@@ -192,9 +191,9 @@ lemma seg (h : IsDelta L L' a b c) : segment ℝ a c ∩ segment ℝ c b ⊆ {c}
 end IsDelta
 
 /-- `exists_delta` with its data recorded. -/
-theorem exists_isDelta (L : PolygonalLink ℝ E) {a b c : E} (hab : (a, b) ∈ L.dedges)
-    (hca : c ≠ a) (hcb : c ≠ b) (hseg : segment ℝ a c ∩ segment ℝ c b ⊆ {c})
-    (hT : ∀ e ∈ L.dedges, convexHull ℝ {a, b, c} ∩ segment ℝ e.1 e.2 ⊆ segment ℝ a b) :
+theorem exists_isDelta (L : PolygonalLink 𝕜 E) {a b c : E} (hab : (a, b) ∈ L.dedges)
+    (hca : c ≠ a) (hcb : c ≠ b) (hseg : segment 𝕜 a c ∩ segment 𝕜 c b ⊆ {c})
+    (hT : ∀ e ∈ L.dedges, convexHull 𝕜 {a, b, c} ∩ segment 𝕜 e.1 e.2 ⊆ segment 𝕜 a b) :
     ∃ L', DeltaEquiv L L' ∧ IsDelta L L' a b c := by
   obtain ⟨L', h, e⟩ := L.exists_delta hab hca hcb hseg hT
   exact ⟨L', h, hab, hT, e⟩
@@ -209,7 +208,7 @@ end PolygonalLink
 open PolygonalLink
 
 /-- **What a move does to the directed edges**: nothing, or one Δ-replacement. -/
-theorem Move.dedges {L L' : PolygonalLink ℝ E} (h : Move L L') :
+theorem Move.dedges {L L' : PolygonalLink 𝕜 E} (h : Move L L') :
     L'.dedges = L.dedges ∨ ∃ a b c, IsDelta L L' a b c := by
   cases h with
   | relabel e r h =>
@@ -274,13 +273,13 @@ theorem Move.dedges {L L' : PolygonalLink ℝ E} (h : Move L L') :
           rw [hm]; exact (h1 x).2 (Or.inr h)
 
 /-- `R` is `L` with every edge reversed. -/
-def IsReverse (L R : PolygonalLink ℝ E) : Prop := ∀ a b, (a, b) ∈ R.dedges ↔ (b, a) ∈ L.dedges
+def IsReverse (L R : PolygonalLink 𝕜 E) : Prop := ∀ a b, (a, b) ∈ R.dedges ↔ (b, a) ∈ L.dedges
 
-lemma IsReverse.symm {L R : PolygonalLink ℝ E} (h : IsReverse L R) : IsReverse R L :=
+lemma IsReverse.symm {L R : PolygonalLink 𝕜 E} (h : IsReverse L R) : IsReverse R L :=
   fun a b => (h b a).symm
 
 /-- **Every link has a reverse.** -/
-theorem PolygonalLink.exists_reverse (L : PolygonalLink ℝ E) : ∃ R, IsReverse L R := by
+theorem PolygonalLink.exists_reverse (L : PolygonalLink 𝕜 E) : ∃ R, IsReverse L R := by
   obtain ⟨R, hR⟩ := L.edgeSystem.swap.exists_link
   refine ⟨R, fun a b => ?_⟩
   rw [hR]
@@ -293,9 +292,9 @@ theorem PolygonalLink.exists_reverse (L : PolygonalLink ℝ E) : ∃ R, IsRevers
   · exact fun h => ⟨⟨_, h⟩, rfl⟩
 
 /-- **Reversing respects Δ-equivalence.** -/
-theorem DeltaEquiv.reverse {L L' : PolygonalLink ℝ E} (h : DeltaEquiv L L') :
+theorem DeltaEquiv.reverse {L L' : PolygonalLink 𝕜 E} (h : DeltaEquiv L L') :
     ∀ {R R'}, IsReverse L R → IsReverse L' R' → DeltaEquiv R R' := by
-  have eq : ∀ {L L' R R' : PolygonalLink ℝ E}, L'.dedges = L.dedges → IsReverse L R →
+  have eq : ∀ {L L' R R' : PolygonalLink 𝕜 E}, L'.dedges = L.dedges → IsReverse L R →
       IsReverse L' R' → DeltaEquiv R R' := fun {L L' R R'} e h h' =>
     deltaEquiv_of_dedges_eq (by ext ⟨a, b⟩; rw [h, h', e])
   induction h with

@@ -45,7 +45,7 @@ lemma edgeSet_others (N : PolygonalLink ℝ E) (a b : E) : N.dedges \ {(a, b)} =
 
 /-- **A link as a host**: the edge `(a, b)` first, then the others. -/
 theorem hostSystem (hab : (a, b) ∈ N.dedges) :
-    EdgeSystem (fun o : Option (Others N a b) => o.elim a fun e => e.1.1)
+    EdgeSystem ℝ (fun o : Option (Others N a b) => o.elim a fun e => e.1.1)
       (fun o => o.elim b fun e => e.1.2) := by
   refine EdgeSystem.of_closed ?_ ?_ ?_ ?_
   · rintro (_ | e)
@@ -129,7 +129,7 @@ lemma pq_segment {a b p q : E} (hP : Placed a b p q) :
 
 namespace Carries
 
-variable {M M₁ N N' : PolygonalLink ℝ E} {a b b' z z' : E}
+variable {M N N' : PolygonalLink ℝ E} {M₁ : ArcClass E} {a b b' z z' : E}
 
 /-- Changing the host under small arcs. -/
 theorem change (h : Carries M M₁ N.dedges a b z) {ε₀ : ℝ} (hε₀ : 0 < ε₀)
@@ -139,12 +139,12 @@ theorem change (h : Carries M M₁ N.dedges a b z) {ε₀ : ℝ} (hε₀ : 0 < �
         ∃ K', DeltaEquiv K K' ∧ K'.dedges = insEdges N'.dedges a b' s t p q) :
     Carries M M₁ N'.dedges a b' z := by
   intro ε hε
-  obtain ⟨n, s, t, p, q, K, K₁, hT, hP, hb, hK, eK, hK₁, eK₁⟩ := h (min ε ε₀) (lt_min hε hε₀)
+  obtain ⟨n, s, t, p, q, K, hT, hP, hb, hK, eK, hK₁⟩ := h (min ε ε₀) (lt_min hε hε₀)
   obtain ⟨hP', K', hKK', eK'⟩ := H n s t p q K hT hP
     (fun i => (hb i).trans (ball_subset_ball (min_le_right _ _))) eK
-  exact ⟨n, s, t, p, q, K', K₁, hT, hP',
+  exact ⟨n, s, t, p, q, K', hT, hP',
     fun i => (hb i).trans (ball_subset_ball (min_le_left _ _)),
-    Relation.EqvGen.trans _ _ _ hK hKK', eK', hK₁, eK₁⟩
+    Relation.EqvGen.trans _ _ _ hK hKK', eK', hK₁⟩
 
 /-- **The arc slides along its edge.** -/
 theorem slide (hab : (a, b) ∈ N.dedges) (hz : z ∈ openSegment ℝ a b)
@@ -174,9 +174,9 @@ theorem slide (hab : (a, b) ∈ N.dedges) (hz : z ∈ openSegment ℝ a b)
   have hg : ∀ θ x, g θ x = x + θ.1 • (z' - z) := fun θ x => rfl
   have e1 : zz 1 = z' := by simp [zz]
   rw [← e1]
-  refine h.transport (b := fun _ => b) (zz := zz) (sh := fun _ e => (e : Others N a b).1.1)
+  refine h.transport (a := fun _ => a) (b := fun _ => b) (zz := zz) (sh := fun _ e => (e : Others N a b).1.1)
     (th := fun _ e => (e : Others N a b).1.2) (edgeSet_others N a b) (edgeSet_others N a b)
-    (straight_const _) (fun _ => straight_const _) (fun _ => straight_const _)
+    (straight_const _) (straight_const _) (fun _ => straight_const _) (fun _ => straight_const _)
     (fun _ => hostSystem hab) g (fun x => by simp [hg]) (fun x => ⟨x, z' - z, fun θ => hg θ x⟩)
     (fun θ x y e => by simpa [hg] using e)
     (fun θ φ c => ⟨φ, c + φ (θ.1 • (z' - z)), 1, one_pos, fun x => by rw [hg, map_add]; ring⟩)
@@ -256,7 +256,7 @@ theorem PolygonalLink.IsDelta.ins (h : IsDelta N N' c d e) (hab : (a, b) ∈ N.d
     by_cases C1 <;> by_cases C2 <;> by_cases C3 <;> simp_all [or_assoc]
 
 /-- **A Δ-replacement of another edge of the host does not matter.** -/
-theorem carries_delta_iff {M M₁ : PolygonalLink ℝ E} (h : IsDelta N N' c d e)
+theorem carries_delta_iff {M : PolygonalLink ℝ E} {M₁ : ArcClass E} (h : IsDelta N N' c d e)
     (hab : (a, b) ∈ N.dedges) (hne : (a, b) ≠ (c, d)) (hz : z ∈ openSegment ℝ a b) :
     Carries M M₁ N.dedges a b z ↔ Carries M M₁ N'.dedges a b z := by
   have hzT : z ∉ convexHull ℝ {c, d, e} := fun hz' =>
@@ -293,7 +293,7 @@ section insert
 variable {N N' : PolygonalLink ℝ E} {a b m z : E}
 
 /-- **A new vertex on the edge beyond the arc does not matter.** -/
-theorem carries_insert_iff {M M₁ : PolygonalLink ℝ E} (hab : (a, b) ∈ N.dedges)
+theorem carries_insert_iff {M : PolygonalLink ℝ E} {M₁ : ArcClass E} (hab : (a, b) ∈ N.dedges)
     (hm : m ∈ openSegment ℝ a b)
     (eN : N'.dedges = (N.dedges \ {(a, b)}) ∪ {(a, m), (m, b)}) (hz : z ∈ openSegment ℝ a m) :
     Carries M M₁ N.dedges a b z ↔ Carries M M₁ N'.dedges a m z := by

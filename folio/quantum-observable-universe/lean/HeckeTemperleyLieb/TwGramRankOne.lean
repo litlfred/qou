@@ -45,7 +45,7 @@ open _root_.MathlibExt
 
 open QOU.Hecke.IwahoriHecke (σ σ_quadratic)
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-- **`T_{s_i} = σ_i` (sorry-free).**  The chosen reduced word for a simple
     transposition is a single letter, whatever choice `reducedWord` made:
@@ -58,13 +58,13 @@ theorem Tw_swap (i : Fin n) :
 
 /-- **`tr(L_1) = (n+1)!` (sorry-free).**  Left multiplication by `1` is the
     identity endomorphism, whose trace is the dimension. -/
-theorem trace_lmul_one :
+theorem trace_lmul_one [Nontrivial K] :
     LinearMap.trace K _ (Algebra.lmul K (QOU.Hecke.IwahoriHecke K q n) 1)
       = (Nat.factorial (n + 1) : K) := by
   rw [map_one, Module.End.one_eq_id, LinearMap.trace_id, finrank_eq_factorial]
 
 /-- **`tr(L_{σ_i²})` from the quadratic relation (sorry-free).** -/
-theorem trace_lmul_σ_sq (i : Fin n) :
+theorem trace_lmul_σ_sq [Nontrivial K] (i : Fin n) :
     LinearMap.trace K _
         (Algebra.lmul K (QOU.Hecke.IwahoriHecke K q n) (σ K q n i * σ K q n i))
       = (q - 1) * LinearMap.trace K _
@@ -76,7 +76,7 @@ theorem trace_lmul_σ_sq (i : Fin n) :
 
 section RankOne
 
-variable {K : Type*} [Field K] (q : K)
+variable {K : Type*} [CommRing K] (q : K)
 
 /-- **`S₂ = {1, s}` (sorry-free).** -/
 theorem perm_two_cases (w : Equiv.Perm (Fin 2)) : w = 1 ∨ w = Equiv.swap 0 1 := by
@@ -112,7 +112,7 @@ theorem card_descent_rank_one :
   omega
 
 /-- The four Gram entries at rank one. -/
-theorem twGram_rank_one_one_one : twGram K q 1 1 1 = (2 : K) := by
+theorem twGram_rank_one_one_one [Nontrivial K] : twGram K q 1 1 1 = (2 : K) := by
   rw [twGram_apply, MathlibExt.regTraceForm, Tw_one, one_mul, trace_lmul_one,
     show Nat.factorial (1 + 1) = 2 from rfl]
   norm_num
@@ -129,7 +129,7 @@ theorem twGram_rank_one_swap_one :
     trace_lmul_σ, card_descent_rank_one]
   norm_num
 
-theorem twGram_rank_one_swap_swap :
+theorem twGram_rank_one_swap_swap [Nontrivial K] :
     twGram K q 1 (Equiv.swap 0 1) (Equiv.swap 0 1) = q ^ 2 + 1 := by
   rw [twGram_apply, MathlibExt.regTraceForm, swap_zero_one_eq, Tw_swap, trace_lmul_σ_sq,
     trace_lmul_σ, card_descent_rank_one, show Nat.factorial (1 + 1) = 2 from rfl]
@@ -139,6 +139,8 @@ theorem twGram_rank_one_swap_swap :
 /-- **`det (twGram K q 1) = (1 + q)² = [2]_q²` (sorry-free).** -/
 theorem twGram_det_rank_one : (twGram K q 1).det = (1 + q) ^ 2 := by
   classical
+  rcases subsingleton_or_nontrivial K with hK | hK
+  · exact Subsingleton.elim _ _
   have hcard : Fintype.card (Equiv.Perm (Fin 2)) = 2 := by
     rw [Fintype.card_perm, Fintype.card_fin]; rfl
   set e : Fin 2 ≃ Equiv.Perm (Fin 2) := (Fintype.equivFinOfCardEq hcard).symm with he
@@ -156,7 +158,7 @@ theorem twGram_det_rank_one : (twGram K q 1).det = (1 + q) ^ 2 := by
 /-- **`H_1(q)` is semisimple whenever `1 + q ≠ 0` (sorry-free, no cited
     class).**  The first rank at which the `T_w` basis discharges
     `WenzlCriterion` on `IwahoriHecke` itself. -/
-theorem isSemisimpleRing_rank_one (hq : (1 : K) + q ≠ 0) :
+theorem isSemisimpleRing_rank_one {K : Type*} [Field K] (q : K) (hq : (1 : K) + q ≠ 0) :
     IsSemisimpleRing (QOU.Hecke.IwahoriHecke K q 1) :=
   isSemisimpleRing_of_twGram_det_ne_zero K q 1
     (by rw [twGram_det_rank_one]; exact pow_ne_zero 2 hq)

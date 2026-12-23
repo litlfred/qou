@@ -67,7 +67,7 @@ lemma StabStep.nonempty_iff (h : StabStep L L') : L.dedges.Nonempty ↔ L'.dedge
   | right _ _ _ _ _ h h' => exact ⟨fun _ => ⟨_, h'.ac⟩, fun _ => ⟨_, h.mem⟩⟩
   | left _ _ _ _ _ h h' => exact ⟨fun _ => ⟨_, h'.ac⟩, fun _ => ⟨_, h.mem⟩⟩
 
-lemma ClosedBraidEquiv.nonempty_iff {B B' : ClosedBraidLink} (h : ClosedBraidEquiv B B') :
+lemma ClosedBraidEquiv.nonempty_iff {B B' : ClosedBraidLink ℝ} (h : ClosedBraidEquiv B B') :
     B.1.dedges.Nonempty ↔ B'.1.dedges.Nonempty := by
   induction h with
   | rel _ _ h => exact h.elim GoodStep.nonempty_iff StabStep.nonempty_iff
@@ -76,7 +76,7 @@ lemma ClosedBraidEquiv.nonempty_iff {B B' : ClosedBraidLink} (h : ClosedBraidEqu
   | trans _ _ _ _ _ ih ih' => exact ih.trans ih'
 
 /-- **Words read from equivalent closed braids have the same class.** -/
-theorem ClosedBraidEquiv.close_eq (H : IsotopyInvariant) {B B' : ClosedBraidLink}
+theorem ClosedBraidEquiv.close_eq (H : IsotopyInvariant) {B B' : ClosedBraidLink ℝ}
     (h : ClosedBraidEquiv B B') : ∀ (K K' : PolygonalLink ℝ (Fin 3 → ℝ)) (m m' : ℕ)
       (l : List (Fin m × Bool)) (l' : List (Fin m' × Bool)), GoodEquiv B.1 K → GoodEquiv B'.1 K' →
       B.1.dedges.Nonempty → Reads K l → Reads K' l' →
