@@ -3521,6 +3521,7 @@ import BraidKnotOctonion.Topology.PL.Markov.Refine
 import BraidKnotOctonion.Topology.PL.Markov.Same
 import BraidKnotOctonion.Topology.PL.Markov.Small
 import BraidKnotOctonion.Topology.PL.Markov.Stab
+import BraidKnotOctonion.Topology.PL.Markov.StabData
 import BraidKnotOctonion.Topology.PL.Markov.Subdivide
 import BraidKnotOctonion.Topology.PL.Markov.Throw
 import BraidKnotOctonion.Topology.PL.Markov.Wing
