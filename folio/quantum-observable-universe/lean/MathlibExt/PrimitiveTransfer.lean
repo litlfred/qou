@@ -3,7 +3,7 @@ import MathlibExt.AbelianPrimitives
 /-!
 # Primitive classes along a homology isomorphism
 
-Over a semisimple ring `k`, the Künneth theorem gives:
+If the chains over `k` split (`SSet.SplitChains`), for example if `k` is a commutative `ℚ`-algebra, the Künneth theorem gives:
 
 * `KTheory.homologyMap_prodMap_bijective`: if `f : G → G'` and `g : H → H'` induce bijections on
   `H_p(-; k)` for every `p ≤ n`, then `f × g` induces a bijection on `H_n(G × H; k)`.
@@ -37,7 +37,7 @@ end ChainTensor
 
 namespace KTheory
 
-variable {k : Type u} [CommRing k] [IsSemisimpleRing k]
+variable {k : Type u} [CommRing k] [SSet.SplitChains k]
   {G H G' H' : Type u} [Group G] [Group H] [Group G'] [Group H']
 
 /-- **Künneth for maps**: bijections in degrees `≤ n` give a bijection on the product in
