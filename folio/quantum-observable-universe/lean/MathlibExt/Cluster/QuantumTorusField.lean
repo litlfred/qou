@@ -4,7 +4,7 @@ import MathlibExt.Cluster.QuantumSeedMutation
 /-!
 # The skew field of fractions of a quantum torus
 
-* `QField q ω` is the skew field of fractions of `QTorus q ω`, for a field `K`, any unit `q` and a
+* `QField q ω` is the skew field of fractions of `QTorus q ω`, for an integral domain `K`, any unit `q` and a
   lattice with unique sums. `fieldHom` extends an injective homomorphism to it and `hom_ext` says
   that a homomorphism is determined by the images of the generators.
 * `UTorus.mutate`: the mutated family `X_{h v} * shift u (l v)` satisfies the relations of the
@@ -119,7 +119,7 @@ end Hom
 
 section Field
 
-variable {K : Type*} [Field K] {Λ : Type*} [AddCommGroup Λ] [DecidableEq Λ] [UniqueSums Λ]
+variable {K : Type*} [CommRing K] [IsDomain K] {Λ : Type*} [AddCommGroup Λ] [DecidableEq Λ] [UniqueSums Λ]
 variable (q : Kˣ) (ω : Λ →+ Λ →+ ℤ)
 
 instance : NoZeroDivisors (QTorus q ω) := noZeroDivisors_of_isTorus (QTorus.isTorus q ω)
@@ -196,6 +196,7 @@ theorem hom_ext {φ ψ : QField q ω →ₐ[K] D}
 
 /-! ### The mutated family generates a quantum torus -/
 
+omit [IsDomain K] in
 omit [UniqueSums Λ] in
 /-- Multiplying `X_w` by factors `1 + c X_e` adds terms further along `e` only. -/
 theorem repr_mul_factors {e : Λ} {κ : Λ →+ ℤ} (hκ : κ e = 1) (w : Λ) (c : ℕ → K) (n : ℕ) :

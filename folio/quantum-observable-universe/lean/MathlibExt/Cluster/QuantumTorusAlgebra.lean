@@ -3,6 +3,7 @@ import Mathlib.Algebra.Group.UniqueProds.Basic
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.RingTheory.OreLocalization.OreSet
 import Mathlib.RingTheory.OreLocalization.Ring
 
@@ -11,7 +12,7 @@ import Mathlib.RingTheory.OreLocalization.Ring
 
 The algebra `QTorus q ω` is realised by the operators `X_v` on the free module with basis `Λ`;
 `QTorus.basis` is its basis. Over a domain it has no zero divisors when `Λ` has unique sums
-(`noZeroDivisors_of_isTorus`), and over a field its nonzero elements form an Ore set
+(`noZeroDivisors_of_isTorus`), and over an integral domain its nonzero elements form an Ore set
 (`nonempty_oreSet`): the sums of at most `N` elements of a finite set grow polynomially in `N`, so
 two multiplication maps on a large enough box cannot both be injective with independent images.
 
@@ -209,11 +210,11 @@ theorem exists_card_lt (S : Finset Λ) :
 
 end
 
-variable {K : Type*} [Field K] {Λ : Type*} [AddCommGroup Λ] [DecidableEq Λ] {q : Kˣ}
+variable {K : Type*} [CommRing K] [IsDomain K] {Λ : Type*} [AddCommGroup Λ] [DecidableEq Λ] {q : Kˣ}
   {ω : Λ →+ Λ →+ ℤ}
 variable {T : Type*} [Ring T] [Algebra K T] {b : Module.Basis Λ K T}
 
-/-- **The Ore condition** for the quantum torus algebra over a field. -/
+/-- **The Ore condition** for the quantum torus algebra over an integral domain. -/
 theorem exists_ore [UniqueSums Λ] (hb : IsTorus q ω b) (x y : T) (hy : y ≠ 0) :
     ∃ d n : T, d ≠ 0 ∧ d * x = n * y := by
   haveI := noZeroDivisors_of_isTorus hb
@@ -244,10 +245,11 @@ theorem exists_ore [UniqueSums Λ] (hb : IsTorus q ω b) (x y : T) (hy : y ≠ 0
     LinearMap.pi fun u => (Finsupp.lapply (u : Λ) ∘ₗ b.repr.toLinearMap) ∘ₗ
       (LinearMap.mulRight K x ∘ₗ D ∘ₗ LinearMap.fst K _ _
         - LinearMap.mulRight K y ∘ₗ D ∘ₗ LinearMap.snd K _ _)
-  have hker : LinearMap.ker φ ≠ ⊥ := LinearMap.ker_ne_bot_of_finrank_lt (by
+  have hker : LinearMap.ker φ ≠ ⊥ := fun h => by
+    have := LinearMap.finrank_le_finrank_of_injective (LinearMap.ker_eq_bot.1 h)
     rw [Module.finrank_prod, Module.finrank_fintype_fun_eq_card,
-      Module.finrank_fintype_fun_eq_card, Fintype.card_coe, Fintype.card_coe]
-    omega)
+      Module.finrank_fintype_fun_eq_card, Fintype.card_coe, Fintype.card_coe] at this
+    omega
   obtain ⟨⟨d, n⟩, hdn, hne⟩ := (Submodule.ne_bot_iff _).1 hker
   have e : D d * x = D n * y := by
     rw [← sub_eq_zero, ← b.repr.map_eq_zero_iff]

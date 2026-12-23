@@ -1122,7 +1122,7 @@
    "extracted_statement": "The collection of the quantum tori Ti and the quantum mutation maps µq",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F10",
-   "lean_note": "The functor from the special cluster modular groupoid (Definition 1.9) to the opposite category of skew fields with involution and positive part. Any index set with any set of frozen indices, any skew-symmetrizable exchange matrix (rational between frozen indices), any field with involution as scalars and any unit q with q* = q^(-1). The Ore condition and the skew field of fractions are constructed.",
+   "lean_note": "The functor from the special cluster modular groupoid (Definition 1.9) to the opposite category of skew fields with involution and positive part. Any index set with any set of frozen indices, any skew-symmetrizable exchange matrix (rational between frozen indices), any integral domain with involution as scalars and any unit q with q* = q^(-1). The Ore condition and the skew field of fractions are constructed.",
    "lean_updated": "2026-12-23 lane 2 (session_01Qmmkt4mwXFAY1uhHqJDgDA)"
   },
   {

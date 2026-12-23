@@ -15,8 +15,8 @@ import Mathlib.CategoryTheory.Quotient
 * `quantumSpace` is **Proposition 3.8**: the quantum mutation maps give a functor from this groupoid
   to the opposite of `PosField K`. In particular every quantum mutation map is an isomorphism.
 
-`K` is any field with an involution, `q` any unit with `q* = q⁻¹`, and `I` any type. For the source take
-`K = ℚ(q)`, where `q` is the `D`-th root of the parameter of the source, and `m i = D / d_i` for a common multiple
+`K` is any integral domain with an involution, `q` any unit with `q* = q⁻¹`, and `I` any type. For the source take
+`K = ℚ(q)` or `ℤ[q, q⁻¹]`, where `q` is the `D`-th root of the parameter of the source, and `m i = D / d_i` for a common multiple
 `D` of the multipliers `d_i`.
 
 ## References
@@ -35,7 +35,7 @@ open QuantumMutation QuantumYSystem QuantumSeed QuantumRankTwo Seed CategoryTheo
 
 /-- A skew field over `K` with an antiautomorphism over the involution of `K` and a set of
 positive elements that is closed under addition, multiplication and division. -/
-structure PosField (K : Type*) [Field K] [StarRing K] where
+structure PosField (K : Type*) [CommRing K] [IsDomain K] [StarRing K] where
   /-- the skew field -/
   carrier : Type*
   [divisionRing : DivisionRing carrier]
@@ -54,7 +54,7 @@ structure PosField (K : Type*) [Field K] [StarRing K] where
 
 attribute [instance] PosField.divisionRing PosField.algebra
 
-variable {K : Type*} [Field K] [StarRing K]
+variable {K : Type*} [CommRing K] [IsDomain K] [StarRing K]
 
 namespace PosField
 
@@ -337,7 +337,7 @@ theorem QSeed.isIso_polygon (s : QSeed F) {i j : ↥Fᶜ} {c : ℕ} (hij : i ≠
 
 /-! ### The relations hold -/
 
-omit [StarRing K] [DecidableEq I] in
+omit [IsDomain K] [StarRing K] [DecidableEq I] in
 theorem _root_.MathlibExt.Cluster.QuantumSeed.IsQMut.unique {q : Kˣ} {A : Type*} [Ring A]
     [Algebra K A] {m : I → ℤ} {ε : I → I → ℤ} {k : I} {u u' : ℤ → Aˣ} {x x' x'' : I → Aˣ}
     (h : IsQMut q m ε k u x x') (h' : IsQMut q m ε k u' x x'') : x' = x'' := by
@@ -347,7 +347,7 @@ theorem _root_.MathlibExt.Cluster.QuantumSeed.IsQMut.unique {q : Kˣ} {A : Type*
   · rw [hl, h.centre, h'.centre]
   · rw [h.other l hl, h'.other l hl]
 
-omit [StarRing K] [DecidableEq I] in
+omit [IsDomain K] [StarRing K] [DecidableEq I] in
 theorem _root_.MathlibExt.Cluster.QuantumSeed.IsQMut.relabel {q : Kˣ} {A : Type*} [Ring A]
     [Algebra K A] {s t : QSeed F} {σ : Equiv.Perm I} (hσ : s.IsIso t σ) {k : I} {u : ℤ → Aˣ}
     {x x' : I → Aˣ} (h : IsQMut q t.m t.ε (σ k) u x x') :

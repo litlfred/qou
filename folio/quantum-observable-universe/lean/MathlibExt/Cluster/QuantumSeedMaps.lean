@@ -215,7 +215,7 @@ end QSeed
 
 section Maps
 
-variable [DecidableEq I] {K : Type*} [Field K] (q : Kˣ)
+variable [DecidableEq I] {K : Type*} [CommRing K] [IsDomain K] (q : Kˣ)
 
 /-- **The skew field of a seed.** -/
 abbrev SeedField (s : QSeed F) : Type _ := QField q s.form
@@ -344,7 +344,7 @@ theorem hom_ext_coord {s : QSeed F} {φ ψ : SeedField q s →ₐ[K] D}
     rw [gen_single, map_zpow, map_zpow]
     congr 1; exact Units.ext (h i)
 
-omit [DecidableEq I] in
+omit [DecidableEq I] [IsDomain K] in
 /-- A homomorphism maps a mutation of coordinates to a mutation of coordinates. -/
 theorem _root_.MathlibExt.Cluster.QuantumSeed.IsQMut.map {A B : Type*} [Ring A] [Algebra K A]
     [Ring B] [Algebra K B] {m : I → ℤ} {ε : I → I → ℤ} {k : I} {u : ℤ → Aˣ} {x x' : I → Aˣ}

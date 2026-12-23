@@ -37,7 +37,7 @@ theorem torusHom_injective (hY : IsTorus q ω Y) (h : LinearIndependent K Y) :
 
 end Independent
 
-variable {I : Type*} [DecidableEq I] {F : Set I} {K : Type*} [Field K]
+variable {I : Type*} [DecidableEq I] {F : Set I} {K : Type*} [CommRing K] [IsDomain K]
 
 theorem gen_linearIndependent (q : Kˣ) (s : QSeed F) :
     LinearIndependent K fun v => (gen q s.form v : SeedField q s) :=
@@ -107,6 +107,7 @@ section
 
 variable {F : Type*} [DivisionRing F] [Algebra K F]
 
+omit [IsDomain K] in
 theorem toOp_smul (a : K) (x : F) : toOp (a • x) = star a • (toOp x : OpTwist F) := by
   rw [Algebra.smul_def, Algebra.smul_def]
   change MulOpposite.op _ = (MulOpposite.op (algebraMap K F (star (star a))) : Fᵐᵒᵖ) * MulOpposite.op x
@@ -114,16 +115,20 @@ theorem toOp_smul (a : K) (x : F) : toOp (a • x) = star a • (toOp x : OpTwis
 
 end
 
+omit [IsDomain K] in
+/-- The involution of `K` inverts the powers of `q`. -/
+theorem star_zpow_unit (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (n : ℤ) :
+    star ((q ^ n : Kˣ) : K) = ((q ^ (-n) : Kˣ) : K) := by
+  have h : star q = q⁻¹ := Units.ext hq
+  rw [← Units.coe_star, star_zpow, h, inv_zpow, zpow_neg]
+
 theorem starFamily (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed F) :
     IsTorus q s.form fun v => toOp (gen q s.form v : SeedField q s) where
   zero := by rw [(gen_uTorus q s.form).zero]; rfl
   mul v w := by
-    have hz : ∀ n : ℤ, star ((q ^ n : Kˣ) : K) = ((q ^ (-n) : Kˣ) : K) := fun n => by
-      rw [Units.val_zpow_eq_zpow_val, star_zpow₀, hq, ← Units.val_zpow_eq_zpow_val, inv_zpow,
-        zpow_neg]
     have h := (gen_uTorus q s.form).isTorus.mul w v
     have h' := congrArg toOp h
-    rw [toOp_smul, hz, s.form_swap w v, neg_neg, add_comm w v] at h'
+    rw [toOp_smul, star_zpow_unit hq, s.form_swap w v, neg_neg, add_comm w v] at h'
     exact h'
 
 theorem starFamily_linearIndependent (q : Kˣ) (s : QSeed F) :
@@ -206,8 +211,7 @@ theorem starMap_facs (k : I) (i : ℤ) :
   rw [starMap_add, starMap_one, Algebra.smul_def, Algebra.smul_def, starMap_mul, starMap_coord,
     starMap_algebraMap, ← Algebra.commutes]
   congr 3
-  rw [Units.val_zpow_eq_zpow_val, Units.val_zpow_eq_zpow_val, star_zpow₀, star_zpow₀, hq,
-    ← Units.val_zpow_eq_zpow_val, ← Units.val_zpow_eq_zpow_val, inv_zpow, inv_zpow, ← zpow_neg]
+  rw [← zpow_mul, ← zpow_mul, star_zpow_unit hq]
   congr 2; ring
 
 /-- The star of the factors. -/
