@@ -37,8 +37,8 @@ The full bridge
 $R_{\mathrm{alg}}(q) = \mathrm{bridge}(q) / (n!/[n]_q!)$
 is an exact rational function of $q$ (degree $226/97$ in $u$).
 The correction $S = R_{\mathrm{alg}} / (\mathrm{Vol}(4_1)/\hbar_q^2)$
-inherits transcendental dependence on $\mathrm{Vol}(4_1)$ and
-cannot be expressed as a closed-form rational function of $\hbar_q^2$
-from representation theory alone.
+involves $\mathrm{Vol}(4_1)$, which representation theory does not supply
+(whether $\mathrm{Vol}(4_1)$ is irrational is not known), and no closed form
+for it as a rational function of $\hbar_q^2$ is known.
 
 The identity relies on the elementary algebraic factorization $1-q^k = (1-u^k)(1+u^k)$; its framework-specific content lies in the application to the Habiro-weighted-average ratio, linking standard $q$-series identities to the physical structure.

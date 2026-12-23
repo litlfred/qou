@@ -38,10 +38,10 @@ Cited result: modularqholonomicmodules#theorem:1.4
 
 **Proved here.** `cocycles_eq_of_monodromy`: on the locus where the series converge at both
 `(z, p, τ)` and its `γ`-image, (18) and (6) imply `Ω_{U,γ} = Ω_{V,γ}` — the paper's
-argument (72), for every `r`. The
-connection formula (18) itself (the source cites it as [38, (4.5.2)]) is proved in
-`GaroufalidisWheelerHypergeometricConnection`, for every `r` and at every point of both loci. What
-remains is the theta/η modularity of (18), and the analytic continuation in `τ` (the state
+argument (72), for every `r`. The modular law (6) for (18) is proved, for every `γ` and every
+parameter vector, in `GaroufalidisWheelerHypergeometricModular`. The connection formula (18) itself
+(the source cites it as [38, (4.5.2)]) is proved in `GaroufalidisWheelerHypergeometricConnection`, for
+every `r` and at every point of both loci. What remains is the analytic continuation in `τ` (the state
 integrals of §3.3), which needs Faddeev's `Φ_b` on complex arguments.
 
 §7c: the q-series are over `ℂ` with `|q| < 1` (`Im τ > 0`), as in the source.

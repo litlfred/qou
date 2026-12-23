@@ -51,7 +51,7 @@ the helicity of `ξ`. The transported potential `(φ⁻¹)^* A` is a `C¹` poten
 same helicity (`khesinTheorem22_of_gauge`), and the helicity does not depend on the potential
 (`helicity_gauge_invariance`).
 
-Cited result: helicity03mmj#theorem:2.2 -/
+Cited result: helicity03mmj#theorem:2.2 (part; missing: manifolds other than R^3) -/
 theorem khesinTheorem22 (φ : VolDiffeo) : KhesinTheorem22 φ :=
   khesinTheorem22_of_gauge (fun _ _ _ hξ hA hA' h h' => helicity_gauge_invariance hξ hA hA' h h') φ
 
