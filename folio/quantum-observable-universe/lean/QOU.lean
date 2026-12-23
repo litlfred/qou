@@ -7263,6 +7263,7 @@ import QOU.Transcendental.MathlibExt.HilbertSchmidt.TraceCompSummable
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.HadamardDet
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.SummableProdFinset
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.FredholmMinor
+import QOU.Transcendental.MathlibExt.HilbertSchmidt.FredholmDetFinite
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
