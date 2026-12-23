@@ -2473,6 +2473,7 @@ import QOU.MassTheory.BridgeAFusionTLBraided
 import QOU.MassTheory.BridgeAHeckeFromLocalResidue
 import QOU.MassTheory.BridgeAHeckeIndependence
 import QOU.MassTheory.BridgeAHeckeNStrand
+import QOU.MassTheory.BridgeAHeckePremise
 import QOU.MassTheory.BridgeAHeckeTypeFromFusion
 import QOU.MassTheory.BridgeAP1FromAether
 import QOU.MassTheory.BridgeASimpleFibreNotHecke

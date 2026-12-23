@@ -24,8 +24,8 @@ Locality of the `n`-body sector holds in every braided category (`BridgeAHeckeNS
   involution. So the Lagrangian's own sector does not determine the crossing of `V`;
 * `z2_heckeCrossing`: the `ℤ/2` model does have a Hecke crossing (at `p = 1`; it is not chiral).
   So the Lean structure neither proves nor refutes the relation;
-* `heckeCrossing_iff_span`: over a domain, for a chiral free fibre, a Hecke crossing with
-  `p⁴ ≠ 1` is the same thing as `B = a + b (ε ≫ η)` with `a⁴ ≠ 1`. That is the missing premise.
+
+The premise that is missing, and that it is the right one, is in `BridgeAHeckePremise`.
 
 Ring-first; no measured value.
 -/
@@ -34,7 +34,7 @@ set_option autoImplicit false
 
 open CategoryTheory MonoidalCategory TensorProduct Module
 
-universe u v w
+universe w
 
 namespace QOU.MassTheory.BridgeAHeckeIndependence
 
@@ -166,49 +166,5 @@ theorem z2_heckeCrossing {R : Type w} [CommRing R] [Nontrivial R] [IsNoetherianR
       - ((1 : R) * -1) • 𝟙 (Q.fundamentalObj ⊗ Q.fundamentalObj)
   rw [add_neg_cancel, zero_smul, one_mul, neg_one_smul, sub_neg_eq_add, zero_add]
   exact SymmetricCategory.symmetry (C := QOU.Z2Witness.Cat R) _ _
-
-/-! ## The missing premise, exactly -/
-
-section Exact
-
-variable {R : Type w} [CommRing R] (Q : QuantumObservableUniverse.{u, v, w} R)
-
-/-- The crossing lies in the span of the identity and the cup-cap, with coefficients `a`, `b`. -/
-def CrossingInSpan (a b : R) : Prop :=
-  letI := Q.catInst; letI := Q.monInst; letI := Q.preInst; letI := Q.linInst
-  letI := Q.braidedInst
-  (β_ Q.fundamentalObj Q.fundamentalObj).hom
-    = a • 𝟙 (Q.fundamentalObj ⊗ Q.fundamentalObj)
-      + b • ((Q.exteriorSquareProj ≫ Q.volumeIso.hom) ≫ Q.coform)
-
-/-- **The premise suffices**, over any commutative ring. -/
-theorem heckeCrossing_of_span {a b : R} (h : CrossingInSpan Q a b) : Q.HeckeCrossing a := by
-  letI := Q.catInst; letI := Q.monInst; letI := Q.preInst; letI := Q.linInst
-  letI := Q.braidedInst
-  have hv := Q.braiding_volumeForm
-  set B := (β_ Q.fundamentalObj Q.fundamentalObj).hom
-  set E := (Q.exteriorSquareProj ≫ Q.volumeIso.hom) ≫ Q.coform
-  have hBE : B ≫ E = (-Q.twistScalarInv) • E := by
-    show B ≫ (Q.exteriorSquareProj ≫ Q.volumeIso.hom) ≫ Q.coform = _
-    rw [← Category.assoc, hv, Linear.smul_comp]
-  have hB : B = a • 𝟙 _ + b • E := h
-  have hE : b • E = B - a • 𝟙 _ := by rw [hB]; abel
-  show B ≫ B = (a + -Q.twistScalarInv) • B - (a * -Q.twistScalarInv) • 𝟙 _
-  calc B ≫ B = B ≫ (a • 𝟙 _ + b • E) := by rw [← hB]
-    _ = a • B + (-Q.twistScalarInv) • (b • E) := by
-        rw [Preadditive.comp_add, Linear.comp_smul, Linear.comp_smul, Category.comp_id, hBE,
-          smul_comm b]
-    _ = _ := by rw [hE, smul_sub, smul_smul, add_smul, mul_comm a]; abel
-
-/-- **The premise is necessary and sufficient.** Over a domain, for a two-strand chiral universe
-with free fibre: a Hecke crossing with `p⁴ ≠ 1` exists iff the crossing is a combination
-`a + b (ε ≫ η)` of the identity and the cup-cap with `a⁴ ≠ 1`. -/
-theorem heckeCrossing_iff_span [IsDomain R] (hχ : Q.TwoStrandChiral) {n : ℕ}
-    (b : letI := Q.catInst; Basis (Fin n) R (Q.fibreFunctor.obj Q.fundamentalObj)) :
-    (∃ p, p ^ 4 ≠ 1 ∧ Q.HeckeCrossing p) ↔ ∃ x y, x ^ 4 ≠ 1 ∧ CrossingInSpan Q x y :=
-  ⟨fun ⟨p, hp, hH⟩ => ⟨p, _, hp, Q.braiding_eq_kauffman hχ b hH hp⟩,
-    fun ⟨x, _, hx, h⟩ => ⟨x, hx, heckeCrossing_of_span Q h⟩⟩
-
-end Exact
 
 end QOU.MassTheory.BridgeAHeckeIndependence

@@ -4,6 +4,7 @@
 **Lean** (no `sorry`; axioms among `propext`, `Classical.choice`, `Quot.sound`):
 [`BridgeAActionSector`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAActionSector.lean),
 [`BridgeAHeckeIndependence`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeIndependence.lean),
+[`BridgeAHeckePremise`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckePremise.lean),
 [`BridgeASimpleFibreNotHecke`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeASimpleFibreNotHecke.lean)
 **Earlier:** [`2026-12-07-bridge-a-one-postulate.md`](2026-12-07-bridge-a-one-postulate.md),
 [`2026-12-08-bridge-a-p1-from-aether.md`](2026-12-08-bridge-a-p1-from-aether.md),
