@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T01:10:28Z
-updated_at: 2026-12-23T02:04:02Z
+updated_at: 2026-12-23T02:16:44Z
 ---
 
 `bost-connes1995#theorem:5` was a named hypothesis (`BostConnes.BostConnesThm5`) with the set of extreme states and the Galois action as parameters. No block of the paper cites it.
@@ -22,3 +22,8 @@ Proved on local branch lane2-wave9: `BostConnes.bostConnesThm5` (QOU/Transcenden
 ## 2026-12-23, backlog lane 2 (evening)
 
 Proved now for the C*-dynamical system: `bostConnesThm5_cstar` (local branch, `Theorem5Final.lean`), with the time evolution, its uniqueness and strong continuity. Zero-temperature limits: `tendsto_embState`, `arith_symmetry` (`ZeroTemperature.lean`). Axioms propext, Classical.choice, Quot.sound. STILL OPEN, so this bean stays open: the types of the factors (III_1 for beta <= 1, I_infinity for beta > 1). Waits on an independent reading and on the owner's card for a pull request.
+
+
+## 2026-12-23, backlog lane 2 (evening)
+
+The factors for beta > 1 are proved to be of type I_infinity: `bostConnesThm5_typeOne` (GNS representation on l2(N*; l2(N*)), bicommutant = B(l2(N*)) on every summand). An independent reader checked the C*-version and found no gap; their three wording points are applied. STILL OPEN: type III_1 of the factor for beta <= 1 (modular theory is not in Mathlib); agreement of the universal C*-algebra used here with the reduced one of the paper (Laca-Raeburn).
