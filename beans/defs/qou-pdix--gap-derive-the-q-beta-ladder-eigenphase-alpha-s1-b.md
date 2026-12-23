@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-22T15:35:20Z
-updated_at: 2026-12-15T11:57:38Z
+updated_at: 2026-12-23T02:33:47Z
 parent: qou-avtq
 ---
 
@@ -3564,3 +3564,6 @@ The owner's choice on the card includes "pdix drops route A". Route A was the Ha
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+## 2026-12-23T02:33:47Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Owner card 2026-12-23 ('Prove the no-go in Lean'): no element of H_3(q) with coefficients rational in q has eigenvalues e^{±i(z-1)h/2} on V_(2,1); proved in QOU.Transcendental.CosResummationNoGo.no_hecke_element_trace_eq (draft PR 17935). The spectrum is now conj:q-beta-transfer-eigenphase, tracked here. Any derivation of alpha must give an operator whose V_(2,1) entries are not all rational in q.
