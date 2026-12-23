@@ -13,7 +13,7 @@ and states `OmegaSModular` and `GWTheorem15`. No `sorry`, no axiom.
 The earlier steps of this file are a chain of modules under `GaroufalidisWheelerPochhammerModuleReal/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T1 GWTheorem15_of
+Both clauses are proved: `gwTheorem15` in `GaroufalidisWheelerPochhammerModuleReal/Theorem15Holds.lean`.
 -/
 set_option autoImplicit false
 
@@ -31,7 +31,7 @@ noncomputable def omegaS (z τ : ℂ) : ℂ :=
 /-- `z` is off the pole lattice of `Ω_S(·, τ)`: `z ≠ −m − nτ` for all `m ≥ 0`, `n ≥ 1`. -/
 def OffPoles (z τ : ℂ) : Prop := ∀ m n : ℕ, z ≠ -(m + (n + 1) * τ)
 
-/-- **Modularity of `Ω_S`** (named hypothesis): `Ω_S`, given by (163) for `Im τ > 0`, extends to
+/-- **Modularity of `Ω_S`** (proved in `omegaSModular_holds`): `Ω_S`, given by (163) for `Im τ > 0`, extends to
 `F(z, τ)` on `ℂ × (ℂ ∖ (−∞, 0])`, analytic in both variables away from the poles
 `z = −m − nτ` (`m ≥ 0`, `n ≥ 1`) and meromorphic in `z` for each `τ`.
 
@@ -51,10 +51,5 @@ def OmegaSModular : Prop :=
 /-- **Theorem 1.5** of Garoufalidis–Wheeler, as the monodromy clause and the cocycle clause.
 Cited result: modularqholonomicmodules#theorem:1.5 -/
 def GWTheorem15 : Prop := GWTheorem15Monodromy ∧ OmegaSModular
-
-/-- The monodromy clause holds, by the Jacobi triple product; the cocycle clause `OmegaSModular`
-is the one input left. -/
-theorem GWTheorem15_of (hΩ : OmegaSModular) : GWTheorem15 :=
-  ⟨gwTheorem15Monodromy, hΩ⟩
 
 end QOU.QCalculus.GaroufalidisWheelerPochhammerModule
