@@ -22,5 +22,6 @@ export default example({
   uses: [
     "def:rigid-dualizing-complex",
     "thm:rigid-dualizing-oq-su2",
+    "thm:rigid-dualizing-examples",
   ],
 });

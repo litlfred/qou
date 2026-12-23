@@ -337,6 +337,8 @@ export default chapter({
         "dual-rigid-bimodule-proof",
         "rigid-dualizing-oq-su2",
         "rigid-dualizing-oq-su2-proof",
+        "rigid-dualizing-examples",
+        "rigid-dualizing-examples-proof",
         "van-den-bergh-duality-oq-su2",
         "van-den-bergh-duality-oq-su2-proof",
         "reeb-epsilon",
