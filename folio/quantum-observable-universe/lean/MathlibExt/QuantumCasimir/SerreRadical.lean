@@ -80,6 +80,7 @@ variable {I : Type*} [DecidableEq I] {A : Type*} [CommRing A]
 noncomputable def sW (A : Type*) [CommRing A] (i j : I) (m r : ℕ) : List I →₀ A :=
   wd A (List.replicate m i ++ j :: List.replicate r i)
 
+omit [DecidableEq I] in
 lemma sW_succ (i j : I) (m r : ℕ) : sW A i j (m + 1) r = cons i (sW A i j m r) := by
   rw [sW, sW, cons_wd]; rfl
 
@@ -87,6 +88,8 @@ lemma sW_succ (i j : I) (m r : ℕ) : sW A i j (m + 1) r = cons i (sW A i j m r)
 def gs (x : A) : ℕ → A
   | 0 => 0
   | m + 1 => 1 + x * gs x m
+
+@[simp] lemma gs_zero (x : A) : gs x 0 = 0 := rfl
 
 lemma gs_mul (x : A) (m : ℕ) : (x - 1) * gs x m = x ^ m - 1 := by
   induction m with
@@ -161,7 +164,7 @@ theorem lD_serreW {i j : I} (hij : i ≠ j) (hoff : a i j ≤ 0)
   · subst hki
     simp only [lD_sW_left _ hij, smul_add, Finset.sum_add_distrib, hii, hijv]
     rw [Finset.sum_range_succ, Finset.sum_range_succ' _ (n + 1)]
-    simp only [Nat.sub_self, gs, zero_smul, smul_zero, add_zero, mul_zero]
+    simp only [Nat.sub_self, gs_zero, zero_smul, smul_zero, add_zero, mul_zero]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_eq_zero fun r hr => ?_
     obtain ⟨m, rfl⟩ : ∃ m, n = r + m := Nat.exists_eq_add_of_le (by
@@ -179,12 +182,10 @@ theorem lD_serreW {i j : I} (hij : i ≠ j) (hoff : a i j ≤ 0)
           rw [mul_sub, hpp]; ring
         rw [this]; exact p.isUnit.mul hδ
       refine hu.mul_right_eq_zero.mp ?_
-      have e1 : ((p : A) ^ 2) ^ (m + 1) - 1 = (p : A) ^ (m + 1) *
-          ((p : A) ^ (m + 1) - ((p⁻¹ : Aˣ) : A) ^ (m + 1)) := by
-        rw [mul_sub, ← mul_pow, hpp, one_pow]; ring
-      have e2 : ((p : A) ^ 2) ^ (r + 1) - 1 = (p : A) ^ (r + 1) *
-          ((p : A) ^ (r + 1) - ((p⁻¹ : Aˣ) : A) ^ (r + 1)) := by
-        rw [mul_sub, ← mul_pow, hpp, one_pow]; ring
+      have e0 : ∀ l, ((p : A) ^ 2) ^ l - 1 = (p : A) ^ l * ((p : A) ^ l - ((p⁻¹ : Aˣ) : A) ^ l) := by
+        intro l
+        have h : (p : A) ^ l * ((p⁻¹ : Aˣ) : A) ^ l = 1 := by rw [← mul_pow, hpp, one_pow]
+        linear_combination h
       have e3 : ((p : A) ^ 2) ^ m * ((p⁻¹ : Aˣ) : A) ^ (r + m) * (p : A) ^ (r + 1)
           = (p : A) ^ (m + 1) := by
         have : ((p⁻¹ : Aˣ) : A) ^ (r + m) * (p : A) ^ (r + m) = 1 := by
@@ -193,8 +194,7 @@ theorem lD_serreW {i j : I} (hij : i ≠ j) (hoff : a i j ≤ 0)
         calc (p : A) ^ (2 * m) * ((p⁻¹ : Aˣ) : A) ^ (r + m) * (p : A) ^ (r + 1)
             = ((p⁻¹ : Aˣ) : A) ^ (r + m) * (p : A) ^ (r + m) * (p : A) ^ (m + 1) := by ring
           _ = _ := by rw [this, one_mul]
-      rw [e1] at g1
-      rw [e2] at g2
+      rw [e0] at g1 g2
       rw [show r + (m + 1) = r + m + 1 by ring] at h1
       simp only [hc]
       linear_combination ((-1) ^ r * qBinom p (r + m + 1) r) * g1
