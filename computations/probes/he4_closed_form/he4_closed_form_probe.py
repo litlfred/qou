@@ -41,11 +41,12 @@ sys.path.insert(0, str(COMP / "substrate"))
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402  (proton pin)
 from witness_base import WitnessBuilder  # noqa: E402
 from hecke_exact import Ring  # noqa: E402
 
-mp.mp.dps = 80
+set_compute_dps(max(80, mp.mp.dps))
 T0 = time.time()
 GG_WITNESS = COMP / "probes" / "he4_gg_all_pairs" / "he4-gg-all-pairs.witness.json"
 

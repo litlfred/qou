@@ -39,7 +39,8 @@ same proof. The norm bound is stated squared, `∫_Ω |BS V|² ≤ R² ∫_Ω |V
 
 **Proved here.** `helicity_bound_of_norm_bound`: the "hence" clause, `|H(V)| ≤ N |V|²`, follows
 from `|BS(V)|² ≤ N² |V|²` by Cauchy–Schwarz, for any `N ≥ 0`, given `BS(V), V ∈ L²(Ω)`. It is
-geometry-free, so it serves all three clauses.
+geometry-free, so it serves all three clauses: `abs_helicity_le` (`ℝ³`), `abs_helicity_le_S3`
+(`Sphere3/HelicityBound.lean`) and `abs_helicity_le_H3` (`HyperbolicSpace3/HelicityBound.lean`).
 
 ## The `S³` and `H³` clauses, over a foundation
 
