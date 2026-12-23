@@ -2,7 +2,7 @@
 # qou-ghum
 $schema: bean/1.0.0
 title: '[CONTENT C3] (platform, cat-harness): computation.consumers, and nested unknown-field reporting'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - content
     - upstream-fa
 created_at: 2026-10-04T16:35:55Z
-updated_at: 2026-12-22T20:58:22Z
+updated_at: 2026-12-23T07:16:07Z
 parent: qou-5lsb
 ---
 
@@ -32,3 +32,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 status
 cat-harness-tools PR 2705 is still open and waits for the owner's merge. After it merges, qou needs its cat-harness-tools pin moved (qou main and PR 17315 both pin 7349210).
+
+## 2026-12-23 claimed (thread "Clear the stabilization platform chores")
+cat-harness-tools PR 2705 is green and on a merge card to the owner. Then the qou re-pin.

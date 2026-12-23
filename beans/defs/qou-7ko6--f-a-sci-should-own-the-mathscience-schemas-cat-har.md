@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T05:52:03Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-23T07:16:07Z
 parent: qou-n4r9
 ---
 
@@ -501,3 +501,7 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 ## Round-3 note 2026-12-15
 
 Platform work (schema ownership, f-a-sci vs cat-harness), not qou content. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+## 2026-12-23 re-measured (thread "Clear the stabilization platform chores"; owner approved the platform items by card, 07:07Z)
+Done: the block kinds are nodes (folio-assistant-sci/block-kinds/ holds the seven formal-claim kinds and proof, core the document kinds); MATH_BLOCK_KINDS is derived from them (cat-harness-tools/schemas/content/block-kinds.ts); the math kind types, schemas and rules are in folio-assistant-sci/schemas/mathpaper-vocabulary.ts; DAK_BLOCK_KINDS is gone; the resolver is folio-assistant-sci/pipeline/lean-formal-ref.ts.
+Left: the lean.ref grammar itself, schemas/lean-packages.ts, is still in cat-harness-tools, against the 2026-09-27 ruling. Importers to rewire: cat-harness-tools (render-latex, migrate-lean-refs, check-mirror-drift, mcp-server/paths, tests), core (folio-site-blocks, adapters/document/paths), sci (7 files, direct), qou (4 scripts). Order: sci, core, tools, then the qou re-pin in one commit.

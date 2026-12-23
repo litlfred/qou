@@ -2,13 +2,13 @@
 # qou-4rhu
 $schema: bean/1.0.0
 title: S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-22T20:19:17Z
+updated_at: 2026-12-23T07:16:07Z
 parent: qou-n4r9
 ---
 
@@ -67,3 +67,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 — owner ruling: keep all five (thread "Clear the stabilization platform chores")
 Card tap 20:15:52Z, "Keep all five". Nothing moves. Left: add the five pairs to cat-harness-tools `scripts/layout-norms-baseline.json`, which needs that repository (cross-repository items).
+
+## 2026-12-23 claimed (thread "Clear the stabilization platform chores")
+litlfred/cat-harness-tools#2722 (project-owned layout list) is open and green, waiting for the owner. qou half: issue #18047.
