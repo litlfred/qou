@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-29T02:28:37Z
-updated_at: 2026-12-23T01:51:00Z
+updated_at: 2026-12-23T02:18:00Z
 parent: qou-9nnz
 ---
 
@@ -618,3 +618,4 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 - **2026-12-23 (antigravity swarm):** Claimed (`todo -> in-progress`) for batched producer-level drain of non-integral raw float64 `.assertions[].computed`/`.expected` fields (zero overlap with open PRs; never editing shared baseline/exclusions JSON in parallel PRs).
 - **2026-12-23 Batch 1 (`#17901`, head `ccdd34f7ff5f`, Ready, Refs `#17885`):** Converted 23 live producers, draining `46 -> 0` non-integral assertion float64 fields and `-191` total raw float64 fields (`280 -> 89`, global `witness_raw_float64_audit` `714 -> 696` dirty witnesses, 18 witnesses hitting `0` total raw float64s incl. `operator-valued-ansatze-from-mass-endo` `136 -> 0` via full 70-dps mpmath Frobenius decomposition; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps).
+- **2026-12-23 Batch 2 (`#17931`, head `ea2954805440`, Ready, Refs `#17885`):** Converted 7 live producers (`6` in `computations/qbeta/` + `delta_lambda_feed_analysis.py`), draining `13 -> 0` non-integral assertion float64 fields and `45 -> 0` total raw float64 fields (7/7 witnesses cleared to `0` raw float64s + bonus 4 `np.linalg.lstsq` `fit` sites drained via 70-dps `mp.lu_solve`; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across 231 open PRs). Exhausts 100% of fast runnable exact/`mpf` `qou-p77d` producers in `computations/qbeta/` & `[a-l]*`. Cumulative `qou-p77d`: 30 producers, 59 assertion float64 fields -> 0, **-236 total raw float64 fields drained** (25 witnesses cleared to `0`).
