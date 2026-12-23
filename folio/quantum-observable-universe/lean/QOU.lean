@@ -5795,6 +5795,12 @@ import QOU.Transcendental.MathlibExt.LiouvilleThird
 import QOU.Transcendental.MathlibExt.LiouvilleThird.FiniteInterOfLocallyIsolated
 import QOU.Transcendental.MathlibExt.LiouvilleThird.ExistsCleanRadius
 import QOU.Transcendental.MathlibExt.LiouvilleThird.NormExpTwoPiIMul
+import QOU.Transcendental.MathlibExt.LobachevskyMultiplication
+import QOU.Transcendental.MathlibExt.LobachevskyMultiplication.SumSinAdd
+import QOU.Transcendental.MathlibExt.LobachevskyMultiplication.Cl2Mul
+import QOU.Transcendental.MathlibExt.LobachevskyMultiplication.LobNatCastMul
+import QOU.Transcendental.MathlibExt.LobachevskyMultiplication.LobIntCastMul
+import QOU.Transcendental.MathlibExt.LobachevskyMultiplication.LobEqNegIntegral
 import QOU.Transcendental.MathlibExt.LocalCocycleGenerated
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.IsCoveringMap
