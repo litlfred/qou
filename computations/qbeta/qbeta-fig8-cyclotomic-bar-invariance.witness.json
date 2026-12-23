@@ -5,22 +5,22 @@
   "tier": "exact identity + numerical confirmation (no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-08-15T11:12:34.356683+00:00",
-  "commitSha": "7fdb84a6ac61b497293b44866b9fdc8cb3438396",
+  "computedAt": "2026-12-23T06:51:03.762460+00:00",
+  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "engine": "mpmath",
-  "engineVersion": "1.3.0",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_fig8_cyclotomic_bar_invariance.py",
-  "scriptHash": "2464fdcbcd5c",
+  "scriptHash": "4b23fe311e9f",
   "assertions": [
     {
       "name": "fig8_term_bar_invariant_to_working_precision",
       "passed": true,
-      "detail": "max rel err 1.11632e-59"
+      "detail": "max rel err 3.93921e-59"
     },
     {
       "name": "closed_form_matches",
       "passed": true,
-      "detail": "max rel err 4.03657e-61"
+      "detail": "max rel err 1.53161e-60"
     },
     {
       "name": "growth_root_rises_toward_q0",
@@ -42,41 +42,41 @@
         "n": 1,
         "abs_T_q0": "0.0108968667071",
         "abs_T_inv_q0": "0.0108968667071",
-        "bar_rel_err": "0.0"
+        "bar_rel_err": "1.45002e-60"
       },
       {
         "n": 3,
         "abs_T_q0": "4.70476754043e-5",
         "abs_T_inv_q0": "4.70476754043e-5",
-        "bar_rel_err": "0.0"
+        "bar_rel_err": "2.62377e-60"
       },
       {
         "n": 5,
         "abs_T_q0": "2.31492354158e-6",
         "abs_T_inv_q0": "2.31492354158e-6",
-        "bar_rel_err": "5.12737e-61"
+        "bar_rel_err": "3.97371e-60"
       },
       {
         "n": 10,
         "abs_T_q0": "4.35917378843e-7",
         "abs_T_inv_q0": "4.35917378843e-7",
-        "bar_rel_err": "1.70179e-60"
+        "bar_rel_err": "8.08352e-60"
       },
       {
         "n": 20,
         "abs_T_q0": "0.0413658168913",
         "abs_T_inv_q0": "0.0413658168913",
-        "bar_rel_err": "4.34862e-60"
+        "bar_rel_err": "1.66893e-59"
       },
       {
         "n": 40,
         "abs_T_q0": "2.34525518285e+25",
         "abs_T_inv_q0": "2.34525518285e+25",
-        "bar_rel_err": "1.11632e-59"
+        "bar_rel_err": "3.93921e-59"
       }
     ],
-    "max_bar_relative_error": "1.1163225e-59",
-    "max_closed_form_relative_error": "4.0365725e-61",
+    "max_bar_relative_error": "3.9392068e-59",
+    "max_closed_form_relative_error": "1.5316139e-60",
     "growth_root_table": [
       {
         "n": 10,
@@ -102,5 +102,7 @@
     "lean": "QOU.QBeta.Fig8CyclotomicBarInvariance (sorry-free, 6 declarations)",
     "corrects": "PR #5084 / QOU.QBeta.HabiroEvaluationTrichotomy's closing framing that 1/q0 is the convergent member of the bar-pair. True of the building block, false of J(4_1).",
     "scope": "Scope-(b) for the SERIES route, invariant named: the bar involution fixes each cyclotomic factor, hence each term. It does not touch (H1) and does not argue against the state-integral route \u2014 it narrows front (a) to that route."
-  }
+  },
+  "scriptCommitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
+  "durationMs": 0
 }

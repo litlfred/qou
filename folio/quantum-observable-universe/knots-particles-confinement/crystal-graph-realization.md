@@ -6,4 +6,4 @@
 
 The map in the conjecture is not yet defined: its first step is a definition of the map from GS normal forms to simple modules. The labelling in the first paragraph is a cited theorem and is not part of the conjecture.
 
-One uses the conjecture to upgrade the heuristic :refterm[confinement filtration]{#confinement-level} to a $\mathbb{Z}$-graded KLR shift. The conjecture replaces a class of brute-force S-polynomial bounds rather than an existing proof.
+The conjecture replaces a class of brute-force S-polynomial bounds rather than an existing proof.

@@ -100,5 +100,14 @@
     "value": "R(xi) = -(2 pi/3) arg(y_1) exactly, flattening-independent mod pi^2, and not torsion.",
     "target": "the sum rule is the Chern-Simons evaluation cs(xi) = (2 pi/3) arg(y_1) mod pi^2, the volume part vanishing.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route49_neumann_kernel_probe.py",
+  "scriptHash": "7b0f42cd71af",
+  "scriptCommitSha": "69014090c7d5c1c84a82627717e22b3bb4ab7081",
+  "commitSha": "69014090c7d5c1c84a82627717e22b3bb4ab7081",
+  "engine": "python",
+  "computedAt": "2026-12-23T06:36:26.282566+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -31,7 +31,9 @@ and Lean Generation skills applied in a structured, chunked workflow.
 
 - The chapter's `.tex` file exists in `chapters/`
 - The corresponding `lean/QOU/<Chapter>.lean` file exists (may be empty)
-- `lean/QOU/Glossary.lean` and `glossary.json` are current
+- `lean/QOU/Glossary.lean` and the paper glossary
+  `folio/quantum-observable-universe/glossary.json` (built from the blocks'
+  `defines: [...]`, skill `glossary-build`) are current
 - The per-paper `lakefile.toml` (and the root `/lakefile.toml`) have all needed dependencies (mathlib4, quantumInfo)
 
 ## Chunked Workflow
@@ -54,8 +56,8 @@ Mark each chunk done before proceeding.
 
 ### Chunk 2 — Glossary Gap Analysis
 
-1. Compare the narrative inventory against `glossary.json` entries for
-   this chapter
+1. Compare the narrative inventory against the paper glossary
+   (`folio/quantum-observable-universe/glossary.json`) entries for this chapter
 2. Identify terms **used** in definitions but not present as glossary entries
    (e.g. "Levi form", "Webster metric", "Reeb vector field")
 3. For each missing term, determine:
@@ -116,7 +118,8 @@ For each lemma/proposition in the chapter:
 
 ### Chunk 7 — Update Glossary Files
 
-1. Add new entries to `glossary.json` (update `entry_count`)
+1. Add each new term to the `defines: [...]` of the block that introduces it,
+   and rebuild the paper glossary (skill `glossary-build`)
 2. Add corresponding `def` declarations to `lean/QOU/Glossary.lean`
    with docstrings, LaTeX labels, and mathlib references
 
@@ -185,7 +188,7 @@ formalization priority ordering.
 - [ ] All non-remark narrative items have Lean declarations
 - [ ] Classical limit theorems are proved (no sorry)
 - [ ] Missing glossary terms are added to both `.json` and `.lean`
-- [ ] `entry_count` in `glossary.json` is updated
+- [ ] The paper glossary is rebuilt (skill `glossary-build`)
 - [ ] Every `sorry` has a comment explaining what it defers
 - [ ] Lean file compiles with `lake build` (sorry warnings expected)
 - [ ] Commit message follows repository conventions

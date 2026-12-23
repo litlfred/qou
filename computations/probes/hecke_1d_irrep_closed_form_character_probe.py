@@ -183,12 +183,12 @@ def main() -> int:
             "n": n,
             "writhe": w,
             "averaged_count": m_av,
-            "chi_n_direct": float(chi_triv_direct),
-            "chi_n_closed": float(chi_triv_closed),
-            "chi_n_residue": res_triv,
-            "chi_1n_direct": float(chi_alt_direct),
-            "chi_1n_closed": float(chi_alt_closed),
-            "chi_1n_residue": res_alt,
+            "chi_n_direct": mp.nstr(chi_triv_direct, 30),
+            "chi_n_closed": mp.nstr(chi_triv_closed, 30),
+            "chi_n_residue": mp.nstr(res_triv, 30),
+            "chi_1n_direct": mp.nstr(chi_alt_direct, 30),
+            "chi_1n_closed": mp.nstr(chi_alt_closed, 30),
+            "chi_1n_residue": mp.nstr(res_alt, 30),
         })
 
     (
@@ -209,7 +209,7 @@ def main() -> int:
         .set_content_block("prop:hecke-1d-irrep-closed-form-character")
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
         .add_parameter("num_test_cases", len(TESTS))
-        .add_parameter("max_residue_across_tests", float(max_residue))
+        .add_parameter("max_residue_across_tests", mp.nstr(max_residue, 30))
         .add_data("per_test_results", results)
         .add_data("closed_form_recipe", {
             "trivial_irrep": "χ^(n)(β) = q^w(β) · ((q+q⁻¹)/2)^m(β)",
@@ -222,7 +222,7 @@ def main() -> int:
         .add_assertion(
             name="max_residue_across_all_tests_at_q0",
             computed=max_residue,
-            expected=0.0,
+            expected=0,
             tolerance=1e-40,
             unit=(
                 "max over {trivial, sign} × {9 test braids} of "
@@ -244,8 +244,8 @@ def main() -> int:
     for r in results:
         print(f"  {r['label']:<58} "
               f"{r['writhe']:<3} {r['averaged_count']:<3} "
-              f"{float(r['chi_n_residue']):<10.2e} "
-              f"{float(r['chi_1n_residue']):<10.2e}")
+              f"{float(mp.mpf(r['chi_n_residue'])):<10.2e} "
+              f"{float(mp.mpf(r['chi_1n_residue'])):<10.2e}")
     print()
     print(f"max residue across all tests: {float(max_residue):.2e}")
     return 0

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T12:38:15.544186+00:00",
-  "commitSha": "e2fe97eafd7b1a9801294e62dc117288ac2c8fb3",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:31:26.390643+00:00",
+  "commitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
   "assertions": [
     {
       "name": "fourOne_52_pretzel_dg_torsion_sister_and_euler_jacobi",
@@ -62,27 +62,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 55,
   "computation": "twisted-torsion-gap-exploration-probe",
   "scriptFile": "twisted_torsion_gap_exploration_probe.py",
-  "scriptHash": "5ddd838ea6d4",
-  "scriptCommitSha": "e2fe97eafd7b1a9801294e62dc117288ac2c8fb3",
+  "scriptHash": "7b8ab0e1e3d0",
+  "scriptCommitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -100,8 +97,8 @@
   "data": {
     "exact_dg_torsion_and_hessian_bridges": {
       "passed": true,
-      "snappy_live_crosschecked": true,
-      "snappy_max_abs_err": "4.6271460847614959880385014781302469062336288786792803096352590016550628783727086e-71",
+      "snappy_live_crosschecked": false,
+      "snappy_max_abs_err": "0.0",
       "tau_DG_mu_4_1": "0.86602540378443864676372317075293618347140262690519031402790348972596650845440002",
       "tau_DG_lam_4_1": "3",
       "cusp_shape_4_1": "3.4641016151377545870548926830117447338856105076207612561116139589038660338176001",

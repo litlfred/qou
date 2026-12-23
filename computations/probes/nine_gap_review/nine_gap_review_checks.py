@@ -14,7 +14,7 @@ Part B (comparison-side diagnostics of the rejected numbers; mpmath, proton pin;
 """
 from fractions import Fraction as Fr
 import sympy as sp
-from mpmath import mp, mpf, nsum, inf, pi, log
+from mpmath import mp, mpf, pi, log
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
@@ -92,7 +92,9 @@ alpha = 1/mpf("137.035999177"); mpi = mpf("139.57039")
 print("B1 g_A: 5/4*[2]^2/4 =", mp.nstr(mpf(5)/4*(q+1/q)**2/4, 8), " doc's 5/4*(1+h^2/2) =", mp.nstr(mpf(5)/4*(1+h**2/2), 8))
 print("B2 3a/(2pi) ln(m_W/m_e) =", mp.nstr(3*alpha/(2*pi)*log(mpf("80369.2")/mpf("0.51099895")), 6), "(doc: 0.0209)")
 x1 = 1/q
-S = nsum(lambda m: (2*m+1)**2*x1**(2*m+1), [0, inf]); T = nsum(lambda m: x1**(2*m+1), [0, inf])
+# Exact rational generating functions for sum_{m>=0} (2m+1)^2 x1^{2m+1} and sum_{m>=0} x1^{2m+1} (qou-sdx9).
+S = x1 * (1 + 6 * x1**2 + x1**4) / (1 - x1**2)**3
+T = x1 / (1 - x1**2)
 print("B3 Verma sum raw", mp.nstr(S, 6), "normalised", mp.nstr(S/T, 6), "vs (1+q)/hbar^3", mp.nstr((1+q)/hb**3, 7))
 print("B4 a*m_pi*3/4 =", mp.nstr(0.75*alpha*mpi, 6), " a*m_pi*[3]/[2]^2 =", mp.nstr(alpha*mpi*(q*q+1+1/q**2)/(q+1/q)**2, 6))
 print("B5 strong product =", mp.nstr(mpf("938.272")/q**2*(mpi/mpf("938.272"))**2*2*h/(q+1/q), 6), "MeV (doc: 2.08)")
