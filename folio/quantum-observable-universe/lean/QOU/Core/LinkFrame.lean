@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Star.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Trace
+import Mathlib.Tactic.LinearCombination
 import QOU.Core.AngledGluingPotential
 
 /-!
@@ -17,21 +16,14 @@ A closed surface made of triangles, with a direction on each side, over a commut
 * `Parallel g`: the vector field `g` is constant in each triangle and is preserved by the changes
   of coordinates.
 
-Spaces of functions on the corners, with their ranks as traces:
-
-* `vertexFns`: functions with one value at each vertex, up to the changes of coordinates;
-* `sideFns`: functions on the oriented sides, of rank half the number of corners;
-* `triangleFns`: functions on the triangles, of rank a third of the number of corners.
-
-`vertex_count` gives the rank of `vertexFns` from weights on the corners. This count takes the
-place of the Euler characteristic.
+The functions on the corners with one value at each vertex, on the oriented sides and on the
+triangles are the twisted invariants of `around`, `cross` and `rot`. Here are the maps between them;
+`Submodule.mul_finrank_twistedInvariants` counts their ranks.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.Core.AngledGluing
-
-open Module
 
 /-- The sides of the triangles of a closed triangulated surface. -/
 structure Sides (D : Type*) where
@@ -73,6 +65,26 @@ theorem move_injective (b : Bool) : Function.Injective (S.move b) := by
 
 theorem rot_rot_ne (d : D) : S.rot (S.rot d) ≠ d := fun e =>
   S.rot_ne d ((congrArg S.rot e).symm.trans (S.rot_rot_rot d))
+
+/-- Let `ω` change sign from one copy of a side to the other, and let `z` give the ratios of the
+values of `ω` in a triangle. Then the values of `z` along a curve multiply to a ratio of `ω`. -/
+theorem prod_turn {R : Type*} [CommRing R] {ω z : D → Rˣ} (h1 : ∀ d, ω (S.cross d) = -ω d)
+    (h2 : ∀ d, z (S.rot (S.rot d)) * ω d = -ω (S.rot d)) (d : D) (b : ℕ → Bool) (N : ℕ) :
+    (∏ j ∈ Finset.range N, z (S.exit (!b j) (walk S.move d b j)) ^ sgn (b j)) * ω d =
+      ω (walk S.move d b N) := by
+  have step : ∀ (b : Bool) (d : D), z (S.exit (!b) d) ^ sgn b * ω d = ω (S.move b d) := by
+    intro b d
+    rw [move, h1]
+    cases b
+    · have := h2 (S.rot (S.rot d))
+      rw [S.rot_rot_rot] at this
+      simp only [exit, sgn, Bool.not_false, if_true, Bool.false_eq_true, if_false]
+      rw [zpow_neg_one, inv_mul_eq_iff_eq_mul, mul_neg, this, neg_neg, S.rot_rot_rot]
+    · simp only [exit, sgn, Bool.not_true, if_true, Bool.false_eq_true, if_false]
+      rw [zpow_one, h2]
+  induction N with
+  | zero => simp [walk]
+  | succ N ih => rw [Finset.prod_range_succ, mul_right_comm, ih, walk, ← step, mul_comm]
 
 /-- The part of the surface that is closed under the moves. -/
 def restrict (P : D → Prop) (h1 : ∀ d, P d → P (S.rot d)) (h2 : ∀ d, P d → P (S.cross d)) :
@@ -132,103 +144,40 @@ theorem ν_around (e : D) : F.ν (F.rot (F.rot (F.around e))) =
   rw [F.rot_rot_rot] at h
   rw [Sides.around, F.rot_rot_rot, F.ν_cross, h, mul_neg]
 
-/-- The functions with one value at each vertex. -/
-def vertexFns : Submodule R (D → R) where
-  carrier := {f | ∀ e, f (F.around e) = F.c (F.rot e) * f e}
-  add_mem' {f g} hf hg e := by
-    simp only [Set.mem_setOf_eq] at hf hg
-    simp only [Pi.add_apply, hf e, hg e, mul_add]
-  zero_mem' e := by simp
-  smul_mem' a f hf e := by
-    simp only [Set.mem_setOf_eq] at hf
-    simp only [Pi.smul_apply, smul_eq_mul, hf e]
-    ring
+/-- The jump of a function on the triangles across a side. -/
+def jump (g : D → R) (d : D) : R := g d - ((F.c d)⁻¹ : Rˣ) * g (F.cross d)
 
-/-- The functions on the oriented sides. -/
-def sideFns : Submodule R (D → R) where
-  carrier := {f | ∀ d, f (F.cross d) = -(F.c d * f d)}
-  add_mem' {f g} hf hg e := by
-    simp only [Set.mem_setOf_eq] at hf hg
-    simp only [Pi.add_apply, hf e, hg e]
-    ring
-  zero_mem' e := by simp
-  smul_mem' a f hf e := by
-    simp only [Set.mem_setOf_eq] at hf
-    simp only [Pi.smul_apply, smul_eq_mul, hf e]
-    ring
-
-/-- The functions on the triangles. -/
-def triangleFns : Submodule R (D → R) where
-  carrier := {f | ∀ d, f (F.rot d) = f d}
-  add_mem' {f g} hf hg e := by
-    simp only [Set.mem_setOf_eq] at hf hg
-    simp only [Pi.add_apply, hf e, hg e]
-  zero_mem' e := by simp
-  smul_mem' a f hf e := by
-    simp only [Set.mem_setOf_eq] at hf
-    simp only [Pi.smul_apply, smul_eq_mul, hf e]
-
-/-- The sum over the sides of a triangle. -/
-def triangleSum : (D → R) →ₗ[R] (D → R) :=
-  LinearMap.id + LinearMap.funLeft R R F.rot + LinearMap.funLeft R R (F.rot ∘ F.rot)
-
-theorem triangleSum_apply (f : D → R) (d : D) :
-    F.triangleSum f d = f d + f (F.rot d) + f (F.rot (F.rot d)) := rfl
-
-/-- The differences along the sides of a triangle. -/
-def sideDiff : (D → R) →ₗ[R] (D → R) :=
-  LinearMap.funLeft R R (F.rot ∘ F.rot) - LinearMap.funLeft R R F.rot
-
-theorem sideDiff_apply (f : D → R) (d : D) :
-    F.sideDiff f d = f (F.rot (F.rot d)) - f (F.rot d) := rfl
-
-/-- The jump of a function on the triangles across the sides. -/
-def jump : (D → R) →ₗ[R] (D → R) :=
-  LinearMap.id - LinearMap.pi fun d => ((F.c d)⁻¹ : Rˣ).1 • LinearMap.proj (F.cross d)
-
-theorem jump_apply (g : D → R) (d : D) :
-    F.jump g d = g d - ((F.c d)⁻¹ : Rˣ) * g (F.cross d) := rfl
-
-theorem jump_mem (g : D → R) : F.jump g ∈ F.sideFns := fun d => by
-  rw [jump_apply, jump_apply, F.cross_cross, F.c_cross, inv_inv]
+theorem jump_cross (g : D → R) (d : D) : F.jump g (F.cross d) = -(F.c d * F.jump g d) := by
+  rw [jump, jump, F.cross_cross, F.c_cross, inv_inv]
   linear_combination -g (F.cross d) * (F.c d).mul_inv
 
-theorem triangleSum_mem (f : D → R) : F.triangleSum f ∈ F.triangleFns := fun d => by
-  simp only [triangleSum_apply, F.rot_rot_rot]
-  ring
-
-theorem sideDiff_mem {f : D → R} (hf : f ∈ F.vertexFns) : F.sideDiff f ∈ F.sideFns := fun d => by
-  have hf : ∀ e, f (F.around e) = F.c (F.rot e) * f e := hf
+/-- The differences along the sides of a function on the vertices. -/
+theorem sideDiff_cross {f : D → R} (hf : ∀ e, f (F.around e) = F.c (F.rot e) * f e) (d : D) :
+    f (F.rot (F.rot (F.cross d))) - f (F.rot (F.cross d)) =
+      -(F.c d * (f (F.rot (F.rot d)) - f (F.rot d))) := by
   have a : ∀ d, f (F.rot (F.cross d)) = F.c d * f (F.rot (F.rot d)) := fun d => by
     have := hf (F.rot (F.rot d))
     rwa [Sides.around, F.rot_rot_rot] at this
   have b := a (F.cross d)
   rw [F.cross_cross, F.c_cross, Units.eq_inv_mul_iff_mul_eq] at b
-  rw [sideDiff_apply, sideDiff_apply, a, ← b]
-  ring
-
-theorem triangleSum_sideDiff (f : D → R) : F.triangleSum (F.sideDiff f) = 0 := by
-  ext d
-  simp only [triangleSum_apply, sideDiff_apply, F.rot_rot_rot, Pi.zero_apply]
+  rw [a, ← b]
   ring
 
 /-- A function with one value at each vertex and no differences along the sides is parallel. -/
-theorem parallel_of_sideDiff {f : D → R} (hf : f ∈ F.vertexFns) (h : F.sideDiff f = 0) :
-    F.Parallel f := by
-  have h0 : ∀ d, f (F.rot (F.rot d)) = f (F.rot d) := fun d => sub_eq_zero.1 (congrFun h d)
+theorem parallel_of_sideDiff {f : D → R} (hf : ∀ e, f (F.around e) = F.c (F.rot e) * f e)
+    (h0 : ∀ d, f (F.rot (F.rot d)) = f (F.rot d)) : F.Parallel f := by
   have h1 : ∀ d, f (F.rot d) = f d := fun d => by
     have := h0 (F.rot (F.rot d))
     rwa [F.rot_rot_rot, F.rot_rot_rot] at this
   refine ⟨h1, fun d => ?_⟩
-  have hf : ∀ e, f (F.around e) = F.c (F.rot e) * f e := hf
   have := hf (F.rot (F.rot d))
   rwa [Sides.around, F.rot_rot_rot, h1, h1, h1] at this
 
 /-- A function on the triangles is parallel if the sums of its jumps vanish. -/
-theorem parallel_of_triangleSum_jump [Fintype D] [StarRing R] [IsDomain R] [CharZero R]
+theorem parallel_of_jump [Fintype D] [StarRing R] [NoZeroDivisors R] [CharZero R]
     (hpos : ∀ g : D → R, ∑ d, star (g d) * g d = 0 → g = 0)
     (hν : ∀ d, star (F.ν d : R) * F.ν d = 1) {g : D → R} (hg : ∀ d, g (F.rot d) = g d)
-    (h : F.triangleSum (F.jump g) = 0) : F.Parallel g := by
+    (h : ∀ d, F.jump g d + F.jump g (F.rot d) + F.jump g (F.rot (F.rot d)) = 0) : F.Parallel g := by
   have hc : ∀ d, star (F.c d : R) * F.c d = 1 := fun d => by
     have e : (F.ν (F.cross d) : R) = -(F.c d * F.ν d) := by rw [F.ν_cross]; simp
     have := hν (F.cross d)
@@ -237,8 +186,9 @@ theorem parallel_of_triangleSum_jump [Fintype D] [StarRing R] [IsDomain R] [Char
   have e0 : ∑ d, star (g d) * F.jump g d = 0 := by
     have e1 := F.rot_bijective.sum_comp fun d => star (g d) * F.jump g d
     have e2 := F.rot_bijective.sum_comp fun d => star (g (F.rot d)) * F.jump g (F.rot d)
-    have e3 : ∑ d, star (g d) * F.triangleSum (F.jump g) d = 0 := by simp [h]
-    simp only [triangleSum_apply, mul_add, Finset.sum_add_distrib] at e3
+    have e3 : ∑ d, star (g d) *
+        (F.jump g d + F.jump g (F.rot d) + F.jump g (F.rot (F.rot d))) = 0 := by simp [h]
+    simp only [mul_add, Finset.sum_add_distrib] at e3
     simp only [hg] at e1 e2
     rw [e1] at e2
     rw [e1, e2] at e3
@@ -247,130 +197,36 @@ theorem parallel_of_triangleSum_jump [Fintype D] [StarRing R] [IsDomain R] [Char
   have e4 : ∑ d, star (((F.c d)⁻¹ : Rˣ) * g (F.cross d)) * F.jump g d = 0 := by
     rw [← F.cross_bijective.sum_comp, ← neg_eq_zero, ← Finset.sum_neg_distrib, ← e0]
     refine Finset.sum_congr rfl fun d _ => ?_
-    have : F.jump g (F.cross d) = -(F.c d * F.jump g d) := F.jump_mem g d
-    rw [this, F.cross_cross, F.c_cross, inv_inv, star_mul]
+    rw [F.jump_cross, F.cross_cross, F.c_cross, inv_inv, star_mul]
     linear_combination star (g d) * F.jump g d * hc d
   have e5 := hpos (F.jump g) (by
     rw [← sub_zero (0 : R)]
     nth_rewrite 1 [← e0]
     rw [← e4, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun d _ => ?_
-    nth_rewrite 1 [jump_apply]
+    nth_rewrite 1 [jump]
     rw [star_sub, sub_mul])
   refine ⟨hg, fun d => ?_⟩
   have := congrFun e5 d
-  rw [Pi.zero_apply, jump_apply, sub_eq_zero] at this
+  rw [Pi.zero_apply, jump, sub_eq_zero] at this
   rw [this, Units.mul_inv_cancel_left]
 
-section Rank
-
-variable [IsDomain R] [IsPrincipalIdealRing R] [Fintype D] [DecidableEq D]
-
-/-- If `P` maps into `S` and is multiplication by `k` on `S`, then its trace is `k` times the rank
-of `S`. -/
-theorem mul_finrank_eq_sum (k : R) (P : (D → R) →ₗ[R] (D → R)) (S : Submodule R (D → R))
-    (h1 : ∀ f, P f ∈ S) (h2 : ∀ f ∈ S, P f = k • f) :
-    k * finrank R S = ∑ e, P (Pi.single e 1) e := by
-  have h := LinearMap.trace_comp_comm' (P.codRestrict S h1) S.subtype
-  have e : P.codRestrict S h1 ∘ₗ S.subtype = k • (LinearMap.id : S →ₗ[R] S) := by
-    ext f : 1
-    exact Subtype.ext (h2 f f.2)
-  rw [e, map_smul, LinearMap.trace_id, smul_eq_mul, LinearMap.subtype_comp_codRestrict] at h
-  rw [← h, LinearMap.trace_eq_matrix_trace R (Pi.basisFun R D)]
-  change ∑ e, LinearMap.toMatrix (Pi.basisFun R D) (Pi.basisFun R D) P e e = _
-  simp only [LinearMap.toMatrix_apply, Pi.basisFun_apply, Pi.basisFun_repr]
-
-theorem finrank_triangleFns [CharZero R] : 3 * finrank R F.triangleFns = Fintype.card D := by
-  have h := mul_finrank_eq_sum 3 F.triangleSum F.triangleFns F.triangleSum_mem fun f hf => by
-    ext d
-    have hf : ∀ d, f (F.rot d) = f d := hf
-    simp only [triangleSum_apply, hf, Pi.smul_apply, smul_eq_mul]
-    ring
-  simp [triangleSum_apply, F.rot_ne, F.rot_rot_ne] at h
-  exact_mod_cast h
-
-theorem finrank_sideFns [CharZero R] : 2 * finrank R F.sideFns = Fintype.card D := by
-  have h := mul_finrank_eq_sum 2 F.jump F.sideFns F.jump_mem fun f hf => by
-    ext d
-    have hf : ∀ d, f (F.cross d) = -(F.c d * f d) := hf
-    simp only [jump_apply, hf, Pi.smul_apply, smul_eq_mul]
-    linear_combination f d * (F.c d).inv_mul
-  simp [jump_apply, F.cross_ne] at h
-  exact_mod_cast h
-
-end Rank
-
-/-- Transport to the next corner at the vertex. -/
-def transport : (D → R) →ₗ[R] (D → R) :=
-  LinearMap.pi fun e => ((F.c (F.rot e))⁻¹ : Rˣ).1 • LinearMap.proj (F.around e)
-
-theorem transport_apply (f : D → R) (e : D) :
-    F.transport f e = ((F.c (F.rot e))⁻¹ : Rˣ) * f (F.around e) := rfl
-
-theorem transport_iterate (f : D → R) (e : D) (j : ℕ) : (F.transport^[j] f) e =
-    ((F.ν (F.rot (F.rot e)) * (∏ i ∈ Finset.range j, F.E (F.around^[i] e)) *
-      (F.ν (F.rot (F.rot (F.around^[j] e))))⁻¹ : Rˣ) : R) * f (F.around^[j] e) := by
-  induction j generalizing e with
-  | zero => simp
-  | succ j ih =>
-    rw [Function.iterate_succ_apply', transport_apply, ih, F.ν_around, Finset.prod_range_succ',
-      Function.iterate_succ_apply, ← mul_assoc, ← Units.val_mul]
-    simp only [Function.iterate_succ_apply, Function.iterate_zero, id]
-    congr 2
-    rw [← mul_assoc, ← mul_assoc, ← mul_assoc, inv_mul_cancel, one_mul,
-      mul_right_comm (F.ν (F.rot (F.rot e))), ← mul_assoc]
-
-theorem transport_period (f : D → R) (e : D) :
-    (F.transport^[Function.minimalPeriod F.around e] f) e = f e := by
-  rw [transport_iterate, F.vertex, Function.iterate_minimalPeriod, mul_one, mul_inv_cancel,
-    Units.val_one, one_mul]
-
-/-- The sum around the vertex with the weights `p`. -/
-noncomputable def average (p : D → R) : (D → R) →ₗ[R] (D → R) :=
-  LinearMap.pi fun e => ∑ j ∈ Finset.range (Function.minimalPeriod F.around e),
-    p (F.around^[j] e) • LinearMap.proj e ∘ₗ F.transport ^ j
-
-theorem average_apply (p f : D → R) (e : D) : F.average p f e =
-    ∑ j ∈ Finset.range (Function.minimalPeriod F.around e),
-      p (F.around^[j] e) * (F.transport^[j] f) e := by
-  simp [average, LinearMap.sum_apply, Module.End.pow_apply]
-
-/-- **The rank of the functions on the vertices**, for weights on the corners that add up to `w` at
-every vertex. -/
-theorem vertex_count [IsDomain R] [IsPrincipalIdealRing R] [Fintype D] [DecidableEq D]
-    {p : D → R} {w : R} (hp : ∀ e, ∑ j ∈ Finset.range (Function.minimalPeriod F.around e),
-      p (F.around^[j] e) = w) : w * finrank R F.vertexFns = ∑ e, p e := by
-  have hpos : ∀ e, 0 < Function.minimalPeriod F.around e := fun e =>
-    Function.minimalPeriod_pos_of_mem_periodicPts (F.around_injective.mem_periodicPts e)
-  rw [mul_finrank_eq_sum w (F.average p) F.vertexFns (fun f e => ?_) fun f hf => ?_]
-  · refine Finset.sum_congr rfl fun e _ => ?_
-    rw [average_apply, Finset.sum_eq_single 0]
-    · simp
-    · intro j hj h0
-      have : F.around^[j] e ≠ e := fun h' =>
-        Function.not_isPeriodicPt_of_pos_of_lt_minimalPeriod h0 (Finset.mem_range.1 hj) h'
-      rw [transport_iterate, Pi.single_eq_of_ne this, mul_zero, mul_zero]
-    · intro h'
-      exact absurd (Finset.mem_range.2 (hpos e)) h'
-  · have hN : Function.minimalPeriod F.around (F.around e) = Function.minimalPeriod F.around e :=
-      Function.minimalPeriod_apply (F.around_injective.mem_periodicPts e)
-    rw [← Units.inv_mul_eq_iff_eq_mul, average_apply, average_apply, hN, Finset.mul_sum]
-    have s := Finset.sum_range_succ' (fun j => p (F.around^[j] e) *
-      (F.transport^[j] f) e) (Function.minimalPeriod F.around e)
-    rw [Finset.sum_range_succ, transport_period, Function.iterate_minimalPeriod] at s
-    simp only [Function.iterate_zero, id] at s
-    rw [add_right_cancel s]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Function.iterate_succ_apply' F.transport, transport_apply,
-      Function.iterate_succ_apply F.around]
-    ring
-  · have hf : ∀ e, f (F.around e) = F.c (F.rot e) * f e := hf
-    have t : F.transport f = f := by
-      ext e
-      rw [transport_apply, hf, Units.inv_mul_cancel_left]
-    ext e
-    simp only [average_apply, Function.iterate_fixed t]
-    rw [← Finset.sum_mul, hp, Pi.smul_apply, smul_eq_mul]
+/-- The changes of coordinates around a vertex multiply to `1`. -/
+theorem prod_c (e : D) :
+    ∏ j ∈ Finset.range (Function.minimalPeriod F.around e), F.c (F.rot (F.around^[j] e)) = 1 := by
+  have k : ∀ N, F.ν (F.rot (F.rot (F.around^[N] e))) =
+      (∏ j ∈ Finset.range N, F.c (F.rot (F.around^[j] e))) *
+        (F.ν (F.rot (F.rot e)) * ∏ j ∈ Finset.range N, F.E (F.around^[j] e)) := by
+    intro N
+    induction N with
+    | zero => simp
+    | succ N ih =>
+      rw [Function.iterate_succ_apply', F.ν_around, ih, Finset.prod_range_succ,
+        Finset.prod_range_succ]
+      ac_rfl
+  have := k (Function.minimalPeriod F.around e)
+  rw [Function.iterate_minimalPeriod, F.vertex, mul_one] at this
+  exact mul_eq_right.1 this.symm
 
 theorem ν_move (b : Bool) (d : D) : F.ν (F.move b d) * F.E (F.exit (!b) d) ^ sgn b =
     F.c (F.exit b d) * F.ν d := by
@@ -409,7 +265,7 @@ theorem Parallel.along {g : D → R} (hg : F.Parallel g) (d : D) (b : ℕ → Bo
 
 /-- **The rotational holonomy of a closed normal curve is trivial**, if there is a parallel vector
 field that is not `0` on the part of the surface that the curve can reach. -/
-theorem rotation_trivial [IsDomain R] {g : D → R} (hg : F.Parallel g) {d : D} (hd : g d ≠ 0)
+theorem rotation_trivial [NoZeroDivisors R] {g : D → R} (hg : F.Parallel g) {d : D} (hd : g d ≠ 0)
     {b : ℕ → Bool} {N : ℕ} (hc : walk F.move d b N = d) :
     ∏ j ∈ Finset.range N, F.E (F.exit (!b j) (walk F.move d b j)) ^ sgn (b j) = 1 := by
   have k := hg.along d b N

@@ -17,9 +17,8 @@ namespace QOU.HyperbolicVolume.Angled.FlatLink
 
 open QOU.Core.AngledGluing
 
-variable {D : Type*} (F : FlatLink D)
-
-theorem no_development [Finite D] [Nonempty D] (f : D → ℂ)
+/-- **No development of a flat surface has a fixed centre.** -/
+theorem no_development {D : Type*} (F : FlatLink D) [Finite D] [Nonempty D] (f : D → ℂ)
     (h1 : ∀ e, f (F.around e) = F.c (F.rot e) * f e)
     (h2 : ∀ d, f (F.rot (F.rot d)) - f (F.rot d) = F.r d * F.ν d) : False := by
   have cn : ∀ d, ‖(F.c d : ℂ)‖ = 1 := fun d => by simp [LinkFrame.c, F.ν_norm]

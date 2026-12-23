@@ -42,7 +42,8 @@ theorem walk_properStep (h : G.WellFormed) (d : ProperSide n) (b : ℕ → Bool)
   | succ j ih => rw [walk, walk, ← ih, properStep]
 
 /-- **The triangles can be scaled to fit together.** -/
-theorem exists_scaling [LinearOrder R] [IsStrictOrderedRing R] (h : G.WellFormed) (L : Fin n × Fin 3 → R)
+theorem exists_scaling [LinearOrder R] [IsStrictOrderedRing R] (h : G.WellFormed)
+    (L : Fin n × Fin 3 → R)
     (h0 : ∀ d : Side n, d.2.1 ≠ d.2.2 → ∀ (b : ℕ → Bool) (N : ℕ), walk (step G) d b N = d →
       ∑ j ∈ Finset.range N, (L (sideKey (exitSide (b j) (walk (step G) d b j))) -
         L (sideKey (walk (step G) d b j))) = 0) :

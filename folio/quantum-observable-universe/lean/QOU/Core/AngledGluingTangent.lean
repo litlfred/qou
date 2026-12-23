@@ -147,7 +147,8 @@ theorem next_mem_cycleFlags (h : G.WellFormed) {φ ψ : Flag n} :
     have hp := minimalPeriod_pos h φ
     refine ⟨m + (Function.minimalPeriod G.next φ - 1), G.next_injective h ?_⟩
     rw [← Function.iterate_succ_apply' G.next, ← e,
-      show (m + (Function.minimalPeriod G.next φ - 1)).succ = m + Function.minimalPeriod G.next φ by omega, Function.iterate_add_apply,
+      show (m + (Function.minimalPeriod G.next φ - 1)).succ = m + Function.minimalPeriod G.next φ by omega,
+      Function.iterate_add_apply,
       Function.iterate_minimalPeriod]
   · rintro ⟨m, e⟩
     exact ⟨m + 1, by rw [Function.iterate_succ_apply', e]⟩

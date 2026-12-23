@@ -559,6 +559,7 @@ import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
 import MathlibExt.JetProlongationTheorem
+import MathlibExt.LinearAlgebra.TwistedInvariants
 import MathlibExt.LaurentReciprocalQuadratic
 import MathlibExt.ShiftRecurrence
 import MathlibExt.EulerCharExactSequence
@@ -9210,6 +9211,8 @@ import QOU.Transcendental.HyperbolicVolume.Angled.NoDevelopment
 import QOU.Transcendental.HyperbolicVolume.Angled.Rotation
 import QOU.Transcendental.HyperbolicVolume.Angled.Statement
 import QOU.Transcendental.HyperbolicVolume.Angled.VolumeMaximization
+import QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves
+import QOU.Transcendental.HyperbolicVolume.Angled.VertexBracket
 import QOU.Transcendental.HyperbolicVolume.Angled.LogShape
 import QOU.Transcendental.HyperbolicVolume.Angled.VertexCount
 import QOU.Transcendental.HyperbolicVolume.Angled.SinAngle

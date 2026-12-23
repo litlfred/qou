@@ -52,7 +52,8 @@ theorem cycleFlags_eq (h : G.WellFormed) {φ ψ : Flag n} (hψ : ψ ∈ cycleFla
   exact Finset.Subset.antisymm (key hψ) (key (mem_cycleFlags_comm h hψ))
 
 /-- A function of the edges of the glued space is orthogonal to the tangent directions. -/
-theorem sum_mul_edgeKey_eq_zero [CharZero R] [NoZeroDivisors R] (h : G.WellFormed) {w : Fin n × Fin 3 → R}
+theorem sum_mul_edgeKey_eq_zero [CharZero R] [NoZeroDivisors R] (h : G.WellFormed)
+    {w : Fin n × Fin 3 → R}
     (hw : IsTangent G w) {y : Flag n → R} (hy : ∀ φ, y (G.next φ) = y φ)
     (hd : ∀ i k, y (i, k, k) = 0) : ∑ φ, y φ * w (edgeKey φ) = 0 := by
   have hy' : ∀ {φ ψ}, ψ ∈ cycleFlags G φ → y ψ = y φ := by
@@ -135,7 +136,8 @@ theorem penner_next (h : G.WellFormed) (hm : ∀ d, m (rot d) = m d)
     · exact hc (i, v, k) fun e => e' (.inl e)
 
 /-- **`L` is orthogonal to the tangent directions.** -/
-theorem sum_mul_eq_zero [CharZero R] [NoZeroDivisors R] (h : G.WellFormed) (hm : ∀ d, m (rot d) = m d)
+theorem sum_mul_eq_zero [CharZero R] [NoZeroDivisors R] (h : G.WellFormed)
+    (hm : ∀ d, m (rot d) = m d)
     (hc : ∀ d : Side n, d.2.1 ≠ d.2.2 →
       m (cross G d) + L (sideKey (cross G d)) = m d + L (sideKey d))
     {w : Fin n × Fin 3 → R} (hw : IsTangent G w) : ∑ x, w x * L x = 0 := by
