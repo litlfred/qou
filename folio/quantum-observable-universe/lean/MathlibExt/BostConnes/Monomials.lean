@@ -58,7 +58,6 @@ def mon {H : Type*} [Ring H] [StarRing H] {G : Type*} (μ : ℕ → H) (e : G �
 /-- **The relations of Prop. 18 over a commutative ring `R`**, with scalars `c n ∈ R`. -/
 structure RingRelations (R : Type*) [CommRing R] (H : Type*) [Ring H] [StarRing H] [Algebra R H]
     (G : Type*) [AddCommGroup G] (c : ℕ → R) (μ : ℕ → H) (e : G → H) : Prop where
-  one : μ 1 = 1
   isometry : ∀ n, 0 < n → star (μ n) * μ n = (n * c n) • (1 : H)
   mul : ∀ n m, 0 < n → 0 < m → μ (n * m) = μ n * μ m
   commute_coprime : ∀ n m, 0 < n → 0 < m → Nat.Coprime n m → μ n * star (μ m) = star (μ m) * μ n
@@ -77,7 +76,6 @@ variable {R : Type*} [CommRing R] {H : Type*} [Ring H] [StarRing H] [Algebra R H
 /-- Only the scalars `c n` with `n ≥ 1` matter. -/
 theorem congr {c' : ℕ → R} (h : RingRelations R H G c μ e) (hc : ∀ n, 0 < n → c n = c' n) :
     RingRelations R H G c' μ e where
-  one := h.one
   isometry n hn := by rw [h.isometry n hn, hc n hn]
   mul := h.mul
   commute_coprime := h.commute_coprime
@@ -128,14 +126,24 @@ theorem mon_reduce (h : RingRelations R H G c μ e) {k a b : ℕ} (hk : 0 < k)
     smul_mul_assoc, Finset.mul_sum, Finset.sum_mul]
   rfl
 
-theorem mon_one_one_zero (h : RingRelations R H G c μ e) : mon μ e 1 1 0 = 1 := by
-  rw [mon, h.one, h.e_zero, star_one, one_mul, one_mul]
+/-- The relations give `μ 1 = 1` if `c 1 = 1`. -/
+theorem one (h : RingRelations R H G c μ e) (hc : c 1 = 1) : μ 1 = 1 := by
+  have h1 : star (μ 1) * μ 1 = 1 := by
+    rw [h.isometry 1 one_pos, hc, Nat.cast_one, one_mul, one_smul]
+  have h2 := h.mul 1 1 one_pos one_pos
+  rw [one_mul] at h2
+  calc μ 1 = star (μ 1) * μ 1 * μ 1 := by rw [h1, one_mul]
+    _ = star (μ 1) * μ 1 := by rw [mul_assoc, ← h2]
+    _ = 1 := h1
 
-theorem mon_left (h : RingRelations R H G c μ e) (n : ℕ) : mon μ e n 1 0 = μ n := by
-  rw [mon, h.one, h.e_zero, star_one, mul_one, mul_one]
+theorem mon_one_one_zero (h : RingRelations R H G c μ e) (hc : c 1 = 1) : mon μ e 1 1 0 = 1 := by
+  rw [mon, h.one hc, h.e_zero, star_one, one_mul, one_mul]
 
-theorem mon_mid (h : RingRelations R H G c μ e) (γ : G) : mon μ e 1 1 γ = e γ := by
-  rw [mon, h.one, star_one, mul_one, one_mul]
+theorem mon_left (h : RingRelations R H G c μ e) (hc : c 1 = 1) (n : ℕ) : mon μ e n 1 0 = μ n := by
+  rw [mon, h.one hc, h.e_zero, star_one, mul_one, mul_one]
+
+theorem mon_mid (h : RingRelations R H G c μ e) (hc : c 1 = 1) (γ : G) : mon μ e 1 1 γ = e γ := by
+  rw [mon, h.one hc, star_one, mul_one, one_mul]
 
 end RingRelations
 
@@ -147,9 +155,9 @@ def redMon {H : Type*} [Ring H] [StarRing H] (μ : ℕ → H) (e : QmodZ → H) 
   mon μ e i.1.1.1 i.1.1.2 i.2
 
 /-- **A basis of reduced monomials gives the presentation**, over every commutative ring `R` and for
-every choice of the scalars. The involutions are `R`-linear. -/
+every choice of the scalars with `c 1 = 1`. The involutions are `R`-linear. -/
 theorem RingRelations.universal_of_basis {R : Type*} [CommRing R] {H : Type*} [Ring H] [StarRing H]
-    [Algebra R H] (hsm : ∀ (r : R) (x : H), star (r • x) = r • star x) {c : ℕ → R} {μ : ℕ → H}
+    [Algebra R H] (hsm : ∀ (r : R) (x : H), star (r • x) = r • star x) {c : ℕ → R} (hc : c 1 = 1) {μ : ℕ → H}
     {e : QmodZ → H} (h : RingRelations R H QmodZ c μ e) (hli : LinearIndependent R (redMon μ e))
     (hspan : ⊤ ≤ Submodule.span R (Set.range (redMon μ e)))
     {B : Type*} [Ring B] [StarRing B] [Algebra R B] (hsm' : ∀ (r : R) (x : B), star (r • x) = r • star x)
@@ -169,7 +177,7 @@ theorem RingRelations.universal_of_basis {R : Type*} [CommRing R] {H : Type*} [R
       h'.mon_reduce hk ha' hd' γ (finite_division k hk γ), map_smul, map_sum]
     exact congrArg _ (Finset.sum_congr rfl fun δ _ => hred (⟨(a', d'), ha', hd', hco⟩, δ))
   have hone : f 1 = 1 := by
-    rw [← h.mon_one_one_zero, hmon 1 1 one_pos one_pos, h'.mon_one_one_zero]
+    rw [← h.mon_one_one_zero hc, hmon 1 1 one_pos one_pos, h'.mon_one_one_zero hc]
   have hmulmon : ∀ i j, f (redMon μ e i * redMon μ e j) =
       f (redMon μ e i) * f (redMon μ e j) := by
     rintro ⟨⟨⟨a, d⟩, ha, hd, -⟩, γ⟩ ⟨⟨⟨p, q⟩, hp, hq, -⟩, δ⟩
@@ -203,9 +211,9 @@ theorem RingRelations.universal_of_basis {R : Type*} [CommRing R] {H : Type*} [R
     { AlgHom.ofLinearMap f hone hmul with map_star' := hstar }
   refine ⟨F, ⟨fun n hn => ?_, fun γ => ?_⟩, ?_⟩
   · change f (μ n) = μ' n
-    rw [← h.mon_left n, hmon n 1 hn one_pos, h'.mon_left]
+    rw [← h.mon_left hc n, hmon n 1 hn one_pos, h'.mon_left hc]
   · change f (e γ) = e' γ
-    rw [← h.mon_mid γ, hmon 1 1 one_pos one_pos, h'.mon_mid]
+    rw [← h.mon_mid hc γ, hmon 1 1 one_pos one_pos, h'.mon_mid hc]
   · rintro F' ⟨hF1, hF2⟩
     have : (F' : H →ₐ[R] B).toLinearMap = f := LinearMap.ext_on_range hs fun i => by
       rw [hred]
@@ -224,17 +232,8 @@ variable {H : Type*} [Ring H] [StarRing H] [Algebra ℚ H] {G : Type*} [AddCommG
 theorem cast_mul_inv_cast {n : ℕ} (hn : 0 < n) : (n : ℚ) * (n : ℚ)⁻¹ = 1 :=
   mul_inv_cancel₀ (Nat.cast_ne_zero.2 hn.ne')
 
-theorem HeckeRelations.mu_one (h : HeckeRelations H G μ e) : μ 1 = 1 := by
-  have h1 := h.isometry 1 one_pos
-  have h2 := h.mul 1 1 one_pos one_pos
-  rw [one_mul] at h2
-  calc μ 1 = star (μ 1) * μ 1 * μ 1 := by rw [h1, one_mul]
-    _ = star (μ 1) * μ 1 := by rw [mul_assoc, ← h2]
-    _ = 1 := h1
-
 theorem HeckeRelations.toRing (h : HeckeRelations H G μ e) :
     RingRelations ℚ H G (fun n => (n : ℚ)⁻¹) μ e where
-  one := h.mu_one
   isometry n hn := by rw [cast_mul_inv_cast hn, one_smul, h.isometry n hn]
   mul := h.mul
   commute_coprime := h.commute_coprime
@@ -243,6 +242,8 @@ theorem HeckeRelations.toRing (h : HeckeRelations H G μ e) :
   e_star := h.e_star
   e_mu := h.e_mu
   average := h.average
+
+theorem HeckeRelations.mu_one (h : HeckeRelations H G μ e) : μ 1 = 1 := h.toRing.one (by norm_num)
 
 theorem RingRelations.toHecke (h : RingRelations ℚ H G (fun n => (n : ℚ)⁻¹) μ e) :
     HeckeRelations H G μ e where
@@ -279,7 +280,7 @@ theorem bostConnesProp18_of_basis {H : Type} [Ring H] [StarRing H] [Algebra ℚ 
     {μ : ℕ → H} {e : QmodZ → H} (h : HeckeRelations H QmodZ μ e)
     (hli : LinearIndependent ℚ (redMon μ e))
     (hspan : ⊤ ≤ Submodule.span ℚ (Set.range (redMon μ e))) : BostConnesProp18 H μ e :=
-  ⟨h, fun _ _ _ _ _ _ _ h' => h.toRing.universal_of_basis (fun r x => star_smul r x) hli hspan
+  ⟨h, fun _ _ _ _ _ _ _ h' => h.toRing.universal_of_basis (fun r x => star_smul r x) (by norm_num) hli hspan
     (fun r x => star_smul r x) h'.toRing⟩
 
 end BostConnes

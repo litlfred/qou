@@ -9,9 +9,9 @@ import Mathlib.Algebra.Algebra.Opposite
 # The Hecke algebra of `(P_ℚ⁺, P_ℤ⁺)` over a commutative ring
 
 Let `R` be a commutative ring and `χ : ℚ₊ → Rˣ` a homomorphism, and put `c n = χ(n)⁻¹`. `HeckeR χ` is the
-algebra of the `P_ℚ⁺`-equivariant operators on `R[P_ℚ⁺/P_ℤ⁺]` with finite rows and columns, multiplied in the
-order that agrees with the convolution of functions on `P_ℚ⁺`: `S * T` applies `S` first. The involution is
-the adjoint for the weight `χ(α)⁻¹`. The algebra depends on `R` alone, and the involution on `χ`.
+algebra of the `P_ℚ⁺`-equivariant operators on `R[P_ℚ⁺/P_ℤ⁺]` with finite rows and columns, multiplied in
+the order that agrees with the convolution of functions on `P_ℚ⁺`: `S * T` applies `S` first. The involution is
+the adjoint for the weight `χ(α)⁻¹`.
 
 The generators are, on the point masses of `ℚ/ℤ × ℚ₊`,
 
@@ -67,6 +67,10 @@ theorem isWeight : IsWeight AffineQ (wt χ) fun g => (((χ g.a)⁻¹ : Rˣ) : R)
 def cc (n : ℕ) : R := if hn : 0 < n then (((χ (posNat n hn))⁻¹ : Rˣ) : R) else 1
 
 theorem cc_of_pos {n : ℕ} (hn : 0 < n) : cc χ n = (((χ (posNat n hn))⁻¹ : Rˣ) : R) := dif_pos hn
+
+theorem cc_natOne : cc χ 1 = 1 := by
+  have h : posNat 1 one_pos = 1 := Subtype.ext Nat.cast_one
+  rw [cc_of_pos χ one_pos, h, map_one, inv_one, Units.val_one]
 
 theorem isUnit_cc {n : ℕ} (hn : 0 < n) : IsUnit (cc χ n) := by
   rw [cc_of_pos χ hn]; exact Units.isUnit _
@@ -253,9 +257,6 @@ theorem row_one : row (1 : HeckeR χ) = single base 1 := rfl
 
 /-- **The generators satisfy the relations**, with `c n = χ(n)⁻¹`. -/
 theorem relations : RingRelations R (HeckeR χ) QmodZ (cc χ) (mu χ) (ee χ) where
-  one := row_injective <| by
-    rw [row_mu one_pos, row_one]
-    exact congrArg (single · 1) (Prod.ext rfl (Subtype.ext Nat.cast_one))
   isometry n hn := row_injective <| by
     rw [row_mul, row_apply, base, divs_base hn, map_smul, map_sum, map_smul, row_one]
     have : ∀ δ ∈ divs n hn 0, act (mu χ n)
@@ -485,7 +486,7 @@ theorem presentation {B : Type*} [Ring B] [StarRing B] [Algebra R B]
     (h : RingRelations R B QmodZ (cc χ) μ e) :
     ∃! f : HeckeR χ →⋆ₐ[R] B, (∀ n, 0 < n → f (mu χ n) = μ n) ∧ ∀ γ, f (ee χ γ) = e γ :=
   RingRelations.universal_of_basis (H := HeckeR χ) (c := cc χ) (μ := mu χ) (e := ee χ) (star_smul' χ)
-    relations linearIndependent_redMon span_redMon hsm h
+    (cc_natOne χ) relations linearIndependent_redMon span_redMon hsm h
 
 theorem cc_one (n : ℕ) : cc (1 : PosQ →* Rˣ) n = 1 := by
   rw [cc]; split_ifs
