@@ -6728,6 +6728,7 @@ import QOU.Transcendental.Nuclear.WindingGFTransform.PairedWindowSumUnitSheetImZ
 import QOU.Transcendental.Nuclear.WindingGFTransform.Reindexed
 import QOU.Transcendental.Nuclear.WindingGFTransform.SummableSqDominatedNat
 import QOU.Transcendental.Nuclear.WindingGFTransform.SummableWindingOfSqDominated
+import QOU.Transcendental.Nuclear.CosResummationNoGo
 import QOU.Transcendental.Observations.BraneTowerResolvent
 import QOU.Transcendental.Observations.BraneTowerResolvent.PlusTowerNotSummable
 import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal
