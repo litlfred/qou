@@ -16,11 +16,11 @@ import { proposition } from "../../schema/builders";
  *      • if w doesn't use σ_{n-2} (the highest generator of H_n),
  *        truncate to S_{n-1} and recurse with smaller ambient
  *        algebra.
- *      • otherwise, find a rightmost occurrence of σ_{n-2} in a
- *        canonical reduced word, cyclically rotate, drop σ_{n-2}
- *        via the Markov axiom (gaining a factor of z), and reduce
- *        the rotated remainder back into the H_n basis. Each strip
- *        decreases ℓ(w) by exactly 1, so termination is guaranteed.
+ *      • otherwise, take the reduced word in which σ_{n-2} occurs
+ *        exactly once, cyclically rotate, drop σ_{n-2} via the
+ *        Markov axiom (gaining a factor of z), and expand the rotated
+ *        remainder in the basis of H_{n-1}. Each call lowers the
+ *        ambient n, so termination is guaranteed.
  *   3. Sum c_w · tr_M(T_w) over the basis expansion.
  *
  * Memoisation on `(perm, n)` makes repeated atom evaluations
@@ -36,6 +36,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:markov-trace-recursive-reducer",
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "lean.ref now points to markov_trace_recursive_reducer, which states the whole proposition over any commutative ring: the evaluator trWord satisfies every axiom, it is the only function of positive words that does, and both product laws. The algorithm in the statement now names the reduced word it uses: the Markov axiom strips the top letter only when that letter occurs once, which the word s_k ... s_{n-1} u with u in S_{n-1} guarantees (σ₂σ₁σ₂ shows that an arbitrary reduced word does not). The script already used this word.",
+    },
     {
       kind: "note",
       date: "2026-12-07",
@@ -75,7 +80,7 @@ export default proposition({
     requires: ["sympy"],
   },
   lean: {
-    ref: "qou:QOU.BraidKnot.markovTrace_disjointProduct",
+    ref: "qou:QOU.BraidKnot.markov_trace_recursive_reducer",
     validation: "not_checked",
   },
   tags: [

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1844",
-      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1844",
+      "ref": "docs/coordination/owner-rulings.md#L1878",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1878",
       "quote": "Add all three, merge when green"
     },
     {
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:ledger-keeper",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1844"
+      "note": "from owner-rulings.md line 1878"
     }
   ],
   "summary": "Add the three proofs on helicity and linking to the paper, with their 33 analytic Lean files as an exception",
   "createdAt": "2026-12-23",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1844",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1878",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/confinement-sdp",
-    "path": "folio/quantum-observable-universe/mass-theory/confinement-sdp"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-sdp",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-sdp"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

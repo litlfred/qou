@@ -59,6 +59,40 @@
         "reviewed_at": "2026-12-10T19:04:47.345Z",
         "reviewed_sha": "73dc78b893424ec92e7d94c411735d0a09072c3a",
         "notes": "Independent review (reviewer did not author). Statement md unchanged; the proof now cites prop:convention-d-kills-antisymmetriser plus Wenzl's formula (wenzl1988) for y_lambda = 0 at three or more rows, which is the right source for general n (convention-d alone is n = 3). hecke_radical_is_tl_kernel (CharZero field, q != 0 not a root of unity): pi(sigma_i) = e_i - q^-1 (equivalently pi(q sigma_i + 1) = q e_i), y in ker pi iff theta y in rad with theta involutive (ker pi = theta(rad)), H_n/rad = TL_{n+1}(q + q^-1) with sigma_i + rad -> q - e_i, and the n = 2 failure of ker pi in rad: matches the statement item by item. Not compiled (Lean unchanged by this PR); read carefully."
+      },
+      {
+        "field_hash": {
+          "md": "db75d0d105f1",
+          "ts": "08baf7a45760"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over a field of characteristic zero, q not a root of unity, ker pi = theta(rad), the quotient is Temperley-Lieb with sigma_i to q - e_i, and the untwisted inclusion fails for n = 2. Lean: hecke_radical_is_tl_kernel: the same over a commutative ring with generic units and block separation; both hypotheses follow for such a field (contentPowSum_separates), and hecke_radical_is_tl_kernel_field states that case. Clause by clause the same.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:28:31.000Z",
+        "reviewed_sha": "07b525547cc8dd54f85cfa05e906be5aeac1a149",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "db75d0d105f1",
+          "ts": "08baf7a45760"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over a field of characteristic zero, q not a root of unity, ker pi = theta(rad), the quotient is Temperley-Lieb with sigma_i to q - e_i, and the untwisted inclusion fails for n = 2. Lean: hecke_radical_is_tl_kernel: the same over a commutative ring with generic units and block separation; both hypotheses follow for such a field (contentPowSum_separates), and hecke_radical_is_tl_kernel_field states that case. Clause by clause the same.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:28:31.000Z",
+        "reviewed_sha": "07b525547cc8dd54f85cfa05e906be5aeac1a149",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

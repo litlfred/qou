@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T17:57:03.747501+00:00",
-  "commitSha": "d98abc29dfb340e3ae8153cd84edb17ce10c9ab0",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:47:18.691717+00:00",
+  "commitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
   "assertions": [
     {
       "name": "woronowicz_little_q_jacobi_orthogonality_and_kls_norms_85dps",
@@ -26,7 +26,7 @@
       "expected": "PASS",
       "passed": true,
       "tolerance": "0",
-      "source": "f_qhankel(l=0,1,2) = (0.520010563, 0.506646363, 0.496292228), matching PR #9665 l=0 to 9.039e-52 with lattice orthogonality < 1e-40."
+      "source": "f_qhankel(l=0,1,2) = (0.520010563, 0.506646363, 0.496292228), matching PR #9665 l=0 to 9.162e-65 with lattice orthogonality < 1e-40."
     },
     {
       "name": "n3_jacobi_anger_wenzl_tower_and_zero_parameter_q_kernels_evaluated",
@@ -38,27 +38,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 51,
+  "durationMs": 80,
   "computation": "qclt-qbessel-little-qjacobi-contraction-probe",
   "scriptFile": "qclt_qbessel_little_qjacobi_contraction_probe.py",
-  "scriptHash": "df21065b43ad",
-  "scriptCommitSha": "d98abc29dfb340e3ae8153cd84edb17ce10c9ab0",
+  "scriptHash": "7e960b3ba24a",
+  "scriptCommitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -118,7 +115,7 @@
     },
     "check_3_multishell_qhankel_and_benchmark_nuclides": {
       "f_qhankel_l0_s_shell": "0.520010562994850862465840107226616923677672899831772083284295",
-      "f_qhankel_l0_diff_vs_pr9665": "9.03944199148647220284924285848741464611629275889503630219927e-52",
+      "f_qhankel_l0_diff_vs_pr9665": "9.16187914713808306256429903135052206751382785690653491415166e-65",
       "f_qhankel_l1_p_shell": "0.506646362947379846443287170656723110933736436518001079676844",
       "f_qhankel_l2_d_shell": "0.496292228205121001395539525876854501355717112532697261849307",
       "l0_orth_shift1": "1.30006031027218525684133150146096659492456539077626415694857e-64",

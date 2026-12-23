@@ -38,7 +38,7 @@ from functools import lru_cache
 import sys
 import mpmath as mp
 
-mp.mp.dps = 30
+_WORK_DPS = 30
 
 
 def partitions(n):
@@ -110,6 +110,11 @@ def mpf(x):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 30
     print("# M_1>0 via the Cauchy-Schwarz margin-rich sufficient condition")
     print("# (CS)  sig(SumD2)/sig(Sum|c|) < rho(Sum|c|,omega3)  =>  M_1 = P - N > 0")

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra",
-    "path": "folio/quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra"
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-atom-braid-exterior-algebra",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-atom-braid-exterior-algebra"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

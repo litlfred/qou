@@ -113,4 +113,35 @@ theorem fullTwist_mul_antisym (H : HeckeH3Rel (q - qi) a b) (hq : q * qi = 1) :
 
 end H3
 
+/-- **The confinement constraints as twist–trace inequalities (`prop:twist-block-constraints`).**
+The four items of the statement, in order: a polynomial in the twist is the sum of its values on
+the blocks, and `P_l(T) = V_l e_l`; the trace of `P_l(T) w`; the sign equivalences over an ordered
+ring; the full twist on the `q`-antisymmetriser of `H_3(q)`. -/
+theorem twist_block_constraints :
+    (∀ (T : A) (e : ι → A) (c : ι → R), (∀ i, T * e i = c i • e i) → ∑ i, e i = 1 →
+      (∀ p : R[X], aeval T p = ∑ i, p.eval (c i) • e i) ∧
+      (∀ l, aeval T (interp c l) = (∏ μ ∈ univ.erase l, (c l - c μ)) • e l) ∧
+      ∀ (y : ι → R) (τ : ι → A →+ R), (∀ i, e i * e i = e i) →
+        (∀ i j, i ≠ j → e i * e j = 0) → (∀ i (r : R) (u : A), τ i (r • u) = r * τ i u) →
+        ∀ l w, trace y τ e (aeval T (interp c l) * w) =
+          (∏ μ ∈ univ.erase l, (c l - c μ)) * y l * τ l (e l * w)) ∧
+    (∀ {S B : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] [Ring B] [Algebra S B]
+      (T : B) (e : ι → B) (c : ι → S) (y : ι → S) (τ : ι → B →+ S),
+      (∀ i, T * e i = c i • e i) → ∑ i, e i = 1 → (∀ i, e i * e i = e i) →
+        (∀ i j, i ≠ j → e i * e j = 0) → (∀ i (r : S) (u : B), τ i (r • u) = r * τ i u) →
+        ∀ l w,
+          (0 < (∏ μ ∈ univ.erase l, (c l - c μ)) * y l →
+            (0 ≤ τ l (e l * w) ↔ 0 ≤ trace y τ e (aeval T (interp c l) * w))) ∧
+          ((∏ μ ∈ univ.erase l, (c l - c μ)) * y l < 0 →
+            (0 ≤ τ l (e l * w) ↔ trace y τ e (aeval T (interp c l) * w) ≤ 0))) ∧
+    (∀ {q qi : R} {a b : A}, QOU.Mass.BorromeanPhotonFactorisation.HeckeH3Rel (q - qi) a b →
+      q * qi = 1 → (a * b) * (a * b) * (a * b) * QOU.PhotonInaudibleTL.antisym qi a b
+        = qi ^ 6 • QOU.PhotonInaudibleTL.antisym qi a b) := by
+  refine ⟨fun T e c hT hsum => ⟨twist_projector T e c hT hsum, interp_twist T e c hT hsum,
+    fun y τ hidem horth hsmul l w => twist_trace_constraint T y τ e c hT hsum hidem horth hsmul l w⟩,
+    fun T e c y τ hT hsum hidem horth hsmul l w => ?_, fun H hq => fullTwist_mul_antisym H hq⟩
+  rw [twist_trace_constraint T y τ e c hT hsum hidem horth hsmul l w]
+  exact ⟨fun hk => (constraint_iff_twist_trace _ _ hk).symm,
+    fun hk => (constraint_iff_twist_trace_neg _ _ hk).symm⟩
+
 end QOU.TwistBlockConstraints
