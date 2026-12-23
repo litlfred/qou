@@ -1,5 +1,5 @@
-import BraidKnotOctonion.QuantumSl2FiniteDimBraiding
 import BraidKnotOctonion.QuantumSl2PBW
+import BraidKnotOctonion.QuantumSl2UniversalR
 
 /-!
 # `U_q(sl₂)` and its tensor powers lie in the completions of the universal R-matrix
@@ -283,19 +283,7 @@ theorem heckeR_channels :
 
 end Fundamental
 
-/-! ### The block theorem -/
-
-section Block
-
-universe w
-
-variable {𝕜 : Type w} [Field 𝕜] {s si : 𝕜}
-
-/-- Over a field, `s` not a root of unity gives the hypothesis of the embedding theorems. -/
-lemma Generic.genericOn (hs : Generic s) (hsi : s * si = 1) : GenericOn (sqUnit hsi) 𝕜 :=
-  fun k hk => smul_right_injective 𝕜 (sub_ne_zero.mpr (by
-    change (s ^ 2) ^ k ≠ 1
-    rw [← pow_mul]; exact hs _ (by omega)))
+/-! ### The first axiom on `U` -/
 
 /-- **The first axiom on `U_q(sl₂)`**: `R Δ(x) = Δ^op(x) R` in the completed tensor square. -/
 theorem universalR_comul_toHat1 {R : Type u} [CommRing R] {s si : R} (hsi : s * si = 1) {c : R}
@@ -305,46 +293,6 @@ theorem universalR_comul_toHat1 {R : Type u} [CommRing R] {s si : R} (hsi : s * 
       flipHat (toHat2 hsi hc (comul (sqUnit hsi) c x)) * universalR hsi := by
   rw [← comulHat_toHat1]
   exact universalR_comul (isUnit_iff_exists_inv'.mpr ⟨c, hc⟩) hfact _
-
-/-- **The R-matrix braiding of `U_q(sl₂)`.** Let `q = s²` in a field of characteristic other than
-`2`, `s` not a root of unity, `U = U_q(sl₂)`.
-1. `U`, `U ⊗ U` and `(U ⊗ U) ⊗ U` embed in `Hat1`, `Hat2` and `Hat3`, and the embeddings carry `Δ`
-   to `Δ`: `Hat2` is a completion of `U ⊗ U`.
-2. The universal R-matrix `R ∈ Hat2` is invertible, satisfies the three quasitriangularity axioms
-   and `R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂`.
-3. On every finite-dimensional type-1 module `M`, `σ_i ↦ Ř = P R` represents the braid group on
-   `n + 2` strands on `M^{⊗(n+2)}`.
-4. On `V_2 ⊗ V_2` the normalised braiding `T = s Ř` satisfies `T² = (q − q⁻¹) T + 1`, with
-   eigenvalues `q` and `−q⁻¹`. -/
-theorem uq_rMatrix_braiding_structure (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (hsi : s * si = 1)
-    {c : 𝕜} (hc : c * (s ^ 2 - si ^ 2) = 1) :
-    (Function.Injective (toHat1 hsi hc) ∧ Function.Injective (toHat2 hsi hc) ∧
-      Function.Injective (toHat3 hsi hc) ∧
-      ∀ x, comulHat (toHat1 hsi hc x) = toHat2 hsi hc (comul (sqUnit hsi) c x)) ∧
-    (IsUnit (universalR hsi) ∧
-      (∀ x, universalR hsi * comulHat x = flipHat (comulHat x) * universalR hsi) ∧
-      comulLeft (universalR hsi) = leg13 (universalR hsi) * leg23 (universalR hsi) ∧
-      comulRight (universalR hsi) = leg13 (universalR hsi) * leg12 (universalR hsi) ∧
-      leg12 (universalR hsi) * leg13 (universalR hsi) * leg23 (universalR hsi) =
-        leg23 (universalR hsi) * leg13 (universalR hsi) * leg12 (universalR hsi)) ∧
-    (∀ (M : Type w) [AddCommGroup M] [Module 𝕜 M] [FiniteDimensional 𝕜 M]
-      (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 M)), IsTypeOne ρ →
-      ∃ (ρ' : WtRep hsi (Module.End 𝕜 M)) (k : ℕ), ρ'.toRepIn = ρ ∧
-        rmat ρ' ρ' k = (universalR hsi).1 (⟨Module.End 𝕜 M, ρ'⟩, ⟨Module.End 𝕜 M, ρ'⟩) ∧
-        ∀ n, ∃ β : QOU.MathlibExt.Braid.BraidGroup (n + 1) →*
-            (Module.End 𝕜 (HeckeTemperleyLieb.YangBaxterBraidAction.TPow 𝕜 M (n + 2)))ˣ,
-          ∀ i : Fin (n + 1), ((β (QOU.MathlibExt.Braid.σ i) : (Module.End 𝕜 _)ˣ) : Module.End 𝕜 _) =
-            HeckeTemperleyLieb.YangBaxterBraidAction.strand (rCheckWt ρ' ρ' k) n i) ∧
-    (heckeR hsi ∘ₗ heckeR hsi = (s ^ 2 - si ^ 2) • heckeR hsi + LinearMap.id ∧
-      heckeR hsi (vb 1 0 ⊗ₜ vb 1 0) = s ^ 2 • (vb 1 0 ⊗ₜ[𝕜] vb 1 0) ∧
-      heckeR hsi (vb 1 0 ⊗ₜ vb 1 1 - si ^ 2 • (vb 1 1 ⊗ₜ vb 1 0)) =
-        (-si ^ 2) • (vb 1 0 ⊗ₜ[𝕜] vb 1 1 - si ^ 2 • (vb 1 1 ⊗ₜ vb 1 0))) :=
-  have hq := hs.genericOn hsi
-  have h := rMatrix_braiding_structure h2 hs hsi
-  ⟨⟨toHat1_injective hsi hc hq, toHat2_injective hsi hc hq, toHat3_injective hsi hc hq,
-    comulHat_toHat1 hsi hc⟩, h.1, h.2, heckeR_channels hsi⟩
-
-end Block
 
 end
 

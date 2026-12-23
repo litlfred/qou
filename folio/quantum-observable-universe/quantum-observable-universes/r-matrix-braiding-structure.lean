@@ -1,4 +1,4 @@
-import BraidKnotOctonion.QuantumSl2CompletionEmbedding
+import BraidKnotOctonion.QuantumSl2FiniteDimBraiding
 
 /-!
 # The Yang–Baxter equation and the braid operator from the R-matrix of `U_q(su(2))`
