@@ -106,6 +106,8 @@ export const meqouVolumes: MeqouVolume[] = [
       "knots-particles-confinement",
       "eightfold-way",
       "mass-theory",
+      "mass-habiro-plancherel",
+      "mass-archimedean-realisation",
       "nuclear-interactions",
       "molecular-construction",
       "organic-chemistry",

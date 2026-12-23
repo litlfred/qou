@@ -151,11 +151,12 @@ def main(argv: list[str] | None = None) -> int:
                     help="Compare against the committed witness; exit 1 on drift.")
     a = ap.parse_args(argv)
 
-    set_compute_dps()
-    mp.mp.dps = max(mp.mp.dps, 80)
-    getcontext().prec = 80
-    values = {key: _binding_mev_exact(Z, A) for key, Z, A, _ in NUCLIDES}
-    routes = {key: _mass_excess_route_mev(Z, A) for key, Z, A, _ in NUCLIDES}
+    set_compute_dps(80)
+    from decimal import localcontext
+    with localcontext() as _dec_ctx:
+        _dec_ctx.prec = 80
+        values = {key: _binding_mev_exact(Z, A) for key, Z, A, _ in NUCLIDES}
+        routes = {key: _mass_excess_route_mev(Z, A) for key, Z, A, _ in NUCLIDES}
 
     # The canonical mpf accessor must agree with the exact-decimal read; this
     # guards against the two ever drifting apart (they are the same column).

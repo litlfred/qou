@@ -68,55 +68,55 @@ def body_term(n: int) -> mp.mpf:
 def _emit_witness() -> None:
     from witness_base import WitnessBuilder
 
-    mp.mp.dps = COMPUTE_DPS
-    B2 = body_term(2)
-    B4 = body_term(4)
-    err2 = (B2 - B_DEUTERON_AME) / B_DEUTERON_AME
-    err4 = (B4 - B_HE4_AME) / B_HE4_AME
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        B2 = body_term(2)
+        B4 = body_term(4)
+        err2 = (B2 - B_DEUTERON_AME) / B_DEUTERON_AME
+        err4 = (B4 - B_HE4_AME) / B_HE4_AME
 
-    w = WitnessBuilder("binding-manybody-series", engine="mpmath")
-    w.set_audit_only(
-        "docs/workplans/2026-06-05-delta-lambda-sw-residue-qdifference-attack.md"
-    )
-    w.add_data("series_structure",
-               "B(K) = sum_n B_n; body order n = jet/SW vertical degree")
-    w.add_data("n2_deuteron", {
-        "formula": "m_e * Vol(6_2)",
-        "value_MeV": mp.nstr(B2, 12),
-        "ame_MeV": mp.nstr(B_DEUTERON_AME, 12),
-        "rel_err": mp.nstr(err2, 6),
-    })
-    w.add_data("n3_threebody", {"status": "open",
-                                "note": "not pairwise (sibling #1790 negative)"})
-    w.add_data("n4_he4_magicA", {
-        "formula": "2 * m_e * A * Vol(L6a4), A=4",
-        "value_MeV": mp.nstr(B4, 12),
-        "ame_MeV": mp.nstr(B_HE4_AME, 12),
-        "rel_err": mp.nstr(err4, 6),
-    })
+        w = WitnessBuilder("binding-manybody-series", engine="mpmath")
+        w.set_audit_only(
+            "docs/workplans/2026-06-05-delta-lambda-sw-residue-qdifference-attack.md"
+        )
+        w.add_data("series_structure",
+                   "B(K) = sum_n B_n; body order n = jet/SW vertical degree")
+        w.add_data("n2_deuteron", {
+            "formula": "m_e * Vol(6_2)",
+            "value_MeV": mp.nstr(B2, 12),
+            "ame_MeV": mp.nstr(B_DEUTERON_AME, 12),
+            "rel_err": mp.nstr(err2, 6),
+        })
+        w.add_data("n3_threebody", {"status": "open",
+                                    "note": "not pairwise (sibling #1790 negative)"})
+        w.add_data("n4_he4_magicA", {
+            "formula": "2 * m_e * A * Vol(L6a4), A=4",
+            "value_MeV": mp.nstr(B4, 12),
+            "ame_MeV": mp.nstr(B_HE4_AME, 12),
+            "rel_err": mp.nstr(err4, 6),
+        })
 
-    # Anchors: deuteron within +1.1%, ⁴He within +5.87% — the two derived
-    # members of the body-order series (no fit).
-    w.add_assertion(
-        "n2_deuteron_within_2pct",
-        computed=1 if abs(err2) < mp.mpf("0.02") else 0, expected=1,
-        source=f"n=2 m_e·Vol(6_2): rel_err = {mp.nstr(err2, 4)}")
-    w.add_assertion(
-        "n4_he4_magicA_within_6pct",
-        computed=1 if abs(err4) < mp.mpf("0.065") else 0, expected=1,
-        source=f"n=4 2·m_e·A·Vol(L6a4): rel_err = {mp.nstr(err4, 4)} (+5.87% anchor)")
-    out = w.save()
-    print(f"  Witness: {out.name}")
+        # Anchors: deuteron within +1.1%, ⁴He within +5.87% — the two derived
+        # members of the body-order series (no fit).
+        w.add_assertion(
+            "n2_deuteron_within_2pct",
+            computed=1 if abs(err2) < mp.mpf("0.02") else 0, expected=1,
+            source=f"n=2 m_e·Vol(6_2): rel_err = {mp.nstr(err2, 4)}")
+        w.add_assertion(
+            "n4_he4_magicA_within_6pct",
+            computed=1 if abs(err4) < mp.mpf("0.065") else 0, expected=1,
+            source=f"n=4 2·m_e·A·Vol(L6a4): rel_err = {mp.nstr(err4, 4)} (+5.87% anchor)")
+        out = w.save()
+        print(f"  Witness: {out.name}")
 
 
 if __name__ == "__main__":
-    mp.mp.dps = COMPUTE_DPS
-    print("Many-body binding series (C3) — derived members")
-    B2 = body_term(2)
-    B4 = body_term(4)
-    print(f"  n=2 deuteron  m_e·Vol(6_2)        = {mp.nstr(B2, 10)} MeV "
-          f"(AME {mp.nstr(B_DEUTERON_AME, 8)}, {mp.nstr(100*(B2-B_DEUTERON_AME)/B_DEUTERON_AME, 3)}%)")
-    print(f"  n=3 three-body                    = OPEN (not pairwise, #1790)")
-    print(f"  n=4 ⁴He  2·m_e·A·Vol(L6a4), A=4   = {mp.nstr(B4, 10)} MeV "
-          f"(AME {mp.nstr(B_HE4_AME, 8)}, {mp.nstr(100*(B4-B_HE4_AME)/B_HE4_AME, 3)}%)")
-    _emit_witness()
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        print("Many-body binding series (C3) — derived members")
+        B2 = body_term(2)
+        B4 = body_term(4)
+        print(f"  n=2 deuteron  m_e·Vol(6_2)        = {mp.nstr(B2, 10)} MeV "
+              f"(AME {mp.nstr(B_DEUTERON_AME, 8)}, {mp.nstr(100*(B2-B_DEUTERON_AME)/B_DEUTERON_AME, 3)}%)")
+        print(f"  n=3 three-body                    = OPEN (not pairwise, #1790)")
+        print(f"  n=4 ⁴He  2·m_e·A·Vol(L6a4), A=4   = {mp.nstr(B4, 10)} MeV "
+              f"(AME {mp.nstr(B_HE4_AME, 8)}, {mp.nstr(100*(B4-B_HE4_AME)/B_HE4_AME, 3)}%)")
+        _emit_witness()

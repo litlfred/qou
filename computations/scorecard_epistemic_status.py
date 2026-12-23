@@ -70,7 +70,7 @@ PER_OBS = "computations/per-observable-100x-status.witness.json"
 MK_AUDIT = "docs/audits/2026-11-20-mk-mpi-derivation-status.md"
 RULINGS = "docs/coordination/owner-rulings.md"
 KOIDE = "computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json"
-KOIDE_FIBRE_PROP = "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md"
+KOIDE_FIBRE_PROP = "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md"
 COLLISION_NET = "computations/obs/collision_and_network_predictions_scorecard.py"
 CUSHION_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean"
 FOLDING_REBOUND_LEAN = "folio/quantum-observable-universe/lean/QOU/Core/ElectricalFoldingRebound.lean"
@@ -530,9 +530,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                          "measured AME2020 endpoint (3.7712e8 s vs 3.8878e8 s, -3.00%); conditional on "
                          "ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass"),
     "t_half_137cs_1u": ("Conditional", FCC_GT_LEAN, "class FccGamowTellerSelectionClass",
-                        "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 2d_{3/2}, "
-                        "proved Mayer-Jensen S_MJ = 1/48, Behrens-Buhring 1u shape factor at ENSDF endpoint: 1.0391e9 s vs "
-                        "9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
+                        "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 1g_{7/2}, "
+                        "proved Mayer-Jensen S_MJ = 1/96, Behrens-Buhring 1u shape factor at ENSDF endpoint: 2.0782e9 s vs "
+                        "9.490e8 s, +118.99%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
                         "and FccGamowTellerSelectionClass"),
     # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
     "bbn_mass5_gap": ("Conditional", COLLISION_NET, "tait_a5_excess == 0",

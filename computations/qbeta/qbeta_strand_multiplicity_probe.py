@@ -116,23 +116,23 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 30
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E = +_CODATA_M_E
-E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)
-H = Q0 - 1/Q0
-Z_M = Q0**3 / (Q0**2 + 1)
-DELTA = (Q0 - 1)**2 * (1 - Q0**-4) / 3          # flavour_split_leading
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    M_E = +_CODATA_M_E
+    E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)
+    H = Q0 - 1/Q0
+    Z_M = Q0**3 / (Q0**2 + 1)
+    DELTA = (Q0 - 1)**2 * (1 - Q0**-4) / 3          # flavour_split_leading
 
-STRANDS_PER_NUCLEON = 3                          # atom_braid_word_3A, base_g0 = 3k
+    STRANDS_PER_NUCLEON = 3                          # atom_braid_word_3A, base_g0 = 3k
 
-#: the three interface letters `(c, d)` meaning `c.sigma + d`, convention D
-LETTERS = {
-    "pp": (mp.mpf(1), mp.mpf(0)),
-    "pn": (mp.mpf(1), -H*(mp.mpf(1)/2 - DELTA/4)),
-    "nn": (mp.mpf(1), -H),
-}
+    #: the three interface letters `(c, d)` meaning `c.sigma + d`, convention D
+    LETTERS = {
+        "pp": (mp.mpf(1), mp.mpf(0)),
+        "pn": (mp.mpf(1), -H*(mp.mpf(1)/2 - DELTA/4)),
+        "nn": (mp.mpf(1), -H),
+    }
 
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
 
@@ -165,6 +165,11 @@ def _pct(vals, num, den=100):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 

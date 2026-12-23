@@ -65,48 +65,48 @@ def _emit_witness() -> None:
     from witness_base import WitnessBuilder
     from q_parameter import Q_50_DIGIT_STR as Qs
 
-    mp.mp.dps = COMPUTE_DPS
-    eta0 = mp.log(mp.mpf(Qs))
-    tol = mp.mpf(10) ** (-(COMPUTE_DPS - 8))
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        eta0 = mp.log(mp.mpf(Qs))
+        tol = mp.mpf(10) ** (-(COMPUTE_DPS - 8))
 
-    # Self-validation: companion matrix of the torus Chebyshev recurrence.
-    c1 = 2 * mp.cosh(2 * eta0)
-    M = mp.matrix([[0, 1], [-1, c1]])
-    d, c = recurrence_kernel(M)
-    ok = 1 if (d == 2 and abs(c[0] + 1) < tol and abs(c[1] - c1) < tol) else 0
+        # Self-validation: companion matrix of the torus Chebyshev recurrence.
+        c1 = 2 * mp.cosh(2 * eta0)
+        M = mp.matrix([[0, 1], [-1, c1]])
+        d, c = recurrence_kernel(M)
+        ok = 1 if (d == 2 and abs(c[0] + 1) < tol and abs(c[1] - c1) < tol) else 0
 
-    w = WitnessBuilder("bring-picard-fuchs-kernel", engine="mpmath")
-    w.set_audit_only(
-        "docs/workplans/2026-06-05-keystone-prolongation-symbol-derivation.md"
-    )
-    w.add_parameter("q_0", Qs)
-    w.add_data("self_validation_companion", {
-        "depth": d,
-        "kernel_c": [mp.nstr(x, 12) for x in c],
-        "expected_c": ["-1", mp.nstr(c1, 12)],
-    })
-    w.add_data("bring_M_status",
-               "explicit prolongation matrix M for the Bring curve is the open "
-               "input (branch-point local monodromy / Picard–Fuchs); "
-               "recurrence_kernel(M) yields R the moment M is supplied")
-    w.add_assertion(
-        "charpoly_recovers_chebyshev_kernel",
-        computed=ok, expected=1,
-        source="charpoly([[0,1],[-1,2cosh2η₀]]) → kernel [-1, 2cosh(2η₀)]")
-    out = w.save()
-    print(f"  Witness: {out.name}")
+        w = WitnessBuilder("bring-picard-fuchs-kernel", engine="mpmath")
+        w.set_audit_only(
+            "docs/workplans/2026-06-05-keystone-prolongation-symbol-derivation.md"
+        )
+        w.add_parameter("q_0", Qs)
+        w.add_data("self_validation_companion", {
+            "depth": d,
+            "kernel_c": [mp.nstr(x, 12) for x in c],
+            "expected_c": ["-1", mp.nstr(c1, 12)],
+        })
+        w.add_data("bring_M_status",
+                   "explicit prolongation matrix M for the Bring curve is the open "
+                   "input (branch-point local monodromy / Picard–Fuchs); "
+                   "recurrence_kernel(M) yields R the moment M is supplied")
+        w.add_assertion(
+            "charpoly_recovers_chebyshev_kernel",
+            computed=ok, expected=1,
+            source="charpoly([[0,1],[-1,2cosh2η₀]]) → kernel [-1, 2cosh(2η₀)]")
+        out = w.save()
+        print(f"  Witness: {out.name}")
 
 
 if __name__ == "__main__":
-    mp.mp.dps = COMPUTE_DPS
-    from q_parameter import Q_50_DIGIT_STR as Qs
-    eta0 = mp.log(mp.mpf(Qs))
-    c1 = 2 * mp.cosh(2 * eta0)
-    M = mp.matrix([[0, 1], [-1, c1]])
-    d, c = recurrence_kernel(M)
-    print("Identification machinery (PR #1903) — charpoly(M) → kernel")
-    print(f"  self-test companion M=[[0,1],[-1,2cosh2η₀]]: depth {d}, "
-          f"kernel [{', '.join(mp.nstr(x, 10) for x in c)}]")
-    print(f"  expected [-1, 2cosh(2η₀)={mp.nstr(c1, 10)}]")
-    print("  Bring M: open input (branch-point monodromy) — supply M ⇒ get R")
-    _emit_witness()
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        from q_parameter import Q_50_DIGIT_STR as Qs
+        eta0 = mp.log(mp.mpf(Qs))
+        c1 = 2 * mp.cosh(2 * eta0)
+        M = mp.matrix([[0, 1], [-1, c1]])
+        d, c = recurrence_kernel(M)
+        print("Identification machinery (PR #1903) — charpoly(M) → kernel")
+        print(f"  self-test companion M=[[0,1],[-1,2cosh2η₀]]: depth {d}, "
+              f"kernel [{', '.join(mp.nstr(x, 10) for x in c)}]")
+        print(f"  expected [-1, 2cosh(2η₀)={mp.nstr(c1, 10)}]")
+        print("  Bring M: open input (branch-point monodromy) — supply M ⇒ get R")
+        _emit_witness()

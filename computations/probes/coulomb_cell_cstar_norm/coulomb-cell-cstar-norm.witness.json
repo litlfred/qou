@@ -20,8 +20,8 @@
   },
   "all_preregistered_pass": true,
   "engine": "python",
-  "computedAt": "2026-12-22T18:55:46.717004+00:00",
+  "computedAt": "2026-12-22T23:35:55.974258+00:00",
   "scriptFile": "coulomb_cell_cstar_norm_probe.py",
-  "scriptHash": "8f1ea3d52eef",
-  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
+  "scriptHash": "904f3ca1bd19",
+  "commitSha": "d718e8408d9116c01b98a280f481d57e53843976"
 }
