@@ -1,5 +1,6 @@
 import QOU.BringsSurface.QuaternionConjugationOrientation
 import QOU.StandardModel.BringTwistFlipsHypercharge
+import MathlibExt.BinaryIcosahedral
 
 /-!
 # The `S₅ × C₂` action on the quaternion cone, through `2I`
@@ -11,12 +12,14 @@ cone chirality `Γᵢ` the hypercharge sign.
 
 ## The action
 
-* **`A₅` through `2I`.** `A₅` lifts to the binary icosahedral group `2I ⊂ ℍ` over `ℚ(√5)`. Let
-  `σ` be the Galois automorphism `√5 ↦ −√5`. Then `g · p = g p σ(g)⁻¹` is the standard
-  4-dimensional representation of `A₅` (the restriction of `std ⊗ sgn = H⁰(B, K)`), checked
-  on characters: `trace_leftRight` gives `tr(p ↦ a p b) = 4 Re a Re b`, and
-  `char_identity`, `char_order_two`, `char_order_three`, `char_order_five` evaluate it on the
-  five classes of `A₅` to `4, 0, 1, −1, −1`, the character of `std`.
+* **`A₅` through `2I`.** Let `R` be a commutative ring with one half and a root `φ` of
+  `x² = x + 1`, for example `ℚ(√5)`. The binary icosahedral group `2I ⊂ ℍ` over `R` maps onto
+  `A₅` with kernel `{1, -1}` (`MathlibExt.BinaryIcosahedral`). Let `σ` be an endomorphism of `R`
+  with `σ φ = 1 − φ`. Then `g · p = g p σ(g)⁻¹` is an action of `A₅` on `ℍ`
+  (`coneAct_mul`, `coneAct_eq_of_toAlternating_eq`), and its character is that of the standard
+  4-dimensional representation (`trace_coneAct`, from `trace_leftRight`). On the five classes of
+  `A₅` the values are `4, 0, 1, −1, −1` (`char_identity`, `char_order_two`, `char_order_three`,
+  `char_order_five`).
 * **Odd elements of `S₅`** act on `std ⊗ sgn` with determinant `−1`
   (`twist_det_eq_sign`, checked on all 120 permutations in the basis `eⱼ − e₄`): they
   reverse the cone's orientation.
@@ -30,14 +33,13 @@ cone chirality `Γᵢ` the hypercharge sign.
 (`neg_one_det`), while both of those have determinant `−1` (`star_coord_det`,
 `leftMul_star_det`), so `c_ne_star_type` separates them whenever `2 ≠ 0`. And `−1` commutes
 with every `Γ_u` (`neg_comm_chiralGammaU`). So **the cone chirality grading cannot see the
-reflection**, just as the unit tangent bundle cannot (`prop:braid-chirality-blind-to-hypercharge-sign`).
+reflection**, just as the unit tangent bundle cannot
+(`prop:braid-chirality-blind-to-hypercharge-sign`).
 On the cone the orientation is reversed by the odd elements of `S₅`, not by `c`.
 
 This is a scope-(a) negative: it concerns the cone carrying `H⁰(B, K)` with `c` central. It
 does not exclude a cone on which `c` acts non-centrally.
 
-Cited: the lift `A₅ → 2I ⊂ ℍ_{ℚ(√5)}` and the real parts of its elements
-(`0, ±½, ±φ/2, ±1/(2φ)` by order); Conway–Smith, *On Quaternions and Octonions*, ch. 3.
 Ring arithmetic only. No empirical value enters.
 -/
 
@@ -62,31 +64,26 @@ theorem coord_rightMul (q p : BringCone R) : coord (p * q) = rightMulMat q *ᵥ 
 /-- **Trace of `p ↦ a p b` is `4 Re a Re b`.** -/
 theorem trace_leftRight (a b : BringCone R) :
     (leftMulMat a * rightMulMat b).trace = 4 * a.re * b.re := by
-  simp [Matrix.trace, Fin.sum_univ_four, Matrix.mul_apply, leftMulMat, rightMulMat]
+  simp [Matrix.trace, Fin.sum_univ_four, leftMulMat, rightMulMat]
   ring
 
 section Characters
 
-variable {K : Type*} [Field K]
-
 /-- Identity class: `4 · 1 · 1 = 4`. -/
-theorem char_identity : 4 * (1 : K) * 1 = 4 := by ring
+theorem char_identity : 4 * (1 : R) * 1 = 4 := by ring
 
 /-- Order 2 in `A₅` lifts to order 4 in `2I`, real part `0`. -/
-theorem char_order_two (r : K) : 4 * 0 * r = 0 := by ring
+theorem char_order_two (r : R) : 4 * 0 * r = 0 := by ring
 
 /-- Order 3 lifts to real part `½` (or `−½` for the other lift; the sign cancels), fixed by
 `σ`. -/
-theorem char_order_three (h2 : (2 : K) ≠ 0) : 4 * (1 / 2 : K) * (1 / 2) = 1 := by
-  field_simp; ring
+theorem char_order_three (d : BinaryIcosahedral.Golden R) : 4 * d.h * d.h = 1 := by
+  linear_combination (2 * d.h + 1) * d.two_mul_h
 
-/-- Order 5: real parts `φ/2` and `σ(φ/2) = −1/(2φ)`, for either class (`φ ↔ −1/φ`). -/
-theorem char_order_five (φ : K) (hφ : φ ^ 2 = φ + 1) (h2 : (2 : K) ≠ 0) :
-    4 * (φ / 2) * (-(1 / (2 * φ))) = -1 := by
-  have hφ0 : φ ≠ 0 := by
-    intro h; rw [h] at hφ; norm_num at hφ
-  field_simp
-  ring
+/-- Order 5: real parts `φ/2` and `σ(φ/2) = (1 − φ)/2`, for either class (`φ ↔ 1 − φ`). -/
+theorem char_order_five (d : BinaryIcosahedral.Golden R) :
+    4 * (d.h * d.φ) * (d.h * (1 - d.φ)) = -1 := by
+  linear_combination (2 * d.h + 1) * (d.φ * (1 - d.φ)) * d.two_mul_h - d.sq
 
 end Characters
 
@@ -142,5 +139,123 @@ theorem c_ne_star_type (h2 : (2 : R) ≠ 0) (w : BringCone R) (hw : Quaternion.n
     exact hne this
   · intro h; have := congrArg Matrix.det h
     rw [neg_one_det, leftMul_star_det, hw] at this; exact hne (by simpa using this)
+
+/-! ## The action of `A₅` through `2I` -/
+
+section Action
+
+open BinaryIcosahedral
+
+/-- Apply a ring endomorphism to the four coordinates. -/
+def mapQ (σ : R →+* R) (p : BringCone R) : BringCone R := ⟨σ p.re, σ p.imI, σ p.imJ, σ p.imK⟩
+
+theorem mapQ_mul (σ : R →+* R) (p q : BringCone R) : mapQ σ (p * q) = mapQ σ p * mapQ σ q := by
+  ext <;> simp [mapQ]
+
+theorem mapQ_one (σ : R →+* R) : mapQ σ (1 : BringCone R) = 1 := by
+  ext <;> simp [mapQ]
+
+theorem mapQ_neg (σ : R →+* R) (p : BringCone R) : mapQ σ (-p) = -mapQ σ p := by
+  ext <;> simp [mapQ]
+
+/-- The action `g · p = g p σ(g)⁻¹`. -/
+def coneAct (σ : R →+* R) (g : (Quaternion R)ˣ) (p : BringCone R) : BringCone R :=
+  (g : Quaternion R) * p * mapQ σ ((g⁻¹ : (Quaternion R)ˣ) : Quaternion R)
+
+theorem coneAct_one (σ : R →+* R) (p : BringCone R) : coneAct σ 1 p = p := by
+  simp [coneAct, mapQ_one]
+
+theorem coneAct_mul (σ : R →+* R) (g g' : (Quaternion R)ˣ) (p : BringCone R) :
+    coneAct σ (g * g') p = coneAct σ g (coneAct σ g' p) := by
+  simp only [coneAct, _root_.mul_inv_rev, Units.val_mul, mapQ_mul, mul_assoc]
+
+/-- The matrix of the action. -/
+def coneMat (σ : R →+* R) (g : (Quaternion R)ˣ) : Matrix (Fin 4) (Fin 4) R :=
+  leftMulMat (g : Quaternion R) * rightMulMat (mapQ σ ((g⁻¹ : (Quaternion R)ˣ) : Quaternion R))
+
+theorem coord_coneAct (σ : R →+* R) (g : (Quaternion R)ˣ) (p : BringCone R) :
+    coord (coneAct σ g p) = coneMat σ g *ᵥ coord p := by
+  rw [coneAct, mul_assoc, coneMat, ← Matrix.mulVec_mulVec, ← coord_rightMul]
+  exact coord_leftMul _ _
+
+/-- The trace of the matrix of `y ↦ y ∘ g⁻¹` on `std` is the number of fixed points minus one. -/
+theorem trace_permMat4 : ∀ g : Equiv.Perm (Fin 5), (permMat4 g).trace = (fix g : ℤ) - 1 := by
+  decide +kernel
+
+variable [Nontrivial R] (d : Golden R)
+
+/-- Elements of `2I` over the same even permutation act in the same way, so `A₅` acts. -/
+theorem coneAct_eq_of_toAlternating_eq (σ : R →+* R) {g g' : d.twoI}
+    (h : d.toAlternating g = d.toAlternating g') (p : BringCone R) :
+    coneAct σ g p = coneAct σ g' p := by
+  have h1 : d.toAlternating (g * g'⁻¹) = 1 := by rw [map_mul, map_inv, h, mul_inv_cancel]
+  have h2 : (g : (Quaternion R)ˣ) = (g * g'⁻¹ : d.twoI) * (g' : (Quaternion R)ˣ) := by simp
+  rw [h2, coneAct_mul]
+  rcases (d.mem_ker_iff _).mp h1 with h3 | h3
+  · rw [Units.ext (h3.trans Units.val_one.symm), coneAct_one]
+  · rw [Units.ext (h3.trans (Units.val_neg 1).symm)]
+    simp [coneAct, mapQ_neg, mapQ_one]
+
+omit [Nontrivial R] in
+/-- The inverse of an element of `2I` has the same real part. -/
+theorem re_inv (g : d.twoI) : (((g : (Quaternion R)ˣ)⁻¹ : (Quaternion R)ˣ) : Quaternion R).re =
+    ((g : (Quaternion R)ˣ) : Quaternion R).re := by
+  have key : ∀ u ∈ d.twoI, ((u⁻¹ : (Quaternion R)ˣ) : Quaternion R) = star (u : Quaternion R) := by
+    intro u hu
+    rw [d.twoI_eq_closure] at hu
+    induction hu using Subgroup.closure_induction with
+    | mem x hx =>
+      obtain ⟨b, rfl⟩ := hx
+      rfl
+    | one => simp
+    | mul x y _ _ hx hy =>
+      rw [_root_.mul_inv_rev, Units.val_mul, hx, hy, Units.val_mul, StarMul.star_mul]
+    | inv x _ hx => rw [inv_inv, hx, star_star]
+  rw [key _ g.2, Quaternion.re_star]
+
+/-- **The character of the action** is the character of `std`. -/
+theorem trace_coneAct (σ : R →+* R) (hσ : σ d.φ = 1 - d.φ) (g : d.twoI) :
+    (coneMat σ g).trace =
+      ((permMat4 (d.toAlternating g : Equiv.Perm (Fin 5))).trace : R) := by
+  rw [coneMat, trace_leftRight, trace_permMat4]
+  change 4 * _ * σ (((g : (Quaternion R)ˣ)⁻¹ : (Quaternion R)ˣ) : Quaternion R).re = _
+  rw [re_inv, d.four_mul_re_mul_re σ hσ g]
+  push_cast
+  ring
+
+/-- **The action of Bring's symmetries on the quaternion cone through `2I`.** Over a nontrivial
+commutative ring with one half, a root `φ` of `x² = x + 1` and an endomorphism `σ` with
+`σ φ = 1 − φ`:
+
+1. `2I` has 120 elements and maps onto `A₅` with kernel `{1, −1}`; the action `g p σ(g)⁻¹` depends
+   only on the image in `A₅` and has the character of `std`;
+2. on `std` and on `std ⊗ sgn` the determinant of a permutation is its sign;
+3. `−1` has determinant `1`, is neither conjugation nor `L_w ∘` conjugation for a unit `w`, and
+   commutes with every chirality grading. -/
+theorem bring_cone_twoI_action (σ : R →+* R) (hσ : σ d.φ = 1 - d.φ) :
+    (Nat.card d.twoI = 120 ∧ Function.Surjective d.toAlternating ∧
+      (∀ g : d.twoI, d.toAlternating g = 1 ↔ ((g : (Quaternion R)ˣ) : Quaternion R) = 1 ∨
+        ((g : (Quaternion R)ˣ) : Quaternion R) = -1) ∧
+      (∀ g g' : d.twoI, d.toAlternating g = d.toAlternating g' →
+        ∀ p : BringCone R, coneAct σ g p = coneAct σ g' p) ∧
+      ∀ g : d.twoI, (coneMat σ g).trace =
+        ((permMat4 (d.toAlternating g : Equiv.Perm (Fin 5))).trace : R)) ∧
+    (∀ g : Equiv.Perm (Fin 5), (permMat4 g).det = ((Equiv.Perm.sign g : ℤˣ) : ℤ) ∧
+      (((Equiv.Perm.sign g : ℤˣ) : ℤ) • permMat4 g).det = ((Equiv.Perm.sign g : ℤˣ) : ℤ)) ∧
+    (-1 : Matrix (Fin 4) (Fin 4) R).det = 1 ∧
+    (∀ w : BringCone R, Quaternion.normSq w = 1 →
+      (-1 : Matrix (Fin 4) (Fin 4) R) ≠ Matrix.diagonal ![1, -1, -1, -1] ∧
+      (-1 : Matrix (Fin 4) (Fin 4) R) ≠ leftMulMat w * Matrix.diagonal ![1, -1, -1, -1]) ∧
+    ∀ u p : BringCone R, chiralGammaU u (-p) = -(chiralGammaU u p) := by
+  refine ⟨⟨d.card_twoI, d.toAlternating_surjective, d.mem_ker_iff,
+    fun _ _ h => coneAct_eq_of_toAlternating_eq d σ h, trace_coneAct d σ hσ⟩,
+    fun g => ⟨permMat4_det g, twist_det_eq_sign g⟩, neg_one_det, fun w hw => c_ne_star_type ?_ w hw,
+    neg_comm_chiralGammaU⟩
+  intro h2
+  have := d.two_mul_h
+  rw [h2, zero_mul] at this
+  exact zero_ne_one this
+
+end Action
 
 end QOU.Tetraplectic
