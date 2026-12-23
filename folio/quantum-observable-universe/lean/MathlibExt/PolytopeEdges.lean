@@ -33,7 +33,6 @@ theorem mem_hull_iff {x : V} :
   · intro hx
     rw [hull, convexHull_range_eq_exists_affineCombination] at hx
     obtain ⟨s, w, h0, h1, rfl⟩ := hx
-    classical
     refine ⟨fun k => if k ∈ s then w k else 0, fun k => ?_, by simpa using h1, ?_⟩
     · dsimp only; split_ifs with h
       · exact h0 k h
@@ -48,7 +47,6 @@ theorem mem_hull_iff {x : V} :
 theorem eq_single (hq : Function.Injective q) (hext : ∀ i, q i ∈ (hull q).extremePoints ℚ)
     {i : Fin n} {a : Fin n → ℚ} (h0 : ∀ k, 0 ≤ a k) (h1 : ∑ k, a k = 1) (ha : comb q a = q i) :
     a = Pi.single i 1 := by
-  classical
   have hz : ∀ j, j ≠ i → a j = 0 := by
     intro j hji
     by_contra hj
@@ -122,7 +120,6 @@ def e (j : Fin n) : Fin n → ℚ := Pi.single j 1
 theorem sum_e (j : Fin n) : ∑ k, e j k = 1 := by simp [e]
 
 theorem comb_single (w : Fin n → V) (j : Fin n) : comb w (e j) = w j := by
-  classical
   simp [comb, e, Pi.single_apply]
 
 theorem sub_single_nonneg {ε : Fin n → ℚ} (h : ∀ k, 0 ≤ ε k) {j : Fin n} {c : ℚ} (hc : c ≤ ε j)
@@ -234,20 +231,19 @@ theorem isEdge_of_minimal (hq : Function.Injective q)
 theorem exists_edge_comb (hq : Function.Injective q) (hext : ∀ i, q i ∈ (hull q).extremePoints ℚ)
     (i : Fin n) {x : V} (hx : InCone (diff q i) x) :
     ∃ a : Fin n → ℚ, (∀ k, 0 ≤ a k) ∧ (∀ k, ¬ IsEdge q i k → a k = 0) ∧ comb (diff q i) a = x := by
-  classical
   have hstart : SpansCone q i (univ.erase i) := by
     rintro _ ⟨a, h0, rfl⟩
     refine ⟨a - a i • e i, sub_single_nonneg h0 le_rfl, fun k hk => ?_, ?_⟩
     · obtain rfl : k = i := by simpa using hk
       simp
     · rw [comb_sub, comb_smul, comb_single, diff, sub_self, smul_zero, sub_zero]
-  obtain ⟨J, hJ, hmin⟩ := (univ.filter fun J => J ⊆ univ.erase i ∧ SpansCone q i J).exists_minimal
-    ⟨univ.erase i, mem_filter.2 ⟨mem_univ _, subset_rfl, hstart⟩⟩
-  obtain ⟨-, h1, h2⟩ := mem_filter.1 hJ
+  obtain ⟨J, hJ, hmin⟩ := (Set.toFinite {J | J ⊆ univ.erase i ∧ SpansCone q i J}).exists_minimal
+    ⟨univ.erase i, subset_rfl, hstart⟩
+  obtain ⟨h1, h2⟩ := hJ
   obtain ⟨a, h0, hs, ha⟩ := h2 x hx
   refine ⟨a, h0, fun k hk => hs k fun hkJ => hk ?_, ha⟩
   refine isEdge_of_minimal hq hext (fun h => notMem_erase i univ (h1 h)) hkJ h2 fun hS => ?_
-  exact notMem_erase k J (hmin (mem_filter.2 ⟨mem_univ _, (erase_subset _ _).trans h1, hS⟩)
+  exact notMem_erase k J (hmin ⟨(erase_subset _ _).trans h1, hS⟩
     (erase_subset _ _) hkJ)
 
 end MathlibExt.PolytopeEdges

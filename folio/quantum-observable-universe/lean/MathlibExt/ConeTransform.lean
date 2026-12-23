@@ -39,14 +39,12 @@ theorem le_one_of_not_kept {γ α : ℚ} (h : ¬ Kept γ (α - 1)) : α ≤ 1 :=
 
 theorem comb_sub_single (w : Fin m → W) (a : Fin m → ℚ) (j : Fin m) :
     comb w (a - Pi.single j 1) = comb w a - w j := by
-  classical
   rw [comb_sub]; simp [comb, Pi.single_apply]
 
 /-- One factor cuts one coordinate. -/
 theorem box_step {w : Fin m → W} {e : Fin m → ℚ} {F J : Finset (Fin m)} (hF : Good w F)
     {j : Fin m} (hj : j ∈ F) (hjJ : j ∉ J) (y : W) :
     ind (Box w e F J) y - ind (Box w e F J) (y - w j) = ind (Box w e F (insert j J)) y := by
-  classical
   by_cases h1 : Box w e F (insert j J) y
   · obtain ⟨a, ha, rfl, h, h'⟩ := h1
     have h2 : Box w e F (insert j J) (comb w a) := ⟨a, ha, rfl, h, h'⟩
@@ -93,7 +91,6 @@ theorem act_prod_box {w : Fin m → W} (hg : ∀ k, p (g k) = w k) {e : Fin m �
     {F : Finset (Fin m)} (hF : Good w F) (J : Finset (Fin m)) (hJ : J ⊆ F) :
     act (∏ k ∈ J, (1 - mon (g k))) (fun x => ind (Box w e F ∅) (p x)) =
       fun x => ind (Box w e F J) (p x) := by
-  classical
   induction J using Finset.induction_on with
   | empty => rw [prod_empty, map_one]; rfl
   | insert j J hj ih =>
@@ -117,7 +114,6 @@ theorem inZonotope_of_act {w : Fin m → W} (hg : ∀ k, p (g k) = w k) {F : Fin
     {f : A → ℤ} (hf : ∀ x, f x ≠ 0 → InZonotope w F (p x)) (J : Finset (Fin m))
     (hJ : Disjoint J F) (x : A) (hx : act (∏ k ∈ J, (1 - mon (g k))) f x ≠ 0) :
     InZonotope w (J ∪ F) (p x) := by
-  classical
   induction J using Finset.induction_on generalizing x with
   | empty =>
     rw [prod_empty, map_one] at hx
@@ -148,7 +144,6 @@ theorem exists_numerator {w : Fin m → W} (hg : ∀ k, p (g k) = w k)
     ∃ N : AddMonoidAlgebra ℤ A,
       act (∏ k, (1 - mon (g k))) (fun x => ind (InCone w) (p x)) = (fun x => N x) ∧
         ∀ x, N x ≠ 0 → InZonotope w univ (p x) := by
-  classical
   obtain ⟨c, G, -, hG, hcov⟩ := exists_cover w
   choose! e he using fun F hF => (hG F hF).2
   have hsum : (fun x => ind (InCone w) (p x)) =

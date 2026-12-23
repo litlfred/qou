@@ -55,7 +55,6 @@ theorem act_mul (D E : AddMonoidAlgebra ℤ A) (f : A → ℤ) : act (D * E) f =
 
 /-- On finitely supported functions the action is multiplication. -/
 theorem act_coe (D N : AddMonoidAlgebra ℤ A) : act D (fun x => N x) = fun x => (D * N) x := by
-  classical
   induction D using AddMonoidAlgebra.induction_on with
   | hM a =>
     ext x
@@ -150,12 +149,11 @@ theorem hasValue_coe [Nontrivial R] (N : AddMonoidAlgebra ℤ A) : HasValue φ (
 
 theorem hasValue_sum [IsDomain R] {ι : Type*} (s : Finset ι) (f : ι → A → ℤ) (ρ : ι → R)
     (h : ∀ i ∈ s, HasValue φ (f i) (ρ i)) : HasValue φ (∑ i ∈ s, f i) (∑ i ∈ s, ρ i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using hasValue_coe φ (0 : AddMonoidAlgebra ℤ A)
-  | insert i s hi ih =>
-    rw [sum_insert hi, sum_insert hi]
-    exact (h i (mem_insert_self _ _)).add φ (ih fun j hj => h j (mem_insert_of_mem hj))
+  | cons i s hi ih =>
+    rw [sum_cons, sum_cons]
+    exact (h i (mem_cons_self _ _)).add φ (ih fun j hj => h j (mem_cons_of_mem hj))
 
 /-- Translation multiplies the value by `φ (zᵃ)`. -/
 theorem HasValue.shift {f : A → ℤ} {ρ : R} (h : HasValue φ f ρ) (a : A) :

@@ -185,7 +185,6 @@ noncomputable def weight (s : Fin n → Fin d → ℤ) (ℓ : (Fin d → ℤ) �
 theorem hasValue_weight [Nontrivial R] (hn : 0 < n) (s : Fin n → Fin d → ℤ)
     (ℓ : (Fin d → ℤ) →+ ℤ) (q : Rˣ) (t : ℕ) :
     HasValue (wt q ℓ) (ind (· ∈ latticePts s t)) (weight s ℓ q t) := by
-  classical
   have hfin := finite_latticePts hn s t
   have h := hasValue_coe (wt q ℓ) (∑ x ∈ hfin.toFinset, mon x)
   have h1 : wt q ℓ (∑ x ∈ hfin.toFinset, mon x) = weight s ℓ q t := by
@@ -196,16 +195,15 @@ theorem hasValue_weight [Nontrivial R] (hn : 0 < n) (s : Fin n → Fin d → ℤ
     funext x
     show (∑ y ∈ hfin.toFinset, Finsupp.single y (1 : ℤ)) x = _
     rw [Finsupp.finset_sum_apply]
-    simp only [Finsupp.single_apply, sum_ite_eq', Set.Finite.mem_toFinset]
+    simp only [Finsupp.single_apply, sum_ite_eq']
     by_cases hx : x ∈ latticePts s t
-    · rw [if_pos hx, ind_of hx]
-    · rw [if_neg hx, ind_of_not hx]
+    · rw [if_pos (hfin.mem_toFinset.2 hx), ind_of hx]
+    · rw [if_neg (mt hfin.mem_toFinset.1 hx), ind_of_not hx]
   rwa [h1, h2] at h
 
-open scoped Classical in
 /-- The vertices joined to `sᵢ` by an edge. -/
 noncomputable def nbrs (s : Fin n → Fin d → ℤ) (i : Fin n) : Finset (Fin n) :=
-  univ.filter fun k => IsEdge (ratPts s) i k
+  (Set.toFinite {k | IsEdge (ratPts s) i k}).toFinset
 
 theorem mem_nbrs {s : Fin n → Fin d → ℤ} {i k : Fin n} :
     k ∈ nbrs s i ↔ IsEdge (ratPts s) i k := by simp [nbrs]
@@ -216,7 +214,6 @@ theorem exists_denominator {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) (
     ∃ N : AddMonoidAlgebra ℤ (Fin d → ℤ),
       act (∏ k ∈ nbrs s i, (1 - mon (s k - s i))) (ind (· ∈ vertexCone s i)) = (fun x => N x) ∧
         ∀ x, N x ≠ 0 → InZonotope (diff (ratPts s) i) (nbrs s i) (rat x) := by
-  classical
   let E := nbrs s i
   let ε : Fin E.card ≃ E := E.equivFin.symm
   let w : Fin E.card → Fin d → ℚ := fun l => diff (ratPts s) i (ε l)

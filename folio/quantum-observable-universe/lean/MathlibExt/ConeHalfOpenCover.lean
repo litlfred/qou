@@ -24,6 +24,8 @@ variable {n : ℕ} {W : Type*} [AddCommGroup W] [Module ℚ W]
 /-- The condition on a coordinate: non-negative, and positive if the wall is removed. -/
 def Kept (γ α : ℚ) : Prop := 0 ≤ α ∧ (α = 0 → 0 < γ)
 
+instance (γ α : ℚ) : Decidable (Kept γ α) := by unfold Kept; infer_instance
+
 /-- The vectors as elements of their span. -/
 def restr (v : Fin n → W) (i : Fin n) : spanOn v univ :=
   ⟨v i, Pi.single i 1, fun j hj => absurd (mem_univ j) hj, by simp [comb, Pi.single_apply]⟩

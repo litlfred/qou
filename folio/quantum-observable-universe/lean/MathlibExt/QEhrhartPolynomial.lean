@@ -92,7 +92,6 @@ noncomputable def edgeProd {S : Type*} [CommRing S] (s : Fin n → Fin d → ℤ
 theorem exists_sign (s : Fin n → Fin d → ℤ) (ℓ : (Fin d → ℤ) →+ ℤ) (q : Rˣ) (i : Fin n) :
     ∃ c : ℕ, (q : R) ^ drop s ℓ i * wt q ℓ (∏ k ∈ nbrs s i, (1 - mon (s k - s i))) =
       (-1) ^ c * edgeProd s ℓ i (q : R) := by
-  classical
   refine ⟨∑ k ∈ nbrs s i, if ℓ (s k) < ℓ (s i) then 1 else 0, ?_⟩
   rw [drop, ← prod_pow_eq_pow_sum, map_prod, ← prod_mul_distrib, edgeProd, ← prod_pow_eq_pow_sum,
     ← prod_mul_distrib]
@@ -114,7 +113,6 @@ theorem numerator_top {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ :
     {i : Fin n} (htop : ∀ k ∈ nbrs s i, ℓ (s k) < ℓ (s i)) (x : Fin d → ℤ) (hx : 0 ≤ ℓ x) :
     act (∏ k ∈ nbrs s i, (1 - mon (s k - s i))) (ind (· ∈ vertexCone s i)) x =
       if x = 0 then 1 else 0 := by
-  classical
   have hK : ∀ x : Fin d → ℤ, 0 ≤ ℓ x → ind (· ∈ vertexCone s i) x = if x = 0 then 1 else 0 := by
     intro x hx
     by_cases h0 : x = 0
@@ -161,7 +159,6 @@ theorem exists_poly_mul [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVerte
     {ℓ : (Fin d → ℤ) →+ ℤ} {q : Rˣ} (i : Fin n) {ρ : R} (hρ : HasValue (wt q ℓ) (ind (· ∈ vertexCone s i)) ρ) :
     ∃ P : ℤ[X], ρ * edgeProd s ℓ i (q : R) = ev (q : R) P ∧
       ((∀ k ∈ nbrs s i, ℓ (s k) < ℓ (s i)) → P ≠ 0) := by
-  classical
   obtain ⟨N, hN, hsupp⟩ := exists_denominator hs i
   obtain ⟨c, hc⟩ := exists_sign s ℓ q i
   obtain ⟨D', N', hD', hf', hρ'⟩ := hρ
@@ -300,7 +297,6 @@ theorem coeff_vertexPoly_mul [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : Is
     {ℓ : (Fin d → ℤ) →+ ℤ} {q : Rˣ} {ρ : Fin n → R}
     (hρ : ∀ i, HasValue (wt q ℓ) (ind (· ∈ vertexCone s i)) (ρ i)) (c : ℕ) :
     ∃ P : ℤ[X], (vertexPoly s ℓ q ρ).coeff c * ∏ i, edgeProd s ℓ i (q : R) = ev (q : R) P := by
-  classical
   choose P hP _ using fun i => exists_poly_mul hs i (hρ i)
   choose Q hQ using fun i => coeff_factor (R := R) q (ℓ (s i)).toNat c
   refine ⟨∑ i, P i * Q i * ∏ k ∈ univ.erase i, edgeProd s ℓ k (X : ℤ[X]), ?_⟩

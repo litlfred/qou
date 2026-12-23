@@ -29,13 +29,15 @@ namespace MathlibExt.BrionVertexCones
 
 open Finset LexMinimalCone GenericConeDecomposition ConeHalfOpenCover LatticeFunctionTorsion
 
-open scoped Classical in
 /-- The indicator function of a set of lattice points. -/
-noncomputable def ind {A : Type*} (P : A → Prop) (x : A) : ℤ := if P x then 1 else 0
+noncomputable def ind {A : Type*} (P : A → Prop) (x : A) : ℤ :=
+  Set.indicator {y | P y} 1 x
 
-theorem ind_of {A : Type*} {P : A → Prop} {x : A} (h : P x) : ind P x = 1 := if_pos h
+theorem ind_of {A : Type*} {P : A → Prop} {x : A} (h : P x) : ind P x = 1 :=
+  Set.indicator_of_mem (s := {y | P y}) h 1
 
-theorem ind_of_not {A : Type*} {P : A → Prop} {x : A} (h : ¬ P x) : ind P x = 0 := if_neg h
+theorem ind_of_not {A : Type*} {P : A → Prop} {x : A} (h : ¬ P x) : ind P x = 0 :=
+  Set.indicator_of_notMem (s := {y | P y}) h 1
 
 theorem ind_congr {A B : Type*} {P : A → Prop} {Q : B → Prop} {x : A} {y : B}
     (h : P x ↔ Q y) : ind P x = ind Q y := by
@@ -65,7 +67,6 @@ theorem ht_comb {v : Fin n → W} {ht : W →ₗ[ℚ] ℚ} (hv : ∀ i, ht (v i)
 theorem sum_part_eq_zero {v : Fin n → W} {ht : W →ₗ[ℚ] ℚ} (hv : ∀ i, ht (v i) = 1)
     {F : Finset (Fin n)} (hF : Good v F) {e : Fin n → ℚ} (he : SuppIn F e) (hpos : 0 < ∑ i, e i)
     {y : W} (hy : 0 ≤ ht y) : ∑ J ∈ F.powerset, (-1 : ℤ) ^ J.card * ind (Part v e F J) y = 0 := by
-  classical
   by_cases hspan : ∃ a, SuppIn F a ∧ comb v a = y
   · obtain ⟨a, ha, hay⟩ := hspan
     have hpart : ∀ J, ind (Part v e F J) y = ∏ k ∈ J, if Kept (e k) (a k) then (1 : ℤ) else 0 := by
@@ -114,7 +115,6 @@ include hp in
 theorem isTorsion_part (hs : Function.Injective s) {e : Fin n → ℚ} {F J : Finset (Fin n)}
     {i k : Fin n} (hi : i ∈ F) (hk : k ∈ F) (hik : i ≠ k) (hiJ : i ∉ J) (hkJ : k ∉ J) :
     IsTorsion fun x => ind (Part v e F J) (p x) := by
-  classical
   have key : ∀ (y : W) (i k : Fin n), i ∈ F → k ∈ F → i ∉ J → k ∉ J → Part v e F J y →
       Part v e F J (y - (v i - v k)) := by
     rintro y i k hi hk hiJ hkJ ⟨a, ha, rfl, h⟩
@@ -140,7 +140,6 @@ theorem isTorsion_simplex (hs : Function.Injective s) {ht : W →ₗ[ℚ] ℚ} (
     {F : Finset (Fin n)} (hF : Good v F) {e : Fin n → ℚ} (he : SuppIn F e) (hpos : 0 < ∑ i, e i)
     (hy : ∀ x, 0 ≤ ht (p x)) :
     IsTorsion fun x => ind (Part v e F F) (p x) - ∑ i ∈ F, ind (Part v e F (F.erase i)) (p x) := by
-  classical
   let g : Finset (Fin n) → A → ℤ := fun J x => ind (Part v e F J) (p x)
   let S : Finset (Finset (Fin n)) := insert F (F.image F.erase)
   have hS : S ⊆ F.powerset := by
@@ -198,7 +197,6 @@ theorem vertexCone_iff {c : Fin n → ℚ} {G : Finset (Finset (Fin n))}
     (hvert : ∀ a : Fin n → ℚ, (∀ k, 0 ≤ a k) → comb v a = v i → a = Pi.single i 1) (y : W) :
     (VertexCone v i y → ∃! F, F ∈ G ∧ i ∈ F ∧ Part v (e F) F (F.erase i) y) ∧
       ∀ F ∈ G, i ∈ F → Part v (e F) F (F.erase i) y → VertexCone v i y := by
-  classical
   have hcov' : ∀ x, InCone v x ↔ ∃ F ∈ G, Part v (e F) F F x := fun x => by
     rw [hcov]
     refine exists_congr fun F => and_congr_right fun hF => ?_
@@ -293,7 +291,6 @@ theorem isTorsion_slice_sub (hn : 0 < n) (hs : Function.Injective s) {ht : W →
     (hvert : ∀ i, ∀ a : Fin n → ℚ, (∀ k, 0 ≤ a k) → comb v a = v i → a = Pi.single i 1)
     (hy : ∀ x, 0 ≤ ht (p x)) :
     IsTorsion fun x => ind (InCone v) (p x) - ∑ i, ind (VertexCone v i) (p x) := by
-  classical
   obtain ⟨c, G, hc, hG, hcov⟩ := exists_cover v
   choose! e he using fun F hF => (hG F hF).2
   have hGood : ∀ F ∈ G, Good v F := fun F hF => (hG F hF).1
