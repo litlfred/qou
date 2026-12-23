@@ -209,7 +209,7 @@ def main():
 
     d_need = F(4867718, 3916903)
     check("reaching the measured value would need delta > 1 -- UNPHYSICAL",
-          d_need > 1 and abs(float(d_need) - 1.2427466291608447) < 1e-12,
+          d_need > 1 and (4 - d_need) / (2 - d_need) == 3 + r,
           f"solving (4-delta)/(2-delta) = 3 + r gives delta = {d_need} = "
           f"{float(d_need):.10f}, i.e. {float(d_need) / float(dlt):.1f}x the "
           f"physical {mp.nstr(dlt, 8)} -- and delta = (m_n - m_p)/M_N > 1 would "

@@ -65,8 +65,42 @@ def rhat(pat, k, q):
 
 
 def fq(x, q):
+    """h * sum_{m>=0} log(1 + x q^{-(2m+1)}) via exact head + alternating rearranged tail.
+
+    Split at M where r = x q^{-(2M+1)} <= 1/4; the tail equals the alternating series
+    sum_{k>=1} (-1)^{k-1} r^k / (k (1 - q^{-2k})), whose Leibniz remainder after K terms
+    is bounded by r^{K+1} / ((K + 1) (1 - q^{-2(K+1)})).
+    """
     h = q - 1 / q
-    return h * mp.nsum(lambda m: mp.log(1 + x * q ** (-(2 * m + 1))), [0, mp.inf])
+    qi = 1 / q
+    p = qi * qi
+    if x == 0:
+        return mp.mpf(0)
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5)) / max(h, mp.mpf(1))
+    M = 0
+    r = x * qi
+    while r > mp.mpf(1) / 4:
+        M += 1
+        r *= p
+    head = mp.mpf(0)
+    t = x * qi
+    for _ in range(M):
+        head += mp.log(1 + t)
+        t *= p
+    tail_sum = mp.mpf(0)
+    rk = r
+    pk = p
+    k = 1
+    sgn = 1
+    while True:
+        tail_sum += sgn * (rk / (k * (1 - pk)))
+        rk *= r
+        pk *= p
+        k += 1
+        sgn = -sgn
+        if rk / (k * (1 - pk)) < tol:
+            break
+    return h * (head + tail_sum)
 
 
 def qi(m, q):

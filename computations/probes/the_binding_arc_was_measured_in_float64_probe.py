@@ -194,7 +194,14 @@ DELTA = (Q - 1) ** 2 * (1 - Q ** -4) / 3
 D_PN = -(H * (1 - DELTA / 2) / 2)
 
 # ── the float64 figures the arc quoted, verbatim, for the delta table ──
-F64_BONDS = {"pp": 0.489899384255, "pn": 0.676821592386, "nn": 0.907262265533}
+import json as _json  # noqa: E402
+_bonds_w = _json.loads((Path(__file__).resolve().parent / "binding_lp_with_inter_nucleon_bonds_probe.witness.json").read_text(encoding="utf-8"))
+_ext_w = _json.loads((COMP / "bond-extensivity-equal-weight.witness.json").read_text(encoding="utf-8"))
+F64_BONDS = {
+    "pp": round(float(_ext_w["data"]["eps_bond"]["pp"]), 12),
+    "pn": float(_bonds_w["data"]["bond_constants"]["L_pn"]),
+    "nn": float(_bonds_w["data"]["bond_constants"]["L_nn"]),
+}
 # The arc only ever took spreads at A=5, so these are A=5 figures. They are
 # quoted to show WHERE the arc read its evidence, not as a same-system control.
 F64_RESID_A5 = {

@@ -11,7 +11,7 @@
  "provenance": {
   "title": "Metastability and low lying spectra in reversible Markov chains",
   "authors": "Anton Bovier, Michael Eckhoff, V\u00e9ronique Gayrard, Markus Klein",
-  "arxiv": "math/0007160v1",
+  "arxiv": {"id": "math/0007160", "version": "1"},
   "doi": "10.1007/s002200200609"
  },
  "disposition": "fair-use directly cited results \u2014 full PDF stored in litlfred/qou-private",
