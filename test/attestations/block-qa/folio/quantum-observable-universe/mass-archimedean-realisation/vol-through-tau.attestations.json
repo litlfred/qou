@@ -90,6 +90,22 @@
         "reviewed_at": "2026-12-11T15:36:28.816Z",
         "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
         "evidence": "vol-through-tau.lean:81 vol_through_tau_of_volumeConjecture: from [VolumeConjecture q] (Kashaev.lean:73, kvc_holds hypVolume = kashaevLimit, with kashaevLimit pinned to the limit by the class anchors) and hcomp (rule (C): tau_arch(algVol) = kashaevLimit beta) derives hypVolume = tau_arch(algVol). Statement now names both the conjecture and (C) as hypotheses; archRestriction is derived as pi_inf o tau.functor, matching Step 1. Conclusion is not a hypothesis (composition of two equalities). Proof .md Steps 1-4 explain exactly this. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "fd18dd2414da",
+          "ts": "41edb7ea8146",
+          "lean": "364ac7f1c777",
+          "lean_statement": "00b288e60fe2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ],
     "milnor-amalgamated-flow": [
