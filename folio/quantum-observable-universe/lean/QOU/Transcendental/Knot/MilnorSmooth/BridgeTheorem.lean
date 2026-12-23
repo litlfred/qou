@@ -15,16 +15,17 @@ every finite-dimensional real inner product space.
   that carries `K` to `K'` at time `1`. It is an equivalence relation.
 * `IsTame L`: `L` is ambient isotopic to a smooth link; `representatives L` are the smooth links in its
   isotopy class.
-* `bridgeNumber L`: the least number of maxima of a height function, over the representatives of `L`
-  and the directions with only nondegenerate critical points.
+* `IsBridgeNumber L b`: `b` is the least number of maxima of a height function, over the
+  representatives of `L` and the directions with only nondegenerate critical points. A tame link has
+  exactly one (`IsTame.exists_isBridgeNumber`, `IsBridgeNumber.unique`).
 * `milnor_bridge`: **the infimum of the total curvature over `representatives L` is
-  `2π · bridgeNumber L`**; `milnor_bridge_three` is the case `ℝ³`.
+  `2π b`, for `b` the bridge number of `L`**; `milnor_bridge_three` is the case `ℝ³`.
 
 **Proof.** Lower bound: almost every direction is Morse for a given representative and sees at least
-`bridgeNumber L` maxima, so `mul_le_sum_curv` applies. Upper bound: take a representative and a
-direction with exactly `bridgeNumber L` maxima and flatten it onto that direction. The flattenings are
+`b` maxima, so `mul_le_sum_curv` applies. Upper bound: take a representative and a
+direction with exactly `b` maxima and flatten it onto that direction. The flattenings are
 linear isomorphisms joined to the identity, so the isotopy class does not change, and `curv_flat_le`
-bounds the total curvature by `2π · bridgeNumber L` plus any positive number.
+bounds the total curvature by `2π b` plus any positive number.
 
 -- Ref: [milnor1950] J. Milnor, On the total curvature of knots, Ann. of Math. 52 (1950) 248–257.
 -/
@@ -201,34 +202,41 @@ def representatives (L : Set V) : Set (SmoothLink V) := {K | AmbientIsotopic L K
 def IsTame (L : Set V) : Prop := (representatives L).Nonempty
 
 /-- **The bridge number**: the least number of maxima of a height function on a link isotopic
-to `L`. -/
-noncomputable def bridgeNumber (L : Set V) : ℕ :=
-  sInf {n | ∃ K ∈ representatives L, ∃ u, K.IsMorse u ∧ K.maxima u = n}
+to `L`, attained by some representative and direction. -/
+def IsBridgeNumber (L : Set V) (b : ℕ) : Prop :=
+  IsLeast {n | ∃ K ∈ representatives L, ∃ u, K.IsMorse u ∧ K.maxima u = n} b
+
+theorem IsBridgeNumber.unique {L : Set V} {b c : ℕ} (hb : IsBridgeNumber L b)
+    (hc : IsBridgeNumber L c) : b = c :=
+  IsLeast.unique hb hc
 
 variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
 
 lemma SmoothLink.ae_isMorse (K : SmoothLink V) : ∀ᵐ u ∂(volume : Measure V), K.IsMorse u :=
   ae_all_iff.2 fun c => ae_morse (K.contDiff_deriv c) (periodic_deriv (K.periodic c)) (K.regular c)
 
+/-- A tame link has a bridge number. -/
+theorem IsTame.exists_isBridgeNumber {L : Set V} (hL : IsTame L) : ∃ b, IsBridgeNumber L b := by
+  obtain ⟨K, hK⟩ := hL
+  obtain ⟨u, hu⟩ := K.ae_isMorse.exists
+  exact ⟨_, Nat.sInf_mem ⟨_, K, hK, u, hu, rfl⟩, fun _ h => Nat.sInf_le h⟩
+
 /-- **Milnor's lower bound**: every smooth representative has total curvature at least `2π b(L)`. -/
-theorem two_pi_mul_bridgeNumber_le {L : Set V} {K : SmoothLink V} (hK : K ∈ representatives L) :
-    2 * Real.pi * bridgeNumber L ≤ K.totalCurvature :=
+theorem two_pi_mul_bridgeNumber_le {L : Set V} {b : ℕ} (hb : IsBridgeNumber L b) {K : SmoothLink V}
+    (hK : K ∈ representatives L) : 2 * Real.pi * b ≤ K.totalCurvature :=
   mul_le_sum_curv K.contDiff_deriv (fun c => periodic_deriv (K.periodic c)) K.regular _
-    (Eventually.of_forall fun u hu => Nat.sInf_le ⟨K, hK, u, hu, rfl⟩)
+    (Eventually.of_forall fun u hu => hb.2 ⟨K, hK, u, hu, rfl⟩)
 
 /-- **Milnor's theorem.** For a tame link `L` in a finite-dimensional real inner product space, the
 infimum of the total curvature over the smooth representatives of its isotopy class is `2π b(L)`. -/
-theorem milnor_bridge {L : Set V} (hL : IsTame L) :
-    IsGLB (SmoothLink.totalCurvature '' representatives L) (2 * Real.pi * bridgeNumber L) := by
-  refine ⟨?_, fun x hx => ?_⟩
+theorem milnor_bridge {L : Set V} (hL : IsTame L) : ∃ b, IsBridgeNumber L b ∧
+    IsGLB (SmoothLink.totalCurvature '' representatives L) (2 * Real.pi * b) := by
+  obtain ⟨b, hbL⟩ := hL.exists_isBridgeNumber
+  refine ⟨b, hbL, ?_, fun x hx => ?_⟩
   · rintro _ ⟨K, hK, rfl⟩
-    exact two_pi_mul_bridgeNumber_le hK
+    exact two_pi_mul_bridgeNumber_le hbL hK
   -- a representative and a direction with `b(L)` maxima
-  obtain ⟨K, hK, u, hu, hb⟩ : bridgeNumber L ∈
-      {n | ∃ K ∈ representatives L, ∃ u, K.IsMorse u ∧ K.maxima u = n} := by
-    obtain ⟨K, hK⟩ := hL
-    obtain ⟨u, hu⟩ := K.ae_isMorse.exists
-    exact Nat.sInf_mem ⟨_, K, hK, u, hu, rfl⟩
+  obtain ⟨K, hK, u, hu, hb⟩ := hbL.1
   rcases Nat.eq_zero_or_pos K.m with hm | hm
   · haveI : IsEmpty (Fin K.m) := by rw [hm]; infer_instance
     refine (hx ⟨K, hK, rfl⟩).trans ?_
@@ -269,7 +277,7 @@ theorem milnor_bridge {L : Set V} (hL : IsTame L) :
   rw [K.totalCurvature_flatten he hε]
   calc _ ≤ ∑ c, (2 * Real.pi * maxNum (deriv (K.γ c)) e + η / K.m) :=
         Finset.sum_le_sum fun c _ => hbound c ε hε (hεc c)
-    _ = 2 * Real.pi * bridgeNumber L + η := by
+    _ = 2 * Real.pi * b + η := by
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← hb, SmoothLink.maxima, Finset.sum_const,
           Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_div_cancel₀ _ hm'.ne']
         push_cast
@@ -277,7 +285,8 @@ theorem milnor_bridge {L : Set V} (hL : IsTame L) :
 
 /-- **Milnor's theorem in `ℝ³`**, as `prop:milnor-total-curvature-bridge` states it. -/
 theorem milnor_bridge_three {L : Set (EuclideanSpace ℝ (Fin 3))} (hL : IsTame L) :
-    IsGLB (SmoothLink.totalCurvature '' representatives L) (2 * Real.pi * bridgeNumber L) :=
+    ∃ b, IsBridgeNumber L b ∧
+      IsGLB (SmoothLink.totalCurvature '' representatives L) (2 * Real.pi * b) :=
   milnor_bridge hL
 
 end QOU.Transcendental.Knot.MilnorSmooth
