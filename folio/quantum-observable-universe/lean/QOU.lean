@@ -990,6 +990,16 @@ import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import MathlibExt.CupEigenspace
 import MathlibExt.FreeGradedCommutative
 import MathlibExt.FundamentalClass
+import MathlibExt.AmalgamFirstLetter
+import MathlibExt.AmalgamGates
+import MathlibExt.BraidBlocks
+import MathlibExt.CrossingChains
+import MathlibExt.CrossingChainsSum
+import MathlibExt.GateChains
+import MathlibExt.LinkVolumeClass
+import MathlibExt.OrbitChains
+import QOU.MassTheory.BranchMeanVolume
+import QOU.Transcendental.MathlibExt.LinkVolume
 import MathlibExt.GradedCommutativeSeries
 import MathlibExt.InjectionMeasurable
 import MathlibExt.InjectionPairs
