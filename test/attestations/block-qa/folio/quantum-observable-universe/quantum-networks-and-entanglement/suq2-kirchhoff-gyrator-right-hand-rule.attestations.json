@@ -77,8 +77,8 @@
       },
       {
         "field_hash": {
-          "md": "cc5c87c0f7d6",
-          "ts": "ed45d9eac6d9"
+          "md": "eef082a87d5a",
+          "ts": "3260b89aeaa0"
         },
         "result": "pass",
         "reviewer": {
@@ -86,10 +86,10 @@
           "id": "agent:cited-results-in-lean",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-23T10:59:26.000Z",
-        "reviewed_sha": "cf989dd9e83a43e6d956980a00a8af11a2d01609",
-        "evidence": "Read item 4 of the statement, its proof paragraph and temperley_lieb_loop_rule in Suq2NetworkElectrodynamics.lean side by side; the other items are unchanged.",
-        "notes": "Reviewed by the agent that wrote the change. The loop rule is now a conjunct of suq2_network_electrodynamics_full: both zigzag identities for capMat and cupStd, and the state sum of n disjoint loops equals tlSignedLoopWeight (q + qinv) n. The first paragraph of the statement (identification of the fibre of V_0) stays a hypothesis named as such and is not part of the Lean statement."
+        "reviewed_at": "2026-12-23T15:48:10.000Z",
+        "reviewed_sha": "194d6eb313eb3fa68a20d028cefba49c29b4997c",
+        "evidence": "Read statement, proof block and QOU/Core/Suq2NetworkElectrodynamics.lean side by side after the setting paragraph changed.",
+        "notes": "Reviewed by the agent that edited the block. The four items and suq2_network_electrodynamics_full are unchanged. The former cited input is now prop:rank-two-fibre-jimbo-braiding (MathlibExt/UqRankTwoFibre.lean); that the fibre is the two-dimensional module is a hypothesis of the setting."
       }
     ]
   }

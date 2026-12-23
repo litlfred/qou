@@ -87,8 +87,8 @@ theorem sub (h : Near z r) (h' : Near w s) : Near (z - w) (r - s) := by
   rw [sub_eq_add_neg, sub_eq_add_neg]
   exact h.add h'.neg
 
-/-- The estimate behind `Near.mul`, in any linearly ordered field. -/
-theorem abs_mul_sub_lt {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+/-- The estimate behind `Near.mul`, in any linearly ordered commutative ring. -/
+theorem abs_mul_sub_lt {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
     {x y a b M δ : F} (hb : |b| < M) (hx : |x| < M)
     (hxa : |x - a| < δ) (hyb : |y - b| < δ) : |x * y - a * b| < 2 * M * δ := by
   calc |x * y - a * b| = |x * (y - b) + b * (x - a)| := by ring_nf

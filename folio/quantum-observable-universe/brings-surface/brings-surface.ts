@@ -113,6 +113,8 @@ export default chapter({
         "tetraplectic-askey-localisation",
         "tetraplectic-sw-localisation-bridge",
         "mi-sw-abelianisation",
+        "principal-bundle-smooth-section",
+        "principal-bundle-smooth-section-proof",
         "su2-bundle-sphere-trivial",
         "su2-bundle-sphere-trivial-proof",
         "mi-sw-abelianisation-cartan",

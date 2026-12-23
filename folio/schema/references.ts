@@ -1108,6 +1108,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+  { id: "morton1999" },
 
   // ── Cromwell 1989 ─────────────────────────────────────────────
   { id: "cromwell1989" },
@@ -2467,6 +2468,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "birman-menasco-II2006" },
 
   { id: "frigerio2006" },
+
+  { id: "frigerio-moraschini2021" },
 
   { id: "mellor-melvin2003" },
 

@@ -72,6 +72,7 @@ export default chapter({
         "suq2-circuits-groebner-intro",
         "kron-groebner-elimination",
         "kron-groebner-elimination-proof",
+        "rank-two-fibre-jimbo-braiding",
         "suq2-kirchhoff-gyrator-right-hand-rule",
         "suq2-kirchhoff-gyrator-right-hand-rule-proof",
       ],
