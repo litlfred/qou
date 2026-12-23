@@ -4,7 +4,7 @@ import MathlibExt.HasseDavenportComplex
 import MathlibExt.HasseDavenportCharTwo
 
 /-!
-# The Hasse–Davenport product formula: the named statement and its reduction to orders `≥ 3`
+# The Hasse–Davenport product formula: the named statement and its proof
 
 Purely algebraic (finite fields, multiplicative and additive characters, Gauss sums); moved
 out of `QOU.Transcendental.Zeta.GammaGaussSpectralDual` by the per-theorem strangler, with
@@ -23,7 +23,8 @@ section Spectral
 variable {F : Type*} [CommRing F] [IsDomain F] [Fintype F]
 
 variable (F) in
-/-- **Hasse–Davenport product formula (cited theorem, Mathlib gap).** For `ρ` of exact order
+/-- **Hasse–Davenport product formula, as a named statement** (proved below for every finite field:
+`hasseDavenportProduct`). For `ρ` of exact order
 `n` and `χ` with `χ ρ^j ≠ 1` for all `j < n`:
 `∏_{j<n} g(χ ρ^j) = χ(n)^{-n} · g(χ^n) · ∏_{1 ≤ j < n} g(ρ^j)`
 (Mathlib's Gauss sum of the trivial character is `g(1) = -1` for primitive `ψ`; the classical
