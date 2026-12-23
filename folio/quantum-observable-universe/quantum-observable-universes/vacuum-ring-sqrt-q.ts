@@ -2,12 +2,12 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:vacuum-ring-sqrt-q",
-  title: "The braiding of a model gives a square root of its parameter $q$",
+  title: "The standard rank-two braiding with a cup and a cap gives a square root of $q$",
   proofs: ["prf:vacuum-ring-sqrt-q"],
   lean: { ref: "qou:QOU.QuantumObservableUniverses.vacuum_ring_sqrt_q",
     validation: "not_checked",
   },
-  uses: ["def:snake-identity", "def:aether-parameter", "prop:vacuum-ring-sqrt-q-criterion"],
+  uses: ["def:snake-identity", "def:aether-parameter", "prop:quantum-observable-universe-exists", "prop:vacuum-ring-sqrt-q-criterion"],
   tags: ["vacuum-ring", "aether-ring", "braiding", "inertia", "ribbon"],
   authorNotes: [
     {

@@ -7,14 +7,14 @@ export default theorem({
   lean: { ref: "qou:QOU.QuantumObservableUniverses.fundamental_object_simple",
     validation: "not_checked",
   },
-  uses: ["def:quantum-observable-universe", "def:fundamental-object", "thm:fusion-from-simple-fundamental-object"],
+  uses: ["def:quantum-observable-universe", "def:fundamental-object", "prop:quantum-observable-universe-exists", "thm:fusion-from-simple-fundamental-object"],
   cites: ["wigner1939"],
   tags: ["fundamental-object", "fusion", "named-choice", "braiding"],
   authorNotes: [
     {
       kind: "status",
       date: "2026-12-23",
-      body: "Proved over any commutative ring in which q^2 - 1 is not a zero divisor; the counting ring may have zero divisors. Lean: MathlibExt/QuantumSL2/SimpleEnd.lean. The remarks on what it needs are in QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean (faithful_on_end_of_faithful_on_end_tensor, n68_jet_counterexample).",
+      body: "Proved over any commutative ring in which q^2 - 1 is not a zero divisor; the counting ring may have zero divisors. The form r c_q of the braiding is a hypothesis: in the q-faithful witness (QOU/Core/QFaithfulObservableUniverseWitness.lean) V is a sum of two weight lines and is not simple, so the axioms alone do not give the statement. Lean: MathlibExt/QuantumSL2/SimpleEnd.lean. The remarks on what it needs are in QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean (faithful_on_end_of_faithful_on_end_tensor, n68_jet_counterexample).",
     },
     {
       kind: "status",
