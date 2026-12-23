@@ -66,7 +66,6 @@ from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 60)
 
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402

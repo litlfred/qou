@@ -65,7 +65,6 @@ import mpmath as mp
 from qou_substrate import precision as _precision
 from qou_substrate.witness import WitnessBuilder
 
-mp.mp.dps = _precision.COMPUTE_DPS
 
 _FAILURES: list[str] = []
 _CHECKS: list[dict] = []
@@ -99,6 +98,11 @@ def letters(q: mp.mpf, delta: mp.mpf) -> dict[str, mp.mpf]:
 
 
 def main() -> int:
+    with mp.workdps(max(_precision.COMPUTE_DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     q = q0_proton()
     print(f"proton pin q0 = {mp.nstr(q, 25)}   dps = {mp.mp.dps}   convention D")
 

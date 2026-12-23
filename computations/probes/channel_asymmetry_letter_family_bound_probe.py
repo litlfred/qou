@@ -202,12 +202,12 @@ from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
-mp.mp.dps = 50
-TOL = mp.mpf(10) ** -40
+with mp.workdps(max(50, mp.mp.dps)):
+    TOL = mp.mpf(10) ** -40
 
-# nature, for comparison only (AME2020 / scattering); never an input
-B_PN_3S1 = AME_B_DEUTERON_MEV_VALIDATION      # deuteron, bound
-B_T1_SCALE = mp.mpf("0.066")       # np 1S0 virtual state -- SAME pair as the
+    # nature, for comparison only (AME2020 / scattering); never an input
+    B_PN_3S1 = AME_B_DEUTERON_MEV_VALIDATION      # deuteron, bound
+    B_T1_SCALE = mp.mpf("0.066")       # np 1S0 virtual state -- SAME pair as the
                                    # deuteron, differing only in isospin.
                                    # CORRECTED from 0.1 (= pp/nn, a DIFFERENT
                                    # pair): a CHANNEL ratio must compare one
@@ -240,6 +240,11 @@ def R_of(d, h):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP
     h = q - 1 / q
     dx = flavor_split_leading(q)

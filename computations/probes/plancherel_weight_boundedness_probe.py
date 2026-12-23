@@ -63,6 +63,13 @@ def main() -> int:
         engine="python (Fraction)",
     )
 
+    from decimal import Decimal, localcontext
+
+    def _fmt_frac(frac: Fraction) -> str:
+        with localcontext() as ctx:
+            ctx.prec = 30
+            return str(Decimal(frac.numerator) / Decimal(frac.denominator))
+
     N_RANGE = range(1, 9)  # n = 1 … 8
 
     per_n_results = []
@@ -86,7 +93,7 @@ def main() -> int:
                 "dim_V_lambda": f_lam,
                 "w_lambda_num": w_lam.numerator,
                 "w_lambda_den": w_lam.denominator,
-                "w_lambda_float": float(w_lam),
+                "w_lambda_float": _fmt_frac(w_lam),
                 "in_unit_interval": 0 <= w_lam <= 1,
             })
         deviation = abs(total - Fraction(1))
@@ -100,8 +107,8 @@ def main() -> int:
                                         for p in per_lambda),
             "weights_sum_num": total.numerator,
             "weights_sum_den": total.denominator,
-            "weights_sum_float": float(total),
-            "normalisation_residue": float(deviation),
+            "weights_sum_float": _fmt_frac(total),
+            "normalisation_residue": _fmt_frac(deviation),
             "per_lambda": per_lambda,
         })
 
@@ -120,17 +127,17 @@ def main() -> int:
         .set_content_block("prop:plancherel-weight-boundedness")
         .add_parameter("n_range_probed", f"{min(N_RANGE)}..{max(N_RANGE)}")
         .add_parameter("max_normalisation_deviation",
-                       float(max_normalisation_deviation))
+                       _fmt_frac(max_normalisation_deviation))
         .add_parameter("min_weight_seen_over_all_n",
-                       float(min_weight_seen))
+                       _fmt_frac(min_weight_seen))
         .add_parameter("max_weight_seen_over_all_n",
-                       float(max_weight_seen))
+                       _fmt_frac(max_weight_seen))
         .add_data("per_n_results", per_n_results)
         .add_assertion(
             name="all_plancherel_weights_in_unit_interval",
-            computed=(0.0 if (0 <= min_weight_seen)
-                       and (max_weight_seen <= 1) else 1.0),
-            expected=0.0, tolerance=0.0,
+            computed=(0 if (0 <= min_weight_seen)
+                      and (max_weight_seen <= 1) else 1),
+            expected=0, tolerance=0,
             unit=(
                 "boolean (0 = all w_λ ∈ [0,1] for n=1..8, 1 = some "
                 "out of range)"
@@ -142,8 +149,8 @@ def main() -> int:
         )
         .add_assertion(
             name="plancherel_weights_sum_exactly_one",
-            computed=float(max_normalisation_deviation),
-            expected=0.0, tolerance=0.0,
+            computed=_fmt_frac(max_normalisation_deviation),
+            expected="0", tolerance="0",
             unit=(
                 "max over n ∈ {1,…,8} of |Σ_λ w_λ − 1|  (rational, "
                 "exact)"
@@ -164,7 +171,7 @@ def main() -> int:
         print(f"  {r['n']:<3} {r['n_factorial']:<10} "
               f"{r['num_partitions']:<8} "
               f"{r['sum_of_squared_dims']:<10} {sum_str:<25} "
-              f"{r['normalisation_residue']:<12.2e}")
+              f"{float(r['normalisation_residue']):<12.2e}")
     return 0
 
 

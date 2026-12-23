@@ -378,7 +378,7 @@ mod tests {
         // Anchor constraints fix c_w = c_target_w, so feasibility ⇔
         // c_target is on the PSD cone (which it is — Borromean is
         // confined).  Solver returns c = c_target to ≤ 1e-6.
-        let q = 1.1097;
+        let q = crate::gram::Q_0;
         let report = solve_recovery_h_n(3, &[1, -2, 1, -2, 1, -2], q);
         assert_eq!(report.n_variables, 6); // |S_3| = 6
         assert_eq!(report.n_psd_blocks, 3); // partitions of 3

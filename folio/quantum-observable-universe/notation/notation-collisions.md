@@ -337,7 +337,7 @@ that a reader encountering a standard QCD noun misreads it in its continuum-scat
 | Term | Standard QCD meaning | What it means in this paper |
 |------|----------------------|-----------------------------|
 | **saturation** | small-$x$ gluon recombination; the saturation scale $Q_s(x)$ | three unrelated things: the *genus* saturation of $T_{2,9}$; **nuclear saturation**, meaning the $B/A$ plateau ([`QOU.Mass.CoordinationSaturation`](../lean/QOU/MassTheory/CoordinationSaturation.lean)); and "scales saturate" in the cosmological limits |
-| **shadowing** | nuclear shadowing; Gribov inelastic screening | **LP-dual shadow prices** $y_0^{\star}, y^{\star}$ — the binding-energy duals of [Knot operator selection as linear program with LP duality](../mass-theory/operator-selection-lp.md). Also "archimedean shadow" and the $a_1$ "parity shadow" |
+| **shadowing** | nuclear shadowing; Gribov inelastic screening | **LP-dual shadow prices** $y_0^{\star}, y^{\star}$ — the binding-energy duals of [Knot operator selection as linear program with LP duality](../mass-habiro-plancherel/operator-selection-lp.md). Also "archimedean shadow" and the $a_1$ "parity shadow" |
 | **diffraction** | Pomeron exchange; diffractive dissociation | **optical** diffraction — Fraunhofer, Airy, the double-slit chapter |
 | **S-matrix** | the scattering matrix | the **modular** $S$-matrix of a modular tensor category — the Reshetikhin–Turaev / Chern–Simons vacuum row and total quantum dimension $D = \sum_i d_i^2$ |
 | **Fourier transform** | conjugate to momentum or impact parameter | the discrete transform on $C_n$ (Lagrange resolvent), the **categorical** Fourier transform, and the adelic one. None is a transform over a transverse plane |

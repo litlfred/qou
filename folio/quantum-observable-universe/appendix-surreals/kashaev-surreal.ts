@@ -71,7 +71,7 @@ export default conjecture({
         "to *\"the cited Ohtsuki / Andersen\u2013Hansen expansion\"*, and " +
         "state that it is not re-derived here. That framing is weaker than " +
         "the truth and was written without checking: " +
-        "[`prop:one-loop-prefactor-provenance`](../mass-theory/one-loop-prefactor-provenance.md) " +
+        "[`prop:one-loop-prefactor-provenance`](../mass-archimedean-realisation/one-loop-prefactor-provenance.md) " +
         "**derives** both $3^{-1/4}$ and the power $3/2$ from the " +
         "one-variable saddle at $\\theta^\\ast = 5\\pi/6$ " +
         "(Lean `c_pow_four_eq_third`), and records that the $4_1$ " +
@@ -82,7 +82,7 @@ export default conjecture({
         "asymptotic and leaves the step from its two machine-checked " +
         "analytic inputs to the saddle hypotheses assumed; and the scope " +
         "stays (a), an asymptotic statement about $4_1$ alone.",
-      see: "folio/quantum-observable-universe/mass-theory/one-loop-prefactor-provenance.md",
+      see: "folio/quantum-observable-universe/mass-archimedean-realisation/one-loop-prefactor-provenance.md",
     },
     {
       kind: "status",

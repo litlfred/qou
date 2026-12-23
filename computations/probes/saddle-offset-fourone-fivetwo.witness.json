@@ -1,48 +1,48 @@
 {
   "engine": "fractions-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:08:37.596191+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:44:21.513165+00:00",
+  "commitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
   "assertions": [
     {
       "name": "fivetwo_offset_q0_reproduces_34_difference",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.5",
       "source": "o(0) = c^+(0) - c^-(0) = 4 - 3 = 1, the ι-odd {3,4} datum (DEFINED before compute; not tuned)"
     },
     {
       "name": "fourone_offset_vanishes_amphichiral",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0",
+      "expected": "0",
       "passed": true,
       "tolerance": "0.5",
       "source": "amphichiral 4₁: single DT constant 3, v=(3,3) on diagonal"
     },
     {
       "name": "saddle_angle_split_chiral_vs_amphichiral",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.5",
       "source": "5₂ angle>0 (near-but-not-on), 4₁ angle=0 (on the saddle)"
     },
     {
       "name": "fivetwo_offset_is_q_deformed",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.5",
       "source": "o(q) is NOT a q-constant — the saddle genuinely deforms with q (picture: near-but-not-on, moves off the classical position)"
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 17,
   "computation": "saddle-offset-fourone-fivetwo",
   "scriptFile": "saddle_offset_fourone_fivetwo_probe.py",
-  "scriptHash": "5dbc7a73fce2",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "08c97c614220",
+  "scriptCommitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -145,41 +142,41 @@
         "3"
       ],
       "offset_q0": "1",
-      "saddle_angle_q0_deg": 8.13010235415598,
-      "magnitude_q0": 5.0,
-      "perp_offset_q0": 0.7071067811865475,
+      "saddle_angle_q0_deg": "8.13010235415597870314438744091",
+      "magnitude_q0": "5.0",
+      "perp_offset_q0": "0.707106781186547524400844362105",
       "offset_is_q_constant": false,
       "drift_samples": {
         "q=0.02": {
-          "c_plus": 3.3340531391785055,
-          "c_minus": 2.525032255881545,
-          "offset": 0.8090208832969608,
-          "angle_deg": 7.861673257325938,
-          "magnitude": 4.182307763437345,
+          "c_plus": "3.33405313917850540807038624591",
+          "c_minus": "2.52503225588154473902173771544",
+          "offset": "0.809020883296960669048648530472",
+          "angle_deg": "7.86167325732593785859770120766",
+          "magnitude": "4.18230776343734526697236969604",
           "trunc_stable": true
         },
         "q=0.05": {
-          "c_plus": 2.3256921184040795,
-          "c_minus": 1.8417081856209159,
-          "offset": 0.48398393278316365,
-          "angle_deg": 6.624409330427965,
-          "magnitude": 2.9666029175792876,
+          "c_plus": "2.32569211840407978302024841309",
+          "c_minus": "1.84170818562091597501539611816",
+          "offset": "0.483983932783163808004852294922",
+          "angle_deg": "6.62440933042796598966930988558",
+          "magnitude": "2.96660291757928778403580120653",
           "trunc_stable": true
         },
         "q=0.1": {
-          "c_plus": 0.7012880231073588,
-          "c_minus": 0.8413778039659319,
-          "offset": -0.14008978085857304,
-          "angle_deg": -5.188808847717874,
-          "magnitude": 1.095317990521639,
+          "c_plus": "0.70128802310735908",
+          "c_minus": "0.841377803965932146",
+          "offset": "-0.140089780858573066",
+          "angle_deg": "-5.18880884771787301477919275876",
+          "magnitude": "1.09531799052163949498270875475",
           "trunc_stable": true
         },
         "q=0.2": {
-          "c_plus": -1.6136725237229164,
-          "c_minus": -0.16699376731396542,
-          "offset": -1.446678756408951,
-          "angle_deg": -140.9083236550777,
-          "magnitude": 1.622290335340748,
+          "c_plus": "-1.61367252372291584",
+          "c_minus": "-0.166993767313965056",
+          "offset": "-1.446678756408950784",
+          "angle_deg": "-140.908323655077697291314471311",
+          "magnitude": "1.62229033534074753432455511422",
           "trunc_stable": false
         }
       },
@@ -191,12 +188,12 @@
         "3"
       ],
       "offset": "0",
-      "saddle_angle_deg": 0.0,
-      "magnitude": 4.242640687119285,
+      "saddle_angle_deg": "0.0",
+      "magnitude": "4.24264068711928514640506617263",
       "dt_spectrum": "{3} (amphichiral collapse of {3,4})",
       "offdiag_drift_cited": {
         "q_to_0": 3,
-        "substrate_R1": 1.5852,
+        "substrate_R1": "1.5852",
         "source": "StokesSymmetryConstant.lean (R1)"
       },
       "note": "structural: offset 0 by amphichirality (V(4₁)_odd = 0); the magnitude moves with q but the vector stays on the diagonal"

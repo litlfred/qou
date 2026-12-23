@@ -121,16 +121,17 @@ def main() -> int:
                             "derived_fraction": float(E_coul_derived/split_AME)})
     # Real numeric invariants (regression guards) — the mirror residual and the
     # derived-Coulomb fraction are the two quantities the gate verdict rests on.
+    from fractions import Fraction
     wb.add_assertion(
         name="he3_bondcount_residual_pct",
         computed=(B_HE3_bc - B_HE3) / B_HE3 * 100,
-        expected=-2.9686547, tolerance=1e-3, unit="percent",
+        expected=float(Fraction(-29686547, 10**7)), tolerance=1e-3, unit="percent",
         source=("³He linear-chain bond-count binding residual m_e·2·Vol(L6a4) vs AME; "
                 "the −2.97% is the whole A=3 mirror residual (current best, no fit)."))
     wb.add_assertion(
         name="derived_coulomb_fraction",
         computed=E_coul_derived / split_AME,
-        expected=0.31118811, tolerance=1e-5,
+        expected=float(Fraction(31118811, 10**8)), tolerance=1e-5,
         source=("tanh(ln q₀)·B_pp / (B_³H − B_³He): the DERIVED pp-Coulomb covers 31.1% "
                 "of the mirror split; the remaining 3.2× is the OPEN two-like-charge "
                 "EM-linking invariant (owner-gated; fit-closing is a CAL-4 violation)."))

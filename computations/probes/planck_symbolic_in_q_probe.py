@@ -83,7 +83,11 @@ from q_parameter import q_at  # noqa: E402  (proton pin — the standing default
 
 
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     q = sp.symbols("q", positive=True)
 
     hbar_q = (q - 1) / q

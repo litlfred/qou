@@ -1,8 +1,10 @@
 """Probe: 1->3 facet subdivision with energy shared by area. See preregistration.md (and its addendum).
 Geometry in mpmath (60 dps, no float64); Kennelly-star algebra exact in sympy."""
 import mpmath as mp, sympy as sp
-mp.mp.dps = 60
 def run(qv):
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run(qv)
+def _run(qv):
     q = mp.mpf(qv); x, y, z = mp.mpf(1), q, 1/q          # c(a,b), c(b,c), c(c,a)
     s = x*y + y*z + z*x; r = mp.sqrt(s); kap = 2*r
     ca, cb = y/r, z/r                                     # cot at a (opp bc), at b (opp ca)
