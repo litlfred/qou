@@ -138,8 +138,13 @@ import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import (  # noqa: E402
-    M_E_MEV, Q_NEUTRON_MEV, q_at, q_muon_at,
+    M_E_MEV, q_at, q_muon_at,
 )
+# This probe reproduces figures recorded against the AME-2020-derived decay
+# energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
+# 2022 since the owner ruling of 2026-12-22.
+from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
+Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
 
 set_compute_dps()
 

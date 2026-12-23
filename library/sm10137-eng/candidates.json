@@ -40,10 +40,9 @@
    "both": 4
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 27,
-   "proved-here": 3
+   "doc-cited-in-lean-unlinked-claim": 30
   },
-  "needs_lean_proof": 27
+  "needs_lean_proof": 29
  },
  "candidates": [
   {
@@ -149,11 +148,11 @@
    "block_id": "thm-sec-002-01",
    "block_iri": "library/sm10137-eng/blocks/thm-sec-002-01",
    "claim_id": "sm10137-eng#theorem:3",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/M1DescentDPPConvergence.lean:cs_margin_eventually"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `cs_margin_eventually`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",
@@ -258,11 +257,11 @@
    "block_id": "lem-sec-002-05",
    "block_iri": "library/sm10137-eng/blocks/lem-sec-002-05",
    "claim_id": "sm10137-eng#lemma:3",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/M1DescentDPPConvergence.lean:cs_margin_eventually"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `cs_margin_eventually`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "definition",
@@ -403,11 +402,11 @@
    "block_id": "thm-sec-004-02",
    "block_iri": "library/sm10137-eng/blocks/thm-sec-004-02",
    "claim_id": "sm10137-eng#theorem:3",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/M1DescentDPPConvergence.lean:cs_margin_eventually"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": false,
+   "lean_note": "This text is a sentence that mentions Theorem 3, not a statement; Theorem 3 itself is the entry `thm-sec-002-01`. No Lean is linked. Earlier link withdrawn, not this result: `cs_margin_eventually`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
