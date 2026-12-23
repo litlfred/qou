@@ -299,6 +299,7 @@ import CompactQuantumMetrics.SDPEmptyConstraints
 import CompactQuantumMetrics.SDPRealUniqueness
 import CompactQuantumMetrics.UniversalDifferentials
 import HeckeTemperleyLieb.AlternantWalk
+import HeckeTemperleyLieb.BaxterisedChain
 import HeckeTemperleyLieb.DemazureFiberTrace
 import HeckeTemperleyLieb.A3BranchingModulusReflection
 import HeckeTemperleyLieb.AxialDistanceBound
@@ -774,6 +775,9 @@ import QCalculus.CyclicFaddeevZeta4RingBridge
 import QCalculus.FaddeevSolutionSet
 import QCalculus.FigureEightRotated3DIndexConvention
 import QCalculus.FigureEightStokesDeterminant
+import QCalculus.FiveTwoStokesDeterminant
+import QCalculus.FiveTwoStokesQSeries
+import QCalculus.FiveTwoStokesSource
 import QCalculus.GGMFigureEightAllIndices
 import QCalculus.GGMFigureEightWronskian
 import QCalculus.GaroufalidisWheelerPochhammerModule
