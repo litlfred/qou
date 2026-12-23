@@ -70,6 +70,9 @@ theorem OfType.add_two {c : ℕ} (h : OfType c r) (t : ℤ) : r (t + 2) = r t :=
   · rw [show 2 * k + 2 = 2 * (k + 1) by ring, h.even, h.even]
   · rw [show 2 * k + 1 + 2 = 2 * (k + 1) + 1 by ring, h.odd, h.odd]
 
+theorem OfType.add_two' {c : ℕ} (h : OfType c r) (t : ℤ) : r (t + 1 + 1) = r t := by
+  rw [add_assoc]; exact h.add_two t
+
 theorem OfType.pair {c : ℕ} (h : OfType c r) (s : ℤ) :
     r s = r₀ c ∧ r (s + 1) = c ∨ r s = c ∧ r (s + 1) = r₀ c := by
   rcases Int.even_or_odd' s with ⟨k, rfl | rfl⟩
@@ -401,10 +404,13 @@ theorem closed_of_ray {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) (hg : Tro
         (by rw [e, g0]) (by rw [e', g1]) (hW.translate _)
       rwa [show -1 + period c + 2 * (k + 1) = 2 * k + 1 + period c by ring, e] at this
 
-/-- **The product of the mutation factors is periodic**, for every solution of the tropical
-recursion and every Y-system of finite type. -/
-theorem closed_of_tropical {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) (ha : Tropical r a) :
-    Closed A Q r κ (period c) a := by
+/-- **Every solution of the tropical recursion is a sum of rays** of equal signs, as an induction
+principle. -/
+theorem Tropical.ray_induction {c : ℕ} (hc : OfType c r) {P : (ℤ → ℤ) → Prop}
+    (zero : P fun _ => 0)
+    (ray : ∀ g s, Tropical r g → g s = -1 → g (s + 1) = 0 → P g)
+    (add : ∀ a g, P a → P g → Tropical r a → Tropical r g → SameSign a g → P fun t => a t + g t)
+    (ha : Tropical r a) : P a := by
   -- induction on the sum of the negative values over one period
   have hT0 : 0 < period c := by simp only [period]; positivity
   let N : (ℤ → ℤ) → ℕ := fun a => ∑ t ∈ Finset.range (coxeterNumber c + 2), (-a t).toNat
@@ -412,7 +418,7 @@ theorem closed_of_tropical {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) (ha 
   | _ n ih =>
     by_cases h0 : ∀ t, 0 ≤ a t
     · have : a = fun _ => 0 := funext fun t => ha.eq_zero hc h0 t
-      rw [this]; exact Closed.zero _
+      rw [this]; exact zero
     · push_neg at h0
       obtain ⟨s, hs⟩ := h0
       obtain ⟨g, hg, g0, g1⟩ := exists_tropical r s (-1) 0
@@ -441,7 +447,291 @@ theorem closed_of_tropical {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) (ha 
         refine Finset.sum_pos' (fun _ _ => Nat.zero_le _) ⟨(s % period c).toNat, ?_, ?_⟩
         · rw [Finset.mem_range]; simp only [period] at hl hm ⊢; omega
         · rw [Int.toNat_of_nonneg hm, hv]; norm_num
-      have := (ih _ (by omega) hb rfl).add hp (closed_of_ray (A := A) hc hp hg g0 g1) hg hss
+      have := add _ _ (ih _ (by omega) hb rfl) (ray g s hg g0 g1) hb hg hss
       simpa using this
+
+/-- **The product of the mutation factors is periodic**, for every solution of the tropical
+recursion and every Y-system of finite type. -/
+theorem closed_of_tropical {c : ℕ} (hc : OfType c r) (hp : Params Q r κ) (ha : Tropical r a) :
+    Closed A Q r κ (period c) a :=
+  ha.ray_induction hc (Closed.zero _) (fun _ _ hg g0 g1 => closed_of_ray hc hp hg g0 g1)
+    fun _ _ h1 h2 _ hg hs => h1.add hp h2 hg hs
+
+/-- The change of a matrix entry in one mutation, as a function of the two exponents. -/
+def bump (a b : ℤ) : ℤ := max a 0 * max (-b) 0 - max (-a) 0 * max b 0
+
+theorem bump_neg_one (b : ℤ) : bump (-1) b = -max b 0 := by simp [bump]
+theorem bump_zero (b : ℤ) : bump 0 b = 0 := by simp [bump]
+theorem bump_one (b : ℤ) : bump 1 b = max (-b) 0 := by simp [bump]
+theorem bump_two (b : ℤ) : bump 2 b = 2 * max (-b) 0 := by simp [bump]
+theorem bump_three (b : ℤ) : bump 3 b = 3 * max (-b) 0 := by simp [bump]
+
+/-- The positive and negative parts of an integer, by its sign. -/
+theorem max_parts (x : ℤ) : (max x 0 = x ∧ max (-x) 0 = 0 ∧ 0 ≤ x) ∨
+    (max x 0 = 0 ∧ max (-x) 0 = -x ∧ x ≤ 0) := by omega
+
+private theorem bumps_four {x0 x1 x2 : ℤ}
+    (w2 : x2 = 0 * max x1 0 - x0) :
+    bump (-1) x0 + bump 0 x1 + bump 1 x2 = 0 := by
+  simp only [bump_neg_one, bump_zero, bump_one, bump_two, bump_three]
+  obtain ⟨p0, q0, s0⟩ | ⟨p0, q0, s0⟩ := max_parts x0
+  all_goals rw [p0]; clear p0 q0
+  all_goals obtain ⟨p1, q1, s1⟩ | ⟨p1, q1, s1⟩ := max_parts x1
+  all_goals rw [p1] at w2; clear p1
+  all_goals clear q1
+  all_goals obtain ⟨p2, q2, s2⟩ | ⟨p2, q2, s2⟩ := max_parts x2
+  all_goals rw [q2]; clear p2 q2
+  all_goals omega
+
+private theorem bumps_five {x0 x1 x2 x3 : ℤ}
+    (w2 : x2 = 1 * max x1 0 - x0)
+    (w3 : x3 = 1 * max x2 0 - x1) :
+    bump (-1) x0 + bump 0 x1 + bump 1 x2 + bump 1 x3 = 0 := by
+  simp only [bump_neg_one, bump_zero, bump_one, bump_two, bump_three]
+  obtain ⟨p0, q0, s0⟩ | ⟨p0, q0, s0⟩ := max_parts x0
+  all_goals rw [p0]; clear p0 q0
+  all_goals obtain ⟨p1, q1, s1⟩ | ⟨p1, q1, s1⟩ := max_parts x1
+  all_goals rw [p1] at w2; clear p1
+  all_goals clear q1
+  all_goals obtain ⟨p2, q2, s2⟩ | ⟨p2, q2, s2⟩ := max_parts x2
+  all_goals rw [p2] at w3; clear p2
+  all_goals rw [q2]; clear q2
+  all_goals obtain ⟨p3, q3, s3⟩ | ⟨p3, q3, s3⟩ := max_parts x3
+  all_goals rw [q3]; clear p3 q3
+  all_goals omega
+
+private theorem bumps_six {x0 x1 x2 x3 x4 : ℤ}
+    (w2 : x2 = 2 * max x1 0 - x0)
+    (w3 : x3 = 1 * max x2 0 - x1)
+    (w4 : x4 = 2 * max x3 0 - x2) :
+    bump (-1) x0 + bump 0 x1 + bump 1 x2 + bump 2 x3 + bump 1 x4 = 0 := by
+  simp only [bump_neg_one, bump_zero, bump_one, bump_two, bump_three]
+  obtain ⟨p0, q0, s0⟩ | ⟨p0, q0, s0⟩ := max_parts x0
+  all_goals rw [p0]; clear p0 q0
+  all_goals obtain ⟨p1, q1, s1⟩ | ⟨p1, q1, s1⟩ := max_parts x1
+  all_goals rw [p1] at w2; clear p1
+  all_goals clear q1
+  all_goals obtain ⟨p2, q2, s2⟩ | ⟨p2, q2, s2⟩ := max_parts x2
+  all_goals rw [p2] at w3; clear p2
+  all_goals rw [q2]; clear q2
+  all_goals obtain ⟨p3, q3, s3⟩ | ⟨p3, q3, s3⟩ := max_parts x3
+  all_goals rw [p3] at w4; clear p3
+  all_goals rw [q3]; clear q3
+  all_goals try (exfalso; omega)
+  all_goals obtain ⟨p4, q4, s4⟩ | ⟨p4, q4, s4⟩ := max_parts x4
+  all_goals rw [q4]; clear p4 q4
+  all_goals omega
+
+private theorem bumps_six' {x0 x1 x2 x3 x4 : ℤ}
+    (w2 : x2 = 1 * max x1 0 - x0)
+    (w3 : x3 = 2 * max x2 0 - x1)
+    (w4 : x4 = 1 * max x3 0 - x2) :
+    bump (-1) x0 + bump 0 x1 + bump 1 x2 + bump 1 x3 + bump 1 x4 = 0 := by
+  simp only [bump_neg_one, bump_zero, bump_one, bump_two, bump_three]
+  obtain ⟨p0, q0, s0⟩ | ⟨p0, q0, s0⟩ := max_parts x0
+  all_goals rw [p0]; clear p0 q0
+  all_goals obtain ⟨p1, q1, s1⟩ | ⟨p1, q1, s1⟩ := max_parts x1
+  all_goals rw [p1] at w2; clear p1
+  all_goals clear q1
+  all_goals obtain ⟨p2, q2, s2⟩ | ⟨p2, q2, s2⟩ := max_parts x2
+  all_goals rw [p2] at w3; clear p2
+  all_goals rw [q2]; clear q2
+  all_goals obtain ⟨p3, q3, s3⟩ | ⟨p3, q3, s3⟩ := max_parts x3
+  all_goals rw [p3] at w4; clear p3
+  all_goals rw [q3]; clear q3
+  all_goals try (exfalso; omega)
+  all_goals obtain ⟨p4, q4, s4⟩ | ⟨p4, q4, s4⟩ := max_parts x4
+  all_goals rw [q4]; clear p4 q4
+  all_goals omega
+
+private theorem bumps_eight {x0 x1 x2 x3 x4 x5 x6 : ℤ}
+    (w2 : x2 = 3 * max x1 0 - x0)
+    (w3 : x3 = 1 * max x2 0 - x1)
+    (w4 : x4 = 3 * max x3 0 - x2)
+    (w5 : x5 = 1 * max x4 0 - x3)
+    (w6 : x6 = 3 * max x5 0 - x4) :
+    bump (-1) x0 + bump 0 x1 + bump 1 x2 + bump 3 x3 + bump 2 x4 + bump 3 x5 + bump 1 x6 = 0 := by
+  simp only [bump_neg_one, bump_zero, bump_one, bump_two, bump_three]
+  obtain ⟨p0, q0, s0⟩ | ⟨p0, q0, s0⟩ := max_parts x0
+  all_goals rw [p0]; clear p0 q0
+  all_goals obtain ⟨p1, q1, s1⟩ | ⟨p1, q1, s1⟩ := max_parts x1
+  all_goals rw [p1] at w2; clear p1
+  all_goals clear q1
+  all_goals obtain ⟨p2, q2, s2⟩ | ⟨p2, q2, s2⟩ := max_parts x2
+  all_goals rw [p2] at w3; clear p2
+  all_goals rw [q2]; clear q2
+  all_goals obtain ⟨p3, q3, s3⟩ | ⟨p3, q3, s3⟩ := max_parts x3
+  all_goals rw [p3] at w4; clear p3
+  all_goals rw [q3]; clear q3
+  all_goals try (exfalso; omega)
+  all_goals obtain ⟨p4, q4, s4⟩ | ⟨p4, q4, s4⟩ := max_parts x4
+  all_goals rw [p4] at w5; clear p4
+  all_goals rw [q4]; clear q4
+  all_goals try (exfalso; omega)
+  all_goals obtain ⟨p5, q5, s5⟩ | ⟨p5, q5, s5⟩ := max_parts x5
+  all_goals rw [p5] at w6; clear p5
+  all_goals rw [q5]; clear q5
+  all_goals try (exfalso; omega)
+  all_goals obtain ⟨p6, q6, s6⟩ | ⟨p6, q6, s6⟩ := max_parts x6
+  all_goals rw [q6]; clear p6 q6
+  all_goals omega
+
+private theorem bumps_eight' {x0 x1 x2 x3 x4 x5 x6 : ℤ}
+    (w2 : x2 = 1 * max x1 0 - x0)
+    (w3 : x3 = 3 * max x2 0 - x1)
+    (w4 : x4 = 1 * max x3 0 - x2)
+    (w5 : x5 = 3 * max x4 0 - x3)
+    (w6 : x6 = 1 * max x5 0 - x4) :
+    bump (-1) x0 + bump 0 x1 + bump 1 x2 + bump 1 x3 + bump 2 x4 + bump 1 x5 + bump 1 x6 = 0 := by
+  simp only [bump_neg_one, bump_zero, bump_one, bump_two, bump_three]
+  obtain ⟨p0, q0, s0⟩ | ⟨p0, q0, s0⟩ := max_parts x0
+  all_goals rw [p0]; clear p0 q0
+  all_goals obtain ⟨p1, q1, s1⟩ | ⟨p1, q1, s1⟩ := max_parts x1
+  all_goals rw [p1] at w2; clear p1
+  all_goals clear q1
+  all_goals obtain ⟨p2, q2, s2⟩ | ⟨p2, q2, s2⟩ := max_parts x2
+  all_goals rw [p2] at w3; clear p2
+  all_goals rw [q2]; clear q2
+  all_goals obtain ⟨p3, q3, s3⟩ | ⟨p3, q3, s3⟩ := max_parts x3
+  all_goals rw [p3] at w4; clear p3
+  all_goals rw [q3]; clear q3
+  all_goals try (exfalso; omega)
+  all_goals obtain ⟨p4, q4, s4⟩ | ⟨p4, q4, s4⟩ := max_parts x4
+  all_goals rw [p4] at w5; clear p4
+  all_goals rw [q4]; clear q4
+  all_goals try (exfalso; omega)
+  all_goals obtain ⟨p5, q5, s5⟩ | ⟨p5, q5, s5⟩ := max_parts x5
+  all_goals rw [p5] at w6; clear p5
+  all_goals rw [q5]; clear q5
+  all_goals try (exfalso; omega)
+  all_goals obtain ⟨p6, q6, s6⟩ | ⟨p6, q6, s6⟩ := max_parts x6
+  all_goals rw [q6]; clear p6 q6
+  all_goals omega
+
+/-- The bumps along a ray add up to zero over one period. -/
+theorem bump_sum_ray {r : ℤ → ℤ} {c : ℕ} (hc : OfType c r) {g b : ℤ → ℤ} (hg : Tropical r g)
+    (hb' : Tropical (fun t => r (t + 1)) b) {s : ℤ} (g0 : g s = -1) (g1 : g (s + 1) = 0) :
+    ∑ n ∈ Finset.range (coxeterNumber c + 2), bump (g (s + n)) (b (s + n)) = 0 := by
+  have e4 : coxeterNumber c + 2 = 4 → bump (g s) (b s) + bump (g (s + 1)) (b (s + 1)) +
+        bump (g (s + 2)) (b (s + 2)) + bump (g (s + 3)) (b (s + 3)) = 0 →
+      ∑ n ∈ Finset.range (coxeterNumber c + 2), bump (g (s + n)) (b (s + n)) = 0 := fun h h' => by
+    rw [h, ← h']
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.cast_ofNat, Nat.cast_zero,
+      Nat.cast_one, add_zero, zero_add]
+  have e5 : coxeterNumber c + 2 = 5 → bump (g s) (b s) + bump (g (s + 1)) (b (s + 1)) +
+        bump (g (s + 2)) (b (s + 2)) + bump (g (s + 3)) (b (s + 3)) + bump (g (s + 4)) (b (s +
+        4)) = 0 →
+      ∑ n ∈ Finset.range (coxeterNumber c + 2), bump (g (s + n)) (b (s + n)) = 0 := fun h h' => by
+    rw [h, ← h']
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.cast_ofNat, Nat.cast_zero,
+      Nat.cast_one, add_zero, zero_add]
+  have e6 : coxeterNumber c + 2 = 6 → bump (g s) (b s) + bump (g (s + 1)) (b (s + 1)) +
+        bump (g (s + 2)) (b (s + 2)) + bump (g (s + 3)) (b (s + 3)) + bump (g (s + 4)) (b (s +
+        4)) + bump (g (s + 5)) (b (s + 5)) = 0 →
+      ∑ n ∈ Finset.range (coxeterNumber c + 2), bump (g (s + n)) (b (s + n)) = 0 := fun h h' => by
+    rw [h, ← h']
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.cast_ofNat, Nat.cast_zero,
+      Nat.cast_one, add_zero, zero_add]
+  have e8 : coxeterNumber c + 2 = 8 → bump (g s) (b s) + bump (g (s + 1)) (b (s + 1)) +
+        bump (g (s + 2)) (b (s + 2)) + bump (g (s + 3)) (b (s + 3)) + bump (g (s + 4)) (b (s +
+        4)) + bump (g (s + 5)) (b (s + 5)) + bump (g (s + 6)) (b (s + 6)) + bump (g (s +
+        7)) (b (s + 7)) = 0 →
+      ∑ n ∈ Finset.range (coxeterNumber c + 2), bump (g (s + n)) (b (s + n)) = 0 := fun h h' => by
+    rw [h, ← h']
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.cast_ofNat, Nat.cast_zero,
+      Nat.cast_one, add_zero, zero_add]
+  have hT := hc.cases s
+  have wg := hg.window hc.add_two s rfl rfl
+  have wb := hb'.window (fun t => by rw [add_right_comm, hc.add_two]) s rfl rfl
+  rw [hc.add_two' s] at wb
+  have hc3 := hc.le
+  rcases hT with ⟨h0, h1, hT⟩ | ⟨h0, h1, hT⟩ | ⟨h0, h1, hT⟩ | ⟨h0, h1, hT⟩ | ⟨h0, h1, hT⟩ |
+      ⟨h0, h1, hT⟩ <;> rw [h0, h1] at wg wb <;>
+    obtain ⟨v2, v3, v4, v5, v6, v7, -, -⟩ := wg <;>
+    obtain ⟨w2, w3, w4, w5, w6, w7, -, -⟩ := wb <;>
+    rw [g1, g0] at v2 <;> rw [v2, g1] at v3 <;>
+    norm_num at v2 v3 <;> rw [v3, v2] at v4 <;> norm_num at v4 <;> rw [v4, v3] at v5 <;>
+    norm_num at v5 <;> rw [v5, v4] at v6 <;> norm_num at v6 <;> rw [v6, v5] at v7 <;>
+    norm_num at v7
+  · exact e4 (by exact_mod_cast hT) (by
+      rw [g0, g1, v2, v3, bumps_four w2, bump_zero, add_zero])
+  · exact e5 (by exact_mod_cast hT) (by
+      rw [g0, g1, v2, v3, v4, bumps_five w2 w3, bump_zero, add_zero])
+  · exact e6 (by exact_mod_cast hT) (by
+      rw [g0, g1, v2, v3, v4, v5, bumps_six w2 w3 w4, bump_zero, add_zero])
+  · exact e6 (by exact_mod_cast hT) (by
+      rw [g0, g1, v2, v3, v4, v5, bumps_six' w2 w3 w4, bump_zero, add_zero])
+  · exact e8 (by exact_mod_cast hT) (by
+      rw [g0, g1, v2, v3, v4, v5, v6, v7, bumps_eight w2 w3 w4 w5 w6, bump_zero, add_zero])
+  · exact e8 (by exact_mod_cast hT) (by
+      rw [g0, g1, v2, v3, v4, v5, v6, v7, bumps_eight' w2 w3 w4 w5 w6, bump_zero, add_zero])
+
+/-- **The changes of a matrix entry over one period add up to `0`**: `a` solves the tropical
+recursion for `r` and `b` the one for `r` moved by one index. -/
+theorem bump_periodic {c : ℕ} (hc : OfType c r) (ha : Tropical r a) {b : ℤ → ℤ}
+    (hb : ∀ t, b (t + 1) + b (t - 1) = r t * max (b t) 0) {E : ℤ → ℤ}
+    (hE : ∀ t, E (t + 1) = E t + bump (a t) (b t)) (t : ℤ) : E (t + period c) = E t := by
+  have hb' : Tropical (fun t => r (t + 1)) b := fun t => by
+    dsimp only; rw [hc.add_two' t]; exact hb t
+  have hbp : Function.Periodic b (period c) := by
+    have h1 : Tropical r fun t => b (t + 1) := by
+      have := hb'.translate 1
+      simpa only [hc.add_two'] using this
+    intro t
+    have := h1.periodic hc (t - 1)
+    rwa [show t - 1 + period c + 1 = t + period c by ring, sub_add_cancel] at this
+  let S : (ℤ → ℤ) → ℤ → ℤ := fun a t =>
+    ∑ n ∈ Finset.range (coxeterNumber c + 2), bump (a (t + n)) (b (t + n))
+  have key : Tropical r a ∧ ∀ t, S a t = 0 := by
+    refine ha.ray_induction (P := fun a => Tropical r a ∧ ∀ t, S a t = 0) hc ?_ ?_ ?_
+    · exact ⟨fun t => by simp, fun t => by simp [S, bump]⟩
+    · intro g s hg g0 g1
+      refine ⟨hg, ?_⟩
+      -- the sum does not depend on the first index
+      have hs : ∀ t, S g (t + 1) = S g t := fun t => by
+        have e1 := Finset.sum_range_succ (fun n : ℕ => bump (g (t + n)) (b (t + n)))
+          (coxeterNumber c + 2)
+        have e2 := Finset.sum_range_succ' (fun n : ℕ => bump (g (t + n)) (b (t + n)))
+          (coxeterNumber c + 2)
+        have e3 := hg.periodic hc t
+        have e4 := hbp t
+        have e5 : S g (t + 1) = ∑ n ∈ Finset.range (coxeterNumber c + 2),
+            bump (g (t + (n + 1 : ℕ))) (b (t + (n + 1 : ℕ))) :=
+          Finset.sum_congr rfl fun n _ => by push_cast; rw [add_assoc, add_comm (1 : ℤ)]
+        rw [e1] at e2
+        simp only [Nat.cast_zero, add_zero] at e2
+        change _ + bump (g (t + period c)) (b (t + period c)) = _ at e2
+        rw [e3, e4] at e2
+        rw [e5]; exact (add_right_cancel e2).symm
+      have hc0 : S g s = 0 := bump_sum_ray hc hg hb' g0 g1
+      have hk : ∀ k : ℤ, S g (s + k) = 0 := fun k => by
+        induction k using Int.induction_on with
+        | zero => rw [add_zero, hc0]
+        | succ i ih => rw [← add_assoc, hs, ih]
+        | pred i ih => rw [← ih, ← hs (s + (-i - 1))]; congr 1; ring
+      intro t
+      have := hk (t - s)
+      rwa [add_sub_cancel] at this
+    · rintro a g ⟨h1, h1'⟩ ⟨h2, h2'⟩ - - hss
+      have hm : ∀ t, max (a t + g t) 0 = max (a t) 0 + max (g t) 0 ∧
+          max (-(a t + g t)) 0 = max (-a t) 0 + max (-g t) 0 := fun t => by
+        rcases hss t with ⟨p, q⟩ | ⟨p, q⟩ <;> omega
+      refine ⟨fun t => ?_, fun t => ?_⟩
+      · dsimp only
+        rw [(hm t).1, mul_add, ← h1 t, ← h2 t]; ring
+      · suffices e : S (fun t => a t + g t) t = S a t + S g t by rw [e, h1', h2', add_zero]
+        simp only [S]
+        rw [← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun n _ => ?_
+        rw [bump, bump, bump, (hm _).1, (hm _).2]; ring
+  have hsum : ∀ n : ℕ, E (t + n) = E t + ∑ k ∈ Finset.range n, bump (a (t + k)) (b (t + k)) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Finset.sum_range_succ, Nat.cast_succ, ← add_assoc, hE, ih, add_assoc]
+  have := hsum (coxeterNumber c + 2)
+  rw [show ∑ k ∈ Finset.range (coxeterNumber c + 2), bump (a (t + k)) (b (t + k)) = 0
+    from key.2 t, add_zero] at this
+  exact this
 
 end MathlibExt.Cluster.QuantumYSystem
