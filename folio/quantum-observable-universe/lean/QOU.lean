@@ -1327,6 +1327,9 @@ import MathlibExt.StraightDegree.Orientation
 import MathlibExt.SubdivisionDetection
 import MathlibExt.TorsionIso
 import MathlibExt.TorsionQuotient
+import MathlibExt.QuantumSixJ.QRacah
+import MathlibExt.QuantumSixJ.RacahPentagon
+import MathlibExt.QuantumSixJ.RacahRecurrence
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
@@ -2899,9 +2902,9 @@ import QOU.MassTheory.QuarkAntiquarkProduction
 import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.RacahSchultenGordonBoundary
 import QOU.MassTheory.RacahSchultenGordonHalf
-import QOU.MassTheory.RacahSchultenGordonProof
 import QOU.MassTheory.RacahSchultenGordonRing
 import QOU.MassTheory.RacahSumIntegrality
+import QOU.MassTheory.RacahSumLoopVariableBridge
 import QOU.MassTheory.RadialVolRhoMirrorTest
 import QOU.MassTheory.ReadingThreeChebyshevPeriod
 import QOU.MassTheory.ReadingThreeCrystalSign
