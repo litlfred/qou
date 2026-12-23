@@ -238,7 +238,7 @@ def main():
     w.add_parameter("q_0_50dps", Q_0_50DPS)
     w.add_data("discipline", "EXPLORATORY")
     w.add_data("production_wired", False)
-    w.add_data("q_0_recorded", float(q_0))
+    w.add_data("q_0_recorded", Q_0_50DPS)
 
     print(f"  q₀ = {Q_0_50DPS[:18]}...")
     print()
@@ -271,16 +271,16 @@ def main():
     # Sanity: σ_3(1) = 1, σ_3(2) = 1 + 8 = 9, σ_3(3) = 1 + 27 = 28
     w.add_assertion(
         "sigma_3_of_2_is_9",
-        computed=float(sigma_m(2, 3)),
-        expected=9.0,
-        tolerance=0.0,
+        computed=int(sigma_m(2, 3)),
+        expected=9,
+        tolerance=0,
         source="σ_3(2) = 1^3 + 2^3 = 1 + 8 = 9.",
     )
     w.add_assertion(
         "sigma_3_of_3_is_28",
-        computed=float(sigma_m(3, 3)),
-        expected=28.0,
-        tolerance=0.0,
+        computed=int(sigma_m(3, 3)),
+        expected=28,
+        tolerance=0,
         source="σ_3(3) = 1^3 + 3^3 = 1 + 27 = 28.",
     )
 

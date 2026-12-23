@@ -40,18 +40,18 @@ for k, v in checks.items(): print(f'{k:32s} {v}')
 CtC = sp.simplify(C.T*C)
 ev = [sp.simplify(e) for e in CtC.eigenvals()]
 print('eig(C^T C) on [2,1]:', ev, ' product:', sp.simplify(ev[0]*ev[1]))
-mp.mp.dps = 50
-q0 = +Q_MP   # proton pin (package constant, rounded to mp.dps), display only
-num = lambda e: mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 50)), 50)))
-smax = max(num(e) for e in ev); smin = min(num(e) for e in ev)
-print('q0^4 (C on [3], ratio)      =', mp.nstr(q0**4, 12))
-print('sigma_max(C)^2 on [2,1]      =', mp.nstr(smax, 12))
-print('sigma_min(C)^2 on [2,1]      =', mp.nstr(smin, 12))
-bound = max(q0**4, smax)
-print('=> for EVERY x0: m_{k+1}/m_k <=', mp.nstr(bound, 12), '; m_2/m_0 <=', mp.nstr(bound**2, 12))
-print('   comparison boundary only: m_mu/m_e = 206.768, m_tau/m_mu = 16.817, m_tau/m_e = 3477.2')
-# also: the period-3 [2,1] part. ||C^k v||^2 over k=0..2 spread is bounded by kappa^2 of eigenbasis.
-# Koide from TL weights (already proved: tl3_strict_departure_from_two_thirds)
-f = y3                       # singlet fraction under the dim-weighted reading
-Qq = sp.simplify(1/(3*f))
-print('Q_TL3(q) = 1/(3 y3) =', sp.factor(Qq), ' at q0:', mp.nstr(num(Qq), 12))
+with mp.workdps(max(50, mp.mp.dps)):
+    q0 = +Q_MP   # proton pin (package constant, rounded to mp.dps), display only
+    num = lambda e: mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 50)), 50)))
+    smax = max(num(e) for e in ev); smin = min(num(e) for e in ev)
+    print('q0^4 (C on [3], ratio)      =', mp.nstr(q0**4, 12))
+    print('sigma_max(C)^2 on [2,1]      =', mp.nstr(smax, 12))
+    print('sigma_min(C)^2 on [2,1]      =', mp.nstr(smin, 12))
+    bound = max(q0**4, smax)
+    print('=> for EVERY x0: m_{k+1}/m_k <=', mp.nstr(bound, 12), '; m_2/m_0 <=', mp.nstr(bound**2, 12))
+    print('   comparison boundary only: m_mu/m_e = 206.768, m_tau/m_mu = 16.817, m_tau/m_e = 3477.2')
+    # also: the period-3 [2,1] part. ||C^k v||^2 over k=0..2 spread is bounded by kappa^2 of eigenbasis.
+    # Koide from TL weights (already proved: tl3_strict_departure_from_two_thirds)
+    f = y3                       # singlet fraction under the dim-weighted reading
+    Qq = sp.simplify(1/(3*f))
+    print('Q_TL3(q) = 1/(3 y3) =', sp.factor(Qq), ' at q0:', mp.nstr(num(Qq), 12))
