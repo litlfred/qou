@@ -20,9 +20,6 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-embeddability-closure"
   ],
-  "cites": [
-    "references/seifert1935"
-  ],
   "tags": [
     "embeddability",
     "genus",
@@ -32,7 +29,7 @@
     "localized-knot",
     "spectral-filter"
   ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.embeddability_closure",
   "text": "embeddability-closure.md",
-  "leanSource": "embeddability-closure.lean",
   "provenance": "authored"
 }
