@@ -270,10 +270,11 @@
    "lean_status": "stated",
    "lean_decls": [
     "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesExchangeForm.lean:jones_theorem_7",
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesExchangeExample.lean:jones_theorem_7_example",
     "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/JonesExchangeForm.lean:close_ne_exchange"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Proved for every n: infinitely many closed braids on n + 1 strands are not closures of U s^-1 V s; and no pure braid whose strands all have positive linking numbers has such a closure. Closures are taken up to the Markov moves. Not proved yet: the example (powers of s_1^-1 s_2 s_3), and Markov's theorem, which passes to links up to isotopy.",
+   "lean_note": "Proved for every n: infinitely many closed braids on n + 1 strands are not closures of U s^-1 V s; and no pure braid whose strands all have positive linking numbers has such a closure. Proved: the example (all but finitely many powers of s_1^-1 s_2 s_3). Closures are taken up to the Markov moves. Not proved: Markov's theorem, which passes from there to links up to isotopy.",
    "lean_updated": "2026-12-23 qou-jnk8 (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
