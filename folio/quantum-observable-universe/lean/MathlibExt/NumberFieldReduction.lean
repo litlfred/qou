@@ -1,5 +1,6 @@
 import MathlibExt.MixedStar
 import MathlibExt.DirichletApprox
+import MathlibExt.LatticeCosetFinite
 import MathlibExt.PiExtendScalars
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 
@@ -591,7 +592,9 @@ theorem hdot_self (xs : ℕ → Fin N → 𝓞 K) (j : ℕ) :
 
 /-- **The ratio bound.** For the greedy frame, the norms of consecutive squared lengths satisfy
 `N(d_j) ≤ t N(d_{j+1})`, with `t` depending only on `K` and `ρ`. -/
-theorem exists_ratio {ρ : ℝ} (hρ : 0 < ρ) : ∃ t : ℝ, ∀ (xs : ℕ → Fin N → 𝓞 K) (k : ℕ),
+theorem exists_ratio {ρ : ℝ} (hρ : 0 < ρ) : ∃ t : ℝ,
+    ∀ (g : (Fin N → mixedSpace K) ≃ₗ[mixedSpace K] (Fin N → mixedSpace K))
+    (xs : ℕ → Fin N → 𝓞 K) (k : ℕ),
     (LinearIndependent K fun i : Fin k => kvec (xs i)) → ∀ j, j + 1 < k →
     (∀ y : Fin N → 𝓞 K, kvec y ∉ wspan xs j → hgt g xs j (xs j) ≤ hgt g xs j y) →
     Balanced K ρ (hdot g xs j (xs j)) → Balanced K ρ (hdot g xs (j + 1) (xs (j + 1))) →
@@ -605,7 +608,7 @@ theorem exists_ratio {ρ : ℝ} (hρ : 0 < ρ) : ∃ t : ℝ, ∀ (xs : ℕ → 
   have hd : d ≠ 0 := Module.finrank_pos.ne'
   set q := (M * c) ^ 2
   have hq : 0 ≤ q := sq_nonneg _
-  refine ⟨ρ ^ 2 * (2 * q) ^ d, fun xs k hli j hj hmin hbj hbj1 => ?_⟩
+  refine ⟨ρ ^ 2 * (2 * q) ^ d, fun g xs k hli j hj hmin hbj hbj1 => ?_⟩
   set v := frame g xs
   have hu : ∀ i < j + 2, IsUnit (dot (gs v i) (gs v i)) :=
     fun i hi => isUnit_dot_gs_lt g xs hli i (by omega)
@@ -755,7 +758,9 @@ theorem hdot_of_kvec (xs : ℕ → Fin N → 𝓞 K) {i : ℕ}
 
 /-- **Bounded denominators.** There is a nonzero `D` in `𝓞 K` such that, for the greedy frame,
 `D ^ i y` is an integral combination of `x_0, …, x_{i-1}` for every integral `y` in `W_i`. -/
-theorem exists_denom : ∃ D : 𝓞 K, D ≠ 0 ∧ ∀ (xs : ℕ → Fin N → 𝓞 K) (k : ℕ),
+theorem exists_denom : ∃ D : 𝓞 K, D ≠ 0 ∧
+    ∀ (g : (Fin N → mixedSpace K) ≃ₗ[mixedSpace K] (Fin N → mixedSpace K))
+    (xs : ℕ → Fin N → 𝓞 K) (k : ℕ),
     (LinearIndependent K fun i : Fin k => kvec (xs i)) →
     (∀ j < k, ∀ y : Fin N → 𝓞 K, kvec y ∉ wspan xs j → hgt g xs j (xs j) ≤ hgt g xs j y) →
     ∀ i ≤ k, ∀ y : Fin N → 𝓞 K, kvec y ∈ wspan xs i →
@@ -771,7 +776,7 @@ theorem exists_denom : ∃ D : 𝓞 K, D ≠ 0 ∧ ∀ (xs : ℕ → Fin N → �
   have hD : D ≠ 0 := Finset.prod_ne_zero_iff.mpr fun a ha => ((hS.mem_toFinset).mp ha).1
   set d := Module.finrank ℚ K
   have hd : d ≠ 0 := Module.finrank_pos.ne'
-  refine ⟨D, hD, fun xs k hli hmin => ?_⟩
+  refine ⟨D, hD, fun g xs k hli hmin => ?_⟩
   have hu := isUnit_dot_gs_lt g xs hli
   -- the top coefficient has denominator dividing `D`
   have htop : ∀ i < k, ∀ (y : Fin N → 𝓞 K) (b : ℕ → K),
@@ -863,5 +868,155 @@ theorem exists_denom : ∃ D : 𝓞 K, D ≠ 0 ∧ ∀ (xs : ℕ → Fin N → �
     abel
 
 end Frame
+
+/-- A frame `v` of `N` vectors of `E^N` is **Siegel** with constants `ρ, t, c`: its Gram–Schmidt
+squared lengths `d_j` are units balanced up to `ρ` at every place, consecutive norms satisfy
+`N(d_j) ≤ t N(d_{j+1})`, and its Gram–Schmidt coefficients are at most `c` at every place. These
+are the torus coordinates `d_j` and the unipotent coordinates `coef (gs v i) (v j)`. -/
+def SiegelFrame (N : ℕ) (ρ t c : ℝ) (v : ℕ → Fin N → mixedSpace K) : Prop :=
+  (∀ j < N, IsUnit (dot (gs v j) (gs v j)) ∧ Balanced K ρ (dot (gs v j) (gs v j))) ∧
+  (∀ j, j + 1 < N → mixedEmbedding.norm (dot (gs v j) (gs v j)) ≤
+      t * mixedEmbedding.norm (dot (gs v (j + 1)) (gs v (j + 1)))) ∧
+  ∀ j < N, ∀ i < j, ∀ w, normAtPlace w (coef (gs v i) (v j)) ≤ c
+
+theorem siegelFrame_congr {N : ℕ} {ρ t c : ℝ} {v v' : ℕ → Fin N → mixedSpace K}
+    (h : ∀ i < N, v i = v' i) (hv : SiegelFrame N ρ t c v) : SiegelFrame N ρ t c v' := by
+  obtain ⟨h1, h2, h3⟩ := hv
+  have hg := gs_congr h
+  refine ⟨fun j hj => ?_, fun j hj => ?_, fun j hj i hi w => ?_⟩
+  · rw [← hg j hj]
+    exact h1 j hj
+  · rw [← hg j (by omega), ← hg (j + 1) hj]
+    exact h2 j hj
+  · rw [← hg i (hi.trans hj), ← h j hj]
+    exact h3 j hj i hi w
+
+/-- `kvec` as an `𝓞 K`-linear map. -/
+noncomputable def kvecₗ (N : ℕ) : (Fin N → 𝓞 K) →ₗ[𝓞 K] (Fin N → K) where
+  toFun := kvec
+  map_add' x y := by
+    funext i
+    simp [kvec]
+  map_smul' r x := by
+    funext i
+    simp [kvec, Algebra.smul_def]
+
+variable (K) in
+/-- The lattice `𝓞^N` in `K^N`. -/
+noncomputable def intLattice (N : ℕ) : Submodule (𝓞 K) (Fin N → K) := LinearMap.range (kvecₗ N)
+
+theorem kvec_sum_smul {N : ℕ} (y : Fin N → 𝓞 K) (xs : ℕ → Fin N → 𝓞 K) :
+    kvec (∑ j : Fin N, y j • xs j) = ∑ j : Fin N, (y j : K) • kvec (xs j) := by
+  funext i
+  simp [kvec, Finset.sum_apply, Algebra.smul_def]
+
+/-- `𝓞^N / m 𝓞^N` is finite for `m ≠ 0`: every class has a representative bounded at every
+place, by rounding. -/
+theorem finite_quot (N : ℕ) {m : 𝓞 K} (hm : m ≠ 0) :
+    Finite (intLattice K N ⧸ LinearMap.range (LinearMap.lsmul (𝓞 K) (intLattice K N) m)) := by
+  obtain ⟨c, hc, hround, -⟩ := exists_approx (K := K)
+  set r := c * ∑ w, normAtPlace w (mixedEmbedding K (m : K))
+  have hS := finite_vec_le (K := K) N r
+  haveI := hS.to_subtype
+  have hm' : (m : K) ≠ 0 := by exact_mod_cast hm
+  refine Finite.of_surjective (fun y : {y : Fin N → 𝓞 K | ∀ i w,
+      normAtPlace w (mixedEmbedding K (y i : K)) ≤ r} =>
+    Submodule.Quotient.mk (⟨kvec y.1, y.1, rfl⟩ : intLattice K N)) ?_
+  intro q
+  obtain ⟨⟨u, y, rfl⟩, rfl⟩ := Submodule.Quotient.mk_surjective _ q
+  choose α hα using fun i => hround (mixedEmbedding K ((y i : K) / m))
+  set y' := y - m • α
+  have hy' : ∀ i, ((y' i : 𝓞 K) : K) = m * ((y i : K) / m - α i) := by
+    intro i
+    simp only [y', Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    push_cast
+    field_simp
+  refine ⟨⟨y', fun i w => ?_⟩, ?_⟩
+  · rw [hy', map_mul, map_mul, map_sub]
+    calc normAtPlace w (mixedEmbedding K (m : K)) *
+          normAtPlace w (mixedEmbedding K ((y i : K) / m) - mixedEmbedding K (α i : K))
+        ≤ normAtPlace w (mixedEmbedding K (m : K)) * c :=
+          mul_le_mul_of_nonneg_left (hα i w) (normAtPlace_nonneg _ _)
+      _ ≤ (∑ w, normAtPlace w (mixedEmbedding K (m : K))) * c :=
+          mul_le_mul_of_nonneg_right (Finset.single_le_sum
+            (fun w _ => normAtPlace_nonneg w _) (Finset.mem_univ w)) hc.le
+      _ = r := mul_comm _ _
+  · rw [Submodule.Quotient.eq]
+    refine ⟨-⟨kvec α, α, rfl⟩, ?_⟩
+    ext i
+    simp [y', kvec, kvecₗ, Algebra.smul_def]
+
+/-- **Reduction theory for `GL_N` over a number field.** With `E = K ⊗ ℝ`, there are constants
+`t, c` and a finite set `F` of `𝓞 K`-linear automorphisms of `K^N` such that every
+`g ∈ GL_N(E)` becomes Siegel after composing with some `X' ∈ F` and some `γ ∈ GL_N(𝓞 K)`:
+`g ∈ S · F⁻¹ · GL_N(𝓞 K)`. Unit balancing enters as the hypothesis `UnitBalance K ρ`. -/
+theorem exists_siegel_cover {N : ℕ} {ρ : ℝ} (hρ : 0 < ρ) (hb : UnitBalance K ρ) :
+    ∃ t c : ℝ, ∃ F : Set ((Fin N → K) ≃ₗ[𝓞 K] (Fin N → K)), F.Finite ∧
+      ∀ g : (Fin N → mixedSpace K) ≃ₗ[mixedSpace K] (Fin N → mixedSpace K),
+      ∃ X' ∈ F, ∃ γ : (Fin N → K) ≃ₗ[𝓞 K] (Fin N → K),
+        (intLattice K N).map (γ : (Fin N → K) →ₗ[𝓞 K] (Fin N → K)) = intLattice K N ∧
+        SiegelFrame N ρ t c (fun j => if h : j < N then
+          g (fun i => mixedEmbedding K (γ (X' (Pi.single ⟨j, h⟩ 1)) i)) else 0) := by
+  obtain ⟨c, hc, hround, -⟩ := exists_approx (K := K)
+  obtain ⟨t, ht⟩ := exists_ratio (K := K) (N := N) hρ
+  obtain ⟨D, hD, hden⟩ := exists_denom (K := K) (N := N)
+  set m := D ^ N
+  have hm0 : m ≠ 0 := pow_ne_zero _ hD
+  have hm0' : (m : K) ≠ 0 := by exact_mod_cast hm0
+  have hminj : Function.Injective fun v : Fin N → K => m • v := by
+    intro a b hab
+    funext i
+    have := congrFun hab i
+    simp only [Pi.smul_apply, Algebra.smul_def] at this
+    exact mul_left_cancel₀ hm0' this
+  obtain ⟨F, hF, hFX⟩ := Submodule.exists_finite_cosets (intLattice K N) m hminj
+    (finite_quot N hm0)
+  refine ⟨t, c, F, hF, fun g => ?_⟩
+  obtain ⟨xs, hli, hmin, hbal, hsize⟩ := exists_greedy g hρ.le hb hround N le_rfl
+  have hspan : wspan xs N = ⊤ :=
+    hli.span_eq_top_of_card_eq_finrank' (by simp)
+  set b := Module.Basis.mk hli (by rw [← wspan, hspan])
+  set XK : (Fin N → K) ≃ₗ[K] (Fin N → K) := (Pi.basisFun K (Fin N)).equiv b (Equiv.refl _)
+  have hXK : ∀ j : Fin N, XK (Pi.single j 1) = kvec (xs j) := by
+    intro j
+    rw [← Pi.basisFun_apply K, Module.Basis.equiv_apply, Equiv.refl_apply, Module.Basis.mk_apply]
+  set X : (Fin N → K) ≃ₗ[𝓞 K] (Fin N → K) := XK.restrictScalars (𝓞 K)
+  have hXv : ∀ y : Fin N → 𝓞 K, X (kvec y) = kvec (∑ j : Fin N, y j • xs j) := by
+    intro y
+    have : kvec y = ∑ j : Fin N, (y j : K) • (Pi.single j (1 : K) : Fin N → K) := by
+      funext i
+      simp [kvec, Finset.sum_apply, Pi.single_apply, Algebra.smul_def]
+    rw [kvec_sum_smul, this]
+    show XK _ = _
+    simp only [map_sum, map_smul, hXK]
+  have h1 : (intLattice K N).map (X : (Fin N → K) →ₗ[𝓞 K] (Fin N → K)) ≤ intLattice K N := by
+    rintro _ ⟨_, ⟨y, rfl⟩, rfl⟩
+    exact ⟨∑ j : Fin N, y j • xs j, (hXv y).symm⟩
+  have h2 : (intLattice K N).map (LinearMap.lsmul (𝓞 K) (Fin N → K) m) ≤
+      (intLattice K N).map (X : (Fin N → K) →ₗ[𝓞 K] (Fin N → K)) := by
+    rintro _ ⟨_, ⟨y, rfl⟩, rfl⟩
+    obtain ⟨cs, hcs⟩ := hden g xs N hli hmin N le_rfl y (hspan ▸ Submodule.mem_top)
+    refine ⟨kvec (fun j : Fin N => cs j), ⟨_, rfl⟩, ?_⟩
+    show X (kvec _) = _
+    rw [hXv]
+    rw [← Fin.sum_univ_eq_sum_range (fun l => cs l • xs l)] at hcs
+    rw [← hcs]
+    funext i
+    simp [kvec, kvecₗ, m, Algebra.smul_def]
+  obtain ⟨X', hX'F, γ, hγL, hXeq⟩ := hFX X h1 h2
+  refine ⟨X', hX'F, γ, hγL, ?_⟩
+  have hSF : SiegelFrame N ρ t c (frame g xs) := by
+    refine ⟨fun j hj => ⟨isUnit_dot_gs_lt g xs hli j hj, ?_⟩, fun j hj => ?_,
+      fun j hj i hi w => hsize j hj i hi w⟩
+    · rw [← hdot_self]
+      exact hbal j hj
+    · rw [← hdot_self, ← hdot_self]
+      exact ht g xs N hli j hj (hmin j (by omega)) (hbal j (by omega)) (hbal (j + 1) hj)
+  refine siegelFrame_congr (fun j hj => ?_) hSF
+  rw [dif_pos hj]
+  have h3 : X (Pi.single ⟨j, hj⟩ 1) = kvec (xs j) := hXK ⟨j, hj⟩
+  rw [hXeq, LinearEquiv.trans_apply] at h3
+  rw [h3]
+  rfl
 
 end NumberField.mixedEmbedding
