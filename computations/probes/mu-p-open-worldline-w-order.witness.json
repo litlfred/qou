@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-27T15:14:27.066881+00:00",
-  "commitSha": "bcc210e6e4b371330348f72f748948b1eac37df6",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:32:11.343542+00:00",
+  "commitSha": "5f7dad118054dc5f3340337e7ada7c5d77c6a096",
   "assertions": [
     {
       "name": "single_insertions_slot_independent_and_bar_paired",
@@ -34,20 +34,20 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 173,
+  "durationMs": 62,
   "computation": "mu-p-open-worldline-w-order",
   "scriptFile": "mu_p_open_worldline_w_order_probe.py",
-  "scriptHash": "770bd101c506",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "14993880d88b",
+  "scriptCommitSha": "5f7dad118054dc5f3340337e7ada7c5d77c6a096",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

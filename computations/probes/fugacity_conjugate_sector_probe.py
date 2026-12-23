@@ -118,8 +118,6 @@ import markov.markov_weights_symbolic as M  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 40
-
 N_SITES = 12  # ⁴He's strand count; any n gives the same per-site quantities
 
 
@@ -140,6 +138,11 @@ def normaliser_coeffs(n: int) -> list[int]:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP
     Q = q ** 2
     eta = mp.log(q)

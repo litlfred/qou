@@ -107,7 +107,11 @@ def dim_q_of_partition(
 
 
 def main() -> None:
-    mp.dps = 60
+    with mp.workdps(max(60, mp.dps)):
+        _main()
+
+
+def _main() -> None:
     q_0 = Q_MP  # high-precision substrate parameter
 
     A_values = [2, 3, 4, 5, 6]

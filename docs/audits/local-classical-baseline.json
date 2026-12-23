@@ -712,13 +712,13 @@
   "mass-theory/hoefsmit-scattering-pipeline.lean": {
    "tactic": 1
   },
-  "mass-theory/tower-pair-equality-fixed-level.lean": {
+  "mass-archimedean-realisation/tower-pair-equality-fixed-level.lean": {
    "open": 1
   },
-  "mass-theory/unified-iterative-correction.lean": {
+  "mass-archimedean-realisation/unified-iterative-correction.lean": {
    "open": 1
   },
-  "mass-theory/zeta8-witness-level2-su2.lean": {
+  "mass-archimedean-realisation/zeta8-witness-level2-su2.lean": {
    "open": 1
   },
   "measurement-observation/bundle-initial-conditions.lean": {

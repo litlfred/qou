@@ -1,11 +1,11 @@
 {
   "engine": "mpmath+numpy",
-  "engineVersion": "mpmath 1.4.1, numpy",
-  "computedAt": "2026-12-22T16:36:43.846809+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "mpmath 1.3.0, numpy",
+  "computedAt": "2026-12-22T23:13:33.540613+00:00",
+  "commitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "scriptFile": "computations/probes/borromean_jones_volume_anchor.py",
-  "scriptHash": "79ce1a778d48",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "b92a3531d55b",
+  "scriptCommitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "description": "Colored-Jones volume-conjecture growth rate for the Borromean rings vs Vol(\ud835\udcd1\u2083)=8G \u2014 anchors the leading term of the volume-asymptotics bridge route (W1) from the computable Jones side. Audit-only; no fit; nothing wired.",
   "auditOnly": true,
   "parameters": {

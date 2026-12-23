@@ -111,7 +111,7 @@ def main():
             "cumulative_ppb_on_m_mu": fmt(cumulative / R * mp.mpf(10) ** 9),
             "over_needed_abs": fmt(v / abs(delta_needed_abs)),
         }
-    trunc_total = R + cumulative
+    kappa5_total = R + cumulative
 
     # --- exact log J_N at the two integers bracketing N_eff ---------------
     Nlo = int(mp.floor(Neff))
@@ -180,9 +180,9 @@ def main():
         "N_eff_2pi_over_hbar_q_sq": fmt(Neff),
         "leading_term_minus_carrier": fmt(lead_check),
         "terms": rows,
-        "truncation_through_kappa5_ratio": fmt(trunc_total),
+        "truncation_through_kappa5_ratio": fmt(kappa5_total),
         "truncation_through_kappa5_ppb_vs_codata": fmt(
-            (trunc_total / r_exp - 1) * mp.mpf(10) ** 9),
+            (kappa5_total / r_exp - 1) * mp.mpf(10) ** 9),
     })
     b.add_data("exact_kashaev_at_bracketing_integers", exact)
     b.add_data("muon_pin_effect_if_cal2_were_the_truncation", {
